@@ -3,6 +3,660 @@
   <file datatype="xml" source-language="en-US" target-language="de-AT" original="BE-terna Fashion">
     <body>
       <group id="body">
+        <trans-unit id="PermissionSet 4042766379 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion Cosignment, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Consi - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 930533742 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion Cosignment, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Consi - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 213332428 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion Cosignment, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Consi - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1744381591 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion CRM, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN CRM - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 4008977498 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion CRM, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN CRM - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 4131128536 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion CRM, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN CRM - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 3381050824 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Mailing, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet MAI - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1050748257 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Mailing, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet MAI - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 701014903 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Mailing, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet MAI - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 349433003 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Retail Action, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet RAC - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1187863022 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Retail Action, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet RAC - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 814966348 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Retail Action, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet RAC - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1245491323 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion Dimension, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Dim - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 949797790 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion Dimension, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Dim - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1361711868 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion Dimension, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Dim - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2722182113 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion IN INVOIC, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EIB - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 3006318336 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion IN INVOIC, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EIB - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2954964610 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion IN INVOIC, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EIB - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 961081219 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion IN DESADV, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EID - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2348059478 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion IN DESADV, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EID - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1552856964 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion IN DESADV, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EID - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2078714760 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion IN INVRPT, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EII - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2822991521 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion IN INVRPT, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EII - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2292908343 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion IN INVRPT, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EII - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2365352942 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion IN ORDERS, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EIO - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2903232147 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion IN ORDERS, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EIO - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2622673277 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion IN ORDERS, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EIO - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 4028354319 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion IN PRICAT, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EIP - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2861355042 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion IN PRICAT, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EIP - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2792537648 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion IN PRICAT, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EIP - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1462731057 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion IN ORDRSP, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EIR - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 3084180016 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion IN ORDRSP, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EIR - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1871958706 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion IN ORDRSP, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EIR - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2392928914 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion IN SLSRPT, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EIS - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 3400815175 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion IN SLSRPT, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EIS - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 3658424193 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion IN SLSRPT, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EIS - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2466340275 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion EDI Import, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EMP - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 4258829222 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion EDI Import, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EMP - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2512633876 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion EDI Import, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EMP - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 22020371 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion OUT INVOIC, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EOB - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1215035718 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion OUT INVOIC, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EOB - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 769067892 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion OUT INVOIC, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EOB - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 3815964593 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion OUT DESADV, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EOD - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1724693680 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion OUT DESADV, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EOD - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 4225192242 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion OUT DESADV, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EOD - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1858920254 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion OUT INVRPT, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EOI - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2412468099 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion OUT INVRPT, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EOI - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2096516397 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion OUT INVRPT, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EOI - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 3111034392 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion OUT ORDERS, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EOO - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1641437777 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion OUT ORDERS, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EOO - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2563173159 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion OUT ORDERS, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EOO - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 3978588773 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion OUT PRICAT, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EOP - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1936320676 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion OUT PRICAT, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EOP - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 3341582662 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion OUT PRICAT, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EOP - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 3314314755 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion OUT ORDRSP, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EOR - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 988573142 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion OUT ORDRSP, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EOR - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 3906090500 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion OUT ORDRSP, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EOR - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 8685924 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion OUT SLSRPT, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EOS - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2735540781 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion OUT SLSRPT, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EOS - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1456729299 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion OUT SLSRPT, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EOS - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1871985720 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion EDI Export, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EXP - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 3826935089 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion EDI Export, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EXP - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2724862279 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion EDI Export, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EXP - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1940567099 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion EDI, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN EDI - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1936817886 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion EDI, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN EDI - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2015210940 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion EDI, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN EDI - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 706722889 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion Retail-EDI, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN EDI Retail, Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2444655192 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion Retail-EDI, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN EDI Retail, Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2987706442 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion Retail-EDI, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN EDI Retail, View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2644800936 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion WHS-EDI, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN EDI WHS, Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 3306158977 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion WHS-EDI, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN EDI WHS, Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2075087191 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion WHS-EDI, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN EDI WHS, View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1348082764 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion EDI General, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet Gen-EDI - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1176342533 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion EDI General, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet Gen-EDI - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 3545140539 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion EDI General, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet Gen-EDI - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 208304097 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Admin, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Admin, Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1887808256 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Admin, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Admin, Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 441086594 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Admin, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Admin, View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2653466421 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN AllObj Base</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN AllObj Base - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2863352479 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Base</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Base - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1220216254 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion Core, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Core - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 3184665091 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion Core, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Core - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1457812397 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion Core, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Core - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2519394733 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion Obsoleted Objects - Internal Use Only</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Obsoleted Objects - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 3910580107 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Purchaser, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Purchaser, Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 3610764046 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Purchaser, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Purchaser, Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 81146156 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Purchaser, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Purchaser, View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 138499073 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Retail Mgr, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Retail Mgr, Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 214397408 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Retail Mgr, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Retail Mgr, Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1113612194 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Retail Mgr, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Retail Mgr, View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 4090553915 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Sales Agent, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Sales Agent, Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 3380897910 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Sales Agent, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Sales Agent, Setu - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 4165197756 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Sales Agent, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Sales Agent, View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 856032752 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Store Clerk, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Store Clerk, Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2566402559 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Store Clerk, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Store Clerk, View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 635089616 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN User System Rights</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN User System Right - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2825738755 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Warehouse Manager, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Whse Mgr, Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 3417514500 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Warehouse Manager, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Whse Mgr, View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 3743604871 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Warehouse Employee, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN WhseEmpl, Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2184697320 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Warehouse Employee, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN WhseEmpl, View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 4022688502 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Foundation, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet Foundation - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 286194443 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Foundation, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet Foundation - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1491419429 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Foundation, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet Foundation - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 946075809 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Reports, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet Report - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 187870528 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Reports, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet Report - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 3363503426 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Reports, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet Report - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2242863656 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion Intercompany, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Intercomp - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 4282383361 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion Intercompany, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Intercomp - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1673149911 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion Intercompany, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Intercomp - View - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 4227552773 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Lot Detail Line</source>
           <target state="translated">Lot Detailzeile</target>
@@ -2252,6 +2906,1158 @@
           <target state="translated">Größenganggruppe</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum Lot Size Run Type - EnumValue Size Run Group - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 3636951397 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion Inventory, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Inventory - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 3634218916 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion Inventory, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Inventory - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2999945286 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion Inventory, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Inventory - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2841473144 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Phys. Inventory Count, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet ICO - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 3082950641 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Phys. Inventory Count, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet ICO - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 3035942535 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Phys. Inventory Count, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet ICO - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 760056500 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Phys. Inventory, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet INV - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2138232861 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Phys. Inventory, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet INV - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 899883779 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Phys. Inventory, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet INV - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1226936324 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Inventory Posting, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet InvPost - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 3588705677 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Inventory Posting, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet InvPost - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 490334579 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Inventory Posting, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet InvPost - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 3354213510 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Inventory Statistics, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet InvStat - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1639220283 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Inventory Statistics, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet InvStat - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1410003285 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Inventory Statistics, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet InvStat - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 280763225 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Inventory Valuation, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet IVA - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1715053000 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Inventory Valuation, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet IVA - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 728542778 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Inventory Valuation, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet IVA - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2658926567 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Master Data Inventory, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet MDA-Inv - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1730436234 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Master Data Inventory, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet MDA-Inv - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1141595720 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Master Data Inventory, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet MDA-Inv - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 205284523 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Master Data Item, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet MDA-Item - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2044105198 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Master Data Item, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet MDA-Item - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 670817868 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Master Data Item, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet MDA-Item - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2044008810 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion Manufacturing, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Manufact - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 752373743 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion Manufacturing, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Manufact - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1019218873 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion Manufacturing, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Manufact - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 3561161372 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion PDM, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN PDM - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 833766389 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion PDM, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN PDM - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 701197035 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion PDM, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN PDM - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 855947 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN General PDM, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet Gen-PDM - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1479670542 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN General PDM, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet Gen-PDM - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 466389292 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN General PDM, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet Gen-PDM - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2303504591 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Master Data PDM, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet MDA-PDM - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2928474978 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Master Data PDM, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet MDA-PDM - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 3920340720 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Master Data PDM, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet MDA-PDM - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 74145132 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Admeasurement, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet MPD - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1400268005 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Admeasurement, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet MPD - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2971186779 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Admeasurement, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet MPD - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 3907955171 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Admeasurement Monitoring, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet MPM - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1707030006 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Admeasurement Monitoring, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet MPM - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 204763620 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Admeasurement Monitoring, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet MPM - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 58561997 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Style Description, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet SDM - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 3865464316 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Style Description, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet SDM - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 3621655822 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Style Description, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet SDM - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 4094113512 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion Planning, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Planning - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1197929281 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion Planning, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Planning - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1455654295 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion Planning, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Planning - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1907888989 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN General Planning, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet Gen-Plan - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2846101996 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN General Planning, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet Gen-Plan - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 785126014 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN General Planning, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet Gen-Plan - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1788195345 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Master Data Planning, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet MDA-Plan - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2930200912 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Master Data Planning, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet MDA-Plan - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1455092370 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Master Data Planning, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet MDA-Plan - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 474299395 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion Pricing, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Pricing - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2061822934 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion Pricing, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Pricing - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1066075140 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion Pricing, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Pricing - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 155579176 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Currency Plan, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet CurrPlan - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 3676009729 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Currency Plan, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet CurrPlan - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 3880832727 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Currency Plan, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet CurrPlan - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2061093470 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion Purchase, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Purchase - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1758360675 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion Purchase, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Purchase - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1556358989 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion Purchase, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Purchase - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 215724648 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN General Purchase, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet Gen-Purch - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2959645377 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN General Purchase, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet Gen-Purch - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1872232727 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN General Purchase, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet Gen-Purch - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2575311668 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Master Data Purchase, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet MDA-Purch - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 769680541 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Master Data Purchase, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet MDA-Purch - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2715138947 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Master Data Purchase, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet MDA-Purch - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1204093736 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Order Proposal, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet ORP - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 718865665 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Order Proposal, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet ORP - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 634379991 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Order Proposal, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet ORP - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2484425935 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Component Providing, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet POC - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 16793442 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Component Providing, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet POC - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 4101262064 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Component Providing, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet POC - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 813587906 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Purchase Order, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet POP - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 433314775 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Purchase Order, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet POP - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1139904081 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Purchase Order, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet POP - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 343047487 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Purchase Order Split, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet POS - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1651026802 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Purchase Order Split, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet POS - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 3989256960 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Purchase Order Split, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet POS - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1851272402 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion Retail, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Retail - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1093128967 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion Retail, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Retail - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2374437057 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion Retail, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Retail - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 262441193 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN General Retail, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet Gen-Retail - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 536671160 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN General Retail, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet Gen-Retail - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 358779626 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN General Retail, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet Gen-Retail - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 420192761 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Item Request, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet IRE - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2137683240 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Item Request, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet IRE - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 125641690 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Item Request, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet IRE - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1426222662 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Store Distribution, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet LSD - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 996030331 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Store Distribution, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet LSD - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 924326933 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Store Distribution, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet LSD - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1871385709 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN NOS Replenishment, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet NOS - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 954260572 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN NOS Replenishment, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet NOS - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1139512238 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN NOS Replenishment, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet NOS - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2993168238 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Pullback Instruction, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet PBI - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 3234033171 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Pullback Instruction, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet PBI - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 3250488573 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Pullback Instruction, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet PBI - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 726700085 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Pullback Store, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet PBP - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 3870478676 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Pullback Store, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet PBP - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2418038006 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Pullback Store, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet PBP - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2369195450 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Price Management, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet PRM - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 849852639 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Price Management, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet PRM - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 623927401 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Price Management, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet PRM - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2594485591 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Price Notification, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet PRN - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 404120986 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Price Notification, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet PRN - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1428595864 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Price Notification, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet PRN - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 3729189025 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Restacking Instruction, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet REI - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 463936832 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Restacking Instruction, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet REI - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1851649346 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Restacking Instruction, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet REI - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 4270863482 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Restacking Store, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet REP - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2957640479 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Restacking Store, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet REP - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 3226349353 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Restacking Store, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet REP - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 787811482 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Store Manager, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet StoreMgr - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 844059903 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Store Manager, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet StoreMgr - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 3295934025 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Store Manager, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet StoreMgr - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 138002252 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Agent Commission, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet ACC - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2323999493 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Agent Commission, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet ACC - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2335060027 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Agent Commission, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet ACC - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1279576720 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Sales Bonus, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet Bonus - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 3444524057 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Sales Bonus, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet Bonus - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 137293727 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Sales Bonus, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet Bonus - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 140453897 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Collective Invoice, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet CIL - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 3340692888 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Collective Invoice, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet CIL - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1679106826 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Collective Invoice, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet CIL - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1052494459 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion Sales, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Sales - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1193438622 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion Sales, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Sales - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1168715004 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion Sales, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Sales - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 182049692 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN General Sales, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet Gen-Sales - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 721110261 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN General Sales, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet Gen-Sales - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1617052651 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN General Sales, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet Gen-Sales - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2003501163 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Gratification, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet Grat - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 373441070 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Gratification, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet Grat - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2469034508 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Gratification, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet Grat - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 947947904 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Master Data Sales, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet MDA-Sales - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 4144036585 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Master Data Sales, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet MDA-Sales - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 3224203183 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Master Data Sales, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet MDA-Sales - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1879788595 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Picking Proposal, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet PPP - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1066690086 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Picking Proposal, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet PPP - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1926082196 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Picking Proposal, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet PPP - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 189054083 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Sales Order Distribution, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet SOD - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1173200982 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Sales Order Distribution, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet SOD - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 780829828 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Sales Order Distribution, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet SOD - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 3256327183 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Sales Order, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet SOP - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1686496546 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Sales Order, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet SOP - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2020510512 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Sales Order, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet SOP - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 528649924 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion Warehouse, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Whse - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2927240653 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion Warehouse, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Whse - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1935116595 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-terna Fashion Warehouse, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Whse - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 3450771619 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Freight Document, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FRD - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 401184310 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Freight Document, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FRD - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 3341793444 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Freight Document, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FRD - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 417082875 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Gen. Warehouse, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet Gen-Whse - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 4107681054 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Gen. Warehouse, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet Gen-Whse - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 533303420 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Gen. Warehouse, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet Gen-Whse - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 3067735707 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Log. Correction, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet LOC - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 251183998 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Log. Correction, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet LOC - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 3142379548 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Log. Correction, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet LOC - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1829823019 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Label Print, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet LPT - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1875708782 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Label Print, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet LPT - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2295356364 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Label Print, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet LPT - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 3467548895 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Master Data Whse., Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet MDA-Whse - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2330176722 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Master Data Whse., Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet MDA-Whse - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2076460448 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Master Data Whse., View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet MDA-Whse - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1601416255 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN MDE, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet PMDE - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 340456050 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN MDE, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet PMDE - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 952658432 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN MDE, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet PMDE - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2270929028 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Package Preacqu., Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet PPA - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 680858125 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Package Preacqu., Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet PPA - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1534327283 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Package Preacqu., View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet PPA - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 323184106 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Quality Check, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet QAG - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1149939823 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Quality Check, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet QAG - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 3593361465 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Quality Check, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet QAG - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2110508972 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Scan Check, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet ScanCheck - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1083866277 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Scan Check, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet ScanCheck - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 3565236123 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Scan Check, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet ScanCheck - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2108081354 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Warehouse Activity, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet WhseAct - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 3936787599 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Warehouse Activity, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet WhseAct - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1083291417 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Warehouse Activity, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet WhseAct - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 4039114818 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Receipt Book, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet WRB - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2167439959 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Receipt Book, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet WRB - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 70463697 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Receipt Book, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet WRB - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2961466145 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Deficiency, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet WRC - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2554289088 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Deficiency, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet WRC - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1083926466 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Deficiency, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet WRC - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 3840348276 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Whse. Receipt, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet WRT - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 3390301533 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Whse. Receipt, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet WRT - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2537861059 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Whse. Receipt, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet WRT - View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 4257998459 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Whse. Shipment, Edit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet WST - Edit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2316691870 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Whse. Shipment, Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet WST - Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 79251708 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Whse. Shipment, View</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet WST - View - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 330645277 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Accessories</source>
@@ -38847,6 +40653,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Over-Receipt Percent Handling - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 3778302012 - Field 3923875520 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the number of days for overdue tolerance.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Overdue Tolerance Days - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 3778302012 - Field 3923875520 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Overdue Tolerance Days</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Overdue Tolerance Days - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 3778302012 - Field 646712444 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies if Warehouse Shipment posting will overwrite External Document No. on Sales Order.</source>
           <target state="translated">Gibt an, ob beim Buchen des Warenausgangs die externe Belegnr. im Verkaufsauftrag überschrieben werden soll.</target>
@@ -39440,6 +41258,18 @@
           <target state="translated">Kein Update von Adressinformationen auf Verkaufsrechnung aus der Verkaufslieferung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Skip update address on Sls Inv - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3778302012 - Field 259926718 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies if the Credit Limit will be skipped in Warehouse Shipments.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Skip Whse. Ship. Credit Limit - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 3778302012 - Field 259926718 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Skip Warehouse Shipment Credit Limit</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Skip Whse. Ship. Credit Limit - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3778302012 - Field 1991071364 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Source for the Colour Description.</source>
@@ -45369,6 +47199,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN DESADV Header - Field File Name - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2664737822 - Field 2673833654 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the archived File Name.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN DESADV Header - Field File Name (Archive) - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2664737822 - Field 2673833654 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>File Name (Archive)</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN DESADV Header - Field File Name (Archive) - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 2664737822 - Field 8891511 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the GLN Participant Name.</source>
           <target state="translated">Gibt 'GLN Teilnehmer Name' an.</target>
@@ -45710,6 +47552,18 @@
           <target state="translated">Datei Name</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN DESADV Header Arch - Field File Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 483432574 - Field 2673833654 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the archived File Name.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN DESADV Header Arch - Field File Name (Archive) - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 483432574 - Field 2673833654 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>File Name (Archive)</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN DESADV Header Arch - Field File Name (Archive) - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 483432574 - Field 8891511 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the GLN Participant Name.</source>
@@ -48345,6 +50199,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN INVOIC Header - Field File Name - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2424822449 - Field 2673833654 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the archived File Name.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN INVOIC Header - Field File Name (Archive) - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2424822449 - Field 2673833654 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>File Name (Archive)</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN INVOIC Header - Field File Name (Archive) - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 2424822449 - Field 4016795736 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the GLN of the consignee.</source>
           <target state="translated">Gibt die GLN des Empfängers an.</target>
@@ -49610,6 +51476,18 @@
           <target state="translated">Datei Name</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN INVOIC Header Arch - Field File Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 399479801 - Field 2673833654 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the archived File Name.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN INVOIC Header Arch - Field File Name (Archive) - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 399479801 - Field 2673833654 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>File Name (Archive)</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN INVOIC Header Arch - Field File Name (Archive) - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 399479801 - Field 4016795736 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the GLN of the consignee.</source>
@@ -52911,6 +54789,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN INVRPT Header - Field File Name - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 4040560584 - Field 2673833654 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the archived File Name.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN INVRPT Header - Field File Name (Archive) - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 4040560584 - Field 2673833654 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>File Name (Archive)</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN INVRPT Header - Field File Name (Archive) - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 4040560584 - Field 3035983172 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the GLN Location.</source>
           <target state="translated">Gibt 'GLN Lagernummer/Filiale' an.</target>
@@ -53822,6 +55712,18 @@
           <target state="translated">Datei Name</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN INVRPT Header Arch - Field File Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 268086264 - Field 2673833654 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the archived File Name.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN INVRPT Header Arch - Field File Name (Archive) - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 268086264 - Field 2673833654 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>File Name (Archive)</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN INVRPT Header Arch - Field File Name (Archive) - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 268086264 - Field 3035983172 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the GLN Location.</source>
@@ -55671,6 +57573,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN ORDERS Header - Field File Name - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 3741917858 - Field 2673833654 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the archived File Name.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN ORDERS Header - Field File Name (Archive) - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 3741917858 - Field 2673833654 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>File Name (Archive)</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN ORDERS Header - Field File Name (Archive) - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 3741917858 - Field 2107865006 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the First Delivery Date.</source>
           <target state="translated">Gibt 'Lieferdatum von' an.</target>
@@ -56456,6 +58370,18 @@
           <target state="translated">Datei Name</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN ORDERS Header Arch - Field File Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 743296434 - Field 2673833654 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the archived File Name.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN ORDERS Header Arch - Field File Name (Archive) - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 743296434 - Field 2673833654 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>File Name (Archive)</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN ORDERS Header Arch - Field File Name (Archive) - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 743296434 - Field 2107865006 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the First Delivery Date.</source>
@@ -58041,6 +59967,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN ORDRSP Hdr Archive - Field File Name - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 1045053644 - Field 2673833654 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the archived File Name.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN ORDRSP Hdr Archive - Field File Name (Archive) - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 1045053644 - Field 2673833654 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>File Name (Archive)</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN ORDRSP Hdr Archive - Field File Name (Archive) - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 1045053644 - Field 8891511 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the GLN Participant Name.</source>
           <target state="translated">Gibt 'GLN Teilnehmer Name' an.</target>
@@ -58460,6 +60398,18 @@
           <target state="translated">Datei Name</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN ORDRSP Header - Field File Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1541018733 - Field 2673833654 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the archived File Name.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN ORDRSP Header - Field File Name (Archive) - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 1541018733 - Field 2673833654 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>File Name (Archive)</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN ORDRSP Header - Field File Name (Archive) - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1541018733 - Field 8891511 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the GLN Participant Name.</source>
@@ -60164,6 +62114,18 @@
           <target state="translated">Datei Name</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN PRICAT Header - Field File Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1061730010 - Field 2673833654 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the archived File Name.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN PRICAT Header - Field File Name (Archive) - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 1061730010 - Field 2673833654 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>File Name (Archive)</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN PRICAT Header - Field File Name (Archive) - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1061730010 - Field 8891511 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the GLN Participant Name.</source>
@@ -63501,6 +65463,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN REMADV Header - Field File Name - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 3648154742 - Field 2673833654 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the archived File Name.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN REMADV Header - Field File Name (Archive) - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 3648154742 - Field 2673833654 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>File Name (Archive)</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN REMADV Header - Field File Name (Archive) - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 3648154742 - Field 2915771342 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies if the document has an error.</source>
           <target state="translated">Gibt an, ob das Dokument einen Fehler hat.</target>
@@ -63890,6 +65864,18 @@
           <target state="translated">Datei Name</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN REMADV Header Arch - Field File Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2356077766 - Field 2673833654 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the archived File Name.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN REMADV Header Arch - Field File Name (Archive) - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2356077766 - Field 2673833654 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>File Name (Archive)</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN REMADV Header Arch - Field File Name (Archive) - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2356077766 - Field 2915771342 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies if the document has an error.</source>
@@ -66441,6 +68427,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN SLSRPT Header - Field File Name - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 642805899 - Field 2673833654 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the archived File Name.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN SLSRPT Header - Field File Name (Archive) - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 642805899 - Field 2673833654 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>File Name (Archive)</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN SLSRPT Header - Field File Name (Archive) - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 642805899 - Field 1307361489 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the GLN Receiver/Supplier.</source>
           <target state="translated">Gibt 'GLN Nachrichtenempfänger/Lieferant' an.</target>
@@ -66968,6 +68966,18 @@
           <target state="translated">Datei Name</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN SLSRPT Header Arch - Field File Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3990956019 - Field 2673833654 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the archived File Name.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN SLSRPT Header Arch - Field File Name (Archive) - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 3990956019 - Field 2673833654 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>File Name (Archive)</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN SLSRPT Header Arch - Field File Name (Archive) - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3990956019 - Field 1307361489 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the GLN Receiver/Supplier.</source>
@@ -103112,6 +105122,18 @@
           <target state="translated">Fixes Warenausg.-Datum</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Picking Proposal Presel - Field Fixed Shipment Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1196892077 - Field 3091335207 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies wheather the order is a block order.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Picking Proposal Presel - Field Is Block Order - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 1196892077 - Field 3091335207 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Is Block Order</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Picking Proposal Presel - Field Is Block Order - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1196892077 - Field 3320823955 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Line No.</source>
@@ -153483,6 +155505,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN C5760WhsePostRc Man EH - Method Transfer2Quality - NamedType PostTransferQmLbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 3660913634 - Method 556695862 - NamedType 2648551152" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cannot combine Warehouse Shipment Lines with different Bill-to Customers.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN C5991SalesWhseMgtEH - Method OnBeforeCreateShptLineFromSalesLine_FN - NamedType DifferentBillToCustomerErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 361354175 - Method 48937015 - NamedType 2264066070" size-unit="char" translate="yes" xml:space="preserve">
           <source>Calculate Deviances #1#</source>
           <target state="translated">Berechne Inventurdifferenzen #1#</target>
@@ -155679,6 +157707,12 @@
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Document Search Mgt. - Method InsertSalesHeader - NamedType OrderLbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 600129594 - Method 3617335619 - NamedType 3147443593" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Tariff No. on Item must be filled for International shipment.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN DPD Ship. Lbl. EH - Method OnBeforeCheckTariffNo - NamedType EmptyTariffNoErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 3571816070 - Method 578564344 - NamedType 1687821319" size-unit="char" translate="yes" xml:space="preserve">
           <source>Export Archive</source>
           <target state="translated">Exportarchiv</target>
@@ -156662,6 +158696,12 @@
           <target state="translated">Bitte wählen Sie einen Anhangstyp im nächsten Fenster aus.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN FNDoc DragDrop Mgt - Method FinalizeTransfer - NamedType ChooseAttachmentCnfrmLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1646361192 - Method 2106125587 - NamedType 4229405739" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Please choose an attachment type for %1.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2">%1 = File Name</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN FNDoc DragDrop Mgt - Method FinalizeTransfer - NamedType DocTypeAssgPageCaptionLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 1758986123 - Method 3928314959 - NamedType 8208827" size-unit="char" translate="yes" xml:space="preserve">
           <source>Not all packages of posted warehouse shipment %1 were added to a packing list.\\Packing list: %2 packages \Posted warehouse shipment: %3 packages.</source>
@@ -279125,7 +281165,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 404780465 - Field 2171199192 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3276313895">
           <source>Specifies the number of Size Runs.</source>
-          <target state="translated">Gibt die Anzahl der grÃ ¶ ÃŸer an.</target>
+          <target state="translated">Gibt die Anzahl der Größen an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Ext - Field BET FN No Of Size Runs - Property ToolTip</note>
         </trans-unit>
@@ -283077,6 +285117,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Posted Whse Shpt Ln Ext - Field BET FN Amount LCY - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 3286997433 - Field 2382445255 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 566711204">
+          <source>Specifies the Bill-to Customer No.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Posted Whse Shpt Ln Ext - Field BET FN Bill-to Customer No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3286997433 - Field 2382445255 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 566711204">
+          <source>Bill-to Customer No.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Posted Whse Shpt Ln Ext - Field BET FN Bill-to Customer No. - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 3286997433 - Field 1805367693 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 566711204">
           <source>Specifies the Colour.</source>
           <target state="translated">Gibt 'Farbe' an.</target>
@@ -284600,6 +286652,18 @@
           <target state="translated">Zuteilungsbelegnr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Pstd Whse Shpt Hdr Ext - Field BET FN Allocation Document No - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 52841523 - Field 2382445255 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2260220107">
+          <source>Specifies the Bill-to Customer No.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Pstd Whse Shpt Hdr Ext - Field BET FN Bill-to Customer No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 52841523 - Field 2382445255 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2260220107">
+          <source>Bill-to Customer No.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Pstd Whse Shpt Hdr Ext - Field BET FN Bill-to Customer No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 52841523 - Field 421997702 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2260220107">
           <source>Specifies if the Charge is forwarded.</source>
@@ -302289,6 +304353,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Warehouse Rcpt Ln Ext - Field BET FN Whse. Rcpt. Freight No. - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 153021690 - Field 2382445255 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4046090368">
+          <source>Specifies the Bill-to Customer No.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Warehouse Request Ext - Field BET FN Bill-to Customer No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 153021690 - Field 2382445255 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4046090368">
+          <source>Bill-to Customer No.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Warehouse Request Ext - Field BET FN Bill-to Customer No. - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 153021690 - Field 3405940291 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4046090368">
           <source>Currency Code</source>
           <target state="translated">Währungscode</target>
@@ -302354,6 +304430,18 @@
           <target state="translated">Zuteilungsbelegnr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Warehouse Shpt Hdr Ext - Field BET FN Allocation Document No - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 988468914 - Field 2382445255 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3880947038">
+          <source>Specifies the Bill-to Customer No.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Warehouse Shpt Hdr Ext - Field BET FN Bill-to Customer No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 988468914 - Field 2382445255 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3880947038">
+          <source>Bill-to Customer No.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Warehouse Shpt Hdr Ext - Field BET FN Bill-to Customer No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 988468914 - Field 336206365 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3880947038">
           <source>Specifies if the warehouse shipment is blocked.</source>
@@ -303122,6 +305210,18 @@
           <target state="translated">Zugewiesene Benutzer-ID</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Warehouse Shpt Ln Ext - Field BET FN Assigned User ID - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3684013694 - Field 2382445255 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3659122181">
+          <source>Specifies the Bill-to Customer No.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Warehouse Shpt Ln Ext - Field BET FN Bill-to Customer No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3684013694 - Field 2382445255 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3659122181">
+          <source>Bill-to Customer No.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Warehouse Shpt Ln Ext - Field BET FN Bill-to Customer No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 3684013694 - Field 1805367693 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3659122181">
           <source>Specifies the Colour.</source>
