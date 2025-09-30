@@ -346,6 +346,12 @@ codeunit 5407534 "BET FN Upgrade Management"
             UpgradeBETFNLotWithSourceNo();
             UpgradeTagMgt.SetUpgradeTag(GetUpgradeBETFNLotTag());
         end;
+
+        // Switch to Modern EDI General Implementation
+        if not UpgradeTagMgt.HasUpgradeTag(GetModernEDIGeneralTag()) then begin
+            CreateModernEDIGeneralFeature();
+            UpgradeTagMgt.SetUpgradeTag(GetModernEDIGeneralTag());
+        end;
     end;
 
     #region MoveBrandPictures
@@ -2288,7 +2294,7 @@ codeunit 5407534 "BET FN Upgrade Management"
 
     #endregion  UpgradeParticipantSourceTypeToEnum
 
-
+    #region ConsignmentLocationField
     local procedure GetConsignmentLocationTag(): Code[250]
     begin
         // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
@@ -2309,6 +2315,25 @@ codeunit 5407534 "BET FN Upgrade Management"
                 end
             until Customer.Next() = 0;
     end;
+    #endregion ConsignmentLocationField
+
+    #region ModernEDIGeneral
+    local procedure CreateModernEDIGeneralFeature()
+    var
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+    begin
+        BETFNFeatureKeyMgt.CreateModernEDIGeneralFeatureKey();
+    end;
+
+    local procedure GetModernEDIGeneralTag(): Code[50]
+    var
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+    begin
+        // #38743-ModernEDIGeneralFeature
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit(BETFNFeatureKeyMgt.GetModernEDIGeneralFeatureKey());
+    end;
+    #endregion ModernEDIGeneral
 
     local procedure GetEANToItemReferenceTag(): Code[250]
     begin

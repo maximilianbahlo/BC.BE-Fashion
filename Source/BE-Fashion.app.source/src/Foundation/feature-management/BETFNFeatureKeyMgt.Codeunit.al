@@ -11,6 +11,7 @@ codeunit 5079386 "BET FN Feature Key Mgt"
         PurchasingBlockedLbl: Label 'Be-Fashion-32748-PurchasingBlocked-20250204', Locked = true;
         ShippingStationLbl: Label 'Be-Fashion-5407509-ShippingStation-20250214', Locked = true;
         EDIPartnerAllocationTypeEnumLbl: Label 'Be-Fashion-37881-EDIPtnrAllocTypeEnum-20250409', Locked = true;
+        ModernEDIGeneralLbl: Label 'Be-Fashion-38743-ModernEDIGeneral-20250703', Locked = true;
 
     #region [enabled functions]
     procedure IsCronusWhseShipmentPostingEnabled() FeatureEnabled: Boolean;
@@ -53,6 +54,12 @@ codeunit 5079386 "BET FN Feature Key Mgt"
     begin
         FeatureEnabled := BETFNFeatureMgtFacade.IsEnabled(GetEDIPtnrAllocTypeEnumFeatureKey());
         OnIsEDIPtnrAllocTypeEnumEnabled(FeatureEnabled); // publisher is used to enable feature in test codeunits
+    end;
+
+    internal procedure IsModernEDIGeneralEnabled() FeatureEnabled: Boolean;
+    begin
+        FeatureEnabled := BETFNFeatureMgtFacade.IsEnabled(GetModernEDIGeneralFeatureKey());
+        OnIsModernEDIGeneralEnabled(FeatureEnabled); // publisher is used to enable feature in test codeunits
     end;
 
     #endregion [enabled functions]
@@ -197,6 +204,24 @@ codeunit 5079386 "BET FN Feature Key Mgt"
         BETFNFeatureKey.Insert();
     end;
 
+    internal procedure CreateModernEDIGeneralFeatureKey()
+    var
+        BETFNFeatureKey: Record "BET FN Feature Key";
+        FeatureKeyLbl: Text[50];
+    begin
+        FeatureKeyLbl := GetModernEDIGeneralFeatureKey();
+        if BETFNFeatureKey.Get(FeatureKeyLbl) then
+            exit;
+        BETFNFeatureKey.Init();
+        BETFNFeatureKey.ID := FeatureKeyLbl;
+        BETFNFeatureKey.Enabled := Enum::"BET FN Feature Key Status"::Disabled;
+        BETFNFeatureKey.Description := 'Activate Modern EDI General implementation.';
+        BETFNFeatureKey."Learn More Link" := 'https://dev.azure.com/BE-terna-Development/BC%20DACH/_workitems/edit/38743/';
+        BETFNFeatureKey."Is One Way" := false; //TODO: Change to true when upgrade is implemented
+        BETFNFeatureKey."Data Update Required" := false;
+        BETFNFeatureKey.Insert();
+    end;
+
     #endregion
 
     #region [get feature key functions]
@@ -234,6 +259,12 @@ codeunit 5079386 "BET FN Feature Key Mgt"
     begin
         exit(this.EDIPartnerAllocationTypeEnumLbl);
     end;
+
+    internal procedure GetModernEDIGeneralFeatureKey(): Text[50]
+    begin
+        exit(this.ModernEDIGeneralLbl);
+    end;
+
     #endregion [get feature key functions]
 
     #region [handle feature enable/disable confirmed]
@@ -264,6 +295,8 @@ codeunit 5079386 "BET FN Feature Key Mgt"
                 this.ShowShippingStationHint();
             this.EDIPartnerAllocationTypeEnumLbl:
                 this.EDIPtnrAllocTypeEnumUpgrade();
+            this.ModernEDIGeneralLbl:
+                this.ModernEDIGeneralUpgrade();
         end;
     end;
 
@@ -613,6 +646,15 @@ codeunit 5079386 "BET FN Feature Key Mgt"
             BETFNEDIPtnrProdGrConvNew.Insert();
         until BETFNEDIPtnrProdGrConvOld.Next() = 0;
     end;
+
+    local procedure ModernEDIGeneralUpgrade()
+    var
+    begin
+        //TODO: Implement Modern EDI General Upgrade
+        // This is a placeholder for the upgrade logic.
+        LogMessage('ModernEDIGeneralUpgrade', 'Modern EDI General Upgrade is not yet implemented.', Verbosity::Normal, DataClassification::SystemMetadata, TelemetryScope::All, '', '', '', '');
+    end;
+
     #region [publisher]
     [IntegrationEvent(false, false)]
     local procedure OnIsCronusWhseShipmentPostingEnabled(var Result: Boolean)
@@ -657,6 +699,11 @@ codeunit 5079386 "BET FN Feature Key Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnIsEDIPtnrAllocTypeEnumEnabled(var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnIsModernEDIGeneralEnabled(var IsHandled: Boolean)
     begin
     end;
     #endregion [publisher]

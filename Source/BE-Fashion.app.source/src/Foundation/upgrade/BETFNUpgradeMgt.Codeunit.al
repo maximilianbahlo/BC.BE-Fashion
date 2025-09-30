@@ -1932,7 +1932,6 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     end;
     #endregion EDIPtnrAllocTypeEnumChange
 
-
     #region UpgradeOUTProcessingTypeOptionsToEnum
 
     [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
