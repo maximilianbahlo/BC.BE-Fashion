@@ -533,8 +533,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         RestFieldRef_LFR: FieldRef;
         QtyHold_L: Decimal;
         QtyInventory_L: Decimal;
-        Summary_L: array[30] of Decimal;
-        Field_L: Integer;
+        Summary_L: array[40] of Decimal;
         i: Integer;
         NotEnoughInventoryErr: Label 'Not enough inventory.';
         TempQtyTxt_L: Text;
@@ -597,17 +596,15 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                         RestLine_LT."Packing Units" := RestLine_LT."Packing Units" - BranchLine_LT."Packing Units";
 
                         BranchRecordRef_LRR.GetTable(BranchLine_LT);
-                        for i := 1 to 30 do begin
+                        for i := BranchLine_LT.FieldNo("Field 1") to BranchLine_LT.FieldNo("Field 40") do begin
                             Clear(TempQtyTxt_L);
                             Clear(QtyHold_L);
 
-                            Field_L := i + 199;
-
-                            BranchFieldRef_LFR := BranchRecordRef_LRR.Field(Field_L);
+                            BranchFieldRef_LFR := BranchRecordRef_LRR.Field(i);
                             TempQtyTxt_L := BranchFieldRef_LFR.Value();
 
                             if Evaluate(QtyHold_L, TempQtyTxt_L) then
-                                Summary_L[i] += QtyHold_L;
+                                Summary_L[i - BranchLine_LT.FieldNo("Field 1") + 1] += QtyHold_L;
                         end;
 
                     until BranchLine_LT.Next() = 0;
@@ -616,16 +613,14 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
 
                     RestRecordRef_LRR.GetTable(RestLine_LT);
 
-                    for i := 1 to 30 do begin
+                    for i := BranchLine_LT.FieldNo("Field 1") to BranchLine_LT.FieldNo("Field 40") do begin
                         Clear(TempQtyTxt_L);
                         Clear(QtyInventory_L);
                         Clear(QtyHold_L);
 
-                        Field_L := i + 199;
-
-                        InvFieldRef_LFR := InvRecordRef_LRR.Field(Field_L);
-                        RestFieldRef_LFR := RestRecordRef_LRR.Field(Field_L);
-                        HoldFieldRef_LFR := HoldRecordRef_LRR.Field(Field_L);
+                        InvFieldRef_LFR := InvRecordRef_LRR.Field(i);
+                        RestFieldRef_LFR := RestRecordRef_LRR.Field(i);
+                        HoldFieldRef_LFR := HoldRecordRef_LRR.Field(i);
 
                         TempQtyTxt_L := InvFieldRef_LFR.Value();
 
@@ -635,8 +630,8 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                             if not Evaluate(QtyHold_L, TempQtyTxt_L) then
                                 QtyHold_L := 0;
 
-                            if (QtyInventory_L - QtyHold_L - Summary_L[i]) >= 0 then
-                                RestFieldRef_LFR.Value := Format(QtyInventory_L - QtyHold_L - Summary_L[i])
+                            if (QtyInventory_L - QtyHold_L - Summary_L[i - BranchLine_LT.FieldNo("Field 1") + 1]) >= 0 then
+                                RestFieldRef_LFR.Value := Format(QtyInventory_L - QtyHold_L - Summary_L[i - BranchLine_LT.FieldNo("Field 1") + 1])
                             else
                                 if QtyInventory_L >= 0 then
                                     Error(NotEnoughInventoryErr);
@@ -744,8 +739,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         BranchQty_L: Decimal;
         "Ranking%_L": Decimal;
         RestQty_L: Decimal;
-        WholeRestQty_L: array[30] of Decimal;
-        Field_L: Integer;
+        WholeRestQty_L: array[40] of Decimal;
         i: Integer;
         RestQtyTxt_L: Text;
     begin
@@ -781,23 +775,21 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
 
                         BranchRecordRef_LRR.GetTable(BranchLine_LT);
 
-                        for i := 1 to 30 do begin
+                        for i := BranchLine_LT.FieldNo("Field 1") to BranchLine_LT.FieldNo("Field 40") do begin
                             Clear(RestQtyTxt_L);
                             Clear(RestQty_L);
                             Clear(BranchQty_L);
 
-                            Field_L := i + 199;
-
-                            BranchFieldRef_LFR := BranchRecordRef_LRR.Field(Field_L);
-                            RestFieldRef_LFR := RestRecordRef_LRR.Field(Field_L);
+                            BranchFieldRef_LFR := BranchRecordRef_LRR.Field(i);
+                            RestFieldRef_LFR := RestRecordRef_LRR.Field(i);
                             RestQtyTxt_L := RestFieldRef_LFR.Value();
 
                             if Evaluate(RestQty_L, RestQtyTxt_L) then begin
                                 if First_L then
-                                    WholeRestQty_L[i] := RestQty_L;
+                                    WholeRestQty_L[i - BranchLine_LT.FieldNo("Field 1") + 1] := RestQty_L;
 
-                                if WholeRestQty_L[i] > 0 then begin
-                                    BranchQty_L := Round(WholeRestQty_L[i] * ("Ranking%_L" / 100), 1, '<');
+                                if WholeRestQty_L[i - BranchLine_LT.FieldNo("Field 1") + 1] > 0 then begin
+                                    BranchQty_L := Round(WholeRestQty_L[i - BranchLine_LT.FieldNo("Field 1") + 1] * ("Ranking%_L" / 100), 1, '<');
                                     if BranchQty_L > 0 then
                                         BranchFieldRef_LFR.Value := Format(BranchQty_L);
 
