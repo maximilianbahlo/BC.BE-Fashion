@@ -352,6 +352,12 @@ codeunit 5407534 "BET FN Upgrade Management"
             CreateModernEDIGeneralFeature();
             UpgradeTagMgt.SetUpgradeTag(GetModernEDIGeneralTag());
         end;
+
+        // Upgrade Order Correction Line and Archive field "Substitute Item Description" to "Substitute Item Descr." (length 50 to 100)
+        if not UpgradeTagMgt.HasUpgradeTag(GetOrderCorrSubstItemDescrTag()) then begin
+            UpgradeOrderCorrSubstItemDescr();
+            UpgradeTagMgt.SetUpgradeTag(GetOrderCorrSubstItemDescrTag());
+        end;
     end;
 
     #region MoveBrandPictures
@@ -2838,6 +2844,30 @@ codeunit 5407534 "BET FN Upgrade Management"
 
     end;
 
+    #region Upgrade Order Correction Substitution Item Description
+    local procedure GetOrderCorrSubstItemDescrTag(): Code[250]
+    begin
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('Be-Fashion-39632-UpgradeBETFNOrderCorrSubstItemDescrTag-20250905');
+    end;
+
+    local procedure UpgradeOrderCorrSubstItemDescr()
+    var
+        BETFNPostingOrderCorLn: Record "BET FN Posting Order Cor Ln";
+        BETFNOrderCorrectionLine: Record "BET FN Order Correction Line";
+        dt, dt2 : DataTransfer;
+    begin
+        dt.SetTables(Database::"BET FN Posting Order Cor Ln", Database::"BET FN Posting Order Cor Ln");
+        dt.AddFieldValue(BETFNPostingOrderCorLn.FieldNo("Substitute Item Description"), BETFNPostingOrderCorLn.FieldNo("Substitute Item Descr."));
+        dt.CopyFields();
+
+        dt2.SetTables(Database::"BET FN Order Correction Line", Database::"BET FN Order Correction Line");
+        dt2.AddFieldValue(BETFNOrderCorrectionLine.FieldNo("Substitute Item Description"), BETFNOrderCorrectionLine.FieldNo("Substitute Item Descr."));
+        dt2.CopyFields();
+    end;
+
+    #endregion
+
     #region Upgrade BET FN Lot
     local procedure GetUpgradeBETFNLotTag(): Code[250]
     begin
@@ -2925,5 +2955,6 @@ codeunit 5407534 "BET FN Upgrade Management"
         PerCompanyUpgradeTags.Add(GetUpgradeBETFNEmailDocumentEntryTag());
         PerCompanyUpgradeTags.Add(GetReturnTypesToEnumTag());
         PerCompanyUpgradeTags.Add(GetUpgradeBETFNLotTag());
+        PerCompanyUpgradeTags.Add(GetOrderCorrSubstItemDescrTag());
     end;
 }

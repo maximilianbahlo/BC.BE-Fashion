@@ -238,7 +238,7 @@ codeunit 5079261 "BET FN Order Correction Mgt"
                 CorrectionDocInfoBuffer_PT."Substitute Colour" := OrderCorrectionLine_PT."Substitute Colour";
                 CorrectionDocInfoBuffer_PT."Substitute Size Run" := OrderCorrectionLine_PT."Substitute Size Run";
                 CorrectionDocInfoBuffer_PT."Substitute Size" := OrderCorrectionLine_PT."Substitute Size";
-                CorrectionDocInfoBuffer_PT."Substitute Description" := OrderCorrectionLine_PT."Substitute Item Description";
+                CorrectionDocInfoBuffer_PT."Substitute Description" := OrderCorrectionLine_PT."Substitute Item Descr.";
                 CorrectionDocInfoBuffer_PT."Substitute Description 2" := '';
                 CorrectionDocInfoBuffer_PT."Substitute Colour Description" := OrderCorrectionLine_PT."Substitute Colour Description";
                 CorrectionDocInfoBuffer_PT."New Shipment Date" := OrderCorrectionLine_PT."New Shipment Date";
@@ -768,7 +768,7 @@ codeunit 5079261 "BET FN Order Correction Mgt"
         PostOrderCorrectionEntry_LT."Substitute Size Run" := OrderCorrectionLine_PT."Substitute Size Run";
         PostOrderCorrectionEntry_LT."Substitute Size" := OrderCorrectionLine_PT."Substitute Size";
         PostOrderCorrectionEntry_LT."Substitute Variant Code" := OrderCorrectionLine_PT."Substitute Variant Code";
-        PostOrderCorrectionEntry_LT."Substitute Item Description" := OrderCorrectionLine_PT."Substitute Item Description";
+        PostOrderCorrectionEntry_LT."Substitute Item Description" := OrderCorrectionLine_PT."Substitute Item Descr.";
         PostOrderCorrectionEntry_LT."Posted Corr. Document No." := PostedDocumentNo_P;
         PostOrderCorrectionEntry_LT."Posted Corr. Document Line No." := OrderCorrectionLine_PT."Line No.";
         PostOrderCorrectionEntry_LT."Source Document Table No." := DocumentTableNo_P;

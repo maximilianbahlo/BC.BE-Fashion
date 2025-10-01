@@ -156,10 +156,10 @@ table 5079262 "BET FN Order Correction Line"
 
 
                 if Item_LT.Get("Substitute Item No.") then begin
-                    "Substitute Item Description" := Item_LT.Description;
+                    "Substitute Item Descr." := Item_LT.Description;
                     "Substitute Item No. 2" := Item_LT."No. 2";
                 end else begin
-                    "Substitute Item Description" := '';
+                    "Substitute Item Descr." := '';
                     "Substitute Item No. 2" := '';
                 end;
             end;
@@ -332,6 +332,13 @@ table 5079262 "BET FN Order Correction Line"
             end;
         }
         field(42; "Substitute Item Description"; Text[100])
+        {
+            Caption = 'Substitute Item Description';
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Replaced by field "Substitute Item Descr."';
+            ObsoleteTag = '26.5';
+        }
+        field(43; "Substitute Item Descr."; Text[100])
         {
             Caption = 'Substitute Item Description';
         }

@@ -135,6 +135,13 @@ table 5079309 "BET FN Posting Order Cor Ln"
         field(42; "Substitute Item Description"; Text[50])
         {
             Caption = 'Substitute Item Description';
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Replaced by field "Substitute Item Descr."';
+            ObsoleteTag = '26.5';
+        }
+        field(43; "Substitute Item Descr."; Text[100])
+        {
+            Caption = 'Substitute Item Description';
         }
         field(45; "No. of Correction Entries"; Integer)
         {
