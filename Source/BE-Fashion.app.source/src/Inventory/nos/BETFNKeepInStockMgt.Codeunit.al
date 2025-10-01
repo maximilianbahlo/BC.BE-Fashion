@@ -83,14 +83,16 @@ codeunit 5079229 "BET FN Keep In Stock Mgt"
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         LocationCode_L: Code[10];
         IsHandled: Boolean;
+        LocationNotAvailableLbl: Label 'Keep In Stock quantities were not created because neither a Transfer Customer location nor a Shadow Location is available.';
     begin
         IsHandled := false;
         OnBeforeCreateKeepInStockQtyFromSalesOrder(SalesHeader_PT, DoNotDeleteExistingKeepInStockQty_P, IsHandled);
         if IsHandled then
             exit;
-        if not SalesHeader_PT."BET FN Transfer Customer" and not SalesHeader_PT."BET FN Shadow Loc Customer" then
+        if not SalesHeader_PT."BET FN Transfer Customer" and not SalesHeader_PT."BET FN Shadow Loc Customer" then begin
+            Message(LocationNotAvailableLbl);
             exit;
-
+        end;
         Clear(LocationCode_L);
         if SalesHeader_PT."BET FN Transfer Customer" then begin
             SalesHeader_PT.TestField("BET FN Transfer Cust Loc Code");
