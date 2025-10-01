@@ -930,6 +930,7 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         PurchaseLine."BET FN Agent No" := PurchaseHeader."BET FN Agent No";
         PurchaseLine."BET FN Status" := PurchaseHeader.Status;
         PurchaseLine."BET FN Component Providing D" := PurchaseHeader."BET FN Component Providing D";
+        PurchaseLine."BET FN Shipment Date Ex Work" := PurchaseHeader."BET FN Shipment Date Ex Work";
 
         PurchaseLine."BET FN Purchase Type" := PurchaseHeader."BET FN Purchase Type";
         if PurchaseLine.Type = PurchaseLine.Type::Item then begin
@@ -1700,6 +1701,89 @@ codeunit 5079403 "BET FN Purchase Line Functions"
             ShouldErrorForFindDescription := false;
     end;
 
+    /// <summary>
+    /// CalcLeadTime_FN.
+    /// </summary>
+    /// <param name="PurchaseLine">VAR Record "Purchase Line".</param>
+    /// <param name="FieldNo_P">Integer.</param>
+    procedure CalcLeadTime_FN(var PurchaseLine: Record "Purchase Line"; FieldNo_P: Integer)
+    var
+        IsHandled: Boolean;
+        LeadTimeCalc_L: Text;
+    begin
+        IsHandled := false;
+        OnCalcLeadTimeFN_OnBeforeCalcLeadTimeFN(PurchaseLine, FieldNo_P, IsHandled);
+        if IsHandled then
+            exit;
+
+        case FieldNo_P of
+            PurchaseLine.FieldNo(PurchaseLine."Expected Receipt Date"):
+                if Format(PurchaseLine."Lead Time Calculation") <> '' then
+                    PurchaseLine.Validate(
+                        PurchaseLine."BET FN Shipment Date Ex Work",
+                        CalcDate('-' + Format(PurchaseLine."Lead Time Calculation"), PurchaseLine."Expected Receipt Date"))
+                else
+                    if (PurchaseLine."BET FN Shipment Date Ex Work" = 0D) or
+                       (PurchaseLine."Expected Receipt Date" < PurchaseLine."BET FN Shipment Date Ex Work")
+                    then
+                        PurchaseLine.Validate(
+                            PurchaseLine."BET FN Shipment Date Ex Work",
+                            PurchaseLine."Expected Receipt Date");
+
+            PurchaseLine.FieldNo(PurchaseLine."Lead Time Calculation"),
+            PurchaseLine.FieldNo(PurchaseLine."BET FN Shipment Date Ex Work"):
+                if Format(PurchaseLine."Lead Time Calculation") <> '' then begin
+                    if PurchaseLine."BET FN Shipment Date Ex Work" <> 0D then begin
+                        OnCalcLeadTimeFN_OnBeforeValidateExpectedReceiptDate(PurchaseLine, FieldNo_P, IsHandled);
+                        if not IsHandled then
+                            PurchaseLine.Validate(
+                                PurchaseLine."Expected Receipt Date",
+                                CalcDate(PurchaseLine."Lead Time Calculation", PurchaseLine."BET FN Shipment Date Ex Work"));
+                    end;
+
+                    if (PurchaseLine."BET FN Shipment Date Ex Work" = 0D) and
+                       (PurchaseLine."Expected Receipt Date" <> 0D)
+                    then begin
+                        LeadTimeCalc_L := '-' + Format(PurchaseLine."Lead Time Calculation");
+                        PurchaseLine.Validate(
+                            PurchaseLine."BET FN Shipment Date Ex Work",
+                            CalcDate(LeadTimeCalc_L, PurchaseLine."Expected Receipt Date"));
+                    end;
+                end else
+                    if (PurchaseLine."BET FN Shipment Date Ex Work" > PurchaseLine."Expected Receipt Date") or
+                       (PurchaseLine."Expected Receipt Date" = 0D)
+                    then
+                        PurchaseLine.Validate(
+                            PurchaseLine."Expected Receipt Date",
+                            PurchaseLine."BET FN Shipment Date Ex Work");
+        end;
+    end;
+
+    /// <summary>
+    /// OnAfterValidateExpectedReceiptDate_FN.
+    /// </summary>
+    /// <param name="PurchaseLine_PT">VAR Record "Purchase Line".</param>
+    /// <param name="xPurchaseLine_PT">VAR Record "Purchase Line".</param>
+    /// <param name="CurrFieldNo_P">Integer.</param>
+    procedure OnAfterValidateExpectedReceiptDate_FN(var PurchaseLine_PT: Record "Purchase Line"; var xPurchaseLine_PT: Record "Purchase Line"; CurrFieldNo_P: Integer)
+    begin
+        if (CurrFieldNo_P = PurchaseLine_PT.FieldNo(PurchaseLine_PT."Expected Receipt Date")) and
+        (PurchaseLine_PT."Expected Receipt Date" <> 0D) and (Format(PurchaseLine_PT."Lead Time Calculation") <> '')
+        then
+            CalcLeadTime_FN(PurchaseLine_PT, PurchaseLine_PT.FieldNo(PurchaseLine_PT."Expected Receipt Date"));
+    end;
+    /// <summary>
+    /// OnAfterValidateLeadTimeCalculation_FN.
+    /// </summary>
+    /// <param name="PurchaseLine_PT">VAR Record "Purchase Line".</param>
+    /// <param name="xPurchaseLine_PT">VAR Record "Purchase Line".</param>
+    /// <param name="CurrFieldNo_P">Integer.</param>
+    procedure OnAfterValidateLeadTimeCalculation_FN(var PurchaseLine_PT: Record "Purchase Line"; var xPurchaseLine_PT: Record "Purchase Line"; CurrFieldNo_P: Integer)
+    begin
+        if (CurrFieldNo_P = PurchaseLine_PT.FieldNo(PurchaseLine_PT."Lead Time Calculation")) and (Format(PurchaseLine_PT."Lead Time Calculation") <> '') then
+            CalcLeadTime_FN(PurchaseLine_PT, PurchaseLine_PT.FieldNo(PurchaseLine_PT."Lead Time Calculation"));
+    end;
+
     [Obsolete('#34214 Pending removal - Combined InitRecord_FN + InitHeaderDefaults_FN')]
     [IntegrationEvent(false, false)]
     local procedure OnAfterInitRecord_FN(var PurchaseLine_PT: Record "Purchase Line"; PurchHeader_PT: Record "Purchase Header")
@@ -1733,6 +1817,16 @@ codeunit 5079403 "BET FN Purchase Line Functions"
 
     [IntegrationEvent(false, false)]
     local procedure BETFNOnAfterCancelSelectedLines(PurchaseHeader: Record "Purchase Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCalcLeadTimeFN_OnBeforeCalcLeadTimeFN(var PurchaseLine: Record "Purchase Line"; FieldNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCalcLeadTimeFN_OnBeforeValidateExpectedReceiptDate(var PurchaseLine: Record "Purchase Line"; FieldNo: Integer; var IsHandled: Boolean)
     begin
     end;
 }

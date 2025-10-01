@@ -287,6 +287,17 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
         if not Rec.IsTemporary() then
             // [cronus-object-functions] Get() Gross Sales Price for Expected Receipt Date.
             PurchaseLineFunctions_LC.CalcGrossSalesPriceForExpectedReceiptDate(Rec, xRec);
+
+        PurchaseLineFunctions_LC.OnAfterValidateExpectedReceiptDate_FN(Rec, xRec, CurrFieldNo);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterValidateEvent, "Lead Time Calculation", false, false)]
+    local procedure OnAfterValidateLeadTimeCalculation(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line"; CurrFieldNo: Integer)
+    var
+        PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
+    begin
+        // [cronus-object-functions] Date calculations.
+        PurchaseLineFunctions_LC.OnAfterValidateLeadTimeCalculation_FN(Rec, xRec, CurrFieldNo);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterAssignItemValues, '', false, false)]

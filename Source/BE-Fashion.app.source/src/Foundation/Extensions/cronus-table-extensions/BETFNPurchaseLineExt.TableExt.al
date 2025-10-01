@@ -885,6 +885,13 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             DataClassification = CustomerContent;
             Caption = 'Shipment Date Ex Work';
             ToolTip = 'Specifies the "Shipment Date Ex Work".';
+            trigger OnValidate()
+            var
+                BETFNPurchaseLineFunctions: Codeunit "BET FN Purchase Line Functions";
+            begin
+                if (CurrFieldNo = FieldNo("BET FN Shipment Date Ex Work")) and ("BET FN Shipment Date Ex Work" <> 0D) then
+                    BETFNPurchaseLineFunctions.CalcLeadTime_FN(Rec, FieldNo("BET FN Shipment Date Ex Work"));
+            end;
         }
         field(5079387; "BET FN No 2"; Code[20])
         {
