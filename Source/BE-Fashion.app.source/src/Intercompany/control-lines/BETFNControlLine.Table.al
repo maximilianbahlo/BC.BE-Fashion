@@ -25,427 +25,195 @@ table 5232609 "BET FN Control Line"
             BlankZero = true;
             Caption = 'IC Errors';
             ToolTip = 'Specifies No. of IC Errors.';
-            trigger OnLookup()
-            begin
-                ICInboxTransaction_GT.Reset();
-                ICInboxTransaction_GT.SetRange("BET FN Has Error", true);
 
-                Clear(RecordRef_GTR);
-                RecordRef_GTR.GetTable(ICInboxTransaction_GT);
-                CreateURL(2, Company, 1, Page::"IC Inbox Transactions", Database::"IC Inbox Transaction", RecordRef_GTR);
-            end;
         }
         field(12; "IC Queue"; Integer)
         {
             BlankZero = true;
             Caption = 'IC Queue';
             ToolTip = 'Specifies No. of IC Queues.';
-            trigger OnLookup()
-            begin
-                ICInboxTransaction_GT.Reset();
-                ICInboxTransaction_GT.SetRange("BET FN Has Error", false);
 
-                Clear(RecordRef_GTR);
-                RecordRef_GTR.GetTable(ICInboxTransaction_GT);
-                CreateURL(2, Company, 1, Page::"IC Inbox Transactions", Database::"IC Inbox Transaction", RecordRef_GTR);
-            end;
         }
         field(13; "IC Handled Transactions"; Integer)
         {
             BlankZero = true;
             Caption = 'IC Handled Transactions';
             ToolTip = 'Specifies No. of Handled IC Transactions.';
-            trigger OnLookup()
-            var
-                HandledICInboxTrans_LT: Record "Handled IC Inbox Trans.";
-            begin
-                HandledICInboxTrans_LT.Reset();
-                Clear(RecordRef_GTR);
-                RecordRef_GTR.GetTable(HandledICInboxTrans_LT);
-                CreateURL(2, Company, 1, Page::"Handled IC Inbox Transactions", Database::"Handled IC Inbox Trans.", RecordRef_GTR);
-            end;
+
         }
         field(14; "IC Canceled Transactions"; Integer)
         {
             BlankZero = true;
             Caption = 'IC Canceled Transactions';
+            ToolTip = 'Specifies No. of IC Canceled Transactions';
 
-            trigger OnLookup()
-            begin
-                ICInboxTransaction_GT.Reset();
-                ICInboxTransaction_GT.SetRange("Line Action", ICInboxTransaction_GT."Line Action"::Cancel);
-
-                Clear(RecordRef_GTR);
-                RecordRef_GTR.GetTable(ICInboxTransaction_GT);
-                CreateURL(2, Company, 1, Page::"IC Inbox Transactions", Database::"IC Inbox Transaction", RecordRef_GTR);
-            end;
         }
         field(20; "IN PRICAT Without Error"; Integer)
         {
             BlankZero = true;
             Caption = 'IN PRICAT Without Error';
             ToolTip = 'Specifies the number of incoming PRICAT-documents without error.';
-            trigger OnLookup()
-            begin
-                INPRICATHeader_GT.Reset();
-                INPRICATHeader_GT.SetRange("Has Error", false);
 
-                Clear(RecordRef_GTR);
-                RecordRef_GTR.GetTable(INPRICATHeader_GT);
-                CreateURL(2, Company, 1, Page::"BET FN IN PRICAT List", Database::"BET FN IN PRICAT Header", RecordRef_GTR);
-            end;
         }
         field(21; "IN PRICAT Error"; Integer)
         {
             BlankZero = true;
             Caption = 'IN PRICAT Error';
             ToolTip = 'Specifies the number of incoming PRICAT -documents with error.';
-            trigger OnLookup()
-            begin
-                INPRICATHeader_GT.Reset();
-                INPRICATHeader_GT.SetRange("Has Error", true);
 
-                Clear(RecordRef_GTR);
-                RecordRef_GTR.GetTable(INPRICATHeader_GT);
-                CreateURL(2, Company, 1, Page::"BET FN IN PRICAT List", Database::"BET FN IN PRICAT Header", RecordRef_GTR);
-            end;
         }
         field(30; "IN ORDRSP Without Error"; Integer)
         {
             BlankZero = true;
             Caption = 'IN ORDRSP Without Error';
             ToolTip = 'Specifies the number of incoming ORDRSP-documents without error.';
-            trigger OnLookup()
-            begin
-                INORDRSPHeader_GT.Reset();
-                INORDRSPHeader_GT.SetRange("Has Error", false);
 
-                Clear(RecordRef_GTR);
-                RecordRef_GTR.GetTable(INORDRSPHeader_GT);
-                CreateURL(2, Company, 1, Page::"BET FN IN ORDRSP List", Database::"BET FN IN ORDRSP Header", RecordRef_GTR);
-            end;
         }
         field(31; "IN ORDRSP Error"; Integer)
         {
             BlankZero = true;
             Caption = 'IN ORDRSP Error';
             ToolTip = 'Specifies the number of incoming ORDRSP -documents with error.';
-            trigger OnLookup()
-            begin
-                INORDRSPHeader_GT.Reset();
-                INORDRSPHeader_GT.SetRange("Has Error", true);
 
-                Clear(RecordRef_GTR);
-                RecordRef_GTR.GetTable(INORDRSPHeader_GT);
-                CreateURL(2, Company, 1, Page::"BET FN IN ORDRSP List", Database::"BET FN IN ORDRSP Header", RecordRef_GTR);
-            end;
         }
         field(40; "IN DESADV Without Error"; Integer)
         {
             BlankZero = true;
             Caption = 'IN DESADV Without Error';
             ToolTip = 'Specifies the number of incoming DESADV-documents without error.';
-            trigger OnLookup()
-            begin
-                INDESADVHeader_GT.Reset();
-                INDESADVHeader_GT.SetRange("Has Error", false);
 
-                Clear(RecordRef_GTR);
-                RecordRef_GTR.GetTable(INDESADVHeader_GT);
-                CreateURL(2, Company, 1, Page::"BET FN IN DESADV List", Database::"BET FN IN DESADV Header", RecordRef_GTR);
-            end;
         }
         field(41; "IN DESADV Error"; Integer)
         {
             BlankZero = true;
             Caption = 'IN DESADV Error';
             ToolTip = 'Specifies the number of incoming DESADV-documents with error.';
-            trigger OnLookup()
-            begin
-                INDESADVHeader_GT.Reset();
-                INDESADVHeader_GT.SetRange("Has Error", true);
 
-                Clear(RecordRef_GTR);
-                RecordRef_GTR.GetTable(INDESADVHeader_GT);
-                CreateURL(2, Company, 1, Page::"BET FN IN DESADV List", Database::"BET FN IN DESADV Header", RecordRef_GTR);
-            end;
         }
         field(50; "IN SLSRPT Without Error"; Integer)
         {
             BlankZero = true;
             Caption = 'IN SLSRPT Without Error';
             ToolTip = 'Specifies the number of incoming SLSRPT-documents with error.';
-            trigger OnLookup()
-            begin
-                INSLSRPTHeader_GT.Reset();
-                INSLSRPTHeader_GT.SetRange("Has Error", false);
 
-                Clear(RecordRef_GTR);
-                RecordRef_GTR.GetTable(INSLSRPTHeader_GT);
-                CreateURL(2, Company, 1, Page::"BET FN IN SLSRPT List", Database::"BET FN IN SLSRPT Header", RecordRef_GTR);
-            end;
         }
         field(51; "IN SLSRPT Error"; Integer)
         {
             BlankZero = true;
             Caption = 'IN SLSRPT Error';
             ToolTip = 'Specifies the number of incoming SLSRPT-documents with error.';
-            trigger OnLookup()
-            begin
-                INSLSRPTHeader_GT.Reset();
-                INSLSRPTHeader_GT.SetRange("Has Error", true);
 
-                Clear(RecordRef_GTR);
-                RecordRef_GTR.GetTable(INSLSRPTHeader_GT);
-                CreateURL(2, Company, 1, Page::"BET FN IN SLSRPT List", Database::"BET FN IN SLSRPT Header", RecordRef_GTR);
-            end;
         }
         field(60; "IN INVRPT Without Error"; Integer)
         {
             BlankZero = true;
             Caption = 'IN INVRPT Without Error';
             ToolTip = 'Specifies the number of incoming INVRPT-documents with error.';
-            trigger OnLookup()
-            begin
-                ININVRPTHeader_GT.Reset();
-                ININVRPTHeader_GT.SetRange("Has Error", false);
 
-                Clear(RecordRef_GTR);
-                RecordRef_GTR.GetTable(ININVRPTHeader_GT);
-                CreateURL(2, Company, 1, Page::"BET FN IN INVRPT List", Database::"BET FN IN INVRPT Header", RecordRef_GTR);
-            end;
         }
         field(61; "IN INVRPT Error"; Integer)
         {
             BlankZero = true;
             Caption = 'IN INVRPT Error';
             ToolTip = 'Specifies the number of incoming INVRPT-documents with error.';
-            trigger OnLookup()
-            begin
-                ININVRPTHeader_GT.Reset();
-                ININVRPTHeader_GT.SetRange("Has Error", true);
 
-                Clear(RecordRef_GTR);
-                RecordRef_GTR.GetTable(ININVRPTHeader_GT);
-                CreateURL(2, Company, 1, Page::"BET FN IN INVRPT List", Database::"BET FN IN INVRPT Header", RecordRef_GTR);
-            end;
         }
         field(70; "IN INVOIC Without Error"; Integer)
         {
             BlankZero = true;
             Caption = 'IN INVOIC Without Error';
             ToolTip = 'Specifies the number of incoming INVOIC-documents without error.';
-            trigger OnLookup()
-            begin
-                ININVOICHeader_GT.Reset();
-                ININVOICHeader_GT.SetRange("Has Error", false);
 
-                Clear(RecordRef_GTR);
-                RecordRef_GTR.GetTable(ININVOICHeader_GT);
-                CreateURL(2, Company, 1, Page::"BET FN IN INVOIC List", Database::"BET FN IN INVOIC Header", RecordRef_GTR);
-            end;
         }
         field(71; "IN INVOIC Error"; Integer)
         {
             BlankZero = true;
             Caption = 'IN INVOIC Error';
             ToolTip = 'Specifies the number of incoming INVOIC-documents with error.';
-            trigger OnLookup()
-            begin
-                ININVOICHeader_GT.Reset();
-                ININVOICHeader_GT.SetRange("Has Error", true);
 
-                Clear(RecordRef_GTR);
-                RecordRef_GTR.GetTable(ININVOICHeader_GT);
-                CreateURL(2, Company, 1, Page::"BET FN IN INVOIC List", Database::"BET FN IN INVOIC Header", RecordRef_GTR);
-            end;
         }
         field(80; "OUT ORDERS To Create"; Integer)
         {
             BlankZero = true;
             Caption = 'OUT ORDERS To Create';
             ToolTip = 'Specifies the number of outgoing ORDER-documents To Create.';
-            trigger OnLookup()
-            begin
-                EDIExportHandler_GT.Reset();
-                EDIExportHandler_GT.SetRange("Has Error", false);
-                EDIExportHandler_GT.SetRange(Status, EDIExportHandler_GT.Status::Create);
-                EDIExportHandler_GT.SetRange("EDI Document Type", EDIExportHandler_GT."EDI Document Type"::"OUT ORDERS");
 
-                Clear(RecordRef_GTR);
-                RecordRef_GTR.GetTable(EDIExportHandler_GT);
-                CreateURL(2, Company, 1, Page::"BET FN EDI Export Handler List", Database::"BET FN EDI Export Handler", RecordRef_GTR);
-            end;
         }
         field(81; "OUT ORDERS To Export"; Integer)
         {
             BlankZero = true;
             Caption = 'OUT ORDERS To Export';
             ToolTip = 'Specifies the number of outgoing ORDER-documents To Export.';
-            trigger OnLookup()
-            begin
-                EDIExportHandler_GT.Reset();
-                EDIExportHandler_GT.SetRange("Has Error", false);
-                EDIExportHandler_GT.SetRange(Status, EDIExportHandler_GT.Status::Export);
-                EDIExportHandler_GT.SetRange("EDI Document Type", EDIExportHandler_GT."EDI Document Type"::"OUT ORDERS");
 
-                Clear(RecordRef_GTR);
-                RecordRef_GTR.GetTable(EDIExportHandler_GT);
-                CreateURL(2, Company, 1, Page::"BET FN EDI Export Handler List", Database::"BET FN EDI Export Handler", RecordRef_GTR);
-            end;
         }
         field(82; "OUT ORDERS To Create Error"; Integer)
         {
             BlankZero = true;
             Caption = 'OUT ORDERS To Create Error';
             ToolTip = 'Specifies the number of outgoing ORDER-documents To Create with error.';
-            trigger OnLookup()
-            begin
-                EDIExportHandler_GT.Reset();
-                EDIExportHandler_GT.SetRange("Has Error", true);
-                EDIExportHandler_GT.SetRange(Status, EDIExportHandler_GT.Status::Create);
-                EDIExportHandler_GT.SetRange("EDI Document Type", EDIExportHandler_GT."EDI Document Type"::"OUT ORDERS");
 
-                Clear(RecordRef_GTR);
-                RecordRef_GTR.GetTable(EDIExportHandler_GT);
-                CreateURL(2, Company, 1, Page::"BET FN EDI Export Handler List", Database::"BET FN EDI Export Handler", RecordRef_GTR);
-            end;
         }
         field(83; "OUT ORDERS To Export Error"; Integer)
         {
             BlankZero = true;
             Caption = 'OUT ORDERS To Export Error';
             ToolTip = 'Specifies the number of outgoing ORDER-documents To Export with error.';
-            trigger OnLookup()
-            begin
-                EDIExportHandler_GT.Reset();
-                EDIExportHandler_GT.SetRange("Has Error", true);
-                EDIExportHandler_GT.SetRange(Status, EDIExportHandler_GT.Status::Export);
-                EDIExportHandler_GT.SetRange("EDI Document Type", EDIExportHandler_GT."EDI Document Type"::"OUT ORDERS");
 
-                Clear(RecordRef_GTR);
-                RecordRef_GTR.GetTable(EDIExportHandler_GT);
-                CreateURL(2, Company, 1, Page::"BET FN EDI Export Handler List", Database::"BET FN EDI Export Handler", RecordRef_GTR);
-            end;
         }
         field(90; "IN ORDERS Without Error"; Integer)
         {
             BlankZero = true;
             Caption = 'IN ORDERS Without Error';
             ToolTip = 'Specifies the value of the IN ORDERS Without Error field.', Comment = '%';
-            trigger OnLookup()
-            begin
-                ININVOICHeader_GT.Reset();
-                ININVOICHeader_GT.SetRange("Has Error", false);
 
-                Clear(RecordRef_GTR);
-                RecordRef_GTR.GetTable(INORDERSHeader_GT);
-                CreateURL(2, Company, 1, Page::"BET FN IN ORDERS List", Database::"BET FN IN ORDERS Header", RecordRef_GTR);
-            end;
         }
         field(91; "IN ORDERS Error"; Integer)
         {
             BlankZero = true;
             Caption = 'IN ORDERS Error';
             ToolTip = 'Specifies the value of the IN ORDERS Error field.', Comment = '%';
-            trigger OnLookup()
-            begin
-                ININVOICHeader_GT.Reset();
-                ININVOICHeader_GT.SetRange("Has Error", true);
 
-                Clear(RecordRef_GTR);
-                RecordRef_GTR.GetTable(INORDERSHeader_GT);
-                CreateURL(2, Company, 1, Page::"BET FN IN ORDERS List", Database::"BET FN IN ORDERS Header", RecordRef_GTR);
-            end;
         }
         field(100; "JobQueue Ready"; Integer)
         {
             BlankZero = true;
             Caption = 'JobQueue Ready';
             ToolTip = 'Specifies the number of ready Job Queues.';
-            trigger OnLookup()
-            begin
-                JobQueueEntry_GT.Reset();
-                JobQueueEntry_GT.SetRange(Status, JobQueueEntry_GT.Status::Ready);
 
-                Clear(RecordRef_GTR);
-                RecordRef_GTR.GetTable(JobQueueEntry_GT);
-                CreateURL(2, Company, 1, Page::"Job Queue Entries", Database::"Job Queue Entry", RecordRef_GTR);
-            end;
         }
         field(101; "JobQueue In Process"; Integer)
         {
             BlankZero = true;
             Caption = 'JobQueue In Process';
             ToolTip = 'Specifies the number of Job Queues In Process.';
-            trigger OnLookup()
-            begin
-                JobQueueEntry_GT.Reset();
-                JobQueueEntry_GT.SetRange(Status, JobQueueEntry_GT.Status::"In Process");
 
-                Clear(RecordRef_GTR);
-                RecordRef_GTR.GetTable(JobQueueEntry_GT);
-                CreateURL(2, Company, 1, Page::"Job Queue Entries", Database::"Job Queue Entry", RecordRef_GTR);
-            end;
         }
         field(102; "JobQueue Error"; Integer)
         {
             BlankZero = true;
             Caption = 'JobQueue Error';
             ToolTip = 'Specifies No. of Job Queues with error.';
-            trigger OnLookup()
-            begin
-                JobQueueEntry_GT.Reset();
-                JobQueueEntry_GT.SetRange(Status, JobQueueEntry_GT.Status::Error);
 
-                Clear(RecordRef_GTR);
-                RecordRef_GTR.GetTable(JobQueueEntry_GT);
-                CreateURL(2, Company, 1, Page::"Job Queue Entries", Database::"Job Queue Entry", RecordRef_GTR);
-            end;
         }
         field(103; "JobQueue On Hold"; Integer)
         {
             BlankZero = true;
             Caption = 'JobQueue On Hold';
             ToolTip = 'Specifies the number of Job Queues on fold.';
-            trigger OnLookup()
-            begin
-                JobQueueEntry_GT.Reset();
-                JobQueueEntry_GT.SetRange(Status, JobQueueEntry_GT.Status::"On Hold");
 
-                Clear(RecordRef_GTR);
-                RecordRef_GTR.GetTable(JobQueueEntry_GT);
-                CreateURL(2, Company, 1, Page::"Job Queue Entries", Database::"Job Queue Entry", RecordRef_GTR);
-            end;
         }
         field(104; "JobQueue Finished"; Integer)
         {
             BlankZero = true;
             Caption = 'JobQueue Finished';
             ToolTip = 'Specifies the number of Job Queues finished.';
-            trigger OnLookup()
-            begin
-                JobQueueEntry_GT.Reset();
-                JobQueueEntry_GT.SetRange(Status, JobQueueEntry_GT.Status::Finished);
-
-                Clear(RecordRef_GTR);
-                RecordRef_GTR.GetTable(JobQueueEntry_GT);
-                CreateURL(2, Company, 1, Page::"Job Queue Entries", Database::"Job Queue Entry", RecordRef_GTR);
-            end;
         }
         field(105; "JobQueue Total"; Integer)
         {
             BlankZero = true;
             Caption = 'JobQueue Total';
             ToolTip = 'Specifies the number of total Job Queues.';
-            trigger OnLookup()
-            begin
-                JobQueueEntry_GT.Reset();
 
-                Clear(RecordRef_GTR);
-                RecordRef_GTR.GetTable(JobQueueEntry_GT);
-                CreateURL(2, Company, 1, Page::"Job Queue Entries", Database::"Job Queue Entry", RecordRef_GTR);
-            end;
         }
         field(110; "OUT PRICAT To Create"; Integer)
         {
@@ -454,14 +222,14 @@ table 5232609 "BET FN Control Line"
 
             trigger OnLookup()
             begin
-                EDIExportHandler_GT.Reset();
-                EDIExportHandler_GT.SetRange("Has Error", false);
-                EDIExportHandler_GT.SetRange(Status, EDIExportHandler_GT.Status::Create);
-                EDIExportHandler_GT.SetRange("EDI Document Type", EDIExportHandler_GT."EDI Document Type"::"OUT PRICAT");
+                this.EDIExportHandler_GT.Reset();
+                this.EDIExportHandler_GT.SetRange("Has Error", false);
+                this.EDIExportHandler_GT.SetRange(Status, this.EDIExportHandler_GT.Status::Create);
+                this.EDIExportHandler_GT.SetRange("EDI Document Type", this.EDIExportHandler_GT."EDI Document Type"::"OUT PRICAT");
 
-                Clear(RecordRef_GTR);
-                RecordRef_GTR.GetTable(EDIExportHandler_GT);
-                CreateURL(2, Company, 1, Page::"BET FN EDI Export Handler List", Database::"BET FN EDI Export Handler", RecordRef_GTR);
+                Clear(this.RecordRef_GTR);
+                this.RecordRef_GTR.GetTable(this.EDIExportHandler_GT);
+                this.BETFNControlLinesMgt.CreateURL(Company, ObjectType::Page, Page::"BET FN EDI Export Handler List", this.RecordRef_GTR);
             end;
         }
         field(111; "OUT PRICAT To Export"; Integer)
@@ -471,14 +239,14 @@ table 5232609 "BET FN Control Line"
 
             trigger OnLookup()
             begin
-                EDIExportHandler_GT.Reset();
-                EDIExportHandler_GT.SetRange("Has Error", false);
-                EDIExportHandler_GT.SetRange(Status, EDIExportHandler_GT.Status::Export);
-                EDIExportHandler_GT.SetRange("EDI Document Type", EDIExportHandler_GT."EDI Document Type"::"OUT PRICAT");
+                this.EDIExportHandler_GT.Reset();
+                this.EDIExportHandler_GT.SetRange("Has Error", false);
+                this.EDIExportHandler_GT.SetRange(Status, this.EDIExportHandler_GT.Status::Export);
+                this.EDIExportHandler_GT.SetRange("EDI Document Type", this.EDIExportHandler_GT."EDI Document Type"::"OUT PRICAT");
 
-                Clear(RecordRef_GTR);
-                RecordRef_GTR.GetTable(EDIExportHandler_GT);
-                CreateURL(2, Company, 1, Page::"BET FN EDI Export Handler List", Database::"BET FN EDI Export Handler", RecordRef_GTR);
+                Clear(this.RecordRef_GTR);
+                this.RecordRef_GTR.GetTable(this.EDIExportHandler_GT);
+                this.BETFNControlLinesMgt.CreateURL(Company, ObjectType::Page, Page::"BET FN EDI Export Handler List", this.RecordRef_GTR);
             end;
         }
         field(112; "OUT PRICAT To Create Error"; Integer)
@@ -488,14 +256,14 @@ table 5232609 "BET FN Control Line"
 
             trigger OnLookup()
             begin
-                EDIExportHandler_GT.Reset();
-                EDIExportHandler_GT.SetRange("Has Error", true);
-                EDIExportHandler_GT.SetRange(Status, EDIExportHandler_GT.Status::Create);
-                EDIExportHandler_GT.SetRange("EDI Document Type", EDIExportHandler_GT."EDI Document Type"::"OUT PRICAT");
+                this.EDIExportHandler_GT.Reset();
+                this.EDIExportHandler_GT.SetRange("Has Error", true);
+                this.EDIExportHandler_GT.SetRange(Status, this.EDIExportHandler_GT.Status::Create);
+                this.EDIExportHandler_GT.SetRange("EDI Document Type", this.EDIExportHandler_GT."EDI Document Type"::"OUT PRICAT");
 
-                Clear(RecordRef_GTR);
-                RecordRef_GTR.GetTable(EDIExportHandler_GT);
-                CreateURL(2, Company, 1, Page::"BET FN EDI Export Handler List", Database::"BET FN EDI Export Handler", RecordRef_GTR);
+                Clear(this.RecordRef_GTR);
+                this.RecordRef_GTR.GetTable(this.EDIExportHandler_GT);
+                this.BETFNControlLinesMgt.CreateURL(Company, ObjectType::Page, Page::"BET FN EDI Export Handler List", this.RecordRef_GTR);
             end;
         }
         field(113; "OUT PRICAT To Export Error"; Integer)
@@ -505,14 +273,14 @@ table 5232609 "BET FN Control Line"
 
             trigger OnLookup()
             begin
-                EDIExportHandler_GT.Reset();
-                EDIExportHandler_GT.SetRange("Has Error", true);
-                EDIExportHandler_GT.SetRange(Status, EDIExportHandler_GT.Status::Export);
-                EDIExportHandler_GT.SetRange("EDI Document Type", EDIExportHandler_GT."EDI Document Type"::"OUT PRICAT");
+                this.EDIExportHandler_GT.Reset();
+                this.EDIExportHandler_GT.SetRange("Has Error", true);
+                this.EDIExportHandler_GT.SetRange(Status, this.EDIExportHandler_GT.Status::Export);
+                this.EDIExportHandler_GT.SetRange("EDI Document Type", this.EDIExportHandler_GT."EDI Document Type"::"OUT PRICAT");
 
-                Clear(RecordRef_GTR);
-                RecordRef_GTR.GetTable(EDIExportHandler_GT);
-                CreateURL(2, Company, 1, Page::"BET FN EDI Export Handler List", Database::"BET FN EDI Export Handler", RecordRef_GTR);
+                Clear(this.RecordRef_GTR);
+                this.RecordRef_GTR.GetTable(this.EDIExportHandler_GT);
+                this.BETFNControlLinesMgt.CreateURL(Company, ObjectType::Page, Page::"BET FN EDI Export Handler List", this.RecordRef_GTR);
             end;
         }
         field(120; "OUT ORDRSP To Create"; Integer)
@@ -522,14 +290,14 @@ table 5232609 "BET FN Control Line"
 
             trigger OnLookup()
             begin
-                EDIExportHandler_GT.Reset();
-                EDIExportHandler_GT.SetRange("Has Error", false);
-                EDIExportHandler_GT.SetRange(Status, EDIExportHandler_GT.Status::Create);
-                EDIExportHandler_GT.SetRange("EDI Document Type", EDIExportHandler_GT."EDI Document Type"::"OUT ORDRSP");
+                this.EDIExportHandler_GT.Reset();
+                this.EDIExportHandler_GT.SetRange("Has Error", false);
+                this.EDIExportHandler_GT.SetRange(Status, this.EDIExportHandler_GT.Status::Create);
+                this.EDIExportHandler_GT.SetRange("EDI Document Type", this.EDIExportHandler_GT."EDI Document Type"::"OUT ORDRSP");
 
-                Clear(RecordRef_GTR);
-                RecordRef_GTR.GetTable(EDIExportHandler_GT);
-                CreateURL(2, Company, 1, Page::"BET FN EDI Export Handler List", Database::"BET FN EDI Export Handler", RecordRef_GTR);
+                Clear(this.RecordRef_GTR);
+                this.RecordRef_GTR.GetTable(this.EDIExportHandler_GT);
+                this.BETFNControlLinesMgt.CreateURL(Company, ObjectType::Page, Page::"BET FN EDI Export Handler List", this.RecordRef_GTR);
             end;
         }
         field(121; "OUT ORDRSP To Export"; Integer)
@@ -539,14 +307,14 @@ table 5232609 "BET FN Control Line"
 
             trigger OnLookup()
             begin
-                EDIExportHandler_GT.Reset();
-                EDIExportHandler_GT.SetRange("Has Error", false);
-                EDIExportHandler_GT.SetRange(Status, EDIExportHandler_GT.Status::Export);
-                EDIExportHandler_GT.SetRange("EDI Document Type", EDIExportHandler_GT."EDI Document Type"::"OUT ORDRSP");
+                this.EDIExportHandler_GT.Reset();
+                this.EDIExportHandler_GT.SetRange("Has Error", false);
+                this.EDIExportHandler_GT.SetRange(Status, this.EDIExportHandler_GT.Status::Export);
+                this.EDIExportHandler_GT.SetRange("EDI Document Type", this.EDIExportHandler_GT."EDI Document Type"::"OUT ORDRSP");
 
-                Clear(RecordRef_GTR);
-                RecordRef_GTR.GetTable(EDIExportHandler_GT);
-                CreateURL(2, Company, 1, Page::"BET FN EDI Export Handler List", Database::"BET FN EDI Export Handler", RecordRef_GTR);
+                Clear(this.RecordRef_GTR);
+                this.RecordRef_GTR.GetTable(this.EDIExportHandler_GT);
+                this.BETFNControlLinesMgt.CreateURL(Company, ObjectType::Page, Page::"BET FN EDI Export Handler List", this.RecordRef_GTR);
             end;
         }
         field(122; "OUT ORDRSP To Create Error"; Integer)
@@ -556,14 +324,14 @@ table 5232609 "BET FN Control Line"
 
             trigger OnLookup()
             begin
-                EDIExportHandler_GT.Reset();
-                EDIExportHandler_GT.SetRange("Has Error", true);
-                EDIExportHandler_GT.SetRange(Status, EDIExportHandler_GT.Status::Create);
-                EDIExportHandler_GT.SetRange("EDI Document Type", EDIExportHandler_GT."EDI Document Type"::"OUT ORDRSP");
+                this.EDIExportHandler_GT.Reset();
+                this.EDIExportHandler_GT.SetRange("Has Error", true);
+                this.EDIExportHandler_GT.SetRange(Status, this.EDIExportHandler_GT.Status::Create);
+                this.EDIExportHandler_GT.SetRange("EDI Document Type", this.EDIExportHandler_GT."EDI Document Type"::"OUT ORDRSP");
 
-                Clear(RecordRef_GTR);
-                RecordRef_GTR.GetTable(EDIExportHandler_GT);
-                CreateURL(2, Company, 1, Page::"BET FN EDI Export Handler List", Database::"BET FN EDI Export Handler", RecordRef_GTR);
+                Clear(this.RecordRef_GTR);
+                this.RecordRef_GTR.GetTable(this.EDIExportHandler_GT);
+                this.BETFNControlLinesMgt.CreateURL(Company, ObjectType::Page, Page::"BET FN EDI Export Handler List", this.RecordRef_GTR);
             end;
         }
         field(123; "OUT ORDRSP To Export Error"; Integer)
@@ -573,14 +341,14 @@ table 5232609 "BET FN Control Line"
 
             trigger OnLookup()
             begin
-                EDIExportHandler_GT.Reset();
-                EDIExportHandler_GT.SetRange("Has Error", true);
-                EDIExportHandler_GT.SetRange(Status, EDIExportHandler_GT.Status::Export);
-                EDIExportHandler_GT.SetRange("EDI Document Type", EDIExportHandler_GT."EDI Document Type"::"OUT ORDRSP");
+                this.EDIExportHandler_GT.Reset();
+                this.EDIExportHandler_GT.SetRange("Has Error", true);
+                this.EDIExportHandler_GT.SetRange(Status, this.EDIExportHandler_GT.Status::Export);
+                this.EDIExportHandler_GT.SetRange("EDI Document Type", this.EDIExportHandler_GT."EDI Document Type"::"OUT ORDRSP");
 
-                Clear(RecordRef_GTR);
-                RecordRef_GTR.GetTable(EDIExportHandler_GT);
-                CreateURL(2, Company, 1, Page::"BET FN EDI Export Handler List", Database::"BET FN EDI Export Handler", RecordRef_GTR);
+                Clear(this.RecordRef_GTR);
+                this.RecordRef_GTR.GetTable(this.EDIExportHandler_GT);
+                this.BETFNControlLinesMgt.CreateURL(Company, ObjectType::Page, Page::"BET FN EDI Export Handler List", this.RecordRef_GTR);
             end;
         }
         field(130; "OUT DESADV To Create"; Integer)
@@ -590,14 +358,14 @@ table 5232609 "BET FN Control Line"
 
             trigger OnLookup()
             begin
-                EDIExportHandler_GT.Reset();
-                EDIExportHandler_GT.SetRange("Has Error", false);
-                EDIExportHandler_GT.SetRange(Status, EDIExportHandler_GT.Status::Create);
-                EDIExportHandler_GT.SetRange("EDI Document Type", EDIExportHandler_GT."EDI Document Type"::"OUT DESADV");
+                this.EDIExportHandler_GT.Reset();
+                this.EDIExportHandler_GT.SetRange("Has Error", false);
+                this.EDIExportHandler_GT.SetRange(Status, this.EDIExportHandler_GT.Status::Create);
+                this.EDIExportHandler_GT.SetRange("EDI Document Type", this.EDIExportHandler_GT."EDI Document Type"::"OUT DESADV");
 
-                Clear(RecordRef_GTR);
-                RecordRef_GTR.GetTable(EDIExportHandler_GT);
-                CreateURL(2, Company, 1, Page::"BET FN EDI Export Handler List", Database::"BET FN EDI Export Handler", RecordRef_GTR);
+                Clear(this.RecordRef_GTR);
+                this.RecordRef_GTR.GetTable(this.EDIExportHandler_GT);
+                this.BETFNControlLinesMgt.CreateURL(Company, ObjectType::Page, Page::"BET FN EDI Export Handler List", this.RecordRef_GTR);
             end;
         }
         field(131; "OUT DESADV To Export"; Integer)
@@ -607,14 +375,14 @@ table 5232609 "BET FN Control Line"
 
             trigger OnLookup()
             begin
-                EDIExportHandler_GT.Reset();
-                EDIExportHandler_GT.SetRange("Has Error", false);
-                EDIExportHandler_GT.SetRange(Status, EDIExportHandler_GT.Status::Export);
-                EDIExportHandler_GT.SetRange("EDI Document Type", EDIExportHandler_GT."EDI Document Type"::"OUT DESADV");
+                this.EDIExportHandler_GT.Reset();
+                this.EDIExportHandler_GT.SetRange("Has Error", false);
+                this.EDIExportHandler_GT.SetRange(Status, this.EDIExportHandler_GT.Status::Export);
+                this.EDIExportHandler_GT.SetRange("EDI Document Type", this.EDIExportHandler_GT."EDI Document Type"::"OUT DESADV");
 
-                Clear(RecordRef_GTR);
-                RecordRef_GTR.GetTable(EDIExportHandler_GT);
-                CreateURL(2, Company, 1, Page::"BET FN EDI Export Handler List", Database::"BET FN EDI Export Handler", RecordRef_GTR);
+                Clear(this.RecordRef_GTR);
+                this.RecordRef_GTR.GetTable(this.EDIExportHandler_GT);
+                this.BETFNControlLinesMgt.CreateURL(Company, ObjectType::Page, Page::"BET FN EDI Export Handler List", this.RecordRef_GTR);
             end;
         }
         field(132; "OUT DESADV To Create Error"; Integer)
@@ -624,14 +392,14 @@ table 5232609 "BET FN Control Line"
 
             trigger OnLookup()
             begin
-                EDIExportHandler_GT.Reset();
-                EDIExportHandler_GT.SetRange("Has Error", true);
-                EDIExportHandler_GT.SetRange(Status, EDIExportHandler_GT.Status::Create);
-                EDIExportHandler_GT.SetRange("EDI Document Type", EDIExportHandler_GT."EDI Document Type"::"OUT DESADV");
+                this.EDIExportHandler_GT.Reset();
+                this.EDIExportHandler_GT.SetRange("Has Error", true);
+                this.EDIExportHandler_GT.SetRange(Status, this.EDIExportHandler_GT.Status::Create);
+                this.EDIExportHandler_GT.SetRange("EDI Document Type", this.EDIExportHandler_GT."EDI Document Type"::"OUT DESADV");
 
-                Clear(RecordRef_GTR);
-                RecordRef_GTR.GetTable(EDIExportHandler_GT);
-                CreateURL(2, Company, 1, Page::"BET FN EDI Export Handler List", Database::"BET FN EDI Export Handler", RecordRef_GTR);
+                Clear(this.RecordRef_GTR);
+                this.RecordRef_GTR.GetTable(this.EDIExportHandler_GT);
+                this.BETFNControlLinesMgt.CreateURL(Company, ObjectType::Page, Page::"BET FN EDI Export Handler List", this.RecordRef_GTR);
             end;
         }
         field(133; "OUT DESADV To Export Error"; Integer)
@@ -641,14 +409,14 @@ table 5232609 "BET FN Control Line"
 
             trigger OnLookup()
             begin
-                EDIExportHandler_GT.Reset();
-                EDIExportHandler_GT.SetRange("Has Error", true);
-                EDIExportHandler_GT.SetRange(Status, EDIExportHandler_GT.Status::Export);
-                EDIExportHandler_GT.SetRange("EDI Document Type", EDIExportHandler_GT."EDI Document Type"::"OUT DESADV");
+                this.EDIExportHandler_GT.Reset();
+                this.EDIExportHandler_GT.SetRange("Has Error", true);
+                this.EDIExportHandler_GT.SetRange(Status, this.EDIExportHandler_GT.Status::Export);
+                this.EDIExportHandler_GT.SetRange("EDI Document Type", this.EDIExportHandler_GT."EDI Document Type"::"OUT DESADV");
 
-                Clear(RecordRef_GTR);
-                RecordRef_GTR.GetTable(EDIExportHandler_GT);
-                CreateURL(2, Company, 1, Page::"BET FN EDI Export Handler List", Database::"BET FN EDI Export Handler", RecordRef_GTR);
+                Clear(this.RecordRef_GTR);
+                this.RecordRef_GTR.GetTable(this.EDIExportHandler_GT);
+                this.BETFNControlLinesMgt.CreateURL(Company, ObjectType::Page, Page::"BET FN EDI Export Handler List", this.RecordRef_GTR);
             end;
         }
         field(140; "OUT INVOIC To Create"; Integer)
@@ -658,14 +426,14 @@ table 5232609 "BET FN Control Line"
 
             trigger OnLookup()
             begin
-                EDIExportHandler_GT.Reset();
-                EDIExportHandler_GT.SetRange("Has Error", false);
-                EDIExportHandler_GT.SetRange(Status, EDIExportHandler_GT.Status::Create);
-                EDIExportHandler_GT.SetRange("EDI Document Type", EDIExportHandler_GT."EDI Document Type"::"OUT INVOIC");
+                this.EDIExportHandler_GT.Reset();
+                this.EDIExportHandler_GT.SetRange("Has Error", false);
+                this.EDIExportHandler_GT.SetRange(Status, this.EDIExportHandler_GT.Status::Create);
+                this.EDIExportHandler_GT.SetRange("EDI Document Type", this.EDIExportHandler_GT."EDI Document Type"::"OUT INVOIC");
 
-                Clear(RecordRef_GTR);
-                RecordRef_GTR.GetTable(EDIExportHandler_GT);
-                CreateURL(2, Company, 1, Page::"BET FN EDI Export Handler List", Database::"BET FN EDI Export Handler", RecordRef_GTR);
+                Clear(this.RecordRef_GTR);
+                this.RecordRef_GTR.GetTable(this.EDIExportHandler_GT);
+                this.BETFNControlLinesMgt.CreateURL(Company, ObjectType::Page, Page::"BET FN EDI Export Handler List", this.RecordRef_GTR);
             end;
         }
         field(141; "OUT INVOIC To Export"; Integer)
@@ -675,14 +443,14 @@ table 5232609 "BET FN Control Line"
 
             trigger OnLookup()
             begin
-                EDIExportHandler_GT.Reset();
-                EDIExportHandler_GT.SetRange("Has Error", false);
-                EDIExportHandler_GT.SetRange(Status, EDIExportHandler_GT.Status::Export);
-                EDIExportHandler_GT.SetRange("EDI Document Type", EDIExportHandler_GT."EDI Document Type"::"OUT INVOIC");
+                this.EDIExportHandler_GT.Reset();
+                this.EDIExportHandler_GT.SetRange("Has Error", false);
+                this.EDIExportHandler_GT.SetRange(Status, this.EDIExportHandler_GT.Status::Export);
+                this.EDIExportHandler_GT.SetRange("EDI Document Type", this.EDIExportHandler_GT."EDI Document Type"::"OUT INVOIC");
 
-                Clear(RecordRef_GTR);
-                RecordRef_GTR.GetTable(EDIExportHandler_GT);
-                CreateURL(2, Company, 1, Page::"BET FN EDI Export Handler List", Database::"BET FN EDI Export Handler", RecordRef_GTR);
+                Clear(this.RecordRef_GTR);
+                this.RecordRef_GTR.GetTable(this.EDIExportHandler_GT);
+                this.BETFNControlLinesMgt.CreateURL(Company, ObjectType::Page, Page::"BET FN EDI Export Handler List", this.RecordRef_GTR);
             end;
         }
         field(142; "OUT INVOIC To Create Error"; Integer)
@@ -692,14 +460,14 @@ table 5232609 "BET FN Control Line"
 
             trigger OnLookup()
             begin
-                EDIExportHandler_GT.Reset();
-                EDIExportHandler_GT.SetRange("Has Error", true);
-                EDIExportHandler_GT.SetRange(Status, EDIExportHandler_GT.Status::Create);
-                EDIExportHandler_GT.SetRange("EDI Document Type", EDIExportHandler_GT."EDI Document Type"::"OUT INVOIC");
+                this.EDIExportHandler_GT.Reset();
+                this.EDIExportHandler_GT.SetRange("Has Error", true);
+                this.EDIExportHandler_GT.SetRange(Status, this.EDIExportHandler_GT.Status::Create);
+                this.EDIExportHandler_GT.SetRange("EDI Document Type", this.EDIExportHandler_GT."EDI Document Type"::"OUT INVOIC");
 
-                Clear(RecordRef_GTR);
-                RecordRef_GTR.GetTable(EDIExportHandler_GT);
-                CreateURL(2, Company, 1, Page::"BET FN EDI Export Handler List", Database::"BET FN EDI Export Handler", RecordRef_GTR);
+                Clear(this.RecordRef_GTR);
+                this.RecordRef_GTR.GetTable(this.EDIExportHandler_GT);
+                this.BETFNControlLinesMgt.CreateURL(Company, ObjectType::Page, Page::"BET FN EDI Export Handler List", this.RecordRef_GTR);
             end;
         }
         field(143; "OUT INVOIC To Export Error"; Integer)
@@ -709,14 +477,14 @@ table 5232609 "BET FN Control Line"
 
             trigger OnLookup()
             begin
-                EDIExportHandler_GT.Reset();
-                EDIExportHandler_GT.SetRange("Has Error", true);
-                EDIExportHandler_GT.SetRange(Status, EDIExportHandler_GT.Status::Export);
-                EDIExportHandler_GT.SetRange("EDI Document Type", EDIExportHandler_GT."EDI Document Type"::"OUT INVOIC");
+                this.EDIExportHandler_GT.Reset();
+                this.EDIExportHandler_GT.SetRange("Has Error", true);
+                this.EDIExportHandler_GT.SetRange(Status, this.EDIExportHandler_GT.Status::Export);
+                this.EDIExportHandler_GT.SetRange("EDI Document Type", this.EDIExportHandler_GT."EDI Document Type"::"OUT INVOIC");
 
-                Clear(RecordRef_GTR);
-                RecordRef_GTR.GetTable(EDIExportHandler_GT);
-                CreateURL(2, Company, 1, Page::"BET FN EDI Export Handler List", Database::"BET FN EDI Export Handler", RecordRef_GTR);
+                Clear(this.RecordRef_GTR);
+                this.RecordRef_GTR.GetTable(this.EDIExportHandler_GT);
+                this.BETFNControlLinesMgt.CreateURL(Company, ObjectType::Page, Page::"BET FN EDI Export Handler List", this.RecordRef_GTR);
             end;
         }
         field(150; "OUT INVRPT To Create"; Integer)
@@ -726,14 +494,14 @@ table 5232609 "BET FN Control Line"
 
             trigger OnLookup()
             begin
-                EDIExportHandler_GT.Reset();
-                EDIExportHandler_GT.SetRange("Has Error", false);
-                EDIExportHandler_GT.SetRange(Status, EDIExportHandler_GT.Status::Create);
-                EDIExportHandler_GT.SetRange("EDI Document Type", EDIExportHandler_GT."EDI Document Type"::"OUT INVRPT");
+                this.EDIExportHandler_GT.Reset();
+                this.EDIExportHandler_GT.SetRange("Has Error", false);
+                this.EDIExportHandler_GT.SetRange(Status, this.EDIExportHandler_GT.Status::Create);
+                this.EDIExportHandler_GT.SetRange("EDI Document Type", this.EDIExportHandler_GT."EDI Document Type"::"OUT INVRPT");
 
-                Clear(RecordRef_GTR);
-                RecordRef_GTR.GetTable(EDIExportHandler_GT);
-                CreateURL(2, Company, 1, Page::"BET FN EDI Export Handler List", Database::"BET FN EDI Export Handler", RecordRef_GTR);
+                Clear(this.RecordRef_GTR);
+                this.RecordRef_GTR.GetTable(this.EDIExportHandler_GT);
+                this.BETFNControlLinesMgt.CreateURL(Company, ObjectType::Page, Page::"BET FN EDI Export Handler List", this.RecordRef_GTR);
             end;
         }
         field(151; "OUT INVRPT To Export"; Integer)
@@ -743,14 +511,14 @@ table 5232609 "BET FN Control Line"
 
             trigger OnLookup()
             begin
-                EDIExportHandler_GT.Reset();
-                EDIExportHandler_GT.SetRange("Has Error", false);
-                EDIExportHandler_GT.SetRange(Status, EDIExportHandler_GT.Status::Export);
-                EDIExportHandler_GT.SetRange("EDI Document Type", EDIExportHandler_GT."EDI Document Type"::"OUT INVRPT");
+                this.EDIExportHandler_GT.Reset();
+                this.EDIExportHandler_GT.SetRange("Has Error", false);
+                this.EDIExportHandler_GT.SetRange(Status, this.EDIExportHandler_GT.Status::Export);
+                this.EDIExportHandler_GT.SetRange("EDI Document Type", this.EDIExportHandler_GT."EDI Document Type"::"OUT INVRPT");
 
-                Clear(RecordRef_GTR);
-                RecordRef_GTR.GetTable(EDIExportHandler_GT);
-                CreateURL(2, Company, 1, Page::"BET FN EDI Export Handler List", Database::"BET FN EDI Export Handler", RecordRef_GTR);
+                Clear(this.RecordRef_GTR);
+                this.RecordRef_GTR.GetTable(this.EDIExportHandler_GT);
+                this.BETFNControlLinesMgt.CreateURL(Company, ObjectType::Page, Page::"BET FN EDI Export Handler List", this.RecordRef_GTR);
             end;
         }
         field(152; "OUT INVRPT To Create Error"; Integer)
@@ -760,14 +528,14 @@ table 5232609 "BET FN Control Line"
 
             trigger OnLookup()
             begin
-                EDIExportHandler_GT.Reset();
-                EDIExportHandler_GT.SetRange("Has Error", true);
-                EDIExportHandler_GT.SetRange(Status, EDIExportHandler_GT.Status::Create);
-                EDIExportHandler_GT.SetRange("EDI Document Type", EDIExportHandler_GT."EDI Document Type"::"OUT INVRPT");
+                this.EDIExportHandler_GT.Reset();
+                this.EDIExportHandler_GT.SetRange("Has Error", true);
+                this.EDIExportHandler_GT.SetRange(Status, this.EDIExportHandler_GT.Status::Create);
+                this.EDIExportHandler_GT.SetRange("EDI Document Type", this.EDIExportHandler_GT."EDI Document Type"::"OUT INVRPT");
 
-                Clear(RecordRef_GTR);
-                RecordRef_GTR.GetTable(EDIExportHandler_GT);
-                CreateURL(2, Company, 1, Page::"BET FN EDI Export Handler List", Database::"BET FN EDI Export Handler", RecordRef_GTR);
+                Clear(this.RecordRef_GTR);
+                this.RecordRef_GTR.GetTable(this.EDIExportHandler_GT);
+                this.BETFNControlLinesMgt.CreateURL(Company, ObjectType::Page, Page::"BET FN EDI Export Handler List", this.RecordRef_GTR);
             end;
         }
         field(153; "OUT INVRPT To Export Error"; Integer)
@@ -777,14 +545,14 @@ table 5232609 "BET FN Control Line"
 
             trigger OnLookup()
             begin
-                EDIExportHandler_GT.Reset();
-                EDIExportHandler_GT.SetRange("Has Error", true);
-                EDIExportHandler_GT.SetRange(Status, EDIExportHandler_GT.Status::Export);
-                EDIExportHandler_GT.SetRange("EDI Document Type", EDIExportHandler_GT."EDI Document Type"::"OUT INVRPT");
+                this.EDIExportHandler_GT.Reset();
+                this.EDIExportHandler_GT.SetRange("Has Error", true);
+                this.EDIExportHandler_GT.SetRange(Status, this.EDIExportHandler_GT.Status::Export);
+                this.EDIExportHandler_GT.SetRange("EDI Document Type", this.EDIExportHandler_GT."EDI Document Type"::"OUT INVRPT");
 
-                Clear(RecordRef_GTR);
-                RecordRef_GTR.GetTable(EDIExportHandler_GT);
-                CreateURL(2, Company, 1, Page::"BET FN EDI Export Handler List", Database::"BET FN EDI Export Handler", RecordRef_GTR);
+                Clear(this.RecordRef_GTR);
+                this.RecordRef_GTR.GetTable(this.EDIExportHandler_GT);
+                this.BETFNControlLinesMgt.CreateURL(Company, ObjectType::Page, Page::"BET FN EDI Export Handler List", this.RecordRef_GTR);
             end;
         }
         field(160; "OUT SLSRPT To Create"; Integer)
@@ -794,14 +562,14 @@ table 5232609 "BET FN Control Line"
 
             trigger OnLookup()
             begin
-                EDIExportHandler_GT.Reset();
-                EDIExportHandler_GT.SetRange("Has Error", false);
-                EDIExportHandler_GT.SetRange(Status, EDIExportHandler_GT.Status::Create);
-                EDIExportHandler_GT.SetRange("EDI Document Type", EDIExportHandler_GT."EDI Document Type"::"OUT SLSRPT");
+                this.EDIExportHandler_GT.Reset();
+                this.EDIExportHandler_GT.SetRange("Has Error", false);
+                this.EDIExportHandler_GT.SetRange(Status, this.EDIExportHandler_GT.Status::Create);
+                this.EDIExportHandler_GT.SetRange("EDI Document Type", this.EDIExportHandler_GT."EDI Document Type"::"OUT SLSRPT");
 
-                Clear(RecordRef_GTR);
-                RecordRef_GTR.GetTable(EDIExportHandler_GT);
-                CreateURL(2, Company, 1, Page::"BET FN EDI Export Handler List", Database::"BET FN EDI Export Handler", RecordRef_GTR);
+                Clear(this.RecordRef_GTR);
+                this.RecordRef_GTR.GetTable(this.EDIExportHandler_GT);
+                this.BETFNControlLinesMgt.CreateURL(Company, ObjectType::Page, Page::"BET FN EDI Export Handler List", this.RecordRef_GTR);
             end;
         }
         field(161; "OUT SLSRPT To Export"; Integer)
@@ -811,14 +579,14 @@ table 5232609 "BET FN Control Line"
 
             trigger OnLookup()
             begin
-                EDIExportHandler_GT.Reset();
-                EDIExportHandler_GT.SetRange("Has Error", false);
-                EDIExportHandler_GT.SetRange(Status, EDIExportHandler_GT.Status::Export);
-                EDIExportHandler_GT.SetRange("EDI Document Type", EDIExportHandler_GT."EDI Document Type"::"OUT SLSRPT");
+                this.EDIExportHandler_GT.Reset();
+                this.EDIExportHandler_GT.SetRange("Has Error", false);
+                this.EDIExportHandler_GT.SetRange(Status, this.EDIExportHandler_GT.Status::Export);
+                this.EDIExportHandler_GT.SetRange("EDI Document Type", this.EDIExportHandler_GT."EDI Document Type"::"OUT SLSRPT");
 
-                Clear(RecordRef_GTR);
-                RecordRef_GTR.GetTable(EDIExportHandler_GT);
-                CreateURL(2, Company, 1, Page::"BET FN EDI Export Handler List", Database::"BET FN EDI Export Handler", RecordRef_GTR);
+                Clear(this.RecordRef_GTR);
+                this.RecordRef_GTR.GetTable(this.EDIExportHandler_GT);
+                this.BETFNControlLinesMgt.CreateURL(Company, ObjectType::Page, Page::"BET FN EDI Export Handler List", this.RecordRef_GTR);
             end;
         }
         field(162; "OUT SLSRPT To Create Error"; Integer)
@@ -828,14 +596,14 @@ table 5232609 "BET FN Control Line"
 
             trigger OnLookup()
             begin
-                EDIExportHandler_GT.Reset();
-                EDIExportHandler_GT.SetRange("Has Error", true);
-                EDIExportHandler_GT.SetRange(Status, EDIExportHandler_GT.Status::Create);
-                EDIExportHandler_GT.SetRange("EDI Document Type", EDIExportHandler_GT."EDI Document Type"::"OUT SLSRPT");
+                this.EDIExportHandler_GT.Reset();
+                this.EDIExportHandler_GT.SetRange("Has Error", true);
+                this.EDIExportHandler_GT.SetRange(Status, this.EDIExportHandler_GT.Status::Create);
+                this.EDIExportHandler_GT.SetRange("EDI Document Type", this.EDIExportHandler_GT."EDI Document Type"::"OUT SLSRPT");
 
-                Clear(RecordRef_GTR);
-                RecordRef_GTR.GetTable(EDIExportHandler_GT);
-                CreateURL(2, Company, 1, Page::"BET FN EDI Export Handler List", Database::"BET FN EDI Export Handler", RecordRef_GTR);
+                Clear(this.RecordRef_GTR);
+                this.RecordRef_GTR.GetTable(this.EDIExportHandler_GT);
+                this.BETFNControlLinesMgt.CreateURL(Company, ObjectType::Page, Page::"BET FN EDI Export Handler List", this.RecordRef_GTR);
             end;
         }
         field(163; "OUT SLSRPT To Export Error"; Integer)
@@ -845,14 +613,14 @@ table 5232609 "BET FN Control Line"
 
             trigger OnLookup()
             begin
-                EDIExportHandler_GT.Reset();
-                EDIExportHandler_GT.SetRange("Has Error", true);
-                EDIExportHandler_GT.SetRange(Status, EDIExportHandler_GT.Status::Export);
-                EDIExportHandler_GT.SetRange("EDI Document Type", EDIExportHandler_GT."EDI Document Type"::"OUT SLSRPT");
+                this.EDIExportHandler_GT.Reset();
+                this.EDIExportHandler_GT.SetRange("Has Error", true);
+                this.EDIExportHandler_GT.SetRange(Status, this.EDIExportHandler_GT.Status::Export);
+                this.EDIExportHandler_GT.SetRange("EDI Document Type", this.EDIExportHandler_GT."EDI Document Type"::"OUT SLSRPT");
 
-                Clear(RecordRef_GTR);
-                RecordRef_GTR.GetTable(EDIExportHandler_GT);
-                CreateURL(2, Company, 1, Page::"BET FN EDI Export Handler List", Database::"BET FN EDI Export Handler", RecordRef_GTR);
+                Clear(this.RecordRef_GTR);
+                this.RecordRef_GTR.GetTable(this.EDIExportHandler_GT);
+                this.BETFNControlLinesMgt.CreateURL(Company, ObjectType::Page, Page::"BET FN EDI Export Handler List", this.RecordRef_GTR);
             end;
         }
         field(202; "S. Shpt. Shipped Not Invoiced"; Integer)
@@ -860,88 +628,38 @@ table 5232609 "BET FN Control Line"
             BlankZero = true;
             Caption = 'Sales Shipment - Shipped Not Invoiced';
             ToolTip = 'Specifies the Sales Shipments that are shipped and not invoiced.';
-            trigger OnLookup()
-            var
-                SalesShipmentHeader_LT: Record "Sales Shipment Header";
-            begin
-                SalesShipmentHeader_LT.Reset();
-                SalesShipmentHeader_LT.SetCurrentKey("BET FN Shipped Not Invoiced");
-                SalesShipmentHeader_LT.SetRange("BET FN Shipped Not Invoiced", true);
 
-                Clear(RecordRef_GTR);
-                RecordRef_GTR.GetTable(SalesShipmentHeader_LT);
-                CreateURL(2, Company, 1, Page::"Posted Sales Shipments", Database::"Sales Shipment Header", RecordRef_GTR);
-            end;
         }
         field(203; "P. Rcpt. Received Not Invoiced"; Integer)
         {
             BlankZero = true;
             Caption = 'Purchase Receipt - Received Not Invoiced';
             ToolTip = 'Specifies the Purchase Receipts that are received and not invoiced.';
-            trigger OnLookup()
-            var
-                PurchRcptHeader_LT: Record "Purch. Rcpt. Header";
-            begin
-                PurchRcptHeader_LT.Reset();
-                PurchRcptHeader_LT.SetCurrentKey("BET FN Received Not Invoiced");
-                PurchRcptHeader_LT.SetRange("BET FN Received Not Invoiced", true);
 
-                Clear(RecordRef_GTR);
-                RecordRef_GTR.GetTable(PurchRcptHeader_LT);
-                CreateURL(2, Company, 1, Page::"Posted Purchase Receipts", Database::"Purch. Rcpt. Header", RecordRef_GTR);
-            end;
         }
         field(400; "Allow Posting From"; Date)
         {
             Caption = 'Allow Posting From';
             ToolTip = 'Specifies the Allow Posting From Date.';
-            trigger OnLookup()
-            begin
-                GeneralLedgerSetup_GT.Reset();
 
-                Clear(RecordRef_GTR);
-                RecordRef_GTR.GetTable(GeneralLedgerSetup_GT);
-                CreateURL(2, Company, 1, Page::"General Ledger Setup", Database::"General Ledger Setup", RecordRef_GTR);
-            end;
         }
         field(401; "Allow Posting To"; Date)
         {
             Caption = 'Allow Posting To';
             ToolTip = 'Specifies the Allow Posting To Date.';
-            trigger OnLookup()
-            begin
-                GeneralLedgerSetup_GT.Reset();
 
-                Clear(RecordRef_GTR);
-                RecordRef_GTR.GetTable(GeneralLedgerSetup_GT);
-                CreateURL(2, Company, 1, Page::"General Ledger Setup", Database::"General Ledger Setup", RecordRef_GTR);
-            end;
         }
         field(402; "Last Open Inv. Period Name"; Text[50])
         {
             Caption = 'Last Open Inv. Period Name';
             ToolTip = 'Specifies the Last Open Inv. Period Name.';
-            trigger OnLookup()
-            begin
-                InventoryPeriod_GT.Reset();
 
-                Clear(RecordRef_GTR);
-                RecordRef_GTR.GetTable(InventoryPeriod_GT);
-                CreateURL(2, Company, 1, Page::"Inventory Periods", Database::"Inventory Period", RecordRef_GTR);
-            end;
         }
         field(403; "Last Open Inv. Period End Date"; Date)
         {
             Caption = 'Last Open Inv. Period Ending Date';
             ToolTip = 'Specifies the Last Open Inv. Period End Date.';
-            trigger OnLookup()
-            begin
-                InventoryPeriod_GT.Reset();
 
-                Clear(RecordRef_GTR);
-                RecordRef_GTR.GetTable(InventoryPeriod_GT);
-                CreateURL(2, Company, 1, Page::"Inventory Periods", Database::"Inventory Period", RecordRef_GTR);
-            end;
         }
     }
 
@@ -959,17 +677,7 @@ table 5232609 "BET FN Control Line"
 
     var
         EDIExportHandler_GT: Record "BET FN EDI Export Handler";
-        INDESADVHeader_GT: Record "BET FN IN DESADV Header";
-        ININVOICHeader_GT: Record "BET FN IN INVOIC Header";
-        ININVRPTHeader_GT: Record "BET FN IN INVRPT Header";
-        INORDERSHeader_GT: Record "BET FN IN ORDERS Header";
-        INORDRSPHeader_GT: Record "BET FN IN ORDRSP Header";
-        INPRICATHeader_GT: Record "BET FN IN PRICAT Header";
-        INSLSRPTHeader_GT: Record "BET FN IN SLSRPT Header";
-        GeneralLedgerSetup_GT: Record "General Ledger Setup";
-        ICInboxTransaction_GT: Record "IC Inbox Transaction";
-        InventoryPeriod_GT: Record "Inventory Period";
-        JobQueueEntry_GT: Record "Job Queue Entry";
+        BETFNControlLinesMgt: Codeunit "BET FN ControlLines Mgt";
         RecordRef_GTR: RecordRef;
 
     procedure CreateICControlLines(var ControlLine_PT: Record "BET FN Control Line"; InitLines_P: Boolean)
@@ -979,7 +687,7 @@ table 5232609 "BET FN Control Line"
         HandledICInboxTrans_LT: Record "Handled IC Inbox Trans.";
         ICInboxTransaction_LT: Record "IC Inbox Transaction";
     begin
-        DeleteLinesBefore(ControlLine_PT, InitLines_P);
+        this.DeleteLinesBefore(ControlLine_PT, InitLines_P);
 
         ControlLineCompanySetup_LT.Reset();
         ControlLineCompanySetup_LT.SetRange("Show in IC Control Center", true);
@@ -987,7 +695,7 @@ table 5232609 "BET FN Control Line"
             repeat
                 ICSetup_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
                 if ICSetup_LT.Get() then begin
-                    InitLine(ControlLine_PT, ControlLineCompanySetup_LT."Company Name");
+                    this.InitLine(ControlLine_PT, ControlLineCompanySetup_LT."Company Name");
 
                     ICInboxTransaction_LT.Reset();
                     ICInboxTransaction_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
@@ -1020,13 +728,13 @@ table 5232609 "BET FN Control Line"
         ControlLineCompanySetup_LT: Record "BET FN Control Line Co Setup";
         JobQueueEntry: Record "Job Queue Entry";
     begin
-        DeleteLinesBefore(ControlLine_PT, InitLines_P);
+        this.DeleteLinesBefore(ControlLine_PT, InitLines_P);
 
         ControlLineCompanySetup_LT.Reset();
         ControlLineCompanySetup_LT.SetRange("Show in Job Que Contol Center", true);
         if ControlLineCompanySetup_LT.Find('-') then
             repeat
-                InitLine(ControlLine_PT, ControlLineCompanySetup_LT."Company Name");
+                this.InitLine(ControlLine_PT, ControlLineCompanySetup_LT."Company Name");
                 //Ready
                 JobQueueEntry.Reset();
                 JobQueueEntry.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
@@ -1073,13 +781,13 @@ table 5232609 "BET FN Control Line"
         INPRICATHeader_LT: Record "BET FN IN PRICAT Header";
         INSLSRPTHeader_LT: Record "BET FN IN SLSRPT Header";
     begin
-        DeleteLinesBefore(ControlLine_PT, InitLines_P);
+        this.DeleteLinesBefore(ControlLine_PT, InitLines_P);
 
         ControlLineCompanySetup_LT.Reset();
         ControlLineCompanySetup_LT.SetRange(ControlLineCompanySetup_LT."Show in EDI Control Center", true);
         if ControlLineCompanySetup_LT.Find('-') then
             repeat
-                InitLine(ControlLine_PT, ControlLineCompanySetup_LT."Company Name");
+                this.InitLine(ControlLine_PT, ControlLineCompanySetup_LT."Company Name");
                 // IN PRICAT
                 // Ohne Fehler
                 INPRICATHeader_LT.Reset();
@@ -1257,7 +965,7 @@ table 5232609 "BET FN Control Line"
         LocationFilter_L := '';
         LocationFilter_L := ControlLine_PT.CalcTransitLocationFilter();
 
-        DeleteLinesBefore(ControlLine_PT, InitLines_P);
+        this.DeleteLinesBefore(ControlLine_PT, InitLines_P);
 
         ControlLineCompanySetup_LT.Reset();
         ControlLineCompanySetup_LT.SetRange(ControlLineCompanySetup_LT."Show in WWS Control Center", true);
@@ -1267,7 +975,7 @@ table 5232609 "BET FN Control Line"
             repeat
                 DialogMgt_LC.UpdateDialog(0);
 
-                InitLine(ControlLine_PT, ControlLineCompanySetup_LT."Company Name");
+                this.InitLine(ControlLine_PT, ControlLineCompanySetup_LT."Company Name");
                 // VK-Lieferungen nicht fakturiert....
                 SalesShipmentHeader_LT.Reset();
                 SalesShipmentHeader_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
@@ -1300,7 +1008,7 @@ table 5232609 "BET FN Control Line"
         LocationFilter_L := '';
         LocationFilter_L := ControlLine_PT.CalcTransitLocationFilter();
 
-        DeleteLinesBefore(ControlLine_PT, InitLines_P);
+        this.DeleteLinesBefore(ControlLine_PT, InitLines_P);
 
         ControlLineCompanySetup_LT.Reset();
         ControlLineCompanySetup_LT.SetRange(ControlLineCompanySetup_LT."Show in FICO Control Center", true);
@@ -1310,7 +1018,7 @@ table 5232609 "BET FN Control Line"
             repeat
                 DialogMgt_LC.UpdateDialog(0);
 
-                InitLine(ControlLine_PT, ControlLineCompanySetup_LT."Company Name");
+                this.InitLine(ControlLine_PT, ControlLineCompanySetup_LT."Company Name");
                 // Felder füllen....
                 GeneralLedgerSetup_LT.Reset();
                 GeneralLedgerSetup_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
@@ -1344,7 +1052,7 @@ table 5232609 "BET FN Control Line"
 
     local procedure DeleteLinesBefore(var ControlLine_PT: Record "BET FN Control Line"; InitLines_P: Boolean)
     begin
-        if InitLines_P and IsTemporary() then begin
+        if InitLines_P and this.IsTemporary() then begin
             ControlLine_PT.Reset();
             ControlLine_PT.DeleteAll();
         end;
@@ -1369,6 +1077,7 @@ table 5232609 "BET FN Control Line"
         exit(Return_RP);
     end;
 
+    [Obsolete('#39887 Pending removal - please use "BET FN ControlLines Mgt".CreateUrl instead(will be removed in Version 29)', '26.5')]
     procedure CreateURL(ClientType_P: Option Current,Default,Windows,Web,SOAP,ODATA; Company_P: Text; ObjectType_P: Option "Table","Page","Report","Codeunit","Query","XMLport"; ObjectID_P: Integer; RecordID_P: Integer; var RecRef_PTR: RecordRef)
     var
         EDIExportHandler_LT: Record "BET FN EDI Export Handler";
@@ -1404,7 +1113,9 @@ table 5232609 "BET FN Control Line"
                             URL_L := GetUrl(ClientType::Windows, Company_P, ObjectType::Page, ObjectID_P, JobQueueEntry_LT)
                         else
                             URL_L := GetUrl(ClientType::Windows, Company_P, ObjectType::Page, ObjectID_P);
-                        RunURL(URL_L);
+#pragma warning disable AL0432
+                        this.RunURL(URL_L);
+#pragma warning restore AL0432
                     end
                     else
                         Page.Run(ObjectID_P, JobQueueEntry_LT);
@@ -1421,7 +1132,11 @@ table 5232609 "BET FN Control Line"
                     else
                         URL_L := GetUrl(ClientType::Windows, Company_P, ObjectType::Page, ObjectID_P);
                     if Company_P <> CompanyName() then
-                        RunURL(URL_L)
+#pragma warning disable AL0432
+#pragma warning disable AA0248
+                    RunURL(URL_L)
+#pragma warning restore AA0248
+#pragma warning restore AL0432
                     else
                         Page.Run(ObjectID_P, INPRICATHeader_LT);
                 end;
@@ -1437,7 +1152,11 @@ table 5232609 "BET FN Control Line"
                     else
                         URL_L := GetUrl(ClientType::Windows, Company_P, ObjectType::Page, ObjectID_P);
                     if Company_P <> CompanyName() then
-                        RunURL(URL_L)
+#pragma warning disable AL0432
+#pragma warning disable AA0248
+                    RunURL(URL_L)
+#pragma warning restore AA0248
+#pragma warning restore AL0432
                     else
                         Page.Run(ObjectID_P, INORDRSPHeader_LT);
                 end;
@@ -1453,7 +1172,11 @@ table 5232609 "BET FN Control Line"
                     else
                         URL_L := GetUrl(ClientType::Windows, Company_P, ObjectType::Page, ObjectID_P);
                     if Company_P <> CompanyName() then
-                        RunURL(URL_L)
+#pragma warning disable AL0432
+#pragma warning disable AA0248
+                    RunURL(URL_L)
+#pragma warning restore AA0248
+#pragma warning restore AL0432
                     else
                         Page.Run(ObjectID_P, INDESADVHeader_LT);
                 end;
@@ -1469,7 +1192,11 @@ table 5232609 "BET FN Control Line"
                     else
                         URL_L := GetUrl(ClientType::Windows, Company_P, ObjectType::Page, ObjectID_P);
                     if Company_P <> CompanyName() then
-                        RunURL(URL_L)
+#pragma warning disable AL0432
+#pragma warning disable AA0248
+                    RunURL(URL_L)
+#pragma warning restore AA0248
+#pragma warning restore AL0432
                     else
                         Page.Run(ObjectID_P, ININVOICHeader_LT);
                 end;
@@ -1485,7 +1212,11 @@ table 5232609 "BET FN Control Line"
                     else
                         URL_L := GetUrl(ClientType::Windows, Company_P, ObjectType::Page, ObjectID_P);
                     if Company_P <> CompanyName() then
-                        RunURL(URL_L)
+#pragma warning disable AL0432
+#pragma warning disable AA0248
+                    RunURL(URL_L)
+#pragma warning restore AA0248
+#pragma warning restore AL0432
                     else
                         Page.Run(ObjectID_P, INSLSRPTHeader_LT);
                 end;
@@ -1501,7 +1232,11 @@ table 5232609 "BET FN Control Line"
                     else
                         URL_L := GetUrl(ClientType::Windows, Company_P, ObjectType::Page, ObjectID_P);
                     if Company_P <> CompanyName() then
-                        RunURL(URL_L)
+#pragma warning disable AL0432
+#pragma warning disable AA0248
+                    RunURL(URL_L)
+#pragma warning restore AA0248
+#pragma warning restore AL0432
                     else
                         Page.Run(ObjectID_P, ININVRPTHeader_LT);
                 end;
@@ -1517,7 +1252,11 @@ table 5232609 "BET FN Control Line"
                     else
                         URL_L := GetUrl(ClientType::Windows, Company_P, ObjectType::Page, ObjectID_P);
                     if Company_P <> CompanyName() then
-                        RunURL(URL_L)
+#pragma warning disable AL0432
+#pragma warning disable AA0248
+                    RunURL(URL_L)
+#pragma warning restore AA0248
+#pragma warning restore AL0432
                     else
                         Page.Run(ObjectID_P, EDIExportHandler_LT);
                 end;
@@ -1533,7 +1272,11 @@ table 5232609 "BET FN Control Line"
                     else
                         URL_L := GetUrl(ClientType::Windows, Company_P, ObjectType::Page, ObjectID_P);
                     if Company_P <> CompanyName() then
-                        RunURL(URL_L)
+#pragma warning disable AL0432
+#pragma warning disable AA0248
+                    RunURL(URL_L)
+#pragma warning restore AA0248
+#pragma warning restore AL0432
                     else
                         Page.Run(ObjectID_P, ICInboxTransaction_LT);
                 end;
@@ -1549,7 +1292,11 @@ table 5232609 "BET FN Control Line"
                     else
                         URL_L := GetUrl(ClientType::Windows, Company_P, ObjectType::Page, ObjectID_P);
                     if Company_P <> CompanyName() then
-                        RunURL(URL_L)
+#pragma warning disable AL0432
+#pragma warning disable AA0248
+                    RunURL(URL_L)
+#pragma warning restore AA0248
+#pragma warning restore AL0432
                     else
                         Page.Run(ObjectID_P, HandledICInboxTrans_LT);
                 end;
@@ -1565,7 +1312,11 @@ table 5232609 "BET FN Control Line"
                     else
                         URL_L := GetUrl(ClientType::Windows, Company_P, ObjectType::Page, ObjectID_P);
                     if Company_P <> CompanyName() then
-                        RunURL(URL_L)
+#pragma warning disable AL0432
+#pragma warning disable AA0248
+                    RunURL(URL_L)
+#pragma warning restore AA0248
+#pragma warning restore AL0432
                     else
                         Page.Run(ObjectID_P, SalesShipmentHeader_LT);
                 end;
@@ -1581,7 +1332,11 @@ table 5232609 "BET FN Control Line"
                     else
                         URL_L := GetUrl(ClientType::Windows, Company_P, ObjectType::Page, ObjectID_P);
                     if Company_P <> CompanyName() then
-                        RunURL(URL_L)
+#pragma warning disable AL0432
+#pragma warning disable AA0248
+                    RunURL(URL_L)
+#pragma warning restore AA0248
+#pragma warning restore AL0432
                     else
                         Page.Run(ObjectID_P, PurchRcptHeader_LT);
                 end;
@@ -1597,7 +1352,11 @@ table 5232609 "BET FN Control Line"
                     else
                         URL_L := GetUrl(ClientType::Windows, Company_P, ObjectType::Page, ObjectID_P);
                     if Company_P <> CompanyName() then
-                        RunURL(URL_L)
+#pragma warning disable AL0432
+#pragma warning disable AA0248
+                    RunURL(URL_L)
+#pragma warning restore AA0248
+#pragma warning restore AL0432
                     else
                         Page.Run(ObjectID_P, GeneralLedgerSetup_LT);
                 end;
@@ -1613,7 +1372,11 @@ table 5232609 "BET FN Control Line"
                     else
                         URL_L := GetUrl(ClientType::Windows, Company_P, ObjectType::Page, ObjectID_P);
                     if Company_P <> CompanyName() then
-                        RunURL(URL_L)
+#pragma warning disable AA0248
+#pragma warning disable AL0432
+                    RunURL(URL_L)
+#pragma warning restore AL0432
+#pragma warning restore AA0248
                     else
                         Page.Run(ObjectID_P, InventoryPeriod_LT);
                 end;
@@ -1621,17 +1384,23 @@ table 5232609 "BET FN Control Line"
             else begin
                 URL_L := GetUrl(ClientType::Windows, Company_P, ObjectType::Page, ObjectID_P);
                 if Company_P <> CompanyName() then
+#pragma warning disable AA0248
+#pragma warning disable AL0432
                     RunURL(URL_L)
+#pragma warning restore AL0432
+#pragma warning restore AA0248
                 else
                     Page.Run(ObjectID_P);
             end;
         end;
     end;
 
+    [Obsolete('#39887 Pending removal - please use "BET FN ControlLines Mgt".RunUrl instead(will be removed in Version 29)', '26.5')]
     procedure RunURL(URL_P: Text)
     begin
         if URL_P <> '' then
             Hyperlink(URL_P);
     end;
+
 }
 

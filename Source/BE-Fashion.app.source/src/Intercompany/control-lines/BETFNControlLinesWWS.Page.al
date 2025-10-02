@@ -25,9 +25,39 @@ page 5232706 "BET FN Control Lines WWS"
                 }
                 field("S. Shpt. Shipped Not Invoiced"; Rec."S. Shpt. Shipped Not Invoiced")
                 {
+                    trigger OnDrillDown()
+                    var
+                        SalesShipmentHeader: Record "Sales Shipment Header";
+                        BETFNControlLinesMgt: Codeunit "BET FN ControlLines Mgt";
+                        RecordRef: RecordRef;
+
+                    begin
+                        SalesShipmentHeader.Reset();
+                        SalesShipmentHeader.SetCurrentKey("BET FN Shipped Not Invoiced");
+                        SalesShipmentHeader.SetRange("BET FN Shipped Not Invoiced", true);
+
+                        Clear(RecordRef);
+                        RecordRef.GetTable(SalesShipmentHeader);
+                        BETFNControlLinesMgt.CreateURL(Rec.Company, ObjectType::Page, Page::"Posted Sales Shipments", RecordRef);
+                    end;
                 }
                 field("P. Rcpt. Received Not Invoiced"; Rec."P. Rcpt. Received Not Invoiced")
                 {
+                    trigger OnDrillDown()
+                    var
+                        PurchRcptHeader: Record "Purch. Rcpt. Header";
+                        BETFNControlLinesMgt: Codeunit "BET FN ControlLines Mgt";
+                        RecordRef: RecordRef;
+
+                    begin
+                        PurchRcptHeader.Reset();
+                        PurchRcptHeader.SetCurrentKey("BET FN Received Not Invoiced");
+                        PurchRcptHeader.SetRange("BET FN Received Not Invoiced", true);
+
+                        Clear(RecordRef);
+                        RecordRef.GetTable(PurchRcptHeader);
+                        BETFNControlLinesMgt.CreateURL(Rec.Company, ObjectType::Page, Page::"Posted Purchase Receipts", RecordRef);
+                    end;
                 }
             }
         }
@@ -83,6 +113,7 @@ page 5232706 "BET FN Control Lines WWS"
             }
         }
     }
+
 
     trigger OnOpenPage()
     begin
