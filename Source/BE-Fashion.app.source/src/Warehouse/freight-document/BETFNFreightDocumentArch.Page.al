@@ -168,7 +168,7 @@ page 5407856 "BET FN Freight Document Arch"
                 {
                     ApplicationArea = All;
                 }
-                field("Ship-to Contact"; Rec."Ship-to Contact")
+                field("Ship-to Contact"; Rec."Ship-to Contact Name")
                 {
                     ApplicationArea = All;
                 }

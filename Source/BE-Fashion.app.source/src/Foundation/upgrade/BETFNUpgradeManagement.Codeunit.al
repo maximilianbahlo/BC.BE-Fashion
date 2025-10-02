@@ -347,6 +347,12 @@ codeunit 5407534 "BET FN Upgrade Management"
             UpgradeTagMgt.SetUpgradeTag(GetUpgradeBETFNLotTag());
         end;
 
+        // Upgrade BET FN Freight List Header
+        if not UpgradeTagMgt.HasUpgradeTag(GetUpgradeFreightListHeaderShipToContactTag()) then begin
+            UpgradeFreightListHeaderShipToContact();
+            UpgradeTagMgt.SetUpgradeTag(GetUpgradeFreightListHeaderShipToContactTag());
+        end;
+
         // Switch to Modern EDI General Implementation
         if not UpgradeTagMgt.HasUpgradeTag(GetModernEDIGeneralTag()) then begin
             CreateModernEDIGeneralFeature();
@@ -2844,6 +2850,28 @@ codeunit 5407534 "BET FN Upgrade Management"
 
     end;
 
+    #region Upgrade Freight List Header Ship-to Contact
+    local procedure GetUpgradeFreightListHeaderShipToContactTag(): Code[250]
+    begin
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('Be-Fashion-39637-UpgradeBETFNFreightListHeaderShipToContactTag-20250905');
+    end;
+
+    local procedure UpgradeFreightListHeaderShipToContact()
+    var
+        BETFNFreightDocumentHeader: Record "BET FN Freight Document Header";
+        BETFNFreightDocHdrArchive: Record "BET FN Freight Doc Hdr Arch";
+        dt, dt2 : DataTransfer;
+    begin
+        dt.SetTables(Database::"BET FN Freight Document Header", Database::"BET FN Freight Document Header");
+        dt.AddFieldValue(BETFNFreightDocumentHeader.FieldNo("Ship-to Contact"), BETFNFreightDocumentHeader.FieldNo("Ship-to Contact Name"));
+        dt.CopyFields();
+
+        dt2.SetTables(Database::"BET FN Freight Doc Hdr Arch", Database::"BET FN Freight Doc Hdr Arch");
+        dt2.AddFieldValue(BETFNFreightDocHdrArchive.FieldNo("Ship-to Contact"), BETFNFreightDocHdrArchive.FieldNo("Ship-to Contact Name"));
+    end;
+    #endregion Upgrade Freight List Header Ship-to Contact
+
     #region Upgrade Order Correction Substitution Item Description
     local procedure GetOrderCorrSubstItemDescrTag(): Code[250]
     begin
@@ -2865,8 +2893,7 @@ codeunit 5407534 "BET FN Upgrade Management"
         dt2.AddFieldValue(BETFNOrderCorrectionLine.FieldNo("Substitute Item Description"), BETFNOrderCorrectionLine.FieldNo("Substitute Item Descr."));
         dt2.CopyFields();
     end;
-
-    #endregion
+    #endregion Upgrade Order Correction Substitution Item Description
 
     #region Upgrade BET FN Lot
     local procedure GetUpgradeBETFNLotTag(): Code[250]
@@ -2955,6 +2982,7 @@ codeunit 5407534 "BET FN Upgrade Management"
         PerCompanyUpgradeTags.Add(GetUpgradeBETFNEmailDocumentEntryTag());
         PerCompanyUpgradeTags.Add(GetReturnTypesToEnumTag());
         PerCompanyUpgradeTags.Add(GetUpgradeBETFNLotTag());
+        PerCompanyUpgradeTags.Add(GetUpgradeFreightListHeaderShipToContactTag());
         PerCompanyUpgradeTags.Add(GetOrderCorrSubstItemDescrTag());
     end;
 }

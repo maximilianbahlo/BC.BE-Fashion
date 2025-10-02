@@ -315,7 +315,7 @@ page 5407555 "BET FN Item Search Mobile"
                     trigger OnValidate()
                     begin
                         CurrPage.Variant_Ctrl.Page.SetCalcInventory(CalcInventoryGlobal);
-                        CurrPage.EAN_Ctrl.Page.SetCalcInv(CalcInventoryGlobal);
+                        CurrPage.GTIN_Ctrl.Page.SetCalcInv(CalcInventoryGlobal);
                     end;
                 }
                 field("<CalcAvailability_G>"; CalcAvailabilityGlobal)
@@ -327,7 +327,6 @@ page 5407555 "BET FN Item Search Mobile"
                     trigger OnValidate()
                     begin
                         CurrPage.Variant_Ctrl.Page.SetCalcAvail(CalcAvailabilityGlobal);
-                        CurrPage.EAN_Ctrl.Page.SetCalcAvail(CalcAvailabilityGlobal);
                     end;
                 }
 
@@ -453,7 +452,18 @@ page 5407555 "BET FN Item Search Mobile"
                 Visible = false;
                 Enabled = false;
             }
+#pragma warning disable AL0432
             part(EAN_Ctrl; "BET FN Item Search EAN FactBox")
+#pragma warning restore AL0432
+            {
+                SubPageLink = "Item No." = field("Item No.");
+                Visible = false;
+                Enabled = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = 'Pending removal - (will be removed on version 29)';
+                ObsoleteTag = '26.5';
+            }
+            part(GTIN_Ctrl; "BET FN It. Search GTIN FactBox")
             {
                 SubPageLink = "Item No." = field("Item No.");
                 Visible = false;

@@ -93,7 +93,7 @@ page 5407855 "BET FN Freight Document Archs"
                 field("Ship-to City"; Rec."Ship-to City")
                 {
                 }
-                field("Ship-to Contact"; Rec."Ship-to Contact")
+                field("Ship-to Contact"; Rec."Ship-to Contact Name")
                 {
                 }
                 field("Ship-to Post Code"; Rec."Ship-to Post Code")

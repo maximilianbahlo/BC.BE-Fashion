@@ -148,6 +148,9 @@ table 5079493 "BET FN Freight Doc Hdr Arch"
 
             Caption = 'Ship-to Contact';
             ToolTip = 'Specifies the Ship-to Contact.';
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Field will be removed in future release. Use "Ship-to Contact Name" instead.';
+            ObsoleteTag = '26.4';
         }
         field(107; "Ship-to Post Code"; Code[20])
         {
@@ -171,6 +174,12 @@ table 5079493 "BET FN Freight Doc Hdr Arch"
             Caption = 'Ship-to Country/Region Code';
             TableRelation = "Country/Region";
             ToolTip = 'Specifies the Ship-to Country/Region Code.';
+        }
+        field(110; "Ship-to Contact Name"; Text[100])
+        {
+
+            Caption = 'Ship-to Contact';
+            ToolTip = 'Specifies the Ship-to Contact.';
         }
         field(120; Status; Option)
         {

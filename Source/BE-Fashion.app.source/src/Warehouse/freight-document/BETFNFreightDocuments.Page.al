@@ -56,7 +56,7 @@ page 5079334 "BET FN Freight Documents"
                 field("Ship-to City"; Rec."Ship-to City")
                 {
                 }
-                field("Ship-to Contact"; Rec."Ship-to Contact")
+                field("Ship-to Contact"; Rec."Ship-to Contact Name")
                 {
                 }
                 field("Ship-to Post Code"; Rec."Ship-to Post Code")

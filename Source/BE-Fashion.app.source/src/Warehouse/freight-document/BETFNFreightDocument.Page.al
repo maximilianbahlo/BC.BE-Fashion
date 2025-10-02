@@ -195,7 +195,7 @@ page 5079332 "BET FN Freight Document"
                     ApplicationArea = All;
                     QuickEntry = false;
                 }
-                field("Ship-to Contact"; Rec."Ship-to Contact")
+                field("Ship-to Contact"; Rec."Ship-to Contact Name")
                 {
                     ApplicationArea = All;
                     QuickEntry = false;
