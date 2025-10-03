@@ -12,6 +12,8 @@ page 5407530 "BET FN Get Purchase Ret Shpts"
     SourceTable = "Return Shipment Header";
     SourceTableTemporary = true;
     Extensible = true;
+    InsertAllowed = false;
+    DeleteAllowed = false;
 
     layout
     {
@@ -20,6 +22,7 @@ page 5407530 "BET FN Get Purchase Ret Shpts"
             repeater(Control5079223)
             {
                 ShowCaption = false;
+
                 field("Pick To Cr. Memo"; Rec."BET FN Pick To Credit Memo")
                 {
                     Editable = true;
@@ -174,6 +177,9 @@ page 5407530 "BET FN Get Purchase Ret Shpts"
                     RunObject = page "Purchase Receipt Statistics";
                     RunPageLink = "No." = field("No.");
                     ShortcutKey = 'F7';
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#39895 Pending removal - In promoted actions moved to "Stats".';
+                    ObsoleteTag = '26.5';
                 }
                 action("Co&mments")
                 {
@@ -218,6 +224,16 @@ page 5407530 "BET FN Get Purchase Ret Shpts"
                     Rec.Navigate();
                 end;
             }
+            action(Stats)
+            {
+                Caption = 'Statistics';
+                ToolTip = 'Statistics';
+                Image = Statistics;
+                RunObject = page "Purchase Receipt Statistics";
+                RunPageLink = "No." = field("No.");
+                ShortcutKey = 'F7';
+
+            }
         }
         area(Promoted)
         {
@@ -231,8 +247,9 @@ page 5407530 "BET FN Get Purchase Ret Shpts"
                 actionref("&Navigate_Promoted"; "&Navigate")
                 {
                 }
-                actionref(Statistics_Promoted; Statistics)
+                actionref(Statistics_Promoted; Stats)
                 {
+
                 }
             }
         }

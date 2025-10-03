@@ -227,7 +227,7 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
         SalesLine_LT: Record "Sales Line";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         NoOrderLineWithOutstandingQtyExistingErr: Label 'No Order Line with outstanding quantity existing.';
-        PurchaseOrderStatusErr: Label 'Puchase Order %1 status is not %2.', Comment = '%1 %2';
+        StatusErr: Label '%1 %2 status is not %3.', Comment = '%1 Tablecaption SalesHeader %2 Doc.No. %3 Status=Released';
         ErrorText_L: Text;
         IsHandled: Boolean;
     begin
@@ -245,7 +245,7 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
             if SalesHeader_PT.Status <> SalesHeader_PT.Status::Released then begin
                 EDIExportHandler_PT."Has Error" := true;
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
-                                                    EDIErrorCodesSetup_LT."Default Error Code", StrSubstNo(PurchaseOrderStatusErr, SalesHeader_PT."No.", SalesHeader_PT.Status::Released), '');
+                                                    EDIErrorCodesSetup_LT."Default Error Code", StrSubstNo(StatusErr, SalesHeader_PT.TableCaption(), SalesHeader_PT."No.", SalesHeader_PT.Status::Released), '');
             end;
 
         //Zeilen überprüfen

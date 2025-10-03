@@ -447,13 +447,15 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
 
     local procedure CheckININVRPTLine(var ININVRPTLine_PT: Record "BET FN IN INVRPT Line"; ININVRPTHeader_PT: Record "BET FN IN INVRPT Header"): Boolean
     var
-        ItemReference: Record "Item Reference";
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
         EDISetup_LT: Record "BET FN EDI Setup";
+        ItemReference: Record "Item Reference";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         DecimalBuffer_L: Decimal;
         IncorrectErr: Label '%1/%2 incorrect', Comment = '%1 %2';
+        ValueMustNotBeEmptyFashionSetupErr: Label 'The value of the field "%1" in "%2" must not be empty.', Comment = '%1 = Fieldcaption, %2 = TableCaption';
         ErrorText_L: Text;
+
     begin
         if ININVRPTLine_PT."Ignore Line" then
             exit(true);
@@ -485,7 +487,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
               and not ININVRPTHeader_PT."Allow Lines without Phys. Inv"
             then begin
                 ININVRPTLine_PT."Has Error" := true;
-                ErrorText_L := ININVRPTLine_PT.FieldCaption("Current Inventory");
+                ErrorText_L := StrSubstNo(ValueMustNotBeEmptyFashionSetupErr, ININVRPTLine_PT.FieldCaption("Current Inventory"), ININVRPTLine_PT.TableCaption());
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN INVRPT Line", ININVRPTLine_PT."Document No.", ININVRPTLine_PT."Line No.",
                                                   EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
             end;
@@ -506,7 +508,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         if ININVRPTHeader_PT."Process Transfer" then begin
             if ININVRPTLine_PT."Inventory Movement Quantity" = '' then begin
                 ININVRPTLine_PT."Has Error" := true;
-                ErrorText_L := ININVRPTLine_PT.FieldCaption("Inventory Movement Quantity");
+                ErrorText_L := StrSubstNo(ValueMustNotBeEmptyFashionSetupErr, ININVRPTLine_PT.FieldCaption("Inventory Movement Quantity"), ININVRPTLine_PT.TableCaption());
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN INVRPT Line", ININVRPTLine_PT."Document No.", ININVRPTLine_PT."Line No.",
                                                   EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
             end;
