@@ -224,6 +224,9 @@ pageextension 5407697 "BET FN Customer List Ext" extends "Customer List"
                     RunObject = page "BET FN Sales Order Stats Fltr";
                     RunPageLink = "Sell-to Customer No. Filter" = field("No.");
                     RunPageView = sorting("Sell-to Customer No.");
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#39647 Pending removal - whole functionality obsolete(will be removed in Version 29)';
+                    ObsoleteTag = '26.5';
                 }
                 action("BET FN Sales Orders To Ship Statistic")
                 {
@@ -275,8 +278,13 @@ pageextension 5407697 "BET FN Customer List Ext" extends "Customer List"
         }
         addlast(Category_Category8)
         {
+#pragma warning disable AL0432
             actionref("BET FN Order Statistic_Promoted"; "BET FN Order Statistic")
+#pragma warning restore AL0432
             {
+                ObsoleteState = Pending;
+                ObsoleteReason = '#39647 Pending removal - whole functionality obsolete(will be removed in Version 29)';
+                ObsoleteTag = '26.5';
             }
             actionref("BET FN Sales Orders To Ship Statistic_Promoted"; "BET FN Sales Orders To Ship Statistic")
             {

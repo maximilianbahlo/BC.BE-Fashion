@@ -31,7 +31,7 @@ permissionset 5138666 "FN Temporary Tables"
         tabledata "BET FN Required Components" = RIMD,
         tabledata "BET FN Temporary Phys Invt Dev" = RIMD,
         tabledata "BET FN Picking Prop Qty Buf" = RIMD,
-        tabledata "BET FN Sales Order Statistic" = RIMD,
+
         tabledata "BET FN Sales Ords Shp Stats" = RIMD,
         tabledata "BET FN Sales Ord Shp Stats Dtl" = RIMD,
         tabledata "BET FN Customer Structure Buf" = RIMD,

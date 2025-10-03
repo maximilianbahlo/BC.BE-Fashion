@@ -5,13 +5,16 @@
 page 5232541 "BET FN Sales Order Statistic"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'Sales Order Statistic';
     Editable = false;
     PageType = Worksheet;
     SourceTable = "BET FN Sales Order Statistic";
     SourceTableView = sorting("Document No.", "Sell-to Customer No.");
     Extensible = true;
+    ObsoleteState = Pending;
+    ObsoleteReason = '#39647 Pending removal - whole funktionality obsolete(will be removed in Version 29)';
+    ObsoleteTag = '26.5';
 
     layout
     {

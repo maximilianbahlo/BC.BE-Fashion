@@ -11,6 +11,9 @@ page 5232540 "BET FN Sales Order Stats Fltr"
     SourceTable = "BET FN Sales Order Statistic";
     UsageCategory = ReportsAndAnalysis;
     Extensible = true;
+    ObsoleteState = Pending;
+    ObsoleteReason = '#39647 Pending removal - whole module obsolete(will be removed in Version 29)';
+    ObsoleteTag = '26.5';
 
     layout
     {
@@ -272,10 +275,12 @@ page 5232540 "BET FN Sales Order Stats Fltr"
 
     actions
     {
+
         area(Processing)
         {
             group("F&unctions")
             {
+
                 Caption = 'Functions';
                 action("Calucalate Values")
                 {
