@@ -858,6 +858,8 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         BETFNScanCheckHeader.TestField("Scan Finished", false);
         ScanCheckSourceTable.Get(BETFNScanCheckHeader."Source Type");
 
+        OnBeforeControlScan(BETFNScanCheckHeader, ScanCheckSourceTable);
+
         if Qty = 0 then
             Qty := 1;
 
@@ -2993,6 +2995,11 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnCreateDocumentHeaderBeforeModify(var BETFNScanCheckHeader: Record "BET FN Scan Check Header"; SourceType: Integer; SourceSubtype: Option; SourceID: Code[20]; SourceBatchName: Code[10])
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeControlScan(BETFNScanCheckHeader: Record "BET FN Scan Check Header"; var ScanCheckSourceTable: Record "BET FN Scan Check Source Table")
     begin
     end;
 
