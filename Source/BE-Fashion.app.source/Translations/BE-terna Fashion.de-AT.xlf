@@ -657,6 +657,1278 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Intercomp - View - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2831200811 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item Fast Entry Colour</source>
+          <target state="translated">Artikelschnellerfassung Farbe</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Colour - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2831200811 - Method 804474859 - NamedType 1589836758" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Renaming this record is not allowed.</source>
+          <target state="translated">Umbenennen ist nicht erlaubt.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Colour - Method OnRename - NamedType RenameIsNotAllowedErr</note>
+        </trans-unit>
+        <trans-unit id="Table 2831200811 - Field 3397177271 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the colour code for the fast entry item.</source>
+          <target state="translated">Gibt den Farbcode für die Artikelschnellerfassung an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Colour - Field Colour Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2831200811 - Field 3397177271 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Colour Code</source>
+          <target state="translated">Farbcode</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Colour - Field Colour Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2831200811 - Field 61633210 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the colour description for the fast entry item.</source>
+          <target state="translated">Gibt die Farbbeschreibung für die Artikelschnellerfassung an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Colour - Field Colour Description - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2831200811 - Field 61633210 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Colour Description</source>
+          <target state="translated">Farbbeschreibung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Colour - Field Colour Description - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2831200811 - Field 1037119892 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the item category code for the fast entry item.</source>
+          <target state="translated">Gibt die Artikelkategorie für die Artikelschnellerfassung an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Colour - Field Item Category Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2831200811 - Field 1037119892 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item Category Code</source>
+          <target state="translated">Artikelkategoriencode</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Colour - Field Item Category Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2831200811 - Field 1663593181 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the unique identifier for the fast entry item.</source>
+          <target state="translated">Gibt die eindeutige ID für die Artikelschnellerfassung an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Colour - Field Primary Key - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2831200811 - Field 1663593181 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Primary Key</source>
+          <target state="translated">Primärschlüssel</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Colour - Field Primary Key - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2831200811 - Field 2649109136 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the sequence starting size in the size run.</source>
+          <target state="translated">Gibt die Startgrößenreihenfolge für die Artikelschnellerfassung an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Colour - Field Sequence Size from - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2831200811 - Field 2649109136 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sequence Size from</source>
+          <target state="translated">Startgrößenreihenfolge</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Colour - Field Sequence Size from - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2831200811 - Field 2797668203 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the sequence ending size in the size run.</source>
+          <target state="translated">Gibt die Endgrößenreihenfolge für die Artikelschnellerfassung an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Colour - Field Sequence Size to - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2831200811 - Field 2797668203 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sequence Size to</source>
+          <target state="translated">Endgrößenreihenfolge</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Colour - Field Sequence Size to - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2831200811 - Field 2436329341 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the starting size in the size run.</source>
+          <target state="translated">Gibt die Startgröße für die Artikelschnellerfassung an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Colour - Field Size from - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2831200811 - Field 2436329341 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Size from</source>
+          <target state="translated">Startgröße</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Colour - Field Size from - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2831200811 - Field 935208872 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the size run for the fast entry item.</source>
+          <target state="translated">Gibt den Größengang für die Artikelschnellerfassung an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Colour - Field Size Run - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2831200811 - Field 935208872 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Size Run</source>
+          <target state="translated">Größengang</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Colour - Field Size Run - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2831200811 - Field 4120172283 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the size run sorting key for the fast entry item.</source>
+          <target state="translated">Gibt die Größengangsortierung für die Artikelschnellerfassung an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Colour - Field Size Run Sorting Key - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2831200811 - Field 4120172283 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Size Run Sorting Key</source>
+          <target state="translated">Größengangsortierung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Colour - Field Size Run Sorting Key - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2831200811 - Field 544236530 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the ending size in the size run.</source>
+          <target state="translated">Gibt die Endgröße für die Artikelschnellerfassung an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Colour - Field Size to - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2831200811 - Field 544236530 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Size to</source>
+          <target state="translated">Endgröße</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Colour - Field Size to - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2831200811 - Field 4285414955 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the vendor colour code for the fast entry item.</source>
+          <target state="translated">Gibt den Kreditorenfarbcode für die Artikelschnellerfassung an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Colour - Field Vendor Colour Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2831200811 - Field 4285414955 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Vendor Colour Code</source>
+          <target state="translated">Kred.-Farbcode</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Colour - Field Vendor Colour Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2831200811 - Field 2267260174 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the vendor colour description for the fast entry item.</source>
+          <target state="translated">Gibt die Kreditorenfarbbeschreibung für die Artikelschnellerfassung an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Colour - Field Vendor Colour Description - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2831200811 - Field 2267260174 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Vendor Colour Description</source>
+          <target state="translated">Kred.-Farbbeschreibung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Colour - Field Vendor Colour Description - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2831200811 - Field 1527594213 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the vendor number for the fast entry item.</source>
+          <target state="translated">Gibt den Kreditor für die Artikelschnellerfassung an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Colour - Field Vendor No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2831200811 - Field 1527594213 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Vendor No.</source>
+          <target state="translated">Kreditorennr.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Colour - Field Vendor No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2381583768 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item Fast Entry Item</source>
+          <target state="translated">Artikelschnellerfassung Artikel</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Item - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2381583768 - Field 1853773618 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the brand code assigned to the item for the selected vendor.</source>
+          <target state="translated">Gibt den Markencode für den ausgewählten Kreditor an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Item - Field Brand Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2381583768 - Field 1853773618 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Brand Code</source>
+          <target state="translated">Markencode</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Item - Field Brand Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2381583768 - Field 2114370072 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Calculation in %.</source>
+          <target state="translated">Gibt die Kalkulation in % an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Item - Field Calculation % - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2381583768 - Field 2114370072 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Calculation %</source>
+          <target state="translated">Kalkulation %</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Item - Field Calculation % - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2381583768 - Field 3461834954 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the description of the item.</source>
+          <target state="translated">Gibt die Beschreibung des Artikels an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Item - Field Description - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2381583768 - Field 3461834954 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Description</source>
+          <target state="translated">Beschreibung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Item - Field Description - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2381583768 - Field 47657272 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies an additional description for the item.</source>
+          <target state="translated">Gibt eine zusätzliche Beschreibung dieses Artikels an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Item - Field Description 2 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2381583768 - Field 47657272 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Description 2</source>
+          <target state="translated">Beschreibung 2</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Item - Field Description 2 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2381583768 - Field 2510242120 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the division code related to the item.</source>
+          <target state="translated">Gibt den zugeordneten Abteilungscode an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Item - Field Division Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2381583768 - Field 2510242120 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Division Code</source>
+          <target state="translated">Abteilungscode</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Item - Field Division Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2381583768 - Field 1904382620 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the gross sales price of the item in local currency.</source>
+          <target state="translated">Gibt den Bruttoverkaufspreis des Artikels in der Mandantenwährung an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Item - Field Gross Sales Price (LCY) - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2381583768 - Field 1904382620 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Gross Sales Price (LCY)</source>
+          <target state="translated">Brutto-VK (MW)</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Item - Field Gross Sales Price (LCY) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2381583768 - Field 2555898499 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Gross Sales Profit in %.</source>
+          <target state="translated">Gibt 'Spanne %' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Item - Field Gross Sales Profit % - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2381583768 - Field 2555898499 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Gross Sales Profit %</source>
+          <target state="translated">Spanne %</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Item - Field Gross Sales Profit % - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2381583768 - Field 3706033331 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the type of identification number for the item.</source>
+          <target state="translated">Gibt 'Identnummerntyp' an</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Item - Field Ident Number Type - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2381583768 - Field 3706033331 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ident Number Type</source>
+          <target state="translated">Identnummerntyp</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Item - Field Ident Number Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2381583768 - Field 1037119892 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the item category code assigned to the item for the selected vendor.</source>
+          <target state="translated">Gibt den zu Artikel und Kreditor zugeordneten Artikelkategoriencode an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Item - Field Item Category Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2381583768 - Field 1037119892 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item Category Code</source>
+          <target state="translated">Artikelkategoriencode</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Item - Field Item Category Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2381583768 - Field 3782069568 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the label price of the item in local currency.</source>
+          <target state="translated">Gibt den Etikettenpreis des Artikels in der Mandantenwährung an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Item - Field Label Price (LCY) - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2381583768 - Field 3782069568 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Label Price (LCY)</source>
+          <target state="translated">Etikettenpreis (MW)</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Item - Field Label Price (LCY) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2381583768 - Field 1671043930 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the label type for the item.</source>
+          <target state="translated">Gibt den Etikettentyp an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Item - Field Label Type - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2381583768 - Field 1671043930 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Label Type</source>
+          <target state="translated">Etikettentyp</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Item - Field Label Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2381583768 - Field 3433977004 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the main waregroup code for the item.</source>
+          <target state="translated">Gibt 'Hauptwarengruppencode' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Item - Field Main Waregroup Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2381583768 - Field 3433977004 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Main Waregroup Code</source>
+          <target state="translated">Hauptwarengruppencode</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Item - Field Main Waregroup Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2381583768 - Field 1663593181 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the unique identifier for the fast entry item.</source>
+          <target state="translated">Gibt die eindeutige ID für die Artikelschnellerfassung an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Item - Field Primary Key - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2381583768 - Field 1663593181 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Primary Key</source>
+          <target state="translated">Primärschlüssel</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Item - Field Primary Key - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2381583768 - Field 3888925649 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the retail consignment margin in % for the vendor.</source>
+          <target state="translated">Gibt die Spanne in % für den Konsignationslieferanten an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Item - Field Retail Consignment Margin % - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2381583768 - Field 3888925649 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Retail Consignment Margin %</source>
+          <target state="translated">Konsispanne %</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Item - Field Retail Consignment Margin % - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2381583768 - Field 3590700088 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the retail consignment type for the item.</source>
+          <target state="translated">Gibt 'Retail-Konsignationsart' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Item - Field Retail Consignment Type - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2381583768 - Field 3590700088 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Retail Consignment Type</source>
+          <target state="translated">Retail-Konsignationsart</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Item - Field Retail Consignment Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2381583768 - Field 1126729205 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the retail customer price group code for the gross sales price.</source>
+          <target state="translated">Gibt die Debitorenpreisgruppe für die Verkaufspreise an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Item - Field Retail Cust. Price Gr. Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2381583768 - Field 1126729205 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Retail Customer Price Group Code</source>
+          <target state="translated">Debitorenpreisgruppe Verkaufspreise</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Item - Field Retail Cust. Price Gr. Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2381583768 - Field 1038849004 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the season code for the item.</source>
+          <target state="translated">Gibt den Saisoncode an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Item - Field Season Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2381583768 - Field 1038849004 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Season Code</source>
+          <target state="translated">Saisoncode</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Item - Field Season Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2381583768 - Field 68186622 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the unit cost of the item in local currency.</source>
+          <target state="translated">Gibt den Einkaufspreis ohne MwSt. an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Item - Field Unit Cost (LCY) - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2381583768 - Field 68186622 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Unit Cost (LCY)</source>
+          <target state="translated">Einkaufspreis (MW)</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Item - Field Unit Cost (LCY) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2381583768 - Field 2430374758 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the VAT business posting group for the gross sales price calculation.</source>
+          <target state="translated">Gibt die MwSt.-Geschäftsbuchungsgruppe (Preis) an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Item - Field VAT Business Posting Group - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2381583768 - Field 2430374758 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>VAT Business Posting Group</source>
+          <target state="translated">MwSt.-Geschäftsbuchungsgruppe</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Item - Field VAT Business Posting Group - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2381583768 - Field 633887033 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the VAT product posting group for the gross sales price calculation.</source>
+          <target state="translated">Gibt die MwSt.-Produktbuchungsgruppe (Preis) an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Item - Field VAT Product Posting Group - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2381583768 - Field 633887033 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>VAT Product Posting Group</source>
+          <target state="translated">MwSt.-Produktbuchungsgruppe</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Item - Field VAT Product Posting Group - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2381583768 - Field 2903269170 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the item number as defined by the vendor.</source>
+          <target state="translated">Gibt die Nummer des Kreditors für diesen Artikel an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Item - Field Vendor Item No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2381583768 - Field 2903269170 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Vendor Item No.</source>
+          <target state="translated">Kred.-Artikelnr.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Item - Field Vendor Item No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2381583768 - Field 3119688693 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the name of the vendor associated with the item.</source>
+          <target state="translated">Gibt den Namen des Kreditors für diesen Artikel an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Item - Field Vendor Name - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2381583768 - Field 3119688693 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Vendor Name</source>
+          <target state="translated">Kreditorenname</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Item - Field Vendor Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2381583768 - Field 1527594213 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the vendor number associated with the item.</source>
+          <target state="translated">Gibt die Kreditorennr. an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Item - Field Vendor No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2381583768 - Field 1527594213 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Vendor No.</source>
+          <target state="translated">Kreditorennr.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Item - Field Vendor No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2381583768 - Field 1370279308 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the retail consignment type as defined by the vendor.</source>
+          <target state="translated">Gibt die Retail-Konsignationsart des Kreditors an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Item - Field Vendor Retail Consignment Type - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2381583768 - Field 1370279308 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Vendor Retail Consignment Type</source>
+          <target state="translated">Retail-Konsignationsart Kreditor</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Item - Field Vendor Retail Consignment Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1649212570 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item Fast Entry Variant</source>
+          <target state="translated">Artikelschnellerfassung Variante</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Variant - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1649212570 - Field 2114370072 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Calculation in %.</source>
+          <target state="translated">Gibt die Kalkulation in % an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Variant - Field Calculation % - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 1649212570 - Field 2114370072 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Calculation %</source>
+          <target state="translated">Kalkulation %</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Variant - Field Calculation % - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1649212570 - Field 3397177271 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the colour code for the fast entry item.</source>
+          <target state="translated">Gibt den Farbcode für die Artikelschnellerfassung an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Variant - Field Colour Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 1649212570 - Field 3397177271 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Colour Code</source>
+          <target state="translated">Farbcode</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Variant - Field Colour Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1649212570 - Field 3561864605 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies whether to create the variant for the fast entry item.</source>
+          <target state="translated">Gibt an, ob diese Variante angelegt werden soll.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Variant - Field Create Variant - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 1649212570 - Field 3561864605 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create Variant</source>
+          <target state="translated">Variante anlegen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Variant - Field Create Variant - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1649212570 - Field 1904382620 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the gross sales price of the item in local currency.</source>
+          <target state="translated">Gibt den Bruttoverkaufspreis des Artikels in der Mandantenwährung an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Variant - Field Gross Sales Price (LCY) - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 1649212570 - Field 1904382620 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Gross Sales Price (LCY)</source>
+          <target state="translated">Brutto-VK (MW)</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Variant - Field Gross Sales Price (LCY) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1649212570 - Field 2555898499 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Gross Sales Profit in %.</source>
+          <target state="translated">Gibt 'Spanne %' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Variant - Field Gross Sales Profit % - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 1649212570 - Field 2555898499 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Gross Sales Profit %</source>
+          <target state="translated">Spanne %</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Variant - Field Gross Sales Profit % - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1649212570 - Field 1405402048 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Global Trade Item Number (GTIN) for the fast entry item.</source>
+          <target state="translated">Gibt die GTIN für die Artikelvariante an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Variant - Field GTIN - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 1649212570 - Field 1405402048 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>GTIN</source>
+          <target state="translated">GTIN</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Variant - Field GTIN - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1649212570 - Field 3706033331 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the type of identification number for the item.</source>
+          <target state="translated">Gibt 'Identnummerntyp' an</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Variant - Field Ident Number Type - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 1649212570 - Field 3706033331 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ident Number Type</source>
+          <target state="translated">Identnummerntyp</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Variant - Field Ident Number Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1649212570 - Field 975935101 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Indicates whether an internal GTIN has been created for the item variant.</source>
+          <target state="translated">Gibt an, dass eine interne GTIN für die Artikelvariante angelegt wurde.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Variant - Field Internal GTIN Created - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 1649212570 - Field 975935101 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Internal GTIN Created</source>
+          <target state="translated">interne GTIN errichtet</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Variant - Field Internal GTIN Created - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1649212570 - Field 1037119892 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the item category code for the fast entry item.</source>
+          <target state="translated">Gibt die Artikelkategorie für die Artikelschnellerfassung an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Variant - Field Item Category Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 1649212570 - Field 1037119892 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item Category Code</source>
+          <target state="translated">Artikelkategoriencode</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Variant - Field Item Category Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1649212570 - Field 3782069568 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the label price of the item in local currency.</source>
+          <target state="translated">Gibt den Etikettenpreis des Artikels in der Mandantenwährung an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Variant - Field Label Price (LCY) - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 1649212570 - Field 3782069568 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Label Price (LCY)</source>
+          <target state="translated">Etikettenpreis (MW)</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Variant - Field Label Price (LCY) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1649212570 - Field 1663593181 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the unique identifier for the fast entry item.</source>
+          <target state="translated">Gibt die eindeutige ID für die Artikelschnellerfassung an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Variant - Field Primary Key - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 1649212570 - Field 1663593181 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Primary Key</source>
+          <target state="translated">Primärschlüssel</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Variant - Field Primary Key - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1649212570 - Field 3888925649 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the retail consignment margin in % for the vendor.</source>
+          <target state="translated">Gibt die Spanne in % für den Konsignationslieferanten an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Variant - Field Retail Consignment Margin % - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 1649212570 - Field 3888925649 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Retail Consignment Margin %</source>
+          <target state="translated">Konsispanne %</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Variant - Field Retail Consignment Margin % - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1649212570 - Field 3590700088 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the retail consignment type for the item.</source>
+          <target state="translated">Gibt 'Retail-Konsignationsart' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Variant - Field Retail Consignment Type - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 1649212570 - Field 3590700088 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Retail Consignment Type</source>
+          <target state="translated">Retail-Konsignationsart</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Variant - Field Retail Consignment Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1649212570 - Field 3465261670 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the sequence size for the fast entry item.</source>
+          <target state="translated">Gibt die Größenreihenfolge für die Artikelschnellerfassung an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Variant - Field Sequence Size - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 1649212570 - Field 3465261670 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sequence Size</source>
+          <target state="translated">Größenreihenfolge</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Variant - Field Sequence Size - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1649212570 - Field 3964473375 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the size for the fast entry item.</source>
+          <target state="translated">Gibt die Größe für die Artikelschnellerfassung an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Variant - Field Size - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 1649212570 - Field 3964473375 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Size</source>
+          <target state="translated">Größe</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Variant - Field Size - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1649212570 - Field 935208872 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the size run for the fast entry item.</source>
+          <target state="translated">Gibt den Größengang für die Artikelschnellerfassung an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Variant - Field Size Run - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 1649212570 - Field 935208872 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Size Run</source>
+          <target state="translated">Größengang</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Variant - Field Size Run - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1649212570 - Field 68186622 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the unit cost (LCY) for the fast entry item.</source>
+          <target state="translated">Gibt den Einkaufspreis ohne MwSt. an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Variant - Field Unit Cost (LCY) - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 1649212570 - Field 68186622 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Unit Cost (LCY)</source>
+          <target state="translated">Einkaufspreis (MW)</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Variant - Field Unit Cost (LCY) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1649212570 - Field 2430374758 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the VAT business posting group for the gross sales price calculation.</source>
+          <target state="translated">Gibt die MwSt.-Geschäftsbuchungsgruppe (Preis) an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Variant - Field VAT Business Posting Group - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 1649212570 - Field 2430374758 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>VAT Business Posting Group</source>
+          <target state="translated">MwSt.-Geschäftsbuchungsgruppe</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Variant - Field VAT Business Posting Group - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1649212570 - Field 633887033 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the VAT product posting group for the gross sales price calculation.</source>
+          <target state="translated">Gibt die MwSt.-Produktbuchungsgruppe (Preis) an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Variant - Field VAT Product Posting Group - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 1649212570 - Field 633887033 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>VAT Product Posting Group</source>
+          <target state="translated">MwSt.-Produktbuchungsgruppe</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Variant - Field VAT Product Posting Group - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1649212570 - Field 1527594213 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the vendor number associated with the item.</source>
+          <target state="translated">Gibt die Kreditorennr. an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Variant - Field Vendor No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 1649212570 - Field 1527594213 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Vendor No.</source>
+          <target state="translated">Kreditorennr.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Variant - Field Vendor No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4146482547 - NamedType 3435635424" size-unit="char" translate="yes" xml:space="preserve">
+          <source>There are already variants created for this size run. Do you want to continue? (All existing variants will be deleted if you continue)</source>
+          <target state="translated">Es wurden bereits Varianten für diesen Größengang angelegt, Soll fortgesetzt werden? (alle angelegten Varianten werden gelöscht)</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit IFE Colour Colour Default - NamedType ThereAreAlreadyVariantsQst</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4146482547 - Method 2399168183 - NamedType 1386875350" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The starting size must be less than the ending size.</source>
+          <target state="translated">Die Startgröße muss kleiner als die Endgröße sein.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit IFE Colour Colour Default - Method ValidateSizeFrom - NamedType SequenceSizeFromMustBeLessThanSequenceSizeToErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4146482547 - Method 844384436 - NamedType 601183894" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The ending size must be greater than the starting size.</source>
+          <target state="translated">Die Endgröße muss Größer als die Startgröße sein.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit IFE Colour Colour Default - Method ValidateSizeTo - NamedType SequenceSizeToMustBeLessThanSequenceSizeFromErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4146482547 - Method 1264314936 - NamedType 2562454968" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The vendor colour code %1 does already exist. The description must not be changed.</source>
+          <target state="translated">Der Kreditorenfarbcode %1 existiert bereits. Die Beschreibung darf nicht geändert werden.</target>
+          <note from="Developer" annotates="general" priority="2">%1 vendor colour code</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit IFE Colour Colour Default - Method ValidateVendorColourDescription - NamedType VendorColourDescriptionMustNoBeChangedErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 811526851 - Method 1574352350 - NamedType 2604036620" size-unit="char" translate="yes" xml:space="preserve">
+          <source>There are no GTINs to create.</source>
+          <target state="translated">Es müssen keine GTINs angelegt werden.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit IFE Create GTIN Default - Method CreateInternalGTINsForItemFastEntryColourSizeRun - NamedType NoGTINsToCreateMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3789410624 - Method 2341017761 - NamedType 3522989727" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The unit cost (LCY) must be less than the gross sales price (LCY).</source>
+          <target state="translated">Der Einkaufspreis muss kleiner als der Verkaufspreis sein.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit IFE Item Default - Method ValidateGrossSalesPriceLCY - NamedType UnitCostMustBeLessThanGrossSalesPriceErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3789410624 - Method 2341017761 - NamedType 3261908966" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The label price (LCY) must be greater than or equal to the gross sales price (LCY).</source>
+          <target state="translated">Der Etikettenpreis muss größer oder gleich dem Verkaufspreis sein.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit IFE Item Default - Method ValidateGrossSalesPriceLCY - NamedType LabelPriceMustBeGreaterThanOrEqualToGrossSalesPriceErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3789410624 - Method 897407058 - NamedType 736085729" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The %1 %2 is invalid, since it does not use item variants.</source>
+          <target state="translated">Der %1 %2 ist ungültig, da er keine Artikelvarianten vorsieht.</target>
+          <note from="Developer" annotates="general" priority="2">%1 field caption, %2 ident no. type</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit IFE Item Default - Method ValidateItemCategoryCode - NamedType InvalidIdentNoTypeErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3789410624 - Method 3698722133 - NamedType 3585345122" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The label price (LCY) must not be less than the gross sales price (LCY).</source>
+          <target state="translated">Der Etikettenpreis darf nicht kleiner als der Verkaufspreis sein.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit IFE Item Default - Method ValidateLabelPriceLCY - NamedType LabelPriceMustNotBeLessThanGrossSalesPriceErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3789410624 - Method 1000832358 - NamedType 940338051" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Only consignment vendors can have a different retail consignment type than the vendor retail consignment type.</source>
+          <target state="translated">Nur Konsignationskreditoren können für Artikel eine abweichende Retail-Konsignationsart haben.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit IFE Item Default - Method ValidateRetailConsignmentType - NamedType OnlyConsignmentVendorsCanHaveDifferentRetailConsignmentTypesErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3789410624 - Method 3550487447 - NamedType 1523730855" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The unit cost cannot be changed since it is calculated out of the gross sales price.</source>
+          <target state="translated">Der Einkaufspreis kann nicht geändert werden, da er aus dem Verkaufspreis berechnet wird.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit IFE Item Default - Method ValidateUnitCostLCY - NamedType UnitCostCalculatedWithGrossSalesPriceErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3789410624 - Method 3550487447 - NamedType 3522989727" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The unit cost (LCY) must be less than the gross sales price (LCY).</source>
+          <target state="translated">Der Einkaufspreis muss kleiner als der Verkaufspreis sein.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit IFE Item Default - Method ValidateUnitCostLCY - NamedType UnitCostMustBeLessThanGrossSalesPriceErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3789410624 - Method 1443754954 - NamedType 848324376" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The vendor item no. %1 already exists for vendor %2.</source>
+          <target state="translated">Die Kreditorenartikelnr. %1 existiert bereits für den Kreditor %2.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = Vendor Item No., %2 = Vendor No.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit IFE Item Default - Method ValidateVendorItemNo - NamedType VendorItemNoAlreadyUsedErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3687166666 - Method 2341017761 - NamedType 3522989727" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The unit cost (LCY) must be less than the gross sales price (LCY).</source>
+          <target state="translated">Der Einkaufspreis muss kleiner als der Verkaufspreis sein.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit IFE Variant Default - Method ValidateGrossSalesPriceLCY - NamedType UnitCostMustBeLessThanGrossSalesPriceErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3687166666 - Method 2174916870 - NamedType 1943920924" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The GTIN already exists in the item reference table.</source>
+          <target state="translated">Die GTN existiert bereits im GTIN-Stamm.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit IFE Variant Default - Method ValidateGTIN - NamedType GTINAlreadyExistsInItemReferenceTableErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3687166666 - Method 2174916870 - NamedType 261916596" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The GTIN already exists for the item.</source>
+          <target state="translated">Die GTIN existiert bereits bei einer anderen Variante des Artikels.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit IFE Variant Default - Method ValidateGTIN - NamedType GTINAlreadyExistsForTheItemErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3687166666 - Method 3698722133 - NamedType 3585345122" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The label price (LCY) must not be less than the gross sales price (LCY).</source>
+          <target state="translated">Der Etikettenpreis darf nicht kleiner als der Verkaufspreis sein.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit IFE Variant Default - Method ValidateLabelPriceLCY - NamedType LabelPriceMustNotBeLessThanGrossSalesPriceErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3687166666 - Method 3550487447 - NamedType 1523730855" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The unit cost cannot be changed since it is calculated out of the gross sales price.</source>
+          <target state="translated">Der Einkaufspreis kann nicht geändert werden, da er aus dem Verkaufspreis berechnet wird.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit IFE Variant Default - Method ValidateUnitCostLCY - NamedType UnitCostCalculatedWithGrossSalesPriceErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3687166666 - Method 3550487447 - NamedType 3522989727" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The unit cost (LCY) must be less than the gross sales price (LCY).</source>
+          <target state="translated">Der Einkaufspreis muss kleiner als der Verkaufspreis sein.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit IFE Variant Default - Method ValidateUnitCostLCY - NamedType UnitCostMustBeLessThanGrossSalesPriceErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 940576017 - Method 3259453005 - NamedType 3202864711" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The unit cost and the item category code must be given to calculate the gross sales price (LCY).</source>
+          <target state="translated">Der Einkaufspreis und die Artikelkategorie müssen angegeben werden, um den Verkaufspreis zu berechnen.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Item Fast Entry Mgt - Method CalculateSalesPriceFromUnitCostAndCalculationPercent - NamedType UnitCostAndItemCategoryMustBeGivenErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 940576017 - Method 1242327801 - NamedType 1805678404" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The code %1 cannot be found in table %2.</source>
+          <target state="translated">Der Code %1 existiert nicht in der Tabelle %2.</target>
+          <note from="Developer" annotates="general" priority="2">%1 code, %2 table name</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Item Fast Entry Mgt - Method CheckColourFields - NamedType TheCodeCannotBeFoundInTableErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 940576017 - Method 2426544678 - NamedType 409738905" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The check digit if the GTIN %1 is not correct.</source>
+          <target state="translated">Die Prüfziffer für die GTIN %1 ist ungültig.</target>
+          <note from="Developer" annotates="general" priority="2">%1 GTIN</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Item Fast Entry Mgt - Method CheckGTIN - NamedType CheckDigitDoesNotMatchErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 940576017 - Method 2426544678 - NamedType 3557469302" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The GTIN must have 13 digits.</source>
+          <target state="translated">Die GTIN muss 13-stellig sein.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Item Fast Entry Mgt - Method CheckGTIN - NamedType GTINMustHave13DigitsErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 940576017 - Method 3369284430 - NamedType 281636171" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The %1 must be either %2 or %3 when the vendor has the %4 set to %5.</source>
+          <target state="translated">Die %1 muss %2 oder %3 sein wenn der Kreditor die %4 %5 hat.</target>
+          <note from="Developer" annotates="general" priority="2">%1 Retail Consignment Type caption, %2 first possible type, %3= second possible type, %4 Retail Consignment Type caption, %5 retail consignment type of the vendor</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Item Fast Entry Mgt - Method CheckItemFields - NamedType RetailConsignmentTypeMustBeXorYWhenVendorRetailConsignmentTypeIsZErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 940576017 - Method 3369284430 - NamedType 2260822292" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The %1 %2 is not valid (vendor no. %3).</source>
+          <target state="translated">Die %1 %2 ist ungültig (Kreditorennr. %3).</target>
+          <note from="Developer" annotates="general" priority="2">%1 Retail Consignment Type caption, %2 retail consignment type of the vendor, %3 vendor no.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Item Fast Entry Mgt - Method CheckItemFields - NamedType InvalidRetailConsignmentTypeErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 940576017 - Method 137606404 - NamedType 2716990786" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The size run %1 does not have the size %2 assigned.</source>
+          <target state="translated">Der Größengang %1 hat die Größe %2 nicht zugeordnet.</target>
+          <note from="Developer" annotates="general" priority="2">%1 size run, %2 size</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Item Fast Entry Mgt - Method CheckVariantFields - NamedType SizeRunDoesNotHaveSizeErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 940576017 - Method 2969475792 - NamedType 2660360254" size-unit="char" translate="yes" xml:space="preserve">
+          <source>There are no more colours available for the current item.</source>
+          <target state="translated">Es gibt keine weiteren möglichen Farben für den Artikel.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Item Fast Entry Mgt - Method CopyItemFastEntryColour - NamedType NoMoreColoursErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 940576017 - Method 1654868452 - NamedType 2827841590" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The GTIN must be given to create a GTIN record.</source>
+          <target state="translated">Die GTIN muss angegeben werden um einen GTIN-Datensatz zu erstellen.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Item Fast Entry Mgt - Method CreateGTIN - NamedType GTINMustBeGivenErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 940576017 - Method 3719377803 - NamedType 2379887463" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Creating Item\Colours: @1@@@@@\Variants: @2@@@@@</source>
+          <target state="translated">Artikel errichten\Farben: @1@@@@@\Varianten: @2@@@@@</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Item Fast Entry Mgt - Method CreateItem - NamedType ProgressTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 940576017 - Method 1644033592 - NamedType 2294161522" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Price List %1 does not exist. Please update the default code in %2.</source>
+          <target state="translated">Preisliste %1 existiert nicht. Bitte aktualisieren Sie den Vorgabecode in %2.</target>
+          <note from="Developer" annotates="general" priority="2">%1 price list no., %2 setup table name.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Item Fast Entry Mgt - Method CreatePriceListHeader - NamedType PriceListMissingErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 940576017 - Method 1644033592 - NamedType 389584343" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The item creation price list type %1 is not valid.</source>
+          <target state="translated">Die %1 ist ungültig.</target>
+          <note from="Developer" annotates="general" priority="2">%1 item creation price list type</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Item Fast Entry Mgt - Method CreatePriceListHeader - NamedType ItemCreationPriceListTypeIsInvalidErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 940576017 - Method 2286636142 - NamedType 3183170781" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The item number and variant code must be given to create a prices.</source>
+          <target state="translated">Die Artikelnummer und der Variantencode müssen angegeben werden, um Preise zu errichten.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Item Fast Entry Mgt - Method CreatePrices - NamedType ItemNoAndVariantCodeMustBeGivenErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 940576017 - Method 355292373 - NamedType 2587857878" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The item number must be given to create a variant.</source>
+          <target state="translated">Die Artikelnummer muss angegeben werden, um Varianten zu errichten.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Item Fast Entry Mgt - Method CreateVariant - NamedType ItemNoMustBeGivenErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 940576017 - Method 2387060780 - NamedType 3860189983" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No setup found for the item fast entry. Please open the Page "Item Fast Entry Setup" to configure the item fast entry.</source>
+          <target state="translated">Es wurde keine Einrichtung für die Artikelschnellerfassung gefunden. Öffnen Sie bitte die Page 'Einrichtung Artikelschnellerfassung' um die Einrichtung vorzunehmen.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Item Fast Entry Mgt - Method GetItemFastEntrySetup - NamedType NoSetupFoundErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 940576017 - Method 1101000205 - NamedType 1794113323" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No item was created.</source>
+          <target state="translated">Es wurde kein Artikel errichtet.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Item Fast Entry Mgt - Method OpenItemFastEntryPageFromPurchaseOrderLine - NamedType NoItemCreatedErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 940576017 - Method 460666207 - NamedType 3822533628" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No item template was selected.</source>
+          <target state="translated">Es wurde keine Artikelvorlage ausgewählt.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Item Fast Entry Mgt - Method SelectAndApplyItemTemplateToItemFastEntryItem - NamedType NoItemTemplateSelectedErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 940576017 - Method 250240453 - NamedType 812160848" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Missing setting in "%1".</source>
+          <target state="translated">Es fehlt eine Einrichtung in der Tabelle "%1".</target>
+          <note from="Developer" annotates="general" priority="2">%1 Tablecaption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Item Fast Entry Mgt - Method TestSetupField - NamedType FieldNotFilledErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 940576017 - Method 250240453 - NamedType 1004398487" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The Field "%1" on Table "%2" has no value. Please specify one.</source>
+          <target state="translated">Das Feld "%1" in der Tabelle "%2" enthält keinen Wert. Bitte geben Sie einen Wert an.</target>
+          <note from="Developer" annotates="general" priority="2">%1 Fieldcaption, %2 Tablecaption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Item Fast Entry Mgt - Method TestSetupField - NamedType FieldNoValueErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 940576017 - Method 250240453 - NamedType 1876544423" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Open %1</source>
+          <target state="translated">Öffne %1</target>
+          <note from="Developer" annotates="general" priority="2">%1 Tablecaption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Item Fast Entry Mgt - Method TestSetupField - NamedType ActionCaptionErr</note>
+        </trans-unit>
+        <trans-unit id="Page 1005465139 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item Fast Entry</source>
+          <target state="translated">Artikelschnellerfassung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Item Fast Entry - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1005465139 - Method 4177352842 - NamedType 3186283920" size-unit="char" translate="yes" xml:space="preserve">
+          <source>You changed some data in the page but did not create the item. Do you really want to close the page and discard the data?</source>
+          <target state="translated">Sie haben einige Eingaben auf der Seite gemacht, jedoch keinen Artikel errichtet. Soll die Seite wirklich geschlossen und die Daten verworfen werden?</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Item Fast Entry - Method OnQueryClosePage - NamedType ReallyClosePageQst</note>
+        </trans-unit>
+        <trans-unit id="Page 1005465139 - Control 3418909229 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Colours</source>
+          <target state="translated">Farben</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Item Fast Entry - Control Colours - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1005465139 - Control 419426744 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Information</source>
+          <target state="translated">Information</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Item Fast Entry - Control Information - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1005465139 - Control 2891209287 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item Data</source>
+          <target state="translated">Artikeldaten</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Item Fast Entry - Control ItemData - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1005465139 - Control 3335437634 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shows the item number of the last created item.</source>
+          <target state="translated">Gibt die Nr. des zuletzt errichteten Artikels an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Item Fast Entry - Control LastItemNo - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1005465139 - Control 3335437634 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Last Item No.</source>
+          <target state="translated">letzte Artikelnr.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Item Fast Entry - Control LastItemNo - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1005465139 - Action 3881200715 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Apply an item template to the current item data.</source>
+          <target state="translated">Artikelvorlage auf die aktuellen Artikeldaten anwenden.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Item Fast Entry - Action ApplyItemTemplate - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1005465139 - Action 3881200715 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Apply Item Template</source>
+          <target state="translated">Artikelvorlage anwenden</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Item Fast Entry - Action ApplyItemTemplate - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1005465139 - Action 3290934664 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Clear all entered data on the page.</source>
+          <target state="translated">Alle eingegeben Daten zurücksetzen.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Item Fast Entry - Action ClearPageAction - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1005465139 - Action 3290934664 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Clear Page</source>
+          <target state="translated">Seite zurücksetzen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Item Fast Entry - Action ClearPageAction - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1005465139 - Action 3290934664 - Method 1377591017 - NamedType 3722472016" size-unit="char" translate="yes" xml:space="preserve">
+          <source>You changed some data in the page but did not create the item. Do you really want to clear the page and discard the data?</source>
+          <target state="translated">Sie haben einige Eingaben auf der Seite gemacht, jedoch keinen Artikel errichtet. Soll die Seite wirklich zurückgesetzt und die Daten verworfen werden?</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Item Fast Entry - Action ClearPageAction - Method OnAction - NamedType ClearPageQst</note>
+        </trans-unit>
+        <trans-unit id="Page 1005465139 - Action 3719377803 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create the item and its variants based on the entered data.</source>
+          <target state="translated">Artikel und Artikelvarianten auf Basis der eingegeben Daten errichten.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Item Fast Entry - Action CreateItem - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1005465139 - Action 3719377803 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create Item</source>
+          <target state="translated">Artikel errichten</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Item Fast Entry - Action CreateItem - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1005465139 - Action 3719377803 - Method 1377591017 - NamedType 3205312257" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Do you want to create the item, item variants, prices and GTINs based on the entered data?</source>
+          <target state="translated">Sollen auf Basis der eingegebenen Daten ein Artikel, Artikelvarianten und Preise errichtet werden?</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Item Fast Entry - Action CreateItem - Method OnAction - NamedType CreateItemQst</note>
+        </trans-unit>
+        <trans-unit id="Page 1005465139 - Action 3719377803 - Method 1377591017 - NamedType 3505291168" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The item %1 was created successfully.</source>
+          <target state="translated">Der Artikel %1 wurde erfolgreich errichtet.</target>
+          <note from="Developer" annotates="general" priority="2">%1 item no.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Item Fast Entry - Action CreateItem - Method OnAction - NamedType ItemCreatedMsg</note>
+        </trans-unit>
+        <trans-unit id="Page 411664626 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BET FN Item Fast Entry Colour Part</source>
+          <target state="translated">Artikelschnellerfassung Farbe Sub</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Item Fast Entry Colour Part - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 411664626 - Control 3785320288 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the number of variants for the colour/size run combination.</source>
+          <target state="translated">Gibt die Anzahl der Varianten für die Kombination aus Größengang und Farbe an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Item Fast Entry Colour Part - Control VariantCount - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 411664626 - Control 3785320288 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Variant Count</source>
+          <target state="translated">Anzahl Varianten</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Item Fast Entry Colour Part - Control VariantCount - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 411664626 - Action 3453930903 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Copies the current colour to a new colour, including all variants.</source>
+          <target state="translated">Kopiert die aktuelle Farbe auf eine neue Farbe, inklusive aller Varianten.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Item Fast Entry Colour Part - Action CopyColour - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 411664626 - Action 3453930903 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Copy Colour</source>
+          <target state="translated">Farbe kopieren</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Item Fast Entry Colour Part - Action CopyColour - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1649212570 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item Fast Entry Variant</source>
+          <target state="translated">Artikelschnellerfassung Variante</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Item Fast Entry Variant - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1649212570 - Action 2468544633 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create internal GTINs for all variants.</source>
+          <target state="translated">Interne GTINs für alle Varianten anlegen.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Item Fast Entry Variant - Action CreateInternalGTIN - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1649212570 - Action 2468544633 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create Internal GTINs</source>
+          <target state="translated">interne GTINs anlegen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Item Fast Entry Variant - Action CreateInternalGTIN - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1649212570 - Action 2468544633 - Method 1377591017 - NamedType 2873829846" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create internal GTINs for all variants that don't have a GTIN?</source>
+          <target state="translated">Sollen GTINs für alle Varianten angelegt werden, die keine GTIN haben?</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Item Fast Entry Variant - Action CreateInternalGTIN - Method OnAction - NamedType CreateInternalGTINsQst</note>
+        </trans-unit>
+        <trans-unit id="Page 1649212570 - Action 1754627979 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Switch the Create Variant field for all selected variants.</source>
+          <target state="translated">Schaltet das Feld "Variante errichten" für alle ausgewählten Varianten um.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Item Fast Entry Variant - Action SwitchCreateVariant - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1649212570 - Action 1754627979 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Switch Create Variant</source>
+          <target state="translated">Variante errichten umschalten</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Item Fast Entry Variant - Action SwitchCreateVariant - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1649212570 - Action 1754627979 - Method 1377591017 - NamedType 1581340132" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Switch the Create Variant flag for %1 records?</source>
+          <target state="translated">Soll der Haken "Variante errichten" für %1 Datensätze umgeschaltet werden?</target>
+          <note from="Developer" annotates="general" priority="2">%1 is the number of selected records.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Item Fast Entry Variant - Action SwitchCreateVariant - Method OnAction - NamedType SwitchVariantsQst</note>
+        </trans-unit>
+        <trans-unit id="Page 314141807 - Action 2995867310 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 314141807">
+          <source>Create multiple items quickly by entering only the essential information.</source>
+          <target state="translated">Artikel schnell durch Eingabe der wesentlichen Informationen errichten.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension P5232602 Purchase Role Center - Action BET FN Item Fast Entry - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 314141807 - Action 2995867310 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 314141807">
+          <source>Item Fast Entry</source>
+          <target state="translated">Artikelschnellerfassung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension P5232602 Purchase Role Center - Action BET FN Item Fast Entry - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 314141807 - Action 3198981103 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 314141807">
+          <source>Set up the Item Fast Entry functionality.</source>
+          <target state="translated">Einrichtung der Artikelschnellerfassung.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension P5232602 Purchase Role Center - Action BET FN Item Fast Entry Setup - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 314141807 - Action 3198981103 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 314141807">
+          <source>Item Fast Entry Setup</source>
+          <target state="translated">Einrichtung Artikelschnellerfassung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension P5232602 Purchase Role Center - Action BET FN Item Fast Entry Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2394176922 - Action 2995867310 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
+          <source>Open the Item Fast Entry page to create an item.</source>
+          <target state="translated">Öffnen der Artikelschnellerfassung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension P54 Purchase Order Subform - Action BET FN Item Fast Entry - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2394176922 - Action 2995867310 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
+          <source>Item Fast Entry</source>
+          <target state="translated">Artikelschnellerfassung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension P54 Purchase Order Subform - Action BET FN Item Fast Entry - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 458855558 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ident Numbers Type</source>
+          <target state="translated">Identnummerntyp</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Ident Numbers Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 458855558 - EnumValue 1383905037 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Default</source>
+          <target state="translated">Standard</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Ident Numbers Type - EnumValue Default - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 458855558 - EnumValue 163214015 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Group Ident</source>
+          <target state="translated">Gruppenidentnummern</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Ident Numbers Type - EnumValue Group Ident - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 458855558 - EnumValue 3742724852 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Single Ident</source>
+          <target state="translated">Einzelidentnummern</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Ident Numbers Type - EnumValue Single Ident - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1005465139 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item Fast Entry</source>
+          <target state="translated">Artikelschnellerfassung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet Item Fast Entry - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1532553722 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item Fast Entry Setup</source>
+          <target state="translated">Einrichtung Artikelschnellerfassung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1532553722 - Field 2620951683 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Indicates whether to create internal GTINs when copying a colour and the variants of the source colour have internal GTINs.</source>
+          <target state="translated">Gibt an, ob beim Kopieren einer Farbe interne GTINs angelegt werden, wenn für die Herkunftsfarbe ebenfalls interne GTINs angelegt wurden.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Setup - Field Cr. int. GTINs on colour copy - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 1532553722 - Field 2620951683 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create internal GTINs on colour copy</source>
+          <target state="translated">interne GTINs bei Farbkopie angelen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Setup - Field Cr. int. GTINs on colour copy - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1532553722 - Field 3483456049 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the creation type for item fast entry.</source>
+          <target state="translated">Gibt die Errichtungsart für die Artikelschnellerfassung an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Setup - Field Item F. E. Creation Type - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 1532553722 - Field 3483456049 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item Fast Entry Creation Type</source>
+          <target state="translated">Errichtungsart Artikelschnellerfassung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Setup - Field Item F. E. Creation Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1532553722 - Field 2177058455 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the GTIN creation type for item fast entry.</source>
+          <target state="translated">Gibt die GTIN-Errichtungsart für die Artikelschnellerfassung an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Setup - Field Item F. E. GTIN Cr. Type - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 1532553722 - Field 2177058455 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item Fast Entry GTIN Creation Type</source>
+          <target state="translated">GTIN-Errichtungsart Artikelschnellerfassung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Setup - Field Item F. E. GTIN Cr. Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1532553722 - Field 1180665016 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the type of item fast entry item.</source>
+          <target state="translated">Gibt die Artikelschnellerfassungsart an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Setup - Field Item Fast Entry Item Type - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 1532553722 - Field 1180665016 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item Fast Entry Item Type</source>
+          <target state="translated">Artikelschnellerfassungsart</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Setup - Field Item Fast Entry Item Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1532553722 - Field 1663593181 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the unique identifier for the item fast entry setup.</source>
+          <target state="translated">Gibt die eindeutige ID für die Einrichtung Artikelschnellerfassung an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Setup - Field Primary Key - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 1532553722 - Field 1663593181 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Primary Key</source>
+          <target state="translated">Primärschlüssel</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Setup - Field Primary Key - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1532553722 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item Fast Entry Setup</source>
+          <target state="translated">Einrichtung Artikelschnellerfassung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Item Fast Entry Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1532553722 - Control 2445482498 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>General</source>
+          <target state="translated">Allgemein</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Item Fast Entry Setup - Control General - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3198086044 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item Fast Entry Creation Type</source>
+          <target state="translated">Errichtungsart Artikelschnellerfassung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Item Fast Entry Creation Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 258742311 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item Fast Entry GTIN Creation Type</source>
+          <target state="translated">GTIN-Errichtungsart Artikelschnellerfassung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Item Fast Entry GTIN Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1180665016 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item Fast Entry Item Type</source>
+          <target state="translated">Artikelschnellerfassungsart</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Item Fast Entry Item Type - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 4227552773 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Lot Detail Line</source>
           <target state="translated">Lot Detailzeile</target>
@@ -274323,231 +275595,231 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order List Ext - Control BET FN Order Date - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="PageExtension 3388045917 - Method 2738469715 - NamedType 2266655392" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 3388045917">
+        <trans-unit id="PageExtension 2394176922 - Method 2738469715 - NamedType 2266655392" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 3388045917">
           <source>Activating Cancel for %1 line(s). Continue?</source>
-          <target state="translated">Aktiviere Storno auf %1 Zeile(n). Fortfahren?</target>
+          <target state="needs-translation"/>
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Method BETFNCancelSelectedLines - NamedType ActivatingCancelQst</note>
         </trans-unit>
-        <trans-unit id="PageExtension 3388045917 - Method 2738469715 - NamedType 3457229789" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 3388045917">
+        <trans-unit id="PageExtension 2394176922 - Method 2738469715 - NamedType 3457229789" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 3388045917">
           <source>Canceled...</source>
-          <target state="translated">Stornieren...</target>
+          <target state="needs-translation"/>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Method BETFNCancelSelectedLines - NamedType CancelledTxt</note>
         </trans-unit>
-        <trans-unit id="PageExtension 3388045917 - Method 2738469715 - NamedType 2937841743" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 3388045917">
+        <trans-unit id="PageExtension 2394176922 - Method 2738469715 - NamedType 2937841743" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 3388045917">
           <source>Deactivating Cancel for %1 line(s). Continue?</source>
-          <target state="translated">Deaktiviere Storno auf %1 Zeile(n). Fortfahren?</target>
+          <target state="needs-translation"/>
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Method BETFNCancelSelectedLines - NamedType DeactivatingCancelQst</note>
         </trans-unit>
-        <trans-unit id="PageExtension 3388045917 - Method 1802880558 - NamedType 2837866653" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 3388045917">
+        <trans-unit id="PageExtension 2394176922 - Method 1802880558 - NamedType 2837866653" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 3388045917">
           <source>Create new item?</source>
-          <target state="translated">Neuen Artikel errichten?</target>
+          <target state="needs-translation"/>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Method BETFNCreateItem - NamedType CreateItemCardQst</note>
         </trans-unit>
-        <trans-unit id="PageExtension 3388045917 - Method 1085243227 - NamedType 2146034261" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 3388045917">
+        <trans-unit id="PageExtension 2394176922 - Method 1085243227 - NamedType 2146034261" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 3388045917">
           <source>New Vendor Item with the same Vendor Item No.?</source>
-          <target state="translated">Neuer Kreditorenartikel mit der gleichen Kred.-Artikelnr.?</target>
+          <target state="needs-translation"/>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Method BETFNDefNewVendorItem - NamedType NewVendorItemQst</note>
         </trans-unit>
-        <trans-unit id="PageExtension 3388045917 - Method 360520864 - NamedType 3254202692" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 3388045917">
+        <trans-unit id="PageExtension 2394176922 - Method 360520864 - NamedType 3254202692" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 3388045917">
           <source>No external documents can be created for table %1. Please add the table in the external documents setup.</source>
-          <target state="translated">Für Tabelle %1 können keine Externen Dokumente erstellt werden. Bitte fügen Sie die Tabelle im Setup für Externe Dokumente hinzu.</target>
+          <target state="needs-translation"/>
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Method BETFNTakePicture - NamedType ExternalDocumentErrorLbl</note>
         </trans-unit>
-        <trans-unit id="PageExtension 3388045917 - Action 3323682436 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
+        <trans-unit id="PageExtension 2394176922 - Action 3323682436 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
           <source>Matrix</source>
-          <target state="translated">Matrix</target>
+          <target state="needs-translation"/>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Action BET FN Matrix - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="PageExtension 3388045917 - Action 3323682436 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
+        <trans-unit id="PageExtension 2394176922 - Action 3323682436 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
           <source>Matrix</source>
-          <target state="translated">Matrix</target>
+          <target state="needs-translation"/>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Action BET FN Matrix - Property Caption</note>
         </trans-unit>
-        <trans-unit id="PageExtension 3388045917 - Action 2251477989 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
+        <trans-unit id="PageExtension 2394176922 - Action 2251477989 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
           <source>Commission Lines</source>
-          <target state="translated">Provisionszeilen</target>
+          <target state="needs-translation"/>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Action BET FN DocCommissionLines - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="PageExtension 3388045917 - Action 2251477989 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
+        <trans-unit id="PageExtension 2394176922 - Action 2251477989 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
           <source>Commission Lines</source>
-          <target state="translated">Provisionszeilen</target>
+          <target state="needs-translation"/>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Action BET FN DocCommissionLines - Property Caption</note>
         </trans-unit>
-        <trans-unit id="PageExtension 3388045917 - Action 1856965945 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
+        <trans-unit id="PageExtension 2394176922 - Action 1856965945 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
           <source>Cancel Entries</source>
-          <target state="translated">Stornoposten</target>
+          <target state="needs-translation"/>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Action BET FN Cancel Entries - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="PageExtension 3388045917 - Action 1856965945 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
+        <trans-unit id="PageExtension 2394176922 - Action 1856965945 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
           <source>Cancel Entries</source>
-          <target state="translated">Stornoposten</target>
+          <target state="needs-translation"/>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Action BET FN Cancel Entries - Property Caption</note>
         </trans-unit>
-        <trans-unit id="PageExtension 3388045917 - Action 435479275 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
+        <trans-unit id="PageExtension 2394176922 - Action 435479275 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
           <source>Component Lines</source>
-          <target state="translated">Komponentenzeilen</target>
+          <target state="needs-translation"/>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Action BET FN Component Lines - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="PageExtension 3388045917 - Action 435479275 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
+        <trans-unit id="PageExtension 2394176922 - Action 435479275 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
           <source>Component Lines</source>
-          <target state="translated">Komponentenzeilen</target>
+          <target state="needs-translation"/>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Action BET FN Component Lines - Property Caption</note>
         </trans-unit>
-        <trans-unit id="PageExtension 3388045917 - Action 2986533989 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
+        <trans-unit id="PageExtension 2394176922 - Action 2986533989 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
           <source>Ident Reservation Entries</source>
-          <target state="translated">IDNR-Reservierungsposten</target>
+          <target state="needs-translation"/>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Action BET FN Identification Reservation Entries - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="PageExtension 3388045917 - Action 2986533989 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
+        <trans-unit id="PageExtension 2394176922 - Action 2986533989 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
           <source>Ident Reservation Entries</source>
-          <target state="translated">IDNR-Reservierungsposten</target>
+          <target state="needs-translation"/>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Action BET FN Identification Reservation Entries - Property Caption</note>
         </trans-unit>
-        <trans-unit id="PageExtension 3388045917 - Action 2183842221 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
+        <trans-unit id="PageExtension 2394176922 - Action 2183842221 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
           <source>New Vendor Item with old Vendor Item No.</source>
-          <target state="translated">Neuer Kred.-Artikel mit alter Kred.-Artikelnr.</target>
+          <target state="needs-translation"/>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Action BET FN New Vendor Item With Old Vendor Item No - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="PageExtension 3388045917 - Action 2183842221 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
+        <trans-unit id="PageExtension 2394176922 - Action 2183842221 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
           <source>New Vendor Item with old Vendor Item No.</source>
-          <target state="translated">Neuer Kred.-Artikel mit alter Kred.-Artikelnr.</target>
+          <target state="needs-translation"/>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Action BET FN New Vendor Item With Old Vendor Item No - Property Caption</note>
         </trans-unit>
-        <trans-unit id="PageExtension 3388045917 - Action 3584450649 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
+        <trans-unit id="PageExtension 2394176922 - Action 3584450649 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
           <source>Get items from quote</source>
-          <target state="translated">Artikel aus Anfrage holen</target>
+          <target state="needs-translation"/>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Action BET FN Get Items From Quote - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="PageExtension 3388045917 - Action 3584450649 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
+        <trans-unit id="PageExtension 2394176922 - Action 3584450649 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
           <source>Get items from quote</source>
-          <target state="translated">Artikel aus Anfrage holen</target>
+          <target state="needs-translation"/>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Action BET FN Get Items From Quote - Property Caption</note>
         </trans-unit>
-        <trans-unit id="PageExtension 3388045917 - Action 2388569793 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
+        <trans-unit id="PageExtension 2394176922 - Action 2388569793 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
           <source>Edit Advanced Texts</source>
-          <target state="translated">Belegtexte bearbeiten</target>
+          <target state="needs-translation"/>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Action BET FN EditAdvancedTexts - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="PageExtension 3388045917 - Action 2388569793 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
+        <trans-unit id="PageExtension 2394176922 - Action 2388569793 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
           <source>Edit Advanced Texts</source>
-          <target state="translated">Belegtexte bearbeiten</target>
+          <target state="needs-translation"/>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Action BET FN EditAdvancedTexts - Property Caption</note>
         </trans-unit>
-        <trans-unit id="PageExtension 3388045917 - Action 3235508984 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
+        <trans-unit id="PageExtension 2394176922 - Action 3235508984 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
           <source>Insert Advanced Texts</source>
-          <target state="translated">Belegtexte einfügen</target>
+          <target state="needs-translation"/>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Action BET FN InsertAdvancedTexts - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="PageExtension 3388045917 - Action 3235508984 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
+        <trans-unit id="PageExtension 2394176922 - Action 3235508984 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
           <source>Insert Advanced Texts</source>
-          <target state="translated">Belegtexte einfügen</target>
+          <target state="needs-translation"/>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Action BET FN InsertAdvancedTexts - Property Caption</note>
         </trans-unit>
-        <trans-unit id="PageExtension 3388045917 - Action 1808626352 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
+        <trans-unit id="PageExtension 2394176922 - Action 1808626352 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
           <source>Activate cancel</source>
-          <target state="translated">Storno aktivieren</target>
+          <target state="needs-translation"/>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Action BET FN Activate Cancel - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="PageExtension 3388045917 - Action 1808626352 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
+        <trans-unit id="PageExtension 2394176922 - Action 1808626352 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
           <source>Activate cancel</source>
-          <target state="translated">Storno aktivieren</target>
+          <target state="needs-translation"/>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Action BET FN Activate Cancel - Property Caption</note>
         </trans-unit>
-        <trans-unit id="PageExtension 3388045917 - Action 4203320606 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
+        <trans-unit id="PageExtension 2394176922 - Action 4203320606 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
           <source>Create Item</source>
-          <target state="translated">Artikelnr. errichten</target>
+          <target state="needs-translation"/>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Action BET FN Create Item - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="PageExtension 3388045917 - Action 4203320606 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
+        <trans-unit id="PageExtension 2394176922 - Action 4203320606 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
           <source>Create Item</source>
-          <target state="translated">Artikelnr. errichten</target>
+          <target state="needs-translation"/>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Action BET FN Create Item - Property Caption</note>
         </trans-unit>
-        <trans-unit id="PageExtension 3388045917 - Action 3343823823 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
+        <trans-unit id="PageExtension 2394176922 - Action 3343823823 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
           <source>Deactivate cancel</source>
-          <target state="translated">Storno deaktivieren</target>
+          <target state="needs-translation"/>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Action BET FN Deactivate Cancel - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="PageExtension 3388045917 - Action 3343823823 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
+        <trans-unit id="PageExtension 2394176922 - Action 3343823823 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
           <source>Deactivate cancel</source>
-          <target state="translated">Storno deaktivieren</target>
+          <target state="needs-translation"/>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Action BET FN Deactivate Cancel - Property Caption</note>
         </trans-unit>
-        <trans-unit id="PageExtension 3388045917 - Action 1443620181 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
+        <trans-unit id="PageExtension 2394176922 - Action 1443620181 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
           <source>Open the purchase line matrix.</source>
-          <target state="translated">Öffnen Sie die Einkaufszeilenmatrix.</target>
+          <target state="needs-translation"/>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Action BET FN Matrix Prefacing - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="PageExtension 3388045917 - Action 1443620181 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
+        <trans-unit id="PageExtension 2394176922 - Action 1443620181 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
           <source>Matrix Input</source>
-          <target state="translated">Matrixerfassung</target>
+          <target state="needs-translation"/>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Action BET FN Matrix Prefacing - Property Caption</note>
         </trans-unit>
-        <trans-unit id="PageExtension 3388045917 - Action 2867720344 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
+        <trans-unit id="PageExtension 2394176922 - Action 2867720344 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
           <source>Takes a photo via the device's camera and assigns it to this data record.</source>
-          <target state="translated">Nimmt über die Kamera des Geräts ein Foto auf und ordnet es diesem Datensatz zu.</target>
+          <target state="needs-translation"/>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Action BET FN Take Picture - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="PageExtension 3388045917 - Action 2867720344 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
+        <trans-unit id="PageExtension 2394176922 - Action 2867720344 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
           <source>Take Picture</source>
-          <target state="translated">Bild aufnehmen</target>
+          <target state="needs-translation"/>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Action BET FN Take Picture - Property Caption</note>
         </trans-unit>
-        <trans-unit id="PageExtension 3388045917 - Control 3025183621 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
+        <trans-unit id="PageExtension 2394176922 - Control 3025183621 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
           <source>Specifies the Item Category Code.</source>
-          <target state="translated">Gibt den Artikelkategoriencode an.</target>
+          <target state="needs-translation"/>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Control BET FN Item Category Code - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="PageExtension 3388045917 - Control 104465623 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
+        <trans-unit id="PageExtension 2394176922 - Control 104465623 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
           <source>Specifies the Vendor Item No.</source>
-          <target state="translated">Gibt 'Kred.-Artikel-Nr.' an.</target>
+          <target state="needs-translation"/>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Control BET FN Vendor Item No. - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="PageExtension 3388045917 - Control 2430129561 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
+        <trans-unit id="PageExtension 2394176922 - Control 2430129561 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
           <source>Specifies the Overhead Rate.</source>
-          <target state="translated">Gibt die Gemeinkosten an.</target>
+          <target state="needs-translation"/>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Control BET FN Overhead Rate - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="PageExtension 3388045917 - Control 513541080 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
+        <trans-unit id="PageExtension 2394176922 - Control 513541080 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
           <source>Specifies the Posting Group.</source>
-          <target state="translated">Gibt die Buchungsgruppe an.</target>
+          <target state="needs-translation"/>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Control BET FN Posting Group - Property ToolTip</note>
         </trans-unit>
