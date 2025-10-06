@@ -780,6 +780,7 @@ page 5407685 "BET FN Scan Check Brick"
 
     protected var
         ScanCheckHeader_GT: Record "BET FN Scan Check Header";
+        Qty_G: Decimal;
 
     var
         AddNewLineVis_G: Boolean;
@@ -808,7 +809,7 @@ page 5407685 "BET FN Scan Check Brick"
         SumVariant_G: Boolean;
         VendorCrMemoNoVisible: Boolean;
         VendorShipmentNoVis_G: Boolean;
-        Qty_G: Decimal;
+
         // IsTabletClient: Boolean; // [store-manager]
         BarcodeScanCapLbl: Label 'Scan Barcode';
         LineView_G: Option Tree,Item,Colour,Variant,SKU;
