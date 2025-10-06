@@ -545,6 +545,10 @@ page 5079200 "BET FN Fashion Setup"
                 }
                 field("Process Chain Nos."; Rec."Process Chain Nos.")
                 {
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#37157 Pending removal - Moved to process chain';
+                    ObsoleteTag = '26.1';
                 }
                 field("Order Proposal Nos."; Rec."Order Proposal Nos.")
                 {

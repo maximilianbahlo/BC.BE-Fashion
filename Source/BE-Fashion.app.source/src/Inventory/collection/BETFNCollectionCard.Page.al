@@ -105,6 +105,10 @@ page 5407889 "BET FN Collection Card"
                     Caption = 'Status Controlling';
                     ToolTip = 'Show Status Controlling';
                     Image = Status;
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '113 Pending removal - ProcessChain (27.0)';
+                    ObsoleteTag = '25.4';
 
                     trigger OnAction()
                     var
@@ -123,8 +127,14 @@ page 5407889 "BET FN Collection Card"
             {
                 Caption = 'Process';
 
+#pragma warning disable AL0432
                 actionref("Status Controlling_Promoted"; "Status Controlling")
+#pragma warning restore AL0432
                 {
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '113 Pending removal - ProcessChain (27.0)';
+                    ObsoleteTag = '25.4';
                 }
             }
         }

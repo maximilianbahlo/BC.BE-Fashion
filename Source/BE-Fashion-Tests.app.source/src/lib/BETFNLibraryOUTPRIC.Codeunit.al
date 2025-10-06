@@ -5,6 +5,8 @@
 /// </summary>
 codeunit 92050 "BET FN Library OUT PRIC"
 {
+    Access = Internal;
+
     var
         LibraryWarehouse: Codeunit "Library - Warehouse";
         LibrarySales: Codeunit "Library - Sales";

@@ -5,6 +5,8 @@
 /// </summary>
 codeunit 92042 "BET FN Posting Group Helper"
 {
+    Access = Internal;
+
     procedure SetDefaultPostingGroupsToItem(var Item: Record Item)
     var
         IsHandled: Boolean;

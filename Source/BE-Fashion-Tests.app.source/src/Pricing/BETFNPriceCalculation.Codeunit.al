@@ -1,7 +1,7 @@
 // [FEATURE] [fn core] [price-calculation]
 codeunit 92058 "BETFN Price Calculation"
 {
-
+    Access = Internal;
     Subtype = Test;
     TestPermissions = Disabled;
 
@@ -885,8 +885,8 @@ codeunit 92058 "BETFN Price Calculation"
         PriceListLine: Record "Price List Line";
         SalesLine: Record "Sales Line";
         CustomerPriceGroup: Record "Customer Price Group";
-        BETFNSalesPriceCalcFuncs: Codeunit "BET FN Sales Price Calc Funcs";
         PriceListHeader: Record "Price List Header";
+        BETFNSalesPriceCalcFuncs: Codeunit "BET FN Sales Price Calc Funcs";
         CurrentSuggestedRetailPrice: Decimal;
     begin
         // [FEATURE] [price-calculation]

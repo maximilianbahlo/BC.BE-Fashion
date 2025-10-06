@@ -1,5 +1,6 @@
 codeunit 92051 "BET FN EDI Sngl Inst Buffer"
 {
+    Access = Internal;
     SingleInstance = true;
 
     var

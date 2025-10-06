@@ -1,7 +1,8 @@
 // [FEATURE] [Purchase] [Invoice] [Return] [Credit Memo] [Archive] [edi] [FN WHS] [adv-text]
 codeunit 92005 "BET FN Purchase Documents"
 {
-    Subtype = Test;
+   Access = Internal;
+ Subtype = Test;
     TestPermissions = Disabled;
 
     var

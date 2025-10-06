@@ -1,5 +1,7 @@
 codeunit 92066 "BET FN Library Whse. Receipt"
 {
+    Access = Internal;
+
     procedure SetWhseQtyToReceive(SourceType: Integer; SourceNo: Code[20]; OverReceipt: Boolean; var WarehouseReceiptHeader: Record "Warehouse Receipt Header")
     var
         WarehouseReceiptLine: Record "Warehouse Receipt Line";

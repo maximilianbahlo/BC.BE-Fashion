@@ -1,11 +1,15 @@
 namespace BeTerna.Fashion.PDM;
 
+using BeTerna.PDM.ProcessChain;
+
 permissionset 5079415 "MDA-PDM - Edit"
 {
     Assignable = false;
     Access = Internal;
     Caption = 'FN Master Data PDM, Edit';
-    IncludedPermissionSets = "MDA-PDM - View";
+    IncludedPermissionSets = "MDA-PDM - View",
+                            "Process Chain Edit";
+
     Permissions =
         tabledata "BET FN PDM Cue" = RIMD,
         tabledata "BET FN Colour Position" = RIMD,
@@ -23,8 +27,10 @@ permissionset 5079415 "MDA-PDM - Edit"
         tabledata "BET FN Material Description" = RIMD,
         tabledata "BET FN Material Producer" = RIMD,
         tabledata "BET FN Material Season Colours" = RIMD,
+#pragma warning disable AL0432
         tabledata "BET FN Process Chain Header" = RIMD,
         tabledata "BET FN Model Procedure Line" = RIMD,
         tabledata "BET FN Model Status Mtx Items" = RIMD,
+#pragma warning restore AL0432
         tabledata "BET FN Bundle Line" = RIMD;
 }

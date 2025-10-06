@@ -1,5 +1,6 @@
 codeunit 92040 "BET FN Document Lines Check T"
 {
+    access = Internal;
     Subtype = Test;
     TestPermissions = Disabled;
 

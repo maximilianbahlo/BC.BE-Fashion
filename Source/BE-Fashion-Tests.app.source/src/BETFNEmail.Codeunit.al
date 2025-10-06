@@ -1,6 +1,7 @@
 codeunit 92031 "BET FN Email"
 {
 
+    Access = Internal;
     Subtype = Test;
     TestPermissions = Disabled;
 

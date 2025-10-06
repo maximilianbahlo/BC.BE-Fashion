@@ -5,7 +5,6 @@
 /// </summary>
 page 5079217 "BET FN Bundle Card"
 {
-
     UsageCategory = None;
     Caption = 'Bundle';
     DataCaptionFields = "No.", Description;

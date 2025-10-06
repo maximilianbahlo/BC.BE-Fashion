@@ -3,6 +3,7 @@
 /// </summary>
 codeunit 92029 "BET FN Item Correction"
 {
+Access = Internal;
 
     Subtype = Test;
     TestPermissions = Disabled;

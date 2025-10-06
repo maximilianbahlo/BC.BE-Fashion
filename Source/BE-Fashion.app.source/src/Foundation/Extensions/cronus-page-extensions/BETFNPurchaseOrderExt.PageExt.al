@@ -619,6 +619,11 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                 Caption = 'Process chain';
                 ToolTip = 'Process chain';
                 Image = Shipment;
+                Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#37157 Removed to  Process Chain';
+                ObsoleteTag = '25.4';
+
 
                 trigger OnAction()
                 var
@@ -640,6 +645,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                     Page.RunModal(Page::"BET FN Process Chain List", BETFNProcessChainHeader);
                 end;
             }
+
             group("BET FN Cancel")
             {
                 Caption = 'Cancel';

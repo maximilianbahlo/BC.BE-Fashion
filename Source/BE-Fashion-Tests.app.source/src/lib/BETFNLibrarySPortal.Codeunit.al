@@ -5,6 +5,8 @@
 /// </summary>
 codeunit 92038 "BET FN Library - S. Portal"
 {
+    Access = Internal;
+
     procedure SetVendorNoInUserSetup(Vendor: Record Vendor)
     var
         UserSetup: Record "User Setup";

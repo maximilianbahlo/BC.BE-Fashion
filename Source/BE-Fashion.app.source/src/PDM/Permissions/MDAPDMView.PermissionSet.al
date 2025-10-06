@@ -1,10 +1,13 @@
 namespace BeTerna.Fashion.PDM;
 
+using BeTerna.PDM.ProcessChain;
+
 permissionset 5079364 "MDA-PDM - View"
 {
     Assignable = false;
     Access = Internal;
     Caption = 'FN Master Data PDM, View';
+    IncludedPermissionSets = "Process Chain View";
     Permissions =
         tabledata "BET FN PDM Setup" = R,
         tabledata "BET FN PDM Cue" = R,
@@ -26,11 +29,14 @@ permissionset 5079364 "MDA-PDM - View"
         tabledata "BET FN Material Description" = R,
         tabledata "BET FN Material Producer" = R,
         tabledata "BET FN Material Season Colours" = R,
+#pragma warning disable AL0432
         tabledata "BET FN Process Chain Header" = R,
         tabledata "BET FN Model Procedure Line" = R,
         tabledata "BET FN Model Procedure Tasks" = R,
         tabledata "BET FN Model Procedure Tmplt" = R,
         tabledata "BET FN Model Proc Tmplt Ln" = R,
         tabledata "BET FN Model Status Mtx Items" = R,
+#pragma warning restore AL0432
+
         tabledata "BET FN Bundle Line" = R;
 }

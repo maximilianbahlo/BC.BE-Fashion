@@ -1,5 +1,7 @@
 codeunit 92069 "BET FN Over Receipt Helper"
 {
+    Access = Internal;
+
     SingleInstance = true;
 
     var

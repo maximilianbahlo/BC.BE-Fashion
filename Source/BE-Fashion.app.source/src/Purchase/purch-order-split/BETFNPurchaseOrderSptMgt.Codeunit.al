@@ -447,6 +447,9 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
         end;
     end;
 
+#pragma warning disable AL0432
+
+    [Obsolete('#37157 Pending removal - Not Used', '26.0')]
     procedure UpdatePlannedQtyProcessChain(ProcessChainNo_P: Code[20]; OrderNo_P: Code[20]; ItemNo_P: Code[20]; ColourCode_P: Code[35])
     var
         ModelProcedureLine_LT: Record "BET FN Model Procedure Line";
@@ -467,6 +470,7 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
                 ModelProcedureLine_LT.ModifyAll(Quantity, PurchaseLine_LT.Quantity);
         end;
     end;
+#pragma warning restore AL0432
 
     local procedure CheckAssignedOrders(PurchaseHeader_PT: Record "Purchase Header")
     var

@@ -1,6 +1,7 @@
 // [FEATURE] [Sales] [Purchase] [Archive]
 codeunit 92016 "BET FN Archive Management"
 {
+    Access = Internal;
     Subtype = Test;
     TestPermissions = Disabled;
 

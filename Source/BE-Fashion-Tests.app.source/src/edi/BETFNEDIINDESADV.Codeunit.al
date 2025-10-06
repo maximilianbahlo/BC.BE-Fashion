@@ -1,5 +1,6 @@
 codeunit 92053 "BET FN EDI IN DESADV"
 {
+    Access = Internal;
     Subtype = Test;
     TestPermissions = Disabled;
 

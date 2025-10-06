@@ -3,6 +3,8 @@
 /// </summary>
 codeunit 92004 "BET FN C132204 LibWarehouse EH"
 {
+    Access = Internal;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Library - Warehouse", OnAfterCreateLocationWMS, '', false, false)]
     local procedure OnAfterCreateLocationWMS(var Location: Record Location; BinMandatory: Boolean; RequirePutAway: Boolean; RequirePick: Boolean; RequireReceive: Boolean; RequireShipment: Boolean)
     var

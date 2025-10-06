@@ -1,0 +1,193 @@
+namespace BeTerna.PDM.ProcessChain.TargetDocument;
+using BeTerna.PDM.ProcessChain.Document;
+using Microsoft.Purchases.Document;
+using Microsoft.Sales.Document;
+using Microsoft.Inventory.Item;
+using Microsoft.Purchases.Setup;
+using Microsoft.Sales.Setup;
+using System.Utilities;
+/// <summary>
+/// [PDM]
+/// Modules: [ProcessChain] 
+/// This codeunit is part of the Process Chain Management functionality within the BE-Fashion module.
+/// It is responsible for creating target documents in the process chain document.
+/// </summary>
+/// <remarks>
+/// </remarks>
+codeunit 5138688 "Proc Chain Handle Purchase Ord" implements "IProc Chain Handle Trg Doc"
+{
+
+    Access = Public;
+    /// <summary>
+    /// [ProcessChain] Process Chain Handle to create and or show Purchase Order
+    /// </summary>
+    /// <param name="ProcessChainLn"></param>
+    /// <param name="CreateTrgDoc"></param>
+    /// <param name="OpenTrgDoc"></param>
+    procedure HandleTargetDocument(var ProcessChainLn: Record "Process Chain Ln"; CreateTrgDoc: Boolean; OpenTrgDoc: Boolean)
+    var
+        ProcessChainLnMgt: Codeunit "Process Chain Ln Mgt";
+
+        ConfirmManagement: Codeunit "Confirm Management";
+        ConfirmLbl: Label 'Create Target Document for Process Chain Line %1. Continue?', Comment = '%1 = Task Description';
+
+    begin
+        ProcessChainLn.TestField(Status, ProcessChainLn.Status::Open);
+        ProcessChainLn.TestField("Receiver Type", ProcessChainLn."Receiver Type"::"Vendor Purchase Order");
+
+        if CreateTrgDoc then begin
+            if GuiAllowed then
+                if not ConfirmManagement.GetResponseOrDefault(StrSubstNo(ConfirmLbl, ProcessChainLn."Task Description"), true) then
+                    exit;
+
+            //1. Step: Create Target Document...
+            CreateTargetPurchaseOrder(ProcessChainLn);
+
+            //2. Step: Set Status to Finished...
+            ProcessChainLn.Validate("Confirmed Date", WorkDate());
+            ProcessChainLnMgt.CalcDatesForProcessChainLine(ProcessChainLn, ProcessChainLn.FieldNo("Due Date"), ProcessChainLn.FieldNo("Due Date"), true);
+        end;
+
+        if OpenTrgDoc then begin
+            Commit();
+            OpenTargetDocument(ProcessChainLn);
+        end;
+    end;
+
+    local procedure GetGlobalSetups()
+    begin
+        SalesReceivablesSetup.Get();
+        SalesReceivablesSetup.TestField("Order Nos.");
+        PurchasesPayablesSetup.Get();
+        PurchasesPayablesSetup.TestField("Order Nos.");
+    end;
+
+
+    local procedure CreateTargetPurchaseOrder(var ProcessChainLn: Record "Process Chain Ln")
+    var
+        ItemVariant: Record "Item Variant";
+        PurchaseHeader: Record "Purchase Header";
+        PurchaseLine: Record "Purchase Line";
+        DialogMgt: Codeunit "Proc Chain Target Document Mgt";
+        NextLineNo: Integer;
+    begin
+
+        ProcessChainLn.TestField(Status, ProcessChainLn.Status::Open);
+        ProcessChainLn.TestField("Target No.", '');
+        ProcessChainLn.TestField("Item No.");
+        ProcessChainLn.TestField("Receiver Type", ProcessChainLn."Receiver Type"::"Vendor Purchase Order");
+        ProcessChainLn.TestField(Receiver);
+        case ProcessChainLn."Quantity Type" of
+            ProcessChainLn."Quantity Type"::"One Variant":
+                ProcessChainLn.TestField("Variant Code");
+        end;
+        GetGlobalSetups();
+
+        ItemVariant.Reset();
+        ItemVariant.SetCurrentKey("Item No.", "BET FN Colour", "BET FN Size Run", "BET FN Sequence Size");
+        ItemVariant.SetRange("Item No.", ProcessChainLn."Item No.");
+        case ProcessChainLn."Quantity Type" of
+            ProcessChainLn."Quantity Type"::"One Variant":
+                ItemVariant.SetRange(Code, ProcessChainLn."Variant Code");
+        end;
+        if ItemVariant.FindSet() then begin
+            DialogMgt.OpenDialog(ItemVariant.Count, '');
+            // Create Sales Header
+            Clear(PurchaseHeader);
+            PurchaseHeader.Init();
+            PurchaseHeader."Document Type" := PurchaseHeader."Document Type"::Order;
+            PurchaseHeader."No. Series" := PurchasesPayablesSetup."Order Nos.";
+            PurchaseHeader."No." := '';
+            OnBeforeInsertTargetPurchaseOrder(PurchaseHeader, ProcessChainLn);
+
+            PurchaseHeader.Insert(true);
+
+            PurchaseHeader.Validate("Posting Date", WorkDate());
+            PurchaseHeader.Validate("Buy-from Vendor No.", ProcessChainLn.Receiver);
+            PurchaseHeader.Validate("Order Date", WorkDate());
+            PurchaseHeader.Validate("Posting Date", WorkDate());
+
+            OnBeforeModifyTargetPurchaseOrder(PurchaseHeader, ProcessChainLn);
+
+            PurchaseHeader.Modify();
+
+            ProcessChainLn."Target Type" := Database::"Purchase Header";
+#pragma warning disable AL0603
+            ProcessChainLn."Target Subtype" := PurchaseHeader."Document Type";
+#pragma warning restore AL0603
+            ProcessChainLn."Target No." := PurchaseHeader."No.";
+
+            NextLineNo := 10000;
+
+            // Create Sales Lines
+            repeat
+                DialogMgt.UpdateDialog(1);
+
+                PurchaseLine.Init();
+                PurchaseLine."Document Type" := PurchaseHeader."Document Type";
+                PurchaseLine."Document No." := PurchaseHeader."No.";
+                PurchaseLine."Line No." := NextLineNo;
+                NextLineNo += 10000;
+                PurchaseLine.Validate(Type, PurchaseLine.Type::Item);
+                PurchaseLine.Validate("No.", ItemVariant."Item No.");
+                PurchaseLine.Validate("Variant Code", ItemVariant.Code);
+                PurchaseLine.Validate(Quantity, ProcessChainLn.Quantity);
+                PurchaseLine.Insert();
+            until ItemVariant.Next() = 0;
+            DialogMgt.CloseDialog();
+        end;
+
+    end;
+
+    local procedure OpenTargetDocument(ProcessChainLn: Record "Process Chain Ln")
+    var
+        PurchaseHeader: Record "Purchase Header";
+        SalesHeader: Record "Sales Header";
+    begin
+        case ProcessChainLn."Target Type" of
+            Database::"Sales Header":
+                begin
+                    if not SalesHeader.Get(ProcessChainLn."Target Subtype", ProcessChainLn."Target No.") then
+                        exit;
+
+                    case ProcessChainLn."Target Subtype" of
+                        1:    // Order
+                            Page.Run(Page::"Sales Order", SalesHeader);
+                        else
+                            Page.Run(0, SalesHeader);
+                    end;
+
+                end;
+            Database::"Purchase Header":
+                begin
+                    if not PurchaseHeader.Get(ProcessChainLn."Target Subtype", ProcessChainLn."Target No.") then
+                        exit;
+
+                    case ProcessChainLn."Target Subtype" of
+                        1:    // Order
+                            Page.Run(Page::"Purchase Order", PurchaseHeader);
+                        else
+                            Page.Run(0, PurchaseHeader);
+                    end;
+                end;
+        end;
+    end;
+
+
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertTargetPurchaseOrder(PurchaseHeader: Record "Purchase Header"; var ProcessChainLn: Record "Process Chain Ln")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifyTargetPurchaseOrder(PurchaseHeader: Record "Purchase Header"; var ProcessChainLn: Record "Process Chain Ln")
+    begin
+    end;
+
+
+
+    var
+        SalesReceivablesSetup: Record "Sales & Receivables Setup";
+        PurchasesPayablesSetup: Record "Purchases & Payables Setup";
+}

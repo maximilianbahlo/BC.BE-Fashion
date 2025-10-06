@@ -5,6 +5,8 @@
 /// </summary>
 codeunit 92021 "BET FN Library - Package"
 {
+    Access = Internal;
+
     /// <summary>
     /// Propose quantities for manual package without confirm.
     /// </summary>

@@ -1,6 +1,7 @@
 // [FEATURE] [Sales] [FN WHS] [Package]
 codeunit 92018 "BET FN Package"
 {
+    Access = Internal;
     Subtype = Test;
     TestPermissions = Disabled;
 

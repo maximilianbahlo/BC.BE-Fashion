@@ -5,6 +5,8 @@
 /// </summary>
 codeunit 92059 "BET FN Library - Consignment"
 {
+    Access = Internal;
+
     var
         BETFNLibraryInventory: Codeunit "BET FN Library - Inventory";
 

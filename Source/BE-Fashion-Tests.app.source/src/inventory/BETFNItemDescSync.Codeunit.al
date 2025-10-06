@@ -3,6 +3,7 @@
 /// </summary>
 codeunit 92028 "BET FN Item Desc Sync"
 {
+Access = Internal;
 
     Subtype = Test;
     TestPermissions = Disabled;

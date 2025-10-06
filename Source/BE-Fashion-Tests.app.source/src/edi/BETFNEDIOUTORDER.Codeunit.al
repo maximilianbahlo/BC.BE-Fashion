@@ -1,6 +1,7 @@
 codeunit 92054 "BET FN EDI OUT ORDER"
 {
-    Subtype = Test;
+    Access = Internal;
+Subtype = Test;
     TestPermissions = Disabled;
 
     var

@@ -1,6 +1,7 @@
 codeunit 92055 "BET FN EDI IN ORDER"
 {
-    Subtype = Test;
+   Access = Internal;
+ Subtype = Test;
     TestPermissions = Disabled;
 
     var

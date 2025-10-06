@@ -1,6 +1,7 @@
 codeunit 92041 "BET FN IC Drop Shipping"
 {
-    Subtype = Test;
+    Access = Internal;
+Subtype = Test;
     TestPermissions = Disabled;
 
     trigger OnRun()

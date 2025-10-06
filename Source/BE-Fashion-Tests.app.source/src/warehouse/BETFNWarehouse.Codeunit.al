@@ -1,6 +1,7 @@
 // [FEATURE] [Inventory] [WHS]
 codeunit 92017 "BET FN Warehouse"
 {
+    Access = Internal;
     Subtype = Test;
     TestPermissions = Disabled;
 

@@ -1,7 +1,8 @@
 //[FEATURE] [item-request]
 codeunit 92032 "BET FN Item Request"
 {
-    Subtype = Test;
+    Access = Internal;
+Subtype = Test;
     TestPermissions = Disabled;
 
     var

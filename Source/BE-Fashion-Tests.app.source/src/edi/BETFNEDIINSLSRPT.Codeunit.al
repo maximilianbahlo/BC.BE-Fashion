@@ -1,6 +1,7 @@
 codeunit 92064 "BET FN EDI IN SLSRPT"
 {
-    Subtype = Test;
+    Access = Internal;
+Subtype = Test;
     TestPermissions = Disabled;
 
     var

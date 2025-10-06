@@ -1,8 +1,8 @@
 codeunit 92101 "BET FN Storemanager"
 {
+    Access = Internal;
     Subtype = Test;
     TestPermissions = Disabled;
-    Access = Internal;
 
     var
         IsInitialized, GotSTMSetup : Boolean;

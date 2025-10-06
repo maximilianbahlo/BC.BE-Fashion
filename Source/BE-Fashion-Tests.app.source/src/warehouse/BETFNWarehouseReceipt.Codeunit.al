@@ -1,5 +1,6 @@
 codeunit 92048 "BET FN Warehouse Receipt"
 {
+    Access = Internal;
     Subtype = Test;
     TestPermissions = Disabled;
 

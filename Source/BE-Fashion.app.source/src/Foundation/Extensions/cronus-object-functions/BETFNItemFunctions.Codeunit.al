@@ -476,7 +476,7 @@ codeunit 5079410 "BET FN Item Functions"
         BETFNLotHeader: Record "BET FN Lot Header";
         BETFNModelProperty: Record "BET FN Model Property";
         BETFNPriceMgtDetailLine: Record "BET FN Price Mgt Detail Line";
-        BETFNProcessChainHeader: Record "BET FN Process Chain Header";
+        BETFNProcessChainHdr: Record "Process Chain Hdr";
         BETFNRetailActionAssigned: Record "BET FN Retail Action Assigned";
         BETFNSalesBonusEntry: Record "BET FN Sales Bonus Entry";
         BETFNSeasonColour: Record "BET FN Season Colour";
@@ -540,9 +540,11 @@ codeunit 5079410 "BET FN Item Functions"
         BETFNModelProperty.SetRange("Item No.", Item."No.");
         BETFNModelProperty.DeleteAll();
 
-        BETFNProcessChainHeader.Reset();
-        BETFNProcessChainHeader.SetRange("Item No.", Item."No.");
-        BETFNProcessChainHeader.DeleteAll(true);
+        BETFNProcessChainHdr.Reset();
+        BETFNProcessChainHdr.SetCurrentKey("Source Type", "Source No.");
+        BETFNProcessChainHdr.SetRange("Source Type", Database::Item);
+        BETFNProcessChainHdr.SetRange("Source No.", Item."No.");
+        BETFNProcessChainHdr.DeleteAll(true);
 
         BETFNAdmeasurementScale.Reset();
         BETFNAdmeasurementScale.SetRange("Item No.", Item."No.");

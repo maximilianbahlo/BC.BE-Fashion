@@ -1,6 +1,7 @@
 // [FEATURE] [label-print-job]
 codeunit 92023 "BET FN Label Print Job"
 {
+    Access = Internal;
     Subtype = Test;
     TestPermissions = Disabled;
 

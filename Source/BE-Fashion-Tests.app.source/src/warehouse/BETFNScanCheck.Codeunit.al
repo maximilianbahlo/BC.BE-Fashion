@@ -1,5 +1,6 @@
 codeunit 92036 "BET FN Scan Check"
 {
+    Access = Internal;
     Subtype = Test;
     TestPermissions = Disabled;
 

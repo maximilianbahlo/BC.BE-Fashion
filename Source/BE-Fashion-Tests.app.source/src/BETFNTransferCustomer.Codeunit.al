@@ -1,6 +1,7 @@
 // [FEATURE] [Sales] [Invoice] [Return] [Credit Memo] [transfer-customer]
 codeunit 92020 "BET FN Transfer Customer"
 {
+    Access = Internal;
     Subtype = Test;
     TestPermissions = Disabled;
 

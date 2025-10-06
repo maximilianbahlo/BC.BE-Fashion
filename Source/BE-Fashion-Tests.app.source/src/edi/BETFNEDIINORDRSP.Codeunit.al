@@ -1,6 +1,7 @@
 codeunit 92052 "BET FN EDI IN ORDRSP"
 {
-    Subtype = Test;
+    Access = Internal;
+Subtype = Test;
     TestPermissions = Disabled;
 
     var

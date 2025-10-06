@@ -1,5 +1,6 @@
 codeunit 92037 "BET FN Supplier Portal"
 {
+    Access = Internal;
     Subtype = Test;
     TestPermissions = Disabled;
 

@@ -1,6 +1,6 @@
 codeunit 92060 "BET FN Warehouse Shipment"
 {
-
+    Access = Internal;
     Subtype = Test;
     TestPermissions = Disabled;
 

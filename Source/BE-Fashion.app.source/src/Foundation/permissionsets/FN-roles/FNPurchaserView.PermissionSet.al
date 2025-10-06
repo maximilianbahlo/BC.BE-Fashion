@@ -7,6 +7,7 @@ using System.Security.AccessControl;
 using BeTerna.Fashion.PDM;
 using BeTerna.Fashion.Warehouse;
 using BeTerna.Fashion.Retail;
+using BeTerna.PDM.ProcessChain;
 
 permissionset 5138637 "FN Purchaser, View"
 {
@@ -43,5 +44,7 @@ permissionset 5138637 "FN Purchaser, View"
         "InvPost - View",
         "D365 PURCH DOC, EDIT",
         "D365 WHSE, VIEW",
-        "D365 VENDOR, VIEW";
+        "D365 VENDOR, VIEW",
+        "Process Chain View"
+;
 }

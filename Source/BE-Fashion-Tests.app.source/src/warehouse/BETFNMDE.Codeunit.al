@@ -1,5 +1,6 @@
 codeunit 92046 "BET FN MDE"
 {
+    Access = Internal;
     Subtype = Test;
     TestPermissions = Disabled;
 

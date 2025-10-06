@@ -5,6 +5,8 @@
 /// </summary>
 codeunit 92057 "BET FN Library - Warehouse"
 {
+    Access = Internal;
+
     trigger OnRun()
     begin
     end;

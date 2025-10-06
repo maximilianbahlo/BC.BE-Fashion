@@ -1,5 +1,7 @@
 codeunit 92044 "BET FN Library Scan Check"
 {
+    Access = Internal;
+
     var
         Assert: Codeunit Assert;
 

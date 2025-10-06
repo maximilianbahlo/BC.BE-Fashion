@@ -230,7 +230,6 @@ permissionset 5079201 "BET FN Basic"
                 tabledata "BET FN Material Producer" = RIMD,
                 tabledata "BET FN Material Season Colours" = RIMD,
                 tabledata "BET FN Model Property" = RIMD,
-                tabledata "BET FN Model Status Mtx Items" = RIMD,
                 tabledata "BET FN Opening Times" = RIMD,
                 tabledata "BET FN Order Type" = RIMD,
                 tabledata "BET FN Price Classification" = RIMD,
@@ -349,11 +348,14 @@ permissionset 5079201 "BET FN Basic"
                 tabledata "BET FN Lot Detail Line" = RIMD,
                 tabledata "BET FN Lot Header" = RIMD,
                 tabledata "BET FN Lot Line" = RIMD,
+#pragma warning disable AL0432
+                //Obsolete: '#37157 Removed due to Process Chain Otimization'', '24.4'
                 tabledata "BET FN Model Procedure Line" = RIMD,
                 tabledata "BET FN Model Procedure Tasks" = RIMD,
                 tabledata "BET FN Model Procedure Tmplt" = RIMD,
                 tabledata "BET FN Model Proc Tmplt Ln" = RIMD,
                 tabledata "BET FN Process Chain Header" = RIMD,
+#pragma warning restore AL0432                
                 tabledata "BET FN Sales Channel" = RIMD,
                 tabledata "BET FN Keep In Stock Qties" = RIMD,
                 tabledata "BET FN NOS Correction Factor" = RIMD,
@@ -582,6 +584,10 @@ permissionset 5079201 "BET FN Basic"
                 tabledata "BET FN Sales Cancel Entry" = RIDM,
                 tabledata "BET FN Sales Canc. Entry Ar." = RIDM,
                 tabledata "BET FN Purchase Cancel Entry" = RIDM,
+#pragma warning disable AL0432
+                tabledata "BET FN Model Status Mtx Items" = RIDM,
+                tabledata "BET FN Process Chain Line" = RIDM,
+#pragma warning restore AL0432
                 tabledata "BET FN Purch. Canc. Entry Ar." = RIDM,
                 tabledata "BET FN Cons. Cleanup Entry" = RI,
                 tabledata "Default Lot Header" = RIMD,

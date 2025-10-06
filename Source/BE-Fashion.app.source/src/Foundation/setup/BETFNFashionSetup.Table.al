@@ -715,6 +715,9 @@ table 5079200 "BET FN Fashion Setup"
             Caption = 'Process Chain Nos.';
             TableRelation = "No. Series";
             ToolTip = 'Specifies the number-series for Process Chains.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37157 Pending removal - Moved to process Chain';
+            ObsoleteTag = '26.1';
         }
         field(613; "Delivery Distribution Nos."; Code[20])
         {

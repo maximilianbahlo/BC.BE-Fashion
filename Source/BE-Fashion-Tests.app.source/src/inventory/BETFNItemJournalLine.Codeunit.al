@@ -3,7 +3,8 @@
 /// </summary>
 codeunit 92030 "BET FN Item Journal Line"
 {
-    Subtype = Test;
+    Access = Internal;
+Subtype = Test;
     TestPermissions = Disabled;
 
     var

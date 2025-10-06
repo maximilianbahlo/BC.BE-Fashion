@@ -44,7 +44,7 @@ page 5138726 "BET FN Collection"
                 field(Season; Rec.Season)
                 {
                 }
-                field("Program"; Rec."Program")
+                field(Program; Rec."Program")
                 {
                 }
                 field(Status; Rec.Status)
@@ -108,6 +108,10 @@ page 5138726 "BET FN Collection"
                     Caption = 'Status Controlling';
                     ToolTip = 'Show Status Controlling';
                     Image = Status;
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#37157 Pending - Moved To Process Chain';
+                    ObsoleteTag = '26.0';
 
                     trigger OnAction()
                     var
@@ -118,6 +122,22 @@ page 5138726 "BET FN Collection"
                         Clear(ModelStatusMatrix_LP);
                     end;
                 }
+                action("Process Chain Status Tasks Matrix")
+                {
+                    Caption = 'Process Chain Status Tasks Matrix by Item';
+                    ToolTip = 'Process Chain Status Tasks Matrix by Item';
+                    Image = Status;
+
+                    trigger OnAction()
+                    var
+                        BETFNPrChTasksbyItemCrd: Page "Proc Chain Tasks by Item Crd";
+                    begin
+                        BETFNPrChTasksbyItemCrd.SetCollectionAsFilter(Rec."No.");
+                        BETFNPrChTasksbyItemCrd.RunModal();
+                        Clear(BETFNPrChTasksbyItemCrd);
+                    end;
+                }
+
             }
         }
         area(Promoted)
@@ -125,8 +145,16 @@ page 5138726 "BET FN Collection"
             group(Category_Process)
             {
                 Caption = 'Process';
+#pragma warning disable AL0432
 
                 actionref("Status Controlling_Promoted"; "Status Controlling")
+                {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#37157 Pending - Moved to Process Chain';
+                    ObsoleteTag = '26.0';
+                }
+#pragma warning restore AL0432
+                actionref("ProcessChainStatusTasksMatrix_Promoted"; "Process Chain Status Tasks Matrix")
                 {
                 }
             }

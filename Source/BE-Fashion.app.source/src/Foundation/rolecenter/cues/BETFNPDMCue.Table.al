@@ -27,13 +27,16 @@ table 5232582 "BET FN PDM Cue"
             Caption = 'Overdue Date Filter';
             Editable = false;
             FieldClass = FlowFilter;
+            ToolTip = 'Specifies the value of the Overdue Date Filter field.';
         }
+
         field(12; "Date Filter"; Date)
         {
             Caption = 'Date Filter';
             Editable = false;
             FieldClass = FlowFilter;
         }
+
         field(13; "Date Filter2"; Date)
         {
             Caption = 'Date Filter2';
@@ -52,6 +55,16 @@ table 5232582 "BET FN PDM Cue"
             Editable = false;
             FieldClass = FlowFilter;
         }
+        field(16; "Proc. Chain Resp Person Filter"; Code[20])
+        {
+            Caption = 'Process Chain Responsible Person Filter';
+            Editable = false;
+            FieldClass = FlowFilter;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#1998 Pending removal - Moved to Process Chain (26,1)';
+            ObsoleteTag = '26,1';
+        }
+
         field(51; "Warehouse Receipts"; Integer)
         {
             CalcFormula = count("Warehouse Receipt Header" where("Location Code" = field("Location Filter WHS")));
@@ -136,6 +149,10 @@ table 5232582 "BET FN PDM Cue"
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the value of the Model Procedure Tasks - Open field.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37157 Removed to  Process Chain';
+            ObsoleteTag = '26.0';
+
         }
         field(107; "Models - Sale"; Integer)
         {
@@ -172,6 +189,11 @@ table 5232582 "BET FN PDM Cue"
             Editable = false;
             TableRelation = "Salesperson/Purchaser".Code;
             FieldClass = FlowFilter;
+            ToolTip = 'Specifies the value of the Salesperson Filter field.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37157 Removed to  Process Chain';
+            ObsoleteTag = '26.0';
+
         }
     }
 

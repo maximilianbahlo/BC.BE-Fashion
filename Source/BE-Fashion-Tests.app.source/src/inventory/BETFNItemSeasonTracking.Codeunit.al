@@ -3,7 +3,8 @@
 /// </summary>
 codeunit 92034 "BET FN Item Season Tracking"
 {
-    Subtype = Test;
+    Access = Internal;
+Subtype = Test;
     TestPermissions = Disabled;
 
     var

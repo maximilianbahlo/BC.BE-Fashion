@@ -378,10 +378,6 @@ codeunit 5079275 "BET FN Fashion Setup Wizard"
         BETFNFashionSetup."Pull Back Nos." := NoSeries.Code;
 
         Clear(NoSeries);
-        CreateNoSeriesCode(NoSeries, 'LIEFERKETT', '', true, false, 'L000001', '');
-        BETFNFashionSetup."Process Chain Nos." := NoSeries.Code;
-
-        Clear(NoSeries);
         CreateNoSeriesCode(NoSeries, 'ORDERVORSC', 'Order Vorschlag', true, false, 'OV000001', '');
         BETFNFashionSetup."Order Proposal Nos." := NoSeries.Code;
 

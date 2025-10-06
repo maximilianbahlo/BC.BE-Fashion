@@ -6,6 +6,7 @@ using BeTerna.Fashion.EDI;
 using BeTerna.Fashion.PDM;
 using BeTerna.Fashion.Warehouse;
 using BeTerna.Fashion.Retail;
+using BeTerna.PDM.ProcessChain;
 
 permissionset 5138640 "FN Purchaser, Setup"
 {
@@ -32,5 +33,7 @@ permissionset 5138640 "FN Purchaser, Setup"
         "EIP - Setup",
         "EIR - Setup",
         "EOI - Setup",
-        "EOS - Setup";
+        "EOS - Setup",
+        "Process Chain Setup"
+;
 }

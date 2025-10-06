@@ -2,6 +2,7 @@ codeunit 92062 "BET FN EDI OUT DESADV"
 {
     Subtype = Test;
     TestPermissions = Disabled;
+    Access = Internal;
 
     var
         Assert: Codeunit Assert;

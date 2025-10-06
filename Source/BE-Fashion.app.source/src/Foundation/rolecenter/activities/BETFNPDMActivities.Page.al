@@ -9,6 +9,7 @@ page 5232619 "BET FN PDM Activities"
     PageType = CardPart;
     SourceTable = "BET FN PDM Cue";
     Extensible = true;
+    ApplicationArea = All;
 
     layout
     {
@@ -19,49 +20,51 @@ page 5232619 "BET FN PDM Activities"
                 Caption = 'Master Data';
                 field("Models - All"; Rec."Models - All")
                 {
-                    ApplicationArea = All;
                     DrillDownPageId = "BET FN Model List";
                     LookupPageId = "BET FN Model List";
                 }
                 field("Models - Preparation"; Rec."Models - Preparation")
                 {
-                    ApplicationArea = All;
                     DrillDownPageId = "BET FN Model List";
                     LookupPageId = "BET FN Model List";
                 }
                 field("Models - Production"; Rec."Models - Production")
                 {
-                    ApplicationArea = All;
                     DrillDownPageId = "BET FN Model List";
                     LookupPageId = "BET FN Model List";
                 }
                 field("Models - Sale"; Rec."Models - Sale")
                 {
-                    ApplicationArea = All;
                     DrillDownPageId = "BET FN Model List";
                     LookupPageId = "BET FN Model List";
                 }
                 field("Ingredients - All"; Rec."Ingredients - All")
                 {
-                    ApplicationArea = All;
                     LookupPageId = "BET FN Ingredient List";
                     DrillDownPageId = "BET FN Ingredient List";
                 }
                 field("Production BOM - All"; Rec."Production BOM - All")
                 {
-                    ApplicationArea = All;
                 }
                 field("Calculations - All"; Rec."Calculations - All")
                 {
-                    ApplicationArea = All;
                 }
             }
             cuegroup(Tasks)
             {
                 Caption = 'Tasks';
+                Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#37157 Removed to  Process Chain';
+                ObsoleteTag = '26.0';
+
                 field("Model Procedure Tasks open"; Rec."Model Procedure Tasks open")
                 {
                     ApplicationArea = All;
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#37157 Removed to  Process Chain';
+                    ObsoleteTag = '26.0';
                 }
             }
             cuegroup("Orders and Whse. Receipts")
@@ -69,13 +72,11 @@ page 5232619 "BET FN PDM Activities"
                 Caption = 'Orders and Whse. Receipts';
                 field("Sample Orders"; Rec."Sample Orders")
                 {
-                    ApplicationArea = All;
                     DrillDownPageId = "Purchase Order List";
                     LookupPageId = "Purchase Order List";
                 }
                 field("Warehouse Receipts"; Rec."Warehouse Receipts")
                 {
-                    ApplicationArea = All;
                     DrillDownPageId = "Warehouse Receipts";
                 }
             }
@@ -84,19 +85,16 @@ page 5232619 "BET FN PDM Activities"
                 Caption = 'Quality Checks';
                 field("QC Documents All"; Rec."QC Documents All")
                 {
-                    ApplicationArea = All;
                     DrillDownPageId = "BET FN Quality Checksum";
                     LookupPageId = "BET FN Quality Checksum";
                 }
                 field("Not Relased QC Documents"; Rec."Not Relased QC Documents")
                 {
-                    ApplicationArea = All;
                     DrillDownPageId = "BET FN Quality Checksum";
                     LookupPageId = "BET FN Quality Checksum";
                 }
                 field("Not Finished QC Documents"; Rec."Not Finished QC Documents")
                 {
-                    ApplicationArea = All;
                     DrillDownPageId = "BET FN Quality Checksum";
                     LookupPageId = "BET FN Quality Checksum";
                 }
@@ -173,9 +171,6 @@ page 5232619 "BET FN PDM Activities"
     }
 
     trigger OnOpenPage()
-    var
-        UserSetup: Record "User Setup";
-        WMSManagement: Codeunit "WMS Management";
     begin
         Rec.Reset();
         if not Rec.Get() then begin
@@ -183,10 +178,5 @@ page 5232619 "BET FN PDM Activities"
             Rec.Insert();
         end;
 
-        Rec.SetFilter("Overdue Date Filter", '<%1', WorkDate());
-        Rec.SetFilter("Location Filter WHS", WMSManagement.GetWarehouseEmployeeLocationFilter(CopyStr(UserId, 1, 50)));
-        if UserSetup.Get(UserId) then
-            if UserSetup."Salespers./Purch. Code" <> '' then
-                Rec.SetFilter("Salesperson Filter", '%1', UserSetup."Salespers./Purch. Code");
     end;
 }

@@ -1,6 +1,7 @@
 codeunit 92035 "BET FN Phys. Inventory"
 {
-    Subtype = Test;
+    Access = Internal;
+Subtype = Test;
     TestPermissions = Disabled;
 
 

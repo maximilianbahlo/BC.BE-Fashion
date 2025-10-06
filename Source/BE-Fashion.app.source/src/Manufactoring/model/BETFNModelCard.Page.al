@@ -603,7 +603,11 @@ page 5138671 "BET FN Model Card"
                     Caption = 'Process Chain';
                     ToolTip = 'Process Chain';
                     Image = NewSparkle;
-                    Visible = ProcessChainNewVisible;
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#37157 Removed to  Process Chain';
+                    ObsoleteTag = '26.0';
+
 
                     trigger OnAction()
                     var
@@ -631,8 +635,12 @@ page 5138671 "BET FN Model Card"
                     RunObject = page "BET FN Process Chain List";
                     RunPageLink = "Item No." = field("No.");
                     RunPageView = sorting("Item No.");
-                    Visible = ProcessChainVisible;
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#37157 Removed to  Process Chain';
+                    ObsoleteTag = '26.0';
                 }
+
                 action(PropertiesNew)
                 {
                     ApplicationArea = All;
@@ -1974,12 +1982,21 @@ page 5138671 "BET FN Model Card"
                 actionref(BETFNExtDocs_Promoted; BETFNExtDocs)
                 {
                 }
+#pragma warning disable AL0432
+
                 actionref(ProcessChainNew_Promoted; ProcessChainNew)
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#37157 Removed due to Process Chain Otimization';
+                    ObsoleteTag = '26.0';
                 }
                 actionref(ProcessChain_Promoted; ProcessChain)
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#37157 Removed due to Process Chain Otimization';
+                    ObsoleteTag = '26.0';
                 }
+#pragma warning restore AL0432
                 actionref(PropertiesNew_Promoted; PropertiesNew)
                 {
                 }
@@ -2129,8 +2146,6 @@ page 5138671 "BET FN Model Card"
         ItemCategoryVisible: Boolean;
         MaterialNewVisible: Boolean;
         MaterialVisible: Boolean;
-        ProcessChainNewVisible: Boolean;
-        ProcessChainVisible: Boolean;
         PropertiesNewVisible: Boolean;
         PropertiesVisible: Boolean;
         AverageCostACY: Decimal;
@@ -2266,7 +2281,6 @@ page 5138671 "BET FN Model Card"
         BETFNColourPosition: Record "BET FN Colour Position";
         BETFNColourPositionMatrix: Record "BET FN Colour Position Matrix";
         BETFNModelProperty: Record "BET FN Model Property";
-        BETFNProcessChainHeader: Record "BET FN Process Chain Header";
         BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
         RecRef: RecordRef;
     begin
@@ -2280,17 +2294,6 @@ page 5138671 "BET FN Model Card"
             ExtDocsVisible := false;
         end;
         // ..[fashion-documents]
-
-        BETFNProcessChainHeader.Reset();
-        BETFNProcessChainHeader.SetCurrentKey("Item No.");
-        BETFNProcessChainHeader.SetRange("Item No.", Rec."No.");
-        if BETFNProcessChainHeader.IsEmpty() then begin
-            ProcessChainNewVisible := true;
-            ProcessChainVisible := false;
-        end else begin
-            ProcessChainNewVisible := false;
-            ProcessChainVisible := true;
-        end;
 
         BETFNModelProperty.Reset();
         BETFNModelProperty.SetCurrentKey("Item No.", "Line No.");

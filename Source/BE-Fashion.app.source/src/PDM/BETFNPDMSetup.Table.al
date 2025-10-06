@@ -20,19 +20,19 @@ table 5138661 "BET FN PDM Setup"
         {
             Caption = 'Calculation No. Serie';
             TableRelation = "No. Series";
-            ToolTip = 'Specifies the Calculations.';
+            ToolTip = 'Specifies the Calculation No. Series.';
         }
         field(3; "Sample Orders"; Code[20])
         {
-            Caption = 'Sample Orders No. Series';
+            Caption = 'Sample Purhase Orders No. Series';
             TableRelation = "No. Series";
-            ToolTip = 'Specifies the Sample Orders.';
+            ToolTip = 'Specifies the Sample Purchase Order No. Series, used in Process Chain Process';
         }
         field(4; "Sample Location"; Code[10])
         {
-            Caption = 'Sample Location';
+            Caption = 'Sample Purchase Location';
             TableRelation = Location;
-            ToolTip = 'Specifies the Sample Location.';
+            ToolTip = 'Specifies the Sample Purchase Location, used in Process Chain Process.';
         }
         field(6; Collections; Code[20])
         {
@@ -61,12 +61,20 @@ table 5138661 "BET FN PDM Setup"
         {
             Caption = 'Use Style Card';
             ToolTip = 'Specifies the Use Style Card.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37157 Pending - Never used in the system';
+            ObsoleteTag = '24,5';
+
         }
         field(16; "Default Item Procedure"; Code[10])
         {
             Caption = 'Default Item Procedure';
             TableRelation = "BET FN Model Procedure Tmplt";
             ToolTip = 'Specifies the Default Item Procedure.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37157 Pending - Not used anymore';
+            ObsoleteTag = '24,5';
+
         }
         field(17; "Production BOM Template"; Code[20])
         {
@@ -127,6 +135,19 @@ table 5138661 "BET FN PDM Setup"
             MinValue = 0;
             ToolTip = 'Specifies the Admeas. Scale Tolerance Factor.';
         }
+        field(30; "Sample Sales Orders"; Code[20])
+        {
+            Caption = 'Sample Sales Orders No. Series';
+            TableRelation = "No. Series";
+            ToolTip = 'Specifies the Sample Sales Order No. Series, used in Process Chain Process.';
+        }
+        field(31; "Sample Sales Location"; Code[10])
+        {
+            Caption = 'Sample Sales Location';
+            TableRelation = Location;
+            ToolTip = 'Specifies the Sample Sales Location, used in Process Chain Process.';
+        }
+
     }
 
     keys

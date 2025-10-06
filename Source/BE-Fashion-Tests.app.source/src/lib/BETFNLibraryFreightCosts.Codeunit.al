@@ -5,6 +5,8 @@
 /// </summary>
 codeunit 92027 "BET FN Library - Freight Costs"
 {
+    Access = Internal;
+
     var
         LibraryUtility: Codeunit "Library - Utility";
         LibraryInventory: Codeunit "Library - Inventory";

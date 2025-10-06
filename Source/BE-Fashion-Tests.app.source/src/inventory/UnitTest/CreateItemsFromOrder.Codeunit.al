@@ -1,7 +1,5 @@
 namespace BeTerna.Fashion.Inventory.Test;
-
 using BeTerna.Sales.Test;
-
 using System.TestLibraries.Utilities;
 using Microsoft.Inventory.Item;
 using Microsoft.Sales.Pricing;
@@ -14,6 +12,7 @@ using BeTerna.Purchase.Test;
 
 codeunit 92002 "Create Items From Order"
 {
+    Access = Internal;
     Subtype = Test;
     TestPermissions = Disabled;
 

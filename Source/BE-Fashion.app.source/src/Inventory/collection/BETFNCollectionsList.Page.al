@@ -80,6 +80,10 @@ page 5138724 "BET FN Collections List"
                     Caption = 'Status Controlling';
                     ToolTip = 'Status Controlling';
                     Image = Status;
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#37157 Pending - Moved to Process Chain';
+                    ObsoleteTag = '26.0';
 
                     trigger OnAction()
                     var
@@ -90,6 +94,21 @@ page 5138724 "BET FN Collections List"
                         Clear(ModelStatusMatrix_LP);
                     end;
                 }
+                action("Process Chain Status Tasks Matrix")
+                {
+                    Caption = 'Process Chain Status Tasks Matrix by Item';
+                    ToolTip = 'Process Chain Status Tasks Matrix by Item';
+                    Image = Status;
+
+                    trigger OnAction()
+                    var
+                        BETFNPrChTasksbyItemCrd: Page "Proc Chain Tasks by Item Crd";
+                    begin
+                        BETFNPrChTasksbyItemCrd.SetCollectionAsFilter(Rec."No.");
+                        BETFNPrChTasksbyItemCrd.RunModal();
+                        Clear(BETFNPrChTasksbyItemCrd);
+                    end;
+                }
             }
         }
         area(Promoted)
@@ -97,10 +116,21 @@ page 5138724 "BET FN Collections List"
             group(Category_Process)
             {
                 Caption = 'Process';
+#pragma warning disable AL0432
 
                 actionref("Status Controlling_Promoted"; "Status Controlling")
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#37157 Pending - Moved to Process Chain';
+                    ObsoleteTag = '26.0';
                 }
+                actionref("Process_Chain_Status_Tasks_Matrix_Promoted"; "Process Chain Status Tasks Matrix")
+                {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#37157 Pending - Moved to Process Chain';
+                    ObsoleteTag = '26.0';
+                }
+#pragma warning restore AL0432
             }
         }
     }

@@ -5,6 +5,8 @@
 /// </summary>
 codeunit 92001 "BET FN Library - Inventory"
 {
+    Access = Internal;
+
     var
         LibraryUtility: Codeunit "Library - Utility";
         LibraryRandom: Codeunit "Library - Random";

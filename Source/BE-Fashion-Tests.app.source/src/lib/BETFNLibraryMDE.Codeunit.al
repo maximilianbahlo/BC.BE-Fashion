@@ -5,6 +5,8 @@
 /// </summary>
 codeunit 92047 "BET FN Library MDE"
 {
+    Access = Internal;
+
     var
         BinMandatoryMDELocation: Record Location;
         LibraryWarehouse: Codeunit "Library - Warehouse";

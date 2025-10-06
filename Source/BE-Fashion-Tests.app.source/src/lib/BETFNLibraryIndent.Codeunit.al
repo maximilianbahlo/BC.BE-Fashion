@@ -1,6 +1,8 @@
 codeunit 92045 "BET FN Library Indent"
 {
 
+    Access = Internal;
+
     /// <summary>
     /// Prepare setup for group and single ident testcases
     /// Create Fashion Demo Data must have been ran 

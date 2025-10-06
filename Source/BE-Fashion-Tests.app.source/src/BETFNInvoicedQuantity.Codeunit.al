@@ -3,6 +3,8 @@
 /// </summary>
 codeunit 92039 "BET FN Invoiced Quantity"
 {
+    
+    Access = Internal;
     Subtype = Test;
     TestPermissions = Disabled;
 

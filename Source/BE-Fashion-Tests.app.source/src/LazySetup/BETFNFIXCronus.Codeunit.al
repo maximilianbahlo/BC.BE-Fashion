@@ -2,8 +2,6 @@ codeunit 92079 "BET FN FIX Cronus"
 {
     Access = Internal;
 
-    var
-        LibraryERM: Codeunit "Library - ERM";
 
     trigger OnRun()
     begin

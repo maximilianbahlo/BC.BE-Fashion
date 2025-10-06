@@ -166,30 +166,17 @@ codeunit 5407719 "BET FN Retail Action Mgt"
 
     procedure CalcExpectedReceiptDate(var RetailActionAssigned_PT: Record "BET FN Retail Action Assigned")
     var
-        OrderProcLine_LT: Record "BET FN Model Procedure Line";
         RetailActionAssigned_LT: Record "BET FN Retail Action Assigned";
-        PurchHeader_LT: Record "Purchase Header";
         PurchLine_LT: Record "Purchase Line";
     begin
         if RetailActionAssigned_PT."Order No." <> '' then begin
-            OrderProcLine_LT.Reset();
-            OrderProcLine_LT.SetCurrentKey("Document No.", "Table ID", "Field ID", "Document Type");
-            OrderProcLine_LT.SetRange("Document Type", OrderProcLine_LT."Document Type"::Order);
-            OrderProcLine_LT.SetRange("Document No.", RetailActionAssigned_PT."Order No.");
-            OrderProcLine_LT.SetRange("Item No.", RetailActionAssigned_PT."Item No.");
-            OrderProcLine_LT.SetRange("Table ID", 38);
-            OrderProcLine_LT.SetRange("Field ID", PurchHeader_LT.FieldNo("Expected Receipt Date"));
-            if OrderProcLine_LT.FindFirst() then
-                RetailActionAssigned_PT."Expected Receipt Date" := OrderProcLine_LT."Due Date"
-            else begin
-                PurchLine_LT.Reset();
-                PurchLine_LT.SetRange("Document Type", PurchLine_LT."Document Type"::Order);
-                PurchLine_LT.SetRange("Document No.", RetailActionAssigned_PT."Order No.");
-                PurchLine_LT.SetRange(Type, PurchLine_LT.Type::Item);
-                PurchLine_LT.SetRange("No.", RetailActionAssigned_PT."Item No.");
-                if PurchLine_LT.FindFirst() then
-                    RetailActionAssigned_PT."Expected Receipt Date" := PurchLine_LT."Expected Receipt Date";
-            end;
+            PurchLine_LT.Reset();
+            PurchLine_LT.SetRange("Document Type", PurchLine_LT."Document Type"::Order);
+            PurchLine_LT.SetRange("Document No.", RetailActionAssigned_PT."Order No.");
+            PurchLine_LT.SetRange(Type, PurchLine_LT.Type::Item);
+            PurchLine_LT.SetRange("No.", RetailActionAssigned_PT."Item No.");
+            if PurchLine_LT.FindFirst() then
+                RetailActionAssigned_PT."Expected Receipt Date" := PurchLine_LT."Expected Receipt Date";
         end;
         if RetailActionAssigned_LT.Get(RetailActionAssigned_PT."Item No.", RetailActionAssigned_PT.Action,
                                        RetailActionAssigned_PT."Colour Code") then

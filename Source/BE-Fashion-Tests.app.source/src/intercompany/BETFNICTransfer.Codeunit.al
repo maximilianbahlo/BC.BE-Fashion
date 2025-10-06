@@ -1,6 +1,7 @@
 codeunit 92007 "BET FN IC Transfer"
 {
-    Subtype = Test;
+    Access = Internal;
+Subtype = Test;
     TestPermissions = Disabled;
     EventSubscriberInstance = Manual;
 

@@ -1,6 +1,7 @@
 codeunit 92056 "BET FN EDI OUT SLSRPT"
 {
-    Subtype = Test;
+    Access = Internal;
+Subtype = Test;
     TestPermissions = Disabled;
 
     trigger OnRun()

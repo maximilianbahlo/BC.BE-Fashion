@@ -2,6 +2,7 @@
 codeunit 92014 "BET FN Advice"
 {
 
+    Access = Internal;
     Subtype = Test;
     TestPermissions = Disabled;
 

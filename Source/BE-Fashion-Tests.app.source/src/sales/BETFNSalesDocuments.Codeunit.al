@@ -1,6 +1,7 @@
 // [FEATURE] [Sales] [Invoice] [Return] [Credit Memo] [Archive] [transfer-customer] [edi] [FN WHS] [commission] [Substitute] [adv-text]
 codeunit 92003 "BET FN Sales Documents"
 {
+    Access = Internal;
     Subtype = Test;
     TestPermissions = Disabled;
 

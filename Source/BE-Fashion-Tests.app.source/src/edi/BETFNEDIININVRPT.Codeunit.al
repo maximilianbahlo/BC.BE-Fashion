@@ -1,6 +1,7 @@
 codeunit 92065 "BET FN EDI IN INVRPT"
 {
-    Subtype = Test;
+    Access = Internal;
+Subtype = Test;
     TestPermissions = Disabled;
 
     var

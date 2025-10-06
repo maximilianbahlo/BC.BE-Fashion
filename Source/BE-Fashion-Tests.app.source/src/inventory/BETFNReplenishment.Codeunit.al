@@ -1,6 +1,7 @@
 codeunit 92102 "BET FN Replenishment"
 {
-    Subtype = Test;
+    Access = Internal;
+Subtype = Test;
     TestPermissions = Disabled;
 
     #region Testcases

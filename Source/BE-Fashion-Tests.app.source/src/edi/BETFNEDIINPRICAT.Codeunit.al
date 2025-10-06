@@ -1,6 +1,7 @@
 codeunit 92025 "BET FN EDI IN PRICAT"
 {
-    Subtype = Test;
+    Access = Internal;
+Subtype = Test;
     TestPermissions = Disabled;
 
     var

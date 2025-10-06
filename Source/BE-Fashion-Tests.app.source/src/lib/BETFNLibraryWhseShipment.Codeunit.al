@@ -1,6 +1,6 @@
 codeunit 92067 "BET FN Library - Whse Shipment"
 {
-
+    Access = Internal;
     EventSubscriberInstance = Manual;
 
     var

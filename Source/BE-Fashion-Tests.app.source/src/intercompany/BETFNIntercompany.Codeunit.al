@@ -1,7 +1,8 @@
 // [FEATURE] [Sales] [Invoice] [Credit Memo] [Purchase] [intercompany]
 codeunit 92009 "BET FN Intercompany"
 {
-    Subtype = Test;
+    Access = Internal;
+Subtype = Test;
     TestPermissions = Disabled;
 
     trigger OnRun()

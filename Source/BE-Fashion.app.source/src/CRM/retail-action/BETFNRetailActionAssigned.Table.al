@@ -272,6 +272,7 @@ table 5079257 "BET FN Retail Action Assigned"
         RetailActionMgt_LC.TestStatusOpen_RA(Rec);
     end;
 
+    [Obsolete('#37157 Pending removal - Not Used', '25.4')]
     procedure CalcExpectedReceiptDate(var RetailActionAssigned_PT: Record "BET FN Retail Action Assigned")
     var
         RetailActionMgt_LC: Codeunit "BET FN Retail Action Mgt";

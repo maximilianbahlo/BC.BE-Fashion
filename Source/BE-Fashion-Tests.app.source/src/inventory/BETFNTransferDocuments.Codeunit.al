@@ -2,6 +2,7 @@
 codeunit 92011 "BET FN Transfer Documents"
 {
 
+    Access = Internal;
     Subtype = Test;
     TestPermissions = Disabled;
 

@@ -22,15 +22,26 @@ page 5138670 "BET FN PDM Setup"
                 field("Sample Location"; Rec."Sample Location")
                 {
                 }
+                field("Sample Sales Location"; Rec."Sample Sales Location")
+                {
+                }
                 field("Transfer Location Code"; Rec."Transfer Location Code")
                 {
                 }
                 field("Use Style Card"; Rec."Use Style Card")
                 {
                     Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#37157 Pending - Never used in the system';
+                    ObsoleteTag = '24,5';
+
                 }
                 field("Default Item Procedure"; Rec."Default Item Procedure")
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#37157 Pending - Not used anymore';
+                    ObsoleteTag = '24,5';
+
                 }
                 field("Washing Labels Font"; Rec."Washing Labels Font")
                 {
@@ -55,6 +66,10 @@ page 5138670 "BET FN PDM Setup"
                 field("Sample Orders"; Rec."Sample Orders")
                 {
                 }
+                field("Sample Sales Orders"; Rec."Sample Sales Orders")
+                {
+                }
+
                 field(Collections; Rec.Collections)
                 {
                 }
@@ -106,5 +121,27 @@ page 5138670 "BET FN PDM Setup"
             Rec.Init();
             Rec.Insert();
         end;
+    end;
+
+    procedure SetDocumentNosForProcessChainSetup(DocumentNos: Code[20])
+    var
+        BETFNProcessChainSetup: Record "Process Chain Setup";
+    begin
+        if not BETFNProcessChainSetup.Get() then begin
+            BETFNProcessChainSetup.Init();
+            BETFNProcessChainSetup.Insert();
+        end;
+        BETFNProcessChainSetup."Process Chain Document Nos" := DocumentNos;
+        BETFNProcessChainSetup.Modify();
+
+    end;
+
+    procedure GetDocumentNosForProcessChainSetup(): Code[20]
+    var
+        BETFNProcessChainSetup: Record "Process Chain Setup";
+    begin
+        if not BETFNProcessChainSetup.Get() then
+            exit('');
+        exit(BETFNProcessChainSetup."Process Chain Document Nos");
     end;
 }

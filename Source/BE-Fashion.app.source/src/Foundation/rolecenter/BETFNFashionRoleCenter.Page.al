@@ -672,14 +672,22 @@ page 5232620 "BET FN Fashion Role Center"
                     ApplicationArea = All;
                     Caption = 'Model Procedure Tasks';
                     ToolTip = 'Model Procedure Tasks.';
+                    Visible = false;
                     RunObject = page "BET FN Model Procedure Tasks";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#37157 Pending - Moved to Process Chain (26.0)';
+                    ObsoleteTag = '24.1';
                 }
                 action("Model Procedure Template")
                 {
                     ApplicationArea = All;
                     Caption = 'Model Procedure Template';
                     ToolTip = 'Model Procedure Template.';
+                    Visible = false;
                     RunObject = page "BET FN Model Procedure Tmplt";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#37157 Removed to Page Process Chain Task';
+                    ObsoleteTag = '26.0';
                 }
                 action("Admeasurement Scale Templates2")
                 {

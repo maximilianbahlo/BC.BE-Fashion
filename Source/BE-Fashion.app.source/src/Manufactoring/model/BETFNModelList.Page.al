@@ -229,7 +229,11 @@ page 5138689 "BET FN Model List"
                     Caption = 'Process Chain';
                     ToolTip = 'Process Chain';
                     Image = NewSparkle;
-                    Visible = ProcessChainNewVisible_G;
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#37157 Removed to  Process Chain';
+                    ObsoleteTag = '26.0';
+
 
                     trigger OnAction()
                     var
@@ -256,7 +260,11 @@ page 5138689 "BET FN Model List"
                     RunObject = page "BET FN Process Chain List";
                     RunPageLink = "Item No." = field("No.");
                     RunPageView = sorting("Item No.");
-                    Visible = ProcessChainVisible_G;
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#37157 Removed to  Process Chain';
+                    ObsoleteTag = '26.0';
+
                 }
                 action(PropertiesNew)
                 {
@@ -268,6 +276,7 @@ page 5138689 "BET FN Model List"
                     RunPageView = sorting("Item No.", "Line No.");
                     Visible = PropertiesNewVisible_G;
                 }
+
                 action(Properties)
                 {
                     Caption = 'Properties';
@@ -1304,12 +1313,22 @@ page 5138689 "BET FN Model List"
                 actionref(BETFNExtDocs_Promoted; BETFNExtDocs)
                 {
                 }
+#pragma warning disable AL0432
+
                 actionref(ProcessChainNew_Promoted; ProcessChainNew)
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#37157 Pending - Moved to Process Chain';
+                    ObsoleteTag = '26.0';
                 }
                 actionref(ProcessChain_Promoted; ProcessChain)
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#37157 Pending - Moved to Process Chain';
+                    ObsoleteTag = '26.0';
+
                 }
+#pragma warning restore AL0432
                 actionref(PropertiesNew_Promoted; PropertiesNew)
                 {
                 }
@@ -1413,8 +1432,7 @@ page 5138689 "BET FN Model List"
         ExtDocsVisible_G: Boolean;
         MaterialNewVisible_G: Boolean;
         MaterialVisible_G: Boolean;
-        ProcessChainNewVisible_G: Boolean;
-        ProcessChainVisible_G: Boolean;
+
         PropertiesNewVisible_G: Boolean;
         PropertiesVisible_G: Boolean;
 #pragma warning disable AA0137
@@ -1621,7 +1639,6 @@ page 5138689 "BET FN Model List"
         BETFNColourPosition: Record "BET FN Colour Position";
         BETFNColourPositionMatrix: Record "BET FN Colour Position Matrix";
         BETFNModelProperty: Record "BET FN Model Property";
-        BETFNProcessChainHeader: Record "BET FN Process Chain Header";
         BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
         RecordRef: RecordRef;
     begin
@@ -1635,17 +1652,6 @@ page 5138689 "BET FN Model List"
             ExtDocsVisible_G := false;
         end;
         // ..[fashion-documents]
-
-        BETFNProcessChainHeader.Reset();
-        BETFNProcessChainHeader.SetCurrentKey("Item No.");
-        BETFNProcessChainHeader.SetRange("Item No.", Rec."No.");
-        if BETFNProcessChainHeader.IsEmpty() then begin
-            ProcessChainNewVisible_G := true;
-            ProcessChainVisible_G := false;
-        end else begin
-            ProcessChainNewVisible_G := false;
-            ProcessChainVisible_G := true;
-        end;
 
         BETFNModelProperty.Reset();
         BETFNModelProperty.SetCurrentKey("Item No.", "Line No.");
@@ -1733,5 +1739,14 @@ page 5138689 "BET FN Model List"
         DivisionVisible: Boolean;
         MainWaregroupVisible: Boolean;
         ItemCategoryCodeVisible: Boolean;
+
+    protected var
+        [Obsolete('#37157 Pending removal - not needed anymore (29.0)', '26.0')]
+#pragma warning disable AA0137
+        ProcessChainNewVisible_G: Boolean;
+
+        [Obsolete('#37157 Pending removal - not needed anymore (29.0)', '26.0')]
+        ProcessChainVisible_G: Boolean;
+#pragma warning restore AA0137
 }
 

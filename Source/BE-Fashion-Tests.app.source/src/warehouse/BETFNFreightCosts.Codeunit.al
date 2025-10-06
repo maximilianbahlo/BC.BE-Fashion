@@ -1,6 +1,7 @@
 // [FEATURE] [Sales] [freight-costs]
 codeunit 92026 "BET FN Freight Costs"
 {
+    Access = Internal;
     Subtype = Test;
     TestPermissions = Disabled;
 

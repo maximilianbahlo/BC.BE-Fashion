@@ -3,6 +3,8 @@
 /// </summary>
 codeunit 92013 "BET FN C132250 LibTest EH"
 {
+    Access = Internal;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Library - Test Initialize", OnAfterTestSuiteInitialize, '', false, false)]
     local procedure OnAfterTestSuiteInitialize(CallerCodeunitID: Integer)
     var

@@ -476,10 +476,15 @@ page 5232618 "BET FN PDM Role Center"
                 action(Employees)
                 {
                     ApplicationArea = All;
-                    Caption = 'Employees';
+                    Caption = '';
                     RunObject = page "Salespersons/Purchasers";
                     ToolTip = 'Employees';
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#37157 Pending - Moved to Process Chain';
+                    ObsoleteTag = '26.0';
                 }
+
             }
             group("PDM Setup")
             {
@@ -505,6 +510,11 @@ page 5232618 "BET FN PDM Role Center"
                     Caption = 'Model Procedure Tasks';
                     RunObject = page "BET FN Model Procedure Tasks";
                     ToolTip = 'Model Procedure Tasks';
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#37157 Removed to  Process Chain Tasks';
+                    ObsoleteTag = '26.0';
+
                 }
                 action("Model Procedure Template")
                 {
@@ -512,6 +522,10 @@ page 5232618 "BET FN PDM Role Center"
                     Caption = 'Model Procedure Template';
                     RunObject = page "BET FN Model Procedure Tmplt";
                     ToolTip = 'Model Procedure Template';
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#37157 Removed to  Process Chain Templates';
+                    ObsoleteTag = '26.0';
                 }
                 action("Admeasurement Scale Templates")
                 {
