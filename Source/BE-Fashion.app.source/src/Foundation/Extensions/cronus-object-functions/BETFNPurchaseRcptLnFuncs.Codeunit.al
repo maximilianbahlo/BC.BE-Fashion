@@ -1,10 +1,14 @@
-/// <summary>
+﻿/// <summary>
 /// [cronus-object-functions]
 /// Modules: 
 /// </summary>
 codeunit 5232586 "BET FN Purchase Rcpt Ln Funcs"
 {
     Access = Public;
+    Permissions = tabledata "Posted Whse. Receipt Line" = r,
+                      tabledata "Purch. Rcpt. Line" = r,
+                      tabledata "Purchase Header" = r,
+                      tabledata "Purchase Line" = ri;
 
     /// <summary>
     /// PostedWhseRcptShown_FN.

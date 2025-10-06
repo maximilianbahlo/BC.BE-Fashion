@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [fn-core]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,7 @@ page 5407872 "BET FN GTIN Remaining Quantity"
     PageType = List;
     SourceTable = "Item Ledger Entry";
     Extensible = true;
+    Permissions = tabledata "Location" = r;
 
     layout
     {

@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [olap-tool]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,9 @@ report 5407613 "BET FN Short Term Profit"
 
     Caption = 'Short Term Profit';
     Extensible = true;
+    Permissions = tabledata "BET FN OLAP Setup" = r,
+                      tabledata "BET FN Parameter Short Tm Pft" = rmi,
+                      tabledata "BET FN Results Short Term Pft" = rd;
 
     dataset
     {

@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [admeas]
 /// Modules: 
 /// </summary>
@@ -11,6 +11,10 @@ report 5138645 "BET FN Admeasurement Scale"
     Caption = 'Admeasurement Scale';
     PreviewMode = PrintLayout;
     Extensible = true;
+    Permissions = tabledata "Tenant Media" = rd,
+                      tabledata "BET FN Admeasurement Scale" = r,
+                      tabledata "BET FN Admeasurement Scale Ln" = r,
+                      tabledata "BET FN Admeasurement Scale Txt" = r;
 
     dataset
     {

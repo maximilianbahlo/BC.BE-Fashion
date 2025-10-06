@@ -1,10 +1,19 @@
-/// <summary>
+﻿/// <summary>
 /// [logistic-correction]
 /// Modules: 
 /// </summary>
 codeunit 5407654 "BET FN Posting Logistic Cor"
 {
     Access = Public;
+    Permissions = tabledata "BET FN BE Warehouse Setup" = r,
+                      tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN Logistic Correction Hdr" = rd,
+                      tabledata "BET FN Logistic Correction Ln" = rd,
+                      tabledata "BET FN Posted Logistic Cor Hdr" = ri,
+                      tabledata "BET FN Posted Logistic Cor Ln" = ri,
+                      tabledata "Item Journal Line" = r,
+                      tabledata "Item" = r,
+                      tabledata "User Setup" = r;
 
     procedure PostCorrectionDoc(var LogisticCorrectionHeader: Record "BET FN Logistic Correction Hdr")
     var

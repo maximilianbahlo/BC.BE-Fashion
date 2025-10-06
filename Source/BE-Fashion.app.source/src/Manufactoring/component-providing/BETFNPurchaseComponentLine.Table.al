@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [component-providing]
 /// Modules: 
 /// </summary>
@@ -11,6 +11,14 @@ table 5407831 "BET FN Purchase Component Line"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Colours Assigned" = r,
+                      tabledata "BET FN Size Runs Assigned" = r,
+                      tabledata "BET FN Sizes Assigned" = r,
+                      tabledata "Item" = r,
+                      tabledata "Item Variant" = r,
+                      tabledata "Production BOM Line" = r,
+                      tabledata "Purchase Header" = r,
+                      tabledata "Purchase Line" = r;
 
     fields
     {

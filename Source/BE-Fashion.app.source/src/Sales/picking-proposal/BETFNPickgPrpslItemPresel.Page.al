@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [picking-proposal]
 /// Modules: 
 /// </summary>
@@ -11,6 +11,7 @@ page 5232724 "BET FN Pickg Prpsl Item Presel"
     PageType = List;
     SourceTable = "BET FN Pickg Prpsl Item Presel";
     Extensible = true;
+    Permissions = tabledata "AllObjWithCaption" = r;
 
     layout
     {

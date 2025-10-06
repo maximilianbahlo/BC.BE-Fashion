@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [notification]
 /// Modules: 
 /// </summary>
@@ -14,6 +14,8 @@ table 5232612 "BET FN Notification Use Setup"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Notification Tmplt Hdr" = r,
+                      tabledata "Comment Line" = r;
 
     fields
     {

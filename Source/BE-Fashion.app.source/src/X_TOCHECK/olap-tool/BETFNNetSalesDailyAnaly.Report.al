@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [olap-tool]
 /// Modules: 
 /// </summary>
@@ -13,6 +13,10 @@ report 5407621 "BET FN Net Sales Daily Analy"
 
     Caption = 'Net Sales Daily Analysis';
     Extensible = true;
+    Permissions = tabledata "BET FN OLAP Setup" = r,
+                      tabledata "BET FN Parameter Net Sales Dly" = rmi,
+                      tabledata "BET FN Results Net Sales Daily" = r,
+                      tabledata "Location" = r;
 
     dataset
     {

@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [label-print-job]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,7 @@ page 5079320 "BET FN Label Print Jobs"
     PageType = List;
     SourceTable = "BET FN Label Print Job Header";
     Extensible = true;
+    Permissions = tabledata "BET FN Label Print Job Header" = r;
 
     layout
     {

@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [item-search]
 /// Modules: 
 /// </summary>
@@ -16,6 +16,8 @@ page 5407520 "BET FN Item Search"
     UsageCategory = Tasks;
     SourceTableTemporary = true;
     Extensible = true;
+    Permissions = tabledata "BET FN Item Search" = r,
+                      tabledata "Item" = r;
 
     layout
     {

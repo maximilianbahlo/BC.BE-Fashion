@@ -1,10 +1,14 @@
-/// <summary>
+﻿/// <summary>
 /// [ingredient]
 /// Modules: 
 /// </summary>
 codeunit 5079357 "BET FN Ingredient Mgt"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Fibre" = r,
+                      tabledata "BET FN Ingredient Content" = rm,
+                      tabledata "BET FN Ingredient Content Line" = r;
+
     /// <summary>
     /// Check if assigning of fibres is coreect.
     /// </summary>

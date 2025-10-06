@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [edi]
 /// Modules: 
 /// </summary>
@@ -10,6 +10,7 @@ table 5407725 "BET FN EDI Charge Sign"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN EDI Charge Sign" = r;
 
     fields
     {

@@ -1,10 +1,16 @@
-/// <summary>
+﻿/// <summary>
 /// [component-providing]
 /// Modules: 
 /// </summary>
 codeunit 5407731 "BET FN Component Providing Mgt"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Component Prov Dtl Ln" = ri,
+                      tabledata "BET FN Component Providing Ln" = rmi,
+                      tabledata "BET FN Purchase Component Line" = rmd,
+                      tabledata "Item" = r,
+                      tabledata "Purchase Header" = r,
+                      tabledata "Transfer Line" = r;
 
     var
         TEMPPurchaseComponentLine_GTT: Record "BET FN Purchase Component Line" temporary;

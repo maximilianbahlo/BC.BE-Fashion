@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [inventory-matrix-restacking]
 /// Modules: 
 /// </summary>
@@ -10,6 +10,14 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
     UsageCategory = None;
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Colours Assigned" = r,
+                      tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN Inventory Matrix Rstkg" = r,
+                      tabledata "BET FN Inventory Rstkg Lns" = rd,
+                      tabledata "BET FN Regd Invt Rstkg Lns" = r,
+                      tabledata "BET FN Size Runs Assigned" = r,
+                      tabledata "Item Ledger Entry" = r,
+                      tabledata "Purchase Line" = r;
 
     layout
     {

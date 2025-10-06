@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [replenishment]
 /// Modules: 
 /// </summary>
@@ -13,6 +13,9 @@ table 5079396 "BET FN Replenishment Header"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN Replenishment Header" = r,
+                      tabledata "BET FN Replenishment Line" = rd;
 
     fields
     {

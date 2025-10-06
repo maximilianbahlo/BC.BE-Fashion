@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [currency-planning]
 /// Modules: 
 /// </summary>
@@ -10,6 +10,7 @@ table 5079384 "BET FN CurrPlanPurchWithdr Ent"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Curr Plan Purch Withdr" = rd;
 
     fields
     {

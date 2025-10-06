@@ -1,10 +1,12 @@
-/// <summary>
+﻿/// <summary>
 /// [cronus-object-functions]
 /// Modules: 
 /// </summary>
 codeunit 5079433 "BET FN WMS Mgt Functions"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Warehouse Activity Rqst" = rd,
+                      tabledata "Warehouse Employee" = r;
 
 
     /// <summary>

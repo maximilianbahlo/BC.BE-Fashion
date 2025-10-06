@@ -1,10 +1,12 @@
-/// <summary>
+﻿/// <summary>
 /// [cronus-object-functions]
 /// Modules: 
 /// </summary>
 codeunit 5138718 "BET FN Warehouse Ee Funcs"
 {
     Access = Public;
+    Permissions = tabledata "User" = r,
+                      tabledata "Warehouse Employee" = ri;
 
     /// <summary>
     /// CreateWhseEmployee_FN.

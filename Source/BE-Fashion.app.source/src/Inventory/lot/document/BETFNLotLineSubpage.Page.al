@@ -1,4 +1,4 @@
-namespace BeTerna.Fashion.Inventory.Lot.Document;
+﻿namespace BeTerna.Fashion.Inventory.Lot.Document;
 
 using Microsoft.Inventory.Item;
 using BeTerna.Fashion.Inventory.Lot;
@@ -19,6 +19,9 @@ page 5079212 "BET FN Lot Line Subpage"
     SourceTableView = sorting("Item No.", "Lot Code", "Line No.") where("Line Type" = filter(<> Size));
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Lot Line" = rd,
+                      tabledata "BET FN Size Runs Total" = r,
+                      tabledata "Item Variant" = r;
 
     layout
     {

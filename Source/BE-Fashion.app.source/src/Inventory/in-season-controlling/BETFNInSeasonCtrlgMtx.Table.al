@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [in-season-controlling]
 /// Modules: 
 /// </summary>
@@ -29,6 +29,10 @@ table 5407606 "BET FN In Season Ctrlg Mtx"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Colours Assigned" = r,
+                      tabledata "Item" = r,
+                      tabledata "Item Category" = r,
+                      tabledata "Vendor" = r;
 
     fields
     {

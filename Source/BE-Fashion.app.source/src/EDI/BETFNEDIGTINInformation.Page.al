@@ -1,4 +1,4 @@
-page 5407848 "BET FN EDI GTIN Information"
+﻿page 5407848 "BET FN EDI GTIN Information"
 {
     Caption = 'EDI GTIN Information';
     PageType = CardPart;
@@ -6,6 +6,8 @@ page 5407848 "BET FN EDI GTIN Information"
     ApplicationArea = All;
     Extensible = true;
     Editable = false;
+    Permissions = tabledata "Item" = r,
+                      tabledata "Item Variant" = r;
 
     layout
     {

@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [phys-invt]
 /// Modules: 
 /// </summary>
@@ -13,6 +13,12 @@ table 5407531 "BET FN Physical Inventory Mgt"
     DrillDownPageId = "BET FN Physical Inventory Mgt";
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Inventory Control" = rd,
+                      tabledata "BET FN Physical Inventory Mgt" = r,
+                      tabledata "Item Journal Batch" = rd,
+                      tabledata "Location" = r,
+                      tabledata "User Setup" = r,
+                      tabledata "Warehouse Employee" = r;
 
     fields
     {

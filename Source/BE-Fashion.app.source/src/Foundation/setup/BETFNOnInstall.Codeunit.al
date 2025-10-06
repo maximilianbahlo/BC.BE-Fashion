@@ -1,7 +1,31 @@
-codeunit 5079499 "BET FN OnInstall"
+﻿codeunit 5079499 "BET FN OnInstall"
 {
     Access = Internal;
     Subtype = Install;
+    Permissions = tabledata "BET FN BE Warehouse Setup" = ri,
+                      tabledata "BET FN Commission Setup" = ri,
+                      tabledata "BET FN Control Line Co Setup" = ri,
+                      tabledata "BET FN Document Footer Setup" = ri,
+                      tabledata "BET FN EDI Error Codes Setup" = ri,
+                      tabledata "BET FN EDI Setup" = ri,
+                      tabledata "BET FN Fashion Setup" = rmi,
+                      tabledata "BET FN IN EDI Message Setup" = ri,
+                      tabledata "BET FN Intercompany Setup" = ri,
+                      tabledata "BET FN Item Request Setup" = ri,
+                      tabledata "BET FN Mob Storemanager Setup" = ri,
+                      tabledata "BET FN Notification Use Setup" = ri,
+                      tabledata "BET FN OLAP Setup" = ri,
+                      tabledata "BET FN Package Pre. Setup" = ri,
+                      tabledata "BET FN PDM Setup" = ri,
+                      tabledata "BET FN Picking Prpsl Bat Setup" = ri,
+                      tabledata "BET FN Planning Setup" = ri,
+                      tabledata "BET FN Print Container Setup" = ri,
+                      tabledata "BET FN Providing Setup" = ri,
+                      tabledata "BET FN Quality Check Setup" = ri,
+                      tabledata "BET FN Store Mgt Cue" = r,
+                      tabledata "Purchases & Payables Setup" = ri,
+                      tabledata "Report Selections" = rid,
+                      tabledata "Sales & Receivables Setup" = ri;
 
     trigger OnInstallAppPerCompany()
     begin

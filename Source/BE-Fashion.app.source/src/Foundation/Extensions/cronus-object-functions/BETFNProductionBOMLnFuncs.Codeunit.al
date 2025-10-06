@@ -1,10 +1,19 @@
-/// <summary>
+﻿/// <summary>
 /// [cronus-object-functions]
 /// Modules: 
 /// </summary>
 codeunit 5232585 "BET FN Production BOM Ln Funcs"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN Prod BOM Colour Mtx" = rd,
+                      tabledata "BET FN Prod BOM Consump" = rd,
+                      tabledata "BET FN Prod BOM Size Mtx" = rd,
+                      tabledata "Extended Text Line" = r,
+                      tabledata "Item Category" = r,
+                      tabledata "Production BOM Comment Line" = ri,
+                      tabledata "Production BOM Header" = r,
+                      tabledata "Production BOM Line" = rd;
 
     /// <summary>
     /// DeleteAssignedData.

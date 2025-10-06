@@ -1,10 +1,26 @@
-/// <summary>
+﻿/// <summary>
 /// [phys-invt]
 /// Modules: 
 /// </summary>
 codeunit 5407530 "BET FN Physical Inventory Mgt"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN Physical Inventory Mgt" = rmid,
+                      tabledata "BET FN Physical Invt D Arch" = ri,
+                      tabledata "Item Journal Batch" = rmid,
+                      tabledata "Item Journal Line" = rm,
+                      tabledata "Item Reference" = r,
+                      tabledata "Location" = r,
+                      tabledata "Phys. Invt. Comment Line" = rd,
+                      tabledata "Phys. Invt. Order Header" = rmid,
+                      tabledata "Phys. Invt. Order Line" = rid,
+                      tabledata "Phys. Invt. Record Header" = rimd,
+                      tabledata "Phys. Invt. Record Line" = rim,
+                      tabledata "Pstd. Phys. Invt. Order Hdr" = r,
+                      tabledata "Pstd. Phys. Invt. Record Hdr" = r,
+                      tabledata "Purch. Rcpt. Line" = r,
+                      tabledata "Transfer Route" = r;
 
     var
         BETFNHelpersGeneral: Codeunit "BET FN Helpers General";

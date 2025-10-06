@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [multi-channel]
 /// Modules: 
 /// </summary>
@@ -10,6 +10,7 @@ page 5232573 "BET FN Sales Channels"
     SourceTable = "BET FN Sales Channel";
     UsageCategory = Administration;
     Extensible = true;
+    Permissions = tabledata "BET FN Sales Channel" = r;
 
     layout
     {

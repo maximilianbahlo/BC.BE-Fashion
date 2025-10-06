@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [purch-order-split]
 /// Modules: 
 /// </summary>
@@ -9,6 +9,7 @@ table 5407651 "BET FN Purchase Order Split Ln"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Purchase Order Spt Ent" = rd;
 
     fields
     {

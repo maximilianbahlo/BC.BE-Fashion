@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [replenishment]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,7 @@ page 5079363 "BET FN Replenishment"
     UsageCategory = None;
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Fashion Setup" = r;
 
     layout
     {

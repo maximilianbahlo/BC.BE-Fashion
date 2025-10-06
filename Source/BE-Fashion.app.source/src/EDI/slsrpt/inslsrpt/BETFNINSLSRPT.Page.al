@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [edi]
 /// Modules: 
 /// </summary>
@@ -15,6 +15,8 @@ page 5079467 "BET FN IN SLSRPT"
     UsageCategory = None;
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN EDI Setup" = r,
+                      tabledata "BET FN IN SLSRPT Header" = r;
 
     layout
     {

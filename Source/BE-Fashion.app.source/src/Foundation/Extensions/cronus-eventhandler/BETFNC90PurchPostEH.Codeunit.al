@@ -1,10 +1,11 @@
-/// <summary>
+﻿/// <summary>
 /// Codeunit contains event subscribers for codeunit 90.
 /// Modules: [cronus-object-functions] [edi] [component-providing] [commission] [consignment] [intercompany]
 /// </summary>
 codeunit 5407796 "BET FN C90PurchPostEH"
 {
     Access = Public;
+    Permissions = tabledata "Item Ledger Entry" = r;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", OnBeforePostPurchaseDoc, '', false, false)]
     local procedure OnBeforePostPurchaseDoc_FN(var PurchaseHeader: Record "Purchase Header"; PreviewMode: Boolean; CommitIsSupressed: Boolean; var HideProgressWindow: Boolean; var ItemJnlPostLine: Codeunit "Item Jnl.-Post Line"; var IsHandled: Boolean)

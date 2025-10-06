@@ -1,10 +1,22 @@
-/// <summary>
+﻿/// <summary>
 /// [warehouse-shipment]
 /// Modules: 
 /// </summary>
 codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Package Header" = rd,
+                      tabledata "BET FN Sales Channel" = r,
+                      tabledata "BET FN Warehouse Add Cst" = rd,
+                      tabledata "Payment Method" = r,
+                      tabledata "Sales Header" = r,
+                      tabledata "Sales Line" = r,
+                      tabledata "Transfer Header" = r,
+                      tabledata "Warehouse Activity Header" = rid,
+                      tabledata "Warehouse Activity Line" = rd,
+                      tabledata "Warehouse Shipment Header" = rm,
+                      tabledata "Warehouse Shipment Line" = rm,
+                      tabledata "Zone" = r;
 
     /// <summary>
     /// FindAndSetWhsShipFromCustLedgerEntry.

@@ -1,10 +1,13 @@
-/// <summary>
+﻿/// <summary>
 /// [general-transfer]
 /// Modules: 
 /// </summary>
 codeunit 5138678 "BET FN TransOrd PostYesNo Func"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Fashion Setup" = r,
+                      tabledata "Location" = r,
+                      tabledata "Transfer Line" = r;
 
     procedure TransferOrderPostYesNo_FN(var TransHeader_PT: Record "Transfer Header"; var IsHandled_P: Boolean)
     var

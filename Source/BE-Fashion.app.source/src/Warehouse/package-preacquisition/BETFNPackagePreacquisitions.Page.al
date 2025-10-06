@@ -1,4 +1,4 @@
-page 5581063 "BET FN Package Preacquisitions"
+﻿page 5581063 "BET FN Package Preacquisitions"
 {
     ApplicationArea = All;
     Caption = 'Package Preacquisitions';
@@ -8,6 +8,7 @@ page 5581063 "BET FN Package Preacquisitions"
     Editable = false;
     CardPageId = "BET FN Package Preacquisition";
     Extensible = true;
+    Permissions = tabledata "User Setup" = r;
 
     layout
     {

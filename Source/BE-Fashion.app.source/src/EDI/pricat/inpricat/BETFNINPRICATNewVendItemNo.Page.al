@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [edi]
 /// Modules: 
 /// </summary>
@@ -17,6 +17,7 @@ page 5079456 "BET FN IN PRICAT NewVendItemNo"
     SourceTableView = sorting("EAN existing", "New Vendor Item No.")
                       where("EAN existing" = const(true),
                            "New Vendor Item No." = const(true));
+    Permissions = tabledata "BET FN IN PRICAT Line" = r;
 
     layout
     {

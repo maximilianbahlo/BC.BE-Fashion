@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [quality-check]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,12 @@ table 5407590 "BET FN Quality Check Header"
     DrillDownPageId = "BET FN Quality Checksum";
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Quality Check Line" = rd,
+                      tabledata "BET FN Quality Check Setup" = r,
+                      tabledata "Item" = r,
+                      tabledata "Purchase Header" = r,
+                      tabledata "Sales Line" = r,
+                      tabledata "Vendor" = r;
 
     fields
     {

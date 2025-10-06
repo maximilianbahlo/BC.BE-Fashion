@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// Provides functionality for Email document management.
 /// 
 /// Modules: [email] [document-sending]
@@ -6,6 +6,17 @@
 codeunit 5079207 "BET FN Email Document Mgt"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Email Document Entry" = rmi,
+                              tabledata "BET FN Fashion Document" = r,
+                              tabledata "BET FN Fashion Setup" = r,
+                              tabledata "BET FN Package Header Archive" = r,
+                              tabledata "Customer" = r,
+                              tabledata "Posted Whse. Shipment Header" = r,
+                              tabledata "Report Layout Selection" = r,
+                              tabledata "Report Selections" = r,
+                              tabledata "Sales Cr.Memo Header" = r,
+                              tabledata "Sales Header" = r,
+                              tabledata "Sales Invoice Header" = r;
 
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";

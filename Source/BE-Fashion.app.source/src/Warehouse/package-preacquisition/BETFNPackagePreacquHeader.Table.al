@@ -1,4 +1,4 @@
-table 5581070 "BET FN Package Preacqu. Header"
+﻿table 5581070 "BET FN Package Preacqu. Header"
 {
     Caption = 'Package Preacquisition Header';
     LookupPageId = "BET FN Package Preacquisitions";
@@ -6,6 +6,17 @@ table 5581070 "BET FN Package Preacqu. Header"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Package Pre. Int. P." = rd,
+                      tabledata "BET FN Package Pre. Purch. O." = rd,
+                      tabledata "BET FN Package Pre. Setup" = r,
+                      tabledata "BET FN Package Pre. Variant" = rd,
+                      tabledata "BET FN Package Preacqu. Line" = rd,
+                      tabledata "BET FN Package Preacqu. Lot" = rd,
+                      tabledata "BET FN Package Preacqu. Unit" = rd,
+                      tabledata "BET FN Shipping Unit" = r,
+                      tabledata "Item" = r,
+                      tabledata "User Setup" = r,
+                      tabledata "Vendor" = r;
 
     fields
     {

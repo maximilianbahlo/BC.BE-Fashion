@@ -37,6 +37,7 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             var
                 SalesLine_LT: Record "Sales Line";
             begin
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension                
                 SalesLine_LT.Reset();
                 SalesLine_LT.SetRange("Document Type", "Document Type");
                 SalesLine_LT.SetRange("Document No.", "No.");
@@ -56,6 +57,7 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
                 SalesLine_LT.SetRange("Document No.", "No.");
                 if not SalesLine_LT.IsEmpty() then
                     SalesLine_LT.ModifyAll("BET FN Block Order", "BET FN Block Order");
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension                    
             end;
         }
         field(5079242; "BET FN Attached To Blk Ord No"; Code[20])
@@ -137,7 +139,9 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
                     SalesHeaderFunctions_LC.CalculateReduce_FN(Rec);
                     Validate("Sell-to Customer No.");
                 end else
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
                     if SupplierCondition_LT.Get(SupplierCondition_LT.Type::Customer, "Sell-to Customer No.", "BET FN Supplier Condition") then begin
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
                         if SupplierCondition_LT."Payment Terms Code" <> '' then
                             Validate("Payment Terms Code", SupplierCondition_LT."Payment Terms Code");
                         if SupplierCondition_LT."Valuta Days" <> 0 then
@@ -339,7 +343,9 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             begin
                 if xRec."BET FN Order Type Variable" <> "BET FN Order Type Variable" then
                     if "BET FN Order Type Variable" <> '' then begin
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
                         OrderType_LT.Get(OrderType_LT.Type::Sale, "BET FN Order Type Variable");
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
                         if OrderType_LT."Check Availability" then
                             SalesHeaderFunctions_LC.ErrorIfSalesLinesExist_FN(Rec, FieldCaption("BET FN Order Type Variable"), StrSubstNo(OrderTypeRequiresInventoryCheckErr, "BET FN Order Type Variable"));
                         if OrderType_LT."Check Season Colours" then
@@ -522,7 +528,9 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
                     BETFNDocumentCommissionLn.Reset();
                     BETFNDocumentCommissionLn.SetRange("Document Type", Rec."Document Type");
                     BETFNDocumentCommissionLn.SetRange("Document No.", Rec."No.");
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
                     if BETFNDocumentCommissionLn.IsEmpty() then
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
                         UpdateSalesLines := true
                     else
                         if GetHideValidationDialog() then
@@ -602,8 +610,10 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
                 SalesLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");
                 SalesLine_LT.SetRange("Document Type", "Document Type");
                 SalesLine_LT.SetRange("Document No.", "No.");
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
                 if not SalesLine_LT.IsEmpty() then
                     SalesLine_LT.ModifyAll("BET FN Priority", "BET FN Priority");
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension                    
             end;
         }
         field(5079381; "BET FN Order Quantity"; Decimal)

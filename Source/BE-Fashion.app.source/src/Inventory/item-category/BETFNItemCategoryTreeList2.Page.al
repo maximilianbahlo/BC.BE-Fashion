@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [fn-core]
 /// Modules: 
 /// </summary>
@@ -21,6 +21,10 @@ page 5407627 "BET FN Item CategoryTree List2"
     SourceTableTemporary = true;
     SourceTableView = sorting("Presentation Order");
     Extensible = true;
+    Permissions = tabledata "BET FN Division" = r,
+                      tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN Main Waregroup" = r,
+                      tabledata "Item Category" = r;
 
     layout
     {

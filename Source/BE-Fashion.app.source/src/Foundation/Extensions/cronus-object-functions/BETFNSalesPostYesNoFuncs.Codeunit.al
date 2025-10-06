@@ -1,10 +1,11 @@
-/// <summary>
+﻿/// <summary>
 /// [cronus-object-functions]
 /// Modules: 
 /// </summary>
 codeunit 5079430 "BET FN Sales Post Yes No Funcs"
 {
     Access = Public;
+    Permissions = tabledata "Sales & Receivables Setup" = r;
 
     /// <summary>
     /// SalesPostYesNo_FN.

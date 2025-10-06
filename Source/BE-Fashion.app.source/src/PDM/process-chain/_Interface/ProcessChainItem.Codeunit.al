@@ -6,6 +6,11 @@ using Microsoft.Inventory.Item;
 codeunit 5407542 "Process Chain Item" implements "I_Process Chain"
 {
     Access = Internal;
+    Permissions =
+        tabledata Item = r,
+        tabledata "Process Chain Hdr" = rim,
+        tabledata "Process Chain Ln" = ri,
+        tabledata "Process Chain Hdr Tp As" = ri;
 
     procedure CreateProcessChain(SourceRecord: Variant; Confirm: Boolean; OnlyIfNotExists: Boolean; OpenPage: Boolean)
     var

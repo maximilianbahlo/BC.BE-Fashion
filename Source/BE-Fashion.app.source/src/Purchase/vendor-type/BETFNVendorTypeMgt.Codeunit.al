@@ -1,10 +1,14 @@
-/// <summary>
+﻿/// <summary>
 /// [vendor-type]
 /// Modules: 
 /// </summary>
 codeunit 5407718 "BET FN Vendor Type Mgt"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Agencies Assigned" = r,
+                      tabledata "BET FN Factories Assigned" = rm,
+                      tabledata "Post Code" = r,
+                      tabledata "Vendor" = r;
 
     procedure CheckIfChangeOfVendorTypeIsAllowed(var Vendor: Record Vendor; var xVendor: Record Vendor)
     var

@@ -121,6 +121,7 @@ pageextension 5407709 "BET FN Item Journal Ext" extends "Item Journal"
                         ItemNo_L: Code[20];
                         BETFNBarcodeScanSource: Enum "BET FN Barcode Scan Source";
                     begin
+#pragma warning disable LC0068 // TODO: - refactor Code in PageExtension                        
                         Clear(LastScanItemNo_G);
                         Clear(LastScanItemDescription_G);
                         Clear(LastScanSize_G);
@@ -191,6 +192,7 @@ pageextension 5407709 "BET FN Item Journal Ext" extends "Item Journal"
                         Cancel_G := false;
 
                         CurrPage.Update(false);
+#pragma warning restore LC0068 // TODO: - refactor Code in PageExtension                        
                     end;
                 }
                 field("BET FN Cancel"; Cancel_G)

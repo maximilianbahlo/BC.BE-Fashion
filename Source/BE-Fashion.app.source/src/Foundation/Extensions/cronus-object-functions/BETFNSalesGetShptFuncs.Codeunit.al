@@ -1,10 +1,15 @@
-/// <summary>
+﻿/// <summary>
 /// [cronus-object-functions]
 /// Modules: 
 /// </summary>
 codeunit 5079436 "BET FN Sales Get Shpt Funcs"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Fashion Setup" = r,
+                      tabledata "Sales Header" = rm,
+                      tabledata "Sales Line" = r,
+                      tabledata "Sales Shipment Header" = r,
+                      tabledata "Sales Shipment Line" = r;
 
     /// <summary>
     /// SetSalesShpLineFilters_FN.

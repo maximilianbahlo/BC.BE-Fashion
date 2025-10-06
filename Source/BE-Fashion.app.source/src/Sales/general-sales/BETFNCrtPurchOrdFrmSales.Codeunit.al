@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [general-sales]
 /// Modules: 
 /// </summary>
@@ -6,6 +6,11 @@ codeunit 5079390 "BET FN Crt Purch Ord Frm Sales"
 {
     TableNo = "Sales Header";
     Access = Public;
+    Permissions = tabledata "Item" = r,
+                      tabledata "Purchase Header" = rmi,
+                      tabledata "Purchase Line" = rmi,
+                      tabledata "Sales Line" = rm,
+                      tabledata "Vendor" = r;
 
     trigger OnRun()
     begin

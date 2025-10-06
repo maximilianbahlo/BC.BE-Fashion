@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [phys-invt]
 /// Modules: 
 /// </summary>
@@ -10,6 +10,7 @@ page 5407533 "BET FN Inventory Control"
     PageType = Worksheet;
     SourceTable = "BET FN Inventory Control";
     Extensible = true;
+    Permissions = tabledata "BET FN Physical Inventory Mgt" = r;
 
     layout
     {

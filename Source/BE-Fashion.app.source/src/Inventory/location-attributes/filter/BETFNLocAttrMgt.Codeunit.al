@@ -1,6 +1,12 @@
-codeunit 5079294 "BET FN Loc Attr Mgt"
+﻿codeunit 5079294 "BET FN Loc Attr Mgt"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Loc Attr Value" = rd,
+                      tabledata "BET FN Loc Attr Value Mapping" = rid,
+                      tabledata "BET FN Location Attr Category" = r,
+                      tabledata "BET FN Location Attribute" = r,
+                      tabledata "BET FN Loc Attr Filter Buffer" = r,
+                      tabledata "Location" = r;
 
     var
         DeleteAttributesInheritedFromOldCategoryQst: Label 'Do you want to delete the attributes that are inherited from location category ''%1''?', Comment = '%1 - location category code';

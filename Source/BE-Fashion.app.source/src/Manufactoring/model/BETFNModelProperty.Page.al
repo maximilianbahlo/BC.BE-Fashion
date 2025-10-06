@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [fn-core]
 /// Modules: 
 /// </summary>
@@ -11,6 +11,9 @@ page 5138708 "BET FN Model Property"
     PageType = List;
     SourceTable = "BET FN Model Property";
     Extensible = true;
+    Permissions = tabledata "BET FN Model Property" = rid,
+                      tabledata "BET FN Property Template" = r,
+                      tabledata "Item" = r;
 
     layout
     {

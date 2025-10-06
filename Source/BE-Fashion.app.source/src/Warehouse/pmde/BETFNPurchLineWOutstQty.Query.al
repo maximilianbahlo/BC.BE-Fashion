@@ -5,6 +5,8 @@ query 5407680 "BET FN Purch Line W Outst Qty"
 {
     Access = Public;
     OrderBy = ascending(Location_Code), ascending(Expected_Receipt_Date), ascending(Buy_from_Vendor_No);
+    Permissions = tabledata "Purchase Line" = r,
+                  tabledata "Purchase Header" = r;
 
     elements
     {

@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [edi]
 /// Modules: 
 /// </summary>
@@ -16,6 +16,8 @@ page 5079470 "BET FN IN INVOIC Archive"
     UsageCategory = None;
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "Purch. Cr. Memo Hdr." = r,
+                      tabledata "Purch. Inv. Header" = r;
 
     layout
     {

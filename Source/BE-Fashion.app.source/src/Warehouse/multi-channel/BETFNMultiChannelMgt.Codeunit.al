@@ -1,9 +1,24 @@
-/// <summary>
+﻿/// <summary>
 /// [multi-channel]
 /// </summary>
 codeunit 5079343 "BET FN Multi-Channel Mgt."
 {
     Access = Public;
+    Permissions = tabledata "BET FN Email Document Entry" = r,
+                      tabledata "BET FN Item Request Header" = r,
+                      tabledata "BET FN Item Request Line" = r,
+                      tabledata "BET FN Package Scan Line Arch" = r,
+                      tabledata "BET FN Sales Channel" = r,
+                      tabledata "Customer" = r,
+                      tabledata "Item Variant" = r,
+                      tabledata "Location" = r,
+                      tabledata "Posted Whse. Shipment Header" = r,
+                      tabledata "Sales Header" = rm,
+                      tabledata "Sales Line" = rm,
+                      tabledata "Sales Shipment Line" = ri,
+                      tabledata "Ship-to Address" = r,
+                      tabledata "Warehouse Receipt Header" = rm,
+                      tabledata "Warehouse Receipt Line" = r;
 
     /// <summary>
     /// Triggers the creation of a Warehouse Shipment for a Sales Header, if the conditions for it are met.

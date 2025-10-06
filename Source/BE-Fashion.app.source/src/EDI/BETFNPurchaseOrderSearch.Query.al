@@ -6,6 +6,8 @@ query 5407700 "BET FN Purchase Order Search"
 {
     Caption = 'Purchase Order Search';
     Access = Public;
+    Permissions = tabledata "Purchase Header" = r,
+                  tabledata "Purchase Line" = r;
 
     elements
     {

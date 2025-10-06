@@ -1,6 +1,17 @@
-codeunit 5581062 "BET FN Package Pre. Matrix Mgt"
+﻿codeunit 5581062 "BET FN Package Pre. Matrix Mgt"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Package Pre. Int. P." = rmid,
+                      tabledata "BET FN Package Pre. Variant" = rmid,
+                      tabledata "BET FN Package Preacqu. Header" = rm,
+                      tabledata "BET FN Package Preacqu. Line" = rmid,
+                      tabledata "BET FN Package Preacqu. Lot" = rmid,
+                      tabledata "BET FN Package Preacqu. Matrix" = rid,
+                      tabledata "BET FN Package Preacqu. Unit" = rmid,
+                      tabledata "BET FN Sizes Assigned" = rid,
+                      tabledata "BET FN Size Runs Total" = rimd,
+                      tabledata "Item" = r,
+                      tabledata "Item Variant" = r;
 
     var
         TempBETFNPackagePreVariant: Record "BET FN Package Pre. Variant" temporary;

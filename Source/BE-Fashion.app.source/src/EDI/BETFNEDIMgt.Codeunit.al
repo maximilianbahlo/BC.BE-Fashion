@@ -1,10 +1,66 @@
-/// <summary>
+﻿/// <summary>
 ///
 /// Modules: [edi]
 /// </summary>
 codeunit 5079459 "BET FN EDI Mgt"
 {
     Access = Public;
+    Permissions = tabledata "BET FN EDI Brand Conversion" = rm,
+                              tabledata "BET FN EDI Colour Conversion" = rm,
+                              tabledata "BET FN EDI Error Codes" = r,
+                              tabledata "BET FN EDI Error Codes  Arch" = rmi,
+                              tabledata "BET FN EDI Error Codes Assgd" = rid,
+                              tabledata "BET FN EDI Error Codes Setup" = r,
+                              tabledata "BET FN EDI Event Journal" = rim,
+                              tabledata "BET FN EDI Item Category Con" = rm,
+                              tabledata "BET FN EDI Partner" = r,
+                              tabledata "BET FN EDI Season Conversion" = rm,
+                              tabledata "BET FN EDI Setup" = r,
+                              tabledata "BET FN EDI Size Conversion" = rm,
+                              tabledata "BET FN GLN Participants" = r,
+                              tabledata "BET FN IN DESADV Header" = rmid,
+                              tabledata "BET FN IN DESADV Header Arch" = rmi,
+                              tabledata "BET FN IN DESADV Line" = rmid,
+                              tabledata "BET FN IN DESADV Line Arch" = rmi,
+                              tabledata "BET FN IN INVOIC Hdr Ext Arch" = rmi,
+                              tabledata "BET FN IN INVOIC Header" = rmid,
+                              tabledata "BET FN IN INVOIC Header Arch" = rmi,
+                              tabledata "BET FN IN INVOIC Header Ext" = rmid,
+                              tabledata "BET FN IN INVOIC Line" = rmid,
+                              tabledata "BET FN IN INVOIC Line Archive" = rmi,
+                              tabledata "BET FN IN INVRPT Header" = rmid,
+                              tabledata "BET FN IN INVRPT Header Arch" = rmi,
+                              tabledata "BET FN IN INVRPT Line" = rmid,
+                              tabledata "BET FN IN INVRPT Line Archive" = rmi,
+                              tabledata "BET FN IN ORDERS Header" = rmid,
+                              tabledata "BET FN IN ORDERS Header Arch" = rmi,
+                              tabledata "BET FN IN Orders Line" = rmid,
+                              tabledata "BET FN IN ORDERS Line Archive2" = rmi,
+                              tabledata "BET FN IN ORDRSP Hdr Archive" = rmi,
+                              tabledata "BET FN IN ORDRSP Header" = rmid,
+                              tabledata "BET FN IN ORDRSP Line" = rmid,
+                              tabledata "BET FN IN ORDRSP Line Archive" = rmi,
+                              tabledata "BET FN IN PRICAT Header" = rmid,
+                              tabledata "BET FN IN PRICAT Line" = rmid,
+                              tabledata "BET FN IN PRICAT Line Archive" = rmi,
+                              tabledata "BET FN IN SLSRPT Header" = rmid,
+                              tabledata "BET FN IN SLSRPT Header Arch" = rmi,
+                              tabledata "BET FN IN SLSRPT Line" = rmid,
+                              tabledata "BET FN IN SLSRPT Line Archive" = rmi,
+                              tabledata "BET FN OUT DESADV Line" = r,
+                              tabledata "BET FN OUT ORDRSP Line" = r,
+                              tabledata "Company Information" = r,
+                              tabledata "Country/Region" = r,
+                              tabledata "Currency" = r,
+                              tabledata "Currency Exchange Rate" = r,
+                              tabledata "Customer" = r,
+                              tabledata "Gen. Business Posting Group" = r,
+                              tabledata "General Ledger Setup" = r,
+                              tabledata "Item Reference" = r,
+                              tabledata "Purch. Rcpt. Line" = r,
+                              tabledata "Unit of Measure" = r,
+                              tabledata "VAT Business Posting Group" = r,
+                              tabledata "Vendor" = r;
 
     var
         BETFNHelpersGeneral: Codeunit "BET FN Helpers General";

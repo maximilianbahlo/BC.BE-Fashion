@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [agent]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,7 @@ page 5079239 "BET FN Agent List"
     SourceTable = "BET FN Agent";
     UsageCategory = Lists;
     Extensible = true;
+    Permissions = tabledata "BET FN Agent" = r;
 
     layout
     {

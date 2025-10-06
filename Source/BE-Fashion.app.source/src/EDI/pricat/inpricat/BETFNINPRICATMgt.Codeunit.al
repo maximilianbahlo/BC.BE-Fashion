@@ -1,10 +1,48 @@
-/// <summary>
+﻿/// <summary>
 /// [edi]
 /// Modules: 
 /// </summary>
 codeunit 5079464 "BET FN IN PRICAT Mgt"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Colour" = ri,
+                      tabledata "BET FN Colours Assigned" = ri,
+                      tabledata "BET FN EDI Brand Conversion" = ri,
+                      tabledata "BET FN EDI Colour Conversion" = rmi,
+                      tabledata "BET FN EDI Error Codes Setup" = r,
+                      tabledata "BET FN EDI Event Journal" = r,
+                      tabledata "BET FN EDI Item Category Con" = ri,
+#pragma warning disable AL0432
+                      tabledata "BET FN EDI Item Category Conv" = ri,
+#pragma warning restore AL0432
+                      tabledata "BET FN EDI Partner" = r,
+                      tabledata "BET FN EDI Season Conversion" = ri,
+                      tabledata "BET FN EDI Setup" = r,
+                      tabledata "BET FN EDI Size Conversion" = ri,
+                      tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN GLN" = ri,
+                      tabledata "BET FN GLN Participants" = ri,
+                      tabledata "BET FN IN PRICAT Header" = rmid,
+                      tabledata "BET FN IN PRICAT Line" = rmid,
+                      tabledata "BET FN Season Colour" = ri,
+                      tabledata "BET FN Size Runs Assigned" = ri,
+                      tabledata "BET FN Size Runs Total" = r,
+                      tabledata "BET FN Vendor Colour" = ri,
+                      tabledata "BET FN Vendor Colours Assigned" = ri,
+                      tabledata "Country/Region" = r,
+                      tabledata "Currency Exchange Rate" = r,
+                      tabledata "Customer Price Group" = r,
+                      tabledata "General Ledger Setup" = r,
+                      tabledata "Item" = rm,
+                      tabledata "Item Category" = r,
+                      tabledata "Item Reference" = ri,
+                      tabledata "Item Variant" = r,
+                      tabledata "Price List Header" = rm,
+                      tabledata "Price List Line" = rm,
+                      tabledata "Purchase Line" = r,
+                      tabledata "Sales Line" = r,
+                      tabledata "Tariff Number" = r,
+                      tabledata "Vendor" = r;
 
     trigger OnRun()
     var

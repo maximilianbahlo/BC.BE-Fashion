@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [restacking]
 /// </summary>
 page 5594120 "BET FN Restacking Col. To-Loca"
@@ -13,6 +13,7 @@ page 5594120 "BET FN Restacking Col. To-Loca"
     ApplicationArea = All;
     UsageCategory = None;
     Extensible = true;
+    Permissions = tabledata "BET FN Restacking Header" = r;
 
     layout
     {

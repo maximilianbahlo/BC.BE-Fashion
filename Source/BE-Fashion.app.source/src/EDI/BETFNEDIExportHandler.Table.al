@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [edi]
 /// Modules: 
 /// </summary>
@@ -11,6 +11,7 @@ table 5407710 "BET FN EDI Export Handler"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN EDI Export Handler" = r;
 
     fields
     {

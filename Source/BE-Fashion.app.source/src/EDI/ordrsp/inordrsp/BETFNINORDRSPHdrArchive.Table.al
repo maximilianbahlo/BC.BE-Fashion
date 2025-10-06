@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [edi]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,7 @@ table 5079471 "BET FN IN ORDRSP Hdr Archive"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN IN ORDRSP Line Archive" = rd;
 
     fields
     {

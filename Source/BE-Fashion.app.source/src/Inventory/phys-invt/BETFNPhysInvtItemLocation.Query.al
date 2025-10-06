@@ -5,6 +5,8 @@
 query 5407545 "BET FN Phys Invt Item Location"
 {
     Access = Public;
+    Permissions = tabledata "Value Entry" = r,
+                      tabledata Item = r;
 
     elements
     {

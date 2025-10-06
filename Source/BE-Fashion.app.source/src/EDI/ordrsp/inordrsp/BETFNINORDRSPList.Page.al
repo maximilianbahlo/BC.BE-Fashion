@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [edi]
 /// Modules: 
 /// </summary>
@@ -16,6 +16,8 @@ page 5079480 "BET FN IN ORDRSP List"
     SourceTable = "BET FN IN ORDRSP Header";
     UsageCategory = Lists;
     Extensible = true;
+    Permissions = tabledata "BET FN EDI Setup" = r,
+                      tabledata "BET FN IN ORDRSP Header" = r;
 
     layout
     {

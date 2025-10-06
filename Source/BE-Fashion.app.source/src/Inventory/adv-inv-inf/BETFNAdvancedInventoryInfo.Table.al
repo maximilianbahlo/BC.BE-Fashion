@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [adv-inv-inf]
 /// Modules: 
 /// </summary>
@@ -11,6 +11,7 @@ table 5079282 "BET FN Advanced Inventory Info"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "Item" = r;
 
     fields
     {

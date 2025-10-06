@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [package-scan]
 /// Modules: 
 /// </summary>
@@ -10,6 +10,10 @@ table 5079297 "BET FN Package Scan Hdr Arch"
     DrillDownPageId = "BET FN Package Scan Archive";
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Package Scan Hdr Arch" = ri,
+                      tabledata "BET FN Package Scan Header" = rd,
+                      tabledata "BET FN Package Scan Line" = rd,
+                      tabledata "BET FN Package Scan Line Arch" = rid;
 
     fields
     {

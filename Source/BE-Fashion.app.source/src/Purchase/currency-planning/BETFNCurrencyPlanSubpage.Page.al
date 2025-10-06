@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [currency-planning]
 /// Modules: 
 /// </summary>
@@ -11,6 +11,7 @@ page 5407608 "BET FN Currency Plan Subpage"
     SourceTable = "BET FN Currency Plan Line";
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Currency Plan Line" = r;
 
     layout
     {

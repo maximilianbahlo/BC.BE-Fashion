@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// Table BET FN Ext. Doc. Stat. Buffer (ID 5594135).
 /// </summary>
 table 5594135 "BET FN Ext. Doc. Stat. Buffer"
@@ -7,6 +7,13 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Brand" = r,
+                      tabledata "BET FN Division" = r,
+                      tabledata "BET FN Ext. Doc. Stat. Buffer" = r,
+                      tabledata "BET FN Main Waregroup" = r,
+                      tabledata "Item" = r,
+                      tabledata "Item Category" = r,
+                      tabledata "Location" = r;
 
     fields
     {

@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [commission]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,15 @@ table 5079328 "BET FN Commission Calcu Ln"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Commission Calcu Hdr" = r,
+                      tabledata "BET FN Commission Calcu Ln" = rm,
+                      tabledata "BET FN Commission Entry" = rm,
+                      tabledata "Currency" = r,
+                      tabledata "Currency Exchange Rate" = r,
+                      tabledata "Purch. Inv. Header" = r,
+                      tabledata "Purchase Header" = r,
+                      tabledata "Sales Cr.Memo Header" = r,
+                      tabledata "Sales Header" = r;
 
     fields
     {

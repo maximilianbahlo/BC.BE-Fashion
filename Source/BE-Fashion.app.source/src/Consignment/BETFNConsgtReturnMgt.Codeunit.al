@@ -1,10 +1,14 @@
-/// <summary>
+﻿/// <summary>
 /// Codeunit BET FN Consgt. Return Mgt (ID 5079335).
 /// </summary>
 codeunit 5079335 "BET FN Consgt. Return Mgt"
 {
     Access = Public;
     SingleInstance = true;
+    Permissions = tabledata "BET FN EDI Export Entry" = rid,
+                      tabledata "BET FN Fashion Setup" = r,
+                      tabledata "Event Subscription" = r,
+                      tabledata "Item Ledger Entry" = rid;
 
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";

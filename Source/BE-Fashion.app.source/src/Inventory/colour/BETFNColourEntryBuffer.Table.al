@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [fn-core]
 /// Modules: 
 /// </summary>
@@ -14,6 +14,14 @@ table 5079329 "BET FN Colour Entry Buffer"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Colour" = r,
+                      tabledata "BET FN Colours Assigned" = r,
+                      tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN Statistic Colour" = r,
+                      tabledata "BET FN Vendor Colour" = r,
+                      tabledata "BET FN Vendor Colours Assigned" = r,
+                      tabledata "Item" = r,
+                      tabledata "Vendor" = r;
 
     fields
     {

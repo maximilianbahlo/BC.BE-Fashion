@@ -1,7 +1,11 @@
-codeunit 5079375 "BET FN ICDS Delete Purchase"
+﻿codeunit 5079375 "BET FN ICDS Delete Purchase"
 {
     Access = Public;
     SingleInstance = true;
+    Permissions = tabledata "Purchase Header" = rid,
+                      tabledata "Sales Line" = r,
+                      tabledata "Warehouse Receipt Line" = r,
+                      tabledata "Warehouse Shipment Line" = r;
 
     procedure SetPurchaseDocsToDelete(SalesHeader: Record "Sales Header")
     var

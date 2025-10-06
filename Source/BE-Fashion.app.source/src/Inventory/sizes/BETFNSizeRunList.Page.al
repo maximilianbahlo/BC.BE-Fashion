@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [fn-core]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,8 @@ page 5079205 "BET FN Size Run List"
     SourceTable = "BET FN Size Runs Total";
     UsageCategory = Lists;
     Extensible = true;
+    Permissions = tabledata "BET FN Size Runs Total" = r,
+                      tabledata "BET FN Sizes Assigned" = r;
 
     layout
     {

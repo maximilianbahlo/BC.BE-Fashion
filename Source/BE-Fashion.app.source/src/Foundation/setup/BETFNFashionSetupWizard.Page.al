@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// Page Fashion Wizard (ID 5079276).
 /// [setup]
 /// </summary>
@@ -10,6 +10,9 @@ page 5079276 "BET FN Fashion Setup Wizard"
     SourceTableTemporary = true;
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Fashion Setup" = rmi,
+                      tabledata "Media Repository" = r,
+                      tabledata "Media Resources" = r;
 
     layout
     {

@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [planning]
 /// Modules: 
 /// </summary>
@@ -14,6 +14,7 @@ page 5138666 "BET FN Planning Entry Analysis"
     SourceTableTemporary = true;
     SourceTableView = sorting(Level1, Level2, Level3, Level4);
     Extensible = true;
+    Permissions = tabledata "BET FN Planning Setup" = rm;
 
     layout
     {

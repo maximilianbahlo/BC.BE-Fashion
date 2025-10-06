@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [calculation]
 /// Modules: 
 /// </summary>
@@ -9,6 +9,13 @@ table 5138670 "BET FN Calcu BOM"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Accessory" = r,
+                      tabledata "BET FN Calculation Header" = r,
+                      tabledata "BET FN Material" = r,
+                      tabledata "BET FN Calcu BOM" = rm,
+                      tabledata "Currency Exchange Rate" = r,
+                      tabledata "Item" = r,
+                      tabledata "Item Category" = r;
 
     fields
     {

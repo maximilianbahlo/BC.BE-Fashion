@@ -5,6 +5,7 @@
 codeunit 5138712 "BET FN Location Functions"
 {
     Access = Public;
+    Permissions = tabledata Location = rm;
 
     /// <summary>
     /// ValidateShortcutDimCode_FN.

@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [fn-reports]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,18 @@ report 5079370 "BET FN Item Information List"
 
     Caption = 'Item Infos List';
     Extensible = true;
+    Permissions = tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN Size Runs Total" = r,
+                      tabledata "BET FN Sizes Assigned" = r,
+                      tabledata "BET FN Size Runs Assigned" = r,
+                      tabledata "Company Information" = r,
+                      tabledata "General Ledger Setup" = r,
+                      tabledata "Item" = r,
+                      tabledata "Item Category" = r,
+                      tabledata "Item Ledger Entry" = r,
+                      tabledata "Location" = r,
+                      tabledata "Purchase Line" = r,
+                      tabledata "Transfer Route" = r;
 
     dataset
     {

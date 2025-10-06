@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [phys-invt]
 /// Modules: 
 /// </summary>
@@ -10,6 +10,9 @@ report 5079377 "BET FN Phys Invt Loc Item Cat"
     RDLCLayout = 'layout/PhysInvListLocItemCat.rdlc';
     Caption = 'Phys. Inv. List Loc./Item Cat.';
     Extensible = true;
+    Permissions = tabledata "Item Journal Line" = r,
+                    tabledata Location = r,
+                    tabledata "Item Category" = r;
 
     dataset
     {

@@ -1,4 +1,4 @@
-table 5079274 "BET FN Location Attr Category"
+﻿table 5079274 "BET FN Location Attr Category"
 {
     Caption = 'Location Attribute Category';
     LookupPageId = "BET FN Loc Attr Categories";
@@ -6,6 +6,10 @@ table 5079274 "BET FN Location Attr Category"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Loc Attr Value" = r,
+                      tabledata "BET FN Loc Attr Value Mapping" = rd,
+                      tabledata "BET FN Location Attr Category" = r,
+                      tabledata "Location" = rm;
 
     fields
     {

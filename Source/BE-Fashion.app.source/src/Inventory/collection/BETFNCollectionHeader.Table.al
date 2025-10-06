@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [collection]
 /// Modules: 
 /// </summary>
@@ -11,6 +11,13 @@ table 5138708 "BET FN Collection Header"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Collection Delivery Tms" = rd,
+                      tabledata "BET FN Collection Header" = r,
+                      tabledata "BET FN Collection Line" = rd,
+                      tabledata "BET FN Colour" = r,
+                      tabledata "BET FN Colours Assigned" = ri,
+                      tabledata "BET FN PDM Setup" = r,
+                      tabledata "Item" = rd;
 
     fields
     {

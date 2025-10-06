@@ -1,10 +1,13 @@
-/// <summary>
+﻿/// <summary>
 /// [cronus-object-functions]
 /// Modules: 
 /// </summary>
 codeunit 5079412 "BET FN Warehouse Jnl Ln Funcs"
 {
     Access = Public;
+    Permissions = tabledata "Item" = r,
+                      tabledata "Item Variant" = r,
+                      tabledata "Location" = r;
 
     /// <summary>
     /// InsertFashionAttributes_FN.

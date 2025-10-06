@@ -13,6 +13,14 @@ using System.Utilities;
 codeunit 5232604 "Proc Chain Handle Sales Order" implements "IProc Chain Handle Trg Doc"
 {
     Access = Public;
+    Permissions =
+        tabledata "Sales & Receivables Setup" = r,
+        tabledata "Purchases & Payables Setup" = r,
+        tabledata "Item Variant" = r,
+        tabledata "Sales Header" = rim,
+        tabledata "Sales Line" = i,
+        tabledata "Purchase Header" = r;
+
     /// <summary>
     /// [ProcessChain] Process Chain Handle to create and or show Sales Order
     /// </summary>

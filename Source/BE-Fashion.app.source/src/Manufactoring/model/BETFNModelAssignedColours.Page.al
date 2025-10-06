@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [fn-core]
 /// Modules: 
 /// </summary>
@@ -16,6 +16,7 @@ page 5232578 "BET FN Model Assigned Colours"
     PageType = List;
     SourceTable = "BET FN Colours Assigned";
     Extensible = true;
+    Permissions = tabledata "BET FN Colours Assigned" = r;
 
     layout
     {

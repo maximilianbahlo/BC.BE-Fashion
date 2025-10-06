@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [item-request]
 /// Modules: 
 /// </summary>
@@ -9,6 +9,19 @@ table 5079284 "BET FN Item Request Line"
     DrillDownPageId = "BET FN Rejected Items";
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Colours Assigned" = r,
+                      tabledata "BET FN Item Request Header" = r,
+                      tabledata "BET FN Size Runs Assigned" = r,
+                      tabledata "BET FN Sizes Assigned" = r,
+#pragma warning disable AL0432
+                      tabledata "BET FN EAN" = r,
+#pragma warning restore AL0432
+                      tabledata "General Ledger Setup" = r,
+                      tabledata "Item" = r,
+                      tabledata "Item Reference" = r,
+                      tabledata "Item Variant" = r,
+                      tabledata "Transfer Header" = r,
+                      tabledata "Transfer Line" = r;
 
     fields
     {

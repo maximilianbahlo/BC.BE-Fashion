@@ -19,6 +19,7 @@ tableextension 5079295 "BET FN Production BOM Hdr Ext" extends "Production BOM H
                 ProdBOMLine_LT: Record "Production BOM Line";
                 LineAlreadyExistsErr: Label 'Lines already exist, delete them before.';
             begin
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension                
                 ProdBOMLine_LT.Reset();
                 ProdBOMLine_LT.SetRange("Production BOM No.", "No.");
                 if not ProdBOMLine_LT.IsEmpty() then
@@ -32,6 +33,7 @@ tableextension 5079295 "BET FN Production BOM Hdr Ext" extends "Production BOM H
                 "BET FN Season" := Item_LT."BET FN Season";
                 "BET FN Vendor No" := Item_LT."Vendor No.";
                 "BET FN Model No 2" := Item_LT."No. 2";
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension                
             end;
         }
         field(5138662; "BET FN Vendor No"; Code[20])
@@ -110,7 +112,9 @@ tableextension 5079295 "BET FN Production BOM Hdr Ext" extends "Production BOM H
                 Item_LT: Record Item;
             begin
                 if "BET FN Model No" <> '' then
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
                     Item_LT.Get("BET FN Model No");
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
                 if Page.RunModal(Page::"BET FN Model List", Item_LT) = Action::LookupOK then
                     Validate("BET FN Model No 2", Item_LT."No. 2");
             end;
@@ -124,7 +128,9 @@ tableextension 5079295 "BET FN Production BOM Hdr Ext" extends "Production BOM H
                     Item_LT.Reset();
                     Item_LT.SetCurrentKey("No. 2");
                     Item_LT.SetRange("No. 2", "BET FN Model No 2");
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
                     if Item_LT.Find('-') and (Item_LT.Next() = 0) then
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
                         Validate("BET FN Model No", Item_LT."No.")
                     else
                         Error(NoIsNotUniqueErr);

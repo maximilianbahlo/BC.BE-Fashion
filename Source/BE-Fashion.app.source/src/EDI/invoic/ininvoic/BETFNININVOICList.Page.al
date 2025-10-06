@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [edi]
 /// Modules: 
 /// </summary>
@@ -15,6 +15,9 @@ page 5079491 "BET FN IN INVOIC List"
     SourceTable = "BET FN IN INVOIC Header";
     UsageCategory = Lists;
     Extensible = true;
+    Permissions = tabledata "BET FN EDI Setup" = r,
+                      tabledata "BET FN IN INVOIC Header" = r,
+                      tabledata "Purchase Header" = r;
 
     layout
     {

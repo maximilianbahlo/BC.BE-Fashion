@@ -1,4 +1,4 @@
-page 5079339 "BET FN Location Attr Factbox"
+﻿page 5079339 "BET FN Location Attr Factbox"
 {
     Caption = 'Location Attributes';
     DeleteAllowed = false;
@@ -10,6 +10,7 @@ page 5079339 "BET FN Location Attr Factbox"
     SourceTableTemporary = true;
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "Location" = r;
 
     layout
     {

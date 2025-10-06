@@ -21,6 +21,9 @@ table 5079448 "Process Chain Ln"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions =
+        tabledata Customer = r,
+        tabledata Vendor = r;
 
     fields
     {

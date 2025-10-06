@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [edi]
 /// Modules: 
 /// </summary>
@@ -11,6 +11,8 @@ table 5079444 "BET FN EDI Size Conversion"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Size Runs Total" = r,
+                      tabledata "BET FN Sizes Assigned" = r;
 
     fields
     {

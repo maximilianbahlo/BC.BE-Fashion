@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// Table BET FN Vendor Consgt Condition (ID 5079318).
 /// </summary>
 table 5079318 "BET FN Vendor Consgt Condition"
@@ -9,7 +9,8 @@ table 5079318 "BET FN Vendor Consgt Condition"
     DrillDownPageId = "BET FN Vendor Consgt Condition";
     Access = Public;
     Extensible = true;
-
+    Permissions = tabledata "BET FN Vendor Consgt Condition" = r,
+                      tabledata "Vendor" = r;
 
     fields
     {

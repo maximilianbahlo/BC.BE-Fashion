@@ -1,4 +1,4 @@
-page 5581062 "BET FN Package Preacquisition"
+﻿page 5581062 "BET FN Package Preacquisition"
 {
     Caption = 'Package Preacquisition';
     PageType = Card;
@@ -6,6 +6,7 @@ page 5581062 "BET FN Package Preacquisition"
     ApplicationArea = All;
     UsageCategory = None;
     Extensible = true;
+    Permissions = tabledata "User Setup" = r;
 
     layout
     {

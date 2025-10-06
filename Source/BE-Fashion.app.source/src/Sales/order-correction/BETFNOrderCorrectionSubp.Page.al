@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [order-correction]
 /// Modules: 
 /// </summary>
@@ -10,6 +10,7 @@ page 5079262 "BET FN Order Correction Subp"
     SourceTable = "BET FN Order Correction Line";
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "Item" = r;
 
     layout
     {

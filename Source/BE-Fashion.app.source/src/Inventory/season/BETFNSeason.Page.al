@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [fn-core]
 /// Modules:  [inventory-valuation]
 /// </summary>
@@ -12,6 +12,7 @@ page 5079230 "BET FN Season"
     SourceTable = "BET FN Season";
     UsageCategory = Lists;
     Extensible = true;
+    Permissions = tabledata "BET FN Season" = r;
 
     layout
     {

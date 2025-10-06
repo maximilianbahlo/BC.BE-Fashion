@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [nos]
 /// Modules:  [inventory-valuation]
 /// </summary>
@@ -16,6 +16,7 @@ page 5079216 "BET FN Assigned Colours"
     SourceTable = "BET FN Colours Assigned";
     UsageCategory = None;
     Extensible = true;
+    Permissions = tabledata "BET FN Colours Assigned" = r;
 
     layout
     {

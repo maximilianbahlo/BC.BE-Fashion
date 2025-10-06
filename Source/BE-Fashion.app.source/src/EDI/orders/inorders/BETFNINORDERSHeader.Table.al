@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [edi]
 /// Modules: 
 /// </summary>
@@ -11,6 +11,8 @@ table 5079456 "BET FN IN ORDERS Header"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN EDI Setup" = r,
+                      tabledata "BET FN IN Orders Line" = rd;
 
     fields
     {

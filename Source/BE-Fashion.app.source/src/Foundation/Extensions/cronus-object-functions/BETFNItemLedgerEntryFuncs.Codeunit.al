@@ -1,10 +1,11 @@
-/// <summary>
+﻿/// <summary>
 /// [cronus-object-functions]
 /// Modules: 
 /// </summary>
 codeunit 5232557 "BET FN Item Ledger Entry Funcs"
 {
     Access = Public;
+    Permissions = tabledata "Item" = r;
 
     /// <summary>
     /// CheckIfItemVariantHasInventory.

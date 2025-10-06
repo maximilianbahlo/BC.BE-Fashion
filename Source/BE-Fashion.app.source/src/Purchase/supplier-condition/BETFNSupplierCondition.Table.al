@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [fn-core]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,8 @@ table 5079255 "BET FN Supplier Condition"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "Currency Exchange Rate" = r,
+                      tabledata "Vendor" = r;
 
     fields
     {

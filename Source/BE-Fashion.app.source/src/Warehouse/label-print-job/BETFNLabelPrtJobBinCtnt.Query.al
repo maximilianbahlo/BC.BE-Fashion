@@ -6,6 +6,8 @@ query 5407668 "BET FN Label Prt Job Bin Ctnt"
 {
     Caption = 'Label Print Job Bin Content';
     Access = Public;
+    Permissions = tabledata "Warehouse Entry" = r,
+                      tabledata Location = r;
 
     elements
     {

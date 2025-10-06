@@ -1,4 +1,4 @@
-page 5581082 "BET FN Whse. Receipt Package"
+﻿page 5581082 "BET FN Whse. Receipt Package"
 {
     Caption = 'Whse. Receipt Package';
     PageType = Card;
@@ -7,6 +7,8 @@ page 5581082 "BET FN Whse. Receipt Package"
     ApplicationArea = All;
     UsageCategory = None;
     Extensible = true;
+    Permissions = tabledata "BET FN Whse. Receipt P. Header" = r,
+                      tabledata "User Setup" = r;
 
     layout
     {

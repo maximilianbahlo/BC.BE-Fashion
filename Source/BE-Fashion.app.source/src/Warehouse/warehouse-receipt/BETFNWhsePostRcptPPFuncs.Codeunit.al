@@ -1,10 +1,13 @@
-/// <summary>
+﻿/// <summary>
 /// [warehouse-receipt]
 /// Modules: [scancheck] [intercompany]
 /// </summary>
 codeunit 5138668 "BET FN WhsePostRcpt PP Funcs"
 {
     Access = Public;
+    Permissions = tabledata "Posted Whse. Receipt Header" = r,
+                      tabledata "Warehouse Receipt Header" = r,
+                      tabledata "Warehouse Receipt Line" = r;
 
     /// <summary>
     /// Ersetzt COD5766 Whse.-Post Receipt + Pr. Pos.

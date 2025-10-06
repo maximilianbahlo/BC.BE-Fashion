@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [quality-check]
 /// Modules: 
 /// </summary>
@@ -11,6 +11,12 @@ report 5079301 "BET FN Quality Check Report"
     Caption = 'Inspection Report';
     PreviewMode = PrintLayout;
     Extensible = true;
+    Permissions = tabledata "BET FN Colours Assigned" = r,
+                      tabledata "BET FN Quality Check Header" = r,
+                      tabledata "BET FN Quality Check Line" = r,
+                      tabledata "BET FN Quality Check Line Crit" = r,
+                      tabledata "Company Information" = r,
+                      tabledata "Item Variant" = r;
 
     dataset
     {

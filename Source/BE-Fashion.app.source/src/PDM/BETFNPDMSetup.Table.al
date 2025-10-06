@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [pdm]
 /// Modules: 
 /// </summary>
@@ -9,6 +9,7 @@ table 5138661 "BET FN PDM Setup"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Washing Labels" = r;
 
     fields
     {

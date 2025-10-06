@@ -11,6 +11,7 @@ table 5079437 "Process Chain Templ Hdr"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "Process Chain Templ Ln" = rd;
 
     fields
     {

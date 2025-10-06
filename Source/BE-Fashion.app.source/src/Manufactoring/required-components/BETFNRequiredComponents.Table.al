@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [required-components]
 /// Modules: 
 /// </summary>
@@ -9,6 +9,10 @@ table 5138710 "BET FN Required Components"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Colours Assigned" = r,
+                      tabledata "BET FN Fashion Setup" = r,
+                      tabledata "Item" = r,
+                      tabledata "Item Variant" = r;
 
     fields
     {

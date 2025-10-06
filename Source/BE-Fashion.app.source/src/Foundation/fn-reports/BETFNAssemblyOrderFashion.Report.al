@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [fn-reports]
 /// Modules: 
 /// </summary>
@@ -10,6 +10,11 @@ report 5079443 "BET FN Assembly Order Fashion"
     RDLCLayout = 'layout/AssemblyOrderFN.rdlc';
     Caption = 'Assembly Order FN';
     Extensible = true;
+    Permissions = tabledata "Assemble-to-Order Link" = r,
+                      tabledata "Assembly Header" = r,
+                      tabledata "Assembly Line" = r,
+                      tabledata "BET FN Colours Assigned" = r,
+                      tabledata "BET FN Fashion Setup" = r;
 
     dataset
     {

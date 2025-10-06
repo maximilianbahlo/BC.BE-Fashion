@@ -1,4 +1,4 @@
-namespace BeTerna.Fashion.Inventory.Lot;
+﻿namespace BeTerna.Fashion.Inventory.Lot;
 
 using Microsoft.Purchases.Document;
 using BeTerna.Fashion.Inventory.Lot.Document;
@@ -6,6 +6,9 @@ using BeTerna.Fashion.Inventory.Lot.Document;
 codeunit 5232707 "Default Lot Select Purch Line" implements "I Default Lot Select"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Size Runs Assigned" = r,
+                      tabledata "Default Lot Header" = ri,
+                      tabledata "Purchase Line" = r;
 
     /// <summary>
     /// Shows the default lots for a given purchase line variant record.

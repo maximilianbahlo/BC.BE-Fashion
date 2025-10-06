@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [pmde]
 /// Modules:
 /// </summary>
@@ -11,6 +11,7 @@ page 5407709 "BET FN Picking Carriage Lines"
     SourceTable = "BET FN Picking Carriage Line";
     UsageCategory = None;
     Extensible = true;
+    Permissions = tabledata "BET FN Picking Carriage Header" = r;
 
     layout
     {

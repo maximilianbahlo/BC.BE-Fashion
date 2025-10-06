@@ -1,9 +1,14 @@
-table 5079271 "BET FN Loc Attr Value Select"
+﻿table 5079271 "BET FN Loc Attr Value Select"
 {
     Caption = 'Location Attribute Value Selection';
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Loc Attr Val Trans" = r,
+                      tabledata "BET FN Loc Attr Value" = ri,
+                      tabledata "BET FN Loc Attr Value Select" = r,
+                      tabledata "BET FN Location Attribute" = r,
+                      tabledata "Windows Language" = r;
 
     fields
     {

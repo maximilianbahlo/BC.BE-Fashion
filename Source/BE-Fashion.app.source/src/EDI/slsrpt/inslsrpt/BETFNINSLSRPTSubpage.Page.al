@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [edi]
 /// Modules: 
 /// </summary>
@@ -14,6 +14,7 @@ page 5079468 "BET FN IN SLSRPT Subpage"
     SourceTable = "BET FN IN SLSRPT Line";
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN IN SLSRPT Line" = r;
 
     layout
     {

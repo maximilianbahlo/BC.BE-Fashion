@@ -1,10 +1,21 @@
-/// <summary>
+﻿/// <summary>
 /// [quality-check]
 /// Modules: 
 /// </summary>
 codeunit 5079235 "BET FN Warehouse Rcpt Qlty Mgt"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Quality Check Header" = rmi,
+                      tabledata "BET FN Quality Check Line" = rmi,
+                      tabledata "BET FN Quality Check Line Crit" = rid,
+                      tabledata "BET FN Quality Check Setup" = r,
+                      tabledata "BET FN Quality Check Type Crit" = r,
+                      tabledata "Location" = r,
+                      tabledata "Posted Whse. Receipt Line" = rm,
+                      tabledata "Purchase Header" = r,
+                      tabledata "Transfer Header" = rim,
+                      tabledata "Transfer Line" = ri,
+                      tabledata "Transfer Route" = r;
 
     var
         BETFNHelpersGeneral: Codeunit "BET FN Helpers General";

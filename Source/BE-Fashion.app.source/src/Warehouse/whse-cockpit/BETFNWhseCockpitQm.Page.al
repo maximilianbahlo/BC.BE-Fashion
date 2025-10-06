@@ -1,4 +1,4 @@
-page 5594075 "BET FN Whse. Cockpit QM"
+﻿page 5594075 "BET FN Whse. Cockpit QM"
 {
     Caption = 'Quality Checks';
     Editable = false;
@@ -7,6 +7,7 @@ page 5594075 "BET FN Whse. Cockpit QM"
     SourceTableView = where(Finished = const(false));
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Quality Check Header" = r;
 
     layout
     {

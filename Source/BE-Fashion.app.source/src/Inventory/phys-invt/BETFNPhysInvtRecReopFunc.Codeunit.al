@@ -1,10 +1,13 @@
-/// <summary>
+﻿/// <summary>
 /// [phys-invt]
 /// Modules: 
 /// </summary>
 codeunit 5138696 "BET FN Phys Invt Rec Reop Func"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Physical Inventory Mgt" = rm,
+                      tabledata "Phys. Invt. Order Header" = r,
+                      tabledata "Phys. Invt. Record Header" = r;
 
     procedure UpdatePhysInventoryManagement(PhysInvtRecordHeader_PT: Record "Phys. Invt. Record Header")
     var

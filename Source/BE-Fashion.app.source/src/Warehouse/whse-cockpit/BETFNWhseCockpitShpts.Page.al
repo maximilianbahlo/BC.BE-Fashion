@@ -1,4 +1,4 @@
-page 5594065 "BET FN Whse. Cockpit Shpts."
+﻿page 5594065 "BET FN Whse. Cockpit Shpts."
 {
     Caption = 'Whse. Shipments';
     Editable = false;
@@ -6,6 +6,12 @@ page 5594065 "BET FN Whse. Cockpit Shpts."
     SourceTable = "Warehouse Shipment Header";
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "Location" = r,
+                      tabledata "Registered Whse. Activity Line" = r,
+                      tabledata "Warehouse Activity Line" = r,
+                      tabledata "Warehouse Employee" = r,
+                      tabledata "Warehouse Shipment Header" = rm,
+                      tabledata "Warehouse Shipment Line" = r;
 
     layout
     {

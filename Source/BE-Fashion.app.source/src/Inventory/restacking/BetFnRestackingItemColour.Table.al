@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [restacking]
 /// </summary>
 table 5594112 "BET FN Restacking Item Colour"
@@ -7,6 +7,11 @@ table 5594112 "BET FN Restacking Item Colour"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Restacking Col. To-Loc." = rd,
+                      tabledata "BET FN Restacking Header" = rm,
+                      tabledata "BET FN Restacking Item Colour" = r,
+                      tabledata "BET FN Restacking To-Loc." = r,
+                      tabledata "Item" = r;
 
     fields
     {

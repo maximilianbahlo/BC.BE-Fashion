@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [price-management]
 /// Modules: 
 /// </summary>
@@ -13,6 +13,8 @@ report 5079252 "BET FN Gross Sales Price Mods"
     Caption = 'Gross Sales Price Modifications';
     PreviewMode = PrintLayout;
     Extensible = true;
+    Permissions = tabledata "BET FN Price Mgt Detail Line" = r,
+                      tabledata "BET FN Price Mgt Header" = r;
 
     dataset
     {

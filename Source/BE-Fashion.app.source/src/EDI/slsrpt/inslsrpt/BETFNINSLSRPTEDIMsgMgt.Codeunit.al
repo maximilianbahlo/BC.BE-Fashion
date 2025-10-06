@@ -1,6 +1,7 @@
-codeunit 5079365 "BET FN IN SLSRPT EDI Msg. Mgt." implements "BET FN IN EDI Message"
+﻿codeunit 5079365 "BET FN IN SLSRPT EDI Msg. Mgt." implements "BET FN IN EDI Message"
 {
     Access = Public;
+    Permissions = tabledata "BET FN IN SLSRPT Header" = r;
 
     procedure Import(FileName: Text; HideDialog: Boolean)
     var

@@ -1,10 +1,35 @@
-/// <summary>
+﻿/// <summary>
 /// [edi]
 /// Modules: 
 /// </summary>
 codeunit 5079462 "BET FN IN SLSRPT Mgt"
 {
     Access = Public;
+    Permissions = tabledata "BET FN EDI Error Codes Setup" = r,
+                      tabledata "BET FN EDI Event Journal" = r,
+                      tabledata "BET FN EDI Partner" = r,
+                      tabledata "BET FN EDI Setup" = r,
+                      tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN IN SLSRPT Header" = rmi,
+                      tabledata "BET FN IN SLSRPT Header Arch" = rm,
+                      tabledata "BET FN IN SLSRPT Line" = rmi,
+                      tabledata "BET FN IN SLSRPT Statistic Ent" = ri,
+                      tabledata "Currency" = r,
+                      tabledata "Currency Exchange Rate" = r,
+                      tabledata "Customer" = r,
+                      tabledata "General Ledger Setup" = r,
+                      tabledata "Item" = r,
+                      tabledata "Item Journal Line" = r,
+                      tabledata "Item Reference" = r,
+                      tabledata "Item Variant" = r,
+                      tabledata "Location" = r,
+                      tabledata "Return Reason" = r,
+                      tabledata "Return Receipt Header" = r,
+                      tabledata "Return Receipt Line" = r,
+                      tabledata "Sales Header" = rmid,
+                      tabledata "Sales Line" = ri,
+                      tabledata "Sales Shipment Header" = r,
+                      tabledata "Sales Shipment Line" = r;
 
     var
         HideDialog_G: Boolean;

@@ -1,4 +1,4 @@
-report 5581063 "BET FN Whse. Rcpt. P. Label"
+﻿report 5581063 "BET FN Whse. Rcpt. P. Label"
 {
     Caption = 'Whse. Receipt Package Label';
     UsageCategory = ReportsAndAnalysis;
@@ -6,6 +6,13 @@ report 5581063 "BET FN Whse. Rcpt. P. Label"
     DefaultLayout = RDLC;
     RDLCLayout = './layout/BETFNWhseRcptPackageLabel.rdlc';
     Extensible = true;
+    Permissions = tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN Whse. Receipt P. Header" = rm,
+                      tabledata "BET FN Whse. Receipt P. Line" = r,
+                      tabledata "Company Information" = r,
+                      tabledata "Item" = r,
+                      tabledata "Location" = r,
+                      tabledata "Purchase Header" = r;
 
     dataset
     {

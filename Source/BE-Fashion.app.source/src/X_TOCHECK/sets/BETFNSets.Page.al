@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [sets]
 /// Modules: 
 /// </summary>
@@ -11,6 +11,7 @@ page 5079362 "BET FN Sets"
     PageType = ListPlus;
     SourceTable = Item;
     Extensible = true;
+    Permissions = tabledata "BOM Component" = r;
 
     layout
     {

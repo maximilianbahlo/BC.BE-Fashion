@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [edi]
 /// Modules: 
 /// </summary>
@@ -13,6 +13,7 @@ page 5079479 "BET FN IN ORDRSP Subpage"
     SourceTable = "BET FN IN ORDRSP Line";
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN IN ORDRSP Line" = r;
 
     layout
     {

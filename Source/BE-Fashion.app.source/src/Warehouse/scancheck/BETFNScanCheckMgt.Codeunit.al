@@ -1,10 +1,39 @@
-/// <summary>
+﻿/// <summary>
 /// 
 /// Modules: [scancheck] [pmde]
 /// </summary>
 codeunit 5407673 "BET FN Scan Check Mgt"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN Identification Card" = r,
+                      tabledata "BET FN Label Print Job Header" = r,
+                      tabledata "BET FN Pull Back Header" = r,
+                      tabledata "BET FN Pull Back Scan Request" = rm,
+                      tabledata "BET FN Restacking Scan Request" = rm,
+                      tabledata "BET FN Scan Check Header" = rmid,
+                      tabledata "BET FN Scan Check Line" = rmid,
+                      tabledata "BET FN Scan Check Source Table" = r,
+                      tabledata "BET FN Whse. Receipt P. Header" = r,
+                      tabledata "BET FN Whse. Receipt P. Line" = r,
+                      tabledata "Item" = r,
+                      tabledata "Item Entry Relation" = r,
+                      tabledata "Item Journal Line" = rmi,
+                      tabledata "Item Ledger Entry" = rid,
+                      tabledata "Item Reference" = r,
+                      tabledata "Item Variant" = r,
+                      tabledata "Phys. Invt. Record Header" = r,
+                      tabledata "Phys. Invt. Record Line" = rm,
+                      tabledata "Posted Whse. Receipt Header" = r,
+                      tabledata "Purchase Header" = rm,
+                      tabledata "Purchase Line" = rmi,
+                      tabledata "Transfer Header" = rm,
+                      tabledata "Transfer Line" = rmi,
+                      tabledata "Transfer Receipt Header" = r,
+                      tabledata "Transfer Receipt Line" = r,
+                      tabledata "Transfer Shipment Header" = r,
+                      tabledata "Warehouse Receipt Header" = rm,
+                      tabledata "Warehouse Receipt Line" = rm;
 
     var
         TempBETFNScanCheckLine: Record "BET FN Scan Check Line" temporary;

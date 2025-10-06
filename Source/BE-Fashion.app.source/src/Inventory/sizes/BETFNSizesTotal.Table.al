@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [fn-core]
 /// Modules: 
 /// </summary>
@@ -11,6 +11,7 @@ table 5079207 "BET FN Sizes Total"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Sizes Assigned" = rd;
 
     fields
     {

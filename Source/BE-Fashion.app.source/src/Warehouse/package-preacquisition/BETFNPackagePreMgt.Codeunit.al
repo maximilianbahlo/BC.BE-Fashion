@@ -1,6 +1,20 @@
-codeunit 5581063 "BET FN Package Pre. Mgt."
+﻿codeunit 5581063 "BET FN Package Pre. Mgt."
 {
     Access = Public;
+    Permissions = tabledata "BET FN Package Pre. Int. P." = rd,
+                      tabledata "BET FN Package Pre. Purch. O." = rmid,
+                      tabledata "BET FN Package Pre. Setup" = r,
+                      tabledata "BET FN Package Pre. Variant" = rmid,
+                      tabledata "BET FN Package Preacqu. Header" = rm,
+                      tabledata "BET FN Package Preacqu. Line" = rmid,
+                      tabledata "BET FN Package Preacqu. Lot" = rmid,
+                      tabledata "BET FN Package Preacqu. Unit" = rmid,
+                      tabledata "BET FN Size Runs Total" = r,
+                      tabledata "BET FN Sizes Assigned" = r,
+                      tabledata "BET FN Whse. Receipt P. Header" = ri,
+                      tabledata "BET FN Whse. Receipt P. Line" = ri,
+                      tabledata "Purchase Line" = rmid,
+                      tabledata "Vendor" = r;
 
     procedure AssignPurchaseOrders(var BETFNPackagePreacquHeader: Record "BET FN Package Preacqu. Header")
     var

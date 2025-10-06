@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [edi]
 /// Modules: 
 /// </summary>
@@ -15,6 +15,7 @@ page 5079455 "BET FN OUT PRICAT List"
     SourceTable = "BET FN OUT PRICAT Header";
     UsageCategory = Lists;
     Extensible = true;
+    Permissions = tabledata "BET FN OUT PRICAT Header" = r;
 
     layout
     {

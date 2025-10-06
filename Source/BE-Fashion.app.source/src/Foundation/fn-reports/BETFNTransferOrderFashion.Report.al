@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [fn-reports]
 /// Modules: 
 /// </summary>
@@ -13,6 +13,17 @@ report 5079397 "BET FN Transfer Order Fashion"
     RDLCLayout = 'layout/TransferOrderFN.rdlc';
     Caption = 'Transfer Order';
     Extensible = true;
+    Permissions = tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN Print Matrix Cntr Ent" = rd,
+                      tabledata "BET FN Print Matrix Container" = rd,
+                      tabledata "BET FN Sizes Assigned" = r,
+                      tabledata "Dimension Set Entry" = r,
+                      tabledata "Item" = r,
+                      tabledata "Shipment Method" = r,
+                      tabledata "Tenant Media" = rd,
+                      tabledata "Transfer Header" = r,
+                      tabledata "Transfer Line" = r,
+                      tabledata "Inventory Comment Line" = r;
 
     dataset
     {

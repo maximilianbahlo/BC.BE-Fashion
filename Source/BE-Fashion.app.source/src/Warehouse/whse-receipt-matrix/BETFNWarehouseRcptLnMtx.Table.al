@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [whse-receipt-matrix]
 /// Modules: 
 /// </summary>
@@ -13,6 +13,8 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "Purchase Header" = r,
+                      tabledata "Purchase Line" = rd;
 
     fields
     {

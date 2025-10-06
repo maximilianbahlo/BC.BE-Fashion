@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [advice]
 /// Modules: 
 /// </summary>
@@ -8,6 +8,8 @@ table 5407690 "BET FN Receipt Difference"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "Purchase Header" = r,
+                      tabledata "Value Entry" = r;
 
     fields
     {

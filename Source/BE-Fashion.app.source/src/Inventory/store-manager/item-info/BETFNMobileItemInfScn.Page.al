@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [store-manager]
 /// Modules: 
 /// </summary>
@@ -11,6 +11,7 @@ page 5232692 "BET FN Mobile Item Inf Scn"
     UsageCategory = Tasks;
     Caption = 'Item Information';
     Extensible = true;
+    Permissions = tabledata "BET FN Mobile Item Inf Scn" = r;
 
     layout
     {

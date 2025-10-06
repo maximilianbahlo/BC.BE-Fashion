@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [store-manager]
 /// </summary>
 page 5407563 "BET FN Mobile Contact List"
@@ -12,6 +12,11 @@ page 5407563 "BET FN Mobile Contact List"
     SourceTableView = sorting("No.");
     UsageCategory = None;
     Extensible = true;
+    Permissions = tabledata "Contact" = r,
+                      tabledata "Contact Job Responsibility" = r,
+                      tabledata "Contact Web Source" = r,
+                      tabledata "Email Item" = r,
+                      tabledata "Price Source" = r;
 
     layout
     {

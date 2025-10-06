@@ -1,4 +1,4 @@
-page 5581071 "BET FN Package Pre. Scanpage"
+﻿page 5581071 "BET FN Package Pre. Scanpage"
 {
     Caption = 'Package Pre. Scanpage';
     PageType = Card;
@@ -9,6 +9,8 @@ page 5581071 "BET FN Package Pre. Scanpage"
     ApplicationArea = All;
     UsageCategory = None;
     Extensible = true;
+    Permissions = tabledata "BET FN Package Pre. S. B. Line" = r,
+                      tabledata "BET FN Package Preacqu. Header" = r;
 
     layout
     {

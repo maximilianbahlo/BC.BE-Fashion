@@ -1,10 +1,12 @@
-/// <summary>
+﻿/// <summary>
 /// Drag n drop factbox implementation for edi file browser.
 /// Modules: [edi]
 /// </summary>
 codeunit 5079259 "BET FN EDI DragDrop Management" implements "BET ADD DragDrop"
 {
     Access = Internal;
+    Permissions = tabledata "BET FN EDI Setup" = r,
+                      tabledata "BET FN Fashion Setup" = r;
 
     var
         BETFNEDISetup: Record "BET FN EDI Setup";

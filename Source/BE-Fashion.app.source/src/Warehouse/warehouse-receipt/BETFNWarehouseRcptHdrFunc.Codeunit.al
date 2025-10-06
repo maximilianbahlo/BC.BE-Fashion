@@ -1,10 +1,11 @@
-/// <summary>
+﻿/// <summary>
 /// [warehouse-receipt]
 /// Modules: 
 /// </summary>
 codeunit 5138716 "BET FN Warehouse Rcpt Hdr Func"
 {
     Access = Public;
+    Permissions = tabledata "Warehouse Receipt Line" = r;
 
     /// <summary>
     /// CheckIfLinesExists_FN.

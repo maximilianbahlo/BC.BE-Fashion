@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [quality-check]
 /// Modules: 
 /// </summary>
@@ -11,6 +11,10 @@ table 5407598 "BET FN Quality Check Cmt Ln"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Quality Check Cmt Ln" = rid,
+                      tabledata "BET FN Quality Check Header" = r,
+                      tabledata "Comment Line" = rid,
+                      tabledata "Sales Comment Line" = r;
 
     fields
     {

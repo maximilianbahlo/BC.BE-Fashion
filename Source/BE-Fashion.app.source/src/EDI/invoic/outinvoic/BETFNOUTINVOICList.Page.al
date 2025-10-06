@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [edi]
 /// Modules: 
 /// </summary>
@@ -15,6 +15,7 @@ page 5079423 "BET FN OUT INVOIC List"
     SourceTable = "BET FN OUT INVOIC Header";
     UsageCategory = Lists;
     Extensible = true;
+    Permissions = tabledata "BET FN OUT INVOIC Header" = r;
 
     layout
     {

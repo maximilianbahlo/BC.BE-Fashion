@@ -1,10 +1,12 @@
-/// <summary>
+﻿/// <summary>
 /// [cronus-object-functions]
 /// Modules: 
 /// </summary>
 codeunit 5079451 "BET FN Purch Post Yes No Funcs"
 {
     Access = Public;
+    Permissions = tabledata "Purchase Header" = r,
+                      tabledata "Purchases & Payables Setup" = r;
 
     /// <summary>
     /// PurchPostYesNo_FN.

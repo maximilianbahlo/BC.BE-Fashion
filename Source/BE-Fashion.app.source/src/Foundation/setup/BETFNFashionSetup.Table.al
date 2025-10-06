@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [fn-core]
 /// Modules: [scancheck] [restacking] [price-management] [core-data-creation] [inventory-valuation]
 /// </summary>
@@ -9,6 +9,10 @@ table 5079200 "BET FN Fashion Setup"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Fashion Setup" = r,
+                      tabledata "G/L Account" = r,
+                      tabledata "Inventory Setup" = rm,
+                      tabledata "Value Entry" = r;
 
     fields
     {

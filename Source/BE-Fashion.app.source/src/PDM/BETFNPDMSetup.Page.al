@@ -11,6 +11,7 @@ page 5138670 "BET FN PDM Setup"
     SourceTable = "BET FN PDM Setup";
     UsageCategory = Administration;
     Extensible = true;
+    Permissions = tabledata "Process Chain Setup" = rimd;
 
     layout
     {

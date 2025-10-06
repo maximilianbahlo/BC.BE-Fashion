@@ -1,10 +1,13 @@
-/// <summary>
+﻿/// <summary>
 /// [job-queue]
 /// Modules: 
 /// </summary>
 codeunit 5232538 "BET FN Scheduler Error Mgt"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Notification Tmplt Hdr" = r,
+                      tabledata "Comment Line" = r,
+                      tabledata "Job Queue Log Entry" = rm;
 
     trigger OnRun()
     var

@@ -1,10 +1,12 @@
-/// <summary>
+﻿/// <summary>
 /// [cronus-object-functions]
 /// Modules: 
 /// </summary>
 codeunit 5138719 "BET FN PstdPhysInvtRecHdr Func"
 {
     Access = Public;
+    Permissions = tabledata "Pstd. Phys. Invt. Record Hdr" = r,
+                      tabledata "Warehouse Employee" = r;
 
     /// <summary>
     /// FindFirstAllowedRec_FN.

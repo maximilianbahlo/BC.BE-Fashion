@@ -1,10 +1,22 @@
-/// <summary>
+﻿/// <summary>
 /// [scenario]
 /// Modules: 
 /// </summary>
 codeunit 5138641 "BET FN Scenario Mgt"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Fashion Statistic Entry" = rid,
+                      tabledata "BET FN Main Waregroup" = r,
+                      tabledata "BET FN Planning Level" = r,
+                      tabledata "BET FN Purchase Statistic Ent" = rid,
+                      tabledata "BET FN Scenario" = rmi,
+                      tabledata "BET FN Scenario Dimension" = ri,
+                      tabledata "BET FN Scenario Dimension Line" = ri,
+                      tabledata "Customer" = r,
+                      tabledata "Date" = r,
+                      tabledata "Item" = r,
+                      tabledata "Item Category" = r,
+                      tabledata "Location" = r;
 
     var
         CurrentMonth_G: Date;

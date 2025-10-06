@@ -1,10 +1,11 @@
-/// <summary>
+﻿/// <summary>
 /// [cronus-object-functions]
 /// Modules: 
 /// </summary>
 codeunit 5079421 "BET FN Release Purch Doc Funcs"
 {
     Access = Public;
+    Permissions = tabledata "Purchase Line" = rm;
 
     /// <summary>
     /// SetStatusOnPurchLinesOnReopen_FN.

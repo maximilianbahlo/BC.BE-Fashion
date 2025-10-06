@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [item-journal]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,7 @@ page 5232658 "BET FN Item Journal Bat Invt"
     SourceTable = "Item Journal Batch";
     SourceTableView = where("Template Type" = const("Phys. Inventory"));
     Extensible = true;
+    Permissions = tabledata "Item Journal Template" = r;
 
     layout
     {

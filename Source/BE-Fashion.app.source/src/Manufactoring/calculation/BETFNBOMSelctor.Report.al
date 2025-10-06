@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [calculation]
 /// Modules: 
 /// </summary>
@@ -10,6 +10,7 @@ report 5138643 "BET FN BOM Selctor"
     Caption = 'BOM Selector';
     ProcessingOnly = true;
     Extensible = true;
+    Permissions = tabledata "Production BOM Header" = r;
 
     dataset
     {

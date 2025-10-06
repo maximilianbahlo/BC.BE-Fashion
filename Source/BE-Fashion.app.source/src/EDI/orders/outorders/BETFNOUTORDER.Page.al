@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [edi]
 /// Modules: 
 /// </summary>
@@ -15,6 +15,7 @@ page 5079461 "BET FN OUT ORDER"
     UsageCategory = None;
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN EDI Setup" = r;
 
     layout
     {

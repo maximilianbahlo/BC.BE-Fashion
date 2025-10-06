@@ -1,10 +1,12 @@
-page 5407600 "BET FN ICDS Return Factbox"
+﻿page 5407600 "BET FN ICDS Return Factbox"
 {
     PageType = CardPart;
     ApplicationArea = All;
     Caption = 'IC Drop Shipping';
     Editable = false;
     Extensible = true;
+    Permissions = tabledata "Purchase Header" = r,
+                      tabledata "Sales Header" = r;
 
     layout
     {

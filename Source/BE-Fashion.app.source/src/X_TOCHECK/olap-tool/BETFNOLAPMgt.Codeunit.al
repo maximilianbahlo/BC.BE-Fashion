@@ -1,10 +1,39 @@
-/// <summary>
+﻿/// <summary>
 /// [olap-tool]
 /// Modules: 
 /// </summary>
 codeunit 5407609 "BET FN OLAP Mgt"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Agent" = r,
+                      tabledata "BET FN BI Test Tool Results" = rimd,
+                      tabledata "BET FN BI Test Tool Parameter" = rm,
+                      tabledata "BET FN Brand" = r,
+                      tabledata "BET FN Division" = r,
+                      tabledata "BET FN Item Category Size Run" = r,
+                      tabledata "BET FN Main Waregroup" = r,
+                      tabledata "BET FN Order Type" = r,
+                      tabledata "BET FN Param Brf Info By Mth" = r,
+                      tabledata "BET FN Price Class Rngs" = r,
+                      tabledata "BET FN Results Brf Info By Mth" = ri,
+                      tabledata "BET FN Results Dly Sales Cmpsn" = rmid,
+                      tabledata "BET FN Results Net Sales Daily" = rid,
+                      tabledata "BET FN Results Order Analysis" = rid,
+                      tabledata "BET FN Results Pr Lvl Analy" = rid,
+                      tabledata "BET FN Rslts Chief Exectv Info" = rid,
+                      tabledata "BET FN Rslts Sales Ord Analy" = rid,
+                      tabledata "BET FN Season" = r,
+                      tabledata "BET FN Sizes Assigned" = r,
+                      tabledata "BET FN Stock Value Entry" = r,
+                      tabledata "Customer" = r,
+                      tabledata "Item" = r,
+                      tabledata "Item Category" = r,
+                      tabledata "Item Variant" = r,
+                      tabledata "Location" = r,
+                      tabledata "Purchase Line" = r,
+                      tabledata "Sales Line" = r,
+                      tabledata "Value Entry" = r,
+                      tabledata "Vendor" = r;
 
     var
         DialogMgt: Codeunit "BET FN Dialog Mgt";

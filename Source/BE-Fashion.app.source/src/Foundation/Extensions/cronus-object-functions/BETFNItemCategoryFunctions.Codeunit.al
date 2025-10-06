@@ -1,10 +1,14 @@
-/// <summary>
+﻿/// <summary>
 /// [cronus-object-functions]
 /// Modules: 
 /// </summary>
 codeunit 5079411 "BET FN Item Category Functions"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Fashion Default Dim" = rd,
+                      tabledata "BET FN Item Category Size Run" = rd,
+                      tabledata "BET FN Item Category Vendor" = rd,
+                      tabledata "Default Dimension" = rd;
 
     /// <summary>
     /// DeleteFashionDefaultDimFromItemCategory.

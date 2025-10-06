@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [fn-core]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,7 @@ page 5079204 "BET FN Size List"
     PageType = List;
     SourceTable = "BET FN Sizes Total";
     Extensible = true;
+    Permissions = tabledata "BET FN Sizes Total" = r;
 
     layout
     {

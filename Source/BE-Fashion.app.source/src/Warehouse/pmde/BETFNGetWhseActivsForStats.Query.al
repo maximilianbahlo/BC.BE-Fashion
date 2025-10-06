@@ -5,6 +5,7 @@
 query 5407663 "BET FN Get Whse ActivsForStats"
 {
     Access = Public;
+    Permissions = tabledata "Warehouse Activity Header" = r;
 
     elements
     {

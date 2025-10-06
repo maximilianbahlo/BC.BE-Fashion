@@ -21,7 +21,9 @@ tableextension 5232574 "BET FN Warehouse Rcpt Hdr Ext" extends "Warehouse Receip
 
                 CalcFields("BET FN Name");
 
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
                 if Vendor_LT.Get("BET FN Vendor No") then
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
                     "BET FN Currency Code" := Vendor_LT."Currency Code"
                 else
                     "BET FN Currency Code" := '';
@@ -194,6 +196,7 @@ tableextension 5232574 "BET FN Warehouse Rcpt Hdr Ext" extends "Warehouse Receip
                 Vendor_LT: Record Vendor;
                 WarehouseReceiptHeaderFunc_LC: Codeunit "BET FN Warehouse Rcpt Hdr Func";
             begin
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension                
                 if "BET FN Destination No" <> xRec."BET FN Destination No" then begin
                     WarehouseReceiptHeaderFunc_LC.CheckIfLinesExists_FN(Rec);
 
@@ -217,6 +220,7 @@ tableextension 5232574 "BET FN Warehouse Rcpt Hdr Ext" extends "Warehouse Receip
                                 "BET FN Destination Name" := Location_LT.Name;
                     end;
                 end;
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension                
             end;
         }
         field(5079314; "BET FN Destination Name"; Text[100])

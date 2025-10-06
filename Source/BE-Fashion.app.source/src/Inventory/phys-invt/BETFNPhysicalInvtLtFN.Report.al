@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [phys-invt]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,10 @@ report 5079376 "BET FN Physical Invt Lt FN"
 
     Caption = 'Phys. Inventory List Fashion';
     Extensible = true;
+    Permissions = tabledata "Item Journal Line" = r,
+                      tabledata "Item Journal Batch" = r,
+                      tabledata "Item Ledger Entry" = r,
+                      tabledata "Item Reference" = r;
 
     dataset
     {

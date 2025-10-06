@@ -1,4 +1,4 @@
-namespace BeTerna.Fashion.Inventory.Lot.Document;
+﻿namespace BeTerna.Fashion.Inventory.Lot.Document;
 
 using Microsoft.Inventory.Item;
 
@@ -10,6 +10,8 @@ table 5079210 "BET FN Lot Detail Line"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Lot Detail Line" = rm,
+                      tabledata "Item Variant" = r;
 
     fields
     {

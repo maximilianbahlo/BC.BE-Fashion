@@ -6,10 +6,13 @@ query 5407542 "BET FN Sales Order Statistic"
 {
     Caption = 'Sales Order Statistic';
     Access = Public;
+    Permissions = tabledata "Sales Header" = r,
+                    tabledata "Sales Line" = r;
 
     elements
     {
-        dataitem(Sales_Header; "Sales Header")
+        dataitem(Sales_Header;
+        "Sales Header")
         {
             SqlJoinType = LeftOuterJoin;
             DataItemTableFilter = "Document Type" = const(Order);

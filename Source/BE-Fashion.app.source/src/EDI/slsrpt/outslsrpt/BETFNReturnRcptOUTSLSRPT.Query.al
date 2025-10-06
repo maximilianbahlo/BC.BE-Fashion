@@ -5,6 +5,9 @@
 query 5407710 "BET FN Return Rcpt OUT SLSRPT"
 {
     Access = Public;
+    Permissions = tabledata "BET FN EDI Export Entry" = r,
+                  tabledata "Return Shipment Line" = r,
+                  tabledata "Purchase Line" = r;
 
     elements
     {

@@ -1,10 +1,19 @@
-/// <summary>
+﻿/// <summary>
 /// [phys-invt]
 /// Modules: 
 /// </summary>
 codeunit 5079392 "BET FN Physical Invt Rcdg Mgt"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Stock Shlf Prot Ent" = ri,
+                      tabledata "BET FN Stock Shlf Prot Ln" = ri,
+                      tabledata "Item" = r,
+                      tabledata "Item Journal Line" = rmi,
+                      tabledata "Item Reference" = r,
+                      tabledata "Item Variant" = r,
+                      tabledata "Lot No. Information" = r,
+                      tabledata "Phys. Invt. Record Line" = rmi,
+                      tabledata "Serial No. Information" = r;
 
     var
         SizeCode_G: Code[10];

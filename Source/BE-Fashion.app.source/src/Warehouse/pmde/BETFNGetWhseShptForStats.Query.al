@@ -5,6 +5,7 @@
 query 5407662 "BET FN Get Whse Shpt For Stats"
 {
     Access = Public;
+    Permissions = tabledata "Warehouse Shipment Header" = r;
 
     elements
     {

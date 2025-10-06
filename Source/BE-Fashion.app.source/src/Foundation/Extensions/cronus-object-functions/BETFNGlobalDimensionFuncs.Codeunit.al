@@ -1,10 +1,11 @@
-/// <summary>
+﻿/// <summary>
 /// [cronus-object-functions]
 /// Modules: 
 /// </summary>
 codeunit 5079404 "BET FN Global Dimension Funcs"
 {
     Access = Public;
+    Permissions = tabledata "Location" = rm;
 
     /// <summary>
     /// UpdateLocationGlobalDimCode_FN.

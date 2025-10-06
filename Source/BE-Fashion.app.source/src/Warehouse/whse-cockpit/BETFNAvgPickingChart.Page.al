@@ -1,10 +1,11 @@
-page 5594131 "BET FN Avg. Picking Chart"
+﻿page 5594131 "BET FN Avg. Picking Chart"
 {
     Caption = 'Avg. Picking Performance by Week';
     PageType = CardPart;
     SourceTable = "Business Chart Buffer";
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "Chart Definition" = ri;
 
     layout
     {

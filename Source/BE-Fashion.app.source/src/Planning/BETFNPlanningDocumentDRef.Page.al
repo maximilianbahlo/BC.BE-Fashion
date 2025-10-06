@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [planning]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,7 @@ page 5138642 "BET FN Planning Document D Ref"
     PageType = List;
     SourceTable = "BET FN Planning Document D Ref";
     Extensible = true;
+    Permissions = tabledata "BET FN Planning Document" = r;
 
     layout
     {

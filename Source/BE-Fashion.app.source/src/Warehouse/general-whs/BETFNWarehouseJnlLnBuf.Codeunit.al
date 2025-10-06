@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [general-whs]
 /// Modules: 
 /// </summary>
@@ -7,6 +7,12 @@ codeunit 5079417 "BET FN Warehouse Jnl Ln Buf"
     // Single Instance Lagerplatzbuchung
     SingleInstance = true;
     Access = Public;
+    Permissions = tabledata "BET FN BE Warehouse Setup" = r,
+                      tabledata "BET FN Fashion Setup" = r,
+                      tabledata "Item Unit of Measure" = r,
+                      tabledata "Location" = r,
+                      tabledata "Source Code Setup" = r,
+                      tabledata "Warehouse Journal Line" = rid;
 
     var
         BETFNHelpersGeneral: Codeunit "BET FN Helpers General";

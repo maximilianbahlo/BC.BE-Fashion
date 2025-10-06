@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [fn-reports]
 /// Modules: 
 /// </summary>
@@ -10,6 +10,10 @@ report 5079366 "BET FN Purchase Invt Per Vend"
     RDLCLayout = 'layout/PurchaseInventoryperVendor.rdlc';
     Caption = 'Purchase Inventory per Vendor';
     Extensible = true;
+    Permissions = tabledata "Company Information" = r,
+                      tabledata "Vendor" = r,
+                      tabledata "Purchase Header" = r,
+                      tabledata "Purchase Line" = r;
 
     dataset
     {

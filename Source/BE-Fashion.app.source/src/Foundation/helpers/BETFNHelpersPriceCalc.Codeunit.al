@@ -1,10 +1,12 @@
-/// <summary>
+﻿/// <summary>
 /// This codeunit contains generic helper functions related to price calculation.
 /// [fn-core] [helpers] [price-calculation]
 /// </summary>
 codeunit 5079262 "BET FN Helpers - Price Calc"
 {
     Access = Public;
+    Permissions = tabledata "Price List Line" = ri,
+                    tabledata "Price List Header" = rmi;
 
     // SKe 23.08.2021 - #15228 added SalesTypeToPriceSourceType().
 

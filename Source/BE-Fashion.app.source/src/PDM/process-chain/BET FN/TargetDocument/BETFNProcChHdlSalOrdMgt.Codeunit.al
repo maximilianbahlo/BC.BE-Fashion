@@ -7,6 +7,9 @@ using BeTerna.PDM.ProcessChain.Document;
 codeunit 5232693 "BET FN Proc Ch Hdl Sal Ord Mgt"
 {
     Access = Internal;
+    Permissions =
+        tabledata "BET FN PDM Setup" = r,
+        tabledata "BET FN Sample Type" = r;
 
     procedure GetSampleNoSeriesForSalesHeader(SalesHeader: Record "Sales Header"; var ProcessChainLn: Record "Process Chain Ln")
     var

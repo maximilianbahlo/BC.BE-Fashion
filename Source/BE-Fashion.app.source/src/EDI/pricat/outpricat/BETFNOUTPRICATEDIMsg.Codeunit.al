@@ -1,7 +1,17 @@
-codeunit 5232567 "BET FN OUT PRICAT EDI Msg." implements "BET FN OUT EDI Message"
+﻿codeunit 5232567 "BET FN OUT PRICAT EDI Msg." implements "BET FN OUT EDI Message"
 {
     Access = Internal;
     TableNo = "BET FN EDI Export Handler";
+    Permissions = tabledata "BET FN EDI Error Codes Setup" = r,
+                      tabledata "BET FN EDI Export Handler" = rm,
+                      tabledata "BET FN EDI Partner" = r,
+                      tabledata "BET FN EDI Partner Order Type" = r,
+                      tabledata "BET FN EDI Setup" = r,
+                      tabledata "BET FN OUT PRICAT Header" = rm,
+                      tabledata "Posted Whse. Shipment Header" = r,
+                      tabledata "Sales Header" = r,
+                      tabledata "Sales Header Archive" = r,
+                      tabledata "Sales Shipment Header" = r;
 
     trigger OnRun()
     begin

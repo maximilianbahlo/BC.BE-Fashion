@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// 
 /// 
 /// Modules: [washing-labels]
@@ -12,6 +12,7 @@ table 5138713 "BET FN Washing Labels"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Fashion Setup" = r;
 
     fields
     {

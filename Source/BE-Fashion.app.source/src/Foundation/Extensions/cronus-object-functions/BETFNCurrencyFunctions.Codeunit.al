@@ -1,10 +1,12 @@
-/// <summary>
+﻿/// <summary>
 /// [cronus-object-functions]
 /// Modules: 
 /// </summary>
 codeunit 5138711 "BET FN Currency Functions"
 {
     Access = Public;
+    Permissions = tabledata "Currency" = r,
+                      tabledata "General Ledger Setup" = r;
 
     /// <summary>
     /// CheckCurrency_FN.

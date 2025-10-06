@@ -1,10 +1,24 @@
-/// <summary>
+﻿/// <summary>
 /// [general-whs]
 /// Modules: 
 /// </summary>
 codeunit 5232650 "BET FN Whse Good Data Mgt"
 {
     Access = Public;
+    Permissions = tabledata "BET FN BE Warehouse Setup" = r,
+                      tabledata "BET FN Colours Assigned" = r,
+                      tabledata "Bin" = rm,
+                      tabledata "Bin Content" = rmd,
+                      tabledata "Item" = r,
+                      tabledata "Item Variant" = r,
+                      tabledata "Item Journal Line" = r,
+                      tabledata "Location" = r,
+                      tabledata "Transfer Header" = m,
+                      tabledata "Transfer Line" = r,
+                      tabledata "Warehouse Journal Batch" = r,
+                      tabledata "Warehouse Journal Line" = rid,
+                      tabledata "Warehouse Journal Template" = r,
+                      tabledata "Zone" = r;
 
     procedure GetItemVariant_FN(var ItemVariant_PT: Record "Item Variant"; ItemNo_P: Code[20]; SizeRunCode_P: Code[10]; SizeCode_P: Code[10]; ColourCode_P: Code[35]; ThrowError_P: Boolean): Boolean
     var

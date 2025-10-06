@@ -2,6 +2,8 @@ query 5079208 "BET FN AdvInvInfo Res Entry"
 {
     Caption = 'Advanced Inventory Information Reservation Entry';
     Access = Public;
+    Permissions = tabledata "Reservation Entry" = r;
+
     elements
     {
         dataitem(Reservation_Entry; "Reservation Entry")

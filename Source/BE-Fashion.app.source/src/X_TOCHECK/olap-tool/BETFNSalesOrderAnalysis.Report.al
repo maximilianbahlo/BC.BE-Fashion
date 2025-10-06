@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [olap-tool]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,12 @@ report 5407615 "BET FN Sales Order Analysis"
 
     Caption = 'Order Statistic';
     Extensible = true;
+    Permissions = tabledata "BET FN Brand" = r,
+                      tabledata "BET FN OLAP Setup" = r,
+                      tabledata "BET FN Param Sales Ord Analy" = rmi,
+                      tabledata "BET FN Rslts Sales Ord Analy" = r,
+                      tabledata "Customer" = r,
+                      tabledata "Item" = r;
 
     dataset
     {

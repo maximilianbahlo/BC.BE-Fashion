@@ -7,6 +7,7 @@ report 5594100 "BET FN Pull Back Get Item Col."
     Caption = 'Pull Back Get Item Colour';
     ProcessingOnly = true;
     Extensible = true;
+    Permissions = tabledata "BET FN Colours Assigned" = r;
 
     dataset
     {

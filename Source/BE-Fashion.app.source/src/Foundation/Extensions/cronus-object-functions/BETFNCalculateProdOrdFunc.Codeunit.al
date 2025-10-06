@@ -1,10 +1,12 @@
-/// <summary>
+﻿/// <summary>
 /// [cronus-object-functions]
 /// Modules: 
 /// </summary>
 codeunit 5138705 "BET FN Calculate Prod Ord Func"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Fashion Setup" = r,
+                      tabledata "Item" = r;
 
     /// <summary>
     /// SetFiltersOnProdBOMLine.

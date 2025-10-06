@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// This part shows the default picture for item. Use "Picture"-field on item table or fashion documents.
 /// 
 /// Modules: [fashion-documents]
@@ -15,6 +15,10 @@ page 5232583 "BET FN Item Picture Part"
     SourceTable = Item;
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Colours Assigned" = r,
+                      tabledata "BET FN Fashion Document" = r,
+                      tabledata "Item" = r,
+                      tabledata "User Setup" = r;
 
     layout
     {

@@ -1,12 +1,38 @@
-/// <summary>
+﻿/// <summary>
 /// [general-transfer]
 /// Modules: 
 /// </summary>
 codeunit 5079345 "BET FN TransfOrd Without Trans"
 {
-    Permissions = tabledata "Item Entry Relation" = i;
     TableNo = "Transfer Header";
     Access = Public;
+    Permissions = tabledata "G/L Account" = r,
+                            tabledata "G/L Entry" = r,
+                              tabledata "Inventory Comment Line" = ri,
+                              tabledata "Inventory Posting Setup" = r,
+                              tabledata "Inventory Setup" = r,
+                              tabledata "Item" = r,
+                              tabledata "Item Application Entry" = r,
+                              tabledata "Item Entry Relation" = rid,
+                              tabledata "Item Journal Line" = r,
+                              tabledata "Item Ledger Entry" = r,
+                              tabledata "Location" = r,
+                              tabledata "Posted Whse. Shipment Header" = r,
+                              tabledata "Posted Whse. Shipment Line" = r,
+                              tabledata "Reservation Entry" = rd,
+                              tabledata "Source Code Setup" = r,
+                              tabledata "Tracking Specification" = rid,
+                              tabledata "Transfer Header" = rm,
+                              tabledata "Transfer Line" = rmi,
+                              tabledata "Transfer Receipt Header" = ri,
+                              tabledata "Transfer Receipt Line" = ri,
+                              tabledata "Transfer Shipment Header" = ri,
+                              tabledata "Transfer Shipment Line" = ri,
+                              tabledata "Warehouse Journal Line" = r,
+                              tabledata "Warehouse Receipt Header" = r,
+                              tabledata "Warehouse Request" = r,
+                              tabledata "Warehouse Shipment Header" = rid,
+                              tabledata "Warehouse Shipment Line" = r;
 
     trigger OnRun()
     var
@@ -695,7 +721,9 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
             exit;
 
         ReceiptItemLedgerEntry_PT.Reset();
+#pragma warning disable LC0068
         ReceiptItemLedgerEntry_PT.DeleteAll();
+#pragma warning restore LC0068
 
         ItemApplicationEntry_LT.Reset();
         ItemApplicationEntry_LT.Reset();
@@ -707,7 +735,9 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
             repeat
                 ItemLedgerEntry_LT.Get(ItemApplicationEntry_LT."Inbound Item Entry No.");
                 ReceiptItemLedgerEntry_PT := ItemLedgerEntry_LT;
+#pragma warning disable LC0068
                 ReceiptItemLedgerEntry_PT.Insert();
+#pragma warning restore LC0068
             until ItemApplicationEntry_LT.Next() = 0;
 
     end;

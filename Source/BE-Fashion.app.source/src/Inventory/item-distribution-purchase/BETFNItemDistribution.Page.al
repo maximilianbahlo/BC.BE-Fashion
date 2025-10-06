@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [item-distribution-purchase]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,9 @@ page 5079310 "BET FN Item Distribution"
     UsageCategory = None;
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Distribution Hdr Purch" = r,
+                      tabledata "BET FN Distribution Line Purch" = r,
+                      tabledata "BET FN Fashion Setup" = r;
 
     layout
     {

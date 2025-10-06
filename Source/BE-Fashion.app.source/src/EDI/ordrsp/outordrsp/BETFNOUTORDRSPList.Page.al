@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [edi]
 /// Modules: 
 /// </summary>
@@ -15,6 +15,7 @@ page 5079488 "BET FN OUT ORDRSP List"
     SourceTable = "BET FN OUT ORDRSP Header";
     UsageCategory = Lists;
     Extensible = true;
+    Permissions = tabledata "BET FN OUT ORDRSP Header" = r;
 
     layout
     {

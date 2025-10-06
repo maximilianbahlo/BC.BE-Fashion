@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [pmde]
 /// Modules:
 /// </summary>
@@ -12,6 +12,10 @@ page 5407708 "BET FN MDE One Item WhseActivs"
     UsageCategory = None;
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN MDE Process" = r,
+                      tabledata "BET FN Picking Carriage Header" = r,
+                      tabledata "Item" = r,
+                      tabledata "Warehouse Activity Header" = r;
 
     layout
     {

@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [fn-reports]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,25 @@ report 5079408 "BET FN Whse Shpt Dlvy Info FN"
 
     Caption = 'Whs.Ship. Delivery Information';
     Extensible = true;
+    Permissions = tabledata "Bank Account" = r,
+                      tabledata "BET FN Agent" = r,
+                      tabledata "BET FN Colours Assigned" = r,
+                      tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN Print Matrix Cntr Ent" = rd,
+                      tabledata "BET FN Print Matrix Container" = rd,
+                      tabledata "BET FN Size Runs Total" = r,
+                      tabledata "Company Information" = r,
+                      tabledata "Country/Region" = r,
+                      tabledata "Customer" = r,
+                      tabledata "General Ledger Setup" = r,
+                      tabledata "Item" = r,
+                      tabledata "Sales & Receivables Setup" = r,
+                      tabledata "Sales Header" = r,
+                      tabledata "Sales Header Archive" = r,
+                      tabledata "User Setup" = r,
+                      tabledata "VAT Business Posting Group" = r,
+                      tabledata "Warehouse Shipment Header" = r,
+                      tabledata "Warehouse Shipment Line" = r;
 
     dataset
     {

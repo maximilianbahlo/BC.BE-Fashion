@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [fn-core]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,7 @@ page 5079215 "BET FN Colours"
     SourceTable = "BET FN Colour";
     UsageCategory = Lists;
     Extensible = true;
+    Permissions = tabledata "BET FN Colour" = r;
 
     layout
     {

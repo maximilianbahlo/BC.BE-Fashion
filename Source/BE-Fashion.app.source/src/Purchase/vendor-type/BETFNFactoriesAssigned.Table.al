@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [vendor-type]
 /// Modules: 
 /// </summary>
@@ -11,6 +11,7 @@ table 5407728 "BET FN Factories Assigned"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "Vendor" = r;
 
     fields
     {

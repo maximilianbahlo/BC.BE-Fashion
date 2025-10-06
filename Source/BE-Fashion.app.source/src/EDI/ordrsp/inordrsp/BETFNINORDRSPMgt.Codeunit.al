@@ -1,10 +1,24 @@
-/// <summary>
+﻿/// <summary>
 /// [edi]
 /// Modules: 
 /// </summary>
 codeunit 5079466 "BET FN IN ORDRSP Mgt"
 {
     Access = Public;
+    Permissions = tabledata "BET FN EDI Error Codes Setup" = r,
+                      tabledata "BET FN EDI Event Journal" = r,
+                      tabledata "BET FN EDI Partner" = r,
+                      tabledata "BET FN EDI Setup" = r,
+                      tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN IN ORDRSP Header" = rmi,
+                      tabledata "BET FN IN ORDRSP Line" = rmid,
+                      tabledata "General Ledger Setup" = r,
+                      tabledata "IC Inbox Transaction" = r,
+                      tabledata "IC Partner" = r,
+                      tabledata "IC Setup" = r,
+                      tabledata "Item Reference" = r,
+                      tabledata "Purchase Header" = rmid,
+                      tabledata "Purchase Line" = rmi;
 
     trigger OnRun()
     var

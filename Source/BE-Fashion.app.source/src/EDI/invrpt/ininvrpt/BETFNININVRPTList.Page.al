@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [edi]
 /// Modules: 
 /// </summary>
@@ -16,6 +16,8 @@ page 5079474 "BET FN IN INVRPT List"
     SourceTable = "BET FN IN INVRPT Header";
     UsageCategory = Lists;
     Extensible = true;
+    Permissions = tabledata "BET FN EDI Setup" = r,
+                      tabledata "BET FN IN INVRPT Header" = r;
 
     layout
     {

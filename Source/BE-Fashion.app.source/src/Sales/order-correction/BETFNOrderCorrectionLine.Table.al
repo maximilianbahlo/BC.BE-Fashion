@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [order-correction]
 /// Modules: 
 /// </summary>
@@ -8,6 +8,13 @@ table 5079262 "BET FN Order Correction Line"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Colours Assigned" = r,
+                      tabledata "BET FN Order Correction Header" = r,
+                      tabledata "BET FN Order Correction Line" = r,
+                      tabledata "BET FN Size Runs Assigned" = r,
+                      tabledata "BET FN Sizes Assigned" = r,
+                      tabledata "Item" = r,
+                      tabledata "Item Variant" = r;
 
     fields
     {

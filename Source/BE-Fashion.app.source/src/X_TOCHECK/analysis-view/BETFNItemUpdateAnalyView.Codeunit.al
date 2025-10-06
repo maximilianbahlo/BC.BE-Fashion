@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [analysis-view]
 /// Modules: 
 /// </summary>
@@ -6,9 +6,10 @@ codeunit 5079250 "BET FN Item Update Analy View"
 {
     Access = Public;
 
-    Permissions = tabledata "BET FN Fashion Analysis View" = rm,
-                  tabledata "Analysis View Filter" = r,
-                  tabledata "BET FN Fashion Analy View Ent" = rimd;
+    Permissions = tabledata "Analysis View Filter" = r,
+                              tabledata "BET FN Fashion Analy View Ent" = rmid,
+                              tabledata "BET FN Fashion Analysis View" = rm,
+                              tabledata "Value Entry" = r;
     TableNo = "BET FN Fashion Analysis View";
 
     trigger OnRun()

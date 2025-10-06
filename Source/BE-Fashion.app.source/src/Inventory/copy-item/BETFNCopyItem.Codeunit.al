@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// Codeunit contains additional functions for Cronus codeunit 730 "BET FN Copy Item".
 /// [copy-item]
 /// Modules: [fashion-documents]
@@ -8,6 +8,28 @@ codeunit 5079222 "BET FN Copy Item Mgt"
 #pragma warning restore AA0215
 {
     Access = Public;
+    Permissions = tabledata "BET FN Advanced Text Mgt Hdr" = ri,
+                      tabledata "BET FN Advanced Text Mgt Ln" = ri,
+                      tabledata "BET FN Colour Position" = ri,
+                      tabledata "BET FN Colour Position Matrix" = ri,
+                      tabledata "BET FN Colours Assigned" = ri,
+#pragma warning disable AL0432
+                      tabledata "BET FN Model Procedure Line" = ri,
+#pragma warning restore AL0432
+                      tabledata "BET FN Model Property" = ri,
+                      tabledata "BET FN PDM Setup" = r,
+#pragma warning disable AL0432
+                      tabledata "BET FN Process Chain Header" = ri,
+#pragma warning restore AL0432
+                      tabledata "BET FN Size Runs Assigned" = ri,
+                      tabledata "BET FN Value Added Serv. Ass." = ri,
+                      tabledata "BET FN Washing Labels Assigned" = ri,
+                      tabledata "Copy Item Buffer" = rim,
+                      tabledata "Inventory Setup" = r,
+                      tabledata "Item" = rm,
+                      tabledata "Item Variant" = ri,
+                      tabledata "No. Series Relationship" = r,
+                      tabledata "Price List Line" = rd;
 
     /// <summary>
     /// Copy assigned colours from source item to target item.

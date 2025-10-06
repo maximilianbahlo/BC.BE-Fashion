@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [planning]
 /// Modules: 
 /// </summary>
@@ -10,6 +10,8 @@ table 5138640 "BET FN Planning Export Fld Ref"
     DrillDownPageId = "BET FN Planning Export Fld Ref";
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Planning Setup" = r,
+                      tabledata "Field" = r;
 
     fields
     {

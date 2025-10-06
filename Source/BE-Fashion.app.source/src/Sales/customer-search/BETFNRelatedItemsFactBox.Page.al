@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [customer-search]
 /// Modules: 
 /// </summary>
@@ -11,6 +11,7 @@ page 5407527 "BET FN Related Items FactBox"
     SourceTableTemporary = true;
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "Item" = r;
 
     layout
     {

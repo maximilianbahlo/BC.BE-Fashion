@@ -1,10 +1,29 @@
-/// <summary>
+﻿/// <summary>
 /// [pmde]
 /// Modules:
 /// </summary>
 codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
 {
     Access = Public;
+    Permissions = tabledata "BET FN BE Warehouse Setup" = r,
+                      tabledata "BET FN MDE Process" = rimd,
+                      tabledata "Bin" = rm,
+                      tabledata "Bin Content" = rm,
+                      tabledata "Inventory Buffer" = rmid,
+                      tabledata "Item" = r,
+                      tabledata "Item Reference" = r,
+                      tabledata "Item Tracking Code" = r,
+                      tabledata "Item Unit of Measure" = r,
+                      tabledata "Item Variant" = r,
+                      tabledata "Location" = r,
+                      tabledata "Phys. Invt. Order Header" = r,
+                      tabledata "Phys. Invt. Record Header" = ri,
+                      tabledata "Phys. Invt. Record Line" = rmi,
+                      tabledata "Source Code Setup" = r,
+                      tabledata "Warehouse Employee" = r,
+                      tabledata "Warehouse Entry" = r,
+                      tabledata "Warehouse Journal Batch" = r,
+                      tabledata "Warehouse Journal Line" = rid;
 
     var
         BETFNHelpersGeneral: Codeunit "BET FN Helpers General";

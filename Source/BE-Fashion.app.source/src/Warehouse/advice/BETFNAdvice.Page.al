@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [advice]
 /// Modules: 
 /// </summary>
@@ -13,6 +13,8 @@ page 5232557 "BET FN Advice"
     UsageCategory = None;
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Advice Line" = r,
+                      tabledata "Purch. Comment Line" = r;
 
     layout
     {

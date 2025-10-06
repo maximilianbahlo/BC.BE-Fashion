@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [warehouse-shipment]
 /// Modules: 
 /// </summary>
@@ -6,6 +6,9 @@ codeunit 5079398 "BET FN Whse Post Shpt Flags"
 {
     SingleInstance = true;
     Access = Public;
+    Permissions = tabledata "Posted Whse. Shipment Header" = rid,
+                      tabledata "Sales Header" = rid,
+                      tabledata "Sales Invoice Header" = rid;
 
     /// <summary>
     /// ClearBufferAndFlags.

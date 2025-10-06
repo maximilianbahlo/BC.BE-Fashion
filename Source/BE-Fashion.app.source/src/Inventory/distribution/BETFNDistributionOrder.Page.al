@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [distribution]
 /// Modules: 
 /// </summary>
@@ -13,6 +13,8 @@ page 5079293 "BET FN Distribution Order"
     UsageCategory = None;
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Distribution Line Sale" = r,
+                      tabledata "Sales Header" = r;
 
     layout
     {

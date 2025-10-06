@@ -1,4 +1,4 @@
-page 5581068 "BET FN Package Pre. Matrix"
+﻿page 5581068 "BET FN Package Pre. Matrix"
 {
     Caption = 'Package Preacquisition Matrix';
     PageType = Worksheet;
@@ -9,6 +9,13 @@ page 5581068 "BET FN Package Pre. Matrix"
     ApplicationArea = All;
     UsageCategory = None;
     Extensible = true;
+    Permissions = tabledata "BET FN Package Pre. Int. P." = r,
+                      tabledata "BET FN Package Pre. Variant" = r,
+                      tabledata "BET FN Package Preacqu. Header" = r,
+                      tabledata "BET FN Package Preacqu. Line" = r,
+                      tabledata "BET FN Package Preacqu. Lot" = r,
+                      tabledata "BET FN Package Preacqu. Unit" = r,
+                      tabledata "BET FN Size Runs Total" = r;
 
     layout
     {

@@ -1,9 +1,37 @@
-/// <summary>
+﻿/// <summary>
 /// [edi]
 /// Modules: 
 /// </summary>
 codeunit 5079468 "BET FN IN INVOIC Mgt"
 {
+    Permissions = tabledata "BET FN Collective Inv Lt Ln" = rm,
+                      tabledata "BET FN EDI Charge Sign" = r,
+                      tabledata "BET FN EDI Error Codes Setup" = r,
+                      tabledata "BET FN EDI Event Journal" = r,
+                      tabledata "BET FN EDI Export Entry" = r,
+                      tabledata "BET FN EDI Export Handler" = r,
+                      tabledata "BET FN EDI Partner" = r,
+                      tabledata "BET FN EDI Setup" = r,
+                      tabledata "BET FN IN INVOIC Header" = rmi,
+                      tabledata "BET FN IN INVOIC Header Ext" = ri,
+                      tabledata "BET FN IN INVOIC Line" = rim,
+                      tabledata "BET FN OUT SLSRPT Header" = r,
+                      tabledata "Currency" = r,
+                      tabledata "Customer" = r,
+                      tabledata "General Ledger Setup" = r,
+                      tabledata "Item" = r,
+                      tabledata "Item Reference" = r,
+                      tabledata "Item Variant" = r,
+                      tabledata "Purch. Cr. Memo Hdr." = r,
+                      tabledata "Purch. Inv. Header" = r,
+                      tabledata "Purch. Rcpt. Line" = r,
+                      tabledata "Purchase Header" = rmid,
+                      tabledata "Purchase Line" = rmid,
+                      tabledata "Purchases & Payables Setup" = r,
+                      tabledata "Return Shipment Line" = r,
+                      tabledata "Sales Cr.Memo Header" = r,
+                      tabledata "Sales Invoice Header" = r,
+                      tabledata "Vendor" = r;
     Access = Public;
 
     trigger OnRun()

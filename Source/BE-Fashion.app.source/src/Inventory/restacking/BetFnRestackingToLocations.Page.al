@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [restacking]
 /// </summary>
 page 5594119 "BET FN Restacking To-Locations"
@@ -8,6 +8,7 @@ page 5594119 "BET FN Restacking To-Locations"
     SourceTable = "BET FN Restacking To-Loc.";
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Restacking Header" = r;
 
     layout
     {

@@ -1,10 +1,11 @@
-/// <summary>
+﻿/// <summary>
 /// [cronus-object-functions]
 /// Modules: 
 /// </summary>
 codeunit 5079340 "BET FN Trans Ord Post Shpt Fct"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Fashion Setup" = r;
 
     /// <summary>
     /// Run Codeunit "TransferOrder-Post Shipment" without commits

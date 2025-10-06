@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [calculation]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,15 @@ table 5138666 "BET FN Calculation Header"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Calcu BOM" = rd,
+                      tabledata "BET FN Calculation Header" = r,
+                      tabledata "BET FN Calculation Line" = rmd,
+                      tabledata "BET FN Colour" = r,
+                      tabledata "BET FN Material" = r,
+                      tabledata "BET FN PDM Setup" = r,
+                      tabledata "Country/Region" = r,
+                      tabledata "Shipment Method" = r,
+                      tabledata "Vendor" = r;
 
     fields
     {

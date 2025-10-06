@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// 
 /// Modules: [scancheck] [pmde]
 /// </summary>
@@ -12,6 +12,11 @@ page 5407685 "BET FN Scan Check Brick"
     UsageCategory = None;
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Scan Check Header" = rm,
+                      tabledata "BET FN Scan Check Line" = r,
+                      tabledata "BET FN Scan Check Source Table" = r,
+                      tabledata "Purchase Header" = r,
+                      tabledata "Warehouse Receipt Header" = r;
 
     layout
     {

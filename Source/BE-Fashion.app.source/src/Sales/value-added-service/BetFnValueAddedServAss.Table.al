@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [value-added-services]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,8 @@ table 5594071 "BET FN Value Added Serv. Ass."
     DrillDownPageId = "BET FN Value Added Serv. Ass.";
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Value Added Serv. Ass." = r,
+                      tabledata "BET FN Value Added Service" = r;
 
     fields
     {

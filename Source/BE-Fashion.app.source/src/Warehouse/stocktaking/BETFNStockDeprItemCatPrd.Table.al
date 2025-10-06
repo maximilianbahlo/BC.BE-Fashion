@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// 
 /// 
 /// Modules: [stocktaking]
@@ -13,6 +13,11 @@ table 5079351 "BET FN Stock Depr Item Cat Prd"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Season" = r,
+                      tabledata "BET FN Stock Depr Age Group" = r,
+                      tabledata "BET FN Stock Depr Item Cat" = r,
+                      tabledata "BET FN Stocktaking Depr" = r,
+                      tabledata "BET FN Stocktaking Depr Invt" = rm;
 
     fields
     {

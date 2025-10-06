@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [restacking]
 /// </summary>
 page 5594123 "BET FN Restacking Inbound Sub"
@@ -9,6 +9,7 @@ page 5594123 "BET FN Restacking Inbound Sub"
     SourceTable = "BET FN Restacking Inbound";
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Restacking Inbound" = rm;
 
     layout
     {

@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [nos]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,15 @@ report 5079395 "BET FN NOS Order Matrix"
 
     Caption = 'NOS Order Matrix';
     Extensible = true;
+    Permissions = tabledata "BET FN Sizes Assigned" = r,
+                      tabledata "Company Information" = r,
+                      tabledata "Item" = r,
+                      tabledata "Payment Method" = r,
+                      tabledata "Purchase Header" = rm,
+                      tabledata "Purchase Line" = r,
+                      tabledata "Salesperson/Purchaser" = r,
+                      tabledata "Shipment Method" = r,
+                      tabledata "Vendor" = r;
 
     dataset
     {

@@ -1,6 +1,8 @@
-codeunit 5232618 "BET FN Paym. M. Appl. Impl." implements "BET FN Consignment Cleanup"
+﻿codeunit 5232618 "BET FN Paym. M. Appl. Impl." implements "BET FN Consignment Cleanup"
 {
     Access = Internal;
+    Permissions = tabledata "BET FN Fashion Setup" = r;
+
     trigger OnRun()
     begin
     end;

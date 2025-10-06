@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [item-request]
 /// Modules: 
 /// </summary>
@@ -10,6 +10,13 @@ table 5079283 "BET FN Item Request Header"
     LookupPageId = "BET FN Item Requests";
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Item Request Line" = rmd,
+                      tabledata "BET FN Item Request Setup" = r,
+                      tabledata "BET FN Trans Order Rejection" = rd,
+                      tabledata "Contact" = r,
+                      tabledata "Post Code" = r,
+                      tabledata "Transfer Line" = r,
+                      tabledata "Warehouse Employee" = r;
 
     fields
     {

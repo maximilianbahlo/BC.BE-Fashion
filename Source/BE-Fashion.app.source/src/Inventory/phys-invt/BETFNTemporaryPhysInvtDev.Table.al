@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [phys-invt]
 /// Modules: 
 /// </summary>
@@ -9,6 +9,8 @@ table 5407534 "BET FN Temporary Phys Invt Dev"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "Phys. Invt. Order Header" = r,
+                      tabledata "Pstd. Phys. Invt. Order Hdr" = r;
 
     fields
     {

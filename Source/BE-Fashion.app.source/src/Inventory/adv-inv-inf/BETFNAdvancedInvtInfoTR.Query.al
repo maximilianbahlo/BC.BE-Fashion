@@ -10,6 +10,7 @@ query 5407634 "BET FN Advanced Invt Info TR"
     Caption = 'Advanced Inv. Information Transfer';
     Access = Public;
     OrderBy = ascending(Shipment_Date), ascending(Document_No);
+    Permissions = tabledata "Transfer Line" = r;
 
     elements
     {

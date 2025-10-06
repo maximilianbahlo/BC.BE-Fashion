@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [pdm]
 /// Modules: 
 /// </summary>
@@ -11,6 +11,8 @@ page 5079218 "BET FN Bundle Line"
     PageType = Worksheet;
     SourceTable = "BET FN Bundle Line";
     Extensible = true;
+    Permissions = tabledata "BET FN Bundle Line" = r,
+                      tabledata "Item Variant" = r;
 
     layout
     {

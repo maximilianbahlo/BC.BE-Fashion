@@ -1,4 +1,4 @@
-report 5079207 "BET FN Package Archive List"
+﻿report 5079207 "BET FN Package Archive List"
 {
     ApplicationArea = All;
     UsageCategory = ReportsAndAnalysis;
@@ -8,6 +8,19 @@ report 5079207 "BET FN Package Archive List"
     Caption = 'Package Archive List';
     PreviewMode = PrintLayout;
     Extensible = true;
+    Permissions = tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN Package Header Archive" = r,
+                      tabledata "BET FN Package Line Archive" = rimd,
+                      tabledata "BET FN Print Matrix Cntr Ent" = rd,
+                      tabledata "BET FN Print Matrix Container" = rd,
+                      tabledata "BET FN Sizes Assigned" = r,
+                      tabledata "Company Information" = r,
+                      tabledata "Customer" = r,
+                      tabledata "Item" = r,
+                      tabledata "Posted Whse. Shipment Header" = r,
+                      tabledata "Posted Whse. Shipment Line" = r,
+                      tabledata "Sales & Receivables Setup" = r,
+                      tabledata "Tenant Media" = rd;
 
     dataset
     {

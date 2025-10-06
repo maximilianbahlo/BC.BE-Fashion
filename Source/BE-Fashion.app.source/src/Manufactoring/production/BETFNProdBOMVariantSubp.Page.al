@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [production]
 /// Modules: 
 /// </summary>
@@ -18,6 +18,9 @@ page 5079429 "BET FN Prod BOM Variant Subp"
     SourceTable = "Production BOM Line";
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "Item" = r,
+                      tabledata "Production BOM Comment Line" = r,
+                      tabledata "Production BOM Header" = r;
 
     layout
     {

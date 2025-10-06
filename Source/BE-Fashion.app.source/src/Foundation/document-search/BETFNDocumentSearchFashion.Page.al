@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [document-search]
 /// Modules: 
 /// </summary>
@@ -16,6 +16,26 @@ page 5407525 "BET FN Document Search Fashion"
     SourceTable = "BET FN Document Search";
     SourceTableTemporary = true;
     Extensible = true;
+    Permissions = tabledata "BET FN Advice Header" = r,
+                      tabledata "BET FN Document Search" = rid,
+                      tabledata "BET FN Package Header Archive" = r,
+                      tabledata "BET FN Posted Advice Header" = r,
+                      tabledata "Posted Whse. Receipt Header" = r,
+                      tabledata "Posted Whse. Shipment Header" = r,
+                      tabledata "Purch. Cr. Memo Hdr." = r,
+                      tabledata "Purch. Inv. Header" = r,
+                      tabledata "Purch. Rcpt. Header" = r,
+                      tabledata "Purchase Header" = r,
+                      tabledata "Purchase Header Archive" = r,
+                      tabledata "Return Receipt Header" = r,
+                      tabledata "Return Shipment Header" = r,
+                      tabledata "Sales Cr.Memo Header" = r,
+                      tabledata "Sales Header" = r,
+                      tabledata "Sales Header Archive" = r,
+                      tabledata "Sales Invoice Header" = r,
+                      tabledata "Sales Shipment Header" = r,
+                      tabledata "Warehouse Receipt Header" = r,
+                      tabledata "Warehouse Shipment Header" = r;
 
     layout
     {

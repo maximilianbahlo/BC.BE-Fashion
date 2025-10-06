@@ -1,10 +1,17 @@
-/// <summary>
+﻿/// <summary>
 /// [cronus-object-functions]
 /// Modules: 
 /// </summary>
 codeunit 5138687 "BET FN Copy Document Mgt Funcs"
 {
     Access = Public;
+    Permissions = tabledata "Sales Comment Line" = ri,
+                      tabledata "Transfer Header" = rm,
+                      tabledata "Transfer Line" = rid,
+                      tabledata "Transfer Receipt Header" = r,
+                      tabledata "Transfer Receipt Line" = r,
+                      tabledata "Transfer Shipment Header" = r,
+                      tabledata "Transfer Shipment Line" = r;
 
     var
         TransferOldExtLines: Codeunit "Transfer Old Ext. Text Lines";

@@ -1,7 +1,9 @@
-codeunit 5079314 "BET FN Storage Type Upgrade"
+﻿codeunit 5079314 "BET FN Storage Type Upgrade"
 {
     Subtype = Upgrade;
     Access = Public;
+    Permissions = tabledata "BET FN Fashion Doc Typ Assgd" = rm,
+                      tabledata "BET FN Fashion Document" = rm;
 
     trigger OnUpgradePerCompany()
     var

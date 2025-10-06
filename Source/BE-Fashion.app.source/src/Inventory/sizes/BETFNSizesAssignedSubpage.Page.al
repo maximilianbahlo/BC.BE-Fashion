@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [fn-core]
 /// Modules: 
 /// </summary>
@@ -9,6 +9,7 @@ page 5079209 "BET FN Sizes Assigned Subpage"
     SourceTable = "BET FN Sizes Assigned";
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Size Runs Total" = r;
 
     layout
     {

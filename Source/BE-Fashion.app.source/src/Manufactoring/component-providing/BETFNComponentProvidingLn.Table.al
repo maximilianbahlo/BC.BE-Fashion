@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [component-providing]
 /// Modules: 
 /// </summary>
@@ -11,6 +11,11 @@ table 5407833 "BET FN Component Providing Ln"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Colours Assigned" = r,
+                      tabledata "BET FN Component Prov Dtl Ln" = rd,
+                      tabledata "BET FN Component Providing Hdr" = r,
+                      tabledata "Item" = r,
+                      tabledata "Item Variant" = r;
 
     fields
     {

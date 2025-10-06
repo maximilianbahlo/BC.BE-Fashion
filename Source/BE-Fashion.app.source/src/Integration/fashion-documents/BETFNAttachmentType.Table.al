@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// This table stores the attachment type.
 /// 
 /// Modules: [fashion-documents]
@@ -11,6 +11,7 @@ table 5138719 "BET FN Attachment Type"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Fashion Doc Typ Assgd" = r;
 
     fields
     {

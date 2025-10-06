@@ -5,6 +5,11 @@ query 5594137 "BET FN EDS Purch. Cr. Memos"
 {
     // version FN,EDS
     Access = Public;
+    Permissions = tabledata "Purchase Line" = r,
+                  tabledata Item = r,
+                  tabledata "BET FN Colours Assigned" = r,
+                  tabledata Location = r,
+                  tabledata "Item Category" = r;
 
     elements
     {

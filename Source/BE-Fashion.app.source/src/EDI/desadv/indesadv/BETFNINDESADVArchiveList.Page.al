@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [edi]
 /// Modules: 
 /// </summary>
@@ -16,6 +16,7 @@ page 5079433 "BET FN IN DESADV Archive List"
     SourceTable = "BET FN IN DESADV Header Arch";
     UsageCategory = History;
     Extensible = true;
+    Permissions = tabledata "Posted Whse. Receipt Header" = r;
 
     layout
     {

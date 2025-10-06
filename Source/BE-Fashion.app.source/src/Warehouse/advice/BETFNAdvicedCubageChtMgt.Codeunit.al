@@ -1,10 +1,13 @@
-/// <summary>
+﻿/// <summary>
 /// [advice]
 /// Modules: 
 /// </summary>
 codeunit 5407514 "BET FN Adviced Cubage Cht Mgt"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Advice Header" = r,
+                      tabledata "BET FN User Chart Period Setup" = r,
+                      tabledata "Transport Method" = ri;
 
     var
         UserChartPeriodSetup_GT: Record "BET FN User Chart Period Setup";

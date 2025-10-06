@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [phys-invt]
 /// Modules: 
 /// </summary>
@@ -10,6 +10,10 @@ page 5079309 "BET FN Phys Invt Rcdg Barc"
     UsageCategory = None;
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Stock Shlf Prot Ent" = r,
+                      tabledata "Item Journal Line" = r,
+                      tabledata "Location" = r,
+                      tabledata "Phys. Invt. Record Line" = r;
 
     layout
     {

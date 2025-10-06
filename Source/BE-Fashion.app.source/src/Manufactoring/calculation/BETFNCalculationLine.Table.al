@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [calculation]
 /// Modules: 
 /// </summary>
@@ -10,6 +10,7 @@ table 5138667 "BET FN Calculation Line"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Calculation Line" = r;
 
     fields
     {

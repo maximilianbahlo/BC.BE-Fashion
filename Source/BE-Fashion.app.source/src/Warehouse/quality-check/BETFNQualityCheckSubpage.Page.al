@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [quality-check]
 /// Modules: 
 /// </summary>
@@ -13,6 +13,7 @@ page 5232672 "BET FN Quality Check Subpage"
     SourceTable = "BET FN Quality Check Line";
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Quality Check Header" = r;
 
     layout
     {

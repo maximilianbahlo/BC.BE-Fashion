@@ -1,10 +1,17 @@
-/// <summary>
+﻿/// <summary>
 /// [cronus-object-functions]
 /// Modules: 
 /// </summary>
 codeunit 5079442 "BET FN Regd WhseActivReq Funcs"
 {
     Access = Public;
+    Permissions = tabledata "BET FN BE Warehouse Setup" = r,
+                      tabledata "BET FN Regd Whse Activ Rqst" = ri,
+                      tabledata "BET FN Warehouse Activity Rqst" = r,
+                      tabledata "Registered Invt. Movement Hdr." = r,
+                      tabledata "Registered Invt. Movement Line" = r,
+                      tabledata "Registered Whse. Activity Line" = r,
+                      tabledata "Registered Whse. Activity Hdr." = r;
 
     /// <summary>
     /// InsertRegistWhseActivityRequest.

@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [cronus-object-functions]
 /// SKe 07.08.2019 - erstellt.
 /// SKe 20.08.2021 - V16 price calculation.
@@ -6,6 +6,10 @@
 codeunit 5232575 "BET FN Purchase Pr Calc Funcs"
 {
     Access = Public;
+    Permissions = tabledata "Item" = r,
+                      tabledata "Item Variant" = r,
+                      tabledata "Purchase Header" = r,
+                      tabledata "Purchase Line" = r;
 
     var
         PurchHeader_GT: Record "Purchase Header";

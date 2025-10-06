@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [collection]
 /// Modules: 
 /// </summary>
@@ -11,6 +11,10 @@ page 5079439 "BET FN Employees To Do List"
     SourceTable = "Salesperson/Purchaser";
     UsageCategory = Tasks;
     Extensible = true;
+    Permissions = tabledata "BET FN Model Procedure Line" = r,
+                      tabledata "Date" = r,
+                      tabledata "Salesperson/Purchaser" = r;
+
     ObsoleteState = Pending;
     ObsoleteReason = '#37157 Pending - Moved to "BET FN Employees To Do List"';
     ObsoleteTag = '26.0';

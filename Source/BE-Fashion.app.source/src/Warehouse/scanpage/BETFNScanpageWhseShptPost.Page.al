@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [scanpage]
 /// Modules: 
 /// </summary>
@@ -8,6 +8,7 @@ page 5407516 "BET FN Scanpage Whse Shpt Post"
     PageType = CardPart;
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "Warehouse Shipment Header" = r;
 
     layout
     {

@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// 
 /// 
 /// Modules: [production]
@@ -16,6 +16,9 @@ page 5079419 "BET FN Prod BOM Size Matrix"
     SourceTableTemporary = true;
     UsageCategory = None;
     ApplicationArea = All;
+    Permissions = tabledata "BET FN Prod BOM Mtx Buf" = rmd,
+                      tabledata "Item" = r,
+                      tabledata "Production BOM Header" = r;
 
     layout
     {

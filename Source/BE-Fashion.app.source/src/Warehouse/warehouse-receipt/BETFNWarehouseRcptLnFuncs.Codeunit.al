@@ -1,10 +1,20 @@
-/// <summary>
+﻿/// <summary>
 /// [warehouse-receipt]
 /// Modules: 
 /// </summary>
 codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Advice Line" = r,
+                      tabledata "BET FN Colours Assigned" = r,
+                      tabledata "BET FN Size Runs Assigned" = r,
+                      tabledata "BET FN Sizes Assigned" = r,
+                      tabledata "Currency Exchange Rate" = r,
+                      tabledata "Item" = r,
+                      tabledata "Item Variant" = r,
+                      tabledata "Purchase Header" = rm,
+                      tabledata "Purchase Line" = rm,
+                      tabledata "Warehouse Receipt Header" = rm;
 
     /// <summary>
     /// FillFNFieldsInSalesLine2ReceiptLine.

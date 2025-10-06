@@ -49,7 +49,9 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
                     PurchaseHeaderFunctions_LC.CalculateReduce_FN(Rec);
                     //  Validate("Buy-from Vendor No.");
                 end else
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
                     if SupplierCondition_LT.Get(SupplierCondition_LT.Type::Vendor, "Buy-from Vendor No.", "BET FN Supplier Condition") then begin
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
                         if SupplierCondition_LT."Payment Terms Code" <> '' then  // USC 17.07.14
                             Validate("Payment Terms Code", SupplierCondition_LT."Payment Terms Code");
                         if SupplierCondition_LT."Valuta Days" <> 0 then  // USC 17.07.14
@@ -375,7 +377,9 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
                     "BET FN Exit Point" := '';
                     Clear("Lead Time Calculation");
                 end else begin
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
                     ShippingAgentServices_LT.Get("BET FN Shipping Agent Code", "BET FN Shipping Agt Serv Code");
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
                     "Lead Time Calculation" := ShippingAgentServices_LT."Shipping Time";
                 end;
                 Validate("Lead Time Calculation");

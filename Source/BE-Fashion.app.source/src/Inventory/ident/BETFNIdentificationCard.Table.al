@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [ident]
 /// Modules: 
 /// </summary>
@@ -13,6 +13,17 @@ table 5079201 "BET FN Identification Card"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Identification Card" = rm,
+                      tabledata "BET FN Price Mgt Detail Line" = rd,
+                      tabledata "Item" = r,
+                      tabledata "Item Entry Relation" = r,
+                      tabledata "Item Journal Line" = r,
+                      tabledata "Item Ledger Entry" = r,
+                      tabledata "Location" = r,
+                      tabledata "Purch. Inv. Header" = r,
+                      tabledata "Reservation Entry" = r,
+                      tabledata "Tracking Specification" = r,
+                      tabledata "Value Entry" = r;
 
     fields
     {

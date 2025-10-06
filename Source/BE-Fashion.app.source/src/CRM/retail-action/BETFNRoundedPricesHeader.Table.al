@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [retail-action]
 /// Modules: 
 /// </summary>
@@ -11,6 +11,9 @@ table 5079235 "BET FN Rounded Prices Header"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Rounded Prices Header" = r,
+                      tabledata "BET FN Rounded Prices Line" = rd,
+                      tabledata "Currency" = r;
 
     fields
     {

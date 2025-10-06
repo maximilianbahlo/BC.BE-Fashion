@@ -9,6 +9,7 @@ report 5079300 "BET FN Set Item Filter"
     Caption = 'Set Item Filter';
     ProcessingOnly = true;
     Extensible = true;
+    Permissions = tabledata Item = r;
 
     dataset
     {

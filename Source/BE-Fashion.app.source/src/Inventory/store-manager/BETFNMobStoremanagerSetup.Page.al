@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [store-manager]
 /// Modules: 
 /// </summary>
@@ -10,6 +10,7 @@ page 5407542 "BET FN Mob Storemanager Setup"
     SourceTable = "BET FN Mob Storemanager Setup";
     Caption = 'Mobile Storemanager Setup';
     Extensible = true;
+    Permissions = tabledata "Job Queue Entry" = r;
 
     layout
     {

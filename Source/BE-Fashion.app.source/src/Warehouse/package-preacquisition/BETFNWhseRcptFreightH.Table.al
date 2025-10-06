@@ -1,4 +1,4 @@
-table 5581074 "BET FN Whse. Rcpt. Freight H."
+﻿table 5581074 "BET FN Whse. Rcpt. Freight H."
 {
     Caption = 'Warehouse Receipt Freight Header';
     DataClassification = CustomerContent;
@@ -6,6 +6,10 @@ table 5581074 "BET FN Whse. Rcpt. Freight H."
     LookupPageId = "BET FN Whse. Rcpt. Fr. Lists";
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Package Pre. Setup" = r,
+                      tabledata "BET FN Whse. Rcpt. Freight L." = rd,
+                      tabledata "User Setup" = r,
+                      tabledata "Vendor" = r;
 
     fields
     {

@@ -1,9 +1,10 @@
-/// <summary>
+﻿/// <summary>
 /// Codeunit BET FN Post Consumptions NAS (ID 5079391).
 /// </summary>
 codeunit 5079391 "BET FN Post Consumptions NAS"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Post Consumptions" = rm;
 
     var
         ReceiptNoGlobal: Code[20];

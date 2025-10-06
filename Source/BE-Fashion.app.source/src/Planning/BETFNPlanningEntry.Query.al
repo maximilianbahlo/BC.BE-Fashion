@@ -5,6 +5,7 @@
 query 5138632 "BET FN Planning Entry"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Planning Entry (DWH)" = r;
 
     elements
     {

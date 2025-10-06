@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [generic-matrix]
 /// Modules: 
 /// </summary>
@@ -11,6 +11,9 @@ page 5232667 "BET FN Generic Matrix"
     SourceTable = "BET FN Generic Matrix";
     SourceTableTemporary = true;
     Extensible = true;
+    Permissions = tabledata "BET FN Generic Matrix" = rmid,
+                      tabledata "BET FN Item Request Header" = ri,
+                      tabledata "BET FN Item Request Line" = rmid;
 
     layout
     {

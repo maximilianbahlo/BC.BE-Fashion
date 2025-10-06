@@ -83,7 +83,9 @@ tableextension 5407841 "BET FN Assembly Header Ext" extends "Assembly Header"
 #pragma warning disable AL0432                    
                     FashionCheckMgt_LC.CheckEANCode("BET FN EAN Code", true);
 #pragma warning restore AL0432                    
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
                     EAN_LT.Get("BET FN EAN Code");
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
                     case EAN_LT."EAN Type" of
                         EAN_LT."EAN Type"::"Item Variant":
                             begin
@@ -120,7 +122,9 @@ tableextension 5407841 "BET FN Assembly Header Ext" extends "Assembly Header"
                     ItemReference.Reset();
                     ItemReference.BETFNSetGTINReferenceTypeFilter();
                     ItemReference.SetRange("Reference No.", Rec."BET FN GTIN Code");
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
                     ItemReference.FindFirst();  // must exist
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
 
                     case ItemReference."Reference Type" of
                         "Item Reference Type"::"BET FN GTIN":
@@ -146,7 +150,9 @@ tableextension 5407841 "BET FN Assembly Header Ext" extends "Assembly Header"
             begin
                 Item_LT.Reset();
                 if ("Item No." <> '') then
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
                     Item_LT.Get("Item No.");
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
                 if Page.RunModal(0, Item_LT) = Action::LookupOK then
                     Validate("BET FN Item No 2", Item_LT."No. 2");
             end;
@@ -160,7 +166,9 @@ tableextension 5407841 "BET FN Assembly Header Ext" extends "Assembly Header"
                     Item_LT.Reset();
                     Item_LT.SetCurrentKey("No. 2");
                     Item_LT.SetRange("No. 2", "BET FN Item No 2");
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
                     if Item_LT.Find('-') and (Item_LT.Next() = 0) then
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
                         Validate("Item No.", Item_LT."No.")
                     else
                         Error(NoIsNotUniqueErr);

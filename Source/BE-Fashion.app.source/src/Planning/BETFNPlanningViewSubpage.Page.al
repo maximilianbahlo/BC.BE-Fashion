@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [planning]
 /// Modules: 
 /// </summary>
@@ -16,6 +16,7 @@ page 5138659 "BET FN Planning View Subpage"
     SourceTableTemporary = true;
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Planning Layout Tmplt" = r;
 
     layout
     {

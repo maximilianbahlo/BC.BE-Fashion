@@ -10,6 +10,7 @@ report 5079339 "BET FN Invt Adjmt Per Item"
     Caption = 'Inventory Adjustment per Item';
     ProcessingOnly = true;
     Extensible = true;
+    Permissions = tabledata Item = r;
 
     dataset
     {

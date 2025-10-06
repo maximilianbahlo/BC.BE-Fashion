@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [item-cost-tracing]
 /// Modules: 
 /// </summary>
@@ -14,6 +14,11 @@ page 5407749 "BET FN Item Cost Tracing"
     SourceTable = "Average Cost Calc. Overview";
     SourceTableTemporary = true;
     Extensible = true;
+    Permissions = tabledata "Average Cost Calc. Overview" = r,
+                      tabledata "Item" = r,
+                      tabledata "Item Application Entry" = r,
+                      tabledata "Item Ledger Entry" = rid,
+                      tabledata "Value Entry" = r;
 
     layout
     {

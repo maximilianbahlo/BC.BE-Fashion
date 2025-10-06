@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// 
 /// 
 /// Modules: [item-avail-matrix]
@@ -16,6 +16,10 @@ page 5232545 "BET FN Item Availability Mtx"
     UsageCategory = ReportsAndAnalysis;
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Colours Assigned" = r,
+                      tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN Size Runs Assigned" = r,
+                      tabledata "BET FN Whole Sale Availability" = rd;
 
     layout
     {

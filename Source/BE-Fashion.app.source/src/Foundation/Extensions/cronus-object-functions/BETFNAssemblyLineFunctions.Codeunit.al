@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [cronus-object-functions]
 /// Codeunit contains functions that are related to codeunit 915 "Assembly Info-Pane Management".
 /// Modules: 
@@ -6,6 +6,15 @@
 codeunit 5079418 "BET FN Assembly Line Functions"
 {
     Access = Public;
+    Permissions = tabledata "Assembly Line" = rmi,
+                      tabledata "BET FN Fashion Setup" = r,
+                      tabledata "Item" = r,
+                      tabledata "Item Reference" = r,
+                      tabledata "Item Variant" = r,
+                      tabledata "Production BOM Header" = r,
+                      tabledata "Production BOM Line" = r,
+                      tabledata "Purchase Line" = r,
+                      tabledata "Sales & Receivables Setup" = r;
 
     /// <summary>
     /// Check the unit cost for an assembly header.

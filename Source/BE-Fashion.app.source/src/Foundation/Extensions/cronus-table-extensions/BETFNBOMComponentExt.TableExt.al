@@ -111,7 +111,9 @@ tableextension 5407846 "BET FN BOM Component Ext" extends "BOM Component"
             begin
                 Item_LT.Reset();
                 if ("No." <> '') then
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
                     Item_LT.Get("No.");
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
                 if Page.RunModal(0, Item_LT) = Action::LookupOK then
                     Validate("BET FN No 2", Item_LT."No. 2");
             end;
@@ -125,7 +127,9 @@ tableextension 5407846 "BET FN BOM Component Ext" extends "BOM Component"
                     Item_LT.Reset();
                     Item_LT.SetCurrentKey("No. 2");
                     Item_LT.SetRange("No. 2", "BET FN No 2");
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
                     if Item_LT.Find('-') and (Item_LT.Next() = 0) then
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
                         Validate("No.", Item_LT."No.")
                     else
                         Error(NoIsNotUniqueErr);
@@ -146,7 +150,9 @@ tableextension 5407846 "BET FN BOM Component Ext" extends "BOM Component"
             begin
                 Item_LT.Reset();
                 if ("Parent Item No." <> '') then
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
                     Item_LT.Get("No.");
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
                 if Page.RunModal(0, Item_LT) = Action::LookupOK then
                     Validate("BET FN Parent Item No 2", Item_LT."No. 2");
             end;
@@ -160,7 +166,9 @@ tableextension 5407846 "BET FN BOM Component Ext" extends "BOM Component"
                     Item_LT.Reset();
                     Item_LT.SetCurrentKey("No. 2");
                     Item_LT.SetRange("No. 2", "BET FN Parent Item No 2");
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
                     if Item_LT.Find('-') and (Item_LT.Next() = 0) then
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
                         Validate("Parent Item No.", Item_LT."No.")
                     else
                         Error(ParentItemNoIsNotUniqueErr);

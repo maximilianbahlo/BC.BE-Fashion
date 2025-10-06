@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [ingredient]
 /// Modules: 
 /// </summary>
@@ -13,6 +13,10 @@ page 5232585 "BET FN Ingredient List"
     SourceTableView = where("BET FN Ingredient" = const(true));
     UsageCategory = Lists;
     Extensible = true;
+    Permissions = tabledata "BET FN Fashion Dimensions" = r,
+                      tabledata "BET FN Fashion Setup" = r,
+                      tabledata "Item" = r,
+                      tabledata "Item Variant" = r;
 
     layout
     {

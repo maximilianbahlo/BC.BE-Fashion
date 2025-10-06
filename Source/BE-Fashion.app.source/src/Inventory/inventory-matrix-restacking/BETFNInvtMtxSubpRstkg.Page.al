@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [inventory-matrix-restacking]
 /// Modules: 
 /// </summary>
@@ -11,6 +11,15 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
     SourceTableTemporary = true;
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN Inventory Matrix" = r,
+                      tabledata "BET FN Inventory Matrix Rstkg" = r,
+                      tabledata "BET FN Inventory Rstkg Lns" = rmid,
+                      tabledata "BET FN Keep In Stock Qties" = rmi,
+                      tabledata "BET FN Regd Invt Rstkg Lns" = ri,
+                      tabledata "Item" = r,
+                      tabledata "Item Ledger Entry" = r,
+                      tabledata "Item Variant" = r;
 
     layout
     {

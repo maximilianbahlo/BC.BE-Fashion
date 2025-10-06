@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [freight-document]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,9 @@ table 5079493 "BET FN Freight Doc Hdr Arch"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN Freight Doc Hdr Arch" = r,
+                      tabledata "Post Code" = r;
 
     fields
     {

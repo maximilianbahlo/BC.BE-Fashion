@@ -1,10 +1,17 @@
-/// <summary>
+﻿/// <summary>
 /// [cronus-object-functions]
 /// Modules: 
 /// </summary>
 codeunit 5138669 "BET FN Release Sales Doc Funcs"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BOM Component" = r,
+                      tabledata "IC Partner" = r,
+                      tabledata "Location" = r,
+                      tabledata "Sales Header" = m,
+                      tabledata "Sales Line" = rm,
+                      tabledata "Warehouse Shipment Line" = rm;
 
     /// <summary>
     /// GeneralFNChecks.

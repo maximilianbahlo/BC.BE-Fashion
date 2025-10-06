@@ -4,6 +4,7 @@ report 5079214 "BET FN Cons. Cleanup Filter"
     Caption = 'Consignment Cleanup Filter';
     ProcessingOnly = true;
     Extensible = true;
+    Permissions = tabledata Item = r;
 
     dataset
     {

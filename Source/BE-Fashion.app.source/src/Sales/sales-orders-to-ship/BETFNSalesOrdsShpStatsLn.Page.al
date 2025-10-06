@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [sales-orders-to-ship]
 /// Modules: 
 /// </summary>
@@ -14,6 +14,11 @@ page 5232548 "BET FN Sales Ords Shp Stats Ln"
     SourceTable = "BET FN Sales Ords Shp Stats";
     SourceTableView = sorting("Sell-to Customer No.");
     Extensible = true;
+    Permissions = tabledata "BET FN Package Line" = r,
+                      tabledata "BET FN Sales Ords Shp Stats" = rmi,
+                      tabledata "Sales Header" = r,
+                      tabledata "Sales Line" = r,
+                      tabledata "Warehouse Shipment Line" = r;
 
     layout
     {

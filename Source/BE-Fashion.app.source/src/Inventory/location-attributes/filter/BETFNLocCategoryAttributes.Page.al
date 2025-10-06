@@ -1,4 +1,4 @@
-page 5079407 "BET FN Loc Category Attributes"
+﻿page 5079407 "BET FN Loc Category Attributes"
 {
     Caption = 'Location Category Attributes';
     LinksAllowed = false;
@@ -10,6 +10,10 @@ page 5079407 "BET FN Loc Category Attributes"
                       order(ascending);
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Loc Attr Value" = ri,
+                      tabledata "BET FN Loc Attr Value Mapping" = rmid,
+                      tabledata "BET FN Location Attr Category" = r,
+                      tabledata "BET FN Location Attribute" = r;
 
     layout
     {

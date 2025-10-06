@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [inventory-valuation]
 /// Modules:
 /// </summary>
@@ -13,6 +13,8 @@ page 5594081 "BET FN Inventory Val."
     ApplicationArea = All;
     UsageCategory = None;
     Extensible = true;
+    Permissions = tabledata "BET FN Inventory Val. Header" = r,
+                      tabledata "Item Journal Batch" = r;
 
     layout
     {

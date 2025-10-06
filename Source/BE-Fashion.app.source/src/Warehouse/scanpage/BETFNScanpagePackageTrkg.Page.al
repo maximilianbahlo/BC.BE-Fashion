@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [scanpage]
 /// Modules: 
 /// </summary>
@@ -13,6 +13,10 @@ page 5407517 "BET FN Scanpage Package Trkg"
     SourceTableView = where(Number = const(1));
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Package Header" = rm,
+                      tabledata "BET FN Package Line" = r,
+                      tabledata "Customer" = r,
+                      tabledata "Warehouse Shipment Header" = r;
 
     layout
     {

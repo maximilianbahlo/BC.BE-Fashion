@@ -1,10 +1,14 @@
-/// <summary>
+﻿/// <summary>
 /// [phys-invt]
 /// Modules: 
 /// </summary>
 codeunit 5138724 "BET FN Phys Invt Ord Hdr Func"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Fashion Setup" = r,
+                      tabledata "Location" = r,
+                      tabledata "Phys. Invt. Order Header" = r,
+                      tabledata "Warehouse Employee" = r;
 
     procedure FindFirstAllowedRec_FN(var PhysInvtOrderHeader_PT: Record "Phys. Invt. Order Header"; Which_P: Text[1024]): Boolean
     var

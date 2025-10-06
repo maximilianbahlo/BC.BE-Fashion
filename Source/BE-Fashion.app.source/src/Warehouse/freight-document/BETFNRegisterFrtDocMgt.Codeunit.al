@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [freight-document]
 /// Modules: 
 /// </summary>
@@ -6,6 +6,14 @@ codeunit 5407717 "BET FN Register Frt Doc Mgt"
 {
     TableNo = "BET FN Freight Document Header";
     Access = Public;
+    Permissions = tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN Freight Doc Hdr Arch" = ri,
+                      tabledata "BET FN Freight Doc Ln Arch" = rim,
+                      tabledata "BET FN Freight Document Line" = rd,
+                      tabledata "BET FN Freight Document Header" = rmd,
+                      tabledata "Posted Whse. Shipment Header" = r,
+                      tabledata "Warehouse Shipment Header" = rid,
+                      tabledata "Warehouse Shipment Line" = r;
 
     var
         BETFNHelpersGeneral: Codeunit "BET FN Helpers General";

@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// Original Page BET FN Standard Unit Costs (ID 5407611).
 /// Page BET FN Std Unit Costs (ID)
 /// </summary>
@@ -11,6 +11,7 @@ page 5407644 "BET FN Std Unit Costs"
     UsageCategory = Documents;
     DelayedInsert = true;
     Extensible = true;
+    Permissions = tabledata "BET FN Providing Setup" = r;
 
     layout
     {

@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [pmde]
 /// Modules:
 /// </summary>
@@ -16,6 +16,10 @@ page 5407679 "BET FN MDE Pick Whse Activity"
     UsageCategory = None;
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN MDE Process" = r,
+                      tabledata "Item" = r,
+                      tabledata "Warehouse Activity Header" = r,
+                      tabledata "Warehouse Activity Line" = r;
 
     layout
     {

@@ -1,10 +1,13 @@
-/// <summary>
+﻿/// <summary>
 /// [phys-invt]
 /// Modules: 
 /// </summary>
 codeunit 5079231 "BET FN Calc Phys Invt Devs"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Temporary Phys Invt Dev" = r,
+                      tabledata "Phys. Invt. Order Header" = r,
+                      tabledata "Pstd. Phys. Invt. Order Hdr" = r;
 
     procedure GetLastPhysInventoryDate(var TempPhysInventoryDeviances_PTT: Record "BET FN Temporary Phys Invt Dev" temporary; var StartingDate_P: Date; var EndingDate_P: Date)
     var

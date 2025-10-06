@@ -3,6 +3,7 @@ query 5594080 "BET FN Inventory Val."
     // version FN,LB
     Access = Public;
     OrderBy = ascending(ItemNo), ascending(VariantCode);
+    Permissions = tabledata "Value Entry" = r;
 
     elements
     {

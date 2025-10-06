@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [nos]
 /// Modules: 
 /// </summary>
@@ -14,6 +14,9 @@ table 5079395 "BET FN Keep In Stock Qties"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Keep In Stock Qties" = rm,
+                      tabledata "Item" = r,
+                      tabledata "Item Variant" = r;
 
     fields
     {

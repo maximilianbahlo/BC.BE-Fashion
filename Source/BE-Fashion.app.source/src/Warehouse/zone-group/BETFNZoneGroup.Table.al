@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [zone-group]
 /// Modules: 
 /// </summary>
@@ -10,6 +10,7 @@ table 5232654 "BET FN Zone Group"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Zone Assigned" = r;
 
     fields
     {

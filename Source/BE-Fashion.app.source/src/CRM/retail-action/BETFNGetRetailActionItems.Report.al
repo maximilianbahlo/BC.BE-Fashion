@@ -1,15 +1,18 @@
-/// <summary>
+﻿/// <summary>
 /// [retail-action]
 /// Modules: 
 /// </summary>
 report 5407835 "BET FN Get Retail Action Items"
 {
-
     ApplicationArea = All;
     UsageCategory = None;
     Caption = 'Item Action Get Items';
     ProcessingOnly = true;
     Extensible = true;
+    Permissions = tabledata "BET FN Retail Action Assigned" = rid,
+                      tabledata Campaign = r,
+                      tabledata Item = r;
+
 
     dataset
     {

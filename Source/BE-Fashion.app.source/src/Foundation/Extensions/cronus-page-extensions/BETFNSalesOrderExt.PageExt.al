@@ -864,6 +864,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                     var
                         SalesLine: Record "Sales Line";
                     begin
+#pragma warning disable LC0068 // TODO: - refactor Code in PageExtension                        
                         // [licensing]
                         CheckLicence();
 
@@ -876,6 +877,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                                 SalesLine.Modify();
                             until SalesLine.Next() = 0;
                         CurrPage.Update(false);
+#pragma warning restore LC0068 // TODO: - refactor Code in PageExtension                        
                     end;
                 }
                 action("BET FN Quantity To &receive To Zero")
@@ -895,10 +897,14 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                         SalesLine.Reset();
                         SalesLine.SetRange("Document Type", Rec."Document Type");
                         SalesLine.SetRange("Document No.", Rec."No.");
+#pragma warning disable LC0068 // TODO: - refactor Code in PageExtension
                         if SalesLine.FindSet(true) then
+#pragma warning restore LC0068 // TODO: - refactor Code in PageExtension
                             repeat
                                 SalesLine.Validate("Qty. to Ship", 0);
+#pragma warning disable LC0068 // TODO: - refactor Code in PageExtension
                                 SalesLine.Modify();
+#pragma warning restore LC0068 // TODO: - refactor Code in PageExtension
                             until SalesLine.Next() = 0;
                         CurrPage.Update(false);
                     end;
@@ -914,6 +920,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                     var
                         SalesLine: Record "Sales Line";
                     begin
+#pragma warning disable LC0068 // TODO: - refactor Code in PageExtension                        
                         // [licensing]
                         CheckLicence();
 
@@ -925,6 +932,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                                 SalesLine.Validate("Qty. to Invoice", SalesLine."Qty. Shipped Not Invoiced");
                                 SalesLine.Modify();
                             until SalesLine.Next() = 0;
+#pragma warning restore LC0068 // TODO: - refactor Code in PageExtension                            
                     end;
                 }
                 action("BET FN Quantity To i&nvoice = 0")
@@ -938,17 +946,20 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                     var
                         SalesLine: Record "Sales Line";
                     begin
+#pragma warning disable LC0068 // TODO: - refactor Code in PageExtension                          
                         // [licensing]
                         CheckLicence();
 
                         SalesLine.Reset();
                         SalesLine.SetRange("Document Type", Rec."Document Type");
                         SalesLine.SetRange("Document No.", Rec."No.");
+
                         if SalesLine.FindSet(true) then
                             repeat
                                 SalesLine.Validate("Qty. to Invoice", 0);
                                 SalesLine.Modify();
                             until SalesLine.Next() = 0;
+#pragma warning restore LC0068 // TODO: - refactor Code in PageExtension                              
                     end;
                 }
                 action("BET FN Quantity To in&voice = Quantity To Receive")
@@ -968,10 +979,14 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                         SalesLine.Reset();
                         SalesLine.SetRange("Document Type", Rec."Document Type");
                         SalesLine.SetRange("Document No.", Rec."No.");
+#pragma warning disable LC0068 // TODO: - refactor Code in PageExtension                        
                         if SalesLine.FindSet(true) then
+#pragma warning restore LC0068 // TODO: - refactor Code in PageExtension
                             repeat
                                 SalesLine.Validate("Qty. to Invoice", SalesLine."Qty. to Ship");
+#pragma warning disable LC0068 // TODO: - refactor Code in PageExtension                                
                                 SalesLine.Modify();
+#pragma warning restore LC0068 // TODO: - refactor Code in PageExtension
                             until SalesLine.Next() = 0;
                         CurrPage.Update(false);
                     end;
@@ -1138,6 +1153,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
         BETFNValueAddedServicesAssigned: Record "BET FN Value Added Serv. Ass.";
         SalesLine: Record "Sales Line";
     begin
+#pragma warning disable LC0068 // TODO: - refactor Code in PageExtension         
         //Visibility of VAS Factbox for whole order
         BETFNValueAddedServicesAssigned.Reset();
         BETFNValueAddedServicesAssigned.SetRange("Source Table", Database::"Sales Header");
@@ -1161,12 +1177,15 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                 end;
             until SalesLine.Next() = 0;
         VASFactboxVisibleItem := false;
+#pragma warning restore LC0068 // TODO: - refactor Code in PageExtension        
     end;
 
     local procedure SetReceivingAddressFieldsEditable()
     var
         BETFNSalesChannel: Record "BET FN Sales Channel";
     begin
+#pragma warning disable LC0068 // TODO: - refactor Code in PageExtension        
         ReceivingAddressFieldsEditable := BETFNSalesChannel.Get(Rec."BET FN Sales Channel Code") and BETFNSalesChannel."Use Receiving Address";
+#pragma warning restore LC0068 // TODO: - refactor Code in PageExtension
     end;
 }

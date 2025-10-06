@@ -1,6 +1,8 @@
-codeunit 5079333 "BET FN IN PRICAT EDI Msg. Mgt." implements "BET FN IN EDI Message"
+﻿codeunit 5079333 "BET FN IN PRICAT EDI Msg. Mgt." implements "BET FN IN EDI Message"
 {
     Access = Public;
+    Permissions = tabledata "BET FN IN PRICAT Header" = rd,
+                      tabledata "BET FN IN PRICAT Line" = r;
 
     procedure Import(FileName: Text; HideDialog: Boolean)
     var

@@ -1,10 +1,21 @@
-/// <summary>
+﻿/// <summary>
 /// [currency-planning]
 /// Modules: 
 /// </summary>
 codeunit 5079399 "BET FN Currency Plan Mgt"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Advice Line" = r,
+                              tabledata "BET FN Curr Plan Purch Withdr" = ri,
+                              tabledata "BET FN Currency Plan Line" = rmid,
+                              tabledata "BET FN Currency Plan Purchase" = rm,
+                              tabledata "BET FN Currency Plan Header" = rm,
+                              tabledata "BET FN CurrPlanPurchWithdr Ent" = rmid,
+                              tabledata "Currency" = r,
+                              tabledata "Currency Exchange Rate" = r,
+                              tabledata "Purchase Header" = rm,
+                              tabledata "Purchase Line" = rm,
+                              tabledata "Warehouse Request" = rd;
 
     trigger OnRun()
     begin

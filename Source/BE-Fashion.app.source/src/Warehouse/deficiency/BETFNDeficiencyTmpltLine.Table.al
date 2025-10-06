@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [deficiency]
 /// Modules: 
 /// </summary>
@@ -8,6 +8,7 @@ table 5594093 "BET FN Deficiency Tmplt Line"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Deficiency Task" = r;
 
     fields
     {

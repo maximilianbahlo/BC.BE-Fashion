@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// 
 /// Modules: [scancheck] [pmde]
 /// </summary>
@@ -9,6 +9,7 @@ page 5407683 "BET FN Scan Check Sub"
     SourceTable = "BET FN Scan Check Line";
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Scan Check Source Table" = r;
 
     layout
     {

@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [fn-reports]
 /// Modules: 
 /// </summary>
@@ -13,6 +13,26 @@ report 5079402 "BET FN Sales Shipment Fashion"
     Caption = 'Sales - Shipment';
     PreviewMode = PrintLayout;
     Extensible = true;
+    Permissions = tabledata "BET FN Document Footer Setup" = r,
+                      tabledata "BET FN Print Matrix Cntr Ent" = rd,
+                      tabledata "BET FN Print Matrix Container" = rd,
+                      tabledata "BET FN Sizes Assigned" = r,
+                      tabledata "Company Information" = r,
+                      tabledata "Customer" = r,
+                      tabledata "Dimension Set Entry" = r,
+                      tabledata "Item" = r,
+                      tabledata "Item Translation" = r,
+                      tabledata "Posted Assembly Header" = r,
+                      tabledata "Posted Assembly Line" = r,
+                      tabledata "Responsibility Center" = r,
+                      tabledata "Sales & Receivables Setup" = r,
+                      tabledata "Sales Shipment Header" = r,
+                      tabledata "Sales Shipment Line" = r,
+                      tabledata "Sales Comment Line" = r,
+                      tabledata "Salesperson/Purchaser" = r,
+                      tabledata "Tenant Media" = rd,
+                      tabledata "Tracking Specification" = r,
+                      tabledata "Unit of Measure" = r;
 
     dataset
     {

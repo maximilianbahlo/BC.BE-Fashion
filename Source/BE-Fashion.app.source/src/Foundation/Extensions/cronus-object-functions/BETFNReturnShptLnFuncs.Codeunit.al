@@ -1,10 +1,11 @@
-/// <summary>
+﻿/// <summary>
 /// [cronus-object-functions]
 /// Modules: 
 /// </summary>
 codeunit 5232588 "BET FN Return Shpt Ln Funcs"
 {
     Access = Public;
+    Permissions = tabledata "Purchase Header" = r;
 
     /// <summary>
     /// FillFNFieldsFromReturnShipmentLine.

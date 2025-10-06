@@ -1,6 +1,13 @@
-codeunit 5079233 "BET FN Customer Search Mgt."
+﻿codeunit 5079233 "BET FN Customer Search Mgt."
 {
     Access = Public;
+    Permissions = tabledata "BET FN Customer Search" = rid,
+                      tabledata "BET FN Related Items Buffer" = rimd,
+                      tabledata "BET FN Related Sales Order Buf" = rimd,
+                      tabledata "Customer" = r,
+                      tabledata "Sales Header" = r,
+                      tabledata "Sales Invoice Line" = r,
+                      tabledata "Sales Line" = r;
 
     var
         ParaTallSmall_G: Code[10];

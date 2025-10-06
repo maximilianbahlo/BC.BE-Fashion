@@ -8,6 +8,7 @@ query 5407637 "BET FN Advanced Invt Info PRL"
     Caption = 'Advanced Inv. Information Production Consumption';
     Access = Public;
     OrderBy = ascending(Location_Code), ascending(Due_Date), ascending(Prod_Order_No);
+    Permissions = tabledata "Prod. Order Component" = r;
 
     elements
     {

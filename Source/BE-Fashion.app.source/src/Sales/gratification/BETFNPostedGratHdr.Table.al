@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [gratification]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,7 @@ table 5079242 "BET FN Posted Grat Hdr"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Fashion Setup" = r;
 
     fields
     {

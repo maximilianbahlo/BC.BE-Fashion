@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [scenario]
 /// Modules: 
 /// </summary>
@@ -10,6 +10,9 @@ table 5138656 "BET FN Scenario"
     DrillDownPageId = "BET FN Scenario List";
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Scenario Dimension" = rid,
+                      tabledata "BET FN Scenario Dimension Line" = rid,
+                      tabledata "Date" = r;
 
     fields
     {

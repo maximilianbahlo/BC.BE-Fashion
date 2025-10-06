@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [helper]
 /// Modules: 
 /// </summary>
@@ -10,6 +10,7 @@ table 5079406 "BET FN Shipment Date"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Shipment Date" = r;
 
     fields
     {

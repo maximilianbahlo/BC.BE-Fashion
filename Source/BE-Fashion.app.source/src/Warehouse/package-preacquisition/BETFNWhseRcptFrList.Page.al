@@ -1,4 +1,4 @@
-page 5581078 "BET FN Whse. Rcpt. Fr. List"
+﻿page 5581078 "BET FN Whse. Rcpt. Fr. List"
 {
     ApplicationArea = All;
     Caption = 'Whse. Receipt Freight List';
@@ -6,6 +6,7 @@ page 5581078 "BET FN Whse. Rcpt. Fr. List"
     SourceTable = "BET FN Whse. Rcpt. Freight H.";
     UsageCategory = Lists;
     Extensible = true;
+    Permissions = tabledata "User Setup" = r;
 
     layout
     {

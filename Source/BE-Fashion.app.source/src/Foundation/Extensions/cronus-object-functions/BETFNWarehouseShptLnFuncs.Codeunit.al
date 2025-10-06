@@ -1,10 +1,18 @@
-/// <summary>
+﻿/// <summary>
 /// [cronus-object-functions]
 /// Modules: 
 /// </summary>
 codeunit 5138701 "BET FN Warehouse Shpt Ln Funcs"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN Package Line" = rd,
+                      tabledata "Bin" = r,
+                      tabledata "Currency Exchange Rate" = r,
+                      tabledata "General Ledger Setup" = r,
+                      tabledata "Item Variant" = r,
+                      tabledata "Sales Header" = r,
+                      tabledata "Sales Line" = r;
 
     /// <summary>
     /// FillFNFieldsFromSalesLine.

@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [general-sales]
 /// Modules: 
 /// </summary>
@@ -11,6 +11,15 @@ table 5079331 "BET FN Sales Line Matrix"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Colours Assigned" = r,
+                      tabledata "BET FN Lot Header" = r,
+                      tabledata "BET FN Lot Line" = r,
+                      tabledata "BET FN Sales Line Matrix" = rmid,
+                      tabledata "BET FN Size Runs Assigned" = r,
+                      tabledata "BET FN Sizes Assigned" = r,
+                      tabledata "Item Variant" = r,
+                      tabledata "Sales Header" = r,
+                      tabledata "Sales Line" = rmid;
 
     fields
     {

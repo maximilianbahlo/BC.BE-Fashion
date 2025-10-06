@@ -67,7 +67,9 @@ tableextension 5079439 "BET FN Warehouse Shpt Ln Ext" extends "Warehouse Shipmen
 
                 if "BET FN Size" <> '' then begin
                     SizesAss_LT.Reset();
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
                     SizesAss_LT.Get("BET FN Size Run", "BET FN Size");
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
                     "BET FN Size Sequence" := SizesAss_LT.Sequence;
                 end else
                     "BET FN Size Sequence" := 0;
@@ -88,7 +90,9 @@ tableextension 5079439 "BET FN Warehouse Shpt Ln Ext" extends "Warehouse Shipmen
 
                 if "BET FN Colour" <> '' then begin
                     ColAss_LT.Reset();
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
                     ColAss_LT.Get("Item No.", "BET FN Colour");
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
                     "BET FN Colour Description" := ColAss_LT."Colour Description";
                 end else
                     "BET FN Colour Description" := '';
@@ -317,7 +321,9 @@ tableextension 5079439 "BET FN Warehouse Shpt Ln Ext" extends "Warehouse Shipmen
                 Item_LT: Record Item;
             begin
                 Item_LT.Reset();
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
                 Item_LT.Get("Item No.");
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
                 if Page.RunModal(0, Item_LT) = Action::LookupOK then;
             end;
         }

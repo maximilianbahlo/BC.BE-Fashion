@@ -20,6 +20,7 @@ tableextension 5232677 "BET FN Ship To Address Ext" extends "Ship-to Address"
                 DestinationCustomer_LT: Record Customer;
                 CustomerStructureMgt_LC: Codeunit "BET FN Customer Structure Mgt";
             begin
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension                
                 TestField("BET FN Src Shp To Addr Cust No", '');
                 TestField("BET FN Source Ship To Code", '');
                 Modify();
@@ -44,6 +45,7 @@ tableextension 5232677 "BET FN Ship To Address Ext" extends "Ship-to Address"
                         until DestinationCustomer_LT.Next() = 0;
                 end else
                     CustomerStructureMgt_LC.DeleteDCAddress(Rec);
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension                    
             end;
         }
         field(5079201; "BET FN Src Shp To Addr Cust No"; Code[20])

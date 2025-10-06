@@ -1,10 +1,18 @@
-/// <summary>
+﻿/// <summary>
 /// This Codeunit contains various extension functions for price lists.
 /// [fn-core] [price-calculation]
 /// </summary>
 codeunit 5079244 "BET FN Price Calculation Mgt"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Calculation Header" = r,
+                      tabledata "BET FN Calculation Line" = r,
+                      tabledata "BET FN Price Mgt Detail Line" = r,
+                      tabledata "BET FN Price Mgt Header" = r,
+                      tabledata "BET FN Retail Action Assigned" = r,
+                      tabledata "Customer Price Group" = r,
+                      tabledata "Purchase Header" = r,
+                      tabledata "Purchase Line" = r;
 
     // SKe 24.08.2021 - #15228 added calculation.
 

@@ -1,10 +1,16 @@
-/// <summary>
+﻿/// <summary>
 /// [planning]
 /// Modules: 
 /// </summary>
 codeunit 5138642 "BET FN Planning Analysis Mgt"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Planning Ent Info Temp" = rid,
+                      tabledata "BET FN Planning Entry (DWH)" = r,
+                      tabledata "BET FN Planning Level" = r,
+                      tabledata "BET FN Planning Setup" = r,
+                      tabledata "Item Category" = r,
+                      tabledata "Location" = r;
 
     /// <summary>
     /// CreateTempPlanningEntryTable.

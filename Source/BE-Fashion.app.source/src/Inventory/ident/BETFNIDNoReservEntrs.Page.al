@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [ident]
 /// Modules: 
 /// </summary>
@@ -13,6 +13,17 @@ page 5079283 "BET FN ID No Reserv Entrs"
     PageType = List;
     SourceTable = "Reservation Entry";
     Extensible = true;
+    Permissions = tabledata "Item Journal Line" = r,
+                      tabledata "Item Ledger Entry" = r,
+                      tabledata "Planning Component" = r,
+                      tabledata "Prod. Order Component" = r,
+                      tabledata "Prod. Order Line" = r,
+                      tabledata "Purchase Line" = r,
+                      tabledata "Requisition Line" = r,
+                      tabledata "Reservation Entry" = r,
+                      tabledata "Sales Line" = r,
+                      tabledata "Service Line" = r,
+                      tabledata "Transfer Line" = r;
 
     layout
     {

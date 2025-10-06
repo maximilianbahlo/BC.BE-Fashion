@@ -1,6 +1,11 @@
-codeunit 5079484 "BET FN Fashion Dimension Mgt."
+﻿codeunit 5079484 "BET FN Fashion Dimension Mgt."
 {
     Access = Public;
+    Permissions = tabledata "BET FN Fashion Default Dim" = rd,
+                      tabledata "BET FN Fashion Dimensions" = ri,
+                      tabledata "BET FN Fashion Setup" = r,
+                      tabledata "Item" = rm,
+                      tabledata "Item Category" = r;
 
     // Global Variables----------------------------------------------------------------------------------------------------------------------------
     var

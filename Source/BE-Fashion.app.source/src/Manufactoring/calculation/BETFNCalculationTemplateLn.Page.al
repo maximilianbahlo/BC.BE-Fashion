@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [calculation]
 /// Modules: 
 /// </summary>
@@ -11,6 +11,7 @@ page 5138677 "BET FN Calculation Template Ln"
     SourceTable = "BET FN Calculation Template Ln";
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Calculation Tmplt Hdr" = r;
 
     layout
     {

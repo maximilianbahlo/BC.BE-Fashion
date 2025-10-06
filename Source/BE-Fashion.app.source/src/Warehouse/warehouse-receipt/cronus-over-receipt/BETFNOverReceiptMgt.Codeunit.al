@@ -1,6 +1,12 @@
-codeunit 5079446 "BET FN Over-Receipt Mgt."
+﻿codeunit 5079446 "BET FN Over-Receipt Mgt."
 {
+
+
     Access = Public;
+    Permissions = tabledata "BET FN Fashion Setup" = r,
+                      tabledata "Over-Receipt Code" = r,
+                      tabledata "Purchase Line" = rm,
+                      tabledata "Warehouse Receipt Line" = rm;
 
     trigger OnRun()
     begin

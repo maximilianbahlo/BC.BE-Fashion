@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [fn-core]
 /// Modules: 
 /// </summary>
@@ -14,6 +14,8 @@ page 5079232 "BET FN Material Picture Part"
     SourceTable = "BET FN Material";
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "Tenant Media" = rd,
+                      tabledata "User Setup" = r;
 
     layout
     {

@@ -1,6 +1,7 @@
 query 5594062 "BET FN Package Per Date"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Package Line" = r;
 
     elements
     {

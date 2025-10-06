@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// 
 /// Modules: [general-purchase]
 /// </summary>
@@ -13,6 +13,15 @@ page 5232542 "BET FN Purchase Lines Selctn"
     SourceTable = "Purchase Line";
     UsageCategory = ReportsAndAnalysis;
     Extensible = true;
+    Permissions = tabledata "BET FN Brands Assigned" = r,
+                      tabledata "Currency" = r,
+                      tabledata "Item" = r,
+                      tabledata "Location" = r,
+                      tabledata "Purchase Header" = r,
+                      tabledata "Purchase Line" = rmi,
+                      tabledata "Warehouse Receipt Header" = rm,
+                      tabledata "Warehouse Receipt Line" = rd,
+                      tabledata "Warehouse Request" = r;
 
     layout
     {

@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [order-proposal]
 /// Modules: 
 /// </summary>
@@ -11,6 +11,7 @@ table 5232711 "BET FN Order Proposal Line"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Order Proposal Line" = rmd;
 
     fields
     {

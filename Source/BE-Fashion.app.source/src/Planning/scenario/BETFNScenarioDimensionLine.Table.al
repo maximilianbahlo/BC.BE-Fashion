@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [scenario]
 /// Modules: 
 /// </summary>
@@ -10,6 +10,8 @@ table 5138658 "BET FN Scenario Dimension Line"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Scenario Dimension" = r,
+                      tabledata "BET FN Scenario Dimension Line" = rm;
 
     fields
     {

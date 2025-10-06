@@ -1,10 +1,11 @@
-/// <summary>
+﻿/// <summary>
 /// [chart]
 /// Modules: 
 /// </summary>
 codeunit 5407511 "BET FN Top Ten Items Chart Mgt"
 {
     Access = Public;
+    Permissions = tabledata "Item" = r;
 
     var
         AllOtherItemsTxt: Label 'All Other Customers';

@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [calculation]
 /// Modules: 
 /// </summary>
@@ -14,6 +14,11 @@ page 5138673 "BET FN Calculation"
     SourceTableView = sorting("Item No.", Season);
     UsageCategory = None;
     Extensible = true;
+    Permissions = tabledata "BET FN Calculation Header" = r,
+                      tabledata "BET FN Calculation Tmplt Hdr" = r,
+                      tabledata "Item" = r,
+                      tabledata "User" = r,
+                      tabledata "Vendor" = r;
 
     layout
     {

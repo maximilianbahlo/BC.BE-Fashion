@@ -1,4 +1,4 @@
-namespace BeTerna.Fashion.Inventory.Lot.Document;
+﻿namespace BeTerna.Fashion.Inventory.Lot.Document;
 
 table 5232560 "Default Lot Detail Line"
 {
@@ -6,6 +6,7 @@ table 5232560 "Default Lot Detail Line"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Sizes Assigned" = r;
 
     fields
     {

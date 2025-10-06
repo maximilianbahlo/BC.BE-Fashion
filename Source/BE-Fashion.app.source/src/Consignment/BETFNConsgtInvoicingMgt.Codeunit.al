@@ -1,9 +1,15 @@
-/// <summary>
+﻿/// <summary>
 /// Codeunit BET FN Consgt. Invoicing Mgt (ID 5079337) implements Interface BET FN Consignment Invoicing.
 /// </summary>
 codeunit 5079337 "BET FN Consgt. Invoicing Mgt" implements "BET FN Consignment Invoicing"
 {
     Access = Public;
+    Permissions = tabledata "BET FN EDI Export Entry" = r,
+                      tabledata "BET FN Item Ledger Entry Temp" = rmid,
+                      tabledata "Item Application Entry" = r,
+                      tabledata "Item Ledger Entry" = r,
+                      tabledata "Purch. Rcpt. Line" = r,
+                      tabledata "Return Shipment Line" = r;
 
     /// <summary>
     /// FindPurchRcptLinesFromEDIExportEntry.

@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// Original Table BET FN Standard Unit Cost (ID 5079356)
 /// Table BET FN Std Unit Cost (ID 5079428)
 /// </summary>
@@ -10,6 +10,8 @@ table 5079428 "BET FN Std Unit Cost"
     DrillDownPageId = "BET FN Std Unit Costs";
     Extensible = true;
     Access = Public;
+    Permissions = tabledata "BET FN Std Unit Cost" = r,
+                      tabledata "Item Variant" = r;
 
     fields
     {

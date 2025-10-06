@@ -1,7 +1,13 @@
-codeunit 5232623 "BET FN OUT INVRPT EDI Msg." implements "BET FN OUT EDI Message"
+﻿codeunit 5232623 "BET FN OUT INVRPT EDI Msg." implements "BET FN OUT EDI Message"
 {
     Access = Internal;
     TableNo = "BET FN EDI Export Handler";
+    Permissions = tabledata "BET FN EDI Error Codes Setup" = r,
+                      tabledata "BET FN EDI Export Handler" = rm,
+                      tabledata "BET FN EDI Export Header" = r,
+                      tabledata "BET FN EDI Partner" = r,
+                      tabledata "BET FN EDI Setup" = r,
+                      tabledata "BET FN OUT INVRPT Header" = rm;
 
     trigger OnRun()
     begin

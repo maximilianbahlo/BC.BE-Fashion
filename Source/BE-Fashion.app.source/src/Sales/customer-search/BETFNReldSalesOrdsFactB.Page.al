@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [customer-search]
 /// Modules: 
 /// </summary>
@@ -14,6 +14,7 @@ page 5407528 "BET FN Reld Sales Ords FactB"
     SourceTableTemporary = true;
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "Sales Header" = r;
 
     layout
     {

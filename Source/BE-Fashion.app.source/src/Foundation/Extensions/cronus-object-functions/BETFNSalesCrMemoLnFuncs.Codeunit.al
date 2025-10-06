@@ -1,10 +1,11 @@
-/// <summary>
+﻿/// <summary>
 /// [cronus-object-functions]
 /// Modules: 
 /// </summary>
 codeunit 5138709 "BET FN Sales Cr Memo Ln Funcs"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Posted Document Comm Ln" = rd;
 
     /// <summary>
     /// DeletePstdDocCommissionLines_FN.

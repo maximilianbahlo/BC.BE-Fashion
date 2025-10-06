@@ -1,10 +1,11 @@
-/// <summary>
+﻿/// <summary>
 /// [cronus-object-functions]
 /// Modules: 
 /// </summary>
 codeunit 5138729 "BET FN Contact Functions"
 {
     Access = Public;
+    Permissions = tabledata "Contact" = rm;
 
     /// <summary>
     /// SetCustNoOnContact.

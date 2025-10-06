@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [stock-value]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,7 @@ table 5232589 "BET FN Stock Value Entry"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "Item Ledger Entry" = r;
 
     fields
     {

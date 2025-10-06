@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [sales-order-statistic]
 /// Modules: 
 /// </summary>
@@ -9,9 +9,13 @@ table 5079411 "BET FN Sales Order Statistic"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Sales Order Statistic" = rid,
+                      tabledata "Sales Header" = r,
+                      tabledata "Warehouse Shipment Line" = r;
     ObsoleteState = Pending;
     ObsoleteReason = '#39647 Pending removal - whole funktionality obsolete(will be removed in Version 29)';
     ObsoleteTag = '26.5';
+
     fields
     {
         field(1; "Entry No."; Integer)

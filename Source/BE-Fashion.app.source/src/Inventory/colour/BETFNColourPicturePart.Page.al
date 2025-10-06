@@ -1,4 +1,4 @@
-page 5407647 "BET FN Colour Picture Part"
+﻿page 5407647 "BET FN Colour Picture Part"
 {
     Caption = 'Colour Picture';
     PageType = CardPart;
@@ -6,6 +6,8 @@ page 5407647 "BET FN Colour Picture Part"
     UsageCategory = Lists;
     SourceTable = "BET FN Colour";
     Extensible = true;
+    Permissions = tabledata "BET FN Fashion Document" = r,
+                      tabledata "User Setup" = r;
 
     layout
     {

@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [fn-core]
 /// Modules: 
 /// </summary>
@@ -18,6 +18,10 @@ page 5138680 "BET FN Colour Position Matrix"
     SourceTable = "BET FN Colour Position Matrix";
     SourceTableView = where("Line Type" = filter(<> Code & <> Position));
     Extensible = true;
+    Permissions = tabledata "BET FN Colour Position" = r,
+                      tabledata "BET FN Colour Position Matrix" = ri,
+                      tabledata "BET FN Material Season Colours" = r,
+                      tabledata "Item" = r;
 
     layout
     {

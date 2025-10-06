@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [nos]
 /// Modules: 
 /// </summary>
@@ -13,6 +13,8 @@ page 5079375 "BET FN NOS Proposal Subpage"
     SourceTable = "BET FN NOS Proposal Line";
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN NOS Proposal Line" = r,
+                      tabledata "Item Variant" = r;
 
     layout
     {

@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// Provides functionality for MDE Put Away processes.
 /// 
 /// Modules: [pmde]
@@ -6,6 +6,7 @@
 codeunit 5407668 "BET FN MDE Put Away Mgt"
 {
     Access = Public;
+    Permissions = tabledata "Warehouse Employee" = r;
 
     var
         BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";

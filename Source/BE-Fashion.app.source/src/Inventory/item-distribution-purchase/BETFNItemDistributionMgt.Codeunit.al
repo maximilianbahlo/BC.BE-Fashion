@@ -1,10 +1,34 @@
-/// <summary>
+﻿/// <summary>
 /// [item-distribution-purchase]
 /// Modules: 
 /// </summary>
 codeunit 5079320 "BET FN Item Distribution Mgt"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Advice Line" = r,
+                      tabledata "BET FN Branch Ranking Lines" = r,
+                      tabledata "BET FN Distribution Entry" = rid,
+                      tabledata "BET FN Distribution Hdr Purch" = rim,
+                      tabledata "BET FN Distribution Line Purch" = rmid,
+                      tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN Lot Line" = r,
+                      tabledata "BET FN Shop Class Assgd" = r,
+                      tabledata "BET FN Shop Classification" = rid,
+                      tabledata "BET FN Size Runs Assigned" = r,
+                      tabledata "BET FN Sizes Assigned" = rid,
+                      tabledata "Field" = r,
+                      tabledata "Item" = r,
+                      tabledata "Item Ledger Entry" = r,
+                      tabledata "Item Variant" = r,
+                      tabledata "Location" = r,
+                      tabledata "Posted Whse. Receipt Line" = r,
+                      tabledata "Purchase Header" = rmi,
+                      tabledata "Purchase Line" = rmid,
+                      tabledata "Sales Header" = rmi,
+                      tabledata "Sales Line" = ri,
+                      tabledata "Transfer Header" = rmi,
+                      tabledata "Transfer Line" = ri,
+                      tabledata "Warehouse Receipt Line" = r;
 
     /// <summary>
     /// CreateDistribHeaderFromPurchOrder.

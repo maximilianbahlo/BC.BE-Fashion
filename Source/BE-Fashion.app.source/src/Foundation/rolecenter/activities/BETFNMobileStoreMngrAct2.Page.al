@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [store-manager]
 /// Modules:
 /// </summary>
@@ -10,6 +10,8 @@ page 5407560 "BET FN Mobile Storemngr Act2"
     SourceTable = "BET FN Store Mgt Cue";
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Mob Storemanager Setup" = r,
+                      tabledata "Transfer Header" = rmi;
 
     layout
     {

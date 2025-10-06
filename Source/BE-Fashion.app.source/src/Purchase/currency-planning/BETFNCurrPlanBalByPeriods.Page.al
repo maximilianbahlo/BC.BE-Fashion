@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [currency-planning]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,9 @@ page 5407743 "BET FN Curr Plan BalbyPeriods"
     ApplicationArea = All;
     UsageCategory = Documents;
     Extensible = true;
+    Permissions = tabledata "Bank Account" = r,
+                      tabledata "BET FN Currency Plan Purchase" = r,
+                      tabledata "Purchase Line" = r;
 
     layout
     {

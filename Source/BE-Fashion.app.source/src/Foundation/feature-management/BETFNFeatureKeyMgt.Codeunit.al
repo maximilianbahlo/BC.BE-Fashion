@@ -1,6 +1,25 @@
-codeunit 5079386 "BET FN Feature Key Mgt"
+﻿codeunit 5079386 "BET FN Feature Key Mgt"
 {
     Access = Public;
+    Permissions = tabledata "BET FN EDI Item Category Con" = ri,
+                      tabledata "BET FN EDI Ptnr ItemHrchyConv" = rid,
+                      tabledata "BET FN EDI Ptnr ProdGrConv" = rid,
+#pragma warning disable AL0432
+                      tabledata "BET FN EDI Ptnr ItemHrchy Conv" = r,
+                      tabledata "BET FN EDI Ptnr Prod Gr Conv" = r,
+                      tabledata "BET FN EDI Item Category Conv" = r,
+#pragma warning restore AL0432
+                      tabledata "BET FN Feature Data Update Sts" = rd,
+                      tabledata "BET FN Feature Key" = ri,
+                      tabledata "BET FN Purch. Canc. Entry Ar." = rid,
+                      tabledata "BET FN Purchase Cancel Entry" = rid,
+                      tabledata "BET FN Sales Canc. Entry Ar." = rid,
+                      tabledata "BET FN Sales Cancel Entry" = rid,
+                      tabledata "Item Variant" = rm,
+                      tabledata "Purchase Line" = rm,
+                      tabledata "Purchase Line Archive" = rm,
+                      tabledata "Sales Line" = rm,
+                      tabledata "Sales Line Archive" = rm;
 
     var
         BETFNFeatureMgtFacade: Codeunit "BET FN Feature Mgt Facade";

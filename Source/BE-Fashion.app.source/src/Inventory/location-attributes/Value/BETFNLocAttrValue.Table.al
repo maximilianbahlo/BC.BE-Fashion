@@ -1,4 +1,4 @@
-table 5079225 "BET FN Loc Attr Value"
+﻿table 5079225 "BET FN Loc Attr Value"
 {
     Caption = 'Location Attribute Value';
     DataCaptionFields = Value;
@@ -7,6 +7,12 @@ table 5079225 "BET FN Loc Attr Value"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Loc Attr Val Trans" = rd,
+                      tabledata "BET FN Loc Attr Value" = r,
+                      tabledata "BET FN Loc Attr Value Mapping" = rd,
+                      tabledata "BET FN Location Attr Category" = r,
+                      tabledata "BET FN Location Attribute" = r,
+                      tabledata "Transformation Rule" = r;
 
     fields
     {

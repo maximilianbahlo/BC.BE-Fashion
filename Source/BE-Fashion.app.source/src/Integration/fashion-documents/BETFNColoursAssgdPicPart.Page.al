@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// This part shows the default picture for assigned colours. Use "Picture"-field on assigned colour table or fashion documents.
 /// 
 /// 
@@ -16,6 +16,8 @@ page 5079260 "BET FN Colours Assgd Pic Part"
     SourceTable = "BET FN Colours Assigned";
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Fashion Document" = r,
+                      tabledata "User Setup" = r;
 
     layout
     {

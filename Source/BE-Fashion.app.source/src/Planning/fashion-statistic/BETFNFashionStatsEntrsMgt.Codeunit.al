@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [fashion-statistic]
 /// Modules: 
 /// </summary>
@@ -7,6 +7,10 @@
 codeunit 5138632 "BET FN Fashion Stats Entrs Mgt"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Fashion Statistic Entry" = rmid,
+                      tabledata "BET FN Planning Setup" = rm,
+                      tabledata "Item" = r,
+                      tabledata "Value Entry" = r;
 
     trigger OnRun()
     var

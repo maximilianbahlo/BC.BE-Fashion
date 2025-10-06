@@ -1,10 +1,17 @@
-/// <summary>
+﻿/// <summary>
 /// [phys-invt]
 /// Modules: 
 /// </summary>
 codeunit 5138722 "BET FN Phys Invt Rec Hdr Func"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Colours Assigned" = r,
+                      tabledata "BET FN Identification Card" = r,
+                      tabledata "Item Reference" = r,
+                      tabledata "Phys. Invt. Order Header" = r,
+                      tabledata "Phys. Invt. Record Header" = r,
+                      tabledata "Phys. Invt. Record Line" = r,
+                      tabledata "Warehouse Employee" = r;
 
     procedure FindFirstAllowedRec_FN(var PhysInvtRecordHeader_PT: Record "Phys. Invt. Record Header"; Which_P: Text[1024]): Boolean
     var

@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [ident]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,7 @@ page 5079279 "BET FN ID Crd Stats"
     UsageCategory = None;
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "Location" = r;
 
     layout
     {

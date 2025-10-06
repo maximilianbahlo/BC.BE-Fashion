@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// 
 /// 
 /// Modules: [stocktaking]
@@ -11,6 +11,10 @@ report 5079352 "BET FN Stocktaking By Valn"
     RDLCLayout = 'layout/StocktakingbyValuation.rdlc';
     Caption = 'Stocktaking by Valuation';
     Extensible = true;
+    Permissions = tabledata "Company Information" = r,
+                      tabledata "BET FN Stocktaking Depr" = r,
+                      tabledata "BET FN Stock Depr Item Cat" = r,
+                      tabledata "BET FN Stocktaking Depr Invt" = r;
 
     dataset
     {

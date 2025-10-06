@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [edi]
 /// Modules: 
 /// </summary>
@@ -10,6 +10,14 @@ page 5407763 "BET FN EDI Unmapped Info"
     SourceTable = "BET FN GLN Participants";
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN EDI Brand Conversion" = r,
+                      tabledata "BET FN EDI Colour Conversion" = r,
+                      tabledata "BET FN EDI Item Category Con" = r,
+#pragma warning disable AL0432
+                      tabledata "BET FN EDI Item Category Conv" = r,
+#pragma warning restore AL0432
+                      tabledata "BET FN EDI Season Conversion" = r,
+                      tabledata "BET FN EDI Size Conversion" = r;
 
     layout
     {

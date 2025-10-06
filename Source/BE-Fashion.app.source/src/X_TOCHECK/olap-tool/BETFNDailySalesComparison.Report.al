@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [olap-tool]
 /// Modules: 
 /// </summary>
@@ -10,6 +10,10 @@ report 5407618 "BET FN Daily Sales Comparison"
     RDLCLayout = 'layout/DailySalesComparison.rdlc';
     Caption = 'Daily Sales Comparison';
     Extensible = true;
+    Permissions = tabledata "BET FN OLAP Setup" = r,
+                      tabledata "BET FN Param Dly Sales Cmpsn" = rmi,
+                      tabledata "BET FN Results Dly Sales Cmpsn" = rd,
+                      tabledata "Location" = r;
 
     dataset
     {

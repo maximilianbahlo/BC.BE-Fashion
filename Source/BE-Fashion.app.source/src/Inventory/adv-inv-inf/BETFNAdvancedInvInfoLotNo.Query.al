@@ -2,6 +2,8 @@ query 5079207 "BET FN AdvancedInvInfo LotNo"
 {
     Caption = 'Advanced Inventory Information Lot No.';
     Access = Public;
+    Permissions = tabledata "Item Ledger Entry" = r;
+
     elements
     {
         dataitem(Item_Ledger_Entry; "Item Ledger Entry")

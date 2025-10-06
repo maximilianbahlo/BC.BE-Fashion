@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// Provides the handling implementation for URL fashion document storage values.
 /// 
 /// Modules: [fashion-documents]
@@ -6,6 +6,8 @@
 codeunit 5079313 "BET FN FN Doc URL Storage Ex" implements "BET FN Fashion Doc Storage Ex"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Fashion Doc Typ Assgd" = r;
+
     procedure OpenFile(BETFNFashionDocument: Record "BET FN Fashion Document")
     begin
         BETFNFashionDocument.TestField("Storage Pointer");

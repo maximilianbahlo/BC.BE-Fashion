@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [edi]
 /// Modules: 
 /// </summary>
@@ -15,6 +15,7 @@ page 5079498 "BET FN OUT DESADV List"
     SourceTable = "BET FN OUT DESADV Header";
     UsageCategory = Lists;
     Extensible = true;
+    Permissions = tabledata "BET FN OUT DESADV Header" = r;
 
     layout
     {

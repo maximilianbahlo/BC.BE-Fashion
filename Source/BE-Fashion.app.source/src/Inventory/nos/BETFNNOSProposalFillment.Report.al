@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [nos]
 /// Modules: 
 /// </summary>
@@ -9,6 +9,11 @@ report 5079284 "BET FN NOS Proposal Fillment"
     Caption = 'NOS Proposal Fillment';
     ProcessingOnly = true;
     Extensible = true;
+    Permissions = tabledata "BET FN Colours Assigned" = r,
+                      tabledata "BET FN NOS Proposal Header" = r,
+                      tabledata "BET FN NOS Proposal Line" = rmi,
+                      tabledata "BET FN Size Runs Assigned" = r,
+                      tabledata Item = r;
 
     dataset
     {

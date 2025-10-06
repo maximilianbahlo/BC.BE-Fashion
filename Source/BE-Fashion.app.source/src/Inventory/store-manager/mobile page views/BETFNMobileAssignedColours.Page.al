@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [store-manager]
 /// </summary>
 page 5407570 "BET FN Mobile Assigned Colours"
@@ -14,6 +14,7 @@ page 5407570 "BET FN Mobile Assigned Colours"
     UsageCategory = None;
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "Item" = r;
 
     layout
     {

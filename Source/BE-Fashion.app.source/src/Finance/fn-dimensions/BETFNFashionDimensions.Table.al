@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [fn-dimensions]
 /// Modules: 
 /// </summary>
@@ -11,6 +11,12 @@ table 5079367 "BET FN Fashion Dimensions"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Fashion Dimensions" = r,
+                      tabledata "BET FN Fashion Setup" = r,
+                      tabledata "Business Unit" = r,
+                      tabledata "G/L Account" = r,
+                      tabledata "Item" = r,
+                      tabledata "Location" = r;
 
     fields
     {

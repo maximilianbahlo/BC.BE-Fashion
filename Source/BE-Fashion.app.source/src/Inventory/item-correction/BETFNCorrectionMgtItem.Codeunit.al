@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [item-correction]
 /// Modules: 
 /// </summary>
@@ -6,22 +6,46 @@ codeunit 5079311 "BET FN Correction Mgt Item"
 {
     Access = Public;
 
-    Permissions = tabledata "Item Ledger Entry" = rm,
-                  tabledata "Sales Shipment Line" = rm,
-                  tabledata "Sales Invoice Line" = rm,
-                  tabledata "Sales Cr.Memo Line" = rm,
-                  tabledata "Purch. Rcpt. Line" = rm,
-                  tabledata "Purch. Inv. Line" = rm,
-                  tabledata "Purch. Cr. Memo Line" = rm,
-                  tabledata "Phys. Inventory Ledger Entry" = rm,
-                  tabledata "Sales Line Archive" = rm,
-                  tabledata "Purchase Line Archive" = rm,
-                  tabledata "Transfer Shipment Line" = rm,
-                  tabledata "Transfer Receipt Line" = rm,
-                  tabledata "Value Entry" = rm,
-                  tabledata "Return Shipment Line" = rm,
-                  tabledata "Return Receipt Line" = rm,
-                  tabledata "Posted Whse. Shipment Line" = rm;
+    Permissions = tabledata "BET FN Brands Assigned" = ri,
+                              tabledata "BET FN Correction Entry Item" = rmi,
+                              tabledata "BET FN Identification Card" = rm,
+                              tabledata "BET FN Item Category Vendor" = ri,
+                              tabledata "BET FN Posted Price Mgt Ln" = rm,
+                              tabledata "BET FN Stocktaking Depr Invt" = rm,
+                              tabledata "BET FN Warehouse Rcpt Ln Mtx" = rm,
+#pragma warning disable AL0432
+                              tabledata "BET FN EAN" = rm,
+#pragma warning restore AL0432
+                              tabledata "Field" = r,
+                              tabledata "Item" = rm,
+                              tabledata "Item Journal Line" = rm,
+                              tabledata "Item Ledger Entry" = rm,
+                              tabledata "Item Variant" = r,
+                              tabledata "Nonstock Item" = rm,
+                              tabledata "Phys. Inventory Ledger Entry" = rm,
+                              tabledata "Posted Whse. Receipt Line" = rm,
+                              tabledata "Posted Whse. Shipment Line" = rm,
+                              tabledata "Price List Line" = rm,
+                              tabledata "Purch. Cr. Memo Line" = rm,
+                              tabledata "Purch. Inv. Line" = rm,
+                              tabledata "Purch. Rcpt. Line" = rm,
+                              tabledata "Purchase Line" = rm,
+                              tabledata "Purchase Line Archive" = rm,
+                              tabledata "Requisition Line" = rm,
+                              tabledata "Return Receipt Line" = rm,
+                              tabledata "Return Shipment Line" = rm,
+                              tabledata "Sales Cr.Memo Line" = rm,
+                              tabledata "Sales Invoice Line" = rm,
+                              tabledata "Sales Line" = rm,
+                              tabledata "Sales Line Archive" = rm,
+                              tabledata "Sales Shipment Line" = rm,
+                              tabledata "Stockkeeping Unit" = rm,
+                              tabledata "Transfer Line" = rm,
+                              tabledata "Transfer Receipt Line" = rm,
+                              tabledata "Transfer Shipment Line" = rm,
+                              tabledata "Value Entry" = rm,
+                              tabledata "Warehouse Receipt Line" = rm,
+                              tabledata "Warehouse Shipment Line" = rm;
 
     var
         BETFNHelpersGeneral: Codeunit "BET FN Helpers General";

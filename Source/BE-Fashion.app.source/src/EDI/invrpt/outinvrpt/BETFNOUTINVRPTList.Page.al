@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [edi]
 /// Modules: 
 /// </summary>
@@ -15,6 +15,7 @@ page 5079477 "BET FN OUT INVRPT List"
     SourceTable = "BET FN OUT INVRPT Header";
     UsageCategory = Lists;
     Extensible = true;
+    Permissions = tabledata "BET FN OUT INVRPT Header" = r;
 
     layout
     {

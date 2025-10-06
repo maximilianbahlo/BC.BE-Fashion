@@ -1,5 +1,20 @@
-codeunit 5232597 "BET FN Cons. Cleanup Mgt."
+﻿codeunit 5232597 "BET FN Cons. Cleanup Mgt."
 {
+    Permissions = tabledata "BET FN Cons. Cleanup Entry" = rmi,
+                      tabledata "BET FN EDI Export Entry" = r,
+                      tabledata "BET FN EDI Setup" = r,
+                      tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN Item Ledger Entry Temp" = rd,
+                      tabledata "Item" = r,
+                      tabledata "Item Application Entry" = r,
+                      tabledata "Item Ledger Entry" = r,
+                      tabledata "Purch. Cr. Memo Line" = r,
+                      tabledata "Purch. Inv. Line" = r,
+                      tabledata "Purch. Rcpt. Line" = r,
+                      tabledata "Purchase Header" = rmid,
+                      tabledata "Purchase Line" = rm,
+                      tabledata "Return Shipment Line" = r,
+                      tabledata "Vendor Ledger Entry" = r;
     Access = Public;
 
     trigger OnRun()

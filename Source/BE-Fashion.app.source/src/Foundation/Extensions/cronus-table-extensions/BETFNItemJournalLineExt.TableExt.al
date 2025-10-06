@@ -64,7 +64,9 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
                     if "BET FN Identification Nos Type" = "BET FN Identification Nos Type"::Default then
                         Error(IdentNoTypeDefaultNotAllowedErr);
                 if ("Item No." <> '') and ("BET FN Colour" <> '') then begin
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
                     ColourAssi_LT.Get("Item No.", "BET FN Colour");
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
                     "BET FN Statistic Colour Code" := ColourAssi_LT."Statistic Colour Code";
                     "BET FN Colour Description" := ColourAssi_LT."Colour Description";
                 end;
@@ -187,6 +189,7 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
                 Item_LT: Record Item;
                 ItemHasVendorItemNoErr: Label 'Item %1 has a Vendor Item No. %2, and not %3.', Comment = '%1, %2, %3';
             begin
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
                 if "BET FN Vendor Item No 50" <> '' then begin
                     if "Item No." <> '' then begin
                         Item_LT.Get("Item No.");
@@ -204,6 +207,7 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
                             if Page.RunModal(Page::"Item List", Item_LT) = Action::LookupOK then
                                 Validate("Item No.", Item_LT."No.");
                 end;
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension                
             end;
         }
         field(5079226; "BET FN Vendor No"; Code[20])
@@ -224,7 +228,9 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
                 ItemIsRelatedToSeasonErr: Label 'Item %1 is related to Season %2.', Comment = '%1, %2';
             begin
                 if Item."No." <> "Item No." then
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
                     Item.Get("Item No.");
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
 
                 if ("BET FN Season" <> xRec."BET FN Season") and
                    ("Item No." <> '') and
@@ -317,6 +323,7 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
                 BETFNItemJnlLineFunctions: Codeunit "BET FN Item Jnl Line Funcs";
                 IsHandled: Boolean;
             begin
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension                
                 BETFNOnBeforeValidateGrossSalesPriceLCY(Rec, IsHandled);
                 if IsHandled then
                     exit;
@@ -358,6 +365,7 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
                 // [consignment]
                 if (Rec."BET FN Gross Sales Price LCY" <> xRec."BET FN Gross Sales Price LCY") then
                     BETFNItemJnlLineFunctions.CalcUnitCostConsignment(Rec);
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension                    
             end;
         }
         field(5079330; "BET FN Real Gs Sales Pr LCY"; Decimal)
@@ -376,6 +384,7 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
                 OldUnitPrice_L: Decimal;
                 IsHandled: Boolean;
             begin
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension                
                 BETFNOnBeforeValidateRealGsSalesPrLCY(Rec, IsHandled);
                 if IsHandled then
                     exit;
@@ -429,6 +438,7 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
                 // [consignment]
                 if (Rec."BET FN Real Gs Sales Pr LCY" <> xRec."BET FN Real Gs Sales Pr LCY") then
                     BETFNItemJnlLineFunctions.CalcUnitCostConsignment(Rec);
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension                    
             end;
         }
         field(5079331; "BET FN Gross Staff Disc Gr LCY"; Decimal)
@@ -577,6 +587,7 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
                 GrossDiscount_L: Decimal;
                 GrossReduceMustNotBeLargerThanErr: Label 'Gross Reduce must not be larger than %1.', Comment = '%1';
             begin
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension                
                 GrossDiscount_L := (Quantity * "BET FN Gross Sales Price LCY") -
                                    (Quantity * "BET FN Real Gs Sales Pr LCY");
                 if "BET FN Discount Amount Gs LCY" > GrossDiscount_L then
@@ -600,6 +611,7 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
                     "Discount Amount" := Round("BET FN Discount Amount Gs LCY" / (1 + VATPostingSetup_LT."VAT %" / 100), 0.00001);
                 end else
                     "Discount Amount" := "Discount Amount";
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension                    
             end;
         }
         field(5079382; "BET FN Purchase Type"; Option)
@@ -702,7 +714,9 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
                 Item_LT: Record Item;
             begin
                 if "Item No." <> '' then
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
                     Item_LT.Get("Item No.");
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
 
                 if Page.RunModal(0, Item_LT) = Action::LookupOK then
                     Validate("BET FN Item No 2", Item_LT."No. 2");
@@ -717,7 +731,9 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
                     Item_LT.Reset();
                     Item_LT.SetCurrentKey("No. 2");
                     Item_LT.SetRange("No. 2", "BET FN Item No 2");
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
                     if Item_LT.Find('-') and (Item_LT.Next() = 0) then
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
                         Validate("Item No.", Item_LT."No.")
                     else
                         Error(NoIsNotUniqueErr);

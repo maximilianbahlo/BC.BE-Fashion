@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [planning]
 /// Modules: 
 /// </summary>
@@ -9,6 +9,12 @@ table 5138652 "BET FN Planning Statistic"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Fashion Setup" = r,
+                      tabledata "Contact" = r,
+                      tabledata "Customer" = r,
+                      tabledata "Dimension Value" = r,
+                      tabledata "Item" = r,
+                      tabledata "Vendor" = r;
 
     fields
     {

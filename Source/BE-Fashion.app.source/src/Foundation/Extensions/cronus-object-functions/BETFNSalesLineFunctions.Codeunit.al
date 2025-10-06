@@ -1,13 +1,35 @@
-/// <summary>
+﻿/// <summary>
 /// [cronus-object-functions]
 /// Modules: 
 /// </summary>
 codeunit 5079401 "BET FN Sales Line Functions"
 {
     Access = Public;
-
-    Permissions = tabledata "Sales Shipment Line" = rm,
-                  tabledata "Return Receipt Line" = rm;
+    Permissions = tabledata "BET FN Cancel Reason" = r,
+                              tabledata "BET FN Colours Assigned" = r,
+                              tabledata "BET FN Document Commission Ln" = rm,
+                              tabledata "BET FN Fashion Setup" = r,
+                              tabledata "BET FN Lot Detail Line" = r,
+                              tabledata "BET FN Lot Header" = r,
+                              tabledata "BET FN Order Type" = r,
+                              tabledata "BET FN Sales Line Matrix" = r,
+                              tabledata "BET FN Season Colour" = r,
+                              tabledata "BET FN Size Runs Assigned" = r,
+                              tabledata "BET FN Sizes Assigned" = r,
+                              tabledata "Currency" = r,
+                              tabledata "Currency Exchange Rate" = r,
+                              tabledata "General Ledger Setup" = r,
+                              tabledata "Item" = r,
+                              tabledata "Item Reference" = r,
+                              tabledata "Item Variant" = r,
+                              tabledata "Return Reason" = r,
+                              tabledata "Return Receipt Line" = rm,
+                              tabledata "Sales Header" = r,
+                              tabledata "Sales Invoice Header" = r,
+                              tabledata "Sales Invoice Line" = r,
+                              tabledata "Sales Line" = rmi,
+                              tabledata "Sales Shipment Line" = rm,
+                              tabledata "Warehouse Shipment Line" = rmd;
 
     /// <summary>
     /// AssignHeaderValues_FN.

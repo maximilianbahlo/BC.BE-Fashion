@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [picking-proposal]
 /// Modules: 
 /// </summary>
@@ -13,6 +13,9 @@ table 5232715 "BET FN Picking Proposal Line"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Picking Proposal Header" = r,
+                      tabledata "Item" = r,
+                      tabledata "Sales Line" = r;
 
     fields
     {

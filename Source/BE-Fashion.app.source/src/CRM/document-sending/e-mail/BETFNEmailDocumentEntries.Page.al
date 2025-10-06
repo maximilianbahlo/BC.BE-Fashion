@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [email] [document-sending]
 /// Modules: [fashion-documents]
 /// </summary>
@@ -13,6 +13,7 @@ page 5232566 "BET FN Email Document Entries"
     ModifyAllowed = false;
     DeleteAllowed = false;
     Extensible = true;
+    Permissions = tabledata "BET FN Email Document Entry" = r;
 
     layout
     {

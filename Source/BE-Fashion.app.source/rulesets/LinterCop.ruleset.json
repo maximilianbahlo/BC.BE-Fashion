@@ -74,8 +74,8 @@
         },
         {
             "id": "LC0015",
-            "action": "None",
-            "justification": "[modified from Warning] All application objects should be covered by at least one permission set in the extension."
+            "action": "Warning",
+            "justification": "All application objects should be covered by at least one permission set in the extension."
         },
         {
             "id": "LC0016",
@@ -339,8 +339,8 @@
         },
         {
             "id": "LC0068",
-            "action": "None",
-            "justification": "[modified from Warning] Informs the user that there are missing permission to access tabledata."
+            "action": "Warning",
+            "justification": "Informs the user that there are missing permission to access tabledata."
         },
         {
             "id": "LC0069",

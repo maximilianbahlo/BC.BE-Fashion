@@ -1,4 +1,4 @@
-page 5407637 "BET FN Shipping Stations"
+﻿page 5407637 "BET FN Shipping Stations"
 {
     Caption = 'Shipping Stations';
     PageType = List;
@@ -6,6 +6,7 @@ page 5407637 "BET FN Shipping Stations"
     UsageCategory = Lists;
     SourceTable = "BET FN Shipping Station";
     Extensible = true;
+    Permissions = tabledata "BET FN Shipping Station" = rm;
 
     layout
     {

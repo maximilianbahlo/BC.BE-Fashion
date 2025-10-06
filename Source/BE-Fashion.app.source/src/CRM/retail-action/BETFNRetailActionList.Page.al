@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [retail-action]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,7 @@ page 5079289 "BET FN Retail Action List"
     SourceTable = Campaign;
     UsageCategory = Lists;
     Extensible = true;
+    Permissions = tabledata "Campaign" = r;
 
     layout
     {

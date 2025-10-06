@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [planning]
 /// Modules: 
 /// </summary>
@@ -6,6 +6,18 @@
 codeunit 5138637 "BET FN Reference Value Mgt"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Fashion Statistic Entry" = r,
+                      tabledata "BET FN Planning Doc Lvl Buf" = r,
+                      tabledata "BET FN Planning Document" = rm,
+                      tabledata "BET FN Planning Document D Ref" = r,
+                      tabledata "BET FN Planning Document Level" = rm,
+                      tabledata "BET FN Planning Level" = r,
+                      tabledata "BET FN Planning Setup" = r,
+                      tabledata "BET FN Planning Statistic" = ri,
+                      tabledata "BET FN Planning Value Cube" = rm,
+                      tabledata "BET FN Planning View" = rm,
+                      tabledata "BET FN Reference Value Cube" = rm,
+                      tabledata "Date" = r;
 
     /// <summary>
     /// CalcReferenceValueCube.

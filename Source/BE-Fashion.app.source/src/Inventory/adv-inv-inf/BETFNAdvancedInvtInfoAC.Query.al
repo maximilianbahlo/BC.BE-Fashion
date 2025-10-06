@@ -9,6 +9,7 @@ query 5407632 "BET FN Advanced Invt Info AC"
     Caption = 'Advanced Inv. Information Assembly Consumption';
     Access = Public;
     OrderBy = ascending(Location_Code), ascending(Due_Date);
+    Permissions = tabledata "Assembly Line" = r;
 
     elements
     {

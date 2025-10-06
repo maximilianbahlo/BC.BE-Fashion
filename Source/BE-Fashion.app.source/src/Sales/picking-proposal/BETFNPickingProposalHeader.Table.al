@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [picking-proposal]
 /// Modules: 
 /// </summary>
@@ -11,6 +11,8 @@ table 5232714 "BET FN Picking Proposal Header"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN Picking Proposal Presel" = rd;
 
     fields
     {

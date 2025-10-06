@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [admeas]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,7 @@ page 5407796 "BET FN Admeas Prod Rcdg Ln"
     SourceTable = "BET FN Admeas Prod Rcdg Ln";
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Admeas Prod Rcdg Ln" = r;
 
     layout
     {

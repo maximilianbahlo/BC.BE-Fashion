@@ -18,6 +18,14 @@ codeunit 5138688 "Proc Chain Handle Purchase Ord" implements "IProc Chain Handle
 {
 
     Access = Public;
+    Permissions =
+        tabledata "Sales & Receivables Setup" = r,
+        tabledata "Purchases & Payables Setup" = r,
+        tabledata "Item Variant" = r,
+        tabledata "Purchase Header" = rim,
+        tabledata "Purchase Line" = i,
+        tabledata "Sales Header" = r;
+
     /// <summary>
     /// [ProcessChain] Process Chain Handle to create and or show Purchase Order
     /// </summary>

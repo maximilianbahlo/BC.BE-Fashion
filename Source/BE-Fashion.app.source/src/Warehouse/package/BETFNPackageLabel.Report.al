@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [package]
 /// Modules: 
 /// </summary>
@@ -14,6 +14,13 @@ report 5407507 "BET FN Package Label"
 
     Caption = 'Package Label';
     Extensible = true;
+    Permissions = tabledata "BET FN Fashion Setup" = r,
+                      tabledata "Company Information" = r,
+                      tabledata "Customer" = r,
+                      tabledata "Location" = r,
+                      tabledata "Shipping Agent" = r,
+                      tabledata "Warehouse Shipment Header" = r,
+                      tabledata "BET FN Package Header" = r;
 
     dataset
     {

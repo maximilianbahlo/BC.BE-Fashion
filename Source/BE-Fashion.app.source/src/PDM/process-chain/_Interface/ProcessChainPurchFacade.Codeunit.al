@@ -2,7 +2,7 @@ namespace BeTerna.PDM.ProcessChain.Interface;
 using Microsoft.Purchases.Document;
 using Microsoft.Inventory.Item;
 using BeTerna.PDM.ProcessChain.Document;
-codeunit 5079274 "Process Chain Purch Facade"
+codeunit 5407552 "Process Chain Purch Facade"
 {
     Access = Internal;
 

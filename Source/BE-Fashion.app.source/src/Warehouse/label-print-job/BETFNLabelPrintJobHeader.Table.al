@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [label-print-job]
 /// Modules: 
 /// </summary>
@@ -10,6 +10,11 @@ table 5079320 "BET FN Label Print Job Header"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN Label Print Job Line" = rd,
+                      tabledata "BET FN Label Print Job Trkg Ln" = rd,
+                      tabledata "Customer" = r,
+                      tabledata "Customer Price Group" = r;
 
     fields
     {

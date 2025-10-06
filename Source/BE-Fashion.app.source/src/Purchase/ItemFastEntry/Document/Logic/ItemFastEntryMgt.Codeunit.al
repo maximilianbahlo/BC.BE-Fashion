@@ -15,6 +15,25 @@ using BeTerna.Fashion.ItemFastEntry;
 codeunit 5079274 "Item Fast Entry Mgt"
 {
     Access = Public;
+    Permissions =
+        tabledata "BET FN Colour" = r,
+        tabledata "BET FN Colours Assigned" = ri,
+        tabledata "BET FN Fashion Default Dim" = r,
+        tabledata "BET FN Size Runs Assigned" = rim,
+        tabledata "BET FN Size Runs Total" = r,
+        tabledata "BET FN Sizes Assigned" = r,
+        tabledata "BET FN Vendor Colour" = ri,
+        tabledata "BET FN Vendor Colours Assigned" = ri,
+        tabledata "Customer Price Group" = r,
+        tabledata Item = rm,
+        tabledata "Item Category" = r,
+        tabledata "Item Fast Entry Setup" = r,
+        tabledata "Item Reference" = i,
+        tabledata "Item Variant" = rm,
+        tabledata "Price List Header" = rm,
+        tabledata "Price List Line" = m,
+        tabledata "Purchase Header" = r,
+        tabledata Vendor = r;
 
     /// <summary>
     /// Get the item fast entry setup.

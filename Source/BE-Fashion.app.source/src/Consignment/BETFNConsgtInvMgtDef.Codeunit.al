@@ -1,9 +1,10 @@
-/// <summary>
+﻿/// <summary>
 /// Codeunit BET FN Consgt. Inv. Mgt. Def (ID 5079336).
 /// </summary>
 codeunit 5079336 "BET FN Consgt. Inv. Mgt. Def"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Fashion Setup" = r;
 
     /// <summary>
     /// FindPurchRcptLinesFromEDIExportEntry.

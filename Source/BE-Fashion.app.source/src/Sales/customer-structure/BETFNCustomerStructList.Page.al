@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [customer-structure]
 /// Modules: 
 /// </summary>
@@ -15,6 +15,9 @@ page 5407626 "BET FN Customer Struct List"
     UsageCategory = Documents;
     SourceTableTemporary = true;
     Extensible = true;
+    Permissions = tabledata "Company" = r,
+                      tabledata "Customer" = r,
+                      tabledata "Ship-to Address" = r;
 
     layout
     {

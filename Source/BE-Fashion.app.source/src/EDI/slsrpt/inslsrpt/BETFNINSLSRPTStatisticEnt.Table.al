@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [edi]
 /// Modules: 
 /// </summary>
@@ -10,6 +10,7 @@ table 5407724 "BET FN IN SLSRPT Statistic Ent"
     DrillDownPageId = "BET FN IN SLSRPT Stat Ent List";
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN IN SLSRPT Statistic Ent" = r;
 
     fields
     {

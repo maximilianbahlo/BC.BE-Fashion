@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// 
 /// Modules: [general-sales]
 /// </summary>
@@ -11,6 +11,11 @@ page 5079331 "BET FN Sales Line Matrix"
     PageType = Worksheet;
     SourceTable = "BET FN Sales Line Matrix";
     Extensible = true;
+    Permissions = tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN Sales Line Matrix" = rd,
+                      tabledata "Item" = r,
+                      tabledata "Item Variant" = r,
+                      tabledata "Sales Line" = r;
 
     layout
     {

@@ -1,9 +1,13 @@
-/// <summary>
+﻿/// <summary>
 /// Codeunit BET FN Consgt Calc Mgt (ID 5079325) implements Interface BET FN Consignment Calculation.
 /// </summary>
 codeunit 5079325 "BET FN Consgt Calc Mgt" implements "BET FN Consignment Calculation"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Vendor Consgt Condition" = r,
+                      tabledata "General Ledger Setup" = r,
+                      tabledata "VAT Posting Setup" = r,
+                      tabledata "Vendor" = r;
 
     /// <summary>
     /// CalcVendorConsignmentCondition.

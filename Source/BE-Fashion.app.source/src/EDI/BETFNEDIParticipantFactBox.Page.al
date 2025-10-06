@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [edi]
 /// Modules: 
 /// </summary>
@@ -10,6 +10,11 @@ page 5407760 "BET FN EDI Participant FactBox"
     SourceTable = "BET FN GLN Participants";
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN EDI Brand Conversion" = r,
+                      tabledata "BET FN EDI Colour Conversion" = r,
+                      tabledata "BET FN EDI Item Category Con" = r,
+                      tabledata "BET FN EDI Season Conversion" = r,
+                      tabledata "BET FN EDI Size Conversion" = r;
 
     layout
     {
@@ -156,7 +161,9 @@ page 5407760 "BET FN EDI Participant FactBox"
             EDIItemCategoryConversion.Reset();
             EDIItemCategoryConversion.SetRange("Vendor No. internal", Rec."Source No.");
             EDIItemCategoryConversion.SetFilter("Item Category Code", '%1', '');
+#pragma warning disable LC0068
             if not EDIItemCategoryConversion.IsEmpty() then
+#pragma warning restore LC0068
                 UnmappedItemCategory_G := EDIItemCategoryConversion.Count();
         end;
 

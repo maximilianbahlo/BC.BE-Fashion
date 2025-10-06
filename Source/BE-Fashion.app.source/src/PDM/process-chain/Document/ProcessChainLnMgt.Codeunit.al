@@ -14,6 +14,12 @@ using Microsoft.Foundation.Calendar;
 codeunit 5138657 "Process Chain Ln Mgt"
 {
     Access = Public;
+    Permissions =
+        tabledata "Team Salesperson" = r,
+        tabledata "Process Chain Hdr Tp As" = r,
+        tabledata "Process Chain Templ Ln" = r,
+        tabledata "Process Chain Ln" = rid,
+        tabledata "Process Chain Hdr" = r;
 
     /// <summary>
     /// [ProcessChain] Get the team code from the team salesperson table and set the values in the process chain line.

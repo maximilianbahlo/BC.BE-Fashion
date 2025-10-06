@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [item-distribution-purchase]
 /// Modules: 
 /// </summary>
@@ -11,6 +11,8 @@ page 5079278 "BET FN Branch Ranking Lines"
     PageType = List;
     SourceTable = "BET FN Branch Ranking Lines";
     Extensible = true;
+    Permissions = tabledata "BET FN Branch Ranking Lines" = rm,
+                      tabledata "Location" = r;
 
     layout
     {

@@ -1,9 +1,10 @@
-/// <summary>
+﻿/// <summary>
 /// Codeunit BET FN Planning Create Stat. (ID 5079352).
 /// </summary>
 codeunit 5079352 "BET FN Planning Create Stat."
 {
     Access = Public;
+    Permissions = tabledata "BET FN Planning Setup" = rm;
 
     trigger OnRun()
     begin

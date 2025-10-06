@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [core-data-creation]
 /// Modules: [price-calculation]
 /// </summary>
@@ -6,6 +6,23 @@ codeunit 5079300 "BET FN Create Items From Order"
 {
     Access = Public;
     TableNo = "Purchase Header";
+    Permissions = tabledata "BET FN Colours Assigned" = ri,
+                      tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN Retail Action Assigned" = ri,
+                      tabledata "BET FN Size Runs Assigned" = ri,
+                      tabledata "BET FN Vendor Colour" = ri,
+                      tabledata "BET FN Vendor Colours Assigned" = ri,
+                      tabledata "Currency Exchange Rate" = r,
+                      tabledata "Customer Price Group" = r,
+                      tabledata "General Ledger Setup" = r,
+                      tabledata "Inventory Setup" = r,
+                      tabledata "Item" = rmi,
+                      tabledata "Item Category" = r,
+                      tabledata "Price List Header" = rm,
+                      tabledata "Price List Line" = r,
+                      tabledata "Purchase Header" = r,
+                      tabledata "Purchase Line" = rm,
+                      tabledata "Vendor" = r;
 
     trigger OnRun()
     var

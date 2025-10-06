@@ -1,9 +1,14 @@
-/// <summary>
+﻿/// <summary>
 /// Codeunit BET FN DPD Ship. Lbl. EH (ID 5079269).
 /// </summary>
 codeunit 5079269 "BET FN DPD Ship. Lbl. EH"
 {
     Access = Internal;
+    Permissions = tabledata "BET FN Package Line" = r,
+                      tabledata "Country/Region" = r,
+                      tabledata "Item" = r,
+                      tabledata "Purchase Line" = r,
+                      tabledata "Sales Line" = r;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"BET SAL DPD Ship. Lbl T. H.", OnBeforeCheckTariffNo, '', false, false)]
     local procedure OnBeforeCheckTariffNo(var BETSALShLabelBufHeader: Record "BET SAL Sh. Label Buf. Header" temporary; var BETSALShipLabelBufLine: Record "BET SAL Ship. Label Buf. Line" temporary; var NoOfItems: Integer; var IsHandled: Boolean)

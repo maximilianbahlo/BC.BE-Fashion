@@ -81,7 +81,9 @@ pageextension 5407882 "BET FN Purchase Return Ord Ext" extends "Purchase Return 
                     begin
                         ReturnReasonText_G := '';
                         if ReturnReason_G <> '' then begin
+#pragma warning disable LC0068 // TODO: - refactor Code in PageExtension
                             ReturnReason_LT.Get(ReturnReason_G);
+#pragma warning restore LC0068 // TODO: - refactor Code in PageExtension
                             ReturnReasonText_G := ReturnReason_LT.Description;
                         end;
                     end;

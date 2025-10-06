@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [picking-proposal]
 /// Modules: 
 /// </summary>
@@ -10,6 +10,7 @@ page 5232725 "BET FN Pickg Prpsl Line FactB"
     SourceTable = "BET FN Picking Proposal Line";
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Picking Proposal Header" = r;
 
     layout
     {

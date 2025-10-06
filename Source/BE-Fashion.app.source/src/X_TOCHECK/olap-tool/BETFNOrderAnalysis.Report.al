@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [olap-tool]
 /// Modules: 
 /// </summary>
@@ -10,6 +10,11 @@ report 5407617 "BET FN Order Analysis"
     RDLCLayout = 'layout/OrderAnalysis.rdlc';
     Caption = 'Orders by Vendors';
     Extensible = true;
+    Permissions = tabledata "BET FN OLAP Setup" = r,
+                      tabledata "BET FN Parameter Order Analy" = rmi,
+                      tabledata "BET FN Results Order Analysis" = r,
+                      tabledata "Item" = r,
+                      tabledata "Vendor" = r;
 
     dataset
     {

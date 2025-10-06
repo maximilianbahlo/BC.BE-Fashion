@@ -1,10 +1,25 @@
-/// <summary>
+﻿/// <summary>
 /// [purch-line-matrix]
 /// Modules: 
 /// </summary>
 codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Colours Assigned" = ri,
+                      tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN Lot Header" = r,
+                      tabledata "BET FN Lot Line" = r,
+                      tabledata "BET FN Purchase Line Matrix" = rmid,
+                      tabledata "BET FN Size Runs Assigned" = r,
+                      tabledata "BET FN Sizes Assigned" = r,
+                      tabledata "BET FN Vendor Colour" = ri,
+                      tabledata "BET FN Vendor Colours Assigned" = r,
+                      tabledata "Item" = r,
+                      tabledata "Item Reference" = r,
+                      tabledata "Item Variant" = r,
+                      tabledata "Purchase Header" = r,
+                      tabledata "Purchase Line" = rmid,
+                      tabledata "Vendor" = r;
 
     var
         TempOldPurchLine_GT: Record "Purchase Line" temporary;

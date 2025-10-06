@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [pmde]
 /// Modules:
 /// </summary>
@@ -12,6 +12,8 @@ page 5407695 "BET FN MDE Package Stats Dtl"
     UsageCategory = None;
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Package Header" = r,
+                      tabledata "BET FN Package Line" = rmi;
 
     layout
     {

@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [distribution]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,8 @@ page 5079295 "BET FN Distribution Shipment D"
     PopulateAllFields = true;
     SourceTable = "BET FN Distribution Hdr Sale";
     Extensible = true;
+    Permissions = tabledata "BET FN Distribution Hdr Sale" = r,
+                      tabledata "BET FN Distribution Line Sale" = r;
 
     layout
     {

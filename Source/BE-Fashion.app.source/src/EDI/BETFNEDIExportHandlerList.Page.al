@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [edi]
 /// Modules: 
 /// </summary>
@@ -13,6 +13,7 @@ page 5407768 "BET FN EDI Export Handler List"
     PageType = List;
     SourceTable = "BET FN EDI Export Handler";
     Extensible = true;
+    Permissions = tabledata "BET FN EDI Export Handler" = r;
 
     layout
     {

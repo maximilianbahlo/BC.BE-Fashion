@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [admeas]
 /// Modules: 
 /// </summary>
@@ -9,6 +9,8 @@ table 5407731 "BET FN Admeas Prod Rec Txt"
     DrillDownPageId = "BET FN Admeas Prod Rec Txt";
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Admeas Prod Rec Txt" = rid,
+                      tabledata "Comment Line" = rid;
 
     fields
     {

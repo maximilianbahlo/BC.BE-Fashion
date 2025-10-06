@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [package-scan]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,12 @@ report 5079205 "BET FN Package Claim Document"
     Caption = 'Package Claim confirmation';
     PreviewMode = PrintLayout;
     Extensible = true;
+    Permissions = tabledata "BET FN Package Header Archive" = r,
+                      tabledata "BET FN Package Line Archive" = r,
+                      tabledata "BET FN Package Scan Hdr Arch" = r,
+                      tabledata "BET FN Package Scan Line Arch" = r,
+                      tabledata "Company Information" = r,
+                      tabledata "Item" = r;
 
     dataset
     {

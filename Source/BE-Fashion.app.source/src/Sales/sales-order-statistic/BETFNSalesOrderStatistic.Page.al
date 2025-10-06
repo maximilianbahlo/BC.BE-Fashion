@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [sales-order-statistic]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,9 @@ page 5232541 "BET FN Sales Order Statistic"
     SourceTable = "BET FN Sales Order Statistic";
     SourceTableView = sorting("Document No.", "Sell-to Customer No.");
     Extensible = true;
+    Permissions = tabledata "BET FN Sales Order Statistic" = rmi,
+                      tabledata "Sales Header" = r,
+                      tabledata "Sales Line" = r;
     ObsoleteState = Pending;
     ObsoleteReason = '#39647 Pending removal - whole funktionality obsolete(will be removed in Version 29)';
     ObsoleteTag = '26.5';

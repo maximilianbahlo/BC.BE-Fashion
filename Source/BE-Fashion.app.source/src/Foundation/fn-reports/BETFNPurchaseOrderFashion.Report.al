@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [fn-reports]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,27 @@ report 5079320 "BET FN Purchase Order Fashion"
     Caption = 'Purchase Order';
     PreviewMode = PrintLayout;
     Extensible = true;
+    Permissions = tabledata "BET FN Document Footer Setup" = r,
+                      tabledata "BET FN Print Matrix Cntr Ent" = rd,
+                      tabledata "BET FN Print Matrix Container" = rmd,
+                      tabledata "BET FN Sizes Assigned" = r,
+                      tabledata "BET FN Vendor Colours Assigned" = r,
+                      tabledata "Company Information" = r,
+                      tabledata "Currency Exchange Rate" = r,
+                      tabledata "Dimension Set Entry" = r,
+                      tabledata "General Ledger Setup" = r,
+                      tabledata "Item" = r,
+                      tabledata "Payment Terms" = r,
+                      tabledata "Prepayment Inv. Line Buffer" = rd,
+                      tabledata "Purchase Header" = r,
+                      tabledata "Purchase Line" = rd,
+                      tabledata "Purch. Comment Line" = r,
+                      tabledata "Purchases & Payables Setup" = r,
+                      tabledata "Responsibility Center" = r,
+                      tabledata "Salesperson/Purchaser" = r,
+                      tabledata "Shipment Method" = r,
+                      tabledata "Tenant Media" = rd,
+                      tabledata "Vendor" = r;
 
     dataset
     {

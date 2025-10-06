@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [fn-reports]
 /// Replace a cronus report with a fashion report.
 /// https://thatnavguy.wordpress.com/2020/03/02/substituting-report-using-reportmanagement-codeunit/
@@ -6,6 +6,7 @@
 codeunit 5079278 "BET FN Report Substitution Mgt"
 {
     Access = Public;
+    Permissions = tabledata "Report Selection Warehouse" = r;
 
     /// <summary>
     /// Replace a cronus report with a fashion report.

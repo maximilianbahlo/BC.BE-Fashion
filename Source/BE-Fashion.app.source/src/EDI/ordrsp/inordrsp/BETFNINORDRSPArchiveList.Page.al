@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [edi]
 /// Modules: 
 /// </summary>
@@ -16,6 +16,7 @@ page 5079483 "BET FN IN ORDRSP Archive List"
     SourceTable = "BET FN IN ORDRSP Hdr Archive";
     UsageCategory = History;
     Extensible = true;
+    Permissions = tabledata "Purchase Header" = r;
 
     layout
     {

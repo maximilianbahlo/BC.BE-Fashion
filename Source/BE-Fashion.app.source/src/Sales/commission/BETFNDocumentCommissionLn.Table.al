@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [commission]
 /// Modules: 
 /// </summary>
@@ -11,6 +11,7 @@ table 5079336 "BET FN Document Commission Ln"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "User" = r;
 
     fields
     {

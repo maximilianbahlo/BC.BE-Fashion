@@ -5,6 +5,13 @@ using Microsoft.Inventory.Item;
 codeunit 5079382 "IFE Item Default"
 {
     Access = Internal;
+    Permissions =
+        tabledata "BET FN Brands Assigned" = r,
+        tabledata "BET FN Item Category Vendor" = r,
+        tabledata Item = r,
+        tabledata "Item Category" = r,
+        tabledata Vendor = r;
+
     trigger OnRun()
     begin
     end;

@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [edi]
 /// Modules: 
 /// </summary>
@@ -16,6 +16,8 @@ page 5079495 "BET FN IN DESADV List"
     SourceTable = "BET FN IN DESADV Header";
     UsageCategory = Lists;
     Extensible = true;
+    Permissions = tabledata "BET FN EDI Setup" = r,
+                      tabledata "BET FN IN DESADV Header" = r;
 
     layout
     {

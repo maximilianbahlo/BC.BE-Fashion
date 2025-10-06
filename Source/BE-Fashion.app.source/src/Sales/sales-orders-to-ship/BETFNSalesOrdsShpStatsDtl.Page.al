@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [sales-orders-to-ship]
 /// Modules: 
 /// </summary>
@@ -14,6 +14,11 @@ page 5232549 "BET FN Sales Ords Shp StatsDtl"
     PageType = Worksheet;
     SourceTable = "BET FN Sales Ord Shp Stats Dtl";
     Extensible = true;
+    Permissions = tabledata "BET FN Package Line" = r,
+                      tabledata "BET FN Sales Ord Shp Stats Dtl" = rmi,
+                      tabledata "Sales Header" = r,
+                      tabledata "Sales Line" = r,
+                      tabledata "Warehouse Shipment Line" = r;
 
     layout
     {

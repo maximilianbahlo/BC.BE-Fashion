@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [planning]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,7 @@ table 5138643 "BET FN Planning Document Level"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Planning Document Level" = r;
 
     fields
     {

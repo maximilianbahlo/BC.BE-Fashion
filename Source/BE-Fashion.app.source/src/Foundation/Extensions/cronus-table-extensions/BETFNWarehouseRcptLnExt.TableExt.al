@@ -84,7 +84,9 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
 
                 if "BET FN Colour" <> '' then begin
                     ColAss_LT.Reset();
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
                     ColAss_LT.Get("Item No.", "BET FN Colour");
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
                     "BET FN Colour Description" := ColAss_LT."Colour Description";
                     "BET FN Statistic Colour Code" := ColAss_LT."Statistic Colour Code";
                 end else begin
@@ -146,6 +148,7 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
                 Item_LT: Record Item;
                 WhsReceiptHeader_LT: Record "Warehouse Receipt Header";
             begin
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension                
                 if "BET FN Vendor Item No 50" <> '' then begin
                     WhsReceiptHeader_LT.Get("No.");
                     if "BET FN Vendor No" = '' then
@@ -166,6 +169,7 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
                         if Page.RunModal(Page::"BET FN Fashion Items By Vendor", Item_LT) = Action::LookupOK then
                             Validate("Item No.", Item_LT."No.");
                 end;
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension                
             end;
 
             trigger OnValidate()
@@ -175,7 +179,9 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
                 VendorItemNoAlreadyInUseErr: Label 'Vendor Item No. is used by %1another Vendor.', Comment = '%1';
                 VendorItemNoInvalidErr: Label 'Vendor Item No. of Item No. %1 is %2,  not %3.', Comment = '%1, %2, %3';
             begin
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
                 WhsReceiptHeader_LT.Get("No.");
+
 
                 if ("BET FN Vendor Item No 50" <> '') and (CurrFieldNo = FieldNo("BET FN Vendor Item No 50")) then begin
                     if "Item No." <> '' then begin
@@ -203,6 +209,7 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
                                 Message(VendorItemNoAlreadyInUseErr, Item_LT.Count());
                         end;
                 end;
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension                
             end;
         }
         field(5079293; "BET FN Change Outstanding Qty"; Boolean)
@@ -221,6 +228,7 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
                 BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
                 SetOutstandingQtyToZeroQst: Label 'Do You really want to set the outstanding quantity to "0"?';
             begin
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension                
                 if Rec."BET FN Change Outstanding Qty" then
                     if Rec."Qty. to Receive" + Rec."Qty. Received" < Rec.Quantity then begin
                         if CurrFieldNo <> 0 then
@@ -255,6 +263,7 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
                                 PurchaseLineFlags_LC.SetFashionWHAllowChangeQty(false);
                             end;
                     end;
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension                    
             end;
         }
 
@@ -382,7 +391,9 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
                 Item_LT: Record Item;
             begin
                 Item_LT.Reset();
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
                 Item_LT.Get("Item No.");
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
                 if Page.RunModal(0, Item_LT) = Action::LookupOK then;
             end;
 
@@ -396,7 +407,9 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
                     Item_LT.Reset();
                     Item_LT.SetCurrentKey("No. 2");
                     Item_LT.SetRange("No. 2", "BET FN Item No 2");
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
                     if Item_LT.Find('-') and (Item_LT.Next() = 0) then begin
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
                         Validate("Item No.", Item_LT."No.");
                         if CurrFieldNo = FieldNo("BET FN Item No 2") then
                             WhseRcptLineFunctions_LC.GetSingleFashionAttributes_FN(Rec);

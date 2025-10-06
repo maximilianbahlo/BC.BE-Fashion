@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [be-warehouse]
 /// Modules: 
 /// </summary>
@@ -14,6 +14,7 @@ page 5232650 "BET FN BE Warehouse Setup"
     UsageCategory = Administration;
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN BE Warehouse Setup" = ri;
 
     layout
     {

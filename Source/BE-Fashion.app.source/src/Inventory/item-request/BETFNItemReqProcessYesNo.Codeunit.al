@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// Codeunit calls the codeunit that creates the transfer orders for an item request document.
 /// [item-request]
 /// Modules: 
@@ -7,6 +7,7 @@ codeunit 5079297 "BET FN Item Req Process YesNo"
 {
     TableNo = "BET FN Item Request Header";
     Access = Public;
+    Permissions = tabledata "BET FN Item Request Header" = r;
 
     trigger OnRun()
     var

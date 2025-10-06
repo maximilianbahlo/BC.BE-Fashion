@@ -1,10 +1,14 @@
-/// <summary>
+﻿/// <summary>
 /// [quality-check]
 /// Modules: 
 /// </summary>
 codeunit 5079236 "BET FN Posting Whse Rcpt Qlty"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Quality Check Line" = rm,
+                      tabledata "BET FN Quality Check Setup" = r,
+                      tabledata "Item" = r,
+                      tabledata "Item Journal Line" = r;
 
     procedure PostNegAdjustments(var QualityCheckHeader_PT: Record "BET FN Quality Check Header")
     var

@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [edi]
 /// Modules: 
 /// </summary>
@@ -10,6 +10,13 @@ report 5079467 "BET FN Crt Qte As PRICAT Ctlg"
     Caption = 'Create Quote as PRICAT Catalog';
     ProcessingOnly = true;
     Extensible = true;
+    Permissions = tabledata "BET FN EDI Export Handler" = r,
+                      tabledata "Item Reference" = r,
+                      tabledata "Sales Header" = rmi,
+                      tabledata "Sales Line" = rmi,
+                      tabledata Item = r,
+                      tabledata "Item Variant" = r,
+                      tabledata Customer = r;
 
     dataset
     {

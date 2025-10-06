@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [receipt-book]
 /// Modules: 
 /// </summary>
@@ -13,6 +13,7 @@ page 5079394 "BET FN Receipt Book List"
     SourceTable = "BET FN Receipt Book";
     UsageCategory = Lists;
     Extensible = true;
+    Permissions = tabledata "BET FN Receipt Book" = r;
 
     layout
     {

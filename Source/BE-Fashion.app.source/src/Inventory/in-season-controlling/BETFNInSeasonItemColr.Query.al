@@ -5,6 +5,7 @@
 query 5407651 "BET FN In Season Item Colr"
 {
     Access = Public;
+    Permissions = tabledata "BET FN In Season Item Trkg" = r;
 
     elements
     {

@@ -467,7 +467,9 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
     begin
         CurrPage.SetSelectionFilter(SalesLine);
         if SalesLine.FindSet() then begin
+#pragma warning disable LC0068 // TODO: - refactor Code in PageExtension
             SalesHeader.Get(SalesLine."Document Type", SalesLine."Document No.");
+#pragma warning restore LC0068 // TODO: - refactor Code in PageExtension
             if BETFNSalesHeaderFunctions.IsReorder_FN(SalesHeader) then
                 Error(OrderTypeRequiresInventoryCheckErr, Rec."BET FN Order Type Variable");
 

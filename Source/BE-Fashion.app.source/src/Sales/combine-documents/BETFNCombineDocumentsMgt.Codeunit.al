@@ -1,10 +1,15 @@
-/// <summary>
+﻿/// <summary>
 /// [combine-documents]
 /// Modules: 
 /// </summary>
 codeunit 5079283 "BET FN Combine Documents Mgt."
 {
     Access = Public;
+    Permissions = tabledata "BET FN Combine Documents Plan." = r,
+                      tabledata "Customer" = r,
+                      tabledata "Return Receipt Header" = r,
+                      tabledata "Sales Header" = r,
+                      tabledata "Sales Shipment Header" = r;
 
     trigger OnRun()
     begin

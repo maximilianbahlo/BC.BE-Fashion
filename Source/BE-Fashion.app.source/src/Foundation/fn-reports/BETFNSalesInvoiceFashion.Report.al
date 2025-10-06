@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [fn-reports]
 /// Modules: 
 /// </summary>
@@ -15,7 +15,41 @@ report 5079401 "BET FN Sales Invoice Fashion"
     RDLCLayout = 'layout/SalesInvoiceFN.rdlc';
     EnableHyperlinks = true;
     Caption = 'Sales - Invoice';
-    Permissions = tabledata "Sales Shipment Buffer" = rimd;
+    Permissions = tabledata "BET FN Document Footer Setup" = r,
+                              tabledata "BET FN Fashion Setup" = r,
+                              tabledata "BET FN Print Matrix Cntr Ent" = rd,
+                              tabledata "BET FN Print Matrix Container" = rd,
+                              tabledata "BET FN Sizes Assigned" = r,
+                              tabledata "Company Information" = r,
+                              tabledata "Country/Region" = r,
+                              tabledata "Currency Exchange Rate" = r,
+                              tabledata "Customer" = r,
+                              tabledata "Dimension Set Entry" = r,
+                              tabledata "General Ledger Setup" = r,
+                              tabledata "Item" = r,
+                              tabledata "Item Ledger Entry" = r,
+                              tabledata "Item Translation" = r,
+                              tabledata "Payment Terms" = r,
+                              tabledata "Posted Assembly Header" = r,
+                              tabledata "Posted Assembly Line" = rmid,
+                              tabledata "Responsibility Center" = r,
+                              tabledata "Sales & Receivables Setup" = r,
+                              tabledata "Sales Invoice Header" = r,
+                              tabledata "Sales Invoice Line" = rid,
+                              tabledata "Sales Shipment Buffer" = rmid,
+                              tabledata "Sales Shipment Header" = r,
+                              tabledata "Sales Shipment Line" = r,
+                              tabledata "Sales Comment Line" = r,
+                              tabledata "Salesperson/Purchaser" = r,
+                              tabledata "Shipment Method" = r,
+                              tabledata "Tariff Number" = r,
+                              tabledata "Tenant Media" = rd,
+                              tabledata "Unit of Measure" = r,
+                              tabledata "Value Entry" = r,
+#pragma warning disable AL0432
+                              tabledata "VAT Amount Line" = rd,
+#pragma warning restore AL0432
+                              tabledata "VAT Clause" = r;
     PreviewMode = PrintLayout;
     Extensible = true;
 

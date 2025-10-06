@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// This page shows the default picture of a fashion document. Use "Picture"-field on item table or fashion documents.
 /// 
 /// Modules: [fashion-documents]
@@ -15,6 +15,7 @@ page 5232588 "BET FN Fashion Doc Prevw Part"
     SourceTable = "BET FN Fashion Document";
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Fashion Document" = r;
 
     layout
     {

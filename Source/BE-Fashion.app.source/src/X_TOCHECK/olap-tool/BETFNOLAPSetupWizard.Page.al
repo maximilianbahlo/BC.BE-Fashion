@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// Page OLAP Wizard (ID 5232699).
 /// [setup]
 /// </summary>
@@ -10,6 +10,9 @@ page 5407802 "BET FN OLAP Setup Wizard"
     SourceTableTemporary = true;
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN OLAP Setup" = r,
+                      tabledata "Media Repository" = r,
+                      tabledata "Media Resources" = r;
 
     layout
     {

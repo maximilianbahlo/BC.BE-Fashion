@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [model-procedure]
 /// Modules: 
 /// </summary>
@@ -13,6 +13,7 @@ page 5138686 "BET FN Model Procedure Line"
     PageType = List;
     SourceTable = "BET FN Model Procedure Line";
     Extensible = true;
+    Permissions = tabledata "BET FN Model Procedure Tmplt" = r;
     ObsoleteState = Pending;
     ObsoleteReason = '#37157 Removed to  Process Chain';
     ObsoleteTag = '26.0';

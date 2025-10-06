@@ -8,6 +8,16 @@ report 5079200 "BET FN Clear Commission Code"
     UsageCategory = None;
     ProcessingOnly = true;
     Extensible = true;
+    Permissions = tabledata "Sales Header" = r,
+                      tabledata "Sales Invoice Header" = r,
+                      tabledata "Sales Invoice Line" = r,
+                      tabledata "Sales Cr.Memo Header" = r,
+                      tabledata "Sales Cr.Memo Line" = r,
+                      tabledata "Sales Shipment Header" = r,
+                      tabledata "Sales Shipment Line" = r,
+                      tabledata "Sales Header Archive" = r,
+                      tabledata "Return Receipt Header" = r,
+                      tabledata "Return Receipt Line" = r;
 
     dataset
     {

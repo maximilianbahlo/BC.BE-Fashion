@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [pmde]
 /// Modules:
 /// </summary>
@@ -15,6 +15,7 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
     UsageCategory = None;
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN MDE Process" = r;
 
     layout
     {

@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [commission]
 /// Modules: 
 /// </summary>
@@ -14,6 +14,7 @@ page 5079329 "BET FN Commission Calcu Subp"
     SourceTableView = sorting("Source Document Type", "Source Document No.", "Source Document Line No.");
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Commission Calcu Hdr" = r;
 
     layout
     {

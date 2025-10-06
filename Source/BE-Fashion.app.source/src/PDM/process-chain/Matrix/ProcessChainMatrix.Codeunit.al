@@ -8,6 +8,7 @@ using BeTerna.PDM.ProcessChain.Template;
 codeunit 5232580 "Process Chain Matrix"
 {
     Access = Public;
+    Permissions = tabledata "Process Chain Ln" = r;
 
     /// <summary>
     /// [ProcessChain] Get No of Task for Responsibility and Date Filter

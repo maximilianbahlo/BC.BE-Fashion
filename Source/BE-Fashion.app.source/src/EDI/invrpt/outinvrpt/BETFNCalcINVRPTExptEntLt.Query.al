@@ -5,6 +5,9 @@
 query 5407705 "BET FN Calc INVRPT Expt Ent Lt"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Export Schedule" = r,
+                  tabledata "BET FN EDI Partner" = r,
+                  tabledata "BET FN EDI Export Entry" = r;
 
     elements
     {

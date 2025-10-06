@@ -1,4 +1,4 @@
-namespace BeTerna.Fashion.Inventory.Lot;
+﻿namespace BeTerna.Fashion.Inventory.Lot;
 
 using BeTerna.Fashion.Inventory.Lot.Document;
 using Microsoft.Inventory.Item;
@@ -6,6 +6,9 @@ using Microsoft.Inventory.Item;
 codeunit 5232694 "Default Lot Select Item" implements "I Default Lot Select"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Size Runs Assigned" = r,
+                      tabledata "Default Lot Header" = ri,
+                      tabledata "Item" = r;
 
     /// <summary>
     /// Collects and shows the default lots for the given variant record.

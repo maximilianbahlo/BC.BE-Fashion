@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [event-subscription]
 /// Modules: 
 /// </summary>
@@ -9,6 +9,8 @@ table 5079219 "BET FN Event Subscription Buf"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Event Subscription Buf" = r,
+                      tabledata "Event Subscription" = r;
 
     fields
     {

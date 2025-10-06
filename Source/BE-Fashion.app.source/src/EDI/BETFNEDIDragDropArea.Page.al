@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [edi]
 /// Defines a drag and drop area for importing EDI files.
 /// </summary>
@@ -11,6 +11,7 @@ page 5079471 "BET FN EDI DragDrop Area"
     Caption = 'Local file import';
     SourceTableTemporary = true;
     Extensible = true;
+    Permissions = tabledata "BET FN EDI File Browser" = r;
 
     layout
     {

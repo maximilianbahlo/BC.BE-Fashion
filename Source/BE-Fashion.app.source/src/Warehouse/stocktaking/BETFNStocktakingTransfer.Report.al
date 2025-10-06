@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// 
 /// 
 /// Modules: [stocktaking]
@@ -10,6 +10,10 @@ report 5079354 "BET FN Stocktaking Transfer"
     Caption = 'Stocktaking Transfer';
     ProcessingOnly = true;
     Extensible = true;
+    Permissions = tabledata "BET FN Stock Shlf Prot Ent" = r,
+                      tabledata "BET FN Stock Shlf Prot Hdr" = rm,
+                      tabledata "Item Journal Batch" = r,
+                      tabledata "Item Journal Line" = r;
 
     dataset
     {

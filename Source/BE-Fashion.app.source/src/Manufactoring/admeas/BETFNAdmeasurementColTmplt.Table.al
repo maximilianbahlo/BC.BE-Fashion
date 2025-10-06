@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [admeas]
 /// Modules: 
 /// </summary>
@@ -10,6 +10,7 @@ table 5138695 "BET FN Admeasurement Col Tmplt"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Admeas Col Tmplt Ln" = rd;
 
     fields
     {

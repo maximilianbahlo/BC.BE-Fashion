@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [pmde]
 /// Modules:
 /// </summary>
@@ -13,6 +13,7 @@ page 5407725 "BET FN MDE Picking Carrg Info"
     UsageCategory = None;
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Picking Carriage Header" = r;
 
     layout
     {

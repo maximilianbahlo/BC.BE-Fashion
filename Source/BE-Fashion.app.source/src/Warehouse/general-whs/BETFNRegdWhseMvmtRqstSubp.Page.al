@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [general-whs]
 /// Modules: 
 /// </summary>
@@ -15,6 +15,7 @@ page 5407738 "BET FN Regd WhseMvmt Rqst Subp"
     SourceTableView = sorting("Activity Type", "No.", "Line No.");
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "Bin Content" = r;
 
     layout
     {

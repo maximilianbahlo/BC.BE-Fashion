@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [restacking]
 /// </summary>
 page 5594122 "BET FN Restacking Scan Reqs."
@@ -13,6 +13,7 @@ page 5594122 "BET FN Restacking Scan Reqs."
     ApplicationArea = All;
     UsageCategory = None;
     Extensible = true;
+    Permissions = tabledata "BET FN Restacking Scan Request" = r;
 
     layout
     {

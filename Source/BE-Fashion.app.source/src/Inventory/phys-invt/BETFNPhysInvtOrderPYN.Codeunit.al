@@ -1,7 +1,8 @@
-codeunit 5079257 "BET FN Phys Invt Order-P YN"
+﻿codeunit 5079257 "BET FN Phys Invt Order-P YN"
 {
     TableNo = "Phys. Invt. Order Header";
     Access = Public;
+    Permissions = tabledata "Phys. Invt. Order Header" = r;
 
     trigger OnRun()
     var

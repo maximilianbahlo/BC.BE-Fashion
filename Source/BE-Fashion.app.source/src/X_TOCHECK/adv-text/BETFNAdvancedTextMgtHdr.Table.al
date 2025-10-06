@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [adv-text]
 /// Modules: 
 /// </summary>
@@ -11,6 +11,11 @@ table 5232600 "BET FN Advanced Text Mgt Hdr"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Adv Txt Mgt Tab Cat" = r,
+                      tabledata "BET FN Advanced Text Mgt Hdr" = r,
+                      tabledata "BET FN Advanced Text Mgt Ln" = rid,
+                      tabledata "Comment Line" = rid,
+                      tabledata "Language" = r;
 
     fields
     {

@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [receipt-book]
 /// Modules: 
 /// </summary>
@@ -10,6 +10,8 @@ report 5079390 "BET FN Receipt Book"
     RDLCLayout = 'layout/ReceiptBook.rdlc';
     Caption = 'Receipt Book';
     Extensible = true;
+    Permissions = tabledata "Vendor" = r,
+                      tabledata "BET FN Receipt Book" = r;
 
     dataset
     {

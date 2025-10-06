@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [fn-core]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,10 @@ page 5079335 "BET FN Reorganize Stats Tabs"
     UsageCategory = None;
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Item Category Size Run" = rid,
+                      tabledata "BET FN Item Category Vendor" = rid,
+                      tabledata "Item" = r,
+                      tabledata "Item Ledger Entry" = r;
 
     layout
     {

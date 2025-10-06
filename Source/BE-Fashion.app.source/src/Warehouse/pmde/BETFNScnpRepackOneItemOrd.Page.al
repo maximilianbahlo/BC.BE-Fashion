@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [pmde]
 /// Modules:
 /// </summary>
@@ -8,6 +8,21 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
     UsageCategory = None;
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN BE Warehouse Setup" = r,
+                      tabledata "BET FN Colour" = r,
+                      tabledata "BET FN Package Header" = rm,
+                      tabledata "BET FN Package Line" = r,
+                      tabledata "BET FN Picking Carriage Header" = r,
+                      tabledata "BET FN Picking Carriage Line" = r,
+                      tabledata "BET FN Shipping Station" = r,
+                      tabledata "BET FN Shipping Unit" = r,
+                      tabledata "BET FN Sizes Total" = r,
+                      tabledata "Comment Line" = r,
+                      tabledata "Customer" = r,
+                      tabledata "Item" = r,
+                      tabledata "Item Reference" = r,
+                      tabledata "Warehouse Shipment Header" = r,
+                      tabledata "Warehouse Shipment Line" = r;
 
     layout
     {

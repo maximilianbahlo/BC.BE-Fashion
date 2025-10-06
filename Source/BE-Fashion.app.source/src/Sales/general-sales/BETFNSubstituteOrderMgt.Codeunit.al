@@ -1,10 +1,13 @@
-/// <summary>
+﻿/// <summary>
 /// [general-sales]
 /// Modules: 
 /// </summary>
 codeunit 5079393 "BET FN Substitute Order Mgt"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Fashion Setup" = r,
+                      tabledata "Sales Header" = rmi,
+                      tabledata "Sales Line" = rmi;
 
     procedure CreateSubstOrderFromReturnOrd(SalesHeader_PT: Record "Sales Header"; var SalesLine_PT: Record "Sales Line"; HideDialog_P: Boolean)
     var

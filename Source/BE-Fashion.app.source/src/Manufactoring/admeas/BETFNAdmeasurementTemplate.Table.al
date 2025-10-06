@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [admeas]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,8 @@ table 5138697 "BET FN Admeasurement Template"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Admeasurement Tmplt Ln" = rmid,
+                      tabledata "BET FN Sizes Assigned" = r;
 
     fields
     {

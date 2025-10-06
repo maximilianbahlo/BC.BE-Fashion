@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [currency-planning]
 /// Modules: 
 /// </summary>
@@ -16,6 +16,7 @@ page 5407620 "BET FN Curr Plan Requirements"
     ApplicationArea = All;
     UsageCategory = Documents;
     Extensible = true;
+    Permissions = tabledata "Purchase Header" = r;
 
     layout
     {

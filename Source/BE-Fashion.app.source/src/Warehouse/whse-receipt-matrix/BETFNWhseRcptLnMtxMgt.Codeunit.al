@@ -1,10 +1,20 @@
-/// <summary>
+﻿/// <summary>
 /// [whse-receipt-matrix]
 /// Modules: 
 /// </summary>
 codeunit 5079205 "BET FN Whse Rcpt Ln Mtx Mgt"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Size Runs Assigned" = r,
+                      tabledata "BET FN Sizes Assigned" = r,
+                      tabledata "BET FN Warehouse Rcpt Ln Mtx" = rimd,
+                      tabledata "Field" = r,
+                      tabledata "Item Variant" = r,
+                      tabledata "Purchase Header" = r,
+                      tabledata "Purchase Line" = ri,
+                      tabledata "Warehouse Receipt Header" = rm,
+                      tabledata "Warehouse Receipt Line" = rmid,
+                      tabledata "Warehouse Request" = r;
 
     var
         AcceptSurplusInReceiptQst: Label 'There are surpluses in receipt. Accept them?';

@@ -8,6 +8,7 @@ using Microsoft.Foundation.Calendar;
 codeunit 5232603 "Process Chain Doc EH"
 {
     Access = Public;
+    Permissions = tabledata "Process Chain Hdr" = r;
 
     [EventSubscriber(ObjectType::Table, Database::"Customized Calendar Change", OnAfterCalcCalendarCode, '', false, false)]
     local procedure SetCalenderCode(var CustomizedCalendarChange: Record "Customized Calendar Change")

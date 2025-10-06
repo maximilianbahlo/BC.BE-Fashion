@@ -1,10 +1,22 @@
-/// <summary>
+﻿/// <summary>
 /// [barcode]
 /// Modules: 
 /// </summary>
 codeunit 5079472 "BET FN Barcode Scan Mgt"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Identification Card" = r,
+                      tabledata "BET FN Price Mgt Detail Line" = r,
+                      tabledata "BET FN Price Mgt Line" = rm,
+                      tabledata "BET FN Whse. Receipt P. Header" = r,
+                      tabledata "Item" = r,
+                      tabledata "Item Identifier" = r,
+                      tabledata "Item Journal Line" = rmid,
+                      tabledata "Item Reference" = r,
+                      tabledata "Phys. Invt. Record Line" = rmid,
+                      tabledata "Purchase Line" = rmid,
+                      tabledata "Sales Line" = rmid,
+                      tabledata "Transfer Line" = rmid;
 
     var
         OpenMatrix_G: Boolean;

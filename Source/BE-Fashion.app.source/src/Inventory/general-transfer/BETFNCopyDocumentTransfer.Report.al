@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [general-transfer]
 /// Modules: 
 /// </summary>
@@ -10,6 +10,9 @@ report 5079234 "BET FN Copy Document Transfer"
     Caption = 'Copy Document Transfer';
     ProcessingOnly = true;
     Extensible = true;
+    Permissions = tabledata "Transfer Header" = r,
+                      tabledata "Transfer Receipt Header" = r,
+                      tabledata "Transfer Shipment Header" = r;
 
     dataset
     {

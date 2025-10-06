@@ -1,9 +1,10 @@
-/// <summary>
+﻿/// <summary>
 /// [fn-core]
 /// Modules: 
 /// </summary>
 page 5138689 "BET FN Model List"
 {
+
     ApplicationArea = All;
     Caption = 'Models';
     CardPageId = "BET FN Model Card";
@@ -14,6 +15,21 @@ page 5138689 "BET FN Model List"
                             "BET FN Item Type" = const(Production));
     UsageCategory = Lists;
     Extensible = true;
+    Permissions = tabledata "BET FN Admeas Prod Dvlpmt" = r,
+                      tabledata "BET FN Admeasurement Scale" = r,
+                      tabledata "BET FN Calculation Header" = ri,
+                      tabledata "BET FN Colour Position" = r,
+                      tabledata "BET FN Colour Position Matrix" = r,
+                      tabledata "BET FN Fashion Dimensions" = r,
+                      tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN Model Property" = r,
+#pragma warning disable AL0432
+                      tabledata "BET FN Process Chain Header" = ri,
+#pragma warning restore AL0432
+                      tabledata "BET FN Product Planning" = r,
+                      tabledata "BET FN Size Runs Assigned" = r,
+                      tabledata "Item" = r,
+                      tabledata "Item Variant" = r;
 
     layout
     {

@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// 
 /// Modules: [brand]
 /// </summary>
@@ -12,6 +12,7 @@ page 5079226 "BET FN Brands List"
     SourceTable = "BET FN Brand";
     UsageCategory = Lists;
     Extensible = true;
+    Permissions = tabledata "BET FN Brand" = r;
 
     layout
     {

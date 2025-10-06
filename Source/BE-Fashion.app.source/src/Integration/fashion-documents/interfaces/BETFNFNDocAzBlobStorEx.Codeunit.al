@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// Provides the handling implementation for Azure Blob Storage fashion document storage values.
 /// 
 /// Modules: [fashion-documents]
@@ -6,6 +6,8 @@
 codeunit 5079312 "BET FN FN Doc Az Blob Stor. Ex" implements "BET FN Fashion Doc Storage Ex"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Fashion Doc Typ Assgd" = r,
+                  tabledata "BET FN Fashion Document" = rm;
 
     var
         BlobStorageBaseUrlLbl: Label 'https://%1.blob.core.windows.net', Comment = '%1 = Storage Account Name', Locked = true;

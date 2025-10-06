@@ -20,6 +20,8 @@ page 5407808 "Proc Chain Tasks by Item Crd"
     InsertAllowed = false;
     Extensible = true;
     UsageCategory = Tasks;
+    Permissions = tabledata "Process Chain Hdr" = r;
+
     layout
     {
         area(Content)

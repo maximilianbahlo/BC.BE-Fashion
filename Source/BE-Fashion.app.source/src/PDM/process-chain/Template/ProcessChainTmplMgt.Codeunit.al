@@ -9,6 +9,10 @@ using BeTerna.PDM.ProcessChain.Task;
 codeunit 5138645 "Process Chain Tmpl Mgt"
 {
     Access = Public;
+    Permissions =
+        tabledata "Team Salesperson" = r,
+        tabledata "Process Chain Task" = r,
+        tabledata "Process Chain Hdr Tp As" = r;
 
     /// <summary>
     /// [ProcessChain] Validate Responsibility field in Process Chain Template Line.

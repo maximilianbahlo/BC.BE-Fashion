@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [package]
 /// Modules: 
 /// </summary>
@@ -13,6 +13,16 @@ report 5079415 "BET FN Package Content Label"
     Caption = 'Package Content Label';
     PreviewMode = PrintLayout;
     Extensible = true;
+    Permissions = tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN Package Header" = r,
+                      tabledata "BET FN Package Line" = rmid,
+                      tabledata "BET FN Sizes Assigned" = r,
+                      tabledata "Company Information" = r,
+                      tabledata "Customer" = r,
+                      tabledata "Item" = r,
+                      tabledata "Location" = r,
+                      tabledata "Sales & Receivables Setup" = r,
+                      tabledata "Warehouse Shipment Header" = r;
 
     dataset
     {

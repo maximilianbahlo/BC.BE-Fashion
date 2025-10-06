@@ -1,10 +1,18 @@
-/// <summary>
+﻿/// <summary>
 /// [cronus-object-functions]
 /// Modules: 
 /// </summary>
 codeunit 5079447 "BET FN Item Jnl Line Funcs 2"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN Matrix Buffer" = r,
+                      tabledata "BET FN Order Type" = r,
+                      tabledata "Item" = r,
+                      tabledata "Item Journal Batch" = r,
+                      tabledata "Item Variant" = r,
+                      tabledata "Sales Header" = r,
+                      tabledata "Sales Line" = r;
 
     /// <summary>
     /// OnItemJnlLineBeforeItemNetChange_FN.

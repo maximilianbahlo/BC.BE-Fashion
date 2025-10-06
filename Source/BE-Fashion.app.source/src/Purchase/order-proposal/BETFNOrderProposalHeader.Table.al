@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [order-proposal]
 /// Modules: 
 /// </summary>
@@ -10,6 +10,13 @@ table 5232710 "BET FN Order Proposal Header"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN Location Assigned" = r,
+                      tabledata "BET FN Order Proposal Header" = r,
+                      tabledata "BET FN Order Proposal Line" = rd,
+                      tabledata "BET FN Season" = r,
+                      tabledata "Item" = r,
+                      tabledata "Location" = r;
 
     fields
     {

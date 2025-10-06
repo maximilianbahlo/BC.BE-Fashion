@@ -1,13 +1,24 @@
-/// <summary>
+﻿/// <summary>
 /// [cronus-object-functions]
 /// Modules: 
 /// </summary>
 codeunit 5079242 "BET FN Whse Post Rcpt Funcs"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Advice Header" = r,
+                      tabledata "BET FN Advice Line" = rm,
+                      tabledata "BET FN Fashion Setup" = r,
+                      tabledata "Event Subscription" = r,
+                      tabledata "Item" = r,
+                      tabledata "Warehouse Receipt Header" = r,
+                      tabledata "Warehouse Receipt Line" = rd,
+                      tabledata "Warehouse Setup" = r,
+                      tabledata "Purchase Line" = r,
+                      tabledata "Sales Line" = r,
+                      tabledata "Transfer Line" = r;
 
     /// <summary>
-    /// // Fill FN fields on warehouse journal line
+    /// // Fill FNfields on warehouse journal line
     /// </summary>
     /// <param name="TempWarehouseJournalLine_PT"></param>
     /// <param name="PostedWhseReceiptLine_PT"></param>

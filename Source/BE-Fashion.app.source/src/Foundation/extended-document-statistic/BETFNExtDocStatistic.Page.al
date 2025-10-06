@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// Page BET FN Ext. Doc. Statistic (ID 5594135).
 /// </summary>
 page 5594135 "BET FN Ext. Doc. Statistic"
@@ -16,6 +16,9 @@ page 5594135 "BET FN Ext. Doc. Statistic"
     ApplicationArea = All;
     UsageCategory = None;
     Extensible = true;
+    Permissions = tabledata "BET FN Ext. Doc. Stat. Buffer" = r,
+                      tabledata "Purchase Header" = r,
+                      tabledata "Sales Header" = r;
 
     layout
     {

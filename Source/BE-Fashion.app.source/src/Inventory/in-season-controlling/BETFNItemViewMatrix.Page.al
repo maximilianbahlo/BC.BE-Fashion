@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// 
 /// 
 /// Modules: [in-season-controlling]
@@ -16,6 +16,14 @@ page 5232687 "BET FN Item View Matrix"
     SourceTableTemporary = true;
     UsageCategory = ReportsAndAnalysis;
     Extensible = true;
+    Permissions = tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN In Season Ctrlg Mtx" = rid,
+                      tabledata "BET FN In Season Loc Cont Mtx" = r,
+                      tabledata "BET FN Price Mgt Line" = r,
+                      tabledata "Company" = r,
+                      tabledata "Customer Price Group" = r,
+                      tabledata "Item" = r,
+                      tabledata "Item Ledger Entry" = r;
 
     layout
     {

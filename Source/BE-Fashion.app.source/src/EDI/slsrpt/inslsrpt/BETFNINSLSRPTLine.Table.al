@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [edi]
 /// Modules: 
 /// </summary>
@@ -9,6 +9,7 @@ table 5079461 "BET FN IN SLSRPT Line"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN IN SLSRPT Header" = r;
 
     fields
     {

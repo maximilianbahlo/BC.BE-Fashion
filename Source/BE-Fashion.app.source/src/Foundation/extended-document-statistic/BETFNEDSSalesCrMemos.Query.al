@@ -2,6 +2,11 @@ query 5594140 "BET FN EDS Sales Cr. Memos"
 {
     // version FN,EDS
     Access = Public;
+    Permissions = tabledata "Sales Line" = r,
+                  tabledata Item = r,
+                  tabledata "BET FN Colours Assigned" = r,
+                  tabledata Location = r,
+                  tabledata "Item Category" = r;
 
     elements
     {

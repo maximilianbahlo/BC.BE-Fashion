@@ -1,10 +1,11 @@
-/// <summary>
+﻿/// <summary>
 /// Codeunit contains event subscribers for table 6661 "Return Receipt Line".
 /// Modules: [cronus-object-functions] [commission]
 /// </summary>
 codeunit 5232638 "BET FN T6661ReturnReceiptLnEH"
 {
     Access = Public;
+    Permissions = tabledata "Sales Comment Line" = r;
 
     [EventSubscriber(ObjectType::Table, Database::"Return Receipt Line", OnAfterCopyFieldsFromReturnReceiptLine, '', false, false)]
     local procedure OnAfterCopyFieldsFromReturnReceiptLine(var ReturnReceiptLine: Record "Return Receipt Line"; var SalesLine: Record "Sales Line")

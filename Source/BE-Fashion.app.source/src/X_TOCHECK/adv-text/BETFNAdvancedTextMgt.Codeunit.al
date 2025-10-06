@@ -1,10 +1,23 @@
-/// <summary>
+﻿/// <summary>
 /// [adv-text]
 /// Modules: 
 /// </summary>
 codeunit 5232600 "BET FN Advanced Text Mgt"
 {
     Access = Public;
+    Permissions = tabledata "AllObjWithCaption" = r,
+                      tabledata "BET FN Adv Txt Mgt Tab Cat" = r,
+                      tabledata "BET FN Advanced Text Mgt Hdr" = rid,
+                      tabledata "BET FN Advanced Text Mgt Ln" = ri,
+                      tabledata "BET FN Advanced Text Mgt Tab" = r,
+                      tabledata "Customer" = r,
+                      tabledata "G/L Account" = r,
+                      tabledata "Item" = r,
+                      tabledata "Purchase Header" = r,
+                      tabledata "Purchase Line" = r,
+                      tabledata "Resource" = r,
+                      tabledata "Sales Header" = r,
+                      tabledata "Sales Line" = r;
 
     var
         OptionValueCaption_G: array[4] of Text;

@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [restacking]
 /// </summary>
 table 5594117 "BET FN Restacking Inbound"
@@ -9,6 +9,9 @@ table 5594117 "BET FN Restacking Inbound"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Restacking Inbound" = rmd,
+                      tabledata "BET FN Restacking Scan Request" = r,
+                      tabledata "Item" = r;
 
     fields
     {

@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [intercompany]
 /// Modules: 
 /// </summary>
@@ -9,6 +9,9 @@
 codeunit 5079226 "BET FN Purch Post IC Post Func"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Intercompany Setup" = r,
+                      tabledata "Purchase Line" = r,
+                      tabledata "Warehouse Receipt Header" = r;
 
     /// <summary>
     /// IC Rücksendung für Einkaufsreklamation erstellen.

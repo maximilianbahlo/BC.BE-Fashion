@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [general-purchase]
 /// Modules: 
 /// </summary>
@@ -11,7 +11,10 @@ page 5232564 "BET FN Get Purchase Receipts"
     DeleteAllowed = false;
     InsertAllowed = false;
     PageType = List;
-    Permissions = tabledata "Purch. Rcpt. Header" = rm;
+    Permissions = tabledata "Purch. Rcpt. Header" = rm,
+                              tabledata "Purch. Rcpt. Line" = r,
+                              tabledata "Purchase Header" = rm,
+                              tabledata "Purchase Line" = r;
     SourceTable = "Purch. Rcpt. Header";
     Extensible = true;
 

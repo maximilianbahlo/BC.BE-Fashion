@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// 
 /// 
 /// Modules: [production]
@@ -16,6 +16,9 @@ page 5079427 "BET FN Prod BOM Consump Mtx"
     SourceTableView = where("Line Type" = const(Component));
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Colours Assigned" = r,
+                      tabledata "BET FN Prod BOM Mtx Buf" = rmd,
+                      tabledata "Item" = r;
 
     layout
     {

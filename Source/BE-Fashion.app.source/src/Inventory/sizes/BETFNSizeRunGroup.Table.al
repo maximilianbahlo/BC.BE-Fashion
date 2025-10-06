@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [fn-core]
 /// Modules: 
 /// </summary>
@@ -10,6 +10,8 @@ table 5079213 "BET FN Size Run Group"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Size Runs Total" = r,
+                      tabledata "BET FN Sizes Assigned" = r;
 
     fields
     {
@@ -96,7 +98,9 @@ table 5079213 "BET FN Size Run Group"
             repeat
                 SizesAssignedTemp_PT.Init();
                 SizesAssignedTemp_PT.TransferFields(SizesAssigned_LT);
+#pragma warning disable LC0068
                 SizesAssignedTemp_PT.Insert();
+#pragma warning restore LC0068
             until SizesAssigned_LT.Next() = 0;
     end;
 
@@ -113,18 +117,24 @@ table 5079213 "BET FN Size Run Group"
                 begin
                     SizesAssignedTemp_PT.Init();
                     SizesAssignedTemp_PT.TransferFields(CurrentSizesAssigned_PT);
+#pragma warning disable LC0068
                     SizesAssignedTemp_PT.Insert();
+#pragma warning restore LC0068
                 end;
             AlterationType_P::modify:
                 begin
                     SizesAssignedTemp_PT.Get(CurrentSizesAssigned_PT."Size Run", CurrentSizesAssigned_PT.Size);
                     SizesAssignedTemp_PT.TransferFields(CurrentSizesAssigned_PT);
+#pragma warning disable LC0068
                     SizesAssignedTemp_PT.Modify();
+#pragma warning restore LC0068
                 end;
             AlterationType_P::delete:
                 begin
                     SizesAssignedTemp_PT.Get(CurrentSizesAssigned_PT."Size Run", CurrentSizesAssigned_PT.Size);
+#pragma warning disable LC0068                    
                     SizesAssignedTemp_PT.Delete();
+#pragma warning restore LC0068
                 end;
         end;
     end;

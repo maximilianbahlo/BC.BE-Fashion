@@ -1,10 +1,12 @@
-/// <summary>
+﻿/// <summary>
 /// [cronus-object-functions]
 /// Modules: 
 /// </summary>
 codeunit 5079227 "BET FN Navigate Functions"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Posted Logistic Cor Hdr" = r,
+                      tabledata "BET FN Stock Value Entry" = r;
 
     /// <summary>
     /// FindPostedLogCorrHeader.

@@ -5,6 +5,8 @@
 query 5407666 "BET FN GetQtyFrmRegWhseActivLn"
 {
     Access = Public;
+    Permissions = tabledata "Registered Whse. Activity Hdr." = r,
+                  tabledata "Registered Whse. Activity Line" = r;
 
     elements
     {

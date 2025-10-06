@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [replenishment]
 /// Modules: 
 /// </summary>
@@ -11,6 +11,7 @@ table 5079397 "BET FN Replenishment Line"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN NOS Sales Ent To Rplnsh" = rm;
 
     fields
     {

@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [stock-value]
 /// Modules: 
 /// </summary>
@@ -14,6 +14,9 @@ page 5232589 "BET FN Stock Value Entries"
     PageType = List;
     SourceTable = "BET FN Stock Value Entry";
     Extensible = true;
+    Permissions = tabledata "Item" = r,
+                      tabledata "Location" = r,
+                      tabledata "Object Translation" = r;
 
     layout
     {

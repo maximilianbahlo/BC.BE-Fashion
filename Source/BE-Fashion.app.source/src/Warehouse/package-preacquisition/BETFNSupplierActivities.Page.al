@@ -1,4 +1,4 @@
-page 5581076 "BET FN Supplier Activities"
+﻿page 5581076 "BET FN Supplier Activities"
 {
     Caption = 'Supplier Activities';
     PageType = CardPart;
@@ -6,6 +6,8 @@ page 5581076 "BET FN Supplier Activities"
     UsageCategory = Administration;
     SourceTable = "BET FN Supplier Portal Cue";
     Extensible = true;
+    Permissions = tabledata "User Setup" = r,
+                      tabledata "Vendor" = r;
 
     layout
     {

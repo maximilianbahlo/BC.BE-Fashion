@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [planning]
 /// Modules: 
 /// </summary>
@@ -14,6 +14,7 @@ page 5138667 "BET FN Fields List"
     PageType = List;
     SourceTable = "Field";
     Extensible = true;
+    Permissions = tabledata "AllObjWithCaption" = r;
 
     layout
     {

@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [edi]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,8 @@ page 5079494 "BET FN IN DESADV Subpage"
     PageType = ListPart;
     SourceTable = "BET FN IN DESADV Line";
     Extensible = true;
+    Permissions = tabledata "BET FN IN DESADV Line" = r,
+                      tabledata "Item" = r;
 
     layout
     {

@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [depreciated-objects]
 /// Modules: 
 /// </summary>
@@ -15,6 +15,20 @@ page 5079360 "BET FN Order Fashion Dimension"
     ObsoleteState = Pending;
     ObsoleteReason = 'This page is no longer used.';
     ObsoleteTag = '25.3';
+    Permissions = tabledata "BET FN Fashion Default Dim" = r,
+                      tabledata "BET FN Fashion Dimension 1" = r,
+                      tabledata "BET FN Fashion Dimension 10" = r,
+                      tabledata "BET FN Fashion Dimension 2" = r,
+                      tabledata "BET FN Fashion Dimension 3" = r,
+                      tabledata "BET FN Fashion Dimension 4" = r,
+                      tabledata "BET FN Fashion Dimension 5" = r,
+                      tabledata "BET FN Fashion Dimension 6" = r,
+                      tabledata "BET FN Fashion Dimension 7" = r,
+                      tabledata "BET FN Fashion Dimension 8" = r,
+                      tabledata "BET FN Fashion Dimension 9" = r,
+                      tabledata "BET FN Fashion Dimensions" = r,
+                      tabledata "BET FN Fashion Setup" = r,
+                      tabledata "Purchase Line" = r;
 
     layout
     {

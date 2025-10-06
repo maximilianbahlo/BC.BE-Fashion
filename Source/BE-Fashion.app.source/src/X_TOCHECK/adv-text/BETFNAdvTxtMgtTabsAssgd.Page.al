@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [adv-text]
 /// Modules: 
 /// </summary>
@@ -13,6 +13,7 @@ page 5232642 "BET FN Adv Txt Mgt Tabs Assgd"
     PageType = List;
     SourceTable = "BET FN Adv Txt Mgt Tab Cat";
     Extensible = true;
+    Permissions = tabledata "BET FN Advanced Text Mgt Tab" = r;
 
     layout
     {

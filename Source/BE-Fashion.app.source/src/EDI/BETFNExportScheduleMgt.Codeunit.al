@@ -1,10 +1,16 @@
-/// <summary>
+﻿/// <summary>
 /// [edi]
 /// Modules: 
 /// </summary>
 codeunit 5407706 "BET FN Export Schedule Mgt"
 {
     Access = Public;
+    Permissions = tabledata "BET FN EDI Export Entry" = rm,
+                      tabledata "BET FN EDI Export Handler" = r,
+                      tabledata "BET FN EDI Export Header" = rmid,
+                      tabledata "BET FN EDI Export Line" = ri,
+                      tabledata "BET FN EDI Partner" = r,
+                      tabledata "BET FN Export Schedule" = r;
 
     trigger OnRun()
     var

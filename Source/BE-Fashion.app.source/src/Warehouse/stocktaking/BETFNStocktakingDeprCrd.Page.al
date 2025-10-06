@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// 
 /// 
 /// Modules: [stocktaking]
@@ -12,6 +12,7 @@ page 5079359 "BET FN Stocktaking Depr Crd"
     UsageCategory = None;
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Stocktaking Depr" = r;
 
     layout
     {

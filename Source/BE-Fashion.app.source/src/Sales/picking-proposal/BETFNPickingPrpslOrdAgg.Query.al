@@ -6,6 +6,7 @@ query 5232713 "BET FN Picking Prpsl Ord Agg"
 {
     Caption = 'Picking Proposal Order Aggr';
     Access = Public;
+    Permissions = tabledata "BET FN Pickg Prpsl Presel Dtl" = r;
 
     elements
     {

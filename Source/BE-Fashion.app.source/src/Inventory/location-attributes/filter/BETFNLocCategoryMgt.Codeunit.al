@@ -1,7 +1,8 @@
-codeunit 5079292 "BET FN Loc Category Mgt"
+﻿codeunit 5079292 "BET FN Loc Category Mgt"
 {
     EventSubscriberInstance = Manual;
     Access = Public;
+    Permissions = tabledata "BET FN Location Attr Category" = rmid;
 
     var
         TempLocationCategory: Record "BET FN Location Attr Category" temporary;

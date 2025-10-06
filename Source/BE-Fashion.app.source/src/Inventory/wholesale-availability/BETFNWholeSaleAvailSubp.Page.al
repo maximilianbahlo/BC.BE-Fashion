@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [wholesale-availability]
 /// Modules: 
 /// </summary>
@@ -11,6 +11,11 @@ page 5079308 "BET FN Whole Sale Avail Subp"
     SourceTable = "BET FN Whole Sale Availability";
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Whole Sale Availability" = r,
+                      tabledata "Purchase Header" = r,
+                      tabledata "Purchase Line" = r,
+                      tabledata "Sales Header" = r,
+                      tabledata "Sales Line" = r;
 
     layout
     {

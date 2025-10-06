@@ -1,10 +1,14 @@
-/// <summary>
+﻿/// <summary>
 /// [picking-proposal]
 /// Modules: 
 /// </summary>
 codeunit 5407734 "BET FN NAS Picking Prpsl Mgt"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Picking Proposal Header" = rmi,
+                      tabledata "BET FN Picking Proposal Presel" = r,
+                      tabledata "BET FN Picking Prpsl Bat Setup" = rm,
+                      tabledata "BET FN Picking Prpsl Pres Fltr" = r;
 
     trigger OnRun()
     begin

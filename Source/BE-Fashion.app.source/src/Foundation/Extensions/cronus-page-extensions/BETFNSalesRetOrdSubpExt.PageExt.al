@@ -207,7 +207,9 @@ pageextension 5079210 "BET FN Sales Ret Ord Subp Ext" extends "Sales Return Orde
 
                     SalesLine_LT.Reset();
                     BETFNGetSelectionFilter(SalesLine_LT);
+#pragma warning disable LC0068 // TODO: - refactor Code in PageExtension
                     SalesHeader_LT.Get(Rec."Document Type", Rec."Document No.");
+#pragma warning restore LC0068 // TODO: - refactor Code in PageExtension
                     Clear(SubstituteOrderMgt_LC);
                     SubstituteOrderMgt_LC.CreateSubstOrderFromReturnOrd(SalesHeader_LT, SalesLine_LT, false);
                 end;
@@ -350,7 +352,9 @@ pageextension 5079210 "BET FN Sales Ret Ord Subp Ext" extends "Sales Return Orde
         MyNotification: Notification;
         ExternalDocumentErrorLbl: Label 'No external documents can be created for table %1. Please add the table in the external documents setup.', Comment = '%1';
     begin
+#pragma warning disable LC0068 // TODO: - refactor Code in PageExtension
         if not BETFNFashionDocSrcTabs.Get(Database::"Sales Line") then begin
+#pragma warning restore LC0068 // TODO: - refactor Code in PageExtension
             MyNotification.Message := StrSubstNo(ExternalDocumentErrorLbl, SalesLine.TableCaption);
             MyNotification.Scope := NotificationScope::LocalScope;
             MyNotification.Send();

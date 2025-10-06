@@ -6,6 +6,12 @@ query 5407544 "BET FN Phys Post Invt Dev Loop"
 {
     Access = Public;
     OrderBy = ascending(ItemCategoryCode), ascending(ItemNo), ascending(Colour);
+    Permissions = tabledata "Phys. Inventory Ledger Entry" = r,
+                      tabledata Location = r,
+                      tabledata "BET FN Division" = r,
+                      tabledata "BET FN Main Waregroup" = r,
+                      tabledata "Item Category" = r,
+                      tabledata "BET FN Colours Assigned" = r;
 
     elements
     {

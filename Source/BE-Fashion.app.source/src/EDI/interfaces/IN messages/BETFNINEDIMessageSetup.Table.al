@@ -1,4 +1,4 @@
-table 5079343 "BET FN IN EDI Message Setup"
+﻿table 5079343 "BET FN IN EDI Message Setup"
 {
     DataClassification = CustomerContent;
     Caption = 'IN EDI Message Setup';
@@ -6,6 +6,8 @@ table 5079343 "BET FN IN EDI Message Setup"
     DrillDownPageId = "BET FN IN EDI Message Setup";
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN EDI Setup" = r,
+                      tabledata "BET FN IN EDI Message Setup" = rmi;
 
     fields
     {

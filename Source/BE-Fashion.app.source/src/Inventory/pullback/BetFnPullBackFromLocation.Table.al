@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [pullback]
 /// </summary>
 table 5594102 "BET FN Pull Back From Location"
@@ -7,6 +7,9 @@ table 5594102 "BET FN Pull Back From Location"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Pull Back Header" = rm,
+                      tabledata "Location" = r,
+                      tabledata "Vendor" = r;
 
     fields
     {

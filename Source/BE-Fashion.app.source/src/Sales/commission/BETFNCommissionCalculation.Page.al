@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [commission]
 /// Modules: 
 /// </summary>
@@ -11,6 +11,8 @@ page 5079328 "BET FN Commission Calculation"
     UsageCategory = None;
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Agent" = r,
+                      tabledata "BET FN Commission Calcu Hdr" = r;
 
     layout
     {

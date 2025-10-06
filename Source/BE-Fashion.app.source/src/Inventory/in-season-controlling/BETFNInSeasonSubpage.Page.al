@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [in-season-controlling]
 /// Modules: 
 /// </summary>
@@ -14,6 +14,8 @@ page 5232688 "BET FN In Season Subpage"
     SourceTableTemporary = true;
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "Item" = r;
+
 
     layout
     {

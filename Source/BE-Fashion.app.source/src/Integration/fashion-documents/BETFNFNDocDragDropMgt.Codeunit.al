@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// Handles the Fashion document file transfer.
 /// 
 /// Modules: [fashion-documents]
@@ -6,6 +6,8 @@
 codeunit 5079267 "BET FN FNDoc DragDrop Mgt" implements "BET ADD DragDrop"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Fashion Doc Typ Assgd" = r,
+                      tabledata "BET FN Fashion Document" = r;
 
     procedure FinalizeTransfer(RecordRef: RecordRef; Data: Text; FileName: Text);
     var

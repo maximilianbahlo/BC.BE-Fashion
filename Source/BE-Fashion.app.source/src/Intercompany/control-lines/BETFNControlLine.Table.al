@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [control-lines]
 /// Modules: 
 /// </summary>
@@ -11,6 +11,25 @@ table 5232609 "BET FN Control Line"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Control Line Co Setup" = r,
+                      tabledata "BET FN Control Line" = rimd,
+                      tabledata "BET FN EDI Export Handler" = r,
+                      tabledata "BET FN IN DESADV Header" = r,
+                      tabledata "BET FN IN INVOIC Header" = r,
+                      tabledata "BET FN IN INVRPT Header" = r,
+                      tabledata "BET FN IN ORDERS Header" = r,
+                      tabledata "BET FN IN ORDRSP Header" = r,
+                      tabledata "BET FN IN PRICAT Header" = r,
+                      tabledata "BET FN IN SLSRPT Header" = r,
+                      tabledata "BET FN Intercompany Setup" = r,
+                      tabledata "General Ledger Setup" = r,
+                      tabledata "Handled IC Inbox Trans." = r,
+                      tabledata "IC Inbox Transaction" = r,
+                      tabledata "Inventory Period" = r,
+                      tabledata "Job Queue Entry" = r,
+                      tabledata "Location" = r,
+                      tabledata "Purch. Rcpt. Header" = r,
+                      tabledata "Sales Shipment Header" = r;
 
     fields
     {

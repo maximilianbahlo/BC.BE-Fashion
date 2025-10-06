@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [edi]
 /// Modules: 
 /// </summary>
@@ -16,6 +16,8 @@ page 5079460 "BET FN IN ORDERS List"
     SourceTable = "BET FN IN ORDERS Header";
     UsageCategory = Lists;
     Extensible = true;
+    Permissions = tabledata "BET FN EDI Setup" = r,
+                      tabledata "BET FN IN ORDERS Header" = r;
 
     layout
     {

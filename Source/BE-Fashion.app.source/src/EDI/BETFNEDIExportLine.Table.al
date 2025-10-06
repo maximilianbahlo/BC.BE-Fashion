@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [edi]
 /// Modules: 
 /// </summary>
@@ -8,6 +8,8 @@ table 5407712 "BET FN EDI Export Line"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN EDI Export Entry" = rm,
+                      tabledata "BET FN EDI Export Header" = r;
 
     fields
     {

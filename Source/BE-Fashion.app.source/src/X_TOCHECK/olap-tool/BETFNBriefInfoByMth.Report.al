@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [olap-tool]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,9 @@ report 5407609 "BET FN Brief Info By Mth"
 
     Caption = 'Brief Info by Months';
     Extensible = true;
+    Permissions = tabledata "BET FN OLAP Setup" = r,
+                      tabledata "BET FN Param Brf Info By Mth" = rmi,
+                      tabledata "BET FN Results Brf Info By Mth" = rd;
 
     dataset
     {

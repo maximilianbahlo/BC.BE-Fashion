@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [price-management]
 /// Modules: 
 /// </summary>
@@ -14,6 +14,8 @@ page 5079253 "BET FN Price Mgt Subpage"
     SourceTable = "BET FN Price Mgt Line";
     SourceTableView = sorting("Item Category Code")
                       order(ascending);
+    Permissions = tabledata "BET FN Fashion Setup" = r,
+                      tabledata "Item" = r;
 
     layout
     {

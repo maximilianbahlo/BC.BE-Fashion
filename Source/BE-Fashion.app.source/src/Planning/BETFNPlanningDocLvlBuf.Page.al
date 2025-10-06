@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [planning]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,7 @@ page 5138646 "BET FN Planning Doc Lvl Buf"
     PageType = List;
     SourceTable = "BET FN Planning Doc Lvl Buf";
     Extensible = true;
+    Permissions = tabledata "BET FN Planning Document Level" = r;
 
     layout
     {

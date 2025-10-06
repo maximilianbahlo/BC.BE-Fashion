@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// This page shows detailed information about a fashion model.
 /// 
 /// Modules: [fn-core]
@@ -12,6 +12,21 @@ page 5138671 "BET FN Model Card"
     RefreshOnActivate = true;
     SourceTable = Item;
     Extensible = true;
+    Permissions = tabledata "BET FN Admeas Prod Dvlpmt" = r,
+                      tabledata "BET FN Admeasurement Scale" = r,
+                      tabledata "BET FN Calculation Header" = r,
+                      tabledata "BET FN Colour Position" = r,
+                      tabledata "BET FN Colour Position Matrix" = r,
+                      tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN Model Property" = r,
+#pragma warning disable AL0432
+                      tabledata "BET FN Process Chain Header" = ri,
+#pragma warning restore AL0432
+                      tabledata "BET FN Product Planning" = r,
+                      tabledata "BET FN Size Runs Assigned" = r,
+                      tabledata "Item Variant" = r,
+                      tabledata "Planning Parameters" = r,
+                      tabledata "Price List Line" = r;
 
     layout
     {

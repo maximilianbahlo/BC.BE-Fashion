@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [fn-reports]
 /// Modules: 
 /// </summary>
@@ -10,6 +10,8 @@ report 5079383 "BET FN Negative Adjustment"
     RDLCLayout = 'layout/NegativeAdjmt.rdlc';
     Caption = 'Negative Adjustments';
     Extensible = true;
+    Permissions = tabledata "Item" = r,
+                      tabledata "Item Ledger Entry" = r;
 
     dataset
     {

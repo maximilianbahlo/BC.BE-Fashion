@@ -12,5 +12,6 @@ permissionset 5079317 "EID - Edit"
         tabledata "BET FN IN DESADV Line" = RIMD,
         tabledata "BET FN IN DESADV Header Arch" = Rimd,
         tabledata "BET FN IN DESADV Line Arch" = Rimd,
+        tabledata "BET FN VERPAC Line" = Rimd,
         tabledata "BET FN EDI Error Codes  Arch" = Rimd;
 }

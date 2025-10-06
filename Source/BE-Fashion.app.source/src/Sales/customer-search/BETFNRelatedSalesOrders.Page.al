@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [customer-search]
 /// Modules: 
 /// </summary>
@@ -15,6 +15,7 @@ page 5407523 "BET FN Related Sales Orders"
     SourceTable = "BET FN Related Sales Order Buf";
     SourceTableTemporary = true;
     Extensible = true;
+    Permissions = tabledata "Sales Header" = r;
 
     layout
     {

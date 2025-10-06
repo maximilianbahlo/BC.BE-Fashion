@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [retail-action]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,10 @@ page 5079257 "BET FN Retail Action"
     SourceTable = Campaign;
     PopulateAllFields = true;
     Extensible = true;
+    Permissions = tabledata "BET FN Campaign Location Sched" = r,
+                      tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN Retail Action Assigned" = r,
+                      tabledata "Campaign" = r;
 
     layout
     {

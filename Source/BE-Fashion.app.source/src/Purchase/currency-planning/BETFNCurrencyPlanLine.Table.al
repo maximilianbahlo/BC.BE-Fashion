@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [currency-planning]
 /// Modules: 
 /// </summary>
@@ -9,6 +9,8 @@ table 5079381 "BET FN Currency Plan Line"
     Access = Public;
 
     Extensible = true;
+    Permissions = tabledata "BET FN Currency Plan Header" = r,
+                      tabledata "BET FN CurrPlanPurchWithdr Ent" = rd;
 
     fields
     {

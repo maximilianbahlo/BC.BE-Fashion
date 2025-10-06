@@ -1,10 +1,11 @@
-/// <summary>
+﻿/// <summary>
 /// [external-link]
 /// Modules: 
 /// </summary>
 codeunit 5407859 "BET FN External Link Mgt"
 {
     Access = Public;
+    Permissions = tabledata "BET FN External Link" = r;
 
 
     trigger OnRun()

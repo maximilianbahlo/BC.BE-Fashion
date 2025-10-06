@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [label-print-job]
 /// Modules: 
 /// </summary>
@@ -10,6 +10,15 @@ report 5079340 "BET FN Item Label"
     RDLCLayout = 'layout/ItemLabel.rdlc';
     Caption = 'Item Label';
     Extensible = true;
+    Permissions = tabledata "BET FN Brand" = r,
+                      tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN Label Print Job Line" = r,
+                      tabledata "BET FN Label Print Job Trkg Ln" = r,
+                      tabledata "Company" = r,
+                      tabledata "Company Information" = r,
+                      tabledata "Currency" = r,
+                      tabledata "General Ledger Setup" = r,
+                      tabledata "Item" = r;
 
     dataset
     {

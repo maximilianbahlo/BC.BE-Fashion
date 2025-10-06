@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// 
 /// 
 /// Modules: [pmde]
@@ -7,6 +7,21 @@ codeunit 5407671 "BET FN MDE Post Documents"
 {
     TableNo = "BET FN MDE Process";
     Access = Public;
+    Permissions = tabledata "BET FN BE Warehouse Setup" = r,
+                      tabledata "BET FN MDE Process" = rm,
+                      tabledata "BET FN Picking Carriage Line" = r,
+                      tabledata "BET FN Scan Check Header" = r,
+                      tabledata "BET FN Scan Check Line" = r,
+                      tabledata "BET FN Zone Group" = r,
+                      tabledata "Bin" = r,
+                      tabledata "Bin Content" = r,
+                      tabledata "Item" = r,
+                      tabledata "Item Variant" = r,
+                      tabledata "Location" = r,
+                      tabledata "Warehouse Activity Header" = r,
+                      tabledata "Warehouse Activity Line" = r,
+                      tabledata "Warehouse Journal Line" = r,
+                      tabledata "Warehouse Receipt Header" = r;
 
     trigger OnRun()
     begin

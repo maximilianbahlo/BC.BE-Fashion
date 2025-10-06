@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [edi]
 /// Modules: 
 /// </summary>
@@ -10,6 +10,8 @@ page 5407751 "BET FN EDI Partner Card"
     Caption = 'EDI Partner Card';
     SourceTable = "BET FN EDI Partner";
     Extensible = true;
+    Permissions = tabledata "BET FN EDI Ptnr ItemHrchyConv" = r,
+                      tabledata "BET FN EDI Ptnr ProdGrConv" = r;
 
     layout
     {

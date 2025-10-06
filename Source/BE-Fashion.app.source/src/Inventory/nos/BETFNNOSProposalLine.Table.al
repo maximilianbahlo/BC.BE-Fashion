@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [nos]
 /// Modules: 
 /// </summary>
@@ -11,6 +11,12 @@ table 5079375 "BET FN NOS Proposal Line"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Lot Line" = r,
+                      tabledata "BET FN NOS Proposal Header" = r,
+                      tabledata "BET FN NOS Proposal Line" = r,
+                      tabledata "BET FN Sizes Assigned" = r,
+                      tabledata "Item" = r,
+                      tabledata "Price List Line" = r;
 
     fields
     {

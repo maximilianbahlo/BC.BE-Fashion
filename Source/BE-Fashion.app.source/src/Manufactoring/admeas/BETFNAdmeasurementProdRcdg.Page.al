@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [admeas]
 /// Modules: 
 /// </summary>
@@ -13,6 +13,7 @@ page 5407795 "BET FN Admeasurement Prod Rcdg"
     UsageCategory = None;
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Admeas Prod Dvlpmt" = r;
 
     layout
     {

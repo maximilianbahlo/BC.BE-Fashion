@@ -1,10 +1,14 @@
-/// <summary>
+﻿/// <summary>
 /// [planning]
 /// Modules: 
 /// </summary>
 codeunit 5138636 "BET FN Calculate Planning Vals"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Planning Document" = r,
+                      tabledata "BET FN Planning Type" = r,
+                      tabledata "BET FN Planning Value Cube" = r,
+                      tabledata "BET FN Planning View" = rm;
 
     /// <summary>
     /// EnterFromViewTable.

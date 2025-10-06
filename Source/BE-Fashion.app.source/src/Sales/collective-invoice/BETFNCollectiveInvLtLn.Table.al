@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [collective-invoice]
 /// Modules: 
 /// </summary>
@@ -11,6 +11,7 @@ table 5407838 "BET FN Collective Inv Lt Ln"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Collective Inv Lt Hdr" = r;
 
     fields
     {

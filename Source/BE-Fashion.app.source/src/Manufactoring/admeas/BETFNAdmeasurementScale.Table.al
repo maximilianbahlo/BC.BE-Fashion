@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [admeas]
 /// Modules: 
 /// </summary>
@@ -13,6 +13,15 @@ table 5138689 "BET FN Admeasurement Scale"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Admeasurement Scale" = rmi,
+                      tabledata "BET FN Admeasurement Scale Ln" = rmid,
+                      tabledata "BET FN Admeasurement Scale Txt" = rid,
+                      tabledata "BET FN Admeasurement Template" = r,
+                      tabledata "BET FN Admeasurement Tmplt Ln" = r,
+                      tabledata "BET FN PDM Setup" = r,
+                      tabledata "BET FN Size Runs Assigned" = r,
+                      tabledata "Item" = r,
+                      tabledata "Item Variant" = r;
 
     fields
     {

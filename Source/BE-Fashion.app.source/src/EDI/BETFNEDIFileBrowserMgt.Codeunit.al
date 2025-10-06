@@ -1,6 +1,10 @@
-codeunit 5079285 "BET FN EDI File Browser Mgt"
+﻿codeunit 5079285 "BET FN EDI File Browser Mgt"
 {
     Access = Public;
+    Permissions = tabledata "BET FN EDI Event Journal" = r,
+                      tabledata "BET FN EDI File Browser" = rid,
+                      tabledata "BET FN EDI Setup" = r,
+                      tabledata "Name/Value Buffer" = r;
 
     var
         HideDialog: Boolean;

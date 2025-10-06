@@ -1,4 +1,4 @@
-page 5581083 "BET FN Whse. Receipt Packages"
+﻿page 5581083 "BET FN Whse. Receipt Packages"
 {
     ApplicationArea = All;
     Caption = 'Whse. Receipt Packages';
@@ -8,6 +8,8 @@ page 5581083 "BET FN Whse. Receipt Packages"
     Editable = false;
     CardPageId = "BET FN Whse. Receipt Package";
     Extensible = true;
+    Permissions = tabledata "BET FN Whse. Receipt P. Header" = r,
+                      tabledata "User Setup" = r;
 
     layout
     {

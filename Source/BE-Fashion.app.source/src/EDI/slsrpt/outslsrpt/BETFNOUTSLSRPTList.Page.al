@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [edi]
 /// Modules: 
 /// </summary>
@@ -15,6 +15,7 @@ page 5079426 "BET FN OUT SLSRPT List"
     SourceTable = "BET FN OUT SLSRPT Header";
     UsageCategory = Lists;
     Extensible = true;
+    Permissions = tabledata "BET FN OUT SLSRPT Header" = r;
 
     layout
     {

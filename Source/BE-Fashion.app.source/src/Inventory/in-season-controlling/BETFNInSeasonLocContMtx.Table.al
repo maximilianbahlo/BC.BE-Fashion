@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [in-season-controlling]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,7 @@ table 5407607 "BET FN In Season Loc Cont Mtx"
     DrillDownPageId = "BET FN In Season Loc Ctrlg Mtx";
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "Location" = r;
 
     fields
     {

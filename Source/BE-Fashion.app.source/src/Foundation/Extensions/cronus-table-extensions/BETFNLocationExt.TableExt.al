@@ -24,7 +24,9 @@ tableextension 5407866 "BET FN Location Ext" extends Location
                     ItemLedgerEntry.SetFilter("Lot No.", '<>%1', '');
                     ItemLedgerEntry.SetRange("Location Code", Code);
                     ItemLedgerEntry.SetRange(Open, true);
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
                     if not ItemLedgerEntry.IsEmpty() then
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
                         Error(TypeChangeNotAllowedErr, Code);
                 end;
             end;
@@ -99,6 +101,7 @@ tableextension 5407866 "BET FN Location Ext" extends Location
                 TransitLocationString: Code[10];
                 CreateTransitLocationQst: Label 'Create Transit Location %1?', Comment = '%1';
             begin
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
                 IsHandled := false;
                 BETFNOnBeforeOnValidate_BETFNDeliverWithINTranst(Rec, IsHandled);
                 if IsHandled then
@@ -144,6 +147,7 @@ tableextension 5407866 "BET FN Location Ext" extends Location
                     TransferRoute.DeleteAll();
                     TransferRoute.Reset();
                 end;
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension                
             end;
         }
         field(5079348; "BET FN Shop"; Boolean)
@@ -264,7 +268,9 @@ tableextension 5407866 "BET FN Location Ext" extends Location
                 if "BET FN Advice Def Target Loc" = Code then
                     FieldError("BET FN Advice Def Target Loc", StrSubstNo(CannotBeErr, Code));
                 if "BET FN Advice Def Target Loc" <> '' then begin
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
                     Location.Get("BET FN Advice Def Target Loc");
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
                     Location.TestField("BET FN Advice Location", false);
                 end;
 
@@ -308,7 +314,9 @@ tableextension 5407866 "BET FN Location Ext" extends Location
                                 ItemLedgerEntry.Reset();
                                 ItemLedgerEntry.SetCurrentKey("Entry Type", "Location Code");
                                 ItemLedgerEntry.SetRange("Location Code", Code);
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
                                 if not ItemLedgerEntry.IsEmpty() then
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
                                     Error(LocationCannotBeAssignedToCompanyErr, Code, "BET FN Attached To Company", Company.Name);
                             end;
                     until Company.Next() = 0;
@@ -748,7 +756,9 @@ tableextension 5407866 "BET FN Location Ext" extends Location
         LocationAttributeValueMapping.Reset();
         LocationAttributeValueMapping.SetRange("Table ID", Database::Location);
         LocationAttributeValueMapping.SetRange(Code, Code);
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
         LocationAttributeValueMapping.DeleteAll();
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
     end;
     #endregion [location-attributes]
 
@@ -772,7 +782,9 @@ tableextension 5407866 "BET FN Location Ext" extends Location
             exit;
         end;
 
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
         if not BETFNLocationAttrCategory.Get("BET FN Location Category Code") then
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
             exit;
 
         "BET FN Location Category Id" := BETFNLocationAttrCategory.SystemId;

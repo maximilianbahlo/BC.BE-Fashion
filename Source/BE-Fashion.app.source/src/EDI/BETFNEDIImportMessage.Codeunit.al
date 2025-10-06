@@ -1,10 +1,11 @@
-/// <summary>
+﻿/// <summary>
 /// [edi]
 /// Modules: 
 /// </summary>
 codeunit 5407704 "BET FN EDI Import Message"
 {
     Access = Public;
+    Permissions = tabledata "BET FN EDI Setup" = r;
 
     trigger OnRun()
     var

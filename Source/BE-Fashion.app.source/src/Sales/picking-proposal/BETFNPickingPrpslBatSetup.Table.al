@@ -11,6 +11,7 @@ table 5407839 "BET FN Picking Prpsl Bat Setup"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Picking Prpsl Bat Setup" = rm;
 
     fields
     {

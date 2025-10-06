@@ -6,6 +6,7 @@ query 5407656 "BET FN In Seas Item Colr Desc"
 {
     Access = Public;
     OrderBy = descending(Year), descending(Calendar_Week);
+    Permissions = tabledata "BET FN In Season Item Trkg" = r;
 
     elements
     {

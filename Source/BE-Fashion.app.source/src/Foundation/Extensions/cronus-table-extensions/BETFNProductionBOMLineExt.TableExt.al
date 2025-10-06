@@ -19,10 +19,12 @@ tableextension 5079294 "BET FN Production BOM Line Ext" extends "Production BOM 
             var
                 Item_LT: Record Item;
             begin
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
                 if Item_LT.Get("BET FN Model No") then
                     "BET FN Model No 2" := Item_LT."No. 2"
                 else
                     "BET FN Model No 2" := '';
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension                    
             end;
         }
         field(5138662; "BET FN Model Variant"; Code[10])
@@ -161,7 +163,9 @@ tableextension 5079294 "BET FN Production BOM Line Ext" extends "Production BOM 
                     Type::Item:
                         begin
                             if "No." <> '' then
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
                                 Item_LT.Get("No.");
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
                             if Page.RunModal(Page::"BET FN Ingredient List", Item_LT) = Action::LookupOK then
                                 Validate("BET FN No 2", Item_LT."No. 2");
                         end;
@@ -179,7 +183,9 @@ tableextension 5079294 "BET FN Production BOM Line Ext" extends "Production BOM 
                             Item_LT.Reset();
                             Item_LT.SetCurrentKey("No. 2");
                             Item_LT.SetRange("No. 2", "BET FN No 2");
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
                             if Item_LT.Find('-') and (Item_LT.Next() = 0) then
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
                                 Validate("No.", Item_LT."No.")
                             else
                                 Error(NoIsNotUniqueErr);
@@ -201,7 +207,9 @@ tableextension 5079294 "BET FN Production BOM Line Ext" extends "Production BOM 
                     Type::Item:
                         begin
                             if "BET FN Model No" <> '' then
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
                                 Item_LT.Get("BET FN Model No");
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
                             if Page.RunModal(Page::"BET FN Model List", Item_LT) = Action::LookupOK then
                                 Validate("BET FN Model No 2", Item_LT."No. 2");
                         end;
@@ -219,7 +227,9 @@ tableextension 5079294 "BET FN Production BOM Line Ext" extends "Production BOM 
                             Item_LT.Reset();
                             Item_LT.SetCurrentKey("No. 2");
                             Item_LT.SetRange("No. 2", "BET FN Model No 2");
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
                             if Item_LT.Find('-') and (Item_LT.Next() = 0) then
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
                                 Validate("BET FN Model No", Item_LT."No.")
                             else
                                 Error(NoIsNotUniqueErr);
@@ -239,6 +249,7 @@ tableextension 5079294 "BET FN Production BOM Line Ext" extends "Production BOM 
             var
                 ProductionBOMLine_LT: Record "Production BOM Line";
             begin
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension                
                 TestField(Type, Type::Item);
 
                 if "BET FN Base BOM" then begin
@@ -250,6 +261,7 @@ tableextension 5079294 "BET FN Production BOM Line Ext" extends "Production BOM 
                     if not ProductionBOMLine_LT.IsEmpty() then
                         ProductionBOMLine_LT.ModifyAll("BET FN Will Be Provided", "BET FN Will Be Provided");
                 end;
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension                
             end;
         }
         #endregion FN KBS

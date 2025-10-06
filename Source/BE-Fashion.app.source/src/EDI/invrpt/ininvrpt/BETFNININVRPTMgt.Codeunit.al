@@ -1,10 +1,29 @@
-/// <summary>
+﻿/// <summary>
 /// [edi]
 /// Modules: 
 /// </summary>
 codeunit 5079463 "BET FN IN INVRPT Mgt"
 {
     Access = Public;
+    Permissions = tabledata "BET FN EDI Error Codes Setup" = r,
+                      tabledata "BET FN EDI Event Journal" = r,
+                      tabledata "BET FN EDI Partner" = r,
+                      tabledata "BET FN EDI Ptnr INVRPT Doc Typ" = r,
+                      tabledata "BET FN EDI Setup" = r,
+                      tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN IN INVRPT Header" = rmi,
+                      tabledata "BET FN IN INVRPT Line" = rmi,
+                      tabledata "Customer" = r,
+                      tabledata "Item" = r,
+                      tabledata "Item Journal Line" = r,
+                      tabledata "Item Ledger Entry" = r,
+                      tabledata "Item Reference" = r,
+                      tabledata "Location" = r,
+                      tabledata "Phys. Invt. Order Header" = rim,
+                      tabledata "Phys. Invt. Record Header" = ri,
+                      tabledata "Phys. Invt. Record Line" = rmi,
+                      tabledata "Sales Header" = rim,
+                      tabledata "Sales Line" = ri;
 
     var
         HideDialog_G: Boolean;

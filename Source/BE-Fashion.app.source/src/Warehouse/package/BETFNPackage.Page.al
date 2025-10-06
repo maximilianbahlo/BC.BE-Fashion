@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [package]
 /// Modules: 
 /// </summary>
@@ -10,6 +10,7 @@ page 5232550 "BET FN Package"
     SourceTable = "BET FN Package Header";
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Package Header" = r;
 
     layout
     {

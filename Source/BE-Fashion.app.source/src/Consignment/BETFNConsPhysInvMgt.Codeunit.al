@@ -1,10 +1,11 @@
-/// <summary>
+﻿/// <summary>
 /// Codeunit BET FN Cons. Phys. Inv. Mgt. (ID 5079359).
 /// </summary>
 codeunit 5079359 "BET FN Cons. Phys. Inv. Mgt."
 {
     Access = Public;
     SingleInstance = true;
+    Permissions = tabledata "Purchase Line" = rd;
 
     /// <summary>
     /// ClearBuffer.

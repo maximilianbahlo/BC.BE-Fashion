@@ -8,7 +8,9 @@ using System.Utilities;
 codeunit 5138672 "Process Chain Date Mgt"
 {
     Access = Public;
-
+    Permissions =
+        tabledata "Process Chain Hdr" = r,
+        tabledata "Process Chain Ln" = rm;
 
     #region Sequence and Date Calculation
     local procedure SetStatusFilterNotUpdateForProcessChainLn(var ProcessChainLn: Record "Process Chain Ln")

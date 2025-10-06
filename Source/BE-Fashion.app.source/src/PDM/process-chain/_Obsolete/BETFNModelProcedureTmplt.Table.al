@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [model-procedure]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,7 @@ table 5138675 "BET FN Model Procedure Tmplt"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Model Proc Tmplt Ln" = rd;
     ObsoleteState = Pending;
     ObsoleteReason = '#37157 Removed due to Process Chain Otimization';
     ObsoleteTag = '26.0';

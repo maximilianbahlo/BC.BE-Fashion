@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [fn-reports]
 /// Modules: 
 /// </summary>
@@ -13,6 +13,19 @@ report 5079409 "BET FN Picking Document FN"
     Caption = 'Picking Document';
     PreviewMode = PrintLayout;
     Extensible = true;
+    Permissions = tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN Print Matrix Cntr Ent" = rd,
+                      tabledata "BET FN Print Matrix Container" = rd,
+                      tabledata "BET FN Sizes Assigned" = r,
+                      tabledata "Item" = r,
+                      tabledata "Sales Comment Line" = ri,
+                      tabledata "Shipment Method" = r,
+                      tabledata "Shipping Agent" = r,
+                      tabledata "Tenant Media" = rd,
+                      tabledata "Unit of Measure" = r,
+                      tabledata "Warehouse Comment Line" = rid,
+                      tabledata "Warehouse Shipment Line" = r,
+                      tabledata "Warehouse Shipment Header" = rm;
 
     dataset
     {

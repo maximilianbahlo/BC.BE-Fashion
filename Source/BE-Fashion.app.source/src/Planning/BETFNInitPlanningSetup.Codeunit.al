@@ -1,9 +1,30 @@
-/// <summary>
+﻿/// <summary>
 /// Codeunit BET FN Init Planning Setup (ID 5079353).
 /// </summary>
 codeunit 5079353 "BET FN Init Planning Setup"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Agent" = r,
+                      tabledata "BET FN Brand" = r,
+                      tabledata "BET FN Division" = r,
+                      tabledata "BET FN Fashion Statistic Entry" = r,
+                      tabledata "BET FN Financial Year" = ri,
+                      tabledata "BET FN Location Group" = r,
+                      tabledata "BET FN Main Waregroup" = r,
+                      tabledata "BET FN Plan. Dim. Assign." = r,
+                      tabledata "BET FN Planning Entry (DWH)" = r,
+                      tabledata "BET FN Planning Layout Tmplt" = ri,
+                      tabledata "BET FN Planning Level" = ri,
+                      tabledata "BET FN Planning Setup" = ri,
+                      tabledata "BET FN Planning Statistic" = r,
+                      tabledata "BET FN Planning Type" = ri,
+                      tabledata "Country/Region" = r,
+                      tabledata "Customer" = r,
+                      tabledata "Item Category" = r,
+                      tabledata "Location" = r,
+                      tabledata "No. Series" = ri,
+                      tabledata "No. Series Line" = ri,
+                      tabledata "Vendor" = r;
 
     trigger OnRun()
     begin

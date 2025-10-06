@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [freight-document]
 /// Modules: 
 /// </summary>
@@ -10,6 +10,13 @@ table 5079332 "BET FN Freight Document Header"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN Freight Document Header" = r,
+                      tabledata "BET FN Freight Document Line" = rd,
+                      tabledata "Company Information" = r,
+                      tabledata "Customer" = r,
+                      tabledata "Date" = r,
+                      tabledata "Post Code" = r;
 
     fields
     {

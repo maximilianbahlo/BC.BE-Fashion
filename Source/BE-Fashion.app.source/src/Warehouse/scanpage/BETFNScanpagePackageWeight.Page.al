@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [scanpage]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,10 @@ page 5407511 "BET FN Scanpage Package Weight"
     ModifyAllowed = false;
     PageType = Card;
     Extensible = true;
+    Permissions = tabledata "BET FN Package Header" = rm,
+                      tabledata "BET FN Package Line" = r,
+                      tabledata "Customer" = r,
+                      tabledata "Warehouse Shipment Header" = r;
 
     layout
     {

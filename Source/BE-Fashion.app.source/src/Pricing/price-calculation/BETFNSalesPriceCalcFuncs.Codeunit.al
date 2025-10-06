@@ -1,10 +1,20 @@
-/// <summary>
+﻿/// <summary>
 /// [cronus-object-functions]
 /// Modules: [fn-core] [price-calculation]
 /// </summary>
 codeunit 5138715 "BET FN Sales Price Calc Funcs"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Colours Assigned" = r,
+                      tabledata "BET FN Fashion Setup" = r,
+                      tabledata "Customer" = r,
+                      tabledata "Customer Price Group" = r,
+                      tabledata "Item" = r,
+                      tabledata "Item Variant" = r,
+                      tabledata "Location" = r,
+                      tabledata "Sales Header" = r,
+                      tabledata "Sales Line" = r,
+                      tabledata "VAT Posting Setup" = r;
 
     /// <summary>
     /// GetSalesPrice_FN.

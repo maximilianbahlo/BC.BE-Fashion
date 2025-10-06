@@ -7,6 +7,7 @@ using Microsoft.CRM.Team;
 codeunit 5232533 "Process Chain Task Mgt"
 {
     Access = Public;
+    Permissions = tabledata "Team Salesperson" = r;
 
     /// <summary>
     /// [ProcessChain] Process Chain Task OnValidate Responsibility

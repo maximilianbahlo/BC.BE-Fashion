@@ -27,7 +27,9 @@ tableextension 5232686 "BET FN Unit Of Measure Ext" extends "Unit of Measure"
                     UnitOfMeasure.Reset();
                     UnitOfMeasure.SetFilter(Code, '<>%1', Code);
                     UnitOfMeasure.SetRange("BET FN EDI Unit Of Meas Code", "BET FN EDI Unit Of Meas Code");
+#pragma warning disable LC0068 // TODO: refactor Code in TableExtension
                     if UnitOfMeasure.FindFirst() then
+#pragma warning restore LC0068 // TODO: refactor Code in TableExtension
                         Error(IsAlreadyInUseErr, FieldCaption("BET FN EDI Unit Of Meas Code"), "BET FN EDI Unit Of Meas Code", TableCaption(), UnitOfMeasure.Code);
                 end;
             end;

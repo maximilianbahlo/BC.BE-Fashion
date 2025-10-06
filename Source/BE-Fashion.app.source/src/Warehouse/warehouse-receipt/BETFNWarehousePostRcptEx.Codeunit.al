@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// Diese Codeunit ist ein Wrapper für die Codeunit 5760 "BET FN Whse.-Post Receipt" aus Cronus. Es wird immer ohne Commit gebucht.
 /// [warehouse-receipt]
 /// Modules: 
@@ -7,9 +7,17 @@ codeunit 5079322 "BET FN Warehouse Post Rcpt Ex"
 {
     Access = Public;
 
-    Permissions = tabledata "Whse. Item Entry Relation" = i,
-                  tabledata "Posted Whse. Receipt Header" = i,
-                  tabledata "Posted Whse. Receipt Line" = i;
+    Permissions = tabledata "BET FN Advice Header" = r,
+                              tabledata "BET FN Advice Line" = rm,
+                              tabledata "Item Journal Line" = r,
+                              tabledata "Posted Whse. Receipt Header" = ri,
+                              tabledata "Posted Whse. Receipt Line" = ri,
+                              tabledata "Purch. Rcpt. Header" = r,
+                              tabledata "Purch. Rcpt. Line" = r,
+                              tabledata "Purchase Header" = rmi,
+                              tabledata "Warehouse Receipt Header" = r,
+                              tabledata "Warehouse Receipt Line" = r,
+                              tabledata "Whse. Item Entry Relation" = i;
     TableNo = "Warehouse Receipt Line";
 
     trigger OnRun()

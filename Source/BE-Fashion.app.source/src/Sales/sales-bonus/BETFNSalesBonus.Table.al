@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [sales-bonus]
 /// Modules: 
 /// </summary>
@@ -10,6 +10,7 @@ table 5079347 "BET FN Sales Bonus"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Sales Bonus Item" = r;
 
     fields
     {

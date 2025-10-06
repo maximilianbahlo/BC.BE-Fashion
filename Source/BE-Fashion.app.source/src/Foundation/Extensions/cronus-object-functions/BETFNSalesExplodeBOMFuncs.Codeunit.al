@@ -1,10 +1,11 @@
-/// <summary>
+﻿/// <summary>
 /// [cronus-object-functions]
 /// Modules: 
 /// </summary>
 codeunit 5232576 "BET FN Sales Explode BOM Funcs"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Fashion Setup" = r;
 
     /// <summary>
     /// Prüfen: BOM kann nur aufgelöst werden, wenn Variantencode angegeben ist.

@@ -1,10 +1,12 @@
-/// <summary>
+﻿/// <summary>
 /// [cronus-object-functions]
 /// Modules: 
 /// </summary>
 codeunit 5232551 "BET FN Purchase Inv Hdr Funcs"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Consignment Invoice Ent" = rd,
+                  tabledata "Purch. Inv. Header" = rm;
 
     /// <summary>
     /// OnAfterDelete_FN.

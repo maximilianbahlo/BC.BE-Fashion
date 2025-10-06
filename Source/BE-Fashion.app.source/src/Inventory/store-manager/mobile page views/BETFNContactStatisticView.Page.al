@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [store-manager]
 /// </summary>
 page 5407567 "BET FN Contact Statistic View"
@@ -13,6 +13,10 @@ page 5407567 "BET FN Contact Statistic View"
     UsageCategory = None;
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Sizes Assigned" = r,
+                      tabledata "Contact" = r,
+                      tabledata "Item Category" = r,
+                      tabledata "Location" = r;
 
     layout
     {

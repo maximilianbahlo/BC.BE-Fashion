@@ -9,8 +9,10 @@ using Microsoft.Purchases.Document;
 codeunit 5138646 "Process Chain Hdr Mgt"
 {
     Access = Public;
+    Permissions =
+        tabledata Item = r,
+        tabledata "Purchase Header" = r;
 
- 
     /// <summary>
     /// [ProcessChain] Open Source Document for Process Chain Header
     /// </summary>
@@ -34,11 +36,11 @@ codeunit 5138646 "Process Chain Hdr Mgt"
                 begin
                     if not PurchaseHeader.Get(ProcessChainHdr."Source Subtype", ProcessChainHdr."Source No.") then
                         exit;
-                PageManagement.PageRun(PurchaseHeader);
+                    PageManagement.PageRun(PurchaseHeader);
                 end;
         end;
     end;
 }
- 
- 
- 
+
+
+

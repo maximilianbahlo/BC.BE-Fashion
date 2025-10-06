@@ -1,10 +1,27 @@
-/// <summary>
+﻿/// <summary>
 /// [inventory-matrix]
 /// Modules: 
 /// </summary>
 codeunit 5079330 "BET FN Create Inventory Matrix"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Colours Assigned" = r,
+                      tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN Inventory Matrix" = rmid,
+                      tabledata "BET FN Item Variant Structure" = rm,
+                      tabledata "BET FN Keep In Stock Qties" = rmid,
+                      tabledata "BET FN Size Runs Assigned" = r,
+                      tabledata "BET FN Sizes Assigned" = r,
+                      tabledata "Company" = r,
+                      tabledata "Item" = r,
+                      tabledata "Item Ledger Entry" = r,
+                      tabledata "Item Variant" = r,
+                      tabledata "Location" = r,
+                      tabledata "Purchase Line" = r,
+                      tabledata "Sales Line" = r,
+                      tabledata "Transfer Route" = r,
+                      tabledata "Value Entry" = r,
+                      tabledata "Warehouse Shipment Line" = r;
 
     var
         ItemsWithInventoryOnly_G: Boolean;

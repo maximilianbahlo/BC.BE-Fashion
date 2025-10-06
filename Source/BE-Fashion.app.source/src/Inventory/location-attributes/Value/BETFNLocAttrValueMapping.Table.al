@@ -1,9 +1,12 @@
-table 5079270 "BET FN Loc Attr Value Mapping"
+﻿table 5079270 "BET FN Loc Attr Value Mapping"
 {
     Caption = 'Location Attribute Value Mapping';
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Loc Attr Value" = rd,
+                      tabledata "BET FN Loc Attr Value Mapping" = rm,
+                      tabledata "BET FN Location Attribute" = r;
 
     fields
     {

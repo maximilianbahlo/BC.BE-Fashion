@@ -1,4 +1,4 @@
-page 5594076 "BET FN Whse. Cockpit Received"
+﻿page 5594076 "BET FN Whse. Cockpit Received"
 {
     Caption = 'Receipt Book';
     Editable = false;
@@ -6,6 +6,10 @@ page 5594076 "BET FN Whse. Cockpit Received"
     SourceTable = "BET FN Receipt Book";
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Advice Header" = r,
+                      tabledata "BET FN Receipt Book" = r,
+                      tabledata "Purchase Header" = r,
+                      tabledata "Sales Header" = r;
 
     layout
     {

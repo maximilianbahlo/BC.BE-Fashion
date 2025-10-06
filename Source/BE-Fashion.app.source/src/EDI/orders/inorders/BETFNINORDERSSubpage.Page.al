@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [edi]
 /// Modules: 
 /// </summary>
@@ -14,6 +14,7 @@ page 5079459 "BET FN IN ORDERS Subpage"
     SourceTable = "BET FN IN Orders Line";
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN IN Orders Line" = r;
 
     layout
     {

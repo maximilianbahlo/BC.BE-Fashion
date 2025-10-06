@@ -6,6 +6,7 @@ query 5594081 "BET FN Inventory Val. Buffer"
 {
     // version FN,LB
     Access = Public;
+    Permissions = tabledata "BET FN Inventory Val. Line" = r;
 
     elements
     {

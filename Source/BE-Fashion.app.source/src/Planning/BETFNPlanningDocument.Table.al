@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [planning]
 /// Modules: 
 /// </summary>
@@ -11,6 +11,15 @@ table 5138642 "BET FN Planning Document"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Financial Year" = r,
+                      tabledata "BET FN Planning Doc Lvl Buf" = rd,
+                      tabledata "BET FN Planning Document" = r,
+                      tabledata "BET FN Planning Document Level" = rmd,
+                      tabledata "BET FN Planning Setup" = r,
+                      tabledata "BET FN Planning Type" = r,
+                      tabledata "BET FN Season" = r,
+                      tabledata "Date" = r,
+                      tabledata "No. Series" = r;
 
     fields
     {

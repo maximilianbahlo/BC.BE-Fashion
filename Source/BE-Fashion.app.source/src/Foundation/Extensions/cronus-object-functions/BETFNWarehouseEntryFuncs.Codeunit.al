@@ -1,11 +1,14 @@
-/// <summary>
+﻿/// <summary>
 /// [cronus-object-functions]
 /// Modules: 
 /// </summary>
 codeunit 5138667 "BET FN Warehouse Entry Funcs"
 {
     Access = Public;
-    Permissions = tabledata "Warehouse Entry" = rm;
+    Permissions = tabledata "Item" = r,
+                              tabledata "Warehouse Entry" = rm,
+                              tabledata "Zone" = r,
+                              tabledata Bin = rm;
 
 
     /// <summary>

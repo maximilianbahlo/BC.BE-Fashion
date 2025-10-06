@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [pullback]
 /// </summary>
 page 5594107 "BET FN Pull Back Scan Req.s"
@@ -14,6 +14,7 @@ page 5594107 "BET FN Pull Back Scan Req.s"
     ApplicationArea = All;
     UsageCategory = None;
     Extensible = true;
+    Permissions = tabledata "BET FN Pull Back Scan Request" = r;
 
     layout
     {

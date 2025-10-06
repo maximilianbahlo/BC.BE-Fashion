@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [admeas]
 /// Modules: 
 /// </summary>
@@ -9,6 +9,8 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Admeas Prod Rcdg Ln" = r,
+                      tabledata "BET FN PDM Setup" = r;
 
     fields
     {

@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [property]
 /// Modules: 
 /// </summary>
@@ -10,6 +10,7 @@ table 5138687 "BET FN Property Template Line"
     DrillDownPageId = "BET FN Property Template Line";
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Property Definition" = r;
 
     fields
     {

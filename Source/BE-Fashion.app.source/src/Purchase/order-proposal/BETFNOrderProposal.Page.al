@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [order-proposal]
 /// Modules: 
 /// </summary>
@@ -11,6 +11,7 @@ page 5232713 "BET FN Order Proposal"
     UsageCategory = None;
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Fashion Setup" = r;
 
     layout
     {

@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [retail-action]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,12 @@ page 5407859 "BET FN Campaign Location Sched"
     PageType = List;
     SourceTable = "BET FN Campaign Location Sched";
     Extensible = true;
+    Permissions = tabledata "Area" = r,
+                      tabledata "BET FN Campaign Location Sched" = ri,
+                      tabledata "BET FN Location Assigned" = r,
+                      tabledata "BET FN Location Group" = r,
+                      tabledata "Campaign" = r,
+                      tabledata "Location" = r;
 
     layout
     {

@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [freight-document]
 /// Modules: 
 /// </summary>
@@ -14,6 +14,7 @@ page 5407856 "BET FN Freight Document Arch"
     SourceTable = "BET FN Freight Doc Hdr Arch";
     UsageCategory = None;
     Extensible = true;
+    Permissions = tabledata "BET FN Freight Doc Hdr Arch" = r;
 
     layout
     {

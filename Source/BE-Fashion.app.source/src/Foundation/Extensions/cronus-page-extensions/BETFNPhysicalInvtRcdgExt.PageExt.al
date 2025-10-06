@@ -289,7 +289,9 @@ pageextension 5407723 "BET FN Physical Invt Rcdg Ext" extends "Phys. Inventory R
                     PhysInventoryMgt_LC: Codeunit "BET FN Physical Inventory Mgt";
                 begin
                     Rec.TestField("Order No.");
+#pragma warning disable LC0068 // TODO: - refactor Code in PageExtension
                     PhysInventoryOrderHeader_LT.Get(Rec."Order No.");
+#pragma warning restore LC0068 // TODO: - refactor Code in PageExtension
                     PhysInventoryMgt_LC.ImportPhysInventoryFile('', false, false, false, false, PhysInventoryOrderHeader_LT, Rec);
                     exit;
 
@@ -360,7 +362,9 @@ pageextension 5407723 "BET FN Physical Invt Rcdg Ext" extends "Phys. Inventory R
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         PhysInvtRecordHeaderFunc_LC: Codeunit "BET FN Phys Invt Rec Hdr Func";
     begin
+#pragma warning disable LC0068 // TODO: - refactor Code in PageExtension
         EnabledScanFactor_G := UserSetup_LT.Get(UserId()); //AND UserSetup_LT."Inv. Change Scan Qty. allowed";
+#pragma warning restore LC0068 // TODO: - refactor Code in PageExtension
         Factor_G := 1;
 
         BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);

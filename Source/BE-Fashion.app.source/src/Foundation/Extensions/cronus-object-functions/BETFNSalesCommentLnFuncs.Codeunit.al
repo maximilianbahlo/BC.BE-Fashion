@@ -1,10 +1,11 @@
-/// <summary>
+﻿/// <summary>
 /// [cronus-object-functions]
 /// Modules: 
 /// </summary>
 codeunit 5138708 "BET FN Sales Comment Ln Funcs"
 {
     Access = Public;
+    Permissions = tabledata "Sales Comment Line" = ri;
 
     /// <summary>
     /// CopyDiffDocsCommentLines_FN.

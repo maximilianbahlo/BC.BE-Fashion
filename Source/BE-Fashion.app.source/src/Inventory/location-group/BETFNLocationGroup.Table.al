@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [location-group]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,8 @@ table 5079408 "BET FN Location Group"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Location Assigned" = rd,
+                      tabledata "Location" = r;
 
     fields
     {

@@ -1,10 +1,47 @@
-/// <summary>
+﻿/// <summary>
 /// [cronus-object-functions]
 /// Modules: 
 /// </summary>
 codeunit 5079410 "BET FN Item Functions"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Admeas Prod Dvlpmt" = rd,
+                              tabledata "BET FN Admeasurement Scale" = rd,
+                              tabledata "BET FN Calculation Header" = rd,
+                              tabledata "BET FN Colours Assigned" = rd,
+                              tabledata "BET FN Fashion Setup" = r,
+                              tabledata "BET FN Item Oversizes" = rd,
+                              tabledata "BET FN Keep In Stock Qties" = rd,
+                              tabledata "BET FN Lot Header" = rd,
+                              tabledata "BET FN Model Property" = rd,
+                              tabledata "BET FN PDM Setup" = r,
+                              tabledata "BET FN Price Mgt Detail Line" = rd,
+#pragma warning disable AL0432
+                              tabledata "BET FN Process Chain Header" = rd,
+#pragma warning restore AL0432
+                              tabledata "Process Chain Hdr" = rd,
+                              tabledata "BET FN Retail Action Assigned" = rd,
+                              tabledata "BET FN Sales Bonus Entry" = rmid,
+                              tabledata "BET FN Season Colour" = r,
+                              tabledata "BET FN Size Runs Assigned" = rd,
+                              tabledata "BET FN Sizes Assigned" = r,
+                              tabledata "BET FN Sizes Total" = ri,
+                              tabledata "BET FN Vendor Colours Assigned" = rd,
+                              tabledata "BET FN Washing Labels Assigned" = rd,
+                              tabledata "Default Dimension" = ri,
+                              tabledata "General Ledger Setup" = r,
+                              tabledata "Item" = r,
+                              tabledata "Item Category" = r,
+                              tabledata "Item Journal Line" = r,
+                              tabledata "Item Ledger Entry" = r,
+                              tabledata "Item Reference" = ri,
+                              tabledata "Item Unit of Measure" = ri,
+                              tabledata "Item Variant" = rm,
+                              tabledata "Location" = r,
+                              tabledata "Purch. Rcpt. Line" = r,
+                              tabledata "Purchase Line" = r,
+                              tabledata "Sales Line" = r,
+                              tabledata "Vendor" = r;
 
     /// <summary>
     /// OpenItemDetailsPage.

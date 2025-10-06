@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [item-request]
 /// Modules: 
 /// </summary>
@@ -6,6 +6,13 @@ codeunit 5079302 "BET FN Rej. Transfer Order Mgt"
 {
     TableNo = "Transfer Header";
     Access = Public;
+    Permissions = tabledata "BET FN Item Request Header" = rm,
+                      tabledata "BET FN Item Request Line" = rmi,
+                      tabledata "BET FN Item Request Setup" = r,
+                      tabledata "BET FN Trans Order Rejection" = ri,
+                      tabledata "Location" = r,
+                      tabledata "Transfer Header" = rd,
+                      tabledata "Transfer Line" = r;
 
     trigger OnRun()
     begin

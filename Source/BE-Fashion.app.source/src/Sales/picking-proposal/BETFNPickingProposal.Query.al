@@ -5,6 +5,13 @@
 query 5232712 "BET FN Picking Proposal"
 {
     Access = Public;
+    Permissions = tabledata "Sales Line" = r,
+                      tabledata Item = r,
+                      tabledata "Item Variant" = r,
+                      tabledata "BET FN Colours Assigned" = r,
+                      tabledata "BET FN Sizes Assigned" = r,
+                      tabledata "Sales Header" = r,
+                      tabledata Customer = r;
 
     elements
     {

@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [nos]
 /// Modules: 
 /// </summary>
@@ -9,6 +9,12 @@ report 5079387 "BET FN NOS Proposal Create"
     Caption = 'NOS Proposal Create';
     ProcessingOnly = true;
     Extensible = true;
+    Permissions = tabledata "BET FN Keep In Stock Qties" = rid,
+                      tabledata "BET FN NOS Proposal Header" = r,
+                      tabledata "BET FN NOS Proposal Line" = r,
+                      tabledata "Item" = rm,
+                      tabledata "Item Variant" = r,
+                      tabledata "Location" = r;
 
     dataset
     {

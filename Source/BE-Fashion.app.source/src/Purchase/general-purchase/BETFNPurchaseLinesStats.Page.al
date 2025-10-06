@@ -9,6 +9,7 @@ page 5232543 "BET FN Purchase Lines Stats"
     Caption = 'Purchase Lines Statistic';
     PageType = Card;
     Extensible = true;
+    Permissions = tabledata "Purchase Line" = r;
 
     layout
     {

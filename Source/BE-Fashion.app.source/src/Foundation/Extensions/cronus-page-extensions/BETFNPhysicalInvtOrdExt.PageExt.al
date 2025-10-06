@@ -89,7 +89,9 @@ pageextension 5407719 "BET FN Physical Invt Ord Ext" extends "Physical Inventory
 
                     PhysInvtRecordingHeader_LT.Reset();
                     PhysInvtRecordingHeader_LT.SetRange("Order No.", Rec."No.");
+#pragma warning disable LC0068 // TODO: - refactor Code in PageExtension
                     if PhysInvtRecordingHeader_LT.FindLast() then
+#pragma warning restore LC0068 // TODO: - refactor Code in PageExtension
                         Page.Run(Page::"Phys. Inventory Recording", PhysInvtRecordingHeader_LT);
                 end;
             }
@@ -119,7 +121,9 @@ pageextension 5407719 "BET FN Physical Invt Ord Ext" extends "Physical Inventory
                     RecordingNo_L := PhysInventoryMgt_LC.CreateManualNewPhysInvRecording(Rec);
 
                     if RecordingNo_L > 0 then
+#pragma warning disable LC0068 // TODO: - refactor Code in PageExtension
                         if PhysInvtRecordingHeader_LT.Get(PhysInvtOrderHeader_LT."No.", RecordingNo_L) then begin
+#pragma warning restore LC0068 // TODO: - refactor Code in PageExtension
                             PhysInvtRecordingHeader_LT.SetRecFilter();
                             Page.Run(Page::"Phys. Inventory Recording", PhysInvtRecordingHeader_LT);
                         end;

@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [wholesale-availability]
 /// Modules: 
 /// </summary>
@@ -26,6 +26,25 @@ page 5079307 "BET FN Whole Sale Availability"
     SourceTable = "BET FN Colours Assigned";
     UsageCategory = ReportsAndAnalysis;
     Extensible = true;
+    Permissions = tabledata "BET FN Availability Date Buf" = rid,
+                      tabledata "BET FN Colours Assigned" = r,
+                      tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN Product Planning" = r,
+                      tabledata "BET FN Season" = r,
+                      tabledata "BET FN Size Runs Assigned" = r,
+                      tabledata "BET FN Sizes Assigned" = r,
+                      tabledata "BET FN Whole Sale Availability" = rmid,
+                      tabledata "Customer" = r,
+                      tabledata "Item" = r,
+                      tabledata "Item Variant" = r,
+                      tabledata "Location" = r,
+                      tabledata "Purchase Header" = r,
+                      tabledata "Purchase Line" = r,
+                      tabledata "Sales Header" = r,
+                      tabledata "Sales Line" = r,
+                      tabledata "Value Entry" = r,
+                      tabledata "Vendor" = r,
+                      tabledata "Warehouse Shipment Line" = r;
 
     layout
     {

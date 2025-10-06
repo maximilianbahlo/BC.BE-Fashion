@@ -1,10 +1,13 @@
-/// <summary>
+﻿/// <summary>
 /// [cronus-object-functions]
 /// Modules: 
 /// </summary>
 codeunit 5232554 "BET FN Customer Functions"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Supplier Condition" = rd,
+                      tabledata "Contact" = rm,
+                      tabledata "Customer" = r;
 
     /// <summary>
     /// Check if deletion is allowed (Customer hierarchy).

@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [cronus-object-functions]
 /// Codeunit contains functions that are related to table "Assembly Header".
 /// Modules: 
@@ -6,6 +6,8 @@
 codeunit 5138728 "BET FN Assembly Header Funcs"
 {
     Access = Public;
+    Permissions = tabledata "Item Reference" = r,
+                      tabledata "Item Variant" = r;
 
     /// <summary>
     /// Set size run, size and colour on the assembly header.

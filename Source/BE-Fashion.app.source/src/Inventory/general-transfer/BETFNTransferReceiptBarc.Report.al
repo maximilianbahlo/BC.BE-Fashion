@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [general-transfer]
 /// Modules: 
 /// </summary>
@@ -11,6 +11,17 @@ report 5407805 "BET FN Transfer Receipt Barc"
     Caption = 'Transfer Order';
     PreviewMode = PrintLayout;
     Extensible = true;
+    Permissions = tabledata "BET FN Colours Assigned" = r,
+                      tabledata "BET FN Identification Card" = r,
+                      tabledata "Company Information" = r,
+                      tabledata "Dimension Set Entry" = r,
+                      tabledata "Item" = r,
+                      tabledata "Item Category" = r,
+                      tabledata "Item Reference" = r,
+                      tabledata "Shipment Method" = r,
+                      tabledata "Vendor" = r,
+                      tabledata "Transfer Receipt Header" = r,
+                      tabledata "Transfer Receipt Line" = r;
 
     dataset
     {

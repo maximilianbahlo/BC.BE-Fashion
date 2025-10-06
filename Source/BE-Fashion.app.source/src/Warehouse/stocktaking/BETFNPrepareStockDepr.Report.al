@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// 
 /// 
 /// Modules: [stocktaking]
@@ -10,6 +10,14 @@ report 5079350 "BET FN Prepare Stock Depr"
     Caption = 'Prepare Stockt. Depreciation';
     ProcessingOnly = true;
     Extensible = true;
+    Permissions = tabledata "BET FN Season" = r,
+                      tabledata "BET FN Stock Depr Age Group" = r,
+                      tabledata "BET FN Stock Depr Div" = ri,
+                      tabledata "BET FN Stock Depr Div Prd" = ri,
+                      tabledata "BET FN Stock Depr Item Cat" = ri,
+                      tabledata "BET FN Stock Depr Item Cat Prd" = ri,
+                      tabledata "BET FN Stocktaking Depr" = rm,
+                      tabledata "Item Category" = r;
 
     dataset
     {

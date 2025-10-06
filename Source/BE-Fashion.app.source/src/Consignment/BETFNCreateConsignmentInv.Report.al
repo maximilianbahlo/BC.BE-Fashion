@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [consignment]
 /// Modules: 
 /// </summary>
@@ -9,6 +9,18 @@ report 5079335 "BET FN Create Consignment Inv"
     Caption = 'Create Consignment Invoice';
     ProcessingOnly = true;
     Extensible = true;
+    Permissions = tabledata "BET FN Consignment Invoice Ent" = ri,
+                      tabledata "BET FN Fashion Setup" = r,
+                      tabledata "Item" = r,
+                      tabledata "Item Entry Relation" = r,
+                      tabledata "Item Ledger Entry" = rmid,
+                      tabledata "Purch. Rcpt. Line" = r,
+                      tabledata "Purchase Header" = rmi,
+                      tabledata "Purchase Line" = rmi,
+                      tabledata "Purchases & Payables Setup" = r,
+                      tabledata "Reservation Entry" = rmid,
+                      tabledata "Tracking Specification" = r,
+                      tabledata Vendor = r;
 
     dataset
     {

@@ -1,10 +1,24 @@
-/// <summary>
+﻿/// <summary>
 /// [retail-action]
 /// Modules: 
 /// </summary>
 codeunit 5407719 "BET FN Retail Action Mgt"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Campaign Location Sched" = rmd,
+                      tabledata "BET FN Fashion Setup" = r,
+#pragma warning disable AL0432
+                      tabledata "BET FN Model Procedure Line" = r,
+#pragma warning restore AL0432
+                      tabledata "BET FN Retail Action Assigned" = rmid,
+                      tabledata "BET FN Rounded Prices Header" = r,
+                      tabledata "BET FN Rounded Prices Line" = r,
+                      tabledata "Campaign" = rm,
+                      tabledata "Item" = r,
+                      tabledata "Item Variant" = r,
+                      tabledata "Purchase Header" = r,
+                      tabledata "Purchase Line" = r,
+                      tabledata "Sales Line" = r;
 
     procedure TestStatusOpen_RA(var RetailActionAssigned_PT: Record "BET FN Retail Action Assigned")
     var

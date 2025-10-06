@@ -1,4 +1,4 @@
-namespace BeTerna.Fashion.Inventory.Lot.Document;
+﻿namespace BeTerna.Fashion.Inventory.Lot.Document;
 
 using Microsoft.Inventory.Item;
 using Microsoft.Purchases.Document;
@@ -21,6 +21,18 @@ table 5079211 "BET FN Lot Header"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN Lot Detail Line" = rd,
+                      tabledata "BET FN Lot Header" = rm,
+                      tabledata "BET FN Lot Line" = r,
+#pragma warning disable AL0432
+                      tabledata "BET FN EAN" = r,
+#pragma warning restore AL0432
+                      tabledata "BET FN Size Runs Assigned" = r,
+                      tabledata "Item" = r,
+                      tabledata "Item Reference" = ri,
+                      tabledata "Purchase Line" = r,
+                      tabledata "Sales Line" = r;
 
     fields
     {

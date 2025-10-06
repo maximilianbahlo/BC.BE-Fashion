@@ -1,10 +1,25 @@
-/// <summary>
+﻿/// <summary>
 /// [be-warehouse]
 /// Modules: 
 /// </summary>
 codeunit 5079213 "BET FN Setup Logc New Constrtn"
 {
     Access = Public;
+    Permissions = tabledata "BET FN BE Warehouse Setup" = rmi,
+                      tabledata "BET FN Fashion Setup" = rm,
+                      tabledata "BET FN Zone Assigned" = ri,
+                      tabledata "BET FN Zone Group" = ri,
+                      tabledata "Bin" = rmi,
+                      tabledata "Bin Type" = rmi,
+                      tabledata "Inventory Posting Group" = r,
+                      tabledata "Inventory Posting Setup" = ri,
+                      tabledata "Location" = rmi,
+                      tabledata "No. Series" = ri,
+                      tabledata "No. Series Line" = ri,
+                      tabledata "Put-away Template Header" = ri,
+                      tabledata "Put-away Template Line" = ri,
+                      tabledata "Warehouse Employee" = ri,
+                      tabledata "Zone" = rmi;
 
     trigger OnRun()
     begin

@@ -2,6 +2,11 @@ query 5594139 "BET FN EDS Sales Invoices"
 {
     // version FN,EDS
     Access = Public;
+    Permissions = tabledata "Sales Line" = r,
+                  tabledata Item = r,
+                  tabledata "BET FN Colours Assigned" = r,
+                  tabledata Location = r,
+                  tabledata "Item Category" = r;
 
     elements
     {

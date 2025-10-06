@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [cronus-object-functions]
 /// Codeunit contains functions that are related to table 901 "Assembly Line".
 /// Modules: 
@@ -6,6 +6,7 @@
 codeunit 5079455 "BET FN Asm Info Pane Mgt Funcs"
 {
     Access = Public;
+    Permissions = tabledata "Item" = r;
 
     /// <summary>
     /// Analog COD915.

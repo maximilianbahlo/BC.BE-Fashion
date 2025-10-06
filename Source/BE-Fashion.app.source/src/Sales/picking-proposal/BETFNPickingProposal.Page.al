@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [picking-proposal]
 /// Modules: 
 /// </summary>
@@ -11,6 +11,9 @@ page 5232717 "BET FN Picking Proposal"
     UsageCategory = None;
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Picking Proposal Header" = r,
+                      tabledata "BET FN Picking Prpsl Bat Setup" = r,
+                      tabledata "BET FN Picking Prpsl Pres Fltr" = r;
 
     layout
     {

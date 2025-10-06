@@ -5,6 +5,9 @@ query 5079216 "BET FN Find C. Cleanup Entr."
     Caption = 'Find Consignment Cleanup Entries';
     DataAccessIntent = ReadOnly;
     ReadState = ReadUncommitted;
+    Permissions = tabledata Item = r,
+                     tabledata "Item Ledger Entry" = r,
+                     tabledata "BET FN Cons. Cleanup Entry" = r;
 
     elements
     {

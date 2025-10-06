@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [edi]
 /// Modules: 
 /// </summary>
@@ -9,6 +9,7 @@ table 5079466 "BET FN IN INVRPT Line"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN IN INVRPT Header" = r;
 
     fields
     {

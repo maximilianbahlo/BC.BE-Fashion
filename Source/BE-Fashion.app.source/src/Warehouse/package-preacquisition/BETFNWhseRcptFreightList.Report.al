@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// Report BET FN Whse Rcpt Freight List (ID 5581062).
 /// </summary>
 report 5581062 "BET FN Whse Rcpt Freight List"
@@ -9,6 +9,17 @@ report 5581062 "BET FN Whse Rcpt Freight List"
     RDLCLayout = 'layout/WhseRcptFreightListFN.rdlc';
     Caption = 'Whse. Receipt Freight List';
     Extensible = true;
+    Permissions = tabledata "BET FN Sizes Assigned" = r,
+                      tabledata "BET FN Whse. Rcpt. Freight H." = r,
+                      tabledata "BET FN Whse. Rcpt. Freight L." = r,
+                      tabledata "BET FN Whse. Receipt P. Header" = r,
+                      tabledata "BET FN Whse. Receipt P. Line" = r,
+                      tabledata "Company Information" = r,
+                      tabledata "Item" = r,
+                      tabledata "Purchase Header" = r,
+                      tabledata "Sales & Receivables Setup" = r,
+                      tabledata "Tenant Media" = r,
+                      tabledata "Vendor" = r;
 
     dataset
     {

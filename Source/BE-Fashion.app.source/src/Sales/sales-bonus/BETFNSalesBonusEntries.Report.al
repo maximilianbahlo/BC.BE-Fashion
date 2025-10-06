@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [sales-bonus]
 /// Modules: 
 /// </summary>
@@ -10,6 +10,8 @@ report 5079349 "BET FN Sales Bonus Entries"
     RDLCLayout = 'layout/SalesBonusEntries.rdlc';
     Caption = 'Sales Bonus Entries';
     Extensible = true;
+    Permissions = tabledata "Salesperson/Purchaser" = r,
+                      tabledata "BET FN Sales Bonus Entry" = rm;
 
     dataset
     {

@@ -1,10 +1,14 @@
-/// <summary>
+﻿/// <summary>
 /// [fn-core]
 /// Modules: 
 /// </summary>
 codeunit 5079200 "BET FN Fashion Initialize"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Fashion Setup" = ri,
+                      tabledata "Item Tracking Code" = ri,
+                      tabledata "No. Series" = ri,
+                      tabledata "No. Series Line" = ri;
 
     trigger OnRun()
     begin

@@ -1,6 +1,7 @@
 codeunit 5079478 "BET FN Whse-Ship Control Scan"
 {
     Access = Public;
+    Permissions = tabledata "BET FN BE Warehouse Setup" = r;
 
     // functions from page 5407509 "BET FN Scanpage Control Scng"
     trigger OnRun()

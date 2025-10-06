@@ -1,10 +1,13 @@
-/// <summary>
+﻿/// <summary>
 /// [fn-core]
 /// Modules:
 /// </summary>
 codeunit 5079376 "BET FN Document Lines Check"
 {
     Access = Public;
+    Permissions = tabledata "Purchase Line" = r,
+                      tabledata "Sales Line" = r,
+                      tabledata "Transfer Line" = r;
 
     /// <summary>
     /// Checks if the document line is allowed to modify the variant releated fields (variant, colour, size run, size).

@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [distribution]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,18 @@ table 5079291 "BET FN Distribution Hdr Sale"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Colours Assigned" = rid,
+                      tabledata "BET FN Distribution Hdr Sale" = rm,
+                      tabledata "BET FN Distribution Line Sale" = rimd,
+                      tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN Lot Header" = r,
+                      tabledata "BET FN Size Runs Assigned" = rid,
+                      tabledata "BET FN Sizes Assigned" = rid,
+                      tabledata "Customer" = r,
+                      tabledata "Item" = r,
+                      tabledata "Sales Comment Line" = ri,
+                      tabledata "Sales Header" = rim,
+                      tabledata "Sales Line" = rmid;
 
     fields
     {

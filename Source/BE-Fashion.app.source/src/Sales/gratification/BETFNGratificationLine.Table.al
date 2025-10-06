@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [gratification]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,7 @@ table 5079248 "BET FN Gratification Line"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Gratification Dtl Lns" = rmd;
 
     fields
     {

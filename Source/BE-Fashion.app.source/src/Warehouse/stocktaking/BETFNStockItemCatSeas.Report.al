@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// 
 /// 
 /// Modules: [stocktaking]
@@ -11,6 +11,10 @@ report 5079353 "BET FN Stock Item Cat Seas"
     RDLCLayout = 'layout/StocktakingItemCatSeason.rdlc';
     Caption = 'Stocktaking Item Cat/Season';
     Extensible = true;
+    Permissions = tabledata "Company Information" = r,
+                      tabledata "BET FN Stocktaking Depr" = r,
+                      tabledata "BET FN Stock Depr Item Cat" = r,
+                      tabledata "BET FN Stock Depr Item Cat Prd" = r;
 
     dataset
     {

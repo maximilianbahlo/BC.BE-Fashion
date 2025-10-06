@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [inventory-matrix-restacking]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,7 @@ page 5407806 "BET FN Regd Invt Rstkg Lns"
     SourceTable = "BET FN Regd Invt Rstkg Lns";
     SourceTableView = sorting("Registration No.", "From Location", "To Location", "Item Category Code", "Vendor Item No.", "Vendor Item Form", Colour, "Size Run", Size);
     Extensible = true;
+    Permissions = tabledata "BET FN Inventory Matrix Rstkg" = r;
 
     layout
     {

@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// This codeunit replaces Code unit 5763 "Whse.-Post Shipment" from Cronus. Adjustments in the Cronus functions are marked with 'BE-terna Fashion'.
 /// [warehouse-shipment] [transfer-customer]
 /// Modules: 
@@ -6,9 +6,34 @@
 codeunit 5138662 "BET FN Warehouse Post Shpt"
 {
     Access = Public;
-    Permissions = tabledata "Whse. Item Tracking Line" = r,
-                  tabledata "Posted Whse. Shipment Header" = im,
-                  tabledata "Posted Whse. Shipment Line" = i;
+    Permissions = tabledata "Assemble-to-Order Link" = r,
+                              tabledata "Assembly Header" = rm,
+                              tabledata "BET FN Fashion Setup" = r,
+                              tabledata "Location" = r,
+                              tabledata "Posted Whse. Shipment Header" = r,
+                              tabledata "Purch. Cr. Memo Hdr." = r,
+                              tabledata "Purchase Header" = rm,
+                              tabledata "Purchase Line" = rm,
+                              tabledata "Reservation Entry" = r,
+                              tabledata "Return Shipment Header" = r,
+                              tabledata "Sales Header" = rmi,
+                              tabledata "Sales Invoice Header" = rid,
+                              tabledata "Sales Line" = rm,
+                              tabledata "Sales Shipment Header" = r,
+                              tabledata "Sales Shipment Line" = r,
+                              tabledata "Service Header" = rm,
+                              tabledata "Service Invoice Header" = r,
+                              tabledata "Service Line" = rm,
+                              tabledata "Service Shipment Header" = r,
+                              tabledata "Transfer Header" = rm,
+                              tabledata "Transfer Line" = rm,
+                              tabledata "Transfer Shipment Header" = r,
+                              tabledata "Warehouse Journal Line" = r,
+                              tabledata "Warehouse Request" = r,
+                              tabledata "Warehouse Setup" = r,
+                              tabledata "Warehouse Shipment Header" = rm,
+                              tabledata "Warehouse Shipment Line" = r,
+                              tabledata "Whse. Item Tracking Line" = r;
     TableNo = "Warehouse Shipment Line";
 
     trigger OnRun()

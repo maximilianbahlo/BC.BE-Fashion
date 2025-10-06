@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [item-request]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,7 @@ page 5232593 "BET FN Item Requests"
     UsageCategory = Lists;
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Item Request Setup" = r;
 
     layout
     {

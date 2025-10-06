@@ -1,10 +1,11 @@
-/// <summary>
+﻿/// <summary>
 /// [cronus-object-functions]
 /// Modules: 
 /// </summary>
 codeunit 5138714 "BET FN Crt Prod Ord Frm Func"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Fashion Setup" = r;
 
     /// <summary>
     /// FillTimeStampsOnProductionOrder.

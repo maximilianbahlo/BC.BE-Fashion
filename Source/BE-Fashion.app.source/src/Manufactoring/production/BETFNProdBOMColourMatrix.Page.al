@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [production]
 /// Modules: 
 /// </summary>
@@ -15,6 +15,10 @@ page 5079336 "BET FN Prod BOM Colour Matrix"
     SourceTable = "Production BOM Line";
     SourceTableView = sorting(Type, "No.")
                       where(Type = const(Item));
+    Permissions = tabledata "BET FN Colours Assigned" = r,
+                      tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN Prod BOM Colour Mtx" = r,
+                      tabledata "Production BOM Header" = r;
 
     layout
     {

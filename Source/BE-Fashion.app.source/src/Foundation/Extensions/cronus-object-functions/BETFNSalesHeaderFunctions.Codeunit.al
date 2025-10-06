@@ -1,10 +1,23 @@
-/// <summary>
+﻿/// <summary>
 /// [cronus-object-functions]
 /// Modules: 
 /// </summary>
 codeunit 5079400 "BET FN Sales Header Functions"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Colours Assigned" = r,
+                      tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN Identification Card" = r,
+                      tabledata "BET FN Order Type" = r,
+                      tabledata "BET FN Sales Channel" = r,
+                      tabledata "Customer" = r,
+                      tabledata "Item" = r,
+                      tabledata "Item Variant" = r,
+                      tabledata "Location" = r,
+                      tabledata "Payment Terms" = r,
+                      tabledata "Sales Header" = rmi,
+                      tabledata "Sales Line" = rmi,
+                      tabledata "Ship-to Address" = r;
 
     /// <summary>
     /// InitSalesHeader_FN.

@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [price-management]
 /// Modules: 
 /// </summary>
@@ -10,6 +10,11 @@ report 5079251 "BET FN Create Price Mgt Lns"
     Caption = 'Create Price Management Lines';
     ProcessingOnly = true;
     Extensible = true;
+    Permissions = tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN Price Mgt Header" = r,
+                      tabledata "BET FN Price Mgt Line" = rmi,
+                      tabledata "BET FN Colours Assigned" = r,
+                      tabledata "Item" = r;
 
     dataset
     {

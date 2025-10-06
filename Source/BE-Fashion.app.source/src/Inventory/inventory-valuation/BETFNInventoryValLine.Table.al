@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [inventory-valuation]
 /// Modules:
 /// </summary>
@@ -10,6 +10,9 @@ table 5594081 "BET FN Inventory Val. Line"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Inventory Val. Header" = r,
+                      tabledata "Item" = r,
+                      tabledata "Item Variant" = r;
 
     fields
     {

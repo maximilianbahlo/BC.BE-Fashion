@@ -9,6 +9,12 @@ using System.Security.User;
 codeunit 5138700 "Process Chain Team Mgt"
 {
     Access = Public;
+    Permissions =
+        tabledata "Team Salesperson" = r,
+        tabledata Team = r,
+        tabledata "Salesperson/Purchaser" = r,
+        tabledata "User Setup" = r;
+
     #region Check Functions
 
     local procedure CheckValidateProcessChainMainTeamOnTeam(Team: Record Team)

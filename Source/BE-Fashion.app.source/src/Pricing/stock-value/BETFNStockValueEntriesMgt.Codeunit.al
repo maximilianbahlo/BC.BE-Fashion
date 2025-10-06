@@ -1,10 +1,16 @@
-/// <summary>
+﻿/// <summary>
 /// [stock-value]
 /// Modules: 
 /// </summary>
 codeunit 5232589 "BET FN Stock Value Entries Mgt"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN Stock Value Entry" = ri,
+                      tabledata "Item" = r,
+                      tabledata "Item Application Entry" = r,
+                      tabledata "Item Ledger Entry" = r,
+                      tabledata "Location" = r;
 
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";

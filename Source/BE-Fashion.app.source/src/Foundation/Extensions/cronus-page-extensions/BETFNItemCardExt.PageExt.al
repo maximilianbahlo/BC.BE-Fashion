@@ -909,7 +909,9 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                     BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
                     NoProductPlanDefinedErr: Label 'No Product Plan defined for Season %1.', Comment = '%1';
                 begin
+#pragma warning disable LC0068 // TODO: refactor Code in PageExtension
                     BETFNFashionSetup.Get();
+#pragma warning restore LC0068 // TODO: refactor Code in PageExtension
                     if BETFNFashionSetup."Current Purchase Season" = '' then
                         BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", BETFNFashionSetup.FieldNo("Current Purchase Season"));
                     if not BETFNProductPlanning.PlanExistsForItem(Rec, BETFNProductPlanning) then

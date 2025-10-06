@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [gratification]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,8 @@ page 5079248 "BET FN Gratification Lns Subp"
     SourceTable = "BET FN Gratification Line";
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Gratification Dtl Lns" = rm,
+                      tabledata "BET FN Gratification Line" = r;
 
     layout
     {

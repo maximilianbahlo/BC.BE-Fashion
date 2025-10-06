@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [planning]
 /// Modules: 
 /// </summary>
@@ -13,6 +13,7 @@ page 5138664 "BET FN Planning Statistic Card"
     SourceTable = "BET FN Planning Statistic";
     UsageCategory = ReportsAndAnalysis;
     Extensible = true;
+    Permissions = tabledata "BET FN Planning Statistic" = r;
 
     layout
     {

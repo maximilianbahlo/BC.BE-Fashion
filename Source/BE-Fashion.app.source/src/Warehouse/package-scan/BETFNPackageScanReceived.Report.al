@@ -1,10 +1,12 @@
-report 5079206 "BET FN Package Scan Received"
+﻿report 5079206 "BET FN Package Scan Received"
 {
     Caption = 'Package Scan To Claim';
     UsageCategory = None;
     DefaultLayout = Word;
     WordLayout = 'layout/PackageScanReceived.docx';
     Extensible = true;
+    Permissions = tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN Package Header Archive" = r;
 
     dataset
     {

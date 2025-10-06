@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [store-manager]
 /// </summary>
 page 5407569 "BET FN Mobile Item Dtl. FactB"
@@ -8,6 +8,7 @@ page 5407569 "BET FN Mobile Item Dtl. FactB"
     SourceTable = Item;
     UsageCategory = None;
     Extensible = true;
+    Permissions = tabledata "Item" = r;
 
     layout
     {

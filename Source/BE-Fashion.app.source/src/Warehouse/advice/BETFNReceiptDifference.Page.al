@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [advice]
 /// Modules: 
 /// </summary>
@@ -14,6 +14,9 @@ page 5407710 "BET FN Receipt Difference"
     UsageCategory = Tasks;
     SourceTableTemporary = true;
     Extensible = true;
+    Permissions = tabledata "BET FN Receipt Difference" = r,
+                      tabledata "BET FN Receipt Difference Buf" = rm,
+                      tabledata "Item" = r;
 
     layout
     {

@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// 
 /// 
 /// Modules: [pmde]
@@ -11,6 +11,9 @@ page 5407678 "BET FN MDE Free Put Away"
     UsageCategory = None;
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN MDE Process" = r,
+                      tabledata "Item" = r,
+                      tabledata "Warehouse Employee" = r;
 
     layout
     {

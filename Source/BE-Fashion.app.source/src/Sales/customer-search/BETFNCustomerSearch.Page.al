@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [customer-search]
 /// Modules: 
 /// </summary>
@@ -16,6 +16,7 @@ page 5407526 "BET FN Customer Search"
     UsageCategory = Tasks;
     SourceTableTemporary = true;
     Extensible = true;
+    Permissions = tabledata "BET FN Customer Search" = r;
 
     layout
     {

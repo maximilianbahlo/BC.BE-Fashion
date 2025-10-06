@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [fn-core]
 /// Modules: 
 /// </summary>
@@ -11,6 +11,7 @@ page 5079210 "BET FN Item Category Size Runs"
     PageType = List;
     SourceTable = "BET FN Item Category Size Run";
     Extensible = true;
+    Permissions = tabledata "BET FN Sizes Assigned" = r;
 
     layout
     {

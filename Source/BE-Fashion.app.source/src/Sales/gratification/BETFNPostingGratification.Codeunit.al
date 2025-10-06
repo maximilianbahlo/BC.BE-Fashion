@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [gratification]
 /// Modules: 
 /// </summary>
@@ -7,6 +7,12 @@ codeunit 5079247 "BET FN Posting Gratification"
 
     TableNo = "BET FN Gratification Header";
     Access = Public;
+    Permissions = tabledata "BET FN Gratification Dtl Lns" = rmd,
+                      tabledata "BET FN Gratification Entry" = ri,
+                      tabledata "BET FN Gratification Header" = rmd,
+                      tabledata "BET FN Gratification Line" = rmd,
+                      tabledata "BET FN Posted Grat Hdr" = ri,
+                      tabledata "BET FN Posted Gratification Ln" = ri;
 
     trigger OnRun()
     begin

@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// 
 /// 
 /// Modules: [washing-labels]
@@ -14,6 +14,7 @@ page 5079345 "BET FN Assigned Washing Labels"
     SourceTable = "BET FN Washing Labels Assigned";
     SourceTableView = sorting(Sequence);
     Extensible = true;
+    Permissions = tabledata "BET FN Washing Labels" = r;
 
     layout
     {

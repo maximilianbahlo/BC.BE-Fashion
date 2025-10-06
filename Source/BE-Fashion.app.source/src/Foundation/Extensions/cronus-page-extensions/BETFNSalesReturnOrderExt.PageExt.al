@@ -168,7 +168,9 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
                     begin
                         ReturnReasonText_G := '';
                         if ReturnReason_G <> '' then begin
+#pragma warning disable LC0068 // TODO: - refactor Code in PageExtension
                             ReturnReason_LT.Get(ReturnReason_G);
+#pragma warning restore LC0068 // TODO: - refactor Code in PageExtension
                             ReturnReasonText_G := ReturnReason_LT.Description;
                         end;
                     end;

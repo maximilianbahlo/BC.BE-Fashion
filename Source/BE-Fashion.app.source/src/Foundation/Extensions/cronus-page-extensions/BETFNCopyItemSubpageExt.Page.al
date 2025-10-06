@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [cronus-page-extensions]
 /// Modules: 
 /// </summary>
@@ -13,6 +13,7 @@ page 5079231 "BET FN Copy Item Subpage Ext"
     SourceTableView = sorting("BET FN Sequence") order(ascending);
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "Item Variant" = r;
 
     layout
     {

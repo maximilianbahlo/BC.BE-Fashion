@@ -1,9 +1,11 @@
-/// <summary>
+﻿/// <summary>
 /// Codeunit BET FN Helpers General (ID 5079362).
 /// </summary>
 codeunit 5079362 "BET FN Helpers General"
 {
     Access = Public;
+    Permissions = tabledata "User" = r,
+                      tabledata "Warehouse Employee" = r;
 
     /// <summary>
     /// Gets the default location set up in the Warehouse Employee table. Optionally throws an error, if no definite default location can be found.

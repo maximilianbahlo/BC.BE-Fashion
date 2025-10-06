@@ -1,10 +1,11 @@
-/// <summary>
+﻿/// <summary>
 /// Provides the error handling implementation for unknown EDI storage values.
 /// 
 /// Modules: [edi]
 /// </summary>
 codeunit 5079265 "BET FN EDI Unknown Storage" implements "BET FN EDI Storage"
 {
+    Permissions = tabledata "BET FN EDI Setup" = r;
     Access = Public;
 
     trigger OnRun()

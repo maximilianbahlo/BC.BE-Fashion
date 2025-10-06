@@ -1,10 +1,11 @@
-/// <summary>
+﻿/// <summary>
 /// Codeunit contains event subscribers for table 36 "Sales Header".
 /// Modules: [cronus-object-functions] [commission] [intercompany] [transfer-customer] [customer-block] [value-added-services]
 /// </summary>
 codeunit 5407803 "BET FN T36SalesHeaderEH"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Fashion Setup" = r;
 
     // SKe 31.08.2021 - #15537 added RunTrigger and IsTemporary to OnDelete-subscribers.
 

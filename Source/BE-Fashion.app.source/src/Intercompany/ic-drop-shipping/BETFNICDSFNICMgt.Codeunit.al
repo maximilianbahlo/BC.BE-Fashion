@@ -1,7 +1,27 @@
-codeunit 5079380 "BET FN ICDS FN IC Mgt."
+﻿codeunit 5079380 "BET FN ICDS FN IC Mgt."
 {
     Access = Public;
-    Permissions = tabledata "Return Receipt Line" = rm;
+    Permissions = tabledata "BET FN Intercompany Setup" = r,
+                              tabledata "BET FN Purchase Cancel Entry" = r,
+                              tabledata "BET FN Sales Cancel Entry" = rid,
+                              tabledata "Customer" = r,
+                              tabledata "General Ledger Setup" = rm,
+                              tabledata "IC Inbox Transaction" = rm,
+                              tabledata "IC Outbox Transaction" = rmi,
+                              tabledata "IC Partner" = r,
+                              tabledata "IC Setup" = r,
+                              tabledata "Location" = r,
+                              tabledata "Purchase Header" = rm,
+                              tabledata "Purchase Line" = rm,
+                              tabledata "Return Receipt Header" = r,
+                              tabledata "Return Receipt Line" = rm,
+                              tabledata "Sales Header" = rmid,
+                              tabledata "Sales Invoice Header" = ri,
+                              tabledata "Sales Invoice Line" = r,
+                              tabledata "Sales Line" = rmid,
+                              tabledata "Sales Shipment Header" = ri,
+                              tabledata "Sales Shipment Line" = r;
+
     procedure SendICPurchaseReturnOrder(PurchaseHeader: Record "Purchase Header"; IsDelete: Boolean)
     var
         ICOutboxTransaction: Record "IC Outbox Transaction";

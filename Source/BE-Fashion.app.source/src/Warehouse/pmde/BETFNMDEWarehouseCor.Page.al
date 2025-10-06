@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [pmde]
 /// Modules:
 /// </summary>
@@ -15,6 +15,8 @@ page 5407716 "BET FN MDE Warehouse Cor"
     UsageCategory = None;
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN MDE Process" = rd,
+                      tabledata "Location" = r;
 
     layout
     {

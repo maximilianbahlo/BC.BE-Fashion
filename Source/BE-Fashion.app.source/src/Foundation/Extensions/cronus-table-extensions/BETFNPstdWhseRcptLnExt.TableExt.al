@@ -181,7 +181,9 @@ tableextension 5407876 "BET FN Pstd Whse Rcpt Ln Ext" extends "Posted Whse. Rece
                 Item_LT: Record Item;
             begin
                 Item_LT.Reset();
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
                 Item_LT.Get("Item No.");
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
                 if Page.RunModal(0, Item_LT) = Action::LookupOK then;
             end;
         }

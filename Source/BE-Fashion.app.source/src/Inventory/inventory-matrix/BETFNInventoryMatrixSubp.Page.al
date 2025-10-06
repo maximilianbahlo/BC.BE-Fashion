@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [inventory-matrix]
 /// Modules: 
 /// </summary>
@@ -14,6 +14,14 @@ page 5079315 "BET FN Inventory Matrix Subp"
     SourceTableTemporary = true;
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Inventory Matrix" = r,
+                      tabledata "BET FN Keep In Stock Qties" = r,
+                      tabledata "Item Ledger Entry" = r,
+                      tabledata "Purchase Line" = r,
+                      tabledata "Sales Line" = r,
+                      tabledata "Value Entry" = r,
+                      tabledata "Warehouse Shipment Line" = r;
+
     layout
     {
         area(Content)

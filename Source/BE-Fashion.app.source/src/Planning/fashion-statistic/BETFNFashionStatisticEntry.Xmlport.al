@@ -8,6 +8,7 @@ xmlport 5138632 "BET FN Fashion Statistic Entry"
     Caption = 'Fashion Statistic Entry';
     FileName = 'Planning_FSE';
     Format = VariableText;
+    Permissions = tabledata "BET FN Fashion Statistic Entry" = rim;
 
     schema
     {

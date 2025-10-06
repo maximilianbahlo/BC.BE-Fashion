@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [customer-search]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,7 @@ page 5079301 "BET FN Posting Code Selection"
     SourceTable = "Post Code";
     UsageCategory = Lists;
     Extensible = true;
+    Permissions = tabledata "Post Code" = r;
 
     layout
     {

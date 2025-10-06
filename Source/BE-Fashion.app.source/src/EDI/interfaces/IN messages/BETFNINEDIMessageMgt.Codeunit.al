@@ -1,6 +1,7 @@
-codeunit 5079332 "BET FN IN EDI Message Mgt."
+﻿codeunit 5079332 "BET FN IN EDI Message Mgt."
 {
     Access = Public;
+    Permissions = tabledata "BET FN IN EDI Message Setup" = r;
 
     procedure Import(MessageName: Text[6]; FileName: Text; HideDialog: Boolean)
     var

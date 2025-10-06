@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [customer-block]
 /// Modules: 
 /// </summary>
@@ -10,6 +10,7 @@ table 5138722 "BET FN Customer Blk Chglog Ent"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Customer Blk Chglog Ent" = r;
 
     fields
     {

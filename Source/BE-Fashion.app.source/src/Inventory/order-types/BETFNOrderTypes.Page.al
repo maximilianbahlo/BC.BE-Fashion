@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [fn-core]
 /// Modules: 
 /// </summary>
@@ -11,6 +11,7 @@ page 5079370 "BET FN Order Types"
     SourceTable = "BET FN Order Type";
     UsageCategory = Lists;
     Extensible = true;
+    Permissions = tabledata "BET FN Order Type" = r;
 
     layout
     {

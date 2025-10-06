@@ -1,6 +1,23 @@
-codeunit 5581064 "BET FN Package Pre. Scan Mgt."
+﻿codeunit 5581064 "BET FN Package Pre. Scan Mgt."
 {
     Access = Public;
+    Permissions = tabledata "BET FN Package Pre. Int. P." = r,
+                      tabledata "BET FN Package Pre. Setup" = r,
+                      tabledata "BET FN Package Pre. Variant" = rm,
+                      tabledata "BET FN Package Preacqu. Header" = rm,
+                      tabledata "BET FN Package Preacqu. Line" = r,
+                      tabledata "BET FN Package Preacqu. Unit" = rm,
+                      tabledata "BET FN Package Pre. Scan Buf." = ri,
+                      tabledata "BET FN Package Pre. S. B. Line" = rimd,
+                      tabledata "BET FN Shipping Unit" = r,
+                      tabledata "BET FN Whse. Receipt P. Header" = r,
+                      tabledata "BET FN Whse. Receipt P. Line" = r,
+                      tabledata "Item" = r,
+                      tabledata "Item Reference" = r,
+                      tabledata "Item Variant" = r,
+                      tabledata "Purchase Line" = r,
+                      tabledata "User Setup" = r,
+                      tabledata "Warehouse Receipt Line" = r;
 
     procedure GetShippingUnit(var BETFNPackagePreScanBuf: Record "BET FN Package Pre. Scan Buf.")
     var

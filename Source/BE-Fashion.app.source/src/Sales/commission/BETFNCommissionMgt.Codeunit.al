@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [commission]
 /// Modules: 
 /// </summary>
@@ -6,7 +6,29 @@ codeunit 5079326 "BET FN Commission Mgt"
 {
     Access = Public;
 
-    Permissions = tabledata "Sales Invoice Header" = rm;
+    Permissions = tabledata "BET FN Agent" = r,
+                              tabledata "BET FN Agents Assigned" = r,
+                              tabledata "BET FN Commission" = r,
+                              tabledata "BET FN Commission Calcu Hdr" = rmid,
+                              tabledata "BET FN Commission Calcu Ln" = rmd,
+                              tabledata "BET FN Commission Entry" = rmid,
+                              tabledata "BET FN Commission Line 2" = r,
+                              tabledata "BET FN Commission Setup" = r,
+                              tabledata "BET FN Document Comm Ln Arch" = rid,
+                              tabledata "BET FN Document Commission Ln" = rmid,
+                              tabledata "BET FN Posted Document Comm Ln" = rmi,
+                              tabledata "BET FN Replenishment Locations" = r,
+                              tabledata "Currency" = r,
+                              tabledata "Currency Exchange Rate" = r,
+                              tabledata "Cust. Ledger Entry" = r,
+                              tabledata "Purchase Header" = rmi,
+                              tabledata "Purchase Line" = rmi,
+                              tabledata "Sales Cr.Memo Header" = r,
+                              tabledata "Sales Cr.Memo Line" = r,
+                              tabledata "Sales Header" = rmi,
+                              tabledata "Sales Invoice Header" = rm,
+                              tabledata "Sales Invoice Line" = r,
+                              tabledata "Sales Line" = rmi;
 
 
     local procedure CalcCommissionFromDocComLine(var DocCommissionLine_PT: Record "BET FN Document Commission Ln"; DocAmt_P: Decimal; DocAmtVAT_P: Decimal; DocDiscPercent_P: Decimal): Decimal

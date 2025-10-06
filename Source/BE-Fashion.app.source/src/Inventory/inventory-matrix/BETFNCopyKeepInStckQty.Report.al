@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [inventory-matrix]
 /// Modules: 
 /// </summary>
@@ -10,6 +10,10 @@ report 5079208 "BET FN Copy Keep In Stck Qty"
     ProcessingOnly = true;
     UseRequestPage = true;
     Extensible = true;
+    Permissions = tabledata "BET FN Inventory Matrix" = ri,
+                      tabledata "BET FN Keep In Stock Qties" = rmid,
+                      tabledata "Item" = r,
+                      tabledata "Location" = r;
 
     requestpage
     {

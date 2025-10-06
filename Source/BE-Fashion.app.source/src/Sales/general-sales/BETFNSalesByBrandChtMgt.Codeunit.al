@@ -1,10 +1,13 @@
-/// <summary>
+﻿/// <summary>
 /// [general-sales]
 /// Modules: 
 /// </summary>
 codeunit 5407512 "BET FN Sales By Brand Cht Mgt"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Brand" = r,
+                      tabledata "BET FN User Chart Period Setup" = r,
+                      tabledata "Item" = r;
 
     var
         BETFNChartMgtFunctions: Codeunit "BET FN Chart Mgt Functions";

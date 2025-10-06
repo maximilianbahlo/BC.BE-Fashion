@@ -1,4 +1,4 @@
-page 5407559 "BET FN Rejected Items"
+﻿page 5407559 "BET FN Rejected Items"
 {
     PageType = List;
     ApplicationArea = All;
@@ -8,6 +8,8 @@ page 5407559 "BET FN Rejected Items"
     DeleteAllowed = false;
     ModifyAllowed = false;
     Extensible = true;
+    Permissions = tabledata "BET FN Item Request Header" = r,
+                      tabledata "BET FN Item Request Line" = r;
 
     layout
     {

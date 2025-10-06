@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [edi]
 /// Modules: 
 /// </summary>
@@ -13,6 +13,7 @@ page 5079490 "BET FN IN INVOIC Subpage"
     SourceTable = "BET FN IN INVOIC Line";
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN IN INVOIC Line" = r;
 
     layout
     {

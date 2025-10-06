@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [sales-zone]
 /// Modules: 
 /// </summary>
@@ -10,6 +10,11 @@ page 5079388 "BET FN Sales Zone"
     SourceTable = "BET FN Sales Zone";
     UsageCategory = Lists;
     Extensible = true;
+    Permissions = tabledata "BET FN Division" = r,
+                      tabledata "BET FN Main Waregroup" = r,
+                      tabledata "BET FN Sales Area" = rid,
+                      tabledata "Item Category" = r,
+                      tabledata "Location" = r;
 
     layout
     {

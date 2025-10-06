@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [collection]
 /// Modules: 
 /// </summary>
@@ -11,6 +11,8 @@ page 5138728 "BET FN Collection Line Gr Subp"
     SourceTable = "BET FN Collection Line";
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Fashion Setup" = r,
+                      tabledata "Dimension" = r;
 
     layout
     {

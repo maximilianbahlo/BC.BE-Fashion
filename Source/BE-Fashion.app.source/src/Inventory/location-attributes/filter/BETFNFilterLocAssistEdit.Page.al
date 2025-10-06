@@ -1,10 +1,11 @@
-page 5079415 "BET FN Filter Loc AssistEdit"
+﻿page 5079415 "BET FN Filter Loc AssistEdit"
 {
     Caption = 'Specify Filter Value';
     PageType = StandardDialog;
     SourceTable = "BET FN Location Attribute";
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Loc Attr Value" = r;
 
     layout
     {

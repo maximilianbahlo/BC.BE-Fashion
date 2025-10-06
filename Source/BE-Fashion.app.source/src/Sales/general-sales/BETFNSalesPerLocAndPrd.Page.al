@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [general-sales]
 /// Modules: 
 /// </summary>
@@ -18,6 +18,7 @@ page 5079412 "BET FN Sales Per Loc And Prd"
     UsageCategory = None;
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "Value Entry" = r;
 
     layout
     {

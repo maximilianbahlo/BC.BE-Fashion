@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [fn-core]
 /// Modules: 
 /// </summary>
@@ -13,6 +13,15 @@ table 5138680 "BET FN Model Property"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Accessory" = r,
+                      tabledata "BET FN Material" = r,
+                      tabledata "BET FN Material Description" = r,
+                      tabledata "BET FN Model Property" = rid,
+                      tabledata "BET FN Property Definition" = r,
+                      tabledata "BET FN Property Groups" = r,
+                      tabledata "BET FN Property Template Line" = r,
+                      tabledata "BET FN Property Text Header" = r,
+                      tabledata "BET FN Property Text Line" = r;
 
     fields
     {

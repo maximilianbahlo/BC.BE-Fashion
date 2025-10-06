@@ -1,10 +1,22 @@
-/// <summary>
+﻿/// <summary>
 /// [deficiency]
 /// Modules: 
 /// </summary>
 codeunit 5594090 "BET FN Deficiency Mgt"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Advice Line" = r,
+                      tabledata "BET FN Deficiency Header" = rmi,
+                      tabledata "BET FN Deficiency Line" = rid,
+                      tabledata "BET FN Deficiency Tmplt Header" = r,
+                      tabledata "BET FN Deficiency Tmplt Line" = rm,
+                      tabledata "BET FN Fashion Setup" = r,
+                      tabledata "Currency Exchange Rate" = r,
+                      tabledata "General Ledger Setup" = r,
+                      tabledata "Purch. Cr. Memo Hdr." = r,
+                      tabledata "Purchase Header" = rmi,
+                      tabledata "Purchase Line" = rmi,
+                      tabledata "Vendor" = r;
 
     procedure GetTemplate(DeficiencyTemplNo: Code[20]; var BETFNDeficiencyHeader: Record "BET FN Deficiency Header")
     var

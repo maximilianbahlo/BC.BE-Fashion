@@ -1,10 +1,13 @@
-table 5079275 "BET FN Loc Attr Filter Buffer"
+﻿table 5079275 "BET FN Loc Attr Filter Buffer"
 {
     Caption = 'Location Attributes Filter Buffer';
     ReplicateData = false;
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Loc Attr Filter Buffer" = r,
+                      tabledata "BET FN Loc Attr Value" = r,
+                      tabledata "BET FN Location Attribute" = r;
 
     fields
     {

@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [brand]
 /// Modules:
 /// </summary>
@@ -11,6 +11,7 @@ table 5079226 "BET FN Brand"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Brands Assigned" = rd;
 
     fields
     {

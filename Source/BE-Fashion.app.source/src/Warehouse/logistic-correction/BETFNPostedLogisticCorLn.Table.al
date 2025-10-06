@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [logistic-correction]
 /// Modules: 
 /// </summary>
@@ -9,6 +9,8 @@ table 5407656 "BET FN Posted Logistic Cor Ln"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "Bin" = r,
+                      tabledata "Item Journal Line" = r;
 
     fields
     {

@@ -1,4 +1,4 @@
-page 5581079 "BET FN Whse. Rcpt. Fr. Lists"
+﻿page 5581079 "BET FN Whse. Rcpt. Fr. Lists"
 {
     ApplicationArea = All;
     Caption = 'Warehouse Receipt Freight Lists';
@@ -8,6 +8,7 @@ page 5581079 "BET FN Whse. Rcpt. Fr. Lists"
     CardPageId = "BET FN Whse. Rcpt. Fr. List";
     Editable = false;
     Extensible = true;
+    Permissions = tabledata "User Setup" = r;
 
     layout
     {

@@ -1,10 +1,12 @@
-/// <summary>
+﻿/// <summary>
 /// [cronus-object-functions]
 /// Modules: 
 /// </summary>
 codeunit 5138674 "BET FN Purchase Get Rcpt Funcs"
 {
     Access = Public;
+    Permissions = tabledata "Purchase Line" = r,
+                  tabledata "Purchase Header" = rm;
 
     /// <summary>
     /// Set filter on "Purch. Rcpt. Line" for field "Complete in Invoice".

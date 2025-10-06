@@ -1,10 +1,11 @@
-/// <summary>
+﻿/// <summary>
 /// [cronus-object-functions]
 /// Modules: 
 /// </summary>
 codeunit 5232545 "BET FN Country Region Funcs"
 {
     Access = Public;
+    Permissions = tabledata "Country/Region" = r;
 
     /// <summary>
     /// ValidateISOCode_FN.

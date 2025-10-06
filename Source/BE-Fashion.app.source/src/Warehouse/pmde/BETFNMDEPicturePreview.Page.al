@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// 
 /// Modules: [pmde]
 /// </summary>
@@ -12,6 +12,7 @@ page 5407688 "BET FN MDE Picture Preview"
     UsageCategory = None;
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Fashion Document" = r;
 
     layout
     {

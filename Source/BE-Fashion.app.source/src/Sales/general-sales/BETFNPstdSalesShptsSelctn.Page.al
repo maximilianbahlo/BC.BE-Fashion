@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [general-sales]
 /// Modules: 
 /// </summary>
@@ -15,6 +15,8 @@ page 5079303 "BET FN Pstd Sales Shpts Selctn"
                       order(descending);
     UsageCategory = None;
     Extensible = true;
+    Permissions = tabledata "Certificate of Supply" = r,
+                      tabledata "Sales Shipment Header" = r;
 
     layout
     {

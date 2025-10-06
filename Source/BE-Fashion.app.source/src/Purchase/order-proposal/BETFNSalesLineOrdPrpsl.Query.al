@@ -5,6 +5,12 @@
 query 5232710 "BET FN Sales Line Ord Prpsl"
 {
     Access = Public;
+    Permissions = tabledata "Sales Line" = r,
+                      tabledata Item = r,
+                      tabledata "Item Variant" = r,
+                      tabledata "BET FN Colours Assigned" = r,
+                      tabledata "BET FN Sizes Assigned" = r,
+                      tabledata Vendor = r;
 
     elements
     {

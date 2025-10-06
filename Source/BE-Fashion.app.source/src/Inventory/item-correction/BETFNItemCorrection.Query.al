@@ -5,6 +5,7 @@
 query 5407554 "BET FN Item Correction"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Correction Entry Item" = r;
 
     elements
     {

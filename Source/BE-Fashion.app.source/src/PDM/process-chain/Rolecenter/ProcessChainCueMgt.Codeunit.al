@@ -4,6 +4,7 @@ using BeTerna.PDM.ProcessChain.Team;
 codeunit 5232625 "Process Chain Cue Mgt"
 {
     Access = Public;
+    Permissions = tabledata "User Setup" = r;
 
     /// <summary>
     /// [ProcessChain] Set the filter on the process chain cue.

@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [price-management]
 /// Modules: 
 /// </summary>
@@ -11,6 +11,7 @@ table 5079256 "BET FN Posted Price Mgt Header"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Fashion Setup" = r;
 
     fields
     {

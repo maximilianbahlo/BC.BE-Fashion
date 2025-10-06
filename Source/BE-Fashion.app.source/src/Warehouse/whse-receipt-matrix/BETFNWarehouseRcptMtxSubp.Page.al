@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [whse-receipt-matrix]
 /// Modules: 
 /// </summary>
@@ -15,6 +15,8 @@ page 5079281 "BET FN Warehouse Rcpt Mtx Subp"
                       where("Skip Line" = const(false));
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Warehouse Rcpt Ln Mtx" = rm,
+                      tabledata "Field" = r;
 
     layout
     {

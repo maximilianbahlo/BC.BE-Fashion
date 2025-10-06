@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [store-manager]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,12 @@ page 5232708 "BET FN Mobile Inventory Matrix"
     SourceTable = "BET FN Inventory Matrix";
     UsageCategory = None;
     Extensible = true;
+    Permissions = tabledata "BET FN Colours Assigned" = r,
+                      tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN Mob Storemanager Setup" = r,
+                      tabledata "BET FN Size Runs Assigned" = r,
+                      tabledata "Item" = r,
+                      tabledata "Item Variant" = r;
 
     layout
     {

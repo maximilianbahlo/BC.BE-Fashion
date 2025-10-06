@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [sales-order-statistic]
 /// Modules: 
 /// </summary>
@@ -11,6 +11,13 @@ page 5232540 "BET FN Sales Order Stats Fltr"
     SourceTable = "BET FN Sales Order Statistic";
     UsageCategory = ReportsAndAnalysis;
     Extensible = true;
+    Permissions = tabledata "BET FN Agent" = r,
+                      tabledata "BET FN Brand" = r,
+                      tabledata "BET FN Cancel Reason" = r,
+                      tabledata "BET FN Order Type" = r,
+                      tabledata "BET FN Sales Order Statistic" = rd,
+                      tabledata "BET FN Season" = r,
+                      tabledata "Sales Header" = r;
     ObsoleteState = Pending;
     ObsoleteReason = '#39647 Pending removal - whole module obsolete(will be removed in Version 29)';
     ObsoleteTag = '26.5';

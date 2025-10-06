@@ -1,10 +1,11 @@
-/// <summary>
+﻿/// <summary>
 /// [cronus-object-functions]
 /// Modules: 
 /// </summary>
 codeunit 5138725 "BET FN Whse Activ Hdr Func"
 {
     Access = Public;
+    Permissions = tabledata "Warehouse Activity Line" = rm;
 
     /// <summary>
     /// UpdateLines_FN.

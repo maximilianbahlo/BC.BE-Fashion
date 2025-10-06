@@ -44,6 +44,7 @@ tableextension 5079207 "BET FN Production Order Ext" extends "Production Order"
                 DimensionManagement: Codeunit DimensionManagement;
                 DimSource: List of [Dictionary of [Integer, Code[20]]];
             begin
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension                
                 // Fashion..
                 if "Source No." <> xRec."Source No." then
                     CheckProdOrderStatus(CopyStr(FieldCaption("Source No."), 1, 80));
@@ -96,6 +97,7 @@ tableextension 5079207 "BET FN Production Order Ext" extends "Production Order"
                 Validate(Description);
                 InitRecord();
                 UpdateDatetime();
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension                  
             end;
         }
         field(5138665; "BET FN Ingredients Completed"; Boolean)

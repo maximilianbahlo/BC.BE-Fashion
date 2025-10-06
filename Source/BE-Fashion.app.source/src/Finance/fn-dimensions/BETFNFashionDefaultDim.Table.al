@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [fn-dimensions]
 /// Modules: 
 /// </summary>
@@ -10,6 +10,20 @@ table 5079368 "BET FN Fashion Default Dim"
     DrillDownPageId = "BET FN Fashion Default Dims";
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Fashion Default Dim" = r,
+                      tabledata "BET FN Fashion Dimension 1" = r,
+                      tabledata "BET FN Fashion Dimension 10" = r,
+                      tabledata "BET FN Fashion Dimension 2" = r,
+                      tabledata "BET FN Fashion Dimension 3" = r,
+                      tabledata "BET FN Fashion Dimension 4" = r,
+                      tabledata "BET FN Fashion Dimension 5" = r,
+                      tabledata "BET FN Fashion Dimension 6" = r,
+                      tabledata "BET FN Fashion Dimension 7" = r,
+                      tabledata "BET FN Fashion Dimension 8" = r,
+                      tabledata "BET FN Fashion Dimension 9" = r,
+                      tabledata "BET FN Fashion Dimensions" = r,
+                      tabledata "BET FN Fashion Setup" = r,
+                      tabledata "Object Translation" = r;
 
     fields
     {

@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [helper]
 /// Modules: 
 /// </summary>
@@ -8,6 +8,9 @@ table 5079412 "BET FN Print Matrix Cntr Hdr"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Agent" = r,
+                      tabledata "Company Information" = r,
+                      tabledata "Shipping Agent" = r;
 
     fields
     {

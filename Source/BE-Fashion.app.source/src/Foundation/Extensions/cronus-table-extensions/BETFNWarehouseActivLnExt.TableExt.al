@@ -41,7 +41,9 @@ tableextension 5232573 "BET FN Warehouse Activ Ln Ext" extends "Warehouse Activi
                     Item_LT.Reset();
                     Item_LT.SetCurrentKey("No. 2");
                     Item_LT.SetRange("No. 2", "BET FN Item No 2");
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
                     if Item_LT.Find('-') and (Item_LT.Next() = 0) then
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
                         Validate("Item No.", Item_LT."No.")
                     else
                         Error(NoIsNotUniqueErr);
@@ -117,6 +119,7 @@ tableextension 5232573 "BET FN Warehouse Activ Ln Ext" extends "Warehouse Activi
                 WarehouseActivityLineBuffer_LT: Record "Warehouse Activity Line";
                 FashionCheckMgt_LC: Codeunit "BET FN Fashion Check Mgt";
             begin
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension                
                 // Fashion WHS...
                 if ("BET FN EAN Code" <> '') and ("BET FN EAN Code" <> xRec."BET FN EAN Code") then begin
 #pragma warning disable AL0432                    
@@ -134,6 +137,7 @@ tableextension 5232573 "BET FN Warehouse Activ Ln Ext" extends "Warehouse Activi
                             end;
                     end;
                 end;
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension                
             end;
         }
         field(5232663; "BET FN GTIN Code"; Code[50])
@@ -150,6 +154,7 @@ tableextension 5232573 "BET FN Warehouse Activ Ln Ext" extends "Warehouse Activi
                 WarehouseActivityLineBuffer: Record "Warehouse Activity Line";
                 BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
             begin
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension                
                 if (Rec."BET FN GTIN Code" <> '') and (Rec."BET FN GTIN Code" <> xRec."BET FN GTIN Code") then begin
                     BETFNFashionCheckMgt.CheckGTINCode(Rec."BET FN GTIN Code", true);
 
@@ -169,6 +174,7 @@ tableextension 5232573 "BET FN Warehouse Activ Ln Ext" extends "Warehouse Activi
                             end;
                     end;
                 end;
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension                
             end;
         }
         field(5232656; "BET FN Create From User"; Code[50])

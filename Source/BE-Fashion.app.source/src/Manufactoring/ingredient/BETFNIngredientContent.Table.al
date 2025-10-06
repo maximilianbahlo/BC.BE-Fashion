@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [ingredient]
 /// Modules: 
 /// </summary>
@@ -10,6 +10,7 @@ table 5138712 "BET FN Ingredient Content"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Ingredient Content Line" = rd;
 
     fields
     {

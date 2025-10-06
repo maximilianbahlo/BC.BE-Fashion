@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [fn-dimensions]
 /// Modules: 
 /// </summary>
@@ -11,6 +11,8 @@ page 5079379 "BET FN Fashion Dimension 3"
     SourceTable = "BET FN Fashion Dimension 3";
     AdditionalSearchTerms = 'Fashion Property 3';
     Extensible = true;
+    Permissions = tabledata "BET FN Fashion Dimensions" = r,
+                      tabledata "BET FN Fashion Setup" = r;
 
     layout
     {

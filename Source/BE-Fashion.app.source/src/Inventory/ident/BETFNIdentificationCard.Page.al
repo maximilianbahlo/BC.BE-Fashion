@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [ident]
 /// Modules: 
 /// </summary>
@@ -14,6 +14,7 @@ page 5079438 "BET FN Identification Card"
     UsageCategory = None;
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Fashion Default Dim" = r;
 
     layout
     {

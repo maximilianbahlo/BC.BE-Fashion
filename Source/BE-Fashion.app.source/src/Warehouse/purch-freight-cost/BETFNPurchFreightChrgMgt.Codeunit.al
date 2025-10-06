@@ -1,10 +1,14 @@
-/// <summary>
+﻿/// <summary>
 /// Codeunit contains functions to add a freight cost line to the document.
 /// Modules: [purch-freight-cost] [freight-cost-line]
 /// </summary>
 codeunit 5232564 "BET FN Purch Freight Chrg Mgt"
 {
     Access = Public;
+    Permissions = tabledata "Currency" = r,
+                      tabledata "Item Charge Assignment (Purch)" = r,
+                      tabledata "Purchase Header" = r,
+                      tabledata "Purchase Line" = rmid;
 
     procedure CreateFreightChargeLine_FN(var PurchaseHeader: Record "Purchase Header"; ItemChargeAmount: Decimal; ChargeType: Option ,"&Zu gleichen Teilen","&Betrag")
     var

@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [store-manager]
 /// </summary>
 table 5079429 "BET FN Contact Statistic View"
@@ -7,6 +7,7 @@ table 5079429 "BET FN Contact Statistic View"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Contact Statistic View" = r;
 
     fields
     {

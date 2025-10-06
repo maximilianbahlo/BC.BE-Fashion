@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [edi]
 /// Modules: 
 /// </summary>
@@ -14,6 +14,9 @@ page 5079493 "BET FN IN DESADV"
     UsageCategory = None;
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN EDI Setup" = r,
+                      tabledata "BET FN IN DESADV Header" = r,
+                      tabledata "Warehouse Receipt Header" = r;
 
     layout
     {

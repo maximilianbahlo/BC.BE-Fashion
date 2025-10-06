@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [purch-order-split]
 /// Modules: 
 /// </summary>
@@ -14,6 +14,8 @@ page 5407537 "BET FN Purchase Ord Split Subp"
     SourceTable = "BET FN Purchase Order Split Ln";
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Purchase Order Spt Ent" = r,
+                      tabledata "Item Variant" = r;
 
     layout
     {

@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [calendar]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,7 @@ page 5079447 "BET FN Calendar"
     SourceTable = "Company Information";
     UsageCategory = Tasks;
     Extensible = true;
+    Permissions = tabledata "Salesperson/Purchaser" = r;
     ObsoleteState = Pending;
     ObsoleteReason = '#37157 Pending - Moved to Process Chain';
     ObsoleteTag = '26.0';

@@ -1,10 +1,11 @@
-/// <summary>
+﻿/// <summary>
 /// [chart]
 /// Modules: 
 /// </summary>
 codeunit 5407510 "BET FN Top Five Items Cht Mgt"
 {
     Access = Public;
+    Permissions = tabledata "Item" = r;
 
     var
         AllOtherItemsTxt: Label 'All Other Items';

@@ -1,6 +1,8 @@
-codeunit 5232666 "BET FN ArchPurchDoc. OnDel EH"
+﻿codeunit 5232666 "BET FN ArchPurchDoc. OnDel EH"
 {
     Access = Internal;
+    Permissions = tabledata "BET FN IN INVOIC Header" = rmd;
+
     /// <summary>
     /// Handles cleanup and deletion of related BET FN IN INVOIC Header records after storing a purchase document.
     /// </summary>

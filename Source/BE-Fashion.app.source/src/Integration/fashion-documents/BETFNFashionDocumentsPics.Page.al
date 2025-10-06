@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// This page lists fashion document pictures.
 /// 
 /// Modules: [fashion-documents]
@@ -18,6 +18,8 @@ page 5079201 "BET FN Fashion Documents Pics"
     ApplicationArea = All;
     UsageCategory = None;
     Extensible = true;
+    Permissions = tabledata "BET FN Colours Assigned" = r,
+                      tabledata "Item" = r;
 
     layout
     {

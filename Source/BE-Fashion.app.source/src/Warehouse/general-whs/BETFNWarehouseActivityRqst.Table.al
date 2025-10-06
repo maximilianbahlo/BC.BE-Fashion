@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [general-whs]
 /// Modules: 
 /// </summary>
@@ -11,6 +11,21 @@ table 5407674 "BET FN Warehouse Activity Rqst"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Colours Assigned" = r,
+                      tabledata "BET FN Size Runs Assigned" = r,
+                      tabledata "BET FN Sizes Assigned" = r,
+                      tabledata "BET FN Warehouse Activity Rqst" = rm,
+#pragma warning disable AL0432
+                      tabledata "BET FN EAN" = r,
+#pragma warning restore AL0432
+                      tabledata "Bin" = r,
+                      tabledata "Item" = r,
+                      tabledata "Item Reference" = r,
+                      tabledata "Item Unit of Measure" = r,
+                      tabledata "Item Variant" = r,
+                      tabledata "Location" = r,
+                      tabledata "User" = r,
+                      tabledata "Warehouse Activity Header" = r;
 
     fields
     {

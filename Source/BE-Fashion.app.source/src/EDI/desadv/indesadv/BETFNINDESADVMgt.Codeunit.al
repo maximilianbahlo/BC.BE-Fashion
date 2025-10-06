@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [edi]
 /// Modules: 
 /// </summary>
@@ -10,6 +10,22 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
     // CLI 09.08.2019 - Code-Isolierung: Kennzeichen "Allow Overship" in TAB7316 setzen (Fkt. CreateWhseReceiptLines).
     // SKe 26.08.2021 - FN Ticket 1581 #15200.
     Access = Public;
+    Permissions = tabledata "BET FN EDI Error Codes Setup" = r,
+                              tabledata "BET FN EDI Event Journal" = r,
+                              tabledata "BET FN EDI Partner" = r,
+                              tabledata "BET FN EDI Setup" = r,
+                              tabledata "BET FN Fashion Setup" = r,
+                              tabledata "BET FN IN DESADV Header" = rimd,
+                              tabledata "BET FN IN DESADV Line" = rmid,
+                              tabledata "BET FN IN ORDRSP Header" = r,
+                              tabledata "BET FN VERPAC Line" = rmi,
+                              tabledata "Item Reference" = r,
+                              tabledata "Posted Whse. Receipt Header" = r,
+                              tabledata "Purchase Header" = rmid,
+                              tabledata "Purchase Line" = rmi,
+                              tabledata "Warehouse Receipt Header" = rm,
+                              tabledata "Warehouse Receipt Line" = rm,
+                              tabledata "Warehouse Request" = r;
 
     trigger OnRun()
     var
@@ -248,11 +264,11 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         EDIMgt_LC.ArchiveEDIFile(FileName_P);
         TempINDESADVHeader_LTT.Reset();
         if TempINDESADVHeader_LTT.FindSet() then
-        repeat
-            INDESADVHeader_LT.Get(TempINDESADVHeader_LTT."No.");
-            INDESADVHeader_LT."File Name (Archive)" := FileName_P;
-            INDESADVHeader_LT.Modify();
-        until TempINDESADVHeader_LTT.Next() = 0;
+            repeat
+                INDESADVHeader_LT.Get(TempINDESADVHeader_LTT."No.");
+                INDESADVHeader_LT."File Name (Archive)" := FileName_P;
+                INDESADVHeader_LT.Modify();
+            until TempINDESADVHeader_LTT.Next() = 0;
 
         TempINDESADVHeader_LTT.Reset(); // process all read messages here, not just the last one
         BatchProcessInDESADV(TempINDESADVHeader_LTT, true);

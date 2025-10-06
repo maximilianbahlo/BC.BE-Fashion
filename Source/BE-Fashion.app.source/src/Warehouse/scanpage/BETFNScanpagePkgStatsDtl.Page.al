@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [scanpage]
 /// Modules: 
 /// </summary>
@@ -11,6 +11,8 @@ page 5407515 "BET FN Scanpage Pkg Stats Dtl"
     PageType = Worksheet;
     SourceTable = "BET FN Package Line";
     Extensible = true;
+    Permissions = tabledata "BET FN Package Header" = r,
+                      tabledata "BET FN Package Line" = rmi;
 
     layout
     {

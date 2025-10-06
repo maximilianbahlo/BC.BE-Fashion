@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [fn-reports]
 /// Modules: 
 /// </summary>
@@ -11,6 +11,11 @@ report 5079360 "BET FN Outstanding Orders"
     RDLCLayout = 'layout/OutstandingOrders.rdlc';
     Caption = 'Outstanding Orders';
     Extensible = true;
+    Permissions = tabledata "BET FN Colour" = r,
+                      tabledata "General Ledger Setup" = r,
+                      tabledata "Purchase Header" = r,
+                      tabledata "Purchase Line" = rid,
+                      tabledata "Vendor" = r;
 
     dataset
     {

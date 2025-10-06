@@ -1,10 +1,20 @@
-/// <summary>
+﻿/// <summary>
 /// [store-manager]
 /// Modules: 
 /// </summary>
 codeunit 5079321 "BET FN Mobile Item Info Mgt"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Colours Assigned" = r,
+                      tabledata "BET FN Material" = r,
+                      tabledata "BET FN Mobile Item Info" = ri,
+                      tabledata "BET FN Mobile Item Sizes" = ri,
+                      tabledata "BET FN Season" = r,
+                      tabledata "BET FN Size Runs Assigned" = r,
+                      tabledata "Item" = r,
+                      tabledata "Item Reference" = r,
+                      tabledata "Item Variant" = r,
+                      tabledata "Value Entry" = r;
 
     /// <summary>
     /// FindItemVariant.

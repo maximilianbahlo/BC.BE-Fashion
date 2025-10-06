@@ -1,4 +1,4 @@
-page 5407852 "BET FN It. Search GTIN FactBox"
+﻿page 5407852 "BET FN It. Search GTIN FactBox"
 {
 
     Caption = 'GTIN', Locked = true;
@@ -6,6 +6,9 @@ page 5407852 "BET FN It. Search GTIN FactBox"
     SourceTable = "Item Reference";
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Fashion Setup" = r,
+                      tabledata "Item Ledger Entry" = r,
+                      tabledata "Item Reference" = r;
 
     layout
     {

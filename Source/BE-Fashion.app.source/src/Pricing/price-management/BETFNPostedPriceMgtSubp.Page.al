@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [price-management]
 /// Modules: 
 /// </summary>
@@ -13,6 +13,7 @@ page 5232623 "BET FN Posted Price Mgt Subp"
     PageType = ListPart;
     SourceTable = "BET FN Posted Price Mgt Ln";
     Extensible = true;
+    Permissions = tabledata "Item" = r;
 
     layout
     {

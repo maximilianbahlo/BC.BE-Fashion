@@ -4,6 +4,7 @@
 query 5594112 "BET FN Restack. To Loc. Count"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Restacking Inbound" = r;
 
     elements
     {

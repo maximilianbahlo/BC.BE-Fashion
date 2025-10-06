@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [helper]
 /// Modules: 
 /// </summary>
@@ -6,6 +6,46 @@
 codeunit 5407520 "BET FN Document Search Mgt."
 {
     Access = Public;
+    Permissions = tabledata "BET FN Advice Header" = r,
+                      tabledata "BET FN Advice Line" = r,
+                      tabledata "BET FN Document Search" = rid,
+                      tabledata "BET FN Package Header Archive" = r,
+                      tabledata "BET FN Posted Advice Header" = r,
+                      tabledata "BET FN Posted Advice Line" = r,
+                      tabledata "Customer" = r,
+                      tabledata "Posted Whse. Receipt Header" = r,
+                      tabledata "Posted Whse. Receipt Line" = r,
+                      tabledata "Posted Whse. Shipment Header" = r,
+                      tabledata "Posted Whse. Shipment Line" = r,
+                      tabledata "Purch. Cr. Memo Hdr." = r,
+                      tabledata "Purch. Cr. Memo Line" = r,
+                      tabledata "Purch. Inv. Header" = rid,
+                      tabledata "Purch. Inv. Line" = r,
+                      tabledata "Purch. Rcpt. Header" = rid,
+                      tabledata "Purch. Rcpt. Line" = r,
+                      tabledata "Purchase Header" = rid,
+                      tabledata "Purchase Header Archive" = r,
+                      tabledata "Purchase Line" = r,
+                      tabledata "Purchase Line Archive" = r,
+                      tabledata "Return Receipt Header" = rid,
+                      tabledata "Return Receipt Line" = r,
+                      tabledata "Return Shipment Header" = r,
+                      tabledata "Return Shipment Line" = r,
+                      tabledata "Sales Cr.Memo Header" = rid,
+                      tabledata "Sales Cr.Memo Line" = r,
+                      tabledata "Sales Header" = rid,
+                      tabledata "Sales Header Archive" = r,
+                      tabledata "Sales Invoice Header" = rid,
+                      tabledata "Sales Invoice Line" = r,
+                      tabledata "Sales Line" = r,
+                      tabledata "Sales Line Archive" = r,
+                      tabledata "Sales Shipment Header" = rid,
+                      tabledata "Sales Shipment Line" = r,
+                      tabledata "Vendor" = r,
+                      tabledata "Warehouse Receipt Header" = rid,
+                      tabledata "Warehouse Receipt Line" = r,
+                      tabledata "Warehouse Shipment Header" = rid,
+                      tabledata "Warehouse Shipment Line" = r;
 
     var
         InclArchiv_G: Boolean;

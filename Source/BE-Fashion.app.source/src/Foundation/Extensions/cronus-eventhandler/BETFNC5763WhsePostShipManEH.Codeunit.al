@@ -1,10 +1,11 @@
-/// <summary>
+﻿/// <summary>
 /// Codeunit BET FN C5763WhsePostShipManEH (ID 5079477).
 /// </summary>
 codeunit 5079477 "BET FN C5763WhsePostShipManEH"
 {
     EventSubscriberInstance = Manual;
     Access = Public;
+    Permissions = tabledata "Warehouse Shipment Header" = r;
 
     trigger OnRun()
     begin

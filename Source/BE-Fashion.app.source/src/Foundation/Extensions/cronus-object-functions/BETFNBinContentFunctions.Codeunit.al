@@ -1,10 +1,12 @@
-/// <summary>
+﻿/// <summary>
 /// [cronus-object-functions]
 /// Modules: 
 /// </summary>
 codeunit 5138717 "BET FN Bin Content Functions"
 {
     Access = Public;
+    Permissions = tabledata "Bin Content" = rm,
+                      tabledata "Zone" = r;
 
     /// <summary>
     /// ShowBinContentsForZone_FN.

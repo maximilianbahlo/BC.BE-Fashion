@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// This codeunit provides functionality for handling Tenant Media.
 /// 
 /// Modules: [fn-core]
@@ -7,8 +7,10 @@ codeunit 5079241 "BET FN Tenant Media Mgt"
 {
     Access = Public;
 
-    Permissions = tabledata "Tenant Media" = rm,
-                  tabledata "Tenant Media Set" = rm;
+    Permissions = tabledata "BET FN Fashion Doc Typ Assgd" = r,
+                              tabledata "Tenant Media" = rmd,
+                              tabledata "Tenant Media Set" = rmd,
+                              tabledata "Tenant Media Thumbnails" = rmd;
     /// <summary>
     /// Delete Tenant Media
     /// </summary>

@@ -7,6 +7,9 @@ using Microsoft.Utilities;
 codeunit 5407551 "Process Chain Purchase" implements "I_Process Chain"
 {
     Access = Internal;
+    Permissions =
+        tabledata "Process Chain Hdr" = ri,
+        tabledata "Purchase Header" = r;
 
     procedure CreateProcessChain(SourceRecord: Variant; Confirm: Boolean; OnlyIfNotExists: Boolean; OpenPage: Boolean)
     var

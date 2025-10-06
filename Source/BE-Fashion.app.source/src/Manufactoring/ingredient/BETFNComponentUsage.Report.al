@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [ingredient]
 /// Modules: 
 /// </summary>
@@ -10,6 +10,10 @@ report 5138646 "BET FN Component Usage"
     RDLCLayout = 'layout/ComponentUsage.rdlc';
     Caption = 'Component Usage';
     Extensible = true;
+    Permissions = tabledata "Item" = r,
+                      tabledata "Production BOM Header" = r,
+                      tabledata "Production BOM Line" = ri,
+                      tabledata "Vendor" = r;
 
     dataset
     {

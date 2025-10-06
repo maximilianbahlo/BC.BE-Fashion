@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [commission]
 /// Modules: 
 /// </summary>
@@ -13,6 +13,8 @@ table 5079324 "BET FN Commission Entry"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Commission Entry" = r,
+                      tabledata "User" = r;
 
     fields
     {

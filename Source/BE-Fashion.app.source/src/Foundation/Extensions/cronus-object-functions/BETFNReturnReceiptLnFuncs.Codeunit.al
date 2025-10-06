@@ -1,10 +1,12 @@
-/// <summary>
+﻿/// <summary>
 /// [cronus-object-functions]
 /// Modules: 
 /// </summary>
 codeunit 5232587 "BET FN Return Receipt Ln Funcs"
 {
     Access = Public;
+    Permissions = tabledata "Sales Comment Line" = r,
+                      tabledata "Sales Header" = r;
 
     /// <summary>
     /// CopyFNFieldsOnInvLineFromRetRcptLine.

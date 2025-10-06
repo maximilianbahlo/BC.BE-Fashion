@@ -3,6 +3,9 @@ query 5079202 "BET FN ValueEntryPerVend"
     Caption = 'ValueEntryPerVend';
     QueryType = Normal;
     Access = Public;
+    Permissions = tabledata "Value Entry" = r,
+                  tabledata Item = r,
+                  tabledata Vendor = r;
 
     elements
     {

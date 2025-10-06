@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [olap-tool]
 /// Modules: 
 /// </summary>
@@ -13,6 +13,11 @@ report 5407614 "BET FN Sales Analysis Item Pic"
 
     Caption = 'Sales Analysis Item with Picture';
     Extensible = true;
+    Permissions = tabledata "BET FN OLAP Setup" = r,
+                      tabledata "BET FN Param Sales Analy Item" = rmi,
+                      tabledata "BET FN Rslts Sales Analy Item" = rd,
+                      tabledata "Item" = r,
+                      tabledata "Tenant Media" = rd;
 
     dataset
     {

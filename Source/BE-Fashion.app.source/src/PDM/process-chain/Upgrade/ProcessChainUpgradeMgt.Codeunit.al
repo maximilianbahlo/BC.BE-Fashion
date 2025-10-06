@@ -19,7 +19,8 @@ codeunit 5407531 "Process Chain Upgrade Mgt"
                 tabledata "Process Chain Hdr" = RIM,
                 tabledata "Process Chain Ln" = RIM,
                 tabledata "Process Chain Hdr Tp As" = RIM,
-                tabledata "Process Chain Setup" = RIM;
+                tabledata "Process Chain Setup" = RIM,
+                tabledata "BET FN PDM Setup" = r;
 
     trigger OnUpgradePerCompany()
     var

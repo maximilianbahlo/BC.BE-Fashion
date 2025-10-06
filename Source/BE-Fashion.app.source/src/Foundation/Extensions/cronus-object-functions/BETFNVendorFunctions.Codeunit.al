@@ -1,10 +1,16 @@
-/// <summary>
+﻿/// <summary>
 /// [cronus-object-functions]
 /// Modules: 
 /// </summary>
 codeunit 5232550 "BET FN Vendor Functions"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Brands Assigned" = rd,
+                      tabledata "BET FN Gratification" = rd,
+                      tabledata "BET FN Item Category Vendor" = rd,
+                      tabledata "BET FN Supplier Condition" = rd,
+                      tabledata "BET FN Vendor Colour" = rd,
+                      tabledata "BET FN Vendor Oversizes" = rd;
 
     /// <summary>
     /// Check if deletion of the vendor is allowe.

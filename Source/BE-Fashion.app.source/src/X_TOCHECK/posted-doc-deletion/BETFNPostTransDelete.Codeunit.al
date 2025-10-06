@@ -1,10 +1,11 @@
-/// <summary>
+﻿/// <summary>
 /// [posted-doc-deletion]
 /// Modules: 
 /// </summary>
 codeunit 5407598 "BET FN Post Trans Delete"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Fashion Setup" = r;
 
     var
         TransRcptDeletionErr: Label 'You cannot delete posted transfer receipt documents that are posted after %1. \\The date is defined by the Allow Trans. Rcpt. Del. Before field in the Fashion Setup window.', Comment = '%1 - Posting Date';

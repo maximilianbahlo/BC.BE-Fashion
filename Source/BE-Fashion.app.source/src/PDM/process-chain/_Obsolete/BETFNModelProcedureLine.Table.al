@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [model-procedure]
 /// Modules: 
 /// </summary>
@@ -10,6 +10,22 @@ table 5138678 "BET FN Model Procedure Line"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Colours Assigned" = r,
+                      tabledata "BET FN Model Proc Tmplt Ln" = r,
+                      tabledata "BET FN Model Procedure Line" = rmid,
+                      tabledata "BET FN Model Procedure Tasks" = r,
+                      tabledata "BET FN PDM Setup" = r,
+                      tabledata "BET FN Sample Type" = r,
+                      tabledata "Customer" = r,
+                      tabledata "Item" = r,
+                      tabledata "Item Variant" = r,
+                      tabledata "Purchase Header" = rmi,
+                      tabledata "Purchase Line" = ri,
+                      tabledata "Purchases & Payables Setup" = r,
+                      tabledata "Sales & Receivables Setup" = r,
+                      tabledata "Sales Header" = rmi,
+                      tabledata "Sales Line" = ri,
+                      tabledata "Vendor" = r;
     ObsoleteState = Pending;
     ObsoleteReason = '#37157 Removed due to Process Chain Otimization';
     ObsoleteTag = '26.0';

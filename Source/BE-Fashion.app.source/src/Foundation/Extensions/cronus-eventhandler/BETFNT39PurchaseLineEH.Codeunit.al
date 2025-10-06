@@ -1,10 +1,12 @@
-/// <summary>
+﻿/// <summary>
 /// Codeunit contains event subscribers for table 39 "Purchase Line".
 /// Modules: [cronus-object-functions] [consignment] [adv-text] [component-providing] [advice] [lot] [innercompany]
 /// </summary>
 codeunit 5407830 "BET FN T39PurchaseLineEH"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Std Unit Cost" = r,
+                      tabledata "Purchase Line" = r;
 
     // SKe 31.08.2021 - #15537 added RunTrigger and IsTemporary to OnDelete-subscribers.
 

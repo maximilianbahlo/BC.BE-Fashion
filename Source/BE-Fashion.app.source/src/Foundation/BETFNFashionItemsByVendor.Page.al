@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [fn-core]
 /// Modules: 
 /// </summary>
@@ -18,6 +18,8 @@ page 5079420 "BET FN Fashion Items By Vendor"
     SourceTable = Item;
     SourceTableView = sorting("Vendor Item No.", "Vendor No.")
                       order(ascending);
+    Permissions = tabledata "BET FN Fashion Dimensions" = r,
+                      tabledata "BET FN Fashion Setup" = r;
 
     layout
     {

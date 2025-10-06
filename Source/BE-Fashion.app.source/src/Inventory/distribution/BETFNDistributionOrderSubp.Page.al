@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [distribution]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,9 @@ page 5079294 "BET FN Distribution Order Subp"
     SourceTable = "BET FN Distribution Line Sale";
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Distribution Line Sale" = r,
+                      tabledata "BET FN Size Runs Assigned" = r,
+                      tabledata "BET FN Sizes Assigned" = r;
 
     layout
     {

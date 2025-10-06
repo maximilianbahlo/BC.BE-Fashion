@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [commission]
 /// Modules: 
 /// </summary>
@@ -13,6 +13,11 @@ report 5079373 "BET FN Commission List SalePn"
     RDLCLayout = 'layout/CommissionListSalesperson.rdlc';
 
     Caption = 'Provision List Salesperson';
+    Permissions = tabledata "Company Information" = r,
+                      tabledata "Item" = r,
+                      tabledata "Item Category" = r,
+                      tabledata "Salesperson/Purchaser" = r,
+                      tabledata "Value Entry" = r;
 
     dataset
     {

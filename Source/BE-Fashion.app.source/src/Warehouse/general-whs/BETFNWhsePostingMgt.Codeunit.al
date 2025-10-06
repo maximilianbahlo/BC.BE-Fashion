@@ -1,10 +1,20 @@
-/// <summary>
+﻿/// <summary>
 /// [general-whs]
 /// Modules: 
 /// </summary>
 codeunit 5232651 "BET FN Whse Posting Mgt"
 {
     Access = Public;
+    Permissions = tabledata "Item" = r,
+                      tabledata "Item Journal Batch" = r,
+                      tabledata "Item Journal Line" = r,
+                      tabledata "Location" = r,
+                      tabledata "Purchase Line" = r,
+                      tabledata "Warehouse Entry" = r,
+                      tabledata "Warehouse Journal Line" = r,
+                      tabledata "Warehouse Journal Template" = r,
+                      tabledata "Transfer Header" = m,
+                      tabledata "BET FN Advice Header" = m;
 
     procedure SalesHeaderCheckBinMandantoryLocation(SalesHeader_PT: Record "Sales Header")
     var

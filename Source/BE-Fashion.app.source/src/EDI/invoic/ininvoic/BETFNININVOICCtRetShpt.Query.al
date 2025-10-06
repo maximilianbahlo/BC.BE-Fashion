@@ -5,6 +5,9 @@
 query 5407708 "BET FN IN INVOIC Ct Ret Shpt"
 {
     Access = Public;
+    Permissions = tabledata "BET FN IN INVOIC Header" = r,
+                  tabledata "BET FN IN INVOIC Line" = r,
+                  tabledata "Return Shipment Header" = r;
 
     elements
     {

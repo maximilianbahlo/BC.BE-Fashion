@@ -7,6 +7,8 @@ query 5407692 "BET FN Sales Per Brand"
 
     Caption = 'Sales Per Brand';
     Access = Public;
+    Permissions = tabledata "Value Entry" = r,
+                      tabledata Item = r;
 
     elements
     {

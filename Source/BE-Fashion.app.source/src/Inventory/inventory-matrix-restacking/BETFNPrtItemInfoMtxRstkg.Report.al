@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [inventory-matrix-restacking]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,12 @@ report 5407802 "BET FN Prt Item Info Mtx Rstkg"
     Caption = 'Print Item Infomatrix Restacking';
     PreviewMode = PrintLayout;
     Extensible = true;
+    Permissions = tabledata "BET FN Brand" = r,
+                      tabledata "BET FN Identification Card" = r,
+                      tabledata "BET FN Inventory Rstkg Lns" = rm,
+                      tabledata "Item" = r,
+                      tabledata "Item Category" = r,
+                      tabledata "Location" = r;
 
     dataset
     {

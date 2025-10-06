@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// Page BET FN Temp Item List (ID 5407568).
 /// </summary>
 page 5407568 "BET FN Temp Item List"
@@ -12,6 +12,7 @@ page 5407568 "BET FN Temp Item List"
     SourceTableTemporary = true;
     UsageCategory = None;
     Extensible = true;
+    Permissions = tabledata "Item" = r;
 
     layout
     {

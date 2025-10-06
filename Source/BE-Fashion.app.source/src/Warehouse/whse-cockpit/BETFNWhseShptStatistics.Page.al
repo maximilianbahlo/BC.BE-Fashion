@@ -1,10 +1,12 @@
-page 5594064 "BET FN Whse. Shpt. Statistics"
+﻿page 5594064 "BET FN Whse. Shpt. Statistics"
 {
     Caption = 'Whse. Shpt. Statistics';
     Editable = false;
     PageType = CardPart;
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "Warehouse Shipment Header" = r,
+                      tabledata "Warehouse Shipment Line" = r;
 
     layout
     {

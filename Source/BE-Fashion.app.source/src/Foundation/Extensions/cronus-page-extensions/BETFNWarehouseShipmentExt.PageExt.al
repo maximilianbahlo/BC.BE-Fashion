@@ -702,6 +702,7 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
         AssignedVAS: Record "BET FN Value Added Serv. Ass.";
         WhseShipmentLine: Record "Warehouse Shipment Line";
     begin
+#pragma warning disable LC0068 // TODO: - refactor Code in PageExtension        
         //Visibility of VAS Factbox for whole order
         AssignedVAS.Reset();
         AssignedVAS.SetRange("Source Table", Database::"Warehouse Shipment Header");
@@ -725,5 +726,6 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
                 end;
             until WhseShipmentLine.Next() = 0;
         VASFactboxVisibleItem := false;
+#pragma warning restore LC0068 // TODO: - refactor Code in PageExtension        
     end;
 }

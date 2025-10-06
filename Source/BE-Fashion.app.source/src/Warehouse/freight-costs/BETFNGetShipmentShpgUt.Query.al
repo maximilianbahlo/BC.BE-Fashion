@@ -5,6 +5,8 @@
 query 5407552 "BET FN Get Shipment Shpg Ut"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Package Header" = r,
+                      tabledata "BET FN Shipping Unit" = r;
 
     elements
     {

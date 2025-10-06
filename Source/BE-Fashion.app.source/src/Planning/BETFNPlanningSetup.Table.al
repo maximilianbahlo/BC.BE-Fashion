@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [planning]
 /// Modules: 
 /// </summary>
@@ -9,6 +9,8 @@ table 5138637 "BET FN Planning Setup"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "AllObjWithCaption" = r,
+                      tabledata "Field" = r;
 
     fields
     {

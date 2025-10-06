@@ -8,6 +8,7 @@ query 5407560 "BET FN Pstd Advc Whse Rcpt No"
 
     Caption = 'PostedAdv. Per PostedWhsRecNo';
     Access = Public;
+    Permissions = tabledata "Posted Whse. Receipt Line" = r;
 
     elements
     {

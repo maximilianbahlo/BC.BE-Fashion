@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [fn-core]
 /// Modules: 
 /// </summary>
@@ -17,6 +17,16 @@ table 5079216 "BET FN Colours Assigned"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Colour" = r,
+                      tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN Season Colour" = rid,
+                      tabledata "BET FN Statistic Colour" = r,
+                      tabledata "BET FN Vendor Colour" = rm,
+                      tabledata "BET FN Vendor Colours Assigned" = rmid,
+                      tabledata "Item" = r,
+                      tabledata "Item Variant" = rm,
+                      tabledata "Purchase Line" = rm,
+                      tabledata "Vendor" = r;
 
     fields
     {

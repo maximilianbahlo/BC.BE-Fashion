@@ -28,6 +28,7 @@ tableextension 5407861 "BET FN Item Journal Batch Ext" extends "Item Journal Bat
                 ItemJournalTemplate_LT: Record "Item Journal Template";
                 RecordAlreadyExistingErr: Label '%1 %2 for %3 %4 is already existing.', Comment = '%1, %2, %3, %4';
             begin
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension                
                 // Fashion WHS...
                 if "BET FN Location Code" <> '' then begin
                     ItemJournalTemplate_LT.Reset();
@@ -42,6 +43,7 @@ tableextension 5407861 "BET FN Item Journal Batch Ext" extends "Item Journal Bat
                                 Error(RecordAlreadyExistingErr, ItemJournalBatch_LT.TableCaption(), ItemJournalBatch_LT.Name, FieldCaption("BET FN Location Code"), "BET FN Location Code");
                         until ItemJournalTemplate_LT.Next() = 0;
                 end;
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension                
             end;
         }
         field(5232651; "BET FN Posting Date"; Date)

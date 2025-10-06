@@ -1,10 +1,25 @@
-/// <summary>
+﻿/// <summary>
 /// [inventory-valuation]
 /// Modules:
 /// </summary>
 codeunit 5594080 "BET FN Inventory Val. Mgt."
 {
     Access = Public;
+    Permissions = tabledata "Avg. Cost Adjmt. Entry Point" = r,
+                      tabledata "BET FN Inventory Val. Header" = rm,
+                      tabledata "BET FN Inventory Val. Ind. Lev" = r,
+                      tabledata "BET FN Inventory Val. Level" = r,
+                      tabledata "BET FN Inventory Val. Line" = rmid,
+                      tabledata "BET FN Location Group" = r,
+                      tabledata "BET FN Season" = r,
+                      tabledata "BET FN Season Colour" = r,
+                      tabledata "Inventory Setup" = r,
+                      tabledata "Item" = r,
+                      tabledata "Item Journal Batch" = rmi,
+                      tabledata "Item Journal Line" = rmi,
+                      tabledata "Item Journal Template" = r,
+                      tabledata "Item Ledger Entry" = r,
+                      tabledata "Value Entry" = r;
 
     var
         HideValidationDialog_G: Boolean;

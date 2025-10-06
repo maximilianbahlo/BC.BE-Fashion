@@ -1,10 +1,13 @@
-/// <summary>
+﻿/// <summary>
 /// [cronus-object-functions]
 /// Modules: [fn-core] [price-calculation]
 /// </summary>
 codeunit 5079238 "BET FN Purch Price Calc Funcs"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Vendor Oversizes" = r,
+                      tabledata "Purchase Header" = r,
+                      tabledata "Purchase Line" = r;
 
     /// <summary>
     /// SkipPurchPriceCalculation.

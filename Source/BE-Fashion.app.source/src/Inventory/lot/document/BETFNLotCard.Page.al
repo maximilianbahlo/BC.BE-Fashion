@@ -1,4 +1,4 @@
-namespace BeTerna.Fashion.Inventory.Lot.Document;
+﻿namespace BeTerna.Fashion.Inventory.Lot.Document;
 
 using System.Utilities;
 
@@ -13,6 +13,8 @@ page 5079211 "BET FN Lot Card"
     UsageCategory = None;
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Lot Header" = r,
+                      tabledata "BET FN Size Runs Assigned" = r;
 
     layout
     {

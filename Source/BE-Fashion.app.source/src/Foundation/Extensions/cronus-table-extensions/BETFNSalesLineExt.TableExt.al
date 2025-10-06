@@ -33,7 +33,9 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
                         TestField("BET FN Identification Nos Type", Item."BET FN Identification Nos Type");
                     end else
                         if "Item Category Code" <> '' then begin
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
                             ItemCategory.Get("Item Category Code");
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
                             TestField("BET FN Identification Nos Type", ItemCategory."BET FN Def Ident No Type");
                         end;
             end;
@@ -196,7 +198,9 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
 #pragma warning disable AL0432                    
                     BETFNFashionCheckMgt.CheckEANCode("BET FN EAN Code", true);
 #pragma warning restore AL0432
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
                     BETFNEAN.Get("BET FN EAN Code");
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
                     BETFNEAN.TestField("EAN Type", BETFNEAN."EAN Type"::"Item Variant");
                     SalesLine := Rec;
                     Validate("No.", BETFNEAN."Item No.");
@@ -232,7 +236,9 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
                     ItemReference.Reset();
                     ItemReference.BETFNSetGTINReferenceTypeFilter();
                     ItemReference.SetRange("Reference No.", Rec."BET FN GTIN Code");
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
                     ItemReference.FindFirst();  // must exist
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
 
                     ItemReference.TestField("Reference Type", ItemReference."Reference Type"::"BET FN GTIN");
 
@@ -836,7 +842,9 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
 
                 Item.Reset();
                 if (Type = Type::Item) and ("No." <> '') then
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
                     Item.Get("No.");
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
                 if Page.RunModal(0, Item) = Action::LookupOK then begin
                     Validate("BET FN No 2", Item."No. 2");
                     UpdateUnitPrice(FieldNo("BET FN No 2"));
@@ -858,7 +866,9 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
                     Item.Reset();
                     Item.SetCurrentKey("No. 2");
                     Item.SetRange("No. 2", "BET FN No 2");
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
                     if Item.Find('-') and (Item.Next() = 0) then begin
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
                         Validate("No.", Item."No.");
                         UpdateUnitPrice(FieldNo("BET FN No 2"));
                         if CurrFieldNo = FieldNo("BET FN No 2") then
@@ -1251,6 +1261,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
     /// <param name="OutCurrency">VAR Record Currency.</param>
     procedure BETFNGetSalesHeader(var OutSalesHeader: Record "Sales Header"; var OutCurrency: Record Currency)
     begin
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension        
         TestField("Document No.");
         if ("Document Type" <> SalesHeaderGlobal."Document Type") or ("Document No." <> SalesHeaderGlobal."No.") then begin
             SalesHeaderGlobal.Get("Document Type", "Document No.");
@@ -1264,6 +1275,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
         end;
         OutSalesHeader := SalesHeaderGlobal;
         OutCurrency := CurrencyGlobal;
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension        
     end;
 
     local procedure GetDate_BETFN(): Date

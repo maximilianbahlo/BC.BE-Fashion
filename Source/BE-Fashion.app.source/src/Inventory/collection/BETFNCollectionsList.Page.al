@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [collection]
 /// Modules: 
 /// </summary>
@@ -13,6 +13,7 @@ page 5138724 "BET FN Collections List"
     SourceTable = "BET FN Collection Header";
     UsageCategory = Lists;
     Extensible = true;
+    Permissions = tabledata "BET FN Collection Header" = r;
 
     layout
     {

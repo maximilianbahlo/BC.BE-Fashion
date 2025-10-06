@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// This codeunit provides functionality for handling Brands.
 /// 
 /// Modules: [brand]
@@ -6,6 +6,8 @@
 codeunit 5079276 "BET FN Brand Management"
 {
     Access = Public;
+    Permissions = tabledata "Tenant Media" = r,
+                  tabledata "BET FN Brand" = rim;
 
     /// <summary>
     /// DownloadBrandPictures.

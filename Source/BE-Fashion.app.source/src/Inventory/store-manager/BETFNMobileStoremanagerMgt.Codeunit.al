@@ -1,9 +1,22 @@
-/// <summary>
+﻿/// <summary>
 /// [store-manager]
 /// </summary>
 codeunit 5594150 "BET FN Mobile Storemanager Mgt"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Colours Assigned" = r,
+                      tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN Label Print Job Header" = r,
+                      tabledata "BET FN Main Waregroup" = r,
+                      tabledata "BET FN Mob Storemanager Setup" = r,
+                      tabledata "BET FN Sizes Assigned" = r,
+                      tabledata "Item" = r,
+                      tabledata "Item Category" = r,
+                      tabledata "Item Variant" = r,
+                      tabledata "Location" = r,
+                      tabledata "Salesperson/Purchaser" = r,
+                      tabledata "User Setup" = r,
+                      tabledata "Value Entry" = r;
 
     #region general storemanager logic
     /// <summary>

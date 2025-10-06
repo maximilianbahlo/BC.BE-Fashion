@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// 
 /// Modules: [fashion-documents]
 /// </summary>
@@ -10,6 +10,8 @@ table 5232723 "BET FN Fashion Doc Typ Assgd"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Attachment Type" = r,
+                      tabledata "BET FN Fashion Doc Src Tabs" = r;
 
     fields
     {

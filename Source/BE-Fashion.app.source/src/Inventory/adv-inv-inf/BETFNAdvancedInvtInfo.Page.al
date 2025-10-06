@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [adv-inv-inf]
 /// Modules: 
 /// </summary>
@@ -19,6 +19,10 @@ page 5407625 "BET FN Advanced Invt Info"
     SourceTable = "BET FN Advanced Inventory Info";
     SourceTableTemporary = true;
     Extensible = true;
+    Permissions = tabledata "BET FN Advanced Inventory Info" = r,
+                      tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN Location Group" = r,
+                      tabledata "Item Variant" = r;
 
     layout
     {

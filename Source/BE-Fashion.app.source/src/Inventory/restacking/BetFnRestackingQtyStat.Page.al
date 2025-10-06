@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [restacking]
 /// </summary>
 page 5594121 "BET FN Restacking Qty. Stat."
@@ -14,6 +14,9 @@ page 5594121 "BET FN Restacking Qty. Stat."
     ApplicationArea = All;
     UsageCategory = None;
     Extensible = true;
+    Permissions = tabledata "BET FN Restacking Col. To-Loc." = r,
+                      tabledata "BET FN Restacking Inbound" = r,
+                      tabledata "BET FN Restacking Outbound" = r;
 
     layout
     {

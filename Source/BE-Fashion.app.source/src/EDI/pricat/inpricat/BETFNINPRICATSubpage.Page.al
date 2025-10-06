@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [edi]
 /// Modules: 
 /// </summary>
@@ -14,6 +14,7 @@ page 5079451 "BET FN IN PRICAT Subpage"
     SourceTableView = sorting("Document No.", "Line No.");
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN IN PRICAT Line" = rm;
 
     layout
     {

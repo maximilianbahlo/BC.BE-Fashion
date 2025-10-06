@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [planning]
 /// Modules: 
 /// </summary>
@@ -15,6 +15,11 @@ page 5138644 "BET FN Planning Document Lvls"
     SourceTable = "BET FN Planning Document Level";
     SourceTableView = sorting("Planning Document No.", "Planning Document Level Index");
     Extensible = true;
+    Permissions = tabledata "BET FN Planning Doc Lvl Buf" = r,
+                      tabledata "BET FN Planning Document" = r,
+                      tabledata "BET FN Planning Document Level" = rm,
+                      tabledata "BET FN Planning Setup" = r,
+                      tabledata "BET FN Planning View" = r;
 
     layout
     {

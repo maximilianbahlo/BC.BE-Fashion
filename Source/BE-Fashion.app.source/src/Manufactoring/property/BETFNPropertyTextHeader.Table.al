@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [property]
 /// Modules: 
 /// </summary>
@@ -10,6 +10,7 @@ table 5138684 "BET FN Property Text Header"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Property Text Line" = rd;
 
     fields
     {

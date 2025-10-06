@@ -1,10 +1,27 @@
-/// <summary>
+﻿/// <summary>
 /// Provides functionality for MDE general processes.
 /// Modules: [pmde]
 /// </summary>
 codeunit 5407666 "BET FN MDE General Mgt"
 {
     Access = Public;
+    Permissions = tabledata "BET FN BE Warehouse Setup" = r,
+                      tabledata "BET FN Package Header" = r,
+                      tabledata "BET FN Picking Carriage Header" = r,
+                      tabledata "BET FN Picking Carriage Line" = r,
+                      tabledata "BET FN Zone Group" = r,
+                      tabledata "Bin" = r,
+                      tabledata "Bin Content" = r,
+                      tabledata "Item" = r,
+                      tabledata "Item Reference" = r,
+                      tabledata "Item Variant" = r,
+                      tabledata "Location" = r,
+                      tabledata "User Setup" = r,
+                      tabledata "Warehouse Activity Header" = rmid,
+                      tabledata "Warehouse Activity Line" = r,
+                      tabledata "Warehouse Employee" = r,
+                      tabledata "Warehouse Receipt Header" = r,
+                      tabledata "Warehouse Shipment Header" = r;
 
     /// <summary>
     /// Determines the corresponding value of Enum "BET FN MDE Scanned Value" for a scanned barcode

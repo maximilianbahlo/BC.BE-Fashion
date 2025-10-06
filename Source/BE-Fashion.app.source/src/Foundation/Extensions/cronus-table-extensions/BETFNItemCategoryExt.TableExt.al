@@ -34,7 +34,9 @@ tableextension 5407859 "BET FN Item Category Ext" extends "Item Category"
                 FashSetup_LT: Record "BET FN Fashion Setup";
             begin
                 if "BET FN Def Ident No Type" = "BET FN Def Ident No Type"::"Single Ident" then begin
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
                     FashSetup_LT.Get();
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
                     FashSetup_LT.TestField("Single Ident Allowed");
                 end;
             end;
@@ -63,7 +65,9 @@ tableextension 5407859 "BET FN Item Category Ext" extends "Item Category"
             var
                 RoundedPricesHeader_LT: Record "BET FN Rounded Prices Header";
             begin
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
                 RoundedPricesHeader_LT.Get("BET FN Rounded Prices Code");
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
                 RoundedPricesHeader_LT.TestField("Currency Code", '');
             end;
         }
@@ -79,6 +83,7 @@ tableextension 5407859 "BET FN Item Category Ext" extends "Item Category"
                 MainWaregroup_LT: Record "BET FN Main Waregroup";
                 BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
             begin
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension                
                 if "BET FN Division" <> '' then begin
                     FashionSetup_LT.Get();
                     if not FashionSetup_LT."Division used" then
@@ -91,6 +96,7 @@ tableextension 5407859 "BET FN Item Category Ext" extends "Item Category"
                             "BET FN Main Waregroup" := '';
                     end;
                 end;
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension                
             end;
         }
         field(5079281; "BET FN Main Waregroup"; Code[10])
@@ -105,6 +111,7 @@ tableextension 5407859 "BET FN Item Category Ext" extends "Item Category"
                 MainWaregroup_LT: Record "BET FN Main Waregroup";
                 BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
             begin
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension                
                 if "BET FN Main Waregroup" <> '' then begin
                     FashionSetup_LT.Get();
                     if not FashionSetup_LT."Main Waregroups used" then
@@ -112,6 +119,7 @@ tableextension 5407859 "BET FN Item Category Ext" extends "Item Category"
                     MainWaregroup_LT.Get("BET FN Main Waregroup");
                     "BET FN Division" := MainWaregroup_LT.Division;
                 end;
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension                
             end;
         }
         field(5079282; "BET FN Def VAT Bus Post Gr Pr"; Code[20])

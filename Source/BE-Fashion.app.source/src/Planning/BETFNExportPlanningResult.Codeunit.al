@@ -1,10 +1,17 @@
-/// <summary>
+﻿/// <summary>
 /// [planning]
 /// Modules: 
 /// </summary>
 codeunit 5138638 "BET FN Export Planning Result"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Planning Document" = r,
+                      tabledata "BET FN Planning Document Level" = r,
+                      tabledata "BET FN Planning Entry (DWH)" = r,
+                      tabledata "BET FN Planning Export Fld Ref" = r,
+                      tabledata "BET FN Planning Level" = r,
+                      tabledata "BET FN Planning Setup" = r,
+                      tabledata "BET FN Planning Value Cube" = r;
 
     var
         ExportingPlanningDataLbl: Label 'Exporting Planning data';

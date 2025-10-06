@@ -1,4 +1,4 @@
-page 5079402 "BET FN Loc Attr Val Trans"
+﻿page 5079402 "BET FN Loc Attr Val Trans"
 {
     Caption = 'Location Attribute Value Translations';
     DataCaptionExpression = DynamicCaption;
@@ -8,6 +8,7 @@ page 5079402 "BET FN Loc Attr Val Trans"
     ApplicationArea = All;
     UsageCategory = None;
     Extensible = true;
+    Permissions = tabledata "BET FN Loc Attr Value" = r;
 
     layout
     {

@@ -1,10 +1,23 @@
-/// <summary>
+﻿/// <summary>
 /// [cronus-object-functions]
 /// Modules: 
 /// </summary>
 codeunit 5079413 "BET FN Whse Activity Ln Funcs"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Colours Assigned" = r,
+                      tabledata "BET FN Size Runs Assigned" = r,
+                      tabledata "BET FN Sizes Assigned" = r,
+                      tabledata "Bin" = r,
+                      tabledata "Item" = r,
+                      tabledata "Item Reference" = r,
+                      tabledata "Item Variant" = r,
+                      tabledata "Location" = r,
+                      tabledata "Warehouse Activity Header" = rm,
+                      tabledata "Warehouse Activity Line" = r,
+                      tabledata "Warehouse Shipment Header" = r,
+                      tabledata "Whse. Worksheet Line" = r,
+                      tabledata "Zone" = r;
 
     var
         BETFNHelpersGeneral: Codeunit "BET FN Helpers General";

@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [customer-block]
 /// Modules: 
 /// </summary>
@@ -11,6 +11,7 @@ table 5407716 "BET FN Customer Block Reason"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "Customer" = r;
 
     fields
     {

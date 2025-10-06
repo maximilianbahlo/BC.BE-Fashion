@@ -1,4 +1,4 @@
-namespace BeTerna.Fashion.Inventory.Lot.Document;
+﻿namespace BeTerna.Fashion.Inventory.Lot.Document;
 
 using BeTerna.Fashion.Inventory.Lot.Document;
 using BeTerna.Fashion.Inventory.Lot;
@@ -16,6 +16,11 @@ table 5138725 "Default Lot Header"
     DrillDownPageId = "Default Lot List";
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "Default Lot Detail Line" = rd,
+                      tabledata "Default Lot Header" = r,
+                      tabledata "Default Lot Line" = rd,
+                      tabledata "Inventory Setup" = r,
+                      tabledata "Item Category" = r;
 
     fields
     {

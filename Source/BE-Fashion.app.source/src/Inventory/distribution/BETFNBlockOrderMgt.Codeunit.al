@@ -1,10 +1,11 @@
-/// <summary>
+﻿/// <summary>
 /// [distribution]
 /// Modules: 
 /// </summary>
 codeunit 5079356 "BET FN Block Order Mgt"
 {
     Access = Public;
+    Permissions = tabledata "Sales Header" = r;
 
     /// <summary>
     /// [distribution]

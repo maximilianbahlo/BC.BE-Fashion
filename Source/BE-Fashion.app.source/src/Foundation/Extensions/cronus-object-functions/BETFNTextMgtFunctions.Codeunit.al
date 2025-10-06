@@ -1,10 +1,11 @@
-/// <summary>
+﻿/// <summary>
 /// [cronus-object-functions]
 /// Modules: 
 /// </summary>
 codeunit 5079428 "BET FN Text Mgt Functions"
 {
     Access = Public;
+    Permissions = tabledata "Item" = r;
 
     /// <summary>
     /// CreateDateFilter_FN.

@@ -6,6 +6,12 @@ query 5407543 "BET FN Phys Invt Deviance Loop"
 {
     Access = Public;
     OrderBy = ascending(ItemCategoryCode), ascending(ItemNo), ascending(Colour);
+    Permissions = tabledata "Phys. Invt. Order Line" = r,
+                      tabledata Location = r,
+                      tabledata "BET FN Division" = r,
+                      tabledata "BET FN Main Waregroup" = r,
+                      tabledata "Item Category" = r,
+                      tabledata "BET FN Colours Assigned" = r;
 
     elements
     {

@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [item-distribution-purchase]
 /// Modules: 
 /// </summary>
@@ -11,6 +11,7 @@ page 5079266 "BET FN Shop Classification"
     UsageCategory = Lists;
     SourceTableView = sorting(Sequence);
     Extensible = true;
+    Permissions = tabledata "BET FN Fashion Setup" = r;
 
     layout
     {

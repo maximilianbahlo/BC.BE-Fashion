@@ -5,6 +5,7 @@ using Microsoft.Inventory.Item.Catalog;
 codeunit 5079387 "IFE Variant Default"
 {
     Access = Internal;
+    Permissions = tabledata "Item Reference" = r;
 
     procedure ValidateUnitCostLCY(var Rec: Record "Item Fast Entry Variant"; var xRec: Record "Item Fast Entry Variant"; CurrFieldNo: Integer)
     var

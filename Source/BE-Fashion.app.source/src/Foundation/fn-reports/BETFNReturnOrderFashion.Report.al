@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [fn-reports]
 /// Modules: 
 /// </summary>
@@ -16,6 +16,24 @@ report 5079321 "BET FN Return Order Fashion"
     Caption = 'Return Order';
     PreviewMode = PrintLayout;
     Extensible = true;
+    Permissions = tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN Print Matrix Cntr Ent" = rd,
+                      tabledata "BET FN Print Matrix Container" = rmd,
+                      tabledata "BET FN Sizes Assigned" = r,
+                      tabledata "BET FN Vendor Colours Assigned" = r,
+                      tabledata "Company Information" = r,
+                      tabledata "Currency Exchange Rate" = r,
+                      tabledata "Dimension Set Entry" = r,
+                      tabledata "General Ledger Setup" = r,
+                      tabledata "Item" = r,
+                      tabledata "Purchase Header" = r,
+                      tabledata "Purchase Line" = rd,
+                      tabledata "Purch. Comment Line" = r,
+                      tabledata "Responsibility Center" = r,
+                      tabledata "Return Reason" = r,
+                      tabledata "Salesperson/Purchaser" = r,
+                      tabledata "Tenant Media" = rd,
+                      tabledata "Vendor" = r;
 
     dataset
     {

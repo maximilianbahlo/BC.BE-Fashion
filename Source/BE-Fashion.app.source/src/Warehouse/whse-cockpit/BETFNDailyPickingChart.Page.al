@@ -1,10 +1,11 @@
-page 5594130 "BET FN Daily Picking Chart"
+﻿page 5594130 "BET FN Daily Picking Chart"
 {
     Caption = 'Picking Performance by Day';
     PageType = CardPart;
     SourceTable = "Business Chart Buffer";
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "Chart Definition" = ri;
 
     layout
     {

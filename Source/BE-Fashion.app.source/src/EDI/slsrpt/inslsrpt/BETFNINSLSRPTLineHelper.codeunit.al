@@ -1,4 +1,4 @@
-codeunit 5079318 "BET FN INSLSRPT Line Helper"
+﻿codeunit 5079318 "BET FN INSLSRPT Line Helper"
 {
     /// <summary>
     /// Write Error on INSLSRPT Line
@@ -7,6 +7,7 @@ codeunit 5079318 "BET FN INSLSRPT Line Helper"
     /// <param name="ErrorText"></param>
 
     Access = Public;
+    Permissions = tabledata "BET FN EDI Error Codes Setup" = r;
 
     procedure WriteError(var BETFNINSLSRPTLine: Record "BET FN IN SLSRPT Line"; ErrorText: Text)
     var

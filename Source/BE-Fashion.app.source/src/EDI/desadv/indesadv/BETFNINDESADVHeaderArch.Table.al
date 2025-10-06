@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [edi]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,7 @@ table 5079483 "BET FN IN DESADV Header Arch"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN IN DESADV Line Arch" = rd;
 
     fields
     {

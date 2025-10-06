@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [pmde]
 /// </summary>
 page 5407735 "BET FN Advc Imp Info Buffer"
@@ -14,6 +14,8 @@ page 5407735 "BET FN Advc Imp Info Buffer"
     ApplicationArea = All;
     UsageCategory = None;
     Extensible = true;
+    Permissions = tabledata "BET FN Advice Header" = r,
+                      tabledata "Purchase Header" = r;
 
     layout
     {

@@ -1,10 +1,16 @@
-/// <summary>
+﻿/// <summary>
 /// [cronus-object-functions]
 /// Modules: 
 /// </summary>
 codeunit 5079429 "BET FN Caption Mgt Funcs"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Fashion Dimensions" = r,
+                      tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN Planning Document Level" = r,
+                      tabledata "BET FN Sizes Assigned" = r,
+                      tabledata "General Ledger Setup" = r,
+                      tabledata Dimension = r;
 
     procedure GetCaptionFromCaptionArea(CaptionArea: Text; CaptionExpr: Text; Language: Integer; var Caption: Text; var Resolved: Boolean)
     begin

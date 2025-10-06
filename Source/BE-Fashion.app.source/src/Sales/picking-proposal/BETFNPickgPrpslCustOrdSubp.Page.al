@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [picking-proposal]
 /// Modules: 
 /// </summary>
@@ -13,6 +13,8 @@ page 5232719 "BET FN PickgPrpsl CustOrd Subp"
     SourceTableView = sorting("Document No.", "Line No.", "Line Type");
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Picking Proposal Header" = r,
+                      tabledata "BET FN Picking Proposal Presel" = r;
 
     layout
     {

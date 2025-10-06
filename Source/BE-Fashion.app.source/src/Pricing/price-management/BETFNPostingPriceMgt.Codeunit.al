@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [price-management]
 /// Modules: 
 /// </summary>
@@ -7,6 +7,17 @@ codeunit 5079251 "BET FN Posting Price Mgt"
 
     TableNo = "BET FN Price Mgt Header";
     Access = Public;
+    Permissions = tabledata "BET FN Posted Price Mgt Dtl Ln" = ri,
+                      tabledata "BET FN Posted Price Mgt Header" = ri,
+                      tabledata "BET FN Posted Price Mgt Ln" = ri,
+                      tabledata "BET FN Price Mgt Detail Line" = rmd,
+                      tabledata "BET FN Price Mgt Entry" = ri,
+                      tabledata "BET FN Price Mgt Header" = rd,
+                      tabledata "BET FN Price Mgt Line" = rd,
+                      tabledata "Item" = rm,
+                      tabledata "Item Ledger Entry" = r,
+                      tabledata "Location" = r,
+                      tabledata "VAT Posting Setup" = r;
 
     trigger OnRun()
     var

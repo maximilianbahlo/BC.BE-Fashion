@@ -1,6 +1,12 @@
-codeunit 5079370 "BET FN IC Drop Shipping Mgt."
+﻿codeunit 5079370 "BET FN IC Drop Shipping Mgt."
 {
     Access = Public;
+    Permissions = tabledata "BET FN Intercompany Setup" = r,
+                      tabledata "Location" = r,
+                      tabledata "Purchase Header" = r,
+                      tabledata "Sales Header" = r,
+                      tabledata "Sales Line" = r;
+
     procedure CheckWarehouseSetupForLocation(Location: Record Location)
     var
 

@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// 
 /// 
 /// Modules: [stocktaking]
@@ -11,6 +11,9 @@ report 5079285 "BET FN Area Difference List"
     RDLCLayout = 'layout/AreaDifferenceList.rdlc';
     Caption = 'Area Difference List';
     Extensible = true;
+    Permissions = tabledata "BET FN Stock Shlf Prot Ent" = r,
+                      tabledata "BET FN Stock Shlf Prot Hdr" = r,
+                      tabledata "BET FN Stock Shlf Prot Ln" = r;
 
     dataset
     {

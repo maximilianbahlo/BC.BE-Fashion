@@ -24,7 +24,9 @@ tableextension 5079433 "BET FN Production Order Ln Ext" extends "Prod. Order Lin
             begin
                 if ("Item No." <> '') then begin
                     if Item."No." <> "Item No." then
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
                         Item.Get("Item No.");
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
 
                     TestField("BET FN Identification Nos Type", Item."BET FN Identification Nos Type");
                 end;
@@ -45,7 +47,9 @@ tableextension 5079433 "BET FN Production Order Ln Ext" extends "Prod. Order Lin
                 if "BET FN Size Run" <> '' then begin
                     SizesAssi_LT.Reset();
                     SizesAssi_LT.SetRange("Size Run", "BET FN Size Run");
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
                     if SizesAssi_LT.Find('-') and (SizesAssi_LT.Next() = 0) then
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
                         Validate("BET FN Size", SizesAssi_LT.Size);
                 end;
                 ProdOrderLineFunctions_LC.GetVariant_FN(Rec);

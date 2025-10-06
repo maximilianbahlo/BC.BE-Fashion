@@ -1,10 +1,18 @@
-/// <summary>
+﻿/// <summary>
 /// [cronus-object-functions]
 /// Modules: 
 /// </summary>
 codeunit 5138731 "BET FN Item Variant Functions"
 {
     Access = Public;
+    Permissions = tabledata "BOM Component" = r,
+                      tabledata "Item" = r,
+                      tabledata "Item Journal Line" = r,
+                      tabledata "Item Ledger Entry" = r,
+                      tabledata "Item Variant" = r,
+                      tabledata "Production BOM Line" = r,
+                      tabledata "Purchase Line" = r,
+                      tabledata "Sales Line" = r;
 
     /// <summary>
     /// CheckAttribChangeOK_FN.

@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [olap-tool]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,9 @@ report 5407611 "BET FN Sales Analysis Dynamic"
 
     Caption = 'Sales Analysis Dynamic';
     Extensible = true;
+    Permissions = tabledata "BET FN OLAP Setup" = r,
+                      tabledata "BET FN Param Sales Analy Dyn" = rmi,
+                      tabledata "BET FN Results Sales Analy Dyn" = rd;
 
     dataset
     {

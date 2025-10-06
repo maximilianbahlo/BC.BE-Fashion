@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [component-providing]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,7 @@ page 5407832 "BET FN Get Purchase Comp Lns"
     PageType = List;
     SourceTable = "BET FN Purchase Component Line";
     Extensible = true;
+    Permissions = tabledata "BET FN Purchase Component Line" = rid;
 
     layout
     {

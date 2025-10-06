@@ -1,6 +1,11 @@
-codeunit 5079301 "BET FN Item Request Loc Calc" implements "BET FN Item Request Location"
+﻿codeunit 5079301 "BET FN Item Request Loc Calc" implements "BET FN Item Request Location"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Item Request Setup" = r,
+                      tabledata "BET FN Location Group" = r,
+                      tabledata "BET FN Trans Order Rejection" = r,
+                      tabledata "Item Variant" = r,
+                      tabledata "Location" = r;
 
     /// <summary>
     /// Gets the Location from where the item will be transferred.

@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [fn-core]
 /// Modules: 
 /// </summary>
@@ -11,6 +11,10 @@ table 5138672 "BET FN Colour Position Matrix"
     DrillDownPageId = "BET FN Colour Position Matrix";
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Colour Position" = r,
+                      tabledata "BET FN Colour Position Matrix" = rid,
+                      tabledata "BET FN Colours Assigned" = ri,
+                      tabledata "Item" = r;
 
     fields
     {

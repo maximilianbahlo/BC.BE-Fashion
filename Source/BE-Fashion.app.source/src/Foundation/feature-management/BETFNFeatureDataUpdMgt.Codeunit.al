@@ -1,9 +1,10 @@
-/// <summary>
+﻿/// <summary>
 /// [feature-management]
 /// </summary>
 codeunit 5079347 "BET FN Feature Data Upd. Mgt."
 {
     Access = Public;
+    Permissions = tabledata "Job Queue Log Entry" = ri;
 
     local procedure ShowTaskLog(BETFNFeatureDataUpdateSts: Record "BET FN Feature Data Update Sts")
     var

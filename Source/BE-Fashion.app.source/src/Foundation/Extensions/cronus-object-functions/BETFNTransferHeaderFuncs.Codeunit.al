@@ -1,10 +1,19 @@
-/// <summary>
+﻿/// <summary>
 /// [cronus-object-functions]
 /// Modules: 
 /// </summary>
 codeunit 5079405 "BET FN Transfer Header Funcs"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Colours Assigned" = r,
+                      tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN Identification Card" = r,
+                      tabledata "BET FN Item Request Header" = r,
+                      tabledata "Inventory Setup" = r,
+                      tabledata "Item" = r,
+                      tabledata "Item Variant" = r,
+                      tabledata "Location" = r,
+                      tabledata "Transfer Line" = rmi;
 
     var
         BETFNHelpersGeneral: Codeunit "BET FN Helpers General";

@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [admeas]
 /// Modules: 
 /// </summary>
@@ -10,6 +10,9 @@ table 5138694 "BET FN Admeas Prod Dvlpmt Txt"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Admeas Prod Dvlpmt Txt" = rid,
+                      tabledata "Comment Line" = rid,
+                      tabledata "Item" = r;
 
     fields
     {

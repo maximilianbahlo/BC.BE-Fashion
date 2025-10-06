@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [component-providing]
 /// Modules: 
 /// </summary>
@@ -11,6 +11,7 @@ table 5407834 "BET FN Component Prov Dtl Ln"
     DrillDownPageId = "BET FN Comp.Prov.Detail.Lines";
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Purchase Component Line" = rm;
 
     fields
     {

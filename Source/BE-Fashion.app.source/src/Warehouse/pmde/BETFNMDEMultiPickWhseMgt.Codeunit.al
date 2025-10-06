@@ -1,10 +1,24 @@
-/// <summary>
+﻿/// <summary>
 /// [pmde]
 /// Modules:
 /// </summary>
 codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
 {
     Access = Public;
+    Permissions = tabledata "BET FN BE Warehouse Setup" = r,
+                      tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN Package Header" = rimd,
+                      tabledata "BET FN Package Line" = rid,
+                      tabledata "BET FN Picking Carriage Header" = rm,
+                      tabledata "BET FN Picking Carriage Line" = r,
+                      tabledata "Item Reference" = r,
+                      tabledata Item = r,
+                      tabledata "Item Variant" = r,
+                      tabledata "Registered Whse. Activity Hdr." = r,
+                      tabledata "Warehouse Activity Header" = rm,
+                      tabledata "Warehouse Activity Line" = rm,
+                      tabledata "Warehouse Shipment Header" = rimd,
+                      tabledata "Warehouse Shipment Line" = r;
 
     var
         BETFNHelpersGeneral: Codeunit "BET FN Helpers General";

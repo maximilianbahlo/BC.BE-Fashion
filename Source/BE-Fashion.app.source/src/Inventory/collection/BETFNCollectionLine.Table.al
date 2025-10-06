@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [collection]
 /// Modules: 
 /// </summary>
@@ -11,6 +11,13 @@ table 5138709 "BET FN Collection Line"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Collection Header" = r,
+                      tabledata "BET FN Division" = r,
+                      tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN Main Waregroup" = r,
+                      tabledata "Dimension Value" = r,
+                      tabledata "Item" = ri,
+                      tabledata "Item Category" = r;
 
     fields
     {

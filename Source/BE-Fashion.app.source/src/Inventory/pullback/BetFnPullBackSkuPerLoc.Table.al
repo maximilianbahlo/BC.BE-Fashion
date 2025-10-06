@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [pullback]
 /// </summary>
 table 5594103 "BET FN Pull Back SKU per Loc."
@@ -7,6 +7,11 @@ table 5594103 "BET FN Pull Back SKU per Loc."
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Pull Back Header" = r,
+                      tabledata "BET FN Sizes Assigned" = r,
+                      tabledata "Item" = r,
+                      tabledata "Item Variant" = r,
+                      tabledata "Vendor" = r;
 
     fields
     {

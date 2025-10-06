@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [scanpage]
 /// Modules: 
 /// </summary>
@@ -16,6 +16,10 @@ page 5407514 "BET FN Scanpage Package Stats"
     SourceTable = "Integer";
     SourceTableView = where(Number = const(1));
     Extensible = true;
+    Permissions = tabledata "BET FN Package Header" = r,
+                      tabledata "BET FN Package Line" = r,
+                      tabledata "Customer" = r,
+                      tabledata "Warehouse Shipment Header" = r;
 
     layout
     {

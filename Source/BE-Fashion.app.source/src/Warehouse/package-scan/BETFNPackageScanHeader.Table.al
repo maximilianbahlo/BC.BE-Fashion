@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [package-scan]
 /// Modules: 
 /// </summary>
@@ -10,6 +10,8 @@ table 5079298 "BET FN Package Scan Header"
     DrillDownPageId = "BET FN Package Scans";
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN Package Scan Line" = rd;
 
     fields
     {

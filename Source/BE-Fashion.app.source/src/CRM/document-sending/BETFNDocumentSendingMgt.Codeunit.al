@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// Provides functionality for document sending.
 /// 
 /// Modules: [document-sending]
@@ -6,8 +6,10 @@
 codeunit 5079279 "BET FN Document Sending Mgt"
 {
     Access = Public;
-    Permissions = tabledata "Sales Invoice Header" = rm,
-                  tabledata "Sales Cr.Memo Header" = rm;
+    Permissions = tabledata "BET FN Type Of Send Document" = r,
+                              tabledata "Customer" = r,
+                              tabledata "Sales Cr.Memo Header" = rm,
+                              tabledata "Sales Invoice Header" = rm;
 
     /// <summary>
     /// SetPrintedOnSalesInvoiceHeader.

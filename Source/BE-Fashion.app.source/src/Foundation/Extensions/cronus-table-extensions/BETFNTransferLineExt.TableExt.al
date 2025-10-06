@@ -125,7 +125,9 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
 #pragma warning disable AL0432                    
                     FashionCheckMgt_LC.CheckEANCode("BET FN EAN Code", true);
 #pragma warning restore AL0432                    
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
                     EAN_LT.Get("BET FN EAN Code");
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
                     case EAN_LT."EAN Type" of
                         EAN_LT."EAN Type"::"Item Variant":
                             begin
@@ -161,7 +163,9 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
                     ItemReference.Reset();
                     ItemReference.BETFNSetGTINReferenceTypeFilter();
                     ItemReference.SetRange("Reference No.", Rec."BET FN GTIN Code");
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
                     ItemReference.FindFirst();  // must exist
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
 
                     case ItemReference."Reference Type" of
                         "Item Reference Type"::"BET FN GTIN":
@@ -282,7 +286,9 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
             begin
                 // Fashion WHS...
                 if "Item No." <> '' then
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
                     Item_LT.Get("Item No.");
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
 
                 if Page.RunModal(0, Item_LT) = Action::LookupOK then
                     Validate("BET FN Item No 2", Item_LT."No. 2");
@@ -299,7 +305,9 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
                     Item_LT.Reset();
                     Item_LT.SetCurrentKey("No. 2");
                     Item_LT.SetRange("No. 2", "BET FN Item No 2");
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
                     if Item_LT.Find('-') and (Item_LT.Next() = 0) then begin
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
                         Validate("Item No.", Item_LT."No.");
 
                         if CurrFieldNo = FieldNo("BET FN Item No 2") then
@@ -452,7 +460,9 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
     var
         TransferHeader_LT: Record "Transfer Header";
     begin
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
         TransferHeader_LT.Get(TransferLine_PT."Document No.");
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
         TransferHeader_LT.TestStatusOpen();
     end;
 }

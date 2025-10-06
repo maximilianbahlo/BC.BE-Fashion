@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [quality-check]
 /// Modules: 
 /// </summary>
@@ -13,6 +13,7 @@ page 5232671 "BET FN Quality Check"
     UsageCategory = None;
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Quality Check Line" = r;
 
     layout
     {

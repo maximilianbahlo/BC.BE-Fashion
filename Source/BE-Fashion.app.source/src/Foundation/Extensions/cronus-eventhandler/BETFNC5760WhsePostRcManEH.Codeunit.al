@@ -1,10 +1,27 @@
-/// <summary>
+﻿/// <summary>
 /// Codeunit BET FN C5760WhsePostRc Man EH (ID 5079319).
 /// </summary>
 codeunit 5079319 "BET FN C5760WhsePostRc Man EH"
 {
     EventSubscriberInstance = Manual;
     Access = Public;
+    Permissions = tabledata "BET FN Advice Header" = r,
+                      tabledata "BET FN Advice Line" = rm,
+                      tabledata "BET FN BE Warehouse Setup" = r,
+                      tabledata "Item Journal Line" = r,
+                      tabledata "Item Tracking Setup" = r,
+                      tabledata "Item Unit of Measure" = r,
+                      tabledata "Location" = r,
+                      tabledata "Posted Whse. Receipt Header" = r,
+                      tabledata "Posted Whse. Receipt Line" = r,
+                      tabledata "Purch. Rcpt. Header" = ri,
+                      tabledata "Purch. Rcpt. Line" = r,
+                      tabledata "Purchase Header" = rmi,
+                      tabledata "Source Code Setup" = r,
+                      tabledata "Warehouse Journal Line" = rid,
+                      tabledata "Warehouse Receipt Header" = r,
+                      tabledata "Warehouse Receipt Line" = r,
+                      tabledata "Whse. Item Entry Relation" = rid;
 
     /// <summary>
     /// SetCreateInvoice.

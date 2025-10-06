@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [order-correction]
 /// Modules: 
 /// </summary>
@@ -10,6 +10,9 @@ page 5079261 "BET FN Order Correction"
     UsageCategory = None;
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN Order Correction Buffer" = r,
+                      tabledata "BET FN Order Correction Line" = r;
 
     layout
     {

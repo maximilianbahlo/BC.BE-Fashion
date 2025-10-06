@@ -1,4 +1,4 @@
-page 5594062 "BET FN Whse. Cockpit"
+﻿page 5594062 "BET FN Whse. Cockpit"
 {
     Caption = 'Whse. Cockpit';
     PageType = Document;
@@ -6,6 +6,9 @@ page 5594062 "BET FN Whse. Cockpit"
     UsageCategory = Tasks;
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Picking Proposal Header" = r,
+                      tabledata "Warehouse Employee" = r,
+                      tabledata "Warehouse Shipment Header" = r;
 
     layout
     {

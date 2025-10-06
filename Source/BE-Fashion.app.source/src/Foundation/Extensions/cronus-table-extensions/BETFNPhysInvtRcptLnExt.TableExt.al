@@ -33,6 +33,7 @@ tableextension 5407872 "BET FN Phys Invt Rcpt Ln Ext" extends "Phys. Invt. Recor
                 Item: Record Item;
                 ItemCat_LT: Record "Item Category";
             begin
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
                 if ("Item No." <> '') then begin
                     if Item."No." <> "Item No." then
                         Item.Get("Item No.");
@@ -43,6 +44,7 @@ tableextension 5407872 "BET FN Phys Invt Rcpt Ln Ext" extends "Phys. Invt. Recor
                         ItemCat_LT.Get("BET FN Item Category Code");
                         TestField("BET FN Identification Nos Type", ItemCat_LT."BET FN Def Ident No Type");
                     end;
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension                    
             end;
         }
         field(5079205; "BET FN Size Run"; Code[10])
@@ -65,7 +67,9 @@ tableextension 5407872 "BET FN Phys Invt Rcpt Ln Ext" extends "Phys. Invt. Recor
                 if "BET FN Size Run" <> '' then begin
                     SizesAssi_LT.Reset();
                     SizesAssi_LT.SetRange("Size Run", "BET FN Size Run");
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
                     if SizesAssi_LT.Find('-') and (SizesAssi_LT.Next() = 0) then
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
                         Validate("BET FN Size", SizesAssi_LT.Size);
                 end;
                 PhysInvtRecordLineFunc_LC.GetVariant_FN(Rec);

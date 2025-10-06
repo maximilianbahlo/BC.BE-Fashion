@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [model-procedure]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,9 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
     DrillDownPageId = "BET FN Model Proc Tmplt Ln";
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Model Proc Tmplt Ln" = r,
+                      tabledata "BET FN Model Procedure Tasks" = r,
+                      tabledata "BET FN Sample Type" = r;
     ObsoleteState = Pending;
     ObsoleteReason = '#37157 Removed due to Process Chain Otimization';
     ObsoleteTag = '26.0';

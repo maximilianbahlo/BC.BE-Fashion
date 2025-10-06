@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// 
 /// 
 /// Modules: [stocktaking]
@@ -12,6 +12,9 @@ table 5079285 "BET FN Stock Shlf Prot Hdr"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN Stock Shlf Prot Hdr" = r,
+                      tabledata "BET FN Stock Shlf Prot Ln" = r;
 
     fields
     {

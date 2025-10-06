@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [fn-core]
 /// Modules:  [inventory-valuation]
 /// </summary>
@@ -11,6 +11,7 @@ page 5079282 "BET FN Main Waregroup"
     SourceTable = "BET FN Main Waregroup";
     UsageCategory = Lists;
     Extensible = true;
+    Permissions = tabledata "BET FN Main Waregroup" = r;
 
     layout
     {

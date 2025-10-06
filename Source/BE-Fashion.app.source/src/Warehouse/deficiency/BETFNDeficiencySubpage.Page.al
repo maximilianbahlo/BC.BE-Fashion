@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [deficiency]
 /// Modules: 
 /// </summary>
@@ -11,6 +11,7 @@ page 5594091 "BET FN Deficiency Subpage"
     SourceTable = "BET FN Deficiency Line";
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Deficiency Task" = r;
 
     layout
     {

@@ -22,6 +22,7 @@ tableextension 5079228 "BET FN EDI Customer Ext" extends "Customer"
                 BETFNEDIPartner: Record "BET FN EDI Partner";
                 BETFNTypeofSendDocument: Record "BET FN Type Of Send Document";
             begin
+#pragma warning disable LC0068 // TODO: refactor Code in TableExtension                
                 if "BET FN Type Of Send Cr Memo" <> '' then begin
                     BETFNTypeofSendDocument.Get("BET FN Type Of Send Cr Memo");
                     case BETFNTypeofSendDocument.Type of
@@ -33,6 +34,7 @@ tableextension 5079228 "BET FN EDI Customer Ext" extends "Customer"
                             end;
                     end;
                 end;
+#pragma warning restore LC0068 // TODO: refactor Code in TableExtension                
             end;
         }
         field(5079260; "BET FN Type Of Send Invoice"; Code[10])
@@ -46,6 +48,7 @@ tableextension 5079228 "BET FN EDI Customer Ext" extends "Customer"
                 BETFNEDIPartner: Record "BET FN EDI Partner";
                 BETFNTypeofSendDocument: Record "BET FN Type Of Send Document";
             begin
+#pragma warning disable LC0068 // TODO: refactor Code in TableExtension                
                 if "BET FN Type Of Send Invoice" <> '' then begin
                     BETFNTypeofSendDocument.Get("BET FN Type Of Send Invoice");
                     case BETFNTypeofSendDocument.Type of
@@ -57,6 +60,7 @@ tableextension 5079228 "BET FN EDI Customer Ext" extends "Customer"
                             end;
                     end;
                 end;
+#pragma warning restore LC0068 // TODO: refactor Code in TableExtension                
             end;
         }
         #endregion [document-sending]

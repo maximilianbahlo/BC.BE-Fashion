@@ -1,9 +1,10 @@
-/// <summary>
+﻿/// <summary>
 /// [quality-check]
 /// Modules: 
 /// </summary>
 page 5232680 "BET FN Quality Check Comments"
 {
+
     ApplicationArea = All;
     UsageCategory = None;
     AutoSplitKey = true;
@@ -11,6 +12,7 @@ page 5232680 "BET FN Quality Check Comments"
     SourceTable = "BET FN Quality Check Cmt Ln";
     PageType = List;
     Extensible = true;
+    Permissions = tabledata "BET FN Quality Check Cmt Ln" = r;
 
     layout
     {

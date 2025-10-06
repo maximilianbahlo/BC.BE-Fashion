@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// 
 /// 
 /// Modules: [ingredient]
@@ -13,6 +13,10 @@ page 5138672 "BET FN Ingredient Card"
     SourceTable = Item;
     UsageCategory = None;
     Extensible = true;
+    Permissions = tabledata "Item" = r,
+                      tabledata "Item Category" = r,
+                      tabledata "Item Variant" = r,
+                      tabledata "Price List Line" = r;
 
     layout
     {

@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [retail-action]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,9 @@ table 5079257 "BET FN Retail Action Assigned"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Retail Action Assigned" = r,
+                      tabledata "Price List Header" = rm,
+                      tabledata "Price List Line" = r;
 
     fields
     {

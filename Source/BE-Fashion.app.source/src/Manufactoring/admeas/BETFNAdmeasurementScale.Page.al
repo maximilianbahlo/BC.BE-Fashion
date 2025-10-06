@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [admeas]
 /// Modules: 
 /// </summary>
@@ -15,6 +15,7 @@ page 5138691 "BET FN Admeasurement Scale"
     RefreshOnActivate = true;
     SourceTable = "BET FN Admeasurement Scale";
     Extensible = true;
+    Permissions = tabledata "BET FN Admeasurement Scale" = r;
 
     layout
     {

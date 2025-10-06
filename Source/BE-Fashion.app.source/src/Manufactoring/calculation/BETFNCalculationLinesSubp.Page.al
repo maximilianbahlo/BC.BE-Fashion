@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [calculation]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,7 @@ page 5138674 "BET FN Calculation Lines Subp"
     SourceTable = "BET FN Calculation Line";
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Calculation Header" = r;
 
     layout
     {

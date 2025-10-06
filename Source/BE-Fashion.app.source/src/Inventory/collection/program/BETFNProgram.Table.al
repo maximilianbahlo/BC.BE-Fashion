@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [program]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,7 @@ table 5079228 "BET FN Program"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Programs Assigned" = rd;
 
     fields
     {

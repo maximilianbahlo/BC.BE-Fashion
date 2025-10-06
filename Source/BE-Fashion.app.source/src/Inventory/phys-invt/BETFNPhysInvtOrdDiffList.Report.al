@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [phys-invt]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,13 @@ report 5079203 "BET FN Phys Invt Ord Diff List"
     Caption = 'Phys. Invt. Order Diff. List';
     UsageCategory = ReportsAndAnalysis;
     Extensible = true;
+    Permissions = tabledata "Dimension Set Entry" = r,
+                      tabledata "Exp. Invt. Order Tracking" = r,
+                      tabledata "Phys. Invt. Count Buffer" = rmid,
+                      tabledata "Phys. Invt. Record Line" = r,
+                      tabledata "Reservation Entry" = r,
+                      tabledata "Phys. Invt. Order Header" = r,
+                      tabledata "Phys. Invt. Order Line" = r;
 
     dataset
     {

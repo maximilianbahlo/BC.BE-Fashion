@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// 
 /// 
 /// Modules: [in-season-controlling]
@@ -38,6 +38,13 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
     SourceTableTemporary = true;
     DataCaptionExpression = '';
     Extensible = true;
+    Permissions = tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN In Season Ctrlg Mtx" = rid,
+                      tabledata "BET FN In Season Loc Cont Mtx" = r,
+                      tabledata "Company" = r,
+                      tabledata "Customer Price Group" = r,
+                      tabledata "Item" = r,
+                      tabledata "Item Ledger Entry" = r;
 
     layout
     {

@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [pmde]
 /// Modules:
 /// </summary>
@@ -12,6 +12,7 @@ page 5407693 "BET FN MDE Warehouse Stats Dtl"
     UsageCategory = None;
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "Warehouse Shipment Header" = r;
 
     layout
     {

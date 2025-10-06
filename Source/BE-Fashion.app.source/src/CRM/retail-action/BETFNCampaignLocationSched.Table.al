@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [retail-action]
 /// Modules: 
 /// </summary>
@@ -11,6 +11,7 @@ table 5407732 "BET FN Campaign Location Sched"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "Campaign" = r;
 
     fields
     {

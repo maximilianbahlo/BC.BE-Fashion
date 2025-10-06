@@ -1,4 +1,4 @@
-page 5079403 "BET FN Loc Attr Categories"
+﻿page 5079403 "BET FN Loc Attr Categories"
 {
     ApplicationArea = Basic, Suite;
     Caption = 'Location Attribute Categories';
@@ -11,6 +11,7 @@ page 5079403 "BET FN Loc Attr Categories"
     SourceTableView = sorting("Presentation Order");
     UsageCategory = Administration;
     Extensible = true;
+    Permissions = tabledata "BET FN Location Attr Category" = r;
 
     layout
     {

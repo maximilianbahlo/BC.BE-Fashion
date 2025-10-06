@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [sales-zone]
 /// Modules: 
 /// </summary>
@@ -11,6 +11,7 @@ table 5079388 "BET FN Sales Zone"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Sales Area" = rd;
 
     fields
     {

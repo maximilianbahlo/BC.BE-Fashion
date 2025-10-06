@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [value-added-services]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,7 @@ table 5594073 "BET FN Value Added Serv.GrLine"
     DrillDownPageId = "BET FN Value Added Serv.GrServ";
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Value Added Service" = r;
 
     fields
     {

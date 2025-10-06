@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [replenishment]
 /// Modules: 
 /// </summary>
@@ -13,6 +13,10 @@ report 5407804 "BET FN Transfer Allocation"
     Caption = 'Transfer Allocation';
     PreviewMode = PrintLayout;
     Extensible = true;
+    Permissions = tabledata "Item" = r,
+                      tabledata "Location" = r,
+                      tabledata "BET FN Replenishment Header" = r,
+                      tabledata "BET FN Replenishment Line" = r;
 
     dataset
     {

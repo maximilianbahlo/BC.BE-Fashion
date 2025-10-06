@@ -1,10 +1,12 @@
-/// <summary>
+﻿/// <summary>
 /// Codeunit BE-OLAP Wizard (ID 5079275).
 /// [setup]
 /// </summary>
 codeunit 5232699 "BET FN OLAP Setup Wizard"
 {
     Access = Public;
+    Permissions = tabledata "BET FN OLAP Setup" = rm;
+
 
     var
         BETFNWizardNotif: Notification;

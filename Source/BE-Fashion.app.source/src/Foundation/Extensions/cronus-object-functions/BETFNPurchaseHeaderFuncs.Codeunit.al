@@ -1,10 +1,17 @@
-/// <summary>
+﻿/// <summary>
 /// [cronus-object-functions]
 /// Modules: 
 /// </summary>
 codeunit 5079402 "BET FN Purchase Header Funcs"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Document Commission Ln" = rid,
+                              tabledata "BET FN Fashion Setup" = r,
+                              tabledata "Item Ledger Entry" = rm,
+                              tabledata "Location" = r,
+                              tabledata "Payment Terms" = r,
+                              tabledata "Purch. Rcpt. Line" = r,
+                              tabledata "Purchase Line" = rm;
 
     //                          "SetExpRecptDateStyle_FN" aus TAB38 ausgelagert
     //                          "OnAfterValidateLeadTimeCalculation_FN", "OnBeforeValidateDocumentDate_FN",
@@ -14,7 +21,6 @@ codeunit 5079402 "BET FN Purchase Header Funcs"
     //                          "OnValidatePaymentTermsCodeOnBeforeCalcDueDate_FN", "OnValidatePaymentTermsCodeOnBeforeCalcPmtDiscDate_FN",
     //                          "OnValidatePaymentTermsCodeOnBeforeValidateDueDateWhenEmpty_FN" aus TAB38 ausgelagert
 
-    Permissions = tabledata "Item Ledger Entry" = rm;
 
 
     /// <summary>

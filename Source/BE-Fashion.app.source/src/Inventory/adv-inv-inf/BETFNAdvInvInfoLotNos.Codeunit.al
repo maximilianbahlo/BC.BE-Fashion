@@ -1,6 +1,9 @@
-codeunit 5079415 "BET FN Adv Inv Info Lot Nos"
+﻿codeunit 5079415 "BET FN Adv Inv Info Lot Nos"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Fashion Setup" = r,
+                      tabledata "Item" = r,
+                      tabledata "BET FN Advanced Inventory Info" = rim;
 
     [Obsolete('#32289 Pending removal - Parameter length 100->Inf. ', '24.2')]
     procedure ShowLotNos(var BETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info"; var NextEntryNo: Integer; SizeFilterGlobal: Text[100])

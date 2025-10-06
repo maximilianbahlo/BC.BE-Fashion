@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [price-management]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,7 @@ page 5407561 "BET FN Price Notif. Entries"
     PageType = List;
     SourceTable = "BET FN Price Notif. Entry";
     Extensible = true;
+    Permissions = tabledata "BET FN Price Notif. Entry" = r;
 
     layout
     {

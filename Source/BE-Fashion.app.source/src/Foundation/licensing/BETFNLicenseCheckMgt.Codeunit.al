@@ -1,10 +1,14 @@
-/// <summary>
+﻿/// <summary>
 /// [fn-core] [licensing]
 /// Modules: 
 /// </summary>
 codeunit 5079286 "BET FN License Check Mgt"
 {
     Access = Public;
+    Permissions = tabledata "All Profile" = r,
+                      tabledata "BET FN Fashion Setup" = r,
+                      tabledata "Role Center Notifications" = rmi,
+                      tabledata "User Personalization" = r;
 
     var
         BeFashionPrefixTok: Label 'FN', Locked = true;

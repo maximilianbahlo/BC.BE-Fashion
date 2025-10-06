@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [fn-reports]
 /// Modules: 
 /// </summary>
@@ -10,6 +10,9 @@ report 5079362 "BET FN Item Variant Info"
     RDLCLayout = 'layout/ItemVariantInformation.rdlc';
     Caption = 'Item Overview';
     Extensible = true;
+    Permissions = tabledata "Company Information" = r,
+                    tabledata Item = r,
+                    tabledata "Item Variant" = r;
 
     dataset
     {

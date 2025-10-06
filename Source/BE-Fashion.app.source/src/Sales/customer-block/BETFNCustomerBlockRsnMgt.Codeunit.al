@@ -1,10 +1,16 @@
-/// <summary>
+﻿/// <summary>
 /// [customer-block]
 /// Modules: 
 /// </summary>
 codeunit 5138653 "BET FN Customer Block Rsn Mgt"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Customer Blk Chglog Ent" = ri,
+                      tabledata "BET FN Customer Block Reason" = r,
+                      tabledata "Sales Header" = rmi,
+                      tabledata "Sales Line" = r,
+                      tabledata Customer = m,
+                      tabledata "Warehouse Shipment Header" = rm;
 
     var
         BETFNHelpersGeneral: Codeunit "BET FN Helpers General";

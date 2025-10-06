@@ -1,10 +1,18 @@
-/// <summary>
+﻿/// <summary>
 /// [edi]
 /// Modules: 
 /// </summary>
 codeunit 5079465 "BET FN OUT ORDERS Mgt"
 {
     Access = Public;
+    Permissions = tabledata "BET FN EDI Error Codes Setup" = r,
+                              tabledata "BET FN EDI Event Journal" = r,
+                              tabledata "BET FN EDI Export Handler" = rm,
+                              tabledata "BET FN EDI Partner Order Type" = r,
+                              tabledata "BET FN EDI Setup" = r,
+                              tabledata "BET FN OUT ORDERS Header" = rmid,
+                              tabledata "BET FN OUT ORDERS Line" = rmid,
+                              tabledata "Purchase Line" = r;
 
     trigger OnRun()
     var

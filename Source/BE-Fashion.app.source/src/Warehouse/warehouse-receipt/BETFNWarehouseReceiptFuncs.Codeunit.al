@@ -1,10 +1,13 @@
-/// <summary>
+﻿/// <summary>
 /// [warehouse-receipt]
 /// Modules: 
 /// </summary>
 codeunit 5138690 "BET FN Warehouse Receipt Funcs"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Warehouse Rcpt Ln Mtx" = rd,
+                      tabledata "Warehouse Request" = r,
+                      tabledata "Warehouse Receipt Header" = r;
 
     /// <summary>
     /// GetOrderLines_FN.

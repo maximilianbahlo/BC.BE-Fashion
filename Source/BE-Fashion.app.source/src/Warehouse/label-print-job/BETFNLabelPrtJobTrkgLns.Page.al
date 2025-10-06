@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [label-print-job]
 /// Modules: 
 /// </summary>
@@ -11,6 +11,8 @@ page 5079323 "BET FN Label Prt Job Trkg Lns"
     PageType = Worksheet;
     SourceTable = "BET FN Label Print Job Trkg Ln";
     Extensible = true;
+    Permissions = tabledata "BET FN Label Print Job Line" = r,
+                      tabledata "BET FN Label Print Job Trkg Ln" = r;
 
     layout
     {

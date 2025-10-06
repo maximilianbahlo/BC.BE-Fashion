@@ -46,7 +46,9 @@ tableextension 5232692 "BET FN Requisition Line Ext" extends "Requisition Line"
                 if "BET FN Size Run" <> '' then begin
                     SizesAssi_LT.Reset();
                     SizesAssi_LT.SetRange("Size Run", "BET FN Size Run");
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
                     if SizesAssi_LT.Find('-') and (SizesAssi_LT.Next() = 0) then
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
                         Validate("BET FN Size", SizesAssi_LT.Size);
                 end;
                 RequisitionLineFunctions_LC.GetVariant_FN(Rec);
@@ -136,6 +138,8 @@ tableextension 5232692 "BET FN Requisition Line Ext" extends "Requisition Line"
     procedure BETFNGetItem(var Item_PT: Record Item; ItemNo_P: Code[20])
     begin
         if ItemNo_P <> '' then
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
             Item_PT.Get(ItemNo_P);
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
     end;
 }

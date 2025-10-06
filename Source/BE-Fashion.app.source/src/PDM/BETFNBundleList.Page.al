@@ -1,9 +1,11 @@
-/// <summary>
+﻿/// <summary>
 /// [pdm]
 /// Modules: 
 /// </summary>
 page 5079318 "BET FN Bundle List"
 {
+
+
     ApplicationArea = All;
     Caption = 'Bundles';
     CardPageId = "BET FN Bundle Card";
@@ -14,6 +16,10 @@ page 5079318 "BET FN Bundle List"
                             "BET FN Item Type" = const(Bundle));
     UsageCategory = Lists;
     Extensible = true;
+    Permissions = tabledata "BET FN Fashion Dimensions" = r,
+                      tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN Product Planning" = r,
+                      tabledata "Item" = r;
 
     layout
     {

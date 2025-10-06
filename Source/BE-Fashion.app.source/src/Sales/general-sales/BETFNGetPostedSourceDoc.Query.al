@@ -5,6 +5,7 @@
 query 5407547 "BET FN Get Posted Source Doc"
 {
     Access = Public;
+    Permissions = tabledata "Posted Whse. Shipment Line" = r;
 
     elements
     {

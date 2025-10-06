@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [item-search]
 /// Modules: [store-manager]
 /// </summary>
@@ -16,6 +16,10 @@ page 5407555 "BET FN Item Search Mobile"
     UsageCategory = None;
     SourceTableTemporary = true;
     Extensible = true;
+    Permissions = tabledata "BET FN Item Search" = r,
+                      tabledata "Item" = r,
+                      tabledata "Item Variant" = r,
+                      tabledata "Warehouse Employee" = r;
 
     layout
     {

@@ -154,7 +154,9 @@ tableextension 5079298 "BET FN Posted Whse Shpt Ln Ext" extends "Posted Whse. Sh
                 Item_LT: Record Item;
             begin
                 Item_LT.Reset();
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
                 Item_LT.Get("Item No.");
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
                 if Page.RunModal(0, Item_LT) = Action::LookupOK then;
             end;
         }

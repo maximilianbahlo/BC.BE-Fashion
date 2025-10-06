@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [purch-order-split]
 /// Modules: 
 /// </summary>
@@ -11,6 +11,11 @@ table 5407650 "BET FN Purchase Order Spt Hdr"
     DrillDownPageId = "BET FN Purchase Order Split Lt";
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN Purchase Order Split Ln" = rmd,
+                      tabledata "BET FN Purchase Order Spt Ent" = rd,
+                      tabledata "BET FN Purchase Order Spt Hdr" = r,
+                      tabledata "Shipping Agent Services" = r;
 
     fields
     {

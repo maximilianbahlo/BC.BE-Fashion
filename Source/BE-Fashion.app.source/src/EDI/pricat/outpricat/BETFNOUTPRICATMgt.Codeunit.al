@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [edi]
 /// Modules: 
 /// </summary>
@@ -8,6 +8,28 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
     //                       "Colour Description" mit CopyStr zuschneiden (#747)
     //                       Filter für SalesHeaderArchive/SalesLineArchive ergänzt (#804)
     Access = Public;
+    Permissions = tabledata "BET FN Brand" = r,
+                              tabledata "BET FN Colours Assigned" = r,
+                              tabledata "BET FN EDI Error Codes Setup" = r,
+                              tabledata "BET FN EDI Event Journal" = r,
+                              tabledata "BET FN EDI Export Handler" = rm,
+                              tabledata "BET FN EDI Partner" = r,
+                              tabledata "BET FN EDI Partner Order Type" = r,
+                              tabledata "BET FN EDI Setup" = r,
+                              tabledata "BET FN OUT PRICAT Header" = rmid,
+                              tabledata "BET FN OUT PRICAT Line" = rmid,
+                              tabledata "BET FN Sales Zone" = r,
+                              tabledata "BET FN Season" = r,
+                              tabledata "Customer" = r,
+                              tabledata "Item" = r,
+                              tabledata "Item Reference" = r,
+                              tabledata "Posted Whse. Shipment Header" = r,
+                              tabledata "Posted Whse. Shipment Line" = r,
+                              tabledata "Sales Header" = ri,
+                              tabledata "Sales Header Archive" = r,
+                              tabledata "Sales Line" = r,
+                              tabledata "Sales Line Archive" = r,
+                              tabledata "Sales Shipment Line" = r;
 
     trigger OnRun()
     var

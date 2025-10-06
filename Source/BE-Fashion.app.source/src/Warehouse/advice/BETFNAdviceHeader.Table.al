@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [advice]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,9 @@ table 5079418 "BET FN Advice Header"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Advice Line" = rmd,
+                      tabledata "BET FN Fashion Setup" = r,
+                      tabledata "Vendor" = r;
 
     fields
     {

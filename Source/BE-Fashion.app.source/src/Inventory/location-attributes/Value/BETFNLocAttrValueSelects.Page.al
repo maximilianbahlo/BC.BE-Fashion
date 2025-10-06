@@ -1,4 +1,4 @@
-page 5079397 "BET FN Loc Attr Value Selects"
+﻿page 5079397 "BET FN Loc Attr Value Selects"
 {
     Caption = 'Location Attribute Values';
     DelayedInsert = true;
@@ -8,6 +8,9 @@ page 5079397 "BET FN Loc Attr Value Selects"
     SourceTableTemporary = true;
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Loc Attr Value" = rid,
+                      tabledata "BET FN Loc Attr Value Mapping" = rmid,
+                      tabledata "BET FN Location Attribute" = r;
 
     layout
     {

@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// 
 /// Modules: [scancheck] [pmde]
 /// </summary>
@@ -10,6 +10,11 @@ table 5407679 "BET FN Scan Check Line"
     DrillDownPageId = "BET FN MDE Whse Rec Scan Stat";
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Colours Assigned" = r,
+                      tabledata "BET FN Scan Check Line" = rm,
+                      tabledata "Item" = r,
+                      tabledata "Item Reference" = r,
+                      tabledata "Item Variant" = r;
 
     fields
     {

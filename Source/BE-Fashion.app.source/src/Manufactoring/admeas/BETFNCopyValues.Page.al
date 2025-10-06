@@ -1,14 +1,15 @@
-/// <summary>
+﻿/// <summary>
 /// [admeas]
 /// Modules: 
 /// </summary>
 page 5138704 "BET FN Copy Values"
 {
-    Caption = 'Coyp Values';
+    Caption = 'Copy Values';
     PageType = Card;
     UsageCategory = None;
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Admeas Col Tmplt Ln" = r;
 
     layout
     {

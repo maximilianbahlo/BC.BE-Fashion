@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [gratification]
 /// Modules: 
 /// </summary>
@@ -10,6 +10,12 @@ report 5079246 "BET FN Create Grat Ent"
     Caption = 'Create Gratification Entry';
     ProcessingOnly = true;
     Extensible = true;
+    Permissions = tabledata "BET FN Gratification Dtl Lns" = ri,
+                      tabledata "BET FN Gratification Entry" = r,
+                      tabledata "BET FN Gratification Header" = r,
+                      tabledata "BET FN Gratification Line" = rid,
+                      tabledata "Value Entry" = r,
+                      tabledata Contact = r;
 
     dataset
     {

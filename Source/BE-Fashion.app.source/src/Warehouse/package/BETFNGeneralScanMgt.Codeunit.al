@@ -1,10 +1,20 @@
-/// <summary>
+﻿/// <summary>
 /// [package]
 /// Modules: 
 /// </summary>
 codeunit 5407507 "BET FN General Scan Mgt"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Identification Card" = r,
+                      tabledata "BET FN Package Header" = rim,
+                      tabledata "BET FN Package Line" = rmid,
+                      tabledata "BET FN Shipping Unit" = r,
+                      tabledata "Item" = r,
+                      tabledata "Item Reference" = r,
+                      tabledata "Reservation Entry" = r,
+                      tabledata "Sales Header" = r,
+                      tabledata "Warehouse Shipment Header" = r,
+                      tabledata "Warehouse Shipment Line" = rm;
 
     var
         IsManualPackage_G: Boolean;

@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [collective-invoice]
 /// Modules: 
 /// </summary>
@@ -17,6 +17,12 @@ report 5407830 "BET FN Collective Invoice List"
 
     Caption = 'Collective Invoice List';
     PreviewMode = PrintLayout;
+    Permissions = tabledata "BET FN EDI Setup" = r,
+                      tabledata "BET FN Collective Inv Lt Hdr" = r,
+                      tabledata "BET FN Collective Inv Lt Ln" = r,
+                      tabledata "Company Information" = r,
+                      tabledata "General Ledger Setup" = r,
+                      tabledata Customer = r;
 
     dataset
     {

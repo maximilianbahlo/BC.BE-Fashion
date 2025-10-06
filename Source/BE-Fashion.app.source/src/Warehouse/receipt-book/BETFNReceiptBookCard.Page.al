@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [receipt-book]
 /// Modules: 
 /// </summary>
@@ -11,6 +11,7 @@ page 5079393 "BET FN Receipt Book Card"
     SourceTable = "BET FN Receipt Book";
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Receipt Book" = r;
 
     layout
     {

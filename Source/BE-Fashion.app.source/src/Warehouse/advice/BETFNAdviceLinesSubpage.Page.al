@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [advice]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,7 @@ page 5232558 "BET FN Advice Lines Subpage"
     SourceTable = "BET FN Advice Line";
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Advice Header" = r;
 
     layout
     {

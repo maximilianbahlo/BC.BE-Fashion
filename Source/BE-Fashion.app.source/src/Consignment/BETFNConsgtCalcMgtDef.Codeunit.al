@@ -1,9 +1,10 @@
-/// <summary>
+﻿/// <summary>
 /// Codeunit BET FN Consgt Calc Mgt Def (ID 5079328).
 /// </summary>
 codeunit 5079328 "BET FN Consgt Calc Mgt Def"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Fashion Setup" = r;
 
     /// <summary>
     /// CalcVendorConsignmentCondition.

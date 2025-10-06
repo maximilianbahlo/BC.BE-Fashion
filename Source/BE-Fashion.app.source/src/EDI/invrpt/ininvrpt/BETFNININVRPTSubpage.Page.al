@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [edi]
 /// Modules: 
 /// </summary>
@@ -14,6 +14,7 @@ page 5079473 "BET FN IN INVRPT Subpage"
     SourceTable = "BET FN IN INVRPT Line";
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN IN INVRPT Line" = r;
 
     layout
     {

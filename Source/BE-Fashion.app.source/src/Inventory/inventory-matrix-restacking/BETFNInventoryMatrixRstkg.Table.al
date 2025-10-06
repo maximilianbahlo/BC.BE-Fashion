@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [inventory-matrix-restacking]
 /// Modules: 
 /// </summary>
@@ -10,6 +10,8 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Inventory Rstkg Lns" = r,
+                      tabledata "BET FN Regd Invt Rstkg Lns" = r;
 
     fields
     {

@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [fn-core]
 /// Modules: 
 /// </summary>
@@ -10,6 +10,9 @@ table 5138671 "BET FN Colour Position"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Colour Position" = rid,
+                      tabledata "BET FN Colour Position Text" = rid,
+                      tabledata "Item" = r;
 
     fields
     {

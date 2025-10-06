@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// 
 /// 
 /// Modules: [planning]
@@ -14,6 +14,7 @@ page 5407584 "BET FN Plan Doc Lvl Layout"
     InsertAllowed = false;
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Planning Document" = rm;
 
     layout
     {

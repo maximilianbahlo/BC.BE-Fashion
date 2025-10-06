@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [item-distribution-purchase]
 /// Modules: 
 /// </summary>
@@ -15,6 +15,10 @@ page 5079311 "BET FN Item Distribution Lines"
     SourceTableView = sorting("Allocation Type", "Distribution No.", "Line No.", "Line Type");
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Distribution Line Purch" = r,
+                      tabledata "BET FN Size Runs Assigned" = r,
+                      tabledata "BET FN Sizes Assigned" = r,
+                      tabledata "Location" = r;
 
     layout
     {

@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [admeas]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,9 @@ table 5138691 "BET FN Admeasurement Scale Txt"
     DrillDownPageId = "BET FN Admeasurement Scale Txt";
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Admeasurement Scale Txt" = rid,
+                      tabledata "Comment Line" = rid,
+                      tabledata "Item" = r;
 
     fields
     {

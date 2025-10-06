@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [item-distribution-purchase]
 /// Modules: 
 /// </summary>
@@ -11,6 +11,12 @@ table 5079314 "BET FN Shop Class Assgd"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN Shop Class Assgd" = rmid,
+                      tabledata "BET FN Shop Classification" = r,
+                      tabledata "Item Category" = r,
+                      tabledata "Location" = r,
+                      tabledata "Value Entry" = r;
 
     fields
     {

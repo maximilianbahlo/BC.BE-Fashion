@@ -1,4 +1,4 @@
-namespace BeTerna.Fashion.Inventory.Lot;
+﻿namespace BeTerna.Fashion.Inventory.Lot;
 
 using BeTerna.Fashion.Inventory.Lot;
 using BeTerna.Fashion.Inventory.Lot.Document;
@@ -9,6 +9,14 @@ using Microsoft.Inventory.Item;
 codeunit 5232700 "Default Lot Helper"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN Lot Detail Line" = rid,
+                      tabledata "BET FN Lot Header" = ri,
+                      tabledata "BET FN Size Runs Total" = r,
+                      tabledata "BET FN Sizes Assigned" = rid,
+                      tabledata "Default Lot Detail Line" = rmid,
+                      tabledata "Default Lot Header" = r,
+                      tabledata "Item Variant" = r;
 
     /// <summary>
     /// Checks if there are any default lot detail lines associated with the given lot header.

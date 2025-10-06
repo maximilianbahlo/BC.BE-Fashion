@@ -5,6 +5,7 @@
 codeunit 5232562 "BET FN Sales Info Pane FN Mgt"
 {
     Access = Public;
+    Permissions = tabledata Item = r;
 
     /// <summary>
     /// GetItem.

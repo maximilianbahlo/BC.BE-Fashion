@@ -2,6 +2,11 @@ query 5594135 "BET FN EDS Purch. Orders"
 {
     // version FN,EDS
     Access = Public;
+    Permissions = tabledata "Purchase Line" = r,
+                  tabledata Item = r,
+                  tabledata "BET FN Colours Assigned" = r,
+                  tabledata Location = r,
+                  tabledata "Item Category" = r;
 
     elements
     {

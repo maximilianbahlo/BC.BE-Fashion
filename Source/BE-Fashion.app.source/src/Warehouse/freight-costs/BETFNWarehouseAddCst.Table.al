@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [freight-costs]
 /// Modules: 
 /// </summary>
@@ -10,6 +10,7 @@ table 5079269 "BET FN Warehouse Add Cst"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "Resource" = r;
 
     fields
     {

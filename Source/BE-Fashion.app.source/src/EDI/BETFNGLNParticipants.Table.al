@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [edi]
 /// Modules: 
 /// </summary>
@@ -11,6 +11,10 @@ table 5407702 "BET FN GLN Participants"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "Customer" = r,
+                      tabledata "Location" = r,
+                      tabledata "Ship-to Address" = r,
+                      tabledata "Vendor" = r;
 
     fields
     {

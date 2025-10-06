@@ -629,6 +629,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                 var
                     BETFNProcessChainHeader: Record "BET FN Process Chain Header";
                 begin
+#pragma warning disable LC0068 // TODO: - refactor Code in PageExtension                    
                     // [licensing]
                     CheckLicence();
 
@@ -643,6 +644,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                     end;
                     Commit();
                     Page.RunModal(Page::"BET FN Process Chain List", BETFNProcessChainHeader);
+#pragma warning restore LC0068 // TODO: - refactor Code in PageExtension                    
                 end;
             }
 
@@ -873,6 +875,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
         BETFNProvidingSetup: Record "BET FN Providing Setup";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
+#pragma warning disable LC0068 // TODO: - refactor Code in PageExtension        
         ShowAllColours := true;
         if not BETFNProvidingSetup.Get() then
             Clear(BETFNProvidingSetup);
@@ -886,6 +889,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
             UseAssignedColours := true
         else
             UseAssignedColours := false;
+#pragma warning restore LC0068 // TODO: - refactor Code in PageExtension            
     end;
 
     var

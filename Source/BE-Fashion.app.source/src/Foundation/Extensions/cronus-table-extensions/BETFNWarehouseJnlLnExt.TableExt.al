@@ -34,7 +34,9 @@ tableextension 5232683 "BET FN Warehouse Jnl Ln Ext" extends "Warehouse Journal 
             begin
                 // Fashion WHS...
                 if "BET FN EAN" <> '' then begin
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
                     if EAN_LT.Get("BET FN EAN") then begin
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
                         Validate("Item No.", EAN_LT."Item No.");
                         Validate("Variant Code", EAN_LT."Variant Code");
                     end;
@@ -59,7 +61,9 @@ tableextension 5232683 "BET FN Warehouse Jnl Ln Ext" extends "Warehouse Journal 
                     ItemReference.BETFNSetGTINReferenceTypeFilter();
                     ItemReference.SetRange("Reference No.", Rec."BET FN GTIN");
 
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
                     if ItemReference.FindFirst() then begin
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
                         Rec.Validate("Item No.", ItemReference."Item No.");
                         Rec.Validate("Variant Code", ItemReference."Variant Code");
                     end;
@@ -93,7 +97,9 @@ tableextension 5232683 "BET FN Warehouse Jnl Ln Ext" extends "Warehouse Journal 
             begin
                 // Fashion WHS...
                 if "Item No." <> '' then
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
                     Item_LT.Get("Item No.");
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
 
                 if Page.RunModal(0, Item_LT) = Action::LookupOK then
                     Validate("BET FN Item No 2", Item_LT."No. 2");
@@ -109,7 +115,9 @@ tableextension 5232683 "BET FN Warehouse Jnl Ln Ext" extends "Warehouse Journal 
                     Item_LT.Reset();
                     Item_LT.SetCurrentKey("No. 2");
                     Item_LT.SetRange("No. 2", "BET FN Item No 2");
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
                     if Item_LT.Find('-') and (Item_LT.Next() = 0) then
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
                         Validate("Item No.", Item_LT."No.")
                     else
                         Error(NoIsNotUniqueErr);

@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [edi]
 /// Modules: 
 /// </summary>
@@ -15,6 +15,7 @@ page 5079463 "BET FN OUT ORDERS List"
     SourceTable = "BET FN OUT ORDERS Header";
     UsageCategory = Lists;
     Extensible = true;
+    Permissions = tabledata "BET FN OUT ORDERS Header" = r;
 
     layout
     {

@@ -1,10 +1,28 @@
-/// <summary>
+﻿/// <summary>
 /// This codeunit contains generic helper functions related to setups and wizards.
 /// [fn-core] [helpers] [edi] [intercompany]
 /// </summary>
 codeunit 5079260 "BET FN Helpers - Setup"
 {
     Access = Public;
+    Permissions = tabledata "BET FN BE Warehouse Setup" = rm,
+                      tabledata "BET FN Commission Setup" = r,
+                      tabledata "BET FN EDI Setup" = rm,
+                      tabledata "BET FN Fashion Setup" = rm,
+                      tabledata "BET FN IN EDI Message Setup" = r,
+                      tabledata "BET FN Intercompany Setup" = rm,
+                      tabledata "BET FN Item Request Setup" = r,
+                      tabledata "BET FN PDM Setup" = r,
+                      tabledata "BET FN Planning Setup" = r,
+                      tabledata "BET FN Providing Setup" = r,
+                      tabledata "BET FN Quality Check Setup" = r,
+                      tabledata "Bin" = r,
+                      tabledata "Inventory Setup" = rm,
+                      tabledata "Item Journal Line" = rd,
+                      tabledata "Location" = rm,
+                      tabledata "Sales & Receivables Setup" = rm,
+                      tabledata "Warehouse Setup" = rm,
+                      tabledata "User Setup" = r;
 
     /// <summary>
     /// EnableLocationMandatory.

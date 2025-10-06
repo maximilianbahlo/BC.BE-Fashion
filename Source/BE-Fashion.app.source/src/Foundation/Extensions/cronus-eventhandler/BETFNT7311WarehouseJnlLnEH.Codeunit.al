@@ -1,10 +1,11 @@
-/// <summary>
+﻿/// <summary>
 /// Codeunit contains event subscribers for table 7311 "Warehouse Journal Line".
 /// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5407786 "BET FN T7311WarehouseJnlLnEH"
 {
     Access = Public;
+    Permissions = tabledata "Item" = r;
 
     [EventSubscriber(ObjectType::Table, Database::"Warehouse Journal Line", OnBeforeValidateEvent, "Whse. Document Type", false, false)]
     local procedure OnBeforeValidateWhseDocumentType(var Rec: Record "Warehouse Journal Line"; var xRec: Record "Warehouse Journal Line"; CurrFieldNo: Integer)

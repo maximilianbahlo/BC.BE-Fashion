@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// Table BET FN Standard Unit Cost (ID 5079356).
 /// </summary>
 table 5079356 "BET FN Standard Unit Cost"
@@ -12,8 +12,8 @@ table 5079356 "BET FN Standard Unit Cost"
     ObsoleteTag = '25.3';
     Access = Public;
     Extensible = true;
-
-
+    Permissions = tabledata "BET FN Standard Unit Cost" = r,
+                      tabledata "Item Variant" = r;
 
     fields
     {

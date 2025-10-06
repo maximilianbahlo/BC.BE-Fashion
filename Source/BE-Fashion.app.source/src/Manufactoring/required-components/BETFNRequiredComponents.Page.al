@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// 
 /// 
 /// Modules: [required-components]
@@ -15,6 +15,10 @@ page 5079485 "BET FN Required Components"
     SourceTable = "BET FN Required Components";
     UsageCategory = ReportsAndAnalysis;
     Extensible = true;
+    Permissions = tabledata "BET FN PDM Setup" = r,
+                      tabledata "BET FN Required Components" = rid,
+                      tabledata "Purchase Header" = rmi,
+                      tabledata "Purchase Line" = ri;
 
     layout
     {

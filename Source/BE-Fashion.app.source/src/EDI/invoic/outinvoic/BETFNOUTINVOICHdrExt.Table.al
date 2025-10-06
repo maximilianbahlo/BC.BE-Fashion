@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [edi]
 /// Modules: 
 /// </summary>
@@ -11,6 +11,7 @@ table 5079497 "BET FN OUT INVOIC Hdr Ext"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN OUT INVOIC Header" = r;
 
     fields
     {

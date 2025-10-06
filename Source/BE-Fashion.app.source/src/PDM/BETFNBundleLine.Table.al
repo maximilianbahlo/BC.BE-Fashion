@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [pdm]
 /// Modules: 
 /// </summary>
@@ -10,6 +10,14 @@ table 5138700 "BET FN Bundle Line"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Bundle Line" = rmi,
+                      tabledata "BET FN Colours Assigned" = r,
+                      tabledata "BET FN Size Runs Assigned" = r,
+                      tabledata "BET FN Size Runs Total" = r,
+                      tabledata "BET FN Sizes Assigned" = r,
+                      tabledata "BOM Component" = rid,
+                      tabledata "Item" = r,
+                      tabledata "Item Variant" = r;
 
     fields
     {

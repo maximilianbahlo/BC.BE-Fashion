@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [scanpage]
 /// Modules: 
 /// </summary>
@@ -8,6 +8,8 @@ page 5407508 "BET FN Scanpage Create Package"
     PageType = CardPart;
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Package Header" = r,
+                      tabledata "Warehouse Shipment Header" = r;
 
     layout
     {

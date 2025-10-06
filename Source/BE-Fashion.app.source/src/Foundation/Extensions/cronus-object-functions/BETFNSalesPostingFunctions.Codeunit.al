@@ -1,17 +1,26 @@
-/// <summary>
+﻿/// <summary>
 /// [cronus-object-functions]
 /// Modules: 
 /// </summary>
 codeunit 5079437 "BET FN Sales Posting Functions"
 {
     Access = Public;
+    Permissions = tabledata "BET FN BE Warehouse Setup" = r,
+                              tabledata "BET FN Fashion Setup" = r,
+                              tabledata "Posted Whse. Shipment Header" = r,
+                              tabledata "Return Receipt Header" = rmd,
+                              tabledata "Return Receipt Line" = r,
+                              tabledata "Sales & Receivables Setup" = r,
+                              tabledata "Sales Cr.Memo Line" = r,
+                              tabledata "Sales Header" = rmi,
+                              tabledata "Sales Invoice Header" = r,
+                              tabledata "Sales Invoice Line" = r,
+                              tabledata "Sales Line" = r,
+                              tabledata "Sales Shipment Header" = rm,
+                              tabledata "Sales Shipment Line" = r;
 
     //                        - FillFNFieldsInInsertReturnReceiptLine_FN(), SetSuppressCommit_FN(), FillFNFieldsInInsertShipmentLine_FN()
 
-    Permissions =
-                    tabledata "Sales Shipment Header" = rm,
-                    tabledata "Return Receipt Header" = rm,
-                    tabledata "Return Receipt Line" = r;
 
 
     /// <summary>

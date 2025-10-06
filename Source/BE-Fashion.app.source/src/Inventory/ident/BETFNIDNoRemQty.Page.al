@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [ident]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,7 @@ page 5079234 "BET FN ID No Rem Qty"
     PageType = List;
     SourceTable = "Item Ledger Entry";
     Extensible = true;
+    Permissions = tabledata "Location" = r;
 
     layout
     {

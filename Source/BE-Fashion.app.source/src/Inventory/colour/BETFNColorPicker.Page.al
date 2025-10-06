@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// Page BET FN Color Picker (ID 5079337).
 /// </summary>
 page 5079337 "BET FN Color Picker"
@@ -8,6 +8,7 @@ page 5079337 "BET FN Color Picker"
     SourceTable = "BET FN Colour";
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Colour" = r;
 
     layout
     {

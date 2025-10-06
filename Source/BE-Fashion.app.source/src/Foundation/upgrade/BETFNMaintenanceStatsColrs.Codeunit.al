@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [fn-upgrade]
 /// Modules: 
 /// </summary>
@@ -6,6 +6,9 @@ codeunit 5079212 "BET FN Maintenance Stats Colrs"
 {
     // USC neues Farbdatenmodell
     Access = Public;
+    Permissions = tabledata "BET FN Colour" = r,
+                      tabledata "BET FN Colours Assigned" = rm,
+                      tabledata "Item Variant" = rm;
 
     trigger OnRun()
     begin

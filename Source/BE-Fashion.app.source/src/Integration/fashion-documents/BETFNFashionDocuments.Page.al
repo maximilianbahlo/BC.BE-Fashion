@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// This page displays a list of all fashion documents.
 /// 
 /// Modules: [fashion-documents]
@@ -19,6 +19,7 @@ page 5138707 "BET FN Fashion Documents"
     PromotedActionCategories = 'New,Process,Report,Attachment';
     SourceTable = "BET FN Fashion Document";
     Extensible = true;
+    Permissions = tabledata "BET FN Fashion Doc Src Tabs" = r;
 
     layout
     {

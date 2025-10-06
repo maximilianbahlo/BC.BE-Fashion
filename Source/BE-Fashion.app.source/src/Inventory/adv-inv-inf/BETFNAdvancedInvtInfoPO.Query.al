@@ -8,6 +8,7 @@ query 5407630 "BET FN Advanced Invt Info PO"
     Caption = 'Advanced Inv. Information Purchase Orders';
     Access = Public;
     OrderBy = ascending(Location_Code), ascending(Expected_Receipt_Date), ascending(Order_Type_variable), ascending(Document_No);
+    Permissions = tabledata "Purchase Line" = r;
 
     elements
     {

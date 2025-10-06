@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [activities]
 /// Modules: 
 /// </summary>
@@ -9,6 +9,7 @@ page 5232619 "BET FN PDM Activities"
     PageType = CardPart;
     SourceTable = "BET FN PDM Cue";
     Extensible = true;
+    Permissions = tabledata "User Setup" = r;
     ApplicationArea = All;
 
     layout

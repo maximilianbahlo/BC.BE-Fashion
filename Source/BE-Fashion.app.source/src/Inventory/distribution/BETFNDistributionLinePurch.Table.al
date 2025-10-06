@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [distribution]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,8 @@ table 5079310 "BET FN Distribution Line Purch"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Distribution Hdr Purch" = r,
+                      tabledata "BET FN Distribution Line Purch" = r;
 
     fields
     {

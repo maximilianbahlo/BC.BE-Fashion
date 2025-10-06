@@ -1,10 +1,15 @@
-/// <summary>
+﻿/// <summary>
 /// [gratification]
 /// Modules: 
 /// </summary>
 codeunit 5079246 "BET FN Gratification Mgt"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Gratification" = r,
+                      tabledata "BET FN Gratification Dtl Lns" = rm,
+                      tabledata "BET FN Gratification Entry" = r,
+                      tabledata "BET FN Gratification Header" = rm,
+                      tabledata "BET FN Gratification Line" = rm;
 
     procedure ReleaseGratificationDoc(var GratificationHeader_PT: Record "BET FN Gratification Header")
     var

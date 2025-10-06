@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [analysis-view]
 /// Modules: 
 /// </summary>
@@ -8,6 +8,8 @@ table 5079341 "BET FN Fashion Ansis View Txt"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Fashion Analy View Ent" = r,
+                      tabledata "Field" = r;
 
     fields
     {

@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// 
 /// 
 /// Modules: [stocktaking]
@@ -10,6 +10,8 @@ report 5079386 "BET FN Create Stock Shlfs"
     Caption = 'Create Stocktaking Shelfs';
     ProcessingOnly = true;
     Extensible = true;
+    Permissions = tabledata "BET FN Stock Shlf Prot Hdr" = r,
+                      tabledata "BET FN Stock Shlf Prot Ln" = ri;
 
     dataset
     {

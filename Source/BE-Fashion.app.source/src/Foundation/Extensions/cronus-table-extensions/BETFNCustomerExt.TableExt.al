@@ -39,6 +39,7 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
             var
                 Location: Record Location;
             begin
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension                
                 if CurrFieldNo = FieldNo("BET FN Transfer Cust Loc Code") then
                     Validate("BET FN Transfer Customer", "BET FN Transfer Cust Loc Code" <> '');
 
@@ -48,6 +49,7 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
                         Location.Modify();
                     end;
 
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
             end;
         }
         #region [customer-structure]
@@ -61,6 +63,7 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
                 ShipToAddress_LT: Record "Ship-to Address";
                 CustomerStructureMgt_LC: Codeunit "BET FN Customer Structure Mgt";
             begin
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension                
                 if "BET FN Is Head Establishment" then
                     if "BET FN Head Establishment No" = '' then
                         "BET FN Head Establishment No" := "No."
@@ -78,6 +81,7 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
                     if not ShipToAddress_LT.IsEmpty() then
                         CustomerStructureMgt_LC.SetDCAddress(Rec);
                 end;
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension                
             end;
         }
         field(5079248; "BET FN Is Organization Unit"; Boolean)
@@ -105,7 +109,9 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
                     ShipToAddress_LT.Reset();
                     ShipToAddress_LT.SetRange("Customer No.", "BET FN Organization Unit No");
                     ShipToAddress_LT.SetRange("BET FN Distribution Center", true);
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
                     if not ShipToAddress_LT.IsEmpty() then
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
                         CustomerStructureMgt_LC.SetDCAddress(Rec);
                 end;
             end;
@@ -202,6 +208,7 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
                 CustomerStructureMgt_LC: Codeunit "BET FN Customer Structure Mgt";
                 CustomerMustNotBeHeadEstablishmentErr: Label 'Customer %1 is head establishment for %2 and must not get a head establishment.', Comment = '%1, %2';
             begin
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
                 if "BET FN Head Establishment No" <> '' then begin
                     Customer_LT.Reset();
                     Customer_LT.SetRange("BET FN Head Establishment No", "No.");
@@ -216,6 +223,7 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
                 if Customer_LT.Get("BET FN Head Establishment No") then // if No is empty
                     if Customer_LT."BET FN Is Organization Unit" and (Customer_LT."BET FN Organization Unit No" <> '') then
                         Validate("BET FN Organization Unit No", Customer_LT."BET FN Organization Unit No");
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension                                                
             end;
         }
         #endregion [customer-structure]

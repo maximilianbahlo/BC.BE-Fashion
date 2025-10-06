@@ -28,6 +28,7 @@ pageextension 5079217 "BET FN Source Documents Ext" extends "Source Documents"
                     TransHeader: Record "Transfer Header";
                     PageManagement: Codeunit "Page Management";
                 begin
+#pragma warning disable LC0068 // TODO: - refactor Code in PageExtension                    
                     case Rec."Source Document" of
                         Rec."Source Document"::"Purchase Order":
                             begin
@@ -73,6 +74,7 @@ pageextension 5079217 "BET FN Source Documents Ext" extends "Source Documents"
                                 exit;
                             end;
                     end;
+#pragma warning restore LC0068 // TODO: - refactor Code in PageExtension                      
                 end;
             }
         }

@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [be-warehouse]
 /// Modules: 
 /// </summary>
@@ -10,6 +10,7 @@ table 5232650 "BET FN BE Warehouse Setup"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "Bin" = r;
 
     fields
     {

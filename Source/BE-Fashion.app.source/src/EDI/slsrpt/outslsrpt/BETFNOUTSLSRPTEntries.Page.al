@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [edi]
 /// Modules: 
 /// </summary>
@@ -11,6 +11,7 @@ page 5407766 "BET FN OUT SLSRPT Entries"
     PageType = List;
     SourceTable = "BET FN EDI Export Entry";
     Extensible = true;
+    Permissions = tabledata "BET FN EDI Export Entry" = r;
 
     layout
     {

@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [fn-reports]
 /// Modules: 
 /// </summary>
@@ -13,6 +13,15 @@ report 5079233 "BET FN Warehouse Pstd Rcpt FN"
     RDLCLayout = 'layout/WhsePostedReceiptFN.rdlc';
     Caption = 'Warehouse Posted Receipt';
     Extensible = true;
+    Permissions = tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN Print Matrix Cntr Ent" = rd,
+                      tabledata "BET FN Print Matrix Container" = rd,
+                      tabledata "BET FN Sizes Assigned" = r,
+                      tabledata "Item" = r,
+                      tabledata "Posted Whse. Receipt Header" = r,
+                      tabledata "Posted Whse. Receipt Line" = r,
+                      tabledata "Warehouse Comment Line" = r,
+                      tabledata "Tenant Media" = rd;
 
     dataset
     {

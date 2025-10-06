@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [advice]
 /// Modules: 
 /// </summary>
@@ -11,6 +11,13 @@ report 5079201 "BET FN Get Source Advices"
     ProcessingOnly = true;
     UsageCategory = None;
     Extensible = true;
+    Permissions = tabledata "Location" = r,
+                      tabledata "Warehouse Receipt Header" = rm,
+                      tabledata "Warehouse Receipt Line" = r,
+                      tabledata "Warehouse Setup" = r,
+                      tabledata "Warehouse Request" = r,
+                      tabledata "BET FN Advice Header" = r,
+                      tabledata "BET FN Advice Line" = r;
 
     dataset
     {

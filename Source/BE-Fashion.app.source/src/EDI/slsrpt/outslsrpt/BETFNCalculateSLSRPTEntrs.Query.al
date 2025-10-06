@@ -5,6 +5,7 @@
 query 5407704 "BET FN Calculate SLSRPT Entrs"
 {
     Access = Public;
+    Permissions = tabledata "BET FN EDI Export Entry" = r;
 
     elements
     {

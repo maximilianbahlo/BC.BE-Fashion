@@ -7,6 +7,7 @@ report 5594103 "BET FN Pull Back Get Locations"
     Caption = 'Get Locations';
     ProcessingOnly = true;
     Extensible = true;
+    Permissions = tabledata Location = r;
 
     dataset
     {

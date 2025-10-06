@@ -1,10 +1,32 @@
-/// <summary>
+﻿/// <summary>
 /// [replenishment]
 /// Modules: 
 /// </summary>
 codeunit 5079327 "BET FN Replenishment Mgt"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Colours Assigned" = rm,
+                      tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN Keep In Stock Qties" = r,
+                      tabledata "BET FN Location Group" = r,
+                      tabledata "BET FN NOS Correction Factor" = rd,
+                      tabledata "BET FN NOS Sales Ent To Rplnsh" = rmi,
+                      tabledata "BET FN Replenishment Header" = rm,
+                      tabledata "BET FN Replenishment Line" = rmid,
+                      tabledata "BET FN Replenishment Locations" = rd,
+                      tabledata "BET FN Sizes Assigned" = r,
+                      tabledata "Customer" = r,
+                      tabledata "Item" = r,
+                      tabledata "Item Ledger Entry" = r,
+                      tabledata "Item Variant" = r,
+                      tabledata "Location" = r,
+                      tabledata "Purchase Header" = rim,
+                      tabledata "Purchase Line" = rmi,
+                      tabledata "Sales Header" = rmi,
+                      tabledata "Sales Line" = rmi,
+                      tabledata "Transfer Header" = rim,
+                      tabledata "Transfer Line" = rmi,
+                      tabledata "Value Entry" = r;
 
     trigger OnRun()
     var
@@ -1742,7 +1764,7 @@ codeunit 5079327 "BET FN Replenishment Mgt"
     local procedure OnBeforeCalcOutstQty_CalcSalesOrderQtyForTransferCust(var SalesLine: Record "Sales Line"; BETFNReplenishmentLine: Record "BET FN Replenishment Line"; Location: Record Location; Customer: Record Customer)
     begin
     end;
-    
+
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckIfLinesExists(ReplenishmentHeader_PT: Record "BET FN Replenishment Header"; var IsHandled: Boolean)
     begin

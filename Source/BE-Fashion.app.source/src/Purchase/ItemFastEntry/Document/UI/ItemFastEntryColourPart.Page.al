@@ -10,6 +10,7 @@ page 5079396 "Item Fast Entry Colour Part"
     Caption = 'BET FN Item Fast Entry Colour Part';
     SourceTableTemporary = true;
     SourceTableView = sorting("Primary Key", "Colour Code", "Size Run Sorting Key") order(ascending);
+    Permissions = tabledata Vendor = r;
 
     layout
     {

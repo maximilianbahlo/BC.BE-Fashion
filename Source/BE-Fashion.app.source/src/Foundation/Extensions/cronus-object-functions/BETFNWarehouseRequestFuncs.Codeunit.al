@@ -1,10 +1,11 @@
-/// <summary>
+﻿/// <summary>
 /// [cronus-object-functions]
 /// Modules: 
 /// </summary>
 codeunit 5079414 "BET FN Warehouse Request Funcs"
 {
     Access = Public;
+    Permissions = tabledata "Warehouse Request" = rd;
 
     /// <summary>
     /// InsertCurrencyCodeFromPurchHeader.

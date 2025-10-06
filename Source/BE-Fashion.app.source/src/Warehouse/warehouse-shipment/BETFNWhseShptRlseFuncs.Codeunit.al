@@ -1,10 +1,18 @@
-/// <summary>
+﻿/// <summary>
 /// [warehouse-shipment]
 /// Modules: [pmde] 
 /// </summary>
 codeunit 5138677 "BET FN Whse Shpt Rlse Funcs"
 {
     Access = Public;
+    Permissions = tabledata "BET FN EDI Export Handler" = r,
+                      tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN Package Header" = r,
+                      tabledata "Customer" = r,
+                      tabledata "Sales & Receivables Setup" = r,
+                      tabledata "Warehouse Shipment Header" = rm,
+                      tabledata "Warehouse Shipment Line" = rm,
+                      tabledata "Whse. Pick Request" = rd;
 
     /// <summary>
     /// CheckCreditLimit_FN.

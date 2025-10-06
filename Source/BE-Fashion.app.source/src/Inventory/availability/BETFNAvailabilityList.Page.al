@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// 
 /// 
 /// Modules: [availability]
@@ -13,6 +13,7 @@ page 5232537 "BET FN Availability List"
     SourceTableView = sorting("Line No.");
     UsageCategory = ReportsAndAnalysis;
     Extensible = true;
+    Permissions = tabledata "BET FN Availability Matrix Ln" = r;
 
     layout
     {

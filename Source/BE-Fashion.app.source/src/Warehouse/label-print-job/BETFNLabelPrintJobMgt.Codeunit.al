@@ -1,10 +1,37 @@
-/// <summary>
+﻿/// <summary>
 /// [label-print-job]
 /// Modules: 
 /// </summary>
 codeunit 5079245 "BET FN Label Print Job Mgt"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Colours Assigned" = r,
+                      tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN Label Print Job Header" = rimd,
+                      tabledata "BET FN Label Print Job Line" = rim,
+                      tabledata "BET FN Label Print Job Trkg Ln" = ri,
+                      tabledata "BET FN Label Prt Job Item Fltr" = r,
+                      tabledata "BET FN Label Type" = r,
+                      tabledata "BET FN Mob Storemanager Setup" = r,
+                      tabledata "BET FN Posted Price Mgt Header" = r,
+                      tabledata "BET FN Price Mgt Detail Line" = r,
+                      tabledata "BET FN Price Mgt Header" = r,
+                      tabledata "BET FN Price Notif. Entry" = rm,
+                      tabledata "BET FN Sizes Assigned" = r,
+                      tabledata "Customer Price Group" = r,
+                      tabledata "Item" = r,
+                      tabledata "Item Entry Relation" = r,
+                      tabledata "Item Ledger Entry" = r,
+                      tabledata "Item Reference" = r,
+                      tabledata "Item Variant" = r,
+                      tabledata "Location" = r,
+                      tabledata "Posted Whse. Receipt Line" = r,
+                      tabledata "Purchase Line" = r,
+                      tabledata "Reservation Entry" = r,
+                      tabledata "Sales Line" = rd,
+                      tabledata "User Setup" = r,
+                      tabledata "Warehouse Receipt Line" = r,
+                      tabledata "Warehouse Shipment Line" = r;
 
     // Calls
 

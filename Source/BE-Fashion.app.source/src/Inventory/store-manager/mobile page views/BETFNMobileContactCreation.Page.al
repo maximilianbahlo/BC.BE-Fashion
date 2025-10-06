@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [store-manager]
 /// Modules: 
 /// </summary>
@@ -11,6 +11,7 @@ page 5232731 "BET FN Mobile Contact Creation"
     DeleteAllowed = true;
     Caption = 'New Contact';
     Extensible = true;
+    Permissions = tabledata "Warehouse Employee" = r;
 
     layout
     {

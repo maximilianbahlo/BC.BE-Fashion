@@ -1,7 +1,14 @@
-codeunit 5232622 "BET FN OUT INVOIC EDI Msg." implements "BET FN OUT EDI Message"
+﻿codeunit 5232622 "BET FN OUT INVOIC EDI Msg." implements "BET FN OUT EDI Message"
 {
     Access = Internal;
     TableNo = "BET FN EDI Export Handler";
+    Permissions = tabledata "BET FN EDI Error Codes Setup" = r,
+                      tabledata "BET FN EDI Export Handler" = rm,
+                      tabledata "BET FN EDI Partner" = r,
+                      tabledata "BET FN EDI Setup" = r,
+                      tabledata "BET FN OUT INVOIC Header" = rm,
+                      tabledata "Sales Cr.Memo Header" = r,
+                      tabledata "Sales Invoice Header" = r;
 
     trigger OnRun()
     begin

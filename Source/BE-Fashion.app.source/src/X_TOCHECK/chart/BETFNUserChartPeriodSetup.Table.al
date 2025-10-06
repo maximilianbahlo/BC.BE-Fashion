@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [chart]
 /// Modules: 
 /// </summary>
@@ -9,6 +9,7 @@ table 5407512 "BET FN User Chart Period Setup"
     Caption = 'User Chart Period Setup';
     DataClassification = CustomerContent;
     Extensible = true;
+    Permissions = tabledata "Business Chart Buffer" = r;
 
     fields
     {

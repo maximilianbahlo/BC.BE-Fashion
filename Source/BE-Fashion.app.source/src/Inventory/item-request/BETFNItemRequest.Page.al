@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [item-request]
 /// Modules: 
 /// </summary>
@@ -10,6 +10,10 @@ page 5232591 "BET FN Item Request"
     ApplicationArea = All;
     UsageCategory = None;
     Extensible = true;
+    Permissions = tabledata "BET FN Item Request Head Arch" = r,
+                      tabledata "BET FN Item Request Setup" = r,
+                      tabledata "BET FN Trans Order Rejection" = r,
+                      tabledata "Matches" = r;
 
     layout
     {

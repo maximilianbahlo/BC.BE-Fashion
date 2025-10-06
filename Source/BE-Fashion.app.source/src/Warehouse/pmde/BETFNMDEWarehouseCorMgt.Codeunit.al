@@ -1,10 +1,22 @@
-/// <summary>
+﻿/// <summary>
 /// [pmde]
 /// Modules:
 /// </summary>
 codeunit 5407679 "BET FN MDE Warehouse Cor Mgt"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN Logistic Correction Hdr" = r,
+                      tabledata "BET FN Logistic Correction Ln" = rm,
+                      tabledata "BET FN MDE Process" = rmid,
+                      tabledata "Bin" = r,
+                      tabledata "Item" = r,
+                      tabledata "Item Reference" = r,
+                      tabledata "Item Tracking Code" = r,
+                      tabledata "Item Variant" = r,
+                      tabledata "Location" = r,
+                      tabledata "Reason Code" = r,
+                      tabledata "Warehouse Employee" = r;
 
     /// <summary>
     /// InitMDEWarehouseCorrection.

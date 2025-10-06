@@ -1,10 +1,25 @@
-/// <summary>
+﻿/// <summary>
 /// [edi]
 /// Modules: 
 /// </summary>
 codeunit 5407709 "BET FN EDI Partner Mgt"
 {
     Access = Public;
+    Permissions = tabledata "BET FN EDI Partner" = rm,
+                      tabledata "BET FN EDI Partner IN Ord Typ" = rid,
+                      tabledata "BET FN EDI Partner Order Type" = rid,
+                      tabledata "BET FN EDI Partner Season Conv" = rid,
+                      tabledata "BET FN EDI Ptnr INVRPT Doc Typ" = rid,
+                      tabledata "BET FN EDI Ptnr ItemHrchyConv" = rid,
+                      tabledata "BET FN EDI Ptnr ProdGrConv" = rid,
+#pragma warning disable AL0432
+                      tabledata "BET FN EDI Ptnr ItemHrchy Conv" = rid,
+                      tabledata "BET FN EDI Ptnr Prod Gr Conv" = rid,
+#pragma warning restore AL0432
+                      tabledata "Customer" = r,
+                      tabledata "Item" = r,
+                      tabledata "Location" = r,
+                      tabledata "Vendor" = r;
 
     procedure GetEDIPartnerSeason(EDIPartnerCode_P: Code[10]; SeasonCodeInternal_P: Code[10]): Text[30]
     var

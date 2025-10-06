@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [fn-core]
 /// Modules:  [inventory-valuation]
 /// </summary>
@@ -11,6 +11,7 @@ page 5079243 "BET FN Division"
     SourceTable = "BET FN Division";
     UsageCategory = Lists;
     Extensible = true;
+    Permissions = tabledata "BET FN Division" = r;
 
     layout
     {

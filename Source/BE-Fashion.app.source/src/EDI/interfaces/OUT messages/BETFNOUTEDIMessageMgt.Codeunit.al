@@ -1,6 +1,7 @@
-codeunit 5232566 "BET FN OUT EDI Message Mgt."
+﻿codeunit 5232566 "BET FN OUT EDI Message Mgt."
 {
     Access = Public;
+    Permissions = tabledata "BET FN IN EDI Message Setup" = r;
 
     procedure CheckSendEdiDocument(MessageName: Text[6]; SourceType: Integer; SourceSubtype: Integer; SourceNo: Code[20]; EDIDocumentType: Enum "BET FN EDI OUT Document Type"; IsManualCall: Boolean; CalledBy: Enum "BET FN EDI OUT Processing Type"; var ErrorText: Text): Boolean
     begin

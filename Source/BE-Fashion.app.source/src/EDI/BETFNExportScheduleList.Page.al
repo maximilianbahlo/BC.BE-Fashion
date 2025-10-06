@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [edi]
 /// Modules: 
 /// </summary>
@@ -12,6 +12,7 @@ page 5407764 "BET FN Export Schedule List"
     SourceTable = "BET FN Export Schedule";
     UsageCategory = Lists;
     Extensible = true;
+    Permissions = tabledata "BET FN Export Schedule" = r;
 
     layout
     {

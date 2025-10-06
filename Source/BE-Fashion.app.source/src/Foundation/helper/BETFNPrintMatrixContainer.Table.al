@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [helper]
 /// Modules: 
 /// </summary>
@@ -15,6 +15,7 @@ table 5079403 "BET FN Print Matrix Container"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Sizes Assigned" = r;
 
     fields
     {
@@ -146,7 +147,7 @@ table 5079403 "BET FN Print Matrix Container"
         {
             Caption = 'VAT Identifier';
         }
-        
+
         field(101; "Quantity 1"; Decimal)
         {
             BlankZero = true;

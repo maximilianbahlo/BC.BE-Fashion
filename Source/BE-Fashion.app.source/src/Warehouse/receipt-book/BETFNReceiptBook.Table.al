@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [receipt-book]
 /// Modules: 
 /// </summary>
@@ -13,6 +13,11 @@ table 5079390 "BET FN Receipt Book"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Advice Header" = r,
+                      tabledata "BET FN Fashion Setup" = r,
+                      tabledata "BET FN Receipt Book" = rm,
+                      tabledata "Purchase Header" = r,
+                      tabledata "Sales Header" = r;
 
     fields
     {

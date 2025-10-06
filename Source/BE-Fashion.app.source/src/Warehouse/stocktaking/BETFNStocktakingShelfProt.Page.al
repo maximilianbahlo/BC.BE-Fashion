@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// 
 /// 
 /// Modules: [stocktaking]
@@ -13,6 +13,7 @@ page 5079285 "BET FN Stocktaking Shelf Prot"
     UsageCategory = None;
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Stock Shlf Prot Hdr" = r;
 
     layout
     {

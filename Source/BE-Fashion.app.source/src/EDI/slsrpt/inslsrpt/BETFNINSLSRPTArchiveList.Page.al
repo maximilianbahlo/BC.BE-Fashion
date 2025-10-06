@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [edi]
 /// Modules: 
 /// </summary>
@@ -16,6 +16,9 @@ page 5407779 "BET FN IN SLSRPT Archive List"
     SourceTable = "BET FN IN SLSRPT Header Arch";
     UsageCategory = History;
     Extensible = true;
+    Permissions = tabledata "BET FN IN SLSRPT Header Arch" = r,
+                      tabledata "Sales Cr.Memo Header" = r,
+                      tabledata "Sales Invoice Header" = r;
 
     layout
     {

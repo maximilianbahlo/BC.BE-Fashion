@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [order-proposal]
 /// Modules: 
 /// </summary>
@@ -11,6 +11,7 @@ page 5232712 "BET FN Order Proposal Subpage"
     SourceTable = "BET FN Order Proposal Line";
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Order Proposal Line" = r;
 
     layout
     {

@@ -1,10 +1,15 @@
-page 5594063 "BET FN Whse. Cockpit Statistic"
+﻿page 5594063 "BET FN Whse. Cockpit Statistic"
 {
     Caption = 'Whse. Cockpit Statistics';
     Editable = false;
     PageType = CardPart;
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Package Line" = r,
+                      tabledata "BET FN Package Line Archive" = r,
+                      tabledata "Bin" = r,
+                      tabledata "Item Ledger Entry" = r,
+                      tabledata "Location" = r;
 
     layout
     {

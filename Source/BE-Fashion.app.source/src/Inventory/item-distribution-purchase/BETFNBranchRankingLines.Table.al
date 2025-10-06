@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [item-distribution-purchase]
 /// Modules: 
 /// </summary>
@@ -11,6 +11,7 @@ table 5079278 "BET FN Branch Ranking Lines"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    Permissions = tabledata "BET FN Branch Ranking Lines" = rm;
 
     fields
     {

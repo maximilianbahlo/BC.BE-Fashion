@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [pullback]
 /// </summary>
 page 5594108 "BET FN Pull Back Stat. Detail"
@@ -8,6 +8,9 @@ page 5594108 "BET FN Pull Back Stat. Detail"
     SourceTable = "BET FN Pull Back Scan Request";
     ApplicationArea = All;
     Extensible = true;
+    Permissions = tabledata "BET FN Pull Back Scan Request" = rmi,
+                      tabledata "BET FN Pull Back SKU per Loc." = r,
+                      tabledata "BET FN Pull Back Header" = r;
 
     layout
     {

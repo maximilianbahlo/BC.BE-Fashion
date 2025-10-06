@@ -1,4 +1,4 @@
-page 5138665 "BET FN Loc Attr Select Values"
+﻿page 5138665 "BET FN Loc Attr Select Values"
 {
     Caption = 'Select Location Attribute Value';
     DataCaptionExpression = '';
@@ -7,6 +7,7 @@ page 5138665 "BET FN Loc Attr Select Values"
     ApplicationArea = All;
     UsageCategory = None;
     Extensible = true;
+    Permissions = tabledata "BET FN Loc Attr Value" = r;
 
     layout
     {

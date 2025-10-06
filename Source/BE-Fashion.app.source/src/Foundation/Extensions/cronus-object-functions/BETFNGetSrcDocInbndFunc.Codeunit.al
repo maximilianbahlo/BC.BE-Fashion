@@ -1,10 +1,12 @@
-/// <summary>
+﻿/// <summary>
 /// [cronus-object-functions]
 /// Modules: [advice]
 /// </summary>
 codeunit 5138703 "BET FN Get Src Doc Inbnd Func"
 {
     Access = Public;
+    Permissions = tabledata "Warehouse Request" = r,
+                  tabledata "Warehouse Receipt Header" = rm;
 
     /// <summary>
     /// GetSingleInboundDoc_FN.
