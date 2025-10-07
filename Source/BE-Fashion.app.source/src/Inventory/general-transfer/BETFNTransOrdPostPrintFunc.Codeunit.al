@@ -33,7 +33,6 @@ codeunit 5138679 "BET FN TransOrd PostPrint Func"
         if TransHeader_PT."In-Transit Code" = '' then
             DefaultNumber_L := Selection_L::WithoutTransit
         else begin
-            CheckInventoryType_FN(TransHeader_PT);
             TransferLine_LT.SetRange("Document No.", TransHeader_PT."No.");
             if TransferLine_LT.Find('-') then
                 repeat
@@ -117,6 +116,7 @@ codeunit 5138679 "BET FN TransOrd PostPrint Func"
         end;
     end;
 
+    [Obsolete('#39897 - will be removed in the future', '26.5')]
     procedure CheckInventoryType_FN(var TransHeader_PT: Record "Transfer Header")
     var
         ToLoca_LT: Record Location;
