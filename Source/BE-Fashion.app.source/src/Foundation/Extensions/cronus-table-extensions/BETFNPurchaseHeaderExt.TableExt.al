@@ -426,12 +426,6 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Shipping Date (ETD)';
-
-            trigger OnValidate()
-            begin
-                // Fashion PK
-                UpdatePurchLines(CopyStr(FieldCaption("BET FN Shipping Date ETD"), 1, 100), CurrFieldNo <> 0);
-            end;
         }
         field(5079490; "BET FN Payment Terms Desc"; Text[100])
         {
