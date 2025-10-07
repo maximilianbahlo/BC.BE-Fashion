@@ -925,7 +925,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             DataClassification = CustomerContent;
             Caption = 'Geb. Warenausgangsnr.';
             ToolTip = 'Specifies the Posted Whse Shipment No. 2.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#19306 Pending removal - field will be removed in the future. Use Field 5079415 "BET FN Posted Whse Shpt No", references to old field also modified.';
             ObsoleteTag = '24.5';
         }

@@ -181,15 +181,5 @@ report 5407802 "BET FN Prt Item Info Mtx Rstkg"
         Text003Lbl: Label 'Inventory Restacking Sorting List';
         Brand_G: Text[30];
         ItemCatDescription_G: Text[100];
-
-    [Obsolete('#33517 Not in use - will be removed in the future', '24.4')]
-    procedure SendAsMail(FormLocation: Code[20]; ToLocation: Code[20])
-    begin
-    end;
-
-    [Obsolete('#33517 Not in use - will be removed in the future', '24.4')]
-    procedure SetPDF(IsPDF_P: Boolean; FromLocation_P: Code[20])
-    begin
-    end;
 }
 

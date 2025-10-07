@@ -122,38 +122,6 @@ page 5594120 "BET FN Restacking Col. To-Loca"
     {
         area(Processing)
         {
-            group("<Action1117300008>")
-            {
-                Caption = 'Functions';
-                ObsoleteState = Pending;
-                ObsoleteReason = '#23233 - Pending removal - group will be replaced by new group Functions Group';
-                ObsoleteTag = '24.0';
-#pragma warning disable AW0014
-                Visible = false;
-#pragma warning restore AW0014
-                Enabled = false;
-                action(UpdateSalesRateSequence)
-                {
-                    Caption = 'Update sales rate & sequence';
-                    Image = UpdateDescription;
-                    ToolTip = 'Update sales rate & sequence.';
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action UpdateSalesRateSequence2';
-                    ObsoleteTag = '24.0';
-                    Visible = false;
-                    Enabled = false;
-
-                    trigger OnAction()
-                    var
-                        RestackingHeader_LT: Record "BET FN Restacking Header";
-                        RestackingMgt_LC: Codeunit "BET FN Restacking Mgt.";
-                    begin
-                        Rec.TestField("Document No.");
-                        RestackingHeader_LT.Get(Rec."Document No.");
-                        RestackingMgt_LC.UpdateToSeq_AllLines(RestackingHeader_LT, true);
-                    end;
-                }
-            }
             group("Functions Group")
             {
                 Caption = 'Functions';
@@ -173,23 +141,6 @@ page 5594120 "BET FN Restacking Col. To-Loca"
                         RestackingMgt_LC.UpdateToSeq_AllLines(RestackingHeader_LT, true);
                     end;
                 }
-            }
-        }
-        area(Promoted)
-        {
-            group(Category_Process)
-            {
-                Caption = 'Process';
-
-#pragma warning disable AL0432
-                actionref(UpdateSalesRateSequence_Promoted; UpdateSalesRateSequence)
-                {
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#31289 - Will be removed in the future';
-                    ObsoleteTag = '24.0';
-                }
-#pragma warning restore AL0432
             }
         }
     }

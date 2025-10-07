@@ -767,13 +767,6 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
         OUTINVRPTHeader_PT.Modify();
     end;
 
-    [Obsolete('#32318 Pending removal - Parameter NextPosNo_P removed - never used', '24.2')]
-    procedure CreateOutInvrptLineFromEdiExportLine(var OUTINVRPTHeader_PT: Record "BET FN OUT INVRPT Header"; var EDIExportHeader_PT: Record "BET FN EDI Export Header"; EDIExportLine_PT: Record "BET FN EDI Export Line"; var NextLineNo_P: Integer; var NextPosNo_P: Integer)
-
-    begin
-        CreateOutInvrptLineFromEdiExportLine(OUTINVRPTHeader_PT, EDIExportHeader_PT, EDIExportLine_PT, NextLineNo_P);
-    end;
-
     procedure CreateOutInvrptLineFromEdiExportLine(var OUTINVRPTHeader_PT: Record "BET FN OUT INVRPT Header"; var EDIExportHeader_PT: Record "BET FN EDI Export Header"; EDIExportLine_PT: Record "BET FN EDI Export Line"; var NextLineNo_P: Integer)
     var
         EDIExportEntry_LT: Record "BET FN EDI Export Entry";

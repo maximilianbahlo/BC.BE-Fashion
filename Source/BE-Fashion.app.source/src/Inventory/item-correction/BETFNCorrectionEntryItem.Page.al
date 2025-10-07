@@ -45,32 +45,6 @@ page 5232556 "BET FN Correction Entry Item"
                 field("New Value"; Rec."New Value")
                 {
                 }
-#pragma warning disable AL0432
-                field("Change From User"; Rec."Change From User")
-                {
-                    Enabled = false;
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteTag = '24.0';
-                    ObsoleteReason = '#31289 - Will be removed in the future';
-                }
-                field("Change Date"; Rec."Change Date")
-                {
-                    Enabled = false;
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteTag = '24.0';
-                    ObsoleteReason = '#31289 - Will be removed in the future';
-                }
-                field("Change Time"; Rec."Change Time")
-                {
-                    Enabled = false;
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteTag = '24.0';
-                    ObsoleteReason = '#31289 - Will be removed in the future';
-                }
-#pragma warning restore AL0432
                 field("System Created At"; Rec.SystemCreatedAt)
                 {
                     ToolTip = 'Specifies when the record was created.';

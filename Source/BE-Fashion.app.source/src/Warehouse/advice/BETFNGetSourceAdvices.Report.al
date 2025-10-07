@@ -250,15 +250,5 @@ report 5079201 "BET FN Get Source Advices"
     local procedure OnBeforeCheckWhsRcpLnExists(var WarehouseReceiptHeader: Record "Warehouse Receipt Header"; AdviceLine: Record "BET FN Advice Line"; WarehouseRequest: Record "Warehouse Request")
     begin
     end;
-
-    /// <summary>
-    /// SetSuppressCommit.
-    /// </summary>
-    /// <param name="NewSuppressCommit">Boolean.</param>
-    [Obsolete('#32237 Pending removal - will be removed in future', '24.2')]
-    procedure SetSuppressCommit(NewSuppressCommit: Boolean)
-    begin
-
-    end;
 }
 

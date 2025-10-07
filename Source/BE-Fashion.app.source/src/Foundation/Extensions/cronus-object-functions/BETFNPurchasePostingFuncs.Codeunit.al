@@ -35,16 +35,6 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
     end;
 
     /// <summary>
-    /// SetSupressCommitPurchPost.
-    /// </summary>
-    /// <param name="PurchPost">VAR Codeunit "Purch.-Post".</param>
-    [Obsolete('This is now done automatically by an event subscriber of C90. Procedure will be removed.', '24.5')]
-    procedure SetSupressCommitPurchPost(var PurchPost: Codeunit "Purch.-Post")
-    begin
-        PurchPost.SetSuppressCommit(true);
-    end;
-
-    /// <summary>
     /// FilterEmptyPurchaseLines.
     /// </summary>
     /// <param name="PurchaseLine_PT">VAR Record "Purchase Line".</param>
@@ -646,12 +636,6 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
         // [fn-core] Show error if cronus posting codeunit is used without suppress commit.
         if not SuppressCommit then
             Error(NoSuppressCommitErr);
-    end;
-
-    [Obsolete('will be replaced by Cronus Over-Receipt module', '24.1')]
-    [IntegrationEvent(false, false)]
-    local procedure OnBeforeOvershipQtyCorrection_FN(var PurchaseHeader: Record "Purchase Header"; var IsHandled: Boolean)
-    begin
     end;
 
     [IntegrationEvent(false, false)]

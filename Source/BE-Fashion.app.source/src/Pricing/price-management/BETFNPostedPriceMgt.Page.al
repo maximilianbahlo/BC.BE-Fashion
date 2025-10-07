@@ -108,28 +108,9 @@ page 5232622 "BET FN Posted Price Mgt"
                     Caption = 'Price Notifications';
                     ToolTip = 'Price Notifications';
                     Image = ExportMessage;
-                    Visible = UsePriceNotifEntry;
                     RunObject = page "BET FN Price Notif. Entries";
                     RunPageLink = "Document No." = field("Source Document No.");
                 }
-#pragma warning disable AL0432
-                action("Location Messages")
-                {
-                    Caption = 'Location Messages';
-                    ToolTip = 'Location Messages';
-                    Image = ExportMessage;
-                    Visible = false;
-                    Enabled = false;
-                    ObsoleteState = Pending;
-                    ObsoleteTag = '24.0';
-                    ObsoleteReason = 'Page BET FN Price Mgt Locs has been removed with 24.0.';
-
-                    trigger OnAction()
-                    begin
-                        ;
-                    end;
-                }
-#pragma warning restore AL0432
             }
         }
         area(Promoted)
@@ -147,29 +128,7 @@ page 5232622 "BET FN Posted Price Mgt"
                 actionref("Price Notifications_Promoted"; "Price Notifications")
                 {
                 }
-#pragma warning disable AL0432
-                actionref("Location Messages_Promoted"; "Location Messages")
-#pragma warning restore AL0432
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#33542 Resolve warnings. Page BET FN Price Mgt Locs has been removed.';
-                    ObsoleteTag = '24.4';
-                    Visible = false;
-                }
             }
         }
     }
-    trigger OnOpenPage()
-    var
-        BETFNFashionSetup: Record "BET FN Fashion Setup";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
-    begin
-        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
-#pragma warning disable AL0432
-        UsePriceNotifEntry := BETFNFashionSetup."Use Price Notif. Entry";
-#pragma warning restore AL0432
-    end;
-
-    var
-        UsePriceNotifEntry: Boolean;
 }

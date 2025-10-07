@@ -6,9 +6,7 @@ codeunit 92053 "BET FN EDI IN DESADV"
 
     var
         Assert: Codeunit Assert;
-#pragma warning disable AL0432
-        BETFNLibRandom: Codeunit "BET FN Lib. Random";
-#pragma warning restore AL0432
+        LibraryRandom: Codeunit "Library - Random";
         BETFNLibraryEDI: Codeunit "BET FN Library - EDI";
         BETFNLibraryInventory: Codeunit "BET FN Library - Inventory";
         BETFNLibraryPurchase: Codeunit "BET FN Library - Purchase";
@@ -108,8 +106,8 @@ codeunit 92053 "BET FN EDI IN DESADV"
         BETFNINDESADVLine."Position No." := '';
         BETFNINDESADVLine."Size" := '38';
         BETFNINDESADVLine.EAN := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNINDESADVLine.EAN)); // Mandatory
-        BETFNINDESADVLine."Vendor Order No." := Format(BETFNLibRandom.RandInt(10)); // Mandatory
-        BETFNINDESADVLine."Delivery Receipt No." := Format(BETFNLibRandom.RandInt(10)); // Mandatory
+        BETFNINDESADVLine."Vendor Order No." := Format(LibraryRandom.RandInt(10)); // Mandatory
+        BETFNINDESADVLine."Delivery Receipt No." := Format(LibraryRandom.RandInt(10)); // Mandatory
         BETFNINDESADVLine."Delivery Receipt Date" := Format(CalcDate('<+CW>', WorkDate()), 0, '<Year4><Month,2><Day,2>'); // Mandatory
         BETFNINDESADVLine."Customer Order No." := PurchaseHeader."No.";
         BETFNINDESADVLine."Vendor Item No." := '1234'; // Mandatory
@@ -209,8 +207,8 @@ codeunit 92053 "BET FN EDI IN DESADV"
         BETFNINDESADVLine."Position No." := '';
         BETFNINDESADVLine."Size" := '38';
         BETFNINDESADVLine.EAN := '4571234896005'; // Mandatory
-        BETFNINDESADVLine."Vendor Order No." := Format(BETFNLibRandom.RandInt(10)); // Mandatory
-        BETFNINDESADVLine."Delivery Receipt No." := Format(BETFNLibRandom.RandInt(10)); // Mandatory
+        BETFNINDESADVLine."Vendor Order No." := Format(LibraryRandom.RandInt(10)); // Mandatory
+        BETFNINDESADVLine."Delivery Receipt No." := Format(LibraryRandom.RandInt(10)); // Mandatory
         BETFNINDESADVLine."Delivery Receipt Date" := Format(CalcDate('<+CW>', WorkDate()), 0, '<Year4><Month,2><Day,2>'); // Mandatory
         BETFNINDESADVLine."Customer Order No." := '';
         BETFNINDESADVLine."Vendor Item No." := '1234'; // Mandatory
@@ -327,8 +325,8 @@ codeunit 92053 "BET FN EDI IN DESADV"
         BETFNINDESADVLine."Position No." := '';
         BETFNINDESADVLine."Size" := '38';
         BETFNINDESADVLine.EAN := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNINDESADVLine.EAN)); // Mandatory
-        BETFNINDESADVLine."Vendor Order No." := Format(BETFNLibRandom.RandInt(10)); // Mandatory
-        BETFNINDESADVLine."Delivery Receipt No." := Format(BETFNLibRandom.RandInt(10)); // Mandatory
+        BETFNINDESADVLine."Vendor Order No." := Format(LibraryRandom.RandInt(10)); // Mandatory
+        BETFNINDESADVLine."Delivery Receipt No." := Format(LibraryRandom.RandInt(10)); // Mandatory
         BETFNINDESADVLine."Delivery Receipt Date" := Format(CalcDate('<+CW>', WorkDate()), 0, '<Year4><Month,2><Day,2>'); // Mandatory
         BETFNINDESADVLine."Customer Order No." := PurchaseHeader."No.";
         BETFNINDESADVLine."Vendor Item No." := '1234'; // Mandatory
@@ -466,8 +464,8 @@ codeunit 92053 "BET FN EDI IN DESADV"
         BETFNINDESADVLine."Position No." := '';
         BETFNINDESADVLine."Size" := '38';
         BETFNINDESADVLine.EAN := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNINDESADVLine.EAN)); // Mandatory
-        BETFNINDESADVLine."Vendor Order No." := Format(BETFNLibRandom.RandInt(10)); // Mandatory
-        BETFNINDESADVLine."Delivery Receipt No." := Format(BETFNLibRandom.RandInt(10)); // Mandatory
+        BETFNINDESADVLine."Vendor Order No." := Format(LibraryRandom.RandInt(10)); // Mandatory
+        BETFNINDESADVLine."Delivery Receipt No." := Format(LibraryRandom.RandInt(10)); // Mandatory
         BETFNINDESADVLine."Delivery Receipt Date" := Format(CalcDate('<+CW>', WorkDate()), 0, '<Year4><Month,2><Day,2>'); // Mandatory
         BETFNINDESADVLine."Customer Order No." := PurchaseHeader."No.";
         BETFNINDESADVLine."Vendor Item No." := '1234'; // Mandatory
@@ -578,8 +576,8 @@ codeunit 92053 "BET FN EDI IN DESADV"
         BETFNINDESADVLine."Position No." := '';
         BETFNINDESADVLine."Size" := '38';
         BETFNINDESADVLine.EAN := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNINDESADVLine.EAN)); // Mandatory
-        BETFNINDESADVLine."Vendor Order No." := Format(BETFNLibRandom.RandInt(10)); // Mandatory
-        BETFNINDESADVLine."Delivery Receipt No." := Format(BETFNLibRandom.RandInt(10)); // Mandatory
+        BETFNINDESADVLine."Vendor Order No." := Format(LibraryRandom.RandInt(10)); // Mandatory
+        BETFNINDESADVLine."Delivery Receipt No." := Format(LibraryRandom.RandInt(10)); // Mandatory
         BETFNINDESADVLine."Delivery Receipt Date" := Format(CalcDate('<+CW>', WorkDate()), 0, '<Year4><Month,2><Day,2>'); // Mandatory
         BETFNINDESADVLine."Customer Order No." := '';
         BETFNINDESADVLine."Vendor Item No." := '07890797'; // Mandatory
@@ -697,8 +695,8 @@ codeunit 92053 "BET FN EDI IN DESADV"
         BETFNINDESADVLine."Position No." := '';
         BETFNINDESADVLine."Size" := '38';
         BETFNINDESADVLine.EAN := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNINDESADVLine.EAN)); // Mandatory
-        BETFNINDESADVLine."Vendor Order No." := Format(BETFNLibRandom.RandInt(10)); // Mandatory
-        BETFNINDESADVLine."Delivery Receipt No." := Format(BETFNLibRandom.RandInt(10)); // Mandatory
+        BETFNINDESADVLine."Vendor Order No." := Format(LibraryRandom.RandInt(10)); // Mandatory
+        BETFNINDESADVLine."Delivery Receipt No." := Format(LibraryRandom.RandInt(10)); // Mandatory
         BETFNINDESADVLine."Delivery Receipt Date" := Format(CalcDate('<+CW>', WorkDate()), 0, '<Year4><Month,2><Day,2>'); // Mandatory
         BETFNINDESADVLine."Customer Order No." := '';
         BETFNINDESADVLine."Vendor Item No." := '07890797'; // Mandatory

@@ -217,51 +217,6 @@ table 5079342 "BET FN Fashion Analysis View"
         end;
     end;
 
-    [Obsolete('#32291 Pending removal - Parameter length 1024/100->Inf. ', '24.2')]
-    procedure ModifyDim(DimFieldName_P: Text[100]; DimValue_P: Code[20]; xDimValue_P: Code[20])
-    begin
-        if ("Last Entry No." <> 0) and (DimValue_P <> xDimValue_P) then begin
-            if DimValue_P <> '' then begin
-                ValidateDelete2(DimFieldName_P);
-                AnalysisViewReset();
-            end;
-            if DimValue_P = '' then begin
-                ValidateModify2(DimFieldName_P);
-                case DimFieldName_P of
-                    FieldCaption("Dimension 1 Code"):
-
-                        AnalysisViewEntry_GT.SetFilter("Dimension 1 Value Code", '<>%1', '');
-                    FieldCaption("Dimension 2 Code"):
-
-                        AnalysisViewEntry_GT.SetFilter("Dimension 2 Value Code", '<>%1', '');
-                    FieldCaption("Dimension 3 Code"):
-
-                        AnalysisViewEntry_GT.SetFilter("Dimension 3 Value Code", '<>%1', '');
-                    FieldCaption("Dimension 4 Code"):
-
-                        AnalysisViewEntry_GT.SetFilter("Dimension 4 Value Code", '<>%1', '');
-                end;
-                AnalysisViewEntry_GT.SetRange("Analysis View Code", Code);
-                if AnalysisViewEntry_GT.Find('-') then
-                    repeat
-                        AnalysisViewEntry_GT.Delete();
-                        NewAnalysisViewEntry_GT := AnalysisViewEntry_GT;
-                        case DimFieldName_P of
-                            FieldCaption("Dimension 1 Code"):
-                                NewAnalysisViewEntry_GT."Dimension 1 Value Code" := '';
-                            FieldCaption("Dimension 2 Code"):
-                                NewAnalysisViewEntry_GT."Dimension 2 Value Code" := '';
-                            FieldCaption("Dimension 3 Code"):
-                                NewAnalysisViewEntry_GT."Dimension 3 Value Code" := '';
-                            FieldCaption("Dimension 4 Code"):
-                                NewAnalysisViewEntry_GT."Dimension 4 Value Code" := '';
-                        end;
-                        InsertAnalysisViewEntry();
-                    until AnalysisViewEntry_GT.Next() = 0;
-            end;
-        end;
-    end;
-
     procedure ModifyDim2(DimFieldCaption: Text; DimValue_P: Code[20]; xDimValue_P: Code[20])
     begin
         if ("Last Entry No." <> 0) and (DimValue_P <> xDimValue_P) then begin
@@ -321,21 +276,6 @@ table 5079342 "BET FN Fashion Analysis View"
         end;
     end;
 
-    [Obsolete('#32291 Pending removal - Parameter length 1024/100->Inf. ', '24.2')]
-    procedure ValidateDelete(FieldName_P: Text[100])
-    var
-        ConfirmManagement: Codeunit "Confirm Management";
-        ChangeContentQst: Label 'If you change the contents of the %1 field, the analysis view entries will be deleted.', Comment = '%1';
-        EnterNewValueQst: Label '\You will have to update again.\\Do you want to enter a new value in the %1 field?', Comment = '%1';
-        Question_L: Text[250];
-    begin
-        Question_L := StrSubstNo(
-          ChangeContentQst +
-          EnterNewValueQst, FieldName_P);
-        if not ConfirmManagement.GetResponse(Question_L, true) then
-            Error(UpdateHasBeenInterruptedErr);
-    end;
-
     procedure ValidateDelete2(FieldCaption: Text)
     var
         ConfirmManagement: Codeunit "Confirm Management";
@@ -346,21 +286,6 @@ table 5079342 "BET FN Fashion Analysis View"
         Question_L := StrSubstNo(
           ChangeContentQst +
           EnterNewValueQst, FieldCaption);
-        if not ConfirmManagement.GetResponse(Question_L, true) then
-            Error(UpdateHasBeenInterruptedErr);
-    end;
-
-    [Obsolete('#32291 Pending removal - Parameter length 1024/100->Inf. ', '24.2')]
-    procedure ValidateModify(FieldName_P: Text[100])
-    var
-        ConfirmManagement: Codeunit "Confirm Management";
-        ChangeContentsQst: Label 'If you change the contents of the %1 field, the analysis view entries will be changed as well.\\', Comment = '%1';
-        EnterNewValueQst: Label 'Do you want to enter a new value in the %1 field?', Comment = '%1';
-        Question_L: Text[250];
-    begin
-        Question_L := StrSubstNo(
-          ChangeContentsQst +
-          EnterNewValueQst, FieldName_P);
         if not ConfirmManagement.GetResponse(Question_L, true) then
             Error(UpdateHasBeenInterruptedErr);
     end;

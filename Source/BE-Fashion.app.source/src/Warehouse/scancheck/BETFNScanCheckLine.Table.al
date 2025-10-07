@@ -159,28 +159,12 @@ table 5407679 "BET FN Scan Check Line"
 
         field(50; "Line Type"; Option)
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = 'Option -> Enum; New Field "Scan Line Type"';
             ObsoleteTag = '24.3';
             Caption = 'Line Type';
             OptionCaption = ' ,Item,Colour,Variant,SKU';
             OptionMembers = " ",Item,Colour,Variant,SKU;
-
-            trigger OnValidate()
-            begin
-                case "Line Type" of
-                    "Line Type"::" ":
-                        Indentation := 0;
-                    "Line Type"::Item:
-                        Indentation := 0;
-                    "Line Type"::Colour:
-                        Indentation := 1;
-                    "Line Type"::Variant:
-                        Indentation := 2;
-                    "Line Type"::SKU:
-                        Indentation := 3;
-                end;
-            end;
         }
         field(51; Indentation; Integer)
         {

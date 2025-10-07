@@ -846,29 +846,55 @@ page 5138653 "BET FN Planning View"
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible029_G;
                 }
+
+#pragma warning disable AL0433
+#pragma warning disable AL0433
                 field("Ref. S.Price Init. Inv."; Rec."Ref. S.Price Init. Inv.")
+#pragma warning restore AL0433
+#pragma warning restore AL0433
                 {
                     CaptionClass = CaptionArray_G[31];
                     Editable = false;
-                    Visible = Visible068_G;
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#Pending removal - not used anymore (will be removed on version 29)';
+                    ObsoleteTag = '26.5';
                 }
+#pragma warning disable AA0218
+#pragma warning disable AL0433
                 field("Plan S.Price Init. Inv."; Rec."Plan S.Price Init. Inv.")
+#pragma warning restore AL0433
+#pragma warning restore AA0218
                 {
-                    Editable = Editable_G;
+                    Editable = false;
                     StyleExpr = LineChangedStyle_G;
-                    Visible = Visible030_G;
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#Pending removal - not used anymore (will be removed on version 29)';
+                    ObsoleteTag = '26.5';
                 }
+#pragma warning disable AL0433
                 field("Ref. S.Price Closing Inv."; Rec."Ref. S.Price Closing Inv.")
+#pragma warning restore AL0433
                 {
                     CaptionClass = CaptionArray_G[32];
                     Editable = false;
-                    Visible = Visible069_G;
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#Pending removal - not used anymore (will be removed on version 29)';
+                    ObsoleteTag = '26.5';
                 }
+#pragma warning disable AL0433
                 field("Plan S.Price Closing Inv."; Rec."Plan S.Price Closing Inv.")
+#pragma warning restore AL0433
                 {
-                    Editable = Editable_G;
+                    Editable = false;
                     StyleExpr = LineChangedStyle_G;
-                    Visible = Visible031_G;
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#Pending removal - not used anymore (will be removed on version 29)';
+                    ObsoleteTag = '26.5';
+
                 }
                 field("Ref. P.Price Sales"; Rec."Ref. P.Price Sales")
                 {
@@ -900,29 +926,52 @@ page 5138653 "BET FN Planning View"
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible033_G;
                 }
+#pragma warning disable AL0433
                 field("Ref. P.Price Init. Inv."; Rec."Ref. P.Price Init. Inv.")
+#pragma warning restore AL0433
                 {
                     CaptionClass = CaptionArray_G[35];
                     Editable = false;
-                    Visible = Visible072_G;
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#Pending removal - not used anymore (will be removed on version 29)';
+                    ObsoleteTag = '26.5';
                 }
+#pragma warning disable AA0218
                 field("Plan P.Price Init. Inv."; Rec."Plan P.Price Init. Inv.")
+#pragma warning restore AA0218
                 {
-                    Editable = Editable_G;
+                    Editable = false;
                     StyleExpr = LineChangedStyle_G;
-                    Visible = Visible034_G;
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#Pending removal - not used anymore (will be removed on version 29)';
+                    ObsoleteTag = '26.5';
                 }
+#pragma warning disable AL0433
+#pragma warning disable AL0433
                 field("Ref. P.Price Closing Inv."; Rec."Ref. P.Price Closing Inv.")
+#pragma warning restore AL0433
+#pragma warning restore AL0433
                 {
                     CaptionClass = CaptionArray_G[36];
                     Editable = false;
-                    Visible = Visible073_G;
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#Pending removal - not used anymore (will be removed on version 29)';
+                    ObsoleteTag = '26.5';
                 }
+#pragma warning disable AL0433
                 field("Plan P.Price Closing Inv."; Rec."Plan P.Price Closing Inv.")
+#pragma warning restore AL0433
                 {
-                    Editable = Editable_G;
+                    Editable = false;
                     StyleExpr = LineChangedStyle_G;
-                    Visible = Visible035_G;
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#Pending removal - not used anymore (will be removed on version 29)';
+                    ObsoleteTag = '26.5';
+
                 }
                 field("Ref. Inv. Turnover"; Rec."Ref. Inv. Turnover")
                 {
@@ -948,19 +997,32 @@ page 5138653 "BET FN Planning View"
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible038_G;
                 }
+#pragma warning disable AL0433
                 field("Ref. Calc. Init. Inv. %"; Rec."Ref. Calc. Init. Inv. %")
+#pragma warning restore AL0433
                 {
                     CaptionClass = CaptionArray_G[41];
                     DecimalPlaces = 1 : 1;
                     Editable = false;
-                    Visible = Visible078_G;
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#Pending removal - not used anymore (will be removed on version 29)';
+                    ObsoleteTag = '26.5';
                 }
+#pragma warning disable AL0433
+#pragma warning disable AA0218
                 field("Plan Calc. Init. Inv. %"; Rec."Plan Calc. Init. Inv. %")
+#pragma warning restore AA0218
+#pragma warning restore AL0433
                 {
                     DecimalPlaces = 0 : 2;
-                    Editable = Editable_G;
+                    Editable = false;
                     StyleExpr = LineChangedStyle_G;
-                    Visible = Visible040_G;
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#Pending removal - not used anymore (will be removed on version 29)';
+                    ObsoleteTag = '26.5';
+
                 }
                 field("Ref. Calc. Closing Inv. %"; Rec."Ref. Calc. Closing Inv. %")
                 {
@@ -969,12 +1031,20 @@ page 5138653 "BET FN Planning View"
                     Editable = false;
                     Visible = Visible079_G;
                 }
+#pragma warning disable AL0433
+#pragma warning disable AA0218
                 field("Plan Calc. Closing Inv. %"; Rec."Plan Calc. Closing Inv. %")
+#pragma warning restore AA0218
+#pragma warning restore AL0433
                 {
                     DecimalPlaces = 0 : 2;
-                    Editable = Editable_G;
+                    Editable = false;
                     StyleExpr = LineChangedStyle_G;
-                    Visible = Visible041_G;
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#Pending removal - not used anymore (will be removed on version 29)';
+                    ObsoleteTag = '26.5';
+
                 }
             }
             group(Total)
@@ -1353,18 +1423,12 @@ page 5138653 "BET FN Planning View"
         Visible027_G: Boolean;
         Visible028_G: Boolean;
         Visible029_G: Boolean;
-        Visible030_G: Boolean;
-        Visible031_G: Boolean;
         Visible032_G: Boolean;
         Visible033_G: Boolean;
-        Visible034_G: Boolean;
-        Visible035_G: Boolean;
         Visible036_G: Boolean;
         Visible037_G: Boolean;
         Visible038_G: Boolean;
         Visible039_G: Boolean;
-        Visible040_G: Boolean;
-        Visible041_G: Boolean;
         Visible042_G: Boolean;
         Visible043_G: Boolean;
         Visible044_G: Boolean;
@@ -1391,17 +1455,12 @@ page 5138653 "BET FN Planning View"
         Visible065_G: Boolean;
         Visible066_G: Boolean;
         Visible067_G: Boolean;
-        Visible068_G: Boolean;
-        Visible069_G: Boolean;
         Visible070_G: Boolean;
         Visible071_G: Boolean;
-        Visible072_G: Boolean;
-        Visible073_G: Boolean;
         Visible074_G: Boolean;
         Visible075_G: Boolean;
         Visible076_G: Boolean;
         Visible077_G: Boolean;
-        Visible078_G: Boolean;
         Visible079_G: Boolean;
         Visible082_G: Boolean;
         Visible083_G: Boolean;
@@ -1496,18 +1555,12 @@ page 5138653 "BET FN Planning View"
             Visible027_G := LayoutTemplate_LT."Plan S.Price Sales";
             Visible028_G := LayoutTemplate_LT."Plan S.Price incl. Discount";
             Visible029_G := LayoutTemplate_LT."Plan S.Price Purchase";
-            Visible030_G := LayoutTemplate_LT."Plan S.Price Init. Inv.";
-            Visible031_G := LayoutTemplate_LT."Plan S.Price Closing Inv.";
             Visible032_G := LayoutTemplate_LT."Plan P.Price Sales";
             Visible033_G := LayoutTemplate_LT."Plan P.Price Purchase";
-            Visible034_G := LayoutTemplate_LT."Plan P.Price Init. Inv.";
-            Visible035_G := LayoutTemplate_LT."Plan P.Price Closing Inv.";
             Visible036_G := LayoutTemplate_LT."Plan Inv. Turnover";
             Visible037_G := LayoutTemplate_LT."Plan Calc. Sales %";
             Visible038_G := LayoutTemplate_LT."Plan Calc. Sales incl. Disc. %";
             Visible039_G := LayoutTemplate_LT."Plan Calc. Purchase %";
-            Visible040_G := LayoutTemplate_LT."Plan Calc. Init. Inv. %";
-            Visible041_G := LayoutTemplate_LT."Plan Calc. Closing Inv. %";
             Visible042_G := LayoutTemplate_LT."Ref. Sales Amount";
             Visible043_G := LayoutTemplate_LT."Ref. Sal. Am. incl. Discount";
             Visible044_G := LayoutTemplate_LT."Ref. Sales Discount";
@@ -1534,17 +1587,12 @@ page 5138653 "BET FN Planning View"
             Visible065_G := LayoutTemplate_LT."Ref. S.Price Sales";
             Visible066_G := LayoutTemplate_LT."Ref. S.Price incl. Discount";
             Visible067_G := LayoutTemplate_LT."Ref. S.Price Purchase";
-            Visible068_G := LayoutTemplate_LT."Ref. S.Price Init. Inv.";
-            Visible069_G := LayoutTemplate_LT."Ref. S.Price Closing Inv.";
             Visible070_G := LayoutTemplate_LT."Ref. P.Price Sales";
             Visible071_G := LayoutTemplate_LT."Ref. P.Price Purchase";
-            Visible072_G := LayoutTemplate_LT."Ref. P.Price Init. Inv.";
-            Visible073_G := LayoutTemplate_LT."Ref. P.Price Closing Inv.";
             Visible074_G := LayoutTemplate_LT."Ref. Inv. Turnover";
             Visible075_G := LayoutTemplate_LT."Ref. Calc. Sales %";
             Visible076_G := LayoutTemplate_LT."Ref. Calc. Sales incl. Disc. %";
             Visible077_G := LayoutTemplate_LT."Ref. Calc. Purchase %";
-            Visible078_G := LayoutTemplate_LT."Ref. Calc. Init. Inv. %";
             Visible079_G := LayoutTemplate_LT."Ref. Calc. Closing Inv. %";
             //Visible080_G := LayoutTemplate_LT."Plan Calc. Sales Target %";
             //Visible081_G := LayoutTemplate_LT."Plan Calc. Sales Diff. %";

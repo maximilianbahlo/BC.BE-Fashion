@@ -463,22 +463,6 @@ page 5138689 "BET FN Model List"
                     RunPageView = sorting("Item No.", Season);
                     Visible = CalcVisible_G;
                 }
-                action("Show Picture")
-                {
-                    Caption = 'Show Picture';
-                    ToolTip = 'Show Picture';
-                    Image = Picture;
-                    Visible = false;
-                    Enabled = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#15365 Pending removal - action will be removed in future.';
-                    ObsoleteTag = '24.0';
-
-                    trigger OnAction()
-                    begin
-                        ;
-                    end;
-                }
                 action(AdvancedTexts)
                 {
                     Caption = 'Advanced Texts';
@@ -1384,14 +1368,6 @@ page 5138689 "BET FN Model List"
                 actionref(CalcNew_Promoted; CalcNew)
                 {
                 }
-#pragma warning disable AL0432
-                actionref("Show Picture_Promoted"; "Show Picture")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteTag = '24.0';
-                    ObsoleteReason = 'Action has been obsoleted.';
-                }
-#pragma warning restore AL0432
                 actionref(Calc_Promoted; Calc)
                 {
                 }

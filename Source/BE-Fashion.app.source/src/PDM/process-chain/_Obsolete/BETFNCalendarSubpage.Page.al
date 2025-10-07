@@ -189,14 +189,6 @@ page 5079448 "BET FN Calendar Subpage"
         exit(Rec."Period Start");
     end;
 
-    [Obsolete('#32249 Pending removal - Parameter length 250->Inf. ', '24.2')]
-    procedure FashionSetCalendarCodeFilter(CalendarCode_P: Code[10]; CalendarPersonFilter_P: Text[250])
-    begin
-        CurrCalendarCode := CalendarCode_P;
-        CalendarPersonFilter := CalendarPersonFilter_P;
-        CurrPage.Update();
-    end;
-
     procedure SetCalendarPersonFilter(CalendarPersonFilter2: Text; withUpdate: Boolean)
     begin
         CalendarPersonFilter := CalendarPersonFilter2;

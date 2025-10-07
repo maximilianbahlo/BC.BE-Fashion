@@ -9,6 +9,7 @@ codeunit 92059 "BET FN Library - Consignment"
 
     var
         BETFNLibraryInventory: Codeunit "BET FN Library - Inventory";
+        LibraryUtility: Codeunit "Library - Utility";
 
     procedure CreateConsignmentItem(var Item: Record Item; var ItemCategory: Record "Item Category"; var ItemVariant: Record "Item Variant")
     begin
@@ -39,15 +40,12 @@ codeunit 92059 "BET FN Library - Consignment"
 
     procedure CreateVendorConsgtCondition(var BETFNVendorConsgtCondition: Record "BET FN Vendor Consgt Condition"; VendorNo: Code[20]; StartingDate: Date; EndingDate: Date; Margin: Decimal)
     var
-#pragma warning disable AL0432
-        BETFNLibUtility: Codeunit "BET FN Lib. Utility";
-#pragma warning restore AL0432
         RecordRef: RecordRef;
     begin
         BETFNVendorConsgtCondition.Init();
         BETFNVendorConsgtCondition."Vendor No." := VendorNo;
         RecordRef.GetTable(BETFNVendorConsgtCondition);
-        BETFNVendorConsgtCondition."Line No." := BETFNLibUtility.GetNewLineNo(RecordRef, BETFNVendorConsgtCondition.FieldNo("Line No."));
+        BETFNVendorConsgtCondition."Line No." := LibraryUtility.GetNewLineNo(RecordRef, BETFNVendorConsgtCondition.FieldNo("Line No."));
         BETFNVendorConsgtCondition.Validate("Starting Date", StartingDate);
         BETFNVendorConsgtCondition.Validate("Ending Date", EndingDate);
         BETFNVendorConsgtCondition.Validate("Margin  %", Margin);

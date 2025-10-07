@@ -9,49 +9,6 @@ codeunit 5138676 "BET FN Complete IC Inbx Funcs"
                   tabledata "IC Inbox Transaction" = r;
 
     /// <summary>
-    /// ProcessICInboxTransaction.
-    /// </summary>
-    /// <param name="ICInboxTransaction_PT">VAR Record "IC Inbox Transaction".</param>
-    [Obsolete('#31773 Pending removal - Replaced by ProcessICInboxTransaction(var HandledICInboxTrans; InboxTransaction)', '24.0')]
-    procedure ProcessICInboxTransaction(var ICInboxTransaction_PT: Record "IC Inbox Transaction")
-    var
-        ICSetup_LT: Record "BET FN Intercompany Setup";
-        BETFNICDSFNICMgt: Codeunit "BET FN ICDS FN IC Mgt.";
-        ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
-    begin
-        if not ICSetup_LT.Get() then
-            exit;
-
-        if not ICSetup_LT."Use Fashion IC" then
-            exit;
-
-        case true of
-            ICPostingMgt_LC.CheckIfInboxTransIsSalesOrder(ICInboxTransaction_PT):
-                ICPostingMgt_LC.UpdateICDocsFromSourceDoc(ICInboxTransaction_PT);
-            ICPostingMgt_LC.CheckIfInboxTransIsPurchRcpt(ICInboxTransaction_PT):
-#pragma warning disable AL0432
-                ICPostingMgt_LC.CreateWhseRcptFromInboxTrans(ICInboxTransaction_PT);
-#pragma warning restore AL0432
-            ICPostingMgt_LC.CheckIfInboxTransIsInvoice(ICInboxTransaction_PT):
-                ICPostingMgt_LC.CreatePurchInvFromInboxTrans(ICInboxTransaction_PT);
-            ICPostingMgt_LC.CheckIfInboxTransIsRetRcpt(ICInboxTransaction_PT):
-                ICPostingMgt_LC.CreateRetOrderFromInboxTrans(ICInboxTransaction_PT);
-            ICPostingMgt_LC.CheckIfInboxTransIsRetShpmt(ICInboxTransaction_PT):
-                ICPostingMgt_LC.UndoRetShpmtFromInboxTrans(ICInboxTransaction_PT);
-            ICPostingMgt_LC.CheckIfInboxTransIsCrMemo(ICInboxTransaction_PT):
-                ICPostingMgt_LC.CreatePurchCrMemFromInboxTrans(ICInboxTransaction_PT);
-            ICPostingMgt_LC.CheckIfInboxTransIsPurchOrder(ICInboxTransaction_PT):
-                ICPostingMgt_LC.UpdateICDocsFromDestinationDoc(ICInboxTransaction_PT);
-            BETFNICDSFNICMgt.CheckIfInboxTransIsSalesReturnOrder(ICInboxTransaction_PT):
-                BETFNICDSFNICMgt.UpdateSalesReturnOrderFromSourceDoc(ICInboxTransaction_PT);
-            BETFNICDSFNICMgt.CheckIfInboxTransIsReturnReceipt(ICInboxTransaction_PT):
-                BETFNICDSFNICMgt.PostPurchaseReturnOrder(ICInboxTransaction_PT);
-        end;
-        ICInboxTransaction_PT.Get(ICInboxTransaction_PT."Transaction No.", ICInboxTransaction_PT."IC Partner Code",
-          ICInboxTransaction_PT."Transaction Source", ICInboxTransaction_PT."Document Type");
-    end;
-
-    /// <summary>
     /// CopyFieldsInBox2HandledInbox.
     /// </summary>
     /// <param name="HandledICInboxTrans">VAR Record "Handled IC Inbox Trans.".</param>

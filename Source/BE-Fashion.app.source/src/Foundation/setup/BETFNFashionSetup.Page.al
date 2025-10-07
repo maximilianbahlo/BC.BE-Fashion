@@ -696,19 +696,6 @@ page 5079200 "BET FN Fashion Setup"
                     field("Price Mgt Sales Price List"; Rec."Price Mgt Sales Price List")
                     {
                     }
-                    field("Use Price Notif. Entry"; Rec."Use Price Notif. Entry")
-                    {
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#31289 - Will be removed in the future';
-                        ObsoleteTag = '24.0';
-                        Enabled = UsePriceNotifEntryEnabled;
-
-                        trigger OnValidate()
-                        begin
-                            if Rec."Use Price Notif. Entry" then
-                                UsePriceNotifEntryEnabled := false;
-                        end;
-                    }
                     field("Default Reduction Level"; Rec."Default Reduction Level")
                     {
                     }
@@ -725,12 +712,6 @@ page 5079200 "BET FN Fashion Setup"
                     Caption = 'Consignment';
                     field("Consignment Calculation"; Rec."Consignment Calculation")
                     {
-                    }
-                    field("Advanced Consignment Handling"; Rec."Advanced Consignment Handling")
-                    {
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#31289 - Will be removed in the future.';
-                        ObsoleteTag = '24.0';
                     }
                     field("Consignment Invoicing"; Rec."Consignment Invoicing")
                     {
@@ -919,14 +900,6 @@ page 5079200 "BET FN Fashion Setup"
             Rec.Init();
             Rec.Insert();
         end;
-
-        // [price-management]
-#pragma warning disable AL0432
-        UsePriceNotifEntryEnabled := not Rec."Use Price Notif. Entry";
-#pragma warning restore AL0432
     end;
-
-    var
-        UsePriceNotifEntryEnabled: Boolean;
 }
 

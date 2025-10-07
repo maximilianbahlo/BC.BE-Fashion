@@ -76,15 +76,6 @@ page 5232588 "BET FN Fashion Doc Prevw Part"
         HideNoOfAssignedDocuments: Boolean;
         PictureCountTxt: Text[30];
 
-    /// <summary>
-    /// Sets the visibility of the attachment.
-    /// </summary>
-    /// <param name="Visible">True if attachment visible. False otherwise.</param>
-    [Obsolete('#33503 Pending removal - not needed anymore. Will be removed in the future ', '24.4')]
-    procedure SetAttachmentVisibility(Visible: Boolean)
-    begin
-    end;
-
     procedure SetNoOfAssignedDocumentsVisibility(Hide: Boolean)
     begin
         HideNoOfAssignedDocuments := Hide;

@@ -102,7 +102,7 @@ table 5079440 "BET FN EDI Setup"
         {
             Caption = 'OUT INVRPT Full Export-Nos.';
             TableRelation = "No. Series";
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#31911 Pending - field will be removed.';
             ObsoleteTag = '24.1';
             ToolTip = 'Specifies the OUT INVRPT Full Export number series.';

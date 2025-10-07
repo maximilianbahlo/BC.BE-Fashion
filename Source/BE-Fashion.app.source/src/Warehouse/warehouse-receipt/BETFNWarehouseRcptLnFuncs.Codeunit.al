@@ -247,7 +247,7 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
         OnAfterGetVariant(WhsReceiptLine_PT);
     end;
 
-    [Obsolete('Replaced by Crouns Over-Receipt module', '24.0')]
+    [Obsolete('Replaced by Crouns Over-Receipt module', '26.5')]
     procedure ChangeOutstandQty_FN(WarehouseReceiptLine_PT: Record "Warehouse Receipt Line")
     var
         PurchHeader_LT: Record "Purchase Header";
@@ -258,7 +258,9 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
         IsToRelease_L: Boolean;
     begin
         IsHandled := false;
+#pragma warning disable AL0432
         OnBeforeChangeOutstandQty_FN(WarehouseReceiptLine_PT, IsHandled);
+#pragma warning restore AL0432
 
         if IsHandled then
             exit;
@@ -464,14 +466,9 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
     begin
     end;
 
+    [Obsolete('Replaced by Crouns Over-Receipt module', '26.5')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeChangeOutstandQty_FN(WarehouseReceiptLine_PT: Record "Warehouse Receipt Line"; var IsHandled: Boolean)
-    begin
-    end;
-
-    [Obsolete('replaced by Cronus Over-Receipt module', '24.0')]
-    [IntegrationEvent(false, false)]
-    local procedure OnBeforeOvershipPurchaseOrderLine(var WarehouseReceiptLine_PT: Record "Warehouse Receipt Line"; var xWarehouseReceiptLine_PT: Record "Warehouse Receipt Line"; CurrFieldNo_P: Integer; var IsHandled: Boolean)
     begin
     end;
 

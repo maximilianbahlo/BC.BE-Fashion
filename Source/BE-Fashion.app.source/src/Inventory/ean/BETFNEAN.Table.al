@@ -235,7 +235,7 @@ table 5079220 "BET FN EAN"
         field(30; "Unit Cost (LCY)"; Decimal)
         {
             Caption = 'Unit Cost (LCY)';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#33693 Pending removal - field not used anymore';
             ObsoleteTag = '24.5';
             ToolTip = 'Specifies the Unit Cost (LCY).';
@@ -243,7 +243,7 @@ table 5079220 "BET FN EAN"
         field(31; "Gross Sales Price (LCY)"; Decimal)
         {
             Caption = 'Gross Sales Amount (LCY)';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#33693 Pending removal - field not used anymore';
             ObsoleteTag = '24.5';
             ToolTip = 'Specifies the Gross Sales Price (LCY).';
@@ -251,7 +251,7 @@ table 5079220 "BET FN EAN"
         field(32; "Label Price (LCY)"; Decimal)
         {
             Caption = 'Label Price (LCY)';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#33693 Pending removal - field not used anymore';
             ObsoleteTag = '24.5';
         }
@@ -451,14 +451,14 @@ table 5079220 "BET FN EAN"
         field(5079207; Tmp2; Code[10])
         {
             Caption = 'Tmp2';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#33947 - field not used';
             ObsoleteTag = '24.5';
         }
         field(5079225; Tmp; Code[10])
         {
             Caption = 'Tmp';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#33947 - field not used';
             ObsoleteTag = '24.5';
         }

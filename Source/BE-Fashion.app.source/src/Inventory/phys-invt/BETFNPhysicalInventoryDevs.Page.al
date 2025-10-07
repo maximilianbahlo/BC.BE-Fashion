@@ -339,19 +339,6 @@ page 5407534 "BET FN Physical Inventory Devs"
             group(Item)
             {
                 Caption = 'Item';
-                action("Item Card")
-                {
-                    Caption = 'Item Card';
-                    ToolTip = 'Item Card';
-                    Image = ViewPage;
-                    Visible = false;
-                    Enabled = false;
-                    RunObject = page "BET FN Model Card";
-                    RunPageLink = "No." = field("Item No.");
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#21336 Pending removal - field will be removed in future updates';
-                    ObsoleteTag = '24.0';
-                }
                 action("Item Card2")
                 {
                     Caption = 'Item Card';
@@ -407,14 +394,6 @@ page 5407534 "BET FN Physical Inventory Devs"
                 actionref("Calculate Inventory Deviance_Promoted"; "Calculate Inventory Deviance")
                 {
                 }
-#pragma warning disable AL0432
-                actionref("Item Card_Promoted"; "Item Card")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteTag = '24.0';
-                    ObsoleteReason = 'Actions has been obsoleted';
-                }
-#pragma warning restore AL0432
             }
         }
     }

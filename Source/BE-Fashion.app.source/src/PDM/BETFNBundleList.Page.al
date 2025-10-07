@@ -308,75 +308,6 @@ page 5079318 "BET FN Bundle List"
                         RunPageView = sorting("Item No.", "Correction Done");
                     }
                 }
-                group(Action1117300076)
-                {
-                    Caption = 'Statistics';
-                    Image = Statistics;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - group will be replaced by new group Statistics Group';
-                    ObsoleteTag = '24.0';
-#pragma warning disable AW0014
-                    Visible = false;
-#pragma warning restore AW0014
-                    Enabled = false;
-                    action(Statistics)
-                    {
-                        Caption = 'Statistics';
-                        ToolTip = 'Statistics';
-                        Image = Statistics;
-                        ShortcutKey = 'F7';
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Statistics2';
-                        ObsoleteTag = '24.0';
-                        Visible = false;
-                        Enabled = false;
-
-                        trigger OnAction()
-                        var
-                            ItemStatistics: Page "Item Statistics";
-                        begin
-                            ItemStatistics.SetItem(Rec);
-                            ItemStatistics.RunModal();
-                        end;
-                    }
-                    action("Entry Statistics")
-                    {
-                        Caption = 'Entry Statistics';
-                        ToolTip = 'Entry Statistics';
-                        Image = EntryStatistics;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Entry Statistics2';
-                        ObsoleteTag = '24.0';
-                        Visible = false;
-                        Enabled = false;
-                        RunObject = page "Item Entry Statistics";
-                        RunPageLink = "No." = field("No."),
-                                      "Date Filter" = field("Date Filter"),
-                                      "Global Dimension 1 Filter" = field("Global Dimension 1 Filter"),
-                                      "Global Dimension 2 Filter" = field("Global Dimension 2 Filter"),
-                                      "Location Filter" = field("Location Filter"),
-                                      "Drop Shipment Filter" = field("Drop Shipment Filter"),
-                                      "Variant Filter" = field("Variant Filter");
-                    }
-                    action("T&urnover")
-                    {
-                        Caption = 'Turnover';
-                        ToolTip = 'Turnover';
-                        Image = Turnover;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action T&urnover2';
-                        ObsoleteTag = '24.0';
-                        Visible = false;
-                        Enabled = false;
-                        RunObject = page "Item Turnover";
-                        RunPageLink = "No." = field("No."),
-                                      "Global Dimension 1 Filter" = field("Global Dimension 1 Filter"),
-                                      "Global Dimension 2 Filter" = field("Global Dimension 2 Filter"),
-                                      "Location Filter" = field("Location Filter"),
-                                      "Drop Shipment Filter" = field("Drop Shipment Filter"),
-                                      "Variant Filter" = field("Variant Filter");
-                    }
-                }
                 group("Statistics Group")
                 {
                     Caption = 'Statistics';
@@ -1059,14 +990,6 @@ page 5079318 "BET FN Bundle List"
                 actionref("Create &Bundles_Promoted"; "Create &Bundles")
                 {
                 }
-#pragma warning disable AL0432
-                actionref(Statistics_Promoted; Statistics)
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteTag = '24.0';
-                    ObsoleteReason = 'Group is obsolete.';
-                }
-#pragma warning restore AL0432
                 actionref("Items b&y colours and sizes_Promoted"; "Items b&y colours and sizes")
                 {
                 }
@@ -1124,54 +1047,6 @@ page 5079318 "BET FN Bundle List"
 
         [Obsolete('Not Used', '25.2')]
         DimCaption: array[10] of Text[30];
-
-    [Obsolete('#33538 Resolve warnings - Procedure has no references.', '24.4')]
-    procedure GetSelectionFilter(): Code[80]
-    var
-        Item: Record Item;
-        More: Boolean;
-        FirstItem: Code[30];
-        LastItem: Code[30];
-        SelectionFilter: Code[80];
-        ItemCount: Integer;
-    begin
-        SelectionFilter := '';
-        CurrPage.SetSelectionFilter(Item);
-        ItemCount := Item.Count();
-        if ItemCount > 0 then begin
-            Item.Find('-');
-            while ItemCount > 0 do begin
-                ItemCount := ItemCount - 1;
-                Item.MarkedOnly(false);
-                FirstItem := Item."No.";
-                LastItem := FirstItem;
-                More := (ItemCount > 0);
-                while More do
-                    if Item.Next() = 0 then
-                        More := false
-                    else
-                        if not Item.Mark() then
-                            More := false
-                        else begin
-                            LastItem := Item."No.";
-                            ItemCount := ItemCount - 1;
-                            if ItemCount = 0 then
-                                More := false;
-                        end;
-                if SelectionFilter <> '' then
-                    SelectionFilter := CopyStr(SelectionFilter + '|', 1, 80);
-                if FirstItem = LastItem then
-                    SelectionFilter := CopyStr(SelectionFilter + FirstItem, 1, 80)
-                else
-                    SelectionFilter := CopyStr(SelectionFilter + FirstItem + '..' + LastItem, 1, 80);
-                if ItemCount > 0 then begin
-                    Item.MarkedOnly(true);
-                    Item.Next();
-                end;
-            end;
-        end;
-        exit(SelectionFilter);
-    end;
 
     procedure SetSelection(var Item: Record Item)
     begin

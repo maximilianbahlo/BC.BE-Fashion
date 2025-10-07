@@ -131,36 +131,6 @@ page 5079410 "BET FN Item Category Card FN"
     {
         area(Navigation)
         {
-            group(Hierarchie)
-            {
-                Caption = 'Hierarchie';
-                ObsoleteState = Pending;
-                ObsoleteReason = '#23233 - Pending removal - group will be replaced by new group Hierarchy Group';
-                ObsoleteTag = '24.0';
-#pragma warning disable AW0014
-                Visible = false;
-#pragma warning restore AW0014
-                Enabled = false;
-                action("&Hierarchy")
-                {
-                    Caption = 'Hierarchy';
-                    ToolTip = 'Hierarchy';
-                    Image = Hierarchy;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action &Hierarchy2';
-                    ObsoleteTag = '24.0';
-                    Visible = false;
-                    Enabled = false;
-
-                    trigger OnAction()
-                    var
-                        ItemCategoryTreeList_LP: Page "BET FN Item CategoryTree List2";
-                    begin
-                        ItemCategoryTreeList_LP.SetExtRecord(Rec);
-                        ItemCategoryTreeList_LP.Run();
-                    end;
-                }
-            }
             group("Hierarchy Group")
             {
                 Caption = 'Hierarchy';
@@ -262,15 +232,6 @@ page 5079410 "BET FN Item Category Card FN"
             group(Category_Process)
             {
                 Caption = 'Process';
-#pragma warning disable AL0432
-                actionref("&Hierarchy_Promoted"; "&Hierarchy")
-                {
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteTag = '24.0';
-                    ObsoleteReason = '#31289 - Will be removed in the future';
-                }
-#pragma warning restore AL0432
                 actionref(InventoryValuation_Promoted; InventoryValuation)
                 {
                 }

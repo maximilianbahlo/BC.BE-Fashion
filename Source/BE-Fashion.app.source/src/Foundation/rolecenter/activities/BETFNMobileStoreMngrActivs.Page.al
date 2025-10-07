@@ -212,20 +212,26 @@ page 5232668 "BET FN Mobile Storemngr Activs"
                 field("Price Management - Open"; Rec."Price Management - Open")
                 {
                     ApplicationArea = All;
-                    Visible = not UsePriceNotifEntry;
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#40011 Pending removal - not used anymore (will be removed on version 29)';
+                    ObsoleteTag = '26.5';
                     DrillDownPageId = "BET FN Price Mgt";
                 }
                 field("Price Management Completed"; Rec."Price Management Completed")
                 {
                     ApplicationArea = All;
                     DrillDownPageId = "BET FN Price Mgt";
-                    Visible = not UsePriceNotifEntry;
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#40011 Pending removal - not used anymore (will be removed on version 29)';
+                    ObsoleteTag = '26.5';
+
                 }
                 field("Price Notifications - Open"; Rec."Open Price Notifications")
                 {
                     ApplicationArea = All;
                     Caption = 'Price Notifications - Open';
-                    Visible = UsePriceNotifEntry;
                     Image = Document;
 
                     trigger OnDrillDown()
@@ -240,7 +246,6 @@ page 5232668 "BET FN Mobile Storemngr Activs"
                 {
                     ApplicationArea = All;
                     Caption = 'Price Notifications - Completed';
-                    Visible = UsePriceNotifEntry;
                     Image = Checklist;
 
                     trigger OnDrillDown()
@@ -358,7 +363,10 @@ page 5232668 "BET FN Mobile Storemngr Activs"
         ScanChecksTOVisible: Boolean;
         ScanChecksWRVisible: Boolean;
         TransOrdsVisible: Boolean;
+        [Obsolete('#40011 Pending removal - not used anymore (will be removed on version 29)', '26.5')]
+#pragma warning disable AA0137
         UsePriceNotifEntry: Boolean;
+#pragma warning restore AA0137
         WhseRcptVisible: Boolean;
         LocationFilter: Text;
 
@@ -419,11 +427,6 @@ page 5232668 "BET FN Mobile Storemngr Activs"
         PriceMgtVisible := BETFNMobStoremanagerSetup."Show Price Mgt tiles";
         PrintJobsVisible := BETFNMobStoremanagerSetup."Show Print Jobs tiles";
         MultiChannelVisible := BETFNMobStoremanagerSetup."Show Multi-Channel tiles";
-
-        // [price-management]
-#pragma warning disable AL0432
-        UsePriceNotifEntry := BETFNFashionSetup."Use Price Notif. Entry";
-#pragma warning restore AL0432
     end;
 
     local procedure CreateNotification(NotificationMsg: Text)

@@ -296,52 +296,6 @@ page 5079332 "BET FN Freight Document"
                     end;
                 }
             }
-            group(Action5079247)
-            {
-                Caption = 'Release';
-                Image = ReleaseDoc;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#23233 - Pending removal - group will be replaced by new group Release Group';
-                ObsoleteTag = '24.0';
-                Enabled = false;
-                action(Release)
-                {
-                    ApplicationArea = All;
-                    Caption = 'Release';
-                    ToolTip = 'Release';
-                    Image = ReleaseDoc;
-                    ShortcutKey = 'Ctrl+F9';
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Release2';
-                    ObsoleteTag = '24.0';
-                    Visible = false;
-                    Enabled = false;
-                    trigger OnAction()
-                    var
-                        FreightDocumentMgt_LC: Codeunit "BET FN Freight Document Mgt";
-                    begin
-                        FreightDocumentMgt_LC.ReleaseDocument(Rec, true);
-                    end;
-                }
-                action("Re&open")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Reopen';
-                    ToolTip = 'Reopen';
-                    Image = ReOpen;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Re&open2';
-                    ObsoleteTag = '24.0';
-                    Visible = false;
-                    Enabled = false;
-                    trigger OnAction()
-                    var
-                        FreightDocumentMgt_LC: Codeunit "BET FN Freight Document Mgt";
-                    begin
-                        FreightDocumentMgt_LC.UnReleaseDocument(Rec, true);
-                    end;
-                }
-            }
             group("Release Group")
             {
                 Caption = 'Release';
@@ -421,22 +375,6 @@ page 5079332 "BET FN Freight Document"
                 actionref("Get Source Documents_Promoted"; "Get Source Documents")
                 {
                 }
-#pragma warning disable AL0432
-                actionref(Release_Promoted; Release)
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteTag = '24.0';
-                    ObsoleteReason = 'Action has been obsoleted.';
-                    Visible = false;
-                }
-                actionref("Re&open_Promoted"; "Re&open")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteTag = '24.0';
-                    ObsoleteReason = 'Action has been obsoleted.';
-                    Visible = false;
-                }
-#pragma warning restore AL0432
                 actionref("&Register_Promoted"; "&Register")
                 {
                 }

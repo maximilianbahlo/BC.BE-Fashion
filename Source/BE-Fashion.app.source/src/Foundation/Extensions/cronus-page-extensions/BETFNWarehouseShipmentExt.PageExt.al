@@ -189,24 +189,6 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
                 ApplicationArea = All;
                 Editable = false;
             }
-            group("BET FN 1 Step Multipicking")
-            {
-                Caption = '1 Step Multipicking';
-                ObsoleteState = Pending;
-                ObsoleteReason = '#34101 Pending removal - group will be removed in future.';
-                ObsoleteTag = '24.5';
-                Visible = false;
-                Enabled = false;
-            }
-            group("BET FN 2 Step Multipicking")
-            {
-                Caption = '2 Step Multipicking';
-                ObsoleteState = Pending;
-                ObsoleteReason = '#34101 Pending removal - group will be removed in future.';
-                ObsoleteTag = '24.5';
-                Visible = false;
-                Enabled = false;
-            }
         }
 
 

@@ -1888,12 +1888,6 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         PurchaseHeader_LT.Modify();
     end;
 
-    [Obsolete('#32318 Pending removal - Parameter QtyBuffer_P: var removed ==> replaced by prcedure SetFilterForPurchLine2(...)', '24.2')]
-    procedure SetFilterForPurchLine(var PurchaseHeader_PT: Record "Purchase Header"; var PurchaseLine_PT: Record "Purchase Line"; var ININVOICLine_PT: Record "BET FN IN INVOIC Line"; var QtyBuffer_P: Decimal): Boolean
-    begin
-        exit(SetFilterForPurchLine2(PurchaseHeader_PT, PurchaseLine_PT, ININVOICLine_PT, QtyBuffer_P));
-    end;
-
     procedure SetFilterForPurchLine2(var PurchaseHeader: Record "Purchase Header"; var PurchaseLine: Record "Purchase Line"; var ININVOICLine: Record "BET FN IN INVOIC Line"; QtyBuffer_P: Decimal): Boolean
     var
         Item_LT: Record Item;

@@ -566,20 +566,15 @@ table 5138649 "BET FN Planning View"
             Caption = 'Plan S.Price Init. Inv.';
 
             ObsoleteState = Pending;
-            ObsoleteTag = '22.4';
+            ObsoleteTag = '26.5';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
-            ToolTip = 'Specifies the Plan S.Price Init. Inv.';
-            trigger OnValidate()
-            begin
-                CalcPlanValues_GC.EnterFromViewTable(Rec, FieldNo("Plan S.Price Init. Inv."), FieldNo("Plan S.Price Init. Inv."), xRec);
-            end;
         }
         field(2350; "Plan S.Price Closing Inv."; Decimal)
         {
             Caption = 'Plan S.Price Closing Inv.';
 
             ObsoleteState = Pending;
-            ObsoleteTag = '22.4';
+            ObsoleteTag = '26.5';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
             ToolTip = 'Specifies the Plan S.Price Closing Inv.';
         }
@@ -606,20 +601,15 @@ table 5138649 "BET FN Planning View"
             Caption = 'Plan P.Price Init. Inv.';
 
             ObsoleteState = Pending;
-            ObsoleteTag = '22.4';
+            ObsoleteTag = '26.5';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
-            ToolTip = 'Specifies the Plan P.Price Init. Inv.';
-            trigger OnValidate()
-            begin
-                CalcPlanValues_GC.EnterFromViewTable(Rec, FieldNo("Plan P.Price Init. Inv."), FieldNo("Plan P.Price Init. Inv."), xRec);
-            end;
         }
         field(2450; "Plan P.Price Closing Inv."; Decimal)
         {
             Caption = 'Plan P.Price Closing Inv.';
 
             ObsoleteState = Pending;
-            ObsoleteTag = '22.4';
+            ObsoleteTag = '26.5';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
             ToolTip = 'Specifies the Plan P.Price Closing Inv.';
         }
@@ -705,26 +695,16 @@ table 5138649 "BET FN Planning View"
             Caption = 'Plan Calc. Init. Inv. %';
 
             ObsoleteState = Pending;
-            ObsoleteTag = '22.4';
+            ObsoleteTag = '26.5';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
-            ToolTip = 'Specifies the Plan Calc. Init. Inv. %.';
-            trigger OnValidate()
-            begin
-                CalcPlanValues_GC.EnterFromViewTable(Rec, FieldNo("Plan Calc. Init. Inv. %"), FieldNo("Plan Calc. Init. Inv. %"), xRec);
-            end;
         }
         field(2560; "Plan Calc. Closing Inv. %"; Decimal)
         {
             Caption = 'Plan Calc. Closing Inv. %';
 
             ObsoleteState = Pending;
-            ObsoleteTag = '22.4';
+            ObsoleteTag = '26.5';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
-            ToolTip = 'Specifies the Plan Calc. Closing Inv. %.';
-            trigger OnValidate()
-            begin
-                CalcPlanValues_GC.EnterFromViewTable(Rec, FieldNo("Plan Calc. Closing Inv. %"), FieldNo("Plan Calc. Closing Inv. %"), xRec);
-            end;
         }
         field(2660; "Plan Sales Order Amount"; Decimal)
         {
@@ -893,7 +873,7 @@ table 5138649 "BET FN Planning View"
             Caption = 'Ref. S.Price Init. Inv.';
 
             ObsoleteState = Pending;
-            ObsoleteTag = '22.4';
+            ObsoleteTag = '26.5';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
             ToolTip = 'Specifies the Ref. S.Price Init. Inv.';
         }
@@ -902,7 +882,7 @@ table 5138649 "BET FN Planning View"
             Caption = 'Ref. S.Price Closing Inv.';
 
             ObsoleteState = Pending;
-            ObsoleteTag = '22.4';
+            ObsoleteTag = '26.5';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
             ToolTip = 'Specifies the Ref. S.Price Closing Inv.';
         }
@@ -921,7 +901,7 @@ table 5138649 "BET FN Planning View"
             Caption = 'Ref. P.Price Init. Inv.';
 
             ObsoleteState = Pending;
-            ObsoleteTag = '22.4';
+            ObsoleteTag = '26.5';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
             ToolTip = 'Specifies the Ref. P.Price Init. Inv.';
         }
@@ -930,7 +910,7 @@ table 5138649 "BET FN Planning View"
             Caption = 'Ref. P.Price Closing Inv.';
 
             ObsoleteState = Pending;
-            ObsoleteTag = '22.4';
+            ObsoleteTag = '26.5';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
             ToolTip = 'Specifies the Ref. P.Price Closing Inv.';
         }
@@ -959,7 +939,7 @@ table 5138649 "BET FN Planning View"
             Caption = 'Ref. Calc. Init. Inv. %';
 
             ObsoleteState = Pending;
-            ObsoleteTag = '22.4';
+            ObsoleteTag = '26.5';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
             ToolTip = 'Specifies the Ref. Calc. Init. Inv. %.';
         }

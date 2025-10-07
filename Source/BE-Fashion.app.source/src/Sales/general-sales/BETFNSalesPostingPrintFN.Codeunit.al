@@ -19,37 +19,6 @@ codeunit 5138680 "BET FN Sales Posting Print FN"
         ReceiveInvoiceQst: Label '&Receive,&Invoice,Receive &and Invoice';
         ShipInvoiceQst: Label '&Ship,&Invoice,Ship &and Invoice';
 
-    [Obsolete('#33509 Pending Removal - procedure will be replaced by Code2 - Parameters SendReportAsMail, HideDialog_P, DefaultOption should not be var', '24.4')]
-    procedure "Code"(var SalesHeader_PT: Record "Sales Header"; var HideDialog_P: Boolean; var IsHandled_P: Boolean; var SendReportAsEmail_P: Boolean; var DefaultOption_P: Integer)
-    var
-        SalesSetup_LT: Record "Sales & Receivables Setup";
-        SalesPostICPostingFunct_LC: Codeunit "BET FN Sales Post IC Post Func";
-        BETFNSalesPostingFunctions: Codeunit "BET FN Sales Posting Functions";
-        SalesPostViaJobQueue_LC: Codeunit "Sales Post via Job Queue";
-        JobQueuePostingNotAllowedErr: Label 'Posting via job queue is not allowed for transfer customers.';
-    begin
-        IsHandled_P := true;
-        // [intercompany]
-        SalesPostICPostingFunct_LC.CheckICDocument(SalesHeader_PT);
-
-        if not HideDialog_P then
-            if not ConfirmPost(SalesHeader_PT, DefaultOption_P) then
-                exit;
-
-        SalesSetup_LT.Get();
-        if SalesSetup_LT."Post & Print with Job Queue" and not SendReportAsEmailGlobal then begin
-            if SalesHeader_PT."BET FN Transfer Customer" then
-                Error(JobQueuePostingNotAllowedErr);
-            SalesPostViaJobQueue_LC.EnqueueSalesDoc(SalesHeader_PT);
-        end else begin
-            Clear(BETFNSalesPostingFunctions);
-            BETFNSalesPostingFunctions.CallSalesPostWithSupressedCommit(SalesHeader_PT);
-            GetReport(SalesHeader_PT);
-        end;
-
-        Commit();
-    end;
-
     procedure "Code2"(var SalesHeader: Record "Sales Header"; HideDialog: Boolean; var IsHandled: Boolean; SendReportAsEmail: Boolean; DefaultOption: Integer)
     var
         SalesSetup: Record "Sales & Receivables Setup";

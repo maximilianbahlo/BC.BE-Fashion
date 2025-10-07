@@ -1572,11 +1572,5 @@ table 5079439 "BET FN Process Chain Line"
 
         UpdatePurchOrderDates(OrderNo_P);
     end;
-
-    [Obsolete('#33530 in not needed - will be removed in the future', '24.4')]
-    procedure SetSkipConfirmation(Set_P: Boolean)
-    begin
-        // SkipConfirmation_G := Set_P;
-    end;
 }
 

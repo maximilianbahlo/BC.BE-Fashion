@@ -65,7 +65,6 @@ codeunit 5079459 "BET FN EDI Mgt"
     var
         BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
         SkipError_G: Boolean;
-        SkipGetStamp_G: Boolean;
         CouldNotFindGlnErr: Label 'Could not find GLN for internal participant no. %1, type %2 %3.', Comment = '%1 %2 %3';
         CouldNotFindUniqueGlnErr: Label 'Could not find unique GLN for internal participant no. %1, type %2 %3.', Comment = '%1 %2 %3';
         CouldNotFindInternalParticipantNoErr: Label 'Could not find internal Participant No for GLN %1 and Type %2.', Comment = '%1 %2';
@@ -364,16 +363,6 @@ codeunit 5079459 "BET FN EDI Mgt"
         if Evaluate(Year, CopyStr(EDIDateString, 1, 4)) and Evaluate(Month, CopyStr(EDIDateString, 5, 2))
         and Evaluate(Day, CopyStr(EDIDateString, 7, 2)) then
             exit(DMY2Date(Day, Month, Year));
-    end;
-
-    [Obsolete('#32318 Pending removal - Parameter and return value length 17/18 -> inf and cut in Code ==> replaced by procedure ConvertEDIPrice', '24.2')]
-    procedure ConvertEDIPrice(EDIPriceString_P: Text[17]): Text[18]
-    var
-        IntBuffer: Integer;
-    begin
-#pragma warning disable AA0139
-        exit(this.ConvertEDIPrice(EDIPriceString_P, 0));
-#pragma warning restore AA0139
     end;
 
     procedure ConvertEDIPrice(EDIPriceString: Text; CutToLength: Integer): Text
@@ -734,18 +723,6 @@ codeunit 5079459 "BET FN EDI Mgt"
     /// Downloads the specified export file.
     /// </summary>
     /// <param name="FilePath">The path to the export file.</param>
-    [Obsolete('#32318 Pending removal - Parameter never used', '24.2')]
-    procedure DownloadExportFile(FullFileName: Text[2048]; ILNReceiver: Code[13])
-    var
-        BETFNEDIStorage: Interface "BET FN EDI Storage";
-    begin
-        this.GetHandler(BETFNEDIStorage);
-        BETFNEDIStorage.DownloadExportFile(FullFileName);
-    end;
-    /// <summary>
-    /// Downloads the specified export file.
-    /// </summary>
-    /// <param name="FilePath">The path to the export file.</param>
     procedure DownloadExportFile(FullFileName: Text[2048])
     var
         BETFNEDIStorage: Interface "BET FN EDI Storage";
@@ -1090,7 +1067,6 @@ codeunit 5079459 "BET FN EDI Mgt"
         IsHandled: Boolean;
     begin
 #pragma warning disable AL0432
-        this.OnBeforeGetGLN(ParticipantType_P, InternalParticipantNo_P, Ship_BillToCode_P, Parameter_P, ErrorText_P, ReturnValue, IsHandled);
         this.OnBeforeGetGLN2(ParticipantType_P, InternalParticipantNo_P, Ship_BillToCode_P, Parameter_P, ErrorText_P, this.SkipError_G, ReturnValue, IsHandled);
 #pragma warning restore AL0432
         if IsHandled then
@@ -1151,10 +1127,6 @@ codeunit 5079459 "BET FN EDI Mgt"
     begin
         DummyParam := '';
 #pragma warning disable AL0432
-        this.OnBeforeGetGLN(ParticipantType_P.AsInteger(), InternalParticipantNo_P, Ship_BillToCode_P, DummyParam, ErrorText_P, ReturnValue, IsHandled);
-        if IsHandled then
-            exit(ReturnValue);
-
         this.OnBeforeGetGLN2(ParticipantType_P.AsInteger(), InternalParticipantNo_P, Ship_BillToCode_P, DummyParam, ErrorText_P, this.SkipError_G, ReturnValue, IsHandled);
         if IsHandled then
             exit(ReturnValue);
@@ -1477,23 +1449,6 @@ codeunit 5079459 "BET FN EDI Mgt"
         end;
 
         exit(0);
-    end;
-
-    [Obsolete('#32318 Pending removal - Parameter length 1024/100->Inf. - replaced by GetNextEDIToken(...)', '24.2')]
-    procedure GetNextToken(var Line_P: Text[1024]; Separator_P: Text[1]): Text[250]
-    var
-        Token_L: Text[250];
-    begin
-        if StrPos(Line_P, Separator_P) <> 0 then begin
-            Token_L := CopyStr(CopyStr(Line_P, 1, StrPos(Line_P, Separator_P) - StrLen(Separator_P)), 1, MaxStrLen(Token_L));
-            Line_P := CopyStr(CopyStr(Line_P, StrPos(Line_P, Separator_P) + StrLen(Separator_P)), 1, MaxStrLen(Line_P));
-        end else
-            if StrLen(Line_P) > 0 then begin
-                Token_L := CopyStr(Line_P, 1, MaxStrLen(Token_L));
-                Line_P := '';
-            end else
-                Token_L := ''; // for missing content
-        exit(Token_L);
     end;
 
     procedure GetNextEDIToken(var Line_P: Text; Separator_P: Text[1]): Text[250]
@@ -2478,14 +2433,6 @@ codeunit 5079459 "BET FN EDI Mgt"
         this.SkipError_G := SetSkipError_P;
     end;
 
-    [Obsolete('#32318 Pending removal - Procedure SetSkipGetStamp(..) is useless - set paremeter newer used', '24.2')]
-    procedure SetSkipGetStamp(NewSkipGetStamp_P: Boolean)
-    begin
-#pragma warning disable AA0206
-        this.SkipGetStamp_G := NewSkipGetStamp_P;
-#pragma warning restore AA0206
-    end;
-
     procedure StartEdiBatchProcessMgt(SourceType_P: Text[6]; FromImport_P: Boolean; HideDialog_P: Boolean): Boolean
     var
         EDIProcessBatchMgt_LC: Codeunit "BET FN EDI Process Batch Mgt";
@@ -2613,12 +2560,6 @@ codeunit 5079459 "BET FN EDI Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckVendorBlockedChecked(VendorNo_P: Code[20]; var ErrorText_P: Text; var Return: Boolean; var IsHandled: Boolean)
-    begin
-    end;
-
-    [Obsolete('#33124 removed - The procedure is no longer needed.', '24.4')]
-    [IntegrationEvent(false, false)]
-    local procedure OnBeforeGetGLN(ParticipantType_P: Option; InternalParticipantNo_P: Code[20]; Ship_BillToCode_P: Code[10]; Parameter_P: Code[10]; var ErrorText_P: Text; var ReturnValue: Text[13]; var IsHandled: Boolean)
     begin
     end;
 

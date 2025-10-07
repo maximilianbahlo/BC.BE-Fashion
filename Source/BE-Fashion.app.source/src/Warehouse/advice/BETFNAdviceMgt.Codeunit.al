@@ -1363,24 +1363,6 @@ codeunit 5079203 "BET FN Advice Mgt"
     end;
 
     /// <summary>
-    /// Check for existing Uncanceled Advice
-    /// </summary>
-    /// <param name="PurchRcptLine_PT">VAR Record "Purch. Rcpt. Line".</param>
-    /// <param name="PostedWhseReceiptLine_PT">Record "Posted Whse. Receipt Line".</param>
-    /// <param name="PostedWhseRcptLineFound_P">VAR Boolean.</param>
-    /// <param name="DocLineNo_P">Integer.</param>
-    [Obsolete('#32237 Pending removal - var parameter not needed', '24.2')]
-    procedure CheckIfUncanceledAdviceExists(var PurchRcptLine_PT: Record "Purch. Rcpt. Line"; PostedWhseReceiptLine_PT: Record "Posted Whse. Receipt Line"; var PostedWhseRcptLineFound_P: Boolean; DocLineNo_P: Integer)
-    var
-        ReceiptBelongsToAdviceErr: Label 'For Receipt %1 belongs to an Advice. Please use the Cancel function at Advice.', Comment = '%1';
-    begin
-        // Prüfen, ob nicht stornierte Avise existieren
-        if PostedWhseRcptLineFound_P then
-            if CheckUncanceledAdviceExists(PostedWhseReceiptLine_PT) then
-                Error(ReceiptBelongsToAdviceErr, PurchRcptLine_PT."Document No.");
-    end;
-
-    /// <summary>
     /// Check Uncanceled Advice exists
     /// </summary>
     /// <param name="PurchRcptLine">VAR Record "Purch. Rcpt. Line".</param>

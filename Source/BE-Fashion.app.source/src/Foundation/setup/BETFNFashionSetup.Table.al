@@ -1083,22 +1083,10 @@ table 5079200 "BET FN Fashion Setup"
         {
             Caption = 'Use Price Notifications';
             InitValue = true;
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#31289 - Will be removed in the future';
             ObsoleteTag = '24.0';
             ToolTip = 'Use new Price Notification Entry table and pages instead of Price Mgt. Location';
-            trigger OnValidate()
-            var
-                BETFNPriceMgt: Codeunit "BET FN Price Mgt";
-                ConfirmManagement: Codeunit "Confirm Management";
-                UsePriceNotifEntryQst: Label 'Are you sure you want to switch to the new Price Management Location design?';
-            begin
-                if Rec."Use Price Notif. Entry" = true then
-                    if ConfirmManagement.GetResponse(UsePriceNotifEntryQst, false) then
-#pragma warning disable AL0432
-                        BETFNPriceMgt.UpdatePriceMgtLocation();
-#pragma warning restore AL0432
-            end;
         }
         #endregion [price-management]
         #region [Adjustment for Transfer Shipment]

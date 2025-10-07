@@ -69,23 +69,6 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
     /// <summary>
     /// Set global filters.
     /// </summary>
-    /// <param name="ItemNoFilter">Text[1024].</param>
-    /// <param name="ColourFilter">Text[1024].</param>
-    /// <param name="LocationFilter">Text[1024].</param>
-    /// <param name="SizeFilter">Text[1024].</param>
-    /// <param name="ItemNo2Filter">Text[1024].</param>
-    [Obsolete('#32289 Pending removal - Parameter length 1024->Inf. ', '24.2')]
-    procedure SetGlobalFilters(ItemNoFilter: Text[1024]; ColourFilter: Text[1024]; LocationFilter: Text[1024]; SizeFilter: Text[1024]; ItemNo2Filter: Text[1024])
-    begin
-        ItemNoFilterGlobal := ItemNoFilter;
-        ColourFilterGlobal := ColourFilter;
-        LocationFilterGlobal := LocationFilter;
-        SizeFilterGlobal := SizeFilter;
-        ItemNo2FilterGlobal := ItemNo2Filter;
-    end;
-    /// <summary>
-    /// Set global filters.
-    /// </summary>
     /// <param name="ItemNoFilter">Text.</param>
     /// <param name="ColourFilter">Text.</param>
     /// <param name="LocationFilter">Text.</param>
@@ -159,43 +142,6 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
     /// <summary>
     /// Check if inventory for Location exist.
     /// </summary>
-    /// <param name="LocationFilter">Text[100].</param>
-    /// <param name="TempItemVariant">Temporary VAR Record "Item Variant".</param>
-    /// <returns>Return value of type Boolean.</returns>
-    [Obsolete('#32289 Pending removal - Parameter length 100->Inf. ', '24.2')]
-    procedure CheckIfInventoryForLocationExist(LocationFilter: Text[100]; var TempItemVariant: Record "Item Variant" temporary): Boolean
-    var
-        ItemLedgerEntry: Record "Item Ledger Entry";
-    begin
-
-
-        TempItemVariant.Reset();
-        TempItemVariant.SetCurrentKey("Item No.", "BET FN Colour", "BET FN Size Run", "BET FN Sequence Size");
-        if TempItemVariant.FindSet() then begin
-
-            ItemLedgerEntry.Reset();
-            ItemLedgerEntry.SetCurrentKey("Item No.", "Entry Type", "Variant Code", "Drop Shipment", "Location Code", "Posting Date");
-            if LocationFilter <> '' then
-                ItemLedgerEntry.SetFilter("Location Code", LocationFilter);
-
-            ItemLedgerEntry.SetRange("Item No.", TempItemVariant."Item No.");
-            ItemLedgerEntry.CalcSums(Quantity);
-            if ItemLedgerEntry.Quantity = 0 then
-                exit(false);
-
-            repeat
-                ItemLedgerEntry.SetRange("Variant Code", TempItemVariant.Code);
-                ItemLedgerEntry.CalcSums(Quantity);
-                if ItemLedgerEntry.Quantity <> 0 then
-                    exit(true);
-            until TempItemVariant.Next() = 0;
-        end;
-
-        exit(false);
-    end;
-    /// <summary>
-    /// Check if inventory for Location exist.
-    /// </summary>
     /// <param name="LocationFilter">Text.</param>
     /// <param name="TempItemVariant">Temporary VAR Record "Item Variant".</param>
     /// <returns>Return value of type Boolean.</returns>
@@ -229,29 +175,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
 
         exit(false);
     end;
-    /// <summary>
-    /// Check if Sales Quantity exist.
-    /// </summary>
-    /// <param name="LocationFilter">Text[100].</param>
-    /// <param name="ItemNo">Code[20].</param>
-    /// <param name="Colour">Code[35].</param>
-    /// <param name="SizeRun">Code[10].</param>
-    /// <returns>Return value of type Boolean.</returns>
-    [Obsolete('#32289 Pending removal - Parameter length 100->Inf. ', '24.2')]
-    procedure CheckIfSalesQuantityExist(LocationFilter: Text[100]; ItemNo: Code[20]; Colour: Code[35]; SizeRun: Code[10]): Boolean
-    var
-        BETFNAdvancedInvtInfoSO: Query "BET FN Advanced Invt Info SO";
-    begin
-        if LocationFilter <> '' then
-            BETFNAdvancedInvtInfoSO.SetFilter(Location_Code_Filter, LocationFilter);
-        BETFNAdvancedInvtInfoSO.SetRange(No_Filter, ItemNo);
-        BETFNAdvancedInvtInfoSO.SetRange(Colour_Filter, Colour);
-        BETFNAdvancedInvtInfoSO.SetRange(Size_Run_Filter, SizeRun);
-        BETFNAdvancedInvtInfoSO.SetFilter(OutstQtyBase_Filter, '>0');
-        BETFNAdvancedInvtInfoSO.TopNumberOfRows(1);
-        BETFNAdvancedInvtInfoSO.Open();
-        exit(BETFNAdvancedInvtInfoSO.Read());
-    end;
+
     /// <summary>
     /// Check if Sales Quantity exist.
     /// </summary>
@@ -273,31 +197,6 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         BETFNAdvancedInvtInfoSO.TopNumberOfRows(1);
         BETFNAdvancedInvtInfoSO.Open();
         exit(BETFNAdvancedInvtInfoSO.Read());
-    end;
-    /// <summary>
-    /// Check if Purchase Quantity exist.
-    /// </summary>
-    /// <param name="LocationFilter">Text[100].</param>
-    /// <param name="ItemNo">Code[20].</param>
-    /// <param name="Colour">Code[35].</param>
-    /// <param name="SizeRun">Code[10].</param>
-    /// <returns>Return value of type Boolean.</returns>
-    [Obsolete('#32289 Pending removal - Parameter length 100->Inf. ', '24.2')]
-    procedure CheckIfPurchaseQuantityExist(LocationFilter: Text[100]; ItemNo: Code[20]; Colour: Code[35]; SizeRun: Code[10]): Boolean
-    var
-        BETFNAdvancedInvtInfoPO: Query "BET FN Advanced Invt Info PO";
-    begin
-        Clear(BETFNAdvancedInvtInfoPO);
-        if LocationFilter <> '' then
-            BETFNAdvancedInvtInfoPO.SetFilter(Location_Code_Filter, LocationFilter);
-        BETFNAdvancedInvtInfoPO.SetRange(No_Filter, ItemNo);
-        BETFNAdvancedInvtInfoPO.SetRange(Colour_Filter, Colour);
-        BETFNAdvancedInvtInfoPO.SetRange(Size_Run_Filter, SizeRun);
-        BETFNAdvancedInvtInfoPO.SetFilter(OutstQtyBase_Filter, '>0');
-        BETFNAdvancedInvtInfoPO.SetFilter(Variant_Code, '<>%1', '');
-        BETFNAdvancedInvtInfoPO.TopNumberOfRows(1);
-        BETFNAdvancedInvtInfoPO.Open();
-        exit(BETFNAdvancedInvtInfoPO.Read());
     end;
 
     /// <summary>
@@ -416,31 +315,6 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
     /// <summary>
     /// Check if Advice Quantity exist.
     /// </summary>
-    /// <param name="LocationFilter">Text[100].</param>
-    /// <param name="ItemNo">Code[20].</param>
-    /// <param name="Colour">Code[35].</param>
-    /// <param name="SizeRun">Code[10].</param>
-    /// <returns>Return value of type Boolean.</returns>
-    [Obsolete('#32289 Pending removal - Parameter length 100->Inf. ', '24.2')]
-    procedure CheckIfAdviceQuantityExist(LocationFilter: Text[100]; ItemNo: Code[20]; Colour: Code[35]; SizeRun: Code[10]): Boolean
-    var
-        BETFNAdvancedInvtInfoAD: Query "BET FN Advanced Invt Info AD";
-    begin
-        Clear(BETFNAdvancedInvtInfoAD);
-        if LocationFilter <> '' then
-            BETFNAdvancedInvtInfoAD.SetFilter(Target_Location_Code_Filter, LocationFilter);
-        BETFNAdvancedInvtInfoAD.SetRange(ItemNo_Filter, ItemNo);
-        BETFNAdvancedInvtInfoAD.SetRange(Colour_Filter, Colour);
-        BETFNAdvancedInvtInfoAD.SetRange(Size_Run_Filter, SizeRun);
-        BETFNAdvancedInvtInfoAD.SetFilter(OutstQtyBase_Filter, '>0');
-        BETFNAdvancedInvtInfoAD.SetFilter(Variant_Code, '<>%1', '');
-        BETFNAdvancedInvtInfoAD.TopNumberOfRows(1);
-        BETFNAdvancedInvtInfoAD.Open();
-        exit(BETFNAdvancedInvtInfoAD.Read());
-    end;
-    /// <summary>
-    /// Check if Advice Quantity exist.
-    /// </summary>
     /// <param name="LocationFilter">Text.</param>
     /// <param name="ItemNo">Code[20].</param>
     /// <param name="Colour">Code[35].</param>
@@ -461,31 +335,6 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         BETFNAdvancedInvtInfoAD.TopNumberOfRows(1);
         BETFNAdvancedInvtInfoAD.Open();
         exit(BETFNAdvancedInvtInfoAD.Read());
-    end;
-    /// <summary>
-    /// Check if Production Output Quantity exist.
-    /// </summary>
-    /// <param name="LocationFilter">Text[100].</param>
-    /// <param name="ItemNo">Code[20].</param>
-    /// <param name="Colour">Code[35].</param>
-    /// <param name="SizeRun">Code[10].</param>
-    /// <returns>Return value of type Boolean.</returns>
-    [Obsolete('#32289 Pending removal - Parameter length 1024/100->Inf. ', '24.2')]
-    procedure CheckIfProductionOutputQuantityExist(LocationFilter: Text[100]; ItemNo: Code[20]; Colour: Code[35]; SizeRun: Code[10]): Boolean
-    var
-        BETFNAdvancedInvtInfoPRO: Query "BET FN Advanced Invt Info PRO";
-    begin
-        Clear(BETFNAdvancedInvtInfoPRO);
-        if LocationFilter <> '' then
-            BETFNAdvancedInvtInfoPRO.SetFilter(Location_Code_Filter, LocationFilter);
-        BETFNAdvancedInvtInfoPRO.SetRange(ItemNo_Filter, ItemNo);
-        BETFNAdvancedInvtInfoPRO.SetRange(Colour_Filter, Colour);
-        BETFNAdvancedInvtInfoPRO.SetRange(Size_Run_Filter, SizeRun);
-        BETFNAdvancedInvtInfoPRO.SetFilter(RemainingQtyBase_Filter, '>0');
-        BETFNAdvancedInvtInfoPRO.SetFilter(Variant_Code, '<>%1', '');
-        BETFNAdvancedInvtInfoPRO.TopNumberOfRows(1);
-        BETFNAdvancedInvtInfoPRO.Open();
-        exit(BETFNAdvancedInvtInfoPRO.Read());
     end;
 
     /// <summary>
@@ -511,32 +360,6 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         BETFNAdvancedInvtInfoPRO.TopNumberOfRows(1);
         BETFNAdvancedInvtInfoPRO.Open();
         exit(BETFNAdvancedInvtInfoPRO.Read());
-    end;
-
-    /// <summary>
-    /// Check if Production Consumption Quantity exist.
-    /// </summary>
-    /// <param name="LocationFilter">Text[100].</param>
-    /// <param name="ItemNo">Code[20].</param>
-    /// <param name="Colour">Code[35].</param>
-    /// <param name="SizeRun">Code[10].</param>
-    /// <returns>Return value of type Boolean.</returns>
-    [Obsolete('#32289 Pending removal - Parameter length 1024/100->Inf. ', '24.2')]
-    procedure CheckIfProductionConsumptionQuantityExist(LocationFilter: Text[100]; ItemNo: Code[20]; Colour: Code[35]; SizeRun: Code[10]): Boolean
-    var
-        BETFNAdvancedInvtInfoPRL: Query "BET FN Advanced Invt Info PRL";
-    begin
-        Clear(BETFNAdvancedInvtInfoPRL);
-        if LocationFilter <> '' then
-            BETFNAdvancedInvtInfoPRL.SetFilter(Location_Code_Filter, LocationFilter);
-        BETFNAdvancedInvtInfoPRL.SetRange(ItemNo_Filter, ItemNo);
-        BETFNAdvancedInvtInfoPRL.SetRange(Colour_Filter, Colour);
-        BETFNAdvancedInvtInfoPRL.SetRange(Size_Run_Filter, SizeRun);
-        BETFNAdvancedInvtInfoPRL.SetFilter(RemainingQtyBase_Filter, '>0');
-        BETFNAdvancedInvtInfoPRL.SetFilter(Variant_Code, '<>%1', '');
-        BETFNAdvancedInvtInfoPRL.TopNumberOfRows(1);
-        BETFNAdvancedInvtInfoPRL.Open();
-        exit(BETFNAdvancedInvtInfoPRL.Read());
     end;
 
     /// <summary>
@@ -760,54 +583,6 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         OnAfterCreateAdvancedInventoryMatrix(TempBETFNAdvancedInventoryInfoGlobal2, tempBETFNAdvancedInventoryInfo);
     end;
 
-    /// <summary>
-    /// Calculate Inventory.
-    /// </summary>
-    /// <param name="LocationFilter">Text[100].</param>
-    /// <param name="ItemNo">Code[20].</param>
-    /// <param name="Variant">Code[10].</param>
-    /// <param name="Quantity">VAR Decimal.</param>
-    [Obsolete('#32289 Pending removal - Parameter length 1024/100->Inf. ', '24.2')]
-    procedure CalculateInventory(LocationFilter: Text[100]; ItemNo: Code[20]; Variant: Code[10]; var Quantity: Decimal)
-    var
-        Item: Record Item;
-        BETFNInventoryPerLocation: Query "BET FN Inventory Per Location";
-    begin
-        Clear(Quantity);
-        Clear(BETFNInventoryPerLocation);
-        // statt:
-        // InventoryPerLocation_LQ.SetRange(ItemNo_Filter,ItemNo);
-        // InventoryPerLocation_LQ.SetRange(Variant_Filter,Variant);
-        // InventoryPerLocation_LQ.SetFilter(Location_Filter,LocationFilter);
-        BETFNInventoryPerLocation.SetRange(ItemNo, ItemNo);
-        BETFNInventoryPerLocation.SetRange(VariantCode, Variant);
-        BETFNInventoryPerLocation.SetFilter(LocationCode, LocationFilter);
-        BETFNInventoryPerLocation.SetRange(Type, Item.Type::Inventory);
-        BETFNInventoryPerLocation.Open();
-        while BETFNInventoryPerLocation.Read() do
-            Quantity += BETFNInventoryPerLocation.InventoryQty_Sum;
-
-        //STATT:
-        // Clear(Quantity);
-        //
-        // FashionStat_LT.Reset();
-        //
-        // if LocationFilter <> '' then
-        //  FashionStat_LT.SetFilter(LocFT, LocationFilter);
-        //
-        // if ItemNo <> '' then
-        //  FashionStat_LT.SetRange(ItemFT, ItemNo);
-        //
-        // if ItemVariant_LT.Get(ItemNo, Variant) then  BEGIN
-        //  FashionStat_LT.SetRange(SizeRunFT, ItemVariant_LT."Size Run");
-        //  FashionStat_LT.SetRange(SizeFT, ItemVariant_LT.Size);
-        //  FashionStat_LT.SetRange(ColourFT, ItemVariant_LT.Colour);
-        //  FashionStat_LT.CalcFields("Inventory Quantity");
-        //  Quantity := FashionStat_LT."Inventory Quantity";
-        // end else begin
-        //  Quantity := 0;
-        // end;
-    end;
 
     /// <summary>
     /// Calculate Inventory.
@@ -1121,11 +896,6 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
                     BETFNAdvInvInfoLotNos.ShowLotNos2(tempBETFNAdvancedInventoryInfo, NextEntryNo, SizeFilterGlobal);
                     if not LineCreated_L then
                         LineCreated_L := true;
-#pragma warning disable AL0432
-#pragma warning disable AA0139
-                    OnAfterInsertLocationInventoryLinesPerLocation(tempBETFNAdvancedInventoryInfo, TempBETFNAdvancedInventoryInfoGlobal, NextEntryNo, tempItemVariant, Item, SizeFilterGlobal);
-#pragma warning restore AA0139
-#pragma warning restore AL0432
                     OnAfterInsertLocationInventoryLinesPerLocation2(tempBETFNAdvancedInventoryInfo, TempBETFNAdvancedInventoryInfoGlobal, NextEntryNo, tempItemVariant, Item, SizeFilterGlobal);
                 end;
             until Location.Next() = 0;
@@ -1211,11 +981,6 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
                     InsertQuantityInformation(tempBETFNAdvancedInventoryInfo);
                     tempBETFNAdvancedInventoryInfo.Insert();
                     BETFNAdvInvInfoLotNos.ShowLotNos2(tempBETFNAdvancedInventoryInfo, NextEntryNo, SizeFilterGlobal);
-#pragma warning disable AL0432
-#pragma warning disable AA0139
-                    OnAfterInsertSalesOrderLinesDetail(tempBETFNAdvancedInventoryInfo, TempBETFNAdvancedInventoryInfoGlobal, NextEntryNo, Item, LocationFilter, SizeFilterGlobal, BETFNAdvancedInvtInfoSO);
-#pragma warning restore AA0139
-#pragma warning restore AL0432
                     OnAfterInsertSalesOrderLinesDetail2(tempBETFNAdvancedInventoryInfo, TempBETFNAdvancedInventoryInfoGlobal, NextEntryNo, Item, LocationFilter, SizeFilterGlobal, BETFNAdvancedInvtInfoSO);
                 end;
         end;
@@ -1300,11 +1065,6 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
                     InsertQuantityInformation(tempBETFNAdvancedInventoryInfo);
                     tempBETFNAdvancedInventoryInfo.Insert();
                     BETFNAdvInvInfoLotNos.ShowLotNos2(tempBETFNAdvancedInventoryInfo, NextEntryNo, SizeFilterGlobal);
-#pragma warning disable AL0432
-#pragma warning disable AA0139
-                    OnAfterInsertPurchaseOrderLinesDetail(tempBETFNAdvancedInventoryInfo, TempBETFNAdvancedInventoryInfoGlobal, NextEntryNo, Item, LocationFilter, SizeFilterGlobal, BETFNAdvancedInvtInfoPO);
-#pragma warning restore AA0139
-#pragma warning restore AL0432
                     OnAfterInsertPurchaseOrderLinesDetail2(tempBETFNAdvancedInventoryInfo, TempBETFNAdvancedInventoryInfoGlobal, NextEntryNo, Item, LocationFilter, SizeFilterGlobal, BETFNAdvancedInvtInfoPO);
                 end;
         end;
@@ -1387,11 +1147,6 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
                     InsertQuantityInformation(tempBETFNAdvancedInventoryInfo);
                     tempBETFNAdvancedInventoryInfo.Insert();
                     BETFNAdvInvInfoLotNos.ShowLotNos2(tempBETFNAdvancedInventoryInfo, NextEntryNo, SizeFilterGlobal);
-#pragma warning disable AL0432
-#pragma warning disable AA0139
-                    OnAfterInsertInsertAdviceLinesDetail(tempBETFNAdvancedInventoryInfo, TempBETFNAdvancedInventoryInfoGlobal, NextEntryNo, Item, LocationFilter, SizeFilterGlobal, BETFNAdvancedInvtInfoAD);
-#pragma warning restore AA0139
-#pragma warning restore AL0432
                     OnAfterInsertInsertAdviceLinesDetail2(tempBETFNAdvancedInventoryInfo, TempBETFNAdvancedInventoryInfoGlobal, NextEntryNo, Item, LocationFilter, SizeFilterGlobal, BETFNAdvancedInvtInfoAD);
                 end;
         end;
@@ -1474,11 +1229,6 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
                     InsertQuantityInformation(tempBETFNAdvancedInventoryInfo);
                     tempBETFNAdvancedInventoryInfo.Insert();
                     BETFNAdvInvInfoLotNos.ShowLotNos2(tempBETFNAdvancedInventoryInfo, NextEntryNo, SizeFilterGlobal);
-#pragma warning disable AL0432
-#pragma warning disable AA0139
-                    OnAfterInsertProductionOutputDetail(tempBETFNAdvancedInventoryInfo, TempBETFNAdvancedInventoryInfoGlobal, NextEntryNo, Item, LocationFilter, SizeFilterGlobal, BETFNAdvancedInvtInfoPRO);
-#pragma warning restore AA0139
-#pragma warning restore AL0432
                     OnAfterInsertProductionOutputDetail2(tempBETFNAdvancedInventoryInfo, TempBETFNAdvancedInventoryInfoGlobal, NextEntryNo, Item, LocationFilter, SizeFilterGlobal, BETFNAdvancedInvtInfoPRO);
                 end;
         end;
@@ -1561,11 +1311,6 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
                     InsertQuantityInformation(tempBETFNAdvancedInventoryInfo);
                     tempBETFNAdvancedInventoryInfo.Insert();
                     BETFNAdvInvInfoLotNos.ShowLotNos2(tempBETFNAdvancedInventoryInfo, NextEntryNo, SizeFilterGlobal);
-#pragma warning disable AL0432
-#pragma warning disable AA0139
-                    OnAfterInsertProductionConsumptionDetail(tempBETFNAdvancedInventoryInfo, TempBETFNAdvancedInventoryInfoGlobal, NextEntryNo, Item, LocationFilter, SizeFilterGlobal, BETFNAdvancedInvtInfoPRL);
-#pragma warning restore AA0139
-#pragma warning restore AL0432
                     OnAfterInsertProductionConsumptionDetail2(tempBETFNAdvancedInventoryInfo, TempBETFNAdvancedInventoryInfoGlobal, NextEntryNo, Item, LocationFilter, SizeFilterGlobal, BETFNAdvancedInvtInfoPRL);
                 end;
         end;
@@ -1637,11 +1382,6 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
                     InsertQuantityInformation(tempBETFNAdvancedInventoryInfo);
                     tempBETFNAdvancedInventoryInfo.Insert();
                     BETFNAdvInvInfoLotNos.ShowLotNos2(tempBETFNAdvancedInventoryInfo, NextEntryNo, SizeFilterGlobal);
-#pragma warning disable AL0432
-#pragma warning disable AA0139
-                    OnAfterInsertAssemblyConsumptionLinesDetail(tempBETFNAdvancedInventoryInfo, TempBETFNAdvancedInventoryInfoGlobal, NextEntryNo, Item, LocationFilter, SizeFilterGlobal, BETFNAdvancedInvtInfoAC);
-#pragma warning restore AA0139
-#pragma warning restore AL0432
                     OnAfterInsertAssemblyConsumptionLinesDetail2(tempBETFNAdvancedInventoryInfo, TempBETFNAdvancedInventoryInfoGlobal, NextEntryNo, Item, LocationFilter, SizeFilterGlobal, BETFNAdvancedInvtInfoAC);
                 end;
         end;
@@ -1725,11 +1465,6 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
                     InsertQuantityInformation(tempBETFNAdvancedInventoryInfo);
                     tempBETFNAdvancedInventoryInfo.Insert();
                     BETFNAdvInvInfoLotNos.ShowLotNos2(tempBETFNAdvancedInventoryInfo, NextEntryNo, SizeFilterGlobal);
-#pragma warning disable AL0432
-#pragma warning disable AA0139
-                    OnAfterInsertAssemblyOutputLinesDetail(tempBETFNAdvancedInventoryInfo, TempBETFNAdvancedInventoryInfoGlobal, NextEntryNo, Item, LocationFilter, SizeFilterGlobal, BETFNAdvancedInvtInfoAO);
-#pragma warning restore AA0139
-#pragma warning restore AL0432
                     OnAfterInsertAssemblyOutputLinesDetail2(tempBETFNAdvancedInventoryInfo, TempBETFNAdvancedInventoryInfoGlobal, NextEntryNo, Item, LocationFilter, SizeFilterGlobal, BETFNAdvancedInvtInfoAO);
                 end;
         end;
@@ -1804,11 +1539,6 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
                     InsertQuantityInformation(tempBETFNAdvancedInventoryInfo);
                     tempBETFNAdvancedInventoryInfo.Insert();
                     BETFNAdvInvInfoLotNos.ShowLotNos2(tempBETFNAdvancedInventoryInfo, NextEntryNo, SizeFilterGlobal);
-#pragma warning disable AL0432
-#pragma warning disable AA0139
-                    OnAfterInsertTransferShipmentLinesDetail(tempBETFNAdvancedInventoryInfo, TempBETFNAdvancedInventoryInfoGlobal, NextEntryNo, Item, LocationFilter, SizeFilterGlobal, BETFNAdvancedInvtInfoTR);
-#pragma warning restore AA0139
-#pragma warning restore AL0432
                     OnAfterInsertTransferShipmentLinesDetail2(tempBETFNAdvancedInventoryInfo, TempBETFNAdvancedInventoryInfoGlobal, NextEntryNo, Item, LocationFilter, SizeFilterGlobal, BETFNAdvancedInvtInfoTR);
                 end;
         end;
@@ -1884,96 +1614,9 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
                     InsertQuantityInformation(tempBETFNAdvancedInventoryInfo);
                     tempBETFNAdvancedInventoryInfo.Insert();
                     BETFNAdvInvInfoLotNos.ShowLotNos2(tempBETFNAdvancedInventoryInfo, NextEntryNo, SizeFilterGlobal);
-#pragma warning disable AL0432
-#pragma warning disable AA0139
-                    OnAfterInsertTransferReceiptLinesDetail(tempBETFNAdvancedInventoryInfo, TempBETFNAdvancedInventoryInfoGlobal, NextEntryNo, Item, LocationFilter, SizeFilterGlobal, BETFNAdvancedInvtInfoTR);
-#pragma warning restore AA0139
-#pragma warning restore AL0432
                     OnAfterInsertTransferReceiptLinesDetail2(tempBETFNAdvancedInventoryInfo, TempBETFNAdvancedInventoryInfoGlobal, NextEntryNo, Item, LocationFilter, SizeFilterGlobal, BETFNAdvancedInvtInfoTR);
                 end;
         end;
-    end;
-
-    /// <summary>
-    /// Insert Empty Line.
-    /// </summary>
-    /// <param name="tempBETFNAdvancedInventoryInfo">Temporary VAR Record "BET FN Advanced Inventory Info".</param>
-    /// <param name="NextEntryNo">VAR Integer.</param>
-    /// <param name="Indented_P">Boolean.</param>
-    [Obsolete('#30027 procedure will be removed in future updates', '23.4.')]
-    procedure InsertEmptyLine(var tempBETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo: Integer; Indented_P: Boolean)
-    // var
-    // Hyphen1Txt: Label '----------';
-    // Hyphen2Txt: Label '------------------------';
-    begin
-        exit;
-
-        // tempBETFNAdvancedInventoryInfo.Init();
-        // tempBETFNAdvancedInventoryInfo."Entry No." := NextEntryNo;
-        // NextEntryNo += 1;
-        // tempBETFNAdvancedInventoryInfo."Line Type" := tempBETFNAdvancedInventoryInfo."Line Type"::Separator;
-        // tempBETFNAdvancedInventoryInfo."Item No." := SetTextIndentation(tempBETFNAdvancedInventoryInfo.Indentation) + Hyphen1Txt;
-        // tempBETFNAdvancedInventoryInfo."Item Description" := SetTextIndentation(tempBETFNAdvancedInventoryInfo.Indentation) + Hyphen1Txt;
-        // tempBETFNAdvancedInventoryInfo.Colour := SetTextIndentation(tempBETFNAdvancedInventoryInfo.Indentation) + Hyphen1Txt;
-        // tempBETFNAdvancedInventoryInfo."Colour Text" := SetTextIndentation(tempBETFNAdvancedInventoryInfo.Indentation) + Hyphen1Txt;
-        // tempBETFNAdvancedInventoryInfo."Size Run" := SetTextIndentation(tempBETFNAdvancedInventoryInfo.Indentation) + Hyphen1Txt;
-        // tempBETFNAdvancedInventoryInfo."Item Layout" := SetTextIndentation(tempBETFNAdvancedInventoryInfo.Indentation) + Hyphen1Txt;
-
-        // tempBETFNAdvancedInventoryInfo."Document No." := SetTextIndentation(tempBETFNAdvancedInventoryInfo.Indentation) + Hyphen1Txt;
-        // tempBETFNAdvancedInventoryInfo."Location Code" := SetTextIndentation(tempBETFNAdvancedInventoryInfo.Indentation) + Hyphen1Txt;
-
-        // if Indented_P then begin
-        //     tempBETFNAdvancedInventoryInfo.Indentation := 1;
-        // end;
-        // tempBETFNAdvancedInventoryInfo.Text := SetTextIndentation(tempBETFNAdvancedInventoryInfo.Indentation) + Hyphen2Txt;
-        // tempBETFNAdvancedInventoryInfo."Total Quantity" := Hyphen1Txt;
-        // tempBETFNAdvancedInventoryInfo."Value 1" := Hyphen1Txt;
-        // tempBETFNAdvancedInventoryInfo."Value 2" := Hyphen1Txt;
-        // tempBETFNAdvancedInventoryInfo."Value 3" := Hyphen1Txt;
-        // tempBETFNAdvancedInventoryInfo."Value 4" := Hyphen1Txt;
-        // tempBETFNAdvancedInventoryInfo."Value 5" := Hyphen1Txt;
-        // tempBETFNAdvancedInventoryInfo."Value 6" := Hyphen1Txt;
-        // tempBETFNAdvancedInventoryInfo."Value 7" := Hyphen1Txt;
-        // tempBETFNAdvancedInventoryInfo."Value 8" := Hyphen1Txt;
-        // tempBETFNAdvancedInventoryInfo."Value 9" := Hyphen1Txt;
-        // tempBETFNAdvancedInventoryInfo."Value 10" := Hyphen1Txt;
-        // tempBETFNAdvancedInventoryInfo."Value 11" := Hyphen1Txt;
-        // tempBETFNAdvancedInventoryInfo."Value 12" := Hyphen1Txt;
-        // tempBETFNAdvancedInventoryInfo."Value 13" := Hyphen1Txt;
-        // tempBETFNAdvancedInventoryInfo."Value 14" := Hyphen1Txt;
-        // tempBETFNAdvancedInventoryInfo."Value 15" := Hyphen1Txt;
-        // tempBETFNAdvancedInventoryInfo."Value 16" := Hyphen1Txt;
-        // tempBETFNAdvancedInventoryInfo."Value 17" := Hyphen1Txt;
-        // tempBETFNAdvancedInventoryInfo."Value 18" := Hyphen1Txt;
-        // tempBETFNAdvancedInventoryInfo."Value 19" := Hyphen1Txt;
-        // tempBETFNAdvancedInventoryInfo."Value 20" := Hyphen1Txt;
-
-        // 
-        // tempBETFNAdvancedInventoryInfo."Value 21" := Hyphen1Txt;
-        // tempBETFNAdvancedInventoryInfo."Value 22" := Hyphen1Txt;
-        // tempBETFNAdvancedInventoryInfo."Value 23" := Hyphen1Txt;
-        // tempBETFNAdvancedInventoryInfo."Value 24" := Hyphen1Txt;
-        // tempBETFNAdvancedInventoryInfo."Value 25" := Hyphen1Txt;
-        // tempBETFNAdvancedInventoryInfo."Value 26" := Hyphen1Txt;
-        // tempBETFNAdvancedInventoryInfo."Value 27" := Hyphen1Txt;
-        // tempBETFNAdvancedInventoryInfo."Value 28" := Hyphen1Txt;
-        // tempBETFNAdvancedInventoryInfo."Value 29" := Hyphen1Txt;
-        // tempBETFNAdvancedInventoryInfo."Value 30" := Hyphen1Txt;
-        // tempBETFNAdvancedInventoryInfo."Value 31" := Hyphen1Txt;
-        // tempBETFNAdvancedInventoryInfo."Value 32" := Hyphen1Txt;
-        // tempBETFNAdvancedInventoryInfo."Value 33" := Hyphen1Txt;
-        // tempBETFNAdvancedInventoryInfo."Value 34" := Hyphen1Txt;
-        // tempBETFNAdvancedInventoryInfo."Value 35" := Hyphen1Txt;
-        // tempBETFNAdvancedInventoryInfo."Value 36" := Hyphen1Txt;
-        // tempBETFNAdvancedInventoryInfo."Value 37" := Hyphen1Txt;
-        // tempBETFNAdvancedInventoryInfo."Value 38" := Hyphen1Txt;
-        // tempBETFNAdvancedInventoryInfo."Value 39" := Hyphen1Txt;
-        // tempBETFNAdvancedInventoryInfo."Value 40" := Hyphen1Txt;
-        // 
-
-        // tempBETFNAdvancedInventoryInfo."Line Type 2" := tempBETFNAdvancedInventoryInfo."Line Type 2"::Separator;
-
-        // tempBETFNAdvancedInventoryInfo.Insert();
     end;
 
     /// <summary>
@@ -3014,66 +2657,6 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterCreateAdvancedInventoryMatrix(var TempBETFNAdvancedInventoryInfo2: Record "BET FN Advanced Inventory Info" temporary; var tempBETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info" temporary)
-    begin
-    end;
-
-    [IntegrationEvent(false, false)]
-    [Obsolete('#32289 Pending removal - Parameter length 1024/100->Inf. ', '24.2')]
-    local procedure OnAfterInsertLocationInventoryLinesPerLocation(var tempBETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info" temporary; TempBETFNAdvancedInventoryInfo2: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo: Integer; var tempItemVariant: Record "Item Variant" temporary; Item: Record Item; SizeFilter: Text[1024])
-    begin
-    end;
-
-    [IntegrationEvent(false, false)]
-    [Obsolete('#32289 Pending removal - Parameter length 1024/100->Inf. ', '24.2')]
-    local procedure OnAfterInsertSalesOrderLinesDetail(var tempBETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info" temporary; TempBETFNAdvancedInventoryInfo2: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo: Integer; Item: Record Item; LocationFilter: Text[100]; SizeFilter: Text[1024]; BETFNAdvancedInvtInfoSO: Query "BET FN Advanced Invt Info SO")
-    begin
-    end;
-
-    [IntegrationEvent(false, false)]
-    [Obsolete('#32289 Pending removal - Parameter length 1024/100->Inf. ', '24.2')]
-    local procedure OnAfterInsertPurchaseOrderLinesDetail(var tempBETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info" temporary; TempBETFNAdvancedInventoryInfo2: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo: Integer; Item: Record Item; LocationFilter: Text[100]; SizeFilter: Text[1024]; BETFNAdvancedInvtInfoPO: Query "BET FN Advanced Invt Info PO")
-    begin
-    end;
-
-    [IntegrationEvent(false, false)]
-    [Obsolete('#32289 Pending removal - Parameter length 1024/100->Inf. ', '24.2')]
-    local procedure OnAfterInsertInsertAdviceLinesDetail(var tempBETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info" temporary; TempBETFNAdvancedInventoryInfo2: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo: Integer; Item: Record Item; LocationFilter: Text[100]; SizeFilter: Text[1024]; BETFNAdvancedInvtInfoAD: Query "BET FN Advanced Invt Info AD")
-    begin
-    end;
-
-    [IntegrationEvent(false, false)]
-    [Obsolete('#32289 Pending removal - Parameter length 1024/100->Inf. ', '24.2')]
-    local procedure OnAfterInsertProductionOutputDetail(var tempBETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info" temporary; TempBETFNAdvancedInventoryInfo2: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo: Integer; Item: Record Item; LocationFilter: Text[100]; SizeFilter: Text[1024]; BETFNAdvancedInvtInfoPRO: Query "BET FN Advanced Invt Info PRO")
-    begin
-    end;
-
-    [IntegrationEvent(false, false)]
-    [Obsolete('#32289 Pending removal - Parameter length 1024/100->Inf. ', '24.2')]
-    local procedure OnAfterInsertProductionConsumptionDetail(var tempBETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info" temporary; TempBETFNAdvancedInventoryInfo2: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo: Integer; Item: Record Item; LocationFilter: Text[100]; SizeFilter: Text[1024]; BETFNAdvancedInvtInfoPRL: Query "BET FN Advanced Invt Info PRL")
-    begin
-    end;
-
-    [IntegrationEvent(false, false)]
-    [Obsolete('#32289 Pending removal - Parameter length 1024/100->Inf. ', '24.2')]
-    local procedure OnAfterInsertAssemblyConsumptionLinesDetail(var tempBETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info" temporary; TempBETFNAdvancedInventoryInfo2: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo: Integer; Item: Record Item; LocationFilter: Text[100]; SizeFilter: Text[1024]; BETFNAdvancedInvtInfoAC: Query "BET FN Advanced Invt Info AC")
-    begin
-    end;
-
-    [IntegrationEvent(false, false)]
-    [Obsolete('#32289 Pending removal - Parameter length 1024/100->Inf. ', '24.2')]
-    local procedure OnAfterInsertAssemblyOutputLinesDetail(var tempBETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info" temporary; TempBETFNAdvancedInventoryInfo2: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo: Integer; Item: Record Item; LocationFilter: Text[100]; SizeFilter: Text[1024]; BETFNAdvancedInvtInfoAO: Query "BET FN Advanced Invt Info AO")
-    begin
-    end;
-
-    [IntegrationEvent(false, false)]
-    [Obsolete('#32289 Pending removal - Parameter length 1024/100->Inf. ', '24.2')]
-    local procedure OnAfterInsertTransferReceiptLinesDetail(var tempBETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info" temporary; TempBETFNAdvancedInventoryInfo2: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo: Integer; Item: Record Item; LocationFilter: Text[100]; SizeFilter: Text[1024]; BETFNAdvancedInvtInfoTR: Query "BET FN Advanced Invt Info TR")
-    begin
-    end;
-
-    [IntegrationEvent(false, false)]
-    [Obsolete('#32289 Pending removal - Parameter length 1024/100->Inf. ', '24.2')]
-    local procedure OnAfterInsertTransferShipmentLinesDetail(var tempBETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info" temporary; TempBETFNAdvancedInventoryInfo2: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo: Integer; Item: Record Item; LocationFilter: Text[100]; SizeFilter: Text[1024]; BETFNAdvancedInvtInfoTR: Query "BET FN Advanced Invt Info TR")
     begin
     end;
 

@@ -395,19 +395,28 @@ page 5079276 "BET FN Fashion Setup Wizard"
                 Visible = false;
                 ObsoleteState = Pending;
                 ObsoleteReason = '#26997 - Replaced by Fashion Demo Data app.';
-                ObsoleteTag = '22.4';
+                ObsoleteTag = '26.5';
                 group("Demo Data")
                 {
                     Caption = 'Step 5: BE-terna Fashion Demo Data';
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#26997 - Replaced by Fashion Demo Data app.';
+                    ObsoleteTag = '26.5';
                     group(DemoData)
                     {
                         Caption = 'Would you like to create BE-terna Fashion demo data?';
                         InstructionalText = 'Specific demo data required for the use of BE-terna Fashion is generated.';
 
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#26997 - Replaced by Fashion Demo Data app.';
+                        ObsoleteTag = '26.5';
                         field(CreateDemoData; this.CreateDemoData)
                         {
                             Caption = 'Create BE-terna Fashion Demo Data';
                             ToolTip = 'Specifies if BE-terna Fashion Demo Data will be created.';
+                            ObsoleteState = Pending;
+                            ObsoleteReason = '#26997 - Replaced by Fashion Demo Data app.';
+                            ObsoleteTag = '26.5';
                         }
                     }
                 }

@@ -605,35 +605,7 @@ page 5079281 "BET FN Warehouse Rcpt Mtx Subp"
         WhseReceiptLineMatrixMgmt_GC.DisbandReceiptLineMatrix(Rec, WHRL_R_L);
     end;
 
-    [Obsolete('#32269 Pending removal - Parameter length 1024/100->Inf. ', '24.2')]
-    procedure SetFilters(WHRL_LT: Record "Warehouse Receipt Line"; LocationFilter_L: Text[1024]; DocumentNoFilter_L: Text[1024]; DateFilter_L: Text[1024]): Boolean
-    var
-        WarehouseReceiptLineMatrix_LT: Record "BET FN Warehouse Rcpt Ln Mtx";
-    begin
-        LocationFilter_G := LocationFilter_L;
-        DocumentNoFilter_G := DocumentNoFilter_L;
-        DateFilter_G := DateFilter_L;
-
-        WarehouseReceiptLineMatrix_LT.Reset();
-        WarehouseReceiptLineMatrix_LT.SetRange("Warehouse Receipt No.", WHRL_LT."No.");
-        if not WarehouseReceiptLineMatrix_LT.Find('-') then
-            exit;
-        WarehouseReceiptLineMatrix_LT.ModifyAll("Skip Line", true);
-
-        WarehouseReceiptLineMatrix_LT.SetFilter("Location Code", LocationFilter_L);
-        WarehouseReceiptLineMatrix_LT.SetFilter(Date, DateFilter_L);
-        WarehouseReceiptLineMatrix_LT.SetFilter("Document No.", DocumentNoFilter_L);
-        WarehouseReceiptLineMatrix_LT.ModifyAll("Skip Line", false);
-
-        WarehouseReceiptLineMatrix_LT.SetRange("Location Code");
-        WarehouseReceiptLineMatrix_LT.SetRange(Date);
-        WarehouseReceiptLineMatrix_LT.SetRange("Document No.");
-        WarehouseReceiptLineMatrix_LT.SetFilter("Line Type", '%1|%2', WarehouseReceiptLineMatrix_LT."Line Type"::Receipt,
-                                                 WarehouseReceiptLineMatrix_LT."Line Type"::Outstanding);
-        WarehouseReceiptLineMatrix_LT.ModifyAll("Skip Line", false);
-    end;
-
-    procedure SetFiltersNEW(WarehouseReceiptLine: Record "Warehouse Receipt Line"; LocationFilter: Text; DocumentNoFilter: Text; DateFilter: Text): Boolean
+      procedure SetFiltersNEW(WarehouseReceiptLine: Record "Warehouse Receipt Line"; LocationFilter: Text; DocumentNoFilter: Text; DateFilter: Text): Boolean
     var
         WarehouseReceiptLineMatrix: Record "BET FN Warehouse Rcpt Ln Mtx";
     begin

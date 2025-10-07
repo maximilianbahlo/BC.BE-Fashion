@@ -130,16 +130,6 @@ codeunit 5407520 "BET FN Document Search Mgt."
     end;
 
     /// <summary>
-    /// SetOnlyWithInventory.
-    /// </summary>
-    /// <param name="SetOnlyWithInventory_P">Boolean.</param>
-    [Obsolete('#32755 Pending removal - procedure will be removed in future', '24.4')]
-    procedure SetOnlyWithInventory(SetOnlyWithInventory_P: Boolean)
-    begin
-        // OnlyWithInventory_G := SetOnlyWithInventory_P;
-    end;
-
-    /// <summary>
     /// SetInclArchiv.
     /// </summary>
     /// <param name="InclArchiv_P">Boolean.</param>

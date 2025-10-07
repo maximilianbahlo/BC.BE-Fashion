@@ -108,22 +108,6 @@ page 5407726 "BET FN MDE Picking Stats Info"
     {
         area(Navigation)
         {
-            action(Positionen)
-            {
-                Caption = 'Positionen';
-                ToolTip = 'Positionen';
-                Image = WarehouseRegisters;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Positions';
-                ObsoleteTag = '24.0';
-                Visible = false;
-                Enabled = false;
-
-                trigger OnAction()
-                begin
-                    MDEInformationMgt_GC.ShowCalcValueLines(WarehouseActivityHeader_GT, WarehouseShipmentHeader_GT);
-                end;
-            }
             action(Positions)
             {
                 Caption = 'Positions';
@@ -134,22 +118,6 @@ page 5407726 "BET FN MDE Picking Stats Info"
                 begin
                     MDEInformationMgt_GC.ShowCalcValueLines(WarehouseActivityHeader_GT, WarehouseShipmentHeader_GT);
                 end;
-            }
-        }
-        area(Promoted)
-        {
-            group(Category_Report)
-            {
-                Caption = 'Reports';
-
-#pragma warning disable AL0432
-                actionref(Positionen_Promoted; Positionen)
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = 'Actions has been obsoleted';
-                    ObsoleteTag = '24.0';
-                }
-#pragma warning restore AL0432
             }
         }
     }

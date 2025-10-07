@@ -37,16 +37,6 @@ codeunit 5079437 "BET FN Sales Posting Functions"
     end;
 
     /// <summary>
-    /// SetSupressCommitSalesPost.
-    /// </summary>
-    /// <param name="SalesPost">VAR Codeunit "Sales-Post".</param>   
-    [Obsolete('This is now done automatically by an event subcriber of C80. The procedure will be removed. ', '24.5')]
-    procedure SetSupressCommitSalesPost(var SalesPost: Codeunit "Sales-Post")
-    begin
-        SalesPost.SetSuppressCommit(true);
-    end;
-
-    /// <summary>
     /// FilterEmptySalesLines.
     /// </summary>
     /// <param name="SalesLine">VAR Record "Sales Line".</param>

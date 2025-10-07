@@ -6,9 +6,7 @@ Subtype = Test;
 
     var
         Assert: Codeunit Assert;
-#pragma warning disable AL0432
-        BETFNLibRandom: Codeunit "BET FN Lib. Random";
-#pragma warning restore AL0432
+        LibraryRandom: Codeunit "Library - Random";
         BETFNLibraryEDI: Codeunit "BET FN Library - EDI";
         BETFNLibraryInventory: Codeunit "BET FN Library - Inventory";
         BETFNLibraryPurchase: Codeunit "BET FN Library - Purchase";
@@ -116,7 +114,7 @@ Subtype = Test;
         BETFNINORDRSPLine."Purchase Order No." := PurchaseHeader."No.";
         BETFNINORDRSPLine."Purchase Order Line No." := 10000;
         BETFNINORDRSPLine.EAN := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNINORDRSPLine.EAN)); // Mandatory
-        BETFNINORDRSPLine."Vendor Item No." := Format(BETFNLibRandom.RandInt(10)); // Mandatory
+        BETFNINORDRSPLine."Vendor Item No." := Format(LibraryRandom.RandInt(10)); // Mandatory
         BETFNINORDRSPLine."Customer Item No." := '';
         BETFNINORDRSPLine."Colour Description" := 'White'; // Mandatory
         BETFNINORDRSPLine."Suggested Retail Price" := SalesPrice; // Mandatory
@@ -125,7 +123,7 @@ Subtype = Test;
         BETFNINORDRSPLine."Order Response No." := '';
         BETFNINORDRSPLine."Message Function Code" := '';
         BETFNINORDRSPLine."Order Response Date" := Format(WorkDate(), 0, '<Year4><Month,2><Day,2>');
-        BETFNINORDRSPLine."Vendor Order No." := Format(BETFNLibRandom.RandInt(10));
+        BETFNINORDRSPLine."Vendor Order No." := Format(LibraryRandom.RandInt(10));
         BETFNINORDRSPLine."Mobi Order No." := '';
         BETFNINORDRSPLine."Customer Order No." := PurchaseHeader."No.";
         BETFNINORDRSPLine."Shipment Date from" := Format(CalcDate('<+CW>', WorkDate()), 0, '<Year4><Month,2><Day,2>');
@@ -294,7 +292,7 @@ Subtype = Test;
         BETFNINORDRSPLine."Order Response No." := '';
         BETFNINORDRSPLine."Message Function Code" := '';
         BETFNINORDRSPLine."Order Response Date" := Format(WorkDate(), 0, '<Year4><Month,2><Day,2>');
-        BETFNINORDRSPLine."Vendor Order No." := Format(BETFNLibRandom.RandInt(10));
+        BETFNINORDRSPLine."Vendor Order No." := Format(LibraryRandom.RandInt(10));
         BETFNINORDRSPLine."Mobi Order No." := '';
         BETFNINORDRSPLine."Customer Order No." := PurchaseHeader."No.";
         BETFNINORDRSPLine."Shipment Date from" := Format(CalcDate('<+CW>', WorkDate()), 0, '<Year4><Month,2><Day,2>');
@@ -422,7 +420,7 @@ Subtype = Test;
         BETFNINORDRSPLine."Order Response No." := '';
         BETFNINORDRSPLine."Message Function Code" := '';
         BETFNINORDRSPLine."Order Response Date" := Format(WorkDate(), 0, '<Year4><Month,2><Day,2>');
-        BETFNINORDRSPLine."Vendor Order No." := Format(BETFNLibRandom.RandInt(10));
+        BETFNINORDRSPLine."Vendor Order No." := Format(LibraryRandom.RandInt(10));
         BETFNINORDRSPLine."Mobi Order No." := '';
         BETFNINORDRSPLine."Customer Order No." := PurchaseHeader."No.";
         BETFNINORDRSPLine."Shipment Date from" := Format(CalcDate('<+CW>', WorkDate()), 0, '<Year4><Month,2><Day,2>');
@@ -564,7 +562,7 @@ Subtype = Test;
         BETFNINORDRSPLine."Order Response No." := '';
         BETFNINORDRSPLine."Message Function Code" := '';
         BETFNINORDRSPLine."Order Response Date" := Format(WorkDate(), 0, '<Year4><Month,2><Day,2>');
-        BETFNINORDRSPLine."Vendor Order No." := Format(BETFNLibRandom.RandInt(10));
+        BETFNINORDRSPLine."Vendor Order No." := Format(LibraryRandom.RandInt(10));
         BETFNINORDRSPLine."Mobi Order No." := '';
         BETFNINORDRSPLine."Customer Order No." := '123456'; //Different purchase order
         BETFNINORDRSPLine."Shipment Date from" := Format(CalcDate('<+CW>', WorkDate()), 0, '<Year4><Month,2><Day,2>');

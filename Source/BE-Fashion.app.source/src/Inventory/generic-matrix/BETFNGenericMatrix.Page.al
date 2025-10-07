@@ -1234,26 +1234,6 @@ page 5232667 "BET FN Generic Matrix"
     end;
 
     /// <summary>
-    /// CreateMatrix.
-    /// </summary>
-    /// <param name="LocationGroupCode">Code[10].</param>
-    /// <param name="ItemCode">Code[10].</param>
-    /// <param name="SizeRunCode">Code[10].</param>
-    /// <param name="ColourCode">Code[35].</param>
-    /// <param name="Date">Date.</param>
-    /// <param name="OwnLocation">Code[10].</param>
-    [Obsolete('#31833. Pending removal - Replaced by function CreateMatrix', '24.1')]
-    procedure CreateMatrix(LocationGroupCode: Code[10]; ItemCode: Code[10]; SizeRunCode: Code[10]; ColourCode: Code[35]; Date: Date; OwnLocation: Code[10])
-    var
-        BETFNGenericMatrixMgt: Codeunit "BET FN Generic Matrix Mgt";
-        NoOfSizes: Integer;
-    begin
-        BETFNGenericMatrixMgt.SetRecordFilters(LocationGroupCode, ItemCode, SizeRunCode, ColourCode, Date, OwnLocation);
-        NoOfSizes := BETFNGenericMatrixMgt.CreateMatrix(Rec);
-        this.DisplaySizes(NoOfSizes);
-    end;
-
-    /// <summary>
     /// 
     /// </summary>
     /// <param name="LocationGroupCode">Necessary</param>

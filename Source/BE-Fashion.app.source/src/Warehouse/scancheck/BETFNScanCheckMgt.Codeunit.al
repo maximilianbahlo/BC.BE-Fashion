@@ -1536,12 +1536,6 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                 PostScanDocTransferReceipt(BETFNScanCheckHeader);
             Database::"Warehouse Receipt Header":
                 PostScanDocWarehouseReceipt(BETFNScanCheckHeader);
-            //Database::"POS Omnichannel Header": Error('Noch zu programmieren');
-            Database::"BET FN Label Print Job Header":
-                //Procedure will be refactored in the future
-#pragma warning disable AL0432
-                PostScanDocPrintjob(BETFNScanCheckHeader);
-#pragma warning restore AL0432
             Database::"Phys. Invt. Record Header":
                 PostScanDocPhysInvRecording(BETFNScanCheckHeader);
             Database::"Purchase Header":
@@ -1907,11 +1901,6 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         BETFNWarehousePostRcptEx.Run(WarehouseReceiptLine);
 
         DialogMgt.CloseDialog();
-    end;
-
-    [Obsolete('#33558 Resolve warnings. TODO Refactor.', '24.4')]
-    local procedure PostScanDocPrintjob(var BETFNScanCheckHeader: Record "BET FN Scan Check Header")
-    begin
     end;
 
     // TODO refactor!

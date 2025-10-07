@@ -710,22 +710,6 @@ page 5079316 "BET FN Inventory Matrix"
                     CurrPage.SubForm.Page.SetGlobalFilterRec(DateFilterInventory, DateFilterSalesGlobal, DateFilterPurchaseGlobal, DateFilterSalesOrderGlobal, DateFilterWarehouseShipmentGlobal, DateFilterPurchaseOrderGlobal);
                 end;
             }
-#pragma warning disable AL0432
-            action("Copy &Keep in Stock Qties.")
-            {
-                Caption = 'Copy Keep in Stock Qties.';
-                ToolTip = 'Copy Keep in Stock Qties.';
-                Image = Copy;
-                ObsoleteState = Pending;
-                ObsoleteReason = 'Replaced by new action Copy Keep in Stock Qties.';
-                ObsoleteTag = '24.0';
-
-                trigger OnAction()
-                begin
-                    ;
-                end;
-            }
-#pragma warning restore AL0432
             action("Copy Keep in Stock Qties.")
             {
                 Caption = 'Copy Keep in Stock Qties.';
@@ -831,15 +815,6 @@ page 5079316 "BET FN Inventory Matrix"
                 actionref("Save keep in stock quantity_Promoted"; "Save keep in stock quantity")
                 {
                 }
-#pragma warning disable AL0432
-                actionref("Copy &Keep in Stock Qties._Promoted"; "Copy &Keep in Stock Qties.")
-                {
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteTag = '24.0';
-                    ObsoleteReason = '#31289 - Will be removed in the future';
-                }
-#pragma warning restore AL0432
                 actionref("Copy Keep in Stock Qties._Promoted"; "Copy Keep in Stock Qties.")
                 {
                 }

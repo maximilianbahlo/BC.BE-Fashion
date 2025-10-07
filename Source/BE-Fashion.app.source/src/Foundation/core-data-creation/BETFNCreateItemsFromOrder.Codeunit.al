@@ -562,9 +562,6 @@ codeunit 5079300 "BET FN Create Items From Order"
     begin
         Item.Init();
         Item."No." := this.NewNoItemNo;
-#pragma warning disable AL0432
-        OnAfterInitNewItemFromOrderLine(Item, PurchaseLine);
-#pragma warning restore AL0432
         OnAfterInitNewItemFromOrderLine2(Item, PurchaseLine);
         Item.Validate("Vendor No.", PurchaseLine."Buy-from Vendor No.");
         Item.Validate(Description, PurchaseLine.Description);
@@ -972,12 +969,6 @@ codeunit 5079300 "BET FN Create Items From Order"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterInsertPurchasePrice(var PriceListHeader: Record "Price List Header"; var PriceListLine: Record "Price List Line"; PurchaseLine: Record "Purchase Line")
-    begin
-    end;
-
-    [Obsolete('#33053 Pending removal - var parameter', '24-4')]
-    [IntegrationEvent(false, false)]
-    local procedure OnAfterInitNewItemFromOrderLine(Item: Record Item; var PurchaseLine: Record "Purchase Line")
     begin
     end;
 

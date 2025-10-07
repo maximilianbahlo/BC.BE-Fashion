@@ -540,22 +540,6 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
     var
         TempPurchaseHeaderBuffer_GTT: Record "Purchase Header" temporary;
 
-    [Obsolete('#32269 Pending removal - Parameter length 1024/100->Inf. ', '24.2')]
-    procedure ProcessInput(var WarehouseReceiptLineMatrix_PT: Record "BET FN Warehouse Rcpt Ln Mtx"; var Code_P: Code[20]; FieldNo_P: Integer)
-    var
-        WhseReceiptLineMatrixMgmt_LC: Codeunit "BET FN Whse Rcpt Ln Mtx Mgt";
-    begin
-        // Verarbeite Eingabe
-        WarehouseReceiptLineMatrix_PT."Total Quantity" := WhseReceiptLineMatrixMgmt_LC.CalculateSum(WarehouseReceiptLineMatrix_PT);
-        if WarehouseReceiptLineMatrix_PT."Line Type" in [WarehouseReceiptLineMatrix_PT."Line Type"::Receipt,
-                                                         WarehouseReceiptLineMatrix_PT."Line Type"::"To Receive"]
-        then
-#pragma warning disable AA0139
-            WhseReceiptLineMatrixMgmt_LC.CalculateOutstanding(WarehouseReceiptLineMatrix_PT, Code_P, FieldNo_P);
-#pragma warning restore AA0139
-
-    end;
-
     procedure ProcessInputNew(var WarehouseReceiptLineMatrix_PT: Record "BET FN Warehouse Rcpt Ln Mtx"; var Code_P: Code[10]; FieldNo_P: Integer)
     var
         WhseReceiptLineMatrixMgmt_LC: Codeunit "BET FN Whse Rcpt Ln Mtx Mgt";

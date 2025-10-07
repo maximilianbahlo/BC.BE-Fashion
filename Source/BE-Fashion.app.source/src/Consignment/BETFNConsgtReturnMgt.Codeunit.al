@@ -11,10 +11,8 @@ codeunit 5079335 "BET FN Consgt. Return Mgt"
                       tabledata "Item Ledger Entry" = rid;
 
     var
-        BETFNFashionSetup: Record "BET FN Fashion Setup";
         TempItemLedgerEntry: Record "Item Ledger Entry" temporary;
         BETFNC22ItemJnlPostLineManEH: Codeunit "BET FN C22ItemJnlPostLineManEH";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         FromC22: Boolean;
 
     /// <summary>
@@ -24,13 +22,6 @@ codeunit 5079335 "BET FN Consgt. Return Mgt"
     var
         EventSubscription: Record "Event Subscription";
     begin
-        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
-
-#pragma warning disable AL0432
-        if not BETFNFashionSetup."Advanced Consignment Handling" then
-#pragma warning restore AL0432
-            exit;
-
         TempItemLedgerEntry.Reset();
         TempItemLedgerEntry.DeleteAll();
 
@@ -55,13 +46,6 @@ codeunit 5079335 "BET FN Consgt. Return Mgt"
     var
         EventSubscription: Record "Event Subscription";
     begin
-        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
-
-#pragma warning disable AL0432
-        if not BETFNFashionSetup."Advanced Consignment Handling" then
-#pragma warning restore AL0432
-            exit;
-
         EventSubscription.Reset();
         EventSubscription.SetRange("Subscriber Codeunit ID", Codeunit::"BET FN C22ItemJnlPostLineManEH");
         EventSubscription.SetRange(Active, true);
@@ -83,12 +67,6 @@ codeunit 5079335 "BET FN Consgt. Return Mgt"
     /// <param name="ItemLedgerEntry">Record "Item Ledger Entry".</param>
     procedure AddItemLedgerEntryToBuffer(ItemLedgerEntry: Record "Item Ledger Entry")
     begin
-        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
-#pragma warning disable AL0432
-        if not BETFNFashionSetup."Advanced Consignment Handling" then
-#pragma warning restore AL0432
-            exit;
-
         if (ItemLedgerEntry."BET FN Retail Consignment Type" = ItemLedgerEntry."BET FN Retail Consignment Type"::"Consignment (Inventory)")
          and (ItemLedgerEntry."Entry Type" = ItemLedgerEntry."Entry Type"::Sale) and (ItemLedgerEntry.Quantity > 0) then begin
             TempItemLedgerEntry.Init();
@@ -106,13 +84,6 @@ codeunit 5079335 "BET FN Consgt. Return Mgt"
         TempBETFNEDIExportEntry: Record "BET FN EDI Export Entry" temporary;
         BETFNConsignmentMgt: Codeunit "BET FN Consignment Mgt";
     begin
-        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
-
-#pragma warning disable AL0432
-        if not BETFNFashionSetup."Advanced Consignment Handling" then
-#pragma warning restore AL0432
-            exit;
-
         UnbindSubscription(BETFNC22ItemJnlPostLineManEH);
         FromC22 := false;
 
@@ -146,12 +117,6 @@ codeunit 5079335 "BET FN Consgt. Return Mgt"
     /// </summary>
     procedure PostShipmentAndReceiveWithC22Check()
     begin
-        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
-#pragma warning disable AL0432
-        if not BETFNFashionSetup."Advanced Consignment Handling" then
-#pragma warning restore AL0432n
-            exit;
-
         if not FromC22 then
             exit;
 

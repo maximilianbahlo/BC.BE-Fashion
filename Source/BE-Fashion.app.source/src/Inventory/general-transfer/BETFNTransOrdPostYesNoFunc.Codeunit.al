@@ -97,12 +97,6 @@ codeunit 5138678 "BET FN TransOrd PostYesNo Func"
         TransitLoca_LT.TestField("BET FN Type", ToLoca_LT."BET FN Type");
     end;
 
-    [Obsolete('#33510 - not in use - will be removed in the future', '24.4')]
-    [IntegrationEvent(false, false)]
-    local procedure OnAfterPost(var TransHeader: Record "Transfer Header")
-    begin
-    end;
-
     [IntegrationEvent(false, false)]
     local procedure OnBeforeTransferOrderPostYesNo(var IsHandled: Boolean; var TransferHeader: Record "Transfer Header")
     begin

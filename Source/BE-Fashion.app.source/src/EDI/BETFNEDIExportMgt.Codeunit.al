@@ -170,14 +170,6 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         DoesNotExistErr: Label '%1 does not exist.', Comment = '%1 table caption';
     begin
         IsHandled := false;
-
-#pragma warning disable AL0432
-        OnBeforeCheckSendEdiDocument(SourceType, SourceSubtype, SourceNo, EDIDocumentType.AsInteger(), IsManualCall, CalledBy.AsInteger(), ErrorText, IsHandled);
-#pragma warning restore AL0432
-
-        if IsHandled then
-            exit;
-
 #pragma warning disable AL0432
         OnBeforeCheckSendEdiDocument2(SourceType, SourceSubtype, SourceNo, EDIDocumentType.AsInteger(), IsManualCall, CalledBy.AsInteger(), ErrorText, Result, IsHandled);
 #pragma warning restore AL0432
@@ -1233,12 +1225,6 @@ codeunit 5407707 "BET FN EDI Export Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeEDIExportReturnShipment(PurchaseHeader: Record "Purchase Header"; var RetShptHdrNo: Code[20]; var BETFNEDIExportHandler: Record "BET FN EDI Export Handler"; var IsHandled: Boolean);
-    begin
-    end;
-
-    [Obsolete('Missing return paramater "Result". Use OnBeforeCheckSendEdiDocument2 instead', '24.1')]
-    [IntegrationEvent(false, false)]
-    local procedure OnBeforeCheckSendEdiDocument(SourceType: Integer; SourceSubtype: Integer; SourceNo: Code[20]; EDIDocumentType: Integer; IsManualCall: Boolean; CalledBy: Option; var ErrorText: Text; var IsHandled: Boolean)
     begin
     end;
 

@@ -195,16 +195,6 @@ page 5232544 "BET FN Colour Entry Buffer"
         ItemNo_G := ItemNo_P;
     end;
 
-    /// <summary>
-    /// SetOrderNo.
-    /// </summary>
-    /// <param name="OrderNo_P">Code[20].</param>
-    [Obsolete('#33100 Pending removal - procedure will be removed in future', '24.4')]
-    procedure SetOrderNo(OrderNo_P: Code[20])
-    begin
-        //OrderNo_G := OrderNo_P;
-    end;
-
     local procedure SetVisibility(ColourEntryBuffer_PT: Record "BET FN Colour Entry Buffer")
     var
         Vendor_LT: Record Vendor;

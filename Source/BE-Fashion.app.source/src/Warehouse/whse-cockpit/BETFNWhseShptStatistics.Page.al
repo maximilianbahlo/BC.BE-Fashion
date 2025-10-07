@@ -87,11 +87,5 @@
                 end;
             until WhseShptHeader_LT.Next() = 0;
     end;
-
-    [Obsolete('#33496 Pending removal - DisableCalcButton_G not used. Will be removed in the future', '24.4')]
-    procedure DisableCalcButton()
-    begin
-
-    end;
 }
 

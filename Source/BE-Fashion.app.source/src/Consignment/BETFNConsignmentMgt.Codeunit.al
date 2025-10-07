@@ -1059,13 +1059,11 @@ codeunit 5407705 "BET FN Consignment Mgt"
     var
         BETFNEDIExportEntry2: Record "BET FN EDI Export Entry";
         TempBETFNEDIExportEntry: Record "BET FN EDI Export Entry" temporary;
-        BETFNFashionSetup: Record "BET FN Fashion Setup";
         TempPurchRcptLine: Record "Purch. Rcpt. Line" temporary;
         BETFNEDIExportEntry3: Record "BET FN EDI Export Entry";
         Vendor: Record Vendor;
         BETFNConsignmentMgt: Codeunit "BET FN Consignment Mgt";
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         NextLineNo: Integer;
     begin
         // Start der Konsignationsabrechnung über OUT SLSRPT Posten
@@ -1107,21 +1105,16 @@ codeunit 5407705 "BET FN Consignment Mgt"
                 // !! PurchaseHeader_PT.Reset();
                 // !! PurchaseHeader_PT.SetRange("Document Type",PurchaseHeader_PT."Document Type"::Invoice);
                 // !! PurchaseHeader_PT.FindFirst();
-                BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
 
                 if TempBETFNEDIExportEntry."Retail Consigment Type" = TempBETFNEDIExportEntry."Retail Consigment Type"::"Consignment (Inventory)" then
                     // Bestandsgeführter Konsignationswarelieferant
                     case PurchaseHeader."Document Type" of
                         PurchaseHeader."Document Type"::Invoice:
-#pragma warning disable AL0432
-                            if BETFNFashionSetup."Advanced Consignment Handling" then
-#pragma warning restore AL0432
+
                                 CreateInvoiceLinesFromSLSRPTEntryEx(PurchaseHeader, TempBETFNEDIExportEntry);
 
                         PurchaseHeader."Document Type"::"Credit Memo":
-#pragma warning disable AL0432
-                            if BETFNFashionSetup."Advanced Consignment Handling" then
-#pragma warning restore AL0432
+
                                 CreateCrMemoLinesFromSLSRPTEntryEx(PurchaseHeader, TempBETFNEDIExportEntry);
                     end
                 else
@@ -2127,15 +2120,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
     /// <param name="LineNo">Integer.</param>
     /// <param name="Quantity">Decimal.</param>
     procedure PurchDiffOrderEntryNoOnBETFNEDIExportEntry(ItemLedgerEntry: Record "Item Ledger Entry"; ItemLedgerDocumentType: Enum "Item Ledger Document Type"; DocumentNo: Code[20]; LineNo: Integer; Quantity: Decimal)
-    var
-        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
-        BETFNFashionSetup.Get();
-#pragma warning disable AL0432
-        if not BETFNFashionSetup."Advanced Consignment Handling" then
-#pragma warning restore AL0432
-            exit;
-
         if Quantity = 0 then
             exit;
 
@@ -2625,12 +2610,6 @@ codeunit 5407705 "BET FN Consignment Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnCalcExpDirectUnitCostEx(var EDIExportEntry_PT: Record "BET FN EDI Export Entry"; ItemLedgerEntry: Record "Item Ledger Entry"; BETFNVendorConsgtCondition: Record "BET FN Vendor Consgt Condition"; GrossSalesPriceLCY: Decimal)
-    begin
-    end;
-
-    [IntegrationEvent(false, false)]
-    [Obsolete('#32678 Pending removal - parameter must be var', '24.4')]
-    local procedure OnChangePostingGroupsNoConsignment(var Item_PT: Record Item; LineModify_L: Boolean; IsHandled_L: Boolean)
     begin
     end;
 

@@ -214,76 +214,6 @@ codeunit 5079384 "BET FN Shadow Stock Mgt."
         Page.RunModal(0, TempValueEntry);
     end;
 
-    [Obsolete('Not used anymore. Negative adj. for shadow inventory via function PostNegAdjFromReturnOrder', '24.4')]
-    procedure PostNegAdjFromPostedReturnReceipt(ReturnReceiptHeader: Record "Return Receipt Header")
-    var
-        ReturnReceiptLine: Record "Return Receipt Line";
-        ItemJournalLine: Record "Item Journal Line";
-        Location: Record Location;
-        ItemJnlPostLine: Codeunit "Item Jnl.-Post Line";
-        BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
-        QtyToReduce: Decimal;
-        NoQuantityInPostedWhseShipmentErr: Label 'No Quantity in posted Whse. Shipment.', Comment = 'DEU=Keine geb. Mengen vorhanden.;ENU=No Quantity in posted Whse. Shipment.';
-        NegAdjPostLbl: Label 'Neg.Adj. Post', Comment = 'DEU=Abgang buchen.;ENU=Neg.Adj. Post';
-        ValueMustNotBeEmptyErr: Label 'The value of the field "%1" of record "%2" must not be empty.', Comment = '%1 = FieldCaption, %2 = RecordId';
-        ValueNotTrueErr: Label 'The value of the field "%1" of record "%2" must be true.', Comment = '%1 = FieldCaption, %2 = RecordId';
-        ValueMustNotBeEmptyFashionSetupErr: Label 'The value of the field "%1" in "%2" must not be empty.', Comment = '%1 = Fieldcaption, %2 = TableCaption';
-    begin
-        //Schattenlager, gelieferte Positionen auf Schattenlager zubuchen
-        if not ReturnReceiptHeader."BET FN Shadow Loc Customer" then
-            exit;
-
-        // ReturnReceiptHeader_PT.TestField("BET FN Shadow Location Code");
-        if ReturnReceiptHeader."BET FN Shadow Location Code" = '' then
-            Error(ValueMustNotBeEmptyErr, ReturnReceiptHeader.FieldCaption("BET FN Shadow Location Code"), ReturnReceiptHeader.RecordId());
-        Location.Get(ReturnReceiptHeader."BET FN Shadow Location Code");
-        if not Location."BET FN Shadow Location" then
-            Error(ValueNotTrueErr, Location.FieldCaption("BET FN Shadow Location"), Location.RecordId());
-        //Location_LT.TestField("No Check Unit Cost necessary",true);   //Damit EP  = 0 validiert werden kann!
-
-        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
-        if BETFNFashionSetup."Neg.Adj.Shadow Inv.PostingGrp" = '' then
-            Error(ValueMustNotBeEmptyFashionSetupErr, BETFNFashionSetup.FieldCaption("Neg.Adj.Shadow Inv.PostingGrp"), BETFNFashionSetup.TableCaption());
-        if BETFNFashionSetup."Neg.Adj.Shadow Posting Group" = '' then
-            Error(ValueMustNotBeEmptyFashionSetupErr, BETFNFashionSetup.FieldCaption("Neg.Adj.Shadow Posting Group"), BETFNFashionSetup.TableCaption());
-
-        ReturnReceiptLine.Reset();
-        ReturnReceiptLine.SetRange("Document No.", ReturnReceiptHeader."No.");
-        ReturnReceiptLine.SetRange(Type, ReturnReceiptLine.Type::Item);
-        ReturnReceiptLine.SetFilter(Quantity, '>%1', 0);
-
-        if not ReturnReceiptLine.FindSet(true) then
-            Error(NoQuantityInPostedWhseShipmentErr);
-
-        BETFNDialogMgt.OpenDialog(ReturnReceiptLine.Count(), NegAdjPostLbl);
-        repeat
-            BETFNDialogMgt.UpdateDialog(10);
-            QtyToReduce := ReturnReceiptLine.Quantity;
-
-            //Abgang der Fehlmengen buchen
-            if QtyToReduce > 0 then begin
-                Clear(ItemJournalLine);
-#pragma warning disable AL0432
-                CreateItemJnlLineNegAdj(ReturnReceiptLine,
-                                        ItemJournalLine,
-                                        '',
-                                        QtyToReduce,
-                                        ReturnReceiptHeader."BET FN Shadow Location Code",
-                                        BETFNFashionSetup."Neg.Adj.Shadow Posting Group",
-                                        BETFNFashionSetup."Neg.Adj.Shadow Inv.PostingGrp");
-#pragma warning restore AL0432
-#pragma warning disable AL0432
-                OnPostNegAdjFromPostedReturnReceiptAfterCreateItemJnlLine(ItemJournalLine, ReturnReceiptLine, QtyToReduce, ReturnReceiptHeader);
-#pragma warning restore AL0432
-                Clear(ItemJnlPostLine);
-                ItemJnlPostLine.Run(ItemJournalLine);
-            end;
-        until ReturnReceiptLine.Next() = 0;
-
-        BETFNDialogMgt.CloseDialog();
-    end;
-
     procedure PostNegAdjFromReturnOrder(var SalesHeader: Record "Sales Header"; var TempSalesLineGlobal: Record "Sales Line" temporary)
     var
         ItemJournalLine: Record "Item Journal Line";
@@ -355,38 +285,6 @@ codeunit 5079384 "BET FN Shadow Stock Mgt."
             until TempSalesLineBuffer.Next() = 0;
             BETFNDialogMgt.CloseDialog();
         end;
-    end;
-
-    [Obsolete('Not used anymore. Negative adj. for shadow inventory via function PostNegAdjFromReturnOrder with other parameters for function CreateItemJnlLineNegAdj', '24.4')]
-    procedure CreateItemJnlLineNegAdj(ReturnReceiptLine: Record "Return Receipt Line"; var ItemJournalLine: Record "Item Journal Line"; ReasonCode: Code[10]; Quantity: Decimal; Location: Code[10]; GenBusPostingGroup: Code[20]; InvPostingGroup: Code[20])
-    var
-        ValueMustNotBeEmptyErr: Label 'The value of the field "%1" of record "%2" must not be empty.', Comment = '%1 = FieldCaption, %2 = RecordId';
-    begin
-        Clear(ItemJournalLine);
-        ItemJournalLine.Reset();
-
-        ItemJournalLine.Init();
-        ItemJournalLine.Validate("Entry Type", ItemJournalLine."Entry Type"::"Negative Adjmt.");
-        ItemJournalLine.Validate("Posting Date", WorkDate());
-        ItemJournalLine.Validate("Document No.", ReturnReceiptLine."Document No.");
-        ItemJournalLine.Validate("Item No.", ReturnReceiptLine."No.");
-
-        if GenBusPostingGroup <> '' then
-            ItemJournalLine.Validate("Gen. Bus. Posting Group", GenBusPostingGroup);
-
-        ItemJournalLine.Validate("Location Code", Location);
-
-        if InvPostingGroup <> '' then
-            ItemJournalLine.Validate("Inventory Posting Group", InvPostingGroup);
-
-        ItemJournalLine.Validate("Variant Code", ReturnReceiptLine."Variant Code");
-        ItemJournalLine.Validate(Quantity, Quantity);
-        ItemJournalLine."Reason Code" := ReasonCode;
-        ItemJournalLine."Document Line No." := ReturnReceiptLine."Line No.";
-        ItemJournalLine."BET FN EAN Code" := ReturnReceiptLine."BET FN EAN Code";
-
-        if ItemJournalLine."Location Code" = '' then
-            Error(ValueMustNotBeEmptyErr, ItemJournalLine.FieldCaption("Location Code"), ItemJournalLine.RecordId());
     end;
 
     procedure CreateItemJnlLineNegAdj(SalesLine: Record "Sales Line"; var ItemJournalLine: Record "Item Journal Line"; ReasonCode: Code[10]; Quantity: Decimal; Location: Code[10]; GenBusPostingGroup: Code[20]; InvPostingGroup: Code[20])
@@ -489,11 +387,7 @@ codeunit 5079384 "BET FN Shadow Stock Mgt."
     end;
 
     #region Events
-    [IntegrationEvent(false, false)]
-    [Obsolete('Not used anymore. Negative adj. for shadow inventory via new event OnPostNegAdjFromSalesLineAfterCreateItemJnlLine', '24.4')]
-    local procedure OnPostNegAdjFromPostedReturnReceiptAfterCreateItemJnlLine(var ItemJournalLine: Record "Item Journal Line"; var ReturnReceiptLine: Record "Return Receipt Line"; QtyToReduce: Decimal; ReturnReceiptHeader: Record "Return Receipt Header")
-    begin
-    end;
+
 
     [IntegrationEvent(false, false)]
     local procedure OnPostPosAdjFromPostedWhseShipmentAfterCreateItemJnlLine(var ItemJournalLine: Record "Item Journal Line"; var SalesShipmentLine: Record "Sales Shipment Line"; QtyToReduce: Decimal; SalesShipmentHeader: Record "Sales Shipment Header")

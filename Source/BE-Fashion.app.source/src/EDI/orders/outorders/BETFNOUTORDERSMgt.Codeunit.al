@@ -390,12 +390,6 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
         OnAfterCreateOUTORDERSHeader(OUTORDERSHeader_PT, PurchaseHeader_PT);
     end;
 
-    [Obsolete('#32318 Pending removal - Parameter NextLineNo_P : var removed - never changed in procedure', '24.2')]
-    procedure CreateORDERSLineFromPurchLine(OUTORDERSHeader_PT: Record "BET FN OUT ORDERS Header"; var NextLineNo_P: Integer; PurchaseLine_PT: Record "Purchase Line"; PurchaseHeader_PT: Record "Purchase Header")
-    begin
-        CreateORDERSLineFromPurchLine2(OUTORDERSHeader_PT, NextLineNo_P, PurchaseLine_PT, PurchaseHeader_PT);
-    end;
-
     procedure CreateORDERSLineFromPurchLine2(OUTORDERSHeader: Record "BET FN OUT ORDERS Header"; NextLineNo: Integer; PurchaseLine: Record "Purchase Line"; PurchaseHeader: Record "Purchase Header")
     var
         OUTORDERSLine: Record "BET FN OUT ORDERS Line";

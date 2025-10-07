@@ -1508,12 +1508,6 @@ table 5138678 "BET FN Model Procedure Line"
         UpdatePurchOrderDates(OrderNo_P);
     end;
 
-    [Obsolete('#33530 in not needed - will be removed in the future', '24.4')]
-    procedure SetSkipConfirmation(Set_P: Boolean)
-    begin
-        // SkipConfirmation_G := Set_P;
-    end;
-
     [IntegrationEvent(false, false)]
     local procedure OnAfterItemVariantSetFilter(var ItemVariant: Record "Item Variant")
     begin

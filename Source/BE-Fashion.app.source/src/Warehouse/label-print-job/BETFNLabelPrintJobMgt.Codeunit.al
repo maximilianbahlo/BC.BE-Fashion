@@ -2013,12 +2013,6 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
     end;
 
     [IntegrationEvent(false, false)]
-    [Obsolete('#31789 parameter IsHandled is missing', '24.1')]
-    local procedure OnBeforeCheckIfPrintJobExists(WarehouseReceiptHeader_PT: Record "Warehouse Receipt Header"; Location_PT: Record Location)
-    begin
-    end;
-
-    [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckIfPrintJobExistsFN(WarehouseReceiptHeader_PT: Record "Warehouse Receipt Header"; Location_PT: Record Location; var IsHandled: Boolean)
     begin
     end;

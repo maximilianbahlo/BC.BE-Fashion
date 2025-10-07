@@ -227,33 +227,51 @@ page 5079307 "BET FN Whole Sale Availability"
                 Visible = false;
                 ObsoleteState = Pending;
                 ObsoleteReason = '#32253 Pending removal - repeater in ListPlus not allowed';
-                ObsoleteTag = '24.2';
+                ObsoleteTag = '26.5';
 #pragma warning disable AW0008
                 repeater("Assigned Colours")
 #pragma warning restore AW0008
                 {
                     Caption = 'Assigned Colours';
                     Editable = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#32253 Pending removal - repeater in ListPlus not allowed';
+                    ObsoleteTag = '26.5';
                     field("Item No."; Rec."Item No.")
                     {
                         Caption = 'Item No.';
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#32253 Pending removal - repeater in ListPlus not allowed';
+                        ObsoleteTag = '26.5';
                     }
                     field("Item Description"; Rec."Item Description")
                     {
                         Caption = 'Item Description';
                         ToolTip = 'Specifies the Item Description.';
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#32253 Pending removal - repeater in ListPlus not allowed';
+                        ObsoleteTag = '26.5';
                     }
                     field("Colour Code"; Rec."Colour Code")
                     {
                         Caption = 'Colour Code';
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#32253 Pending removal - repeater in ListPlus not allowed';
+                        ObsoleteTag = '26.5';
                     }
                     field("Colour Description"; Rec."Colour Description")
                     {
                         Caption = 'Colour Description';
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#32253 Pending removal - repeater in ListPlus not allowed';
+                        ObsoleteTag = '26.5';
                     }
                     field("Statistic Colour Code"; Rec."Statistic Colour Code")
                     {
                         Caption = 'Statistic Colour Code';
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#32253 Pending removal - repeater in ListPlus not allowed';
+                        ObsoleteTag = '26.5';
                     }
                 }
             }

@@ -1,15 +1,13 @@
 codeunit 92055 "BET FN EDI IN ORDER"
 {
-   Access = Internal;
- Subtype = Test;
+    Access = Internal;
+    Subtype = Test;
     TestPermissions = Disabled;
 
     var
         Assert: Codeunit Assert;
         LibraryUtility: Codeunit "Library - Utility";
-#pragma warning disable AL0432
-        BETFNLibRandom: Codeunit "BET FN Lib. Random";
-#pragma warning restore AL0432
+        LibraryRandom: Codeunit "Library - Random";
         BETFNLibraryEDI: Codeunit "BET FN Library - EDI";
         BETFNLibraryInventory: Codeunit "BET FN Library - Inventory";
         BETFNLibrarySales: Codeunit "BET FN Library - Sales";
@@ -124,7 +122,7 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNINORDERSHeader."No." := '';
         BETFNINORDERSHeader.Insert(true);
         BETFNINORDERSHeader.Description := 'Demo Data INORDER';
-        BETFNINORDERSHeader."Order No." := Format(BETFNLibRandom.RandInt(10));
+        BETFNINORDERSHeader."Order No." := Format(LibraryRandom.RandInt(10));
         BETFNINORDERSHeader."Order Type Code" := Format(BETFNEDIPartnerINOrdTyp."Order Type IN ORDERS");
         BETFNINORDERSHeader."Order Date" := Format(WorkDate(), 0, '<Year4><Month,2><Day,2>');
         BETFNINORDERSHeader."First Delivery Date" := Format(CalcDate('<+CW>', WorkDate()), 0, '<Year4><Month,2><Day,2>');
@@ -150,8 +148,8 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNINORDERSLine."Record Key" := 'ORDER';
         BETFNINORDERSLine."Position No." := '';
         BETFNINORDERSLine.EAN := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNINORDERSLine.EAN)); // Mandatory
-        BETFNINORDERSLine."Vendor Item No." := Format(BETFNLibRandom.RandInt(10)); // Mandatory
-        BETFNINORDERSLine."Customer Item No." := Format(BETFNLibRandom.RandInt(10)); // Mandatory
+        BETFNINORDERSLine."Vendor Item No." := Format(LibraryRandom.RandInt(10)); // Mandatory
+        BETFNINORDERSLine."Customer Item No." := Format(LibraryRandom.RandInt(10)); // Mandatory
         BETFNINORDERSLine."Colour Description" := 'White'; // Mandatory
         BETFNINORDERSLine."Suggested Retail Price" := SalesPrice; // Mandatory
         BETFNINORDERSLine.Colour := 'WHITE'; // Mandatory
@@ -314,7 +312,7 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNINORDERSHeader."No." := '';
         BETFNINORDERSHeader.Insert(true);
         BETFNINORDERSHeader.Description := 'Demo Data INORDER';
-        BETFNINORDERSHeader."Order No." := Format(BETFNLibRandom.RandInt(10));
+        BETFNINORDERSHeader."Order No." := Format(LibraryRandom.RandInt(10));
         BETFNINORDERSHeader."Order Type Code" := Format(BETFNEDIPartnerINOrdTyp."Order Type IN ORDERS");
         BETFNINORDERSHeader."Order Date" := Format(WorkDate(), 0, '<Year4><Month,2><Day,2>');
         BETFNINORDERSHeader."First Delivery Date" := Format(CalcDate('<+CW>', WorkDate()), 0, '<Year4><Month,2><Day,2>');
@@ -340,8 +338,8 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNINORDERSLine."Record Key" := 'ORDER';
         BETFNINORDERSLine."Position No." := '';
         BETFNINORDERSLine.EAN := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNINORDERSLine.EAN)); // Mandatory
-        BETFNINORDERSLine."Vendor Item No." := Format(BETFNLibRandom.RandInt(10)); // Mandatory
-        BETFNINORDERSLine."Customer Item No." := Format(BETFNLibRandom.RandInt(10)); // Mandatory
+        BETFNINORDERSLine."Vendor Item No." := Format(LibraryRandom.RandInt(10)); // Mandatory
+        BETFNINORDERSLine."Customer Item No." := Format(LibraryRandom.RandInt(10)); // Mandatory
         BETFNINORDERSLine."Colour Description" := 'White'; // Mandatory
         BETFNINORDERSLine."Suggested Retail Price" := SalesPrice; // Mandatory
         BETFNINORDERSLine.Colour := 'WHITE'; // Mandatory
@@ -494,7 +492,7 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNINORDERSHeader."No." := '';
         BETFNINORDERSHeader.Insert(true);
         BETFNINORDERSHeader.Description := 'Demo Data INORDER';
-        BETFNINORDERSHeader."Order No." := Format(BETFNLibRandom.RandInt(10));
+        BETFNINORDERSHeader."Order No." := Format(LibraryRandom.RandInt(10));
         BETFNINORDERSHeader."Order Type Code" := Format(BETFNEDIPartnerINOrdTyp."Order Type IN ORDERS");
         BETFNINORDERSHeader."Order Date" := Format(WorkDate(), 0, '<Year4><Month,2><Day,2>');
         BETFNINORDERSHeader."First Delivery Date" := Format(CalcDate('<+CW>', WorkDate()), 0, '<Year4><Month,2><Day,2>');
@@ -520,8 +518,8 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNINORDERSLine."Record Key" := 'ORDER';
         BETFNINORDERSLine."Position No." := '';
         BETFNINORDERSLine.EAN := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNINORDERSLine.EAN)); // Mandatory
-        BETFNINORDERSLine."Vendor Item No." := Format(BETFNLibRandom.RandInt(10)); // Mandatory
-        BETFNINORDERSLine."Customer Item No." := Format(BETFNLibRandom.RandInt(10)); // Mandatory
+        BETFNINORDERSLine."Vendor Item No." := Format(LibraryRandom.RandInt(10)); // Mandatory
+        BETFNINORDERSLine."Customer Item No." := Format(LibraryRandom.RandInt(10)); // Mandatory
         BETFNINORDERSLine."Colour Description" := 'White'; // Mandatory
         BETFNINORDERSLine."Suggested Retail Price" := SalesPrice; // Mandatory
         BETFNINORDERSLine.Colour := 'WHITE'; // Mandatory
@@ -640,7 +638,7 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNINORDERSHeader."No." := '';
         BETFNINORDERSHeader.Insert(true);
         BETFNINORDERSHeader.Description := 'Demo Data INORDER';
-        BETFNINORDERSHeader."Order No." := Format(BETFNLibRandom.RandInt(10));
+        BETFNINORDERSHeader."Order No." := Format(LibraryRandom.RandInt(10));
         BETFNINORDERSHeader."Order Type Code" := Format(BETFNEDIPartnerINOrdTyp."Order Type IN ORDERS");
         BETFNINORDERSHeader."Order Date" := Format(WorkDate(), 0, '<Year4><Month,2><Day,2>');
         BETFNINORDERSHeader."First Delivery Date" := Format(CalcDate('<+CW>', WorkDate()), 0, '<Year4><Month,2><Day,2>');
@@ -666,8 +664,8 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNINORDERSLine."Record Key" := 'ORDER';
         BETFNINORDERSLine."Position No." := '';
         BETFNINORDERSLine.EAN := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNINORDERSLine.EAN)); // Mandatory
-        BETFNINORDERSLine."Vendor Item No." := Format(BETFNLibRandom.RandInt(10)); // Mandatory
-        BETFNINORDERSLine."Customer Item No." := Format(BETFNLibRandom.RandInt(10)); // Mandatory
+        BETFNINORDERSLine."Vendor Item No." := Format(LibraryRandom.RandInt(10)); // Mandatory
+        BETFNINORDERSLine."Customer Item No." := Format(LibraryRandom.RandInt(10)); // Mandatory
         BETFNINORDERSLine."Colour Description" := 'White'; // Mandatory
         BETFNINORDERSLine."Suggested Retail Price" := SalesPrice; // Mandatory
         BETFNINORDERSLine.Colour := 'WHITE'; // Mandatory
@@ -759,7 +757,7 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNINORDERSHeader."No." := '';
         BETFNINORDERSHeader.Insert(true);
         BETFNINORDERSHeader.Description := 'Demo Data INORDER';
-        BETFNINORDERSHeader."Order No." := Format(BETFNLibRandom.RandInt(10));
+        BETFNINORDERSHeader."Order No." := Format(LibraryRandom.RandInt(10));
         BETFNINORDERSHeader."Order Type Code" := Format(BETFNEDIPartnerINOrdTyp."Order Type IN ORDERS");
         BETFNINORDERSHeader."Order Date" := Format(WorkDate(), 0, '<Year4><Month,2><Day,2>');
         BETFNINORDERSHeader."First Delivery Date" := Format(CalcDate('<+CW>', WorkDate()), 0, '<Year4><Month,2><Day,2>');
@@ -785,8 +783,8 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNINORDERSLine."Record Key" := 'ORDER';
         BETFNINORDERSLine."Position No." := '';
         BETFNINORDERSLine.EAN := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNINORDERSLine.EAN)); // Mandatory
-        BETFNINORDERSLine."Vendor Item No." := Format(BETFNLibRandom.RandInt(10)); // Mandatory
-        BETFNINORDERSLine."Customer Item No." := Format(BETFNLibRandom.RandInt(10)); // Mandatory
+        BETFNINORDERSLine."Vendor Item No." := Format(LibraryRandom.RandInt(10)); // Mandatory
+        BETFNINORDERSLine."Customer Item No." := Format(LibraryRandom.RandInt(10)); // Mandatory
         BETFNINORDERSLine."Colour Description" := 'White'; // Mandatory
         BETFNINORDERSLine."Suggested Retail Price" := SalesPrice; // Mandatory
         BETFNINORDERSLine.Colour := 'WHITE'; // Mandatory
@@ -904,7 +902,7 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNINORDERSHeader."No." := '';
         BETFNINORDERSHeader.Insert(true);
         BETFNINORDERSHeader.Description := 'Demo Data INORDER';
-        BETFNINORDERSHeader."Order No." := Format(BETFNLibRandom.RandInt(10));
+        BETFNINORDERSHeader."Order No." := Format(LibraryRandom.RandInt(10));
         BETFNINORDERSHeader."Order Type Code" := Format(BETFNEDIPartnerINOrdTyp."Order Type IN ORDERS");
         BETFNINORDERSHeader."Order Date" := Format(WorkDate(), 0, '<Year4><Month,2><Day,2>');
         BETFNINORDERSHeader."First Delivery Date" := Format(CalcDate('<+CW>', WorkDate()), 0, '<Year4><Month,2><Day,2>');
@@ -930,8 +928,8 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNINORDERSLine."Record Key" := 'ORDER';
         BETFNINORDERSLine."Position No." := '';
         BETFNINORDERSLine.EAN := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNINORDERSLine.EAN)); // Mandatory
-        BETFNINORDERSLine."Vendor Item No." := Format(BETFNLibRandom.RandInt(10)); // Mandatory
-        BETFNINORDERSLine."Customer Item No." := Format(BETFNLibRandom.RandInt(10)); // Mandatory
+        BETFNINORDERSLine."Vendor Item No." := Format(LibraryRandom.RandInt(10)); // Mandatory
+        BETFNINORDERSLine."Customer Item No." := Format(LibraryRandom.RandInt(10)); // Mandatory
         BETFNINORDERSLine."Colour Description" := 'White'; // Mandatory
         BETFNINORDERSLine."Suggested Retail Price" := SalesPrice; // Mandatory
         BETFNINORDERSLine.Colour := 'WHITE'; // Mandatory
@@ -1079,7 +1077,7 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNINORDERSHeader."No." := '';
         BETFNINORDERSHeader.Insert(true);
         BETFNINORDERSHeader.Description := 'Demo Data INORDER';
-        BETFNINORDERSHeader."Order No." := Format(BETFNLibRandom.RandInt(10));
+        BETFNINORDERSHeader."Order No." := Format(LibraryRandom.RandInt(10));
         BETFNINORDERSHeader."Order Type Code" := Format(BETFNEDIPartnerINOrdTyp."Order Type IN ORDERS");
         BETFNINORDERSHeader."Order Date" := Format(WorkDate(), 0, '<Year4><Month,2><Day,2>');
         BETFNINORDERSHeader."First Delivery Date" := Format(CalcDate('<+CW>', WorkDate()), 0, '<Year4><Month,2><Day,2>');
@@ -1105,8 +1103,8 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNINORDERSLine."Record Key" := 'ORDER';
         BETFNINORDERSLine."Position No." := '';
         BETFNINORDERSLine.EAN := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNINORDERSLine.EAN)); // Mandatory
-        BETFNINORDERSLine."Vendor Item No." := Format(BETFNLibRandom.RandInt(10)); // Mandatory
-        BETFNINORDERSLine."Customer Item No." := Format(BETFNLibRandom.RandInt(10)); // Mandatory
+        BETFNINORDERSLine."Vendor Item No." := Format(LibraryRandom.RandInt(10)); // Mandatory
+        BETFNINORDERSLine."Customer Item No." := Format(LibraryRandom.RandInt(10)); // Mandatory
         BETFNINORDERSLine."Colour Description" := 'White'; // Mandatory
         BETFNINORDERSLine."Suggested Retail Price" := SalesPrice; // Mandatory
         BETFNINORDERSLine.Colour := 'WHITE'; // Mandatory
@@ -1229,7 +1227,7 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNINORDERSHeader."No." := '';
         BETFNINORDERSHeader.Insert(true);
         BETFNINORDERSHeader.Description := 'Demo Data INORDER';
-        BETFNINORDERSHeader."Order No." := Format(BETFNLibRandom.RandInt(10));
+        BETFNINORDERSHeader."Order No." := Format(LibraryRandom.RandInt(10));
         BETFNINORDERSHeader."Order Type Code" := Format(BETFNEDIPartnerINOrdTyp."Order Type IN ORDERS");
         BETFNINORDERSHeader."Order Date" := Format(WorkDate(), 0, '<Year4><Month,2><Day,2>');
         BETFNINORDERSHeader."First Delivery Date" := Format(CalcDate('<+CW>', WorkDate()), 0, '<Year4><Month,2><Day,2>');
@@ -1255,8 +1253,8 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNINORDERSLine."Record Key" := 'ORDER';
         BETFNINORDERSLine."Position No." := '';
         BETFNINORDERSLine.EAN := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNINORDERSLine.EAN)); // Mandatory
-        BETFNINORDERSLine."Vendor Item No." := Format(BETFNLibRandom.RandInt(10)); // Mandatory
-        BETFNINORDERSLine."Customer Item No." := Format(BETFNLibRandom.RandInt(10)); // Mandatory
+        BETFNINORDERSLine."Vendor Item No." := Format(LibraryRandom.RandInt(10)); // Mandatory
+        BETFNINORDERSLine."Customer Item No." := Format(LibraryRandom.RandInt(10)); // Mandatory
         BETFNINORDERSLine."Colour Description" := 'White'; // Mandatory
         BETFNINORDERSLine."Suggested Retail Price" := SalesPrice; // Mandatory
         BETFNINORDERSLine.Colour := 'WHITE'; // Mandatory
@@ -1383,7 +1381,7 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNINORDERSHeader."No." := '';
         BETFNINORDERSHeader.Insert(true);
         BETFNINORDERSHeader.Description := 'Demo Data INORDER';
-        BETFNINORDERSHeader."Order No." := Format(BETFNLibRandom.RandInt(10));
+        BETFNINORDERSHeader."Order No." := Format(LibraryRandom.RandInt(10));
         BETFNINORDERSHeader."Order Type Code" := Format(BETFNEDIPartnerINOrdTyp."Order Type IN ORDERS");
         BETFNINORDERSHeader."Order Date" := Format(WorkDate(), 0, '<Year4><Month,2><Day,2>');
         BETFNINORDERSHeader."First Delivery Date" := Format(CalcDate('<+CW>', WorkDate()), 0, '<Year4><Month,2><Day,2>');
@@ -1409,8 +1407,8 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNINORDERSLine."Record Key" := 'ORDER';
         BETFNINORDERSLine."Position No." := '';
         BETFNINORDERSLine.EAN := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNINORDERSLine.EAN)); // Mandatory
-        BETFNINORDERSLine."Vendor Item No." := Format(BETFNLibRandom.RandInt(10)); // Mandatory
-        BETFNINORDERSLine."Customer Item No." := Format(BETFNLibRandom.RandInt(10)); // Mandatory
+        BETFNINORDERSLine."Vendor Item No." := Format(LibraryRandom.RandInt(10)); // Mandatory
+        BETFNINORDERSLine."Customer Item No." := Format(LibraryRandom.RandInt(10)); // Mandatory
         BETFNINORDERSLine."Colour Description" := 'White'; // Mandatory
         BETFNINORDERSLine."Suggested Retail Price" := SalesPrice; // Mandatory
         BETFNINORDERSLine.Colour := 'WHITE'; // Mandatory
@@ -1460,10 +1458,10 @@ codeunit 92055 "BET FN EDI IN ORDER"
 
     local procedure Initialize()
     var
+        BETFNEDIErrorCodes: Record "BET FN EDI Error Codes";
         BETFNEDISetup: Record "BET FN EDI Setup";
         PurchaseHeader: Record "Purchase Header";
         LibraryERM: Codeunit "Library - ERM";
-        BETFNEDIErrorCodes: Record "BET FN EDI Error Codes";
         BETFNLazySetup: Codeunit "BET FN Lazy Setup";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";

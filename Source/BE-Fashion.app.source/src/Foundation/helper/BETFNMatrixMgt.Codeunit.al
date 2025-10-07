@@ -655,25 +655,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
             SizeCaptions_P[I_L] := '11,' + ConvertStr(MatrixBuffer_PT."Size Run", ',', '.') + ',' + Format(I_L) + ',' + Format(RecRef_L.Field(1000 + I_L));
     end;
 
-    [Obsolete('#32249 Pending removal - Parameter Value_P length 30>10 ', '24.2')]
-    procedure FormatValue(var Value_P: Code[30]; IsQuantity_P: Boolean)
-    var
-        DecimalBuffer_L: Decimal;
-    begin
-        if not Evaluate(DecimalBuffer_L, Value_P) or (DecimalBuffer_L <= 0) then
-            Value_P := ''
-        else begin
-            if IsQuantity_P then
-                Value_P := Format(DecimalBuffer_L)
-            else
-                Value_P := Format(DecimalBuffer_L, 10, '<precision,2:2><Sign><Integer><Decimals>');
-
-            if Value_P = '0' then
-                Value_P := '';
-        end;
-    end;
-
-    procedure FormatValue2(var Value: Code[10]; IsQuantity: Boolean)
+       procedure FormatValue2(var Value: Code[10]; IsQuantity: Boolean)
     var
         DecimalBuffer: Decimal;
     begin
@@ -2498,29 +2480,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
             end;
     end;
 
-    [Obsolete('#32262 Pending removal - ReturnVal length 1024->Inf. ', '24.2')]
-    procedure GetSeasonFilterTillCurrSeason(CurrentSeasonCode_P: Code[10]) SeasonFilterText_P: Text[1024]
-    var
-        Season_LT: Record "BET FN Season";
-    begin
-        Season_LT.Get(CurrentSeasonCode_P);
-
-        Season_LT.Reset();
-        Season_LT.SetCurrentKey("Starting Date");
-        Season_LT.SetFilter("Starting Date", '..%1', Season_LT."Starting Date");
-        if Season_LT.Find('-') then
-            repeat
-                if SeasonFilterText_P = '' then
-                    SeasonFilterText_P := Season_LT.Code
-                else
-#pragma warning disable AA0139
-                    SeasonFilterText_P := SeasonFilterText_P + '|' + Season_LT.Code;
-#pragma warning restore AA0139
-            until Season_LT.Next() = 0;
-
-        exit(SeasonFilterText_P);
-    end;
-
     procedure GetSeasonFilterToCurrSeason(CurrentSeasonCode_P: Code[10]) SeasonFilterText_P: Text
     var
         Season_LT: Record "BET FN Season";
@@ -3175,34 +3134,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
         MatrixBuffer_PT.Modify();
     end;
 
-    [Obsolete('#32262 Pending removal - useless var parameter on Location', '24.2')]
-    procedure GetPriceFromSalesLine(var MatrixBuffer_PT: Record "BET FN Matrix Buffer"; VariantCode_P: Code[10]; var Price_P: Decimal;
-                                    var RetPrice_P: Decimal; var Location_P: Code[10]): Boolean
-    var
-        SalesLine_LT: Record "Sales Line";
-    begin
-        Clear(Price_P);
-        Clear(RetPrice_P);
-
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetCurrentKey("No.", "Variant Code", "Location Code", "Document Type", Type, "Document No.", "Drop Shipment", "Shipment Date", "Line No.");
-        SalesLine_LT.SetRange("Document Type", MatrixBuffer_PT."Source Subtype");
-        SalesLine_LT.SetRange("Document No.", MatrixBuffer_PT."Source No.");
-        SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
-        SalesLine_LT.SetRange("No.", MatrixBuffer_PT."Item No.");
-        SalesLine_LT.SetRange("Variant Code", VariantCode_P);
-
-        if Location_P <> '' then
-            SalesLine_LT.SetRange("Location Code", Location_P);
-
-        if SalesLine_LT.FindFirst() then begin
-            Price_P := SalesLine_LT."Unit Price";
-            RetPrice_P := SalesLine_LT."BET FN Suggested Retail Price";
-            exit(true);
-        end else
-            exit(false);
-    end;
-
     procedure GetPriceFromSalesLine2(var MatrixBuffer: Record "BET FN Matrix Buffer"; VariantCode: Code[10]; var Price: Decimal;
                                     var RetPrice: Decimal; Location: Code[10]): Boolean
     var
@@ -3444,41 +3375,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
         MatrixBuffer_PTT.CopyFilters(MatrixBuffer_LT);
 
         exit(ReadyToInsert_L);
-    end;
-
-    [Obsolete('#32262 Pending removal - Parameter NextEntryNo_P removed - never used', '24.2')]
-    procedure SetReferenceSizes(RecordRef_PRR: RecordRef; var MatrixBuffer_PTT: Record "BET FN Matrix Buffer" temporary; Item_PT: Record Item; var NextEntryNo_P: Integer; CountryRegionCode_P: Code[10])
-    var
-        CountrySizeTranslation_LT: Record "BET FN Country Size Tranln";
-        RecordRef_LRR: RecordRef;
-        FieldRef_LFR: FieldRef;
-        FieldRefSize_LFR: FieldRef;
-        Size_L: Code[10];
-        Index_L: Integer;
-    begin
-        CountrySizeTranslation_LT.Reset();
-        CountrySizeTranslation_LT.SetFilter("Size Run", MatrixBuffer_PTT.GetFilter("Size Run"));
-        CountrySizeTranslation_LT.SetRange("Country Code", CountryRegionCode_P);
-        if CountrySizeTranslation_LT.IsEmpty() then
-            exit;
-
-        RecordRef_LRR.GetTable(MatrixBuffer_PTT);
-        for Index_L := MatrixBuffer_PTT.FieldNo("Field 1") to MatrixBuffer_PTT.FieldNo("Field 40") do
-            if RecordRef_PRR.FieldExist(Index_L)
-            then begin
-                //Größe
-                FieldRefSize_LFR := RecordRef_PRR.Field(Index_L);
-                Size_L := FieldRefSize_LFR.Value();
-                FieldRef_LFR := RecordRef_LRR.Field(Index_L);
-
-                if CountrySizeTranslation_LT.Get(MatrixBuffer_PTT."Size Run", Size_L, CountryRegionCode_P)
-                then
-                    //Eintragen der Referenz-Größe
-                    FieldRef_LFR.Value(CountrySizeTranslation_LT."Reference Size")
-                else
-                    FieldRef_LFR.Value('');//Sonst Größe von der internen GG Zeile
-            end;
-        RecordRef_LRR.Modify();
     end;
 
     procedure SetReferenceSizes2(RecordRef: RecordRef; var TempMatrixBuffer: Record "BET FN Matrix Buffer" temporary; Item: Record Item; CountryRegionCode: Code[10])

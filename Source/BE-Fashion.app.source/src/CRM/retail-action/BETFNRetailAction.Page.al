@@ -323,23 +323,7 @@ page 5079257 "BET FN Retail Action"
                         RetailActionMgt_GC.SetCampaignStatus(Rec, Rec."BET FN Status", 0);
                     end;
                 }
-                action("Status &zurücksetzen")
-                {
-                    Caption = 'Reset Status';
-                    ToolTip = 'Reset Status';
-                    Image = ResetStatus;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Reset Status';
-                    ObsoleteTag = '24.0';
-                    Visible = false;
-                    Enabled = false;
-
-                    trigger OnAction()
-                    begin
-                        Clear(RetailActionMgt_GC);
-                        RetailActionMgt_GC.SetCampaignStatus(Rec, Rec."BET FN Status", 1);
-                    end;
-                }
+                
                 action("Reset Status")
                 {
                     Caption = 'Reset Status';
@@ -372,15 +356,6 @@ page 5079257 "BET FN Retail Action"
                 actionref("%Release_Promoted"; "%Release")
                 {
                 }
-#pragma warning disable AL0432
-                actionref("Status &zurücksetzen_Promoted"; "Status &zurücksetzen")
-                {
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteTag = '24.0';
-                    ObsoleteReason = '#31289 - Will be removed in the future';
-                }
-#pragma warning restore AL0432
                 actionref(Card_Promoted; Card)
                 {
                 }

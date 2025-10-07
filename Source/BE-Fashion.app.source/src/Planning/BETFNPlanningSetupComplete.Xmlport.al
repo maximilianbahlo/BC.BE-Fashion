@@ -58,9 +58,6 @@ xmlport 5138633 "BET FN Planning Setup Complete"
                 fieldelement(SETUP_15; "Planning Setup"."Auto Filter On Level Changing")
                 {
                 }
-                fieldelement(SETUP_16; "Planning Setup"."Default Calculation Type")
-                {
-                }
             }
             tableelement("Financial Year"; "BET FN Financial Year")
             {

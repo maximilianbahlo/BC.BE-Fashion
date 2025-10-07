@@ -7,168 +7,147 @@
 codeunit 5138632 "BET FN Fashion Stats Entrs Mgt"
 {
     Access = Public;
+    ObsoleteState = Pending;
+    ObsoleteReason = 'Pending removal - not used anymore (will be removed on version 29)';
+    ObsoleteTag = '26.5';
+
     Permissions = tabledata "BET FN Fashion Statistic Entry" = rmid,
                       tabledata "BET FN Planning Setup" = rm,
                       tabledata "Item" = r,
                       tabledata "Value Entry" = r;
 
     trigger OnRun()
-    var
-        PlanSetup_LT: Record "BET FN Planning Setup";
-        ConfirmManagement: Codeunit "Confirm Management";
-        PlanningSetupNotFoundErr: Label 'Planning setup not found.';
-        RecreatePlanningStatisticsQst: Label 'Planung-Statistikposten wirklich neu aufbauen?';
     begin
-        //### Aktualisierung des Fensters aller [WindowUpdateRange_G] Posten; hier erfolgt dann ebenfalls die
-        //### Prüfung, ob bereits genug [CommitRange_G] Statistikposten in der temp. Tabelle enthalten sind
-        WindowUpdateRange_G := 500;
+        // //### Aktualisierung des Fensters aller [WindowUpdateRange_G] Posten; hier erfolgt dann ebenfalls die
+        // //### Prüfung, ob bereits genug [CommitRange_G] Statistikposten in der temp. Tabelle enthalten sind
+        // WindowUpdateRange_G := 500;
 
-        //### Mindestanzahl der in der temp. Tabelle enthaltenen Sätze für Übertragung der Sätze in die
-        //### echte Statistiktabelle und COMMIT:
-        CommitRange_G := 50;
+        // //### Mindestanzahl der in der temp. Tabelle enthaltenen Sätze für Übertragung der Sätze in die
+        // //### echte Statistiktabelle und COMMIT:
+        // CommitRange_G := 50;
 
-        if not PlanSetup_LT.Get() then
-            Error(PlanningSetupNotFoundErr);
+        // if not PlanSetup_LT.Get() then
+        //     Error(PlanningSetupNotFoundErr);
 
-        case PlanSetup_LT."Next Update Fash. Stat. Entr." of
-            PlanSetup_LT."Next Update Fash. Stat. Entr."::None:
-                exit;
-            PlanSetup_LT."Next Update Fash. Stat. Entr."::Partially:
-                UpdateTableTemp();
-            PlanSetup_LT."Next Update Fash. Stat. Entr."::Complete:
-                begin
-                    if Confirm_G then
-                        if not ConfirmManagement.GetResponse(RecreatePlanningStatisticsQst, false) then
-                            exit;
-                    RebuildTable();
-                end;
-        end;
+        // case PlanSetup_LT."Next Update Fash. Stat. Entr." of
+        //     PlanSetup_LT."Next Update Fash. Stat. Entr."::None:
+        //         exit;
+        //     PlanSetup_LT."Next Update Fash. Stat. Entr."::Partially:
+        //         UpdateTableTemp();
+        //     PlanSetup_LT."Next Update Fash. Stat. Entr."::Complete:
+        //         begin
+        //             if Confirm_G then
+        //                 if not ConfirmManagement.GetResponse(RecreatePlanningStatisticsQst, false) then
+        //                     exit;
+        //             RebuildTable();
+        //         end;
+        // end;
     end;
 
-    var
-        Counter_G: BigInteger;
-        CounterActual_G: BigInteger;
-        EndingTime_G: BigInteger;
-        RemainingTime_G: BigInteger;
-        RunningTime_G: BigInteger;
-        StartingTime_G: BigInteger;
-        Confirm_G: Boolean;
-        Total_G: Decimal;
-        TotalActual_G: Decimal;
-        Window_G: Dialog;
-        CommitRange_G: Integer;
-        TempCounter_G: Integer;
-        WindowUpdateRange_G: Integer;
-
+    [Obsolete('Pending removal - not used anymore (will be removed on version 29)', '26.5')]
     procedure RebuildTable()
-    var
-        FashStatEntry_LT: Record "BET FN Fashion Statistic Entry";
-        PlanSetup_LT: Record "BET FN Planning Setup";
     begin
-        Window_G.Open('#3##################################');
-        Window_G.Update(3, 'Lösche Statistiktabelle');
+        // Window_G.Open('#3##################################');
+        // Window_G.Update(3, 'Lösche Statistiktabelle');
 
-        FashStatEntry_LT.Reset();
+        // FashStatEntry_LT.Reset();
 
-        if not FashStatEntry_LT.IsEmpty() then
-            FashStatEntry_LT.DeleteAll();
+        // if not FashStatEntry_LT.IsEmpty() then
+        //     FashStatEntry_LT.DeleteAll();
 
-        PlanSetup_LT.ReadIsolation := PlanSetup_LT.ReadIsolation::UpdLock;
-        PlanSetup_LT.Get();
+        // PlanSetup_LT.ReadIsolation := PlanSetup_LT.ReadIsolation::UpdLock;
+        // PlanSetup_LT.Get();
 
-        PlanSetup_LT."Last Value Entry in FSE" := 0;
+        // PlanSetup_LT."Last Value Entry in FSE" := 0;
 
-        //### nach dem Neuaufbau automatisch umschalten auf differentiell:
-        PlanSetup_LT."Next Update Fash. Stat. Entr." := PlanSetup_LT."Next Update Fash. Stat. Entr."::Partially;
-        PlanSetup_LT.Modify();
-        Window_G.Close();
+        // //### nach dem Neuaufbau automatisch umschalten auf differentiell:
+        // PlanSetup_LT."Next Update Fash. Stat. Entr." := PlanSetup_LT."Next Update Fash. Stat. Entr."::Partially;
+        // PlanSetup_LT.Modify();
+        // Window_G.Close();
 
-        //UpdateTableTemp();
+        // //UpdateTableTemp();
     end;
 
+    [Obsolete('Pending removal - not used anymore (will be removed on version 29)', '26.5')]
     procedure UpdateTableTemp()
-    var
-        FashStatEntry_LT: Record "BET FN Fashion Statistic Entry";
-        TempFSE_LTT: Record "BET FN Fashion Statistic Entry" temporary;
-        PlanSetup_LT: Record "BET FN Planning Setup";
-        ValueEntry_LT: Record "Value Entry";
-        LastNo_L: Integer;
     begin
-        PlanSetup_LT.ReadIsolation := PlanSetup_LT.ReadIsolation::UpdLock;
-        PlanSetup_LT.Get();
+        // PlanSetup_LT.ReadIsolation := PlanSetup_LT.ReadIsolation::UpdLock;
+        // PlanSetup_LT.Get();
 
-        FashStatEntry_LT.Reset();
-        Window_G.Open('#3################################## #2###############\' +
-                    '@1@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\' +
-                    'Startzeit / akt. Zeit / Endzeit  #10### #13### #11####\' +
-                    'Laufzeit / Restzeit / Gesamt     #14### #12### #15####\' +
-                    'Posten pro Sekunde #16###');
+        // FashStatEntry_LT.Reset();
+        // Window_G.Open('#3################################## #2###############\' +
+        //             '@1@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\' +
+        //             'Startzeit / akt. Zeit / Endzeit  #10### #13### #11####\' +
+        //             'Laufzeit / Restzeit / Gesamt     #14### #12### #15####\' +
+        //             'Posten pro Sekunde #16###');
 
-        Window_G.Update(3, 'Berechne Statistiktabelle');
+        // Window_G.Update(3, 'Berechne Statistiktabelle');
 
-        StartingTime_G := TimeinInteger(Time());
-        Window_G.Update(10, IntegerTimeinText(StartingTime_G));
-        RunningTime_G := 0;
-        EndingTime_G := 0;
+        // StartingTime_G := TimeinInteger(Time());
+        // Window_G.Update(10, IntegerTimeinText(StartingTime_G));
+        // RunningTime_G := 0;
+        // EndingTime_G := 0;
 
-        ValueEntry_LT.Reset();
-        ValueEntry_LT.ReadIsolation := ValueEntry_LT.ReadIsolation::UpdLock;
+        // ValueEntry_LT.Reset();
+        // ValueEntry_LT.ReadIsolation := ValueEntry_LT.ReadIsolation::UpdLock;
 
-        if ValueEntry_LT.FindLast() then
-            Total_G := ValueEntry_LT."Entry No." - PlanSetup_LT."Last Value Entry in FSE";
+        // if ValueEntry_LT.FindLast() then
+        //     Total_G := ValueEntry_LT."Entry No." - PlanSetup_LT."Last Value Entry in FSE";
 
-        ValueEntry_LT.SetFilter("Entry No.", '>%1', PlanSetup_LT."Last Value Entry in FSE");
+        // ValueEntry_LT.SetFilter("Entry No.", '>%1', PlanSetup_LT."Last Value Entry in FSE");
 
-        if ValueEntry_LT.FindLast() then begin
-            Counter_G := PlanSetup_LT."Last Value Entry in FSE";
-            CounterActual_G := 0;
-            TotalActual_G := Total_G;
-        end;
+        // if ValueEntry_LT.FindLast() then begin
+        //     Counter_G := PlanSetup_LT."Last Value Entry in FSE";
+        //     CounterActual_G := 0;
+        //     TotalActual_G := Total_G;
+        // end;
 
-        if ValueEntry_LT.FindSet(false) then begin
-            TempFSE_LTT.Reset();
-            TempFSE_LTT.DeleteAll();
-            LastNo_L := 0;
-            TempCounter_G := 0;
+        // if ValueEntry_LT.FindSet(false) then begin
+        //     TempFSE_LTT.Reset();
+        //     TempFSE_LTT.DeleteAll();
+        //     LastNo_L := 0;
+        //     TempCounter_G := 0;
 
-            repeat
-                ProcessNewEntryAdvancedTemp(ValueEntry_LT, LastNo_L, TempFSE_LTT);
-                Counter_G += 1;
-                CounterActual_G += 1;
+        //     repeat
+        //         ProcessNewEntryAdvancedTemp(ValueEntry_LT, LastNo_L, TempFSE_LTT);
+        //         Counter_G += 1;
+        //         CounterActual_G += 1;
 
-                //### Aktualisierung Fenster:
-                if Counter_G mod WindowUpdateRange_G = 0 then begin
-                    CalculateRemainingTime();
-                    Window_G.Update(1, Round(CounterActual_G / Total_G * 9999, 1));
-                    Window_G.Update(2, Counter_G);
+        //         //### Aktualisierung Fenster:
+        //         if Counter_G mod WindowUpdateRange_G = 0 then begin
+        //             CalculateRemainingTime();
+        //             Window_G.Update(1, Round(CounterActual_G / Total_G * 9999, 1));
+        //             Window_G.Update(2, Counter_G);
 
-                    if TempCounter_G >= CommitRange_G then begin
+        //             if TempCounter_G >= CommitRange_G then begin
 
-                        //### nach vorgegebener Anzahl Posten wird die temp. Statistik in die echte Tabelle
-                        //### übernommen und die Postennr. im Setup gespeichert
-                        TransferTempTable(TempFSE_LTT);
+        //                 //### nach vorgegebener Anzahl Posten wird die temp. Statistik in die echte Tabelle
+        //                 //### übernommen und die Postennr. im Setup gespeichert
+        //                 TransferTempTable(TempFSE_LTT);
 
-                        PlanSetup_LT."Last Value Entry in FSE" := ValueEntry_LT."Entry No.";
-                        PlanSetup_LT.Modify();
-                        Commit();
+        //                 PlanSetup_LT."Last Value Entry in FSE" := ValueEntry_LT."Entry No.";
+        //                 PlanSetup_LT.Modify();
+        //                 Commit();
 
-                        //### temp. Tab. wieder löschen + Zähler zurücksetzen:
-                        TempFSE_LTT.Reset();
-                        TempFSE_LTT.DeleteAll();
-                        TempCounter_G := 0;
-                    end;
+        //                 //### temp. Tab. wieder löschen + Zähler zurücksetzen:
+        //                 TempFSE_LTT.Reset();
+        //                 TempFSE_LTT.DeleteAll();
+        //                 TempCounter_G := 0;
+        //             end;
 
-                end;
-            until ValueEntry_LT.Next() = 0;
+        //         end;
+        //     until ValueEntry_LT.Next() = 0;
 
-            TransferTempTable(TempFSE_LTT);
-            PlanSetup_LT."Last Value Entry in FSE" := ValueEntry_LT."Entry No.";
-            PlanSetup_LT.Modify();
-        end;
+        //     TransferTempTable(TempFSE_LTT);
+        //     PlanSetup_LT."Last Value Entry in FSE" := ValueEntry_LT."Entry No.";
+        //     PlanSetup_LT.Modify();
+        // end;
 
-        Window_G.Close();
+        // Window_G.Close();
     end;
 
+
+    [Obsolete('Pending removal - not used anymore (will be removed on version 29)', '26.5')]
     procedure ProcessNewEntryAdvancedTemp(ValueEntry_PT: Record "Value Entry"; var LastNo_R: Integer; var FSE_RTT: Record "BET FN Fashion Statistic Entry" temporary)
     var
         Item_LT: Record Item;
@@ -197,7 +176,7 @@ codeunit 5138632 "BET FN Fashion Stats Entrs Mgt"
                 FSE_RTT."Main Waregroup" := Item_LT."BET FN Main Waregroup";
 
                 FSE_RTT.Insert();
-                TempCounter_G += 1;
+                // TempCounter_G += 1;
             end;
 
             case ValueEntry_PT."Item Ledger Entry Type" of
@@ -373,39 +352,38 @@ codeunit 5138632 "BET FN Fashion Stats Entrs Mgt"
         end;
     end;
 
+
+    [Obsolete('Pending removal - not used anymore (will be removed on version 29)', '26.5')]
     procedure CalculateRemainingTime()
-    var
-        EndingTime_L: Decimal;
-        Days_L: Integer;
     begin
-        if TimeinInteger(Time()) < StartingTime_G then
-            RunningTime_G := TimeinInteger(Time()) - StartingTime_G + (24 * 3600)
-        else
-            RunningTime_G := TimeinInteger(Time()) - StartingTime_G;
+        // if TimeinInteger(Time()) < StartingTime_G then
+        //     RunningTime_G := TimeinInteger(Time()) - StartingTime_G + (24 * 3600)
+        // else
+        //     RunningTime_G := TimeinInteger(Time()) - StartingTime_G;
 
-        if CounterActual_G <> 0 then begin
-            EndingTime_G := StartingTime_G + Round(RunningTime_G * TotalActual_G / CounterActual_G, 1);
-            RemainingTime_G := Round(RunningTime_G * TotalActual_G / CounterActual_G, 1) - RunningTime_G;
-            EndingTime_L := EndingTime_G;
-            Days_L := 0;
-            while EndingTime_L > (24 * 3600) do begin
-                EndingTime_L := EndingTime_L - (24 * 3600);
-                Days_L := Days_L + 1;
-            end;
-        end;
+        // if CounterActual_G <> 0 then begin
+        //     EndingTime_G := StartingTime_G + Round(RunningTime_G * TotalActual_G / CounterActual_G, 1);
+        //     RemainingTime_G := Round(RunningTime_G * TotalActual_G / CounterActual_G, 1) - RunningTime_G;
+        //     EndingTime_L := EndingTime_G;
+        //     Days_L := 0;
+        //     while EndingTime_L > (24 * 3600) do begin
+        //         EndingTime_L := EndingTime_L - (24 * 3600);
+        //         Days_L := Days_L + 1;
+        //     end;
+        // end;
 
-        if Days_L > 0 then
-            Window_G.Update(11, (IntegerTimeinText(EndingTime_L) + ' T' + Format(Days_L)))
-        else
-            Window_G.Update(11, IntegerTimeinText(EndingTime_L));
-        Window_G.Update(12, IntegerTimeinText(RemainingTime_G));
-        Window_G.Update(13, IntegerTimeinText(TimeinInteger(Time())));
-        Window_G.Update(14, IntegerTimeinText(RunningTime_G));
-        Window_G.Update(15, IntegerTimeinText(RunningTime_G + RemainingTime_G));
-        if RunningTime_G <> 0 then
-            Window_G.Update(16, Round(CounterActual_G / RunningTime_G, 0.1))
-        else
-            Window_G.Update(16, Round(0, 0.1));
+        // if Days_L > 0 then
+        //     Window_G.Update(11, (IntegerTimeinText(EndingTime_L) + ' T' + Format(Days_L)))
+        // else
+        //     Window_G.Update(11, IntegerTimeinText(EndingTime_L));
+        // Window_G.Update(12, IntegerTimeinText(RemainingTime_G));
+        // Window_G.Update(13, IntegerTimeinText(TimeinInteger(Time())));
+        // Window_G.Update(14, IntegerTimeinText(RunningTime_G));
+        // Window_G.Update(15, IntegerTimeinText(RunningTime_G + RemainingTime_G));
+        // if RunningTime_G <> 0 then
+        //     Window_G.Update(16, Round(CounterActual_G / RunningTime_G, 0.1))
+        // else
+        //     Window_G.Update(16, Round(0, 0.1));
     end;
 
     procedure TimeinInteger(Time_P: Time) Time_R: BigInteger
@@ -455,9 +433,11 @@ codeunit 5138632 "BET FN Fashion Stats Entrs Mgt"
         exit(TimeText_R);
     end;
 
+
+    [Obsolete('Pending removal - not used anymore (will be removed on version 29)', '26.5')]
     procedure EnableConfirm(Confirm_P: Boolean)
     begin
-        Confirm_G := Confirm_P;
+        // Confirm_G := Confirm_P;
     end;
 }
 

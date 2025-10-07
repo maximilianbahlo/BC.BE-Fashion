@@ -126,11 +126,5 @@ codeunit 5138679 "BET FN TransOrd PostPrint Func"
         ToLoca_LT.Get(TransHeader_PT."Transfer-to Code");
         TransitLoca_LT.TestField("BET FN Type", ToLoca_LT."BET FN Type");
     end;
-
-    [Obsolete('#33510 - not in use - will be removed in the future', '24.4')]
-    [IntegrationEvent(false, false)]
-    local procedure OnAfterPost(var TransHeader: Record "Transfer Header")
-    begin
-    end;
 }
 

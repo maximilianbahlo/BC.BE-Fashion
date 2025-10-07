@@ -108,9 +108,6 @@ report 5581062 "BET FN Whse Rcpt Freight List"
                 column(HomePage_CompanyInformation; CompanyInformation."Home Page")
 #pragma warning restore AL0432
                 {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#33536 Resolve warnings. Will be removed, because of obsolete field "Home Page".';
-                    ObsoleteTag = '24.4';
                 }
                 column(EMail_CompanyInformationCaption; EmailLbl)
                 {

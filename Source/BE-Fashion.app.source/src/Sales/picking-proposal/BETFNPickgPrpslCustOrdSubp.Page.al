@@ -383,12 +383,6 @@ page 5232719 "BET FN PickgPrpsl CustOrd Subp"
         PickingProposalMgt_LC.ShowPickPropLinesFromPresel(PickingProposalPreselection_LT, 2);  // show all
     end;
 
-    [Obsolete('#33541 Will be removed, because of no references.', '24.4')]
-    local procedure OnDeactivateForm()
-    begin
-        PreselectionSubActive_G := false;
-    end;
-
     local procedure OnActivateForm()
     begin
         PreselectionSubActive_G := true;

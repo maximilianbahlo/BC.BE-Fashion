@@ -656,12 +656,6 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
         OUTSLSRPTHeader_PT.Modify();
     end;
 
-    [Obsolete('#32318 Pending removal - Parameter NextLineNo and NextPosNo var property removed -> replaced by procedure CreateSLSRPTLineFromEdiSlsrptExportLine2(..)', '24.2')]
-    procedure CreateSLSRPTLineFromEdiSlsrptExportLine(var OUTSLSRPTHeader_PT: Record "BET FN OUT SLSRPT Header"; EDIExportLine_PT: Record "BET FN EDI Export Line"; var NextLineNo_P: Integer; var NextPosNo_P: Integer; var EDIExportHeader_PT: Record "BET FN EDI Export Header")
-    begin
-        CreateSLSRPTLineFromEdiSlsrptExportLine2(OUTSLSRPTHeader_PT, EDIExportLine_PT, NextLineNo_P, NextPosNo_P, EDIExportHeader_PT);
-    end;
-
     procedure CreateSLSRPTLineFromEdiSlsrptExportLine2(var OUTSLSRPTHeader: Record "BET FN OUT SLSRPT Header"; EDIExportLine: Record "BET FN EDI Export Line"; NextLineNo: Integer; NextPosNo: Integer; var EDIExportHeader: Record "BET FN EDI Export Header")
     var
         EDIExportEntry: Record "BET FN EDI Export Entry";

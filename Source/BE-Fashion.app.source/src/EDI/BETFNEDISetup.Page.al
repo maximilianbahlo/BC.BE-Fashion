@@ -393,14 +393,6 @@ page 5079440 "BET FN EDI Setup"
                     ObsoleteReason = '#37398 Pending - no longer needed.';
                     ObsoleteTag = '25.5';
                 }
-                field("OUT INVRPT Full Export-Nos."; Rec."OUT INVRPT Full Export-Nos.")
-                {
-                    Visible = false;
-                    Enabled = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#31911 Pending removal - field will be removed.';
-                    ObsoleteTag = '24.1';
-                }
             }
             group("Message Names")
             {

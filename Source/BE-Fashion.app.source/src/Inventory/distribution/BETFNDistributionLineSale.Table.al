@@ -3963,28 +3963,6 @@ table 5079292 "BET FN Distribution Line Sale"
     end;
 
     /// <summary>
-    /// FormatValue.
-    /// </summary>
-    /// <param name="Value_P">VAR Code[30].</param>
-    /// <param name="IsQuantity_P">Boolean.</param>
-    [Obsolete('#33097 Pending Removal - procedure will be replaced by FormatValue2 - Local Function', '24.4')]
-    procedure FormatValue(var Value_P: Code[30]; IsQuantity_P: Boolean)
-    var
-        DecimalBuffer_L: Decimal;
-    begin
-        if not Evaluate(DecimalBuffer_L, Value_P) or (DecimalBuffer_L <= 0) then
-            Value_P := ''
-        else begin
-            if IsQuantity_P then
-                Value_P := Format(DecimalBuffer_L)
-            else
-                Value_P := Format(DecimalBuffer_L, 10, '<precision,2:2><Sign><Integer><Decimals>');
-
-            if Value_P = '0' then
-                Value_P := '';
-        end;
-    end;
-    /// <summary>
     /// FormatValue2.
     /// </summary>
     /// <param name="Value_P">VAR Code[30].</param>

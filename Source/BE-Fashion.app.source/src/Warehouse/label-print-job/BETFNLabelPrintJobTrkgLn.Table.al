@@ -146,15 +146,6 @@ table 5079322 "BET FN Label Print Job Trkg Ln"
             ItemTrackingCode_LT.TestField("Lot Specific Tracking");
     end;
 
-    [Obsolete('#33526 Resolve warnings. Method will be replaced by "StatusTest", because of unused parameters.', '24.4')]
-    local procedure TestStatus(LabelPrintJobTrackingLine_PT: Record "BET FN Label Print Job Trkg Ln")
-    var
-        LabelPrintJobLine_LT: Record "BET FN Label Print Job Line";
-    begin
-        LabelPrintJobLine_LT.Get("Document No.", "Document Line No.");
-        LabelPrintJobLine_LT.TestField(Status, LabelPrintJobLine_LT.Status::Open);
-    end;
-
     local procedure StatusTest()
     var
         LabelPrintJobLine_LT: Record "BET FN Label Print Job Line";

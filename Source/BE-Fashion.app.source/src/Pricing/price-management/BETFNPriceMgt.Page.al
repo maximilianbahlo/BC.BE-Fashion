@@ -236,27 +236,9 @@ page 5079252 "BET FN Price Mgt"
                     Caption = 'Price Notifications';
                     ToolTip = 'Price Notifications';
                     Image = ExportMessage;
-                    Visible = UsePriceNotifEntry;
                     RunObject = page "BET FN Price Notif. Entries";
                     RunPageLink = "Document No." = field("No.");
                 }
-#pragma warning disable AL0432
-                action("Location Messages")
-                {
-                    Caption = 'Location Messages';
-                    ToolTip = 'Location Messages';
-                    Image = ExportMessage;
-                    Visible = false;
-                    Enabled = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = 'Page BET FN Price Mgt Locs has been removed.';
-                    ObsoleteTag = '24.0';
-                    trigger OnAction()
-                    begin
-                        ;
-                    end;
-                }
-#pragma warning restore AL0432
             }
             group("Print Jobs")
             {
@@ -297,14 +279,6 @@ page 5079252 "BET FN Price Mgt"
                 actionref("Price Notifications_Promoted"; "Price Notifications")
                 {
                 }
-#pragma warning disable AL0432
-                actionref("Location Messages_Promoted"; "Location Messages")
-#pragma warning restore AL0432
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#33542 Resolve warnings. Field is obsolete.';
-                    ObsoleteTag = '24.4';
-                }
             }
         }
     }
@@ -314,9 +288,6 @@ page 5079252 "BET FN Price Mgt"
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
-#pragma warning disable AL0432
-        UsePriceNotifEntry := BETFNFashionSetup."Use Price Notif. Entry";
-#pragma warning restore AL0432
 
         if BETFNFashionSetup."Item Picture Level" = BETFNFashionSetup."Item Picture Level"::"Assigned Colours" then
             UseAssignedColours := true
@@ -330,7 +301,6 @@ page 5079252 "BET FN Price Mgt"
         PostPriceManagment_GC: Codeunit "BET FN Posting Price Mgt";
         PriceManagementMgt_GC: Codeunit "BET FN Price Mgt";
         UseAssignedColours: Boolean;
-        UsePriceNotifEntry: Boolean;
         Barcode_G: Code[30];
 }
 

@@ -22,7 +22,7 @@ table 5138637 "BET FN Planning Setup"
         {
             Caption = 'Last Value Entry in FSE';
 
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -223,7 +223,7 @@ table 5138637 "BET FN Planning Setup"
             OptionCaption = 'Calculation,Margin';
             OptionMembers = Calculation,Margin;
 
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
             ToolTip = 'Specifies the Default Calculation Type.';
@@ -243,7 +243,7 @@ table 5138637 "BET FN Planning Setup"
             OptionCaption = 'None,Partially,Complete';
             OptionMembers = None,Partially,Complete;
 
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
             ToolTip = 'Specifies the Next Update Fash. Stat. Entr.';

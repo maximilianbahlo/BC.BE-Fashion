@@ -103,24 +103,5 @@ table 5138714 "BET FN Washing Labels Assigned"
     begin
         Error(RenameNotAllowedErr);
     end;
-
-    [Obsolete('#33540 Resolve warnings. Function will be removed, because of no references.', '24.4')]
-    procedure GetPicture()
-    var
-        WashingLabels_LT: Record "BET FN Washing Labels";
-        InStream_L: InStream;
-        OutStream_L: OutStream;
-    begin
-        WashingLabels_LT.Reset();
-        if WashingLabels_LT.Get("Washing Label Code") then begin
-            WashingLabels_LT.CalcFields(Picture);
-            if WashingLabels_LT.Picture.HasValue() then begin
-                WashingLabels_LT.Picture.CreateInStream(InStream_L);
-                Picture.CreateOutStream(OutStream_L);
-                CopyStream(OutStream_L, InStream_L);
-                CalcFields(Picture);
-            end;
-        end;
-    end;
 }
 

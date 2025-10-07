@@ -238,14 +238,6 @@ page 5079296 "BET FN Distrn Assgd Sales Ords"
                 {
                     ToolTip = 'Specifies the Late Order Shipping.';
                 }
-
-                field("Package Tracking No."; Rec."Package Tracking No.")
-                {
-                    ToolTip = 'Specifies the Package Tracking No.';
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#33097 Pending Removal - Table Field is marked for pending removal';
-                    ObsoleteTag = '24.4';
-                }
                 field("<Shipment Date_>"; Rec."Shipment Date")
                 {
                     ToolTip = 'Specifies the Shipment Date.';

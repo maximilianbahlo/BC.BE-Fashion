@@ -1613,7 +1613,6 @@ codeunit 92005 "BET FN Purchase Documents"
         ValueEntry: Record "Value Entry";
         Vendor: Record Vendor;
         BETFNHelpersPriceCalc: Codeunit "BET FN Helpers - Price Calc";
-        OrderTypeCodeRandom: Code[10];
         PostedPurchaseInvoiceNo: Code[20];
         NullGuid: Guid;
         NextLineNo: Integer;

@@ -20,7 +20,7 @@ codeunit 5407531 "Process Chain Upgrade Mgt"
                 tabledata "Process Chain Ln" = RIM,
                 tabledata "Process Chain Hdr Tp As" = RIM,
                 tabledata "Process Chain Setup" = RIM,
-                tabledata "BET FN PDM Setup" = r;
+                tabledata "BET FN Fashion Setup" = r;
 
     trigger OnUpgradePerCompany()
     var
@@ -86,14 +86,14 @@ codeunit 5407531 "Process Chain Upgrade Mgt"
     local procedure MoveProcessChainSetup()
     var
         ProcessChainSetup: Record "Process Chain Setup";
-        BETFNPDMSetup: Record "BET FN PDM Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
-        if BETFNPDMSetup.Get() and (BETFNPDMSetup."Default Item Procedure" <> '') then begin
+        if BETFNFashionSetup.Get() then begin
             if not ProcessChainSetup.Get() then begin
                 ProcessChainSetup.Init();
                 ProcessChainSetup.Insert();
             end;
-            ProcessChainSetup."Process Chain Document Nos" := BETFNPDMSetup."Default Item Procedure";
+            ProcessChainSetup."Process Chain Document Nos" := BETFNFashionSetup."Process Chain Nos.";
             ProcessChainSetup.Modify();
         end;
     end;

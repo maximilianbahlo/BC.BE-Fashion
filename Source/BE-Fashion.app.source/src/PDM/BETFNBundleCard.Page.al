@@ -755,78 +755,6 @@ page 5079217 "BET FN Bundle Card"
                     }
                 }
 
-                group(Action1117300016)
-                {
-                    Caption = 'Statistics';
-                    Image = Statistics;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - group will be replaced by new group Statistics Group';
-                    ObsoleteTag = '24.0';
-#pragma warning disable AW0014
-                    Visible = false;
-#pragma warning restore AW0014
-                    Enabled = false;
-                    action(Statistics)
-                    {
-                        ApplicationArea = All;
-                        Caption = 'Statistics';
-                        ToolTip = 'Statistics';
-                        Image = Statistics;
-                        ShortcutKey = 'F7';
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Statistics2';
-                        ObsoleteTag = '24.0';
-                        Visible = false;
-                        Enabled = false;
-
-                        trigger OnAction()
-                        var
-                            ItemStatistics: Page "Item Statistics";
-                        begin
-                            ItemStatistics.SetItem(Rec);
-                            ItemStatistics.RunModal();
-                        end;
-                    }
-                    action("Entry Statistics")
-                    {
-                        ApplicationArea = All;
-                        Caption = 'Entry Statistics';
-                        ToolTip = 'Entry Statistics';
-                        Image = EntryStatistics;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Entry Statistics2';
-                        ObsoleteTag = '24.0';
-                        Visible = false;
-                        Enabled = false;
-                        RunObject = page "Item Entry Statistics";
-                        RunPageLink = "No." = field("No."),
-                                      "Date Filter" = field("Date Filter"),
-                                      "Global Dimension 1 Filter" = field("Global Dimension 1 Filter"),
-                                      "Global Dimension 2 Filter" = field("Global Dimension 2 Filter"),
-                                      "Location Filter" = field("Location Filter"),
-                                      "Drop Shipment Filter" = field("Drop Shipment Filter"),
-                                      "Variant Filter" = field("Variant Filter");
-                    }
-                    action("T&urnover")
-                    {
-                        ApplicationArea = All;
-                        Caption = 'Turnover';
-                        ToolTip = 'Turnover';
-                        Image = Turnover;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action T&urnover2';
-                        ObsoleteTag = '24.0';
-                        Visible = false;
-                        Enabled = false;
-                        RunObject = page "Item Turnover";
-                        RunPageLink = "No." = field("No."),
-                                      "Global Dimension 1 Filter" = field("Global Dimension 1 Filter"),
-                                      "Global Dimension 2 Filter" = field("Global Dimension 2 Filter"),
-                                      "Location Filter" = field("Location Filter"),
-                                      "Drop Shipment Filter" = field("Drop Shipment Filter"),
-                                      "Variant Filter" = field("Variant Filter");
-                    }
-                }
                 group("Statistics Group")
                 {
                     Caption = 'Statistics';
@@ -1550,14 +1478,6 @@ page 5079217 "BET FN Bundle Card"
                 actionref("Create &Bundles_Promoted"; "Create &Bundles")
                 {
                 }
-#pragma warning disable AL0432
-                actionref(Statistics_Promoted; Statistics)
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteTag = '24.0';
-                    ObsoleteReason = 'Action has been obsoleted.';
-                }
-#pragma warning restore AL0432
                 actionref("Items b&y colours and sizes_Promoted"; "Items b&y colours and sizes")
                 {
                 }

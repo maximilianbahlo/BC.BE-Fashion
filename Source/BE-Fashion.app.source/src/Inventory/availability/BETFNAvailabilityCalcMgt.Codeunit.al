@@ -1592,53 +1592,6 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         end;
     end;
 
-    [Obsolete('#32253 Pending removal - Parameter set to var', '24.2')]
-    procedure GetQtyFromSalesLineMatrix(ItemNo_P: Code[20]; ColourCode_P: Code[35]; SizeRunCode_P: Code[10]; SizeCode_P: Code[10]; DateFilter_P: Text[250]; ActiveSalesOrderNo_P: Code[20]; LocationFilter_P: Text[250]; CompanyName_P: Text[30]): Decimal
-    var
-        Item_LT: Record Item;
-        SalesLine_LT: Record "Sales Line";
-        IsHandled: Boolean;
-        VariantCode_L: Code[10];
-        DecimalSumBuffer_L: Decimal;
-    begin
-#pragma warning disable AL0432
-        OnBeforeGetQtyFromSalesLineMatrix(ItemNo_P, ColourCode_P, SizeRunCode_P, SizeCode_P, DateFilter_P, ActiveSalesOrderNo_P, LocationFilter_P, CompanyName_P, IsAvailPerLatestShipDate_G, DecimalSumBuffer_L, IsHandled);
-#pragma warning restore AL0432
-        OnBeforeGetQtyFromSalesLineMatrix2(ItemNo_P, ColourCode_P, SizeRunCode_P, SizeCode_P, DateFilter_P, ActiveSalesOrderNo_P, LocationFilter_P, CompanyName_P, IsAvailPerLatestShipDate_G, DecimalSumBuffer_L, IsHandled);
-        if IsHandled then
-            exit(DecimalSumBuffer_L);
-
-        Item_LT.Get(ItemNo_P);
-        if (SizeCode_P = '') and (not DefaultItemHasNoItemVariant(ItemNo_P)) then
-            exit(0);
-
-        if ActiveSalesOrderNo_P <> '' then begin
-            SalesLine_LT.Reset();
-            SalesLine_LT.SetCurrentKey("No.", "Variant Code", "Location Code", "Shipment Date");
-            SalesLine_LT.SetRange("Document Type", SalesLine_LT."Document Type"::Order);
-            SalesLine_LT.SetRange("Document No.", ActiveSalesOrderNo_P);
-            SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
-            SalesLine_LT.SetRange("No.", ItemNo_P);
-
-            VariantCode_L := GetVariantCode(ItemNo_P, ColourCode_P, SizeRunCode_P, SizeCode_P);
-            SalesLine_LT.SetRange("Variant Code", VariantCode_L);
-
-            if IsAvailPerLatestShipDate_G then
-                SalesLine_LT.SetFilter("BET FN Latest Shipment Date", DateFilter_P)
-            else
-                SalesLine_LT.SetFilter("Shipment Date", DateFilter_P);
-            SalesLine_LT.SetFilter("Location Code", LocationFilter_P);
-            SalesLine_LT.CalcSums("Outstanding Qty. (Base)");
-            DecimalSumBuffer_L := DecimalSumBuffer_L - SalesLine_LT."Outstanding Qty. (Base)";
-
-        end;
-
-        DecimalSumBuffer_L := DecimalSumBuffer_L - GetAllocatedQuantity2(ItemNo_P, ColourCode_P, SizeRunCode_P,
-          SizeCode_P, DateFilter_P, LocationFilter_P, CompanyName_P);
-
-        exit(DecimalSumBuffer_L);
-    end;
-
     procedure GetQtyFromSalesLineMatrix2(ItemNo: Code[20]; ColourCode: Code[35]; SizeRunCode: Code[10]; SizeCode: Code[10]; DateFilter: Text; ActiveSalesOrderNo: Code[20]; LocationFilter: Text; CompanyName: Text[30]): Decimal
     var
         Item_LT: Record Item;
@@ -2058,43 +2011,6 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         exit(QtyAvailable_L);
     end;
 
-    [Obsolete('#32253 Pending removal - Parameter length 250->Inf. ', '24.2')]
-    procedure GetAllocatedQuantity(ItemNo_P: Code[20]; ColourCode_P: Code[35]; SizeRunCode_P: Code[10]; SizeCode_P: Code[10]; DateFilter_P: Text[250]; LocationFilter_P: Text[250]; CompanyName_P: Text[30]): Decimal
-    var
-        Item_LT: Record Item;
-        WhseShpmtLine_LT: Record "Warehouse Shipment Line";
-    begin
-        Item_LT.Get(ItemNo_P);
-        if (SizeCode_P = '') and (not DefaultItemHasNoItemVariant(ItemNo_P)) then
-            exit(0);
-
-        WhseShpmtLine_LT.Reset();
-
-        if CompanyName_P <> '' then
-            WhseShpmtLine_LT.ChangeCompany(CompanyName_P);
-
-        WhseShpmtLine_LT.SetCurrentKey("Item No.", "Location Code", "BET FN Size Run", "BET FN Size", "BET FN Colour", "BET FN Header Status", "Shipment Date");
-        WhseShpmtLine_LT.SetRange("Item No.", ItemNo_P);
-        WhseShpmtLine_LT.SetRange("BET FN Colour", ColourCode_P);
-        WhseShpmtLine_LT.SetRange("BET FN Size Run", SizeRunCode_P);
-        WhseShpmtLine_LT.SetFilter("Location Code", LocationFilter_P);
-
-        if Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type"::Default then begin
-            WhseShpmtLine_LT.SetCurrentKey("Item No.", "Location Code", "Variant Code", "BET FN Header Status", "Shipment Date");
-            WhseShpmtLine_LT.SetFilter("Variant Code", SizeCode_P);
-        end else
-            WhseShpmtLine_LT.SetFilter("BET FN Size", SizeCode_P);
-
-        if DateFilter_P <> '' then
-            if IsAvailPerLatestShipDate_G then
-                WhseShpmtLine_LT.SetFilter("BET FN Latest Shipment Date", DateFilter_P)
-            else
-                WhseShpmtLine_LT.SetFilter("Shipment Date", DateFilter_P);
-
-        WhseShpmtLine_LT.CalcSums("Qty. Outstanding");
-        exit(WhseShpmtLine_LT."Qty. Outstanding");
-    end;
-
     procedure GetAllocatedQuantity2(ItemNo: Code[20]; ColourCode: Code[35]; SizeRunCode: Code[10]; SizeCode: Code[10]; DateFilter: Text; LocationFilter: Text; CompanyName: Text[30]): Decimal
     var
         Item: Record Item;
@@ -2246,21 +2162,6 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         PosAdjTransferLine_LT.SetRange("Variant Code", VariantCode_P);
 
         OnAfterSetVariantFilter(ValueEntry_PT, PurchLine_PT, SalesLine_PT, VariantCode_P, AdviceLine_PT, AssemblyHeader_PT, AssemblyLine_PT, ProdOrderLine_PT, ProdOrderComponent_PT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
-    end;
-
-    [Obsolete('#32253 Pending removal - Parameter length LocationFilter_P 250->Inf. ', '24.2')]
-    procedure SetLocationFilter(var ValueEntry_PT: Record "Value Entry"; var PurchLine_PT: Record "Purchase Line"; var SalesLine_PT: Record "Sales Line"; LocationFilter_P: Text[250]; var AdviceLine_PT: Record "BET FN Advice Line"; var AssemblyHeader_PT: Record "Assembly Header"; var AssemblyLine_PT: Record "Assembly Line"; var ProdOrderLine_PT: Record "Prod. Order Line"; var ProdOrderComponent_PT: Record "Prod. Order Component"; var NegAdjTransferLine_LT: Record "Transfer Line"; var PosAdjTransferLine_LT: Record "Transfer Line")
-    begin
-        ValueEntry_PT.SetFilter("Location Code", LocationFilter_P);
-        PurchLine_PT.SetFilter("Location Code", LocationFilter_P);
-        SalesLine_PT.SetFilter("Location Code", LocationFilter_P);
-        AdviceLine_PT.SetFilter("Location Code", LocationFilter_P);
-        AssemblyHeader_PT.SetFilter("Location Code", LocationFilter_P);
-        AssemblyLine_PT.SetFilter("Location Code", LocationFilter_P);
-        ProdOrderLine_PT.SetFilter("Location Code", LocationFilter_P);
-        ProdOrderComponent_PT.SetFilter("Location Code", LocationFilter_P);
-        NegAdjTransferLine_LT.SetFilter("Transfer-from Code", LocationFilter_P);
-        PosAdjTransferLine_LT.SetFilter("Transfer-to Code", LocationFilter_P);
     end;
 
     local procedure SetLocationFilter2(var ValueEntry: Record "Value Entry"; var PurchLine: Record "Purchase Line"; var SalesLine: Record "Sales Line"; LocationFilter: Text; var AdviceLine: Record "BET FN Advice Line"; var AssemblyHeader: Record "Assembly Header"; var AssemblyLine: Record "Assembly Line"; var ProdOrderLine: Record "Prod. Order Line"; var ProdOrderComponent: Record "Prod. Order Component"; var NegAdjTransferLine: Record "Transfer Line"; var PosAdjTransferLine: Record "Transfer Line")
@@ -2697,46 +2598,6 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                     end;
     end;
 
-    [Obsolete('#32253 Pending removal - Parameter length 250 + useless ', '24.2')]
-    procedure GetQuantityInJournalLines(ItemNo_P: Code[20]; VariantCode_P: Code[10]; LocationFilter_P: Text[250]; CompanyName_P: Text[30]): Decimal
-    // var
-    //     ItemJnlLinePosTrans_LT: Record "Item Journal Line";
-    //     ItemJnlLineNegTrans_LT: Record "Item Journal Line";
-    begin
-        exit(0);
-
-        // !!ACHTUNG --> Wenn es eingebaut werden soll, bitte Standardartikel beachten
-
-        /*statt:
-        ItemJnlLinePosTrans_LT.Reset();
-        
-        if CompanyName_P <> '' then
-          ItemJnlLinePosTrans_LT.ChangeCompany(CompanyName_P);
-        
-        ItemJnlLinePosTrans_LT.SetCurrentKey("Item No.","Variant Code","Location Code","New Location Code","Entry Type");
-        ItemJnlLinePosTrans_LT.SetRange("Entry Type",ItemJnlLinePosTrans_LT."Entry Type"::Transfer);
-        ItemJnlLinePosTrans_LT.SetRange("Item No.",ItemNo_P);
-        ItemJnlLinePosTrans_LT.SetRange("Variant Code",VariantCode_P);
-        ItemJnlLinePosTrans_LT.SetFilter("New Location Code",LocationFilter_P);
-        ItemJnlLinePosTrans_LT.CalcSums("Quantity (Base)");
-        
-        ItemJnlLineNegTrans_LT.Reset();
-        
-        if CompanyName_P <> '' then
-          ItemJnlLineNegTrans_LT.ChangeCompany(CompanyName_P);
-        
-        ItemJnlLineNegTrans_LT.SetCurrentKey("Item No.","Variant Code","Location Code","New Location Code","Entry Type");
-        ItemJnlLineNegTrans_LT.SetRange("Entry Type",ItemJnlLineNegTrans_LT."Entry Type"::Transfer);
-        ItemJnlLineNegTrans_LT.SetRange("Item No.",ItemNo_P);
-        ItemJnlLineNegTrans_LT.SetRange("Variant Code",VariantCode_P);
-        ItemJnlLineNegTrans_LT.SetFilter("Location Code",LocationFilter_P);
-        ItemJnlLineNegTrans_LT.CalcSums("Quantity (Base)");
-        
-        exit(ItemJnlLinePosTrans_LT."Quantity (Base)" - ItemJnlLineNegTrans_LT."Quantity (Base)");
-        */
-
-    end;
-
     procedure SetFullAvail(var Text_P: Text[1024])
     var
         DecimalBuffer_L: Decimal;
@@ -2801,12 +2662,6 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
     #region Event Publisher
     [IntegrationEvent(false, false)]
     local procedure OnBeforeInitCalculation(var SalesLine_PT: Record "Sales Line"; var AvailabilityMatrixLineTemp_PT: Record "BET FN Availability Matrix Ln"; IsEditable_P: Boolean; SizeCode_P: Code[10]; var CompanyName_P: Text[30]; var IsHandled: Boolean)
-    begin
-    end;
-
-    [Obsolete('#32253 Pending removal - Parameter set to var', '24.2')]
-    [IntegrationEvent(false, false)]
-    local procedure OnBeforeGetQtyFromSalesLineMatrix(ItemNo_P: Code[20]; ColourCode_P: Code[35]; SizeRunCode_P: Code[10]; SizeCode_P: Code[10]; DateFilter_P: Text[250]; ActiveSalesOrderNo_P: Code[20]; LocationFilter_P: Text[250]; CompanyName_P: Text[30]; IsAvailPerLatestShipDate_P: Boolean; DecimalBuffer: Decimal; IsHandled: Boolean)
     begin
     end;
 

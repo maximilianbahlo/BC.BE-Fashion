@@ -40,7 +40,7 @@ table 5079419 "BET FN Posted Advice Header"
         {
             Caption = 'Created by User';
             Editable = false;
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#29179 Removed - field will be replaced with System field';
             ObsoleteTag = '23.1';
             ToolTip = 'Specifies the creating user.';

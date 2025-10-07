@@ -102,23 +102,6 @@ codeunit 5138677 "BET FN Whse Shpt Rlse Funcs"
     end;
 
     /// <summary>
-    /// CheckIsBlocked.
-    /// </summary>
-    /// <param name="WhseShptHeader_PT">VAR Record "Warehouse Shipment Header".</param>
-    [Obsolete('Will be replaced, is moving into BETFNWhsePostShptFuncs.Codeunit.al', '24.4')]
-    procedure CheckIsBlocked(var WhseShptHeader_PT: Record "Warehouse Shipment Header")
-    var
-        ErrorMessage: Text;
-        WhseShipmentCannotBeReleasedErr: Label 'Warehouse Shipment %1 can not be released. Credit Limit of Customer %2 will be exceed.', Comment = '%1: Number %2: Customer name';
-    begin
-        // Prüfen ob durch Kreditlimit gesperrt
-        if WhseShptHeader_PT."BET FN Blocked" then begin
-            ErrorMessage := 'BET FN Blocked:' + StrSubstNo(WhseShipmentCannotBeReleasedErr, WhseShptHeader_PT."No.", WhseShptHeader_PT."BET FN Customer Name");
-            Error(ErrorMessage);
-        end;
-    end;
-
-    /// <summary>
     /// SendEdiOUTDocuments_FN.
     /// </summary>
     /// <param name="WarehouseShipmentHeader_PT">VAR Record "Warehouse Shipment Header".</param>

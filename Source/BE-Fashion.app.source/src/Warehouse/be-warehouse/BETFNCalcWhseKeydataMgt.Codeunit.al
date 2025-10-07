@@ -475,29 +475,6 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
     end;
 
     /// <summary>
-    /// CalcPackageLineItemFilterQty.
-    /// </summary>
-    /// <param name="PackageHeaderNo_P">VAR Code[20].</param>
-    /// <param name="ItemNo_P">Code[20].</param>
-    /// <param name="ItemVariant_P">Code[10].</param>
-    /// <returns>Return value of type Decimal.</returns>
-    [Obsolete('Use CalcPackageLineItemFilterQty2 instead', '24.1')]
-    procedure CalcPackageLineItemFilterQty(var PackageHeaderNo_P: Code[20]; ItemNo_P: Code[20]; ItemVariant_P: Code[10]): Decimal
-    var
-        PackageLine_LT: Record "BET FN Package Line";
-    begin
-        PackageLine_LT.Reset();
-        PackageLine_LT.SetCurrentKey("Document No.", "Item No.", "Variant Code");
-        PackageLine_LT.SetRange("Document No.", PackageHeaderNo_P);
-        PackageLine_LT.SetRange("Item No.", ItemNo_P);
-        PackageLine_LT.SetRange("Variant Code", ItemVariant_P);
-#pragma warning disable AA0211
-        PackageLine_LT.CalcFields(Quantity);
-#pragma warning restore AA0211
-        exit(PackageLine_LT.Quantity);
-    end;
-
-    /// <summary>
     /// CalcPackageLineItemFilterQty2.
     /// </summary>
     /// <param name="PackageHeaderNo_P">Code[20].</param>

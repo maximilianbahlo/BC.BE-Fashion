@@ -99,13 +99,6 @@ page 5232567 "BET FN Package Archive"
                     ObsoleteTag = '26.0';
                 }
             }
-            group("1 Step Multipicking")
-            {
-                Caption = '1 Step Multipicking';
-                ObsoleteState = Pending;
-                ObsoleteReason = 'Actions have been obsoleted';
-                ObsoleteTag = '24.0';
-            }
             part(Control5079213; "BET FN Package Lines Arch Subp")
             {
                 SubPageLink = "Document No." = field("No.");

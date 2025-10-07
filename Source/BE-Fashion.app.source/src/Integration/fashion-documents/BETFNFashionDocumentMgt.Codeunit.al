@@ -689,13 +689,6 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
     #endregion
 
     #region events
-
-    [IntegrationEvent(false, false)]
-    [Obsolete('#33503 Pending Removal - Not needed anymore, will be removed in the future.', '24.4')]
-    local procedure OnBeforeGetImageFromURLForFashionDocument(var BETFNFashionDocument: Record "BET FN Fashion Document"; var IsHandled: Boolean)
-    begin
-    end;
-
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCopyDocumentsEx(SourceTableNo: Integer; SourceSystemId: Guid; DestinationTableNo: Integer; DestinationSystemId: Guid; DeleteSourceDocuments: Boolean; var IsHandled: Boolean)
     begin
@@ -705,6 +698,5 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
     local procedure OnBeforeGetPictureFromFDocInBlob(BETFNFashionDocument: Record "BET FN Fashion Document"; var TempBlob: Codeunit System.Utilities."Temp Blob"; var IsHandled: Boolean)
     begin
     end;
-
     #endregion
 }

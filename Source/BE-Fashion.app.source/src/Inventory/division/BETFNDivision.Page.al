@@ -49,53 +49,6 @@ page 5079243 "BET FN Division"
     {
         area(Navigation)
         {
-            group(Hierarchie)
-            {
-                Caption = 'Hierarchie';
-                ObsoleteState = Pending;
-                ObsoleteReason = '#23233 - Pending removal - group will be replaced by new group Hierarchy Group';
-                ObsoleteTag = '24.0';
-#pragma warning disable AW0014
-                Visible = false;
-#pragma warning restore AW0014
-                Enabled = false;
-                action("&Hierarchy")
-                {
-                    Caption = 'Hierarchy';
-                    ToolTip = 'Hierarchy';
-                    Image = Hierarchy;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action &Hierarchy2';
-                    ObsoleteTag = '24.0';
-                    Visible = false;
-                    Enabled = false;
-
-                    trigger OnAction()
-                    var
-                        ItemCategoryTreeList_LP: Page "BET FN Item CategoryTree List2";
-                    begin
-                        ItemCategoryTreeList_LP.SetExtRecord(Rec);
-                        ItemCategoryTreeList_LP.Run();
-                    end;
-                }
-                #region [inventory-valuation]
-                action(InventoryValuation)
-                {
-                    Caption = 'Inventory Valuation';
-                    Image = ValueLedger;
-                    ToolTip = 'Inventory Valuation';
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action InventoryValuation2';
-                    ObsoleteTag = '24.0';
-                    Visible = false;
-                    Enabled = false;
-                    RunObject = page "BET FN Inventory Val. Ind. Lev";
-                    RunPageLink = "Reference Type" = const(Division),
-                                "Source No. 1" = field(Code),
-                                "Source No. 2" = const('');
-                }
-                #endregion [inventory-valuation]
-            }
             group("Hierarchy Group")
             {
                 Caption = 'Hierarchy';
@@ -132,23 +85,6 @@ page 5079243 "BET FN Division"
             group(Category_Process)
             {
                 Caption = 'Process';
-
-#pragma warning disable AL0432
-                actionref("&Hierarchy_Promoted"; "&Hierarchy")
-                {
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#31289 - Will be removed in the future';
-                    ObsoleteTag = '24.0';
-                }
-                actionref(InventoryValuation_Promoted; InventoryValuation)
-                {
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#31289 - Will be removed in the future';
-                    ObsoleteTag = '24.0';
-                }
-#pragma warning restore AL0432
             }
         }
     }

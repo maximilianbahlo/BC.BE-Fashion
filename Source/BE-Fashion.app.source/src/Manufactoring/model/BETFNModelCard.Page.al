@@ -840,23 +840,6 @@ page 5138671 "BET FN Model Card"
                     RunPageLink = "No." = field("No.");
                     ShortcutKey = 'Alt+Shift+I';
                 }
-                action("Show Picture")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Show Picture';
-                    ToolTip = 'Show Picture';
-                    Image = Picture;
-                    Visible = false;
-                    Enabled = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#15365 Pending removal - action will be removed in future.';
-                    ObsoleteTag = '24.0';
-
-                    trigger OnAction()
-                    begin
-                        ;
-                    end;
-                }
                 group("E&ntries")
                 {
                     Caption = 'Entries';
@@ -2059,14 +2042,6 @@ page 5138671 "BET FN Model Card"
                 actionref("&Item Card_Promoted"; "&Item Card")
                 {
                 }
-#pragma warning disable AL0432
-                actionref("Show Picture_Promoted"; "Show Picture")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteTag = '24.0';
-                    ObsoleteReason = 'Action has been obsoleted.';
-                }
-#pragma warning restore AL0432
                 actionref("Item Statistics_Promoted"; "Item Statistics")
                 {
                 }

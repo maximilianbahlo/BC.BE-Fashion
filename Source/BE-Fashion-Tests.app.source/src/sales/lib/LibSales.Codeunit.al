@@ -38,7 +38,6 @@ codeunit 92071 "Lib Sales"
 
     procedure CreateCustomerPriceGroup(var CustomerPriceGroup: Record "Customer Price Group"; VATProdPostGrPrice: Code[10]; AllowInvoiceDisc: Boolean; AllowLineDisc: Boolean; PriceInclVAT: Boolean)
     var
-        LibraryInventory: Codeunit "Library - Inventory";
         LibrarySales: Codeunit "Library - Sales";
     begin
         LibrarySales.CreateCustomerPriceGroup(CustomerPriceGroup);
@@ -56,7 +55,6 @@ codeunit 92071 "Lib Sales"
     procedure CreateCustomerPriceGroup(var CustomerPriceGroup: Record "Customer Price Group"; AllowInvoiceDisc: Boolean; AllowLineDisc: Boolean; PriceInclVAT: Boolean)
     var
         VATBusinessPostingGroup: Record "VAT Business Posting Group";
-        LibraryInventory: Codeunit "Library - Inventory";
         LibrarySales: Codeunit "Library - Sales";
         LibraryERM: Codeunit "Library - ERM";
     begin

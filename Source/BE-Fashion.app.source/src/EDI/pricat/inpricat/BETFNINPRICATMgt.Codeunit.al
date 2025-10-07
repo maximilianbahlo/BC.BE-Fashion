@@ -256,18 +256,12 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                             BETFNINPRICATLine."BTE Season Code" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."BTE Season Code"));
 
                             BETFNINPRICATLine."Event No." := BETFNINPRICATHeader."Event No.";
-#pragma warning disable AL0432
-#pragma warning disable AA0139
-                            this.
-#pragma warning disable AL0432
-#pragma warning disable AA0139
-                            OnImportFromFileOnBeforeINPRICATLineInsert(BETFNINPRICATLine, Line, ConstSeparator);
 #pragma warning restore AL0432
 #pragma warning restore AA0139
-                            this.
+                            this.OnImportFromFileOnBeforeINPRICATLineInsert2(BETFNINPRICATLine, Line, ConstSeparator);
 #pragma warning restore AL0432
 #pragma warning restore AA0139
-                            OnImportFromFileOnBeforeINPRICATLineInsert2(BETFNINPRICATLine, Line, ConstSeparator);
+
                             BETFNINPRICATLine.Insert();
                         end;
                     else begin
@@ -1429,12 +1423,6 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
 #pragma warning disable AL0432
         this.OnProcessInPricatLineOnBeforeDeleteINPRICATLLines2(BETFNINPRICATLine, ErrorText, FileImport, IsHandled);
 #pragma warning restore AL0432
-        if not IsHandled then
-#pragma warning disable AL0432
-            this.
-#pragma warning disable AL0432
-            OnProcessInPricatLineOnBeforeDeleteINPRICATLLines(BETFNINPRICATLine, IsHandled);
-#pragma warning restore AL0432
         if not IsHandled then begin
             BETFNINPRICATLine.Reset();
             BETFNINPRICATLine.SetCurrentKey("EAN (internal)", "GLN Vendor", "GLN Customer");
@@ -2213,32 +2201,6 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         end;
     end;
 
-    [Obsolete('#32318 Pending removal - procedur is useless ', '24.2')]
-    procedure ArchiveInPRICAT(INPRICATHeader_PT: Record "BET FN IN PRICAT Header")
-    var
-        INPRICATHeader_LT: Record "BET FN IN PRICAT Header";
-        INPRICATLine_LT: Record "BET FN IN PRICAT Line";
-        ConfirmManagement: Codeunit "Confirm Management";
-        ArchivePricatDocumentQst: Label 'Do you want to archive PRICAT Document %1?', Comment = '%1';
-    begin
-#pragma warning disable AA0181 
-#pragma warning disable AA0175
-        //Funktion zum archivieren eines IN PRICAT Belegs...
-        INPRICATHeader_LT.Reset();
-        INPRICATHeader_LT.SetRange("No.", INPRICATHeader_PT."No.");
-        if INPRICATHeader_LT.FindSet(true) then
-            if ConfirmManagement.GetResponse(StrSubstNo(ArchivePricatDocumentQst, INPRICATHeader_LT."No."), false) then begin
-                //1. Setzen des Manuellen archivieren Kennzeichens auf den Zeilen..
-                INPRICATLine_LT.Reset();
-                INPRICATLine_LT.SetRange("Document No.", INPRICATHeader_LT."No.");
-                if not INPRICATLine_LT.IsEmpty() then
-                    //2. Archivieren des kompletten Beleges...
-                    INPRICATHeader_LT.FindSet(true);//TODO GVO - das kann nicht richtig sein!!! - da fehlt doch der Teil zum Archivieren?
-            end;
-#pragma warning restore AA0181
-#pragma warning restore AA0175
-    end;
-
     procedure SetHideDialog(HideDialog_P: Boolean)
     begin
         this.HideDialog := HideDialog_P;
@@ -2376,12 +2338,6 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
     end;
 
     [IntegrationEvent(false, false)]
-    [Obsolete('#32318 Pending removal - Length of Parameter Line 1024->inf. ==> replaced by event OnImportFromFileOnBeforeINPRICATLineInsert2', '24.2')]
-    local procedure OnImportFromFileOnBeforeINPRICATLineInsert(var BETFNINPRICATLine: Record "BET FN IN PRICAT Line"; Line: Text[1024]; ConstSeparator: Text[1])
-    begin
-    end;
-
-    [IntegrationEvent(false, false)]
     local procedure OnImportFromFileOnBeforeINPRICATLineInsert2(var BETFNINPRICATLine: Record "BET FN IN PRICAT Line"; Line: Text; ConstSeparator: Text[1])
     begin
     end;
@@ -2393,12 +2349,6 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckEanItemVariantExists(var BETFNINPRICATLine: Record "BET FN IN PRICAT Line"; var Result: Boolean; var IsHandled: Boolean)
-    begin
-    end;
-
-    [Obsolete('#33803 Pending removal - Replaced by procedure OnProcessInPricatLineOnBeforeDeleteINPRICATLLines2', '24.4')]
-    [IntegrationEvent(false, false)]
-    local procedure OnProcessInPricatLineOnBeforeDeleteINPRICATLLines(BETFNINPRICATLine: Record "BET FN IN PRICAT Line"; var IsHandled: Boolean)
     begin
     end;
 

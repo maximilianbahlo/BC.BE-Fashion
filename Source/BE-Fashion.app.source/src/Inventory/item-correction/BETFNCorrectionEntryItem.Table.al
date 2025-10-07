@@ -68,7 +68,7 @@ table 5079417 "BET FN Correction Entry Item"
         }
         field(100; "Change From User"; Code[50])
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '24.0';
             ObsoleteReason = 'replaced with system fields 16738';
             Caption = 'Change From User';
@@ -77,7 +77,7 @@ table 5079417 "BET FN Correction Entry Item"
         }
         field(101; "Change Date"; Date)
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '24.0';
             ObsoleteReason = 'replaced with system fields 16738';
             Caption = 'Change Date';
@@ -85,7 +85,7 @@ table 5079417 "BET FN Correction Entry Item"
         }
         field(102; "Change Time"; Time)
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '24.0';
             ObsoleteReason = 'replaced with system fields 16738';
             Caption = 'Change Time';

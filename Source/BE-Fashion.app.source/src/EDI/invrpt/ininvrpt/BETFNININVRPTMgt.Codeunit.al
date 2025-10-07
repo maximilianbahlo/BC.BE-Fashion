@@ -790,41 +790,6 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         exit(true);
     end;
 
-    [Obsolete('#32318 Pending removal - Parameter EDIPartner_P -> var removed  ', '24.2')]
-    procedure GetCustomerLocationFromGLN(GLN_P: Text[13]; var CustomerNo_P: Code[20]; var LocationCode_P: Code[10]; var EDIPartner_P: Code[10]; var ErrorText_P: Text): Boolean
-    var
-        Customer_LT: Record Customer;
-        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
-        Parameter_L: Code[10];
-        InternalParticipantNo_L: Code[20];
-        CouldNotFindErr: Label 'Could not find %1 or %2 in %3 %4', Comment = 'DEU=%1 oder %2 für %3 %4 konnte nicht ermittelt werden;ENU=Could not find %1 or %2 in %3 %4';
-    begin
-
-        LocationCode_P := '';
-        CustomerNo_P := '';
-
-        EDIMgt_LC.GetInternalParticipantNo4(GLN_P, Enum::"BET FN EDI Source Part. Type"::Customer, InternalParticipantNo_L, ErrorText_P);
-        if ErrorText_P <> '' then begin
-            LocationCode_P := '';
-            exit(false);
-        end else
-            if not Customer_LT.Get(InternalParticipantNo_L) then
-                exit(false);
-
-        if (Customer_LT."BET FN Transfer Cust Loc Code" <> '') or (Customer_LT."BET FN Shadow Location Code" <> '') then begin
-            LocationCode_P := Customer_LT."BET FN Transfer Cust Loc Code";
-            if LocationCode_P = '' then
-                LocationCode_P := Customer_LT."BET FN Shadow Location Code";
-            CustomerNo_P := Customer_LT."No.";
-            exit(true);
-        end else begin
-            ErrorText_P := StrSubstNo(CouldNotFindErr, Customer_LT.FieldCaption("BET FN Transfer Cust Loc Code"), Customer_LT.FieldCaption("BET FN Shadow Location Code"), Customer_LT.TableCaption(), Customer_LT."No.");
-            exit(false);
-        end;
-
-        exit(false);
-    end;
-
     procedure GetCustomerLocationFromGLN2(GLN: Text[13]; var CustomerNo: Code[20]; var LocationCode: Code[10]; EDIPartner: Code[10]; var ErrorText: Text): Boolean
     var
         Customer: Record Customer;
@@ -858,37 +823,6 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         end;
 
         exit(false);
-    end;
-
-    [Obsolete('#32318 Pending removal - Parameter ErrorText_P length 80 -> Inf.', '24.2')]
-    procedure CheckExistingPhysInventoryOrder(ININVRPTHeader_PT: Record "BET FN IN INVRPT Header"; var ErrorText_P: Text[80]): Boolean
-    var
-        PhysInventoryOrderHeader_LT: Record "Phys. Invt. Order Header";
-        IsDifferentToINVRPTErr: Label '%1 from existing Phys. Inventory Order is different to INVRPT.', Comment = '%1';
-    begin
-        PhysInventoryOrderHeader_LT.Reset();
-        PhysInventoryOrderHeader_LT.SetRange("Location Code", ININVRPTHeader_PT."Location Code (internal)");
-        if PhysInventoryOrderHeader_LT.FindFirst() then
-            if ININVRPTHeader_PT."New Posting Date" <> 0D then begin
-                if PhysInventoryOrderHeader_LT."Order Date" <> ININVRPTHeader_PT."New Posting Date" then begin
-                    ErrorText_P := StrSubstNo(IsDifferentToINVRPTErr, PhysInventoryOrderHeader_LT.FieldCaption("Order Date"));
-                    exit(false);
-                end;
-                if PhysInventoryOrderHeader_LT."Posting Date" <> ININVRPTHeader_PT."New Posting Date" then begin
-                    ErrorText_P := StrSubstNo(IsDifferentToINVRPTErr, PhysInventoryOrderHeader_LT.FieldCaption("Posting Date"));
-                    exit(false);
-                end;
-            end else begin
-                if PhysInventoryOrderHeader_LT."Order Date" <> ININVRPTHeader_PT."Inventory Report Date (int.)" then begin
-                    ErrorText_P := StrSubstNo(IsDifferentToINVRPTErr, PhysInventoryOrderHeader_LT.FieldCaption("Order Date"));
-                    exit(false);
-                end;
-                if PhysInventoryOrderHeader_LT."Posting Date" <> ININVRPTHeader_PT."Inventory Report Date (int.)" then begin
-                    ErrorText_P := StrSubstNo(IsDifferentToINVRPTErr, PhysInventoryOrderHeader_LT.FieldCaption("Posting Date"));
-                    exit(false);
-                end;
-            end;
-        exit(true);
     end;
 
     procedure CheckExistingPhysInventoryOrder2(ININVRPTHeader_PT: Record "BET FN IN INVRPT Header"; var ErrorText_P: Text): Boolean

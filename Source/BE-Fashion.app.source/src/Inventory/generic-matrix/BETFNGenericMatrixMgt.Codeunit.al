@@ -39,26 +39,6 @@ codeunit 5079299 "BET FN Generic Matrix Mgt"
     // ------------------------------------ Setter Functions ------------------------------------
 
     /// <summary>
-    /// SetFilter.
-    /// </summary>
-    /// <param name="LocationGroupCode">Code[10].</param>
-    /// <param name="ItemCode">Code[10].</param>
-    /// <param name="SizeRunCode">Code[10].</param>
-    /// <param name="ColourCode">Code[35].</param>
-    /// <param name="Date">Date.</param>
-    /// <param name="OwnLocation">Code[10].</param>
-    [Obsolete('#31833. Pending removal - Replaced by function SetRecordFilters', '24.1')]
-    procedure SetFilter(LocationGroupCode: Code[10]; ItemCode: Code[10]; SizeRunCode: Code[10]; ColourCode: Code[35]; Date: Date; OwnLocation: Code[10]);
-    begin
-        SetLocationGroupCode(LocationGroupCode);
-        SetItemNo(ItemCode);
-        SetSizeRunCode(SizeRunCode);
-        SetColourCode(ColourCode);
-        SetDateFilter(Date);
-        SetOwnLocation(OwnLocation);
-    end;
-
-    /// <summary>
     ///  Set the filter to built the Matrix 
     /// </summary>
     /// <param name="LocationGroupCode">Necessary</param>

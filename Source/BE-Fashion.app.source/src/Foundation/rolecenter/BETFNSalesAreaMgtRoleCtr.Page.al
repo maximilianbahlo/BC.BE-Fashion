@@ -221,19 +221,6 @@ page 5232728 "BET FN Sales Area Mgt Role Ctr"
                 RunObject = page "Transfer Orders";
                 ToolTip = 'Transfers';
             }
-#pragma warning disable AL0432
-#pragma warning disable AA0194
-            action("Price Management Locations")
-            {
-                ApplicationArea = All;
-                Caption = 'Price Management Locations';
-                ToolTip = 'Price Management Locations';
-                ObsoleteState = Pending;
-                ObsoleteTag = '24.0';
-                ObsoleteReason = '#31289 - Will be removed in the future';
-            }
-#pragma warning restore AA0194
-#pragma warning restore AL0432
             action("Price Notification Worksheet")
             {
                 ApplicationArea = All;

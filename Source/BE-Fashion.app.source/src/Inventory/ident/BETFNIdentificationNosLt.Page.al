@@ -90,50 +90,6 @@ page 5079202 "BET FN Identification Nos Lt"
                     RunPageView = sorting("No.");
                     ShortcutKey = 'F7';
                 }
-                group(Posten)
-                {
-                    Caption = 'Posten';
-                    Image = Entries;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - group will be replaced by new group Entries';
-                    ObsoleteTag = '24.0';
-#pragma warning disable AW0014
-                    Visible = false;
-#pragma warning restore AW0014
-                    Enabled = false;
-                    action("&Remaining Quantity")
-                    {
-                        Caption = 'Remaining Quantity';
-                        ToolTip = 'Remaining Quantity';
-                        Image = ItemLedger;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action &Remaining Quantity2';
-                        ObsoleteTag = '24.0';
-                        Visible = false;
-                        Enabled = false;
-
-                        trigger OnAction()
-                        begin
-                            Rec.ShowEntries(true);
-                        end;
-                    }
-                    action("&All Entries")
-                    {
-                        Caption = 'All Entries';
-                        ToolTip = 'All Entries';
-                        Image = ItemLedger;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action &All Entries2';
-                        ObsoleteTag = '24.0';
-                        Visible = false;
-                        Enabled = false;
-
-                        trigger OnAction()
-                        begin
-                            Rec.ShowEntries(false);
-                        end;
-                    }
-                }
                 group(Entries)
                 {
                     Caption = 'Entries';
@@ -172,22 +128,6 @@ page 5079202 "BET FN Identification Nos Lt"
                 actionref("&Statistics_Promoted"; "&Statistics")
                 {
                 }
-#pragma warning disable AL0432
-                actionref("&Remaining Quantity_Promoted"; "&Remaining Quantity")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteTag = '24.0';
-                    ObsoleteReason = 'Actions has been obsoleted';
-                    Visible = false;
-                }
-                actionref("&All Entries_Promoted"; "&All Entries")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteTag = '24.0';
-                    ObsoleteReason = 'Actions has been obsoleted';
-                    Visible = false;
-                }
-#pragma warning restore AL0432
             }
         }
     }

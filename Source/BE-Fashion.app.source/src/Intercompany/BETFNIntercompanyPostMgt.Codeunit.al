@@ -713,66 +713,6 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     /// <summary>
     /// CreateWhseRcptFromInboxTrans.
     /// </summary>
-    /// <param name="ICInboxTransaction_PT">VAR Record "IC Inbox Transaction".</param>
-    [Obsolete('#31773 Pending removal - Replaced by CreateWhseRcptFromInboxTrans(var HandledICInboxTrans, ICInboxTransaction)', '24.0')]
-    procedure CreateWhseRcptFromInboxTrans(var ICInboxTransaction_PT: Record "IC Inbox Transaction")
-    var
-        SalesShipmentHeader: Record "Sales Shipment Header";
-        SalesShipmentLine: Record "Sales Shipment Line";
-        ICPartner: Record "IC Partner";
-        WarehouseReceiptHeader: Record "Warehouse Receipt Header";
-        WarehouseReceiptLine: Record "Warehouse Receipt Line";
-        ICInboxTransaction: Record "IC Inbox Transaction";
-        BETFNWarehousePostRcptEx: Codeunit "BET FN Warehouse Post Rcpt Ex";
-        BETFNICDSFNICMgt: Codeunit "BET FN ICDS FN IC Mgt.";
-    begin
-        if BETFNICDSFNICMgt.IsICDropShippingPurchaseReceipt(ICInboxTransaction_PT) then
-            exit;
-
-        if (ICInboxTransaction_PT."BET FN Warehouse Receipt No" <> '') and WarehouseReceiptHeader.Get(ICInboxTransaction_PT."BET FN Warehouse Receipt No") then
-            WarehouseReceiptHeader.Delete(true);
-
-        GetICPartner(ICInboxTransaction_PT."IC Partner Code", ICPartner);
-
-        SalesShipmentHeader.ChangeCompany(ICPartner."Inbox Details");
-        SalesShipmentHeader.Get(ICInboxTransaction_PT."Document No.");
-
-        if SalesShipmentHeader."Order No." = '' then
-            exit;
-
-        SalesShipmentLine.Reset();
-        SalesShipmentLine.ChangeCompany(ICPartner."Inbox Details");
-        SalesShipmentLine.SetRange("Document No.", ICInboxTransaction_PT."Document No.");
-        SalesShipmentLine.SetRange(Type, SalesShipmentLine.Type::Item);
-        SalesShipmentLine.SetFilter(Quantity, '<>%1', 0);
-        if SalesShipmentLine.Find('-') then begin
-            UpdateICDocsFromDestinationDoc(ICInboxTransaction_PT, SalesShipmentHeader);
-            OnBeforeCreateWarehouseReceipt(ICInboxTransaction_PT, SalesShipmentHeader);
-
-            //CreateWhseRcptHeader(SalesShipmentHeader, WarehouseReceiptHeader);
-            CreateWhseRcptHeaderEx(ICInboxTransaction_PT, SalesShipmentHeader, WarehouseReceiptHeader);
-            ICInboxTransaction.Get(ICInboxTransaction_PT."Transaction No.", ICInboxTransaction_PT."IC Partner Code",
-              ICInboxTransaction_PT."Transaction Source", ICInboxTransaction_PT."Document Type");
-            ICInboxTransaction."BET FN Warehouse Receipt No" := WarehouseReceiptHeader."No.";
-            ICInboxTransaction.Modify();
-            repeat
-                CreateWhseRcptLine(SalesShipmentLine, WarehouseReceiptHeader);
-            until SalesShipmentLine.Next() = 0;
-        end;
-        GetFashionICSetup();
-        if BETFNIntercompanySetup."Post Whse. Receipts" then begin
-            WarehouseReceiptLine.Reset();
-            WarehouseReceiptLine.SetRange("No.", WarehouseReceiptHeader."No.");
-            if WarehouseReceiptLine.FindFirst() then begin
-                Clear(BETFNWarehousePostRcptEx);
-                BETFNWarehousePostRcptEx.Run(WarehouseReceiptLine);
-            end;
-        end;
-    end;
-
-    /// <summary>
-    /// CreateWhseRcptFromInboxTrans.
-    /// </summary>
     /// <param name="HandledICInboxTrans">VAR Record "Handled IC Inbox Trans.".</param>
     /// <param name="ICInboxTransaction_PT">Record "IC Inbox Transaction".</param>
     procedure CreateWhseRcptFromInboxTrans(var HandledICInboxTrans: Record "Handled IC Inbox Trans."; ICInboxTransaction_PT: Record "IC Inbox Transaction")

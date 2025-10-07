@@ -60,22 +60,6 @@ page 5594121 "BET FN Restacking Qty. Stat."
             group("Functions Group")
             {
                 Caption = 'Functions';
-                action(EditQuantities)
-                {
-                    Caption = 'Edit Quantities';
-                    Image = EditAdjustments;
-                    ToolTip = 'Edit Quantities.';
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action EditQuantities2';
-                    ObsoleteTag = '24.0';
-                    Visible = false;
-                    Enabled = false;
-
-                    trigger OnAction()
-                    begin
-                        EditQty();
-                    end;
-                }
 
                 action(EditQuantities2)
                 {
@@ -106,16 +90,6 @@ page 5594121 "BET FN Restacking Qty. Stat."
             group(Category_Process)
             {
                 Caption = 'Process';
-
-#pragma warning disable AL0432
-                actionref(EditQuantities_Promoted; EditQuantities)
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteTag = '24.0';
-                    ObsoleteReason = '#31289 - Will be removed in the future';
-                    Visible = false;
-                }
-#pragma warning restore AL0432
                 actionref(EditQuantities2_Promoted; EditQuantities2)
                 {
                 }

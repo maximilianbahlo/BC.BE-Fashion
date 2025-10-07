@@ -676,7 +676,7 @@ page 5232620 "BET FN Fashion Role Center"
                     RunObject = page "BET FN Model Procedure Tasks";
                     ObsoleteState = Pending;
                     ObsoleteReason = '#37157 Pending - Moved to Process Chain (26.0)';
-                    ObsoleteTag = '24.1';
+                    ObsoleteTag = '26.5';
                 }
                 action("Model Procedure Template")
                 {

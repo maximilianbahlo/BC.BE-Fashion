@@ -1542,13 +1542,6 @@ codeunit 5079327 "BET FN Replenishment Mgt"
     end;
 
     [IntegrationEvent(false, false)]
-    [Obsolete('#33550 Pending removal -IntegrationEvent not used and non point to integrate in this CU', '24.4')]
-
-    local procedure OnBeforeFindSalesLinesTransferCustomer(var SalesLine: Record "Sales Line"; BETFNReplenishmentLine: Record "BET FN Replenishment Line");
-    begin
-    end;
-
-    [IntegrationEvent(false, false)]
     local procedure OnBeforeCreateSalesOrder_CreateSalesHeaderTransferCustomer(var Customer: Record Customer;
                                                                                BETFNReplenishmentLine: Record "BET FN Replenishment Line";
                                                                                var SalesHeader: Record "Sales Header";

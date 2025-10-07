@@ -159,7 +159,7 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
         }
         field(100; "Picture 1"; Blob)
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 1 Media"';
             ObsoleteTag = '24.4';
             Caption = 'Picture 1';
@@ -167,7 +167,7 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
         }
         field(101; "Picture 2"; Blob)
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 2 Media"';
             ObsoleteTag = '24.4';
             Caption = 'Picture 2';
@@ -175,7 +175,7 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
         }
         field(102; "Picture 3"; Blob)
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 3 Media"';
             ObsoleteTag = '24.4';
             Caption = 'Picture 3';
@@ -183,7 +183,7 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
         }
         field(103; "Picture 4"; Blob)
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 4 Media"';
             ObsoleteTag = '24.4';
             Caption = 'Picture 4';
@@ -191,7 +191,7 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
         }
         field(104; "Picture 5"; Blob)
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 5 Media"';
             ObsoleteTag = '24.4';
             Caption = 'Picture 5';
@@ -199,7 +199,7 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
         }
         field(105; "Picture 6"; Blob)
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 6 Media"';
             ObsoleteTag = '24.4';
             Caption = 'Picture 6';
@@ -207,7 +207,7 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
         }
         field(106; "Picture 7"; Blob)
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 7 Media"';
             ObsoleteTag = '24.4';
             Caption = 'Picture 7';
@@ -215,7 +215,7 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
         }
         field(107; "Picture 8"; Blob)
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 8 Media"';
             ObsoleteTag = '24.4';
             Caption = 'Picture 8';
@@ -223,7 +223,7 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
         }
         field(108; "Picture 9"; Blob)
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 9 Media"';
             ObsoleteTag = '24.4';
             Caption = 'Picture 9';
@@ -231,7 +231,7 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
         }
         field(109; "Picture 10"; Blob)
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 10 Media"';
             ObsoleteTag = '24.4';
             Caption = 'Picture 10';
@@ -239,7 +239,7 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
         }
         field(110; "Picture 11"; Blob)
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 11 Media"';
             ObsoleteTag = '24.4';
             Caption = 'Picture 11';
@@ -247,7 +247,7 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
         }
         field(111; "Picture 12"; Blob)
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 12 Media"';
             ObsoleteTag = '24.4';
             Caption = 'Picture 12';
@@ -255,7 +255,7 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
         }
         field(112; "Picture 13"; Blob)
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 13 Media"';
             ObsoleteTag = '24.4';
             Caption = 'Picture 13';
@@ -263,7 +263,7 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
         }
         field(113; "Picture 14"; Blob)
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 14 Media"';
             ObsoleteTag = '24.4';
             Caption = 'Picture 14';
@@ -271,7 +271,7 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
         }
         field(114; "Picture 15"; Blob)
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 15 Media"';
             ObsoleteTag = '24.4';
             Caption = 'Picture 15';
@@ -279,7 +279,7 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
         }
         field(115; "Picture 16"; Blob)
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 16 Media"';
             ObsoleteTag = '24.4';
             Caption = 'Picture 16';
@@ -287,7 +287,7 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
         }
         field(116; "Picture 17"; Blob)
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 17 Media"';
             ObsoleteTag = '24.4';
             Caption = 'Picture 17';
@@ -295,7 +295,7 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
         }
         field(117; "Picture 18"; Blob)
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 18 Media"';
             ObsoleteTag = '24.4';
             Caption = 'Picture 18';
@@ -303,7 +303,7 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
         }
         field(118; "Picture 19"; Blob)
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 19 Media"';
             ObsoleteTag = '24.4';
             Caption = 'Picture 19';
@@ -311,7 +311,7 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
         }
         field(119; "Picture 20"; Blob)
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 20 Media"';
             ObsoleteTag = '24.4';
             Caption = 'Picture 20';
@@ -319,7 +319,7 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
         }
         field(120; "Picture 21"; Blob)
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 21 Media"';
             ObsoleteTag = '24.4';
             Caption = 'Picture 21';
@@ -327,7 +327,7 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
         }
         field(121; "Picture 22"; Blob)
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 22 Media"';
             ObsoleteTag = '24.4';
             Caption = 'Picture 22';
@@ -335,7 +335,7 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
         }
         field(122; "Picture 23"; Blob)
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 23 Media"';
             ObsoleteTag = '24.4';
             Caption = 'Picture 23';
@@ -343,7 +343,7 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
         }
         field(123; "Picture 24"; Blob)
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 24 Media"';
             ObsoleteTag = '24.4';
             Caption = 'Picture 24';
@@ -351,7 +351,7 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
         }
         field(124; "Picture 25"; Blob)
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 25 Media"';
             ObsoleteTag = '24.4';
             Caption = 'Picture 25';
@@ -359,7 +359,7 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
         }
         field(125; "Picture 26"; Blob)
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 26 Media"';
             ObsoleteTag = '24.4';
             Caption = 'Picture 26';
@@ -367,7 +367,7 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
         }
         field(126; "Picture 27"; Blob)
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 27 Media"';
             ObsoleteTag = '24.4';
             Caption = 'Picture 27';
@@ -375,7 +375,7 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
         }
         field(127; "Picture 28"; Blob)
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 28 Media"';
             ObsoleteTag = '24.4';
             Caption = 'Picture 28';
@@ -383,7 +383,7 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
         }
         field(128; "Picture 29"; Blob)
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 29 Media"';
             ObsoleteTag = '24.4';
             Caption = 'Picture 29';
@@ -391,7 +391,7 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
         }
         field(129; "Picture 30"; Blob)
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 30 Media"';
             ObsoleteTag = '24.4';
             Caption = 'Picture 30';
@@ -399,7 +399,7 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
         }
         field(130; "Picture 31"; Blob)
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 31 Media"';
             ObsoleteTag = '24.4';
             Caption = 'Picture 31';
@@ -407,7 +407,7 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
         }
         field(131; "Picture 32"; Blob)
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 32 Media"';
             ObsoleteTag = '24.4';
             Caption = 'Picture 32';
