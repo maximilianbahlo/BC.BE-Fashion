@@ -12,7 +12,9 @@ codeunit 5079401 "BET FN Sales Line Functions"
                               tabledata "BET FN Lot Detail Line" = r,
                               tabledata "BET FN Lot Header" = r,
                               tabledata "BET FN Order Type" = r,
+                              #pragma warning disable AL0432
                               tabledata "BET FN Sales Line Matrix" = r,
+                              #pragma warning restore AL0432
                               tabledata "BET FN Season Colour" = r,
                               tabledata "BET FN Size Runs Assigned" = r,
                               tabledata "BET FN Sizes Assigned" = r,
@@ -518,10 +520,13 @@ codeunit 5079401 "BET FN Sales Line Functions"
     /// MatrixOpenPrefacing_FN.
     /// </summary>
     /// <param name="SalesLine_PT">Record "Sales Line".</param>
+    [Obsolete('#39901 Pending removal - Use Page "BET FN Sales Line Matrix 2" (will be removed on 29)', '26.5')]
     procedure MatrixOpenPrefacing_FN(SalesLine_PT: Record "Sales Line")
     var
+#pragma warning disable AL0432
         MatrixLine_LT: Record "BET FN Sales Line Matrix";
         SalesLineMatrix_LP: Page "BET FN Sales Line Matrix";
+#pragma warning restore AL0432
     begin
         // Übernommen aus TAB37
         SalesLine_PT.TestField(Type, SalesLine_PT.Type::Item);
@@ -1293,6 +1298,16 @@ codeunit 5079401 "BET FN Sales Line Functions"
                 Currency.TestField("Amount Rounding Precision");
             end;
         end;
+    end;
+
+    procedure BETFNCallSalesLineMatrix(SalesLine: Record "Sales Line"; IsCompleteDocument: Boolean; ShowAllColours: Boolean)
+    var
+        BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
+        BETFNSalesLineMatrix2: Page "BET FN Sales Line Matrix 2";
+    begin
+        BETFNLicenseCheckMgt.CheckLicense();
+        BETFNSalesLineMatrix2.SetSalesLine(SalesLine, IsCompleteDocument, ShowAllColours);
+        BETFNSalesLineMatrix2.Run();
     end;
 
     [Obsolete('#38558: replaced by OnBeforeGetGTINFromSalesLine, switch to the new event immediately', '25.2')]

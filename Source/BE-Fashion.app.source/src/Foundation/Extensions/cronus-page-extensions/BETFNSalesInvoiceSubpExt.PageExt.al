@@ -49,6 +49,25 @@ pageextension 5407899 "BET FN Sales Invoice Subp Ext" extends "Sales Invoice Sub
 
     actions
     {
+        addlast("F&unctions")
+        {
+            action("BET FN Matrix Input")
+            {
+                ApplicationArea = All;
+                Caption = 'Matrix Input';
+                ToolTip = 'Matrix Input';
+                Image = CalculateLines;
+                ShortcutKey = 'Alt+M';
+
+                trigger OnAction()
+                var
+                    SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
+                begin
+                    SalesLineFunctions_LC.BETFNCallSalesLineMatrix(Rec, false, true);
+                end;
+            }
+        }
+
         addafter("Item &Tracking Lines")
         {
             action("BET FN DocCommissionLines")

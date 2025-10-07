@@ -11,6 +11,9 @@ table 5079331 "BET FN Sales Line Matrix"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    ObsoleteState = Pending;
+    ObsoleteReason = '#39901 Pending removal - Use table "BET FN Matrix Buffer" (will be removed in version 29.0)';
+    ObsoleteTag = '26.5';
     Permissions = tabledata "BET FN Colours Assigned" = r,
                       tabledata "BET FN Lot Header" = r,
                       tabledata "BET FN Lot Line" = r,
@@ -1557,8 +1560,6 @@ table 5079331 "BET FN Sales Line Matrix"
         QuantBase_L: Decimal;
         EntryNo_L: Integer;
     begin
-        MatrixLine_PT.FindFirst();
-
         TempOldSalesLine_GT.Get(MatrixLine_PT."Document Type", MatrixLine_PT."Document No.", MatrixLine_PT."Assigned Order Line No.");
 
         SalesLine_LT.Reset();

@@ -12,7 +12,7 @@ pageextension 5407692 "BET FN Blank SalesOrd Subp Ext" extends "Blanket Sales Or
             {
                 ApplicationArea = All;
                 Caption = 'Matrix Input';
-                ToolTip = 'Open the purchase line matrix.';
+                ToolTip = 'Open the sales line matrix.';
                 Image = CalculateLines;
                 ShortcutKey = 'Alt+M';
 
@@ -20,7 +20,7 @@ pageextension 5407692 "BET FN Blank SalesOrd Subp Ext" extends "Blanket Sales Or
                 var
                     SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
                 begin
-                    SalesLineFunctions_LC.MatrixOpenPrefacing_FN(Rec);
+                    SalesLineFunctions_LC.BETFNCallSalesLineMatrix(Rec, false, true);
                 end;
             }
         }

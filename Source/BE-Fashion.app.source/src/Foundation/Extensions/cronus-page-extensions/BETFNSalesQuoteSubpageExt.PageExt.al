@@ -70,7 +70,7 @@ pageextension 5079206 "BET FN Sales Quote Subpage Ext" extends "Sales Quote Subf
                 var
                     SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
                 begin
-                    SalesLineFunctions_LC.MatrixOpenPrefacing_FN(Rec);
+                    SalesLineFunctions_LC.BETFNCallSalesLineMatrix(Rec, false, true);
                 end;
             }
         }

@@ -63,7 +63,7 @@ pageextension 5407896 "BET FN Sales Cr Memo Subp Ext" extends "Sales Cr. Memo Su
                 var
                     SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
                 begin
-                    SalesLineFunctions_LC.MatrixOpenPrefacing_FN(Rec);
+                    SalesLineFunctions_LC.BETFNCallSalesLineMatrix(Rec, false, true);
                 end;
             }
         }

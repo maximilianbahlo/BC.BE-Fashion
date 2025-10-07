@@ -7,7 +7,6 @@ permissionset 5079449 "SOP - Edit"
     Caption = 'FN Sales Order, Edit';
     IncludedPermissionSets = "SOP - View";
     Permissions =
-        tabledata "BET FN Sales Line Matrix" = RIMD,
         tabledata "BET FN Combine Documents Plan." = RIMD,
         tabledata "BET FN Order Correction Header" = RIMD,
         tabledata "BET FN Order Correction Line" = RIMD,

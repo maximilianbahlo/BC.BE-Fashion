@@ -2,6 +2,7 @@
 /// 
 /// Modules: [general-sales]
 /// </summary>
+
 page 5079331 "BET FN Sales Line Matrix"
 {
     ApplicationArea = All;
@@ -11,6 +12,9 @@ page 5079331 "BET FN Sales Line Matrix"
     PageType = Worksheet;
     SourceTable = "BET FN Sales Line Matrix";
     Extensible = true;
+    ObsoleteState = Pending;
+    ObsoleteReason = '#39901 Pending removal - Use Page "BET FN Sales Line Matrix 2" (will be removed in version 29.0)';
+    ObsoleteTag = '26.5';
     Permissions = tabledata "BET FN Fashion Setup" = r,
                       tabledata "BET FN Sales Line Matrix" = rd,
                       tabledata "Item" = r,

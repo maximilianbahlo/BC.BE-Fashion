@@ -226,10 +226,7 @@ pageextension 5079210 "BET FN Sales Ret Ord Subp Ext" extends "Sales Return Orde
                 var
                     SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
                 begin
-                    // [licensing]
-                    CheckLicence();
-
-                    SalesLineFunctions_LC.MatrixOpenPrefacing_FN(Rec);
+                    SalesLineFunctions_LC.BETFNCallSalesLineMatrix(Rec, false, true);
                 end;
             }
             action("BET FN Change Return Reason")

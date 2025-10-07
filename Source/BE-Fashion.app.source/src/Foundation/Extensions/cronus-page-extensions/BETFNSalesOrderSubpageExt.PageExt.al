@@ -234,11 +234,10 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
                     ShortcutKey = 'Alt+M';
 
                     trigger OnAction()
+                    var
+                        SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
                     begin
-                        // [licensing]
-                        CheckLicence();
-
-                        BETFNCallSalesLineMatrix(false, true);
+                        SalesLineFunctions_LC.BETFNCallSalesLineMatrix(Rec, false, true);
                     end;
                 }
                 action("BET FN Matrix Delivery")
@@ -248,13 +247,19 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
                     ToolTip = 'Matrix Delivery';
                     Image = ShowMatrix;
                     ShortcutKey = 'Alt+F8';
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#39901 Pending removal - Use Page "BET FN Sales Line Matrix 2" (will be removed on 29)';
+                    ObsoleteTag = '26.5';
 
                     trigger OnAction()
                     begin
                         // [licensing]
                         CheckLicence();
 
+#pragma warning disable AL0432
                         BETFNMatrixOpenStockReceipt();
+#pragma warning restore AL0432
                     end;
                 }
                 action("BET FN Activate Cancel")
@@ -499,10 +504,13 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
     /// <summary>
     /// BETFNMatrixOpenPrefacing.
     /// </summary>
+    [Obsolete('#39901 Pending removal - Use Page "BET FN Sales Line Matrix 2 " (will be removed on 29)', '26.5')]
     procedure BETFNMatrixOpenPrefacing()
     var
+#pragma warning disable AL0432
         BETFNSalesLineMatrix: Record "BET FN Sales Line Matrix";
         BETFNSalesLineMatrixPage: Page "BET FN Sales Line Matrix";
+#pragma warning restore AL0432
     begin
         Rec.TestField(Type, Rec.Type::Item);
 
@@ -523,10 +531,13 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
     /// <summary>
     /// BETFNMatrixOpenStockReceipt.
     /// </summary>
+    [Obsolete('#39901 Pending removal - Use Page "BET FN Sales Line Matrix 2 " (will be removed on 29)', '26.5')]
     procedure BETFNMatrixOpenStockReceipt()
     var
+#pragma warning disable AL0432
         BETFNSalesLineMatrix: Record "BET FN Sales Line Matrix";
         BETFNSalesLineMatrixPage: Page "BET FN Sales Line Matrix";
+#pragma warning restore AL0432
     begin
         Rec.TestField(Type, Rec.Type::Item);
 
@@ -621,6 +632,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
     /// </summary>
     /// <param name="IsCompleteDocument">Boolean.</param>
     /// <param name="ShowAllColours">Boolean.</param>
+    [Obsolete('#39901 Pending removal - Use SalesLineFunctions_LC.BETFNCallSalesLineMatrix (will be removed on 29)', '26.5')]
     procedure BETFNCallSalesLineMatrix(IsCompleteDocument: Boolean; ShowAllColours: Boolean)
     var
         BETFNSalesLineMatrix2: Page "BET FN Sales Line Matrix 2";

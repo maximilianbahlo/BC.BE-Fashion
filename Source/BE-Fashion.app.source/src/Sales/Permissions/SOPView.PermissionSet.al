@@ -7,7 +7,6 @@ permissionset 5079448 "SOP - View"
     Caption = 'FN Sales Order, View';
     Permissions =
         tabledata "BET FN Fashion Setup" = R,
-        tabledata "BET FN Sales Line Matrix" = R,
         tabledata "BET FN Combine Documents Plan." = R,
         tabledata "BET FN Order Correction Header" = R,
         tabledata "BET FN Order Correction Line" = R,
