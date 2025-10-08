@@ -468,8 +468,8 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
     begin
         IsBinMandatory(Rec."Location Code");
         IsSourceAdvice();
-        CurrPage.WhseReceiptLines.Page.BETFNSetQSQuantEditable(not IsSourceAdvice_G);
         SetCreateAdviceAllowed(Rec."Location Code");
+        CurrPage.WhseReceiptLines.Page.BETFNSetQSQuantEditable(not CreateAdviceAllowed_G);
     end;
 
     trigger OnOpenPage()
@@ -478,8 +478,8 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
     begin
         IsBinMandatory(Rec."Location Code");
         IsSourceAdvice();
-        CurrPage.WhseReceiptLines.Page.BETFNSetQSQuantEditable(not IsSourceAdvice_G);
         SetCreateAdviceAllowed(Rec."Location Code");
+        CurrPage.WhseReceiptLines.Page.BETFNSetQSQuantEditable(not CreateAdviceAllowed_G);
 
         BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
         if BETFNFashionSetup."Item Picture Level" = BETFNFashionSetup."Item Picture Level"::"Assigned Colours" then
