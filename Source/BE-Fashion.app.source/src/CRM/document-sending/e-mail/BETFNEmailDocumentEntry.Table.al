@@ -11,6 +11,7 @@ table 5079422 "BET FN Email Document Entry"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

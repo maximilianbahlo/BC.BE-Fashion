@@ -9,6 +9,7 @@ table 5407524 "BET FN Document Search"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

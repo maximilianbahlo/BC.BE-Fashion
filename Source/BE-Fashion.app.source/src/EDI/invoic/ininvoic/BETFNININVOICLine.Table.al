@@ -11,6 +11,7 @@ table 5079476 "BET FN IN INVOIC Line"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

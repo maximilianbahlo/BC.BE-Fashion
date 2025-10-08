@@ -15,6 +15,7 @@ table 5079403 "BET FN Print Matrix Container"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Sizes Assigned" = r;
 
     fields

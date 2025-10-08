@@ -9,6 +9,7 @@ table 5079334 "BET FN Price Notif. Buffer"
     TableType = Temporary;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

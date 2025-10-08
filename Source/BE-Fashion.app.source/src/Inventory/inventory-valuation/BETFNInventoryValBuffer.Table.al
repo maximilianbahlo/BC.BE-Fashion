@@ -10,6 +10,7 @@ table 5594083 "BET FN Inventory Val. Buffer"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Brand" = r,
                       tabledata "BET FN Colour" = r,
                       tabledata "BET FN Division" = r,

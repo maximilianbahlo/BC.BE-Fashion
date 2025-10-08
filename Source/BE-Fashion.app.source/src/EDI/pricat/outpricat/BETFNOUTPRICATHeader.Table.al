@@ -11,6 +11,7 @@ table 5079454 "BET FN OUT PRICAT Header"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN EDI Setup" = r,
                       tabledata "BET FN OUT PRICAT Line" = rd;
 

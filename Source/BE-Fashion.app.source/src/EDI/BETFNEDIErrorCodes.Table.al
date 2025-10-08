@@ -11,6 +11,7 @@ table 5407703 "BET FN EDI Error Codes"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN EDI Error Codes" = rid,
                       tabledata "BET FN EDI Error Codes Setup" = rmid;
 

@@ -9,6 +9,7 @@ table 5138670 "BET FN Calcu BOM"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Accessory" = r,
                       tabledata "BET FN Calculation Header" = r,
                       tabledata "BET FN Material" = r,

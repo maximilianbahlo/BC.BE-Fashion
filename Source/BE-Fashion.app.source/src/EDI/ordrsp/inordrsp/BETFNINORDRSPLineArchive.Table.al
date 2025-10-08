@@ -10,6 +10,7 @@ table 5079472 "BET FN IN ORDRSP Line Archive"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

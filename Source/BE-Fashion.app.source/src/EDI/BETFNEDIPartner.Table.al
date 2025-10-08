@@ -11,6 +11,7 @@ table 5407700 "BET FN EDI Partner"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN EDI Setup" = r;
 
     fields

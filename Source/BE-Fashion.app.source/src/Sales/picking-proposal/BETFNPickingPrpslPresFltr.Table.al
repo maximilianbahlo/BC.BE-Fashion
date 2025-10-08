@@ -9,6 +9,7 @@ table 5232726 "BET FN Picking Prpsl Pres Fltr"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

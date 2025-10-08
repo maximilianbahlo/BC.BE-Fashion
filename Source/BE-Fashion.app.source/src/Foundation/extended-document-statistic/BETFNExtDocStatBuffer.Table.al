@@ -7,6 +7,7 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Brand" = r,
                       tabledata "BET FN Division" = r,
                       tabledata "BET FN Ext. Doc. Stat. Buffer" = r,

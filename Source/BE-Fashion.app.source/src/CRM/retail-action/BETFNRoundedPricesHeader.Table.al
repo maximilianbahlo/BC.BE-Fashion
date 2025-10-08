@@ -11,6 +11,7 @@ table 5079235 "BET FN Rounded Prices Header"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Rounded Prices Header" = r,
                       tabledata "BET FN Rounded Prices Line" = rd,
                       tabledata "Currency" = r;

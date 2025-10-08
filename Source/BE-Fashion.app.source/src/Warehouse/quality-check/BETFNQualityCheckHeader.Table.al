@@ -12,6 +12,7 @@ table 5407590 "BET FN Quality Check Header"
     DrillDownPageId = "BET FN Quality Checksum";
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Quality Check Line" = rd,
                       tabledata "BET FN Quality Check Setup" = r,
                       tabledata "Item" = r,

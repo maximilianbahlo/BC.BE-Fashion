@@ -10,6 +10,7 @@ table 5407708 "BET FN Export Schedule"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Export Schedule" = rm;
 
     fields

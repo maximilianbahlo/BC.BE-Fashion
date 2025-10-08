@@ -10,6 +10,7 @@ table 5407720 "BET FN IN INVRPT Line Archive"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN IN INVRPT Header" = r;
 
     fields

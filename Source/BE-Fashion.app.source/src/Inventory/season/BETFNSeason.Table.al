@@ -12,6 +12,7 @@ table 5079230 "BET FN Season"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

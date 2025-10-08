@@ -4,6 +4,7 @@ table 5581075 "BET FN Whse. Rcpt. Freight L."
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

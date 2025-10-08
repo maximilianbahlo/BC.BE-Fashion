@@ -10,6 +10,7 @@ table 5079484 "BET FN IN DESADV Line Arch"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

@@ -13,6 +13,7 @@ table 5407532 "BET FN Physical Invt D Arch"
     DrillDownPageId = "BET FN Physical Invt D Arch";
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Physical Invt D Arch" = r,
                       tabledata "Warehouse Employee" = r;
 

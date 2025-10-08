@@ -13,6 +13,7 @@ table 5079201 "BET FN Identification Card"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Identification Card" = rm,
                       tabledata "BET FN Price Mgt Detail Line" = rd,
                       tabledata "Item" = r,

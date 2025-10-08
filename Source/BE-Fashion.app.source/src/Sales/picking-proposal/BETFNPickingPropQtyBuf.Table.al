@@ -8,6 +8,7 @@ table 5232720 "BET FN Picking Prop Qty Buf"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

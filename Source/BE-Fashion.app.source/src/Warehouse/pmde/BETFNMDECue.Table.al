@@ -7,6 +7,7 @@ table 5407685 "BET FN MDE Cue"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

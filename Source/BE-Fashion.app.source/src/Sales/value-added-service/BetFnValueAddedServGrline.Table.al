@@ -12,6 +12,7 @@ table 5594073 "BET FN Value Added Serv.GrLine"
     DrillDownPageId = "BET FN Value Added Serv.GrServ";
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Value Added Service" = r;
 
     fields

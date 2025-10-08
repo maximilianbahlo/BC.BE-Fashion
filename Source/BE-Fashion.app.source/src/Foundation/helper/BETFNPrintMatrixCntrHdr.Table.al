@@ -8,6 +8,7 @@ table 5079412 "BET FN Print Matrix Cntr Hdr"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Agent" = r,
                       tabledata "Company Information" = r,
                       tabledata "Shipping Agent" = r;
@@ -459,7 +460,7 @@ table 5079412 "BET FN Print Matrix Cntr Hdr"
 #if not CLEAN24
 #pragma warning disable AL0432
 #endif
-        PrintMatrixContainer_PTT.CompanyHomePage := CompanyInformation_LT."Home Page";
+        PrintMatrixContainer_PTT.CompanyHomePage := CopyStr(CompanyInformation_LT."Home Page", 1, MaxStrLen(PrintMatrixContainer_PTT.CompanyHomePage));
 #if not CLEAN24
 #pragma warning restore AL0432
 #endif

@@ -11,6 +11,7 @@ table 5407732 "BET FN Campaign Location Sched"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "Campaign" = r;
 
     fields

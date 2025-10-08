@@ -197,7 +197,7 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
         DocumentMailing_LC.EmailFile(
             AttachmentStream,
             '',
-            '',
+            TempBlob,
             InvoiceListHeader_PT."No.",
             Customer_LT."E-Mail",
             CopyStr(InvoiceListHeader_PT.TableCaption(), 1, 250),

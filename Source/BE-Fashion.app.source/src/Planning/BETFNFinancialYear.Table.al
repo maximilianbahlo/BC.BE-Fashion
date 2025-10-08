@@ -10,6 +10,7 @@ table 5138636 "BET FN Financial Year"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

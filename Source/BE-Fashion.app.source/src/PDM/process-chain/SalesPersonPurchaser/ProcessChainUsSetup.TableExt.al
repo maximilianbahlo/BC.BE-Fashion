@@ -15,6 +15,7 @@ tableextension 5079218 "Process Chain Us. Setup" extends "User Setup"
             ToolTip = 'Assign a Process Chain Responsible Person';
             DataClassification = CustomerContent;
             TableRelation = "Salesperson/Purchaser" where(Blocked = const(false), "BET FN Process Chain Person" = const(true));
+            AllowInCustomizations = AsReadOnly;
         }
     }
 }

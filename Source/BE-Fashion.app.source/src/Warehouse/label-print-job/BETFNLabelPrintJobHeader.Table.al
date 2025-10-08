@@ -10,6 +10,7 @@ table 5079320 "BET FN Label Print Job Header"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Fashion Setup" = r,
                       tabledata "BET FN Label Print Job Line" = rd,
                       tabledata "BET FN Label Print Job Trkg Ln" = rd,

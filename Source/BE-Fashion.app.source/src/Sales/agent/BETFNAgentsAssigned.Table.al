@@ -12,6 +12,7 @@ table 5079237 "BET FN Agents Assigned"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Agent" = r;
 
     fields

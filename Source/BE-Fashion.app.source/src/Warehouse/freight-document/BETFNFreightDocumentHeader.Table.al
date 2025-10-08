@@ -10,6 +10,7 @@ table 5079332 "BET FN Freight Document Header"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Fashion Setup" = r,
                       tabledata "BET FN Freight Document Header" = r,
                       tabledata "BET FN Freight Document Line" = rd,

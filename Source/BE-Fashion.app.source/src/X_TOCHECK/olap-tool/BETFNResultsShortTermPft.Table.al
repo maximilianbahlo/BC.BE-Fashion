@@ -9,6 +9,7 @@ table 5407619 "BET FN Results Short Term Pft"
     Access = Public;
 
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

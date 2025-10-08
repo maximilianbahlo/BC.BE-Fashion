@@ -15,6 +15,7 @@ table 5079206 "BET FN Size Runs Assigned"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Item Category Size Run" = r,
                       tabledata "BET FN Size Runs Total" = r,
                       tabledata "Item" = r,

@@ -9,6 +9,7 @@ table 5407618 "BET FN Parameter Short Tm Pft"
     Access = Public;
 
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

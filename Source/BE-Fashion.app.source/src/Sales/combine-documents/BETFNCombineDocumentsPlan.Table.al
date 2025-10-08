@@ -11,6 +11,7 @@ table 5079260 "BET FN Combine Documents Plan."
     LookupPageId = "BET FN Combine Doc. Plan. List";
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Combine Documents Plan." = rm;
 
     fields

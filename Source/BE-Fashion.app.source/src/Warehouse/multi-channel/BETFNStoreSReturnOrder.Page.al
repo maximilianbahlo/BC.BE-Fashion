@@ -80,7 +80,6 @@ page 5407596 "BET FN Store S. Return Order"
                 {
                     ApplicationArea = SalesReturnOrder;
                     StyleExpr = StatusStyleTxt;
-                    ToolTip = 'Specifies whether the document is open, waiting to be approved, has been invoiced for prepayment, or has been released to the next stage of processing.';
                 }
                 group(Search_Options)
                 {

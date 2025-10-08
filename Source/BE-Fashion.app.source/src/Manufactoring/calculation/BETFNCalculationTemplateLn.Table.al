@@ -10,6 +10,7 @@ table 5138669 "BET FN Calculation Template Ln"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Calculation Template Ln" = r;
 
     fields

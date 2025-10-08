@@ -9,6 +9,7 @@ table 5232601 "BET FN Advanced Text Mgt Ln"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

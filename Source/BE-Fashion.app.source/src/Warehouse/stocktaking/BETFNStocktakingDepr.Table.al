@@ -13,6 +13,7 @@ table 5079350 "BET FN Stocktaking Depr"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Fashion Setup" = r,
                       tabledata "BET FN Stock Depr Div" = rd,
                       tabledata "BET FN Stock Depr Div Prd" = rd,

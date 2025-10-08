@@ -10,6 +10,7 @@ table 5407726 "BET FN EDI Ptnr INVRPT Doc Typ"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

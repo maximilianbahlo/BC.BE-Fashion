@@ -10,6 +10,7 @@ table 5138700 "BET FN Bundle Line"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Bundle Line" = rmi,
                       tabledata "BET FN Colours Assigned" = r,
                       tabledata "BET FN Size Runs Assigned" = r,

@@ -10,6 +10,7 @@ table 5079347 "BET FN Sales Bonus"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Sales Bonus Item" = r;
 
     fields

@@ -11,6 +11,7 @@ table 5079487 "BET FN EDI Event Journal"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN EDI Setup" = r;
 
     fields

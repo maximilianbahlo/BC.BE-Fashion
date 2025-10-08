@@ -11,6 +11,7 @@ table 5232603 "BET FN Advanced Text Mgt Cat"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Adv Txt Mgt Tab Cat" = rd;
 
     fields

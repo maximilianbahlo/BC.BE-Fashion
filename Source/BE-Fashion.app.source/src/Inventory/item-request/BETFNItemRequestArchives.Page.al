@@ -43,7 +43,6 @@ page 5232655 "BET FN Item Request Archives"
                 }
                 field(Status; Rec.Status)
                 {
-                    ToolTip = 'Specifies the status.';
                     StyleExpr = Style;
                 }
                 field("Archived By"; Rec."Archived By")

@@ -11,6 +11,7 @@ table 5079481 "BET FN IN DESADV Header"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN EDI Setup" = r,
                       tabledata "BET FN IN DESADV Line" = rd;
 

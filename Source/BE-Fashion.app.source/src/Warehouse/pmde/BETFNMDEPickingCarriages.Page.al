@@ -29,7 +29,6 @@ page 5407719 "BET FN MDE Picking Carriages"
                 }
                 field(Status; Rec.Status)
                 {
-                    ToolTip = 'Specifies the value of the Status field.';
                     ApplicationArea = All;
                 }
                 field(Type; Rec.Type)

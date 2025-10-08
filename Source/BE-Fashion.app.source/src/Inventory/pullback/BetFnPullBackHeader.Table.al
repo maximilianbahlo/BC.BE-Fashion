@@ -9,6 +9,7 @@ table 5594100 "BET FN Pull Back Header"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Fashion Setup" = r,
                       tabledata "BET FN Pull Back From Location" = rd,
                       tabledata "BET FN Pull Back Header" = r,

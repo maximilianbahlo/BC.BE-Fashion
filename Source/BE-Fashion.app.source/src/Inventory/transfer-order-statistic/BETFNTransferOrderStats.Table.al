@@ -12,6 +12,7 @@ table 5407540 "BET FN Transfer Order Stats"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

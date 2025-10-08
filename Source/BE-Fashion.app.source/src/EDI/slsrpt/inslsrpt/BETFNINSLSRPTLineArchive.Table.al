@@ -10,6 +10,7 @@ table 5407718 "BET FN IN SLSRPT Line Archive"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN IN SLSRPT Header" = r;
 
     fields

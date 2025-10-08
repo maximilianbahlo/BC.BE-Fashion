@@ -9,6 +9,7 @@ table 5079428 "BET FN Std Unit Cost"
     LookupPageId = "BET FN Std Unit Costs";
     DrillDownPageId = "BET FN Std Unit Costs";
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Access = Public;
     Permissions = tabledata "BET FN Std Unit Cost" = r,
                       tabledata "Item Variant" = r;

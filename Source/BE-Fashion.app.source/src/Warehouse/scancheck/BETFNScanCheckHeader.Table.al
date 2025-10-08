@@ -10,6 +10,7 @@ table 5407678 "BET FN Scan Check Header"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Fashion Setup" = r,
                       tabledata "BET FN Scan Check Line" = rd;
 

@@ -9,6 +9,7 @@ table 5079252 "BET FN Price Mgt Line"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Colours Assigned" = r,
                       tabledata "BET FN Fashion Setup" = r,
                       tabledata "BET FN Price Mgt Detail Line" = rm,

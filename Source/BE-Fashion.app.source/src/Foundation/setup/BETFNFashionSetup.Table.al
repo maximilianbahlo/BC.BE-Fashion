@@ -9,6 +9,7 @@ table 5079200 "BET FN Fashion Setup"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Fashion Setup" = r,
                       tabledata "G/L Account" = r,
                       tabledata "Inventory Setup" = rm,

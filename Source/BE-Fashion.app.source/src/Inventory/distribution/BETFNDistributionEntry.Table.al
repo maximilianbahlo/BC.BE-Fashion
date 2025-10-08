@@ -12,6 +12,7 @@ table 5079293 "BET FN Distribution Entry"
     DrillDownPageId = "BET FN Distribution Entry List";
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

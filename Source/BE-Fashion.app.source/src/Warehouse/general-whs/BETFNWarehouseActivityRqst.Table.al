@@ -11,6 +11,7 @@ table 5407674 "BET FN Warehouse Activity Rqst"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Colours Assigned" = r,
                       tabledata "BET FN Size Runs Assigned" = r,
                       tabledata "BET FN Sizes Assigned" = r,

@@ -10,6 +10,7 @@ table 5594094 "BET FN Deficiency Task"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

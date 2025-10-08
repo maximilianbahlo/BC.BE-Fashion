@@ -8,6 +8,7 @@ table 5138679 "BET FN Cost Of BOM"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

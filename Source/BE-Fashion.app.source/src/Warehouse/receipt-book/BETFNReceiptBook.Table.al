@@ -13,6 +13,7 @@ table 5079390 "BET FN Receipt Book"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Advice Header" = r,
                       tabledata "BET FN Fashion Setup" = r,
                       tabledata "BET FN Receipt Book" = rm,

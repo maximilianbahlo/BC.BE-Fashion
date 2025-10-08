@@ -9,6 +9,7 @@ table 5079339 "BET FN Commission Setup"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

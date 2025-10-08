@@ -10,6 +10,7 @@ table 5407649 "BET FN Parameter Order Analy"
     Access = Public;
 
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

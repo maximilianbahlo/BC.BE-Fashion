@@ -11,6 +11,7 @@ table 5138707 "BET FN Collection Themes"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

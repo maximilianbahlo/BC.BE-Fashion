@@ -11,6 +11,7 @@ table 5079314 "BET FN Shop Class Assgd"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Fashion Setup" = r,
                       tabledata "BET FN Shop Class Assgd" = rmid,
                       tabledata "BET FN Shop Classification" = r,

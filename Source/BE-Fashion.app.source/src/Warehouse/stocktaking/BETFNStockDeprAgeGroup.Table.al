@@ -11,6 +11,7 @@ table 5079346 "BET FN Stock Depr Age Group"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Stock Depr Age Group" = r;
 
     fields

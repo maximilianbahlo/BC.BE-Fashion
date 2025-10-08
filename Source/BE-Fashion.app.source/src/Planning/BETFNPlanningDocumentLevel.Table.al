@@ -12,6 +12,7 @@ table 5138643 "BET FN Planning Document Level"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Planning Document Level" = r;
 
     fields

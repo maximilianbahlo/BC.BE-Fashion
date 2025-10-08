@@ -9,6 +9,7 @@ table 5594121 "BET FN Last Receipt Date"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

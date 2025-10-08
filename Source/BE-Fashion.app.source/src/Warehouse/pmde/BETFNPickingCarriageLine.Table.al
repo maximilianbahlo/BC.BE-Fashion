@@ -10,6 +10,7 @@ table 5407683 "BET FN Picking Carriage Line"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

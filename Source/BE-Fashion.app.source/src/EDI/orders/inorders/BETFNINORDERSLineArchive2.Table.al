@@ -10,6 +10,7 @@ table 5079385 "BET FN IN ORDERS Line Archive2"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

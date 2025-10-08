@@ -11,6 +11,7 @@ table 5138721 "BET FN Price Level"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

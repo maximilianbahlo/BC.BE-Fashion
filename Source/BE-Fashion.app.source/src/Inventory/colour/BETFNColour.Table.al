@@ -16,6 +16,7 @@ table 5079215 "BET FN Colour"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Colours Assigned" = r;
 
     fields

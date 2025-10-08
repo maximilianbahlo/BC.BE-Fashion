@@ -11,6 +11,7 @@ table 5079282 "BET FN Advanced Inventory Info"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "Item" = r;
 
     fields

@@ -8,6 +8,7 @@ table 5407690 "BET FN Receipt Difference"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "Purchase Header" = r,
                       tabledata "Value Entry" = r;
 

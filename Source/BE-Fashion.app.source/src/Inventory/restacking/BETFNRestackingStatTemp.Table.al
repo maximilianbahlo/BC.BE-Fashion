@@ -8,6 +8,7 @@ table 5079370 "BET FN Restacking Stat. Temp"
     TableType = Temporary;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

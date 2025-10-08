@@ -9,6 +9,7 @@ table 5232731 "BET FN Sales Area Mgt Cue"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

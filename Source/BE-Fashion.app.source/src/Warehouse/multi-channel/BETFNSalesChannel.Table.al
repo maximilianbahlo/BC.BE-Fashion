@@ -10,6 +10,7 @@ table 5079296 "BET FN Sales Channel"
     DrillDownPageId = "BET FN Sales Channels";
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

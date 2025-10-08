@@ -9,6 +9,7 @@ table 5079316 "BET FN Mobile Item Sizes"
     Caption = 'Sizes';
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

@@ -11,6 +11,7 @@ table 5079264 "BET FN Price Mgt Date"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

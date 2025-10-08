@@ -4,6 +4,7 @@ table 5581073 "BET FN Supplier Portal Cue"
     Caption = 'Supplier Portal Cue';
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

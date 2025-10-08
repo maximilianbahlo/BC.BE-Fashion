@@ -10,6 +10,7 @@ table 5138639 "BET FN Planning Layout Tmplt"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

@@ -11,6 +11,7 @@ table 5079416 "BET FN Package Line"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Package Header" = r,
                       tabledata "BET FN Package Line" = r;
 

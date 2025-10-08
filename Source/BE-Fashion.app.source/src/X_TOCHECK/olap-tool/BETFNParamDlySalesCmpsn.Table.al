@@ -10,6 +10,7 @@ table 5407658 "BET FN Param Dly Sales Cmpsn"
     Access = Public;
 
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

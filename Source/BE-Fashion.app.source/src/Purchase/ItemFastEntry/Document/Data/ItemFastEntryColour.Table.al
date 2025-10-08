@@ -9,6 +9,7 @@ table 5079431 "Item Fast Entry Colour"
     DataClassification = CustomerContent;
     TableType = Temporary;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Caption = 'Item Fast Entry Colour';
     Access = Public;
 

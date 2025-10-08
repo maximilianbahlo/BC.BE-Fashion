@@ -8,6 +8,7 @@ table 5407533 "BET FN Inventory Control"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

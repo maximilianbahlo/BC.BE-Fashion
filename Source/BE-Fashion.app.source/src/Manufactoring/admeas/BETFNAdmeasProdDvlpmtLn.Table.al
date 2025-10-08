@@ -9,6 +9,7 @@ table 5138693 "BET FN Admeas Prod Dvlpmt Ln"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Admeas Prod Dvlpmt Ln" = r,
                       tabledata "Item" = r;
 

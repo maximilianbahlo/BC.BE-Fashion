@@ -9,6 +9,7 @@ table 5138662 "BET FN Prod BOM Colour Mtx"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

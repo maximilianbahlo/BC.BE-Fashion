@@ -7,6 +7,7 @@ table 5594113 "BET FN Restacking From-Loc."
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Restacking Header" = rm,
                       tabledata "BET FN Restacking Outbound" = r,
                       tabledata "BET FN Restacking To-Loc." = r,

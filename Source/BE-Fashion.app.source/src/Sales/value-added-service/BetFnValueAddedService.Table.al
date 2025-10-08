@@ -12,6 +12,7 @@ table 5594070 "BET FN Value Added Service"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

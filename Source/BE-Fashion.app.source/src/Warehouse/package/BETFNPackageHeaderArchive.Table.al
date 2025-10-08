@@ -11,6 +11,7 @@ table 5079423 "BET FN Package Header Archive"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Package Header Archive" = ri,
                       tabledata "BET FN Package Header" = rd,
                       tabledata "BET FN Package Line" = rd,

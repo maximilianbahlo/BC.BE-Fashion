@@ -11,6 +11,7 @@ table 5079222 "BET FN Vendor Oversizes"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

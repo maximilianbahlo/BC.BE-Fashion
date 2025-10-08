@@ -10,6 +10,7 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Inventory Rstkg Lns" = r,
                       tabledata "BET FN Regd Invt Rstkg Lns" = r;
 

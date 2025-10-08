@@ -10,6 +10,7 @@ table 5407707 "BET FN EDI Partner Order Type"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

@@ -10,6 +10,7 @@ table 5079359 "BET FN Fashion Dimension 3"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

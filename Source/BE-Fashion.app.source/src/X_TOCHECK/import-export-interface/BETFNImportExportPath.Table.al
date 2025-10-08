@@ -12,6 +12,7 @@ table 5407539 "BET FN Import Export Path"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

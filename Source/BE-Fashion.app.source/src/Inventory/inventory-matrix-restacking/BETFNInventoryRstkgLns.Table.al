@@ -12,6 +12,7 @@ table 5407803 "BET FN Inventory Rstkg Lns"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Inventory Rstkg Lns" = r;
 
     fields

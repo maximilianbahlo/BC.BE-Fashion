@@ -11,6 +11,7 @@ table 5232610 "BET FN Notification Tmplt Hdr"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Fashion Setup" = r,
                       tabledata "BET FN Notif Temp Rcpt Assgd" = rd,
                       tabledata "BET FN Notification Tmplt Hdr" = r,

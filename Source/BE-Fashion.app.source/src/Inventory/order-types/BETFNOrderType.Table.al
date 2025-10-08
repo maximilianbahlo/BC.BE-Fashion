@@ -10,6 +10,7 @@ table 5079204 "BET FN Order Type"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Fashion Setup" = r;
 
     fields

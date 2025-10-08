@@ -7,6 +7,7 @@ table 5079322 "BET FN Label Print Job Trkg Ln"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Label Print Job Line" = r,
                       tabledata "Item" = r,
                       tabledata "Item Tracking Code" = r;

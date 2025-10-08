@@ -7,6 +7,7 @@ table 5594103 "BET FN Pull Back SKU per Loc."
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Pull Back Header" = r,
                       tabledata "BET FN Sizes Assigned" = r,
                       tabledata "Item" = r,

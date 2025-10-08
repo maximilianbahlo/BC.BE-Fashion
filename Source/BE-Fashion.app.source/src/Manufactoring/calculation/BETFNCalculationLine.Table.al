@@ -10,6 +10,7 @@ table 5138667 "BET FN Calculation Line"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Calculation Line" = r;
 
     fields

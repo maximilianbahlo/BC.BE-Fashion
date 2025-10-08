@@ -8,6 +8,7 @@ table 5079468 "BET FN OUT INVRPT Line"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

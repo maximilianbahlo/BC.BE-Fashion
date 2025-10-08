@@ -11,6 +11,7 @@ table 5079223 "BET FN Item Oversizes"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

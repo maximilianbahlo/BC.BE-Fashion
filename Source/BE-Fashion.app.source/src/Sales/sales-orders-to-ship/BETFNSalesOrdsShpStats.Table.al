@@ -8,6 +8,7 @@ table 5079413 "BET FN Sales Ords Shp Stats"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

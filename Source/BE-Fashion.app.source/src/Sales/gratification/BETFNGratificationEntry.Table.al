@@ -12,6 +12,7 @@ table 5079244 "BET FN Gratification Entry"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

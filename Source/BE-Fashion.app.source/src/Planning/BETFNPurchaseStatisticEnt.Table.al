@@ -11,6 +11,7 @@ table 5138633 "BET FN Purchase Statistic Ent"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

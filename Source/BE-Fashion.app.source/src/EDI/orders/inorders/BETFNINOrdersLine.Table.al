@@ -9,6 +9,7 @@ table 5079457 "BET FN IN Orders Line"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

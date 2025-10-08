@@ -10,6 +10,7 @@ table 5079495 "BET FN IN INVOIC Header Ext"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN IN INVOIC Header" = r;
 
     fields

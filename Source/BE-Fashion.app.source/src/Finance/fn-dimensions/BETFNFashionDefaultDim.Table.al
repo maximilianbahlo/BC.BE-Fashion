@@ -10,6 +10,7 @@ table 5079368 "BET FN Fashion Default Dim"
     DrillDownPageId = "BET FN Fashion Default Dims";
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Fashion Default Dim" = r,
                       tabledata "BET FN Fashion Dimension 1" = r,
                       tabledata "BET FN Fashion Dimension 10" = r,

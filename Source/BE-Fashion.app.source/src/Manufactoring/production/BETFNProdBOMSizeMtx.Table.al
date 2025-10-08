@@ -8,6 +8,7 @@ table 5138663 "BET FN Prod BOM Size Mtx"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

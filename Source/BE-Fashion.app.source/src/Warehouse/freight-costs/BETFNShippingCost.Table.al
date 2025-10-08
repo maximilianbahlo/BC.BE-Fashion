@@ -10,6 +10,7 @@ table 5079268 "BET FN Shipping Cost"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

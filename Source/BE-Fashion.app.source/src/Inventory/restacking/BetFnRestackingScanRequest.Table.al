@@ -9,6 +9,7 @@ table 5594115 "BET FN Restacking Scan Request"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

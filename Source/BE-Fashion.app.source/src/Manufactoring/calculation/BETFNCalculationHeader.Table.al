@@ -12,6 +12,7 @@ table 5138666 "BET FN Calculation Header"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Calcu BOM" = rd,
                       tabledata "BET FN Calculation Header" = r,
                       tabledata "BET FN Calculation Line" = rmd,

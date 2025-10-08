@@ -10,7 +10,7 @@ table 5079335 "BET FN Consignment Invoice Ent"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
-
+    AllowInCustomizations = AsReadOnly;
     fields
     {
         field(1; "Document Type"; Enum "Purchase Document Type")

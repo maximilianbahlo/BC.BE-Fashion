@@ -11,6 +11,7 @@ table 5407711 "BET FN EDI Export Header"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN EDI Export Header" = r,
                       tabledata "BET FN EDI Export Line" = rd,
                       tabledata "BET FN EDI Setup" = r;

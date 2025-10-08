@@ -9,6 +9,7 @@ table 5407527 "BET FN Related Items Buffer"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "Item" = r;
 
     fields

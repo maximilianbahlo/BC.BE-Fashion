@@ -6,6 +6,7 @@ table 5079371 "BET FN Plan. Dim. Assign."
     LookupPageId = "BET FN Plan. Dim. Assign.";
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

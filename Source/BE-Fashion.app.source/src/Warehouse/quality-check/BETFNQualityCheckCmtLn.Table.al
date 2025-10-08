@@ -11,6 +11,7 @@ table 5407598 "BET FN Quality Check Cmt Ln"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Quality Check Cmt Ln" = rid,
                       tabledata "BET FN Quality Check Header" = r,
                       tabledata "Comment Line" = rid,

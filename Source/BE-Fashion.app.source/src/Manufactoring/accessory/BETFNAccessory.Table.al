@@ -10,6 +10,7 @@ table 5138701 "BET FN Accessory"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Material Description" = rd;
 
     fields

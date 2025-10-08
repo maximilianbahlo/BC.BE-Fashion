@@ -7,6 +7,7 @@ table 5594102 "BET FN Pull Back From Location"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Pull Back Header" = rm,
                       tabledata "Location" = r,
                       tabledata "Vendor" = r;

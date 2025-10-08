@@ -11,6 +11,7 @@ table 5407714 "BET FN EDI Partner Season Conv"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

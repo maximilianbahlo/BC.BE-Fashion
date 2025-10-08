@@ -12,6 +12,7 @@ table 5079250 "BET FN Item Category Vendor"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "Item Category" = r;
 
     fields

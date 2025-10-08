@@ -9,6 +9,7 @@ table 5079236 "BET FN Rounded Prices Line"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

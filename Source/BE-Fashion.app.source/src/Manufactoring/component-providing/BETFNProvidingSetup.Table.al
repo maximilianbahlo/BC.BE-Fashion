@@ -9,6 +9,7 @@ table 5407830 "BET FN Providing Setup"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

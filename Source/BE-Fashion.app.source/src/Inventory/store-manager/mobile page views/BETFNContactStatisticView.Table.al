@@ -7,6 +7,7 @@ table 5079429 "BET FN Contact Statistic View"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Contact Statistic View" = r;
 
     fields

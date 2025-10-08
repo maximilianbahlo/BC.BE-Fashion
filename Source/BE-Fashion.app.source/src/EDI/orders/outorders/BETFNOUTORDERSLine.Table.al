@@ -8,6 +8,7 @@ table 5079459 "BET FN OUT ORDERS Line"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

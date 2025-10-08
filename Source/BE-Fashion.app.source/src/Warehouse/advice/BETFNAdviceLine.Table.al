@@ -10,6 +10,7 @@ table 5079407 "BET FN Advice Line"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Advice Header" = r,
                       tabledata "BET FN Colours Assigned" = r,
                       tabledata "BET FN Size Runs Assigned" = r,

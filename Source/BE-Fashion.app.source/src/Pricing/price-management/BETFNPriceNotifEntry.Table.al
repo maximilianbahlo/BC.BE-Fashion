@@ -10,6 +10,7 @@ table 5079319 "BET FN Price Notif. Entry"
     DrillDownPageId = "BET FN Price Notif. Entries";
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

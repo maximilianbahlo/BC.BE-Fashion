@@ -10,6 +10,7 @@ table 5407612 "BET FN Param Sales Analy Item"
     Access = Public;
 
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

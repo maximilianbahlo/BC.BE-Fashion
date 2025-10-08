@@ -10,6 +10,7 @@ table 5232655 "BET FN Zone Assigned"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

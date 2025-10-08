@@ -10,6 +10,7 @@ table 5079409 "BET FN Location Assigned"
     DrillDownPageId = "BET FN Location Assigned";
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

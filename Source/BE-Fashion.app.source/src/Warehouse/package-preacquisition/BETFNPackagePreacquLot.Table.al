@@ -6,6 +6,7 @@ table 5581064 "BET FN Package Preacqu. Lot"
     DrillDownPageId = "BET FN Package Pre. Lots";
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

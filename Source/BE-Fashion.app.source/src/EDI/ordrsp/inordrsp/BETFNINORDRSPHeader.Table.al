@@ -11,6 +11,7 @@ table 5079469 "BET FN IN ORDRSP Header"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN EDI Setup" = r,
                       tabledata "BET FN IN ORDRSP Line" = rd;
 

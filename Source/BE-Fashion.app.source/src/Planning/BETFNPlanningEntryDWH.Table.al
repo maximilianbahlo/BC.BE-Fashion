@@ -11,6 +11,7 @@ table 5138634 "BET FN Planning Entry (DWH)"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

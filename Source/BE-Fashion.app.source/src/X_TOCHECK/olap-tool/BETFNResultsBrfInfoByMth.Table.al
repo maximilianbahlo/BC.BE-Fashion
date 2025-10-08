@@ -9,6 +9,7 @@ table 5407611 "BET FN Results Brf Info By Mth"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions =
         tabledata "BET FN Results Brf Info By Mth" = R;
     fields

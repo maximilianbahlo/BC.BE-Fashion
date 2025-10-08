@@ -9,6 +9,7 @@ table 5407595 "BET FN Quality Check Line Crit"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

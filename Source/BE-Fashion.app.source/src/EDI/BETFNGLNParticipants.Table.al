@@ -11,6 +11,7 @@ table 5407702 "BET FN GLN Participants"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "Customer" = r,
                       tabledata "Location" = r,
                       tabledata "Ship-to Address" = r,

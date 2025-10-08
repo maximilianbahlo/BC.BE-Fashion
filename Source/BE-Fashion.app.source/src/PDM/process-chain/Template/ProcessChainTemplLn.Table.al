@@ -14,6 +14,7 @@ table 5079438 "Process Chain Templ Ln"
     DrillDownPageId = "Process Chain Templ Ln";
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

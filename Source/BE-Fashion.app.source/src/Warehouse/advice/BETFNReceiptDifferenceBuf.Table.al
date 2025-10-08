@@ -9,6 +9,7 @@ table 5407691 "BET FN Receipt Difference Buf"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Fashion Setup" = r,
                       tabledata "BET FN Receipt Difference" = rm,
                       tabledata "BET FN Receipt Difference Buf" = rimd,

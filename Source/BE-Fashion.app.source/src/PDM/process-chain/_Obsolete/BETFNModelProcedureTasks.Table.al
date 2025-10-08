@@ -12,6 +12,7 @@ table 5138677 "BET FN Model Procedure Tasks"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     ObsoleteState = Pending;
     ObsoleteReason = '#37157 Removed to Table Process Chain Task';
     ObsoleteTag = '26.0';

@@ -10,6 +10,7 @@ table 5407661 "BET FN Results Pr Lvl Analy"
     Access = Public;
 
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

@@ -11,6 +11,7 @@ table 5138644 "BET FN EDI Ptnr ItemHrchyConv"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

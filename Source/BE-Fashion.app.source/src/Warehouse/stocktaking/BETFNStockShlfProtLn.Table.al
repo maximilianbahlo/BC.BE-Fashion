@@ -9,6 +9,7 @@ table 5079287 "BET FN Stock Shlf Prot Ln"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Stock Shlf Prot Ent" = rd,
                       tabledata "BET FN Stock Shlf Prot Hdr" = r;
 

@@ -67,7 +67,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     procedure CheckIfInboxTransIsSalesOrder(ICInboxTransaction: Record "IC Inbox Transaction"): Boolean
     begin
         exit((ICInboxTransaction."Document Type" = ICInboxTransaction."Document Type"::Order) and
-          (ICInboxTransaction."Source Type" = ICInboxTransaction."Source Type"::"Sales Document") and
+          (ICInboxTransaction."IC Source Type" = ICInboxTransaction."IC Source Type"::"Sales Document") and
           (ICInboxTransaction."Line Action" = ICInboxTransaction."Line Action"::Accept));
     end;
 
@@ -80,7 +80,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     begin
         // statt "Document Type" - eigene FN-Typen
         exit((ICInboxTransaction."Document Type" = ICInboxTransaction."Document Type"::"BET FN Posted Shipment/Receipt") and
-          (ICInboxTransaction."Source Type" = ICInboxTransaction."Source Type"::"Purchase Document") and
+          (ICInboxTransaction."IC Source Type" = ICInboxTransaction."IC Source Type"::"Purchase Document") and
           (ICInboxTransaction."Line Action" = ICInboxTransaction."Line Action"::Accept));
     end;
 
@@ -92,7 +92,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     procedure CheckIfInboxTransIsInvoice(ICInboxTransaction: Record "IC Inbox Transaction"): Boolean
     begin
         exit((ICInboxTransaction."Document Type" = ICInboxTransaction."Document Type"::Invoice) and
-          (ICInboxTransaction."Source Type" = ICInboxTransaction."Source Type"::"Purchase Document") and
+          (ICInboxTransaction."IC Source Type" = ICInboxTransaction."IC Source Type"::"Purchase Document") and
           (ICInboxTransaction."Line Action" = ICInboxTransaction."Line Action"::Accept));
     end;
 
@@ -105,7 +105,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     begin
         // statt "Document Type" - eigene FN-Typen
         exit((ICInboxTransaction."Document Type" = ICInboxTransaction."Document Type"::"BET FN Posted Return Shpt/Rcpt") and
-          (ICInboxTransaction."Source Type" = ICInboxTransaction."Source Type"::"Sales Document") and
+          (ICInboxTransaction."IC Source Type" = ICInboxTransaction."IC Source Type"::"Sales Document") and
           (ICInboxTransaction."Line Action" = ICInboxTransaction."Line Action"::Accept));
     end;
 
@@ -118,7 +118,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     begin
         // statt "Document Type" - eigene FN-Typen
         exit((ICInboxTransaction."Document Type" = ICInboxTransaction."Document Type"::"BET FN Posted Return Shpt/Rcpt") and
-          (ICInboxTransaction."Source Type" = ICInboxTransaction."Source Type"::"Purchase Document") and
+          (ICInboxTransaction."IC Source Type" = ICInboxTransaction."IC Source Type"::"Purchase Document") and
           (ICInboxTransaction."Line Action" = ICInboxTransaction."Line Action"::Accept));
     end;
 
@@ -130,7 +130,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     procedure CheckIfInboxTransIsCrMemo(ICInboxTransaction: Record "IC Inbox Transaction"): Boolean
     begin
         exit((ICInboxTransaction."Document Type" = ICInboxTransaction."Document Type"::"Credit Memo") and
-          (ICInboxTransaction."Source Type" = ICInboxTransaction."Source Type"::"Purchase Document") and
+          (ICInboxTransaction."IC Source Type" = ICInboxTransaction."IC Source Type"::"Purchase Document") and
           (ICInboxTransaction."Line Action" = ICInboxTransaction."Line Action"::Accept));
     end;
 
@@ -142,7 +142,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     procedure CheckIfInboxTransIsPurchOrder(ICInboxTransaction: Record "IC Inbox Transaction"): Boolean
     begin
         exit((ICInboxTransaction."Document Type" = ICInboxTransaction."Document Type"::Order) and
-          (ICInboxTransaction."Source Type" = ICInboxTransaction."Source Type"::"Purchase Document") and
+          (ICInboxTransaction."IC Source Type" = ICInboxTransaction."IC Source Type"::"Purchase Document") and
           (ICInboxTransaction."Line Action" = ICInboxTransaction."Line Action"::Accept));
     end;
 
@@ -1955,7 +1955,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                 ICInboxTransaction.SetRange("IC Partner Code", ICSetup."IC Partner Code");
                 ICInboxTransaction.SetRange("Transaction Source", ICInboxTransaction."Transaction Source"::"Created by Partner");
                 ICInboxTransaction.SetRange("Document Type", ICInboxTransaction."Document Type"::"BET FN Posted Shipment/Receipt"); // statt "Document Type"
-                ICInboxTransaction.SetRange("Source Type", ICInboxTransaction."Source Type"::"Purchase Document");
+                ICInboxTransaction.SetRange("IC Source Type", ICInboxTransaction."IC Source Type"::"Purchase Document");
                 ICInboxTransaction.SetRange("Document No.", TempSalesShipmentHeaderT."No.");
 
                 if CurrentWhseRcptNo <> '' then
@@ -2015,7 +2015,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                     ICInboxTransaction.SetRange("IC Partner Code", ICPartner.Code);
                     ICInboxTransaction.SetRange("Transaction Source", ICInboxTransaction."Transaction Source"::"Created by Partner");
                     ICInboxTransaction.SetRange("Document Type", ICInboxTransaction."Document Type"::Invoice);
-                    ICInboxTransaction.SetRange("Source Type", ICInboxTransaction."Source Type"::"Purchase Document");
+                    ICInboxTransaction.SetRange("IC Source Type", ICInboxTransaction."IC Source Type"::"Purchase Document");
                     ICInboxTransaction.SetRange("Document No.", TempSalesInvoiceHeaderT."No.");
                     ICInboxTransaction.SetRange("BET FN Park", true);
 

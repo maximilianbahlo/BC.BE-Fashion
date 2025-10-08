@@ -12,6 +12,7 @@ table 5079243 "BET FN Posted Gratification Ln"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

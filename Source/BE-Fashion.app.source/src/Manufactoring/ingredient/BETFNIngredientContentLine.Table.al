@@ -8,6 +8,7 @@ table 5079379 "BET FN Ingredient Content Line"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

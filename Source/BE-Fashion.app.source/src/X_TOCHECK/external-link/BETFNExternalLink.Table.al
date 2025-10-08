@@ -11,6 +11,7 @@ table 5407840 "BET FN External Link"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

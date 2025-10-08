@@ -11,6 +11,7 @@ table 5138731 "BET FN Status Colours"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

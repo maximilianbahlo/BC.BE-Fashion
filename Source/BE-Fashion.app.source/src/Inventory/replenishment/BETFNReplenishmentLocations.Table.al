@@ -12,6 +12,7 @@ table 5079373 "BET FN Replenishment Locations"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

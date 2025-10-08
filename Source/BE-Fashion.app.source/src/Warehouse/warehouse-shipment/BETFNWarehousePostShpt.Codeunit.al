@@ -168,9 +168,10 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
 
             OnBeforePostSourceDocument(WarehouseShipmentLineGlobal, PurchHeader, SalesHeader, TransHeader, ServiceHeader);
             PostSourceDocument(WarehouseShipmentLineGlobal);
-            WhseJnlRegisterLine.LockTables();
 
-            if WarehouseShipmentLineGlobal.FindLast() then;
+            WarehouseShipmentLineGlobal.ReadIsolation := WarehouseShipmentLineGlobal.ReadIsolation::UpdLock;
+
+            if WarehouseShipmentLineGlobal.FindLast() then; // TODO - refactor // WTF
             WarehouseShipmentLineGlobal.SetRange("Source Type");
             WarehouseShipmentLineGlobal.SetRange("Source Subtype");
             WarehouseShipmentLineGlobal.SetRange("Source No.");

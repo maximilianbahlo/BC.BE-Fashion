@@ -10,6 +10,7 @@ table 5232722 "BET FN Fashion Document"
     DrillDownPageId = "BET FN Fashion Documents";
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Colour" = r,
                       tabledata "BET FN Colours Assigned" = r,
                       tabledata "BET FN Fashion Doc Typ Assgd" = r,

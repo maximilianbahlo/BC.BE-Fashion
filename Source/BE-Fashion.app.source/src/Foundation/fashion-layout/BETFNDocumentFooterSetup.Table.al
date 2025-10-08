@@ -11,6 +11,7 @@ table 5407827 "BET FN Document Footer Setup"
     DrillDownPageId = "BET FN Document Foo Setup Lt";
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

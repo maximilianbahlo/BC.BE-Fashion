@@ -4,6 +4,7 @@ table 5581072 "BET FN Package Pre. S. B. Line"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

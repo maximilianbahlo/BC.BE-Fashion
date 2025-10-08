@@ -12,6 +12,7 @@ table 5138632 "BET FN Fashion Statistic Entry"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

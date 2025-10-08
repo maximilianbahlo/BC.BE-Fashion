@@ -13,6 +13,7 @@ table 5079399 "BET FN NOS Correction Factor"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

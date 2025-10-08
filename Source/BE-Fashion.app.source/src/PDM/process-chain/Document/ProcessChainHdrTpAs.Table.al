@@ -7,6 +7,7 @@ table 5138716 "Process Chain Hdr Tp As"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

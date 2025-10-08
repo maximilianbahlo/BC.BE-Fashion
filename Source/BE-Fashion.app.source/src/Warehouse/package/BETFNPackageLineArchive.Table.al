@@ -9,6 +9,7 @@ table 5079424 "BET FN Package Line Archive"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

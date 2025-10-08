@@ -12,6 +12,7 @@ table 5407676 "BET FN Multipicking Colour"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

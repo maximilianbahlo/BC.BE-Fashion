@@ -8,6 +8,7 @@ table 5232607 "BET FN Intercompany Cue"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

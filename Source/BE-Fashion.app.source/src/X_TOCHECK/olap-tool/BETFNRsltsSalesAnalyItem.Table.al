@@ -9,6 +9,7 @@ table 5407613 "BET FN Rslts Sales Analy Item"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions =
         tabledata "BET FN Rslts Sales Analy Item" = R;
 

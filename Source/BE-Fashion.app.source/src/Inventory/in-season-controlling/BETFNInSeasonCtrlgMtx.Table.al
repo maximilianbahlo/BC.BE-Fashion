@@ -29,6 +29,7 @@ table 5407606 "BET FN In Season Ctrlg Mtx"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Colours Assigned" = r,
                       tabledata "Item" = r,
                       tabledata "Item Category" = r,

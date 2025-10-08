@@ -10,6 +10,7 @@ table 5079494 "BET FN Freight Doc Ln Arch"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

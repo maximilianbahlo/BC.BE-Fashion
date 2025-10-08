@@ -10,6 +10,7 @@ table 5232710 "BET FN Order Proposal Header"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Fashion Setup" = r,
                       tabledata "BET FN Location Assigned" = r,
                       tabledata "BET FN Order Proposal Header" = r,

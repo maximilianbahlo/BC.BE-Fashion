@@ -10,6 +10,7 @@ table 5407653 "BET FN Logistic Correction Hdr"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Fashion Setup" = r,
                       tabledata "BET FN Logistic Correction Hdr" = r,
                       tabledata "BET FN Logistic Correction Ln" = rmd;

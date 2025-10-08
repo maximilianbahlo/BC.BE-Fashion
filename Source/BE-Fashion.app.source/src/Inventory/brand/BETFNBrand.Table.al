@@ -11,6 +11,7 @@ table 5079226 "BET FN Brand"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Brands Assigned" = rd;
 
     fields

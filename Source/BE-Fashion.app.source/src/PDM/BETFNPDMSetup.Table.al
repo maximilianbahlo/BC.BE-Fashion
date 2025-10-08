@@ -9,6 +9,7 @@ table 5138661 "BET FN PDM Setup"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Washing Labels" = r;
 
     fields

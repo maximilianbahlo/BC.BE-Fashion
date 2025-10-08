@@ -10,6 +10,7 @@ table 5407660 "BET FN Parameter Pr Lvl Analy"
     Access = Public;
 
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

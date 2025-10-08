@@ -8,6 +8,7 @@ table 5079345 "BET FN Barcode Key EAN"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

@@ -8,6 +8,7 @@ table 5079262 "BET FN Order Correction Line"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Colours Assigned" = r,
                       tabledata "BET FN Order Correction Header" = r,
                       tabledata "BET FN Order Correction Line" = r,

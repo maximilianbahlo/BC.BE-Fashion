@@ -11,6 +11,7 @@ table 5232665 "BET FN RECADV Diff IN Qty Typ"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     ObsoleteState = Pending;
     ObsoleteReason = '#37393 Pending - OUT RECADV message will be omitted from the system.';
     ObsoleteTag = '25.5';

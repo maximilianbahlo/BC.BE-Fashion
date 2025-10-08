@@ -10,6 +10,7 @@ table 5079389 "BET FN Sales Area"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Division" = r,
                       tabledata "BET FN Main Waregroup" = r,
                       tabledata "BET FN Sales Zone" = r,

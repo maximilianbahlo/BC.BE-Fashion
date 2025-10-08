@@ -10,6 +10,7 @@ table 5232724 "BET FN Fashion Doc Src Tabs"
     DrillDownPageId = "BET FN Fashion Documents Setup";
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Fashion Document" = r;
 
     fields

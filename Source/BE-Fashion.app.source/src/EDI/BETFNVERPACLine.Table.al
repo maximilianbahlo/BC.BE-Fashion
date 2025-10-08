@@ -10,6 +10,7 @@ table 5079492 "BET FN VERPAC Line"
     DrillDownPageId = "BET FN VERPAC";
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

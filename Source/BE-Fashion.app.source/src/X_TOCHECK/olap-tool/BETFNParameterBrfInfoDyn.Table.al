@@ -8,6 +8,7 @@ table 5407616 "BET FN Parameter Brf Info Dyn"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions =
         tabledata "BET FN OLAP Setup" = R;
     fields

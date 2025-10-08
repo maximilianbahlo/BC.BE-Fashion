@@ -10,6 +10,7 @@ table 5138698 "BET FN Admeasurement Tmplt Ln"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Admeasurement Template" = r;
 
     fields

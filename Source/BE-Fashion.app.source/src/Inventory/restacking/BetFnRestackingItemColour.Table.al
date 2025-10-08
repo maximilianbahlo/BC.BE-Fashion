@@ -7,6 +7,7 @@ table 5594112 "BET FN Restacking Item Colour"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Restacking Col. To-Loc." = rd,
                       tabledata "BET FN Restacking Header" = rm,
                       tabledata "BET FN Restacking Item Colour" = r,

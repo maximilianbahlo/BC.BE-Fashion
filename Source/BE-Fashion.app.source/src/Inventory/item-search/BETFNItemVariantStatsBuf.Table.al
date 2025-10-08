@@ -9,6 +9,7 @@ table 5407523 "BET FN Item Variant Stats Buf"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

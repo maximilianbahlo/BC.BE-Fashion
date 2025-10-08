@@ -6,6 +6,7 @@
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Package Pre. Int. P." = rd,
                       tabledata "BET FN Package Pre. Purch. O." = rd,
                       tabledata "BET FN Package Pre. Setup" = r,

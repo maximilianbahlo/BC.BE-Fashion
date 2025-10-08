@@ -13,6 +13,7 @@ table 5079352 "BET FN Stock Depr Item Cat"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Stock Depr Item Cat Prd" = rd;
 
     fields

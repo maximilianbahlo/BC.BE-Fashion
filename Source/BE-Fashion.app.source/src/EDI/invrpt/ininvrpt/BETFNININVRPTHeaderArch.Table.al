@@ -12,6 +12,7 @@ table 5407719 "BET FN IN INVRPT Header Arch"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN IN INVRPT Line Archive" = rd;
 
     fields

@@ -10,6 +10,7 @@ table 5138702 "BET FN Accessory Class"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

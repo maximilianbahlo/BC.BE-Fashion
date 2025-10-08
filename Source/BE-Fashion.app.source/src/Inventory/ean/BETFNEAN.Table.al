@@ -11,6 +11,7 @@ table 5079220 "BET FN EAN"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     ObsoleteState = Pending;
     ObsoleteReason = '#38558: BET FN EAN table is replaced by Item Reference table. All source code must be changed to use the Item Reference table.';
     ObsoleteTag = '26.3';

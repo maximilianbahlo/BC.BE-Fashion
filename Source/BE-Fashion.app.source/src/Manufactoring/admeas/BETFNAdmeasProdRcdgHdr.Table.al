@@ -11,6 +11,7 @@ table 5407729 "BET FN Admeas Prod Rcdg Hdr"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Admeas Prod Rcdg Ln" = rid,
                       tabledata "BET FN Admeas Prod Rcdg Hdr" = rim,
                       tabledata "BET FN Admeas Prod Rec Txt" = rd,

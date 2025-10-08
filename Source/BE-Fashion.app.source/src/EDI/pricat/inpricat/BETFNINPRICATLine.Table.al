@@ -11,6 +11,7 @@ table 5079451 "BET FN IN PRICAT Line"
     DrillDownPageId = "BET FN IN PRICAT NewVendItemNo";
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

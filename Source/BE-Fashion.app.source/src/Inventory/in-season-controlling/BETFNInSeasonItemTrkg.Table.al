@@ -10,6 +10,7 @@ table 5407605 "BET FN In Season Item Trkg"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

@@ -11,6 +11,7 @@ table 5079444 "BET FN EDI Size Conversion"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Size Runs Total" = r,
                       tabledata "BET FN Sizes Assigned" = r;
 

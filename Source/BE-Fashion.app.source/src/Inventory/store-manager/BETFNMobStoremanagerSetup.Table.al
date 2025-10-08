@@ -8,6 +8,7 @@ table 5079317 "BET FN Mob Storemanager Setup"
     Caption = 'Mobile Storemanager Setup';
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

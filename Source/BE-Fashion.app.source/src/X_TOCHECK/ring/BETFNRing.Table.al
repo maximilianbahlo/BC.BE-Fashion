@@ -10,6 +10,7 @@ table 5079238 "BET FN Ring"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

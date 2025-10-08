@@ -9,6 +9,7 @@ table 5079318 "BET FN Vendor Consgt Condition"
     DrillDownPageId = "BET FN Vendor Consgt Condition";
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Vendor Consgt Condition" = r,
                       tabledata "Vendor" = r;
 

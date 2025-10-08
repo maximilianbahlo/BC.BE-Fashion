@@ -11,6 +11,7 @@ table 5079265 "BET FN Opening Times"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

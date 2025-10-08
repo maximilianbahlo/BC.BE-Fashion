@@ -11,6 +11,7 @@ table 5407675 "BET FN Regd Whse Activ Rqst"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

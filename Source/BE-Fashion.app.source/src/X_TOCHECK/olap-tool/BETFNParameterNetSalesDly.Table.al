@@ -9,6 +9,7 @@ table 5407662 "BET FN Parameter Net Sales Dly"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

@@ -10,6 +10,7 @@ table 5407647 "BET FN Param Chief Exectv Info"
     Access = Public;
 
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

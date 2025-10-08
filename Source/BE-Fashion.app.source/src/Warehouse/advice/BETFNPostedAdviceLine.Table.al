@@ -10,6 +10,7 @@ table 5079420 "BET FN Posted Advice Line"
     DrillDownPageId = "BET FN Posted Advice Lines";
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

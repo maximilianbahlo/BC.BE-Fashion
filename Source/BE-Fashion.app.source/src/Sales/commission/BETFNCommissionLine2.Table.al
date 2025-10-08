@@ -12,6 +12,7 @@ table 5138730 "BET FN Commission Line 2"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

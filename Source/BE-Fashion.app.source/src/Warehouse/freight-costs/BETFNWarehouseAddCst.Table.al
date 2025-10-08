@@ -10,6 +10,7 @@ table 5079269 "BET FN Warehouse Add Cst"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "Resource" = r;
 
     fields

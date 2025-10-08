@@ -11,6 +11,7 @@ table 5079217 "BET FN Vendor Colours Assigned"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Colours Assigned" = r,
                       tabledata "BET FN Vendor Colour" = r;
 

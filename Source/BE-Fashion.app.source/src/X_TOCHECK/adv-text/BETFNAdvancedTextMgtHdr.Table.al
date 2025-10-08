@@ -11,6 +11,7 @@ table 5232600 "BET FN Advanced Text Mgt Hdr"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Adv Txt Mgt Tab Cat" = r,
                       tabledata "BET FN Advanced Text Mgt Hdr" = r,
                       tabledata "BET FN Advanced Text Mgt Ln" = rid,

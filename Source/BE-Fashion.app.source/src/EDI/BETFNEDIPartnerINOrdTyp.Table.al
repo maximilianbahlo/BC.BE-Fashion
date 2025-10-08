@@ -10,6 +10,7 @@ table 5407721 "BET FN EDI Partner IN Ord Typ"
     DrillDownPageId = "BET FN EDI Partner IN Ords Typ";
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

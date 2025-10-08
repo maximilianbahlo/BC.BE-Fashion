@@ -11,6 +11,7 @@ table 5079281 "BET FN Main Waregroup"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

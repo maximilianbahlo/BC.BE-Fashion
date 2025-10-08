@@ -10,6 +10,7 @@ table 5138641 "BET FN Planning Level"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "AllObjWithCaption" = r,
                       tabledata "Field" = r;
 

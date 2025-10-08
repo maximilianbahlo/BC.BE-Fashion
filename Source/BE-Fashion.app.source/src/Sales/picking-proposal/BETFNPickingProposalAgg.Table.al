@@ -9,6 +9,7 @@ table 5232716 "BET FN Picking Proposal Agg"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Picking Proposal Header" = r;
 
     fields

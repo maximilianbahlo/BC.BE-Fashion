@@ -10,6 +10,7 @@ table 5594092 "BET FN Deficiency Tmplt Header"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Deficiency Tmplt Header" = r,
                       tabledata "BET FN Deficiency Tmplt Line" = rd,
                       tabledata "BET FN Fashion Setup" = r;

@@ -8,6 +8,7 @@ table 5594093 "BET FN Deficiency Tmplt Line"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Deficiency Task" = r;
 
     fields

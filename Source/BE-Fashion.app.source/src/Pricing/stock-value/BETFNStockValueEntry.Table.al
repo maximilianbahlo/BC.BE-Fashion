@@ -12,6 +12,7 @@ table 5232589 "BET FN Stock Value Entry"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "Item Ledger Entry" = r;
 
     fields

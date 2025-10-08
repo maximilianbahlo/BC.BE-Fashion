@@ -4,6 +4,7 @@ table 5581071 "BET FN Package Pre. Scan Buf."
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

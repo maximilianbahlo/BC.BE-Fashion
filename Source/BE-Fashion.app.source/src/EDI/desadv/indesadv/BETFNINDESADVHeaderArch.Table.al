@@ -12,6 +12,7 @@ table 5079483 "BET FN IN DESADV Header Arch"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN IN DESADV Line Arch" = rd;
 
     fields

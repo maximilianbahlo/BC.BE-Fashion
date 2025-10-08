@@ -10,6 +10,7 @@ table 5079432 "Item Fast Entry Variant"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Caption = 'Item Fast Entry Variant';
     TableType = Temporary;
 

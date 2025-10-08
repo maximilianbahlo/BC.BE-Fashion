@@ -13,6 +13,7 @@ tableextension 5079215 "Team" extends Team
             Caption = 'Process Chain Team';
             ToolTip = 'Sign a Team as a Process Team.';
             DataClassification = CustomerContent;
+            AllowInCustomizations = AsReadOnly;
         }
     }
 }

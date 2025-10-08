@@ -13,6 +13,7 @@ table 5407531 "BET FN Physical Inventory Mgt"
     DrillDownPageId = "BET FN Physical Inventory Mgt";
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Inventory Control" = rd,
                       tabledata "BET FN Physical Inventory Mgt" = r,
                       tabledata "Item Journal Batch" = rd,

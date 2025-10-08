@@ -12,6 +12,7 @@ table 5079255 "BET FN Supplier Condition"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "Currency Exchange Rate" = r,
                       tabledata "Vendor" = r;
 

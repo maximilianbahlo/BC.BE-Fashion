@@ -14,6 +14,7 @@ table 5079305 "BET FN Product Planning"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Colours Assigned" = r,
                       tabledata "BET FN Division" = r,
                       tabledata "BET FN Fashion Setup" = r,

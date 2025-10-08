@@ -9,6 +9,7 @@ table 5138703 "BET FN Material Description"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

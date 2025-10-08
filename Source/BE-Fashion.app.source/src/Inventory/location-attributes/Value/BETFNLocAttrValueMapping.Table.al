@@ -4,6 +4,7 @@
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Loc Attr Value" = rd,
                       tabledata "BET FN Loc Attr Value Mapping" = rm,
                       tabledata "BET FN Location Attribute" = r;

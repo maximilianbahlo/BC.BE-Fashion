@@ -6,6 +6,7 @@ table 5079272 "BET FN Loc Attr Val Trans"
     DrillDownPageId = "BET FN Loc Attr Val Trans";
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

@@ -8,6 +8,7 @@ table 5079307 "BET FN Availability Date Buf"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

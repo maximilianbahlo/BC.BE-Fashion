@@ -11,6 +11,7 @@ table 5407838 "BET FN Collective Inv Lt Ln"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Collective Inv Lt Hdr" = r;
 
     fields

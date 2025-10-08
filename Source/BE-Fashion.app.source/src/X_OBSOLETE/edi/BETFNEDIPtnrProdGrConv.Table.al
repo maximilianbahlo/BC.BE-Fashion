@@ -11,6 +11,7 @@ table 5407715 "BET FN EDI Ptnr Prod Gr Conv"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     ObsoleteState = Pending;
     ObsoleteReason = '#37881 Pending removal - new table with Allocation Type enum created: use Be-Fashion-5407715-EDIPtnrProdGrEnum-20250428 feature to switch (will be removed on version 29.0)';
     ObsoleteTag = '26.0';

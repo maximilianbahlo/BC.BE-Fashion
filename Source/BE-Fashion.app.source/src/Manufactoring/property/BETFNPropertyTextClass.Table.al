@@ -11,6 +11,7 @@ table 5138682 "BET FN Property Text Class"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

@@ -8,6 +8,7 @@ table 5079321 "BET FN Label Print Job Line"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Label Print Job Header" = r,
                       tabledata "BET FN Label Print Job Trkg Ln" = rd,
 #pragma warning disable AL0432

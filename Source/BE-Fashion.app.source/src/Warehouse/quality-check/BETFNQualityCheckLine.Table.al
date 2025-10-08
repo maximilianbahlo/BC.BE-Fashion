@@ -9,6 +9,7 @@ table 5407591 "BET FN Quality Check Line"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Colours Assigned" = r,
                       tabledata "BET FN Quality Check Header" = r,
                       tabledata "Item" = r,

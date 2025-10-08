@@ -11,6 +11,7 @@ table 5079278 "BET FN Branch Ranking Lines"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Branch Ranking Lines" = rm;
 
     fields

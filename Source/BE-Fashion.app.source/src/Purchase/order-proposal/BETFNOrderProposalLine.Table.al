@@ -11,6 +11,7 @@ table 5232711 "BET FN Order Proposal Line"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Order Proposal Line" = rmd;
 
     fields

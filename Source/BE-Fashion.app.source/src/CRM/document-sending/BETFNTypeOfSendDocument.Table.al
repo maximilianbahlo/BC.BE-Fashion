@@ -10,6 +10,7 @@ table 5079430 "BET FN Type Of Send Document"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

@@ -5,6 +5,7 @@ table 5079387 "BET FN Item Variant Structure"
     TableType = Temporary;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

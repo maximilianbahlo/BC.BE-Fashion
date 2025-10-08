@@ -11,6 +11,7 @@ table 5079417 "BET FN Correction Entry Item"
     DrillDownPageId = "BET FN Correction Entry Item";
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

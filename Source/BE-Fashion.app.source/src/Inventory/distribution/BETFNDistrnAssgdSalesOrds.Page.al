@@ -113,7 +113,6 @@ page 5079296 "BET FN Distrn Assgd Sales Ords"
                 }
                 field(Status; Rec.Status)
                 {
-                    ToolTip = 'Specifies the Status.';
                     Importance = Promoted;
                 }
             }

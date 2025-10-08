@@ -8,6 +8,7 @@ table 5594091 "BET FN Deficiency Line"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Deficiency Header" = r;
 
     fields

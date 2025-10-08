@@ -11,6 +11,7 @@ table 5138708 "BET FN Collection Header"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Collection Delivery Tms" = rd,
                       tabledata "BET FN Collection Header" = r,
                       tabledata "BET FN Collection Line" = rd,

@@ -10,6 +10,7 @@ table 5079263 "BET FN Posting Order Cor Ent"
     DrillDownPageId = "BET FN Order Correction Entrs";
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

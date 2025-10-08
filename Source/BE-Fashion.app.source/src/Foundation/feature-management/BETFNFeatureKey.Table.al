@@ -10,6 +10,7 @@ table 5079372 "BET FN Feature Key"
     DrillDownPageId = "BET FN Feature Management";
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

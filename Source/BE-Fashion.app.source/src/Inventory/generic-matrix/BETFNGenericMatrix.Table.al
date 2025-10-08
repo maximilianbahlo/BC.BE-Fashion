@@ -9,6 +9,7 @@ table 5079295 "BET FN Generic Matrix"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

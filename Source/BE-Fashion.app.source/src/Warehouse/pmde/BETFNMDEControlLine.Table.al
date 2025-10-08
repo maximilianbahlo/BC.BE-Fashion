@@ -8,6 +8,7 @@ table 5407684 "BET FN MDE Control Line"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

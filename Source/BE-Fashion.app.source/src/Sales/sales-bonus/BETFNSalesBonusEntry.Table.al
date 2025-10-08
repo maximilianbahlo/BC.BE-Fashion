@@ -11,6 +11,7 @@ table 5079349 "BET FN Sales Bonus Entry"
     DrillDownPageId = "BET FN Sales Bonus Entries";
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

@@ -10,6 +10,7 @@ table 5407655 "BET FN Posted Logistic Cor Hdr"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Posted Logistic Cor Ln" = rd;
 
     fields

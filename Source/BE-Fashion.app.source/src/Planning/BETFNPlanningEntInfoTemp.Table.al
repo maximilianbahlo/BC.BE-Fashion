@@ -7,6 +7,7 @@ table 5138653 "BET FN Planning Ent Info Temp"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

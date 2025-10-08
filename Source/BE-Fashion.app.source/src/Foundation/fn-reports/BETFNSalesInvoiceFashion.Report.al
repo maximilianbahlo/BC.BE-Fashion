@@ -2159,7 +2159,9 @@ report 5079401 "BET FN Sales Invoice Fashion"
 
                 trigger OnPreDataItem()
                 begin
+#pragma warning disable AL0432 // TODO - refactor 
                     NoOfLoops := Abs(NoOfCopies) + Cust."Invoice Copies" + 1;
+#pragma warning restore AL0432
                     if NoOfLoops <= 0 then
                         NoOfLoops := 1;
                     SetRange(Number, 1, NoOfLoops);

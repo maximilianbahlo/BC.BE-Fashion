@@ -10,6 +10,7 @@ table 5138711 "BET FN Collection Delivery Tms"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

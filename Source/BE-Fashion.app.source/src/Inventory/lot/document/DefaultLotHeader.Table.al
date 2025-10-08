@@ -16,6 +16,7 @@ table 5138725 "Default Lot Header"
     DrillDownPageId = "Default Lot List";
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "Default Lot Detail Line" = rd,
                       tabledata "Default Lot Header" = r,
                       tabledata "Default Lot Line" = rd,

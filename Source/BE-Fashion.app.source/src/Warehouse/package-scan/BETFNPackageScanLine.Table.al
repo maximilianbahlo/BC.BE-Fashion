@@ -8,6 +8,7 @@ table 5079299 "BET FN Package Scan Line"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

@@ -11,6 +11,7 @@ table 5232609 "BET FN Control Line"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Control Line Co Setup" = r,
                       tabledata "BET FN Control Line" = rimd,
                       tabledata "BET FN EDI Export Handler" = r,

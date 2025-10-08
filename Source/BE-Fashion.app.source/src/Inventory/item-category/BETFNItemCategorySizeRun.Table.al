@@ -12,6 +12,7 @@ table 5079209 "BET FN Item Category Size Run"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

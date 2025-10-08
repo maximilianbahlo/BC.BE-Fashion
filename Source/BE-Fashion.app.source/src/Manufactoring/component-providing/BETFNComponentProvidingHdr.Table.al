@@ -11,6 +11,7 @@ table 5407832 "BET FN Component Providing Hdr"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Component Providing Ln" = rmd,
                       tabledata "BET FN Providing Setup" = r,
                       tabledata "Vendor" = r;

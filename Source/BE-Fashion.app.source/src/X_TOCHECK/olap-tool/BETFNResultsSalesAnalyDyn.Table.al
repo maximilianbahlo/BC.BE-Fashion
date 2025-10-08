@@ -9,6 +9,7 @@ table 5407615 "BET FN Results Sales Analy Dyn"
     Access = Public;
 
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

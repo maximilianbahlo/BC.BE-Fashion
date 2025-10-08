@@ -11,6 +11,7 @@ table 5138683 "BET FN Property Definition"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

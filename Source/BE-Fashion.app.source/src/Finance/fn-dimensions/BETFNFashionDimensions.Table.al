@@ -11,6 +11,7 @@ table 5079367 "BET FN Fashion Dimensions"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Fashion Dimensions" = r,
                       tabledata "BET FN Fashion Setup" = r,
                       tabledata "Business Unit" = r,

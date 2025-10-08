@@ -12,6 +12,7 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
     DrillDownPageId = "BET FN Model Proc Tmplt Ln";
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Model Proc Tmplt Ln" = r,
                       tabledata "BET FN Model Procedure Tasks" = r,
                       tabledata "BET FN Sample Type" = r;

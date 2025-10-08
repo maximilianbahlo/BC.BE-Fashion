@@ -10,6 +10,7 @@ table 5079406 "BET FN Shipment Date"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Shipment Date" = r;
 
     fields

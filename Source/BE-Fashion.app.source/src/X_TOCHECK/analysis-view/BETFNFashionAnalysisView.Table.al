@@ -8,6 +8,7 @@ table 5079342 "BET FN Fashion Analysis View"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "Analysis View Filter" = rd,
                       tabledata "BET FN Fashion Analy View Ent" = rmid,
                       tabledata "Dimension" = r,

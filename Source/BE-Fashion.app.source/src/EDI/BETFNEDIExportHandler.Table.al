@@ -11,6 +11,7 @@ table 5407710 "BET FN EDI Export Handler"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN EDI Export Handler" = r;
 
     fields

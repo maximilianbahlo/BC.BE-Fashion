@@ -346,7 +346,9 @@ report 5079408 "BET FN Whse Shpt Dlvy Info FN"
 
                 trigger OnPreDataItem()
                 begin
+#pragma warning disable AL0432 // TODO - refactor 
                     NoOfLoops := Abs(NoOfCopies) + Cust."Invoice Copies" + 1;
+#pragma warning restore AL0432
                     if NoOfLoops <= 0 then
                         NoOfLoops := 1;
                     CopyText := '';

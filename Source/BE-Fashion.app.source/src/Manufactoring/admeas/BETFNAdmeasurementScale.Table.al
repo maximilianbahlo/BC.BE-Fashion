@@ -13,6 +13,7 @@ table 5138689 "BET FN Admeasurement Scale"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Admeasurement Scale" = rmi,
                       tabledata "BET FN Admeasurement Scale Ln" = rmid,
                       tabledata "BET FN Admeasurement Scale Txt" = rid,

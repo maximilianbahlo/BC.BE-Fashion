@@ -11,6 +11,7 @@ table 5079218 "BET FN Statistic Colour"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

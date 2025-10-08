@@ -9,6 +9,7 @@ table 5594119 "BET FN Restacking Col. To-Loc."
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Size Runs Total" = r,
                       tabledata "Item" = r;
 

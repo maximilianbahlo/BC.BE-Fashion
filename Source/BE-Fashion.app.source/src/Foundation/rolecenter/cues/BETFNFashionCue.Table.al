@@ -9,6 +9,7 @@ table 5232580 "BET FN Fashion Cue"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

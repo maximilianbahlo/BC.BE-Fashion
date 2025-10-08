@@ -4,6 +4,7 @@ table 5079453 "BET FN Cons. Cleanup Entry"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     LookupPageId = "BET FN Cons. Cleanup Entries";
     DrillDownPageId = "BET FN Cons. Cleanup Entries";
 

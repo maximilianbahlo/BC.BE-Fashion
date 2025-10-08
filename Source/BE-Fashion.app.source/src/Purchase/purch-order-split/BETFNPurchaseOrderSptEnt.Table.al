@@ -8,6 +8,7 @@ table 5407652 "BET FN Purchase Order Spt Ent"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

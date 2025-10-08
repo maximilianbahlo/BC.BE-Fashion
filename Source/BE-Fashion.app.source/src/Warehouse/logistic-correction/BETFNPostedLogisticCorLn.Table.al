@@ -9,6 +9,7 @@ table 5407656 "BET FN Posted Logistic Cor Ln"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "Bin" = r,
                       tabledata "Item Journal Line" = r;
 

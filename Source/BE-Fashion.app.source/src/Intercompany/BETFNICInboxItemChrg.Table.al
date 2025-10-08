@@ -8,6 +8,7 @@ table 5079303 "BET FN IC Inbox Item Chrg"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

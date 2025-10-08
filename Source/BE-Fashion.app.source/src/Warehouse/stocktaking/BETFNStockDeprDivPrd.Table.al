@@ -12,6 +12,7 @@ table 5079354 "BET FN Stock Depr Div Prd"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Season" = r,
                       tabledata "BET FN Stock Depr Age Group" = r,
                       tabledata "BET FN Stock Depr Div" = r,

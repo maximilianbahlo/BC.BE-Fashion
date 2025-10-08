@@ -9,6 +9,7 @@ table 5407835 "BET FN Posted Purchase Comp Ln"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

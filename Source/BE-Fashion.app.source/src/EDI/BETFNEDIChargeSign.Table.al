@@ -10,6 +10,7 @@ table 5407725 "BET FN EDI Charge Sign"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN EDI Charge Sign" = r;
 
     fields

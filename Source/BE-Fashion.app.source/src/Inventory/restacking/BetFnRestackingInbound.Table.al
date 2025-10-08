@@ -9,6 +9,7 @@ table 5594117 "BET FN Restacking Inbound"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Restacking Inbound" = rmd,
                       tabledata "BET FN Restacking Scan Request" = r,
                       tabledata "Item" = r;

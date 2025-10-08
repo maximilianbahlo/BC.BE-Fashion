@@ -4,6 +4,7 @@ table 5079344 "BET FN Item Ledger Entry Temp"
     TableType = Temporary;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

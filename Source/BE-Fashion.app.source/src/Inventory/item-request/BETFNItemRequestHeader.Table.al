@@ -10,6 +10,7 @@ table 5079283 "BET FN Item Request Header"
     LookupPageId = "BET FN Item Requests";
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Item Request Line" = rmd,
                       tabledata "BET FN Item Request Setup" = r,
                       tabledata "BET FN Trans Order Rejection" = rd,

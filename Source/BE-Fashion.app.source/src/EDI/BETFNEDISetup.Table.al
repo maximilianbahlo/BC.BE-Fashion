@@ -8,6 +8,7 @@ table 5079440 "BET FN EDI Setup"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

@@ -9,6 +9,7 @@ table 5594111 "BET FN Restacking Header"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Fashion Setup" = r,
                       tabledata "BET FN Restacking Col. To-Loc." = rd,
                       tabledata "BET FN Restacking From-Loc." = rd,

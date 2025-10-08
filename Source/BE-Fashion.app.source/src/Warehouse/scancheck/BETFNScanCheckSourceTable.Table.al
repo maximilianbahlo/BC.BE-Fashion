@@ -10,6 +10,7 @@ table 5407680 "BET FN Scan Check Source Table"
     DrillDownPageId = "BET FN Scan Check Source Tabs";
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

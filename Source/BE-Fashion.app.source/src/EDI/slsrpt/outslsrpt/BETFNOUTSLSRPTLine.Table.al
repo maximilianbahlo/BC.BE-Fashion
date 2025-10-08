@@ -9,6 +9,7 @@ table 5079463 "BET FN OUT SLSRPT Line"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

@@ -9,6 +9,7 @@ table 5079219 "BET FN Event Subscription Buf"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Event Subscription Buf" = r,
                       tabledata "Event Subscription" = r;
 

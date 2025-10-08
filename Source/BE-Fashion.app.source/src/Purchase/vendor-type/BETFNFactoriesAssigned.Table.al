@@ -11,6 +11,7 @@ table 5407728 "BET FN Factories Assigned"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "Vendor" = r;
 
     fields

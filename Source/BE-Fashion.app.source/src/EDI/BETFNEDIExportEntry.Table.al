@@ -11,6 +11,7 @@ table 5407709 "BET FN EDI Export Entry"
     DrillDownPageId = "BET FN OUT SLSRPT Entries";
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

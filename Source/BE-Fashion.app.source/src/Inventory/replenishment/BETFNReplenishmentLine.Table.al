@@ -11,6 +11,7 @@ table 5079397 "BET FN Replenishment Line"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN NOS Sales Ent To Rplnsh" = rm;
 
     fields

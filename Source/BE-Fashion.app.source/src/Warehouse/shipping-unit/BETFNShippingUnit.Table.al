@@ -10,6 +10,7 @@ table 5407698 "BET FN Shipping Unit"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

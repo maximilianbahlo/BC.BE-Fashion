@@ -10,6 +10,7 @@ table 5079306 "BET FN Whole Sale Availability"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

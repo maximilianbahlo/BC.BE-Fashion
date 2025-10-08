@@ -11,6 +11,7 @@ table 5407643 "BET FN BI Test Tool Parameter"
     DrillDownPageId = "BET FN BI Test Tool List";
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions =
         tabledata "BET FN BI Test Tool Parameter" = R,
         tabledata "BET FN BI Test Tool Results" = RD;

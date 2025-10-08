@@ -10,6 +10,7 @@ table 5079315 "BET FN Inventory Matrix"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

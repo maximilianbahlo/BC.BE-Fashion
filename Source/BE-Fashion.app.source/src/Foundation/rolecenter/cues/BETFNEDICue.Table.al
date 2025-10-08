@@ -9,6 +9,7 @@ table 5079491 "BET FN EDI Cue"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

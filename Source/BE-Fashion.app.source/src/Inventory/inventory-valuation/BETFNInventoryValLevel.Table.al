@@ -12,6 +12,7 @@ table 5594082 "BET FN Inventory Val. Level"
     DrillDownPageId = "BET FN Inventory Val. Levels";
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

@@ -11,6 +11,7 @@ table 5138706 "BET FN Material Classification"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

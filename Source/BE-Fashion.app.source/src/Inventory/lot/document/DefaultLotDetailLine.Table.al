@@ -6,6 +6,7 @@ table 5232560 "Default Lot Detail Line"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Sizes Assigned" = r;
 
     fields

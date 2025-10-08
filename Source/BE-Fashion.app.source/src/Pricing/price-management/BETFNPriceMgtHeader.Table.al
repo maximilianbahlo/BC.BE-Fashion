@@ -11,6 +11,7 @@ table 5079251 "BET FN Price Mgt Header"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Fashion Setup" = r,
                       tabledata "BET FN Price Mgt Detail Line" = rm,
                       tabledata "BET FN Price Mgt Line" = rmd,

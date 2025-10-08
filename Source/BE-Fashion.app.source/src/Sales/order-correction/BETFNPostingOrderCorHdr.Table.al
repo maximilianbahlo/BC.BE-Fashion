@@ -10,6 +10,7 @@ table 5079308 "BET FN Posting Order Cor Hdr"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Posting Order Cor Ln" = rd;
 
     fields

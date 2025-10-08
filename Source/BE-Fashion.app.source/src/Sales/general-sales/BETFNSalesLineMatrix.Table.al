@@ -11,6 +11,7 @@ table 5079331 "BET FN Sales Line Matrix"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     ObsoleteState = Pending;
     ObsoleteReason = '#39901 Pending removal - Use table "BET FN Matrix Buffer" (will be removed in version 29.0)';
     ObsoleteTag = '26.5';

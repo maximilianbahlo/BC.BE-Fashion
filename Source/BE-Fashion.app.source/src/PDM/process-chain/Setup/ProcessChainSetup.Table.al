@@ -6,6 +6,7 @@ table 5138723 "Process Chain Setup"
     DataClassification = CustomerContent;
     Access = Internal;
     Extensible = false;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

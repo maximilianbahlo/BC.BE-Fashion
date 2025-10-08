@@ -10,6 +10,7 @@ table 5138688 "BET FN Process Chain Header"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Fashion Setup" = r,
                       tabledata "BET FN Model Proc Tmplt Ln" = r,
                       tabledata "BET FN Model Procedure Line" = rmid,

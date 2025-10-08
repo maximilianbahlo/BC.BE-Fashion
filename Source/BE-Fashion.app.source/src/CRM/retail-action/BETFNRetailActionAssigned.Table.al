@@ -12,6 +12,7 @@ table 5079257 "BET FN Retail Action Assigned"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Retail Action Assigned" = r,
                       tabledata "Price List Header" = rm,
                       tabledata "Price List Line" = r;

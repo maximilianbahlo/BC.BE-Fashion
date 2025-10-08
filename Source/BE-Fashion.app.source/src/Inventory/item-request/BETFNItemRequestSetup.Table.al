@@ -4,6 +4,7 @@ table 5079288 "BET FN Item Request Setup"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

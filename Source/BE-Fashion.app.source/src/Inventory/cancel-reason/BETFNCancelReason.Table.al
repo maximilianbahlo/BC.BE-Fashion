@@ -10,6 +10,7 @@ table 5079404 "BET FN Cancel Reason"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

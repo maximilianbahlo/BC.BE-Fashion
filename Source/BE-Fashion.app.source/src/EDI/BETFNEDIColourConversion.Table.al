@@ -11,6 +11,7 @@ table 5079445 "BET FN EDI Colour Conversion"
     DrillDownPageId = "BET FN EDI Colour Conversion";
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

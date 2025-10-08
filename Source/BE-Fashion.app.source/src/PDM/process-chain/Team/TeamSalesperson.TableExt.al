@@ -14,6 +14,7 @@ tableextension 5079216 "Team Salesperson" extends "Team Salesperson"
             ToolTip = 'Sign a Team as a Process Chain Team.';
             Editable = false;
             DataClassification = CustomerContent;
+            AllowInCustomizations = AsReadOnly;
         }
     }
 }

@@ -10,6 +10,7 @@ table 5138684 "BET FN Property Text Header"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Property Text Line" = rd;
 
     fields

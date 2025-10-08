@@ -5,6 +5,7 @@ table 5079392 "BET FN Sales Cancel Entry"
     DrillDownPageId = "BET FN Sales Cancel Entries";
     DataClassification = CustomerContent;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Access = Internal;
 
     fields

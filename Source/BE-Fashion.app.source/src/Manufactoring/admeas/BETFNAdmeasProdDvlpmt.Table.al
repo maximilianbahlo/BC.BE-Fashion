@@ -15,6 +15,7 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Admeas Prod Dvlpmt" = rmi,
                       tabledata "BET FN Admeas Prod Dvlpmt Ln" = rmid,
                       tabledata "BET FN Admeas Prod Dvlpmt Txt" = rd,

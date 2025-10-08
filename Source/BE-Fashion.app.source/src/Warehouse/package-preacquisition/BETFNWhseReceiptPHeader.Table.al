@@ -6,6 +6,7 @@ table 5581076 "BET FN Whse. Receipt P. Header"
     LookupPageId = "BET FN Whse. Receipt Packages";
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

@@ -11,6 +11,7 @@ table 5138704 "BET FN Material Season Colours"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

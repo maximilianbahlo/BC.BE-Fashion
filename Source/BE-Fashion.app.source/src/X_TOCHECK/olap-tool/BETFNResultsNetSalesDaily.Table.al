@@ -10,6 +10,7 @@ table 5407663 "BET FN Results Net Sales Daily"
     Access = Public;
 
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

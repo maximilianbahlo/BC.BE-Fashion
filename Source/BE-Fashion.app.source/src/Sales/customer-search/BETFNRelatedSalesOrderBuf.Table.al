@@ -9,6 +9,7 @@ table 5407522 "BET FN Related Sales Order Buf"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

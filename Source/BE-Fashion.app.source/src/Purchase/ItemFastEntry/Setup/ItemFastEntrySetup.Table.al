@@ -7,6 +7,7 @@ table 5079393 "Item Fast Entry Setup"
     Access = Public;
     DataClassification = CustomerContent;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Caption = 'Item Fast Entry Setup';
 
     fields

@@ -14,6 +14,7 @@ table 5407644 "BET FN BI Test Tool Results"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

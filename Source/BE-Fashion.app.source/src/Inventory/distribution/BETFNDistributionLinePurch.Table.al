@@ -12,6 +12,7 @@ table 5079310 "BET FN Distribution Line Purch"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Distribution Hdr Purch" = r,
                       tabledata "BET FN Distribution Line Purch" = r;
 

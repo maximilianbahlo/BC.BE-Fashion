@@ -9,6 +9,7 @@ table 5232582 "BET FN PDM Cue"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

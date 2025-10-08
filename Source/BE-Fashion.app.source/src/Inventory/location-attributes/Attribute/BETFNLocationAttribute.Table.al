@@ -8,6 +8,7 @@
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Loc Attr Translation" = rd,
                       tabledata "BET FN Location Attribute" = r,
                       tabledata "BET FN Loc Attr Val Trans" = rd,

@@ -8,6 +8,7 @@ table 5232651 "BET FN BE Warehouse Cue"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     ObsoleteState = Pending;
     ObsoleteReason = '#38399 Pending removal - Cue is not used in any Role Center (will be removed on version 29)';
     ObsoleteTag = '26.1';

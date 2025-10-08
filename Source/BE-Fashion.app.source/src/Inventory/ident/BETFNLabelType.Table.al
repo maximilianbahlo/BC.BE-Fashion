@@ -12,6 +12,7 @@ table 5079245 "BET FN Label Type"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

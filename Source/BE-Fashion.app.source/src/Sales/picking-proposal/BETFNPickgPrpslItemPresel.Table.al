@@ -11,6 +11,7 @@ table 5232725 "BET FN Pickg Prpsl Item Presel"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Colours Assigned" = r,
                       tabledata "BET FN Pickg Prpsl Item Presel" = r,
                       tabledata "BET FN Size Runs Assigned" = r,

@@ -9,6 +9,7 @@ table 5138652 "BET FN Planning Statistic"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Fashion Setup" = r,
                       tabledata "Contact" = r,
                       tabledata "Customer" = r,

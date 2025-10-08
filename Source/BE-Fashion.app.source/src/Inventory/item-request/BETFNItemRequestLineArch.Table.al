@@ -4,6 +4,7 @@ table 5079290 "BET FN Item Request Line Arch"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

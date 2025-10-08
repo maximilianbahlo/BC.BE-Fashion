@@ -8,6 +8,7 @@ table 5079383 "BET FN Curr Plan Purch Withdr"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN CurrPlanPurchWithdr Ent" = rd;
 
     fields

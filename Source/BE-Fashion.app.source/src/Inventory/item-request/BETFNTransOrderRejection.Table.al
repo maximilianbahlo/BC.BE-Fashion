@@ -10,6 +10,7 @@ table 5079294 "BET FN Trans Order Rejection"
     LookupPageId = "BET FN Trans Order Rejections";
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

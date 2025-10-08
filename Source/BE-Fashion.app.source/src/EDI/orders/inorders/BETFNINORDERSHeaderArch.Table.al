@@ -12,6 +12,7 @@ table 5407722 "BET FN IN ORDERS Header Arch"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN EDI Setup" = r,
                       tabledata "BET FN IN ORDERS Line Archive2" = rd;
 

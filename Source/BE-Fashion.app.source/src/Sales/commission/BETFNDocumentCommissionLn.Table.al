@@ -11,6 +11,7 @@ table 5079336 "BET FN Document Commission Ln"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "User" = r;
 
     fields

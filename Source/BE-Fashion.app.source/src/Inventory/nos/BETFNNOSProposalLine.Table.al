@@ -11,6 +11,7 @@ table 5079375 "BET FN NOS Proposal Line"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Lot Line" = r,
                       tabledata "BET FN NOS Proposal Header" = r,
                       tabledata "BET FN NOS Proposal Line" = r,

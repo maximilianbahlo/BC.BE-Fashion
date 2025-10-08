@@ -10,6 +10,7 @@ table 5594081 "BET FN Inventory Val. Line"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Inventory Val. Header" = r,
                       tabledata "Item" = r,
                       tabledata "Item Variant" = r;

@@ -17,6 +17,7 @@ table 5079447 "Process Chain Hdr"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions =
         tabledata "Company Information" = r,
         tabledata "Process Chain Ln" = rd,

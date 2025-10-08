@@ -8,6 +8,7 @@ table 5079401 "BET FN Print Matrix Cntr Ent"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

@@ -9,6 +9,7 @@ table 5232581 "BET FN Logistician Cue"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

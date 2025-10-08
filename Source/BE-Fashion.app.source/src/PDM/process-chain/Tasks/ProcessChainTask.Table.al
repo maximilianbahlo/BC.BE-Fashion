@@ -15,6 +15,7 @@ table 5079436 "Process Chain Task"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "Process Chain Templ Ln" = r;
 
     fields

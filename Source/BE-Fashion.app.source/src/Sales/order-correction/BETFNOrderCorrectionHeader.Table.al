@@ -10,6 +10,7 @@ table 5079261 "BET FN Order Correction Header"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Fashion Setup" = r,
                       tabledata "BET FN Order Correction Header" = r,
                       tabledata "BET FN Order Correction Line" = rmd;

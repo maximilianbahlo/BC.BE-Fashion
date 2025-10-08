@@ -10,6 +10,7 @@ table 5079298 "BET FN Package Scan Header"
     DrillDownPageId = "BET FN Package Scans";
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Fashion Setup" = r,
                       tabledata "BET FN Package Scan Line" = rd;
 

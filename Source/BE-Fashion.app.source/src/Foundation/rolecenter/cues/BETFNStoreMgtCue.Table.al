@@ -8,6 +8,7 @@ table 5079234 "BET FN Store Mgt Cue"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

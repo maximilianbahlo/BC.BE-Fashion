@@ -11,6 +11,7 @@ table 5138696 "BET FN Admeas Col Tmplt Ln"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Sample Type" = r;
 
     fields

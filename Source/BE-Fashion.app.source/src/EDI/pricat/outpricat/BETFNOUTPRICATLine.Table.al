@@ -11,6 +11,7 @@ table 5079455 "BET FN OUT PRICAT Line"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

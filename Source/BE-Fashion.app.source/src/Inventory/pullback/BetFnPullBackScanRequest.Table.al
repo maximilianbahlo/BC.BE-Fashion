@@ -9,6 +9,7 @@ table 5594104 "BET FN Pull Back Scan Request"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

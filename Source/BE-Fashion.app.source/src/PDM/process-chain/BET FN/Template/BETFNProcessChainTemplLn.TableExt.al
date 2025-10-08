@@ -10,6 +10,7 @@ tableextension 5079225 "BET FN Process Chain Templ Ln" extends "Process Chain Te
         {
             Caption = 'Sample Type';
             DataClassification = CustomerContent;
+            AllowInCustomizations = AsReadOnly;
             TableRelation = if ("Receiver Type" = const("Vendor Purchase Order")) "BET FN Sample Type" where("Sample Order Type" = const(Purchase))
             else
             if ("Receiver Type" = const("Customer Sales Order")) "BET FN Sample Type" where("Sample Order Type" = const(Sale));

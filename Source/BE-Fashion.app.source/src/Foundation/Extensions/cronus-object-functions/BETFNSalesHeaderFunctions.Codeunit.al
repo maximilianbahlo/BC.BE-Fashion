@@ -867,7 +867,9 @@ codeunit 5079400 "BET FN Sales Header Functions"
     procedure SetInvoiceSettingsFromCustomer(var SalesHeader_PT: Record "Sales Header"; Customer_PT: Record Customer)
     begin
         // Set "Invoice Copies" #deprecated
+#pragma warning disable AL0432 // TODO - refactor 
         SalesHeader_PT."BET FN Invoice Copies" := Customer_PT."Invoice Copies";
+#pragma warning restore AL0432
     end;
 
     /// <summary>

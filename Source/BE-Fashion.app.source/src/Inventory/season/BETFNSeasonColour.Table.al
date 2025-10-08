@@ -11,6 +11,7 @@ table 5079405 "BET FN Season Colour"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

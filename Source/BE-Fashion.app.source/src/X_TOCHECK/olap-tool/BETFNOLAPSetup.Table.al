@@ -10,6 +10,7 @@ table 5407609 "BET FN OLAP Setup"
     DrillDownPageId = "BET FN OLAP Setup List";
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

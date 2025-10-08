@@ -10,6 +10,7 @@ table 5138686 "BET FN Property Template"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

@@ -9,6 +9,7 @@ table 5079284 "BET FN Item Request Line"
     DrillDownPageId = "BET FN Rejected Items";
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Colours Assigned" = r,
                       tabledata "BET FN Item Request Header" = r,
                       tabledata "BET FN Size Runs Assigned" = r,

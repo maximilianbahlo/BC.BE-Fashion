@@ -8,6 +8,7 @@ table 5079254 "BET FN Order Correction Buffer"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

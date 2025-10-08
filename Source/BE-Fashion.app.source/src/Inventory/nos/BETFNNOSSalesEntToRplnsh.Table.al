@@ -13,6 +13,7 @@ table 5079398 "BET FN NOS Sales Ent To Rplnsh"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

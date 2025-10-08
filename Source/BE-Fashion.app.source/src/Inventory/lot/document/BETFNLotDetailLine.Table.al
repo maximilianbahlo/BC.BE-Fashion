@@ -10,6 +10,7 @@ table 5079210 "BET FN Lot Detail Line"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Lot Detail Line" = rm,
                       tabledata "Item Variant" = r;
 

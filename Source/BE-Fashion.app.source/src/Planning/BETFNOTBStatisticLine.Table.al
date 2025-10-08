@@ -8,6 +8,7 @@ table 5138635 "BET FN OTB Statistic Line"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

@@ -11,6 +11,7 @@ table 5079311 "BET FN Distribution Hdr Purch"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Colours Assigned" = r,
                       tabledata "BET FN Distribution Entry" = rd,
                       tabledata "BET FN Distribution Hdr Purch" = r,

@@ -8,6 +8,7 @@ table 5079482 "BET FN IN DESADV Line"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

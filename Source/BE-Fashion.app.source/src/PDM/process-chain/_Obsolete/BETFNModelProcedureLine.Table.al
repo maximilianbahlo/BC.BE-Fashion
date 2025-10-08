@@ -10,6 +10,7 @@ table 5138678 "BET FN Model Procedure Line"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Colours Assigned" = r,
                       tabledata "BET FN Model Proc Tmplt Ln" = r,
                       tabledata "BET FN Model Procedure Line" = rmid,

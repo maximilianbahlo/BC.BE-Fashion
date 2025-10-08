@@ -11,6 +11,7 @@ table 5079348 "BET FN Sales Bonus Item"
     DrillDownPageId = "BET FN Sales Bonus Item";
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "Item Variant" = r;
 
     fields

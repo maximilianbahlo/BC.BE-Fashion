@@ -10,6 +10,7 @@ table 5138668 "BET FN Calculation Tmplt Hdr"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Calculation Template Ln" = rd,
                       tabledata "BET FN Colour" = r,
                       tabledata "BET FN Material" = r,

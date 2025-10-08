@@ -9,6 +9,7 @@ table 5079304 "BET FN Mobile Item Info"
     Caption = 'Item Information';
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

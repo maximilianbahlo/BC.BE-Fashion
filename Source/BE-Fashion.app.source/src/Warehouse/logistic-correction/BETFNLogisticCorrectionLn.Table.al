@@ -8,6 +8,7 @@ table 5407654 "BET FN Logistic Correction Ln"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Colours Assigned" = r,
                       tabledata "BET FN Logistic Correction Hdr" = r,
                       tabledata "BET FN Size Runs Assigned" = r,

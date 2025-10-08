@@ -12,6 +12,7 @@ table 5407682 "BET FN Picking Carriage Header"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

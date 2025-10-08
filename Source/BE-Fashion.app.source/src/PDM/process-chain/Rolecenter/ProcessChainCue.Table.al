@@ -7,6 +7,7 @@ table 5138715 "Process Chain Cue"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

@@ -10,6 +10,7 @@ table 5079267 "BET FN Customer Group"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

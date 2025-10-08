@@ -6,6 +6,7 @@
     LookupPageId = "BET FN Whse. Rcpt. Fr. Lists";
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Package Pre. Setup" = r,
                       tabledata "BET FN Whse. Rcpt. Freight L." = rd,
                       tabledata "User Setup" = r,

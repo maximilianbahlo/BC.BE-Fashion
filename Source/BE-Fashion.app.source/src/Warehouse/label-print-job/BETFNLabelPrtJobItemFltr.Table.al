@@ -8,6 +8,7 @@ table 5079323 "BET FN Label Prt Job Item Fltr"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

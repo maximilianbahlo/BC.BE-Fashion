@@ -8,6 +8,7 @@ table 5079442 "BET FN EDI File Browser"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

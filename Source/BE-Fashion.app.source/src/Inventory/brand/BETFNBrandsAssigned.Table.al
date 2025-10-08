@@ -11,6 +11,7 @@ table 5079227 "BET FN Brands Assigned"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

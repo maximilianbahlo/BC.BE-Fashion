@@ -11,6 +11,7 @@ table 5138681 "BET FN Material"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Material Description" = rd;
 
     fields

@@ -11,6 +11,7 @@ table 5079224 "BET FN Division"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

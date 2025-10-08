@@ -11,6 +11,7 @@ table 5079241 "BET FN Price Classification"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Price Class Rngs" = rd;
 
     fields

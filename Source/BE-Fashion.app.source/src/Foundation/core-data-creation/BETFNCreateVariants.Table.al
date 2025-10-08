@@ -11,6 +11,7 @@ table 5079203 "BET FN Create Variants"
     DrillDownPageId = "BET FN Create Variants View";
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

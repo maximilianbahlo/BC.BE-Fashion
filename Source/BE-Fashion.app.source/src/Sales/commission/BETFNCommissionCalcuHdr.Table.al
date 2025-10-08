@@ -12,6 +12,7 @@ table 5079327 "BET FN Commission Calcu Hdr"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Agent" = r,
                       tabledata "BET FN Commission Calcu Ln" = rmd,
                       tabledata "BET FN Commission Setup" = r,

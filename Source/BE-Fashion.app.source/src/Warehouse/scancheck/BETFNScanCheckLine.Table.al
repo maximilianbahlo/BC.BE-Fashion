@@ -10,6 +10,7 @@ table 5407679 "BET FN Scan Check Line"
     DrillDownPageId = "BET FN MDE Whse Rec Scan Stat";
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Colours Assigned" = r,
                       tabledata "BET FN Scan Check Line" = rm,
                       tabledata "Item" = r,

@@ -12,6 +12,7 @@ table 5079247 "BET FN Gratification Header"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Fashion Setup" = r,
                       tabledata "BET FN Gratification Dtl Lns" = rd,
                       tabledata "BET FN Gratification Header" = r,

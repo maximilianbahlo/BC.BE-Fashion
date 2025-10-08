@@ -6,6 +6,7 @@ table 5079369 "BET FN Post Consumptions"
     DrillDownPageId = "BET FN Post Consumptions";
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

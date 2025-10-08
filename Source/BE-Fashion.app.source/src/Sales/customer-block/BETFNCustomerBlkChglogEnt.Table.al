@@ -10,6 +10,7 @@ table 5138722 "BET FN Customer Blk Chglog Ent"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Customer Blk Chglog Ent" = r;
 
     fields

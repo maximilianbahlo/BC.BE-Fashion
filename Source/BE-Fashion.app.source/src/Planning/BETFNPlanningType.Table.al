@@ -10,6 +10,7 @@ table 5138648 "BET FN Planning Type"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Planning Level" = r;
 
     fields

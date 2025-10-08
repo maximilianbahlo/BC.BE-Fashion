@@ -21,6 +21,7 @@ table 5079211 "BET FN Lot Header"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Fashion Setup" = r,
                       tabledata "BET FN Lot Detail Line" = rd,
                       tabledata "BET FN Lot Header" = rm,

@@ -10,6 +10,7 @@ table 5232611 "BET FN Notif Temp Rcpt Assgd"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

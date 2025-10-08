@@ -10,6 +10,7 @@ table 5407681 "BET FN Advc Info Buffer MDE"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

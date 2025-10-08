@@ -13,6 +13,7 @@ tableextension 5079217 "Process Chain Salesp/Purchaser" extends "Salesperson/Pur
             Caption = 'Process Chain Person';
             ToolTip = 'Sign a Salesperson/Purchaser additional as a Process Chain Person.';
             DataClassification = CustomerContent;
+            AllowInCustomizations = AsReadOnly;
         }
     }
 }

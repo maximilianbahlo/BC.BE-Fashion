@@ -10,6 +10,7 @@ table 5079312 "BET FN Shop Classification"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

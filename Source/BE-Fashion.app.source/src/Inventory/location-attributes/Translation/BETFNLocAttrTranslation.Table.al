@@ -6,6 +6,7 @@ table 5079273 "BET FN Loc Attr Translation"
     DrillDownPageId = "BET FN Loc Attr Translations";
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

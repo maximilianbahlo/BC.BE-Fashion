@@ -11,6 +11,7 @@ table 5138642 "BET FN Planning Document"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Financial Year" = r,
                       tabledata "BET FN Planning Doc Lvl Buf" = rd,
                       tabledata "BET FN Planning Document" = r,

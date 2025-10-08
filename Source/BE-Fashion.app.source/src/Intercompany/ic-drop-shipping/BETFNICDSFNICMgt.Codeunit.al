@@ -49,7 +49,7 @@
     procedure CheckIfInboxTransIsSalesReturnOrder(var ICInboxTransaction: Record "IC Inbox Transaction"): Boolean
     begin
         exit((ICInboxTransaction."Document Type" = ICInboxTransaction."Document Type"::"Return Order") and
-            (ICInboxTransaction."Source Type" = ICInboxTransaction."Source Type"::"Sales Document") and
+            (ICInboxTransaction."IC Source Type" = ICInboxTransaction."IC Source Type"::"Sales Document") and
             (ICInboxTransaction."Line Action" = ICInboxTransaction."Line Action"::Accept));
     end;
 
@@ -351,7 +351,7 @@
     procedure CheckIfInboxTransIsReturnReceipt(var ICInboxTransaction: Record "IC Inbox Transaction"): Boolean
     begin
         exit((ICInboxTransaction."Document Type" = ICInboxTransaction."Document Type"::"BET FN ICDS Return Receipt") and
-            (ICInboxTransaction."Source Type" = ICInboxTransaction."Source Type"::"Purchase Document") and
+            (ICInboxTransaction."IC Source Type" = ICInboxTransaction."IC Source Type"::"Purchase Document") and
             (ICInboxTransaction."Line Action" = ICInboxTransaction."Line Action"::Accept));
     end;
 
@@ -533,7 +533,7 @@
                     ICInboxTransaction.SetRange("IC Partner Code", ICPartner.Code);
                     ICInboxTransaction.SetRange("Transaction Source", ICInboxTransaction."Transaction Source"::"Created by Partner");
                     ICInboxTransaction.SetRange("Document Type", ICInboxTransaction."Document Type"::Invoice);
-                    ICInboxTransaction.SetRange("Source Type", ICInboxTransaction."Source Type"::"Purchase Document");
+                    ICInboxTransaction.SetRange("IC Source Type", ICInboxTransaction."IC Source Type"::"Purchase Document");
                     ICInboxTransaction.SetRange("Document No.", TempSalesInvoiceHeaderT."No.");
                     ICInboxTransaction.SetRange("BET FN Park", true);
                     if ICInboxTransaction.FindSet(true) then
@@ -602,7 +602,7 @@
                 ICInboxTransaction.SetRange("IC Partner Code", ICSetup."IC Partner Code");
                 ICInboxTransaction.SetRange("Transaction Source", ICInboxTransaction."Transaction Source"::"Created by Partner");
                 ICInboxTransaction.SetRange("Document Type", ICInboxTransaction."Document Type"::"BET FN Posted Shipment/Receipt");
-                ICInboxTransaction.SetRange("Source Type", ICInboxTransaction."Source Type"::"Purchase Document");
+                ICInboxTransaction.SetRange("IC Source Type", ICInboxTransaction."IC Source Type"::"Purchase Document");
                 ICInboxTransaction.SetRange("Document No.", TempSalesShipmentHeaderT."No.");
                 ICInboxTransaction.SetFilter("Transaction No.", '<>%1', ICTransactionNo);
 

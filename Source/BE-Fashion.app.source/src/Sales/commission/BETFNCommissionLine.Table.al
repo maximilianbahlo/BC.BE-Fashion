@@ -12,6 +12,7 @@ table 5079325 "BET FN Commission Line"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     ObsoleteState = Pending;
     ObsoleteReason = '#35780: Change in Primary KeyThe table "BET FN Commission Line" is no longer used. Use the "BET FN Commission Line 2" table instead.';

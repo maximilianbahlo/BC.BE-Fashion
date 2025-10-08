@@ -14,6 +14,7 @@ table 5079212 "BET FN Lot Line"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

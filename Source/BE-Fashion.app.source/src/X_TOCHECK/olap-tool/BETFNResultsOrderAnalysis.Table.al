@@ -10,6 +10,7 @@ table 5407657 "BET FN Results Order Analysis"
     Access = Public;
 
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

@@ -10,6 +10,7 @@ table 5407596 "BET FN Quality Check Criteria"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

@@ -11,6 +11,7 @@ table 5138719 "BET FN Attachment Type"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Fashion Doc Typ Assgd" = r;
 
     fields

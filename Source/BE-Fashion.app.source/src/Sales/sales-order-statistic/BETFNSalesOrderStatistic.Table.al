@@ -9,6 +9,7 @@ table 5079411 "BET FN Sales Order Statistic"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Sales Order Statistic" = rid,
                       tabledata "Sales Header" = r,
                       tabledata "Warehouse Shipment Line" = r;

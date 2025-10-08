@@ -11,6 +11,7 @@ table 5079475 "BET FN IN INVOIC Header"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN EDI Setup" = r,
                       tabledata "BET FN IN INVOIC Header Ext" = rd,
                       tabledata "BET FN IN INVOIC Line" = rd;

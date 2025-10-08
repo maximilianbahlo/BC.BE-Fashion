@@ -12,6 +12,7 @@ table 5079386 "Item Fast Entry Item"
     Caption = 'Item Fast Entry Item';
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     DataCaptionFields = "Vendor No.", "Brand Code", "Season Code";
 
     fields

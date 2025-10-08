@@ -9,6 +9,7 @@ table 5138726 "Default Lot Line"
     TableType = Temporary;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

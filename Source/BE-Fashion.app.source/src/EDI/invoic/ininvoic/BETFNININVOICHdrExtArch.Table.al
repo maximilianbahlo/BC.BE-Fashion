@@ -10,6 +10,7 @@ table 5079496 "BET FN IN INVOIC Hdr Ext Arch"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {

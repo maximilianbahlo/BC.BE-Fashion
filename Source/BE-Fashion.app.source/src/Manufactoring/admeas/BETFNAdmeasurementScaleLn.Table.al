@@ -11,6 +11,7 @@ table 5138690 "BET FN Admeasurement Scale Ln"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Admeasurement Scale" = r,
                       tabledata "BET FN Admeasurement Scale Ln" = r,
                       tabledata "Item" = r;

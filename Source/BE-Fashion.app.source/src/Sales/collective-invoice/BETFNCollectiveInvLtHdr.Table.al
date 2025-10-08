@@ -11,6 +11,7 @@ table 5407837 "BET FN Collective Inv Lt Hdr"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Collective Inv Lt Hdr" = r,
                       tabledata "BET FN Collective Inv Lt Ln" = rd,
                       tabledata "BET FN Fashion Setup" = r,
