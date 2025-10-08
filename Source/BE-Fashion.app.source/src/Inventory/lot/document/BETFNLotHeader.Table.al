@@ -343,6 +343,7 @@ table 5079211 "BET FN Lot Header"
     var
         PurchLine: Record "Purchase Line";
         SalesLine: Record "Sales Line";
+        IsHandled: Boolean;
         LotNoChangeNotAllowedErr: Label 'Change Lot No. %1 is not allowed because Orders exists for item %2', Comment = '%1 %2';
     begin
         PurchLine.SetRange(Type, PurchLine.Type::Item);
@@ -351,8 +352,10 @@ table 5079211 "BET FN Lot Header"
         SalesLine.SetRange(Type, SalesLine.Type::Item);
         SalesLine.SetRange("No.", "Item No.");
         SalesLine.SetRange("BET FN Lot Code", "Lot Code");
-        if not PurchLine.IsEmpty() or not SalesLine.IsEmpty() then
-            Error(LotNoChangeNotAllowedErr, "Lot Code", "Item No.");
+        OnBeforeModifyLotHeader(Rec, xRec, IsHandled);
+        if not IsHandled then
+            if not PurchLine.IsEmpty() or not SalesLine.IsEmpty() then
+                Error(LotNoChangeNotAllowedErr, "Lot Code", "Item No.");
     end;
 
     trigger OnRename()
@@ -705,6 +708,11 @@ table 5079211 "BET FN Lot Header"
             if not BETFNLotDetailLine.IsEmpty() then
                 Error(SizeRangeDeletionErr);
         end;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifyLotHeader(Rec: Record "BET FN Lot Header"; xRec: Record "BET FN Lot Header"; var IsHandled: Boolean)
+    begin
     end;
 }
 
