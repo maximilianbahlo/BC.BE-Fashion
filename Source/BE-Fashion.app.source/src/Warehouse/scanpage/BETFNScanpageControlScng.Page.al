@@ -1096,20 +1096,9 @@ page 5407509 "BET FN Scanpage Control Scng"
         this.ErrorMsg_G := ErrorMsg_P;
         if this.PlayScanErrorSound then
             CurrPage.BETADDSoundHandler.Play("BET ADD AudioType"::ErrorScan);
-
-        /*
-        case XXX."Whse. Shipm. Scan Error Sound" of
-          XXX."Whse. Shipm. Scan Error Sound"::"1"    : SystemSounds_L.Asterisk.Play();
-          XXX."Whse. Shipm. Scan Error Sound"::"2"        : SystemSounds_L.Beep.Play();
-          XXX."Whse. Shipm. Scan Error Sound"::"3" : SystemSounds_L.Exclamation.Play;
-          XXX."Whse. Shipm. Scan Error Sound"::"4"        : SystemSounds_L.Hand.Play();
-          XXX."Whse. Shipm. Scan Error Sound"::"5"    : SystemSounds_L.Question.Play();
-        else
-        */
         if this.HideMsgAndThrowErr_G then
             Error(this.ErrorMsg_G);  // needed for automatic testing
         while not ConfirmManagement.GetResponse(this.ErrorMsg_G, false) do;
-
     end;
 
     procedure SetHideMessageAndTrowErrorIfThereIsAny(NewHideMessage_P: Boolean)
