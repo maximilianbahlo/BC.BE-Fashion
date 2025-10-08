@@ -40,7 +40,13 @@
 			{
 				"file": "copilot/CopilotCommitMessageInstructions.yml"
 			}
-		]
+		],
+		 "todo-tree.general.tags": [
+        "EVENT",
+        "PERFORMANCE",
+        "REFACTOR",
+        "TODO"
+        ]
 		//#endregion
 	},
 	"folders": [
