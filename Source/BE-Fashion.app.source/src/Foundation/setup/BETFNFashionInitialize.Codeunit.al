@@ -533,6 +533,8 @@ codeunit 5079200 "BET FN Fashion Initialize"
         // Reklagrund in Verkaufsgutschrif & -reklamation
         BETFNHelpersSetup.EnableReturnReasonInSalesDocs();
 
+        BETFNHelpersSetup.EnableDirectUnitCostCheckInPurchDocument();
+
         // Reklagrund in Einkaufsgutschrif & -reklamation
         BETFNHelpersSetup.EnableReturnReasonInPurchaseDocs();
 
@@ -600,6 +602,8 @@ codeunit 5079200 "BET FN Fashion Initialize"
 
         // Reklagrund in Verkaufsgutschrif & -reklamation
         BETFNHelpersSetup.DisableReturnReasonInSalesDocs();
+
+        BETFNHelpersSetup.DisableDirectUnitCostCheckInPurchDocument();
 
         // Reklagrund in Einkaufsgutschrif & -reklamation
         BETFNHelpersSetup.DisableReturnReasonInPurchaseDocs();

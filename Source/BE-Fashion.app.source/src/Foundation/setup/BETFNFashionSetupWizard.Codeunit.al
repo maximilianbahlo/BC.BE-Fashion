@@ -131,6 +131,7 @@ codeunit 5079275 "BET FN Fashion Setup Wizard"
         BETFNFashionSetup."Check PO Exp. Rec. Date" := Checkstatus;
         BETFNFashionSetup."Check PO Order Date" := Checkstatus;
         BETFNFashionSetup."Check Purch Doc. Ret. Reason" := Checkstatus;
+        BETFNFashionSetup."Check Purch Direct Unit Cost" := Checkstatus;
 
         BETFNFashionSetup.Modify();
     end;
@@ -209,6 +210,11 @@ codeunit 5079275 "BET FN Fashion Setup Wizard"
     procedure SetCheckSalesDocUnitPrice(Checkstatus: Boolean; var BETFNFashionSetup: Record "BET FN Fashion Setup")
     begin
         BETFNFashionSetup."Check Sales Doc. Unit Price" := Checkstatus;
+    end;
+
+    procedure SetCheckPurchDirectUnitCost(Checkstatus: Boolean; var BETFNFashionSetup: Record "BET FN Fashion Setup")
+    begin
+        BETFNFashionSetup."Check Purch Direct Unit Cost" := Checkstatus;
     end;
 
     /// <summary>

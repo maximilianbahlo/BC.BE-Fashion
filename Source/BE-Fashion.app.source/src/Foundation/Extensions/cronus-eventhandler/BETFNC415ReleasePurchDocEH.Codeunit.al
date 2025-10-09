@@ -13,6 +13,7 @@ codeunit 5407843 "BET FN C415ReleasePurchDocEH"
         ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
         ProductionMgt_LC: Codeunit "BET FN Purchase Component Mgt";
         PurchPostICPostingFunct_LC: Codeunit "BET FN Purch Post IC Post Func";
+        BETFNReleasePurchDocFuncs: Codeunit "BET FN Release Purch Doc Funcs";
     begin
         OnBeforeOnBeforeReleasePurchaseDoc(PurchaseHeader, PreviewMode);
 
@@ -24,6 +25,8 @@ codeunit 5407843 "BET FN C415ReleasePurchDocEH"
 
         // [intercompany] Prüfungen.
         PurchPostICPostingFunct_LC.CheckICDocument(PurchaseHeader);
+
+        BETFNReleasePurchDocFuncs.CheckDirectUnitCostExists_FN(PurchaseHeader);
 
         OnBeforeOnAfterReleasePurchaseDoc(PurchaseHeader, PreviewMode);
     end;

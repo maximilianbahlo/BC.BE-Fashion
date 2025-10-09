@@ -1,8 +1,8 @@
 // [FEATURE] [Purchase] [Invoice] [Return] [Credit Memo] [Archive] [edi] [FN WHS] [adv-text]
 codeunit 92005 "BET FN Purchase Documents"
 {
-   Access = Internal;
- Subtype = Test;
+    Access = Internal;
+    Subtype = Test;
     TestPermissions = Disabled;
 
     var
@@ -1541,6 +1541,7 @@ codeunit 92005 "BET FN Purchase Documents"
     [Test]
     procedure CheckLCYAmountsOnWhseReceiptWithoutDirUnitCost()
     var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         Location: Record Location;
         PostedWhseReceiptLine: Record "Posted Whse. Receipt Line";
         PurchaseHeader: Record "Purchase Header";
@@ -1552,6 +1553,10 @@ codeunit 92005 "BET FN Purchase Documents"
         // [SCENARIO] Post warehouse receipt without direct unit cost and check if LCY Amounts are zero.
 
         Initialize();
+
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Check Purch Direct Unit Cost" := false;
+        BETFNFashionSetup.Modify();
 
         // [GIVEN] Create Purchase Order without direct unit cost
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, true, false); // Require Receive

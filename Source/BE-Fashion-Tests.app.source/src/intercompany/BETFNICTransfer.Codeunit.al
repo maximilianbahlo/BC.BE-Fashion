@@ -1,7 +1,7 @@
 codeunit 92007 "BET FN IC Transfer"
 {
     Access = Internal;
-Subtype = Test;
+    Subtype = Test;
     TestPermissions = Disabled;
     EventSubscriberInstance = Manual;
 
@@ -107,6 +107,7 @@ Subtype = Test;
     [HandlerFunctions('MessageHandler')]
     procedure CheckCompanyToDocumentsAfterPostICTransferOrder()
     var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         TransferHeader: Record "Transfer Header";
         FromLocation, ToLocation, TransitLocation : Record Location;
         ICPartnerFrom, ICPartnerTo : Record "IC Partner";
@@ -124,6 +125,11 @@ Subtype = Test;
         // [FEATURE] [Transfer] [Intercompany] 
         // [SCENARIO] Post the transfer order for an intercompany process and check if Purchase Order and Warehouse Receipt were created. 
         Initialize();
+
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Check Purch Direct Unit Cost" := false;
+        BETFNFashionSetup.Modify();
+
         BindSubscription(BETFNICTransfer);
 
         // [GIVEN] Initialize IC Setup

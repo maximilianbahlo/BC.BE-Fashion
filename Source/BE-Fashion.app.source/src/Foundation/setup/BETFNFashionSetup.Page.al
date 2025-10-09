@@ -341,6 +341,9 @@ page 5079200 "BET FN Fashion Setup"
                     field("Check Purch Doc. Ret. Reason"; Rec."Check Purch Doc. Ret. Reason")
                     {
                     }
+                    field("Check Purch Direct Unit Cost"; Rec."Check Purch Direct Unit Cost")
+                    {
+                    }
                 }
             }
             group(Retail)

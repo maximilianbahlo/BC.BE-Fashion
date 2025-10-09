@@ -1421,6 +1421,11 @@ table 5079200 "BET FN Fashion Setup"
             Caption = 'No Credit Memo Creation for Return Receipt';
             ToolTip = 'Specifies if a Credit Memo will be created for Return Receipts.';
         }
+        field(52; "Check Purch Direct Unit Cost"; Boolean)
+        {
+            Caption = 'Check Direct Unit Cost in Purchase Documents';
+            ToolTip = 'Specifies if the Direct Unit Costs in Purchase Documents will be checked.';
+        }
         field(53; "Skip Ret. Order for Vendor PB"; Boolean)
         {
             Caption = 'Skip Return Order for Vendor Pull Back';

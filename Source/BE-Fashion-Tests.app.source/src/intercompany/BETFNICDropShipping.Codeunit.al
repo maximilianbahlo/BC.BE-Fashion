@@ -75,6 +75,7 @@ Subtype = Test;
 
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Check Sales Doc. Unit Price" := false;
+         BETFNFashionSetup."Check Purch Direct Unit Cost" := false;
         BETFNFashionSetup.Modify();
 
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);

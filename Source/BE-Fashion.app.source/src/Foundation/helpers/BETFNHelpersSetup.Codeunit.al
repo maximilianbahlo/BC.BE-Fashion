@@ -270,6 +270,26 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNFashionSetup.Modify();
     end;
 
+    procedure EnableDirectUnitCostCheckInPurchDocument()
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+    begin
+        BETFNFashionSetup.ReadIsolation := BETFNFashionSetup.ReadIsolation::UpdLock;
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Check Purch Direct Unit Cost" := true;
+        BETFNFashionSetup.Modify();
+    end;
+
+    procedure DisableDirectUnitCostCheckInPurchDocument()
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+    begin
+        BETFNFashionSetup.ReadIsolation := BETFNFashionSetup.ReadIsolation::UpdLock;
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Check Purch Direct Unit Cost" := false;
+        BETFNFashionSetup.Modify();
+    end;
+
     /// <summary>
     /// EnablePostWithEmptVATBusPosGrAllowed.
     /// </summary>

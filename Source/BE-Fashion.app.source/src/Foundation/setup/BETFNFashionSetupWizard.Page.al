@@ -202,6 +202,18 @@ page 5079276 "BET FN Fashion Setup Wizard"
                                 this.BETFNFashionSetupWizardCodeunit.SetCheckPurchDocRetReason(this.CheckPurchDocRetReason, Rec);
                             end;
                         }
+                        field("Check Purch Direct Unit Cost"; this.CheckPurchDirectUnitCost)
+                        {
+                            Caption = 'Check Direct Unit Cost in Purchase Documents';
+                            ToolTip = 'Specifies if the Direct Unit Costs in Purchase Documents will be checked.';
+                            trigger OnValidate()
+                            begin
+                                if not this.CheckPurchDirectUnitCost then
+                                    this.CreatePurchaseDefaultSettings := false;
+
+                                this.BETFNFashionSetupWizardCodeunit.SetCheckPurchDirectUnitCost(this.CheckPurchDirectUnitCost, Rec);
+                            end;
+                        }
                     }
                 }
             }
@@ -511,6 +523,7 @@ page 5079276 "BET FN Fashion Setup Wizard"
         CheckPurchDocRetReason: Boolean;
         CheckSalesDocRetReason: Boolean;
         CheckSalesDocUnitPrice: Boolean;
+        CheckPurchDirectUnitCost: Boolean;
         CheckWhseShipAgent: Boolean;
         CheckWhseShipStatus: Boolean;
         CompleteWhseDocuments: Boolean;
@@ -724,6 +737,7 @@ page 5079276 "BET FN Fashion Setup Wizard"
         this.CheckPOExpRecDate := CreateDefaultPurchaseSettings;
         this.CheckPOOrderDate := CreateDefaultPurchaseSettings;
         this.CheckPurchDocRetReason := CreateDefaultPurchaseSettings;
+        this.CheckPurchDirectUnitCost := CreateDefaultPurchaseSettings;
 
         this.BETFNFashionSetupWizardCodeunit.CreatePurchaseDefaultSettings(CreateDefaultPurchaseSettings, Rec);
     end;

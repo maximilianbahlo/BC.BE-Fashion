@@ -2,7 +2,7 @@
 codeunit 92009 "BET FN Intercompany"
 {
     Access = Internal;
-Subtype = Test;
+    Subtype = Test;
     TestPermissions = Disabled;
 
     trigger OnRun()
@@ -59,6 +59,7 @@ Subtype = Test;
     [Test]
     procedure CreateSalesOrderAndProcessInbox()
     var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         HandledICInboxTrans: Record "Handled IC Inbox Trans.";
         ICInboxTransaction: Record "IC Inbox Transaction";
         ICPartner: Record "IC Partner";
@@ -75,6 +76,10 @@ Subtype = Test;
 
         // [GIVEN] FN Test Setup.
         Initialize();
+
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Check Purch Direct Unit Cost" := false;
+        BETFNFashionSetup.Modify();
 
         // [GIVEN] Create Location
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
@@ -126,6 +131,7 @@ Subtype = Test;
     [Test]
     procedure UpdateSalesOrder()
     var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         ICInboxTransaction: Record "IC Inbox Transaction";
         ICPartner: Record "IC Partner";
         ICPartner2: Record "IC Partner";
@@ -142,6 +148,10 @@ Subtype = Test;
 
         // [GIVEN] FN Test Setup.
         Initialize();
+
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Check Purch Direct Unit Cost" := false;
+        BETFNFashionSetup.Modify();
 
         // [GIVEN] Create Sales Order and release
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
@@ -262,6 +272,7 @@ Subtype = Test;
     [Test]
     procedure CreateSOandShipWithWhseShipment()
     var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         ICInboxTransaction: Record "IC Inbox Transaction";
         ICPartner: Record "IC Partner";
         ICPartner2: Record "IC Partner";
@@ -279,6 +290,10 @@ Subtype = Test;
 
         // [GIVEN] FN Test Setup.
         Initialize();
+
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Check Purch Direct Unit Cost" := false;
+        BETFNFashionSetup.Modify();
 
         // [GIVEN] Create Sales Order and process IC Inbox Transaction.
         // Update own IC Partner Code in Company Information
@@ -343,6 +358,7 @@ Subtype = Test;
     [HandlerFunctions('HandleReportSalesInvoice')]
     procedure CreateSOandShipAndInvoiceWithWsheShipment()
     var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         Customer: Record Customer;
         ICInboxTransaction: Record "IC Inbox Transaction";
         ICPartner: Record "IC Partner";
@@ -365,6 +381,10 @@ Subtype = Test;
 
         // [GIVEN] FN Test Setup.
         Initialize();
+
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Check Purch Direct Unit Cost" := false;
+        BETFNFashionSetup.Modify();
 
         // [GIVEN] Create Sales Order and process IC Inbox Transaction
         // Update own IC Partner Code in Company Information
@@ -446,6 +466,7 @@ Subtype = Test;
     [Test]
     procedure CreateSalesOrderAndDeleteIt()
     var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         HandledICInboxTrans: Record "Handled IC Inbox Trans.";
         ICInboxTransaction: Record "IC Inbox Transaction";
         ICPartner: Record "IC Partner";
@@ -460,6 +481,10 @@ Subtype = Test;
 
         // [GIVEN] FN Test Setup.
         Initialize();
+
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Check Purch Direct Unit Cost" := false;
+        BETFNFashionSetup.Modify();
 
         // [GIVEN] Create Sales Order and process IC Inbox Transaction
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
@@ -559,6 +584,7 @@ Subtype = Test;
     [Test]
     procedure CreatePurchaseOrderAndProcessInbox()
     var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         ICInboxTransaction: Record "IC Inbox Transaction";
         ICPartner: Record "IC Partner";
         ICPartner2: Record "IC Partner";
@@ -574,6 +600,10 @@ Subtype = Test;
 
         // [GIVEN] FN Test Setup.
         Initialize();
+
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Check Purch Direct Unit Cost" := false;
+        BETFNFashionSetup.Modify();
 
         // [GIVEN] Einkaufsbestellung anlegen und freigeben
         // Update own IC Partner Code in Company Information
@@ -631,6 +661,7 @@ Subtype = Test;
     [Test]
     procedure UpdatePurchaseOrder()
     var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         ICInboxTransaction: Record "IC Inbox Transaction";
         ICPartner: Record "IC Partner";
         ICPartner2: Record "IC Partner";
@@ -647,6 +678,10 @@ Subtype = Test;
 
         // [GIVEN] FN Test Setup.
         Initialize();
+
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Check Purch Direct Unit Cost" := false;
+        BETFNFashionSetup.Modify();
 
         // [GIVEN] Einkaufsbestellung anlegen und freigeben, Process IC Inbox
         // Update own IC Partner Code in Company Information
@@ -726,6 +761,7 @@ Subtype = Test;
     [Test]
     procedure CreatePOandShipWithWhseShipment()
     var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         ICInboxTransaction: Record "IC Inbox Transaction";
         ICPartner: Record "IC Partner";
         ICPartner2: Record "IC Partner";
@@ -743,6 +779,10 @@ Subtype = Test;
 
         // [GIVEN] FN Test Setup.
         Initialize();
+
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Check Purch Direct Unit Cost" := false;
+        BETFNFashionSetup.Modify();
 
         // [GIVEN] Einkaufsbestellung anlegen und freigeben, Process IC Inbox
         // Update own IC Partner Code in Company Information
