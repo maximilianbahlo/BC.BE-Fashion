@@ -21,7 +21,7 @@ codeunit 5138678 "BET FN TransOrd PostYesNo Func"
         ConfirmManagement: Codeunit "Confirm Management";
         DefaultNumber_L: Integer;
         PostDirectTransferWithoutTransitLocationQst: Label 'Post direct transfer without transit location?';
-        ShipReceiveWithoutTransitLbl: Label '&Ship,&Receive,&Without Transit';
+        ShipReceiveLbl: Label '&Ship,&Receive';
         Selection_L: Option " ",Shipment,Receipt;
     begin
         OnBeforeTransferOrderPostYesNo(IsHandled_P, TransHeader_PT);
@@ -36,9 +36,9 @@ codeunit 5138678 "BET FN TransOrd PostYesNo Func"
         // [intercompany] Check on IC Transfer Order if direct transfer.
         BETFNICTransferOrder.CheckDirectTransfer(TransHeader_PT);
 
-        if TransHeader_PT."In-Transit Code" = '' then
-            DefaultNumber_L := 3
-        else begin
+        DefaultNumber_L := 0;
+
+        if TransHeader_PT."In-Transit Code" <> '' then begin
             TransferLine_LT.SetRange("Document No.", TransHeader_PT."No.");
             if TransferLine_LT.Find('-') then
                 repeat
@@ -66,7 +66,7 @@ codeunit 5138678 "BET FN TransOrd PostYesNo Func"
         end else begin
             if DefaultNumber_L = 0 then
                 DefaultNumber_L := 1;
-            Selection_L := StrMenu(ShipReceiveWithoutTransitLbl, DefaultNumber_L);
+            Selection_L := StrMenu(ShipReceiveLbl, DefaultNumber_L);
             case Selection_L of
                 0:
                     exit;
@@ -80,8 +80,6 @@ codeunit 5138678 "BET FN TransOrd PostYesNo Func"
                         Clear(BETFNTransOrdPostRcptFct);
                         BETFNTransOrdPostRcptFct.CallTransOrdPostReceiptWithSupressedCommit(TransHeader_PT);
                     end;
-                3:
-                    TransfOrderWithoutTransfer_LC.Run(TransHeader_PT);
             end;
         end;
     end;
