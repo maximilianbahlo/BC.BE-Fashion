@@ -37,8 +37,8 @@ codeunit 5079312 "BET FN FN Doc Az Blob Stor. Ex" implements "BET FN Fashion Doc
         ABSOperationResponse := ABSBlobClient.GetBlobAsStream(BETFNFashionDocument."File Name", FileInStream);
         if (ABSOperationResponse.IsSuccessful()) then begin
             FileName := BETFNFashionDocument."File Name";
+            OnBeforeDownloadFromStream(FileName, BETFNFashionDocument);
             DownloadFromStream(FileInStream, DialogTitleTxt, '', '', FileName);
-            BETFNFashionDocument."File Name" := CopyStr(FileName, 1, MaxStrLen(BETFNFashionDocument."File Name"));
         end else
             Error(ABSOperationResponse.GetError());
     end;
@@ -342,5 +342,10 @@ codeunit 5079312 "BET FN FN Doc Az Blob Stor. Ex" implements "BET FN Fashion Doc
             ErrorMessage := ABSOperationResponse.GetError();
             exit(false);
         end;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeDownloadFromStream(var FileName: Text; BETFNFashionDocument: Record "BET FN Fashion Document")
+    begin
     end;
 }
