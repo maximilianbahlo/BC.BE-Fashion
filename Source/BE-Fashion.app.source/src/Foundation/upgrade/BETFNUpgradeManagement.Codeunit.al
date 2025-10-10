@@ -2991,13 +2991,13 @@
                         begin
                             BETFNLotHeader."Size Run Type" := BETFNLotHeader."Size Run Type"::"Size Run";
                             BETFNLotHeader."Size Run Type Code" := BETFNLotHeader."Size Run";
-                            BETFNLotHeader.Modify(true);
+                            BETFNLotHeader.Modify(false);
                         end;
                     BETFNLotHeader."Size Run Group" <> '':
                         begin
                             BETFNLotHeader."Size Run Type" := BETFNLotHeader."Size Run Type"::"Size Run Group";
                             BETFNLotHeader."Size Run Type Code" := BETFNLotHeader."Size Run Group";
-                            BETFNLotHeader.Modify(true);
+                            BETFNLotHeader.Modify(false);
                         end
                 end;
             until BETFNLotHeader.Next() = 0;
