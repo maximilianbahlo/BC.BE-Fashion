@@ -64,7 +64,6 @@ page 5407682 "BET FN Scan Check"
                             Clear(Barcode_G);
                             Cancel_G := false;
                             CurrPage.Update(false);
-                            //CurrPage.SubPage.Page.UpdateSubPage;
 
                             CurrPage.BETADDFocusHandler.Focus('Scan');
                         end;

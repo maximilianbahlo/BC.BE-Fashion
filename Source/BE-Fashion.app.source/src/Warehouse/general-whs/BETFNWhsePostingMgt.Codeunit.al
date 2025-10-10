@@ -16,80 +16,10 @@ codeunit 5232651 "BET FN Whse Posting Mgt"
                       tabledata "Transfer Header" = m,
                       tabledata "BET FN Advice Header" = m;
 
+    [Obsolete('#39783 Pending removal - unused (29)', '27.0')]
     procedure SalesHeaderCheckBinMandantoryLocation(SalesHeader_PT: Record "Sales Header")
     var
-    // SalesLine_LT: Record "Sales Line";
-    // WHSGoodDataMgt_LC: Codeunit "WHS Good Data Mgt.";
-    // LocationBinMandantory_L: Code[100];
-    // CouldNotPostDocumentErr: Label 'Document %1 with line %2 could not be posted. Bin is mandatory for location.', Comment = '%1 %2';
     begin
-        //prüfen, dass keine Rechnung/Gutschrift/Retoure direkt auf Stellplatz Mengen bucht...
-
-        // Sinn nicht klar: Reklamationen mit Lagerplätzen müssen über WE gebucht werden, da Buchung immer "bin mandatory" am Lagerort prüft.
-        exit;
-
-        // if not (SalesHeader_PT."Document Type" in [SalesHeader_PT."Document Type"::Invoice,
-        //                                           SalesHeader_PT."Document Type"::"Credit Memo",
-        //                                           SalesHeader_PT."Document Type"::"Return Order"])
-        // then
-        //     exit;
-
-        // LocationBinMandantory_L := WHSGoodDataMgt_LC.GetLocationsBinMandantory();
-        // if LocationBinMandantory_L = '' then
-        //     exit;
-
-        // case SalesHeader_PT."Document Type" of
-        //     SalesHeader_PT."Document Type"::Invoice:
-        //         begin
-        //             if not SalesHeader_PT.Ship then
-        //                 exit;
-        //             SalesLine_LT.Reset();
-        //             SalesLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");
-        //             SalesLine_LT.SetRange("Document Type", SalesHeader_PT."Document Type");
-        //             SalesLine_LT.SetRange("Document No.", SalesHeader_PT."No.");
-        //             SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
-        //             SalesLine_LT.SetFilter("Location Code", LocationBinMandantory_L);
-        //             SalesLine_LT.SetRange("Shipment No.", '');
-        //             SalesLine_LT.SetFilter(Quantity, '<>%1', 0);
-        //             if not SalesLine_LT.IsEmpty() then begin
-        //                 SalesLine_LT.FindFirst();
-        //                 Error(CouldNotPostDocumentErr, SalesLine_LT."Document No.", SalesLine_LT."Line No.");
-        //             end;
-        //         end;
-
-        //     SalesHeader_PT."Document Type"::"Credit Memo":
-        //         begin
-        //             if not SalesHeader_PT.Receive then
-        //                 exit;
-        //             SalesLine_LT.Reset();
-        //             SalesLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");
-        //             SalesLine_LT.SetRange("Document Type", SalesHeader_PT."Document Type");
-        //             SalesLine_LT.SetRange("Document No.", SalesHeader_PT."No.");
-        //             SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
-        //             SalesLine_LT.SetFilter("Location Code", LocationBinMandantory_L);
-        //             SalesLine_LT.SetRange("Return Receipt No.", '');
-        //             SalesLine_LT.SetFilter(Quantity, '<>%1', 0);
-        //             if not SalesLine_LT.IsEmpty() then begin
-        //                 SalesLine_LT.FindFirst();
-        //                 Error(CouldNotPostDocumentErr, SalesLine_LT."Document No.", SalesLine_LT."Line No.");
-        //             end;
-        //         end;
-
-        //     SalesHeader_PT."Document Type"::"Return Order":
-        //         begin
-        //             SalesLine_LT.Reset();
-        //             SalesLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");
-        //             SalesLine_LT.SetRange("Document Type", SalesHeader_PT."Document Type");
-        //             SalesLine_LT.SetRange("Document No.", SalesHeader_PT."No.");
-        //             SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
-        //             SalesLine_LT.SetFilter("Location Code", LocationBinMandantory_L);
-        //             SalesLine_LT.SetFilter(Quantity, '<>%1', 0);
-        //             if not SalesLine_LT.IsEmpty() then begin
-        //                 SalesLine_LT.FindFirst();
-        //                 Error(CouldNotPostDocumentErr, SalesLine_LT."Document No.", SalesLine_LT."Line No.");
-        //             end;
-        //         end;
-        // end;
     end;
 
     procedure PurchaseHeaderCheckBinMandantoryLocation(PurchHeader_PT: Record "Purchase Header")
@@ -175,25 +105,6 @@ codeunit 5232651 "BET FN Whse Posting Mgt"
                     TransferHeader_PT.Validate("Posting Date", WorkDate());
                     TransferHeader_PT.Modify();
                 end;
-
-        // woher die Liefermengen eingetragen werden ist im Projekt zu definieren / zu programmieren
-        /*
-        
-        //zu Liefernmengen IMMER auf Null am Anfang!
-        TransferLine_LT.Reset();
-        TransferLine_LT.SetRange("Document No.",TransferHeader_PT."No.");
-        TransferLine_LT.SetRange("Derived From Line No.",0);
-        TransferLine_LT.SetFilter(Quantity,'<>0');
-        if TransferLine_LT.FindSet(true,false) then
-          repeat
-            TransferLine_LT.Validate("Qty. to Ship",0);
-            TransferLine_LT.Modify();
-          until TransferLine_LT.Next() = 0;
-        
-        // "zu Liefernmengen" eintragen
-           //TBD...
-        */
-
     end;
 
     procedure TransOrdPostRcptPreparePosting(var TransferHeader_PT: Record "Transfer Header")
@@ -207,25 +118,6 @@ codeunit 5232651 "BET FN Whse Posting Mgt"
                     TransferHeader_PT.Validate("Posting Date", WorkDate());
                     TransferHeader_PT.Modify();
                 end;
-
-        // woher die Liefermengen eingetragen werden ist im Projekt zu definieren / zu programmieren
-        /*
-        
-        //zu Liefernmengen IMMER auf Null am Anfang!
-        TransferLine_LT.Reset();
-        TransferLine_LT.SetRange("Document No.",TransferHeader_PT."No.");
-        TransferLine_LT.SetRange("Derived From Line No.",0);
-        TransferLine_LT.SetFilter(Quantity,'<>0');
-        if TransferLine_LT.FindSet(true,false) then
-          repeat
-            TransferLine_LT.Validate("Qty. to Receive",0);
-            TransferLine_LT.Modify();
-          until TransferLine_LT.Next() = 0;
-        
-        // "zu Liefernmengen" eintragen
-           //TBD...
-        */
-
     end;
 
     procedure TransOrderPostWithoutTransPreparePosting(var TransferHeader_PT: Record "Transfer Header")
@@ -245,27 +137,6 @@ codeunit 5232651 "BET FN Whse Posting Mgt"
                     TransferHeader_PT.Validate("Posting Date", WorkDate());
                     TransferHeader_PT.Modify();
                 end;
-
-        // woher die Liefermengen eingetragen werden ist im Projekt zu definieren / zu programmieren
-        /*
-        
-        //zu Liefernmengen IMMER auf Null am Anfang!
-        TransferLine_LT.Reset();
-        TransferLine_LT.SetRange("Document No.",TransferHeader_PT."No.");
-        TransferLine_LT.SetRange("Derived From Line No.",0);
-        TransferLine_LT.SetFilter(Quantity,'<>0');
-        if TransferLine_LT.FindSet(true,false) then
-          repeat
-            TransferLine_LT.Validate("Qty. to Ship",0);
-            TransferLine_LT.Validate("Qty. to Receive",0);
-            TransferLine_LT.Modify();
-          until TransferLine_LT.Next() = 0;
-        
-        // "zu Liefernmengen" eintragen
-           //TBD...
-        
-        */
-
     end;
 
     procedure AdvicePostingPreparePosting(var AdviceHeader_PT: Record "BET FN Advice Header")
@@ -279,25 +150,6 @@ codeunit 5232651 "BET FN Whse Posting Mgt"
                     AdviceHeader_PT.Validate("Posting Date", WorkDate());
                     AdviceHeader_PT.Modify();
                 end;
-
-        // woher die Liefermengen eingetragen werden ist im Projekt zu definieren / zu programmieren
-        /*
-        
-        //zunächst in allen Zeilen die Menge auf Null setzen
-        AdviceLine_LT.Reset();
-        AdviceLine_LT.SetRange("Document No.",AdviceHeader_PT."No.");
-        if AdviceLine_LT.FindSet(true,false) then
-          repeat
-            AdviceLine_LT.Validate("Qty. to Ship Part 2. Quality",0);
-            AdviceLine_LT.Validate("Qty. to Ship Total",0);
-            AdviceLine_LT.Modify();
-          until AdviceLine_LT.Next() = 0;
-        
-        // "zu Liefernmengen" eintragen
-           //TBD...
-        
-        */
-
     end;
 
     procedure WhseTemplateSelectionFromBatch(var ItemJnlBatch: Record "Warehouse Journal Batch")
@@ -309,13 +161,10 @@ codeunit 5232651 "BET FN Whse Posting Mgt"
         ItemJnlTemplate.TestField("Page ID");
         ItemJnlBatch.TestField(Name);
 
-        //ItemJnlLine.FilterGroup(2);
         ItemJnlLine.SetRange("Journal Template Name", ItemJnlTemplate.Name);
         ItemJnlLine.SetRange("Journal Batch Name", ItemJnlBatch.Name);
         ItemJnlLine.SetRange("Location Code", ItemJnlBatch."Location Code");
-        //ItemJnlLine.FilterGroup(0);
 
-        //ItemJnlLine."Journal Template Name" := ItemJnlBatch."Journal Template Name";
         ItemJnlLine."Journal Batch Name" := ItemJnlBatch.Name;
         ItemJnlLine."Location Code" := ItemJnlBatch."Location Code";
         Page.Run(ItemJnlTemplate."Page ID", ItemJnlLine);
@@ -394,10 +243,7 @@ codeunit 5232651 "BET FN Whse Posting Mgt"
                 Item_LT.SetFilter("Location Filter", ItemJournalBatch_LT."BET FN Location Code");
                 Item_LT.SetFilter("Date Filter", '..%1', ItemJournalBatch_LT."BET FN Inventory To Date");
                 Item_LT.SetFilter("No.", TempItem_LTT."No.");
-                // CalcQtyOnHand.SetPostingDateDocumentNo_FN(ItemJournalBatch_LT."Posting Date", ItemJournalBatch_LT."Document No.");
-                // CalcQtyOnHand.SetZeroQty_FN(false);
-                // CalcQtyOnHand.SetDontCreateLinesWithNoInv_FN(false);
-                //Error('Not supported in BC/AL');
+
                 CalcQtyOnHand.SetTableView(Item_LT);
                 CalcQtyOnHand.InitializeRequest(ItemJournalBatch_LT."BET FN Posting Date", ItemJournalBatch_LT."BET FN Document No", true, false);
                 CalcQtyOnHand.UseRequestPage(false);

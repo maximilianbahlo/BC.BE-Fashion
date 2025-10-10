@@ -1,5 +1,5 @@
 /// <summary>
-/// Codeunit contains event subscribers for codeunit 80 "Sales-Post".
+/// Codeunit contains event subscribers for code-unit 80 "Sales-Post".
 /// Modules: [customer-block] [edi] [transfer-customer] [general-whs] [freight-costs] [commission] [intercompany] [consignment]
 /// </summary>
 codeunit 5407797 "BET FN C80SalesPostEH"
@@ -67,15 +67,6 @@ codeunit 5407797 "BET FN C80SalesPostEH"
 
         // [shadow-stock]
         BETFNShadowStockMgt.SalesPostOnAfterPostSalesDoc(SalesHeader, GenJnlPostLine, SalesShptHdrNo, RetRcpHdrNo, SalesInvHdrNo, SalesCrMemoHdrNo);
-    end;
-
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", OnAfterCheckSalesDoc, '', false, false)]
-    local procedure OnAfterCheckSalesDoc_FN(SalesHeader: Record "Sales Header")
-    var
-        BETFNWHSPostWhseJnlLineBatch: Codeunit "BET FN Whse Posting Mgt";
-    begin
-        // [general-whs] WHS PSB bin check.
-        BETFNWHSPostWhseJnlLineBatch.SalesHeaderCheckBinMandantoryLocation(SalesHeader);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", OnBeforeSalesInvLineInsert, '', false, false)]

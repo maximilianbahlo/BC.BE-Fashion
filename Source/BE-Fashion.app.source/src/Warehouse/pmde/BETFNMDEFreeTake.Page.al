@@ -21,6 +21,9 @@ page 5407677 "BET FN MDE Free Take"
         {
             usercontrol(BETFNFocusHandler; "BET ADD FocusHandler")
             {
+                ObsoleteState = Pending;
+                ObsoleteReason = '#39783 Pending removal - unused control addin (will be removed on version 30)';
+                ObsoleteTag = '27.0';
             }
             usercontrol(BETFNSoundHandler; "BET ADD SoundHandler")
             {

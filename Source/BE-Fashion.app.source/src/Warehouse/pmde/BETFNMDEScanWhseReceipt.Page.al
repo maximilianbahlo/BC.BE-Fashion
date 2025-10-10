@@ -22,6 +22,9 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
         {
             usercontrol(BETADDFocusHandler; "BET ADD FocusHandler")
             {
+                ObsoleteState = Pending;
+                ObsoleteReason = '#39783 Pending removal - unused control addin (will be removed on version 30)';
+                ObsoleteTag = '27.0';
             }
             usercontrol(BETADDSoundHandler; "BET ADD SoundHandler")
             {

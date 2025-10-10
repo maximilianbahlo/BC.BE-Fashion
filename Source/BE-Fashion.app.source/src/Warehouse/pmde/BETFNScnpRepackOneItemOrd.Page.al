@@ -79,24 +79,6 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
                         EvaluateInput();
                     end;
                 }
-                // {
-
-                //     trigger AddinReady(sender: Variant; e: DotNet EventArgs)
-                //     begin
-                //     end;
-                // }
-                // usercontrol(PingPong; "Microsoft.Dynamics.Nav.Client.PingPong")
-                // {
-
-                //     trigger AddInReady()
-                //     begin
-                //         CurrPage.FocusHandler.SelectControl(Page::"Scan Page Repack One ItemOrder", 5079235);
-                //     end;
-
-                //     trigger Pong()
-                //     begin
-                //     end;
-                // }
             }
             grid(Container)
             {
