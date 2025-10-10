@@ -332,5 +332,20 @@ codeunit 5079425 "BET FN Selctn Fltr Mgt Funcs"
         RecRef.GetTable(BETFNItemSearch);
         exit(SelectionFilterManagement.GetSelectionFilter(RecRef, BETFNItemSearch.FieldNo("Item No.")));
     end;
+
+    /// <summary>
+    /// GetSelectionFilterForDefaultLot.
+    /// </summary>
+    /// <param name="DefaultLotHeader">VAR Record DefaultLotHeader.</param>
+    /// <returns>Return value of type Text.</returns>
+    procedure GetSelectionFilterForDefaultLot(var DefaultLotHeader: Record "Default Lot Header"): Text
+    var
+        SelectionFilterManagement: Codeunit SelectionFilterManagement;
+        RecRef: RecordRef;
+    begin
+        RecRef.GetTable(DefaultLotHeader);
+        exit(SelectionFilterManagement.GetSelectionFilter(RecRef, DefaultLotHeader.FieldNo("No.")));
+    end;
+
 }
 

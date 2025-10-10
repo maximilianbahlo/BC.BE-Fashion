@@ -85,6 +85,29 @@ page 5407823 "Default Lot List"
         DivisionVisible := BETFNFashionCheckMgt.GetDivisionFieldVisibility(Page::"Default Lot List");
     end;
 
+    /// <summary>
+    /// Returns the selection filter in text format.
+    /// </summary>
+    /// <returns></returns>
+    procedure GetSelectionFilter(): Text
+    var
+        DefaultLotHeader: Record "Default Lot Header";
+        BETFNSelctnFltrMgtFuncs: Codeunit "BET FN Selctn Fltr Mgt Funcs";
+    begin
+        CurrPage.SetSelectionFilter(DefaultLotHeader);
+        exit(BETFNSelctnFltrMgtFuncs.GetSelectionFilterForDefaultLot(DefaultLotHeader));
+    end;
+
+    /// <summary>
+    /// Sets the selection filter to the provided record.
+    /// </summary>
+    /// <param name="DefaultLotHeader"></param>
+    /// <returns></returns>
+    internal procedure SetSelection(var DefaultLotHeader: Record "Default Lot Header")
+    begin
+        CurrPage.SetSelectionFilter(DefaultLotHeader);
+    end;
+
     var
         BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
         DefaultLotHelper: Codeunit "Default Lot Helper";
