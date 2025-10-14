@@ -567,7 +567,7 @@ table 5138678 "BET FN Model Procedure Line"
                     if BETFNColoursAssigned.FindSet() then begin
                         BETFNDialogMgt.OpenDialog(BETFNColoursAssigned.Count(), CreateOrderTxt);
                         repeat
-                            if FindItemVariant(BETFNModelProcedureLine."Item No.", BETFNModelProcedureLine.Colour, BETFNModelProcedureLine."Size Run", BETFNModelProcedureLine.Size, ItemVariant, false) then begin
+                            if FindItemVariant(BETFNModelProcedureLine."Item No.", BETFNColoursAssigned."Colour Code", BETFNModelProcedureLine."Size Run", BETFNModelProcedureLine.Size, ItemVariant, false) then begin
                                 CreatePurchaseOrderLine(BETFNModelProcedureLine, PurchHeader, ItemVariant, BETFNModelProcedureLine.Quantity, LineNo);
                                 LineNo := LineNo + 10000;
                             end;
