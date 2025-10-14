@@ -20,8 +20,13 @@ codeunit 5407531 "Process Chain Upgrade Mgt"
                 tabledata "Process Chain Ln" = RIM,
                 tabledata "Process Chain Hdr Tp As" = RIM,
                 tabledata "Process Chain Setup" = RIM,
-                tabledata "BET FN Fashion Setup" = r;
-
+                tabledata "BET FN Fashion Setup" = r,
+                tabledata "BET FN Model Procedure Tasks" = r,
+                tabledata "BET FN Model Procedure Tmplt" = r,
+                tabledata "BET FN Model Proc Tmplt Ln" = r,
+                tabledata "BET FN Process Chain Header" = r,
+                tabledata "BET FN Process Chain Line" = r,
+                tabledata "BET FN Model Procedure Line" = r;
     trigger OnUpgradePerCompany()
     var
         UpgradeTagMgt: Codeunit "Upgrade Tag";
@@ -101,16 +106,20 @@ codeunit 5407531 "Process Chain Upgrade Mgt"
     local procedure MoveProcessChainTasks()
     var
         ProcessChainTask: Record "Process Chain Task";
-        TempBETFNModelProcedureTasks: Record "BET FN Model Procedure Tasks" temporary;
-        DataTransferCopyFields: DataTransfer;
+        BETFNModelProcedureTasks: Record "BET FN Model Procedure Tasks";
     begin
-        DataTransferCopyFields.SetTables(Database::"BET FN Model Procedure Tasks", Database::"Process Chain Task");
-        DataTransferCopyFields.AddFieldValue(TempBETFNModelProcedureTasks.FieldNo(Code), ProcessChainTask.FieldNo(Code));
-        DataTransferCopyFields.AddFieldValue(TempBETFNModelProcedureTasks.FieldNo(Description), ProcessChainTask.FieldNo(Description));
-        DataTransferCopyFields.AddFieldValue(TempBETFNModelProcedureTasks.FieldNo("Description 2"), ProcessChainTask.FieldNo("Description 2"));
-        DataTransferCopyFields.AddFieldValue(TempBETFNModelProcedureTasks.FieldNo(Duration), ProcessChainTask.FieldNo(Duration));
-        DataTransferCopyFields.AddFieldValue(TempBETFNModelProcedureTasks.FieldNo(Responsibility), ProcessChainTask.FieldNo(Responsibility));
-        DataTransferCopyFields.CopyRows();
+        BETFNModelProcedureTasks.Reset();
+        if BETFNModelProcedureTasks.FindSet(false) then
+            repeat
+                ProcessChainTask.Init();
+                ProcessChainTask."Code" := BETFNModelProcedureTasks."Code";
+                ProcessChainTask.Description := BETFNModelProcedureTasks.Description;
+                ProcessChainTask."Description 2" := BETFNModelProcedureTasks."Description 2";
+                ProcessChainTask.Duration := BETFNModelProcedureTasks.Duration;
+                ProcessChainTask.Responsibility := BETFNModelProcedureTasks.Responsibility;
+                ProcessChainTask."BET FN Sample Type" := BETFNModelProcedureTasks."Sample Type";
+                ProcessChainTask.Insert();
+            until BETFNModelProcedureTasks.Next() = 0;
     end;
 
     local procedure MoveProcessChainTemplates()
@@ -119,109 +128,159 @@ codeunit 5407531 "Process Chain Upgrade Mgt"
         ProcessChainTemplLn: Record "Process Chain Templ Ln";
         BETFNModelProcedureTmplt: Record "BET FN Model Procedure Tmplt";
         BETFNModelProcedureTmpltLn: Record "BET FN Model Proc Tmplt Ln";
-        DataTransferCopyFields: DataTransfer;
     begin
         // Template Header
-        DataTransferCopyFields.SetTables(Database::"BET FN Model Procedure Tmplt", Database::"Process Chain Templ Hdr");
-        DataTransferCopyFields.AddFieldValue(BETFNModelProcedureTmplt.FieldNo(Code), ProcessChainTemplateHdr.FieldNo(Code));
-        DataTransferCopyFields.AddFieldValue(BETFNModelProcedureTmplt.FieldNo(Description), ProcessChainTemplateHdr.FieldNo(Description));
-        DataTransferCopyFields.AddFieldValue(BETFNModelProcedureTmplt.FieldNo("Process Chain Type"), ProcessChainTemplateHdr.FieldNo("Process Chain Type"));
-        DataTransferCopyFields.CopyRows();
+        BETFNModelProcedureTmplt.Reset();
+        if BETFNModelProcedureTmplt.FindSet(false) then
+            repeat
+                ProcessChainTemplateHdr.Init();
+                ProcessChainTemplateHdr."Code" := BETFNModelProcedureTmplt."Code";
+                ProcessChainTemplateHdr.Description := BETFNModelProcedureTmplt.Description;
+                ProcessChainTemplateHdr."Process Chain Type" := BETFNModelProcedureTmplt."Process Chain Type";
+                ProcessChainTemplateHdr.Insert();
 
-        // Template Lines
-        Clear(DataTransferCopyFields);
-        DataTransferCopyFields.SetTables(Database::"BET FN Model Proc Tmplt Ln", Database::"Process Chain Templ Ln");
-        DataTransferCopyFields.AddFieldValue(BETFNModelProcedureTmpltLn.FieldNo("Code"), ProcessChainTemplLn.FieldNo(Code));
-        DataTransferCopyFields.AddFieldValue(BETFNModelProcedureTmpltLn.FieldNo("Line No."), ProcessChainTemplLn.FieldNo("Line No."));
-        DataTransferCopyFields.AddFieldValue(BETFNModelProcedureTmpltLn.FieldNo(Duration), ProcessChainTemplLn.FieldNo(Duration));
-        DataTransferCopyFields.AddFieldValue(BETFNModelProcedureTmpltLn.FieldNo(Dependency), ProcessChainTemplLn.FieldNo("Next Task Code"));
-        DataTransferCopyFields.AddFieldValue(BETFNModelProcedureTmpltLn.FieldNo("Kind of Receiver"), ProcessChainTemplLn.FieldNo("Receiver Type"));
-        DataTransferCopyFields.AddFieldValue(BETFNModelProcedureTmpltLn.FieldNo(Responsibility), ProcessChainTemplLn.FieldNo(Responsibility));
-        DataTransferCopyFields.AddFieldValue(BETFNModelProcedureTmpltLn.FieldNo("Task Code"), ProcessChainTemplLn.FieldNo("Task Code"));
-        DataTransferCopyFields.AddFieldValue(BETFNModelProcedureTmpltLn.FieldNo("Task Description"), ProcessChainTemplLn.FieldNo("Task Description"));
-        DataTransferCopyFields.AddFieldValue(BETFNModelProcedureTmpltLn.FieldNo("Task Description 2"), ProcessChainTemplLn.FieldNo("Task Description 2"));
-        DataTransferCopyFields.CopyRows();
+                // Template Lines
+                BETFNModelProcedureTmpltLn.Reset();
+                BETFNModelProcedureTmpltLn.SetRange("Code", BETFNModelProcedureTmplt."Code");
+                if BETFNModelProcedureTmpltLn.FindSet(false) then
+                    repeat
+                        ProcessChainTemplLn.Init();
+                        ProcessChainTemplLn."Code" := BETFNModelProcedureTmpltLn."Code";
+                        ProcessChainTemplLn."Line No." := BETFNModelProcedureTmpltLn."Line No.";
+                        ProcessChainTemplLn.Duration := BETFNModelProcedureTmpltLn.Duration;
+                        ProcessChainTemplLn."Next Task Code" := BETFNModelProcedureTmpltLn.Dependency;
+                        case BETFNModelProcedureTmpltLn."Kind of Receiver" of
+                            BETFNModelProcedureTmpltLn."Kind of Receiver"::" ":
+                                ProcessChainTemplLn."Receiver Type" := ProcessChainTemplLn."Receiver Type"::" ";
+                            BETFNModelProcedureTmpltLn."Kind of Receiver"::Customer:
+                                ProcessChainTemplLn."Receiver Type" := ProcessChainTemplLn."Receiver Type"::"Customer Sales Order";
+                            BETFNModelProcedureTmpltLn."Kind of Receiver"::Vendor:
+                                ProcessChainTemplLn."Receiver Type" := ProcessChainTemplLn."Receiver Type"::"Vendor Purchase Order";
+                        end;
+                        ProcessChainTemplLn.Responsibility := BETFNModelProcedureTmpltLn.Responsibility;
+                        ProcessChainTemplLn."Task Code" := BETFNModelProcedureTmpltLn."Task Code";
+                        ProcessChainTemplLn."Task Description" := BETFNModelProcedureTmpltLn."Task Description";
+                        ProcessChainTemplLn."Task Description 2" := BETFNModelProcedureTmpltLn."Task Description 2";
+                        ProcessChainTemplLn.Insert();
+
+
+                    until BETFNModelProcedureTmpltLn.Next() = 0;
+            until BETFNModelProcedureTmplt.Next() = 0;
     end;
 
     local procedure MoveProcessChainDocuments()
     var
         ProcessChainHdr: Record "Process Chain Hdr";
         ProcessChainLn: Record "Process Chain Ln";
+        ProcessChainHdrTpAs: Record "Process Chain Hdr Tp As";
         BETFNProcessChainHeader: Record "BET FN Process Chain Header";
         BETFNProcessChainLine: Record "BET FN Process Chain Line";
         BETFNModelProcedureLine: Record "BET FN Model Procedure Line";
-        DataTransferCopyFields: DataTransfer;
+        NextLineNo: Integer;
     begin
-        // 1a. Process Chain Header for Assigned Purch. Order
-        DataTransferCopyFields.SetTables(Database::"BET FN Process Chain Header", Database::"Process Chain Hdr");
-        DataTransferCopyFields.AddSourceFilter(BETFNProcessChainHeader.FieldNo("Assigned Order No."), '<>%1', '');
-        DataTransferCopyFields.AddFieldValue(BETFNProcessChainHeader.FieldNo("No."), ProcessChainHdr.FieldNo("No."));
-        DataTransferCopyFields.AddFieldValue(BETFNProcessChainHeader.FieldNo(Description), ProcessChainHdr.FieldNo(Description));
-        DataTransferCopyFields.AddFieldValue(BETFNProcessChainHeader.FieldNo("No. Series"), ProcessChainHdr.FieldNo("No. Series"));
-        DataTransferCopyFields.AddConstantValue(Database::"Purchase Header", ProcessChainHdr.FieldNo("Source Type"));
-        DataTransferCopyFields.AddConstantValue(ProcessChainHdr."Source Subtype"::"1", ProcessChainHdr.FieldNo("Source Subtype"));
-        DataTransferCopyFields.AddFieldValue(BETFNProcessChainHeader.FieldNo("Assigned Order No."), ProcessChainHdr.FieldNo("Source No."));
-        DataTransferCopyFields.CopyRows();
+        //  Process Chain Header
+        BETFNProcessChainHeader.Reset();
+        if BETFNProcessChainHeader.FindSet(false) then
+            repeat
+                ProcessChainHdr.Init();
+                ProcessChainHdr."No." := BETFNProcessChainHeader."No.";
+                ProcessChainHdr.Description := BETFNProcessChainHeader.Description;
+                ProcessChainHdr."No. Series" := BETFNProcessChainHeader."No. Series";
+                case true of
+                    BETFNProcessChainHeader."Assigned Order No." <> '':
+                        begin
+                            ProcessChainHdr."Source Type" := Database::"Purchase Header";
+                            ProcessChainHdr."Source Subtype" := ProcessChainHdr."Source Subtype"::"1";
+                            ProcessChainHdr."Source No." := BETFNProcessChainHeader."Assigned Order No.";
+                        end;
+                    BETFNProcessChainHeader."Assigned Order No." = '':
+                        begin
+                            ProcessChainHdr."Source Type" := Database::Item;
+                            ProcessChainHdr."Source Subtype" := ProcessChainHdr."Source Subtype"::"0";
+                            ProcessChainHdr."Source No." := BETFNProcessChainHeader."Item No.";
+                        end;
+                end;
+                ProcessChainHdr.Insert();
 
-        // 1a. Process Chain Lines for Assigned Purch. Order
-        Clear(DataTransferCopyFields);
-        DataTransferCopyFields.SetTables(Database::"BET FN Process Chain Line", Database::"Process Chain Ln");
-        DataTransferCopyFields.AddFieldValue(BETFNProcessChainLine.FieldNo("Document No."), ProcessChainLn.FieldNo("Document No."));
-        DataTransferCopyFields.AddFieldValue(BETFNProcessChainLine.FieldNo("Line No."), ProcessChainLn.FieldNo("Line No."));
-        DataTransferCopyFields.AddFieldValue(BETFNProcessChainLine.FieldNo("Sample Type"), ProcessChainLn.FieldNo("BET FN Sample Type"));
-        DataTransferCopyFields.AddFieldValue(BETFNProcessChainLine.FieldNo("Quantity"), ProcessChainLn.FieldNo("Quantity"));
-        DataTransferCopyFields.AddFieldValue(BETFNProcessChainLine.FieldNo("Confirmed Date"), ProcessChainLn.FieldNo("Confirmed Date"));
-        DataTransferCopyFields.AddFieldValue(BETFNProcessChainLine.FieldNo("Due Date"), ProcessChainLn.FieldNo("Due Date"));
-        DataTransferCopyFields.AddFieldValue(BETFNProcessChainLine.FieldNo("Duration"), ProcessChainLn.FieldNo("Duration"));
-        DataTransferCopyFields.AddFieldValue(BETFNProcessChainLine.FieldNo("Item No."), ProcessChainLn.FieldNo("Item No."));
-        DataTransferCopyFields.AddFieldValue(BETFNProcessChainLine.FieldNo("Manual Due Date"), ProcessChainLn.FieldNo("Manual Due Date"));
-        DataTransferCopyFields.AddFieldValue(BETFNProcessChainLine.FieldNo("Manual Start Date"), ProcessChainLn.FieldNo("Manual Start Date"));
-        DataTransferCopyFields.AddFieldValue(BETFNProcessChainLine.FieldNo(Dependency), ProcessChainLn.FieldNo("Next Task Code"));
-        DataTransferCopyFields.AddFieldValue(BETFNProcessChainLine.FieldNo("Receiver"), ProcessChainLn.FieldNo("Receiver"));
-        DataTransferCopyFields.AddFieldValue(BETFNProcessChainLine.FieldNo("Responsibility"), ProcessChainLn.FieldNo("Responsibility"));
-        DataTransferCopyFields.AddFieldValue(BETFNProcessChainLine.FieldNo("Start Date"), ProcessChainLn.FieldNo("Start Date"));
-        DataTransferCopyFields.AddFieldValue(BETFNProcessChainLine.FieldNo("Status"), ProcessChainLn.FieldNo("Status"));
-        DataTransferCopyFields.AddFieldValue(BETFNProcessChainLine.FieldNo("Task Code"), ProcessChainLn.FieldNo("Task Code"));
-        DataTransferCopyFields.AddFieldValue(BETFNProcessChainLine.FieldNo(Description), ProcessChainLn.FieldNo("Task Description"));
-        DataTransferCopyFields.AddFieldValue(BETFNProcessChainLine.FieldNo("Description 2"), ProcessChainLn.FieldNo("Task Description 2"));
-        DataTransferCopyFields.CopyRows();
+                NextLineNo := 0;
+                if BETFNProcessChainHeader."Procedure Template PDM" <> '' then begin
+                    ProcessChainHdrTpAs.Init();
+                    ProcessChainHdrTpAs."Document No." := ProcessChainHdr."No.";
+                    NextLineNo += 10000;
+                    ProcessChainHdrTpAs."Line No." := NextLineNo;
+                    ProcessChainHdrTpAs."Template Code" := BETFNProcessChainHeader."Procedure Template PDM";
+                    ProcessChainHdrTpAs.Sequence := NextLineNo / 10000;
+                    ProcessChainHdrTpAs.Insert();
+                end;
+                if BETFNProcessChainHeader."Procedure Template Shipment" <> '' then begin
+                    ProcessChainHdrTpAs.Init();
+                    ProcessChainHdrTpAs."Document No." := ProcessChainHdr."No.";
+                    NextLineNo += 10000;
+                    ProcessChainHdrTpAs."Line No." := NextLineNo;
+                    ProcessChainHdrTpAs."Template Code" := BETFNProcessChainHeader."Procedure Template Shipment";
+                    ProcessChainHdrTpAs.Sequence := NextLineNo / 10000;
+                    ProcessChainHdrTpAs.Insert();
+                end;
 
-        // 1b. Process Chain Header for not Assigned Purch. Order --> Item
-        Clear(DataTransferCopyFields);
-        DataTransferCopyFields.SetTables(Database::"BET FN Process Chain Header", Database::"Process Chain Hdr");
-        DataTransferCopyFields.AddSourceFilter(BETFNProcessChainHeader.FieldNo("Assigned Order No."), '=%1', '');
-        DataTransferCopyFields.AddFieldValue(BETFNProcessChainHeader.FieldNo("No."), ProcessChainHdr.FieldNo("No."));
-        DataTransferCopyFields.AddFieldValue(BETFNProcessChainHeader.FieldNo(Description), ProcessChainHdr.FieldNo(Description));
-        DataTransferCopyFields.AddFieldValue(BETFNProcessChainHeader.FieldNo("No. Series"), ProcessChainHdr.FieldNo("No. Series"));
-        DataTransferCopyFields.AddConstantValue(Database::Item, ProcessChainHdr.FieldNo("Source Type"));
-        DataTransferCopyFields.AddConstantValue(ProcessChainHdr."Source Subtype"::"0", ProcessChainHdr.FieldNo("Source Subtype"));
-        DataTransferCopyFields.AddFieldValue(BETFNProcessChainHeader.FieldNo("Item No."), ProcessChainHdr.FieldNo("Source No."));
-        DataTransferCopyFields.CopyRows();
 
-        // 1b. Process Chain Lines for not Assigned Purch. Order --> Item
-        Clear(DataTransferCopyFields);
-        DataTransferCopyFields.SetTables(Database::"BET FN Model Procedure Line", Database::"Process Chain Ln");
-        DataTransferCopyFields.AddFieldValue(BETFNModelProcedureLine.FieldNo("Document No."), ProcessChainLn.FieldNo("Document No."));
-        DataTransferCopyFields.AddFieldValue(BETFNModelProcedureLine.FieldNo("Line No."), ProcessChainLn.FieldNo("Line No."));
-        DataTransferCopyFields.AddFieldValue(BETFNModelProcedureLine.FieldNo("Sample Type"), ProcessChainLn.FieldNo("BET FN Sample Type"));
-        DataTransferCopyFields.AddFieldValue(BETFNModelProcedureLine.FieldNo("Quantity"), ProcessChainLn.FieldNo("Quantity"));
-        DataTransferCopyFields.AddFieldValue(BETFNModelProcedureLine.FieldNo("Confirmed Date"), ProcessChainLn.FieldNo("Confirmed Date"));
-        DataTransferCopyFields.AddFieldValue(BETFNModelProcedureLine.FieldNo("Due Date"), ProcessChainLn.FieldNo("Due Date"));
-        DataTransferCopyFields.AddFieldValue(BETFNModelProcedureLine.FieldNo("Duration"), ProcessChainLn.FieldNo("Duration"));
-        DataTransferCopyFields.AddFieldValue(BETFNModelProcedureLine.FieldNo("Item No."), ProcessChainLn.FieldNo("Item No."));
-        DataTransferCopyFields.AddFieldValue(BETFNModelProcedureLine.FieldNo("Manual Due Date"), ProcessChainLn.FieldNo("Manual Due Date"));
-        DataTransferCopyFields.AddFieldValue(BETFNModelProcedureLine.FieldNo("Manual Start Date"), ProcessChainLn.FieldNo("Manual Start Date"));
-        DataTransferCopyFields.AddFieldValue(BETFNModelProcedureLine.FieldNo("Dependency"), ProcessChainLn.FieldNo("Next Task Code"));
-        DataTransferCopyFields.AddFieldValue(BETFNModelProcedureLine.FieldNo("Receiver"), ProcessChainLn.FieldNo("Receiver"));
-        DataTransferCopyFields.AddFieldValue(BETFNModelProcedureLine.FieldNo("Responsibility"), ProcessChainLn.FieldNo("Responsibility"));
-        DataTransferCopyFields.AddFieldValue(BETFNModelProcedureLine.FieldNo("Start Date"), ProcessChainLn.FieldNo("Start Date"));
-        DataTransferCopyFields.AddFieldValue(BETFNModelProcedureLine.FieldNo("Status"), ProcessChainLn.FieldNo("Status"));
-        DataTransferCopyFields.AddFieldValue(BETFNModelProcedureLine.FieldNo("Task Code"), ProcessChainLn.FieldNo("Task Code"));
-        DataTransferCopyFields.AddFieldValue(BETFNModelProcedureLine.FieldNo(Description), ProcessChainLn.FieldNo("Task Description"));
-        DataTransferCopyFields.AddFieldValue(BETFNModelProcedureLine.FieldNo("Description 2"), ProcessChainLn.FieldNo("Task Description 2"));
-        DataTransferCopyFields.CopyRows();
+                NextLineNo := 0;
+                //  Process Chain Lines
+                BETFNProcessChainLine.Reset();
+                BETFNProcessChainLine.SetRange("Document No.", BETFNProcessChainHeader."No.");
+                if BETFNProcessChainLine.FindSet(false) then
+                    repeat
+                        ProcessChainLn.Init();
+                        ProcessChainLn."Document No." := BETFNProcessChainLine."Document No.";
+                        NextLineNo += 10000;
+                        ProcessChainLn."Line No." := NextLineNo;
+                        ProcessChainLn."BET FN Sample Type" := BETFNProcessChainLine."Sample Type";
+                        ProcessChainLn.Quantity := BETFNProcessChainLine.Quantity;
+                        ProcessChainLn."Confirmed Date" := BETFNProcessChainLine."Confirmed Date";
+                        ProcessChainLn."Due Date" := BETFNProcessChainLine."Due Date";
+                        ProcessChainLn.Duration := BETFNProcessChainLine.Duration;
+                        ProcessChainLn."Item No." := BETFNProcessChainLine."Item No.";
+                        ProcessChainLn."Manual Due Date" := BETFNProcessChainLine."Manual Due Date";
+                        ProcessChainLn."Manual Start Date" := BETFNProcessChainLine."Manual Start Date";
+                        ProcessChainLn."Next Task Code" := BETFNProcessChainLine."Dependency";
+                        ProcessChainLn.Receiver := BETFNProcessChainLine.Receiver;
+                        ProcessChainLn.Responsibility := BETFNProcessChainLine.Responsibility;
+                        ProcessChainLn."Start Date" := BETFNProcessChainLine."Start Date";
+                        ProcessChainLn.Status := BETFNProcessChainLine.Status;
+                        ProcessChainLn."Task Code" := BETFNProcessChainLine."Task Code";
+                        ProcessChainLn."Task Description" := BETFNProcessChainLine.Description;
+                        ProcessChainLn."Task Description 2" := BETFNProcessChainLine."Description 2";
+                        ProcessChainLn.Insert();
+                    until BETFNProcessChainLine.Next() = 0;
+
+                //  Model Procedure Lines
+                BETFNModelProcedureLine.Reset();
+                BETFNModelProcedureLine.SetRange("Document No.", BETFNProcessChainHeader."No.");
+                if BETFNModelProcedureLine.FindSet(false) then
+                    repeat
+                        ProcessChainLn.Init();
+                        ProcessChainLn."Document No." := BETFNModelProcedureLine."Document No.";
+                        NextLineNo += 10000;
+                        ProcessChainLn."Line No." := NextLineNo;
+                        ProcessChainLn."BET FN Sample Type" := BETFNModelProcedureLine."Sample Type";
+                        ProcessChainLn.Quantity := BETFNModelProcedureLine.Quantity;
+                        ProcessChainLn."Confirmed Date" := BETFNModelProcedureLine."Confirmed Date";
+                        ProcessChainLn."Due Date" := BETFNModelProcedureLine."Due Date";
+                        ProcessChainLn.Duration := BETFNModelProcedureLine.Duration;
+                        ProcessChainLn."Item No." := BETFNModelProcedureLine."Item No.";
+                        ProcessChainLn."Manual Due Date" := BETFNModelProcedureLine."Manual Due Date";
+                        ProcessChainLn."Manual Start Date" := BETFNModelProcedureLine."Manual Start Date";
+                        ProcessChainLn."Next Task Code" := BETFNModelProcedureLine."Dependency";
+                        ProcessChainLn.Receiver := BETFNModelProcedureLine.Receiver;
+                        ProcessChainLn.Responsibility := BETFNModelProcedureLine.Responsibility;
+                        ProcessChainLn."Start Date" := BETFNModelProcedureLine."Start Date";
+                        ProcessChainLn.Status := BETFNModelProcedureLine.Status;
+                        ProcessChainLn."Task Code" := BETFNModelProcedureLine."Task Code";
+                        ProcessChainLn."Task Description" := BETFNModelProcedureLine.Description;
+                        ProcessChainLn."Task Description 2" := BETFNModelProcedureLine."Description 2";
+                        ProcessChainLn.Insert();
+                    until BETFNModelProcedureLine.Next() = 0;
+            until BETFNProcessChainHeader.Next() = 0;
     end;
-
 
     // Register the new upgrade tag for new companies when they are created.
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Upgrade Tag", OnGetPerCompanyUpgradeTags, '', false, false)]
