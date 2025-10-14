@@ -845,7 +845,11 @@ codeunit 5079261 "BET FN Order Correction Mgt"
     procedure CheckLines(OrderCorrectionHeader_PT: Record "BET FN Order Correction Header")
     var
         OrderCorrectionLine_LT: Record "BET FN Order Correction Line";
+        IsHandled: Boolean;
     begin
+        OnBeforeCheckOrderCorrectionLines(OrderCorrectionHeader_PT, IsHandled);
+        if IsHandled then
+            exit;
         OrderCorrectionLine_LT.Reset();
         OrderCorrectionLine_LT.SetRange("Document No.", OrderCorrectionHeader_PT."No.");
         if OrderCorrectionLine_LT.FindSet() then
@@ -1338,6 +1342,11 @@ codeunit 5079261 "BET FN Order Correction Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterGetSalesHeader(OrderCorrectionHeader: Record "BET FN Order Correction Header"; OrderCorrectionLine: Record "BET FN Order Correction Line"; SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"; var OldSalesLine: Record "Sales Line"; var EntriesExisting: Boolean; var QuantityToCancel: Decimal)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckOrderCorrectionLines(BETFNOrderCorrectionHeader: Record "BET FN Order Correction Header"; var IsHandled: Boolean)
     begin
     end;
 
