@@ -56,21 +56,43 @@ codeunit 5079241 "BET FN Tenant Media Mgt"
         TenantMedia: Record "Tenant Media";
         TenantMediaSet: Record "Tenant Media Set";
         TenantMediaThumbnails: Record "Tenant Media Thumbnails";
+        TenantMediaThumbnails2: Record "Tenant Media Thumbnails";
+        MaxWidth: Integer;
+        MaxHeight: Integer;
     begin
         TenantMediaSet.Reset();
         TenantMediaSet.SetRange(ID, MediaSetId);
-        if TenantMediaSet.FindSet() then
+        if TenantMediaSet.FindSet(false) then
             repeat
                 if TenantMedia.Get(TenantMediaSet."Media ID".MediaId()) then begin
                     TenantMediaThumbnails.Reset();
-                    TenantMediaThumbnails.SetCurrentKey("Media ID", Height);
+                    if TenantMedia.Width >= TenantMedia.Height then //sort by bigger dimension
+                        TenantMediaThumbnails.SetCurrentKey("Media ID", Width)
+                    else
+                        TenantMediaThumbnails.SetCurrentKey("Media ID", Height);
                     TenantMediaThumbnails.SetRange("Media ID", TenantMedia.ID);
-                    if TenantMediaThumbnails.FindFirst() then begin
-                        TenantMediaThumbnails.CalcFields(Content);
-                        TenantMedia.Content := TenantMediaThumbnails.Content;
+                    if TenantMediaThumbnails.FindSet(false) then begin
+                        //find the thumbnail with the biggest dimensions
+                        MaxWidth := TenantMediaThumbnails.Width;
+                        MaxHeight := TenantMediaThumbnails.Height;
+                        TenantMediaThumbnails2 := TenantMediaThumbnails;
+                        repeat
+                            if ((TenantMediaThumbnails.Width > MaxWidth) and (TenantMediaThumbnails.Width > MaxHeight)) or
+                               ((TenantMediaThumbnails.Height > MaxWidth) and (TenantMediaThumbnails.Height > MaxHeight)) then begin
+                                TenantMediaThumbnails2 := TenantMediaThumbnails;
+                                MaxWidth := TenantMediaThumbnails.Width;
+                                MaxHeight := TenantMediaThumbnails.Height;
+                            end;
+                        until TenantMediaThumbnails.Next() = 0;
+                        TenantMediaThumbnails2.CalcFields(Content);
+                        TenantMedia.Content := TenantMediaThumbnails2.Content;
+                        TenantMedia.Width := TenantMediaThumbnails2.Width;
+                        TenantMedia.Height := TenantMediaThumbnails2.Height;
                         TenantMedia.Modify();
                     end else begin
                         Clear(TenantMedia.Content);
+                        TenantMedia.Width := 0;
+                        TenantMedia.Height := 0;
                         TenantMedia.Modify();
                     end;
                 end;
