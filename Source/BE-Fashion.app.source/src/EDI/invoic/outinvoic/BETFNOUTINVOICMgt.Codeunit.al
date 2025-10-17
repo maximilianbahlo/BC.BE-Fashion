@@ -91,7 +91,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
                             FileName_L := EDIMgt_LC.GetFileName(TempOUTINVOICHeaderTemp_LTT."Message Name", TempOUTINVOICHeaderTemp_LTT."No.");
                             BETFNEDIStorage := EDISetup_LT."Storage Provider";
                             WriteStatus := BETFNEDIStorage.WriteFile(ExportFileList, FileName_L, TempOUTINVOICHeaderTemp_LTT."ID Receiver", ErrorResponse, FullFileName);
-                            EDIMgt_LC.CreateEventJournalEntry2(EDIEventJournal_LT, FullFileName, WriteStatus, ErrorResponse, EDIEventJournal_LT."Document Type"::"OUT INVOIC".AsInteger(), StartTime);
+                            EDIMgt_LC.CreateEventJournalEntry2(EDIEventJournal_LT, FullFileName, not WriteStatus, ErrorResponse, EDIEventJournal_LT."Document Type"::"OUT INVOIC".AsInteger(), StartTime);
 
                             repeat
                                 OUTINVOICHeader_LT.ReadIsolation := OUTINVOICHeader_LT.ReadIsolation::UpdLock;
@@ -197,7 +197,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
                     FileName_L := EDIMgt_LC.GetFileName(TempOUTINVOICHeader_GTT."Message Name", TempOUTINVOICHeader_GTT."No.");
                     BETFNEDIStorage := EDISetup_LT."Storage Provider";
                     WriteStatus := BETFNEDIStorage.WriteFile(ExportFileList, FileName_L, TempOUTINVOICHeader_GTT."ID Receiver", ErrorResponse, FullFileName);
-                    EDIMgt_LC.CreateEventJournalEntry2(EDIEventJournal_LT, FullFileName, WriteStatus, ErrorResponse, EDIEventJournal_LT."Document Type"::"OUT INVOIC".AsInteger(), StartTime);
+                    EDIMgt_LC.CreateEventJournalEntry2(EDIEventJournal_LT, FullFileName, not WriteStatus, ErrorResponse, EDIEventJournal_LT."Document Type"::"OUT INVOIC".AsInteger(), StartTime);
 
                     OUTINVOICHeader_LT.ReadIsolation := OUTINVOICHeader_LT.ReadIsolation::UpdLock;
                     OUTINVOICHeader_LT.Get(TempOUTINVOICHeader_GTT."No.");
@@ -234,7 +234,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
                 FileName_L := EDIMgt_LC.GetFileName(TempOUTINVOICHeaderTemp_LTT."Message Name", TempOUTINVOICHeaderTemp_LTT."No.");
                 BETFNEDIStorage := EDISetup_LT."Storage Provider";
                 WriteStatus := BETFNEDIStorage.WriteFile(ExportFileList, FileName_L, TempOUTINVOICHeaderTemp_LTT."ID Receiver", ErrorResponse, FullFileName);
-                EDIMgt_LC.CreateEventJournalEntry2(EDIEventJournal_LT, FullFileName, WriteStatus, ErrorResponse, EDIEventJournal_LT."Document Type"::"OUT INVOIC".AsInteger(), StartTime);
+                EDIMgt_LC.CreateEventJournalEntry2(EDIEventJournal_LT, FullFileName, not WriteStatus, ErrorResponse, EDIEventJournal_LT."Document Type"::"OUT INVOIC".AsInteger(), StartTime);
 
                 repeat
                     OUTINVOICHeader_LT.ReadIsolation := OUTINVOICHeader_LT.ReadIsolation::UpdLock;
