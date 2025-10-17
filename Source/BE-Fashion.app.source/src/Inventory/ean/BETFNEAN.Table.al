@@ -619,10 +619,14 @@ table 5079220 "BET FN EAN"
     procedure GetEAN_FN(ItemNo: Code[20]; ItemVariantCode: Code[10]; var BETFNEAN_PT: Record "BET FN EAN"): Boolean
     var
         IsHandled: Boolean;
+        ReturnValue: Boolean;
     begin
+        ReturnValue := false;
         OnBeforeGetEAN_FN(ItemNo, ItemVariantCode, BETFNEAN_PT, IsHandled);
+        OnBeforeGetEAN2_FN(ItemNo, ItemVariantCode, BETFNEAN_PT, IsHandled, ReturnValue);
+
         if IsHandled then
-            exit;
+            exit(ReturnValue);
         if ItemNo = '' then
             exit(false);
 
@@ -651,6 +655,11 @@ table 5079220 "BET FN EAN"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeGetEAN_FN(ItemNo: Code[20]; ItemVariantCode: Code[10]; var BETFNEAN: Record "BET FN EAN"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetEAN2_FN(ItemNo: Code[20]; ItemVariantCode: Code[10]; var BETFNEAN: Record "BET FN EAN"; var IsHandled: Boolean; var ReturnValue: Boolean)
     begin
     end;
 }
