@@ -1143,7 +1143,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
         LabelPrintJobHeader_PT."Source Type" := SourceType_P;
         LabelPrintJobHeader_PT."Source Subtype" := SourceSubtype_P;
         LabelPrintJobHeader_PT."Source No." := SourceNo_P;
-        LabelPrintJobHeader_PT."Label Type" := LabelTypeCode_P;
+        LabelPrintJobHeader_PT.Validate("Label Type", LabelTypeCode_P);
         LabelPrintJobHeader_PT."Printer Name" := CopyStr(PrinterName_P, 1, 250);
 
         LabelPrintJobHeader_PT."Location Code" := LocationCode_P;
