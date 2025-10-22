@@ -55,7 +55,7 @@ page 5407823 "Default Lot List"
                 field("Lot Quantity"; Rec."Lot Quantity")
                 {
                 }
-                field("Sizes"; DefaultLotHelper.GetSizeRangeForDefaultLot(Rec))
+                field("Sizes"; DefaultLotHelper.GetSizeRangeForDefaultLotCode(Rec."No."))
                 {
                     Caption = 'Sizes';
                     ToolTip = 'Specifies the size of the lot.';

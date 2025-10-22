@@ -293,6 +293,7 @@ codeunit 5232700 "Default Lot Helper"
     /// </summary>
     /// <param name="DefaultLotHeader"></param>
     /// <returns></returns>
+    [Obsolete('#40038 Pending removal - Will be removed. Use GetSizeRangeForDefaultLotCode instead', '27.0')]
     internal procedure GetSizeRangeForDefaultLot(DefaultLotHeader: Record "Default Lot Header"): Text
     var
         DefaultLotDetailLine: Record "Default Lot Detail Line";
@@ -304,6 +305,38 @@ codeunit 5232700 "Default Lot Helper"
         DefaultLotDetailLine.Reset();
         DefaultLotDetailLine.SetCurrentKey("Size Run", "Size Sequence", Size);
         DefaultLotDetailLine.SetRange("Default Lot No.", DefaultLotHeader."No.");
+        DefaultLotDetailLine.SetFilter(Quantity, '>0');
+        if DefaultLotDetailLine.FindFirst() then
+            SizeFrom := DefaultLotDetailLine.Size;
+
+        if DefaultLotDetailLine.FindLast() then
+            SizeTo := DefaultLotDetailLine.Size;
+
+        if SizeFrom = SizeTo then
+            exit(StrSubstNo(SizeLbl, SizeFrom))
+        else
+            exit(StrSubstNo(SizeRangeLbl, SizeFrom, SizeTo));
+    end;
+
+    /// <summary>
+    /// Gets the size range for the default lot based on the default lot code.
+    /// </summary>
+    /// <param name="DefaultLotCode"></param>
+    /// <returns></returns>
+    procedure GetSizeRangeForDefaultLotCode(DefaultLotCode: Code[20]): Text
+    var
+        DefaultLotDetailLine: Record "Default Lot Detail Line";
+        SizeFrom: Code[10];
+        SizeTo: Code[10];
+        SizeRangeLbl: Label '%1 to %2', Comment = '%1 = Size from, %2 = Size to';
+        SizeLbl: Label '%1', Comment = '%1 = Size', Locked = true;
+    begin
+        if DefaultLotCode = '' then
+            exit('');
+
+        DefaultLotDetailLine.Reset();
+        DefaultLotDetailLine.SetCurrentKey("Size Run", "Size Sequence", Size);
+        DefaultLotDetailLine.SetRange("Default Lot No.", DefaultLotCode);
         DefaultLotDetailLine.SetFilter(Quantity, '>0');
         if DefaultLotDetailLine.FindFirst() then
             SizeFrom := DefaultLotDetailLine.Size;
