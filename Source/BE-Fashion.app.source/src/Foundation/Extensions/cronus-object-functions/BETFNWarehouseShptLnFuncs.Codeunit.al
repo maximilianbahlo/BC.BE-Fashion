@@ -262,13 +262,15 @@ codeunit 5138701 "BET FN Warehouse Shpt Ln Funcs"
         if WarehouseShipmentLine."Qty. to Ship" = xWarehouseShipmentLine."Qty. to Ship" then
             exit;
 
-        BETFNPackageLine.Reset();
-        BETFNPackageLine.SetCurrentKey("Shipment No.", "Shipment Line No.");
-        BETFNPackageLine.SetRange("Shipment No.", WarehouseShipmentLine."No.");
-        BETFNPackageLine.SetRange("Shipment Line No.", WarehouseShipmentLine."Line No.");
-        BETFNPackageLine.CalcSums(Quantity);
-        if BETFNPackageLine.Quantity <> WarehouseShipmentLine."Qty. to Ship" then
-            Error(PackageQtyErr);
+        if BETFNPackageLine.PackageLinesExistingForWhseDoc(WarehouseShipmentLine."No.") then begin
+            BETFNPackageLine.Reset();
+            BETFNPackageLine.SetCurrentKey("Shipment No.", "Shipment Line No.");
+            BETFNPackageLine.SetRange("Shipment No.", WarehouseShipmentLine."No.");
+            BETFNPackageLine.SetRange("Shipment Line No.", WarehouseShipmentLine."Line No.");
+            BETFNPackageLine.CalcSums(Quantity);
+            if BETFNPackageLine.Quantity <> WarehouseShipmentLine."Qty. to Ship" then
+                Error(PackageQtyErr);
+        end;
 
         OnAfterCheckQtyToShipEqualsPackageQty(WarehouseShipmentLine, xWarehouseShipmentLine, CurrFieldNo);
     end;
