@@ -1316,12 +1316,16 @@ codeunit 5079274 "Item Fast Entry Mgt"
             Field.SetRange(TableNo, RecordRef.Number());
             Field.SetRange("No.", FieldNo);
 
-            if not Field.IsEmpty() then begin
-                FieldRef := RecordRef.Field(FieldNo);
+            if not Field.FindFirst() then
+                continue;
 
-                FashionDimensionCodes[idx] := FieldRef.Value;
-                idx += 1;
-            end;
+            if Field.RelationTableNo <> Database::"BET FN Fashion Dimensions" then
+                continue;
+
+            FieldRef := RecordRef.Field(FieldNo);
+
+            FashionDimensionCodes[idx] := FieldRef.Value;
+            idx += 1;
         end;
     end;
 
