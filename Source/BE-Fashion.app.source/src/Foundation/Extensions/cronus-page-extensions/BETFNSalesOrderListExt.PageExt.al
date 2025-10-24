@@ -156,6 +156,24 @@ pageextension 5407905 "BET FN Sales Order List Ext" extends "Sales Order List"
             }
 #pragma warning restore AL0432
         }
+        addlast("F&unctions")
+        {
+            action("BET FN UpdateCommission")
+            {
+                Caption = 'Update Commission';
+                ToolTip = 'Create new Commission lines. Existing Lines would be deleted.';
+                Image = RefreshLines;
+                ApplicationArea = All;
+                trigger OnAction()
+                var
+                    SalesHeader: Record "Sales Header";
+                    BETFNSalesHeaderFunctions: Codeunit "BET FN Sales Header Functions";
+                begin
+                    CurrPage.SetSelectionFilter(SalesHeader);
+                    BETFNSalesHeaderFunctions.UpdateCommissionFromSalesOrderList(SalesHeader, true);
+                end;
+            }
+        }
     }
 
     trigger OnAfterGetRecord()

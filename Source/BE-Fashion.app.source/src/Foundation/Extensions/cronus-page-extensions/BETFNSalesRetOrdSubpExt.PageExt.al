@@ -309,6 +309,22 @@ pageextension 5079210 "BET FN Sales Ret Ord Subp Ext" extends "Sales Return Orde
             }
 
         }
+        addlast("&Line")
+        {
+            action("BET FN DocCommissionLines")
+            {
+                ApplicationArea = All;
+                Caption = 'Commission Lines';
+                ToolTip = 'Commission Lines';
+                Image = WageLines;
+                RunObject = page "BET FN Document Commission Lns";
+                RunPageLink = Type = const(Sale),
+                                    "Document Type" = field("Document Type"),
+                                    "Document No." = field("Document No."),
+                                    "Document Line No." = field("Line No.");
+                RunPageMode = View;
+            }
+        }
     }
 
     var

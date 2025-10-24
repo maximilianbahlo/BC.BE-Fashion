@@ -469,6 +469,14 @@ codeunit 5407826 "BET FN T37SalesLineEH"
         BETFNSalesLineFunctions.OnCreateDimFromDefaultDimOnBeforeCreateDim_FN(SalesHeader, SalesLine, ShouldCreateDim);
     end;
 
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", OnAfterModifyEvent, '', false, false)]
+    local procedure OnAfterModify_FN(var Rec: Record "Sales Line"; RunTrigger: Boolean)
+    var
+        BETFNCommissionMgt: Codeunit "BET FN Commission Mgt";
+    begin
+        if RunTrigger and not Rec.IsTemporary() then
+            BETFNCommissionMgt.CreateSalesCommissionLinesFromModify(Rec, RunTrigger);
+    end;
 
 
 }

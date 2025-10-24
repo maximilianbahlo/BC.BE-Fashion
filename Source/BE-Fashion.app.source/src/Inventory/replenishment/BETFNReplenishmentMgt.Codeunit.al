@@ -1380,7 +1380,7 @@ codeunit 5079327 "BET FN Replenishment Mgt"
 
         OnBeforeModifySalesLine(BETFNReplenishmentLine, SalesHeader, SalesLine);
 
-        SalesLine.Modify();
+        SalesLine.Modify(true);
 
         OnAfterModifySalesLine(BETFNReplenishmentLine, SalesHeader, SalesLine);
     end;

@@ -2071,6 +2071,36 @@ codeunit 5079326 "BET FN Commission Mgt"
         // end;
     end;
 
+    /// <summary>
+    /// CreateSalesCommissionLines.
+    /// </summary>
+    /// <param name="SalesLine_PT">VAR Record "Sales Line".</param>
+    procedure CreateSalesCommissionLinesFromModify(var SalesLine: Record "Sales Line"; RunTrigger: Boolean)
+    var
+        DocumentCommissionLine: Record "BET FN Document Commission Ln";
+        BETFNCommissionMgt: Codeunit "BET FN Commission Mgt";
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforeCreateSalesCommissionLinesFromModify(SalesLine, RunTrigger, IsHandled);
+        if IsHandled then
+            exit;
+
+        if SalesLine."Document Type" <> SalesLine."Document Type"::Order then
+            exit;
+
+
+        DocumentCommissionLine.Reset();
+        DocumentCommissionLine.SetCurrentKey("Document No.", "Document Line No.", "Agent No.", Type, "Document Type");
+        DocumentCommissionLine.SetRange(Type, DocumentCommissionLine.Type::Sale);
+        DocumentCommissionLine.SetRange("Document Type", SalesLine."Document Type");
+        DocumentCommissionLine.SetRange("Document No.", SalesLine."Document No.");
+        DocumentCommissionLine.SetRange("Document Line No.", SalesLine."Line No.");
+        if DocumentCommissionLine.IsEmpty() then
+            BETFNCommissionMgt.CreateSalesCommissionLines(SalesLine);
+
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCreateSalesCommissionLines(var SalesLine_PT: Record "Sales Line"; var IsHandled: Boolean)
     begin
@@ -2167,6 +2197,11 @@ codeunit 5079326 "BET FN Commission Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterCalculateCommission_CalculateSalesCommissionLines(var DocCommissionLine: Record "BET FN Document Commission Ln"; SalesHeader: Record "Sales Header"; SalesLine: Record "Sales Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateSalesCommissionLinesFromModify(var SalesLine: Record "Sales Line"; RunTrigger: Boolean; var IsHandled: Boolean)
     begin
     end;
 }

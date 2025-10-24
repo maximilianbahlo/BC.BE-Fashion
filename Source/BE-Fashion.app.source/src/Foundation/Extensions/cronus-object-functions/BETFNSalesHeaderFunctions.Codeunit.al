@@ -17,7 +17,8 @@ codeunit 5079400 "BET FN Sales Header Functions"
                       tabledata "Payment Terms" = r,
                       tabledata "Sales Header" = rmi,
                       tabledata "Sales Line" = rmi,
-                      tabledata "Ship-to Address" = r;
+                      tabledata "Ship-to Address" = r,
+                      tabledata "BET FN Document Commission Ln" = r;
 
     /// <summary>
     /// InitSalesHeader_FN.
@@ -1023,6 +1024,21 @@ codeunit 5079400 "BET FN Sales Header Functions"
                 DueDateCalcStartingDate_L := SalesHeader_PT."Document Date";
     end;
 
+    local procedure OpenSalesOrdersWithoutCommissionLines(ShowConfirm: Boolean; var TempSalesHeader: Record "Sales Header" temporary)
+    var
+        PageManagement: Codeunit "Page Management";
+        ShowDocsMsg: Label 'Could not find commission lines for the following sales headers: ';
+    begin
+        TempSalesHeader.Reset();
+        if TempSalesHeader.IsEmpty then
+            exit;
+
+        if ShowConfirm then begin
+            PageManagement.PageRun(TempSalesHeader);
+            Message(ShowDocsMsg);
+        end;
+    end;
+
     /// <summary>
     /// Registers a return order and moves any Quantities to "Registered Quantity"
     /// </summary>
@@ -1164,6 +1180,93 @@ codeunit 5079400 "BET FN Sales Header Functions"
         end;
     end;
 
+    internal procedure UpdateCommissionFromSalesOrderList(var SalesHeader: Record "Sales Header"; ShowConfirm: Boolean)
+    var
+        TempSalesHeader: Record "Sales Header" temporary;
+        ConfirmManagement: Codeunit "Confirm Management";
+        ConfirmQst: Label 'Would you like to update commission lines for %1 marked sales headers?', Comment = '%1 = No of Documents';
+    begin
+        if ShowConfirm then
+            if not ConfirmManagement.GetResponse(StrSubstNo(ConfirmQst, SalesHeader.Count), true) then
+                exit;
+
+        SalesHeader.FindSet(true);
+        repeat
+            UpdateCommissionLines(SalesHeader, TempSalesHeader);
+        until SalesHeader.Next() = 0;
+
+        OpenSalesOrdersWithoutCommissionLines(ShowConfirm, TempSalesHeader);
+    end;
+
+    internal procedure UpdateCommissionFromSalesOrder(var SalesHeader: Record "Sales Header"; ShowConfirm: Boolean)
+    var
+        TempSalesHeader: Record "Sales Header" temporary;
+        ConfirmManagement: Codeunit "Confirm Management";
+        ConfirmQst: Label 'Would you like to update commission lines?';
+    begin
+        if ShowConfirm then
+            if not ConfirmManagement.GetResponse(ConfirmQst, true) then
+                exit;
+
+        UpdateCommissionLines(SalesHeader, TempSalesHeader);
+
+        OpenSalesOrdersWithoutCommissionLines(ShowConfirm, TempSalesHeader);
+    end;
+
+    internal procedure UpdateCommissionLines(var SalesHeader: Record "Sales Header"; TempSalesHeader: Record "Sales Header" temporary)
+    var
+        SalesLine: Record "Sales Line";
+        BETFNDocumentCommissionLn: Record "BET FN Document Commission Ln";
+        BETFNCommissionMgt: Codeunit "BET FN Commission Mgt";
+        UpdateLines: Boolean;
+
+    begin
+        UpdateLines := true;
+
+        OnBeforeUpdateLines(SalesHeader, SalesLine, UpdateLines);
+        if not UpdateLines then
+            exit;
+
+        // Prüfung: noch nichts geliefert
+        if UpdateLines then begin
+            SalesLine.Reset();
+            SalesLine.SetCurrentKey("Qty. Shipped (Base)");
+            SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+            SalesLine.SetRange("Document No.", SalesHeader."No.");
+            SalesLine.SetRange(Type, SalesLine.Type::Item);
+            SalesLine.SetFilter("Qty. Shipped (Base)", '>0');
+            if not SalesLine.IsEmpty then
+                UpdateLines := false;
+        end;
+
+        // Provisionszeilen neu erstellen:
+        if UpdateLines then begin
+            SalesLine.Reset();
+            SalesLine.SetCurrentKey("Document Type", "Document No.", Type, "No.", "System-Created Entry");
+            SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+            SalesLine.SetRange("Document No.", SalesHeader."No.");
+            SalesLine.SetRange(Type, SalesLine.Type::Item);
+            OnBeforeCreateSalesCommissionLines(SalesHeader, SalesLine);
+            if SalesLine.FindSet(true) then
+                repeat
+                    BETFNCommissionMgt.CreateSalesCommissionLines(SalesLine);
+                until SalesLine.Next() = 0;
+        end;
+
+        // wenn keine Provisionszeilen vorhanden sind, dann Beleg merken:
+        if UpdateLines then begin
+            BETFNDocumentCommissionLn.Reset();
+            BETFNDocumentCommissionLn.SetRange(Type, BETFNDocumentCommissionLn.Type::Sale);
+            BETFNDocumentCommissionLn.SetRange("Document Type", SalesHeader."Document Type");
+            BETFNDocumentCommissionLn.SetRange("Document No.", SalesHeader."No.");
+            if BETFNDocumentCommissionLn.IsEmpty then begin
+                TempSalesHeader.Init();
+                TempSalesHeader.TransferFields(SalesHeader);
+                TempSalesHeader.Insert();
+            end;
+        end;
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnBeforeValidateShipmentDate(var SalesHeader: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header"; CurrFieldNo_P: Integer; var IsHandled: Boolean)
     begin
@@ -1196,6 +1299,16 @@ codeunit 5079400 "BET FN Sales Header Functions"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeUpdateSalesLineByChangedFieldName(SalesHeader_PT: Record "Sales Header"; var SalesLine_PT: Record "Sales Line"; ChangedFieldName_P: Text[100]; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeUpdateLines(var SalesHeader: Record "Sales Header"; SalesLine: Record "Sales Line"; var UpdateLines: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateSalesCommissionLines(var SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line")
     begin
     end;
 }

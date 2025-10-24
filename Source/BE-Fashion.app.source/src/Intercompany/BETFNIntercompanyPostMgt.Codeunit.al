@@ -343,7 +343,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                     SalesLine."BET FN Intercompany Src Ln No" := SourcePurchLine."Line No.";
                     BETFNICDSSalesMgt.CallSetSalesLineFieldsFromSourceSalesLine(SalesHeader, SalesLine, SourcePurchLine);
                     OnBeforeModifyCreatedSalesLine_UpdateICDocsFromSourceDoc(SalesLine, SourcePurchLine, ICInboxTransaction);
-                    SalesLine.Modify();
+                    SalesLine.Modify(true);
 
                     SourcePurchLine."BET FN Intercompany Dest Co" := CopyStr(CompanyName(), 1, MaxStrLen(SourcePurchLine."BET FN Intercompany Dest Co"));
                     SourcePurchLine."BET FN Intercompany Dest Subt" := SalesLine."Document Type".AsInteger();
@@ -1451,7 +1451,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
 
                 OnBeforeModifyCreatedSalesLine_CreateRetOrderFromInboxTrans(SalesLine, ReturnShipmentLine, ICInboxTransaction);
 
-                SalesLine.Modify();
+                SalesLine.Modify(true);
             until ReturnShipmentLine.Next() = 0;
 
             SalesHeader.Receive := true;

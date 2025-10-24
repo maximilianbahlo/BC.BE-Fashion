@@ -1059,6 +1059,22 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                 end;
             }
         }
+        addlast("F&unctions")
+        {
+            action("BET FN UpdateCommission")
+            {
+                Caption = 'Update Commission';
+                ToolTip = 'Create new Commission lines. Existing Lines would be deleted.';
+                Image = RefreshLines;
+                ApplicationArea = All;
+                trigger OnAction()
+                var
+                    BETFNSalesHeaderFunctions: Codeunit "BET FN Sales Header Functions";
+                begin
+                    BETFNSalesHeaderFunctions.UpdateCommissionFromSalesOrder(Rec, true);
+                end;
+            }
+        }
         addlast(Category_Process)
         {
             actionref("BET FN &External Procedures_Promoted"; "BET FN &External Procedures")

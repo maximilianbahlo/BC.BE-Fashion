@@ -274,7 +274,7 @@
                     SalesLine."BET FN Intercompany Src Ln No" := PurchaseLine."Line No.";
                     BETFNICDSSalesMgt.CallSetSalesLineFieldsFromSourceSalesLine(SalesHeader, SalesLine, PurchaseLine);
                     OnBeforeModifySalesLine(SalesLine, PurchaseLine, ICInboxTransaction);
-                    SalesLine.Modify();
+                    SalesLine.Modify(true);
 
                     PurchaseLine."BET FN Intercompany Dest Co" := CopyStr(CompanyName(), 1, 30);
                     PurchaseLine."BET FN Intercompany Dest Subt" := SalesLine."Document Type".AsInteger();
