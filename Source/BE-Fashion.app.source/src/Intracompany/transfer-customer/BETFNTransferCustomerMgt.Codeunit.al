@@ -13,7 +13,8 @@ codeunit 5232621 "BET FN Transfer Customer Mgt"
                       tabledata "Sales Header" = r,
                       tabledata "Sales Line" = r,
                       tabledata "Source Code Setup" = r,
-                      tabledata "Value Entry" = r;
+                      tabledata "Value Entry" = r,
+                      tabledata "Customer" = r;
 
     /// <summary>
     /// Clears the Buffer in the single instance codeunit that ist used to store global values from cod80.
@@ -625,12 +626,23 @@ codeunit 5232621 "BET FN Transfer Customer Mgt"
     /// Set transfer customer fields.
     /// </summary>
     /// <param name="SalesHeader"></param>
+    procedure SetTransferCustomerFields(var SalesHeader: Record "Sales Header")
+    var
+        Customer: Record Customer;
+    begin
+        Customer.Get(SalesHeader."Sell-to Customer No.");
+        SetTransferCustomerFields(SalesHeader, Customer);
+    end;
+
+    /// <summary>
+    /// Set transfer customer fields.
+    /// </summary>
+    /// <param name="SalesHeader"></param>
     /// <param name="Customer"></param>
     procedure SetTransferCustomerFields(var SalesHeader: Record "Sales Header"; Customer: Record Customer)
     begin
         case SalesHeader."Document Type" of
-            SalesHeader."Document Type"::Quote,
-            SalesHeader."Document Type"::"Blanket Order",
+            //SalesHeader."Document Type"::Quote,SalesHeader."Document Type"::"Blanket Order"
             SalesHeader."Document Type"::Order,
             SalesHeader."Document Type"::"Return Order":
                 begin
@@ -641,11 +653,6 @@ codeunit 5232621 "BET FN Transfer Customer Mgt"
                     SalesHeader."BET FN Shadow Location Code" := Customer."BET FN Shadow Location Code";
                     #endregion [shadow-stock]
                 end;
-            // TODO: Has to be checked if needed - overwritten by CopySellToCustomerAddressFieldsFromCustomer or UpdateShipToCodeFromCust in T36
-            SalesHeader."Document Type"::Invoice,
-                SalesHeader."Document Type"::"Credit Memo":
-                if Customer."BET FN Transfer Customer" and (Customer."BET FN Transfer Cust Loc Code" <> '') then
-                    SalesHeader.Validate(SalesHeader."Location Code", Customer."BET FN Transfer Cust Loc Code");
         end;
     end;
 
