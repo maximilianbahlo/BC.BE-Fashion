@@ -772,6 +772,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                             ValueEntry_LT.CalcSums("Item Ledger Entry Quantity");
                             InventoryQty_L := InventoryQty_L + ValueEntry_LT."Item Ledger Entry Quantity";
                         end;
+                        OnAfterCalculateInventory(SalesLine_PT, VariantCode_L, LocationInventory_LT, ZoneFilter_L, InventoryQty_L);
                     until LocationInventory_LT.Next() = 0;
 
 
@@ -2722,6 +2723,11 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeExitSkipCalculation(var AvailDateBuffer_PT: Record "BET FN Availability Date Buf"; SalesLine_PT: Record "Sales Line"; SizeCode_P: Code[10]; CompanyName_P: Text[30]; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCalculateInventory(SalesLine_PT: Record "Sales Line"; VariantCode_L: Code[10]; LocationInventory_LT: Record Location; ZoneFilter_L: Text; var InventoryQty_L: Decimal)
     begin
     end;
     #endregion    
