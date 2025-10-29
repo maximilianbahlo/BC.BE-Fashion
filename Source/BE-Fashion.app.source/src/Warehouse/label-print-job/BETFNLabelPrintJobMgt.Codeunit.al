@@ -78,6 +78,10 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
         PurchaseLine_LT.SetFilter("No.", '<>%1', '');
         PurchaseLine_LT.SetFilter("Variant Code", '<>%1', '');
         PurchaseLine_LT.SetFilter(Quantity, '>0');
+        IsHandled_L := false;
+        OnBeforeFindSetPurchaseLines(PurchaseHeader_PT, PurchaseLine_LT, IsHandled_L);
+        if IsHandled_L then
+            exit;
         if PurchaseLine_LT.FindSet(true) then begin
             if not HideDialog_L then begin
                 Clear(DialogMgt_LC);
@@ -2014,6 +2018,11 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckIfPrintJobExistsFN(WarehouseReceiptHeader_PT: Record "Warehouse Receipt Header"; Location_PT: Record Location; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFindSetPurchaseLines(var PurchaseHeader: Record "Purchase Header"; var PurchaseLine: Record "Purchase Line"; var IsHandled: Boolean)
     begin
     end;
 
