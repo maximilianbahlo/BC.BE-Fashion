@@ -198,18 +198,21 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
         TransferLine_LT.ReadIsolation := TransferLine_LT.ReadIsolation::UpdLock;
 
         if TransferLine_LT.FindFirst() then begin
-            if not IsCancel_P then
-                TransferLine_LT.Validate(Quantity, TransferLine_LT.Quantity + 1)
-            else begin
-                if (BETFNBarcodeScanSource = BETFNBarcodeScanSource::"Identification Card") then begin
-                    IdentCard_LT.Get(Barcode_P);
-                    IdentNoMgt_LC.ReduceReservationEntry(TransferLine_LT, IdentCard_LT);
+            IsHandled := false;
+            OnBeforeValidateQuantity(TransferHeader_PT, TransferLine_LT, Barcode_P, IsCancel_P, ItemNo_L, VariantCode_L, IsHandled);
+            if not IsHandled then
+                if not IsCancel_P then
+                    TransferLine_LT.Validate(Quantity, TransferLine_LT.Quantity + 1)
+                else begin
+                    if (BETFNBarcodeScanSource = BETFNBarcodeScanSource::"Identification Card") then begin
+                        IdentCard_LT.Get(Barcode_P);
+                        IdentNoMgt_LC.ReduceReservationEntry(TransferLine_LT, IdentCard_LT);
+                    end;
+                    if TransferLine_LT.Quantity > 0 then
+                        TransferLine_LT.Validate(Quantity, TransferLine_LT.Quantity - 1)
+                    else
+                        Error(CancellationNotPossibleErr);
                 end;
-                if TransferLine_LT.Quantity > 0 then
-                    TransferLine_LT.Validate(Quantity, TransferLine_LT.Quantity - 1)
-                else
-                    Error(CancellationNotPossibleErr);
-            end;
 
             OnBeforeUpdateTransferLine(TransferLine_LT, TransferHeader_PT, Barcode_P, ItemNo_L, VariantCode_L, false);
 
@@ -218,33 +221,37 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
             else
                 TransferLine_LT.Delete(true);
         end else begin
-            if IsCancel_P then
-                Error(CancellationNotPossibleErr);
+            IsHandled := false;
+            OnBeforeInsertNewTransferLine(TransferHeader_PT, TransferLine_LT, Barcode_P, IsCancel_P, ItemNo_L, VariantCode_L, IsHandled);
+            if not IsHandled then begin
+                if IsCancel_P then
+                    Error(CancellationNotPossibleErr);
 
-            TransferLine_LT.Reset();
-            TransferLine_LT.SetRange("Document No.", TransferHeader_PT."No.");
-            TransferLine_LT.ReadIsolation := TransferLine_LT.ReadIsolation::UpdLock;
+                TransferLine_LT.Reset();
+                TransferLine_LT.SetRange("Document No.", TransferHeader_PT."No.");
+                TransferLine_LT.ReadIsolation := TransferLine_LT.ReadIsolation::UpdLock;
 
-            if TransferLine_LT.FindLast() then
-                NextLineNo_L := TransferLine_LT."Line No." + 10000
-            else
-                NextLineNo_L := 10000;
+                if TransferLine_LT.FindLast() then
+                    NextLineNo_L := TransferLine_LT."Line No." + 10000
+                else
+                    NextLineNo_L := 10000;
 
-            TransferLine_LT.Init();
-            TransferLine_LT."Document No." := TransferHeader_PT."No.";
-            TransferLine_LT."Line No." := NextLineNo_L;
-            TransferLine_LT.Insert(true);
-            TransferLine_LT.Validate("Item No.", ItemNo_L);
-            TransferLine_LT.Validate("Variant Code", VariantCode_L);
+                TransferLine_LT.Init();
+                TransferLine_LT."Document No." := TransferHeader_PT."No.";
+                TransferLine_LT."Line No." := NextLineNo_L;
+                TransferLine_LT.Insert(true);
+                TransferLine_LT.Validate("Item No.", ItemNo_L);
+                TransferLine_LT.Validate("Variant Code", VariantCode_L);
 
-            if BETFNBarcodeScanSource = BETFNBarcodeScanSource::GTIN then
-                TransferLine_LT."BET FN GTIN Code" := Barcode_P;
+                if BETFNBarcodeScanSource = BETFNBarcodeScanSource::GTIN then
+                    TransferLine_LT."BET FN GTIN Code" := Barcode_P;
 
-            TransferLine_LT.Validate(Quantity, 1);
+                TransferLine_LT.Validate(Quantity, 1);
 
-            OnBeforeUpdateTransferLine(TransferLine_LT, TransferHeader_PT, Barcode_P, ItemNo_L, VariantCode_L, true);
+                OnBeforeUpdateTransferLine(TransferLine_LT, TransferHeader_PT, Barcode_P, ItemNo_L, VariantCode_L, true);
 
-            TransferLine_LT.Modify();
+                TransferLine_LT.Modify();
+            end;
         end;
 
         if BETFNBarcodeScanSource = BETFNBarcodeScanSource::"Identification Card" then
@@ -863,6 +870,16 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterCheckBarcodeEx(Barcode: Code[50]; var ItemNo: Code[20]; var VariantCode: Code[10]; var Result: Enum "BET FN Barcode Scan Source"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeValidateQuantity(var TransferHeader_PT: Record "Transfer Header"; var TransferLine_LT: Record "Transfer Line"; var Barcode_P: Code[20]; IsCancel_P: Boolean; ItemNo_L: Code[20]; VariantCode_L: Code[10]; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertNewTransferLine(var TransferHeader_PT: Record "Transfer Header"; var TransferLine_LT: Record "Transfer Line"; var Barcode_P: Code[20]; IsCancel_P: Boolean; ItemNo_L: Code[20]; VariantCode_L: Code[10]; var IsHandled: Boolean)
     begin
     end;
 }
