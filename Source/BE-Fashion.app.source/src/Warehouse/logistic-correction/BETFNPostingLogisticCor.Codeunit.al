@@ -35,12 +35,18 @@ codeunit 5407654 "BET FN Posting Logistic Cor"
         PostingDateDifferentToWorkDateQst: Label 'Attention: Posting Date %1 is different to WorkDate() %2.\Continue?', Comment = '%1 %2';
         PostInventoryCorrectionDocumentQst: Label 'Would you like to post the inventory correction document %1?', Comment = '%1';
         PostLbl: Label 'Post:';
+        IsHandled: Boolean;
     begin
-        if not ConfirmManagement.GetResponse(StrSubstNo(PostInventoryCorrectionDocumentQst, LogisticCorrectionHeader."No."), false) then
-            Error('');
+        OnBeforeConfirm(LogisticCorrectionHeader, IsHandled);
+        if not IsHandled then
+            if not ConfirmManagement.GetResponse(StrSubstNo(PostInventoryCorrectionDocumentQst, LogisticCorrectionHeader."No."), false) then
+                Error('');
 
         Clear(DialogMgt);
-        CallAdjustment(LogisticCorrectionHeader);
+        IsHandled := false;
+        OnBeforeCallAdjustment(LogisticCorrectionHeader, IsHandled);
+        if not IsHandled then
+            CallAdjustment(LogisticCorrectionHeader);
 
         if not UserSetup.Get(UserId()) or not UserSetup."BET FN Allowance Post Log Cor" then begin
             ErrorInfo.Title := MissingSetupLbl;
@@ -56,9 +62,12 @@ codeunit 5407654 "BET FN Posting Logistic Cor"
 
         LogisticCorrectionHeader.TestField("Posting Date");
         LogisticCorrectionHeader.TestField("Gen. Bus. Posting Group");
-        if LogisticCorrectionHeader."Posting Date" <> WorkDate() then
-            if not ConfirmManagement.GetResponse(StrSubstNo(PostingDateDifferentToWorkDateQst, LogisticCorrectionHeader."Posting Date", WorkDate()), false) then
-                Error('');
+        IsHandled := false;
+        OnBeforeConfirm(LogisticCorrectionHeader, IsHandled);
+        if not IsHandled then
+            if LogisticCorrectionHeader."Posting Date" <> WorkDate() then
+                if not ConfirmManagement.GetResponse(StrSubstNo(PostingDateDifferentToWorkDateQst, LogisticCorrectionHeader."Posting Date", WorkDate()), false) then
+                    Error('');
 
         LogisticCorrectionLine.Reset();
         LogisticCorrectionLine.SetRange("Document No.", LogisticCorrectionHeader."No.");
@@ -290,6 +299,16 @@ codeunit 5407654 "BET FN Posting Logistic Cor"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeFindSetLogisticCorrectionLine_CallAdjustment(var LogisticCorrectionLine_LT: Record "BET FN Logistic Correction Ln")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeConfirm(var LogisticCorrectionHeader: Record "BET FN Logistic Correction Hdr"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCallAdjustment(var LogisticCorrectionHeader: Record "BET FN Logistic Correction Hdr"; var IsHandled: Boolean)
     begin
     end;
 }
