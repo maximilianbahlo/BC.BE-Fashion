@@ -12,9 +12,9 @@ codeunit 5079401 "BET FN Sales Line Functions"
                               tabledata "BET FN Lot Detail Line" = r,
                               tabledata "BET FN Lot Header" = r,
                               tabledata "BET FN Order Type" = r,
-                              #pragma warning disable AL0432
+#pragma warning disable AL0432
                               tabledata "BET FN Sales Line Matrix" = r,
-                              #pragma warning restore AL0432
+#pragma warning restore AL0432
                               tabledata "BET FN Season Colour" = r,
                               tabledata "BET FN Size Runs Assigned" = r,
                               tabledata "BET FN Sizes Assigned" = r,
@@ -1079,9 +1079,12 @@ codeunit 5079401 "BET FN Sales Line Functions"
         SalesHeader_LT: Record "Sales Header";
         InnercompanyPostingMgt_LC: Codeunit "BET FN Innercompany Post Mgt";
     begin
+        if SalesLine_PT.IsTemporary then
+            exit;
+
         // Set inner company fields
-        SalesHeader_LT.Get(SalesLine_PT."Document Type", SalesLine_PT."Document No.");
-        InnercompanyPostingMgt_LC.SetIsInnerCompanyPostingOnSalesLine(SalesHeader_LT, SalesLine_PT, 1);
+        if SalesHeader_LT.Get(SalesLine_PT."Document Type", SalesLine_PT."Document No.") then
+            InnercompanyPostingMgt_LC.SetIsInnerCompanyPostingOnSalesLine(SalesHeader_LT, SalesLine_PT, 1);
     end;
 
     /// <summary>
