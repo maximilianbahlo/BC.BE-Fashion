@@ -382,7 +382,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                 HoldRecordRef_LRR.GetTable(HoldLine_LT);
                 DistrRecordRef_LRR.GetTable(DistributedLine_LT);
 
-                for i_L := InventoryLine_LT.FieldNo("Field 1") to InventoryLine_LT.FieldNo("Field 30") do begin
+                for i_L := InventoryLine_LT.FieldNo("Field 1") to InventoryLine_LT.FieldNo("Field 40") do begin
 
                     Clear(TmpQty_L);
                     Clear(InvQty_L);
@@ -461,7 +461,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         DistrRecordRef_LRR.GetTable(DistributionLine_PT);
         PurpRecordRef_LRR.GetTable(QtyPurposeLine_LT);
 
-        for i_L := SizeLine_LT.FieldNo("Field 1") to SizeLine_LT.FieldNo("Field 30") do begin
+        for i_L := SizeLine_LT.FieldNo("Field 1") to SizeLine_LT.FieldNo("Field 40") do begin
             Clear(Size_L);
             Clear(QtyTxt_L);
             Clear(Qty_L);
@@ -709,7 +709,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
             NewRecordRef_LRR.GetTable(NewLine_PT);
             OldRecordRef_LRR.GetTable(OldLine_PT);
 
-            for i := RestLine_LT.FieldNo("Field 1") to RestLine_LT.FieldNo("Field 30") do begin
+            for i := RestLine_LT.FieldNo("Field 1") to RestLine_LT.FieldNo("Field 40") do begin
 
                 RestFieldRef_LFR := RestRecordRef_LRR.Field(i);
                 NewFieldRef_LFR := NewRecordRef_LRR.Field(i);
@@ -918,7 +918,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
 
                 Field_LT.Reset();
                 Field_LT.SetRange(TableNo, Database::"BET FN Distribution Line Purch");
-                Field_LT.SetRange("No.", 200, 299);
+                Field_LT.SetRange("No.", DistributionLine_LT.FieldNo("Field 1"), DistributionLine_LT.FieldNo("Field 40"));
                 if Field_LT.Find('-') then
                     repeat
                         Clear(RestText_L);
@@ -1201,7 +1201,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
 
         Field_LT.Reset();
         Field_LT.SetRange(TableNo, Database::"BET FN Distribution Line Purch");
-        Field_LT.SetRange("No.", 200, 229);
+        Field_LT.SetRange("No.", DistributionLine_LT.FieldNo("Field 1"), DistributionLine_LT.FieldNo("Field 40"));
         Field_LT.Find('-');
         repeat
             SizeFieldRef_LFR := SizeRecordRef_LRR.Field(Field_LT."No.");
@@ -1231,7 +1231,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
 
         Field_LT.Reset();
         Field_LT.SetRange(TableNo, Database::"BET FN Distribution Line Purch");
-        Field_LT.SetRange("No.", 200, 229);
+        Field_LT.SetRange("No.", DistributionLine_LT.FieldNo("Field 1"), DistributionLine_LT.FieldNo("Field 40"));
         Field_LT.Find('-');
 
         case DistributionHeader_PT."Allocation Type" of
@@ -1568,7 +1568,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
 
         Clear(WholeQty_L);
 
-        for i := SizeLine_LT.FieldNo("Field 1") to SizeLine_LT.FieldNo("Field 30") do begin
+        for i := SizeLine_LT.FieldNo("Field 1") to SizeLine_LT.FieldNo("Field 40") do begin
 
             Clear(Size_L);
 
@@ -1691,7 +1691,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
 
                         BranchRecordRef_LRR.GetTable(BranchLine_LT);
 
-                        for i := 200 to 229 do begin
+                        for i := BranchLine_LT.FieldNo("Field 1") to BranchLine_LT.FieldNo("Field 40") do begin
 
                             Clear(RestQtyTxt_L);
                             Clear(BranchQtyTxt_L);
@@ -1811,7 +1811,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                     InvRecordRef_LRR.GetTable(InventoryLine_LT);
                     LotRecordRef_LRR.GetTable(LotLine_LT);
 
-                    for i := InventoryLine_LT.FieldNo("Field 1") to InventoryLine_LT.FieldNo("Field 30") do begin
+                    for i := InventoryLine_LT.FieldNo("Field 1") to InventoryLine_LT.FieldNo("Field 40") do begin
 
                         Clear(LotQty_L);
                         Clear(InvQty_L);
@@ -1928,7 +1928,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         LotRecordRef_LRR.GetTable(LotLine_LT);
         BranchRecordRef_LRR.GetTable(BranchLine_PT);
 
-        for i := BranchLine_PT.FieldNo("Field 1") to BranchLine_PT.FieldNo("Field 30") do begin
+        for i := BranchLine_PT.FieldNo("Field 1") to BranchLine_PT.FieldNo("Field 40") do begin
 
             BranchFieldRef_LFR := BranchRecordRef_LRR.Field(i);
 
@@ -2021,7 +2021,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         if DistribLinePurch_LT.Find('-') then
             repeat
                 BranchRecordRef_LRR.GetTable(DistribLinePurch_LT);
-                for i := 200 to 229 do begin
+                for i := DistribLinePurch_LT.FieldNo("Field 1") to DistribLinePurch_LT.FieldNo("Field 40") do begin
 
                     Clear(Qty_L);
 
@@ -2030,7 +2030,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                     Empty_L := Qty_L in ['', '0'];
 
                     if not Empty_L then
-                        i := 229;
+                        i := DistribLinePurch_LT.FieldNo("Field 40");
 
                 end;
             until (DistribLinePurch_LT.Next() = 0) or (not Empty_L);
@@ -2067,7 +2067,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
 
                 Field_LT.Reset();
                 Field_LT.SetRange(TableNo, Database::"BET FN Distribution Line Purch");
-                Field_LT.SetRange("No.", 200, 299);
+                Field_LT.SetRange("No.", DistribLineSize_LT.FieldNo("Field 1"), DistribLineSize_LT.FieldNo("Field 40"));
                 if Field_LT.Find('-') then
                     repeat
                         Clear(Size_L);
@@ -2450,12 +2450,12 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                 if DistributionLinePurchase_LT.FindSet(false) then
                     repeat
                         DistributionLinePurchase_LRR.GetTable(DistributionLinePurchase_LT);
-                        for i_L := DistributionLinePurchaseSize_LT.FieldNo("Field 1") to DistributionLinePurchaseSize_LT.FieldNo("Field 30") do begin
+                        for i_L := DistributionLinePurchaseSize_LT.FieldNo("Field 1") to DistributionLinePurchaseSize_LT.FieldNo("Field 40") do begin
                             Size_L := Format(DistributionLinePurchaseSize_LRR.Field(i_L));
                             if Size_L <> '' then
                                 CreateDistributionEntry(DistributionLinePurchase_LT, DistributionHeaderPurchase_PT, Format(DistributionLinePurchase_LRR.Field(i_L)), Size_L, DistributionEntryNo_L)
                             else
-                                i_L := DistributionLinePurchaseSize_LT.FieldNo("Field 30");
+                                i_L := DistributionLinePurchaseSize_LT.FieldNo("Field 40");
                         end;
                     until DistributionLinePurchase_LT.Next() = 0;
             until DistributionLinePurchaseSize_LT.Next() = 0;
@@ -2641,7 +2641,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
 
             Isempty_L := true;
 
-            for i := 200 to 229 do begin
+            for i := BranchDistributionLine_LT.FieldNo("Field 1") to BranchDistributionLine_LT.FieldNo("Field 40") do begin
                 Clear(Qty_L);
                 Clear(QtyTxt_L);
 
@@ -2652,8 +2652,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                     Isempty_L := Qty_L = 0;
 
                 if not Isempty_L then
-                    i := 229
-
+                    i := BranchDistributionLine_LT.FieldNo("Field 40");
             end;
 
             if not Isempty_L then begin
@@ -2683,7 +2682,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
 
                 SizeRecordRef_LRR.GetTable(SizeDistributionLine_LT);
 
-                for i := 200 to 229 do begin
+                for i := SizeDistributionLine_LT.FieldNo("Field 1") to SizeDistributionLine_LT.FieldNo("Field 40") do begin
                     Clear(Size_L);
                     Clear(Qty_L);
                     Clear(QtyTxt_L);
