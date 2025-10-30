@@ -298,7 +298,7 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
         CheckAndUpdateClosePage();
     end;
 
-    var
+    protected var
         TempBETFNMDEProcess: Record "BET FN MDE Process" temporary;
         BETFNPickingCarriageHeader: Record "BET FN Picking Carriage Header";
         WarehouseActivityHeader: Record "Warehouse Activity Header";
