@@ -8,7 +8,7 @@ codeunit 5232694 "Default Lot Select Item" implements "I Default Lot Select"
     Access = Public;
     Permissions = tabledata "BET FN Size Runs Assigned" = r,
                       tabledata "Default Lot Header" = ri,
-                      tabledata "Item" = r;
+    tabledata "Item" = r;
 
     /// <summary>
     /// Collects and shows the default lots for the given variant record.
@@ -49,7 +49,7 @@ codeunit 5232694 "Default Lot Select Item" implements "I Default Lot Select"
 
         Item := VariantRecord;
 
-        OnBeforeFilterDefaultLots(Item, DefaultLotHeader, CollectedDefaultLotHeaders, IsHandled);
+        OnBeforeGetDefaultLots(Item, DefaultLotHeader, CollectedDefaultLotHeaders, IsHandled);
         if IsHandled then
             exit;
 
@@ -78,7 +78,7 @@ codeunit 5232694 "Default Lot Select Item" implements "I Default Lot Select"
 
         DefaultLotHeader.SetFilter("Source Code", SourceCodeFilter);
 
-        OnAfterFilterDefaultLots(Item, DefaultLotHeader, CollectedDefaultLotHeaders);
+        OnAfterFilterDefaultLots_OnBeforeFindset(Item, DefaultLotHeader);
         if DefaultLotHeader.FindSet() then
             repeat
                 CollectedDefaultLotHeaders.Init();
@@ -110,7 +110,7 @@ codeunit 5232694 "Default Lot Select Item" implements "I Default Lot Select"
 
         Item := VariantRecord;
 
-        OnBeforeFilterExistingDefaultLots(Item, DefaultLotHeader, IsHandled);
+        OnBeforeCheckIfDefaultLotsExist(Item, DefaultLotHeader, IsHandled);
         if IsHandled then
             exit(not DefaultLotHeader.IsEmpty());
 
@@ -139,27 +139,51 @@ codeunit 5232694 "Default Lot Select Item" implements "I Default Lot Select"
 
         DefaultLotHeader.SetFilter("Source Code", SourceCodeFilter);
 
-        OnAfterFilterExistingDefaultLots(Item, DefaultLotHeader);
+        OnAfterCheckIfDefaultLotsExist_OnBeforeExit(Item, DefaultLotHeader);
         exit(not DefaultLotHeader.IsEmpty());
     end;
 
+    [Obsolete('#43129 Pending removal - Will be removed)', '27.0')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeFilterDefaultLots(Item: Record Item; DefaultLotHeader: Record "Default Lot Header"; var CollectedDefaultLotHeaders: Record "Default Lot Header"; var IsHandled: Boolean)
     begin
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetDefaultLots(Item: Record Item; var DefaultLotHeader: Record "Default Lot Header"; var CollectedDefaultLotHeaders: Record "Default Lot Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [Obsolete('#43129 Pending removal - Will be removed)', '27.0')]
+    [IntegrationEvent(false, false)]
     local procedure OnAfterFilterDefaultLots(Item: Record Item; DefaultLotHeader: Record "Default Lot Header"; var CollectedDefaultLotHeaders: Record "Default Lot Header")
     begin
     end;
 
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterFilterDefaultLots_OnBeforeFindset(Item: Record Item; var DefaultLotHeader: Record "Default Lot Header")
+    begin
+    end;
+
+    [Obsolete('#43129 Pending removal - Will be removed)', '27.0')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeFilterExistingDefaultLots(Item: Record Item; DefaultLotHeader: Record "Default Lot Header"; var IsHandled: Boolean)
     begin
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckIfDefaultLotsExist(Item: Record Item; var DefaultLotHeader: Record "Default Lot Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [Obsolete('#43129 Pending removal - Will be removed)', '27.0')]
+    [IntegrationEvent(false, false)]
     local procedure OnAfterFilterExistingDefaultLots(Item: Record Item; DefaultLotHeader: Record "Default Lot Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCheckIfDefaultLotsExist_OnBeforeExit(Item: Record Item; var DefaultLotHeader: Record "Default Lot Header")
     begin
     end;
 }

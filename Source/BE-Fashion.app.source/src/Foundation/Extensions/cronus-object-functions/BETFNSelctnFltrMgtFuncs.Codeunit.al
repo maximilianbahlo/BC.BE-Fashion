@@ -347,5 +347,17 @@ codeunit 5079425 "BET FN Selctn Fltr Mgt Funcs"
         exit(SelectionFilterManagement.GetSelectionFilter(RecRef, DefaultLotHeader.FieldNo("No.")));
     end;
 
+    procedure GetSelectionFilter(VariantRecord: Variant; FieldNo: Integer): Text
+    var
+        SelectionFilterManagement: Codeunit SelectionFilterManagement;
+        RecRef: RecordRef;
+    begin
+        if not VariantRecord.IsRecord() then
+            exit('');
+
+        RecRef.GetTable(VariantRecord);
+        exit(SelectionFilterManagement.GetSelectionFilter(RecRef, FieldNo));
+    end;
+
 }
 

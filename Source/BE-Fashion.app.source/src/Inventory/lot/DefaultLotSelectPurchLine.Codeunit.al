@@ -54,7 +54,7 @@ codeunit 5232707 "Default Lot Select Purch Line" implements "I Default Lot Selec
         if PurchaseLine."No." = '' then
             exit;
 
-        OnBeforeFilterDefaultLots(PurchaseLine, DefaultLotHeader, CollectedDefaultLotHeaders, IsHandled);
+        OnBeforeGetDefaultLots(PurchaseLine, DefaultLotHeader, CollectedDefaultLotHeaders, IsHandled);
         if IsHandled then
             exit;
 
@@ -77,7 +77,7 @@ codeunit 5232707 "Default Lot Select Purch Line" implements "I Default Lot Selec
 
         DefaultLotHeader.SetFilter("Source Code", SourceCodeFilter);
 
-        OnAfterFilterDefaultLots(PurchaseLine, DefaultLotHeader, CollectedDefaultLotHeaders);
+        OnAfterFilterDefaultLots_OnBeforeFindset(PurchaseLine, DefaultLotHeader);
         if DefaultLotHeader.FindSet() then
             repeat
                 CollectedDefaultLotHeaders.Init();
@@ -114,7 +114,7 @@ codeunit 5232707 "Default Lot Select Purch Line" implements "I Default Lot Selec
         if PurchaseLine."No." = '' then
             exit(false);
 
-        OnBeforeFilterExistingDefaultLots(PurchaseLine, DefaultLotHeader, IsHandled);
+        OnBeforeCheckIfDefaultLotsExist(PurchaseLine, DefaultLotHeader, IsHandled);
         if IsHandled then
             exit(not DefaultLotHeader.IsEmpty());
 
@@ -137,27 +137,52 @@ codeunit 5232707 "Default Lot Select Purch Line" implements "I Default Lot Selec
 
         DefaultLotHeader.SetFilter("Source Code", SourceCodeFilter);
 
-        OnAfterFilterExistingDefaultLots(PurchaseLine, DefaultLotHeader);
+        OnAfterCheckIfDefaultLotsExist_OnBeforeExit(PurchaseLine, DefaultLotHeader);
         exit(not DefaultLotHeader.IsEmpty());
     end;
 
+    [Obsolete('#43129 Pending removal - Will be removed)', '27.0')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeFilterDefaultLots(PurchaseLine: Record "Purchase Line"; DefaultLotHeader: Record "Default Lot Header"; var CollectedDefaultLotHeaders: Record "Default Lot Header"; var IsHandled: Boolean)
     begin
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetDefaultLots(PurchaseLine: Record "Purchase Line"; var DefaultLotHeader: Record "Default Lot Header"; var CollectedDefaultLotHeaders: Record "Default Lot Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [Obsolete('#43129 Pending removal - Will be removed)', '27.0')]
+    [IntegrationEvent(false, false)]
     local procedure OnAfterFilterDefaultLots(PurchaseLine: Record "Purchase Line"; DefaultLotHeader: Record "Default Lot Header"; var CollectedDefaultLotHeaders: Record "Default Lot Header")
     begin
     end;
 
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterFilterDefaultLots_OnBeforeFindset(PurchaseLine: Record "Purchase Line"; var DefaultLotHeader: Record "Default Lot Header")
+    begin
+    end;
+
+    [Obsolete('#43129 Pending removal - Will be removed)', '27.0')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeFilterExistingDefaultLots(PurchaseLine: Record "Purchase Line"; DefaultLotHeader: Record "Default Lot Header"; var IsHandled: Boolean)
     begin
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckIfDefaultLotsExist(PurchaseLine: Record "Purchase Line"; var DefaultLotHeader: Record "Default Lot Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [Obsolete('#43129 Pending removal - Will be removed)', '27.0')]
+    [IntegrationEvent(false, false)]
     local procedure OnAfterFilterExistingDefaultLots(PurchaseLine: Record "Purchase Line"; DefaultLotHeader: Record "Default Lot Header")
     begin
     end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCheckIfDefaultLotsExist_OnBeforeExit(PurchaseLine: Record "Purchase Line"; var DefaultLotHeader: Record "Default Lot Header")
+    begin
+    end;
+
 }

@@ -1,6 +1,7 @@
 namespace BeTerna.Fashion.Inventory.Lot.Document;
 
 using BeTerna.Fashion.Inventory.Lot;
+using System.Text;
 
 page 5407823 "Default Lot List"
 {
@@ -95,7 +96,7 @@ page 5407823 "Default Lot List"
         BETFNSelctnFltrMgtFuncs: Codeunit "BET FN Selctn Fltr Mgt Funcs";
     begin
         CurrPage.SetSelectionFilter(DefaultLotHeader);
-        exit(BETFNSelctnFltrMgtFuncs.GetSelectionFilterForDefaultLot(DefaultLotHeader));
+        exit(BETFNSelctnFltrMgtFuncs.GetSelectionFilter(DefaultLotHeader, DefaultLotHeader.FieldNo("No.")));
     end;
 
     /// <summary>
