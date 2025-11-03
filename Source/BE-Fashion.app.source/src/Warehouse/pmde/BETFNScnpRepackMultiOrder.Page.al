@@ -428,6 +428,7 @@ page 5407704 "BET FN Scnp Repack Multi Order"
                     NewPackageNo_L := MDEMultiPickWhseMgt_GC.RePackContainer(PackageHeader_GT."No.", ShippingUnit_GT.Code, '');
                     PackageHeader_GT.Get(NewPackageNo_L);
                     Clear(ScanpageControlScanning_LP);
+                    ScanpageControlScanning_LP.SetShippingStationCode(ShippingStationCode);
                     ScanpageControlScanning_LP.SetParameter(WarehouseShipmentHeader_GT."No.", PackageHeader_GT."No.");
                     ScanpageControlScanning_LP.Run();
                     ClearValues(0); // alles

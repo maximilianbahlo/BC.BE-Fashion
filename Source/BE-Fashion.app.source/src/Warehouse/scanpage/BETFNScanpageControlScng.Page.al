@@ -2026,6 +2026,11 @@ page 5407509 "BET FN Scanpage Control Scng"
         this.ShippingStationEnabled := BETFNShpgStatFunction.SetShippingStationVisibility();
     end;
 
+    procedure SetShippingStationCode(ShippingStationCodeExt: Code[10])
+    begin
+        ShippingStationCode := ShippingStationCodeExt;
+    end;
+
     [Obsolete('This method is obsolete. Please use ClosePageFunction() in Codeunit "BET FN Shpg Stat Function".', '26.2')]
     procedure ClosePageFunction()
     var
