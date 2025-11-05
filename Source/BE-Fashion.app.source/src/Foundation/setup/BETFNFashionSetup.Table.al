@@ -214,14 +214,14 @@ table 5079200 "BET FN Fashion Setup"
         {
             Caption = 'Default Return Location';
             TableRelation = Location;
-            ToolTip = 'Specifies the Default Return Location Code.';
+            ToolTip = 'Specifies the Default Return Location Code. It is overwritten in sales return lines if an alternative setup is specified for the return reason.';
         }
         field(36; "Post direct Transfer with FN"; Boolean)
         {
 
-            Caption = 'Post diRect Transfer with FN';
+            Caption = 'Post direct Transfer with FN';
             InitValue = true;
-            ToolTip = 'Specifies if diRect transfers are posted using BE-terna Fashion posting methods.';
+            ToolTip = 'Specifies if direct transfers are posted using BE-terna Fashion posting methods.';
         }
         field(40; FDim1; Code[20])
         {
@@ -488,7 +488,7 @@ table 5079200 "BET FN Fashion Setup"
         field(91; "Complete Transfer Order"; Boolean)
         {
             Caption = 'Complete Transfer Order';
-            ToolTip = 'Specifies if complete Transfer Orders are used.';
+            ToolTip = 'Specifies if partly transfered orders are deleted.';
         }
         field(92; "Use Colour Seasons"; Boolean)
         {
