@@ -104,7 +104,7 @@ page 5407823 "Default Lot List"
     /// </summary>
     /// <param name="DefaultLotHeader"></param>
     /// <returns></returns>
-    internal procedure SetSelection(var DefaultLotHeader: Record "Default Lot Header")
+    procedure SetSelection(var DefaultLotHeader: Record "Default Lot Header")
     begin
         CurrPage.SetSelectionFilter(DefaultLotHeader);
     end;
