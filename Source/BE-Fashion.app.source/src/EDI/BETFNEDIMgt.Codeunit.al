@@ -673,6 +673,11 @@ codeunit 5079459 "BET FN EDI Mgt"
                 ColIndex_L := TempColIndex; // restore original column index
         end;
 
+        IsHandled := false;
+        this.OnAfterCreateLineOnBeforeAddBOM(RecRef_PTR, Line_P, AddBOM_P, ConvertCharacters_P, EventPubReturn, IsHandled);
+        if IsHandled then
+            exit(EventPubReturn);
+
         if AddBOM_P then
             this.AddBOM(Line_P);
 
@@ -2603,6 +2608,11 @@ codeunit 5079459 "BET FN EDI Mgt"
 
     [IntegrationEvent(false, false)]
     internal procedure OnGetInternalParticipantNo2OnFilterGLNParticipants(var GLNParticipants: Record "BET FN GLN Participants"; GLN: Code[13]; SourceType_P: Enum "BET FN EDI Source Part. Type"; InternalParticipantNo: Code[20])
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    internal procedure OnAfterCreateLineOnBeforeAddBOM(var RecRef_PTR: RecordRef; var Line_P: Text; var AddBOM_P: Boolean; var ConvertCharacters_P: Boolean; var EventPubReturn: Boolean; var IsHandled: Boolean)
     begin
     end;
 }
