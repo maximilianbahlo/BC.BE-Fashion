@@ -342,9 +342,10 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                 trigger OnAction()
                 var
                     PurchHeader: Record "Purchase Header";
+
                 begin
                     // [licensing]
-                    CheckLicence();
+                    BETFNLicenseCheckMgt.CheckLicense();
 
                     PurchHeader.Reset();
                     PurchHeader.SetRange("Document Type", Rec."Document Type");
@@ -363,9 +364,10 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                 trigger OnAction()
                 var
                     BETFNExtendedDocumentStatistic: Page "BET FN Ext. Doc. Statistic";
+
                 begin
                     // [licensing]
-                    CheckLicence();
+                    BETFNLicenseCheckMgt.CheckLicense();
 
                     BETFNExtendedDocumentStatistic.SetSourceDoc(Rec);
                     BETFNExtendedDocumentStatistic.Run();
@@ -386,9 +388,10 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                 var
                     BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
                     RecordRef: RecordRef;
+
                 begin
                     // [licensing]
-                    CheckLicence();
+                    BETFNLicenseCheckMgt.CheckLicense();
 
                     RecordRef.GetTable(Rec);
                     BETFNFashionDocumentMgt.EditDocuments(RecordRef);
@@ -436,9 +439,10 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                 trigger OnAction()
                 var
                     ApprovalEntries: Page "Approval Entries";
+
                 begin
                     // [licensing]
-                    CheckLicence();
+                    BETFNLicenseCheckMgt.CheckLicense();
 
                     ApprovalEntries.SetRecordFilters(Database::"Purchase Header", Rec."Document Type", Rec."No.");
                     ApprovalEntries.Run();
@@ -505,9 +509,10 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                 trigger OnAction()
                 var
                     BETFNPurchaseComponentMgt: Codeunit "BET FN Purchase Component Mgt";
+
                 begin
                     // [licensing]
-                    CheckLicence();
+                    BETFNLicenseCheckMgt.CheckLicense();
                     Clear(BETFNPurchaseComponentMgt);
                     BETFNPurchaseComponentMgt.GetComponentProvidings(Rec);
                 end;
@@ -559,9 +564,10 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                 trigger OnAction()
                 var
                     BETFNPurchaseOrderSplitMgt: Codeunit "BET FN Purchase Order Spt Mgt";
+
                 begin
                     // [licensing]
-                    CheckLicence();
+                    BETFNLicenseCheckMgt.CheckLicense();
 
                     BETFNPurchaseOrderSplitMgt.CallOrderSplit(Rec);
                 end;
@@ -580,9 +586,10 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                 trigger OnAction()
                 var
                     BETFNLabelPrintJobMgt: Codeunit "BET FN Label Print Job Mgt";
+
                 begin
                     // [licensing]
-                    CheckLicence();
+                    BETFNLicenseCheckMgt.CheckLicense();
                     BETFNLabelPrintJobMgt.CreateLabelPrintJobFromPurchaseOrder(Rec, false, false, false, true);
                 end;
             }
@@ -602,10 +609,11 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                 trigger OnAction()
                 var
                     BETFNProcessChainHeader: Record "BET FN Process Chain Header";
+
                 begin
-#pragma warning disable LC0068 // TODO: - refactor Code in PageExtension                    
                     // [licensing]
-                    CheckLicence();
+                    BETFNLicenseCheckMgt.CheckLicense();
+#pragma warning disable LC0068 // TODO: - refactor Code in PageExtension                    
 
                     BETFNProcessChainHeader.Reset();
                     BETFNProcessChainHeader.SetCurrentKey("Assigned Order No.");
@@ -637,9 +645,10 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                     var
                         PurchaseLine: Record "Purchase Line";
                         BETFNPurchaseLineFunctions: Codeunit "BET FN Purchase Line Functions";
+
                     begin
                         // [licensing]
-                        CheckLicence();
+                        BETFNLicenseCheckMgt.CheckLicense();
 
                         CurrPage.PurchLines.Page.SetSelectionFilter(PurchaseLine);
                         BETFNPurchaseLineFunctions.BETFNCancelSelectedLines(PurchaseLine, true);
@@ -657,9 +666,10 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                     var
                         PurchaseLine: Record "Purchase Line";
                         BETFNPurchaseLineFunctions: Codeunit "BET FN Purchase Line Functions";
+
                     begin
                         // [licensing]
-                        CheckLicence();
+                        BETFNLicenseCheckMgt.CheckLicense();
 
                         CurrPage.PurchLines.Page.SetSelectionFilter(PurchaseLine);
                         BETFNPurchaseLineFunctions.BETFNCancelSelectedLines(PurchaseLine, false);
@@ -679,9 +689,10 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                     BETFNKeepInStockMgt: Codeunit "BET FN Keep In Stock Mgt";
                     ConfirmManagement: Codeunit "Confirm Management";
                     CreateKeepInStockQtyQst: Label 'Would you like to create the keep in stock quantities?';
+
                 begin
                     // [licensing]
-                    CheckLicence();
+                    BETFNLicenseCheckMgt.CheckLicense();
                     if not ConfirmManagement.GetResponse(CreateKeepInStockQtyQst, false) then
                         exit;
 
@@ -713,9 +724,10 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                 var
                     BETFNIdentNoMgt: Codeunit "BET FN Identification No Mgt";
                     IdentNumbersCreatedMsg: Label 'Ident Numbers created';
+
                 begin
                     // [licensing]
-                    CheckLicence();
+                    BETFNLicenseCheckMgt.CheckLicense();
 
                     BETFNIdentNoMgt.CreateIdentNoFromPurchOrder(Rec);
                     Message(IdentNumbersCreatedMsg);
@@ -735,9 +747,10 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                 trigger OnAction()
                 var
                     BETFNDocumentPrintFunctions: Codeunit "BET FN Document Print Funcs";
+
                 begin
                     // [licensing]
-                    CheckLicence();
+                    BETFNLicenseCheckMgt.CheckLicense();
 
                     BETFNDocumentPrintFunctions.EmailPurchOrderDirectly(Rec);
                 end;
@@ -758,9 +771,10 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                     BETFNDistributionHeader: Record "BET FN Distribution Hdr Purch";
                     BETFNItemDistributionMgt: Codeunit "BET FN Item Distribution Mgt";
                     DirectOrderCannotDistributeErr: Label 'Direct order can not distribute %1once more.', Comment = '%1';
+
                 begin
                     // [licensing]
-                    CheckLicence();
+                    BETFNLicenseCheckMgt.CheckLicense();
 
                     if Rec."BET FN Direct Order" then
                         Error(DirectOrderCannotDistributeErr, Rec."No.");
@@ -859,6 +873,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
 
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
         IsCompleteDocument: Boolean;
         ProductionSubVisibile: Boolean;
         ShowAllColours: Boolean;
@@ -881,12 +896,13 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
     /// <summary>
     /// Check if BE-terna Fashion is licensed.
     /// </summary>
+    [Obsolete('#39910 Pending removal -Remove. Use CheckLicense() in CU "BET FN License Check Mgt"', '27.0')]
     local procedure CheckLicence(): Boolean;
     var
-        BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
+        BETFNLicenseCheckMgt1: Codeunit "BET FN License Check Mgt";
     begin
         // [licensing]
-        BETFNLicenseCheckMgt.CheckLicense();
+        BETFNLicenseCheckMgt1.CheckLicense();
     end;
 
     var

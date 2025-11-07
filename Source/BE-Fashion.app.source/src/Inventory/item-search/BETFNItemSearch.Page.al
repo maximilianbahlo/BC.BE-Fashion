@@ -546,9 +546,10 @@ page 5407520 "BET FN Item Search"
     trigger OnOpenPage()
     var
         BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
+        BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
     begin
         // [licensing]
-        CheckLicence();
+        BETFNLicenseCheckMgt.CheckLicense();
 
         Rec.Reset();
         Rec.DeleteAll();
@@ -700,6 +701,7 @@ page 5407520 "BET FN Item Search"
     /// <summary>
     /// Check if BE-terna Fashion is licensed.
     /// </summary>
+    [Obsolete('#39910 Pending removal - Remove. Use CheckLicense() in CU "BET FN License Check Mgt"', '27.0')]
     local procedure CheckLicence(): Boolean;
     var
         BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";

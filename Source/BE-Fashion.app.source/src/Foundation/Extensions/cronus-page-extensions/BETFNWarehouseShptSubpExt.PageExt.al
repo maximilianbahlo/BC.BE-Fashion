@@ -165,9 +165,10 @@ pageextension 5079243 "BET FN Warehouse Shpt Subp Ext" extends "Whse. Shipment S
                 trigger OnAction()
                 var
                     BinContentFunctions_LC: Codeunit "BET FN Bin Content Functions";
+                    BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
                 begin
                     // [licensing]
-                    CheckLicence();
+                    BETFNLicenseCheckMgt.CheckLicense();
 
                     BinContentFunctions_LC.ShowBinContentsForZone_FN(Rec."Location Code", Rec."Item No.", Rec."Variant Code");
                 end;
@@ -188,6 +189,7 @@ pageextension 5079243 "BET FN Warehouse Shpt Subp Ext" extends "Whse. Shipment S
     /// <summary>
     /// Check if BE-terna Fashion is licensed.
     /// </summary>
+    [Obsolete('#39910 Pending removal - Remove. Use CheckLicense() in CU "BET FN License Check Mgt"', '27.0')]
     local procedure CheckLicence(): Boolean;
     var
         BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";

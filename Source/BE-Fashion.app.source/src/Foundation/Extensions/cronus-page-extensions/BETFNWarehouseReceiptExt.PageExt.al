@@ -231,7 +231,7 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
                     WhseDocStatistics_LP: Page "BET FN Warehouse Doc Stats";
                 begin
                     // [licensing]
-                    CheckLicence();
+                    BETFNLicenseCheckMgt.CheckLicense();
 
                     WhseDocStatistics_LP.CallCalculateValues(Rec."No.", Database::"Warehouse Receipt Header");
                     WhseDocStatistics_LP.RunModal();
@@ -267,7 +267,7 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
                     WarehouseReceiptFunctions_LC: Codeunit "BET FN Warehouse Receipt Funcs";
                 begin
                     // [licensing]
-                    CheckLicence();
+                    BETFNLicenseCheckMgt.CheckLicense();
 
                     WarehouseReceiptFunctions_LC.GetSourceDocument_FN(Rec, PurchOrder_G);
                 end;
@@ -285,7 +285,7 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
                     WarehouseReceiptFunctions_LC: Codeunit "BET FN Warehouse Receipt Funcs";
                 begin
                     // [licensing]
-                    CheckLicence();
+                    BETFNLicenseCheckMgt.CheckLicense();
 
                     WarehouseReceiptFunctions_LC.GetOrderLines_FN(Rec);
                 end;
@@ -306,7 +306,7 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
                     LabelPrintJobMgt_LC: Codeunit "BET FN Label Print Job Mgt";
                 begin
                     // [licensing]
-                    CheckLicence();
+                    BETFNLicenseCheckMgt.CheckLicense();
                     LabelPrintJobMgt_LC.CreateLabelPrintJobFromWarehouseReceipt(Rec, false, false, false, true);
                 end;
             }
@@ -323,7 +323,7 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
                     IdentNumbersCreatedMsg: Label 'Ident Numbers created';
                 begin
                     // [licensing]
-                    CheckLicence();
+                    BETFNLicenseCheckMgt.CheckLicense();
 
                     IdentNoMgt_LC.CreateIdentNoFromWHReceipt(Rec);
                     Message(IdentNumbersCreatedMsg);
@@ -342,7 +342,7 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
                     ScanCheckMgt_LC: Codeunit "BET FN Scan Check Mgt";
                 begin
                     // [licensing]
-                    CheckLicence();
+                    BETFNLicenseCheckMgt.CheckLicense();
                     ScanCheckMgt_LC.CreateScanDocument(Rec, true);
                 end;
             }
@@ -378,7 +378,7 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
                     RecordRef_LRR: RecordRef;
                 begin
                     // [licensing]
-                    CheckLicence();
+                    BETFNLicenseCheckMgt.CheckLicense();
 
                     RecordRef_LRR.GetTable(Rec);
                     FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
@@ -398,7 +398,7 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
                     RecordRef_LRR: RecordRef;
                 begin
                     // [licensing]
-                    CheckLicence();
+                    BETFNLicenseCheckMgt.CheckLicense();
 
                     RecordRef_LRR.GetTable(Rec);
                     FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
@@ -537,16 +537,18 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
     /// <summary>
     /// Check if BE-terna Fashion is licensed.
     /// </summary>
+    [Obsolete('#39910 Pending removal - Remove. Use CheckLicense() in CU "BET FN License Check Mgt"', '27.0')]
     local procedure CheckLicence(): Boolean;
     var
-        BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
+        BETFNLicenseCheckMgt1: Codeunit "BET FN License Check Mgt";
     begin
         // [licensing]
-        BETFNLicenseCheckMgt.CheckLicense();
+        BETFNLicenseCheckMgt1.CheckLicense();
     end;
 
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
         CreateAdviceAllowed_G: Boolean;
         ExtDocsNewVisible_G: Boolean;
         ExtDocsVisible_G: Boolean;

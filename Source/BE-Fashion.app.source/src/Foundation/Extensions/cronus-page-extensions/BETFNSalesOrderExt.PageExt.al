@@ -709,9 +709,10 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                 var
                     BETFNAdvancedTextMgt: Codeunit "BET FN Advanced Text Mgt";
                     RecRef: RecordRef;
+
                 begin
                     // [licensing]
-                    CheckLicence();
+                    BETFNLicenseCheckMgt.CheckLicense();
 
                     CurrPage.SaveRecord();
                     RecRef.GetTable(Rec);
@@ -734,7 +735,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                         RecRef: RecordRef;
                     begin
                         // [licensing]
-                        CheckLicence();
+                        BETFNLicenseCheckMgt.CheckLicense();
 
                         RecRef.GetTable(Rec);
                         BETFNAdvancedTextMgt.EditAdvancedText(RecRef, false);
@@ -756,7 +757,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                     BETFNCustomerBlockReasonMgt: Codeunit "BET FN Customer Block Rsn Mgt";
                 begin
                     // [licensing]
-                    CheckLicence();
+                    BETFNLicenseCheckMgt.CheckLicense();
 
                     BETFNCustomerBlockReasonMgt.CallChangeCustomerBlockOnSalesHeader(Rec);
                 end;
@@ -779,7 +780,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                     CreatePurchaseOrderQst: Label 'Should for sales order %1 create purchase orders?', Comment = '%1';
                 begin
                     // [licensing]
-                    CheckLicence();
+                    BETFNLicenseCheckMgt.CheckLicense();
 
                     if not ConfirmManagement.GetResponse(StrSubstNo(CreatePurchaseOrderQst, Rec."No."), false) then
                         exit;
@@ -802,7 +803,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                     BETFNLabelPrintJobMgt: Codeunit "BET FN Label Print Job Mgt";
                 begin
                     // [licensing]
-                    CheckLicence();
+                    BETFNLicenseCheckMgt.CheckLicense();
                     BETFNLabelPrintJobMgt.CreateLabelPrintJobFromSalesOrder(Rec, false, false, false, true);
                 end;
             }
@@ -818,7 +819,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                     BETFNPickingProposalMgt: Codeunit "BET FN Picking Proposal Mgt";
                 begin
                     // [licensing]
-                    CheckLicence();
+                    BETFNLicenseCheckMgt.CheckLicense();
 
                     Clear(BETFNPickingProposalMgt);
                     BETFNPickingProposalMgt.CreatePickingPropFromSalesOrder(Rec, true, false, true);  // ShowWhseShipment,ReleaseWhsShipment,AskConfirm
@@ -842,7 +843,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                     CreateKeepInStockQtyQst: Label 'Would you like to create the keep in stock quantities?';
                 begin
                     // [licensing]
-                    CheckLicence();
+                    BETFNLicenseCheckMgt.CheckLicense();
                     if not ConfirmManagement.GetResponse(CreateKeepInStockQtyQst, false) then
                         exit;
 
@@ -866,7 +867,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                     begin
 #pragma warning disable LC0068 // TODO: - refactor Code in PageExtension                        
                         // [licensing]
-                        CheckLicence();
+                        BETFNLicenseCheckMgt.CheckLicense();
 
                         SalesLine.Reset();
                         SalesLine.SetRange("Document Type", Rec."Document Type");
@@ -892,7 +893,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                         SalesLine: Record "Sales Line";
                     begin
                         // [licensing]
-                        CheckLicence();
+                        BETFNLicenseCheckMgt.CheckLicense();
 
                         SalesLine.Reset();
                         SalesLine.SetRange("Document Type", Rec."Document Type");
@@ -922,7 +923,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                     begin
 #pragma warning disable LC0068 // TODO: - refactor Code in PageExtension                        
                         // [licensing]
-                        CheckLicence();
+                        BETFNLicenseCheckMgt.CheckLicense();
 
                         SalesLine.Reset();
                         SalesLine.SetRange("Document Type", Rec."Document Type");
@@ -948,7 +949,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                     begin
 #pragma warning disable LC0068 // TODO: - refactor Code in PageExtension                          
                         // [licensing]
-                        CheckLicence();
+                        BETFNLicenseCheckMgt.CheckLicense();
 
                         SalesLine.Reset();
                         SalesLine.SetRange("Document Type", Rec."Document Type");
@@ -974,7 +975,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                         SalesLine: Record "Sales Line";
                     begin
                         // [licensing]
-                        CheckLicence();
+                        BETFNLicenseCheckMgt.CheckLicense();
 
                         SalesLine.Reset();
                         SalesLine.SetRange("Document Type", Rec."Document Type");
@@ -1007,7 +1008,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                 trigger OnAction()
                 begin
                     // [licensing]
-                    CheckLicence();
+                    BETFNLicenseCheckMgt.CheckLicense();
 
                     Report.RunModal(Report::"Batch Post Sales Orders", true, true, Rec);
                     CurrPage.Update(false);
@@ -1052,7 +1053,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                     BETFNExtendedDocumentStatistic: Page "BET FN Ext. Doc. Statistic";
                 begin
                     // [licensing]
-                    CheckLicence();
+                    BETFNLicenseCheckMgt.CheckLicense();
 
                     BETFNExtendedDocumentStatistic.SetSourceDoc(Rec);
                     BETFNExtendedDocumentStatistic.Run();
@@ -1124,6 +1125,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
 
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
         Cancel_G: Boolean;
         OpenMatrix_G: Boolean;
         UseAssignedColours: Boolean;
@@ -1152,16 +1154,16 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
         CurrPage.Update(false);
     end;
 
-
     /// <summary>
     /// Check if BE-terna Fashion is licensed.
     /// </summary>
+    [Obsolete('#39910 Pending removal - Remove. Use CheckLicense() in CU "BET FN License Check Mgt"', '27.0')]
     local procedure CheckLicence(): Boolean;
     var
-        BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
+        BETFNLicenseCheckMgt1: Codeunit "BET FN License Check Mgt";
     begin
         // [licensing]
-        BETFNLicenseCheckMgt.CheckLicense();
+        BETFNLicenseCheckMgt1.CheckLicense();
     end;
 
     local procedure SetVASVisibility()

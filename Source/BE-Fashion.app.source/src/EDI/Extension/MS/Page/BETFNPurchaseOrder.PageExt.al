@@ -33,15 +33,17 @@ pageextension 5079498 "BET FN Purchase Order" extends "Purchase Order"
                 var
                     BETFNEDIExportHandler: Record "BET FN EDI Export Handler";
                     BETFNEDIExportMgt: Codeunit "BET FN EDI Export Mgt";
+                    BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
                 begin
                     // [licensing]
-                    CheckLicence();
+                    BETFNLicenseCheckMgt.CheckLicense();
                     BETFNEDIExportMgt.CreateEdiExportHandlerEntryEx(Database::"Purchase Header", Rec."Document Type".AsInteger(), Rec."No.", BETFNEDIExportHandler."EDI Document Type"::"OUT ORDERS", BETFNEDIExportHandler, BETFNEDIExportHandler.Status::Create, true, Enum::"BET FN EDI OUT Processing Type"::" ");
                 end;
             }
         }
     }
 
+    [Obsolete('#39910 Pending removal - Remove. UseCheckLicense() in CU "BET FN License Check Mgt"', '27.0')]
     local procedure CheckLicence(): Boolean;
     var
         BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";

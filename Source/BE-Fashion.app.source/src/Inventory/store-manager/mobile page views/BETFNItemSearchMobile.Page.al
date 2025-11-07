@@ -759,11 +759,12 @@ page 5407555 "BET FN Item Search Mobile"
     var
         WarehouseEmployee: Record "Warehouse Employee";
         BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
+        BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
         MyNotification: Notification;
         NoDefaultLocationLbl: Label 'No default location defined for employee "%1". Please define one in "Warehouse Employee".', Comment = '%1';
     begin
         // [licensing]
-        CheckLicence();
+        BETFNLicenseCheckMgt.CheckLicense();
 
         Rec.Reset();
         Rec.DeleteAll();
@@ -922,6 +923,7 @@ page 5407555 "BET FN Item Search Mobile"
     /// <summary>
     /// Check if BE-terna Fashion is licensed.
     /// </summary>
+    [Obsolete('#39910 Pending removal - Remove. Use CheckLicense() in CU "BET FN License Check Mgt"', '27.0')]
     local procedure CheckLicence(): Boolean;
     var
         BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";

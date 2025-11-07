@@ -114,9 +114,10 @@ pageextension 5407883 "BET FN Purch Ret Ord Subp Ext" extends "Purchase Return O
                 var
                     PurchaseLine: Record "Purchase Line";
                     BETFNPurchaseLineFunctions: Codeunit "BET FN Purchase Line Functions";
+                    BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
                 begin
                     // [licensing]
-                    CheckLicence();
+                    BETFNLicenseCheckMgt.CheckLicense();
 
                     PurchaseLine.Reset();
                     CurrPage.SetSelectionFilter(PurchaseLine);
@@ -136,9 +137,10 @@ pageextension 5407883 "BET FN Purch Ret Ord Subp Ext" extends "Purchase Return O
                 var
                     PurchaseLine: Record "Purchase Line";
                     BETFNPurchaseLineFunctions: Codeunit "BET FN Purchase Line Functions";
+                    BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
                 begin
                     // [licensing]
-                    CheckLicence();
+                    BETFNLicenseCheckMgt.CheckLicense();
 
                     PurchaseLine.Reset();
                     CurrPage.SetSelectionFilter(PurchaseLine);
@@ -162,6 +164,7 @@ pageextension 5407883 "BET FN Purch Ret Ord Subp Ext" extends "Purchase Return O
     /// <summary>
     /// Check if BE-terna Fashion is licensed.
     /// </summary>
+    [Obsolete('#39910 Pending removal - Remove. Use CheckLicense() in CU "BET FN License Check Mgt"', '27.0')]
     local procedure CheckLicence(): Boolean;
     var
         BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";

@@ -46,40 +46,6 @@ codeunit 5079286 "BET FN License Check Mgt"
         IsModuleEnabled(true, false, true);
     end;
 
-    // /// <summary>
-    // /// Full licence check that activates trial
-    // /// </summary>
-    // procedure CheckLicense()
-    // var
-    //     IsTrialMode: Boolean;
-    //     TrialIsOver: Boolean;
-    //     EulaAcceppted: Boolean;
-    //     BETLIZModuleMgt: Codeunit "BET LIZ Module Mgt.";
-    //     BETFNBEFashionContact: Page "BET FN BE-Fashion Contact";
-    // begin
-    //     if not ShouldShowTermsAndConditions(CompanyName) then
-    //         exit;
-
-    //     // check if trial is active. if not, start trial.     
-    //     IsTrialMode := BETLIZModuleMgt.CheckIsTrialMode2(BeFashionPrefixTok, Enum::"BET LIZ Module"::FN_Trial);
-    //     if not IsTrialMode then begin
-    //         // function will start the trail
-    //         if ShowThirtyDayTrialDialog() then begin
-    //             if not BETLIZModuleMgt.CheckIsTrialMode(BeFashionPrefixTok, Enum::"BET LIZ Module"::FN_Trial) then
-    //                 Error(TrialStartErr);
-    //             Commit();
-    //         end;
-    //     end;
-
-    //     // EULA is not fully implemented in BC
-    //     // EulaAcceppted := true;
-    //     // if not EulaAcceppted then
-    //     //     ShowLicenseAgreement();
-
-    //     // check if module is active
-    //     IsModuleEnabled(true, false, true);
-    // end;
-
     #region notification
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Role Center Notification Mgt.", OnBeforeShowNotifications, '', false, false)]

@@ -202,8 +202,7 @@ pageextension 5079210 "BET FN Sales Ret Ord Subp Ext" extends "Sales Return Orde
                     SubstituteOrderMgt_LC: Codeunit "BET FN Substitute Order Mgt";
                 begin
                     // [licensing]
-                    CheckLicence();
-
+                    BETFNLicenseCheckMgt.CheckLicense();
 
                     SalesLine_LT.Reset();
                     BETFNGetSelectionFilter(SalesLine_LT);
@@ -242,7 +241,7 @@ pageextension 5079210 "BET FN Sales Ret Ord Subp Ext" extends "Sales Return Orde
                     SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
                 begin
                     // [licensing]
-                    CheckLicence();
+                    BETFNLicenseCheckMgt.CheckLicense();
 
                     CurrPage.SetSelectionFilter(SalesLine_LT);
                     if SalesLine_LT.FindSet() then
@@ -280,7 +279,7 @@ pageextension 5079210 "BET FN Sales Ret Ord Subp Ext" extends "Sales Return Orde
                     BETFNSalesLineFunctions: Codeunit "BET FN Sales Line Functions";
                 begin
                     // [licensing]
-                    CheckLicence();
+                    BETFNLicenseCheckMgt.CheckLicense();
 
                     SalesLine.Reset();
                     CurrPage.SetSelectionFilter(SalesLine);
@@ -300,7 +299,7 @@ pageextension 5079210 "BET FN Sales Ret Ord Subp Ext" extends "Sales Return Orde
                     BETFNSalesLineFunctions: Codeunit "BET FN Sales Line Functions";
                 begin
                     // [licensing]
-                    CheckLicence();
+                    BETFNLicenseCheckMgt.CheckLicense();
 
                     SalesLine.Reset();
                     CurrPage.SetSelectionFilter(SalesLine);
@@ -352,6 +351,7 @@ pageextension 5079210 "BET FN Sales Ret Ord Subp Ext" extends "Sales Return Orde
     // end;
 
     var
+        BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
         SourceRef: RecordRef;
 
     /// <summary>
@@ -401,11 +401,12 @@ pageextension 5079210 "BET FN Sales Ret Ord Subp Ext" extends "Sales Return Orde
     /// <summary>
     /// Check if BE-terna Fashion is licensed.
     /// </summary>
+    [Obsolete('#39910 Pending removal - Remove. Use CheckLicense() in CU "BET FN License Check Mgt"', '27.0')]
     local procedure CheckLicence(): Boolean;
     var
-        BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
+        BETFNLicenseCheckMgt1: Codeunit "BET FN License Check Mgt";
     begin
         // [licensing]
-        BETFNLicenseCheckMgt.CheckLicense();
+        BETFNLicenseCheckMgt1.CheckLicense();
     end;
 }

@@ -195,14 +195,17 @@ page 5232552 "BET FN Package List"
     }
 
     trigger OnOpenPage()
+    var
+        BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
     begin
         // [licensing]
-        CheckLicence();
+        BETFNLicenseCheckMgt.CheckLicense();
     end;
 
     /// <summary>
     /// Check if BE-terna Fashion is licensed.
     /// </summary>
+    [Obsolete('#39910 Pending removal - Remove. Use CheckLicense() in CU "BET FN License Check Mgt"', '27.0')]
     local procedure CheckLicence(): Boolean;
     var
         BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";

@@ -115,7 +115,7 @@ pageextension 5079220 "BET FN Transfer Order Subp Ext" extends "Transfer Order S
                     TransferLineMatrix_LP: Page "BET FN Transfer Line Matrix";
                 begin
                     // [licensing]
-                    CheckLicence();
+                    BETFNLicenseCheckMgt.CheckLicense();
 
                     TransferLineMatrix_LP.SetTransferLine(Rec);
                     TransferLineMatrix_LP.RunModal();
@@ -137,7 +137,7 @@ pageextension 5079220 "BET FN Transfer Order Subp Ext" extends "Transfer Order S
                 trigger OnAction()
                 begin
                     // [licensing]
-                    CheckLicence();
+                    BETFNLicenseCheckMgt.CheckLicense();
 
                     //ShowReclasDimensions_FN;
                     Rec.ShowDimensions();
@@ -159,7 +159,7 @@ pageextension 5079220 "BET FN Transfer Order Subp Ext" extends "Transfer Order S
                     ReservationEntry_LT: Record "Reservation Entry";
                 begin
                     // [licensing]
-                    CheckLicence();
+                    BETFNLicenseCheckMgt.CheckLicense();
 
                     ReservationEntry_LT.SetFilter("Source Type", '= %1', Database::"Transfer Line");
                     ReservationEntry_LT.SetFilter("Source ID", Rec."Document No.");
@@ -170,7 +170,8 @@ pageextension 5079220 "BET FN Transfer Order Subp Ext" extends "Transfer Order S
             }
         }
     }
-
+    var
+        BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
     /// <summary>
     /// BETFNFindLastRecord.
     /// </summary>
@@ -184,11 +185,12 @@ pageextension 5079220 "BET FN Transfer Order Subp Ext" extends "Transfer Order S
     /// <summary>
     /// Check if BE-terna Fashion is licensed.
     /// </summary>
+    [Obsolete('#39910 Pending removal - Remove. Use CheckLicense() in CU "BET FN License Check Mgt"', '27.0')]
     local procedure CheckLicence(): Boolean;
     var
-        BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
+        BETFNLicenseCheckMgt1: Codeunit "BET FN License Check Mgt";
     begin
         // [licensing]
-        BETFNLicenseCheckMgt.CheckLicense();
+        BETFNLicenseCheckMgt1.CheckLicense();
     end;
 }

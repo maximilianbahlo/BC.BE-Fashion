@@ -139,10 +139,12 @@ pageextension 5079234 "BET FN Warehouse Receipts Ext" extends "Warehouse Receipt
                 trigger OnAction()
                 var
                     FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
+
+                    BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
                     RecordRef_LRR: RecordRef;
                 begin
                     // [licensing]
-                    CheckLicence();
+                    BETFNLicenseCheckMgt.CheckLicense();
 
                     RecordRef_LRR.GetTable(Rec);
                     FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
@@ -159,10 +161,12 @@ pageextension 5079234 "BET FN Warehouse Receipts Ext" extends "Warehouse Receipt
                 trigger OnAction()
                 var
                     FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
+
+                    BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
                     RecordRef_LRR: RecordRef;
                 begin
                     // [licensing]
-                    CheckLicence();
+                    BETFNLicenseCheckMgt.CheckLicense();
 
                     RecordRef_LRR.GetTable(Rec);
                     FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
@@ -198,6 +202,7 @@ pageextension 5079234 "BET FN Warehouse Receipts Ext" extends "Warehouse Receipt
     /// <summary>
     /// Check if BE-terna Fashion is licensed.
     /// </summary>
+    [Obsolete('#39910 Pending removal - Remove. Use CheckLicense() in CU "BET FN License Check Mgt"', '27.0')]
     local procedure CheckLicence(): Boolean;
     var
         BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";

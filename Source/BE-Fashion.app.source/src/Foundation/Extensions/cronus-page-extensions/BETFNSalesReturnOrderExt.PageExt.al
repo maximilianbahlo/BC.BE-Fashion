@@ -294,7 +294,7 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
                     AvailabilityCalcMgt_LC: Codeunit "BET FN Availability Calc Mgt";
                 begin
                     // [licensing]
-                    CheckLicence();
+                    BETFNLicenseCheckMgt.CheckLicense();
 
                     Clear(AvailabilityCalcMgt_LC);
 #pragma warning disable AL0432
@@ -318,7 +318,7 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
                     BETFNSalesHeaderFunctions: Codeunit "BET FN Sales Header Functions";
                 begin
                     // [licensing]
-                    CheckLicence();
+                    BETFNLicenseCheckMgt.CheckLicense();
 
                     BETFNSalesHeaderFunctions.RegisterReturnOrder(Rec, true);
                 end;
@@ -343,7 +343,7 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
                         RecordVariant: Variant;
                     begin
                         // [licensing]
-                        CheckLicence();
+                        BETFNLicenseCheckMgt.CheckLicense();
 
                         RecordVariant := Rec;
                         BETSALShipLabelPrintMgt.PrintShippingLabelFromSourceTable(RecordVariant, true);
@@ -369,7 +369,7 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
                     RecordRef_LRR: RecordRef;
                 begin
                     // [licensing]
-                    CheckLicence();
+                    BETFNLicenseCheckMgt.CheckLicense();
 
                     RecordRef_LRR.GetTable(Rec);
                     FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
@@ -389,7 +389,7 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
                     RecordRef_LRR: RecordRef;
                 begin
                     // [licensing]
-                    CheckLicence();
+                    BETFNLicenseCheckMgt.CheckLicense();
 
                     RecordRef_LRR.GetTable(Rec);
                     FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
@@ -442,6 +442,7 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
 
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
         Cancel_G: Boolean;
         ExtDocsNewVisible_G: Boolean;
         ExtDocsVisible_G: Boolean;
@@ -486,12 +487,13 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
     /// <summary>
     /// Check if BE-terna Fashion is licensed.
     /// </summary>
+    [Obsolete('#39910 Pending removal - Remove. Use CheckLicense() in CU "BET FN License Check Mgt"', '27.0')]
     local procedure CheckLicence(): Boolean;
     var
-        BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
+        BETFNLicenseCheckMgt1: Codeunit "BET FN License Check Mgt";
     begin
         // [licensing]
-        BETFNLicenseCheckMgt.CheckLicense();
+        BETFNLicenseCheckMgt1.CheckLicense();
     end;
 
 }

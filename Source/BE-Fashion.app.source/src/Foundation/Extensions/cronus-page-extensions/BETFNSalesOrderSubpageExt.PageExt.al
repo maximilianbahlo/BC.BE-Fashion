@@ -190,7 +190,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
                     RecRef_LRR: RecordRef;
                 begin
                     // [licensing]
-                    CheckLicence();
+                    BETFNLicenseCheckMgt.CheckLicense();
 
                     // Fashion TB
                     CurrPage.SaveRecord();
@@ -211,7 +211,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
                     RecRef_LRR: RecordRef;
                 begin
                     // [licensing]
-                    CheckLicence();
+                    BETFNLicenseCheckMgt.CheckLicense();
 
                     // Fashion TB
                     RecRef_LRR.GetTable(Rec);
@@ -255,7 +255,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
                     trigger OnAction()
                     begin
                         // [licensing]
-                        CheckLicence();
+                        BETFNLicenseCheckMgt.CheckLicense();
 
 #pragma warning disable AL0432
                         BETFNMatrixOpenStockReceipt();
@@ -275,7 +275,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
                         BETFNSalesLineFunctions: Codeunit "BET FN Sales Line Functions";
                     begin
                         // [licensing]
-                        CheckLicence();
+                        BETFNLicenseCheckMgt.CheckLicense();
 
                         SalesLine.Reset();
                         CurrPage.SetSelectionFilter(SalesLine);
@@ -295,7 +295,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
                         BETFNSalesLineFunctions: Codeunit "BET FN Sales Line Functions";
                     begin
                         // [licensing]
-                        CheckLicence();
+                        BETFNLicenseCheckMgt.CheckLicense();
 
                         SalesLine.Reset();
                         CurrPage.SetSelectionFilter(SalesLine);
@@ -312,7 +312,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
                     trigger OnAction()
                     begin
                         // [licensing]
-                        CheckLicence();
+                        BETFNLicenseCheckMgt.CheckLicense();
 
                         BETFNChangeCommission();
                     end;
@@ -327,7 +327,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
                     trigger OnAction()
                     begin
                         // [licensing]
-                        CheckLicence();
+                        BETFNLicenseCheckMgt.CheckLicense();
 
                         BETFNChangeWhseShipmentDate();
                     end;
@@ -342,7 +342,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
                     trigger OnAction()
                     begin
                         // [licensing]
-                        CheckLicence();
+                        BETFNLicenseCheckMgt.CheckLicense();
 
                         BETFNCallDistribShipDate();
                     end;
@@ -407,6 +407,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
     }
 
     var
+        BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
         BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
         UseCancelEntries: Boolean;
 
@@ -687,17 +688,6 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
             exit(SalesLineLocal."Line No." + 10000)
         else
             exit(10000);
-    end;
-
-    /// <summary>
-    /// Check if BE-terna Fashion is licensed.
-    /// </summary>
-    local procedure CheckLicence(): Boolean;
-    var
-        BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
-    begin
-        // [licensing]
-        BETFNLicenseCheckMgt.CheckLicense();
     end;
 
     [Obsolete('#38920 Pending removal - Moved. Use BETFNOnCancelSelectedLinesBeforeSlsHdrTestStatusOpen in CU "BET FN Sales Line Functions" (will be removed on version 31)', '26.3')]
