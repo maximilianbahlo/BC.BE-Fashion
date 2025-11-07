@@ -76,7 +76,7 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
                     field("Colour Filter Text"; ColourFilterText_G)
                     {
                         ToolTip = 'Specifies the Colour Filter.';
-                        Caption = 'Colourfilter';
+                        Caption = 'Colour filter';
 
                         trigger OnLookup(var Text: Text): Boolean
                         var
@@ -356,7 +356,7 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
         }
         area(Reporting)
         {
-            action(Preview)
+            action("Preview")
             {
                 Caption = 'Preview';
                 ToolTip = 'Preview';

@@ -380,10 +380,10 @@ tableextension 5407857 "BET FN Item Ext" extends Item
                                                                              "Posting Date" = field(upperlimit("Date Filter")),
                                                                              "Variant Code" = field("Variant Filter"),
                                                                              "Location Code" = field("Location Filter")));
-            Caption = 'Warehouse Value Sale';
+            Caption = 'Sales Stock Value';
             Editable = false;
             FieldClass = FlowField;
-            ToolTip = 'Specifies the Warehouse Value Sale.';
+            ToolTip = 'Specifies the Sales Stock Value.';
         }
         field(5079377; "BET FN Quantity Replenished"; Decimal)
         {

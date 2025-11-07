@@ -53,7 +53,7 @@ tableextension 5232573 "BET FN Warehouse Activ Ln Ext" extends "Warehouse Activi
         field(5232651; "BET FN Colour"; Code[35])
         {
             DataClassification = CustomerContent;
-            Caption = 'colore';
+            Caption = 'colour';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
             ToolTip = 'Specifies the Colour.';
             trigger OnValidate()

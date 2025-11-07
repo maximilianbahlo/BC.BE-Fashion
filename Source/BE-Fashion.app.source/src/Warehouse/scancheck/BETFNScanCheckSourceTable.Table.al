@@ -149,7 +149,7 @@ table 5407680 "BET FN Scan Check Source Table"
         }
         field(30; "Info Field No. 1"; Integer)
         {
-            Caption = 'Infofeldnr. 1';
+            Caption = 'Info Field No. 1';
             TableRelation = Field."No." where(TableNo = field("Source Table No."));
             ToolTip = 'Specifies the value of the information field.';
             trigger OnValidate()
@@ -159,13 +159,13 @@ table 5407680 "BET FN Scan Check Source Table"
         }
         field(31; "Info Field Name 1"; Text[50])
         {
-            Caption = 'Infofeldname 1';
+            Caption = 'Info Field Name 1';
             Editable = false;
             ToolTip = 'Specifies the value of the information field.';
         }
         field(32; "Info Field No. 2"; Integer)
         {
-            Caption = 'Infofeldnr. 2';
+            Caption = 'Info Field No. 2';
             TableRelation = Field."No." where(TableNo = field("Source Table No."));
             ToolTip = 'Specifies the value of the information field.';
             trigger OnValidate()
@@ -175,13 +175,13 @@ table 5407680 "BET FN Scan Check Source Table"
         }
         field(33; "Info Field Name 2"; Text[50])
         {
-            Caption = 'Infofeldname 2';
+            Caption = 'Info Field Name 2';
             Editable = false;
             ToolTip = 'Specifies the value of the information field.';
         }
         field(34; "Info Field No. 3"; Integer)
         {
-            Caption = 'Infofeldnr. 3';
+            Caption = 'Info Field No. 3';
             TableRelation = Field."No." where(TableNo = field("Source Table No."));
             ToolTip = 'Specifies the value of the information field.';
             trigger OnValidate()
@@ -191,13 +191,13 @@ table 5407680 "BET FN Scan Check Source Table"
         }
         field(35; "Info Field Name 3"; Text[50])
         {
-            Caption = 'Infofeldname 3';
+            Caption = 'Info Field Name 3';
             Editable = false;
             ToolTip = 'Specifies the value of the information field.';
         }
         field(36; "Info Field No. 4"; Integer)
         {
-            Caption = 'Infofeldnr. 4';
+            Caption = 'Info Field No. 4';
             TableRelation = Field."No." where(TableNo = field("Source Table No."));
             ToolTip = 'Specifies the value of the information field.';
             trigger OnValidate()
@@ -207,7 +207,7 @@ table 5407680 "BET FN Scan Check Source Table"
         }
         field(37; "Info Field Name 4"; Text[50])
         {
-            Caption = 'Infofeldname 4';
+            Caption = 'Info Field Name 4';
             Editable = false;
             ToolTip = 'Specifies the value of the information field.';
         }

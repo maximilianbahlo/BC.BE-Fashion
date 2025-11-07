@@ -28,7 +28,7 @@ page 5407534 "BET FN Physical Inventory Devs"
         {
             group(Allgemein)
             {
-                Caption = 'Allgemein';
+                Caption = 'General';
                 field("Sort Order"; SortOrder_G)
                 {
                     ToolTip = 'Specifies the Sort Order.';

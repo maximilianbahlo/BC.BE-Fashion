@@ -97,7 +97,7 @@ page 5232671 "BET FN Quality Check"
             }
             part(Zeilenkritieren; "BET FN Assgd Qlty Chk Ln Crit")
             {
-                Caption = 'Zeilenkritieren';
+                Caption = 'Line Criterias';
                 Provider = QualityCheckSubpage;
                 SubPageLink = "Source Type" = const(5407591),
                               "Source No." = field("Document No."),
@@ -211,7 +211,7 @@ page 5232671 "BET FN Quality Check"
             }
             part(Artikelfarben; "BET FN Model Assgd Colrs FactB")
             {
-                Caption = 'Artikelfarben';
+                Caption = 'Item Colours';
                 SubPageLink = "Item No." = field("Item No.");
             }
             part(Control5079261; "BET FN Assgd Wshg Lbls FactB")
@@ -243,8 +243,8 @@ page 5232671 "BET FN Quality Check"
             }
             action(Release)
             {
-                Caption = 'Release QS';
-                ToolTip = 'Release QS';
+                Caption = 'Release QC';
+                ToolTip = 'Release QC';
                 Image = ReleaseShipment;
 
                 trigger OnAction()
@@ -260,15 +260,15 @@ page 5232671 "BET FN Quality Check"
             }
             action(Finish)
             {
-                Caption = 'Finish QS';
-                ToolTip = 'Finish QS';
+                Caption = 'Finish QC';
+                ToolTip = 'Finish QC';
                 Image = ReleaseDoc;
 
                 trigger OnAction()
                 var
                     WhseReceiptQualityMgt_LC: Codeunit "BET FN Warehouse Rcpt Qlty Mgt";
                     ConfirmManagement: Codeunit "Confirm Management";
-                    FinishQualityControlQst: Label 'Do you really want to finish Quality Control %1?', Comment = '%1';
+                    FinishQualityControlQst: Label 'Do you really want to finish quality check %1?', Comment = '%1';
                 begin
                     Clear(WhseReceiptQualityMgt_LC);
                     if ConfirmManagement.GetResponse(StrSubstNo(FinishQualityControlQst, Rec."No."), false) then

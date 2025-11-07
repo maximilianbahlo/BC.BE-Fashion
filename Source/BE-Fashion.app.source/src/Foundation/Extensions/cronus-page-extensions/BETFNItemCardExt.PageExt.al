@@ -435,17 +435,17 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
             action("BET FN Create &EAN Numbers")
             {
                 ApplicationArea = All;
-                Caption = 'Create EAN Codes';
-                ToolTip = 'Create EAN Numbers';
+                Caption = 'Create GTIN Codes';
+                ToolTip = 'Create GTIN Numbers';
                 Image = BarCode;
 
                 trigger OnAction()
                 var
                     BETFNItemFunctions: Codeunit "BET FN Item Functions";
                     ConfirmManagement: Codeunit "Confirm Management";
-                    CreateEANCardQst: Label 'Create EAN Codes now?';
+                    CreateGTINCardQst: Label 'Create GTIN Codes now?';
                 begin
-                    if not ConfirmManagement.GetResponse(CreateEANCardQst, false) then
+                    if not ConfirmManagement.GetResponse(CreateGTINCardQst, false) then
                         exit;
 
                     BETFNItemFunctions.CreateGTINs(Rec);

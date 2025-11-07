@@ -26,16 +26,16 @@ page 5232644 "BET FN Replenishment Statistic"
                 Caption = 'General';
                 field("Quantity to replace"; QtyToReplace_G)
                 {
-                    ToolTip = 'Specifies the Quantity to replace.';
+                    ToolTip = 'Specifies the Quantity to replenish.';
                     BlankZero = true;
-                    Caption = 'Quantity to replace';
+                    Caption = 'Quantity to replenish';
                     DecimalPlaces = 0 : 2;
                 }
                 field("Quantity not to replace"; QtyNotToReplace_G)
                 {
-                    ToolTip = 'Specifies the Quantity not to replace.';
+                    ToolTip = 'Specifies the Quantity not to replenish.';
                     BlankZero = true;
-                    Caption = 'Quantity not possible to replace';
+                    Caption = 'Quantity not possible to replenish';
                     DecimalPlaces = 0 : 2;
                 }
             }

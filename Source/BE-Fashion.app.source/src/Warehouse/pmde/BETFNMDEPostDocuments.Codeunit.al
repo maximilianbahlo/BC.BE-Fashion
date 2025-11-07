@@ -821,7 +821,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
         BETFNMDEPickWhseMgt: Codeunit "BET FN MDE Pick Whse Mgt";
         IsHandled, ExitValue : Boolean;
         MissingBinErr: Label 'Please scan bin first.';
-        MissingEANErr: Label 'Please scan EAN first.';
+        MissingGTINErr: Label 'Please scan GTIN first.';
         MissingQtyErr: Label 'Please insert Quantity.';
         SystemErr: Label 'System error';
         WrongBarcodeErr: Label 'Wrong barcode.';
@@ -884,12 +884,12 @@ codeunit 5407671 "BET FN MDE Post Documents"
         if BETFNMDEProcess."Bin Code" = '' then
             Error(MissingBinErr);
         if BETFNMDEProcess.Barcode = '' then
-            Error(MissingEANErr);
+            Error(MissingGTINErr);
 
         //3.Container
         if BETFNMDEMultiPickWhseMgt.FindContainerNoFromBarCode(BETFNPickingCarriageLine, BETFNMDEProcess."Scan Input") then begin
             if BETFNMDEProcess.Barcode = '' then
-                Error(MissingEANErr);
+                Error(MissingGTINErr);
             // Prüfung OB KLT zur aktuelle Warehouse Activity Line gehört
             if not BETFNMDEMultiPickWhseMgt.FindCurrentActivityLine(BETFNMDEProcess, CurrentWarehouseActivityLine) then
                 Error(SystemErr);
@@ -949,7 +949,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
         ContNotExistingErr: Label 'Container does not exist for current picking document.';
         MissingBinErr: Label 'Please scan bin first.';
         MissingContNoErr: Label 'Please scan container no.';
-        MissingEANErr: Label 'Please scan EAN first.';
+        MissingGTINErr: Label 'Please scan GTIN first.';
         MissingQtyErr: Label 'Please insert quantity.';
         ErrorText: Text;
     begin
@@ -1031,7 +1031,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
         if BETFNMDEProcess."Bin Code" = '' then
             Error(MissingBinErr);
         if BETFNMDEProcess.Barcode = '' then
-            Error(MissingEANErr);
+            Error(MissingGTINErr);
 
         if BETFNMDEProcess."Ready to Post" then begin
             if BETFNMDEProcess."Is Cancel" then
@@ -1680,7 +1680,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
         BinContent: Record "Bin Content";
         Location: Record Location;
         MoreBinsTxt: Label ' (%1 more bins)', Comment = '%1';
-        QtyOnBinTxt: Label 'lies %1 times on %2', Comment = '%1 %2';
+        QtyOnBinTxt: Label '%1: %2 times on', Comment = '%1 %2';
         ZoneFilter: Text;
     begin
         if (BETFNMDEProcess."Item No." = '') or (BETFNMDEProcess."Variant Code" = '') then
@@ -1707,7 +1707,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
             BETFNMDEProcess."First Bin allready ass. Desc." := BinContent."BET FN Bin Description";
             BinContent.CalcFields(Quantity);
             BETFNMDEProcess."First Bin allready ass. Qty" := BinContent.Quantity;
-            BETFNMDEProcess."First Bin Text" := StrSubstNo(QtyOnBinTxt, Format(BinContent.Quantity), BinContent."BET FN Bin Description");
+            BETFNMDEProcess."First Bin Text" := StrSubstNo(QtyOnBinTxt, BinContent."BET FN Bin Description", Format(BinContent.Quantity));
 
             OnAfterSetFieldsOnBETFNMDEProcess(BETFNMDEProcess, Location, BinContent);
 

@@ -325,9 +325,9 @@ codeunit 5407666 "BET FN MDE General Mgt"
     /// <returns>Scan EAN put box label for MDE</returns>
     procedure GetScanEANLabel(): Text
     var
-        ScanEANLbl: Label 'Scan EAN';
+        ScanGTINLbl: Label 'Scan GTIN';
     begin
-        exit(ScanEANLbl);
+        exit(ScanGTINLbl);
     end;
 
     /// <summary>
@@ -347,9 +347,9 @@ codeunit 5407666 "BET FN MDE General Mgt"
     /// <returns>Error Message Text</returns>
     procedure GetScanEANFirstError(): Text
     var
-        ScanEANFirstErr: Label 'Please scan an EAN code first';
+        ScanGTINFirstErr: Label 'Please scan an GTIN code first';
     begin
-        exit(ScanEANFirstErr);
+        exit(ScanGTINFirstErr);
     end;
 
     /// <summary>

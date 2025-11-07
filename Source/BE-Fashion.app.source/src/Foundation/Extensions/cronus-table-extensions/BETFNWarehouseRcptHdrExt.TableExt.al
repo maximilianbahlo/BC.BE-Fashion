@@ -155,7 +155,7 @@ tableextension 5232574 "BET FN Warehouse Rcpt Hdr Ext" extends "Warehouse Receip
         field(5079310; "BET FN Container Type"; Option)
         {
             DataClassification = CustomerContent;
-            Caption = 'Containertyp';
+            Caption = 'Container Type';
             OptionCaption = ' ,20ft Container,40ft Container,40ft High Cube,LCL';
             OptionMembers = " ","20ft Container","40ft Container","40ft High Cube",LCL;
             ToolTip = 'Specifies the Container Type.';
@@ -163,7 +163,7 @@ tableextension 5232574 "BET FN Warehouse Rcpt Hdr Ext" extends "Warehouse Receip
         field(5079311; "BET FN Transport Method"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Transport Methode';
+            Caption = 'Transport Method';
             TableRelation = "Transport Method";
             ToolTip = 'Specifies the Transport Method.';
         }

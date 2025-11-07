@@ -75,6 +75,28 @@ pageextension 5407716 "BET FN Location Card Ext" extends "Location Card"
                 ApplicationArea = All;
             }
         }
+        addafter("Receipt Bin Code")
+        {
+            field("BET FN Purchase Ret Bin Code"; Rec."BET FN Purchase Ret Bin Code")
+            {
+                ApplicationArea = All;
+            }
+        }
+        addafter("Shipment Bin Code")
+        {
+            field("BET FN Sales Return Bin Code"; Rec."BET FN Sales Return Bin Code")
+            {
+                ApplicationArea = All;
+            }
+        }
+
+        addafter("Adjustment Bin Code")
+        {
+            field("BET FN Allocation Zone Group"; Rec."BET FN Allocation Zone Group")
+            {
+                ApplicationArea = All;
+            }
+        }
 
         addafter("Bin Policies")
         {
@@ -224,15 +246,8 @@ pageextension 5407716 "BET FN Location Card Ext" extends "Location Card"
 
             group("BET FN BE.Logistik")
             {
-                Caption = 'Logistics';
-                field("BET FN Purchase Ret Bin Code"; Rec."BET FN Purchase Ret Bin Code")
-                {
-                    ApplicationArea = All;
-                }
-                field("BET FN Sales Return Bin Code"; Rec."BET FN Sales Return Bin Code")
-                {
-                    ApplicationArea = All;
-                }
+                Caption = 'Availability';
+
                 field("BET FN Available Loc Gr Purch"; Rec."BET FN Available Loc Gr Purch")
                 {
                     ApplicationArea = All;
@@ -269,10 +284,7 @@ pageextension 5407716 "BET FN Location Card Ext" extends "Location Card"
                 {
                     ApplicationArea = All;
                 }
-                field("BET FN Allocation Zone Group"; Rec."BET FN Allocation Zone Group")
-                {
-                    ApplicationArea = All;
-                }
+
             }
             group("BET FN Innercompany")
             {

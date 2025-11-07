@@ -280,7 +280,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
         {
             group("BET FN Miscal.")
             {
-                Caption = 'Miscal.';
+                Caption = 'Miscellaneous';
                 field("BET FN Customer Type"; Rec."BET FN Customer Type")
                 {
                     ApplicationArea = All;

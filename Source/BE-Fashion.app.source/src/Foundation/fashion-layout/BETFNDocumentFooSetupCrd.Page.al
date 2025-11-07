@@ -35,7 +35,7 @@ page 5407827 "BET FN Document Foo Setup Crd"
                 Caption = 'Footer Texts';
                 group("Spalte 1")
                 {
-                    Caption = 'Spalte 1';
+                    Caption = 'Column 1';
                     field("Footer Column 1 Row 1"; Rec."Footer Column 1 Row 1")
                     {
                         Caption = 'Row 1';
@@ -55,7 +55,7 @@ page 5407827 "BET FN Document Foo Setup Crd"
                 }
                 group("Spalte 2")
                 {
-                    Caption = 'Spalte 2';
+                    Caption = 'Column 2';
                     field("Footer Column 2 Row 1"; Rec."Footer Column 2 Row 1")
                     {
                         Caption = 'Row 1';
@@ -75,7 +75,7 @@ page 5407827 "BET FN Document Foo Setup Crd"
                 }
                 group("Spalte 3")
                 {
-                    Caption = 'Spalte 3';
+                    Caption = 'Column 3';
                     field("Footer Column 3 Row 1"; Rec."Footer Column 3 Row 1")
                     {
                         Caption = 'Row 1';
@@ -95,7 +95,7 @@ page 5407827 "BET FN Document Foo Setup Crd"
                 }
                 group("Spalte 4")
                 {
-                    Caption = 'Spalte 4';
+                    Caption = 'Column 4';
                     field("Footer Column 4 Row 1"; Rec."Footer Column 4 Row 1")
                     {
                         Caption = 'Row 1';
@@ -114,7 +114,7 @@ page 5407827 "BET FN Document Foo Setup Crd"
                     }
                 }
             }
-            group("Picture")
+            group(Picture)
             {
                 Caption = 'Picture';
 
@@ -136,7 +136,7 @@ page 5407827 "BET FN Document Foo Setup Crd"
                     Editable = false;
                 }
             }
-            group("PictureResult")
+            group(PictureResult)
             {
                 Caption = 'Picture Preview';
                 Visible = (Rec.Type = Rec.Type::Picture);

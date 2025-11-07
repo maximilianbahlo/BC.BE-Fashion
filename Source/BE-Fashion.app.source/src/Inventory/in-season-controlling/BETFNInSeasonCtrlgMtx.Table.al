@@ -367,7 +367,7 @@ table 5407606 "BET FN In Season Ctrlg Mtx"
         field(54; "Current Rest Range in Weeks"; Decimal)
         {
             BlankZero = true;
-            Caption = 'Akt. Restreichweite in Wochen';
+            Caption = 'Current Expected Time in Weeks';
             ToolTip = 'Specifies the Current Rest Range in Weeks.';
         }
         field(55; "Vendor Item No."; Text[35])

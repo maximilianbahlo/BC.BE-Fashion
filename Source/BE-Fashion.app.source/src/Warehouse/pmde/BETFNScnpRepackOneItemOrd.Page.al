@@ -303,8 +303,8 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
         ScannedContainerLbl: Label 'Container No. %1 scanned', Comment = '%1';
         ScannedPackageTypeLbl: Label 'Packagetype %1 scanned', Comment = '%1';
         ScannedValueTwoPlaceHolderMsg: Label 'Qty. %1 of item %2 scanned into package', Comment = '%1 %2';
-        ScanSequenceLbl: Label '1. Scan Container / 2. Scan EAN / 3. Scan Shipping Unit / 4. Scan Weight';
-        ScanSequenceWithShpgStatLbl: Label '0. Scan Shipping Station / 1. Scan Container / 2. Scan EAN / 3. Scan Shipping Unit / 4. Scan Weight';
+        ScanSequenceLbl: Label '1. Scan Container / 2. Scan GTIN / 3. Scan Shipping Unit / 4. Scan Weight';
+        ScanSequenceWithShpgStatLbl: Label '0. Scan Shipping Station / 1. Scan Container / 2. Scan GTIN / 3. Scan Shipping Unit / 4. Scan Weight';
         ShippingAgendMustbeFilledErr: Label 'Shipping Agend must be filled in Whse. Shipment %1.', Comment = '%1';
         SkipChoosePackageErr: Label 'Manual Package Choice aborted';
         WeightMsg: Label 'Enter the weight';
