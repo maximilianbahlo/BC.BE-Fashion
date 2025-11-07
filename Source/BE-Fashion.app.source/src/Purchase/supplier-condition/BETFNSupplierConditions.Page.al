@@ -5,7 +5,7 @@
 page 5079255 "BET FN Supplier Conditions"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'Supplier Conditions';
     CardPageId = "BET FN Supplier Condition";
     DataCaptionFields = "Source No.", "Code";
