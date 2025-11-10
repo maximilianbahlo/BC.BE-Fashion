@@ -704,7 +704,7 @@ report 5079320 "BET FN Purchase Order Fashion"
                     {
                     }
 
-                    column(MatrixLine_LotQuantitity; TempPrintMatrixContainer_GTT."Lot Quantity")
+                    column(MatrixLine_LotQuantity; TempPrintMatrixContainer_GTT."Lot Quantity")
                     {
                     }
                     column(MatrixLine_Quantity_Caption; QuantityLbl)

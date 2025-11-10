@@ -16269,7 +16269,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=Fields!MatrixLine_LotQuantitity_Caption.Value</Value>
+                                                    <Value>=Fields!MatrixLine_LotQuantity_Caption.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -16303,12 +16303,12 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=Fields!MatrixLine_LotQuantitity.Value</Value>
+                                                    <Value>=Fields!MatrixLine_LotQuantity.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
-                                                      <Format>=Fields!MatrixLine_LotQuantitityFormat.Value</Format>
+                                                      <Format>=Fields!MatrixLine_LotQuantityFormat.Value</Format>
                                                     </Style>
                                                   </TextRun>
                                                 </TextRuns>
@@ -31254,11 +31254,11 @@ End Function
         <Field Name="MatrixLine_LotQuantity_Caption">
           <DataField>MatrixLine_LotQuantity_Caption</DataField>
         </Field>
-        <Field Name="MatrixLine_LotQuantitity">
-          <DataField>MatrixLine_LotQuantitity</DataField>
+        <Field Name="MatrixLine_LotQuantity">
+          <DataField>MatrixLine_LotQuantity</DataField>
         </Field>
-        <Field Name="MatrixLine_LotQuantitityFormat">
-          <DataField>MatrixLine_LotQuantitityFormat</DataField>
+        <Field Name="MatrixLine_LotQuantityFormat">
+          <DataField>MatrixLine_LotQuantityFormat</DataField>
         </Field>
         <Field Name="MatrixLine_Quantity_Caption">
           <DataField>MatrixLine_Quantity_Caption</DataField>
