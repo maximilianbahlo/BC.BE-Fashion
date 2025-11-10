@@ -46,6 +46,9 @@
         OnBeforeUpdateBETSALShLabelBufHeader(WarehouseShipmentHeader, PackageHeader, BETSALShLabelBufHeader);
         BETSALShippingLabelMgt.FillAddressFieldsFromLocationOrCompanyInformation(WarehouseShipmentHeader."Location Code", BETSALShLabelBufHeader);
 
+        BETSALShLabelBufHeader."Source Type" := BETSALShLabelBufHeader."Source Type"::"BET FN Package Header";
+        BETSALShLabelBufHeader."Source No." := PackageHeader."No.";
+
         GetAddressDateFromWhseShpmtHeader(WarehouseShipmentHeader, BETSALShLabelBufHeader);
         OnBeforeInsertBETSALShLabelBufHeader(WarehouseShipmentHeader, PackageHeader, BETSALShLabelBufHeader);
         BETSALShLabelBufHeader.Insert();
