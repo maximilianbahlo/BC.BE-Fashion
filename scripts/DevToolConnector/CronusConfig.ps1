@@ -1,12 +1,12 @@
 ####### 1. Personal Parameters #######
 $Username = "$env:username" # the username for your container (Windows or UserPassword). Change if you are using UserPassword
 $credential = Get-Credential -UserName $Username -Message "Enter Your Password ... "
-$containerName = "Cronus27-0" # Allowed characters are letters (a-z), numbers (0-9) and dashes (-)
+$containerName = "Cronus27-1" # Allowed characters are letters (a-z), numbers (0-9) and dashes (-)
 $authMethode = "Windows" # Windows, UserPassword
 
-$projectPath = "D:\Apps\Cronus27-0" # path where the project folder will be created
-$licensePath = "D:\Apps\Cronus27-0\license" # path where your license file is stored
-$artifactPath = "D:\Apps\Cronus27-0\artifacts" # path where the downloaded artifacts will be stored
+$projectPath = "D:\Apps\Cronus27-1" # path where the project folder will be created
+$licensePath = "D:\Apps\Cronus27-1\license" # path where your license file is stored
+$artifactPath = "D:\Apps\Cronus27-1\artifacts" # path where the downloaded artifacts will be stored
 $sourcePath = "D:\Repos\" # path where your repositories will be cloned
 
 ####### 2. Project Parameters #######
@@ -32,7 +32,7 @@ $global:PARAMS_REPOS = @(
 
 ####### 3. Environment Parameters #######
 $global:PARAMS_ARTIFACT = @{
-    version            = "27.0" # not needed for NextMinor/NextMajor
+    version            = "27.1" # not needed for NextMinor/NextMajor
     country            = "de" # w1, us, ...
     type               = "Sandbox" # Sandbox, OnPrem
     select             = "Latest" # Latest, NextMajor, NextMinor, Current, All, Closest
