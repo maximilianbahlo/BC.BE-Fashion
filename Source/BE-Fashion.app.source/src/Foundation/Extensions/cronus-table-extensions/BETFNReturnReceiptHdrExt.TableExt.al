@@ -333,6 +333,13 @@ tableextension 5232697 "BET FN Return Receipt Hdr Ext" extends "Return Receipt H
             Editable = false;
         }
         #endregion [shadow-stock]
+        field(5594100; "BET FN ReturnType"; Enum "BET FN Return Type")
+        {
+            Caption = 'Return Type';
+            DataClassification = CustomerContent;
+            ToolTip = 'Specifies the type of the return order.';
+            AllowInCustomizations = AsReadOnly;
+        }
     }
 
     trigger OnBeforeDelete()

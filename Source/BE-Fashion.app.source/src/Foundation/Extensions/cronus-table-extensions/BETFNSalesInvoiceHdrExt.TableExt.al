@@ -371,6 +371,13 @@ tableextension 5232705 "BET FN Sales Invoice Hdr Ext" extends "Sales Invoice Hea
             Editable = false;
         }
         #endregion [shadow-stock]
+        field(5594100; "BET FN ReturnType"; Enum "BET FN Return Type")
+        {
+            Caption = 'Return Type';
+            DataClassification = CustomerContent;
+            ToolTip = 'Specifies the type of the return order.';
+            AllowInCustomizations = AsReadOnly;
+        }
     }
 
     keys

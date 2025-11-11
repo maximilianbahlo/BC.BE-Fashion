@@ -355,6 +355,13 @@ tableextension 5232707 "BET FN Sales Cr Memo Hdr Ext" extends "Sales Cr.Memo Hea
             Editable = false;
         }
         #endregion [shadow-stock]
+        field(5594100; "BET FN ReturnType"; Enum "BET FN Return Type")
+        {
+            Caption = 'Return Type';
+            DataClassification = CustomerContent;
+            ToolTip = 'Specifies the type of the return order.';
+            AllowInCustomizations = AsReadOnly;
+        }
     }
     keys
     {

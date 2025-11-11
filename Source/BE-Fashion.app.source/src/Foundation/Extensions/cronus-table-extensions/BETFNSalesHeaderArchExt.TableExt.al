@@ -457,6 +457,7 @@ tableextension 5232698 "BET FN Sales Header Arch Ext" extends "Sales Header Arch
             Caption = 'Return Type';
             DataClassification = CustomerContent;
             ToolTip = 'Specifies the type of the return order.';
+            AllowInCustomizations = AsReadOnly;
         }
     }
 }

@@ -409,6 +409,13 @@ tableextension 5232702 "BET FN Sales Shipment Hdr Ext" extends "Sales Shipment H
             Editable = false;
         }
         #endregion [shadow-stock]
+        field(5594100; "BET FN ReturnType"; Enum "BET FN Return Type")
+        {
+            Caption = 'Return Type';
+            DataClassification = CustomerContent;
+            ToolTip = 'Specifies the type of the return order.';
+            AllowInCustomizations = AsReadOnly;
+        }
     }
 
     keys
