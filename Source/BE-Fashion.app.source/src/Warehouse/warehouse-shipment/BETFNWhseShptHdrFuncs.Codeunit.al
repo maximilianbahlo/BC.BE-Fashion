@@ -39,6 +39,7 @@ codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
         BETFNSalesChannel: Record "BET FN Sales Channel";
         PaymentMethod_LT: Record "Payment Method";
         SalesHeader_LT: Record "Sales Header";
+        BETFNValueAddedServMgt: Codeunit "BET FN Value Added Serv. Mgt.";
     begin
         SalesHeader_LT.Get(SalesLine_PT."Document Type", SalesLine_PT."Document No.");
 
@@ -97,6 +98,7 @@ codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
                 WhseShpmtHeader_PT."BET FN In-house Collection" := true;
         end;
 
+        BETFNValueAddedServMgt.VASSalesHeader2WhseShptHeader(SalesHeader_LT, WhseShpmtHeader_PT);
         OnAfterFillWhseShpmtHeaderFields_FN(WhseShpmtHeader_PT, SalesLine_PT, SalesHeader_LT);
     end;
 
