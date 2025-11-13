@@ -75,7 +75,12 @@ codeunit 5079402 "BET FN Purchase Header Funcs"
         ConfirmManagement: Codeunit "Confirm Management";
         DiscardChangesErr: Label 'Discard Changes.';
         UpdatePurchaseLinesQst: Label 'Update Purchase Lines?';
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        this.OnBeforeCalculateReduceFN(PurchaseHeader_PT, IsHandled);
+        if IsHandled then
+            exit;
         // Übernommen aus TAB38
         case PurchaseHeader_PT."BET FN Discount Type" of
             PurchaseHeader_PT."BET FN Discount Type"::Addition:
@@ -529,6 +534,11 @@ codeunit 5079402 "BET FN Purchase Header Funcs"
 
     [IntegrationEvent(false, false)]
     local procedure OnCalcLeadTimeFN_OnBeforeCalcLeadTimeFN(var PurchaseHeader: Record "Purchase Header"; FieldNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    internal procedure OnBeforeCalculateReduceFN(var PurchaseHeader: Record "Purchase Header"; var IsHandled: Boolean)
     begin
     end;
 }
