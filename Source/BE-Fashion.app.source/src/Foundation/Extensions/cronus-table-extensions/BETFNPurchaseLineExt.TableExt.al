@@ -202,7 +202,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
                 if (xRec."BET FN Lot Code" <> '') and ("BET FN Lot Code" = '') then begin
                     "BET FN Lot Quantity" := 0;
                     "BET FN Lot Quantity Base" := 0;
-                    BETFNPurchaseLineFunctions.RemoveLotCode_FN(Rec);
+                    BETFNPurchaseLineFunctions.RemoveLotCode_FN(xRec);
                 end;
 
                 if "BET FN Lot Code" <> '' then
