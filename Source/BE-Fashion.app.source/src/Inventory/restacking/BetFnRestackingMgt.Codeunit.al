@@ -169,6 +169,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
         Location_LT.SetRange("BET FN Shop", true);
 #pragma warning restore AA0210
 
+        OnGetFromLocationsOnBeforeFilterLocations(Location_LT, RestackingHeader_PT);
         PullBackGetLocations_LR.SetTableView(Location_LT);
         PullBackGetLocations_LR.RunModal();
         if not PullBackGetLocations_LR.GetLocationFilter(Location_LT) then
@@ -248,6 +249,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
         Location_LT.SetRange("BET FN Shop", true);
 #pragma warning restore AA0210
 
+        OnGetToLocationsOnBeforeFilterLocations(Location_LT, RestackingHeader_PT);
         PullBackGetLocations_LR.SetTableView(Location_LT);
         PullBackGetLocations_LR.RunModal();
         if not PullBackGetLocations_LR.GetLocationFilter(Location_LT) then
@@ -1093,6 +1095,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
                 ColourToLocation_LT.SetFilter("Sales Rate Colour To-Loc.", '>%1', RestackingHeader_PT."Mini. Sales Rate greater then");
                 ColourToLocation_LT.SetRange("Variant Code", OutboundQuantity_LT."Variant Code");
                 ColourToLocation_LT.SetFilter("To-Location Code", '<>%1', OutboundQuantity_LT."From-Location Code");
+                OnCalcInboundQtyOnBeforeFindToLocations(ColourToLocation_LT, RestackingHeader_PT, OutboundQuantity_LT);
                 if ColourToLocation_LT.FindSet() then
                     repeat
                         RestackToLocation_LT.Get(RestackingHeader_PT."No.", ColourToLocation_LT."To-Location Code");
@@ -2193,6 +2196,21 @@ codeunit 5594111 "BET FN Restacking Mgt."
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeFinishScan(var BETFNRestackingScanRequest: Record "BET FN Restacking Scan Request"; ShowConfirm: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnGetFromLocationsOnBeforeFilterLocations(var Location_LT: Record Location; var RestackingHeader_PT: Record "BET FN Restacking Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnGetToLocationsOnBeforeFilterLocations(var Location_LT: Record Location; var RestackingHeader_PT: Record "BET FN Restacking Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCalcInboundQtyOnBeforeFindToLocations(var ColourToLocation_LT: Record "BET FN Restacking Col. To-Loc."; var RestackingHeader_PT: Record "BET FN Restacking Header"; var OutboundQuantity_LT: Record "BET FN Restacking Outbound")
     begin
     end;
 }
