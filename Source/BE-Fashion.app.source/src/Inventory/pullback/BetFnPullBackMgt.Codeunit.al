@@ -187,6 +187,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
         TempAllFilters_LT.SetRange("BET FN Shop", true);
         TempAllFilters_LT.SetRange("BET FN Posting Not Allowed", false);
         TempAllFilters_LT.SetRange("Use As In-Transit", false);
+        OnGetLocationsOnBeforeFilterLocations(TempAllFilters_LT, PullBackHeader_PT);
         BETFNPullBackGetLocations.SetTableView(TempAllFilters_LT);
         BETFNPullBackGetLocations.RunModal();
         BETFNPullBackGetLocations.GetLocationFilter(TempAllFilters_LT);
@@ -209,8 +210,6 @@ codeunit 5594100 "BET FN Pull Back Mgt."
             LocationGroupLocations_LQ.SetFilter(Country_Filter, TempAllFilters_LT.GetFilter("Country/Region Code"));
         if TempAllFilters_LT.GetFilter("BET FN Active") <> '' then
             LocationGroupLocations_LQ.SetFilter(Active_Filter, TempAllFilters_LT.GetFilter("BET FN Active"));
-        if TempAllFilters_LT.GetFilter("BET FN Active") <> '' then
-            LocationGroupLocations_LQ.SetFilter(Active_Filter, TempAllFilters_LT.GetFilter("BET FN Active"));
         if TempAllFilters_LT.GetFilter("BET FN Shop") <> '' then
             LocationGroupLocations_LQ.SetFilter(Shop_Filter, TempAllFilters_LT.GetFilter("BET FN Shop"));
         if TempAllFilters_LT.GetFilter("BET FN Location Price Group") <> '' then
@@ -222,6 +221,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
             DoIt_L := TempAllFilters_LT.GetFilter("BET FN Location Group Filter") = '';
             if not DoIt_L then
                 DoIt_L := LocationGroupLocations_LQ.Group_Count > 0;
+            OnGetLocationsOnBeforeAddLocation(LocationGroupLocations_LQ, PullBackHeader_PT, DoIt_L);
             if DoIt_L then begin
                 PullBackFromLocation_LT.Init();
                 PullBackFromLocation_LT."Document No." := PullBackHeader_PT."No.";
@@ -1347,6 +1347,16 @@ codeunit 5594100 "BET FN Pull Back Mgt."
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeFinishScan(var BETFNPullBackScanRequest: Record "BET FN Pull Back Scan Request"; ShowConfirm: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnGetLocationsOnBeforeFilterLocations(var TempAllFilters_LT: Record Location temporary; var PullBackHeader_PT: Record "BET FN Pull Back Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnGetLocationsOnBeforeAddLocation(var LocationGroupLocations_LQ: Query "BET FN Location Group Locas"; var PullBackHeader_PT: Record "BET FN Pull Back Header"; var DoIt_L: Boolean)
     begin
     end;
 }
