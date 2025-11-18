@@ -2173,7 +2173,13 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
     var
         BETFNEDISetup: Record "BET FN EDI Setup";
         Item: Record Item;
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        this.OnBeforeUpdateItemInformation(BETFNINPRICATLine, IsHandled);
+        if IsHandled then
+            exit;
+
         //Aktualisiert Artikelinformation und zugeordnete Artikelinformationen...
         BETFNEDISetup.Get();
 
@@ -2479,6 +2485,11 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeThrowSizeConversionErrorEx(var BETFNINPRICATLine: Record "BET FN IN PRICAT Line"; BETFNEDISizeConversion: Record "BET FN EDI Size Conversion"; BETFNEDIItemCategoryCon: Record "BET FN EDI Item Category Con"; var SkipSizeConversionError: Boolean);
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeUpdateItemInformation(var BETFNINPRICATLine: Record "BET FN IN PRICAT Line"; var IsHandled: Boolean)
     begin
     end;
 }
