@@ -156,7 +156,7 @@ page 5407684 "BET FN Scan Check Source Tabs"
 
         if Rec."Allow Overship" then
             case Rec."Source Table No." of
-                Database::"Purchase Header":
+                Database::"Purchase Header", Database::"Warehouse Receipt Header":
                     ;
                 else
                     Error(OvershipNotAllowedErr, SourceTable_G)

@@ -1811,6 +1811,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         NewLineNo: Integer;
         NotScannedErr: Label 'Please Scan Items first!';
         ProcessLineTxt: Label 'Processing lines';
+        OverreceiptSourceDocErr: Label 'Overreceipt is allowed only for Purchase related Warehouse Receipts.';
     begin
         ResetQtyOnLines(BETFNScanCheckHeader);
 
@@ -1874,11 +1875,15 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
                     if QtyToAssign > 0 then begin // set Overreceipt qty on last line
                         WarehouseReceiptHeader.Get(BETFNScanCheckHeader."Source No.");
-                        WarehouseReceiptHeader."BET FN Allowance Overship" := true;
-                        WarehouseReceiptHeader.Modify();
+                        if WarehouseReceiptHeader."BET FN Source Type" = Database::"Purchase Line" then begin
+                            WarehouseReceiptHeader."BET FN Allowance Overship" := true;
+                            WarehouseReceiptHeader.Modify();
 
-                        WarehouseReceiptLine.Validate("Qty. to Receive", WarehouseReceiptLine."Qty. to Receive" + QtyToAssign);
-                        WarehouseReceiptLine.Modify();
+                            WarehouseReceiptLine.Validate("Qty. to Receive", WarehouseReceiptLine."Qty. to Receive" + QtyToAssign);
+                            WarehouseReceiptLine.Modify();
+                        end
+                        else
+                            Error(OverreceiptSourceDocErr);
                     end;
 
                     QtyToAssign := 0;
