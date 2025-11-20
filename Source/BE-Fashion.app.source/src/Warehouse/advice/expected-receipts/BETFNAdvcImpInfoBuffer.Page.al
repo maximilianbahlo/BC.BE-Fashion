@@ -12,7 +12,7 @@ page 5407735 "BET FN Advc Imp Info Buffer"
     SourceTableTemporary = true;
     SourceTableView = sorting("Expected Receipt Date");
     ApplicationArea = All;
-    UsageCategory = None;
+    UsageCategory = Lists;
     Extensible = true;
     Permissions = tabledata "BET FN Advice Header" = r,
                       tabledata "Purchase Header" = r;
