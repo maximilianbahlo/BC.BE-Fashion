@@ -6,6 +6,8 @@ codeunit 5594090 "BET FN Deficiency Mgt"
 {
     Access = Public;
     Permissions = tabledata "BET FN Advice Line" = r,
+                      tabledata "BET FN Posted Advice Line" = r,
+                      tabledata "BET FN Posted Advice Header" = r,
                       tabledata "BET FN Deficiency Header" = rmi,
                       tabledata "BET FN Deficiency Line" = rid,
                       tabledata "BET FN Deficiency Tmplt Header" = r,
@@ -76,10 +78,13 @@ codeunit 5594090 "BET FN Deficiency Mgt"
     procedure CreateDeficiencyFromReceiptBook(BETFNReceiptBook: Record "BET FN Receipt Book")
     var
         BETFNAdviceLine: Record "BET FN Advice Line";
+        BETFNPostedAdviceLine: Record "BET FN Posted Advice Line";
+        BETFNPostedAdviceHeader: Record "BET FN Posted Advice Header";
         BETFNDeficiencyHeader: Record "BET FN Deficiency Header";
         ConfirmManagement: Codeunit "Confirm Management";
         PageManagement: Codeunit "Page Management";
         IsHandled: Boolean;
+        ExitLoop: Boolean;
         OneDeficiencyPerOrder: Boolean;
         OrderNo: Code[20];
         CreateDeficiencyListQst: Label 'More than one Purchase Order were found to %1 %2.\Do you want to create a Deficiency List per Purchase Order?', Comment = '%1, %2';
@@ -106,8 +111,32 @@ codeunit 5594090 "BET FN Deficiency Mgt"
                             OneDeficiencyPerOrder := true
                         else
                             OneDeficiencyPerOrder := false;
-            end else
-                exit;
+            end else begin
+                BETFNPostedAdviceHeader.Reset();
+                BETFNPostedAdviceHeader.SetCurrentKey("Source Advice No.");
+                BETFNPostedAdviceHeader.SetRange("Source Advice No.", BETFNReceiptBook."Source Document No.");
+                if BETFNPostedAdviceHeader.FindSet() then
+                    repeat
+                        BETFNPostedAdviceLine.Reset();
+                        BETFNPostedAdviceLine.SetRange("Document No.", BETFNPostedAdviceHeader."No.");
+                        if BETFNPostedAdviceLine.FindFirst() then begin
+                            if OrderNo = '' then
+                                OrderNo := BETFNPostedAdviceLine."Source No.";
+                            OneDeficiencyPerOrder := false;
+                            BETFNPostedAdviceLine.SetFilter(BETFNPostedAdviceLine."Source No.", '<>%1', OrderNo);
+                            if BETFNPostedAdviceLine.FindFirst() then begin
+                                if GuiAllowed() then
+                                    if ConfirmManagement.GetResponse(StrSubstNo(CreateDeficiencyListQst, BETFNReceiptBook."Source Document", BETFNReceiptBook."Source Document No."), true) then
+                                        OneDeficiencyPerOrder := true
+                                    else
+                                        OneDeficiencyPerOrder := false;
+                                ExitLoop := true;
+                            end;
+                        end;
+                    until (BETFNPostedAdviceHeader.Next() = 0) or ExitLoop
+                else
+                    Error(NoDeficiencyListCanBeCreatedErr, BETFNReceiptBook.FieldCaption("Source Document"), BETFNReceiptBook."Source Document No.");
+            end;
 
             if not OneDeficiencyPerOrder then
                 CreateDeficiency(OrderNo, BETFNReceiptBook)
@@ -115,13 +144,31 @@ codeunit 5594090 "BET FN Deficiency Mgt"
                 BETFNAdviceLine.Reset();
                 BETFNAdviceLine.SetRange("Document No.", BETFNReceiptBook."Source Document No.");
                 BETFNAdviceLine.SetCurrentKey("Source No.", "Source Line No.");
-                if BETFNAdviceLine.Find('-') then begin
+                if BETFNAdviceLine.FindSet() then begin
                     Clear(OrderNo);
                     repeat
                         if OrderNo <> BETFNAdviceLine."Source No." then
                             CreateDeficiency(BETFNAdviceLine."Source No.", BETFNReceiptBook);
                         OrderNo := BETFNAdviceLine."Source No.";
                     until BETFNAdviceLine.Next() = 0;
+                end else begin
+                    BETFNPostedAdviceHeader.Reset();
+                    BETFNPostedAdviceHeader.SetCurrentKey("Source Advice No.");
+                    BETFNPostedAdviceHeader.SetRange("Source Advice No.", BETFNReceiptBook."Source Document No.");
+                    if BETFNPostedAdviceHeader.FindSet() then begin
+                        Clear(OrderNo);
+                        repeat
+                            BETFNPostedAdviceLine.Reset();
+                            BETFNPostedAdviceLine.SetRange("Document No.", BETFNPostedAdviceHeader."No.");
+                            BETFNPostedAdviceLine.SetCurrentKey("Source No.", "Source Line No.");
+                            if BETFNPostedAdviceLine.FindSet() then
+                                repeat
+                                    if OrderNo <> BETFNPostedAdviceLine."Source No." then
+                                        CreateDeficiency(BETFNPostedAdviceLine."Source No.", BETFNReceiptBook);
+                                    OrderNo := BETFNPostedAdviceLine."Source No.";
+                                until BETFNPostedAdviceLine.Next() = 0;
+                        until BETFNPostedAdviceHeader.Next() = 0;
+                    end;
                 end;
             end;
         end else

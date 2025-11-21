@@ -326,6 +326,9 @@ table 5079419 "BET FN Posted Advice Header"
         {
             Clustered = true;
         }
+        key(Key2; "Source Advice No.")
+        {
+        }
     }
 
     fieldgroups
