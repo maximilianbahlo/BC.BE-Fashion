@@ -423,6 +423,7 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
             MDEProcess2_PT.SetRange("Variant Code", MDEProcess_PT."Variant Code");
             MDEProcess2_PT.SetRange("Serial No.", MDEProcess_PT."Serial No.");
             MDEProcess2_PT.SetRange("Lot No.", MDEProcess_PT."Lot No.");
+            MDEProcess2_PT.FindFirst();
             MDEProcess2_PT.Quantity := MDEProcess_PT.Quantity;
             MDEProcess2_PT.Modify();
         end else begin
