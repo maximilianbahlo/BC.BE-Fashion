@@ -212,8 +212,10 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
         PostedWhseShipmentHeader_PT."BET FN Picking Type" := WhseShptHeader_PT."BET FN Picking Type";
 
         #region [shadow-stock]
+#pragma warning disable AL0432
         PostedWhseShipmentHeader_PT."BET FN Shadow Loc Customer" := WhseShptHeader_PT."BET FN Shadow Loc Customer";
         PostedWhseShipmentHeader_PT."BET FN Shadow Location Code" := WhseShptHeader_PT."BET FN Shadow Location Code";
+#pragma warning restore AL0432        
         #endregion [shadow-stock]
 
         // [receiving-address]

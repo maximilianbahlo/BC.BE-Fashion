@@ -423,11 +423,17 @@ tableextension 5407683 "BET FN Pstd Whse Shpt Hdr Ext" extends "Posted Whse. Shi
         #region [shadow-stock]
         field(5594090; "BET FN Shadow Loc Customer"; Boolean)
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#40139 - field will be removed in future (29.1).';
+            ObsoleteTag = '27.1';
             Caption = 'Shadow Location Customer';
             DataClassification = CustomerContent;
         }
         field(5594091; "BET FN Shadow Location Code"; Code[10])
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#40139 - field will be removed in future (29.1).';
+            ObsoleteTag = '27.1';
             Caption = 'Shadow Location Code';
             DataClassification = CustomerContent;
             TableRelation = Location where("BET FN Shadow Location" = const(true),
@@ -435,6 +441,9 @@ tableextension 5407683 "BET FN Pstd Whse Shpt Hdr Ext" extends "Posted Whse. Shi
         }
         field(5594092; "BET FN Shadow Location Desc"; Text[50])
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#40139 - field will be removed in future (29.1).';
+            ObsoleteTag = '27.1';
             CalcFormula = lookup(Location."BET FN Description" where(Code = field("BET FN Shadow Location Code")));
             Caption = 'Shadow Location Description';
             FieldClass = FlowField;

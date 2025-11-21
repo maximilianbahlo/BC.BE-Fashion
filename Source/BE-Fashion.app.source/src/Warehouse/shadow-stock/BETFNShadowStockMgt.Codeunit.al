@@ -173,6 +173,7 @@ codeunit 5079384 "BET FN Shadow Stock Mgt."
         exit(true);
     end;
 
+    [Obsolete('#40139 Pending removal - Reason (will be removed on 29.1)', 'Current-BC-Version 27.1')]
     procedure ShowPosAdjForeingWarehFromPostedWshShip(PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header")
     var
         SalesShipmentLine: Record "Sales Shipment Line";
