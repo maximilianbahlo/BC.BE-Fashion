@@ -119,19 +119,19 @@ page 5407509 "BET FN Scanpage Control Scng"
                 group("Shipment Informations")
                 {
                     Caption = 'Shipment Information';
-                    field("Whse. Shipment No."; this.WarehouseShipmentHeader_GT."No.")
+                    field("Whse. Shipment No."; this.WarehouseShipmentHeader."No.")
                     {
                         ToolTip = 'Specifies the Warehouse Shipment No.';
                         Caption = 'Whse. Shipment No.';
                         Editable = false;
                     }
-                    field("Shipping Agent Code"; this.WarehouseShipmentHeader_GT."Shipping Agent Code")
+                    field("Shipping Agent Code"; this.WarehouseShipmentHeader."Shipping Agent Code")
                     {
                         ToolTip = 'Specifies the Shipping Agent Code.';
                         Caption = 'Shipping Agent';
                         Editable = false;
                     }
-                    field("Shipping Agent Service Code"; this.WarehouseShipmentHeader_GT."Shipping Agent Service Code")
+                    field("Shipping Agent Service Code"; this.WarehouseShipmentHeader."Shipping Agent Service Code")
                     {
                         ToolTip = 'Specifies the Shipping Agent Service Code.';
                         Caption = 'Shipping Agent Service Code';
@@ -171,43 +171,59 @@ page 5407509 "BET FN Scanpage Control Scng"
                         BlankZero = true;
                         Caption = 'Package Count';
                         Editable = false;
+
+                        trigger OnAssistEdit()
+                        var
+                            PackageHeader: Record "BET FN Package Header";
+                            PackageListPage: Page "BET FN Package List";
+                        begin
+                            if WarehouseShipmentHeader."No." <> '' then begin
+                                PackageHeader.SetCurrentKey("Shipment No.");
+                                PackageHeader.SetRange("Shipment No.", WarehouseShipmentHeader."No.");
+                                if not PackageHeader.IsEmpty then begin
+                                    PackageListPage.SetTableView(PackageHeader);
+                                    PackageListPage.Editable(false);
+                                    PackageListPage.Run();
+                                end;
+                            end;
+                        end;
                     }
                 }
                 group("Ship-to Address")
                 {
                     Caption = 'Ship-to Address';
-                    field("Ship-to Name"; this.WarehouseShipmentHeader_GT."BET FN Ship To Name")
+                    field("Ship-to Name"; this.WarehouseShipmentHeader."BET FN Ship To Name")
                     {
                         Caption = 'Ship-to Name';
                         Editable = false;
                     }
-                    field("Ship-to Name 2"; this.WarehouseShipmentHeader_GT."BET FN Ship To Name 2")
+                    field("Ship-to Name 2"; this.WarehouseShipmentHeader."BET FN Ship To Name 2")
                     {
                         Caption = 'Ship-to Name 2';
                         Editable = false;
                     }
-                    field("Ship-to Address Col"; this.WarehouseShipmentHeader_GT."BET FN Ship To Address")
+                    field("Ship-to Address Col"; this.WarehouseShipmentHeader."BET FN Ship To Address")
                     {
                         ToolTip = 'Specifies the Ship-to Address Col.';
                         Caption = 'Ship-to Address';
                         Editable = false;
                     }
-                    field("Ship-to Address 2"; this.WarehouseShipmentHeader_GT."BET FN Ship To Address 2")
+                    field("Ship-to Address 2"; this.WarehouseShipmentHeader."BET FN Ship To Address 2")
                     {
                         Caption = 'Ship-to Address 2';
                         Editable = false;
                     }
-                    field("Ship-to Post Code"; this.WarehouseShipmentHeader_GT."BET FN Ship To Posting Code")
+                    field("Ship-to Post Code"; this.WarehouseShipmentHeader."BET FN Ship To Posting Code")
                     {
                         Caption = 'Ship-to Post Code';
                         Editable = false;
                     }
-                    field("Ship-to City"; this.WarehouseShipmentHeader_GT."BET FN Ship To City")
+                    field("Ship-to City"; this.WarehouseShipmentHeader."BET FN Ship To City")
                     {
                         Caption = 'Ship-to City';
                         Editable = false;
                     }
-                    field("Ship-to Country/Region Code"; this.WarehouseShipmentHeader_GT."BET FN Ship To Cntry Rgn Code")
+                    field("Ship-to Country/Region Code"; this.WarehouseShipmentHeader."BET FN Ship To Cntry Rgn Code")
                     {
                         Caption = 'Ship-to Country/Region Code';
                         Editable = false;
@@ -228,13 +244,13 @@ page 5407509 "BET FN Scanpage Control Scng"
                         Caption = 'Package Type Descr.';
                         Editable = false;
                     }
-                    field("Package No."; this.PackageHeader_GT."No.")
+                    field("Package No."; this.PackageHeader."No.")
                     {
                         ToolTip = 'Specifies the Package No.';
                         Caption = 'Package No.';
                         Editable = false;
                     }
-                    field("PackageHeader_GT.Weight"; this.PackageHeader_GT.Weight)
+                    field("PackageHeader_GT.Weight"; this.PackageHeader.Weight)
                     {
                         ToolTip = 'Specifies the Package Weight.';
                         BlankZero = true;
@@ -242,7 +258,7 @@ page 5407509 "BET FN Scanpage Control Scng"
                         DecimalPlaces = 0 : 2;
                         Editable = false;
                     }
-                    field("PackageHeader_GT.Quantity"; this.PackageHeader_GT.Quantity)
+                    field("PackageHeader_GT.Quantity"; this.PackageHeader.Quantity)
                     {
                         ToolTip = 'Specifies the Items in Package.';
                         BlankZero = true;
@@ -347,12 +363,12 @@ page 5407509 "BET FN Scanpage Control Scng"
                     trigger OnAction()
                     begin
                         Clear(this.ScanformRetoureScanning_GF);
-                        this.ScanformRetoureScanning_GF.SetParameter(this.WarehouseShipmentHeader_GT."No.", this.PackageHeader_GT."No.");
+                        this.ScanformRetoureScanning_GF.SetParameter(this.WarehouseShipmentHeader."No.", this.PackageHeader."No.");
 
                         this.ScanformRetoureScanning_GF.RunModal();
 
                         //Maske mit WA neu initialisieren
-                        this.Input_G := this.WarehouseShipmentHeader_GT."No.";
+                        this.Input_G := this.WarehouseShipmentHeader."No.";
                         this.EvaluateInput();
                         this.GetTextEanQtyRemOfTotal();
                         this.UpdateQuantities();
@@ -368,7 +384,7 @@ page 5407509 "BET FN Scanpage Control Scng"
                     trigger OnAction()
                     begin
                         this.DeletePackage();
-                        this.Input_G := this.WarehouseShipmentHeader_GT."No.";
+                        this.Input_G := this.WarehouseShipmentHeader."No.";
                         this.EvaluateInput();
                         this.GetTextEanQtyRemOfTotal();
                         this.UpdateQuantities();
@@ -412,8 +428,8 @@ page 5407509 "BET FN Scanpage Control Scng"
                         Clear(this.ScanformCreatePackage_GF);
                         this.ScanformCreatePackage_GF.Run();  //MODAL;
 
-                        Clear(this.WarehouseShipmentHeader_GT);
-                        Clear(this.PackageHeader_GT);
+                        Clear(this.WarehouseShipmentHeader);
+                        Clear(this.PackageHeader);
                         Clear(this.ItemReferenceGTIN);
                         Clear(this.Customer_GT);
                         Clear(this.Item_GT);
@@ -501,7 +517,7 @@ page 5407509 "BET FN Scanpage Control Scng"
                     trigger OnAction()
                     begin
                         Clear(this.ScanformPackStatistic_GF);
-                        this.ScanformPackStatistic_GF.SetPackage(this.PackageHeader_GT."No.");
+                        this.ScanformPackStatistic_GF.SetPackage(this.PackageHeader."No.");
                         this.ScanformPackStatistic_GF.CalculateValues();
                         this.ScanformPackStatistic_GF.Run();
                     end;
@@ -517,8 +533,8 @@ page 5407509 "BET FN Scanpage Control Scng"
                     var
                         ScanformPackStatisticDet_LF: Page "BET FN Scanpage Pkg Stats Dtl";
                     begin
-                        ScanformPackStatisticDet_LF.SetPackageHeader(this.PackageHeader_GT);
-                        ScanformPackStatisticDet_LF.CreateLines(this.PackageHeader_GT);
+                        ScanformPackStatisticDet_LF.SetPackageHeader(this.PackageHeader);
+                        ScanformPackStatisticDet_LF.CreateLines(this.PackageHeader);
                         ScanformPackStatisticDet_LF.RunModal();
                     end;
                 }
@@ -531,7 +547,7 @@ page 5407509 "BET FN Scanpage Control Scng"
                     trigger OnAction()
                     begin
                         Clear(this.ScanformStatistic_GF);
-                        this.ScanformStatistic_GF.SetWhsShipNo(this.WarehouseShipmentHeader_GT);
+                        this.ScanformStatistic_GF.SetWhsShipNo(this.WarehouseShipmentHeader);
                         this.ScanformStatistic_GF.CalculateValues();
                         this.ScanformStatistic_GF.Run();
                     end;
@@ -547,7 +563,7 @@ page 5407509 "BET FN Scanpage Control Scng"
                     var
                         ScanformStatisticDetails_LF: Page "BET FN Scnp Whse Shpt StatsDtl";
                     begin
-                        ScanformStatisticDetails_LF.SetWhseShipmentHeader(this.WarehouseShipmentHeader_GT);
+                        ScanformStatisticDetails_LF.SetWhseShipmentHeader(this.WarehouseShipmentHeader);
                         ScanformStatisticDetails_LF.RunModal();
                     end;
                 }
@@ -651,16 +667,18 @@ page 5407509 "BET FN Scanpage Control Scng"
             BETFNShpgStatFunction.ClosePageFunction();
     end;
 
+    protected var
+        WarehouseShipmentHeader: Record "Warehouse Shipment Header";
+        PackageHeader: Record "BET FN Package Header";
+
     var
         BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
         Colour_GT: Record "BET FN Colour";
         ItemReferenceGTIN: Record "Item Reference";
-        PackageHeader_GT: Record "BET FN Package Header";
         ShippingUnit_GT: Record "BET FN Shipping Unit";
         Size_GT: Record "BET FN Sizes Total";
         Customer_GT: Record Customer;
         Item_GT: Record Item;
-        WarehouseShipmentHeader_GT: Record "Warehouse Shipment Header";
         IdentificationCard_GT: Record "BET FN Identification Card";
         ItemReference_GT: Record "Item Reference";
         GeneralScanMgt_GC: Codeunit "BET FN General Scan Mgt";
@@ -757,7 +775,7 @@ page 5407509 "BET FN Scanpage Control Scng"
         QtyExceededTxt: Label 'Qty. exceeded %1 (max. %2) EAN %3', Comment = '%1 %2 %3';
     begin
         WarehouseShipmentLine_LT.SetCurrentKey("No.", "Item No.", "Variant Code");
-        WarehouseShipmentLine_LT.SetRange("No.", this.WarehouseShipmentHeader_GT."No.");
+        WarehouseShipmentLine_LT.SetRange("No.", this.WarehouseShipmentHeader."No.");
         WarehouseShipmentLine_LT.SetRange("Item No.", ItemReference."Item No.");
         WarehouseShipmentLine_LT.SetRange("Variant Code", ItemReference."Variant Code");
         if WarehouseShipmentLine_LT.FindSet() then
@@ -790,7 +808,7 @@ page 5407509 "BET FN Scanpage Control Scng"
         QtyExceededTxt: Label 'Qty. exceeded %1 (max. %2) Reference No. %3', Comment = '%1 %2 %3';
     begin
         WarehouseShipmentLine_LT.SetCurrentKey("No.", "Item No.", "Variant Code");
-        WarehouseShipmentLine_LT.SetRange("No.", this.WarehouseShipmentHeader_GT."No.");
+        WarehouseShipmentLine_LT.SetRange("No.", this.WarehouseShipmentHeader."No.");
         WarehouseShipmentLine_LT.SetRange("Item No.", ItemReference_PT."Item No.");
         WarehouseShipmentLine_LT.SetRange("Variant Code", ItemReference_PT."Variant Code");
         if WarehouseShipmentLine_LT.FindSet(false) then
@@ -823,7 +841,7 @@ page 5407509 "BET FN Scanpage Control Scng"
         QtyExceededTxt: Label 'Qty. exceeded %1 (max. %2) Ident No. %3', Comment = '%1 %2 %3';
     begin
         WarehouseShipmentLine_LT.SetCurrentKey("No.", "Item No.", "Variant Code");
-        WarehouseShipmentLine_LT.SetRange("No.", this.WarehouseShipmentHeader_GT."No.");
+        WarehouseShipmentLine_LT.SetRange("No.", this.WarehouseShipmentHeader."No.");
         WarehouseShipmentLine_LT.SetRange("Item No.", IdentificationCard."Item No.");
         WarehouseShipmentLine_LT.SetRange("Variant Code", IdentificationCard."Variant Code");
         if WarehouseShipmentLine_LT.FindSet(false) then
@@ -859,25 +877,25 @@ page 5407509 "BET FN Scanpage Control Scng"
         this.QtyTotal_G := 0;
         this.QtyTotalPacked_G := 0;
 
-        if this.WarehouseShipmentHeader_GT."No." <> '' then begin
-            this.WarehouseShipmentHeader_GT.CalcFields("BET FN Total Quantity Outstd");
-            this.QtyTotal_G := this.WarehouseShipmentHeader_GT."BET FN Total Quantity Outstd";
+        if this.WarehouseShipmentHeader."No." <> '' then begin
+            this.WarehouseShipmentHeader.CalcFields("BET FN Total Quantity Outstd");
+            this.QtyTotal_G := this.WarehouseShipmentHeader."BET FN Total Quantity Outstd";
 
             PackageLine_LT.Reset();
             PackageLine_LT.SetCurrentKey("Shipment No.", "Shipment Line No.");
-            PackageLine_LT.SetRange("Shipment No.", this.WarehouseShipmentHeader_GT."No.");
+            PackageLine_LT.SetRange("Shipment No.", this.WarehouseShipmentHeader."No.");
             PackageLine_LT.CalcSums(Quantity);
             this.QtyTotalPacked_G := PackageLine_LT.Quantity;
-            this.QtyTotalToPack_G := this.WarehouseShipmentHeader_GT."BET FN Total Quantity Outstd" - this.QtyTotalPacked_G;
+            this.QtyTotalToPack_G := this.WarehouseShipmentHeader."BET FN Total Quantity Outstd" - this.QtyTotalPacked_G;
 
             PackageHeader_LT.SetCurrentKey("Shipment No.");
-            PackageHeader_LT.SetRange("Shipment No.", this.WarehouseShipmentHeader_GT."No.");
+            PackageHeader_LT.SetRange("Shipment No.", this.WarehouseShipmentHeader."No.");
             this.PackageCount_G := PackageHeader_LT.Count();
         end;
 
         if this.ItemReferenceGTIN."Reference No." <> '' then begin
             WarehouseShipmentLine_LT.SetCurrentKey("No.", "Item No.", "Variant Code");
-            WarehouseShipmentLine_LT.SetRange("No.", this.WarehouseShipmentHeader_GT."No.");
+            WarehouseShipmentLine_LT.SetRange("No.", this.WarehouseShipmentHeader."No.");
             WarehouseShipmentLine_LT.SetRange("Item No.", this.ItemReferenceGTIN."Item No.");
             WarehouseShipmentLine_LT.SetRange("Variant Code", this.ItemReferenceGTIN."Variant Code");
             if WarehouseShipmentLine_LT.FindSet(false) then
@@ -888,8 +906,8 @@ page 5407509 "BET FN Scanpage Control Scng"
                 until WarehouseShipmentLine_LT.Next() = 0;
         end;
 
-        if this.PackageHeader_GT."No." <> '' then
-            this.PackageHeader_GT.CalcFields(Quantity);
+        if this.PackageHeader."No." <> '' then
+            this.PackageHeader.CalcFields(Quantity);
     end;
 
     local procedure UpdateVASFilterDocument()
@@ -898,7 +916,7 @@ page 5407509 "BET FN Scanpage Control Scng"
         RecRef: RecordRef;
         WarehouseShipmentID: Guid;
     begin
-        RecRef.GetTable(WarehouseShipmentHeader_GT);
+        RecRef.GetTable(WarehouseShipmentHeader);
         WarehouseShipmentID := RecRef.Field(RecRef.SystemIdNo()).Value();
 
         AssVASTable.Reset();
@@ -921,7 +939,7 @@ page 5407509 "BET FN Scanpage Control Scng"
     begin
 
         WhseShipmentLine.Reset();
-        WhseShipmentLine.SetRange("No.", WarehouseShipmentHeader_GT."No.");
+        WhseShipmentLine.SetRange("No.", WarehouseShipmentHeader."No.");
         WhseShipmentLine.SetRange("Item No.", ItemReferenceGTIN."Item No.");
 
         if WhseShipmentLine.FindFirst() then begin
@@ -945,11 +963,11 @@ page 5407509 "BET FN Scanpage Control Scng"
 
     local procedure CreatePackage()
     begin
-        Clear(this.PackageHeader_GT);
+        Clear(this.PackageHeader);
 
         this.GeneralScanMgt_GC.SetShippingUnit(this.ShippingUnit_GT.Code);
-        this.PackageHeader_GT.Get(this.GeneralScanMgt_GC.CreatePackageHeader(this.WarehouseShipmentHeader_GT, ''));
-        this.PackageHeader_GT.SetRecFilter();
+        this.PackageHeader.Get(this.GeneralScanMgt_GC.CreatePackageHeader(this.WarehouseShipmentHeader, ''));
+        this.PackageHeader.SetRecFilter();
         this.PackageCount_G += 1;
         Commit();
     end;
@@ -963,27 +981,27 @@ page 5407509 "BET FN Scanpage Control Scng"
         DeletePackageQst: Label 'Do you want to delete the package %1?', Comment = '%1';
         LinesExistDeletePackageQst: Label 'Lines exists for package.\Delete the package?';
     begin
-        if this.PackageHeader_GT."No." = '' then begin
+        if this.PackageHeader."No." = '' then begin
             this.SetError(this.NoPackageSelectedTxt);
             exit;
         end;
 
-        if not ConfirmManagement.GetResponse(StrSubstNo(DeletePackageQst, this.PackageHeader_GT."No."), false) then
+        if not ConfirmManagement.GetResponse(StrSubstNo(DeletePackageQst, this.PackageHeader."No."), false) then
             exit;
 
         PackageLineCheck_LT.Reset();
-        PackageLineCheck_LT.SetRange("Document No.", this.PackageHeader_GT."No.");
+        PackageLineCheck_LT.SetRange("Document No.", this.PackageHeader."No.");
         if not PackageLineCheck_LT.IsEmpty() then
             if not ConfirmManagement.GetResponse(LinesExistDeletePackageQst, false) then
                 exit;
 
-        PackageLine_LT.SetRange("Document No.", this.PackageHeader_GT."No.");
+        PackageLine_LT.SetRange("Document No.", this.PackageHeader."No.");
         if PackageLine_LT.FindSet(false) then
             repeat
-                LogisticMgt_LC.ScannEANRetourePackage(this.PackageHeader_GT, CopyStr(PackageLine_LT."GTIN Code", 1, 20), PackageLine_LT.Quantity);
+                LogisticMgt_LC.ScannEANRetourePackage(this.PackageHeader, CopyStr(PackageLine_LT."GTIN Code", 1, 20), PackageLine_LT.Quantity);
             until PackageLine_LT.Next() = 0;
 
-        this.PackageHeader_GT.Delete(true);
+        this.PackageHeader.Delete(true);
         this.ClearValues(1);
         this.UpdateQuantities();
     end;
@@ -997,7 +1015,7 @@ page 5407509 "BET FN Scanpage Control Scng"
         CustNo_L: Code[20];
         CustFromCompany_L: Text[30];
     begin
-        this.GeneralScanMgt_GC.GetCustNoForWhsShip(this.WarehouseShipmentHeader_GT, CustNo_L, CustFromCompany_L);
+        this.GeneralScanMgt_GC.GetCustNoForWhsShip(this.WarehouseShipmentHeader, CustNo_L, CustFromCompany_L);
         Clear(this.Customer_GT);
         this.Customer_GT.ChangeCompany(CustFromCompany_L);
         if not this.Customer_GT.Get(CustNo_L) then begin
@@ -1024,10 +1042,10 @@ page 5407509 "BET FN Scanpage Control Scng"
         case Step_P of
             0: // alles
                 begin
-                    Clear(this.WarehouseShipmentHeader_GT);
+                    Clear(this.WarehouseShipmentHeader);
                     Clear(this.Customer_GT);
                     Clear(this.ShippingUnit_GT);
-                    Clear(this.PackageHeader_GT);
+                    Clear(this.PackageHeader);
                     Clear(this.Item_GT);
                     Clear(this.Colour_GT);
                     Clear(this.Size_GT);
@@ -1041,7 +1059,7 @@ page 5407509 "BET FN Scanpage Control Scng"
             1: // Warenausgang
                 begin
                     Clear(this.ShippingUnit_GT);
-                    Clear(this.PackageHeader_GT);
+                    Clear(this.PackageHeader);
                     Clear(this.Item_GT);
                     Clear(this.Colour_GT);
                     Clear(this.Size_GT);
@@ -1069,7 +1087,7 @@ page 5407509 "BET FN Scanpage Control Scng"
             4: // Gewichtseingabe
                 begin
                     Clear(this.ShippingUnit_GT);
-                    Clear(this.PackageHeader_GT);
+                    Clear(this.PackageHeader);
                     Clear(this.ItemReferenceGTIN);
                     Clear(this.Item_GT);
                     Clear(this.Colour_GT);
@@ -1108,11 +1126,11 @@ page 5407509 "BET FN Scanpage Control Scng"
 
     procedure CheckWhseShipment(): Boolean
     begin
-        if this.WarehouseShipmentHeader_GT."No." = '' then begin
+        if this.WarehouseShipmentHeader."No." = '' then begin
             this.SetError(this.ScanWhseShipFirstTxt);
             exit(false);
         end;
-        if not this.CheckWhseShipQty(this.WarehouseShipmentHeader_GT, 0) then
+        if not this.CheckWhseShipQty(this.WarehouseShipmentHeader, 0) then
             exit(false);
         exit(true);
     end;
@@ -1126,7 +1144,7 @@ page 5407509 "BET FN Scanpage Control Scng"
         ScanPackageTypeFirstTxt: Label 'Scan package type first or select package manually.';
     begin
         if this.ShippingUnit_GT.Code = '' then begin
-            if (this.BETFNBEWarehouseSetup."Main ScanPage Default ShipUnit" <> '') and (this.PackageHeader_GT."No." = '') then begin
+            if (this.BETFNBEWarehouseSetup."Main ScanPage Default ShipUnit" <> '') and (this.PackageHeader."No." = '') then begin
                 this.ShippingUnit_GT.Get(this.BETFNBEWarehouseSetup."Main ScanPage Default ShipUnit");
                 this.CreatePackage();
             end;
@@ -1146,16 +1164,16 @@ page 5407509 "BET FN Scanpage Control Scng"
     var
         PackageDoesNotExistTxt: Label 'Package does not exist %1', Comment = '%1';
     begin
-        if this.PackageHeader_GT."No." = '' then begin
+        if this.PackageHeader."No." = '' then begin
             this.SetError(this.NoPackageSelectedTxt);
             exit(false);
         end;
-        if not this.PackageHeader_GT.Get(this.PackageHeader_GT."No.") then begin
-            this.SetError(StrSubstNo(PackageDoesNotExistTxt, this.PackageHeader_GT."No."));
+        if not this.PackageHeader.Get(this.PackageHeader."No.") then begin
+            this.SetError(StrSubstNo(PackageDoesNotExistTxt, this.PackageHeader."No."));
             this.ClearValues(1);
             exit(false);
         end else
-            this.PackageHeader_GT.CalcFields(Quantity);
+            this.PackageHeader.CalcFields(Quantity);
         exit(true);
     end;
 
@@ -1296,17 +1314,17 @@ page 5407509 "BET FN Scanpage Control Scng"
                         exit;
                     end;
 
-        if StrLen(this.Input_G) <= MaxStrLen(this.PackageHeader_GT."No.") then
-            if this.PackageHeader_GT.Get(this.Input_G) then begin                                 // Package
-                this.PackageHeader_GT.CalcFields(Quantity);
-                WarehouseShipmentHeader_LT.Get(this.PackageHeader_GT."Shipment No.");
+        if StrLen(this.Input_G) <= MaxStrLen(this.PackageHeader."No.") then
+            if this.PackageHeader.Get(this.Input_G) then begin                                 // Package
+                this.PackageHeader.CalcFields(Quantity);
+                WarehouseShipmentHeader_LT.Get(this.PackageHeader."Shipment No.");
                 if this.CheckStep(1, WarehouseShipmentHeader_LT."No.") then begin
-                    this.WarehouseShipmentHeader_GT := WarehouseShipmentHeader_LT;
+                    this.WarehouseShipmentHeader := WarehouseShipmentHeader_LT;
                     this.GetCustomer();
                     this.UpdateQuantities();
                     this.UpdateVASFilterDocument();
-                    this.Hint_G := StrSubstNo(this.ChosenPackageManuallyTxt, this.PackageHeader_GT."No.");
-                    this.ShippingUnit_GT.Get(this.PackageHeader_GT."Shipping Unit");
+                    this.Hint_G := StrSubstNo(this.ChosenPackageManuallyTxt, this.PackageHeader."No.");
+                    this.ShippingUnit_GT.Get(this.PackageHeader."Shipping Unit");
                     this.ClearValues(2);
                     this.ScanConfirmSound();
                 end else
@@ -1317,23 +1335,23 @@ page 5407509 "BET FN Scanpage Control Scng"
         if StrLen(this.Input_G) <= MaxStrLen(WarehouseShipmentHeader_LT."No.") then
             if WarehouseShipmentHeader_LT.Get(this.Input_G) then begin                       // Whse. Shipment
                 if this.CheckStep(1, this.Input_G) then begin
-                    this.WarehouseShipmentHeader_GT := WarehouseShipmentHeader_LT;
+                    this.WarehouseShipmentHeader := WarehouseShipmentHeader_LT;
                     this.GetCustomer();
                     this.UpdateQuantities();
                     this.UpdateVASFilterDocument();
                     this.ClearValues(1);
-                    this.Hint_G := StrSubstNo(WhseShipScannedTxt, this.WarehouseShipmentHeader_GT."No.");
-                    if this.BETFNBEWarehouseSetup."ShipScanPage select open Pack." and (this.PackageHeader_GT."No." = '') then begin
-                        this.PackageHeader_GT.Reset();
-                        this.PackageHeader_GT.SetRange("Shipment No.", this.WarehouseShipmentHeader_GT."No.");
-                        this.PackageHeader_GT.SetRange(Status, this.PackageHeader_GT.Status::Open);
-                        if this.PackageHeader_GT.FindLast() then begin
-                            this.PackageHeader_GT.CalcFields(Quantity);
-                            this.ShippingUnit_GT.Get(this.PackageHeader_GT."Shipping Unit");
+                    this.Hint_G := StrSubstNo(WhseShipScannedTxt, this.WarehouseShipmentHeader."No.");
+                    if this.BETFNBEWarehouseSetup."ShipScanPage select open Pack." and (this.PackageHeader."No." = '') then begin
+                        this.PackageHeader.Reset();
+                        this.PackageHeader.SetRange("Shipment No.", this.WarehouseShipmentHeader."No.");
+                        this.PackageHeader.SetRange(Status, this.PackageHeader.Status::Open);
+                        if this.PackageHeader.FindLast() then begin
+                            this.PackageHeader.CalcFields(Quantity);
+                            this.ShippingUnit_GT.Get(this.PackageHeader."Shipping Unit");
                             this.ClearValues(2);
                         end;
                     end;
-                    this.OnEvaluateInputOnAfterSetHintWhseShipment(this.WarehouseShipmentHeader_GT);
+                    this.OnEvaluateInputOnAfterSetHintWhseShipment(this.WarehouseShipmentHeader);
                     this.ScanConfirmSound();
                 end else
                     this.ClearValues(0);
@@ -1345,9 +1363,9 @@ page 5407509 "BET FN Scanpage Control Scng"
             if StrLen(this.Input_G) <= MaxStrLen(ShippingUnit_LT.Code) then
                 if ShippingUnit_LT.Get(this.Input_G) then begin                              // Package Tye
                     if this.CheckStep(2, this.Input_G) then begin
-                        if (this.ShippingUnit_GT.Code = ShippingUnit_LT.Code) and (ShippingUnit_LT.Code <> '') and (this.PackageHeader_GT."No." <> '') then begin
+                        if (this.ShippingUnit_GT.Code = ShippingUnit_LT.Code) and (ShippingUnit_LT.Code <> '') and (this.PackageHeader."No." <> '') then begin
                             PackageLine_LT.Reset();
-                            PackageLine_LT.SetRange("Document No.", this.PackageHeader_GT."No.");
+                            PackageLine_LT.SetRange("Document No.", this.PackageHeader."No.");
                             CreatePackage_L := not PackageLine_LT.IsEmpty; // do not create repeatedly new empty packages if the same shipping unit code is scanned over and over
                         end else
                             CreatePackage_L := true;
@@ -1357,7 +1375,7 @@ page 5407509 "BET FN Scanpage Control Scng"
                             this.CreatePackage();
                             this.Hint_G := StrSubstNo(PackageTypeScannedTxt, this.ShippingUnit_GT.Code);
                             if this.BETFNBEWarehouseSetup."ShipScanPage Print Pack.DefLbl" then
-                                this.PackageHeader_GT.PrintDefaultLabel(this.PackageHeader_GT, false);
+                                this.PackageHeader.PrintDefaultLabel(this.PackageHeader, false);
                         end;
                         this.ClearValues(2);
                         this.ScanConfirmSound();
@@ -1403,12 +1421,12 @@ page 5407509 "BET FN Scanpage Control Scng"
                         this.ClearValues(2);
                         exit;
                     end;
-                    if not this.CheckWhseShipQty(this.WarehouseShipmentHeader_GT, this.Multiplier_G) then begin
+                    if not this.CheckWhseShipQty(this.WarehouseShipmentHeader, this.Multiplier_G) then begin
                         this.ClearValues(2);
                         exit;
                     end;
                     this.ItemReferenceGTIN := ItemReferenceGTIN2;
-                    GeneralScanMgt_LC.ScannEANToPackage(this.PackageHeader_GT, CopyStr(this.ItemReferenceGTIN."Reference No.", 1, 20), this.Multiplier_G);
+                    GeneralScanMgt_LC.ScannEANToPackage(this.PackageHeader, CopyStr(this.ItemReferenceGTIN."Reference No.", 1, 20), this.Multiplier_G);
                     this.Hint_G := StrSubstNo(QtyOfItemScannedTxt, this.Multiplier_G, this.Item_GT."No.");
                     this.UpdateQuantities();
                     this.UpdateVASFilterItem();
@@ -1440,13 +1458,13 @@ page 5407509 "BET FN Scanpage Control Scng"
                             this.ClearValues(2);
                             exit;
                         end;
-                        if not this.CheckWhseShipQty(this.WarehouseShipmentHeader_GT, this.Multiplier_G) then begin
+                        if not this.CheckWhseShipQty(this.WarehouseShipmentHeader, this.Multiplier_G) then begin
                             this.ClearValues(2);
                             exit;
                         end;
                         this.IdentificationCard_GT := IdentificationCard;
                         this.CheckCreateReservationEntry(IdentificationCard, this.Multiplier_G);
-                        GeneralScanMgt_LC.ScanIdentNoToPackage(this.PackageHeader_GT, IdentificationCard, this.Multiplier_G);
+                        GeneralScanMgt_LC.ScanIdentNoToPackage(this.PackageHeader, IdentificationCard, this.Multiplier_G);
                         this.Hint_G := StrSubstNo(QtyOfItemScannedTxt, this.Multiplier_G, this.Item_GT."No.");
                         this.UpdateQuantities();
                         this.ClearValues(3);
@@ -1461,7 +1479,7 @@ page 5407509 "BET FN Scanpage Control Scng"
                 ItemReference.Reset();
                 ItemReference.SetRange("Reference No.", this.Input_G);
                 ItemReference.SetFilter("Variant Code", '<>%1', '');
-                this.OnBeforeTryToFindScanValueInItemReferences(this.WarehouseShipmentHeader_GT, this.PackageHeader_GT, ItemReference, this.Input_G);
+                this.OnBeforeTryToFindScanValueInItemReferences(this.WarehouseShipmentHeader, this.PackageHeader, ItemReference, this.Input_G);
                 if ItemReference.FindSet() and (ItemReference.Next() = 0) then begin  // the reference should be unique       
                     if this.CheckStep(3, this.Input_G) then begin
                         if not this.GetItem(ItemReference."Item No.") then begin
@@ -1481,12 +1499,12 @@ page 5407509 "BET FN Scanpage Control Scng"
                             this.ClearValues(2);
                             exit;
                         end;
-                        if not this.CheckWhseShipQty(this.WarehouseShipmentHeader_GT, this.Multiplier_G) then begin
+                        if not this.CheckWhseShipQty(this.WarehouseShipmentHeader, this.Multiplier_G) then begin
                             this.ClearValues(2);
                             exit;
                         end;
                         this.ItemReference_GT := ItemReference;
-                        GeneralScanMgt_LC.ScanRefNoToPackage(this.PackageHeader_GT, ItemReference, this.Multiplier_G);
+                        GeneralScanMgt_LC.ScanRefNoToPackage(this.PackageHeader, ItemReference, this.Multiplier_G);
                         this.Hint_G := StrSubstNo(QtyOfItemScannedTxt, this.Multiplier_G, this.Item_GT."No.");
                         this.UpdateQuantities();
                         this.ClearValues(3);
@@ -1505,22 +1523,22 @@ page 5407509 "BET FN Scanpage Control Scng"
                         exit;
                     end;
 
-                    this.PackageHeader_GT.Validate(Weight, Weight_L);
-                    this.PackageHeader_GT.Modify();
+                    this.PackageHeader.Validate(Weight, Weight_L);
+                    this.PackageHeader.Modify();
                     this.ScanConfirmSound();
                     Commit();
 
                     case this.Customer_GT."BET FN Package List" of
                         this.Customer_GT."BET FN Package List"::Label:                   // on label
                             begin
-                                PackageHeader_LT := this.PackageHeader_GT;
+                                PackageHeader_LT := this.PackageHeader;
                                 PackageHeader_LT.SetRecFilter();
                                 Report.RunModal(Report::"BET FN Package Content Label", false, false, PackageHeader_LT);
                             end;
 
                         this.Customer_GT."BET FN Package List"::Document:                //on paper
                             begin
-                                PackageHeader_LT := this.PackageHeader_GT;
+                                PackageHeader_LT := this.PackageHeader;
                                 PackageHeader_LT.SetRecFilter();
                                 IsHandled := false;
                                 this.OnEvaluateInputPrintPackageContentListDocument(PackageHeader_LT, IsHandled);
@@ -1530,12 +1548,12 @@ page 5407509 "BET FN Scanpage Control Scng"
 
                         this.Customer_GT."BET FN Package List"::"Label and Document":
                             begin
-                                PackageHeader_LT := this.PackageHeader_GT;
+                                PackageHeader_LT := this.PackageHeader;
                                 PackageHeader_LT.SetRecFilter();
                                 Report.RunModal(Report::"BET FN Package Content Label", true, false, PackageHeader_LT);
 
                                 Clear(PackageHeader_LT);
-                                PackageHeader_LT := this.PackageHeader_GT;
+                                PackageHeader_LT := this.PackageHeader;
                                 PackageHeader_LT.SetRecFilter();
 
                                 IsHandled := false;
@@ -1546,9 +1564,9 @@ page 5407509 "BET FN Scanpage Control Scng"
                     end;
 
                     // shipping label (UPS etc.)
-                    PackageHeader_LT.PrintShippingAgentLabel(this.PackageHeader_GT, true);
+                    PackageHeader_LT.PrintShippingAgentLabel(this.PackageHeader, true);
 
-                    this.Hint_G := StrSubstNo(WeightSavedToPackageTxt, Weight_L, this.PackageHeader_GT."No.");
+                    this.Hint_G := StrSubstNo(WeightSavedToPackageTxt, Weight_L, this.PackageHeader."No.");
                     this.ClearValues(4);
                 end else
                     this.ClearValues(3);
@@ -1629,7 +1647,7 @@ page 5407509 "BET FN Scanpage Control Scng"
         this.Hint_G := '';
         this.Input_G := '';
 
-        if this.WarehouseShipmentHeader_GT."No." = '' then begin
+        if this.WarehouseShipmentHeader."No." = '' then begin
             this.SetError(this.ScanWhseShipFirstTxt);
             exit;
         end;
@@ -1637,12 +1655,12 @@ page 5407509 "BET FN Scanpage Control Scng"
         if this.CheckStep(2, '') then begin
             PackageHeader_LT.SetCurrentKey("Shipment No.");
             PackageHeader_LT.FilterGroup(10);
-            PackageHeader_LT.SetRange("Shipment No.", this.WarehouseShipmentHeader_GT."No.");
+            PackageHeader_LT.SetRange("Shipment No.", this.WarehouseShipmentHeader."No.");
             PackageHeader_LT.FilterGroup(0);
             if OpenThisPackage_P <> '' then
                 PackageHeader_LT.SetRange("No.", OpenThisPackage_P);
             if PackageHeader_LT.IsEmpty() then begin
-                this.SetError(StrSubstNo(this.NopackagesAvailForShipTxt, this.WarehouseShipmentHeader_GT."No."));
+                this.SetError(StrSubstNo(this.NopackagesAvailForShipTxt, this.WarehouseShipmentHeader."No."));
                 this.ClearValues(1);
                 exit;
             end;
@@ -1654,23 +1672,23 @@ page 5407509 "BET FN Scanpage Control Scng"
                 end;
             end else
                 PackageHeader_LT.FindFirst();
-            if not this.PackageHeader_GT.Get(PackageHeader_LT."No.") then begin
+            if not this.PackageHeader.Get(PackageHeader_LT."No.") then begin
                 this.SetError(StrSubstNo(PackageDoesNotExistTxt, PackageHeader_LT."No."));
                 this.ClearValues(1);
                 exit;
             end;
-            if this.PackageHeader_GT."Shipping Unit" = '' then begin
-                this.SetError(StrSubstNo(PackageHasNoPackageTypeTxt, this.PackageHeader_GT."No."));
+            if this.PackageHeader."Shipping Unit" = '' then begin
+                this.SetError(StrSubstNo(PackageHasNoPackageTypeTxt, this.PackageHeader."No."));
                 this.ClearValues(1);
                 exit;
             end;
-            if not this.ShippingUnit_GT.Get(this.PackageHeader_GT."Shipping Unit") then begin
-                this.SetError(StrSubstNo(PackageTypeDoesNotExistTxt, this.PackageHeader_GT."Shipping Unit"));
+            if not this.ShippingUnit_GT.Get(this.PackageHeader."Shipping Unit") then begin
+                this.SetError(StrSubstNo(PackageTypeDoesNotExistTxt, this.PackageHeader."Shipping Unit"));
                 this.ClearValues(1);
                 exit;
             end;
-            this.PackageHeader_GT.CalcFields(Quantity);
-            this.Hint_G := StrSubstNo(this.ChosenPackageManuallyTxt, this.PackageHeader_GT."No.");
+            this.PackageHeader.CalcFields(Quantity);
+            this.Hint_G := StrSubstNo(this.ChosenPackageManuallyTxt, this.PackageHeader."No.");
             this.ClearValues(2);
         end else
             this.ClearValues(1);
@@ -1681,10 +1699,10 @@ page 5407509 "BET FN Scanpage Control Scng"
     /// </summary>
     procedure OpenShipmentForPosting()
     begin
-        if this.WarehouseShipmentHeader_GT."No." <> '' then begin
+        if this.WarehouseShipmentHeader."No." <> '' then begin
             if not this.CheckBeforePosting(false) then
                 exit;
-            Page.Run(Page::"Warehouse Shipment", this.WarehouseShipmentHeader_GT);
+            Page.Run(Page::"Warehouse Shipment", this.WarehouseShipmentHeader);
         end else
             this.SetError(this.ScanWhseShipFirstTxt);
     end;
@@ -1694,9 +1712,9 @@ page 5407509 "BET FN Scanpage Control Scng"
     /// </summary>
     procedure OpenShipment()
     begin
-        if this.WarehouseShipmentHeader_GT."No." <> '' then begin
-            Page.RunModal(Page::"Warehouse Shipment", this.WarehouseShipmentHeader_GT);
-            this.WarehouseShipmentHeader_GT.Get(this.WarehouseShipmentHeader_GT."No.");
+        if this.WarehouseShipmentHeader."No." <> '' then begin
+            Page.RunModal(Page::"Warehouse Shipment", this.WarehouseShipmentHeader);
+            this.WarehouseShipmentHeader.Get(this.WarehouseShipmentHeader."No.");
         end else
             this.SetError(this.ScanWhseShipFirstTxt);
     end;
@@ -1717,11 +1735,11 @@ page 5407509 "BET FN Scanpage Control Scng"
         PackWithNoWeight_L: Integer;
         PacketsWithoutWeightTxt: Label 'There are %1 packets without weight.', Comment = '%1';
     begin
-        if this.WarehouseShipmentHeader_GT."No." <> '' then begin
+        if this.WarehouseShipmentHeader."No." <> '' then begin
             PackageHeader_LT.SetCurrentKey("Shipment No.");
-            PackageHeader_LT.SetRange("Shipment No.", this.WarehouseShipmentHeader_GT."No.");
+            PackageHeader_LT.SetRange("Shipment No.", this.WarehouseShipmentHeader."No.");
             if not PackageHeader_LT.FindSet(false) then begin
-                this.SetError(StrSubstNo(this.NopackagesAvailForShipTxt, this.WarehouseShipmentHeader_GT."No."));
+                this.SetError(StrSubstNo(this.NopackagesAvailForShipTxt, this.WarehouseShipmentHeader."No."));
                 exit;
             end;
 
@@ -1743,7 +1761,7 @@ page 5407509 "BET FN Scanpage Control Scng"
             // WhsShipmentAdInform_LP.SetWhsShipment(WarehouseShipmentHeader_GT);
             // WhsShipmentAdInform_LP.RunModal();
 
-            WhseShptLine_LT.SetRange("No.", this.WarehouseShipmentHeader_GT."No.");
+            WhseShptLine_LT.SetRange("No.", this.WarehouseShipmentHeader."No.");
             WhseShptLine_LT.FindSet();
 
             if not BETFNFeatureKeyMgt.IsCronusWhseShipmentPostingEnabled() then begin
@@ -1795,19 +1813,19 @@ page 5407509 "BET FN Scanpage Control Scng"
         this.UpdateQuantities();
         if this.PackageCount_G = 0 then
             if ShowError_P then begin
-                this.SetError(StrSubstNo(this.NopackagesAvailForShipTxt, this.WarehouseShipmentHeader_GT."No."));
+                this.SetError(StrSubstNo(this.NopackagesAvailForShipTxt, this.WarehouseShipmentHeader."No."));
                 exit(false);
             end else
-                if not ConfirmManagement.GetResponse(StrSubstNo(NoPackageScannedForWhseShipQst, this.WarehouseShipmentHeader_GT."No."), false) then
+                if not ConfirmManagement.GetResponse(StrSubstNo(NoPackageScannedForWhseShipQst, this.WarehouseShipmentHeader."No."), false) then
                     exit(false);
         if this.QtyTotalToPack_G > 0 then
-            if not ConfirmManagement.GetResponse(StrSubstNo(WhseShipNotFullyScannedQst, this.WarehouseShipmentHeader_GT."No.", this.QtyTotalToPack_G), false) then
+            if not ConfirmManagement.GetResponse(StrSubstNo(WhseShipNotFullyScannedQst, this.WarehouseShipmentHeader."No.", this.QtyTotalToPack_G), false) then
                 exit(false);
 
         BEWarehouseSetup_LT.Get();
         if not BEWarehouseSetup_LT."Weight Shipment No Weight Che." then begin
             PackageHeader_LT.SetCurrentKey("Shipment No.");
-            PackageHeader_LT.SetRange("Shipment No.", this.WarehouseShipmentHeader_GT."No.");
+            PackageHeader_LT.SetRange("Shipment No.", this.WarehouseShipmentHeader."No.");
             if PackageHeader_LT.FindSet(false) then
                 repeat
                     if PackageHeader_LT.Weight = 0 then
@@ -1815,7 +1833,7 @@ page 5407509 "BET FN Scanpage Control Scng"
                 until PackageHeader_LT.Next() = 0;
             if PackWithNoWeight_L > 0 then
                 if ShowError_P then begin
-                    this.SetError(StrSubstNo(PacketsWithoutWeightTxt, this.WarehouseShipmentHeader_GT."No."));
+                    this.SetError(StrSubstNo(PacketsWithoutWeightTxt, this.WarehouseShipmentHeader."No."));
                     exit(false);
                 end else
                     if ConfirmManagement.GetResponse(StrSubstNo(PacketsWithoutWeightQst, PackWithNoWeight_L), true) then
@@ -1877,10 +1895,10 @@ page 5407509 "BET FN Scanpage Control Scng"
         GeneralScanMgt_LC: Codeunit "BET FN General Scan Mgt";
     begin
         Clear(GeneralScanMgt_LC);
-        GeneralScanMgt_LC.UpdatePackageTypeOnPackage(this.PackageHeader_GT);
+        GeneralScanMgt_LC.UpdatePackageTypeOnPackage(this.PackageHeader);
 
-        if this.PackageHeader_GT."Shipping Unit" <> '' then
-            ShippingUnit_LT.Get(this.PackageHeader_GT."Shipping Unit");
+        if this.PackageHeader."Shipping Unit" <> '' then
+            ShippingUnit_LT.Get(this.PackageHeader."Shipping Unit");
     end;
 
     // [value-added-services]
@@ -1896,13 +1914,13 @@ page 5407509 "BET FN Scanpage Control Scng"
                     ValueAddedServicesAssigned_LT.Reset();
                     ValueAddedServicesAssigned_LT.FilterGroup(4);
                     ValueAddedServicesAssigned_LT.SetRange("Source Table", Database::"Warehouse Shipment Header");
-                    ValueAddedServicesAssigned_LT.SetRange("Source SystemId", this.WarehouseShipmentHeader_GT.SystemId);
+                    ValueAddedServicesAssigned_LT.SetRange("Source SystemId", this.WarehouseShipmentHeader.SystemId);
                     ValueAddedServicesAssigned_LT.FilterGroup(0);
                 end;
             Type_P::Item:
                 begin
                     WarehouseShipmentLine_LT.Reset();
-                    WarehouseShipmentLine_LT.SetRange("No.", this.WarehouseShipmentHeader_GT."No.");
+                    WarehouseShipmentLine_LT.SetRange("No.", this.WarehouseShipmentHeader."No.");
                     WarehouseShipmentLine_LT.SetRange("Item No.", this.ItemReferenceGTIN."Item No.");
                     if WarehouseShipmentLine_LT.FindFirst() then;
 
@@ -1948,7 +1966,7 @@ page 5407509 "BET FN Scanpage Control Scng"
         FoundLine_L: Boolean;
     begin
         BETFNPackageLine.Reset();
-        BETFNPackageLine.SetRange("Shipment No.", this.WarehouseShipmentHeader_GT."No.");
+        BETFNPackageLine.SetRange("Shipment No.", this.WarehouseShipmentHeader."No.");
         BETFNPackageLine.SetRange("Item No.", IdentificationCard."Item No.");
         BETFNPackageLine.SetRange("Variant Code", IdentificationCard."Variant Code");
         case IdentificationCard."Ident Numbers Type" of

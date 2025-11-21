@@ -476,7 +476,7 @@ page 5232618 "BET FN PDM Role Center"
                 action(Employees)
                 {
                     ApplicationArea = All;
-                    Caption = '';
+                    Caption = '', Locked = true;
                     RunObject = page "Salespersons/Purchasers";
                     ToolTip = 'Employees';
                     Visible = false;

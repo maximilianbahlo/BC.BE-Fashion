@@ -1206,11 +1206,11 @@ codeunit 5407666 "BET FN MDE General Mgt"
         if BETFNMDEProcess."Last Barcode Scanned" <> BETFNMDEProcess.Barcode then
             Error(CantCancelErr);
 
-        if not (BETFNMDEProcess.Type in [BETFNMDEProcess.Type::"Free Put-away",
-                                              BETFNMDEProcess.Type::"Free Take",
-                                              BETFNMDEProcess.Type::"Put-away from Receipt",
-                                              BETFNMDEProcess.Type::Picking,
-                                              BETFNMDEProcess.Type::Removal])
+        if not (BETFNMDEProcess."Process Type" in [BETFNMDEProcess."Process Type"::"Free Put-away",
+                                                    BETFNMDEProcess."Process Type"::"Free Take",
+                                                    BETFNMDEProcess."Process Type"::"Put-away from Receipt",
+                                                    BETFNMDEProcess."Process Type"::Picking,
+                                                    BETFNMDEProcess."Process Type"::Removal])
         then
             Error(CancelNotImplementedErr);
 

@@ -60,7 +60,7 @@ page 5407723 "BET FN MDE Package Information"
                 Caption = 'Package No.';
                 Editable = false;
             }
-            field(WhseShipmentNo; WarehouseShipmentHeader_GT."No.")
+            field(WhseShipmentNo; WarehouseShipmentHeader."No.")
             {
                 ToolTip = 'Specifies the value of the Warehouse Shipment No. field.';
                 Caption = 'Whs. Shipment No.';
@@ -109,7 +109,7 @@ page 5407723 "BET FN MDE Package Information"
 
                 trigger OnAction()
                 begin
-                    MDEPickWhseMgt_GC.ShowPackages(WarehouseShipmentHeader_GT."No.", '');
+                    MDEPickWhseMgt_GC.ShowPackages(WarehouseShipmentHeader."No.", '');
                 end;
             }
             action("Package Lines")
@@ -141,11 +141,14 @@ page 5407723 "BET FN MDE Package Information"
         }
     }
 
+
+    protected var
+        WarehouseShipmentHeader: Record "Warehouse Shipment Header";
+
     var
         PackageHeader_GT: Record "BET FN Package Header";
         ShippingUnit_GT: Record "BET FN Shipping Unit";
         Customer_GT: Record Customer;
-        WarehouseShipmentHeader_GT: Record "Warehouse Shipment Header";
         MDEGeneralMgt_GC: Codeunit "BET FN MDE General Mgt";
         MDEInformationMgt_GC: Codeunit "BET FN MDE Information Mgt";
         MDEPickWhseMgt_GC: Codeunit "BET FN MDE Pick Whse Mgt";
@@ -213,17 +216,17 @@ page 5407723 "BET FN MDE Package Information"
     local procedure UpdateValues()
     begin
         if PackageHeader_GT."No." = '' then begin
-            Clear(WarehouseShipmentHeader_GT);
+            Clear(WarehouseShipmentHeader);
             Clear(Customer_GT);
             Clear(ShippingUnit_GT);
             exit;
         end;
 
-        WarehouseShipmentHeader_GT.Get(PackageHeader_GT."Shipment No.");
+        WarehouseShipmentHeader.Get(PackageHeader_GT."Shipment No.");
         if PackageHeader_GT."Shipping Unit" <> '' then
             ShippingUnit_GT.Get(PackageHeader_GT."Shipping Unit");
-        if WarehouseShipmentHeader_GT."BET FN Destination Type" = WarehouseShipmentHeader_GT."BET FN Destination Type"::Customer then
-            Customer_GT.Get(WarehouseShipmentHeader_GT."BET FN Destination No");
+        if WarehouseShipmentHeader."BET FN Destination Type" = WarehouseShipmentHeader."BET FN Destination Type"::Customer then
+            Customer_GT.Get(WarehouseShipmentHeader."BET FN Destination No");
 
         PackageHeader_GT.CalcFields(Quantity);
         CalcValues();
@@ -242,18 +245,18 @@ page 5407723 "BET FN MDE Package Information"
         PackageHeader_LT: Record "BET FN Package Header";
         PackageLine_LT: Record "BET FN Package Line";
     begin
-        if WarehouseShipmentHeader_GT."No." <> '' then begin
-            WarehouseShipmentHeader_GT.CalcFields("BET FN Total Quantity Outstd");
-            QtyTotal_G := WarehouseShipmentHeader_GT."BET FN Total Quantity Outstd";
+        if WarehouseShipmentHeader."No." <> '' then begin
+            WarehouseShipmentHeader.CalcFields("BET FN Total Quantity Outstd");
+            QtyTotal_G := WarehouseShipmentHeader."BET FN Total Quantity Outstd";
 
             PackageLine_LT.Reset();
             PackageLine_LT.SetCurrentKey("Shipment No.", "Shipment Line No.");
-            PackageLine_LT.SetRange("Shipment No.", WarehouseShipmentHeader_GT."No.");
+            PackageLine_LT.SetRange("Shipment No.", WarehouseShipmentHeader."No.");
             PackageLine_LT.CalcSums(Quantity);
             QtyTotalPacked_G := PackageLine_LT.Quantity;
 
             PackageHeader_LT.SetCurrentKey("Shipment No.");
-            PackageHeader_LT.SetRange("Shipment No.", WarehouseShipmentHeader_GT."No.");
+            PackageHeader_LT.SetRange("Shipment No.", WarehouseShipmentHeader."No.");
             PackageCount_G := PackageHeader_LT.Count;
         end;
     end;

@@ -53,7 +53,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
         BETFNMDEProcess."Source Document Type" := WarehouseActivityHeader.Type;
         BETFNMDEProcess."Source Document No." := WarehouseActivityHeader."No.";
         BETFNMDEProcess."Location Code" := WarehouseActivityHeader."Location Code";
-        BETFNMDEProcess.Type := BETFNMDEProcess.Type::Picking;
+        BETFNMDEProcess."Process Type" := BETFNMDEProcess."Process Type"::Picking;
         BETFNMDEProcess."Whse. Shipment No." := WarehouseActivityHeader."BET FN Whse Document No";
         FindOpenPackageForWhseShipment(WarehouseDocumentNo, BETFNPackageHeader);
         BETFNMDEProcess."Curr. Package to Pick in" := BETFNPackageHeader."No.";
@@ -621,7 +621,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
         if IsHandled then
             exit;
 
-        if not (TempBETFNMDEProcess.Type in [TempBETFNMDEProcess.Type::Picking, TempBETFNMDEProcess.Type::"One Item Picking", TempBETFNMDEProcess.Type::"Multi Picking"]) then
+        if not (TempBETFNMDEProcess."Process Type" in [TempBETFNMDEProcess."Process Type"::Picking, TempBETFNMDEProcess."Process Type"::"One Item Picking", TempBETFNMDEProcess."Process Type"::"Multi Picking"]) then
             Error(TypeNotValidErr);
 
         WarehouseActivityHeader.Get(TempBETFNMDEProcess."Source Document Type", TempBETFNMDEProcess."Source Document No.");
@@ -779,7 +779,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
             WarehouseActionType::Take:
                 begin
                     if TempBETFNMDEProcess."Next Source Document Line No." <> 0 then begin
-                        TempBETFNMDEProcess.TestField(Type, TempBETFNMDEProcess.Type::"Multi Picking"); // im Multi Bereich muss je Zeile unterschiede werden
+                        TempBETFNMDEProcess.TestField("Process Type", TempBETFNMDEProcess."Process Type"::"Multi Picking"); // im Multi Bereich muss je Zeile unterschiede werden
                         WarehouseActivityLine.SetRange("Line No.", TempBETFNMDEProcess."Next Source Document Line No.");
                     end;
 
@@ -789,7 +789,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
             WarehouseActionType::Place:
                 begin
                     if TempBETFNMDEProcess."Next Source Document Line No." <> 0 then begin
-                        TempBETFNMDEProcess.TestField(Type, TempBETFNMDEProcess.Type::"Multi Picking"); // im Multi Bereich muss je Zeile unterschiede werden
+                        TempBETFNMDEProcess.TestField("Process Type", TempBETFNMDEProcess."Process Type"::"Multi Picking"); // im Multi Bereich muss je Zeile unterschiede werden
                         TakeWarehouseActivityLine.Get(TempBETFNMDEProcess."Source Document Type", TempBETFNMDEProcess."Source Document No.", TempBETFNMDEProcess."Next Source Document Line No.");
                         // die richtige Place Zeile zum richtigen Beleg holen (Bei Multi wichtig)
                         WarehouseActivityLine.SetRange("Whse. Document Type", TakeWarehouseActivityLine."Whse. Document Type");
@@ -972,8 +972,8 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
         FillNextTextArray2[5] := '';
 
         // Abweichgungen im Prozess...
-        case TempBETFNMDEProcess.Type of
-            TempBETFNMDEProcess.Type::"One Item Picking":
+        case TempBETFNMDEProcess."Process Type" of
+            TempBETFNMDEProcess."Process Type"::"One Item Picking":
                 begin
                     NextText1 := FourPlaceHolderTextLbl;
                     FillNextTextArray1[1] := TempWarehouseActivityLine."BET FN Picking Container No";
@@ -1008,7 +1008,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
         TempBETFNMDEProcess."Next Scan Information 4" := TempWarehouseActivityLine."BET FN GTIN Code";
         TempBETFNMDEProcess."Next Scan Information 5" := '';
 
-        if TempBETFNMDEProcess.Type in [TempBETFNMDEProcess.Type::"Multi Picking"] then begin
+        if TempBETFNMDEProcess."Process Type" in [TempBETFNMDEProcess."Process Type"::"Multi Picking"] then begin
             TempBETFNMDEProcess."Next Source Document Line No." := TempWarehouseActivityLine."Line No.";
             TempBETFNMDEProcess."Curr. Package to Pick in" := TempWarehouseActivityLine."BET FN Picking Container No"; // wird Paket erstellt, um später umpacken im Versand zu vereinfachen
             TempBETFNMDEProcess."Whse. Shipment No." := TempWarehouseActivityLine."Whse. Document No."; // für Multi wichtig
@@ -1016,7 +1016,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
             GetContainerPicture(TempBETFNMDEProcess);
         end;
 
-        if TempBETFNMDEProcess.Type in [TempBETFNMDEProcess.Type::"One Item Picking"] then begin
+        if TempBETFNMDEProcess."Process Type" in [TempBETFNMDEProcess."Process Type"::"One Item Picking"] then begin
             TempBETFNMDEProcess."Curr. Package to Pick in" := TempWarehouseActivityLine."BET FN Picking Container No"; // wird Paket erstellt, um später umpacken im Versand zu vereinfachen
             TempBETFNMDEProcess."Next Container No. For Pick" := TempWarehouseActivityLine."BET FN Picking Container No";
             GetContainerPicture(TempBETFNMDEProcess);
@@ -1044,7 +1044,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
         OnBeforeGetNextWhseActLineForPicking(TempBETFNMDEProcess, TempWarehouseActivityLine, IsHandled);
         if IsHandled then
             exit;
-        if not (TempBETFNMDEProcess.Type in [TempBETFNMDEProcess.Type::Picking, TempBETFNMDEProcess.Type::"Multi Picking", TempBETFNMDEProcess.Type::"One Item Picking"]) then
+        if not (TempBETFNMDEProcess."Process Type" in [TempBETFNMDEProcess."Process Type"::Picking, TempBETFNMDEProcess."Process Type"::"Multi Picking", TempBETFNMDEProcess."Process Type"::"One Item Picking"]) then
             exit(false);
 
         if TempBETFNMDEProcess."Source Table" <> Database::"Warehouse Activity Header" then
@@ -1236,13 +1236,19 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
     /// <param name="TempWarehouseActivityLine"></param>
     /// <param name="WarehouseActivityLine"></param>
     local procedure SetWarehouseActitvityLineFilter(TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; var TempWarehouseActivityLine: Record "Warehouse Activity Line" temporary; var WarehouseActivityLine: Record "Warehouse Activity Line")
+    var
+        IsHandled: Boolean;
     begin
-        case TempBETFNMDEProcess.Type of
-            TempBETFNMDEProcess.Type::Picking, TempBETFNMDEProcess.Type::"One Item Picking":
+        case TempBETFNMDEProcess."Process Type" of
+            TempBETFNMDEProcess."Process Type"::Picking, TempBETFNMDEProcess."Process Type"::"One Item Picking":
                 begin
                     WarehouseActivityLine.Reset();
-                    WarehouseActivityLine.SetCurrentKey("Activity Type", "No.", "Sorting Sequence No."); // Wird im Kommbeleg bereits bestimtm!!
-                    WarehouseActivityLine.SetAscending("Sorting Sequence No.", false); // Laut Definition am Lagerplatz muss die mit der höchsten Prio angezeigt werden
+                    IsHandled := false;
+                    OnSetWarehouseActivityLineFilterBeforeSetCurrKey(WarehouseActivityLine, TempBETFNMDEProcess, TempWarehouseActivityLine, IsHandled);
+                    if not IsHandled then begin
+                        WarehouseActivityLine.SetCurrentKey("Activity Type", "No.", "Sorting Sequence No."); // Wird im Kommbeleg bereits bestimtm!!
+                        WarehouseActivityLine.SetAscending("Sorting Sequence No.", false); // Laut Definition am Lagerplatz muss die mit der höchsten Prio angezeigt werden
+                    end;
                     WarehouseActivityLine.SetRange("Activity Type", TempWarehouseActivityLine."Activity Type");
                     WarehouseActivityLine.SetRange("No.", TempWarehouseActivityLine."No.");
                     WarehouseActivityLine.SetFilter("Action Type", '%1|%2', WarehouseActivityLine."Action Type"::Take, WarehouseActivityLine."Action Type"::" ");
@@ -1250,7 +1256,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
                     WarehouseActivityLine.SetRange("Variant Code", TempWarehouseActivityLine."Variant Code");
                     WarehouseActivityLine.SetRange("Bin Code", TempWarehouseActivityLine."Bin Code");
                 end;
-            TempBETFNMDEProcess.Type::"Multi Picking":
+            TempBETFNMDEProcess."Process Type"::"Multi Picking":
                 begin
                     //wird genau die Kommissionierzeile kommissioniert!!
                     WarehouseActivityLine.Get(TempWarehouseActivityLine."Activity Type", TempWarehouseActivityLine."No.", TempWarehouseActivityLine."Line No.");
@@ -1315,7 +1321,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
             exit;
 
         // Wenn diese Funktion aufgerufen wird müssen noch offene Positionen existieren, sonst wäre der Abschluss automatisch geschehen.
-        if not (BETFNMDEProcess.Type in [BETFNMDEProcess.Type::"Multi Picking", BETFNMDEProcess.Type::"One Item Picking"]) then
+        if not (BETFNMDEProcess."Process Type" in [BETFNMDEProcess."Process Type"::"Multi Picking", BETFNMDEProcess."Process Type"::"One Item Picking"]) then
             exit;
 
         if not ConfirmManagement.GetResponse(OpenPosExistingQst, false) then
@@ -1877,6 +1883,11 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeGetNextWarehouseActitvityLine(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnSetWarehouseActivityLineFilterBeforeSetCurrKey(var WarehouseActivityLine: Record "Warehouse Activity Line"; TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; var TempWarehouseActivityLine: Record "Warehouse Activity Line" temporary; var IsHandled: Boolean)
     begin
     end;
 

@@ -40,7 +40,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
 
         MDEProcess_PT."Source Table" := Database::"Warehouse Activity Header";
         MDEProcess_PT."Source Document Type" := WarehouseActivityHeader_PT.Type::Pick;
-        MDEProcess_PT.Type := MDEProcess_PT.Type::"Multi Picking";
+        MDEProcess_PT."Process Type" := MDEProcess_PT."Process Type"::"Multi Picking";
 
         MDEProcess_PT."Source Document No." := WarehouseActivityHeader_PT."No.";
 

@@ -161,8 +161,10 @@ page 5407677 "BET FN MDE Free Take"
         TempBETFNMDEProcess."Location Code" := BETFNMDEGeneralMgtGlobal.GetUserLocation();
     end;
 
-    var
+    protected var
         TempBETFNMDEProcess: Record "BET FN MDE Process" temporary;
+
+    var
         BETFNMDEFreeMovementMgt: Codeunit "BET FN MDE Free Movement Mgt";
         BETFNMDEGeneralMgtGlobal: Codeunit "BET FN MDE General Mgt";
         DeactivateScan: Boolean;

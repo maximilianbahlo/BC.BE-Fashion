@@ -23,6 +23,9 @@ table 5407677 "BET FN MDE Process"
             Caption = 'Type';
             OptionCaption = ' ,Put-away from Receipt,Free Put-away,Free Take,Picking,Phys. Inventory,,,Removal,,Warehouse Correction,,Scan Whse. Receipt,Multi Picking,One Item Picking';
             OptionMembers = " ","Put-away from Receipt","Free Put-away","Free Take",Picking,"Phys. Inventory",,,Removal,,"Warehouse Correction",,"Scan Whse. Receipt","Multi Picking","One Item Picking";
+            ObsoleteReason = 'Replaced by "Process Type" field.';
+            ObsoleteState = Pending;
+            ObsoleteTag = '27.1';
         }
         field(11; "Is Cancel"; Boolean)
         {
@@ -32,8 +35,14 @@ table 5407677 "BET FN MDE Process"
         {
             Caption = 'Is Stock Out';
         }
+        field(13; "Process Type"; Enum "BET FN MDE Process Type")
+        {
+            Caption = 'Type';
+            ToolTip = 'Specifies the type of MDE Process.';
+        }
         field(50; "Location Code"; Code[20])
         {
+            // why is the field length 20 when Location.Code is 10? -> this should be fixed in future versions
             Caption = 'Location Code';
             TableRelation = Location.Code;
             ToolTip = 'Specifies the Location in the Process.';
@@ -152,7 +161,6 @@ table 5407677 "BET FN MDE Process"
         {
             Caption = 'Item Description';
         }
-
         field(130; "Item No. 2"; Code[20])
         {
             Caption = 'Item No. 2';

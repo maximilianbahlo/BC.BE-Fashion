@@ -238,15 +238,19 @@ page 5407679 "BET FN MDE Pick Whse Activity"
                 trigger OnAction()
                 var
                     MDEPostDocuments_LC: Codeunit "BET FN MDE Post Documents";
+                    Posted: Boolean;
                 begin
                     DeactivateScan_G := true;
                     TempBETFNMDEProcess."Is Stock Out" := true;
                     if not MDEPostDocuments_LC.Run(TempBETFNMDEProcess) then begin
-
                         ClearPutBox();
                         PlaySound(Enum::"BET ADD AudioType"::ErrorScan, GetLastErrorText());
                         TempBETFNMDEProcess."Is Stock Out" := false;
-                    end;
+                        Posted := false;
+                    end else
+                        Posted := true;
+
+                    OnAfterShortfallAction(TempBETFNMDEProcess, Posted);
                     DeactivateScan_G := false;
                 end;
             }
@@ -514,6 +518,11 @@ page 5407679 "BET FN MDE Pick Whse Activity"
             3:
                 Error(ErrorMsg);//Abbruch
         end;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterShortfallAction(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; Posted: Boolean)
+    begin
     end;
 
 }

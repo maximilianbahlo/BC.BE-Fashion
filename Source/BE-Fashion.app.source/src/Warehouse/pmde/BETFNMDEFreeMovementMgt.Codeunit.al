@@ -18,7 +18,7 @@ codeunit 5407669 "BET FN MDE Free Movement Mgt"
     procedure InitMDEProcessForFreePutAway(var BETFNMDEProcess: Record "BET FN MDE Process")
     begin
         //Steuerung TEMP extern
-        BETFNMDEProcess.Type := BETFNMDEProcess.Type::"Free Put-away";
+        BETFNMDEProcess."Process Type" := BETFNMDEProcess."Process Type"::"Free Put-away";
     end;
 
     /// <summary>
@@ -28,7 +28,7 @@ codeunit 5407669 "BET FN MDE Free Movement Mgt"
     procedure InitMDEProcessForFreeTake(var BETFNMDEProcess: Record "BET FN MDE Process")
     begin
         //Steuerung TEMP extern
-        BETFNMDEProcess.Type := BETFNMDEProcess.Type::"Free Take";
+        BETFNMDEProcess."Process Type" := BETFNMDEProcess."Process Type"::"Free Take";
     end;
 
     #region FreeTake

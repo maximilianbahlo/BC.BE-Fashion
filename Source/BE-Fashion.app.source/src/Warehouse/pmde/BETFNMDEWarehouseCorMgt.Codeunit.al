@@ -28,7 +28,7 @@ codeunit 5407679 "BET FN MDE Warehouse Cor Mgt"
         WarehouseEmployee_LT: Record "Warehouse Employee";
     begin
         MDEProcess_PT."Entry No." := 10000;
-        MDEProcess_PT.Type := MDEProcess_PT.Type::"Warehouse Correction";
+        MDEProcess_PT."Process Type" := MDEProcess_PT."Process Type"::"Warehouse Correction";
 
         WarehouseEmployee_LT.Reset();
         WarehouseEmployee_LT.SetRange("User ID", UserId);
@@ -345,7 +345,7 @@ codeunit 5407679 "BET FN MDE Warehouse Cor Mgt"
         MDEProcess2_PT."Lot No." := LotNo_P;
         MDEProcess2_PT.Quantity := Quantity_P;
 
-        MDEProcess2_PT.Type := MDEProcess2_PT.Type::"Warehouse Correction";
+        MDEProcess2_PT."Process Type" := MDEProcess2_PT."Process Type"::"Warehouse Correction";
         MDEProcess2_PT."Unit of Measure Code" := Item_LT."Base Unit of Measure";
         MDEProcess2_PT."Location Code" := MDEProcess_PT."Location Code";
         MDEProcess2_PT."Bin Code" := MDEProcess_PT."Bin Code";

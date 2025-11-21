@@ -168,9 +168,11 @@ page 5407678 "BET FN MDE Free Put Away"
         }
     }
 
+    protected var
+        TempBETFNMDEProcess: Record "BET FN MDE Process" temporary;
 
     var
-        TempBETFNMDEProcess: Record "BET FN MDE Process" temporary;
+
         WarehouseEmployee: Record "Warehouse Employee";
         BETFNMDEFreeMovementMgt: Codeunit "BET FN MDE Free Movement Mgt";
         BETFNMDEGeneralMgtGlobal: Codeunit "BET FN MDE General Mgt";

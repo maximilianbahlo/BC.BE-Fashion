@@ -16,7 +16,7 @@ codeunit 5407667 "BET FN MDE Whse Rcpt Procs Mgt"
     procedure InitMDEProcessForReceipt(var MDEProcess_PT: Record "BET FN MDE Process")
     begin
         //Steuerung TEMP extern
-        MDEProcess_PT.Type := MDEProcess_PT.Type::"Scan Whse. Receipt";
+        MDEProcess_PT."Process Type" := MDEProcess_PT."Process Type"::"Scan Whse. Receipt";
         MDEProcess_PT.Quantity := GetInitQuantity();
     end;
 

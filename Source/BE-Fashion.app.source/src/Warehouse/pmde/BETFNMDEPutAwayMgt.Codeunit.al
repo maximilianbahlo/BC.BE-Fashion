@@ -21,7 +21,7 @@ codeunit 5407668 "BET FN MDE Put Away Mgt"
     procedure InitMDEProcessForPutAwayFromReceipt(var BETFNMDEProcess: Record "BET FN MDE Process")
     begin
         //Steuerung TEMP extern
-        BETFNMDEProcess.Type := BETFNMDEProcess.Type::"Put-away from Receipt";
+        BETFNMDEProcess."Process Type" := BETFNMDEProcess."Process Type"::"Put-away from Receipt";
     end;
 
     /// <summary>

@@ -420,24 +420,25 @@ page 5407704 "BET FN Scnp Repack Multi Order"
 
         //2. Pakettyp
         if StrLen(Input_G) <= MaxStrLen(ShippingUnit_LT.Code) then
-            if ShippingUnit_LT.Get(Input_G) then     // Pakettyp
+            if ShippingUnit_LT.Get(Input_G) then     // package type
                                                      //Behälter muss als 1. gescannt werden
                 if CheckStep(2, Input_G) then begin
 
                     ShippingUnit_GT := ShippingUnit_LT;
-                    NewPackageNo_L := MDEMultiPickWhseMgt_GC.RePackContainer(PackageHeader_GT."No.", ShippingUnit_GT.Code, '');
+                    NewPackageNo_L := MDEMultiPickWhseMgt_GC.RePackContainer(PackageHeader_GT."No.", ShippingUnit_GT.Code, WarehouseShipmentHeader_GT."No.");
                     PackageHeader_GT.Get(NewPackageNo_L);
+                    OnAfterGetPackage(PackageHeader_GT, ShippingUnit_GT, WarehouseShipmentHeader_GT);
                     Clear(ScanpageControlScanning_LP);
                     ScanpageControlScanning_LP.SetShippingStationCode(ShippingStationCode);
                     ScanpageControlScanning_LP.SetParameter(WarehouseShipmentHeader_GT."No.", PackageHeader_GT."No.");
                     ScanpageControlScanning_LP.Run();
-                    ClearValues(0); // alles
+                    ClearValues(0); //clear all
                     Hint_G := StrSubstNo(PackageTypeLbl, ShippingUnit_GT.Code);
                     exit;
                 end else
-                    ClearValues(0);//alles;
+                    ClearValues(0); //clear all
 
-        ClearValues(5);                                                          // ungültiger Wert
+        ClearValues(5);             // value not valid
     end;
 
 
@@ -767,6 +768,11 @@ page 5407704 "BET FN Scnp Repack Multi Order"
     local procedure InitPackageFilter()
     begin
         CurrPage.PackageLines.Page.SetPackageNoFilter('XXXyy');
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterGetPackage(var PackageHeader_GT: Record "BET FN Package Header"; ShippingUnit_GT: Record "BET FN Shipping Unit"; WarehouseShipmentHeader_GT: Record "Warehouse Shipment Header")
+    begin
     end;
 }
 

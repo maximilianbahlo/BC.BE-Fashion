@@ -201,7 +201,7 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         WarehouseEmployee_LT: Record "Warehouse Employee";
     begin
         MDEProcess_PT."Entry No." := 10000;
-        MDEProcess_PT.Type := MDEProcess_PT.Type::"Phys. Inventory";
+        MDEProcess_PT."Process Type" := MDEProcess_PT."Process Type"::"Phys. Inventory";
 
         WarehouseEmployee_LT.Reset();
         WarehouseEmployee_LT.SetRange("User ID", UserId);
@@ -574,7 +574,7 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         MDEProcess2_PT."Lot No." := LotNo_P;
         MDEProcess2_PT.Quantity := Quantity_P;
 
-        MDEProcess2_PT.Type := MDEProcess2_PT.Type::"Phys. Inventory";
+        MDEProcess2_PT."Process Type" := MDEProcess2_PT."Process Type"::"Phys. Inventory";
         MDEProcess2_PT."Unit of Measure Code" := Item_LT."Base Unit of Measure";
         MDEProcess2_PT."Location Code" := MDEProcess_PT."Location Code";
         MDEProcess2_PT."Bin Code" := MDEProcess_PT."Bin Code";
@@ -684,7 +684,7 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         WarehouseJournalLine_LT.Validate("Unit of Measure Code", Item_LT."Base Unit of Measure");
         WarehouseJournalLine_LT."Phys. Inventory" := true;
         WarehouseJournalLine_LT."Source Type" := Database::"BET FN MDE Process";
-        WarehouseJournalLine_LT."Source Subtype" := MDEProcess_LT.Type::"Phys. Inventory";
+        WarehouseJournalLine_LT."Source Subtype" := MDEProcess_LT."Process Type"::"Phys. Inventory".AsInteger();
         WarehouseJournalLine_LT."Source No." := '';
         WarehouseJournalLine_LT."Source Line No." := 0;
         WarehouseJournalLine_LT."Reference No." := DocumentNo_L;

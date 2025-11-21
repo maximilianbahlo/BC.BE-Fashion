@@ -35,7 +35,7 @@ codeunit 5407677 "BET FN MDE One ItemPickWhseMgt"
 
         MDEProcess_PT."Source Table" := Database::"Warehouse Activity Header";
         MDEProcess_PT."Source Document Type" := WarehouseActivityHeader_PT.Type::Pick;
-        MDEProcess_PT.Type := MDEProcess_PT.Type::"One Item Picking";
+        MDEProcess_PT."Process Type" := MDEProcess_PT."Process Type"::"One Item Picking";
 
         MDEProcess_PT."Source Document No." := WarehouseActivityHeader_PT."No.";
 

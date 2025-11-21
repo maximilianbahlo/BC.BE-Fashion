@@ -58,34 +58,34 @@ codeunit 5407671 "BET FN MDE Post Documents"
         //6. Ein Artikel Komissionierung (Copy von Multi Komm, da aber nur mit einem Behälter gescannt wird, kann somit dann die Scan Reihenfolge geändert werden (ohne Behälter vielleicht)
         //7. Inventur --> offen
         //8. Korrekturbeleg --> offen
-        case BETFNMDEProcess.Type of
+        case BETFNMDEProcess."Process Type" of
             //0. WE Erfassen
-            BETFNMDEProcess.Type::"Scan Whse. Receipt":
+            BETFNMDEProcess."Process Type"::"Scan Whse. Receipt":
                 ProcessInputWhseReceipt(BETFNMDEProcess);
             //1. Einlagerung
-            BETFNMDEProcess.Type::"Put-away from Receipt":
+            BETFNMDEProcess."Process Type"::"Put-away from Receipt":
                 if not ProcessInputPutAwayWhseReceipt(BETFNMDEProcess) then
                     exit(false);
             //2. Freie Entnahme
-            BETFNMDEProcess.Type::"Free Take":
+            BETFNMDEProcess."Process Type"::"Free Take":
                 if not ProcessInputFreeTake(BETFNMDEProcess) then
                     exit(false);
             //3. Freie Einlagerung
-            BETFNMDEProcess.Type::"Free Put-away":
+            BETFNMDEProcess."Process Type"::"Free Put-away":
                 if not ProcessInputFreePutAway(BETFNMDEProcess) then
                     exit(false);
             //4. Kommissionierung
-            BETFNMDEProcess.Type::Picking:
+            BETFNMDEProcess."Process Type"::Picking:
                 if not ProcessInputPicking(BETFNMDEProcess) then
                     exit(false);
             //5. Multi Kommissionierung
-            BETFNMDEProcess.Type::"Multi Picking":
+            BETFNMDEProcess."Process Type"::"Multi Picking":
                 ProcessInputMultiPicking(BETFNMDEProcess);
             //6. Ein Artikel Kommissionierung
-            BETFNMDEProcess.Type::"One Item Picking":
+            BETFNMDEProcess."Process Type"::"One Item Picking":
                 exit(ProcessInputOneItemPicking(BETFNMDEProcess));
             else
-                Error(TypeInProgressErr, Format(BETFNMDEProcess.Type));
+                Error(TypeInProgressErr, Format(BETFNMDEProcess."Process Type"));
         end;
         exit(true);
     end;
@@ -1091,8 +1091,8 @@ codeunit 5407671 "BET FN MDE Post Documents"
         Location.Get(BETFNMDEProcess."Location Code");
         Location.TestField("Bin Mandatory");
 
-        case BETFNMDEProcess.Type of
-            BETFNMDEProcess.Type::"Free Put-away":
+        case BETFNMDEProcess."Process Type" of
+            BETFNMDEProcess."Process Type"::"Free Put-away":
                 begin
                     BETFNMDEProcess.TestField("Transfer Bin Code");
                     if BETFNMDEProcess."Is Cancel" then begin
@@ -1103,7 +1103,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
                         ToBin.Get(Location.Code, BETFNMDEProcess."Bin Code");
                     end;
                 end;
-            BETFNMDEProcess.Type::"Free Take":
+            BETFNMDEProcess."Process Type"::"Free Take":
                 begin
                     BETFNMDEProcess.TestField("Transfer Bin Code");
                     if BETFNMDEProcess."Is Cancel" then begin
@@ -1114,7 +1114,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
                         ToBin.Get(Location.Code, BETFNMDEProcess."Transfer Bin Code");
                     end;
                 end;
-            BETFNMDEProcess.Type::"Put-away from Receipt":
+            BETFNMDEProcess."Process Type"::"Put-away from Receipt":
                 begin
                     Location.TestField("Receipt Bin Code");
                     if BETFNMDEProcess."Is Cancel" then begin
@@ -1125,9 +1125,9 @@ codeunit 5407671 "BET FN MDE Post Documents"
                         ToBin.Get(Location.Code, BETFNMDEProcess."Bin Code");
                     end;
                 end;
-            BETFNMDEProcess.Type::Picking:
+            BETFNMDEProcess."Process Type"::Picking:
                 Error('FN: Separate Funktion, da KommZeilen gebucht werden');
-            BETFNMDEProcess.Type::Removal:
+            BETFNMDEProcess."Process Type"::Removal:
                 Error('Noch nicht umgesetzt!');
             //      Location.TestField("Removal Bin Code");
             //      if BETFNMDEProcess."Is Cancel" then begin
@@ -1195,7 +1195,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
 
         //Es benötigt immer die Take und Place Zeile die nicht mit einander verbunden sind / wird vorher im Prepare abgehandelt
         // if BETFNMDEProcess."Next Source Document Line No." <> 0 then begin
-        //  BETFNMDEProcess.TestField(Type,BETFNMDEProcess.Type::"Multi Picking");
+        //  BETFNMDEProcess.TestField(Type,BETFNMDEProcess."Process Type"::"Multi Picking");
         //  WarehouseActivityLine.SetRange("Line No.",BETFNMDEProcess."Next Source Document Line No.");
         // end;
 
@@ -1495,8 +1495,8 @@ codeunit 5407671 "BET FN MDE Post Documents"
         FillLastTextArray[3] := TempBETFNMDEProcess."Last Bin Scanned Descr.";
         FillLastTextArray[4] := '';
 
-        case TempBETFNMDEProcess.Type of
-            TempBETFNMDEProcess.Type::"Free Take":
+        case TempBETFNMDEProcess."Process Type" of
+            TempBETFNMDEProcess."Process Type"::"Free Take":
                 begin
                     LastText := FreeTakeLastTextLbl;
                     FillLastTextArray[1] := TempBETFNMDEProcess."Last Bin Scanned Descr.";
@@ -1504,7 +1504,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
                     FillLastTextArray[3] := TempBETFNMDEProcess."Last Barcode Scanned";
                     FillLastTextArray[4] := '';
                 end;
-            TempBETFNMDEProcess.Type::Picking:
+            TempBETFNMDEProcess."Process Type"::Picking:
                 begin
                     LastText := PickLastTextLbl;
                     FillLastTextArray[1] := TempBETFNMDEProcess."Last Bin Scanned Descr.";
@@ -1512,7 +1512,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
                     FillLastTextArray[3] := TempBETFNMDEProcess."Last Barcode Scanned";
                     FillLastTextArray[4] := '';
                 end;
-            TempBETFNMDEProcess.Type::"One Item Picking":
+            TempBETFNMDEProcess."Process Type"::"One Item Picking":
                 begin
                     LastText := OneItemLastTextLbl;
                     FillLastTextArray[1] := TempBETFNMDEProcess."Las Container No. For Pick";
@@ -1521,7 +1521,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
                     ;
                     FillLastTextArray[4] := Format(TempBETFNMDEProcess."Last Quantity Scanned");
                 end;
-            TempBETFNMDEProcess.Type::"Multi Picking":
+            TempBETFNMDEProcess."Process Type"::"Multi Picking":
                 begin
                     LastText := MultiLastTextLbl;
                     FillLastTextArray[1] := TempBETFNMDEProcess."Last Bin Scanned Descr.";
@@ -1529,7 +1529,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
                     FillLastTextArray[3] := TempBETFNMDEProcess."Las Container No. For Pick";
                     FillLastTextArray[4] := Format(TempBETFNMDEProcess."Last Quantity Scanned");
                 end;
-            TempBETFNMDEProcess.Type::"Scan Whse. Receipt":
+            TempBETFNMDEProcess."Process Type"::"Scan Whse. Receipt":
                 begin
                     //Scan Last 1
                     if TempBETFNMDEProcess."Is Cancel" then
@@ -1604,8 +1604,8 @@ codeunit 5407671 "BET FN MDE Post Documents"
                                                           FillLastText3Array[6]
                                                           );
 
-        case TempBETFNMDEProcess.Type of
-            TempBETFNMDEProcess.Type::"Free Take", TempBETFNMDEProcess.Type::Picking, TempBETFNMDEProcess.Type::"Multi Picking":
+        case TempBETFNMDEProcess."Process Type" of
+            TempBETFNMDEProcess."Process Type"::"Free Take", TempBETFNMDEProcess."Process Type"::Picking, TempBETFNMDEProcess."Process Type"::"Multi Picking":
                 begin
                     TempBETFNMDEProcess."Inventory From Bin" := BETFNMDEGeneralMgt.GetVariantAvailabilityOnBin(Location.Code,
                                                                                         TempBETFNMDEProcess."Last Item No. Scanned",
@@ -1620,7 +1620,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
 
 
                 end;
-            TempBETFNMDEProcess.Type::"Put-away from Receipt":
+            TempBETFNMDEProcess."Process Type"::"Put-away from Receipt":
                 begin
                     TempBETFNMDEProcess."Inventory From Bin" := BETFNMDEGeneralMgt.GetVariantAvailabilityOnBin(Location.Code,
                                                                                         TempBETFNMDEProcess."Last Item No. Scanned",
@@ -1633,7 +1633,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
                                                                                         TempBETFNMDEProcess."Last Bin Scanned");
 
                 end;
-            TempBETFNMDEProcess.Type::"Free Put-away":
+            TempBETFNMDEProcess."Process Type"::"Free Put-away":
                 begin
                     TempBETFNMDEProcess."Inventory From Bin" := BETFNMDEGeneralMgt.GetVariantAvailabilityOnBin(Location.Code,
                                                                                         TempBETFNMDEProcess."Last Item No. Scanned",
@@ -1751,19 +1751,19 @@ codeunit 5407671 "BET FN MDE Post Documents"
         BinBlockedTransferErr: Label 'Bin %1 blocked for to-bin transfer.', Comment = '%1: bin';
     begin
         //Sperrkennzeichen prüfen
-        case BETFNMDEProcess.Type of
+        case BETFNMDEProcess."Process Type" of
             //Einlagerung
-            BETFNMDEProcess.Type::"Free Put-away", BETFNMDEProcess.Type::"Put-away from Receipt":
+            BETFNMDEProcess."Process Type"::"Free Put-away", BETFNMDEProcess."Process Type"::"Put-away from Receipt":
                 if (Bin."Block Movement" in [Bin."Block Movement"::All, Bin."Block Movement"::Inbound]) then
                     Error(BinBlockedTransferErr, Bin.Code);
 
             //Entnahme
-            BETFNMDEProcess.Type::"Free Take", BETFNMDEProcess.Type::Removal:
+            BETFNMDEProcess."Process Type"::"Free Take", BETFNMDEProcess."Process Type"::Removal:
                 if (Bin."Block Movement" in [Bin."Block Movement"::All, Bin."Block Movement"::Outbound]) then
                     Error(BinBlockedTakingErr, Bin.Code);
 
             //Kommissionieren
-            BETFNMDEProcess.Type::Picking, BETFNMDEProcess.Type::"Multi Picking":
+            BETFNMDEProcess."Process Type"::Picking, BETFNMDEProcess."Process Type"::"Multi Picking":
 
                 if (Bin."Block Movement" in [Bin."Block Movement"::All, Bin."Block Movement"::Outbound]) then
                     Error(BinBlockedPickingErr, Bin.Code);
