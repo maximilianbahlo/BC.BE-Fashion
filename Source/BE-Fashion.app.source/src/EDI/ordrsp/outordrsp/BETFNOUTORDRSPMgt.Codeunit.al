@@ -322,6 +322,7 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
     var
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
         OUTORDRSPLine_LT: Record "BET FN OUT ORDRSP Line";
+        IsHandled: Boolean;
         CannotBeFoundOrIsEmptyErr: Label '%1 cannot be found or is empty', Comment = '%1';
         NotFoundErr: Label '%1 in %2 %3 not found.', Comment = '%1 %2 %3';
         ErrorText_L: Text;
@@ -356,13 +357,17 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
                                               EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTORDRSPLine_LT.FieldCaption("Currency Code"));
         end;
 
-        //EAN
-        if SalesLine_PT."BET FN GTIN Code" = '' then begin
-            EDIExportHandler_PT."Has Error" := true;
-            ErrorText_L := StrSubstNo(NotFoundErr, SalesLine_PT.FieldCaption("BET FN GTIN Code"), SalesLine_PT.TableCaption(), SalesLine_PT."Line No.");
-            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
-                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTORDRSPLine_LT.FieldCaption(EAN));
-        end;
+        IsHandled := false;
+        this.OnBeforeCheckGTINCode(SalesLine_PT, EDIExportHandler_PT, IsHandled);
+
+        if not IsHandled then
+            //EAN
+            if SalesLine_PT."BET FN GTIN Code" = '' then begin
+                EDIExportHandler_PT."Has Error" := true;
+                ErrorText_L := StrSubstNo(NotFoundErr, SalesLine_PT.FieldCaption("BET FN GTIN Code"), SalesLine_PT.TableCaption(), SalesLine_PT."Line No.");
+                EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                                  EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTORDRSPLine_LT.FieldCaption(EAN));
+            end;
 
         //Masseinheit
         if EDIMgt_PC.GetEDIUnitOfMeasure(SalesLine_PT."Unit of Measure Code") = '' then begin
@@ -599,4 +604,10 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
     internal procedure OnBeforeCreateORDRSPLineFromSalesLine(OUTORDRSPHeader: Record "BET FN OUT ORDRSP Header"; SalesLine: Record "Sales Line"; var SalesHeader: Record "Sales Header")
     begin
     end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckGTINCode(SalesLine: Record "Sales Line"; var BETFNEDIExportHandler: Record "BET FN EDI Export Handler"; var IsHandled: Boolean)
+    begin
+    end;
+
 }

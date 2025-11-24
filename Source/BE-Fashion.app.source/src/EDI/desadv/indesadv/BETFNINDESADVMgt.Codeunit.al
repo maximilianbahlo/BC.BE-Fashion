@@ -156,6 +156,8 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
                             TempVERPACLine_LTT."First ID NVE" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(TempVERPACLine_LTT."First ID NVE"));
                             TempVERPACLine_LTT."Last ID NVE" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(TempVERPACLine_LTT."Last ID NVE"));
 
+                            this.OnImportFromFile2_AfterParseVERPACLine(TempVERPACLine_LTT, TempINDESADVHeader_LTT, Line_L, ConstSeparator_L);
+
                             VerpacLineNo_L := VerpacLineNo_L + 10000;
                             TempVERPACLine_LTT."Line No." := VerpacLineNo_L;
 
@@ -197,16 +199,24 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
                             INDESADVLine_LT.EPC := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INDESADVLine_LT.EPC));
                             INDESADVLine_LT.EK := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INDESADVLine_LT.EK));
 
+                            this.OnImportFromFile2_AfterParseINDESADVLine(INDESADVLine_LT, Line_L, ConstSeparator_L);
+
                             TempINDESADVHeader_LTT.Reset();
                             TempINDESADVHeader_LTT.SetCurrentKey("GLN Vendor (internal)", "Delivery Receipt No. (int.)");
                             TempINDESADVHeader_LTT.SetRange("GLN Vendor (internal)", INDESADVLine_LT."GLN Vendor");
                             TempINDESADVHeader_LTT.SetRange("Delivery Receipt No. (int.)", INDESADVLine_LT."Delivery Receipt No.");
+
+                            this.OnImportFromFile2_AfterFilterTempINDESADVHeader(TempINDESADVHeader_LTT, INDESADVLine_LT, TempVERPACLine_LTT, CreateVerpacLine_L);
+
                             if not TempINDESADVHeader_LTT.FindFirst() then begin
                                 INDESADVHeader_LT.Init();
                                 INDESADVHeader_LT.TransferFields(INDESADVHeaderBuffer_LT);
                                 INDESADVHeader_LT."No." := '';
                                 INDESADVHeader_LT."GLN Vendor (internal)" := INDESADVLine_LT."GLN Vendor";
                                 INDESADVHeader_LT."Delivery Receipt No. (int.)" := INDESADVLine_LT."Delivery Receipt No.";
+
+                                this.OnImportFromFile2_BeforeInsertINDESADVHeader(INDESADVHeader_LT, INDESADVLine_LT, TempVERPACLine_LTT, CreateVerpacLine_L);
+
                                 INDESADVHeader_LT.Insert(true);
 
                                 TempINDESADVHeader_LTT.Init();
@@ -233,12 +243,17 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
 
                             INDESADVLine_LT."Origin EAN" := INDESADVLine_LT.EAN;
 
+                            this.OnImportFromFile2_BeforeInsertINDESADVLine(INDESADVLine_LT, INDESADVHeader_LT);
+
                             INDESADVLine_LT.Insert();
 
                             if CreateVerpacLine_L then begin
                                 VERPACLine_LT.Init();
                                 TempVERPACLine_LTT."Document No." := TempINDESADVHeader_LTT."No.";
                                 VERPACLine_LT.TransferFields(TempVERPACLine_LTT);
+
+                                this.OnImportFromFile2_BeforeInsertVERPACLine(VERPACLine_LT, INDESADVHeader_LT);
+
                                 VERPACLine_LT.Insert();
                                 CreateVerpacLine_L := false;
                             end;
@@ -384,6 +399,8 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
                                                     EDIErrorCodesSetup_LT."IN DESADV Del. Rcpt. Date nVal", '', INDESADVHeader_PT.FieldCaption("Delivery Receipt Date (int.)"));
             end;
 
+            this.OnCheckINDESADV_BeforeCheckLines(INDESADVHeader_PT);
+
             //Prüfung der Zeilen
             if not HideDialog_G then begin
                 Clear(DialogMgt_LC);
@@ -434,6 +451,8 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
                                                     StrSubstNo(XForDeliveryReceiptNoAlreadyExistingErr, PostedWhseReceiptHeader_LT.TableCaption(), INDESADVHeader_PT."Delivery Receipt No. (int.)", PostedWhseReceiptHeader_LT."No."), INDESADVHeader_PT.FieldCaption("Delivery Receipt No. (int.)"));
             end;
         end;
+
+        this.OnCheckINDESADV_BeforeModifyINDESADVHeader(INDESADVHeader_PT);
 
         INDESADVHeader_PT.Modify();
         exit(not INDESADVHeader_PT."Has Error");
@@ -540,6 +559,8 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
             end;
         end;
 
+        this.OnCheckINDESADVLine_BeforeModifyINDESADVLine(INDESADVLine_PT, INDESADVHeader_PT);
+
         INDESADVLine_PT.Modify();
         exit(not INDESADVLine_PT."Has Error");
     end;
@@ -594,6 +615,8 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
             EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN DESADV Line", INDESADVLine_PT."Document No.", INDESADVLine_PT."Line No.",
                                                 EDIErrorCodesSetup_LT."Default Error Code", StrSubstNo(FieldIsEmptyErr, INDESADVLine_PT.FieldCaption("Delivery Qty")), INDESADVLine_PT.FieldCaption("Delivery Qty"));
         end;
+
+        this.OnCheckFields_AfterChecks(INDESADVLine_PT);
     end;
 
     procedure BatchProcessInDESADV(var INDESADVHeader_PT: Record "BET FN IN DESADV Header"; FileImport_P: Boolean): Boolean
@@ -691,18 +714,26 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         INDESADVHeader_PT."Document created" := true;
         INDESADVHeader_PT."Document Creation Date" := WorkDate();
         INDESADVHeader_PT."Document Creation Time" := Time();
+
+        this.OnProcessInDESADV_BeforeModifyINDESADVHeader(INDESADVHeader_PT, FileImport_P);
+
         INDESADVHeader_PT.Modify();
 
         //Verbuche WE automatisch an Hand EDI Partner Code,
         ProcessPostWhseReceipts(INDESADVHeader_PT, true);
-
-        //Error('ABBRUCH');
     end;
 
     procedure CompressInDESADVLine(var INDESADVHeader_PT: Record "BET FN IN DESADV Header"; var INDESADVLine_PTT: Record "BET FN IN DESADV Line" temporary)
     var
         INDESADVLine_LT: Record "BET FN IN DESADV Line";
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        this.OnCompressInDESADVLine_BeforeCompress(INDESADVHeader_PT, INDESADVLine_PTT, IsHandled);
+
+        if IsHandled then
+            exit;
+
         INDESADVLine_PTT.Reset();
         INDESADVLine_PTT.DeleteAll();
 
@@ -774,7 +805,7 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
 
         // subscribe to this event to replace the calls to CompressInDESADVLine and ProcessInDESADVforPurchaseOrder with your own code
         // the function StartManualProcessInDESADVforPurchaseOrder is not part of the interface "BET FN IN EDI Message" since it is DESADV specific
-        OnStartManualProcessInDESADVforPurchaseOrder(INDESADVHeader_PT, Result, IsHandled);
+        this.OnStartManualProcessInDESADVforPurchaseOrder(INDESADVHeader_PT, Result, IsHandled);
 
         if not IsHandled then begin
             //Komprimieren der IN DESADV Zeilen
@@ -805,6 +836,7 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         TempPurchaseHeaderForRelease_LTT: Record "Purchase Header" temporary;
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         ReleasePurchaseDocument_LC: Codeunit "Release Purchase Document";
+        IsHandled: Boolean;
         PurchaseOrdersCannotBeCreatedErr: Label 'Purchase Orders cannot be created by processing DESADVs.';
     begin
         //Prüfung ob EK-Bestellungen vorhanden sind und autmoatisch erstellt werden dürfen....
@@ -837,6 +869,7 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         INDESADVLine_PT.Reset();
         INDESADVLine_PT.SetRange("Document No.", INDESADVHeader_PT."No.");
         INDESADVLine_PT.SetRange("Ignore Line", false);
+
         if INDESADVLine_PT.FindSet() then
             repeat
                 //Prüfe, ob EK-Bestellzeile existiert
@@ -853,20 +886,29 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
                     end;
 
                 INDESADVLine_PT."Check Purchase Order" := false;
+
+                this.OnProcessInDESADVforPurchaseOrder_BeforeModifyINDESADVLine(INDESADVHeader_PT, INDESADVLine_PT, FromProcessInDESADV_P);
+
                 INDESADVLine_PT.Modify();
             until INDESADVLine_PT.Next() = 0;
 
-        //EK-Köpfe freigeben notfalls
         TempPurchaseHeaderForRelease_LTT.Reset();
-        if TempPurchaseHeaderForRelease_LTT.FindSet() then
-            repeat
-                PurchaseHeader_LT.Get(TempPurchaseHeaderForRelease_LTT."Document Type", TempPurchaseHeaderForRelease_LTT."No.");
-                if PurchaseHeader_LT.Status = PurchaseHeader_LT.Status::Open then begin
-                    PurchaseHeader_LT."BET FN Send As EDI" := false;
-                    PurchaseHeader_LT.Modify();
-                    ReleasePurchaseDocument_LC.PerformManualRelease(PurchaseHeader_LT);
-                end;
-            until TempPurchaseHeaderForRelease_LTT.Next() = 0;
+
+        IsHandled := false;
+
+        this.OnProcessInDESADVforPurchaseOrder_BeforeReleasePurchaseOrders(TempPurchaseHeaderForRelease_LTT, INDESADVHeader_PT, IsHandled);
+
+        if not IsHandled then
+            //EK-Köpfe freigeben notfalls
+            if TempPurchaseHeaderForRelease_LTT.FindSet() then
+                repeat
+                    PurchaseHeader_LT.Get(TempPurchaseHeaderForRelease_LTT."Document Type", TempPurchaseHeaderForRelease_LTT."No.");
+                    if PurchaseHeader_LT.Status = PurchaseHeader_LT.Status::Open then begin
+                        PurchaseHeader_LT."BET FN Send As EDI" := false;
+                        PurchaseHeader_LT.Modify();
+                        ReleasePurchaseDocument_LC.PerformManualRelease(PurchaseHeader_LT);
+                    end;
+                until TempPurchaseHeaderForRelease_LTT.Next() = 0;
 
         exit(true);
     end;
@@ -876,6 +918,8 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         PurchaseLine_LT: Record "Purchase Line";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         IntCustomerOrderNo_L: Code[35];
+        IsHandled: Boolean;
+        Result: Boolean;
     begin
         //Artikelnr., Variantencode, Vendor No. müssen gefüllt sein!!
         if INDESADVLine_PT."Item No. (internal)" = '' then
@@ -897,6 +941,14 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
 
         //Prüfe, ob Kundenauftragsnummer als Filter zu verwenden ist...
         IntCustomerOrderNo_L := INDESADVLine_PT."Customer Order No.";
+
+        IsHandled := false;
+        Result := false;
+
+        this.OnGetPurchaseLine_BeforeFindPurchaseLine(INDESADVHeader_PT, INDESADVLine_PT, HasRemainingQty_P, IntCustomerOrderNo_L, IsHandled, Result);
+
+        if IsHandled then
+            exit(Result);
 
         //1. Suchen mit Vendor Order No. + Customer Order No.
         if (IntCustomerOrderNo_L <> '') and (INDESADVLine_PT."Vendor Order No. (int.)" <> '') then
@@ -996,9 +1048,19 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
     var
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         IntCustomerOrderNo_L: Code[35];
+        IsHandled: Boolean;
+        Result: Boolean;
     begin
         //Prüfe, ob Kundenauftragsnummer als Filter zu verwenden ist...
         IntCustomerOrderNo_L := INDESADVLine_PT."Customer Order No.";
+
+        IsHandled := false;
+        Result := false;
+
+        this.OnFindPurchHeader_BeforeFindPurchaseLine(INDESADVHeader_PT, INDESADVLine_PT, IntCustomerOrderNo_L, IsHandled, Result);
+
+        if IsHandled then
+            exit(Result);
 
         //0. Suchen mit Vendor Order No. + Customer ORder No.
         if EDIMgt_LC.FindPurchaseOrderByQuery(INDESADVLine_PT."Purchase Order No. (int.)",          //EK-Bestellnr.
@@ -1066,6 +1128,9 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         PurchaseHeader_PT.Init();
         PurchaseHeader_PT."Document Type" := PurchaseHeader_PT."Document Type"::Order;
         PurchaseHeader_PT."No." := '';
+
+        this.OnCreatePurchHeader_BeforeInsertPurchaseHeader(INDESADVHeader_PT, INDESADVLine_PT, PurchaseHeader_PT);
+
         PurchaseHeader_PT.Insert(true);
 
         PurchaseHeader_PT.Validate("Buy-from Vendor No.", INDESADVHeader_PT."Buy-from Vendor No.");     //Olymp-Spezifisch
@@ -1083,7 +1148,11 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         PurchaseHeader_PT."BET FN Source Subtype" := 0;
         PurchaseHeader_PT."BET FN Source No" := INDESADVHeader_PT."No.";
 
+        this.OnCreatePurchHeader_BeforeModifyPurchaseHeader(INDESADVHeader_PT, INDESADVLine_PT, PurchaseHeader_PT);
+
         PurchaseHeader_PT.Modify();
+
+        this.OnCreatePurchHeader_AfterModifyPurchaseHeader(INDESADVHeader_PT, INDESADVLine_PT, PurchaseHeader_PT);
 
         //Merken der EK-Bestellnr...
         INDESADVLine_PT."Purchase Order No. (int.)" := PurchaseHeader_PT."No.";
@@ -1099,6 +1168,8 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         PurchaseLine2_LT.Reset();
         PurchaseLine2_LT.SetRange("Document Type", PurchaseLine2_LT."Document Type"::Order);
         PurchaseLine2_LT.SetRange("Document No.", INDESADVLine_PT."Purchase Order No. (int.)");
+        PurchaseLine2_LT.ReadIsolation := IsolationLevel::UpdLock;
+
         if PurchaseLine2_LT.FindLast() then
             LineNo_L := PurchaseLine2_LT."Line No." + 10000
         else
@@ -1111,6 +1182,9 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         PurchaseLine_LT."Document No." := INDESADVLine_PT."Purchase Order No. (int.)";
         PurchaseLine_LT.Type := PurchaseLine_LT.Type::Item;
         PurchaseLine_LT."Line No." := LineNo_L;
+
+        this.OnCreatePurchLine_BeforeInsertPurchaseLine(INDESADVHeader_PT, INDESADVLine_PT, PurchaseLine_LT);
+
         PurchaseLine_LT.Insert();
 
         PurchaseLine_LT.Validate("No.", INDESADVLine_PT."Item No. (internal)");
@@ -1124,7 +1198,11 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         PurchaseLine_LT."BET FN Source No" := INDESADVLine_PT."Document No.";
         PurchaseLine_LT."BET FN Source Line No" := INDESADVLine_PT."Line No.";
 
+        this.OnCreatePurchLine_BeforeModifyPurchaseLine(INDESADVHeader_PT, INDESADVLine_PT, PurchaseLine_LT);
+
         PurchaseLine_LT.Modify();
+
+        this.OnCreatePurchLine_AfterModifyPurchaseLine(INDESADVHeader_PT, INDESADVLine_PT, PurchaseLine_LT);
 
         //Merken der EK-Bestellnr. + EK-Bestellzeilennr.
         INDESADVLine_PT."Purchase Order No. (int.)" := PurchaseLine_LT."Document No.";
@@ -1172,8 +1250,9 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
                     WarehouseRequest.SetRange("Destination Type", WarehouseRequest."Destination Type"::Vendor);
                     WarehouseRequest.SetRange("Destination No.", INDESADVLine_PT."Vendor No. (int.)");
 
-                    WarehouseRequest.FindFirst();
+                    this.OnCreateWhseReceipts_AfterFilterWarehouseRequest(INDESADVHeader_PT, INDESADVLine_PT, WarehouseRequest);
 
+                    WarehouseRequest.FindFirst();
 
                     //Erstellung des WE-Kopfes mit Funktion aus Report 5753 + Holen des WE-Kopfes....
                     Clear(GetSourceDocuments_LR);
@@ -1181,6 +1260,8 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
                     GetSourceDocuments_LR.SetTableView(WarehouseRequest);
                     GetSourceDocuments_LR.SetHideDialog(true);
                     GetSourceDocuments_LR.SetSuppressCommit(true);
+
+                    this.OnCreateWhseReceipts_BeforeRunGetSourceDocuments(INDESADVHeader_PT, INDESADVLine_PT, GetSourceDocuments_LR);
 
                     BETFNSkipWhseRcptLineCr.SetSkipLineCreation(true); // skip warehouse receipt line creation via single instance codeunit
                     GetSourceDocuments_LR.RunModal(); // Damit Warehouse Request gesetzt ist
@@ -1197,7 +1278,11 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
                     WarehouseReceiptHeader_LT."BET FN Source No" := INDESADVHeader_PT."No.";
                     WarehouseReceiptHeader_LT."BET FN Source Subtype" := 0;
 
+                    this.OnCreateWhseReceipts_BeforeModifyWarehouseReceiptHeader(INDESADVHeader_PT, INDESADVLine_PT, WarehouseReceiptHeader_LT);
+
                     WarehouseReceiptHeader_LT.Modify();
+
+                    this.OnCreateWhseReceipts_AfterModifyWarehouseReceiptHeader(INDESADVHeader_PT, INDESADVLine_PT, WarehouseReceiptHeader_LT);
 
                     Clear(TempINDESADVLine_LTT);
                     TempINDESADVLine_LTT.Init();
@@ -1257,7 +1342,11 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
 
         WarehouseReceiptLine_LT."BET FN Diff Qty IN DESADV" := WarehouseReceiptLine_LT."Qty. to Receive" - WarehouseReceiptLine_LT."BET FN IN DESADV Quantity";
 
+        this.OnCreateWhseReceiptLines_BeforeModifyWarehouseReceiptLine(INDESADVHeader_PT, INDESADVLine_PT, WarehouseReceiptHeader_PT, WarehouseReceiptLine_LT);
+
         WarehouseReceiptLine_LT.Modify();
+
+        this.OnCreateWhseReceiptLines_AfterModifyWarehouseReceiptLine(INDESADVHeader_PT, INDESADVLine_PT, WarehouseReceiptHeader_PT, WarehouseReceiptLine_LT);
     end;
 
     procedure StartProcessManualPostWhseReceipts(var INDESADVHeader_PT: Record "BET FN IN DESADV Header")
@@ -1296,7 +1385,7 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
                         BETFNWarehousePostRcptEx.Run(WarehouseReceiptLine_LT);
                 until WarehouseReceiptHeader_LT.Next() = 0;
         end else
-            OnAfterImportINDESADVWithoutWhseRecPosting(INDESADVHeader_PT);
+            this.OnAfterImportINDESADVWithoutWhseRecPosting(INDESADVHeader_PT);
 
     end;
 
@@ -1418,6 +1507,146 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnStartManualProcessInDESADVforPurchaseOrder(var BETFNINDESADVHeader: Record "BET FN IN DESADV Header"; var Result: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnImportFromFile2_AfterParseINDESADVLine(var BETFNINDESADVLine: Record "BET FN IN DESADV Line"; var Line: Text; Separator: Text[1])
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnImportFromFile2_AfterFilterTempINDESADVHeader(var TempBETFNINDESADVHeader: Record "BET FN IN DESADV Header" temporary; BETFNINDESADVLine: Record "BET FN IN DESADV Line"; BETFNVERPACLine: Record "BET FN VERPAC Line"; CreateVERPACLine: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnImportFromFile2_BeforeInsertINDESADVHeader(var BETFNINDESADVHeader: Record "BET FN IN DESADV Header"; BETFNINDESADVLine: Record "BET FN IN DESADV Line"; BETFNVERPACLine: Record "BET FN VERPAC Line"; CreateVERPACLine: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnImportFromFile2_BeforeInsertINDESADVLine(var BETFNINDESADVLine: Record "BET FN IN DESADV Line"; BETFNINDESADVHeader: Record "BET FN IN DESADV Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnImportFromFile2_AfterParseVERPACLine(var BETFNVERPACLine: Record "BET FN VERPAC Line"; BETFNINDESADVHeader: Record "BET FN IN DESADV Header"; var Line: Text; Separator: Text[1])
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnImportFromFile2_BeforeInsertVERPACLine(var BETFNVERPACLine: Record "BET FN VERPAC Line"; BETFNINDESADVHeader: Record "BET FN IN DESADV Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCheckINDESADV_BeforeCheckLines(var INDESADVHeader_PT: Record "BET FN IN DESADV Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCheckINDESADV_BeforeModifyINDESADVHeader(var INDESADVHeader_PT: Record "BET FN IN DESADV Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCheckINDESADVLine_BeforeModifyINDESADVLine(var BETFNINDESADVLine: Record "BET FN IN DESADV Line"; BETFNINDESADVHeader: Record "BET FN IN DESADV Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCheckFields_AfterChecks(var BETFNINDESADVLine: Record "BET FN IN DESADV Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCompressInDESADVLine_BeforeCompress(var BETFNINDESADVHeader: Record "BET FN IN DESADV Header"; var BETFNINDESADVLine: Record "BET FN IN DESADV Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnProcessInDESADVforPurchaseOrder_BeforeReleasePurchaseOrders(var TempPurchaseHeaderForRelease: Record "Purchase Header" temporary; BETFNINDESADVHeader: Record "BET FN IN DESADV Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnGetPurchaseLine_BeforeFindPurchaseLine(BETFNINDESADVHeader: Record "BET FN IN DESADV Header"; var BETFNINDESADVLine: Record "BET FN IN DESADV Line"; HasRemainingQty: Boolean; IntCustomerOrderNo: Code[35]; var IsHandled: Boolean; var Result: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnFindPurchHeader_BeforeFindPurchaseLine(BETFNINDESADVHeader: Record "BET FN IN DESADV Header"; var BETFNINDESADVLine: Record "BET FN IN DESADV Line"; IntCustomerOrderNo: Code[35]; var IsHandled: Boolean; var Result: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreatePurchHeader_BeforeInsertPurchaseHeader(BETFNINDESADVHeader: Record "BET FN IN DESADV Header"; BETFNINDESADVLine: Record "BET FN IN DESADV Line"; var PurchaseHeader: Record "Purchase Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreatePurchHeader_BeforeModifyPurchaseHeader(BETFNINDESADVHeader: Record "BET FN IN DESADV Header"; BETFNINDESADVLine: Record "BET FN IN DESADV Line"; var PurchaseHeader: Record "Purchase Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreatePurchHeader_AfterModifyPurchaseHeader(BETFNINDESADVHeader: Record "BET FN IN DESADV Header"; BETFNINDESADVLine: Record "BET FN IN DESADV Line"; PurchaseHeader: Record "Purchase Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreatePurchLine_BeforeInsertPurchaseLine(BETFNINDESADVHeader: Record "BET FN IN DESADV Header"; BETFNINDESADVLine: Record "BET FN IN DESADV Line"; var PurchaseLine: Record "Purchase Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreatePurchLine_BeforeModifyPurchaseLine(BETFNINDESADVHeader: Record "BET FN IN DESADV Header"; BETFNINDESADVLine: Record "BET FN IN DESADV Line"; var PurchaseLine: Record "Purchase Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreatePurchLine_AfterModifyPurchaseLine(BETFNINDESADVHeader: Record "BET FN IN DESADV Header"; BETFNINDESADVLine: Record "BET FN IN DESADV Line"; PurchaseLine: Record "Purchase Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateWhseReceipts_AfterFilterWarehouseRequest(BETFNINDESADVHeader: Record "BET FN IN DESADV Header"; BETFNINDESADVLine: Record "BET FN IN DESADV Line"; var WarehouseRequest: Record "Warehouse Request")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateWhseReceipts_BeforeRunGetSourceDocuments(BETFNINDESADVHeader: Record "BET FN IN DESADV Header"; BETFNINDESADVLine: Record "BET FN IN DESADV Line"; var GetSourceDocuments: Report "Get Source Documents")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateWhseReceipts_BeforeModifyWarehouseReceiptHeader(BETFNINDESADVHeader: Record "BET FN IN DESADV Header"; BETFNINDESADVLine: Record "BET FN IN DESADV Line"; var WarehouseReceiptHeader: Record "Warehouse Receipt Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateWhseReceipts_AfterModifyWarehouseReceiptHeader(BETFNINDESADVHeader: Record "BET FN IN DESADV Header"; BETFNINDESADVLine: Record "BET FN IN DESADV Line"; WarehouseReceiptHeader: Record "Warehouse Receipt Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateWhseReceiptLines_BeforeModifyWarehouseReceiptLine(BETFNINDESADVHeader: Record "BET FN IN DESADV Header"; BETFNINDESADVLine: Record "BET FN IN DESADV Line"; WarehouseReceiptHeader: Record "Warehouse Receipt Header"; var WarehouseReceiptLine: Record "Warehouse Receipt Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateWhseReceiptLines_AfterModifyWarehouseReceiptLine(BETFNINDESADVHeader: Record "BET FN IN DESADV Header"; BETFNINDESADVLine: Record "BET FN IN DESADV Line"; WarehouseReceiptHeader: Record "Warehouse Receipt Header"; WarehouseReceiptLine: Record "Warehouse Receipt Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnProcessInDESADVforPurchaseOrder_BeforeModifyINDESADVLine(BETFNINDESADVHeader: Record "BET FN IN DESADV Header"; var BETFNINDESADVLine: Record "BET FN IN DESADV Line"; FromProcessInDESADV: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnProcessInDESADV_BeforeModifyINDESADVHeader(var BETFNINDESADVHeader: Record "BET FN IN DESADV Header"; FileImport: Boolean)
     begin
     end;
 }

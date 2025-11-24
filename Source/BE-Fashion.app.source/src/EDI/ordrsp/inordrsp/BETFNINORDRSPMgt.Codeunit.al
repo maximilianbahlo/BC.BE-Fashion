@@ -158,11 +158,15 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
                             INORDRSPLine_LT."Miscellaneous Text" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDRSPLine_LT."Miscellaneous Text"));
                             INORDRSPLine_LT."Price Base" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDRSPLine_LT."Price Base"));
 
+                            this.OnImportFromFile2_AfterParseINORDRSPLine(INORDRSPLine_LT, Line_L, ConstSeparator_L);
+
                             TempINORDRSPHeaderTemp_LTT.Reset();
                             TempINORDRSPHeaderTemp_LTT.SetCurrentKey("GLN Vendor (internal)", "Order Response No. (internal)", "Vendor Order No. (internal)");
                             TempINORDRSPHeaderTemp_LTT.SetRange("GLN Vendor (internal)", INORDRSPLine_LT."GLN Vendor");
                             TempINORDRSPHeaderTemp_LTT.SetRange("Vendor Order No. (internal)", INORDRSPLine_LT."Vendor Order No.");
                             TempINORDRSPHeaderTemp_LTT.SetRange("Customer Order No. (internal)", INORDRSPLine_LT."Customer Order No.");
+
+                            this.OnImportFromFile2_AfterFilterTempINORDRSPHeader(TempINORDRSPHeaderTemp_LTT, INORDRSPLine_LT);
 
                             if not TempINORDRSPHeaderTemp_LTT.FindFirst() then begin
                                 INORDRSPHeader_LT.Init();
@@ -172,6 +176,9 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
                                 INORDRSPHeader_LT."Order Response No. (internal)" := INORDRSPLine_LT."Order Response No.";
                                 INORDRSPHeader_LT."Vendor Order No. (internal)" := INORDRSPLine_LT."Vendor Order No.";
                                 INORDRSPHeader_LT."Customer Order No. (internal)" := INORDRSPLine_LT."Customer Order No.";
+
+                                this.OnImportFromFile2_BeforeInsertINORDRSPHeader(INORDRSPHeader_LT, INORDRSPLine_LT);
+
                                 INORDRSPHeader_LT.Insert(true);
 
                                 TempINORDRSPHeaderTemp_LTT.Init();
@@ -196,6 +203,9 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
                             NextLineNo_L := NextLineNo_L + 10000;
 
                             INORDRSPLine_LT."Origin EAN" := INORDRSPLine_LT.EAN;
+
+                            this.OnImportFromFile2_BeforeInsertINORDRSPLine(INORDRSPLine_LT, INORDRSPHeader_LT);
+
                             INORDRSPLine_LT.Insert();
                         end;
                     else begin
@@ -376,6 +386,8 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
 
             INORDRSPHeader_PT."Currency Factor (internal)" := EDIMgt_LC.GetCurrencyFactor(INORDRSPHeader_PT."EDI Partner Code", INORDRSPHeader_PT."Currency Code (internal)", CurrencyDate_L);
 
+            this.OnCheckINORDRSP_BeforeCheckLines(INORDRSPHeader_PT, EDIPartner_LT);
+
             // Prüfung der Zeilen
             if not HideDialog_G then begin
                 Clear(DialogMgt_LC);
@@ -402,6 +414,8 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
             EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN ORDRSP Header", INORDRSPHeader_PT."No.", 0,
                                                 EDIErrorCodesSetup_LT."Default Error Code", NoLinesFoundErr, '');
         end;
+
+        this.OnCheckINORDRSP_BeforeModifyINORDRSPHeader(INORDRSPHeader_PT, EDIPartner_LT);
 
         INORDRSPHeader_PT.Modify();
         exit(not INORDRSPHeader_PT."Has Error");
@@ -555,6 +569,8 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
         //(1.) Nachricht löschen und vom Lieferanten korrekt schicken lassen...
         //(2.) Das Feld "Kundenauftragsnr." in den Zeilen leeren und Nachricht erneut verarbeiten lassen..
 
+        OnCheckINORDRSPLine_BeforeModifyINORDRSPLine(INORDRSPLine_PT, INORDRSPHeader_PT, EDIPartner_LT);
+
         INORDRSPLine_PT.Modify();
         exit(not INORDRSPLine_PT."Has Error");
     end;
@@ -611,6 +627,8 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN ORDRSP Line", INORDRSPLine_PT."Document No.", INORDRSPLine_PT."Line No.",
                                                     EDIErrorCodesSetup_LT."Default Error Code", StrSubstNo(FieldIsEmptyErr, INORDRSPLine_PT.FieldCaption("Net Price")), INORDRSPLine_PT.FieldCaption("Net Price"));
             end;
+
+        this.OnCheckFields_AfterChecks(INORDRSPLine_PT, EDIPartner_LT);
     end;
 
     procedure BatchProcessInORDRSP(var INORDRSPHeader_PT: Record "BET FN IN ORDRSP Header"; FileImport_P: Boolean): Boolean
@@ -707,7 +725,15 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
     procedure CompressInORDRSPLine(var INORDRSPHeader_PT: Record "BET FN IN ORDRSP Header"; var INORDRSPLine_PT: Record "BET FN IN ORDRSP Line")
     var
         INORDRSPLine_LT: Record "BET FN IN ORDRSP Line";
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+
+        this.OnCompressInORDRSPLine_BeforeCompress(INORDRSPHeader_PT, INORDRSPLine_PT, IsHandled);
+
+        if IsHandled then
+            exit;
+
         //Komprimiert die IN ORDRSP Zeilen
 
         INORDRSPLine_LT.Reset();
@@ -750,8 +776,9 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
         TempPurchaseHeader_LTT: Record "Purchase Header" temporary;
         PurchaseLine_LT: Record "Purchase Line";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
-        ReleasePurchaseDocument_LT: Codeunit "Release Purchase Document";
+        ReleasePurchaseDocument: Codeunit "Release Purchase Document";
         NextLineNo_L: Integer;
+        IsHandled: Boolean;
         CreatingDocumentTxt: Label 'Creating Document';
     begin
         //neue Funktion zur Verarbeitung der ORDRSP
@@ -783,10 +810,15 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
                 PurchaseLine_LT.SetRange("Location Code", INORDRSPLine_PT."Location Code");
                 if INORDRSPLine_PT."Net Price (internal)" <> 0 then
                     PurchaseLine_LT.SetRange("Direct Unit Cost", INORDRSPLine_PT."Net Price (internal)");
+
+                this.OnCreatePurchOrderFromINORDRSP_AfterFilterPurchaseLine(PurchaseLine_LT, TempPurchaseHeader_LTT, INORDRSPHeader_PT, INORDRSPLine_PT);
+
                 if not PurchaseLine_LT.FindSet(true) then begin
                     PurchaseLine_LT.Reset();
                     PurchaseLine_LT.SetRange("Document Type", TempPurchaseHeader_LTT."Document Type");
                     PurchaseLine_LT.SetRange("Document No.", TempPurchaseHeader_LTT."No.");
+                    PurchaseLine_LT.ReadIsolation := IsolationLevel::UpdLock;
+
                     if PurchaseLine_LT.FindLast() then
                         NextLineNo_L := PurchaseLine_LT."Line No." + 10000
                     else
@@ -796,6 +828,9 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
                     PurchaseLine_LT."Document Type" := TempPurchaseHeader_LTT."Document Type";
                     PurchaseLine_LT."Document No." := TempPurchaseHeader_LTT."No.";
                     PurchaseLine_LT."Line No." := NextLineNo_L;
+
+                    this.OnCreatePurchOrderFromINORDRSP_BeforeInsertPurchaseLine(PurchaseLine_LT, TempPurchaseHeader_LTT, INORDRSPHeader_PT, INORDRSPLine_PT);
+
                     PurchaseLine_LT.Insert();
 
                     PurchaseLine_LT.Validate(Type, PurchaseLine_LT.Type::Item);
@@ -805,11 +840,16 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
                     PurchaseLine_LT."BET FN GTIN Code" := INORDRSPLine_PT."EAN (internal)";
 
                     PurchaseLine_LT.Validate(Quantity, INORDRSPLine_PT."Order Quantity (internal)");
-                    if INORDRSPLine_PT."Net Price (internal)" <> 0 then
-                        if not EDIPartner_GT."Create Documents LCY" then
-                            PurchaseLine_LT.Validate("Direct Unit Cost", INORDRSPLine_PT."Net Price (internal)")
-                        else
-                            PurchaseLine_LT.Validate("Direct Unit Cost", INORDRSPLine_PT."Net Price (LCY) (internal)");
+
+                    IsHandled := false;
+                    this.OnCreatePurchOrderFromINORDRSP_BeforeValidateDirectUnitCost(PurchaseLine_LT, TempPurchaseHeader_LTT, INORDRSPHeader_PT, INORDRSPLine_PT, EDIPartner_GT, IsHandled);
+
+                    if not IsHandled then
+                        if INORDRSPLine_PT."Net Price (internal)" <> 0 then
+                            if not EDIPartner_GT."Create Documents LCY" then
+                                PurchaseLine_LT.Validate("Direct Unit Cost", INORDRSPLine_PT."Net Price (internal)")
+                            else
+                                PurchaseLine_LT.Validate("Direct Unit Cost", INORDRSPLine_PT."Net Price (LCY) (internal)");
 
                     PurchaseLine_LT."BET FN Source Type" := Database::"BET FN IN ORDRSP Line";
                     PurchaseLine_LT."BET FN Source Subtype" := 0;
@@ -822,27 +862,42 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
                     if PurchaseLine_LT."Expected Receipt Date" < INORDRSPLine_PT."Shipment Date to (internal)" then
                         PurchaseLine_LT."Expected Receipt Date" := INORDRSPLine_PT."Shipment Date to (internal)";
 
+                    this.OnCreatePurchOrderFromINORDRSP_BeforeModifyPurchaseLine(PurchaseLine_LT, TempPurchaseHeader_LTT, INORDRSPHeader_PT, INORDRSPLine_PT);
+
                     PurchaseLine_LT.Modify();
+
+                    this.OnCreatePurchOrderFromINORDRSP_AfterModifyPurchaseLine(PurchaseLine_LT, TempPurchaseHeader_LTT, INORDRSPHeader_PT, INORDRSPLine_PT);
 
                 end else begin
 
                     PurchaseLine_LT.Validate(Quantity, PurchaseLine_LT.Quantity + INORDRSPLine_PT."Order Quantity (internal)");
-                    if (INORDRSPLine_PT."Net Price (internal)" <> 0) and
-                       (INORDRSPLine_PT."Net Price (internal)" <> PurchaseLine_LT."Direct Unit Cost")
-                    then
-                        if not EDIPartner_GT."Create Documents LCY" then
-                            PurchaseLine_LT.Validate("Direct Unit Cost", INORDRSPLine_PT."Net Price (internal)")
-                        else
-                            PurchaseLine_LT.Validate("Direct Unit Cost", INORDRSPLine_PT."Net Price (LCY) (internal)");
+
+                    IsHandled := false;
+                    this.OnCreatePurchOrderFromINORDRSP_BeforeValidateDirectUnitCost(PurchaseLine_LT, TempPurchaseHeader_LTT, INORDRSPHeader_PT, INORDRSPLine_PT, EDIPartner_GT, IsHandled);
+
+                    if not IsHandled then
+                        if (INORDRSPLine_PT."Net Price (internal)" <> 0) and
+                           (INORDRSPLine_PT."Net Price (internal)" <> PurchaseLine_LT."Direct Unit Cost")
+                        then
+                            if not EDIPartner_GT."Create Documents LCY" then
+                                PurchaseLine_LT.Validate("Direct Unit Cost", INORDRSPLine_PT."Net Price (internal)")
+                            else
+                                PurchaseLine_LT.Validate("Direct Unit Cost", INORDRSPLine_PT."Net Price (LCY) (internal)");
+
+                    this.OnCreatePurchOrderFromINORDRSP_BeforeModifyPurchaseLine(PurchaseLine_LT, TempPurchaseHeader_LTT, INORDRSPHeader_PT, INORDRSPLine_PT);
 
                     PurchaseLine_LT.Modify();
 
+                    this.OnCreatePurchOrderFromINORDRSP_AfterModifyPurchaseLine(PurchaseLine_LT, TempPurchaseHeader_LTT, INORDRSPHeader_PT, INORDRSPLine_PT);
                 end;
 
                 //speichern der Information auf der Zeile
                 INORDRSPLine2_LT.Get(INORDRSPLine_PT."Document No.", INORDRSPLine_PT."Line No.");
                 INORDRSPLine2_LT."Purchase Order No." := PurchaseLine_LT."Document No.";
                 INORDRSPLine2_LT."Purchase Order Line No." := PurchaseLine_LT."Line No.";
+
+                this.OnCreatePurchOrderFromINORDRSP_BeforeModifyINORDRSPLine(PurchaseLine_LT, TempPurchaseHeader_LTT, INORDRSPHeader_PT, INORDRSPLine_PT, INORDRSPLine2_LT);
+
                 INORDRSPLine2_LT.Modify();
 
             until INORDRSPLine_PT.Next() = 0;
@@ -856,15 +911,23 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
         INORDRSPHeader_PT."Document Type" := INORDRSPHeader_PT."Document Type"::Order;
         INORDRSPHeader_PT."Document No." := TempPurchaseHeader_LTT."No.";
         INORDRSPHeader_PT."Document Creation Date" := WorkDate();
+
+        this.OnCreatePurchOrderFromINORDRSP_BeforeModifyINORDRSPHeader(INORDRSPHeader_PT, TempPurchaseHeader_LTT, INORDRSPLine_PT);
+
         INORDRSPHeader_PT.Modify();
 
         PurchaseHeader_LT.Get(TempPurchaseHeader_LTT."Document Type", TempPurchaseHeader_LTT."No.");
         PurchaseHeader_LT.SetRecFilter();
 
-        //EK-Bestellung freigeben!!!
-        PurchaseHeader_LT."BET FN Send As EDI" := false;
-        PurchaseHeader_LT.Modify();
-        ReleasePurchaseDocument_LT.PerformManualRelease(PurchaseHeader_LT);
+        IsHandled := false;
+        this.OnCreatePurchOrderFromINORDRSP_BeforeReleasePurchaseHeader(PurchaseHeader_LT, INORDRSPHeader_PT, INORDRSPLine_PT, IsHandled);
+
+        if not IsHandled then begin
+            //EK-Bestellung freigeben!!!
+            PurchaseHeader_LT."BET FN Send As EDI" := false;
+            PurchaseHeader_LT.Modify();
+            ReleasePurchaseDocument.PerformManualRelease(PurchaseHeader_LT);
+        end;
 
         exit(true);
     end;
@@ -922,6 +985,8 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
             if TempPurchaseHeader_LTT."Buy-from IC Partner Code" <> '' then begin
                 MaxI_L := 500;
 
+                this.OnCreatePurchOrder_BeforeWaitForICProcessing(INORDRSPHeader_PT, INORDRSPLine_PT, TempPurchaseHeader_LTT, MaxI_L);
+
                 for i := 1 to MaxI_L do begin
                     ICInboxTransaction.Reset();
                     ICInboxTransaction.SetCurrentKey("Document No.", "Document Type", "IC Partner Code");
@@ -970,6 +1035,9 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
         PurchaseHeader_LT.Init();
         PurchaseHeader_LT."Document Type" := PurchaseHeader_LT."Document Type"::Order;
         PurchaseHeader_LT."No." := CopyStr(IntCustomerOrderNo_L, 1, MaxStrLen(PurchaseHeader_LT."No."));
+
+        this.OnCreatePurchOrder_BeforeInsertPurchaseHeader(INORDRSPHeader_PT, INORDRSPLine_PT, TempPurchaseHeader_LTT, PurchaseHeader_LT);
+
         PurchaseHeader_LT.Insert(true);
 
         PurchaseHeader_LT.Validate("Buy-from Vendor No.", INORDRSPHeader_PT."Buy-from Vendor No.");
@@ -1007,8 +1075,16 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
 
         //Keine Konditionen gewähren, EK-Bestellung so anlegen, wie von Lieferant gesendet...
         PurchaseHeader_LT.Validate("BET FN Supplier Condition", '');
-        OnBeforeModifyPurchaseHeaderOnCreatePurchOrder(PurchaseHeader_LT, TempPurchaseHeader_LTT);
+
+#pragma warning disable AL0432
+        this.OnBeforeModifyPurchaseHeaderOnCreatePurchOrder(PurchaseHeader_LT, TempPurchaseHeader_LTT);
+#pragma warning restore AL0432
+
+        this.OnCreatePurchOrder_BeforeModifyPurchaseHeader(INORDRSPHeader_PT, INORDRSPLine_PT, TempPurchaseHeader_LTT, PurchaseHeader_LT);
+
         PurchaseHeader_LT.Modify();
+
+        this.OnCreatePurchOrder_AfterModifyPurchaseHeader(INORDRSPHeader_PT, INORDRSPLine_PT, TempPurchaseHeader_LTT, PurchaseHeader_LT);
 
         if not PurchaseHeader_PTT.Get(PurchaseHeader_LT."Document Type", PurchaseHeader_LT."No.") then begin
             PurchaseHeader_PTT.Init();
@@ -1023,7 +1099,17 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
     var
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         IntCustomerOrderNo_L: Code[35];
+        IsHandled: Boolean;
+        Result: Boolean;
     begin
+        IsHandled := false;
+        Result := false;
+
+        this.OnFindPurchHeader_BeforeFindPurchaseHeader(INORDRSPHeader_PT, INORDRSPLine_PT, IsHandled, Result);
+
+        if IsHandled then
+            exit(Result);
+
         //Prüfe, ob Kundenauftragsnummer als Filter zu verwenden ist...
         IntCustomerOrderNo_L := INORDRSPHeader_PT."Customer Order No. (internal)";
 
@@ -1124,8 +1210,119 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
         end;
     end;
 
+    [Obsolete('Use OnCreatePurchOrder_BeforeModifyPurchaseHeader instead.', '27.1')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeModifyPurchaseHeaderOnCreatePurchOrder(var PurchaseHeader: Record "Purchase Header"; var TempPurchaseHeader: Record "Purchase Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnImportFromFile2_AfterParseINORDRSPLine(var BETFNINORDRSPLine: Record "BET FN IN ORDRSP Line"; var Line: Text; Separator: Text[1])
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnImportFromFile2_AfterFilterTempINORDRSPHeader(var TempBETFNINORDRSPHeader: Record "BET FN IN ORDRSP Header" temporary; BETFNINORDRSPLine: Record "BET FN IN ORDRSP Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnImportFromFile2_BeforeInsertINORDRSPHeader(var BETFNINORDRSPHeader: Record "BET FN IN ORDRSP Header"; BETFNINORDRSPLine: Record "BET FN IN ORDRSP Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnImportFromFile2_BeforeInsertINORDRSPLine(var BETFNINORDRSPLine: Record "BET FN IN ORDRSP Line"; BETFNINORDRSPHeader: Record "BET FN IN ORDRSP Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCheckINORDRSP_BeforeCheckLines(var BETFNINORDRSPHeader: Record "BET FN IN ORDRSP Header"; BETFNEDIPartner: Record "BET FN EDI Partner")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCheckINORDRSP_BeforeModifyINORDRSPHeader(var BETFNINORDRSPHeader: Record "BET FN IN ORDRSP Header"; BETFNEDIPartner: Record "BET FN EDI Partner")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCheckINORDRSPLine_BeforeModifyINORDRSPLine(var BETFNINORDRSPLine: Record "BET FN IN ORDRSP Line"; BETFNINORDRSPHeader: Record "BET FN IN ORDRSP Header"; BETFNEDIPartner: Record "BET FN EDI Partner")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCheckFields_AfterChecks(var BETFNINORDRSPLine: Record "BET FN IN ORDRSP Line"; BETFNEDIPartner: Record "BET FN EDI Partner")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCompressInORDRSPLine_BeforeCompress(var BETFNINORDRSPHeader: Record "BET FN IN ORDRSP Header"; var BETFNINORDRSPLine: Record "BET FN IN ORDRSP Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreatePurchOrderFromINORDRSP_AfterFilterPurchaseLine(var PurchaseLine: Record "Purchase Line"; PurchaseHeader: Record "Purchase Header"; BETFNINORDRSPHeader: Record "BET FN IN ORDRSP Header"; BETFNINORDRSPLine: Record "BET FN IN ORDRSP Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreatePurchOrderFromINORDRSP_BeforeInsertPurchaseLine(var PurchaseLine: Record "Purchase Line"; PurchaseHeader: Record "Purchase Header"; BETFNINORDRSPHeader: Record "BET FN IN ORDRSP Header"; BETFNINORDRSPLine: Record "BET FN IN ORDRSP Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreatePurchOrderFromINORDRSP_BeforeModifyPurchaseLine(var PurchaseLine: Record "Purchase Line"; PurchaseHeader: Record "Purchase Header"; BETFNINORDRSPHeader: Record "BET FN IN ORDRSP Header"; BETFNINORDRSPLine: Record "BET FN IN ORDRSP Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreatePurchOrderFromINORDRSP_AfterModifyPurchaseLine(PurchaseLine: Record "Purchase Line"; PurchaseHeader: Record "Purchase Header"; BETFNINORDRSPHeader: Record "BET FN IN ORDRSP Header"; BETFNINORDRSPLine: Record "BET FN IN ORDRSP Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreatePurchOrderFromINORDRSP_BeforeValidateDirectUnitCost(var PurchaseLine: Record "Purchase Line"; PurchaseHeader: Record "Purchase Header"; BETFNINORDRSPHeader: Record "BET FN IN ORDRSP Header"; BETFNINORDRSPLine: Record "BET FN IN ORDRSP Line"; BETFNEDIPartner: Record "BET FN EDI Partner"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreatePurchOrderFromINORDRSP_BeforeModifyINORDRSPLine(PurchaseLine: Record "Purchase Line"; PurchaseHeader: Record "Purchase Header"; BETFNINORDRSPHeader: Record "BET FN IN ORDRSP Header"; BETFNINORDRSPLine: Record "BET FN IN ORDRSP Line"; var BETFNINORDRSPLine2: Record "BET FN IN ORDRSP Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreatePurchOrderFromINORDRSP_BeforeModifyINORDRSPHeader(var BETFNINORDRSPHeader: Record "BET FN IN ORDRSP Header"; PurchaseHeader: Record "Purchase Header"; BETFNINORDRSPLine: Record "BET FN IN ORDRSP Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreatePurchOrderFromINORDRSP_BeforeReleasePurchaseHeader(var PurchaseHeader: Record "Purchase Header"; BETFNINORDRSPHeader: Record "BET FN IN ORDRSP Header"; BETFNINORDRSPLine: Record "BET FN IN ORDRSP Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreatePurchOrder_BeforeWaitForICProcessing(BETFNINORDRSPHeader: Record "BET FN IN ORDRSP Header"; var BETFNINORDRSPLine: Record "BET FN IN ORDRSP Line"; TempPurchaseHeader: Record "Purchase Header"; var MaxIdx: Integer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreatePurchOrder_BeforeInsertPurchaseHeader(BETFNINORDRSPHeader: Record "BET FN IN ORDRSP Header"; var BETFNINORDRSPLine: Record "BET FN IN ORDRSP Line"; TempPurchaseHeader: Record "Purchase Header"; var PurchaseHeader: Record "Purchase Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreatePurchOrder_BeforeModifyPurchaseHeader(BETFNINORDRSPHeader: Record "BET FN IN ORDRSP Header"; var BETFNINORDRSPLine: Record "BET FN IN ORDRSP Line"; TempPurchaseHeader: Record "Purchase Header"; var PurchaseHeader: Record "Purchase Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreatePurchOrder_AfterModifyPurchaseHeader(BETFNINORDRSPHeader: Record "BET FN IN ORDRSP Header"; var BETFNINORDRSPLine: Record "BET FN IN ORDRSP Line"; TempPurchaseHeader: Record "Purchase Header"; PurchaseHeader: Record "Purchase Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnFindPurchHeader_BeforeFindPurchaseHeader(BETFNINORDRSPHeader: Record "BET FN IN ORDRSP Header"; BETFNINORDRSPLine: Record "BET FN IN ORDRSP Line"; var IsHandled: Boolean; var Result: Boolean)
     begin
     end;
 }
