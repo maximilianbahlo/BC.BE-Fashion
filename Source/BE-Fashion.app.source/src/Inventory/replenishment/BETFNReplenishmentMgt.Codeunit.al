@@ -864,55 +864,60 @@ codeunit 5079327 "BET FN Replenishment Mgt"
             DialogMgt_LC.OpenDialog(ReplenishmentLine_LT.Count(), CreateDocumentsLbl);
             repeat
                 DialogMgt_LC.UpdateDialog(20);
-                if ReplenishmentLine_LT.Quantity > 0 then
-                    case ReplenishmentHeader_PT."Type of Replenishment" of
-                        ReplenishmentHeader_PT."Type of Replenishment"::"Create Purchase Order":
-                            begin
-                                //Bestellungen
-                                Location_LT.Get(ReplenishmentLine_LT."Location Code");
-                                LocationIsDirectShipment_L := Location_LT."BET FN Direct Shipment";
-                                if not LocationIsDirectShipment_L then
-                                    ReplenishmentHeader_PT.TestField("Purch. Order to Location");
+                if ReplenishmentLine_LT.Quantity > 0 then begin
+                    IsHandled := false;
+                    this.OnCreateDocuments_BeforeCreateDocuments(ReplenishmentHeader_PT, ReplenishmentLine_LT, TempPurchHeaderToRelease_LTT, TempSalesHeaderToRelease, TempTransferHeaderToRelease_LTT, IsHandled);
 
-                                CreatePurchHeader(ReplenishmentHeader_PT,
-                                                ReplenishmentLine_LT,
-                                                PurchHeader_LT,
-                                                LocationIsDirectShipment_L);
+                    if not IsHandled then
+                        case ReplenishmentHeader_PT."Type of Replenishment" of
+                            ReplenishmentHeader_PT."Type of Replenishment"::"Create Purchase Order":
+                                begin
+                                    //Bestellungen
+                                    Location_LT.Get(ReplenishmentLine_LT."Location Code");
+                                    LocationIsDirectShipment_L := Location_LT."BET FN Direct Shipment";
+                                    if not LocationIsDirectShipment_L then
+                                        ReplenishmentHeader_PT.TestField("Purch. Order to Location");
 
-                                if not TempPurchHeaderToRelease_LTT.Get(PurchHeader_LT."Document Type", PurchHeader_LT."No.") then begin
-                                    TempPurchHeaderToRelease_LTT.Init();
-                                    TempPurchHeaderToRelease_LTT."Document Type" := PurchHeader_LT."Document Type";
-                                    TempPurchHeaderToRelease_LTT."No." := PurchHeader_LT."No.";
-                                    TempPurchHeaderToRelease_LTT.Insert();
-                                end;
-                                CreatePurchLine(PurchHeader_LT, ReplenishmentLine_LT);
-                            end;
-                        ReplenishmentHeader_PT."Type of Replenishment"::"From Location":
-                            begin
-                                Location_LT.Get(ReplenishmentLine_LT."Location Code");
-                                if Location_LT."BET FN Shadow Location" or Location_LT."BET FN Consignment Location" then begin
-                                    //Aufträge
-                                    this.CreateSalesHeader(ReplenishmentLine_LT, ReplenishmentHeader_PT, SalesHeader);
-                                    if not TempSalesHeaderToRelease.Get(SalesHeader."Document Type", SalesHeader."No.") then begin
-                                        TempSalesHeaderToRelease.Init();
-                                        TempSalesHeaderToRelease."Document Type" := SalesHeader."Document Type";
-                                        TempSalesHeaderToRelease."No." := SalesHeader."No.";
-                                        TempSalesHeaderToRelease.Insert();
+                                    CreatePurchHeader(ReplenishmentHeader_PT,
+                                                    ReplenishmentLine_LT,
+                                                    PurchHeader_LT,
+                                                    LocationIsDirectShipment_L);
+
+                                    if not TempPurchHeaderToRelease_LTT.Get(PurchHeader_LT."Document Type", PurchHeader_LT."No.") then begin
+                                        TempPurchHeaderToRelease_LTT.Init();
+                                        TempPurchHeaderToRelease_LTT."Document Type" := PurchHeader_LT."Document Type";
+                                        TempPurchHeaderToRelease_LTT."No." := PurchHeader_LT."No.";
+                                        TempPurchHeaderToRelease_LTT.Insert();
                                     end;
-                                    CreateSalesLine(SalesHeader, ReplenishmentLine_LT);
-                                end
-                                else begin
-                                    //Umlagerungsaufträge
-                                    this.CreateTransferHeader(ReplenishmentLine_LT, ReplenishmentHeader_PT, TransferHeader_LT);
-                                    if not TempTransferHeaderToRelease_LTT.Get(TransferHeader_LT."No.") then begin
-                                        TempTransferHeaderToRelease_LTT.Init();
-                                        TempTransferHeaderToRelease_LTT."No." := TransferHeader_LT."No.";
-                                        TempTransferHeaderToRelease_LTT.Insert();
-                                    end;
-                                    this.CreateTransferLine(TransferHeader_LT, ReplenishmentLine_LT);
+                                    CreatePurchLine(PurchHeader_LT, ReplenishmentLine_LT);
                                 end;
-                            end;
-                    end;
+                            ReplenishmentHeader_PT."Type of Replenishment"::"From Location":
+                                begin
+                                    Location_LT.Get(ReplenishmentLine_LT."Location Code");
+                                    if Location_LT."BET FN Shadow Location" or Location_LT."BET FN Consignment Location" then begin
+                                        //Aufträge
+                                        this.CreateSalesHeader(ReplenishmentLine_LT, ReplenishmentHeader_PT, SalesHeader);
+                                        if not TempSalesHeaderToRelease.Get(SalesHeader."Document Type", SalesHeader."No.") then begin
+                                            TempSalesHeaderToRelease.Init();
+                                            TempSalesHeaderToRelease."Document Type" := SalesHeader."Document Type";
+                                            TempSalesHeaderToRelease."No." := SalesHeader."No.";
+                                            TempSalesHeaderToRelease.Insert();
+                                        end;
+                                        CreateSalesLine(SalesHeader, ReplenishmentLine_LT);
+                                    end
+                                    else begin
+                                        //Umlagerungsaufträge
+                                        this.CreateTransferHeader(ReplenishmentLine_LT, ReplenishmentHeader_PT, TransferHeader_LT);
+                                        if not TempTransferHeaderToRelease_LTT.Get(TransferHeader_LT."No.") then begin
+                                            TempTransferHeaderToRelease_LTT.Init();
+                                            TempTransferHeaderToRelease_LTT."No." := TransferHeader_LT."No.";
+                                            TempTransferHeaderToRelease_LTT.Insert();
+                                        end;
+                                        this.CreateTransferLine(TransferHeader_LT, ReplenishmentLine_LT);
+                                    end;
+                                end;
+                        end;
+                end;
 
                 ReplenishmentLine_LT."Document Created" := true;
                 OnBeforeModifyReplenishmentLine(ReplenishmentLine_LT, SalesHeader, TransferHeader_LT);
@@ -1770,6 +1775,11 @@ codeunit 5079327 "BET FN Replenishment Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckColoursAssigned_InsertSalesQtyToReplenish(ColoursAssigned_LT: Record "BET FN Colours Assigned"; ItemLedgerEntry_PT: Record "Item Ledger Entry"; ReplenishmentLine_PT: Record "BET FN Replenishment Line"; var ResultExit: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateDocuments_BeforeCreateDocuments(BETFNReplenishmentHeader: Record "BET FN Replenishment Header"; BETFNReplenishmentLine: Record "BET FN Replenishment Line"; var TempPurchHeaderToRelease: Record "Purchase Header" temporary; var TempSalesHeaderToRelease: Record "Sales Header" temporary; var TempTransferHeaderToRelease: Record "Transfer Header" temporary; var IsHandled: Boolean)
     begin
     end;
     #endregion
