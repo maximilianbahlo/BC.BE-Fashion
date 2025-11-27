@@ -94,7 +94,7 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
                 field("BET FN Create Advice"; Rec."BET FN Create Advice")
                 {
                     ApplicationArea = All;
-                    Editable = CreateAdviceAllowed_G;
+                    Editable = false;
                 }
                 field("BET FN Expected Receipt Date"; Rec."BET FN Expected Receipt Date")
                 {
