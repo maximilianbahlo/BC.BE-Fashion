@@ -60,23 +60,21 @@ page 5407525 "BET FN Document Search Fashion"
                         Editable = SearchArea_G = SearchArea_G::Sales;
                         OptionCaption = ' ,Order,Whse. Shipment,Posted W. Shipment,Invoice,Posted Invoice,Return Order,Posted Return Order,Cr. Memo,Posted Cr. Memo';
                     }
-                    field("Document No. Filter"; TempDocumentSearch_GTT."Document No. Filter")
+                    field("Document No. Filter"; DocumentNoFilterGlobal)
                     {
                         Caption = 'Document No. Filter';
+                        ToolTip = 'Specifies the Document No. Filter.';
 
                         trigger OnValidate()
                         begin
-                            SetFlowFilters(Rec.FieldNo("Document No. Filter"), TempDocumentSearch_GTT."Document No. Filter");
                             FilterOnAfterValidate();
                         end;
                     }
-                    field("Item No. Filter"; TempDocumentSearch_GTT."Item No. Filter")
+                    field("Item No. Filter"; ItemNoFilterGlobal)
                     {
                         AssistEdit = true;
                         Caption = 'Item No. Filter';
-                        Lookup = true;
-                        LookupPageId = "Item List";
-                        TableRelation = Item;
+                        ToolTip = 'Specifies the Item No. Filter.';
 
                         trigger OnAssistEdit()
                         var
@@ -84,55 +82,78 @@ page 5407525 "BET FN Document Search Fashion"
                         begin
                             Clear(ItemSearch_LP);
                             ItemSearch_LP.RunModal();
-                            TempDocumentSearch_GTT.SetRange("Item No. Filter", ItemSearch_LP.GetSelectedItemNo());
-                            SetFlowFilters(Rec.FieldNo("Item No. Filter"), TempDocumentSearch_GTT."Item No. Filter");
+                            ItemNoFilterGlobal := ItemSearch_LP.GetSelectedItemNo();
+                        end;
+
+                        trigger OnLookup(var Text: Text): Boolean
+                        var
+                            ItemList_LP: Page "Item List";
+                        begin
+                            ItemList_LP.LookupMode(true);
+                            if ItemList_LP.RunModal() = Action::LookupOK then begin
+                                ItemNoFilterGlobal := CopyStr(ItemList_LP.GetSelectionFilter(), 1, MaxStrLen(ItemNoFilterGlobal));
+                                FilterOnAfterValidate();
+                            end;
                         end;
 
                         trigger OnValidate()
                         begin
-                            SetFlowFilters(Rec.FieldNo("Item No. Filter"), TempDocumentSearch_GTT."Item No. Filter");
                             FilterOnAfterValidate();
                         end;
                     }
-                    field("Document Date Filter"; TempDocumentSearch_GTT."Document Date Filter")
+                    field("Document Date Filter"; DocumentDateFilterGlobal)
                     {
                         Caption = 'Document Date Filter';
+                        ToolTip = 'Specifies the Document Date Filter.';
 
                         trigger OnValidate()
                         var
                             FilterTokens_LC: Codeunit "Filter Tokens";
                         begin
 #pragma warning disable AA0139
-                            FilterTokens_LC.MakeDateFilter(TempDocumentSearch_GTT."Document Date Filter");
+                            FilterTokens_LC.MakeDateFilter(DocumentDateFilterGlobal);
 #pragma warning restore AA0139
-
-                            SetFlowFilters(Rec.FieldNo("Document Date Filter"), Format(TempDocumentSearch_GTT."Document Date Filter"));
                             FilterOnAfterValidate();
                         end;
                     }
-                    field("Season Filter"; TempDocumentSearch_GTT."Season Filter")
+                    field("Season Filter"; SeasonFilterGlobal)
                     {
                         Caption = 'Season Filter';
-                        Lookup = true;
-                        LookupPageId = "BET FN Season";
-                        TableRelation = "BET FN Season".Code;
+                        ToolTip = 'Specifies the Season Filter.';
+
+                        trigger OnLookup(var Text: Text): Boolean
+                        var
+                            Season_LP: Page "BET FN Season";
+                        begin
+                            Season_LP.LookupMode(true);
+                            if Season_LP.RunModal() = Action::LookupOK then begin
+                                SeasonFilterGlobal := CopyStr(Season_LP.GetSelectionFilter_FN(), 1, MaxStrLen(SeasonFilterGlobal));
+                                FilterOnAfterValidate();
+                            end;
+                        end;
 
                         trigger OnValidate()
                         begin
-                            SetFlowFilters(Rec.FieldNo("Season Filter"), TempDocumentSearch_GTT."Season Filter");
                             FilterOnAfterValidate();
                         end;
                     }
-                    field("Location Filter"; TempDocumentSearch_GTT."Location Filter")
+                    field("Location Filter"; LocationFilterGlobal)
                     {
                         Caption = 'Location Filter';
-                        Lookup = true;
-                        LookupPageId = "Location List";
-                        TableRelation = Location;
+                        ToolTip = 'Specifies the Location Filter.';
+                        trigger OnLookup(var Text: Text): Boolean
+                        var
+                            LocationList_LP: Page "Location List";
+                        begin
+                            LocationList_LP.LookupMode(true);
+                            if LocationList_LP.RunModal() = Action::LookupOK then begin
+                                LocationFilterGlobal := CopyStr(LocationList_LP.GetSelectionFilter(), 1, MaxStrLen(LocationFilterGlobal));
+                                FilterOnAfterValidate();
+                            end;
+                        end;
 
                         trigger OnValidate()
                         begin
-                            SetFlowFilters(Rec.FieldNo("Location Filter"), TempDocumentSearch_GTT."Location Filter");
                             FilterOnAfterValidate();
                         end;
                     }
@@ -140,71 +161,85 @@ page 5407525 "BET FN Document Search Fashion"
                 group(Control5079218)
                 {
                     ShowCaption = false;
-                    field("Customer No. Filter"; TempDocumentSearch_GTT."Customer No. Filter")
+                    field("Customer No. Filter"; CustomerNoFilterGlobal)
                     {
                         Caption = 'Customer No. Filter';
-                        Lookup = true;
-                        LookupPageId = "Customer List";
-                        TableRelation = Customer;
-
+                        ToolTip = 'Specifies the Customer No. Filter.';
                         trigger OnAssistEdit()
                         var
                             CustomerSearch_LP: Page "BET FN Customer Search";
                         begin
                             Clear(CustomerSearch_LP);
                             CustomerSearch_LP.RunModal();
-                            TempDocumentSearch_GTT.SetRange("Customer No. Filter", CustomerSearch_LP.GetSelectedCustomerNo());
+                            CustomerNoFilterGlobal := CustomerSearch_LP.GetSelectedCustomerNo();
                             CurrPage.Update(false);
                         end;
 
-                        trigger OnValidate()
+                        trigger OnLookup(var Text: Text): Boolean
+                        var
+                            CustomerList_LP: Page "Customer List";
                         begin
-                            SetFlowFilters(Rec.FieldNo("Customer No. Filter"), TempDocumentSearch_GTT."Customer No. Filter");
-                            FilterOnAfterValidate();
+                            CustomerList_LP.LookupMode(true);
+                            if CustomerList_LP.RunModal() = Action::LookupOK then begin
+                                CustomerNoFilterGlobal := CopyStr(CustomerList_LP.GetSelectionFilter(), 1, MaxStrLen(CustomerNoFilterGlobal));
+                                FilterOnAfterValidate();
+                            end;
                         end;
-                    }
-                    field("Vendor No. Filter"; TempDocumentSearch_GTT."Vendor No. Filter")
-                    {
-                        Caption = 'Vendor No. Filter';
-                        Lookup = true;
-                        LookupPageId = "Vendor List";
-                        TableRelation = Vendor;
 
                         trigger OnValidate()
                         begin
-                            SetFlowFilters(Rec.FieldNo("Vendor No. Filter"), TempDocumentSearch_GTT."Vendor No. Filter");
                             FilterOnAfterValidate();
                         end;
                     }
-                    field("Vendor Shipment No. Filter"; TempDocumentSearch_GTT."Vendor Shipment No. Filter")
+                    field("Vendor No. Filter"; VendorNoFilterGlobal)
+                    {
+                        Caption = 'Vendor No. Filter';
+                        ToolTip = 'Specifies the Vendor No. Filter.';
+                        trigger OnLookup(var Text: Text): Boolean
+                        var
+                            VendorList_LP: Page "Vendor List";
+                        begin
+                            VendorList_LP.LookupMode(true);
+                            if VendorList_LP.RunModal() = Action::LookupOK then begin
+                                VendorNoFilterGlobal := CopyStr(VendorList_LP.GetSelectionFilter(), 1, MaxStrLen(VendorNoFilterGlobal));
+                                FilterOnAfterValidate();
+                            end;
+                        end;
+
+                        trigger OnValidate()
+                        begin
+                            FilterOnAfterValidate();
+                        end;
+                    }
+                    field("Vendor Shipment No. Filter"; VendorShipmentNoFilterGlobal)
                     {
                         Caption = 'Vendor Shipment No. Filter';
                         Importance = Additional;
+                        ToolTip = 'Specifies the Vendor Shipment No. Filter.';
 
                         trigger OnValidate()
                         begin
-                            SetFlowFilters(Rec.FieldNo("Vendor Shipment No. Filter"), TempDocumentSearch_GTT."Vendor Shipment No. Filter");
                             FilterOnAfterValidate();
                         end;
                     }
-                    field("Vendor Invoice No. Filter"; TempDocumentSearch_GTT."Vendor Invoice No. Filter")
+                    field("Vendor Invoice No. Filter"; VendorInvoiceNoFilterGlobal)
                     {
                         Caption = 'Vendor Invoice No. Filter';
                         Importance = Additional;
+                        ToolTip = 'Specifies the Vendor Invoice No. Filter.';
 
                         trigger OnValidate()
                         begin
-                            SetFlowFilters(Rec.FieldNo("Vendor Invoice No. Filter"), TempDocumentSearch_GTT."Vendor Invoice No. Filter");
                             FilterOnAfterValidate();
                         end;
                     }
-                    field("External Document No. Filter"; TempDocumentSearch_GTT."External Document No. Filter")
+                    field("External Document No. Filter"; ExternalDocumentNoFilterGlobal)
                     {
                         Caption = 'External Document No. Filter';
+                        ToolTip = 'Specifies the External Document No. Filter.';
 
                         trigger OnValidate()
                         begin
-                            SetFlowFilters(Rec.FieldNo("External Document No. Filter"), TempDocumentSearch_GTT."External Document No. Filter");
                             FilterOnAfterValidate();
                         end;
                     }
@@ -377,15 +412,7 @@ page 5407525 "BET FN Document Search Fashion"
 
     trigger OnAfterGetRecord()
     begin
-        TempDocumentSearchBuffer_GTT.Reset();
-
         CurrPage.Caption(DocumentSearchLbl);
-
-        SourceNoOnFormat();
-        DestinationNoOnFormat();
-        DestinationNameOnFormat();
-
-
         Style_G := GetForeColor();
     end;
 
@@ -402,26 +429,11 @@ page 5407525 "BET FN Document Search Fashion"
         Clear(NoOfDocuments_G);
         ParaTallSmall_G := '@';
         SearchOption_G := 2;
-
-        if CalledFromExternal_G then begin
-            Rec.SetFilter("Item No. Filter", ItemFilter_G);
-            Rec.SetFilter("Customer No. Filter", CustFilter_G);
-            Rec.SetFilter("Vendor No. Filter", VendFilter_G);
-            Rec.SetFilter("Season Filter", SeasonFilter_G);
-            Rec.SetFilter("Location Filter", LocationFilter_G);
-            Rec.SetFilter("Document No. Filter", DocNoFilter_G);
-
-            CallSearch();
-        end;
-
         SearchArea_G := SearchArea_G::Sales;
     end;
 
     var
-        TempDocumentSearch_GTT: Record "BET FN Document Search" temporary;
-        TempDocumentSearchBuffer_GTT: Record "BET FN Document Search" temporary;
         BETFNDocumentSearchMgt: Codeunit "BET FN Document Search Mgt.";
-        CalledFromExternal_G: Boolean;
         DirectSearch_G: Boolean;
         InclArchiv_G: Boolean;
         RespectTallSmall_G: Boolean;
@@ -434,31 +446,46 @@ page 5407525 "BET FN Document Search Fashion"
         SearchOption_G: Option "Nur ganzes Feld suchen","Am Beginn des Feldes","Teil des Feldinhaltes suchen";
         SearchArea_G: Option Sales,Purchases;
         Style_G: Text;
-        CustFilter_G: Text[1024];
-        DocNoFilter_G: Text[1024];
-        ItemFilter_G: Text[1024];
-        LocationFilter_G: Text[1024];
-        SeasonFilter_G: Text[1024];
-        VendFilter_G: Text[1024];
+        ItemNoFilterGlobal: Text;
+        SeasonFilterGlobal: Text;
+        LocationFilterGlobal: Text;
+        CustomerNoFilterGlobal: Text;
+        VendorNoFilterGlobal: Text;
+        DocumentNoFilterGlobal: Text;
+        DocumentDateFilterGlobal: Text;
+        ExternalDocumentNoFilterGlobal: Text;
+        VendorShipmentNoFilterGlobal: Text;
+        VendorInvoiceNoFilterGlobal: Text;
 
     local procedure ReleaseFilters()
     begin
-        TempDocumentSearch_GTT.Reset();
-        TempDocumentSearch_GTT.DeleteAll();
-        TempDocumentSearch_GTT.Init();
         Rec.Reset();
+        Rec.DeleteAll();
+        Clear(DocumentNoFilterGlobal);
+        Clear(ItemNoFilterGlobal);
+        Clear(DocumentDateFilterGlobal);
+        Clear(SeasonFilterGlobal);
+        Clear(LocationFilterGlobal);
+        Clear(CustomerNoFilterGlobal);
+        Clear(VendorNoFilterGlobal);
+        Clear(ExternalDocumentNoFilterGlobal);
+        Clear(VendorShipmentNoFilterGlobal);
+        Clear(VendorInvoiceNoFilterGlobal);
         CurrPage.Update(false);
     end;
 
     local procedure CallSearch()
     begin
         Clear(BETFNDocumentSearchMgt);
+        CopyFiltersFromPage();
         BETFNDocumentSearchMgt.SetSearchOptions(SearchOption_G, ParaTallSmall_G, MaxNoOfEntries_G);
         BETFNDocumentSearchMgt.SetInclArchiv(InclArchiv_G);
         Rec."Starting Level" := SearchLevel_G;
         BETFNDocumentSearchMgt.DocumentSearch(Rec, SearchArea_G);
-        FillTempTable();
         NoOfDocuments_G := Rec.Count();
+
+        Rec.Reset();
+        if Rec.FindFirst() then;
         CurrPage.Update(false);
     end;
 
@@ -669,69 +696,77 @@ page 5407525 "BET FN Document Search Fashion"
     /// <summary>
     /// SetCalledFromExternal.
     /// </summary>
+    [Obsolete('#37646: procedure will be removed', '26.5')]
     procedure SetCalledFromExternal()
     begin
-        CalledFromExternal_G := true;
+        // CalledFromExternal_G := true;
     end;
 
     /// <summary>
     /// SetItemFilter.
     /// </summary>
     /// <param name="ItemFilter_P">Text[1024].</param>
+    [Obsolete('#37646: procedure will be removed', '26.5')]
     procedure SetItemFilter(ItemFilter_P: Text[1024])
     begin
-        ItemFilter_G := ItemFilter_P;
+        // ItemFilter_G := ItemFilter_P;
     end;
 
     /// <summary>
     /// SetCustFilter.
     /// </summary>
     /// <param name="CustFilter_P">Text[1024].</param>
+    [Obsolete('#37646: procedure will be removed', '26.5')]
     procedure SetCustFilter(CustFilter_P: Text[1024])
     begin
-        CustFilter_G := CustFilter_P;
+        // CustFilter_G := CustFilter_P;
     end;
 
     /// <summary>
     /// SetVendFilter.
     /// </summary>
     /// <param name="VendFilter_P">Text[1024].</param>
+    [Obsolete('#37646: procedure will be removed', '26.5')]
     procedure SetVendFilter(VendFilter_P: Text[1024])
     begin
-        VendFilter_G := VendFilter_P
+        // VendFilter_G := VendFilter_P
     end;
 
     /// <summary>
     /// SetSeasonFilter.
     /// </summary>
     /// <param name="SeasonFilter_P">Text[1024].</param>
+    [Obsolete('#37646: procedure will be removed', '26.5')]
     procedure SetSeasonFilter(SeasonFilter_P: Text[1024])
     begin
-        SeasonFilter_G := SeasonFilter_P;
+        // SeasonFilter_G := SeasonFilter_P;
     end;
 
     /// <summary>
     /// SetLocationFilter.
     /// </summary>
     /// <param name="LocationFilter_P">Text[1024].</param>
+    [Obsolete('#37646: procedure will be removed', '26.5')]
     procedure SetLocationFilter(LocationFilter_P: Text[1024])
     begin
-        LocationFilter_G := LocationFilter_P;
+        // LocationFilter_G := LocationFilter_P;
     end;
 
     /// <summary>
     /// SetDocNoFilter.
     /// </summary>
     /// <param name="DocNoFilter_P">Text[1024].</param>
+    [Obsolete('#37646: procedure will be removed', '26.5')]
     procedure SetDocNoFilter(DocNoFilter_P: Text[1024])
     begin
-        DocNoFilter_G := DocNoFilter_P;
+        // DocNoFilter_G := DocNoFilter_P;
     end;
 
     /// <summary>
     /// SetSearchArea.
     /// </summary>
     /// <param name="SearchArea_P">Option Sales,Purchases.</param>
+    [Obsolete('#37646: procedure will be removed', '26.5')]
     procedure SetSearchArea(SearchArea_P: Option Sales,Purchases)
     begin
         SearchArea_G := SearchArea_P;
@@ -740,31 +775,35 @@ page 5407525 "BET FN Document Search Fashion"
     /// <summary>
     /// FillTempTable.
     /// </summary>
+    [Obsolete('#37646: procedure will be removed', '26.5')]
     procedure FillTempTable()
     begin
-        TempDocumentSearchBuffer_GTT.Reset();
-        TempDocumentSearchBuffer_GTT.DeleteAll();
+        //TempDocumentSearchBuffer_GTT.Reset();
+        // TempDocumentSearchBuffer_GTT.DeleteAll();
 
-        if Rec.FindSet() then
-            repeat
-                TempDocumentSearchBuffer_GTT.Init();
-                TempDocumentSearchBuffer_GTT := Rec;
-                TempDocumentSearchBuffer_GTT.Insert();
-            until Rec.Next() = 0;
+        // if Rec.FindSet() then
+        // repeat
+        //  TempDocumentSearchBuffer_GTT.Init();
+        //  TempDocumentSearchBuffer_GTT := Rec;
+        // TempDocumentSearchBuffer_GTT.Insert();
+        //  until Rec.Next() = 0;
 
-        if Rec.FindFirst() then;
+        // if Rec.FindFirst() then;
     end;
 
+    [Obsolete('#37646: procedure will be removed', '26.5')]
     local procedure SourceNoOnFormat()
     begin
         //CurrPage."Source No.".UPDATEFORECOLOR(GetForeColor());
     end;
 
+    [Obsolete('#37646: procedure will be removed', '26.5')]
     local procedure DestinationNoOnFormat()
     begin
         //CurrPage."Destination No.".UPDATEFORECOLOR(GetForeColor());
     end;
 
+    [Obsolete('#37646: procedure will be removed', '26.5')]
     local procedure DestinationNameOnFormat()
     begin
         //CurrPage."Destination Name".UPDATEFORECOLOR(GetForeColor());
@@ -828,6 +867,27 @@ page 5407525 "BET FN Document Search Fashion"
     begin
         if DirectSearch_G then
             CallSearch();
+    end;
+
+    local procedure CopyFiltersFromPage()
+    begin
+        SetFlowFilters(Rec.FieldNo("Document No. Filter"), DocumentNoFilterGlobal);
+        SetFlowFilters(Rec.FieldNo("Item No. Filter"), ItemNoFilterGlobal);
+        SetFlowFilters(Rec.FieldNo("Document Date Filter"), Format(DocumentDateFilterGlobal));
+        SetFlowFilters(Rec.FieldNo("Season Filter"), SeasonFilterGlobal);
+        SetFlowFilters(Rec.FieldNo("Location Filter"), LocationFilterGlobal);
+        SetFlowFilters(Rec.FieldNo("Customer No. Filter"), CustomerNoFilterGlobal);
+        SetFlowFilters(Rec.FieldNo("Vendor No. Filter"), VendorNoFilterGlobal);
+        SetFlowFilters(Rec.FieldNo("Vendor Shipment No. Filter"), VendorShipmentNoFilterGlobal);
+        SetFlowFilters(Rec.FieldNo("Vendor Invoice No. Filter"), VendorInvoiceNoFilterGlobal);
+        SetFlowFilters(Rec.FieldNo("External Document No. Filter"), ExternalDocumentNoFilterGlobal);
+
+        OnAfterCopyFiltersFromPage(Rec);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCopyFiltersFromPage(var BETFNDocumentSearch: Record "BET FN Document Search" temporary)
+    begin
     end;
 }
 
