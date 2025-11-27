@@ -431,10 +431,12 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
         OUTORDERSHeader_LT: Record "BET FN OUT ORDERS Header";
         PurchaseLine_LT: Record "Purchase Line";
+        ItemReference: Record "Item Reference";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         xLocationCode_L: Code[10];
         PurchaseOrderStatusErr: Label 'Puchase Order %1 status is not %2.', Comment = '%1 %2';
         PurchaseLinesNotFoundErr: Label 'Purchase Lines could not be found';
+        GTINCodeMissingErr: Label 'GTIN Code is missing for Purchase Line';
         ErrorText_L: Text;
     begin
         // Prüft den Export Entry auf Fehler
@@ -481,6 +483,12 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
 
             xLocationCode_L := '';
             repeat
+                if PurchaseLine_LT."BET FN GTIN Code" = '' then
+                    if not ItemReference.BETFNGetGTIN(PurchaseLine_LT."No.", PurchaseLine_LT."Variant Code", ItemReference) then begin
+                        EDIExportHandler_PT."Has Error" := true;
+                        EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                                            EDIErrorCodesSetup_LT."Default Error Code", GTINCodeMissingErr, PurchaseLine_LT.FieldCaption("BET FN GTIN Code"));
+                    end;
                 if (xLocationCode_L = '') or
                    (xLocationCode_L <> PurchaseLine_LT."Location Code")
                 then begin
