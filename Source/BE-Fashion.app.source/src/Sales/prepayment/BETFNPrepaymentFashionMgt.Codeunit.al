@@ -44,6 +44,8 @@ codeunit 5407527 "BET FN Prepayment Fashion Mgt"
         ReleaseSalesDocument_LC: Codeunit "Release Sales Document";
         Print_L: Boolean;
         ReleaseDocument_L: Boolean;
+        CreateNewLine: Boolean;
+        IsHandled: Boolean;
         Window_L: Dialog;
         nextCounter_L: Integer;
         Selection_L: Integer;
@@ -52,6 +54,8 @@ codeunit 5407527 "BET FN Prepayment Fashion Mgt"
         PrepaymentNotAllowedErr: Label 'Prepayment not allowed.';
         WhseDocumentContainsMoreThanOneDocumentErr: Label 'Whse. Document contains more than one document. Prepayment only for one document possible.';
     begin
+        OnBeforeCalculateAndPostPrepaymentsSO(WarehouseShipmentHeader_PT, AskQuestion_P);
+
         WarehouseShipmentHeader_PT.TestField("BET FN Prepayment Necessary", true);
         WarehouseShipmentHeader_PT.TestField("BET FN Prepayment Invoice Pstd", false);
 
@@ -67,6 +71,7 @@ codeunit 5407527 "BET FN Prepayment Fashion Mgt"
         SalesHeader_LT.Get(SalesHeader_LT."Document Type"::Order, WarehouseShipmentLine_LT."Source No.");
         SalesHeader_LT.TestField("Prepayment %");
         SalesHeader_LT.Validate("Posting Date", WorkDate());
+        OnCalcAndPostPrepaymentsSOOnBeforeModifySalesHdr(SalesHeader_LT, WarehouseShipmentHeader_PT);
         SalesHeader_LT.Modify();
 
 
@@ -115,7 +120,9 @@ codeunit 5407527 "BET FN Prepayment Fashion Mgt"
                 SalesLine_LT.Get(WarehouseShipmentLine_LT."Source Subtype", WarehouseShipmentLine_LT."Source No.",
                                  WarehouseShipmentLine_LT."Source Line No.");
 
-                if SalesLine_LT."Outstanding Quantity" <> WarehouseShipmentLine_LT."Qty. Outstanding" then begin
+                CreateNewLine := SalesLine_LT."Outstanding Quantity" <> WarehouseShipmentLine_LT."Qty. Outstanding";
+                OnCalcAndPostPrepaymentsSOOnBeforeCreateNewLine(SalesLine_LT, WarehouseShipmentLine_LT, CreateNewLine);
+                if CreateNewLine then begin
                     //Bei Teillieferung splitten
                     //neue Zeile mit Restmenge in Auftrag schreiben                   
                     SalesLine2_LT.Init();
@@ -129,7 +136,10 @@ codeunit 5407527 "BET FN Prepayment Fashion Mgt"
                     SalesLine2_LT.Validate("Location Code", SalesLine_LT."Location Code");
                     SalesLine2_LT.Validate("Unit of Measure Code", SalesLine_LT."Unit of Measure Code");
                     SalesLine2_LT.Validate("Shipment Date", SalesLine_LT."Shipment Date");
-                    SalesLine2_LT.Validate(Quantity, SalesLine_LT."Outstanding Quantity" - WarehouseShipmentLine_LT."Qty. Outstanding");
+                    IsHandled := false;
+                    OnCalcAndPostPrepaymentsSOOnBeforeValidateQuantityNewLine(SalesLine_LT, WarehouseShipmentLine_LT, SalesLine2_LT, IsHandled);
+                    if not IsHandled then
+                        SalesLine2_LT.Validate(Quantity, SalesLine_LT."Outstanding Quantity" - WarehouseShipmentLine_LT."Qty. Outstanding");
 
                     SalesLine2_LT.Validate("Unit Price", SalesLine_LT."Unit Price");
                     SalesLine2_LT.Validate("Line Discount %", SalesLine_LT."Line Discount %");
@@ -157,7 +167,10 @@ codeunit 5407527 "BET FN Prepayment Fashion Mgt"
                     //Konditionen auf abgetragener SalesLine behalten
                     OnBeforeUpdateOriginSalesLine(SalesLine_LT, SalesLine2_LT, WarehouseShipmentLine_LT, WarehouseShipmentHeader_PT, SalesHeader_LT);
                     SalesLine3_LT := SalesLine_LT;
-                    SalesLine_LT.Validate(Quantity, WarehouseShipmentLine_LT."Qty. Outstanding");
+                    IsHandled := false;
+                    OnCalcAndPostPrepaymentsSOOnBeforeValidateQuantityOriginLine(SalesLine_LT, WarehouseShipmentLine_LT, SalesLine2_LT, IsHandled);
+                    if not IsHandled then
+                        SalesLine_LT.Validate(Quantity, WarehouseShipmentLine_LT."Qty. Outstanding");
                     SalesLine_LT.Validate("Unit Price", SalesLine3_LT."Unit Price");
                     SalesLine_LT.Validate("Line Discount %", SalesLine3_LT."Line Discount %");
                     OnAfterUpdateOriginSalesLine(SalesLine_LT, SalesLine2_LT, SalesLine3_LT, WarehouseShipmentLine_LT, WarehouseShipmentHeader_PT, SalesHeader_LT);
@@ -173,6 +186,7 @@ codeunit 5407527 "BET FN Prepayment Fashion Mgt"
 
         Window_L.Close();
         if ApprovalsMgmt_LC.PrePostApprovalCheckSales(SalesHeader_LT) then begin
+            OnCalcAndPostPrepaymentsSOOnBeforePostPpmtForInvoice(SalesHeader_LT, WarehouseShipmentHeader_PT);
             //statt
             //if ApprovalsManagement_LC.PrePostApprovalCheck(SalesHeader_LT,PurchaseHeader_LT) then begin
             SalesHeader_LT."BET FN Prepmt For Whse Shpt" := WarehouseShipmentHeader_PT."No.";
@@ -185,6 +199,7 @@ codeunit 5407527 "BET FN Prepayment Fashion Mgt"
             WarehouseShipmentHeader_LT := WarehouseShipmentHeader_PT;
             WarehouseShipmentHeader_LT."BET FN Prepayment Invoice Pstd" := true;
             WarehouseShipmentHeader_LT.Modify();
+            OnCalcAndPostPrepaymentsSOOnAfterPostPpmtForInvoice(SalesHeader_LT, WarehouseShipmentHeader_LT);
         end;
     end;
 
@@ -202,6 +217,8 @@ codeunit 5407527 "BET FN Prepayment Fashion Mgt"
         PostPostAndPrintLbl: Label '&Post,Post and &Print';
         WhseDocumentContainsMoreThanOneDocumentErr: Label 'Whse. Document contains more then one document. Prepayment only for one document possible.';
     begin
+        OnBeforeCalculatePostPrepaymentsCRMemo(WarehouseShipmentHeader_PT, AskQuestion_P);
+
         WarehouseShipmentHeader_PT.TestField("BET FN Prepayment Necessary", true);
         WarehouseShipmentHeader_PT.TestField("BET FN Prepayment Invoice Pstd", true);
 
@@ -236,6 +253,7 @@ codeunit 5407527 "BET FN Prepayment Fashion Mgt"
 
         Window_L.Close();
         if ApprovalsMgmt_LC.PrePostApprovalCheckSales(SalesHeader_LT) then begin
+            OnCalculatePostPrepaymentsCRMemoOnBeforePostPpmtForCrMemo(SalesHeader_LT, WarehouseShipmentHeader_PT);
             //statt
             //if ApprovalsManagement_LC.PrePostApprovalCheck(SalesHeader_LT,PurchaseHeader_LT) then begin
             SalesHeader_LT."BET FN Prepmt For Whse Shpt" := WarehouseShipmentHeader_PT."No.";
@@ -248,6 +266,7 @@ codeunit 5407527 "BET FN Prepayment Fashion Mgt"
             WarehouseShipmentHeader_LT := WarehouseShipmentHeader_PT;
             WarehouseShipmentHeader_LT."BET FN Prepayment Cr Memo Pstd" := true;
             WarehouseShipmentHeader_LT.Modify();
+            OnCalculatePostPrepaymentsCRMemoOnAfterPostPpmtForCrMemo(SalesHeader_LT, WarehouseShipmentHeader_LT);
         end;
     end;
 
@@ -500,6 +519,56 @@ codeunit 5407527 "BET FN Prepayment Fashion Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterReleaseWhseShipment(var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCalculateAndPostPrepaymentsSO(var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"; AskQuestion_P: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCalcAndPostPrepaymentsSOOnBeforeModifySalesHdr(var SalesHeader_LT: Record "Sales Header"; var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCalcAndPostPrepaymentsSOOnBeforeCreateNewLine(SalesLine_LT: Record "Sales Line"; WarehouseShipmentLine_LT: Record "Warehouse Shipment Line"; var CreateNewLine: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCalcAndPostPrepaymentsSOOnBeforeValidateQuantityNewLine(SalesLine_LT: Record "Sales Line"; WarehouseShipmentLine_LT: Record "Warehouse Shipment Line"; var SalesLine2_LT: Record "Sales Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCalcAndPostPrepaymentsSOOnBeforeValidateQuantityOriginLine(var SalesLine_LT: Record "Sales Line"; WarehouseShipmentLine_LT: Record "Warehouse Shipment Line"; SalesLine2_LT: Record "Sales Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCalcAndPostPrepaymentsSOOnBeforePostPpmtForInvoice(var SalesHeader_LT: Record "Sales Header"; var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCalcAndPostPrepaymentsSOOnAfterPostPpmtForInvoice(var SalesHeader_LT: Record "Sales Header"; var WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCalculatePostPrepaymentsCRMemoOnBeforePostPpmtForCrMemo(var SalesHeader_LT: Record "Sales Header"; var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCalculatePostPrepaymentsCRMemoOnAfterPostPpmtForCrMemo(SalesHeader_LT: Record "Sales Header"; var WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCalculatePostPrepaymentsCRMemo(var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"; AskQuestion_P: Boolean)
     begin
     end;
 
