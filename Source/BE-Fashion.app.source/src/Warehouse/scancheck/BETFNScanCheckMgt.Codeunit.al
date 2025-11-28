@@ -1875,7 +1875,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
                     if QtyToAssign > 0 then begin // set Overreceipt qty on last line
                         WarehouseReceiptHeader.Get(BETFNScanCheckHeader."Source No.");
-                        if WarehouseReceiptHeader."BET FN Source Type" = Database::"Purchase Line" then begin
+                        if WarehouseReceiptHeader."BET FN Source Type" in [Database::"Purchase Line", Database::"BET FN Advice Line"] then begin
                             WarehouseReceiptHeader."BET FN Allowance Overship" := true;
                             WarehouseReceiptHeader.Modify();
 
