@@ -24,6 +24,8 @@ codeunit 5232538 "BET FN Scheduler Error Mgt"
         JobQueueLogEntry_LT.SetRange("BET FN Error Notification sent", false);
         if JobQueueLogEntry_LT.FindSet(true) then
             repeat
+                OnBeforeSentErrorNotification(JobQueueLogEntry_LT, TempCommentLine_LTT);
+
                 Clear(RecRef_L);
                 RecRef_L.GetTable(JobQueueLogEntry_LT);
                 NotificationTemplateHeader_LT.SendNOT(JobQueueLogEntry_LT."BET FN Error Notification", RecRef_L, TempCommentLine_LTT);
@@ -40,6 +42,8 @@ codeunit 5232538 "BET FN Scheduler Error Mgt"
         JobQueueLogEntry_LT.SetRange("BET FN Succ Notification sent", false);
         if JobQueueLogEntry_LT.FindSet(true) then
             repeat
+                OnBeforeSentSuccessNotification(JobQueueLogEntry_LT, TempCommentLine_LTT);
+
                 Clear(RecRef_L);
                 RecRef_L.GetTable(JobQueueLogEntry_LT);
                 NotificationTemplateHeader_LT.SendNOT(JobQueueLogEntry_LT."BET FN Success Notification", RecRef_L, TempCommentLine_LTT);
@@ -47,6 +51,16 @@ codeunit 5232538 "BET FN Scheduler Error Mgt"
                 JobQueueLogEntryMod_LT."BET FN Succ Notification sent" := true;
                 JobQueueLogEntryMod_LT.Modify();
             until JobQueueLogEntry_LT.Next() = 0;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeSentErrorNotification(var JobQueueLogEntry_LT: Record "Job Queue Log Entry"; var TempCommentLine_LTT: Record "Comment Line" temporary)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeSentSuccessNotification(var JobQueueLogEntry_LT: Record "Job Queue Log Entry"; var TempCommentLine_LTT: Record "Comment Line" temporary)
+    begin
     end;
 }
 
