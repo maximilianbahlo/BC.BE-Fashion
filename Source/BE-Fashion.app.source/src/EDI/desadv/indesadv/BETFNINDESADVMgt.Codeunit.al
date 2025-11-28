@@ -433,6 +433,9 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
             WarehouseReceiptHeader.Reset();
             WarehouseReceiptHeader.SetRange("BET FN Vendor No", INDESADVHeader_PT."Buy-from Vendor No.");
             WarehouseReceiptHeader.SetRange("Vendor Shipment No.", INDESADVHeader_PT."Delivery Receipt No. (int.)");
+
+            this.OnCheckINDESADV_AfterFilterWarehouseReceiptHeader(INDESADVHeader_PT, WarehouseReceiptHeader);
+
             if WarehouseReceiptHeader.FindFirst() then begin
                 INDESADVHeader_PT."Has Error" := true;
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN DESADV Header", INDESADVHeader_PT."No.", 0,
@@ -444,6 +447,9 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
             PostedWhseReceiptHeader_LT.Reset();
             PostedWhseReceiptHeader_LT.SetRange("BET FN Vendor No", INDESADVHeader_PT."Buy-from Vendor No.");
             PostedWhseReceiptHeader_LT.SetRange("Vendor Shipment No.", INDESADVHeader_PT."Delivery Receipt No. (int.)");
+
+            this.OnCheckINDESADV_AfterFilterPostedWarehouseReceiptHeader(INDESADVHeader_PT, PostedWhseReceiptHeader_LT);
+
             if PostedWhseReceiptHeader_LT.FindFirst() then begin
                 INDESADVHeader_PT."Has Error" := true;
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN DESADV Header", INDESADVHeader_PT."No.", 0,
@@ -456,6 +462,16 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
 
         INDESADVHeader_PT.Modify();
         exit(not INDESADVHeader_PT."Has Error");
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCheckINDESADV_AfterFilterWarehouseReceiptHeader(BETFNINDESADVHeader: Record "BET FN IN DESADV Header"; var WarehouseReceiptHeader: Record "Warehouse Receipt Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCheckINDESADV_AfterFilterPostedWarehouseReceiptHeader(BETFNINDESADVHeader: Record "BET FN IN DESADV Header"; var PostedWhseReceiptHeader: Record "Posted Whse. Receipt Header")
+    begin
     end;
 
     procedure CheckINDESADVLine(var INDESADVHeader_PT: Record "BET FN IN DESADV Header"; var INDESADVLine_PT: Record "BET FN IN DESADV Line"): Boolean
