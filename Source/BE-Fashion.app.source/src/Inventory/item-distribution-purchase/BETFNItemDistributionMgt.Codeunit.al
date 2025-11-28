@@ -1597,7 +1597,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
 
                 LotSizeFound_L := false;
 
-                for j := LotLineSize_LT.FieldNo("Field 1") to LotLineSize_LT.FieldNo("Field 20") do begin
+                for j := LotLineSize_LT.FieldNo("Field 1") to LotLineSize_LT.FieldNo("Field 40") do begin
 
                     Clear(SizeLot_L);
                     SizeLotFieldRef_LFR := SizeLotRecordRef_LRR.Field(j);
