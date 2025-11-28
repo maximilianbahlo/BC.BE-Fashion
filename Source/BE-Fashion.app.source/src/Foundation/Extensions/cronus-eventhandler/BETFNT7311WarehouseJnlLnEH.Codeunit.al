@@ -35,7 +35,7 @@ codeunit 5407786 "BET FN T7311WarehouseJnlLnEH"
         WhseJnlLineFunctions_LC: Codeunit "BET FN Warehouse Jnl Ln Funcs";
     begin
         // [cronus-object-functions]
-        WhseJnlLineFunctions_LC.VerifyFashionAttributes_FN(Rec, CurrFieldNo);
+        WhseJnlLineFunctions_LC.VerifyFashionAttributes_FN(Rec, Rec.FieldNo("Variant Code"));
     end;
 }
 
