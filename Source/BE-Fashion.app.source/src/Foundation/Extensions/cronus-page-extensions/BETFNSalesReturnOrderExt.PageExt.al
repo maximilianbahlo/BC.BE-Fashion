@@ -411,6 +411,37 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
             {
             }
         }
+        addafter("Archive Document")
+        {
+            action("BET FN Create Label Print Job")
+            {
+                ApplicationArea = All;
+                Caption = 'Create Label Print Job';
+                Image = PrintForm;
+                ToolTip = 'One label print job per label type of the used items in the sales return order will be created.';
+
+                trigger OnAction()
+                var
+                    BETFNLabelPrintJobMgt: Codeunit "BET FN Label Print Job Mgt";
+                begin
+                    BETFNLabelPrintJobMgt.CreateLabelPrintJobFromSalesOrder(Rec, false, false, false, true);
+                end;
+            }
+        }
+        addlast("&Return Order")
+        {
+            action("BET FN Label Print Jobs")
+            {
+                ApplicationArea = All;
+                Caption = 'Label Print Jobs';
+                Image = PrintChecklistReport;
+                RunObject = page "BET FN Label Print Jobs";
+                RunPageLink = "Source Type" = const(36),
+                                  "Source Subtype" = const(5),
+                                  "Source No." = field("No.");
+                ToolTip = 'Shows all label print jobs that were created from this sales return order.';
+            }
+        }
     }
 
     trigger OnAfterGetRecord()
