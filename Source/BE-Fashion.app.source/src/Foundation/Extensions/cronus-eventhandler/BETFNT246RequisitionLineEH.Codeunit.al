@@ -5,6 +5,7 @@
 codeunit 5407628 "BET FN T246RequisitionLineEH"
 {
     Access = Public;
+    Permissions = tabledata "Item Variant" = r;
 
     [EventSubscriber(ObjectType::Table, Database::"Requisition Line", OnAfterCopyFromItem, '', false, false)]
     local procedure OnAfterCopyFromItem(var RequisitionLine: Record "Requisition Line"; Item: Record Item)
@@ -22,6 +23,20 @@ codeunit 5407628 "BET FN T246RequisitionLineEH"
     begin
         // [cronus-object-functions] Set colour, size run, size, ean.
         RequisitionLineFunctions_LC.SetFNAttributesFromItemVariant(Rec, xRec, CurrFieldNo);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Requisition Line", OnBeforeCopyFromItem, '', false, false)]
+    local procedure OnBeforeCopyFromItem(var RequisitionLine: Record "Requisition Line"; Item: Record Item; xRequisitionLine: Record "Requisition Line"; FieldNo: Integer; var TempPlanningErrorLog: Record "Planning Error Log" temporary; PlanningResiliency: Boolean)
+    var
+        ItemVariant: Record "Item Variant";
+        RequisitionLineFunctions_LC: Codeunit "BET FN Requisition Line Funcs";
+    begin
+        if RequisitionLine.Type <> RequisitionLine.Type::Item then
+            exit;
+        if not ItemVariant.Get(RequisitionLine."No.", RequisitionLine."Variant Code") then
+            exit;
+
+        RequisitionLineFunctions_LC.SetFNAttributesFromItemVariant(RequisitionLine, xRequisitionLine, FieldNo);
     end;
 }
 
