@@ -401,6 +401,96 @@ page 5079311 "BET FN Item Distribution Lines"
                     Visible = Field30Visible_G;
                     Width = 8;
                 }
+                field("Field 31"; Rec."Field 31")
+                {
+                    CaptionClass = GetCaptionClassValue(31);
+                    Editable = Field31Editable_G;
+                    Style = Strong;
+                    StyleExpr = FieldEmphasize_G;
+                    Visible = Field31Visible_G;
+                    Width = 8;
+                }
+                field("Field 32"; Rec."Field 32")
+                {
+                    CaptionClass = GetCaptionClassValue(32);
+                    Editable = Field32Editable_G;
+                    Style = Strong;
+                    StyleExpr = FieldEmphasize_G;
+                    Visible = Field32Visible_G;
+                    Width = 8;
+                }
+                field("Field 33"; Rec."Field 33")
+                {
+                    CaptionClass = GetCaptionClassValue(33);
+                    Editable = Field33Editable_G;
+                    Style = Strong;
+                    StyleExpr = FieldEmphasize_G;
+                    Visible = Field33Visible_G;
+                    Width = 8;
+                }
+                field("Field 34"; Rec."Field 34")
+                {
+                    CaptionClass = GetCaptionClassValue(34);
+                    Editable = Field34Editable_G;
+                    Style = Strong;
+                    StyleExpr = FieldEmphasize_G;
+                    Visible = Field34Visible_G;
+                    Width = 8;
+                }
+                field("Field 35"; Rec."Field 35")
+                {
+                    CaptionClass = GetCaptionClassValue(35);
+                    Editable = Field35Editable_G;
+                    Style = Strong;
+                    StyleExpr = FieldEmphasize_G;
+                    Visible = Field35Visible_G;
+                    Width = 8;
+                }
+                field("Field 36"; Rec."Field 36")
+                {
+                    CaptionClass = GetCaptionClassValue(36);
+                    Editable = Field36Editable_G;
+                    Style = Strong;
+                    StyleExpr = FieldEmphasize_G;
+                    Visible = Field36Visible_G;
+                    Width = 8;
+                }
+                field("Field 37"; Rec."Field 37")
+                {
+                    CaptionClass = GetCaptionClassValue(37);
+                    Editable = Field37Editable_G;
+                    Style = Strong;
+                    StyleExpr = FieldEmphasize_G;
+                    Visible = Field37Visible_G;
+                    Width = 8;
+                }
+                field("Field 38"; Rec."Field 38")
+                {
+                    CaptionClass = GetCaptionClassValue(38);
+                    Editable = Field38Editable_G;
+                    Style = Strong;
+                    StyleExpr = FieldEmphasize_G;
+                    Visible = Field38Visible_G;
+                    Width = 8;
+                }
+                field("Field 39"; Rec."Field 39")
+                {
+                    CaptionClass = GetCaptionClassValue(39);
+                    Editable = Field39Editable_G;
+                    Style = Strong;
+                    StyleExpr = FieldEmphasize_G;
+                    Visible = Field39Visible_G;
+                    Width = 8;
+                }
+                field("Field 40"; Rec."Field 40")
+                {
+                    CaptionClass = GetCaptionClassValue(40);
+                    Editable = Field40Editable_G;
+                    Style = Strong;
+                    StyleExpr = FieldEmphasize_G;
+                    Visible = Field40Visible_G;
+                    Width = 8;
+                }
             }
         }
     }
@@ -563,6 +653,26 @@ page 5079311 "BET FN Item Distribution Lines"
         Field29Visible_G: Boolean;
         Field30Editable_G: Boolean;
         Field30Visible_G: Boolean;
+        Field31Editable_G: Boolean;
+        Field31Visible_G: Boolean;
+        Field32Editable_G: Boolean;
+        Field32Visible_G: Boolean;
+        Field33Editable_G: Boolean;
+        Field33Visible_G: Boolean;
+        Field34Editable_G: Boolean;
+        Field34Visible_G: Boolean;
+        Field35Editable_G: Boolean;
+        Field35Visible_G: Boolean;
+        Field36Editable_G: Boolean;
+        Field36Visible_G: Boolean;
+        Field37Editable_G: Boolean;
+        Field37Visible_G: Boolean;
+        Field38Editable_G: Boolean;
+        Field38Visible_G: Boolean;
+        Field39Editable_G: Boolean;
+        Field39Visible_G: Boolean;
+        Field40Editable_G: Boolean;
+        Field40Visible_G: Boolean;
         FieldEditable_G: Boolean;
         FieldEmphasize_G: Boolean;
         LotVisible_G: Boolean;
@@ -575,7 +685,7 @@ page 5079311 "BET FN Item Distribution Lines"
         RankingColumnVisible: Boolean;
         ShopClassVisibile: Boolean;
         VisibilityProcessed_G: Boolean;
-        SizeCaption_G: array[30] of Code[30];
+        SizeCaption_G: array[40] of Code[30];
         Descr_G: Text[80];
 
     /// <summary>
@@ -662,6 +772,16 @@ page 5079311 "BET FN Item Distribution Lines"
         SizeCaption_G[28] := SizeRunLine_PT."Field 28";
         SizeCaption_G[29] := SizeRunLine_PT."Field 29";
         SizeCaption_G[30] := SizeRunLine_PT."Field 30";
+        SizeCaption_G[31] := SizeRunLine_PT."Field 31";
+        SizeCaption_G[32] := SizeRunLine_PT."Field 32";
+        SizeCaption_G[33] := SizeRunLine_PT."Field 33";
+        SizeCaption_G[34] := SizeRunLine_PT."Field 34";
+        SizeCaption_G[35] := SizeRunLine_PT."Field 35";
+        SizeCaption_G[36] := SizeRunLine_PT."Field 36";
+        SizeCaption_G[37] := SizeRunLine_PT."Field 37";
+        SizeCaption_G[38] := SizeRunLine_PT."Field 38";
+        SizeCaption_G[39] := SizeRunLine_PT."Field 39";
+        SizeCaption_G[40] := SizeRunLine_PT."Field 40";
     end;
 
     local procedure SetFieldsEditable()
@@ -704,6 +824,16 @@ page 5079311 "BET FN Item Distribution Lines"
         Field28Editable_G := CheckFieldEditable(Rec.FieldNo("Field 28")) and Editable_L;
         Field29Editable_G := CheckFieldEditable(Rec.FieldNo("Field 29")) and Editable_L;
         Field30Editable_G := CheckFieldEditable(Rec.FieldNo("Field 30")) and Editable_L;
+        Field31Editable_G := CheckFieldEditable(Rec.FieldNo("Field 31")) and Editable_L;
+        Field32Editable_G := CheckFieldEditable(Rec.FieldNo("Field 32")) and Editable_L;
+        Field33Editable_G := CheckFieldEditable(Rec.FieldNo("Field 33")) and Editable_L;
+        Field34Editable_G := CheckFieldEditable(Rec.FieldNo("Field 34")) and Editable_L;
+        Field35Editable_G := CheckFieldEditable(Rec.FieldNo("Field 35")) and Editable_L;
+        Field36Editable_G := CheckFieldEditable(Rec.FieldNo("Field 36")) and Editable_L;
+        Field37Editable_G := CheckFieldEditable(Rec.FieldNo("Field 37")) and Editable_L;
+        Field38Editable_G := CheckFieldEditable(Rec.FieldNo("Field 38")) and Editable_L;
+        Field39Editable_G := CheckFieldEditable(Rec.FieldNo("Field 39")) and Editable_L;
+        Field40Editable_G := CheckFieldEditable(Rec.FieldNo("Field 40")) and Editable_L;
     end;
 
     local procedure FieldsOnFormat()
@@ -808,6 +938,16 @@ page 5079311 "BET FN Item Distribution Lines"
         Field28Visible_G := IntegerBuffer_L > 27;
         Field29Visible_G := IntegerBuffer_L > 28;
         Field30Visible_G := IntegerBuffer_L > 29;
+        Field31Visible_G := IntegerBuffer_L > 30;
+        Field32Visible_G := IntegerBuffer_L > 31;
+        Field33Visible_G := IntegerBuffer_L > 32;
+        Field34Visible_G := IntegerBuffer_L > 33;
+        Field35Visible_G := IntegerBuffer_L > 34;
+        Field36Visible_G := IntegerBuffer_L > 35;
+        Field37Visible_G := IntegerBuffer_L > 36;
+        Field38Visible_G := IntegerBuffer_L > 37;
+        Field39Visible_G := IntegerBuffer_L > 38;
+        Field40Visible_G := IntegerBuffer_L > 39;
 
         VisibilityProcessed_G := true;
     end;

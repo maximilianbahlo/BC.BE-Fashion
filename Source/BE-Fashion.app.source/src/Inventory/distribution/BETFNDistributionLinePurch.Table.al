@@ -780,6 +780,7 @@ table 5079310 "BET FN Distribution Line Purch"
         field(230; "Field 31"; Code[10])
         {
             Caption = 'Size 31';
+            ToolTip = 'Specifies the Field 31.';
 
             trigger OnValidate()
             begin
@@ -798,6 +799,7 @@ table 5079310 "BET FN Distribution Line Purch"
         field(231; "Field 32"; Code[10])
         {
             Caption = 'Size 32';
+            ToolTip = 'Specifies the Field 32.';
 
             trigger OnValidate()
             begin
@@ -816,6 +818,7 @@ table 5079310 "BET FN Distribution Line Purch"
         field(232; "Field 33"; Code[10])
         {
             Caption = 'Size 33';
+            ToolTip = 'Specifies the Field 33.';
 
             trigger OnValidate()
             begin
@@ -834,6 +837,7 @@ table 5079310 "BET FN Distribution Line Purch"
         field(233; "Field 34"; Code[10])
         {
             Caption = 'Size 34';
+            ToolTip = 'Specifies the Field 34.';
 
             trigger OnValidate()
             begin
@@ -852,6 +856,7 @@ table 5079310 "BET FN Distribution Line Purch"
         field(234; "Field 35"; Code[10])
         {
             Caption = 'Size 35';
+            ToolTip = 'Specifies the Field 35.';
 
             trigger OnValidate()
             begin
@@ -870,6 +875,7 @@ table 5079310 "BET FN Distribution Line Purch"
         field(235; "Field 36"; Code[10])
         {
             Caption = 'Size 36';
+            ToolTip = 'Specifies the Field 36.';
 
             trigger OnValidate()
             begin
@@ -888,6 +894,7 @@ table 5079310 "BET FN Distribution Line Purch"
         field(236; "Field 37"; Code[10])
         {
             Caption = 'Size 37';
+            ToolTip = 'Specifies the Field 37.';
 
             trigger OnValidate()
             begin
@@ -906,6 +913,7 @@ table 5079310 "BET FN Distribution Line Purch"
         field(237; "Field 38"; Code[10])
         {
             Caption = 'Size 38';
+            ToolTip = 'Specifies the Field 38.';
 
             trigger OnValidate()
             begin
@@ -924,6 +932,7 @@ table 5079310 "BET FN Distribution Line Purch"
         field(238; "Field 39"; Code[10])
         {
             Caption = 'Size 39';
+            ToolTip = 'Specifies the Field 39.';
 
             trigger OnValidate()
             begin
@@ -942,6 +951,7 @@ table 5079310 "BET FN Distribution Line Purch"
         field(239; "Field 40"; Code[10])
         {
             Caption = 'Size 40';
+            ToolTip = 'Specifies the Field 40.';
 
             trigger OnValidate()
             begin
