@@ -188,6 +188,7 @@ page 5079310 "BET FN Item Distribution"
                     trigger OnAction()
                     begin
                         Rec.TestField("Distribute Rests", false); // Manuelle Verteilung nicht erlaubt
+                        Rec.TestField(Stored, false);
 
                         Clear(ItemDistributionMgt_GC);
                         ItemDistributionMgt_GC.DistributeRest(Rec);
