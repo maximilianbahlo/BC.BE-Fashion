@@ -210,6 +210,9 @@ tableextension 5079438 "BET FN Value Entry Ext" extends "Value Entry"
 
         key(BETFNKey3; "Item Ledger Entry No.", "Document No.", "Document Line No.")
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#43240 Pending removal - duplicate key. use Key3; "Item Ledger Entry No.", "Document No.", "Document Line No." in baseapp (will be removed on 28.0)';
+            ObsoleteTag = '27.1';
         }
         key(BETFNKey7; "Item No.", "Valuation Date", "Location Code", "Variant Code")
         {
@@ -221,6 +224,9 @@ tableextension 5079438 "BET FN Value Entry Ext" extends "Value Entry"
         }
         key(BETFNKey25; "Item Ledger Entry Type", "Order No.", "Valuation Date")
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#43240 Pending removal - duplicate key. use Key17; "Item Ledger Entry Type", "Order No.", "Valuation Date" in baseapp (will be removed on 28.0)';
+            ObsoleteTag = '27.1';
         }
 
         // Fashion Keys:  Item No.,Variant Code,Colour,Size Run,Size,Item Ledger Entry Type,Location Code,Entry Type,Phys. Inventory,Drop Shipment,Item Category Code,Posting Date  => Item

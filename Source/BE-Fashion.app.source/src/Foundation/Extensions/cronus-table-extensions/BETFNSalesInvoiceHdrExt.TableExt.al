@@ -387,6 +387,9 @@ tableextension 5232705 "BET FN Sales Invoice Hdr Ext" extends "Sales Invoice Hea
         }
         key("BET FN Key12"; "Due Date")
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#43240 Pending removal - duplicate key. use Key11; "Due Date" in baseapp (will be removed on 28.0)';
+            ObsoleteTag = '27.1';
         }
         key("BET FN Key13"; "BET FN Prepmt For Whse Shpt")
         {

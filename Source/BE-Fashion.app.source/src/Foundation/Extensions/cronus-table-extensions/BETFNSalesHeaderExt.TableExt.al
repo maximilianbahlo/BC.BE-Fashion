@@ -1036,9 +1036,15 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
         }
         key("BET FN Key11"; "Document Date")
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#43240 Pending removal - duplicate key. use Key10; "Document Date" in baseapp (will be removed on 28.0)';
+            ObsoleteTag = '27.1';
         }
         key("BET FN Key12"; "Shipment Date", Status, "Location Code", "Responsibility Center")
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#43240 Pending removal - duplicate key. use Key11; "Shipment Date", Status, "Location Code", "Responsibility Center" in baseapp (will be removed on 28.0)';
+            ObsoleteTag = '27.1';
         }
         key(BETFNKey13; "BET FN Attached To Blk Ord No")
         {

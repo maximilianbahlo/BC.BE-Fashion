@@ -182,8 +182,15 @@ tableextension 5079298 "BET FN Posted Whse Shpt Ln Ext" extends "Posted Whse. Sh
 
     keys
     {
+        key("BET FN Key1"; "Source No.","Source Type", "Source Subtype", "Source Line No.")
+        {
+            IncludedFields = Quantity;
+        }
         key("BET FN Key4"; "Source Type", "Source Subtype", "Source No.", "Source Line No.")
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#43240 Pending removal - use key BET FN1 instead (will be removed on version 30)';
+            ObsoleteTag = '27.1';
             IncludedFields = Quantity; // "BET FN Amount", "BET FN Amount LCY"; gehen nicht Schlüsselfelder müsste geklont werden
         }
         key("BET FN Key5"; "Item No.")
