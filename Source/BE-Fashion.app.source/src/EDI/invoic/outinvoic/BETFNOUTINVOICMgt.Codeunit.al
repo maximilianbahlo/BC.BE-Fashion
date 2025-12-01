@@ -118,6 +118,8 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
                                     OnExportGlobalTempRecToFile_AfterWriteStatus(OUTINVOICHeader_LT);
                                 end;
                             until TempOUTINVOICHeaderTemp_LTT.Next() = 0;
+
+                            Commit();   // make sure that the created file is not rolled back
                         end;
 
                         Clear(ExportFileList);
@@ -222,6 +224,9 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
 
                         OnExportGlobalTempRecToFile_OnAfterExportRec_FN(OUTINVOICHeader_LT);
                     end;
+
+                    Commit();   // make sure that the created file is not rolled back
+
                     Clear(ExportFileList);
                 end else
                     OnSummarizedExportGlobalTempRecToFile_OnAfterExportRec_FN(TempOUTINVOICHeader_GTT);
@@ -261,6 +266,8 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
                         OnExportGlobalTempRecToFile_OnAfterExportRec_FN(OUTINVOICHeader_LT);
                     end;
                 until TempOUTINVOICHeaderTemp_LTT.Next() = 0;
+
+                Commit();   // make sure that the created file is not rolled back
             end;
             Clear(ExportFileList);
         end;

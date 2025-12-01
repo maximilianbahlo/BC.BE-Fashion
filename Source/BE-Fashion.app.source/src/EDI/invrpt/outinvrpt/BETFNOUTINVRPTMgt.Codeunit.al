@@ -113,6 +113,8 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
                                             EDIExportMgt_LC.UpdateStatusEdiExportHandlerEx(OUTINVRPTHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
                                     end;
                                 until TempOUTINVRPTHeaderTemp_LTT.Next() = 0;
+
+                                Commit();   // make sure that the created file is not rolled back
                             end;
 
                             Clear(ExportFileList);
@@ -194,6 +196,8 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
                                 EDIExportMgt_LC.UpdateStatusEdiExportHandlerEx(OUTINVRPTHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
                         end;
 
+                        Commit();   // make sure that the created file is not rolled back
+
                         Clear(ExportFileList);
                     end;
                 until TempOUTINVRPTHeaderTemp_GTT.Next() = 0;
@@ -230,6 +234,8 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
                                 EDIExportMgt_LC.UpdateStatusEdiExportHandlerEx(OUTINVRPTHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
                         end;
                     until TempOUTINVRPTHeaderTemp_LTT.Next() = 0;
+
+                    Commit();   // make sure that the created file is not rolled back
                 end;
                 Clear(ExportFileList);
             end;

@@ -104,6 +104,8 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
                                             EDIExportMgt_LC.UpdateStatusEdiExportHandlerEx(OUTORDERSHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
                                     end;
                                 until TempOUTORDERSHeaderTemp_LTT.Next() = 0;
+
+                                Commit();   // make sure that the created file is not rolled back
                             end;
 
                             Clear(ExportFileList);
@@ -185,6 +187,8 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
                                 EDIExportMgt_LC.UpdateStatusEdiExportHandlerEx(OUTORDERSHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
                         end;
 
+                        Commit();   // make sure that the created file is not rolled back
+
                         Clear(ExportFileList);
                     end;
                 until TempOUTORDERSHeaderTemp_GTT.Next() = 0;
@@ -222,6 +226,8 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
                                 EDIExportMgt_LC.UpdateStatusEdiExportHandlerEx(OUTORDERSHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
                         end;
                     until TempOUTORDERSHeaderTemp_LTT.Next() = 0;
+
+                    Commit();   // make sure that the created file is not rolled back
                 end;
 
                 Clear(ExportFileList);

@@ -120,6 +120,8 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
                                         EDIExportMgt_LC.UpdateStatusEdiExportHandlerEx(OUTPRICATHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
                                 end;
                             until TempOUTPRICATHeaderTemp_LTT.Next() = 0;
+
+                            Commit();   // make sure that the created file is not rolled back
                         end;
 
                         Clear(ExportFileList);
@@ -198,6 +200,8 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
                             EDIExportMgt_LC.UpdateStatusEdiExportHandlerEx(OUTPRICATHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
                     end;
 
+                    Commit();   // make sure that the created file is not rolled back
+
                     Clear(ExportFileList);
                 end;
             until TempOUTPRICATHeaderTemp_GTT.Next() = 0;
@@ -235,6 +239,8 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
                             EDIExportMgt_LC.UpdateStatusEdiExportHandlerEx(OUTPRICATHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
                     end;
                 until TempOUTPRICATHeaderTemp_LTT.Next() = 0;
+
+                Commit();   // make sure that the created file is not rolled back
             end;
 
             Clear(ExportFileList);

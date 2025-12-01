@@ -112,6 +112,8 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
                                             EDIExportMgt_LC.UpdateStatusEdiExportHandlerEx(OUTSLSRPTHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
                                     end;
                                 until TempOUTSLSRPTHeaderTemp_LTT.Next() = 0;
+
+                                Commit();   // make sure that the created file is not rolled back
                             end;
 
                             Clear(ExportFileList);
@@ -192,6 +194,9 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
                             if OUTSLSRPTHeader2_LT.IsEmpty() then
                                 EDIExportMgt_LC.UpdateStatusEdiExportHandlerEx(OUTSLSRPTHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
                         end;
+
+                        Commit();   // make sure that the created file is not rolled back
+
                         Clear(ExportFileList);
                     end;
                 until TempOUTSLSRPTHeader_GTT.Next() = 0;
@@ -228,6 +233,8 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
                                 EDIExportMgt_LC.UpdateStatusEdiExportHandlerEx(OUTSLSRPTHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
                         end;
                     until TempOUTSLSRPTHeaderTemp_LTT.Next() = 0;
+
+                    Commit();   // make sure that the created file is not rolled back
                 end;
 
                 Clear(ExportFileList);
