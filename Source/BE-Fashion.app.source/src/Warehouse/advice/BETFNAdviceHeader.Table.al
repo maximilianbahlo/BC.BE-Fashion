@@ -264,12 +264,10 @@ table 5079418 "BET FN Advice Header"
             DecimalPlaces = 0 : 2;
             ToolTip = 'Specifies the number of Boxes.';
         }
-        field(60; "Type of shipment"; Option)
+        field(60; "Type of shipment"; Enum "BET FN Whse Rcpt Type of Shpt.")
         {
-            Caption = 'Type of shipment';
-            OptionCaption = ' ,Package,Palette';
-            OptionMembers = " ",Package,Palette;
-            ToolTip = 'Specifies the Type of shipment.';
+            Caption = 'Type of Shipment';
+            ToolTip = 'Specifies the Type of Shipment.';
         }
         field(61; "Unit Volume"; Decimal)
         {

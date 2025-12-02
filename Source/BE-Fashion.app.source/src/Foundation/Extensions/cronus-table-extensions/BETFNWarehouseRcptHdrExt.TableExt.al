@@ -122,13 +122,11 @@ tableextension 5232574 "BET FN Warehouse Rcpt Hdr Ext" extends "Warehouse Receip
             DecimalPlaces = 0 : 2;
             ToolTip = 'Specifies the number of Boxes.';
         }
-        field(5079306; "BET FN Type Of Shipment"; Option)
+        field(5079306; "BET FN Type Of Shipment"; Enum "BET FN Whse Rcpt Type of Shpt.")
         {
             DataClassification = CustomerContent;
-            Caption = 'Type of shipment';
-            OptionCaption = ' ,Package,Palette';
-            OptionMembers = " ",Package,Palette;
-            ToolTip = 'Specifies the Type of shipment.';
+            Caption = 'Type of Shipment';
+            ToolTip = 'Specifies the Type of Shipment.';
         }
         field(5079307; "BET FN Unit Volume"; Decimal)
         {

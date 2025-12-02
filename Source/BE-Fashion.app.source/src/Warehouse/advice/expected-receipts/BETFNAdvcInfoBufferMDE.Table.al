@@ -229,12 +229,10 @@ table 5407681 "BET FN Advc Info Buffer MDE"
             DecimalPlaces = 0 : 2;
             ToolTip = 'Specifies the value of the No. of Boxes field.';
         }
-        field(209; "Type of shipment"; Option)
+        field(209; "Type of shipment"; Enum "BET FN Whse Rcpt Type of Shpt.")
         {
-            Caption = 'Type of shipment';
-            OptionCaption = ' ,Package,Palette';
-            OptionMembers = " ",Package,Palette;
-            ToolTip = 'Specifies the value of the Type of shipment field.';
+            Caption = 'Type of Shipment';
+            ToolTip = 'Specifies the Type of Shipment.';
         }
         field(210; "Unit Volume"; Decimal)
         {

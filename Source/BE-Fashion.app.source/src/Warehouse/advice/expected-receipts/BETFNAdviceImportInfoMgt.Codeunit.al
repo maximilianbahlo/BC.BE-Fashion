@@ -303,7 +303,7 @@ codeunit 5079217 "BET FN Advice Import Info Mgt"
         AdviceInformationBufferMDE_PT.Insert();
     end;
 
-    local procedure FillBufferLineAdviceFields(var AdviceInformationBufferMDE_PT: Record "BET FN Advc Info Buffer MDE"; TransportReference_P: Text[30]; EstTimeofDepartureETD_P: Date; PortofDeparture_P: Code[10]; PortofArrival_P: Code[10]; EstimatedTimeofArrivalETA_P: Date; BillofLadingNo_P: Code[20]; ContainerNo_P: Code[20]; NoofBoxes_P: Integer; Typeofshipment_P: Option "0","1","2","3","4","5","6","7","8","9"; UnitVolume_P: Decimal; Weight_P: Decimal; CustomsRegistrationNo_P: Text[30]; ContainerType_P: Option "0","1","2","3","4","5","6","7","8","9")
+    local procedure FillBufferLineAdviceFields(var AdviceInformationBufferMDE_PT: Record "BET FN Advc Info Buffer MDE"; TransportReference_P: Text[30]; EstTimeofDepartureETD_P: Date; PortofDeparture_P: Code[10]; PortofArrival_P: Code[10]; EstimatedTimeofArrivalETA_P: Date; BillofLadingNo_P: Code[20]; ContainerNo_P: Code[20]; NoofBoxes_P: Integer; Typeofshipment_P: Enum "BET FN Whse Rcpt Type of Shpt."; UnitVolume_P: Decimal; Weight_P: Decimal; CustomsRegistrationNo_P: Text[30]; ContainerType_P: Option "0","1","2","3","4","5","6","7","8","9")
     begin
         AdviceInformationBufferMDE_PT."Transport Reference" := TransportReference_P;
         AdviceInformationBufferMDE_PT."Est. Time of Departure ETD" := EstTimeofDepartureETD_P;
