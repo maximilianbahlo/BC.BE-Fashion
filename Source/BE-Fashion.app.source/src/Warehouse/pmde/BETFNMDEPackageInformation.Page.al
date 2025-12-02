@@ -178,6 +178,7 @@ page 5407723 "BET FN MDE Package Information"
     begin
         CurrPage.BETFNScanField.Caption(MDEInformationMgt_GC.GetMDEScanTitle());
         CurrPage.BETFNScanField.Create();
+        CurrPage.BETFNScanField.Focus();
     end;
 
     local procedure ValidateScanField(Value: Text)
@@ -198,6 +199,7 @@ page 5407723 "BET FN MDE Package Information"
     local procedure ClearPutBox()
     begin
         CurrPage.BETFNScanField.Value('');
+        CurrPage.BETFNScanField.Focus();
     end;
 
     local procedure PlaySound(BETFNAudioType: Enum "BET ADD AudioType"; Message_P: Text)

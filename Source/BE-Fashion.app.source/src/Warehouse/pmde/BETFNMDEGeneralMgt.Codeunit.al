@@ -905,6 +905,7 @@ codeunit 5407666 "BET FN MDE General Mgt"
         BETFNMDESessionInformation: Page "BET FN MDE Session Information";
     begin
         Clear(BETFNMDESessionInformation);
+        BETFNMDESessionInformation.LookupMode(true);
         BETFNMDESessionInformation.RunModal();
     end;
 

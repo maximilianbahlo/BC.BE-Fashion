@@ -28,7 +28,7 @@ codeunit 5407680 "BET FN MDE Information Mgt"
     /// <returns>Return value of type Text.</returns>
     procedure GetEANCaption(): Text
     var
-        EANLbl: Label 'EAN';
+        EANLbl: Label 'GTIN';
     begin
         exit(EANLbl);
     end;

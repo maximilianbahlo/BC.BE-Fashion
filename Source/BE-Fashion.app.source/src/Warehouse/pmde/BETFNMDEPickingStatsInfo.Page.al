@@ -155,6 +155,7 @@ page 5407726 "BET FN MDE Picking Stats Info"
     begin
         CurrPage.BETFNScanField.Caption(MDEInformationMgt_GC.GetMDEScanTitle());
         CurrPage.BETFNScanField.Create();
+        CurrPage.BETFNScanField.Focus();
     end;
 
     local procedure ValidateScanField(Value: Text)
@@ -191,6 +192,7 @@ page 5407726 "BET FN MDE Picking Stats Info"
     local procedure ClearPutBox()
     begin
         CurrPage.BETFNScanField.Value('');
+        CurrPage.BETFNScanField.Focus();
     end;
 
     local procedure PlaySound(BETFNAudioType: Enum "BET ADD AudioType"; Message_P: Text)

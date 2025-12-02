@@ -36,7 +36,7 @@ enum 5079216 "BET FN MDE Scanned Value"
     /// </summary>
     value(3; EAN)
     {
-        Caption = 'EAN Code';
+        Caption = 'GTIN Code';
     }
 
     /// <summary>

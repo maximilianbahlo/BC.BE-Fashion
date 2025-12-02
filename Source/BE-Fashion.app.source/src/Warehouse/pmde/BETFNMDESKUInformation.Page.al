@@ -49,7 +49,7 @@ page 5407720 "BET FN MDE SKU Information"
             }
             field(ScannedValue_G; ScannedValue_G)
             {
-                Caption = 'EAN Code';
+                Caption = 'GTIN Code';
                 Importance = Promoted;
                 Style = Strong;
                 StyleExpr = true;
@@ -157,8 +157,10 @@ page 5407720 "BET FN MDE SKU Information"
         ErrorOption_G: Option "Ungültiger Wert","Fehler in CU",Lagerort;
 
     local procedure InitializeButton()
+    var
+        ScanLocationLbl: Label 'Scan/Enter Location';
     begin
-        CurrPage.BETADDButton.Text('Scanne/Erfasse Lagerort');
+        CurrPage.BETADDButton.Text(ScanLocationLbl);
         CurrPage.BETADDButton.Width('100%');
     end;
 
@@ -175,6 +177,7 @@ page 5407720 "BET FN MDE SKU Information"
     begin
         CurrPage.BETFNScanField.Caption(MDEInformationMgt_GC.GetMDEScanTitle());
         CurrPage.BETFNScanField.Create();
+        CurrPage.BETFNScanField.Focus();
     end;
 
     local procedure ValidateScanField(Value: Text)
@@ -213,6 +216,7 @@ page 5407720 "BET FN MDE SKU Information"
     local procedure ClearPutBox()
     begin
         CurrPage.BETFNScanField.Value('');
+        CurrPage.BETFNScanField.Focus();
     end;
 
     local procedure PlaySound(BETFNAudioType: Enum "BET ADD AudioType"; Message_P: Text)
@@ -237,8 +241,10 @@ page 5407720 "BET FN MDE SKU Information"
     end;
 
     local procedure UpdatePutBox()
+    var
+        ScanBarcodeLbl: Label 'Scan/Enter Barcode';
     begin
-        CurrPage.BETFNScanField.Value('Scanne/Erfasse Barcode');
+        CurrPage.BETFNScanField.Caption(ScanBarcodeLbl);
     end;
 
     #region Scan
