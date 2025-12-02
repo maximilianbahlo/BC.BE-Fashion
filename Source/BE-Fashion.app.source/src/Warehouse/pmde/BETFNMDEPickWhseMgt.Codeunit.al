@@ -1065,7 +1065,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
         IsHandled := false;
         OnGetNextWhseActivityLineForPickingBeforeSetCurrKey(WarehouseActivityHeader, WarehouseActivityLine, TempBETFNMDEProcess, Location, IsHandled);
         if not IsHandled then begin
-            WarehouseActivityLine.SetCurrentKey("Activity Type", "No.", "Sorting Sequence No."); // Wird im Kommbeleg bereits bestimtm!!
+            WarehouseActivityLine.SetCurrentKey("Activity Type", "No.", "Sorting Sequence No."); // Wird im Kommbeleg bereits bestimmt!
             WarehouseActivityLine.SetAscending("Sorting Sequence No.", false); // Laut Definition am Lagerplatz muss die mit der höchsten Prio angezeigt werden
         end;
         WarehouseActivityLine.SetRange("Activity Type", WarehouseActivityHeader.Type);
@@ -1075,6 +1075,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
             WarehouseActivityLine.SetFilter("Bin Code", '<>%1', '');
         if WarehouseActivityLine.FindFirst() then begin
 
+            IsHandled := false;
 #pragma warning disable AL0432
             OnBeforeWhseActivLineFind_GetNextWhseActivityLine(WarehouseActivityLine, TempBETFNMDEProcess, IsHandled);
 #pragma warning restore AL0432
