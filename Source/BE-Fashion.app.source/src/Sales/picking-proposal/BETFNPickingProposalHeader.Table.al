@@ -147,12 +147,10 @@ table 5232714 "BET FN Picking Proposal Header"
             Caption = 'Selected Filter';
             ToolTip = 'Specifies the Selected Filter.';
         }
-        field(50; "Allocation sequence"; Option)
+        field(50; "Allocation sequence"; Enum "BET FN Allocation Sequence")
         {
             Caption = 'Allocation sequence';
-            OptionCaption = 'Customer and Order sorted by Max Shipment Amount,Order sorted by Priority and Order Date';
-            OptionMembers = "Customer and Order sorted by Max Shipment Amount","Order sorted by Priority and Order Date";
-            ToolTip = 'Specifies the Allocation sequence.';
+            ToolTip = 'Specifies the sequence and prioritization of the documents to allocate.';
             trigger OnValidate()
             var
                 PickingProposalPreselection_LT: Record "BET FN Picking Proposal Presel";
