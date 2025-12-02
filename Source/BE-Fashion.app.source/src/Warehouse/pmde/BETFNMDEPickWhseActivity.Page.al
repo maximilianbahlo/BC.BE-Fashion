@@ -479,10 +479,12 @@ page 5407679 "BET FN MDE Pick Whse Activity"
     begin
         if not TempBETFNMDEProcess."Picking Complete" then
             exit;
-
         Clear(WarehouseActivityHeader);
         Clear(WarehouseActivityLine);
         Clear(BETFNMDEScannedValue);
+        Clear(LastLine_G);
+        Clear(TempBETFNMDEProcess);
+        CurrPage.Close();
     end;
 
     local procedure FillLines()
