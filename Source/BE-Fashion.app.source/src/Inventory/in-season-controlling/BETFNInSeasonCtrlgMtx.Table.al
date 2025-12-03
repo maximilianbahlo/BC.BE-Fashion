@@ -641,6 +641,9 @@ table 5407606 "BET FN In Season Ctrlg Mtx"
         field(302; "Source Code 2"; Code[20])
         {
             Caption = 'Source Code 2';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#46951 Removed - to be obsoleted and a new feild with SourceCode2_P Code[35] should be used';
+            ObsoleteTag = '27.1';
             Editable = false;
         }
         field(303; "Source Code 3"; Code[20])
@@ -648,6 +651,12 @@ table 5407606 "BET FN In Season Ctrlg Mtx"
             Caption = 'Source Code 3';
             Editable = false;
         }
+        field(304; "SourceCode 2"; Code[35])
+        {
+            Caption = 'Source Code 2';
+            Editable = false;
+        }
+
         field(501; "Compression Type"; Option)
         {
             Caption = 'Compression Type';

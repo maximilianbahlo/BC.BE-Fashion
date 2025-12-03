@@ -565,7 +565,7 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
                                     InsertBufferMatrixLine(ControllingMatrix_PT,
                                                            NextLineNo_L, Database::"BET FN Colours Assigned",
                                                            ColoursAssigned_LT."Item No.",
-                                                           CopyStr(ColoursAssigned_LT."Colour Code", 1, 20),
+                                                           ColoursAssigned_LT."Colour Code",
                                                            GetInSeasonPerItemColour_LQ.Year,
                                                            GetInSeasonPerItemColour_LQ.Calendar_Week,
                                                            Summarized_P,
@@ -595,7 +595,7 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
                                     InsertBufferMatrixLine(ControllingMatrix_PT,
                                                            NextLineNo_L, Database::"BET FN Colours Assigned",
                                                            ColoursAssigned_LT."Item No.",
-                                                           CopyStr(ColoursAssigned_LT."Colour Code", 1, 20),
+                                                           ColoursAssigned_LT."Colour Code",
                                                            GetInSeasonPerItemColDESC_LQ.Year,
                                                            GetInSeasonPerItemColDESC_LQ.Calendar_Week,
                                                            Summarized_P,
@@ -1419,12 +1419,12 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         ControllingMatrix_PT.Insert();
     end;
 
-    procedure CallInsertBufferMatrixLine(var ControllingMatrix_PT: Record "BET FN In Season Ctrlg Mtx"; NextLineNo_P: Integer; SourceType_P: Integer; SourceCode1_P: Code[20]; SourceCode2_P: Code[20]; Year_P: Integer; CalenderWeek_P: Integer; Summarized_P: Boolean; LocationFilter_P: Text)
+    procedure CallInsertBufferMatrixLine(var ControllingMatrix_PT: Record "BET FN In Season Ctrlg Mtx"; NextLineNo_P: Integer; SourceType_P: Integer; SourceCode1_P: Code[20]; SourceCode2_P: Code[35]; Year_P: Integer; CalenderWeek_P: Integer; Summarized_P: Boolean; LocationFilter_P: Text)
     begin
         InsertBufferMatrixLine(ControllingMatrix_PT, NextLineNo_P, SourceType_P, SourceCode1_P, SourceCode2_P, Year_P, CalenderWeek_P, Summarized_P, LocationFilter_P);
     end;
 
-    local procedure InsertBufferMatrixLine(var ControllingMatrix_PT: Record "BET FN In Season Ctrlg Mtx"; NextLineNo_P: Integer; SourceType_P: Integer; SourceCode1_P: Code[20]; SourceCode2_P: Code[20]; Year_P: Integer; CalenderWeek_P: Integer; Summarized_P: Boolean; LocationFilter_P: Text)
+    local procedure InsertBufferMatrixLine(var ControllingMatrix_PT: Record "BET FN In Season Ctrlg Mtx"; NextLineNo_P: Integer; SourceType_P: Integer; SourceCode1_P: Code[20]; SourceCode2_P: Code[35]; Year_P: Integer; CalenderWeek_P: Integer; Summarized_P: Boolean; LocationFilter_P: Text)
     var
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
         Item_LT: Record Item;
@@ -1478,7 +1478,7 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
                 begin
                     ControllingMatrix_PT."Source Type" := Database::"BET FN Colours Assigned";
                     ControllingMatrix_PT."Source Code 1" := SourceCode1_P;
-                    ControllingMatrix_PT."Source Code 2" := SourceCode2_P;
+                    ControllingMatrix_PT."SourceCode 2" := SourceCode2_P;
                     Item_LT.Get(SourceCode1_P);
                     ColoursAssigned_LT.Get(SourceCode1_P, SourceCode2_P);
 
@@ -2924,7 +2924,7 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
                 begin
                     ControllingMatrix_PT."Source Type" := Database::"BET FN Colours Assigned";
                     ControllingMatrix_PT."Source Code 1" := ItemNo_P;
-                    ControllingMatrix_PT."Source Code 2" := CopyStr(ColourCode_P, 1, MaxStrLen(ControllingMatrix_PT."Source Code 2"));
+                    ControllingMatrix_PT."SourceCode 2" := ColourCode_P;
                     ControllingMatrix_PT."Item No." := ItemNo_P;
                     ControllingMatrix_PT."Colour Code" := ColourCode_P;
                 end;
