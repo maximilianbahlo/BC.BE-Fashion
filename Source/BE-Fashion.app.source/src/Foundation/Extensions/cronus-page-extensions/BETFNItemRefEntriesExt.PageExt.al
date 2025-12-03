@@ -35,7 +35,7 @@ pageextension 5079312 "BET FN ItemRefEntries Ext" extends "Item Reference Entrie
         {
             group("BET FN &GTIN")
             {
-                Caption = 'GTIN', Locked = true;
+                Caption = 'GTIN';
 
                 action("BET FN Ledger Entries")
                 {

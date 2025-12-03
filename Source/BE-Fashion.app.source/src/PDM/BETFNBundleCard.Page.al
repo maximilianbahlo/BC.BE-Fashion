@@ -969,7 +969,7 @@ page 5079217 "BET FN Bundle Card"
                     action(GTIN)
                     {
                         ApplicationArea = All;
-                        Caption = 'GTIN', Locked = true;
+                        Caption = 'GTIN';
                         ToolTip = 'GTIN', Locked = true;
                         Image = BarCode;
                         RunObject = page "Item References";

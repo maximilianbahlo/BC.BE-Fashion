@@ -49,7 +49,7 @@ tableextension 5232673 "BET FN Transfer Receipt Ln Ext" extends "Transfer Receip
         field(5079221; "BET FN GTIN Code"; Code[50])
         {
             DataClassification = CustomerContent;
-            Caption = 'GTIN', Locked = true;
+            Caption = 'GTIN';
             TableRelation = "Item Reference"."Reference No." where("Reference Type" = const("Item Reference Type"::"BET FN GTIN"));
             ValidateTableRelation = false;
         }

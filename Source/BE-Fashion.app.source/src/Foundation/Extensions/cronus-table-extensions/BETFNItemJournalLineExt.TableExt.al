@@ -123,7 +123,7 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
         field(5079221; "BET FN GTIN Code"; Code[50])
         {
             DataClassification = CustomerContent;
-            Caption = 'GTIN', Locked = true;
+            Caption = 'GTIN';
             TableRelation = if ("Item No." = filter(<> '')) "Item Reference"."Reference No." where("Item No." = field("Item No."), "Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN"));
             ValidateTableRelation = false;
             ToolTip = 'Specifies the GTIN Code.';

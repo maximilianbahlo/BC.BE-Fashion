@@ -60,7 +60,7 @@ tableextension 5232690 "BET FN Regd Whse Actl Ln Ext" extends "Registered Whse. 
         field(5232663; "BET FN GTIN Code"; Code[50])
         {
             DataClassification = CustomerContent;
-            Caption = 'GTIN', Locked = true;
+            Caption = 'GTIN';
             TableRelation = "Item Reference"."Reference No." where("Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN"));
             ValidateTableRelation = false;
             ToolTip = 'Specifies the GTIN Code.';

@@ -225,7 +225,7 @@ table 5079321 "BET FN Label Print Job Line"
         }
         field(26; GTIN; Code[50])
         {
-            Caption = 'GTIN', Locked = true;
+            Caption = 'GTIN';
             TableRelation = "Item Reference"."Reference No." where("Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN"));
             ToolTip = 'Specifies the GTIN';
 

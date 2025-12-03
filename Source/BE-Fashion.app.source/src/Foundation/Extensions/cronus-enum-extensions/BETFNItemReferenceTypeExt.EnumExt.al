@@ -2,7 +2,7 @@ enumextension 5079218 "BET FN ItemReferenceType Ext" extends "Item Reference Typ
 {
     value(5079200; "BET FN GTIN")
     {
-        Caption = 'GTIN', Locked = true;
+        Caption = 'GTIN';
     }
 
     value(5079201; "BET FN Lot GTIN")

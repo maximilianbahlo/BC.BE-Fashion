@@ -55,7 +55,7 @@ tableextension 5407873 "BET FN Posted Assembly Hdr Ext" extends "Posted Assembly
         field(5079206; "BET FN GTIN Code"; Code[50])
         {
             DataClassification = CustomerContent;
-            Caption = 'GTIN', Locked = true;
+            Caption = 'GTIN';
             TableRelation = "Item Reference"."Reference No." where("Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN"),
                                             "Item No." = field("Item No."),
                                             "BET FN Colour" = field("BET FN Colour"),

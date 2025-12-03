@@ -9,7 +9,7 @@ enum 5079356 "BET FN Barcode Scan Source"
     }
     value(1; GTIN)
     {
-        Caption = 'GTIN', Locked = true;
+        Caption = 'GTIN';
     }
     value(2; "Identification Card")
     {

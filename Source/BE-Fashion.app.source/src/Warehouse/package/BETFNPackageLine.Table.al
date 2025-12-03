@@ -51,7 +51,7 @@ table 5079416 "BET FN Package Line"
         }
         field(13; "GTIN Code"; Code[50])
         {
-            Caption = 'GTIN', Locked = true;
+            Caption = 'GTIN';
             TableRelation = "Item Reference"."Reference No." where("Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN"));
             ToolTip = 'Specifies the GTIN Code.';
         }

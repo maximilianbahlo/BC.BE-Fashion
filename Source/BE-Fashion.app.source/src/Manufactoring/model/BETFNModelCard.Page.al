@@ -1226,7 +1226,7 @@ page 5138671 "BET FN Model Card"
                     action(GTIN)
                     {
                         ApplicationArea = All;
-                        Caption = 'GTIN', Locked = true;
+                        Caption = 'GTIN';
                         ToolTip = 'GTIN', Locked = true;
                         Image = BarCode;
                         RunObject = page "Item References";

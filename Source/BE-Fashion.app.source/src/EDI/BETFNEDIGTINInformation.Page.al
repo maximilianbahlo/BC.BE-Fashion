@@ -15,7 +15,7 @@
         {
             field("Code"; Rec."Reference No.")
             {
-                Caption = 'GTIN', Locked = true;
+                Caption = 'GTIN';
                 ToolTip = 'Specifies the GTIN.';
             }
             field("Item No."; Rec."Item No.")

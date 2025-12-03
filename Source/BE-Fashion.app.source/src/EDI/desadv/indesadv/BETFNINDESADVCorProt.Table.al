@@ -43,7 +43,7 @@ table 5079490 "BET FN IN DESADV Cor Prot"
         }
         field(7; GTIN; Code[50])
         {
-            Caption = 'GTIN', Locked = true;
+            Caption = 'GTIN';
             TableRelation = "Item Reference"."Reference No." where("Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN"));
             ToolTip = 'Specifies the GTIN.';
         }

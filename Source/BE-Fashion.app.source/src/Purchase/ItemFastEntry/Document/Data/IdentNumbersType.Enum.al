@@ -23,6 +23,6 @@ enum 5079367 "Ident Numbers Type"
 
     value(3; GTIN)
     {
-        Caption = 'GTIN', Locked = true;
+        Caption = 'GTIN';
     }
 }

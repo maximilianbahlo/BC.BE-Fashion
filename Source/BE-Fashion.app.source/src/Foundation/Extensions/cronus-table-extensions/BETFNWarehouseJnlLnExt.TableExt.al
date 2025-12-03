@@ -49,7 +49,7 @@ tableextension 5232683 "BET FN Warehouse Jnl Ln Ext" extends "Warehouse Journal 
         field(5232663; "BET FN GTIN"; Code[50])
         {
             DataClassification = CustomerContent;
-            Caption = 'GTIN', Locked = true;
+            Caption = 'GTIN';
             ToolTip = 'Specifies the GTIN.';
 
             trigger OnValidate()

@@ -102,7 +102,7 @@ tableextension 5407842 "BET FN Assembly Line Ext" extends "Assembly Line"
         field(5079206; "BET FN GTIN Code"; Code[50])
         {
             DataClassification = CustomerContent;
-            Caption = 'GTIN', Locked = true;
+            Caption = 'GTIN';
             TableRelation = "Item Reference"."Reference No." where(
                                             "Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN"),
                                             "Item No." = field("No."),

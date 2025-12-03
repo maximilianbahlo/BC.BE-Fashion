@@ -151,7 +151,7 @@ table 5407724 "BET FN IN SLSRPT Statistic Ent"
         }
         field(37; GTIN; Code[50])
         {
-            Caption = 'GTIN', Locked = true;
+            Caption = 'GTIN';
             TableRelation = "Item Reference"."Reference No." where("Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN"));
             ToolTip = 'Specifies the value of the GTIN field.';
         }

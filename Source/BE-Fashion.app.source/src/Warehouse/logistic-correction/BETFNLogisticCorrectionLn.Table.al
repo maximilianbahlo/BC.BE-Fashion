@@ -214,7 +214,7 @@ table 5407654 "BET FN Logistic Correction Ln"
         }
         field(28; "GTIN Code"; Code[50])
         {
-            Caption = 'GTIN', Locked = true;
+            Caption = 'GTIN';
             TableRelation = if ("Item No." = filter(<> ''), "Variant Code" = filter(= '')) "Item Reference"."Reference No." where("Item No." = field("Item No."), "Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN"))
             else if ("Item No." = filter(<> ''), "Variant Code" = filter(<> '')) "Item Reference"."Reference No." where("Item No." = field("Item No."), "Variant Code" = field("Variant Code"), "Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN"));
 

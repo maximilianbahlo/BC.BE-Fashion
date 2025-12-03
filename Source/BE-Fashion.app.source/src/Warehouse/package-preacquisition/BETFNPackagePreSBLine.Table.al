@@ -66,7 +66,7 @@ table 5581072 "BET FN Package Pre. S. B. Line"
 
         field(10; "GTIN Code"; Code[50])
         {
-            Caption = 'GTIN', Locked = true;
+            Caption = 'GTIN';
             TableRelation = "Item Reference"."Reference No." where("Item No." = field("Item No."), "Variant Code" = field("Variant Code"), "Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN"));
             ToolTip = 'Specifies the GTIN Code of the scanned item.';
         }

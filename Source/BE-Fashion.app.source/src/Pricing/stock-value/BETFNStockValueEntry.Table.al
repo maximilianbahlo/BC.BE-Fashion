@@ -162,7 +162,7 @@ table 5232589 "BET FN Stock Value Entry"
         }
         field(34; "GTIN Code"; Code[50])
         {
-            Caption = 'GTIN', Locked = true;
+            Caption = 'GTIN';
             TableRelation = "Item Reference"."Reference No." where("Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN"));
             ValidateTableRelation = false;
             ToolTip = 'Specifies the GTIN Code.';

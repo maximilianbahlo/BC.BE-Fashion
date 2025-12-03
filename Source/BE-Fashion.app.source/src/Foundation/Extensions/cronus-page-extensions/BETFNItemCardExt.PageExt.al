@@ -686,7 +686,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
             action("BET FN GTIN")
             {
                 ApplicationArea = All;
-                Caption = 'GTIN', Locked = true;
+                Caption = 'GTIN';
                 ToolTip = 'GTIN', Locked = true;
                 Image = BarCode;
                 RunObject = page "Item Reference List";

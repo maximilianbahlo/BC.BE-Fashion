@@ -60,7 +60,7 @@ tableextension 5079298 "BET FN Posted Whse Shpt Ln Ext" extends "Posted Whse. Sh
         field(5079221; "BET FN GTIN Code"; Code[50])
         {
             DataClassification = CustomerContent;
-            Caption = 'GTIN', Locked = true;
+            Caption = 'GTIN';
             TableRelation = "Item Reference"."Reference No." where("Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN"),
                                             "Item No." = field("Item No."),
                                             "BET FN Colour" = field("BET FN Colour"),
@@ -182,7 +182,7 @@ tableextension 5079298 "BET FN Posted Whse Shpt Ln Ext" extends "Posted Whse. Sh
 
     keys
     {
-        key("BET FN Key1"; "Source No.","Source Type", "Source Subtype", "Source Line No.")
+        key("BET FN Key1"; "Source No.", "Source Type", "Source Subtype", "Source Line No.")
         {
             IncludedFields = Quantity;
         }

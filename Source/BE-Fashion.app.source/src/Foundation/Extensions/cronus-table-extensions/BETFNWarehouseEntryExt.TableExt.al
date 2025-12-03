@@ -37,7 +37,7 @@ tableextension 5232684 "BET FN Warehouse Entry Ext" extends "Warehouse Entry"
         {
 
             CalcFormula = lookup("Item Reference"."Reference No." where("Item No." = field("Item No."), "Variant Code" = field("Variant Code"), "Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN")));
-            Caption = 'GTIN', Locked = true;
+            Caption = 'GTIN';
             Editable = false;
             FieldClass = FlowField;
         }

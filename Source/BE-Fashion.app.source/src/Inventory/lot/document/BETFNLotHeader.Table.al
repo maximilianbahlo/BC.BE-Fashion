@@ -214,7 +214,7 @@ table 5079211 "BET FN Lot Header"
         }
         field(22; "GTIN Code"; Code[50])
         {
-            Caption = 'GTIN', Locked = true;
+            Caption = 'GTIN';
             TableRelation = "Item Reference"."Reference No." where("Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN"));
             ToolTip = 'Specifies the GTIN Code.';
             trigger OnValidate()

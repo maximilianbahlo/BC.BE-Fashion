@@ -849,7 +849,7 @@ page 5138689 "BET FN Model List"
                     }
                     action(GTIN)
                     {
-                        Caption = 'GTIN', Locked = true;
+                        Caption = 'GTIN';
                         ToolTip = 'GTIN', Locked = true;
                         Image = BarCode;
                         RunObject = page "Item References";

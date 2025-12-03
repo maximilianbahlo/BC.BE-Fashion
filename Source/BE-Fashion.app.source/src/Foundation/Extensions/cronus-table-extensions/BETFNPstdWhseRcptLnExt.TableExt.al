@@ -64,7 +64,7 @@ tableextension 5407876 "BET FN Pstd Whse Rcpt Ln Ext" extends "Posted Whse. Rece
         field(5079221; "BET FN GTIN Code"; Code[50])
         {
             DataClassification = CustomerContent;
-            Caption = 'GTIN', Locked = true;
+            Caption = 'GTIN';
             TableRelation = "Item Reference"."Reference No." where("Item No." = field("Item No."),
                                             "BET FN Colour" = field("BET FN Colour"),
                                             "BET FN Size Run" = field("BET FN Size Run"),

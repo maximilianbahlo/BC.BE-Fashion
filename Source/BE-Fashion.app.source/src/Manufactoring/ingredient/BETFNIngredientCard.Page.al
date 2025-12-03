@@ -843,7 +843,7 @@ page 5138672 "BET FN Ingredient Card"
                     action(GTIN)
                     {
                         ApplicationArea = All;
-                        Caption = 'GTIN', Locked = true;
+                        Caption = 'GTIN';
                         ToolTip = 'GTIN', Locked = true;
                         Image = BarCode;
                         RunObject = page "Item References";

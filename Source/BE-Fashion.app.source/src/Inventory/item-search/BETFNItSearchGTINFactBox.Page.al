@@ -1,7 +1,7 @@
 ﻿page 5407852 "BET FN It. Search GTIN FactBox"
 {
 
-    Caption = 'GTIN', Locked = true;
+    Caption = 'GTIN';
     PageType = ListPart;
     SourceTable = "Item Reference";
     ApplicationArea = All;
