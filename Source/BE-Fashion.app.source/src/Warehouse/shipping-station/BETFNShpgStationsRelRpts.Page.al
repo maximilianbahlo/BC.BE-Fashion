@@ -25,8 +25,9 @@ page 5407638 "BET FN Shpg Stations Rel Rpts"
                 field("Report Caption"; Rec."Report Caption")
                 {
                 }
-                field("Printer Name"; Rec."Printer Name")
+                field("Printer Name"; Rec.Printer)
                 {
+                    LookupPageId = Printers;
                 }
 
             }

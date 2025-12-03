@@ -99,7 +99,7 @@
                 PrinterSelectionTable.Init();
                 PrinterSelectionTable."User ID" := CopyStr(UserId, 1, MaxStrLen(PrinterSelectionTable."User ID"));
                 PrinterSelectionTable."Report ID" := ShippingStationsRelatedReports."Report ID";
-                PrinterSelectionTable."Printer Name" := ShippingStationsRelatedReports."Printer Name";
+                PrinterSelectionTable."Printer Name" := ShippingStationsRelatedReports.Printer;
                 OnBeforeInsertPrinterSelection(PrinterSelectionTable, ShippingStationCode, ShippingStationsRelatedReports);
                 PrinterSelectionTable.Insert();
             until ShippingStationsRelatedReports.Next() = 0;

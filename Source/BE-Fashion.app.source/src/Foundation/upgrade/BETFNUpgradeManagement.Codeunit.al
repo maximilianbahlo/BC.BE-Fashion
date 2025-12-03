@@ -134,7 +134,8 @@
                               tabledata "Warehouse Entry" = m,
                               tabledata "Warehouse Journal Line" = r,
                               tabledata "Warehouse Receipt Line" = r,
-                              tabledata "Warehouse Shipment Line" = r;
+                              tabledata "Warehouse Shipment Line" = r,
+                              tabledata "BET FN Shpg Stations Rel Rpt" = rm;
 
     trigger OnUpgradePerCompany()
     var
@@ -483,6 +484,11 @@
         if not UpgradeTagMgt.HasUpgradeTag(GetOrderCorrSubstItemDescrTag()) then begin
             UpgradeOrderCorrSubstItemDescr();
             UpgradeTagMgt.SetUpgradeTag(GetOrderCorrSubstItemDescrTag());
+        end;
+        // Copy Printers in BET FN Shpg Stations Rel Rpt
+        if not UpgradeTagMgt.HasUpgradeTag(GetCopyPrintersBETFNShippingStationsRelRptTag()) then begin
+            CopyPrinterFromPrinterNameBETFNShpgStationsRelRpt();
+            UpgradeTagMgt.SetUpgradeTag(GetCopyPrintersBETFNShippingStationsRelRptTag());
         end;
     end;
 
@@ -3004,6 +3010,25 @@
     end;
     #endregion Upgrade BET FN Lot
 
+    #region Copy Printers in BET FN Shipping Stations Rel Rpt
+    local procedure GetCopyPrintersBETFNShippingStationsRelRptTag(): Code[250]
+    begin
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('Be-Fashion-43304-CopyPrintersBETFNShippingStationsRelRptTag-20251203');
+    end;
+
+    local procedure CopyPrinterFromPrinterNameBETFNShpgStationsRelRpt()
+    var
+        BETFNShpgStationsRelRpt: Record "BET FN Shpg Stations Rel Rpt";
+        dt: DataTransfer;
+    begin
+        dt.SetTables(Database::"BET FN Shpg Stations Rel Rpt", Database::"BET FN Shpg Stations Rel Rpt");
+        dt.AddFieldValue(BETFNShpgStationsRelRpt.FieldNo("Printer Name"), BETFNShpgStationsRelRpt.FieldNo(Printer));
+        dt.CopyFields();
+
+    end;
+    #endregion Copy Printers in BET FN Shipping Stations Rel Rpt
+
     // Register the new upgrade tag for new companies when they are created.
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Upgrade Tag", OnGetPerCompanyUpgradeTags, '', false, false)]
     local procedure OnGetPerCompanyTags(var PerCompanyUpgradeTags: List of [Code[250]])
@@ -3061,5 +3086,6 @@
         PerCompanyUpgradeTags.Add(GetUpgradeBETFNLotTag());
         PerCompanyUpgradeTags.Add(GetUpgradeFreightListHeaderShipToContactTag());
         PerCompanyUpgradeTags.Add(GetOrderCorrSubstItemDescrTag());
+        PerCompanyUpgradeTags.Add(GetCopyPrintersBETFNShippingStationsRelRptTag());
     end;
 }

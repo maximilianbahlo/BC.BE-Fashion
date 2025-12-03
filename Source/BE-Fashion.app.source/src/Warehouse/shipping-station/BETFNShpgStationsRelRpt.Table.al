@@ -44,6 +44,17 @@ table 5079421 "BET FN Shpg Stations Rel Rpt"
             Caption = 'Printer Name';
             DataClassification = CustomerContent;
             ToolTip = 'Specifies the selected printer', Comment = '%';
+            ObsoleteState = Pending;
+            ObsoleteTag = '27.1';
+            ObsoleteReason = '#43304 replaced by Printer [250]. Move to the new field immedialely.';
+
+        }
+        field(6; Printer; Text[250])
+        {
+            Caption = 'Printer Name';
+            TableRelation = Printer.ID;
+            DataClassification = CustomerContent;
+            ToolTip = 'Specifies the selected printer', Comment = '%';
 
         }
     }
