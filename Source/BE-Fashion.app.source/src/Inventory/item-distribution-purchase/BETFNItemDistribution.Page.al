@@ -167,6 +167,8 @@ page 5079310 "BET FN Item Distribution"
                     begin
                         Clear(ItemDistributionMgt_GC);
 
+                        Rec.TestField(Stored, false);
+
                         case Rec."Distribution Option" of
                             Rec."Distribution Option"::Ranking:
                                 ItemDistributionMgt_GC.DistributeQty(Rec);
