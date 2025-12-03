@@ -487,6 +487,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
 
         PickingProposalLine_LT.SetRange("To Process", true);
         PickingProposalLine_LT.SetFilter(Quantity, '<>%1', 0);
+        OnCreateWhseShipmentsOnBeforeFindPickPropLines(PickingProposalLine_LT, PickingProposalHeader_PT, PickingProposalAggregation_PT);
         if PickingProposalLine_LT.FindSet(true) then begin
             Window_L.Open(CreatingWhseShipmentsLbl + ' ' + WindowText_L + '\@1@@@@@@@@@@@@@@@@@@@@');
             Count_L := PickingProposalLine_LT.Count();
@@ -2490,6 +2491,11 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnCreatePreselectionElseCase_PreSelection(var PickingProposalHeader_PT: Record "BET FN Picking Proposal Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateWhseShipmentsOnBeforeFindPickPropLines(var PickingProposalLine_LT: Record "BET FN Picking Proposal Line"; var PickingProposalHeader_PT: Record "BET FN Picking Proposal Header"; PickingProposalAggregation_PT: Record "BET FN Picking Proposal Agg")
     begin
     end;
 }
