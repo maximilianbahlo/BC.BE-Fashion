@@ -384,8 +384,13 @@ codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
     var
         WarehouseShipmentHeader: Record "Warehouse Shipment Header";
         ConfirmManagement: Codeunit "Confirm Management";
+        IsHandled: Boolean;
         UpdateWhseShipAddrQst: Label 'Update ship-to address fields on %1 warehouse shipment(s)?.', Comment = '%1, %2';
     begin
+        OnBeforeUpdateWarehouseShipmentAddress(SalesHeader, FieldNumber, IsHandled);
+        if IsHandled then
+            exit;
+
         WarehouseShipmentHeader.Reset();
         WarehouseShipmentHeader.SetCurrentKey("BET FN Source Type", "BET FN Source Subtype", "BET FN Source No");
         WarehouseShipmentHeader.SetRange("BET FN Source Document", WarehouseShipmentHeader."BET FN Source Document"::"Sales Order");
@@ -437,6 +442,11 @@ codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
     #region Events
     [IntegrationEvent(false, false)]
     local procedure OnAfterFillWhseShpmtHeaderFields_FN(var WhseShpmtHeader: Record "Warehouse Shipment Header"; SalesLine: Record "Sales Line"; SalesHeader: Record "Sales Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeUpdateWarehouseShipmentAddress(SalesHeader: Record "Sales Header"; FieldNumber: Integer; var IsHandled: Boolean)
     begin
     end;
     #endregion Events
