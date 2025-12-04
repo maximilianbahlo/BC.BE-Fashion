@@ -743,6 +743,7 @@ page 5079200 "BET FN Fashion Setup"
 
                 group("Currency planning")
                 {
+                    Caption = 'Currency planning';
                     field("Letter of Credits"; Rec."Letter of Credits")
                     {
                     }
