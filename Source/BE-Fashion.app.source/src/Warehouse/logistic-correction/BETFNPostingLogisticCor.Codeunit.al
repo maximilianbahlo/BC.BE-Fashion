@@ -13,7 +13,8 @@ codeunit 5407654 "BET FN Posting Logistic Cor"
                       tabledata "BET FN Posted Logistic Cor Ln" = ri,
                       tabledata "Item Journal Line" = r,
                       tabledata "Item" = r,
-                      tabledata "User Setup" = r;
+                      tabledata "User Setup" = r,
+                      tabledata "Location" = r;
 
     procedure PostCorrectionDoc(var LogisticCorrectionHeader: Record "BET FN Logistic Correction Hdr")
     var
@@ -119,6 +120,8 @@ codeunit 5407654 "BET FN Posting Logistic Cor"
 
                 Clear(ItemJnlPostLine);
                 ItemJnlPostLine.Run(ItemJournalLine);
+
+                PostWarehouseJournalLine(ItemJournalLine);
 
                 CreatePostedLines(PostedLogCorrectionHeader_LT, LogisticCorrectionLine);
 
@@ -285,6 +288,46 @@ codeunit 5407654 "BET FN Posting Logistic Cor"
         LogisticCorrectionLine_LT.SetRange("Document No.", LogisticCorrectionHeader_PT."No.");
         if not LogisticCorrectionLine_LT.IsEmpty() then
             LogisticCorrectionLine_LT.DeleteAll();
+    end;
+
+    local procedure PostWarehouseJournalLine(ItemJournalLine: Record "Item Journal Line")
+    var
+        Location: Record Location;
+        TempWhseJnlLine: Record "Warehouse Journal Line" temporary;
+        WhseJnlLine: Record "Warehouse Journal Line";
+        TempTrackingSpecification: Record "Tracking Specification" temporary;
+        WMSMgmt: Codeunit "WMS Management";
+        ItemTrackingMgt: Codeunit "Item Tracking Management";
+        BETFNWhseGoodDataMgt: Codeunit "BET FN Whse Good Data Mgt";
+        ItemJnlTemplateType: Enum "Item Journal Template Type";
+        ToTransfer: Boolean;
+        IsHandled: Boolean;
+        WhseJnlLineNotRegisteredErr: Label 'Warehouse Journal Line not registered after posting Item Journal Line %1', Comment = '%1';
+    begin
+        if not Location.Get(ItemJournalLine."Location Code") then
+            exit;
+
+        if not Location."Bin Mandatory" then
+            exit;
+
+        if not Location."Directed Put-away and Pick" then
+            exit;
+
+        ItemJournalLine.TestField("Bin Code");
+        ItemJnlTemplateType := ItemJnlTemplateType::Item;
+        ToTransfer := false;
+
+        if not WMSMgmt.CreateWhseJnlLine(ItemJournalLine, ItemJnlTemplateType.AsInteger(), WhseJnlLine, ToTransfer) then
+            exit;
+
+        ItemTrackingMgt.SplitWhseJnlLine(WhseJnlLine, TempWhseJnlLine, TempTrackingSpecification, ToTransfer);
+        if TempWhseJnlLine.FindSet() then
+            repeat
+                WMSMgmt.CheckWhseJnlLine(TempWhseJnlLine, 1, 0, ToTransfer);
+                BETFNWhseGoodDataMgt.RegWhseJnlLineAfterPostItemJnlLine(ItemJournalLine, TempWhseJnlLine, IsHandled);
+                if not IsHandled then
+                    Error(WhseJnlLineNotRegisteredErr, ItemJournalLine."Line No.");
+            until TempWhseJnlLine.Next() = 0;
     end;
 
     [IntegrationEvent(false, false)]
