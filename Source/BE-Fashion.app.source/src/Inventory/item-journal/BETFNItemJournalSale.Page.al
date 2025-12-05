@@ -12,8 +12,11 @@ page 5079404 "BET FN Item Journal Sale"
     PageType = Worksheet;
     SaveValues = true;
     SourceTable = "Item Journal Line";
-    UsageCategory = Tasks;
+    UsageCategory = None;
     Extensible = true;
+    ObsoleteState = Pending;
+    ObsoleteReason = '#47125 Pending removal - Use standard page Item Journal (40, Worksheet) (will be removed on version 30.0)';
+    ObsoleteTag = '27.1';
 
     layout
     {
