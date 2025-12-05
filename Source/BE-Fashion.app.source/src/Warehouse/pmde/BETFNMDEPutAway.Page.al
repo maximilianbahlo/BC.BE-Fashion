@@ -108,7 +108,7 @@ page 5407676 "BET FN MDE Put Away"
             }
             field(LastScanText; TempBETFNMDEProcess."Last Scan Text")
             {
-                Caption = 'Last Scan (EAN | Quantity | Bin)';
+                Caption = 'Last Scan (GTIN | Quantity | Bin)';
                 Editable = false;
             }
             field(LastScanValue; TempBETFNMDEProcess."Last Item Description Scanned")
