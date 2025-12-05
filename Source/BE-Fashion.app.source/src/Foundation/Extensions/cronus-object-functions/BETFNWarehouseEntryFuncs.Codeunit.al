@@ -121,7 +121,7 @@ codeunit 5138667 "BET FN Warehouse Entry Funcs"
         BinContent."BET FN Item Category Code" := WarehouseEntry."BET FN Item Category Code";
         Item_LT.Get(BinContent."Item No.");
         BinContent."BET FN Item Description" := Item_LT.Description;
-        BinContent."BET FN Item No 2" := WarehouseEntry."BET FN Item No 2";
+        BinContent."BET FN Item No 2" := Item_LT."No. 2";
         BinContent."BET FN Registering Date" := WarehouseEntry."Registering Date";
 
         // Wenn keine gesteuerte Einlagerung, dann soll der BinContent nicht pauschal auf fixed gesetzt werden
