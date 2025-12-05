@@ -332,7 +332,9 @@ codeunit 5079252 "BET FN Price Mgt"
             PriceManagementDate_LT."Document No." := PriceMgtDetailLine_PT."Document No.";
             PriceManagementDate_LT.Insert();
         end else
-            if (PriceMgtDetailLine_PT."Document No." <> PriceManagementDate_LT."Document No.") then begin
+            if (PriceMgtDetailLine_PT."Document No." <> PriceManagementDate_LT."Document No.")
+              and (PriceMgtDetailLine_PT."New Gross Sales Price (LCY)" <> PriceManagementDate_LT."New Gross Sales Price (LCY)")
+            then begin
                 NewEntryNo_L := PriceManagementDate_LT."Entry No." + 1;
 
                 PriceManagementDate_LT.Init();

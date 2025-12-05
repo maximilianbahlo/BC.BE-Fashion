@@ -137,7 +137,7 @@ codeunit 5079251 "BET FN Posting Price Mgt"
                     until ItemLedgerEntry_LT.Next() = 0;
 
                 PriceMgtDetailLine_LT.Modify();
-
+                BETFNPriceMgt.UpdateStatisticTable(PriceMgtDetailLine_LT);
                 CreatePostedDetailLines(PstdPriceManagement_LT, PriceMgtDetailLine_LT);
 
                 if GuiAllowed() then
