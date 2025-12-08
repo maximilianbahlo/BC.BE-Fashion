@@ -262,6 +262,7 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Whole Discount %';
+            Editable = false;
             DecimalPlaces = 1 : 5;
             ToolTip = 'Specifies the Whole Discount %.';
             trigger OnValidate()

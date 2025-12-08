@@ -373,6 +373,8 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
                 ObsoleteReason = '#21730 Action will be removed in the Future because Action exists in the Base Application';
                 ObsoleteTag = '25.2';
                 Image = SelectItemSubstitution;
+                Visible = false;
+                Enabled = false;
 
                 trigger OnAction()
                 begin
