@@ -84,10 +84,10 @@ codeunit 5407507 "BET FN General Scan Mgt"
         WhsShipLine_LT: Record "Warehouse Shipment Line";
         DecimalBuffer_L: Decimal;
         MaxQtyForWhsShipLine_L: Decimal;
-        EanDoesNotExistErr: Label 'EAN %1 does not exist.', Comment = '%1';
-        EanDoesNotExistInWhsShipmentErr: Label 'EAN %1 does not exist in whs. shipment %2.', Comment = '%1 %2';
+        EanDoesNotExistErr: Label 'GTIN %1 does not exist.', Comment = '%1';
+        EanDoesNotExistInWhsShipmentErr: Label 'GTIN %1 does not exist in whs. shipment %2.', Comment = '%1 %2';
         QuantityLessThanOneErr: Label 'Quantity is less than 1.', Comment = '%1';
-        ScanValueTooHighErr: Label 'Scannmenge um %1 Einheiten zu hoch.', Comment = '%1';
+        ScanValueTooHighErr: Label 'The scanned quantity exceeds the expected amount by %1 units.', Comment = '%1';
         WhsShipmentDoesNotExistErr: Label 'Whs.Shipment %1 does not exist.', Comment = '%1';
     begin
         PackageHeader_PT.TestField("No.");
@@ -265,11 +265,11 @@ codeunit 5407507 "BET FN General Scan Mgt"
         WhsShipHeader_LT: Record "Warehouse Shipment Header";
         DecimalBuffer_L: Decimal;
         MaxQtyForWhsShipLine_L: Decimal;
-        EANDoesNotExistErr: Label 'EAN %1 does not exits.', Comment = '%1';
-        EANDoesNotExistInWHSShipmentErr: Label 'EAN %1 does not exits in whs. shipment %2.', Comment = '%1 %2';
+        EANDoesNotExistErr: Label 'GTIN %1 does not exist.', Comment = '%1';
+        EANDoesNotExistInWHSShipmentErr: Label 'GTIN %1 does not exist in whs. shipment %2.', Comment = '%1 %2';
         QuantityZeroErr: Label 'Quantity is less than 1.';
-        ScanQtyTooHighErr: Label 'Scannmenge um %1 Einheiten zu hoch.', Comment = '%1';
-        WHSShipmentDoesNotExistErr: Label 'Whs.Shipment %1 does not exits.', Comment = '%1';
+        ScanQtyTooHighErr: Label 'The scanned quantity exceeds the expected amount by %1 units.', Comment = '%1';
+        WHSShipmentDoesNotExistErr: Label 'Whs.Shipment %1 does not exist.', Comment = '%1';
     begin
         PackageHeader_PT.TestField("No.");
         PackageHeader_PT.TestField("Shipment No.");
@@ -334,10 +334,10 @@ codeunit 5407507 "BET FN General Scan Mgt"
         WhsShipHeader_LT: Record "Warehouse Shipment Header";
         DecimalBuffer_L: Decimal;
         MaxQtyForWhsShipLine_L: Decimal;
-        EANDoesNotExistInWHSShipmentErr: Label 'EAN %1 does not exits in whs. shipment %2.', Comment = '%1 %2';
+        EANDoesNotExistInWHSShipmentErr: Label 'GTIN %1 does not exist in whs. shipment %2.', Comment = '%1 %2';
         QuantityZeroErr: Label 'Quantity is less than 1.';
-        ScanQtyTooHighErr: Label 'Scannmenge um %1 Einheiten zu hoch.', Comment = '%1';
-        WHSShipmentDoesNotExistErr: Label 'Whs.Shipment %1 does not exits.', Comment = '%1';
+        ScanQtyTooHighErr: Label 'The scanned quantity exceeds the expected amount by %1 units.', Comment = '%1';
+        WHSShipmentDoesNotExistErr: Label 'Whs.Shipment %1 does not exist.', Comment = '%1';
     begin
         PackageHeader_PT.TestField("No.");
         PackageHeader_PT.TestField("Shipment No.");
@@ -388,10 +388,10 @@ codeunit 5407507 "BET FN General Scan Mgt"
         WhsShipHeader_LT: Record "Warehouse Shipment Header";
         DecimalBuffer_L: Decimal;
         MaxQtyForWhsShipLine_L: Decimal;
-        EANDoesNotExistInWHSShipmentErr: Label 'Identno. %1 does not exits in whs. shipment %2.', Comment = '%1 %2';
+        EANDoesNotExistInWHSShipmentErr: Label 'Ident no. %1 does not exist in whs. shipment %2.', Comment = '%1 %2';
         QuantityZeroErr: Label 'Quantity is less than 1.';
-        ScanQtyTooHighErr: Label 'Scannmenge um %1 Einheiten zu hoch.', Comment = '%1';
-        WHSShipmentDoesNotExistErr: Label 'Whs.Shipment %1 does not exits.', Comment = '%1';
+        ScanQtyTooHighErr: Label 'The scanned quantity exceeds the expected amount by %1 units.', Comment = '%1';
+        WHSShipmentDoesNotExistErr: Label 'Whs.Shipment %1 does not exist.', Comment = '%1';
     begin
         PackageHeader_PT.TestField("No.");
         PackageHeader_PT.TestField("Shipment No.");

@@ -86,7 +86,7 @@ page 5407679 "BET FN MDE Pick Whse Activity"
             }
             field("Next Scan (Bin | Quantity | EAN)"; TempBETFNMDEProcess."Next Bin Description For Pick" + ' | ' + Format(TempBETFNMDEProcess."Next Quantity For Pick") + 'x | ' + TempBETFNMDEProcess."Next EAN For Pick")
             {
-                Caption = 'Next Scan (Bin | Quantity | EAN)';
+                Caption = 'Next Scan (Bin | Quantity | GTIN)';
                 Editable = false;
                 ToolTip = 'Specifies the next value to scan.';
             }
@@ -103,7 +103,7 @@ page 5407679 "BET FN MDE Pick Whse Activity"
             }
             field(LastScanText; TempBETFNMDEProcess."Last Scan Text")
             {
-                Caption = 'Last Scan (Bin | Quantity | EAN)';
+                Caption = 'Last Scan (Bin | Quantity | GTIN)';
                 Editable = false;
             }
             field(LastLine_G; LastLine_G)
