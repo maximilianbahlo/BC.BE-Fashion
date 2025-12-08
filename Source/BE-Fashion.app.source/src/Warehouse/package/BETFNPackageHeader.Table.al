@@ -451,7 +451,7 @@ table 5079415 "BET FN Package Header"
         field(5407570; "Warehouse Activity No."; Code[20])
         {
             Caption = 'Warehouse Activity No.';
-            TableRelation = "Warehouse Activity Header";
+            TableRelation = "Warehouse Activity Header"."No.";
             ToolTip = 'Specifies the Warehouse Activity No.';
         }
         field(5407571; "Is Picking Container"; Boolean)
