@@ -44,9 +44,17 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         xSizeRun_L: Code[10];
         xNo_L: Code[20];
         xColour_L: Code[35];
+        IsHandled: Boolean;
     begin
         PurchHead_PT.TestField("Document Type", PurchHead_PT."Document Type"::Order);
         PurchHead_PT.TestField(Status, PurchHead_PT.Status::Released);
+
+        IsHandled := false;
+
+        this.OnBeforeCreateDistribHeaderFromPurchOrder(PurchHead_PT, IsHandled);
+
+        if IsHandled then
+            exit;
 
         Clear(xNo_L);
         Clear(xLocation_L);
@@ -1985,6 +1993,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         NewOrderNo_L: Code[20];
         QtyToDistribute_L: Decimal;
         i: Integer;
+        IsHandled: Boolean;
         DistributionTypeHasToBePurchaseErr: Label 'Distribution Typ have to be Purchase to create Direct Shipment Orders.';
         DistributionWasStoredMsg: Label 'Distribution was stored.';
         InputFinishedQst: Label 'Input finished ?';
@@ -2104,18 +2113,23 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                 DistribLinePurch_LT.Modify();
             until DistribLinePurch_LT.Next() = 0;
 
-        SourcePurchHead_LT.ReadIsolation := SourcePurchHead_LT.ReadIsolation::UpdLock;
-        SourcePurchHead_LT.Get(SourcePurchHead_LT."Document Type", SourcePurchHead_LT."No.");
-        SourcePurchHead_LT."BET FN Attached To Order" := SourcePurchHead_LT."No.";
-        SourcePurchHead_LT.Modify();
+        IsHandled := false;
+        this.OnStorePurchaseDistribution_BeforeModifySourcePurchaseOrder(DistributionHeader_PT, SourcePurchHead_LT, IsHandled);
 
-        SourceOrderLine_LT.Reset();
-        SourceOrderLine_LT.SetCurrentKey("Document Type", "Document No.", Type);
-        SourceOrderLine_LT.SetRange("Document Type", SourcePurchHead_LT."Document Type");
-        SourceOrderLine_LT.SetRange("Document No.", SourcePurchHead_LT."No.");
-        if not SourceOrderLine_LT.IsEmpty() then begin
-            SourceOrderLine_LT.FindSet(true);
-            SourceOrderLine_LT.ModifyAll("BET FN Attached To Order No", SourcePurchHead_LT."No.");
+        if not IsHandled then begin
+            SourcePurchHead_LT.ReadIsolation := SourcePurchHead_LT.ReadIsolation::UpdLock;
+            SourcePurchHead_LT.Get(SourcePurchHead_LT."Document Type", SourcePurchHead_LT."No.");
+            SourcePurchHead_LT."BET FN Attached To Order" := SourcePurchHead_LT."No.";
+            SourcePurchHead_LT.Modify();
+
+            SourceOrderLine_LT.Reset();
+            SourceOrderLine_LT.SetCurrentKey("Document Type", "Document No.", Type);
+            SourceOrderLine_LT.SetRange("Document Type", SourcePurchHead_LT."Document Type");
+            SourceOrderLine_LT.SetRange("Document No.", SourcePurchHead_LT."No.");
+            if not SourceOrderLine_LT.IsEmpty() then begin
+                SourceOrderLine_LT.FindSet(true);
+                SourceOrderLine_LT.ModifyAll("BET FN Attached To Order No", SourcePurchHead_LT."No.");
+            end;
         end;
 
         DistributionHeader_PT.Stored := true;
@@ -2805,6 +2819,16 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckErrorCheckOpenItemDistribution(var PurchaseHeader: Record "Purchase Header"; var BETFNDistributionHdrPurch: Record "BET FN Distribution Hdr Purch"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateDistribHeaderFromPurchOrder(PurchaseHeader: Record "Purchase Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnStorePurchaseDistribution_BeforeModifySourcePurchaseOrder(var BETFNDistributionHdrPurch: Record "BET FN Distribution Hdr Purch"; var SourcePurchaseHeader: Record "Purchase Header"; var IsHandled: Boolean)
     begin
     end;
 }
