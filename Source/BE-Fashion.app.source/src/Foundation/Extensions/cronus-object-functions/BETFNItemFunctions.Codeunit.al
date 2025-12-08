@@ -207,7 +207,7 @@ codeunit 5079410 "BET FN Item Functions"
                 end;
             until ItemVariant.Next() = 0
         else
-            if Item."BET FN Identification Nos Type" = Item."BET FN Identification Nos Type"::Default then begin
+            if Item."BET FN Ident Nos Type Enum" = Item."BET FN Ident Nos Type Enum"::Default then begin
                 BETFNEAN2.Reset();
                 BETFNEAN2.SetCurrentKey("Item No.", "Variant Code");
                 BETFNEAN2.SetRange("Item No.", Item."No.");
@@ -288,7 +288,7 @@ codeunit 5079410 "BET FN Item Functions"
                 end;
             until ItemVariant.Next() = 0
         else
-            if Item."BET FN Identification Nos Type" = Item."BET FN Identification Nos Type"::Default then begin
+            if Item."BET FN Ident Nos Type Enum" = Item."BET FN Ident Nos Type Enum"::Default then begin
                 ItemReference2.Reset();
                 ItemReference2.SetCurrentKey("Item No.", "Variant Code");
                 ItemReference2.SetRange("Item No.", Item."No.");
@@ -459,21 +459,21 @@ codeunit 5079410 "BET FN Item Functions"
         ItemLedgerEntry.SetRange("Item No.", Item."No.");
         ItemLedgerEntry.SetRange(Open, true);
         if not ItemLedgerEntry.IsEmpty() then begin
-            if (Item."BET FN Identification Nos Type" <> xItem."BET FN Identification Nos Type") and
-               ((xItem."BET FN Identification Nos Type" = xItem."BET FN Identification Nos Type"::Default) or
-               (xItem."BET FN Identification Nos Type" = xItem."BET FN Identification Nos Type"::EAN))
+            if (Item."BET FN Ident Nos Type Enum" <> xItem."BET FN Ident Nos Type Enum") and
+               ((xItem."BET FN Ident Nos Type Enum" = xItem."BET FN Ident Nos Type Enum"::Default) or
+               (xItem."BET FN Ident Nos Type Enum" = xItem."BET FN Ident Nos Type Enum"::GTIN))
             then
-                Error(OpenEntriesExistForItemErr, Item."No.", xItem."BET FN Identification Nos Type");
-            if ((xItem."BET FN Identification Nos Type" = xItem."BET FN Identification Nos Type"::"Group Ident") or
-                (xItem."BET FN Identification Nos Type" = xItem."BET FN Identification Nos Type"::"Single Ident")) and
-                ((Item."BET FN Identification Nos Type" = Item."BET FN Identification Nos Type"::EAN) or
-                 (Item."BET FN Identification Nos Type" = Item."BET FN Identification Nos Type"::Default))
+                Error(OpenEntriesExistForItemErr, Item."No.", xItem."BET FN Ident Nos Type Enum");
+            if ((xItem."BET FN Ident Nos Type Enum" = xItem."BET FN Ident Nos Type Enum"::"Group Ident") or
+                (xItem."BET FN Ident Nos Type Enum" = xItem."BET FN Ident Nos Type Enum"::"Single Ident")) and
+                ((Item."BET FN Ident Nos Type Enum" = Item."BET FN Ident Nos Type Enum"::GTIN) or
+                 (Item."BET FN Ident Nos Type Enum" = Item."BET FN Ident Nos Type Enum"::Default))
             then
-                Error(OpenEntriesExistForItemErr, Item."No.", xItem."BET FN Identification Nos Type");
+                Error(OpenEntriesExistForItemErr, Item."No.", xItem."BET FN Ident Nos Type Enum");
         end;
 
-        case Item."BET FN Identification Nos Type" of
-            Item."BET FN Identification Nos Type"::"Single Ident":
+        case Item."BET FN Ident Nos Type Enum" of
+            Item."BET FN Ident Nos Type Enum"::"Single Ident":
                 begin
                     BETFNFashionSetup.Get();
                     BETFNFashionSetup.TestField("Single Ident Allowed");
@@ -482,7 +482,7 @@ codeunit 5079410 "BET FN Item Functions"
                     Item.Validate(Item."Item Tracking Code", BETFNFashionSetup."Tracking Code Single Ident");
                     Item.Validate(Item."Serial Nos.", BETFNFashionSetup."Single Ident Nos.");
                 end;
-            Item."BET FN Identification Nos Type"::"Group Ident":
+            Item."BET FN Ident Nos Type Enum"::"Group Ident":
                 begin
                     BETFNFashionSetup.Get();
                     BETFNFashionSetup.TestField("Tracking Code Group Ident");
@@ -491,7 +491,7 @@ codeunit 5079410 "BET FN Item Functions"
                     Item.Validate(Item."Serial Nos.", '');
                     Item.Validate(Item."Lot Nos.", BETFNFashionSetup."Group Ident Nos.");
                 end;
-            Item."BET FN Identification Nos Type"::EAN, Item."BET FN Identification Nos Type"::Default:
+            Item."BET FN Ident Nos Type Enum"::GTIN, Item."BET FN Ident Nos Type Enum"::Default:
                 begin
                     Item.Validate(Item."Item Tracking Code", '');
                     Item.Validate(Item."Serial Nos.", '');
@@ -915,8 +915,8 @@ codeunit 5079410 "BET FN Item Functions"
 
                 BETFNConsignmentMgt.ChangePostingGroupsForItemConsignment(Item, true);
 
-                if Item."BET FN Identification Nos Type" <> ItemCategory."BET FN Def Ident No Type" then
-                    Item.Validate(Item."BET FN Identification Nos Type", ItemCategory."BET FN Def Ident No Type");
+                if Item."BET FN Ident Nos Type Enum" <> ItemCategory."BET FN Def Ident Nos Type Enum" then
+                    Item.Validate(Item."BET FN Ident Nos Type Enum", ItemCategory."BET FN Def Ident Nos Type Enum");
                 BETFNFashionSetup.Get();
                 if BETFNFashionSetup."Division used" then
                     ItemCategory.TestField("BET FN Division");

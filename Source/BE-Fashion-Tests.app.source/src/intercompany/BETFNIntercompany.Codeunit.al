@@ -1253,9 +1253,9 @@ codeunit 92009 "BET FN Intercompany"
 
     local procedure Initialize()
     var
-        LIbPurchase: Codeunit "Lib Purchase";
         BETFNOrderType: Record "BET FN Order Type";
         BETFNIntercompanySetup: Record "BET FN Intercompany Setup";
+        LIbPurchase: Codeunit "Lib Purchase";
         BETFNLazySetup: Codeunit "BET FN Lazy Setup";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";

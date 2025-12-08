@@ -13,6 +13,7 @@ codeunit 92109 "Price Calculation"
 {
     Subtype = Test;
     TestPermissions = Disabled;
+    Access = Internal;
 
     var
         LibInventoryItem: Codeunit "Lib Inventory Item";

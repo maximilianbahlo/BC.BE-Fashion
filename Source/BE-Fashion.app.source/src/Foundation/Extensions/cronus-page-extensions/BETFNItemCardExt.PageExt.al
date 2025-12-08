@@ -63,6 +63,16 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
             field("BET FN Identification Nos Type"; Rec."BET FN Identification Nos Type")
             {
                 ApplicationArea = All;
+                Visible = false;
+                Enabled = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = 'Replaced by BET FN Ident Nos Type Enum field to support extensibility';
+                ObsoleteTag = '27.0';
+            }
+            field("BET FN Ident Nos Type Enum"; Rec."BET FN Ident Nos Type Enum")
+            {
+                ApplicationArea = All;
+                Caption = 'Identification Nos Type';
             }
             field("BET FN Label Type"; Rec."BET FN Label Type")
             {
@@ -420,7 +430,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                     ItemVariant: Record "Item Variant";
                     BETFNCreateVariantsView: Page "BET FN Create Variants View";
                 begin
-                    if Rec."BET FN Identification Nos Type" = Rec."BET FN Identification Nos Type"::Default then begin
+                    if Rec."BET FN Ident Nos Type Enum" = Rec."BET FN Ident Nos Type Enum"::Default then begin
                         ItemVariant.Reset();
                         ItemVariant.SetRange(ItemVariant."Item No.", Rec."No.");
                         ItemVariant.FilterGroup(2);

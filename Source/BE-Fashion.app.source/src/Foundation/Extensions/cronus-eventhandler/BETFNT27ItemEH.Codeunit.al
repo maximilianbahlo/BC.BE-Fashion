@@ -62,7 +62,7 @@ codeunit 5407812 "BET FN T27ItemEH"
         CorrectionMgtItem_LC.CreateCorrectionEntryLineForVendorItemNo(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::Item, OnAfterValidateEvent, "BET FN Identification Nos Type", false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Item, OnAfterValidateEvent, "BET FN Ident Nos Type Enum", false, false)]
     local procedure OnAfterValidateIdentNumbersType(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
     var
         ItemFunctions_LC: Codeunit "BET FN Item Functions";

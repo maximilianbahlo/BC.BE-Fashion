@@ -14,7 +14,7 @@ codeunit 5138721 "BET FN Phys Invt Rec Ln Func"
         ItemVariant_LT: Record "Item Variant";
         IsHandled: Boolean;
     begin
-        if (PhysInvRecLine_PT."BET FN Identification Nos Type" <> PhysInvRecLine_PT."BET FN Identification Nos Type"::Default) then
+        if (PhysInvRecLine_PT."BET FN Ident Nos Type Enum" <> PhysInvRecLine_PT."BET FN Ident Nos Type Enum"::Default) then
             if (PhysInvRecLine_PT."Item No." <> '') then
                 if (PhysInvRecLine_PT."BET FN Colour" = '') or (PhysInvRecLine_PT."BET FN Size Run" = '') or (PhysInvRecLine_PT."BET FN Size" = '') then begin
                     OnBeforeCheckVariantCode(PhysInvRecLine_PT, IsHandled);
@@ -64,7 +64,7 @@ codeunit 5138721 "BET FN Phys Invt Rec Ln Func"
             PhysInvRecLine_PT."BET FN Statistic Colour Code" := EAN_LT."Statistic Colour Code";
             PhysInvRecLine_PT."BET FN Size Run" := EAN_LT."Size Run";
             PhysInvRecLine_PT."BET FN Size" := EAN_LT.Size;
-            PhysInvRecLine_PT."BET FN Identification Nos Type" := PhysInvRecLine_PT."BET FN Identification Nos Type"::EAN;
+            PhysInvRecLine_PT."BET FN Ident Nos Type Enum" := PhysInvRecLine_PT."BET FN Ident Nos Type Enum"::GTIN;
 #pragma warning disable AL0432            
             OnAfterSetEANValues(PhysInvRecLine_PT, EAN_LT);
 #pragma warning restore AL0432
@@ -90,7 +90,7 @@ codeunit 5138721 "BET FN Phys Invt Rec Ln Func"
         PhysInvtRecordLine."BET FN Colour" := ItemReference."BET FN Colour";
         PhysInvtRecordLine."BET FN Size Run" := ItemReference."BET FN Size Run";
         PhysInvtRecordLine."BET FN Size" := ItemReference."BET FN Size";
-        PhysInvtRecordLine."BET FN Identification Nos Type" := PhysInvtRecordLine."BET FN Identification Nos Type"::EAN;
+        PhysInvtRecordLine."BET FN Ident Nos Type Enum" := PhysInvtRecordLine."BET FN Ident Nos Type Enum"::GTIN;
 
         OnAfterSetGTINValues(PhysInvtRecordLine, ItemReference);
 
@@ -104,7 +104,7 @@ codeunit 5138721 "BET FN Phys Invt Rec Ln Func"
         EAN_LT: Record "BET FN EAN";
 #pragma warning restore AL0432
     begin
-        if (PhysInvRecLine_PT."BET FN Identification Nos Type" <> PhysInvRecLine_PT."BET FN Identification Nos Type"::Default) and (PhysInvRecLine_PT."Variant Code" = '') then
+        if (PhysInvRecLine_PT."BET FN Ident Nos Type Enum" <> PhysInvRecLine_PT."BET FN Ident Nos Type Enum"::Default) and (PhysInvRecLine_PT."Variant Code" = '') then
             exit;
         if EAN_LT.GetEAN_FN(PhysInvRecLine_PT."Item No.", PhysInvRecLine_PT."Variant Code", EAN_LT) then
             PhysInvRecLine_PT."BET FN EAN Code" := EAN_LT.Code
@@ -114,7 +114,7 @@ codeunit 5138721 "BET FN Phys Invt Rec Ln Func"
     var
         ItemReference: Record "Item Reference";
     begin
-        if (PhysInvtRecordLine."BET FN Identification Nos Type" <> PhysInvtRecordLine."BET FN Identification Nos Type"::Default) and (PhysInvtRecordLine."Variant Code" = '') then
+        if (PhysInvtRecordLine."BET FN Ident Nos Type Enum" <> PhysInvtRecordLine."BET FN Ident Nos Type Enum"::Default) and (PhysInvtRecordLine."Variant Code" = '') then
             exit;
 
         if ItemReference.BETFNGetGTIN(PhysInvtRecordLine."Item No.", PhysInvtRecordLine."Variant Code", ItemReference) then
@@ -147,7 +147,7 @@ codeunit 5138721 "BET FN Phys Invt Rec Ln Func"
     begin
         Item_LT.Get(PhysInvtRecordLine_PT."Item No.");
         PhysInvtRecordLine_PT."BET FN Item Category Code" := Item_LT."Item Category Code";
-        PhysInvtRecordLine_PT.Validate(PhysInvtRecordLine_PT."BET FN Identification Nos Type", Item_LT."BET FN Identification Nos Type");
+        PhysInvtRecordLine_PT.Validate(PhysInvtRecordLine_PT."BET FN Ident Nos Type Enum", Item_LT."BET FN Ident Nos Type Enum");
     end;
 
     procedure OnAfterValidateVariantCode_FN(var PhysInvtRecordLine_PT: Record "Phys. Invt. Record Line")
@@ -155,7 +155,7 @@ codeunit 5138721 "BET FN Phys Invt Rec Ln Func"
         ItemVariant_LT: Record "Item Variant";
         IsHandled: Boolean;
     begin
-        if PhysInvtRecordLine_PT."BET FN Identification Nos Type" <> PhysInvtRecordLine_PT."BET FN Identification Nos Type"::Default then begin
+        if PhysInvtRecordLine_PT."BET FN Ident Nos Type Enum" <> PhysInvtRecordLine_PT."BET FN Ident Nos Type Enum"::Default then begin
             if PhysInvtRecordLine_PT."Variant Code" <> '' then begin
                 ItemVariant_LT.Get(PhysInvtRecordLine_PT."Item No.", PhysInvtRecordLine_PT."Variant Code");
                 OnBeforeValidateFashionAttributes(PhysInvtRecordLine_PT, ItemVariant_LT, IsHandled);

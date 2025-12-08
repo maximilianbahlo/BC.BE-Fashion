@@ -17,6 +17,22 @@ tableextension 5232671 "BET FN Transfer Shpt Ln Ext" extends "Transfer Shipment 
             Caption = 'Ident Numbers Type';
             OptionCaption = 'Default,Single Ident,Group Ident,EAN';
             OptionMembers = Default,"Single Ident","Group Ident",EAN;
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Replaced by Enum "BET FN Identification Nos Type" (field 5079206) for extensibility.';
+            ObsoleteTag = '27.0';
+        }
+        field(5079206; "BET FN Ident Nos Type Enum"; Enum "BET FN Identification Nos Type")
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Ident Numbers Type';
+            AllowInCustomizations = AsReadWrite;
+
+            trigger OnValidate()
+            begin
+#pragma warning disable AL0432
+                "BET FN Identification Nos Type" := "BET FN Ident Nos Type Enum".AsInteger();
+#pragma warning restore AL0432
+            end;
         }
         field(5079205; "BET FN Size Run"; Code[10])
         {

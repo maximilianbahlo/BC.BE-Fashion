@@ -17,7 +17,6 @@ codeunit 92058 "BETFN Price Calculation"
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         BETFNLibrarySales: Codeunit "BET FN Library - Sales";
         LibraryWarehouse: Codeunit "Library - Warehouse";
-        LibraryRandom: Codeunit "Library - Random";
         LibPriceList: Codeunit "Lib Price List";
         LIbSales: Codeunit "Lib Sales";
         IsInitialized: Boolean;

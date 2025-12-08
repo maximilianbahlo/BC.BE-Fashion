@@ -6,10 +6,10 @@ codeunit 92111 "Inventory Core Data"
 {
     Subtype = Test;
     TestPermissions = Disabled;
+    Access = Internal;
 
     var
         LibInventoryItem: Codeunit "Lib Inventory Item";
-        LibraryRandom: Codeunit "Library - Random";
         Assert: Codeunit Assert;
         IsInitialized: Boolean;
 

@@ -19,6 +19,7 @@ page 5407838 "BET FN Purchase Comp Lns Lt"
     {
         area(Content)
         {
+#pragma warning disable AL0432
             repeater(Group)
             {
                 field("Item No."; Rec."Item No.")
@@ -54,8 +55,10 @@ page 5407838 "BET FN Purchase Comp Lns Lt"
                 field(Size; Rec.Size)
                 {
                 }
-                field("Ident Numbers Type"; Rec."Ident Numbers Type")
+                field("Ident Numbers Type"; Rec."Ident Numbers Type") { Visible = false; Enabled = false; ObsoleteState = Pending; ObsoleteReason = 'Replaced by Ident Numbers Type Enum field to support extensibility'; ObsoleteTag = '27.0'; }
+                field("Ident Numbers Type Enum"; Rec."Ident Numbers Type Enum")
                 {
+                    Caption = 'Ident Numbers Type';
                     Visible = false;
                 }
                 field("Purchase Quantity"; Rec."Purchase Quantity")
@@ -168,6 +171,7 @@ page 5407838 "BET FN Purchase Comp Lns Lt"
                     Visible = false;
                 }
             }
+#pragma warning restore AL0432
         }
     }
 

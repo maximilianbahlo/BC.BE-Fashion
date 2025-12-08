@@ -42,6 +42,14 @@ page 5407835 "BET FN Component Prov Subp"
                 {
                     Editable = false;
                     Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'Replaced by Ident Numbers Type Enum field to support extensibility';
+                    ObsoleteTag = '27.0';
+                }
+                field("Ident Numbers Type Enum"; Rec."Ident Numbers Type Enum")
+                {
+                    Editable = false;
+                    Visible = false;
                 }
                 field("Providing Unit of Measure"; Rec."Providing Unit of Measure")
                 {

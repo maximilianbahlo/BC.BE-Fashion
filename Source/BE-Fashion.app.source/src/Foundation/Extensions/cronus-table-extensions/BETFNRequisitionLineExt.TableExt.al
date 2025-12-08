@@ -17,6 +17,9 @@ tableextension 5232692 "BET FN Requisition Line Ext" extends "Requisition Line"
             Caption = 'Ident Numbers Type';
             OptionCaption = 'Default,Single Ident,Group Ident,EAN';
             OptionMembers = Default,"Single Ident","Group Ident",EAN;
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Replaced by BET FN Ident Nos Type Enum (field 5079206). Use the new Enum field for extensibility.';
+            ObsoleteTag = '27.0';
 
             trigger OnValidate()
             var
@@ -25,6 +28,22 @@ tableextension 5232692 "BET FN Requisition Line Ext" extends "Requisition Line"
                 if ("No." <> '') then begin
                     BETFNGetItem(Item_LT, "No.");
                     TestField("BET FN Identification Nos Type", Item_LT."BET FN Identification Nos Type");
+                end;
+            end;
+        }
+        field(5079206; "BET FN Ident Nos Type Enum"; Enum "BET FN Identification Nos Type")
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Ident Numbers Type';
+            AllowInCustomizations = AsReadWrite;
+
+            trigger OnValidate()
+            var
+                Item_LT: Record Item;
+            begin
+                if ("No." <> '') then begin
+                    BETFNGetItem(Item_LT, "No.");
+                    TestField("BET FN Ident Nos Type Enum", Item_LT."BET FN Ident Nos Type Enum");
                 end;
             end;
         }

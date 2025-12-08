@@ -245,7 +245,6 @@ codeunit 92022 "BET FN Price Management"
         CustomerPriceGroup: Record "Customer Price Group";
         LIbSales: Codeunit "Lib Sales";
         LibPriceList: Codeunit "Lib Price List";
-        LibraryRandom: Codeunit "Library - Random";
     begin
         // [FEATURE] [Inventory] [WHS]
         // [SCENARIO] Create price management for one item
@@ -367,7 +366,6 @@ codeunit 92022 "BET FN Price Management"
         CustomerPriceGroup: Record "Customer Price Group";
         LIbSales: Codeunit "Lib Sales";
         LibPriceList: Codeunit "Lib Price List";
-        LibraryRandom: Codeunit "Library - Random";
     begin
         // [FEATURE] [Inventory] [WHS]
         // [SCENARIO] Create price management for one item with item variants and check detail lines
@@ -1056,9 +1054,8 @@ codeunit 92022 "BET FN Price Management"
             BETFNPriceMgtHeader.Validate("Reduction Date", WorkDate());
         if CustPriceGroupCode <> '' then
             BETFNPriceMgtHeader.Validate("Customer Price Group", CustPriceGroupCode)
-        else begin
+        else
             BETFNPriceMgtHeader.Validate("Customer Price Group", BETFNHelpersSetup.GetRetailPriceGroup());
-        end;
         BETFNPriceMgtHeader.Modify();
     end;
 

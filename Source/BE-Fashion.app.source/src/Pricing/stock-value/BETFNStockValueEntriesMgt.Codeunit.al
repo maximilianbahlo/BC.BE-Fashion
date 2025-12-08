@@ -48,7 +48,7 @@ codeunit 5232589 "BET FN Stock Value Entries Mgt"
         StockValueEntry_GT.Colour := ItemLedgerEntry_PT."BET FN Colour";
         StockValueEntry_GT."GTIN Code" := ItemLedgerEntry_PT."BET FN GTIN Code";
         Item_LT.Get(ItemLedgerEntry_PT."Item No.");
-        StockValueEntry_GT."Ident Numbers Type" := Item_LT."BET FN Identification Nos Type";
+        StockValueEntry_GT."Ident Numbers Type Enum" := Item_LT."BET FN Ident Nos Type Enum";
         StockValueEntry_GT."Serial No." := ItemLedgerEntry_PT."Serial No.";
         StockValueEntry_GT."Lot No." := ItemLedgerEntry_PT."Lot No.";
     end;
@@ -315,7 +315,7 @@ codeunit 5232589 "BET FN Stock Value Entries Mgt"
         StockValueEntry_GT.Colour := ItemLedgerEntry_PT."BET FN Colour";
         StockValueEntry_GT."GTIN Code" := ItemLedgerEntry_PT."BET FN GTIN Code";
         Item_LT.Get(ItemLedgerEntry_PT."Item No.");
-        StockValueEntry_GT."Ident Numbers Type" := Item_LT."BET FN Identification Nos Type";
+        StockValueEntry_GT."Ident Numbers Type Enum" := Item_LT."BET FN Ident Nos Type Enum";
         StockValueEntry_GT."Serial No." := ItemLedgerEntry_PT."Serial No.";
         StockValueEntry_GT."Lot No." := ItemLedgerEntry_PT."Lot No.";
         StockValueEntry_GT."Price Correction" := PriceCorrection;
@@ -354,7 +354,7 @@ codeunit 5232589 "BET FN Stock Value Entries Mgt"
         StockValueEntry_GT.Colour := ItemLedgerEntry_PT."BET FN Colour";
         StockValueEntry_GT."GTIN Code" := ItemLedgerEntry_PT."BET FN GTIN Code";
         Item_LT.Get(ItemLedgerEntry_PT."Item No.");
-        StockValueEntry_GT."Ident Numbers Type" := Item_LT."BET FN Identification Nos Type";
+        StockValueEntry_GT."Ident Numbers Type Enum" := Item_LT."BET FN Ident Nos Type Enum";
         StockValueEntry_GT."Serial No." := ItemLedgerEntry_PT."Serial No.";
         StockValueEntry_GT."Lot No." := ItemLedgerEntry_PT."Lot No.";
         StockValueEntry_GT."Price Correction" := PriceCorrection;

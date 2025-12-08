@@ -28,6 +28,35 @@ tableextension 5407872 "BET FN Phys Invt Rcpt Ln Ext" extends "Phys. Invt. Recor
             OptionCaption = 'Default,Single Ident,Group Ident,EAN';
             OptionMembers = Default,"Single Ident","Group Ident",EAN;
             ToolTip = 'Specifies the Ident Numbers Type.';
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Replaced by BET FN Ident Nos Type Enum (field 5079206). Use the new Enum field for extensibility.';
+            ObsoleteTag = '27.0';
+
+            trigger OnValidate()
+            var
+                Item: Record Item;
+                ItemCat_LT: Record "Item Category";
+            begin
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
+                if ("Item No." <> '') then begin
+                    if Item."No." <> "Item No." then
+                        Item.Get("Item No.");
+                    TestField("BET FN Identification Nos Type", Item."BET FN Identification Nos Type");
+                end else
+                    if "BET FN Item Category Code" <> '' then begin
+                        ItemCat_LT.Get("BET FN Item Category Code");
+                        TestField("BET FN Identification Nos Type", ItemCat_LT."BET FN Def Ident No Type");
+                    end;
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension                    
+            end;
+        }
+        field(5079206; "BET FN Ident Nos Type Enum"; Enum "BET FN Identification Nos Type")
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Ident Numbers Type';
+            ToolTip = 'Specifies the Ident Numbers Type.';
+            AllowInCustomizations = AsReadWrite;
+
             trigger OnValidate()
             var
                 Item: Record Item;
@@ -38,11 +67,11 @@ tableextension 5407872 "BET FN Phys Invt Rcpt Ln Ext" extends "Phys. Invt. Recor
                     if Item."No." <> "Item No." then
                         Item.Get("Item No.");
 
-                    TestField("BET FN Identification Nos Type", Item."BET FN Identification Nos Type");
+                    TestField("BET FN Ident Nos Type Enum", Item."BET FN Ident Nos Type Enum");
                 end else
                     if "BET FN Item Category Code" <> '' then begin
                         ItemCat_LT.Get("BET FN Item Category Code");
-                        TestField("BET FN Identification Nos Type", ItemCat_LT."BET FN Def Ident No Type");
+                        TestField("BET FN Ident Nos Type Enum", ItemCat_LT."BET FN Def Ident Nos Type Enum");
                     end;
 #pragma warning restore LC0068 // TODO: - refactor Code in TableExtension                    
             end;

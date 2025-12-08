@@ -96,7 +96,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
             Window_L.Update(1, Round(Index_L / Count_L * 10000, 1));
 
             if CheckIfItemHasInventoryEx(InventoryMatrixFilter_PT, Item_LT."No.", '', '', '', '') then
-                if Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type"::Default then
+                if Item_LT."BET FN Ident Nos Type Enum" = Item_LT."BET FN Ident Nos Type Enum"::Default then
                     CreateMatrixForStandardItem(
                         Item_LT,
                         NextLineNo_P,
@@ -549,7 +549,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         InventoryMatrix_PT.Insert();
         InventoryMatrix_PT."Item No." := Item_PT."No.";
         InventoryMatrix_PT."Line Type" := InventoryMatrix_PT."Line Type"::Size;
-        if Item_PT."BET FN Identification Nos Type" = Item_PT."BET FN Identification Nos Type"::Default then begin
+        if Item_PT."BET FN Ident Nos Type Enum" = Item_PT."BET FN Ident Nos Type Enum"::Default then begin
             InventoryMatrix_PT."Size Run" := '';
             InventoryMatrix_PT.Text := VariantsTxt;
 
@@ -605,7 +605,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         TempBETFNInventoryMatrix."Item No." := Item."No.";
         TempBETFNInventoryMatrix."Line Type" := TempBETFNInventoryMatrix."Line Type"::Size;
 
-        if Item."BET FN Identification Nos Type" = Item."BET FN Identification Nos Type"::Default then begin
+        if Item."BET FN Ident Nos Type Enum" = Item."BET FN Ident Nos Type Enum"::Default then begin
             TempBETFNInventoryMatrix."Size Run" := '';
             TempBETFNInventoryMatrix.Text := VariantsLbl;
 
@@ -738,7 +738,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
 
                         for i_L := 1 to ArrayLen(Sizes_P) do
                             if Sizes_P[i_L] <> '' then begin
-                                if Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type"::Default then
+                                if Item_LT."BET FN Ident Nos Type Enum" = Item_LT."BET FN Ident Nos Type Enum"::Default then
                                     ValueEntry_LT.SetRange("Variant Code", Sizes_P[i_L])
                                 else
                                     ValueEntry_LT.SetRange("BET FN Size", Sizes_P[i_L]);
@@ -757,7 +757,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                                 end;
                             end;
 
-                        if Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type"::Default then begin
+                        if Item_LT."BET FN Ident Nos Type Enum" = Item_LT."BET FN Ident Nos Type Enum"::Default then begin
                             ItemVariant_LT.Reset();
                             ItemVariant_LT.SetCurrentKey("Item No.");
                             ItemVariant_LT.SetRange("Item No.", Item_LT."No.");
@@ -810,7 +810,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         BETFNInventoryMatrix."Item No." := TempBETFNItemVariantStructure."Item No.";
         BETFNInventoryMatrix.Colour := TempBETFNItemVariantStructure."Colour Code";
 
-        Item.SetLoadFields("No. 2", Description, "BET FN Identification Nos Type");
+        Item.SetLoadFields("No. 2", Description, "BET FN Ident Nos Type Enum");
         Item.Get(BETFNInventoryMatrix."Item No.");
         BETFNInventoryMatrix."Item No. 2" := Item."No. 2";
 
@@ -881,7 +881,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                             if Sizes[idx] <> '' then begin
                                 DoCalculate := false;
 
-                                if Item."BET FN Identification Nos Type" = Item."BET FN Identification Nos Type"::Default then begin
+                                if Item."BET FN Ident Nos Type Enum" = Item."BET FN Ident Nos Type Enum"::Default then begin
                                     ValueEntry.SetRange("Variant Code", Sizes[idx]);
                                     DoCalculate := true;
                                 end else begin
@@ -915,7 +915,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                                 end;
                             end;
 
-                        if Item."BET FN Identification Nos Type" = Item."BET FN Identification Nos Type"::Default then begin
+                        if Item."BET FN Ident Nos Type Enum" = Item."BET FN Ident Nos Type Enum"::Default then begin
                             ItemVariant.Reset();
                             ItemVariant.SetCurrentKey("Item No.");
                             ItemVariant.SetRange("Item No.", Item."No.");
@@ -1006,7 +1006,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         for i_L := 1 to ArrayLen(Sizes_P) do
             if Sizes_P[i_L] <> '' then begin
 
-                if Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type"::Default then
+                if Item_LT."BET FN Ident Nos Type Enum" = Item_LT."BET FN Ident Nos Type Enum"::Default then
                     ValueEntry_LT.SetRange("Variant Code", Sizes_P[i_L])
                 else
                     ValueEntry_LT.SetRange("BET FN Size", Sizes_P[i_L]);
@@ -1019,7 +1019,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                 end;
             end;
 
-        if Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type"::Default then begin
+        if Item_LT."BET FN Ident Nos Type Enum" = Item_LT."BET FN Ident Nos Type Enum"::Default then begin
             ItemVariant_LT.Reset();
             ItemVariant_LT.SetCurrentKey("Item No.");
             ItemVariant_LT.SetRange("Item No.", Item_LT."No.");
@@ -1072,7 +1072,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         BETFNInventoryMatrix."Item No." := TempBETFNItemVariantStructure."Item No.";
         BETFNInventoryMatrix.Colour := TempBETFNItemVariantStructure."Colour Code";
 
-        Item.SetLoadFields("No. 2", Description, "BET FN Identification Nos Type");
+        Item.SetLoadFields("No. 2", Description, "BET FN Ident Nos Type Enum");
         Item.Get(BETFNInventoryMatrix."Item No.");
 
         BETFNInventoryMatrix."Item No. 2" := Item."No. 2";
@@ -1108,7 +1108,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
             if Sizes[idx] <> '' then begin
                 DoCalculate := false;
 
-                if Item."BET FN Identification Nos Type" = Item."BET FN Identification Nos Type"::Default then begin
+                if Item."BET FN Ident Nos Type Enum" = Item."BET FN Ident Nos Type Enum"::Default then begin
                     ValueEntry.SetRange("Variant Code", Sizes[idx]);
                     DoCalculate := true;
                 end else begin
@@ -1137,7 +1137,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                 end;
             end;
 
-        if Item."BET FN Identification Nos Type" = Item."BET FN Identification Nos Type"::Default then begin
+        if Item."BET FN Ident Nos Type Enum" = Item."BET FN Ident Nos Type Enum"::Default then begin
             ItemVariant.Reset();
             ItemVariant.SetCurrentKey("Item No.");
             ItemVariant.SetRange("Item No.", TempBETFNItemVariantStructure."Item No.");
@@ -1210,7 +1210,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         RecRef_L.GetTable(InventoryMatrix_PT);
         for i_L := 1 to ArrayLen(Sizes_P) do
             if Sizes_P[i_L] <> '' then begin
-                if Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type"::Default then
+                if Item_LT."BET FN Ident Nos Type Enum" = Item_LT."BET FN Ident Nos Type Enum"::Default then
                     ValueEntry_LT.SetRange("Variant Code", Sizes_P[i_L])
                 else
                     ValueEntry_LT.SetRange("BET FN Size", Sizes_P[i_L]);
@@ -1223,7 +1223,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                 end;
             end;
 
-        if Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type"::Default then begin
+        if Item_LT."BET FN Ident Nos Type Enum" = Item_LT."BET FN Ident Nos Type Enum"::Default then begin
             ItemVariant_LT.Reset();
             ItemVariant_LT.SetCurrentKey("Item No.");
             ItemVariant_LT.SetRange("Item No.", Item_LT."No.");
@@ -1275,7 +1275,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         BETFNInventoryMatrix."Item No." := TempBETFNItemVariantStructure."Item No.";
         BETFNInventoryMatrix.Colour := TempBETFNItemVariantStructure."Colour Code";
 
-        Item.SetLoadFields("No. 2", Description, "BET FN Identification Nos Type");
+        Item.SetLoadFields("No. 2", Description, "BET FN Ident Nos Type Enum");
         Item.Get(BETFNInventoryMatrix."Item No.");
         BETFNInventoryMatrix."Item No. 2" := Item."No. 2";
 
@@ -1310,7 +1310,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
             if Sizes[idx] <> '' then begin
                 DoCalculate := false;
 
-                if Item."BET FN Identification Nos Type" = Item."BET FN Identification Nos Type"::Default then begin
+                if Item."BET FN Ident Nos Type Enum" = Item."BET FN Ident Nos Type Enum"::Default then begin
                     ValueEntry.SetRange("Variant Code", Sizes[idx]);
                     DoCalculate := true;
                 end else begin
@@ -1339,7 +1339,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                 end;
             end;
 
-        if Item."BET FN Identification Nos Type" = Item."BET FN Identification Nos Type"::Default then begin
+        if Item."BET FN Ident Nos Type Enum" = Item."BET FN Ident Nos Type Enum"::Default then begin
             ItemVariant.Reset();
             ItemVariant.SetCurrentKey("Item No.");
             ItemVariant.SetRange("Item No.", TempBETFNItemVariantStructure."Item No.");
@@ -1411,7 +1411,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
             if Sizes_P[i_L] <> '' then begin
                 ItemVariant_LT.Reset();
 
-                if Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type"::Default then begin
+                if Item_LT."BET FN Ident Nos Type Enum" = Item_LT."BET FN Ident Nos Type Enum"::Default then begin
                     ItemVariant_LT.SetCurrentKey("Item No.", Code);
                     ItemVariant_LT.SetRange("Item No.", ItemNo_P);
                     ItemVariant_LT.SetRange(Code, Sizes_P[i_L]);
@@ -1434,7 +1434,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                 end;
             end;
 
-        if Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type"::Default then begin
+        if Item_LT."BET FN Ident Nos Type Enum" = Item_LT."BET FN Ident Nos Type Enum"::Default then begin
             ItemVariant_LT.SetCurrentKey("Item No.", Code);
             ItemVariant_LT.SetRange("Item No.", ItemNo_P);
             if ItemVariant_LT.IsEmpty() then begin
@@ -1488,7 +1488,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         BETFNInventoryMatrix."Item No." := TempBETFNItemVariantStructure."Item No.";
         BETFNInventoryMatrix.Colour := TempBETFNItemVariantStructure."Colour Code";
 
-        Item.SetLoadFields("No. 2", Description, "BET FN Identification Nos Type");
+        Item.SetLoadFields("No. 2", Description, "BET FN Ident Nos Type Enum");
         Item.Get(BETFNInventoryMatrix."Item No.");
         BETFNInventoryMatrix."Item No. 2" := Item."No. 2";
 
@@ -1521,7 +1521,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
             if Sizes[idx] <> '' then begin
                 DoCalculate := false;
 
-                if Item."BET FN Identification Nos Type" = Item."BET FN Identification Nos Type"::Default then begin
+                if Item."BET FN Ident Nos Type Enum" = Item."BET FN Ident Nos Type Enum"::Default then begin
                     SalesLine.SetRange("Variant Code", Sizes[idx]);
                     DoCalculate := true;
                 end else begin
@@ -1550,7 +1550,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                 end;
             end;
 
-        if Item."BET FN Identification Nos Type" = Item."BET FN Identification Nos Type"::Default then begin
+        if Item."BET FN Ident Nos Type Enum" = Item."BET FN Ident Nos Type Enum"::Default then begin
             ItemVariant.Reset();
             ItemVariant.SetCurrentKey("Item No.", Code);
             ItemVariant.SetRange("Item No.", TempBETFNItemVariantStructure."Item No.");
@@ -1624,7 +1624,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         RecRef_L.GetTable(InventoryMatrix_PT);
         for i_L := 1 to ArrayLen(Sizes_P) do
             if Sizes_P[i_L] <> '' then begin
-                if Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type"::Default then begin
+                if Item_LT."BET FN Ident Nos Type Enum" = Item_LT."BET FN Ident Nos Type Enum"::Default then begin
                     PurchaseLine_LT.SetCurrentKey("No.", "Variant Code", "Document Type", Type, "Location Code", "Expected Receipt Date");
                     PurchaseLine_LT.SetRange("Variant Code", Sizes_P[i_L]);
                 end else
@@ -1638,7 +1638,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                 end;
             end;
 
-        if Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type"::Default then begin
+        if Item_LT."BET FN Ident Nos Type Enum" = Item_LT."BET FN Ident Nos Type Enum"::Default then begin
             ItemVariant_LT.SetCurrentKey("Item No.", Code);
             ItemVariant_LT.SetRange("Item No.", ItemNo_P);
             if ItemVariant_LT.IsEmpty() then begin
@@ -1691,7 +1691,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         BETFNInventoryMatrix."Item No." := TempBETFNItemVariantStructure."Item No.";
         BETFNInventoryMatrix.Colour := TempBETFNItemVariantStructure."Colour Code";
 
-        Item.SetLoadFields("No. 2", Description, "BET FN Identification Nos Type");
+        Item.SetLoadFields("No. 2", Description, "BET FN Ident Nos Type Enum");
         Item.Get(BETFNInventoryMatrix."Item No.");
         BETFNInventoryMatrix."Item No. 2" := Item."No. 2";
 
@@ -1723,7 +1723,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
             if Sizes[idx] <> '' then begin
                 DoCalculate := false;
 
-                if Item."BET FN Identification Nos Type" = Item."BET FN Identification Nos Type"::Default then begin
+                if Item."BET FN Ident Nos Type Enum" = Item."BET FN Ident Nos Type Enum"::Default then begin
                     PurchaseLine.SetRange("Variant Code", Sizes[idx]);
                     DoCalculate := true;
                 end else begin
@@ -1752,7 +1752,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                 end;
             end;
 
-        if Item."BET FN Identification Nos Type" = Item."BET FN Identification Nos Type"::Default then begin
+        if Item."BET FN Ident Nos Type Enum" = Item."BET FN Ident Nos Type Enum"::Default then begin
             ItemVariant.Reset();
             ItemVariant.SetCurrentKey("Item No.", Code);
             ItemVariant.SetRange("Item No.", TempBETFNItemVariantStructure."Item No.");
@@ -1826,7 +1826,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         for i_L := 1 to ArrayLen(Sizes_P) do
             if Sizes_P[i_L] <> '' then begin
 
-                if Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type"::Default then
+                if Item_LT."BET FN Ident Nos Type Enum" = Item_LT."BET FN Ident Nos Type Enum"::Default then
                     WarehouseShipmentLine_LT.SetRange("Variant Code", Sizes_P[i_L])
                 else
                     WarehouseShipmentLine_LT.SetRange("BET FN Size", Sizes_P[i_L]);
@@ -1839,7 +1839,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                 end;
             end;
 
-        if Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type"::Default then begin
+        if Item_LT."BET FN Ident Nos Type Enum" = Item_LT."BET FN Ident Nos Type Enum"::Default then begin
             ItemVariant_LT.Reset();
             ItemVariant_LT.SetCurrentKey("Item No.");
             ItemVariant_LT.SetRange("Item No.", Item_LT."No.");
@@ -1892,7 +1892,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         BETFNInventoryMatrix."Item No." := TempBETFNItemVariantStructure."Item No.";
         BETFNInventoryMatrix.Colour := TempBETFNItemVariantStructure."Colour Code";
 
-        Item.SetLoadFields("No. 2", Description, "BET FN Identification Nos Type");
+        Item.SetLoadFields("No. 2", Description, "BET FN Ident Nos Type Enum");
         Item.Get(BETFNInventoryMatrix."Item No.");
         BETFNInventoryMatrix."Item No. 2" := Item."No. 2";
 
@@ -1924,7 +1924,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
             if Sizes[idx] <> '' then begin
                 DoCalculate := false;
 
-                if Item."BET FN Identification Nos Type" = Item."BET FN Identification Nos Type"::Default then begin
+                if Item."BET FN Ident Nos Type Enum" = Item."BET FN Ident Nos Type Enum"::Default then begin
                     WarehouseShipmentLine.SetRange("Variant Code", Sizes[idx]);
                     DoCalculate := true;
                 end else begin
@@ -1953,7 +1953,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                 end;
             end;
 
-        if Item."BET FN Identification Nos Type" = Item."BET FN Identification Nos Type"::Default then begin
+        if Item."BET FN Ident Nos Type Enum" = Item."BET FN Ident Nos Type Enum"::Default then begin
             ItemVariant.Reset();
             ItemVariant.SetCurrentKey("Item No.");
             ItemVariant.SetRange("Item No.", Item."No.");
@@ -2035,7 +2035,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
 
         for i_L := 1 to ArrayLen(Sizes_P) do
             if Sizes_P[i_L] <> '' then begin
-                if Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type"::Default then begin
+                if Item_LT."BET FN Ident Nos Type Enum" = Item_LT."BET FN Ident Nos Type Enum"::Default then begin
                     ItemVariant_LT.Reset();
                     ItemVariant_LT.SetCurrentKey("Item No.", Code);
                     ItemVariant_LT.SetRange("Item No.", ItemNo_P);
@@ -2072,7 +2072,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                 FieldRef_L.Value(Format(BETFNFashionSetup."Symb. Invalid Variants Matrix"));
             end;
 
-        if Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type"::Default then begin
+        if Item_LT."BET FN Ident Nos Type Enum" = Item_LT."BET FN Ident Nos Type Enum"::Default then begin
             ItemVariant_LT.SetCurrentKey("Item No.", Code);
             ItemVariant_LT.SetRange("Item No.", ItemNo_P);
             if ItemVariant_LT.IsEmpty() then
@@ -2118,7 +2118,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         BETFNInventoryMatrix."Item No." := TempBETFNItemVariantStructure."Item No.";
         BETFNInventoryMatrix.Colour := TempBETFNItemVariantStructure."Colour Code";
 
-        Item.SetLoadFields("No. 2", Description, "BET FN Identification Nos Type");
+        Item.SetLoadFields("No. 2", Description, "BET FN Ident Nos Type Enum");
         Item.Get(BETFNInventoryMatrix."Item No.");
         BETFNInventoryMatrix."Item No. 2" := Item."No. 2";
 
@@ -2160,7 +2160,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
             if Sizes[idx] <> '' then begin
                 DoCalculate := false;
 
-                if Item."BET FN Identification Nos Type" = Item."BET FN Identification Nos Type"::Default then begin
+                if Item."BET FN Ident Nos Type Enum" = Item."BET FN Ident Nos Type Enum"::Default then begin
                     BETFNKeepInStockQties.SetRange("Variant Code", Sizes[idx]);
                     DoCalculate := true;
                 end else begin
@@ -2192,7 +2192,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                 FieldRef.Value(Format(BETFNFashionSetup."Symb. Invalid Variants Matrix"));
             end;
 
-        if Item."BET FN Identification Nos Type" = Item."BET FN Identification Nos Type"::Default then begin
+        if Item."BET FN Ident Nos Type Enum" = Item."BET FN Ident Nos Type Enum"::Default then begin
             ItemVariant.Reset();
             ItemVariant.SetCurrentKey("Item No.", Code);
             ItemVariant.SetRange("Item No.", TempBETFNItemVariantStructure."Item No.");
@@ -2265,7 +2265,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                             InventoryMatrix.FieldNo(InventoryMatrix."Field 40") do begin
                     Count := Count + 1;
                     Item.Get(InventoryMatrix."Item No.");
-                    if Item."BET FN Identification Nos Type" = Item."BET FN Identification Nos Type"::Default then begin
+                    if Item."BET FN Ident Nos Type Enum" = Item."BET FN Ident Nos Type Enum"::Default then begin
                         ItemVariant.Reset();
                         ItemVariant.SetCurrentKey("Item No.", Code);
                         ItemVariant.SetRange("Item No.", InventoryMatrix."Item No.");
@@ -2316,7 +2316,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                     end;
                 end;
 
-                if Item."BET FN Identification Nos Type" = Item."BET FN Identification Nos Type"::Default then begin
+                if Item."BET FN Ident Nos Type Enum" = Item."BET FN Ident Nos Type Enum"::Default then begin
                     Clear(ItemVariant);
                     ItemVariant.SetCurrentKey("Item No.", Code);
                     ItemVariant.SetRange("Item No.", InventoryMatrix."Item No.");
@@ -2409,7 +2409,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
 
         GetSizes(InventoryMatrix_PT, InventoryMatrixRec_PT."Item No.", InventoryMatrixRec_PT."Size Run", Sizes_L);
         Item_LT.Get(InventoryMatrixRec_PT."Item No.");
-        if Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type"::Default then begin
+        if Item_LT."BET FN Ident Nos Type Enum" = Item_LT."BET FN Ident Nos Type Enum"::Default then begin
             ItemVariant_LT.Reset();
             ItemVariant_LT.SetCurrentKey("Item No.", Code);
             ItemVariant_LT.SetRange("Item No.", InventoryMatrixRec_PT."Item No.");

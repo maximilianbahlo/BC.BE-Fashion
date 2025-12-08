@@ -1074,10 +1074,10 @@ page 5407510 "BET FN Scanpage Return Scng"
         BETFNPackageLine.SetRange("Shipment No.", WarehouseShipmentHeader."No.");
         BETFNPackageLine.SetRange("Item No.", IdentificationCard."Item No.");
         BETFNPackageLine.SetRange("Variant Code", IdentificationCard."Variant Code");
-        case IdentificationCard."Ident Numbers Type" of
-            IdentificationCard."Ident Numbers Type"::"Single Ident":
+        case IdentificationCard."Ident Numbers Type Enum" of
+            IdentificationCard."Ident Numbers Type Enum"::"Single Ident":
                 BETFNPackageLine.SetRange("Serial No.", IdentificationCard."No.");
-            IdentificationCard."Ident Numbers Type"::"Group Ident":
+            IdentificationCard."Ident Numbers Type Enum"::"Group Ident":
                 BETFNPackageLine.SetRange("Lot No.", IdentificationCard."No.");
         end;
         if not BETFNPackageLine.FindFirst() then

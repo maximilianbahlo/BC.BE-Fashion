@@ -23,12 +23,12 @@ codeunit 5079305 "BET FN Create Vrnts And More"
     var
         FashSetup_LT: Record "BET FN Fashion Setup";
     begin
-        case Rec."BET FN Identification Nos Type" of
-            Rec."BET FN Identification Nos Type"::"Single Ident":
+        case Rec."BET FN Ident Nos Type Enum" of
+            Rec."BET FN Ident Nos Type Enum"::"Single Ident":
                 ;
-            Rec."BET FN Identification Nos Type"::"Group Ident":
+            Rec."BET FN Ident Nos Type Enum"::"Group Ident":
                 ;
-            Rec."BET FN Identification Nos Type"::EAN, Rec."BET FN Identification Nos Type"::Default:
+            Rec."BET FN Ident Nos Type Enum"::GTIN, Rec."BET FN Ident Nos Type Enum"::Default:
                 begin
                     FashSetup_LT.Get();
                     if FashSetup_LT."Create GTIN automatically" then
@@ -245,7 +245,7 @@ codeunit 5079305 "BET FN Create Vrnts And More"
         ItemJournalLine.TestField("BET FN Gross Sales Price LCY");
         ItemJournalLine.TestField("BET FN Label Price LCY");
 
-        if ItemJournalLine."BET FN Identification Nos Type" <> ItemJournalLine."BET FN Identification Nos Type"::Default then begin
+        if ItemJournalLine."BET FN Ident Nos Type Enum" <> ItemJournalLine."BET FN Ident Nos Type Enum"::Default then begin
             ItemJournalLine.TestField("Variant Code");
             ItemJournalLine.TestField("BET FN Colour");
             ItemJournalLine.TestField("BET FN Season");

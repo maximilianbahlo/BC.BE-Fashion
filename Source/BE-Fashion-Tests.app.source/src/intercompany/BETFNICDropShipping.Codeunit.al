@@ -1,7 +1,7 @@
 codeunit 92041 "BET FN IC Drop Shipping"
 {
     Access = Internal;
-Subtype = Test;
+    Subtype = Test;
     TestPermissions = Disabled;
 
     trigger OnRun()
@@ -15,7 +15,6 @@ Subtype = Test;
         LibraryInventory: Codeunit "Library - Inventory";
         LibraryRandom: Codeunit "Library - Random";
         BETFNLibrarySales: Codeunit "BET FN Library - Sales";
-        BETFNLibraryPurchase: Codeunit "BET FN Library - Purchase";
         LIbPurchase: Codeunit "Lib Purchase";
         BETFNLibraryIntercompany: Codeunit "BET FN Library - Intercompany";
         BETFNLibraryInventory: Codeunit "BET FN Library - Inventory";
@@ -75,7 +74,7 @@ Subtype = Test;
 
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Check Sales Doc. Unit Price" := false;
-         BETFNFashionSetup."Check Purch Direct Unit Cost" := false;
+        BETFNFashionSetup."Check Purch Direct Unit Cost" := false;
         BETFNFashionSetup.Modify();
 
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
@@ -384,11 +383,11 @@ Subtype = Test;
 
     local procedure ModifySalesOrderLines(SalesHeader: Record "Sales Header")
     var
-        LibPriceList: Codeunit "Lib Price List";
         PriceListHeader: Record "Price List Header";
         PriceListLine: Record "Price List Line";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         Item: Record Item;
+        LibPriceList: Codeunit "Lib Price List";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         SalesLine: Record "Sales Line";
         ItemVariant: Record "Item Variant";
     begin

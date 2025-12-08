@@ -52,7 +52,7 @@ page 5232585 "BET FN Ingredient List"
                 field(Season; Rec."BET FN Season")
                 {
                 }
-                field("Ident Numbers Type"; Rec."BET FN Identification Nos Type")
+                field("Ident Numbers Type"; Rec."BET FN Ident Nos Type Enum")
                 {
                 }
                 field("Created From Nonstock Item"; Rec."Created From Nonstock Item")
@@ -811,7 +811,7 @@ page 5232585 "BET FN Ingredient List"
                         ItemVar_LT: Record "Item Variant";
                         CreateVariantsView_LP: Page "BET FN Create Variants View";
                     begin
-                        if Rec."BET FN Identification Nos Type" = Rec."BET FN Identification Nos Type"::Default then begin
+                        if Rec."BET FN Ident Nos Type Enum" = Rec."BET FN Ident Nos Type Enum"::Default then begin
                             ItemVar_LT.Reset();
                             ItemVar_LT.SetRange(ItemVar_LT."Item No.", Rec."No.");
                             ItemVar_LT.FilterGroup(2);

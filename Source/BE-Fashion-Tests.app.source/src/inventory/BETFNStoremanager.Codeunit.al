@@ -5,8 +5,8 @@ codeunit 92101 "BET FN Storemanager"
     TestPermissions = Disabled;
 
     var
-        IsInitialized, GotSTMSetup : Boolean;
         BETFNMobStoremanagerSetup: Record "BET FN Mob Storemanager Setup";
+        IsInitialized, GotSTMSetup : Boolean;
         LibrarySales: Codeunit "Library - Sales";
         LibraryWarehouse: Codeunit "Library - Warehouse";
         BETFNLibraryTransfer: Codeunit "BET FN Library - Transfer";
@@ -63,8 +63,6 @@ codeunit 92101 "BET FN Storemanager"
         BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
         LibraryPriceCalculation: Codeunit "Library - Price Calculation";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
-        LibraryERMCountryData: Codeunit "Library - ERM Country Data";
-        LibraryApplicationArea: Codeunit "Library - Application Area";
     begin
         if IsInitialized then
             exit;

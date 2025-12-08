@@ -379,7 +379,7 @@ report 5407805 "BET FN Transfer Receipt Barc"
                                 Vendor_LT.Get(Item_G."Vendor No.");
                                 VendorNameText := Vendor_LT.Name;
                                 ItemBrandText := Item_G."BET FN Brand";
-                                if (Item_G."BET FN Identification Nos Type" = Item_G."BET FN Identification Nos Type"::EAN) and
+                                if (Item_G."BET FN Ident Nos Type Enum" = Item_G."BET FN Ident Nos Type Enum"::GTIN) and
                                    ("BET FN GTIN Code" = '') then begin
                                     ItemReference.Reset();
                                     ItemReference.BETFNSetGTINReferenceTypeFilter();

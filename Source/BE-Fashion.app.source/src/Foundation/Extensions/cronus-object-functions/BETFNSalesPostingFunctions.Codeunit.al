@@ -313,7 +313,7 @@ codeunit 5079437 "BET FN Sales Posting Functions"
         ItemJournalLine."BET FN Statistic Colour Code" := PurchaseLine."BET FN Statistic Colour Code";
         ItemJournalLine."BET FN Size Run" := PurchaseLine."BET FN Size Run";
         ItemJournalLine."BET FN Size" := PurchaseLine."BET FN Size";
-        ItemJournalLine."BET FN Identification Nos Type" := PurchaseLine."BET FN Identification Nos Type";
+        ItemJournalLine."BET FN Ident Nos Type Enum" := PurchaseLine."BET FN Ident Nos Type Enum";
         ItemJournalLine."BET FN Gross Sales Price LCY" := PurchaseLine."BET FN Gross Sales Price LCY";
         ItemJournalLine."BET FN Valuation Price" := ItemJournalLine."BET FN Gross Sales Price LCY";
         ItemJournalLine."BET FN Label Price LCY" := PurchaseLine."BET FN Label Price LCY";

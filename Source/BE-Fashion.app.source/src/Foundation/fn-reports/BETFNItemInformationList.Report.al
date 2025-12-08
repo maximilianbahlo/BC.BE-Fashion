@@ -1246,7 +1246,7 @@ report 5079370 "BET FN Item Information List"
 
             trigger OnAfterGetRecord()
             begin
-                if "BET FN Identification Nos Type" = "BET FN Identification Nos Type"::Default then
+                if "BET FN Ident Nos Type Enum" = "BET FN Ident Nos Type Enum"::Default then
                     CurrReport.Skip();
 
                 ItemCat_GT.Get("Item Category Code");

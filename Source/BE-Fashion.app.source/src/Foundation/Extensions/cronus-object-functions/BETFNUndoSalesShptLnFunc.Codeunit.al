@@ -106,7 +106,7 @@ codeunit 5079438 "BET FN Undo Sales Shpt Ln Func"
         ItemJournalLine_PT."BET FN Colour" := SalesShipmentLine_PT."BET FN Colour";
         ItemJournalLine_PT."BET FN Size Run" := SalesShipmentLine_PT."BET FN Size Run";
         ItemJournalLine_PT."BET FN Size" := SalesShipmentLine_PT."BET FN Size";
-        ItemJournalLine_PT."BET FN Identification Nos Type" := SalesShipmentLine_PT."BET FN Identification Nos Type";
+        ItemJournalLine_PT."BET FN Ident Nos Type Enum" := SalesShipmentLine_PT."BET FN Ident Nos Type Enum";
         ItemJournalLine_PT."BET FN Gross Sales Price LCY" := SalesShipmentLine_PT."BET FN Gross Sales Price LCY";
         ItemJournalLine_PT."BET FN Label Price LCY" := SalesShipmentLine_PT."BET FN Label Price LCY";
         ItemJournalLine_PT."BET FN GTIN Code" := SalesShipmentLine_PT."BET FN GTIN Code";

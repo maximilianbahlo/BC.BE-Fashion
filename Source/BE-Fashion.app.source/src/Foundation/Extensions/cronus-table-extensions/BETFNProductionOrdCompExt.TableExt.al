@@ -17,6 +17,9 @@ tableextension 5079432 "BET FN Production Ord Comp Ext" extends "Prod. Order Com
             Caption = 'Ident Numbers Type';
             OptionCaption = 'Default,Single Ident,Group Ident,EAN';
             OptionMembers = Default,"Single Ident","Group Ident",EAN;
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Replaced by Enum "BET FN Identification Nos Type" (field 5079206) for extensibility.';
+            ObsoleteTag = '27.0';
 
             trigger OnValidate()
             var
@@ -27,6 +30,28 @@ tableextension 5079432 "BET FN Production Ord Comp Ext" extends "Prod. Order Com
                     ProdOrderComponentFunction_LC.GetItem_FN(Item_LT, Rec);
                     TestField("BET FN Identification Nos Type", Item_LT."BET FN Identification Nos Type");
                 end;
+            end;
+        }
+        field(5079206; "BET FN Ident Nos Type Enum"; Enum "BET FN Identification Nos Type")
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Ident Numbers Type';
+            AllowInCustomizations = AsReadWrite;
+
+            trigger OnValidate()
+            var
+                Item_LT: Record Item;
+                ProdOrderComponentFunction_LC: Codeunit "BET FN Prod Ord Comp Func";
+            begin
+                if ("Item No." <> '') then begin
+                    ProdOrderComponentFunction_LC.GetItem_FN(Item_LT, Rec);
+#pragma warning disable AL0432
+                    TestField("BET FN Ident Nos Type Enum", Item_LT."BET FN Ident Nos Type Enum");
+#pragma warning restore AL0432
+                end;
+#pragma warning disable AL0432
+                "BET FN Identification Nos Type" := "BET FN Ident Nos Type Enum".AsInteger();
+#pragma warning restore AL0432
             end;
         }
         field(5079205; "BET FN Size Run"; Code[10])

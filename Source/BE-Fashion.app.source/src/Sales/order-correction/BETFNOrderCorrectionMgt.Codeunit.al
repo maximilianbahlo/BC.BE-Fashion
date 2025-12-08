@@ -612,7 +612,7 @@ codeunit 5079261 "BET FN Order Correction Mgt"
                 if not IsHandled then begin
                     // Ursprungsartikel Prüfung ob Standardartikel
                     SourceItem.Get(OrderCorrectionLine_PT."Item No.");
-                    if SourceItem."BET FN Identification Nos Type" <> SourceItem."BET FN Identification Nos Type"::Default then
+                    if SourceItem."BET FN Ident Nos Type Enum" <> SourceItem."BET FN Ident Nos Type Enum"::Default then
                         OrderCorrectionLine_PT.TestField("Variant Code");
                 end;
 
@@ -666,7 +666,7 @@ codeunit 5079261 "BET FN Order Correction Mgt"
                                     if not IsHandled then begin
                                         // Ursprungsartikel Prüfung ob Standardartikel
                                         NewItem.Get(OrderCorrectionLine_PT."Substitute Item No.");
-                                        if NewItem."BET FN Identification Nos Type" <> NewItem."BET FN Identification Nos Type"::Default then
+                                        if NewItem."BET FN Ident Nos Type Enum" <> NewItem."BET FN Ident Nos Type Enum"::Default then
                                             OrderCorrectionLine_PT.TestField("Substitute Variant Code");
                                         IsHandled := false;
                                         OnBeforeNewSubstituteSalesLine(OrderCorrectionLine_PT, SalesLine2, NewSalesLine, IsHandled);

@@ -92,6 +92,14 @@ page 5232553 "BET FN Package Line List"
                 field("Identification Nos Type"; Rec."Identification Nos Type")
                 {
                     Visible = false;
+                    Enabled = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'Replaced by Identification Nos Type Enum field to support extensibility';
+                    ObsoleteTag = '27.0';
+                }
+                field("Identification Nos Type Enum"; Rec."Identification Nos Type Enum")
+                {
+                    Visible = false;
                 }
                 field("Serial No."; Rec."Serial No.")
                 {

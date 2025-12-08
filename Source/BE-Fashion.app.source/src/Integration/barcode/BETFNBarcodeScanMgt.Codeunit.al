@@ -614,7 +614,7 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
         PhysInvtRecordingLine_LT.SetRange("Variant Code", VariantCode_L);
 
         if BETFNBarcodeScanSource = BETFNBarcodeScanSource::"Identification Card" then
-            if IdentCard_LT."Ident Numbers Type" = IdentCard_LT."Ident Numbers Type"::"Single Ident" then
+            if IdentCard_LT."Ident Numbers Type Enum" = IdentCard_LT."Ident Numbers Type Enum"::"Single Ident" then
                 PhysInvtRecordingLine_LT.SetRange("Serial No.", Barcode_P)
             else
                 PhysInvtRecordingLine_LT.SetRange("Lot No.", Barcode_P);
@@ -660,7 +660,7 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
             PhysInvtRecordingLine_LT.Validate("Variant Code", VariantCode_L);
 
             if BETFNBarcodeScanSource = BETFNBarcodeScanSource::"Identification Card" then
-                if IdentCard_LT."Ident Numbers Type" = IdentCard_LT."Ident Numbers Type"::"Single Ident" then
+                if IdentCard_LT."Ident Numbers Type Enum" = IdentCard_LT."Ident Numbers Type Enum"::"Single Ident" then
                     PhysInvtRecordingLine_LT.Validate("Serial No.", Barcode_P)
                 else
                     PhysInvtRecordingLine_LT.Validate("Lot No.", Barcode_P);

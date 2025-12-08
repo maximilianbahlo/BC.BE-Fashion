@@ -228,7 +228,7 @@ codeunit 5079229 "BET FN Keep In Stock Mgt"
                             DistributionLinePurchase_LT.FieldNo(DistributionLinePurchase_LT."Field 30") do begin
                     Count_L := Count_L + 1;
                     Item_LT.Get(DistributionLinePurchase_LT."Item No.");
-                    if Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type"::Default then begin
+                    if Item_LT."BET FN Ident Nos Type Enum" = Item_LT."BET FN Ident Nos Type Enum"::Default then begin
                         ItemVariant_LT.Reset();
                         ItemVariant_LT.SetCurrentKey("Item No.", Code);
                         ItemVariant_LT.SetRange("Item No.", DistributionLinePurchase_LT."Item No.");

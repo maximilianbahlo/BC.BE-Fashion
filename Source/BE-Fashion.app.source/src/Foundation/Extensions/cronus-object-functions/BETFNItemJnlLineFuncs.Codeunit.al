@@ -54,7 +54,7 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         ItemJournalLine_PT."BET FN Statistic Colour Code" := SalesLine_PT."BET FN Statistic Colour Code";
         ItemJournalLine_PT."BET FN Size Run" := SalesLine_PT."BET FN Size Run";
         ItemJournalLine_PT."BET FN Size" := SalesLine_PT."BET FN Size";
-        ItemJournalLine_PT."BET FN Identification Nos Type" := SalesLine_PT."BET FN Identification Nos Type";
+        ItemJournalLine_PT."BET FN Ident Nos Type Enum" := SalesLine_PT."BET FN Ident Nos Type Enum";
         ItemJournalLine_PT."BET FN GTIN Code" := SalesLine_PT."BET FN GTIN Code";
         ItemJournalLine_PT."BET FN Order Season" := SalesLine_PT."BET FN Order Season";
         Item_LT.Get(SalesLine_PT."No.");
@@ -124,7 +124,7 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         ItemJournalLine_PT."BET FN Statistic Colour Code" := PurchLine_PT."BET FN Statistic Colour Code";
         ItemJournalLine_PT."BET FN Size Run" := PurchLine_PT."BET FN Size Run";
         ItemJournalLine_PT."BET FN Size" := PurchLine_PT."BET FN Size";
-        ItemJournalLine_PT."BET FN Identification Nos Type" := PurchLine_PT."BET FN Identification Nos Type";
+        ItemJournalLine_PT."BET FN Ident Nos Type Enum" := PurchLine_PT."BET FN Ident Nos Type Enum";
         ItemJournalLine_PT."BET FN Gross Sales Price LCY" := PurchLine_PT."BET FN Gross Sales Price LCY";
         ItemJournalLine_PT."BET FN Label Price LCY" := PurchLine_PT."BET FN Label Price LCY";
         ItemJournalLine_PT."BET FN Valuation Price" := PurchLine_PT."BET FN Gross Sales Price LCY";
@@ -188,7 +188,7 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         ItemJnlLine_PT."BET FN Label Price LCY" := ValueEntry_PT."BET FN Label Price LCY";
         if Item_LT.Get(ItemJnlLine_PT."Item No.") then begin
             ItemJnlLine_PT."BET FN Brand" := Item_LT."BET FN Brand";
-            ItemJnlLine_PT."BET FN Identification Nos Type" := Item_LT."BET FN Identification Nos Type";
+            ItemJnlLine_PT."BET FN Ident Nos Type Enum" := Item_LT."BET FN Ident Nos Type Enum";
             ItemJnlLine_PT."BET FN Vendor Item No 50" := Item_LT."Vendor Item No.";
             ItemJnlLine_PT."BET FN Vendor No" := Item_LT."Vendor No.";
             ItemJnlLine_PT."BET FN Division" := Item_LT."BET FN Division";
@@ -324,7 +324,7 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
     begin
         // Übernommen aus TAB83
         Variant_LT.Reset();
-        if (JournalLine_PT."BET FN Identification Nos Type" <> JournalLine_PT."BET FN Identification Nos Type"::Default) then
+        if (JournalLine_PT."BET FN Ident Nos Type Enum" <> JournalLine_PT."BET FN Ident Nos Type Enum"::Default) then
             if (JournalLine_PT."BET FN Colour" = '') or (JournalLine_PT."BET FN Size Run" = '') or (JournalLine_PT."BET FN Size" = '') then begin
                 if JournalLine_PT."Variant Code" <> '' then
                     JournalLine_PT."Variant Code" := '';
@@ -419,7 +419,7 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
 #pragma warning restore AL0432
     begin
         // Übernommen aus TAB83
-        if (ItemJournalLine_PT."BET FN Identification Nos Type" <> ItemJournalLine_PT."BET FN Identification Nos Type"::Default) and (ItemJournalLine_PT."Variant Code" = '') then
+        if (ItemJournalLine_PT."BET FN Ident Nos Type Enum" <> ItemJournalLine_PT."BET FN Ident Nos Type Enum"::Default) and (ItemJournalLine_PT."Variant Code" = '') then
             exit;
         if EAN_LT.GetEAN_FN(ItemJournalLine_PT."Item No.", ItemJournalLine_PT."Variant Code", EAN_LT) then
             ItemJournalLine_PT."BET FN EAN Code" := EAN_LT.Code
@@ -430,7 +430,7 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         ItemReference: Record "Item Reference";
     begin
         // Übernommen aus TAB83
-        if (ItemJournalLine."BET FN Identification Nos Type" <> ItemJournalLine."BET FN Identification Nos Type"::Default) and (ItemJournalLine."Variant Code" = '') then
+        if (ItemJournalLine."BET FN Ident Nos Type Enum" <> ItemJournalLine."BET FN Ident Nos Type Enum"::Default) and (ItemJournalLine."Variant Code" = '') then
             exit;
 
         if ItemReference.BETFNGetGTIN(ItemJournalLine."Item No.", ItemJournalLine."Variant Code", ItemReference) then
@@ -501,7 +501,7 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         ItemJournalLine."BET FN Brand" := Item."BET FN Brand";
         ItemJournalLine."BET FN Division" := Item."BET FN Division";
         ItemJournalLine."BET FN Main Waregroup" := Item."BET FN Main Waregroup";
-        ItemJournalLine.Validate(ItemJournalLine."BET FN Identification Nos Type", Item."BET FN Identification Nos Type");
+        ItemJournalLine.Validate(ItemJournalLine."BET FN Ident Nos Type Enum", Item."BET FN Ident Nos Type Enum");
         // für Standardartikel
         CalcGrossSalesPrices_FN(ItemJournalLine);
 
@@ -554,7 +554,7 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
             ItemJournalLine_PT."BET FN Main Waregroup" := Item."BET FN Main Waregroup";
             ItemJournalLine_PT."BET FN Brand" := Item."BET FN Brand";
             ItemJournalLine_PT."BET FN VAT Bus Posting Gr Pr" := Item."VAT Bus. Posting Gr. (Price)";
-            ItemJournalLine_PT."BET FN Identification Nos Type" := Item."BET FN Identification Nos Type";
+            ItemJournalLine_PT."BET FN Ident Nos Type Enum" := Item."BET FN Ident Nos Type Enum";
             GetGTIN(ItemJournalLine_PT);
         end;
     end;
@@ -761,7 +761,7 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         UnitCostValue: Decimal;
     begin
         OnBeforeCalcUnitAmountForPositiveAdjustment(ItemJournalLine, CalledByFieldNo, IsHandled);
-        
+
         // exit if unit amount calculation already handled by SkipGetUnitAmountForSerialNoAndLotNo();
         // #todo event erweiterung beantragen für Item, GLSetup
         if IsHandled then

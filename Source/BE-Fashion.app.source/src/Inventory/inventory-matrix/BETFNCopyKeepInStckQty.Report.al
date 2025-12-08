@@ -278,7 +278,7 @@ report 5079208 "BET FN Copy Keep In Stck Qty"
 
         if not IsCopyAllItems then begin
             Item.Get(CopyFromItemGlobal);
-            if Item."BET FN Identification Nos Type" = Item."BET FN Identification Nos Type"::Default then
+            if Item."BET FN Ident Nos Type Enum" = Item."BET FN Ident Nos Type Enum"::Default then
                 Error(NotAllowedForDefaultItemsErr);
 
             if CopyFromItemGlobal = '' then

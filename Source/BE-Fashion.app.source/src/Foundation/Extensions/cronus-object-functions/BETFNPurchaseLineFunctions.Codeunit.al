@@ -454,7 +454,7 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         EAN_LT: Record "BET FN EAN";
 #pragma warning restore AL0432        
     begin
-        if ((PurchaseLine_PT."BET FN Identification Nos Type" <> PurchaseLine_PT."BET FN Identification Nos Type"::Default) and (PurchaseLine_PT."Variant Code" = '')) or (PurchaseLine_PT.Type <> PurchaseLine_PT.Type::Item) then
+        if ((PurchaseLine_PT."BET FN Ident Nos Type Enum" <> PurchaseLine_PT."BET FN Ident Nos Type Enum"::Default) and (PurchaseLine_PT."Variant Code" = '')) or (PurchaseLine_PT.Type <> PurchaseLine_PT.Type::Item) then
             exit;
         if EAN_LT.GetEAN_FN(PurchaseLine_PT."No.", PurchaseLine_PT."Variant Code", EAN_LT) then
             PurchaseLine_PT."BET FN EAN Code" := EAN_LT.Code
@@ -464,7 +464,7 @@ codeunit 5079403 "BET FN Purchase Line Functions"
     var
         ItemReference: Record "Item Reference";
     begin
-        if ((PurchaseLine."BET FN Identification Nos Type" <> PurchaseLine."BET FN Identification Nos Type"::Default) and (PurchaseLine."Variant Code" = '')) or (PurchaseLine.Type <> PurchaseLine.Type::Item) then
+        if ((PurchaseLine."BET FN Ident Nos Type Enum" <> PurchaseLine."BET FN Ident Nos Type Enum"::Default) and (PurchaseLine."Variant Code" = '')) or (PurchaseLine.Type <> PurchaseLine.Type::Item) then
             exit;
 
         if ItemReference.BETFNGetGTIN(PurchaseLine."No.", PurchaseLine."Variant Code", ItemReference) then
@@ -824,7 +824,7 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         if PurchaseLine."No." = '' then
             exit;
 
-        if PurchaseLine."BET FN Identification Nos Type" = PurchaseLine."BET FN Identification Nos Type"::Default then
+        if PurchaseLine."BET FN Ident Nos Type Enum" = PurchaseLine."BET FN Ident Nos Type Enum"::Default then
             exit;
 
         case true of
@@ -1062,7 +1062,7 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         PurchLine."BET FN Division" := Item."BET FN Division";
         PurchLine."BET FN Main Waregroup" := Item."BET FN Main Waregroup";
         PurchLine."BET FN Sales Zone" := Item."BET FN Sales Zone";
-        PurchLine.Validate(PurchLine."BET FN Identification Nos Type", Item."BET FN Identification Nos Type");
+        PurchLine.Validate(PurchLine."BET FN Ident Nos Type Enum", Item."BET FN Ident Nos Type Enum");
         PurchLine."BET FN No 2" := Item."No. 2";
 
         // Get additional fashion attributes
@@ -1163,7 +1163,7 @@ codeunit 5079403 "BET FN Purchase Line Functions"
                     PurchaseLine_PT."BET FN Label Type" := ItemCat_LT."BET FN Def Label Type";
 
                     if PurchaseLine_PT."Item Category Code" <> '' then begin
-                        PurchaseLine_PT."BET FN Identification Nos Type" := ItemCat_LT."BET FN Def Ident No Type";
+                        PurchaseLine_PT."BET FN Ident Nos Type Enum" := ItemCat_LT."BET FN Def Ident Nos Type Enum";
                         PurchaseLine_PT."BET FN Division" := ItemCat_LT."BET FN Division";
                         PurchaseLine_PT."BET FN Main Waregroup" := ItemCat_LT."BET FN Main Waregroup";
                         PurchaseLine_PT."Posting Group" := ItemCat_LT."BET FN Def Inventory Post Gr";
@@ -1246,7 +1246,7 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         FashionCreateNewVariants_LC: Codeunit "BET FN Create Vrnts And More";
         PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
     begin
-        if (OrderLine_PT."BET FN Identification Nos Type" <> OrderLine_PT."BET FN Identification Nos Type"::Default) then
+        if (OrderLine_PT."BET FN Ident Nos Type Enum" <> OrderLine_PT."BET FN Ident Nos Type Enum"::Default) then
             if (OrderLine_PT.Type = OrderLine_PT.Type::Item) and (OrderLine_PT."No." <> '') then begin
                 if (OrderLine_PT."BET FN Colour" = '') or (OrderLine_PT."BET FN Size Run" = '') or (OrderLine_PT."BET FN Size" = '') then begin
                     if OrderLine_PT."Variant Code" <> '' then
@@ -1688,7 +1688,7 @@ codeunit 5079403 "BET FN Purchase Line Functions"
             PurchaseLine."BET FN Division" := Item."BET FN Division";
             PurchaseLine."BET FN Main Waregroup" := Item."BET FN Main Waregroup";
             PurchaseLine."BET FN Sales Zone" := Item."BET FN Sales Zone";
-            PurchaseLine.Validate("BET FN Identification Nos Type", Item."BET FN Identification Nos Type");
+            PurchaseLine.Validate("BET FN Ident Nos Type Enum", Item."BET FN Ident Nos Type Enum");
             PurchaseLine."BET FN No 2" := Item."No. 2";
 
             PurchaseLine."BET FN FDim1" := Item."BET FN FDim1";

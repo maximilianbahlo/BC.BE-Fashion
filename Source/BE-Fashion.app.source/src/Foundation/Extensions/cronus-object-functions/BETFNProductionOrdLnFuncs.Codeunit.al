@@ -25,7 +25,7 @@ codeunit 5138727 "BET FN Production Ord Ln Funcs"
         if not BETFNFashionSetup."Use FN Production Handling" then
             exit;
         // aus TAB5406 Prod. Order Line
-        if (ProdLine_PT."BET FN Identification Nos Type" <> ProdLine_PT."BET FN Identification Nos Type"::Default) then
+        if (ProdLine_PT."BET FN Ident Nos Type Enum" <> ProdLine_PT."BET FN Ident Nos Type Enum"::Default) then
             if ProdLine_PT."Item No." <> '' then
                 if (ProdLine_PT."BET FN Colour" = '') or (ProdLine_PT."BET FN Size Run" = '') or (ProdLine_PT."BET FN Size" = '') then begin
                     if ProdLine_PT."Variant Code" <> '' then
@@ -115,7 +115,7 @@ codeunit 5138727 "BET FN Production Ord Ln Funcs"
             ProdOrderLine."BET FN Colour" := ItemReference."BET FN Colour";
             ProdOrderLine."BET FN Size Run" := ItemReference."BET FN Size Run";
             ProdOrderLine."BET FN Size" := ItemReference."BET FN Size";
-            ProdOrderLine."BET FN Identification Nos Type" := ProdOrderLine."BET FN Identification Nos Type"::EAN;
+            ProdOrderLine."BET FN Ident Nos Type Enum" := ProdOrderLine."BET FN Ident Nos Type Enum"::GTIN;
             ProdOrderLine.Validate("BET FN Size");
         end;
     end;
@@ -179,7 +179,7 @@ codeunit 5138727 "BET FN Production Ord Ln Funcs"
         // Übernommen aus TAB5406 Item No. - OnValidate().
         ProductionOrder_LT.Get(ProdOrderLine_PT.Status, ProdOrderLine_PT."Prod. Order No.");
         if ProductionOrder_LT."Source Type" <> ProductionOrder_LT."Source Type"::Family then begin
-            ProdOrderLine_PT.Validate(ProdOrderLine_PT."BET FN Identification Nos Type", Item_PT."BET FN Identification Nos Type");
+            ProdOrderLine_PT.Validate(ProdOrderLine_PT."BET FN Ident Nos Type Enum", Item_PT."BET FN Ident Nos Type Enum");
             SizeRunAssi_LT.Reset();
             SizeRunAssi_LT.SetRange("Item No.", ProdOrderLine_PT."Item No.");
             if SizeRunAssi_LT.Find('-') and (SizeRunAssi_LT.Next() = 0) then

@@ -4,7 +4,7 @@
 codeunit 92030 "BET FN Item Journal Line"
 {
     Access = Internal;
-Subtype = Test;
+    Subtype = Test;
     TestPermissions = Disabled;
 
     var
@@ -13,7 +13,6 @@ Subtype = Test;
         BETFNLibraryTransfer: Codeunit "BET FN Library - Transfer";
         LibraryInventory: Codeunit "Library - Inventory";
         LibraryPriceCalculation: Codeunit "Library - Price Calculation";
-        LibrarySales: Codeunit "Library - Sales";
         LibrarySetupStorage: Codeunit "Library - Setup Storage";
         LibraryVariableStorage: Codeunit "Library - Variable Storage";
         LibraryWarehouse: Codeunit "Library - Warehouse";
@@ -113,7 +112,6 @@ Subtype = Test;
         Location: Record Location;
         PriceListHeader: Record "Price List Header";
         PriceListLine: Record "Price List Line";
-        LIbSales: Codeunit "Lib Sales";
         LibPriceList: Codeunit "Lib Price List";
         LibraryRandom: Codeunit "Library - Random";
     begin

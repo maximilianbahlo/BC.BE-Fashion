@@ -93,7 +93,7 @@ codeunit 5138731 "BET FN Item Variant Functions"
     begin
         // Check if variant for size run, size and colour is already existing.
         Item_LT.Get(ItemVariant_PT."Item No.");
-        if Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type"::Default then
+        if Item_LT."BET FN Ident Nos Type Enum" = Item_LT."BET FN Ident Nos Type Enum"::Default then
             exit;
 
         ItemVariant_LT.SetCurrentKey("Item No.");

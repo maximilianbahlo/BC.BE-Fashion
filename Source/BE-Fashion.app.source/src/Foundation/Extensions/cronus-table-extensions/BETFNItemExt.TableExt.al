@@ -14,6 +14,17 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             OptionCaption = 'Default,Single Ident,Group Ident,EAN';
             OptionMembers = Default,"Single Ident","Group Ident",EAN;
             ToolTip = 'Specifies the Ident Numbers Type.';
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Replaced by Enum field "BET FN Ident Nos Type Enum" for extensibility. This field will be removed in a future version.';
+            ObsoleteTag = '27.0';
+        }
+        field(5079205; "BET FN Ident Nos Type Enum"; Enum "BET FN Identification Nos Type")
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Ident Numbers Type';
+            InitValue = GTIN;
+            ToolTip = 'Specifies the Ident Numbers Type.';
+            AllowInCustomizations = AsReadOnly;
         }
         field(5079230; "BET FN Season"; Code[10])
         {
@@ -905,7 +916,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         key("BET FN Key20"; "BET FN Sorting")
         {
         }
-        key("BET FN Key21"; "BET FN Identification Nos Type")
+        key("BET FN Key21"; "BET FN Ident Nos Type Enum")
         {
         }
         key("BET FN Key22"; "BET FN Ingredient")

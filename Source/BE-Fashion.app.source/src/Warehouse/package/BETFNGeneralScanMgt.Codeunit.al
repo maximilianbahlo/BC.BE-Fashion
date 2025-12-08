@@ -418,10 +418,10 @@ codeunit 5407507 "BET FN General Scan Mgt"
         PackageLine_LT.SetRange("Size Run", IdentificationCard_PT."Size Run");
         PackageLine_LT.SetRange(Size, IdentificationCard_PT.Size);
         PackageLine_LT.SetRange(Colour, IdentificationCard_PT.Colour);
-        case IdentificationCard_PT."Ident Numbers Type" of
-            IdentificationCard_PT."Ident Numbers Type"::"Single Ident":
+        case IdentificationCard_PT."Ident Numbers Type Enum" of
+            IdentificationCard_PT."Ident Numbers Type Enum"::"Single Ident":
                 PackageLine_LT.SetRange("Serial No.", IdentificationCard_PT."No.");
-            IdentificationCard_PT."Ident Numbers Type"::"Group Ident":
+            IdentificationCard_PT."Ident Numbers Type Enum"::"Group Ident":
                 PackageLine_LT.SetRange("Lot No.", IdentificationCard_PT."No.");
         end;
         PackageLine_LT.ReadIsolation := PackageLine_LT.ReadIsolation::UpdLock;
@@ -472,7 +472,7 @@ codeunit 5407507 "BET FN General Scan Mgt"
         PackageLine_LT."Shipment No." := WhsShipLine_PT."No.";
         PackageLine_LT."Shipment Line No." := WhsShipLine_PT."Line No.";
         PackageLine_LT."EAN-Code" := EAN_PT.Code;
-        PackageLine_LT."Identification Nos Type" := PackageLine_LT."Identification Nos Type"::EAN;
+        PackageLine_LT."Identification Nos Type Enum" := PackageLine_LT."Identification Nos Type Enum"::GTIN;
         PackageLine_LT."Item No." := WhsShipLine_PT."Item No.";
         PackageLine_LT."Item No. 2" := WhsShipLine_PT."BET FN Item No 2";
         PackageLine_LT."Size Run" := WhsShipLine_PT."BET FN Size Run";
@@ -516,7 +516,7 @@ codeunit 5407507 "BET FN General Scan Mgt"
         BETFNPackageLine."Shipment No." := WarehouseShipmentLine."No.";
         BETFNPackageLine."Shipment Line No." := WarehouseShipmentLine."Line No.";
         BETFNPackageLine."GTIN Code" := ItemReference."Reference No.";
-        BETFNPackageLine."Identification Nos Type" := BETFNPackageLine."Identification Nos Type"::EAN;
+        BETFNPackageLine."Identification Nos Type Enum" := BETFNPackageLine."Identification Nos Type Enum"::GTIN;
         BETFNPackageLine."Item No." := WarehouseShipmentLine."Item No.";
         BETFNPackageLine."Item No. 2" := WarehouseShipmentLine."BET FN Item No 2";
         BETFNPackageLine."Size Run" := WarehouseShipmentLine."BET FN Size Run";
@@ -558,11 +558,11 @@ codeunit 5407507 "BET FN General Scan Mgt"
         PackageLine_LT."Shipment No." := WhsShipLine_PT."No.";
         PackageLine_LT."Shipment Line No." := WhsShipLine_PT."Line No.";
         //PackageLine_LT."EAN-Code" := EAN_PT.Code;
-        PackageLine_LT."Identification Nos Type" := IdentificationCard."Ident Numbers Type";
-        case IdentificationCard."Ident Numbers Type" of
-            IdentificationCard."Ident Numbers Type"::"Single Ident":
+        PackageLine_LT."Identification Nos Type Enum" := IdentificationCard."Ident Numbers Type Enum";
+        case IdentificationCard."Ident Numbers Type Enum" of
+            IdentificationCard."Ident Numbers Type Enum"::"Single Ident":
                 PackageLine_LT."Serial No." := IdentificationCard."No.";
-            IdentificationCard."Ident Numbers Type"::"Group Ident":
+            IdentificationCard."Ident Numbers Type Enum"::"Group Ident":
                 PackageLine_LT."Lot No." := IdentificationCard."No.";
         end;
         PackageLine_LT."Item No." := WhsShipLine_PT."Item No.";
@@ -608,7 +608,7 @@ codeunit 5407507 "BET FN General Scan Mgt"
         PackageLine_LT."Shipment No." := WhsShipLine_PT."No.";
         PackageLine_LT."Shipment Line No." := WhsShipLine_PT."Line No.";
         //PackageLine_LT."EAN-Code" := EAN_PT.Code;
-        PackageLine_LT."Identification Nos Type" := Item."BET FN Identification Nos Type";
+        PackageLine_LT."Identification Nos Type Enum" := Item."BET FN Ident Nos Type Enum";
         PackageLine_LT."Reference No." := ItemReference."Reference No.";
         PackageLine_LT."Item No." := WhsShipLine_PT."Item No.";
         PackageLine_LT."Item No. 2" := WhsShipLine_PT."BET FN Item No 2";
@@ -735,8 +735,8 @@ codeunit 5407507 "BET FN General Scan Mgt"
             repeat
                 WarehouseShipmentLine_LT.TestField("BET FN GTIN Code");
                 Item.Get(WarehouseShipmentLine_LT."Item No.");
-                case Item."BET FN Identification Nos Type" of
-                    Item."BET FN Identification Nos Type"::EAN:
+                case Item."BET FN Ident Nos Type Enum" of
+                    Item."BET FN Ident Nos Type Enum"::GTIN:
                         begin
                             ItemReference.Reset();
                             ItemReference.BETFNSetGTINReferenceTypeFilter();
@@ -744,7 +744,7 @@ codeunit 5407507 "BET FN General Scan Mgt"
                             ItemReference.FindFirst();  // must exist
                             CreatePackageLineGTIN(PackageHeader_LT, WarehouseShipmentLine_LT, ItemReference, WarehouseShipmentLine_LT."BET FN Quantity For Manual Pkg");
                         end;
-                    Item."BET FN Identification Nos Type"::"Group Ident", Item."BET FN Identification Nos Type"::"Single Ident":
+                    Item."BET FN Ident Nos Type Enum"::"Group Ident", Item."BET FN Ident Nos Type Enum"::"Single Ident":
                         begin
                             ReservationEntry_LT.Reset();
                             ReservationEntry_LT.SetRange("Source Type", WarehouseShipmentLine_LT."Source Type");  //39
@@ -756,7 +756,7 @@ codeunit 5407507 "BET FN General Scan Mgt"
                                     ReservationEntry_LT.FindSet(false)
                                 else
                                     ReservationEntry_LT.Next();
-                                if Item."BET FN Identification Nos Type" = Item."BET FN Identification Nos Type"::"Single Ident" then
+                                if Item."BET FN Ident Nos Type Enum" = Item."BET FN Ident Nos Type Enum"::"Single Ident" then
                                     IdentificationCard.Get(ReservationEntry_LT."Serial No.")
                                 else
                                     IdentificationCard.Get(ReservationEntry_LT."Lot No.");

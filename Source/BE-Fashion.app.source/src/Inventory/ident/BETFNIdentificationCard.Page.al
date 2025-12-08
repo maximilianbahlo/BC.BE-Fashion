@@ -31,6 +31,15 @@ page 5079438 "BET FN Identification Card"
                 field("Ident Numbers Type"; Rec."Ident Numbers Type")
                 {
                     Editable = false;
+                    Visible = false;
+                    Enabled = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'Replaced by Ident Numbers Type Enum field to support extensibility';
+                    ObsoleteTag = '27.0';
+                }
+                field("Ident Numbers Type Enum"; Rec."Ident Numbers Type Enum")
+                {
+                    Editable = false;
                 }
                 field("Main Ident No."; Rec."Main Ident No.")
                 {

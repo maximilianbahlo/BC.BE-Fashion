@@ -121,7 +121,6 @@ codeunit 92033 "BET FN Library - Item Request"
         ItemJournalLine: Record "Item Journal Line";
         PriceListHeader: Record "Price List Header";
         PriceListLine: Record "Price List Line";
-        LIbSales: Codeunit "Lib Sales";
         LibPriceList: Codeunit "Lib Price List";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         NextLineNo: Integer;

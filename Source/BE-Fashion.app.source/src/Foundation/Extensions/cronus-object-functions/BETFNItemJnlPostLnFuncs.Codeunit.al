@@ -119,7 +119,7 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
         PhysInvtLedgEntry_PT."BET FN GTIN Code" := ItemJournalLine_PT."BET FN GTIN Code";
         PhysInvtLedgEntry_PT."Inventory Posting Group" := ItemJournalLine_PT."Inventory Posting Group";
         PhysInvtLedgEntry_PT."BET FN Gross Sales Price LCY" := ItemJournalLine_PT."BET FN Gross Sales Price LCY";
-        PhysInvtLedgEntry_PT."BET FN Identification Nos Type" := ItemJournalLine_PT."BET FN Identification Nos Type";
+        PhysInvtLedgEntry_PT."BET FN Ident Nos Type Enum" := ItemJournalLine_PT."BET FN Ident Nos Type Enum";
         PhysInvtLedgEntry_PT."BET FN Item Category Code" := ItemJournalLine_PT."Item Category Code";
         PhysInvtLedgEntry_PT."Salespers./Purch. Code" := ItemJournalLine_PT."Salespers./Purch. Code";
         // FN Dimensionen

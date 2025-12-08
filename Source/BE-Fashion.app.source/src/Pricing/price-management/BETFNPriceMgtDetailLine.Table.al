@@ -87,6 +87,15 @@ table 5079253 "BET FN Price Mgt Detail Line"
             OptionCaption = 'Default,Single Ident,Group Ident,EAN';
             OptionMembers = Default,"Single Ident","Group Ident",EAN;
             ToolTip = 'Specifies the Ident Numbers Type.';
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Replaced by Ident Numbers Type Enum field to support extensibility';
+            ObsoleteTag = '27.0';
+        }
+        field(5079205; "Ident Numbers Type Enum"; Enum "BET FN Identification Nos Type")
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Ident Numbers Type';
+            ToolTip = 'Specifies the Ident Numbers Type.';
         }
         field(21; "Size Run"; Code[10])
         {

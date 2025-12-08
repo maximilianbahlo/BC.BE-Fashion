@@ -31,6 +31,35 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
             OptionCaption = 'Default,Single Ident,Group Ident,EAN';
             OptionMembers = Default,"Single Ident","Group Ident",EAN;
             ToolTip = 'Specifies the Ident Numbers Type.';
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Replaced by BET FN Ident Nos Type Enum (field 5079206). Use the new Enum field for extensibility.';
+            ObsoleteTag = '27.0';
+
+            trigger OnValidate()
+            var
+                IdentNosTypeEnum: Enum "BET FN Identification Nos Type";
+            begin
+                // Sync old Option field to new Enum field for backward compatibility
+#pragma warning disable AL0432
+                IdentNosTypeEnum := Enum::"BET FN Identification Nos Type".FromInteger("BET FN Identification Nos Type");
+#pragma warning restore AL0432
+                "BET FN Ident Nos Type Enum" := IdentNosTypeEnum;
+            end;
+        }
+        field(5079206; "BET FN Ident Nos Type Enum"; Enum "BET FN Identification Nos Type")
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Ident Numbers Type';
+            ToolTip = 'Specifies the Ident Numbers Type.';
+            AllowInCustomizations = AsReadWrite;
+
+            trigger OnValidate()
+            begin
+                // Sync new Enum field back to old Option field for backward compatibility
+#pragma warning disable AL0432
+                "BET FN Identification Nos Type" := "BET FN Ident Nos Type Enum".AsInteger();
+#pragma warning restore AL0432
+            end;
         }
         field(5079205; "BET FN Size Run"; Code[10])
         {
@@ -45,7 +74,7 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
                 IdentNoTypeDefaultNotAllowedErr: Label 'Ident No Type Default is not allowed.';
             begin
                 if "BET FN Size Run" <> '' then
-                    if "BET FN Identification Nos Type" = "BET FN Identification Nos Type"::Default then
+                    if "BET FN Ident Nos Type Enum" = "BET FN Ident Nos Type Enum"::Default then
                         Error(IdentNoTypeDefaultNotAllowedErr);
 
                 // [fn core] Checks if the document line is allowed to modify the variant releated fields (variant, colour, size run, size).
@@ -68,7 +97,7 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
                 IdentNoTypeDefaultNotAllowedErr: Label 'Ident No Type Default is not allowed.';
             begin
                 if "BET FN Size" <> '' then
-                    if "BET FN Identification Nos Type" = "BET FN Identification Nos Type"::Default then
+                    if "BET FN Ident Nos Type Enum" = "BET FN Ident Nos Type Enum"::Default then
                         Error(IdentNoTypeDefaultNotAllowedErr);
 
                 // [fn core] Checks if the document line is allowed to modify the variant releated fields (variant, colour, size run, size).
@@ -91,7 +120,7 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
                 IdentNoTypeDefaultNotAllowedErr: Label 'Ident No Type Default is not allowed.';
             begin
                 if "BET FN Colour" <> '' then
-                    if "BET FN Identification Nos Type" = "BET FN Identification Nos Type"::Default then
+                    if "BET FN Ident Nos Type Enum" = "BET FN Ident Nos Type Enum"::Default then
                         Error(IdentNoTypeDefaultNotAllowedErr);
 
                 // [fn core] Checks if the document line is allowed to modify the variant releated fields (variant, colour, size run, size).

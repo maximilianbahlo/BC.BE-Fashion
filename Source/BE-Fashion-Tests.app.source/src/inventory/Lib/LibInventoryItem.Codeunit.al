@@ -24,12 +24,6 @@ codeunit 92108 "Lib Inventory Item"
     /// <param name="ItemVariant"></param>
     procedure CreateFullFashionItem(var Item: Record Item; var ItemVariant: Record "Item Variant")
     var
-        BETFNSizeRunsTotal: Record "BET FN Size Runs Total";
-        BETFNSizesTotal: Record "BET FN Sizes Total";
-        BETFNSizesAssigned: Record "BET FN Sizes Assigned";
-        BETFNSizeRunsAssigned: Record "BET FN Size Runs Assigned";
-        BETFNColour: Record "BET FN Colour";
-        BETFNColoursAssigned: Record "BET FN Colours Assigned";
         BETFNBrand: Record "BET FN Brand";
         BETFNSeason: Record "BET FN Season";
         BETFNDivision: Record "BET FN Division";

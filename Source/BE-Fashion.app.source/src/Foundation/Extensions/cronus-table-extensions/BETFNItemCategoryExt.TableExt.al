@@ -29,6 +29,9 @@ tableextension 5407859 "BET FN Item Category Ext" extends "Item Category"
             OptionCaption = 'Default,Single Ident,Group Ident,EAN';
             OptionMembers = Default,"Single Ident","Group Ident",EAN;
             ToolTip = 'Specifies the default Ident No. Type.';
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Replaced by BET FN Def Ident Nos Type Enum field to support extensibility';
+            ObsoleteTag = '27.0';
             trigger OnValidate()
             var
                 FashSetup_LT: Record "BET FN Fashion Setup";
@@ -39,6 +42,30 @@ tableextension 5407859 "BET FN Item Category Ext" extends "Item Category"
 #pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
                     FashSetup_LT.TestField("Single Ident Allowed");
                 end;
+                // Synchronize with Enum field
+                "BET FN Def Ident Nos Type Enum" := "BET FN Identification Nos Type".FromInteger("BET FN Def Ident No Type");
+            end;
+        }
+        field(5079206; "BET FN Def Ident Nos Type Enum"; Enum "BET FN Identification Nos Type")
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Def. Ident Nos. Type';
+            InitValue = GTIN;
+            ToolTip = 'Specifies the default Ident Nos. Type.';
+            AllowInCustomizations = AsReadWrite;
+
+            trigger OnValidate()
+            var
+                FashSetup_LT: Record "BET FN Fashion Setup";
+            begin
+                if "BET FN Def Ident Nos Type Enum" = "BET FN Def Ident Nos Type Enum"::"Single Ident" then begin
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
+                    FashSetup_LT.Get();
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
+                    FashSetup_LT.TestField("Single Ident Allowed");
+                end;
+                // Synchronize with Option field for backward compatibility
+                "BET FN Def Ident Nos Type Enum" := "BET FN Def Ident Nos Type Enum";
             end;
         }
         field(5079205; "BET FN Def Size Run"; Code[10])

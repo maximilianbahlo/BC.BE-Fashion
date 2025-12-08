@@ -70,6 +70,15 @@ page 5407832 "BET FN Get Purchase Comp Lns"
                 field("Ident Numbers Type"; Rec."Ident Numbers Type")
                 {
                     Visible = false;
+                    Enabled = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'Replaced by Ident Numbers Type Enum field to support extensibility';
+                    ObsoleteTag = '27.0';
+                }
+                field("Ident Numbers Type Enum"; Rec."Ident Numbers Type Enum")
+                {
+                    Caption = 'Ident Numbers Type';
+                    Visible = false;
                 }
                 field("Purchase Quantity"; Rec."Purchase Quantity")
                 {

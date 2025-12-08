@@ -19,7 +19,7 @@ codeunit 5138723 "BET FN Phys Invt Ord Ln Func"
     var
         ItemVariant_LT: Record "Item Variant";
     begin
-        if (PhysInvOrderLine_PT."BET FN Identification Nos Type" <> PhysInvOrderLine_PT."BET FN Identification Nos Type"::Default) then
+        if (PhysInvOrderLine_PT."BET FN Ident Nos Type Enum" <> PhysInvOrderLine_PT."BET FN Ident Nos Type Enum"::Default) then
             if (PhysInvOrderLine_PT."Item No." <> '') then
                 if (PhysInvOrderLine_PT."BET FN Colour" = '') or (PhysInvOrderLine_PT."BET FN Size Run" = '') or (PhysInvOrderLine_PT."BET FN Size" = '') then begin
                     if PhysInvOrderLine_PT."Variant Code" <> '' then
@@ -61,7 +61,7 @@ codeunit 5138723 "BET FN Phys Invt Ord Ln Func"
             EAN_LT.Get(EAN_P);
             PhysInvOrderLine_PT."Item No." := EAN_LT."Item No.";
             PhysInvOrderLine_PT.Validate(PhysInvOrderLine_PT."Item No.");
-            PhysInvOrderLine_PT."BET FN Identification Nos Type" := PhysInvOrderLine_PT."BET FN Identification Nos Type"::EAN;
+            PhysInvOrderLine_PT."BET FN Ident Nos Type Enum" := PhysInvOrderLine_PT."BET FN Ident Nos Type Enum"::GTIN;
             PhysInvOrderLine_PT."BET FN EAN Code" := EAN_P;
             ItemVariant_LT.Get(EAN_LT."Item No.", EAN_LT."Variant Code");
             PhysInvOrderLine_PT."BET FN Colour" := ItemVariant_LT."BET FN Colour";
@@ -86,7 +86,7 @@ codeunit 5138723 "BET FN Phys Invt Ord Ln Func"
         ItemReference.FindFirst();
 
         PhysInvtOrderLine.Validate(PhysInvtOrderLine."Item No.", ItemReference."Item No.");
-        PhysInvtOrderLine."BET FN Identification Nos Type" := PhysInvtOrderLine."BET FN Identification Nos Type"::EAN;
+        PhysInvtOrderLine."BET FN Ident Nos Type Enum" := PhysInvtOrderLine."BET FN Ident Nos Type Enum"::GTIN;
         PhysInvtOrderLine."BET FN GTIN Code" := GTIN;
 
         ItemVariant.Get(ItemReference."Item No.", ItemReference."Variant Code");
@@ -112,7 +112,7 @@ codeunit 5138723 "BET FN Phys Invt Ord Ln Func"
         EAN_LT: Record "BET FN EAN";
 #pragma warning restore AL0432
     begin
-        if (PhysInvtOrderLine_PT."BET FN Identification Nos Type" <> PhysInvtOrderLine_PT."BET FN Identification Nos Type"::Default) and (PhysInvtOrderLine_PT."Variant Code" = '') then
+        if (PhysInvtOrderLine_PT."BET FN Ident Nos Type Enum" <> PhysInvtOrderLine_PT."BET FN Ident Nos Type Enum"::Default) and (PhysInvtOrderLine_PT."Variant Code" = '') then
             exit;
         if EAN_LT.GetEAN_FN(PhysInvtOrderLine_PT."Item No.", PhysInvtOrderLine_PT."Variant Code", EAN_LT) then
             PhysInvtOrderLine_PT."BET FN EAN Code" := EAN_LT.Code
@@ -122,7 +122,7 @@ codeunit 5138723 "BET FN Phys Invt Ord Ln Func"
     var
         ItemReference: Record "Item Reference";
     begin
-        if (PhysInvtOrderLine."BET FN Identification Nos Type" <> PhysInvtOrderLine."BET FN Identification Nos Type"::Default) and (PhysInvtOrderLine."Variant Code" = '') then
+        if (PhysInvtOrderLine."BET FN Ident Nos Type Enum" <> PhysInvtOrderLine."BET FN Ident Nos Type Enum"::Default) and (PhysInvtOrderLine."Variant Code" = '') then
             exit;
 
         if ItemReference.BETFNGetGTIN(PhysInvtOrderLine."Item No.", PhysInvtOrderLine."Variant Code", ItemReference) then
@@ -141,7 +141,7 @@ codeunit 5138723 "BET FN Phys Invt Ord Ln Func"
         Item_LT.Get(PhysInvtOrderLine_PT."Item No.");
         PhysInvtOrderHeader_LT.Get(PhysInvtOrderLine_PT."Document No.");
         PhysInvtOrderLine_PT."BET FN Season" := Item_LT."BET FN Season";
-        PhysInvtOrderLine_PT.Validate(PhysInvtOrderLine_PT."BET FN Identification Nos Type", Item_LT."BET FN Identification Nos Type");
+        PhysInvtOrderLine_PT.Validate(PhysInvtOrderLine_PT."BET FN Ident Nos Type Enum", Item_LT."BET FN Ident Nos Type Enum");
         SizeRunAssi_LT.Reset();
         SizeRunAssi_LT.SetRange("Item No.", PhysInvtOrderLine_PT."Item No.");
         if SizeRunAssi_LT.FindSet() and (SizeRunAssi_LT.Next() = 0) then
@@ -170,7 +170,7 @@ codeunit 5138723 "BET FN Phys Invt Ord Ln Func"
         PhysInvtOrderHeader_LT: Record "Phys. Invt. Order Header";
         SalesPriceCalcFunctions_LC: Codeunit "BET FN Sales Price Calc Funcs";
     begin
-        if PhysInvtOrderLine_PT."BET FN Identification Nos Type" <> PhysInvtOrderLine_PT."BET FN Identification Nos Type"::Default then
+        if PhysInvtOrderLine_PT."BET FN Ident Nos Type Enum" <> PhysInvtOrderLine_PT."BET FN Ident Nos Type Enum"::Default then
             VerifyFashionAttributes(PhysInvtOrderLine_PT, PhysInvtOrderLine_PT.FieldNo("Variant Code"));
 
         PhysInvtOrderLine_PT.Validate(PhysInvtOrderLine_PT."BET FN Gross Sales Price LCY", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN("Sales Line Type"::Item, PhysInvtOrderLine_PT."Item No.", PhysInvtOrderLine_PT."Variant Code", PhysInvtOrderLine_PT."Location Code", '', PhysInvtOrderHeader_LT."Order Date"));

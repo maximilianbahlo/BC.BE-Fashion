@@ -1174,7 +1174,7 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
                 NewPurchLine_LT."BET FN Main Waregroup" := TempOldPurchLine_GT."BET FN Main Waregroup";
                 NewPurchLine_LT."BET FN Campaign No" := TempOldPurchLine_GT."BET FN Campaign No";
                 NewPurchLine_LT."BET FN Order Season" := TempOldPurchLine_GT."BET FN Order Season";
-                if NewPurchLine_LT."BET FN Identification Nos Type" = NewPurchLine_LT."BET FN Identification Nos Type"::EAN then begin
+                if NewPurchLine_LT."BET FN Ident Nos Type Enum" = NewPurchLine_LT."BET FN Ident Nos Type Enum"::GTIN then begin
                     ItemReference.Reset();
                     ItemReference.SetCurrentKey("Item No.");
                     ItemReference.BETFNSetGTINReferenceTypeFilter();

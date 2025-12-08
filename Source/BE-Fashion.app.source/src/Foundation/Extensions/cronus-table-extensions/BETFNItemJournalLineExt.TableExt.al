@@ -13,6 +13,35 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
             OptionCaption = 'Default,Single Ident,Group Ident,EAN';
             OptionMembers = Default,"Single Ident","Group Ident",EAN;
             ToolTip = 'Specifies the Ident Numbers Type.';
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Replaced by BET FN Ident Nos Type Enum (field 5079206). Use the new Enum field for extensibility.';
+            ObsoleteTag = '27.0';
+
+            trigger OnValidate()
+            var
+                IdentNosTypeEnum: Enum "BET FN Identification Nos Type";
+            begin
+                // Sync old Option field to new Enum field for backward compatibility
+#pragma warning disable AL0432
+                IdentNosTypeEnum := Enum::"BET FN Identification Nos Type".FromInteger("BET FN Identification Nos Type");
+#pragma warning restore AL0432
+                "BET FN Ident Nos Type Enum" := IdentNosTypeEnum;
+            end;
+        }
+        field(5079206; "BET FN Ident Nos Type Enum"; Enum "BET FN Identification Nos Type")
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Ident Numbers Type';
+            ToolTip = 'Specifies the Ident Numbers Type.';
+            AllowInCustomizations = AsReadWrite;
+
+            trigger OnValidate()
+            begin
+                // Sync new Enum field back to old Option field for backward compatibility
+#pragma warning disable AL0432
+                "BET FN Identification Nos Type" := "BET FN Ident Nos Type Enum".AsInteger();
+#pragma warning restore AL0432
+            end;
         }
         field(5079205; "BET FN Size Run"; Code[10])
         {
@@ -26,7 +55,7 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
                 IdentNoTypeDefaultNotAllowedErr: Label 'Ident No Type Default is not allowed.';
             begin
                 if "BET FN Size Run" <> '' then
-                    if "BET FN Identification Nos Type" = "BET FN Identification Nos Type"::Default then
+                    if "BET FN Ident Nos Type Enum" = "BET FN Ident Nos Type Enum"::Default then
                         Error(IdentNoTypeDefaultNotAllowedErr);
                 ItemJournalLineFunctions_LC.GetVariant_FN(Rec);
             end;
@@ -43,7 +72,7 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
                 IdentNoTypeDefaultNotAllowedErr: Label 'Ident No Type Default is not allowed.';
             begin
                 if "BET FN Size" <> '' then
-                    if "BET FN Identification Nos Type" = "BET FN Identification Nos Type"::Default then
+                    if "BET FN Ident Nos Type Enum" = "BET FN Ident Nos Type Enum"::Default then
                         Error(IdentNoTypeDefaultNotAllowedErr);
                 ItemJournalLineFunctions_LC.GetVariant_FN(Rec);
             end;
@@ -61,7 +90,7 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
                 IdentNoTypeDefaultNotAllowedErr: Label 'Ident No Type Default is not allowed.';
             begin
                 if "BET FN Colour" <> '' then
-                    if "BET FN Identification Nos Type" = "BET FN Identification Nos Type"::Default then
+                    if "BET FN Ident Nos Type Enum" = "BET FN Ident Nos Type Enum"::Default then
                         Error(IdentNoTypeDefaultNotAllowedErr);
                 if ("Item No." <> '') and ("BET FN Colour" <> '') then begin
 #pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
@@ -349,7 +378,7 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
 
                     if ItemCat_LT.Get("Item Category Code") then
                         if (ItemCat_LT."BET FN Def Calculation Pctg" <> 0) and
-                          ("BET FN Identification Nos Type" = "BET FN Identification Nos Type"::Default)
+                          ("BET FN Ident Nos Type Enum" = "BET FN Ident Nos Type Enum"::Default)
                         then
                             "Unit Cost" := Round(("BET FN Gross Sales Price LCY" / ((1 + ItemCat_LT."BET FN Def Calculation Pctg" / 100))));
                 end;
@@ -428,7 +457,7 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
 
                     if ("Item No." = "Item Category Code") and ItemCat_LT.Get("Item Category Code") then
                         if (ItemCat_LT."BET FN Def Calculation Pctg" <> 0) and
-                           ("BET FN Identification Nos Type" = "BET FN Identification Nos Type"::Default)
+                           ("BET FN Ident Nos Type Enum" = "BET FN Ident Nos Type Enum"::Default)
                         then
                             "Unit Cost" := Round(("BET FN Gross Sales Price LCY" / ((1 + ItemCat_LT."BET FN Def Calculation Pctg" / 100))));
 

@@ -1,7 +1,7 @@
 codeunit 92064 "BET FN EDI IN SLSRPT"
 {
     Access = Internal;
-Subtype = Test;
+    Subtype = Test;
     TestPermissions = Disabled;
 
     var
@@ -177,7 +177,6 @@ Subtype = Test;
         LIbSales: Codeunit "Lib Sales";
         BETFNINSLSRPTMgt: Codeunit "BET FN IN SLSRPT Mgt";
         LibraryPriceCalculation: Codeunit "Library - Price Calculation";
-        LibraryRandom: Codeunit "Library - Random";
     begin
         // [FEATURE] [edi]
         // [SCENARIO] Processing IN SLSRPT creates IN SLSRPT Statistic Entries and posts Sales Order
@@ -355,7 +354,6 @@ Subtype = Test;
         LIbSales: Codeunit "Lib Sales";
         BETFNINSLSRPTMgt: Codeunit "BET FN IN SLSRPT Mgt";
         LibraryPriceCalculation: Codeunit "Library - Price Calculation";
-        LibraryRandom: Codeunit "Library - Random";
     begin
         // [FEATURE] [edi]
         // [SCENARIO] Processing IN SLSRPT creates IN SLSRPT Statistic Entries and ships Sales Order

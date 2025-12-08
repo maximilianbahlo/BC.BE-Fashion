@@ -1,7 +1,7 @@
 codeunit 92025 "BET FN EDI IN PRICAT"
 {
     Access = Internal;
-Subtype = Test;
+    Subtype = Test;
     TestPermissions = Disabled;
 
     var
@@ -2551,10 +2551,10 @@ Subtype = Test;
     local procedure Initialize()
     var
         BETFNEDISetup: Record "BET FN EDI Setup";
-        LibraryERM: Codeunit "Library - ERM";
         PurchaseHeader: Record "Purchase Header";
         CustomerPriceGroup: Record "Customer Price Group";
         BETFNLazySetup: Codeunit "BET FN Lazy Setup";
+        LibraryERM: Codeunit "Library - ERM";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";

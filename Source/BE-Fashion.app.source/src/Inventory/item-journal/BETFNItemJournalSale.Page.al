@@ -174,7 +174,7 @@ page 5079404 "BET FN Item Journal Sale"
                 {
                     ToolTip = 'Specifies the Lot No.';
                 }
-                field("Ident Numbers Type"; Rec."BET FN Identification Nos Type")
+                field("Ident Numbers Type"; Rec."BET FN Ident Nos Type Enum")
                 {
                 }
                 field("Realized Gross Sales Price (L."; Rec."BET FN Real Gs Sales Pr LCY")

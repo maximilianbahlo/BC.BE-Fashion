@@ -300,7 +300,7 @@ page 5079309 "BET FN Phys Invt Rcdg Barc"
         DecimalBuffer_L: Decimal;
         BarcodeConfirmedTxt: Label 'Barcode confirmed';
         CancelTxt: Label 'Cancel';
-        BarcodeType_L: Option Default,"Single Ident","Group Ident",EAN;
+        BarcodeType_L: Enum "BET FN Identification Nos Type";
     begin
         case InputType_G of
             InputType_G::Location:

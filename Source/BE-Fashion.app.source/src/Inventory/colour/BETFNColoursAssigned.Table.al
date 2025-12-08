@@ -326,7 +326,7 @@ table 5079216 "BET FN Colours Assigned"
         SkipInsertSeasonColour: Boolean;
     begin
         Item_GT.Get("Item No.");
-        if Item_GT."BET FN Identification Nos Type" = Item_GT."BET FN Identification Nos Type"::Default then
+        if Item_GT."BET FN Ident Nos Type Enum" = Item_GT."BET FN Ident Nos Type Enum"::Default then
             Error(ColourAllocationToDefaultItemNotAllowedErr);
 
         TestField("Colour Code");

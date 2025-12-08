@@ -101,7 +101,7 @@ report 5079467 "BET FN Crt Qte As PRICAT Ctlg"
 
                 trigger OnPreDataItem()
                 begin
-                    SetRange("BET FN Identification Nos Type", Item."BET FN Identification Nos Type"::EAN);
+                    SetRange("BET FN Ident Nos Type Enum", Item."BET FN Ident Nos Type Enum"::GTIN);
                     IndexItem_G := 0;
                     CountItem_G := Count();
                 end;

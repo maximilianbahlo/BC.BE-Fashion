@@ -1793,7 +1793,6 @@ codeunit 92005 "BET FN Purchase Documents"
         PriceListLine: Record "Price List Line";
         BETFNOrderType: Record "BET FN Order Type";
         BETFNHelpersPriceCalc: Codeunit "BET FN Helpers - Price Calc";
-        OrderTypeCodeRandom: Code[10];
         NullGuid: Guid;
         NextLineNo: Integer;
     begin

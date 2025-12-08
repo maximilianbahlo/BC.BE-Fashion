@@ -7,10 +7,8 @@ codeunit 92046 "BET FN MDE"
     var
         Assert: Codeunit Assert;
         BETFNLibraryPurchase: Codeunit "BET FN Library - Purchase";
-        BETFNLibrarySales: Codeunit "BET FN Library - Sales";
         BETFNLibraryWarehouse: Codeunit "BET FN Library - Warehouse";
         BETFNLibraryMDE: Codeunit "BET FN Library MDE";
-        LibrarySales: Codeunit "Library - Sales";
         LibraryVariableStorage: Codeunit "Library - Variable Storage";
         BETFNLibraryInventory: Codeunit "BET FN Library - Inventory";
         isInitialized: Boolean;

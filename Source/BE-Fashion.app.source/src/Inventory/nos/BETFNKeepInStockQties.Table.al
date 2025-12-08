@@ -140,7 +140,7 @@ table 5079395 "BET FN Keep In Stock Qties"
             Error(FieldMustBeFilledErr, Rec.FieldCaption("Location Code"));
 
         Item.Get("Item No.");
-        if Item."BET FN Identification Nos Type" <> Item."BET FN Identification Nos Type"::Default then begin
+        if Item."BET FN Ident Nos Type Enum" <> Item."BET FN Ident Nos Type Enum"::Default then begin
             if "Variant Code" = '' then
                 Error(FieldMustBeFilledErr, Rec.FieldCaption("Variant Code"));
 

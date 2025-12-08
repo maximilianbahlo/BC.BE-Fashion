@@ -45,16 +45,9 @@ codeunit 92002 "Create Items From Order"
         BETFNSizesTotal: Record "BET FN Sizes Total";
         Item: Record Item;
         ItemCategory: Record "Item Category";
-        CustomerPriceGroup: Record "Customer Price Group";
         TempPurchaseLine: Record "Purchase Line" temporary;
         Vendor: Record Vendor;
         BETFNCreateItemsFromOrder: Codeunit "BET FN Create Items From Order";
-        VendorItemNo: Code[50];
-        BETFNGrossSalesPriceLCY: Decimal;
-        BETFNLabelPriceLCY: Decimal;
-        DirectUnitCost: Decimal;
-        UnitCostLCY: Decimal;
-        ItemDescription: Text[100];
     begin
         // [SCENARIO] Create an item from a purchase line using the wrapper CreateItemFromOrderLine.
         Initialize();
@@ -88,7 +81,7 @@ codeunit 92002 "Create Items From Order"
         Item.TestField("Description 2", TempPurchaseLine."Description 2");
         Item.TestField("Vendor Item No.", TempPurchaseLine."Vendor Item No.");
         Item.TestField("BET FN Label Type", TempPurchaseLine."BET FN Label Type");
-        Item.TestField("BET FN Identification Nos Type", TempPurchaseLine."BET FN Identification Nos Type");
+        Item.TestField("BET FN Ident Nos Type Enum", TempPurchaseLine."BET FN Ident Nos Type Enum");
         Item.TestField("BET FN Season", TempPurchaseLine."BET FN Season");
         Item.TestField("BET FN Brand", TempPurchaseLine."BET FN Brand");
         Item.TestField("BET FN Division", TempPurchaseLine."BET FN Division");
@@ -138,14 +131,7 @@ codeunit 92002 "Create Items From Order"
         Vendor: Record Vendor;
         PriceListHeader: Record "Price List Header";
         PriceListLine: Record "Price List Line";
-        CustomerPriceGroup: Record "Customer Price Group";
         BETFNCreateItemsFromOrder: Codeunit "BET FN Create Items From Order";
-        VendorItemNo: Code[50];
-        BETFNGrossSalesPriceLCY: Decimal;
-        BETFNLabelPriceLCY: Decimal;
-        DirectUnitCost: Decimal;
-        UnitCostLCY: Decimal;
-        ItemDescription: Text[100];
     begin
         // [SCENARIO] Create an item from a purchase line using the wrapper CreateItemFromOrderLine. Use new price list for the created sales price. 
         Initialize();
@@ -401,15 +387,8 @@ codeunit 92002 "Create Items From Order"
         PriceListLine: Record "Price List Line";
         TempPurchaseLine: Record "Purchase Line" temporary;
         Vendor: Record Vendor;
-        CustomerPriceGroup: Record "Customer Price Group";
         BETFNCreateItemsFromOrder: Codeunit "BET FN Create Items From Order";
         ItemNo: Code[20];
-        VendorItemNo: Code[50];
-        BETFNGrossSalesPriceLCY: Decimal;
-        BETFNLabelPriceLCY: Decimal;
-        DirectUnitCost: Decimal;
-        UnitCostLCY: Decimal;
-        ItemDescription: Text[100];
     begin
         // [SCENARIO] Create an item from a purchase line using the wrapper CreateItemFromOrderLine. Use predefined item no. 
         Initialize();
@@ -774,7 +753,7 @@ codeunit 92002 "Create Items From Order"
         TempPurchaseLine."BET FN Gross Sales Price LCY" := LibraryRandom.RandDecInRange(1, 50, 2);
         TempPurchaseLine."BET FN Label Price LCY" := LibraryRandom.RandDecInRange(1, 50, 2);
 
-        TempPurchaseLine."BET FN Identification Nos Type" := TempPurchaseLine."BET FN Identification Nos Type"::EAN;
+        TempPurchaseLine."BET FN Ident Nos Type Enum" := TempPurchaseLine."BET FN Ident Nos Type Enum"::GTIN;
         TempPurchaseLine."Vendor Item No." := LibraryUtility.GenerateRandomCode(TempPurchaseLine.FieldNo("Vendor Item No."), Database::"Purchase Line");
         TempPurchaseLine."Buy-from Vendor No." := Vendor."No.";
         TempPurchaseLine."BET FN Season" := BETFNSeason.Code;

@@ -329,6 +329,16 @@ table 5079201 "BET FN Identification Card"
             OptionCaption = 'Default,Single Ident,Group Ident,EAN';
             OptionMembers = Default,"Single Ident","Group Ident",EAN;
             ToolTip = 'Specifies the Ident Numbers Type.';
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Replaced by Ident Numbers Type Enum field to support extensibility';
+            ObsoleteTag = '27.0';
+        }
+        field(5079201; "Ident Numbers Type Enum"; Enum "BET FN Identification Nos Type")
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Ident Numbers Type';
+            Editable = false;
+            ToolTip = 'Specifies the Ident Numbers Type.';
         }
         field(58; Season; Code[10])
         {
@@ -463,13 +473,27 @@ table 5079201 "BET FN Identification Card"
         key(Key6; "Document No.")
         {
         }
+#pragma warning disable AL0432
         key(Key7; "Ident Numbers Type", "Item Category Code", "Item No.")
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Replaced by Key10 with Ident Numbers Type Enum field to support extensibility';
+            ObsoleteTag = '27.0';
         }
         key(Key8; "Ident Numbers Type")
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Replaced by Key11 with Ident Numbers Type Enum field to support extensibility';
+            ObsoleteTag = '27.0';
         }
+#pragma warning restore AL0432
         key(Key9; Season, "Item Category Code")
+        {
+        }
+        key(Key10; "Ident Numbers Type Enum", "Item Category Code", "Item No.")
+        {
+        }
+        key(Key11; "Ident Numbers Type Enum")
         {
         }
     }
@@ -486,10 +510,10 @@ table 5079201 "BET FN Identification Card"
         GrossSalesPriceRedEntry_GT.Reset();
         GrossSalesPriceRedEntry_GT.SetCurrentKey("Item No.");
         GrossSalesPriceRedEntry_GT.SetRange("Item No.", "No.");
-        case GrossSalesPriceRedEntry_GT."Ident Numbers Type" of
-            GrossSalesPriceRedEntry_GT."Ident Numbers Type"::"Single Ident":
+        case "Ident Numbers Type Enum" of
+            "Ident Numbers Type Enum"::"Single Ident":
                 GrossSalesPriceRedEntry_GT.SetRange("Serial No.", "No.");
-            GrossSalesPriceRedEntry_GT."Ident Numbers Type"::"Group Ident":
+            "Ident Numbers Type Enum"::"Group Ident":
                 GrossSalesPriceRedEntry_GT.SetRange("Lot No.", "No.");
         end;
         GrossSalesPriceRedEntry_GT.DeleteAll();
@@ -531,7 +555,7 @@ table 5079201 "BET FN Identification Card"
         Empty := true;
         ItemEntry_LT.Reset();
         ItemEntry_LT.SetCurrentKey("Lot No.", "Serial No.");
-        if "Ident Numbers Type" = "Ident Numbers Type"::"Single Ident" then begin
+        if "Ident Numbers Type Enum" = "Ident Numbers Type Enum"::"Single Ident" then begin
             ItemEntry_LT.SetRange(ItemEntry_LT."Serial No.", "No.");
             ItemEntry_LT.SetRange(ItemEntry_LT."Lot No.", "Main Ident No.");
         end else
@@ -541,7 +565,7 @@ table 5079201 "BET FN Identification Card"
         if Empty then begin
             ItemJourn_LT.Reset();
             ItemJourn_LT.SetCurrentKey("Lot No.", "Serial No.");
-            if "Ident Numbers Type" = "Ident Numbers Type"::"Single Ident" then begin
+            if "Ident Numbers Type Enum" = "Ident Numbers Type Enum"::"Single Ident" then begin
                 ItemJourn_LT.SetRange("Serial No.", "No.");
                 ItemJourn_LT.SetRange("Lot No.", "Main Ident No.");
             end else
@@ -565,7 +589,7 @@ table 5079201 "BET FN Identification Card"
         if Empty then begin
             TrackingSpecification_LT.Reset();
             TrackingSpecification_LT.SetCurrentKey("Lot No.", "Serial No.");
-            if "Ident Numbers Type" = "Ident Numbers Type"::"Group Ident" then
+            if "Ident Numbers Type Enum" = "Ident Numbers Type Enum"::"Group Ident" then
                 TrackingSpecification_LT.SetRange("Lot No.", "No.")
             else
                 TrackingSpecification_LT.SetRange("Serial No.", "No.");
@@ -575,7 +599,7 @@ table 5079201 "BET FN Identification Card"
         if Empty then begin
             ReservEntry_LT.Reset();
             ReservEntry_LT.SetCurrentKey("Lot No.", "Serial No.");
-            if "Ident Numbers Type" = "Ident Numbers Type"::"Single Ident" then begin
+            if "Ident Numbers Type Enum" = "Ident Numbers Type Enum"::"Single Ident" then begin
                 ReservEntry_LT.SetRange("Serial No.", "No.");
                 ReservEntry_LT.SetRange("Lot No.", "Main Ident No.");
             end else
@@ -606,8 +630,8 @@ table 5079201 "BET FN Identification Card"
             repeat
                 ItemLedgerEntry_LT.Get(ItemEntryRelation_LT."Item Entry No.");
                 Item_LT.Get(ItemLedgerEntry_LT."Item No.");
-                case Item_LT."BET FN Identification Nos Type" of
-                    Item_LT."BET FN Identification Nos Type"::"Single Ident":
+                case Item_LT."BET FN Ident Nos Type Enum" of
+                    Item_LT."BET FN Ident Nos Type Enum"::"Single Ident":
                         begin
                             IdentCard_LT.Get(ItemLedgerEntry_LT."Serial No.");
 
@@ -617,7 +641,7 @@ table 5079201 "BET FN Identification Card"
                             end;
                         end;
 
-                    Item_LT."BET FN Identification Nos Type"::"Group Ident":
+                    Item_LT."BET FN Ident Nos Type Enum"::"Group Ident":
                         begin
                             IdentCard_LT.Get(ItemLedgerEntry_LT."Lot No.");
 
@@ -650,14 +674,14 @@ table 5079201 "BET FN Identification Card"
                 i_L := i_L + 1;
                 Location_P[i_L] := Location_LT.Code;
                 IdentCard_LT.SetFilter("Location Filter", Location_LT.Code);
-                case IdentCard_LT."Ident Numbers Type" of
-                    IdentCard_LT."Ident Numbers Type"::"Single Ident":
+                case IdentCard_LT."Ident Numbers Type Enum" of
+                    IdentCard_LT."Ident Numbers Type Enum"::"Single Ident":
                         begin
                             IdentCard_LT.CalcFields("Serial No. Inventory");
                             InvQty_P[i_L] := IdentCard_LT."Serial No. Inventory";
                         end;
 
-                    IdentCard_LT."Ident Numbers Type"::"Group Ident":
+                    IdentCard_LT."Ident Numbers Type Enum"::"Group Ident":
                         begin
                             IdentCard_LT.CalcFields("Sum Inventory");
                             InvQty_P[i_L] := IdentCard_LT."Sum Inventory";
@@ -676,13 +700,13 @@ table 5079201 "BET FN Identification Card"
     begin
         Identcard_LT.Reset();
         Identcard_LT.Get(IdentNo_P);
-        case Identcard_LT."Ident Numbers Type" of
-            Identcard_LT."Ident Numbers Type"::"Single Ident":
+        case Identcard_LT."Ident Numbers Type Enum" of
+            Identcard_LT."Ident Numbers Type Enum"::"Single Ident":
                 begin
                     ValueEntry_LT.SetCurrentKey("BET FN Serial No", "BET FN Lot No", "Entry Type", "Posting Date", "Document No.", "Location Code");
                     ValueEntry_LT.SetRange("BET FN Serial No", Identcard_LT."No.");
                 end;
-            Identcard_LT."Ident Numbers Type"::"Group Ident":
+            Identcard_LT."Ident Numbers Type Enum"::"Group Ident":
                 begin
                     ValueEntry_LT.SetCurrentKey("BET FN Lot No", "BET FN Serial No", "Entry Type", "Posting Date", "Document No.", "Location Code");
                     ValueEntry_LT.SetRange("BET FN Lot No", Identcard_LT."No.");
@@ -695,10 +719,10 @@ table 5079201 "BET FN Identification Card"
             if ValueEntry_LT."Invoiced Quantity" = 0 then begin
                 // Lieferung u. Rechnung getrennt gebucht
                 ValueEntryInv_LT.Reset();
-                case Identcard_LT."Ident Numbers Type" of
-                    Identcard_LT."Ident Numbers Type"::"Single Ident":
+                case Identcard_LT."Ident Numbers Type Enum" of
+                    Identcard_LT."Ident Numbers Type Enum"::"Single Ident":
                         ValueEntryInv_LT.SetCurrentKey("BET FN Serial No", "BET FN Lot No", "Entry Type", "Posting Date", "Document No.", "Location Code");
-                    Identcard_LT."Ident Numbers Type"::"Group Ident":
+                    Identcard_LT."Ident Numbers Type Enum"::"Group Ident":
                         ValueEntryInv_LT.SetCurrentKey("BET FN Lot No", "BET FN Serial No", "Entry Type", "Posting Date", "Document No.", "Location Code");
                 end;
                 ValueEntryInv_LT.CopyFilters(ValueEntry_LT);
@@ -731,10 +755,10 @@ table 5079201 "BET FN Identification Card"
         ItemLedgerEntry_LT.SetCurrentKey("Item No.", Open, "Variant Code", Positive, "Lot No.", "Serial No.");
         ItemLedgerEntry_LT.SetRange("Item No.", "Item No.");
         ItemLedgerEntry_LT.SetRange("Variant Code", "Variant Code");
-        case "Ident Numbers Type" of
-            "Ident Numbers Type"::"Group Ident":
+        case "Ident Numbers Type Enum" of
+            "Ident Numbers Type Enum"::"Group Ident":
                 ItemLedgerEntry_LT.SetRange("Lot No.", "No.");
-            "Ident Numbers Type"::"Single Ident":
+            "Ident Numbers Type Enum"::"Single Ident":
                 begin
                     ItemLedgerEntry_LT.SetRange("Lot No.", "Main Ident No.");
                     ItemLedgerEntry_LT.SetRange("Serial No.", "No.");

@@ -57,6 +57,15 @@ pageextension 5079410 "BET FN Item Category Card Ext" extends "Item Category Car
                 field("BET FN Def Ident No Type"; Rec."BET FN Def Ident No Type")
                 {
                     ApplicationArea = All;
+                    Visible = false;
+                    Enabled = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'Replaced by BET FN Def Ident Nos Type Enum field to support extensibility';
+                    ObsoleteTag = '27.0';
+                }
+                field("BET FN Def Ident Nos Type Enum"; Rec."BET FN Def Ident Nos Type Enum")
+                {
+                    ApplicationArea = All;
                 }
                 field("BET FN Def Size Run"; Rec."BET FN Def Size Run")
                 {

@@ -169,7 +169,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         SizeBuffer_PT.DeleteAll();
 
         Item_LT.Get(ItemNo_P);
-        if Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type"::Default then begin
+        if Item_LT."BET FN Ident Nos Type Enum" = Item_LT."BET FN Ident Nos Type Enum"::Default then begin
             ItemVariant_LT.Reset();
             ItemVariant_LT.SetCurrentKey("Item No.", Code);
             ItemVariant_LT.SetRange("Item No.", Item_LT."No.");
@@ -1179,7 +1179,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         Item_LT.Get(AvailabilityMatrixLine_PT."Item No.");
         AvailabilityMatrixLine_PT.Description := Item_LT.Description;
 
-        if Item_LT."BET FN Identification Nos Type" <> Item_LT."BET FN Identification Nos Type"::Default then begin
+        if Item_LT."BET FN Ident Nos Type Enum" <> Item_LT."BET FN Ident Nos Type Enum"::Default then begin
             ColoursAssigned_LT.Get(AvailabilityMatrixLine_PT."Item No.", AvailabilityMatrixLine_PT.Colour);
             AvailabilityMatrixLine_PT."Description 2" := ColoursAssigned_LT."Colour Description";
         end;
@@ -2032,7 +2032,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         WhseShpmtLine.SetRange("BET FN Size Run", SizeRunCode);
         WhseShpmtLine.SetFilter("Location Code", LocationFilter);
 
-        if Item."BET FN Identification Nos Type" = Item."BET FN Identification Nos Type"::Default then begin
+        if Item."BET FN Ident Nos Type Enum" = Item."BET FN Ident Nos Type Enum"::Default then begin
             WhseShpmtLine.SetCurrentKey("Item No.", "Location Code", "Variant Code", "BET FN Header Status", "Shipment Date");
             WhseShpmtLine.SetFilter("Variant Code", SizeCode);
         end else
@@ -2066,7 +2066,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         RecRef_LTR.GetTable(AvailabilityMatrixLine_PT);
 
         Item_LT.Get(CurrentAvailMatrixLine_PT."Item No.");
-        if Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type"::Default then begin
+        if Item_LT."BET FN Ident Nos Type Enum" = Item_LT."BET FN Ident Nos Type Enum"::Default then begin
             ItemVariant_LT.Reset();
             ItemVariant_LT.SetCurrentKey("Item No.", Code);
             ItemVariant_LT.SetRange("Item No.", CurrentAvailMatrixLine_PT."Item No.");
@@ -2216,7 +2216,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         ItemVariant_LT: Record "Item Variant";
     begin
         Item_LT.Get(ItemNo_P);
-        if Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type"::Default then begin
+        if Item_LT."BET FN Ident Nos Type Enum" = Item_LT."BET FN Ident Nos Type Enum"::Default then begin
             ItemVariant_LT.Reset();
             ItemVariant_LT.SetCurrentKey("Item No.", Code);
             ItemVariant_LT.SetRange("Item No.", ItemNo_P);
@@ -2296,7 +2296,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         ItemCount_L := Item_LT.Count();
 
         repeat
-            IsDefaultItem_L := Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type"::Default;
+            IsDefaultItem_L := Item_LT."BET FN Ident Nos Type Enum" = Item_LT."BET FN Ident Nos Type Enum"::Default;
 
             ColoursAssigned_LT.Reset();
             ColoursAssigned_LT.SetRange("Item No.", Item_LT."No.");
@@ -2559,7 +2559,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         ItemLedgerEntry_LT.SetRange("BET FN Size Run", SalesLine_PT."BET FN Size Run");
 
         if SizeCode_P <> '' then
-            if Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type"::Default then
+            if Item_LT."BET FN Ident Nos Type Enum" = Item_LT."BET FN Ident Nos Type Enum"::Default then
                 ItemLedgerEntry_LT.SetFilter("Variant Code", SizeCode_P)
             else
                 ItemLedgerEntry_LT.SetRange("BET FN Size", SizeCode_P);
@@ -2581,7 +2581,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         SalesLine_LT.SetRange("BET FN Size Run", SalesLine_PT."BET FN Size Run");
 
         if SizeCode_P <> '' then
-            if Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type"::Default then
+            if Item_LT."BET FN Ident Nos Type Enum" = Item_LT."BET FN Ident Nos Type Enum"::Default then
                 SalesLine_LT.SetFilter("Variant Code", SizeCode_P)
             else
                 SalesLine_LT.SetRange("BET FN Size", SizeCode_P);
@@ -2622,7 +2622,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         ItemVariant_LT: Record "Item Variant";
     begin
         Item_LT.Get(ItemNo_P);
-        if Item_LT."BET FN Identification Nos Type" <> Item_LT."BET FN Identification Nos Type"::Default then
+        if Item_LT."BET FN Ident Nos Type Enum" <> Item_LT."BET FN Ident Nos Type Enum"::Default then
             exit(false);
 
         ItemVariant_LT.Reset();

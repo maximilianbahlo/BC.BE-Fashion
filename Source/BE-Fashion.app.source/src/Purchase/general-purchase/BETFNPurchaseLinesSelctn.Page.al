@@ -137,7 +137,7 @@ page 5232542 "BET FN Purchase Lines Selctn"
                     trigger OnLookup(var Text: Text): Boolean
                     begin
                         Item_GT.Reset();
-                        Item_GT.SetFilter("BET FN Identification Nos Type", '<>%1', Item_GT."BET FN Identification Nos Type"::Default);
+                        Item_GT.SetFilter("BET FN Ident Nos Type Enum", '<>%1', Item_GT."BET FN Ident Nos Type Enum"::Default);
 
                         if Page.RunModal(Page::"BET FN Fashion Items By Vendor", Item_GT) = Action::LookupOK then
                             VendorItemNoFilter_G := Item_GT."Vendor Item No.";

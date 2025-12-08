@@ -17,6 +17,7 @@ page 5079288 "BET FN Stock Shlf Prot Ent"
     {
         area(Content)
         {
+#pragma warning disable AL0432
             repeater(Control1117300000)
             {
                 ShowCaption = false;
@@ -35,6 +36,14 @@ page 5079288 "BET FN Stock Shlf Prot Ent"
                 {
                 }
                 field("Ident Numbers Type"; Rec."Ident Numbers Type")
+                {
+                    Visible = false;
+                    Enabled = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'Replaced by Ident Numbers Type Enum field to support extensibility';
+                    ObsoleteTag = '27.0';
+                }
+                field("Ident Numbers Type Enum"; Rec."Ident Numbers Type Enum")
                 {
                 }
                 field("Serial No."; Rec."Serial No.")
@@ -60,6 +69,7 @@ page 5079288 "BET FN Stock Shlf Prot Ent"
                 {
                 }
             }
+#pragma warning restore AL0432
         }
         area(FactBoxes)
         {

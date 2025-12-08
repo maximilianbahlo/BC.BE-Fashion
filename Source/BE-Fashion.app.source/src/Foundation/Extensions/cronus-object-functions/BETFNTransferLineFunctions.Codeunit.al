@@ -64,7 +64,7 @@ codeunit 5079406 "BET FN Transfer Line Functions"
         Item_LT.Get(Rec."Item No.");
         TransferHeader_LT.Get(Rec."Document No.");
 
-        Rec.Validate(Rec."BET FN Identification Nos Type", Item_LT."BET FN Identification Nos Type");
+        Rec.Validate(Rec."BET FN Ident Nos Type Enum", Item_LT."BET FN Ident Nos Type Enum");
         if Item_LT."VAT Bus. Posting Gr. (Price)" <> '' then
             Rec."BET FN VAT Bus Posting Gr Pr" := Item_LT."VAT Bus. Posting Gr. (Price)"
         else begin
@@ -245,7 +245,7 @@ codeunit 5079406 "BET FN Transfer Line Functions"
         TransferShipmentLine_PT."BET FN Transit Shc Dim 2 Code" := TransferLine_PT."BET FN Transit Shc Dim 2 Code";
         TransferShipmentLine_PT."BET FN New Dim Set ID" := TransferLine_PT."BET FN New Dim Set ID";
         TransferShipmentLine_PT."BET FN Transit Dim Set ID" := TransferLine_PT."BET FN Transit Dim Set ID";
-        TransferShipmentLine_PT."BET FN Identification Nos Type" := TransferLine_PT."BET FN Identification Nos Type";
+        TransferShipmentLine_PT."BET FN Ident Nos Type Enum" := TransferLine_PT."BET FN Ident Nos Type Enum";
         TransferShipmentLine_PT."BET FN Size Run" := TransferLine_PT."BET FN Size Run";
         TransferShipmentLine_PT."BET FN Size" := TransferLine_PT."BET FN Size";
         TransferShipmentLine_PT."BET FN Colour" := TransferLine_PT."BET FN Colour";
@@ -275,7 +275,7 @@ codeunit 5079406 "BET FN Transfer Line Functions"
         TransferReceiptLine_PT."BET FN Transit Shc Dim 2 Code" := TransferLine_PT."BET FN Transit Shc Dim 2 Code";
         TransferReceiptLine_PT."BET FN New Dim Set ID" := TransferLine_PT."BET FN New Dim Set ID";
         TransferReceiptLine_PT."BET FN Transit Dim Set ID" := TransferLine_PT."BET FN Transit Dim Set ID";
-        TransferReceiptLine_PT."BET FN Identification Nos Type" := TransferLine_PT."BET FN Identification Nos Type";
+        TransferReceiptLine_PT."BET FN Ident Nos Type Enum" := TransferLine_PT."BET FN Ident Nos Type Enum";
         TransferReceiptLine_PT."BET FN Size Run" := TransferLine_PT."BET FN Size Run";
         TransferReceiptLine_PT."BET FN Size" := TransferLine_PT."BET FN Size";
         TransferReceiptLine_PT."BET FN Colour" := TransferLine_PT."BET FN Colour";
@@ -305,7 +305,7 @@ codeunit 5079406 "BET FN Transfer Line Functions"
         UnknownVariantErr: Label 'Unknown variant.';
     begin
         Variant_LT.Reset();
-        if (TransferLine_PT."BET FN Identification Nos Type" <> TransferLine_PT."BET FN Identification Nos Type"::Default) then
+        if (TransferLine_PT."BET FN Ident Nos Type Enum" <> TransferLine_PT."BET FN Ident Nos Type Enum"::Default) then
             if (TransferLine_PT."BET FN Colour" = '') or (TransferLine_PT."BET FN Size Run" = '') or (TransferLine_PT."BET FN Size" = '') then begin
                 if TransferLine_PT."Variant Code" <> '' then
                     TransferLine_PT."Variant Code" := '';
@@ -352,7 +352,7 @@ codeunit 5079406 "BET FN Transfer Line Functions"
     var
         ItemReference: Record "Item Reference";
     begin
-        if (TransferLine."BET FN Identification Nos Type" <> TransferLine."BET FN Identification Nos Type"::Default) and (TransferLine."Variant Code" = '') then
+        if (TransferLine."BET FN Ident Nos Type Enum" <> TransferLine."BET FN Ident Nos Type Enum"::Default) and (TransferLine."Variant Code" = '') then
             exit;
 
         if ItemReference.BETFNGetGTIN(TransferLine."Item No.", TransferLine."Variant Code", ItemReference) then

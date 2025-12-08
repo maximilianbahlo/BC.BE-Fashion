@@ -39,6 +39,14 @@ page 5079202 "BET FN Identification Nos Lt"
                 }
                 field("Ident Numbers Type"; Rec."Ident Numbers Type")
                 {
+                    Visible = false;
+                    Enabled = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'Replaced by Ident Numbers Type Enum field to support extensibility';
+                    ObsoleteTag = '27.0';
+                }
+                field("Ident Numbers Type Enum"; Rec."Ident Numbers Type Enum")
+                {
                 }
                 field("Vendor No."; Rec."Vendor No.")
                 {

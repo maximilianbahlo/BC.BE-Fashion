@@ -19,6 +19,16 @@ pageextension 5407721 "BET FN Assembly Order Subp Ext" extends "Physical Invento
             field("BET FN Identification Nos Type"; Rec."BET FN Identification Nos Type")
             {
                 ApplicationArea = All;
+                Visible = false;
+                Enabled = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = 'Replaced by BET FN Ident Nos Type Enum field to support extensibility';
+                ObsoleteTag = '27.0';
+            }
+            field("BET FN Ident Nos Type Enum"; Rec."BET FN Ident Nos Type Enum")
+            {
+                ApplicationArea = All;
+                Caption = 'Identification Nos Type';
             }
             field("BET FN Size Run"; Rec."BET FN Size Run")
             {

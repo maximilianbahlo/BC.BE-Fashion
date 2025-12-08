@@ -55,7 +55,7 @@ page 5079318 "BET FN Bundle List"
                 field(Season; Rec."BET FN Season")
                 {
                 }
-                field("Ident Numbers Type"; Rec."BET FN Identification Nos Type")
+                field("Ident Numbers Type"; Rec."BET FN Ident Nos Type Enum")
                 {
                 }
                 field("Created From Nonstock Item"; Rec."Created From Nonstock Item")

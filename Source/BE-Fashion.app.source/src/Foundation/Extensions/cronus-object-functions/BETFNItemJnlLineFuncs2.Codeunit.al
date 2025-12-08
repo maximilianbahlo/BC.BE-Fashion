@@ -172,7 +172,7 @@ codeunit 5079447 "BET FN Item Jnl Line Funcs 2"
         ItemJournalLine."BET FN GTIN Code" := TransferLine."BET FN GTIN Code";
         Item.Reset();
         Item.Get(ItemJournalLine."Item No.");
-        ItemJournalLine."BET FN Identification Nos Type" := Item."BET FN Identification Nos Type";
+        ItemJournalLine."BET FN Ident Nos Type Enum" := Item."BET FN Ident Nos Type Enum";
         ItemJournalLine."Item Category Code" := Item."Item Category Code";
         ItemJournalLine."BET FN Season" := Item."BET FN Season";
         ItemJournalLine."BET FN Vendor No" := Item."Vendor No.";
@@ -227,7 +227,7 @@ codeunit 5079447 "BET FN Item Jnl Line Funcs 2"
         ItemJournalLine."Gen. Bus. Posting Group" := TransferLine."BET FN General Bus Post Gr";
         Item.Reset();
         if Item.Get(ItemJournalLine."Item No.") then begin
-            ItemJournalLine."BET FN Identification Nos Type" := Item."BET FN Identification Nos Type";
+            ItemJournalLine."BET FN Ident Nos Type Enum" := Item."BET FN Ident Nos Type Enum";
             ItemJournalLine."Item Category Code" := Item."Item Category Code";
             ItemJournalLine."BET FN Season" := Item."BET FN Season";
             ItemJournalLine."BET FN Vendor No" := Item."Vendor No.";
@@ -262,7 +262,7 @@ codeunit 5079447 "BET FN Item Jnl Line Funcs 2"
         ItemJournalLine."BET FN Colour" := TransferShipmentLine."BET FN Colour";
         ItemJournalLine."BET FN Size Run" := TransferShipmentLine."BET FN Size Run";
         ItemJournalLine."BET FN Size" := TransferShipmentLine."BET FN Size";
-        ItemJournalLine."BET FN Identification Nos Type" := TransferShipmentLine."BET FN Identification Nos Type";
+        ItemJournalLine."BET FN Ident Nos Type Enum" := TransferShipmentLine."BET FN Ident Nos Type Enum";
         ItemJournalLine."BET FN GTIN Code" := TransferShipmentLine."BET FN GTIN Code";
         ItemJournalLine."BET FN Season" := Item."BET FN Season";
         ItemJournalLine."BET FN Vendor No" := Item."Vendor No.";

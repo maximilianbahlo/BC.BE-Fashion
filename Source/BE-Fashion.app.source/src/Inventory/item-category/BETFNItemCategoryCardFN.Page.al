@@ -65,6 +65,14 @@ page 5079410 "BET FN Item Category Card FN"
                 }
                 field("Def. Ident No. Type"; Rec."BET FN Def Ident No Type")
                 {
+                    Visible = false;
+                    Enabled = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'Replaced by BET FN Def Ident Nos Type Enum field to support extensibility';
+                    ObsoleteTag = '27.0';
+                }
+                field("Def. Ident Nos Type Enum"; Rec."BET FN Def Ident Nos Type Enum")
+                {
                 }
                 field("Def. Size Run"; Rec."BET FN Def Size Run")
                 {

@@ -1527,7 +1527,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                 TempPurchaseLine."BET FN Label Price LCY" := BETFNINPRICATLine."Suggested Retail Price (int.)";
 
                 ItemCategory.Get(BETFNINPRICATLine."Item Category (internal)");
-                TempPurchaseLine."BET FN Identification Nos Type" := ItemCategory."BET FN Def Ident No Type";
+                TempPurchaseLine."BET FN Ident Nos Type Enum" := ItemCategory."BET FN Def Ident Nos Type Enum";
                 TempPurchaseLine."Item Category Code" := BETFNINPRICATLine."Item Category (internal)";
                 TempPurchaseLine."BET FN Brand" := BETFNINPRICATLine."Brand (internal)";
                 TempPurchaseLine."BET FN Division" := ItemCategory."BET FN Division";

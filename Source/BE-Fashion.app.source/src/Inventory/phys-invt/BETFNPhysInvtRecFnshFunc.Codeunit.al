@@ -83,7 +83,7 @@ codeunit 5138695 "BET FN Phys Invt Rec Fnsh Func"
         IsHandled := false;
         OnBeforeCheckFNFieldsOnPhysInvOrderLine(ItemVariant, PhysInvtOrderLine, IsHandled);
         if not IsHandled then
-            if PhysInvtOrderLine."BET FN Identification Nos Type" <> PhysInvtOrderLine."BET FN Identification Nos Type"::Default then begin
+            if PhysInvtOrderLine."BET FN Ident Nos Type Enum" <> PhysInvtOrderLine."BET FN Ident Nos Type Enum"::Default then begin
                 PhysInvtOrderLine.TestField("Variant Code");
                 PhysInvtOrderLine.TestField("BET FN Colour");
                 PhysInvtOrderLine.TestField("BET FN Size Run");
@@ -103,7 +103,7 @@ codeunit 5138695 "BET FN Phys Invt Rec Fnsh Func"
         IsHandled := false;
         OnBeforeCheckFNFields(ItemVariant, PhysInvtRecordLine, IsHandled);
         if not IsHandled then
-            if PhysInvtRecordLine."BET FN Identification Nos Type" <> PhysInvtRecordLine."BET FN Identification Nos Type"::Default then begin
+            if PhysInvtRecordLine."BET FN Ident Nos Type Enum" <> PhysInvtRecordLine."BET FN Ident Nos Type Enum"::Default then begin
                 PhysInvtRecordLine.TestField("Variant Code");
                 PhysInvtRecordLine.TestField("BET FN Colour");
                 PhysInvtRecordLine.TestField("BET FN Size Run");

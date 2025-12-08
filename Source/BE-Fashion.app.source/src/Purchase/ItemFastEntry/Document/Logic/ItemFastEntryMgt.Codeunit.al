@@ -587,7 +587,9 @@ codeunit 5079274 "Item Fast Entry Mgt"
         TempPurchaseLine."Unit Cost (LCY)" := ItemFastEntryItem."Unit Cost (LCY)";
         TempPurchaseLine."BET FN Gross Sales Price LCY" := ItemFastEntryItem."Gross Sales Price (LCY)";
         TempPurchaseLine."BET FN Label Price LCY" := ItemFastEntryItem."Label Price (LCY)";
-        TempPurchaseLine."BET FN Identification Nos Type" := ItemFastEntryItem."Ident Number Type".AsInteger();
+#pragma warning disable AL0603
+        TempPurchaseLine."BET FN Ident Nos Type Enum" := ItemFastEntryItem."Ident Number Type".AsInteger();
+#pragma warning restore AL0603
         TempPurchaseLine."Item Category Code" := ItemFastEntryItem."Item Category Code";
         TempPurchaseLine."BET FN Brand" := ItemFastEntryItem."Brand Code";
         TempPurchaseLine."BET FN Division" := ItemFastEntryItem."Division Code";

@@ -60,7 +60,7 @@ page 5079217 "BET FN Bundle Card"
                         this.ItemCategoryCodeOnAfterValidat();
                     end;
                 }
-                field("Ident Numbers Type"; Rec."BET FN Identification Nos Type")
+                field("Ident Numbers Type"; Rec."BET FN Ident Nos Type Enum")
                 {
                     ApplicationArea = All;
                 }
@@ -1520,7 +1520,7 @@ page 5079217 "BET FN Bundle Card"
         Rec."BET FN Ingredient" := false;
         Rec."BET FN Item Type" := Rec."BET FN Item Type"::Bundle;
         Rec."BET FN Model Status" := Rec."BET FN Model Status"::Sale;
-        Rec."BET FN Identification Nos Type" := 0;
+        Rec."BET FN Ident Nos Type Enum" := Rec."BET FN Ident Nos Type Enum"::Default;
     end;
 
     trigger OnOpenPage()

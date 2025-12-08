@@ -53,7 +53,6 @@
                               tabledata "BET FN OUT INVOIC Hdr Ext" = rm,
                               tabledata "BET FN OUT ORDRSP Line" = r,
                               tabledata "BET FN Package Header Archive" = r,
-                              tabledata "BET FN Package Line" = r,
                               tabledata "BET FN Package Line Archive" = r,
                               tabledata "BET FN Package Pre. S. B. Line" = r,
                               tabledata "BET FN Pickg Prpsl Presel Dtl" = r,
@@ -67,11 +66,11 @@
                               tabledata "BET FN Posted Price Mgt Dtl Ln" = r,
                               tabledata "BET FN Posted Price Mgt Header" = r,
                               tabledata "BET FN Price Class Rngs" = rm,
-                              tabledata "BET FN Price Mgt Detail Line" = r,
+                              tabledata "BET FN Price Mgt Detail Line" = rm,
                               tabledata "BET FN Price Mgt Header" = r,
-                              tabledata "BET FN Price Notif. Entry" = rm,
                               tabledata "BET FN Property Text Header" = rm,
                               tabledata "BET FN Property Text Line" = rm,
+                              tabledata "BET FN Price Notif. Entry" = rm,
                               tabledata "BET FN Regd Whse Activ Rqst" = r,
                               tabledata "BET FN Sales Bonus" = rm,
                               tabledata "BET FN Sanction Header" = r,
@@ -83,52 +82,57 @@
                               tabledata "BET FN Sizes Assigned" = r,
                               tabledata "BET FN Standard Unit Cost" = r,
                               tabledata "BET FN Std Unit Cost" = ri,
-                              tabledata "BET FN Stock Shlf Prot Ent" = r,
-                              tabledata "BET FN Stock Value Entry" = r,
+                              tabledata "BET FN Stock Shlf Prot Ent" = rm,
+                              tabledata "BET FN Stock Value Entry" = rm,
+                              tabledata "BET FN Identification Card" = rm,
+                              tabledata "BET FN Component Providing Ln" = rm,
+                              tabledata "BET FN Purchase Component Line" = rm,
                               tabledata "BET FN Vendor Colour" = rm,
                               tabledata "BET FN Warehouse Activity Rqst" = r,
                               tabledata "BET FN Washing Labels" = rm,
                               tabledata "BET FN Washing Labels Assigned" = rm,
+                              tabledata "BET FN Package Line" = rm,
                               tabledata "Customer" = r,
-                              tabledata "Item" = r,
-                              tabledata "Item Journal Line" = r,
+                              tabledata "Item" = rm,
+                              tabledata "Item Category" = rm,
+                              tabledata "Item Journal Line" = rm,
                               tabledata "Item Ledger Entry" = r,
                               tabledata "Item Reference" = r,
                               tabledata "Item Variant" = rm,
+                              tabledata "Purchase Line" = rm,
+                              tabledata "Sales Line" = rm,
+                              tabledata "Transfer Line" = rm,
+                              tabledata "Requisition Line" = rm,
+                              tabledata "Prod. Order Line" = rm,
+                              tabledata "Prod. Order Component" = rm,
+                              tabledata "Purch. Rcpt. Line" = rm,
+                              tabledata "Purch. Inv. Line" = rm,
+                              tabledata "Purch. Cr. Memo Line" = rm,
+                              tabledata "Return Receipt Line" = rm,
+                              tabledata "Sales Shipment Line" = rm,
+                              tabledata "Sales Invoice Line" = rm,
+                              tabledata "Sales Cr.Memo Line" = rm,
+                              tabledata "Return Shipment Line" = rm,
+                              tabledata "Transfer Receipt Line" = rm,
+                              tabledata "Transfer Shipment Line" = rm,
+                              tabledata "Purchase Line Archive" = rm,
+                              tabledata "Sales Line Archive" = rm,
+                              tabledata "Phys. Invt. Order Line" = rm,
+                              tabledata "Phys. Invt. Record Line" = rm,
+                              tabledata "Pstd. Phys. Invt. Order Line" = rm,
+                              tabledata "Pstd. Phys. Invt. Record Line" = rm,
                               tabledata "Location" = rm,
                               tabledata "Phys. Inventory Ledger Entry" = r,
-                              tabledata "Phys. Invt. Order Line" = r,
-                              tabledata "Phys. Invt. Record Line" = r,
                               tabledata "Posted Assembly Header" = r,
                               tabledata "Posted Assembly Line" = r,
                               tabledata "Posted Whse. Receipt Line" = r,
                               tabledata "Posted Whse. Shipment Header" = r,
                               tabledata "Posted Whse. Shipment Line" = r,
-                              tabledata "Prod. Order Component" = r,
-                              tabledata "Prod. Order Line" = r,
-                              tabledata "Pstd. Phys. Invt. Order Line" = r,
-                              tabledata "Pstd. Phys. Invt. Record Line" = r,
-                              tabledata "Purch. Cr. Memo Line" = r,
-                              tabledata "Purch. Inv. Line" = r,
-                              tabledata "Purch. Rcpt. Line" = r,
-                              tabledata "Purchase Line" = rm,
-                              tabledata "Purchase Line Archive" = r,
                               tabledata "Registered Whse. Activity Line" = r,
-                              tabledata "Requisition Line" = r,
-                              tabledata "Return Receipt Line" = r,
-                              tabledata "Return Shipment Line" = r,
                               tabledata "Sales Cr.Memo Header" = r,
-                              tabledata "Sales Cr.Memo Line" = r,
                               tabledata "Sales Header" = rm,
                               tabledata "Sales Header Archive" = rm,
                               tabledata "Sales Invoice Header" = r,
-                              tabledata "Sales Invoice Line" = r,
-                              tabledata "Sales Line" = r,
-                              tabledata "Sales Line Archive" = r,
-                              tabledata "Sales Shipment Line" = r,
-                              tabledata "Transfer Line" = r,
-                              tabledata "Transfer Receipt Line" = r,
-                              tabledata "Transfer Shipment Line" = r,
                               tabledata "Vendor" = rm,
                               tabledata "Warehouse Activity Line" = r,
                               tabledata "Warehouse Entry" = m,
@@ -485,6 +489,13 @@
             UpgradeOrderCorrSubstItemDescr();
             UpgradeTagMgt.SetUpgradeTag(GetOrderCorrSubstItemDescrTag());
         end;
+
+        // Upgrade Ident Numbers Type Option to Enum - #43220
+        if not UpgradeTagMgt.HasUpgradeTag(GetIdentNosTypeToEnumTag()) then begin
+            UpgradeIdentNosTypeToEnum();
+            UpgradeTagMgt.SetUpgradeTag(GetIdentNosTypeToEnumTag());
+        end;
+
         // Copy Printers in BET FN Shpg Stations Rel Rpt
         if not UpgradeTagMgt.HasUpgradeTag(GetCopyPrintersBETFNShippingStationsRelRptTag()) then begin
             CopyPrinterFromPrinterNameBETFNShpgStationsRelRpt();
@@ -2978,6 +2989,101 @@
     end;
     #endregion Upgrade Order Correction Substitution Item Description
 
+    #region Upgrade Ident Numbers Type Option to Enum
+    local procedure GetIdentNosTypeToEnumTag(): Code[250]
+    begin
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('BET-503821-IdentNosTypeToEnum-20251111');
+    end;
+
+    local procedure UpgradeIdentNosTypeToEnum()
+    var
+        IdentificationCard: Record "BET FN Identification Card";
+        StockValueEntry: Record "BET FN Stock Value Entry";
+        ComponentProvidingLine: Record "BET FN Component Providing Ln";
+        PurchaseComponentLine: Record "BET FN Purchase Component Line";
+        PriceMgtDetailLine: Record "BET FN Price Mgt Detail Line";
+        StockShlfProtEntry: Record "BET FN Stock Shlf Prot Ent";
+        DataTransfer: DataTransfer;
+    begin
+        // Transfer Identification Card
+        Clear(DataTransfer);
+        DataTransfer.SetTables(Database::"BET FN Identification Card", Database::"BET FN Identification Card");
+        DataTransfer.AddFieldValue(IdentificationCard.FieldNo("Ident Numbers Type"), IdentificationCard.FieldNo("Ident Numbers Type Enum"));
+        DataTransfer.CopyFields();
+
+        // Transfer Stock Value Entry
+        Clear(DataTransfer);
+        DataTransfer.SetTables(Database::"BET FN Stock Value Entry", Database::"BET FN Stock Value Entry");
+        DataTransfer.AddFieldValue(StockValueEntry.FieldNo("Ident Numbers Type"), StockValueEntry.FieldNo("Ident Numbers Type Enum"));
+        DataTransfer.CopyFields();
+
+        // Transfer Component Providing Line
+        Clear(DataTransfer);
+        DataTransfer.SetTables(Database::"BET FN Component Providing Ln", Database::"BET FN Component Providing Ln");
+        DataTransfer.AddFieldValue(ComponentProvidingLine.FieldNo("Ident Numbers Type"), ComponentProvidingLine.FieldNo("Ident Numbers Type Enum"));
+        DataTransfer.CopyFields();
+
+        // Transfer Purchase Component Line
+        Clear(DataTransfer);
+        DataTransfer.SetTables(Database::"BET FN Purchase Component Line", Database::"BET FN Purchase Component Line");
+        DataTransfer.AddFieldValue(PurchaseComponentLine.FieldNo("Ident Numbers Type"), PurchaseComponentLine.FieldNo("Ident Numbers Type Enum"));
+        DataTransfer.CopyFields();
+
+        // Transfer Price Mgt Detail Line
+        Clear(DataTransfer);
+        DataTransfer.SetTables(Database::"BET FN Price Mgt Detail Line", Database::"BET FN Price Mgt Detail Line");
+        DataTransfer.AddFieldValue(PriceMgtDetailLine.FieldNo("Ident Numbers Type"), PriceMgtDetailLine.FieldNo("Ident Numbers Type Enum"));
+        DataTransfer.CopyFields();
+
+        // Transfer Stock Shlf Prot Entry
+        Clear(DataTransfer);
+        DataTransfer.SetTables(Database::"BET FN Stock Shlf Prot Ent", Database::"BET FN Stock Shlf Prot Ent");
+        DataTransfer.AddFieldValue(StockShlfProtEntry.FieldNo("Ident Numbers Type"), StockShlfProtEntry.FieldNo("Ident Numbers Type Enum"));
+        DataTransfer.CopyFields();
+
+        // Transfer Package Line
+        UpgradeIdentNosTypeTableExt(Database::"BET FN Package Line", 5407510, 5079201);
+
+        // Transfer BC Standard Table Extensions
+        UpgradeIdentNosTypeTableExt(Database::Item, 5079204, 5079205);
+        UpgradeIdentNosTypeTableExt(Database::"Item Category", 5079204, 5079206);
+        UpgradeIdentNosTypeTableExt(Database::"Purchase Line", 5079204, 5079206);
+        UpgradeIdentNosTypeTableExt(Database::"Sales Line", 5079204, 5079206);
+        UpgradeIdentNosTypeTableExt(Database::"Transfer Line", 5079204, 5079206);
+        UpgradeIdentNosTypeTableExt(Database::"Item Journal Line", 5079204, 5079206);
+        UpgradeIdentNosTypeTableExt(Database::"Requisition Line", 5079204, 5079206);
+        UpgradeIdentNosTypeTableExt(Database::"Prod. Order Line", 5079204, 5079206);
+        UpgradeIdentNosTypeTableExt(Database::"Prod. Order Component", 5079204, 5079206);
+        UpgradeIdentNosTypeTableExt(Database::"Purch. Rcpt. Line", 5079204, 5079206);
+        UpgradeIdentNosTypeTableExt(Database::"Purch. Inv. Line", 5079204, 5079206);
+        UpgradeIdentNosTypeTableExt(Database::"Purch. Cr. Memo Line", 5079204, 5079206);
+        UpgradeIdentNosTypeTableExt(Database::"Return Receipt Line", 5079204, 5079206);
+        UpgradeIdentNosTypeTableExt(Database::"Sales Shipment Line", 5079204, 5079206);
+        UpgradeIdentNosTypeTableExt(Database::"Sales Invoice Line", 5079204, 5079206);
+        UpgradeIdentNosTypeTableExt(Database::"Sales Cr.Memo Line", 5079204, 5079206);
+        UpgradeIdentNosTypeTableExt(Database::"Return Shipment Line", 5079204, 5079206);
+        UpgradeIdentNosTypeTableExt(Database::"Transfer Receipt Line", 5079204, 5079206);
+        UpgradeIdentNosTypeTableExt(Database::"Transfer Shipment Line", 5079204, 5079206);
+        UpgradeIdentNosTypeTableExt(Database::"Purchase Line Archive", 5079204, 5079206);
+        UpgradeIdentNosTypeTableExt(Database::"Sales Line Archive", 5079204, 5079206);
+        UpgradeIdentNosTypeTableExt(Database::"Phys. Invt. Order Line", 5079204, 5079206);
+        UpgradeIdentNosTypeTableExt(Database::"Phys. Invt. Record Line", 5079204, 5079206);
+        UpgradeIdentNosTypeTableExt(Database::"Pstd. Phys. Invt. Order Line", 5079204, 5079206);
+        UpgradeIdentNosTypeTableExt(Database::"Phys. Inventory Ledger Entry", 5079204, 5079206);
+    end;
+
+    local procedure UpgradeIdentNosTypeTableExt(TableID: Integer; OldFieldNo: Integer; NewFieldNo: Integer)
+    var
+        DataTransfer: DataTransfer;
+    begin
+        Clear(DataTransfer);
+        DataTransfer.SetTables(TableID, TableID);
+        DataTransfer.AddFieldValue(OldFieldNo, NewFieldNo);
+        DataTransfer.CopyFields();
+    end;
+    #endregion Upgrade Ident Numbers Type Option to Enum
+
     #region Upgrade BET FN Lot
     local procedure GetUpgradeBETFNLotTag(): Code[250]
     begin
@@ -3086,6 +3192,7 @@
         PerCompanyUpgradeTags.Add(GetUpgradeBETFNLotTag());
         PerCompanyUpgradeTags.Add(GetUpgradeFreightListHeaderShipToContactTag());
         PerCompanyUpgradeTags.Add(GetOrderCorrSubstItemDescrTag());
+        PerCompanyUpgradeTags.Add(GetIdentNosTypeToEnumTag());
         PerCompanyUpgradeTags.Add(GetCopyPrintersBETFNShippingStationsRelRptTag());
     end;
 }

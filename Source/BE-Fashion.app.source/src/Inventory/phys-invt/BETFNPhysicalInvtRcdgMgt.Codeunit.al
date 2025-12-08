@@ -29,7 +29,7 @@ codeunit 5079392 "BET FN Physical Invt Rcdg Mgt"
         ItemJournalLine_LT: Record "Item Journal Line";
         LineNo_L: Integer;
         MoreThanOneLineFoundForBarcodeMsg: Label 'More than one line found for Barcode %1.', Comment = '%1';
-        BarcodeType_L: Option Default,"Single Ident","Group Ident",EAN;
+        BarcodeType_L: Enum "BET FN Identification Nos Type";
     begin
         if (ItemJournalLine_PT."Journal Template Name" = '') or (ItemJournalLine_PT."Journal Batch Name" = '') then
             Error(DestinationNotFoundErr);
@@ -49,19 +49,19 @@ codeunit 5079392 "BET FN Physical Invt Rcdg Mgt"
                 BarcodeType_L::Default:
                     begin
                         ItemJournalLine_LT.SetRange("Item No.", Barcode_P);
-                        ItemJournalLine_LT.SetRange("BET FN Identification Nos Type", ItemJournalLine_LT."BET FN Identification Nos Type"::Default);
+                        ItemJournalLine_LT.SetRange("BET FN Ident Nos Type Enum", ItemJournalLine_LT."BET FN Ident Nos Type Enum"::Default);
                     end;
                 BarcodeType_L::"Single Ident":
                     begin
                         ItemJournalLine_LT.SetRange("Serial No.", Barcode_P);
-                        ItemJournalLine_LT.SetRange("BET FN Identification Nos Type", ItemJournalLine_LT."BET FN Identification Nos Type"::"Single Ident");
+                        ItemJournalLine_LT.SetRange("BET FN Ident Nos Type Enum", ItemJournalLine_LT."BET FN Ident Nos Type Enum"::"Single Ident");
                     end;
                 BarcodeType_L::"Group Ident":
                     begin
                         ItemJournalLine_LT.SetRange("Lot No.", Barcode_P);
-                        ItemJournalLine_LT.SetRange("BET FN Identification Nos Type", ItemJournalLine_LT."BET FN Identification Nos Type"::"Group Ident");
+                        ItemJournalLine_LT.SetRange("BET FN Ident Nos Type Enum", ItemJournalLine_LT."BET FN Ident Nos Type Enum"::"Group Ident");
                     end;
-                BarcodeType_L::EAN:
+                BarcodeType_L::GTIN:
                     begin
                         ItemReference.Reset();
                         ItemReference.BETFNSetGTINReferenceTypeFilter();
@@ -70,7 +70,7 @@ codeunit 5079392 "BET FN Physical Invt Rcdg Mgt"
 
                         ItemJournalLine_LT.SetRange("Item No.", ItemReference."Item No.");
                         ItemJournalLine_LT.SetRange("Variant Code", ItemReference."Variant Code");
-                        ItemJournalLine_LT.SetRange("BET FN Identification Nos Type", ItemJournalLine_LT."BET FN Identification Nos Type"::EAN);
+                        ItemJournalLine_LT.SetRange("BET FN Ident Nos Type Enum", ItemJournalLine_LT."BET FN Ident Nos Type Enum"::GTIN);
                     end;
             end;
 
@@ -100,7 +100,7 @@ codeunit 5079392 "BET FN Physical Invt Rcdg Mgt"
                         ItemJournalLine_LT.Validate("Serial No.", Barcode_P);
                     BarcodeType_L::"Group Ident":
                         ItemJournalLine_LT.Validate("Lot No.", Barcode_P);
-                    BarcodeType_L::EAN:
+                    BarcodeType_L::GTIN:
                         ItemJournalLine_LT.Validate("BET FN GTIN Code", Barcode_P);
                 end;
 
@@ -131,7 +131,7 @@ codeunit 5079392 "BET FN Physical Invt Rcdg Mgt"
         ItemReference: Record "Item Reference";
         PhysInvRecordingLine_LT: Record "Phys. Invt. Record Line";
         LineNo_L: Integer;
-        BarcodeType_L: Option Default,"Single Ident","Group Ident",EAN;
+        BarcodeType_L: Enum "BET FN Identification Nos Type";
     begin
         if (PhysInvRecordingLine_PT."Order No." = '') or (PhysInvRecordingLine_PT."Recording No." = 0) then
             Error(DestinationNotFoundErr);
@@ -155,7 +155,7 @@ codeunit 5079392 "BET FN Physical Invt Rcdg Mgt"
                     PhysInvRecordingLine_LT.SetRange("Serial No.", Barcode_P);
                 BarcodeType_L::"Group Ident":
                     PhysInvRecordingLine_LT.SetRange("Lot No.", Barcode_P);
-                BarcodeType_L::EAN:
+                BarcodeType_L::GTIN:
                     begin
                         ItemReference.Reset();
                         ItemReference.BETFNSetGTINReferenceTypeFilter();
@@ -181,7 +181,7 @@ codeunit 5079392 "BET FN Physical Invt Rcdg Mgt"
                         PhysInvRecordingLine_LT.Validate("Serial No.", Barcode_P);
                     BarcodeType_L::"Group Ident":
                         PhysInvRecordingLine_LT.Validate("Lot No.", Barcode_P);
-                    BarcodeType_L::EAN:
+                    BarcodeType_L::GTIN:
                         begin
                             ItemReference.Reset();
                             ItemReference.BETFNSetGTINReferenceTypeFilter();
@@ -230,7 +230,7 @@ codeunit 5079392 "BET FN Physical Invt Rcdg Mgt"
         StocktShelfProtEntry_LT: Record "BET FN Stock Shlf Prot Ent";
         StocktShelfProtLine_LT: Record "BET FN Stock Shlf Prot Ln";
         LineNo_L: Integer;
-        BarcodeType_L: Option Default,"Single Ident","Group Ident",EAN;
+        BarcodeType: Enum "BET FN Identification Nos Type";
     begin
         if StocktShelfProtEntry_PT."Document No." = '' then
             Error(DestinationNotFoundErr);
@@ -260,23 +260,56 @@ codeunit 5079392 "BET FN Physical Invt Rcdg Mgt"
         StocktShelfProtEntry_LT."User ID" := StocktShelfProtEntry_PT."User ID";
         StocktShelfProtEntry_LT.Quantity := Multiplicator_P;
 
-        if CheckBarcode(Barcode_P, BarcodeType_L) and (BarcodeType_L <> BarcodeType_L::Default) then begin
-            case BarcodeType_L of
-                BarcodeType_L::"Single Ident":
+        if CheckBarcode(Barcode_P, BarcodeType) and (BarcodeType <> BarcodeType::Default) then begin
+            case BarcodeType of
+                BarcodeType::"Single Ident":
                     StocktShelfProtEntry_LT."Serial No." := Barcode_P;
-                BarcodeType_L::"Group Ident":
+                BarcodeType::"Group Ident":
                     StocktShelfProtEntry_LT."Lot No." := Barcode_P;
-                BarcodeType_L::EAN:
+                BarcodeType::GTIN:
                     StocktShelfProtEntry_LT."GTIN Code" := Barcode_P;
             end;
-            StocktShelfProtEntry_LT."Ident Numbers Type" := BarcodeType_L;
+            StocktShelfProtEntry_LT."Ident Numbers Type Enum" := BarcodeType;
         end else
             StocktShelfProtEntry_LT."Unknown Barcode" := Barcode_P;
 
         StocktShelfProtEntry_LT.Insert();
     end;
 
+    [Obsolete('Replaced by CheckBarcode procedure with Enum parameter to support extensibility', '27.0')]
     procedure CheckBarcode(Barcode_P: Code[18]; var BarcodeType_P: Option Default,"Single Ident","Group Ident",EAN): Boolean
+    var
+        BarcodeTypeEnum: Enum "BET FN Identification Nos Type";
+    begin
+#pragma warning disable AL0432
+        case BarcodeType_P of
+            BarcodeType_P::Default:
+                BarcodeTypeEnum := BarcodeTypeEnum::Default;
+            BarcodeType_P::"Single Ident":
+                BarcodeTypeEnum := BarcodeTypeEnum::"Single Ident";
+            BarcodeType_P::"Group Ident":
+                BarcodeTypeEnum := BarcodeTypeEnum::"Group Ident";
+            BarcodeType_P::EAN:
+                BarcodeTypeEnum := BarcodeTypeEnum::GTIN;
+        end;
+
+        if CheckBarcode(Barcode_P, BarcodeTypeEnum) then begin
+            case BarcodeTypeEnum of
+                BarcodeTypeEnum::Default:
+                    BarcodeType_P := BarcodeType_P::Default;
+                BarcodeTypeEnum::"Single Ident":
+                    BarcodeType_P := BarcodeType_P::"Single Ident";
+                BarcodeTypeEnum::"Group Ident":
+                    BarcodeType_P := BarcodeType_P::"Group Ident";
+                BarcodeTypeEnum::GTIN:
+                    BarcodeType_P := BarcodeType_P::EAN;
+            end;
+            exit(true);
+        end;
+        exit(false);
+    end;
+
+    procedure CheckBarcode(Barcode_P: Code[18]; var BarcodeType_P: Enum "BET FN Identification Nos Type"): Boolean
     var
         ItemReference: Record "Item Reference";
         Item_LT: Record Item;
@@ -293,7 +326,7 @@ codeunit 5079392 "BET FN Physical Invt Rcdg Mgt"
         ItemReference.SetRange("Reference No.", Barcode_P);
 
         if ItemReference.FindFirst() then begin
-            BarcodeType_P := BarcodeType_P::EAN;
+            BarcodeType_P := BarcodeType_P::GTIN;
             ItemVariant_LT.Get(ItemReference."Item No.", ItemReference."Variant Code");
             SetReturnValues(ItemVariant_LT."Item No.", ItemVariant_LT."BET FN Colour", ItemVariant_LT."BET FN Size Run", ItemVariant_LT."BET FN Size", CopyStr(ItemVariant_LT.Description, 1, 30));
             exit(true);
@@ -323,7 +356,7 @@ codeunit 5079392 "BET FN Physical Invt Rcdg Mgt"
             exit(true);
         end;
 
-        if Item_LT.Get(Barcode_P) and (Item_LT."BET FN Identification Nos Type" = BarcodeType_P::Default) then begin
+        if Item_LT.Get(Barcode_P) and (Item_LT."BET FN Ident Nos Type Enum" = BarcodeType_P::Default) then begin
             BarcodeType_P := BarcodeType_P::Default;
             SetReturnValues(Item_LT."No.", '', '', '', CopyStr(Item_LT.Description, 1, 30));
             exit(true);

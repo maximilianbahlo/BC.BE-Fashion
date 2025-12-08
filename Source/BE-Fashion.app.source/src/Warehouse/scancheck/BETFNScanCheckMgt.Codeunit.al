@@ -253,7 +253,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                     CreateItemVariantLine(BETFNScanCheckLineVariant, BETFNScanCheckHeader, TransferReceiptLine."Item No.", TransferReceiptLine."Variant Code", TransferReceiptLine.Quantity, LineNo);
 
                 //Prüfe Identnummern
-                if TransferReceiptLine."BET FN Identification Nos Type" in [TransferReceiptLine."BET FN Identification Nos Type"::"Single Ident", TransferReceiptLine."BET FN Identification Nos Type"::"Group Ident"] then begin
+                if TransferReceiptLine."BET FN Ident Nos Type Enum" in [TransferReceiptLine."BET FN Ident Nos Type Enum"::"Single Ident", TransferReceiptLine."BET FN Ident Nos Type Enum"::"Group Ident"] then begin
                     RetrieveEntriesFromShptRcpt(TempItemLedgerEntry, Database::"Transfer Receipt Line", 0, TransferReceiptLine."Document No.", '', 0, TransferReceiptLine."Line No.");
                     if TempItemLedgerEntry.FindSet() then
                         repeat
@@ -327,7 +327,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
                 //check ident nr. 
                 Item.Get(WarehouseReceiptLine."Item No.");
-                if Item."BET FN Identification Nos Type" in [Item."BET FN Identification Nos Type"::"Single Ident", Item."BET FN Identification Nos Type"::"Group Ident"] then
+                if Item."BET FN Ident Nos Type Enum" in [Item."BET FN Ident Nos Type Enum"::"Single Ident", Item."BET FN Ident Nos Type Enum"::"Group Ident"] then
                     Error('Identnummern für Wareneingang nicht implementiert')
                 /*
                 if ItemLedgerEntry_LTT.FindSet() then begin
@@ -418,7 +418,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                     CreateItemVariantLine(BETFNScanCheckLineVariant, BETFNScanCheckHeader, PhysInvtRecordLine."Item No.", PhysInvtRecordLine."Variant Code", PhysInvtRecordLine.Quantity, LineNo);
                 //check ident nr. 
                 Item.Get(PhysInvtRecordLine."Item No.");
-                if Item."BET FN Identification Nos Type" in [Item."BET FN Identification Nos Type"::"Single Ident", Item."BET FN Identification Nos Type"::"Group Ident"] then
+                if Item."BET FN Ident Nos Type Enum" in [Item."BET FN Ident Nos Type Enum"::"Single Ident", Item."BET FN Ident Nos Type Enum"::"Group Ident"] then
                     Error('Identnummern für Inventur nicht implementiert');
 
                 //Prüfe Identnummern - nicht in Schritt 1
@@ -909,7 +909,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                 begin
                     BETFNIdentificationCard.Get(Barcode);
                     BETFNScanCheckLine.SetRange("Scan Line Type", BETFNScanCheckLine."Scan Line Type"::Ident);
-                    if BETFNIdentificationCard."Ident Numbers Type" = BETFNIdentificationCard."Ident Numbers Type"::"Single Ident" then begin
+                    if BETFNIdentificationCard."Ident Numbers Type Enum" = BETFNIdentificationCard."Ident Numbers Type Enum"::"Single Ident" then begin
                         if Qty <> 1 then
                             Error(QtyNotValidErr);
                         BETFNScanCheckLine.SetRange("Serial No.", Barcode);
@@ -1148,7 +1148,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
             BETFNBarcodeScanSource::"Identification Card":
                 begin
                     BETFNIdentificationCard.Get(Barcode);
-                    if BETFNIdentificationCard."Ident Numbers Type" = BETFNIdentificationCard."Ident Numbers Type"::"Single Ident" then begin
+                    if BETFNIdentificationCard."Ident Numbers Type Enum" = BETFNIdentificationCard."Ident Numbers Type Enum"::"Single Ident" then begin
                         SerialNo := BETFNIdentificationCard."No.";
                         LotNo := BETFNIdentificationCard."Main Ident No.";
                     end else begin
@@ -1778,10 +1778,10 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                 ItemJournalLine.Modify();
 
                 Clear(BETFNIdentificationCard);
-                if ItemJournalLine."BET FN Identification Nos Type" = ItemJournalLine."BET FN Identification Nos Type"::"Single Ident" then
+                if ItemJournalLine."BET FN Ident Nos Type Enum" = ItemJournalLine."BET FN Ident Nos Type Enum"::"Single Ident" then
                     BETFNIdentificationCard.Get(BETFNScanCheckLine."Serial No.");
 
-                if ItemJournalLine."BET FN Identification Nos Type" = ItemJournalLine."BET FN Identification Nos Type"::"Group Ident" then
+                if ItemJournalLine."BET FN Ident Nos Type Enum" = ItemJournalLine."BET FN Ident Nos Type Enum"::"Group Ident" then
                     BETFNIdentificationCard.Get(BETFNScanCheckLine."Lot No.");
 
                 Clear(BETFNIdentificationNoMgt);

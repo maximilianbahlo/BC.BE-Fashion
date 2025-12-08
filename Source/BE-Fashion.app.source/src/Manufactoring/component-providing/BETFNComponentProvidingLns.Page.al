@@ -47,6 +47,14 @@ page 5407837 "BET FN Component Providing Lns"
                 field("Ident Numbers Type"; Rec."Ident Numbers Type")
                 {
                     Visible = false;
+                    Enabled = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'Replaced by Ident Numbers Type Enum field to support extensibility';
+                    ObsoleteTag = '27.0';
+                }
+                field("Ident Numbers Type Enum"; Rec."Ident Numbers Type Enum")
+                {
+                    Visible = false;
                 }
                 field("Variant Code"; Rec."Variant Code")
                 {

@@ -2037,7 +2037,7 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
         if InvRestackingLines_LT.Find('-') then
             repeat
                 Item_LT.Get(InvRestackingLines_LT."Item No.");
-                if Item_LT."BET FN Identification Nos Type" in [Item_LT."BET FN Identification Nos Type"::"Single Ident", Item_LT."BET FN Identification Nos Type"::"Group Ident"] then
+                if Item_LT."BET FN Ident Nos Type Enum" in [Item_LT."BET FN Ident Nos Type Enum"::"Single Ident", Item_LT."BET FN Ident Nos Type Enum"::"Group Ident"] then
                     //Verteilung für Artikelvariante und Lagerort zusammen durchführen (falls Empfang aufgeteilt wurde)
                     if not TempKeepinStockQuantities_LTT.Get(InvRestackingLines_LT."Item No.", InvRestackingLines_LT."Variant Code", InvRestackingLines_LT."From Location", 0D) then begin
                         TempKeepinStockQuantities_LTT.Init();
@@ -2058,7 +2058,7 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
                         ItemLedgerEntry_LT.SetFilter("Remaining Quantity", '>0');
                         if ItemLedgerEntry_LT.FindSet(false) then
                             repeat
-                                if Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type"::"Single Ident" then
+                                if Item_LT."BET FN Ident Nos Type Enum" = Item_LT."BET FN Ident Nos Type Enum"::"Single Ident" then
                                     IdentNo_L := ItemLedgerEntry_LT."Serial No."
                                 else
                                     IdentNo_L := ItemLedgerEntry_LT."Lot No.";

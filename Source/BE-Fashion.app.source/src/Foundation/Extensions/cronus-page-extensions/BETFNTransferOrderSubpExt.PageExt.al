@@ -21,6 +21,16 @@ pageextension 5079220 "BET FN Transfer Order Subp Ext" extends "Transfer Order S
             {
                 ApplicationArea = All;
                 Visible = false;
+                Enabled = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = 'Replaced by BET FN Ident Nos Type Enum field to support extensibility';
+                ObsoleteTag = '27.0';
+            }
+            field("BET FN Ident Nos Type Enum"; Rec."BET FN Ident Nos Type Enum")
+            {
+                ApplicationArea = All;
+                Caption = 'Identification Nos Type';
+                Visible = false;
             }
             field("BET FN Colour"; Rec."BET FN Colour")
             {

@@ -1236,8 +1236,8 @@ page 5079313 "BET FN Sales Line Matrix 2"
     begin
         if not Item_LT.Get(MatrixBuffer_PT."Item No.") then
             Clear(Item_LT);
-        if (Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type"::Default) or
-         ((Item_LT."BET FN Identification Nos Type" <> Item_LT."BET FN Identification Nos Type"::Default) and
+        if (Item_LT."BET FN Ident Nos Type Enum" = Item_LT."BET FN Ident Nos Type Enum"::Default) or
+         ((Item_LT."BET FN Ident Nos Type Enum" <> Item_LT."BET FN Ident Nos Type Enum"::Default) and
           (MatrixBuffer_PT.Colour <> '') and (MatrixBuffer_PT."Size Run" <> ''))
         then begin
             SalesLine_LT := SalesLine_PT;

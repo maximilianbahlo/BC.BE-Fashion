@@ -19,7 +19,7 @@ codeunit 5138707 "BET FN Requisition Line Funcs"
         Variant_LT: Record "Item Variant";
     begin
         // Übernommen aus TAB246
-        if (ReqLine_PT."BET FN Identification Nos Type" <> ReqLine_PT."BET FN Identification Nos Type"::Default) then
+        if (ReqLine_PT."BET FN Ident Nos Type Enum" <> ReqLine_PT."BET FN Ident Nos Type Enum"::Default) then
             if ReqLine_PT."No." <> '' then
                 if (ReqLine_PT."BET FN Colour" = '') or (ReqLine_PT."BET FN Size Run" = '') or (ReqLine_PT."BET FN Size" = '') then begin
                     if ReqLine_PT."Variant Code" <> '' then
@@ -76,7 +76,7 @@ codeunit 5138707 "BET FN Requisition Line Funcs"
             ReqLine_PT."BET FN Size Run" := EANCard_LT."Size Run";
             ReqLine_PT."BET FN Size" := EANCard_LT.Size;
             ReqLine_PT.Validate(ReqLine_PT."BET FN Size");
-            ReqLine_PT."BET FN Identification Nos Type" := ReqLine_PT."BET FN Identification Nos Type"::EAN;
+            ReqLine_PT."BET FN Ident Nos Type Enum" := ReqLine_PT."BET FN Ident Nos Type Enum"::GTIN;
         end;
     end;
 
@@ -96,7 +96,7 @@ codeunit 5138707 "BET FN Requisition Line Funcs"
             RequisitionLine."BET FN Size Run" := ItemReference."BET FN Size Run";
             RequisitionLine."BET FN Size" := ItemReference."BET FN Size";
             RequisitionLine.Validate(RequisitionLine."BET FN Size");
-            RequisitionLine."BET FN Identification Nos Type" := RequisitionLine."BET FN Identification Nos Type"::EAN;
+            RequisitionLine."BET FN Ident Nos Type Enum" := RequisitionLine."BET FN Ident Nos Type Enum"::GTIN;
         end;
     end;
 
@@ -146,7 +146,7 @@ codeunit 5138707 "BET FN Requisition Line Funcs"
         SizeRunsAssigned_LT: Record "BET FN Size Runs Assigned";
     begin
         // Übernommen aus TAB246
-        RequisitionLine_PT.Validate("BET FN Identification Nos Type", Item_PT."BET FN Identification Nos Type");
+        RequisitionLine_PT.Validate("BET FN Ident Nos Type Enum", Item_PT."BET FN Ident Nos Type Enum");
         RequisitionLine_PT."Item Category Code" := Item_PT."Item Category Code";
         SizeRunsAssigned_LT.Reset();
         SizeRunsAssigned_LT.SetRange("Item No.", RequisitionLine_PT."No.");
@@ -177,7 +177,7 @@ codeunit 5138707 "BET FN Requisition Line Funcs"
             RequisitionLine_PT.Validate(RequisitionLine_PT."BET FN Size", ItemVariant_LT."BET FN Size");
         end;
 
-        if (RequisitionLine_PT."BET FN Identification Nos Type" = RequisitionLine_PT."BET FN Identification Nos Type"::EAN) and (RequisitionLine_PT."BET FN GTIN Code" = '') then
+        if (RequisitionLine_PT."BET FN Ident Nos Type Enum" = RequisitionLine_PT."BET FN Ident Nos Type Enum"::GTIN) and (RequisitionLine_PT."BET FN GTIN Code" = '') then
             RequisitionLineFunctions_LC.GetGTIN(RequisitionLine_PT);
 
     end;

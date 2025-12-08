@@ -259,6 +259,15 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
             {
                 ApplicationArea = All;
                 Visible = false;
+                Enabled = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = 'Replaced by BET FN Ident Nos Type Enum field to support extensibility';
+                ObsoleteTag = '27.0';
+            }
+            field("BET FN Ident Nos Type Enum"; Rec."BET FN Ident Nos Type Enum")
+            {
+                ApplicationArea = All;
+                Visible = false;
             }
             field("BET FN Component Price LCY"; Rec."BET FN Component Price LCY")
             {

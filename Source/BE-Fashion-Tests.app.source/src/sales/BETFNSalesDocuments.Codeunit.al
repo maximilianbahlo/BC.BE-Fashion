@@ -2727,7 +2727,6 @@ codeunit 92003 "BET FN Sales Documents"
         PostedSaleInvoiceNo: Code[20];
         NullGuid: Guid;
         NextLineNo: Integer;
-        OrderTypeCodeRandom: Code[10];
     begin
         // [FEATURE] [price-calculation]
         // [SCENARIO] #29558 Post two sales with different unit of measures. Check if Gross Sales Price LCY has been posted correctly to value entries.

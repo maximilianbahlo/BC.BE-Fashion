@@ -21,22 +21,66 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             OptionCaption = 'Default,Single Ident,Group Ident,EAN';
             OptionMembers = Default,"Single Ident","Group Ident",EAN;
             ToolTip = 'Specifies the Ident Numbers Type.';
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Replaced by BET FN Ident Nos Type Enum (field 5079206). Use the new Enum field for extensibility.';
+            ObsoleteTag = '27.0';
+
+            trigger OnValidate()
+            var
+                Item: Record Item;
+                ItemCategory: Record "Item Category";
+                IdentNosTypeEnum: Enum "BET FN Identification Nos Type";
+            begin
+                // Sync old Option field to new Enum field for backward compatibility
+#pragma warning disable AL0432
+                IdentNosTypeEnum := Enum::"BET FN Identification Nos Type".FromInteger("BET FN Identification Nos Type");
+#pragma warning restore AL0432
+                "BET FN Ident Nos Type Enum" := IdentNosTypeEnum;
+
+                if (Type = Type::Item) then
+                    if ("No." <> '') then begin
+                        GetItem(Item);
+#pragma warning disable AL0432
+                        TestField("BET FN Identification Nos Type", Item."BET FN Identification Nos Type");
+#pragma warning restore AL0432
+                    end else
+                        if "Item Category Code" <> '' then begin
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
+                            ItemCategory.Get("Item Category Code");
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
+#pragma warning disable AL0432
+                            TestField("BET FN Identification Nos Type", ItemCategory."BET FN Def Ident No Type");
+#pragma warning restore AL0432
+                        end;
+            end;
+        }
+        field(5079206; "BET FN Ident Nos Type Enum"; Enum "BET FN Identification Nos Type")
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Ident Numbers Type';
+            ToolTip = 'Specifies the Ident Numbers Type.';
+            AllowInCustomizations = AsReadWrite;
 
             trigger OnValidate()
             var
                 Item: Record Item;
                 ItemCategory: Record "Item Category";
             begin
+                // Sync new Enum field back to old Option field for backward compatibility
+#pragma warning disable AL0432
+                "BET FN Identification Nos Type" := "BET FN Ident Nos Type Enum".AsInteger();
+#pragma warning restore AL0432
+
                 if (Type = Type::Item) then
                     if ("No." <> '') then begin
                         GetItem(Item);
-                        TestField("BET FN Identification Nos Type", Item."BET FN Identification Nos Type");
+                        TestField("BET FN Ident Nos Type Enum", Item."BET FN Ident Nos Type Enum");
                     end else
                         if "Item Category Code" <> '' then begin
 #pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
                             ItemCategory.Get("Item Category Code");
 #pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
-                            TestField("BET FN Identification Nos Type", ItemCategory."BET FN Def Ident No Type");
+                            TestField("BET FN Ident Nos Type Enum", ItemCategory."BET FN Def Ident Nos Type Enum");
                         end;
             end;
         }

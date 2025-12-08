@@ -577,7 +577,7 @@ codeunit 5079300 "BET FN Create Items From Order"
         Item."Description 2" := PurchaseLine."Description 2";
         Item."Vendor Item No." := PurchaseLine."Vendor Item No.";
         Item."BET FN Label Type" := PurchaseLine."BET FN Label Type";
-        Item."BET FN Identification Nos Type" := PurchaseLine."BET FN Identification Nos Type";
+        Item."BET FN Ident Nos Type Enum" := PurchaseLine."BET FN Ident Nos Type Enum";
         Item."BET FN Season" := PurchaseLine."BET FN Season";
         Item."BET FN Brand" := PurchaseLine."BET FN Brand";
         if not this.CalledFromEDI then
@@ -585,7 +585,7 @@ codeunit 5079300 "BET FN Create Items From Order"
         // Statt: Item_GT."Inventory Posting Group" := PurchaseLine_PT."Posting Group";
         Item."BET FN Sales Zone" := PurchaseLine."BET FN Sales Zone";
         Item."BET FN Purchase Type" := PurchaseLine."BET FN Purchase Type";
-        if (PurchaseLine."BET FN Identification Nos Type" = PurchaseLine."BET FN Identification Nos Type"::Default) and (PurchaseLine."No." = PurchaseLine."Item Category Code") then begin
+        if (PurchaseLine."BET FN Ident Nos Type Enum" = PurchaseLine."BET FN Ident Nos Type Enum"::Default) and (PurchaseLine."No." = PurchaseLine."Item Category Code") then begin
             Item."Last Direct Cost" := 0;
             Item."Unit Cost" := 0;
             Item."Standard Cost" := 0;

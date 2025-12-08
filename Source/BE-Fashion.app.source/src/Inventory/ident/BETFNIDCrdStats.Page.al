@@ -29,6 +29,15 @@ page 5079279 "BET FN ID Crd Stats"
                 field("Ident Numbers Type"; Rec."Ident Numbers Type")
                 {
                     Editable = false;
+                    Visible = false;
+                    Enabled = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'Replaced by Ident Numbers Type Enum field to support extensibility';
+                    ObsoleteTag = '27.0';
+                }
+                field("Ident Numbers Type Enum"; Rec."Ident Numbers Type Enum")
+                {
+                    Editable = false;
                 }
                 field("Item No."; Rec."Item No.")
                 {
@@ -356,7 +365,7 @@ page 5079279 "BET FN ID Crd Stats"
             if Location_LT.Get(Location_G[i_L]) then
                 LocationName_G[i_L] := CopyStr(' ' + Location_LT.Name, 1, 50);
 
-        if Rec."Ident Numbers Type" <> Rec."Ident Numbers Type"::"Single Ident" then begin
+        if Rec."Ident Numbers Type Enum" <> Rec."Ident Numbers Type Enum"::"Single Ident" then begin
             SerialFrameVisible := false;
             LotFrameVisible := true;
         end else begin

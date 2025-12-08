@@ -104,7 +104,7 @@ page 5138672 "BET FN Ingredient Card"
                 {
                     ApplicationArea = All;
                 }
-                field("Ident Numbers Type"; Rec."BET FN Identification Nos Type")
+                field("Ident Numbers Type"; Rec."BET FN Ident Nos Type Enum")
                 {
                     ApplicationArea = All;
                 }
@@ -438,7 +438,7 @@ page 5138672 "BET FN Ingredient Card"
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Expiration Calculation.';
                 }
-                field("<Ident Numbers Type_2>"; Rec."BET FN Identification Nos Type")
+                field("<Ident Numbers Type_2>"; Rec."BET FN Ident Nos Type Enum")
                 {
                     ApplicationArea = All;
                 }
@@ -1195,7 +1195,7 @@ page 5138672 "BET FN Ingredient Card"
                         ItemVar_LT: Record "Item Variant";
                         CreateVariantsView_LP: Page "BET FN Create Variants View";
                     begin
-                        if Rec."BET FN Identification Nos Type" = Rec."BET FN Identification Nos Type"::Default then begin
+                        if Rec."BET FN Ident Nos Type Enum" = Rec."BET FN Ident Nos Type Enum"::Default then begin
                             ItemVar_LT.Reset();
                             ItemVar_LT.SetRange(ItemVar_LT."Item No.", Rec."No.");
                             ItemVar_LT.FilterGroup(2);

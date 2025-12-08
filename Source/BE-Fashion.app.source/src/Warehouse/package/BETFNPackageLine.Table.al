@@ -177,6 +177,15 @@ table 5079416 "BET FN Package Line"
             OptionCaption = 'Default,Single Ident,Group Ident,EAN';
             OptionMembers = Default,"Single Ident","Group Ident",EAN;
             ToolTip = 'Specifies the Identification Nos Type.';
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Replaced by Identification Nos Type Enum field to support extensibility';
+            ObsoleteTag = '27.0';
+        }
+        field(5079201; "Identification Nos Type Enum"; Enum "BET FN Identification Nos Type")
+        {
+            Caption = 'Ident Numbers Type';
+            InitValue = GTIN;
+            ToolTip = 'Specifies the Identification Nos Type.';
         }
         field(5407511; "Serial No."; Code[50])
         {

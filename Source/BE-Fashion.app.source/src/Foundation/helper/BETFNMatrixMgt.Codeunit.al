@@ -100,7 +100,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
         SizeRunsAssigned_LT.SetCurrentKey("Item No.", "Size Run Group Sequence");
         SizeRunsAssigned_LT.SetRange("Item No.", Item_LT."No.");
 
-        OneLoop_L := Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type"::Default;
+        OneLoop_L := Item_LT."BET FN Ident Nos Type Enum" = Item_LT."BET FN Ident Nos Type Enum"::Default;
         if SizeRunsAssigned_LT.Find('-') or OneLoop_L then
             repeat
                 SizeRunsAssigned_LT.CalcFields("Size Run Group");
@@ -219,7 +219,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
         SizeRunsAssigned_LT.SetCurrentKey("Item No.", "Size Run Group Sequence");
         SizeRunsAssigned_LT.SetRange("Item No.", TransferLine_PT."Item No.");
 
-        OneLoop_L := Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type"::Default;
+        OneLoop_L := Item_LT."BET FN Ident Nos Type Enum" = Item_LT."BET FN Ident Nos Type Enum"::Default;
         if SizeRunsAssigned_LT.Find('-') or OneLoop_L then
             repeat
                 SizeRunsAssigned_LT.CalcFields("Size Run Group");
@@ -328,7 +328,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
         FieldRef_LFR: FieldRef;
         NextFieldNo_L: Integer;
     begin
-        if Item_PT."BET FN Identification Nos Type" = Item_PT."BET FN Identification Nos Type"::Default then begin
+        if Item_PT."BET FN Ident Nos Type Enum" = Item_PT."BET FN Ident Nos Type Enum"::Default then begin
             ItemVariant_LT.Reset();
             ItemVariant_LT.SetCurrentKey("Item No.", Code);
             ItemVariant_LT.SetRange("Item No.", Item_PT."No.");
@@ -385,7 +385,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
             //statt:for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 20") do begin
             if RecRefCurrentSize_PTR.FieldExist(Index_L) then begin
 
-                if Item_PT."BET FN Identification Nos Type" = Item_PT."BET FN Identification Nos Type"::Default then begin
+                if Item_PT."BET FN Ident Nos Type Enum" = Item_PT."BET FN Ident Nos Type Enum"::Default then begin
                     ItemVariant_LT.Reset();
                     ItemVariant_LT.SetCurrentKey("Item No.", Code);
                     ItemVariant_LT.SetRange("Item No.", MatrixBuffer_PT."Item No.");
@@ -708,7 +708,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
             RecRef_LTR.GetTable(MatrixBuffer_PT);
 
             Item_LT.Get(MatrixBuffer_PT."Item No.");
-            if Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type"::Default then begin
+            if Item_LT."BET FN Ident Nos Type Enum" = Item_LT."BET FN Ident Nos Type Enum"::Default then begin
                 ItemVariant_LT.Reset();
                 ItemVariant_LT.SetCurrentKey("Item No.", Code);
                 ItemVariant_LT.SetRange("Item No.", CurrentMatrixBuffer_PT."Item No.");
@@ -755,7 +755,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
         RecRef_LTR.GetTable(MatrixBuffer_PT);
         if RecRef_LTR.FieldExist(FieldNo_P) then begin
             Item2_LT.Get(CurrentMatrixBuffer_PT."Item No.");
-            if Item2_LT."BET FN Identification Nos Type" = Item2_LT."BET FN Identification Nos Type"::Default then begin
+            if Item2_LT."BET FN Ident Nos Type Enum" = Item2_LT."BET FN Ident Nos Type Enum"::Default then begin
                 Clear(ItemVariant_LT);
                 ItemVariant_LT.Reset();
                 ItemVariant_LT.SetCurrentKey("Item No.", Code);
@@ -846,7 +846,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
         for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 40") do
             //for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 20") do begin
             if RecRefCurrentSize_PTR.FieldExist(Index_L) then begin
-                if Item_PT."BET FN Identification Nos Type" = Item_PT."BET FN Identification Nos Type"::Default then begin
+                if Item_PT."BET FN Ident Nos Type Enum" = Item_PT."BET FN Ident Nos Type Enum"::Default then begin
                     ItemVariant_LT.Reset();
                     ItemVariant_LT.SetCurrentKey("Item No.", Code);
                     ItemVariant_LT.SetRange("Item No.", MatrixBuffer_PT."Item No.");
@@ -934,7 +934,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
         for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 40") do
             //for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 20") do begin
             if RecRefCurrentSize_PTR.FieldExist(Index_L) then begin
-                if Item_PT."BET FN Identification Nos Type" = Item_PT."BET FN Identification Nos Type"::Default then begin
+                if Item_PT."BET FN Ident Nos Type Enum" = Item_PT."BET FN Ident Nos Type Enum"::Default then begin
                     ItemVariant_LT.Reset();
                     ItemVariant_LT.SetCurrentKey("Item No.", Code);
                     ItemVariant_LT.SetRange("Item No.", MatrixBuffer_PT."Item No.");
@@ -1567,7 +1567,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
         if MatrixBuffer_PT.Find('-') then
             repeat
                 Item_LT.Get(MatrixBuffer_PT."Item No.");
-                if Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type"::Default then begin
+                if Item_LT."BET FN Ident Nos Type Enum" = Item_LT."BET FN Ident Nos Type Enum"::Default then begin
                     ItemVariant_LT.Reset();
                     ItemVariant_LT.SetCurrentKey("Item No.");
                     ItemVariant_LT.SetRange("Item No.", Item_LT."No.");
@@ -1747,7 +1747,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
         if SizeRunFilter_G <> '' then
             SizeRunsAssigned_LT.SetFilter("Size Run", SizeRunFilter_G);
 
-        OneLoop_L := Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type"::Default;
+        OneLoop_L := Item_LT."BET FN Ident Nos Type Enum" = Item_LT."BET FN Ident Nos Type Enum"::Default;
         if SizeRunsAssigned_LT.Find('-') or OneLoop_L then begin
             GetLocationFilter(SalesLine_PT."Location Code", LocationFilter_L);
             OnCreateMatrixFromSlsLineOnAfterGetLocFilter(SalesLine_PT, MatrixBuffer_PT, LocationFilter_L,
@@ -2187,7 +2187,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
         for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 40") do
             //statt:for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 20") do begin
             if RecRefCurrentSize_PTR.FieldExist(Index_L) then begin
-                if Item_PT."BET FN Identification Nos Type" = Item_PT."BET FN Identification Nos Type"::Default then begin
+                if Item_PT."BET FN Ident Nos Type Enum" = Item_PT."BET FN Ident Nos Type Enum"::Default then begin
                     ItemVariant_LT.Reset();
                     ItemVariant_LT.SetCurrentKey("Item No.", Code);
                     ItemVariant_LT.SetRange("Item No.", MatrixBuffer_PT."Item No.");
@@ -2340,7 +2340,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
             SalesLine_LT.SetRange("BET FN Suggested Retail Price", MatrixBuffer_PT."Price 2");
         SalesLine_LT.SetRange("Location Code", MatrixBuffer_PT."Location Code");
 
-        if Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type" then begin
+        if Item_LT."BET FN Ident Nos Type Enum" = Item_LT."BET FN Ident Nos Type Enum"::Default then begin
             ItemVariant_LT.Reset();
             ItemVariant_LT.SetCurrentKey("Item No.");
             ItemVariant_LT.SetRange("Item No.", Item_LT."No.");
@@ -2745,7 +2745,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
         ItemVariant_LT: Record "Item Variant";
     begin
         Item_LT.Get(ItemNo_P);
-        if Item_LT."BET FN Identification Nos Type" <> Item_LT."BET FN Identification Nos Type"::Default then
+        if Item_LT."BET FN Ident Nos Type Enum" <> Item_LT."BET FN Ident Nos Type Enum"::Default then
             exit(false);
 
         ItemVariant_LT.Reset();
@@ -4028,7 +4028,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
         PurchaseLine_PT.TestField("No.");
 
         Item_LT.Get(PurchaseLine_PT."No.");
-        if Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type"::Default then
+        if Item_LT."BET FN Ident Nos Type Enum" = Item_LT."BET FN Ident Nos Type Enum"::Default then
             exit;
 
         PurchaseHeader_LT.Get(PurchaseLine_PT."Document Type", PurchaseLine_PT."Document No.");
@@ -4933,7 +4933,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
         for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 40") do
             //statt:for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 20") do begin
             if RecRefCurrentSize_PTR.FieldExist(Index_L) then begin
-                if Item_PT."BET FN Identification Nos Type" = Item_PT."BET FN Identification Nos Type"::Default then begin
+                if Item_PT."BET FN Ident Nos Type Enum" = Item_PT."BET FN Ident Nos Type Enum"::Default then begin
                     ItemVariant_LT.Reset();
                     ItemVariant_LT.SetCurrentKey("Item No.", Code);
                     ItemVariant_LT.SetRange("Item No.", MatrixBuffer_PT."Item No.");

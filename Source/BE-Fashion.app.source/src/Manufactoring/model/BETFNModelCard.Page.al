@@ -174,7 +174,7 @@ page 5138671 "BET FN Model Card"
                 {
                     ApplicationArea = All;
                 }
-                field("Ident Numbers Type"; Rec."BET FN Identification Nos Type")
+                field("Ident Numbers Type"; Rec."BET FN Ident Nos Type Enum")
                 {
                     ApplicationArea = All;
                 }
@@ -1854,7 +1854,7 @@ page 5138671 "BET FN Model Card"
                         ItemVariant: Record "Item Variant";
                         BETFNCreateVariantsView: Page "BET FN Create Variants View";
                     begin
-                        if Rec."BET FN Identification Nos Type" = Rec."BET FN Identification Nos Type"::Default then begin
+                        if Rec."BET FN Ident Nos Type Enum" = Rec."BET FN Ident Nos Type Enum"::Default then begin
                             ItemVariant.Reset();
                             ItemVariant.SetRange(ItemVariant."Item No.", Rec."No.");
                             ItemVariant.FilterGroup(2);

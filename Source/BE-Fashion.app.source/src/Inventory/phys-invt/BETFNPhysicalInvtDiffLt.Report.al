@@ -407,10 +407,10 @@ report 5079375 "BET FN Physical Invt Diff Lt"
                 ItemLedgerEntry_LT: Record "Item Ledger Entry";
             begin
                 PostingDate_G := 0D;
-                case "BET FN Identification Nos Type" of
-                    "BET FN Identification Nos Type"::Default:
+                case "BET FN Ident Nos Type Enum" of
+                    "BET FN Ident Nos Type Enum"::Default:
                         IdentNo_G := '';
-                    "BET FN Identification Nos Type"::"Single Ident":
+                    "BET FN Ident Nos Type Enum"::"Single Ident":
                         begin
                             IdentNo_G := "Serial No.";
                             ItemLedgerEntry_LT.Reset();
@@ -422,7 +422,7 @@ report 5079375 "BET FN Physical Invt Diff Lt"
                                 PostingDate_G := ItemLedgerEntry_LT."Posting Date";
                         end;
 
-                    "BET FN Identification Nos Type"::"Group Ident":
+                    "BET FN Ident Nos Type Enum"::"Group Ident":
                         begin
                             IdentNo_G := "Lot No.";
                             ItemLedgerEntry_LT.Reset();
@@ -434,7 +434,7 @@ report 5079375 "BET FN Physical Invt Diff Lt"
                                 PostingDate_G := ItemLedgerEntry_LT."Posting Date";
                         end;
 
-                    "BET FN Identification Nos Type"::EAN:
+                    "BET FN Ident Nos Type Enum"::GTIN:
                         begin
                             ItemReference.Init();
                             if "BET FN GTIN Code" <> '' then

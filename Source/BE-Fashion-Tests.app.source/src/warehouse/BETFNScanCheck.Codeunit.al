@@ -7,7 +7,6 @@ codeunit 92036 "BET FN Scan Check"
     var
         Assert: Codeunit Assert;
         BETFNLibraryTransfer: Codeunit "BET FN Library - Transfer";
-        LibraryApplicationArea: Codeunit "Library - Application Area";
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";
         LibrarySetupStorage: Codeunit "Library - Setup Storage";
         LibraryVariableStorage: Codeunit "Library - Variable Storage";
@@ -94,7 +93,7 @@ codeunit 92036 "BET FN Scan Check"
         // [FEATURE] [Scan Check Mgt.]
         // [SCENARIO] create scan chcck document from transfer order
 
-        // [GIVEN] FN Test Setup + Trasferorder 
+        // [GIVEN] FN Test Setup + Transferorder 
 
         Initialize(true, false);
         BETFNLibraryIndent.InitializeForTrackedItem(true, false);
@@ -188,8 +187,8 @@ codeunit 92036 "BET FN Scan Check"
         ToLocation: Record Location;
         ScanCheckHeader: Record "BET FN Scan Check Header";
         BETFNScanCheckLine: Record "BET FN Scan Check Line";
-        ScanCheckMgt: Codeunit "BET FN Scan Check Mgt";
         ScanCheckSourceTable: Record "BET FN Scan Check Source Table";
+        ScanCheckMgt: Codeunit "BET FN Scan Check Mgt";
         ScanCheckDocPosted: Boolean;
         TotalQtyOnScanCheck, TotalQtyOnTransferOrder : Decimal;
     begin

@@ -143,7 +143,7 @@ codeunit 92011 "BET FN Transfer Documents"
             TransferShipmentLine.TestField("BET FN Transit Shc Dim 2 Code", TransferLine."BET FN Transit Shc Dim 2 Code");
             TransferShipmentLine.TestField("BET FN New Dim Set ID", TransferLine."BET FN New Dim Set ID");
             TransferShipmentLine.TestField("BET FN Transit Dim Set ID", TransferLine."BET FN Transit Dim Set ID");
-            TransferShipmentLine.TestField("BET FN Identification Nos Type", TransferLine."BET FN Identification Nos Type");
+            TransferShipmentLine.TestField("BET FN Ident Nos Type Enum", TransferLine."BET FN Ident Nos Type Enum");
             TransferShipmentLine.TestField("BET FN Size Run", TransferLine."BET FN Size Run");
             TransferShipmentLine.TestField("BET FN Size", TransferLine."BET FN Size");
             TransferShipmentLine.TestField("BET FN Colour", TransferLine."BET FN Colour");

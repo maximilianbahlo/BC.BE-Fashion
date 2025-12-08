@@ -164,7 +164,7 @@ codeunit 5079418 "BET FN Assembly Line Functions"
         ItemJournalLine_PT."BET FN Colour" := AssemblyLine_PT."BET FN Colour";
         ItemJournalLine_PT."BET FN Size Run" := AssemblyLine_PT."BET FN Size Run";
         ItemJournalLine_PT."BET FN Size" := AssemblyLine_PT."BET FN Size";
-        ItemJournalLine_PT."BET FN Identification Nos Type" := ItemJournalLine_PT."BET FN Identification Nos Type"::EAN;
+        ItemJournalLine_PT."BET FN Ident Nos Type Enum" := ItemJournalLine_PT."BET FN Ident Nos Type Enum"::GTIN;
         ItemJournalLine_PT."BET FN GTIN Code" := AssemblyLine_PT."BET FN GTIN Code";
         if Item.Get(AssemblyLine_PT."No.") then begin
             ItemJournalLine_PT."BET FN Brand" := Item."BET FN Brand";
@@ -195,7 +195,7 @@ codeunit 5079418 "BET FN Assembly Line Functions"
         ItemJournalLine_PT."BET FN Colour" := AssemblyHeader_PT."BET FN Colour";
         ItemJournalLine_PT."BET FN Size Run" := AssemblyHeader_PT."BET FN Size Run";
         ItemJournalLine_PT."BET FN Size" := AssemblyHeader_PT."BET FN Size";
-        ItemJournalLine_PT."BET FN Identification Nos Type" := ItemJournalLine_PT."BET FN Identification Nos Type"::EAN;
+        ItemJournalLine_PT."BET FN Ident Nos Type Enum" := ItemJournalLine_PT."BET FN Ident Nos Type Enum"::GTIN;
         ItemJournalLine_PT."BET FN GTIN Code" := AssemblyHeader_PT."BET FN GTIN Code";
         if Item.Get(AssemblyHeader_PT."Item No.") then begin
             ItemJournalLine_PT."BET FN Brand" := Item."BET FN Brand";

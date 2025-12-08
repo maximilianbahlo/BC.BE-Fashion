@@ -254,7 +254,7 @@ codeunit 5079401 "BET FN Sales Line Functions"
         if IsHandled then
             exit;
         // Übernommen aus TAB37
-        if ((SalesLine_PT."BET FN Identification Nos Type" <> SalesLine_PT."BET FN Identification Nos Type"::Default) and (SalesLine_PT."Variant Code" = '')) or (SalesLine_PT.Type <> SalesLine_PT.Type::Item) then
+        if ((SalesLine_PT."BET FN Ident Nos Type Enum" <> SalesLine_PT."BET FN Ident Nos Type Enum"::Default) and (SalesLine_PT."Variant Code" = '')) or (SalesLine_PT.Type <> SalesLine_PT.Type::Item) then
             exit;
         if EAN_LT.GetEAN_FN(SalesLine_PT."No.", SalesLine_PT."Variant Code", EAN_LT) then
             SalesLine_PT."BET FN EAN Code" := EAN_LT.Code
@@ -272,7 +272,7 @@ codeunit 5079401 "BET FN Sales Line Functions"
         if IsHandled then
             exit;
 
-        if ((SalesLine."BET FN Identification Nos Type" <> SalesLine."BET FN Identification Nos Type"::Default) and (SalesLine."Variant Code" = '')) or (SalesLine.Type <> SalesLine.Type::Item) then
+        if ((SalesLine."BET FN Ident Nos Type Enum" <> SalesLine."BET FN Ident Nos Type Enum"::Default) and (SalesLine."Variant Code" = '')) or (SalesLine.Type <> SalesLine.Type::Item) then
             exit;
 
         if ItemReference.BETFNGetGTIN(SalesLine."No.", SalesLine."Variant Code", ItemReference) then
@@ -956,7 +956,7 @@ codeunit 5079401 "BET FN Sales Line Functions"
         if SalesLine_PT."No." = '' then
             exit;
 
-        if SalesLine_PT."BET FN Identification Nos Type" = SalesLine_PT."BET FN Identification Nos Type"::Default then
+        if SalesLine_PT."BET FN Ident Nos Type Enum" = SalesLine_PT."BET FN Ident Nos Type Enum"::Default then
             exit;
 
         case true of
@@ -1052,7 +1052,7 @@ codeunit 5079401 "BET FN Sales Line Functions"
     begin
         // Copy attributes from item
         SalesLine_PT."BET FN Season" := Item_PT."BET FN Season";
-        SalesLine_PT.Validate(SalesLine_PT."BET FN Identification Nos Type", Item_PT."BET FN Identification Nos Type");
+        SalesLine_PT.Validate(SalesLine_PT."BET FN Ident Nos Type Enum", Item_PT."BET FN Ident Nos Type Enum");
         SalesLine_PT."BET FN No 2" := Item_PT."No. 2";
         SalesLine_PT."BET FN Label Price LCY" := Item_PT."BET FN Label Price LCY";
         SalesLine_PT."BET FN Brand" := Item_PT."BET FN Brand";

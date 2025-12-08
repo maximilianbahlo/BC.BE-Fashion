@@ -20,7 +20,7 @@ codeunit 5138726 "BET FN Prod Ord Comp Func"
         BETFNFashionSetup.Get();
         if not BETFNFashionSetup."Use FN Production Handling" then
             exit;
-        if (ProdLine_PT."BET FN Identification Nos Type" <> ProdLine_PT."BET FN Identification Nos Type"::Default) then
+        if (ProdLine_PT."BET FN Ident Nos Type Enum" <> ProdLine_PT."BET FN Ident Nos Type Enum"::Default) then
             if ProdLine_PT."Item No." <> '' then
                 if (ProdLine_PT."BET FN Colour" = '') or (ProdLine_PT."BET FN Size Run" = '') or (ProdLine_PT."BET FN Size" = '') then begin
                     if ProdLine_PT."Variant Code" <> '' then
@@ -87,7 +87,7 @@ codeunit 5138726 "BET FN Prod Ord Comp Func"
             ProdOrderComponent."BET FN Colour" := ItemReference."BET FN Colour";
             ProdOrderComponent."BET FN Size Run" := ItemReference."BET FN Size Run";
             ProdOrderComponent."BET FN Size" := ItemReference."BET FN Size";
-            ProdOrderComponent."BET FN Identification Nos Type" := ProdOrderComponent."BET FN Identification Nos Type"::EAN;
+            ProdOrderComponent."BET FN Ident Nos Type Enum" := ProdOrderComponent."BET FN Ident Nos Type Enum"::GTIN;
 
             ProdOrderComponent.Validate("BET FN Size");
         end;

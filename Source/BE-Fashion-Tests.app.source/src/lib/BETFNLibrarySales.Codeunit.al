@@ -64,9 +64,8 @@ codeunit 92000 "BET FN Library - Sales"
         SalesHeader.Validate("Location Code", LocationCode);
 
         // Use retail customer price group
-        if SalesHeader."Customer Price Group" = '' then begin
+        if SalesHeader."Customer Price Group" = '' then
             SalesHeader.Validate("Customer Price Group", BETFNHelpersSetup.GetRetailPriceGroup());
-        end;
         SalesHeader.Modify();
 
         for Counter := 1 to 1 + LibraryRandom.RandInt(8) do begin
@@ -116,11 +115,7 @@ codeunit 92000 "BET FN Library - Sales"
         SalesLine: Record "Sales Line";
         PriceListHeader: Record "Price List Header";
         PriceListLine: Record "Price List Line";
-        LibPriceList: Codeunit "Lib Price List";
-        LIbSales: Codeunit "Lib Sales";
         Counter: Integer;
-        NullGuid: Guid;
-        NextLineNo: Integer;
     begin
         if CustomerCode_P = '' then
             CustomerCode_P := CreateCustomerNo();
@@ -402,9 +397,8 @@ codeunit 92000 "BET FN Library - Sales"
         SalesHeader.Validate("Location Code", TransferFromLocation.Code);
 
         // Use retail customer price group
-        if SalesHeader."Customer Price Group" = '' then begin
+        if SalesHeader."Customer Price Group" = '' then
             SalesHeader.Validate("Customer Price Group", BETFNHelpersSetup.getRetailPriceGroup());
-        end;
         SalesHeader.Modify();
 
         for Counter := 1 to 1 + LibraryRandom.RandInt(8) do begin
@@ -757,9 +751,9 @@ codeunit 92000 "BET FN Library - Sales"
         SalesHeader_PT.Validate("Location Code", LocationCode_P);
 
         // Use retail customer price group
-        if SalesHeader_PT."Customer Price Group" = '' then begin
+        if SalesHeader_PT."Customer Price Group" = '' then
             SalesHeader_PT.Validate("Customer Price Group", BETFNHelpersSetup.GetRetailPriceGroup());
-        end;
+
 
         SalesHeader_PT.Modify();
 
@@ -815,9 +809,9 @@ codeunit 92000 "BET FN Library - Sales"
         SalesHeader_PT.Validate("Location Code", LocationCode_P);
 
         // Use retail customer price group
-        if SalesHeader_PT."Customer Price Group" = '' then begin
+        if SalesHeader_PT."Customer Price Group" = '' then
             SalesHeader_PT.Validate("Customer Price Group", BETFNHelpersSetup.GetRetailPriceGroup());
-        end;
+
 
         SalesHeader_PT.Modify();
 

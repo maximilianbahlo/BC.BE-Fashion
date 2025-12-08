@@ -43,9 +43,9 @@ codeunit 5079473 "BET FN Identification No Mgt"
         if IdentCard_PT."No." = '' then
             exit;
 
-        if (IdentCard_PT."Ident Numbers Type" <> IdentCard_PT."Ident Numbers Type"::"Single Ident") and
-            (IdentCard_PT."Ident Numbers Type" <> IdentCard_PT."Ident Numbers Type"::"Group Ident") then
-            Error(IdentNoTypeErr, IdentCard_PT.TableCaption, IdentCard_PT.FieldCaption("Ident Numbers Type"), IdentCard_PT."Ident Numbers Type"::"Single Ident", IdentCard_PT."Ident Numbers Type"::"Group Ident");
+        if (IdentCard_PT."Ident Numbers Type Enum" <> IdentCard_PT."Ident Numbers Type Enum"::"Single Ident") and
+            (IdentCard_PT."Ident Numbers Type Enum" <> IdentCard_PT."Ident Numbers Type Enum"::"Group Ident") then
+            Error(IdentNoTypeErr, IdentCard_PT.TableCaption, IdentCard_PT.FieldCaption("Ident Numbers Type Enum"), IdentCard_PT."Ident Numbers Type Enum"::"Single Ident", IdentCard_PT."Ident Numbers Type Enum"::"Group Ident");
 
         if not Variant_PV.IsRecord() then
             Error(YouCanOnlyUseTablesForInputErr);
@@ -100,7 +100,7 @@ codeunit 5079473 "BET FN Identification No Mgt"
             Multiply_L := 1;
         ReservQuantity_L := Quantity_P * Multiply_L;
 
-        if IdentCard_PT."Ident Numbers Type" = IdentCard_PT."Ident Numbers Type"::"Single Ident" then begin
+        if IdentCard_PT."Ident Numbers Type Enum" = IdentCard_PT."Ident Numbers Type Enum"::"Single Ident" then begin
             //Prüfe, ob bereits eingefügt bei Seriennummer
             ReservationEntry_LT.Reset();
             ReservationEntry_LT.SetCurrentKey("Source Type", "Source Subtype", "Source ID", "Source Batch Name", "Source Prod. Order Line", "Source Ref. No.");
@@ -155,8 +155,8 @@ codeunit 5079473 "BET FN Identification No Mgt"
                 ReservationEntry_LT."Reservation Status" := ReservationEntry_LT."Reservation Status"::Surplus;
         end;
 
-        case PurchaseLine_PT."BET FN Identification Nos Type" of
-            PurchaseLine_PT."BET FN Identification Nos Type"::"Group Ident":
+        case PurchaseLine_PT."BET FN Ident Nos Type Enum" of
+            PurchaseLine_PT."BET FN Ident Nos Type Enum"::"Group Ident":
                 begin
                     ReservationEntry_LT."Quantity (Base)" := ReservQuantity_L;
                     ReservationEntry_LT.Quantity := ReservQuantity_L;
@@ -165,7 +165,7 @@ codeunit 5079473 "BET FN Identification No Mgt"
                     ReservationEntry_LT."Lot No." := IdentCard_PT."No.";
                     ReservationEntry_LT."Item Tracking" := ReservationEntry_LT."Item Tracking"::"Lot No.";
                 end;
-            PurchaseLine_PT."BET FN Identification Nos Type"::"Single Ident":
+            PurchaseLine_PT."BET FN Ident Nos Type Enum"::"Single Ident":
                 begin
                     ReservationEntry_LT."Quantity (Base)" := Multiply_L;
                     ReservationEntry_LT.Quantity := Multiply_L;
@@ -223,7 +223,7 @@ codeunit 5079473 "BET FN Identification No Mgt"
         ReservQuantity_L := Quantity_P * Multiply_L;
 
         //Prüfe, ob bereits eingefügt bei Seriennummer
-        if IdentCard_PT."Ident Numbers Type" = IdentCard_PT."Ident Numbers Type"::"Single Ident" then begin
+        if IdentCard_PT."Ident Numbers Type Enum" = IdentCard_PT."Ident Numbers Type Enum"::"Single Ident" then begin
             ReservationEntry_LT.Reset();
             ReservationEntry_LT.SetCurrentKey("Source Type", "Source Subtype", "Source ID", "Source Batch Name", "Source Prod. Order Line", "Source Ref. No.");
             ReservationEntry_LT.SetRange("Source Type", Database::"Sales Line");
@@ -278,8 +278,8 @@ codeunit 5079473 "BET FN Identification No Mgt"
                 ReservationEntry_LT."Reservation Status" := ReservationEntry_LT."Reservation Status"::Surplus;
         end;
 
-        case SalesLine_PT."BET FN Identification Nos Type" of
-            SalesLine_PT."BET FN Identification Nos Type"::"Group Ident":
+        case SalesLine_PT."BET FN Ident Nos Type Enum" of
+            SalesLine_PT."BET FN Ident Nos Type Enum"::"Group Ident":
                 begin
                     ReservationEntry_LT."Quantity (Base)" := ReservQuantity_L;
                     ReservationEntry_LT.Quantity := ReservQuantity_L;
@@ -288,7 +288,7 @@ codeunit 5079473 "BET FN Identification No Mgt"
                     ReservationEntry_LT."Lot No." := IdentCard_PT."No.";
                     ReservationEntry_LT."Item Tracking" := ReservationEntry_LT."Item Tracking"::"Lot No.";
                 end;
-            SalesLine_PT."BET FN Identification Nos Type"::"Single Ident":
+            SalesLine_PT."BET FN Ident Nos Type Enum"::"Single Ident":
                 begin
                     ReservationEntry_LT."Quantity (Base)" := Multiply_L;
                     ReservationEntry_LT.Quantity := Multiply_L;
@@ -345,7 +345,7 @@ codeunit 5079473 "BET FN Identification No Mgt"
         ReservQuantity_L := Quantity_P * Multiply_L;
 
         //Prüfe, ob bereits eingefügt bei Seriennummer
-        if IdentCard_PT."Ident Numbers Type" = IdentCard_PT."Ident Numbers Type"::"Single Ident" then begin
+        if IdentCard_PT."Ident Numbers Type Enum" = IdentCard_PT."Ident Numbers Type Enum"::"Single Ident" then begin
             ReservationEntry_LT.Reset();
             ReservationEntry_LT.SetCurrentKey("Source Type", "Source Subtype", "Source ID", "Source Batch Name", "Source Prod. Order Line", "Source Ref. No.");
             ReservationEntry_LT.SetRange("Source Type", Database::"Transfer Line");
@@ -424,8 +424,8 @@ codeunit 5079473 "BET FN Identification No Mgt"
                 end;
         end;
 
-        case TransferLine_PT."BET FN Identification Nos Type" of
-            TransferLine_PT."BET FN Identification Nos Type"::"Group Ident":
+        case TransferLine_PT."BET FN Ident Nos Type Enum" of
+            TransferLine_PT."BET FN Ident Nos Type Enum"::"Group Ident":
                 begin
                     ReservationEntry_LT."Quantity (Base)" := ReservQuantity_L;
                     ReservationEntry_LT.Quantity := ReservQuantity_L;
@@ -435,7 +435,7 @@ codeunit 5079473 "BET FN Identification No Mgt"
                     ReservationEntry_LT."Item Tracking" := ReservationEntry_LT."Item Tracking"::"Lot No.";
                 end;
 
-            TransferLine_PT."BET FN Identification Nos Type"::"Single Ident":
+            TransferLine_PT."BET FN Ident Nos Type Enum"::"Single Ident":
                 begin
                     ReservationEntry_LT."Quantity (Base)" := Multiply_L;
                     ReservationEntry_LT.Quantity := Multiply_L;
@@ -479,13 +479,13 @@ codeunit 5079473 "BET FN Identification No Mgt"
         ReservationEntry_LT.Reset();
         ReservationEntry_LT.SetCurrentKey("Lot No.", "Serial No.", "Source ID", "Source Ref. No.", "Source Type", "Source Subtype",
                                           "Source Batch Name", "Reservation Status", "Source Prod. Order Line");
-        case IdentCard_PT."Ident Numbers Type" of
-            IdentCard_PT."Ident Numbers Type"::"Single Ident":
+        case IdentCard_PT."Ident Numbers Type Enum" of
+            IdentCard_PT."Ident Numbers Type Enum"::"Single Ident":
                 begin
                     ReservationEntry_LT.SetRange("Serial No.", IdentCard_PT."No.");
                     ReservationEntry_LT.SetRange("Lot No.", IdentCard_PT."Main Ident No.");
                 end;
-            IdentCard_PT."Ident Numbers Type"::"Group Ident":
+            IdentCard_PT."Ident Numbers Type Enum"::"Group Ident":
                 ReservationEntry_LT.SetRange("Lot No.", IdentCard_PT."No.");
         end;
         ReservationEntry_LT.SetRange("Source Subtype", ItemJournalLine_PT."Entry Type");
@@ -521,13 +521,13 @@ codeunit 5079473 "BET FN Identification No Mgt"
         ReservationEntry_LT."Qty. to Handle (Base)" := ReservQuantity_L;
         ReservationEntry_LT."Qty. to Invoice (Base)" := ReservQuantity_L;
 
-        case ItemJournalLine_PT."BET FN Identification Nos Type" of
-            ItemJournalLine_PT."BET FN Identification Nos Type"::"Group Ident":
+        case ItemJournalLine_PT."BET FN Ident Nos Type Enum" of
+            ItemJournalLine_PT."BET FN Ident Nos Type Enum"::"Group Ident":
                 begin
                     ReservationEntry_LT."Lot No." := IdentCard_PT."No.";
                     ReservationEntry_LT."Item Tracking" := ReservationEntry_LT."Item Tracking"::"Lot No.";
                 end;
-            ItemJournalLine_PT."BET FN Identification Nos Type"::"Single Ident":
+            ItemJournalLine_PT."BET FN Ident Nos Type Enum"::"Single Ident":
                 begin
                     ReservationEntry_LT."Serial No." := IdentCard_PT."No.";
                     ReservationEntry_LT."Lot No." := IdentCard_PT."Main Ident No.";
@@ -633,10 +633,10 @@ codeunit 5079473 "BET FN Identification No Mgt"
         ReservationEntry_LT.SetRange("Source Subtype", PurchaseLine_PT."Document Type");
         ReservationEntry_LT.SetRange("Source ID", PurchaseLine_PT."Document No.");
         ReservationEntry_LT.SetRange("Source Ref. No.", PurchaseLine_PT."Line No.");
-        case IdentCard_PT."Ident Numbers Type" of
-            IdentCard_PT."Ident Numbers Type"::"Single Ident":
+        case IdentCard_PT."Ident Numbers Type Enum" of
+            IdentCard_PT."Ident Numbers Type Enum"::"Single Ident":
                 ReservationEntry_LT.SetRange("Serial No.", IdentCard_PT."No.");
-            IdentCard_PT."Ident Numbers Type"::"Group Ident":
+            IdentCard_PT."Ident Numbers Type Enum"::"Group Ident":
                 ReservationEntry_LT.SetRange("Lot No.", IdentCard_PT."No.");
         end;
 
@@ -666,10 +666,10 @@ codeunit 5079473 "BET FN Identification No Mgt"
         ReservationEntry_LT.SetRange("Source Subtype", SalesLine_PT."Document Type");
         ReservationEntry_LT.SetRange("Source ID", SalesLine_PT."Document No.");
         ReservationEntry_LT.SetRange("Source Ref. No.", SalesLine_PT."Line No.");
-        case IdentCard_PT."Ident Numbers Type" of
-            IdentCard_PT."Ident Numbers Type"::"Single Ident":
+        case IdentCard_PT."Ident Numbers Type Enum" of
+            IdentCard_PT."Ident Numbers Type Enum"::"Single Ident":
                 ReservationEntry_LT.SetRange("Serial No.", IdentCard_PT."No.");
-            IdentCard_PT."Ident Numbers Type"::"Group Ident":
+            IdentCard_PT."Ident Numbers Type Enum"::"Group Ident":
                 ReservationEntry_LT.SetRange("Lot No.", IdentCard_PT."No.");
         end;
 
@@ -707,10 +707,10 @@ codeunit 5079473 "BET FN Identification No Mgt"
         ReservationEntry_LT.SetRange("Source ID", TransferLine_PT."Document No.");
         ReservationEntry_LT.SetRange("Source Ref. No.", TransferLine_PT."Line No.");
 
-        case IdentCard_PT."Ident Numbers Type" of
-            IdentCard_PT."Ident Numbers Type"::"Single Ident":
+        case IdentCard_PT."Ident Numbers Type Enum" of
+            IdentCard_PT."Ident Numbers Type Enum"::"Single Ident":
                 ReservationEntry_LT.SetRange("Serial No.", IdentCard_PT."No.");
-            IdentCard_PT."Ident Numbers Type"::"Group Ident":
+            IdentCard_PT."Ident Numbers Type Enum"::"Group Ident":
                 ReservationEntry_LT.SetRange("Lot No.", IdentCard_PT."No.");
         end;
 
@@ -750,10 +750,10 @@ codeunit 5079473 "BET FN Identification No Mgt"
         ReservationEntry_LT.SetRange("Source ID", ItemJournalLine_PT."Journal Template Name");
         ReservationEntry_LT.SetRange("Source Ref. No.", ItemJournalLine_PT."Line No.");
         ReservationEntry_LT.SetRange("Source Batch Name", ItemJournalLine_PT."Journal Batch Name");
-        case IdentCard_PT."Ident Numbers Type" of
-            IdentCard_PT."Ident Numbers Type"::"Single Ident":
+        case IdentCard_PT."Ident Numbers Type Enum" of
+            IdentCard_PT."Ident Numbers Type Enum"::"Single Ident":
                 ReservationEntry_LT.SetRange("Serial No.", IdentCard_PT."No.");
-            IdentCard_PT."Ident Numbers Type"::"Group Ident":
+            IdentCard_PT."Ident Numbers Type Enum"::"Group Ident":
                 ReservationEntry_LT.SetRange("Lot No.", IdentCard_PT."No.");
         end;
 
@@ -859,7 +859,7 @@ codeunit 5079473 "BET FN Identification No Mgt"
             IdentCard_PT."Label Price (LCY)" := PurchaseLine_PT."BET FN Label Price LCY";
         IdentCard_PT."Item Category Code" := PurchaseLine_PT."Item Category Code";
         IdentCard_PT."Label Type" := PurchaseLine_PT."BET FN Label Type";
-        IdentCard_PT."Ident Numbers Type" := PurchaseLine_PT."BET FN Identification Nos Type";
+        IdentCard_PT."Ident Numbers Type Enum" := PurchaseLine_PT."BET FN Ident Nos Type Enum";
         IdentCard_PT.Season := PurchaseLine_PT."BET FN Season";
         //IdentCard_PT."Season Type" := FashionJrnlLine."Season Type";
         IdentCard_PT.Brand := PurchaseLine_PT."BET FN Brand";
@@ -905,7 +905,7 @@ codeunit 5079473 "BET FN Identification No Mgt"
             IdentCard_PT."Label Price (LCY)" := ItemJournalLine_PT."BET FN Label Price LCY";
         IdentCard_PT."Item Category Code" := ItemJournalLine_PT."Item Category Code";
         IdentCard_PT."Label Type" := ItemJournalLine_PT."BET FN Label Type";
-        IdentCard_PT."Ident Numbers Type" := ItemJournalLine_PT."BET FN Identification Nos Type";
+        IdentCard_PT."Ident Numbers Type Enum" := ItemJournalLine_PT."BET FN Ident Nos Type Enum";
         IdentCard_PT.Season := ItemJournalLine_PT."BET FN Season";
         //IdentCard_PT."Season Type" := FashionJrnlLine."Season Type";
         IdentCard_PT.Brand := ItemJournalLine_PT."BET FN Brand";
@@ -976,7 +976,7 @@ codeunit 5079473 "BET FN Identification No Mgt"
         if WarehouseReceiptLine_LT.FindSet() then
             repeat
                 Item_LT.Get(WarehouseReceiptLine_LT."Item No.");
-                if Item_LT."BET FN Identification Nos Type" in [Item_LT."BET FN Identification Nos Type"::"Single Ident", Item_LT."BET FN Identification Nos Type"::"Group Ident"] then begin
+                if Item_LT."BET FN Ident Nos Type Enum" in [Item_LT."BET FN Ident Nos Type Enum"::"Single Ident", Item_LT."BET FN Ident Nos Type Enum"::"Group Ident"] then begin
                     //Teste bereits erstellte Reservierung
                     ReservationEntry_LT.Reset();
                     ReservationEntry_LT.SetCurrentKey("Source ID", "Source Ref. No.", "Source Type", "Source Subtype", "Source Batch Name", "Source Prod. Order Line", "Reservation Status", "Shipment Date", "Expected Receipt Date");
@@ -993,7 +993,7 @@ codeunit 5079473 "BET FN Identification No Mgt"
                     if WarehouseReceiptLine_LT."Qty. to Receive" > QtyAssigned_L then begin
                         QtyToAssign_L := WarehouseReceiptLine_LT."Qty. to Receive" - QtyAssigned_L;
                         PurchaseLine_LT.Get(WarehouseReceiptLine_LT."Source Subtype", WarehouseReceiptLine_LT."Source No.", WarehouseReceiptLine_LT."Source Line No.");
-                        if PurchaseLine_LT."BET FN Identification Nos Type" = PurchaseLine_LT."BET FN Identification Nos Type"::"Group Ident" then begin
+                        if PurchaseLine_LT."BET FN Ident Nos Type Enum" = PurchaseLine_LT."BET FN Ident Nos Type Enum"::"Group Ident" then begin
                             if QtyAssigned_L <> 0 then begin
                                 IdentCard_LT.Get(ReservationEntry_LT."Lot No.");
                                 CreateEntryFromPurchase(PurchaseLine_LT, IdentCard_LT, QtyToAssign_L, true);
@@ -1026,7 +1026,7 @@ codeunit 5079473 "BET FN Identification No Mgt"
         if PurchaseLine_LT.FindSet(false) then
             repeat
                 Item_LT.Get(PurchaseLine_LT."No.");
-                if Item_LT."BET FN Identification Nos Type" in [Item_LT."BET FN Identification Nos Type"::"Single Ident", Item_LT."BET FN Identification Nos Type"::"Group Ident"] then begin
+                if Item_LT."BET FN Ident Nos Type Enum" in [Item_LT."BET FN Ident Nos Type Enum"::"Single Ident", Item_LT."BET FN Ident Nos Type Enum"::"Group Ident"] then begin
                     //Teste bereits erstellte Reservierung
                     ReservationEntry_LT.Reset();
                     ReservationEntry_LT.SetCurrentKey("Source ID", "Source Ref. No.", "Source Type", "Source Subtype", "Source Batch Name", "Source Prod. Order Line", "Reservation Status", "Shipment Date", "Expected Receipt Date");
@@ -1042,7 +1042,7 @@ codeunit 5079473 "BET FN Identification No Mgt"
                     end;
                     if PurchaseLine_LT.Quantity > QtyAssigned_L then begin
                         QtyToAssign_L := PurchaseLine_LT.Quantity - QtyAssigned_L;
-                        if PurchaseLine_LT."BET FN Identification Nos Type" = PurchaseLine_LT."BET FN Identification Nos Type"::"Group Ident" then begin
+                        if PurchaseLine_LT."BET FN Ident Nos Type Enum" = PurchaseLine_LT."BET FN Ident Nos Type Enum"::"Group Ident" then begin
                             if QtyAssigned_L <> 0 then begin
                                 IdentCard_LT.Get(ReservationEntry_LT."Lot No.");
                                 CreateEntryFromPurchase(PurchaseLine_LT, IdentCard_LT, QtyToAssign_L, true);
@@ -1065,7 +1065,7 @@ codeunit 5079473 "BET FN Identification No Mgt"
         LotNo_L: Code[20];
     begin
         Item_LT.Get(PurchaseLine_PT."No.");
-        if PurchaseLine_PT."BET FN Identification Nos Type" = PurchaseLine_PT."BET FN Identification Nos Type"::"Single Ident" then begin
+        if PurchaseLine_PT."BET FN Ident Nos Type Enum" = PurchaseLine_PT."BET FN Ident Nos Type Enum"::"Single Ident" then begin
             Item_LT.TestField("Serial Nos.");
             ItemTrackingCode_LT.Get(Item_LT."Item Tracking Code");
             CreateLotNo_L := ItemTrackingCode_LT."Lot Specific Tracking";

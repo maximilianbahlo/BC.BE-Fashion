@@ -9,6 +9,7 @@ codeunit 92116 "Price List"
 {
     Subtype = Test;
     TestPermissions = Disabled;
+    Access = Internal;
 
     var
         Assert: Codeunit Assert;

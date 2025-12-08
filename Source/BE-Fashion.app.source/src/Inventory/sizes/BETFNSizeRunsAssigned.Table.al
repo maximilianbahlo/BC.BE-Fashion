@@ -101,7 +101,7 @@ table 5079206 "BET FN Size Runs Assigned"
         SizeRunAllocationErr: Label 'It is not allowed to allocate a Size Run to a Default Item.';
     begin
         Item_LT.Get("Item No.");
-        if Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type"::Default then
+        if Item_LT."BET FN Ident Nos Type Enum" = Item_LT."BET FN Ident Nos Type Enum"::Default then
             Error(SizeRunAllocationErr);
     end;
 

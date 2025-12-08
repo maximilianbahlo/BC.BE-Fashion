@@ -48,7 +48,7 @@ table 5407833 "BET FN Component Providing Ln"
                     "Item No. 2" := Item_LT."No. 2";
                     Description := Item_LT.Description;
                     "Description 2" := Item_LT."Description 2";
-                    "Ident Numbers Type" := Item_LT."BET FN Identification Nos Type";
+                    "Ident Numbers Type Enum" := Item_LT."BET FN Ident Nos Type Enum";
                     Item_LT.TestField("BET FN Providing Unit Of Meas");
                     "Providing Unit of Measure" := Item_LT."BET FN Providing Unit Of Meas";
                     "Qty. per Unit of Measure" := UnitofMeasureManagement_LC.GetQtyPerUnitOfMeasure(Item_LT, "Providing Unit of Measure");
@@ -56,7 +56,7 @@ table 5407833 "BET FN Component Providing Ln"
                     "Item No. 2" := '';
                     Description := '';
                     "Description 2" := '';
-                    "Ident Numbers Type" := "Ident Numbers Type"::Default;
+                    "Ident Numbers Type Enum" := "Ident Numbers Type Enum"::Default;
                     "Providing Unit of Measure" := '';
                     "Qty. per Unit of Measure" := 0;
                 end;
@@ -105,6 +105,15 @@ table 5407833 "BET FN Component Providing Ln"
             Caption = 'Ident Numbers Type';
             OptionCaption = 'Default,Single Ident,Group Ident,EAN';
             OptionMembers = Default,"Single Ident","Group Ident",EAN;
+            ToolTip = 'Specifies the Ident Numbers Type.';
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Replaced by Ident Numbers Type Enum field to support extensibility';
+            ObsoleteTag = '27.0';
+        }
+        field(5079203; "Ident Numbers Type Enum"; Enum "BET FN Identification Nos Type")
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Ident Numbers Type';
             ToolTip = 'Specifies the Ident Numbers Type.';
         }
         field(20; "Variant Code"; Code[10])

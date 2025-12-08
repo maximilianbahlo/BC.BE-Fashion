@@ -110,12 +110,12 @@ codeunit 5079382 "IFE Item Default"
             if BETFNFashionSetup."Main Waregroups used" then
                 ItemCategory.TestField("BET FN Main Waregroup");
 
-            if ItemCategory."BET FN Def Ident No Type" = ItemCategory."BET FN Def Ident No Type"::Default then
-                Error(InvalidIdentNoTypeErr, ItemCategory.FieldCaption("BET FN Def Ident No Type"), ItemCategory."BET FN Def Ident No Type");
+            if ItemCategory."BET FN Def Ident Nos Type Enum" = ItemCategory."BET FN Def Ident Nos Type Enum"::Default then
+                Error(InvalidIdentNoTypeErr, ItemCategory.FieldCaption("BET FN Def Ident Nos Type Enum"), ItemCategory."BET FN Def Ident Nos Type Enum");
 
             Rec."Division Code" := ItemCategory."BET FN Division";
             Rec."Main Waregroup Code" := ItemCategory."BET FN Main Waregroup";
-            Rec."Ident Number Type" := Enum::"Ident Numbers Type".FromInteger(ItemCategory."BET FN Def Ident No Type");
+            Rec."Ident Number Type" := Enum::"Ident Numbers Type".FromInteger(ItemCategory."BET FN Def Ident Nos Type Enum".AsInteger());
             Rec."Label Type" := ItemCategory."BET FN Def Label Type";
             Rec."VAT Business Posting Group" := ItemCategory."BET FN Def VAT Bus Post Gr Pr";
             Rec."VAT Product Posting Group" := ItemCategory."BET FN Def VAT Prod Post Gr";

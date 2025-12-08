@@ -17,6 +17,9 @@ tableextension 5079433 "BET FN Production Order Ln Ext" extends "Prod. Order Lin
             Editable = false;
             OptionCaption = 'Default,Single Ident,Group Ident,EAN';
             OptionMembers = Default,"Single Ident","Group Ident",EAN;
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Replaced by Enum "BET FN Identification Nos Type" (field 5079206) for extensibility.';
+            ObsoleteTag = '27.0';
 
             trigger OnValidate()
             var
@@ -27,8 +30,26 @@ tableextension 5079433 "BET FN Production Order Ln Ext" extends "Prod. Order Lin
 #pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
                         Item.Get("Item No.");
 #pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
+                    TestField("BET FN Ident Nos Type Enum", Item."BET FN Ident Nos Type Enum");
+                end;
+            end;
+        }
+        field(5079206; "BET FN Ident Nos Type Enum"; Enum "BET FN Identification Nos Type")
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Ident Numbers Type';
+            Editable = false;
 
-                    TestField("BET FN Identification Nos Type", Item."BET FN Identification Nos Type");
+            trigger OnValidate()
+            var
+                Item: Record Item;
+            begin
+                if ("Item No." <> '') then begin
+                    if Item."No." <> "Item No." then
+#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
+                        Item.Get("Item No.");
+#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
+                    TestField("BET FN Ident Nos Type Enum", Item."BET FN Ident Nos Type Enum");
                 end;
             end;
         }

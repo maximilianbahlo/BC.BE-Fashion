@@ -134,7 +134,7 @@ codeunit 5079252 "BET FN Price Mgt"
         PriceMgtDetailLine_LT."Reduction Method" := PriceManagementLine_PT."Reduction Method";
         PriceMgtDetailLine_LT.Value := PriceManagementLine_PT.Value;
         PriceMgtDetailLine_LT."Use Rounded Prices Table" := PriceManagementLine_PT."Use Rounded Prices Table";
-        PriceMgtDetailLine_LT."Ident Numbers Type" := Item_LT."BET FN Identification Nos Type";
+        PriceMgtDetailLine_LT."Ident Numbers Type Enum" := Item_LT."BET FN Ident Nos Type Enum";
         PriceMgtDetailLine_LT."Vendor No." := Item_LT."Vendor No.";
         PriceMgtDetailLine_LT.Season := Item_LT."BET FN Season";
         PriceMgtDetailLine_LT."Vendor Item No. 50" := Item_LT."Vendor Item No.";

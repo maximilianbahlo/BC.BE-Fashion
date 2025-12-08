@@ -5,7 +5,7 @@
 /// </summary>
 codeunit 92012 "BET FN Library - EDI"
 {
-    
+
     Access = Internal;
     EventSubscriberInstance = Manual;
 
@@ -184,8 +184,7 @@ codeunit 92012 "BET FN Library - EDI"
         BETFNVendorColour.Init();
         BETFNVendorColour."Vendor No." := VendorNo;
         BETFNVendorColour."Vendor Colour Code" := VendorColourCode;
-        BETFNVendorColour."PRICAT Colour and Description" := CopyStr(VendorColourCode + ' ' + VendorColourText, 1, MaxStrLen(BETFNVendorColour."PRICAT Colour and Description"));
-        BETFNVendorColour."Vendor Colour Description 2" := CopyStr(BETFNVendorColour."PRICAT Colour and Description", 1, MaxStrLen(BETFNVendorColour."Vendor Colour Description 2"));
+        BETFNVendorColour."Vendor Colour Description 2" := CopyStr(VendorColourCode + ' ' + VendorColourText, 1, MaxStrLen(BETFNVendorColour."Vendor Colour Description 2"));
         if ColourCodeInternal <> '' then
             BETFNVendorColour.Validate("Colour Code", ColourCodeInternal);
         BETFNVendorColour.Insert();

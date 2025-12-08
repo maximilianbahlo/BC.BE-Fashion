@@ -820,8 +820,8 @@ codeunit 92014 "BET FN Advice"
     local procedure Initialize()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
-        LibraryERM: Codeunit "Library - ERM";
         PurchaseHeader: Record "Purchase Header";
+        LibraryERM: Codeunit "Library - ERM";
         BETFNLazySetup: Codeunit "BET FN Lazy Setup";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";

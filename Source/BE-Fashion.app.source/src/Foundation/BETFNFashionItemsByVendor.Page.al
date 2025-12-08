@@ -52,7 +52,7 @@ page 5079420 "BET FN Fashion Items By Vendor"
                 field(Season; Rec."BET FN Season")
                 {
                 }
-                field("Ident Numbers Type"; Rec."BET FN Identification Nos Type")
+                field("Ident Numbers Type"; Rec."BET FN Ident Nos Type Enum")
                 {
                 }
                 field("Item Category Code"; Rec."Item Category Code")

@@ -438,7 +438,7 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
         ItemJnlLine_GT."BET FN GTIN Code" := TransferLine_PT."BET FN GTIN Code";
 
         Item_LT.Get(ItemJnlLine_GT."Item No.");
-        ItemJnlLine_GT."BET FN Identification Nos Type" := Item_LT."BET FN Identification Nos Type";
+        ItemJnlLine_GT."BET FN Ident Nos Type Enum" := Item_LT."BET FN Ident Nos Type Enum";
         ItemJnlLine_GT."Item Category Code" := Item_LT."Item Category Code";
         ItemJnlLine_GT."BET FN Season" := Item_LT."BET FN Season";
         ItemJnlLine_GT."BET FN Vendor No" := Item_LT."Vendor No.";

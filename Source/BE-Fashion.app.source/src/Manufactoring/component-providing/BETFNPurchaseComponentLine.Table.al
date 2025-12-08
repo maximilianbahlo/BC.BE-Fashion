@@ -71,7 +71,7 @@ table 5407831 "BET FN Purchase Component Line"
                         "Unit of Measure Code" := Item_LT."Base Unit of Measure";
 
                     "Qty. per Unit of Measure" := UnitofMeasureManagement_LC.GetQtyPerUnitOfMeasure(Item_LT, "Unit of Measure Code");
-                    "Ident Numbers Type" := Item_LT."BET FN Identification Nos Type";
+                    "Ident Numbers Type Enum" := Item_LT."BET FN Ident Nos Type Enum";
                     "Item No. 2" := Item_LT."No. 2";
                     Description := Item_LT.Description;
 
@@ -81,7 +81,7 @@ table 5407831 "BET FN Purchase Component Line"
                     "Vendor Component Location Code" := '';
                     "Unit of Measure Code" := '';
                     "Qty. per Unit of Measure" := 0;
-                    "Ident Numbers Type" := 0;
+                    "Ident Numbers Type Enum" := "Ident Numbers Type Enum"::Default;
                     "Item No. 2" := '';
                     Description := '';
                     Validate("Variant Code", '');
@@ -173,6 +173,15 @@ table 5407831 "BET FN Purchase Component Line"
             Caption = 'Ident Numbers Type';
             OptionCaption = 'Default,Single Ident,Group Ident,EAN';
             OptionMembers = Default,"Single Ident","Group Ident",EAN;
+            ToolTip = 'Specifies the Ident Numbers Type.';
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Replaced by Ident Numbers Type Enum field to support extensibility';
+            ObsoleteTag = '27.0';
+        }
+        field(5079204; "Ident Numbers Type Enum"; Enum "BET FN Identification Nos Type")
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Ident Numbers Type';
             ToolTip = 'Specifies the Ident Numbers Type.';
         }
         field(20; "Production BOM No."; Code[20])
@@ -663,7 +672,7 @@ table 5407831 "BET FN Purchase Component Line"
 
         TestProviding();
 
-        if "Ident Numbers Type" = "Ident Numbers Type"::Default then
+        if "Ident Numbers Type Enum" = "Ident Numbers Type Enum"::Default then
             exit;
 
         case true of

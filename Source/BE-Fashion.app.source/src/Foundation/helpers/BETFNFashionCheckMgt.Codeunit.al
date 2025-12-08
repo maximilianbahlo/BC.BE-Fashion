@@ -135,7 +135,7 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
         if not BETFNFashionSetup."Use FN Item Variant" then
             exit;
 
-        if Rec."BET FN Identification Nos Type" <> Rec."BET FN Identification Nos Type"::Default then begin
+        if Rec."BET FN Ident Nos Type Enum" <> Rec."BET FN Ident Nos Type Enum"::Default then begin
             IsHandled := false;
             OnBeforeTestFNFields(Rec, IsHandled);
             if not IsHandled then begin
@@ -156,21 +156,21 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
                 Rec.TestField("Variant Code");
         end;
 
-        case Rec."BET FN Identification Nos Type" of
-            Rec."BET FN Identification Nos Type"::Default:
+        case Rec."BET FN Ident Nos Type Enum" of
+            Rec."BET FN Ident Nos Type Enum"::Default:
                 begin
                     Rec.TestField("BET FN Colour", '');
                     Rec.TestField("BET FN Size Run", '');
                     Rec.TestField("BET FN Size", '');
                 end;
-            Rec."BET FN Identification Nos Type"::"Single Ident":
+            Rec."BET FN Ident Nos Type Enum"::"Single Ident":
                 begin
                     Item.Get(Rec."Item No.");
                     Item.TestField("Item Tracking Code");
                     ItemTrackingCode.Get(Item."Item Tracking Code");
                     ItemTrackingCode.TestField("SN Specific Tracking");
                 end;
-            Rec."BET FN Identification Nos Type"::"Group Ident":
+            Rec."BET FN Ident Nos Type Enum"::"Group Ident":
                 begin
                     Item.Get(Rec."Item No.");
                     Item.TestField("Item Tracking Code");

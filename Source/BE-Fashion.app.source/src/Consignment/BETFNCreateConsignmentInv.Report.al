@@ -433,7 +433,7 @@ report 5079335 "BET FN Create Consignment Inv"
                 RetOrdLine_GT.SetRange("No.", InventEntry_LT."Item No.");
                 RetOrdLine_GT.SetRange("Location Code", InventEntry_LT."Location Code");
                 RetOrdLine_GT.SetRange("Variant Code", InventEntry_LT."Variant Code");
-                RetOrdLine_GT.SetRange("BET FN Identification Nos Type", Item_LT."BET FN Identification Nos Type");
+                RetOrdLine_GT.SetRange("BET FN Ident Nos Type Enum", Item_LT."BET FN Ident Nos Type Enum");
                 if RetOrdLine_GT.Find('-') then begin
                     RetOrdLine_GT.Validate(Quantity, RetOrdLine_GT.Quantity + InventEntry_LT."Remaining Quantity");
                     RetOrdLine_GT.Modify();
