@@ -251,6 +251,7 @@ page 5407679 "BET FN MDE Pick Whse Activity"
                         Posted := true;
 
                     OnAfterShortfallAction(TempBETFNMDEProcess, Posted);
+                    InitializeScanField();
                     DeactivateScan_G := false;
                 end;
             }
