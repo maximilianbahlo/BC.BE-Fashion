@@ -65,7 +65,7 @@ page 5407676 "BET FN MDE Put Away"
                     ValidateToggleSwitch();
                 end;
             }
-            field(Location; WarehouseEmployee."Location Code")
+            field(Location; TempBETFNMDEProcess."Location Code")
             {
                 Caption = 'Location Code';
                 Editable = false;
