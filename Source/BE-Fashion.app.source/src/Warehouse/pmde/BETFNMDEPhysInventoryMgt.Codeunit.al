@@ -231,7 +231,8 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         Quantity_L: Decimal;
         UnscannedItemsQst: Label 'There are expected items on bin %1 that are not scanned. These items will be registered as negative adjustment. Do you want to continue?', Comment = '%1';
     begin
-        // Es wird immer der gesamte Lagerplatz inventiert! Nicht erfasste Artikelvarianten werden zu Null ausgebucht!
+        // The whole bin is always inventoried. Any unrecorded item variants are posted with zero quantity.
+        // (Es wird immer der gesamte Lagerplatz inventiert. Nicht erfasste Artikelvarianten werden zu Null ausgebucht.)
         MDEProcess_PT.TestField("Location Code");
         MDEProcess_PT.TestField("Bin Code");
 
@@ -256,43 +257,44 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
                 TempInventoryBuffer_LTT.Modify();
             until MDEProcess2_PT.Next() = 0;
 
-        // Fehlende, erwartete Artikel mit Menge 0 merken
+        // save missing expected items with quantity 0 (Fehlende, erwartete Artikel mit Menge 0 merken)
         Clear(BETFNGetBinContentsForPhysInventory_LQ);
         BETFNGetBinContentsForPhysInventory_LQ.SetRange(Location_Code, MDEProcess_PT."Location Code");
         BETFNGetBinContentsForPhysInventory_LQ.SetRange(Bin_Code, MDEProcess_PT."Bin Code");
         BETFNGetBinContentsForPhysInventory_LQ.SetRange(Open_Filter, true);
         BETFNGetBinContentsForPhysInventory_LQ.Open();
         while BETFNGetBinContentsForPhysInventory_LQ.Read() do
-            if not TempInventoryBuffer_LTT.Get(BETFNGetBinContentsForPhysInventory_LQ.Item_No, BETFNGetBinContentsForPhysInventory_LQ.Variant_Code, 0, BETFNGetBinContentsForPhysInventory_LQ.Location_Code, BETFNGetBinContentsForPhysInventory_LQ.Bin_Code,
-                                           BETFNGetBinContentsForPhysInventory_LQ.Lot_No, BETFNGetBinContentsForPhysInventory_LQ.Serial_No)
-            then begin
-                TempInventoryBuffer_LTT.Init();
-                TempInventoryBuffer_LTT."Item No." := BETFNGetBinContentsForPhysInventory_LQ.Item_No;
-                TempInventoryBuffer_LTT."Variant Code" := BETFNGetBinContentsForPhysInventory_LQ.Variant_Code;
-                TempInventoryBuffer_LTT."Location Code" := BETFNGetBinContentsForPhysInventory_LQ.Location_Code;
-                TempInventoryBuffer_LTT."Bin Code" := BETFNGetBinContentsForPhysInventory_LQ.Bin_Code;
-                TempInventoryBuffer_LTT."Lot No." := BETFNGetBinContentsForPhysInventory_LQ.Lot_No;
-                TempInventoryBuffer_LTT."Serial No." := BETFNGetBinContentsForPhysInventory_LQ.Serial_No;
-                TempInventoryBuffer_LTT.Quantity := 0;
-                TempInventoryBuffer_LTT.Insert();
-                ItemMissed_L := true;
-            end;
+            if BETFNGetBinContentsForPhysInventory_LQ.Sum_Quantity <> 0 then
+                if not TempInventoryBuffer_LTT.Get(BETFNGetBinContentsForPhysInventory_LQ.Item_No, BETFNGetBinContentsForPhysInventory_LQ.Variant_Code, 0, BETFNGetBinContentsForPhysInventory_LQ.Location_Code, BETFNGetBinContentsForPhysInventory_LQ.Bin_Code,
+                                               BETFNGetBinContentsForPhysInventory_LQ.Lot_No, BETFNGetBinContentsForPhysInventory_LQ.Serial_No)
+                then begin
+                    TempInventoryBuffer_LTT.Init();
+                    TempInventoryBuffer_LTT."Item No." := BETFNGetBinContentsForPhysInventory_LQ.Item_No;
+                    TempInventoryBuffer_LTT."Variant Code" := BETFNGetBinContentsForPhysInventory_LQ.Variant_Code;
+                    TempInventoryBuffer_LTT."Location Code" := BETFNGetBinContentsForPhysInventory_LQ.Location_Code;
+                    TempInventoryBuffer_LTT."Bin Code" := BETFNGetBinContentsForPhysInventory_LQ.Bin_Code;
+                    TempInventoryBuffer_LTT."Lot No." := BETFNGetBinContentsForPhysInventory_LQ.Lot_No;
+                    TempInventoryBuffer_LTT."Serial No." := BETFNGetBinContentsForPhysInventory_LQ.Serial_No;
+                    TempInventoryBuffer_LTT.Quantity := 0;
+                    TempInventoryBuffer_LTT.Insert();
+                    ItemMissed_L := true;
+                end;
 
         BETFNGetBinContentsForPhysInventory_LQ.Close();
 
-        // Wenn keine einzige Variante eines erwarteten Artikels gescannt wurde, dann nachfragen
+        // If not a single variant of an expected item was scanned, then inquire. (Wenn keine einzige Variante eines erwarteten Artikels gescannt wurde, dann nachfragen)
         if ItemMissed_L then
             if not ConfirmManagement.GetResponse(StrSubstNo(UnscannedItemsQst, MDEProcess_PT."Bin Code"), false) then
                 exit(false);
 
-        // Registrieren
+        // post phys. inventory (Registrieren)
         TempInventoryBuffer_LTT.Reset();
         if TempInventoryBuffer_LTT.FindSet() then
             repeat
                 CreateAndRegPhysInvtMDE(TempInventoryBuffer_LTT, WorkDate(), TempInventoryBuffer_LTT.Quantity, Quantity_L, '', true);
             until TempInventoryBuffer_LTT.Next() = 0;
 
-        // Inventurkennzeichnung setzen
+        // set phys. inventory time stamps (Inventurkennzeichnung setzen)
         Bin_LT.ReadIsolation := Bin_LT.ReadIsolation::UpdLock;
         Bin_LT.Get(MDEProcess_PT."Location Code", MDEProcess_PT."Bin Code");
         Bin_LT."BET FN Last Physical Invt Date" := WorkDate();
@@ -307,7 +309,7 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         BinContent_LT.ModifyAll("BET FN Last Physical Invt Time", Bin_LT."BET FN Last Physical Invt Time");
         BinContent_LT.ModifyAll("BET FN Last Physical Invt User", Bin_LT."BET FN Last Physical Invt User");
 
-        // Erfassungsmaske zurücksetzen
+        // reset data entry page (Erfassungsmaske zurücksetzen)
         MDEProcess2_PT.Reset();
         MDEProcess2_PT.DeleteAll();
         ResetMDEProcess(MDEProcess_PT);

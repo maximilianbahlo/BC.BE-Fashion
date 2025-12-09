@@ -17,6 +17,16 @@ table 5232605 "BET FN Intercompany Setup"
         {
             Caption = 'Primary Key';
         }
+        field(2; "Use IC Transfer Order"; Boolean)
+        {
+            Caption = 'Use IC Transfer Order';
+            ToolTip = 'Specifies the value of the Use IC Transfer Order field.';
+        }
+        field(3; "Post Sales invoice"; Boolean)
+        {
+            Caption = 'Post Sales Invoice';
+            ToolTip = 'Specifies if Sales Invoices are posted.';
+        }
         field(7; "Post Whse. Receipts"; Boolean)
         {
             Caption = 'Post Whse. Receipts';
@@ -88,15 +98,15 @@ table 5232605 "BET FN Intercompany Setup"
             MaxValue = 100;
             ToolTip = 'Specifies the reduction percentage when using the price calculation option Reduction.';
         }
-        field(2; "Use IC Transfer Order"; Boolean)
+        field(20; "Do not override Dim1"; Boolean)
         {
-            Caption = 'Use IC Transfer Order';
-            ToolTip = 'Specifies the value of the Use IC Transfer Order field.';
+            Caption = 'Do not override Dim1';
+            ToolTip = 'Specifies that Dimension 1 on purchase lines for purchase credit memo and purchase invoice will not be overridden when creating intercompany documents. In this case the dimension 1 is not taken from the document of the inbox. Instead the default dimension 1 of the target company is used.';
         }
-        field(3; "Post Sales invoice"; Boolean)
+        field(21; "Post Whse-Rcpt Return-Shipment"; Boolean)
         {
-            Caption = 'Post Sales Invoice';
-            ToolTip = 'Specifies if Sales Invoices are posted.';
+            Caption = 'Post Whse-Rcpt for Return-Shipment';
+            ToolTip = 'Specifies that the warehouse receipt for a return shipment is posted in intercompany drop shipment scenarios.';
         }
 
     }

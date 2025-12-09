@@ -424,6 +424,7 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
 
     protected var
         InSeasonControllingMatrix_GT: Record "BET FN In Season Ctrlg Mtx";
+        Created_G: Boolean;
 
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -433,7 +434,6 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
         ControllingMatrixMgt_GC: Codeunit "BET FN In Season Ctrlg Mgt";
         CalcNoOfBranches_G: Boolean;
         CalcWithSwimmingLoc_G: Boolean;
-        Created_G: Boolean;
         EntriesModified_G: Boolean;
         ExternalCall_G: Boolean;
         UseAssignedColours: Boolean;
@@ -553,19 +553,9 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
     procedure GOnAfterValidate(VarType_L: Option ItemNo,Colour,CompressionType,Summary,Season,Vendor,ItemCategory,PurchaseArea,SeasonType,,,,,Location,,Company,StartDate,PriceGroup)
     var
         ConfirmManagement: Codeunit "Confirm Management";
-        ConfirmBoolean_L: Boolean;
         RecalculateDataQst: Label 'The filter criterias have changed. The data has to be recalculated.\\Continue and recalculate data?';
     begin
-
-        Clear(ConfirmBoolean_L);
-        case VarType_L of
-            VarType_L::CompressionType:
-                ConfirmBoolean_L := Created_G;
-            else
-                ConfirmBoolean_L := Created_G;
-        end;
-
-        if ConfirmBoolean_L then
+        if this.Created_G then
             if ConfirmManagement.GetResponse(RecalculateDataQst, false) then
                 CallMatrixCreation();
     end;
@@ -628,7 +618,10 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
             SetFlowFilters(Rec.FieldNo("Date Filter"), StrSubstNo('>=%1', Format(DateFilterGlobal)));
         SetFlowFilters(Rec.FieldNo("Location Filter"), LocationFilterGlobal);
 
+#pragma warning disable AL0432
         OnAfterCopyFiltersFromPage(Rec);
+#pragma warning restore AL0432
+        OnAfterCopyFiltersFromInSeasonControlMatrixPage(Rec, InSeasonControllingMatrix_GT);
     end;
 
     local procedure CopyValuesToRec()
@@ -707,8 +700,14 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
         Page.RunModal(Page::"BET FN In Season Loc Ctrlg Mtx", TempInSeasonLocContMatrix_LTT);
     end;
 
+    [Obsolete('Use OnAfterCopyFiltersFromInSeasonControlMatrixPage instead.', '27.1')]
     [IntegrationEvent(false, false)]
     local procedure OnAfterCopyFiltersFromPage(var TempInSeasonCtrlgMtx: Record "BET FN In Season Ctrlg Mtx" temporary)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCopyFiltersFromInSeasonControlMatrixPage(var Rec: Record "BET FN In Season Ctrlg Mtx" temporary; var GlobalInSeasonControllingMatrix: Record "BET FN In Season Ctrlg Mtx")
     begin
     end;
 

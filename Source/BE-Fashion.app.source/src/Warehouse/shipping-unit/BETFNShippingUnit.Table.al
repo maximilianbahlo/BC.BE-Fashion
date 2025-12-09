@@ -68,18 +68,14 @@ table 5407698 "BET FN Shipping Unit"
             Editable = false;
             ToolTip = 'Specifies the Volume.';
         }
-        field(70; "Type of Calculation"; Option)
+        field(70; "Type of Calculation"; Enum "BET FN Type of Calculation")
         {
             Caption = 'Type of Calculation';
-            OptionCaption = 'Weight,Volume,No. of Shipping Units';
-            OptionMembers = Weight,Volume,"No. of Shipping Units";
             ToolTip = 'Specifies the Type of Calculation.';
         }
-        field(71; "Basis of Calculation"; Option)
+        field(71; "Basis of Calculation"; Enum "BET FN Basis of Calculation")
         {
             Caption = 'Basis of Calculation';
-            OptionCaption = 'Shipping Unit,Per Shipping';
-            OptionMembers = "Per Shipping Unit","Per Shipping";
             ToolTip = 'Specifies the Basis of Calculation.';
         }
     }

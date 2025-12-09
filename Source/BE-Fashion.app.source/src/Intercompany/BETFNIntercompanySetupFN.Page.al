@@ -32,6 +32,9 @@ page 5232645 "BET FN Intercompany Setup FN"
                 field("Post Whse. Receipts"; Rec."Post Whse. Receipts")
                 {
                 }
+                field("Post Whse-Rcpt in Return Shipm."; Rec."Post Whse-Rcpt Return-Shipment")
+                {
+                }
                 field("Post Purchase Invoice"; Rec."Post Purchase Invoice")
                 {
                 }
@@ -42,6 +45,9 @@ page 5232645 "BET FN Intercompany Setup FN"
                 {
                 }
                 field("Allow SalesCM no prev. RetRec"; Rec."Allow SalesCM no prev. RetRec")
+                {
+                }
+                field("Do not override Dim1"; Rec."Do not override Dim1")
                 {
                 }
             }

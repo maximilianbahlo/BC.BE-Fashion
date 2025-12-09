@@ -847,18 +847,23 @@ codeunit 5079261 "BET FN Order Correction Mgt"
         OrderCorrectionLine_LT: Record "BET FN Order Correction Line";
         IsHandled: Boolean;
     begin
-        OnBeforeCheckOrderCorrectionLines(OrderCorrectionHeader_PT, IsHandled);
+        IsHandled := false;
+        this.OnBeforeCheckOrderCorrectionLines(OrderCorrectionHeader_PT, IsHandled);
         if IsHandled then
             exit;
         OrderCorrectionLine_LT.Reset();
         OrderCorrectionLine_LT.SetRange("Document No.", OrderCorrectionHeader_PT."No.");
         if OrderCorrectionLine_LT.FindSet() then
             repeat
-                OrderCorrectionLine_LT.TestField("Item No.");
-                OrderCorrectionLine_LT.TestField(Colour);
-                OrderCorrectionLine_LT.TestField("Size Run");
-                OrderCorrectionLine_LT.TestField(Size);
-                OrderCorrectionLine_LT.TestField("Variant Code");
+                IsHandled := false;
+                this.OnBeforeCheckLineTestFields(OrderCorrectionHeader_PT, OrderCorrectionLine_LT, IsHandled);
+                if not IsHandled then begin
+                    OrderCorrectionLine_LT.TestField("Item No.");
+                    OrderCorrectionLine_LT.TestField(Colour);
+                    OrderCorrectionLine_LT.TestField("Size Run");
+                    OrderCorrectionLine_LT.TestField(Size);
+                    OrderCorrectionLine_LT.TestField("Variant Code");
+                end;
 
                 case OrderCorrectionHeader_PT.Type of
                     OrderCorrectionHeader_PT.Type::Substitute:
@@ -893,7 +898,13 @@ codeunit 5079261 "BET FN Order Correction Mgt"
     var
         SalesHeader_LT: Record "Sales Header";
         ReleaseSalesDocument_LC: Codeunit "Release Sales Document";
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeReleaseGlobalOpenDocuments(TempSalesHeader_GTT, IsHandled);
+        if IsHandled then
+            exit;
+
         TempSalesHeader_GTT.Reset();
         if TempSalesHeader_GTT.FindSet() then
             repeat
@@ -1347,6 +1358,16 @@ codeunit 5079261 "BET FN Order Correction Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckOrderCorrectionLines(BETFNOrderCorrectionHeader: Record "BET FN Order Correction Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeReleaseGlobalOpenDocuments(var TempSalesHeader_GTT: Record "Sales Header" temporary; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckLineTestFields(OrderCorrectionHeader_PT: Record "BET FN Order Correction Header"; OrderCorrectionLine_LT: Record "BET FN Order Correction Line"; var IsHandled: Boolean)
     begin
     end;
 

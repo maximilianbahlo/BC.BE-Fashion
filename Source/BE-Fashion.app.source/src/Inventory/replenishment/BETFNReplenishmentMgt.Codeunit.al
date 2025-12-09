@@ -338,6 +338,7 @@ codeunit 5079327 "BET FN Replenishment Mgt"
 
                         ReplenishmentLine_LT.Init();
                         ReplenishmentLine_LT.TransferFields(TempReplenishmentLineBuffer_LTT);
+                        this.OnInitBeforeInsertReplenishmentLineBuffer(ReplenishmentHeader_PT, TempReplenishmentLineBuffer_LTT, ReplenishmentLine_LT);
                         ReplenishmentLine_LT.Insert();
                     end else
                         TempReplenishmentLineBuffer_LTT.Delete(true);
@@ -575,8 +576,19 @@ codeunit 5079327 "BET FN Replenishment Mgt"
     procedure GetQtyTransferOrder(ItemNo_P: Code[20]; VariantCode_P: Code[10]; LocationCode_P: Code[10]): Decimal
     var
         TransferLine_LT: Record "Transfer Line";
+        Location: Record Location;
+        CompanyName_L: Text;
     begin
+
+        Location.Get(LocationCode_P);
+        if Location."BET FN Attached To Company" <> '' then
+            CompanyName_L := Location."BET FN Attached To Company"
+        else
+            CompanyName_L := CompanyName();
+
         TransferLine_LT.Reset();
+        if CompanyName_L <> CompanyName() then
+            TransferLine_LT.ChangeCompany(CompanyName_L);
         TransferLine_LT.SetCurrentKey("Item No.", "Variant Code", "Transfer-to Code", "Derived From Line No.", "Shipment Date");
         TransferLine_LT.SetRange("Item No.", ItemNo_P);
         TransferLine_LT.SetRange("Variant Code", VariantCode_P);
@@ -592,7 +604,15 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         Customer: Record Customer;
         Location: Record Location;
         SalesLine: Record "Sales Line";
+        SalesOrderQtyForTransferCust: Decimal;
+        IsHandled: Boolean;
     begin
+        SalesOrderQtyForTransferCust := 0;
+        IsHandled := false;
+        this.OnBeforeCalcSalesOrderQtyForTransferCust(BETFNReplenishmentLine, SalesOrderQtyForTransferCust, IsHandled);
+        if IsHandled then
+            exit(SalesOrderQtyForTransferCust);
+
         BETFNFashionSetup.Get();
         BETFNFashionSetup.TestField("Sales Reorder Order Type");
 
@@ -609,7 +629,7 @@ codeunit 5079327 "BET FN Replenishment Mgt"
             else
                 exit;
         end;
-        OnBeforeFindTransferCustomer_CalcSalesOrderQtyForTransferCust(Customer, BETFNReplenishmentLine);
+        this.OnBeforeFindTransferCustomer_CalcSalesOrderQtyForTransferCust(Customer, BETFNReplenishmentLine);
 
         if not Customer.Find('-') then
             exit;
@@ -633,17 +653,27 @@ codeunit 5079327 "BET FN Replenishment Mgt"
     procedure GetPurchOrderQty(ReplenishmentHeader_PT: Record "BET FN Replenishment Header"; ItemNo_P: Code[20]; VariantCode_P: Code[10]; LocationCode_P: Code[10]): Decimal
     var
         PurchLine_LT: Record "Purchase Line";
+        Location: Record Location;
+        CompanyName_L: Text;
         IsHandled: Boolean;
     begin
         IsHandled := false;
-        OnBeforeGetPurchOrderQty(ReplenishmentHeader_PT, ItemNo_P, VariantCode_P, LocationCode_P, PurchLine_LT, IsHandled);
+        this.OnBeforeGetPurchOrderQty(ReplenishmentHeader_PT, ItemNo_P, VariantCode_P, LocationCode_P, PurchLine_LT, IsHandled);
         if IsHandled then
             exit(PurchLine_LT."Outstanding Quantity");
 
         if (ReplenishmentHeader_PT."Order Time Calc. Formula" = '') then
             exit(0);
 
+        Location.Get(LocationCode_P);
+        if Location."BET FN Attached To Company" <> '' then
+            CompanyName_L := Location."BET FN Attached To Company"
+        else
+            CompanyName_L := CompanyName();
+
         PurchLine_LT.Reset();
+        if CompanyName_L <> CompanyName() then
+            PurchLine_LT.ChangeCompany(CompanyName_L);
         PurchLine_LT.SetCurrentKey("No.", "Variant Code", "Document Type", Type, "Location Code", "Expected Receipt Date");
         PurchLine_LT.SetRange("Document Type", PurchLine_LT."Document Type"::Order);
         PurchLine_LT.SetRange(Type, PurchLine_LT.Type::Item);
@@ -878,10 +908,10 @@ codeunit 5079327 "BET FN Replenishment Mgt"
                                     if not LocationIsDirectShipment_L then
                                         ReplenishmentHeader_PT.TestField("Purch. Order to Location");
 
-                                    CreatePurchHeader(ReplenishmentHeader_PT,
-                                                    ReplenishmentLine_LT,
-                                                    PurchHeader_LT,
-                                                    LocationIsDirectShipment_L);
+                                    this.CreatePurchHeader(ReplenishmentHeader_PT,
+                                                            ReplenishmentLine_LT,
+                                                            PurchHeader_LT,
+                                                            LocationIsDirectShipment_L);
 
                                     if not TempPurchHeaderToRelease_LTT.Get(PurchHeader_LT."Document Type", PurchHeader_LT."No.") then begin
                                         TempPurchHeaderToRelease_LTT.Init();
@@ -1782,5 +1812,16 @@ codeunit 5079327 "BET FN Replenishment Mgt"
     local procedure OnCreateDocuments_BeforeCreateDocuments(BETFNReplenishmentHeader: Record "BET FN Replenishment Header"; BETFNReplenishmentLine: Record "BET FN Replenishment Line"; var TempPurchHeaderToRelease: Record "Purchase Header" temporary; var TempSalesHeaderToRelease: Record "Sales Header" temporary; var TempTransferHeaderToRelease: Record "Transfer Header" temporary; var IsHandled: Boolean)
     begin
     end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnInitBeforeInsertReplenishmentLineBuffer(ReplenishmentHeader: Record "BET FN Replenishment Header"; var TempReplenishmentLineBuffer: Record "BET FN Replenishment Line" temporary; var ReplenishmentLine: Record "BET FN Replenishment Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCalcSalesOrderQtyForTransferCust(BETFNReplenishmentLine: Record "BET FN Replenishment Line"; var SalesOrderQtyForTransferCust: Decimal; var IsHandled: Boolean)
+    begin
+    end;
+
     #endregion
 }

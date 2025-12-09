@@ -138,6 +138,7 @@
                               tabledata "Warehouse Entry" = m,
                               tabledata "Warehouse Journal Line" = r,
                               tabledata "Warehouse Receipt Line" = r,
+                              tabledata "BET FN Intercompany Setup" = rm,
                               tabledata "Warehouse Shipment Line" = r,
                               tabledata "BET FN Shpg Stations Rel Rpt" = rm;
 
@@ -488,6 +489,12 @@
         if not UpgradeTagMgt.HasUpgradeTag(GetOrderCorrSubstItemDescrTag()) then begin
             UpgradeOrderCorrSubstItemDescr();
             UpgradeTagMgt.SetUpgradeTag(GetOrderCorrSubstItemDescrTag());
+        end;
+
+        // intercompany - set default value for new field "Post Whse-Rcpt Return-Shipment" in "BET FN Intercompany Setup"
+        if not UpgradeTagMgt.HasUpgradeTag(GetDefaultIcPostWhseRcptReturnShipmentTag()) then begin
+            SetDefaultIcPostWhseRcptReturnShipment();
+            UpgradeTagMgt.SetUpgradeTag(GetDefaultIcPostWhseRcptReturnShipmentTag());
         end;
 
         // Upgrade Ident Numbers Type Option to Enum - #43220
@@ -3116,6 +3123,24 @@
     end;
     #endregion Upgrade BET FN Lot
 
+    #region Set Default IC Post Whse Rcpt Return Shipment
+    local procedure GetDefaultIcPostWhseRcptReturnShipmentTag(): Code[250]
+    begin
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('Be-Fashion-47086-SetDefaultIcPostWhseRcptReturnShipment-20250912');
+    end;
+
+    local procedure SetDefaultIcPostWhseRcptReturnShipment()
+    var
+        FnIntercompanySetup: Record "BET FN Intercompany Setup";
+    begin
+        if FnIntercompanySetup.Get('') then
+            if not FnIntercompanySetup."Post Whse-Rcpt Return-Shipment" then begin
+                FnIntercompanySetup."Post Whse-Rcpt Return-Shipment" := true;
+                FnIntercompanySetup.Modify();
+            end;
+    end;
+    #endregion Set Default IC Post Whse Rcpt Return Shipment
     #region Copy Printers in BET FN Shipping Stations Rel Rpt
     local procedure GetCopyPrintersBETFNShippingStationsRelRptTag(): Code[250]
     begin
@@ -3192,6 +3217,7 @@
         PerCompanyUpgradeTags.Add(GetUpgradeBETFNLotTag());
         PerCompanyUpgradeTags.Add(GetUpgradeFreightListHeaderShipToContactTag());
         PerCompanyUpgradeTags.Add(GetOrderCorrSubstItemDescrTag());
+        PerCompanyUpgradeTags.Add(GetDefaultIcPostWhseRcptReturnShipmentTag());
         PerCompanyUpgradeTags.Add(GetIdentNosTypeToEnumTag());
         PerCompanyUpgradeTags.Add(GetCopyPrintersBETFNShippingStationsRelRptTag());
     end;

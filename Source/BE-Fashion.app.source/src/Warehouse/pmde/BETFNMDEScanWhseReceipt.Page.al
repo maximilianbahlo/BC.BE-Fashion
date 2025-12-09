@@ -352,16 +352,16 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
     local procedure UpdateStatistic()
     var
         ScanCheckMgt_LC: Codeunit "BET FN Scan Check Mgt";
-        WithoutLinesErr: Label 'Document %1 has no lines', Comment = '%1 DocumentNo';
     begin
         if WarehouseReceiptHeader_GT."No." = '' then begin
             Clear(ScanCheckHeader_GT);
             exit;
         end;
         if ScanCheckHeader_GT."Document No." = '' then
-            if not ScanCheckHeader_GT.Get(ScanCheckMgt_LC.CreateScanDocument(WarehouseReceiptHeader_GT, false)) then
-                Error(WithoutLinesErr, WarehouseReceiptHeader_GT."No.");
-        ScanCheckHeader_GT.CalcFields("Qty. Expected", "Qty. Recorded");
+            ScanCheckHeader_GT.Get(ScanCheckMgt_LC.CreateScanDocument(WarehouseReceiptHeader_GT, false));
+
+        if this.ScanCheckHeader_GT."Document No." <> '' then // the document could be empty if the source document setup doesn't allow scan doc without lines
+            this.ScanCheckHeader_GT.CalcFields("Qty. Expected", "Qty. Recorded");
     end;
 
     #region Scan Process

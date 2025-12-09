@@ -129,6 +129,8 @@ codeunit 5407520 "BET FN Document Search Mgt."
         end;
     end;
 
+    #region SetFunctions
+
     /// <summary>
     /// SetInclArchiv.
     /// </summary>
@@ -150,6 +152,9 @@ codeunit 5407520 "BET FN Document Search Mgt."
         ParaTallSmall_G := ParaTallSmall_P;
         MaxNoOfEntries_G := MaxNoOfEntries_P;
     end;
+
+    #endregion
+    #region DetailSearch
 
     local procedure DetailSearchAdvice(var DocumentSearch_PT: Record "BET FN Document Search"; AdviceHeader_PT: Record "BET FN Advice Header"): Boolean
     var
@@ -607,10 +612,13 @@ codeunit 5407520 "BET FN Document Search Mgt."
                 SalesCrMemoLine_LT.SetRange(Type, SalesCrMemoLine_LT.Type::Item);
                 SalesCrMemoLine_LT.SetFilter("No.", GetFilterString(DocumentSearch_PT.GetFilter("Item No. Filter")));
             end;
+
+            this.OnBeforeFindPostSalesCrMemoLine(SalesCrMemoLine_LT, SalesCrMemoHeader_PT, DocumentSearch_PT);
+
             Copy_L := not SalesCrMemoLine_LT.IsEmpty();
         end;
 
-        Window_G.Update(4, GettingPostedCreditMemosLbl);
+        this.Window_G.Update(4, GettingPostedCreditMemosLbl);
 
         if Copy_L then begin
 
@@ -758,7 +766,7 @@ codeunit 5407520 "BET FN Document Search Mgt."
                 SalesInvoiceLine_LT.SetFilter("No.", GetFilterString(DocumentSearch_PT.GetFilter("Item No. Filter")));
             end;
 
-            OnBeforeFindSalesInvoiceLine(SalesInvoiceLine_LT, SalesInvoiceHeader_PT, DocumentSearch_PT);
+            this.OnBeforeFindSalesInvoiceLine(SalesInvoiceLine_LT, SalesInvoiceHeader_PT, DocumentSearch_PT);
 
             Copy_L := not SalesInvoiceLine_LT.IsEmpty();
         end;
@@ -787,28 +795,30 @@ codeunit 5407520 "BET FN Document Search Mgt."
 
             RootDocNo_L := DocumentSearch_PT."Document No.";
 
-            if GetSalesHeader(DocumentSearch_PT, TempSalesHeader_LTT) then begin
+            if this.GetSalesHeader(DocumentSearch_PT, TempSalesHeader_LTT) then begin
                 if TempSalesHeader_LTT.Find('-') then
                     repeat
-                        InsertSalesHeader(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L, false);
-                        GetAssignedSalesDocuments(TempSalesHeader_LTT,
-                                                  DocumentSearch_PT."Entry No.",
-                                                  DocumentSearch_PT,
-                                                  RootDocNo_L,
-                                                  DocumentSearch_PT.Indentation)
+                        this.InsertSalesHeader(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L, false);
+                        this.GetAssignedSalesDocuments(TempSalesHeader_LTT,
+                                                        DocumentSearch_PT."Entry No.",
+                                                        DocumentSearch_PT,
+                                                        RootDocNo_L,
+                                                        DocumentSearch_PT.Indentation)
                     until TempSalesHeader_LTT.Next() = 0;
             end else
-                if GetSalesHeaderArchive(DocumentSearch_PT, TempSalesHeader_LTT) then
+                if this.GetSalesHeaderArchive(DocumentSearch_PT, TempSalesHeader_LTT) then
                     if TempSalesHeader_LTT.Find('-') then
                         repeat
-                            InsertSalesHeader(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L, true);
-                            GetAssignedSalesDocuments(TempSalesHeader_LTT,
-                                                      DocumentSearch_PT."Entry No.",
-                                                      DocumentSearch_PT,
-                                                      RootDocNo_L,
-                                                      DocumentSearch_PT.Indentation);
+                            this.InsertSalesHeader(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L, true);
+                            this.GetAssignedSalesDocuments(TempSalesHeader_LTT,
+                                                            DocumentSearch_PT."Entry No.",
+                                                            DocumentSearch_PT,
+                                                            RootDocNo_L,
+                                                            DocumentSearch_PT.Indentation);
                         until TempSalesHeader_LTT.Next() = 0;
         end;
+
+        this.OnAfterInsertSalesInvoice(DocumentSearch_PT, SalesInvoiceHeader_PT, Copy_L, RootDocNo_L);
 
         exit(Copy_L);
     end;
@@ -1805,6 +1815,9 @@ codeunit 5407520 "BET FN Document Search Mgt."
 
         exit(Copy_L);
     end;
+
+    #endregion
+    #region GetDocuments
 
     local procedure GetAssignedPurchDocuments(var PurchHeader_PT: Record "Purchase Header" temporary; LastEntry_P: Integer; var DocumentSearch_PT: Record "BET FN Document Search"; RootDocNo_P: Code[20]; Indentation_P: Integer)
     var
@@ -2988,6 +3001,8 @@ codeunit 5407520 "BET FN Document Search Mgt."
                                      DocumentSearch_PT
                                      );
             until SalesInvoiceHeader_LT.Next() = 0;
+
+        this.OnAfterGetAssignedSalesDocument(SalesHeader_PT, LastEntry_P, DocumentSearch_PT, RootDocNo_P, Indentation_P, NextEntryNo_L);
     end;
 
     local procedure GetFilterString(FilterString_P: Text): Text[1024]
@@ -3694,6 +3709,8 @@ codeunit 5407520 "BET FN Document Search Mgt."
         exit(not SalesHeaderTemp_PT.IsEmpty());
     end;
 
+    #endregion
+    #region InsertProcedures
     local procedure InsertDocumentSearch(DocumentNo_P: Code[20]; DocumentType_P: Option; EntryNo_P: Integer; Indentation_P: Integer; SourceType_P: Integer; SourceSubtype_P: Option; SourceNo_P: Code[20]; Description_P: Text; OrderNo_P: Code[20]; DestinationType_P: Option; DestinationNo_P: Code[20]; DestinationName_P: Text; OriginallySearched_P: Boolean; AttachedToEntryNo_P: Integer; PostingDate_P: Date; var DocumentSearch_PT: Record "BET FN Document Search")
     begin
         DocumentSearch_PT.Init();
@@ -3788,6 +3805,9 @@ codeunit 5407520 "BET FN Document Search Mgt."
                                  DocumentSearch_PT
                                  );
     end;
+
+    #endregion
+    #region PreSearch
 
     local procedure PreSearchPurchDocuments(var DocumentSearch_PT: Record "BET FN Document Search")
     var
@@ -4373,8 +4393,9 @@ codeunit 5407520 "BET FN Document Search Mgt."
 
             OnBeforeFindSalesHeader(SalesHeader_LT, DocumentSearch_PT);
 
+            Total_G := 0;
             Window_G.Update(4, FilteringOrdersLbl);
-            if SalesHeader_LT.FindSet() then begin
+            if SalesHeader_LT.FindSet(false) then begin
                 Total_G := SalesHeader_LT.Count();
                 Count_G := 0;
                 repeat
@@ -4417,8 +4438,9 @@ codeunit 5407520 "BET FN Document Search Mgt."
 
                 OnBeforeFindSalesHeaderArchive(SalesHeaderArchive_LT, DocumentSearch_PT);
 
+                Total_G := 0;
                 Window_G.Update(4, FilteringArchivedOrdersLbl);
-                if SalesHeaderArchive_LT.FindSet() then begin
+                if SalesHeaderArchive_LT.FindSet(false) then begin
                     Total_G := SalesHeaderArchive_LT.Count();
                     Count_G := 0;
 
@@ -4465,8 +4487,9 @@ codeunit 5407520 "BET FN Document Search Mgt."
 
             OnBeforeFindSalesHeader(SalesHeader_LT, DocumentSearch_PT);
 
+            Total_G := 0;
             Window_G.Update(4, FilteringInvoicesLbl);
-            if SalesHeader_LT.FindSet() then begin
+            if SalesHeader_LT.FindSet(false) then begin
                 Total_G := SalesHeader_LT.Count();
                 Count_G := 0;
 
@@ -4510,8 +4533,9 @@ codeunit 5407520 "BET FN Document Search Mgt."
 
             OnBeforeFindSalesInvoiceHeader(SalesInvoiceHeader_LT, DocumentSearch_PT);
 
+            Total_G := 0;
             Window_G.Update(4, FilteringPostedInvoicesLbl);
-            if SalesInvoiceHeader_LT.FindSet() then begin
+            if SalesInvoiceHeader_LT.FindSet(false) then begin
                 Total_G := SalesInvoiceHeader_LT.Count();
                 Count_G := 0;
 
@@ -4552,8 +4576,9 @@ codeunit 5407520 "BET FN Document Search Mgt."
             if DocumentSearch_PT.GetFilter("Season Filter") <> '' then
                 SalesShptHeader_LT.SetFilter("BET FN Order Season", GetFilterString(DocumentSearch_PT.GetFilter("Season Filter")));
 
+            Total_G := 0;
             Window_G.Update(4, FilteringSalesShipmentsLbl);
-            if SalesShptHeader_LT.FindSet() then begin
+            if SalesShptHeader_LT.FindSet(false) then begin
                 Total_G := SalesShptHeader_LT.Count();
                 Count_G := 0;
 
@@ -4639,8 +4664,9 @@ codeunit 5407520 "BET FN Document Search Mgt."
                 PostedWhseShptHeader_LT.SetFilter("BET FN Destination No", GetFilterString(DocumentSearch_PT.GetFilter("Customer No. Filter")));
             end;
 
+            Total_G := 0;
             Window_G.Update(4, FilteringPostedWarehouseShipmentsLbl);
-            if PostedWhseShptHeader_LT.FindSet() then begin
+            if PostedWhseShptHeader_LT.FindSet(false) then begin
                 Total_G := PostedWhseShptHeader_LT.Count();
                 Count_G := 0;
 
@@ -4656,6 +4682,8 @@ codeunit 5407520 "BET FN Document Search Mgt."
                 until (PostedWhseShptHeader_LT.Next() = 0) or
                       ((MaxCount_L = MaxNoOfEntries_G) and (MaxNoOfEntries_G <> 0));
             end;
+
+            OnAfterDocumentSearchPostedWhseShptHeader(DocumentSearch_PT, PostedWhseShptHeader_LT, MaxNoOfEntries_G, Found_L);
 
             if Found_L then begin
                 Window_G.Close();
@@ -4825,6 +4853,9 @@ codeunit 5407520 "BET FN Document Search Mgt."
         Window_G.Close();
     end;
 
+    #endregion
+    #region IntegrationEvents
+
     [IntegrationEvent(false, false)]
     local procedure OnBeforeInsertDocumentSearch(var BETFNDocumentSearch: Record "BET FN Document Search")
     begin
@@ -4906,9 +4937,26 @@ codeunit 5407520 "BET FN Document Search Mgt."
     begin
     end;
 
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterInsertSalesInvoice(var DocumentSearch: Record "BET FN Document Search"; SalesInvoiceHeader: Record "Sales Invoice Header"; var Copy: Boolean; RootDocNo: Code[20])
+    begin
+    end;
 
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterDocumentSearchPostedWhseShptHeader(var DocumentSearch: Record "BET FN Document Search"; var PostedWhseShptHeader: Record "Posted Whse. Shipment Header"; MaxNoOfEntries: Integer; var Found: Boolean)
+    begin
+    end;
 
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFindPostSalesCrMemoLine(var SalesCrMemoLine: Record "Sales Cr.Memo Line"; SalesCrMemoHeader: Record "Sales Cr.Memo Header"; var DocumentSearch: Record "BET FN Document Search")
+    begin
+    end;
 
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterGetAssignedSalesDocument(var TempSalesHeader: Record "Sales Header" temporary; LastEntry: Integer; var DocumentSearch: Record "BET FN Document Search"; RootDocNo: Code[20]; Indentation: Integer; var NextEntryNo: Integer)
+    begin
+    end;
+
+    #endregion
 
 }
-

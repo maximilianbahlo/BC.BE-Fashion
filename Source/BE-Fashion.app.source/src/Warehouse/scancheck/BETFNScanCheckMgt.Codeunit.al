@@ -2461,15 +2461,14 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         PageManagement: Codeunit "Page Management";
         ErrorInfo: ErrorInfo;
         ActionLbl: Label 'Open Scan Check Setup';
-        ScanSourceTableErr: Label 'Source Table not found';
-        ReasonForErrLbl: Label 'The source table %1 is not found in the system.', Comment = '%1 DatabaseId';
-
+        SourceTableNotFoundErr: Label 'The source table %1 is not found in the system.', Comment = '%1=DatabaseId';
+        TitleLbl: Label 'Source Table not found';
     begin
         if BETFNScanCheckSourceTable.Get(DatabaseId) then
             exit(true);
 
-        ErrorInfo.Title := ScanSourceTableErr;
-        ErrorInfo.Message := StrSubstNo(ReasonForErrLbl, DatabaseId);
+        ErrorInfo.Title := TitleLbl;
+        ErrorInfo.Message := Text.StrSubstNo(SourceTableNotFoundErr, DatabaseId);
         ErrorInfo.DetailedMessage := ErrorInfo.Callstack();
         ErrorInfo.PageNo(PageManagement.GetPageID(BETFNScanCheckSourceTable));
         ErrorInfo.AddNavigationAction(ActionLbl);

@@ -630,6 +630,45 @@ codeunit 5079401 "BET FN Sales Line Functions"
         until DocCommissionLine_LT.Next() = 0;
     end;
 
+    internal procedure InputDialog(LabelCaption: Text) RetVal: Text
+    var
+        BetFnStandardDialog: Page "BET FN Standard Dialog";
+    begin
+        Clear(BetFnStandardDialog);
+        BetFnStandardDialog.LookupMode(true);
+        BetFnStandardDialog.SetUpTextValue(true, LabelCaption, '');
+        if not (BetFnStandardDialog.RunModal() = Action::LookupOK) then
+            exit;
+        RetVal := BetFnStandardDialog.GetValueText();
+    end;
+
+    internal procedure BETFNChangeWhseShipmentDate(var SelectedSalesLines: Record "Sales Line"; BetFnOrderTypeVariable: Code[10])
+    var
+        SalesHeader: Record "Sales Header";
+        BetFnSalesHeaderFunctions: Codeunit "BET FN Sales Header Functions";
+        WhsShipmentDate: Date;
+        IsHandled: Boolean;
+        EnterNewWHSShipmentDataTxt: Label 'Please, give a new Warehouse Shipment Date (No of. Lines %1):', Comment = '%1';
+        OrderTypeRequiresInventoryCheckErr: Label 'The Input was prevented because the order type %1 requires an inventory check.\\Input in an order type without inventory check are allowed.', Comment = '%1';
+        WHSShipmentDateChangedMsg: Label 'Whse. Shipment Date was changed.';
+    begin
+        if SelectedSalesLines.FindSet(false) then begin
+            SalesHeader.Get(SelectedSalesLines."Document Type", SelectedSalesLines."Document No.");
+
+            if BetFnSalesHeaderFunctions.IsReorder_FN(SalesHeader) then
+                Error(OrderTypeRequiresInventoryCheckErr, BetFnOrderTypeVariable);
+
+            IsHandled := false;
+            this.OnBeforeChangeWhseShipmentDate(SalesHeader, SelectedSalesLines, WhsShipmentDate, IsHandled);
+            if not IsHandled then begin
+                if (Evaluate(WhsShipmentDate, InputDialog(StrSubstNo(EnterNewWHSShipmentDataTxt, SelectedSalesLines.Count())))) and
+                   (WhsShipmentDate <> 0D) then
+                    this.ChangeWhseShipmentDateOnSalesLines_FN(SelectedSalesLines, WhsShipmentDate);
+                Message(WHSShipmentDateChangedMsg);
+            end;
+        end;
+    end;
+
     /// <summary>
     /// ChangeWhseShipmentDateOnSalesLines_FN.
     /// </summary>
@@ -638,7 +677,7 @@ codeunit 5079401 "BET FN Sales Line Functions"
     procedure ChangeWhseShipmentDateOnSalesLines_FN(var SalesLine_PT: Record "Sales Line"; NewWhsShipmentDate_P: Date)
     begin
         // Orig: TAB37 Sales Line SF 04.05.15
-        SalesLine_PT.FindSet();
+        SalesLine_PT.FindSet(true);
         repeat
             SalesLine_PT.Validate("Shipment Date", NewWhsShipmentDate_P);
             SalesLine_PT.Modify(true);
@@ -1366,6 +1405,11 @@ codeunit 5079401 "BET FN Sales Line Functions"
 
     [IntegrationEvent(false, false)]
     local procedure BETFNOnCancelSelectedLineAfterSalesLine2Get(SalesHeader: Record "Sales Header"; SalesLine: Record "Sales Line"; IsCancel: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeChangeWhseShipmentDate(SalesHeader: Record "Sales Header"; var SelectedSalesLines: Record "Sales Line"; var WhsShipmentDate: Date; var IsHandled: Boolean)
     begin
     end;
 

@@ -464,29 +464,11 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
     /// </summary>
     procedure BETFNChangeWhseShipmentDate()
     var
-        SalesHeader: Record "Sales Header";
         SalesLine: Record "Sales Line";
-        BETFNSalesHeaderFunctions: Codeunit "BET FN Sales Header Functions";
-        BETFNSalesLineFunctions: Codeunit "BET FN Sales Line Functions";
-        WhsShipmentDate: Date;
-        EnterNewWHSShipmentDataTxt: Label 'Please, give an new Warehouse Shipment Daten (No of. Lines %1):', Comment = '%1';
-        OrderTypeRequiresInventoryCheckErr: Label 'The Input was prevented because the order type %1 requires an inventory check.\\Input in an order type without inventory check are allowed.', Comment = '%1';
-        WHSShipmentDateChangedMsg: Label 'Whse. Shipment Date was changed.';
+        BetFnSalesLineFunctions: Codeunit "BET FN Sales Line Functions";
     begin
         CurrPage.SetSelectionFilter(SalesLine);
-        if SalesLine.FindSet() then begin
-#pragma warning disable LC0068 // TODO: - refactor Code in PageExtension
-            SalesHeader.Get(SalesLine."Document Type", SalesLine."Document No.");
-#pragma warning restore LC0068 // TODO: - refactor Code in PageExtension
-            if BETFNSalesHeaderFunctions.IsReorder_FN(SalesHeader) then
-                Error(OrderTypeRequiresInventoryCheckErr, Rec."BET FN Order Type Variable");
-
-            if (Evaluate(WhsShipmentDate, InputDialog(StrSubstNo(EnterNewWHSShipmentDataTxt, SalesLine.Count())))) and
-               (WhsShipmentDate <> 0D)
-            then
-                BETFNSalesLineFunctions.ChangeWhseShipmentDateOnSalesLines_FN(SalesLine, WhsShipmentDate);
-            Message(WHSShipmentDateChangedMsg);
-        end;
+        BetFnSalesLineFunctions.BETFNChangeWhseShipmentDate(SalesLine, Rec."BET FN Order Type Variable");
     end;
 
     local procedure InputDialog(LabelCaption: Text) RetVal: Text
@@ -669,6 +651,8 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
             BETFNDistributionHdrSale.SetRange(Colour, SalesLine."BET FN Colour");
         end;
         BETFNDistributionHdrSale.SetRange("Allocation Type", BETFNDistributionHdrSale."Allocation Type"::Receivable);
+
+        BETFNOnBeforeSetTableView(BETFNDistributionHdrSale, SalesLine);
         BETFNDistributionShipmentD.SetTableView(BETFNDistributionHdrSale);
         BETFNDistributionShipmentD.Editable(true);
         BETFNDistributionShipmentD.Run();
@@ -707,6 +691,11 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
     [Obsolete('#38920 Pending removal - Moved. Use BETFNOnCancelSelectedLineAfterSalesLine2Get in CU "BET FN Sales Line Functions" instead (will be removed on version 31)', '26.3')]
     [IntegrationEvent(false, false)]
     local procedure BETFNOnCancelSelectedLineAfterSalesLine2Get(SalesHeader: Record "Sales Header"; SalesLine: Record "Sales Line"; IsCancel: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure BETFNOnBeforeSetTableView(var BetFnDistributionHdrSale: Record "BET FN Distribution Hdr Sale"; SalesLine: Record "Sales Line")
     begin
     end;
 

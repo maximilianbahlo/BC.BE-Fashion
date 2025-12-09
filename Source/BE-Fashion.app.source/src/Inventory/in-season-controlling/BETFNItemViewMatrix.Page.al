@@ -700,9 +700,12 @@ page 5232687 "BET FN Item View Matrix"
         exit(SaveRecords());
     end;
 
+    protected var
+        BETFNInSeasonCtrlgMtxGlobal: Record "BET FN In Season Ctrlg Mtx";
+        Created: Boolean;
+
     var
         BETFNFashionSetupGlobal: Record "BET FN Fashion Setup";
-        BETFNInSeasonCtrlgMtxGlobal: Record "BET FN In Season Ctrlg Mtx";
         CompanyGlobal: Record Company;
         CustomerPriceGroupGlobal: Record "Customer Price Group";
         ItemGlobal: Record Item;
@@ -712,7 +715,6 @@ page 5232687 "BET FN Item View Matrix"
         CollectGrossSalesPrices: Boolean;
         ColourCodeVisible: Boolean;
         ColourTextVisible: Boolean;
-        Created: Boolean;
         EntriesModified: Boolean;
         ItemNoVisible: Boolean;
         MainWaregroupVisible: Boolean;
@@ -736,6 +738,11 @@ page 5232687 "BET FN Item View Matrix"
         CompanyFilterGlobal: Text[30];
         DateFilterGlobal: Date;
         PriceGroupFilterGlobal: Code[10];
+
+    procedure StartMatrixCreation()
+    begin
+        this.CallMatrixCreation();
+    end;
 
     local procedure CallMatrixCreation()
     begin
@@ -927,23 +934,12 @@ page 5232687 "BET FN Item View Matrix"
     procedure GOnAfterValidate(VarType: Option ItemNo,Colour,CompressionType,Summary,Season,Vendor,ItemCategory,PurchaseArea,SeasonType,Location,,,,,,Company,StartDate,PriceGroup)
     var
         ConfirmManagement: Codeunit "Confirm Management";
-        ConfirmBoolean: Boolean;
     begin
-        Clear(ConfirmBoolean);
-        case VarType of
-            VarType::CompressionType:
-                ConfirmBoolean := Created;
-            else
-                ConfirmBoolean := Created;
-        end;
-
-        if ConfirmBoolean then
+        if Created then
             if ConfirmManagement.GetResponse(RecalculateDataQst, false) then begin
                 Clear(BETFNInSeasonCtrlgMgtGlobal);
-
                 CallMatrixCreation();
             end;
-
     end;
 
     /// <summary>
@@ -1005,6 +1001,8 @@ page 5232687 "BET FN Item View Matrix"
         if DateFilterGlobal <> 0D then
             SetFlowFilters(Rec.FieldNo("Date Filter"), StrSubstNo('>=%1', Format(DateFilterGlobal)));
         SetFlowFilters(Rec.FieldNo("Location Filter"), LocationFilterGlobal);
+
+        OnAfterCopyFiltersFromPage(Rec, BETFNInSeasonCtrlgMtxGlobal);
     end;
 
     local procedure CopyValuesToRec()
@@ -1023,6 +1021,8 @@ page 5232687 "BET FN Item View Matrix"
         Rec.SetFilter("Location Filter", LocationFilterGlobal);
         Rec.SetFilter("Price Group Filter", PriceGroupFilterGlobal);
         Rec."Sales Rate To Filter" := BETFNInSeasonCtrlgMtxGlobal."Sales Rate To Filter";
+
+        OnAfterCopyValuesToRec(Rec, BETFNInSeasonCtrlgMtxGlobal);
     end;
 
     local procedure SetFlowFilters(FieldNo: Integer; FilterText: Text)
@@ -1067,6 +1067,16 @@ page 5232687 "BET FN Item View Matrix"
 
         BETFNInSeasonCtrlgMgt.FillInSeasonLocationContMatrix(TempBETFNInSeasonLocContMtx, BETFNInSeasonCtrlgMtx);
         Page.RunModal(Page::"BET FN In Season Loc Ctrlg Mtx", TempBETFNInSeasonLocContMtx);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCopyFiltersFromPage(var BetFnInSeasonCtrlgMtxRec: Record "BET FN In Season Ctrlg Mtx" temporary; BetFnInSeasonCtrlgMtxGlobal: Record "BET FN In Season Ctrlg Mtx")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCopyValuesToRec(var BetFnInSeasonCtrlgMtxRec: Record "BET FN In Season Ctrlg Mtx" temporary; BetFnInSeasonCtrlgMtxGlobal: Record "BET FN In Season Ctrlg Mtx")
+    begin
     end;
 }
 

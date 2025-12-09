@@ -338,6 +338,8 @@ page 5232548 "BET FN Sales Ords Shp Stats Ln"
         SalesHeader_LT: Record "Sales Header";
         SalesLine_LT: Record "Sales Line";
         WhsShipLine_LT: Record "Warehouse Shipment Line";
+        IsHandled: Boolean;
+        StatusLbl: Label '@1@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@', Locked = true;
     begin
         SalesHeader_LT.Reset();
         SalesHeader_LT.SetRange("Document Type", SalesHeader_LT."Document Type"::Order);
@@ -351,61 +353,65 @@ page 5232548 "BET FN Sales Ords Shp Stats Ln"
         SalesHeader_LT.SetRange(Status, SalesHeader_LT.Status::Released);
         OnAfterSetSalesHeaderFilters(SOToShipStat_PT, SalesHeader_LT, SalesLine_LT);
         if SalesHeader_LT.Find('-') then begin
-            f.Open('@1@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@');
+            this.f.Open(StatusLbl);
             ges := SalesHeader_LT.Count();
             repeat
                 i := i + 1;
                 f.Update(1, Round(i / ges * 10000, 1));
 
-                TempSOToShipStat_GTT.Init();
-                TempSOToShipStat_GTT."Document Type" := SalesHeader_LT."Document Type";
-                TempSOToShipStat_GTT."Document No." := SalesHeader_LT."No.";
-                TempSOToShipStat_GTT."Sell-to Customer No." := SalesHeader_LT."Sell-to Customer No.";
-                TempSOToShipStat_GTT."Bill-to Customer No." := SalesHeader_LT."Bill-to Customer No.";
-                TempSOToShipStat_GTT."Currency Code" := SalesHeader_LT."Currency Code";
-                TempSOToShipStat_GTT."Shipment Date" := SalesHeader_LT."Shipment Date";
-                TempSOToShipStat_GTT."Order Type (variable)" := SalesHeader_LT."BET FN Order Type Variable";
+                IsHandled := false;
+                OnBeforeCreateLine(SalesHeader_LT, SOToShipStat_PT, TempSOToShipStat_GTT, IsHandled);
+                if not IsHandled then begin
 
-                SalesHeader_LT.CalcFields("BET FN Order Quantity", "BET FN Order Amount", "BET FN Outstanding Order Qty");
-                TempSOToShipStat_GTT."Order Quantity Total" := SalesHeader_LT."BET FN Order Quantity";
-                TempSOToShipStat_GTT."Order Amount Total" := SalesHeader_LT."BET FN Order Amount";
-                TempSOToShipStat_GTT."Order Quantity Outstanding" := SalesHeader_LT."BET FN Outstanding Order Qty";
+                    TempSOToShipStat_GTT.Init();
+                    TempSOToShipStat_GTT."Document Type" := SalesHeader_LT."Document Type";
+                    TempSOToShipStat_GTT."Document No." := SalesHeader_LT."No.";
+                    TempSOToShipStat_GTT."Sell-to Customer No." := SalesHeader_LT."Sell-to Customer No.";
+                    TempSOToShipStat_GTT."Bill-to Customer No." := SalesHeader_LT."Bill-to Customer No.";
+                    TempSOToShipStat_GTT."Currency Code" := SalesHeader_LT."Currency Code";
+                    TempSOToShipStat_GTT."Shipment Date" := SalesHeader_LT."Shipment Date";
+                    TempSOToShipStat_GTT."Order Type (variable)" := SalesHeader_LT."BET FN Order Type Variable";
 
-                SalesLine_LT.Reset();
-                SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
-                SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-                SalesLine_LT.CalcSums("Quantity Shipped", "Quantity Invoiced");
+                    SalesHeader_LT.CalcFields("BET FN Order Quantity", "BET FN Order Amount", "BET FN Outstanding Order Qty");
+                    TempSOToShipStat_GTT."Order Quantity Total" := SalesHeader_LT."BET FN Order Quantity";
+                    TempSOToShipStat_GTT."Order Amount Total" := SalesHeader_LT."BET FN Order Amount";
+                    TempSOToShipStat_GTT."Order Quantity Outstanding" := SalesHeader_LT."BET FN Outstanding Order Qty";
 
-                TempSOToShipStat_GTT."Order Quantity shipped" := SalesLine_LT."Quantity Shipped";
-                TempSOToShipStat_GTT."Order Quantity invoiced" := SalesLine_LT."Quantity Invoiced";
+                    SalesLine_LT.Reset();
+                    SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
+                    SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
+                    SalesLine_LT.CalcSums("Quantity Shipped", "Quantity Invoiced");
 
-                WhsShipLine_LT.Reset();
-                WhsShipLine_LT.SetCurrentKey("Source Type", "Source Subtype", "Source No.", "Source Line No.");
-                WhsShipLine_LT.SetRange("Source Type", 37);
-                WhsShipLine_LT.SetRange("Source Subtype", 1);
-                WhsShipLine_LT.SetRange("Source No.", SalesHeader_LT."No.");
-                WhsShipLine_LT.CalcSums("Qty. Outstanding");
-                TempSOToShipStat_GTT."Quantity in Whs.Shipm." := WhsShipLine_LT."Qty. Outstanding";
+                    TempSOToShipStat_GTT."Order Quantity shipped" := SalesLine_LT."Quantity Shipped";
+                    TempSOToShipStat_GTT."Order Quantity invoiced" := SalesLine_LT."Quantity Invoiced";
 
-                TempSOToShipStat_GTT."Order Quantity not allocated" := TempSOToShipStat_GTT."Order Quantity Outstanding" -
-                                                                   TempSOToShipStat_GTT."Quantity in Whs.Shipm.";
+                    WhsShipLine_LT.Reset();
+                    WhsShipLine_LT.SetCurrentKey("Source Type", "Source Subtype", "Source No.", "Source Line No.");
+                    WhsShipLine_LT.SetRange("Source Type", 37);
+                    WhsShipLine_LT.SetRange("Source Subtype", 1);
+                    WhsShipLine_LT.SetRange("Source No.", SalesHeader_LT."No.");
+                    WhsShipLine_LT.CalcSums("Qty. Outstanding");
+                    TempSOToShipStat_GTT."Quantity in Whs.Shipm." := WhsShipLine_LT."Qty. Outstanding";
 
-                PackageLine_LT.Reset();
-                PackageLine_LT.SetCurrentKey("Source Type", "Source Subtype", "Source No.");
-                PackageLine_LT.SetRange("Source Type", 37);
-                PackageLine_LT.SetRange("Source Subtype", 1);
-                PackageLine_LT.SetRange("Source No.", SalesHeader_LT."No.");
-                PackageLine_LT.CalcSums(Quantity);
-                TempSOToShipStat_GTT."Quantity in Whs.Shipm. Packed" := PackageLine_LT.Quantity;
+                    TempSOToShipStat_GTT."Order Quantity not allocated" := TempSOToShipStat_GTT."Order Quantity Outstanding" -
+                                                                       TempSOToShipStat_GTT."Quantity in Whs.Shipm.";
 
-                TempSOToShipStat_GTT."Quantity in Whs.Shipm. To Pack" := TempSOToShipStat_GTT."Quantity in Whs.Shipm." -
-                                                                       TempSOToShipStat_GTT."Quantity in Whs.Shipm. Packed";
+                    PackageLine_LT.Reset();
+                    PackageLine_LT.SetCurrentKey("Source Type", "Source Subtype", "Source No.");
+                    PackageLine_LT.SetRange("Source Type", 37);
+                    PackageLine_LT.SetRange("Source Subtype", 1);
+                    PackageLine_LT.SetRange("Source No.", SalesHeader_LT."No.");
+                    PackageLine_LT.CalcSums(Quantity);
+                    TempSOToShipStat_GTT."Quantity in Whs.Shipm. Packed" := PackageLine_LT.Quantity;
 
-                TempSOToShipStat_GTT."Agent No." := SalesHeader_LT."BET FN Agent No";
-                TempSOToShipStat_GTT.Status := SalesHeader_LT.Status;
-                OnBeforeInsertTempSOToShipStat(SalesHeader_LT, SalesLine_LT, TempSOToShipStat_GTT, WhsShipLine_LT, PackageLine_LT);
-                TempSOToShipStat_GTT.Insert();
+                    TempSOToShipStat_GTT."Quantity in Whs.Shipm. To Pack" := TempSOToShipStat_GTT."Quantity in Whs.Shipm." -
+                                                                           TempSOToShipStat_GTT."Quantity in Whs.Shipm. Packed";
 
+                    TempSOToShipStat_GTT."Agent No." := SalesHeader_LT."BET FN Agent No";
+                    TempSOToShipStat_GTT.Status := SalesHeader_LT.Status;
+                    OnBeforeInsertTempSOToShipStat(SalesHeader_LT, SalesLine_LT, TempSOToShipStat_GTT, WhsShipLine_LT, PackageLine_LT);
+                    TempSOToShipStat_GTT.Insert();
+                end;
             until SalesHeader_LT.Next() = 0;
             f.Close();
         end;
@@ -444,6 +450,11 @@ page 5232548 "BET FN Sales Ords Shp Stats Ln"
     local procedure OnBeforeInsertTempSOToShipStat(var SalesHeader_LT: Record "Sales Header"; var SalesLine_LT: Record "Sales Line"; var TempSOToShipStat_GTT: Record "BET FN Sales Ords Shp Stats"; var WhsShipLine_LT: Record "Warehouse Shipment Line"; var PackageLine_LT: Record "BET FN Package Line")
     begin
 
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateLine(SalesHeader: Record "Sales Header"; var SlsOrdsToShipStats: Record "BET FN Sales Ords Shp Stats"; var TempSlsOrdsToShipStatsGlobal: Record "BET FN Sales Ords Shp Stats" temporary; var IsHandled: Boolean)
+    begin
     end;
 
     #endregion

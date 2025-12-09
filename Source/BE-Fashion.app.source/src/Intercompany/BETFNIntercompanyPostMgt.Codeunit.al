@@ -761,6 +761,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
             WarehouseReceiptLine.Reset();
             WarehouseReceiptLine.SetRange("No.", WarehouseReceiptHeader."No.");
             if WarehouseReceiptLine.FindFirst() then begin
+                this.OnBeforeRunBETFNWarehousePostRcptEx(HandledICInboxTrans, WarehouseReceiptLine, WarehouseReceiptHeader, SalesShipmentHeader, ICInboxTransaction_PT, ICPartner);
                 Clear(BETFNWarehousePostRcptEx);
                 BETFNWarehousePostRcptEx.Run(WarehouseReceiptLine);
             end;
@@ -1190,6 +1191,8 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         if TempSalesInvoiceLineT.Find('-') then begin
             AtLeastOneLineCreated := true;
 
+            BETFNIntercompanySetup.Get('');
+
             PurchaseLine.Reset();
             PurchaseLine.SetCurrentKey("Document No.", "Line No.", "Document Type");
             PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
@@ -1234,8 +1237,10 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
 
                 PurchaseLine."BET FN Posted Sales Doc No" := TempSalesInvoiceLineT."Document No.";
                 PurchaseLine."BET FN Posted Sales Doc Ln No" := TempSalesInvoiceLineT."Line No.";
-                if TempSalesInvoiceLineT."Shortcut Dimension 1 Code" <> '' then
-                    PurchaseLine.Validate("Shortcut Dimension 1 Code", TempSalesInvoiceLineT."Shortcut Dimension 1 Code");
+
+                if not BETFNIntercompanySetup."Do not override Dim1" then
+                    if TempSalesInvoiceLineT."Shortcut Dimension 1 Code" <> '' then
+                        PurchaseLine.Validate("Shortcut Dimension 1 Code", TempSalesInvoiceLineT."Shortcut Dimension 1 Code");
 
                 PurchaseLine.Modify();
                 // PurchaseLine.TestField("VAT %",TempSalesInvoiceLineT."VAT %");
@@ -1371,6 +1376,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         PurchaseLine: Record "Purchase Line";
         SourceGeneralLedgerSetup: Record "General Ledger Setup";
         GeneralLedgerSetup: Record "General Ledger Setup";
+        FnIntercompanySetup: Record "BET FN Intercompany Setup";
         BETFNSalesPostingFunctions: Codeunit "BET FN Sales Posting Functions";
         NextLineNo: Integer;
     begin
@@ -1457,7 +1463,8 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
             SalesHeader.Receive := true;
             SalesHeader.Invoice := false;
             Clear(BETFNSalesPostingFunctions);
-            BETFNSalesPostingFunctions.CallSalesPostWithSupressedCommit(SalesHeader);
+            if FnIntercompanySetup.Get('') and FnIntercompanySetup."Post Whse-Rcpt Return-Shipment" then
+                BETFNSalesPostingFunctions.CallSalesPostWithSupressedCommit(SalesHeader);
 
             OnAfterPostSalesReturnOrder(SalesHeader);
         end;
@@ -1638,6 +1645,9 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
             GLEntry.FindFirst();
 
             PurchaseHeader."BET FN Intercompany Transac No" := GLEntry."Transaction No.";
+
+            OnBeforeModifyCreatedPurchaseHeader_CreatePurchCrMemoFromInboxTrans(PurchaseHeader, SalesCrMemoHeader, ICInboxTransaction_PT);
+
             PurchaseHeader.Modify();
         end;
 
@@ -1714,7 +1724,8 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         if TempSalesCrMemoLineT.Find('-') then begin
             AtLeastOneLineCreated := true;
 
-            GeneralLedgerSetup.Get();
+            GeneralLedgerSetup.Get('');
+            BETFNIntercompanySetup.Get('');
 
             PurchaseLine.Reset();
             PurchaseLine.SetCurrentKey("Document No.", "Line No.", "Document Type");
@@ -1761,10 +1772,10 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                 PurchaseLine."BET FN Posted Sales Doc No" := TempSalesCrMemoLineT."Document No.";
                 PurchaseLine."BET FN Posted Sales Doc Ln No" := TempSalesCrMemoLineT."Line No.";
 
-                PurchaseLine."Shortcut Dimension 1 Code" := TempSalesCrMemoLineT."Shortcut Dimension 1 Code";
+                if not BETFNIntercompanySetup."Do not override Dim1" then
+                    if TempSalesCrMemoLineT."Shortcut Dimension 1 Code" <> '' then
+                        PurchaseLine.Validate("Shortcut Dimension 1 Code", TempSalesCrMemoLineT."Shortcut Dimension 1 Code");
 
-                if TempSalesCrMemoLineT."Shortcut Dimension 1 Code" <> '' then
-                    PurchaseLine.Validate("Shortcut Dimension 1 Code", TempSalesCrMemoLineT."Shortcut Dimension 1 Code");
                 PurchaseLine.Modify();
                 // PurchaseLine.TestField("VAT %",SalesCrMemoLineT."VAT %");
                 PurchaseLine.TestField("VAT Calculation Type", TempSalesCrMemoLineT."VAT Calculation Type");
@@ -3523,6 +3534,16 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeSalesLineCheckChange(var NewSalesLine_PT: Record "Sales Line"; var ChangedFieldNo_P: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifyCreatedPurchaseHeader_CreatePurchCrMemoFromInboxTrans(var PurchaseHeader: Record "Purchase Header"; SalesCrMemoHeader: Record "Sales Cr.Memo Header"; ICInboxTransaction_PT: Record "IC Inbox Transaction")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeRunBETFNWarehousePostRcptEx(var HandledICInboxTrans: Record "Handled IC Inbox Trans."; var WarehouseReceiptLine: Record "Warehouse Receipt Line"; WarehouseReceiptHeader: Record "Warehouse Receipt Header"; SalesShipmentHeader: Record "Sales Shipment Header"; ICInboxTransaction: Record "IC Inbox Transaction"; ICPartner: Record "IC Partner")
     begin
     end;
 
