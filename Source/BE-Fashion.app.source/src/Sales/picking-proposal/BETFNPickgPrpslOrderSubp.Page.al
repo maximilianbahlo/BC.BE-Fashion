@@ -178,6 +178,43 @@ page 5232720 "BET FN Pickg Prpsl Order Subp"
                 {
                     Editable = false;
                 }
+                field("No. of Colours"; Rec."No. of Colours")
+                {
+                    BlankZero = true;
+                    Editable = false;
+                    Visible = ThresholdFieldsVisible_G;
+                }
+                field("MinDeliveryAccuracyItem/Colour"; Rec."MinDeliveryAccuracyItem/Colour")
+                {
+                    BlankZero = true;
+                    Editable = false;
+                    Visible = ThresholdFieldsVisible_G;
+                }
+                field("No. of Colours 100 %"; Rec."No. of Colours 100 %")
+                {
+                    BlankZero = true;
+                    Editable = false;
+                    Visible = ThresholdFieldsVisible_G;
+                }
+                field("Qty. Allocate 100%"; Rec."Qty. Allocate 100%")
+                {
+                    BlankZero = true;
+                    Editable = false;
+                    Visible = ThresholdFieldsVisible_G;
+                }
+                field("No. of Colours Threshold Value"; Rec."No. of Colours Threshold Value")
+                {
+                    BlankZero = true;
+                    Editable = false;
+                    Visible = ThresholdFieldsVisible_G;
+                }
+
+                field("Qty. Allocate Threshold Value"; Rec."Qty. Allocate Threshold Value")
+                {
+                    BlankZero = true;
+                    Editable = false;
+                    Visible = ThresholdFieldsVisible_G;
+                }
             }
         }
     }
@@ -276,7 +313,8 @@ page 5232720 "BET FN Pickg Prpsl Order Subp"
         PickingProposalHeader_LT: Record "BET FN Picking Proposal Header";
     begin
         Allocable_G := 0;
-        if PickingProposalHeader_LT.Get(Rec."Document No.") then
+        ThresholdFieldsVisible_G := false;
+        if PickingProposalHeader_LT.Get(Rec."Document No.") then begin
             // statt:
             // if PickingProposalHeader_LT."Allocation sequence" =
             // PickingProposalHeader_LT."Allocation sequence"::"2"
@@ -289,6 +327,13 @@ page 5232720 "BET FN Pickg Prpsl Order Subp"
             // end;
             if Rec."Outstanding Amount (LCY)" <> 0 then
                 Allocable_G := Round(Rec."Allocable Amount (LCY)" * 10000 / Rec."Outstanding Amount (LCY)", 1);
+
+            ThresholdFieldsVisible_G := PickingProposalHeader_LT."Threshold Value" <> 0;
+            Rec.SetRange("Threshold Value Filter");
+            if PickingProposalHeader_LT."Threshold Value" > 0 then
+                Rec.SetFilter("Threshold Value Filter", '>=%1', PickingProposalHeader_LT."Threshold Value");
+            Rec.CalcFields("MinDeliveryAccuracyItem/Colour", "Qty. Allocate 100%", "Qty. Allocate Threshold Value");
+        end;
 
         NoOnFormat();
         SelltoCustomerNoOnFormat();
@@ -317,6 +362,7 @@ page 5232720 "BET FN Pickg Prpsl Order Subp"
         PreselectionSubActive_G: Boolean;
         SelltoCustomerNoEmphasize: Boolean;
         SelltoNameVisible: Boolean;
+        ThresholdFieldsVisible_G: Boolean;
         Allocable_G: Decimal;
 
     procedure GetSelectedLines(var PickingProposalPreselection_PT: Record "BET FN Picking Proposal Presel")

@@ -313,6 +313,60 @@ table 5232714 "BET FN Picking Proposal Header"
             Caption = 'Sales Order No. Filter';
             TableRelation = "Sales Header";
         }
+        field(221; "Threshold Value"; Decimal)
+        {
+            Caption = 'Threshold Value';
+            ToolTip = 'Specifies the Threshold Value.';
+            DecimalPlaces = 0 : 2;
+            MinValue = 0;
+            MaxValue = 100;
+            trigger OnValidate()
+            var
+                PickingProposalMgt: Codeunit "BET FN Picking Proposal Mgt";
+            begin
+                if "Threshold Value" = 0 then
+                    "Use Threshold Value" := false;
+                PickingProposalMgt.UpdateDeliveryAccuracyPerHeader(Rec);
+            end;
+        }
+        field(222; "Qty. Allocate 100%"; Decimal)
+        {
+            Caption = 'Qty. Allocate 100%';
+            ToolTip = 'Specifies the Quantity to Allocate 100%.';
+            Editable = false;
+            FieldClass = FlowField;
+            DecimalPlaces = 0 : 2;
+            CalcFormula = sum("BET FN Picking Proposal Line".Quantity where("Document No." = field("No."), "Delivery Accuracy Item/Colour" = const(100)));
+        }
+        field(223; "Qty. Allocate Threshold Value"; Decimal)
+        {
+            Caption = 'Qty. Allocate Threshold Value';
+            ToolTip = 'Specifies the Quantity to Allocate at the Threshold Value.';
+            Editable = false;
+            FieldClass = FlowField;
+            DecimalPlaces = 0 : 2;
+            CalcFormula = sum("BET FN Picking Proposal Line".Quantity where("Document No." = field("No."), "Delivery Accuracy Item/Colour" = field("Threshold Value Filter")));
+        }
+        field(224; "Threshold Value Filter"; Decimal)
+        {
+            Caption = 'Threshold Value Filter';
+            ToolTip = 'Specifies the Threshold Value Filter.';
+            MinValue = 0;
+            MaxValue = 100;
+            FieldClass = FlowFilter;
+        }
+        field(225; "Use Threshold Value"; Boolean)
+        {
+            Caption = 'Use Threshold Value';
+            ToolTip = 'Specifies whether to use the threshold value for filtering picking proposal lines. When enabled, only lines with a delivery accuracy equal to or greater than the threshold value will be considered for allocation.';
+            trigger OnValidate()
+            var
+                ThresholdValueRequiredErr: Label 'Threshold Value must be filled when Use Threshold Value is enabled.';
+            begin
+                if "Use Threshold Value" and ("Threshold Value" = 0) then
+                    Error(ThresholdValueRequiredErr);
+            end;
+        }
     }
 
     keys

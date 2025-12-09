@@ -324,6 +324,60 @@ table 5232718 "BET FN Picking Proposal Presel"
             Caption = 'Is Block Order';
             ToolTip = 'Specifies wheather the order is a block order.';
         }
+        field(210; "No. of Colours"; Decimal)
+        {
+            Caption = 'No. of Colours';
+            ToolTip = 'Specifies the No. of Colours.';
+            DecimalPlaces = 0 : 2;
+            Editable = false;
+        }
+        field(211; "No. of Colours 100 %"; Decimal)
+        {
+            Caption = 'No. of Colours 100 %';
+            ToolTip = 'Specifies the No. of Colours 100 %.';
+            DecimalPlaces = 0 : 2;
+            Editable = false;
+        }
+        field(212; "No. of Colours Threshold Value"; Decimal)
+        {
+            Caption = 'No. of Colours Threshold Value';
+            ToolTip = 'Specifies the No. of Colours Threshold Value.';
+            DecimalPlaces = 0 : 2;
+            Editable = false;
+        }
+        field(213; "MinDeliveryAccuracyItem/Colour"; Decimal)
+        {
+            Caption = 'Min. Delivery Accuracy Item/Colour';
+            CalcFormula = min("BET FN Picking Proposal Line"."Delivery Accuracy Item/Colour" where("Document No." = field("Document No."), "Source No." = field("No."), "Sell-to Customer No." = field("Sell-to Customer No."), "Ship-to Code" = field("Ship-to Code")));
+            FieldClass = FlowField;
+            Editable = false;
+            DecimalPlaces = 0 : 2;
+            ToolTip = 'Specifies the Delivery Accuracy Item/Colour.';
+        }
+        field(214; "Qty. Allocate 100%"; Decimal)
+        {
+            Caption = 'Qty. Allocate 100%';
+            CalcFormula = sum("BET FN Picking Proposal Line".Quantity where("Document No." = field("Document No."), "Source No." = field("No."), "Sell-to Customer No." = field("Sell-to Customer No."), "Ship-to Code" = field("Ship-to Code"), "Delivery Accuracy Item/Colour" = const(100)));
+            FieldClass = FlowField;
+            Editable = false;
+            DecimalPlaces = 0 : 2;
+            ToolTip = 'Specifies the Qty. Allocate 100%.';
+        }
+        field(215; "Qty. Allocate Threshold Value"; Decimal)
+        {
+            Caption = 'Qty. Allocate Threshold Value';
+            CalcFormula = sum("BET FN Picking Proposal Line".Quantity where("Document No." = field("Document No."), "Source No." = field("No."), "Sell-to Customer No." = field("Sell-to Customer No."), "Ship-to Code" = field("Ship-to Code"), "Delivery Accuracy Item/Colour" = field("Threshold Value Filter")));
+            FieldClass = FlowField;
+            Editable = false;
+            DecimalPlaces = 0 : 2;
+            ToolTip = 'Specifies the Qty. Allocate Threshold Value.';
+        }
+        field(217; "Threshold Value Filter"; Decimal)
+        {
+            Caption = 'Threshold Value Filter';
+            FieldClass = FlowFilter;
+            ToolTip = 'Specifies the Threshold Value Filter.';
+        }
     }
 
     keys

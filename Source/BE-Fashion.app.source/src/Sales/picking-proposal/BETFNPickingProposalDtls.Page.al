@@ -10,6 +10,7 @@ page 5232721 "BET FN Picking Proposal Dtls"
     ApplicationArea = All;
     Extensible = true;
 
+
     layout
     {
         area(Content)
@@ -44,11 +45,34 @@ page 5232721 "BET FN Picking Proposal Dtls"
                 BlankZero = true;
                 DecimalPlaces = 0 : 2;
             }
+            field("Qty. Allocate 100%"; Rec."Qty. Allocate 100%")
+            {
+                ToolTip = 'Specifies the value of the Qty. Allocate 100% field.', Comment = '%';
+            }
+            field("Qty. Allocate Threshold Value"; Rec."Qty. Allocate Threshold Value")
+            {
+                ToolTip = 'Specifies the value of the Qty. Allocate Threshold Value field.', Comment = '%';
+            }
         }
     }
 
     actions
     {
     }
+
+    trigger OnOpenPage()
+    begin
+        Rec.SetFilter("Threshold Value Filter", '>=%1', Rec."Threshold Value");
+    end;
+
+    trigger OnAfterGetRecord()
+    begin
+        Rec.SetFilter("Threshold Value Filter", '>=%1', Rec."Threshold Value");
+    end;
+
+    trigger OnAfterGetCurrRecord()
+    begin
+        Rec.CalcFields("Qty. Allocate Threshold Value", "Qty. Allocate 100%");
+    end;
 }
 

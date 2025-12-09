@@ -54,6 +54,21 @@ page 5232717 "BET FN Picking Proposal"
                 {
                     LookupPageId = "User Lookup";
                 }
+                field("Threshold Value"; Rec."Threshold Value")
+                {
+                    BlankZero = true;
+
+                    trigger OnValidate()
+                    begin
+                        Rec.SetFilter("Threshold Value Filter", '>=%1', Rec."Threshold Value");
+                        Rec.CalcFields("Qty. Allocate 100%", "Qty. Allocate Threshold Value");
+                        CurrPage.Update(false);
+                    end;
+                }
+                field("Use Threshold Value"; Rec."Use Threshold Value")
+                {
+                    Editable = UseThresholdValueEditable_G;
+                }
                 field(Status; Rec.Status)
                 {
                 }
@@ -63,12 +78,14 @@ page 5232717 "BET FN Picking Proposal"
                 SubPageLink = "Document No." = field("No.");
                 SubPageView = sorting("Document No.");
                 Visible = CustOrderVisible_G;
+                UpdatePropagation = Both;
             }
             part(PickingProposalOrderSub; "BET FN Pickg Prpsl Order Subp")
             {
                 SubPageLink = "Document No." = field("No.");
                 SubPageView = sorting("Document No.");
                 Visible = OrderVisible_G;
+                UpdatePropagation = Both;
             }
             group(Information)
             {
@@ -114,6 +131,28 @@ page 5232717 "BET FN Picking Proposal"
                     RunObject = page "BET FN Picking Proposal Stats";
                     RunPageLink = "No." = field("No.");
                     ShortcutKey = 'F7';
+                }
+                action("Item Statistics")
+                {
+                    Caption = 'Item Picking Statistic';
+                    ToolTip = 'Show item statistics for the picking proposal';
+                    Image = ItemAvailability;
+
+                    trigger OnAction()
+                    begin
+                        ShowItemStatistics();
+                    end;
+                }
+                action("Item Colour Statistics")
+                {
+                    Caption = 'Item Colour Picking Statistic';
+                    ToolTip = 'Show item colour statistics for the picking proposal';
+                    Image = ItemVariant;
+
+                    trigger OnAction()
+                    begin
+                        ShowItemColourStatistics();
+                    end;
                 }
                 separator(Action1140032)
                 {
@@ -218,6 +257,12 @@ page 5232717 "BET FN Picking Proposal"
                 actionref(Statistics_Promoted; Statistics)
                 {
                 }
+                actionref("Item Statistics_Promoted"; "Item Statistics")
+                {
+                }
+                actionref("Item Colour Statistics_Promoted"; "Item Colour Statistics")
+                {
+                }
                 actionref("Whse. Shipments_Promoted"; "Whse. Shipments")
                 {
                 }
@@ -248,6 +293,7 @@ page 5232717 "BET FN Picking Proposal"
         CustOrderVisible_G: Boolean;
         OrderVisible_G: Boolean;
         StatusOpenEditable_G: Boolean;
+        UseThresholdValueEditable_G: Boolean;
 
     procedure SetupForm()
     begin
@@ -257,6 +303,8 @@ page 5232717 "BET FN Picking Proposal"
             AllocationSequenceEditable_G := true
         else
             AllocationSequenceEditable_G := false;
+
+        UseThresholdValueEditable_G := Rec."Threshold Value" <> 0;
     end;
 
     procedure SetVisibleSubform()
@@ -273,6 +321,24 @@ page 5232717 "BET FN Picking Proposal"
                     OrderVisible_G := true;
                 end;
         end;
+    end;
+
+    local procedure ShowItemStatistics()
+    var
+        TempBETFNPickStatisticsBuf: Record "BET FN Pick Statistics Buf" temporary;
+        PickingProposalMgt: Codeunit "BET FN Picking Proposal Mgt";
+    begin
+        PickingProposalMgt.FillItemPickingStatistic(TempBETFNPickStatisticsBuf, Rec, false);
+        Page.RunModal(Page::"BET FN Pick Statistics Buf", TempBETFNPickStatisticsBuf);
+    end;
+
+    local procedure ShowItemColourStatistics()
+    var
+        TempBETFNPickStatisticsBuf: Record "BET FN Pick Statistics Buf" temporary;
+        PickingProposalMgt: Codeunit "BET FN Picking Proposal Mgt";
+    begin
+        PickingProposalMgt.FillItemPickingStatistic(TempBETFNPickStatisticsBuf, Rec, true);
+        Page.RunModal(Page::"BET FN Pick Statistics Buf", TempBETFNPickStatisticsBuf);
     end;
 
     [IntegrationEvent(false, false)]

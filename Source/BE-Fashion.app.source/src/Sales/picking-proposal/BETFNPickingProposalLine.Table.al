@@ -332,6 +332,14 @@ table 5232715 "BET FN Picking Proposal Line"
             Caption = 'Customer Block Reason Code';
             TableRelation = "BET FN Customer Block Reason";
         }
+        field(110; "Delivery Accuracy Item/Colour"; Decimal)
+        {
+            Caption = 'Delivery Accuracy Item/Colour/SR';
+            DecimalPlaces = 0 : 2;
+            ToolTip = 'Specifies the Delivery Accuracy Item/Colour/SR.';
+            MinValue = 0;
+            MaxValue = 100;
+        }
         field(1000; "To Delete"; Boolean)
         {
             Caption = 'To Delete';

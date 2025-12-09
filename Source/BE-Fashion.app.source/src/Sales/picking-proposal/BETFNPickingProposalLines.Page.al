@@ -12,6 +12,7 @@ page 5232714 "BET FN Picking Proposal Lines"
     PageType = List;
     SourceTable = "BET FN Picking Proposal Line";
     Extensible = true;
+    Permissions = tabledata "BET FN Picking Proposal Header" = r;
 
     layout
     {
@@ -196,8 +197,15 @@ page 5232714 "BET FN Picking Proposal Lines"
                 {
                     Editable = false;
                 }
+                field("Delivery Accuracy Item/Colour"; Rec."Delivery Accuracy Item/Colour")
+                {
+                    BlankZero = true;
+                    Editable = false;
+                    Visible = ThresholdFieldsVisible_G;
+                }
             }
         }
+
         area(FactBoxes)
         {
             part(Control5079234; "BET FN Pickg Prpsl Line FactB")
@@ -207,7 +215,6 @@ page 5232714 "BET FN Picking Proposal Lines"
             }
         }
     }
-
     actions
     {
         area(Navigation)
@@ -238,5 +245,17 @@ page 5232714 "BET FN Picking Proposal Lines"
             }
         }
     }
+
+    trigger OnAfterGetRecord()
+    var
+        PickingProposalHeader_LT: Record "BET FN Picking Proposal Header";
+    begin
+        ThresholdFieldsVisible_G := false;
+        if PickingProposalHeader_LT.Get(Rec."Document No.") then
+            ThresholdFieldsVisible_G := PickingProposalHeader_LT."Threshold Value" <> 0;
+    end;
+
+    var
+        ThresholdFieldsVisible_G: Boolean;
 }
 

@@ -485,6 +485,9 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         end else
             UpdateIterations_L := 100;
 
+        if PickingProposalHeader_PT."Use Threshold Value" then
+            PickingProposalLine_LT.SetFilter("Delivery Accuracy Item/Colour", '>=%1', PickingProposalHeader_PT."Threshold Value");
+
         PickingProposalLine_LT.SetRange("To Process", true);
         PickingProposalLine_LT.SetFilter(Quantity, '<>%1', 0);
         OnCreateWhseShipmentsOnBeforeFindPickPropLines(PickingProposalLine_LT, PickingProposalHeader_PT, PickingProposalAggregation_PT);
@@ -1520,6 +1523,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
 
                     //Menge/Wert zugeteilt auf Zeile Vorauswahl schreiben
                     CalculateAllocationSumFields(PickingProposalPreselection_LT);
+                    CalculateDeliveryAccuracy(PickingProposalPreselection_LT, PickingProposalHeader_PT);
                     PickingProposalPreselection_LT.Allocated := true;
                     PickingProposalPreselection_LT.Modify();
                     OnAfterModifyPickPropPreselection_StartAllocationWithPreselect(PickingProposalHeader_PT, PickingProposalPreselection_LT);
@@ -2327,6 +2331,172 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
             exit(QuantityAvailable_L);
 
     end;
+
+    /// <summary>
+    /// Fill Item Picking Statistic temporary buffer with unique items or item/colour combinations from picking proposal
+    /// </summary>
+    /// <param name="ItemVariantStatsBuf_PT">Temporary buffer to fill with statistics</param>
+    /// <param name="DocumentNo_P">Document number of the picking proposal</param>
+    /// <param name="IncludeColour_P">If true, includes colour in grouping; if false, groups only by item</param>
+    procedure FillItemPickingStatistic(var TempBETFNItemVariantStatsBuf: Record "BET FN Pick Statistics Buf" temporary; PickingProposalHeader: Record "BET FN Picking Proposal Header"; IncludeColour_P: Boolean)
+    var
+        PickingProposalLine: Record "BET FN Picking Proposal Line";
+        PickingProposalLineCalc: Record "BET FN Picking Proposal Line";
+        DialogMgt: Codeunit "BET FN Dialog Mgt";
+        ColourCode: Code[35];
+        FillingStatisticsLbl: Label 'Filling item statistics...';
+        FillingItemColourStatisticsLbl: Label 'Filling item colour statistics...';
+    begin
+        TempBETFNItemVariantStatsBuf.Reset();
+        TempBETFNItemVariantStatsBuf.DeleteAll();
+
+        Clear(DialogMgt);
+        if IncludeColour_P then
+            DialogMgt.OpenDialog(100, FillingItemColourStatisticsLbl)
+        else
+            DialogMgt.OpenDialog(100, FillingStatisticsLbl);
+
+        PickingProposalLine.Reset();
+        if IncludeColour_P then
+            PickingProposalLine.SetCurrentKey("Document No.", "Item No.", "Colour Code")
+        else
+            PickingProposalLine.SetCurrentKey("Document No.", "Item No.");
+        PickingProposalLine.SetRange("Document No.", PickingProposalHeader."No.");
+        if PickingProposalLine.FindSet() then
+            repeat
+                if IncludeColour_P then
+                    ColourCode := PickingProposalLine."Colour Code"
+                else
+                    ColourCode := '';
+
+                if not TempBETFNItemVariantStatsBuf.Get(PickingProposalLine."Item No.", ColourCode, PickingProposalLine."Size Run Code", PickingProposalLine."Document No.") then begin
+                    TempBETFNItemVariantStatsBuf.Init();
+                    TempBETFNItemVariantStatsBuf."Document No." := PickingProposalLine."Document No.";
+                    TempBETFNItemVariantStatsBuf."Item No." := PickingProposalLine."Item No.";
+                    TempBETFNItemVariantStatsBuf."Colour Code" := ColourCode;
+                    TempBETFNItemVariantStatsBuf."Size Run Code" := PickingProposalLine."Size Run Code";
+                    TempBETFNItemVariantStatsBuf."Threshold Value" := PickingProposalHeader."Threshold Value";
+
+                    // Calculate sums directly from Picking Proposal Lines
+                    PickingProposalLineCalc.Reset();
+                    PickingProposalLineCalc.SetRange("Document No.", PickingProposalHeader."No.");
+                    PickingProposalLineCalc.SetRange("Item No.", PickingProposalLine."Item No.");
+                    PickingProposalLineCalc.SetRange("Size Run Code", PickingProposalLine."Size Run Code");
+                    if ColourCode <> '' then
+                        PickingProposalLineCalc.SetRange("Colour Code", ColourCode);
+
+                    if PickingProposalLineCalc.FindSet() then
+                        repeat
+                            TempBETFNItemVariantStatsBuf."Qty. Order" += PickingProposalLineCalc.Quantity;
+                            TempBETFNItemVariantStatsBuf."Qty. Whse. Shipment" += PickingProposalLineCalc."Outst. Qty. in Whse. Shipment";
+                            TempBETFNItemVariantStatsBuf."Qty. Allocated" += PickingProposalLineCalc.Quantity;
+                            TempBETFNItemVariantStatsBuf."Qty. Not Allocated" += PickingProposalLineCalc."Qty. not allocated";
+                            if PickingProposalLineCalc."Delivery Accuracy Item/Colour" = 100 then
+                                TempBETFNItemVariantStatsBuf."Qty. Allocate 100%" += PickingProposalLineCalc.Quantity;
+                            if PickingProposalLineCalc."Delivery Accuracy Item/Colour" >= PickingProposalHeader."Threshold Value" then
+                                TempBETFNItemVariantStatsBuf."Qty. Allocate Threshold Value" += PickingProposalLineCalc.Quantity;
+                        until PickingProposalLineCalc.Next() = 0;
+
+                    TempBETFNItemVariantStatsBuf.Insert();
+                end;
+                DialogMgt.UpdateDialog(0);
+            until PickingProposalLine.Next() = 0;
+
+        DialogMgt.CloseDialog();
+    end;
+
+    /// <summary>
+    /// Calculate Delivery Accuracy per Item/Colour/Size Run
+    /// </summary>
+    local procedure CalculateDeliveryAccuracyItemColour(PickingProposalLine_PT: Record "BET FN Picking Proposal Line")
+    var
+        PickingProposalLine_LT: Record "BET FN Picking Proposal Line";
+        DeliveryAccuracyItemColour_L: Decimal;
+    begin
+        PickingProposalLine_LT.Reset();
+        PickingProposalLine_LT.SetRange("Document No.", PickingProposalLine_PT."Document No.");
+        PickingProposalLine_LT.SetRange("Source Type", PickingProposalLine_PT."Source Type");
+        PickingProposalLine_LT.SetRange("Source Subtype", PickingProposalLine_PT."Source Subtype");
+        PickingProposalLine_LT.SetRange("Source No.", PickingProposalLine_PT."Source No.");
+        PickingProposalLine_LT.SetRange("Source Document", PickingProposalLine_PT."Source Document");
+        PickingProposalLine_LT.SetRange("Ship-to Code", PickingProposalLine_PT."Ship-to Code");
+        PickingProposalLine_LT.SetRange("Item No.", PickingProposalLine_PT."Item No.");
+        PickingProposalLine_LT.SetRange("Colour Code", PickingProposalLine_PT."Colour Code");
+        PickingProposalLine_LT.SetRange("Size Run Code", PickingProposalLine_PT."Size Run Code");
+        if PickingProposalLine_LT.IsEmpty() then
+            exit;
+
+        PickingProposalLine_LT.CalcSums("Source Quantity", Quantity);
+        if PickingProposalLine_LT."Source Quantity" <> 0 then
+            DeliveryAccuracyItemColour_L := PickingProposalLine_LT.Quantity * 100 / PickingProposalLine_LT."Source Quantity";
+        PickingProposalLine_LT.ModifyAll("Delivery Accuracy Item/Colour", DeliveryAccuracyItemColour_L);
+    end;
+
+    /// <summary>
+    /// Calculate Delivery Accuracy and No. of Colours for Preselection
+    /// </summary>
+    local procedure CalculateDeliveryAccuracy(var PickingProposalPreselection_PT: Record "BET FN Picking Proposal Presel"; BETFNPickingProposalHeader: Record "BET FN Picking Proposal Header")
+    var
+
+        PickingProposalLine_LT: Record "BET FN Picking Proposal Line";
+        PickingProposalLine2_LT: Record "BET FN Picking Proposal Line";
+        TempPickStatisticsBuf: Record "BET FN Pick Statistics Buf" temporary;
+    begin
+        PickingProposalLine_LT.Reset();
+        PickingProposalLine_LT.SetRange("Document No.", PickingProposalPreselection_PT."Document No.");
+        PickingProposalLine_LT.SetRange("Source No.", PickingProposalPreselection_PT."No.");
+        PickingProposalLine_LT.SetRange("Ship-to Code", PickingProposalPreselection_PT."Ship-to Code");
+        if PickingProposalLine_LT.IsEmpty() then
+            exit;
+
+        PickingProposalLine_LT.FindSet(true);
+        repeat
+            if not TempPickStatisticsBuf.Get(PickingProposalLine_LT."Item No.", PickingProposalLine_LT."Colour Code", PickingProposalLine_LT."Size Run Code", PickingProposalLine_LT."Document No.") then begin
+                CalculateDeliveryAccuracyItemColour(PickingProposalLine_LT);
+                PickingProposalLine2_LT.Get(PickingProposalLine_LT."Document No.", PickingProposalLine_LT."Line No.");
+                TempPickStatisticsBuf.Init();
+                TempPickStatisticsBuf."Item No." := PickingProposalLine2_LT."Item No.";
+                TempPickStatisticsBuf."Colour Code" := PickingProposalLine2_LT."Colour Code";
+                TempPickStatisticsBuf."Size Run Code" := PickingProposalLine2_LT."Size Run Code";
+                TempPickStatisticsBuf."Document No." := PickingProposalLine2_LT."Document No.";
+                TempPickStatisticsBuf."Temp. Quantity" := PickingProposalLine2_LT."Delivery Accuracy Item/Colour";
+                TempPickStatisticsBuf.Insert();
+            end;
+        until PickingProposalLine_LT.Next() = 0;
+
+
+        TempPickStatisticsBuf.Reset();
+        PickingProposalPreselection_PT."No. of Colours" := TempPickStatisticsBuf.Count();
+
+        TempPickStatisticsBuf.SetRange("Temp. Quantity", 100); //100%
+        PickingProposalPreselection_PT."No. of Colours 100 %" := TempPickStatisticsBuf.Count();
+
+        TempPickStatisticsBuf.SetFilter("Temp. Quantity", '>=%1', BETFNPickingProposalHeader."Threshold Value");
+        PickingProposalPreselection_PT."No. of Colours Threshold Value" := TempPickStatisticsBuf.Count();
+        PickingProposalPreselection_PT.Modify();
+    end;
+
+    /// <summary>
+    /// Update Delivery Accuracy for all preselection lines per Header
+    /// </summary>
+    procedure UpdateDeliveryAccuracyPerHeader(PickingProposalHeader_PT: Record "BET FN Picking Proposal Header")
+    var
+        PickingProposalPreselection_LT: Record "BET FN Picking Proposal Presel";
+    begin
+        PickingProposalPreselection_LT.Reset();
+        PickingProposalPreselection_LT.SetCurrentKey("Document No.", "Line Type", "Sell-to Customer No.", "Fixed Shipment Date", "Ship-to Code");
+        PickingProposalPreselection_LT.SetRange("Document No.", PickingProposalHeader_PT."No.");
+        PickingProposalPreselection_LT.SetRange("Line Type", PickingProposalPreselection_LT."Line Type"::"Sales Order");
+        PickingProposalPreselection_LT.SetRange(Allocated, true);
+        PickingProposalPreselection_LT.SetRange("Block Allocation", false);
+        PickingProposalPreselection_LT.SetFilter("Allocable Quantity", '>%1', 0);
+
+        if PickingProposalPreselection_LT.FindSet() then
+            repeat
+                CalculateDeliveryAccuracy(PickingProposalPreselection_LT, PickingProposalHeader_PT);
+            until PickingProposalPreselection_LT.Next() = 0;
+    end;
+
 
     [IntegrationEvent(false, false)]
     local procedure OnCreatePreselectionOrderOnBeforePickingPropPreselectionInsert(var BETFNPickingProposalPresel: Record "BET FN Picking Proposal Presel"; var SalesHeader: Record "Sales Header")
