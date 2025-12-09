@@ -413,7 +413,9 @@ page 5079310 "BET FN Item Distribution"
         DistribLinePurch_LT.SetRange("Item No.", Rec."Item No.");
         DistribLinePurch_LT.SetRange(Colour, Rec.Colour);
         if DistribLinePurch_LT.Find('-') then
-            CurrPage.DistribSubform.Page.ShowSize(DistribLinePurch_LT);
+            CurrPage.DistribSubform.Page.ShowSize(DistribLinePurch_LT)
+        else
+            CurrPage.DistribSubform.Page.ShowSize(DistribLinePurch_LT); // open page with empty size line
 
         CurrPage.DistribSubform.Page.SetColumnVisible(Rec."Distribution Option");
 

@@ -12,6 +12,9 @@ codeunit 5079429 "BET FN Caption Mgt Funcs"
                       tabledata "General Ledger Setup" = r,
                       tabledata Dimension = r;
 
+    var
+        BETFNSizeCaptionLbl: Label 'BETFNSize,', Locked = true;
+
     procedure GetCaptionFromCaptionArea(CaptionArea: Text; CaptionExpr: Text; Language: Integer; var Caption: Text; var Resolved: Boolean)
     begin
         case CaptionArea of
@@ -25,9 +28,11 @@ codeunit 5079429 "BET FN Caption Mgt Funcs"
                 Caption := GetPlanningIndexAndTran(CaptionExpr);
             '5079200':
                 Caption := DimCaptionClassTranslate(Language, CaptionExpr);
+            'BETFNSize':
+                Caption := GetSizeCaption(CaptionExpr);
         end;
 
-        if CaptionArea in ['10', '11', '12', '13', '5079200'] then
+        if CaptionArea in ['10', '11', '12', '13', '5079200', 'BETFNSize'] then
             Resolved := true;
     end;
 
@@ -571,6 +576,37 @@ codeunit 5079429 "BET FN Caption Mgt Funcs"
         end;
 
         exit(DimOptionalParam_P);
+    end;
+
+    local procedure GetSizeCaption(CaptionExpr: Text): Text
+    begin
+        exit(CaptionExpr.Replace(BETFNSizeCaptionLbl, ''));
+    end;
+
+    internal procedure GetSizeCaptionList(Variant: Variant; StartFieldNo: Integer; EndFieldNo: Integer; SizeCaptionList: List of [Text]): Boolean
+    var
+        DataTypeManagement: Codeunit "Data Type Management";
+        RecordRef: RecordRef;
+        FieldRef: FieldRef;
+        i: Integer;
+        ListEntry: Text;
+    begin
+        if not DataTypeManagement.GetRecordRef(Variant, RecordRef) then
+            for i := StartFieldNo to EndFieldNo do begin
+                SizeCaptionList.Add('');
+                exit(false);
+            end;
+
+        for i := StartFieldNo to EndFieldNo do begin
+            FieldRef := RecordRef.Field(i);
+            if Format(FieldRef.Value()) <> '' then
+                ListEntry := BETFNSizeCaptionLbl + Format(FieldRef.Value())
+            else
+                ListEntry := BETFNSizeCaptionLbl + ' ';
+
+            SizeCaptionList.Add(ListEntry);
+        end;
+        exit(true);
     end;
 }
 

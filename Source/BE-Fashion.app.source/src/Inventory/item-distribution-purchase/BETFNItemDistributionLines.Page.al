@@ -133,7 +133,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Field 1"; Rec."Field 1")
                 {
-                    CaptionClass = GetCaptionClassValue(1);
+                    CaptionClass = SizeCaptionList.Get(1);
                     Editable = Field1Editable_G;
                     Style = Strong;
                     StyleExpr = FieldEmphasize_G;
@@ -142,7 +142,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Field 2"; Rec."Field 2")
                 {
-                    CaptionClass = GetCaptionClassValue(2);
+                    CaptionClass = SizeCaptionList.Get(2);
                     Editable = Field2Editable_G;
                     Style = Strong;
                     StyleExpr = FieldEmphasize_G;
@@ -151,7 +151,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Field 3"; Rec."Field 3")
                 {
-                    CaptionClass = GetCaptionClassValue(3);
+                    CaptionClass = SizeCaptionList.Get(3);
                     Editable = Field3Editable_G;
                     Style = Strong;
                     StyleExpr = FieldEmphasize_G;
@@ -160,7 +160,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Field 4"; Rec."Field 4")
                 {
-                    CaptionClass = GetCaptionClassValue(4);
+                    CaptionClass = SizeCaptionList.Get(4);
                     Editable = Field4Editable_G;
                     Style = Strong;
                     StyleExpr = FieldEmphasize_G;
@@ -169,7 +169,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Field 5"; Rec."Field 5")
                 {
-                    CaptionClass = GetCaptionClassValue(5);
+                    CaptionClass = SizeCaptionList.Get(5);
                     Editable = Field5Editable_G;
                     Style = Strong;
                     StyleExpr = FieldEmphasize_G;
@@ -178,7 +178,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Field 6"; Rec."Field 6")
                 {
-                    CaptionClass = GetCaptionClassValue(6);
+                    CaptionClass = SizeCaptionList.Get(6);
                     Editable = Field6Editable_G;
                     Style = Strong;
                     StyleExpr = FieldEmphasize_G;
@@ -187,7 +187,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Field 7"; Rec."Field 7")
                 {
-                    CaptionClass = GetCaptionClassValue(7);
+                    CaptionClass = SizeCaptionList.Get(7);
                     Editable = Field7Editable_G;
                     Style = Strong;
                     StyleExpr = FieldEmphasize_G;
@@ -196,7 +196,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Field 8"; Rec."Field 8")
                 {
-                    CaptionClass = GetCaptionClassValue(8);
+                    CaptionClass = SizeCaptionList.Get(8);
                     Editable = Field8Editable_G;
                     Style = Strong;
                     StyleExpr = FieldEmphasize_G;
@@ -205,7 +205,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Field 9"; Rec."Field 9")
                 {
-                    CaptionClass = GetCaptionClassValue(9);
+                    CaptionClass = SizeCaptionList.Get(9);
                     Editable = Field9Editable_G;
                     Style = Strong;
                     StyleExpr = FieldEmphasize_G;
@@ -214,7 +214,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Field 10"; Rec."Field 10")
                 {
-                    CaptionClass = GetCaptionClassValue(10);
+                    CaptionClass = SizeCaptionList.Get(10);
                     Editable = Field10Editable_G;
                     Style = Strong;
                     StyleExpr = FieldEmphasize_G;
@@ -223,7 +223,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Field 11"; Rec."Field 11")
                 {
-                    CaptionClass = GetCaptionClassValue(11);
+                    CaptionClass = SizeCaptionList.Get(11);
                     Editable = Field11Editable_G;
                     Style = Strong;
                     StyleExpr = FieldEmphasize_G;
@@ -232,7 +232,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Field 12"; Rec."Field 12")
                 {
-                    CaptionClass = GetCaptionClassValue(12);
+                    CaptionClass = SizeCaptionList.Get(12);
                     Editable = Field12Editable_G;
                     Style = Strong;
                     StyleExpr = FieldEmphasize_G;
@@ -241,7 +241,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Field 13"; Rec."Field 13")
                 {
-                    CaptionClass = GetCaptionClassValue(13);
+                    CaptionClass = SizeCaptionList.Get(13);
                     Editable = Field13Editable_G;
                     Style = Strong;
                     StyleExpr = FieldEmphasize_G;
@@ -250,7 +250,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Field 14"; Rec."Field 14")
                 {
-                    CaptionClass = GetCaptionClassValue(14);
+                    CaptionClass = SizeCaptionList.Get(14);
                     Editable = Field14Editable_G;
                     Style = Strong;
                     StyleExpr = FieldEmphasize_G;
@@ -259,7 +259,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Field 15"; Rec."Field 15")
                 {
-                    CaptionClass = GetCaptionClassValue(15);
+                    CaptionClass = SizeCaptionList.Get(15);
                     Editable = Field15Editable_G;
                     Style = Strong;
                     StyleExpr = FieldEmphasize_G;
@@ -268,7 +268,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Field 16"; Rec."Field 16")
                 {
-                    CaptionClass = GetCaptionClassValue(16);
+                    CaptionClass = SizeCaptionList.Get(16);
                     Editable = Field16Editable_G;
                     Style = Strong;
                     StyleExpr = FieldEmphasize_G;
@@ -277,7 +277,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Field 17"; Rec."Field 17")
                 {
-                    CaptionClass = GetCaptionClassValue(17);
+                    CaptionClass = SizeCaptionList.Get(17);
                     Editable = Field17Editable_G;
                     Style = Strong;
                     StyleExpr = FieldEmphasize_G;
@@ -286,7 +286,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Field 18"; Rec."Field 18")
                 {
-                    CaptionClass = GetCaptionClassValue(18);
+                    CaptionClass = SizeCaptionList.Get(18);
                     Editable = Field18Editable_G;
                     Style = Strong;
                     StyleExpr = FieldEmphasize_G;
@@ -295,7 +295,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Field 19"; Rec."Field 19")
                 {
-                    CaptionClass = GetCaptionClassValue(19);
+                    CaptionClass = SizeCaptionList.Get(19);
                     Editable = Field19Editable_G;
                     Style = Strong;
                     StyleExpr = FieldEmphasize_G;
@@ -304,7 +304,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Field 20"; Rec."Field 20")
                 {
-                    CaptionClass = GetCaptionClassValue(20);
+                    CaptionClass = SizeCaptionList.Get(20);
                     Editable = Field20Editable_G;
                     Style = Strong;
                     StyleExpr = FieldEmphasize_G;
@@ -313,7 +313,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Field 21"; Rec."Field 21")
                 {
-                    CaptionClass = GetCaptionClassValue(21);
+                    CaptionClass = SizeCaptionList.Get(21);
                     Editable = Field21Editable_G;
                     Style = Strong;
                     StyleExpr = FieldEmphasize_G;
@@ -322,7 +322,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Field 22"; Rec."Field 22")
                 {
-                    CaptionClass = GetCaptionClassValue(22);
+                    CaptionClass = SizeCaptionList.Get(22);
                     Editable = Field22Editable_G;
                     Style = Strong;
                     StyleExpr = FieldEmphasize_G;
@@ -331,7 +331,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Field 23"; Rec."Field 23")
                 {
-                    CaptionClass = GetCaptionClassValue(23);
+                    CaptionClass = SizeCaptionList.Get(23);
                     Editable = Field23Editable_G;
                     Style = Strong;
                     StyleExpr = FieldEmphasize_G;
@@ -340,7 +340,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Field 24"; Rec."Field 24")
                 {
-                    CaptionClass = GetCaptionClassValue(24);
+                    CaptionClass = SizeCaptionList.Get(24);
                     Editable = Field24Editable_G;
                     Style = Strong;
                     StyleExpr = FieldEmphasize_G;
@@ -349,7 +349,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Field 25"; Rec."Field 25")
                 {
-                    CaptionClass = GetCaptionClassValue(25);
+                    CaptionClass = SizeCaptionList.Get(25);
                     Editable = Field25Editable_G;
                     Style = Strong;
                     StyleExpr = FieldEmphasize_G;
@@ -358,7 +358,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Field 26"; Rec."Field 26")
                 {
-                    CaptionClass = GetCaptionClassValue(26);
+                    CaptionClass = SizeCaptionList.Get(26);
                     Editable = Field26Editable_G;
                     Style = Strong;
                     StyleExpr = FieldEmphasize_G;
@@ -367,7 +367,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Field 27"; Rec."Field 27")
                 {
-                    CaptionClass = GetCaptionClassValue(27);
+                    CaptionClass = SizeCaptionList.Get(27);
                     Editable = Field27Editable_G;
                     Style = Strong;
                     StyleExpr = FieldEmphasize_G;
@@ -376,7 +376,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Field 28"; Rec."Field 28")
                 {
-                    CaptionClass = GetCaptionClassValue(28);
+                    CaptionClass = SizeCaptionList.Get(28);
                     Editable = Field28Editable_G;
                     Style = Strong;
                     StyleExpr = FieldEmphasize_G;
@@ -385,7 +385,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Field 29"; Rec."Field 29")
                 {
-                    CaptionClass = GetCaptionClassValue(29);
+                    CaptionClass = SizeCaptionList.Get(29);
                     Editable = Field29Editable_G;
                     Style = Strong;
                     StyleExpr = FieldEmphasize_G;
@@ -394,7 +394,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Field 30"; Rec."Field 30")
                 {
-                    CaptionClass = GetCaptionClassValue(30);
+                    CaptionClass = SizeCaptionList.Get(30);
                     Editable = Field30Editable_G;
                     Style = Strong;
                     StyleExpr = FieldEmphasize_G;
@@ -403,7 +403,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Field 31"; Rec."Field 31")
                 {
-                    CaptionClass = GetCaptionClassValue(31);
+                    CaptionClass = SizeCaptionList.Get(31);
                     Editable = Field31Editable_G;
                     Style = Strong;
                     StyleExpr = FieldEmphasize_G;
@@ -412,7 +412,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Field 32"; Rec."Field 32")
                 {
-                    CaptionClass = GetCaptionClassValue(32);
+                    CaptionClass = SizeCaptionList.Get(32);
                     Editable = Field32Editable_G;
                     Style = Strong;
                     StyleExpr = FieldEmphasize_G;
@@ -421,7 +421,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Field 33"; Rec."Field 33")
                 {
-                    CaptionClass = GetCaptionClassValue(33);
+                    CaptionClass = SizeCaptionList.Get(33);
                     Editable = Field33Editable_G;
                     Style = Strong;
                     StyleExpr = FieldEmphasize_G;
@@ -430,7 +430,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Field 34"; Rec."Field 34")
                 {
-                    CaptionClass = GetCaptionClassValue(34);
+                    CaptionClass = SizeCaptionList.Get(34);
                     Editable = Field34Editable_G;
                     Style = Strong;
                     StyleExpr = FieldEmphasize_G;
@@ -439,7 +439,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Field 35"; Rec."Field 35")
                 {
-                    CaptionClass = GetCaptionClassValue(35);
+                    CaptionClass = SizeCaptionList.Get(35);
                     Editable = Field35Editable_G;
                     Style = Strong;
                     StyleExpr = FieldEmphasize_G;
@@ -448,7 +448,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Field 36"; Rec."Field 36")
                 {
-                    CaptionClass = GetCaptionClassValue(36);
+                    CaptionClass = SizeCaptionList.Get(36);
                     Editable = Field36Editable_G;
                     Style = Strong;
                     StyleExpr = FieldEmphasize_G;
@@ -457,7 +457,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Field 37"; Rec."Field 37")
                 {
-                    CaptionClass = GetCaptionClassValue(37);
+                    CaptionClass = SizeCaptionList.Get(37);
                     Editable = Field37Editable_G;
                     Style = Strong;
                     StyleExpr = FieldEmphasize_G;
@@ -466,7 +466,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Field 38"; Rec."Field 38")
                 {
-                    CaptionClass = GetCaptionClassValue(38);
+                    CaptionClass = SizeCaptionList.Get(38);
                     Editable = Field38Editable_G;
                     Style = Strong;
                     StyleExpr = FieldEmphasize_G;
@@ -475,7 +475,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Field 39"; Rec."Field 39")
                 {
-                    CaptionClass = GetCaptionClassValue(39);
+                    CaptionClass = SizeCaptionList.Get(39);
                     Editable = Field39Editable_G;
                     Style = Strong;
                     StyleExpr = FieldEmphasize_G;
@@ -484,7 +484,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Field 40"; Rec."Field 40")
                 {
-                    CaptionClass = GetCaptionClassValue(40);
+                    CaptionClass = SizeCaptionList.Get(40);
                     Editable = Field40Editable_G;
                     Style = Strong;
                     StyleExpr = FieldEmphasize_G;
@@ -685,7 +685,9 @@ page 5079311 "BET FN Item Distribution Lines"
         RankingColumnVisible: Boolean;
         ShopClassVisibile: Boolean;
         VisibilityProcessed_G: Boolean;
+        [Obsolete('#47004 Pending removal - Refactored to use SizeCaptionList (will be removed on version 30)', '27.1')]
         SizeCaption_G: array[40] of Code[30];
+        SizeCaptionList: List of [Text];
         Descr_G: Text[80];
 
     /// <summary>
@@ -739,49 +741,11 @@ page 5079311 "BET FN Item Distribution Lines"
     /// </summary>
     /// <param name="SizeRunLine_PT">Record "BET FN Distribution Line Purch".</param>
     procedure ShowSize(SizeRunLine_PT: Record "BET FN Distribution Line Purch")
+    var
+        CaptionMgtFuncs: Codeunit "BET FN Caption Mgt Funcs";
     begin
-        Clear(SizeCaption_G);
-        // SizeCaption_G[1] := '11,' + SizeRunLine_PT."Size Run" + ',' + '1' + ',' + SizeRunLine_PT."Field 1";
-        SizeCaption_G[1] := SizeRunLine_PT."Field 1";
-        SizeCaption_G[2] := SizeRunLine_PT."Field 2";
-        SizeCaption_G[3] := SizeRunLine_PT."Field 3";
-        SizeCaption_G[4] := SizeRunLine_PT."Field 4";
-        SizeCaption_G[5] := SizeRunLine_PT."Field 5";
-        SizeCaption_G[6] := SizeRunLine_PT."Field 6";
-        SizeCaption_G[7] := SizeRunLine_PT."Field 7";
-        SizeCaption_G[8] := SizeRunLine_PT."Field 8";
-        SizeCaption_G[9] := SizeRunLine_PT."Field 9";
-        SizeCaption_G[10] := SizeRunLine_PT."Field 10";
-        SizeCaption_G[11] := SizeRunLine_PT."Field 11";
-        SizeCaption_G[12] := SizeRunLine_PT."Field 12";
-        SizeCaption_G[13] := SizeRunLine_PT."Field 13";
-        SizeCaption_G[14] := SizeRunLine_PT."Field 14";
-        SizeCaption_G[15] := SizeRunLine_PT."Field 15";
-        SizeCaption_G[16] := SizeRunLine_PT."Field 16";
-        SizeCaption_G[17] := SizeRunLine_PT."Field 17";
-        SizeCaption_G[18] := SizeRunLine_PT."Field 18";
-        SizeCaption_G[19] := SizeRunLine_PT."Field 19";
-        SizeCaption_G[20] := SizeRunLine_PT."Field 20";
-        SizeCaption_G[21] := SizeRunLine_PT."Field 21";
-        SizeCaption_G[22] := SizeRunLine_PT."Field 22";
-        SizeCaption_G[23] := SizeRunLine_PT."Field 23";
-        SizeCaption_G[24] := SizeRunLine_PT."Field 24";
-        SizeCaption_G[25] := SizeRunLine_PT."Field 25";
-        SizeCaption_G[26] := SizeRunLine_PT."Field 26";
-        SizeCaption_G[27] := SizeRunLine_PT."Field 27";
-        SizeCaption_G[28] := SizeRunLine_PT."Field 28";
-        SizeCaption_G[29] := SizeRunLine_PT."Field 29";
-        SizeCaption_G[30] := SizeRunLine_PT."Field 30";
-        SizeCaption_G[31] := SizeRunLine_PT."Field 31";
-        SizeCaption_G[32] := SizeRunLine_PT."Field 32";
-        SizeCaption_G[33] := SizeRunLine_PT."Field 33";
-        SizeCaption_G[34] := SizeRunLine_PT."Field 34";
-        SizeCaption_G[35] := SizeRunLine_PT."Field 35";
-        SizeCaption_G[36] := SizeRunLine_PT."Field 36";
-        SizeCaption_G[37] := SizeRunLine_PT."Field 37";
-        SizeCaption_G[38] := SizeRunLine_PT."Field 38";
-        SizeCaption_G[39] := SizeRunLine_PT."Field 39";
-        SizeCaption_G[40] := SizeRunLine_PT."Field 40";
+        Clear(SizeCaptionList);
+        CaptionMgtFuncs.GetSizeCaptionList(SizeRunLine_PT, SizeRunLine_PT.FieldNo("Field 1"), SizeRunLine_PT.FieldNo("Field 40"), SizeCaptionList);
     end;
 
     local procedure SetFieldsEditable()
@@ -858,6 +822,7 @@ page 5079311 "BET FN Item Distribution Lines"
     /// </summary>
     /// <param name="FieldNo_P">Integer.</param>
     /// <returns>Return value of type Text.</returns>
+    [Obsolete('#47004 Pending removal - Refactored to use SizeCaptionList (will be removed on version 30)', '27.1')]
     procedure GetCaptionClassValue(FieldNo_P: Integer): Text
     begin
         if SizeCaption_G[FieldNo_P] = '' then
