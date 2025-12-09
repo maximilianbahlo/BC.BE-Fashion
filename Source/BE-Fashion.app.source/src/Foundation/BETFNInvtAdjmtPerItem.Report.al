@@ -11,6 +11,9 @@ report 5079339 "BET FN Invt Adjmt Per Item"
     ProcessingOnly = true;
     Extensible = true;
     Permissions = tabledata Item = r;
+    ObsoleteState = Pending;
+    ObsoleteReason = '#40040 Pending removal - use R795 with option "Item-by-Item Adjustment" (Also in Inventory setup with Cost Adjustment Logging <> deactivated (will be removed on version 30.0)';
+    ObsoleteTag = '27.1';
 
     dataset
     {
