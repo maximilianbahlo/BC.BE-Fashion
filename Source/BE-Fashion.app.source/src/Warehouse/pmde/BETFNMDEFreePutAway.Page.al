@@ -67,7 +67,7 @@ page 5407678 "BET FN MDE Free Put Away"
                     ValidateToggleSwitch();
                 end;
             }
-            field(LocationTargetBin; WarehouseEmployee."Location Code" + ' | ' + TempBETFNMDEProcess."Transfer Bin Scanned Descr.")
+            field(LocationTargetBin; TempBETFNMDEProcess."Location Code" + ' | ' + TempBETFNMDEProcess."Transfer Bin Scanned Descr.")
             {
                 Caption = 'Location | Source Bin';
                 ToolTip = 'Specifies the current Location and the source bin.';
@@ -105,7 +105,7 @@ page 5407678 "BET FN MDE Free Put Away"
             }
             field(LastScanText; TempBETFNMDEProcess."Last Scan Text")
             {
-                Caption = 'Last Scan (EAN | Quantity | Bin)';
+                Caption = 'Last Scan (GTIN | Quantity | Bin)';
                 Editable = false;
             }
             field(LastItemDescriptionScanned; TempBETFNMDEProcess."Last Item Description Scanned")
@@ -224,12 +224,11 @@ page 5407678 "BET FN MDE Free Put Away"
                 PlaySound(Enum::"BET ADD AudioType"::ErrorScan, ErrorText)
             else
                 PlaySound(Enum::"BET ADD AudioType"::Success, '');
-
-            ClearPutBox();
-            UpdateXpansionControls();
-            DeactivateScan := false;
         end;
 
+        ClearPutBox();
+        UpdateXpansionControls();
+        DeactivateScan := false;
     end;
 
     /// <summary>

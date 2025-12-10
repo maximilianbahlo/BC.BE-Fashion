@@ -94,7 +94,7 @@ page 5407677 "BET FN MDE Free Take"
             }
             field(LastScanText; TempBETFNMDEProcess."Last Scan Text")
             {
-                Caption = 'Last Scan (Bin | Quantity | EAN)';
+                Caption = 'Last Scan (Bin | Quantity | GTIN)';
                 Editable = false;
             }
             field(LastItem; TempBETFNMDEProcess."Last Item Description Scanned")
@@ -198,7 +198,7 @@ page 5407677 "BET FN MDE Free Take"
     /// </summary>
     local procedure InitializeScanField()
     begin
-        CurrPage.BETFNScanField.Caption(BETFNMDEGeneralMgtGlobal.GetScanLocationLabel());
+        CurrPage.BETFNScanField.Caption(BETFNMDEGeneralMgtGlobal.GetScanTargetBinLabel());
         CurrPage.BETFNScanField.Focus();
         CurrPage.BETFNScanField.Create();
     end;
