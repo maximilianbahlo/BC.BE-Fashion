@@ -278,6 +278,7 @@ codeunit 5079327 "BET FN Replenishment Mgt"
 
                             //Calculate available quantity
                             AvailQty_L := InventoryQtyReplFromLoc_L - QtyInReplacment_L;
+                            OnAfterCalcAvailableQty_ReplFromLocation(ReplenishmentHeader_PT, TempReplenishmentLineBuffer_LTT, AvailQty_L);
                         end;
                 end;
 
@@ -1823,5 +1824,9 @@ codeunit 5079327 "BET FN Replenishment Mgt"
     begin
     end;
 
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCalcAvailableQty_ReplFromLocation(ReplenishmentHeader_PT: Record "BET FN Replenishment Header"; var TempReplenishmentLineBuffer_LTT: Record "BET FN Replenishment Line" temporary; var AvailQty_L: Decimal)
+    begin
+    end;
     #endregion
 }
