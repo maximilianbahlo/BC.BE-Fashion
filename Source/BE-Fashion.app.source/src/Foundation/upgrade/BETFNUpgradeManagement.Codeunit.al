@@ -122,7 +122,7 @@
                               tabledata "Pstd. Phys. Invt. Order Line" = rm,
                               tabledata "Pstd. Phys. Invt. Record Line" = rm,
                               tabledata "Location" = rm,
-                              tabledata "Phys. Inventory Ledger Entry" = r,
+                              tabledata "Phys. Inventory Ledger Entry" = rm,
                               tabledata "Posted Assembly Header" = r,
                               tabledata "Posted Assembly Line" = r,
                               tabledata "Posted Whse. Receipt Line" = r,
