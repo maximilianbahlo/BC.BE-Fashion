@@ -156,10 +156,8 @@ codeunit 5407654 "BET FN Posting Logistic Cor"
 
     local procedure CreateItemJnlLine(BETFNLogisticCorrectionHeader: Record "BET FN Logistic Correction Hdr"; BETFNLogisticCorrectionLine: Record "BET FN Logistic Correction Ln"; var ItemJournalLine: Record "Item Journal Line"; Description: Text[50]; PostingNo: Code[20]; PostingNoSeries: Code[20])
     var
-        BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
         BETFNShadowStockMgt: Codeunit "BET FN Shadow Stock Mgt.";
         BETFNLogisticCorrectionMgt: Codeunit "BET FN Logistic Correction Mgt";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         InvPostingGroupCode: Code[20];
         ValueMustNotBeEmptyErr: Label 'The value of the field "%1" of record "%2" must not be empty.', Comment = '%1 = FieldCaption, %2 = RecordId';
     begin
@@ -174,13 +172,6 @@ codeunit 5407654 "BET FN Posting Logistic Cor"
                 BETFNLogisticCorrectionLine.FieldError("Entry Type");
         end;
 
-        BETFNBEWarehouseSetup.Get();
-#pragma warning disable AL0432
-        if BETFNBEWarehouseSetup."Item Jnl. Batch Name" = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN BE Warehouse Setup", BETFNBEWarehouseSetup.FieldNo("Item Jnl. Batch Name"));
-        if BETFNBEWarehouseSetup."Item Jnl. Template Name" = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN BE Warehouse Setup", BETFNBEWarehouseSetup.FieldNo("Item Jnl. Template Name"));
-#pragma warning restore AL0432
         ItemJournalLine.Validate("Posting Date", BETFNLogisticCorrectionLine."Posting Date");
         ItemJournalLine."Document Date" := BETFNLogisticCorrectionHeader."Document Date";
         ItemJournalLine.Validate("Document No.", PostingNo);
