@@ -204,10 +204,42 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
         PurchRcptHeader_PT."BET FN Received Not Invoiced" := true;
     end;
 
+    procedure SetReceivedNotInvoicedOnPurchRcptHeader(LastPurchRcpHdrNo: Code[20]; PurchInvHeaderNo: Code[20])
+    var
+        PurchInvHeader: Record "Purch. Inv. Header";
+        PurchInvLine: Record "Purch. Inv. Line";
+        TempPurchRcptHeaderBuffer: Record "Purch. Rcpt. Header" temporary;
+    begin
+        // "Received Not Invoiced" auf Einkaufslieferung setzen
+        if PurchInvHeaderNo <> '' then
+            PurchInvHeader.Get(PurchInvHeaderNo)
+        else
+            exit;
+
+        if (LastPurchRcpHdrNo <> '') then
+            // Direkte Buchung einer EK-Betellung oder Rechnung mit Liefern & Fakturieren
+            this.SetReceivedNotInvoicedOnPurchRcptHeader(LastPurchRcpHdrNo, false);
+
+        PurchInvLine.Reset();
+        PurchInvLine.SetRange("Document No.", PurchInvHeader."No.");
+        PurchInvLine.SetFilter("BET FN Receipt No FN", '<>%1', '');
+        if PurchInvLine.FindSet() then begin
+            repeat
+                if not TempPurchRcptHeaderBuffer.Get(PurchInvLine."BET FN Receipt No FN") then begin
+                    TempPurchRcptHeaderBuffer.Init();
+                    TempPurchRcptHeaderBuffer."No." := PurchInvLine."BET FN Receipt No FN";
+                    TempPurchRcptHeaderBuffer.Insert();
+                end;
+            until PurchInvLine.Next() = 0;
+            ModifyPurchRcptHeaders_FN(TempPurchRcptHeaderBuffer);
+        end;
+    end;
+
     /// <summary>
     /// SetReceivedtNotInvoicedOnPurchRcptHeader.
     /// </summary>
     /// <param name="PurchInvHeaderNo_P">Code[20].</param>
+    [Obsolete('#47079 Use SetReceivedNotInvoicedOnPurchRcptHeader instead', '27.1')]
     procedure SetReceivedtNotInvoicedOnPurchRcptHeader(PurchInvHeaderNo_P: Code[20])
     var
         PurchInvHeader_LT: Record "Purch. Inv. Header";
@@ -237,27 +269,33 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
 
     local procedure ModifyPurchRcptHeaders_FN(var PurchRcptHeader_PTT: Record "Purch. Rcpt. Header" temporary)
     var
-        PurchRcptHeader_LT: Record "Purch. Rcpt. Header";
-        PurchRcptLine_LT: Record "Purch. Rcpt. Line";
+        PurchRcptLine: Record "Purch. Rcpt. Line";
     begin
         // "Received Not Invoiced" auf Einkaufslieferung setzen
         PurchRcptHeader_PTT.Reset();
         if PurchRcptHeader_PTT.FindSet() then
             repeat
-                PurchRcptLine_LT.Reset();
-                PurchRcptLine_LT.SetRange("Document No.", PurchRcptHeader_PTT."No.");
-                PurchRcptLine_LT.SetFilter("Qty. Rcd. Not Invoiced", '<>%1', 0);
+                PurchRcptLine.Reset();
+                PurchRcptLine.SetRange("Document No.", PurchRcptHeader_PTT."No.");
+                PurchRcptLine.SetFilter("Qty. Rcd. Not Invoiced", '<>%1', 0);
 
-                if PurchRcptLine_LT.IsEmpty() then begin
-                    PurchRcptHeader_LT.ReadIsolation := PurchRcptHeader_LT.ReadIsolation::UpdLock;
-                    PurchRcptHeader_LT.Get(PurchRcptHeader_PTT."No.");
-
-                    if PurchRcptHeader_LT."BET FN Received Not Invoiced" then begin
-                        PurchRcptHeader_LT."BET FN Received Not Invoiced" := false;
-                        PurchRcptHeader_LT.Modify();
-                    end;
-                end;
+                if PurchRcptLine.IsEmpty() then
+                    SetReceivedNotInvoicedOnPurchRcptHeader(PurchRcptHeader_PTT."No.", false);
             until PurchRcptHeader_PTT.Next() = 0;
+    end;
+
+    local procedure SetReceivedNotInvoicedOnPurchRcptHeader(PurchRcptHeaderNo: Code[20]; ReceivedNotInvoiced: Boolean)
+    var
+        PurchRcptHeader: Record "Purch. Rcpt. Header";
+    begin
+        // "Received Not Invoiced" auf Einkaufslieferung setzen
+        PurchRcptHeader.ReadIsolation := PurchRcptHeader.ReadIsolation::UpdLock;
+        PurchRcptHeader.Get(PurchRcptHeaderNo);
+
+        if PurchRcptHeader."BET FN Received Not Invoiced" <> ReceivedNotInvoiced then begin
+            PurchRcptHeader."BET FN Received Not Invoiced" := ReceivedNotInvoiced;
+            PurchRcptHeader.Modify();
+        end;
     end;
 
     /// <summary>

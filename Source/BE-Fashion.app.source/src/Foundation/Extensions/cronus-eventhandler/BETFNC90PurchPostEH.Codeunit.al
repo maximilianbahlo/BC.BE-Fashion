@@ -44,7 +44,7 @@ codeunit 5407796 "BET FN C90PurchPostEH"
         PurchPostFunctions_LC.CreateAndPostCrMemo_FN(PurchInvHdrNo);
 
         // [cronus-object-functions] "Received Not Invoiced" auf Einkaufslieferung setzen.
-        PurchPostFunctions_LC.SetReceivedtNotInvoicedOnPurchRcptHeader(PurchInvHdrNo);
+        PurchPostFunctions_LC.SetReceivedNotInvoicedOnPurchRcptHeader(PurchaseHeader."Last Receiving No.", PurchInvHdrNo);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", OnAfterPurchInvHeaderInsert, '', false, false)]
