@@ -1503,10 +1503,6 @@ page 5407510 "BET FN Scanpage Return Scng"
             if not CheckBeforePosting(true) then
                 exit;
 
-            // Clear(WhsShipmentAdInform_LP);
-            // WhsShipmentAdInform_LP.SetWhsShipment(WarehouseShipmentHeader_GT);
-            // WhsShipmentAdInform_LP.RunModal();
-
             WhseShptLine_LT.SetRange("No.", WarehouseShipmentHeader."No.");
             WhseShptLine_LT.FindSet();
 
@@ -1514,21 +1510,10 @@ page 5407510 "BET FN Scanpage Return Scng"
                 // FN Warehouse Shipment Posting
                 Clear(WhsePostShipmentFN_LC);
                 WhsePostShipmentFN_LC.BETFNSetCreateInvoice(true);
-                //WhsePostShipmentFN_LC.SetPostingSettings(true); doppelte VK Rechnungsbuchung
                 WhsePostShipmentFN_LC.SetPrint(false);
                 WhsePostShipmentFN_LC.Run(WhseShptLine_LT);
                 WhsePostShipmentFN_LC.GetResultMessage();
             end else begin
-                /*
-                Clear(WhsePostShipment);
-                BETFNWhsePostShptFlags.SetCreateInvoice(true);
-                WhsePostShipment.SetPostingSettings(true);
-                BETFNWhsePostShptFlags.SetPrintDocuments(false);
-                WhsePostShipment.SetSuppressCommit(true);
-                WhsePostShipment.Run(WhseShptLine_LT);
-                BETFNWhsePostShptFlags.ClearBufferAndFlags();
-                WhsePostShipment.GetResultMessage();
-                */
                 Clear(BETFNWhsePostShptFuncs);
                 BETFNWhsePostShptFuncs.PostWarehouseShipmentWithCronusCodeunit(WhseShptLine_LT, true, true, false, true);
             end;
@@ -1561,16 +1546,6 @@ page 5407510 "BET FN Scanpage Return Scng"
                 if not ConfirmManagement.GetResponse(StrSubstNo(NoPackageScannedForWhseShipTxt, WarehouseShipmentHeader."No."), false) then
                     exit(false);
         if QtyTotalToPack_G > 0 then
-            /*
-            if not UserSetup_LT.Get(UserId()) then begin
-              SetError(StrSubstNo(Text002_L,USERID));
-              exit(false);
-            end;
-            if not UserSetup_LT."Allow Underdel. Shipment" then begin
-              SetError(StrSubstNo(Text003_L,USERID));
-              exit(false);
-            end;
-            */
             if not ConfirmManagement.GetResponse(StrSubstNo(WhseShipNotFullyScannedTxt, WarehouseShipmentHeader."No.", QtyTotalToPack_G), false) then
                 exit(false);
 

@@ -1768,7 +1768,6 @@ page 5407509 "BET FN Scanpage Control Scng"
                 // FN Warehouse Shipment Posting
                 Clear(WhsePostShipmentFN_LC);
                 WhsePostShipmentFN_LC.BETFNSetCreateInvoice(true);
-                //WhsePostShipmentFN_LC.SetPostingSettings(true); doppelte VK Rechnungsbuchung
                 WhsePostShipmentFN_LC.SetPrint(false);
                 this.OnDirectShipmentPosting_OnBeforeWhsePostShipFNRun(PackageHeader_LT, WhseShptLine_LT, WhsePostShipmentFN_LC);
                 WhsePostShipmentFN_LC.Run(WhseShptLine_LT);
@@ -1776,7 +1775,6 @@ page 5407509 "BET FN Scanpage Control Scng"
             end else begin
                 Clear(WhsePostShipment);
                 BETFNWhsePostShptFlags.SetCreateInvoice(true);
-                WhsePostShipment.SetPostingSettings(true);
                 BETFNWhsePostShptFlags.SetPrintDocuments(false);
                 this.OnDirectShipmentPostingOnBeforeWhsePostShipRun(PackageHeader_LT, WhseShptLine_LT, WhsePostShipment);
                 WhsePostShipment.SetSuppressCommit(true);

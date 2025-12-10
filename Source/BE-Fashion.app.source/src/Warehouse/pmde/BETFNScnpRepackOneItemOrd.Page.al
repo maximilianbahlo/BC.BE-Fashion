@@ -1123,7 +1123,6 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
                 // FN Warehouse Shipment Posting
                 Clear(WhsePostShipmentFN_LC);
                 WhsePostShipmentFN_LC.BETFNSetCreateInvoice(true);
-                //WhsePostShipmentFN_LC.SetPostingSettings(true); doppelte VK Rechnungsbuchung
                 WhsePostShipmentFN_LC.SetPrint(true);
                 OnDirectShipmentPostOnBeforeWhsePostShipmentRun(WhsePostShipmentFN_LC, Customer_GT, WarehouseShipmentHeader_GT);
                 WhsePostShipmentFN_LC.Run(WhseShptLine_LT);
@@ -1131,7 +1130,6 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
             end else begin
                 Clear(WhsePostShipmentFN_LC);
                 BETFNWhsePostShptFlags.SetCreateInvoice(true);
-                WhsePostShipment.SetPostingSettings(true);
                 BETFNWhsePostShptFlags.SetPrintDocuments(true);
                 OnDirectShipmentPostOnBeforeWhsePostShipmentRunCronus(WhsePostShipment, Customer_GT, WarehouseShipmentHeader_GT);
                 WhsePostShipment.SetSuppressCommit(true);
