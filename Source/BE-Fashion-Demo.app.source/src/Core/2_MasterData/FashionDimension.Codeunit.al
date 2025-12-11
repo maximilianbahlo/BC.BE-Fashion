@@ -1,0 +1,543 @@
+namespace BeTerna.Fashion.Demo.Core;
+
+using BeTerna.Fashion.Demo.Tool;
+codeunit 5240907 "Fashion Dimension"
+{
+    Access = Internal;
+    Permissions = tabledata "BET FN Fashion Setup" = rim,
+                  tabledata "BET FN Fashion Dimensions" = ri,
+                  tabledata "BET FN Fashion Dimension 1" = ri,
+                  tabledata "BET FN Fashion Dimension 2" = ri,
+                  tabledata "BET FN Fashion Dimension 3" = ri,
+                  tabledata "BET FN Fashion Dimension 4" = ri,
+                  tabledata "BET FN Fashion Dimension 5" = ri,
+                  tabledata "BET FN Fashion Dimension 6" = ri,
+                  tabledata "BET FN Fashion Dimension 7" = ri;
+
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNFashionDimensionsGlobal: Record "BET FN Fashion Dimensions";
+        // Fashion Dimension 1: Collar Shape
+        CollarShapeTok: Label 'KF', Locked = true;
+        CollarShapeLbl: Label 'Collar shape';
+        CollarShapeCodeCaptionLbl: Label 'Collar shape Code';
+        CollarShapeFilterCaptionLbl: Label 'Collar shape Filter';
+        ButtonDownTok: Label 'BD', Locked = true;
+        ButtonDownLbl: Label 'Button Down';
+        KentTok: Label 'KENT';
+        KentLbl: Label 'Kent';
+        LapelTok: Label 'RV', Locked = true;
+        LapelLbl: Label 'Lapel';
+        StandUpTok: Label 'STEH', Locked = true;
+        StandUpLbl: Label 'Stand-up';
+        VNeckTok: Label 'VN', Locked = true;
+        VNeckLbl: Label 'V-Neck';
+        // Fashion Dimension 2: Sleeve Length
+        SleeveLengthTok: Label 'AL', Locked = true;
+        SleeveLengthLbl: Label 'Sleeve length';
+        SleeveLengthCodeCaptionLbl: Label 'Sleeve length Code';
+        SleeveLengthFilterCaptionLbl: Label 'Sleeve length Filter';
+        HalfSleevesTok: Label 'HA', Locked = true;
+        HalfSleevesLbl: Label 'Half sleeves';
+        ShortSleeveTok: Label 'KA', Locked = true;
+        ShortSleeveLbl: Label 'Short sleeve';
+        LongSleeveTok: Label 'LA', Locked = true;
+        LongSleeveLbl: Label 'Long sleeve';
+        WithoutSleevesTok: Label 'OA', Locked = true;
+        WithoutSleevesLbl: Label 'Without sleeves';
+        // Fashion Dimension 3: Fit
+        FitTok: Label 'PF', Locked = true;
+        FitLbl: Label 'Fit';
+        FitCodeCaptionLbl: Label 'Fit Code';
+        FitFilterCaptionLbl: Label 'Fit Filter';
+        ComfortFitTok: Label 'COMFORT', Locked = true;
+        ComfortFitLbl: Label 'Comfort Fit';
+        LooseFitTok: Label 'LOOSE', Locked = true;
+        LooseFitLbl: Label 'Loose Fit';
+        ModernFitTok: Label 'MODERN', Locked = true;
+        ModernFitLbl: Label 'Modern Fit';
+        RegularFitTok: Label 'REGULAR', Locked = true;
+        RegularFitLbl: Label 'Regular Fit';
+        SlimFitTok: Label 'SLIM', Locked = true;
+        SlimFitLbl: Label 'Slim Fit';
+        // Fashion Dimension 4: Pants Shape
+        PantsShapeTok: Label 'HF', Locked = true;
+        PantsShapeLbl: Label 'Pants shape';
+        PantsShapeCodeCaptionLbl: Label 'Pants shape Code';
+        PantsShapeFilterCaptionLbl: Label 'Pants shape Filter';
+        RegularFitPantsTok: Label '10', Locked = true;
+        RegularFitPantsLbl: Label 'Regular Fit';
+        StraightFitTok: Label '11', Locked = true;
+        StraightFitLbl: Label 'Straight Fit';
+        SlimFitPantsTok: Label '12', Locked = true;
+        SlimFitPantsLbl: Label 'Slim Fit';
+        BootcutTok: Label '13', Locked = true;
+        BootcutLbl: Label 'Bootcut';
+        HighWaistTok: Label '21', Locked = true;
+        HighWaistLbl: Label 'High Waist';
+        LowWaistTok: Label '22', Locked = true;
+        LowWaistLbl: Label 'Low Waist';
+        // Fashion Dimension 5: Heel Height
+        HeelHeightTok: Label 'AS', Locked = true;
+        HeelHeightLbl: Label 'Heel height';
+        HeelHeightCodeCaptionLbl: Label 'Heel height Code';
+        HeelHeightFilterCaptionLbl: Label 'Heel height Filter';
+        HeelHeight2CMTok: Label '2 CM', Locked = true;
+        HeelHeight2CMLbl: Label '2 CM';
+        HeelHeight3CMTok: Label '3 CM', Locked = true;
+        HeelHeight3CMLbl: Label '3 CM';
+        HeelHeight4CMTok: Label '4 CM', Locked = true;
+        HeelHeight4CMLbl: Label '4 CM';
+        HeelHeight5CMTok: Label '5 CM', Locked = true;
+        HeelHeight5CMLbl: Label '5 CM';
+        HeelHeight6CMTok: Label '6 CM', Locked = true;
+        HeelHeight6CMLbl: Label '6 CM';
+        HeelHeight7CMTok: Label '7 CM', Locked = true;
+        HeelHeight7CMLbl: Label '7 CM';
+        // Fashion Dimension 6: Soles
+        SolesTok: Label 'SO', Locked = true;
+        SolesLbl: Label 'Soles';
+        SolesCodeCaptionLbl: Label 'Soles Code';
+        SolesFilterCaptionLbl: Label 'Soles Filter';
+        LeatherSoleTok: Label '01', Locked = true;
+        LeatherSoleLbl: Label 'Leather sole';
+        FauxLeatherSoleTok: Label '02', Locked = true;
+        FauxLeatherSoleLbl: Label 'Faux leather sole';
+        RubberSoleTok: Label '03', Locked = true;
+        RubberSoleLbl: Label 'Rubber sole';
+        // Fashion Dimension 7: Lining
+        LiningTok: Label 'FU', Locked = true;
+        LiningLbl: Label 'Lining';
+        LiningCodeCaptionLbl: Label 'Lining Code';
+        LiningFilterCaptionLbl: Label 'Lining Filter';
+        SuedeTok: Label '01', Locked = true;
+        SuedeLbl: Label 'Suede';
+        CowhideTok: Label '02', Locked = true;
+        CowhideLbl: Label 'Cowhide';
+        TextilBreathableTok: Label '03', Locked = true;
+        TextilBreathableLbl: Label 'Textil, breathable';
+        JerseyTok: Label '04', Locked = true;
+        JerseyLbl: Label 'Jersey';
+
+    trigger OnRun()
+    var
+        DemoToolHelper: Codeunit "Demo Tool Helper";
+    begin
+        if DemoToolHelper.IsDataCreationTypeMinimal() then
+            exit;
+
+        CreateCollarDimension();
+        CreateButtonDownDimension();
+        CreateKentDimension();
+        CreateLapelDimension();
+        CreateStandUpDimension();
+        CreateVNeckDimension();
+        CreateSleeveLengthDimension();
+        CreateHalfSleevesDimension();
+        CreateShortSleeveDimension();
+        CreateLongSleeveDimension();
+        CreateWithoutSleevesDimension();
+        CreateFitDimension();
+        CreateComfortFitDimension();
+        CreateLooseFitDimension();
+        CreateModernFitDimension();
+        CreateRegularFitDimension();
+        CreateSlimFitDimension();
+        CreatePantsShapeDimension();
+        CreateRegularFitPantsDimension();
+        CreateStraightFitDimension();
+        CreateSlimFitPantsDimension();
+        CreateBootcutDimension();
+        CreateHighWaistDimension();
+        CreateLowWaistDimension();
+        CreateHeelHeightDimension();
+        CreateHeelHeight2CMDimension();
+        CreateHeelHeight3CMDimension();
+        CreateHeelHeight4CMDimension();
+        CreateHeelHeight5CMDimension();
+        CreateHeelHeight6CMDimension();
+        CreateHeelHeight7CMDimension();
+        CreateSolesDimension();
+        CreateLeatherSoleDimension();
+        CreateFauxLeatherSoleDimension();
+        CreateRubberSoleDimension();
+        CreateLiningDimension();
+        CreateSuedeDimension();
+        CreateCowhideDimension();
+        CreateTextilBreathableDimension();
+        CreateJerseyDimension();
+        UpdateFashionSetup();
+    end;
+
+    procedure CreateCollarDimension(): Code[10]
+    begin
+        Clear(BETFNFashionDimensionsGlobal);
+        CreateFashionDimension(BETFNFashionDimensionsGlobal, CollarShapeTok, CollarShapeLbl, CollarShapeCodeCaptionLbl, CollarShapeFilterCaptionLbl);
+        exit(CollarShapeTok);
+    end;
+
+    procedure CreateButtonDownDimension(): Code[10]
+    begin
+        Clear(BETFNFashionDimensionsGlobal);
+        CreateFashionDimensions(1, ButtonDownTok, ButtonDownLbl);
+        exit(ButtonDownTok);
+    end;
+
+    procedure CreateKentDimension(): Code[10]
+    begin
+        Clear(BETFNFashionDimensionsGlobal);
+        CreateFashionDimensions(1, KentTok, KentLbl);
+        exit(KentTok);
+    end;
+
+    procedure CreateLapelDimension(): Code[10]
+    begin
+        Clear(BETFNFashionDimensionsGlobal);
+        CreateFashionDimensions(1, LapelTok, LapelLbl);
+        exit(LapelTok);
+    end;
+
+    procedure CreateStandUpDimension(): Code[10]
+    begin
+        Clear(BETFNFashionDimensionsGlobal);
+        CreateFashionDimensions(1, StandUpTok, StandUpLbl);
+        exit(StandUpTok);
+    end;
+
+    procedure CreateVNeckDimension(): Code[10]
+    begin
+        Clear(BETFNFashionDimensionsGlobal);
+        CreateFashionDimensions(1, VNeckTok, VNeckLbl);
+        exit(VNeckTok);
+    end;
+
+    procedure CreateSleeveLengthDimension(): Code[10]
+    begin
+        Clear(BETFNFashionDimensionsGlobal);
+        CreateFashionDimension(BETFNFashionDimensionsGlobal, SleeveLengthTok, SleeveLengthLbl, SleeveLengthCodeCaptionLbl, SleeveLengthFilterCaptionLbl);
+        exit(SleeveLengthTok);
+    end;
+
+    procedure CreateHalfSleevesDimension(): Code[10]
+    begin
+        Clear(BETFNFashionDimensionsGlobal);
+        CreateFashionDimensions(2, HalfSleevesTok, HalfSleevesLbl);
+        exit(HalfSleevesTok);
+    end;
+
+    procedure CreateShortSleeveDimension(): Code[10]
+    begin
+        Clear(BETFNFashionDimensionsGlobal);
+        CreateFashionDimensions(2, ShortSleeveTok, ShortSleeveLbl);
+        exit(ShortSleeveTok);
+    end;
+
+    procedure CreateLongSleeveDimension(): Code[10]
+    begin
+        Clear(BETFNFashionDimensionsGlobal);
+        CreateFashionDimensions(2, LongSleeveTok, LongSleeveLbl);
+        exit(LongSleeveTok);
+    end;
+
+    procedure CreateWithoutSleevesDimension(): Code[10]
+    begin
+        Clear(BETFNFashionDimensionsGlobal);
+        CreateFashionDimensions(2, WithoutSleevesTok, WithoutSleevesLbl);
+        exit(WithoutSleevesTok);
+    end;
+
+    procedure CreateFitDimension(): Code[10]
+    begin
+        Clear(BETFNFashionDimensionsGlobal);
+        CreateFashionDimension(BETFNFashionDimensionsGlobal, FitTok, FitLbl, FitCodeCaptionLbl, FitFilterCaptionLbl);
+        exit(FitTok);
+    end;
+
+    procedure CreateComfortFitDimension(): Code[10]
+    begin
+        Clear(BETFNFashionDimensionsGlobal);
+        CreateFashionDimensions(3, ComfortFitTok, ComfortFitLbl);
+        exit(ComfortFitTok);
+    end;
+
+    procedure CreateLooseFitDimension(): Code[10]
+    begin
+        Clear(BETFNFashionDimensionsGlobal);
+        CreateFashionDimensions(3, LooseFitTok, LooseFitLbl);
+        exit(LooseFitTok);
+    end;
+
+    procedure CreateModernFitDimension(): Code[10]
+    begin
+        Clear(BETFNFashionDimensionsGlobal);
+        CreateFashionDimensions(3, ModernFitTok, ModernFitLbl);
+        exit(ModernFitTok);
+    end;
+
+    procedure CreateRegularFitDimension(): Code[10]
+    begin
+        Clear(BETFNFashionDimensionsGlobal);
+        CreateFashionDimensions(3, RegularFitTok, RegularFitLbl);
+        exit(RegularFitTok);
+    end;
+
+    procedure CreateSlimFitDimension(): Code[10]
+    begin
+        Clear(BETFNFashionDimensionsGlobal);
+        CreateFashionDimensions(3, SlimFitTok, SlimFitLbl);
+        exit(SlimFitTok);
+    end;
+
+    procedure CreatePantsShapeDimension(): Code[10]
+    begin
+        Clear(BETFNFashionDimensionsGlobal);
+        CreateFashionDimension(BETFNFashionDimensionsGlobal, PantsShapeTok, PantsShapeLbl, PantsShapeCodeCaptionLbl, PantsShapeFilterCaptionLbl);
+        exit(PantsShapeTok);
+    end;
+
+    procedure CreateRegularFitPantsDimension(): Code[10]
+    begin
+        Clear(BETFNFashionDimensionsGlobal);
+        CreateFashionDimensions(4, RegularFitPantsTok, RegularFitPantsLbl);
+        exit(RegularFitPantsTok);
+    end;
+
+    procedure CreateStraightFitDimension(): Code[10]
+    begin
+        Clear(BETFNFashionDimensionsGlobal);
+        CreateFashionDimensions(4, StraightFitTok, StraightFitLbl);
+        exit(StraightFitTok);
+    end;
+
+    procedure CreateSlimFitPantsDimension(): Code[10]
+    begin
+        Clear(BETFNFashionDimensionsGlobal);
+        CreateFashionDimensions(4, SlimFitPantsTok, SlimFitPantsLbl);
+        exit(SlimFitPantsTok);
+    end;
+
+    procedure CreateBootcutDimension(): Code[10]
+    begin
+        Clear(BETFNFashionDimensionsGlobal);
+        CreateFashionDimensions(4, BootcutTok, BootcutLbl);
+        exit(BootcutTok);
+    end;
+
+    procedure CreateHighWaistDimension(): Code[10]
+    begin
+        Clear(BETFNFashionDimensionsGlobal);
+        CreateFashionDimensions(4, HighWaistTok, HighWaistLbl);
+        exit(HighWaistTok);
+    end;
+
+    procedure CreateLowWaistDimension(): Code[10]
+    begin
+        Clear(BETFNFashionDimensionsGlobal);
+        CreateFashionDimensions(4, LowWaistTok, LowWaistLbl);
+        exit(LowWaistTok);
+    end;
+
+    procedure CreateHeelHeightDimension(): Code[10]
+    begin
+        Clear(BETFNFashionDimensionsGlobal);
+        CreateFashionDimension(BETFNFashionDimensionsGlobal, HeelHeightTok, HeelHeightLbl, HeelHeightCodeCaptionLbl, HeelHeightFilterCaptionLbl);
+        exit(HeelHeightTok);
+    end;
+
+    procedure CreateHeelHeight2CMDimension(): Code[10]
+    begin
+        Clear(BETFNFashionDimensionsGlobal);
+        CreateFashionDimensions(5, HeelHeight2CMTok, HeelHeight2CMLbl);
+        exit(HeelHeight2CMTok);
+    end;
+
+    procedure CreateHeelHeight3CMDimension(): Code[10]
+    begin
+        Clear(BETFNFashionDimensionsGlobal);
+        CreateFashionDimensions(5, HeelHeight3CMTok, HeelHeight3CMLbl);
+        exit(HeelHeight3CMTok);
+    end;
+
+    procedure CreateHeelHeight4CMDimension(): Code[10]
+    begin
+        Clear(BETFNFashionDimensionsGlobal);
+        CreateFashionDimensions(5, HeelHeight4CMTok, HeelHeight4CMLbl);
+        exit(HeelHeight4CMTok);
+    end;
+
+    procedure CreateHeelHeight5CMDimension(): Code[10]
+    begin
+        Clear(BETFNFashionDimensionsGlobal);
+        CreateFashionDimensions(5, HeelHeight5CMTok, HeelHeight5CMLbl);
+        exit(HeelHeight5CMTok);
+    end;
+
+    procedure CreateHeelHeight6CMDimension(): Code[10]
+    begin
+        Clear(BETFNFashionDimensionsGlobal);
+        CreateFashionDimensions(5, HeelHeight6CMTok, HeelHeight6CMLbl);
+        exit(HeelHeight6CMTok);
+    end;
+
+    procedure CreateHeelHeight7CMDimension(): Code[10]
+    begin
+        Clear(BETFNFashionDimensionsGlobal);
+        CreateFashionDimensions(5, HeelHeight7CMTok, HeelHeight7CMLbl);
+        exit(HeelHeight7CMTok);
+    end;
+
+    procedure CreateSolesDimension(): Code[10]
+    begin
+        Clear(BETFNFashionDimensionsGlobal);
+        CreateFashionDimension(BETFNFashionDimensionsGlobal, SolesTok, SolesLbl, SolesCodeCaptionLbl, SolesFilterCaptionLbl);
+        exit(SolesTok);
+    end;
+
+    procedure CreateLeatherSoleDimension(): Code[10]
+    begin
+        Clear(BETFNFashionDimensionsGlobal);
+        CreateFashionDimensions(6, LeatherSoleTok, LeatherSoleLbl);
+        exit(LeatherSoleTok);
+    end;
+
+    procedure CreateFauxLeatherSoleDimension(): Code[10]
+    begin
+        Clear(BETFNFashionDimensionsGlobal);
+        CreateFashionDimensions(6, FauxLeatherSoleTok, FauxLeatherSoleLbl);
+        exit(FauxLeatherSoleTok);
+    end;
+
+    procedure CreateRubberSoleDimension(): Code[10]
+    begin
+        Clear(BETFNFashionDimensionsGlobal);
+        CreateFashionDimensions(6, RubberSoleTok, RubberSoleLbl);
+        exit(RubberSoleTok);
+    end;
+
+    procedure CreateLiningDimension(): Code[10]
+    begin
+        Clear(BETFNFashionDimensionsGlobal);
+        CreateFashionDimension(BETFNFashionDimensionsGlobal, LiningTok, LiningLbl, LiningCodeCaptionLbl, LiningFilterCaptionLbl);
+        exit(LiningTok);
+    end;
+
+    procedure CreateSuedeDimension(): Code[10]
+    begin
+        Clear(BETFNFashionDimensionsGlobal);
+        CreateFashionDimensions(7, SuedeTok, SuedeLbl);
+        exit(SuedeTok);
+    end;
+
+    procedure CreateCowhideDimension(): Code[10]
+    begin
+        Clear(BETFNFashionDimensionsGlobal);
+        CreateFashionDimensions(7, CowhideTok, CowhideLbl);
+        exit(CowhideTok);
+    end;
+
+    procedure CreateTextilBreathableDimension(): Code[10]
+    begin
+        Clear(BETFNFashionDimensionsGlobal);
+        CreateFashionDimensions(7, TextilBreathableTok, TextilBreathableLbl);
+        exit(TextilBreathableTok);
+    end;
+
+    procedure CreateJerseyDimension(): Code[10]
+    begin
+        Clear(BETFNFashionDimensionsGlobal);
+        CreateFashionDimensions(7, JerseyTok, JerseyLbl);
+        exit(JerseyTok);
+    end;
+
+
+    procedure UpdateFashionSetup()
+    begin
+        if BETFNFashionSetup.Get() then begin
+            BETFNFashionSetup.FDim1 := CollarShapeTok;
+            BETFNFashionSetup.FDim2 := SleeveLengthTok;
+            BETFNFashionSetup.FDim3 := FitTok;
+            BETFNFashionSetup.FDim4 := PantsShapeTok;
+            BETFNFashionSetup.FDim5 := HeelHeightTok;
+            BETFNFashionSetup.FDim6 := SolesTok;
+            BETFNFashionSetup.FDim7 := LiningTok;
+            BETFNFashionSetup.Modify();
+        end;
+    end;
+
+    procedure CreateFashionDimension(var BETFNFashionDimensions: Record "BET FN Fashion Dimensions"; FNDimCode: Code[20]; FNDimName: Text[30]; FNDimCodeCaption: Text[30]; FNDimFilterCaption: Text[30])
+    begin
+        if not BETFNFashionDimensions.Get(FNDimCode) then begin
+            BETFNFashionDimensions.Init();
+            BETFNFashionDimensions.Validate(Code, FNDimCode);
+            BETFNFashionDimensions.Name := FNDimName;
+            BETFNFashionDimensions."Code Caption" := FNDimCodeCaption;
+            BETFNFashionDimensions."Filter Caption" := FNDimFilterCaption;
+            BETFNFashionDimensions.Insert(true);
+        end;
+    end;
+
+    local procedure CreateFashionDimensions(FNDimID: Integer; FNDimCode: Code[20]; FNDimDesc: Text[50])
+    var
+        BETFNFashionDimension1: Record "BET FN Fashion Dimension 1";
+        BETFNFashionDimension2: Record "BET FN Fashion Dimension 2";
+        BETFNFashionDimension3: Record "BET FN Fashion Dimension 3";
+        BETFNFashionDimension4: Record "BET FN Fashion Dimension 4";
+        BETFNFashionDimension5: Record "BET FN Fashion Dimension 5";
+        BETFNFashionDimension6: Record "BET FN Fashion Dimension 6";
+        BETFNFashionDimension7: Record "BET FN Fashion Dimension 7";
+    begin
+        case
+            FNDimID of
+            1:
+                if not BETFNFashionDimension1.Get(FNDimCode) then begin
+                    BETFNFashionDimension1.Init();
+                    BETFNFashionDimension1.Code := FNDimCode;
+                    BETFNFashionDimension1.Description := FNDimDesc;
+                    BETFNFashionDimension1.Insert(true);
+                end;
+            2:
+
+                if not BETFNFashionDimension2.Get(FNDimCode) then begin
+                    BETFNFashionDimension2.Init();
+                    BETFNFashionDimension2.Code := FNDimCode;
+                    BETFNFashionDimension2.Description := FNDimDesc;
+                    BETFNFashionDimension2.Insert(true);
+                end;
+            3:
+                if not BETFNFashionDimension3.Get(FNDimCode) then begin
+                    BETFNFashionDimension3.Init();
+                    BETFNFashionDimension3.Code := FNDimCode;
+                    BETFNFashionDimension3.Description := FNDimDesc;
+                    BETFNFashionDimension3.Insert(true);
+                end;
+            4:
+                if not BETFNFashionDimension4.Get(FNDimCode) then begin
+                    BETFNFashionDimension4.Init();
+                    BETFNFashionDimension4.Code := FNDimCode;
+                    BETFNFashionDimension4.Description := FNDimDesc;
+                    BETFNFashionDimension4.Insert(true);
+                end;
+            5:
+                if not BETFNFashionDimension5.Get(FNDimCode) then begin
+                    BETFNFashionDimension5.Init();
+                    BETFNFashionDimension5.Code := FNDimCode;
+                    BETFNFashionDimension5.Description := FNDimDesc;
+                    BETFNFashionDimension5.Insert(true);
+                end;
+            6:
+                if not BETFNFashionDimension6.Get(FNDimCode) then begin
+                    BETFNFashionDimension6.Init();
+                    BETFNFashionDimension6.Code := FNDimCode;
+                    BETFNFashionDimension6.Description := FNDimDesc;
+                    BETFNFashionDimension6.Insert(true);
+                end;
+            7:
+                if not BETFNFashionDimension7.Get(FNDimCode) then begin
+                    BETFNFashionDimension7.Init();
+                    BETFNFashionDimension7.Code := FNDimCode;
+                    BETFNFashionDimension7.Description := FNDimDesc;
+                    BETFNFashionDimension7.Insert(true);
+                end;
+        end;
+    end;
+}

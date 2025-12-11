@@ -1,0 +1,18 @@
+{
+    "name": "FashionCodeCopRuleSets",
+    "description": "BE-terna Fashion Rules",
+    "generalAction": "Hidden",
+    "includedRuleSets": [
+        {
+            "action": "Default",
+            "path": "./LinterCop.ruleset.json"
+        }
+    ],
+    "rules": [
+        {
+            "id": "AA0218",
+            "action": "Error",
+            "justification": "[modified] You must write a tooltip in the Tooltip property for all controls of type Action and Field that exist on page objects.."
+        }
+    ]
+}

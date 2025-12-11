@@ -1,0 +1,155 @@
+namespace BeTerna.Fashion.Demo.Purchase;
+
+using Microsoft.Purchases.Document;
+using Microsoft.Inventory.Item;
+using Microsoft.Purchases.Vendor;
+using BeTerna.Fashion.Demo.Tool;
+using BeTerna.Fashion.Demo.Inventory;
+using Microsoft.Warehouse.Document;
+
+codeunit 5240891 "Create Over Receipt"
+{
+    Access = Internal;
+    Permissions =
+        tabledata "Over-Receipt Code" = rimd,
+        tabledata Item = rim,
+        tabledata Vendor = rim,
+        tabledata "Purchase Header" = RIMD,
+        tabledata "Item Variant" = R,
+        tabledata "Purchase Line" = rim,
+        tabledata "Warehouse Receipt Header" = rim,
+        tabledata "Warehouse Receipt Line" = rim,
+        tabledata "BET FN Order Type" = R;
+
+    var
+        OverReceiptCodeGlobal: Record "Over-Receipt Code";
+        ItemGlobal: Record Item;
+        VendorGlobal: Record Vendor;
+        PurchaseHeaderGlobal: Record "Purchase Header";
+        ItemVariantGlobal: Record "Item Variant";
+        BETFNOrderTypeGlobal: Record "BET FN Order Type";
+        PurchaseLine: Record "Purchase Line";
+
+        ReleasePurchaseDocumentGlobal: Codeunit "Release Purchase Document";
+        BETFNLibUtility: Codeunit "BET FN Lib. Utility";
+        ItemModule: Codeunit "Create Fashion Item";
+        PurchaseGenLabels: Codeunit "Purchase General Labels";
+        LocationModule: Codeunit "Create Fashion Location";
+        LabelMgmt: Codeunit "Inventory Label Mgmt";
+        RecordRef: RecordRef;
+
+    trigger OnRun()
+    var
+        DemoToolHelper: Codeunit "Demo Tool Helper";
+    begin
+        CreateOverReceiptCodeUpTo10PercOfQuantity();
+
+        if DemoToolHelper.IsDataCreationTypeMinimal() then
+            exit;
+
+        SetOverReceiptForItemSkirtSapporoCrestAndVendorFashionFocusGroup();
+        CreatePurchaseOrderForItemSkirtSapporoCrestWithOverReceiptInLeipzig();
+    end;
+
+
+    procedure CreateOverReceiptCodeUpTo10PercOfQuantity(): Code[20]
+    begin
+        Clear(OverReceiptCodeGlobal);
+        CreateOverReceipt(OverReceiptCodeGlobal, PurchaseGenLabels.GetOverReceiptCode10Tok(), PurchaseGenLabels.GetOverReceiptDescLbl(), true, 10, false);
+        exit(OverReceiptCodeGlobal.Code);
+    end;
+
+    procedure SetOverReceiptForItemSkirtSapporoCrestAndVendorFashionFocusGroup()
+    begin
+        SetOverReceiptForItemAndVendor(ItemModule.CreateItemSkirtSapporoCrest());
+    end;
+
+    procedure CreatePurchaseOrderForItemSkirtSapporoCrestWithOverReceiptInLeipzig(): List of [Code[20]]
+    var
+        ResultList: List of [Code[20]];
+    begin
+        Clear(PurchaseHeaderGlobal);
+        CreatePurchaseOrderWithOverReceipt(PurchaseHeaderGlobal, ItemModule.CreateItemSkirtSapporoCrest(), LocationModule.CreateLocationLeipzig());
+
+        ResultList.Add(PurchaseHeaderGlobal."Buy-from Vendor No."); //PK1
+        ResultList.Add(PurchaseHeaderGlobal."No."); //PK2
+        exit(ResultList);
+    end;
+
+
+    local procedure CreateOverReceipt(var OverReceiptCode: Record "Over-Receipt Code"; Code: Code[20]; Description: Text[100]; Default: Boolean; OverReceiptTolerance: Decimal; RequiredApproval: Boolean)
+    begin
+        if OverReceiptCode.Get(Code) then
+            exit;
+        OverReceiptCode.Init();
+        OverReceiptCode.Validate(Code, Code);
+        OverReceiptCode.Validate(Description, Description);
+        OverReceiptCode.Validate(Default, Default);
+        OverReceiptCode.Validate("Over-Receipt Tolerance %", OverReceiptTolerance);
+        OverReceiptCode.Validate("Required Approval", RequiredApproval);
+        OverReceiptCode.Insert();
+    end;
+
+    local procedure SetOverReceiptForItemAndVendor(ItemNo: Code[20])
+
+    begin
+        if not ItemGlobal.Get(ItemNo) then
+            exit;
+        ItemGlobal.Validate("Over-Receipt Code", CreateOverReceiptCodeUpTo10PercOfQuantity());
+        ItemGlobal.Modify(true);
+
+        if not VendorGlobal.Get(ItemGlobal."Vendor No.") then
+            exit;
+        VendorGlobal.Validate("Over-Receipt Code", CreateOverReceiptCodeUpTo10PercOfQuantity());
+        VendorGlobal.Modify(true);
+    end;
+
+    local procedure CreatePurchaseOrderWithOverReceipt(var PurchaseHeader: Record "Purchase Header"; ItemNo: Code[20]; LocationCode: Code[10])
+
+    begin
+        //Header
+        PurchaseHeader.Init();
+        PurchaseHeader.SetHideValidationDialog(true);
+        PurchaseHeader.Validate("Document Type", PurchaseHeader."Document Type"::Order);
+        PurchaseHeader.Insert(true);
+        ItemGlobal.Get(ItemNo);
+        PurchaseHeader.Validate("Buy-from Vendor No.", ItemGlobal."Vendor No.");
+        PurchaseHeader.Modify(true);
+        BETFNOrderTypeGlobal.Reset();
+        BETFNOrderTypeGlobal.SetRange(Type, BETFNOrderTypeGlobal.Type::Purchase);
+        BETFNOrderTypeGlobal.SetRange("Check Availability", false);
+        BETFNOrderTypeGlobal.FindFirst();
+        PurchaseHeader."BET FN Order Type Variable" := BETFNOrderTypeGlobal.Code;
+        PurchaseHeader.Validate("Location Code", LocationCode);
+        PurchaseHeader.Validate("Expected Receipt Date", WorkDate());
+        PurchaseHeader.Validate("Vendor Shipment No.", LabelMgmt.GetVendorShipmentNo1234Tok());
+        PurchaseHeader.Validate("Vendor Invoice No.", LabelMgmt.GetVendorInvoiceNo5678Tok());
+        PurchaseHeader.Modify();
+
+        //Lines
+        ItemVariantGlobal.Reset();
+        ItemVariantGlobal.SetRange("Item No.", ItemNo);
+        if ItemVariantGlobal.FindFirst() then begin
+            PurchaseLine.Init();
+            // Ensure line references the Order header
+            PurchaseLine.Validate("Document Type", PurchaseHeader."Document Type");
+            PurchaseLine.Validate("Document No.", PurchaseHeader."No.");
+            RecordRef.GetTable(PurchaseLine);
+            PurchaseLine.Validate("Line No.", BETFNLibUtility.GetNewLineNo(RecordRef, PurchaseLine.FieldNo("Line No.")));
+            PurchaseLine.Insert(true);
+            PurchaseLine.Validate(Type, PurchaseLine.Type::Item);
+            PurchaseLine.Validate("No.", ItemNo);
+            PurchaseLine.Validate(Quantity, 10);
+            PurchaseLine.Modify(true);
+            PurchaseLine.Validate("Variant Code", ItemVariantGlobal.Code);
+            PurchaseLine.Validate("Direct Unit Cost", ItemGlobal."Last Direct Cost");
+            PurchaseLine.Validate("Unit Cost", ItemGlobal."Unit Cost");
+            PurchaseLine.Modify();
+        end;
+
+        // Release order and set Qty. to Receive on the purchase line (demo flow)
+        ReleasePurchaseDocumentGlobal.PerformManualRelease(PurchaseHeader);
+        PurchaseLine.Validate("Qty. to Receive", 11);
+        PurchaseLine.Modify();
+    end;
+}

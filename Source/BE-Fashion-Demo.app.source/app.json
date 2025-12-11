@@ -1,0 +1,56 @@
+{
+  "id": "aa24fb91-1d54-4409-8760-e2939f930a8b",
+  "name": "BE-terna Fashion Demo",
+  "publisher": "BE-terna",
+  "version": "27.0.0.0",
+  "brief": "BE-terna Fashion Demo Dataset",
+  "applicationInsightsConnectionString": "InstrumentationKey=90db2c02-dcd5-4871-a99c-dbef52f73777;IngestionEndpoint=https://westeurope-5.in.applicationinsights.azure.com/;LiveEndpoint=https://westeurope.livediagnostics.monitor.azure.com/;ApplicationId=d06755f4-271d-4fd3-ab55-934b4f4288c0",
+  "description": "BE-terna Fashion Demo Dataset is an app that creates demo data that you can use to learn how to use and explore the BE-terna Fashion capabilities.",
+  "privacyStatement": "https://www.be-terna.com/legal",
+  "EULA": "https://fashiondemo.help.be-terna.com//About/License-Agreement/",
+  "help": "https://fashiondemo.help.be-terna.com/",
+  "url": "https://www.be-terna.com/be-fashion/",
+  "logo": "images/logo.png",
+  "dependencies": [
+    {
+      "id": "9ca43dd6-c7c1-4045-b85f-a09da1c2ca4a",
+      "name": "BE-terna Fashion",
+      "publisher": "BE-terna",
+      "version": "27.0.0.0"
+    },
+    {
+      "id": "5a0b41e9-7a42-4123-d521-2265186cfb31",
+      "name": "Contoso Coffee Demo Dataset",
+      "publisher": "Microsoft",
+      "version": "27.0.0.0"
+    }
+  ],
+  "screenshots": [],
+  "platform": "27.0.0.0",
+  "application": "27.0.0.0",
+  "runtime": "16.0",
+  "target": "Cloud",
+  "contextSensitiveHelpUrl": "https://fashiondemo.help.be-terna.com/",
+  "supportedLocales": [
+    "en-US"
+  ],
+  "idRanges": [
+    {
+      "from": 5594401,
+      "to": 5594500
+    },
+    {
+      "from": 5240882,
+      "to": 5240981
+    }
+  ],
+  "resourceExposurePolicy": {
+    "allowDebugging": true,
+    "allowDownloadingSource": false,
+    "includeSourceInSymbolFile": false
+  },
+  "features": [
+    "TranslationFile",
+    "NoImplicitWith"
+  ]
+}

@@ -1,0 +1,107 @@
+namespace BeTerna.Fashion.Demo.Inventory;
+
+using Microsoft.Inventory.Item;
+using Microsoft.Inventory.Tracking;
+using Microsoft.Foundation.UOM;
+using Microsoft.Projects.Resources.Resource;
+using Microsoft.Inventory.Intrastat;
+using Microsoft.Inventory.Location;
+using Microsoft.Warehouse.Structure;
+using Microsoft.Warehouse.Activity;
+using Microsoft.DemoData.Foundation;
+using Microsoft.Inventory.Setup;
+using Microsoft.Foundation.NoSeries;
+using Microsoft.Inventory.Journal;
+
+permissionset 5594451 "BET FN Fashion Inventory"
+{
+    Access = Internal;
+    Assignable = false;
+    Caption = 'BET FN Fashion Inventory';
+
+    Permissions =
+        codeunit "BE-Fashion Inventory Impl" = X,
+        codeunit "Create Brand" = X,
+        codeunit "Create Cancel Reason" = X,
+        codeunit "Create Colour" = X,
+        codeunit "Create Division" = X,
+        codeunit "Create Entry/Exit Paths" = X,
+        codeunit "Create Fashion Document" = X,
+        codeunit "Create Fashion Item" = X,
+        codeunit "Create Fashion Location" = X,
+        codeunit "All Address Labels" = X,
+        codeunit "Create Item Category" = X,
+        codeunit "Create Item Tracking" = X,
+        codeunit "Inventory Setup Steps" = X,
+        codeunit "Create Item Variant" = X,
+        codeunit "Create Label Type" = X,
+        codeunit "Create Main Waregroup" = X,
+        codeunit "Create Ressources" = X,
+        codeunit "Create Season" = X,
+        codeunit "Create Season Colour" = X,
+        codeunit "Create GTIN" = X,
+        codeunit "Create Size" = X,
+        codeunit "Create Size Translations" = X,
+        codeunit "Create Transport Mthds" = X,
+        codeunit "Create Unit of Measure" = X,
+        codeunit "Inventory Label Mgmt" = X,
+        codeunit "Inventory No Series Labels" = X,
+        codeunit "Create Inventory Posting Setup" = X,
+        codeunit "Create Inventory No Series" = X,
+        codeunit "Create Item Category Size Run" = X,
+        codeunit "Create Size Run" = X,
+        codeunit "Create SizeRuns Assigned" = X,
+        codeunit "Create Sizes Assigned" = X,
+        codeunit "Create Unit of Measure Codes" = X,
+        codeunit "Inventory Label Items" = X,
+        codeunit "Inventory Label Tok" = X,
+        codeunit "Inventory Label Colours" = X,
+        codeunit "Inventory Label Size Runs" = X,
+        codeunit "Inventory Label Sizes" = X,
+        codeunit "Inventory Label Variant Codes" = X,
+        tabledata Item = rIMD,
+        tabledata "Item Variant" = rIMD,
+        tabledata "Item Category" = rIMD,
+        tabledata "Item Tracking Code" = rIMD,
+        tabledata "Unit of Measure" = rIMD,
+        tabledata "Resource" = rIMD,
+        tabledata "Inventory Posting Group" = r,
+        tabledata "Tariff Number" = rIMD,
+        tabledata Location = rIMD,
+        tabledata Bin = rIMD,
+        tabledata "Bin Type" = rIMD,
+        tabledata Zone = rIMD,
+        tabledata "Put-away Template Header" = rIMD,
+        tabledata "Put-away Template Line" = rIMD,
+        tabledata "Entry/Exit Point" = rIMD,
+        tabledata "BET FN Brand" = rIMD,
+        tabledata "BET FN Cancel Reason" = rIMD,
+        tabledata "BET FN Colour" = rIMD,
+        tabledata "BET FN Division" = rIMD,
+        tabledata "BET FN Fashion Doc Src Tabs" = rIMD,
+        tabledata "BET FN Attachment Type" = rIMD,
+        tabledata "BET FN Fashion Doc Typ Assgd" = rIMD,
+        tabledata "BET FN Type Of Send Document" = rIMD,
+        tabledata "BET FN Colours Assigned" = rIMD,
+        tabledata "BET FN Package Header" = rIMD,
+        tabledata "BET FN Email Document Entry" = rIMD,
+        tabledata "BET FN Material" = rIMD,
+        tabledata "BET FN Admeasurement Scale" = rIMD,
+        tabledata "BET FN Admeasurement Template" = rIMD,
+        tabledata "BET FN Accessory" = rIMD,
+        tabledata "BET FN Collection Header" = rIMD,
+        tabledata "BET FN Quality Check Header" = rIMD,
+        tabledata "BET FN Deficiency Header" = rIMD,
+        tabledata "BET FN Main Waregroup" = rIMD,
+        tabledata "BET FN Season" = rIMD,
+        tabledata "BET FN Season Colour" = rIMD,
+        tabledata "BET FN Label Type" = rIMD,
+        tabledata "BET FN Location Group" = rIMD,
+        tabledata "BET FN Location Assigned" = rIMD,
+        tabledata "BET FN Item Request Setup" = rimd,
+        tabledata "Inventory Setup" = RM,
+        tabledata "No. Series" = rimd,
+        tabledata "Inventory Posting Setup" = RI,
+        tabledata "Item Journal Batch" = RI,
+        tabledata "Item Journal Template" = RI;
+}

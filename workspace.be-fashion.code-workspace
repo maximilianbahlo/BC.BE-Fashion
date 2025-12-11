@@ -41,12 +41,12 @@
 				"file": "copilot/CopilotCommitMessageInstructions.yml"
 			}
 		],
-		 "todo-tree.general.tags": [
-        "EVENT",
-        "PERFORMANCE",
-        "REFACTOR",
-        "TODO"
-        ]
+		"todo-tree.general.tags": [
+			"EVENT",
+			"PERFORMANCE",
+			"REFACTOR",
+			"TODO"
+		]
 		//#endregion
 	},
 	"folders": [
@@ -58,6 +58,10 @@
 			"name": "BE-Fashion-Tests",
 			"path": "Source\\BE-Fashion-Tests.app.source"
 		},
+		{
+			"name": "BE-Fashion-Demo",
+			"path": "Source\\BE-Fashion-Demo.app.source"
+		}
 		{
 			"name": ".AL-Go",
 			"path": ".AL-Go"

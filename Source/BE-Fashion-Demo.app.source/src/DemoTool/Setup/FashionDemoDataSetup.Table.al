@@ -1,0 +1,47 @@
+namespace BeTerna.Fashion.Demo.Tool;
+
+table 5594404 "Fashion Demo Data Setup"
+{
+    Caption = 'Fashion Demo Data Setup';
+    Access = Internal;
+
+    fields
+    {
+        field(1; PK; Code[10])
+        {
+            Caption = 'PK';
+            ToolTip = 'Primary Key field.';
+        }
+        field(2; "Data Creation Type"; Enum "Data Creation Type")
+        {
+            Caption = 'Data Creation Type';
+            ToolTip = 'Specifies the type of data creation.';
+        }
+        field(3; "Country/Region Code"; Code[10])
+        {
+            ToolTip = 'Specifies the country/region code for sales transactions.';
+            Caption = 'Country/Region Code';
+            Editable = false;
+        }
+        field(4; "Currency Code"; Code[10])
+        {
+            Caption = 'Currency Code';
+            ToolTip = 'Specifies the currency code for sales transactions.';
+        }
+    }
+
+    keys
+    {
+        key(PK; PK)
+        {
+            Clustered = true;
+        }
+    }
+    var
+        XRETAILTxt: Label 'RETAIL';
+
+    procedure RetailCode(): Code[10]
+    begin
+        exit(XRETAILTxt);
+    end;
+}
