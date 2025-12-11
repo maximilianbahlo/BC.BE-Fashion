@@ -359,13 +359,13 @@ codeunit 5079252 "BET FN Price Mgt"
         PriceMgtDetailLine_LT: Record "BET FN Price Mgt Detail Line";
         BETFNPriceMgtLine: Record "BET FN Price Mgt Line";
         PriceManagementLine_LT: Record "BET FN Price Mgt Line";
-        BETFNPriceNotifEntry: Record "BET FN Price Notif. Entry";
         CustomerPriceGroup: Record "Customer Price Group";
         Item: Record Item;
         VATPostingSetup: Record "VAT Posting Setup";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         ConfirmManagement: Codeunit "Confirm Management";
+        SequenceNoMgt: Codeunit "Sequence No. Mgt.";
         IsHandled: Boolean;
         NextEntryNo: Integer;
         AlreadyReleasedMsg: Label '%1 %2 is already released.', Comment = '%1, %2';
@@ -383,15 +383,7 @@ codeunit 5079252 "BET FN Price Mgt"
         CustomerPriceGroup.Get(PriceManagement_PT."Customer Price Group");
         OnAfterGetCustomerPriceGroup(PriceManagement_PT, CustomerPriceGroup);
 
-        NextEntryNo := 0;
-
-
-        BETFNPriceNotifEntry.Reset();
-        BETFNPriceNotifEntry.ReadIsolation := BETFNPriceNotifEntry.ReadIsolation::UpdLock;
-
-        if BETFNPriceNotifEntry.FindLast() then
-            NextEntryNo := BETFNPriceNotifEntry."Entry No." + 1;
-
+        NextEntryNo := SequenceNoMgt.GetNextSeqNo(Database::"BET FN Price Notif. Entry");
         case PriceManagement_PT.Status of
             PriceManagement_PT.Status::Open:
                 Message(ProcessingHasToBeFinishedMsg, PriceManagement_PT.TableCaption(), PriceManagement_PT."No.");
