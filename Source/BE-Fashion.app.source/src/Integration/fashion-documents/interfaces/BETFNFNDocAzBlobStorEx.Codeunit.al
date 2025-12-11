@@ -253,6 +253,10 @@ codeunit 5079312 "BET FN FN Doc Az Blob Stor. Ex" implements "BET FN Fashion Doc
         end;
 
         // convert to safe filename
+        // TODO make a feature out of it
+        FriendlyName := FriendlyName.Split('=').Get(2);
+        // ...
+
         FriendlyName := FileManagement.GetSafeFileName(FriendlyName);
         exit(FriendlyName);
     end;
