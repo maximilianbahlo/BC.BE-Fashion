@@ -220,7 +220,7 @@ table 5079200 "BET FN Fashion Setup"
         {
 
             Caption = 'Post direct Transfer with FN';
-            InitValue = true;
+            InitValue = false;
             ToolTip = 'Specifies if direct transfers are posted using BE-terna Fashion posting methods.';
         }
         field(40; FDim1; Code[20])
@@ -336,13 +336,13 @@ table 5079200 "BET FN Fashion Setup"
         field(61; "Division used"; Boolean)
         {
             Caption = 'Division used';
-            InitValue = true;
+            InitValue = false;
             ToolTip = 'Specifies if divisions are used in the master data.';
         }
         field(62; "Main Waregroups used"; Boolean)
         {
             Caption = 'Main Waregroups used';
-            InitValue = true;
+            InitValue = false;
             ToolTip = 'Specifies if Main Waregroups are used in the master data.';
         }
         field(63; "Brands used"; Boolean)
@@ -684,6 +684,7 @@ table 5079200 "BET FN Fashion Setup"
         }
         field(330; "PostWithemptGen.Bus.PosGr.allo"; Boolean)
         {
+            InitValue = true;
             Caption = 'Posting with empty Gen. Bus. Posting Gr. allowed';
             ToolTip = 'Specifies if posting with an empty General Business Posting Group is allowed.';
         }

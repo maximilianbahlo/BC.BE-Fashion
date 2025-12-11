@@ -917,20 +917,22 @@ codeunit 5079410 "BET FN Item Functions"
 
                 if Item."BET FN Ident Nos Type Enum" <> ItemCategory."BET FN Def Ident Nos Type Enum" then
                     Item.Validate(Item."BET FN Ident Nos Type Enum", ItemCategory."BET FN Def Ident Nos Type Enum");
-                BETFNFashionSetup.Get();
-                if BETFNFashionSetup."Division used" then
-                    ItemCategory.TestField("BET FN Division");
-                if BETFNFashionSetup."Main Waregroups used" then
-                    ItemCategory.TestField("BET FN Main Waregroup");
+
+                if BETFNFashionSetup.Get() then begin
+                    if BETFNFashionSetup."Division used" then
+                        ItemCategory.TestField("BET FN Division");
+                    if BETFNFashionSetup."Main Waregroups used" then
+                        ItemCategory.TestField("BET FN Main Waregroup");
+                end;
+
                 Item."BET FN Division" := ItemCategory."BET FN Division";
                 Item."BET FN Main Waregroup" := ItemCategory."BET FN Main Waregroup";
                 SkipVATBusPostingGrPrice := false;
                 OnBeforeValidateVATBusPostingGrPrice(Item, xItem, CurrFieldNo_P, ItemCategory, SkipVATBusPostingGrPrice);
                 if not SkipVATBusPostingGrPrice then
-                    if Item."VAT Bus. Posting Gr. (Price)" = '' then begin
-                        ItemCategory.TestField("BET FN Def VAT Bus Post Gr Pr");
-                        Item.Validate(Item."VAT Bus. Posting Gr. (Price)", ItemCategory."BET FN Def VAT Bus Post Gr Pr");
-                    end;
+                    if Item."VAT Bus. Posting Gr. (Price)" = '' then
+                        if ItemCategory."BET FN Def VAT Bus Post Gr Pr" <> '' then
+                            Item.Validate(Item."VAT Bus. Posting Gr. (Price)", ItemCategory."BET FN Def VAT Bus Post Gr Pr");
             end;
 
         if (Item."Item Category Code" <> xItem."Item Category Code") and (Item."Item Category Code" <> '') then begin

@@ -1478,7 +1478,8 @@ codeunit 5079327 "BET FN Replenishment Mgt"
             if ItemLedgerEntry_PT."Entry Type" <> ItemLedgerEntry_PT."Entry Type"::Sale then
                 exit;
 
-            BETFNFashionSetup.Get();
+            if not BETFNFashionSetup.Get() then
+                exit;
 
             if (ItemLedgerEntry_PT.Quantity > 0) and (not BETFNFashionSetup."CsdrRets in SalesEntrsToRplnsh") then
                 exit;

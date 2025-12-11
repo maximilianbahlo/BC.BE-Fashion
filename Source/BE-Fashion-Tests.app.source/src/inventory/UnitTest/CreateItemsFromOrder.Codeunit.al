@@ -789,6 +789,8 @@ codeunit 92002 "Create Items From Order"
         // Execute standard data creation common for every Test
         BETFNLazySetup.Run();
 
+        BETFNFashionInitialize.EnableDefaultFNChecks();
+
         // Initialize Fashion Setup
         LibSales.CreateCustomerPriceGroup(CustomerPriceGroup, false, true, true);
         BETFNHelpersSetup.SetRetailPriceGroup(CustomerPriceGroup.Code);

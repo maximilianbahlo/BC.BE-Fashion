@@ -46,7 +46,8 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
         // ausgelagert aus COD90
         // TODO DAN: Macht die Abfrage tatsächlich Sinn oder lässt sich das an anderer Stelle besser lösen?
         //          Sobald eine Textzeile da ist, wird der Filter ohnehin nicht beachtet
-        FashionSetup_LT.Get();
+        if not FashionSetup_LT.Get() then
+            exit;
         if (PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::Order)
           and PurchaseHeader_PT.Receive and (not PurchaseHeader_PT.Ship) and (not PurchaseHeader_PT.Invoice)
           and FashionSetup_LT."Filter empty lines (Purchase)"

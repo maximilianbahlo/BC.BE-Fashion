@@ -97,7 +97,8 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
         CheckCompanyLocation(Rec);
 
         if Rec.Type = Rec.Type::" " then begin
-            BETFNFashionSetup.Get();
+            if not BETFNFashionSetup.Get() then
+                exit;
             if BETFNFashionSetup."Division used" then
                 Rec.TestField("BET FN Division");
             if BETFNFashionSetup."Main Waregroups used" then

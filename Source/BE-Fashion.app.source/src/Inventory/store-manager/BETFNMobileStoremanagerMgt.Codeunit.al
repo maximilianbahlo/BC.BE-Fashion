@@ -592,7 +592,9 @@ codeunit 5594150 "BET FN Mobile Storemanager Mgt"
         BETFNMobStoremanagerSetup: Record "BET FN Mob Storemanager Setup";
         GetSourceDocInbound: Codeunit "Get Source Doc. Inbound";
     begin
-        BETFNMobStoremanagerSetup.Get();
+        if not BETFNMobStoremanagerSetup.Get() then
+            exit;
+
         if not BETFNMobStoremanagerSetup."Auto Warehouse Receipt" then
             exit;
 

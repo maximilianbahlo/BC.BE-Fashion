@@ -69,7 +69,9 @@ codeunit 5232650 "BET FN Whse Good Data Mgt"
         BinLen_L: Integer;
         BinCodeLengthInvalidErr: Label 'Bin code length has to be %1 signs (%2).', Comment = '%1 %2';
     begin
-        BEWarehouseSetup_LT.Get();
+        if not BEWarehouseSetup_LT.Get() then
+            exit;
+
         if Bin_PT.Code = '' then
             exit;
 
@@ -117,13 +119,16 @@ codeunit 5232650 "BET FN Whse Good Data Mgt"
 #pragma warning restore AA0139
     end;
 
+    [Obsolete('#47111 Pending removal - Not used (29.1)', '27.1')]
     procedure CheckBinCodeUnique(Bin_PT: Record Bin)
     var
         BEWarehouseSetup_LT: Record "BET FN BE Warehouse Setup";
         Bin_LT: Record Bin;
         BinAlreadyExistsErr: Label 'Bin %1 already exists.', Comment = '%1';
     begin
-        BEWarehouseSetup_LT.Get();
+        if not BEWarehouseSetup_LT.Get() then
+            exit;
+
         if not BEWarehouseSetup_LT."Unique Bin Code" then
             exit;
 

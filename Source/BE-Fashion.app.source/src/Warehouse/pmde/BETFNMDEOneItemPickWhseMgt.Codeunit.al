@@ -119,7 +119,9 @@ codeunit 5407677 "BET FN MDE One ItemPickWhseMgt"
         NoOfLines_L: Integer;
     begin
         //WA prüfen ob ggfs. als Ein Artikel Auftrag durch geht.
-        BEWarehouseSetup_LT.Get();
+        if not BEWarehouseSetup_LT.Get() then
+            exit;
+
         if not BEWarehouseSetup_LT."Activate One Item Orders" then
             exit;
 

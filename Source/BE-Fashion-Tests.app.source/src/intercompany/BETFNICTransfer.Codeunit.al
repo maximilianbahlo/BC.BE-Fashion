@@ -588,6 +588,7 @@ codeunit 92007 "BET FN IC Transfer"
         GetFashionSetup();
         BETFNFashionSetup."PostWithemptGen.Bus.PosGr.allo" := true;
         BETFNFashionSetup."Non Gross Sales Price necess." := true;
+        BETFNFashionSetup."Post direct Transfer with FN" := true;
         BETFNFashionSetup.Validate("IC Order Type (Purchase)", BETFNOrderTypePurchase.Code);
         BETFNFashionSetup.Validate("IC Order Type (Sale)", BETFNOrderTypeSales.Code);
         BETFNFashionSetup.Validate("IC Order Nos.", NoSeries.Code);

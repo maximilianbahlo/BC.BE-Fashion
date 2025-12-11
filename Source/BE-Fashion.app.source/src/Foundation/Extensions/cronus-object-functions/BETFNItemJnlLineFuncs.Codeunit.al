@@ -31,7 +31,8 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
     begin
         //Fill fashion fields inCopyFromSalesLine().
         ItemJournalLine_PT."BET FN VAT Prod Posting Group" := SalesLine_PT."VAT Prod. Posting Group";
-        BEWarehouseSetup_LT.Get();
+        if not BEWarehouseSetup_LT.Get() then
+            exit;
         if BEWarehouseSetup_LT."Fashion Whse. Entry Posting" then begin
             ItemJournalLine_PT."BET FN Warehouse Source Type" := Database::"Sales Line";
             ItemJournalLine_PT."BET FN Warehouse Source Subt" := SalesLine_PT."Document Type".AsInteger();
@@ -99,7 +100,8 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
     begin
         //Fill fashion fields inCopyFromPurchLine().
         ItemJournalLine_PT."BET FN VAT Prod Posting Group" := PurchLine_PT."VAT Prod. Posting Group";
-        BEWarehouseSetup_LT.Get();
+        if not BEWarehouseSetup_LT.Get() then
+            exit;
         if BEWarehouseSetup_LT."Fashion Whse. Entry Posting" then begin
             ItemJournalLine_PT."BET FN Warehouse Source Type" := Database::"Purchase Line";
             ItemJournalLine_PT."BET FN Warehouse Source Subt" := PurchLine_PT."Document Type".AsInteger();

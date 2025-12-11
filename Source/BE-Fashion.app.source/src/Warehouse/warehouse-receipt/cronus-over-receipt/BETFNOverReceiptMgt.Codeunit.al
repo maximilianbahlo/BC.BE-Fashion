@@ -16,7 +16,8 @@
     var
         BETFNOverReceiptCheck: Interface "BET FN Over Receipt Check";
     begin
-        BETFNOverReceiptCheck := OverReceiptCheckTypeFactory();
+        if not OverReceiptCheckTypeFactory(BETFNOverReceiptCheck) then
+            exit(false);
 
         exit(BETFNOverReceiptCheck.IsOverReceiptPercentAllowedForOverReceiptCode(OverReceiptCode));
     end;
@@ -44,7 +45,8 @@
         if (xPurchaseLine.Quantity - xPurchaseLine."Over-Receipt Quantity") <= 0 then
             exit(true); // over-receipt is always allowed when the original quantity of the purchase line was zero (which happens if a new line is added from a warehouse receipt)
 
-        BETFNOverReceiptCheck := OverReceiptCheckTypeFactory();
+        if not OverReceiptCheckTypeFactory(BETFNOverReceiptCheck) then
+            exit(false);
 
         OverReceiptCode.Get(PurchaseLine."Over-Receipt Code");
 
@@ -160,13 +162,14 @@
         end;
     end;
 
-    local procedure OverReceiptCheckTypeFactory(): Interface "BET FN Over Receipt Check"
+    local procedure OverReceiptCheckTypeFactory(var BETFNOverReceiptCheck: Interface "BET FN Over Receipt Check"): Boolean
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
-        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+        if not BETFNFashionSetup.Get() then
+            exit(false);
 
-        exit(BETFNFashionSetup."Over-Receipt Percent Handling");
+        BETFNOverReceiptCheck := BETFNFashionSetup."Over-Receipt Percent Handling";
+        exit(true);
     end;
 }

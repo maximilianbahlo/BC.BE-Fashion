@@ -33,6 +33,7 @@ codeunit 92042 "BET FN Posting Group Helper"
         ItemCategory.Validate("BET FN Def Gen Prod Post Gr", 'HANDEL');
         ItemCategory.Validate("BET FN Def Inventory Post Gr", 'FERTIG');
         ItemCategory.Validate("BET FN Def VAT Bus Post Gr Pr", 'INLAND');
+        ItemCategory.Validate("BET FN Def VAT Prod Post Gr", 'VAT19');
     end;
 
     procedure GetDefaultVendorVATBusPostingGroup() VATBusPostingGroup: Code[20]

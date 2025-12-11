@@ -37,7 +37,7 @@ codeunit 5079451 "BET FN Purch Post Yes No Funcs"
             end;
             CallPurchPostWithSupressedCommit_FN(PurchaseHeader_PT);
         end else begin
-            if not ConfirmPost_FN(PurchaseHeader_PT) then begin
+            if not ConfirmPost_FN(PurchaseHeader_PT, HideDialog_P) then begin
                 IsHandled_P := true;
                 exit;
             end;
@@ -62,7 +62,7 @@ codeunit 5079451 "BET FN Purch Post Yes No Funcs"
             BETFNPurchasePostingFuncs.CallPurchPostWithSupressedCommit(PurchaseHeader_PT);
     end;
 
-    local procedure ConfirmPost_FN(var PurchaseHeader: Record "Purchase Header"): Boolean
+    local procedure ConfirmPost_FN(var PurchaseHeader: Record "Purchase Header"; HideDialog_P: Boolean): Boolean
     var
         ConfirmManagement: Codeunit "Confirm Management";
         Selection: Integer;
@@ -75,6 +75,10 @@ codeunit 5079451 "BET FN Purch Post Yes No Funcs"
         DefaultOption := 3;
 
         OnBeforeConfirmPost_FN(PurchaseHeader, DefaultOption);
+
+        // Skip dialog if HideDialog_P is true OR GUI is not available
+        if HideDialog_P or (not GuiAllowed) then
+            exit(true);
 
         case PurchaseHeader."Document Type" of
             PurchaseHeader."Document Type"::Order:
@@ -97,6 +101,7 @@ codeunit 5079451 "BET FN Purch Post Yes No Funcs"
                 if not ConfirmManagement.GetResponse(StrSubstNo(PostConfirmQst, Format(PurchaseHeader."Document Type")), false) then
                     exit(false);
         end;
+
         PurchaseHeader."Print Posted Documents" := false;
 
         exit(true);

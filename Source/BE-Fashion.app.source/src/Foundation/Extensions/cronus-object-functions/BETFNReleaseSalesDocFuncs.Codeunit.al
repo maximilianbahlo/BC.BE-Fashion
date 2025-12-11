@@ -11,6 +11,7 @@ codeunit 5138669 "BET FN Release Sales Doc Funcs"
                       tabledata "Location" = r,
                       tabledata "Sales Header" = m,
                       tabledata "Sales Line" = rm,
+                      tabledata "Item" = r,
                       tabledata "Warehouse Shipment Line" = rm;
 
     /// <summary>
@@ -42,6 +43,7 @@ codeunit 5138669 "BET FN Release Sales Doc Funcs"
     var
         BOMComponent_LT: Record "BOM Component";
         SalesLine_LT: Record "Sales Line";
+        Item: Record Item;
         IsHandled: Boolean;
         NoExplodingCombinationExistingErr: Label 'Not exploded combination tem %1 existing in sales order line %2.', Comment = '%1 %2';
     begin
@@ -56,6 +58,9 @@ codeunit 5138669 "BET FN Release Sales Doc Funcs"
         SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
         if SalesLine_LT.FindSet() then
             repeat
+                Item.Get(SalesLine_LT."No.");
+                if not Item."BET FN Set Item" then
+                    exit;
                 BOMComponent_LT.Reset();
                 BOMComponent_LT.SetRange("Parent Item No.", SalesLine_LT."No.");
                 BOMComponent_LT.SetRange("BET FN Parent Variant Code", SalesLine_LT."Variant Code");
@@ -82,7 +87,8 @@ codeunit 5138669 "BET FN Release Sales Doc Funcs"
         if SalesHeader_PT."BET FN Created From Commission" then
             exit;
 
-        FashionSetup_LT.Get();
+        if not FashionSetup_LT.Get() then
+            exit;
         if not FashionSetup_LT."Check Sales Doc. Unit Price" then
             exit;
 

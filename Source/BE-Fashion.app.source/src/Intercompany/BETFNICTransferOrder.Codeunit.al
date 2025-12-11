@@ -552,14 +552,17 @@ codeunit 5079254 "BET FN IC Transfer Order"
 
     local procedure IsIntercompanyTransfer(TransferFromCode: Code[10]; TransferToCode: Code[10]; TransferFromCompanyName: Text[30]; TransferToCompanyName: Text[30]): Boolean
     var
+        BETFNICSetup: Record "BET FN Intercompany Setup";
         IsHandled, Result : Boolean;
     begin
         OnBeforeIsIntercompanyTransfer(IsHandled, Result);
         if IsHandled then
             exit(Result);
 
-        GetFashionICSetup();
-        if not BETFNIntercompanySetup."Use IC Transfer Order" then
+        if not BETFNICSetup.Get() then
+            exit(false);
+
+        if not BETFNICSetup."Use IC Transfer Order" then
             exit(false);
 
         if (TransferFromCode = '') or (TransferToCode = '') then

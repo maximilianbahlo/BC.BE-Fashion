@@ -40,7 +40,6 @@ codeunit 5079213 "BET FN Setup Logc New Constrtn"
         end;
 
         BEWarehouseSetup_LT."Fashion Whse. Entry Posting" := true;
-        BEWarehouseSetup_LT."Unique Bin Code" := true;
         BEWarehouseSetup_LT."Registering Date Type in Bin C" := BEWarehouseSetup_LT."Registering Date Type in Bin C"::"Last Entry";
         BEWarehouseSetup_LT."Field Length Bin Level 1" := 0;
         BEWarehouseSetup_LT."Field Length Bin Level 2" := 2;

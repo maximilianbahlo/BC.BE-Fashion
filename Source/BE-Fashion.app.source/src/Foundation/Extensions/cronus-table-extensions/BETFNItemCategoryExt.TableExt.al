@@ -106,23 +106,13 @@ tableextension 5407859 "BET FN Item Category Ext" extends "Item Category"
             ToolTip = 'Specifies the Division.';
             trigger OnValidate()
             var
-                FashionSetup_LT: Record "BET FN Fashion Setup";
                 MainWaregroup_LT: Record "BET FN Main Waregroup";
-                BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
             begin
 #pragma warning disable LC0068 // TODO: - refactor Code in TableExtension                
-                if "BET FN Division" <> '' then begin
-                    FashionSetup_LT.Get();
-                    if not FashionSetup_LT."Division used" then
-                        BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Division used"));
-                    if "BET FN Main Waregroup" <> '' then begin
-                        if not FashionSetup_LT."Main Waregroups used" then
-                            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Main Waregroups used"));
-                        MainWaregroup_LT.Get("BET FN Main Waregroup");
+                if "BET FN Division" <> '' then
+                    if MainWaregroup_LT.Get("BET FN Main Waregroup") then
                         if MainWaregroup_LT.Division <> "BET FN Division" then
                             "BET FN Main Waregroup" := '';
-                    end;
-                end;
 #pragma warning restore LC0068 // TODO: - refactor Code in TableExtension                
             end;
         }
@@ -134,18 +124,12 @@ tableextension 5407859 "BET FN Item Category Ext" extends "Item Category"
             ToolTip = 'Specifies the Main Waregroup.';
             trigger OnValidate()
             var
-                FashionSetup_LT: Record "BET FN Fashion Setup";
                 MainWaregroup_LT: Record "BET FN Main Waregroup";
-                BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
             begin
 #pragma warning disable LC0068 // TODO: - refactor Code in TableExtension                
-                if "BET FN Main Waregroup" <> '' then begin
-                    FashionSetup_LT.Get();
-                    if not FashionSetup_LT."Main Waregroups used" then
-                        BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Main Waregroups used"));
-                    MainWaregroup_LT.Get("BET FN Main Waregroup");
-                    "BET FN Division" := MainWaregroup_LT.Division;
-                end;
+                if "BET FN Main Waregroup" <> '' then
+                    if MainWaregroup_LT.Get("BET FN Main Waregroup") then
+                        "BET FN Division" := MainWaregroup_LT.Division;
 #pragma warning restore LC0068 // TODO: - refactor Code in TableExtension                
             end;
         }

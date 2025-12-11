@@ -28,6 +28,9 @@ table 5232650 "BET FN BE Warehouse Setup"
         {
             Caption = 'Unique Bin Code';
             ToolTip = 'Specifies if the Bin Code must be unique.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#47111 Pending removal - Not used (29.1)';
+            ObsoleteTag = '27.1';
         }
         field(12; "Registering Date Type in Bin C"; Option)
         {

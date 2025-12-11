@@ -756,11 +756,11 @@ codeunit 5079401 "BET FN Sales Line Functions"
         FashionSetup_LT: Record "BET FN Fashion Setup";
     begin
         // Skip shipment date calculation using calendar
-        FashionSetup_LT.Get();
-        if not FashionSetup_LT."Use Calendar for Sale" then begin
-            SalesLine_PT."Shipment Date" := SalesHeader_PT."Shipment Date";
-            IsHandled_P := true;
-        end;
+        if FashionSetup_LT.Get() then
+            if not FashionSetup_LT."Use Calendar for Sale" then begin
+                SalesLine_PT."Shipment Date" := SalesHeader_PT."Shipment Date";
+                IsHandled_P := true;
+            end;
 
     end;
 

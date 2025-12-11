@@ -56,7 +56,9 @@ codeunit 5079421 "BET FN Release Purch Doc Funcs"
         if PurchHeader_PT."BET FN Created From Commission" then
             exit;
 
-        FashionSetup_LT.Get();
+        if not FashionSetup_LT.Get() then
+            exit;
+
         if not FashionSetup_LT."Check Purch Direct Unit Cost" then
             exit;
 

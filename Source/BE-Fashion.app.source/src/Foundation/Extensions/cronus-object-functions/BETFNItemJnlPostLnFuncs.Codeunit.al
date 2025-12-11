@@ -78,19 +78,19 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
         if ItemLedgerEntry_PT.Open then
             if not ((ItemJournalLine_PT."Document Type" in [ItemJournalLine_PT."Document Type"::"Purchase Return Shipment", ItemJournalLine_PT."Document Type"::"Purchase Receipt"]) and
                     (ItemJournalLine_PT."Job No." <> ''))
-            then begin
-                FashionSetup_LT.Get();
-                Item_LT.Get(ItemLedgerEntry_PT."Item No.");
-                if Item_LT."Item Tracking Code" <> '' then
-                    ItemTrackingCode_LT.Get(Item_LT."Item Tracking Code")
-                else
-                    ItemTrackingCode_LT.Init();
-                if (ItemLedgerEntry_PT.Quantity < 0) and
-                   (not FashionSetup_LT."Negativ Inventory allowed") and
-                   (ItemTrackingCode_LT."SN Specific Tracking" or ItemTrackingCode_LT."Lot Specific Tracking")
-                then
-                    Error(ItemTrackingSerialNoCannotBeAppliedErr, ItemJournalLine_PT."Serial No.", ItemJournalLine_PT."Lot No.", ItemJournalLine_PT."Item No.", ItemJournalLine_PT."Variant Code");
-            end;
+            then
+                if FashionSetup_LT.Get() then begin
+                    Item_LT.Get(ItemLedgerEntry_PT."Item No.");
+                    if Item_LT."Item Tracking Code" <> '' then
+                        ItemTrackingCode_LT.Get(Item_LT."Item Tracking Code")
+                    else
+                        ItemTrackingCode_LT.Init();
+                    if (ItemLedgerEntry_PT.Quantity < 0) and
+                       (not FashionSetup_LT."Negativ Inventory allowed") and
+                       (ItemTrackingCode_LT."SN Specific Tracking" or ItemTrackingCode_LT."Lot Specific Tracking")
+                    then
+                        Error(ItemTrackingSerialNoCannotBeAppliedErr, ItemJournalLine_PT."Serial No.", ItemJournalLine_PT."Lot No.", ItemJournalLine_PT."Item No.", ItemJournalLine_PT."Variant Code");
+                end;
     end;
 
     /// <summary>
@@ -590,15 +590,14 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
         if Location_LT."BET FN No Check Unit Cost Nec" then
             exit;
 
-        if not Item_LT.Get(ValueEntry_PT."Item No.") then
-            Clear(Item_LT);
+        if not Item_LT.Get(ValueEntry_PT."Item No.") then //TODO prüfen ob nötig
+            exit;
 
         if Item_LT."BET FN No Check Unit Cost Nec" then
             exit;
 
-        if not ItemVariant_LT.Get(ValueEntry_PT."Item No.", ValueEntry_PT."Variant Code") then
-            Clear(ItemVariant_LT);
-        ItemVariant_LT.CalcFields("BET FN Colour Description");
+        if ItemVariant_LT.Get(ValueEntry_PT."Item No.", ValueEntry_PT."Variant Code") then
+            ItemVariant_LT.CalcFields("BET FN Colour Description");
 
         if Item_LT."No. 2" <> '' then
             ItemNo_L := Item_LT."No. 2"
@@ -614,6 +613,8 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
                             ValueEntry_PT."BET FN Size Run",
                             ValueEntry_PT."BET FN Size");
     end;
+
+
 
     /// <summary>
     /// CheckPostingNotAllowed.

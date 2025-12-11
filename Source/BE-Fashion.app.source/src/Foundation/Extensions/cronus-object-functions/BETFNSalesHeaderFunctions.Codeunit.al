@@ -28,7 +28,8 @@ codeunit 5079400 "BET FN Sales Header Functions"
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
     begin
-        FashionSetup_LT.Get();
+        if not FashionSetup_LT.Get() then
+            exit;
         SalesHeader_PT."BET FN Order Season" := FashionSetup_LT."Current Sales Season";
         OnAfterInitSalesHeader(SalesHeader_PT);
     end;

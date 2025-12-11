@@ -139,7 +139,9 @@ codeunit 5138710 "BET FN BOM Component Functions"
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
-        BETFNFashionSetup.Get();
+        if not BETFNFashionSetup.Get() then
+            exit;
+
         if not BETFNFashionSetup."Use FN Production Handling" then
             exit;
         // Übernommen aus TAB90 CopyFromItem().

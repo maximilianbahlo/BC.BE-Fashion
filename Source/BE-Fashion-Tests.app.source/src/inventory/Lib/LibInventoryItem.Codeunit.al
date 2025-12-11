@@ -252,6 +252,7 @@ codeunit 92108 "Lib Inventory Item"
         ItemCategory.Validate("BET FN Def Gen Prod Post Gr", GeneralPostingSetup."Gen. Prod. Posting Group");
         ItemCategory.Validate("BET FN Def Inventory Post Gr", InventoryPostingGroup.Code);
         ItemCategory.Validate("BET FN Def VAT Bus Post Gr Pr", VATPostingSetup."VAT Bus. Posting Group");
+        ItemCategory.Validate("BET FN Def VAT Prod Post Gr", VATPostingSetup."VAT Prod. Posting Group");
     end;
     #endregion
 }

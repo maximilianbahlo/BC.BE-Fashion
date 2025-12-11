@@ -28,6 +28,9 @@ page 5232650 "BET FN BE Warehouse Setup"
                 }
                 field("Unique Bin Code"; Rec."Unique Bin Code")
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#47111 Pending removal - Not used (29.1)';
+                    ObsoleteTag = '27.1';
                 }
                 #region [pmde]
                 group("Warehouse Correction")

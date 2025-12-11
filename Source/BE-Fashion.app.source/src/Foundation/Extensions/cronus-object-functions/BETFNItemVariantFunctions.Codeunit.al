@@ -11,6 +11,7 @@ codeunit 5138731 "BET FN Item Variant Functions"
                       tabledata "Item Ledger Entry" = r,
                       tabledata "Item Variant" = r,
                       tabledata "Production BOM Line" = r,
+                      tabledata "BET FN Fashion Setup" = r,
                       tabledata "Purchase Line" = r,
                       tabledata "Sales Line" = r;
 
@@ -89,11 +90,15 @@ codeunit 5138731 "BET FN Item Variant Functions"
     var
         Item_LT: Record Item;
         ItemVariant_LT: Record "Item Variant";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         VariantAlreadyExistsErr: Label 'Variant already exists for %1 %2 %3 %4 %5 %6 %7 %8.', Comment = '%1 %2 %3 %4 %5 %6 %7 %8';
     begin
         // Check if variant for size run, size and colour is already existing.
         Item_LT.Get(ItemVariant_PT."Item No.");
         if Item_LT."BET FN Ident Nos Type Enum" = Item_LT."BET FN Ident Nos Type Enum"::Default then
+            exit;
+
+        if not BETFNFashionSetup.Get() or not BETFNFashionSetup."Use FN Item Variant" then
             exit;
 
         ItemVariant_LT.SetCurrentKey("Item No.");
@@ -104,7 +109,7 @@ codeunit 5138731 "BET FN Item Variant Functions"
         ItemVariant_LT.SetRange("BET FN Size", ItemVariant_PT."BET FN Size");
         if not ItemVariant_LT.IsEmpty() then
             Error(VariantAlreadyExistsErr, ItemVariant_PT.FieldCaption("Item No."), ItemVariant_PT."Item No.", ItemVariant_PT.FieldCaption("BET FN Size Run"), ItemVariant_PT."BET FN Size Run",
-              ItemVariant_PT.FieldCaption("BET FN Colour"), ItemVariant_PT."BET FN Colour", ItemVariant_PT.FieldCaption("BET FN Size"), ItemVariant_PT."BET FN Size");
+            ItemVariant_PT.FieldCaption("BET FN Colour"), ItemVariant_PT."BET FN Colour", ItemVariant_PT.FieldCaption("BET FN Size"), ItemVariant_PT."BET FN Size");
     end;
 
     /// <summary>

@@ -73,7 +73,8 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
                 exit;
         end;
 
-        FashionSetup_LT.Get();
+        if not FashionSetup_LT.Get() then
+            exit;
         IsHandled := false;
         OnCheckDirectTransferOnBeforeCheckFNDirTransfer(TransferHeader_PT, FashionSetup_LT, IsHandled);
         if IsHandled then
@@ -89,8 +90,9 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
     procedure DisableDirectTransfer(var TransferHeader_PT: Record "Transfer Header")
     begin
         // "Direkte Umlagerung" deaktivieren, wenn ein Transitlagerort angegeben ist
-        if TransferHeader_PT."In-Transit Code" <> '' then
-            TransferHeader_PT.Validate("Direct Transfer", false);
+        if TransferHeader_PT."No." <> '' then
+            if TransferHeader_PT."In-Transit Code" <> '' then
+                TransferHeader_PT.Validate("Direct Transfer", false);
     end;
 
     /// <summary>
@@ -492,7 +494,8 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
     begin
-        FashionSetup_LT.Get();
+        if not FashionSetup_LT.Get() then
+            exit;
         IsHandled := true;
 
         if TransferLine.Find('-') then

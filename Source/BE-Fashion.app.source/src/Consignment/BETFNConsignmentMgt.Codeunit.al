@@ -59,9 +59,13 @@ codeunit 5407705 "BET FN Consignment Mgt"
     procedure ChangePostingGroupsForItemConsignment(var Item_PT: Record Item; CheckExistingEntries_P: Boolean)
     var
         ItemCategory_LT: Record "Item Category";
+        BETFNContosoDemoToolSI: Codeunit "BET FN Contoso Demo Tool SI";
         LineModify_L: Boolean;
         IsHandled_L: Boolean;
     begin
+        if BETFNContosoDemoToolSI.CheckIfContosoDemoDataIsCallerModule() then
+            exit;
+
         if (Item_PT."Item Category Code" = '') then
             exit;
 
@@ -1111,11 +1115,11 @@ codeunit 5407705 "BET FN Consignment Mgt"
                     case PurchaseHeader."Document Type" of
                         PurchaseHeader."Document Type"::Invoice:
 
-                                CreateInvoiceLinesFromSLSRPTEntryEx(PurchaseHeader, TempBETFNEDIExportEntry);
+                            CreateInvoiceLinesFromSLSRPTEntryEx(PurchaseHeader, TempBETFNEDIExportEntry);
 
                         PurchaseHeader."Document Type"::"Credit Memo":
 
-                                CreateCrMemoLinesFromSLSRPTEntryEx(PurchaseHeader, TempBETFNEDIExportEntry);
+                            CreateCrMemoLinesFromSLSRPTEntryEx(PurchaseHeader, TempBETFNEDIExportEntry);
                     end
                 else
                     // Nicht Bestandsgeführter Konsignationswarelieferant

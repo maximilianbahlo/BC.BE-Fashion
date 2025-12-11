@@ -994,14 +994,13 @@ codeunit 5079403 "BET FN Purchase Line Functions"
                     if Item_LT."Vendor No." <> PurchHeader_LT."Buy-from Vendor No." then
                         Message(ItemNoIsConnectedWithVendorMsg, PurchLine_PT."No.", Item_LT."Vendor No.", Item_LT."Vendor Item No.");
         end;
-        if PurchHeader_LT."Document Type" = PurchHeader_LT."Document Type"::Order then begin
-            FashionSetup_LT.Get();
-            if FashionSetup_LT."Check PO Exp. Rec. Date" then
-                PurchHeader_LT.TestField("Expected Receipt Date");
-            if FashionSetup_LT."Check PO Order Date" then
-                PurchHeader_LT.TestField("Order Date");
-        end;
-
+        if PurchHeader_LT."Document Type" = PurchHeader_LT."Document Type"::Order then
+            if FashionSetup_LT.Get() then begin
+                if FashionSetup_LT."Check PO Exp. Rec. Date" then
+                    PurchHeader_LT.TestField("Expected Receipt Date");
+                if FashionSetup_LT."Check PO Order Date" then
+                    PurchHeader_LT.TestField("Order Date");
+            end;
     end;
 
     /// <summary>

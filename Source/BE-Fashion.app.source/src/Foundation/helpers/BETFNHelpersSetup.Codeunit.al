@@ -708,6 +708,7 @@ codeunit 5079260 "BET FN Helpers - Setup"
     /// <summary>
     /// DisableUniqueBinCode.
     /// </summary>
+    [Obsolete('#47111 Pending removal - Not used (29.1)', '27.1')]
     procedure DisableUniqueBinCode()
     var
         BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
@@ -721,6 +722,7 @@ codeunit 5079260 "BET FN Helpers - Setup"
     /// <summary>
     /// EnableUniqueBinCode.
     /// </summary>
+    [Obsolete('#47111 Pending removal - Not used (29.1)', '27.1')]
     procedure EnableUniqueBinCode()
     var
         BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";

@@ -764,7 +764,9 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
         NoOfSumQuantity_L: Decimal;
         NoOfLines_L: Integer;
     begin
-        BEWarehouseSetup_LT.Get();
+        if not BEWarehouseSetup_LT.Get() then
+            exit;
+
         if BEWarehouseSetup_LT."Mulit Order Max.No.Of.Pos.Whse" <= 0 then
             exit;
 
