@@ -22,7 +22,7 @@ jobs:
 
       - name: Assign labels
         id: action-assign-labels  
-        uses: mauroalderete/action-assign-labels@v1
+        uses: mauroalderete/action-assign-labels@v1.5.1
         with:
           pull-request-number: ${{ github.event.pull_request.number }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
