@@ -24581,7 +24581,7 @@
         </trans-unit>
         <trans-unit id="Table 2828153316 - Field 3672957331 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Ident Numbers Type.</source>
-          <target state="needs-l10n">Gibt den Identnummerntyp an.</target>
+          <target state="translated">Gibt den Identnummerntyp an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Component Providing Ln - Field Ident Numbers Type Enum - Property ToolTip</note>
           <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Specifies the Ident Numbers Type.</note>

@@ -24579,6 +24579,20 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Component Providing Ln - Field Ident Numbers Type - Property OptionCaption</note>
         </trans-unit>
+        <trans-unit id="Table 2828153316 - Field 3672957331 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Ident Numbers Type.</source>
+          <target state="translated">Gibt den Identnummerntyp an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Component Providing Ln - Field Ident Numbers Type Enum - Property ToolTip</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Specifies the Ident Numbers Type.</note>
+        </trans-unit>
+        <trans-unit id="Table 2828153316 - Field 3672957331 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ident Numbers Type</source>
+          <target state="translated">Identnummerntyp</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Component Providing Ln - Field Ident Numbers Type Enum - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator (mit Tooltip-Kontext): Ident Numbers Type &lt;&lt;&lt;CTX Specifies the Ident Numbers Type.</note>
+        </trans-unit>
         <trans-unit id="Table 2828153316 - Field 433849524 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Inv. Qty. Comp. Loc. (Base).</source>
           <target state="translated">Gibt die Menge (Basis) des Wareneingangs an.</target>
@@ -43763,7 +43777,7 @@
         </trans-unit>
         <trans-unit id="Table 3778302012 - Field 1476103464 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies if partly transfered orders are deleted.</source>
-          <target state="needs-adaptation">Gibt an, ob teilweise umgelagerte Umlagerungsaufträge gelöscht werden</target>
+          <target state="translated">Gibt an, ob teilweise umgelagerte Umlagerungsaufträge gelöscht werden</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Complete Transfer Order - Property ToolTip</note>
         </trans-unit>
@@ -44051,7 +44065,7 @@
         </trans-unit>
         <trans-unit id="Table 3778302012 - Field 3642925328 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Default Return Location Code. It is overwritten in sales return lines if an alternative setup is specified for the return reason.</source>
-          <target state="needs-adaptation">Gibt den Standard Retourenlager an. Der Standard Retourenlager wird in Verkaufsreklamationszeilen überschrieben, wenn eine abweichende Einrichtung am Reklamationsgrund hinterlegt ist</target>
+          <target state="translated">Gibt den Standard Retourenlager an. Der Standard Retourenlager wird in Verkaufsreklamationszeilen überschrieben, wenn eine abweichende Einrichtung am Reklamationsgrund hinterlegt ist</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Default Return Location - Property ToolTip</note>
         </trans-unit>
@@ -50702,6 +50716,20 @@
           <target state="translated">Standard,Einzelident,Gruppenident,EAN</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Identification Card - Field Ident Numbers Type - Property OptionCaption</note>
+        </trans-unit>
+        <trans-unit id="Table 70778287 - Field 3672957331 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Ident Numbers Type.</source>
+          <target state="translated">Gibt den Identnummerntyp an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Identification Card - Field Ident Numbers Type Enum - Property ToolTip</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Specifies the Ident Numbers Type.</note>
+        </trans-unit>
+        <trans-unit id="Table 70778287 - Field 3672957331 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ident Numbers Type</source>
+          <target state="translated">Identnummerntyp</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Identification Card - Field Ident Numbers Type Enum - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator (mit Tooltip-Kontext): Ident Numbers Type &lt;&lt;&lt;CTX Specifies the Ident Numbers Type.</note>
         </trans-unit>
         <trans-unit id="Table 70778287 - Field 2037375551 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Inventory Posting Group</source>
@@ -75183,6 +75211,20 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Intercompany Setup - Field Allow SalesInv no prev. Shipm. - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2697337345 - Field 1106365973 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies that Dimension 1 on purchase lines for purchase credit memo and purchase invoice will not be overridden when creating intercompany documents. In this case the dimension 1 is not taken from the document of the inbox. Instead the default dimension 1 of the target company is used.</source>
+          <target state="needs-l10n">Gibt an, dass Dimension 1 in Einkaufszeilen für Einkaufsgutschrift und Einkaufsrechnung beim Erstellen von Intercompanybelegen nicht überschrieben wird. In diesem Fall wird die Dimension 1 nicht aus dem Beleg des Eingangs übernommen. Stattdessen wird die Standarddimension 1 des Zielmandanten verwendet.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Intercompany Setup - Field Do not override Dim1 - Property ToolTip</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Specifies that Dimension 1 on purchase lines for purchase credit memo and purchase invoice will not be overridden when creating intercompany documents. In this case the dimension 1 is not taken from the document of the inbox. Instead the default dimension 1 of the target company is used.</note>
+        </trans-unit>
+        <trans-unit id="Table 2697337345 - Field 1106365973 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Do not override Dim1</source>
+          <target state="translated">Dim1 nicht überschreiben</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Intercompany Setup - Field Do not override Dim1 - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator (mit Tooltip-Kontext): Do not override Dim1 &lt;&lt;&lt;CTX Specifies that Dimension 1 on purchase lines for purchase credit memo and purchase invoice will not be overridden when creating intercompany documents. In this case the dimension 1 is not taken from the document of the inbox. Instead the default dimension 1 of the target company is used.</note>
+        </trans-unit>
         <trans-unit id="Table 2697337345 - Field 3871385283 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies that intercompany and drop shipment is used combined.</source>
           <target state="translated">Gibt an, dass Intercompany und Direktlieferung in Kombination verwendet werden.</target>
@@ -75254,6 +75296,20 @@
           <target state="translated">Verkaufsrechnung buchen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Intercompany Setup - Field Post Sales invoice - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2697337345 - Field 2526745762 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies that the warehouse receipt for a return shipment is posted in intercompany drop shipment scenarios.</source>
+          <target state="translated">Gibt an, dass der Wareneingang für eine Rücksendung in Intercompany-Direktlieferungszenarien gebucht wird.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Intercompany Setup - Field Post Whse-Rcpt Return-Shipment - Property ToolTip</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Specifies that the warehouse receipt for a return shipment is posted in intercompany drop shipment scenarios.</note>
+        </trans-unit>
+        <trans-unit id="Table 2697337345 - Field 2526745762 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Post Whse-Rcpt for Return-Shipment</source>
+          <target state="translated">WA für Rücklieferung buchen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Intercompany Setup - Field Post Whse-Rcpt Return-Shipment - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator (mit Tooltip-Kontext): Post Whse-Rcpt for Return-Shipment &lt;&lt;&lt;CTX Specifies that the warehouse receipt for a return shipment is posted in intercompany drop shipment scenarios.</note>
         </trans-unit>
         <trans-unit id="Table 2697337345 - Field 957628612 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies if warehouse receipts are posted.</source>
@@ -102285,6 +102341,20 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Package Line - Field Identification Nos Type - Property OptionCaption</note>
         </trans-unit>
+        <trans-unit id="Table 3449911673 - Field 3216795413 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Identification Nos Type.</source>
+          <target state="translated">Gibt 'Identnummerntyp' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Package Line - Field Identification Nos Type Enum - Property ToolTip</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Specifies the Identification Nos Type.</note>
+        </trans-unit>
+        <trans-unit id="Table 3449911673 - Field 3216795413 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ident Numbers Type</source>
+          <target state="translated">Identnummerntyp</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Package Line - Field Identification Nos Type Enum - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator (mit Tooltip-Kontext): Ident Numbers Type &lt;&lt;&lt;CTX Specifies the Identification Nos Type.</note>
+        </trans-unit>
         <trans-unit id="Table 3449911673 - Field 568743302 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item No.</source>
           <target state="translated">Gibt die Artikelnr. an.</target>
@@ -107223,6 +107293,181 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Physical Invt D Arch - Field Valuation Starting Date - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 3624812978 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Picking Statistics Buffer</source>
+          <target state="translated">Kommissionierstatistikpuffer</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Pick Statistics Buf - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Picking Statistics Buffer</note>
+        </trans-unit>
+        <trans-unit id="Table 3624812978 - Field 3397177271 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the colour code. If empty, statistics are aggregated for all colours of the item.</source>
+          <target state="translated">Gibt den Farbcode an. Wenn leer, werden Statistiken für alle Farben des Artikels aggregiert.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Pick Statistics Buf - Field Colour Code - Property ToolTip</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Specifies the colour code. If empty, statistics are aggregated for all colours of the item.</note>
+        </trans-unit>
+        <trans-unit id="Table 3624812978 - Field 3397177271 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Colour Code</source>
+          <target state="translated">Farbcode</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Pick Statistics Buf - Field Colour Code - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator (mit Tooltip-Kontext): Colour Code &lt;&lt;&lt;CTX Specifies the colour code. If empty, statistics are aggregated for all colours of the item.</note>
+        </trans-unit>
+        <trans-unit id="Table 3624812978 - Field 486908828 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the picking proposal document number.</source>
+          <target state="translated">Gibt die Nummer des Kommissioniervorschlags an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Pick Statistics Buf - Field Document No. - Property ToolTip</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Specifies the picking proposal document number.</note>
+        </trans-unit>
+        <trans-unit id="Table 3624812978 - Field 486908828 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Document No.</source>
+          <target state="translated">Belegnr.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Pick Statistics Buf - Field Document No. - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator (mit Tooltip-Kontext): Document No. &lt;&lt;&lt;CTX Specifies the picking proposal document number.</note>
+        </trans-unit>
+        <trans-unit id="Table 3624812978 - Field 568743302 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the item number for the statistics calculation.</source>
+          <target state="translated">Gibt die Artikelnummer für die Statistikberechnung an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Pick Statistics Buf - Field Item No. - Property ToolTip</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Specifies the item number for the statistics calculation.</note>
+        </trans-unit>
+        <trans-unit id="Table 3624812978 - Field 568743302 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item No.</source>
+          <target state="translated">Artikelnr.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Pick Statistics Buf - Field Item No. - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator (mit Tooltip-Kontext): Item No. &lt;&lt;&lt;CTX Specifies the item number for the statistics calculation.</note>
+        </trans-unit>
+        <trans-unit id="Table 3624812978 - Field 1496008773 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the quantity with 100% delivery accuracy (fully deliverable) for this item/colour/size run combination.</source>
+          <target state="translated">gibt die Artikelmenge für Artikelfarben an, die zu 100% zugeteilt werden können.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Pick Statistics Buf - Field Qty. Allocate 100% - Property ToolTip</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Specifies the quantity with 100% delivery accuracy (fully deliverable) for this item/colour/size run combination.</note>
+        </trans-unit>
+        <trans-unit id="Table 3624812978 - Field 1496008773 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Qty. Allocate 100%</source>
+          <target state="translated">Menge zugeteilt 100 %</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Pick Statistics Buf - Field Qty. Allocate 100% - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator (mit Tooltip-Kontext): Qty. Allocate 100% &lt;&lt;&lt;CTX Specifies the quantity with 100% delivery accuracy (fully deliverable) for this item/colour/size run combination.</note>
+        </trans-unit>
+        <trans-unit id="Table 3624812978 - Field 3296762733 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the quantity with delivery accuracy equal to or greater than the threshold value for this item/colour/size run combination.</source>
+          <target state="translated">gibt die Artikelmenge für Artikelfarben an, die unter Berücksichtigung des Schwellenwerts zugeteilt werden kann</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Pick Statistics Buf - Field Qty. Allocate Threshold Value - Property ToolTip</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Specifies the quantity with delivery accuracy equal to or greater than the threshold value for this item/colour/size run combination.</note>
+        </trans-unit>
+        <trans-unit id="Table 3624812978 - Field 3296762733 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Qty. Allocate Threshold Value</source>
+          <target state="translated">Menge Zuteilung mit Schwellenwert</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Pick Statistics Buf - Field Qty. Allocate Threshold Value - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator (mit Tooltip-Kontext): Qty. Allocate Threshold Value &lt;&lt;&lt;CTX Specifies the quantity with delivery accuracy equal to or greater than the threshold value for this item/colour/size run combination.</note>
+        </trans-unit>
+        <trans-unit id="Table 3624812978 - Field 2425445373 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the allocated quantity for this item/colour/size run combination.</source>
+          <target state="translated">Gibt die zugewiesene Menge für diese Kombination aus Artikel, Farbe und Größengang an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Pick Statistics Buf - Field Qty. Allocated - Property ToolTip</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Specifies the allocated quantity for this item/colour/size run combination.</note>
+        </trans-unit>
+        <trans-unit id="Table 3624812978 - Field 2425445373 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Qty. Allocated</source>
+          <target state="translated">Menge zugeteilt</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Pick Statistics Buf - Field Qty. Allocated - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator (mit Tooltip-Kontext): Qty. Allocated &lt;&lt;&lt;CTX Specifies the allocated quantity for this item/colour/size run combination.</note>
+        </trans-unit>
+        <trans-unit id="Table 3624812978 - Field 562851066 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the quantity that could not be allocated for this item/colour/size run combination.</source>
+          <target state="translated">Gibt die Menge an, die für diese Kombination aus Artikel, Farbe und Größengang nicht zugeteilt werden konnte.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Pick Statistics Buf - Field Qty. Not Allocated - Property ToolTip</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Specifies the quantity that could not be allocated for this item/colour/size run combination.</note>
+        </trans-unit>
+        <trans-unit id="Table 3624812978 - Field 562851066 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Qty. Not Allocated</source>
+          <target state="translated">Menge nicht zugeteilt</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Pick Statistics Buf - Field Qty. Not Allocated - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator (mit Tooltip-Kontext): Qty. Not Allocated &lt;&lt;&lt;CTX Specifies the quantity that could not be allocated for this item/colour/size run combination.</note>
+        </trans-unit>
+        <trans-unit id="Table 3624812978 - Field 851661840 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the total ordered quantity for this item/colour/size run combination.</source>
+          <target state="translated">Gibt die gesamte bestellte Menge für diese Kombination aus Artikel, Farbe und Größengang an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Pick Statistics Buf - Field Qty. Order - Property ToolTip</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Specifies the total ordered quantity for this item/colour/size run combination.</note>
+        </trans-unit>
+        <trans-unit id="Table 3624812978 - Field 851661840 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Qty. Order</source>
+          <target state="translated">Menge Auftrag</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Pick Statistics Buf - Field Qty. Order - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator (mit Tooltip-Kontext): Qty. Order &lt;&lt;&lt;CTX Specifies the total ordered quantity for this item/colour/size run combination.</note>
+        </trans-unit>
+        <trans-unit id="Table 3624812978 - Field 1873568183 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the outstanding quantity in warehouse shipments for this item/colour/size run combination.</source>
+          <target state="translated">Gibt die ausstehende Menge in Lagerlieferungen für diese Kombination aus Artikel, Farbe und Größengang an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Pick Statistics Buf - Field Qty. Whse. Shipment - Property ToolTip</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Specifies the outstanding quantity in warehouse shipments for this item/colour/size run combination.</note>
+        </trans-unit>
+        <trans-unit id="Table 3624812978 - Field 1873568183 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Qty. Whse. Shipment</source>
+          <target state="translated">Menge im Warenausgang</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Pick Statistics Buf - Field Qty. Whse. Shipment - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator (mit Tooltip-Kontext): Qty. Whse. Shipment &lt;&lt;&lt;CTX Specifies the outstanding quantity in warehouse shipments for this item/colour/size run combination.</note>
+        </trans-unit>
+        <trans-unit id="Table 3624812978 - Field 3386280827 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the size run code for the statistics calculation.</source>
+          <target state="translated">Gibt den Größengangcode für die Statistikberechnung an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Pick Statistics Buf - Field Size Run Code - Property ToolTip</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Specifies the size run code for the statistics calculation.</note>
+        </trans-unit>
+        <trans-unit id="Table 3624812978 - Field 3386280827 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Size Run Code</source>
+          <target state="translated">Größengangcode</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Pick Statistics Buf - Field Size Run Code - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator (mit Tooltip-Kontext): Size Run Code &lt;&lt;&lt;CTX Specifies the size run code for the statistics calculation.</note>
+        </trans-unit>
+        <trans-unit id="Table 3624812978 - Field 952611019 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies a temporary quantity field used for internal calculations.</source>
+          <target state="translated">Gibt ein temporäres Mengenfeld an, das für interne Berechnungen verwendet wird.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Pick Statistics Buf - Field Temp. Quantity - Property ToolTip</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Specifies a temporary quantity field used for internal calculations.</note>
+        </trans-unit>
+        <trans-unit id="Table 3624812978 - Field 952611019 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Temp. Quantity</source>
+          <target state="translated">Temp. Menge</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Pick Statistics Buf - Field Temp. Quantity - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator (mit Tooltip-Kontext): Temp. Quantity &lt;&lt;&lt;CTX Specifies a temporary quantity field used for internal calculations.</note>
+        </trans-unit>
+        <trans-unit id="Table 3624812978 - Field 1790568392 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the threshold value (in percent) from the picking proposal header used for filtering.</source>
+          <target state="translated">Gibt den Schwellenwert (in Prozent) aus dem Kommissioniervorschlagskopf an, der zum Filtern verwendet wird.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Pick Statistics Buf - Field Threshold Value - Property ToolTip</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Specifies the threshold value (in percent) from the picking proposal header used for filtering.</note>
+        </trans-unit>
+        <trans-unit id="Table 3624812978 - Field 1790568392 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Threshold Value</source>
+          <target state="translated">Schwellenwert</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Pick Statistics Buf - Field Threshold Value - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator (mit Tooltip-Kontext): Threshold Value &lt;&lt;&lt;CTX Specifies the threshold value (in percent) from the picking proposal header used for filtering.</note>
+        </trans-unit>
         <trans-unit id="Table 695168108 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Picking Proposal Item Preselection</source>
           <target state="translated">Kommissioniervorschlag Artikelvorauswahl</target>
@@ -108275,7 +108520,7 @@
         </trans-unit>
         <trans-unit id="Table 3240824907 - Field 869773441 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the sequence and prioritization of the documents to allocate.</source>
-          <target state="needs-adaptation">Gibt 'Zuteilungsreihenfolge' an.</target>
+          <target state="translated">Gibt 'Zuteilungsreihenfolge' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Picking Proposal Header - Field Allocation sequence - Property ToolTip</note>
         </trans-unit>
@@ -108453,6 +108698,34 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Picking Proposal Header - Field Pick. Prop. Template Code - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 3240824907 - Field 1496008773 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Quantity to Allocate 100%.</source>
+          <target state="translated">Gibt die zugeteilte Menge zu 100 % an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Picking Proposal Header - Field Qty. Allocate 100% - Property ToolTip</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Specifies the Quantity to Allocate 100%.</note>
+        </trans-unit>
+        <trans-unit id="Table 3240824907 - Field 1496008773 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Qty. Allocate 100%</source>
+          <target state="translated">Menge Zuteilung 100%</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Picking Proposal Header - Field Qty. Allocate 100% - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator (mit Tooltip-Kontext): Qty. Allocate 100% &lt;&lt;&lt;CTX Specifies the Quantity to Allocate 100%.</note>
+        </trans-unit>
+        <trans-unit id="Table 3240824907 - Field 3296762733 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Quantity to Allocate at the Threshold Value.</source>
+          <target state="translated">Gibt die Menge an, die am Schwellenwert zugeteilt werden soll.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Picking Proposal Header - Field Qty. Allocate Threshold Value - Property ToolTip</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Specifies the Quantity to Allocate at the Threshold Value.</note>
+        </trans-unit>
+        <trans-unit id="Table 3240824907 - Field 3296762733 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Qty. Allocate Threshold Value</source>
+          <target state="translated">Menge Zuteilung Schwellenwert</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Picking Proposal Header - Field Qty. Allocate Threshold Value - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator (mit Tooltip-Kontext): Qty. Allocate Threshold Value &lt;&lt;&lt;CTX Specifies the Quantity to Allocate at the Threshold Value.</note>
+        </trans-unit>
         <trans-unit id="Table 3240824907 - Field 795737338 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the quantity that is not allocated.</source>
           <target state="translated">Gibt die Menge an, die nicht zugewiesen ist.</target>
@@ -108542,6 +108815,55 @@
           <target state="translated">Offen,Vorauswahl erstellt,Zugeteilt,Abgeschlossen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Picking Proposal Header - Field Status - Property OptionCaption</note>
+        </trans-unit>
+        <trans-unit id="Table 3240824907 - Field 1790568392 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Threshold Value.</source>
+          <target state="translated">definiert, ab welchem Prozentsatz eine Artikelfarbe für die Zuteilung berücksichtigt wird. Der Anwender kann diesen Wert flexibel einstellen, um zu steuern, welche Auftragspositionen in den Warenausgang übernommen werden. Es werden nur Positionen berücksichtigt werden, die mindestens gemäß Schwellenwert-Prozentsatz lieferbar sind. Die Zuteilung kann somit optimal an die aktuelle Liefersituation angepasst werden.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Picking Proposal Header - Field Threshold Value - Property ToolTip</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Specifies the Threshold Value.</note>
+        </trans-unit>
+        <trans-unit id="Table 3240824907 - Field 1790568392 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Threshold Value</source>
+          <target state="translated">Schwellenwert</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Picking Proposal Header - Field Threshold Value - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator (mit Tooltip-Kontext): Threshold Value &lt;&lt;&lt;CTX Specifies the Threshold Value.</note>
+        </trans-unit>
+        <trans-unit id="Table 3240824907 - Field 1478762936 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Threshold Value Filter.</source>
+          <target state="translated">Gibt den Schwellenwertfilter an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Picking Proposal Header - Field Threshold Value Filter - Property ToolTip</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Specifies the Threshold Value Filter.</note>
+        </trans-unit>
+        <trans-unit id="Table 3240824907 - Field 1478762936 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Threshold Value Filter</source>
+          <target state="translated">Schwellenwertfilter</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Picking Proposal Header - Field Threshold Value Filter - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator (mit Tooltip-Kontext): Threshold Value Filter &lt;&lt;&lt;CTX Specifies the Threshold Value Filter.</note>
+        </trans-unit>
+        <trans-unit id="Table 3240824907 - Field 192606313 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies whether to use the threshold value for filtering picking proposal lines. When enabled, only lines with a delivery accuracy equal to or greater than the threshold value will be considered for allocation.</source>
+          <target state="translated">gibt an, ob die Zuteilung gemäß Schwellenwert für die Erstellung der Warenausgänge Anwendung finden soll oder nicht. Es ist also möglich, sich die Schwellenwert-Zuteilung berechnen und anzeigen zu lassen, aber trotzdem für den gesamten verfügbaren Bestand Warenausgänge zu erzeugen.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Picking Proposal Header - Field Use Threshold Value - Property ToolTip</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Specifies whether to use the threshold value for filtering picking proposal lines. When enabled, only lines with a delivery accuracy equal to or greater than the threshold value will be considered for allocation.</note>
+        </trans-unit>
+        <trans-unit id="Table 3240824907 - Field 192606313 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Use Threshold Value</source>
+          <target state="translated">Nutze Schwellenwert</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Picking Proposal Header - Field Use Threshold Value - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator (mit Tooltip-Kontext): Use Threshold Value &lt;&lt;&lt;CTX Specifies whether to use the threshold value for filtering picking proposal lines. When enabled, only lines with a delivery accuracy equal to or greater than the threshold value will be considered for allocation.</note>
+        </trans-unit>
+        <trans-unit id="Table 3240824907 - Field 192606313 - Method 2126772001 - NamedType 2482095820" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Threshold Value must be filled when Use Threshold Value is enabled.</source>
+          <target state="translated">Der Schwellenwert muss ausgefüllt sein, wenn "Schwellenwert verwenden" aktiviert ist.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Picking Proposal Header - Field Use Threshold Value - Method OnValidate - NamedType ThresholdValueRequiredErr</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Threshold Value must be filled when Use Threshold Value is enabled.</note>
         </trans-unit>
         <trans-unit id="Table 3240824907 - Field 1474006653 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the user.</source>
@@ -108650,6 +108972,20 @@
           <target state="translated">Debitorensperrgrund-Code</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Picking Proposal Line - Field Customer Block Reason Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3824399140 - Field 1518228581 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Delivery Accuracy Item/Colour/SR.</source>
+          <target state="translated">Gibt die Liefergenauigkeit Artikel/Farbe/SR an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Picking Proposal Line - Field Delivery Accuracy Item/Colour - Property ToolTip</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Specifies the Delivery Accuracy Item/Colour/SR.</note>
+        </trans-unit>
+        <trans-unit id="Table 3824399140 - Field 1518228581 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Delivery Accuracy Item/Colour/SR</source>
+          <target state="translated">Liefergenauigkeit Artikel/Farbe/SR</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Picking Proposal Line - Field Delivery Accuracy Item/Colour - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator (mit Tooltip-Kontext): Delivery Accuracy Item/Colour/SR &lt;&lt;&lt;CTX Specifies the Delivery Accuracy Item/Colour/SR.</note>
         </trans-unit>
         <trans-unit id="Table 3824399140 - Field 3461834954 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Description.</source>
@@ -109311,6 +109647,20 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Picking Proposal Presel - Field Max. Shipment Quantity - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 1196892077 - Field 369267315 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Delivery Accuracy Item/Colour.</source>
+          <target state="translated">gibt den kleinsten Prozentwert von Liefergenauigkeit auf Artikelfarbebene an. Beispiel: 3 Artikelfarben im Auftrag, davon 1x 100% zuteilbar, 1x 70%, einmal 80 % è Wert im Feld wäre 70 %.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Picking Proposal Presel - Field MinDeliveryAccuracyItem/Colour - Property ToolTip</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Specifies the Delivery Accuracy Item/Colour.</note>
+        </trans-unit>
+        <trans-unit id="Table 1196892077 - Field 369267315 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Min. Delivery Accuracy Item/Colour</source>
+          <target state="translated">Kleinste Liefergenauigkeit auf Artikelfarbe in %</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Picking Proposal Presel - Field MinDeliveryAccuracyItem/Colour - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator (mit Tooltip-Kontext): Min. Delivery Accuracy Item/Colour &lt;&lt;&lt;CTX Specifies the Delivery Accuracy Item/Colour.</note>
+        </trans-unit>
         <trans-unit id="Table 1196892077 - Field 4200184881 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the No.</source>
           <target state="translated">Gibt die Nr. an.</target>
@@ -109322,6 +109672,48 @@
           <target state="translated">Nr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Picking Proposal Presel - Field No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1196892077 - Field 2776757975 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the No. of Colours.</source>
+          <target state="translated">gibt Auskunft darüber, wieviele Farben des gewählten Artikels sich insgesamt in dem angezeigten Auftrag befinden</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Picking Proposal Presel - Field No. of Colours - Property ToolTip</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Specifies the Number of Colours. [Pre-Processing: "Specifies the No. of Colours." → "Specifies the Number of Colours."]</note>
+        </trans-unit>
+        <trans-unit id="Table 1196892077 - Field 2776757975 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No. of Colours</source>
+          <target state="translated">Anzahl der Farben</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Picking Proposal Presel - Field No. of Colours - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator (mit Tooltip-Kontext): Number of Colours &lt;&lt;&lt;CTX Specifies the No. of Colours. [Pre-Processing: "No. of Colours" → "Number of Colours"]</note>
+        </trans-unit>
+        <trans-unit id="Table 1196892077 - Field 2967343883 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the No. of Colours 100 %.</source>
+          <target state="translated">gibt an, wieviele Artikelfarben aus dem Auftrag bei der Zuteilung berücksichtigt werden könnten, wenn 100% zugeteilt würde.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Picking Proposal Presel - Field No. of Colours 100 % - Property ToolTip</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Specifies the Number of Colours 100 %. [Pre-Processing: "Specifies the No. of Colours 100 %." → "Specifies the Number of Colours 100 %."]</note>
+        </trans-unit>
+        <trans-unit id="Table 1196892077 - Field 2967343883 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No. of Colours 100 %</source>
+          <target state="translated">Anzahl der Farben 100 %</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Picking Proposal Presel - Field No. of Colours 100 % - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator (mit Tooltip-Kontext): Number of Colours 100 % &lt;&lt;&lt;CTX Specifies the No. of Colours 100 %. [Pre-Processing: "No. of Colours 100 %" → "Number of Colours 100 %"]</note>
+        </trans-unit>
+        <trans-unit id="Table 1196892077 - Field 1327159227 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the No. of Colours Threshold Value.</source>
+          <target state="translated">gibt an, wieviele Farben des gewählten Artikels aus dem angezeigten Auftrag unter Berücksichtigung des Schwellenwerts zugeteilt werden können.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Picking Proposal Presel - Field No. of Colours Threshold Value - Property ToolTip</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Specifies the Number of Colours Threshold Value. [Pre-Processing: "Specifies the No. of Colours Threshold Value." → "Specifies the Number of Colours Threshold Value."]</note>
+        </trans-unit>
+        <trans-unit id="Table 1196892077 - Field 1327159227 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No. of Colours Threshold Value</source>
+          <target state="translated">Anzahl der Farben Schwellenwert</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Picking Proposal Presel - Field No. of Colours Threshold Value - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator (mit Tooltip-Kontext): Number of Colours Threshold Value &lt;&lt;&lt;CTX Specifies the No. of Colours Threshold Value. [Pre-Processing: "No. of Colours Threshold Value" → "Number of Colours Threshold Value"]</note>
         </trans-unit>
         <trans-unit id="Table 1196892077 - Field 3802983331 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Not Allocable Amount (LCY).</source>
@@ -109406,6 +109798,34 @@
           <target state="translated">Priorität</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Picking Proposal Presel - Field Priority - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1196892077 - Field 1496008773 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Qty. Allocate 100%.</source>
+          <target state="translated">gibt die Artikelmenge für Artikelfarben an, die zu 100% zugeteilt werden können.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Picking Proposal Presel - Field Qty. Allocate 100% - Property ToolTip</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Specifies the Qty. Allocate 100%.</note>
+        </trans-unit>
+        <trans-unit id="Table 1196892077 - Field 1496008773 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Qty. Allocate 100%</source>
+          <target state="translated">Menge Zuteilung 100%</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Picking Proposal Presel - Field Qty. Allocate 100% - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator (mit Tooltip-Kontext): Qty. Allocate 100% &lt;&lt;&lt;CTX Specifies the Qty. Allocate 100%.</note>
+        </trans-unit>
+        <trans-unit id="Table 1196892077 - Field 3296762733 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Qty. Allocate Threshold Value.</source>
+          <target state="translated">gibt die Artikelmenge für Artikelfarben an, die unter Berücksichtigung des Schwellenwerts zugeteilt werden kann</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Picking Proposal Presel - Field Qty. Allocate Threshold Value - Property ToolTip</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Specifies the Qty. Allocate Threshold Value.</note>
+        </trans-unit>
+        <trans-unit id="Table 1196892077 - Field 3296762733 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Qty. Allocate Threshold Value</source>
+          <target state="translated">Menge Zuteilung Schwellenwert</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Picking Proposal Presel - Field Qty. Allocate Threshold Value - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator (mit Tooltip-Kontext): Qty. Allocate Threshold Value &lt;&lt;&lt;CTX Specifies the Qty. Allocate Threshold Value.</note>
         </trans-unit>
         <trans-unit id="Table 1196892077 - Field 1225278069 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Sell-to Customer No.</source>
@@ -109496,6 +109916,20 @@
           <target state="translated">Zusteller Name</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Picking Proposal Presel - Field Shipping Agent Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1196892077 - Field 1478762936 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Threshold Value Filter.</source>
+          <target state="translated">Gibt den Schwellenwertfilter an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Picking Proposal Presel - Field Threshold Value Filter - Property ToolTip</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Specifies the Threshold Value Filter.</note>
+        </trans-unit>
+        <trans-unit id="Table 1196892077 - Field 1478762936 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Threshold Value Filter</source>
+          <target state="translated">Schwellenwertfilter</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Picking Proposal Presel - Field Threshold Value Filter - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator (mit Tooltip-Kontext): Threshold Value Filter &lt;&lt;&lt;CTX Specifies the Threshold Value Filter.</note>
         </trans-unit>
         <trans-unit id="Table 1196892077 - Field 2998108710 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Whs. Shipment created.</source>
@@ -122925,6 +123359,20 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Price Mgt Detail Line - Field Ident Numbers Type - Property OptionCaption</note>
         </trans-unit>
+        <trans-unit id="Table 3957898553 - Field 3672957331 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Ident Numbers Type.</source>
+          <target state="translated">Gibt den Identnummerntyp an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Price Mgt Detail Line - Field Ident Numbers Type Enum - Property ToolTip</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Specifies the Ident Numbers Type.</note>
+        </trans-unit>
+        <trans-unit id="Table 3957898553 - Field 3672957331 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ident Numbers Type</source>
+          <target state="translated">Identnummerntyp</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Price Mgt Detail Line - Field Ident Numbers Type Enum - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator (mit Tooltip-Kontext): Ident Numbers Type &lt;&lt;&lt;CTX Specifies the Ident Numbers Type.</note>
+        </trans-unit>
         <trans-unit id="Table 3957898553 - Field 111072275 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the sales value of the inventory.</source>
           <target state="translated">Gibt den Verkaufswert des Lagerbestands an.</target>
@@ -131528,6 +131976,20 @@
           <target state="translated">Standard,Einzelident,Gruppenident,EAN</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purchase Component Line - Field Ident Numbers Type - Property OptionCaption</note>
+        </trans-unit>
+        <trans-unit id="Table 2051210267 - Field 3672957331 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Ident Numbers Type.</source>
+          <target state="translated">Gibt den Identnummerntyp an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purchase Component Line - Field Ident Numbers Type Enum - Property ToolTip</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Specifies the Ident Numbers Type.</note>
+        </trans-unit>
+        <trans-unit id="Table 2051210267 - Field 3672957331 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ident Numbers Type</source>
+          <target state="translated">Identnummerntyp</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purchase Component Line - Field Ident Numbers Type Enum - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator (mit Tooltip-Kontext): Ident Numbers Type &lt;&lt;&lt;CTX Specifies the Ident Numbers Type.</note>
         </trans-unit>
         <trans-unit id="Table 2051210267 - Field 1022516642 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the In Providing Document.</source>
@@ -149075,7 +149537,7 @@
         </trans-unit>
         <trans-unit id="Table 3652086203 - Field 1607116478 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Info Field Name 1</source>
-          <target state="needs-adaptation">Infofeldname 1</target>
+          <target state="translated">Infofeldname 1</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Scan Check Source Table - Field Info Field Name 1 - Property Caption</note>
         </trans-unit>
@@ -149087,7 +149549,7 @@
         </trans-unit>
         <trans-unit id="Table 3652086203 - Field 3988993923 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Info Field Name 2</source>
-          <target state="needs-adaptation">Infofeldname 2</target>
+          <target state="translated">Infofeldname 2</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Scan Check Source Table - Field Info Field Name 2 - Property Caption</note>
         </trans-unit>
@@ -149099,7 +149561,7 @@
         </trans-unit>
         <trans-unit id="Table 3652086203 - Field 331723244 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Info Field Name 3</source>
-          <target state="needs-adaptation">Infofeldname 3</target>
+          <target state="translated">Infofeldname 3</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Scan Check Source Table - Field Info Field Name 3 - Property Caption</note>
         </trans-unit>
@@ -149111,7 +149573,7 @@
         </trans-unit>
         <trans-unit id="Table 3652086203 - Field 2713600689 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Info Field Name 4</source>
-          <target state="needs-adaptation">Infofeldname 4</target>
+          <target state="translated">Infofeldname 4</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Scan Check Source Table - Field Info Field Name 4 - Property Caption</note>
         </trans-unit>
@@ -149123,7 +149585,7 @@
         </trans-unit>
         <trans-unit id="Table 3652086203 - Field 4024498382 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Info Field No. 1</source>
-          <target state="needs-adaptation">Infofeldnr. 1</target>
+          <target state="translated">Infofeldnr. 1</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Scan Check Source Table - Field Info Field No. 1 - Property Caption</note>
         </trans-unit>
@@ -149135,7 +149597,7 @@
         </trans-unit>
         <trans-unit id="Table 3652086203 - Field 2111408531 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Info Field No. 2</source>
-          <target state="needs-adaptation">Infofeldnr. 2</target>
+          <target state="translated">Infofeldnr. 2</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Scan Check Source Table - Field Info Field No. 2 - Property Caption</note>
         </trans-unit>
@@ -149147,7 +149609,7 @@
         </trans-unit>
         <trans-unit id="Table 3652086203 - Field 2749105148 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Info Field No. 3</source>
-          <target state="needs-adaptation">Infofeldnr. 3</target>
+          <target state="translated">Infofeldnr. 3</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Scan Check Source Table - Field Info Field No. 3 - Property Caption</note>
         </trans-unit>
@@ -149159,7 +149621,7 @@
         </trans-unit>
         <trans-unit id="Table 3652086203 - Field 836015297 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Info Field No. 4</source>
-          <target state="needs-adaptation">Infofeldnr. 4</target>
+          <target state="translated">Infofeldnr. 4</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Scan Check Source Table - Field Info Field No. 4 - Property Caption</note>
         </trans-unit>
@@ -150027,12 +150489,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Shipping Unit - Field Basis of Calculation - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Table 2215719009 - Field 2975232142 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Shipping Unit,Per Shipping</source>
-          <target state="translated">Pro Versandeinheit,Pro Sendung</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Shipping Unit - Field Basis of Calculation - Property OptionCaption</note>
-        </trans-unit>
         <trans-unit id="Table 2215719009 - Field 3004954119 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Package Type of the current Package.</source>
           <target state="translated">Gibt die Paketart des aktuellen Paketes an.</target>
@@ -150092,12 +150548,6 @@
           <target state="translated">Art der Berechnung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Shipping Unit - Field Type of Calculation - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 2215719009 - Field 1154205284 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Weight,Volume,No. of Shipping Units</source>
-          <target state="translated">Gewicht,Volumen,Anzahl Versandeinheiten</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Shipping Unit - Field Type of Calculation - Property OptionCaption</note>
         </trans-unit>
         <trans-unit id="Table 2215719009 - Field 1307873908 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Volume.</source>
@@ -151923,6 +152373,20 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Stock Shlf Prot Ent - Field Ident Numbers Type - Property OptionCaption</note>
         </trans-unit>
+        <trans-unit id="Table 2212903672 - Field 3672957331 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Ident Numbers Type.</source>
+          <target state="translated">Gibt den Identnummerntyp an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Stock Shlf Prot Ent - Field Ident Numbers Type Enum - Property ToolTip</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Specifies the Ident Numbers Type.</note>
+        </trans-unit>
+        <trans-unit id="Table 2212903672 - Field 3672957331 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ident Numbers Type</source>
+          <target state="translated">Identnummerntyp</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Stock Shlf Prot Ent - Field Ident Numbers Type Enum - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator (mit Tooltip-Kontext): Ident Numbers Type &lt;&lt;&lt;CTX Specifies the Ident Numbers Type.</note>
+        </trans-unit>
         <trans-unit id="Table 2212903672 - Field 3320823955 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Line No.</source>
           <target state="translated">Zeilennr.</target>
@@ -152324,6 +152788,13 @@
           <target state="translated">Standard,Einzelident,Gruppenident,EAN</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Stock Value Entry - Field Ident Numbers Type - Property OptionCaption</note>
+        </trans-unit>
+        <trans-unit id="Table 3724156488 - Field 3672957331 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ident Numbers Type</source>
+          <target state="translated">Identnummerntyp</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Stock Value Entry - Field Ident Numbers Type Enum - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Ident Numbers Type</note>
         </trans-unit>
         <trans-unit id="Table 3724156488 - Field 2684044605 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Ledger Entry No.</source>
@@ -163462,14 +163933,14 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN General Scan Mgt - Method ScanIdentNoToPackage - NamedType WhsShipmentDoesNotExistErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1027506248 - Method 3652437217 - NamedType 2908608496" size-unit="char" translate="yes" xml:space="preserve">
-          <source>EAN %1 does not exits.</source>
-          <target state="translated">EAN %1 nicht vorhanden!</target>
+          <source>GTIN %1 does not exist.</source>
+          <target state="translated">GTIN %1 nicht vorhanden!</target>
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN General Scan Mgt - Method ScannEANRetourePackage - NamedType EANDoesNotExistErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1027506248 - Method 3652437217 - NamedType 636650481" size-unit="char" translate="yes" xml:space="preserve">
-          <source>EAN %1 does not exits in whs. shipment %2.</source>
-          <target state="translated">EAN %1 nicht im Warenausgang %2 vorhanden!</target>
+          <source>GTIN %1 does not exist in whs. shipment %2.</source>
+          <target state="translated">GTIN %1 nicht im Warenausgang %2 vorhanden!</target>
           <note from="Developer" annotates="general" priority="2">%1 %2</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN General Scan Mgt - Method ScannEANRetourePackage - NamedType EANDoesNotExistInWHSShipmentErr</note>
         </trans-unit>
@@ -163480,26 +163951,26 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN General Scan Mgt - Method ScannEANRetourePackage - NamedType QuantityZeroErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1027506248 - Method 3652437217 - NamedType 4224923288" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Scannmenge um %1 Einheiten zu hoch.</source>
+          <source>The scanned quantity exceeds the expected amount by %1 units.</source>
           <target state="translated">Scannmenge um %1 Einheiten zu hoch!</target>
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN General Scan Mgt - Method ScannEANRetourePackage - NamedType ScanQtyTooHighErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1027506248 - Method 3652437217 - NamedType 1012375494" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Whs.Shipment %1 does not exits.</source>
+          <source>Whs.Shipment %1 does not exist.</source>
           <target state="translated">Warenausgang %1 nicht vorhanden!</target>
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN General Scan Mgt - Method ScannEANRetourePackage - NamedType WHSShipmentDoesNotExistErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1027506248 - Method 2745036630 - NamedType 1510886704" size-unit="char" translate="yes" xml:space="preserve">
-          <source>EAN %1 does not exist.</source>
-          <target state="translated">EAN %1 nicht vorhanden!</target>
+          <source>GTIN %1 does not exist.</source>
+          <target state="translated">GTIN %1 nicht vorhanden!</target>
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN General Scan Mgt - Method ScannEANToPackage - NamedType EanDoesNotExistErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1027506248 - Method 2745036630 - NamedType 1502700401" size-unit="char" translate="yes" xml:space="preserve">
-          <source>EAN %1 does not exist in whs. shipment %2.</source>
-          <target state="translated">EAN %1 nicht im Warenausgang %2 vorhanden!</target>
+          <source>GTIN %1 does not exist in whs. shipment %2.</source>
+          <target state="translated">GTIN %1 nicht im Warenausgang %2 vorhanden!</target>
           <note from="Developer" annotates="general" priority="2">%1 %2</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN General Scan Mgt - Method ScannEANToPackage - NamedType EanDoesNotExistInWhsShipmentErr</note>
         </trans-unit>
@@ -163510,7 +163981,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN General Scan Mgt - Method ScannEANToPackage - NamedType QuantityLessThanOneErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1027506248 - Method 2745036630 - NamedType 3727484069" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Scannmenge um %1 Einheiten zu hoch.</source>
+          <source>The scanned quantity exceeds the expected amount by %1 units.</source>
           <target state="translated">Scannmenge um %1 Einheiten zu hoch!</target>
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN General Scan Mgt - Method ScannEANToPackage - NamedType ScanValueTooHighErr</note>
@@ -163522,8 +163993,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN General Scan Mgt - Method ScannEANToPackage - NamedType WhsShipmentDoesNotExistErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1027506248 - Method 1863513473 - NamedType 636650481" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Identno. %1 does not exits in whs. shipment %2.</source>
-          <target state="translated">Einzelidentnummer %1 existiert nicht im Wareneingang %2.</target>
+          <source>Ident no. %1 does not exist in whs. shipment %2.</source>
+          <target state="translated">Einzelidentnummer %1 existiert nicht im Warenausgang %2.</target>
           <note from="Developer" annotates="general" priority="2">%1 %2</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN General Scan Mgt - Method ScannIdentRetourePackage - NamedType EANDoesNotExistInWHSShipmentErr</note>
         </trans-unit>
@@ -163534,20 +164005,20 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN General Scan Mgt - Method ScannIdentRetourePackage - NamedType QuantityZeroErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1027506248 - Method 1863513473 - NamedType 4224923288" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Scannmenge um %1 Einheiten zu hoch.</source>
-          <target state="translated">Scannmenge um %1 Einheiten zu hoch!</target>
+          <source>The scanned quantity exceeds the expected amount by %1 units.</source>
+          <target state="needs-adaptation">Scannmenge um %1 Einheiten zu hoch!</target>
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN General Scan Mgt - Method ScannIdentRetourePackage - NamedType ScanQtyTooHighErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1027506248 - Method 1863513473 - NamedType 1012375494" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Whs.Shipment %1 does not exits.</source>
+          <source>Whs.Shipment %1 does not exist.</source>
           <target state="translated">Warenausgang %1 nicht vorhanden!</target>
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN General Scan Mgt - Method ScannIdentRetourePackage - NamedType WHSShipmentDoesNotExistErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1027506248 - Method 2816266268 - NamedType 636650481" size-unit="char" translate="yes" xml:space="preserve">
-          <source>EAN %1 does not exits in whs. shipment %2.</source>
-          <target state="translated">EAN %1 nicht im Warenausgang %2 vorhanden!</target>
+          <source>GTIN %1 does not exist in whs. shipment %2.</source>
+          <target state="translated">GTIN %1 nicht im Warenausgang %2 vorhanden!</target>
           <note from="Developer" annotates="general" priority="2">%1 %2</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN General Scan Mgt - Method ScanReferenceRetourePackage - NamedType EANDoesNotExistInWHSShipmentErr</note>
         </trans-unit>
@@ -163558,13 +164029,13 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN General Scan Mgt - Method ScanReferenceRetourePackage - NamedType QuantityZeroErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1027506248 - Method 2816266268 - NamedType 4224923288" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Scannmenge um %1 Einheiten zu hoch.</source>
+          <source>The scanned quantity exceeds the expected amount by %1 units.</source>
           <target state="translated">Scannmenge um %1 Einheiten zu hoch!</target>
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN General Scan Mgt - Method ScanReferenceRetourePackage - NamedType ScanQtyTooHighErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1027506248 - Method 2816266268 - NamedType 1012375494" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Whs.Shipment %1 does not exits.</source>
+          <source>Whs.Shipment %1 does not exist.</source>
           <target state="translated">Warenausgang %1 nicht vorhanden!</target>
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN General Scan Mgt - Method ScanReferenceRetourePackage - NamedType WHSShipmentDoesNotExistErr</note>
@@ -166643,7 +167114,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 3612195559 - Method 4292421246 - NamedType 2739152996" size-unit="char" translate="yes" xml:space="preserve">
           <source>GTIN</source>
-          <target state="needs-adaptation">EAN</target>
+          <target state="translated">GTIN</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE Information Mgt - Method GetEANCaption - NamedType EANLbl</note>
         </trans-unit>
@@ -168777,6 +169248,20 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Picking Proposal Mgt - Method DeleteAllocationFromPreselect - NamedType StatusMustBePresetErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 2760511460 - Method 466099575 - NamedType 1884756740" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Filling item statistics...</source>
+          <target state="translated">Artikelstatistik wird berechnet...</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Picking Proposal Mgt - Method FillItemPickingStatistic - NamedType FillingStatisticsLbl</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Filling item statistics...</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2760511460 - Method 466099575 - NamedType 3085609527" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Filling item colour statistics...</source>
+          <target state="translated">Artikelfarbstatistik wird berechnet...</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Picking Proposal Mgt - Method FillItemPickingStatistic - NamedType FillingItemColourStatisticsLbl</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Filling item colour statistics...</note>
+        </trans-unit>
         <trans-unit id="Codeunit 2760511460 - Method 1408815514 - NamedType 492098615" size-unit="char" translate="yes" xml:space="preserve">
           <source>Finishing %1 %2. Continue?</source>
           <target state="translated">Schliesse %1 %2 ab. Fortfahren?</target>
@@ -169286,6 +169771,13 @@
           <target state="translated">Buche:</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Posting Logistic Cor - Method PostCorrectionDoc - NamedType PostLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1109992503 - Method 1694314246 - NamedType 262734985" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Warehouse Journal Line not registered after posting Item Journal Line %1</source>
+          <target state="translated">Logistik Buch.-Blattzeile nach der Buchung nicht registriert Artikel Buch.-Blattzeile %1</target>
+          <note from="Developer" annotates="general" priority="2">%1</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Posting Logistic Cor - Method PostWarehouseJournalLine - NamedType WhseJnlLineNotRegisteredErr</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Warehouse Journal Line not registered after posting Item Journal Line %1</note>
         </trans-unit>
         <trans-unit id="Codeunit 3025410828 - Method 1022407506 - NamedType 1389619857" size-unit="char" translate="yes" xml:space="preserve">
           <source>Document is posted.</source>
@@ -171141,6 +171633,27 @@
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Sales Line Functions - Method BETFNCancelSelectedLines - NamedType DeactivatingCancelQst</note>
         </trans-unit>
+        <trans-unit id="Codeunit 3439855120 - Method 2474265268 - NamedType 3534211084" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Please, give a new Warehouse Shipment Date (No of. Lines %1):</source>
+          <target state="translated">Bitte geben Sie ein neues Warenausgangsdatum an (Nr. Zeilen %1):</target>
+          <note from="Developer" annotates="general" priority="2">%1</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Sales Line Functions - Method BETFNChangeWhseShipmentDate - NamedType EnterNewWHSShipmentDataTxt</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Please, give a new Warehouse Shipment Date (No of. Lines %1):</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3439855120 - Method 2474265268 - NamedType 4008418603" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The Input was prevented because the order type %1 requires an inventory check.\\Input in an order type without inventory check are allowed.</source>
+          <target state="translated">Die Eingabe wurde verhindert, weil die Auftragsart %1 eine Bestandsprüfung voraussetzt.\\Eingaben in einer Auftragsart ohne Bestandsführung sind erlaubt.</target>
+          <note from="Developer" annotates="general" priority="2">%1</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Sales Line Functions - Method BETFNChangeWhseShipmentDate - NamedType OrderTypeRequiresInventoryCheckErr</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: The Input was prevented because the order type %1 requires an inventory check.\\Input in an order type without inventory check are allowed.</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3439855120 - Method 2474265268 - NamedType 1657732125" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Whse. Shipment Date was changed.</source>
+          <target state="translated">Das Warenausgangsdatum wurde geändert.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Sales Line Functions - Method BETFNChangeWhseShipmentDate - NamedType WHSShipmentDateChangedMsg</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Whse. Shipment Date was changed.</note>
+        </trans-unit>
         <trans-unit id="Codeunit 3439855120 - Method 2688940657 - NamedType 3235645552" size-unit="char" translate="yes" xml:space="preserve">
           <source>Canceled by User.</source>
           <target state="translated">Abbruch durch User.</target>
@@ -171609,17 +172122,19 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Scan Check Mgt - Method GetScanCheckSourceTable - NamedType ActionLbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 2014341560 - Method 3315125320 - NamedType 1093486771" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Source Table not found</source>
-          <target state="translated">Quelltabelle nicht gefunden</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Scan Check Mgt - Method GetScanCheckSourceTable - NamedType ScanSourceTableErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 2014341560 - Method 3315125320 - NamedType 1844206532" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Codeunit 2014341560 - Method 3315125320 - NamedType 4094571047" size-unit="char" translate="yes" xml:space="preserve">
           <source>The source table %1 is not found in the system.</source>
           <target state="translated">Die Quelltabelle %1 wurde im System nicht gefunden.</target>
-          <note from="Developer" annotates="general" priority="2">%1 DatabaseId</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Scan Check Mgt - Method GetScanCheckSourceTable - NamedType ReasonForErrLbl</note>
+          <note from="Developer" annotates="general" priority="2">%1=DatabaseId</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Scan Check Mgt - Method GetScanCheckSourceTable - NamedType SourceTableNotFoundErr</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: The source table %1 is not found in the system.</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2014341560 - Method 3315125320 - NamedType 1582893390" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Source Table not found</source>
+          <target state="translated">Herkunftstabelle nicht gefunden</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Scan Check Mgt - Method GetScanCheckSourceTable - NamedType TitleLbl</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Source Table not found</note>
         </trans-unit>
         <trans-unit id="Codeunit 2014341560 - Method 2817926923 - NamedType 1764224437" size-unit="char" translate="yes" xml:space="preserve">
           <source>Document not approved.</source>
@@ -187049,7 +187564,7 @@
         </trans-unit>
         <trans-unit id="Page 3149948412 - Control 2876121242 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Column 1</source>
-          <target state="needs-adaptation">Spalte 1</target>
+          <target state="translated">Spalte 1</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Document Foo Setup Crd - Control Spalte 1 - Property Caption</note>
         </trans-unit>
@@ -187079,7 +187594,7 @@
         </trans-unit>
         <trans-unit id="Page 3149948412 - Control 963031391 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Column 2</source>
-          <target state="needs-adaptation">Spalte 2</target>
+          <target state="translated">Spalte 2</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Document Foo Setup Crd - Control Spalte 2 - Property Caption</note>
         </trans-unit>
@@ -187109,7 +187624,7 @@
         </trans-unit>
         <trans-unit id="Page 3149948412 - Control 1600728008 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Column 3</source>
-          <target state="needs-adaptation">Spalte 3</target>
+          <target state="translated">Spalte 3</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Document Foo Setup Crd - Control Spalte 3 - Property Caption</note>
         </trans-unit>
@@ -187139,7 +187654,7 @@
         </trans-unit>
         <trans-unit id="Page 3149948412 - Control 494243797 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Column 4</source>
-          <target state="needs-adaptation">Spalte 4</target>
+          <target state="translated">Spalte 4</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Document Foo Setup Crd - Control Spalte 4 - Property Caption</note>
         </trans-unit>
@@ -197025,6 +197540,13 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Get Purchase Comp Lns - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 1233779242 - Control 3672957331 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ident Numbers Type</source>
+          <target state="translated">Identnummerntyp</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Get Purchase Comp Lns - Control Ident Numbers Type Enum - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Ident Numbers Type</note>
+        </trans-unit>
         <trans-unit id="Page 3563340731 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Get Purch. Receipts</source>
           <target state="translated">Lieferscheine holen</target>
@@ -204923,7 +205445,7 @@
         </trans-unit>
         <trans-unit id="Page 1752495813 - Control 1668774671 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Colour filter</source>
-          <target state="needs-adaptation">Farbfilter</target>
+          <target state="translated">Farbfilter</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Inventory Matrix Rstkg - Control Colour Filter Text - Property Caption</note>
         </trans-unit>
@@ -213172,8 +213694,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Free Put Away - Control LastItemDescriptionScanned - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3446291632 - Control 83954004 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Last Scan (EAN | Quantity | Bin)</source>
-          <target state="translated">Letzter Scan (EAN | Menge | Stellplatz)</target>
+          <source>Last Scan (GTIN | Quantity | Bin)</source>
+          <target state="translated">Letzter Scan (GTIN | Menge | Stellplatz)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Free Put Away - Control LastScanText - Property Caption</note>
         </trans-unit>
@@ -213244,8 +213766,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Free Take - Control LastItem - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3305949628 - Control 83954004 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Last Scan (Bin | Quantity | EAN)</source>
-          <target state="translated">Letzter Scan (Stellplatz | Menge | EAN)</target>
+          <source>Last Scan (Bin | Quantity | GTIN)</source>
+          <target state="translated">Letzter Scan (Stellplatz | Menge | GTIN)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Free Take - Control LastScanText - Property Caption</note>
         </trans-unit>
@@ -214648,8 +215170,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Pick Whse Activity - Control LastLine_G - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 90225326 - Control 83954004 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Last Scan (Bin | Quantity | EAN)</source>
-          <target state="translated">Letzter Scan (Stellplatz | Menge | EAN)</target>
+          <source>Last Scan (Bin | Quantity | GTIN)</source>
+          <target state="translated">Letzter Scan (Stellplatz | Menge | GTIN)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Pick Whse Activity - Control LastScanText - Property Caption</note>
         </trans-unit>
@@ -214684,8 +215206,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Pick Whse Activity - Control Next Scan (Bin | Quantity | EAN) - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 90225326 - Control 3875174223 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Next Scan (Bin | Quantity | EAN)</source>
-          <target state="translated">Nächster Scan (Stellplatz | Menge | EAN)</target>
+          <source>Next Scan (Bin | Quantity | GTIN)</source>
+          <target state="translated">Nächster Scan (Stellplatz | Menge | GTIN)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Pick Whse Activity - Control Next Scan (Bin | Quantity | EAN) - Property Caption</note>
         </trans-unit>
@@ -214949,7 +215471,7 @@
         </trans-unit>
         <trans-unit id="Page 629333771 - NamedType 182367939" size-unit="char" translate="yes" xml:space="preserve">
           <source/>
-          <target state="translated">  </target>
+          <target state="translated"/>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Picking Stats Info - NamedType EmptyLineLbl</note>
         </trans-unit>
@@ -215128,8 +215650,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Put Away - Control ItemDescription - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1809363884 - Control 83954004 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Last Scan (EAN | Quantity | Bin)</source>
-          <target state="translated">Letzter Scan (EAN | Menge | Stellplatz)</target>
+          <source>Last Scan (GTIN | Quantity | Bin)</source>
+          <target state="translated">Letzter Scan (GTIN | Menge | Stellplatz)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Put Away - Control LastScanText - Property Caption</note>
         </trans-unit>
@@ -215264,12 +215786,6 @@
           <target state="translated">Es wurde ein ungültiger Wert gescannt.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Scan Whse Receipt - Method PlaySound - NamedType ScanValueIsNotValidErr</note>
-        </trans-unit>
-        <trans-unit id="Page 1755523239 - Method 2441590753 - NamedType 3490766288" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Document %1 has no lines</source>
-          <target state="translated">Dokument %1 hat keine Zeilen</target>
-          <note from="Developer" annotates="general" priority="2">%1 DocumentNo</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Scan Whse Receipt - Method UpdateStatistic - NamedType WithoutLinesErr</note>
         </trans-unit>
         <trans-unit id="Page 1755523239 - Method 2031976332 - NamedType 3673262480" size-unit="char" translate="yes" xml:space="preserve">
           <source>%1 %2 (%3 | %4)</source>
@@ -229091,7 +229607,7 @@
         </trans-unit>
         <trans-unit id="Page 2568572332 - Control 1350470392 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>General</source>
-          <target state="needs-adaptation">Allgemein</target>
+          <target state="translated">Allgemein</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Physical Inventory Devs - Control Allgemein - Property Caption</note>
         </trans-unit>
@@ -229671,6 +230187,20 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Physical Invt D Arch - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 3624812978 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Picking Statistics</source>
+          <target state="translated">Kommissionierstatistik</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Pick Statistics Buf - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Picking Statistics</note>
+        </trans-unit>
+        <trans-unit id="Page 3624812978 - Control 952611019 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Delivery Accuracy</source>
+          <target state="translated">Liefergenauigkeit</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Pick Statistics Buf - Control Temp. Quantity - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Delivery Accuracy</note>
+        </trans-unit>
         <trans-unit id="Page 695168108 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Picking Proposal Item Presel.</source>
           <target state="translated">Kommissioniervorschlag Artikelvorauswahl</target>
@@ -230109,6 +230639,34 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Picking Proposal - Action Picking Proposal - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 3076482338 - Action 3177811532 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Show item colour statistics for the picking proposal</source>
+          <target state="translated">Artikelfarbstatistik für den Kommissioniervorschlag anzeigen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Picking Proposal - Action Item Colour Statistics - Property ToolTip</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Show item colour statistics for the picking proposal</note>
+        </trans-unit>
+        <trans-unit id="Page 3076482338 - Action 3177811532 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item Colour Picking Statistic</source>
+          <target state="translated">Artikelfarb-Statistik</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Picking Proposal - Action Item Colour Statistics - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator (mit Tooltip-Kontext): Item Colour Picking Statistic &lt;&lt;&lt;CTX Show item colour statistics for the picking proposal</note>
+        </trans-unit>
+        <trans-unit id="Page 3076482338 - Action 4147905380 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Show item statistics for the picking proposal</source>
+          <target state="translated">Artikelstatistik für den Kommissioniervorschlag anzeigen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Picking Proposal - Action Item Statistics - Property ToolTip</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Show item statistics for the picking proposal</note>
+        </trans-unit>
+        <trans-unit id="Page 3076482338 - Action 4147905380 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item Picking Statistic</source>
+          <target state="translated">Artikel-Statistik</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Picking Proposal - Action Item Statistics - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator (mit Tooltip-Kontext): Item Picking Statistic &lt;&lt;&lt;CTX Show item statistics for the picking proposal</note>
+        </trans-unit>
         <trans-unit id="Page 3076482338 - Action 84074407 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Statistics</source>
           <target state="translated">Statistik</target>
@@ -230192,6 +230750,20 @@
           <target state="translated">Details - Kommissioniervorschlag</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Picking Proposal Dtls - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4038377371 - Control 1496008773 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Qty. Allocate 100% field.</source>
+          <target state="translated">gibt die Artikelmenge für Artikelfarben an, die zu 100% zugeteilt werden können.</target>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Picking Proposal Dtls - Control Qty. Allocate 100% - Property ToolTip</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Specifies the value of the Qty. Allocate 100% field.</note>
+        </trans-unit>
+        <trans-unit id="Page 4038377371 - Control 3296762733 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Qty. Allocate Threshold Value field.</source>
+          <target state="translated">gibt die Artikelmenge für Artikelfarben an, die unter Berücksichtigung des Schwellenwerts zugeteilt werden kann</target>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Picking Proposal Dtls - Control Qty. Allocate Threshold Value - Property ToolTip</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Specifies the value of the Qty. Allocate Threshold Value field.</note>
         </trans-unit>
         <trans-unit id="Page 3440872005 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Picking Proposal Lines</source>
@@ -233457,6 +234029,13 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Price Mgt Dtl Lns - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 3281429607 - Control 3672957331 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ident Numbers Type</source>
+          <target state="translated">Identnummerntyp</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Price Mgt Dtl Lns - Control Ident Numbers Type Enum - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Ident Numbers Type</note>
+        </trans-unit>
         <trans-unit id="Page 3764304742 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Price Management Entries</source>
           <target state="translated">Preisverwaltungsposten</target>
@@ -236169,6 +236748,13 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Comp Lns Lt - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 667987060 - Control 3672957331 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ident Numbers Type</source>
+          <target state="translated">Identnummerntyp</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Comp Lns Lt - Control Ident Numbers Type Enum - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Ident Numbers Type</note>
+        </trans-unit>
         <trans-unit id="Page 3808110861 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Component Line</source>
           <target state="translated">Komponentenzeile</target>
@@ -238241,13 +238827,13 @@
         </trans-unit>
         <trans-unit id="Page 1503581524 - Control 2011882276 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Line Criterias</source>
-          <target state="needs-adaptation">Zeilenkritieren</target>
+          <target state="translated">Zeilenkritieren</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Quality Check - Control Zeilenkritieren - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1503581524 - Control 4140494196 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item Colours</source>
-          <target state="needs-adaptation">Artikelfarben</target>
+          <target state="translated">Artikelfarben</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Quality Check - Control Artikelfarben - Property Caption</note>
         </trans-unit>
@@ -238355,31 +238941,31 @@
         </trans-unit>
         <trans-unit id="Page 1503581524 - Action 2667510389 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Finish QC</source>
-          <target state="needs-adaptation">QS Beenden</target>
+          <target state="translated">QS Beenden</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Quality Check - Action Finish - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1503581524 - Action 2667510389 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Finish QC</source>
-          <target state="needs-adaptation">QS Beenden</target>
+          <target state="translated">QS Beenden</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Quality Check - Action Finish - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1503581524 - Action 2667510389 - Method 1377591017 - NamedType 4260877457" size-unit="char" translate="yes" xml:space="preserve">
           <source>Do you really want to finish quality check %1?</source>
-          <target state="needs-adaptation">Wollen Sie Qualitätskontrolle %1 wirklich abschließen?</target>
+          <target state="translated">Wollen Sie Qualitätskontrolle %1 wirklich abschließen?</target>
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Quality Check - Action Finish - Method OnAction - NamedType FinishQualityControlQst</note>
         </trans-unit>
         <trans-unit id="Page 1503581524 - Action 4032263875 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Release QC</source>
-          <target state="needs-adaptation">QS Freigeben</target>
+          <target state="translated">QS Freigeben</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Quality Check - Action Release - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1503581524 - Action 4032263875 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Release QC</source>
-          <target state="needs-adaptation">QS Freigeben</target>
+          <target state="translated">QS Freigeben</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Quality Check - Action Release - Property Caption</note>
         </trans-unit>
@@ -239477,19 +240063,19 @@
         </trans-unit>
         <trans-unit id="Page 4223556135 - Control 84323699 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Quantity not possible to replenish</source>
-          <target state="needs-adaptation">Menge nicht nachsortierbar</target>
+          <target state="translated">Menge nicht nachsortierbar</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Replenishment Statistic - Control Quantity not to replace - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 4223556135 - Control 259149288 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Quantity to replenish.</source>
-          <target state="needs-adaptation">Gibt 'Menge nachsortierbar' an.</target>
+          <target state="translated">Gibt 'Menge nachsortierbar' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Replenishment Statistic - Control Quantity to replace - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 4223556135 - Control 259149288 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Quantity to replenish</source>
-          <target state="needs-adaptation">Menge nachsortierbar</target>
+          <target state="translated">Menge nachsortierbar</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Replenishment Statistic - Control Quantity to replace - Property Caption</note>
         </trans-unit>
@@ -258683,7 +259269,7 @@
         </trans-unit>
         <trans-unit id="Report 1781974299 - ReportLabel 2789081805" size-unit="char" translate="yes" xml:space="preserve">
           <source>Size</source>
-          <target state="needs-adaptation">Farbe</target>
+          <target state="translated">Grö0e</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Gross Sales Price Mods - ReportLabel SizeCaption</note>
         </trans-unit>
@@ -274215,6 +274801,13 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Assembly Order Subp Ext - Action BET FN Reset On Recording Lines - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 1663069514 - Control 1134075324 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 6564063">
+          <source>Identification Nos Type</source>
+          <target state="translated">Identnummerntyp</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Assembly Order Subp Ext - Control BET FN Ident Nos Type Enum - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Identification Nos Type</note>
+        </trans-unit>
         <trans-unit id="PageExtension 3858580348 - Action 1895727089 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2292249509">
           <source>Executes the Currency Purchase action.</source>
           <target state="translated">Führt den Währungskauf durch.</target>
@@ -275426,6 +276019,13 @@
           <target state="translated">Qualitätskontrollen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Card Ext - Control BET FN Quality Checks - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3899317133 - Control 1134075324 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
+          <source>Identification Nos Type</source>
+          <target state="translated">Identnummerntyp</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Card Ext - Control BET FN Ident Nos Type Enum - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Identification Nos Type</note>
         </trans-unit>
         <trans-unit id="PageExtension 3899317133 - Control 2223569004 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
           <source>Dimensions</source>
@@ -280401,24 +281001,6 @@
           <note from="Developer" annotates="general" priority="2">%1,%2,%3</note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Order Subpage Ext - Method BETFNChangeCommission - NamedType FinishMsg</note>
         </trans-unit>
-        <trans-unit id="PageExtension 3572049477 - Method 2474265268 - NamedType 3534211084" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 3572049477">
-          <source>Please, give an new Warehouse Shipment Daten (No of. Lines %1):</source>
-          <target state="translated">Bitte geben Sie ein neues Warenausgangsdaten an (Anzahl Zeilen %1):</target>
-          <note from="Developer" annotates="general" priority="2">%1</note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Order Subpage Ext - Method BETFNChangeWhseShipmentDate - NamedType EnterNewWHSShipmentDataTxt</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 3572049477 - Method 2474265268 - NamedType 4008418603" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 3572049477">
-          <source>The Input was prevented because the order type %1 requires an inventory check.\\Input in an order type without inventory check are allowed.</source>
-          <target state="translated">Die Eingabe wurde verhindert, weil die Auftragsart %1 eine Bestandsprüfung voraussetzt.\\Eingaben in einer Auftragsart ohne Bestandsführung sind erlaubt.</target>
-          <note from="Developer" annotates="general" priority="2">%1</note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Order Subpage Ext - Method BETFNChangeWhseShipmentDate - NamedType OrderTypeRequiresInventoryCheckErr</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 3572049477 - Method 2474265268 - NamedType 1657732125" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 3572049477">
-          <source>Whse. Shipment Date was changed.</source>
-          <target state="translated">Warenausgangsdatum wurde geändert.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Order Subpage Ext - Method BETFNChangeWhseShipmentDate - NamedType WHSShipmentDateChangedMsg</note>
-        </trans-unit>
         <trans-unit id="PageExtension 3572049477 - Action 2388569793 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2026081320">
           <source>Edit Advanced Texts</source>
           <target state="translated">Belegtexte bearbeiten</target>
@@ -281450,6 +282032,13 @@
           <target state="translated">IDNR-Reservierungsposten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Transfer Order Subp Ext - Action BET FN Identification &amp;Reservation Entries - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2764889981 - Control 1134075324 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 225830225">
+          <source>Identification Nos Type</source>
+          <target state="translated">Identnummerntyp</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Transfer Order Subp Ext - Control BET FN Ident Nos Type Enum - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Identification Nos Type</note>
         </trans-unit>
         <trans-unit id="PageExtension 2764889981 - Control 380316740 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 225830225">
           <source>Is Innercompany Posting</source>
@@ -284859,6 +285448,20 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Category Ext - Field BET FN Def Ident No Type - Property OptionCaption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 778660209 - Field 4077458105 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1487222247">
+          <source>Specifies the default Ident Nos. Type.</source>
+          <target state="translated">Gibt den Vorgabeidentnummerntyp an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Category Ext - Field BET FN Def Ident Nos Type Enum - Property ToolTip</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Specifies the default Ident Nos. Type.</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 778660209 - Field 4077458105 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1487222247">
+          <source>Def. Ident Nos. Type</source>
+          <target state="translated">Vorg. Identnummerntyp</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Category Ext - Field BET FN Def Ident Nos Type Enum - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator (mit Tooltip-Kontext): Def. Ident Nos. Type &lt;&lt;&lt;CTX Specifies the default Ident Nos. Type.</note>
+        </trans-unit>
         <trans-unit id="TableExtension 778660209 - Field 3947438709 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1487222247">
           <source>Specifies the default Inventory Posting Group.</source>
           <target state="translated">Gibt die Standardbuchungsgruppe an.</target>
@@ -285471,6 +286074,20 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Ext - Field BET FN Gross Sales LCY - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 404780465 - Field 1134075324 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3276313895">
+          <source>Specifies the Ident Numbers Type.</source>
+          <target state="translated">Gibt den Identnummerntyp an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Ext - Field BET FN Ident Nos Type Enum - Property ToolTip</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Specifies the Ident Numbers Type.</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 404780465 - Field 1134075324 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3276313895">
+          <source>Ident Numbers Type</source>
+          <target state="translated">Identnummerntyp</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Ext - Field BET FN Ident Nos Type Enum - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator (mit Tooltip-Kontext): Ident Numbers Type &lt;&lt;&lt;CTX Specifies the Ident Numbers Type.</note>
+        </trans-unit>
         <trans-unit id="TableExtension 404780465 - Field 951163085 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3276313895">
           <source>Specifies the Ident Numbers Type.</source>
           <target state="translated">Gibt 'Identnummerntyp' an.</target>
@@ -286067,13 +286684,13 @@
         </trans-unit>
         <trans-unit id="TableExtension 404780465 - Field 2179904290 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3276313895">
           <source>Specifies the Sales Stock Value.</source>
-          <target state="needs-adaptation">Gibt 'Lagerwert VK' an.</target>
+          <target state="translated">Gibt 'Lagerwert VK' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Ext - Field BET FN Warehouse Value Sale - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="TableExtension 404780465 - Field 2179904290 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3276313895">
           <source>Sales Stock Value</source>
-          <target state="needs-adaptation">Lagerwert VK</target>
+          <target state="translated">Lagerwert VK</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Ext - Field BET FN Warehouse Value Sale - Property Caption</note>
         </trans-unit>
@@ -286388,6 +287005,20 @@
           <target state="translated">Falsche GTIN.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Journal Line Ext - Field BET FN GTIN Code - Method OnValidate - NamedType WrongGTINErr</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 392960444 - Field 1134075324 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 346005766">
+          <source>Specifies the Ident Numbers Type.</source>
+          <target state="translated">Gibt den Identnummerntyp an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Journal Line Ext - Field BET FN Ident Nos Type Enum - Property ToolTip</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Specifies the Ident Numbers Type.</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 392960444 - Field 1134075324 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 346005766">
+          <source>Ident Numbers Type</source>
+          <target state="translated">Identnummerntyp</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Journal Line Ext - Field BET FN Ident Nos Type Enum - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator (mit Tooltip-Kontext): Ident Numbers Type &lt;&lt;&lt;CTX Specifies the Ident Numbers Type.</note>
         </trans-unit>
         <trans-unit id="TableExtension 392960444 - Field 951163085 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 346005766">
           <source>Specifies the Ident Numbers Type.</source>
@@ -288363,6 +288994,13 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Phys Invt Ledg Ent Ext - Field BET FN GTIN Code - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 2418263116 - Field 1134075324 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 670849913">
+          <source>Ident Numbers Type</source>
+          <target state="translated">Identnummerntyp</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Phys Invt Ledg Ent Ext - Field BET FN Ident Nos Type Enum - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Ident Numbers Type</note>
+        </trans-unit>
         <trans-unit id="TableExtension 2418263116 - Field 951163085 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 670849913">
           <source>Ident Numbers Type</source>
           <target state="translated">Identnummerntyp</target>
@@ -288549,6 +289187,20 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Phys Invt Order Ln Ext - Field BET FN GTIN Code - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 1782695715 - Field 1134075324 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 293780065">
+          <source>Specifies the Ident Numbers Type.</source>
+          <target state="translated">Gibt den Identnummerntyp an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Phys Invt Order Ln Ext - Field BET FN Ident Nos Type Enum - Property ToolTip</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Specifies the Ident Numbers Type.</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1782695715 - Field 1134075324 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 293780065">
+          <source>Ident Numbers Type</source>
+          <target state="translated">Identnummerntyp</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Phys Invt Order Ln Ext - Field BET FN Ident Nos Type Enum - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator (mit Tooltip-Kontext): Ident Numbers Type &lt;&lt;&lt;CTX Specifies the Ident Numbers Type.</note>
+        </trans-unit>
         <trans-unit id="TableExtension 1782695715 - Field 951163085 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 293780065">
           <source>Specifies the Ident Numbers Type.</source>
           <target state="translated">Gibt 'Identnummerntyp' an.</target>
@@ -288722,6 +289374,20 @@
           <target state="translated">Fehler</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Phys Invt Rcpt Ln Ext - Field BET FN Has Error - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1999185438 - Field 1134075324 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4236902752">
+          <source>Specifies the Ident Numbers Type.</source>
+          <target state="translated">Gibt den Identnummerntyp an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Phys Invt Rcpt Ln Ext - Field BET FN Ident Nos Type Enum - Property ToolTip</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Specifies the Ident Numbers Type.</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1999185438 - Field 1134075324 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4236902752">
+          <source>Ident Numbers Type</source>
+          <target state="translated">Identnummerntyp</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Phys Invt Rcpt Ln Ext - Field BET FN Ident Nos Type Enum - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator (mit Tooltip-Kontext): Ident Numbers Type &lt;&lt;&lt;CTX Specifies the Ident Numbers Type.</note>
         </trans-unit>
         <trans-unit id="TableExtension 1999185438 - Field 951163085 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4236902752">
           <source>Specifies the Ident Numbers Type.</source>
@@ -290349,6 +291015,13 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Production Ord Comp Ext - Field BET FN GTIN Code - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 2092473771 - Field 1134075324 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3495052746">
+          <source>Ident Numbers Type</source>
+          <target state="translated">Identnummerntyp</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Production Ord Comp Ext - Field BET FN Ident Nos Type Enum - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Ident Numbers Type</note>
+        </trans-unit>
         <trans-unit id="TableExtension 2092473771 - Field 951163085 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3495052746">
           <source>Ident Numbers Type</source>
           <target state="translated">Identnummerntyp</target>
@@ -290438,6 +291111,13 @@
           <target state="translated">GTIN</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Production Order Ln Ext - Field BET FN GTIN Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3381592999 - Field 1134075324 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4218928473">
+          <source>Ident Numbers Type</source>
+          <target state="translated">Identnummerntyp</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Production Order Ln Ext - Field BET FN Ident Nos Type Enum - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Ident Numbers Type</note>
         </trans-unit>
         <trans-unit id="TableExtension 3381592999 - Field 951163085 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4218928473">
           <source>Ident Numbers Type</source>
@@ -290552,6 +291232,13 @@
           <target state="translated">GTIN</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Pstd Phys Invt OrdL Ext - Field BET FN GTIN Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3392627621 - Field 1134075324 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1630364582">
+          <source>Ident Numbers Type</source>
+          <target state="translated">Identnummerntyp</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Pstd Phys Invt OrdL Ext - Field BET FN Ident Nos Type Enum - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Ident Numbers Type</note>
         </trans-unit>
         <trans-unit id="TableExtension 3392627621 - Field 951163085 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1630364582">
           <source>Ident Numbers Type</source>
@@ -290702,6 +291389,13 @@
           <target state="translated">Fehler</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Pstd PhysInvtRec Ln Ext - Field BET FN Has Error - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3532148804 - Field 1134075324 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2607873803">
+          <source>Ident Numbers Type</source>
+          <target state="translated">Identnummerntyp</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Pstd PhysInvtRec Ln Ext - Field BET FN Ident Nos Type Enum - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Ident Numbers Type</note>
         </trans-unit>
         <trans-unit id="TableExtension 3532148804 - Field 951163085 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2607873803">
           <source>Ident Numbers Type</source>
@@ -292214,6 +292908,13 @@
           <target state="translated">GTIN</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Cr Memo Ln Ext - Field BET FN GTIN Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2367768236 - Field 1134075324 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 518488723">
+          <source>Ident Numbers Type</source>
+          <target state="translated">Identnummerntyp</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Cr Memo Ln Ext - Field BET FN Ident Nos Type Enum - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Ident Numbers Type</note>
         </trans-unit>
         <trans-unit id="TableExtension 2367768236 - Field 951163085 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 518488723">
           <source>Ident Numbers Type</source>
@@ -294153,6 +294854,13 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Inv Ln Ext - Field BET FN GTIN Code - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 2653885846 - Field 1134075324 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2575310733">
+          <source>Ident Numbers Type</source>
+          <target state="translated">Identnummerntyp</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Inv Ln Ext - Field BET FN Ident Nos Type Enum - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Ident Numbers Type</note>
+        </trans-unit>
         <trans-unit id="TableExtension 2653885846 - Field 951163085 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2575310733">
           <source>Ident Numbers Type</source>
           <target state="translated">Identnummerntyp</target>
@@ -294716,6 +295424,13 @@
           <target state="translated">GTIN</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Arch Ext - Field BET FN GTIN Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2385162041 - Field 1134075324 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2809873457">
+          <source>Ident Numbers Type</source>
+          <target state="translated">Identnummerntyp</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Arch Ext - Field BET FN Ident Nos Type Enum - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Ident Numbers Type</note>
         </trans-unit>
         <trans-unit id="TableExtension 2385162041 - Field 951163085 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2809873457">
           <source>Ident Numbers Type</source>
@@ -295610,6 +296325,20 @@
           <target state="translated">GTIN</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN GTIN Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3395294617 - Field 1134075324 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
+          <source>Specifies the Ident Numbers Type.</source>
+          <target state="translated">Gibt den Identnummerntyp an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Ident Nos Type Enum - Property ToolTip</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Specifies the Ident Numbers Type.</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3395294617 - Field 1134075324 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
+          <source>Ident Numbers Type</source>
+          <target state="translated">Identnummerntyp</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Ident Nos Type Enum - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator (mit Tooltip-Kontext): Ident Numbers Type &lt;&lt;&lt;CTX Specifies the Ident Numbers Type.</note>
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 951163085 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the Ident Numbers Type.</source>
@@ -297033,6 +297762,13 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Receipt Ln Ext - Field BET FN GTIN Code - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 3687378713 - Field 1134075324 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 959319265">
+          <source>Ident Numbers Type</source>
+          <target state="translated">Identnummerntyp</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Receipt Ln Ext - Field BET FN Ident Nos Type Enum - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Ident Numbers Type</note>
+        </trans-unit>
         <trans-unit id="TableExtension 3687378713 - Field 951163085 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 959319265">
           <source>Ident Numbers Type</source>
           <target state="translated">Identnummerntyp</target>
@@ -297650,6 +298386,13 @@
           <target state="translated">GTIN</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Requisition Line Ext - Field BET FN GTIN Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3613337012 - Field 1134075324 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3755718006">
+          <source>Ident Numbers Type</source>
+          <target state="translated">Identnummerntyp</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Requisition Line Ext - Field BET FN Ident Nos Type Enum - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Ident Numbers Type</note>
         </trans-unit>
         <trans-unit id="TableExtension 3613337012 - Field 951163085 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3755718006">
           <source>Ident Numbers Type</source>
@@ -298389,6 +299132,13 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Return Receipt Line Ext - Field BET FN ICDS Sales Doc. No. - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 889712798 - Field 1134075324 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1173465396">
+          <source>Ident Numbers Type</source>
+          <target state="translated">Identnummerntyp</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Return Receipt Line Ext - Field BET FN Ident Nos Type Enum - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Ident Numbers Type</note>
+        </trans-unit>
         <trans-unit id="TableExtension 889712798 - Field 951163085 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1173465396">
           <source>Ident Numbers Type</source>
           <target state="translated">Identnummerntyp</target>
@@ -299096,6 +299846,13 @@
           <target state="translated">GTIN</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Return Shipment Ln Ext - Field BET FN GTIN Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2141557350 - Field 1134075324 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4118213496">
+          <source>Ident Numbers Type</source>
+          <target state="translated">Identnummerntyp</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Return Shipment Ln Ext - Field BET FN Ident Nos Type Enum - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Ident Numbers Type</note>
         </trans-unit>
         <trans-unit id="TableExtension 2141557350 - Field 951163085 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4118213496">
           <source>Ident Numbers Type</source>
@@ -300074,6 +300831,13 @@
           <target state="translated">IC-Streckengeschäft VK-Belegnr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Cr Memo Line - Field BET FN ICDS Sales Doc. No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2351523498 - Field 1134075324 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3059602325">
+          <source>Ident Numbers Type</source>
+          <target state="translated">Identnummerntyp</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Cr Memo Line - Field BET FN Ident Nos Type Enum - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Ident Numbers Type</note>
         </trans-unit>
         <trans-unit id="TableExtension 2351523498 - Field 951163085 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3059602325">
           <source>Ident Numbers Type</source>
@@ -302679,6 +303443,13 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Invoice Line Ext - Field BET FN ICDS Sales Doc. No. - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 3627798879 - Field 1134075324 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2079186865">
+          <source>Ident Numbers Type</source>
+          <target state="translated">Identnummerntyp</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Invoice Line Ext - Field BET FN Ident Nos Type Enum - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Ident Numbers Type</note>
+        </trans-unit>
         <trans-unit id="TableExtension 3627798879 - Field 951163085 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2079186865">
           <source>Ident Numbers Type</source>
           <target state="translated">Identnummerntyp</target>
@@ -303260,6 +304031,13 @@
           <target state="translated">IC-Streckengeschäft VK-Belegnr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Archive Ext - Field BET FN ICDS Sales Doc. No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 744369554 - Field 1134075324 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2903552224">
+          <source>Ident Numbers Type</source>
+          <target state="translated">Identnummerntyp</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Archive Ext - Field BET FN Ident Nos Type Enum - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Ident Numbers Type</note>
         </trans-unit>
         <trans-unit id="TableExtension 744369554 - Field 951163085 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2903552224">
           <source>Ident Numbers Type</source>
@@ -304100,6 +304878,20 @@
           <target state="translated">IC-Streckengeschäft VK-Belegnr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN ICDS Sales Doc. No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1565348768 - Field 1134075324 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
+          <source>Specifies the Ident Numbers Type.</source>
+          <target state="translated">Gibt den Identnummerntyp an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Ident Nos Type Enum - Property ToolTip</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Specifies the Ident Numbers Type.</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1565348768 - Field 1134075324 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
+          <source>Ident Numbers Type</source>
+          <target state="translated">Identnummerntyp</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Ident Nos Type Enum - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator (mit Tooltip-Kontext): Ident Numbers Type &lt;&lt;&lt;CTX Specifies the Ident Numbers Type.</note>
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 951163085 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the Ident Numbers Type.</source>
@@ -305523,6 +306315,13 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Shipment Line Ext - Field BET FN ICDS Sales Doc. No. - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 2775454680 - Field 1134075324 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1114148978">
+          <source>Ident Numbers Type</source>
+          <target state="translated">Identnummerntyp</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Shipment Line Ext - Field BET FN Ident Nos Type Enum - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Ident Numbers Type</note>
+        </trans-unit>
         <trans-unit id="TableExtension 2775454680 - Field 951163085 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1114148978">
           <source>Ident Numbers Type</source>
           <target state="translated">Identnummerntyp</target>
@@ -306369,6 +307168,20 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Transfer Line Ext - Field BET FN GTIN Code - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 3485275641 - Field 1134075324 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 558353423">
+          <source>Specifies the Ident Numbers Type.</source>
+          <target state="translated">Gibt den Identnummerntyp an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Transfer Line Ext - Field BET FN Ident Nos Type Enum - Property ToolTip</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Specifies the Ident Numbers Type.</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3485275641 - Field 1134075324 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 558353423">
+          <source>Ident Numbers Type</source>
+          <target state="translated">Identnummerntyp</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Transfer Line Ext - Field BET FN Ident Nos Type Enum - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator (mit Tooltip-Kontext): Ident Numbers Type &lt;&lt;&lt;CTX Specifies the Ident Numbers Type.</note>
+        </trans-unit>
         <trans-unit id="TableExtension 3485275641 - Field 951163085 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 558353423">
           <source>Specifies the Ident Numbers Type.</source>
           <target state="translated">Gibt 'Identnummerntyp' an.</target>
@@ -306681,6 +307494,13 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Transfer Receipt Ln Ext - Field BET FN GTIN Code - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 616190777 - Field 1134075324 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1903112923">
+          <source>Ident Numbers Type</source>
+          <target state="translated">Identnummerntyp</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Transfer Receipt Ln Ext - Field BET FN Ident Nos Type Enum - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Ident Numbers Type</note>
+        </trans-unit>
         <trans-unit id="TableExtension 616190777 - Field 951163085 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1903112923">
           <source>Ident Numbers Type</source>
           <target state="translated">Identnummerntyp</target>
@@ -306944,6 +307764,13 @@
           <target state="translated">GTIN</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Transfer Shpt Ln Ext - Field BET FN GTIN Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 372145064 - Field 1134075324 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1496656855">
+          <source>Ident Numbers Type</source>
+          <target state="translated">Identnummerntyp</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Transfer Shpt Ln Ext - Field BET FN Ident Nos Type Enum - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Ident Numbers Type</note>
         </trans-unit>
         <trans-unit id="TableExtension 372145064 - Field 951163085 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1496656855">
           <source>Ident Numbers Type</source>
@@ -307895,7 +308722,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 2847954984 - Field 1805367693 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2624270058">
           <source>colour</source>
-          <target state="needs-adaptation">Farbe</target>
+          <target state="translated">Farbe</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Warehouse Activ Ln Ext - Field BET FN Colour - Property Caption</note>
         </trans-unit>
@@ -308375,7 +309202,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 642393120 - Field 1155897456 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1003430490">
           <source>Container Type</source>
-          <target state="needs-adaptation">Containertyp</target>
+          <target state="translated">Containertyp</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Warehouse Rcpt Hdr Ext - Field BET FN Container Type - Property Caption</note>
         </trans-unit>
@@ -308693,7 +309520,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 642393120 - Field 2822339169 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1003430490">
           <source>Transport Method</source>
-          <target state="needs-adaptation">Transportart</target>
+          <target state="translated">Transportart</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Warehouse Rcpt Hdr Ext - Field BET FN Transport Method - Property Caption</note>
         </trans-unit>
@@ -310599,6 +311426,20 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Barcode Type - EnumValue EAN - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Enum 252622171 - EnumValue 3687545351 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Per Shipping</source>
+          <target state="translated">Pro Lieferung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Basis of Calculation - EnumValue Per Shipping - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Per Shipping</note>
+        </trans-unit>
+        <trans-unit id="Enum 252622171 - EnumValue 1140465565 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Per Shipping Unit</source>
+          <target state="translated">Nach Versandeinheit</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Basis of Calculation - EnumValue Per Shipping Unit - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Per Shipping Unit</note>
+        </trans-unit>
         <trans-unit id="Enum 1930611220 - EnumValue 2105307182 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Inventory</source>
           <target state="translated">Bestand</target>
@@ -311804,6 +312645,34 @@
           <target state="translated">Abschlag</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN ICDS Price Calc. Opt. - EnumValue Reduction - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 951163085 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ident Numbers Type</source>
+          <target state="translated">Identnummerntyp</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Identification Nos Type - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Ident Numbers Type</note>
+        </trans-unit>
+        <trans-unit id="Enum 951163085 - EnumValue 1383905037 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Default</source>
+          <target state="translated">Standard</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Identification Nos Type - EnumValue Default - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Default</note>
+        </trans-unit>
+        <trans-unit id="Enum 951163085 - EnumValue 163214015 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Group Ident</source>
+          <target state="translated">Gruppenident</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Identification Nos Type - EnumValue Group Ident - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Group Ident</note>
+        </trans-unit>
+        <trans-unit id="Enum 951163085 - EnumValue 3742724852 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Single Ident</source>
+          <target state="translated">Einzelident</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Identification Nos Type - EnumValue Single Ident - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Single Ident</note>
         </trans-unit>
         <trans-unit id="Enum 3181591649 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>IN EDI Message</source>
@@ -313250,6 +314119,27 @@
           <target state="translated">Artikelanforderung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Trans Order Source Type - EnumValue Item Request - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1584418317 - EnumValue 1735534907 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No. of Shipping Units</source>
+          <target state="translated">Anzahl Versandeinheiten</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Type of Calculation - EnumValue No. of Shipping Units - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Number of Shipping Units [Pre-Processing: "No. of Shipping Units" → "Number of Shipping Units"]</note>
+        </trans-unit>
+        <trans-unit id="Enum 1584418317 - EnumValue 1307873908 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Volume</source>
+          <target state="translated">Volumen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Type of Calculation - EnumValue Volume - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Volume</note>
+        </trans-unit>
+        <trans-unit id="Enum 1584418317 - EnumValue 2854289444 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Weight</source>
+          <target state="translated">Gewicht</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Type of Calculation - EnumValue Weight - Property Caption</note>
+          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Weight</note>
         </trans-unit>
         <trans-unit id="Enum 3906846468 - EnumValue 1383905037 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Default</source>
