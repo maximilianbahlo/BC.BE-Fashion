@@ -3,7 +3,7 @@
     Caption = 'Colour Picture';
     PageType = CardPart;
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     SourceTable = "BET FN Colour";
     Extensible = true;
     Permissions = tabledata "BET FN Fashion Document" = r,
