@@ -1,6 +1,6 @@
 codeunit 92096 "Lib Core"
 {
-Access = Internal;
+    Access = Public;
 
     var
         LibraryUtility: Codeunit "Library - Utility";

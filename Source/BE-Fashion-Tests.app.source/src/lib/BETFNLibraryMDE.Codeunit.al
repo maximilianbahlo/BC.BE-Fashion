@@ -5,7 +5,7 @@
 /// </summary>
 codeunit 92047 "BET FN Library MDE"
 {
-    Access = Internal;
+    Access = Public;
 
     var
         BinMandatoryMDELocation: Record Location;

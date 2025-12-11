@@ -5,7 +5,7 @@
 /// </summary>
 codeunit 92033 "BET FN Library - Item Request"
 {
-    Access = Internal;
+    Access = Public;
 
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";

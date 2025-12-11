@@ -1,7 +1,7 @@
 codeunit 92049 "BET FN EDI OUT PRICAT"
 {
     Access = Internal;
-Subtype = Test;
+    Subtype = Test;
     TestPermissions = Disabled;
 
     var

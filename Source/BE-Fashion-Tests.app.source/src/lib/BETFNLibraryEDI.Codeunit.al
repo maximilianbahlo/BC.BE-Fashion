@@ -5,8 +5,7 @@
 /// </summary>
 codeunit 92012 "BET FN Library - EDI"
 {
-
-    Access = Internal;
+    Access = Public;
     EventSubscriberInstance = Manual;
 
     var

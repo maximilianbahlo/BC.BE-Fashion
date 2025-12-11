@@ -5,7 +5,7 @@
 /// </summary>
 codeunit 92006 "BET FN Library - Purchase"
 {
-    Access = Internal;
+    Access = Public;
 
     var
         LibraryRandom: Codeunit "Library - Random";

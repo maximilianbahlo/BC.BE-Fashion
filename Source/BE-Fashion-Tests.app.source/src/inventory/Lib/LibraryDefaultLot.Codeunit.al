@@ -5,7 +5,7 @@ using Microsoft.Inventory.Item;
 
 codeunit 92114 "Library Default Lot"
 {
-    Access = Internal;
+    Access = Public;
 
     procedure DeleteDefaultLots()
     var

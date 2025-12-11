@@ -11,7 +11,7 @@ using Microsoft.Purchases.Document;
 
 codeunit 92107 "Libary Process Chain"
 {
-    Access = Internal;
+    Access = Public;
 
     var
         LibraryUtility: Codeunit "Library - Utility";

@@ -5,7 +5,7 @@ using Microsoft.Finance.VAT.Setup;
 
 codeunit 92071 "Lib Sales"
 {
-    Access = Internal;
+    Access = Public;
 
     var
         LibCore: Codeunit "Lib Core";

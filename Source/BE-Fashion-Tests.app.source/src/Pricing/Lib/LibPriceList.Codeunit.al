@@ -2,9 +2,10 @@ namespace BeTerna.Fashion.Pricing.Test;
 
 using Microsoft.Pricing.PriceList;
 using Microsoft.Pricing.Source;
+
 codeunit 92112 "Lib Price List"
 {
-    Access = Internal;
+    Access = Public;
 
     var
         LibraryRandom: Codeunit "Library - Random";

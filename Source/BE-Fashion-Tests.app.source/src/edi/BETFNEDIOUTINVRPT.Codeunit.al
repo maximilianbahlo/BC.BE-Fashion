@@ -1,7 +1,7 @@
 codeunit 92063 "BET FN EDI OUT INVRPT"
 {
     Access = Internal;
-Subtype = Test;
+    Subtype = Test;
     TestPermissions = Disabled;
 
     trigger OnRun()

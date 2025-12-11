@@ -1,7 +1,6 @@
 codeunit 92045 "BET FN Library Indent"
 {
-
-    Access = Internal;
+    Access = Public;
 
     /// <summary>
     /// Prepare setup for group and single ident testcases

@@ -5,7 +5,7 @@
 /// </summary>
 codeunit 92008 "BET FN Library - Intercompany"
 {
-    Access = Internal;
+    Access = Public;
 
     var
         BETFNLibrarySales: Codeunit "BET FN Library - Sales";

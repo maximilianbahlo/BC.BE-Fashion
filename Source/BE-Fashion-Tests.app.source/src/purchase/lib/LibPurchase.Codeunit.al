@@ -5,7 +5,7 @@ using Microsoft.Finance.VAT.Setup;
 
 codeunit 92095 "Lib Purchase"
 {
-    Access = Internal;
+    Access = Public;
 
     var
         LibraryPurchase: Codeunit "Library - Purchase";

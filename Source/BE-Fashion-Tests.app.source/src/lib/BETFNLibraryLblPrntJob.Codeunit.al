@@ -5,7 +5,8 @@
 /// </summary>
 codeunit 92024 "BET FN Library - Lbl Prnt Job"
 {
-    Access = Internal;
+    Access = Public;
+
     var
         LibraryUtility: Codeunit "Library - Utility";
         LibraryRandom: Codeunit "Library - Random";

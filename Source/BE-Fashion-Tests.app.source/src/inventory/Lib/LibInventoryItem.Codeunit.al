@@ -6,7 +6,7 @@ using Microsoft.Finance.GeneralLedger.Setup;
 
 codeunit 92108 "Lib Inventory Item"
 {
-    Access = Internal;
+    Access = Public;
 
     var
         LibraryInventory: Codeunit "Library - Inventory";
