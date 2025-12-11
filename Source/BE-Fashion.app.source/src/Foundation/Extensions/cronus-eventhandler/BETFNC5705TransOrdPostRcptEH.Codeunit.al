@@ -1,5 +1,5 @@
 /// <summary>
-/// Codeunit contains event subscribers for codeunit 5705 "TransferOrder-Post Receipt".
+/// Codeunit contains event subscribers for code-unit 5705 "TransferOrder-Post Receipt".
 /// Modules: [cronus-object-functions] [innercompany] [item-request]
 /// </summary>
 codeunit 5407871 "BET FN C5705TransOrdPostRcptEH"
@@ -28,12 +28,8 @@ codeunit 5407871 "BET FN C5705TransOrdPostRcptEH"
     local procedure OnBeforeTransferOrderPostReceipt_FN(var TransferHeader: Record "Transfer Header"; CommitIsSuppressed: Boolean)
     var
         InnercompanyPostingMgt_LC: Codeunit "BET FN Innercompany Post Mgt";
-        BETFNTransOrdPostRcptFct: Codeunit "BET FN Trans Ord Post Rcpt Fct";
         BETFNTransOrdPostShptFct: Codeunit "BET FN Trans Ord Post Shpt Fct";
     begin
-        // [fn-core] Show error if cronus posting codeunit is used without commit.
-        BETFNTransOrdPostRcptFct.ShowNoSuppressCommitError(CommitIsSuppressed);
-
         // [innercompany] Innercompany Umlagerung mit Rechnung/Gutschrift statt Umlagerungs-Artikelposten.
         InnercompanyPostingMgt_LC.CheckAndPostAsSalesShipment(TransferHeader);
 

@@ -51,6 +51,7 @@ codeunit 5138699 "BET FN Phys Invt Ord Post Func"
         ItemJournalLine."BET FN Retail Consignment Type" := PhysInvtOrderLine."BET FN Retail Consignment Type";
     end;
 
+    [Obsolete('#47126 Pending removal - not needed, no references (29.1)', '27.1')]
     procedure ShowNoSuppressCommitError(SuppressCommit: Boolean)
     var
         NoSuppressCommitErr: Label 'The physical inventory order posting codeunit must be called with SuppressCommit set to true.';

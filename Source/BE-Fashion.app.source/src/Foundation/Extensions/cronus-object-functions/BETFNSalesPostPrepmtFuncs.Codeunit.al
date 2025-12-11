@@ -31,7 +31,9 @@ codeunit 5079453 "BET FN Sales Post Prepmt Funcs"
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         NoSuppressCommitErr: Label 'The sales prepayment posting codeunit must be called with SuppressCommit set to true.';
     begin
-        BETFNFashionSetup.Get();
+        if not BETFNFashionSetup.Get() then
+            exit;
+
         if not BETFNFashionSetup."Suppress Commit" then
             exit;
         // [fn-core] Show error if cronus posting codeunit is used without suppress commit.

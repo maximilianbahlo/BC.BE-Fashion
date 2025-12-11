@@ -1,5 +1,5 @@
 /// <summary>
-/// Codeunit contains event subscribers for codeunit 5704 "TransferOrder-Post Shipment".
+/// Codeunit contains event subscribers for code_unit 5704 "TransferOrder-Post Shipment".
 /// Modules: [cronus-object-functions] [innercompany] [item-request]
 /// </summary>
 codeunit 5407870 "BET FN C5704TransOrdPostShptEH"
@@ -96,5 +96,14 @@ codeunit 5407870 "BET FN C5704TransOrdPostShptEH"
     begin
         // [storemanager] Create Warehouse Receipt for Transfer Shipment
         BETFNMobileStoremanagerMgt.CreateWarehouseReceiptForTransferShipment(TransferHeader);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Shipment", OnRunOnBeforeCommit, '', false, false)]
+    local procedure "TransferOrder-Post Shipment_OnRunOnBeforeCommit"(var TransferHeader: Record "Transfer Header"; var TransferShipmentHeader: Record "Transfer Shipment Header"; PostedWhseShptHeader: Record "Posted Whse. Shipment Header"; var SuppressCommit: Boolean; PreviewMode: Boolean)
+    var
+        SalesPostingFunctions: Codeunit "BET FN Sales Posting Functions";
+    begin
+        // [fn-core] Show error if cronus posting codeunit is used without suppress commit.
+        SalesPostingFunctions.SuppressCommit(SuppressCommit);
     end;
 }

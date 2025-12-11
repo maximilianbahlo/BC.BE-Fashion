@@ -144,6 +144,7 @@ codeunit 5079242 "BET FN Whse Post Rcpt Funcs"
     /// ShowNoSuppressCommitError.
     /// </summary>
     /// <param name="SuppressCommit">Boolean.</param>
+    [Obsolete('#47126 Pending removal - not needed, no references (29.1)', '27.1')]
     procedure ShowNoSuppressCommitError(SuppressCommit: Boolean)
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";

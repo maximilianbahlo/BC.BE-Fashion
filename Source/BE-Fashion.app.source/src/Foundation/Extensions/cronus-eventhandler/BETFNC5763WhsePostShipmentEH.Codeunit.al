@@ -1,5 +1,5 @@
 /// <summary>
-/// Codeunit contains event subscribers for codeunit 5763 "BET FN Whse.-Post Shipment".
+/// Codeunit contains event subscribers for code_unit 5763 "BET FN Whse.-Post Shipment".
 /// Modules: [warehouse-shipment] [fashion-documents] [value-added-services]
 /// </summary>
 codeunit 5407868 "BET FN C5763WhsePostShipmentEH"

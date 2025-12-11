@@ -1,5 +1,5 @@
 ﻿/// <summary>
-/// Codeunit contains event subscribers for codeunit 5884 "BET FN Phys. Invt. Order-Post".
+/// Codeunit contains event subscribers for code-unit 5884 "BET FN Phys. Invt. Order-Post".
 /// Modules: [cronus-object-functions] [consignment]
 /// </summary>
 codeunit 5407900 "BET FN C5884PhysInvtOrdPostEH"
@@ -66,8 +66,6 @@ codeunit 5407900 "BET FN C5884PhysInvtOrdPostEH"
         BETFNSalesPostingFunctions: Codeunit "BET FN Sales Posting Functions";
     begin
         // [fn-core] Show error if cronus posting codeunit is used without commit.
-        // #30574 commented out: breaks preview posting. PreviewMode-Flag currently not available in event publishers.
-        // PhysInvtOrderPostFunct_LC.ShowNoSuppressCommitError(SuppressCommit);
         BETFNSalesPostingFunctions.SuppressCommit(SuppressCommit);
 
         // [consignment] post pos. adjustments as purchase receipt

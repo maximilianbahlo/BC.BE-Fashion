@@ -23,6 +23,7 @@ codeunit 5079342 "BET FN Trans Ord Post Rcpt Fct"
     /// [fn-core] Show error if cronus posting codeunit is used without suppress commit.
     /// </summary>
     /// <param name="SuppressCommit"></param>    
+    [Obsolete('#47126 Pending removal - not needed, no references (29.1)', '27.1')]
     procedure ShowNoSuppressCommitError(SuppressCommit: Boolean)
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
