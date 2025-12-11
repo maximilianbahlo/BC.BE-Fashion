@@ -89,7 +89,10 @@ codeunit 5079229 "BET FN Keep In Stock Mgt"
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         LocationCode_L: Code[10];
         IsHandled: Boolean;
+        AnyLineCreated: Boolean;
         LocationNotAvailableLbl: Label 'Keep In Stock quantities were not created because neither a Transfer Customer location nor a Shadow Location is available.';
+        SuccessLbl: Label 'Keep In Stock quantities were successfully updated.';
+        FailedLbl: Label 'Keep In Stock quantities were not updated.';
     begin
         IsHandled := false;
         OnBeforeCreateKeepInStockQtyFromSalesOrder(SalesHeader_PT, DoNotDeleteExistingKeepInStockQty_P, IsHandled);
@@ -116,6 +119,8 @@ codeunit 5079229 "BET FN Keep In Stock Mgt"
         SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
         SalesLine_LT.SetRange("Document No.", SalesHeader_PT."No.");
 
+
+        AnyLineCreated := false;
         if SalesLine_LT.FindSet() then begin
             DialogMgt_LC.OpenDialog(SalesLine_LT.Count(), '');
             repeat
@@ -136,14 +141,21 @@ codeunit 5079229 "BET FN Keep In Stock Mgt"
                     KeepinStockQuantities_LT."Keep in Stock Quantity" := SalesLine_LT.Quantity;
 
                     OnBeforeInsertCreateKeepInStockQtyFromSalesOrder(KeepinStockQuantities_LT, SalesHeader_PT, SalesLine_LT, DoNotDeleteExistingKeepInStockQty_P);
-                    KeepinStockQuantities_LT.Insert(true)
+                    KeepinStockQuantities_LT.Insert(true);
+                    AnyLineCreated := true
                 end else begin
                     KeepinStockQuantities_LT."Keep in Stock Quantity" := SalesLine_LT.Quantity;
                     KeepinStockQuantities_LT.Modify();
+
+                    AnyLineCreated := true;
                 end;
                 DialogMgt_LC.UpdateDialog(1);
             until SalesLine_LT.Next() = 0;
             DialogMgt_LC.CloseDialog();
+            if AnyLineCreated then
+                Message(SuccessLbl)
+            else
+                Message(FailedLbl);
         end;
     end;
 
