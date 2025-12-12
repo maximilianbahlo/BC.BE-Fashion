@@ -25,17 +25,23 @@ codeunit 5240948 "Create Commission"
         CreateCommissionFormula();
         CreateCommissionNetTurnover1Pct();
         CreateCommissionNetTurnover3Pct();
-        CreateCommissionNetTurnover4Pct();
-        CreateCommissionGross();
-
-        if DemoToolHelper.IsDataCreationTypeMinimal() then
-            exit;
 
         // 2. Commission Lines
         CreateCommissionLineE1();
         CreateCommissionLineF1();
         CreateCommissionLineN1();
         CreateCommissionLineN3();
+
+
+
+        if DemoToolHelper.IsDataCreationTypeMinimal() then
+            exit;
+
+        // 1. Commissions - continued
+        CreateCommissionNetTurnover4Pct();
+        CreateCommissionGross();
+
+        // 2. Commission Lines - continued
         CreateCommissionLineN4();
         CreateCommissionLineN5();
     end;

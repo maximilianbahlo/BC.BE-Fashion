@@ -14,6 +14,8 @@ codeunit 5240947 "Create Agent"
         BETFNAgentsAssignedGlobal: Record "BET FN Agents Assigned";
         AgentLbl: Codeunit "Sales Labels";
         CommissionModule: Codeunit "Create Commission";
+        CustomerModule: Codeunit "Create Fashion Customer";
+        CommisionModule: Codeunit "Create Commission";
 
 
     trigger OnRun()
@@ -40,70 +42,70 @@ codeunit 5240947 "Create Agent"
     procedure CreateAgentKatarinaCvetkovic(): Record "BET FN Agent"
     begin
         Clear(BETFNAgentsGlobal);
-        CreateAgent(BETFNAgentsGlobal, AgentLbl.GetAgent001Tok(), 3, '', AgentLbl.GetKatarinaCvetkovicLbl(), BETFNAgentsGlobal."Accounting Type"::"Sales Credit Memo", AgentLbl.GetAccount10001Tok(), AgentLbl.GetAccount8508Tok());
+        CreateAgent(BETFNAgentsGlobal, AgentLbl.GetAgent001Tok(), 3, '', AgentLbl.GetKatarinaCvetkovicLbl(), BETFNAgentsGlobal."Accounting Type"::"Sales Credit Memo", CustomerModule.CreateCustomerFashionExpress(), CommisionModule.CreateCommissionLineN3()."Commission Code");
         exit(BETFNAgentsGlobal)
     end;
 
     procedure CreateAgentOrfanidisVasilios(): Record "BET FN Agent"
     begin
         Clear(BETFNAgentsGlobal);
-        CreateAgent(BETFNAgentsGlobal, AgentLbl.GetAgent002Tok(), 0, CommissionModule.CreateCommissionFormula(), AgentLbl.GetOrfanidisVasiliosLbl(), BETFNAgentsGlobal."Accounting Type"::"Sales Credit Memo", AgentLbl.GetAccount20001Tok(), AgentLbl.GetAccount8508Tok());
+        CreateAgent(BETFNAgentsGlobal, AgentLbl.GetAgent002Tok(), 0, CommissionModule.CreateCommissionLineF1()."Commission Code", AgentLbl.GetOrfanidisVasiliosLbl(), BETFNAgentsGlobal."Accounting Type"::"Sales Credit Memo", CustomerModule.CreateCustomerChicTrendsLtd(), CommisionModule.CreateCommissionLineN3()."Commission Code");
         exit(BETFNAgentsGlobal)
     end;
 
     procedure CreateAgentEsbjergSkind(): Record "BET FN Agent"
     begin
         Clear(BETFNAgentsGlobal);
-        CreateAgent(BETFNAgentsGlobal, AgentLbl.GetAgent003Tok(), 1, '', AgentLbl.GetEsbjergSkindLbl(), BETFNAgentsGlobal."Accounting Type"::"Sales Credit Memo", AgentLbl.GetAccount90000Tok(), AgentLbl.GetAccount8508Tok());
+        CreateAgent(BETFNAgentsGlobal, AgentLbl.GetAgent003Tok(), 1, '', AgentLbl.GetEsbjergSkindLbl(), BETFNAgentsGlobal."Accounting Type"::"Sales Credit Memo", CustomerModule.CreateCustomerEtherealEleganceKG90000(), CommisionModule.CreateCommissionLineN3()."Commission Code");
         exit(BETFNAgentsGlobal)
     end;
 
     procedure CreateAgentNikolaNikolic(): Record "BET FN Agent"
     begin
         Clear(BETFNAgentsGlobal);
-        CreateAgent(BETFNAgentsGlobal, AgentLbl.GetAgent004Tok(), 0, CommissionModule.CreateCommissionNetTurnover1Pct(), AgentLbl.GetNikolaNikolicLbl(), BETFNAgentsGlobal."Accounting Type"::"Sales Credit Memo", AgentLbl.GetAccount10200Tok(), AgentLbl.GetAccount8508Tok());
+        CreateAgent(BETFNAgentsGlobal, AgentLbl.GetAgent004Tok(), 0, CommissionModule.CreateCommissionLineN1()."Commission Code", AgentLbl.GetNikolaNikolicLbl(), BETFNAgentsGlobal."Accounting Type"::"Sales Credit Memo", CustomerModule.CreateCustomerTrendyWaysGmbH(), CommisionModule.CreateCommissionLineN3()."Commission Code");
         exit(BETFNAgentsGlobal)
     end;
 
     procedure CreateAgentMeyerRoland(): Record "BET FN Agent"
     begin
         Clear(BETFNAgentsGlobal);
-        CreateAgent(BETFNAgentsGlobal, AgentLbl.GetAgent005Tok(), 3.5, '', AgentLbl.GetMeyerRolandLbl(), BETFNAgentsGlobal."Accounting Type"::"Sales Credit Memo", AgentLbl.GetAccount10300Tok(), AgentLbl.GetAccount8508Tok());
+        CreateAgent(BETFNAgentsGlobal, AgentLbl.GetAgent005Tok(), 3.5, '', AgentLbl.GetMeyerRolandLbl(), BETFNAgentsGlobal."Accounting Type"::"Sales Credit Memo", CustomerModule.CreateCustomerActiveChicKG(), CommisionModule.CreateCommissionLineN3()."Commission Code");
         exit(BETFNAgentsGlobal)
     end;
 
     procedure CreateAgentJeanDrescher(): Record "BET FN Agent"
     begin
         Clear(BETFNAgentsGlobal);
-        CreateAgent(BETFNAgentsGlobal, AgentLbl.GetAgent006Tok(), 0, CommissionModule.CreateCommissionNetTurnover3Pct(), AgentLbl.GetJeanDrescherLbl(), BETFNAgentsGlobal."Accounting Type"::"Sales Credit Memo", AgentLbl.GetAccount10300Tok(), AgentLbl.GetAccount8508Tok());
+        CreateAgent(BETFNAgentsGlobal, AgentLbl.GetAgent006Tok(), 0, CommissionModule.CreateCommissionLineF1()."Commission Code", AgentLbl.GetJeanDrescherLbl(), BETFNAgentsGlobal."Accounting Type"::"Sales Credit Memo", CustomerModule.CreateCustomerActiveChicKG(), CommisionModule.CreateCommissionLineN3()."Commission Code");
         exit(BETFNAgentsGlobal)
     end;
 
     procedure CreateAgentRolandGrafner(): Record "BET FN Agent"
     begin
         Clear(BETFNAgentsGlobal);
-        CreateAgent(BETFNAgentsGlobal, AgentLbl.GetAgent010Tok(), 0, CommissionModule.CreateCommissionNetTurnover3Pct(), AgentLbl.GetRolandGrafnerLbl(), BETFNAgentsGlobal."Accounting Type"::"Sales Credit Memo", AgentLbl.GetAccount10200Tok(), AgentLbl.GetAccount8508Tok());
+        CreateAgent(BETFNAgentsGlobal, AgentLbl.GetAgent010Tok(), 0, CommissionModule.CreateCommissionLineF1()."Commission Code", AgentLbl.GetRolandGrafnerLbl(), BETFNAgentsGlobal."Accounting Type"::"Sales Credit Memo", CustomerModule.CreateCustomerTrendyWaysGmbH(), CommisionModule.CreateCommissionLineN3()."Commission Code");
         exit(BETFNAgentsGlobal)
     end;
 
     procedure CreateAgentSiegmarJunghans(): Record "BET FN Agent"
     begin
         Clear(BETFNAgentsGlobal);
-        CreateAgent(BETFNAgentsGlobal, AgentLbl.GetAgent020Tok(), 5, '', AgentLbl.GetSiegmarJunghansLbl(), BETFNAgentsGlobal."Accounting Type"::"Sales Credit Memo", AgentLbl.GetAccount90000Tok(), AgentLbl.GetAccount8508Tok());
+        CreateAgent(BETFNAgentsGlobal, AgentLbl.GetAgent020Tok(), 5, '', AgentLbl.GetSiegmarJunghansLbl(), BETFNAgentsGlobal."Accounting Type"::"Sales Credit Memo", CustomerModule.CreateCustomerEtherealEleganceKG90000(), CommisionModule.CreateCommissionLineN3()."Commission Code");
         exit(BETFNAgentsGlobal)
     end;
 
     procedure CreateAgentMaxMuster(): Record "BET FN Agent"
     begin
         Clear(BETFNAgentsGlobal);
-        CreateAgent(BETFNAgentsGlobal, AgentLbl.GetAgent666Tok(), 0, CommissionModule.CreateCommissionAmount(), AgentLbl.GetMaxMusterLbl(), BETFNAgentsGlobal."Accounting Type"::"Sales Credit Memo", AgentLbl.GetAccount10001Tok(), AgentLbl.GetAccount8508Tok());
+        CreateAgent(BETFNAgentsGlobal, AgentLbl.GetAgent666Tok(), 0, CommissionModule.CreateCommissionLineE1()."Commission Code", AgentLbl.GetMaxMusterLbl(), BETFNAgentsGlobal."Accounting Type"::"Sales Credit Memo", CustomerModule.CreateCustomerFashionExpress(), CommisionModule.CreateCommissionLineN3()."Commission Code");
         exit(BETFNAgentsGlobal)
     end;
 
     procedure CreateAgentZentralbearbeitung(): Record "BET FN Agent"
     begin
         Clear(BETFNAgentsGlobal);
-        CreateAgent(BETFNAgentsGlobal, AgentLbl.GetAgent999Tok(), 0, '', AgentLbl.GetZentralbearbeitungLbl(), BETFNAgentsGlobal."Accounting Type"::"Sales Credit Memo", AgentLbl.GetAccount10001Tok(), AgentLbl.GetAccount8508Tok());
+        CreateAgent(BETFNAgentsGlobal, AgentLbl.GetAgent999Tok(), 0, '', AgentLbl.GetZentralbearbeitungLbl(), BETFNAgentsGlobal."Accounting Type"::"Sales Credit Memo", CustomerModule.CreateCustomerFashionExpress(), CommisionModule.CreateCommissionLineN3()."Commission Code");
         exit(BETFNAgentsGlobal)
     end;
 

@@ -103,7 +103,6 @@ codeunit 5594416 "Create Fashion Item"
         CreateItemPocketSquareEon();
         CreateItemBlackLeatherShoeCrystal();
         CreateItemNecktieSlimMytikas();
-        CreateItemShirtShirtMytikas();
         CreateItemShirtFinePatternParenMytikas();
         CreateItemShirtBlueCollarMytikas();
         CreateItemShirtSuperSlimMytikas();
@@ -343,7 +342,6 @@ codeunit 5594416 "Create Fashion Item"
         BETFDCreateColour.CreateColoursAssignedtoPocketSquareEon();
         BETFDCreateColour.CreateColoursAssignedtoBlackLeatherShoeCrystal();
         BETFDCreateColour.CreateColoursAssignedtoNecktieSlimMytikas();
-        BETFDCreateColour.CreateColoursAssignedtoShirtShirtMytikas();
         BETFDCreateColour.CreateColoursAssignedtoShirtFinePatternParenMytikas();
         BETFDCreateColour.CreateColoursAssignedtoShirtBlueCollarMytikas();
         BETFDCreateColour.CreateColoursAssignedtoShirtSuperSlimMytikas();
@@ -653,7 +651,6 @@ codeunit 5594416 "Create Fashion Item"
         RunsAssigned.CreateSizeRunKWAssignedtoItem141512();
         RunsAssigned.CreateSizeRunKWAssignedtoItem142006();
         RunsAssigned.CreateSizeRunKWAssignedtoItem142007();
-        RunsAssigned.CreateSizeRunKWAssignedtoItem142503();
         RunsAssigned.CreateSizeRunKWAssignedtoItem143003();
         RunsAssigned.CreateSizeRunKWAssignedtoItem143004();
         RunsAssigned.CreateSizeRunKWAssignedtoItem143005();
@@ -1351,14 +1348,6 @@ codeunit 5594416 "Create Fashion Item"
         Clear(ItemGlobal);
         InsertStandardData(ItemGlobal, ItemModule.GetItem142502Tok(), ItemModule.GetNecktieSlimLbl(), ItemModule.GetNecktieSlimLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 29.95000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, '', '', LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetMwstTok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryNecktie(), CountryRegionModule.CreateChina(), true, '', '', LabelMgmt.GetTariffNo61172000000Tok(), false, 'f2963aad-7a08-eb11-aad6-eb66cb6af092');
         InsertFashionData(ItemGlobal, 3, SeasonModule.CreateSeasonAutumnWinterInYear2019(), CreateBrand.CreateMytikasBrand(), DivisionModule.CreateAccessoriesDivision(), MainWareGroupModule.CreateMainWaregroupMensAccesories(), 0.00000, '', true, true, false, SizeModule.GetSlimLbl());
-        exit(ItemGlobal."No.");
-    end;
-
-    procedure CreateItemShirtShirtMytikas(): Code[20]
-    begin
-        Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItem142503Tok(), ItemModule.GetShirtShirtLbl(), ItemModule.GetShirtShirtLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 59.95000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, '', '', LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetMwstTok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensShirt(), CountryRegionModule.CreateChina(), true, '', '', LabelMgmt.GetTariffNo61051000000Tok(), false, 'f3963aad-7a08-eb11-aad6-eb66cb6af092');
-        InsertFashionData(ItemGlobal, 3, SeasonModule.CreateSeasonAutumnWinterInYear2019(), CreateBrand.CreateMytikasBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupMensShirt(), 59.95000, '', true, true, false, SizeModule.GetComfortLbl());
         exit(ItemGlobal."No.");
     end;
 

@@ -42,11 +42,13 @@ codeunit 5240966 "Create Fashion Customer"
         CreateCustomerTrendyWaysGmbH();
         CreateCustomerSportSphereGmbH();
         CreateCustomerActiveChicKG();
+        CreateCustomerChicTrendsLtd();
+        CreateCustomerActiveWearGmbH();
+        CreateCustomerEtherealEleganceKG90000();
 
         if DemoToolHelper.IsDataCreationTypeMinimal() then
             exit;
 
-        CreateCustomerActiveWearGmbH();
         CreateCustomerFashionHub();
         CreateCustomerUrbanLifestyle();
         CreateCustomerStyleFiesta();
@@ -95,7 +97,6 @@ codeunit 5240966 "Create Fashion Customer"
         CreateCustomerHuelshoffLeatherFurFashion();
         CreateCustomerSwissStyles();
         CreateCustomerFashionistaCo();
-        CreateCustomerChicTrendsLtd();
         CreateCustomerStyleHubDortmund();
         CreateCustomerEliteCoutureKln();
         CreateCustomerCharmCityFashion();
@@ -129,7 +130,6 @@ codeunit 5240966 "Create Fashion Customer"
         CreateCustomerMnsterMode();
         CreateCustomerEssenElegance2();
         CreateCustomerEssenElegance3();
-        CreateCustomerEtherealEleganceKG90000();
         CreateCustomerEtherealEleganceKG90001();
         CreateCustomerEtherealEleganceKG90002();
         CreateCustomerEtherealEleganceKG90003();
@@ -296,6 +296,9 @@ codeunit 5240966 "Create Fashion Customer"
 
     procedure CreateCustomerFashionExpress(): Code[20]
     begin
+        if FashionCustomerGlobal.Get(CustomerLabels.GetCustomerNum10001Tok()) then
+            exit(CustomerLabels.GetCustomerNum10001Tok());
+
         Clear(FashionCustomerGlobal);
         InsertStandardData(FashionCustomerGlobal, CustomerLabels.GetCustomerNum10001Tok(), CustomerNameLabels.GetCustomerNameFashionXpressLbl(), AllAddressLabels.GetAddressBachstrae123Lbl(), '', AllAddressLabels.GetCityDuesseldorfLbl(), CreateShipmentMethod.CreateCostAndFreightShipmentMethod(), '', '', CountryRegion.CreateGermany(), '', CustomerLabels.GetVATDE123456789Tok(), '', '', '', '', '', InventoryLabelMgmt.GetInlandLbl(), InventoryLabelMgmt.GetInlandLbl(), CustomerLabels.GetPaymentTerms1M8TTok(), '', SalespnPurchaserModule.CreateSalespersonPurchaserJoachimRichter());
         InsertFashionData(FashionCustomerGlobal, CustomerLabels.GetCustomerNum10001Tok(), '', '', '', Enum::"BET FN Customer Type"::"Whole Sale Customer", '', '', '', '', true);
@@ -304,6 +307,9 @@ codeunit 5240966 "Create Fashion Customer"
 
     procedure CreateCustomerTrendyWaysGmbH(): Code[20]
     begin
+        if FashionCustomerGlobal.Get(CustomerLabels.GetCustomerNum10200Tok()) then
+            exit(CustomerLabels.GetCustomerNum10200Tok());
+
         Clear(FashionCustomerGlobal);
         InsertStandardData(FashionCustomerGlobal, CustomerLabels.GetCustomerNum10200Tok(), CustomerNameLabels.GetCustomerNameTrendyWaysGmbHLbl(), AllAddressLabels.GetAddressKarlLiebknechtStrae456Lbl(), AllAddressLabels.GetPostCodeNum81243Tok(), AllAddressLabels.GetCityMuenchenLbl(), CreateShipmentMethod.CreateCostAndFreightShipmentMethod(), '', '', CountryRegion.CreateGermany(), LocationModule.CreateLocationCentralWarehouseWholesale(), CustomerLabels.GetVATDE123456780Tok(), '', '', CustomerLabels.GetGLNNum9012345000004Tok(), '', CustomerNameLabels.GetContactMartinPeterLbl(), InventoryLabelMgmt.GetInlandLbl(), InventoryLabelMgmt.GetInlandLbl(), CustomerLabels.GetPaymentTerms1M8TTok(), '', SalespnPurchaserModule.CreateSalespersonPurchaserJoachimRichter());
         InsertFashionData(FashionCustomerGlobal, CustomerLabels.GetCustomerNum10200Tok(), FashionDocumentModule.CreateLetterSalesCrMemoTypeOfSendDocument(), '', CreateAgent.CreateAgentMeyerRoland().Code, Enum::"BET FN Customer Type"::"Whole Sale Customer", '', '01', Format(CreateAgent.CreateAgentKatarinaCvetkovic().Code), '', true);
@@ -313,6 +319,9 @@ codeunit 5240966 "Create Fashion Customer"
 
     procedure CreateCustomerActiveChicKG(): Code[20]
     begin
+        if FashionCustomerGlobal.Get(CustomerLabels.GetCustomerNum10300Tok()) then
+            exit(CustomerLabels.GetCustomerNum10300Tok());
+
         Clear(FashionCustomerGlobal);
         InsertStandardData(FashionCustomerGlobal, CustomerLabels.GetCustomerNum10300Tok(), CustomerNameLabels.GetCustomerNameActiveChicKGLbl(), AllAddressLabels.GetAddressGeorgSchwarzStrae789Lbl(), AllAddressLabels.GetPostCodeNum97070Tok(), AllAddressLabels.GetCityWrzburgLbl(), CreateShipmentMethod.CreateDeliveryShipmentMethod(), '', '', CountryRegion.CreateGermany(), '', CustomerLabels.GetVATDE547562258Tok(), '', '', '', '', CustomerNameLabels.GetContactMarionSchferLbl(), InventoryLabelMgmt.GetInlandLbl(), InventoryLabelMgmt.GetInlandLbl(), CustomerLabels.GetPaymentTerms14TageTok(), CustomerLabels.GetCustomerDiscGroupGROSSKUNDETok(), '');
         InsertFashionData(FashionCustomerGlobal, CustomerLabels.GetCustomerNum10300Tok(), FashionDocumentModule.CreateLetterSalesCrMemoTypeOfSendDocument(), FashionDocumentModule.CreateLetterTypeOfSendDocument(), CreateAgent.CreateAgentJeanDrescher().Code, Enum::"BET FN Customer Type"::"Whole Sale Customer", '', '', '', '', false);
@@ -720,6 +729,9 @@ codeunit 5240966 "Create Fashion Customer"
 
     procedure CreateCustomerChicTrendsLtd(): Code[20]
     begin
+        if FashionCustomerGlobal.Get(CustomerLabels.GetCustomerNum20001Tok()) then
+            exit(CustomerLabels.GetCustomerNum20001Tok());
+
         Clear(FashionCustomerGlobal);
         InsertStandardData(FashionCustomerGlobal, CustomerLabels.GetCustomerNum20001Tok(), CustomerNameLabels.GetCustomerNameChicTrendsLtdLbl(), AllAddressLabels.GetAddressRosenstrae54Lbl(), AllAddressLabels.GetPostCodeNum49293Tok(), AllAddressLabels.GetCityBremenLbl(), CreateShipmentMethod.CreateWarehouseShipmentMethod(), '', '', CountryRegion.CreateGermany(), '', CustomerLabels.GetVATDE254687456Tok(), '', '', '', CustomerLabels.GetLanguageCodeDEUTok(), '', InventoryLabelMgmt.GetInlandLbl(), InventoryLabelMgmt.GetInlandLbl(), CustomerLabels.GetPaymentTerms14TageTok(), InventoryLabelMgmt.GetHandelLbl(), '');
         InsertFashionData(FashionCustomerGlobal, CustomerLabels.GetCustomerNum20001Tok(), FashionDocumentModule.CreateLetterSalesCrMemoTypeOfSendDocument(), '01', CreateAgent.CreateAgentJeanDrescher().Code, Enum::"BET FN Customer Type"::"Whole Sale Customer", '', '', '', '', false);
@@ -991,6 +1003,9 @@ codeunit 5240966 "Create Fashion Customer"
 
     procedure CreateCustomerEtherealEleganceKG90000(): Code[20]
     begin
+        if FashionCustomerGlobal.Get(CustomerLabels.GetCustomerNum90000Tok()) then
+            exit(CustomerLabels.GetCustomerNum90000Tok());
+
         Clear(FashionCustomerGlobal);
         InsertStandardData(FashionCustomerGlobal, CustomerLabels.GetCustomerNum90000Tok(), CustomerNameLabels.GetCustomerNameEtherealEleganceKGLbl(), AllAddressLabels.GetAddressHessenweg6Lbl(), AllAddressLabels.GetPostCodeNum40764Tok(), AllAddressLabels.GetCityLangenfeldLbl(), '', '', '', CountryRegion.CreateGermany(), '', CustomerLabels.GetVATDE121287018Tok(), '', AllAddressLabels.GetAddress2Postfach104142Lbl(), '', '', '', InventoryLabelMgmt.GetInlandLbl(), InventoryLabelMgmt.GetInlandLbl(), CustomerLabels.GetPaymentTerms1M8TTok(), '', '');
         InsertFashionData(FashionCustomerGlobal, CustomerLabels.GetCustomerNum90000Tok(), '', '', CreateAgent.CreateAgentJeanDrescher().Code, Enum::"BET FN Customer Type"::"Whole Sale Customer", '', '', '', '', false);

@@ -1,5 +1,6 @@
 #pragma warning disable LC0015 // Obsolete codeunit
 #pragma warning disable LC0011
+#pragma warning disable AA0137
 codeunit 5594478 "BET FD Create Shipping Unit"
 {
     ObsoleteState = Pending;
@@ -34,8 +35,8 @@ codeunit 5594478 "BET FD Create Shipping Unit"
         BETFNShippingUnit.Validate("Height (inside) cm", Height);
         BETFNShippingUnit."Weight kg" := WeightKG;
         BETFNShippingUnit.Volume := Volume;
-        BETFNShippingUnit."Type of Calculation" := TypeofCalculation;
-        BETFNShippingUnit."Basis of Calculation" := BasisofCalculation;
+        // BETFNShippingUnit."Type of Calculation" := TypeofCalculation;
+        // BETFNShippingUnit."Basis of Calculation" := BasisofCalculation;
         BETFNShippingUnit.Insert(true);
     end;
 

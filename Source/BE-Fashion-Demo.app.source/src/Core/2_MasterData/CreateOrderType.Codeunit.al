@@ -28,9 +28,6 @@ codeunit 5240901 "Create Order Type"
     var
         DemoToolHelper: Codeunit "Demo Tool Helper";
     begin
-        if DemoToolHelper.IsDataCreationTypeMinimal() then
-            exit;
-
         CreatePreOrder();
         CreateReorder();
         CreateRawMaterialOrder();
@@ -39,6 +36,9 @@ codeunit 5240901 "Create Order Type"
         CreateImmediateOrder();
         CreatePreorderSalesOrder();
         UpdateFashionSetup();
+
+        if DemoToolHelper.IsDataCreationTypeMinimal() then
+            exit;
     end;
 
     procedure CreatePreOrder(): Code[10]

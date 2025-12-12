@@ -1245,13 +1245,6 @@ codeunit 5240970 "Create SizeRuns Assigned"
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunKWAssignedtoItem142503(): Record "BET FN Size Runs Assigned"
-    begin
-        Clear(BETFNSizeRunsAssignedGlobal);
-        CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunCollarWidthMensShirt(), ItemModule.CreateItemShirtShirtMytikas(), 0);
-        exit(BETFNSizeRunsAssignedGlobal)
-    end;
-
     procedure CreateSizeRunKWAssignedtoItem143003(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);

@@ -14,4 +14,4 @@ codeunit 5240974 "Initialize Demo Company"
     begin
         DefaultSetupCreation.CreateDefaultSetup();
     end;
-}
+} 

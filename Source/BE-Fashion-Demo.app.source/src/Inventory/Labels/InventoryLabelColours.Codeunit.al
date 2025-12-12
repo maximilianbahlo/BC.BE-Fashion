@@ -940,7 +940,7 @@ codeunit 5594500 "Inventory Label Colours"
         exit(VantablackLbl);
     end;
 
-    procedure GetSixZeroTok(): Code[35]
+    procedure GetSixZeroTok(): Code[10]
     begin
         exit(SixZeroTok);
     end;

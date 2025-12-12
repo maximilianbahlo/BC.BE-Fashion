@@ -84,7 +84,6 @@ codeunit 5240967 "Modify Fashion Item Vendor"
         ModifyItemVendor(InventoryModule.CreateItemShirtBlackLineBusinessZephyr(), VendorModule.CreateVendorHerrenhemdGmbHCoKG(), '');
         ModifyItemVendor(InventoryModule.CreateItemPocketSquareEon(), VendorModule.CreateVendorHauteHassan(), '');
         ModifyItemVendor(InventoryModule.CreateItemNecktieSlimMytikas(), VendorModule.CreateVendorHerrenhemdGmbHCoKG(), '');
-        ModifyItemVendor(InventoryModule.CreateItemShirtShirtMytikas(), VendorModule.CreateVendorHerrenhemdGmbHCoKG(), '');
         ModifyItemVendor(InventoryModule.CreateItemShirtFinePatternParenMytikas(), VendorModule.CreateVendorHerrenhemdGmbHCoKG(), '');
         ModifyItemVendor(InventoryModule.CreateItemShirtBlueCollarMytikas(), VendorModule.CreateVendorHerrenhemdGmbHCoKG(), '');
         ModifyItemVendor(InventoryModule.CreateItemShirtSuperSlimMytikas(), VendorModule.CreateVendorHerrenhemdGmbHCoKG(), '');

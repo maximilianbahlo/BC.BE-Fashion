@@ -1673,6 +1673,10 @@ codeunit 5240962 "Create Colour"
         CreateColourAssigned(BETFNColoursAssignedGlobal, ItemModule.CreateItemShirtMytikas(), CreateColourNavy());
         ColourList.Add(BETFNColoursAssignedGlobal."Colour Code");
 
+        Clear(BETFNColoursAssignedGlobal);
+        CreateColourAssigned(BETFNColoursAssignedGlobal, ItemModule.CreateItemShirtMytikas(), CreateColourLilac());
+        ColourList.Add(BETFNColoursAssignedGlobal."Colour Code");
+
         Result.Add(BETFNColoursAssignedGlobal."Item No.", ColourList);
     end;
 
@@ -1864,21 +1868,6 @@ codeunit 5240962 "Create Colour"
 
         Clear(BETFNColoursAssignedGlobal);
         CreateColourAssigned(BETFNColoursAssignedGlobal, ItemModule.CreateItemNecktieSlimMytikas(), CreateColourLilac());
-        ColourList.Add(BETFNColoursAssignedGlobal."Colour Code");
-
-        Result.Add(BETFNColoursAssignedGlobal."Item No.", ColourList);
-    end;
-
-    procedure CreateColoursAssignedtoShirtShirtMytikas() Result: Dictionary of [Code[20], List of [Code[35]]]
-    var
-        ColourList: List of [Code[35]];
-    begin
-        Clear(BETFNColoursAssignedGlobal);
-        CreateColourAssigned(BETFNColoursAssignedGlobal, ItemModule.CreateItemShirtShirtMytikas(), CreateColourLilac());
-        ColourList.Add(BETFNColoursAssignedGlobal."Colour Code");
-
-        Clear(BETFNColoursAssignedGlobal);
-        CreateColourAssigned(BETFNColoursAssignedGlobal, ItemModule.CreateItemShirtShirtMytikas(), CreateColourLilac());
         ColourList.Add(BETFNColoursAssignedGlobal."Colour Code");
 
         Result.Add(BETFNColoursAssignedGlobal."Item No.", ColourList);

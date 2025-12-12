@@ -44,9 +44,6 @@ codeunit 5594426 "Create Inventory for Item"
     var
         DemoToolHelper: Codeunit "Demo Tool Helper";
     begin
-        if DemoToolHelper.IsDataCreationTypeMinimal() then
-            exit;
-
         IsFirstInventoryPosting := true;
 
         CreateInventoryForItemPantsSlimRift();
@@ -69,10 +66,13 @@ codeunit 5594426 "Create Inventory for Item"
         CreateInventoryForItemVestKopenhagenCrest();
         CreateInventoryForItemJacketNoir();
         CreateInventoryForItemBlazerVortex();
+
+        if DemoToolHelper.IsDataCreationTypeMinimal() then
+            exit;
     end;
 
     //CreateInventory
-    procedure CreateInventoryForItemPantsSlimRift(): Code[20]
+    procedure CreateInventoryForItemPantsSlimRift()
     begin
         CreateInventoryForItem(ItemModule.CreateItemPantsSlimRift());
     end;
@@ -206,7 +206,6 @@ codeunit 5594426 "Create Inventory for Item"
 
             FashionSetup.Modify(true);
         end;
-        Commit(); // Force commit to ensure value is persisted
     end;
 
     local procedure CreateSimpleInventory(var ItemJournalLine: Record "Item Journal Line"; ItemNo: Code[20]; LocationCode: Code[10])

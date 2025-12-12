@@ -22,12 +22,13 @@ codeunit 5240941 "Create Branch Ranking"
     var
         DemoToolHelper: Codeunit "Demo Tool Helper";
     begin
-        if DemoToolHelper.IsDataCreationTypeMinimal() then
-            exit;
 
         //1. Branch Ranking
         CreateBranchRankingForSkirts();
         CreateBranchRankingForPantsIndivDistribution();
+
+        if DemoToolHelper.IsDataCreationTypeMinimal() then
+            exit;
 
         //2. Branch Ranking Lines
         CreateBranchRankingLinesForSkirtsInLeipzig();
@@ -59,7 +60,7 @@ codeunit 5240941 "Create Branch Ranking"
         ResultList: List of [Code[20]];
     begin
         Clear(BETFNBranchRankingLinesGlobal);
-        CreateBranchRankingLines(BETFNBranchRankingLinesGlobal, PurchaseGenLabels.GetBranchRankingCode122Tok(), LocationModule.CreateLocationLeipzig(), 3.00, 20181012D, 3);
+        CreateBranchRankingLines(BETFNBranchRankingLinesGlobal, Format(CreateBranchRankingForSkirts()), LocationModule.CreateLocationLeipzig(), 3.00, 20181012D, 3);
 
         ResultList.Add(BETFNBranchRankingLinesGlobal.Code); //PK1
         ResultList.Add(BETFNBranchRankingLinesGlobal."Location Code"); //PK2
@@ -71,7 +72,7 @@ codeunit 5240941 "Create Branch Ranking"
         ResultList: List of [Code[20]];
     begin
         Clear(BETFNBranchRankingLinesGlobal);
-        CreateBranchRankingLines(BETFNBranchRankingLinesGlobal, PurchaseGenLabels.GetBranchRankingCode122Tok(), LocationModule.CreateLocationVienna(), 4.00, 20181012D, 1);
+        CreateBranchRankingLines(BETFNBranchRankingLinesGlobal, Format(CreateBranchRankingForSkirts()), LocationModule.CreateLocationVienna(), 4.00, 20181012D, 1);
 
         ResultList.Add(BETFNBranchRankingLinesGlobal.Code); //PK1
         ResultList.Add(BETFNBranchRankingLinesGlobal."Location Code"); //PK2
@@ -83,7 +84,7 @@ codeunit 5240941 "Create Branch Ranking"
         ResultList: List of [Code[20]];
     begin
         Clear(BETFNBranchRankingLinesGlobal);
-        CreateBranchRankingLines(BETFNBranchRankingLinesGlobal, PurchaseGenLabels.GetBranchRankingCode122Tok(), LocationModule.CreateLocationMunich(), 3.00, 20181012D, 2);
+        CreateBranchRankingLines(BETFNBranchRankingLinesGlobal, Format(CreateBranchRankingForSkirts()), LocationModule.CreateLocationMunich(), 3.00, 20181012D, 2);
 
         ResultList.Add(BETFNBranchRankingLinesGlobal.Code); //PK1
         ResultList.Add(BETFNBranchRankingLinesGlobal."Location Code"); //PK2
@@ -95,7 +96,7 @@ codeunit 5240941 "Create Branch Ranking"
         ResultList: List of [Code[20]];
     begin
         Clear(BETFNBranchRankingLinesGlobal);
-        CreateBranchRankingLines(BETFNBranchRankingLinesGlobal, PurchaseGenLabels.GetBranchRankingCode123Tok(), LocationModule.CreateLocationLeipzig(), 3.00, 20151215D, 3);
+        CreateBranchRankingLines(BETFNBranchRankingLinesGlobal, Format(CreateBranchRankingForPantsIndivDistribution()), LocationModule.CreateLocationLeipzig(), 3.00, 20151215D, 3);
 
         ResultList.Add(BETFNBranchRankingLinesGlobal.Code); //PK1
         ResultList.Add(BETFNBranchRankingLinesGlobal."Location Code"); //PK2
@@ -107,7 +108,7 @@ codeunit 5240941 "Create Branch Ranking"
         ResultList: List of [Code[20]];
     begin
         Clear(BETFNBranchRankingLinesGlobal);
-        CreateBranchRankingLines(BETFNBranchRankingLinesGlobal, PurchaseGenLabels.GetBranchRankingCode123Tok(), LocationModule.CreateLocationVienna(), 4.00, 20151215D, 1);
+        CreateBranchRankingLines(BETFNBranchRankingLinesGlobal, Format(CreateBranchRankingForPantsIndivDistribution()), LocationModule.CreateLocationVienna(), 4.00, 20151215D, 1);
 
         ResultList.Add(BETFNBranchRankingLinesGlobal.Code); //PK1
         ResultList.Add(BETFNBranchRankingLinesGlobal."Location Code"); //PK2
@@ -119,7 +120,7 @@ codeunit 5240941 "Create Branch Ranking"
         ResultList: List of [Code[20]];
     begin
         Clear(BETFNBranchRankingLinesGlobal);
-        CreateBranchRankingLines(BETFNBranchRankingLinesGlobal, PurchaseGenLabels.GetBranchRankingCode123Tok(), LocationModule.CreateLocationMunich(), 3.00, 20151215D, 2);
+        CreateBranchRankingLines(BETFNBranchRankingLinesGlobal, Format(CreateBranchRankingForPantsIndivDistribution()), LocationModule.CreateLocationMunich(), 3.00, 20151215D, 2);
 
         ResultList.Add(BETFNBranchRankingLinesGlobal.Code); //PK1
         ResultList.Add(BETFNBranchRankingLinesGlobal."Location Code"); //PK2

@@ -86,7 +86,6 @@ codeunit 5240973 "Create GTIN"
         CreateGTINsForItemPocketSquare();
         CreateGTINsForItemBlackLeatherShoe();
         CreateGTINsForItemNecktieSlim();
-        CreateGTINsForItemShirtShirt();
         CreateGTINsForItemShirtFinePatternParen();
         CreateGTINsForItemShirtBlueCollar();
         CreateGTINsForItemShirtSuperSlim();
@@ -1748,6 +1747,40 @@ codeunit 5240973 "Create GTIN"
         GTINList.Add(ItemReferenceGlobal."Reference No.");
         CreateGTIN(ItemReferenceGlobal, ReferenceType, '200000003290', ItemModule.CreateItemShirtMytikas(), Format(VariantModule.CreateItemShirtMytikasVariant22().Code), UnitOfMeasureModule.CreatePieceUnitOfMeasure(), '');
         GTINList.Add(ItemReferenceGlobal."Reference No.");
+
+        Clear(ItemReferenceGlobal);
+        CreateGTIN(ItemReferenceGlobal, ReferenceType, '200000003856', ItemModule.CreateItemShirtMytikas(), Format(VariantModule.CreateItemShirtMytikasVariant1().Code), UnitOfMeasureModule.CreatePieceUnitOfMeasure(), '');
+        GTINList.Add(ItemReferenceGlobal."Reference No.");
+        CreateGTIN(ItemReferenceGlobal, ReferenceType, '200000003863', ItemModule.CreateItemShirtMytikas(), Format(VariantModule.CreateItemShirtMytikasVariant2().Code), UnitOfMeasureModule.CreatePieceUnitOfMeasure(), '');
+        GTINList.Add(ItemReferenceGlobal."Reference No.");
+        CreateGTIN(ItemReferenceGlobal, ReferenceType, '200000003870', ItemModule.CreateItemShirtMytikas(), Format(VariantModule.CreateItemShirtMytikasVariant3().Code), UnitOfMeasureModule.CreatePieceUnitOfMeasure(), '');
+        GTINList.Add(ItemReferenceGlobal."Reference No.");
+        CreateGTIN(ItemReferenceGlobal, ReferenceType, '200000003887', ItemModule.CreateItemShirtMytikas(), Format(VariantModule.CreateItemShirtMytikasVariant4().Code), UnitOfMeasureModule.CreatePieceUnitOfMeasure(), '');
+        GTINList.Add(ItemReferenceGlobal."Reference No.");
+        CreateGTIN(ItemReferenceGlobal, ReferenceType, '200000003894', ItemModule.CreateItemShirtMytikas(), Format(VariantModule.CreateItemShirtMytikasVariant5().Code), UnitOfMeasureModule.CreatePieceUnitOfMeasure(), '');
+        GTINList.Add(ItemReferenceGlobal."Reference No.");
+        CreateGTIN(ItemReferenceGlobal, ReferenceType, '200000003900', ItemModule.CreateItemShirtMytikas(), Format(VariantModule.CreateItemShirtMytikasVariant6().Code), UnitOfMeasureModule.CreatePieceUnitOfMeasure(), '');
+        GTINList.Add(ItemReferenceGlobal."Reference No.");
+        CreateGTIN(ItemReferenceGlobal, ReferenceType, '200000003917', ItemModule.CreateItemShirtMytikas(), Format(VariantModule.CreateItemShirtMytikasVariant7().Code), UnitOfMeasureModule.CreatePieceUnitOfMeasure(), '');
+        GTINList.Add(ItemReferenceGlobal."Reference No.");
+        CreateGTIN(ItemReferenceGlobal, ReferenceType, '200000003924', ItemModule.CreateItemShirtMytikas(), Format(VariantModule.CreateItemShirtMytikasVariant8().Code), UnitOfMeasureModule.CreatePieceUnitOfMeasure(), '');
+        GTINList.Add(ItemReferenceGlobal."Reference No.");
+        CreateGTIN(ItemReferenceGlobal, ReferenceType, '200000003931', ItemModule.CreateItemShirtMytikas(), Format(VariantModule.CreateItemShirtMytikasVariant9().Code), UnitOfMeasureModule.CreatePieceUnitOfMeasure(), '');
+        GTINList.Add(ItemReferenceGlobal."Reference No.");
+        CreateGTIN(ItemReferenceGlobal, ReferenceType, '200000003948', ItemModule.CreateItemShirtMytikas(), Format(VariantModule.CreateItemShirtMytikasVariant10().Code), UnitOfMeasureModule.CreatePieceUnitOfMeasure(), '');
+        GTINList.Add(ItemReferenceGlobal."Reference No.");
+        CreateGTIN(ItemReferenceGlobal, ReferenceType, '200000003955', ItemModule.CreateItemShirtMytikas(), Format(VariantModule.CreateItemShirtMytikasVariant11().Code), UnitOfMeasureModule.CreatePieceUnitOfMeasure(), '');
+        GTINList.Add(ItemReferenceGlobal."Reference No.");
+        CreateGTIN(ItemReferenceGlobal, ReferenceType, '200000003962', ItemModule.CreateItemShirtMytikas(), Format(VariantModule.CreateItemShirtMytikasVariant12().Code), UnitOfMeasureModule.CreatePieceUnitOfMeasure(), '');
+        GTINList.Add(ItemReferenceGlobal."Reference No.");
+        CreateGTIN(ItemReferenceGlobal, ReferenceType, '200000003979', ItemModule.CreateItemShirtMytikas(), Format(VariantModule.CreateItemShirtMytikasVariant13().Code), UnitOfMeasureModule.CreatePieceUnitOfMeasure(), '');
+        GTINList.Add(ItemReferenceGlobal."Reference No.");
+        CreateGTIN(ItemReferenceGlobal, ReferenceType, '200000003986', ItemModule.CreateItemShirtMytikas(), Format(VariantModule.CreateItemShirtMytikasVariant14().Code), UnitOfMeasureModule.CreatePieceUnitOfMeasure(), '');
+        GTINList.Add(ItemReferenceGlobal."Reference No.");
+        CreateGTIN(ItemReferenceGlobal, ReferenceType, '200000003993', ItemModule.CreateItemShirtMytikas(), Format(VariantModule.CreateItemShirtMytikasVariant15().Code), UnitOfMeasureModule.CreatePieceUnitOfMeasure(), '');
+        GTINList.Add(ItemReferenceGlobal."Reference No.");
+        CreateGTIN(ItemReferenceGlobal, ReferenceType, '200000004006', ItemModule.CreateItemShirtMytikas(), Format(VariantModule.CreateItemShirtMytikasVariant16().Code), UnitOfMeasureModule.CreatePieceUnitOfMeasure(), '');
+        GTINList.Add(ItemReferenceGlobal."Reference No.");
     end;
 
     procedure CreateGTINsForItemShirtPatternedRetro() GTINList: List of [Code[50]]
@@ -2208,47 +2241,6 @@ codeunit 5240973 "Create GTIN"
         CreateGTIN(ItemReferenceGlobal, ReferenceType, '200000004273', ItemModule.CreateItemNecktieSlimMytikas(), Format(VariantModule.CreateItemNecktieSlimMytikasVariant1().Code), UnitOfMeasureModule.CreatePieceUnitOfMeasure(), '');
         GTINList.Add(ItemReferenceGlobal."Reference No.");
         CreateGTIN(ItemReferenceGlobal, ReferenceType, '200000004280', ItemModule.CreateItemNecktieSlimMytikas(), Format(VariantModule.CreateItemNecktieSlimMytikasVariant2().Code), UnitOfMeasureModule.CreatePieceUnitOfMeasure(), '');
-        GTINList.Add(ItemReferenceGlobal."Reference No.");
-    end;
-
-    procedure CreateGTINsForItemShirtShirt() GTINList: List of [Code[50]]
-    var
-        ReferenceType: Enum "Item Reference Type";
-    begin
-        ReferenceType := ReferenceType::"BET FN GTIN";
-
-        Clear(ItemReferenceGlobal);
-        CreateGTIN(ItemReferenceGlobal, ReferenceType, '200000003856', ItemModule.CreateItemShirtShirtMytikas(), Format(VariantModule.CreateItemShirtShirtMytikasVariant1().Code), UnitOfMeasureModule.CreatePieceUnitOfMeasure(), '');
-        GTINList.Add(ItemReferenceGlobal."Reference No.");
-        CreateGTIN(ItemReferenceGlobal, ReferenceType, '200000003863', ItemModule.CreateItemShirtShirtMytikas(), Format(VariantModule.CreateItemShirtShirtMytikasVariant2().Code), UnitOfMeasureModule.CreatePieceUnitOfMeasure(), '');
-        GTINList.Add(ItemReferenceGlobal."Reference No.");
-        CreateGTIN(ItemReferenceGlobal, ReferenceType, '200000003870', ItemModule.CreateItemShirtShirtMytikas(), Format(VariantModule.CreateItemShirtShirtMytikasVariant3().Code), UnitOfMeasureModule.CreatePieceUnitOfMeasure(), '');
-        GTINList.Add(ItemReferenceGlobal."Reference No.");
-        CreateGTIN(ItemReferenceGlobal, ReferenceType, '200000003887', ItemModule.CreateItemShirtShirtMytikas(), Format(VariantModule.CreateItemShirtShirtMytikasVariant4().Code), UnitOfMeasureModule.CreatePieceUnitOfMeasure(), '');
-        GTINList.Add(ItemReferenceGlobal."Reference No.");
-        CreateGTIN(ItemReferenceGlobal, ReferenceType, '200000003894', ItemModule.CreateItemShirtShirtMytikas(), Format(VariantModule.CreateItemShirtShirtMytikasVariant5().Code), UnitOfMeasureModule.CreatePieceUnitOfMeasure(), '');
-        GTINList.Add(ItemReferenceGlobal."Reference No.");
-        CreateGTIN(ItemReferenceGlobal, ReferenceType, '200000003900', ItemModule.CreateItemShirtShirtMytikas(), Format(VariantModule.CreateItemShirtShirtMytikasVariant6().Code), UnitOfMeasureModule.CreatePieceUnitOfMeasure(), '');
-        GTINList.Add(ItemReferenceGlobal."Reference No.");
-        CreateGTIN(ItemReferenceGlobal, ReferenceType, '200000003917', ItemModule.CreateItemShirtShirtMytikas(), Format(VariantModule.CreateItemShirtShirtMytikasVariant7().Code), UnitOfMeasureModule.CreatePieceUnitOfMeasure(), '');
-        GTINList.Add(ItemReferenceGlobal."Reference No.");
-        CreateGTIN(ItemReferenceGlobal, ReferenceType, '200000003924', ItemModule.CreateItemShirtShirtMytikas(), Format(VariantModule.CreateItemShirtShirtMytikasVariant8().Code), UnitOfMeasureModule.CreatePieceUnitOfMeasure(), '');
-        GTINList.Add(ItemReferenceGlobal."Reference No.");
-        CreateGTIN(ItemReferenceGlobal, ReferenceType, '200000003931', ItemModule.CreateItemShirtShirtMytikas(), Format(VariantModule.CreateItemShirtShirtMytikasVariant9().Code), UnitOfMeasureModule.CreatePieceUnitOfMeasure(), '');
-        GTINList.Add(ItemReferenceGlobal."Reference No.");
-        CreateGTIN(ItemReferenceGlobal, ReferenceType, '200000003948', ItemModule.CreateItemShirtShirtMytikas(), Format(VariantModule.CreateItemShirtShirtMytikasVariant10().Code), UnitOfMeasureModule.CreatePieceUnitOfMeasure(), '');
-        GTINList.Add(ItemReferenceGlobal."Reference No.");
-        CreateGTIN(ItemReferenceGlobal, ReferenceType, '200000003955', ItemModule.CreateItemShirtShirtMytikas(), Format(VariantModule.CreateItemShirtShirtMytikasVariant11().Code), UnitOfMeasureModule.CreatePieceUnitOfMeasure(), '');
-        GTINList.Add(ItemReferenceGlobal."Reference No.");
-        CreateGTIN(ItemReferenceGlobal, ReferenceType, '200000003962', ItemModule.CreateItemShirtShirtMytikas(), Format(VariantModule.CreateItemShirtShirtMytikasVariant12().Code), UnitOfMeasureModule.CreatePieceUnitOfMeasure(), '');
-        GTINList.Add(ItemReferenceGlobal."Reference No.");
-        CreateGTIN(ItemReferenceGlobal, ReferenceType, '200000003979', ItemModule.CreateItemShirtShirtMytikas(), Format(VariantModule.CreateItemShirtShirtMytikasVariant13().Code), UnitOfMeasureModule.CreatePieceUnitOfMeasure(), '');
-        GTINList.Add(ItemReferenceGlobal."Reference No.");
-        CreateGTIN(ItemReferenceGlobal, ReferenceType, '200000003986', ItemModule.CreateItemShirtShirtMytikas(), Format(VariantModule.CreateItemShirtShirtMytikasVariant14().Code), UnitOfMeasureModule.CreatePieceUnitOfMeasure(), '');
-        GTINList.Add(ItemReferenceGlobal."Reference No.");
-        CreateGTIN(ItemReferenceGlobal, ReferenceType, '200000003993', ItemModule.CreateItemShirtShirtMytikas(), Format(VariantModule.CreateItemShirtShirtMytikasVariant15().Code), UnitOfMeasureModule.CreatePieceUnitOfMeasure(), '');
-        GTINList.Add(ItemReferenceGlobal."Reference No.");
-        CreateGTIN(ItemReferenceGlobal, ReferenceType, '200000004006', ItemModule.CreateItemShirtShirtMytikas(), Format(VariantModule.CreateItemShirtShirtMytikasVariant16().Code), UnitOfMeasureModule.CreatePieceUnitOfMeasure(), '');
         GTINList.Add(ItemReferenceGlobal."Reference No.");
     end;
 

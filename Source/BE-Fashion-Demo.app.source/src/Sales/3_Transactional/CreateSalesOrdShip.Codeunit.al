@@ -53,7 +53,7 @@ codeunit 5240952 "Create Sales Ord & Ship"
         // Function variables
         RecordRef: RecordRef;
 
-    trigger OnRun()
+    trigger OnRun() //TODO To Adress einbauen
     begin
         CreateSalesOrderShipment_SkirtSapporo113for10400();
         CreateSalesOrderShipment_PantsSlimRift112for10200();
