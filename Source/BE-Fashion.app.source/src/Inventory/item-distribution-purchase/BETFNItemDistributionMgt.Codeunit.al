@@ -101,7 +101,12 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
 
                         DistribHead_LT.Description := PurchHead_PT."Posting Description";
                         DistribHead_LT."Purchaser Code" := PurchHead_PT."Purchaser Code";
+
+                        this.OnCreateDistribHeaderFromPurchOrder_BeforeInsertDistributionHeader(PurchHead_PT, PurchLine_LT, DistribHead_LT);
+
                         DistribHead_LT.Insert();
+
+                        this.OnCreateDistribHeaderFromPurchOrder_AfterInsertDistributionHeader(PurchHead_PT, PurchLine_LT, DistribHead_LT);
                     end;
                 end;
 
@@ -2575,6 +2580,8 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                         DistributionEntry_LT."Gross Sales Price (LCY)" := PurchaseLine_LT."BET FN Gross Sales Price LCY";
                         DistributionEntry_LT."Expected Receipt Date" := PurchaseLine_LT."Expected Receipt Date";
                         DistributionEntry_LT."Unit Cost (LCY)" := PurchaseLine_LT."Unit Cost (LCY)";
+
+                        this.OnCreateDistributionEntry_AfterFillDistributionEntryFromPurchaseOrder(DistributionLinePurchase_PT, DistributionHeaderPurchase_PT, PurchaseHeader_LT, PurchaseLine_LT, DistributionEntry_LT);
                     end;
                 DistributionHeaderPurchase_PT."Allocation Type"::Receipt:
                     begin
@@ -2606,13 +2613,20 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                                         DistributionEntry_LT."Expected Receipt Date" := PurchaseLine_LT."Expected Receipt Date";
                                     end;
                             end;
+
+                            this.OnCreateDistributionEntry_AfterFillDistributionEntryFromWarehouseReceipt(DistributionLinePurchase_PT, DistributionHeaderPurchase_PT, WarehouseReceiptLine_LT, PurchaseLine_LT, DistributionEntry_LT);
                         end;
                     end;
             end;
 
             DistributionEntry_LT."Registering Date" := WorkDate();
             DistributionEntry_LT."Registering Time" := Time();
+
+            this.OnCreateDistributionEntry_BeforeInsertDistributionEntryFromPurchaseOrder(DistributionLinePurchase_PT, DistributionHeaderPurchase_PT, DistributionEntry_LT);
+
             DistributionEntry_LT.Insert();
+
+            this.OnCreateDistributionEntry_AfterInsertDistributionEntryFromPurchaseOrder(DistributionLinePurchase_PT, DistributionHeaderPurchase_PT, DistributionEntry_LT);
         end;
     end;
 
@@ -2829,6 +2843,36 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnStorePurchaseDistribution_BeforeModifySourcePurchaseOrder(var BETFNDistributionHdrPurch: Record "BET FN Distribution Hdr Purch"; var SourcePurchaseHeader: Record "Purchase Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateDistributionEntry_AfterFillDistributionEntryFromPurchaseOrder(BETFNDistributionLinePurch: Record "BET FN Distribution Line Purch"; BETFNDistributionHdrPurch: Record "BET FN Distribution Hdr Purch"; PurchaseHeader: Record "Purchase Header"; PurchaseLine: Record "Purchase Line"; var BETFNDistributionEntry: Record "BET FN Distribution Entry")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateDistributionEntry_AfterFillDistributionEntryFromWarehouseReceipt(BETFNDistributionLinePurch: Record "BET FN Distribution Line Purch"; BETFNDistributionHdrPurch: Record "BET FN Distribution Hdr Purch"; WarehouseReceiptLine: Record "Warehouse Receipt Line"; PurchaseLine: Record "Purchase Line"; var BETFNDistributionEntry: Record "BET FN Distribution Entry")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateDistributionEntry_BeforeInsertDistributionEntryFromPurchaseOrder(BETFNDistributionLinePurch: Record "BET FN Distribution Line Purch"; BETFNDistributionHdrPurch: Record "BET FN Distribution Hdr Purch"; var BETFNDistributionEntry: Record "BET FN Distribution Entry")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateDistributionEntry_AfterInsertDistributionEntryFromPurchaseOrder(BETFNDistributionLinePurch: Record "BET FN Distribution Line Purch"; BETFNDistributionHdrPurch: Record "BET FN Distribution Hdr Purch"; BETFNDistributionEntry: Record "BET FN Distribution Entry")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateDistribHeaderFromPurchOrder_BeforeInsertDistributionHeader(PurchaseHeader: Record "Purchase Header"; PurchaseLine: Record "Purchase Line"; var BETFNDistributionHdrPurch: Record "BET FN Distribution Hdr Purch")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateDistribHeaderFromPurchOrder_AfterInsertDistributionHeader(PurchaseHeader: Record "Purchase Header"; PurchaseLine: Record "Purchase Line"; BETFNDistributionHdrPurch: Record "BET FN Distribution Hdr Purch")
     begin
     end;
 }
