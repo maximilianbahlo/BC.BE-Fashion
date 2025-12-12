@@ -6,7 +6,7 @@ page 5232684 "BET FN In Season Loc Ctrlg Mtx"
 {
 
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'In-Season Controlling Branches';
     DeleteAllowed = false;
     InsertAllowed = false;

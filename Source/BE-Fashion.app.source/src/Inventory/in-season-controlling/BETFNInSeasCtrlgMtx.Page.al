@@ -28,13 +28,14 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
 
     ApplicationArea = All;
     Caption = 'In-Season Controlling Matrix';
+    AdditionalSearchTerms = 'In-Season Controlling, In-Season Item Tracking';
     DeleteAllowed = false;
     InsertAllowed = false;
     ModifyAllowed = true;
     PageType = ListPlus;
     ShowFilter = true;
     SourceTable = "BET FN In Season Ctrlg Mtx";
-    UsageCategory = Tasks;
+    UsageCategory = ReportsAndAnalysis;
     SourceTableTemporary = true;
     DataCaptionExpression = '';
     Extensible = true;

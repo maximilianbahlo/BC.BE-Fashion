@@ -6,7 +6,7 @@ page 5079342 "BET FN Material Card"
 {
 
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'Material Card';
     PageType = ListPlus;
     SourceTable = "BET FN Material";

@@ -7,6 +7,7 @@ page 5232687 "BET FN Item View Matrix"
 {
     ApplicationArea = All;
     Caption = 'Item View Matrix';
+    AdditionalSearchTerms = 'In-Season Controlling, In-Season Item View';
     DeleteAllowed = false;
     InsertAllowed = false;
     ModifyAllowed = true;

@@ -6,7 +6,7 @@ page 5079207 "BET FN Size Run Card"
 {
 
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'Size Run Card';
     PageType = ListPlus;
     SourceTable = "BET FN Size Runs Total";
