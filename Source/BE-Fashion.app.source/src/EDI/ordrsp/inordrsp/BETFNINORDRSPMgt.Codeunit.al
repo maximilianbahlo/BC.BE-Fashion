@@ -434,6 +434,7 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
         DecimalBuffer_L: Decimal;
         NotValidErr: Label '%1 not valid.', Comment = '%1';
         ErrorText_L: Text;
+        IsHandled: Boolean;
     begin
         if INORDRSPLine_PT."Ignore Line" then
             exit(true);
@@ -457,15 +458,20 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
 
         INORDRSPLine_PT."EAN (internal)" := INORDRSPLine_PT.EAN;
 
-        ItemReference.Reset();
-        ItemReference.BETFNSetGTINReferenceTypeFilter();
-        ItemReference.SetRange("Reference No.", INORDRSPLine_PT."EAN (internal)");
+        IsHandled := false;
+        this.OnCheckINORDRSPLine_OnBeforeItemReferenceLookup(INORDRSPHeader_PT, INORDRSPLine_PT, ItemReference, IsHandled);
 
-        //Überprüfen, ob EAN im System bereits enthalten + ob Modelstatus geprüft....
-        if not ItemReference.FindFirst() then begin
-            INORDRSPLine_PT."Has Error" := true;
-            EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN ORDRSP Line", INORDRSPLine_PT."Document No.", INORDRSPLine_PT."Line No.",
-                                                EDIErrorCodesSetup_LT."EAN Not Existing", '', INORDRSPLine_PT.FieldCaption(EAN));
+        if not IsHandled then begin
+            ItemReference.Reset();
+            ItemReference.BETFNSetGTINReferenceTypeFilter();
+            ItemReference.SetRange("Reference No.", INORDRSPLine_PT."EAN (internal)");
+
+            //Überprüfen, ob EAN im System bereits enthalten + ob Modelstatus geprüft....
+            if not ItemReference.FindFirst() then begin
+                INORDRSPLine_PT."Has Error" := true;
+                EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN ORDRSP Line", INORDRSPLine_PT."Document No.", INORDRSPLine_PT."Line No.",
+                                                    EDIErrorCodesSetup_LT."EAN Not Existing", '', INORDRSPLine_PT.FieldCaption(EAN));
+            end;
         end;
 
         INORDRSPLine_PT."Item No. (internal)" := ItemReference."Item No.";
@@ -1323,6 +1329,11 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnFindPurchHeader_BeforeFindPurchaseHeader(BETFNINORDRSPHeader: Record "BET FN IN ORDRSP Header"; BETFNINORDRSPLine: Record "BET FN IN ORDRSP Line"; var IsHandled: Boolean; var Result: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCheckINORDRSPLine_OnBeforeItemReferenceLookup(var BETFNINORDRSPHeader: Record "BET FN IN ORDRSP Header"; var BETFNINORDRSPLine: Record "BET FN IN ORDRSP Line"; var ItemReference: Record "Item Reference"; var IsHandled: Boolean)
     begin
     end;
 }

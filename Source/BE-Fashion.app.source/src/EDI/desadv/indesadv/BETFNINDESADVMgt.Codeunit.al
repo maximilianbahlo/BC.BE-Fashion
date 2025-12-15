@@ -488,6 +488,7 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         InvalidValueInFieldErr: Label 'The value of field %1 is not valid.', Comment = '%1';
         NoRemainingQtyForWhseRcptErr: Label 'There is no remaining quantity for a whse. receipt in order no. %1 and line no. %2.', Comment = '%1 order no., %2 order line no.';
         ErrorText_L: Text;
+        IsHandled: Boolean;
     begin
         if INDESADVLine_PT."Ignore Line" then
             exit(true);
@@ -508,17 +509,22 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
                                               EDIErrorCodesSetup_LT."EAN not Valid", '', INDESADVLine_PT.FieldCaption(EAN));
         end;
 
-        //Prüfung ob EAN vorhanden...
-        ItemReference.Reset();
-        ItemReference.BETFNSetGTINReferenceTypeFilter();
-        ItemReference.SetRange("Reference No.", INDESADVLine_PT.EAN);
+        IsHandled := false;
+        this.OnCheckINDESADVLine_OnBeforeItemReferenceLookup(INDESADVHeader_PT, INDESADVLine_PT, ItemReference, IsHandled);
 
-        if not ItemReference.FindFirst() then begin
-            INDESADVLine_PT."Has Error" := true;
-            EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN DESADV Line", INDESADVLine_PT."Document No.", INDESADVLine_PT."Line No.",
-                                                EDIErrorCodesSetup_LT."EAN Not Existing", '', INDESADVLine_PT.FieldCaption(EAN));
-        end else
-            INDESADVLine_PT."EAN (internal)" := INDESADVLine_PT.EAN;
+        if not IsHandled then begin
+            //Prüfung ob EAN vorhanden...
+            ItemReference.Reset();
+            ItemReference.BETFNSetGTINReferenceTypeFilter();
+            ItemReference.SetRange("Reference No.", INDESADVLine_PT.EAN);
+
+            if not ItemReference.FindFirst() then begin
+                INDESADVLine_PT."Has Error" := true;
+                EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN DESADV Line", INDESADVLine_PT."Document No.", INDESADVLine_PT."Line No.",
+                                                    EDIErrorCodesSetup_LT."EAN Not Existing", '', INDESADVLine_PT.FieldCaption(EAN));
+            end else
+                INDESADVLine_PT."EAN (internal)" := INDESADVLine_PT.EAN;
+        end;
 
         INDESADVLine_PT."Item No. (internal)" := ItemReference."Item No.";
         INDESADVLine_PT."Variant Code (internal)" := ItemReference."Variant Code";
@@ -1663,6 +1669,11 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnProcessInDESADV_BeforeModifyINDESADVHeader(var BETFNINDESADVHeader: Record "BET FN IN DESADV Header"; FileImport: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCheckINDESADVLine_OnBeforeItemReferenceLookup(var BETFNINDESADVHeader: Record "BET FN IN DESADV Header"; var BETFNINDESADVLine: Record "BET FN IN DESADV Line"; var ItemReference: Record "Item Reference"; var IsHandled: Boolean)
     begin
     end;
 }
