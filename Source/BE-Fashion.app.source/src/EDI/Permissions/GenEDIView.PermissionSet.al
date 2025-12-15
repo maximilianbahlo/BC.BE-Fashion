@@ -3,7 +3,7 @@ namespace BeTerna.Fashion.EDI;
 permissionset 5079284 "Gen-EDI - View"
 {
     Assignable = false;
-    Access = Internal;
+    Access = Public;
     Caption = 'BE-terna Fashion EDI General, View';
     Permissions =
         tabledata "BET FN EDI Cue" = R,

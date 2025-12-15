@@ -3,9 +3,9 @@ namespace BeTerna.Fashion.EDI;
 permissionset 5079307 "EXP - Setup"
 {
     Assignable = false;
-    Access = Internal;
+    Access = Public;
     Caption = 'BE-terna Fashion EDI Export, Setup';
     IncludedPermissionSets = "Gen-EDI - Setup";
     Permissions =
-        tabledata "BET FN Export Schedule" = RIMD;
+        tabledata "BET FN Export Schedule" = Rimd;
 }

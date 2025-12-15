@@ -3,7 +3,7 @@ namespace BeTerna.Fashion.EDI;
 permissionset 5079305 "EXP - View"
 {
     Assignable = false;
-    Access = Internal;
+    Access = Public;
     Caption = 'BE-terna Fashion EDI Export, View';
     Permissions =
         tabledata "BET FN EDI Export Entry" = R,

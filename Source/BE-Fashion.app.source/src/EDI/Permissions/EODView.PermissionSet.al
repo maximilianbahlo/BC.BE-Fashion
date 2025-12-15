@@ -3,7 +3,7 @@ namespace BeTerna.Fashion.EDI;
 permissionset 5079314 "EOD - View"
 {
     Assignable = false;
-    Access = Internal;
+    Access = Public;
     Caption = 'BE-terna Fashion OUT DESADV, View';
     Permissions =
         tabledata "BET FN VERPAC Line" = R,

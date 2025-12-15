@@ -3,7 +3,7 @@ namespace BeTerna.Fashion.Sales;
 permissionset 5079460 "PPP - View"
 {
     Assignable = false;
-    Access = Internal;
+    Access = Public;
     Caption = 'FN Picking Proposal, View';
     Permissions =
         tabledata "BET FN Fashion Setup" = R,

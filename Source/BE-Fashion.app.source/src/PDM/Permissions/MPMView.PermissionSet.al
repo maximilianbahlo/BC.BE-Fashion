@@ -3,7 +3,7 @@ namespace BeTerna.Fashion.PDM;
 permissionset 5079412 "MPM - View"
 {
     Assignable = false;
-    Access = Internal;
+    Access = Public;
     Caption = 'FN Admeasurement Monitoring, View';
     Permissions =
         tabledata "BET FN PDM Cue" = R,

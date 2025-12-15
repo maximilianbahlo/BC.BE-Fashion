@@ -3,7 +3,7 @@ namespace BeTerna.Fashion.Sales;
 permissionset 5079445 "Bonus - View"
 {
     Assignable = false;
-    Access = Internal;
+    Access = Public;
     Caption = 'FN Sales Bonus, View';
     Permissions =
         tabledata "BET FN Fashion Setup" = R,

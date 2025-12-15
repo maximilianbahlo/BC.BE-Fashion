@@ -3,7 +3,7 @@ namespace BeTerna.Fashion.PDM;
 permissionset 5079407 "SDM - View"
 {
     Assignable = false;
-    Access = Internal;
+    Access = Public;
     Caption = 'FN Style Description, View';
     Permissions =
         tabledata "BET FN PDM Setup" = R,

@@ -3,7 +3,7 @@ namespace BeTerna.Fashion.Retail;
 permissionset 5079376 "REI - View"
 {
     Assignable = false;
-    Access = Internal;
+    Access = Public;
     Caption = 'FN Restacking Instruction, View';
     Permissions =
         tabledata "BET FN Fashion Setup" = R,

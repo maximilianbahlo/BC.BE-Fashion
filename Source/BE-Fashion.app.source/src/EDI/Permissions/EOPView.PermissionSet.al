@@ -3,7 +3,7 @@ namespace BeTerna.Fashion.EDI;
 permissionset 5079344 "EOP - View"
 {
     Assignable = false;
-    Access = Internal;
+    Access = Public;
     Caption = 'BE-terna Fashion OUT PRICAT, View';
     Permissions =
         tabledata "BET FN OUT PRICAT Header" = R,

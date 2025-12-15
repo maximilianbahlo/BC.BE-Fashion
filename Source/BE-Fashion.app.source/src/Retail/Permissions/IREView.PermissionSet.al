@@ -3,7 +3,7 @@ namespace BeTerna.Fashion.Retail;
 permissionset 5079388 "IRE - View"
 {
     Assignable = false;
-    Access = Internal;
+    Access = Public;
     Caption = 'FN Item Request, View';
     Permissions =
         tabledata "BET FN Item Request Setup" = R,

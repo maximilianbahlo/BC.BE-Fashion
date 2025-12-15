@@ -3,7 +3,7 @@ namespace BeTerna.Fashion.Warehouse;
 permissionset 5079499 "PMDE - View"
 {
     Assignable = false;
-    Access = Internal;
+    Access = Public;
     Caption = 'FN MDE, View';
     Permissions =
         tabledata "BET FN BE Warehouse Setup" = R,

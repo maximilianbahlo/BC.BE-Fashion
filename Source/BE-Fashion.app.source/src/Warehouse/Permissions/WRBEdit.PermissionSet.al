@@ -3,9 +3,9 @@ namespace BeTerna.Fashion.Warehouse;
 permissionset 5079476 "WRB - Edit"
 {
     Assignable = false;
-    Access = Internal;
+    Access = Public;
     Caption = 'FN Receipt Book, Edit';
     IncludedPermissionSets = "WRB - View";
     Permissions =
-        tabledata "BET FN Receipt Book" = RIMD;
+        tabledata "BET FN Receipt Book" = Rimd;
 }

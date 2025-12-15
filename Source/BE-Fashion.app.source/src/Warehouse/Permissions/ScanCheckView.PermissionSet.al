@@ -3,7 +3,7 @@ namespace BeTerna.Fashion.Warehouse;
 permissionset 5079496 "ScanCheck - View"
 {
     Assignable = false;
-    Access = Internal;
+    Access = Public;
     Caption = 'FN Scan Check, View';
     Permissions =
         tabledata "BET FN Scan Check Source Table" = R,

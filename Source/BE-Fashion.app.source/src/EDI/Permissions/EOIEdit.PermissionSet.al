@@ -3,7 +3,7 @@ namespace BeTerna.Fashion.EDI;
 permissionset 5079329 "EOI - Edit"
 {
     Assignable = false;
-    Access = Internal;
+    Access = Public;
     Caption = 'BE-terna Fashion OUT INVRPT, Edit';
     IncludedPermissionSets = "EOI - View";
     Permissions =

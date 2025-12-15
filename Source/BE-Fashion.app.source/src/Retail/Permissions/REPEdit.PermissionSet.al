@@ -3,9 +3,9 @@ namespace BeTerna.Fashion.Retail;
 permissionset 5079380 "REP - Edit"
 {
     Assignable = false;
-    Access = Internal;
+    Access = Public;
     Caption = 'FN Restacking Store, Edit';
     IncludedPermissionSets = "REP - View";
     Permissions =
-        tabledata "BET FN Restacking Scan Request" = RM;
+        tabledata "BET FN Restacking Scan Request" = Rm;
 }

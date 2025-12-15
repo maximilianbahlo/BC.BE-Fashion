@@ -3,12 +3,12 @@ namespace BeTerna.Fashion.Sales;
 permissionset 5079228 "Gen-Sales - Edit"
 {
     Assignable = false;
-    Access = Internal;
+    Access = Public;
     Caption = 'FN General Sales, Edit';
     IncludedPermissionSets = "Gen-Sales - View";
     Permissions =
-        tabledata "BET FN Shipment Date" = RIMD,
-        tabledata "BET FN Sales Cancel Entry" = RIMD,
-        tabledata "BET FN Sales Canc. Entry Ar." = RIMD,
-        tabledata "BET FN Customer Blk Chglog Ent" = RIMD;
+        tabledata "BET FN Shipment Date" = Rimd,
+        tabledata "BET FN Sales Cancel Entry" = Rimd,
+        tabledata "BET FN Sales Canc. Entry Ar." = Rimd,
+        tabledata "BET FN Customer Blk Chglog Ent" = Rimd;
 }

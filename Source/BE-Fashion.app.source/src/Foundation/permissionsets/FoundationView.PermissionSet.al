@@ -3,7 +3,7 @@ namespace BeTerna.Fashion.Foundation;
 permissionset 5079281 "Foundation - View"
 {
     Assignable = false;
-    Access = Internal;
+    Access = Public;
     Caption = 'FN Foundation, View';
     Permissions =
         tabledata "BET FN Barcode Key EAN" = R,

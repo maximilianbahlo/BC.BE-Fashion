@@ -3,7 +3,7 @@ namespace BeTerna.Fashion.EDI;
 permissionset 5079308 "EIO - View"
 {
     Assignable = false;
-    Access = Internal;
+    Access = Public;
     Caption = 'BE-terna Fashion IN ORDERS, View';
     Permissions =
         tabledata "BET FN EDI Partner IN Ord Typ" = R,

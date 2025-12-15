@@ -3,7 +3,7 @@ namespace BeTerna.Fashion.EDI;
 permissionset 5079347 "EIS - View"
 {
     Assignable = false;
-    Access = Internal;
+    Access = Public;
     Caption = 'BE-terna Fashion IN SLSRPT, View';
     Permissions =
         tabledata "BET FN IN SLSRPT Header" = R,

@@ -3,7 +3,7 @@ namespace BeTerna.Fashion.CRM;
 permissionset 5079302 "MAI - View"
 {
     Assignable = false;
-    Access = Internal;
+    Access = Public;
     Caption = 'FN Mailing, View';
     Permissions =
         tabledata "BET FN Email Document Entry" = R,

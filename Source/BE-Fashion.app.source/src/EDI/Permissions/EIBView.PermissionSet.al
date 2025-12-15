@@ -3,7 +3,7 @@ namespace BeTerna.Fashion.EDI;
 permissionset 5079322 "EIB - View"
 {
     Assignable = false;
-    Access = Internal;
+    Access = Public;
     Caption = 'BE-terna Fashion IN INVOIC, View';
     Permissions =
         tabledata "BET FN IN INVOIC Header" = R,

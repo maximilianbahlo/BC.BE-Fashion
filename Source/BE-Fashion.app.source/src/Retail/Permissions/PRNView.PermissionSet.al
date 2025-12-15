@@ -3,7 +3,7 @@ namespace BeTerna.Fashion.Retail;
 permissionset 5079373 "PRN - View"
 {
     Assignable = false;
-    Access = Internal;
+    Access = Public;
     Caption = 'FN Price Notification, View';
     Permissions =
         tabledata "BET FN Fashion Setup" = R,

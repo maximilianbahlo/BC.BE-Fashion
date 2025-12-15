@@ -3,8 +3,8 @@ namespace BeTerna.Fashion.Retail;
 permissionset 5079378 "REI - Setup"
 {
     Assignable = false;
-    Access = Internal;
+    Access = Public;
     Caption = 'FN Restacking Instruction, Setup';
     Permissions =
-        tabledata "BET FN Fashion Setup" = RIMD;
+        tabledata "BET FN Fashion Setup" = Rimd;
 }

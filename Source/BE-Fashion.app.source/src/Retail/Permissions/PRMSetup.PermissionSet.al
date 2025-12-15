@@ -3,8 +3,8 @@ namespace BeTerna.Fashion.Retail;
 permissionset 5079372 "PRM - Setup"
 {
     Assignable = false;
-    Access = Internal;
+    Access = Public;
     Caption = 'FN Price Management, Setup';
     Permissions =
-        tabledata "BET FN Fashion Setup" = RIMD;
+        tabledata "BET FN Fashion Setup" = Rimd;
 }

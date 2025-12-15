@@ -3,7 +3,7 @@ namespace BeTerna.Fashion.Warehouse;
 permissionset 5079487 "LPT - View"
 {
     Assignable = false;
-    Access = Internal;
+    Access = Public;
     Caption = 'FN Label Print, View';
     Permissions =
         tabledata "BET FN Fashion Setup" = R,

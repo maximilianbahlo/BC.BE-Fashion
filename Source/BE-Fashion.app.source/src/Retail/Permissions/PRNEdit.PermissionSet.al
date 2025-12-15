@@ -3,9 +3,9 @@ namespace BeTerna.Fashion.Retail;
 permissionset 5079374 "PRN - Edit"
 {
     Assignable = false;
-    Access = Internal;
+    Access = Public;
     Caption = 'FN Price Notification, Edit';
     IncludedPermissionSets = "PRN - View";
     Permissions =
-        tabledata "BET FN Price Notif. Entry" = RMd;
+        tabledata "BET FN Price Notif. Entry" = Rmd;
 }

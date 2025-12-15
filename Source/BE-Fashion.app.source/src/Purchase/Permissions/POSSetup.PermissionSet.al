@@ -3,8 +3,8 @@ namespace BeTerna.Fashion.Purchase;
 permissionset 5079438 "POS - Setup"
 {
     Assignable = false;
-    Access = Internal;
+    Access = Public;
     Caption = 'FN Purchase Order Split, Setup';
     Permissions =
-        tabledata "BET FN Fashion Setup" = RIMD;
+        tabledata "BET FN Fashion Setup" = Rimd;
 }

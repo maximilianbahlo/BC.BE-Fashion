@@ -3,7 +3,7 @@ namespace BeTerna.Fashion.Sales;
 permissionset 5079457 "ACC - View"
 {
     Assignable = false;
-    Access = Internal;
+    Access = Public;
     Caption = 'FN Agent Commission, View';
     Permissions =
         tabledata "BET FN Commission Setup" = R,

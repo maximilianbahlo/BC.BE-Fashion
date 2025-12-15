@@ -3,7 +3,7 @@ namespace BeTerna.Fashion.Planning;
 permissionset 5079417 "Gen-Plan - View"
 {
     Assignable = false;
-    Access = Internal;
+    Access = Public;
     Caption = 'FN General Planning, View';
     Permissions =
         tabledata "BET FN Planning Setup" = R,

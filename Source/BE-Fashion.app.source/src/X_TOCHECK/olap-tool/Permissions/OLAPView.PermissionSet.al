@@ -3,7 +3,8 @@ namespace BeTerna.Fashion.OLAP;
 permissionset 5138634 "OLAP - View"
 {
     Assignable = false;
-    Access = Internal;
+    Access = Public;
+    Caption = 'FN OLAP Tool, View';
     Permissions =
         tabledata "BET FN BI Test Tool Parameter" = R,
         tabledata "BET FN BI Test Tool Results" = R,

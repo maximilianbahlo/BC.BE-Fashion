@@ -3,7 +3,7 @@ namespace BeTerna.Fashion.Foundation;
 permissionset 5079224 "Report - View"
 {
     Assignable = false;
-    Access = Internal;
+    Access = Public;
     Caption = 'FN Reports, View';
     Permissions =
         tabledata "BET FN Print Container Setup" = R,

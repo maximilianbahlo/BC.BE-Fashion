@@ -3,7 +3,7 @@ namespace BeTerna.Fashion.Sales;
 permissionset 5079454 "SOD - View"
 {
     Assignable = false;
-    Access = Internal;
+    Access = Public;
     Caption = 'FN Sales Order Distribution, View';
     Permissions =
         tabledata "BET FN Fashion Setup" = R,

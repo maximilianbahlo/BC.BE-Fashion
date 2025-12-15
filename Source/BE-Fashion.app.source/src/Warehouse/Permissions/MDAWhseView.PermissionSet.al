@@ -3,7 +3,7 @@ namespace BeTerna.Fashion.Warehouse;
 permissionset 5079463 "MDA-Whse - View"
 {
     Assignable = false;
-    Access = Internal;
+    Access = Public;
     Caption = 'FN Master Data Whse., View';
     Permissions =
         tabledata "BET FN BE Warehouse Setup" = R,

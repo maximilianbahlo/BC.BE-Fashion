@@ -3,7 +3,7 @@ namespace BeTerna.Fashion.Warehouse;
 permissionset 5079481 "FRD - View"
 {
     Assignable = false;
-    Access = Internal;
+    Access = Public;
     Caption = 'FN Freight Document, View';
     Permissions =
         tabledata "BET FN Fashion Setup" = R,

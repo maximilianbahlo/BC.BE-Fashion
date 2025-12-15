@@ -3,7 +3,7 @@ namespace BeTerna.Fashion.Warehouse;
 permissionset 5079472 "PPA - View"
 {
     Assignable = false;
-    Access = Internal;
+    Access = Public;
     Caption = 'FN Package Preacqu., View';
     Permissions =
         tabledata "BET FN Supplier Portal Cue" = R,

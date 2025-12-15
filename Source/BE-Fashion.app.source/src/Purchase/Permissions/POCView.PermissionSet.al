@@ -3,7 +3,7 @@ namespace BeTerna.Fashion.Purchase;
 permissionset 5079429 "POC - View"
 {
     Assignable = false;
-    Access = Internal;
+    Access = Public;
     Caption = 'FN Component Providing, View';
     Permissions =
         tabledata "BET FN Providing Setup" = R,

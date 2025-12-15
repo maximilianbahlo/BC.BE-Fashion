@@ -3,7 +3,7 @@ namespace BeTerna.Fashion.Purchase;
 permissionset 5079423 "CurrPlan - View"
 {
     Assignable = false;
-    Access = Internal;
+    Access = Public;
     Caption = 'FN Currency Plan, View';
     Permissions =
         tabledata "BET FN Fashion Setup" = R,

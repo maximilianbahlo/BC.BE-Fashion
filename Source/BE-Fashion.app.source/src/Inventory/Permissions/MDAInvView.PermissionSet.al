@@ -3,7 +3,7 @@ namespace BeTerna.Fashion.Inventory;
 permissionset 5079358 "MDA-Inv - View"
 {
     Assignable = false;
-    Access = Internal;
+    Access = Public;
     Caption = 'FN Master Data Inventory, View';
     Permissions =
         tabledata "BET FN Cancel Reason" = R,

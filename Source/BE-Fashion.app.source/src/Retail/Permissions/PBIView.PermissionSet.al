@@ -3,7 +3,7 @@ namespace BeTerna.Fashion.Retail;
 permissionset 5079382 "PBI - View"
 {
     Assignable = false;
-    Access = Internal;
+    Access = Public;
     Caption = 'FN Pullback Instruction, View';
     Permissions =
         tabledata "BET FN Fashion Setup" = R,

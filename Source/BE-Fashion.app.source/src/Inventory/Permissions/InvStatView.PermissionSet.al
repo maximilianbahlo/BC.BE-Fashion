@@ -3,7 +3,7 @@ namespace BeTerna.Fashion.Inventory;
 permissionset 5079356 "InvStat - View"
 {
     Assignable = false;
-    Access = Internal;
+    Access = Public;
     Caption = 'FN Inventory Statistics, View';
     Permissions =
         tabledata "BET FN Availability Matrix Ln" = R,

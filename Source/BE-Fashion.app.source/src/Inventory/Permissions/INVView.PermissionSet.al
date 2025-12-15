@@ -3,7 +3,7 @@ namespace BeTerna.Fashion.Inventory;
 permissionset 5079397 "INV - View"
 {
     Assignable = false;
-    Access = Internal;
+    Access = Public;
     Caption = 'FN Phys. Inventory, View';
     Permissions =
         tabledata "BET FN Inventory Control" = R,

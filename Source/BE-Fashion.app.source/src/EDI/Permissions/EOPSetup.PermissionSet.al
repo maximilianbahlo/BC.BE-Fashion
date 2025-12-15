@@ -3,7 +3,7 @@ namespace BeTerna.Fashion.EDI;
 permissionset 5079346 "EOP - Setup"
 {
     Assignable = false;
-    Access = Internal;
+    Access = Public;
     Caption = 'BE-terna Fashion OUT PRICAT, Setup';
     IncludedPermissionSets = "Gen-EDI - Setup";
 }

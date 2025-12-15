@@ -3,8 +3,8 @@ namespace BeTerna.Fashion.Retail;
 permissionset 5079241 "StoreMgr - Setup"
 {
     Assignable = false;
-    Access = Internal;
+    Access = Public;
     Caption = 'FN Store Manager, Setup';
     Permissions =
-        tabledata "BET FN Mob Storemanager Setup" = RIMD;
+        tabledata "BET FN Mob Storemanager Setup" = Rimd;
 }

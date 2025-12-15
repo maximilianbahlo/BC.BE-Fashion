@@ -3,7 +3,7 @@ namespace BeTerna.Fashion.Purchase;
 permissionset 5079365 "MDA-Purch - View"
 {
     Assignable = false;
-    Access = Internal;
+    Access = Public;
     Caption = 'FN Master Data Purchase, View';
     Permissions =
         tabledata "BET FN Fashion Setup" = R,

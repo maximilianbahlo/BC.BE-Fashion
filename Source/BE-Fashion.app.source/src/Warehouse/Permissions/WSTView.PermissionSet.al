@@ -3,7 +3,7 @@ namespace BeTerna.Fashion.Warehouse;
 permissionset 5079478 "WST - View"
 {
     Assignable = false;
-    Access = Internal;
+    Access = Public;
     Caption = 'FN Whse. Shipment, View';
     Permissions =
         tabledata "BET FN BE Warehouse Setup" = R,

@@ -4,7 +4,7 @@ using BeTerna.Fashion.Inventory.Lot.Document;
 permissionset 5079216 "MDA-Item - View"
 {
     Assignable = false;
-    Access = Internal;
+    Access = Public;
     Caption = 'FN Master Data Item, View';
     Permissions =
         tabledata "BET FN Brand" = R,

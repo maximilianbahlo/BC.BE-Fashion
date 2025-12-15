@@ -3,7 +3,7 @@ namespace BeTerna.Fashion.Retail;
 permissionset 5079239 "StoreMgr - View"
 {
     Assignable = false;
-    Access = Internal;
+    Access = Public;
     Caption = 'FN Store Manager, View';
     Permissions =
         tabledata "BET FN Store Mgt Cue" = R,

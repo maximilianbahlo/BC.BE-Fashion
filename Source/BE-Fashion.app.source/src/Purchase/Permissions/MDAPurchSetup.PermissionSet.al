@@ -3,8 +3,8 @@ namespace BeTerna.Fashion.Purchase;
 permissionset 5079435 "MDA-Purch - Setup"
 {
     Assignable = false;
-    Access = Internal;
+    Access = Public;
     Caption = 'FN Master Data Purchase, Setup';
     Permissions =
-        tabledata "BET FN Fashion Setup" = RIMD;
+        tabledata "BET FN Fashion Setup" = Rimd;
 }

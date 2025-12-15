@@ -3,7 +3,7 @@ namespace BeTerna.Fashion.Sales;
 permissionset 5079451 "CIL - View"
 {
     Assignable = false;
-    Access = Internal;
+    Access = Public;
     Caption = 'FN Collective Invoice, View';
     Permissions =
         tabledata "BET FN Fashion Setup" = R,

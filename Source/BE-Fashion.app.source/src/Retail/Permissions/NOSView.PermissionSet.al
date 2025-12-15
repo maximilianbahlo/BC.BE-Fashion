@@ -3,7 +3,7 @@ namespace BeTerna.Fashion.Retail;
 permissionset 5079367 "NOS - View"
 {
     Assignable = false;
-    Access = Internal;
+    Access = Public;
     Caption = 'FN NOS Replenishment, View';
     Permissions =
         tabledata "BET FN Keep In Stock Qties" = R,

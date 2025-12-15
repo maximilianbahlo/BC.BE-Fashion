@@ -3,7 +3,7 @@ namespace BeTerna.Fashion.EDI;
 permissionset 5079326 "EOB - Edit"
 {
     Assignable = false;
-    Access = Internal;
+    Access = Public;
     Caption = 'BE-terna Fashion OUT INVOIC, Edit';
     IncludedPermissionSets = "EOB - View";
     Permissions =

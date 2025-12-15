@@ -3,7 +3,7 @@ namespace BeTerna.Fashion.Planning;
 permissionset 5079418 "MDA-Plan - View"
 {
     Assignable = false;
-    Access = Internal;
+    Access = Public;
     Caption = 'FN Master Data Planning, View';
     Permissions =
         tabledata "BET FN Planning Setup" = R,

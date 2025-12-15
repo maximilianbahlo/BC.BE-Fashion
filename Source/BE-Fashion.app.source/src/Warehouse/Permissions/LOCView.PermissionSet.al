@@ -3,7 +3,7 @@ namespace BeTerna.Fashion.Warehouse;
 permissionset 5079466 "LOC - View"
 {
     Assignable = false;
-    Access = Internal;
+    Access = Public;
     Caption = 'FN Log. Correction, View';
     Permissions =
         tabledata "BET FN Fashion Setup" = R,

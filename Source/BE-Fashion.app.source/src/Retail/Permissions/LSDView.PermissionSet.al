@@ -3,7 +3,7 @@ namespace BeTerna.Fashion.Retail;
 permissionset 5079391 "LSD - View"
 {
     Assignable = false;
-    Access = Internal;
+    Access = Public;
     Caption = 'FN Store Distribution, View';
     Permissions =
         tabledata "BET FN Distribution Entry" = R,

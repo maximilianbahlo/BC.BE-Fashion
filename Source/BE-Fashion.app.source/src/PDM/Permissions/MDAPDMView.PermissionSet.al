@@ -5,7 +5,7 @@ using BeTerna.PDM.ProcessChain;
 permissionset 5079364 "MDA-PDM - View"
 {
     Assignable = false;
-    Access = Internal;
+    Access = Public;
     Caption = 'FN Master Data PDM, View';
     IncludedPermissionSets = "Process Chain View";
     Permissions =

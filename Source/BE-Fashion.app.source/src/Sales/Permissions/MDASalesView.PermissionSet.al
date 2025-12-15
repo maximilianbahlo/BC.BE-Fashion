@@ -3,7 +3,7 @@ namespace BeTerna.Fashion.Sales;
 permissionset 5079366 "MDA-Sales - View"
 {
     Assignable = false;
-    Access = Internal;
+    Access = Public;
     Caption = 'FN Master Data Sales, View';
     Permissions =
         tabledata "BET FN Fashion Setup" = R,

@@ -3,7 +3,7 @@ namespace BeTerna.Fashion.Warehouse;
 permissionset 5079484 "WhseAct - View"
 {
     Assignable = false;
-    Access = Internal;
+    Access = Public;
     Caption = 'FN Warehouse Activity, View';
     Permissions =
         tabledata "BET FN BE Warehouse Setup" = R,

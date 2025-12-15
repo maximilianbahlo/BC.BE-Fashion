@@ -3,7 +3,7 @@ namespace BeTerna.Fashion.Warehouse;
 permissionset 5079490 "QAG - View"
 {
     Assignable = false;
-    Access = Internal;
+    Access = Public;
     Caption = 'FN Quality Check, View';
     Permissions =
         tabledata "BET FN Quality Check Setup" = R,
