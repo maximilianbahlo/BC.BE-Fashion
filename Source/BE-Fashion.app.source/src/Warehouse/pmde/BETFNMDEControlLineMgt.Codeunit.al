@@ -93,6 +93,7 @@ codeunit 5407678 "BET FN MDE Control Line Mgt"
     local procedure CalcWarehouseShipments(var MDEControlLine_PTT: Record "BET FN MDE Control Line" temporary; PickingType_P: Integer)
     var
         GetWhseShipmentForStatistic_LQ: Query "BET FN Get Whse Shpt For Stats";
+        DocumentStatus: Enum "Warehouse Shipment Status";
     begin
         //0   = Einzelauftrag
         //1   = Multi
@@ -121,14 +122,14 @@ codeunit 5407678 "BET FN MDE Control Line Mgt"
 
         //WA's in Kommissionierung
         GetWhseShipmentForStatistic_LQ.SetRange(Status);
-        GetWhseShipmentForStatistic_LQ.SetRange(Document_Status, GetWhseShipmentForStatistic_LQ.Document_Status::"Partially Picked");
+        GetWhseShipmentForStatistic_LQ.SetRange(Document_Status, DocumentStatus::"Partially Picked");
         if GetWhseShipmentForStatistic_LQ.Open() then
             if GetWhseShipmentForStatistic_LQ.Read() then
                 MDEControlLine_PTT."No.of.Whse.Shipments(InPick)" := GetWhseShipmentForStatistic_LQ.Count_;
 
 
         //WA's Kommissionierung abgeschlossen
-        GetWhseShipmentForStatistic_LQ.SetFilter(Document_Status, '>%1', GetWhseShipmentForStatistic_LQ.Document_Status::"Partially Picked");
+        GetWhseShipmentForStatistic_LQ.SetFilter(Document_Status, '>%1', DocumentStatus::"Partially Picked");
         if GetWhseShipmentForStatistic_LQ.Open() then
             if GetWhseShipmentForStatistic_LQ.Read() then
                 MDEControlLine_PTT."No.of.Whse.Shipments(PickFin)" := GetWhseShipmentForStatistic_LQ.Count_;
@@ -230,6 +231,7 @@ codeunit 5407678 "BET FN MDE Control Line Mgt"
     local procedure CalcQtyWarehouseShipments(var MDEControlLine_PTT: Record "BET FN MDE Control Line" temporary; PickingType_P: Integer)
     var
         GetWhseShipmentQtyForStatistic_LQ: Query "BET FN GetWhseShptQtyForStats";
+        DocumentStatus: Enum "Warehouse Shipment Status";
     begin
         //0   = Einzelauftrag
         //1   = Multi
@@ -257,14 +259,14 @@ codeunit 5407678 "BET FN MDE Control Line Mgt"
                 MDEControlLine_PTT."Qty.Whse.Shipments(Released)" := GetWhseShipmentQtyForStatistic_LQ.Sum_Total_Quantity_Outstanding;
 
         //WA's in Kommissionierung
-        GetWhseShipmentQtyForStatistic_LQ.SetRange(Document_Status, GetWhseShipmentQtyForStatistic_LQ.Document_Status::"Partially Picked");
+        GetWhseShipmentQtyForStatistic_LQ.SetRange(Document_Status, DocumentStatus::"Partially Picked");
         if GetWhseShipmentQtyForStatistic_LQ.Open() then
             if GetWhseShipmentQtyForStatistic_LQ.Read() then
                 MDEControlLine_PTT."Qty.Whse.Shipments(InPick)" := GetWhseShipmentQtyForStatistic_LQ.Sum_Total_Quantity_Outstanding;
 
 
         //WA's Kommissionierung abgeschlossen
-        GetWhseShipmentQtyForStatistic_LQ.SetFilter(Document_Status, '>%1', GetWhseShipmentQtyForStatistic_LQ.Document_Status::"Partially Picked");
+        GetWhseShipmentQtyForStatistic_LQ.SetFilter(Document_Status, '>%1', DocumentStatus::"Partially Picked");
         if GetWhseShipmentQtyForStatistic_LQ.Open() then
             if GetWhseShipmentQtyForStatistic_LQ.Read() then
                 MDEControlLine_PTT."Qty.Whse.Shipments(PickFin)" := GetWhseShipmentQtyForStatistic_LQ.Sum_Total_Quantity_Outstanding;
