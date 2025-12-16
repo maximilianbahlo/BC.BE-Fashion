@@ -85,9 +85,9 @@ codeunit 5240904 "Create Shipment Method"
     begin
         if not ShipmentMethod.Get(Code) then begin
             ShipmentMethod.Init();
-            ShipmentMethod.Code := Code;
-            ShipmentMethod.Description := Description;
-            ShipmentMethod."BET FN Calculate Freight" := CalculateFreight;
+            ShipmentMethod.Validate(Code, Code);
+            ShipmentMethod.Validate(Description, Description);
+            ShipmentMethod.Validate("BET FN Calculate Freight", CalculateFreight);
             ShipmentMethod.Insert(true);
         end;
     end;

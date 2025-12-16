@@ -33,6 +33,8 @@ codeunit 5240946 "Sales No. Series Setup"
         SalesReceivablesSetup.Validate("Quote Nos.", 'S-QUO');
         SalesReceivablesSetup.Validate("Price List Nos.", 'S-PL');
         SalesReceivablesSetup.Validate("Customer Nos.", 'DEB');
+        SalesReceivablesSetup.Validate("Return Order Nos.", 'VATNOTIF');
+        SalesReceivablesSetup.Validate("Blanket Order Nos.", 'S-BLK');
         SalesReceivablesSetup.Modify();
     end;
 

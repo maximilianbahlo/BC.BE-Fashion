@@ -181,31 +181,13 @@ codeunit 5594426 "Create Inventory for Item"
                 // Only create inventory for Fashion-specific locations (exclude standard locations like BLAU, GELB, GRÜN, ROT, WEISS, etc.)
                 if not (DemoToolHelper.GetCronousLocationCodes().Contains(LocationGlobal.Code)) then begin
                     // On first inventory posting, ensure Fashion Setup is committed
-                    if IsFirstInventoryPosting then begin
-                        EnsureFashionSetupCommitted();
+                    if IsFirstInventoryPosting then
                         IsFirstInventoryPosting := false;
-                    end;
 
                     Clear(ItemJournalLineGlobal);
                     CreateSimpleInventory(ItemJournalLineGlobal, ItemNo, LocationGlobal.Code);
                 end;
             until LocationGlobal.Next() = 0;
-    end;
-
-    local procedure EnsureFashionSetupCommitted()
-    var
-        FashionSetup: Record "BET FN Fashion Setup";
-    begin
-        // Ensure Fashion Setup has the correct value and is committed before first posting
-        if FashionSetup.Get() then begin
-            if not FashionSetup."Non Gross Sales Price necess." then
-                FashionSetup."Non Gross Sales Price necess." := true;
-
-            if not FashionSetup.PostWithEmptVATBusPosGrAllowed then
-                FashionSetup.PostWithEmptVATBusPosGrAllowed := true;
-
-            FashionSetup.Modify(true);
-        end;
     end;
 
     local procedure CreateSimpleInventory(var ItemJournalLine: Record "Item Journal Line"; ItemNo: Code[20]; LocationCode: Code[10])
@@ -238,13 +220,13 @@ codeunit 5594426 "Create Inventory for Item"
         if ItemVariantGlobal.FindSet() then
             repeat
                 ItemJournalLine.Init();
-                ItemJournalLine."Journal Template Name" := LabelMgmt.GetItemJournalTemplateTok();
-                ItemJournalLine."Journal Batch Name" := LabelMgmt.GetDefaultBatchTok();
+                ItemJournalLine.Validate("Journal Template Name", LabelMgmt.GetItemJournalTemplateTok());
+                ItemJournalLine.Validate("Journal Batch Name", LabelMgmt.GetDefaultBatchTok());
                 RecordRef.GetTable(ItemJournalLine);
-                ItemJournalLine."Line No." := LibUtility.GetNewLineNo(RecordRef, ItemJournalLine.FieldNo("Line No."));
+                ItemJournalLine.Validate("Line No.", LibUtility.GetNewLineNo(RecordRef, ItemJournalLine.FieldNo("Line No.")));
                 ItemJournalLine.Validate("Posting Date", WorkDate());
                 ItemJournalLine.Validate("Entry Type", ItemJournalLine."Entry Type"::"Positive Adjmt.");
-                ItemJournalLine."Document No." := LabelMgmt.GetFNDemoDataDocNoTok();
+                ItemJournalLine.Validate("Document No.", LabelMgmt.GetFNDemoDataDocNoTok());
                 ItemJournalLine.Validate("Item No.", ItemNo);
                 ItemJournalLine.Validate("Variant Code", ItemVariantGlobal.Code);
                 ItemJournalLine.Validate("Gen. Bus. Posting Group", LabelMgmt.GetFNDemoGenPostingGroupTok());
@@ -265,13 +247,13 @@ codeunit 5594426 "Create Inventory for Item"
         // Create simple adjustment bin for locations without bins
         if not Bin.Get(Location.Code, 'ADJUSTMENT') then begin
             Bin.Init();
-            Bin."Location Code" := Location.Code;
-            Bin.Code := 'ADJUSTMENT';
-            Bin.Description := 'Adjustment Bin';
+            Bin.Validate("Location Code", Location.Code);
+            Bin.Validate(Code, 'ADJUSTMENT');
+            Bin.Validate(Description, 'Adjustment Bin');
             Bin.Insert(true);
         end;
 
-        Location."Adjustment Bin Code" := 'ADJUSTMENT';
+        Location.Validate("Adjustment Bin Code", 'ADJUSTMENT');
         Location.Modify(true);
     end;
 

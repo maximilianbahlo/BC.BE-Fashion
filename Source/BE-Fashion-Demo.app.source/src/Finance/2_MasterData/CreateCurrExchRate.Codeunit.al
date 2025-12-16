@@ -49,15 +49,19 @@ codeunit 5240917 "Create Curr. Exch. Rate"
     end;
 
     local procedure CreateCurrencyExchangeRate(var CurrencyExchangeRate: Record "Currency Exchange Rate"; CurrencyCode: Code[10]; ExchRateAmount: Decimal; RelationExchRateAmount: Decimal)
+    var
+        date: Date;
     begin
-        if not CurrencyExchangeRate.Get(CurrencyCode, 20240101D) then begin
+        date := CalcDate('<CY - 2Y + 1D>', WorkDate());
+
+        if not CurrencyExchangeRate.Get(CurrencyCode, date) then begin
             CurrencyExchangeRate.Init();
-            CurrencyExchangeRate."Currency Code" := CurrencyCode;
-            CurrencyExchangeRate."Starting Date" := 20240101D;
-            CurrencyExchangeRate."Exchange Rate Amount" := ExchRateAmount;
-            CurrencyExchangeRate."Adjustment Exch. Rate Amount" := ExchRateAmount;
-            CurrencyExchangeRate."Relational Exch. Rate Amount" := RelationExchRateAmount;
-            CurrencyExchangeRate."Relational Adjmt Exch Rate Amt" := RelationExchRateAmount;
+            CurrencyExchangeRate.Validate("Currency Code", CurrencyCode);
+            CurrencyExchangeRate.Validate("Starting Date", date);
+            CurrencyExchangeRate.Validate("Exchange Rate Amount", ExchRateAmount);
+            CurrencyExchangeRate.Validate("Adjustment Exch. Rate Amount", ExchRateAmount);
+            CurrencyExchangeRate.Validate("Relational Exch. Rate Amount", RelationExchRateAmount);
+            CurrencyExchangeRate.Validate("Relational Adjmt Exch Rate Amt", RelationExchRateAmount);
             CurrencyExchangeRate.Insert(true);
         end;
     end;

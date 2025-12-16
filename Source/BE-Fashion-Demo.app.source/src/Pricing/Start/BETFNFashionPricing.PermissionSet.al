@@ -13,6 +13,8 @@ permissionset 5594405 "BET FN Fashion Pricing"
                     codeunit "Create Rounded Price" = X,
                     codeunit "BE-Fashion Pricing Impl" = X,
                     codeunit "Pricing Labels" = X,
+                    codeunit "Create Pricing No Series" = X,
+                    codeunit "Update FN Setup 4 Pricing" = X,
                     tabledata "BET FN Price Classification" = rimd,
                     tabledata "BET FN Price Class Rngs" = rimd,
                     tabledata "Customer Price Group" = rimd,

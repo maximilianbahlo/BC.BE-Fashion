@@ -277,9 +277,6 @@ codeunit 5240965 "Customer Labels"
         // ========================================
         // VAT REGISTRATION NUMBERS
         // ========================================
-        VATNum01Tok: Label '01', Locked = true;
-        VATNum111111111Tok: Label '111111111', Locked = true;
-        VATNum34192020Tok: Label '34192020', Locked = true;
         VATasdfsadfTok: Label 'asdfsadf', Locked = true;
         VATDE121287018Tok: Label 'DE121287018', Locked = true;
         VATDE123456780Tok: Label 'DE123456780', Locked = true;
@@ -290,7 +287,6 @@ codeunit 5240965 "Customer Labels"
         VATDE654367135Tok: Label 'DE654367135', Locked = true;
         VATDE744512345Tok: Label 'DE744512345', Locked = true;
         VATDE811167998Tok: Label 'DE811167998', Locked = true;
-        VATDE813877006Tok: Label 'DE813877006', Locked = true;
         VATDE852147963Tok: Label 'DE852147963', Locked = true;
         VATDE951753846Tok: Label 'DE951753846', Locked = true;
         VATDE974563215Tok: Label 'DE974563215', Locked = true;
@@ -1506,21 +1502,6 @@ codeunit 5240965 "Customer Labels"
     // ========================================
     // VAT REGISTRATION NUMBERS
     // ========================================
-    procedure GetVATNum01Tok(): Text[20]
-    begin
-        exit(VATNum01Tok);
-    end;
-
-    procedure GetVATNum111111111Tok(): Text[20]
-    begin
-        exit(VATNum111111111Tok);
-    end;
-
-    procedure GetVATNum34192020Tok(): Text[20]
-    begin
-        exit(VATNum34192020Tok);
-    end;
-
     procedure GetVATasdfsadfTok(): Text[20]
     begin
         exit(VATasdfsadfTok);
@@ -1569,11 +1550,6 @@ codeunit 5240965 "Customer Labels"
     procedure GetVATDE811167998Tok(): Text[20]
     begin
         exit(VATDE811167998Tok);
-    end;
-
-    procedure GetVATDE813877006Tok(): Text[20]
-    begin
-        exit(VATDE813877006Tok);
     end;
 
     procedure GetVATDE852147963Tok(): Text[20]

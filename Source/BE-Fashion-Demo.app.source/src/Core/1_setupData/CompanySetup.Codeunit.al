@@ -23,7 +23,7 @@ codeunit 5240897 "Company Setup"
     local procedure SetDemoCompanyFlag()
     begin
         if CompanyInformation.Get() then begin
-            CompanyInformation."Demo Company" := true;
+            CompanyInformation.Validate("Demo Company", true);
             CompanyInformation.Modify(true);
         end;
     end;
@@ -31,7 +31,7 @@ codeunit 5240897 "Company Setup"
     local procedure SetTestDataBaseOnFashionSetup()
     begin
         if FashionSetup.Get() then begin
-            FashionSetup."Test Database" := false;
+            FashionSetup.Validate("Test Database", true);
             FashionSetup.Modify(true);
         end;
     end;
@@ -39,7 +39,7 @@ codeunit 5240897 "Company Setup"
     local procedure SetSeasonColoursOnFashionSetup()
     begin
         if FashionSetup.Get() then begin
-            FashionSetup."Use Colour Seasons" := true;
+            FashionSetup.Validate("Use Colour Seasons", true);
             FashionSetup.Modify(true);
         end;
     end;

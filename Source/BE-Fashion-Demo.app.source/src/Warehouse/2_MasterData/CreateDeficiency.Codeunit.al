@@ -189,10 +189,10 @@ codeunit 5240958 "Create Deficiency"
         if BETFNDeficiencyTask.Get(DeficiencyCode) then
             exit; // Already exists, skip creation
         BETFNDeficiencyTask.Init();
-        BETFNDeficiencyTask.Code := DeficiencyCode;
-        BETFNDeficiencyTask.Description := Description;
-        BETFNDeficiencyTask."Base Quantity" := BaseQuantity;
-        BETFNDeficiencyTask."Price (LCY)" := Price;
+        BETFNDeficiencyTask.Validate(Code, DeficiencyCode);
+        BETFNDeficiencyTask.Validate(Description, Description);
+        BETFNDeficiencyTask.Validate("Base Quantity", BaseQuantity);
+        BETFNDeficiencyTask.Validate("Price (LCY)", Price);
         BETFNDeficiencyTask.Insert();
     end;
 
@@ -201,8 +201,8 @@ codeunit 5240958 "Create Deficiency"
         if BETFNDeficiencyTmpltHeader.Get(DeficiencyTmpltCode) then
             exit; // Already exists, skip creation
         BETFNDeficiencyTmpltHeader.Init();
-        BETFNDeficiencyTmpltHeader."No." := DeficiencyTmpltCode;
-        BETFNDeficiencyTmpltHeader.Description := Description;
+        BETFNDeficiencyTmpltHeader.Validate("No.", DeficiencyTmpltCode);
+        BETFNDeficiencyTmpltHeader.Validate(Description, Description);
         BETFNDeficiencyTmpltHeader.Insert(true);
     end;
 
@@ -211,14 +211,14 @@ codeunit 5240958 "Create Deficiency"
         if BETFNDeficiencyTmpltLine.Get(DeficiencyTmpltCode, LineNo) then
             exit; // Already exists, skip creation
         BETFNDeficiencyTmpltLine.Init();
-        BETFNDeficiencyTmpltLine.Type := Type;
-        BETFNDeficiencyTmpltLine."Document No." := DeficiencyTmpltCode;
-        BETFNDeficiencyTmpltLine."Line No." := LineNo;
+        BETFNDeficiencyTmpltLine.Validate(Type, Type);
+        BETFNDeficiencyTmpltLine.Validate("Document No.", DeficiencyTmpltCode);
+        BETFNDeficiencyTmpltLine.Validate("Line No.", LineNo);
 
         if Type = BETFNDeficiencyTmpltLine.Type::Task then
             BETFNDeficiencyTmpltLine.Validate("Task No.", TaskNo);
         if Type = BETFNDeficiencyTmpltLine.Type::Headline then
-            BETFNDeficiencyTmpltLine.Description := Description;
+            BETFNDeficiencyTmpltLine.Validate(Description, Description);
         BETFNDeficiencyTmpltLine.Insert(true);
     end;
 }

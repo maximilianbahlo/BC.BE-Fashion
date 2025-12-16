@@ -26,11 +26,11 @@ codeunit 5240884 "Inventory Setup Steps"
             exit;
 
         ItemTrackingCode.Init();
-        ItemTrackingCode.Code := NoSeriesLbl.GetGIDNRTok();
-        ItemTrackingCode.Description := 'Group Identification';
-        ItemTrackingCode."SN Specific Tracking" := false;
-        ItemTrackingCode."Lot Specific Tracking" := true;
-        ItemTrackingCode."Use Expiration Dates" := false;
+        ItemTrackingCode.Validate(Code, NoSeriesLbl.GetGIDNRTok());
+        ItemTrackingCode.Validate(Description, 'Group Identification');
+        ItemTrackingCode.Validate("SN Specific Tracking", false);
+        ItemTrackingCode.Validate("Lot Specific Tracking", true);
+        ItemTrackingCode.Validate("Use Expiration Dates", false);
         ItemTrackingCode.Insert(true);
     end;
 
@@ -42,11 +42,11 @@ codeunit 5240884 "Inventory Setup Steps"
             exit;
 
         ItemTrackingCode.Init();
-        ItemTrackingCode.Code := NoSeriesLbl.GetEIDNRTok();
-        ItemTrackingCode.Description := 'Single Identification';
-        ItemTrackingCode."SN Specific Tracking" := true;
-        ItemTrackingCode."Lot Specific Tracking" := false;
-        ItemTrackingCode."Use Expiration Dates" := false;
+        ItemTrackingCode.Validate(Code, NoSeriesLbl.GetEIDNRTok());
+        ItemTrackingCode.Validate(Description, 'Single Identification');
+        ItemTrackingCode.Validate("SN Specific Tracking", true);
+        ItemTrackingCode.Validate("Lot Specific Tracking", false);
+        ItemTrackingCode.Validate("Use Expiration Dates", false);
         ItemTrackingCode.Insert(true);
     end;
 }

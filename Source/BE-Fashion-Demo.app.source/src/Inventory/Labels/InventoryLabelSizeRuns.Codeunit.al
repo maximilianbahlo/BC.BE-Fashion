@@ -27,7 +27,6 @@ codeunit 5240927 "Inventory Label Size Runs"
         // ========================================
         HakaTok: Label 'Haka';
         HgTok: Label 'Hg';
-        HkTok: Label 'Hk';
         HSDTok: Label 'HSD';
         HSETok: Label 'HSE';
         HsTok: Label 'Hs';
@@ -41,7 +40,6 @@ codeunit 5240927 "Inventory Label Size Runs"
         KG2Tok: Label 'KG2', Locked = true;
         KG3Tok: Label 'KG3', Locked = true;
         KG4Tok: Label 'KG4', Locked = true;
-        KkTok: Label 'Kk';
         KSTok: Label 'KS', Locked = true;
         KSTTok: Label 'KST';
         KWTok: Label 'KWT';
@@ -193,11 +191,6 @@ codeunit 5240927 "Inventory Label Size Runs"
         exit(UNISTok);
     end;
 
-    procedure GetHkTok(): Code[10]
-    begin
-        exit(HkTok);
-    end;
-
     procedure GetHSDTok(): Code[10]
     begin
         exit(HSDTok);
@@ -281,11 +274,6 @@ codeunit 5240927 "Inventory Label Size Runs"
     procedure GetSONTok(): Code[10]
     begin
         exit(SONTok);
-    end;
-
-    procedure GetKkTok(): Code[10]
-    begin
-        exit(KkTok);
     end;
 
     procedure GetKSTTok(): Code[10]

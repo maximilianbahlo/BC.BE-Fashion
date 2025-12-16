@@ -53,13 +53,13 @@ codeunit 5240951 "Create Ship To Adresses"
         if ShipToAddress.Get(CustomerNo, Code) then
             exit;
         ShipToAddress.Init();
-        ShipToAddress."Customer No." := CustomerNo;
-        ShipToAddress.Code := Code;
-        ShipToAddress.Name := Name;
-        ShipToAddress.Address := Address;
-        ShipToAddress.City := City;
-        ShipToAddress."Post Code" := PostCode;
-        ShipToAddress."Country/Region Code" := CountryCode;
+        ShipToAddress.Validate("Customer No.", CustomerNo);
+        ShipToAddress.Validate("Code", Code);
+        ShipToAddress.Validate("Name", Name);
+        ShipToAddress.Validate("Address", Address);
+        ShipToAddress.Validate("City", City);
+        ShipToAddress.Validate("Post Code", PostCode);
+        ShipToAddress.Validate("Country/Region Code", CountryCode);
         ShipToAddress.Insert();
     end;
 }

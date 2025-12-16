@@ -22,6 +22,10 @@ codeunit 5240935 "Create Customer Price Group"
     var
         DemoToolHelper: Codeunit "Demo Tool Helper";
     begin
+
+        //Customer Discount Groups
+        CreateCustomerDiscountGroupRetailDisc();
+
         if DemoToolHelper.IsDataCreationTypeMinimal() then
             exit;
 
@@ -40,8 +44,7 @@ codeunit 5240935 "Create Customer Price Group"
         CreateWholesaleAustria();
         CreateWholesaleSwitzerland();
         CreateWholesaleGreatBritain();
-        //Customer Discount Groups
-        CreateCustomerDiscountGroupRetailDisc();
+
     end;
 
     //Customer Price Groups
@@ -90,7 +93,7 @@ codeunit 5240935 "Create Customer Price Group"
     procedure CreateRetailTradeGermany(): Code[10]
     begin
         Clear(CustomerPriceGroupGlobal);
-        CreateCustomerPriceGroups(CustomerPriceGroupGlobal, PricingLabels.GetRetailTok(), PricingLabels.GetRetailTradeGermanyLbl(), '', InventoryLabelMgmt.GetInlandLbl(), false, true, true);
+        CreateCustomerPriceGroups(CustomerPriceGroupGlobal, PricingLabels.GetRetailLbl(), PricingLabels.GetRetailTradeGermanyLbl(), '', InventoryLabelMgmt.GetInlandLbl(), false, true, true);
         exit(CustomerPriceGroupGlobal.Code);
     end;
 
@@ -147,22 +150,22 @@ codeunit 5240935 "Create Customer Price Group"
     procedure CreateCustomerDiscountGroupRetailDisc(): Code[20]
     begin
         Clear(CustomerDiscountGroupGlobal);
-        CreateCustomerDiscGroup(CustomerDiscountGroupGlobal, PricingLabels.GetRetailTok(), PricingLabels.GetRetailDiscLbl());
+        CreateCustomerDiscGroup(CustomerDiscountGroupGlobal, PricingLabels.GetRetailLbl(), PricingLabels.GetRetailDiscLbl());
         exit(CustomerDiscountGroupGlobal.Code);
     end;
 
-    local procedure CreateCustomerPriceGroups(var CustomerPriceGroup: Record "Customer Price Group"; Code: Code[10]; Description_P: Text[100]; CurrencyCode: Code[10]; VATProdPostGrPrice_P: Code[10]; AllowInvoiceDisc_P: Boolean; AllowLineDisc_P: Boolean; PriceInclVAT_P: Boolean)
+    local procedure CreateCustomerPriceGroups(var CustomerPriceGroup: Record "Customer Price Group"; Code: Code[10]; Description: Text[100]; CurrencyCode: Code[10]; VATProdPostGrPrice: Code[10]; AllowInvoiceDisc: Boolean; AllowLineDisc: Boolean; PriceInclVAT: Boolean)
     begin
         if CustomerPriceGroup.Get(Code) then
             exit;
         CustomerPriceGroup.Init();
-        CustomerPriceGroup.Code := Code;
-        CustomerPriceGroup.Description := Description_P;
-        CustomerPriceGroup.Validate("Price Includes VAT", PriceInclVAT_P);
-        CustomerPriceGroup."Allow Invoice Disc." := AllowInvoiceDisc_P;
-        CustomerPriceGroup."Allow Line Disc." := AllowLineDisc_P;
-        if VATProdPostGrPrice_P <> '' then
-            CustomerPriceGroup."VAT Bus. Posting Gr. (Price)" := VATProdPostGrPrice_P;
+        CustomerPriceGroup.Validate(Code, Code);
+        CustomerPriceGroup.Validate(Description, Description);
+        CustomerPriceGroup.Validate("Price Includes VAT", PriceInclVAT);
+        CustomerPriceGroup.Validate("Allow Invoice Disc.", AllowInvoiceDisc);
+        CustomerPriceGroup.Validate("Allow Line Disc.", AllowLineDisc);
+        if VATProdPostGrPrice <> '' then
+            CustomerPriceGroup.Validate("VAT Bus. Posting Gr. (Price)", VATProdPostGrPrice);
         CustomerPriceGroup.Insert(true);
 
         if CurrencyCode <> '' then
@@ -176,8 +179,8 @@ codeunit 5240935 "Create Customer Price Group"
         if CustomerDiscountGroup.Get(Code) then
             exit;
         CustomerDiscountGroup.Init();
-        CustomerDiscountGroup.Code := Code;
-        CustomerDiscountGroup.Description := Description;
+        CustomerDiscountGroup.Validate(Code, Code);
+        CustomerDiscountGroup.Validate(Description, Description);
         CustomerDiscountGroup.Insert(true);
     end;
 }

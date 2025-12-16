@@ -78,7 +78,7 @@ codeunit 5240896 "Create Consignment Item"
     begin
         //Header
         SalesHeader.SetHideValidationDialog(true);
-        SalesHeader."Document Type" := SalesHeader."Document Type"::Order;
+        SalesHeader.Validate("Document Type", SalesHeader."Document Type"::Order);
         SalesHeader.Insert(true);
         SalesHeader.Validate("Sell-to Customer No.", CustomerCode);
         SalesHeader.Modify(true);
@@ -87,17 +87,17 @@ codeunit 5240896 "Create Consignment Item"
         BETFNOrderTypeGlobal.SetRange("Check Availability", false);
         BETFNOrderTypeGlobal.FindLast();
         SalesHeader."BET FN Order Type Variable" := BETFNOrderTypeGlobal.Code;
-        SalesHeader."BET FN Order Season" := InventorySeason.CreateSeasonSpringSummerInYear2024();
+        SalesHeader.Validate("BET FN Order Season", InventorySeason.CreateSeasonSpringSummerInYear2024());
         SalesHeader.Validate("Location Code", LocationCode);
         SalesHeader.Modify(true);
 
         //Line
         ItemGlobal.Get(ItemNo);
         SalesLineGlobal.Init();
-        SalesLineGlobal."Document Type" := SalesHeader."Document Type";
-        SalesLineGlobal."Document No." := SalesHeader."No.";
+        SalesLineGlobal.Validate("Document Type", SalesHeader."Document Type");
+        SalesLineGlobal.Validate("Document No.", SalesHeader."No.");
         RecordRef.GetTable(SalesLineGlobal);
-        SalesLineGlobal."Line No." := BETFNLibUtility.GetNewLineNo(RecordRef, SalesLineGlobal.FieldNo("Line No."));
+        SalesLineGlobal.Validate("Line No.", BETFNLibUtility.GetNewLineNo(RecordRef, SalesLineGlobal.FieldNo("Line No.")));
         SalesLineGlobal.Validate(Type, SalesLineGlobal.Type::Item);
         SalesLineGlobal.Validate("No.", ItemNo);
         SalesLineGlobal.Validate("Unit of Measure Code", ItemGlobal."Base Unit of Measure");

@@ -28,7 +28,7 @@ codeunit 5240898 "Create Core No Series"
         if not NoSeries.Get(NoSeriesCode) then begin
             NoSeries.Init();
             NoSeries.Validate(Code, NoSeriesCode);
-            NoSeries.Description := Description;
+            NoSeries.Validate(Description, Description);
             NoSeries.Validate("Default Nos.", DefaultNos);
             NoSeries.Validate("Manual Nos.", ManualNos);
             NoSeries.Insert(true);
@@ -47,12 +47,12 @@ codeunit 5240898 "Create Core No Series"
 
         Clear(NoSeriesGlobal);
         CreateNoSeriesCode(NoSeriesGlobal, NoSeriesLbl.GetGIDNRTok(), NoSeriesLbl.GetGroupIdentsLbl(), true, false, '1000000', '');
-        BETFNFashionSetup."Tracking Code Group Ident" := Format(CopyStr(NoSeriesGlobal.Code, 10));
+        BETFNFashionSetup."Tracking Code Group Ident" := NoSeriesGlobal.Code;
         BETFNFashionSetup."Group Ident Nos." := NoSeriesGlobal.Code;
 
         Clear(NoSeriesGlobal);
         CreateNoSeriesCode(NoSeriesGlobal, NoSeriesLbl.GetEIDNRTok(), NoSeriesLbl.GetSingleIdentsLbl(), true, false, '20000000', '');
-        BETFNFashionSetup."Tracking Code Single Ident" := Format(CopyStr(NoSeriesGlobal.Code, 10));
+        BETFNFashionSetup."Tracking Code Single Ident" := NoSeriesGlobal.Code;
         BETFNFashionSetup."Single Ident Nos." := NoSeriesGlobal.Code;
 
         Clear(NoSeriesGlobal);

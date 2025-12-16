@@ -91,15 +91,15 @@ codeunit 5240906 "Create Shipping Unit"
         if BETFNShippingUnit.Get(Code) then
             exit; // Already exists, skip creation
         BETFNShippingUnit.Init();
-        BETFNShippingUnit.Code := Code;
-        BETFNShippingUnit.Description := Description;
-        BETFNShippingUnit."Length (inside) cm" := Length;
-        BETFNShippingUnit."Width (inside) cm" := Width;
-        BETFNShippingUnit."Height (inside) cm" := Height;
-        BETFNShippingUnit."Weight kg" := WeightKG;
-        BETFNShippingUnit.Volume := Volume;
-        BETFNShippingUnit."Type of Calculation" := TypeofCalculation;
-        BETFNShippingUnit."Basis of Calculation" := BasisofCalculation;
+        BETFNShippingUnit.Validate(Code, Code);
+        BETFNShippingUnit.Validate(Description, Description);
+        BETFNShippingUnit.Validate("Length (inside) cm", Length);
+        BETFNShippingUnit.Validate("Width (inside) cm", Width);
+        BETFNShippingUnit.Validate("Height (inside) cm", Height);
+        BETFNShippingUnit.Validate("Weight kg", WeightKG);
+        BETFNShippingUnit.Validate(Volume, Volume);
+        BETFNShippingUnit.Validate("Type of Calculation", TypeofCalculation);
+        BETFNShippingUnit.Validate("Basis of Calculation", BasisofCalculation);
         BETFNShippingUnit.Insert(true);
     end;
 

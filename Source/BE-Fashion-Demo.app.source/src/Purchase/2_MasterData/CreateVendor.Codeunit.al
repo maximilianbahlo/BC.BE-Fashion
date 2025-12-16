@@ -918,22 +918,22 @@ codeunit 5594486 "Create Vendor"
         Vendor.Init();
         Vendor.Validate("No.", No);
         Vendor.Validate(Name, Name);
-        Vendor.Address := Address;
+        Vendor.Validate(Address, Address);
         if CountryRegionCode = DemoDataSetup."Country/Region Code" then
             Vendor.Validate("Country/Region Code", '')
         else
             Vendor.Validate("Country/Region Code", CountryRegionCode);
-        Vendor."Post Code" := PostCode;
-        Vendor.City := City;
+        Vendor.Validate("Post Code", PostCode);
+        Vendor.Validate(City, City);
         Vendor.Validate("Currency Code", CurrencyCode);
-        Vendor."VAT Registration No." := VATRegistrationNo;
+        Vendor."VAT Registration No." := VATRegistrationNo; //don' validate --> annoying information question popup
         Vendor.Validate(GLN, GLN);
         Vendor.Validate("Purchaser Code", PurchaserCode);
         Vendor.Validate("Payment Terms Code", PaymentTermsCode);
-        Vendor."Shipment Method Code" := ShipmentMethodCode;
-        Vendor."Location Code" := LocationCode;
-        Vendor."Address 2" := Address2;
-        Vendor.County := County;
+        Vendor.Validate("Shipment Method Code", ShipmentMethodCode);
+        Vendor.Validate("Location Code", LocationCode);
+        Vendor.Validate("Address 2", Address2);
+        Vendor.Validate(County, County);
 
         if PreviousCurrencyCode = CurrencyCode then
             Counter := Counter + 1
@@ -943,11 +943,11 @@ codeunit 5594486 "Create Vendor"
         end;
         Vendor.Priority := Counter;
 
-        Vendor."Vendor Posting Group" := VendorPostingGroup;
+        Vendor.Validate("Vendor Posting Group", VendorPostingGroup);
         Vendor.Validate("Gen. Bus. Posting Group", GenBusPostingGroup);
 
-        Vendor."BET FN EDI Partner Code" := EDIPartnerCode;
-        Vendor."Territory Code" := TerritoryCode;
+        Vendor."BET FN EDI Partner Code" := EDIPartnerCode; //TODO--> Edi Module not created yet, so direct assignment --> after edi module create change to validate
+        Vendor.Validate("Territory Code", TerritoryCode);
         Vendor.Insert(true);
 
         Vendor.Validate(Contact, Contact);
@@ -957,7 +957,7 @@ codeunit 5594486 "Create Vendor"
     local procedure AddVendorType(var Vendor: Record Vendor; VendorNo: Code[20]; FactoryType: Enum "BET FN Vendor Type")
     begin
         Vendor.Get(VendorNo);
-        Vendor."BET FN Vendor Type" := FactoryType;
+        Vendor.Validate("BET FN Vendor Type", FactoryType);
         Vendor.Modify(true);
     end;
 
@@ -976,7 +976,7 @@ codeunit 5594486 "Create Vendor"
     local procedure AddUseVendorColours(var Vendor: Record Vendor; VendorNo: Code[20])
     begin
         Vendor.Get(VendorNo);
-        Vendor."BET FN Use Vendor Colours" := true;
+        Vendor.Validate("BET FN Use Vendor Colours", true);
         Vendor.Modify(true);
     end;
 

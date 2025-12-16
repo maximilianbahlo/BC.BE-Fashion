@@ -29,8 +29,10 @@ codeunit 5240938 "BE-Fashion Pricing Impl" implements "Contoso Demo Data Module"
 
     procedure CreateSetupData()
     var
+        CreatePricingNoSeries: Codeunit "Create Pricing No Series";
         UpdateFNSetup4Pricing: Codeunit "Update FN Setup 4 Pricing";
     begin
+        CreatePricingNoSeries.Run();
         UpdateFNSetup4Pricing.Run();
     end;
 

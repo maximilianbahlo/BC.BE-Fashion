@@ -42,7 +42,7 @@ codeunit 5240924 "Create Ressources"
             Resource.Validate("No.", No);
             Resource.Insert(true);
             Resource.Validate("Name", Name);
-            Resource.Type := Type;
+            Resource.Validate(Type, Type);
             Resource.Validate("Base Unit of Measure", BaseUnitOfMeasure);
             Resource.Validate("Price/Profit Calculation", PriceProfitCalculation);
             Resource.Validate("Gen. Prod. Posting Group", GenProdPostingGroup);

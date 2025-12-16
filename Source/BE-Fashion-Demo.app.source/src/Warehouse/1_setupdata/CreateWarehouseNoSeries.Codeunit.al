@@ -27,6 +27,8 @@ codeunit 5240956 "Create Warehouse No Series"
 
     local procedure CreateDeficiencyNoSeries()
     begin
+        FashionSetup.Get();
+
         Clear(NoSeries);
         CoreNo.CreateNoSeriesCode(NoSeries, 'ML', 'Deficiency List', true, false, 'ML0001', 'ML9999');
         FashionSetup.Validate("Deficiency Nos.", 'ML');

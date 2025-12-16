@@ -65,9 +65,9 @@ codeunit 5240903 "Create Sales Pn/Purch"
     begin
         if not SalespersonPurchaser.Get(Code) then begin
             SalespersonPurchaser.Init();
-            SalespersonPurchaser.Code := Code;
-            SalespersonPurchaser.Name := Name;
-            SalespersonPurchaser."Commission %" := Commission;
+            SalespersonPurchaser.Validate(Code, Code);
+            SalespersonPurchaser.Validate(Name, Name);
+            SalespersonPurchaser.Validate("Commission %", Commission);
             SalespersonPurchaser.Insert(true);
         end;
     end;

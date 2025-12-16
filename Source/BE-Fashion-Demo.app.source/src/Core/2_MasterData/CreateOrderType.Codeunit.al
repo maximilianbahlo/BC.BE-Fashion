@@ -93,14 +93,14 @@ codeunit 5240901 "Create Order Type"
     procedure UpdateFashionSetup()
     begin
         BETFNFashionSetup.Get();
-        BETFNFashionSetup."Use Order Type (Variable) Sal." := true;
-        BETFNFashionSetup."Sales Preorder Order Type" := PreorderSalesLbl;
-        BETFNFashionSetup."Sales Reorder Order Type" := ImmediateOrderLbl;
+        BETFNFashionSetup.Validate("Use Order Type (Variable) Sal.", true);
+        BETFNFashionSetup.Validate("Sales Preorder Order Type", PreorderSalesLbl);
+        BETFNFashionSetup.Validate("Sales Reorder Order Type", ImmediateOrderLbl);
 #pragma warning disable AL0432
-        BETFNFashionSetup."Use Order Type (Variable) Pur." := true;
+        BETFNFashionSetup.Validate("Use Order Type (Variable) Pur.", true);
 #pragma warning restore AL0432
-        BETFNFashionSetup."Purch. Preorder Order Type" := PreorderLbl;
-        BETFNFashionSetup."Purch. Reorder Order Type" := ReorderCodeLbl;
+        BETFNFashionSetup.Validate("Purch. Preorder Order Type", PreorderLbl);
+        BETFNFashionSetup.Validate("Purch. Reorder Order Type", ReorderCodeLbl);
         BETFNFashionSetup.Modify();
     end;
 
@@ -109,11 +109,11 @@ codeunit 5240901 "Create Order Type"
         // Use both key fields (Type + Code) when retrieving the record. The table uses a composite key.
         if not BETFNOrderType.Get(OrderTypeType, OrdTypeCode) then begin
             BETFNOrderType.Init();
-            BETFNOrderType.Code := OrdTypeCode;
-            BETFNOrderType.Description := Description;
-            BETFNOrderType.Type := OrderTypeType;
-            BETFNOrderType."Check Availability" := CheckAvail;
-            BETFNOrderType."Check Season Colours" := CheckSeasCol;
+            BETFNOrderType.Validate(Code, OrdTypeCode);
+            BETFNOrderType.Validate(Description, Description);
+            BETFNOrderType.Validate(Type, OrderTypeType);
+            BETFNOrderType.Validate("Check Availability", CheckAvail);
+            BETFNOrderType.Validate("Check Season Colours", CheckSeasCol);
             BETFNOrderType.Insert(true);
         end;
     end;

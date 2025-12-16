@@ -146,9 +146,9 @@ codeunit 5240948 "Create Commission"
     begin
         if not BETFNCommission.Get(CommissionCode) then begin
             BETFNCommission.Init();
-            BETFNCommission.Code := CommissionCode;
-            BETFNCommission.Description := Description;
-            BETFNCommission.Type := CommissionType;
+            BETFNCommission.Validate(Code, CommissionCode);
+            BETFNCommission.Validate(Description, Description);
+            BETFNCommission.Validate(Type, CommissionType);
             BETFNCommission.Insert(true);
         end;
     end;
@@ -159,10 +159,10 @@ codeunit 5240948 "Create Commission"
     begin
         if not BETFNCommissionLine.Get(CommissionCode, MinAmount, MaxAmount) then begin
             BETFNCommissionLine.Init();
-            BETFNCommissionLine."Commission Code" := CommissionCode;
-            BETFNCommissionLine."Minimum Amount (Document)" := MinAmount;
-            BETFNCommissionLine."Maximum Line Discount %" := MaxAmount;
-            BETFNCommissionLine."Commission %" := CommissionPctg;
+            BETFNCommissionLine.Validate("Commission Code", CommissionCode);
+            BETFNCommissionLine.Validate("Minimum Amount (Document)", MinAmount);
+            BETFNCommissionLine.Validate("Maximum Line Discount %", MaxAmount);
+            BETFNCommissionLine.Validate("Commission %", CommissionPctg);
             BETFNCommissionLine.Insert();
         end
     end;

@@ -33,8 +33,8 @@ codeunit 5240902 "Create Return Reason"
     begin
         if not ReturnReason.Get(ReturnReasonCode) then begin
             ReturnReason.Init();
-            ReturnReason.Code := ReturnReasonCode;
-            ReturnReason.Description := Description;
+            ReturnReason.Validate(Code, ReturnReasonCode);
+            ReturnReason.Validate(Description, Description);
             ReturnReason.Insert(true);
         end;
     end;

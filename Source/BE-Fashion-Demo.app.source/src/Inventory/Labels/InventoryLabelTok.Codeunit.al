@@ -47,8 +47,7 @@ codeunit 5594428 "Inventory Label Tok"
         VATProdPostGrpWG222Tok: Label 'WG222';
         VATProdPostGrpWG230Tok: Label 'WG230';
         VATProdPostGrpWG290Tok: Label 'WG290';
-        VATProdPostGrpARTIKEL1Tok: Label 'ARTIKEL1';
-        FnArtikelLbl: Label 'FnArtikel';
+
 
         // ========================================
         // DIVISIONS
@@ -258,16 +257,6 @@ codeunit 5594428 "Inventory Label Tok"
     procedure GetVATProdPostGrpWG290Tok(): Code[20]
     begin
         exit(VATProdPostGrpWG290Tok);
-    end;
-
-    procedure GetVATProdPostGrpARTIKEL1Tok(): Code[20]
-    begin
-        exit(VATProdPostGrpARTIKEL1Tok);
-    end;
-
-    procedure GetFnArtikelLbl(): Code[20]
-    begin
-        exit(FnArtikelLbl);
     end;
 
     // ========================================

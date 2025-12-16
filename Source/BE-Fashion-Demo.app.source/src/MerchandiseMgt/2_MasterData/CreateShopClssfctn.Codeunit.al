@@ -57,12 +57,12 @@ codeunit 5240931 "Create Shop Clssfctn"
     begin
         if not BETFNShopClassification.Get(ShopClassesCode) then begin
             BETFNShopClassification.Init();
-            BETFNShopClassification.Code := ShopClassesCode;
-            BETFNShopClassification.Description := ShopClassesDescription;
-            BETFNShopClassification.Sequence := ShopClassesSequence;
-            BETFNShopClassification."Default Turnover Distrib. %" := ShopClassesDefaultTurnover;
-            BETFNShopClassification."Share of Branches %" := ShopClassesShareofBranches;
-            BETFNShopClassification."Share Total %" := ShopClassesShareTotal;
+            BETFNShopClassification.Validate(Code, ShopClassesCode);
+            BETFNShopClassification.Validate(Description, ShopClassesDescription);
+            BETFNShopClassification.Validate(Sequence, ShopClassesSequence);
+            BETFNShopClassification.Validate("Default Turnover Distrib. %", ShopClassesDefaultTurnover);
+            BETFNShopClassification.Validate("Share of Branches %", ShopClassesShareofBranches);
+            BETFNShopClassification.Validate("Share Total %", ShopClassesShareTotal);
             BETFNShopClassification.Insert(true);
         end;
     end;

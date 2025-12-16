@@ -4,6 +4,7 @@ using BeTerna.Fashion.Demo.Core;
 using Microsoft.Foundation.NoSeries;
 using Microsoft.Projects.Resources.Setup;
 using Microsoft.Inventory.Setup;
+using Microsoft.Finance.VAT.Setup;
 
 codeunit 5240920 "Create Inventory No Series"
 {
@@ -11,6 +12,10 @@ codeunit 5240920 "Create Inventory No Series"
     Permissions =
         tabledata "BET FN Item Request Setup" = rimd,
         tabledata "Inventory Setup" = RM,
+
+        tabledata "VAT Business Posting Group" = RI,
+        tabledata "VAT Product Posting Group" = RI,
+        tabledata "VAT Posting Setup" = RI,
         tabledata "No. Series" = rimd;
 
     var
@@ -24,7 +29,9 @@ codeunit 5240920 "Create Inventory No Series"
         CreateFashionNoSeries();
         CreateFN_Article();
         RessourcesSetup();
+        CreateArticle1();
         InventorySetupNoSeries();
+        CreateVATPostingGroupNoSeries();
     end;
 
     local procedure CreateFashionNoSeries()
@@ -128,9 +135,57 @@ codeunit 5240920 "Create Inventory No Series"
         CoreNo.CreateNoSeriesCode(NoSeries, NoSeriesLbl.GetFNArticleLbl(), NoSeriesLbl.GetFashionItemsLbl(), true, true, '5000000', '');
     end;
 
+    local procedure CreateArticle1()
+    begin
+        Clear(NoSeries);
+        CoreNo.CreateNoSeriesCode(NoSeries, NoSeriesLbl.GetARTICLE1(), NoSeriesLbl.GetFashionItemsLbl(), true, true, '5000000', '');
+    end;
+
     local procedure RessourcesSetup()
     begin
         ResourcesSetup.Validate("Resource Nos.", 'RES');
+    end;
+
+    local procedure CreateVATPostingGroupNoSeries()
+    var
+        VATBusPostingGroup: Record "VAT Business Posting Group";
+        VATProdPostingGroup: Record "VAT Product Posting Group";
+        VATPostingSetup: Record "VAT Posting Setup";
+    begin
+        if not VATBusPostingGroup.Get('EXPORT') then begin
+            VATBusPostingGroup.Init();
+            VATBusPostingGroup.Code := 'EXPORT';
+            VATBusPostingGroup.Description := 'Export';
+            VATBusPostingGroup.Insert(true);
+        end;
+
+        if not VATProdPostingGroup.Get('MWST.19') then begin
+            VATProdPostingGroup.Init();
+            VATProdPostingGroup.Code := 'MWST.19';
+            VATProdPostingGroup.Description := '19% VAT';
+            VATProdPostingGroup.Insert(true);
+        end;
+
+        if not VATProdPostingGroup.Get('MWST.7') then begin
+            VATProdPostingGroup.Init();
+            VATProdPostingGroup.Code := 'MWST.7';
+            VATProdPostingGroup.Description := '7% VAT';
+            VATProdPostingGroup.Insert(true);
+        end;
+
+        if not VATPostingSetup.Get('EXPORT', 'MWST.19') then begin
+            VATPostingSetup.Init();
+            VATPostingSetup."VAT Bus. Posting Group" := 'EXPORT';
+            VATPostingSetup."VAT Prod. Posting Group" := 'MWST.19';
+            VATPostingSetup.Insert(true);
+        end;
+
+        if not VATPostingSetup.Get('INLAND', 'MWST.19') then begin
+            VATPostingSetup.Init();
+            VATPostingSetup."VAT Bus. Posting Group" := 'INLAND';
+            VATPostingSetup."VAT Prod. Posting Group" := 'MWST.19';
+            VATPostingSetup.Insert(true);
+        end;
     end;
 
     local procedure InventorySetupNoSeries()
@@ -138,9 +193,9 @@ codeunit 5240920 "Create Inventory No Series"
         InventorySetup: Record "Inventory Setup";
     begin
         InventorySetup.Get();
-        InventorySetup."Item Nos." := NoSeriesLbl.GetFNArticleLbl();
-        InventorySetup."Phys. Invt. Order Nos." := NoSeriesLbl.GetInventurLbl(); //umbennenen (Cronus)
-        InventorySetup."Posted Phys. Invt. Order Nos." := NoSeriesLbl.GetInventurPlusLbl();
+        InventorySetup.Validate("Item Nos.", NoSeriesLbl.GetFNArticleLbl());
+        InventorySetup.Validate("Phys. Invt. Order Nos.", NoSeriesLbl.GetInventoryLbl());
+        InventorySetup.Validate("Posted Phys. Invt. Order Nos.", NoSeriesLbl.GetPostedInventoryPlusLbl());
         InventorySetup.Modify();
     end;
 }

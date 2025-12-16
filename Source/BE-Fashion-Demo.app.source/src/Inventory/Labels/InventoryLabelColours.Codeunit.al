@@ -28,8 +28,6 @@ codeunit 5594500 "Inventory Label Colours"
         ZeroOneSevenTok: Label '017';
         ZeroOneZeroTok: Label '010';
         ZeroFiveThreeTok: Label '053';
-        ZeroFiveFiveTok: Label '055';
-        TwoZeroFiveTok: Label '205';
         OneFiveTok: Label '15';
         OneOneOneTok: Label '111';
         OneZeroFiveTok: Label '105';
@@ -220,7 +218,7 @@ codeunit 5594500 "Inventory Label Colours"
         exit(ZeroFourNineTok);
     end;
 
-    procedure GetNoColourLbl(): Text[250]
+    procedure GetNoColourLbl(): Text[30]
     begin
         exit(NoColourLbl);
     end;
@@ -425,67 +423,57 @@ codeunit 5594500 "Inventory Label Colours"
         exit(ZeroFiveThreeTok);
     end;
 
-    procedure GetZeroFiveFiveTok(): Code[35]
-    begin
-        exit(ZeroFiveFiveTok);
-    end;
-
-    procedure GetTwoZeroFiveTok(): Code[35]
-    begin
-        exit(TwoZeroFiveTok);
-    end;
-
-    procedure GetBlackLbl(): Text[250]
+    procedure GetBlackLbl(): Text[30]
     begin
         exit(BlackLbl);
     end;
 
-    procedure GetBlueLbl(): Text[250]
+    procedure GetBlueLbl(): Text[30]
     begin
         exit(BlueLbl);
     end;
 
-    procedure GetBrownLbl(): Text[250]
+    procedure GetBrownLbl(): Text[30]
     begin
         exit(BrownLbl);
     end;
 
-    procedure GetGrayLbl(): Text[250]
+    procedure GetGrayLbl(): Text[30]
     begin
         exit(GrayLbl);
     end;
 
-    procedure GetGreenLbl(): Text[250]
+    procedure GetGreenLbl(): Text[30]
     begin
         exit(GreenLbl);
     end;
 
-    procedure GetLilacLbl(): Text[250]
+    procedure GetLilacLbl(): Text[30]
     begin
         exit(LilacLbl);
     end;
 
-    procedure GetNavyLbl(): Text[250]
+    procedure GetNavyLbl(): Text[30]
     begin
         exit(NavyLbl);
     end;
 
-    procedure GetOrangeLbl(): Text[250]
+    procedure GetOrangeLbl(): Text[30]
     begin
         exit(OrangeLbl);
     end;
 
-    procedure GetPinkLbl(): Text[250]
+    procedure GetPinkLbl(): Text[30]
     begin
         exit(PinkLbl);
     end;
 
-    procedure GetRedLbl(): Text[250]
+    procedure GetRedLbl(): Text[30]
     begin
         exit(RedLbl);
     end;
 
-    procedure GetTurquoiseLbl(): Text[250]
+    procedure GetTurquoiseLbl(): Text[30]
     begin
         exit(TurquoiseLbl);
     end;
@@ -495,144 +483,144 @@ codeunit 5594500 "Inventory Label Colours"
         exit(WhiteLbl);
     end;
 
-    procedure GetYellowLbl(): Text[250]
+    procedure GetYellowLbl(): Text[30]
     begin
         exit(YellowLbl);
     end;
 
     // --- Extended Colour Getters ---
 
-    procedure GetBeigeLbl(): Text[250]
+    procedure GetBeigeLbl(): Text[30]
     begin
         exit(BeigeLbl);
     end;
 
-    procedure GetGoldLbl(): Text[250]
+    procedure GetGoldLbl(): Text[30]
     begin
         exit(GoldLbl);
     end;
 
-    procedure GetAnthraciteLbl(): Text[250]
+    procedure GetAnthraciteLbl(): Text[30]
     begin
         exit(AnthraciteLbl);
     end;
 
-    procedure GetChampagneLbl(): Text[250]
+    procedure GetChampagneLbl(): Text[30]
     begin
         exit(ChampagneLbl);
     end;
 
-    procedure GetBronzeLbl(): Text[250]
+    procedure GetBronzeLbl(): Text[30]
     begin
         exit(BronzeLbl);
     end;
 
-    procedure GetReedLbl(): Text[250]
+    procedure GetReedLbl(): Text[30]
     begin
         exit(ReedLbl);
     end;
 
-    procedure GetHayLbl(): Text[250]
+    procedure GetHayLbl(): Text[30]
     begin
         exit(HayLbl);
     end;
 
-    procedure GetOliveLbl(): Text[250]
+    procedure GetOliveLbl(): Text[30]
     begin
         exit(OliveLbl);
     end;
 
-    procedure GetCreamLbl(): Text[250]
+    procedure GetCreamLbl(): Text[30]
     begin
         exit(CreamLbl);
     end;
 
-    procedure GetCopperLbl(): Text[250]
+    procedure GetCopperLbl(): Text[30]
     begin
         exit(CopperLbl);
     end;
 
-    procedure GetComplexionLbl(): Text[250]
+    procedure GetComplexionLbl(): Text[30]
     begin
         exit(ComplexionLbl);
     end;
 
-    procedure GetCognacLbl(): Text[250]
+    procedure GetCognacLbl(): Text[30]
     begin
         exit(CognacLbl);
     end;
 
-    procedure GetBahamaLbl(): Text[250]
+    procedure GetBahamaLbl(): Text[30]
     begin
         exit(BahamaLbl);
     end;
 
-    procedure GetAcapulcoLbl(): Text[250]
+    procedure GetAcapulcoLbl(): Text[30]
     begin
         exit(AcapulcoLbl);
     end;
 
-    procedure GetEspressoLbl(): Text[250]
+    procedure GetEspressoLbl(): Text[30]
     begin
         exit(EspressoLbl);
     end;
 
-    procedure GetPlatinumLbl(): Text[250]
+    procedure GetPlatinumLbl(): Text[30]
     begin
         exit(PlatinumLbl);
     end;
 
-    procedure GetGraphiteLbl(): Text[250]
+    procedure GetGraphiteLbl(): Text[30]
     begin
         exit(GraphiteLbl);
     end;
 
-    procedure GetCandyLbl(): Text[250]
+    procedure GetCandyLbl(): Text[30]
     begin
         exit(CandyLbl);
     end;
 
-    procedure GetTerraLbl(): Text[250]
+    procedure GetTerraLbl(): Text[30]
     begin
         exit(TerraLbl);
     end;
 
-    procedure GetLilacSecondLbl(): Text[250]
+    procedure GetLilacSecondLbl(): Text[30]
     begin
         exit(LilacSecondLbl);
     end;
 
-    procedure GetPinkSecondLbl(): Text[250]
+    procedure GetPinkSecondLbl(): Text[30]
     begin
         exit(PinkSecondLbl);
     end;
 
-    procedure GetSandLbl(): Text[250]
+    procedure GetSandLbl(): Text[30]
     begin
         exit(SandLbl);
     end;
 
-    procedure GetMochaLbl(): Text[250]
+    procedure GetMochaLbl(): Text[30]
     begin
         exit(MochaLbl);
     end;
 
-    procedure GetCashmereLbl(): Text[250]
+    procedure GetCashmereLbl(): Text[30]
     begin
         exit(CashmereLbl);
     end;
 
-    procedure GetNavySecondLbl(): Text[250]
+    procedure GetNavySecondLbl(): Text[30]
     begin
         exit(NavySecondLbl);
     end;
 
-    procedure GetBlueSecondLbl(): Text[250]
+    procedure GetBlueSecondLbl(): Text[30]
     begin
         exit(BlueSecondLbl);
     end;
 
-    procedure GetRedThirdLbl(): Text[250]
+    procedure GetRedThirdLbl(): Text[30]
     begin
         exit(RedThirdLbl);
     end;
@@ -642,143 +630,143 @@ codeunit 5594500 "Inventory Label Colours"
         exit(WithoutColorInformationLbl);
     end;
 
-    procedure GetPeaGreenLbl(): Text[250]
+    procedure GetPeaGreenLbl(): Text[30]
     begin
         exit(PeaGreenLbl);
     end;
 
-    procedure GetLightGreenLbl(): Text[250]
+    procedure GetLightGreenLbl(): Text[30]
     begin
         exit(LightGreenLbl);
     end;
 
-    procedure GetWineRedLbl(): Text[250]
+    procedure GetWineRedLbl(): Text[30]
     begin
         exit(WineRedLbl);
     end;
 
-    procedure GetSkyBlueLbl(): Text[250]
+    procedure GetSkyBlueLbl(): Text[30]
     begin
         exit(SkyBlueLbl);
     end;
 
-    procedure GetCocoaLbl(): Text[250]
+    procedure GetCocoaLbl(): Text[30]
     begin
         exit(CocoaLbl);
     end;
 
-    procedure GetPetrolLbl(): Text[250]
+    procedure GetPetrolLbl(): Text[30]
     begin
         exit(PetrolLbl);
     end;
 
     // Finish / Special Colour Getters
-    procedure GetDarkBrownLbl(): Text[250]
+    procedure GetDarkBrownLbl(): Text[30]
     begin
         exit(DarkBrownLbl);
     end;
 
-    procedure GetMerlotLbl(): Text[250]
+    procedure GetMerlotLbl(): Text[30]
     begin
         exit(MerlotLbl);
     end;
 
-    procedure GetForestLbl(): Text[250]
+    procedure GetForestLbl(): Text[30]
     begin
         exit(ForestLbl);
     end;
 
-    procedure GetFigeroaLbl(): Text[250]
+    procedure GetFigeroaLbl(): Text[30]
     begin
         exit(FigeroaLbl);
     end;
 
-    procedure GetTealLbl(): Text[250]
+    procedure GetTealLbl(): Text[30]
     begin
         exit(TealLbl);
     end;
 
-    procedure GetMustardLbl(): Text[250]
+    procedure GetMustardLbl(): Text[30]
     begin
         exit(MustardLbl);
     end;
 
-    procedure GetDarkForestLbl(): Text[250]
+    procedure GetDarkForestLbl(): Text[30]
     begin
         exit(DarkForestLbl);
     end;
 
-    procedure GetMellowFigLbl(): Text[250]
+    procedure GetMellowFigLbl(): Text[30]
     begin
         exit(MellowFigLbl);
     end;
 
-    procedure GetBlueTealLbl(): Text[250]
+    procedure GetBlueTealLbl(): Text[30]
     begin
         exit(BlueTealLbl);
     end;
 
-    procedure GetSoftMustardLbl(): Text[250]
+    procedure GetSoftMustardLbl(): Text[30]
     begin
         exit(SoftMustardLbl);
     end;
 
-    procedure GetBlackWhiteLbl(): Text[250]
+    procedure GetBlackWhiteLbl(): Text[30]
     begin
         exit(BlackWhiteLbl);
     end;
 
-    procedure GetStonedLbl(): Text[250]
+    procedure GetStonedLbl(): Text[30]
     begin
         exit(StonedLbl);
     end;
 
-    procedure GetDarkStonedLbl(): Text[250]
+    procedure GetDarkStonedLbl(): Text[30]
     begin
         exit(DarkStonedLbl);
     end;
 
-    procedure GetBleachedLbl(): Text[250]
+    procedure GetBleachedLbl(): Text[30]
     begin
         exit(BleachedLbl);
     end;
 
-    procedure GetUsedLbl(): Text[250]
+    procedure GetUsedLbl(): Text[30]
     begin
         exit(UsedLbl);
     end;
 
-    procedure GetOriginalLbl(): Text[250]
+    procedure GetOriginalLbl(): Text[30]
     begin
         exit(OriginalLbl);
     end;
 
-    procedure GetBlueBlackLbl(): Text[250]
+    procedure GetBlueBlackLbl(): Text[30]
     begin
         exit(BlueBlackLbl);
     end;
 
-    procedure GetBlackStonedLbl(): Text[250]
+    procedure GetBlackStonedLbl(): Text[30]
     begin
         exit(BlackStonedLbl);
     end;
 
-    procedure GetSilverLbl(): Text[250]
+    procedure GetSilverLbl(): Text[30]
     begin
         exit(SilverLbl);
     end;
 
-    procedure GetDarkStoneLbl(): Text[250]
+    procedure GetDarkStoneLbl(): Text[30]
     begin
         exit(DarkStoneLbl);
     end;
 
-    procedure GetKhakiLbl(): Text[250]
+    procedure GetKhakiLbl(): Text[30]
     begin
         exit(KhakiLbl);
     end;
 
-    procedure GetEmptyLbl(): Text[250]
+    procedure GetEmptyLbl(): Text[30]
     begin
         exit(EmptyLbl);
     end;

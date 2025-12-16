@@ -341,8 +341,8 @@ codeunit 5594417 "Create Item Category Size Run"
         if BETFNItemCategorySizeRun.Get(ItemCatCode, SizeRun) then
             exit;
         BETFNItemCategorySizeRun.Init();
-        BETFNItemCategorySizeRun."Item Category Code" := ItemCatCode;
-        BETFNItemCategorySizeRun."Size Run" := SizeRun;
+        BETFNItemCategorySizeRun.Validate("Item Category Code", ItemCatCode);
+        BETFNItemCategorySizeRun.Validate("Size Run", SizeRun);
         BETFNItemCategorySizeRun.Insert();
     end;
 }

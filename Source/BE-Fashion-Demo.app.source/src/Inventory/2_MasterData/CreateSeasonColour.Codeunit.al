@@ -63,6 +63,7 @@ codeunit 5594418 "Create Season Colour"
         CreateItemShirtZenithWithColourNavyForSeasonSpringSummerInYear2024();
         CreateItemShirtZenithWithColourRedForSeasonSpringSummerInYear2024();
         CreateItemShirtZenithWithColourBeigeForSeasonAutumnWinterInYear2023();
+        CreateItemTshirtZenith6WithColourGreyForSeasonSpringSummerInYear2024();
         CreateItemPantsPaninoRhapsodyWithColourWhiteForSeasonAutumnWinterInYear2024();
         CreateItemPantsPaninoRhapsodyWithColourBeigeForSeasonAutumnWinterInYear2024();
         CreateItemPantsPaninoRhapsodyWithColourGreenForSeasonAutumnWinterInYear2024();

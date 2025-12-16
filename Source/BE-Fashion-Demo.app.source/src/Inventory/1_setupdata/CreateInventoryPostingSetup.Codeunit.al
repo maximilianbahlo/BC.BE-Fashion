@@ -17,6 +17,7 @@ codeunit 5240921 "Create Inventory Posting Setup"
     var
         LocLbl: Codeunit "Inventory Label Mgmt";
 
+
     trigger OnRun()
     begin
         CreateInventoryPostingGroups();
@@ -29,8 +30,8 @@ codeunit 5240921 "Create Inventory Posting Setup"
         if InventoryPostingGroup.Get(InvPostGroupCode) then
             exit;
         InventoryPostingGroup.Init();
-        InventoryPostingGroup.Code := InvPostGroupCode;
-        InventoryPostingGroup.Description := Description;
+        InventoryPostingGroup.Validate(Code, InvPostGroupCode);
+        InventoryPostingGroup.Validate(Description, Description);
         InventoryPostingGroup.Insert(true);
     end;
 
@@ -51,16 +52,16 @@ codeunit 5240921 "Create Inventory Posting Setup"
     begin
         if not InventoryPostingSetup.Get(LocationCode, InventoryPostingGroupCode) then begin
             InventoryPostingSetup.Init();
-            InventoryPostingSetup."Location Code" := LocationCode;
-            InventoryPostingSetup."Invt. Posting Group Code" := InventoryPostingGroupCode;
+            InventoryPostingSetup."Location Code" := LocationCode; // no validate, cause Location is not created yet
+            InventoryPostingSetup.Validate("Invt. Posting Group Code", InventoryPostingGroupCode);
             InventoryPostingSetup.Validate("Inventory Account", InventoryAcc);
             InventoryPostingSetup.Validate("Inventory Account (Interim)", InventoryAccInterim);
-            InventoryPostingSetup."WIP Account" := WIPAcc;
-            InventoryPostingSetup."Material Variance Account" := MatVarAcc;
-            InventoryPostingSetup."Capacity Variance Account" := CapVarAcc;
-            InventoryPostingSetup."Subcontracted Variance Account" := SubVarAcc;
-            InventoryPostingSetup."Cap. Overhead Variance Account" := CapOverVarAcc;
-            InventoryPostingSetup."Mfg. Overhead Variance Account" := MfgOverVarAcc;
+            InventoryPostingSetup."WIP Account" := WIPAcc; // no validate, we don't create WIP Account at any time
+            InventoryPostingSetup."Material Variance Account" := MatVarAcc; // no validate, we don't create Material Variance Account at any time
+            InventoryPostingSetup."Capacity Variance Account" := CapVarAcc; // no validate, we don't create Capacity Variance Account at any time
+            InventoryPostingSetup."Subcontracted Variance Account" := SubVarAcc; // no validate, we don't create Subcontracted Variance Account at any time
+            InventoryPostingSetup."Cap. Overhead Variance Account" := CapOverVarAcc; // no validate, we don't create Cap. Overhead Variance Account at any time
+            InventoryPostingSetup."Mfg. Overhead Variance Account" := MfgOverVarAcc; // no validate, we don't create Mfg. Overhead Variance Account at any time
             InventoryPostingSetup.Insert();
         end;
     end;
@@ -69,14 +70,6 @@ codeunit 5240921 "Create Inventory Posting Setup"
     var
         InventoryPostingSetup: Record "Inventory Posting Setup";
     begin
-        // Später entfernen
-        // Clear(InventoryPostingSetup);
-        // CreateInvtPostingSetup(InventoryPostingSetup, '', '1', '3982', '3985', '7050', '5090', '5091', '5092', '5093', '5094');
-        // Clear(InventoryPostingSetup);
-        // CreateInvtPostingSetup(InventoryPostingSetup, '', '2', '3982', '3985', '7050', '5090', '5091', '5092', '5093', '5094');
-        // Clear(InventoryPostingSetup);
-        // CreateInvtPostingSetup(InventoryPostingSetup, '', '3', '3982', '3985', '7050', '5090', '5091', '5092', '5093', '5094');
-
         Clear(InventoryPostingSetup);
         CreateInvtPostingSetup(InventoryPostingSetup, LocLbl.GetLoc01Tok(), '1', '3982', '3985', '7050', '5090', '5091', '5092', '5093', '5094');
         Clear(InventoryPostingSetup);
@@ -270,18 +263,18 @@ codeunit 5240921 "Create Inventory Posting Setup"
             exit;
 
         ItemJournalTemplate.Init();
-        ItemJournalTemplate.Name := 'ITEM';
-        ItemJournalTemplate.Description := 'Item';
+        ItemJournalTemplate.Validate(Name, 'ITEM');
+        ItemJournalTemplate.Validate(Description, 'Item');
         ItemJournalTemplate.Insert(true);
 
         if ItemJournalBatch.Get('ITEM', 'DEFAULT') then
             exit;
 
         ItemJournalBatch.Init();
-        ItemJournalBatch."Journal Template Name" := 'ITEM';
+        ItemJournalBatch.Validate("Journal Template Name", 'ITEM');
         ItemJournalBatch.SetupNewBatch();
-        ItemJournalBatch.Name := 'DEFAULT';
-        ItemJournalBatch.Description := 'Default';
+        ItemJournalBatch.Validate(Name, 'DEFAULT');
+        ItemJournalBatch.Validate(Description, 'Default');
         ItemJournalBatch.Insert(true);
     end;
 }

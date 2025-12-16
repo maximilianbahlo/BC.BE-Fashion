@@ -12,14 +12,14 @@ codeunit 5240934 "Update FN Setup 4 Pricing"
 
     trigger OnRun()
     begin
-        UpdateFNSetup()
+        UpdateFNSetup();
     end;
 
     procedure UpdateFNSetup()
     begin
         BETFNFashionSetupGlobal.Get();
-        BETFNFashionSetupGlobal."Retail Price Group" := PriceLabels.GetRetailTok();
-        BETFNFashionSetupGlobal."Whole Sale Price List" := PriceLabels.GetPriceListTok();
+        BETFNFashionSetupGlobal."Retail Price Group" := PriceLabels.GetRetailLbl(); //no validate, Customer Pricegroup not created yet
+        BETFNFashionSetupGlobal.Validate("Whole Sale Price List", PriceLabels.GetPriceListLbl());
         BETFNFashionSetupGlobal.Modify();
     end;
 }

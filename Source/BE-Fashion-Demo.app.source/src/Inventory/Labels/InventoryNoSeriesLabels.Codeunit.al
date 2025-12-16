@@ -63,8 +63,9 @@ codeunit 5240929 "Inventory No Series Labels"
         // NO SERIES CODES (SPECIAL)
         // ========================================
         FNArticleLbl: Label 'FN-ARTICLE';
-        InventurLbl: Label 'INVENTUR';
-        InventurPlusLbl: Label 'INVENTUR+';
+        InventoryorderLbl: Label 'PHYS-INV';
+        PostedInventoryOrderLbl: Label 'PHYS-INV+';
+        ARTICLE1Lbl: Label 'ARTICLE1';
 
         // ========================================
         // DESCRIPTIONS - WOMEN'S FASHION
@@ -363,14 +364,19 @@ codeunit 5240929 "Inventory No Series Labels"
         exit(FNArticleLbl);
     end;
 
-    procedure GetInventurLbl(): Code[20]
+    procedure GetInventoryLbl(): Code[20]
     begin
-        exit(InventurLbl);
+        exit(InventoryorderLbl);
     end;
 
-    procedure GetInventurPlusLbl(): Code[20]
+    procedure GetPostedInventoryPlusLbl(): Code[20]
     begin
-        exit(InventurPlusLbl);
+        exit(PostedInventoryOrderLbl);
+    end;
+
+    procedure GetARTICLE1(): Code[20]
+    begin
+        exit(ARTICLE1Lbl)
     end;
 
     // ========================================

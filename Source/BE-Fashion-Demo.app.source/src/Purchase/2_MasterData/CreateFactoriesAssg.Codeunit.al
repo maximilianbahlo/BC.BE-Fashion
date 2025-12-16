@@ -67,8 +67,8 @@ codeunit 5240890 "Create Factories Assg."
         BETFNFactoriesAssigned.Init();
         BETFNFactoriesAssigned.Validate("Vendor No.", VendorNo);
         BETFNFactoriesAssigned.Validate("Factory No.", FactoryNo);
-        BETFNFactoriesAssigned.Default := Default;
-        BETFNFactoriesAssigned.Certified := Certified;
+        BETFNFactoriesAssigned.Validate(Default, Default);
+        BETFNFactoriesAssigned.Validate(Certified, Certified);
         BETFNFactoriesAssigned.Insert(true);
     end;
 

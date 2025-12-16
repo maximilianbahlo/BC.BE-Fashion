@@ -119,27 +119,27 @@ codeunit 5240947 "Create Agent"
     begin
         if not BETFNAgent.Get(AgentCode) then begin
             BETFNAgent.Init();
-            BETFNAgent.Code := AgentCode;
+            BETFNAgent.Validate(Code, AgentCode);
 
             if CommissionCode = '' then
                 BETFNAgent.Validate("Commission %", CommissionPctg)
             else
                 BETFNAgent.Validate("Commission Code", CommissionCode);
 
-            BETFNAgent.Description := Description;
-            BETFNAgent."Accounting Type" := AccountingType;
-            BETFNAgent."Assigned No." := AssignedNo;
-            BETFNAgent."G/L Account Commission" := AccountCommission;
+            BETFNAgent.Validate(Description, Description);
+            BETFNAgent.Validate("Accounting Type", AccountingType);
+            BETFNAgent.Validate("Assigned No.", AssignedNo);
+            BETFNAgent.Validate("G/L Account Commission", AccountCommission);
             BETFNAgent.Insert(true);
         end;
     end;
 
-    local procedure AssignAgents(var BETFNAgentsAssigned: Record "BET FN Agents Assigned"; MainAgentCodeCode: Code[20]; SubAgentCodeCode: Code[20])
+    local procedure AssignAgents(var BETFNAgentsAssigned: Record "BET FN Agents Assigned"; MainAgentCode: Code[20]; SubAgentCode: Code[20])
     begin
-        if not BETFNAgentsAssigned.Get(MainAgentCodeCode, SubAgentCodeCode) then begin
+        if not BETFNAgentsAssigned.Get(MainAgentCode, SubAgentCode) then begin
             BETFNAgentsAssigned.Init();
-            BETFNAgentsAssigned."Main Agent No." := MainAgentCodeCode;
-            BETFNAgentsAssigned.Validate("Sub Agent No.", SubAgentCodeCode);
+            BETFNAgentsAssigned.Validate("Main Agent No.", MainAgentCode);
+            BETFNAgentsAssigned.Validate("Sub Agent No.", SubAgentCode);
             BETFNAgentsAssigned.Insert(true);
         end;
     end;

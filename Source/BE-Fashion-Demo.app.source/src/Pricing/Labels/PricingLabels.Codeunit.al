@@ -10,74 +10,74 @@ codeunit 5240937 "Pricing Labels"
         // ========================================
         // CURRENCY CODES
         // ========================================
-        CHFTok: Label 'CHF', MaxLength = 10, Locked = true;
+        CHFTok: Label 'CHF', Locked = true;
 
         // ========================================
         // CUSTOMER PRICE GROUP CODES
         // ========================================
-        OnlineShopATTok: Label 'OS_AT', MaxLength = 10, Locked = true;
-        OnlineShopCHTok: Label 'OS_CH', MaxLength = 10, Locked = true;
-        OnlineShopDETok: Label 'OS_DE', MaxLength = 10, Locked = true;
-        OutletATTok: Label 'OUTLET_AT', MaxLength = 10, Locked = true;
-        OutletCHTok: Label 'OUTLET_CH', MaxLength = 10, Locked = true;
-        OutletDETok: Label 'OUTLET_DE', MaxLength = 10, Locked = true;
-        RetailATTok: Label 'RETAIL_AT', MaxLength = 10, Locked = true;
-        RetailCHTok: Label 'RETAIL_CH', MaxLength = 10, Locked = true;
-        RetailDETok: Label 'RETAIL_DE', MaxLength = 10, Locked = true;
-        RetailTok: Label 'RETAIL', MaxLength = 10, Locked = true;
-        WholesaleATTok: Label 'WS-AT', MaxLength = 10, Locked = true;
-        WholesaleCHTok: Label 'WS-CH', MaxLength = 10, Locked = true;
-        WholesaleGBTok: Label 'WS-GB', MaxLength = 10, Locked = true;
-        WholesaleTok: Label 'WS', MaxLength = 10, Locked = true;
+        OnlineShopATTok: Label 'OS_AT', Locked = true;
+        OnlineShopCHTok: Label 'OS_CH', Locked = true;
+        OnlineShopDETok: Label 'OS_DE', Locked = true;
+        OutletATTok: Label 'OUTLET_AT', Locked = true;
+        OutletCHTok: Label 'OUTLET_CH', Locked = true;
+        OutletDETok: Label 'OUTLET_DE', Locked = true;
+        RetailATTok: Label 'RETAIL_AT', Locked = true;
+        RetailCHTok: Label 'RETAIL_CH', Locked = true;
+        RetailDETok: Label 'RETAIL_DE', Locked = true;
+        RetailLbl: Label 'RETAIL';
+        WholesaleATTok: Label 'WS-AT', Locked = true;
+        WholesaleCHTok: Label 'WS-CH', Locked = true;
+        WholesaleGBTok: Label 'WS-GB', Locked = true;
+        WholesaleTok: Label 'WS', Locked = true;
 
         // ========================================
         // CUSTOMER PRICE GROUP DESCRIPTIONS
         // ========================================
-        OnlineShopAustriaLbl: Label 'Online Shop Austria', MaxLength = 100;
-        OnlineShopGermanyLbl: Label 'Online Shop Germany ', MaxLength = 100;
-        OnlineShopSwitzerlandLbl: Label 'Online Shop Switzerland', MaxLength = 100;
-        OutletATLbl: Label 'Outlet AT', MaxLength = 100;
-        OutletCHLbl: Label 'Outlet CH', MaxLength = 100;
-        OutletDELbl: Label ' Outlet DE', MaxLength = 100;
-        RetailATLbl: Label 'Retail AT', MaxLength = 100;
-        RetailCHLbl: Label 'Retail CH', MaxLength = 100;
-        RetailDELbl: Label 'Retail DE', MaxLength = 100;
-        RetailDiscLbl: Label 'Retail', MaxLength = 100;
-        RetailTradeGermanyLbl: Label 'Retail Trade Germany', MaxLength = 100;
-        WholesaleAustriaLbl: Label 'Wholesale Austria', MaxLength = 100;
-        WholesaleGermanyLbl: Label 'Wholesale Germany', MaxLength = 100;
-        WholesaleGreatBritainLbl: Label 'Wholesale Great Britain', MaxLength = 100;
-        WholesaleSwitzerlandLbl: Label 'Wholesale Switzerland', MaxLength = 100;
+        OnlineShopAustriaLbl: Label 'Online Shop Austria';
+        OnlineShopGermanyLbl: Label 'Online Shop Germany ';
+        OnlineShopSwitzerlandLbl: Label 'Online Shop Switzerland';
+        OutletATLbl: Label 'Outlet AT';
+        OutletCHLbl: Label 'Outlet CH';
+        OutletDELbl: Label ' Outlet DE';
+        RetailATLbl: Label 'Retail AT';
+        RetailCHLbl: Label 'Retail CH';
+        RetailDELbl: Label 'Retail DE';
+        RetailDiscLbl: Label 'Retail';
+        RetailTradeGermanyLbl: Label 'Retail Trade Germany';
+        WholesaleAustriaLbl: Label 'Wholesale Austria';
+        WholesaleGermanyLbl: Label 'Wholesale Germany';
+        WholesaleGreatBritainLbl: Label 'Wholesale Great Britain';
+        WholesaleSwitzerlandLbl: Label 'Wholesale Switzerland';
 
         // ========================================
         // PRICE CLASSIFICATION CODES
         // ========================================
-        PriceClass1Tok: Label '1', MaxLength = 10, Locked = true;
-        PriceClass2Tok: Label '2', MaxLength = 10, Locked = true;
-        PriceClass3Tok: Label '3', MaxLength = 10, Locked = true;
-        PriceClass4Tok: Label '4', MaxLength = 10, Locked = true;
-        PriceClass5Tok: Label '5', MaxLength = 10, Locked = true;
-        PriceListTok: Label 'PRICELIST', MaxLength = 20, Locked = true;
+        PriceClass1Tok: Label '1', Locked = true;
+        PriceClass2Tok: Label '2', Locked = true;
+        PriceClass3Tok: Label '3', Locked = true;
+        PriceClass4Tok: Label '4', Locked = true;
+        PriceClass5Tok: Label '5', Locked = true;
+        PriceListLbl: Label 'PRICELIST';
 
         // ========================================
         // PRICE CLASSIFICATION DESCRIPTIONS
         // ========================================
-        PriceRange0To50Lbl: Label '0-50', MaxLength = 30;
-        PriceRange0To200Lbl: Label '0-200', MaxLength = 30;
-        PriceRange0To300Lbl: Label '0-300', MaxLength = 30;
-        PriceRange0To600Lbl: Label '0-600', MaxLength = 30;
-        PriceRange0To1500Lbl: Label '0-1500', MaxLength = 30;
+        PriceRange0To50Lbl: Label '0-50';
+        PriceRange0To200Lbl: Label '0-200';
+        PriceRange0To300Lbl: Label '0-300';
+        PriceRange0To600Lbl: Label '0-600';
+        PriceRange0To1500Lbl: Label '0-1500';
 
         // ========================================
         // ROUNDED PRICE CODES
         // ========================================
-        EURTok: Label 'EUR', MaxLength = 10, Locked = true;
+        EURTok: Label 'EUR', Locked = true;
 
         // ========================================
         // ROUNDED PRICE DESCRIPTIONS
         // ========================================
-        EuroLbl: Label 'Euro', MaxLength = 30;
-        SwissFrancLbl: Label 'Swiss franc', MaxLength = 30;
+        EuroLbl: Label 'Euro';
+        SwissFrancLbl: Label 'Swiss franc';
 
     // ========================================
     // GETTERS: CURRENCY CODES
@@ -122,9 +122,9 @@ codeunit 5240937 "Pricing Labels"
         exit(OutletDETok);
     end;
 
-    procedure GetRetailTok(): Code[10]
+    procedure GetRetailLbl(): Code[10]
     begin
-        exit(RetailTok);
+        exit(RetailLbl);
     end;
 
     procedure GetRetailATTok(): Code[10]
@@ -162,9 +162,9 @@ codeunit 5240937 "Pricing Labels"
         exit(WholesaleGBTok);
     end;
 
-    procedure GetPriceListTok(): Code[20]
+    procedure GetPriceListLbl(): Code[20]
     begin
-        exit(PriceListTok);
+        exit(PriceListLbl);
     end;
 
     // ========================================
@@ -206,17 +206,17 @@ codeunit 5240937 "Pricing Labels"
         exit(RetailTradeGermanyLbl);
     end;
 
-    procedure GetRetailATLbl(): Text[100]
+    procedure GetRetailATLbl(): Code[10]
     begin
         exit(RetailATLbl);
     end;
 
-    procedure GetRetailCHLbl(): Text[100]
+    procedure GetRetailCHLbl(): Code[10]
     begin
         exit(RetailCHLbl);
     end;
 
-    procedure GetRetailDELbl(): Text[100]
+    procedure GetRetailDELbl(): Code[10]
     begin
         exit(RetailDELbl);
     end;

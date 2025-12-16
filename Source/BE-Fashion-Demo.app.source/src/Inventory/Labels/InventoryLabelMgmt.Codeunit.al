@@ -42,9 +42,6 @@ codeunit 5594499 "Inventory Label Mgmt"
         OutletDELbl: Label 'OUTLET_DE';
         QAWarehouseLbl: Label 'QA-WH';
         RawMaterialWarehouseLbl: Label 'RAW-MAT-WH';
-        RetailATLbl: Label 'RETAIL_AT';
-        RetailDELbl: Label 'RETAIL_DE';
-        RetailLbl: Label 'Retail';
         ReturnsWarehouseLbl: Label 'RETURN-WH';
         SampleWarehouseBinManagedLbl: Label 'SampleWarehouseBinManaged';
         SampleWarehouseFloatingGoodsLbl: Label 'SampleWarehouseFloatingGoods';
@@ -443,13 +440,11 @@ codeunit 5594499 "Inventory Label Mgmt"
         LightGreenLbl: Label 'LightGreen';
         LingeriBodiceLbl: Label 'LingeriBodice';
         LiningLbl: Label 'Lining';
-        LooseTok: Label 'Loose';
         MailLbl: Label 'Mail';
         MellowFigLbl: Label 'MellowFig';
         MerlotLbl: Label 'Merlot';
         MeterLbl: Label 'Meter';
         MochaLbl: Label 'Mocha';
-        ModernTok: Label 'Modern';
         MystikasLbl: Label 'Mystikas';
         MytikasLbl: Label 'Mytikas';
         NectarLbl: Label 'Nectar';
@@ -672,21 +667,6 @@ codeunit 5594499 "Inventory Label Mgmt"
     procedure GetRawMaterialWarehouseLbl(): Text[50]
     begin
         exit(RawMaterialWarehouseLbl);
-    end;
-
-    procedure GetRetailATLbl(): Code[10]
-    begin
-        exit(RetailATLbl);
-    end;
-
-    procedure GetRetailDELbl(): Code[10]
-    begin
-        exit(RetailDELbl);
-    end;
-
-    procedure GetRetailLbl(): Code[10]
-    begin
-        exit(RetailLbl);
     end;
 
     procedure GetReturnsWarehouseLbl(): Text[50]
@@ -2587,11 +2567,6 @@ codeunit 5594499 "Inventory Label Mgmt"
         exit(LiningLbl);
     end;
 
-    procedure GetLooseTok(): Code[20]
-    begin
-        exit(LooseTok);
-    end;
-
     procedure GetMailLbl(): Code[10]
     begin
         exit(MailLbl);
@@ -2615,11 +2590,6 @@ codeunit 5594499 "Inventory Label Mgmt"
     procedure GetMochaLbl(): Code[10]
     begin
         exit(MochaLbl);
-    end;
-
-    procedure GetModernTok(): Code[10]
-    begin
-        exit(ModernTok);
     end;
 
     procedure GetMystikasLbl(): Text[30]

@@ -489,12 +489,12 @@ codeunit 5594420 "Create Fashion Document"
         if BETFNFashionDocTypAssgd.Get(TableNo, AttachmentTypeCode) then
             exit;
         BETFNFashionDocTypAssgd.Init();
-        BETFNFashionDocTypAssgd."Source Table" := TableNo;
+        BETFNFashionDocTypAssgd.Validate("Source Table", TableNo);
         BETFNFashionDocTypAssgd.Validate("Attachment Type", AttachmentTypeCode);
         BETFNFashionDocTypAssgd.Validate("Storage Type Ex", StorageType);
-        BETFNFashionDocTypAssgd."Az Storage Account" := AzStorageAccount;
-        BETFNFashionDocTypAssgd."Az Storage Container" := AzStorageContainer;
-        BETFNFashionDocTypAssgd."Az Storage Directory" := AzStorageDirectory;
+        BETFNFashionDocTypAssgd.Validate("Az Storage Account", AzStorageAccount);
+        BETFNFashionDocTypAssgd.Validate("Az Storage Container", AzStorageContainer);
+        BETFNFashionDocTypAssgd.Validate("Az Storage Directory", AzStorageDirectory);
         BETFNFashionDocTypAssgd.Insert(true);
     end;
 

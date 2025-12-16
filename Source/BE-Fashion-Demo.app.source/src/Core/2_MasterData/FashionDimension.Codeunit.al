@@ -123,6 +123,12 @@ codeunit 5240907 "Fashion Dimension"
     var
         DemoToolHelper: Codeunit "Demo Tool Helper";
     begin
+        CreateComfortFitDimension();
+        CreateLooseFitDimension();
+        CreateModernFitDimension();
+        CreateRegularFitPantsDimension();
+        CreateSlimFitPantsDimension();
+
         if DemoToolHelper.IsDataCreationTypeMinimal() then
             exit;
 
@@ -138,15 +144,10 @@ codeunit 5240907 "Fashion Dimension"
         CreateLongSleeveDimension();
         CreateWithoutSleevesDimension();
         CreateFitDimension();
-        CreateComfortFitDimension();
-        CreateLooseFitDimension();
-        CreateModernFitDimension();
         CreateRegularFitDimension();
         CreateSlimFitDimension();
         CreatePantsShapeDimension();
-        CreateRegularFitPantsDimension();
         CreateStraightFitDimension();
-        CreateSlimFitPantsDimension();
         CreateBootcutDimension();
         CreateHighWaistDimension();
         CreateLowWaistDimension();
@@ -453,13 +454,13 @@ codeunit 5240907 "Fashion Dimension"
     procedure UpdateFashionSetup()
     begin
         if BETFNFashionSetup.Get() then begin
-            BETFNFashionSetup.FDim1 := CollarShapeTok;
-            BETFNFashionSetup.FDim2 := SleeveLengthTok;
-            BETFNFashionSetup.FDim3 := FitTok;
-            BETFNFashionSetup.FDim4 := PantsShapeTok;
-            BETFNFashionSetup.FDim5 := HeelHeightTok;
-            BETFNFashionSetup.FDim6 := SolesTok;
-            BETFNFashionSetup.FDim7 := LiningTok;
+            BETFNFashionSetup.Validate(FDim1, CollarShapeTok);
+            BETFNFashionSetup.Validate(FDim2, SleeveLengthTok);
+            BETFNFashionSetup.Validate(FDim3, FitTok);
+            BETFNFashionSetup.Validate(FDim4, PantsShapeTok);
+            BETFNFashionSetup.Validate(FDim5, HeelHeightTok);
+            BETFNFashionSetup.Validate(FDim6, SolesTok);
+            BETFNFashionSetup.Validate(FDim7, LiningTok);
             BETFNFashionSetup.Modify();
         end;
     end;
@@ -469,9 +470,9 @@ codeunit 5240907 "Fashion Dimension"
         if not BETFNFashionDimensions.Get(FNDimCode) then begin
             BETFNFashionDimensions.Init();
             BETFNFashionDimensions.Validate(Code, FNDimCode);
-            BETFNFashionDimensions.Name := FNDimName;
-            BETFNFashionDimensions."Code Caption" := FNDimCodeCaption;
-            BETFNFashionDimensions."Filter Caption" := FNDimFilterCaption;
+            BETFNFashionDimensions.Validate(Name, FNDimName);
+            BETFNFashionDimensions.Validate("Code Caption", FNDimCodeCaption);
+            BETFNFashionDimensions.Validate("Filter Caption", FNDimFilterCaption);
             BETFNFashionDimensions.Insert(true);
         end;
     end;
@@ -491,51 +492,51 @@ codeunit 5240907 "Fashion Dimension"
             1:
                 if not BETFNFashionDimension1.Get(FNDimCode) then begin
                     BETFNFashionDimension1.Init();
-                    BETFNFashionDimension1.Code := FNDimCode;
-                    BETFNFashionDimension1.Description := FNDimDesc;
+                    BETFNFashionDimension1.Validate(Code, FNDimCode);
+                    BETFNFashionDimension1.Validate(Description, FNDimDesc);
                     BETFNFashionDimension1.Insert(true);
                 end;
             2:
 
                 if not BETFNFashionDimension2.Get(FNDimCode) then begin
                     BETFNFashionDimension2.Init();
-                    BETFNFashionDimension2.Code := FNDimCode;
-                    BETFNFashionDimension2.Description := FNDimDesc;
+                    BETFNFashionDimension2.Validate(Code, FNDimCode);
+                    BETFNFashionDimension2.Validate(Description, FNDimDesc);
                     BETFNFashionDimension2.Insert(true);
                 end;
             3:
                 if not BETFNFashionDimension3.Get(FNDimCode) then begin
                     BETFNFashionDimension3.Init();
-                    BETFNFashionDimension3.Code := FNDimCode;
-                    BETFNFashionDimension3.Description := FNDimDesc;
+                    BETFNFashionDimension3.Validate(Code, FNDimCode);
+                    BETFNFashionDimension3.Validate(Description, FNDimDesc);
                     BETFNFashionDimension3.Insert(true);
                 end;
             4:
                 if not BETFNFashionDimension4.Get(FNDimCode) then begin
                     BETFNFashionDimension4.Init();
-                    BETFNFashionDimension4.Code := FNDimCode;
-                    BETFNFashionDimension4.Description := FNDimDesc;
+                    BETFNFashionDimension4.Validate(Code, FNDimCode);
+                    BETFNFashionDimension4.Validate(Description, FNDimDesc);
                     BETFNFashionDimension4.Insert(true);
                 end;
             5:
                 if not BETFNFashionDimension5.Get(FNDimCode) then begin
                     BETFNFashionDimension5.Init();
-                    BETFNFashionDimension5.Code := FNDimCode;
-                    BETFNFashionDimension5.Description := FNDimDesc;
+                    BETFNFashionDimension5.Validate(Code, FNDimCode);
+                    BETFNFashionDimension5.Validate(Description, FNDimDesc);
                     BETFNFashionDimension5.Insert(true);
                 end;
             6:
                 if not BETFNFashionDimension6.Get(FNDimCode) then begin
                     BETFNFashionDimension6.Init();
-                    BETFNFashionDimension6.Code := FNDimCode;
-                    BETFNFashionDimension6.Description := FNDimDesc;
+                    BETFNFashionDimension6.Validate(Code, FNDimCode);
+                    BETFNFashionDimension6.Validate(Description, FNDimDesc);
                     BETFNFashionDimension6.Insert(true);
                 end;
             7:
                 if not BETFNFashionDimension7.Get(FNDimCode) then begin
                     BETFNFashionDimension7.Init();
-                    BETFNFashionDimension7.Code := FNDimCode;
-                    BETFNFashionDimension7.Description := FNDimDesc;
+                    BETFNFashionDimension7.Validate(Code, FNDimCode);
+                    BETFNFashionDimension7.Validate(Description, FNDimDesc);
                     BETFNFashionDimension7.Insert(true);
                 end;
         end;

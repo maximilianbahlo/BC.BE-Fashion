@@ -10,7 +10,6 @@ codeunit 5594436 "Purchase Setup Steps"
     begin
         EnableSkipManualWhseEventTest();
         EnableOverReceiptWithoutWhseRec();
-        SetNonGrossSalesPriceNecessary();
     end;
 
     local procedure EnableSkipManualWhseEventTest()
@@ -19,7 +18,7 @@ codeunit 5594436 "Purchase Setup Steps"
     begin
         if not BETFNFashionSetup.Get() then
             exit;
-        BETFNFashionSetup."Skip manual whse event test" := true;
+        BETFNFashionSetup.Validate("Skip manual whse event test", true);
         BETFNFashionSetup.Modify();
     end;
 
@@ -31,15 +30,5 @@ codeunit 5594436 "Purchase Setup Steps"
             exit;
         BETFNFashionSetup.Validate("Allow O.-Rec. without Wh. Rec.", true);
         BETFNFashionSetup.Modify();
-    end;
-
-    local procedure SetNonGrossSalesPriceNecessary()
-    var
-        FashionSetup: Record "BET FN Fashion Setup";
-    begin
-        if FashionSetup.Get() then begin
-            FashionSetup."Non Gross Sales Price necess." := true;
-            FashionSetup.Modify(true);
-        end;
     end;
 }

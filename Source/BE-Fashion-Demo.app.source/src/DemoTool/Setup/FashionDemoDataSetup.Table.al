@@ -37,11 +37,4 @@ table 5594404 "Fashion Demo Data Setup"
             Clustered = true;
         }
     }
-    var
-        XRETAILTxt: Label 'RETAIL';
-
-    procedure RetailCode(): Code[10]
-    begin
-        exit(XRETAILTxt);
-    end;
 }

@@ -100,16 +100,16 @@ codeunit 5240949 "Create Cust Block Rsn"
             exit;
 
         BETFNCustomerBlockReason.Init();
-        BETFNCustomerBlockReason.Code := Code;
-        BETFNCustomerBlockReason.Description := Description;
+        BETFNCustomerBlockReason.Validate(Code, Code);
+        BETFNCustomerBlockReason.Validate(Description, Description);
         if Default then
-            BETFNCustomerBlockReason.Default := Default;
+            BETFNCustomerBlockReason.Validate(Default, Default);
         if BlockOrder then
-            BETFNCustomerBlockReason."Block Order" := BlockOrder;
+            BETFNCustomerBlockReason.Validate("Block Order", BlockOrder);
         if BlockAllocation then
-            BETFNCustomerBlockReason."Block Allocation" := BlockAllocation;
+            BETFNCustomerBlockReason.Validate("Block Allocation", BlockAllocation);
         if BlockShipment then
-            BETFNCustomerBlockReason."Block Shipment" := BlockShipment;
+            BETFNCustomerBlockReason.Validate("Block Shipment", BlockShipment);
         BETFNCustomerBlockReason.CalcFields("No. of Customers");
         BETFNCustomerBlockReason.Insert(true);
     end;

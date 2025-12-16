@@ -73,10 +73,10 @@ codeunit 5240892 "Create Suppl. Condition"
         if BETFNSupplierCondition.Get(Type, SourceNo, Code) then
             exit;
         BETFNSupplierCondition.Init();
-        BETFNSupplierCondition.Type := Type;
-        BETFNSupplierCondition."Source No." := SourceNo;
-        BETFNSupplierCondition.Code := Code;
-        BETFNSupplierCondition.Description := Description;
+        BETFNSupplierCondition.Validate(Type, Type);
+        BETFNSupplierCondition.Validate("Source No.", SourceNo);
+        BETFNSupplierCondition.Validate(Code, Code);
+        BETFNSupplierCondition.Validate(Description, Description);
         BETFNSupplierCondition.Validate("Payment Terms Code", PaymentTermsCode);
         BETFNSupplierCondition.Validate(Season, Season);
         BETFNSupplierCondition.Validate("Reducing Type", ReducingType);
@@ -88,7 +88,7 @@ codeunit 5240892 "Create Suppl. Condition"
         BETFNSupplierCondition.Validate("Valuta Days", ValutaDays);
         BETFNSupplierCondition.Validate("Fixed Due Date", FixedDueDate);
         BETFNSupplierCondition.Validate("Whole Reduce %", WholeReduce);
-        BETFNSupplierCondition."Vendor Labelling" := VendorLabelling;
+        BETFNSupplierCondition.Validate("Vendor Labelling", VendorLabelling);
         BETFNSupplierCondition.Insert(true);
     end;
 }

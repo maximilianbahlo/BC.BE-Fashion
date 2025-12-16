@@ -6,15 +6,6 @@ codeunit 5240954 "Sales Labels"
     SingleInstance = true;
 
     var
-        // ========================================
-        // ACCOUNT CODES
-        // ========================================
-        Account8508Tok: Label '8508', Locked = true;
-        Account10001Tok: Label '10001', Locked = true;
-        Account10200Tok: Label '10200', Locked = true;
-        Account10300Tok: Label '10300', Locked = true;
-        Account20001Tok: Label '20001', Locked = true;
-        Account90000Tok: Label '90000', Locked = true;
 
         // ========================================
         // AGENT CODES
@@ -121,41 +112,6 @@ codeunit 5240954 "Sales Labels"
         // ========================================
         ShipToAddr01Tok: Label '01', Locked = true;
         ShipToAddr1Tok: Label '1', Locked = true;
-
-
-    // ========================================
-    // GETTERS: ACCOUNT CODES
-    // ========================================
-
-    procedure GetAccount8508Tok(): Code[20]
-    begin
-        exit(Account8508Tok);
-    end;
-
-    procedure GetAccount10001Tok(): Code[20]
-    begin
-        exit(Account10001Tok);
-    end;
-
-    procedure GetAccount10200Tok(): Code[20]
-    begin
-        exit(Account10200Tok);
-    end;
-
-    procedure GetAccount10300Tok(): Code[20]
-    begin
-        exit(Account10300Tok);
-    end;
-
-    procedure GetAccount20001Tok(): Code[20]
-    begin
-        exit(Account20001Tok);
-    end;
-
-    procedure GetAccount90000Tok(): Code[20]
-    begin
-        exit(Account90000Tok);
-    end;
 
     // ========================================
     // GETTERS: AGENT CODES

@@ -20373,11 +20373,11 @@ codeunit 5594424 "Create Item Variant"
         ItemVariant.Validate("Item No.", ItemNo);
         ItemVariant.Validate("BET FN Size Run", SizeRun);
         ItemVariant.Validate("BET FN Size", Size);
-        ItemVariant."BET FN Sequence Size" := SequenceSize;
+        ItemVariant.Validate("BET FN Sequence Size", SequenceSize);
         ItemVariant.Validate("BET FN Colour", Colour);
-        ItemVariant."BET FN Statistic Colour Code" := StatisticColorCode;
-        ItemVariant."BET FN Sequence" := Sequence;
-        ItemVariant.Description := ItemGlobal.Description;
+        ItemVariant.Validate("BET FN Statistic Colour Code", StatisticColorCode);
+        ItemVariant.Validate("BET FN Sequence", Sequence);
+        ItemVariant.Validate("Description", ItemGlobal.Description);
         ItemVariant.Insert(true);
     end;
 }

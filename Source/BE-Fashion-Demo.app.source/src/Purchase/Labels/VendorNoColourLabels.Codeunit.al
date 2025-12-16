@@ -46,24 +46,6 @@ codeunit 5240964 "Vendor No/Colour Labels"
         VendorNo70036Tok: Label '70036', Locked = true;
         VendorNo70048Tok: Label '70048', Locked = true;
         VendorNo70049Tok: Label '70049', Locked = true;
-        VendorNo70069Tok: Label '70069', Locked = true;
-        VendorNo70074Tok: Label '70074', Locked = true;
-        VendorNo70075Tok: Label '70075', Locked = true;
-        VendorNo70076Tok: Label '70076', Locked = true;
-        VendorNo70077Tok: Label '70077', Locked = true;
-        VendorNo70078Tok: Label '70078', Locked = true;
-        VendorNo70079Tok: Label '70079', Locked = true;
-        VendorNo70080Tok: Label '70080', Locked = true;
-        VendorNo70081Tok: Label '70081', Locked = true;
-        VendorNo70082Tok: Label '70082', Locked = true;
-        VendorNo70083Tok: Label '70083', Locked = true;
-        VendorNo70084Tok: Label '70084', Locked = true;
-        VendorNo70085Tok: Label '70085', Locked = true;
-        VendorNo70086Tok: Label '70086', Locked = true;
-        VendorNo70087Tok: Label '70087', Locked = true;
-        VendorNo70088Tok: Label '70088', Locked = true;
-        VendorNo70089Tok: Label '70089', Locked = true;
-        VendorNo70090Tok: Label '70090', Locked = true;
         VendorNo70100Tok: Label '70100', Locked = true;
         VendorNo70102Tok: Label '70102', Locked = true;
         VendorNo70200Tok: Label '70200', Locked = true;
@@ -364,7 +346,6 @@ codeunit 5240964 "Vendor No/Colour Labels"
         VendorItemSH001234Tok: Label 'VendorItemSH001234';
         VendorItemTESTMTH123Tok: Label 'VendorItemTESTMTH123';
         VendorItemTESTMTH234Tok: Label 'VendorItemTESTMTH234';
-        VendorItemTESTMTH345Tok: Label 'VendorItemTESTMTH345';
         VendorItemTEST99Tok: Label 'VendorItemTEST99';
         VendorItemTESTTHKTok: Label 'VendorItemTESTTHK';
         VendorItemTFD1507311Tok: Label 'VendorItemTFD1507311';
@@ -537,96 +518,6 @@ codeunit 5240964 "Vendor No/Colour Labels"
     procedure GetVendorNo70049Tok(): Code[20]
     begin
         exit(VendorNo70049Tok);
-    end;
-
-    procedure GetVendorNo70069Tok(): Code[20]
-    begin
-        exit(VendorNo70069Tok);
-    end;
-
-    procedure GetVendorNo70074Tok(): Code[20]
-    begin
-        exit(VendorNo70074Tok);
-    end;
-
-    procedure GetVendorNo70075Tok(): Code[20]
-    begin
-        exit(VendorNo70075Tok);
-    end;
-
-    procedure GetVendorNo70076Tok(): Code[20]
-    begin
-        exit(VendorNo70076Tok);
-    end;
-
-    procedure GetVendorNo70077Tok(): Code[20]
-    begin
-        exit(VendorNo70077Tok);
-    end;
-
-    procedure GetVendorNo70078Tok(): Code[20]
-    begin
-        exit(VendorNo70078Tok);
-    end;
-
-    procedure GetVendorNo70079Tok(): Code[20]
-    begin
-        exit(VendorNo70079Tok);
-    end;
-
-    procedure GetVendorNo70080Tok(): Code[20]
-    begin
-        exit(VendorNo70080Tok);
-    end;
-
-    procedure GetVendorNo70081Tok(): Code[20]
-    begin
-        exit(VendorNo70081Tok);
-    end;
-
-    procedure GetVendorNo70082Tok(): Code[20]
-    begin
-        exit(VendorNo70082Tok);
-    end;
-
-    procedure GetVendorNo70083Tok(): Code[20]
-    begin
-        exit(VendorNo70083Tok);
-    end;
-
-    procedure GetVendorNo70084Tok(): Code[20]
-    begin
-        exit(VendorNo70084Tok);
-    end;
-
-    procedure GetVendorNo70085Tok(): Code[20]
-    begin
-        exit(VendorNo70085Tok);
-    end;
-
-    procedure GetVendorNo70086Tok(): Code[20]
-    begin
-        exit(VendorNo70086Tok);
-    end;
-
-    procedure GetVendorNo70087Tok(): Code[20]
-    begin
-        exit(VendorNo70087Tok);
-    end;
-
-    procedure GetVendorNo70088Tok(): Code[20]
-    begin
-        exit(VendorNo70088Tok);
-    end;
-
-    procedure GetVendorNo70089Tok(): Code[20]
-    begin
-        exit(VendorNo70089Tok);
-    end;
-
-    procedure GetVendorNo70090Tok(): Code[20]
-    begin
-        exit(VendorNo70090Tok);
     end;
 
     procedure GetVendorNo70200Tok(): Code[20]
@@ -2017,11 +1908,6 @@ codeunit 5240964 "Vendor No/Colour Labels"
     procedure GetVendorItemTESTMTH234Tok(): Code[20]
     begin
         exit(VendorItemTESTMTH234Tok);
-    end;
-
-    procedure GetVendorItemTESTMTH345Tok(): Code[20]
-    begin
-        exit(VendorItemTESTMTH345Tok);
     end;
 
     procedure GetVendorItemPU764217842187Tok(): Text[30]

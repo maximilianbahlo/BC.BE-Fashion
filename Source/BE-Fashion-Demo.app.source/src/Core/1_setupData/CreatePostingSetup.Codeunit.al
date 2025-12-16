@@ -36,9 +36,10 @@ codeunit 5240899 "Create Posting Setup"
     begin
         // update Fashion Setup
         BETFNFashionSetup.Get();
-        BETFNFashionSetup."PostWithemptGen.Bus.PosGr.allo" := true;
-        BETFNFashionSetup."Non Gross Sales Price necess." := true;
-        BETFNFashionSetup.PostWithEmptVATBusPosGrAllowed := true;
+        BETFNFashionSetup.Validate("PostWithemptGen.Bus.PosGr.allo", true);
+        BETFNFashionSetup.Validate("Non Gross Sales Price necess.", true);
+        BETFNFashionSetup.Validate(PostWithEmptVATBusPosGrAllowed, true);
+        BETFNFashionSetup.Validate("Single Ident Allowed", true);
         BETFNFashionSetup.Modify();
     end;
 
@@ -92,8 +93,8 @@ codeunit 5240899 "Create Posting Setup"
     [EventSubscriber(ObjectType::Table, Database::"BET FN Fashion Setup", OnAfterInsertEvent, '', false, false)]
     local procedure OnAfterInsertFashionSetup(var Rec: Record "BET FN Fashion Setup"; RunTrigger: Boolean)
     begin
-        Rec."Non Gross Sales Price necess." := true; //So Cronus runs through, while initializing demo data
-        Rec.PostWithEmptVATBusPosGrAllowed := true;
+        Rec.Validate("Non Gross Sales Price necess.", true); //So Cronus runs through, while initializing demo data
+        Rec.Validate(PostWithEmptVATBusPosGrAllowed, true);
         Rec.Modify();
     end;
 }

@@ -996,9 +996,9 @@ codeunit 5240963 "Create Rounded Price"
             exit;
         BETFNRoundedPricesHeader.Init();
         BETFNRoundedPricesHeader.Validate(Code, RoundedPriceCode);
-        BETFNRoundedPricesHeader.Description := RoundedPriceDescription;
-        BETFNRoundedPricesHeader.Date := RoundedPriceDate;
-        BETFNRoundedPricesHeader."Currency Code" := RoundedPriceCurrencyCode;
+        BETFNRoundedPricesHeader.Validate(Description, RoundedPriceDescription);
+        BETFNRoundedPricesHeader.Validate(Date, RoundedPriceDate);
+        BETFNRoundedPricesHeader.Validate("Currency Code", RoundedPriceCurrencyCode);
         BETFNRoundedPricesHeader.Insert(true);
     end;
 
@@ -1007,10 +1007,10 @@ codeunit 5240963 "Create Rounded Price"
         if BETFNRoundedPricesLine.Get(RoundedPriceCode, RoundedPriceLineNo) then
             exit;
         BETFNRoundedPricesLine.Init();
-        BETFNRoundedPricesLine."Rounded Price Code" := RoundedPriceCode;
-        BETFNRoundedPricesLine."Line No." := RoundedPriceLineNo;
-        BETFNRoundedPricesLine."Price To" := RoundedPriceTo;
-        BETFNRoundedPricesLine."Price On Label" := RoundedPriceOnLabel;
+        BETFNRoundedPricesLine.Validate("Rounded Price Code", RoundedPriceCode);
+        BETFNRoundedPricesLine.Validate("Line No.", RoundedPriceLineNo);
+        BETFNRoundedPricesLine.Validate("Price To", RoundedPriceTo);
+        BETFNRoundedPricesLine.Validate("Price On Label", RoundedPriceOnLabel);
         BETFNRoundedPricesLine.Insert(true);
     end;
 }

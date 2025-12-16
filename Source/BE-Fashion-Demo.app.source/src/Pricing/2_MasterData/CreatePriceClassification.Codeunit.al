@@ -275,8 +275,8 @@ codeunit 5240936 "Create Price Classification"
         if BETFNPriceClassification.Get(PriceClassCode) then
             exit;
         BETFNPriceClassification.Init();
-        BETFNPriceClassification.Code := PriceClassCode;
-        BETFNPriceClassification.Description := PriceClassDesc;
+        BETFNPriceClassification.Validate(Code, PriceClassCode);
+        BETFNPriceClassification.Validate(Description, PriceClassDesc);
         BETFNPriceClassification.Insert(true);
     end;
 
@@ -285,11 +285,11 @@ codeunit 5240936 "Create Price Classification"
         if BETFNPriceClassRngs.Get(PriceClassCode, PriceClassArea) then
             exit;
         BETFNPriceClassRngs.Init();
-        BETFNPriceClassRngs."Price Class Code" := PriceClassCode;
-        BETFNPriceClassRngs."Area" := PriceClassArea;
-        BETFNPriceClassRngs."From Price" := FromPrice;
-        BETFNPriceClassRngs."To Price" := ToPrice;
-        BETFNPriceClassRngs."Price Class Range Sign" := Enum::"BET FN Price Class Rngs Sign".FromInteger(PriceClassSign);
+        BETFNPriceClassRngs.Validate("Price Class Code", PriceClassCode);
+        BETFNPriceClassRngs.Validate("Area", PriceClassArea);
+        BETFNPriceClassRngs.Validate("From Price", FromPrice);
+        BETFNPriceClassRngs.Validate("To Price", ToPrice);
+        BETFNPriceClassRngs.Validate("Price Class Range Sign", Enum::"BET FN Price Class Rngs Sign".FromInteger(PriceClassSign));
         BETFNPriceClassRngs.Insert(true);
     end;
 }

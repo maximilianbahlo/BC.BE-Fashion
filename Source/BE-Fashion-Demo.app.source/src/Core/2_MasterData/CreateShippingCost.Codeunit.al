@@ -378,19 +378,19 @@ codeunit 5240905 "Create Shipping Cost"
         if BETFNShippingCost.Get(TypeOfCalculation, ShippingAgentCode, ShippingAgentServiceCode, ShippingUnit, CountryCode, "Weightto/Volumeto/No.ofShUnit", CurrencyCode) then
             exit;
         BETFNShippingCost.Init();
-        BETFNShippingCost."Type of Calculation" := TypeOfCalculation;
-        BETFNShippingCost."Shipping Agent Code" := ShippingAgentCode;
+        BETFNShippingCost.Validate("Type of Calculation", TypeOfCalculation);
+        BETFNShippingCost.Validate("Shipping Agent Code", ShippingAgentCode);
         if ShippingAgentServiceCode <> '' then
-            BETFNShippingCost."Shipping Agent Service Code" := ShippingAgentServiceCode;
+            BETFNShippingCost.Validate("Shipping Agent Service Code", ShippingAgentServiceCode);
         if ShippingUnit <> '' then
             BETFNShippingCost.Validate("Shipping Unit", ShippingUnit);
-        BETFNShippingCost."Country Code" := CountryCode;
-        BETFNShippingCost."Weightto/Volumeto/No.ofShUnit" := "Weightto/Volumeto/No.ofShUnit";
+        BETFNShippingCost.Validate("Country Code", CountryCode);
+        BETFNShippingCost.Validate("Weightto/Volumeto/No.ofShUnit", "Weightto/Volumeto/No.ofShUnit");
         if CurrencyCode <> '' then
-            BETFNShippingCost."Currency Code" := CurrencyCode;
-        BETFNShippingCost.Costs := Costs;
-        BETFNShippingCost.Description := Description;
-        BETFNShippingCost."Inland/Abroad" := "Inland/Abroad";
+            BETFNShippingCost.Validate("Currency Code", CurrencyCode);
+        BETFNShippingCost.Validate(Costs, Costs);
+        BETFNShippingCost.Validate(Description, Description);
+        BETFNShippingCost.Validate("Inland/Abroad", "Inland/Abroad");
         BETFNShippingCost.Insert(true);
     end;
 

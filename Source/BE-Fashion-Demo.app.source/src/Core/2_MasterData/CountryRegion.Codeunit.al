@@ -11,7 +11,6 @@ codeunit 5240900 "Country/Region"
         CountryRegionGlobal: Record "Country/Region";
         CountryRegionLabels: Codeunit "Country/Region Labels";
 
-
     trigger OnRun()
     var
         DemoToolHelper: Codeunit "Demo Tool Helper";
