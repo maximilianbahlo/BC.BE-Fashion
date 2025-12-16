@@ -159,6 +159,7 @@ page 5407677 "BET FN MDE Free Take"
     trigger OnOpenPage()
     begin
         TempBETFNMDEProcess."Location Code" := BETFNMDEGeneralMgtGlobal.GetUserLocation();
+        BETFNMDEFreeMovementMgt.InitMDEProcessForFreeTake(TempBETFNMDEProcess);
     end;
 
     protected var
