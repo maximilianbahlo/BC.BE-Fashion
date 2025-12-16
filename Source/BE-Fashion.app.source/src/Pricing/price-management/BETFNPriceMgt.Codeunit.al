@@ -1727,9 +1727,9 @@ codeunit 5079252 "BET FN Price Mgt"
         end;
 
         case Selection of
-            0:
+            0, 1:
                 exit;
-            1:
+            2:
                 // If the user selects Active Location then all Price Mgts (and their respective Items) for that Location will be Completed/Open
                 begin
                     BETFNPriceNotifBuffer.SetRange("Location Code", BETFNPriceNotifBuffer."Location Code");
@@ -1743,7 +1743,7 @@ codeunit 5079252 "BET FN Price Mgt"
                     end;
                     BETFNPriceNotifBuffer.Reset();
                 end;
-            2:
+            3:
                 // If the user selects Active Price Management then all Items for that PM will be Completed/Open
                 begin
                     if Complete then begin
@@ -1767,7 +1767,7 @@ codeunit 5079252 "BET FN Price Mgt"
                     end;
                     BETFNPriceNotifBuffer.Reset();
                 end;
-            3:
+            4:
                 // If the user selects Active Item then just that Item will be Completed/Open
                 begin
                     if Complete then begin
