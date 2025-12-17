@@ -1810,6 +1810,16 @@ codeunit 5079403 "BET FN Purchase Line Functions"
             CalcLeadTime_FN(PurchaseLine_PT, PurchaseLine_PT.FieldNo(PurchaseLine_PT."Lead Time Calculation"));
     end;
 
+    procedure CheckCreateItemVisibility(var CreateItemVisible: Boolean)
+    var
+        FashionSetup: Record "BET FN Fashion Setup";
+    begin
+        if FashionSetup.Get() then
+            CreateItemVisible := FashionSetup."Create Item f. Vendor Item No."
+        else
+            CreateItemVisible := false;
+    end;
+
     [Obsolete('#34214 Pending removal - Combined InitRecord_FN + InitHeaderDefaults_FN')]
     [IntegrationEvent(false, false)]
     local procedure OnAfterInitRecord_FN(var PurchaseLine_PT: Record "Purchase Line"; PurchHeader_PT: Record "Purchase Header")

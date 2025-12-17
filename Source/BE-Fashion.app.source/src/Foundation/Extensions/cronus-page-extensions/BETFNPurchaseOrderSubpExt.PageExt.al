@@ -98,7 +98,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
             {
                 ApplicationArea = All;
                 ToolTip = 'Specifies the Vendor Item No.';
-                Visible = false;
+                Visible = CreateItemVisible;
                 trigger OnValidate()
                 begin
                     CurrPage.SaveRecord();
@@ -371,6 +371,27 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
             }
         }
 
+        addafter("BET FN Item Fast Entry")
+        {
+            action("BET FN Create Item")
+            {
+                ApplicationArea = All;
+                Caption = 'Create Item';
+                ToolTip = 'Create Item from Purchase Line. Required fields are Vendor Item No., Item Category, Size Run, Colour, Season, Description, Unit Cost. Additional fields may also be required depending on setup and vendor settings';
+                ShortcutKey = 'Alt+I';
+                Image = NewItemNonStock;
+                Visible = CreateItemVisible;
+                Enabled = (Rec.Type = Rec.Type::Item) and (Rec."No." = '');
+                trigger OnAction()
+                begin
+                    // [licensing]
+                    BETFNLicenseCheckMgt.CheckLicense();
+
+                    BETFNCreateItem();
+                end;
+            }
+        }
+
         addafter("Item Tracking Lines")
         {
             action("BET FN DocCommissionLines")
@@ -513,21 +534,6 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
 
         addlast("F&unctions")
         {
-            action("BET FN Create Item")
-            {
-                ApplicationArea = All;
-                Caption = 'Create Item';
-                ToolTip = 'Create Item';
-                ShortcutKey = 'Alt+I';
-                Image = NewItemNonStock;
-                trigger OnAction()
-                begin
-                    // [licensing]
-                    BETFNLicenseCheckMgt.CheckLicense();
-
-                    BETFNCreateItem();
-                end;
-            }
             action("BET FN Matrix Prefacing")
             {
                 ApplicationArea = All;
@@ -609,10 +615,14 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
         SourceRef: RecordRef;
         BETFNShowVendorColours: Boolean;
         UseCancelEntries: Boolean;
+        CreateItemVisible: Boolean;
 
     trigger OnOpenPage()
+    var
+        BETFNPurchaseLineFunctions: Codeunit "BET FN Purchase Line Functions";
     begin
-        UseCancelEntries := BETFNFeatureKeyMgt.IsCancelEntryEnabled()
+        UseCancelEntries := BETFNFeatureKeyMgt.IsCancelEntryEnabled();
+        BETFNPurchaseLineFunctions.CheckCreateItemVisibility(CreateItemVisible);
     end;
 
     /// <summary>
