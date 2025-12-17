@@ -723,6 +723,8 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         if INDESADVHeader_PT."Document created" then
             Error(WHSReceiptDocumentHasBeenCreatedErr, INDESADVHeader_PT."No.");
 
+        this.OnProcessInDesadv_OnBeforeCompressInDesadvLine(INDESADVHeader_PT);
+
         //Komprimieren der IN DESADV Zeilen
         CompressInDESADVLine(INDESADVHeader_PT, TempINDESADVLine_LTT);
 
@@ -1674,6 +1676,11 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnCheckINDESADVLine_OnBeforeItemReferenceLookup(var BETFNINDESADVHeader: Record "BET FN IN DESADV Header"; var BETFNINDESADVLine: Record "BET FN IN DESADV Line"; var ItemReference: Record "Item Reference"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnProcessInDesadv_OnBeforeCompressInDesadvLine(var BETFNINDESADVHeader: Record "BET FN IN DESADV Header")
     begin
     end;
 }

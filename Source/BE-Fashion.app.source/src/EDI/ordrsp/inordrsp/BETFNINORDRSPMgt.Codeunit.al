@@ -719,6 +719,8 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
             exit(false);
         end;
 
+        this.OnProcessInOrdrsp_OnBeforeCompressInOrdrspLine(INORDRSPHeader_PT);
+
         //ggf. IN ORDRSP Line komprimieren
         TempINORDRSPLine_LTT.Reset();
         TempINORDRSPLine_LTT.DeleteAll();
@@ -1334,6 +1336,11 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnCheckINORDRSPLine_OnBeforeItemReferenceLookup(var BETFNINORDRSPHeader: Record "BET FN IN ORDRSP Header"; var BETFNINORDRSPLine: Record "BET FN IN ORDRSP Line"; var ItemReference: Record "Item Reference"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnProcessInOrdrsp_OnBeforeCompressInOrdrspLine(var BETFNINORDRSPHeader: Record "BET FN IN ORDRSP Header")
     begin
     end;
 }
