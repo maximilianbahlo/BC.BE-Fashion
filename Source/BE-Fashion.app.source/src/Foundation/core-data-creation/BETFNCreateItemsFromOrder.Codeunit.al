@@ -61,7 +61,6 @@ codeunit 5079300 "BET FN Create Items From Order"
     /// <param name="PurchaseLine"></param>
     procedure CreateItemFromOrderLine(var PurchaseLine: Record "Purchase Line")
     var
-        ItemCategory: Record "Item Category";
         Item: Record Item;
         BETFNRetailActionAssigned: Record "BET FN Retail Action Assigned";
         BETFNPurchaseLineFunctions: Codeunit "BET FN Purchase Line Functions";
@@ -87,7 +86,6 @@ codeunit 5079300 "BET FN Create Items From Order"
         this.GetFashionSetup();
 
         this.TestPurchLineFields(PurchaseLine, SkipOptional);
-        ItemCategory.Get(PurchaseLine."Item Category Code");
 
         this.OnBeforeAssignNewItemNo(PurchaseLine, IsHandled, this.NewNoItemNo);
 
@@ -113,7 +111,11 @@ codeunit 5079300 "BET FN Create Items From Order"
                 Item.Validate("Global Dimension 2 Code", PurchaseLine."Shortcut Dimension 2 Code");
             end;
 
-            this.FashionDimensionTransferPurchaseLineToItem(PurchaseLine, Item);
+            OnBeforeModifyNewItem(Item, PurchaseLine);
+
+            Item.Modify();
+
+            OnAfterModifyNewItem(Item, PurchaseLine);
         end;
 
 
@@ -617,29 +619,6 @@ codeunit 5079300 "BET FN Create Items From Order"
 #pragma warning restore AL0432 // Remove
         OnBeforeInsertNewItemFromOrdLine(Item, PurchaseLine);
         Item.Insert(true);
-    end;
-
-    /// <summary>
-    /// Tranfer of the fashion dimensions from the purchase line to the item.
-    /// </summary>
-    /// <param name="Item"></param>
-    /// <param name="PurchaseLine"></param>
-    local procedure FashionDimensionTransferPurchaseLineToItem(var PurchaseLine: Record "Purchase Line"; var Item: Record Item)
-    begin
-        Item."BET FN FDim1" := PurchaseLine."BET FN FDim1";
-        Item."BET FN FDim2" := PurchaseLine."BET FN FDim2";
-        Item."BET FN FDim3" := PurchaseLine."BET FN FDim3";
-        Item."BET FN FDim4" := PurchaseLine."BET FN FDim4";
-        Item."BET FN FDim5" := PurchaseLine."BET FN FDim5";
-        Item."BET FN FDim6" := PurchaseLine."BET FN FDim6";
-        Item."BET FN FDim7" := PurchaseLine."BET FN FDim7";
-        Item."BET FN FDim8" := PurchaseLine."BET FN FDim8";
-        Item."BET FN FDim9" := PurchaseLine."BET FN FDim9";
-        Item."BET FN FDim10" := PurchaseLine."BET FN FDim10";
-
-        OnBeforeModifyNewItem(Item, PurchaseLine);
-        Item.Modify();
-        OnAfterModifyNewItem(Item, PurchaseLine);
     end;
 
     /// <summary>
