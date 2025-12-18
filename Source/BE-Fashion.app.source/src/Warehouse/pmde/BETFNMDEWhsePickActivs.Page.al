@@ -5,7 +5,10 @@
 page 5407689 "BET FN MDE Whse Pick Activs"
 {
     Caption = 'Warehouse Pick';
+    DataCaptionExpression = DataCapExLbl;
     Editable = false;
+    DeleteAllowed = false;
+    InsertAllowed = false;
     SourceTable = "BET FN MDE Cue";
     UsageCategory = None;
     ApplicationArea = All;
@@ -158,5 +161,6 @@ page 5407689 "BET FN MDE Whse Pick Activs"
     var
         MDEPickWhseMgt_GC: Codeunit "BET FN MDE Pick Whse Mgt";
         LocationCode_G: Code[10];
+        DataCapExLbl: Label 'Pick Activities';
 }
 

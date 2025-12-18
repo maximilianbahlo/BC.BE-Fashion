@@ -414,9 +414,19 @@ page 5407679 "BET FN MDE Pick Whse Activity"
         // UpdateXpansionControls();
     end;
 
+    procedure CallClearPutBox()
+    begin
+        ClearPutBox();
+    end;
+
     local procedure ClearPutBox()
     begin
         CurrPage.BETFNScanField.Value('');
+    end;
+
+    procedure CallPlaySound(BETFNAudioType: Enum "BET ADD AudioType"; Message_P: Text)
+    begin
+        PlaySound(BETFNAudioType, Message_P);
     end;
 
     local procedure PlaySound(BETFNAudioType: Enum "BET ADD AudioType"; Message_P: Text)

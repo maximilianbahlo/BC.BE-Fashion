@@ -657,9 +657,12 @@ page 5232545 "BET FN Item Availability Mtx"
         end;
     end;
 
+    protected var
+        TempWholeSaleAvailability_GTT: Record "BET FN Whole Sale Availability" temporary;
+
     var
         FashionSetup_GT: Record "BET FN Fashion Setup";
-        TempWholeSaleAvailability_GTT: Record "BET FN Whole Sale Availability" temporary;
+
         AvailabilityCalcMgt_GC: Codeunit "BET FN Availability Calc Mgt";
         FieldAttention1_G: Boolean;
         FieldAttention2_G: Boolean;

@@ -144,6 +144,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
         end;
 
         InitMDEProcessFromPick(TempBETFNMDEProcess, WarehouseActivityHeader, WarehouseActivityLine."Whse. Document No.");
+        exit(true);
     end;
 
     /// <summary>

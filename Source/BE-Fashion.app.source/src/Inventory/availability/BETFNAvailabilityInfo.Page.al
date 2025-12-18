@@ -411,8 +411,10 @@ page 5079314 "BET FN Availability Info"
         TempAvailMatrixLineShow_GTT.Copy(Rec, true);
     end;
 
-    var
+    protected var
         TempAvailabilityMatrixLine_GTT: Record "BET FN Availability Matrix Ln" temporary;
+
+    var
         TempAvailMatrixLineShow_GTT: Record "BET FN Availability Matrix Ln" temporary;
         AvailabilityCalcMgt_GC: Codeunit "BET FN Availability Calc Mgt";
         FieldVisible2_G: Boolean;
