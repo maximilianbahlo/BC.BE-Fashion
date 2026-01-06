@@ -105,6 +105,7 @@ codeunit 5079459 "BET FN EDI Mgt"
         BETFNEDIStorage.ArchiveFile(FullFileName);
     end;
 
+    [ErrorBehavior(ErrorBehavior::Collect)]
     procedure ArchiveEDIFile(var FullFileName: Text[2048])
     var
         BETFNEDIStorage: Interface "BET FN EDI Storage";

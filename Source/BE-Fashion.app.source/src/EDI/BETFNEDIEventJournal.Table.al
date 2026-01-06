@@ -51,6 +51,7 @@ table 5079487 "BET FN EDI Event Journal"
         field(6; "Has Error"; Boolean)
         {
             Caption = 'Has Error';
+            ToolTip = 'Specifies if there was an error ocurring during file import or export.';
         }
         field(10; "Event Type"; Option)
         {
@@ -62,7 +63,7 @@ table 5079487 "BET FN EDI Event Journal"
             ObsoleteReason = '#37711 Pending - replaced by "EventType"';
             ObsoleteTag = '25.5';
         }
-        field(100; "EventType"; Enum "BET FN EDI Event Type")
+        field(100; EventType; Enum "BET FN EDI Event Type")
         {
             Caption = 'Event Type';
             ToolTip = 'Specifies the Event Type.';

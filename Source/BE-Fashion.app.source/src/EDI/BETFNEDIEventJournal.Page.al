@@ -103,7 +103,10 @@ page 5079499 "BET FN EDI Event Journal"
                     ObsoleteReason = '#37396 Pending - refactor: replaced by "ErrorText"';
                     ObsoleteTag = '25.5';
                 }
-                field("ErrorText"; Rec.ErrorText)
+                field("Has Error"; Rec."Has Error")
+                {
+                }
+                field(ErrorText; Rec.ErrorText)
                 {
                 }
                 field("Document Type"; Rec."Document Type")

@@ -64,6 +64,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         TextInFieldIsNotValidErr: Label 'Text in Field %1 is not valid', Comment = '%1';
         HideDialog: Boolean;
 
+    [ErrorBehavior(ErrorBehavior::Collect)]
     procedure ImportFromFile2(FileName_P: Text[2048])
     var
         BETFNEDIEventJournal: Record "BET FN EDI Event Journal";
@@ -88,6 +89,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         PreviousRecordKey: Text[6];
         RecordKey: Text[6];
         Line: Text;
+        Error: ErrorInfo;
     begin
         BETFNEDISetup.Get();
         if BETFNEDISetup.Separator = '' then
@@ -282,13 +284,18 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
             exit;
         end;
 
-        Commit();
-
+        //Commit(); - no commit here, when error in archiving -> IN SLSRPT will be imported and processed twice or more.
         BETFNEDIMgt.ArchiveEDIFile(FileName_P);
-        BETFNINPRICATHeader."File Name (Archive)" := FileName_P;
-        BETFNINPRICATHeader.Modify();
-
-        this.ProcessInPricat(BETFNINPRICATHeader, true, true);
+        // Check if unintendet errors occurred during archiving (Archive container not available, login error e.g.)
+        if HasCollectedErrors then begin
+            System.GetCollectedErrors(true).Get(1, Error);
+            Error(Error.Message); // Rollback Everything, Event Journal Entry will be created in ImportSingleEDIFile
+        end else begin
+            Commit(); // save importet data after Archiving
+            BETFNINPRICATHeader."File Name (Archive)" := FileName_P;
+            BETFNINPRICATHeader.Modify();
+            this.ProcessInPricat(BETFNINPRICATHeader, true, true);
+        end;
     end;
 
     procedure BatchCheckInPricat(var INPRICATHeader_PT: Record "BET FN IN PRICAT Header")

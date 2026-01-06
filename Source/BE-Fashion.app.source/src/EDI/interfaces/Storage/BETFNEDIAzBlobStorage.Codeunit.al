@@ -42,20 +42,23 @@
 
         //TODO Needed better solution to handle umlauts in file names
         // In ArchiveFilename Umlauts are no problem, maybe because ABSBlobClient points to the Archive Location.
-        FullFileNameForCopyBLOB := ConvertUmlautsForURL(ABSBlobClient, FullFileName);
+        FullFileNameForCopyBLOB := this.ConvertUmlautsForURL(ABSBlobClient, FullFileName);
         ABSOperationResponse := ABSBlobClient.CopyBlob(ArchiveFileName, FullFileNameForCopyBLOB);
 
         if not ABSOperationResponse.IsSuccessful() then
-            Error(ABSOperationResponse.GetError());
+            Error(ErrorInfo.Create(ABSOperationResponse.GetError(), true))
         // delete import file
-        this.DeconstructURI(FullFileName, StorageAccount, StorageContainer, Blob);
-        ABSBlobClient2 := this.GetImportStorageContainerClient();
-        ABSOperationResponse2 := ABSBlobClient2.DeleteBlob(Blob);
-        if not ABSOperationResponse2.IsSuccessful() then
-            Error(ABSOperationResponse2.GetError());
+        else begin
+            // Datei nicht löschen, wenn nicht archiviert werden konnte
+            this.DeconstructURI(FullFileName, StorageAccount, StorageContainer, Blob);
+            ABSBlobClient2 := this.GetImportStorageContainerClient();
+            ABSOperationResponse2 := ABSBlobClient2.DeleteBlob(Blob);
+            if not ABSOperationResponse2.IsSuccessful() then
+                Error(ErrorInfo.Create(ABSOperationResponse.GetError(), true));
 
-        this.GetImportArchiveStorageContainer(StorageAccount, StorageContainer);
-        FullFileName := CopyStr(CreateURI(StorageAccount, StorageContainer, ArchiveFileName), 1, MaxStrLen(FullFileName));
+            this.GetImportArchiveStorageContainer(StorageAccount, StorageContainer);
+            FullFileName := CopyStr(CreateURI(StorageAccount, StorageContainer, ArchiveFileName), 1, MaxStrLen(FullFileName));
+        end;
     end;
 
     /// <summary>

@@ -44,6 +44,7 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
     var
         HideDialog_G: Boolean;
 
+    [ErrorBehavior(ErrorBehavior::Collect)]
     procedure ImportFromFile2(FileName_P: Text[2048])
     var
         EDIEventJournal_LT: Record "BET FN EDI Event Journal";
@@ -76,6 +77,7 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         RecordKey_L: Text[6];
         Line_L: Text;
         LineUnlimited: Text;
+        Error: ErrorInfo;
     begin
         EDISetup_LT.Get();
         if EDISetup_LT.Separator = '' then
@@ -274,19 +276,25 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         end else
             EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, CouldNotBeOpenedErr, EDIEventJournal_LT."Document Type"::"IN DESADV");
 
-        Commit();
+        //Commit(); - no commit here, when error in archiving -> IN SLSRPT will be imported and processed twice or more.
 
         EDIMgt_LC.ArchiveEDIFile(FileName_P);
-        TempINDESADVHeader_LTT.Reset();
-        if TempINDESADVHeader_LTT.FindSet() then
-            repeat
-                INDESADVHeader_LT.Get(TempINDESADVHeader_LTT."No.");
-                INDESADVHeader_LT."File Name (Archive)" := FileName_P;
-                INDESADVHeader_LT.Modify();
-            until TempINDESADVHeader_LTT.Next() = 0;
-
-        TempINDESADVHeader_LTT.Reset(); // process all read messages here, not just the last one
-        BatchProcessInDESADV(TempINDESADVHeader_LTT, true);
+        // Check if unintendet errors occurred during archiving (Archive container not available, login error e.g.)
+        if HasCollectedErrors then begin
+            System.GetCollectedErrors(true).Get(1, Error);
+            Error(Error.Message); // Rollback Everything, Event Journal Entry will be created in ImportSingleEDIFile
+        end else begin
+            Commit(); // save importet data after Archiving
+            TempINDESADVHeader_LTT.Reset();
+            if TempINDESADVHeader_LTT.FindSet() then
+                repeat
+                    INDESADVHeader_LT.Get(TempINDESADVHeader_LTT."No.");
+                    INDESADVHeader_LT."File Name (Archive)" := FileName_P;
+                    INDESADVHeader_LT.Modify();
+                until TempINDESADVHeader_LTT.Next() = 0;
+            TempINDESADVHeader_LTT.Reset(); // process all read messages here, not just the last one
+            BatchProcessInDESADV(TempINDESADVHeader_LTT, true);
+        end;
     end;
 
     procedure BatchCheckINDESADV(var INDESADVHeader_PT: Record "BET FN IN DESADV Header")

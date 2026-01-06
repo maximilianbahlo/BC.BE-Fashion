@@ -28,6 +28,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
     var
         HideDialog_G: Boolean;
 
+    [ErrorBehavior(ErrorBehavior::Collect)]
     procedure ImportFromFile2(FileName_P: Text[2048])
     var
         EDIEventJournal_LT: Record "BET FN EDI Event Journal";
@@ -54,6 +55,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         PreviousRecordKey_L: Text[6];
         RecordKey_L: Text[6];
         Line_L: Text;
+        Error: ErrorInfo;
     begin
         EDISetup_LT.Get();
         if EDISetup_LT.Separator = '' then
@@ -183,19 +185,26 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         end else
             EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, CouldNotBeOpenedErr, "BET FN EDI Ev. Jnl. Doc. Type"::"IN INVRPT");
 
-        Commit();
+        //Commit(); - no commit here, when error in archiving -> IN SLSRPT will be imported and processed twice or more.
 
         EDIMgt_LC.ArchiveEDIFile(FileName_P);
-        TempININVRPTHeader_LTT.Reset();
-        if TempININVRPTHeader_LTT.FindSet() then
-            repeat
-                ININVRPTHeader_LT.Get(TempININVRPTHeader_LTT."No.");
-                ININVRPTHeader_LT."File Name (Archive)" := FileName_P;
-                ININVRPTHeader_LT.Modify();
-            until TempININVRPTHeader_LTT.Next() = 0;
+        // Check if unintendet errors occurred during archiving (Archive container not available, login error e.g.)
+        if HasCollectedErrors then begin
+            System.GetCollectedErrors(true).Get(1, Error);
+            Error(Error.Message); // Rollback Everything, Event Journal Entry will be created in ImportSingleEDIFile
+        end else begin
+            Commit(); // save importet data after Archiving
+            TempININVRPTHeader_LTT.Reset();
+            if TempININVRPTHeader_LTT.FindSet() then
+                repeat
+                    ININVRPTHeader_LT.Get(TempININVRPTHeader_LTT."No.");
+                    ININVRPTHeader_LT."File Name (Archive)" := FileName_P;
+                    ININVRPTHeader_LT.Modify();
+                until TempININVRPTHeader_LTT.Next() = 0;
 
-        TempININVRPTHeader_LTT.Reset(); // process all read messages here, not just the last one
-        BatchProcessInInvrpt(TempININVRPTHeader_LTT, true);
+            TempININVRPTHeader_LTT.Reset(); // process all read messages here, not just the last one
+            BatchProcessInInvrpt(TempININVRPTHeader_LTT, true);
+        end;
     end;
 
     procedure BatchCheckInInvrpt(var ININVRPTHeader_PT: Record "BET FN IN INVRPT Header")

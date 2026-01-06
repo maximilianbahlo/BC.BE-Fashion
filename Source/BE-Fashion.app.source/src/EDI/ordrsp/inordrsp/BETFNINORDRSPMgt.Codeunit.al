@@ -38,6 +38,7 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
         EDIPartner_GT: Record "BET FN EDI Partner";
         HideDialog_G: Boolean;
 
+    [ErrorBehavior(ErrorBehavior::Collect)]
     procedure ImportFromFile2(FileName_P: Text[2048])
     var
         EDIEventJournal_LT: Record "BET FN EDI Event Journal";
@@ -64,6 +65,7 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
         PreviousRecordKey_L: Text[6];
         RecordKey_L: Text[6];
         Line_L: Text;
+        Error: ErrorInfo;
     begin
         EDISetup_LT.Get();
         if EDISetup_LT.Separator = '' then
@@ -223,19 +225,26 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
         end else
             EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, CouldNotBeOpenedErr, "BET FN EDI Ev. Jnl. Doc. Type"::"IN ORDERS");
 
-        Commit();
+        //Commit(); - no commit here, when error in archiving -> IN SLSRPT will be imported and processed twice or more.
 
         EDIMgt_LC.ArchiveEDIFile(FileName_P);
-        TempINORDRSPHeaderTemp_LTT.Reset();
-        if TempINORDRSPHeaderTemp_LTT.FindSet() then
-            repeat
-                INORDRSPHeader_LT.Get(TempINORDRSPHeaderTemp_LTT."No.");
-                INORDRSPHeader_LT."File Name (Archive)" := FileName_P;
-                INORDRSPHeader_LT.Modify();
-            until TempINORDRSPHeaderTemp_LTT.Next() = 0;
+        // Check if unintendet errors occurred during archiving (Archive container not available, login error e.g.)
+        if HasCollectedErrors then begin
+            System.GetCollectedErrors(true).Get(1, Error);
+            Error(Error.Message); // Rollback Everything, Event Journal Entry will be created in ImportSingleEDIFile
+        end else begin
+            Commit(); // save importet data after Archiving
+            TempINORDRSPHeaderTemp_LTT.Reset();
+            if TempINORDRSPHeaderTemp_LTT.FindSet() then
+                repeat
+                    INORDRSPHeader_LT.Get(TempINORDRSPHeaderTemp_LTT."No.");
+                    INORDRSPHeader_LT."File Name (Archive)" := FileName_P;
+                    INORDRSPHeader_LT.Modify();
+                until TempINORDRSPHeaderTemp_LTT.Next() = 0;
 
-        TempINORDRSPHeaderTemp_LTT.Reset(); // process all read messages here, not just the last one
-        BatchProcessInORDRSP(TempINORDRSPHeaderTemp_LTT, true);
+            TempINORDRSPHeaderTemp_LTT.Reset(); // process all read messages here, not just the last one
+            BatchProcessInORDRSP(TempINORDRSPHeaderTemp_LTT, true);
+        end;
     end;
 
     procedure BatchCheckINORDRSP(var INORDRSPHeader_PT: Record "BET FN IN ORDRSP Header")

@@ -48,6 +48,7 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
     var
         HideDialog_G: Boolean;
 
+    [ErrorBehavior(ErrorBehavior::Collect)]
     procedure ImportFromFile2(FileName_P: Text[2048])
     var
         EDIEventJournal_LT: Record "BET FN EDI Event Journal";
@@ -75,6 +76,7 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         PreviousRecordKey_L: Text[6];
         RecordKey_L: Text[6];
         Line_L: Text;
+        Error: ErrorInfo;
     begin
         EDISetup_LT.Get();
         if EDISetup_LT.Separator = '' then
@@ -227,19 +229,25 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         end else
             EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, CouldNotBeOpenedErr, "BET FN EDI Ev. Jnl. Doc. Type"::"IN ORDERS");
 
-        Commit();
+        //Commit(); - no commit here, when error in archiving -> IN SLSRPT will be imported and processed twice or more.
 
         EDIMgt_LC.ArchiveEDIFile(FileName_P);
-        TempINORDERSHeader_LTT.Reset();
-        if TempINORDERSHeader_LTT.FindSet() then
-            repeat
-                INORDERSHeader_LT.Get(TempINORDERSHeader_LTT."No.");
-                INORDERSHeader_LT."File Name (Archive)" := FileName_P;
-                INORDERSHeader_LT.Modify();
-            until TempINORDERSHeader_LTT.Next() = 0;
-
-        TempINORDERSHeader_LTT.Reset(); // process all read messages here, not just the last one
-        BatchProcessInORDERS(TempINORDERSHeader_LTT, true);
+        // Check if unintendet errors occurred during archiving (Archive container not available, login error e.g.)
+        if HasCollectedErrors then begin
+            System.GetCollectedErrors(true).Get(1, Error);
+            Error(Error.Message); // Rollback Everything, Event Journal Entry will be created in ImportSingleEDIFile
+        end else begin
+            Commit(); // save importet data after Archiving
+            TempINORDERSHeader_LTT.Reset();
+            if TempINORDERSHeader_LTT.FindSet() then
+                repeat
+                    INORDERSHeader_LT.Get(TempINORDERSHeader_LTT."No.");
+                    INORDERSHeader_LT."File Name (Archive)" := FileName_P;
+                    INORDERSHeader_LT.Modify();
+                until TempINORDERSHeader_LTT.Next() = 0;
+            TempINORDERSHeader_LTT.Reset(); // process all read messages here, not just the last one
+            BatchProcessInORDERS(TempINORDERSHeader_LTT, true);
+        end;
     end;
 
     procedure BatchCheckINORDERS(var INORDERSHeader_PT: Record "BET FN IN ORDERS Header")

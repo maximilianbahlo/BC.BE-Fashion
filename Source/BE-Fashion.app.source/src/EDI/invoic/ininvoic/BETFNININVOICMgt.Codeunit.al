@@ -51,6 +51,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
     var
         HideDialog_G: Boolean;
 
+    [ErrorBehavior(ErrorBehavior::Collect)]
     procedure ImportFromFile2(FileName_P: Text[2048])
     var
         EDIEventJournal_LT: Record "BET FN EDI Event Journal";
@@ -80,6 +81,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         PreviousRecordKey_L: Text[6];
         RecordKey_L: Text[6];
         Line_L: Text;
+        Error: ErrorInfo;
     begin
         EDISetup_LT.Get();
         if EDISetup_LT.Separator = '' then
@@ -405,19 +407,26 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         end else
             EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, CouldNotBeOpenedErr, "BET FN EDI Ev. Jnl. Doc. Type"::"IN INVOIC");
 
-        Commit();
+        //Commit(); - no commit here, when error in archiving -> IN SLSRPT will be imported and processed twice or more.
 
         EDIMgt_LC.ArchiveEDIFile(FileName_P);
-        TempININVOICHeaderTemp_LTT.Reset();
-        if TempININVOICHeaderTemp_LTT.FindSet() then
-            repeat
-                ININVOICHeader_LT.Get(TempININVOICHeaderTemp_LTT."No.");
-                ININVOICHeader_LT."File Name (Archive)" := FileName_P;
-                ININVOICHeader_LT.Modify();
-            until TempININVOICHeaderTemp_LTT.Next() = 0;
+        // Check if unintendet errors occurred during archiving (Archive container not available, login error e.g.)
+        if HasCollectedErrors then begin
+            System.GetCollectedErrors(true).Get(1, Error);
+            Error(Error.Message); // Rollback Everything, Event Journal Entry will be created in ImportSingleEDIFile
+        end else begin
+            Commit(); // save importet data after Archiving
+            TempININVOICHeaderTemp_LTT.Reset();
+            if TempININVOICHeaderTemp_LTT.FindSet() then
+                repeat
+                    ININVOICHeader_LT.Get(TempININVOICHeaderTemp_LTT."No.");
+                    ININVOICHeader_LT."File Name (Archive)" := FileName_P;
+                    ININVOICHeader_LT.Modify();
+                until TempININVOICHeaderTemp_LTT.Next() = 0;
 
-        TempININVOICHeaderTemp_LTT.Reset(); // hier alle importierten Datensätze verarbeiten, nicht nur den letzten
-        BatchProcessInINVOIC(TempININVOICHeaderTemp_LTT, true);
+            TempININVOICHeaderTemp_LTT.Reset(); // hier alle importierten Datensätze verarbeiten, nicht nur den letzten
+            BatchProcessInINVOIC(TempININVOICHeaderTemp_LTT, true);
+        end;
     end;
 
     procedure AddInvDiscountToPurchInvCrM(var ININVOICHeader_PT: Record "BET FN IN INVOIC Header")

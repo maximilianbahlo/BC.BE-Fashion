@@ -34,6 +34,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
     var
         HideDialog_G: Boolean;
 
+    [ErrorBehavior(ErrorBehavior::Collect)]
     procedure ImportFromFile2(FileName_P: Text[2048])
     var
         EDIEventJournal_LT: Record "BET FN EDI Event Journal";
@@ -60,6 +61,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         PreviousRecordKey_L: Text[6];
         RecordKey_L: Text[6];
         Line_L: Text;
+        Error: ErrorInfo;
     begin
         EDISetup_LT.Get();
         if EDISetup_LT.Separator = '' then
@@ -190,19 +192,25 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         end else
             EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, CouldNotBeOpenedErr, "BET FN EDI Ev. Jnl. Doc. Type"::"IN SLSRPT");
 
-        Commit();
+        //Commit(); - no commit here, when error in archiving -> IN SLSRPT will be imported and processed twice or more.
 
         EDIMgt_LC.ArchiveEDIFile(FileName_P);
-        TempINSLSRPTHeader_LTT.Reset();
-        if TempINSLSRPTHeader_LTT.FindSet() then
-            repeat
-                INSLSRPTHeader_LT.Get(TempINSLSRPTHeader_LTT."No.");
-                INSLSRPTHeader_LT."File Name (Archive)" := FileName_P;
-                INSLSRPTHeader_LT.Modify();
-            until TempINSLSRPTHeader_LTT.Next() = 0;
-
-        TempINSLSRPTHeader_LTT.Reset(); // process all read messages here, not just the last one
-        BatchProcessInSLSRPT(TempINSLSRPTHeader_LTT, true);
+        // Check if unintendet errors occurred during archiving (Archive container not available, login error e.g.)
+        if HasCollectedErrors then begin
+            System.GetCollectedErrors(true).Get(1, Error);
+            Error(Error.Message); // Rollback Everything, Event Journal Entry will be created in ImportSingleEDIFile
+        end else begin
+            Commit(); // save importet data after Archiving
+            TempINSLSRPTHeader_LTT.Reset();
+            if TempINSLSRPTHeader_LTT.FindSet() then
+                repeat
+                    INSLSRPTHeader_LT.Get(TempINSLSRPTHeader_LTT."No.");
+                    INSLSRPTHeader_LT."File Name (Archive)" := FileName_P;
+                    INSLSRPTHeader_LT.Modify();
+                until TempINSLSRPTHeader_LTT.Next() = 0;
+            TempINSLSRPTHeader_LTT.Reset(); // process all read messages here, not just the last one
+            BatchProcessInSLSRPT(TempINSLSRPTHeader_LTT, true);
+        end;
     end;
 
     procedure BatchCheckINSLSRPT(var INSLSRPTHeader_PT: Record "BET FN IN SLSRPT Header")
