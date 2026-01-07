@@ -32,7 +32,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
 
             trigger OnAssistEdit()
             var
-                BETFNCustomerSearch: Page "BET FN Customer Search";
+                BETFNCustomerSearch: Page "BET FN Cust Search";
             begin
                 BETFNCustomerSearch.LookupMode(true);
                 if BETFNCustomerSearch.RunModal() = Action::LookupOK then

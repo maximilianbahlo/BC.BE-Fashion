@@ -105,7 +105,7 @@ page 5407560 "BET FN Mobile Storemngr Act2"
                         Caption = 'Document Search';
                         ToolTip = 'Opens the document search.';
                         Image = TileInfo;
-                        RunObject = page "BET FN Document Search Fashion";
+                        RunObject = page "BET FN Doc. Search Fashion";
                     }
                     action("Posted Documents")
                     {
@@ -129,7 +129,7 @@ page 5407560 "BET FN Mobile Storemngr Act2"
                         Caption = 'Customer Search';
                         ToolTip = 'Search a customer.';
                         Image = TileInfo;
-                        RunObject = page "BET FN Customer Search";
+                        RunObject = page "BET FN Cust Search";
                     }
                     action("Contact List")
                     {

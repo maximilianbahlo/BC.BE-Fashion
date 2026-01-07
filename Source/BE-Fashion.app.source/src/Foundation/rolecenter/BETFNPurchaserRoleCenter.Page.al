@@ -132,7 +132,7 @@ page 5232602 "BET FN Purchaser Role Center"
                     ApplicationArea = All;
                     Caption = 'Item Search';
                     Image = Item;
-                    RunObject = page "BET FN Item Search";
+                    RunObject = page "BET FN Items Search";
                     ToolTip = 'Item Search';
                 }
                 action("Advice Import Info")

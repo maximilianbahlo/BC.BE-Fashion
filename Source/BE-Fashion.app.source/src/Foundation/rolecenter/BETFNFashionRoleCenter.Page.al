@@ -217,7 +217,7 @@ page 5232620 "BET FN Fashion Role Center"
                     Caption = 'Document Search';
                     ToolTip = 'Document Search';
                     Image = Find;
-                    RunObject = page "BET FN Document Search Fashion";
+                    RunObject = page "BET FN Doc. Search Fashion";
                 }
                 action("Advanced Inventory Information")
                 {

@@ -136,7 +136,7 @@ page 5232600 "BET FN Store Manager Role Ctr"
                     ApplicationArea = All;
                     Caption = 'Item Search';
                     Image = Item;
-                    RunObject = page "BET FN Item Search";
+                    RunObject = page "BET FN Items Search";
                     ToolTip = 'Item Search';
                 }
                 action("Document Search")
@@ -144,7 +144,7 @@ page 5232600 "BET FN Store Manager Role Ctr"
                     ApplicationArea = All;
                     Caption = 'Document Search';
                     Image = Find;
-                    RunObject = page "BET FN Document Search Fashion";
+                    RunObject = page "BET FN Doc. Search Fashion";
                     ToolTip = 'Document Search';
                 }
             }

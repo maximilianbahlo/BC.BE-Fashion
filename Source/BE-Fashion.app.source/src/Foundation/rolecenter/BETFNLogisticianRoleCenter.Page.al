@@ -161,7 +161,7 @@ page 5232603 "BET FN Logistician Role Center"
                     ApplicationArea = All;
                     Caption = 'BE-terna Fashion Document Search';
                     Image = Item;
-                    RunObject = page "BET FN Document Search Fashion";
+                    RunObject = page "BET FN Doc. Search Fashion";
                     ToolTip = 'BE-terna Fashion Document Search';
                 }
             }

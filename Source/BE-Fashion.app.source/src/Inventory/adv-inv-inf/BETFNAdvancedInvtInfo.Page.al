@@ -42,7 +42,7 @@ page 5407625 "BET FN Advanced Invt Info"
 
                         trigger OnAssistEdit()
                         var
-                            BETFNItemSearch: Page "BET FN Item Search";
+                            BETFNItemSearch: Page "BET FN Items Search";
                         begin
                             Clear(BETFNItemSearch);
                             BETFNItemSearch.RunModal();
@@ -112,7 +112,7 @@ page 5407625 "BET FN Advanced Invt Info"
                 IndentationColumn = Rec.Indentation;
                 IndentationControls = "Item No.";
                 ShowAsTree = true;
-                field(Text; Rec.Text)
+                field("Text"; Rec.Text)
                 {
                     StyleExpr = StyleGlobal;
                 }

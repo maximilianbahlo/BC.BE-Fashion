@@ -4,6 +4,9 @@
 /// </summary>
 page 5407526 "BET FN Customer Search"
 {
+    ObsoleteState = Pending;
+    ObsoleteReason = '#40039 Pending removal - Reason moved to new Page with Pagetype ListPlus(will be removed on version 30.2)';
+    ObsoleteTag = '27.2';
     ApplicationArea = All;
     Caption = 'Customer Search';
     DataCaptionExpression = CustomerSearchLbl;
@@ -13,10 +16,11 @@ page 5407526 "BET FN Customer Search"
     LinksAllowed = false;
     PageType = List;
     SourceTable = "BET FN Customer Search";
-    UsageCategory = Tasks;
+    UsageCategory = None;
     SourceTableTemporary = true;
     Extensible = true;
-    Permissions = tabledata "BET FN Customer Search" = r;
+    Permissions = tabledata "BET FN Customer Search" = r,
+                  tabledata "Customer" = r;
 
     layout
     {
@@ -120,7 +124,7 @@ page 5407526 "BET FN Customer Search"
 
                     trigger OnAssistEdit()
                     var
-                        ItemSearch_LP: Page "BET FN Item Search";
+                        ItemSearch_LP: Page "BET FN Items Search";
                     begin
                         ItemSearch_LP.LookupMode(true);
                         if ItemSearch_LP.RunModal() = Action::LookupOK then
@@ -150,8 +154,18 @@ page 5407526 "BET FN Customer Search"
                     Caption = 'Calculate Items';
                 }
             }
-            repeater(Control5079218)
+            part(Control5079219; "BET FN Cust. Search ListPart")
             {
+                Caption = 'Customers';
+            }
+#pragma warning disable AL0432           
+            repeater(Control5079218)
+#pragma warning restore AL0432
+            {
+                ObsoleteState = Pending;
+                ObsoleteReason = '#40039 Pending removal - Reason movedto ListPart (will be removed on version 30.2)';
+                ObsoleteTag = '27.2';
+                Visible = false;
                 ShowCaption = false;
                 field("Customer No."; Rec."Customer No.")
                 {
@@ -179,6 +193,7 @@ page 5407526 "BET FN Customer Search"
                 {
                 }
             }
+
             group("Search Criteria")
             {
                 Caption = 'Search Criteria';
@@ -218,11 +233,13 @@ page 5407526 "BET FN Customer Search"
         {
             part(RelatedSalesOrder_Ctrl; "BET FN Reld Sales Ords FactB")
             {
+                Provider = Control5079219;
                 Caption = 'Assigned Sales Orders';
                 SubPageLink = "Sell-to Customer No." = field("Customer No.");
             }
             part(RelatedItems_Ctrl; "BET FN Related Items FactBox")
             {
+                Provider = Control5079219;
                 Caption = 'Assigned Items';
                 SubPageLink = "Customer No." = field("Customer No.");
             }
@@ -235,11 +252,19 @@ page 5407526 "BET FN Customer Search"
         {
             action(Card)
             {
+                AccessByPermission = tabledata "Customer" = RIM;
                 Caption = 'Customer Card';
                 ToolTip = 'Customer Card';
                 Image = View;
-                RunObject = page "Customer Card";
-                RunPageLink = "No." = field("Customer No.");
+                // RunObject = page "Customer Card";
+                // RunPageLink = "No." = field("Customer No.");
+                trigger OnAction()
+                var
+                    Customer: Record Customer;
+                begin
+                    if Customer.Get(GetSelectedCustomerNo()) then
+                        Page.Run(Page::"Customer Card", Customer);
+                end;
             }
         }
         area(Processing)
@@ -270,6 +295,9 @@ page 5407526 "BET FN Customer Search"
             }
             action(NewSalesQuote)
             {
+                ObsoleteState = Pending;
+                ObsoleteReason = '#40039 Pending removal - Reason moved to ListPart (will be removed on version 30.2)';
+                ObsoleteTag = '27.2';
                 AccessByPermission = tabledata "Sales Header" = RIM;
                 ApplicationArea = Basic, Suite;
                 Caption = 'Sales Quote';
@@ -278,9 +306,13 @@ page 5407526 "BET FN Customer Search"
                 RunPageLink = "Sell-to Customer No." = field("Customer No.");
                 RunPageMode = Create;
                 ToolTip = 'Offer items or services to a customer.';
+                Visible = false;
             }
             action(NewSalesInvoice)
             {
+                ObsoleteState = Pending;
+                ObsoleteReason = '#40039 Pending removal - Reason moved to ListPart (will be removed on version 30.2)';
+                ObsoleteTag = '27.2';
                 AccessByPermission = tabledata "Sales Header" = RIM;
                 ApplicationArea = Basic, Suite;
                 Caption = 'Sales Invoice';
@@ -289,9 +321,13 @@ page 5407526 "BET FN Customer Search"
                 RunPageLink = "Sell-to Customer No." = field("Customer No.");
                 RunPageMode = Create;
                 ToolTip = 'Create a sales invoice for the customer.';
+                Visible = false;
             }
             action(NewSalesOrder)
             {
+                ObsoleteState = Pending;
+                ObsoleteReason = '#40039 Pending removal - Reason moved to ListPart (will be removed on version 30.2)';
+                ObsoleteTag = '27.2';
                 AccessByPermission = tabledata "Sales Header" = RIM;
                 ApplicationArea = Basic, Suite;
                 Caption = 'Sales Order';
@@ -300,9 +336,13 @@ page 5407526 "BET FN Customer Search"
                 RunPageLink = "Sell-to Customer No." = field("Customer No.");
                 RunPageMode = Create;
                 ToolTip = 'Create a sales order for the customer.';
+                Visible = false;
             }
             action(NewSalesCreditMemo)
             {
+                ObsoleteState = Pending;
+                ObsoleteReason = '#40039 Pending removal - Reason moved to ListPart (will be removed on version 30.2)';
+                ObsoleteTag = '27.2';
                 AccessByPermission = tabledata "Sales Header" = RIM;
                 ApplicationArea = Basic, Suite;
                 Caption = 'Sales Credit Memo';
@@ -311,9 +351,13 @@ page 5407526 "BET FN Customer Search"
                 RunPageLink = "Sell-to Customer No." = field("Customer No.");
                 RunPageMode = Create;
                 ToolTip = 'Create a new sales credit memo to revert a posted sales invoice.';
+                Visible = false;
             }
             action(NewSalesReturnOrder)
             {
+                ObsoleteState = Pending;
+                ObsoleteReason = '#40039 Pending removal - Reason moved to ListPart (will be removed on version 30.2)';
+                ObsoleteTag = '27.2';
                 AccessByPermission = tabledata "Sales Header" = RIM;
                 ApplicationArea = SalesReturnOrder;
                 Caption = 'Sales Return Order';
@@ -322,9 +366,13 @@ page 5407526 "BET FN Customer Search"
                 RunPageLink = "Sell-to Customer No." = field("Customer No.");
                 RunPageMode = Create;
                 ToolTip = 'Create a new sales return order for items or services.';
+                Visible = false;
             }
             action(NewReminder)
             {
+                ObsoleteState = Pending;
+                ObsoleteReason = '#40039 Pending removal - Reason moved to ListPart (will be removed on version 30.2)';
+                ObsoleteTag = '27.2';
                 AccessByPermission = tabledata "Reminder Header" = RIM;
                 ApplicationArea = Suite;
                 Caption = 'Reminder';
@@ -333,12 +381,16 @@ page 5407526 "BET FN Customer Search"
                 RunPageLink = "Customer No." = field("Customer No.");
                 RunPageMode = Create;
                 ToolTip = 'Create a new reminder for the customer.';
+                Visible = false;
             }
         }
         area(Promoted)
         {
             group(Category_Process)
             {
+                ObsoleteState = Pending;
+                ObsoleteReason = '#40039 Pending removal - Reason moved to ListPart (will be removed on version 30.2)';
+                ObsoleteTag = '27.2';
                 Caption = 'Process';
 
                 actionref(Search_Promoted; Search)
@@ -437,6 +489,7 @@ page 5407526 "BET FN Customer Search"
 
         Rec.Reset();
         if Rec.FindFirst() then;
+        CurrPage.Control5079219.Page.SetTempSearchTable(Rec);
         CurrPage.Update(false);
     end;
 
@@ -449,8 +502,11 @@ page 5407526 "BET FN Customer Search"
     end;
 
     procedure GetSelectedCustomerNo(): Code[20]
+    var
+        SelRec: Record "BET FN Customer Search";
     begin
-        exit(Rec."Customer No.");
+        SelRec := CurrPage.Control5079219.Page.GetSelected();
+        exit(SelRec."Customer No.");
     end;
 }
 

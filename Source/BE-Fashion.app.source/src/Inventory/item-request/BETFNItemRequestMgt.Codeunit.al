@@ -31,7 +31,7 @@ codeunit 5079295 "BET FN Item Request Mgt"
     procedure CallItemSearch(var BETFNItemRequestLine: Record "BET FN Item Request Line")
     var
         BETFNItemSearch: Record "BET FN Item Search";
-        BETFNItemSearchPage: Page "BET FN Item Search";
+        BETFNItemSearchPage: Page "BET FN Items Search";
         DocumentNo: Code[20];
     begin
         DocumentNo := BETFNItemRequestLine."Document No.";
@@ -91,7 +91,7 @@ codeunit 5079295 "BET FN Item Request Mgt"
     procedure SearchContact(var BETFNItemRequestHeader: Record "BET FN Item Request Header")
     var
         TempBETFNCustomerSearch: Record "BET FN Customer Search" temporary;
-        SearchCustomerPage: Page "BET FN Customer Search";
+        SearchCustomerPage: Page "BET FN Cust Search";
     begin
         TempBETFNCustomerSearch.Reset();
         SearchCustomerPage.SetRecord(TempBETFNCustomerSearch);

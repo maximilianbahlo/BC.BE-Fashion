@@ -169,7 +169,7 @@ page 5232601 "BET FN Sales Agent Role Center"
                     ApplicationArea = All;
                     Caption = 'Item Search';
                     Image = Item;
-                    RunObject = page "BET FN Item Search";
+                    RunObject = page "BET FN Items Search";
                     ToolTip = 'Item Search';
                 }
                 action("Customer Search")
@@ -177,7 +177,7 @@ page 5232601 "BET FN Sales Agent Role Center"
                     ApplicationArea = All;
                     Caption = 'Customer Search';
                     Image = Customer;
-                    RunObject = page "BET FN Customer Search";
+                    RunObject = page "BET FN Cust Search";
                     ToolTip = 'Customer Search';
                 }
                 action("Document Search")
@@ -185,7 +185,7 @@ page 5232601 "BET FN Sales Agent Role Center"
                     ApplicationArea = All;
                     Caption = 'Document Search';
                     Image = Find;
-                    RunObject = page "BET FN Document Search Fashion";
+                    RunObject = page "BET FN Doc. Search Fashion";
                     ToolTip = 'Document Search';
                 }
             }

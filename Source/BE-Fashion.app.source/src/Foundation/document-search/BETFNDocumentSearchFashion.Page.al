@@ -4,8 +4,11 @@
 /// </summary>
 page 5407525 "BET FN Document Search Fashion"
 {
+    ObsoleteState = Pending;
+    ObsoleteReason = '#40039 Pending removal - Reason moved to the new Page as ListPlus(will be removed on version 30.2)';
+    ObsoleteTag = '27.2';
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'BE-terna Fashion Document Search';
     DataCaptionExpression = DocumentSearchLbl;
     DeleteAllowed = false;
@@ -78,7 +81,7 @@ page 5407525 "BET FN Document Search Fashion"
 
                         trigger OnAssistEdit()
                         var
-                            ItemSearch_LP: Page "BET FN Item Search";
+                            ItemSearch_LP: Page "BET FN Items Search";
                         begin
                             Clear(ItemSearch_LP);
                             ItemSearch_LP.RunModal();
@@ -167,7 +170,7 @@ page 5407525 "BET FN Document Search Fashion"
                         ToolTip = 'Specifies the Customer No. Filter.';
                         trigger OnAssistEdit()
                         var
-                            CustomerSearch_LP: Page "BET FN Customer Search";
+                            CustomerSearch_LP: Page "BET FN Cust Search";
                         begin
                             Clear(CustomerSearch_LP);
                             CustomerSearch_LP.RunModal();
@@ -266,12 +269,22 @@ page 5407525 "BET FN Document Search Fashion"
                     }
                 }
             }
+
+            part(Control5079219; "BET FN Doc.Srch Fash.ListPart")
+            {
+                Caption = 'Documents';
+
+            }
             repeater(Control5079210)
             {
+                ObsoleteState = Pending;
+                ObsoleteReason = '#40039 Pending removal - Reason: moved to ListPart(will be removed on version) 30.2';
+                ObsoleteTag = '27.2';
                 Editable = false;
                 IndentationColumn = Rec.Indentation;
                 ShowAsTree = true;
                 ShowCaption = false;
+                Visible = false;
                 field(Description; Rec.Description)
                 {
                     Editable = false;
@@ -347,8 +360,11 @@ page 5407525 "BET FN Document Search Fashion"
                 ShortcutKey = 'Shift+F7';
 
                 trigger OnAction()
+                var
+                    SelRec: Record "BET FN Document Search";
                 begin
-                    OpenSourceDocument(Rec);
+                    SelRec := CurrPage.Control5079219.Page.GetSelected();
+                    OpenSourceDocument(SelRec);
                 end;
             }
         }
@@ -413,7 +429,7 @@ page 5407525 "BET FN Document Search Fashion"
     trigger OnAfterGetRecord()
     begin
         CurrPage.Caption(DocumentSearchLbl);
-        Style_G := GetForeColor();
+
     end;
 
     trigger OnModifyRecord(): Boolean
@@ -471,6 +487,7 @@ page 5407525 "BET FN Document Search Fashion"
         Clear(ExternalDocumentNoFilterGlobal);
         Clear(VendorShipmentNoFilterGlobal);
         Clear(VendorInvoiceNoFilterGlobal);
+        CurrPage.Control5079219.Page.DeleteTempTable();
         CurrPage.Update(false);
     end;
 
@@ -486,6 +503,7 @@ page 5407525 "BET FN Document Search Fashion"
 
         Rec.Reset();
         if Rec.FindFirst() then;
+        CurrPage.Control5079219.Page.SetTempSearchTable(Rec);
         CurrPage.Update(false);
     end;
 
@@ -512,7 +530,8 @@ page 5407525 "BET FN Document Search Fashion"
         WhseShptHeader_LT: Record "Warehouse Shipment Header";
         PageManagement: Codeunit "Page Management";
     begin
-        case Rec."Source Type" of
+        case DocumentSearch_PT."Source Type" of
+            //case Rec."Source Type" of
             Database::"Sales Header":
                 begin
                     SalesHeader_LT.Reset();
@@ -825,6 +844,7 @@ page 5407525 "BET FN Document Search Fashion"
         RecRef_LRR.SetTable(Rec);
     end;
 
+    [Obsolete('#40039 Pending removal - Reason meved to LisPart(will be removed on version 30.2)', '27.2')]
     local procedure GetForeColor(): Text
     begin
         case Rec."Source Type" of

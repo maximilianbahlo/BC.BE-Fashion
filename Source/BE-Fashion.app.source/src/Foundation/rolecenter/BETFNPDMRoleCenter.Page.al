@@ -94,7 +94,7 @@ page 5232618 "BET FN PDM Role Center"
                     ApplicationArea = All;
                     Caption = 'Item Search';
                     Image = Item;
-                    RunObject = page "BET FN Item Search";
+                    RunObject = page "BET FN Items Search";
                     ToolTip = 'Item Search';
                 }
                 action("Document Search")
@@ -102,7 +102,7 @@ page 5232618 "BET FN PDM Role Center"
                     ApplicationArea = All;
                     Caption = 'Document Search';
                     Image = Find;
-                    RunObject = page "BET FN Document Search Fashion";
+                    RunObject = page "BET FN Doc. Search Fashion";
                     ToolTip = 'Document Search';
                 }
             }

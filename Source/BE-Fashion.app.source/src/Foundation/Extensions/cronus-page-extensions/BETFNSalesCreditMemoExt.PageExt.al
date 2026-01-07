@@ -10,7 +10,7 @@ pageextension 5407894 "BET FN Sales Credit Memo Ext" extends "Sales Credit Memo"
         {
             trigger OnAssistEdit()
             var
-                CustomerSearch_LP: Page "BET FN Customer Search";
+                CustomerSearch_LP: Page "BET FN Cust Search";
             begin
                 CustomerSearch_LP.LookupMode(true);
                 if CustomerSearch_LP.RunModal() = Action::LookupOK then

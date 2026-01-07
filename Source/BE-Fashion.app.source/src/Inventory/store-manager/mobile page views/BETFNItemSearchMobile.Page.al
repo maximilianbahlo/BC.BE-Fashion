@@ -228,7 +228,7 @@ page 5407555 "BET FN Item Search Mobile"
 
                     trigger OnAssistEdit()
                     var
-                        BETFNCustomerSearch: Page "BET FN Customer Search";
+                        BETFNCustomerSearch: Page "BET FN Cust Search";
                     begin
                         BETFNCustomerSearch.LookupMode(true);
                         if BETFNCustomerSearch.RunModal() = Action::LookupOK then

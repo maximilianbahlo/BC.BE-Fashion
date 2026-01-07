@@ -34,7 +34,7 @@ page 5407626 "BET FN Customer Struct List"
 
                     trigger OnAssistEdit()
                     var
-                        CustomerSearch_LP: Page "BET FN Customer Search";
+                        CustomerSearch_LP: Page "BET FN Cust Search";
                     begin
                         Clear(CustomerSearch_LP);
                         CustomerSearch_LP.RunModal();

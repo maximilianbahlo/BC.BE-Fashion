@@ -4,6 +4,9 @@
 /// </summary>
 page 5407520 "BET FN Item Search"
 {
+    ObsoleteState = Pending;
+    ObsoleteReason = '#40039 Pending removal - Reason moved to Page with PageType ListPlus (will be removed on version 30.2)';
+    ObsoleteTag = '27.2';
     ApplicationArea = All;
     Caption = 'Item Search';
     DataCaptionExpression = ItemSearchLbl;
@@ -13,7 +16,7 @@ page 5407520 "BET FN Item Search"
     ModifyAllowed = false;
     PageType = ListPlus;
     SourceTable = "BET FN Item Search";
-    UsageCategory = Tasks;
+    UsageCategory = None;
     SourceTableTemporary = true;
     Extensible = true;
     Permissions = tabledata "BET FN Item Search" = r,
@@ -133,7 +136,7 @@ page 5407520 "BET FN Item Search"
 
                         trigger OnAssistEdit()
                         var
-                            BETFNCustomerSearch: Page "BET FN Customer Search";
+                            BETFNCustomerSearch: Page "BET FN Cust Search";
                         begin
                             BETFNCustomerSearch.LookupMode(true);
                             if BETFNCustomerSearch.RunModal() = Action::LookupOK then
@@ -280,11 +283,19 @@ page 5407520 "BET FN Item Search"
                     }
                 }
             }
+            part(Control5079224; "BET FN Item Search ListPart")
+            {
+                Caption = 'Items';
+            }
 #pragma warning disable AW0008
             repeater(Control5079223)
 #pragma warning restore AW0008
             {
+                ObsoleteState = Pending;
+                ObsoleteReason = '#40039 Pending removal - Reason moved to ListPart(will be removed on version 30.02)';
+                ObsoleteTag = '27.2';
                 Editable = false;
+                Visible = false;
                 ShowCaption = false;
                 field("Item No."; Rec."Item No.")
                 {
@@ -326,6 +337,7 @@ page 5407520 "BET FN Item Search"
                 {
                 }
             }
+
             group("Search Criteria")
             {
                 Caption = 'Search Criteria';
@@ -367,10 +379,12 @@ page 5407520 "BET FN Item Search"
         {
             part(Control5079203; "BET FN Item Picture Part")
             {
+                Provider = Control5079224;
                 SubPageLink = "No." = field("Item No.");
             }
             part(Variant_Ctrl; "BET FN Item Search Vrnts FactB")
             {
+                Provider = Control5079224;
                 SubPageLink = "Item No." = field("Item No.");
                 SubPageView = sorting("Item No.", "BET FN Colour", "BET FN Size Run", "BET FN Sequence Size");
             }
@@ -386,6 +400,7 @@ page 5407520 "BET FN Item Search"
 #pragma warning restore AL0432            
             part(GTIN_Ctrl; "BET FN It. Search GTIN FactBox")
             {
+                Provider = Control5079224;
                 SubPageLink = "Item No." = field("Item No.");
                 SubPageView = where("Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN"));
                 Visible = false;
@@ -406,9 +421,12 @@ page 5407520 "BET FN Item Search"
                 trigger OnAction()
                 var
                     Item: Record Item;
+                    SelRec: Record "BET FN Item Search";
                     BETFNItemFunctions: Codeunit "BET FN Item Functions";
+
                 begin
-                    if Item.Get(Rec."Item No.") then
+                    GetSelected(SelRec);
+                    if Item.Get(SelRec."Item No.") then
                         BETFNItemFunctions.OpenItemDetailsPage(Item);
                 end;
             }
@@ -420,17 +438,20 @@ page 5407520 "BET FN Item Search"
 
                 trigger OnAction()
                 var
+                    SelRec: Record "BET FN Item Search";
                     BETFNInventoryMatrix: Page "BET FN Inventory Matrix";
+
                 begin
+                    GetSelected(SelRec);
                     Clear(BETFNInventoryMatrix);
-                    BETFNInventoryMatrix.SetItemFilter(Rec."Item No.");
+                    BETFNInventoryMatrix.SetItemFilter(SelRec."Item No.");
                     BETFNInventoryMatrix.SetSkipSales(true);
                     BETFNInventoryMatrix.SetSkipPurchases(true);
                     BETFNInventoryMatrix.SetOnlyItemWithInv(true);
-                    if Rec.GetFilter("Colour Filter") <> '' then
-                        BETFNInventoryMatrix.SetColourFilter(CopyStr(Rec.GetFilter("Colour Filter"), 1, 250));
-                    if Rec.GetFilter("Size Run Filter") <> '' then
-                        BETFNInventoryMatrix.SetSizeRunFilter(CopyStr(Rec.GetFilter("Size Run Filter"), 1, 250));
+                    if SelRec.GetFilter("Colour Filter") <> '' then
+                        BETFNInventoryMatrix.SetColourFilter(CopyStr(SelRec.GetFilter("Colour Filter"), 1, 250));
+                    if SelRec.GetFilter("Size Run Filter") <> '' then
+                        BETFNInventoryMatrix.SetSizeRunFilter(CopyStr(SelRec.GetFilter("Size Run Filter"), 1, 250));
                     BETFNInventoryMatrix.RunModal();
                 end;
             }
@@ -442,14 +463,15 @@ page 5407520 "BET FN Item Search"
 
                 trigger OnAction()
                 var
+                    SelRec: Record "BET FN Item Search";
                     BETFNItemAvailabilityMtx: Page "BET FN Item Availability Mtx";
                 begin
                     Clear(BETFNItemAvailabilityMtx);
-                    BETFNItemAvailabilityMtx.SetItemNoFilter(Rec."Item No.");
-                    if Rec.GetFilter("Colour Filter") <> '' then
-                        BETFNItemAvailabilityMtx.SetColourFilter(CopyStr(Rec.GetFilter("Colour Filter"), 1, 35));
-                    if Rec.GetFilter("Size Run Filter") <> '' then
-                        BETFNItemAvailabilityMtx.SetSizeRunFilter(CopyStr(Rec.GetFilter("Size Run Filter"), 1, 10));
+                    BETFNItemAvailabilityMtx.SetItemNoFilter(SelRec."Item No.");
+                    if SelRec.GetFilter("Colour Filter") <> '' then
+                        BETFNItemAvailabilityMtx.SetColourFilter(CopyStr(SelRec.GetFilter("Colour Filter"), 1, 35));
+                    if SelRec.GetFilter("Size Run Filter") <> '' then
+                        BETFNItemAvailabilityMtx.SetSizeRunFilter(CopyStr(SelRec.GetFilter("Size Run Filter"), 1, 10));
                     BETFNItemAvailabilityMtx.Run();
                 end;
             }
@@ -461,9 +483,11 @@ page 5407520 "BET FN Item Search"
 
                 trigger OnAction()
                 var
+                    SelRec: Record "BET FN Item Search";
                     BETFNRelatedCustomers: Page "BET FN Related Customers";
                 begin
-                    BETFNRelatedCustomers.CallTempTableCreation(Rec);
+                    GetSelected(SelRec);
+                    BETFNRelatedCustomers.CallTempTableCreation(SelRec);
                     BETFNRelatedCustomers.RunModal();
                 end;
             }
@@ -475,9 +499,11 @@ page 5407520 "BET FN Item Search"
 
                 trigger OnAction()
                 var
+                    SelRec: Record "BET FN Item Search";
                     BETFNRelatedSalesOrders: Page "BET FN Related Sales Orders";
                 begin
-                    BETFNRelatedSalesOrders.CallTempTableCreationFromItem(Rec);
+                    GetSelected(SelRec);
+                    BETFNRelatedSalesOrders.CallTempTableCreationFromItem(SelRec);
                     BETFNRelatedSalesOrders.RunModal();
                 end;
             }
@@ -514,10 +540,11 @@ page 5407520 "BET FN Item Search"
                 Image = CreateDocument;
                 trigger OnAction()
                 var
+                    SelRec: Record "BET FN Item Search";
                     BETFNItemRequestMgt: Codeunit "BET FN Item Request Mgt";
                 begin
-                    CurrPage.SetSelectionFilter(Rec);
-                    BETFNItemRequestMgt.CreateItemRequestFromItemSearchSelection(Rec, '');
+                    GetSelected(SelRec);
+                    BETFNItemRequestMgt.CreateItemRequestFromItemSearchSelection(SelRec, '');
                 end;
             }
         }
@@ -559,9 +586,10 @@ page 5407520 "BET FN Item Search"
         ParaTallSmall_G := '@';
         SearchOption_G := 2;
 
-        ItemCategoryCodeVisible := BETFNFashionCheckMgt.GetItemCategoryFieldVisibility(Page::"BET FN Item Search");
-        MainWaregroupVisible := BETFNFashionCheckMgt.GetMainWaregroupFieldVisibility(Page::"BET FN Item Search");
-        DivisionVisible := BETFNFashionCheckMgt.GetDivisionFieldVisibility(Page::"BET FN Item Search");
+        ItemCategoryCodeVisible := BETFNFashionCheckMgt.GetItemCategoryFieldVisibility(Page::"BET FN Items Search");
+        MainWaregroupVisible := BETFNFashionCheckMgt.GetMainWaregroupFieldVisibility(Page::"BET FN Items Search");
+        DivisionVisible := BETFNFashionCheckMgt.GetDivisionFieldVisibility(Page::"BET FN Items Search");
+        CurrPage.Control5079224.Page.SetFieldVisibility(DivisionVisible, MainWaregroupVisible, ItemCategoryCodeVisible);
     end;
 
     protected var
@@ -632,6 +660,7 @@ page 5407520 "BET FN Item Search"
 
         Rec.Reset();
         if Rec.FindFirst() then;
+        CurrPage.Control5079224.Page.SetTempSearchTable(Rec);
         CurrPage.Update(false);
     end;
 
@@ -694,8 +723,18 @@ page 5407520 "BET FN Item Search"
     /// </summary>
     /// <returns>Return value of type Code[20].</returns>
     procedure GetSelectedItemNo(): Code[20]
+    var
+        SelRec: Record "BET FN Item Search";
     begin
-        exit(Rec."Item No.");
+        SelRec := CurrPage.Control5079224.Page.GetSelected();
+        //exit(Rec."Item No.");
+        exit(SelRec."Item No.");
+    end;
+
+    procedure GetSelected(var SelRec: Record "BET FN Item Search")
+
+    begin
+        SelRec := CurrPage.Control5079224.Page.GetSelected();
     end;
 
     /// <summary>
