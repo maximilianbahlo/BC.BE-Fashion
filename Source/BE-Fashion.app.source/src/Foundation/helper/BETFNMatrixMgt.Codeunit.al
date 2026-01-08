@@ -655,7 +655,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
             SizeCaptions_P[I_L] := '11,' + ConvertStr(MatrixBuffer_PT."Size Run", ',', '.') + ',' + Format(I_L) + ',' + Format(RecRef_L.Field(1000 + I_L));
     end;
 
-       procedure FormatValue2(var Value: Code[10]; IsQuantity: Boolean)
+    procedure FormatValue2(var Value: Code[10]; IsQuantity: Boolean)
     var
         DecimalBuffer: Decimal;
     begin
@@ -4852,7 +4852,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
         MatrixBuffer_PT.Reset();
     end;
 
-    local procedure CreatePurchMatrixLine(var MatrixBuffer_PT: Record "BET FN Matrix Buffer"; var NextEntryNo_P: Integer; PurchaseLine_PT: Record "Purchase Line"; LineType_P: Integer; LotType_P: Integer; SizeRun_P: Code[10]; SizeRunGroup_P: Code[10]; ColourEntryBuffer_PT: Record "BET FN Colour Entry Buffer"; LotCode_P: Code[10]; LotExists_P: Boolean; CurrentEntryNoSize_P: Integer; Description2_P: Text)
+    local procedure CreatePurchMatrixLine(var MatrixBuffer_PT: Record "BET FN Matrix Buffer"; var NextEntryNo_P: Integer; PurchaseLine_PT: Record "Purchase Line"; LineType_P: Enum "BET FN Matrix Buffer Line Type"; LotType_P: Integer; SizeRun_P: Code[10]; SizeRunGroup_P: Code[10]; ColourEntryBuffer_PT: Record "BET FN Colour Entry Buffer"; LotCode_P: Code[10]; LotExists_P: Boolean; CurrentEntryNoSize_P: Integer; Description2_P: Text)
     var
         Item_LT: Record Item;
         PurchaseHeader_LT: Record "Purchase Header";

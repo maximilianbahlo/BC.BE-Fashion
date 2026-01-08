@@ -102,12 +102,10 @@ table 5079202 "BET FN Matrix Buffer"
         {
             Caption = 'Vendor Colour Description';
         }
-        field(501; "Line Type"; Option)
+        field(501; "Line Type"; Enum "BET FN Matrix Buffer Line Type")
         {
             Caption = 'Line Type';
             Editable = false;
-            OptionCaption = 'Quantity,Size,Total,----------,Price,Quantity to Receive,Total Receipt,Quantity Lot Base,Reference Size';
-            OptionMembers = Quantity,Size,Total,Space,Price,"Quantity to Receive","Total Receipt","Quantity Lot Base","Reference Size";
             ToolTip = 'Specifies the Line Type.';
         }
         field(502; "Entry No. Size"; Integer)
