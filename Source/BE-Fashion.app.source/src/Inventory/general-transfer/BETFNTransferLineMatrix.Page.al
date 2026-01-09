@@ -25,6 +25,12 @@ page 5079368 "BET FN Transfer Line Matrix"
             {
                 Editable = false;
             }
+            field("Item No. 2"; Rec."Item No. 2")
+            {
+                Caption = 'Item No. 2';
+                Editable = false;
+                Visible = false;
+            }
             field("Description 3"; Rec."Description 3")
             {
                 Editable = false;

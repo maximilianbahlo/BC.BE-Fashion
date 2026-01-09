@@ -177,6 +177,11 @@ page 5232545 "BET FN Item Availability Mtx"
                 {
                     Caption = 'Item No.';
                 }
+                field("Item No. 2 FlowField"; Rec."Item No. 2 FlowField")
+                {
+                    Caption = 'Item No. 2';
+                    Visible = false;
+                }
                 field("Item Description"; Rec."Item Description")
                 {
                     Caption = 'Item Description';

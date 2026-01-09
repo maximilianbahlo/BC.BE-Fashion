@@ -507,6 +507,7 @@ codeunit 5079327 "BET FN Replenishment Mgt"
             ReplenishmentLineBuffer_PT."Document No." := ReplenishmentHeader_PT."No.";
             ReplenishmentLineBuffer_PT."Line No." := NextLineNo_P;
             ReplenishmentLineBuffer_PT."Item No." := ItemNo_P;
+            ReplenishmentLineBuffer_PT."Item No. 2" := Item_LT."No. 2";
             ReplenishmentLineBuffer_PT."Size Run" := ItemVariant_LT."BET FN Size Run";
             ReplenishmentLineBuffer_PT.Size := ItemVariant_LT."BET FN Size";
             ReplenishmentLineBuffer_PT.Colour := ItemVariant_LT."BET FN Colour";

@@ -291,6 +291,7 @@ tableextension 5407872 "BET FN Phys Invt Rcpt Ln Ext" extends "Phys. Invt. Recor
 
             CalcFormula = lookup(Item."No. 2" where("No." = field("Item No.")));
             Caption = 'No. 2';
+            ToolTip = 'Calculates the No. 2. based on No.';
             Editable = false;
             FieldClass = FlowField;
         }

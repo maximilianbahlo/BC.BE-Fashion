@@ -221,6 +221,11 @@ table 5079397 "BET FN Replenishment Line"
             DecimalPlaces = 0 : 2;
             ToolTip = 'Specifies the Quantity.';
         }
+        field(122; "Item No. 2"; Code[20])
+        {
+            Caption = 'Item No. 2';
+            ToolTip = 'Specifies the Item No. 2.';
+        }
     }
 
     keys

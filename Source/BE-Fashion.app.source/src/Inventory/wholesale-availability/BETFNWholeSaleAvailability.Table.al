@@ -38,7 +38,7 @@ table 5079306 "BET FN Whole Sale Availability"
             OptionMembers = Size,"Order",Inventory,Available,"To ship",Remaining,Price,PurchOrder,"To pick",Picked,"Not To Pack",Free;
             ToolTip = 'Specifies the Line Type.';
         }
-        field(5; Date; Date)
+        field(5; "Date"; Date)
         {
             Caption = 'Date';
             ToolTip = 'Specifies the Date.';
@@ -63,7 +63,7 @@ table 5079306 "BET FN Whole Sale Availability"
             Caption = 'Item Description';
             ToolTip = 'Specifies the Item Description.';
         }
-        field(10; Text; Text[100])
+        field(10; "Text"; Text[100])
         {
             Caption = 'Text';
             ToolTip = 'Specifies the Text.';
@@ -76,6 +76,7 @@ table 5079306 "BET FN Whole Sale Availability"
         {
 
             CalcFormula = lookup(Item."No. 2" where("No." = field("Item No.")));
+            ToolTip = 'Calculates the Item No. 2 based on Item No. 1.';
             Caption = 'Item No. 2';
             Editable = false;
             FieldClass = FlowField;
@@ -88,6 +89,7 @@ table 5079306 "BET FN Whole Sale Availability"
         field(29; "Item No. 2"; Code[20])
         {
             Caption = 'Item No. 2';
+            ToolTip = 'Specifies the Item No. 2.';
             TableRelation = Item;
         }
         field(30; Negative; Boolean)

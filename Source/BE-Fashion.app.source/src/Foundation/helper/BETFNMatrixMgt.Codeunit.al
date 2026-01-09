@@ -114,6 +114,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     MatrixBuffer_PT."Entry No." := NextEntryNo_L;
                     NextEntryNo_L := NextEntryNo_L + 1;
                     MatrixBuffer_PT."Item No." := Item_LT."No.";
+                    MatrixBuffer_PT."Item No. 2" := Item_LT."No. 2";
                     MatrixBuffer_PT."Size Run" := SizeRunsAssigned_LT."Size Run";
                     MatrixBuffer_PT."Line Type" := MatrixBuffer_PT."Line Type"::Size;
                     MatrixBuffer_PT."Source Type" := Database::"Transfer Line";
@@ -146,6 +147,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                                 MatrixBuffer_PT."Entry No." := NextEntryNo_L;
                                 NextEntryNo_L := NextEntryNo_L + 1;
                                 MatrixBuffer_PT."Item No." := Item_LT."No.";
+                                MatrixBuffer_PT."Item No. 2" := Item_LT."No. 2";
                                 MatrixBuffer_PT.Colour := ColoursAssigned_LT."Colour Code";
                                 MatrixBuffer_PT.Description := Item_LT.Description;
                                 MatrixBuffer_PT."Description 2" := ColoursAssigned_LT."Colour Description";
@@ -171,6 +173,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     MatrixBuffer_PT."Entry No." := NextEntryNo_L;
                     NextEntryNo_L := NextEntryNo_L + 1;
                     MatrixBuffer_PT."Item No." := Item_LT."No.";
+                    MatrixBuffer_PT."Item No. 2" := Item_LT."No. 2";
                     MatrixBuffer_PT."Size Run" := SizeRunsAssigned_LT."Size Run";
                     MatrixBuffer_PT."Line Type" := MatrixBuffer_PT."Line Type"::Total;
                     MatrixBuffer_PT."Source Type" := Database::"Transfer Line";
@@ -184,6 +187,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     MatrixBuffer_PT."Entry No." := NextEntryNo_L;
                     NextEntryNo_L := NextEntryNo_L + 1;
                     MatrixBuffer_PT."Item No." := Item_LT."No.";
+                    MatrixBuffer_PT."Item No. 2" := Item_LT."No. 2";
                     MatrixBuffer_PT."Size Run" := SizeRunsAssigned_LT."Size Run";
                     MatrixBuffer_PT."Line Type" := MatrixBuffer_PT."Line Type"::Space;
                     MatrixBuffer_PT."Source Type" := Database::"Transfer Line";
@@ -233,6 +237,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     MatrixBuffer_PT."Entry No." := NextEntryNo_L;
                     NextEntryNo_L := NextEntryNo_L + 1;
                     MatrixBuffer_PT."Item No." := TransferLine_PT."Item No.";
+                    MatrixBuffer_PT."Item No. 2" := TransferLine_PT."BET FN Item No 2";
                     MatrixBuffer_PT."Size Run" := SizeRunsAssigned_LT."Size Run";
                     MatrixBuffer_PT."Line Type" := MatrixBuffer_PT."Line Type"::Size;
                     MatrixBuffer_PT."Source Type" := Database::"Transfer Line";
@@ -266,6 +271,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                                 MatrixBuffer_PT."Entry No." := NextEntryNo_L;
                                 NextEntryNo_L := NextEntryNo_L + 1;
                                 MatrixBuffer_PT."Item No." := TransferLine_PT."Item No.";
+                                MatrixBuffer_PT."Item No. 2" := TransferLine_PT."BET FN Item No 2";
                                 MatrixBuffer_PT.Colour := ColoursAssigned_LT."Colour Code";
                                 MatrixBuffer_PT.Description := TransferLine_PT.Description;
                                 MatrixBuffer_PT."Description 2" := ColoursAssigned_LT."Colour Description";
@@ -292,6 +298,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     MatrixBuffer_PT."Entry No." := NextEntryNo_L;
                     NextEntryNo_L := NextEntryNo_L + 1;
                     MatrixBuffer_PT."Item No." := TransferLine_PT."Item No.";
+                    MatrixBuffer_PT."Item No. 2" := TransferLine_PT."BET FN Item No 2";
                     MatrixBuffer_PT."Size Run" := SizeRunsAssigned_LT."Size Run";
                     MatrixBuffer_PT."Line Type" := MatrixBuffer_PT."Line Type"::Total;
                     MatrixBuffer_PT."Source Type" := Database::"Transfer Line";
@@ -305,6 +312,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     MatrixBuffer_PT."Entry No." := NextEntryNo_L;
                     NextEntryNo_L := NextEntryNo_L + 1;
                     MatrixBuffer_PT."Item No." := TransferLine_PT."Item No.";
+                    MatrixBuffer_PT."Item No. 2" := TransferLine_PT."BET FN Item No 2";
                     MatrixBuffer_PT."Size Run" := SizeRunsAssigned_LT."Size Run";
                     MatrixBuffer_PT."Line Type" := MatrixBuffer_PT."Line Type"::Space;
                     MatrixBuffer_PT."Source Type" := Database::"Transfer Line";
@@ -1914,6 +1922,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                                 MatrixBuffer_PT."Entry No." := NextEntryNo_L;
                                 NextEntryNo_L := NextEntryNo_L + 10000;
                                 MatrixBuffer_PT."Item No." := SalesLine_PT."No.";
+                                MatrixBuffer_PT."Item No. 2" := SalesLine_PT."BET FN No 2";
                                 MatrixBuffer_PT."Size Run" := FilterSizeRunCode_L;
                                 MatrixBuffer_PT."Line Type" := MatrixBuffer_PT."Line Type"::Size;
                                 MatrixBuffer_PT."Source Type" := Database::"Sales Line";
@@ -2052,6 +2061,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                                                         MatrixBuffer_PT."Entry No." := NextEntryNo_L;
                                                         NextEntryNo_L := NextEntryNo_L + 10000;
                                                         MatrixBuffer_PT."Item No." := SalesLine_PT."No.";
+                                                        MatrixBuffer_PT."Item No. 2" := SalesLine_PT."BET FN No 2";
                                                         MatrixBuffer_PT.Colour := ''; // TempColoursAssigned_LTT."Colour Code";
                                                         MatrixBuffer_PT.Description := SalesLine_PT.Description;
                                                         MatrixBuffer_PT."Description 2" := ''; // TempColoursAssigned_LTT."Colour Description";
@@ -2081,6 +2091,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                                                     MatrixBuffer_PT."Entry No." := NextEntryNo_L;
                                                     NextEntryNo_L := NextEntryNo_L + 10000;
                                                     MatrixBuffer_PT."Item No." := SalesLine_PT."No.";
+                                                    MatrixBuffer_PT."Item No. 2" := SalesLine_PT."BET FN No 2";
                                                     MatrixBuffer_PT.Colour := TempColoursAssigned_LTT."Colour Code";
                                                     MatrixBuffer_PT.Description := SalesLine_PT.Description;
                                                     MatrixBuffer_PT."Description 2" := TempColoursAssigned_LTT."Colour Description";
@@ -2122,6 +2133,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                         MatrixBuffer_PT."Entry No." := NextEntryNo_L;
                         NextEntryNo_L := NextEntryNo_L + 10000;
                         MatrixBuffer_PT."Item No." := SalesLine_PT."No.";
+                        MatrixBuffer_PT."Item No. 2" := SalesLine_PT."BET FN No 2";
                         MatrixBuffer_PT."Line Type" := MatrixBuffer_PT."Line Type"::Total;
                         MatrixBuffer_PT."Source Type" := Database::"Sales Line";
                         MatrixBuffer_PT."Source Subtype" := SalesLine_PT."Document Type".AsInteger();
@@ -2134,6 +2146,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                         MatrixBuffer_PT."Entry No." := NextEntryNo_L;
                         NextEntryNo_L := NextEntryNo_L + 10000;
                         MatrixBuffer_PT."Item No." := SalesLine_PT."No.";
+                        MatrixBuffer_PT."Item No. 2" := SalesLine_PT."BET FN No 2";
                         MatrixBuffer_PT."Line Type" := MatrixBuffer_PT."Line Type"::Space;
                         MatrixBuffer_PT."Source Type" := Database::"Sales Line";
                         MatrixBuffer_PT."Source Subtype" := SalesLine_PT."Document Type".AsInteger();
@@ -4864,6 +4877,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
         MatrixBuffer_PT."Lot Type" := LotType_P;
 
         MatrixBuffer_PT."Item No." := PurchaseLine_PT."No.";
+        MatrixBuffer_PT."Item No. 2" := PurchaseLine_PT."BET FN No 2";
         MatrixBuffer_PT."Size Run" := SizeRun_P;
         MatrixBuffer_PT."Size Run Group" := SizeRunGroup_P;
         MatrixBuffer_PT.Colour := ColourEntryBuffer_PT."Colour Code";

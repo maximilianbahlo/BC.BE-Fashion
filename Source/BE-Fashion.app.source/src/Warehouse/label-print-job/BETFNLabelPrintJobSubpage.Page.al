@@ -26,6 +26,10 @@ page 5079322 "BET FN Label Print Job Subpage"
                 field("Item No."; Rec."Item No.")
                 {
                 }
+                field("Item No. 2"; Rec."Item No. 2")
+                {
+                    Visible = false;
+                }
                 field("Item Description"; Rec."Item Description")
                 {
                     Visible = false;

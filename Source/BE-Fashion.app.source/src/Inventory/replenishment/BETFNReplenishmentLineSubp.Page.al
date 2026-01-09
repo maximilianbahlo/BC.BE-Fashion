@@ -26,6 +26,11 @@ page 5079364 "BET FN Replenishment Line Subp"
                 {
                     Editable = false;
                 }
+                field("Item No. 2"; Rec."Item No. 2")
+                {
+                    Editable = false;
+                    Visible = false;
+                }
                 field("Item Description"; Rec."Item Description")
                 {
                     Editable = false;

@@ -419,6 +419,12 @@ table 5079202 "BET FN Matrix Buffer"
             Editable = false;
             FieldClass = FlowField;
         }
+        field(30; "Item No. 2"; Code[20])
+        {
+            Caption = 'Item No. 2';
+            ToolTip = 'Specifies the Item No. 2.';
+            Editable = false;
+        }
     }
 
     keys

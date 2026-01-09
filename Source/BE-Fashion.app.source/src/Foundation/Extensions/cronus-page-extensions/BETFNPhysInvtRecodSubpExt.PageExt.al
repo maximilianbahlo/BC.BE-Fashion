@@ -6,6 +6,14 @@ pageextension 5407725 "BET FN Phys InvtRecod Subp Ext" extends "Phys. Invt. Reco
 {
     layout
     {
+        addafter("Item No.")
+        {
+            field("BET FN Item No. 2"; Rec."BET FN No 2")
+            {
+                ApplicationArea = All;
+                Visible = false;
+            }
+        }
         addafter("Variant Code")
         {
             field("BET FN Colour"; Rec."BET FN Colour")

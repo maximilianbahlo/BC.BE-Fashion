@@ -61,11 +61,16 @@ table 5079321 "BET FN Label Print Job Line"
                 CheckItemTrackingLinesExist(Rec, FieldCaption("Item No."));
                 if "Item No." <> xRec."Item No." then begin
                     Validate("Variant Code", '');
-                    if Item_LT.Get("Item No.") then
-                        "Item Description" := Item_LT.Description
-                    else
+                    if Item_LT.Get("Item No.") then begin
+                        "Item Description" := Item_LT.Description;
+                        "Item No. 2" := Item_LT."No. 2";
+                    end
+                    else begin
                         "Item Description" := '';
+                        "Item No. 2" := '';
+                    end;
                     GetSalesPrice(Rec);
+
                 end;
             end;
         }
@@ -254,6 +259,44 @@ table 5079321 "BET FN Label Print Job Line"
         field(25; "Size Sequence"; Integer)
         {
             Caption = 'Size Sequence';
+        }
+        field(27; "Item No. 2"; Code[20])
+        {
+            Caption = 'Item No. 2';
+            DataClassification = CustomerContent;
+            ToolTip = 'Specifies the number 2 of the item a label has to be printed.';
+            trigger OnLookup()
+            var
+                Item: Record Item;
+            begin
+                if "Item No." <> '' then begin
+                    Item.Get("Item No.");
+                    if Page.RunModal(0, Item) = Action::LookupOK then
+                        Validate("Item No. 2", Item."No. 2");
+                end
+            end;
+
+            trigger OnValidate()
+            var
+                Item: Record Item;
+                NoIsNotUniqueErr: Label 'Item No. 2 %1 is not unique. Please ensure that Item No. 2 is unique before proceeding.', Comment = '%1: Item No. 2';
+                NoItemFoundErr: Label 'No item found for Item No. 2 %1.', Comment = '%1: Item No. 2';
+            begin
+                if "Item No. 2" <> '' then
+                    if "Item No. 2" <> xRec."Item No. 2" then begin
+                        Item.Reset();
+                        Item.SetCurrentKey("No. 2");
+                        Item.SetRange("No. 2", "Item No. 2");
+                        if Item.FindSet() then begin
+                            if Item.Next() = 0 then
+                                Validate("Item No.", Item."No.")
+                            else
+                                Error(NoIsNotUniqueErr, "Item No. 2");
+                        end
+                        else
+                            Error(NoItemFoundErr, "Item No. 2");
+                    end
+            end;
         }
     }
 
