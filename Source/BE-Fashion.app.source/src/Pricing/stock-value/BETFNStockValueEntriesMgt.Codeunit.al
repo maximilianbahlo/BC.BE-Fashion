@@ -64,6 +64,7 @@ codeunit 5232589 "BET FN Stock Value Entries Mgt"
         ValuationPrice_L := 0;
         ReductionExp_L := 0;
         ReductionAct_L := 0;
+        GetFashionSetup();
         // VK Lagerbewertung
         if ItemLedgerEntry_PT."Entry Type" <> ItemLedgerEntry_PT."Entry Type"::Transfer then begin
             StockValueEntry_GT."Stock Value Entry Type" := StockValueEntry_GT."Stock Value Entry Type"::"Stock Value";
@@ -108,8 +109,6 @@ codeunit 5232589 "BET FN Stock Value Entries Mgt"
             if ItemLedgerEntry_PT.Correction and (not ItemLedgerEntry_PT."BET FN Transfer Correction") then  // When undoing transfer shipment, no applied entries will be found at this moment.
                 exit;
 
-            if not BETFNFashionSetup.Get() then
-                exit;
             StockValueEntry_GT."Stock Value Entry Type" := StockValueEntry_GT."Stock Value Entry Type"::"Stock Value";
             StockValueEntry_GT."Valued Quantity" := ItemLedgerEntry_PT.Quantity;
             FindAppliedEntries(ItemLedgerEntry_PT, ValuationPrice_L, ReductionExp_L, ReductionAct_L, TotalApplQty_L);
