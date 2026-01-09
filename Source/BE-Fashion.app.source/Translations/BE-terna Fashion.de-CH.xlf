@@ -85191,12 +85191,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Matrix Buffer - Field Line Type - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Table 2334371428 - Field 158172202 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Quantity,Size,Total,----------,Price,Quantity to Receive,Total Receipt,Quantity Lot Base,Reference Size</source>
-          <target state="translated">Menge,Größe,Summe,----------,Preis,Menge akt. Lieferung,Summe akt. Lieferung,Lot Basis Menge,Referenzgröße</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Matrix Buffer - Field Line Type - Property OptionCaption</note>
-        </trans-unit>
         <trans-unit id="Table 2334371428 - Field 2161572060 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Location Code.</source>
           <target state="translated">Gibt den Lagerortcode an.</target>
@@ -217835,7 +217829,7 @@
         </trans-unit>
         <trans-unit id="Page 1945197519 - NamedType 226679703" size-unit="char" translate="yes" xml:space="preserve">
           <source>Pick Activities</source>
-          <target state="needs-translation"/>
+          <target state="translated">Kommissionierung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Whse Pick Activs - NamedType DataCapExLbl</note>
         </trans-unit>
@@ -280278,7 +280272,6 @@
         <trans-unit id="PageExtension 2394176922 - Action 4203320606 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
           <source>Create Item from Purchase Line. Required fields are Vendor Item No., Item Category, Size Run, Colour, Season, Description, Unit Cost. Additional fields may also be required depending on setup and vendor settings</source>
           <target state="translated">Errichte Artikelstammdaten</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Action BET FN Create Item - Property ToolTip</note>
         </trans-unit>
@@ -313797,6 +313790,60 @@
           <target state="translated">Text</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Loc Attr Field Type - EnumValue Text - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 658059666 - EnumValue 3635338911 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Price</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Matrix Buffer Line Type - EnumValue Price - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 658059666 - EnumValue 2704404533 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Quantity</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Matrix Buffer Line Type - EnumValue Quantity - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 658059666 - EnumValue 3305035771 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Quantity Lot Base</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Matrix Buffer Line Type - EnumValue Quantity Lot Base - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 658059666 - EnumValue 745995605 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Quantity to Receive</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Matrix Buffer Line Type - EnumValue Quantity to Receive - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 658059666 - EnumValue 1475279866 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reference Size</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Matrix Buffer Line Type - EnumValue Reference Size - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 658059666 - EnumValue 3964473375 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Size</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Matrix Buffer Line Type - EnumValue Size - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 658059666 - EnumValue 2397838112 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>----------</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Matrix Buffer Line Type - EnumValue Space - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 658059666 - EnumValue 245426702 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Total</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Matrix Buffer Line Type - EnumValue Total - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 658059666 - EnumValue 2391273874 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Total Receipt</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Matrix Buffer Line Type - EnumValue Total Receipt - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 343450792 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>MDE Process Type</source>
