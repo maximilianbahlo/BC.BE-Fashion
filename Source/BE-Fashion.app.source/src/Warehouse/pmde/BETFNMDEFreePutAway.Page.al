@@ -168,6 +168,12 @@ page 5407678 "BET FN MDE Free Put Away"
         }
     }
 
+    trigger OnOpenPage()
+    begin
+        TempBETFNMDEProcess."Location Code" := BETFNMDEGeneralMgtGlobal.GetUserLocation();
+        BETFNMDEFreeMovementMgt.InitMDEProcessForFreePutAway(TempBETFNMDEProcess);
+    end;
+
     protected var
         TempBETFNMDEProcess: Record "BET FN MDE Process" temporary;
 
@@ -195,8 +201,8 @@ page 5407678 "BET FN MDE Free Put Away"
         if BETFNMDEGeneralMgtGlobal.LookupWarehouseEmpoyee(WarehouseEmployee, '') then begin
             TempBETFNMDEProcess."Location Code" := WarehouseEmployee."Location Code";
             BETFNMDEFreeMovementMgt.InitMDEProcessForFreePutAway(TempBETFNMDEProcess);
-            UpdateXpansionControls();
         end;
+        UpdateXpansionControls();
         ClearPutBox();
     end;
 
