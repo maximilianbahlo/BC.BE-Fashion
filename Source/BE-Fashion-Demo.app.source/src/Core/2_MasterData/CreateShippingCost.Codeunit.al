@@ -6,10 +6,10 @@ codeunit 5240905 "Create Shipping Cost"
 {
     Access = Internal;
 
-    Permissions = tabledata "BET FN Shipping Cost" = RIMD;
+    Permissions = tabledata "BET FN Ship. Cost" = RIMD;
 
     var
-        BETFNShippingCostGlobal: Record "BET FN Shipping Cost";
+        BETFNShippingCostGlobal: Record "BET FN Ship. Cost";
         CountryRegionModule: Codeunit "Country/Region";
         ShippingLabels: Codeunit "Shipping Labels";
 
@@ -371,7 +371,7 @@ codeunit 5240905 "Create Shipping Cost"
     end;
 
 
-    local procedure CreateShippingCost(var BETFNShippingCost: Record "BET FN Shipping Cost"; TypeOfCalculation: Option; ShippingAgentCode: Code[20];
+    local procedure CreateShippingCost(var BETFNShippingCost: Record "BET FN Ship. Cost"; TypeOfCalculation: Option; ShippingAgentCode: Code[20];
     ShippingAgentServiceCode: Code[10]; ShippingUnit: Code[10]; CountryCode: Code[10]; "Weightto/Volumeto/No.ofShUnit": Decimal; CurrencyCode: Code[10];
     Costs: Decimal; Description: Text[30]; "Inland/Abroad": Option)
     begin

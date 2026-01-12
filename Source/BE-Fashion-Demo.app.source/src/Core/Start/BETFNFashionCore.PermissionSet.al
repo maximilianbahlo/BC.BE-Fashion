@@ -37,5 +37,5 @@ permissionset 5594452 "BET FN Fashion Core"
         tabledata "Shipment Method" = ri,
         tabledata "BET FN Fashion Setup" = rim,
         tabledata "BET FN Order Type" = ri,
-        tabledata "BET FN Shipping Cost" = rIMD;
+        tabledata "BET FN Ship. Cost" = rIMD;
 }
