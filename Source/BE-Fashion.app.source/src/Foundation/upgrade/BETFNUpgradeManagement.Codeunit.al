@@ -140,7 +140,9 @@
                               tabledata "Warehouse Receipt Line" = r,
                               tabledata "BET FN Intercompany Setup" = rm,
                               tabledata "Warehouse Shipment Line" = r,
-                              tabledata "BET FN Shpg Stations Rel Rpt" = rm;
+                              tabledata "BET FN Shpg Stations Rel Rpt" = rm,
+                              tabledata "BET FN Shipping Cost" = r,
+                              tabledata "BET FN Ship. Cost" = ri;
 
     trigger OnUpgradePerCompany()
     var
@@ -507,6 +509,12 @@
         if not UpgradeTagMgt.HasUpgradeTag(GetCopyPrintersBETFNShippingStationsRelRptTag()) then begin
             CopyPrinterFromPrinterNameBETFNShpgStationsRelRpt();
             UpgradeTagMgt.SetUpgradeTag(GetCopyPrintersBETFNShippingStationsRelRptTag());
+        end;
+
+        // Upgrade Type of Calculation Option to Enum and move data from "BET FN Shipping Cost" to "BET FN Shpt. Cost"
+        if not UpgradeTagMgt.HasUpgradeTag(GetShippingCostTypeOfCalculationEnumTag()) then begin
+            UpgradeShippingCostTypeOfCalculationToEnum();
+            UpgradeTagMgt.SetUpgradeTag(GetShippingCostTypeOfCalculationEnumTag());
         end;
     end;
 
@@ -3160,6 +3168,38 @@
     end;
     #endregion Copy Printers in BET FN Shipping Stations Rel Rpt
 
+    #region Shipping Cost Type of Calculation Enum
+    local procedure GetShippingCostTypeOfCalculationEnumTag(): Code[250]
+    begin
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('Be-Fashion-47475-ShippingCostTypeOfCalculationEnum-20260109');
+    end;
+
+    local procedure UpgradeShippingCostTypeOfCalculationToEnum()
+    var
+        ShippingCost: Record "BET FN Shipping Cost";
+        ShptCost: Record "BET FN Ship. Cost";
+    begin
+        ShippingCost.Reset();
+        if ShippingCost.FindSet(false) then
+            repeat
+                if not ShptCost.Get(ShippingCost."Type of Calculation",
+                                    ShippingCost."Shipping Agent Code",
+                                    ShippingCost."Shipping Agent Service Code",
+                                    ShippingCost."Shipping Unit",
+                                    ShippingCost."Country Code",
+                                    ShippingCost."Weightto/Volumeto/No.ofShUnit",
+                                    ShippingCost."Currency Code")
+                then begin
+                    ShptCost.Init();
+                    ShptCost.TransferFields(ShippingCost);
+                    ShptCost.SystemId := ShippingCost.SystemId;
+                    ShptCost.Insert(false, true);
+                end;
+            until ShippingCost.Next() = 0;
+    end;
+    #endregion Shipping Cost Type of Calculation Enum
+
     // Register the new upgrade tag for new companies when they are created.
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Upgrade Tag", OnGetPerCompanyUpgradeTags, '', false, false)]
     local procedure OnGetPerCompanyTags(var PerCompanyUpgradeTags: List of [Code[250]])
@@ -3220,5 +3260,6 @@
         PerCompanyUpgradeTags.Add(GetDefaultIcPostWhseRcptReturnShipmentTag());
         PerCompanyUpgradeTags.Add(GetIdentNosTypeToEnumTag());
         PerCompanyUpgradeTags.Add(GetCopyPrintersBETFNShippingStationsRelRptTag());
+        PerCompanyUpgradeTags.Add(GetShippingCostTypeOfCalculationEnumTag());
     end;
 }

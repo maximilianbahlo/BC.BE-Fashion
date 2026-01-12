@@ -4,6 +4,9 @@
 /// </summary>
 table 5079268 "BET FN Shipping Cost"
 {
+    ObsoleteState = Pending;
+    ObsoleteReason = '#47475 - Replaced by "BET FN Shpt. Cost" table.';
+    ObsoleteTag = '27.2';
     Caption = 'Shipping Cost';
     DrillDownPageId = "BET FN Shipping Costs";
     LookupPageId = "BET FN Shipping Costs";

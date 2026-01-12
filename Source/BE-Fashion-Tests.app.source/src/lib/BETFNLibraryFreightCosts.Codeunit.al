@@ -24,7 +24,7 @@ codeunit 92027 "BET FN Library - Freight Costs"
     /// <param name="UpToValue"></param>
     /// <param name="Costs"></param>
     /// <param name="InlAbroad"></param>
-    procedure CreateShippingCosts(var BETFNShippingCost: Record "BET FN Shipping Cost"; TypeOfCalc: Option; ShipAgentCode: Code[20]; ShipAgentServiceCode: Code[10]; ShippingUnit: Code[10]; CountryCode: Code[10]; UpToValue: Decimal; Costs: Decimal; InlAbroad: Option)
+    procedure CreateShippingCosts(var BETFNShippingCost: Record "BET FN Ship. Cost"; TypeOfCalc: Enum "BET FN Type of Calculation"; ShipAgentCode: Code[20]; ShipAgentServiceCode: Code[10]; ShippingUnit: Code[10]; CountryCode: Code[10]; UpToValue: Decimal; Costs: Decimal; InlAbroad: Option)
     begin
         BETFNShippingCost.Init();
         BETFNShippingCost."Type of Calculation" := TypeOfCalc;

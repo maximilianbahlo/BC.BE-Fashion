@@ -8,7 +8,7 @@ permissionset 5079463 "MDA-Whse - View"
     Permissions =
         tabledata "BET FN BE Warehouse Setup" = R,
         tabledata "BET FN Shipping Unit" = R,
-        tabledata "BET FN Shipping Cost" = R,
+        tabledata "BET FN Ship. Cost" = R,
         tabledata "BET FN Label Type" = R,
         tabledata "BET FN Picking Carriage Header" = R,
         tabledata "BET FN Picking Carriage Line" = R,

@@ -4,12 +4,15 @@
 /// </summary>
 page 5079268 "BET FN Shipping Costs"
 {
+    ObsoleteState = Pending;
+    ObsoleteReason = '#47475 - Replaced by "BET FN Shpt. Costs" page.';
+    ObsoleteTag = '27.2';
     ApplicationArea = All;
     Caption = 'Shipping Costs';
     DelayedInsert = true;
     PageType = List;
     SourceTable = "BET FN Shipping Cost";
-    UsageCategory = Lists;
+    UsageCategory = None;
     Extensible = true;
 
     layout

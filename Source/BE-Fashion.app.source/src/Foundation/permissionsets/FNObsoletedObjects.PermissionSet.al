@@ -26,6 +26,7 @@ permissionset 5138665 "FN Obsoleted Objects"
         tabledata "BET FN Temporary Dim Mgt Buf" =,
         tabledata "BET FN EDI Ptnr Prod Gr Conv" =,
         tabledata "BET FN Sales Line Matrix" =,
-        tabledata "BET FN EDI Ptnr ItemHrchy Conv" =;
+        tabledata "BET FN EDI Ptnr ItemHrchy Conv" =,
+        tabledata "BET FN Shipping Cost" =;
 #pragma warning restore AL0432
 }

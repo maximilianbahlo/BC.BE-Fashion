@@ -6,7 +6,7 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
 {
     Access = Public;
     Permissions = tabledata "BET FN Posted Whse Add Cst" = rmi,
-                      tabledata "BET FN Shipping Cost" = r,
+                      tabledata "BET FN Ship. Cost" = r,
                       tabledata "BET FN Warehouse Add Cst" = rid,
                       tabledata "Customer" = r,
                       tabledata "Posted Whse. Shipment Header" = r,
@@ -568,7 +568,7 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
 
     local procedure GetFreightCosts(GetShipmentperCalcTypes_PQ: Query "BET FN Get Shipment Calc Types"; ShippingAgentCode_P: Code[10]; ShippingAgentServiceCode_P: Code[10]; CurrencyCode_P: Code[10]; ShippingUnit_P: Code[10]; var NoOfPackages_P: Integer; var TotalWeight_P: Decimal; var TotalVolume_P: Decimal; var TotalFreightCost_P: Decimal; var FindShippingCosts_P: Boolean)
     var
-        ShippingCost_LT: Record "BET FN Shipping Cost";
+        ShippingCost_LT: Record "BET FN Ship. Cost";
         GetPackagesperShipment_LQ: Query "BET FN Get Packages Per Shpt";
         GetShipmentperShippingUnits_LQ: Query "BET FN Get Shipment Shpg Ut";
         FindShippingCosts_L: Boolean;

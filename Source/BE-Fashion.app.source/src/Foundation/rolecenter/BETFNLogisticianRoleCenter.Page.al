@@ -515,7 +515,7 @@ page 5232603 "BET FN Logistician Role Center"
                 {
                     ApplicationArea = All;
                     Caption = 'Shipping Costs';
-                    RunObject = page "BET FN Shipping Costs";
+                    RunObject = page "BET FN Ship. Costs";
                     ToolTip = 'Shipping Costs';
                 }
                 action("Entry/Exit Points")

@@ -28,7 +28,7 @@ codeunit 92026 "BET FN Freight Costs"
         ShipmentMethod: Record "Shipment Method";
         ShippingAgent: Record "Shipping Agent";
         ShippingAgentServices: Record "Shipping Agent Services";
-        BETFNShippingCost: Record "BET FN Shipping Cost";
+        BETFNShippingCost: Record "BET FN Ship. Cost";
     begin
         // [FEATURE] [Sales] [freight-costs]
         // [SCENARIO] Create whse shipment with calculated freight costs from packages.
@@ -71,7 +71,7 @@ codeunit 92026 "BET FN Freight Costs"
         SalesLine: Record "Sales Line";
         ShippingAgent: Record "Shipping Agent";
         ShippingAgentServices: Record "Shipping Agent Services";
-        BETFNShippingCost: Record "BET FN Shipping Cost";
+        BETFNShippingCost: Record "BET FN Ship. Cost";
         ShipmentMethod: Record "Shipment Method";
     begin
         // [FEATURE] [Sales] [freight-costs]

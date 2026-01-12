@@ -1265,7 +1265,7 @@ page 5232620 "BET FN Fashion Role Center"
                     ApplicationArea = All;
                     Caption = 'Shipping Costs';
                     ToolTip = 'Shipping Costs';
-                    RunObject = page "BET FN Shipping Costs";
+                    RunObject = page "BET FN Ship. Costs";
                 }
                 action("Type of Send Invoices")
                 {

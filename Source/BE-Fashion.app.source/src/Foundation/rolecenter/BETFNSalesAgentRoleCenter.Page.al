@@ -489,7 +489,7 @@ page 5232601 "BET FN Sales Agent Role Center"
                 {
                     ApplicationArea = All;
                     Caption = 'Shipping Costs';
-                    RunObject = page "BET FN Shipping Costs";
+                    RunObject = page "BET FN Ship. Costs";
                     ToolTip = 'Shipping Costs';
                 }
                 action("Type of Send Invoices")

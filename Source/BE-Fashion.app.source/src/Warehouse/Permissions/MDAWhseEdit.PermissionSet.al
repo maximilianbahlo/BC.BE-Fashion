@@ -8,7 +8,7 @@ permissionset 5079464 "MDA-Whse - Edit"
     IncludedPermissionSets = "MDA-Whse - View";
     Permissions =
         tabledata "BET FN Shipping Unit" = Rimd,
-        tabledata "BET FN Shipping Cost" = Rimd,
+        tabledata "BET FN Ship. Cost" = Rimd,
         tabledata "BET FN Label Type" = Rimd,
         tabledata "BET FN Picking Carriage Header" = Rimd,
         tabledata "BET FN Picking Carriage Line" = Rimd,
