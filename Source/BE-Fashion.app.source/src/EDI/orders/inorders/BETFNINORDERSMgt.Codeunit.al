@@ -813,6 +813,7 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
             end;
         end;
 
+        OnAfterCreateSalesOrderFromINORDERS(INORDERSHeader_PT, SalesHeader_LT);
         exit(true);
     end;
 
@@ -1128,6 +1129,11 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnCreateSalesHeaderFromINORDERSBeforeTransferCustomer(var SalesHeader_PT: Record "Sales Header"; var INORDERSHeader_PT: Record "BET FN IN ORDERS Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCreateSalesOrderFromINORDERS(var INORDERSHeader: Record "BET FN IN ORDERS Header"; var SalesHeader: Record "Sales Header")
     begin
     end;
 
