@@ -270,7 +270,7 @@ codeunit 5079410 "BET FN Item Functions"
                 if ItemReference2.IsEmpty() then begin
                     ItemReference.Init();
                     ItemReference."Reference Type" := ItemReference."Reference Type"::"BET FN GTIN";
-                    ItemReference."Reference No." := NoSeries.GetNextNo(BETFNFashionSetup."GTIN Codes", WorkDate(), true);
+                    ItemReference."Reference No." := NoSeries.GetNextNo(BETFNFashionSetup."GTIN Codes", WorkDate(), false);
                     ItemReference."Reference No." := BETFNCreateVrntsAndMore.CreateNewGTIN(CopyStr(ItemReference."Reference No.", 1, 12));
 
                     ItemReference."Item No." := Item."No.";
@@ -284,7 +284,7 @@ codeunit 5079410 "BET FN Item Functions"
                     ItemReference."BET FN Colour" := ItemVariant."BET FN Colour";
 
                     OnCreateGtinBeforeInsert(ItemReference, ItemVariant, Item, BETFNFashionSetup);
-                    ItemReference.Insert();
+                    ItemReference.Insert(true);
                 end;
             until ItemVariant.Next() = 0
         else
@@ -297,7 +297,7 @@ codeunit 5079410 "BET FN Item Functions"
                 if ItemReference2.IsEmpty() then begin
                     ItemReference.Init();
                     ItemReference."Reference Type" := ItemReference."Reference Type"::"BET FN GTIN";
-                    ItemReference."Reference No." := NoSeries.GetNextNo(BETFNFashionSetup."GTIN Codes", WorkDate(), true);
+                    ItemReference."Reference No." := NoSeries.GetNextNo(BETFNFashionSetup."GTIN Codes", WorkDate(), false);
                     ItemReference."Reference No." := BETFNCreateVrntsAndMore.CreateNewGTIN(CopyStr(ItemReference."Reference No.", 1, 12));
 
                     ItemReference."Item No." := Item."No.";
@@ -306,7 +306,7 @@ codeunit 5079410 "BET FN Item Functions"
                     ItemReference."BET FN No. Series" := BETFNFashionSetup."GTIN Codes";
 
                     OnCreateGtinBeforeInsert(ItemReference, ItemVariant, Item, BETFNFashionSetup);
-                    ItemReference.Insert();
+                    ItemReference.Insert(true);
                 end;
             end;
     end;

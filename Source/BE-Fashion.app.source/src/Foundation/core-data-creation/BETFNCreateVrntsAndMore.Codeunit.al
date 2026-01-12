@@ -266,7 +266,7 @@ codeunit 5079305 "BET FN Create Vrnts And More"
 
         OnBeforeInsertGTINRecord(ItemReference, ItemJournalLine);
 
-        ItemReference.Insert();
+        ItemReference.Insert(true);
     end;
 
     procedure InsertStatisticRecords(ItemJournalLine_PT: Record "Item Journal Line")

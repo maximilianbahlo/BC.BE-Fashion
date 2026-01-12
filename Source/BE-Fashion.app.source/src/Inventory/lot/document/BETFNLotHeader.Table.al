@@ -615,7 +615,7 @@ table 5079211 "BET FN Lot Header"
 
         if ItemReference2.IsEmpty() then begin
             ItemReference.Init();
-            ItemReference."Reference No." := NoSeries.GetNextNo(BETFNFashionSetup."GTIN Codes", WorkDate(), true);
+            ItemReference."Reference No." := NoSeries.GetNextNo(BETFNFashionSetup."GTIN Codes", WorkDate(), false);
 
             if StrLen(ItemReference."Reference No.") > 12 then
                 Error(EANLodeLengthErr);
@@ -639,7 +639,7 @@ table 5079211 "BET FN Lot Header"
             ItemReference."Item No." := Item."No.";
             ItemReference.Description := Item.Description;
             ItemReference."BET FN No. Series" := BETFNFashionSetup."GTIN Codes";
-            ItemReference.Insert();
+            ItemReference.Insert(true);
 
             Rec."GTIN Code" := ItemReference."Reference No.";
             Rec.Modify();
