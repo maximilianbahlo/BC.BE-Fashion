@@ -62,7 +62,7 @@ page 5232717 "BET FN Picking Proposal"
                     begin
                         Rec.SetFilter("Threshold Value Filter", '>=%1', Rec."Threshold Value");
                         Rec.CalcFields("Qty. Allocate 100%", "Qty. Allocate Threshold Value");
-                        CurrPage.Update(false);
+                        CurrPage.Update(true);
                     end;
                 }
                 field("Use Threshold Value"; Rec."Use Threshold Value")
