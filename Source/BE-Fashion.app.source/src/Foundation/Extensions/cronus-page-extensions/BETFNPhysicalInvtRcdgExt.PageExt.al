@@ -140,8 +140,8 @@ pageextension 5407723 "BET FN Physical Invt Rcdg Ext" extends "Phys. Inventory R
                         Rec.Modify(true);
 
                         Barcode_L := CopyStr(Value, 1, 20);
-                        BarcodeScanMgt_LC.InsertEANFromBarcodeToINVRecording(Barcode_L, Rec, Cancel_G, '', Factor_G);
                         Barcode_G := Barcode_L;
+                        BarcodeScanMgt_LC.InsertEANFromBarcodeToINVRecording(Barcode_L, Rec, Cancel_G, '', Factor_G);
                         PhysInvtRecordHeaderFunc_LC.GetLastScannInformation_FN(Rec, Barcode_G,
                                                 LastScanItemNo_G,
                                                 LastScanItemDescription_G,
