@@ -89,11 +89,11 @@ codeunit 5079241 "BET FN Tenant Media Mgt"
                         TenantMedia.Width := TenantMediaThumbnails2.Width;
                         TenantMedia.Height := TenantMediaThumbnails2.Height;
                         TenantMedia.Modify();
-                    end else begin
-                        Clear(TenantMedia.Content);
-                        TenantMedia.Width := 0;
-                        TenantMedia.Height := 0;
-                        TenantMedia.Modify();
+                        //end else begin /TODO Implement fallback logic if no thumbnail exists
+                        //Clear(TenantMedia.Content);
+                        //TenantMedia.Width := 0;
+                        //TenantMedia.Height := 0;
+                        //TenantMedia.Modify();
                     end;
                 end;
             until TenantMediaSet.Next() = 0;
