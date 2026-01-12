@@ -72,6 +72,13 @@ tableextension 5079208 "BET FN Copy Item Buffer Ext" extends "Copy Item Buffer"
             DataClassification = CustomerContent;
             ToolTip = 'Specifies if the value added services will be copied.';
         }
+        field(5079211; "BET FN Copy Item References"; Boolean)
+        {
+            Caption = 'Item References (excl. GTIN)';
+            DataClassification = CustomerContent;
+            AllowInCustomizations = AsReadWrite;
+            ToolTip = 'Specifies if the item references will be copied without copying the GTINs.';
+        }
     }
     #endregion [copy-item]
 }

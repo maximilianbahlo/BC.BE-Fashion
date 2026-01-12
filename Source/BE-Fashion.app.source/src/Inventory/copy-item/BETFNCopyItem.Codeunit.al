@@ -28,6 +28,7 @@ codeunit 5079222 "BET FN Copy Item Mgt"
                       tabledata "Inventory Setup" = r,
                       tabledata "Item" = rm,
                       tabledata "Item Variant" = ri,
+                      tabledata "Item Reference" = ri,
                       tabledata "No. Series Relationship" = r,
                       tabledata "Price List Line" = rd;
 
@@ -508,6 +509,70 @@ codeunit 5079222 "BET FN Copy Item Mgt"
                 ToValueAddedService."Source SystemId" := TargetItem.SystemId;
                 ToValueAddedService.Insert(true);
             until FromValueAddedService.Next() = 0;
+    end;
+
+    /// <summary>
+    /// Copy Item References (without GTIN) from source to target item.
+    /// </summary>
+    /// <param name="CopyItemBuffer">Buffer table from page copy item.</param>
+    /// <param name="SourceItem">Source item</param>
+    /// <param name="TargetItem">Target item</param>
+    internal procedure CopyItemReferences(var CopyItemBuffer: Record "Copy Item Buffer"; SourceItem: Record Item; var TargetItem: Record Item)
+    var
+        FromItemReference: Record "Item Reference";
+        ToItemReference: Record "Item Reference";
+    begin
+        if not CopyItemBuffer."BET FN Copy Item References" then
+            exit;
+
+        FromItemReference.Reset();
+        FromItemReference.SetRange("Item No.", SourceItem."No.");
+        FromItemReference.SetFilter("Reference Type", '<>%1&<>%2', FromItemReference."Reference Type"::"BET FN GTIN",
+                                                                   FromItemReference."Reference Type"::"BET FN Lot GTIN");
+        if FromItemReference.FindSet() then
+            repeat
+                ToItemReference.Init();
+                ToItemReference := FromItemReference;
+                ToItemReference."Item No." := TargetItem."No.";
+                ToItemReference.Insert();
+            until FromItemReference.Next() = 0;
+    end;
+
+    /// <summary>
+    /// Exchange copy of Item References from standard to FN behavior.
+    /// </summary>
+    /// <param name="CopyItemBuffer">Buffer table from page copy item.</param>
+    internal procedure SwitchCopyItemReferences(var CopyItemBuffer: Record "Copy Item Buffer")
+    begin
+        if CopyItemBuffer."Item References" then begin
+            CopyItemBuffer."Item References" := false;
+            CopyItemBuffer."BET FN Copy Item References" := true;
+        end;
+    end;
+
+    /// <summary>
+    /// Set copy all information for FN data
+    /// </summary>
+    /// <param name="CopyItemBuffer">Buffer table from page copy item.</param>
+    /// <param name="ShouldCopyAllInfo">Indicates whether all information should be copied.</param>
+    internal procedure ValidateShouldCopyAllInformation_FN(var CopyItemBuffer: Record "Copy Item Buffer"; ShouldCopyAllInfo: Boolean)
+    begin
+        if ShouldCopyAllInfo then begin
+            CopyItemBuffer."BET FN Copy Only Colours" := false;
+            CopyItemBuffer."BET FN Copy Selected Variants" := false;
+            CopyItemBuffer."BET FN Selected Variants Fltr" := '';
+        end;
+
+        CopyItemBuffer."BET FN Copy Fashion Documents" := ShouldCopyAllInfo;
+        CopyItemBuffer."BET FN Copy Washing Labels" := ShouldCopyAllInfo;
+        CopyItemBuffer."BET FN Copy Model Property" := ShouldCopyAllInfo;
+        CopyItemBuffer."BET FN Copy Process Chain" := ShouldCopyAllInfo;
+        CopyItemBuffer."BET FN Copy Colour Matrix" := ShouldCopyAllInfo;
+        CopyItemBuffer."BET FN Copy Colour Position" := ShouldCopyAllInfo;
+        CopyItemBuffer."BET FN Copy Advanced Texts" := ShouldCopyAllInfo;
+        CopyItemBuffer."BET FN Copy Value Add Services" := ShouldCopyAllInfo;
+        CopyItemBuffer."BET FN Copy Item References" := ShouldCopyAllInfo;
+        CopyItemBuffer.Modify();
     end;
 
 }

@@ -14,4 +14,13 @@ codeunit 5079224 "BET FN P729CopyItemEH"
         // [copy-item] Use ingredient no. series if the source item is an ingredient.
         CopyItemMgt_LC.SetIngredientNoSeries(CopyItemBuffer);
     end;
+
+    [EventSubscriber(ObjectType::Page, Page::"Copy Item", OnAfterValidateShouldCopyAllInformation, '', false, false)]
+    local procedure OnAfterValidateShouldCopyAllInformation_FN(var CopyItemBuffer: Record "Copy Item Buffer"; ShouldCopyAllInfo: Boolean)
+    var
+        CopyItemMgt: Codeunit "BET FN Copy Item Mgt";
+    begin
+        // [copy-item] Set copy all information for FN data
+        CopyItemMgt.ValidateShouldCopyAllInformation_FN(CopyItemBuffer, ShouldCopyAllInfo);
+    end;
 }

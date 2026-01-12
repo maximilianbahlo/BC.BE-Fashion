@@ -40,6 +40,9 @@ codeunit 5079223 "BET FN C730CopyItemEH"
 
         // [copy-item] Copy Value Added Services from source item to target item
         CopyItemMgt_LC.CopyValueAddedServices(CopyItemBuffer, SourceItem, TargetItem);
+
+        // [copy-item] Copy Item References (without GTIN) from source item to target item
+        CopyItemMgt_LC.CopyItemReferences(CopyItemBuffer, SourceItem, TargetItem);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Item", OnBeforeCopyItemVariants, '', false, false)]
@@ -49,6 +52,14 @@ codeunit 5079223 "BET FN C730CopyItemEH"
     begin
         // [copy-item] Copy the item variants to the target item.
         CopyItemMgt_LC.CopyItemVariants(TempCopyItemBuffer, FromItemNo, ToItemNo, IsHandled);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Item", OnBeforeCopyItem, '', false, false)]
+    local procedure OnBeforeCopyItem_FN(SourceItem: Record Item; var TargetItem: Record Item; CopyCounter: Integer; var CopyItemBuffer: Record "Copy Item Buffer")
+    var
+        CopyItemMgt: Codeunit "BET FN Copy Item Mgt";
+    begin
+        CopyItemMgt.SwitchCopyItemReferences(CopyItemBuffer)
     end;
 
 }

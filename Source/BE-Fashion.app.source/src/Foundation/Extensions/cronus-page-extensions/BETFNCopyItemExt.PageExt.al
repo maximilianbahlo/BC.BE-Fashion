@@ -23,6 +23,20 @@ pageextension 5079252 "BET FN Copy Item Ext" extends "Copy Item"
             end;
         }
 
+        modify(ItemReferences)
+        {
+            Visible = false;
+            Enabled = false;
+        }
+
+        addafter(Attributes)
+        {
+            field("BET FN Copy Item References"; Rec."BET FN Copy Item References")
+            {
+                ApplicationArea = All;
+            }
+        }
+
         addafter(ItemVariants)
         {
             field("BET FN Copy Selected Variants"; Rec."BET FN Copy Selected Variants")
