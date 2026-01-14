@@ -48,7 +48,15 @@ codeunit 5138673 "BET FN IC Inbx Outbx Mgt Funcs"
     /// <param name="ICOutboxTrans_PT">Record "IC Outbox Transaction".</param>
     /// <param name="ICInboxTrans_PT">VAR Record "IC Inbox Transaction".</param>
     procedure FillFNFieldsInOutboxTransToInbox(ICOutboxTrans_PT: Record "IC Outbox Transaction"; var ICInboxTrans_PT: Record "IC Inbox Transaction")
+    var
+        ICSetup: Record "BET FN Intercompany Setup";
     begin
+        if not ICSetup.Get() then
+            exit;
+
+        if not ICSetup."Use Fashion IC" then
+            exit;
+
         // FN-Felder in OutboxTransToInbox() füllen
         ICInboxTrans_PT."BET FN Delete Sales Order No" := ICOutboxTrans_PT."BET FN Delete Sales Order No";
         ICInboxTrans_PT."BET FN Undo Return Shipment No" := ICOutboxTrans_PT."BET FN Undo Return Shipment No";
@@ -68,7 +76,14 @@ codeunit 5138673 "BET FN IC Inbx Outbx Mgt Funcs"
         ICInboxItemChargeAs_LT: Record "BET FN IC Inbox Item Chrg";
         ICOutboxItemChargeAs_LT: Record "BET FN IC Outbx Item Chrg";
         ICPartner_LT: Record "IC Partner";
+        ICSetup: Record "BET FN Intercompany Setup";
     begin
+        if not ICSetup.Get() then
+            exit;
+
+        if not ICSetup."Use Fashion IC" then
+            exit;
+
         // IC-Eingang Artikel Zu-/Abschl.-Zuweisung aus IC Ausgang kopieren
         if not ICPartner_LT.Get(ICOutboxTransaction_PT."IC Partner Code") then
             exit;

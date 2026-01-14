@@ -5,6 +5,7 @@
 codeunit 5079434 "BET FN General Jnl Ln Funcs"
 {
     Access = Public;
+    Permissions = tabledata "BET FN Intercompany Setup" = r;
 
     /// <summary>
     /// FillExtDocNo.
@@ -31,7 +32,15 @@ codeunit 5079434 "BET FN General Jnl Ln Funcs"
     /// <param name="PurchaseHeader_PT">Record "Purchase Header".</param>
     /// <param name="GenJournalLine_PT">VAR Record "Gen. Journal Line".</param>
     procedure CopyFNFieldsFromPurchHeader(PurchaseHeader_PT: Record "Purchase Header"; var GenJournalLine_PT: Record "Gen. Journal Line")
+    var
+        ICSetup: Record "BET FN Intercompany Setup";
     begin
+        if not ICSetup.Get() then
+            exit;
+
+        if not ICSetup."Use Fashion IC" then
+            exit;
+
         // Übernommen aus TAB81
         GenJournalLine_PT."BET FN Intercompany Transac No" := PurchaseHeader_PT."BET FN Intercompany Transac No";  // [intercompany]
     end;
@@ -42,7 +51,15 @@ codeunit 5079434 "BET FN General Jnl Ln Funcs"
     /// <param name="SalesHeader_PT">Record "Sales Header".</param>
     /// <param name="GenJournalLine_PT">VAR Record "Gen. Journal Line".</param>
     procedure CopyFNFieldsFromSalesHeader(SalesHeader_PT: Record "Sales Header"; var GenJournalLine_PT: Record "Gen. Journal Line")
+    var
+        ICSetup: Record "BET FN Intercompany Setup";
     begin
+        if not ICSetup.Get() then
+            exit;
+
+        if not ICSetup."Use Fashion IC" then
+            exit;
+
         // Übernommen aus TAB81
         GenJournalLine_PT."BET FN Intercompany Transac No" := SalesHeader_PT."BET FN Intercompany Transac No";  // [intercompany]
     end;

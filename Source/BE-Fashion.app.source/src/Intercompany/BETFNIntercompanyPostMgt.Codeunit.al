@@ -51,7 +51,14 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                       tabledata "Warehouse Shipment Line" = r;
 
     trigger OnRun()
+    var
+        ICSetup: Record "BET FN Intercompany Setup";
     begin
+        if not ICSetup.Get() then
+            ICSetup.Init();
+
+        ICSetup.TestField("Use Fashion IC");
+
         CallCompleteICInboxAction(Rec);
     end;
 
@@ -367,6 +374,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     /// <param name="IsDelete">Boolean.</param>
     procedure SendICPurchOrder(PurchHeader: Record "Purchase Header"; IsDelete: Boolean)
     var
+        ICSetup: Record "BET FN Intercompany Setup";
         ICOutboxTransaction: Record "IC Outbox Transaction";
         ICOutboxExportFunctions: Codeunit "BET FN IC Outbx Expt Funcs";
         IsHandled: Boolean;
@@ -374,6 +382,12 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         if (PurchHeader."Document Type" <> PurchHeader."Document Type"::Order) or
            (PurchHeader."Buy-from IC Partner Code" = '')
         then
+            exit;
+
+        if not ICSetup.Get() then
+            exit;
+
+        if not ICSetup."Use Fashion IC" then
             exit;
 
         CheckPurchHeaderLocationCode(PurchHeader);
@@ -579,6 +593,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     /// <param name="ChangedFieldNo">Integer.</param>
     procedure PurchLineCheckChange(NewPurchaseLine: Record "Purchase Line"; ChangedFieldNo: Integer)
     var
+        ICSetup: Record "BET FN Intercompany Setup";
         SalesLine: Record "Sales Line";
         PurchaseLine: Record "Purchase Line";
         Field: Record "Field";
@@ -591,6 +606,12 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         if (NewPurchaseLine."Document Type" <> NewPurchaseLine."Document Type"::Order) or
            (NewPurchaseLine."BET FN Intercompany Dest Co" = '')
         then
+            exit;
+
+        if not ICSetup.Get() then
+            exit;
+
+        if not ICSetup."Use Fashion IC" then
             exit;
 
         SalesLine.ChangeCompany(NewPurchaseLine."BET FN Intercompany Dest Co");
@@ -1021,7 +1042,10 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
             exit;
 
         GetFashionICSetup();
-        if (not BETFNIntercompanySetup."Post Purchase Invoice") or (not BETFNIntercompanySetup."Use IC Transfer Order") or (not BETFNIntercompanySetup."Use Fashion IC") then
+        if not BETFNIntercompanySetup."Use Fashion IC" then
+            exit;
+
+        if (not BETFNIntercompanySetup."Post Purchase Invoice") or (not BETFNIntercompanySetup."Use IC Transfer Order") then
             exit;
 
         JobQueueEntry.Reset();
@@ -1994,6 +2018,8 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     begin
         GetFashionICSetup();
 
+        if not BETFNIntercompanySetup."Use Fashion IC" then
+            exit;
 
         if not PostedWarehouseReceiptHeader."BET FN Crtd Frm ICInbx Transac" then
             exit;
@@ -2560,11 +2586,18 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     procedure CheckIfInboxIsProcessedBeforeReopen(SalesHeader: Record "Sales Header")
     var
         ICInboxTransaction: Record "IC Inbox Transaction";
+        ICSetup: Record "BET FN Intercompany Setup";
         WaitWhileProcessingFinishesErr: Label '%1 found. Please wait while the processing finishes.', Comment = '%1';
     begin
         if (SalesHeader."Document Type" <> SalesHeader."Document Type"::Order) or
            (SalesHeader."Sell-to IC Partner Code" = '')
         then
+            exit;
+
+        if not ICSetup.Get() then
+            exit;
+
+        if not ICSetup."Use Fashion IC" then
             exit;
 
         ICInboxTransaction.Reset();
@@ -2584,11 +2617,18 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     procedure CheckPurchHeaderOrderType(PurchaseHeader: Record "Purchase Header")
     var
         ICPartner: Record "IC Partner";
+        ICSetup: Record "BET FN Intercompany Setup";
         BETFNIntercomapnySetup: Record "BET FN Intercompany Setup";
     begin
         if (PurchaseHeader."Document Type" <> PurchaseHeader."Document Type"::Order) or
            (PurchaseHeader."Buy-from IC Partner Code" = '')
         then
+            exit;
+
+        if not ICSetup.Get() then
+            exit;
+
+        if not ICSetup."Use Fashion IC" then
             exit;
 
         GetICPartner(PurchaseHeader."Buy-from IC Partner Code", ICPartner);
@@ -2719,6 +2759,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     /// <param name="ChangedFieldNo_P">Integer.</param>
     procedure SalesLineCheckChange(NewSalesLine_PT: Record "Sales Line"; ChangedFieldNo_P: Integer)
     var
+        ICSetup: Record "BET FN Intercompany Setup";
         SalesLine: Record "Sales Line";
         PurchaseLine: Record "Purchase Line";
         Field: Record "Field";
@@ -2733,6 +2774,13 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
            (NewSalesLine_PT."BET FN Intercompany Source No" = '')
         then
             exit;
+
+        if not ICSetup.Get() then
+            exit;
+
+        if not ICSetup."Use Fashion IC" then
+            exit;
+
         OnBeforeSalesLineCheckChange(NewSalesLine_PT, ChangedFieldNo_P, IsHandled);
         if IsHandled then
             exit;
@@ -3103,7 +3151,14 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     procedure SendICSalesOrderOnSalesHeaderDelete(SalesHeader: Record "Sales Header")
     var
         ICInboxTransaction: Record "IC Inbox Transaction";
+        ICSetup: Record "BET FN Intercompany Setup";
     begin
+        if not ICSetup.Get() then
+            exit;
+
+        if not ICSetup."Use Fashion IC" then
+            exit;
+
         // Verknüpfte Einkaufsbestellung löschen, wenn Verkaufsauftrag gelöscht wird
         if (SalesHeader."Document Type" <> SalesHeader."Document Type"::Order) or
             (SalesHeader."Sell-to IC Partner Code" = '')
@@ -3128,7 +3183,14 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     procedure SendICPurchOrderOnPurchHeaderDelete(PurchaseHeader: Record "Purchase Header")
     var
         ICInboxTransaction: Record "IC Inbox Transaction";
+        ICSetup: Record "BET FN Intercompany Setup";
     begin
+        if not ICSetup.Get() then
+            exit;
+
+        if not ICSetup."Use Fashion IC" then
+            exit;
+
         // Verknüpfter Verkaufsauftrag löschen, wenn Einkaufsbestellung gelöscht wird
         if (PurchaseHeader."Document Type" <> PurchaseHeader."Document Type"::Order) or
             (PurchaseHeader."Buy-from IC Partner Code" = '')
@@ -3161,7 +3223,14 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     /// </summary>
     /// <param name="ICOutboxTransaction">VAR Record "IC Outbox Transaction".</param>
     procedure SetICOutboxDocumentTypeFN(var ICOutboxTransaction: Record "IC Outbox Transaction")
+    var
+        ICSetup: Record "BET FN Intercompany Setup";
     begin
+        if not ICSetup.Get() then
+            exit;
+        if not ICSetup."Use Fashion IC" then
+            exit;
+
         if ICOutboxTransaction."Document Type" = ICOutboxTransaction."Document Type"::" " then
             ICOutboxTransaction."Document Type" := ICOutboxTransaction."Document Type"
     end;
@@ -3171,7 +3240,15 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     /// </summary>
     /// <param name="SalesHeader">VAR Record "Sales Header".</param>
     procedure ResetICSourceCompanyInSalesDoc(var SalesHeader: Record "Sales Header")
+    var
+        ICSetup: Record "BET FN Intercompany Setup";
     begin
+        if not ICSetup.Get() then
+            exit;
+
+        if not ICSetup."Use Fashion IC" then
+            exit;
+
         // IC Source Company zurücksetzen
         if (SalesHeader."Document Type" in [SalesHeader."Document Type"::Invoice, SalesHeader."Document Type"::"Credit Memo"]) and
     (SalesHeader."Sell-to IC Partner Code" <> '') then
@@ -3185,7 +3262,15 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     /// </summary>
     /// <param name="SalesHeader">VAR Record "Sales Header".</param>
     procedure SendICSalesOrderOnRelease(var SalesHeader: Record "Sales Header")
+    var
+        ICSetup: Record "BET FN Intercompany Setup";
     begin
+        if not ICSetup.Get() then
+            exit;
+
+        if not ICSetup."Use Fashion IC" then
+            exit;
+
         // Verkaufsauftrag per IC senden bei Freigabe
         SendICSalesOrder(SalesHeader, false);
         CheckItemChargeForIC(SalesHeader, true);
@@ -3220,7 +3305,15 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     /// <param name="GLEntry">VAR Record "G/L Entry".</param>
     /// <param name="GenJournalLine">VAR Record "Gen. Journal Line".</param>
     procedure CopyICFieldsToGLEntry(var GLEntry: Record "G/L Entry"; var GenJournalLine: Record "Gen. Journal Line")
+    var
+        ICSetup: Record "BET FN Intercompany Setup";
     begin
+        if not ICSetup.Get() then
+            exit;
+
+        if not ICSetup."Use Fashion IC" then
+            exit;
+
         GLEntry."BET FN Intercompany Transac No" := GenJournalLine."BET FN Intercompany Transac No";
     end;
 
@@ -3381,6 +3474,16 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
             BETFNHelpersSetup.GetFashionICSetup(BETFNIntercompanySetup);
             GotFashionICSetup := true;
         end;
+    end;
+
+    /// <summary>
+    /// UseFNIntercompany.
+    /// </summary>
+    /// <returns>Return value of type Boolean.</returns>
+    procedure UseFNIntercompany(): Boolean
+    begin
+        GetFashionICSetup();
+        exit(BETFNIntercompanySetup."Use Fashion IC");
     end;
 
     #region EventPublisher

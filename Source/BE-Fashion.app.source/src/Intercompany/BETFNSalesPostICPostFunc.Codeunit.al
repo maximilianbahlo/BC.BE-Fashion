@@ -20,8 +20,15 @@ codeunit 5079225 "BET FN Sales Post IC Post Func"
     procedure CheckICSourceNo(var SalesHeader_PT: Record "Sales Header")
     var
         ICPartner_LT: Record "IC Partner";
+        ICSetup: Record "BET FN Intercompany Setup";
         CannotBeEmptyInErr: Label '''%1'' cannot be empty in ''%2'' ''%3''. Please check if the IC inbox transaction for document no. ''%4'' has been processed in the attached IC company ''%5''.', Comment = '%1 %2 %3 %4 %5';
     begin
+        if not ICSetup.Get() then
+            exit;
+
+        if not ICSetup."Use Fashion IC" then
+            exit;
+
         if (SalesHeader_PT."Sell-to IC Partner Code" <> '') and (SalesHeader_PT."Document Type" = SalesHeader_PT."Document Type"::Order) then
             if SalesHeader_PT."BET FN Intercompany Source No" = '' then begin
                 ICPartner_LT.Get(SalesHeader_PT."Sell-to IC Partner Code");
@@ -72,16 +79,16 @@ codeunit 5079225 "BET FN Sales Post IC Post Func"
     /// <param name="SalesHeader_PT"></param>
     procedure CheckICDocument(SalesHeader_PT: Record "Sales Header")
     var
-        ICSetup_LT: Record "BET FN Intercompany Setup";
+        ICSetup: Record "BET FN Intercompany Setup";
         ReturnShipmentHeader_LT: Record "Return Shipment Header";
         SalesLine_LT: Record "Sales Line";
         CannotBeInvoicedIcErr: Label 'Only shipped Items and not shipped G/L Accounts can be invoiced intercompany.';
         OnlyDocumentTypesCanBeTransferredIcErr: Label 'Only document types %1, %2, or %3 can be transferred intercompany.', Comment = '%1 %2 %3';
     begin
-        if not ICSetup_LT.Get() then
+        if not ICSetup.Get() then
             exit;
 
-        if not ICSetup_LT."Use Fashion IC" then
+        if not ICSetup."Use Fashion IC" then
             exit;
 
         if SalesHeader_PT."Sell-to IC Partner Code" = '' then
@@ -117,7 +124,7 @@ codeunit 5079225 "BET FN Sales Post IC Post Func"
             SalesHeader_PT."Document Type"::Invoice:
                 begin
 
-                    if not ICSetup_LT."Allow SalesInv no prev. Shipm." then begin
+                    if not ICSetup."Allow SalesInv no prev. Shipm." then begin
                         SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
                         SalesLine_LT.SetRange("Shipment No.", '');
                         if not SalesLine_LT.IsEmpty() then
@@ -132,7 +139,7 @@ codeunit 5079225 "BET FN Sales Post IC Post Func"
             SalesHeader_PT."Document Type"::"Credit Memo":
                 begin
 
-                    if not ICSetup_LT."Allow SalesCM no prev. RetRec" then begin
+                    if not ICSetup."Allow SalesCM no prev. RetRec" then begin
                         SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
                         SalesLine_LT.SetRange("Return Receipt No.", '');
                         if not SalesLine_LT.IsEmpty() then
@@ -157,9 +164,16 @@ codeunit 5079225 "BET FN Sales Post IC Post Func"
     /// <param name="WhseShip"></param>
     procedure CreateICOutboxTransaction(var SalesHeader: Record "Sales Header"; var SalesShipmentHeader: Record "Sales Shipment Header"; var SalesInvoiceHeader: Record "Sales Invoice Header"; var SalesCrMemoHeader: Record "Sales Cr.Memo Header"; WhseShip: Boolean)
     var
+        ICSetup: Record "BET FN Intercompany Setup";
         ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
         NotSupportedForDirectlyPostedOrdersErr: Label 'Intercompany posting is not supported for directly posted orders (ship/invoice). Please use a warehouse shipment document for posting.';
     begin
+        if not ICSetup.Get() then
+            exit;
+
+        if not ICSetup."Use Fashion IC" then
+            exit;
+
         if SalesHeader."Document Type" in [SalesHeader."Document Type"::Order, SalesHeader."Document Type"::Invoice] then begin
             // IC für direkte Verkaufsauftragsbuchung (lief./fakt.) wird nicht unterstützt.
             if SalesHeader."Sell-to IC Partner Code" <> '' then

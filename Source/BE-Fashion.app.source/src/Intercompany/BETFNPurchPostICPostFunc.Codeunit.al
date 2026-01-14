@@ -20,8 +20,15 @@ codeunit 5079226 "BET FN Purch Post IC Post Func"
     /// <param name="ReturnShptHeader"></param>
     procedure CreateICReturnShipmentForReturnOrder(var PurchHeader: Record "Purchase Header"; var ReturnShptHeader: Record "Return Shipment Header")
     var
+        ICSetup: Record "BET FN Intercompany Setup";
         ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
     begin
+        if not ICSetup.Get() then
+            exit;
+
+        if not ICSetup."Use Fashion IC" then
+            exit;
+
         if (PurchHeader."Document Type" = PurchHeader."Document Type"::"Return Order") then
             if PurchHeader.Ship then
                 ICPostingMgt_LC.CreateReturnShpmtTrans(ReturnShptHeader);
@@ -67,8 +74,15 @@ codeunit 5079226 "BET FN Purch Post IC Post Func"
     /// <param name="WarehouseReceiptHeader_PT">true</param>
     procedure CheckICPartnerCode(var PurchaseHeader_PT: Record "Purchase Header"; WarehouseReceiptHeader_PT: Record "Warehouse Receipt Header")
     var
+        ICSetup: Record "BET FN Intercompany Setup";
         BETFNICDropShippingMgt: Codeunit "BET FN IC Drop Shipping Mgt.";
     begin
+        if not ICSetup.Get() then
+            exit;
+
+        if not ICSetup."Use Fashion IC" then
+            exit;
+
         if BETFNICDropShippingMgt.IsFNICDropShipping(PurchaseHeader_PT."Location Code") then
             exit;
 
@@ -85,16 +99,24 @@ codeunit 5079226 "BET FN Purch Post IC Post Func"
     /// <param name="PurchHeader_PT"></param>
     procedure CheckICDocument(PurchHeader_PT: Record "Purchase Header")
     var
+        ICSetup_LT: Record "BET FN Intercompany Setup";
         PurchLine_LT: Record "Purchase Line";
         OnlyDocumentTypesCanBeTransferredIcErr: Label 'Only document types %1 or %2 can be transferred intercompany.', Comment = '%1 %2';
         OnlyItemsCanBeTransferredIcErr: Label 'Only items can be transferred intercompany.';
     begin
+        if not ICSetup_LT.Get() then
+            exit;
+
+        if not ICSetup_LT."Use Fashion IC" then
+            exit;
+
+        if PurchHeader_PT."Buy-from IC Partner Code" = '' then
+            exit;
+
         if (PurchHeader_PT."Pay-to IC Partner Code" = '') or PurchHeader_PT."BET FN Crtd Frm ICInbx Transac" then
             exit;
 
-        if not (PurchHeader_PT."Document Type" in [PurchHeader_PT."Document Type"::Order,
-                                                  PurchHeader_PT."Document Type"::"Return Order"])
-           then
+        if not (PurchHeader_PT."Document Type" in [PurchHeader_PT."Document Type"::Order, PurchHeader_PT."Document Type"::"Return Order"]) then
             Error(OnlyDocumentTypesCanBeTransferredIcErr, Format(PurchHeader_PT."Document Type"::Order), Format(PurchHeader_PT."Document Type"::"Return Order"));
 
         PurchLine_LT.Reset();

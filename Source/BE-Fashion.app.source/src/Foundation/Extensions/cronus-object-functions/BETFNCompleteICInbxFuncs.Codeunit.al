@@ -14,7 +14,15 @@ codeunit 5138676 "BET FN Complete IC Inbx Funcs"
     /// <param name="HandledICInboxTrans">VAR Record "Handled IC Inbox Trans.".</param>
     /// <param name="InboxTransaction">Record "IC Inbox Transaction".</param>
     procedure CopyFieldsInBox2HandledInbox(var HandledICInboxTrans: Record "Handled IC Inbox Trans."; InboxTransaction: Record "IC Inbox Transaction")
+    var
+        ICSetup: Record "BET FN Intercompany Setup";
     begin
+        if not ICSetup.Get() then
+            exit;
+
+        if not ICSetup."Use Fashion IC" then
+            exit;
+
         // HandledICInboxTrans."BET FN Warehouse Receipt No" := InboxTransaction."BET FN Warehouse Receipt No"; // already filled in HandledICInboxTrans
         HandledICInboxTrans."BET FN Delete Sales Order No" := InboxTransaction."BET FN Delete Sales Order No";
         HandledICInboxTrans."BET FN Delete Purchase Ord No" := InboxTransaction."BET FN Delete Purchase Ord No";

@@ -35,12 +35,18 @@ codeunit 5079254 "BET FN IC Transfer Order"
     var
         TransferShipmentLine: Record "Transfer Shipment Line";
         ICPartner: Record "IC Partner";
+        ICSetup: Record "BET FN Intercompany Setup";
         SalesHeader: Record "Sales Header";
         ItemLedgerEntry: Record "Item Ledger Entry";
         LineNo: Integer;
         InsufficientInventoryForTransferErr: Label 'There is not enough inventory (currently %1) to transfer the quantity %2 of item %3, colour %4 and size %5.', Comment = '%1 inventory, %2 transfer quantity, %3 item no., %4 colour description, %5 size';
         IsHandled: Boolean;
     begin
+        if not ICSetup.Get() then
+            exit;
+
+        if not ICSetup."Use Fashion IC" then
+            exit;
 
         OnBeforePostICSalesOrderFromTransfer(TransferHeader, TransferShipmentHeader, IsHandled);
         if IsHandled then
@@ -301,10 +307,17 @@ codeunit 5079254 "BET FN IC Transfer Order"
     /// <param name="CurrFieldNo">Integer.</param>
     procedure CheckForConsignmentItemOnTransferLine(var TransferLine: Record "Transfer Line"; var xTransferLine: Record "Transfer Line"; CurrFieldNo: Integer)
     var
+        ICSetup: Record "BET FN Intercompany Setup";
         TransferHeader: Record "Transfer Header";
         ConsiItemNotAllowedErr: Label 'It is not allowed to use a consignment item for an intercompany transfer order. The item %1 on transfer line %2 has the %3 "%4".', Comment = 'Item %1, TransferLine %2, FieldCaption %3, FieldValue %4';
         IsHandled: Boolean;
     begin
+        if not ICSetup.Get() then
+            exit;
+
+        if not ICSetup."Use Fashion IC" then
+            exit;
+
         OnBeforeCheckForConsignmentItemOnTransferLine(TransferLine, xTransferLine, CurrFieldNo, IsHandled);
         if IsHandled then
             exit;
@@ -361,12 +374,19 @@ codeunit 5079254 "BET FN IC Transfer Order"
 
     procedure CheckWarehouse(TransferLine: Record "Transfer Line"; Location: Record Location; Receive: Boolean; var IsHandled: Boolean)
     var
+        ICSetup: Record "BET FN Intercompany Setup";
         WhseValidateSourceLine: Codeunit "Whse. Validate Source Line";
         ShowDialog: Option " ",Message,Error;
         DialogText: Text;
         WarehouseRequiredLbl: Label 'Warehouse %1 is required for %2 = %3.', Comment = '%1 Dialog Text, %2 Transfer Line No Caption, %3 Transfer Line No';
         InformationMayBeDisregardedLbl: Label '\The entered information may be disregarded by warehouse operations.';
     begin
+        if not ICSetup.Get() then
+            exit;
+
+        if not ICSetup."Use Fashion IC" then
+            exit;
+
         OnBeforeCheckWarehouse(TransferLine, Location, Receive, IsHandled);
         if IsHandled then
             exit;
@@ -430,8 +450,15 @@ codeunit 5079254 "BET FN IC Transfer Order"
     /// <param name="IsHandled"></param>
     procedure UpdateWithWarehouseShipReceive(var TransferLine: Record "Transfer Line"; var IsHandled: Boolean)
     var
+        ICSetup: Record "BET FN Intercompany Setup";
         Location: Record Location;
     begin
+        if not ICSetup.Get() then
+            exit;
+
+        if not ICSetup."Use Fashion IC" then
+            exit;
+
         if not IsIntercompanyTransfer(TransferLine) then
             exit;
 
@@ -461,6 +488,7 @@ codeunit 5079254 "BET FN IC Transfer Order"
     /// <param name="CompanyName">The Varible to save the Company name in.</param>
     procedure SetCompanyNameOfLocation(LocationCode: Code[10]; CheckLocationIsCurrentCompany: Boolean; var CompanyName: Text[30])
     var
+        ICSetup: Record "BET FN Intercompany Setup";
         Location: Record Location;
         TransferHeader: Record "Transfer Header";
         LocationCompanyIsNotCurrentCompanyErr: Label 'The location %1 must be attached to the current company %2 to use it as %3.', Comment = '%1 location code, %2 company name, %3 field caption of transfer-from code';
@@ -469,6 +497,12 @@ codeunit 5079254 "BET FN IC Transfer Order"
         Clear(CompanyName);
 
         if LocationCode = '' then
+            exit;
+
+        if not ICSetup.Get() then
+            exit;
+
+        if not ICSetup."Use Fashion IC" then
             exit;
 
         Location.Get(LocationCode);
@@ -490,8 +524,14 @@ codeunit 5079254 "BET FN IC Transfer Order"
     /// <param name="OnBeforeEvent"></param>
     procedure SetDirectTransfer(var TransferHeader: Record "Transfer Header"; OnBeforeEvent: Boolean)
     var
+        ICSetup: Record "BET FN Intercompany Setup";
         NeedFashionCUErr: Label 'The Intercompany process is only allwoed with the Fashion Codeunit for direct transfer. Please enable the field %1 in the %2', Comment = '%1 Fieldcaption of "Post direct Transfer with FN", %2 Table Caption of Fashion setup';
     begin
+        if not ICSetup.Get() then
+            exit;
+
+        if not ICSetup."Use Fashion IC" then
+            exit;
 
         if not IsIntercompanyTransfer(TransferHeader) then
             exit;
