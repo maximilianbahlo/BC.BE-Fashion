@@ -199,6 +199,13 @@ tableextension 5232564 "BET FN Purchase Inv Hdr Ext" extends "Purch. Inv. Header
             DataClassification = CustomerContent;
             TableRelation = "BET FN Component Providing Hdr"."No.";
         }
+        field(5079227; "BET FN Comp. Prov. Finished"; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Component Providing Finished';
+            ToolTip = 'Specifies whether the component providing is finished.';
+            Editable = false;
+        }
         #endregion FN KBS
     }
 }

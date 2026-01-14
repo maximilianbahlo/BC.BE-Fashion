@@ -335,7 +335,6 @@ table 5079201 "BET FN Identification Card"
         }
         field(5079201; "Ident Numbers Type Enum"; Enum "BET FN Identification Nos Type")
         {
-            DataClassification = CustomerContent;
             Caption = 'Ident Numbers Type';
             Editable = false;
             ToolTip = 'Specifies the Ident Numbers Type.';

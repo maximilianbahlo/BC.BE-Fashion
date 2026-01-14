@@ -1592,10 +1592,12 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
         ConfirmManagement: Codeunit "Confirm Management";
         BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNPurchaseComponentMgt: Codeunit "BET FN Purchase Component Mgt";
         ActivatingCancelQst: Label 'Activating Cancel for %1 line(s). Continue?', Comment = '%1';
         CancelledTxt: Label 'Canceled...';
         DeactivatingCancelQst: Label 'Deactivating Cancel for %1 line(s). Continue?', Comment = '%1';
         PurchaseLineCount: Integer;
+        IsHandled: Boolean;
     begin
         PurchaseLineCount := PurchaseLine.Count();
         if PurchaseLine.FindFirst() then begin
@@ -1640,6 +1642,11 @@ codeunit 5079403 "BET FN Purchase Line Functions"
                 PurchaseLine2.Modify();
             until PurchaseLine.Next() = 0;
             BETFNDialogMgt.CloseDialog();
+
+            IsHandled := false;
+            OnBeforeFinishComponentProviding(PurchaseHeader, PurchaseLine, IsHandled);
+            if not IsHandled then
+                BETFNPurchaseComponentMgt.FinishComponentProviding(PurchaseHeader, false);
 
             BETFNOnAfterCancelSelectedLines(PurchaseHeader);
         end;
@@ -1863,6 +1870,11 @@ codeunit 5079403 "BET FN Purchase Line Functions"
 
     [IntegrationEvent(false, false)]
     local procedure OnCalcLeadTimeFN_OnBeforeValidateExpectedReceiptDate(var PurchaseLine: Record "Purchase Line"; FieldNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFinishComponentProviding(PurchaseHeader: Record "Purchase Header"; PurchaseLine: Record "Purchase Line"; var IsHandled: Boolean)
     begin
     end;
 }

@@ -93,7 +93,6 @@ table 5079253 "BET FN Price Mgt Detail Line"
         }
         field(5079205; "Ident Numbers Type Enum"; Enum "BET FN Identification Nos Type")
         {
-            DataClassification = CustomerContent;
             Caption = 'Ident Numbers Type';
             ToolTip = 'Specifies the Ident Numbers Type.';
         }

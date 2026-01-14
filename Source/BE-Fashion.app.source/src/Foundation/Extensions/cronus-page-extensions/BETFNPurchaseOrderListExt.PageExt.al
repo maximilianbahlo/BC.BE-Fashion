@@ -177,6 +177,27 @@ pageextension 5407878 "BET FN Purchase Order List Ext" extends "Purchase Order L
             {
             }
         }
+
+        addlast(processing)
+        {
+            action("BET FN Update Component Lines")
+            {
+                ApplicationArea = All;
+                Caption = 'Update Component Lines';
+                ToolTip = 'Updates the component lines of the selected purchase orders.';
+                Image = RefreshLines;
+
+                trigger OnAction()
+                var
+                    PurchaseHeader: Record "Purchase Header";
+                    BETFNPurchaseComponentMgt: Codeunit "BET FN Purchase Component Mgt";
+                begin
+                    Clear(PurchaseHeader);
+                    CurrPage.SetSelectionFilter(PurchaseHeader);
+                    BETFNPurchaseComponentMgt.UpdatePurchaseComponentLinesBatch(PurchaseHeader);
+                end;
+            }
+        }
     }
 
     trigger OnAfterGetRecord()

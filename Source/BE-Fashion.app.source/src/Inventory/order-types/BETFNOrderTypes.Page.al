@@ -35,6 +35,9 @@ page 5079370 "BET FN Order Types"
                 field("Check Season Colours"; Rec."Check Season Colours")
                 {
                 }
+                field("Deactivate Component Providing"; Rec."Deactivate Component Providing")
+                {
+                }
             }
         }
     }

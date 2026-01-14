@@ -12,9 +12,12 @@ table 5407832 "BET FN Component Providing Hdr"
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
-    Permissions = tabledata "BET FN Component Providing Ln" = rmd,
-                      tabledata "BET FN Providing Setup" = r,
-                      tabledata "Vendor" = r;
+    Permissions =
+        tabledata "BET FN Component Providing Hdr" = r,
+        tabledata "BET FN Component Providing Ln" = rmd,
+        tabledata "BET FN Providing Setup" = r,
+        tabledata "Purchase Header" = r,
+        tabledata Vendor = r;
 
     fields
     {
@@ -111,6 +114,44 @@ table 5407832 "BET FN Component Providing Hdr"
                 ComponentProvidingLine_LT.ModifyAll("Providing Registered", "Providing Registered");
             end;
         }
+        field(201; "Weekly Planning"; Boolean)
+        {
+            Caption = 'Weekly Planning';
+            ToolTip = 'Specifies if the providing is a weekly planning.';
+            trigger OnValidate()
+            begin
+                if "Weekly Planning" <> xRec."Weekly Planning" then
+                    ErrorIfLinesExists(CopyStr(FieldCaption("Weekly Planning"), 1, 100));
+            end;
+        }
+        field(202; "Purchase Order No."; Code[20])
+        {
+            Caption = 'Purchase Order No.';
+            ToolTip = 'Specifies the Purchase Order No.';
+            TableRelation = "Purchase Header"."No." where("Document Type" = const(Order));
+
+            trigger OnValidate()
+            var
+                PurchaseHeader: Record "Purchase Header";
+            begin
+                if "Purchase Order No." <> xRec."Purchase Order No." then
+                    ErrorIfLinesExists(CopyStr(FieldCaption("Purchase Order No."), 1, 100));
+
+                if PurchaseHeader.Get(PurchaseHeader."Document Type"::Order, Rec."Purchase Order No.") then
+                    Rec.Validate("Vendor No.", PurchaseHeader."Buy-from Vendor No.");
+            end;
+        }
+        field(203; "Providing Date Filter"; Date)
+        {
+            Caption = 'Providing Date Filter';
+            ToolTip = 'Specifies the Providing Date Filter.';
+        }
+        field(204; Canceled; Boolean)
+        {
+            Caption = 'Canceled';
+            ToolTip = 'Specifies if the providing is canceled.';
+        }
+
     }
 
     keys

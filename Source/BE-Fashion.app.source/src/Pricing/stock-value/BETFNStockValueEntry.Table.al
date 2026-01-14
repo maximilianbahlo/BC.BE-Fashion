@@ -178,7 +178,6 @@ table 5232589 "BET FN Stock Value Entry"
         }
         field(5079202; "Ident Numbers Type Enum"; Enum "BET FN Identification Nos Type")
         {
-            DataClassification = CustomerContent;
             Caption = 'Ident Numbers Type';
         }
         field(41; "Serial No."; Code[50])

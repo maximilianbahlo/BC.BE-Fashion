@@ -53,6 +53,11 @@ table 5079204 "BET FN Order Type"
                         BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Use Colour Seasons"));
             end;
         }
+        field(6; "Deactivate Component Providing"; Boolean)
+        {
+            Caption = 'Deactivate Component Providing';
+            ToolTip = 'Specifies if component providing is deactivated for this order type.';
+        }
     }
 
     keys

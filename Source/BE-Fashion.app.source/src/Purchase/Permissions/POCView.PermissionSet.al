@@ -13,5 +13,6 @@ permissionset 5079429 "POC - View"
         tabledata "BET FN Post Consumptions" = R,
         tabledata "BET FN Posted Purchase Comp Ln" = R,
         tabledata "BET FN Purchase Component Line" = R,
-        tabledata "BET FN Std Unit Cost" = R;
+        tabledata "BET FN Std Unit Cost" = R,
+        tabledata "BET FN Comp. Prov. Item Sel." = R;
 }

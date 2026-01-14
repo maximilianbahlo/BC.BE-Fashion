@@ -11,6 +11,9 @@ page 5407835 "BET FN Component Prov Subp"
     SourceTable = "BET FN Component Providing Ln";
     ApplicationArea = All;
     Extensible = true;
+    Permissions =
+        tabledata "BET FN Component Providing Hdr" = r,
+        tabledata "BET FN Component Providing Ln" = rmd;
 
     layout
     {
@@ -80,6 +83,10 @@ page 5407835 "BET FN Component Prov Subp"
                 {
                     Editable = false;
                 }
+                field("Lot No."; Rec."Lot No.")
+                {
+                    Editable = false;
+                }
                 field("Component Location Code"; Rec."Component Location Code")
                 {
                     Editable = false;
@@ -127,16 +134,35 @@ page 5407835 "BET FN Component Prov Subp"
                 {
                     Style = Attention;
                     StyleExpr = AttentionProviding_G;
+                    Editable = false;
 
                     trigger OnValidate()
                     begin
                         CheckAttention();
                     end;
                 }
+
+
+                field("Qty. To Provide"; Rec."Qty. To Provide")
+                {
+                    Editable = LineEditable;
+                    MinValue = 0;
+                }
+                field("Additional Prov. Qty."; Rec."Additional Prov. Qty.")
+                {
+                    Editable = false;
+                }
+                field("Storage Quantity"; Rec."Storage Quantity")
+                {
+                    Editable = LineEditable;
+                    MinValue = 0;
+                }
+
                 field("Quantity to Transfer"; Rec."Quantity to Transfer")
                 {
                     Style = Attention;
                     StyleExpr = AttentionTransfer_G;
+                    Editable = LineEditable;
 
                     trigger OnValidate()
                     begin
@@ -146,6 +172,13 @@ page 5407835 "BET FN Component Prov Subp"
                 field("Quantity Provided"; Rec."Quantity Provided")
                 {
                     Editable = false;
+
+                    trigger OnDrillDown()
+                    var
+                        BETFNComponentProvidingMgt: Codeunit "BET FN Component Providing Mgt";
+                    begin
+                        BETFNComponentProvidingMgt.ShowProvidedQuantityDetails(Rec);
+                    end;
                 }
                 field("Quantity Provided (Base)"; Rec."Quantity Provided (Base)")
                 {
@@ -158,6 +191,48 @@ page 5407835 "BET FN Component Prov Subp"
 
     actions
     {
+        area(Processing)
+        {
+            action("Show Details")
+            {
+                ApplicationArea = All;
+                Caption = 'Show Details';
+                ToolTip = 'Show the assigned detail lines.';
+                Image = ShowList;
+                RunObject = page "BET FN Comp.Prov.Detail.Lines";
+                RunPageLink = "Document No." = field("Document No."), "Document Line No." = field("Line No.");
+                RunPageMode = View;
+            }
+
+            action("Add Item")
+            {
+                ApplicationArea = All;
+                Caption = 'Add Item';
+                ToolTip = 'Adds a new single item.';
+                Image = Add;
+
+                trigger OnAction()
+                var
+                    BETFNComponentProvidingMgt: Codeunit "BET FN Component Providing Mgt";
+                begin
+                    BETFNComponentProvidingMgt.AddNewSingleItem(Rec, false);
+                end;
+            }
+            action("Replace Item")
+            {
+                ApplicationArea = All;
+                Caption = 'Replace Item';
+                ToolTip = 'Replaces an existing item.';
+                Image = Add;
+
+                trigger OnAction()
+                var
+                    BETFNComponentProvidingMgt: Codeunit "BET FN Component Providing Mgt";
+                begin
+                    BETFNComponentProvidingMgt.AddNewSingleItem(Rec, true);
+                end;
+            }
+        }
     }
 
     trigger OnAfterGetCurrRecord()
@@ -166,13 +241,19 @@ page 5407835 "BET FN Component Prov Subp"
     end;
 
     trigger OnAfterGetRecord()
+    var
+        BETFNComponentProvidingHdr: Record "BET FN Component Providing Hdr";
     begin
         CheckAttention();
+
+        BETFNComponentProvidingHdr.Get(Rec."Document No.");
+        LineEditable := not BETFNComponentProvidingHdr."Providing Registered" and not BETFNComponentProvidingHdr."Weekly Planning";
     end;
 
     var
         AttentionProviding_G: Boolean;
         AttentionTransfer_G: Boolean;
+        LineEditable: Boolean;
 
     local procedure CheckAttention()
     begin

@@ -394,5 +394,13 @@ tableextension 5232569 "BET FN Purchase Hdr Arch Ext" extends "Purchase Header A
             BlankZero = true;
         }
         #endregion currency-planning
+
+        field(5079227; "BET FN Comp. Prov. Finished"; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Component Providing Finished';
+            ToolTip = 'Specifies whether the component providing is finished.';
+            Editable = false;
+        }
     }
 }

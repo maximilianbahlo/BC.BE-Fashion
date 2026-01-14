@@ -37,6 +37,10 @@ page 5407832 "BET FN Get Purchase Comp Lns"
                 {
                     Visible = false;
                 }
+                field("Lot No."; Rec."Lot No.")
+                {
+                    Visible = false;
+                }
                 field(Description; Rec.Description)
                 {
                 }

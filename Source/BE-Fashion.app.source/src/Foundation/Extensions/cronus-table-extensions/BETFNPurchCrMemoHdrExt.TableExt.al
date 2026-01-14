@@ -214,6 +214,13 @@ tableextension 5232578 "BET FN Purch Cr Memo Hdr Ext" extends "Purch. Cr. Memo H
             TableRelation = "BET FN Component Providing Hdr"."No.";
         }
         #endregion FN KBS
+        field(5079227; "BET FN Comp. Prov. Finished"; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Component Providing Finished';
+            ToolTip = 'Specifies whether the component providing is finished.';
+            Editable = false;
+        }
     }
 
     keys

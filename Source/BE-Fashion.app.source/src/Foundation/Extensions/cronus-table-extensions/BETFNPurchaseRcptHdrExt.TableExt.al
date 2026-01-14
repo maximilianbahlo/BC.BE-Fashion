@@ -388,6 +388,14 @@ tableextension 5232566 "BET FN Purchase Rcpt Hdr Ext" extends "Purch. Rcpt. Head
             BlankZero = true;
         }
         #endregion currency-planning
+
+        field(5079227; "BET FN Comp. Prov. Finished"; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Component Providing Finished';
+            ToolTip = 'Specifies whether the component providing is finished.';
+            Editable = false;
+        }
     }
 
     trigger OnBeforeDelete()

@@ -242,5 +242,13 @@ tableextension 5232561 "BET FN Return Shipment Hdr Ext" extends "Return Shipment
             DataClassification = CustomerContent;
         }
         #endregion [ic-drop-shipping]
+
+        field(5079227; "BET FN Comp. Prov. Finished"; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Component Providing Finished';
+            ToolTip = 'Specifies whether the component providing is finished.';
+            Editable = false;
+        }
     }
 }

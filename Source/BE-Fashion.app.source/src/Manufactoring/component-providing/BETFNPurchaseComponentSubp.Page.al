@@ -49,6 +49,11 @@ page 5407831 "BET FN Purchase Component Subp"
                 {
                     Editable = Rec."Manual Created";
                 }
+                field("Lot No."; Rec."Lot No.")
+                {
+                    Editable = Rec."Manual Created";
+                    Visible = false;
+                }
                 field("Purchase Quantity"; Rec."Purchase Quantity")
                 {
                     Editable = false;

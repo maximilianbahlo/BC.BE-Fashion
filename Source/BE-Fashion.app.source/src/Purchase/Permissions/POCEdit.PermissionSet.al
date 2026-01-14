@@ -13,5 +13,6 @@ permissionset 5079430 "POC - Edit"
         tabledata "BET FN Post Consumptions" = Rimd,
         tabledata "BET FN Posted Purchase Comp Ln" = Rimd,
         tabledata "BET FN Purchase Component Line" = Rimd,
-        tabledata "BET FN Std Unit Cost" = Rimd;
+        tabledata "BET FN Std Unit Cost" = Rimd,
+        tabledata "BET FN Comp. Prov. Item Sel." = Rimd;
 }

@@ -112,7 +112,6 @@ table 5407833 "BET FN Component Providing Ln"
         }
         field(5079203; "Ident Numbers Type Enum"; Enum "BET FN Identification Nos Type")
         {
-            DataClassification = CustomerContent;
             Caption = 'Ident Numbers Type';
             ToolTip = 'Specifies the Ident Numbers Type.';
         }
@@ -328,7 +327,6 @@ table 5407833 "BET FN Component Providing Ln"
         }
         field(112; "Balance to Provide (Base)"; Decimal)
         {
-
             BlankZero = true;
             Caption = 'Balance to Provide (Base)';
             DecimalPlaces = 0 : 5;
@@ -336,7 +334,6 @@ table 5407833 "BET FN Component Providing Ln"
         }
         field(113; "Balance to Transfer (Base)"; Decimal)
         {
-
             BlankZero = true;
             Caption = 'Balance to Transfer (Base)';
             DecimalPlaces = 0 : 5;
@@ -344,7 +341,6 @@ table 5407833 "BET FN Component Providing Ln"
         }
         field(114; "Quantity Provided"; Decimal)
         {
-
             BlankZero = true;
             Caption = 'Quantity Provided';
             DecimalPlaces = 0 : 5;
@@ -356,9 +352,74 @@ table 5407833 "BET FN Component Providing Ln"
         }
         field(200; "Providing Registered"; Boolean)
         {
-
             Caption = 'Providing Registered';
             ToolTip = 'Specifies if Providing is Registered.';
+        }
+        field(201; "Lot No."; Code[50])
+        {
+            Caption = 'Lot No.';
+            ToolTip = 'Specifies the Lot No.';
+            TableRelation = "Lot No. Information"."Lot No." where("Item No." = field("Item No."), "Variant Code" = field("Variant Code"));
+        }
+        field(202; "Additional Prov. Qty."; Decimal)
+        {
+            Caption = 'Additional Providing Quantity';
+            ToolTip = 'Specifies the Additional Providing Quantity.';
+            BlankZero = true;
+            DecimalPlaces = 0 : 5;
+        }
+        field(203; "Storage Quantity"; Decimal)
+        {
+            Caption = 'Storage Quantity';
+            ToolTip = 'Specifies the Storage Quantity.';
+            BlankZero = true;
+            DecimalPlaces = 0 : 5;
+
+            trigger OnValidate()
+            var
+                BETFNComponentProvidingMgt: Codeunit "BET FN Component Providing Mgt";
+            begin
+                BETFNComponentProvidingMgt.UpdateSingleLine(Rec);
+            end;
+        }
+        field(204; "Qty. To Provide"; Decimal)
+        {
+            Caption = 'Qty. To Provide';
+            ToolTip = 'Specifies the Qty. To Provide.';
+            DecimalPlaces = 0 : 5;
+            BlankZero = true;
+
+            trigger OnValidate()
+            var
+                BETFNComponentProvidingMgt: Codeunit "BET FN Component Providing Mgt";
+                MissingInvErr: Label 'Quantity to provide must be <= %1', Comment = '%1';
+            begin
+                // Fehler, wenn bereitzustellende Menge > kompletter Bestand:
+                if Rec."Qty. To Provide" > (Rec."Inv. Qty. Comp. Loc. (Base)" + Rec."Avail. Qty. (Vendor) (Base)") then
+                    Error(MissingInvErr, (Rec."Inv. Qty. Comp. Loc. (Base)" + Rec."Avail. Qty. (Vendor) (Base)"));
+
+                // mehr Menge beistellen, als Bedarf --> Delta in separatem Feld merken
+                if Rec."Qty. To Provide" > Rec."Quantity Reqiured (Base)" then begin
+                    Rec."Additional Prov. Qty." := Rec."Qty. To Provide" - Rec."Quantity Reqiured (Base)";    // Delta
+                    Rec.Validate("Quantity to Provide (Base)", Rec."Quantity Reqiured (Base)");                               // FN-Beistellmenge = Bedarf
+                end else begin
+                    Rec."Additional Prov. Qty." := 0;            // Delta
+                    Rec.Validate("Quantity to Provide (Base)", Rec."Qty. To Provide");
+                end;
+
+                BETFNComponentProvidingMgt.UpdateSingleLine(Rec);
+            end;
+        }
+        field(205; Canceled; Boolean)
+        {
+            Caption = 'Canceled';
+            ToolTip = 'Specifies if the line is canceled.';
+        }
+        field(206; "Vendor Component Location Code"; Code[10])
+        {
+            Caption = 'Vendor Component Location Code';
+            TableRelation = Location;
+            ToolTip = 'Specifies the Vendor Component Location Code.';
         }
     }
 

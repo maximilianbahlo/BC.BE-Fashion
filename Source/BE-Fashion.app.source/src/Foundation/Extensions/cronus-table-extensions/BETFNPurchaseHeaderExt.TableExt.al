@@ -676,6 +676,14 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
             ToolTip = 'Specifies the Currency Plan Document.';
         }
         #endregion currency-planning
+
+        field(5079227; "BET FN Comp. Prov. Finished"; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Component Providing Finished';
+            ToolTip = 'Specifies whether the component providing is finished.';
+            Editable = false;
+        }
     }
 
     keys

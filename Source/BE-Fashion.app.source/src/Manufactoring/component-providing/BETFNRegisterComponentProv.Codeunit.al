@@ -15,6 +15,8 @@ codeunit 5407732 "BET FN Register Component Prov"
                       tabledata "Transfer Header" = rimd,
                       tabledata "Transfer Line" = rmi,
                       tabledata "Transfer Shipment Header" = r,
+                      tabledata "Purchase Header" = r,
+                      tabledata Item = r,
                       tabledata "Warehouse Shipment Header" = rd;
 
     trigger OnRun()
@@ -157,6 +159,8 @@ codeunit 5407732 "BET FN Register Component Prov"
             BETFNHelpersSetup.TestSetupFields(Database::"BET FN Providing Setup", BETFNProvidingSetup.FieldNo("Comp. Transfer GenB.Post. Grp."));
         TransferHeader_PT.Validate("BET FN General Bus Post Gr", BETFNProvidingSetup."Comp. Transfer GenB.Post. Grp.");
 
+        FillTransHeaderDimensionValues(TransferHeader_PT, ComponentProvidingHeader_PT);
+
         OnBeforeInsertTransferHeader(TransferHeader_PT, ComponentProvidingHeader_PT);
 
         TransferHeader_PT.Modify();
@@ -181,6 +185,7 @@ codeunit 5407732 "BET FN Register Component Prov"
 
         TransferLine_LT.Validate("Item No.", ComponentProvidingLine_PT."Item No.");
         TransferLine_LT.Validate("Variant Code", ComponentProvidingLine_PT."Variant Code");
+        //TransferLine_LT.Validate("BET FN Lot No.", ComponentProvidingLine_PT."Lot No.");
         TransferLine_LT.Validate("Shipment Date", ComponentProvidingHeader_PT."Shipment Date");
         TransferLine_LT.Validate("Unit of Measure Code", ComponentProvidingLine_PT."Providing Unit of Measure");
         TransferLine_LT.Validate(Quantity, ComponentProvidingLine_PT."Quantity to Transfer");
@@ -188,6 +193,10 @@ codeunit 5407732 "BET FN Register Component Prov"
         TransferLine_LT."BET FN Source Type" := Database::"BET FN Component Providing Ln";
         TransferLine_LT."BET FN Source No" := ComponentProvidingLine_PT."Document No.";
         TransferLine_LT."BET FN Source Line No" := ComponentProvidingLine_PT."Line No.";
+
+        TransferLine_LT."Dimension Set ID" := TransferHeader_PT."Dimension Set ID";
+        TransferLine_LT."Shortcut Dimension 1 Code" := TransferHeader_PT."Shortcut Dimension 1 Code";
+        TransferLine_LT."Shortcut Dimension 2 Code" := TransferHeader_PT."Shortcut Dimension 2 Code";
 
         OnBeforeInsertTransferLine(TransferLine_LT, ComponentProvidingLine_PT);
 
@@ -198,6 +207,7 @@ codeunit 5407732 "BET FN Register Component Prov"
     var
         CompProvidingDetailLine_LT: Record "BET FN Component Prov Dtl Ln";
         PurchaseComponentLine_LT: Record "BET FN Purchase Component Line";
+        BETFNComponentProvidingMgt: Codeunit "BET FN Component Providing Mgt";
         QuantityRest_L: Decimal;
         QuantityToProvideTooLargeErr: Label 'Quantity to provide is too large for component "%1" (colour: %2, size: %3).', Comment = '%1 %2 %3';
         IsHandled: Boolean;
@@ -205,6 +215,9 @@ codeunit 5407732 "BET FN Register Component Prov"
         IsHandled := false;
         OnBeforeUpdateComponentLines(ComponentProvidingLine_PT, IsHandled);
         if IsHandled then
+            exit;
+
+        if ComponentProvidingLine_PT."Canceled" then
             exit;
 
         QuantityRest_L := ComponentProvidingLine_PT."Quantity to Provide (Base)";
@@ -235,7 +248,76 @@ codeunit 5407732 "BET FN Register Component Prov"
         if QuantityRest_L > 0 then
             Error(QuantityToProvideTooLargeErr, ComponentProvidingLine_PT."Item No. 2", ComponentProvidingLine_PT.Colour, ComponentProvidingLine_PT.Size);
 
+        IsHandled := false;
+        OnBeforeProcessAdditionalQty(ComponentProvidingLine_PT, IsHandled);
+        if not IsHandled then
+            BETFNComponentProvidingMgt.ProcessAdditionalQty(ComponentProvidingLine_PT);
+
         OnAfterUpdateComponentLines(ComponentProvidingLine_PT);
+    end;
+
+    // TODO-KBS-2.0...
+    //local procedure CheckLotNos(BETFNComponentProvidingHdr: Record "BET FN Component Providing Hdr")
+    //var
+    //BETFNComponentProvidingLn: Record "BET FN Component Providing Ln";
+    //Item: Record Item;
+    //MissingLotNoErr: Label 'Missing lot number in line %1 !', Comment = '%1 = Line No.';
+    //begin
+    //    BETFNComponentProvidingLn.Reset();
+    //    BETFNComponentProvidingLn.SetRange("Document No.", BETFNComponentProvidingHdr."No.");
+    //    if BETFNComponentProvidingLn.FindSet(false) then
+    //        repeat
+    //            Item.Get(BETFNComponentProvidingLn."Item No.");
+    //            if (Item."Lot Nos." <> '') and (BETFNComponentProvidingLn."Lot No." = '') then
+    //                Error(MissingLotNoErr, BETFNComponentProvidingLn."Line No.");
+    //        until BETFNComponentProvidingLn.Next() = 0;
+    //end;
+    // ...TODO-KBS-2.0
+
+    local procedure ContainsSinglePurchOrder(BETFNComponentProvidingHdr: Record "BET FN Component Providing Hdr")
+    var
+        BETFNComponentProvDtlLn: Record "BET FN Component Prov Dtl Ln";
+        DifferentPurchOrderErr: Label 'The Component Providing Document must not contain lines from different Purchase Orders.';
+    begin
+        if BETFNComponentProvidingHdr."Purchase Order No." = '' then
+            exit;
+
+        BETFNComponentProvDtlLn.Reset();
+        BETFNComponentProvDtlLn.SetRange("Document No.", BETFNComponentProvidingHdr."No.");
+        if BETFNComponentProvDtlLn.IsEmpty then
+            exit;
+        BETFNComponentProvDtlLn.FindFirst();
+        BETFNComponentProvDtlLn.SetFilter("Purch. Comp. Document No.", '<>%1', BETFNComponentProvDtlLn."Purch. Comp. Document No.");
+        if not BETFNComponentProvDtlLn.IsEmpty then
+            Error(DifferentPurchOrderErr);
+    end;
+
+    local procedure CheckAvailableInventory(var BETFNComponentProvidingHdr: Record "BET FN Component Providing Hdr")
+    var
+        BETFNComponentProvidingLn: Record "BET FN Component Providing Ln";
+        MissingInvErr: Label 'Missing inventory for item %1 colour %2 size %3.', Comment = '%1 %2 %3';
+    begin
+        begin
+            BETFNComponentProvidingLn.Reset();
+            BETFNComponentProvidingLn.SetRange("Document No.", BETFNComponentProvidingHdr."No.");
+            if BETFNComponentProvidingLn.FindSet(false) then
+                repeat
+                    if BETFNComponentProvidingLn."Qty. To Provide" > (BETFNComponentProvidingLn."Inv. Qty. Comp. Loc. (Base)" + BETFNComponentProvidingLn."Avail. Qty. (Vendor) (Base)") then
+                        Error(MissingInvErr, BETFNComponentProvidingLn."Item No.", BETFNComponentProvidingLn.Colour, BETFNComponentProvidingLn.Size);
+                until BETFNComponentProvidingLn.Next() = 0;
+        end;
+    end;
+
+    local procedure FillTransHeaderDimensionValues(var TransferHeader: Record "Transfer Header"; BETFNComponentProvidingHdr: Record "BET FN Component Providing Hdr")
+    var
+        PurchaseHeader: Record "Purchase Header";
+    begin
+        if not PurchaseHeader.Get(PurchaseHeader."Document Type"::Order, BETFNComponentProvidingHdr."Purchase Order No.") then
+            exit;
+
+        TransferHeader."Dimension Set ID" := PurchaseHeader."Dimension Set ID";
+        TransferHeader."Shortcut Dimension 1 Code" := PurchaseHeader."Shortcut Dimension 1 Code";
+        TransferHeader."Shortcut Dimension 2 Code" := PurchaseHeader."Shortcut Dimension 2 Code";
     end;
 
     /// <summary>
@@ -319,6 +401,8 @@ codeunit 5407732 "BET FN Register Component Prov"
                 PurchaseComponentLine_LT.TestField("Item No.", ComponentProvidingLine_LT."Item No.");
                 PurchaseComponentLine_LT.TestField("Variant Code", ComponentProvidingLine_LT."Variant Code");
 
+                PurchaseComponentLine_LT."Additional Prov. Qty." := 0;
+
                 OnBeforeCancelRegistrationSingleLine(PurchaseComponentLine_LT);
 
                 if PurchaseComponentLine_LT."Quantity Provided" <> 0 then begin
@@ -339,6 +423,18 @@ codeunit 5407732 "BET FN Register Component Prov"
         ComponentProvidingHeader_LT."Providing Registered" := false;
         ComponentProvidingHeader_LT.Modify();
         OnAfterUndoRegistration(ComponentProvidingHeader_LT);
+    end;
+
+    internal procedure CheckBeforeCallRegistration(var BETFNComponentProvidingHdr: Record "BET FN Component Providing Hdr")
+    begin
+        // alle chargenpflichtigen Artikel müssen eine Charge eingetragen haben:
+        //CheckLotNos(BETFNComponentProvidingHdr);      // TODO-KBS-2.0
+
+        BETFNComponentProvidingHdr.TestField("Shipment Date");
+
+        ContainsSinglePurchOrder(BETFNComponentProvidingHdr);
+
+        CheckAvailableInventory(BETFNComponentProvidingHdr);
     end;
 
     [IntegrationEvent(false, false)]
@@ -398,6 +494,11 @@ codeunit 5407732 "BET FN Register Component Prov"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterUndoRegistration(var BETFNComponentProvidingHdr: Record "BET FN Component Providing Hdr")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeProcessAdditionalQty(ComponentProvidingLine_PT: Record "BET FN Component Providing Ln"; var IsHandled: Boolean)
     begin
     end;
 

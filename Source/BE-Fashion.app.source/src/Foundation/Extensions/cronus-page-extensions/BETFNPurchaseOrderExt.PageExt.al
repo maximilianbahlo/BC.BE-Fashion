@@ -282,6 +282,11 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                 {
                     ApplicationArea = All;
                 }
+                field("BET FN Comp. Prov. Finished"; Rec."BET FN Comp. Prov. Finished")
+                {
+                    ApplicationArea = All;
+                }
+
             }
         }
 
@@ -699,20 +704,76 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                     BETFNKeepInStockMgt.CreateKeepInStockQtyFromPurchOrder(Rec, true);
                 end;
             }
-            action("BET FN Update Bom List")
-            {
-                ApplicationArea = All;
-                Caption = 'Update the purchase components.';
-                ToolTip = 'Update the purchase components. \Existing purchase components are deleted.';
-                Image = UpdateDescription;
 
-                trigger OnAction()
-                var
-                    BETFNPurchaseComponentMgt: Codeunit "BET FN Purchase Component Mgt";
-                begin
-                    BETFNPurchaseComponentMgt.UpdatePurchaseComponentFromT38(Rec, true);
-                end;
+
+            group("BET FN Component Providing")
+            {
+                Caption = 'Component Providing';
+                Image = Shipment;
+
+                action("BET FN Show Component List")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Show Component List';
+                    ToolTip = 'Shows a summary of all components included in this purchase order.';
+                    Image = ShowList;
+                    trigger OnAction()
+                    var
+                        TempBETFNPurchaseComponentLine: Record "BET FN Purchase Component Line" temporary;
+                        BETFNPurchaseComponentMgt: Codeunit "BET FN Purchase Component Mgt";
+                    begin
+                        Clear(BETFNPurchaseComponentMgt);
+                        BETFNPurchaseComponentMgt.CreateTempComponentSummary(TempBETFNPurchaseComponentLine, Rec);
+                        Page.RunModal(0, TempBETFNPurchaseComponentLine);
+                    end;
+                }
+
+
+                action("BET FN Update Bom List")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Update the purchase components.';
+                    ToolTip = 'Update the purchase components. \Existing purchase components are deleted.';
+                    Image = UpdateDescription;
+
+                    trigger OnAction()
+                    var
+                        BETFNPurchaseComponentMgt: Codeunit "BET FN Purchase Component Mgt";
+                    begin
+                        BETFNPurchaseComponentMgt.UpdatePurchaseComponentFromT38(Rec, true);
+                    end;
+                }
+
+                action("BET FNFinish Production Order")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Finish Purchase Order';
+                    ToolTip = 'Purchase order will be finished and the remaining provided quantities will be posted out of the producer location.';
+                    Image = Completed;
+
+                    trigger OnAction()
+                    var
+                        BETFNPurchaseComponentMgt: Codeunit "BET FN Purchase Component Mgt";
+                    begin
+                        BETFNPurchaseComponentMgt.ManualFinishComponentProviding(Rec);
+                    end;
+                }
+                action("BET FN Cancel Component Providing")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Cancel Component Providing';
+                    ToolTip = 'Cancel Component Providing';
+                    Image = Cancel;
+
+                    trigger OnAction()
+                    var
+                        BETFNCompProvCancelMgt: Codeunit "BET FN Comp. Prov. Cancel Mgt.";
+                    begin
+                        BETFNCompProvCancelMgt.CancelComponentProviding(Rec);
+                    end;
+                }
             }
+
             action("BET FN Create Identification Numbers")
             {
                 ApplicationArea = All;

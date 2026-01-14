@@ -16,6 +16,8 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
                       tabledata "Production BOM Line" = r,
                       tabledata "Purch. Rcpt. Line" = r,
                       tabledata "Purchase Line" = rm,
+                      tabledata "Purchase Header" = rm,
+                      tabledata "BET FN Order Type" = r,
                       tabledata "Vendor" = r;
 
     /// <summary>
@@ -33,6 +35,7 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
         Item_LT: Record Item;
         ProductionBOMHeader_LT: Record "Production BOM Header";
         ProductionBOMLine_LT: Record "Production BOM Line";
+        BETFNOrderType: Record "BET FN Order Type";
         ExistPurchCompLine: Boolean;
         IsHandled: Boolean;
         OnlyQtyIsChanged: Boolean;
@@ -53,10 +56,13 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
         if not ProvidingSetup_LT."Component Providing active" then
             exit;
 
+        if (BETFNOrderType.Get(BETFNOrderType.Type::Purchase, PurchaseLine_PT."BET FN Order Type Variable")) and BETFNOrderType."Deactivate Component Providing" then
+            exit;
+
         //if Changed the Item Attributes, then delete the production bom line
         if CurrFieldNo in [PurchaseLine_PT.FieldNo("Variant Code"), PurchaseLine_PT.FieldNo("BET FN Colour"),
-                           PurchaseLine_PT.FieldNo("BET FN Size"), PurchaseLine_PT.FieldNo("BET FN Size Run")
-                           , PurchaseLine_PT.FieldNo("No.")]
+                       PurchaseLine_PT.FieldNo("BET FN Size"), PurchaseLine_PT.FieldNo("BET FN Size Run")
+                       , PurchaseLine_PT.FieldNo("No.")]
         then
             if PurchaseLine_PT."Variant Code" <> xPurchaseLine_PT."Variant Code" then
                 DeleteProductionCompLine(PurchaseLine_PT, true, false);
@@ -101,6 +107,12 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
 
         if not ProvidingSetup_LT."Enable Standard Bom Component" then
             if Item_LT."Production BOM No." = '' then
+                exit;
+
+        IsHandled := false;
+        OnBeforeCheckItemType(PurchaseLine_PT, Item_LT, IsHandled);
+        if not IsHandled then
+            if Item_LT."BET FN Item Type" <> Item_LT."BET FN Item Type"::Production then
                 exit;
 
         IsHandled := false;
@@ -601,6 +613,14 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
 
         OverShipQtyChange := PurchaseLine."Over-Receipt Quantity" <> xPurchaseLine."Over-Receipt Quantity";
 
+
+        if (PurchaseLine."Over-Receipt Quantity" <> xPurchaseLine."Over-Receipt Quantity") then
+            exit;
+
+        if (PurchaseLine."Over-Receipt Quantity" = (PurchaseLine.Quantity - xPurchaseLine.Quantity))
+            and (PurchaseLine."Over-Receipt Quantity" <> 0) then
+            exit;
+
         IsHandled := false;
         OnBeforeUpdatePurchaseComponentValue(BETFNPurchaseComponentLine, PurchaseLine, xPurchaseLine, IsHandled);
         if IsHandled then
@@ -648,6 +668,12 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
         IsHandled := false;
         OnBeforeUpdatePurchaseComponentFromT38(PurchaseHeader, IsHandled);
         if IsHandled then
+            exit;
+
+        if ProvidingExists(PurchaseHeader) then
+            exit;
+
+        if LotNoExists(PurchaseHeader) then
             exit;
 
         //Called from Purchase Header
@@ -797,6 +823,140 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
         BETFNPurchaseComponentLine2.Modify();
     end;
 
+    internal procedure CreateTempComponentSummary(var TempBETFNPurchaseComponentLine: Record "BET FN Purchase Component Line" temporary; PurchaseHeader: Record "Purchase Header")
+    var
+        BETFNPurchaseComponentSum: Query "BET FN Purchase Component Sum";
+        IsHandled: Boolean;
+        LineNo: Integer;
+    begin
+        IsHandled := false;
+        OnBeforeCreateTempComponentSummary(TempBETFNPurchaseComponentLine, PurchaseHeader, IsHandled);
+        if IsHandled then
+            exit;
+
+        Clear(BETFNPurchaseComponentSum);
+        BETFNPurchaseComponentSum.SetRange(DocumentTypeFilter, PurchaseHeader."Document Type");
+        BETFNPurchaseComponentSum.SetRange(DocumentNoFilter, PurchaseHeader."No.");
+        BETFNPurchaseComponentSum.SetRange(IngredientFilter, true);
+
+        BETFNPurchaseComponentSum.Open();
+        LineNo := 0;
+        while BETFNPurchaseComponentSum.Read() do begin
+            LineNo += 1;
+            TempBETFNPurchaseComponentLine.Init();
+            TempBETFNPurchaseComponentLine."Document Type" := PurchaseHeader."Document Type";
+            TempBETFNPurchaseComponentLine."Document No." := PurchaseHeader."No.";
+            TempBETFNPurchaseComponentLine."Document Line No." := 1;
+            TempBETFNPurchaseComponentLine."Line No." := LineNo;
+            TempBETFNPurchaseComponentLine."Item No." := BETFNPurchaseComponentSum.ItemNo;
+            TempBETFNPurchaseComponentLine."Item No. 2" := BETFNPurchaseComponentSum.ItemNo2;
+            TempBETFNPurchaseComponentLine."Model No." := BETFNPurchaseComponentSum.ModelNo;
+            TempBETFNPurchaseComponentLine."Model Variant Code" := BETFNPurchaseComponentSum.ModelVariantCode;
+            TempBETFNPurchaseComponentLine."Variant Code" := BETFNPurchaseComponentSum.VariantCode;
+            TempBETFNPurchaseComponentLine.Description := BETFNPurchaseComponentSum.Description;
+            TempBETFNPurchaseComponentLine."Colour Code" := BETFNPurchaseComponentSum.ColourCode;
+            TempBETFNPurchaseComponentLine."Size Run" := BETFNPurchaseComponentSum.SizeRun;
+            TempBETFNPurchaseComponentLine.Size := BETFNPurchaseComponentSum.Size;
+            TempBETFNPurchaseComponentLine."Lot No." := BETFNPurchaseComponentSum.LotNo;
+            TempBETFNPurchaseComponentLine."Purchase Quantity" := BETFNPurchaseComponentSum.PurchaseQuantity;
+            TempBETFNPurchaseComponentLine.Quantity := BETFNPurchaseComponentSum.Quantity;
+            TempBETFNPurchaseComponentLine."Outstanding Quantity" := BETFNPurchaseComponentSum.OutstandingQuantity;
+            TempBETFNPurchaseComponentLine."Quantity Provided" := BETFNPurchaseComponentSum.QuantityProvided;
+            TempBETFNPurchaseComponentLine."Canceled Qty. to Provide" := BETFNPurchaseComponentSum.CanceledQtyToProvide;
+            TempBETFNPurchaseComponentLine."Consumed Quantity" := BETFNPurchaseComponentSum.ConsumedQuantity;
+            TempBETFNPurchaseComponentLine."Quantity Provided not Consumed" := BETFNPurchaseComponentSum.QuantityProvidedNotConsumed;
+            TempBETFNPurchaseComponentLine."Purchase Outstanding Qty." := BETFNPurchaseComponentSum.PurchaseOutstandingQty;
+
+            if TempBETFNPurchaseComponentLine."Purchase Quantity" <> 0 then
+                TempBETFNPurchaseComponentLine."Component Quantity" :=
+                  TempBETFNPurchaseComponentLine.Quantity / TempBETFNPurchaseComponentLine."Purchase Quantity"
+            else
+                TempBETFNPurchaseComponentLine."Component Quantity" := 0;
+
+            TempBETFNPurchaseComponentLine.Insert();
+        end;
+    end;
+
+    internal procedure UpdatePurchaseComponentLinesBatch(var PurchaseHeader: Record "Purchase Header")
+    var
+        TempPurchaseHeader: Record "Purchase Header" temporary;
+        BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
+        ProcessLbl: Label 'Updating Purchase Component Lines';
+        PurchOrdersMsg: Label 'The following purchase orders could not be updated:';
+    begin
+        if PurchaseHeader.FindSet(true) then begin
+            BETFNDialogMgt.OpenDialog(PurchaseHeader.Count, ProcessLbl);
+            repeat
+                BETFNDialogMgt.UpdateDialog(0);
+                if PurchaseHeaderHasComponentLines(PurchaseHeader) then
+                    if (not LotNoExists(PurchaseHeader)) and (not ProvidingExists(PurchaseHeader)) then
+                        UpdatePurchaseComponentFromT38(PurchaseHeader, false)
+                    else begin
+                        TempPurchaseHeader.Init();
+                        TempPurchaseHeader.TransferFields(PurchaseHeader);
+                        TempPurchaseHeader.Insert();
+                    end;
+            until PurchaseHeader.Next() = 0;
+            BETFNDialogMgt.CloseDialog();
+
+            TempPurchaseHeader.Reset();
+            if TempPurchaseHeader.Count() > 0 then begin
+                Message(PurchOrdersMsg);
+                Commit();
+                Page.RunModal(0, TempPurchaseHeader);
+            end;
+        end;
+    end;
+
+
+    internal procedure ManualFinishComponentProviding(PurchaseHeader: Record "Purchase Header")
+    var
+        ConfirmManagement: Codeunit "Confirm Management";
+        AlreadyFinishedLbl: Label 'Purchase order is already finished.';
+        ConfirmLbl: Label 'Finish purchase order?';
+    begin
+        if PurchaseHeader."Document Type" <> PurchaseHeader."Document Type"::Order then
+            exit;
+
+        if PurchaseHeader."BET FN Comp. Prov. Finished" then
+            Error(AlreadyFinishedLbl);
+
+        PurchaseHeader.TestField(Status, PurchaseHeader.Status::Released);
+
+        if not ConfirmManagement.GetResponse(ConfirmLbl, false) then
+            exit;
+
+        FinishComponentProviding(PurchaseHeader, true);
+    end;
+
+    internal procedure FinishComponentProviding(PurchaseHeader: Record "Purchase Header"; FinishedManually: Boolean)
+    var
+        PurchaseHeader2: Record "Purchase Header";
+        BETFNPostingCompProvMgt: Codeunit "BET FN Posting Comp Prov Mgt";
+        ErrorLbl: Label 'There are still outstanding quantities.';
+    begin
+        if PurchaseHeader."Document Type" <> PurchaseHeader."Document Type"::Order then
+            exit;
+
+        if PurchaseHeader."BET FN Comp. Prov. Finished" then
+            exit;
+
+        // check: no outstanding quantity - error at manual finishing
+        if not CheckOutstandingQuantity(PurchaseHeader) then
+            if FinishedManually then
+                Error(ErrorLbl)
+            else
+                exit;
+
+        // post neg. adjustments of remaining ingredients at the production location:
+        BETFNPostingCompProvMgt.PostComponentAdjustment(PurchaseHeader, FinishedManually);
+
+        // finish purchase order:
+        PurchaseHeader2.Get(PurchaseHeader."Document Type", PurchaseHeader."No.");
+        PurchaseHeader2.Validate("BET FN Comp. Prov. Finished", true);
+        PurchaseHeader2.Modify();
+    end;
+
     local procedure CreatePurchCompFromProductionBOMHeader(ProductionBOMHeader: Record "Production BOM Header"; ProductionBOMLine: Record "Production BOM Line"; PurchaseLine: Record "Purchase Line"; xPurchaseLine: Record "Purchase Line"; Item: Record Item)
     var
         BETFNPurchaseComponentLine: Record "BET FN Purchase Component Line";
@@ -942,6 +1102,58 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
             UpdatePurchaseComponentValue(BETFNPurchaseComponentLine, PurchaseLine, xPurchaseLine);
         until BOMComponent.Next() = 0;
     end;
+
+    local procedure ProvidingExists(var PurchaseHeader: Record "Purchase Header"): Boolean
+    var
+        BETFNComponentProvDtlLn: Record "BET FN Component Prov Dtl Ln";
+        BETFNComponentProvidingHdr: Record "BET FN Component Providing Hdr";
+    begin
+        BETFNComponentProvDtlLn.Reset();
+        BETFNComponentProvDtlLn.SetRange("Purch. Comp. Document Type", PurchaseHeader."Document Type");
+        BETFNComponentProvDtlLn.SetRange("Purch. Comp. Document No.", PurchaseHeader."No.");
+        if BETFNComponentProvDtlLn.FindSet(false) then
+            repeat
+                BETFNComponentProvidingHdr.Get(BETFNComponentProvDtlLn."Document No.");
+                if not BETFNComponentProvidingHdr."Weekly Planning" then
+                    exit(true);
+            until BETFNComponentProvDtlLn.Next() = 0;
+        exit(false);
+    end;
+
+    local procedure LotNoExists(var PurchaseHeader: Record "Purchase Header"): Boolean
+    var
+        BETFNPurchaseComponentLine: Record "BET FN Purchase Component Line";
+    begin
+        BETFNPurchaseComponentLine.Reset();
+        BETFNPurchaseComponentLine.SetRange("Document Type", PurchaseHeader."Document Type");
+        BETFNPurchaseComponentLine.SetRange("Document No.", PurchaseHeader."No.");
+        BETFNPurchaseComponentLine.SetFilter("Lot No.", '<>%1', '');
+        exit(not BETFNPurchaseComponentLine.IsEmpty());
+    end;
+
+    local procedure PurchaseHeaderHasComponentLines(var PurchaseHeader: Record "Purchase Header") HasComp: Boolean
+    var
+        BETFNPurchaseComponentLine: Record "BET FN Purchase Component Line";
+    begin
+        HasComp := false;
+        BETFNPurchaseComponentLine.Reset();
+        BETFNPurchaseComponentLine.SetRange("Document Type", PurchaseHeader."Document Type");
+        BETFNPurchaseComponentLine.SetRange("Document No.", PurchaseHeader."No.");
+        if not BETFNPurchaseComponentLine.IsEmpty then
+            HasComp := true;
+    end;
+
+    local procedure CheckOutstandingQuantity(PurchaseHeader: Record "Purchase Header"): Boolean
+    var
+        PurchaseLine: Record "Purchase Line";
+    begin
+        PurchaseLine.Reset();
+        PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+        PurchaseLine.SetFilter("Outstanding Quantity", '<>0');
+        exit(PurchaseLine.IsEmpty);
+    end;
+
     //Integrationsevents
     [IntegrationEvent(false, false)]
     local procedure OnAfterCheckBeforeStart(PurchaseLine: Record "Purchase Line"; var IsHandled: Boolean)
@@ -994,4 +1206,13 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
     begin
     end;
 
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateTempComponentSummary(var TempBETFNPurchaseComponentLine: Record "BET FN Purchase Component Line" temporary; PurchaseHeader: Record "Purchase Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckItemType(PurchaseLine: Record "Purchase Line"; Item: Record Item; var IsHandled: Boolean)
+    begin
+    end;
 }

@@ -35,6 +35,10 @@ page 5407838 "BET FN Purchase Comp Lns Lt"
                 {
                     Visible = false;
                 }
+                field("Lot No."; Rec."Lot No.")
+                {
+                    Visible = false;
+                }
                 field("Component Buy-from Vendor No."; Rec."Component Buy-from Vendor No.")
                 {
                     Visible = false;

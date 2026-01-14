@@ -180,7 +180,6 @@ table 5407831 "BET FN Purchase Component Line"
         }
         field(5079204; "Ident Numbers Type Enum"; Enum "BET FN Identification Nos Type")
         {
-            DataClassification = CustomerContent;
             Caption = 'Ident Numbers Type';
             ToolTip = 'Specifies the Ident Numbers Type.';
         }
@@ -517,6 +516,26 @@ table 5407831 "BET FN Purchase Component Line"
             TableRelation = "Item Variant".Code where("Item No." = field("Model No."));
             ToolTip = 'Specifies the Model Variant Code.';
         }
+        field(82; "Lot No."; Code[50])
+        {
+            Caption = 'Lot No.';
+            ToolTip = 'Specifies the Lot No.';
+            TableRelation = "Lot No. Information"."Lot No." where("Item No." = field("Item No."), "Variant Code" = field("Variant Code"));
+        }
+        field(83; "Additional Prov. Qty."; Decimal)
+        {
+            Caption = 'Additional Providing Quantity';
+            ToolTip = 'Specifies the quantity to provide additionaly.';
+            BlankZero = true;
+            DecimalPlaces = 0 : 5;
+        }
+        field(84; "Cons. Add. Prov. Qty."; Decimal)
+        {
+            Caption = 'Consumed Additional Providing Quantity';
+            ToolTip = 'Specifies the value of the Consumed Additional Providing Quantity field.';
+            BlankZero = true;
+            DecimalPlaces = 0 : 5;
+        }
     }
 
     keys
@@ -586,21 +605,11 @@ table 5407831 "BET FN Purchase Component Line"
     end;
 
     local procedure InitOutstandingQty()
-    var
-        IsHandled: Boolean;
     begin
-        // statt:
-        // if "Quantity Provided" > "Consumed Quantity" then begin
-        //  "Outstanding Quantity" := Quantity - "Quantity Provided" - "Canceled Qty. to Provide";
-        // end else begin
-        //  "Outstanding Quantity" := Quantity - "Consumed Quantity" - "Canceled Qty. to Provide";
-        // end;
         if "Quantity Provided" > "Consumed Quantity" then
             "Outstanding Quantity" := Quantity - "Quantity Provided"
         else
             "Outstanding Quantity" := Quantity - "Consumed Quantity";
-
-        //"Outstanding Quantity" := "Purchase Outstanding Qty." * "Component Quantity";
 
         "Quantity Provided not Consumed" := ("Quantity Provided" - "Consumed Quantity") - "Canceled Qty. to Provide";
 
@@ -609,15 +618,8 @@ table 5407831 "BET FN Purchase Component Line"
         if "Quantity Provided not Consumed" < 0 then
             "Quantity Provided not Consumed" := 0;
 
-        if "Purchase Outstanding Qty." = 0 then begin
+        if "Purchase Outstanding Qty." = 0 then
             "Outstanding Quantity" := 0;
-
-            IsHandled := false;
-            OnBeforeResetQtyProvNotConsumed(Rec, IsHandled);
-            if not IsHandled then
-                if (("Quantity Provided" <> 0) or ("Consumed Quantity" <> 0)) then
-                    "Quantity Provided not Consumed" := 0;
-        end;
 
         "Component Quantity (Base)" := CalcBaseQty("Component Quantity");
         "Quantity (Base)" := CalcBaseQty(Quantity);
@@ -628,6 +630,8 @@ table 5407831 "BET FN Purchase Component Line"
         "Cancel. Qty. to Provide (Base)" := CalcBaseQty("Canceled Qty. to Provide");
 
         Validate("Unit Cost (LCY)");
+
+        OnAfterInitOutstandingQty(Rec);
     end;
 
     local procedure GetSingleFashionAttributes()
@@ -736,8 +740,14 @@ table 5407831 "BET FN Purchase Component Line"
                 exit(false);
     end;
 
+    [Obsolete('Replaced by OnAfterInitOutstandingQty event to support extensibility', '27.2')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeResetQtyProvNotConsumed(var BETFNPurchaseComponentLine: Record "BET FN Purchase Component Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterInitOutstandingQty(var BETFNPurchaseComponentLine: Record "BET FN Purchase Component Line")
     begin
     end;
 }

@@ -84,6 +84,18 @@ table 5407830 "BET FN Providing Setup"
             TableRelation = "Gen. Business Posting Group";
             ToolTip = 'Specifies the Comp. Transfer GenB.Post. Grp.';
         }
+        field(55; "Journal Template Name"; Code[10])
+        {
+            Caption = 'Journal Template Name';
+            TableRelation = "Item Journal Template".Name;
+            ToolTip = 'Specifies the Component Providing Journal Template Name.';
+        }
+        field(56; "Journal Batch Name"; Code[10])
+        {
+            Caption = 'Journal Batch Name';
+            TableRelation = "Item Journal Batch".Name where("Journal Template Name" = field("Journal Template Name"));
+            ToolTip = 'Specifies the Component Providing Journal Batch Name.';
+        }
     }
 
     keys

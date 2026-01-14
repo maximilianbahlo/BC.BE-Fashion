@@ -29,6 +29,14 @@ page 5407834 "BET FN Component Providing Crd"
                 {
                     ApplicationArea = All;
                 }
+                field("Weekly Planning"; Rec."Weekly Planning")
+                {
+                    ApplicationArea = All;
+                }
+                field("Purchase Order No."; Rec."Purchase Order No.")
+                {
+                    ApplicationArea = All;
+                }
                 field("Vendor No."; Rec."Vendor No.")
                 {
                     ApplicationArea = All;
@@ -41,6 +49,10 @@ page 5407834 "BET FN Component Providing Crd"
                 {
                     ApplicationArea = All;
                     Editable = false;
+                }
+                field("Providing Date Filter"; Rec."Providing Date Filter")
+                {
+                    ApplicationArea = All;
                 }
                 group(Control5079206)
                 {
@@ -56,6 +68,11 @@ page 5407834 "BET FN Component Providing Crd"
                     }
                 }
                 field("Providing Registered"; Rec."Providing Registered")
+                {
+                    ApplicationArea = All;
+                    Editable = false;
+                }
+                field(Canceled; Rec.Canceled)
                 {
                     ApplicationArea = All;
                     Editable = false;
@@ -110,7 +127,7 @@ page 5407834 "BET FN Component Providing Crd"
                     Caption = 'Register';
                     ToolTip = 'Register';
                     Image = PostedShipment;
-
+                    Enabled = not Rec."Weekly Planning";
                     trigger OnAction()
                     begin
                         Clear(ComponentProvidingMgt_GC);

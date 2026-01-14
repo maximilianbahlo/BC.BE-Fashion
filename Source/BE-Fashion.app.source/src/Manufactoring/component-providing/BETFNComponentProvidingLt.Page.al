@@ -29,6 +29,15 @@ page 5407833 "BET FN Component Providing Lt"
                 field(Description; Rec.Description)
                 {
                 }
+                field("Weekly Planning"; Rec."Weekly Planning")
+                {
+                }
+                field("Purchase Order No."; Rec."Purchase Order No.")
+                {
+                }
+                field(Canceled; Rec.Canceled)
+                {
+                }
                 field("Vendor No."; Rec."Vendor No.")
                 {
                 }

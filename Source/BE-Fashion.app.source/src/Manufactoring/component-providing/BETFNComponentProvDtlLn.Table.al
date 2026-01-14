@@ -4,7 +4,6 @@
 /// </summary>
 table 5407834 "BET FN Component Prov Dtl Ln"
 {
-
     Caption = 'Comp. Providing Detail Line';
     DataClassification = CustomerContent;
     LookupPageId = "BET FN Comp.Prov.Detail.Lines";
@@ -59,10 +58,15 @@ table 5407834 "BET FN Component Prov Dtl Ln"
         }
         field(20; "Quantity Provided"; Decimal)
         {
-
             Caption = 'Quantity Provided';
             DecimalPlaces = 0 : 5;
             ToolTip = 'Specifies the value of the Quantity Provided field.';
+        }
+        field(21; "Vendor Component Location Code"; Code[10])
+        {
+            Caption = 'Vendor Component Location Code';
+            TableRelation = Location;
+            ToolTip = 'Specifies the Vendor Component Location Code.';
         }
     }
 

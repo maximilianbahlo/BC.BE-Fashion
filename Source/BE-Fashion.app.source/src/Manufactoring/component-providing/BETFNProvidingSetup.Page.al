@@ -49,6 +49,10 @@ page 5407830 "BET FN Providing Setup"
                 field("Enable Standard Bom Component"; Rec."Enable Standard Bom Component")
                 {
                 }
+                field("Journal Template Name"; Rec."Journal Template Name")
+                { }
+                field("Journal Batch Name"; Rec."Journal Batch Name")
+                { }
             }
         }
     }
