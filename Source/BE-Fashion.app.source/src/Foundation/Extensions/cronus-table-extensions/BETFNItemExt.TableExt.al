@@ -162,9 +162,9 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         {
             DataClassification = CustomerContent;
             BlankZero = true;
-            Caption = 'NOS Order Limit Quantity';
+            Caption = 'NOS Minimum Quantity';
             MinValue = 0;
-            ToolTip = 'Specifies the "NOS Order Limit Quantity".';
+            ToolTip = 'Specifies the minimum quantity that must be calculated as a replenishment quantity in order for a line to be created as a replenishment order proposal.';
         }
         field(5079340; "BET FN NOS Pick Quantity"; Decimal)
         {
