@@ -790,6 +790,8 @@ codeunit 5079202 "BET FN Matrix Mgt"
                 DecimalBuffer_L := 0;
             if Item_LT.Inventory < DecimalBuffer_L then
                 Error(YouCanTransferMaximumXItemsErr, Item_LT.Inventory);
+
+            OnAfterCheckInventory(MatrixBuffer_PT, CurrentMatrixBuffer_PT, FieldNo_P, Item_LT, ItemVariant_LT, DecimalBuffer_L);
         end;
     end;
 
@@ -8430,6 +8432,11 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCreateLineTariffNo_FN(DocumentNo: Code[20]; ItemNo: Code[20]; var Quantity: Decimal; var Amount: Decimal; var Weight: Decimal; var TariffNoBuffer: Record "BET FN Print Matrix Container"; Item: Record Item);
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCheckInventory(var MatrixBuffer: Record "BET FN Matrix Buffer"; CurrentMatrixBuffer: Record "BET FN Matrix Buffer"; FieldNo: Integer; var Item: Record Item; var ItemVariant: Record "Item Variant"; DecimalBuffer: Decimal)
     begin
     end;
 }
