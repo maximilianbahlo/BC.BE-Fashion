@@ -12,6 +12,7 @@ codeunit 5407806 "BET FN C7310WhseShptRlseEH"
         CustomerBlockReasonMgt_LC: Codeunit "BET FN Customer Block Rsn Mgt";
         PrepaymentFNMgt_LC: Codeunit "BET FN Prepayment Fashion Mgt";
         WhseShipmentReleFunctions_LC: Codeunit "BET FN Whse Shpt Rlse Funcs";
+        BETFNWarehouseFrtCstMgt: Codeunit "BET FN Warehouse Frt Cst Mgt";
     begin
         // [customer-block] Prüfung ob Debitor für Lieferung gesperrt ist.
         CustomerBlockReasonMgt_LC.CheckCustomerBlockedOnBeforeReleaseWhseShpt(WarehouseShipmentHeader);
@@ -19,6 +20,9 @@ codeunit 5407806 "BET FN C7310WhseShptRlseEH"
         // [cronus-object-functions] Prüfung Kreditlimit.
         WhseShipmentReleFunctions_LC.CheckCreditLimit_FN(WarehouseShipmentHeader);
         WhseShipmentReleFunctions_LC.CheckAndDeleteExistingWhsePickRqst(WarehouseShipmentHeader);
+
+        // [shipping cost] Check Shipping Cost Setup, if Shipping Cost is enabled.
+        BETFNWarehouseFrtCstMgt.CheckShippingCostSetup(WarehouseShipmentHeader);
 
         // [prepayment] Prüfung Vorauskasse notwendig.
         PrepaymentFNMgt_LC.CheckPrepaymentNecessary(WarehouseShipmentHeader);

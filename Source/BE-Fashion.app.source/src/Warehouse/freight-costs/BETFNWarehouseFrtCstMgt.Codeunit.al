@@ -774,6 +774,41 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
         WhseFreightCostMgt_LC.FreightCostsCalculation(SalesHeader_PT, TempPostWhsShipHeader_LTT);
     end;
 
+    procedure CheckShippingCostSetup(WarehouseShipmentHeader: Record "Warehouse Shipment Header")
+    var
+        ShipmentMethod: Record "Shipment Method";
+        BETFNShippingCost: Record "BET FN Ship. Cost";
+        IsHandled: Boolean;
+        ShippingCostNotFoundErr: Label 'No record found in %1 for %2 %3, %4 %5 and %6 %7 (%8: %9).', Comment = '%1 = Table Caption, %2 = Field Caption, %3 = Field Value, %4 = Field Caption, %5 = Field Value, %6 = Field Caption, %7 = Field Value %8 = Table Caption, %9 = Field Value';
+    begin
+        IsHandled := false;
+        OnBeforeCheckShippingCostSetup(WarehouseShipmentHeader, IsHandled);
+        if IsHandled then
+            exit;
+
+        if ShipmentMethod.Get(WarehouseShipmentHeader."Shipment Method Code") then
+            if ShipmentMethod."BET FN Calculate Freight" then begin
+                //check if manual freight cost exists
+                if CheckFreightCostExists(Database::"Warehouse Shipment Header", WarehouseShipmentHeader."No.") then
+                    exit;
+
+                WarehouseShipmentHeader.TestField("Shipping Agent Code");
+                WarehouseShipmentHeader.TestField("Shipping Agent Service Code");
+
+                //Find record in shipping cost
+                BETFNShippingCost.Reset();
+                BETFNShippingCost.SetRange("Shipping Agent Code", WarehouseShipmentHeader."Shipping Agent Code");
+                BETFNShippingCost.SetRange("Shipping Agent Service Code", WarehouseShipmentHeader."Shipping Agent Service Code");
+                BETFNShippingCost.SetRange("Country Code", WarehouseShipmentHeader."BET FN Ship To Cntry Rgn Code");
+                if BETFNShippingCost.IsEmpty() then
+                    Error(ShippingCostNotFoundErr, BETFNShippingCost.TableCaption,
+                                                   BETFNShippingCost.FieldCaption("Shipping Agent Code"), WarehouseShipmentHeader."Shipping Agent Code",
+                                                   BETFNShippingCost.FieldCaption("Shipping Agent Service Code"), WarehouseShipmentHeader."Shipping Agent Service Code",
+                                                   BETFNShippingCost.FieldCaption("Country Code"), WarehouseShipmentHeader."BET FN Ship To Cntry Rgn Code",
+                                                   WarehouseShipmentHeader.TableCaption, WarehouseShipmentHeader."No.");
+            end;
+    end;
+
     local procedure GetPostedWhsShipHeaderInSalesInvoice(SalesHeader_PT: Record "Sales Header"; var PostWhsShipHeader_PTT: Record "Posted Whse. Shipment Header" temporary)
     var
         SalesLine_LT: Record "Sales Line";
@@ -836,6 +871,11 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnCalcFreightCostsCaseElseTypeOfCalc(GetShipmentperCalcTypes_LQ: Query "BET FN Get Shipment Calc Types"; GetShipmentperShippingUnits_LQ: Query "BET FN Get Shipment Shpg Ut"; Customer_LT: Record Customer; BETFNResourceNo: Code[20]; Description_L: Text[50]; TotalFreightCost_L: Decimal; TotalWeight_L: Decimal; NextLineNo_L: Integer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckShippingCostSetup(WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var IsHandled: Boolean)
     begin
     end;
 

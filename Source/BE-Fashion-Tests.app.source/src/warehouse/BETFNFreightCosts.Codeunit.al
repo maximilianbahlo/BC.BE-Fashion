@@ -42,7 +42,7 @@ codeunit 92026 "BET FN Freight Costs"
 
         // [GIVEN] Create new Shipping Agent with shipping costs = 10 for package with weight = 10.
         AddShippingAgentToSalesOrder(SalesHeader, ShippingAgent, ShippingAgentServices);
-        BETFNLibraryFreightCosts.CreateShippingCosts(BETFNShippingCost, BETFNShippingCost."Type of Calculation"::Weight, ShippingAgent.Code, ShippingAgentServices.Code, '', '', 10, 10, BETFNShippingCost."Inland/Abroad"::Inland);
+        BETFNLibraryFreightCosts.CreateShippingCosts(BETFNShippingCost, BETFNShippingCost."Type of Calculation"::Weight, ShippingAgent.Code, ShippingAgentServices.Code, '', SalesHeader."Ship-to Country/Region Code", 10, 10, BETFNShippingCost."Inland/Abroad"::Inland);
 
         // [GIVEN] Create shipment method with "Calculate Freight".
         AddShipmentMethodToSalesOrder(SalesHeader, ShipmentMethod);
