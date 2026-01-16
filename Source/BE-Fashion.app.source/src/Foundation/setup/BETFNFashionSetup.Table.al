@@ -994,7 +994,7 @@ table 5079200 "BET FN Fashion Setup"
         {
 
             Caption = 'Whse. Shipment check Status ';
-            ToolTip = 'Specifies if Warehouse Shipments will be automatically released before posting.';
+            ToolTip = 'Specifies if the status in warehouse shipment must be "Released" in order to post.';
         }
         field(5407851; "Check Whse. Ship Ship. Agent"; Boolean)
         {
