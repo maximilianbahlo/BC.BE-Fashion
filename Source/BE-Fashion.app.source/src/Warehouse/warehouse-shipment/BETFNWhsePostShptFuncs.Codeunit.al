@@ -38,6 +38,7 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
         WhseShptHeader_LT: Record "Warehouse Shipment Header";
         CustomerBlockReasonMgt_LC: Codeunit "BET FN Customer Block Rsn Mgt";
         BETFNLabelPrintJobMgt: Codeunit "BET FN Label Print Job Mgt";
+        BETFNPrepaymentFashionMgt: Codeunit "BET FN Prepayment Fashion Mgt";
         WhseShipmentMustBeReleasedBeforePrintingErr: Label 'Warehouse Shipment ''%1'' must be released before posting.', Comment = '%1';
     begin
         // Fashion checks before warehouse shipment posting
@@ -56,6 +57,8 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
 
         // [package] Restmenge vs. Paketmenge prüfen
         CheckQty_FN(WhseShptHeader_LT);
+
+        BETFNPrepaymentFashionMgt.CheckPrepaymentNecessaryOnWhsePosting(WhseShptHeader_LT);
 
         // [label-print-job] Prüfen, ob Etikettendruckauftrag erstellt wurde
         BETFNLabelPrintJobMgt.CheckPrintJobWhsShipment(WhseShptHeader_LT);
