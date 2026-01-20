@@ -10,7 +10,8 @@ page 5232608 "BET FN Sales Agent Activities"
     PageType = CardPart;
     SourceTable = "Sales Cue";
     Extensible = true;
-
+    Permissions = tabledata "Sales Header" = r,
+                  tabledata "Sales Line" = r;
     layout
     {
         area(Content)
@@ -23,10 +24,42 @@ page 5232608 "BET FN Sales Agent Activities"
                     ApplicationArea = All;
                     DrillDownPageId = "Sales Order List";
                 }
-                field("Sales Orders - Overdue"; Rec."BET FN Sales Orders Overdue")
+                field("Sales Orders - Overdue"; SalesOrdersOverdueQuery)
                 {
+                    Caption = 'Sales Orders - Overdue';
+                    ToolTip = 'Specifies the number of overdue sales orders.';
                     ApplicationArea = All;
-                    DrillDownPageId = "Sales Order List";
+                    DrillDown = true;
+
+                    trigger OnDrillDown()
+                    var
+                        SalesHeader: Record "Sales Header";
+                        SalesLine: Record "Sales Line";
+                        SalesOrderList: Page "Sales Order List";
+                    begin
+                        SalesHeader.Reset();
+                        SalesHeader.SetCurrentKey("Shipment Date", Status, "Location Code", "Responsibility Center");
+                        SalesHeader.SetRange("Document Type", SalesHeader."Document Type"::Order);
+                        SalesHeader.SetRange("Status", SalesHeader."Status"::Released);
+                        SalesHeader.SetFilter("Shipment Date", '<%1', WorkDate());
+                        if SalesHeader.FindSet() then
+                            repeat
+                                SalesLine.Reset();
+                                SalesLine.SetCurrentKey("Shipment Date", "Outstanding Quantity");
+                                SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+                                SalesLine.SetRange("Document No.", SalesHeader."No.");
+                                SalesLine.SetFilter("Outstanding Quantity", '>0');
+                                if SalesLine.IsEmpty() then
+                                    SalesHeader.Mark(false)
+                                else
+                                    SalesHeader.Mark(true);
+                            until SalesHeader.Next() = 0;
+                        SalesHeader.MarkedOnly(true);
+                        SalesOrderList.SetTableView(SalesHeader);
+                        SalesOrderList.Run();
+                        SalesHeader.ClearMarks();
+                    end;
+
                 }
                 field("Whse.Ship.Prepayment to Create"; Rec."BET FN Whse Shpt Prepmt To Crt")
                 {
@@ -208,6 +241,7 @@ page 5232608 "BET FN Sales Agent Activities"
 
     trigger OnOpenPage()
     var
+        BETFNSalesOrderOverdue: Codeunit "BET FN Sales Order Overdue";
         BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
         WMSManagement: Codeunit "WMS Management";
     begin
@@ -222,6 +256,11 @@ page 5232608 "BET FN Sales Agent Activities"
 
         // [license]
         BETFNLicenseCheckMgt.CheckLicense();
+
+        SalesOrdersOverdueQuery := BETFNSalesOrderOverdue.GetCountOpenHeadersBeforeToday();
     end;
+
+    var
+        SalesOrdersOverdueQuery: Integer;
 }
 

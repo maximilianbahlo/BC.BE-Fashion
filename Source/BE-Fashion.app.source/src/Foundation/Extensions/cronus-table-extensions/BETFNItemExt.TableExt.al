@@ -96,7 +96,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         field(5079280; "BET FN Division"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Divison Code';
+            Caption = 'Division Code';
             Editable = false;
             TableRelation = "BET FN Division";
             ToolTip = 'Specifies the Division.';
