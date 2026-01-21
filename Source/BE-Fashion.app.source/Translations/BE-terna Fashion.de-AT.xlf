@@ -44021,7 +44021,7 @@
         </trans-unit>
         <trans-unit id="Table 3778302012 - Field 2154101779 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies if the status in warehouse shipment must be "Released" in order to post.</source>
-          <target state="needs-adaptation">Gibt an, ob Warenausgänge vor dem Buchen automatisch freigegeben werden.</target>
+          <target state="translated">Gibt an, ob der Status im Warenausgangsbeleg „Freigegeben“ sein muss, um zu buchen.</target>
           <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Check Whse. Ship. Status - Property ToolTip</note>
