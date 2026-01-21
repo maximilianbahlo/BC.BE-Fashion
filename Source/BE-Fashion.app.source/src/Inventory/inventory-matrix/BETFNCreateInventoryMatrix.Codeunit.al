@@ -976,6 +976,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         RecRef_L: RecordRef;
         FieldRef_L: FieldRef;
         QtyBuffer_L: Decimal;
+        SalesQty: Decimal;
         i_L: Integer;
     begin
         ValueEntry_LT.Reset();
@@ -1026,9 +1027,11 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
 
                 ValueEntry_LT.CalcSums("Item Ledger Entry Quantity");
                 FieldRef_L := RecRef_L.Field(InventoryMatrix_PT.FieldNo("Field 1") + i_L - 1);
-                if ValueEntry_LT."Item Ledger Entry Quantity" <> 0 then begin
-                    FieldRef_L.Value(Format(ValueEntry_LT."Item Ledger Entry Quantity" * -1));
-                    QtyBuffer_L := QtyBuffer_L + (ValueEntry_LT."Item Ledger Entry Quantity" * -1);
+                SalesQty := 0;
+                OnBeforeSetSalesFieldValue(ItemNo_P, Colour_P, SizeRun_P, Sizes_P[i_L], Location_P, Datefilter_P, SalesQty);
+                if (ValueEntry_LT."Item Ledger Entry Quantity" <> 0) or (SalesQty <> 0) then begin
+                    FieldRef_L.Value(Format(ValueEntry_LT."Item Ledger Entry Quantity" * -1 + SalesQty));
+                    QtyBuffer_L := QtyBuffer_L + (ValueEntry_LT."Item Ledger Entry Quantity" * -1 + SalesQty);
                 end;
             end;
 
@@ -1062,6 +1065,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         RecRef: RecordRef;
         FieldRef: FieldRef;
         QtyBuffer: Decimal;
+        SalesQty: Decimal;
         idx: Integer;
         DoCalculate: Boolean;
     begin
@@ -1116,6 +1120,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         TempBETFNItemVariantStructureSize.Copy(TempBETFNItemVariantStructure, true);
 
         QtyBuffer := 0;
+        SalesQty := 0;
 
         for idx := 1 to ArrayLen(Sizes) do
             if Sizes[idx] <> '' then begin
@@ -1142,10 +1147,16 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                     ValueEntry.CalcSums("Item Ledger Entry Quantity");
 
                     FieldRef := RecRef.Field(BETFNInventoryMatrix.FieldNo("Field 1") + idx - 1);
-
-                    if ValueEntry."Item Ledger Entry Quantity" <> 0 then begin
-                        FieldRef.Value(Format(ValueEntry."Item Ledger Entry Quantity"));
-                        QtyBuffer := QtyBuffer + ValueEntry."Item Ledger Entry Quantity";
+                    OnBeforeSetSalesFieldValue(TempBETFNItemVariantStructure."Item No.",
+                                                TempBETFNItemVariantStructure."Colour Code",
+                                                TempBETFNItemVariantStructure."Size Run Code",
+                                                Sizes[idx],
+                                                LocationCode,
+                                                DateFilter,
+                                                SalesQty);
+                    if (ValueEntry."Item Ledger Entry Quantity" <> 0) or (SalesQty <> 0) then begin
+                        FieldRef.Value(Format(ValueEntry."Item Ledger Entry Quantity" + SalesQty));
+                        QtyBuffer := QtyBuffer + ValueEntry."Item Ledger Entry Quantity" + SalesQty;
                     end;
                 end;
             end;
@@ -2848,6 +2859,11 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterFilterItemLedgerEntry(var ItemLedgerEntry: Record "Item Ledger Entry"; var InventoryMatrixFilter: Record "BET FN Inventory Matrix"; ItemNo: Code[20]; Colour: Code[35]; SizeRun: Code[10]; LocationCode: Code[10]; Company: Text; VariantFilter: Text)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeSetSalesFieldValue(ItemNo: Code[20]; ColourCode: Code[35]; SizeRunCode: Code[10]; SizeCode: Code[10]; LocationCode: Code[10]; DateFilter: Text[30]; var SalesQty: Decimal)
     begin
     end;
 
