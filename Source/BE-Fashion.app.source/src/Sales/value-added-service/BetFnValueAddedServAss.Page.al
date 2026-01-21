@@ -51,6 +51,10 @@ page 5594071 "BET FN Value Added Serv. Ass."
                     Editable = false;
                     Visible = false;
                 }
+                field("VAS Group Code"; Rec."VAS Group Code")
+                {
+                    Editable = false;
+                }
             }
         }
         area(FactBoxes)

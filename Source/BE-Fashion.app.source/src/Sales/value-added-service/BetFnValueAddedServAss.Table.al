@@ -74,6 +74,7 @@ table 5594071 "BET FN Value Added Serv. Ass."
         field(15; "VAS Group Code"; Code[20])
         {
             Caption = 'VAS Group Code';
+            ToolTip = 'Specifies the VAS Group Code that the service has been added from.';
             TableRelation = "BET FN Value Added Serv. Group";
         }
         field(16; "Master Data"; Boolean)

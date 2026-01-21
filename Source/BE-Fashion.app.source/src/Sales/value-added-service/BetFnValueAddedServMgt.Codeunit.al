@@ -21,9 +21,21 @@ codeunit 5594070 "BET FN Value Added Serv. Mgt."
         ValueAddedServiceGroup_LT: Record "BET FN Value Added Serv. Group";
         RecRef_LRR: RecordRef;
     begin
+        if (xCustomer_PT."BET FN Value Added ServGr. Cod" <> '') and
+            (Customer_PT."BET FN Value Added ServGr. Cod" <> xCustomer_PT."BET FN Value Added ServGr. Cod")
+        then begin
+            ValueAddedServiceGroup_LT.Get(xCustomer_PT."BET FN Value Added ServGr. Cod");
+            if not Customer_PT.IsTemporary then begin
+                Clear(RecRef_LRR);
+                RecRef_LRR.GetTable(Customer_PT);
+                DetachValueAddedServicesFromGroup(ValueAddedServiceGroup_LT, RecRef_LRR);
+            end;
+        end;
+
         if Customer_PT."BET FN Value Added ServGr. Cod" <> '' then begin
             ValueAddedServiceGroup_LT.Get(Customer_PT."BET FN Value Added ServGr. Cod");
             if not Customer_PT.IsTemporary() then begin
+                Clear(RecRef_LRR);
                 RecRef_LRR.GetTable(Customer_PT);
                 AttachValueAddedServicesFromGroup(ValueAddedServiceGroup_LT, RecRef_LRR);
             end;
@@ -205,6 +217,19 @@ codeunit 5594070 "BET FN Value Added Serv. Mgt."
                 ValueAddedServicesAssigned_LT."VAS Group Code" := ValueAddedServiceGroupLine_LT."VAS Group Code";
                 ValueAddedServicesAssigned_LT.Insert(true);
             until ValueAddedServiceGroupLine_LT.Next() = 0;
+    end;
+
+    procedure DetachValueAddedServicesFromGroup(ValueAddedServiceGroup_PT: Record "BET FN Value Added Serv. Group"; RecRef_PRR: RecordRef)
+    var
+        ValueAddedServicesAssigned_LT: Record "BET FN Value Added Serv. Ass.";
+    begin
+        ValueAddedServicesAssigned_LT.Reset();
+        ValueAddedServicesAssigned_LT.SetRange("Master Data", true);
+        ValueAddedServicesAssigned_LT.SetRange("Source Table", RecRef_PRR.Number);
+        ValueAddedServicesAssigned_LT.SetRange("Source SystemId", RecRef_PRR.Field(RecRef_PRR.SystemIdNo()).Value());
+        ValueAddedServicesAssigned_LT.SetRange("VAS Group Code", ValueAddedServiceGroup_PT.Code);
+        if not ValueAddedServicesAssigned_LT.IsEmpty then
+            ValueAddedServicesAssigned_LT.DeleteAll();
     end;
 
     procedure GetTempVASFromFilter(var TempVASAssigned_PT: Record "BET FN Value Added Serv. Ass."; SourceTable_P: Integer; SourceSystemId_P: Guid)
