@@ -325,11 +325,11 @@ table 5407709 "BET FN EDI Export Entry"
         {
             Clustered = true;
         }
-        key(Key2; "Item Ledger Entry No.")
+        key(Key2; "Item Ledger Entry No.", "EDI Export Entry Type", "OUT INVRPT Type")
         {
             MaintainSiftIndex = false;
         }
-        key(Key3; "Phys. Inv. Ledger Entry No.")
+        key(Key3; "Phys. Inv. Ledger Entry No.", "EDI Export Entry Type", "OUT INVRPT Type")
         {
         }
         key(Key4; "Vendor No.", "Location Code", "Posting Date", Brand)

@@ -418,7 +418,7 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
 
         // Pro Artikelposten darf es nur einen Export Posten vom Typ OUT SLSRPT Posten geben...
         EDIExportEntry_LT.Reset();
-        EDIExportEntry_LT.SetCurrentKey("Item Ledger Entry No.");
+        EDIExportEntry_LT.SetCurrentKey("Item Ledger Entry No.", "EDI Export Entry Type");
         EDIExportEntry_LT.SetRange("Item Ledger Entry No.", ItemLedgerEntry_PT."Entry No.");
         EDIExportEntry_LT.SetRange("EDI Export Entry Type", EDIExportEntry_LT."EDI Export Entry Type"::"OUT SLSRPT");
         if not EDIExportEntry_LT.IsEmpty() then
@@ -534,7 +534,7 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
     begin
         // Pro Artikelposten darf es nur einen Export Posten vom Typ OUT SLSRPT Posten geben...
         EDIExportEntry_LT.Reset();
-        EDIExportEntry_LT.SetCurrentKey("Item Ledger Entry No.");
+        EDIExportEntry_LT.SetCurrentKey("Item Ledger Entry No.", "EDI Export Entry Type");
         EDIExportEntry_LT.SetRange("Item Ledger Entry No.", ValueEntry_PT."Item Ledger Entry No.");
         EDIExportEntry_LT.SetRange("EDI Export Entry Type", EDIExportEntry_LT."EDI Export Entry Type"::"OUT SLSRPT");
         if not EDIExportEntry_LT.IsEmpty() then

@@ -348,7 +348,7 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
 
         // Pro Artikelposten darf es nur einen Export Posten vom Typ OUT INVRPT Posten geben...
         EDIExportEntry_LT.Reset();
-        EDIExportEntry_LT.SetCurrentKey("Item Ledger Entry No.");
+        EDIExportEntry_LT.SetCurrentKey("Item Ledger Entry No.", "EDI Export Entry Type", "OUT INVRPT Type");
         EDIExportEntry_LT.SetRange("Item Ledger Entry No.", ItemLedgerEntry_PT."Entry No.");
         EDIExportEntry_LT.SetRange("EDI Export Entry Type", EDIExportEntry_LT."EDI Export Entry Type"::"OUT INVRPT");
         EDIExportEntry_LT.SetRange("OUT INVRPT Type", EDIExportEntry_LT."OUT INVRPT Type"::Transfer);
@@ -469,7 +469,7 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
 
         // Pro Artikelposten darf es nur einen Export Posten vom Typ OUT INVRPT Posten geben...
         EDIExportEntry_LT.Reset();
-        EDIExportEntry_LT.SetCurrentKey("Item Ledger Entry No.");
+        EDIExportEntry_LT.SetCurrentKey("Item Ledger Entry No.", "EDI Export Entry Type", "OUT INVRPT Type");
         EDIExportEntry_LT.SetRange("Item Ledger Entry No.", ValueEntry_PT."Item Ledger Entry No.");
         EDIExportEntry_LT.SetRange("EDI Export Entry Type", EDIExportEntry_LT."EDI Export Entry Type"::"OUT INVRPT");
         EDIExportEntry_LT.SetRange("OUT INVRPT Type", EDIExportEntry_LT."OUT INVRPT Type"::Transfer);
@@ -563,7 +563,7 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
     begin
         // Pro Artikelposten darf es nur einen Export Posten vom Typ OUT INVRPT Posten geben...
         EDIExportEntry_LT.Reset();
-        EDIExportEntry_LT.SetCurrentKey("Phys. Inv. Ledger Entry No.");
+        EDIExportEntry_LT.SetCurrentKey("Phys. Inv. Ledger Entry No.", "EDI Export Entry Type", "OUT INVRPT Type");
         EDIExportEntry_LT.SetRange("Phys. Inv. Ledger Entry No.", PhysInventoryLedgerEntry_PT."Entry No.");
         EDIExportEntry_LT.SetRange("EDI Export Entry Type", EDIExportEntry_LT."EDI Export Entry Type"::"OUT INVRPT");
         EDIExportEntry_LT.SetRange("OUT INVRPT Type", EDIExportEntry_LT."OUT INVRPT Type"::Inventory);
@@ -660,7 +660,7 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
 
         // Pro Artikelposten darf es nur einen Export Posten vom Typ OUT INVRPT Posten geben...
         EDIExportEntry_LT.Reset();
-        EDIExportEntry_LT.SetCurrentKey("Item Ledger Entry No.");
+        EDIExportEntry_LT.SetCurrentKey("Item Ledger Entry No.", "EDI Export Entry Type", "OUT INVRPT Type");
         EDIExportEntry_LT.SetRange("Item Ledger Entry No.", ItemLedgerEntry_PT."Entry No.");
         EDIExportEntry_LT.SetRange("EDI Export Entry Type", EDIExportEntry_LT."EDI Export Entry Type"::"OUT INVRPT");
         EDIExportEntry_LT.SetRange("OUT INVRPT Type", EDIExportEntry_LT."OUT INVRPT Type"::Adjustment);

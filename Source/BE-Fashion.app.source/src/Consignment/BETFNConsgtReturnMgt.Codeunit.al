@@ -93,7 +93,7 @@ codeunit 5079335 "BET FN Consgt. Return Mgt"
         if TempItemLedgerEntry.Find('-') then
             repeat
                 BETFNEDIExportEntry.Reset();
-                BETFNEDIExportEntry.SetCurrentKey("Item Ledger Entry No.");
+                BETFNEDIExportEntry.SetCurrentKey("Item Ledger Entry No.", "EDI Export Entry Type");
                 BETFNEDIExportEntry.SetRange("Item Ledger Entry No.", TempItemLedgerEntry."Entry No.");
                 BETFNEDIExportEntry.SetRange("EDI Export Entry Type", BETFNEDIExportEntry."EDI Export Entry Type"::"OUT SLSRPT");
                 BETFNEDIExportEntry.FindFirst();
