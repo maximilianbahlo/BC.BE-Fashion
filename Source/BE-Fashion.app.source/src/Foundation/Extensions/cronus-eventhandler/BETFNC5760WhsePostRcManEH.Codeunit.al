@@ -152,6 +152,8 @@ codeunit 5079319 "BET FN C5760WhsePostRc Man EH"
 
         // [advice] Avis automatisch abschließen
         AdviceMgt.FinishAdviceAfterPostingWhsReceipt(PostedWhseRcptHeader);
+
+        OnAfterProcessAfterPosting(WarehouseReceiptHeader, PostedWhseRcptHeader);
     end;
 
     local procedure RegisterWhseJnlLines()
@@ -676,6 +678,11 @@ codeunit 5079319 "BET FN C5760WhsePostRc Man EH"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeInsInvoice(var PurchaseHeader: Record "Purchase Header"; PostedWhseRcptHeader: Record "Posted Whse. Receipt Header"; SourcePurchaseHeader: Record "Purchase Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterProcessAfterPosting(WarehouseReceiptHeader: Record "Warehouse Receipt Header"; PostedWhseRcptHeader: Record "Posted Whse. Receipt Header")
     begin
     end;
 
