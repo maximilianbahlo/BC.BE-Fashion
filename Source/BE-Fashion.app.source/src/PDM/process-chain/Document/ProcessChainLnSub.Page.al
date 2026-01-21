@@ -116,6 +116,7 @@ page 5407733 "Process Chain Ln Sub"
                     Caption = 'Create Purchase / Sales Order';
                     ToolTip = 'Create Purchase / Sales Order';
                     Image = MakeOrder;
+                    Enabled = Rec."Receiver Type" <> Rec."Receiver Type"::" ";
                     RunObject = page "Process Chain Creat Doc";
                     RunPageLink = "Document No." = field("Document No."), "Line No." = field("Line No.");
                 }

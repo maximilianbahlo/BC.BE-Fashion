@@ -4,10 +4,7 @@ using Microsoft.CRM.Team;
 using Microsoft.Foundation.Enums;
 using Microsoft.Finance.Analysis;
 using System.Utilities;
-/// <summary>
-/// [PDM]
-/// Modules: [ProcessChain] 
-/// </summary>
+
 page 5407798 "Proc Chain Tsks by SlsPr Crd"
 {
     ApplicationArea = All;

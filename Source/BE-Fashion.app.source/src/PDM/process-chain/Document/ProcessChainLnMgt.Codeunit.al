@@ -3,9 +3,10 @@ namespace BeTerna.PDM.ProcessChain.Document;
 using Microsoft.Inventory.Item;
 using Microsoft.CRM.Team;
 using BeTerna.PDM.ProcessChain.Template;
-using Microsoft.Integration;
 using System.Utilities;
 using Microsoft.Foundation.Calendar;
+using BeTerna.PDM.ProcessChain.Interface;
+using Microsoft.Purchases.Document;
 
 /// <summary>
 /// [PDM]
@@ -15,11 +16,17 @@ codeunit 5138657 "Process Chain Ln Mgt"
 {
     Access = Public;
     Permissions =
-        tabledata "Team Salesperson" = r,
+        tabledata "Customized Calendar Change" = r,
+        tabledata "Process Chain Hdr" = r,
         tabledata "Process Chain Hdr Tp As" = r,
+        tabledata "Process Chain Ln" = rimd,
         tabledata "Process Chain Templ Ln" = r,
-        tabledata "Process Chain Ln" = rid,
-        tabledata "Process Chain Hdr" = r;
+        tabledata "Purchase Header" = r,
+        tabledata "Purchase Line" = r,
+        tabledata "Team Salesperson" = r;
+
+    var
+        ProcessChainFacade: Codeunit "Process Chain Facade";
 
     /// <summary>
     /// [ProcessChain] Get the team code from the team salesperson table and set the values in the process chain line.
@@ -95,6 +102,10 @@ codeunit 5138657 "Process Chain Ln Mgt"
                         OnAfterGetProcessChainTemplateLinesForProcessChain(ProcessChainLn, ProcessChainTemplLn, IsHandled);
 
                         ProcessChainLn.Insert();
+
+                        ProcessChainFacade.SetItemNoForProcessChainLn(ProcessChainHdr, ProcessChainLn);
+                        if ProcessChainLn."Item No." <> '' then
+                            ProcessChainLn.Modify();
                     until ProcessChainTemplLn.Next() = 0;
             until ProcessChainHdrTpAs.Next() = 0;
     end;

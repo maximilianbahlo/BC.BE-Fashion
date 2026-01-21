@@ -122,11 +122,11 @@ codeunit 92107 "Libary Process Chain"
     local procedure CreateProcessChainDocumentForItem(Item: Record Item; var ProcessChainHdr: Record "Process Chain Hdr"): Code[20]
     var
         ProcessChainSetup: Record "Process Chain Setup";
-        BETFNProcessChainItemFacade: Codeunit "Process Chain Item Facade";
+        ProcessChainFacade: Codeunit "Process Chain Facade";
 
     begin
         LibraryUtility.UpdateSetupNoSeriesCode(DATABASE::"Process Chain Setup", ProcessChainSetup.FieldNo("Process Chain Document Nos"));
-        BETFNProcessChainItemFacade.CreateProcessChain(Item, false, false, false);
+        ProcessChainFacade.CreateProcessChain(Item, false, false, false);
 
         ProcessChainHdr.Reset();
         ProcessChainHdr.SetCurrentKey("Source No.", "Source Subtype", "Source Line No.", "Source Type");
@@ -189,11 +189,11 @@ codeunit 92107 "Libary Process Chain"
     local procedure CreateProcessChainDocumentForPurchaseOrder(PurchaseHeader: Record "Purchase Header"; var ProcessChainHdr: Record "Process Chain Hdr"): Code[20]
     var
         ProcessChainSetup: Record "Process Chain Setup";
-        ProcessChainPurchase: Codeunit "Process Chain Purchase";
+        ProcessChainFacade: Codeunit "Process Chain Facade";
 
     begin
         LibraryUtility.UpdateSetupNoSeriesCode(DATABASE::"Process Chain Setup", ProcessChainSetup.FieldNo("Process Chain Document Nos"));
-        ProcessChainPurchase.CreateProcessChain(PurchaseHeader, false, false, false);
+        ProcessChainFacade.CreateProcessChain(PurchaseHeader, false, false, false);
         exit(ProcessChainHdr."No.");
     end;
 

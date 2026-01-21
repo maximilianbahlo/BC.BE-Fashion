@@ -2,7 +2,6 @@ namespace BeTerna.PDM.ProcessChain.Purchase;
 using Microsoft.Purchases.Document;
 using BeTerna.PDM.ProcessChain.Interface;
 
-
 pageextension 5079288 "Proc Chain Purch Order Crd" extends "Purchase Order"
 {
     actions
@@ -18,9 +17,9 @@ pageextension 5079288 "Proc Chain Purch Order Crd" extends "Purchase Order"
 
                 trigger OnAction()
                 var
-                    ProcessChainPurchFacade: Codeunit "Process Chain Purch Facade";
+                    ProcessChainFacade: Codeunit "Process Chain Facade";
                 begin
-                    ProcessChainPurchFacade.CreateProcessChain(Rec, true, true, true);
+                    ProcessChainFacade.CreateProcessChain(Rec, true, true, true);
                 end;
             }
 

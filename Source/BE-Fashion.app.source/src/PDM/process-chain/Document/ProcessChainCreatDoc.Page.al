@@ -1,5 +1,6 @@
 namespace BeTerna.PDM.ProcessChain.Document;
 using BeTerna.PDM.ProcessChain.TargetDocument;
+using Microsoft.Purchases.Document;
 /// <summary>
 /// [PDM]
 /// Modules: [ProcessChain] 
@@ -12,6 +13,7 @@ page 5407734 "Process Chain Creat Doc"
     SourceTable = "Process Chain Ln";
     UsageCategory = None;
     Extensible = true;
+    Permissions = tabledata "Process Chain Hdr" = r;
     layout
     {
         area(Content)
@@ -21,7 +23,7 @@ page 5407734 "Process Chain Creat Doc"
                 Caption = 'General';
                 field("Item No."; Rec."Item No.")
                 {
-                    Editable = false;
+                    Editable = IsItemNoEditable;
                 }
                 field("Task Code"; Rec."Task Code")
                 {
@@ -55,7 +57,7 @@ page 5407734 "Process Chain Creat Doc"
                         PCTargetDocumentMgt.HandleTargetDocumentForProcessChain(Rec, false, true);
                     end;
                 }
-                
+
                 field("Receiver Type"; Rec."Receiver Type")
                 {
                 }
@@ -140,6 +142,7 @@ page 5407734 "Process Chain Creat Doc"
     var
         FashionSetup: Record "BET FN Fashion Setup";
         UseAssignedColours: Boolean;
+        IsItemNoEditable: Boolean;
 
     trigger OnOpenPage()
     var
@@ -152,7 +155,13 @@ page 5407734 "Process Chain Creat Doc"
 
 
     trigger OnAfterGetRecord()
+    var
+        ProcessChainHdr: Record "Process Chain Hdr";
     begin
         CurrPage.Editable := (Rec.Status = Rec.Status::Open) and (Rec."Target No." = '');
+
+        IsItemNoEditable := false;
+        if ProcessChainHdr.Get(Rec."Document No.") then
+            IsItemNoEditable := ProcessChainHdr."Source Type" = Database::"Purchase Header"
     end;
 }

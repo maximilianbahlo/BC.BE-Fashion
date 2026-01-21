@@ -1,10 +1,7 @@
 namespace BeTerna.PDM.ProcessChain.Matrix;
 using Microsoft.CRM.Team;
 using System.Utilities;
-/// <summary>
-/// [PDM]
-/// Modules: [ProcessChain] 
-/// </summary>
+
 page 5407810 "Proc Chain Tsks by SlsPr Sub"
 {
     ApplicationArea = All;

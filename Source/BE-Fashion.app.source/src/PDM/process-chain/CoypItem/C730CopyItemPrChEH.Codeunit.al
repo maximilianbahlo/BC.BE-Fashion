@@ -8,10 +8,10 @@ codeunit 5232617 "C730 Copy Item Pr Ch EH"
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Item", OnAfterCopyItem, '', false, false)]
     local procedure OnAfterCopyItem_FN(var CopyItemBuffer: Record "Copy Item Buffer"; SourceItem: Record Item; var TargetItem: Record Item)
     var
-        ProcessChainItemFacade: Codeunit "Process Chain Item Facade";
+        ProcessChainFacade: Codeunit "Process Chain Facade";
     begin
         // [copy-item] Copy Process Chain from source item to target item
-        ProcessChainItemFacade.CopyProcessChain(CopyItemBuffer, SourceItem, TargetItem);
+        ProcessChainFacade.CopyProcessChain(CopyItemBuffer, SourceItem, TargetItem);
     end;
 }
 

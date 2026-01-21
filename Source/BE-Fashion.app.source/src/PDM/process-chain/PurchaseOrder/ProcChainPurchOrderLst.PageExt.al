@@ -17,9 +17,9 @@ pageextension 5079289 "Proc Chain Purch Order Lst" extends "Purchase Order List"
 
                 trigger OnAction()
                 var
-                    ProcessChainPurchFacade: Codeunit "Process Chain Purch Facade";
+                    ProcessChainFacade: Codeunit "Process Chain Facade";
                 begin
-                    ProcessChainPurchFacade.CreateProcessChain(Rec, true, true, true);
+                    ProcessChainFacade.CreateProcessChain(Rec, true, true, true);
                 end;
             }
 

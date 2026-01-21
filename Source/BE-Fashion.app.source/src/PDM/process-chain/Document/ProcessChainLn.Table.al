@@ -271,7 +271,12 @@ table 5079448 "Process Chain Ln"
         field(220; "Item No."; Code[20])
         {
             Caption = 'Item No.';
+            TableRelation = Item;
             ToolTip = 'Specifies the Item No for Creation Target Document.';
+            trigger OnValidate()
+            begin
+                "Variant Code" := '';
+            end;
         }
         field(221; "Variant Code"; Code[10])
         {

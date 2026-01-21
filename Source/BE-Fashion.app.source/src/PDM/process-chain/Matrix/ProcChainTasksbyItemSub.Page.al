@@ -1,10 +1,7 @@
 namespace BeTerna.PDM.ProcessChain.Matrix;
 using BeTerna.PDM.ProcessChain.Document;
 using BeTerna.PDM.ProcessChain.Template;
-/// <summary>
-/// [PDM]
-/// Modules: [ProcessChain] 
-/// </summary>
+
 page 5407809 "Proc Chain Tasks by Item Sub"
 {
     ApplicationArea = All;

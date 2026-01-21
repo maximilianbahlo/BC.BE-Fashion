@@ -4,10 +4,7 @@ using BeTerna.PDM.ProcessChain.Task;
 using BeTerna.PDM.ProcessChain.Activitie;
 using BeTerna.PDM.ProcessChain.Template;
 using BeTerna.PDM.ProcessChain.Setup;
-/// <summary>
-/// [PDM]
-/// Modules: [ProcessChain] 
-/// </summary>
+
 permissionset 5079205 "Process Chain View"
 {
     Assignable = true;

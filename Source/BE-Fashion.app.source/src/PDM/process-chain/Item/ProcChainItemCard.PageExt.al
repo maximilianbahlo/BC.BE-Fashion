@@ -18,23 +18,12 @@ pageextension 5079292 ProcChainItemCard extends "Item Card"
                 Image = TaskList;
                 trigger OnAction()
                 var
-                    ProcessChainItemFacade: Codeunit "Process Chain Item Facade";
+                    ProcessChainFacade: Codeunit "Process Chain Facade";
                 begin
-                    ProcessChainItemFacade.CreateProcessChain(Rec, true, true, true);
+                    ProcessChainFacade.CreateProcessChain(Rec, true, true, true);
                 end;
             }
         }
-        /*
-        addafter("BETFNExtDocs_Promoted")
-        {
-            actionref(BETFNProcessChainNew_Promoted; BETFNProcessChainNew2)
-            {
-            }
-            actionref(BETFNProcessChain_Promoted; BETFNProcessChain2)
-            {
-            }
-        }
-        */
     }
 
 }

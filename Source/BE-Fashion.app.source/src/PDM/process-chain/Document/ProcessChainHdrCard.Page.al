@@ -45,7 +45,7 @@ page 5407664 "Process Chain Hdr Card"
                 }
                 field("Source Type"; Rec."Source Type")
                 {
-                    Visible = false;
+                    Importance = Additional;
                 }
                 field("Source Subtype"; Rec."Source Subtype")
                 {

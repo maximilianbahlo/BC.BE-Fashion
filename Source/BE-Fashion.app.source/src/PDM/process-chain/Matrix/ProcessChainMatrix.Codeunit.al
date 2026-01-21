@@ -1,10 +1,7 @@
 namespace BeTerna.PDM.ProcessChain.Matrix;
 using BeTerna.PDM.ProcessChain.Document;
 using BeTerna.PDM.ProcessChain.Template;
-/// <summary>
-/// [PDM]
-/// Modules: [ProcessChain] 
-/// </summary>
+
 codeunit 5232580 "Process Chain Matrix"
 {
     Access = Public;

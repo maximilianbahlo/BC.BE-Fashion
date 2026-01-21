@@ -6,10 +6,6 @@ using BeTerna.PDM.ProcessChain.Task;
 using BeTerna.PDM.ProcessChain.Template;
 using microsoft.Foundation.Company;
 
-/// <summary>
-/// [PDM]
-/// Modules: [ProcessChain] 
-/// </summary>
 page 5407808 "Proc Chain Tasks by Item Crd"
 {
     ApplicationArea = All;
