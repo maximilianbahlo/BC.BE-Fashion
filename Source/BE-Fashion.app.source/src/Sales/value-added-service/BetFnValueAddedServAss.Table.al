@@ -137,6 +137,10 @@ table 5594071 "BET FN Value Added Serv. Ass."
         {
             MaintainSiftIndex = false;
         }
+        key(Key6; "Source SystemId", "Source Table", "Origin Master Table No.", Disabled)
+        {
+            MaintainSiftIndex = false;
+        }
     }
 
     fieldgroups

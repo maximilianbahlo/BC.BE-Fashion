@@ -44,10 +44,12 @@ page 5594071 "BET FN Value Added Serv. Ass."
                 field("Source Table"; Rec."Source Table")
                 {
                     Editable = false;
+                    Visible = false;
                 }
                 field("Source SystemId"; Rec."Source SystemId")
                 {
                     Editable = false;
+                    Visible = false;
                 }
             }
         }
