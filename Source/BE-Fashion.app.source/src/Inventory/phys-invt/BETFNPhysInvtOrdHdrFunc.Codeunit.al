@@ -62,6 +62,7 @@ codeunit 5138724 "BET FN Phys Invt Ord Hdr Func"
         exit(RealSteps_L);
     end;
 
+    [Obsolete('#47579 Pending removal - Deprecated (will be removed on version 30.2)', '27.2')]
     procedure ErrorIfUserIsNotWhseEmployee_FN()
     var
         WhseEmployee_LT: Record "Warehouse Employee";

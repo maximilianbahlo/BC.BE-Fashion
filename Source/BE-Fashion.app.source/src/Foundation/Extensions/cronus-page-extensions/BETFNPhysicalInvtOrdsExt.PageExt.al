@@ -67,9 +67,7 @@ pageextension 5407720 "BET FN Physical Invt Ords Ext" extends "Physical Inventor
     }
 
     trigger OnOpenPage()
-    var
-        PhysInvtOrderHeaderFunc_LC: Codeunit "BET FN Phys Invt Ord Hdr Func";
     begin
-        PhysInvtOrderHeaderFunc_LC.ErrorIfUserIsNotWhseEmployee_FN();
+
     end;
 }
