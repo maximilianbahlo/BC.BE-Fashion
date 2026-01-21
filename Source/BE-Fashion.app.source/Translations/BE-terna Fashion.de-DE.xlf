@@ -288078,14 +288078,14 @@
         </trans-unit>
         <trans-unit id="TableExtension 404780465 - Field 2841444298 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3276313895">
           <source>Specifies the minimum quantity that must be calculated as a replenishment quantity in order for a line to be created as a replenishment order proposal.</source>
-          <target state="needs-adaptation">Gibt die "NOS Order Limit Menge" an.</target>
+          <target state="translated">Gibt die Mindestmenge an, die als nachsortierbare Menge berechnet werden muss, damit eine Zeile als Nachsortiervorschlag erstellt wird.</target>
           <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Ext - Field BET FN NOS Order Limit Qty - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="TableExtension 404780465 - Field 2841444298 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3276313895">
           <source>NOS Minimum Quantity</source>
-          <target state="needs-adaptation">NOS-Bestellpunkt</target>
+          <target state="translated">NOS Nachsortierminimum</target>
           <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Ext - Field BET FN NOS Order Limit Qty - Property Caption</note>
