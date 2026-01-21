@@ -73,7 +73,7 @@ page 5407673 "BET FN MDE Activities"
                     {
                         Caption = 'Warehouse Neg. Adjustment';
                         RunObject = page "BET FN MDE Warehouse Cor";
-                        RunPageMode = View;
+                        RunPageMode = Edit;
                         ToolTip = 'Record a postive or a negative Warehouse adjustment. ';
                         Image = TileBlue;
                     }

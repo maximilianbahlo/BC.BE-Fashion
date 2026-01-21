@@ -8,7 +8,7 @@ page 5407716 "BET FN MDE Warehouse Cor"
     DataCaptionExpression = NegativeAdjusmentLbl;
     DeleteAllowed = false;
     InsertAllowed = false;
-    ModifyAllowed = false;
+    ModifyAllowed = true;
     PageType = Document;
     SourceTable = "BET FN MDE Process";
     SourceTableTemporary = true;
@@ -66,33 +66,41 @@ page 5407716 "BET FN MDE Warehouse Cor"
             }
             field("Reason Code"; Rec."Reason Code")
             {
+                Editable = false;
             }
             field("Location Code"; Rec."Location Code")
             {
+                Editable = false;
                 ToolTip = 'Specifies the value of the Location Code field.';
             }
             field("Zone Code"; Rec."Zone Code")
             {
+                Editable = false;
                 ToolTip = 'Specifies the value of the Zone Code field.';
             }
             field("Bin Code"; Rec."Bin Code")
             {
+                Editable = false;
                 ToolTip = 'Specifies the value of the Bin Code field.';
             }
             field("Item No."; Rec."Item No.")
             {
+                Editable = false;
                 ToolTip = 'Specifies the value of the Item No. field.';
             }
             field(Colour; Rec.Colour)
             {
+                Editable = false;
                 ToolTip = 'Specifies the value of the Colour field.';
             }
             field("Size Run"; Rec."Size Run")
             {
+                Editable = false;
                 ToolTip = 'Specifies the value of the Size Run field.';
             }
             field(Size; Rec.Size)
             {
+                Editable = false;
                 ToolTip = 'Specifies the value of the Size field.';
             }
             field(Quantity; Rec.Quantity)
@@ -101,11 +109,12 @@ page 5407716 "BET FN MDE Warehouse Cor"
 
                 trigger OnAssistEdit()
                 begin
-                    SetQuantity(TempMDEProcess_GTT);
+                    SetQuantity(Rec);
                 end;
             }
             field("Total Quantity"; Rec."Total Quantity")
             {
+                Editable = false;
             }
         }
     }
