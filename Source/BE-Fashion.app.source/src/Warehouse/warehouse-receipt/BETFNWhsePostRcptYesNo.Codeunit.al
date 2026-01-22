@@ -25,7 +25,9 @@ codeunit 5138664 "BET FN Whse Post Rcpt Yes No"
         ConfirmManagement: Codeunit "Confirm Management";
         CreateInvoice_L: Boolean;
         IsHandled: Boolean;
+        IsHandled2: Boolean;
         Selection_L: Integer;
+        SkipProcessing: Boolean;
         LostVendorInvNoQst: Label 'Vendor Invoice No. will be lost if you post the Warehouse Receipt without creating an invoice. Do you want to continue anyway?';
         PostReceiptQst: Label 'Do you want to post the receipt?';
         ReceiveReceiveAndCreateInvoiceLbl: Label '&Receive,Receive &and Create Invoice';
@@ -45,27 +47,35 @@ codeunit 5138664 "BET FN Whse Post Rcpt Yes No"
                 // [scancheck] Check if scan header exists                
                 ScanCheckMgt_LC.ExistsScanDocumentPostAbout(WarehouseReceiptHeader_LT."No.", true);
 
-                if (WarehouseReceiptHeader_LT."BET FN Source Type" <> Database::"BET FN Advice Line") and
-                   (WarehouseReceiptHeader_LT."BET FN Source Type" <> Database::"Transfer Line")
-                then begin
-                    OnBeforeChooseSelection(WhseReceiptLine_PT, Selection_L, IsHandled);
-                    if IsHandled then
-                        Selection_L := StrMenu(ReceiveReceiveAndCreateInvoiceLbl, Selection_L)
-                    else
-                        Selection_L := StrMenu(ReceiveReceiveAndCreateInvoiceLbl, 1);
+                OnBeforeWhsePostReceiptSetCreateInvoice(WarehouseReceiptHeader_LT, WhseReceiptLine_PT, CreateInvoice_L, SkipProcessing, IsHandled2);
+                if IsHandled2 then begin
+                    if SkipProcessing then
+                        exit;
                 end else begin
-                    if not HideDialog_P then
-                        if not ConfirmManagement.GetResponse(PostReceiptQst, false) then
-                            exit;
-                    Selection_L := 1;
+
+                    if (WarehouseReceiptHeader_LT."BET FN Source Type" <> Database::"BET FN Advice Line") and
+                       (WarehouseReceiptHeader_LT."BET FN Source Type" <> Database::"Transfer Line")
+                    then begin
+                        OnBeforeChooseSelection(WhseReceiptLine_PT, Selection_L, IsHandled);
+                        if IsHandled then
+                            Selection_L := StrMenu(ReceiveReceiveAndCreateInvoiceLbl, Selection_L)
+                        else
+                            Selection_L := StrMenu(ReceiveReceiveAndCreateInvoiceLbl, 1);
+                    end else begin
+                        if not HideDialog_P then
+                            if not ConfirmManagement.GetResponse(PostReceiptQst, false) then
+                                exit;
+                        Selection_L := 1;
+                    end;
+                    if Selection_L = 0 then
+                        exit;
+                    if Selection_L = 1 then
+                        if not HideDialog_P and (WarehouseReceiptHeader_LT."BET FN Vendor Invoice No" <> '') then
+                            if not ConfirmManagement.GetResponse(LostVendorInvNoQst, false) then
+                                exit;
+                    CreateInvoice_L := Selection_L in [2];
                 end;
-                if Selection_L = 0 then
-                    exit;
-                if Selection_L = 1 then
-                    if not HideDialog_P and (WarehouseReceiptHeader_LT."BET FN Vendor Invoice No" <> '') then
-                        if not ConfirmManagement.GetResponse(LostVendorInvNoQst, false) then
-                            exit;
-                CreateInvoice_L := Selection_L in [2];
+
             end;
 
         // [intercompany]
@@ -97,6 +107,11 @@ codeunit 5138664 "BET FN Whse Post Rcpt Yes No"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeWhsePostReceiptYesNo(var IsHandled: Boolean; var WarehouseReceiptLine: Record "Warehouse Receipt Line"; var HideDialog: Boolean; var IsPosted: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeWhsePostReceiptSetCreateInvoice(WarehouseReceiptHeader: Record "Warehouse Receipt Header"; WarehouseReceiptLine: Record "Warehouse Receipt Line"; var CreateInvoice: Boolean; var SkipProcessing: Boolean; var IsHandled: Boolean)
     begin
     end;
 
