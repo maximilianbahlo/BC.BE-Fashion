@@ -83,14 +83,14 @@
     local procedure CreatePurchaseHeaderForICDropShipping(var PurchaseHeader: Record "Purchase Header"; SalesHeader: Record "Sales Header")
     var
         BETFNIntercompanySetup: Record "BET FN Intercompany Setup";
-        VendorNo: Code[20];
-        OrderTypeVariable: Code[20];
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         IsHandled: Boolean;
     begin
         BETFNIntercompanySetup.Get();
-
-        VendorNo := GetVendorNo(BETFNIntercompanySetup);
-        OrderTypeVariable := GetOrderTypeVariable(BETFNIntercompanySetup);
+        if BETFNIntercompanySetup."Vendor No" = '' then
+            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Intercompany Setup", BETFNIntercompanySetup.FieldNo("Vendor No"));
+        if BETFNIntercompanySetup."Order Type Variable" = '' then
+            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Intercompany Setup", BETFNIntercompanySetup.FieldNo("Order Type Variable"));
 
         PurchaseHeader.Init();
         case SalesHeader."Document Type" of
@@ -105,8 +105,8 @@
 
         OnCreatePurchaseHeader(PurchaseHeader, SalesHeader, IsHandled);
         if not IsHandled then begin
-            PurchaseHeader.Validate("Buy-from Vendor No.", VendorNo);
-            PurchaseHeader.Validate("BET FN Order Type Variable", OrderTypeVariable);
+            PurchaseHeader.Validate("Buy-from Vendor No.", BETFNIntercompanySetup."Vendor No");
+            PurchaseHeader.Validate("BET FN Order Type Variable", BETFNIntercompanySetup."Order Type Variable");
             PurchaseHeader.Validate("Location Code", SalesHeader."Location Code");
             if SalesHeader."Document Type" = SalesHeader."Document Type"::Order then begin
                 PurchaseHeader.Validate("Expected Receipt Date", SalesHeader."Shipment Date");
@@ -121,59 +121,6 @@
         PurchaseHeader."BET FN IC Drop Shipping" := true;
         OnBeforeModifyNewPurchaseHeader(PurchaseHeader, SalesHeader);
         PurchaseHeader.Modify(true);
-    end;
-
-
-    /// <summary>
-    /// Retrieves the vendor number from the Intercompany Setup for IC Drop Shipping purchase orders.
-    /// </summary>
-    /// <param name="BETFNIntercompanySetup">The Intercompany Setup record containing the vendor configuration.</param>
-    /// <returns>The vendor number configured for IC Drop Shipping. Raises an error if not configured.</returns>
-    /// <remarks>
-    /// This procedure provides an extension point through the OnBeforeGetVendorNo event, allowing customization
-    /// of vendor selection logic. If no custom logic is provided via the event, the procedure validates that
-    /// the Vendor No field is populated in the setup and returns its value.
-    /// </remarks>
-    local procedure GetVendorNo(BETFNIntercompanySetup: Record "BET FN Intercompany Setup"): Code[20]
-    var
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
-        VendorNo: Code[20];
-        IsHandled: Boolean;
-    begin
-        OnBeforeGetVendorNo(BETFNIntercompanySetup, VendorNo, IsHandled);
-        if IsHandled then
-            exit(VendorNo);
-
-        if BETFNIntercompanySetup."Vendor No" = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Intercompany Setup", BETFNIntercompanySetup.FieldNo("Vendor No"));
-
-        exit(BETFNIntercompanySetup."Vendor No");
-    end;
-
-    /// <summary>
-    /// Retrieves the order type variable from the Intercompany Setup for IC Drop Shipping purchase orders.
-    /// </summary>
-    /// <param name="BETFNIntercompanySetup">The Intercompany Setup record containing the order type configuration.</param>
-    /// <returns>The order type variable configured for IC Drop Shipping. Raises an error if not configured.</returns>
-    /// <remarks>
-    /// This procedure provides an extension point through the OnBeforeGetOrderTypeVariable event, allowing
-    /// customization of order type selection logic. If no custom logic is provided via the event, the procedure
-    /// validates that the Order Type Variable field is populated in the setup and returns its value.
-    /// </remarks>
-    local procedure GetOrderTypeVariable(BETFNIntercompanySetup: Record "BET FN Intercompany Setup"): Code[20]
-    var
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
-        OrderTypeVariable: Code[20];
-        IsHandled: Boolean;
-    begin
-        OnBeforeGetOrderTypeVariable(BETFNIntercompanySetup, OrderTypeVariable, IsHandled);
-        if IsHandled then
-            exit(OrderTypeVariable);
-
-        if BETFNIntercompanySetup."Order Type Variable" = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Intercompany Setup", BETFNIntercompanySetup.FieldNo("Order Type Variable"));
-
-        exit(BETFNIntercompanySetup."Order Type Variable");
     end;
 
     local procedure CheckModifiedDataInSalesOrder(SalesHeader: Record "Sales Header"; var RunDropShipment: Boolean; var ModifyLine: Boolean)
@@ -466,8 +413,6 @@
             until SalesLine.Next() = 0
     end;
 
-
-
     [IntegrationEvent(false, false)]
     local procedure OnAfterCheckModifySalesOrder(SalesHeader: Record "Sales Header"; var RunDropShipment: Boolean; var ModifyLine: Boolean)
     begin
@@ -490,16 +435,6 @@
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeSynchICDropShippingPurchase(var SalesHeader: Record "Sales Header"; var IsHandled: Boolean)
-    begin
-    end;
-
-    [IntegrationEvent(false, false)]
-    local procedure OnBeforeGetVendorNo(BETFNIntercompanySetup: Record "BET FN Intercompany Setup"; var VendorNo: Code[20]; var IsHandled: Boolean)
-    begin
-    end;
-
-    [IntegrationEvent(false, false)]
-    local procedure OnBeforeGetOrderTypeVariable(BETFNIntercompanySetup: Record "BET FN Intercompany Setup"; var OrderTypeVariable: Code[20]; var IsHandled: Boolean)
     begin
     end;
 }
