@@ -5,6 +5,7 @@
   "templateUrl": "https://github.com/microsoft/AL-Go-AppSource@main",
   "runNumberOffset": 200000,
   "installOnlyReferencedApps": true,
+  "trackALAlertsInGitHub": true,
   "CICDPushBranches": [
     "main",
     "release/*"
