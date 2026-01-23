@@ -169,9 +169,6 @@ codeunit 5407796 "BET FN C90PurchPostEH"
     var
         PurchPostFunctions_LC: Codeunit "BET FN Purchase Posting Funcs";
     begin
-        // [cronus-object-functions] FN Felder füllen in Purchase Invoice Line.
-        PurchPostFunctions_LC.FillFNPurchInvLineFieldsInPostPurchLine(PurchInvLine, PurchaseLine);
-
         // [edi] Update EDI export entries when posting the purchase invoice.
         PurchPostFunctions_LC.UpdateEDIExportEntryForInvoice(PurchInvLine);
     end;

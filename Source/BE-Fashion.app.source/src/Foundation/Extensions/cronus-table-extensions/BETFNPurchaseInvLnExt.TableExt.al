@@ -13,12 +13,18 @@ tableextension 5232565 "BET FN Purchase Inv Ln Ext" extends "Purch. Inv. Line"
     {
         field(5079200; "BET FN Receipt No FN"; Code[20])
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#47071: Standard Field ''Receipt No.'' is used instead.';
+            ObsoleteTag = '27.2';
             DataClassification = CustomerContent;
             Caption = 'Receipt No.';
             Editable = false;
         }
         field(5079201; "BET FN Receipt Line No FN"; Integer)
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#47071: Standard Field ''Receipt Line No.'' is used instead.';
+            ObsoleteTag = '27.2';
             DataClassification = CustomerContent;
             Caption = 'Receipt Line No.';
             Editable = false;

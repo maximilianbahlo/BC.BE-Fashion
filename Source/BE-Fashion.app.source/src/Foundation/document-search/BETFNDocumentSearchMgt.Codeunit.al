@@ -2276,7 +2276,7 @@ codeunit 5407520 "BET FN Document Search Mgt."
                     PurchInvoiceLine_LT.Reset();
                     PurchInvoiceLine_LT.SetCurrentKey("Order No.");
                     PurchInvoiceLine_LT.SetRange("Order No.", PurchHeader_PT."No.");
-                    PurchInvoiceLine_LT.SetRange("BET FN Receipt No FN", PostedWhseRcptLine_LT."Posted Source No.");
+                    PurchInvoiceLine_LT.SetRange("Receipt No.", PostedWhseRcptLine_LT."Posted Source No.");
                     if PurchInvoiceLine_LT.FindSet() then
                         repeat
                             if not TempPurchInvoiceHeader_LTT.Get(PurchInvoiceLine_LT."Document No.") then begin

@@ -223,12 +223,12 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
 
         PurchInvLine.Reset();
         PurchInvLine.SetRange("Document No.", PurchInvHeader."No.");
-        PurchInvLine.SetFilter("BET FN Receipt No FN", '<>%1', '');
+        PurchInvLine.SetFilter("Receipt No.", '<>%1', '');
         if PurchInvLine.FindSet() then begin
             repeat
-                if not TempPurchRcptHeaderBuffer.Get(PurchInvLine."BET FN Receipt No FN") then begin
+                if not TempPurchRcptHeaderBuffer.Get(PurchInvLine."Receipt No.") then begin
                     TempPurchRcptHeaderBuffer.Init();
-                    TempPurchRcptHeaderBuffer."No." := PurchInvLine."BET FN Receipt No FN";
+                    TempPurchRcptHeaderBuffer."No." := PurchInvLine."Receipt No.";
                     TempPurchRcptHeaderBuffer.Insert();
                 end;
             until PurchInvLine.Next() = 0;
@@ -304,6 +304,7 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
     /// </summary>
     /// <param name="PurchInvLine_PT">VAR Record "Purch. Inv. Line".</param>
     /// <param name="PurchaseLine_PT">VAR Record "Purchase Line".</param>
+    [Obsolete('#47071 FN Fields ''BET FN Receipt No FN'' and ''BET FN Receipt Line No FN'' are no longer used.', '27.2')]
     procedure FillFNPurchInvLineFieldsInPostPurchLine(var PurchInvLine_PT: Record "Purch. Inv. Line"; var PurchaseLine_PT: Record "Purchase Line")
     var
         PurchRcptLine_LT: Record "Purch. Rcpt. Line";
