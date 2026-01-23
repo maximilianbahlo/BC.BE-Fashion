@@ -43,7 +43,7 @@ codeunit 5079269 "BET FN DPD Ship. Lbl. EH"
         SalesLine: Record "Sales Line";
         PurchaseLine: Record "Purchase Line";
         CustomsAmountLine: Decimal;
-
+        InnerIsHandled: Boolean;
     begin
         case BETSALShLabelBufHeader."Source Type" of
 
@@ -69,9 +69,26 @@ codeunit 5079269 "BET FN DPD Ship. Lbl. EH"
                                         CustomsAmountLine := PurchaseLine."Line Amount";
                                     end;
                             end;
-                            FillAdditionalInvLinesFromItem(TempBETSALShAgLblXMLBuf, BETSALXMLMgt, Item, CustomsAmountLine);
+                            InnerIsHandled := false;
+                            OnBeforeFillAdditionalInvLinesFromItem(
+                                TempBETSALShAgLblXMLBuf,
+                                BETSALXMLMgt,
+                                Item,
+                                CustomsAmountLine,
+                                InnerIsHandled
+                                );
+                            if not InnerIsHandled then
+                                FillAdditionalInvLinesFromItem(
+                                    TempBETSALShAgLblXMLBuf,
+                                    BETSALXMLMgt,
+                                    Item,
+                                    CustomsAmountLine
+                                    );
 
-                            BETSALXMLMgt.EndNode(TempBETSALShAgLblXMLBuf, 'additionalInvoiceLines');
+                            BETSALXMLMgt.EndNode(
+                                TempBETSALShAgLblXMLBuf,
+                                'additionalInvoiceLines'
+                                );
                         until BETFNPackageLine.Next() = 0;
                 end;
         end;
@@ -88,5 +105,10 @@ codeunit 5079269 "BET FN DPD Ship. Lbl. EH"
         CountryRegion.Get(Item."Country/Region of Origin Code");
         BETSALXMLMgt.ValueNode(TempBETSALShAgLblXMLBuf, 'customsOrigin', CountryRegion."ISO Numeric Code");
         BETSALXMLMgt.ValueNode(TempBETSALShAgLblXMLBuf, 'customsGrossWeight', Format(Round(Item."Gross Weight" * 100, 1), 0, 9));
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFillAdditionalInvLinesFromItem(var TempBETSALShAgLblXMLBuf: Record "BET SAL Sh. Ag. Lbl. XML Buf." temporary; var BETSALXMLMgt: Codeunit "BET SAL XML Mgt."; var Item: Record Item; var CustomsAmountLine: Decimal; var IsHandled: Boolean)
+    begin
     end;
 }
