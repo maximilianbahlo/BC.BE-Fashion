@@ -639,6 +639,11 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
             {
                 Caption = 'Cancel';
                 Image = CancelAllLines;
+                Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#47585 Pending removal - will be removed in future releases.';
+                ObsoleteTag = '27.2';
+
                 action("BET FN Activate Cancel")
                 {
                     ApplicationArea = All;
