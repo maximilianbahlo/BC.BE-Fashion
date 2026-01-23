@@ -257,8 +257,14 @@
         Location_LT: Record Location;
         RegisteredWhseActivityLine_LT: Record "Registered Whse. Activity Line";
         WarehouseActivityLine_LT: Record "Warehouse Activity Line";
+        IsHandled: Boolean;
     begin
         LineStyle_G := 'Standard';
+
+        IsHandled := false;
+        OnBeforeSetLineStyle(Rec, LineStyle_G, IsHandled);
+        if IsHandled then
+            exit;
 
         if Location_LT.Get(Rec."Location Code") then
             if Location_LT."Require Pick" then begin
@@ -468,6 +474,11 @@
         Message(ShipmentsAssigned_Lbl, TotalAssigned_L, TotalSelected_L);
 
         CurrPage.Update(false);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeSetLineStyle(WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var LineStyle: Text; var IsHandled: Boolean)
+    begin
     end;
 }
 
