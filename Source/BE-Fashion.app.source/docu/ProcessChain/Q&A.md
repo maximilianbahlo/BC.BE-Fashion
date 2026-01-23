@@ -18,9 +18,11 @@
 
 #### Q: What types of documents can have process chains?
 **A**: Currently supported source documents:
-- Items (Product Development Management)
-- Purchase Headers (Procurement workflows)
+- **Items** (Product Development Management) - Item No. field is read-only during creation
+- **Purchase Headers** (Procurement workflows) - Item No. field is editable, automatically populated from first purchase line
 - Custom documents via interface implementation
+
+**Key Difference**: When creating a process chain from a Purchase Order, the Item No. field is editable allowing you to change which item is tracked. When creating from an Item, the Item No. is automatically set and cannot be changed.
 
 #### Q: Who can create and manage process chains?
 **A**: Users with the "Process Chain Edit" permission set (5079354) can create and manage process chains. Different responsibility levels may have varying access rights.
@@ -61,6 +63,31 @@
 4. Choose a template (optional)
 5. Configure tasks and responsibilities
 6. Activate the process chain
+
+**Note**: The Item No. field is automatically set to the current item and is read-only.
+
+#### Q: How do I create a process chain for a purchase order?
+**A**:
+1. Open the Purchase Header
+2. Navigate to Process Chain actions
+3. Select "Create Process Chain"
+4. The Item No. field is automatically populated from the first purchase line but can be edited
+5. Select a Receiver Type (required for target document creation)
+6. Choose a template (optional)
+7. Configure tasks and responsibilities
+8. Activate the process chain
+
+**Note**: Unlike Item-sourced process chains, you can modify the Item No. field when sourcing from Purchase Orders.
+
+#### Q: Why is the Item No. field sometimes editable and sometimes not?
+**A**: The editability of the Item No. field depends on the source type:
+- **Item Source**: Item No. is **read-only** (already defined by the item being processed)
+- **Purchase Order Source**: Item No. is **editable** (allows tracking a specific item from the purchase order, defaults to first line item)
+
+This design allows flexibility for purchase order workflows while maintaining data integrity for item-based workflows.
+
+#### Q: What is a Receiver Type and why is it required?
+**A**: The Receiver Type specifies the target for document generation (e.g., which vendor or customer receives the generated document). It must be set before you can create Purchase Orders or Sales Orders from a process chain. The "Create Purchase/Sales Order" button is disabled until a Receiver Type is selected.
 
 #### Q: How do I assign tasks to different people?
 **A**: 
@@ -260,18 +287,11 @@
 
 #### Q: How do I create custom integrations?
 **A**: For custom integrations:
-1. Implement the appropriate interfaces (`I_Process Chain` or `IProc Chain Handle Trg Doc`)
+1. Implement the appropriate interfaces (`I Process Chain` or `IProc Chain Handle Trg Doc`)
 2. Create facade codeunits for simplified access
 3. Use event subscribers for custom logic
 4. Follow established error handling patterns
 5. Test thoroughly with different scenarios
-
-#### Q: Can I extend the process chain data model?
-**A**: Yes, the tables are marked as extensible. You can:
-- Add custom fields through table extensions
-- Create custom related tables
-- Implement custom validation logic
-- Add custom UI elements
 
 #### Q: How do I implement custom business rules?
 **A**: Implement custom rules through:

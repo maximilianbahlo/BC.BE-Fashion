@@ -8,32 +8,32 @@ The Process Chain module follows a layered architecture pattern designed for sca
 ┌─────────────────────────────────────────────────────────────┐
 │                    User Interface Layer                     │
 ├─────────────────────────────────────────────────────────────┤
-│  Pages & UI Components (36 Page files)                     │
-│  • List Pages  • Card Pages  • Subpages  • Role Centers   │
+│  Pages & UI Components (36 Page files)                      │
+│  • List Pages  • Card Pages  • Subpages  • Role Centers     │
 └─────────────────────────────────────────────────────────────┘
                                 │
 ┌─────────────────────────────────────────────────────────────┐
 │                   Business Logic Layer                      │
 ├─────────────────────────────────────────────────────────────┤
-│  Management Codeunits & Facades                            │
-│  • Document Management  • Task Management                  │
-│  • Template Management  • Target Document Handling        │
+│  Management Codeunits & Facades                             │
+│  • Document Management  • Task Management                   │
+│  • Template Management  • Target Document Handling          │
 └─────────────────────────────────────────────────────────────┘
                                 │
 ┌─────────────────────────────────────────────────────────────┐
-│                    Interface Layer                         │
+│                    Interface Layer                          │
 ├─────────────────────────────────────────────────────────────┤
-│  Public Interfaces & Facades                               │
-│  • I_Process Chain  • IProc Chain Handle Trg Doc         │
-│  • ProcessChainItemFacade  • ProcessChainPurchFacade     │
+│  Public Interfaces & Facades                                │
+│  • I Process Chain  • IProc Chain Handle Trg Doc            │
+│  • ProcessChainFacade                                       │
 └─────────────────────────────────────────────────────────────┘
                                 │
 ┌─────────────────────────────────────────────────────────────┐
-│                     Data Layer                             │
+│                     Data Layer                              │
 ├─────────────────────────────────────────────────────────────┤
-│  Tables & Enums                                            │
-│  • Document Tables  • Template Tables  • Task Tables      │
-│  • Setup Tables   • Configuration Enums                   │
+│  Tables & Enums                                             │
+│  • Document Tables  • Template Tables  • Task Tables        │
+│  • Setup Tables   • Configuration Enums                     │
 └─────────────────────────────────────────────────────────────┘
 ```
 
@@ -94,9 +94,9 @@ Public API layer providing controlled access to module functionality.
 
 **Key Interfaces**:
 
-#### I_Process Chain Interface
+#### I Process Chain Interface
 ```al
-interface "I_Process Chain"
+interface "I Process Chain"
 {
     procedure CreateProcessChain(SourceRecord: Variant; Confirm: Boolean; OnlyIfNotExists: Boolean; OpenPage: Boolean)
     procedure OpenProcessChainList(SourceRecord: Variant)
@@ -105,10 +105,6 @@ interface "I_Process Chain"
     procedure OpenSourceDocument(ProcessChainHdr: Record "Process Chain Hdr")
 }
 ```
-
-#### Facade Pattern Implementation
-- `ProcessChainItemFacade.Codeunit.al` - Item integration
-- `ProcessChainPurchFacade.Codeunit.al` - Purchase order integration
 
 ### 5. Target Document System
 **Location**: `/TargetDocument/`
@@ -171,10 +167,9 @@ process-chain/
 │
 ├── _Interface/                  # Public APIs
 │   ├── IProcessChain.Interface.al
+│   ├── ProcessChainFacade.Codeunit.al
 │   ├── ProcessChainItem.Codeunit.al
-│   ├── ProcessChainItemFacade.Codeunit.al
 │   ├── ProcessChainPurchase.Codeunit.al
-│   └── ProcessChainPurchFacade.Codeunit.al
 │
 ├── TargetDocument/             # Document generation
 │   ├── IProcChainHandleTrgDoc.Interface.al
@@ -205,9 +200,9 @@ process-chain/
 ├── Matrix/                    # Matrix functionality
 ├── PurchaseOrder/            # Purchase integration
 ├── Upgrade/                  # Version upgrade handling
-├── CoypItem/                 # Item copying functionality
+├── CopyItem/                 # Item copying functionality
 ├── _Obsolete/                # Deprecated components
-└── BET FN/                   # BE-Fashion specific extensions
+└── Fashion/                  # BE-Fashion specific extensions
     ├── Document/
     ├── Item/
     ├── Rolecenter/
@@ -282,13 +277,12 @@ Process Chain Task ◄───────────────────�
 
 ### 1. Interface Segregation
 Separate interfaces for different integration scenarios:
-- `I_Process Chain` - Core functionality
+- `I Process Chain` - Core functionality
 - `IProc Chain Handle Trg Doc` - Target document handling
 
 ### 2. Facade Pattern
 Simplified access to complex subsystems:
-- `ProcessChainItemFacade` - Item operations
-- `ProcessChainPurchFacade` - Purchase operations
+- `ProcessChainFacade`
 
 ### 3. Template Method
 Consistent workflow processing through templates and tasks

@@ -8,11 +8,12 @@ The Process Chain module is a comprehensive workflow management system for BE-Fa
 
 - **Template-based Workflow Management**: Pre-defined process templates for consistent execution
 - **Task Management System**: Structured task assignment with responsibility tracking
-- **Document Integration**: Seamless integration with Items, Purchase Orders, and other BC documents
-- **Target Document Generation**: Automated creation of downstream documents
+- **Multi-Source Document Integration**: Seamless integration with Items and Purchase Orders as source documents
+- **Target Document Generation**: Automated creation of downstream documents (Purchase Orders, Sales Orders)
 - **Calendar Integration**: Date management and scheduling capabilities
 - **Permission-based Access Control**: Granular security management
 - **Extensible Interface Layer**: Public APIs for external integrations
+- **Unified Facade Architecture**: Single entry point for process chain operations across different source types
 
 ## Module Architecture
 

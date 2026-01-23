@@ -6,18 +6,18 @@ The Process Chain module provides a comprehensive API layer for external integra
 
 ## Public Interfaces
 
-### 1. I_Process Chain Interface
+### 1. I Process Chain Interface
 
 The primary interface for Process Chain operations.
 
-**Location**: `_Interface/IProcessChain.Interface.al`
+**Location**: `Interface/IProcessChain.Interface.al`
 **Access**: Public
 **Namespace**: `BeTerna.PDM.ProcessChain.Interface`
 
 #### Interface Definition
 
 ```al
-interface "I_Process Chain"
+interface "I Process Chain"
 {
     Access = Public;
 
@@ -26,6 +26,7 @@ interface "I_Process Chain"
     procedure CopyProcessChain(SourceRecord: Variant; TargetRecord: Variant)
     procedure ProcessChainExist(SourceRecord: Variant): Boolean
     procedure OpenSourceDocument(ProcessChainHdr: Record "Process Chain Hdr")
+    procedure SetItemNoForProcessChainLn(ProcessChainHdr: Record "Process Chain Hdr"; var ProcessChainLn: Record "Process Chain Ln")
 }
 ```
 
@@ -45,7 +46,7 @@ Creates a new process chain for a source document.
 // Create process chain for an item
 var
     Item: Record Item;
-    ProcessChainFacade: Codeunit "Process Chain Item Facade";
+    ProcessChainFacade: Codeunit "Process Chain Facade";
 begin
     ProcessChainFacade.CreateProcessChain(Item, true, false, true);
 end;
@@ -62,7 +63,7 @@ Opens the process chain list filtered by source document.
 // Open process chains for specific item
 var
     Item: Record Item;
-    ProcessChainFacade: Codeunit "Process Chain Item Facade";
+    ProcessChainFacade: Codeunit "Process Chain Facade";
 begin
     ProcessChainFacade.OpenProcessChainList(Item);
 end;
@@ -81,7 +82,7 @@ Copies process chain from source to target document.
 var
     SourceItem: Record Item;
     TargetItem: Record Item;
-    ProcessChainFacade: Codeunit "Process Chain Item Facade";
+    ProcessChainFacade: Codeunit "Process Chain Facade";
 begin
     ProcessChainFacade.CopyProcessChain(SourceItem, TargetItem);
 end;
@@ -100,7 +101,7 @@ Checks if process chain exists for source document.
 // Check if item has process chain
 var
     Item: Record Item;
-    ProcessChainFacade: Codeunit "Process Chain Item Facade";
+    ProcessChainFacade: Codeunit "Process Chain Facade";
     HasProcessChain: Boolean;
 begin
     HasProcessChain := ProcessChainFacade.ProcessChainExist(Item);
@@ -118,11 +119,31 @@ Opens the source document for a process chain header.
 // Open source document from process chain
 var
     ProcessChainHdr: Record "Process Chain Hdr";
-    ProcessChainFacade: Codeunit "Process Chain Item Facade";
+    ProcessChainFacade: Codeunit "Process Chain Facade";
 begin
     ProcessChainFacade.OpenSourceDocument(ProcessChainHdr);
 end;
 ```
+
+##### SetItemNoForProcessChainLn
+Sets the item number for a process chain line based on the process chain header.
+
+**Parameters**:
+- `ProcessChainHdr: Record "Process Chain Hdr"` - Process chain header
+- `ProcessChainLn: Record "Process Chain Ln"` - Process chain line (var)
+
+**Usage Example**:
+```al
+// Set item number for process chain line
+var
+    ProcessChainHdr: Record "Process Chain Hdr";
+    ProcessChainLn: Record "Process Chain Ln";
+    ProcessChainFacade: Codeunit "Process Chain Facade";
+begin
+    ProcessChainFacade.SetItemNoForProcessChainLn(ProcessChainHdr, ProcessChainLn);
+end;
+```
+
 
 ### 2. IProc Chain Handle Trg Doc Interface
 
@@ -171,108 +192,6 @@ codeunit 5232613 "Proc Chain Handle Sales Order" implements "IProc Chain Handle 
     procedure HandleTargetDocument(var ProcessChainLn: Record "Process Chain Ln"; CreateTrgDoc: Boolean; OpenTrgDoc: Boolean)
     begin
         // Sales order specific implementation
-    end;
-}
-```
-
-## Facade Pattern Implementation
-
-### Process Chain Item Facade
-
-**Location**: `_Interface/ProcessChainItemFacade.Codeunit.al`
-**Purpose**: Simplified interface for Item-related process chain operations
-
-```al
-codeunit 5232628 "Process Chain Item Facade"
-{
-    Access = Internal;
-
-    procedure CreateProcessChain(SourceItem: Record Item; Confirm: Boolean; OnlyIfNotExists: Boolean; OpenPage: Boolean)
-    procedure OpenProcessChainList(SourceItem: Record Item)
-    procedure CopyProcessChain(CopyItemBuffer: Record "Copy Item Buffer"; SourceItem: Record Item; TargetItem: Record Item)
-    procedure ProcessChainExist(Item: Record Item): Boolean
-    procedure OpenSourceDocument(ProcessChainHdr: Record "Process Chain Hdr")
-}
-```
-
-### Process Chain Purchase Facade
-
-**Location**: `_Interface/ProcessChainPurchFacade.Codeunit.al`
-**Purpose**: Simplified interface for Purchase-related process chain operations
-
-## Integration Patterns
-
-### 1. Standard Integration Pattern
-
-For most external systems, use the facade pattern:
-
-```al
-// Standard integration example
-var
-    Item: Record Item;
-    ProcessChainItemFacade: Codeunit "Process Chain Item Facade";
-begin
-    // Check if process chain exists
-    if not ProcessChainItemFacade.ProcessChainExist(Item) then begin
-        // Create new process chain
-        ProcessChainItemFacade.CreateProcessChain(Item, false, true, false);
-    end;
-    
-    // Open process chain list
-    ProcessChainItemFacade.OpenProcessChainList(Item);
-end;
-```
-
-### 2. Direct Interface Usage
-
-For advanced scenarios, implement the interface directly:
-
-```al
-// Direct interface implementation
-codeunit 50000 "Custom Process Chain Handler"
-{
-    var
-        IProcessChain: Interface "I_Process Chain";
-        
-    procedure HandleCustomDocument(CustomRecord: Variant)
-    begin
-        IProcessChain := GetImplementation(); // Custom implementation
-        IProcessChain.CreateProcessChain(CustomRecord, true, false, true);
-    end;
-    
-    local procedure GetImplementation(): Interface "I_Process Chain"
-    begin
-        // Return appropriate implementation
-    end;
-}
-```
-
-### 3. Target Document Extension
-
-To support new target document types:
-
-```al
-// Custom target document handler
-codeunit 50001 "Custom Target Doc Handler" implements "IProc Chain Handle Trg Doc"
-{
-    procedure HandleTargetDocument(var ProcessChainLn: Record "Process Chain Ln"; CreateTrgDoc: Boolean; OpenTrgDoc: Boolean)
-    begin
-        // Custom document handling logic
-        if CreateTrgDoc then
-            CreateCustomDocument(ProcessChainLn);
-            
-        if OpenTrgDoc then
-            OpenCustomDocument(ProcessChainLn);
-    end;
-    
-    local procedure CreateCustomDocument(ProcessChainLn: Record "Process Chain Ln")
-    begin
-        // Implementation for creating custom document
-    end;
-    
-    local procedure OpenCustomDocument(ProcessChainLn: Record "Process Chain Ln")
-    begin
-        // Implementation for opening custom document
     end;
 }
 ```
@@ -336,7 +255,7 @@ codeunit 5232610 "Proc Chain Target Document Mgt"
 // Example of proper error handling
 procedure CreateProcessChainWithErrorHandling(SourceRecord: Variant)
 var
-    ProcessChainFacade: Codeunit "Process Chain Item Facade";
+    ProcessChainFacade: Codeunit "Process Chain Facade";
 begin
     if not ValidateSourceRecord(SourceRecord) then
         Error('Invalid source record provided');
@@ -441,7 +360,7 @@ codeunit 50003 "Process Chain Web Service"
     procedure CreateProcessChainFromWebService(ItemNo: Code[20]): Text
     var
         Item: Record Item;
-        ProcessChainFacade: Codeunit "Process Chain Item Facade";
+        ProcessChainFacade: Codeunit "Process Chain Facade";
         ProcessChainHdr: Record "Process Chain Hdr";
     begin
         if not Item.Get(ItemNo) then
@@ -477,7 +396,7 @@ pageextension 50000 "Custom Item Card Ext" extends "Item Card"
                 
                 trigger OnAction()
                 var
-                    ProcessChainFacade: Codeunit "Process Chain Item Facade";
+                    ProcessChainFacade: Codeunit "Process Chain Facade";
                 begin
                     ProcessChainFacade.CreateProcessChain(Rec, true, false, true);
                 end;
@@ -499,5 +418,20 @@ For API-related issues:
 ## Version Compatibility
 
 - Current API version is compatible with Business Central 2024 Wave 1+
+- **Version 28.0 Changes**:
+  - Interface name updated from "I_Process Chain" to "I Process Chain"
+  - Old interface name deprecated with ObsoleteTag: 28.0
+  - Unified ProcessChainFacade introduced as single dispatcher
+  - Purchase Order source support added
+  - Item No. field editability logic enhanced
 - Breaking changes will be documented in release notes
 - Deprecated methods will be marked with ObsoleteState
+
+**Migration Guide for Interface Name Change**:
+```al
+// Old (deprecated, will be removed)
+IProcessChain: Interface "I_Process Chain";
+
+// New (recommended)
+IProcessChain: Interface "I Process Chain";
+```

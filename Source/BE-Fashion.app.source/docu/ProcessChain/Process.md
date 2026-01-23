@@ -80,10 +80,21 @@ This document outlines the daily user activities, workflows, and operational pro
    - Choose shipment or procurement template
 
 3. **Configure Workflow**
+   - The system automatically populates the **Item No.** field from the first item line in the purchase order
+   - Item No. field is **editable** for Purchase Order sources, allowing manual adjustments if needed
    - Review generated process steps
    - Assign procurement responsibilities
    - Set delivery-related due dates
    - Configure approval steps
+
+4. **Set Receiver Type (Required)**
+   - Select the appropriate Receiver Type before creating target documents
+   - The "Create Purchase/Sales Order" button is only enabled when a Receiver Type is selected
+
+**Key Differences from Item Workflow**:
+- **Item No. Editability**: When sourcing from Purchase Orders, users can edit the Item No. field in the process chain creation page, unlike Item-sourced process chains where this field is read-only
+- **Automatic Item Assignment**: The system automatically assigns the first item from the purchase order lines to the Item No. field
+- **Receiver Type Requirement**: You must specify a Receiver Type to enable target document creation actions
 
 ### 2. Task Management
 
@@ -409,11 +420,12 @@ This document outlines the daily user activities, workflows, and operational pro
 
 ### Example 2: Purchase Order Processing
 
-**Scenario**: Processing urgent supplier delivery
+**Scenario**: Processing urgent supplier delivery with process chain tracking
 
 1. **Order Creation**
-   - Buyer creates purchase order
-   - Initiates shipment process chain
+   - Buyer creates purchase order with item lines
+   - Initiates shipment process chain from purchase header
+   - System automatically populates Item No. from first purchase line
    - Sets expedited timeline
 
 2. **Supplier Confirmation**
@@ -435,6 +447,8 @@ This document outlines the daily user activities, workflows, and operational pro
    - Task: "Process Receipt" assigned to warehouse
    - Duration: Same day
    - Deliverable: Goods receipt
+
+**Note**: With the Purchase Order source, users can modify the Item No. field during process chain setup if they need to track a different item than the first line.
 
 ## Performance Metrics
 
