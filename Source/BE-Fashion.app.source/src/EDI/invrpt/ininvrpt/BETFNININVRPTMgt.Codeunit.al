@@ -1046,10 +1046,6 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
     end;
 
     procedure CreateItemJournalLine(ININVRPTHeader_PT: Record "BET FN IN INVRPT Header"; ININVRPTLine_PT: Record "BET FN IN INVRPT Line"; JournalTemplateName_P: Code[10]; JournalBatchName_P: Code[10]; LineNo_P: Integer; EntryType_P: Enum "BET FN EDI Inv. Entry Type"; PostingDate_P: Date; Quantity_P: Decimal; LocationCode_P: Code[10]; ToLocationCode_P: Code[10]; var ItemJournalLine_PT: Record "Item Journal Line")
-    var
-        FashionSetup_LT: Record "BET FN Fashion Setup";
-        Location_LT: Record Location;
-        ValueMustNotBeEmptyFashionSetupErr: Label 'The value of the field "%1" in "%2" must not be empty.', Comment = '%1 = Fieldcaption, %2 = TableCaption';
     begin
         ItemJournalLine_PT.Init();
         ItemJournalLine_PT."Journal Template Name" := JournalTemplateName_P;
@@ -1078,42 +1074,8 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         end else
             ItemJournalLine_PT.Validate("Location Code", LocationCode_P);
 
-        #region [shadow-stock]
-        // Behandlung abweichender Lagerbuchungs und Produktbuchungsgruppen bei Schattenlager
-        FashionSetup_LT.Get();
-        Location_LT.Get(LocationCode_P);
-        if Location_LT."BET FN Shadow Location" then
-            case EntryType_P of
-                EntryType_P::Transfer:
-                    begin
-                        if FashionSetup_LT."Transfer Shadow Inv.PostingGrp" = '' then
-                            Error(ValueMustNotBeEmptyFashionSetupErr, FashionSetup_LT.FieldCaption("Transfer Shadow Inv.PostingGrp"), FashionSetup_LT.TableCaption());
-                        if FashionSetup_LT."Transfer Shadow Posting Group" = '' then
-                            Error(ValueMustNotBeEmptyFashionSetupErr, FashionSetup_LT.FieldCaption("Transfer Shadow Posting Group"), FashionSetup_LT.TableCaption());
-                        ItemJournalLine_PT."Inventory Posting Group" := FashionSetup_LT."Transfer Shadow Inv.PostingGrp";
-                        ItemJournalLine_PT."Gen. Bus. Posting Group" := FashionSetup_LT."Transfer Shadow Posting Group";
-                    end;
-                EntryType_P::PositiveAdj:
-                    begin
-                        if FashionSetup_LT."Pos.Adj.Shadow Inv.PostingGrp" = '' then
-                            Error(ValueMustNotBeEmptyFashionSetupErr, FashionSetup_LT.FieldCaption("Pos.Adj.Shadow Inv.PostingGrp"), FashionSetup_LT.TableCaption());
-                        if FashionSetup_LT."Pos.Adj.Shadow Posting Group" = '' then
-                            Error(ValueMustNotBeEmptyFashionSetupErr, FashionSetup_LT.FieldCaption("Pos.Adj.Shadow Posting Group"), FashionSetup_LT.TableCaption());
-
-                        ItemJournalLine_PT."Inventory Posting Group" := FashionSetup_LT."Pos.Adj.Shadow Inv.PostingGrp";
-                        ItemJournalLine_PT."Gen. Bus. Posting Group" := FashionSetup_LT."Pos.Adj.Shadow Posting Group";
-                    end;
-                EntryType_P::NegativeAdj:
-                    begin
-                        if FashionSetup_LT."Neg.Adj.Shadow Inv.PostingGrp" = '' then
-                            Error(ValueMustNotBeEmptyFashionSetupErr, FashionSetup_LT.FieldCaption("Neg.Adj.Shadow Inv.PostingGrp"), FashionSetup_LT.TableCaption());
-                        if FashionSetup_LT."Neg.Adj.Shadow Posting Group" = '' then
-                            Error(ValueMustNotBeEmptyFashionSetupErr, FashionSetup_LT.FieldCaption("Neg.Adj.Shadow Posting Group"), FashionSetup_LT.TableCaption());
-                        ItemJournalLine_PT."Inventory Posting Group" := FashionSetup_LT."Neg.Adj.Shadow Inv.PostingGrp";
-                        ItemJournalLine_PT."Gen. Bus. Posting Group" := FashionSetup_LT."Neg.Adj.Shadow Posting Group";
-                    end;
-            end;
-        #endregion [shadow-stock]
+        // Shadow Stock inside
+        CreateItemJournalLineHandlePostingGroups(ININVRPTHeader_PT, EntryType_P, LocationCode_P, ItemJournalLine_PT);
 
         ItemJournalLine_PT."Document No." := ININVRPTHeader_PT."No.";
         ItemJournalLine_PT."Document Line No." := ININVRPTLine_PT."Line No.";
@@ -1816,6 +1778,63 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
             exit(ItemLedgerEntry_LT.Quantity >= Quantity_P);
         end else
             exit(false);
+    end;
+
+    internal procedure CreateItemJournalLineHandlePostingGroups(var ININVRPTHeader: Record "BET FN IN INVRPT Header"; EntryType: Enum "BET FN EDI Inv. Entry Type"; LocationCode: Code[10]; var ItemJournalLine: Record "Item Journal Line")
+    var
+        FashionSetup: Record "BET FN Fashion Setup";
+        Location: Record Location;
+        Customer: Record Customer;
+        ValueMustNotBeEmptyFashionSetupErr: Label 'The value of the field "%1" in "%2" must not be empty.', Comment = '%1 = Fieldcaption, %2 = TableCaption';
+    begin
+        #region [shadow-stock]
+        // Behandlung abweichender Lagerbuchungs und Produktbuchungsgruppen bei Schattenlager
+
+        FashionSetup.Get();
+        Location.Get(LocationCode);
+        if Location."BET FN Shadow Location" then
+            case EntryType of
+                EntryType::Transfer:
+                    begin
+                        if FashionSetup."Transfer Shadow Inv.PostingGrp" = '' then
+                            Error(ValueMustNotBeEmptyFashionSetupErr, FashionSetup.FieldCaption("Transfer Shadow Inv.PostingGrp"), FashionSetup.TableCaption());
+                        if FashionSetup."Transfer Shadow Posting Group" = '' then
+                            Error(ValueMustNotBeEmptyFashionSetupErr, FashionSetup.FieldCaption("Transfer Shadow Posting Group"), FashionSetup.TableCaption());
+                        ItemJournalLine."Inventory Posting Group" := FashionSetup."Transfer Shadow Inv.PostingGrp";
+                        ItemJournalLine."Gen. Bus. Posting Group" := FashionSetup."Transfer Shadow Posting Group";
+                    end;
+                EntryType::PositiveAdj:
+                    begin
+                        if FashionSetup."Pos.Adj.Shadow Inv.PostingGrp" = '' then
+                            Error(ValueMustNotBeEmptyFashionSetupErr, FashionSetup.FieldCaption("Pos.Adj.Shadow Inv.PostingGrp"), FashionSetup.TableCaption());
+                        if FashionSetup."Pos.Adj.Shadow Posting Group" = '' then
+                            Error(ValueMustNotBeEmptyFashionSetupErr, FashionSetup.FieldCaption("Pos.Adj.Shadow Posting Group"), FashionSetup.TableCaption());
+
+                        ItemJournalLine."Inventory Posting Group" := FashionSetup."Pos.Adj.Shadow Inv.PostingGrp";
+                        ItemJournalLine."Gen. Bus. Posting Group" := FashionSetup."Pos.Adj.Shadow Posting Group";
+                    end;
+                EntryType::NegativeAdj:
+                    begin
+                        if FashionSetup."Neg.Adj.Shadow Inv.PostingGrp" = '' then
+                            Error(ValueMustNotBeEmptyFashionSetupErr, FashionSetup.FieldCaption("Neg.Adj.Shadow Inv.PostingGrp"), FashionSetup.TableCaption());
+                        if FashionSetup."Neg.Adj.Shadow Posting Group" = '' then
+                            Error(ValueMustNotBeEmptyFashionSetupErr, FashionSetup.FieldCaption("Neg.Adj.Shadow Posting Group"), FashionSetup.TableCaption());
+                        ItemJournalLine."Inventory Posting Group" := FashionSetup."Neg.Adj.Shadow Inv.PostingGrp";
+                        ItemJournalLine."Gen. Bus. Posting Group" := FashionSetup."Neg.Adj.Shadow Posting Group";
+                    end;
+            end
+        #endregion [shadow-stock]
+        else
+            if ItemJournalLine."Gen. Bus. Posting Group" = '' then
+                if EntryType = EntryType::Transfer then
+                    ItemJournalLine."Gen. Bus. Posting Group" := FashionSetup."Gen. Bus. Posting Group Tr."
+                else begin
+                    Customer.Reset();
+                    Customer.SetRange("BET FN Transfer Cust Loc Code", LocationCode);
+                    Customer.SetRange("BET FN Transfer Customer", true);
+                    if Customer.FindFirst() then
+                        ItemJournalLine."Gen. Bus. Posting Group" := Customer."Gen. Bus. Posting Group";
+                end;
     end;
 
     procedure SetIgnoreLine(var ININVRPTLine_PT: Record "BET FN IN INVRPT Line"; SetIgnore_P: Boolean)
