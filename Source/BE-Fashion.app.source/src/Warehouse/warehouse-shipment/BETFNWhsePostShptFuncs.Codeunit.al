@@ -717,7 +717,7 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
     procedure PostWarehouseShipmentWithCronusCodeunit(var WarehouseShipmentLine: Record "Warehouse Shipment Line"; CreateInvoice: Boolean; Invoice: Boolean; Print: Boolean; CallResultMessage: Boolean)
     var
         WhsePostShipment: Codeunit "Whse.-Post Shipment";
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
         BETFNC5763WhsePostShipManEH: Codeunit "BET FN C5763WhsePostShipManEH";
         FeatureIsNoEnabledErr: Label 'The BE-Fashion feature for using the cronus whse. shipment posting codeunit is not enabled.';
     begin
@@ -753,7 +753,7 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         BETFNTransfOrdWithoutTrans: Codeunit "BET FN TransfOrd Without Trans";
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
     begin
         if not BETFNFeatureKeyMgt.IsCronusWhseShipmentPostingEnabled() then
             exit(false);

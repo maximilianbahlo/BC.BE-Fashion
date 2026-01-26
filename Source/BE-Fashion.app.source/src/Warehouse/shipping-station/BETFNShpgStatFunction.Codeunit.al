@@ -10,7 +10,7 @@
     ///</summary>
     internal procedure CheckShippingStationFeature()
     var
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
     begin
         if not BETFNFeatureKeyMgt.IsShippingStationEnabled() then
             Error('Shipping Station feature is not enabled.');
@@ -21,7 +21,7 @@
     /// </summary>
     internal procedure SetShippingStationVisibility(): Boolean
     var
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
     begin
         if BETFNFeatureKeyMgt.IsShippingStationEnabled() then
             exit(true)

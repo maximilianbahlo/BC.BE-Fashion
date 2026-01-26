@@ -1,0 +1,89 @@
+namespace BeTerna.Fashion.Foundation.FeatureKey;
+using BeTerna.Core.FeatureKey;
+using Microsoft.Inventory.Item;
+
+codeunit 5407568 "Purchasing Blocked" implements "I Register Feature Key", "I Feature Key Data Upgrade"
+{
+    Access = Internal;
+    Permissions = tabledata "Feature Key" = rimd,
+                  tabledata "Item Variant" = rm;
+
+    procedure RegisterFeatureKey(): Record "Feature Key"
+    var
+        FeatureKey: Record "Feature Key";
+        FunctionLbl: Label 'Enables Purchasing Blocked functionality (Fashion).';
+        LinkTok: Label 'https://dev.azure.com/BE-terna-Development/BC%20DACH/_workitems/edit/32748', Locked = true;
+        NoRollbackReasonLbl: Label 'Purchasing Blocked functionality cannot be rolled back automatically because it wasnt designed to be rolled back.';
+    begin
+        FeatureKey.Init();
+        FeatureKey.Validate("Feature Key", Enum::"Feature Key"::"BET FN Purchasing Blocked");
+        FeatureKey.Validate(Function, FunctionLbl);
+        FeatureKey.Validate(Status, FeatureKey.Status::Disabled);
+        FeatureKey.Validate("Learn More Link", LinkTok);
+        FeatureKey.Validate("Require Data Upgrade", true);
+        FeatureKey.Validate("Rollback Allowed", false);
+        FeatureKey.Validate("Mandatory At", 20261231D);
+        FeatureKey.Validate("No Rollback Reason", NoRollbackReasonLbl);
+        FeatureKey.SetModuleInfo();
+        FeatureKey.Insert(true);
+        exit(FeatureKey);
+    end;
+
+    procedure CheckUpgradeConditions(): Boolean
+    begin
+        exit(true);
+    end;
+
+    procedure CheckRollbackConditions(): Boolean
+    begin
+        exit(true);
+    end;
+
+    procedure UpgradeData(): Boolean
+    var
+        ItemVariant: Record "Item Variant";
+    begin
+#pragma warning disable AL0432
+        ItemVariant.SetRange("BET FN Blocked For Purchase", true);
+#pragma warning restore AL0432
+        if ItemVariant.FindSet(true) then
+            ItemVariant.ModifyAll("Purchasing Blocked", true);
+    end;
+
+    procedure RollbackData(): Boolean
+    begin
+        exit(true);
+    end;
+
+    procedure IsUpgradeSucessfull(): Boolean
+    begin
+        exit(true);
+    end;
+
+    procedure IsRollbackSucessfull(): Boolean
+    begin
+        exit(true);
+    end;
+
+    procedure GetUpgradeEstimate(): Duration
+    var
+        ItemVariant: Record "Item Variant";
+        TotalCount: Integer;
+        EstimatedSecondsPerRecord: Decimal;
+    begin
+#pragma warning disable AL0432
+        ItemVariant.SetRange("BET FN Blocked For Purchase", true);
+#pragma warning restore AL0432
+        TotalCount := ItemVariant.Count();
+        EstimatedSecondsPerRecord := 0.005; // 5ms per record (simple field copy)
+
+        exit(TotalCount * EstimatedSecondsPerRecord * 1000); // Convert to milliseconds for Duration
+    end;
+
+    procedure GetUpgradeDescription(): Text
+    var
+        DescriptionLbl: Label 'This feature upgrade copies the values from the obsolete field "BET FN Blocked For Purchase" to the standard field "Purchasing Blocked" on Item Variant level.';
+    begin
+        exit(DescriptionLbl);
+    end;
+}

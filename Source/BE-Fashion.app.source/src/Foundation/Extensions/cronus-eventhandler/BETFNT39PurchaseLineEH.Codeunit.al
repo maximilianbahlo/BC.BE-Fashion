@@ -380,7 +380,7 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
     local procedure OnAfterUpdateAmountsDone_FN(var PurchLine: Record "Purchase Line"; var xPurchLine: Record "Purchase Line"; CurrFieldNo: Integer)
     var
         PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
     begin
         if not PurchLine.IsTemporary() then
             // [cronus-object-functions] Calc "Canceled Amount (LCY).

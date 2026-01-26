@@ -327,7 +327,7 @@ pageextension 5079210 "BET FN Sales Ret Ord Subp Ext" extends "Sales Return Orde
     }
 
     var
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
         UseCancelEntries: Boolean;
 
     trigger OnOpenPage()

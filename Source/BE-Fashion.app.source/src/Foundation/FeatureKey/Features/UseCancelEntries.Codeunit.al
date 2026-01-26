@@ -1,0 +1,75 @@
+namespace BeTerna.Fashion.Foundation.FeatureKey;
+using BeTerna.Core.FeatureKey;
+
+codeunit 5407565 "Use Cancel Entries" implements "I Register Feature Key", "I Feature Key Data Upgrade"
+{
+    Access = Internal;
+    Permissions = tabledata "Feature Key" = rimd;
+
+    procedure RegisterFeatureKey(): Record "Feature Key"
+    var
+        FeatureKey: Record "Feature Key";
+        FunctionLbl: Label 'Use Cancel Entries (Fashion)';
+        LinkTok: Label 'https://dev.azure.com/BE-terna-Development/BC%20DACH/_workitems/edit/21730', Locked = true;
+        NoRollbackReasonLbl: Label 'The Feature has many occurances (44) and cannot be rolled back.';
+    begin
+        FeatureKey.Init();
+        FeatureKey.Validate("Feature Key", Enum::"Feature Key"::"BET FN Cancel Entries");
+        FeatureKey.Validate(Function, FunctionLbl);
+        FeatureKey.Validate("Learn More Link", LinkTok);
+        FeatureKey.Validate("Mandatory At", 20261231D);
+        FeatureKey.Validate("Require Data Upgrade", true);
+        FeatureKey.Validate(Status, FeatureKey.Status::Disabled);
+        FeatureKey.Validate("Rollback Allowed", false);
+        FeatureKey.Validate("No Rollback Reason", NoRollbackReasonLbl);
+        FeatureKey.SetModuleInfo();
+        FeatureKey.Insert(true);
+        exit(FeatureKey);
+    end;
+
+    procedure CheckUpgradeConditions(): Boolean
+    begin
+        exit(true);
+    end;
+
+    procedure CheckRollbackConditions(): Boolean
+    begin
+        exit(true);
+    end;
+
+    procedure UpgradeData(): Boolean
+    var
+        UseCancelEntriesUpgrade: Codeunit "Use Cancel Entries Upgrade";
+    begin
+        UseCancelEntriesUpgrade.Run();
+    end;
+
+    procedure RollbackData(): Boolean
+    begin
+        exit(true);
+    end;
+
+    procedure IsUpgradeSucessfull(): Boolean
+    begin
+        exit(true);
+    end;
+
+    procedure IsRollbackSucessfull(): Boolean
+    begin
+        exit(true);
+    end;
+
+    procedure GetUpgradeEstimate(): Duration
+    var
+        UseCancelEntriesUpgrade: Codeunit "Use Cancel Entries Upgrade";
+    begin
+        exit(UseCancelEntriesUpgrade.GetUpgradeEstimate());
+    end;
+
+    procedure GetUpgradeDescription(): Text
+    var
+        DescriptionLbl: Label 'This feature enables the functionality to cancel posted sales and purchase document entries. When enabled, users can cancel entries directly from the posted documents, streamlining the correction process and improving efficiency.';
+    begin
+        exit(DescriptionLbl);
+    end;
+}

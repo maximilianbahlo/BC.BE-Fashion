@@ -17,7 +17,7 @@ codeunit 5138661 "BET FN WhsePostShpt Print Func"
     /// <param name="IsPosted_P">VAR Boolean.</param>
     procedure WhsePostShipmentPrint_FN(var WhseShptLine_PT: Record "Warehouse Shipment Line"; HideDialog_P: Boolean; Invoice_P: Boolean; var IsPosted_P: Boolean)
     var
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
         WhsePostShipmentFN_LC: Codeunit "BET FN Warehouse Post Shpt";
         WhsePostShipYesNoFun_LC: Codeunit "BET FN WhsePostShpt YesNo Func";
         BETFNWhsePostShptFuncs: Codeunit "BET FN Whse Post Shpt Funcs";

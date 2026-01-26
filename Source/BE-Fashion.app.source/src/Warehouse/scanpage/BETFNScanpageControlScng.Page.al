@@ -660,7 +660,7 @@ page 5407509 "BET FN Scanpage Control Scng"
 
     trigger OnClosePage()
     var
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
         BETFNShpgStatFunction: Codeunit "BET FN Shpg Stat Function";
     begin
         if BETFNFeatureKeyMgt.IsShippingStationEnabled() then
@@ -1266,7 +1266,7 @@ page 5407509 "BET FN Scanpage Control Scng"
         ItemVariant: Record "Item Variant";
         PackageLine_LT: Record "BET FN Package Line";
         ShippingStation: Record "BET FN Shipping Station";
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
         GeneralScanMgt_LC: Codeunit "BET FN General Scan Mgt";
         BETFNShpgStatFcts: Codeunit "BET FN Shpg Stat Function";
         IsHandled: Boolean;
@@ -1728,7 +1728,7 @@ page 5407509 "BET FN Scanpage Control Scng"
         WhseShptLine_LT: Record "Warehouse Shipment Line";
         BEWarehouseSetup_LT: Record "BET FN BE Warehouse Setup";
         WhsePostShipmentFN_LC: Codeunit "BET FN Warehouse Post Shpt";
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
         WhsePostShipment: Codeunit "Whse.-Post Shipment";
         BETFNWhsePostShptFlags: Codeunit "BET FN Whse Post Shpt Flags";
         BETFNC5763WhsePostShipManEH: Codeunit "BET FN C5763WhsePostShipManEH";

@@ -1,4 +1,5 @@
-﻿codeunit 5079386 "BET FN Feature Key Mgt"
+﻿#pragma warning disable AA0228
+codeunit 5079386 "BET FN Feature Key Mgt"
 {
     Access = Public;
     Permissions = tabledata "BET FN EDI Item Category Con" = ri,
@@ -21,6 +22,10 @@
                       tabledata "Sales Line" = rm,
                       tabledata "Sales Line Archive" = rm;
 
+    ObsoleteState = Pending;
+    ObsoleteReason = '#47029 will be removed and a new feature key management is introduced in the Be-Terna core app.';
+    ObsoleteTag = '27.1';
+
     var
         BETFNFeatureMgtFacade: Codeunit "BET FN Feature Mgt Facade";
         CronusWhseShipmentPostingLbl: Label 'Be-Fashion-20742-CronusWhseShipPosting-20240108', Locked = true;
@@ -34,8 +39,12 @@
 
     #region [enabled functions]
     procedure IsCronusWhseShipmentPostingEnabled() FeatureEnabled: Boolean;
+    var
+        FeatureKeyFacade: Codeunit "Feature Key Facade";
     begin
-        FeatureEnabled := this.BETFNFeatureMgtFacade.IsEnabled(this.GetCronusWhseShipmentPostingFeatureKey());
+        // FeatureEnabled := this.BETFNFeatureMgtFacade.IsEnabled(this.GetCronusWhseShipmentPostingFeatureKey());
+
+        FeatureEnabled := FeatureKeyFacade.IsFeatureEnabled(Enum::"Feature Key"::"BET FN Cronus Warehouse Posting");
         this.OnIsCronusWhseShipmentPostingEnabled(FeatureEnabled); // publisher is used to enable feature in test codeunits
     end;
 
@@ -45,33 +54,53 @@
     end;
 
     procedure IsCronusEDIFieldLengthEnabled() FeatureEnabled: Boolean;
+    var
+        FeatureKeyFacade: Codeunit "Feature Key Facade";
     begin
-        FeatureEnabled := this.BETFNFeatureMgtFacade.IsEnabled(this.GetCronusEDIFieldLengthFeatureKey());
+        // FeatureEnabled := this.BETFNFeatureMgtFacade.IsEnabled(this.GetCronusEDIFieldLengthFeatureKey());
+
+        FeatureEnabled := FeatureKeyFacade.IsFeatureEnabled(Enum::"Feature Key"::"BET FN EDI ItemConversion FieldLength");
         this.OnIsCronusEDIFieldLengthEnabled(FeatureEnabled); // publisher is used to enable feature in test codeunits
     end;
 
     procedure IsIngredientContentFibreEnabled() FeatureEnabled: Boolean;
+    var
+        FeatureKeyFacade: Codeunit "Feature Key Facade";
     begin
-        FeatureEnabled := this.BETFNFeatureMgtFacade.IsEnabled(this.GetIngredientContentFibreFeatureKey());
+        // FeatureEnabled := this.BETFNFeatureMgtFacade.IsEnabled(this.GetIngredientContentFibreFeatureKey());
+
+        FeatureEnabled := FeatureKeyFacade.IsFeatureEnabled(Enum::"Feature Key"::"BET FN Ingredient Content Fibre");
         this.OnIsIngredientContentFibreEnabled(FeatureEnabled); // publisher is used to enable feature in test codeunits
     end;
 
     internal procedure IsPurchasingBlockedEnabled() FeatureEnabled: Boolean;
+    var
+        FeatureKeyFacade: Codeunit "Feature Key Facade";
     begin
 
-        FeatureEnabled := this.BETFNFeatureMgtFacade.IsEnabled(this.GetPurchasingBlockedFeatureKey());
+        // FeatureEnabled := this.BETFNFeatureMgtFacade.IsEnabled(this.GetPurchasingBlockedFeatureKey());
+
+        FeatureEnabled := FeatureKeyFacade.IsFeatureEnabled(Enum::"Feature Key"::"BET FN Purchasing Blocked");
         this.OnIsPurchasingBlockedEnabled(FeatureEnabled); // publisher is used to enable feature in test codeunits
     end;
 
     internal procedure IsShippingStationEnabled() FeatureEnabled: Boolean;
+    var
+        FeatureKeyFacade: Codeunit "Feature Key Facade";
     begin
-        FeatureEnabled := BETFNFeatureMgtFacade.IsEnabled(GetShippingStationFeatureKey());
+        // FeatureEnabled := BETFNFeatureMgtFacade.IsEnabled(GetShippingStationFeatureKey());
+
+        FeatureEnabled := FeatureKeyFacade.IsFeatureEnabled(Enum::"Feature Key"::"BET FN Shipping Station");
         OnIsShippingStationEnabled(FeatureEnabled); // publisher is used to enable feature in test codeunits
     end;
 
     internal procedure IsEDIPtnrAllocTypeEnumEnabled() FeatureEnabled: Boolean;
+    var
+        FeatureKeyFacade: Codeunit "Feature Key Facade";
     begin
-        FeatureEnabled := BETFNFeatureMgtFacade.IsEnabled(GetEDIPtnrAllocTypeEnumFeatureKey());
+        // FeatureEnabled := BETFNFeatureMgtFacade.IsEnabled (GetEDIPtnrAllocTypeEnumFeatureKey());
+
+        FeatureEnabled := FeatureKeyFacade.IsFeatureEnabled(Enum::"Feature Key"::"BET FN EDI Partner Allocation Type");
         OnIsEDIPtnrAllocTypeEnumEnabled(FeatureEnabled); // publisher is used to enable feature in test codeunits
     end;
 
@@ -84,8 +113,12 @@
     #endregion [enabled functions]
 
     procedure IsCancelEntryEnabled() FeatureEnabled: Boolean;
+    var
+        FeatureKeyFacade: Codeunit "Feature Key Facade";
     begin
-        FeatureEnabled := BETFNFeatureMgtFacade.IsEnabled(GetCancelEntryFeatureKey());
+        // FeatureEnabled := BETFNFeatureMgtFacade.IsEnabled(GetCancelEntryFeatureKey());
+
+        FeatureEnabled := FeatureKeyFacade.IsFeatureEnabled(Enum::"Feature Key"::"BET FN Cancel Entries");
         OnIsCancelEntryEnabled(FeatureEnabled); // publisher is used to enable feature in test codeunits
     end;
 
@@ -304,30 +337,13 @@
     internal procedure HandleOnAfterFeatureEnableConfirmed(BETFNFeatureKey: Record "BET FN Feature Key")
     begin
         case BETFNFeatureKey.ID of
-            this.CancelEntryLbl:
-                this.BETFNCancelEntryConversion();
-            this.CronusEDIFieldLengthLbl:
-                this.BETFNEDIItemCategoryConvUpgrade();
-            this.PurchasingBlockedLbl:
-                this.UsePurchasingBlockedOnVariant();
             this.ShippingStationLbl:
                 this.ShowShippingStationHint();
-            this.EDIPartnerAllocationTypeEnumLbl:
-                this.EDIPtnrAllocTypeEnumUpgrade();
             this.ModernEDIGeneralLbl:
                 this.ModernEDIGeneralUpgrade();
         end;
     end;
 
-    internal procedure UsePurchasingBlockedOnVariant()
-    ItemVariant: Record "Item Variant";
-    begin
-#pragma warning disable AL0432
-        ItemVariant.SetRange("BET FN Blocked For Purchase", true);
-#pragma warning restore AL0432
-        if ItemVariant.FindSet(true) then
-            ItemVariant.ModifyAll("Purchasing Blocked", true);
-    end;
     #endregion [handle feature enable/disable confirmed]
 
     local procedure ShowShippingStationHint()
@@ -379,293 +395,6 @@
         BETFNFeatureDataUpdateSts.DeleteAll();
     end;
 
-    local procedure BETFNEDIItemCategoryConvUpgrade()
-    var
-#pragma warning disable AL0432
-        BETFNEDIItemCategoryConv: Record "BET FN EDI Item Category Conv";
-#pragma warning restore AL0432
-        BETFNEDIItemCtgryConvUpd: Record "BET FN EDI Item Category Con";
-    begin
-        if not this.IsCronusEDIFieldLengthEnabled() then
-            exit;
-
-        BETFNEDIItemCategoryConv.Reset();
-        BETFNEDIItemCtgryConvUpd.Reset();
-
-        if BETFNEDIItemCategoryConv.FindSet(true) then
-            repeat
-                if not BETFNEDIItemCtgryConvUpd.Get(BETFNEDIItemCategoryConv."Vendor No. internal", BETFNEDIItemCategoryConv."Vendor Item Category Code", BETFNEDIItemCategoryConv."BTE Item Category Code", BETFNEDIItemCategoryConv."MODA Item Category Code") then begin
-                    BETFNEDIItemCtgryConvUpd.Init();
-                    BETFNEDIItemCtgryConvUpd."Vendor No. internal" := BETFNEDIItemCategoryConv."Vendor No. internal";
-                    BETFNEDIItemCtgryConvUpd."Vendor Item Category Code" := BETFNEDIItemCategoryConv."Vendor Item Category Code";
-                    BETFNEDIItemCtgryConvUpd."BTE Item Category Code" := BETFNEDIItemCategoryConv."BTE Item Category Code";
-                    BETFNEDIItemCtgryConvUpd."MODA Item Category Code" := BETFNEDIItemCategoryConv."MODA Item Category Code";
-                    BETFNEDIItemCtgryConvUpd."Item Category Code" := BETFNEDIItemCategoryConv."Item Category Code";
-                    BETFNEDIItemCtgryConvUpd."BTE Item Category Text" := BETFNEDIItemCategoryConv."BTE Item Category Text";
-                    BETFNEDIItemCtgryConvUpd."BTE Standard Item Category" := BETFNEDIItemCategoryConv."BTE Standard Item Category";
-                    BETFNEDIItemCtgryConvUpd."Vendor Name" := BETFNEDIItemCategoryConv."Vendor Name";
-                    BETFNEDIItemCtgryConvUpd."Creation Date" := BETFNEDIItemCategoryConv."Creation Date";
-                    BETFNEDIItemCtgryConvUpd."EDI Partner Code" := BETFNEDIItemCategoryConv."EDI Partner Code";
-                    BETFNEDIItemCtgryConvUpd.Insert(true);
-                end
-            until BETFNEDIItemCategoryConv.Next() = 0;
-    end;
-
-    local procedure BETFNCancelEntryConversion()
-    var
-        BETFNSalesCancelEntry: Record "BET FN Sales Cancel Entry";
-        BETFNSalesCancEntryAr: Record "BET FN Sales Canc. Entry Ar.";
-        SalesLine: Record "Sales Line";
-        SalesLineArchive: Record "Sales Line Archive";
-        BETFNPurchaseCancelEntry: Record "BET FN Purchase Cancel Entry";
-        BETFNPurchCancEntryAr: Record "BET FN Purch. Canc. Entry Ar.";
-        PurchaseLine: Record "Purchase Line";
-        PurchaseLineArchive: Record "Purchase Line Archive";
-        BETFNSalesLineFunctions: Codeunit "BET FN Sales Line Functions";
-        BETFNPurchaseLineFunctions: Codeunit "BET FN Purchase Line Functions";
-        IsHandled: Boolean;
-    begin
-        OnBeforeBETFNCancelEntryConversion(IsHandled);
-        if IsHandled then
-            exit;
-
-        BETFNSalesCancelEntry.Reset();
-        if not BETFNSalesCancelEntry.IsEmpty() then
-            BETFNSalesCancelEntry.DeleteAll();
-
-        BETFNSalesCancEntryAr.Reset();
-        if not BETFNSalesCancEntryAr.IsEmpty() then
-            BETFNSalesCancEntryAr.DeleteAll();
-
-        BETFNPurchaseCancelEntry.Reset();
-        if not BETFNPurchaseCancelEntry.IsEmpty() then
-            BETFNPurchaseCancelEntry.DeleteAll();
-
-        BETFNPurchCancEntryAr.Reset();
-        if not BETFNPurchCancEntryAr.IsEmpty() then
-            BETFNPurchCancEntryAr.DeleteAll();
-
-        SalesLine.Reset();
-        SalesLine.SetRange("Document Type", SalesLine."Document Type"::Order);
-        SalesLine.SetRange(Type, SalesLine.Type::Item);
-        if SalesLine.FindSet() then
-            repeat
-                if SalesLine."BET FN Canceled Quantity" <> 0 then begin
-                    Clear(BETFNSalesCancelEntry);
-                    BETFNSalesCancelEntry.Init();
-                    BETFNSalesCancelEntry."Document Type" := SalesLine."Document Type";
-                    BETFNSalesCancelEntry."Document No." := SalesLine."Document No.";
-                    BETFNSalesCancelEntry."Document Line No." := SalesLine."Line No.";
-                    BETFNSalesCancelEntry."Quantity" := Abs(SalesLine."BET FN Canceled Quantity");
-                    BETFNSalesCancelEntry."Cancel Reason Code" := SalesLine."BET FN Cancel Reason Code";
-                    BETFNSalesCancelEntry."Cancel (User)" := CopyStr(UserId(), 1, MaxStrLen(BETFNSalesCancelEntry."Cancel (User)"));
-                    BETFNSalesCancelEntry."Cancel (Date)" := SalesLine."BET FN Cancel Date";
-                    BETFNSalesCancelEntry."Cancel (Time)" := Time;
-                    BETFNSalesCancelEntry.Insert();
-
-                    SalesLine."BET FN Quantity Canceled" := SalesLine."BET FN Canceled Quantity";
-                    SalesLine."BET FN Canceled Quantity" := 0;
-                    SalesLine."BET FN Cancel Date" := 0D;
-                    SalesLine."BET FN Cancel Reason Code" := '';
-                    SalesLine."BET FN Canceled" := true;
-                    BETFNSalesLineFunctions.UpdateCanceledAmounts(SalesLine);
-                end else begin
-                    SalesLine."BET FN Canceled Quantity" := 0;
-                    SalesLine."BET FN Cancel Date" := 0D;
-                    SalesLine."BET FN Cancel Reason Code" := '';
-                    SalesLine."BET FN Canceled" := false;
-                    BETFNSalesLineFunctions.UpdateCanceledAmounts(SalesLine);
-                end;
-                SalesLine.Modify();
-            until SalesLine.Next() = 0;
-
-
-        SalesLineArchive.Reset();
-        SalesLineArchive.SetRange("Document Type", SalesLineArchive."Document Type"::Order);
-        SalesLineArchive.SetRange(Type, SalesLineArchive.Type::Item);
-        if SalesLineArchive.FindSet() then
-            repeat
-                if SalesLineArchive."BET FN Canceled Quantity" <> 0 then begin
-                    Clear(BETFNSalesCancEntryAr);
-                    BETFNSalesCancEntryAr.Init();
-                    BETFNSalesCancEntryAr."Document Type" := SalesLineArchive."Document Type";
-                    BETFNSalesCancEntryAr."Document No." := SalesLineArchive."Document No.";
-                    BETFNSalesCancEntryAr."Document Line No." := SalesLineArchive."Line No.";
-                    BETFNSalesCancEntryAr."Doc. No. Occurrence" := SalesLineArchive."Doc. No. Occurrence";
-                    BETFNSalesCancEntryAr."Version No." := SalesLineArchive."Version No.";
-                    BETFNSalesCancEntryAr."Quantity" := Abs(SalesLineArchive."BET FN Canceled Quantity");
-                    BETFNSalesCancEntryAr."Cancel Reason Code" := SalesLineArchive."BET FN Cancel Reason Code";
-                    BETFNSalesCancEntryAr."Cancel (User)" := CopyStr(UserId(), 1, MaxStrLen(BETFNSalesCancEntryAr."Cancel (User)"));
-                    BETFNSalesCancEntryAr."Cancel (Date)" := Today;
-                    BETFNSalesCancEntryAr."Cancel (Time)" := Time;
-                    BETFNSalesCancEntryAr.Insert();
-
-                    SalesLineArchive."BET FN Quantity Canceled" := SalesLineArchive."BET FN Canceled Quantity";
-                    SalesLineArchive."BET FN Canceled Quantity" := 0;
-                    SalesLineArchive."BET FN Cancel Date" := 0D;
-                    SalesLineArchive."BET FN Cancel Reason Code" := '';
-                    SalesLineArchive."BET FN Canceled" := true;
-                end else begin
-                    SalesLineArchive."BET FN Canceled Quantity" := 0;
-                    SalesLineArchive."BET FN Cancel Date" := 0D;
-                    SalesLineArchive."BET FN Cancel Reason Code" := '';
-                    SalesLineArchive."BET FN Canceled" := false;
-                end;
-                SalesLineArchive.Modify();
-            until SalesLineArchive.Next() = 0;
-
-        PurchaseLine.Reset();
-        PurchaseLine.SetRange("Document Type", PurchaseLine."Document Type"::Order);
-        PurchaseLine.SetRange(Type, PurchaseLine.Type::Item);
-        if PurchaseLine.FindSet() then
-            repeat
-                if PurchaseLine."BET FN Canceled Quantity" <> 0 then begin
-                    Clear(BETFNPurchaseCancelEntry);
-                    BETFNPurchaseCancelEntry.Init();
-                    BETFNPurchaseCancelEntry."Document Type" := PurchaseLine."Document Type";
-                    BETFNPurchaseCancelEntry."Document No." := PurchaseLine."Document No.";
-                    BETFNPurchaseCancelEntry."Document Line No." := PurchaseLine."Line No.";
-                    BETFNPurchaseCancelEntry."Quantity" := Abs(PurchaseLine."BET FN Canceled Quantity");
-                    BETFNPurchaseCancelEntry."Cancel Reason Code" := PurchaseLine."BET FN Cancel Reason Code";
-                    BETFNPurchaseCancelEntry."Cancel (User)" := PurchaseLine."BET FN Cancel User";
-                    BETFNPurchaseCancelEntry."Cancel (Date)" := PurchaseLine."BET FN Cancel Date";
-                    BETFNPurchaseCancelEntry."Cancel (Time)" := Time;
-                    BETFNPurchaseCancelEntry.Insert();
-
-                    PurchaseLine."BET FN Quantity Canceled" := PurchaseLine."BET FN Canceled Quantity";
-                    PurchaseLine."BET FN Canceled Quantity" := 0;
-                    PurchaseLine."BET FN Cancel Date" := 0D;
-                    PurchaseLine."BET FN Cancel Reason Code" := '';
-                    PurchaseLine."BET FN Cancel User" := '';
-                    PurchaseLine."BET FN Canceled" := true;
-                    BETFNPurchaseLineFunctions.UpdateCanceledAmounts(PurchaseLine);
-                end else begin
-                    PurchaseLine."BET FN Canceled Quantity" := 0;
-                    PurchaseLine."BET FN Cancel Date" := 0D;
-                    PurchaseLine."BET FN Cancel Reason Code" := '';
-                    PurchaseLine."BET FN Cancel User" := '';
-                    PurchaseLine."BET FN Canceled" := false;
-                    BETFNPurchaseLineFunctions.UpdateCanceledAmounts(PurchaseLine);
-                end;
-                PurchaseLine.Modify();
-            until PurchaseLine.Next() = 0;
-
-        PurchaseLineArchive.Reset();
-        PurchaseLineArchive.SetRange("Document Type", PurchaseLineArchive."Document Type"::Order);
-        PurchaseLineArchive.SetRange(Type, PurchaseLineArchive.Type::Item);
-        if PurchaseLineArchive.FindSet() then
-            repeat
-                if PurchaseLineArchive."BET FN Canceled Quantity" <> 0 then begin
-                    Clear(BETFNPurchCancEntryAr);
-                    BETFNPurchCancEntryAr.Init();
-                    BETFNPurchCancEntryAr."Document Type" := PurchaseLineArchive."Document Type";
-                    BETFNPurchCancEntryAr."Document No." := PurchaseLineArchive."Document No.";
-                    BETFNPurchCancEntryAr."Document Line No." := PurchaseLineArchive."Line No.";
-                    BETFNPurchCancEntryAr."Doc. No. Occurrence" := PurchaseLineArchive."Doc. No. Occurrence";
-                    BETFNPurchCancEntryAr."Version No." := PurchaseLineArchive."Version No.";
-                    BETFNPurchCancEntryAr."Quantity" := Abs(PurchaseLineArchive."BET FN Canceled Quantity");
-                    BETFNPurchCancEntryAr."Cancel Reason Code" := PurchaseLineArchive."BET FN Cancel Reason Code";
-                    BETFNPurchCancEntryAr."Cancel (User)" := PurchaseLineArchive."BET FN Cancel User";
-                    BETFNPurchCancEntryAr."Cancel (Date)" := Today;
-                    BETFNPurchCancEntryAr."Cancel (Time)" := Time;
-                    BETFNPurchCancEntryAr.Insert();
-
-                    PurchaseLineArchive."BET FN Quantity Canceled" := PurchaseLineArchive."BET FN Canceled Quantity";
-                    PurchaseLineArchive."BET FN Canceled Quantity" := 0;
-                    PurchaseLineArchive."BET FN Cancel Date" := 0D;
-                    PurchaseLineArchive."BET FN Cancel Reason Code" := '';
-                    PurchaseLineArchive."BET FN Cancel User" := '';
-                    PurchaseLineArchive."BET FN Canceled" := true;
-                end else begin
-                    PurchaseLineArchive."BET FN Canceled Quantity" := 0;
-                    PurchaseLineArchive."BET FN Cancel Date" := 0D;
-                    PurchaseLineArchive."BET FN Cancel Reason Code" := '';
-                    PurchaseLineArchive."BET FN Cancel User" := '';
-                    PurchaseLineArchive."BET FN Canceled" := false;
-                end;
-                PurchaseLineArchive.Modify();
-            until PurchaseLineArchive.Next() = 0;
-    end;
-
-    local procedure EDIPtnrAllocTypeEnumUpgrade()
-    var
-#pragma warning disable AL0432
-        BETFNEDIPtnrItemHrchyConvOld: Record "BET FN EDI Ptnr ItemHrchy Conv";
-        BETFNEDIPtnrProdGrConvOld: Record "BET FN EDI Ptnr Prod Gr Conv";
-#pragma warning restore AL0432
-        BETFNEDIPtnrItemHrchyConvNew: Record "BET FN EDI Ptnr ItemHrchyConv";
-        BETFNEDIPtnrProdGrConvNew: Record "BET FN EDI Ptnr ProdGrConv";
-        OldOptionValue: Integer;
-        IsHandled: Boolean;
-    begin
-        // Update Code for BETFNEDIPtnrItemHrchyConv
-        OnIsEDIPtnrAllocTypeEnumEnabled(IsHandled);
-        if IsHandled then
-            exit;
-
-        BETFNEDIPtnrItemHrchyConvNew.DeleteAll();
-
-        if not BETFNEDIPtnrItemHrchyConvOld.FindSet(true) then
-            exit;
-
-        repeat
-            BETFNEDIPtnrItemHrchyConvNew.TransferFields(BETFNEDIPtnrItemHrchyConvOld);
-            BETFNEDIPtnrItemHrchyConvNew.Reset();
-            OldOptionValue := BETFNEDIPtnrItemHrchyConvOld."Allocation Type";
-
-            case OldOptionValue of
-                0:
-                    BETFNEDIPtnrItemHrchyConvNew."Allocation Type" := Enum::"BET FN EDI Allocation Type"::"All Items";
-                1:
-                    BETFNEDIPtnrItemHrchyConvNew."Allocation Type" := Enum::"BET FN EDI Allocation Type"::" ";
-                2:
-                    BETFNEDIPtnrItemHrchyConvNew."Allocation Type" := Enum::"BET FN EDI Allocation Type"::"Division";
-                3:
-                    BETFNEDIPtnrItemHrchyConvNew."Allocation Type" := Enum::"BET FN EDI Allocation Type"::"Main Waregroup";
-                4:
-                    BETFNEDIPtnrItemHrchyConvNew."Allocation Type" := Enum::"BET FN EDI Allocation Type"::"Item Category";
-                5:
-                    BETFNEDIPtnrItemHrchyConvNew."Allocation Type" := Enum::"BET FN EDI Allocation Type"::"Item";
-                else
-                    Error('Unexpected Option Value: %1', OldOptionValue);
-            end;
-
-            BETFNEDIPtnrItemHrchyConvNew.Insert();
-        until BETFNEDIPtnrItemHrchyConvOld.Next() = 0;
-
-        // Update Code for BETFNEDIPtnrItemHrchyConv
-        BETFNEDIPtnrProdGrConvNew.DeleteAll();
-
-        if not BETFNEDIPtnrProdGrConvOld.FindSet(true) then
-            exit;
-
-        repeat
-            BETFNEDIPtnrProdGrConvNew.TransferFields(BETFNEDIPtnrProdGrConvOld);
-
-            BETFNEDIPtnrProdGrConvNew.Reset();
-            OldOptionValue := BETFNEDIPtnrProdGrConvOld."Allocation Type";
-
-            case OldOptionValue of
-                0:
-                    BETFNEDIPtnrProdGrConvNew."Allocation Type" := Enum::"BET FN EDI Allocation Type"::"All Items";
-                1:
-                    BETFNEDIPtnrProdGrConvNew."Allocation Type" := Enum::"BET FN EDI Allocation Type"::" ";
-                2:
-                    BETFNEDIPtnrProdGrConvNew."Allocation Type" := Enum::"BET FN EDI Allocation Type"::"Division";
-                3:
-                    BETFNEDIPtnrProdGrConvNew."Allocation Type" := Enum::"BET FN EDI Allocation Type"::"Main Waregroup";
-                4:
-                    BETFNEDIPtnrProdGrConvNew."Allocation Type" := Enum::"BET FN EDI Allocation Type"::"Item Category";
-                5:
-                    BETFNEDIPtnrProdGrConvNew."Allocation Type" := Enum::"BET FN EDI Allocation Type"::"Item";
-                else
-                    Error('Unexpected Option Value: %1', OldOptionValue);
-            end;
-
-            BETFNEDIPtnrProdGrConvNew.Insert();
-        until BETFNEDIPtnrProdGrConvOld.Next() = 0;
-    end;
-
     local procedure ModernEDIGeneralUpgrade()
     var
     begin
@@ -712,12 +441,12 @@
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeBETFNCancelEntryConversion(var IsHandled: Boolean)
+    procedure OnBeforeBETFNCancelEntryConversion(var IsHandled: Boolean)
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnIsEDIPtnrAllocTypeEnumEnabled(var IsHandled: Boolean)
+    procedure OnIsEDIPtnrAllocTypeEnumEnabled(var IsHandled: Boolean)
     begin
     end;
 
@@ -726,5 +455,5 @@
     begin
     end;
     #endregion [publisher]
-
+#pragma warning restore AA0228
 }

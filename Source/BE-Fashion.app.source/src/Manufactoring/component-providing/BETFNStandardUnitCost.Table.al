@@ -121,7 +121,7 @@ table 5079356 "BET FN Standard Unit Cost"
     local procedure VerifyFashionAttributes(CalledByFieldNo_P: Integer)
     var
         ItemVariant_LT: Record "Item Variant";
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
     begin
         if "Item No." = '' then
             exit;

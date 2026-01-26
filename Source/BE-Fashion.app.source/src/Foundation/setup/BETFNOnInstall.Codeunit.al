@@ -30,7 +30,6 @@
     trigger OnInstallAppPerCompany()
     begin
         this.FirstInsertAllSetups(); // Add new setups here
-        this.AddFashionFeatureKeys();
         this.InsertCueSetup();
         this.SetupReports();
         this.SetAutoTestMode();
@@ -172,20 +171,6 @@
         end;
     end;
 
-
-    local procedure AddFashionFeatureKeys()
-    var
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
-    begin
-        BETFNFeatureKeyMgt.CreateCronusWhseShipmentPostingFeatureKey();
-        BETFNFeatureKeyMgt.CreateCronusEDIFieldLengthFeatureKey();
-        BETFNFeatureKeyMgt.CreateIngredientContentFibreFeatureKey();
-        BETFNFeatureKeyMgt.CreatePurchasingBlockedFeatureKey();
-        BETFNFeatureKeyMgt.CreateShippingStationFeatureKey();
-        BETFNFeatureKeyMgt.CreateCancelEntryFeatureKey();
-        BETFNFeatureKeyMgt.CreateEDIPtnrAllocTypeEnumFeatureKey();
-        BETFNFeatureKeyMgt.CreateModernEDIGeneralFeatureKey();
-    end;
 
     local procedure InsertCueSetup()
     var

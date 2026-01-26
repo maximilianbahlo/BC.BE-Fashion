@@ -410,7 +410,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
 
     var
         BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
         UseCancelEntries: Boolean;
 
     trigger OnOpenPage()

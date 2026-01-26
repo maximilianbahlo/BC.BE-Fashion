@@ -611,7 +611,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
 
     var
         BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
         SourceRef: RecordRef;
         BETFNShowVendorColours: Boolean;
         UseCancelEntries: Boolean;

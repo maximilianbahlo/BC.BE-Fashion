@@ -114,7 +114,7 @@ page 5407760 "BET FN EDI Participant FactBox"
 
     trigger OnAfterGetRecord()
     var
-        BETFNFeatureKeyManagement: Codeunit "BET FN Feature Key Mgt";
+        BETFNFeatureKeyManagement: Codeunit "BET FN Feature Key Mig";
     begin
         Clear(UnmappedItemCategory_G);
         Clear(UnmappedSizes_G);
@@ -149,7 +149,7 @@ page 5407760 "BET FN EDI Participant FactBox"
         EDIItemCategoryConversion_LT: Record "BET FN EDI Item Category Con";
         EDISeasonConversion_LT: Record "BET FN EDI Season Conversion";
         EDISizeConversion_LT: Record "BET FN EDI Size Conversion";
-        BETFNFeatureKeyManagement: Codeunit "BET FN Feature Key Mgt";
+        BETFNFeatureKeyManagement: Codeunit "BET FN Feature Key Mig";
     begin
         if BETFNFeatureKeyManagement.IsCronusEDIFieldLengthEnabled() = true then begin
             EDIItemCategoryConversion_LT.Reset();

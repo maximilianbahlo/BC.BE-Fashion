@@ -227,7 +227,7 @@
         SalesLine: Record "Sales Line";
         BETFNPurchaseCancelEntry: Record "BET FN Purchase Cancel Entry";
         BETFNSalesCancelEntry: Record "BET FN Sales Cancel Entry";
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
         BETFNPurchaseLineFunctions: Codeunit "BET FN Purchase Line Functions";
     begin
         PurchaseLine.Reset();

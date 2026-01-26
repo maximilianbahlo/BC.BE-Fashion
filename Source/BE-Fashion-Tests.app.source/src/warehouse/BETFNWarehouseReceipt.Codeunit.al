@@ -12,7 +12,6 @@ codeunit 92048 "BET FN Warehouse Receipt"
         BETFNLibraryPurchase: Codeunit "BET FN Library - Purchase";
         BETFNLibraryWhseReceipt: Codeunit "BET FN Library Whse. Receipt";
         Assert: Codeunit Assert;
-        BETFNOverReceiptHelper: Codeunit "BET FN Over Receipt Helper";
         isInitialized: Boolean;
 
     [Test]
@@ -74,8 +73,6 @@ codeunit 92048 "BET FN Warehouse Receipt"
         Initialize();
 
         // [GIVEN] Purchase Order for location that requires whse. receipt
-        BETFNOverReceiptHelper.ClearBuffer();
-        BETFNOverReceiptHelper.SetOverReceiptEnabled(true);
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, true, false);
         LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee, Location.Code, false);
         BETFNLibraryPurchase.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
@@ -124,8 +121,6 @@ codeunit 92048 "BET FN Warehouse Receipt"
         // [SCENARIO] Create purchase order for advice location, create warehouse receipt, post created advice.
         // [GIVEN] FN Test Setup.
         Initialize();
-        BETFNOverReceiptHelper.ClearBuffer();
-        BETFNOverReceiptHelper.SetOverReceiptEnabled(false);
         BETFNLibraryAdvice.SetupAdviceProcess();
 
         // [GIVEN] The code creates a vendor, purchase order, and warehouse employees, releases the purchase order, creates a warehouse receipt from the purchase order, 

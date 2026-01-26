@@ -808,7 +808,7 @@ codeunit 5079403 "BET FN Purchase Line Functions"
     var
         ItemVariant_LT: Record "Item Variant";
         Vendor_LT: Record Vendor;
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNFeatureKeyMig: Codeunit "BET FN Feature Key Mig";
         CreateVariantsAndMore_LC: Codeunit "BET FN Create Vrnts And More";
         IsHandled, ItemVariantTestFieldPurchBlockedIsHandled : Boolean;
     begin
@@ -834,7 +834,7 @@ codeunit 5079403 "BET FN Purchase Line Functions"
                     ItemVariantTestFieldPurchBlockedIsHandled := false;
                     OnBeforeVerifyFnAttrTestFieldVariantPurchBlocked(PurchaseLine, PurchHeader, ItemVariant_LT, Vendor_LT, CalledByFieldNo, ItemVariantTestFieldPurchBlockedIsHandled);
                     if not ItemVariantTestFieldPurchBlockedIsHandled then
-                        if BETFNFeatureKeyMgt.IsPurchasingBlockedEnabled() then
+                        if BETFNFeatureKeyMig.IsPurchasingBlockedEnabled() then
                             ItemVariant_LT.TestField("Purchasing Blocked", false)
                         else
 #pragma warning disable AL0432
@@ -875,7 +875,7 @@ codeunit 5079403 "BET FN Purchase Line Functions"
                         ItemVariantTestFieldPurchBlockedIsHandled := false;
                         OnBeforeVerifyFnAttrTestFieldVariantPurchBlocked(PurchaseLine, PurchHeader, ItemVariant_LT, Vendor_LT, CalledByFieldNo, ItemVariantTestFieldPurchBlockedIsHandled);
                         if not ItemVariantTestFieldPurchBlockedIsHandled then
-                            if BETFNFeatureKeyMgt.IsPurchasingBlockedEnabled() then
+                            if BETFNFeatureKeyMig.IsPurchasingBlockedEnabled() then
                                 ItemVariant_LT.TestField("Purchasing Blocked", false)
                             else
 #pragma warning disable AL0432
@@ -1591,7 +1591,7 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         PurchaseLine2: Record "Purchase Line";
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
         ConfirmManagement: Codeunit "Confirm Management";
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNFeatureKeyMig: Codeunit "BET FN Feature Key Mig";
         BETFNPurchaseComponentMgt: Codeunit "BET FN Purchase Component Mgt";
         ActivatingCancelQst: Label 'Activating Cancel for %1 line(s). Continue?', Comment = '%1';
         CancelledTxt: Label 'Canceled...';
@@ -1611,7 +1611,7 @@ codeunit 5079403 "BET FN Purchase Line Functions"
                 if not ConfirmManagement.GetResponse(StrSubstNo(ActivatingCancelQst, PurchaseLineCount), false) then
                     exit;
             end else begin
-                if BETFNFeatureKeyMgt.IsCancelEntryEnabled() then
+                if BETFNFeatureKeyMig.IsCancelEntryEnabled() then
                     if not (Page.RunModal(Page::"BET FN Cancel Reason", BETFNCancelReason) = Action::LookupOK) then
                         exit;
 
@@ -1626,12 +1626,12 @@ codeunit 5079403 "BET FN Purchase Line Functions"
                 BETFNDialogMgt.UpdateDialog(50);
                 PurchaseLine2 := PurchaseLine;
 
-                if BETFNFeatureKeyMgt.IsCancelEntryEnabled() then
+                if BETFNFeatureKeyMig.IsCancelEntryEnabled() then
                     PurchaseLine2."BET FN Cancel Reason Code" := BETFNCancelReason.Code;
 
                 if IsCancel then begin
                     PurchaseLine2.Validate("BET FN Canceled", true);
-                    if not BETFNFeatureKeyMgt.IsCancelEntryEnabled() then
+                    if not BETFNFeatureKeyMig.IsCancelEntryEnabled() then
                         if PurchaseLine2."BET FN Canceled Quantity" > 0 then
                             PurchaseLine2."BET FN Cancel Reason Code" := BETFNCancelReason.Code;
                 end else begin

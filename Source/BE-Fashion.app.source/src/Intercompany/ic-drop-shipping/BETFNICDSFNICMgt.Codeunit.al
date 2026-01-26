@@ -68,7 +68,7 @@
         BETFNICDSSalesMgt: Codeunit "BET FN ICDS Sales Mgt.";
         BETFNIntercompanyPostMgt: Codeunit "BET FN Intercompany Post Mgt";
         ReleaseSalesDocument: Codeunit "Release Sales Document";
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
         BETFNSalesLineFunctions: Codeunit "BET FN Sales Line Functions";
         ModifySalesHeader: Boolean;
         ModifySalesLine: Boolean;

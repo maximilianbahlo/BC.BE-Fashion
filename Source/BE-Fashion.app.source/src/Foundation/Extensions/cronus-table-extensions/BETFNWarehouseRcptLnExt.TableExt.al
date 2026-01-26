@@ -224,7 +224,7 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
                 PurchaseLineBuffer_LT: Record "Purchase Line";
                 PurchaseLineFlags_LC: Codeunit "BET FN Purchase Line Flags";
                 ConfirmManagement: Codeunit "Confirm Management";
-                BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+                BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
                 BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
                 SetOutstandingQtyToZeroQst: Label 'Do You really want to set the outstanding quantity to "0"?';
             begin

@@ -432,7 +432,7 @@ table 5079411 "BET FN Sales Order Statistic"
     procedure CreateLinesWithQuery(var SalesOrderStatisticFilter_PT: Record "BET FN Sales Order Statistic"; var SalesOrderStatisticTemp_PT: Record "BET FN Sales Order Statistic")
     var
         SalesHeader_LT: Record "Sales Header";
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
         SalesOrderStatistic_LQ: Query "BET FN Sales Order Statistic";
         DecimalBuffer_L: Decimal;
         Nextcounter_L: Integer;

@@ -69,7 +69,7 @@ codeunit 5079401 "BET FN Sales Line Functions"
     procedure CalcSumQtiesCanceled_FN(SalesHeader: Record "Sales Header"; var Quantity: Decimal; var Amount: Decimal)
     var
         SalesLine: Record "Sales Line";
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
     begin
         SalesLine.Reset();
         SalesLine.SetCurrentKey("Document No.", "Line No.", "Document Type");
@@ -1265,7 +1265,7 @@ codeunit 5079401 "BET FN Sales Line Functions"
         SalesLine2: Record "Sales Line";
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
         ConfirmManagement: Codeunit "Confirm Management";
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
         ActivatingCancelQst: Label 'Activating Cancel for %1 line(s). Continue?', Comment = '%1';
         CancelledTxt: Label 'Canceled...';
         DeactivatingCancelQst: Label 'Deactivating Cancel for %1 line(s). Continue?', Comment = '%1';

@@ -928,7 +928,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         Vendor: Record Vendor;
         BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
         BETFNEDIPartnerMgt: Codeunit "BET FN EDI Partner Mgt";
-        BETFNFeatureKeyManagement: Codeunit "BET FN Feature Key Mgt";
+        BETFNFeatureKeyManagement: Codeunit "BET FN Feature Key Mig";
         FieldLengthTooShortErr: Label 'Field length in Vendor Colour table too short.';
         NoEDIPartnerFoundErr: Label 'No EDI Partner found for Vendor %1.', Comment = '%1: Vendor';
         ErrorText: Text[250];

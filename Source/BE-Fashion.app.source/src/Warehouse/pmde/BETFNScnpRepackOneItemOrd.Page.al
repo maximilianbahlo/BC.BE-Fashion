@@ -241,7 +241,7 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
 
     trigger OnClosePage()
     var
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
         BETFNShpgStatFunction: Codeunit "BET FN Shpg Stat Function";
     begin
         if BETFNFeatureKeyMgt.IsShippingStationEnabled() then
@@ -319,7 +319,7 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
     var
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         BETFNShpgStatFunction: Codeunit "BET FN Shpg Stat Function";
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
     begin
         Information_G := RepackContainerMsg;
         if BETFNFeatureKeyMgt.IsShippingStationEnabled() then
@@ -369,7 +369,7 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
         MDEMultiPickWhseMgt_LC: Codeunit "BET FN MDE Multi Pick Whse Mgt";
         PickingCarriageFunctions_LC: Codeunit "BET FN Picking Carriage Funcs";
         BETFNShpgStatFcts: Codeunit "BET FN Shpg Stat Function";
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
         IsHandled: Boolean;
         NewPackageNo_L: Code[20];
         Weight_L: Decimal;
@@ -1092,7 +1092,7 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
         WhseShptLine_LT: Record "Warehouse Shipment Line";
         WhsePostShipmentFN_LC: Codeunit "BET FN Warehouse Post Shpt";
         WhsePostShipment: Codeunit "Whse.-Post Shipment";
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
         BETFNWhsePostShptFlags: Codeunit "BET FN Whse Post Shpt Flags";
         BETFNC5763WhsePostShipManEH: Codeunit "BET FN C5763WhsePostShipManEH";
         PackWithNoWeight_L: Integer;

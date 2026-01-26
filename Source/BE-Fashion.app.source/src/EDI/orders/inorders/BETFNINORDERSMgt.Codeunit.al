@@ -880,7 +880,7 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         EDISetup_LT: Record "BET FN EDI Setup";
         SalesLine_LT: Record "Sales Line";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
     begin
         if INORDERSLine_PT."Ignore Line" then
             exit;

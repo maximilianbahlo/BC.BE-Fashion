@@ -462,7 +462,7 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
         ShipToCode_LT: Record "Ship-to Address";
         BETFNSalesCancelEntry: Record "BET FN Sales Cancel Entry";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
         ErrorText_L: Text;
         ConstMessageName_L: Text[6];
     begin

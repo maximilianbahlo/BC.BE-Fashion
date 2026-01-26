@@ -575,7 +575,7 @@ codeunit 5079261 "BET FN Order Correction Mgt"
         SalesLine2: Record "Sales Line";
         SalesLine: Record "Sales Line";
         ReleaseSalesDocument: Codeunit "Release Sales Document";
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
         QuantityToCancel: Decimal;
         Window: Dialog;
         a: Integer;

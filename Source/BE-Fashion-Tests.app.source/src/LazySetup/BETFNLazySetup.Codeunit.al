@@ -5,8 +5,10 @@ codeunit 92074 "BET FN Lazy Setup"
     trigger OnRun()
     var
         BETFNFixCronus: Codeunit "BET FN FIX Cronus";
+        FeatureKeyFacade: Codeunit "Feature Key Facade";
     begin
         BETFNFixCronus.Run();
+        FeatureKeyFacade.RegisterFeatureKeys();
 
         InsertSetupTables(); // Test app will not Install product App on AL-GO Pipelines 
         SetDefaultFashionSetup();

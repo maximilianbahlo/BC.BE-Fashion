@@ -955,7 +955,7 @@ codeunit 92000 "BET FN Library - Sales"
 
     procedure ActivateSalesPriceFeature()
     var
-        FeatureKey: Record "Feature Key";
+        FeatureKey: Record System.Environment.Configuration."Feature Key";
         FeatureDataUpdateStatus: Record "Feature Data Update Status";
         PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
         FeatureManagementFacade: Codeunit "Feature Management Facade";

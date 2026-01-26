@@ -283,6 +283,7 @@ codeunit 92060 "BET FN Warehouse Shipment"
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         BETFNLazySetup: Codeunit "BET FN Lazy Setup";
+        FeatureKeyFacade: Codeunit "Feature Key Facade";
         BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
         LibraryApplicationArea: Codeunit "Library - Application Area";
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";
@@ -293,6 +294,8 @@ codeunit 92060 "BET FN Warehouse Shipment"
 
         if isInitialized then
             exit;
+
+        FeatureKeyFacade.EnableFeatureSilently(Enum::"Feature Key"::"BET FN Cronus Warehouse Posting", false);
 
         // use v16 price calculation
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
@@ -319,9 +322,6 @@ codeunit 92060 "BET FN Warehouse Shipment"
         BETFNFashionSetup."Use FN Whse. Posting CODs" := false;
         BETFNFashionSetup.Validate(Allocations, LibraryERM.CreateNoSeriesCode());
         BETFNFashionSetup.Modify();
-
-        // Enable cronus whse shipment posting codeunit
-        BETFNLibraryWhseShipment.EnableCronusWarehouseShipmentPosting();
 
         LibraryApplicationArea.EnableFoundationSetup();
         LibraryERMCountryData.CreateVATData();

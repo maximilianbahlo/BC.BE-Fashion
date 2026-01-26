@@ -1288,7 +1288,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
         CurrencyExchangeRateGlobal: Record "Currency Exchange Rate";
         SalesHeaderGlobal: Record "Sales Header";
         UnitofMeasureManagementGlobal: Codeunit "Unit of Measure Management";
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
 
     /// <summary>
     /// BETFNGetSalesHeader.

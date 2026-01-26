@@ -55,7 +55,7 @@ page 5138716 "BET FN Ingredient Content"
 
     var
         BETFNIngredientMgt: Codeunit "BET FN Ingredient Mgt";
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
         InformationVisible: Boolean;
 
     trigger OnOpenPage()

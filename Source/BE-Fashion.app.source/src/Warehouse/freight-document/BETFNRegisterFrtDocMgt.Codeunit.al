@@ -263,7 +263,7 @@ codeunit 5407717 "BET FN Register Frt Doc Mgt"
         PostedWhseShipmentHeader_LT: Record "Posted Whse. Shipment Header";
         WhsePostShipmentFN_LC: Codeunit "BET FN Warehouse Post Shpt";
         WhsePostShipment: Codeunit "Whse.-Post Shipment";
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
         BETFNC5763WhsePostShipManEH: Codeunit "BET FN C5763WhsePostShipManEH";
         WrongFunctionCallErr: Label '[intern] Incorrect function call.';
         IsHandled: Boolean;

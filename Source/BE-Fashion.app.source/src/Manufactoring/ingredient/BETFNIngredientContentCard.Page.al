@@ -53,7 +53,7 @@ page 5079401 "BET FN Ingredient Content Card"
 
     var
         BETFNIngredientMgt: Codeunit "BET FN Ingredient Mgt";
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
         InformationVisible: Boolean;
         FibreAssignementActive: Boolean;
 

@@ -5,8 +5,13 @@ codeunit 5407578 "BET FN Feature Mgt Facade"
 {
     Access = Public;
 
+    ObsoleteState = Pending;
+    ObsoleteReason = '#47029 will be removed and a new feature key management is introduced in the Be-Terna core app.';
+    ObsoleteTag = '27.1';
+
     var
         BETFNFeatureMgtImpl: Codeunit "BET FN Feature Mgt Impl.";
+
 
     /// <summary>
     /// Returns true if the feature is enabled and data update, if required, is complete.

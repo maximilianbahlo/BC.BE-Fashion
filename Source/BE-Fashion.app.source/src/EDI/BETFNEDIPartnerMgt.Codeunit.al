@@ -38,7 +38,7 @@ codeunit 5407709 "BET FN EDI Partner Mgt"
 #pragma warning restore AL0432
         EDIPartnerProductGroupConvNew: Record "BET FN EDI Ptnr ProdGrConv";
         Item_LT: Record Item;
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
 
     begin
         if BETFNFeatureKeyMgt.IsEDIPtnrAllocTypeEnumEnabled() then begin
@@ -92,7 +92,7 @@ codeunit 5407709 "BET FN EDI Partner Mgt"
 #pragma warning restore AL0432
         EDIPartnerItemHierachyConvNew: Record "BET FN EDI Ptnr ItemHrchyConv";
         Item_LT: Record Item;
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
 
     begin
         if BETFNFeatureKeyMgt.IsEDIPtnrAllocTypeEnumEnabled() then begin
@@ -165,7 +165,7 @@ codeunit 5407709 "BET FN EDI Partner Mgt"
     procedure CopyEDIPartner(var EDIPartner_PT: Record "BET FN EDI Partner")
     var
         BETFNEDIPartner: Record "BET FN EDI Partner";
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
         CopySuccessfullyFinishedMsg: Label 'Copy successfully finished.';
     begin
         // Copies from an existing EDI Partner the EDI Partner that is selected via the selection list...

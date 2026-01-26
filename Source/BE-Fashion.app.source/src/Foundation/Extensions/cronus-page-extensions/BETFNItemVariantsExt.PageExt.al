@@ -186,7 +186,7 @@ pageextension 5079250 "BET FN Item Variants Ext" extends "Item Variants"
 
     trigger OnOpenPage()
     var
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
     begin
         BETFNBlockedForPurchasingVisible := not BETFNFeatureKeyMgt.IsPurchasingBlockedEnabled();
     end;

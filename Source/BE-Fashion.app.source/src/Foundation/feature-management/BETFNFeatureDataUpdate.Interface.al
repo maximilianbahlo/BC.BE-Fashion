@@ -6,6 +6,11 @@ interface "BET FN Feature Data Update"
 {
     Access = Public;
 
+    ObsoleteState = Pending;
+    ObsoleteReason = '#47029 will be removed and a new feature key management is introduced in the Be-Terna core app.';
+    ObsoleteTag = '27.1';
+
+#pragma warning disable AL0432
     /// <summary>
     /// Searches the database for data that must be updated before the feature can be enabled. 
     /// </summary>
@@ -35,4 +40,5 @@ interface "BET FN Feature Data Update"
     /// </summary>
     /// <returns>The process description</returns>
     procedure GetTaskDescription() TaskDescription: Text;
+#pragma warning restore AL0432
 }

@@ -8,7 +8,6 @@ permissionset 5079283 "Foundation - Setup"
     Permissions =
         tabledata "BET FN Barcode Key EAN" = RIMD,
         tabledata "BET FN Document Footer Setup" = RIMD,
-        tabledata "BET FN Feature Key" = RM,
         tabledata "BET FN Notification Tmplt Hdr" = RIMD,
         tabledata "BET FN Notif Temp Rcpt Assgd" = RIMD,
         tabledata "BET FN Notification Use Setup" = RIMD,

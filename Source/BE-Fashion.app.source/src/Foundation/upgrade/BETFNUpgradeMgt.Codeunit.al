@@ -834,69 +834,42 @@ codeunit 5079240 "BET FN Upgrade Mgt"
 
     [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure GetCronusEDIFieldLengthTag(): Code[50]
-    var
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
     begin
-        // #32422
-        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
-        exit(BETFNFeatureKeyMgt.GetCronusEDIFieldLengthFeatureKey());
     end;
 
     [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure CreateCronusEDIFieldLengthFeatureKey()
-    var
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
     begin
-        BETFNFeatureKeyMgt.CreateCronusEDIFieldLengthFeatureKey();
     end;
     #endregion edi
 
     #region IngredientContentFibre
     [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure GetIngredientContentTag(): Code[50]
-    var
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
     begin
-        // #34007
-        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
-        exit(BETFNFeatureKeyMgt.GetIngredientContentFibreFeatureKey());
     end;
 
     [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure CreateIngredientContentFibreFeatureKey()
-    var
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
     begin
-        BETFNFeatureKeyMgt.CreateIngredientContentFibreFeatureKey();
     end;
     #endregion IngredientContentFibre
 
     #region CancelEntry
     [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure GetCancelEntryTag(): Code[50]
-    var
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
     begin
-        // #21730
-        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
-        exit(BETFNFeatureKeyMgt.GetCancelEntryFeatureKey());
     end;
 
     [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure CreateCancelEntryFeatureKey()
-    var
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
     begin
-        BETFNFeatureKeyMgt.CreateCancelEntryFeatureKey();
     end;
     #endregion CancelEntry
 
     [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure CreatePurchasingBlockedFeatureKey()
-    var
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
     begin
-        BETFNFeatureKeyMgt.CreatePurchasingBlockedFeatureKey();
     end;
 
     [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
@@ -994,19 +967,13 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure GetCronusWhseShipmentPostingTag(): Code[50]
     var
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
     begin
-        // #20742
-        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
-        exit(BETFNFeatureKeyMgt.GetCronusWhseShipmentPostingFeatureKey());
     end;
 
     [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure CreateCronusWhseShipmentPostingFeature()
-    var
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
     begin
-        BETFNFeatureKeyMgt.CreateCronusWhseShipmentPostingFeatureKey();
     end;
     #endregion CronusWhseShipmentPosting
 
@@ -1517,10 +1484,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     #region ShippingStation
     [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure CreateShippingStationFeatureKey()
-    var
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
     begin
-        BETFNFeatureKeyMgt.CreateShippingStationFeatureKey();
     end;
 
     [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
@@ -1915,20 +1879,12 @@ codeunit 5079240 "BET FN Upgrade Mgt"
 
     [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure CreateEDIPtnrAllocTypeEnumFeature()
-    var
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
     begin
-        BETFNFeatureKeyMgt.CreateEDIPtnrAllocTypeEnumFeatureKey();
     end;
 
     [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure GetEDIPtnrAllocTypeEnumTag(): Code[50]
-    var
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
     begin
-        // #37881-ItemHrchyConvEnumFeature
-        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
-        exit(BETFNFeatureKeyMgt.GetEDIPtnrAllocTypeEnumFeatureKey());
     end;
     #endregion EDIPtnrAllocTypeEnumChange
 

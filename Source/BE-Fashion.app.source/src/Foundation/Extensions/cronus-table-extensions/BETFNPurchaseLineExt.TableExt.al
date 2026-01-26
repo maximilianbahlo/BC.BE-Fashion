@@ -1622,7 +1622,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
 
     var
         BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
 
     local procedure GetItem_BETFN(var Item: Record Item; ItemNo: Code[20])
     begin

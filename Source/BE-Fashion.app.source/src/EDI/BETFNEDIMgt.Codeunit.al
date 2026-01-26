@@ -2484,7 +2484,7 @@ codeunit 5079459 "BET FN EDI Mgt"
         EDIItemCategoryConversion_LT: Record "BET FN EDI Item Category Con";
         EDISeasonConversion_LT: Record "BET FN EDI Season Conversion";
         EDISizeConversion_LT: Record "BET FN EDI Size Conversion";
-        BETFNFeatureKeyManagement: Codeunit "BET FN Feature Key Mgt";
+        BETFNFeatureKeyManagement: Codeunit "BET FN Feature Key Mig";
     begin
         EDIColourConversion_LT.Reset();
         EDIColourConversion_LT.SetRange("Vendor No. internal", VendorNo_P);

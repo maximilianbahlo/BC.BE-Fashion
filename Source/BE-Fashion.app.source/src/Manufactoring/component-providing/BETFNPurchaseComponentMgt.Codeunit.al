@@ -165,7 +165,7 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
         NEWPurchaseComponentLine_LT: Record "BET FN Purchase Component Line";
         PurchaseLine_LT: Record "Purchase Line";
         ConfirmManagement: Codeunit "Confirm Management";
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
         LineNo_L: Integer;
         CopyComponentQst: Label 'Do You really want to copy the component "%1" to all other lines of purchase order "%2"?', Comment = '%1, %2';
     begin
@@ -595,7 +595,7 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
 
     local procedure UpdatePurchaseComponentValue(var BETFNPurchaseComponentLine: Record "BET FN Purchase Component Line"; PurchaseLine: Record "Purchase Line"; xPurchaseLine: Record "Purchase Line")
     var
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
         CancelQtyChange: Boolean;
         OverShipQtyChange: Boolean;
         QtyChange: Boolean;

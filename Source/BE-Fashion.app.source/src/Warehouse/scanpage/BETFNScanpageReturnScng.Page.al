@@ -1480,7 +1480,7 @@ page 5407510 "BET FN Scanpage Return Scng"
         PackageHeader_LT: Record "BET FN Package Header";
         WhseShptLine_LT: Record "Warehouse Shipment Line";
         WhsePostShipmentFN_LC: Codeunit "BET FN Warehouse Post Shpt";
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
         BETFNWhsePostShptFuncs: Codeunit "BET FN Whse Post Shpt Funcs";
         PackWithNoWeight_L: Integer;
         PacketsWithoutWeightTxt: Label 'There are %1 packets without weight.', Comment = '%1';

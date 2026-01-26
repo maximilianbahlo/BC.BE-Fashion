@@ -66,7 +66,7 @@ pageextension 5407904 "BET FN Sales Ord Arch Subp Ext" extends "Sales Order Arch
     }
 
     var
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
         UseCancelEntries: Boolean;
 
     trigger OnOpenPage()

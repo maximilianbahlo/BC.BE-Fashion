@@ -79,7 +79,7 @@ page 5407761 "BET FN EDI PRICAT FactBox"
         EDIItemCategoryConversion_LT: Record "BET FN EDI Item Category Con";
         EDISeasonConversion_LT: Record "BET FN EDI Season Conversion";
         EDISizeConversion_LT: Record "BET FN EDI Size Conversion";
-        BETFNFeatureKeyManagement: Codeunit "BET FN Feature Key Mgt";
+        BETFNFeatureKeyManagement: Codeunit "BET FN Feature Key Mig";
     begin
         if EDISizeConversion_LT.Get(Rec."Vendor No.",
                                     Rec."Size 1",

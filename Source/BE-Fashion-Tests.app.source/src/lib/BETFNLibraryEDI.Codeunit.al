@@ -250,26 +250,5 @@ codeunit 92012 "BET FN Library - EDI"
     end;
 
     #endregion Initialize Functions
-
-    #region [field length feature]
-    procedure DisableNewFieldLength()
-    begin
-        // turn off new field length feature
-        if UnbindSubscription(BETFNLibraryEDI) then;
-    end;
-
-    procedure EnableNewFieldLength()
-    begin
-        // turn on new field length feature
-        if UnbindSubscription(BETFNLibraryEDI) then;
-        BindSubscription(BETFNLibraryEDI);
-    end;
-
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"BET FN Feature Key Mgt", OnIsCronusEDIFieldLengthEnabled, '', false, false)]
-    local procedure OnIsCronusEDIFieldLengthEnabled(var Result: Boolean);
-    begin
-        Result := true;
-    end;
-    #endregion [field length feature]
 }
 

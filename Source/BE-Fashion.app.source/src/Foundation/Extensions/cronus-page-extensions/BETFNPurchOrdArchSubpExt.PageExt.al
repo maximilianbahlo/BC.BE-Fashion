@@ -62,7 +62,7 @@ pageextension 5407877 "BET FN Purch Ord Arch Subp Ext" extends "Purchase Order A
     }
 
     var
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
         UseCancelEntries: Boolean;
 
     trigger OnOpenPage()

@@ -631,7 +631,7 @@ table 5407700 "BET FN EDI Partner"
 
     trigger OnDelete()
     var
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
         BETFNEDIPartnerMgt: Codeunit "BET FN EDI Partner Mgt";
     begin
         BETFNEDIPartnerMgt.DeleteEDIPartnerOrderType(Code);

@@ -255,7 +255,7 @@ page 5407704 "BET FN Scnp Repack Multi Order"
 
     trigger OnClosePage()
     var
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
         BETFNShpgStatFunction: Codeunit "BET FN Shpg Stat Function";
     begin
         if BETFNFeatureKeyMgt.IsShippingStationEnabled() then
@@ -309,7 +309,7 @@ page 5407704 "BET FN Scnp Repack Multi Order"
     var
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         BETFNShpgStatFunction: Codeunit "BET FN Shpg Stat Function";
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
     begin
         if BETFNFeatureKeyMgt.IsShippingStationEnabled() then
             Information_G := InformationWithShpgStatLbl
@@ -348,7 +348,7 @@ page 5407704 "BET FN Scnp Repack Multi Order"
         ShippingStation: Record "BET FN Shipping Station";
         MDEMultiPickWhseMgt_LC: Codeunit "BET FN MDE Multi Pick Whse Mgt";
         PickingCarriageFunctions_LC: Codeunit "BET FN Picking Carriage Funcs";
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
         BETFNShpgStatFcts: Codeunit "BET FN Shpg Stat Function";
         ScanpageControlScanning_LP: Page "BET FN Scanpage Control Scng";
         NewPackageNo_L: Code[20];

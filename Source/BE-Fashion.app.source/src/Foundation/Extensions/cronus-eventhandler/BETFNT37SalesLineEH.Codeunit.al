@@ -280,7 +280,7 @@ codeunit 5407826 "BET FN T37SalesLineEH"
     local procedure OnAfterUpdateAmounts_FN(var SalesLine: Record "Sales Line"; var xSalesLine: Record "Sales Line"; CurrentFieldNo: Integer)
     var
         SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
     begin
         // [cronus-object-functions] Calculate "Amount (LCY)".
         SalesLineFunctions_LC.CalcAmountLCY(SalesLine);

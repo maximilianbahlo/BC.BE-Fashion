@@ -892,7 +892,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         BETFNSalesCancelEntry: Record "BET FN Sales Cancel Entry";
         SourceBETFNPurchaseCancelEntry: Record "BET FN Purchase Cancel Entry";
         BETFNICDSSalesMgt: Codeunit "BET FN ICDS Sales Mgt.";
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
         BETFNSalesLineFunctions: Codeunit "BET FN Sales Line Functions";
         ModifySalesLine: Boolean;
     begin
@@ -2444,7 +2444,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     var
         BETFNPurchaseCancelEntry: Record "BET FN Purchase Cancel Entry";
         DestBETFNSalesCancelEntry: Record "BET FN Sales Cancel Entry";
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
         BETFNPurchaseLineFunctions: Codeunit "BET FN Purchase Line Functions";
         ModifyPurchLine: Boolean;
     begin

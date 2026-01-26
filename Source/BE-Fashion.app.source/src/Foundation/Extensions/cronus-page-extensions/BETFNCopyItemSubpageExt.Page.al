@@ -113,7 +113,7 @@ page 5079231 "BET FN Copy Item Subpage Ext"
 
     trigger OnOpenPage()
     var
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
     begin
         this.BETFNBlockedForPurchasingVisible := not BETFNFeatureKeyMgt.IsPurchasingBlockedEnabled();
     end;

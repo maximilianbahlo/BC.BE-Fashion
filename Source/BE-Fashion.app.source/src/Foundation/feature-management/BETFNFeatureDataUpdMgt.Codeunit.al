@@ -6,6 +6,10 @@ codeunit 5079347 "BET FN Feature Data Upd. Mgt."
     Access = Public;
     Permissions = tabledata "Job Queue Log Entry" = ri;
 
+    ObsoleteState = Pending;
+    ObsoleteReason = '#47029 will be removed and a new feature key management is introduced in the Be-Terna core app.';
+    ObsoleteTag = '27.1';
+
     local procedure ShowTaskLog(BETFNFeatureDataUpdateSts: Record "BET FN Feature Data Update Sts")
     var
         JobQueueLogEntry: Record "Job Queue Log Entry";

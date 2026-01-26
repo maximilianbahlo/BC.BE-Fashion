@@ -10,7 +10,7 @@
     internal procedure DeleteSalesCancelEntries(DocumentType: Enum "Sales Document Type"; DocumentNo: Code[20]; DocumentLineNo: Integer)
     var
         BETFNSalesCancelEntry: Record "BET FN Sales Cancel Entry";
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
     begin
         if not BETFNFeatureKeyMgt.IsCancelEntryEnabled() then
             exit;
@@ -46,7 +46,7 @@
     var
         BETFNSalesCancelEntry: Record "BET FN Sales Cancel Entry";
         BETFNSalesCancEntryAr: Record "BET FN Sales Canc. Entry Ar.";
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
     begin
         if not BETFNFeatureKeyMgt.IsCancelEntryEnabled() then
             exit;
@@ -71,7 +71,7 @@
     internal procedure DeletePurchaseCancelEntries(DocumentType: Enum "Purchase Document Type"; DocumentNo: Code[20]; DocumentLineNo: Integer)
     var
         BETFNPurchaseCancelEntry: Record "BET FN Purchase Cancel Entry";
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
     begin
         if not BETFNFeatureKeyMgt.IsCancelEntryEnabled() then
             exit;
@@ -109,7 +109,7 @@
     var
         BETFNPurchaseCancelEntry: Record "BET FN Purchase Cancel Entry";
         BETFNPurchCancEntryAr: Record "BET FN Purch. Canc. Entry Ar.";
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
     begin
         if not BETFNFeatureKeyMgt.IsCancelEntryEnabled() then
             exit;

@@ -687,7 +687,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
         ItemVariant_LT: Record "Item Variant";
         PurchaseHeader_LT: Record "Purchase Header";
         Vendor_LT: Record Vendor;
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
         RecRef_LTR: RecordRef;
     begin
         if not (CurrentMatrixBuffer_PT."Line Type" in [CurrentMatrixBuffer_PT."Line Type"::Quantity,

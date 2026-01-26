@@ -128,7 +128,7 @@ codeunit 5079344 "BET FN Item Req. Source Mgt."
     /// <param name="SalesLine">Record "Sales Line".</param>
     local procedure UpdateSalesOrderFromLineCancel(SalesLine: Record "Sales Line"; BETFNItemRequestLine: Record "BET FN Item Request Line")
     var
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
         QuantityInRequest: Decimal;
     begin
         QuantityInRequest := BETFNItemRequestLine.Quantity - BETFNItemRequestLine."Quantity Received" - BETFNItemRequestLine."Canceled Quantity";

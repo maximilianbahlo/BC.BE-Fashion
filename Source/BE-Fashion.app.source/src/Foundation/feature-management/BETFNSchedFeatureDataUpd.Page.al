@@ -15,6 +15,12 @@ page 5407577 "BET FN Sched Feature Data Upd"
     Permissions = tabledata "BET FN Feature Data Update Sts" = rim;
     ApplicationArea = All;
     Extensible = true;
+    UsageCategory = None;
+
+    ObsoleteState = Pending;
+    ObsoleteReason = '#47029 will be removed and a new feature key management is introduced in the Be-Terna core app.';
+    ObsoleteTag = '27.1';
+
 
     layout
     {
@@ -152,7 +158,7 @@ page 5407577 "BET FN Sched Feature Data Upd"
                     CurrPage.Update(true);
                 end;
             }
-            action(Next)
+            action("Next")
             {
                 Caption = '&Next';
                 Enabled = NextEnable;
@@ -167,7 +173,7 @@ page 5407577 "BET FN Sched Feature Data Upd"
                     CurrPage.Update(true);
                 end;
             }
-            action(Update)
+            action("Update")
             {
                 Caption = '&Update';
                 Visible = not Rec."Background Task";

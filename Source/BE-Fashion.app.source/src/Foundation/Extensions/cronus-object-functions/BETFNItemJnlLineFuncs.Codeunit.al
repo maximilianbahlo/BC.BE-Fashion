@@ -321,7 +321,7 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
     var
         Variant_LT: Record "Item Variant";
         CreateNewVariants_LC: Codeunit "BET FN Create Vrnts And More";
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
         UnknownVariantErr: Label 'Unknown variant.';
     begin
         // Übernommen aus TAB83

@@ -535,7 +535,7 @@ page 5407751 "BET FN EDI Partner Card"
                         BETFNItemHrchyConvRecOld: Record "BET FN EDI Ptnr ItemHrchy Conv";
 #pragma warning restore AL0432
                         BETFNItemHrchyConvRecNew: Record "BET FN EDI Ptnr ItemHrchyConv";
-                        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+                        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
                     begin
                         if BETFNFeatureKeyMgt.IsEDIPtnrAllocTypeEnumEnabled() then begin
                             BETFNItemHrchyConvRecNew.SetRange("EDI Partner Code", Rec.Code); // Apply filter
@@ -558,7 +558,7 @@ page 5407751 "BET FN EDI Partner Card"
                         BETFNProdGrConvRecOld: Record "BET FN EDI Ptnr Prod Gr Conv";
 #pragma warning restore AL0432
                         BETFNProdGrConvRecNew: Record "BET FN EDI Ptnr ProdGrConv";
-                        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+                        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
                     begin
                         if BETFNFeatureKeyMgt.IsEDIPtnrAllocTypeEnumEnabled() then begin
                             BETFNProdGrConvRecNew.SetRange("EDI Partner Code", Rec.Code); // Apply filter

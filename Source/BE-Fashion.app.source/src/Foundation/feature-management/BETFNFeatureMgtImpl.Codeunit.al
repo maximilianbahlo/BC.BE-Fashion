@@ -14,6 +14,10 @@ codeunit 5079346 "BET FN Feature Mgt Impl."
                   tabledata "Session Event" = r,
                   tabledata "Scheduled Task" = r;
 
+    ObsoleteState = Pending;
+    ObsoleteReason = '#47029 will be removed and a new feature key management is introduced in the Be-Terna core app.';
+    ObsoleteTag = '27.1';
+
     var
         BETFNFeatureDataUpdate: Interface "BET FN Feature Data Update";
         ErrorTraceTagMsg: Label 'Error on the feature data update task for feature %1 in company %2: %3', Comment = '%1- Feature id; %2 - CompanyName; %3 - error message', Locked = true;
@@ -246,7 +250,7 @@ codeunit 5079346 "BET FN Feature Mgt Impl."
         if IsNullGuid(BETFNFeatureDataUpdateSts."Task Id") then
             BETFNFeatureDataUpdateSts."Feature Status" := "BET FN Feature Status"::Pending
         else
-            if BETFNFeatureDataUpdateSts."Feature Status" <> "Feature Status"::Complete then
+            if BETFNFeatureDataUpdateSts."Feature Status" <> Enum::System.Environment.Configuration."Feature Status"::Complete then
                 if BETFNFeatureDataUpdateSts."Session Id" = 0 then begin
                     if IsTaskScheduled(BETFNFeatureDataUpdateSts."Task Id") then
                         BETFNFeatureDataUpdateSts."Feature Status" := "BET FN Feature Status"::Scheduled

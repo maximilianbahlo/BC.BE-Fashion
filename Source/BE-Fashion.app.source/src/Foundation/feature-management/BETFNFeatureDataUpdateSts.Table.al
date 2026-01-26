@@ -10,6 +10,10 @@ table 5079376 "BET FN Feature Data Update Sts"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
 
+    ObsoleteState = Pending;
+    ObsoleteReason = '#47029 will be removed and a new feature key management is introduced in the Be-Terna core app.';
+    ObsoleteTag = '27.1';
+
     fields
     {
         field(1; "Feature Key"; Text[50])
