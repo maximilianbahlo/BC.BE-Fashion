@@ -467,151 +467,151 @@
         </trans-unit>
         <trans-unit id="Codeunit 111228277 - Method 453789302 - NamedType 864024036" size-unit="char" translate="yes" xml:space="preserve">
           <source>Enables Cronus Warehouse Posting functionality (Fashion).</source>
-          <target state="needs-translation"/>
+          <target state="translated">Aktiviere Cronus Warenausgangsbuchung (Fashion).</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Cronus Warehouse Posting - Method RegisterFeatureKey - NamedType FunctionLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 111228277 - Method 453789302 - NamedType 559654435" size-unit="char" translate="yes" xml:space="preserve">
           <source>It replaces the fashion functionality for warehouse postings by the cronus standard functionality, therefore it cannot be rolled back.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Die Fashion Warenausgangsbuchung wird durch Cronus Standard ersetzt. Kann nicht zurückgerollt werden.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Cronus Warehouse Posting - Method RegisterFeatureKey - NamedType NoRollbackReasonLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 158011037 - Method 1622574100 - NamedType 3569966352" size-unit="char" translate="yes" xml:space="preserve">
           <source>This feature increases the field length for EDI Item Conversion fields to accommodate longer data entries, enhancing compatibility with various EDI standards and improving data handling capabilities.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Diese Funktion erhöht die Feldlänge für EDI-Artikelkonvertierungsfelder, um längere Dateneingaben zu ermöglichen, wodurch die Kompatibilität mit verschiedenen EDI-Standards verbessert und die Datenverarbeitungsfunktionen optimiert werden.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit EDI ItemConversion FieldLength - Method GetUpgradeDescription - NamedType DescriptionLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 158011037 - Method 453789302 - NamedType 864024036" size-unit="char" translate="yes" xml:space="preserve">
           <source>Enables increased field length for EDI Item Conversion fields (Fashion).</source>
-          <target state="needs-translation"/>
+          <target state="translated">Aktiviert erhöhte Feldlängen für EDI Artikelkonvertierungsfelder (Fashion).</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit EDI ItemConversion FieldLength - Method RegisterFeatureKey - NamedType FunctionLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 158011037 - Method 453789302 - NamedType 559654435" size-unit="char" translate="yes" xml:space="preserve">
           <source>Increased field length for EDI Item Conversion fields cannot be rolled back automatically because it involves schema changes.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Erhöhte Feldlänge für EDI-Artikel Felder für die Konvertierung können nicht automatisch zurückgesetzt werden, da dies Schemaänderungen mit sich bringt.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit EDI ItemConversion FieldLength - Method RegisterFeatureKey - NamedType NoRollbackReasonLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 3951852810 - Method 1622574100 - NamedType 3569966352" size-unit="char" translate="yes" xml:space="preserve">
           <source>This feature upgrade migrates existing EDI Partner Allocation Type data from option fields to the new enumeration fields, ensuring compatibility with the updated data structure.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Dieses Feature-Upgrade migriert vorhandene EDI-Partnerzuordnungstypdaten aus Optionsfeldern in die neuen Enumfelder und gewährleistet so die Kompatibilität mit der aktualisierten Datenstruktur.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit EDI Partner Allocation Type - Method GetUpgradeDescription - NamedType DescriptionLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 3951852810 - Method 453789302 - NamedType 864024036" size-unit="char" translate="yes" xml:space="preserve">
           <source>Enables EDI Partner Allocation Type functionality (Fashion).</source>
-          <target state="needs-translation"/>
+          <target state="translated">Aktiviere EDI Partner Verteilungsart Enum (Fashion)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit EDI Partner Allocation Type - Method RegisterFeatureKey - NamedType FunctionLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 3951852810 - Method 453789302 - NamedType 559654435" size-unit="char" translate="yes" xml:space="preserve">
           <source>EDI Partner Allocation Type functionality cannot be rolled back automatically.</source>
-          <target state="needs-translation"/>
+          <target state="translated">EDI Partner Verteilungsart kann nicht automatisch zurückgerollt werden.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit EDI Partner Allocation Type - Method RegisterFeatureKey - NamedType NoRollbackReasonLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 2410904338 - Method 453789302 - NamedType 864024036" size-unit="char" translate="yes" xml:space="preserve">
           <source>Enables Ingredient Content Fibre functionality (Fashion).</source>
-          <target state="needs-translation"/>
+          <target state="translated">Aktiviert Materialzusammensetzungsfunktionalität (Fashion).</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Ingredient Content Fibre - Method RegisterFeatureKey - NamedType FunctionLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 2410904338 - Method 453789302 - NamedType 559654435" size-unit="char" translate="yes" xml:space="preserve">
           <source>Ingredient Content Fibre functionality cannot be rolled back because it obsoletes legacy functionality.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Materialzusammensetzungsfunktionalität kann nicht zurückgesetzt werden, da sie die alte Funktionalität überflüssig macht.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Ingredient Content Fibre - Method RegisterFeatureKey - NamedType NoRollbackReasonLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 67398474 - Method 1622574100 - NamedType 3569966352" size-unit="char" translate="yes" xml:space="preserve">
           <source>This feature upgrade copies the values from the obsolete field "BET FN Blocked For Purchase" to the standard field "Purchasing Blocked" on Item Variant level.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Dieses Feature-Upgrade kopiert die Werte aus dem veralteten Feld „BET FN Blocked For Purchase” in das Standardfeld „Purchasing Blocked” auf Artikelvariantenebene.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Purchasing Blocked - Method GetUpgradeDescription - NamedType DescriptionLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 67398474 - Method 453789302 - NamedType 864024036" size-unit="char" translate="yes" xml:space="preserve">
           <source>Enables Purchasing Blocked functionality (Fashion).</source>
-          <target state="needs-translation"/>
+          <target state="translated">Aktiviere Nutzung Einkauf gesperrt im Standard anstatt Fashion Funkionalität (Fashion)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Purchasing Blocked - Method RegisterFeatureKey - NamedType FunctionLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 67398474 - Method 453789302 - NamedType 559654435" size-unit="char" translate="yes" xml:space="preserve">
           <source>Purchasing Blocked functionality cannot be rolled back automatically because it wasnt designed to be rolled back.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Die Funktion „Einkauf gesperrt“ kann nicht automatisch rückgängig gemacht werden, da sie nicht dafür ausgelegt ist.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Purchasing Blocked - Method RegisterFeatureKey - NamedType NoRollbackReasonLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 3634531748 - Method 453789302 - NamedType 864024036" size-unit="char" translate="yes" xml:space="preserve">
           <source>Enables Shipping Station functionality (Fashion).</source>
-          <target state="needs-translation"/>
+          <target state="translated">Aktiviere Versandstationfunktionalität (Fashion)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Shipping Station - Method RegisterFeatureKey - NamedType FunctionLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 3634531748 - Method 453789302 - NamedType 559654435" size-unit="char" translate="yes" xml:space="preserve">
           <source>Shipping Station functionality cannot be rolled back automatically because it wasnt designed to be rolled back.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Die Funktionalität der Versandstation kann nicht automatisch zurückgerollt erden, da sie nicht für eine Rücksetzung ausgelegt ist.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Shipping Station - Method RegisterFeatureKey - NamedType NoRollbackReasonLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 2906160705 - Method 1622574100 - NamedType 3569966352" size-unit="char" translate="yes" xml:space="preserve">
           <source>This feature enables the functionality to cancel posted sales and purchase document entries. When enabled, users can cancel entries directly from the posted documents, streamlining the correction process and improving efficiency.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Diese Funktion ermöglicht es, gebuchte Verkaufs- und Einkaufsbelegpositionen zu stornieren. Wenn diese Funktion aktiviert ist, können Benutzer Positionen direkt aus den gebuchten Belegen stornieren, wodurch der Korrekturprozess optimiert und die Effizienz verbessert wird.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Use Cancel Entries - Method GetUpgradeDescription - NamedType DescriptionLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 2906160705 - Method 453789302 - NamedType 864024036" size-unit="char" translate="yes" xml:space="preserve">
           <source>Use Cancel Entries (Fashion)</source>
-          <target state="needs-translation"/>
+          <target state="translated">Benutze Stornoposten (Fashion)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Use Cancel Entries - Method RegisterFeatureKey - NamedType FunctionLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 2906160705 - Method 453789302 - NamedType 559654435" size-unit="char" translate="yes" xml:space="preserve">
           <source>The Feature has many occurances (44) and cannot be rolled back.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Dieses Feature hat viele Abhängigkeiten (44) und kann nicht zurückgerollt werden.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Use Cancel Entries - Method RegisterFeatureKey - NamedType NoRollbackReasonLbl</note>
         </trans-unit>
         <trans-unit id="EnumExtension 423000989 - EnumValue 1856965945 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 42252997">
           <source>Cancel Entries</source>
-          <target state="needs-translation"/>
+          <target state="translated">Stornoposten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">EnumExtension BET FN Feature Keys - EnumValue BET FN Cancel Entries - Property Caption</note>
         </trans-unit>
         <trans-unit id="EnumExtension 423000989 - EnumValue 2773669764 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 42252997">
           <source>Cronus Warehouse Posting</source>
-          <target state="needs-translation"/>
+          <target state="translated">Cronus Warenausgangsbuchung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">EnumExtension BET FN Feature Keys - EnumValue BET FN Cronus Warehouse Posting - Property Caption</note>
         </trans-unit>
         <trans-unit id="EnumExtension 423000989 - EnumValue 435344332 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 42252997">
           <source>EDI ItemConversion FieldLength</source>
-          <target state="needs-translation"/>
+          <target state="translated">EDI Artikelkonvertierung Feldlänge</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">EnumExtension BET FN Feature Keys - EnumValue BET FN EDI ItemConversion FieldLength - Property Caption</note>
         </trans-unit>
         <trans-unit id="EnumExtension 423000989 - EnumValue 2011133439 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 42252997">
           <source>EDI Partner Allocation Type</source>
-          <target state="needs-translation"/>
+          <target state="translated">EDI Partner Verteilungsart</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">EnumExtension BET FN Feature Keys - EnumValue BET FN EDI Partner Allocation Type - Property Caption</note>
         </trans-unit>
         <trans-unit id="EnumExtension 423000989 - EnumValue 4148966879 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 42252997">
           <source>Ingredient Content Fibre</source>
-          <target state="needs-translation"/>
+          <target state="translated">Materialzusammensetzung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">EnumExtension BET FN Feature Keys - EnumValue BET FN Ingredient Content Fibre - Property Caption</note>
         </trans-unit>
         <trans-unit id="EnumExtension 423000989 - EnumValue 2050123175 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 42252997">
           <source>Purchasing Blocked</source>
-          <target state="needs-translation"/>
+          <target state="translated">Einkauf gesperrt</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">EnumExtension BET FN Feature Keys - EnumValue BET FN Purchasing Blocked - Property Caption</note>
         </trans-unit>
         <trans-unit id="EnumExtension 423000989 - EnumValue 4074231877 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 42252997">
           <source>Shipping Station</source>
-          <target state="needs-translation"/>
+          <target state="translated">Versandstation</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">EnumExtension BET FN Feature Keys - EnumValue BET FN Shipping Station - Property Caption</note>
         </trans-unit>
@@ -6851,13 +6851,13 @@
         </trans-unit>
         <trans-unit id="Codeunit 3280023926 - Method 2869667040 - NamedType 917367647" size-unit="char" translate="yes" xml:space="preserve">
           <source>No Process Chain implementation found for record type %1. Use OnBeforeGetImplementation event to add support for custom record types.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Keine Prozesskettenimplementierung for Herkunftsart %1 gefunden. Nutze OnBeforeGetImplementationBySourceType Event, um kundenspezifische Herkunftsarten zu unterstützen.</target>
           <note from="Developer" annotates="general" priority="2">%1 = Table No.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Process Chain Facade - Method GetImplementation - NamedType UnsupportedRecordTypeErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 3280023926 - Method 2655959718 - NamedType 917367647" size-unit="char" translate="yes" xml:space="preserve">
           <source>No Process Chain implementation found for source type %1. Use OnBeforeGetImplementationBySourceType event to add support for custom source types.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Keine Prozesskettenimplementierung for Herkunftsart %1 gefunden. Nutze OnBeforeGetImplementationBySourceType Event, um kundenspezifische Herkunftsarten zu unterstützen.</target>
           <note from="Developer" annotates="general" priority="2">%1 = Table No.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Process Chain Facade - Method GetImplementationBySourceType - NamedType UnsupportedRecordTypeErr</note>
         </trans-unit>
@@ -163977,6 +163977,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Fashion Dimension Mgt. - Method CheckManageFashionDimensionsOnItemCategory - NamedType LabelErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 611412178 - Method 3757137125 - NamedType 2339279162" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fashion document type assignment not found for source table %1 and attachment type %2.</source>
+          <target state="translated">Externes Dokument Zugeordnete Anhangstypen nicht gefunden für Herkunftstabelle %1 und Anhangsart %2.</target>
+          <note from="Developer" annotates="general" priority="2">Fashion document type assignment not found for source table %1 and attachment type %2.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Fashion Document Mgt - Method CopyExtDocument - NamedType BETFNFashionDocTypAssgdNotFoundErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 611412178 - Method 1867752568 - NamedType 2639504084" size-unit="char" translate="yes" xml:space="preserve">
           <source>Camera is not available. Please check your device settings and make sure you are logged-in via a secure connection (HTTPS).</source>
           <target state="translated">Die Kamera ist nicht verfügbar. Bitte überprüfen Sie Ihre Geräteeinstellungen und stellen Sie sicher, dass Sie über eine sichere Verbindung (HTTPS) eingeloggt sind.</target>
@@ -165491,7 +165497,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 2477361367 - Method 4054923524 - NamedType 1678344615" size-unit="char" translate="yes" xml:space="preserve">
           <source>The value of the field "%1" in "%2" must not be empty.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Der Wert des Feldes "%1" in "%2" darf nicht leer sein.</target>
           <note from="Developer" annotates="general" priority="2">%1 = Fieldcaption, %2 = TableCaption</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN IN INVRPT Mgt - Method CreateItemJournalLineHandlePostingGroups - NamedType ValueMustNotBeEmptyFashionSetupErr</note>
         </trans-unit>
@@ -169643,7 +169649,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 2530805830 - NamedType 2834881088" size-unit="char" translate="yes" xml:space="preserve">
           <source>Open File failed</source>
-          <target state="translated">Datei kann nicht geöffnet werden.</target>
+          <target state="translated">Datei kann nicht geöffnet werden</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Physical Inventory Mgt - NamedType OpenFileFailedErr</note>
         </trans-unit>
@@ -170531,7 +170537,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 127663384 - Method 1180626016 - NamedType 1414430117" size-unit="char" translate="yes" xml:space="preserve">
           <source>Warehouse Shipment %1 can not be posted.\Prepayment was not advanced.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Warenausgang %1 kann nicht gebucht werden.\Vorauszahlung wurde nicht geleistet.</target>
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Prepayment Fashion Mgt - Method CheckPrepaymentNecessaryOnWhsePosting - NamedType WhseShipmentCannotBePostedErr</note>
         </trans-unit>
@@ -171533,7 +171539,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 630488890 - Method 1361547749 - NamedType 1781863566" size-unit="char" translate="yes" xml:space="preserve">
           <source>The Component Providing Document must not contain lines from different Purchase Orders.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Die Komponentenbeistellung darf keine Zeilen aus unterschiedlichen Einkaufsbestellungen enthalten.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Register Component Prov - Method ContainsSinglePurchOrder - NamedType DifferentPurchOrderErr</note>
         </trans-unit>
@@ -173435,7 +173441,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 2157183504 - Method 4030171036 - NamedType 3822457217" size-unit="char" translate="yes" xml:space="preserve">
           <source>No record found in %1 for %2 %3, %4 %5 and %6 %7 (%8: %9).</source>
-          <target state="needs-translation"/>
+          <target state="translated">Kein Eintrag gefunden in %1 für %2 %3, %4 %5 und %6 %7 (%8: %9).</target>
           <note from="Developer" annotates="general" priority="2">%1 = Table Caption, %2 = Field Caption, %3 = Field Value, %4 = Field Caption, %5 = Field Value, %6 = Field Caption, %7 = Field Value %8 = Table Caption, %9 = Field Value</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Warehouse Frt Cst Mgt - Method CheckShippingCostSetup - NamedType ShippingCostNotFoundErr</note>
         </trans-unit>
@@ -193853,13 +193859,13 @@
         </trans-unit>
         <trans-unit id="Page 1932313237 - Action 3891938427 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Open file.</source>
-          <target state="translated">Datei öffnen.</target>
+          <target state="translated">Datei herunterladen.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Documents - Action OpenEx - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1932313237 - Action 3891938427 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Open</source>
-          <target state="translated">Offen</target>
+          <target state="translated">Herunterladen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Documents - Action OpenEx - Property Caption</note>
         </trans-unit>
@@ -243263,13 +243269,13 @@
         </trans-unit>
         <trans-unit id="Page 1257112683 - Control 1424014054 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the number of overdue sales orders.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Anzahl der überfälligen Verkaufsaufträge an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Agent Activities - Control Sales Orders - Overdue - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1257112683 - Control 1424014054 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Sales Orders - Overdue</source>
-          <target state="needs-translation"/>
+          <target state="translated">Verkaufsaufträge - überfallig</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Agent Activities - Control Sales Orders - Overdue - Property Caption</note>
         </trans-unit>
@@ -276515,13 +276521,13 @@
         </trans-unit>
         <trans-unit id="Query 3384074761 - QueryFilter 3078595112 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Shipment Date</source>
-          <target state="needs-translation"/>
+          <target state="translated">Warenausgangsdatum</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Query BET FN Sales Order Overdue - QueryFilter ShipmentDate - Property Caption</note>
         </trans-unit>
         <trans-unit id="Query 3384074761 - QueryColumn 3013177972 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Open Header Count</source>
-          <target state="needs-translation"/>
+          <target state="translated">Anzahl offene Belege</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Query BET FN Sales Order Overdue - QueryColumn OpenHeaderCount - Property Caption</note>
         </trans-unit>
@@ -286031,7 +286037,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1113861694 - Field 672362933 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1654136332">
           <source>Specifies if the item references will be copied without copying the GTINs.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt an, ob die Artikelreferenzen kopiert werden ohne GTINs zu kopieren.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Copy Item Buffer Ext - Field BET FN Copy Item References - Property ToolTip</note>
         </trans-unit>
@@ -287682,7 +287688,6 @@
         <trans-unit id="TableExtension 404780465 - Field 1454096406 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3276313895">
           <source>Division Code</source>
           <target state="needs-adaptation">Abteilungscode</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Ext - Field BET FN Division - Property Caption</note>
         </trans-unit>
