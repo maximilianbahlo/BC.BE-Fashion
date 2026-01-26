@@ -120,9 +120,34 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
 
                     if DeleteSourceDocuments then
                         RemoveDocumentEx(BETFNFashionDocument, false);
+
+                    this.CopyExtDocument(BETFNFashionDocument, BETFNFashionDocumentInsert);
                 end;
             until BETFNFashionDocument.Next() = 0;
     end;
+
+    procedure CopyExtDocument(SourceDocument: Record "BET FN Fashion Document"; TargetDocument: Record "BET FN Fashion Document")
+    var
+        BETFNFashionDocTypAssgd: Record "BET FN Fashion Doc Typ Assgd";
+        TempBlob: Codeunit "Temp Blob";
+        ErrorInfo: ErrorInfo;
+        BETFNFashionDocTypAssgdNotFoundErr: Label 'Fashion document type assignment not found for source table %1 and attachment type %2.', Comment = 'Fashion document type assignment not found for source table %1 and attachment type %2.';
+    begin
+        if SourceDocument."File Name" = '' then
+            exit;
+
+        if not BETFNFashionDocTypAssgd.Get(SourceDocument."Source Table", SourceDocument."Attachment Type") then begin
+            ErrorInfo.ErrorType(ErrorType::Client);
+            ErrorInfo.Verbosity(Verbosity::Error);
+            ErrorInfo.Message(StrSubstNo(BETFNFashionDocTypAssgdNotFoundErr, SourceDocument."Source Table", SourceDocument."Attachment Type"));
+            Error(ErrorInfo);
+        end;
+
+        TargetDocument."Storage Pointer" := '';
+        FetchFileFromRemoteEx(SourceDocument, TempBlob);
+        UploadFromStream(TargetDocument, TempBlob.CreateInStream(), TargetDocument."Original File Name");
+    end;
+
 
     /// <summary>
     /// Call the fashion document page.

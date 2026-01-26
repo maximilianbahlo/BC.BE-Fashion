@@ -230,7 +230,7 @@ codeunit 5079312 "BET FN FN Doc Az Blob Stor. Ex" implements "BET FN Fashion Doc
         BETFNFashionDocument."Storage Pointer" := CopyStr(this.CreateURI(BETFNFashionDocTypAssgd."Az Storage Account", BETFNFashionDocTypAssgd."Az Storage Container", FullBlobName), 1, MaxStrLen(BETFNFashionDocument."Storage Pointer"));
     end;
 
-    local procedure GetFullPrimaryKeyFriendlyName(BETFNFashionDocument: Record "BET FN Fashion Document"): Text
+    internal procedure GetFullPrimaryKeyFriendlyName(BETFNFashionDocument: Record "BET FN Fashion Document"): Text
     var
         FileManagement: Codeunit "File Management";
         RecordRef: RecordRef;
@@ -261,7 +261,7 @@ codeunit 5079312 "BET FN FN Doc Az Blob Stor. Ex" implements "BET FN Fashion Doc
         exit(FriendlyName);
     end;
 
-    local procedure CreateURI(StorageAccount: Text; StorageContainer: Text; Blob: Text): Text
+    internal procedure CreateURI(StorageAccount: Text; StorageContainer: Text; Blob: Text): Text
     var
         URI: Text;
     begin
@@ -274,7 +274,7 @@ codeunit 5079312 "BET FN FN Doc Az Blob Stor. Ex" implements "BET FN Fashion Doc
         exit(URI)
     end;
 
-    local procedure GetSubDirectoryForBlob(BETFNFashionDocTypAssgd: Record "BET FN Fashion Doc Typ Assgd"): Text
+    internal procedure GetSubDirectoryForBlob(BETFNFashionDocTypAssgd: Record "BET FN Fashion Doc Typ Assgd"): Text
     begin
         if BETFNFashionDocTypAssgd."Az Storage Directory" = '' then
             exit('');
