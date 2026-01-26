@@ -320,6 +320,8 @@ page 5232717 "BET FN Picking Proposal"
                     CustOrderVisible_G := false;
                     OrderVisible_G := true;
                 end;
+            else
+                OnSetVisibleSubformCaseAllocationSequence(this.Rec, this.CustOrderVisible_G, this.OrderVisible_G);
         end;
     end;
 
@@ -343,6 +345,11 @@ page 5232717 "BET FN Picking Proposal"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeStartPickingProposalPreselection(var BETFNPickingProposalHeader: Record "BET FN Picking Proposal Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnSetVisibleSubformCaseAllocationSequence(var Rec: Record "BET FN Picking Proposal Header"; var CustOrderVisible: Boolean; var OrderVisible: Boolean)
     begin
     end;
 }

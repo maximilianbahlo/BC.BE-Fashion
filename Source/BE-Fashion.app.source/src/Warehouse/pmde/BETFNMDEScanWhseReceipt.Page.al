@@ -386,6 +386,7 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
         if not HasError_P then begin
             MDEProcess_PTT."Whse. Receipt No." := WarehouseReceiptHeader_PT."No.";
             MDEWhseReceiptProcessMgt_GC.InitMDEProcessForReceipt(MDEProcess_PTT);
+            UpdatePutBox(); // to get correct caption for scan field
             CurrPage.BETFNScanField.Focus();
         end;
     end;

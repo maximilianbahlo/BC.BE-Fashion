@@ -996,13 +996,16 @@ page 5079313 "BET FN Sales Line Matrix 2"
             UseAssignedColours := false;
     end;
 
+    protected var
+        SalesHeader_GT: Record "Sales Header";
+        SalesLine_GT: Record "Sales Line";
+        SuspendAvailCheck_G: Boolean;
+
     var
         TempAvailabilityMatrixLine_GTT: Record "BET FN Availability Matrix Ln" temporary;
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         MatrixBuffer_GT: Record "BET FN Matrix Buffer";
         TempMatrixBufferForProcesses_GTT: Record "BET FN Matrix Buffer" temporary;
-        SalesHeader_GT: Record "Sales Header";
-        SalesLine_GT: Record "Sales Line";
         MatrixMgt_GC: Codeunit "BET FN Matrix Mgt";
         AmountTotalEmphasize_G: Boolean;
         AvailabilityBtnVisible: Boolean;
@@ -1097,7 +1100,6 @@ page 5079313 "BET FN Sales Line Matrix 2"
         QuantityTotalVisible_G: Boolean;
         ShowAllColours_G: Boolean;
         SubFormVisible: Boolean;
-        SuspendAvailCheck_G: Boolean;
         UseAssignedColours: Boolean;
         SizeCaptions_G: array[40] of Code[30];
         MaxSizes_G: Integer;
@@ -1219,7 +1221,11 @@ page 5079313 "BET FN Sales Line Matrix 2"
         NotShowAvailability_L: Boolean;
     begin
         IsHandled := false;
-        OnShowAvailabilityInMatrix(NotShowAvailability_L, IsHandled);
+        OnShowAvailabilityInMatrix2(SalesHeader_GT, SalesLine_GT, NotShowAvailability_L, IsCompleteDocument_G, IsHandled);
+        if not IsHandled then
+#pragma warning disable AL0432
+            OnShowAvailabilityInMatrix(NotShowAvailability_L, IsHandled);
+#pragma warning restore AL0432
         if IsHandled then
             exit(NotShowAvailability_L);
 
@@ -1773,8 +1779,14 @@ page 5079313 "BET FN Sales Line Matrix 2"
             exit('');
     end;
 
+    [Obsolete('Use OnShowAvailabilityInMatrix2 event instead.', '27.2')]
     [IntegrationEvent(false, false)]
     local procedure OnShowAvailabilityInMatrix(var NotShowAvailability_P: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnShowAvailabilityInMatrix2(var SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"; var NotShowAvailability: Boolean; var IsCompleteDocument: Boolean; var IsHandled: Boolean)
     begin
     end;
 
