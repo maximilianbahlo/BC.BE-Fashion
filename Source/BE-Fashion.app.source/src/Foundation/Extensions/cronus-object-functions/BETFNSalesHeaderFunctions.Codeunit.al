@@ -91,6 +91,10 @@ codeunit 5079400 "BET FN Sales Header Functions"
         UpdatePurchaseLinesQst: Label 'Update Sales Lines?';
         IsHandled: Boolean;
     begin
+        IsHandled := false;
+        this.OnBeforeCalculateReduceFN(SalesHeader_PT, IsHandled);
+        if IsHandled then
+            exit;
         // Übernommen aus TAB36
         case SalesHeader_PT."BET FN Discount Type" of
             SalesHeader_PT."BET FN Discount Type"::Addition:
@@ -1310,6 +1314,11 @@ codeunit 5079400 "BET FN Sales Header Functions"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCreateSalesCommissionLines(var SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    internal procedure OnBeforeCalculateReduceFN(var SalesHeader: Record "Sales Header"; var IsHandled: Boolean)
     begin
     end;
 }
