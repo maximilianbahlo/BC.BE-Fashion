@@ -183,11 +183,11 @@ page 5138707 "BET FN Fashion Documents"
             }
             action(OpenEx)
             {
-                Caption = 'Open';
+                Caption = 'Download';
                 Ellipsis = true;
                 Image = Export;
                 ShortcutKey = 'Shift+Ctrl+L';
-                ToolTip = 'Open file.';
+                ToolTip = 'Download file.';
 
                 trigger OnAction()
                 var
