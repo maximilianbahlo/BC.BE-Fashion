@@ -257,6 +257,9 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
             Caption = 'Def. Ship-To-Address';
             TableRelation = "Ship-to Address".Code where("Customer No." = field("No."));
             ToolTip = 'Specifies the default Ship-To-Address.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#47584: Obsolete field, replaced by MS Base App Field "Ship-to Code". Use that field instead.';
+            ObsoleteTag = '27.2';
         }
         field(5079371; "BET FN Def Condition"; Code[10])
         {

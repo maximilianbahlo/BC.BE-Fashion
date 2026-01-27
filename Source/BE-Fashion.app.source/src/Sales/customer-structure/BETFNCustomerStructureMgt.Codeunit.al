@@ -324,7 +324,7 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
         CustStructBuffer_PTT."Salesperson Code" := Customer_PT."Salesperson Code";
         CustStructBuffer_PTT."Currency Code" := Customer_PT."Currency Code";
 
-        CustStructBuffer_PTT."Ship-to Adress Code" := Customer_PT."BET FN Def Ship To Address";
+        CustStructBuffer_PTT."Ship-to Adress Code" := Customer_PT."Ship-to Code";
 
         OnBeforeModifyBufferLine(CustStructBuffer_PTT, Customer_PT);
         CustStructBuffer_PTT.Modify();

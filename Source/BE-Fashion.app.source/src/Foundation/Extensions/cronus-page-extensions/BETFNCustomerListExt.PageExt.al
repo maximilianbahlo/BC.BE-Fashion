@@ -112,6 +112,9 @@ pageextension 5407697 "BET FN Customer List Ext" extends "Customer List"
             field("BET FN Def Ship To Address"; Rec."BET FN Def Ship To Address")
             {
                 ApplicationArea = All;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#47584: Obsolete field, replaced by MS Base App Field "Ship-to Code". Use that field instead.';
+                ObsoleteTag = '27.2';
             }
         }
         addafter("Payment Terms Code")
