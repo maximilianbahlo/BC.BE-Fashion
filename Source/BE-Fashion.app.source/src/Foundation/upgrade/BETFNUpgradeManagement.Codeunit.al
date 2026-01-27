@@ -2563,6 +2563,8 @@
         EANDataTransfer.AddFieldValue(BETFNEAN.FieldNo(Size), ItemReference.FieldNo("BET FN Size"));
         EANDataTransfer.AddFieldValue(BETFNEAN.FieldNo("Colour Code"), ItemReference.FieldNo("BET FN Colour"));
         EANDataTransfer.AddFieldValue(BETFNEAN.FieldNo("No. Series"), ItemReference.FieldNo("BET FN No. Series"));
+        EANDataTransfer.AddFieldValue(BETFNEAN.FieldNo("Description"), ItemReference.FieldNo("Description"));
+        EANDataTransfer.AddFieldValue(BETFNEAN.FieldNo("Unit of Measure Code"), ItemReference.FieldNo("Unit of Measure"));
         EANDataTransfer.CopyRows();
 
         // Lot EANs
@@ -2578,6 +2580,8 @@
         EANDataTransfer.AddFieldValue(BETFNEAN.FieldNo("Size"), ItemReference.FieldNo("BET FN Size"));
         EANDataTransfer.AddFieldValue(BETFNEAN.FieldNo("Colour Code"), ItemReference.FieldNo("BET FN Colour"));
         EANDataTransfer.AddFieldValue(BETFNEAN.FieldNo("No. Series"), ItemReference.FieldNo("BET FN No. Series"));
+        EANDataTransfer.AddFieldValue(BETFNEAN.FieldNo("Description"), ItemReference.FieldNo("Description"));
+        EANDataTransfer.AddFieldValue(BETFNEAN.FieldNo("Unit of Measure Code"), ItemReference.FieldNo("Unit of Measure"));
         EANDataTransfer.CopyRows();
 
         CopyFields(Database::"BET FN IN DESADV Cor Prot", BETFNINDESADVCorProt.FieldNo(EAN), BETFNINDESADVCorProt.FieldNo(GTIN));
