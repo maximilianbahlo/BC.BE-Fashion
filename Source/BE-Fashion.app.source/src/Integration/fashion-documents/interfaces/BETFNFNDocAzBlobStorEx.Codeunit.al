@@ -232,7 +232,7 @@ codeunit 5079312 "BET FN FN Doc Az Blob Stor. Ex" implements "BET FN Fashion Doc
 
     internal procedure GetFullPrimaryKeyFriendlyName(BETFNFashionDocument: Record "BET FN Fashion Document"): Text
     var
-        FileManagement: Codeunit "File Management";
+        FeatureKeyFacade: Codeunit "Feature Key Facade";
         RecordRef: RecordRef;
         P: Integer;
         FriendlyName: Text;
@@ -252,14 +252,58 @@ codeunit 5079312 "BET FN FN Doc Az Blob Stor. Ex" implements "BET FN Fashion Doc
             P := StrPos(FriendlyName, 'CONST');
         end;
 
-        // convert to safe filename
-        // TODO make a feature out of it
-        FriendlyName := FriendlyName.Split('=').Get(2);
-        // ...
+        // Extrahiere alle Werte in Klammern nach dem Muster Name=Const(Value) in eigene Funktion
+        if FeatureKeyFacade.IsFeatureEnabled(Enum::"Feature Key"::"BET FN Use Primary Key Values As Name") then
+            FriendlyName := ExtractPrimaryKeyValuesAsName(FriendlyName);
 
-        FriendlyName := FileManagement.GetSafeFileName(FriendlyName);
         exit(FriendlyName);
     end;
+
+    /// <summary>
+    /// Extracts only the values from a comma-separated primary key string in the format Name=Const(Value) or Name=Value.
+    /// Returns the values in order, joined by underscores, as a file name safe string.
+    /// Example:
+    ///   Input:  'Belegart=Const(Order), Nr.=Const(106001)'
+    ///   Output: 'Order_106001'
+    ///   Input:  'Belegart=Order, Nr.=106001'
+    ///   Output: 'Order_106001'
+    /// </summary>
+    /// <param name="FriendlyName">The primary key string, e.g. 'Belegart=Const(Order), Nr.=Const(106001)'</param>
+    /// <returns>File name safe string with extracted values</returns>
+    local procedure ExtractPrimaryKeyValuesAsName(FriendlyName: Text): Text
+    var
+        FileManagement: Codeunit "File Management";
+        Parts: List of [Text];
+        Result: Text;
+        I: Integer;
+        Value: Text;
+        EqPos: Integer;
+        OpenPar: Integer;
+        ClosePar: Integer;
+    begin
+        Parts := FriendlyName.Split(',');
+        Result := '';
+        for I := 1 to Parts.Count() do begin
+            Value := Parts.Get(I);
+            EqPos := StrPos(Value, '=');
+            if EqPos > 0 then begin
+                Value := DelStr(Value, 1, EqPos); // Remove everything up to and including =
+                Value := DelChr(Value, ' ', ''); // Remove spaces
+                // If Const(Value) or other parenthesis expression
+                OpenPar := StrPos(Value, '(');
+                ClosePar := StrPos(Value, ')');
+                if (OpenPar > 0) and (ClosePar > OpenPar) then
+                    Value := CopyStr(Value, OpenPar + 1, ClosePar - OpenPar - 1);
+            end else
+                Value := DelChr(Value, ' ', '');
+            if Result = '' then
+                Result := Value
+            else
+                Result := Result + '_' + Value;
+        end;
+        exit(FileManagement.GetSafeFileName(Result));
+    end;
+
 
     internal procedure CreateURI(StorageAccount: Text; StorageContainer: Text; Blob: Text): Text
     var
