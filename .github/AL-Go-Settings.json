@@ -6,6 +6,7 @@
   "runNumberOffset": 200000,
   "installOnlyReferencedApps": true,
   "trackALAlertsInGitHub": true,
+  "generateDependencyArtifact": true,
   "CICDPushBranches": [
     "main",
     "release/*"
@@ -17,7 +18,7 @@
   },
   "deployToFashion-Dev-QA": {
     "EnvironmentName": "Fashion-Dev-QA",
-    "DependencyInstallMode": "ignore",
+    "DependencyInstallMode": "install",
     "ContinuousDeployment": false,
     "Scope": "Dev",
     "SyncMode": "ForceSync",
@@ -28,7 +29,7 @@
   },
   "deployToFashion-Dev": {
     "EnvironmentName": "Fashion-Dev",
-    "DependencyInstallMode": "ignore",
+    "DependencyInstallMode": "install",
     "ContinuousDeployment": false,
     "Scope": "Dev",
     "SyncMode": "ForceSync",
