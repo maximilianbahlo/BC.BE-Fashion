@@ -30,6 +30,11 @@ $global:PARAMS_REPOS = @(
     "https://github.com/BE-terna-OneBC/BC.BE-Fashion.git"
 ) 
 
+# Feature Keys
+$global:PARAMS_FEATURES = @{
+    appSourceCopAnalyzer = $true
+}
+
 ####### 3. Environment Parameters #######
 $global:PARAMS_ARTIFACT = @{
     version            = "27.3" # not needed for NextMinor/NextMajor
