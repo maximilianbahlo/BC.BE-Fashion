@@ -420,16 +420,23 @@ codeunit 5079252 "BET FN Price Mgt"
                             CreatePriceNotificationForDetailLine(PriceMgtDetailLine_LT, NextEntryNo);
 
                             // Create sales prices
-                            UpdatePriceTable(PriceMgtDetailLine_LT, Item, VATPostingSetup, BETFNPriceMgtLine, BETFNFashionSetup."Price Mgt Sales Price List", CustomerPriceGroup);
+                            IsHandled := false;
+                            OnBeforeUpdatePriceTables(PriceMgtDetailLine_LT, Item, VATPostingSetup, BETFNPriceMgtLine, BETFNFashionSetup."Price Mgt Sales Price List", CustomerPriceGroup, PriceManagement_PT, IsHandled);
+                            if not IsHandled then
+                                UpdatePriceTable(PriceMgtDetailLine_LT, Item, VATPostingSetup, BETFNPriceMgtLine, BETFNFashionSetup."Price Mgt Sales Price List", CustomerPriceGroup);
                             DialogMgt_LC.UpdateDialog(10);
                         until PriceMgtDetailLine_LT.Next() = 0;
                         DialogMgt_LC.CloseDialog();
                     end;
+
+                    OnAfterSetStatusReleased(PriceManagement_PT);
                 end;
 
             PriceManagement_PT.Status::Released:
                 Message(AlreadyReleasedMsg, PriceManagement_PT.TableCaption(), PriceManagement_PT."No.");
         end;
+
+        OnAfterReleasePriceManagement(PriceManagement_PT);
     end;
 
     /// <summary>
@@ -2057,6 +2064,21 @@ codeunit 5079252 "BET FN Price Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCreateSalesPriceListHeader(PriceListHeader: Record "Price List Header"; PriceListLine: Record "Price List Line"; VariantCode: Code[10]; BETFNPriceMgtDetailLine: Record "BET FN Price Mgt Detail Line"; BETFNPriceMgtLine: Record "BET FN Price Mgt Line"; Item: Record Item; VATPostingSetup: Record "VAT Posting Setup"; PriceMgtSalesPriceList: Enum "BET FN Item Creation Pr Lt Typ"; CustomerPriceGroup: Record "Customer Price Group"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterSetStatusReleased(var PriceManagement_PT: Record "BET FN Price Mgt Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterReleasePriceManagement(var PriceManagement_PT: Record "BET FN Price Mgt Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeUpdatePriceTables(var PriceMgtDetailLine_LT: Record "BET FN Price Mgt Detail Line"; var Item: Record Item; var VATPostingSetup: Record "VAT Posting Setup"; var BETFNPriceMgtLine: Record "BET FN Price Mgt Line"; PriceMgtSalesPriceList: Enum "BET FN Item Creation Pr Lt Typ"; CustomerPriceGroup: Record "Customer Price Group"; var PriceManagement_PT: Record "BET FN Price Mgt Header"; var IsHandled: Boolean)
     begin
     end;
 }
