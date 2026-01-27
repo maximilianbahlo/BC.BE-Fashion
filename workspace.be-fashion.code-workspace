@@ -61,7 +61,7 @@
 		{
 			"name": "BE-Fashion-Demo",
 			"path": "Source\\BE-Fashion-Demo.app.source"
-		}
+		},
 		{
 			"name": ".AL-Go",
 			"path": ".AL-Go"
@@ -97,5 +97,26 @@
 			// al object wizard / code actions
 			"andrzejzwierzchowski.al-code-outline"
 		]
+	},
+	"launch": {
+		"version": "0.2.0",
+		"configurations": [
+			{
+				"type": "al",
+				"request": "launch",
+				"name": "Cronus27-3",
+				"server": "https://Cronus27-3",
+				"port": 7049,
+				"serverInstance": "BC",
+				"authentication": "Windows",
+				"startupObjectId": 22,
+				"startupObjectType": "Page",
+				"breakOnError": "ExcludeTry",
+				"launchBrowser": true,
+				"schemaUpdateMode": "ForceSync",
+				"tenant": "default"
+			}
+		],
+		"compounds": []
 	}
 }
