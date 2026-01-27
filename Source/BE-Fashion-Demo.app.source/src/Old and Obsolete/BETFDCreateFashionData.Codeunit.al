@@ -24,7 +24,7 @@ codeunit 5594456 "BET FD Create Fashion Data"
     /// </summary>
     local procedure CheckNewSalesPriceFeatureEnabled()
     var
-        FeatureKey: Record "Feature Key";
+        FeatureKey: Record System.Environment.Configuration."Feature Key";
         FeatureManagement: Page "Feature Management";
         FeatureSalesPriceNotEnabledErr: Label 'The function "%1" is not activated. In order to be able to create fashion demo data, you must activate the function on the page "%2".', Comment = '%1 = FeatureKey.ID, %2 = FeatureManagement.Caption';
     begin
