@@ -6,6 +6,9 @@ changelog:
       - internal
       - test
   categories:
+    - title: Release Critical
+      labels: 
+        - release-critical
     - title: New Features
       labels: 
         - feature
@@ -14,9 +17,6 @@ changelog:
         - refactor
         - docu
         - test
-    - title: Release Critical
-      labels: 
-        - release-critical
     - title: Deprecations
       labels: 
         - obsolete
