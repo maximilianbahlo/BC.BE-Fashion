@@ -220,7 +220,19 @@ page 5407735 "BET FN Advc Imp Info Buffer"
                                     GetSourceDocInbound.CreateFromPurchOrder(PurchaseHeader);
                                 end;
 
+                            Database::"Purchase Line":
+                                begin
+                                    PurchaseHeader.Get(PurchaseHeader."Document Type"::Order, Rec."Source No.");
+                                    GetSourceDocInbound.CreateFromPurchOrder(PurchaseHeader);
+                                end;
+
                             Database::"BET FN Advice Header":
+                                begin
+                                    BETFNAdviceHeader.Get(Rec."Source No.");
+                                    BETFNAdviceMgt.CreateWhsReceiptFromAdviceOrder(BETFNAdviceHeader, true);
+                                end;
+
+                            Database::"BET FN Advice Line":
                                 begin
                                     BETFNAdviceHeader.Get(Rec."Source No.");
                                     BETFNAdviceMgt.CreateWhsReceiptFromAdviceOrder(BETFNAdviceHeader, true);
