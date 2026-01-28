@@ -280,6 +280,7 @@ page 5407704 "BET FN Scnp Repack Multi Order"
         PackageCount_G: Integer;
         ShippingStationCode: Code[10];
         ShippingStationVisible: Boolean;
+        IsHandled: Boolean;
         CanceldChooseManPackageErr: Label 'Manual Package Choice aborted';
         ContainerNoErr: Label 'Please, scan Containerno. ';
         ContainerNoLbl: Label 'Container No. %1 scanned', Comment = '%1';
@@ -428,11 +429,17 @@ page 5407704 "BET FN Scnp Repack Multi Order"
                     NewPackageNo_L := MDEMultiPickWhseMgt_GC.RePackContainer(PackageHeader_GT."No.", ShippingUnit_GT.Code, WarehouseShipmentHeader_GT."No.");
                     PackageHeader_GT.Get(NewPackageNo_L);
                     OnAfterGetPackage(PackageHeader_GT, ShippingUnit_GT, WarehouseShipmentHeader_GT);
-                    Clear(ScanpageControlScanning_LP);
-                    ScanpageControlScanning_LP.SetShippingStationCode(ShippingStationCode);
-                    ScanpageControlScanning_LP.SetParameter(WarehouseShipmentHeader_GT."No.", PackageHeader_GT."No.");
-                    ScanpageControlScanning_LP.Run();
+
+                    IsHandled := false;
+                    OnBeforeRunScanpageControlScanning(ShippingStationCode, WarehouseShipmentHeader_GT, PackageHeader_GT, IsHandled);
+                    if not IsHandled then begin
+                        Clear(ScanpageControlScanning_LP);
+                        ScanpageControlScanning_LP.SetShippingStationCode(ShippingStationCode);
+                        ScanpageControlScanning_LP.SetParameter(WarehouseShipmentHeader_GT."No.", PackageHeader_GT."No.");
+                        ScanpageControlScanning_LP.Run();
+                    end;
                     ClearValues(0); //clear all
+
                     Hint_G := StrSubstNo(PackageTypeLbl, ShippingUnit_GT.Code);
                     exit;
                 end else
@@ -772,6 +779,11 @@ page 5407704 "BET FN Scnp Repack Multi Order"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterGetPackage(var PackageHeader_GT: Record "BET FN Package Header"; ShippingUnit_GT: Record "BET FN Shipping Unit"; WarehouseShipmentHeader_GT: Record "Warehouse Shipment Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeRunScanpageControlScanning(ShippingStationCode: Code[10]; WarehouseShipmentHeader_GT: Record "Warehouse Shipment Header"; PackageHeader_GT: Record "BET FN Package Header"; var IsHandled: Boolean)
     begin
     end;
 }
