@@ -64,8 +64,7 @@ pageextension 5407724 "BET FN Phys Invt Rec Lt Ext" extends "Phys. Inventory Rec
 
     trigger OnOpenPage()
     var
-        PhysInvtRecordHeaderFunc_LC: Codeunit "BET FN Phys Invt Rec Hdr Func";
     begin
-        PhysInvtRecordHeaderFunc_LC.ErrorIfUserIsNotWhseEmployee_FN();
+
     end;
 }

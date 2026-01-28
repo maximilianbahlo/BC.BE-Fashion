@@ -563,13 +563,16 @@ table 5407531 "BET FN Physical Inventory Mgt"
         exit(RealSteps);
     end;
 
+    [Obsolete('#47557 Pending removal - Deprecated (will be removed on version 30.3)', '27.3')]
     procedure ErrorIfUserIsNotWhseEmployee()
     var
         WhseEmployee: Record "Warehouse Employee";
         IsHandled_L: Boolean;
         YouMustSetupWHSEmployeeErr: Label 'You must first set up user %1 as a warehouse employee.', Comment = '%1';
     begin
+#pragma warning disable AL0432
         OnBeforeErrorIfUserIsNotWhseEmployee_FN(WhseEmployee, IsHandled_L);
+#pragma warning restore AL0432
         if IsHandled_L then
             exit;
         if UserId() <> '' then begin
@@ -579,6 +582,7 @@ table 5407531 "BET FN Physical Inventory Mgt"
         end;
     end;
 
+    [Obsolete('#47557 Pending removal - Deprecated (will be removed on version 30.3)', '27.3')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeErrorIfUserIsNotWhseEmployee_FN(var WhseEmployee: Record "Warehouse Employee"; var IsHandled: Boolean)
     begin

@@ -81,7 +81,7 @@ page 5407532 "BET FN Physical Invt D Arch"
 
     trigger OnOpenPage()
     begin
-        Rec.ErrorIfUserIsNotWhseEmployee();
+
     end;
 }
 

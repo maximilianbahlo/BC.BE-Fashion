@@ -32,9 +32,7 @@ pageextension 5079251 "BET FN Pstd PhysInvtOrd Lt Ext" extends "Posted Phys. Inv
     }
 
     trigger OnOpenPage()
-    var
-        PstdPhysInvtOrderHdrFunc_LC: Codeunit "BET FN PstdPhysInvtOrdHdr Func";
     begin
-        PstdPhysInvtOrderHdrFunc_LC.ErrorIfUserIsNotWhseEmployee_FN();
+
     end;
 }

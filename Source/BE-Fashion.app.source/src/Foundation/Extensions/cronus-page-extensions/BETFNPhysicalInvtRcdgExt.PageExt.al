@@ -360,7 +360,6 @@ pageextension 5407723 "BET FN Physical Invt Rcdg Ext" extends "Phys. Inventory R
     var
         UserSetup_LT: Record "User Setup";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
-        PhysInvtRecordHeaderFunc_LC: Codeunit "BET FN Phys Invt Rec Hdr Func";
     begin
 #pragma warning disable LC0068 // TODO: - refactor Code in PageExtension
         EnabledScanFactor_G := UserSetup_LT.Get(UserId()); //AND UserSetup_LT."Inv. Change Scan Qty. allowed";
@@ -372,7 +371,6 @@ pageextension 5407723 "BET FN Physical Invt Rcdg Ext" extends "Phys. Inventory R
             UseAssignedColours := true
         else
             UseAssignedColours := false;
-        PhysInvtRecordHeaderFunc_LC.ErrorIfUserIsNotWhseEmployee_FN();
     end;
 
     var

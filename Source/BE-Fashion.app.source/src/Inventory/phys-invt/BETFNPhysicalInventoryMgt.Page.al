@@ -445,8 +445,6 @@ page 5407531 "BET FN Physical Inventory Mgt"
     begin
         GetRecFilters();
         UpdateRecFilters();
-
-        Rec.ErrorIfUserIsNotWhseEmployee();
     end;
 
     var

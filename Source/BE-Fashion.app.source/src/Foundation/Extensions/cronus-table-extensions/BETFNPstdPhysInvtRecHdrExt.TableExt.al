@@ -4,12 +4,6 @@
 /// </summary>
 tableextension 5407681 "BET FN Pstd PhysInvtRecHdr Ext" extends "Pstd. Phys. Invt. Record Hdr"
 {
-    //                                       - FN-Code in COD5079433 ausgelagert
-    //                                                 - FindFirstAllowedRec_FN
-    //                                                 - FindNextAllowedRec_FN
-    //                                                 - ErrorIfUserIsNotWhseEmployee_FN
-    //                                                 - OnBeforeErrorIfUserIsNotWhseEmployee_FN
-
     fields
     {
         field(5079200; "BET FN Posting Date"; Date)

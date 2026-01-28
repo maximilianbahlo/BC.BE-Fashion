@@ -5,9 +5,7 @@
 pageextension 5407732 "BET FN Pstd PhysInvtRec Lt Ext" extends "Posted Phys. Invt. Rec. List"
 {
     trigger OnOpenPage()
-    var
-        PstdPhysInvtRecHdrFc_LC: Codeunit "BET FN PstdPhysInvtRecHdr Func";
     begin
-        PstdPhysInvtRecHdrFc_LC.ErrorIfUserIsNotWhseEmployee_FN();
+
     end;
 }

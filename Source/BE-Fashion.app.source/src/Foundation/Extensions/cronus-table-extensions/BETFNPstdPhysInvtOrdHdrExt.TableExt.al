@@ -4,12 +4,6 @@
 /// </summary>
 tableextension 5079299 "BET FN Pstd PhysInvtOrdHdr Ext" extends "Pstd. Phys. Invt. Order Hdr"
 {
-    //                                       - FN-Code in COD5079433 ausgelagert
-    //                                           - FindFirstAllowedRec_FN
-    //                                           - FindNextAllowedRec_FN
-    //                                           - ErrorIfUserIsNotWhseEmployee_FN
-    //                                           - OnBeforeErrorIfUserIsNotWhseEmployee_FN
-
     fields
     {
         field(5079200; "BET FN Crtd By Phys Invt Mgt"; Boolean)

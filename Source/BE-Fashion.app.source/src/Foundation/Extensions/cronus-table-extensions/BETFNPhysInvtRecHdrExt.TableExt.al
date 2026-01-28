@@ -4,13 +4,6 @@
 /// </summary>
 tableextension 5407871 "BET FN Phys Invt Rec Hdr Ext" extends "Phys. Invt. Record Header"
 {
-    //                                       - FN-Code in COD5079433 ausgelagert
-    //                                               - FindFirstAllowedRec_FN
-    //                                               - FindNextAllowedRec_FN
-    //                                               - ErrorIfUserIsNotWhseEmployee_FN
-    //                                               - GetLastScannInformation_FN
-    //                                       - Funktion OnBeforeErrorIfUserIsNotWhseEmployee_FN aufgrund Nichtverwendung gelöscht
-
     fields
     {
         field(5079200; "BET FN Person Responsible Name"; Text[30])
