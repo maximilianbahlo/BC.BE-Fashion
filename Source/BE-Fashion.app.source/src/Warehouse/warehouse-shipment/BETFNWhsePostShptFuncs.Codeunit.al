@@ -281,6 +281,7 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
         PackageHeader_LT.Reset();
         PackageHeader_LT.SetCurrentKey("Shipment No.");
         PackageHeader_LT.SetRange("Shipment No.", WarehouseShipmentHeader_PT."No.");
+        OnBeforeFindPackageHeadersToArchive(PackageHeader_LT);
         if PackageHeader_LT.FindSet() then
             repeat
                 Clear(PackageHeaderArchiv_LT);
@@ -851,5 +852,9 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
     begin
     end;
 
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFindPackageHeadersToArchive(var PackageHeader: Record "BET FN Package Header")
+    begin
+    end;
 }
 
