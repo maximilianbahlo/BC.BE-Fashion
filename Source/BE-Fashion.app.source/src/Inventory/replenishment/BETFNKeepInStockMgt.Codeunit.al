@@ -1,5 +1,5 @@
 ﻿/// <summary>
-/// [nos]
+/// [replenishment]
 /// Modules: 
 /// </summary>
 codeunit 5079229 "BET FN Keep In Stock Mgt"
@@ -64,6 +64,8 @@ codeunit 5079229 "BET FN Keep In Stock Mgt"
                     KeepinStockQuantities_LT.Validate("Location Code", PurchaseLine_LT."Location Code");
                     KeepinStockQuantities_LT."Starting Date" := PurchaseHeader_PT."Expected Receipt Date";
                     KeepinStockQuantities_LT."Keep in Stock Quantity" := PurchaseLine_LT.Quantity;
+                    KeepinStockQuantities_LT."Source Type" := KeepinStockQuantities_LT."Source Type"::"Purchase Order";
+                    KeepinStockQuantities_LT."Source No." := PurchaseHeader_PT."No.";
 
                     OnBeforeInsertCreateKeepInStockQtyFromPurchOrder(KeepinStockQuantities_LT, PurchaseHeader_PT, PurchaseLine_LT, DoNotDeleteExistingKeepInStockQty_P);
                     KeepinStockQuantities_LT.Insert(true);
@@ -139,6 +141,8 @@ codeunit 5079229 "BET FN Keep In Stock Mgt"
                     KeepinStockQuantities_LT.Validate("Location Code", LocationCode_L);
                     KeepinStockQuantities_LT."Starting Date" := SalesHeader_PT."Shipment Date";
                     KeepinStockQuantities_LT."Keep in Stock Quantity" := SalesLine_LT.Quantity;
+                    KeepinStockQuantities_LT."Source Type" := KeepinStockQuantities_LT."Source Type"::"Sales Order";
+                    KeepinStockQuantities_LT."Source No." := SalesHeader_PT."No.";
 
                     OnBeforeInsertCreateKeepInStockQtyFromSalesOrder(KeepinStockQuantities_LT, SalesHeader_PT, SalesLine_LT, DoNotDeleteExistingKeepInStockQty_P);
                     KeepinStockQuantities_LT.Insert(true);
@@ -273,6 +277,8 @@ codeunit 5079229 "BET FN Keep In Stock Mgt"
                                 KeepinStockQuantities_LT."Variant Code" := ItemVariant_LT.Code;
                                 KeepinStockQuantities_LT."Location Code" := DistributionLinePurchase_LT."Location Code";
                                 KeepinStockQuantities_LT."Starting Date" := StartDate_P;
+                                KeepinStockQuantities_LT."Source Type" := KeepinStockQuantities_LT."Source Type"::"Purchase Distribution";
+                                KeepinStockQuantities_LT."Source No." := DistributionHeaderPurchase_PT."No.";
 
                                 OnBeforeInsertCreateKeepInStockQtyFromDistribPurchase(KeepinStockQuantities_LT, DistributionHeaderPurchase_PT, DistributionLinePurchase_LT, StartDate_P);
                                 KeepinStockQuantities_LT.Insert(true);

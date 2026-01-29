@@ -356,6 +356,7 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         NOSSalesEntryToReplenish_LT: Record "BET FN NOS Sales Ent To Rplnsh";
         ReplenishmentLocations_LT: Record "BET FN Replenishment Locations";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
+        FeatureKey: Codeunit "Feature Key Facade";
         IsHandled: Boolean;
         LocationFilter_L: Text;
         NextLineNo_L: Integer;
@@ -378,7 +379,10 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         IsHandled := false;
         OnBeforeAssignColors_CalcReplenishmentBuffer(ReplenishmentHeader_PT, ReplenishmentLineBuffer_PT, ColoursAssigned_PT, IsHandled);
         if not IsHandled then begin
-            ColoursAssigned_PT.SetRange(NOS, true);
+            if FeatureKey.IsFeatureEnabled(Enum::"Feature Key"::"BET FN Use Active For Replenishment") then
+                ColoursAssigned_PT.SetRange("Active For Replenishment", true)
+            else
+                ColoursAssigned_PT.SetRange(NOS, true);
             ColoursAssigned_PT.SetFilter("Restocking by", '<>%1', ColoursAssigned_PT."Restocking by"::" ");
             ColoursAssigned_PT.SetFilter("NOS Starting Date", '..%1|%2', WorkDate(), 0D);
             ColoursAssigned_PT.SetFilter("NOS Ending Date", '%1..|%2', WorkDate(), 0D);

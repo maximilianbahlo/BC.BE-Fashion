@@ -50,4 +50,10 @@ enumextension 5079220 "BET FN Feature Keys" extends "Feature Key"
         Implementation = "I Register Feature Key" = "UsePrimaryKeyValuesAsName",
             "I Feature Key Data Upgrade" = "No Data Upgrade";
     }
+    value(5079303; "BET FN Use Active For Replenishment")
+    {
+        Caption = 'Use Active For Replenishment';
+        Implementation = "I Register Feature Key" = "Use Active For Replenishment",
+            "I Feature Key Data Upgrade" = "Use Active For Replenishment";
+    }
 }

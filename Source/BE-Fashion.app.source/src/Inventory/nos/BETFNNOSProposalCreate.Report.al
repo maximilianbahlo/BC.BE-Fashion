@@ -190,6 +190,8 @@ report 5079387 "BET FN NOS Proposal Create"
             KeepInStock_LT."Starting Date" := NOSPropHead_PT."Start Date";
             KeepInStock_LT."Ending Date" := NOSPropHead_PT."Ending Date";
             KeepInStock_LT."Keep in Stock Quantity" := Qty_P;
+            KeepInStock_LT."Source Type" := KeepInStock_LT."Source Type"::"NOS Proposal";
+            KeepInStock_LT."Source No." := NOSPropHead_PT."No.";
             KeepInStock_LT.Insert();
         end;
     end;

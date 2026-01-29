@@ -183,6 +183,12 @@ table 5079216 "BET FN Colours Assigned"
         {
             Caption = 'NOS';
             ToolTip = 'Specifies if the Item is a "Never Out of Stock"-Item.';
+
+            trigger OnValidate()
+            begin
+                if NOS then
+                    "Active For Replenishment" := true;
+            end;
         }
         field(35; "NOS Starting Date"; Date)
         {
@@ -207,6 +213,11 @@ table 5079216 "BET FN Colours Assigned"
                 // Fashion NOS
                 ReplenishmentMgt_LC.CheckStartEndDate("NOS Starting Date", "NOS Ending Date");
             end;
+        }
+        field(37; "Active For Replenishment"; Boolean)
+        {
+            Caption = 'Active For Replenishment';
+            ToolTip = 'Specifies whether the colour will be recognized for replenishment.';
         }
         field(50; Picture; Media)
         {
@@ -350,6 +361,7 @@ table 5079216 "BET FN Colours Assigned"
         // Fashion NOS...
         "Restocking by" := Item_GT."BET FN Replenishment By";
         NOS := Item_GT."BET FN NOS";
+        "Active For Replenishment" := NOS;
         "NOS Starting Date" := Item_GT."BET FN NOS Starting Date";
         "NOS Ending Date" := Item_GT."BET FN NOS Ending Date";
     end;
@@ -387,6 +399,15 @@ table 5079216 "BET FN Colours Assigned"
             end;
         end else
             Error(RenameNotAllowedErr);
+    end;
+
+    trigger OnModify()
+    begin
+        if (xRec.NOS <> NOS)
+            and NOS
+            and not "Active For Replenishment"
+        then
+            "Active For Replenishment" := true;
     end;
 
     var

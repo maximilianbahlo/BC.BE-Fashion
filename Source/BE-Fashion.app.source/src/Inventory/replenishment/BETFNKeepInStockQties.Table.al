@@ -1,13 +1,9 @@
 ﻿/// <summary>
-/// [nos]
+/// [replenishment]
 /// Modules: 
 /// </summary>
 table 5079395 "BET FN Keep In Stock Qties"
 {
-    // Fashion NOS
-    // 
-    //                    OnInsert-Trigger überarbeitet
-
     Caption = 'Keep in Stock Quantities';
     DrillDownPageId = "BET FN Keep In Stock Qty Lt";
     LookupPageId = "BET FN Keep In Stock Qty Lt";
@@ -104,6 +100,16 @@ table 5079395 "BET FN Keep In Stock Qties"
         field(59; "Unit of Measure"; Code[10])
         {
             Caption = 'Unit of Measure';
+        }
+        field(60; "Source Type"; Enum "Keep In Stock Source Type")
+        {
+            Caption = 'Source Type';
+            ToolTip = 'Specifies the Source Type of the keep in stock quantity.';
+        }
+        field(61; "Source No."; Code[20])
+        {
+            Caption = 'Source No.';
+            ToolTip = 'Specifies the Source No. of the keep in stock quantity.';
         }
     }
 
