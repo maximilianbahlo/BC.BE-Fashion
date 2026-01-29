@@ -3,7 +3,7 @@
 /// </summary>
 codeunit 5079269 "BET FN DPD Ship. Lbl. EH"
 {
-    Access = Internal;
+    Access = Public;
     Permissions = tabledata "BET FN Package Line" = r,
                       tabledata "Country/Region" = r,
                       tabledata "Item" = r,
