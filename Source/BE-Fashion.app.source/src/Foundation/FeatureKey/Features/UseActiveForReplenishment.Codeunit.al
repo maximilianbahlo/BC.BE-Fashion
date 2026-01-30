@@ -74,14 +74,14 @@ codeunit 5407613 "Use Active For Replenishment" implements "I Register Feature K
     var
         ColoursAssigned: Record "BET FN Colours Assigned";
         TotalCount: Integer;
-        EstimatedSecondsPerRecord: Decimal;
+        EstimatedMillisecondsPerRecord: Integer;
     begin
         ColoursAssigned.Reset();
         ColoursAssigned.SetRange("NOS", true);
         TotalCount := ColoursAssigned.Count();
-        EstimatedSecondsPerRecord := 0.01; // 10 milliseconds per record
+        EstimatedMillisecondsPerRecord := 10; // 10ms per record
 
-        exit(TotalCount * EstimatedSecondsPerRecord * 1000); // Convert to milliseconds
+        exit(TotalCount * EstimatedMillisecondsPerRecord); // Duration in milliseconds
     end;
 
     procedure GetUpgradeDescription(): Text

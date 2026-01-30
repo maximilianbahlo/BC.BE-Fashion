@@ -69,15 +69,15 @@ codeunit 5407568 "Purchasing Blocked" implements "I Register Feature Key", "I Fe
     var
         ItemVariant: Record "Item Variant";
         TotalCount: Integer;
-        EstimatedSecondsPerRecord: Decimal;
+        EstimatedMillisecondsPerRecord: Integer;
     begin
 #pragma warning disable AL0432
         ItemVariant.SetRange("BET FN Blocked For Purchase", true);
 #pragma warning restore AL0432
         TotalCount := ItemVariant.Count();
-        EstimatedSecondsPerRecord := 0.005; // 5ms per record (simple field copy)
+        EstimatedMillisecondsPerRecord := 5; // 5ms per record (simple field copy)
 
-        exit(TotalCount * EstimatedSecondsPerRecord * 1000); // Convert to milliseconds for Duration
+        exit(TotalCount * EstimatedMillisecondsPerRecord); // Duration in milliseconds
     end;
 
     procedure GetUpgradeDescription(): Text

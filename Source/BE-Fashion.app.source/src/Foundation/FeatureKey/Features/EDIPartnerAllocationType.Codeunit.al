@@ -150,7 +150,7 @@ codeunit 5407570 "EDI Partner Allocation Type" implements "I Register Feature Ke
         BETFNEDIPtnrProdGrConvOld: Record "BET FN EDI Ptnr Prod Gr Conv";
 #pragma warning restore AL0432
         TotalCount: Integer;
-        EstimatedSecondsPerRecord: Decimal;
+        EstimatedMillisecondsPerRecord: Integer;
     begin
         BETFNEDIPtnrItemHrchyConvOld.Reset();
         TotalCount := BETFNEDIPtnrItemHrchyConvOld.Count();
@@ -158,9 +158,9 @@ codeunit 5407570 "EDI Partner Allocation Type" implements "I Register Feature Ke
         BETFNEDIPtnrProdGrConvOld.Reset();
         TotalCount += BETFNEDIPtnrProdGrConvOld.Count();
 
-        EstimatedSecondsPerRecord := 0.01; // 10ms per record (enum conversion + insert)
+        EstimatedMillisecondsPerRecord := 10; // 10ms per record (enum conversion + insert)
 
-        exit(TotalCount * EstimatedSecondsPerRecord * 1000); // Convert to milliseconds for Duration
+        exit(TotalCount * EstimatedMillisecondsPerRecord); // Duration in milliseconds
     end;
 
     procedure GetUpgradeDescription(): Text

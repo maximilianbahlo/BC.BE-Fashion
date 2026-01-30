@@ -92,13 +92,13 @@ codeunit 5407566 "EDI ItemConversion FieldLength" implements "I Register Feature
         BETFNEDIItemCategoryConv: Record "BET FN EDI Item Category Conv";
 #pragma warning restore AL0432
         TotalCount: Integer;
-        EstimatedSecondsPerRecord: Decimal;
+        EstimatedMillisecondsPerRecord: Integer;
     begin
         BETFNEDIItemCategoryConv.Reset();
         TotalCount := BETFNEDIItemCategoryConv.Count();
-        EstimatedSecondsPerRecord := 0.01; // 10ms per record (simple copy operation)
+        EstimatedMillisecondsPerRecord := 10; // 10ms per record (simple copy operation)
 
-        exit(TotalCount * EstimatedSecondsPerRecord * 1000); // Convert to milliseconds for Duration
+        exit(TotalCount * EstimatedMillisecondsPerRecord); // Duration in milliseconds
     end;
 
     procedure GetUpgradeDescription(): Text

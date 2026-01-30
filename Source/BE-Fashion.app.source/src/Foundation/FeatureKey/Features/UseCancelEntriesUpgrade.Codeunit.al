@@ -29,10 +29,10 @@ codeunit 5407607 "Use Cancel Entries Upgrade"
         PurchaseLine: Record "Purchase Line";
         PurchaseLineArchive: Record "Purchase Line Archive";
         TotalCount: Integer;
-        EstimatedSecondsPerRecord: Duration;
+        EstimatedMillisecondsPerRecord: Integer;
     begin
         TotalCount := 0;
-        EstimatedSecondsPerRecord := 0.02; // 20ms per record (modify + potential insert)
+        EstimatedMillisecondsPerRecord := 20; // 20ms per record (modify + potential insert)
 
         SalesLine.SetRange("Document Type", SalesLine."Document Type"::Order);
         SalesLine.SetRange(Type, SalesLine.Type::Item);
@@ -50,7 +50,7 @@ codeunit 5407607 "Use Cancel Entries Upgrade"
         PurchaseLineArchive.SetRange(Type, PurchaseLineArchive.Type::Item);
         TotalCount += PurchaseLineArchive.Count();
 
-        exit(TotalCount * EstimatedSecondsPerRecord * 1000); // Convert to milliseconds for Duration
+        exit(TotalCount * EstimatedMillisecondsPerRecord); // Duration in milliseconds
     end;
 
     local procedure BETFNCancelEntryConversion()
