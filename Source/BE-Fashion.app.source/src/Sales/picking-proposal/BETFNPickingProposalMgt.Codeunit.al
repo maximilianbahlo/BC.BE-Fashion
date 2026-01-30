@@ -782,8 +782,18 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         WhseShpmtHeaderFunctions_LC.FillWhseShpmtHeaderFields_FN(WhseShpmtHeader_PT, SalesLine_PT);
         if AssignToUser_P <> '' then
             WhseShpmtHeader_PT.Validate("Assigned User ID", AssignToUser_P);
+        VASHandling(WhseShpmtHeader_PT, SalesLine_PT);
         OnBeforeModifyWhseShpmtHeader(WhseShpmtHeader_PT, SalesLine_PT);
         WhseShpmtHeader_PT.Modify();
+    end;
+
+    local procedure VASHandling(var WhseShpmtHeader_PT: Record "Warehouse Shipment Header"; SalesLine_PT: Record "Sales Line")
+    var
+        SalesHeader: Record "Sales Header";
+        ValueAddedServMgt: Codeunit "BET FN Value Added Serv. Mgt.";
+    begin
+        SalesHeader.Get(SalesLine_PT."Document Type", SalesLine_PT."Document No.");
+        ValueAddedServMgt.VASSalesHeader2WhseShptHeader(SalesHeader, WhseShpmtHeader_PT);
     end;
 
     procedure FindWhseShpmtHeader(var WhseShpmtHeader_PT: Record "Warehouse Shipment Header"; SalesLine_PT: Record "Sales Line"; AllocationDocumentNo_P: Code[20]; FilterAllocationDocNo_P: Boolean; CustomerBlockReasonCode_P: Code[10]): Boolean

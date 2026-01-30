@@ -19,9 +19,14 @@ codeunit 5407868 "BET FN C5763WhsePostShipmentEH"
     local procedure OnBeforeDeleteUpdateWhseShptLine_FN(WhseShptLine: Record "Warehouse Shipment Line"; var DeleteWhseShptLine: Boolean)
     var
         BETFNWhsePostShptFuncs: Codeunit "BET FN Whse Post Shpt Funcs";
+        BETFNValueAddedServMgt: Codeunit "BET FN Value Added Serv. Mgt.";
     begin
         // [warehouse-shipment] Delete warehouse shipment line after posting.
         BETFNWhsePostShptFuncs.SetDeleteWhseShptLine(WhseShptLine, DeleteWhseShptLine);
+
+        if DeleteWhseShptLine then
+            // [value-added-services]
+            BETFNValueAddedServMgt.TraceWhseShptLineOnDelete(WhseShptLine);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Shipment", OnBeforePostUpdateWhseShptLineModify, '', false, false)]

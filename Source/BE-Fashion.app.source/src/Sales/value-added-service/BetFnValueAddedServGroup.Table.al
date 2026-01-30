@@ -13,6 +13,8 @@ table 5594072 "BET FN Value Added Serv. Group"
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
+    Permissions =
+        tabledata "BET FN Value Added Serv.GrLine" = rd;
 
     fields
     {
@@ -40,5 +42,15 @@ table 5594072 "BET FN Value Added Serv. Group"
     fieldgroups
     {
     }
+
+    trigger OnDelete()
+    var
+        ValueAddedServGrLine: Record "BET FN Value Added Serv.GrLine";
+    begin
+        ValueAddedServGrLine.Reset();
+        ValueAddedServGrLine.SetRange("VAS Group Code", Rec."Code");
+        if not ValueAddedServGrLine.IsEmpty() then
+            ValueAddedServGrLine.DeleteAll();
+    end;
 }
 

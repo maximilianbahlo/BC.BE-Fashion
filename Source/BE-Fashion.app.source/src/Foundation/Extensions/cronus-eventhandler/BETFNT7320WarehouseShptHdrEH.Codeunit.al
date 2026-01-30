@@ -56,7 +56,6 @@ codeunit 5407807 "BET FN T7320WarehouseShptHdrEH"
     local procedure OnAfterDelete(var Rec: Record "Warehouse Shipment Header"; RunTrigger: Boolean)
     var
         PrepaymentFNMgt_LC: Codeunit "BET FN Prepayment Fashion Mgt";
-        BETFNValueAddedServMgt_LC: Codeunit "BET FN Value Added Serv. Mgt.";
         WhseShpmtHeaderFunctions_LC: Codeunit "BET FN Whse Shpt Hdr Funcs";
     begin
         if RunTrigger and (not Rec.IsTemporary) then begin
@@ -69,9 +68,6 @@ codeunit 5407807 "BET FN T7320WarehouseShptHdrEH"
 
             // [pmde] Delete warehouse activity headers.
             WhseShpmtHeaderFunctions_LC.DeleteWarehouseActivityHeaders(Rec);
-
-            // [value-added-services]
-            BETFNValueAddedServMgt_LC.TraceWhseShptHeaderOnDelete(Rec);
         end;
     end;
 
@@ -92,6 +88,23 @@ codeunit 5407807 "BET FN T7320WarehouseShptHdrEH"
         WhseShpmtHeaderFunctions_LC: Codeunit "BET FN Whse Shpt Hdr Funcs";
     begin
         WhseShpmtHeaderFunctions_LC.OnAfterValidatePickingType_FN(Rec, xRec, CurrFieldNo);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Warehouse Shipment Header", OnBeforeWhseShptLineDelete, '', false, false)]
+    local procedure OnBeforeWhseShptLineDelete(var WarehouseShipmentLine: Record "Warehouse Shipment Line")
+    var
+        BETFNValueAddedServMgt: Codeunit "BET FN Value Added Serv. Mgt.";
+    begin
+        // [value-added-services]
+        BETFNValueAddedServMgt.TraceWhseShptLineOnDelete(WarehouseShipmentLine);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Warehouse Shipment Header", OnAfterDeleteRelatedLines, '', false, false)]
+    local procedure OnAfterDeleteRelatedLines(var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; xWarehouseShipmentHeader: Record "Warehouse Shipment Header")
+    var
+        BETFNValueAddedServMgt: Codeunit "BET FN Value Added Serv. Mgt.";
+    begin
+        BETFNValueAddedServMgt.TraceWhseShptHeaderOnDelete(WarehouseShipmentHeader);
     end;
 }
 
