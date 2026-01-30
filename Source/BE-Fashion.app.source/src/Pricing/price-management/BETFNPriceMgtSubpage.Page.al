@@ -209,6 +209,7 @@ page 5079253 "BET FN Price Mgt Subpage"
                 begin
                     Clear(PriceMgtMatrix_LP);
                     PriceMgtMatrix_LP.CallCalcFunction(Rec);
+                    Commit(); // Commit is required here so that the calculated data is persisted in the "BET FN Price Mgt Matrix" page when it is opened modally.
                     PriceMgtMatrix_LP.RunModal();
                     CurrPage.Update(false);
                 end;
