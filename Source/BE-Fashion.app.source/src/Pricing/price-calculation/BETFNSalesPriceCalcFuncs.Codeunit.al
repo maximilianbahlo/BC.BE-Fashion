@@ -119,6 +119,7 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
         CustomerPriceGroup: Record "Customer Price Group";
         Item: Record Item;
         VATPostingSetup: Record "VAT Posting Setup";
+        IsHandled: Boolean;
     begin
         SalesLine."Sell-to Customer No." := CustomerCode;
         SalesLine."Customer Price Group" := CustomerPriceGroupCode;
@@ -151,8 +152,20 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
                 SalesLine."VAT Bus. Posting Group" := CustomerPriceGroup."VAT Bus. Posting Gr. (Price)";
             end;
 
-        if VATPostingSetup.Get(SalesLine."VAT Bus. Posting Group", SalesLine."VAT Prod. Posting Group") then
+        if VATPostingSetup.Get(SalesLine."VAT Bus. Posting Group", SalesLine."VAT Prod. Posting Group") then begin
             SalesLine."VAT %" := VATPostingSetup."VAT %";
+
+            IsHandled := false;
+            OnFillSalesLineOnBeforeCheckVATCalcType(SalesLine, VATPostingSetup, IsHandled);
+            if not IsHandled then
+                case VATPostingSetup."VAT Calculation Type" of
+                    VATPostingSetup."VAT Calculation Type"::"Reverse Charge VAT",
+                       VATPostingSetup."VAT Calculation Type"::"Sales Tax":
+                        SalesLine."VAT %" := 0; // set VAT % to 0 for these calculation types according to standard behavior
+                    VATPostingSetup."VAT Calculation Type"::"Full VAT":
+                        ; // nothing to do, VAT % is already set
+                end;
+        end;
 
         // über CopyValuesFromSalesLineToBuffer() werden die Felder gefüllt, die im Cronus aus dem Sales Header gefüllt werden (hier nicht vorhanden)
     end;
@@ -466,6 +479,11 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterGetGrossSalesPriceForLocation_OnBeforeExit(var SalesLine: Record "Sales Line"; LocationCode: Code[10]; var Price: Decimal)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnFillSalesLineOnBeforeCheckVATCalcType(var SalesLine: Record "Sales Line"; VATPostingSetup: Record "VAT Posting Setup"; var IsHandled: Boolean)
     begin
     end;
 }
