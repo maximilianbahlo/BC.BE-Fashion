@@ -1399,16 +1399,27 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
     end;
 
     local procedure CreateNewLabelPrintJobHeader(var LabelPrintJobHeader_PT: Record "BET FN Label Print Job Header"; var LabelPrintJobHeader2_PT: Record "BET FN Label Print Job Header"; var LabelTypeCode_P: Code[10]; LabelTypeCode2_P: Code[10]): Boolean
+    var
+        IsHandled: Boolean;
+        Result: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeCreateNewLabelPrintJobHeader(LabelPrintJobHeader_PT, LabelPrintJobHeader2_PT, LabelTypeCode_P, LabelTypeCode2_P, IsHandled, Result);
+        if IsHandled then
+            exit(Result);
+
         LabelPrintJobHeader_PT.Reset();
         LabelPrintJobHeader_PT.SetRange("Label Type", LabelTypeCode2_P);
         if LabelPrintJobHeader_PT.FindFirst() then begin
             LabelPrintJobHeader2_PT.Get(LabelPrintJobHeader_PT."No.");
-            exit(false);
+            Result := false;
         end else begin
             LabelTypeCode_P := LabelTypeCode2_P;
-            exit(true);
+            Result := true;
         end;
+
+        OnAfterCreateNewLabelPrintJobHeader(LabelPrintJobHeader_PT, LabelPrintJobHeader2_PT, LabelTypeCode_P, LabelTypeCode2_P, Result);
+        exit(Result);
     end;
 
     local procedure SetTrackingFromReservationEntry(LabelPrintJobHeader_PT: Record "BET FN Label Print Job Header"; LabelPrintJobLine_PT: Record "BET FN Label Print Job Line"; SourceType_P: Integer; SourceSubtype_P: Integer; SourceID_P: Code[20]; SourceRefNo_P: Integer; ItemNo_P: Code[20]; VariantCode_P: Code[10]; LocationCode_P: Code[10]; Positive_P: Boolean)
@@ -2023,6 +2034,16 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeFindSetPurchaseLines(var PurchaseHeader: Record "Purchase Header"; var PurchaseLine: Record "Purchase Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateNewLabelPrintJobHeader(var LabelPrintJobHeader_PT: Record "BET FN Label Print Job Header"; var LabelPrintJobHeader2_PT: Record "BET FN Label Print Job Header"; var LabelTypeCode_P: Code[10]; LabelTypeCode2_P: Code[10]; var IsHandled: Boolean; var Result: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCreateNewLabelPrintJobHeader(var LabelPrintJobHeader_PT: Record "BET FN Label Print Job Header"; var LabelPrintJobHeader2_PT: Record "BET FN Label Print Job Header"; var LabelTypeCode_P: Code[10]; var LabelTypeCode2_P: Code[10]; var Result: Boolean)
     begin
     end;
 
