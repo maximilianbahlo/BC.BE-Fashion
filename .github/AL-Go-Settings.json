@@ -18,7 +18,7 @@
   },
   "deployToFashion-Dev-QA": {
     "EnvironmentName": "Fashion-Dev-QA",
-    "DependencyInstallMode": "install",
+    "DependencyInstallMode": "upgrade",
     "ContinuousDeployment": false,
     "Scope": "Dev",
     "SyncMode": "ForceSync",
@@ -29,7 +29,7 @@
   },
   "deployToFashion-Dev": {
     "EnvironmentName": "Fashion-Dev",
-    "DependencyInstallMode": "install",
+    "DependencyInstallMode": "upgrade",
     "ContinuousDeployment": false,
     "Scope": "Dev",
     "SyncMode": "ForceSync",
