@@ -9,8 +9,12 @@
 
     procedure CheckWarehouseSetupForLocation(Location: Record Location)
     var
-
+        IsHandled: Boolean;
     begin
+        OnBeforeCheckWarehouseSetupForLocation(Location, IsHandled);
+        if IsHandled then
+            exit;
+
         if Location."BET FN IC Drop Shipping" then begin
             Location.TestField("Require Receive", false);
             if not Location."BET FN Prepay. per Whse. Shpt." then
@@ -229,6 +233,11 @@
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckLocation(LocationCode: Code[10]; xLocationCode: Code[10]; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckWarehouseSetupForLocation(Location: Record Location; var IsHandled: Boolean)
     begin
     end;
 }
