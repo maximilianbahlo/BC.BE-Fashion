@@ -1775,7 +1775,7 @@ page 5407509 "BET FN Scanpage Control Scng"
             end else begin
                 Clear(WhsePostShipment);
                 BETFNWhsePostShptFlags.SetCreateInvoice(true);
-                BETFNWhsePostShptFlags.SetPrintDocuments(false);
+                BETFNWhsePostShptFlags.SetPrintDocuments(true);
                 this.OnDirectShipmentPostingOnBeforeWhsePostShipRun(PackageHeader_LT, WhseShptLine_LT, WhsePostShipment);
                 WhsePostShipment.SetSuppressCommit(true);
                 Clear(BETFNC5763WhsePostShipManEH);
