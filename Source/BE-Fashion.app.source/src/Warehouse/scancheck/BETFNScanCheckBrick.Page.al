@@ -39,6 +39,9 @@ page 5407685 "BET FN Scan Check Brick"
                         // end;
                     end;
                 }
+                usercontrol(BETFNSoundHandler; "BET ADD SoundHandler")
+                {
+                }
                 usercontrol(BETFNScanField; "BET ADD ScanField")
                 {
 
@@ -50,34 +53,8 @@ page 5407685 "BET FN Scan Check Brick"
                     end;
 
                     trigger OnValidate(Value: Text)
-                    var
-                        ScanCheckLine: Record "BET FN Scan Check Line";
-                        TempBETFNScanCheckLine: Record "BET FN Scan Check Line" temporary;
-                        ScanCheckMgt: Codeunit "BET FN Scan Check Mgt";
-                        BETFNWhseRcptFrMgt: Codeunit "BET FN Whse. Rcpt. Fr. Mgt.";
-                        IsHandled: Boolean;
-                        Barcode: Code[20];
-                        LineNo: Integer;
                     begin
-                        OnBeforeScan(Rec, Value, Cancel_G, LineView_G, IsHandled);
-                        if IsHandled then
-                            exit;
-
-                        Barcode := CopyStr(Value, 1, 20);
-
-                        Clear(ScanCheckMgt);
-                        LineNo := ScanCheckMgt.ControlScan(Barcode, Cancel_G, Qty_G, ScanCheckHeader_GT);
-                        if LineView_G = LineView_G::SKU then begin
-                            if ScanCheckLine.Get(Rec."Document No.", LineNo) then
-                                Rec := ScanCheckLine;
-                            BETFNWhseRcptFrMgt.UpdateScanLinesFromWhseRcptPackage(Rec, TempBETFNScanCheckLine);
-                        end;
-
-                        OnAfterScan(Rec, Value, Cancel_G, LineView_G, LineNo, IsHandled);
-
-                        Cancel_G := false;
-                        CurrPage.Update(false);
-                        CurrPage.BETFNScanField.Focus();
+                        ValidateScanField(Value);
                     end;
                 }
                 field(Cancel_G; Cancel_G)
@@ -660,6 +637,7 @@ page 5407685 "BET FN Scan Check Brick"
 
     protected var
         ScanCheckHeader_GT: Record "BET FN Scan Check Header";
+        BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
         Qty_G: Decimal;
 
     var
@@ -700,6 +678,63 @@ page 5407685 "BET FN Scan Check Brick"
         StyleItemDescField_G: Text;
         StyleNormalField_G: Text;
         StyleQtyField_G: Text;
+
+    /// <summary>
+    /// Validates the ScanField controladdin.
+    /// </summary>
+    /// <param name="Value">The new value of the ScanField.</param>
+    local procedure ValidateScanField(Value: Text)
+    var
+
+        ScanCheckLine: Record "BET FN Scan Check Line";
+        TempBETFNScanCheckLine: Record "BET FN Scan Check Line" temporary;
+        BETFNScanCheckRunner: Codeunit "BET FN Scan Check Runner";
+        BETFNWhseRcptFrMgt: Codeunit "BET FN Whse. Rcpt. Fr. Mgt.";
+        IsHandled: Boolean;
+        Barcode: Code[20];
+        LineNo: Integer;
+    begin
+        OnBeforeScan(Rec, Value, Cancel_G, LineView_G, IsHandled);
+        if IsHandled then
+            exit;
+
+        Barcode := CopyStr(Value, 1, 20);
+
+        BETFNScanCheckRunner.SetParameters(Barcode, Cancel_G, Qty_G, ScanCheckHeader_GT);
+        if not BETFNScanCheckRunner.Run() then
+            PlaySound(Enum::"BET ADD AudioType"::ErrorScan, GetLastErrorText())
+        else
+            PlaySound(Enum::"BET ADD AudioType"::Success, '');
+
+        LineNo := BETFNScanCheckRunner.GetLineNo();
+        if LineView_G = LineView_G::SKU then begin
+            if ScanCheckLine.Get(Rec."Document No.", LineNo) then
+                Rec := ScanCheckLine;
+            BETFNWhseRcptFrMgt.UpdateScanLinesFromWhseRcptPackage(Rec, TempBETFNScanCheckLine);
+        end;
+
+        OnAfterScan(Rec, Value, Cancel_G, LineView_G, LineNo, IsHandled);
+
+        Cancel_G := false;
+        CurrPage.Update(false);
+        CurrPage.BETFNScanField.Focus();
+    end;
+
+    /// <summary>
+    /// Play sound and show user message on Scan Check Brick Page
+    /// </summary>
+    /// <param name="BETADDAudioType">Audio Type</param>
+    /// <param name="Message">Message Text</param>
+    local procedure PlaySound(BETADDAudioType: Enum "BET ADD AudioType"; Message: Text)
+    begin
+        if BETFNMDEGeneralMgt.PlaySound() then begin
+            CurrPage.BETFNSoundHandler.Play(BETADDAudioType);
+            Sleep(50); // Sound vollständig abspielen
+        end;
+
+        if Message <> '' then
+            BETFNMDEGeneralMgt.ShowErrorText(Message);
+    end;
 
     local procedure FilterLines(LineType_P: Option Tree,Item,Colour,Variant,SKU; Update_P: Boolean)
     begin
