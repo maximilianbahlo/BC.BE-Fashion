@@ -363,6 +363,10 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                             Cancel_G := false;
                     end;
                 }
+                usercontrol("BET FN SoundHandler"; "BET ADD SoundHandler")
+                {
+                    ApplicationArea = All;
+                }
                 usercontrol("BET FN ScanField"; "BET ADD ScanField")
                 {
                     ApplicationArea = All;
@@ -376,35 +380,8 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                     end;
 
                     trigger OnValidate(Value: Text)
-                    var
-                        BETFNBarcodeScanMgt: Codeunit "BET FN Barcode Scan Mgt";
-                        BETFNSalesHeaderFunctions: Codeunit "BET FN Sales Header Functions";
-                        Barcode: Code[20];
                     begin
-                        if OpenMatrix_G then
-                            Cancel_G := false;
-
-                        Rec.Modify(true);
-                        Barcode := CopyStr(Value, 1, MaxStrLen(Barcode));
-
-                        BETFNBarcodeScanMgt.SetOpenMatrix(OpenMatrix_G);
-                        BETFNBarcodeScanMgt.InsertSalesLineFromScanfield(Barcode, Rec, Cancel_G, '');
-
-                        // InsertSalesLinesFromScanfield clears Barcode at the end -> Reassign Value for now
-                        Barcode := CopyStr(Value, 1, MaxStrLen(Barcode));
-
-                        BETFNSalesHeaderFunctions.GetLastScanInformation(Rec, Barcode,
-                                                  LastScanItemNo_G,
-                                                  LastScanItemDescription_G,
-                                                  LastScanSize_G,
-                                                  LastScanColour_G,
-                                                  LastScanColourText_G,
-                                                  LastEAN_G,
-                                                  QtyScannedLastSKU_G,
-                                                  QtyTotalScanned_G);
-
-                        Cancel_G := false;
-                        CurrPage.Update(false);
+                        ValidateScanField(Value);
                     end;
                 }
                 field("BET FN Cancel"; Cancel_G)
@@ -1126,6 +1103,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
+        BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
         Cancel_G: Boolean;
         OpenMatrix_G: Boolean;
         UseAssignedColours: Boolean;
@@ -1205,5 +1183,58 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
 #pragma warning disable LC0068 // TODO: - refactor Code in PageExtension        
         ReceivingAddressFieldsEditable := BETFNSalesChannel.Get(Rec."BET FN Sales Channel Code") and BETFNSalesChannel."Use Receiving Address";
 #pragma warning restore LC0068 // TODO: - refactor Code in PageExtension
+    end;
+
+    /// <summary>
+    /// Validates the ScanField controladdin.
+    /// </summary>
+    /// <param name="Value">The new value of the ScanField.</param>
+    local procedure ValidateScanField(Value: Text)
+    var
+        BETFNSalesHeaderFunctions: Codeunit "BET FN Sales Header Functions";
+        Barcode: Code[20];
+        ErrorText: Text;
+    begin
+        if OpenMatrix_G then
+            Cancel_G := false;
+
+        Barcode := CopyStr(Value, 1, MaxStrLen(Barcode));
+
+        if not BETFNSalesHeaderFunctions.HandleScanFieldValidate(Barcode, Rec, Cancel_G, OpenMatrix_G, ErrorText) then
+            PlaySound(Enum::"BET ADD AudioType"::ErrorScan, GetLastErrorText())
+        else
+            PlaySound(Enum::"BET ADD AudioType"::Success, '');
+
+        // InsertSalesLinesFromScanfield clears Barcode at the end -> Reassign Value for now
+        Barcode := CopyStr(Value, 1, MaxStrLen(Barcode));
+
+        BETFNSalesHeaderFunctions.GetLastScanInformation(Rec, Barcode,
+                                  LastScanItemNo_G,
+                                  LastScanItemDescription_G,
+                                  LastScanSize_G,
+                                  LastScanColour_G,
+                                  LastScanColourText_G,
+                                  LastEAN_G,
+                                  QtyScannedLastSKU_G,
+                                  QtyTotalScanned_G);
+
+        Cancel_G := false;
+        CurrPage.Update(false);
+    end;
+
+    /// <summary>
+    /// Play sound and show user message on Sales Order Page
+    /// </summary>
+    /// <param name="BETADDAudioType">Audio Type</param>
+    /// <param name="Message">Message Text</param>
+    local procedure PlaySound(BETADDAudioType: Enum "BET ADD AudioType"; Message: Text)
+    begin
+        if BETFNMDEGeneralMgt.PlaySound() then begin
+            CurrPage."BET FN SoundHandler".Play(BETADDAudioType);
+            Sleep(50); // Sound vollständig abspielen
+        end;
+
+        if Message <> '' then
+            BETFNMDEGeneralMgt.ShowErrorText(Message);
     end;
 }

@@ -1272,6 +1272,29 @@ codeunit 5079400 "BET FN Sales Header Functions"
         end;
     end;
 
+    /// <summary>
+    /// Handle scan field validation for sales order - returns success/error without throwing errors
+    /// </summary>
+    /// <param name="Barcode">The scanned barcode value</param>
+    /// <param name="SalesHeader">VAR Sales Header record</param>
+    /// <param name="Cancel">Cancel flag</param>
+    /// <param name="OpenMatrix">Open matrix flag</param>
+    /// <param name="ErrorText">VAR Error text if operation failed</param>
+    /// <returns>True if successful, False if error occurred</returns>
+    procedure HandleScanFieldValidate(Barcode: Code[20]; var SalesHeader: Record "Sales Header"; Cancel: Boolean; OpenMatrix: Boolean; var ErrorText: Text): Boolean
+    var
+        BETFNInsertSalesLineRunner: Codeunit "BET FN Insert SalesLine Runner";
+    begin
+        BETFNInsertSalesLineRunner.SetParameters(Barcode, SalesHeader, Cancel, OpenMatrix);
+
+        if not BETFNInsertSalesLineRunner.Run() then begin
+            ErrorText := GetLastErrorText();
+            exit(false);
+        end;
+
+        exit(true);
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnBeforeValidateShipmentDate(var SalesHeader: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header"; CurrFieldNo_P: Integer; var IsHandled: Boolean)
     begin

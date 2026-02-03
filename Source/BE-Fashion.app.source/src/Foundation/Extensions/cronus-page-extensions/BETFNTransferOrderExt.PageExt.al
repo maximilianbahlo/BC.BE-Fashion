@@ -101,6 +101,10 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
             group("BET FN Item")
             {
                 Caption = 'Item';
+                usercontrol(BETFNSoundHandler; "BET ADD SoundHandler")
+                {
+                    ApplicationArea = All;
+                }
                 usercontrol(BETFNScanField; "BET ADD ScanField")
                 {
                     ApplicationArea = All;
@@ -112,37 +116,8 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
                     end;
 
                     trigger OnValidate(Value: Text)
-                    var
-                        TransferLine_LT: Record "Transfer Line";
-                        BarcodeScanMgt_LC: Codeunit "BET FN Barcode Scan Mgt";
-                        TransferHeaderFunctions_LC: Codeunit "BET FN Transfer Header Funcs";
-                        Barcode_L: Code[20];
                     begin
-                        if Value = '' then
-                            exit;
-                        Clear(TransferLine_LT);
-
-                        Rec.Modify(true);
-                        Barcode_L := CopyStr(Value, 1, MaxStrLen(Barcode_L));
-
-                        BarcodeScanMgt_LC.InsertTransLineFromScanfield(Barcode_L, Rec, Cancel_G);
-
-                        Barcode_L := CopyStr(Value, 1, MaxStrLen(Barcode_L));
-
-                        TransferHeaderFunctions_LC.GetLastScannInformation(Rec, Barcode_L,
-                                                   LastScanItemNo_G,
-                                                   LastScanItemDescription_G,
-                                                   LastScanSize_G,
-                                                   LastScanColour_G,
-                                                   LastScanColourText_G,
-                                                   LastEAN_G,
-                                                   QtyScannedLastSKU_G,
-                                                   QtyTotalScanned_G);
-
-                        Cancel_G := false;
-                        CurrPage.Update(false);
-                        CurrPage.TransferLines.Page.BETFNFindLastRecord();
-                        CurrPage.BETFNScanField.Focus();
+                        ValidateScanField(Value);
                     end;
                 }
                 field("BET FN Cancel"; Cancel_G)
@@ -419,6 +394,7 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         BETFNIntercompanySetup: Record "BET FN Intercompany Setup";
         BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
+        BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
         ShowTransferCompanyFields: Boolean;
         Cancel_G: Boolean;
         RejectItemRequestTransferOrderVisible: Boolean;
@@ -462,6 +438,63 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
     end;
 
     #endregion [item-request]
+
+    /// <summary>
+    /// Validates the ScanField controladdin.
+    /// </summary>
+    /// <param name="Value">The new value of the ScanField.</param>
+    local procedure ValidateScanField(Value: Text)
+    var
+        TransferLine_LT: Record "Transfer Line";
+        BETFNInsertTransLineRunner: Codeunit "BET FN Insert TransLine Runner";
+        TransferHeaderFunctions_LC: Codeunit "BET FN Transfer Header Funcs";
+        Barcode_L: Code[20];
+    begin
+        if Value = '' then
+            exit;
+        Clear(TransferLine_LT);
+
+        Barcode_L := CopyStr(Value, 1, MaxStrLen(Barcode_L));
+
+        BETFNInsertTransLineRunner.SetParameters(Barcode_L, Rec, Cancel_G);
+        if not BETFNInsertTransLineRunner.Run() then
+            PlaySound(Enum::"BET ADD AudioType"::ErrorScan, GetLastErrorText())
+        else
+            PlaySound(Enum::"BET ADD AudioType"::Success, '');
+
+        Barcode_L := CopyStr(Value, 1, MaxStrLen(Barcode_L));
+
+        TransferHeaderFunctions_LC.GetLastScannInformation(Rec, Barcode_L,
+                                           LastScanItemNo_G,
+                                           LastScanItemDescription_G,
+                                           LastScanSize_G,
+                                           LastScanColour_G,
+                                           LastScanColourText_G,
+                                           LastEAN_G,
+                                           QtyScannedLastSKU_G,
+                                           QtyTotalScanned_G);
+
+        Cancel_G := false;
+        CurrPage.Update(false);
+        CurrPage.TransferLines.Page.BETFNFindLastRecord();
+        CurrPage.BETFNScanField.Focus();
+    end;
+
+    /// <summary>
+    /// Play sound and show user message on Transfer Order Page
+    /// </summary>
+    /// <param name="BETADDAudioType">Audio Type</param>
+    /// <param name="Message">Message Text</param>
+    local procedure PlaySound(BETADDAudioType: Enum "BET ADD AudioType"; Message: Text)
+    begin
+        if BETFNMDEGeneralMgt.PlaySound() then begin
+            CurrPage.BETFNSoundHandler.Play(BETADDAudioType);
+            Sleep(50); // Sound vollständig abspielen
+        end;
+
+        if Message <> '' then
+            BETFNMDEGeneralMgt.ShowErrorText(Message);
+    end;
 
     local procedure SetGlobals()
     var

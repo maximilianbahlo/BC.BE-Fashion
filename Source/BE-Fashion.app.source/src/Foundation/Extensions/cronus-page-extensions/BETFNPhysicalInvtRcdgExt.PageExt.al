@@ -108,6 +108,10 @@ pageextension 5407723 "BET FN Physical Invt Rcdg Ext" extends "Phys. Inventory R
             group("BET FN Item Scan")
             {
                 Caption = 'Item Scan';
+                usercontrol(BETFNSoundHandler; "BET ADD SoundHandler")
+                {
+                    ApplicationArea = All;
+                }
                 usercontrol(BETFNScanField; "BET ADD ScanField")
                 {
                     ApplicationArea = All;
@@ -122,42 +126,8 @@ pageextension 5407723 "BET FN Physical Invt Rcdg Ext" extends "Phys. Inventory R
                     end;
 
                     trigger OnValidate(Value: Text)
-                    var
-                        BarcodeScanMgt_LC: Codeunit "BET FN Barcode Scan Mgt";
-                        PhysInvtRecordHeaderFunc_LC: Codeunit "BET FN Phys Invt Rec Hdr Func";
-                        Barcode_L: Code[20];
                     begin
-                        if Value = '' then
-                            exit;
-
-                        Clear(LastScanItemNo_G);
-                        Clear(LastScanItemDescription_G);
-                        Clear(LastScanSize_G);
-                        Clear(LastScanColour_G);
-                        Clear(LastScanColourText_G);
-                        Clear(LastEAN_G);
-
-                        Rec.Modify(true);
-
-                        Barcode_L := CopyStr(Value, 1, 20);
-                        Barcode_G := Barcode_L;
-                        BarcodeScanMgt_LC.InsertEANFromBarcodeToINVRecording(Barcode_L, Rec, Cancel_G, '', Factor_G);
-                        PhysInvtRecordHeaderFunc_LC.GetLastScannInformation_FN(Rec, Barcode_G,
-                                                LastScanItemNo_G,
-                                                LastScanItemDescription_G,
-                                                LastScanSize_G,
-                                                LastScanColour_G,
-                                                LastScanColourText_G,
-                                                LastEAN_G,
-                                                QtyScannedLastSKU_G,
-                                                QtyTotalScanned_G);
-
-                        Clear(Barcode_G);
-                        Cancel_G := false;
-
-                        Rec.Modify();
-                        CurrPage.Update(false);
-                        CurrPage.BETFNScanField.Focus();
+                        ValidateScanField(Value);
                     end;
                 }
                 field("BET FN Cancel"; Cancel_G)
@@ -375,6 +345,7 @@ pageextension 5407723 "BET FN Physical Invt Rcdg Ext" extends "Phys. Inventory R
 
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
         Cancel_G: Boolean;
         EnabledScanFactor_G: Boolean;
         UseAssignedColours: Boolean;
@@ -388,4 +359,66 @@ pageextension 5407723 "BET FN Physical Invt Rcdg Ext" extends "Phys. Inventory R
         Factor_G: Integer;
         LastScanColourText_G: Text[50];
         LastScanItemDescription_G: Text[50];
+
+    /// <summary>
+    /// Validates the ScanField controladdin.
+    /// </summary>
+    /// <param name="Value">The new value of the ScanField.</param>
+    local procedure ValidateScanField(Value: Text)
+    var
+        BETFNInsertPhysInvtRecLineRunner: Codeunit "BET FN Insert PhysInvt Runner";
+        PhysInvtRecordHeaderFunc_LC: Codeunit "BET FN Phys Invt Rec Hdr Func";
+        Barcode_L: Code[20];
+    begin
+        if Value = '' then
+            exit;
+
+        Clear(LastScanItemNo_G);
+        Clear(LastScanItemDescription_G);
+        Clear(LastScanSize_G);
+        Clear(LastScanColour_G);
+        Clear(LastScanColourText_G);
+        Clear(LastEAN_G);
+
+        Barcode_L := CopyStr(Value, 1, 20);
+        Barcode_G := Barcode_L;
+
+        BETFNInsertPhysInvtRecLineRunner.SetParameters(Barcode_L, Rec, Cancel_G, '', Factor_G);
+        if not BETFNInsertPhysInvtRecLineRunner.Run() then
+            PlaySound(Enum::"BET ADD AudioType"::ErrorScan, GetLastErrorText())
+        else
+            PlaySound(Enum::"BET ADD AudioType"::Success, '');
+
+        PhysInvtRecordHeaderFunc_LC.GetLastScannInformation_FN(Rec, Barcode_G,
+                                        LastScanItemNo_G,
+                                        LastScanItemDescription_G,
+                                        LastScanSize_G,
+                                        LastScanColour_G,
+                                        LastScanColourText_G,
+                                        LastEAN_G,
+                                        QtyScannedLastSKU_G,
+                                        QtyTotalScanned_G);
+
+        Clear(Barcode_G);
+        Cancel_G := false;
+
+        CurrPage.Update(false);
+        CurrPage.BETFNScanField.Focus();
+    end;
+
+    /// <summary>
+    /// Play sound and show user message on Physical Inventory Recording Page
+    /// </summary>
+    /// <param name="BETADDAudioType">Audio Type</param>
+    /// <param name="Message">Message Text</param>
+    local procedure PlaySound(BETADDAudioType: Enum "BET ADD AudioType"; Message: Text)
+    begin
+        if BETFNMDEGeneralMgt.PlaySound() then begin
+            CurrPage.BETFNSoundHandler.Play(BETADDAudioType);
+            Sleep(50); // Sound vollständig abspielen
+        end;
+
+        if Message <> '' then
+            BETFNMDEGeneralMgt.ShowErrorText(Message);
+    end;
 }
