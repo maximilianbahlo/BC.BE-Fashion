@@ -6,7 +6,7 @@ codeunit 5407605 "Feature Key OnUpgrade"
     Access = Internal;
     Subtype = Upgrade;
 
-    Permissions = tableData "Feature Key" = rimd;
+    Permissions = tabledata "Feature Key" = rimd;
 
     trigger OnValidateUpgradePerDatabase()
     var
