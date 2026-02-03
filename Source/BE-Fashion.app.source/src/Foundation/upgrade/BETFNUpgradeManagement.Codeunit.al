@@ -96,7 +96,7 @@
                               tabledata "Item" = rm,
                               tabledata "Item Category" = rm,
                               tabledata "Item Journal Line" = rm,
-                              tabledata "Item Ledger Entry" = r,
+                              tabledata "Item Ledger Entry" = rm,
                               tabledata "Item Reference" = r,
                               tabledata "Item Variant" = rm,
                               tabledata "Purchase Line" = rm,
