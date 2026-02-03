@@ -1768,7 +1768,7 @@ page 5407509 "BET FN Scanpage Control Scng"
                 // FN Warehouse Shipment Posting
                 Clear(WhsePostShipmentFN_LC);
                 WhsePostShipmentFN_LC.BETFNSetCreateInvoice(true);
-                WhsePostShipmentFN_LC.SetPrint(false);
+                WhsePostShipmentFN_LC.SetPrint(true);
                 this.OnDirectShipmentPosting_OnBeforeWhsePostShipFNRun(PackageHeader_LT, WhseShptLine_LT, WhsePostShipmentFN_LC);
                 WhsePostShipmentFN_LC.Run(WhseShptLine_LT);
                 WhsePostShipmentFN_LC.GetResultMessage();
