@@ -10,7 +10,7 @@ page 5079447 "BET FN Calendar"
     InsertAllowed = false;
     PageType = ListPlus;
     SourceTable = "Company Information";
-    UsageCategory = Tasks;
+    UsageCategory = None;
     Extensible = true;
     Permissions = tabledata "Salesperson/Purchaser" = r;
     ObsoleteState = Pending;

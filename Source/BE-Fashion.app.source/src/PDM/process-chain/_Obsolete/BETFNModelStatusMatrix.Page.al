@@ -11,7 +11,7 @@ page 5138690 "BET FN Model Status Matrix"
     InsertAllowed = false;
     PageType = Worksheet;
     SourceTable = "BET FN Model Proc Tmplt Ln";
-    UsageCategory = ReportsAndAnalysis;
+    UsageCategory = None;
     Extensible = true;
     Permissions = tabledata "BET FN Collection Header" = r,
                       tabledata "BET FN Model Procedure Line" = r,

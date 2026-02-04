@@ -8,7 +8,7 @@ page 5138685 "BET FN Model Procedure Tasks"
     Caption = 'Model Procedur Taks';
     PageType = List;
     SourceTable = "BET FN Model Procedure Tasks";
-    UsageCategory = Lists;
+    UsageCategory = None;
     Extensible = true;
     ObsoleteState = Pending;
     ObsoleteReason = '#37157 Removed to Page Process Chain Task';

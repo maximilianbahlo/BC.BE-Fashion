@@ -9,7 +9,7 @@ page 5079439 "BET FN Employees To Do List"
     PageType = Worksheet;
     SaveValues = true;
     SourceTable = "Salesperson/Purchaser";
-    UsageCategory = Tasks;
+    UsageCategory = None;
     Extensible = true;
     Permissions = tabledata "BET FN Model Procedure Line" = r,
                       tabledata "Date" = r,

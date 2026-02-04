@@ -5,7 +5,7 @@
 page 5232649 "BET FN Process Chain List"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'Process Chains';
     CardPageId = "BET FN Process Chain";
     Editable = false;
