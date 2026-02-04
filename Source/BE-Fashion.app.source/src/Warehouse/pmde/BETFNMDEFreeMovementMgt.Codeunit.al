@@ -182,7 +182,7 @@ codeunit 5407669 "BET FN MDE Free Movement Mgt"
     /// <returns>Put Box Label</returns>
     procedure GetPutBoxLabelFreeTake(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary): Text
     var
-        ScanBarcodeOrSourceBinLbl: Label 'Scan Barcode or Source Bin';
+        ScanBarcodeOrSourceBinLbl: Label 'Scan GTIN or Source Bin';
     begin
         case true of
             TempBETFNMDEProcess."Location Code" = '':
