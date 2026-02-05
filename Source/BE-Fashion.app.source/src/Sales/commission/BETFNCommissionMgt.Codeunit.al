@@ -1999,16 +1999,36 @@ codeunit 5079326 "BET FN Commission Mgt"
         DocumentCommissionLine_LT: Record "BET FN Document Commission Ln";
         TempDocumentCommissionLine_LTT: Record "BET FN Document Commission Ln" temporary;
         DocCommissionLineBuffer_LC: Codeunit "BET FN Document Comm Ln Buf";
+        IsHandled: Boolean;
     begin
         // rewrite commission lines for sales line from single instance codeunit with global buffer
         DocCommissionLineBuffer_LC.GetDocComLinesFromBuffer(TempDocumentCommissionLine_LTT, OldSalesLine_PT);
         TempDocumentCommissionLine_LTT.Reset();
         if TempDocumentCommissionLine_LTT.FindSet() then
             repeat
-                // create new line from buffer
-                DocumentCommissionLine_LT := TempDocumentCommissionLine_LTT;
-                DocumentCommissionLine_LT."Document Line No." := NewSalesLine_PT."Line No.";
-                DocumentCommissionLine_LT.Insert();
+                // in some cases the line might already exist
+                // I get it - the initial idea was to save the lines temporarily right before deleting them to recreate them thereafter
+                // so the plan was to restore the lines after the recreation was done
+                // but - in some cases the lines are created when fields are validated or the sales line is modified 
+                // so we should be aware and check if the line already exists
+                // BUT we could run into some issues when the stored line has different values than meanwhile created one
+                // to have a possibility I will implement an event here - please subscribe to this event to decide for yourself which values you like
+                if not DocumentCommissionLine_LT.Get(TempDocumentCommissionLine_LTT.Type,
+                                                         TempDocumentCommissionLine_LTT."Document Type",
+                                                         TempDocumentCommissionLine_LTT."Document No.",
+                                                         NewSalesLine_PT."Line No.",
+                                                         TempDocumentCommissionLine_LTT."Agent No.") then begin
+
+                    IsHandled := false;
+                    OnBufferDocumentCommissionLineWasNotThere(TempDocumentCommissionLine_LTT, OldSalesLine_PT, NewSalesLine_PT, IsHandled);
+                    if not IsHandled then begin
+                        // create new line from buffer
+                        DocumentCommissionLine_LT := TempDocumentCommissionLine_LTT;
+                        DocumentCommissionLine_LT."Document Line No." := NewSalesLine_PT."Line No.";
+                        DocumentCommissionLine_LT.Insert();
+                    end;
+                end else
+                    OnBufferDocumentCommissionLineIsAlreadyThere(DocumentCommissionLine_LT, TempDocumentCommissionLine_LTT, OldSalesLine_PT, NewSalesLine_PT);
             until TempDocumentCommissionLine_LTT.Next() = 0;
     end;
 
@@ -2202,6 +2222,16 @@ codeunit 5079326 "BET FN Commission Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCreateSalesCommissionLinesFromModify(var SalesLine: Record "Sales Line"; RunTrigger: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBufferDocumentCommissionLineWasNotThere(var TempDocumentCommissionLine: Record "BET FN Document Commission Ln" temporary; OldSalesLine: Record "Sales Line"; NewSalesLine: Record "Sales Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBufferDocumentCommissionLineIsAlreadyThere(DocumentCommissionLine: Record "BET FN Document Commission Ln"; var TempDocumentCommissionLine: Record "BET FN Document Commission Ln" temporary; OldSalesLine: Record "Sales Line"; NewSalesLine: Record "Sales Line")
     begin
     end;
 }
