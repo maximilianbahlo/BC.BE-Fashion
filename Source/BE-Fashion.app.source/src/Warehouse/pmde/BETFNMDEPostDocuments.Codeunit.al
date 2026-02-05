@@ -710,6 +710,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
         BETFNMDEPickWhseMgt: Codeunit "BET FN MDE Pick Whse Mgt";
         IsHandled: Boolean;
         BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value";
+        WrongBinErr: Label 'Scanned bin %1 is not the expected bin for picking. Please scan the correct bin %2.', Comment = '%1: Scanned bin (Input), %2: Expected bin (Field ''Next Bin Code For Pick'')';
         ErrorText: Text;
     begin
         OnBeforeProcessInputPicking(BETFNMDEProcess, IsHandled);
@@ -731,6 +732,8 @@ codeunit 5407671 "BET FN MDE Post Documents"
         case BETFNMDEScannedValue of
             BETFNMDEScannedValue::Bin:
                 begin
+                    if (BETFNMDEProcess."Scan Input" <> BETFNMDEProcess."Next Bin Code For Pick") then
+                        Error(WrongBinErr, BETFNMDEProcess."Scan Input", BETFNMDEProcess."Next Bin Code For Pick");
                     if not Bin.Get(BETFNMDEProcess."Location Code", BETFNMDEProcess."Scan Input") then begin
                         //Regalnr.
                         Clear(Item);
@@ -826,6 +829,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
         SystemErr: Label 'System error';
         WrongBarcodeErr: Label 'Wrong barcode.';
         WrongContErr: Label 'Wrong container no. scanned.';
+        WrongBinErr: Label 'Scanned bin %1 is not the expected bin for picking. Please scan the correct bin %2.', Comment = '%1: Scanned bin (Input), %2: Expected bin (Field ''Next Bin Code For Pick'')';
     begin
         IsHandled := false;
         OnBeforeProcessInputMultiPicking(BETFNMDEProcess, IsHandled, ExitValue);
@@ -844,6 +848,8 @@ codeunit 5407671 "BET FN MDE Post Documents"
 
         //1. BIn
         if Bin.Get(BETFNMDEProcess."Location Code", BETFNMDEProcess."Scan Input") then begin
+            if (BETFNMDEProcess."Scan Input" <> BETFNMDEProcess."Next Bin Code For Pick") then
+                Error(WrongBinErr, BETFNMDEProcess."Scan Input", BETFNMDEProcess."Next Bin Code For Pick");
             BETFNMDEProcess."Bin Code" := Bin.Code;
             BETFNMDEProcess."Container No." := '';
             BETFNMDEProcess.Barcode := '';
@@ -951,6 +957,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
         MissingContNoErr: Label 'Please scan container no.';
         MissingGTINErr: Label 'Please scan GTIN first.';
         MissingQtyErr: Label 'Please insert quantity.';
+        WrongBinErr: Label 'Scanned bin %1 is not the expected bin for picking. Please scan the correct bin %2.', Comment = '%1: Scanned bin (Input), %2: Expected bin (Field ''Next Bin Code For Pick'')';
         ErrorText: Text;
     begin
         //Behälter könnte entfallen, da es für solche Wagen nur ein Behälter existiert
@@ -989,6 +996,8 @@ codeunit 5407671 "BET FN MDE Post Documents"
 
         //2. BIn
         if Bin.Get(BETFNMDEProcess."Location Code", BETFNMDEProcess."Scan Input") then begin
+            if (BETFNMDEProcess."Scan Input" <> BETFNMDEProcess."Next Bin Code For Pick") then
+                Error(WrongBinErr, BETFNMDEProcess."Scan Input", BETFNMDEProcess."Next Bin Code For Pick");
             if BETFNMDEProcess."Container No." = '' then
                 Error(MissingContNoErr);
             BETFNMDEProcess."Bin Code" := Bin.Code;
