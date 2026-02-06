@@ -632,84 +632,84 @@ codeunit 5240962 "Create Colour"
     begin
         Clear(BETFNColourGlobal);
         CreateStatisticColours(BETFNStatisticColourGlobal, Format(ColourModule.GetNoColourLbl()), ColourModule.GetNoColourLbl());
-        exit(BETFNColourGlobal.Code);
+        exit(BETFNColourGlobal."Statistic Colour Code");
     end;
 
     procedure CreateStatisticColourWhite(): Code[10]
     begin
         Clear(BETFNColourGlobal);
         CreateStatisticColours(BETFNStatisticColourGlobal, ColourModule.GetZeroZeroTok(), ColourModule.GetWhiteLbl());
-        exit(BETFNColourGlobal.Code);
+        exit(BETFNColourGlobal."Statistic Colour Code");
     end;
 
     procedure CreateStatisticColourGold(): Code[10]
     begin
         Clear(BETFNColourGlobal);
         CreateStatisticColours(BETFNStatisticColourGlobal, ColourModule.GetOneZeroTok(), ColourModule.GetGoldLbl());
-        exit(BETFNColourGlobal.Code);
+        exit(BETFNColourGlobal."Statistic Colour Code");
     end;
 
     procedure CreateStatisticColourOrange(): Code[10]
     begin
         Clear(BETFNColourGlobal);
         CreateStatisticColours(BETFNStatisticColourGlobal, ColourModule.GetOneFiveTok(), ColourModule.GetOrangeLbl());
-        exit(BETFNColourGlobal.Code);
+        exit(BETFNColourGlobal."Statistic Colour Code");
     end;
 
     procedure CreateStatisticColourRed(): Code[10]
     begin
         Clear(BETFNColourGlobal);
         CreateStatisticColours(BETFNStatisticColourGlobal, ColourModule.GetTwoZeroTok(), ColourModule.GetRedLbl());
-        exit(BETFNColourGlobal.Code);
+        exit(BETFNColourGlobal."Statistic Colour Code");
     end;
 
     procedure CreateStatisticColourLilac(): Code[10]
     begin
         Clear(BETFNColourGlobal);
         CreateStatisticColours(BETFNStatisticColourGlobal, ColourModule.GetThreeZeroTok(), ColourModule.GetLilacLbl());
-        exit(BETFNColourGlobal.Code);
+        exit(BETFNColourGlobal."Statistic Colour Code");
     end;
 
     procedure CreateStatisticColourBlue(): Code[10]
     begin
         Clear(BETFNColourGlobal);
         CreateStatisticColours(BETFNStatisticColourGlobal, ColourModule.GetFourZeroTok(), ColourModule.GetBlueLbl());
-        exit(BETFNColourGlobal.Code);
+        exit(BETFNColourGlobal."Statistic Colour Code");
     end;
 
     procedure CreateStatisticColourGreen(): Code[10]
     begin
         Clear(BETFNColourGlobal);
         CreateStatisticColours(BETFNStatisticColourGlobal, ColourModule.GetFiveZeroTok(), ColourModule.GetGreenLbl());
-        exit(BETFNColourGlobal.Code);
+        exit(BETFNColourGlobal."Statistic Colour Code");
     end;
 
     procedure CreateStatisticColourBrown(): Code[10]
     begin
         Clear(BETFNColourGlobal);
         CreateStatisticColours(BETFNStatisticColourGlobal, ColourModule.GetSixZeroTok(), ColourModule.GetBrownLbl());
-        exit(BETFNColourGlobal.Code);
+        exit(BETFNColourGlobal."Statistic Colour Code");
     end;
 
     procedure CreateStatisticColourGray(): Code[10]
     begin
         Clear(BETFNColourGlobal);
         CreateStatisticColours(BETFNStatisticColourGlobal, ColourModule.GetSevenZeroTok(), ColourModule.GetGrayLbl());
-        exit(BETFNColourGlobal.Code);
+        exit(BETFNColourGlobal."Statistic Colour Code");
     end;
 
     procedure CreateStatisticColourBeige(): Code[10]
     begin
         Clear(BETFNColourGlobal);
         CreateStatisticColours(BETFNStatisticColourGlobal, ColourModule.GetEightZeroTok(), ColourModule.GetBeigeLbl());
-        exit(BETFNColourGlobal.Code);
+        exit(BETFNColourGlobal."Statistic Colour Code");
     end;
 
     procedure CreateStatisticColourBlack(): Code[10]
     begin
         Clear(BETFNColourGlobal);
         CreateStatisticColours(BETFNStatisticColourGlobal, ColourModule.GetNineZeroTok(), ColourModule.GetBlackLbl());
-        exit(BETFNColourGlobal.Code);
+        exit(BETFNColourGlobal."Statistic Colour Code");
     end;
 
     //Create Colour Assigned
@@ -3850,7 +3850,7 @@ codeunit 5240962 "Create Colour"
         BETFNColoursAssigned.Insert(true);
     end;
 
-    procedure CreateStatisticColours(var BETFNStatisticColour: Record "BET FN Statistic Colour"; ColourCode: Code[10]; ColourDescription: Text[30])
+    procedure CreateStatisticColours(var BETFNStatisticColour: Record "BET FN Statistic Colour"; ColourCode: Code[35]; ColourDescription: Text[30])
     begin
         if BETFNStatisticColour.Get(ColourCode) then
             exit;

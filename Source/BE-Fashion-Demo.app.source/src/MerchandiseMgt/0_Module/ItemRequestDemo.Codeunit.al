@@ -1,5 +1,6 @@
 namespace BeTerna.Fashion.Demo.MerchandiseMgt;
 using BeTerna.Fashion.Demo.Inventory;
+using BeTerna.Fashion.Demo.Tool;
 
 codeunit 5240886 "Item Request Demo" implements "Fashion Demo Data Module"
 {
@@ -11,7 +12,9 @@ codeunit 5240886 "Item Request Demo" implements "Fashion Demo Data Module"
     var
         BETFNItemRequestSetup: Record "BET FN Item Request Setup";
         CreateMerchandiseNoSeries: Codeunit "Create Merchandise No Series";
+        DemoToolHelper: Codeunit "Demo Tool Helper";
     begin
+        DemoToolHelper.ValidateGlobalLanguage();
         if not BETFNItemRequestSetup.Get() then begin
             BETFNItemRequestSetup.Init();
             BETFNItemRequestSetup.Insert();

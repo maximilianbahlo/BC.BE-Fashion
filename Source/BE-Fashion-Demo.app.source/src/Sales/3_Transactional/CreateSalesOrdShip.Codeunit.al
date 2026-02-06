@@ -37,7 +37,7 @@ codeunit 5240952 "Create Sales Ord & Ship"
         WarehouseActivityHeaderGlobal: Record "Warehouse Activity Header";
 
         // Codeunit variables
-        BETFNLibUtility: Codeunit "BET FN Lib. Utility";
+        LibraryUtility: Codeunit "Library - Utility";
         WhseActivityRegister: Codeunit "Whse.-Activity-Register";
         WMSManagement: Codeunit "WMS Management";
         BETFNWarehousePostShpt: Codeunit "BET FN Warehouse Post Shpt";
@@ -128,7 +128,7 @@ codeunit 5240952 "Create Sales Ord & Ship"
         SalesLineGlobal."Document Type" := SalesHeader."Document Type";
         SalesLineGlobal."Document No." := SalesHeader."No.";
         RecordRef.GetTable(SalesLineGlobal);
-        SalesLineGlobal."Line No." := BETFNLibUtility.GetNewLineNo(RecordRef, SalesLineGlobal.FieldNo("Line No."));
+        SalesLineGlobal."Line No." := LibraryUtility.GetNewLineNo(RecordRef, SalesLineGlobal.FieldNo("Line No."));
         SalesLineGlobal.Validate(Type, SalesLineGlobal.Type::Item);
         SalesLineGlobal.Validate("No.", ItemNo);
         SalesLineGlobal.Validate("Variant Code", VariantCode);
@@ -214,7 +214,7 @@ codeunit 5240952 "Create Sales Ord & Ship"
     local procedure CreateShippingAgent(var ShippingAgent: Record "Shipping Agent")
     begin
         ShippingAgent.Init();
-        ShippingAgent.Validate(Code, BETFNLibUtility.GenerateRandomCode(ShippingAgent.FieldNo(Code), Database::"Shipping Agent"));
+        ShippingAgent.Validate(Code, LibraryUtility.GenerateRandomCode(ShippingAgent.FieldNo(Code), Database::"Shipping Agent"));
         ShippingAgent."BET FN Resource No" := LabelMgmt.GetFreightLbl();
         ShippingAgent.Insert(true);
     end;

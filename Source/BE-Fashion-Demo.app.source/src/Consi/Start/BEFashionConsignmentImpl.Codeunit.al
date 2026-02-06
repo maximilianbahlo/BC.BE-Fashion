@@ -27,7 +27,10 @@ codeunit 5594482 "BE-Fashion Consignment Impl" implements "Contoso Demo Data Mod
     end;
 
     procedure CreateSetupData()
+    var
+        DemoToolHelper: Codeunit "Demo Tool Helper";
     begin
+        DemoToolHelper.ValidateGlobalLanguage();
     end;
 
     procedure CreateMasterData()

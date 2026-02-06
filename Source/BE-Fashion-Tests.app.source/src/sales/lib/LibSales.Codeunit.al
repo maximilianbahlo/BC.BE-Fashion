@@ -1,7 +1,8 @@
-namespace BeTerna.Sales.Test;
+namespace BeTerna.Fashion.Test.Sales;
 
 using Microsoft.Sales.Pricing;
 using Microsoft.Finance.VAT.Setup;
+using BeTerna.Fashion.Test.Inventory;
 
 codeunit 92071 "Lib Sales"
 {

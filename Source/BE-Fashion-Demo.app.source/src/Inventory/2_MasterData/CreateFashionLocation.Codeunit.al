@@ -45,7 +45,7 @@ codeunit 5594425 "Create Fashion Location"
         LabelMgmt: Codeunit "Inventory Label Mgmt";
         AddressLabels: Codeunit "All Address Labels";
         ItemModule: Codeunit "Inventory Label Items";
-        BETFNLibUtility: Codeunit "BET FN Lib. Utility";
+        LibraryUtility: Codeunit "Library - Utility";
         ContactLabels: Codeunit "Contact Labels";
         CountryRegionModule: Codeunit "Country/Region";
         PricingLabels: Codeunit "Pricing Labels";
@@ -520,7 +520,7 @@ codeunit 5594425 "Create Fashion Location"
         Zone.Init();
 
         if ZoneCode = '' then
-            Zone.Code := BETFNLibUtility.GenerateRandomCode(Zone.FieldNo(Code), Database::Zone)
+            Zone.Code := LibraryUtility.GenerateRandomCode(Zone.FieldNo(Code), Database::Zone)
         else
             Zone.Code := ZoneCode;
         Zone."Location Code" := LocationCode;
@@ -591,7 +591,7 @@ codeunit 5594425 "Create Fashion Location"
         Bin.Init();
         Bin."Location Code" := LocationCode;
         if BinCode = '' then
-            BinCode := BETFNLibUtility.GenerateRandomCode(Bin.FieldNo(Code), Database::Bin);
+            BinCode := LibraryUtility.GenerateRandomCode(Bin.FieldNo(Code), Database::Bin);
         Bin.Code := BinCode;
         Bin.Validate("Zone Code", ZoneCode);
         Bin.Validate("Bin Type Code", BinTypeCode);
@@ -620,7 +620,7 @@ codeunit 5594425 "Create Fashion Location"
         Clear(PutAwayTemplateHeader);
         PutAwayTemplateHeader.Init();
 
-        PutAwayTemplateHeader.Code := BETFNLibUtility.GenerateRandomCode(PutAwayTemplateHeader.FieldNo(Code), Database::"Put-away Template Header");
+        PutAwayTemplateHeader.Code := LibraryUtility.GenerateRandomCode(PutAwayTemplateHeader.FieldNo(Code), Database::"Put-away Template Header");
         PutAwayTemplateHeader.Description := PutAwayTemplateHeader.Code;
         PutAwayTemplateHeader.Insert(true);
     end;
@@ -637,7 +637,7 @@ codeunit 5594425 "Create Fashion Location"
         PutAwayTemplateLine."Line No." := 10000;
         PutAwayTemplateLine.SetRange("Put-away Template Code", PutAwayTemplateHeader.Code);
         if PutAwayTemplateLine.FindLast() then
-            PutAwayTemplateLine."Line No." := BETFNLibUtility.GetNewLineNo(RecordRef, PutAwayTemplateLine.FieldNo("Line No."))
+            PutAwayTemplateLine."Line No." := LibraryUtility.GetNewLineNo(RecordRef, PutAwayTemplateLine.FieldNo("Line No."))
         else
             PutAwayTemplateLine."Line No." := 10000;
         PutAwayTemplateLine.Validate("Find Fixed Bin", FindFixedBin);

@@ -14,7 +14,7 @@ codeunit 5240898 "Create Core No Series"
         NoSeriesLine: Record "No. Series Line";
         NoSeriesGlobal: Record "No. Series";
         BETFNFashionSetup: Record "BET FN Fashion Setup";
-        BETFNLibUtility: Codeunit "BET FN Lib. Utility";
+        LibraryUtility: Codeunit "Library - Utility";
         NoSeriesLbl: Codeunit "No Series Labels";
 
     trigger OnRun()
@@ -32,7 +32,7 @@ codeunit 5240898 "Create Core No Series"
             NoSeries.Validate("Default Nos.", DefaultNos);
             NoSeries.Validate("Manual Nos.", ManualNos);
             NoSeries.Insert(true);
-            BETFNLibUtility.CreateNoSeriesLine(NoSeriesLine, NoSeries.Code, StartingNo, EndingNo);
+            LibraryUtility.CreateNoSeriesLine(NoSeriesLine, NoSeries.Code, StartingNo, EndingNo);
         end;
     end;
 

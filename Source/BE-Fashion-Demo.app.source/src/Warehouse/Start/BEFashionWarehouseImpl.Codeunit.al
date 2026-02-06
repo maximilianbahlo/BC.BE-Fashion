@@ -28,7 +28,9 @@ codeunit 5240960 "BE-Fashion Warehouse Impl" implements "Contoso Demo Data Modul
     var
         FashionWarehouseSetup: Codeunit "Fashion Warehouse Demo Setup";
         CreateWarehouseNoSeries: Codeunit "Create Warehouse No Series";
+        DemoToolHelper: Codeunit "Demo Tool Helper";
     begin
+        DemoToolHelper.ValidateGlobalLanguage();
         FashionWarehouseSetup.Run();
         CreateWarehouseNoSeries.Run();
     end;

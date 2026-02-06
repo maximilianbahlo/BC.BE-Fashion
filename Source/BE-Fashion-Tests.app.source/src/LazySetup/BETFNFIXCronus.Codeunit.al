@@ -1,3 +1,6 @@
+namespace BeTerna.Fashion.Test.LazySetup;
+
+using Microsoft.Finance.GeneralLedger.Account;
 codeunit 92079 "BET FN FIX Cronus"
 {
     Access = Internal;

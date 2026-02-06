@@ -1,16 +1,19 @@
 namespace BeTerna.Fashion.Demo.MerchandiseMgt;
 
 using BeTerna.Fashion.Demo.Inventory;
+using BeTerna.Fashion.Demo.Tool;
 
-codeunit 5240887 "Storemanager Demo"
+codeunit 5240887 "Storemanager Demo" implements "Fashion Demo Data Module"
 {
     Access = Internal;
     Permissions =
         tabledata "BET FN Mob Storemanager Setup" = RIMD;
 
     procedure CreateSetupData()
+    var
+        DemoToolHelper: Codeunit "Demo Tool Helper";
     begin
-
+        DemoToolHelper.ValidateGlobalLanguage();
     end;
 
     procedure CreateMasterData()

@@ -9,6 +9,6 @@ codeunit 5240913 "On Install"
     var
         DefaultSetupCreation: Codeunit "Default Setup Creation";
     begin
-        DefaultSetupCreation.CreateDefaultSetup();
+        DefaultSetupCreation.CreateDefaultDemoDataSetup();
     end;
 }

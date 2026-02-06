@@ -31,7 +31,7 @@ codeunit 5240896 "Create Consignment Item"
 
         ReleaseSalesDocumentGlobal: Codeunit "Release Sales Document";
         SalesPostGlobal: Codeunit "Sales-Post";
-        BETFNLibUtility: Codeunit "BET FN Lib. Utility";
+        LibraryUtility: Codeunit "Library - Utility";
         InventoryItems: Codeunit "Create Fashion Item";
         InventoryLocation: Codeunit "Create Fashion Location";
         InventorySeason: Codeunit "Create Season";
@@ -97,7 +97,7 @@ codeunit 5240896 "Create Consignment Item"
         SalesLineGlobal.Validate("Document Type", SalesHeader."Document Type");
         SalesLineGlobal.Validate("Document No.", SalesHeader."No.");
         RecordRef.GetTable(SalesLineGlobal);
-        SalesLineGlobal.Validate("Line No.", BETFNLibUtility.GetNewLineNo(RecordRef, SalesLineGlobal.FieldNo("Line No.")));
+        SalesLineGlobal.Validate("Line No.", LibraryUtility.GetNewLineNo(RecordRef, SalesLineGlobal.FieldNo("Line No.")));
         SalesLineGlobal.Validate(Type, SalesLineGlobal.Type::Item);
         SalesLineGlobal.Validate("No.", ItemNo);
         SalesLineGlobal.Validate("Unit of Measure Code", ItemGlobal."Base Unit of Measure");

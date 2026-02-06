@@ -1,4 +1,4 @@
-namespace BeTerna.Fashion.Inventory.Lib;
+namespace BeTerna.Fashion.Test.Inventory;
 
 using BeTerna.Fashion.Inventory.Lot.Document;
 using Microsoft.Inventory.Item;

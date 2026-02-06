@@ -28,7 +28,7 @@ codeunit 5240924 "Create Ressources"
     procedure CreateFreightResource(): Code[20]
     begin
         Clear(ResourceGlobal);
-        CreateResource(ResourceGlobal, LabelMgmt.GetResourceFreightTok(), LabelMgmt.GetFreightLbl(), ResourceGlobal.Type::Person, UnitOfMeasureModule.CreatePieceUnitOfMeasure(), 0, LabelMgmt.GetHandelLbl(), LabelMgmt.GetMwstTok());
+        CreateResource(ResourceGlobal, LabelMgmt.GetResourceFreightTok(), LabelMgmt.GetFreightLbl(), ResourceGlobal.Type::Person, UnitOfMeasureModule.CreatePieceUnitOfMeasure(), 0, LabelMgmt.GetHandelLbl(), LabelMgmt.GetVAT19Tok());
         exit(ResourceGlobal."No.");
     end;
 

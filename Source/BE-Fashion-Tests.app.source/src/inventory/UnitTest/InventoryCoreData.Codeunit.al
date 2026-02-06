@@ -1,11 +1,13 @@
-namespace BeTerna.Fashion.Inventory.Test;
+namespace BeTerna.Fashion.Test.Inventory;
 using Microsoft.Inventory.Item;
+using BeTerna.Fashion.Test.LazySetup;
 
 
 codeunit 92111 "Inventory Core Data"
 {
     Subtype = Test;
     TestPermissions = Disabled;
+    TestType = UnitTest;
     Access = Internal;
 
     var

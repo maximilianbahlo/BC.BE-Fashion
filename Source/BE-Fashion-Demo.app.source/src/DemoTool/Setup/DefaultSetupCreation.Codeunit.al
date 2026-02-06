@@ -1,11 +1,13 @@
 namespace BeTerna.Fashion.Demo.Tool;
+using Microsoft.Inventory.Location;
 
 codeunit 5240912 "Default Setup Creation"
 {
     Access = Internal;
     Permissions =
         tabledata "Fashion Demo Data Setup" = RiM;
-    procedure CreateDefaultSetup()
+
+    procedure CreateDefaultDemoDataSetup()
     var
         FashionDemoDataSetup: Record "Fashion Demo Data Setup";
     begin
@@ -16,5 +18,28 @@ codeunit 5240912 "Default Setup Creation"
 
         FashionDemoDataSetup.Validate("Data Creation Type", FashionDemoDataSetup."Data Creation Type"::Minimal);
         FashionDemoDataSetup.Modify(true);
+    end;
+
+    procedure CreateFashionContosoCompatibility()
+    begin
+        UnitCostNotNesessaryForCronousLocations();
+    end;
+
+    local procedure UnitCostNotNesessaryForCronousLocations()
+    var
+        Location: Record Location;
+        DemoToolHelper: Codeunit "Demo Tool Helper";
+        MicrosoftLocations: List of [Code[10]];
+        LocationCode: Code[10];
+    begin
+        MicrosoftLocations := DemoToolHelper.GetCronousLocationCodes();
+
+        foreach LocationCode in MicrosoftLocations do begin
+            if not Location.Get(LocationCode) then
+                continue;
+
+            Location.Validate("BET FN No Check Unit Cost Nec", true);
+            Location.Modify(true);
+        end;
     end;
 }

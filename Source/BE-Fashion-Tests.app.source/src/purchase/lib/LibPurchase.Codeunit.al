@@ -1,7 +1,8 @@
-namespace BeTerna.Purchase.Test;
+namespace BeTerna.Fashion.Test.Purchase;
 
 using Microsoft.Purchases.Vendor;
 using Microsoft.Finance.VAT.Setup;
+using BeTerna.Fashion.Test.Inventory;
 
 codeunit 92095 "Lib Purchase"
 {

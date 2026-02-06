@@ -152,6 +152,7 @@ codeunit 5240920 "Create Inventory No Series"
         VATProdPostingGroup: Record "VAT Product Posting Group";
         VATPostingSetup: Record "VAT Posting Setup";
     begin
+        Clear(VATBusPostingGroup);
         if not VATBusPostingGroup.Get('EXPORT') then begin
             VATBusPostingGroup.Init();
             VATBusPostingGroup.Code := 'EXPORT';

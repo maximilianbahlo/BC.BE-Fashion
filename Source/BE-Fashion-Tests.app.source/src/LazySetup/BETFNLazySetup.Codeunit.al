@@ -1,3 +1,6 @@
+namespace BeTerna.Fashion.Test.LazySetup;
+
+using BEterna.Core.FeatureKey;
 codeunit 92074 "BET FN Lazy Setup"
 {
     Access = Internal;

@@ -2,6 +2,7 @@ namespace BeTerna.Fashion.Demo.Finance;
 using Microsoft.Finance.GeneralLedger.Account;
 using Microsoft.Finance.GeneralLedger.Setup;
 using BeTerna.Fashion.Demo.Inventory;
+using Microsoft.Finance.VAT.Setup;
 
 codeunit 5240916 "Create GL Accounts"
 {
@@ -19,12 +20,62 @@ codeunit 5240916 "Create GL Accounts"
 
     trigger OnRun()
     begin
+        CreateGenProdPostingGroupHandel();
+        CreateGenPostingGroupRohmat();
+        CreateVATBusPostingGroupInland();
+
         CreateGLAccountFinishedGoods();
         CreateGLAccountInventoryChanges();
         CreateGLAccountFinishedGoodsInterim();
         CreateGenPostingSetups();
     end;
 
+    #region Posting Groups
+    local procedure CreateVATBusPostingGroupInland()
+    var
+        VATBusPostingGroup: Record "VAT Business Posting Group";
+    begin
+        VATBusPostingGroup.Init();
+        VATBusPostingGroup.Validate("Code", InventoryLabelMgmt.GetInlandLbl());
+        VATBusPostingGroup.Validate("Description", InventoryLabelMgmt.GetInlandLbl());
+        VATBusPostingGroup.Insert(true);
+    end;
+
+    local procedure CreateGenProdPostingGroupHandel();
+
+    begin
+        CreateGenPostingGroup(
+            InventoryLabelMgmt.GetHandelLbl(),
+            InventoryLabelMgmt.GetHandelLbl(),
+            InventoryLabelMgmt.GetVAT19Tok()
+        );
+    end;
+
+    local procedure CreateGenPostingGroupRohmat();
+    begin
+        CreateGenPostingGroup(
+            InventoryLabelMgmt.GetRohmatTok(),
+            InventoryLabelMgmt.GetRohmatTok(),
+            InventoryLabelMgmt.GetVAT19Tok()
+        );
+    end;
+
+    local procedure CreateGenPostingGroup(Code: Code[10]; Description: Text[100]; DefaultVATProdPostingGroup: Code[10])
+    var
+        GenProductPostingGroup: Record "Gen. Product Posting Group";
+    begin
+        if GenProductPostingGroup.Get(Code) then
+            exit;
+
+        GenProductPostingGroup.Validate(Code, Code);
+        GenProductPostingGroup.Validate("Description", Description);
+        GenProductPostingGroup.Validate("Def. VAT Prod. Posting Group", DefaultVATProdPostingGroup);
+        GenProductPostingGroup.Validate("Auto Insert Default", true);
+        GenProductPostingGroup.Insert(true);
+    end;
+    #endregion
+
+    #region Account
     local procedure CreateGLAccountFinishedGoods()
     begin
         CreateGLAccount(
@@ -80,7 +131,8 @@ codeunit 5240916 "Create GL Accounts"
             GLAccount.Insert(true);
         end;
     end;
-    //General Posting Setup
+    #endregion
+    #region General Posting Setup
     local procedure CreateGenPostingSetup(var GeneralPostingSetup: Record "General Posting Setup"; GenBusPostingGroup: Code[20]; GenProdPostingGroup: Code[20])
     begin
         if GeneralPostingSetup.Get(GenBusPostingGroup, GenProdPostingGroup) then
@@ -99,4 +151,5 @@ codeunit 5240916 "Create GL Accounts"
         Clear(GeneralPostingSetup);
         CreateGenPostingSetup(GeneralPostingSetup, InventoryLabelMgmt.GetFNDemoGenPostingGroupTok(), InventoryLabelMgmt.GetHandelLbl());
     end;
+    #endregion
 }

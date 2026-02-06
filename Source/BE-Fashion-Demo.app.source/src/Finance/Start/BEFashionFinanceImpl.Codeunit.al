@@ -28,7 +28,9 @@ codeunit 5240919 "BE-Fashion Finance Impl" implements "Contoso Demo Data Module"
     procedure CreateSetupData()
     var
         CreateGLAccounts: Codeunit "Create GL Accounts";
+        DemoToolHelper: Codeunit "Demo Tool Helper";
     begin
+        DemoToolHelper.ValidateGlobalLanguage();
         CreateGLAccounts.Run();
     end;
 

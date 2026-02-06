@@ -29,7 +29,9 @@ codeunit 5240955 "BE-Fashion Sales Impl" implements "Contoso Demo Data Module"
     procedure CreateSetupData()
     var
         SalesNoSeriesSetup: Codeunit "Sales No. Series Setup";
+        DemoToolHelper: Codeunit "Demo Tool Helper";
     begin
+        DemoToolHelper.ValidateGlobalLanguage();
         SalesNoSeriesSetup.Run();
     end;
 

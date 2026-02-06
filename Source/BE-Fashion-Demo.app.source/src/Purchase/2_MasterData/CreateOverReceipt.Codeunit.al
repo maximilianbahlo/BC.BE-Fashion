@@ -31,7 +31,7 @@ codeunit 5240891 "Create Over Receipt"
         PurchaseLine: Record "Purchase Line";
 
         ReleasePurchaseDocumentGlobal: Codeunit "Release Purchase Document";
-        BETFNLibUtility: Codeunit "BET FN Lib. Utility";
+        LibraryUtility: Codeunit "Library - Utility";
         ItemModule: Codeunit "Create Fashion Item";
         PurchaseGenLabels: Codeunit "Purchase General Labels";
         LocationModule: Codeunit "Create Fashion Location";
@@ -135,7 +135,7 @@ codeunit 5240891 "Create Over Receipt"
             PurchaseLine.Validate("Document Type", PurchaseHeader."Document Type");
             PurchaseLine.Validate("Document No.", PurchaseHeader."No.");
             RecordRef.GetTable(PurchaseLine);
-            PurchaseLine.Validate("Line No.", BETFNLibUtility.GetNewLineNo(RecordRef, PurchaseLine.FieldNo("Line No.")));
+            PurchaseLine.Validate("Line No.", LibraryUtility.GetNewLineNo(RecordRef, PurchaseLine.FieldNo("Line No.")));
             PurchaseLine.Insert(true);
             PurchaseLine.Validate(Type, PurchaseLine.Type::Item);
             PurchaseLine.Validate("No.", ItemNo);

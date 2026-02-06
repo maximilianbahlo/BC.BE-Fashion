@@ -1,12 +1,14 @@
-namespace BeTerna.Fashion.Sales.Test;
+namespace BeTerna.Fashion.Test.Sales;
 
 using Microsoft.CRM.Contact;
 using Microsoft.Sales.Customer;
+using BeTerna.Fashion.Test.LazySetup;
 
 codeunit 92110 "Sales Core Data"
 {
     Subtype = Test;
     TestPermissions = Disabled;
+    TestType = UnitTest;
     Access = Internal;
 
     var

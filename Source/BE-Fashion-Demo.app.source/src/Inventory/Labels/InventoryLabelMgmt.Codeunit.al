@@ -343,7 +343,7 @@ codeunit 5594499 "Inventory Label Mgmt"
         InventoryPostingGrp1Tok: Label '1';
         InventoryPostingGrp2Tok: Label '2';
         InventoryPostingGrp3Tok: Label '3';
-        MwstTok: Label 'VAT19', Locked = true;
+        VAT19Tok: Label 'VAT19', Locked = true;
         PostingGroupAUSLANDLbl: Label 'AUSLAND';
         PostingGroupEXPORTLbl: Label 'EXPORT';
         VAT7Tok: Label 'VAT7', Locked = true;
@@ -2111,9 +2111,9 @@ codeunit 5594499 "Inventory Label Mgmt"
         exit(InventoryPostingGrp3Tok);
     end;
 
-    procedure GetMwstTok(): Code[20]
+    procedure GetVAT19Tok(): Code[20]
     begin
-        exit(MwstTok);
+        exit(VAT19Tok);
     end;
 
     procedure GetPostingGroupAUSLANDLbl(): Code[20]

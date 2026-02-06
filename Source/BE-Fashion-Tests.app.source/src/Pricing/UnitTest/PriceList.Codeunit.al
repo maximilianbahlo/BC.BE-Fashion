@@ -1,14 +1,16 @@
-namespace BeTerna.Pricing.Test;
+namespace BeTerna.Fashion.Test.Pricing;
 
 using Microsoft.Sales.Pricing;
 using Microsoft.Pricing.PriceList;
 using Microsoft.Finance.Currency;
 using Microsoft.Pricing.Source;
+using BeTerna.Fashion.Test.LazySetup;
 
 codeunit 92116 "Price List"
 {
     Subtype = Test;
     TestPermissions = Disabled;
+    TestType = UnitTest;
     Access = Internal;
 
     var

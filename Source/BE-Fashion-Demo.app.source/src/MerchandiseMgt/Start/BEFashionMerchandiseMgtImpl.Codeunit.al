@@ -31,7 +31,9 @@ codeunit 5240933 "BE-Fashion MerchandiseMgt Impl" implements "Contoso Demo Data 
     procedure CreateSetupData()
     var
         RetailSetup: Codeunit "Retail Setup";
+        DemoToolHelper: Codeunit "Demo Tool Helper";
     begin
+        DemoToolHelper.ValidateGlobalLanguage();
         RetailSetup.Run();
 
         StoremanagerDemo.CreateSetupData();

@@ -1,3 +1,5 @@
+namespace BeTerna.Fashion.Demo.Tool;
+
 interface "Fashion Demo Data Module"
 {
     Access = Internal;

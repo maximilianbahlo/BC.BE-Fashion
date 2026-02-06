@@ -1,5 +1,4 @@
-namespace BeTerna.Fashion.Inventory.Test;
-using BeTerna.Sales.Test;
+namespace BeTerna.Fashion.Test.Inventory;
 using System.TestLibraries.Utilities;
 using Microsoft.Inventory.Item;
 using Microsoft.Sales.Pricing;
@@ -8,13 +7,16 @@ using Microsoft.Purchases.Vendor;
 using Microsoft.Pricing.PriceList;
 using Microsoft.Pricing.Source;
 using Microsoft.Finance.GeneralLedger.Setup;
-using BeTerna.Purchase.Test;
+using BeTerna.Fashion.Test.Purchase;
+using BeTerna.Fashion.Test.Sales;
+using BeTerna.Fashion.Test.LazySetup;
 
 codeunit 92002 "Create Items From Order"
 {
     Access = Internal;
     Subtype = Test;
     TestPermissions = Disabled;
+    TestType = UnitTest;
 
     trigger OnRun()
     begin

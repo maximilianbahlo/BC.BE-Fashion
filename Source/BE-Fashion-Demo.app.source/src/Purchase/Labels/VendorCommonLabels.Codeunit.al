@@ -1,5 +1,7 @@
 namespace BeTerna.Fashion.Demo.Purchase;
 
+using Microsoft.Foundation.PaymentTerms;
+
 codeunit 5240943 "Vendor Common Labels"
 {
     Access = Internal;
@@ -22,6 +24,11 @@ codeunit 5240943 "Vendor Common Labels"
         VendorPaymentTerms14DaysLbl: Label '14 TAGE', Locked = true;
         VendorPaymentTerms21DaysLbl: Label '21 TAGE', Locked = true;
         VendorPaymentTerms7DaysLbl: Label '7 TAGE', Locked = true;
+
+        VendorPaymentTermsENG1Month8DaysLbl: Label '1M(8D)', Locked = true;
+        VendorPaymentTermsENG14DaysLbl: Label '14 DAYS', Locked = true;
+        VendorPaymentTermsENG21DaysLbl: Label '21 DAYS', Locked = true;
+        VendorPaymentTermsENG7DaysLbl: Label '7 DAYS', Locked = true;
 
         // ========================================
         // VAT REGISTRATION NUMBERS
@@ -60,22 +67,44 @@ codeunit 5240943 "Vendor Common Labels"
 
     procedure GetVendorPaymentTerms1Month8DaysTok(): Code[10]
     begin
-        exit(VendorPaymentTerms1Month8DaysLbl);
+        if PaymentTermExists(VendorPaymentTerms1Month8DaysLbl) then
+            exit(VendorPaymentTerms1Month8DaysLbl)
+        else
+            exit(VendorPaymentTermsENG1Month8DaysLbl);
     end;
 
     procedure GetVendorPaymentTerms14DaysTok(): Code[10]
     begin
-        exit(VendorPaymentTerms14DaysLbl);
+        if PaymentTermExists(VendorPaymentTerms14DaysLbl) then
+            exit(VendorPaymentTerms14DaysLbl)
+        else
+            exit(VendorPaymentTermsENG14DaysLbl);
     end;
 
     procedure GetVendorPaymentTerms21DaysTok(): Code[10]
     begin
-        exit(VendorPaymentTerms21DaysLbl);
+        if PaymentTermExists(VendorPaymentTerms21DaysLbl) then
+            exit(VendorPaymentTerms21DaysLbl)
+        else
+            exit(VendorPaymentTermsENG21DaysLbl);
     end;
 
     procedure GetVendorPaymentTerms7DaysTok(): Code[10]
     begin
-        exit(VendorPaymentTerms7DaysLbl);
+        if PaymentTermExists(VendorPaymentTerms7DaysLbl) then
+            exit(VendorPaymentTerms7DaysLbl)
+        else
+            exit(VendorPaymentTermsENG7DaysLbl);
+    end;
+
+    local procedure PaymentTermExists(Code: Code[10]): Boolean
+    var
+        PaymentTerms: Record "Payment Terms";
+    begin
+        if PaymentTerms.Get(Code) then
+            exit(true);
+
+        exit(false);
     end;
 
     // ========================================

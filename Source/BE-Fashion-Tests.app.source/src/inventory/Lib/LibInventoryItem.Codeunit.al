@@ -1,4 +1,4 @@
-namespace BeTerna.Fashion.Inventory.Test;
+namespace BeTerna.Fashion.Test.Inventory;
 
 using Microsoft.Inventory.Item;
 using Microsoft.Finance.VAT.Setup;

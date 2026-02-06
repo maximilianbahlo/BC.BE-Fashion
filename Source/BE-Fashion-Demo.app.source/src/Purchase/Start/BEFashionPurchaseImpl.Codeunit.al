@@ -27,7 +27,9 @@ codeunit 5240945 "BE-Fashion Purchase Impl" implements "Contoso Demo Data Module
     var
         PurchaseNoSeriesSetup: Codeunit "Purchase No. Series Setup";
         PurchaseSetupSteps: Codeunit "Purchase Setup Steps";
+        DemoToolHelper: Codeunit "Demo Tool Helper";
     begin
+        DemoToolHelper.ValidateGlobalLanguage();
         PurchaseNoSeriesSetup.Run();
         PurchaseSetupSteps.Run();
     end;

@@ -23,7 +23,9 @@ codeunit 5240911 "BE-Fashion Core Impl" implements "Contoso Demo Data Module"
         CoreNoSeries: Codeunit "Create Core No Series";
         CorePostingSetup: Codeunit "Create Posting Setup";
         CompanySetup: Codeunit "Company Setup";
+        DemoToolHelper: Codeunit "Demo Tool Helper";
     begin
+        DemoToolHelper.ValidateGlobalLanguage();
         CoreNoSeries.Run();
         CorePostingSetup.Run();
         CompanySetup.Run();

@@ -32,7 +32,7 @@ codeunit 5594426 "Create Inventory for Item"
         ItemJnlPostLine: Codeunit "Item Jnl.-Post Line";
         ItemModule: Codeunit "Create Fashion Item";
         LabelMgmt: Codeunit "Inventory Label Mgmt";
-        LibUtility: Codeunit "BET FN Lib. Utility";
+        LibraryUtility: Codeunit "Library - Utility";
 
         // RecordRef variables
         RecordRef: RecordRef;
@@ -223,7 +223,7 @@ codeunit 5594426 "Create Inventory for Item"
                 ItemJournalLine.Validate("Journal Template Name", LabelMgmt.GetItemJournalTemplateTok());
                 ItemJournalLine.Validate("Journal Batch Name", LabelMgmt.GetDefaultBatchTok());
                 RecordRef.GetTable(ItemJournalLine);
-                ItemJournalLine.Validate("Line No.", LibUtility.GetNewLineNo(RecordRef, ItemJournalLine.FieldNo("Line No.")));
+                ItemJournalLine.Validate("Line No.", LibraryUtility.GetNewLineNo(RecordRef, ItemJournalLine.FieldNo("Line No.")));
                 ItemJournalLine.Validate("Posting Date", WorkDate());
                 ItemJournalLine.Validate("Entry Type", ItemJournalLine."Entry Type"::"Positive Adjmt.");
                 ItemJournalLine.Validate("Document No.", LabelMgmt.GetFNDemoDataDocNoTok());

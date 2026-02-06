@@ -23,7 +23,7 @@ codeunit 5240883 "Mod Item Category Postinggrp"
         BETFNVendorConsgtConditionGlobal: Record "BET FN Vendor Consgt Condition";
         BETFNConsignmentMgtGlobal: Codeunit "BET FN Consignment Mgt";
         InventoryLabelMgmt: Codeunit "Inventory Label Mgmt";
-        BETFNLibUtility: Codeunit "BET FN Lib. Utility";
+        LibraryUtility: Codeunit "Library - Utility";
         VendorModule: Codeunit "Create Vendor";
         RecordRef: RecordRef;
 
@@ -72,7 +72,7 @@ codeunit 5240883 "Mod Item Category Postinggrp"
         BETFNVendorConsgtCondition.Init();
         BETFNVendorConsgtCondition.Validate("Vendor No.", VendorNo);
         RecordRef.GetTable(BETFNVendorConsgtCondition);
-        BETFNVendorConsgtCondition.Validate("Line No.", BETFNLibUtility.GetNewLineNo(RecordRef, BETFNVendorConsgtCondition.FieldNo("Line No.")));
+        BETFNVendorConsgtCondition.Validate("Line No.", LibraryUtility.GetNewLineNo(RecordRef, BETFNVendorConsgtCondition.FieldNo("Line No.")));
         BETFNVendorConsgtCondition.Validate("Starting Date", StartingDate);
         BETFNVendorConsgtCondition.Validate("Ending Date", EndingDate);
         BETFNVendorConsgtCondition.Validate("Margin  %", Margin);

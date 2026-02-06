@@ -1,3 +1,4 @@
+namespace BeTerna.Fashion.Test.Inventory;
 codeunit 92096 "Lib Core"
 {
     Access = Public;

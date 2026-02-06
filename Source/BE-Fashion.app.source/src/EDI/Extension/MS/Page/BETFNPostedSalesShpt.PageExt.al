@@ -26,6 +26,7 @@ pageextension 5079295 "BET FN Posted Sales Shpt" extends "Posted Sales Shipment"
             group("BET FN EDI2")
             {
                 Caption = 'EDI';
+
                 action("BET FN Create OUT DESADV")
                 {
                     ApplicationArea = All;

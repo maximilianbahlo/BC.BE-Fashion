@@ -1,4 +1,4 @@
-namespace BeTerna.Fashion.Pricing.Test;
+namespace BeTerna.Fashion.Test.Pricing;
 
 using Microsoft.Pricing.PriceList;
 using Microsoft.Pricing.Source;

@@ -1,6 +1,7 @@
 namespace BeTerna.Fashion.Demo.Tool;
 
 using Microsoft.DemoTool;
+using System.Globalization;
 codeunit 5240915 "Demo Tool Helper"
 {
     Access = Internal;
@@ -11,6 +12,13 @@ codeunit 5240915 "Demo Tool Helper"
     var
         FashionDemoDataSetup: Record "Fashion Demo Data Setup";
         GotFashionDemoDataSetup: Boolean;
+        GermanLanguageId: Integer;
+
+    local procedure InitializeConstants()
+    begin
+        if GermanLanguageId = 0 then
+            GermanLanguageId := 1031; // German (Germany) Language ID
+    end;
 
     procedure GetFashionDemoDataSetup(): Record "Fashion Demo Data Setup"
     begin
@@ -66,5 +74,24 @@ codeunit 5240915 "Demo Tool Helper"
         LocationCodes.Add('FREMD LOG');
         LocationCodes.Add('EIGEN LOG');
         LocationCodes.Add('SILBER');
+
+        LocationCodes.Add('MAIN');
+    end;
+
+    procedure ValidateGlobalLanguage()
+    var
+        WindowsLanguage: Record "Windows Language";
+        LanguageNotSupportedErr: Label 'The demo data can only be created with German (Germany) as the global language. Current language: %1. Please change the global language to German (Germany) and try again.', Comment = '%1 = Current Language Name';
+        CurrentLanguageId: Integer;
+    begin
+        InitializeConstants();
+        CurrentLanguageId := GlobalLanguage();
+
+        if CurrentLanguageId <> GermanLanguageId then begin
+            if WindowsLanguage.Get(CurrentLanguageId) then
+                Error(LanguageNotSupportedErr, WindowsLanguage.Name)
+            else
+                Error(LanguageNotSupportedErr, Format(CurrentLanguageId));
+        end;
     end;
 }

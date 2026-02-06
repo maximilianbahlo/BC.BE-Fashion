@@ -29,7 +29,9 @@ codeunit 5240930 "BE-Fashion Inventory Impl" implements "Contoso Demo Data Modul
         InventoryNoSeries: Codeunit "Create Inventory No Series";
         InventoryPostSetup: Codeunit "Create Inventory Posting Setup";
         InventorySetupSteps: Codeunit "Inventory Setup Steps";
+        DemoToolHelper: Codeunit "Demo Tool Helper";
     begin
+        DemoToolHelper.ValidateGlobalLanguage();
         InventoryNoSeries.Run();
         InventoryPostSetup.Run();
         InventorySetupSteps.Run();
