@@ -28,3 +28,58 @@ BE-terna Fashion providing solutions for the fashion industry using Business Cen
 - Feed: https://nuget.pkg.github.com/be-terna-onebc/index.json
     - as src 
     - as version symbols
+
+```mermaid
+graph TB
+    subgraph Repository["BC.BE-Fashion Repository"]
+        subgraph Configuration["Configuration & CI/CD"]
+            GlobalALGo[".github/AL-Go-Settings.json<br/>Global Settings"]
+        end
+
+        subgraph SourceProject["Source Project"]
+            BEFashion["BE-Fashion.app.source<br/>Main Application<br/>"]
+            BEFashionTests["BE-Fashion-Tests.app.source<br/>Test Suite<br/>"]
+            SourceALGo[".AL-Go/settings.json<br/>Source Configuration"]
+        end
+        
+        subgraph DemoProject["Demo Project"]
+            BEFashionDemo["BE-Fashion-Demo.app.source<br/>Demo Dataset<br/>"]
+            DemoALGo[".AL-Go/settings.json<br/>Demo Configuration"]
+        end
+        
+        subgraph Deployment["Deployment Targets"]
+            DevQA["Fashion-Dev-QA<br/>Continuous Deployment"]
+            Dev["Fashion-Dev<br/>Manual Deployment"]
+            AppSource["AppSource<br/>Marketplace Delivery"]
+        end
+    end
+    
+    %% Configuration relationships
+    SourceALGo -.->|configures| BEFashion
+    SourceALGo -.->|configures| BEFashionTests
+    DemoALGo -.->|configures| BEFashionDemo
+    GlobalALGo -.->|global settings| SourceProject
+    GlobalALGo -.->|global settings| DemoProject
+    
+    %% Deployment flows
+    BEFashion ==>|deploy| DevQA
+    BEFashion ==>|deploy| Dev
+    BEFashion ==>|deliver| AppSource
+    BEFashionDemo ==>|deploy| DevQA
+    BEFashionDemo ==>|deploy| Dev
+    BEFashionDemo ==>|deliver| AppSource
+    
+    %% Styling
+    classDef mainApp fill:#0078d4,stroke:#004578,color:#fff
+    classDef testApp fill:#107c10,stroke:#0b5a0b,color:#fff
+    classDef demoApp fill:#5c2d91,stroke:#3d1e60,color:#fff
+    classDef config fill:#ff8c00,stroke:#cc7000,color:#fff
+    classDef dependency fill:#767676,stroke:#505050,color:#fff
+    classDef deployment fill:#e81123,stroke:#a50f1c,color:#fff
+    
+    class BEFashion mainApp
+    class BEFashionTests testApp
+    class BEFashionDemo demoApp
+    class SourceALGo,DemoALGo,GlobalALGo,Workflows,Scripts config
+    class DevQA,Dev,AppSource deployment
+```
