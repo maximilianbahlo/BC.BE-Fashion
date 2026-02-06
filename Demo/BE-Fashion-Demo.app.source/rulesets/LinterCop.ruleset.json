@@ -339,8 +339,8 @@
         },
         {
             "id": "LC0068",
-            "action": "Warning",
-            "justification": "Informs the user that there are missing permission to access tabledata."
+            "action": "None",
+            "justification": "[modified] Informs the user that there are missing permission to access tabledata."
         },
         {
             "id": "LC0069",
