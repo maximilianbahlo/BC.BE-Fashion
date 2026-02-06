@@ -1,53 +1,23 @@
 {
-  "$schema": "https://raw.githubusercontent.com/microsoft/AL-Go-Actions/v8.1/.Modules/settings.schema.json",
+  "$schema": "https://raw.githubusercontent.com/microsoft/AL-Go-Actions/v8.2/.Modules/settings.schema.json",
   "type": "AppSource App",
-  "templateSha": "1113b4ecfdf93afc43119a1d6ed9a0dea21a8cb9",
+  "templateSha": "b13188733c9d2e8ecb54f1d4c91ffbb5631604fa",
   "templateUrl": "https://github.com/microsoft/AL-Go-AppSource@main",
   "runNumberOffset": 200000,
   "installOnlyReferencedApps": true,
   "trackALAlertsInGitHub": true,
   "generateDependencyArtifact": true,
+  "useProjectDependencies": true,
+  "fullBuildPatterns": [
+    "Source/BE-Fashion.app.source/*"
+  ],
   "CICDPushBranches": [
     "main",
     "release/*"
   ],
-  "DeliverToNugetSourceCode": {
-    "Branches": [
-      "release/*"
-    ]
-  },
-  "deployToFashion-Dev-QA": {
-    "EnvironmentName": "Fashion-Dev-QA",
-    "DependencyInstallMode": "install",
-    "ContinuousDeployment": true,
-    "Scope": "Dev",
-    "SyncMode": "ForceSync",
-    "Branches": [
-      "main",
-      "feature/*"
-    ]
-  },
-  "deployToFashion-Dev": {
-    "EnvironmentName": "Fashion-Dev",
-    "DependencyInstallMode": "install",
-    "ContinuousDeployment": false,
-    "Scope": "Dev",
-    "SyncMode": "ForceSync",
-    "Branches": [
-      "main",
-      "feature/*"
-    ]
-  },
-  "deliverToAppSource": {
-    "productId": "ffbc69a9-f92d-427d-a875-4dd182e08cc0",
-    "continuousDelivery": false,
-    "mainAppFolder": "Source/BE-Fashion.app.source",
-    "includeDependencies": [
-      "BE-terna_BE-License-Management_27.0.*.app",
-      "BE-terna_BE-terna Barcode Service_27.0.*.app",
-      "BE-terna_BE-terna Controladdins_27.0.*.app",
-      "BE-terna_BE-terna Shipping Labels_27.0.*.app",
-      "BE-terna_BE-terna Core_27.0.*.app"
-    ]
-  }
+  "projects": [
+    "Source",
+    "Demo"
+  ],
+  "PartnerTelemetryConnectionString": "InstrumentationKey=fb694f3b-a35c-4205-ba43-52dbc18230a2;IngestionEndpoint=https://germanywestcentral-1.in.applicationinsights.azure.com/;LiveEndpoint=https://germanywestcentral.livediagnostics.monitor.azure.com/;ApplicationId=b344d2bb-5de6-4dbd-9f1d-8f469c270b00"
 }

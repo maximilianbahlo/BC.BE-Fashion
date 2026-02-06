@@ -60,11 +60,15 @@
 		},
 		{
 			"name": "BE-Fashion-Demo",
-			"path": "Source\\BE-Fashion-Demo.app.source"
+			"path": "Demo\\BE-Fashion-Demo.app.source"
 		},
 		{
-			"name": ".AL-Go",
-			"path": ".AL-Go"
+			"name": "AL-Go-Source",
+			"path": "Source\\.AL-Go"
+		},
+		{
+			"name": "AL-Go-Demo",
+			"path": "Demo\\.AL-Go"
 		},
 		{
 			"name": ".github",

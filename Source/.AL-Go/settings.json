@@ -1,0 +1,66 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/AL-Go-Actions/v8.2/.Modules/settings.schema.json",
+  "country": "de",
+  "enableAppSourceCop": true,
+  "enableCodeCop": true,
+  "enableUICop": true,
+  "projectName": "Source",
+  "appFolders": [
+    "BE-Fashion.app.source"
+  ],
+  "testFolders": [
+    "BE-Fashion-Tests.app.source"
+  ],
+  "DeliverToNugetSourceCode": {
+    "Branches": [
+      "release/*"
+    ]
+  },
+  "deployToFashion-Dev-QA": {
+    "EnvironmentName": "Fashion-Dev-QA",
+    "DependencyInstallMode": "install",
+    "ContinuousDeployment": true,
+    "Scope": "Dev",
+    "SyncMode": "ForceSync",
+    "Branches": [
+      "main",
+      "feature/*"
+    ]
+  },
+  "deployToFashion-Dev": {
+    "EnvironmentName": "Fashion-Dev",
+    "DependencyInstallMode": "install",
+    "ContinuousDeployment": false,
+    "Scope": "Dev",
+    "SyncMode": "ForceSync",
+    "Branches": [
+      "main",
+      "feature/*"
+    ]
+  },
+  "deliverToAppSource": {
+    "productId": "ffbc69a9-f92d-427d-a875-4dd182e08cc0",
+    "continuousDelivery": false,
+    "mainAppFolder": "BE-Fashion.app.source",
+    "includeDependencies": [
+      "BE-terna_BE-License-Management_27.0.*.app",
+      "BE-terna_BE-terna Barcode Service_27.0.*.app",
+      "BE-terna_BE-terna Controladdins_27.0.*.app",
+      "BE-terna_BE-terna Shipping Labels_27.0.*.app",
+      "BE-terna_BE-terna Core_27.0.*.app"
+    ]
+  },
+  "bcpTestFolders": [],
+  "appSourceCopMandatoryAffixes": [
+    "BET FN",
+    "BETFN"
+  ],
+  "customCodeCops": [
+    "https://github.com/StefanMaron/BusinessCentral.LinterCop/releases/latest/download/BusinessCentral.LinterCop.dll"
+  ],
+  "vsixFile": "latest",
+  "failOn": "warning",
+  "rulesetFile": "BE-Fashion.app.source\\rulesets\\BE-Fashion.ruleset.json",
+  "repoVersion": "27.3",
+  "artifact": "//*//latest"
+}

@@ -1,0 +1,53 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/AL-Go-Actions/v8.2/.Modules/settings.schema.json",
+  "country": "de",
+  "enableAppSourceCop": true,
+  "enableCodeCop": true,
+  "enableUICop": true,
+  "projectName": "Demo",
+  "appFolders": [
+    "BE-Fashion-Demo.app.source"
+  ],
+  "testFolders": [],
+  "deployToFashion-Dev-QA": {
+    "EnvironmentName": "Fashion-Dev-QA",
+    "ContinuousDeployment": true,
+    "Scope": "Dev",
+    "SyncMode": "ForceSync",
+    "Branches": [
+      "main",
+      "feature/*"
+    ]
+  },
+  "deployToFashion-Dev": {
+    "EnvironmentName": "Fashion-Dev",
+    "ContinuousDeployment": false,
+    "Scope": "Dev",
+    "SyncMode": "ForceSync",
+    "Branches": [
+      "main",
+      "feature/*"
+    ]
+  },
+  "deliverToAppSource": {
+    "productId": "ea30dbdd-b61d-4195-997b-871903254d79",
+    "continuousDelivery": false,
+    "mainAppFolder": "BE-Fashion-Demo.app.source",
+    "includeDependencies": [
+      "BE-terna_BE-Fashion_27.*.*.app"
+    ]
+  },
+  "bcpTestFolders": [],
+  "appSourceCopMandatoryAffixes": [
+    "BET FN",
+    "BETFN"
+  ],
+  "customCodeCops": [
+    "https://github.com/StefanMaron/BusinessCentral.LinterCop/releases/latest/download/BusinessCentral.LinterCop.dll"
+  ],
+  "vsixFile": "latest",
+  "failOn": "warning",
+  "rulesetFile": "BE-Fashion-Demo.app.source\\rulesets\\BE-Fashion.ruleset.json",
+  "repoVersion": "27.0",
+  "artifact": "//*//latest"
+}
