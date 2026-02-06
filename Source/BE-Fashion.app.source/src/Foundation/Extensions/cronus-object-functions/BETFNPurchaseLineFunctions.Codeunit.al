@@ -1337,6 +1337,7 @@ codeunit 5079403 "BET FN Purchase Line Functions"
 
         GetPurchHeader(PurchaseLine, PurchHeader);
         if PurchHeader."Currency Code" <> '' then begin
+            OnUpdCnceledAmtLCYBeforeCurrGet(PurchaseLine, PurchHeader, Currency);
             Currency.Get(PurchHeader."Currency Code");
             PurchaseLine."BET FN Canceled Amount LCY" := Round(CurrencyExchangeRate.ExchangeAmtFCYToLCY(PurchaseLine.GetDate(),
                                                                                                         Currency.Code,
@@ -1449,7 +1450,12 @@ codeunit 5079403 "BET FN Purchase Line Functions"
     local procedure GetPurchHeader(var PurchaseLine_PT: Record "Purchase Line"; var PurchHeader_PT: Record "Purchase Header")
     var
         Currency_LT: Record Currency;
+        IsHandled: Boolean;
     begin
+        OnBeforeGetPurchHeader(PurchaseLine_PT, PurchHeader_PT, Currency_LT, IsHandled);
+        if IsHandled then
+            exit;
+
         PurchaseLine_PT.TestField(PurchaseLine_PT."Document No.");
         if (PurchaseLine_PT."Document Type" <> PurchHeader_PT."Document Type") or (PurchaseLine_PT."Document No." <> PurchHeader_PT."No.") then begin
             PurchHeader_PT.Get(PurchaseLine_PT."Document Type", PurchaseLine_PT."Document No.");
@@ -1860,6 +1866,16 @@ codeunit 5079403 "BET FN Purchase Line Functions"
 
     [IntegrationEvent(false, false)]
     local procedure BETFNOnAfterCancelSelectedLines(PurchaseHeader: Record "Purchase Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetPurchHeader(var PurchaseLine_PT: Record "Purchase Line"; var PurchHeader_PT: Record "Purchase Header"; var Currency: Record Currency; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnUpdCnceledAmtLCYBeforeCurrGet(var PurchaseLine: Record "Purchase Line"; var PurchHeader: Record "Purchase Header"; var Currency: Record Currency)
     begin
     end;
 

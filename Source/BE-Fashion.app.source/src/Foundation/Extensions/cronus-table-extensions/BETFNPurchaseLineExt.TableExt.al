@@ -1631,10 +1631,15 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             Item.Get(ItemNo);
 #pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
     end;
-
-    local procedure GetPurchHeader_BETFN(var PurchaseHeader: Record "Purchase Header"; PurchaseLine: Record "Purchase Line")
-    begin
 #pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
+    local procedure GetPurchHeader_BETFN(var PurchaseHeader: Record "Purchase Header"; PurchaseLine: Record "Purchase Line")
+    var
+        IsHandled: Boolean;
+    begin
+        OnBeforeGetPurchHeader_BETFN(PurchaseHeader, PurchaseLine, IsHandled);
+        if IsHandled then
+            exit;
+
         PurchaseHeader.Get(PurchaseLine."Document Type", PurchaseLine."Document No.");
 #pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
     end;
@@ -1656,6 +1661,11 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeValidateLotQuantity_BETFN(var PurchaseLine: Record "Purchase Line"; xPurchaseLine: Record "Purchase Line"; CurrFieldNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetPurchHeader_BETFN(var PurchaseHeader: Record "Purchase Header"; var PurchaseLine: Record "Purchase Line"; var IsHandled: Boolean)
     begin
     end;
 }

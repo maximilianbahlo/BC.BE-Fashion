@@ -336,11 +336,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
 
 
                     SalesLine.Validate(Quantity, SourcePurchLine.Quantity);
-                    SalesLine.Validate("Unit Price", SourcePurchLine."Direct Unit Cost");
-                    SalesLine.Validate("Line Discount %", SourcePurchLine."Line Discount %");
-
-                    if SalesLine.Quantity <> 0 then
-                        SalesLine.Validate("Inv. Discount Amount", SourcePurchLine."Inv. Discount Amount");
+                    SetPriceAndDiscountToSalesLine(SalesHeader, SalesLine, SourcePurchLine);
 
                     SalesLine.Validate("Shipment Date", SourcePurchLine."Expected Receipt Date");
 
@@ -3476,6 +3472,21 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         end;
     end;
 
+    local procedure SetPriceAndDiscountToSalesLine(SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"; var SourcePurchLine: Record "Purchase Line")
+    var
+        IsHandled: Boolean;
+    begin
+        OnBeforeSetPriceAndDiscountToSalesLine(SalesHeader, SalesLine, SourcePurchLine, IsHandled);
+        if IsHandled then
+            exit;
+
+        SalesLine.Validate("Unit Price", SourcePurchLine."Direct Unit Cost");
+        SalesLine.Validate("Line Discount %", SourcePurchLine."Line Discount %");
+
+        if SalesLine.Quantity <> 0 then
+            SalesLine.Validate("Inv. Discount Amount", SourcePurchLine."Inv. Discount Amount");
+    end;
+
     /// <summary>
     /// UseFNIntercompany.
     /// </summary>
@@ -3637,6 +3648,11 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeSalesLineCheckChange(var NewSalesLine_PT: Record "Sales Line"; var ChangedFieldNo_P: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeSetPriceAndDiscountToSalesLine(SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"; var SourcePurchLine: Record "Purchase Line"; var IsHandled: Boolean)
     begin
     end;
 
