@@ -1,10 +1,10 @@
 {
   "$schema": "https://raw.githubusercontent.com/microsoft/AL-Go-Actions/v8.2/.Modules/settings.schema.json",
   "country": "de",
+  "projectName": "Source",
   "enableAppSourceCop": true,
   "enableCodeCop": true,
   "enableUICop": true,
-  "projectName": "Source",
   "appFolders": [
     "BE-Fashion.app.source"
   ],
