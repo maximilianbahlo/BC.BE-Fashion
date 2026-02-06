@@ -461,6 +461,7 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
     begin
         GetHandlerEx(BETFNFashionDocStorage, BETFNFashionDocument);
         BETFNFashionDocStorage.UploadFile(BETFNFashionDocument);
+        CreateThumbnailEx(BETFNFashionDocument);
     end;
 
     procedure UploadBase64Ex(var BETFNFashionDocument: Record "BET FN Fashion Document"; Data: Text; FileName: Text)
