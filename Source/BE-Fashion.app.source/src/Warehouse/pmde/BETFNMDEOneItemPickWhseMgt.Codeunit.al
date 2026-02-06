@@ -137,6 +137,8 @@ codeunit 5407677 "BET FN MDE One ItemPickWhseMgt"
         IsOneItemOrder_L := (NoOfLines_L <= 1) and
                           (NoOfSumQuantity_L <= 1);
 
+        OnAfterCalcIsOneItemOrder(WarehouseShipmentHeader_PT, IsOneItemOrder_L);
+
         if IsOneItemOrder_L then
             if WarehouseShipmentHeader_PT."BET FN Picking Type" <> WarehouseShipmentHeader_PT."BET FN Picking Type"::"One Item Order" then begin
                 //prüfung ob  Kom existiert, sollte nicht Fehlschlagen da ein WA nicht zurück gesetzt werden kann, wenn Komm Zeilen existieren
@@ -244,11 +246,17 @@ codeunit 5407677 "BET FN MDE One ItemPickWhseMgt"
         end;
     end;
 
+    #endregion Labels & Messages
+
     [IntegrationEvent(false, false)]
     local procedure OnInitMDEProcessFromOneItemPicking(var MDEProcess: Record "BET FN MDE Process"; var PickingCarriageHeader: Record "BET FN Picking Carriage Header"; var WarehouseActivityHeader: Record "Warehouse Activity Header"; var ErrorText: Text)
     begin
     end;
 
-    #endregion Labels & Messages
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCalcIsOneItemOrder(var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"; var IsOneItemOrder_L: Boolean)
+    begin
+    end;
+
 }
 
