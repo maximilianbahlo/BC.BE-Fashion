@@ -52,5 +52,5 @@
   "failOn": "warning",
   "rulesetFile": "BE-Fashion-Demo.app.source\\rulesets\\BE-Fashion.ruleset.json",
   "repoVersion": "27.0",
-  "artifact": "//*//latest"
+  "artifact": "//27.3//latest"
 }

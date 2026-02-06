@@ -8,9 +8,6 @@
   "trackALAlertsInGitHub": true,
   "generateDependencyArtifact": true,
   "useProjectDependencies": true,
-  "fullBuildPatterns": [
-    "Source/BE-Fashion.app.source/*"
-  ],
   "CICDPushBranches": [
     "main",
     "release/*"
