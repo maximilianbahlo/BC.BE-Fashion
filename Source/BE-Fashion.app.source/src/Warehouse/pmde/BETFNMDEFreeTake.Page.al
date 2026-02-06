@@ -67,12 +67,12 @@ page 5407677 "BET FN MDE Free Take"
                     ValidateToggleSwitch(Value);
                 end;
             }
-            field(LocationTargetBin; TempBETFNMDEProcess."Location Code" + ' | ' + TempBETFNMDEProcess."Transfer Bin Code")
+            field(LocationTargetBin; TempBETFNMDEProcess."Location Code" + ' | ' + TempBETFNMDEProcess."Transfer Bin Scanned Descr.")
             {
                 Caption = 'Location | Target Bin';
                 ToolTip = 'Specifies the current location and the target bin.';
             }
-            field(LocationSourceBin; TempBETFNMDEProcess."Location Code" + ' | ' + TempBETFNMDEProcess."Bin Code")
+            field(LocationSourceBin; TempBETFNMDEProcess."Location Code" + ' | ' + TempBETFNMDEProcess."Bin Scanned Descr.")
             {
                 Caption = 'Location | Source Bin';
                 ToolTip = 'Specifies the current location and the source bin.';
