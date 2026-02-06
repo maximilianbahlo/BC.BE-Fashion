@@ -478,7 +478,7 @@ codeunit 5594500 "Inventory Label Colours"
         exit(TurquoiseLbl);
     end;
 
-    procedure GetWhiteLbl(): Text[50]
+    procedure GetWhiteLbl(): Text[30]
     begin
         exit(WhiteLbl);
     end;

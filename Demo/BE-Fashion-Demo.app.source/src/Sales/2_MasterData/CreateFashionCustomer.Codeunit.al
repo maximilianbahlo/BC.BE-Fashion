@@ -2333,16 +2333,18 @@ codeunit 5240966 "Create Fashion Customer"
         Customer.Modify(true);
     end;
 
-    local procedure InsertFashionData(var Customer: Record Customer; No: Code[20];
-    TypeOfSendCrMemo: Code[10]; TypeOfSendInvoice: Code[10]; AgentNo: Code[20];
-    CustomerType: Enum "BET FN Customer Type";
-                      BranchNo: Code[10];
-                      CustomerGroup: Code[20];
-                      EDIPartnerCode: Code[10];
-                      CustomerBlockRsnCode: Code[10]; IsCustomer: Boolean)
+    local procedure InsertFashionData(
+        var Customer: Record Customer; No: Code[20];
+        TypeOfSendCrMemo: Code[10]; TypeOfSendInvoice: Code[10]; AgentNo: Code[20];
+        CustomerType: Enum "BET FN Customer Type";
+        BranchNo: Code[10];
+        CustomerGroup: Code[20];
+        EDIPartnerCode: Code[10];
+        CustomerBlockRsnCode: Code[10];
+        IsCustomer: Boolean
+    )
     begin
         Customer.Get(No);
-
         Customer.Validate("BET FN Type Of Send Cr Memo", TypeOfSendCrMemo);
         Customer.Validate("BET FN Type Of Send Invoice", TypeOfSendInvoice);
         Customer.Validate("BET FN Agent No", AgentNo);
@@ -2351,7 +2353,7 @@ codeunit 5240966 "Create Fashion Customer"
         Customer.Validate("BET FN Customer Group", CustomerGroup);
         Customer."BET FN EDI Partner Code" := EDIPartnerCode; //TODO --> Edi Module not create yet --> Customer.Validate("BET FN EDI Partner Code", EDIPartnerCode);
         Customer."BET FN Customer Block Rsn Code" := CustomerBlockRsnCode; //don't validate --> Question: Do you want to use the Customer Block Reason --> unnecessary validation
-
+        Customer.Validate("BET FN Is Customer", IsCustomer);
         Customer.Modify(true);
     end;
 

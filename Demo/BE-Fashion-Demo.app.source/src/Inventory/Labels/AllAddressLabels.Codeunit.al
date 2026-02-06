@@ -143,7 +143,6 @@ codeunit 5240968 "All Address Labels"
         PostCodeNum13364Tok: Label '13364', Locked = true;
         PostCodeNum13581Tok: Label '13581', Locked = true;
         PostCodeNum14480Tok: Label '14480', Locked = true;
-        PostCodeNum15363Tok: Label '15363', Locked = true;
         PostCodeNum15745Tok: Label '15745', Locked = true;
         PostCodeNum18055Tok: Label '18055', Locked = true;
         PostCodeNum18439Tok: Label '18439', Locked = true;
@@ -204,7 +203,6 @@ codeunit 5240968 "All Address Labels"
         PostCodeNum52349Tok: Label '52349', Locked = true;
         PostCodeNum53840Tok: Label '53840', Locked = true;
         PostCodeNum54290Tok: Label '54290', Locked = true;
-        PostCodeNum5441Tok: Label '5441', Locked = true;
         PostCodeNum55116Tok: Label '55116', Locked = true;
         PostCodeNum56068Tok: Label '56068', Locked = true;
         PostCodeNum57072Tok: Label '57072', Locked = true;

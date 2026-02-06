@@ -21,7 +21,6 @@ codeunit 5240974 "Demo Tool Event Subscribers"
     var
         DefaultSetupCreation: Codeunit "Default Setup Creation";
         DemoToolHelper: Codeunit "Demo Tool Helper";
-        MicrosoftDemoDataModules: List of [Enum "Contoso Demo Data Module"];
     begin
         if DemoToolHelper.GetAllMSDemoDataModules().Contains(Module) then
             DefaultSetupCreation.CreateFashionContosoCompatibility();

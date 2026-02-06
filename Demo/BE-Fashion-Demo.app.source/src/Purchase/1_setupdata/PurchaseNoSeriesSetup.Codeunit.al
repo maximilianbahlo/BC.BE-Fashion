@@ -40,15 +40,7 @@ codeunit 5240939 "Purchase No. Series Setup"
         );
     end;
 
-    local procedure CreateVendorPostingGroupEU()
-    begin
-        CreateVendorPostingGroup(
-            InventoryLabelMgmt.GetEULbl(),
-            InventoryLabelMgmt.GetEULbl()
-        );
-    end;
-
-    local procedure CreateVendorPostingGroup(Code: Code[10]; Description: Text[100])
+    local procedure CreateVendorPostingGroup(Code: Code[20]; Description: Text[100])
     var
         VendorPostingGroup: Record "Vendor Posting Group";
         VendorPostingGroup2: Record "Vendor Posting Group";

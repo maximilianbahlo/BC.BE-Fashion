@@ -87,11 +87,10 @@ codeunit 5240915 "Demo Tool Helper"
         InitializeConstants();
         CurrentLanguageId := GlobalLanguage();
 
-        if CurrentLanguageId <> GermanLanguageId then begin
+        if CurrentLanguageId <> GermanLanguageId then
             if WindowsLanguage.Get(CurrentLanguageId) then
                 Error(LanguageNotSupportedErr, WindowsLanguage.Name)
             else
                 Error(LanguageNotSupportedErr, Format(CurrentLanguageId));
-        end;
     end;
 }

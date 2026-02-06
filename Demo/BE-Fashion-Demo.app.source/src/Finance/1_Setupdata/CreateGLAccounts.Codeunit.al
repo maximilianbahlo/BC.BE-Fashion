@@ -60,7 +60,7 @@ codeunit 5240916 "Create GL Accounts"
         );
     end;
 
-    local procedure CreateGenPostingGroup(Code: Code[10]; Description: Text[100]; DefaultVATProdPostingGroup: Code[10])
+    local procedure CreateGenPostingGroup(Code: Code[20]; Description: Text[100]; DefaultVATProdPostingGroup: Code[20])
     var
         GenProductPostingGroup: Record "Gen. Product Posting Group";
     begin
