@@ -555,6 +555,24 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Shipping Station - Method RegisterFeatureKey - NamedType NoRollbackReasonLbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 1210368520 - Method 1622574100 - NamedType 3569966352" size-unit="char" translate="yes" xml:space="preserve">
+          <source>This feature enables the replenishment for all types of items based on their "Active For Replenishment" property instead of only for NOS items. During the data upgrade, all items that are marked as NOS will be also marked as "Active For Replenishment".</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Use Active For Replenishment - Method GetUpgradeDescription - NamedType DescriptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1210368520 - Method 453789302 - NamedType 864024036" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Enables the use of "Active For Replenishment" functionality instead of NOS-only replenishment (Fashion) and will become mandatory with 30.0.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Use Active For Replenishment - Method RegisterFeatureKey - NamedType FunctionLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1210368520 - Method 453789302 - NamedType 559654435" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Handover of replenishment logic to "Active For Replenishment" cannot be rolled back as the NOS-only replenishment is more restricted.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Use Active For Replenishment - Method RegisterFeatureKey - NamedType NoRollbackReasonLbl</note>
+        </trans-unit>
         <trans-unit id="Codeunit 2906160705 - Method 1622574100 - NamedType 3569966352" size-unit="char" translate="yes" xml:space="preserve">
           <source>This feature enables the functionality to cancel posted sales and purchase document entries. When enabled, users can cancel entries directly from the posted documents, streamlining the correction process and improving efficiency.</source>
           <target state="translated">Diese Funktion ermöglicht es, gebuchte Verkaufs- und Einkaufsbelegpositionen zu stornieren. Wenn diese Funktion aktiviert ist, können Benutzer Positionen direkt aus den gebuchten Belegen stornieren, wodurch der Korrekturprozess optimiert und die Effizienz verbessert wird.</target>
@@ -626,6 +644,12 @@
           <target state="translated">Versandstation</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">EnumExtension BET FN Feature Keys - EnumValue BET FN Shipping Station - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="EnumExtension 423000989 - EnumValue 2749467417 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 42252997">
+          <source>Use Active For Replenishment</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">EnumExtension BET FN Feature Keys - EnumValue BET FN Use Active For Replenishment - Property Caption</note>
         </trans-unit>
         <trans-unit id="EnumExtension 423000989 - EnumValue 1901918426 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 42252997">
           <source>Use Primary Key Values As Name</source>
@@ -4376,6 +4400,36 @@
           <target state="translated">Größenganggruppe</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum Lot Size Run Type - EnumValue Size Run Group - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 473853571 - EnumValue 3595860675 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Inventory Matrix</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Keep In Stock Source Type - EnumValue Inventory Matrix - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 473853571 - EnumValue 3156662314 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>NOS Proposal</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Keep In Stock Source Type - EnumValue NOS Proposal - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 473853571 - EnumValue 1915439139 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Purchase Distribution</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Keep In Stock Source Type - EnumValue Purchase Distribution - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 473853571 - EnumValue 387971303 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Purchase Order</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Keep In Stock Source Type - EnumValue Purchase Order - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 473853571 - EnumValue 1673401186 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sales Order</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Keep In Stock Source Type - EnumValue Sales Order - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 3636951397 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BE-terna Fashion Inventory, Edit</source>
@@ -22214,6 +22268,18 @@
           <target state="translated">Umbenennen nicht erlaubt.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Colours Assigned - Method OnRename - NamedType RenameNotAllowedErr</note>
+        </trans-unit>
+        <trans-unit id="Table 2444194716 - Field 3082049281 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies whether the colour will be recognized for replenishment.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Colours Assigned - Field Active For Replenishment - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2444194716 - Field 3082049281 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Active For Replenishment</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Colours Assigned - Field Active For Replenishment - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2444194716 - Field 3397177271 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Colour Code.</source>
@@ -82154,6 +82220,30 @@
           <target state="translated">Größengangcode</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Keep In Stock Qties - Field Size Run - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2990732175 - Field 1882905478 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Source No. of the keep in stock quantity.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Keep In Stock Qties - Field Source No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2990732175 - Field 1882905478 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Source No.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Keep In Stock Qties - Field Source No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2990732175 - Field 1753214751 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Source Type of the keep in stock quantity.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Keep In Stock Qties - Field Source Type - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2990732175 - Field 1753214751 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Source Type</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Keep In Stock Qties - Field Source Type - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2990732175 - Field 460889064 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Starting Date.</source>
@@ -168279,6 +168369,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE Post Documents - Method ProcessInputMultiPicking - NamedType WrongContErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 2637776541 - Method 2576539639 - NamedType 2477979429" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Scanned bin %1 is not the expected bin for picking. Please scan the correct bin %2.</source>
+          <target state="translated">Lagerplatz %1 ist nicht der vorgegebene Lagerplatz. Bitte scannen Sie den korrekten Lagerplatz %2.</target>
+          <note from="Developer" annotates="general" priority="2">%1: Scanned bin (Input), %2: Expected bin (Field 'Next Bin Code For Pick')</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE Post Documents - Method ProcessInputMultiPicking - NamedType WrongBinErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 2637776541 - Method 2314806423 - NamedType 2626539527" size-unit="char" translate="yes" xml:space="preserve">
           <source>Container does not exist for current picking document.</source>
           <target state="translated">Behälter gehört nicht zur aktuellen Kommissionierung.</target>
@@ -168308,6 +168404,18 @@
           <target state="translated">Bitte Menge angegeben.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE Post Documents - Method ProcessInputOneItemPicking - NamedType MissingQtyErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2637776541 - Method 2314806423 - NamedType 2477979429" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Scanned bin %1 is not the expected bin for picking. Please scan the correct bin %2.</source>
+          <target state="translated">Lagerplatz %1 ist nicht der vorgegebene Lagerplatz. Bitte scannen Sie den korrekten Lagerplatz %2.</target>
+          <note from="Developer" annotates="general" priority="2">%1: Scanned bin (Input), %2: Expected bin (Field 'Next Bin Code For Pick')</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE Post Documents - Method ProcessInputOneItemPicking - NamedType WrongBinErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2637776541 - Method 3134762600 - NamedType 2477979429" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Scanned bin %1 is not the expected bin for picking. Please scan the correct bin %2.</source>
+          <target state="translated">Lagerplatz %1 ist nicht der vorgegebene Lagerplatz. Bitte scannen Sie den korrekten Lagerplatz %2.</target>
+          <note from="Developer" annotates="general" priority="2">%1: Scanned bin (Input), %2: Expected bin (Field 'Next Bin Code For Pick')</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE Post Documents - Method ProcessInputPicking - NamedType WrongBinErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 2637776541 - Method 84685476 - NamedType 4030903664" size-unit="char" translate="yes" xml:space="preserve">
           <source>Bitte Lagerort angeben.</source>
@@ -193878,14 +193986,12 @@
         <trans-unit id="Page 1932313237 - Action 3891938427 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Download file.</source>
           <target state="translated">Datei herunterladen.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Documents - Action OpenEx - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1932313237 - Action 3891938427 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Download</source>
           <target state="translated">Herunterladen</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Documents - Action OpenEx - Property Caption</note>
         </trans-unit>
