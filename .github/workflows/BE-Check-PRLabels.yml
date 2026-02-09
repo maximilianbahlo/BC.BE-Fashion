@@ -1,0 +1,48 @@
+name: PR Label Validation
+
+on:
+  # Run after AssignLabels workflow completes to avoid race condition
+  # This covers: opened, reopened, synchronize
+  workflow_run:
+    workflows: ["Assign Labels"]
+    types: [completed]
+    branches:
+      - main
+      - "release/**"
+  # Also run on manual label changes
+  pull_request:
+    types: [labeled, unlabeled]
+    branches:
+      - main
+      - "release/**"
+
+jobs:
+  check:
+    name: PR Label Validation
+    runs-on: ubuntu-latest
+    # For workflow_run: only run if AssignLabels succeeded
+    if: github.event_name == 'pull_request' || github.event.workflow_run.conclusion == 'success'
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Get PR Number (for workflow_run)
+        if: github.event_name == 'workflow_run'
+        id: get-pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Get PR number from the workflow_run event
+          PR_NUMBER=$(gh pr list --head ${{ github.event.workflow_run.head_branch }} --json number --jq '.[0].number')
+          echo "pr_number=$PR_NUMBER" >> $GITHUB_OUTPUT
+          # Get PR labels
+          PR_LABELS=$(gh pr view $PR_NUMBER --json labels --jq '[.labels[].name] | join(",")')
+          echo "pr_labels=$PR_LABELS" >> $GITHUB_OUTPUT
+
+      - name: Run Check
+        env:
+          PR_LABELS: ${{ github.event_name == 'workflow_run' && steps.get-pr.outputs.pr_labels || join(github.event.pull_request.labels.*.name, ',') }}
+        run: |
+          pwsh -NoProfile -Command ". ./scripts/Checks/Check-PullRequestLabels.ps1; Invoke-PullRequestLabelCheck"
