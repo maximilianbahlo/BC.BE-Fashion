@@ -1,0 +1,61 @@
+# Blocks PRs into main/release if app.json or AppSourceCop.json are modified.
+name: Be-Terna Checks
+on:
+  # Only run on PRs that target protected branches.
+  pull_request:
+    branches:
+      - main
+      - "release/**"
+
+jobs:
+  # Each check runs independently and can be re-run via GitHub UI
+  appsource-metadata-check:
+    name: AppSource Metadata Protection
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Run Check
+        env:
+          GITHUB_BASE_REF: ${{ github.event.pull_request.base.ref }}
+          GITHUB_HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          pwsh -NoProfile -Command ". ./scripts/Checks/Check-Merge.ps1; Invoke-AppSourceMergeCheck"
+
+  pr-label-check:
+    name: PR Label Validation
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Run Check
+        env:
+          PR_LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+        run: |
+          pwsh -NoProfile -Command ". ./scripts/Checks/Check-PullRequestLabels.ps1; Invoke-PullRequestLabelCheck"
+
+  devops-link-check:
+    name: DevOps Link Check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Run Check
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          pwsh -NoProfile -Command ". ./scripts/Checks/Check-DevOpsLink.ps1; Invoke-DevOpsLinkCheck"
