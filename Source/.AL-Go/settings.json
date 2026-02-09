@@ -16,28 +16,6 @@
       "release/*"
     ]
   },
-  "deployToFashion-Dev-QA": {
-    "EnvironmentName": "Fashion-Dev-QA",
-    "DependencyInstallMode": "install",
-    "ContinuousDeployment": false,
-    "Scope": "Dev",
-    "SyncMode": "ForceSync",
-    "Branches": [
-      "main",
-      "feature/*"
-    ]
-  },
-  "deployToFashion-Dev": {
-    "EnvironmentName": "Fashion-Dev",
-    "DependencyInstallMode": "install",
-    "ContinuousDeployment": false,
-    "Scope": "Dev",
-    "SyncMode": "ForceSync",
-    "Branches": [
-      "main",
-      "feature/*"
-    ]
-  },
   "deliverToAppSource": {
     "productId": "ffbc69a9-f92d-427d-a875-4dd182e08cc0",
     "continuousDelivery": false,

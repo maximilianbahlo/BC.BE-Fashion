@@ -12,26 +12,6 @@
     "BE-Fashion-Demo.app.source"
   ],
   "testFolders": [],
-  "deployToFashion-Dev-QA": {
-    "EnvironmentName": "Fashion-Dev-QA",
-    "ContinuousDeployment": false,
-    "Scope": "Dev",
-    "SyncMode": "ForceSync",
-    "Branches": [
-      "main",
-      "feature/*"
-    ]
-  },
-  "deployToFashion-Dev": {
-    "EnvironmentName": "Fashion-Dev",
-    "ContinuousDeployment": false,
-    "Scope": "Dev",
-    "SyncMode": "ForceSync",
-    "Branches": [
-      "main",
-      "feature/*"
-    ]
-  },
   "deliverToAppSource": {
     "productId": "ea30dbdd-b61d-4195-997b-871903254d79",
     "continuousDelivery": false,
