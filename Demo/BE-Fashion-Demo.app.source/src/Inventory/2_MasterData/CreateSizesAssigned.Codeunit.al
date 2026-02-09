@@ -80,7 +80,7 @@ codeunit 5240969 "Create Sizes Assigned"
     local procedure AssignSizesToCupA() Result: List of [Code[10]]
     begin
         Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunCupsizeA(), SizeModule.CreateSizeW32(), 0);
+        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunCupsizeA(), SizeModule.CreateSize60(), 0);
         Result.Add(BETFNSizesAssignedGlobal.Size);
         Result.Add(BETFNSizesAssignedGlobal."Size Run");
 
@@ -160,7 +160,7 @@ codeunit 5240969 "Create Sizes Assigned"
     local procedure AssignSizesToCupB() Result: List of [Code[10]]
     begin
         Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunCupsizeB(), SizeModule.CreateSizeW32(), 0);
+        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunCupsizeB(), SizeModule.CreateSize60(), 0);
         Result.Add(BETFNSizesAssignedGlobal.Size);
         Result.Add(BETFNSizesAssignedGlobal."Size Run");
 
@@ -240,7 +240,7 @@ codeunit 5240969 "Create Sizes Assigned"
     procedure AssignSizestoCupC() Result: List of [Code[10]]
     begin
         Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunCupsizeC(), SizeModule.CreateSizeW32(), 0);
+        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunCupsizeC(), SizeModule.CreateSize60(), 0);
         Result.Add(BETFNSizesAssignedGlobal.Size);
         Result.Add(BETFNSizesAssignedGlobal."Size Run");
 
@@ -320,7 +320,7 @@ codeunit 5240969 "Create Sizes Assigned"
     procedure AssignSizestoCupD() Result: List of [Code[10]]
     begin
         Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunCupsizeD(), SizeModule.CreateSizeW32(), 0);
+        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunCupsizeD(), SizeModule.CreateSize60(), 0);
         Result.Add(BETFNSizesAssignedGlobal.Size);
         Result.Add(BETFNSizesAssignedGlobal."Size Run");
 
@@ -400,7 +400,7 @@ codeunit 5240969 "Create Sizes Assigned"
     procedure AssignSizesToCupE() Result: List of [Code[10]]
     begin
         Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunCupsizeE(), SizeModule.CreateSizeW32(), 0);
+        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunCupsizeE(), SizeModule.CreateSize60(), 0);
         Result.Add(BETFNSizesAssignedGlobal.Size);
         Result.Add(BETFNSizesAssignedGlobal."Size Run");
 
@@ -480,7 +480,7 @@ codeunit 5240969 "Create Sizes Assigned"
     procedure AssignSizestoCupF() Result: List of [Code[10]]
     begin
         Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunCupsizeF(), SizeModule.CreateSizeW32(), 0);
+        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunCupsizeF(), SizeModule.CreateSize60(), 0);
         Result.Add(BETFNSizesAssignedGlobal.Size);
         Result.Add(BETFNSizesAssignedGlobal."Size Run");
 
@@ -560,7 +560,7 @@ codeunit 5240969 "Create Sizes Assigned"
     procedure AssignSizestoCupG() Result: List of [Code[10]]
     begin
         Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunCupsizeG(), SizeModule.CreateSizeW32(), 0);
+        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunCupsizeG(), SizeModule.CreateSize60(), 0);
         Result.Add(BETFNSizesAssignedGlobal.Size);
         Result.Add(BETFNSizesAssignedGlobal."Size Run");
 
@@ -640,7 +640,7 @@ codeunit 5240969 "Create Sizes Assigned"
     procedure AssignSizestoCupH() Result: List of [Code[10]]
     begin
         Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunCupsizeH(), SizeModule.CreateSizeW32(), 0);
+        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunCupsizeH(), SizeModule.CreateSize60(), 0);
         Result.Add(BETFNSizesAssignedGlobal.Size);
         Result.Add(BETFNSizesAssignedGlobal."Size Run");
 
