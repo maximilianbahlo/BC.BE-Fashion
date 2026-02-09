@@ -14,7 +14,7 @@
   "testFolders": [],
   "deployToFashion-Dev-QA": {
     "EnvironmentName": "Fashion-Dev-QA",
-    "ContinuousDeployment": true,
+    "ContinuousDeployment": false,
     "Scope": "Dev",
     "SyncMode": "ForceSync",
     "Branches": [

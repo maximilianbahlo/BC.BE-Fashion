@@ -19,7 +19,7 @@
   "deployToFashion-Dev-QA": {
     "EnvironmentName": "Fashion-Dev-QA",
     "DependencyInstallMode": "install",
-    "ContinuousDeployment": true,
+    "ContinuousDeployment": false,
     "Scope": "Dev",
     "SyncMode": "ForceSync",
     "Branches": [
