@@ -26,8 +26,9 @@ $global:PARAMS_PROJECT = @{
 }
 
 # Defines the repositories you want to clone
+# IMPORTANT: Your Project you want to build and get the dependencies for has to be the first one in the following list. 
 $global:PARAMS_REPOS = @(
-    "https://github.com/BE-terna-OneBC/BC.BE-Fashion.git"
+    "https://github.com/BE-terna-OneBC/BC.BE-Fashion.git" # With this you will get the dependencies for the Fashion Repo.
 ) 
 
 # Feature Keys
