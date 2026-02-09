@@ -3,6 +3,7 @@ name: Be-Terna Checks
 on:
   # Only run on PRs that target protected branches.
   pull_request:
+    types: [opened, synchronize, reopened, edited, labeled, unlabeled]
     branches:
       - main
       - "release/**"
@@ -12,6 +13,8 @@ jobs:
   appsource-metadata-check:
     name: AppSource Metadata Protection
     runs-on: ubuntu-latest
+    # Only run on code changes, not on label/body updates
+    if: github.event.action != 'labeled' && github.event.action != 'unlabeled' && github.event.action != 'edited'
     permissions:
       contents: read
       pull-requests: read
@@ -32,6 +35,8 @@ jobs:
   pr-label-check:
     name: PR Label Validation
     runs-on: ubuntu-latest
+    # Run on code changes and label updates
+    if: github.event.action != 'edited'
     permissions:
       contents: read
       pull-requests: read
@@ -45,6 +50,8 @@ jobs:
           pwsh -NoProfile -Command ". ./scripts/Checks/Check-PullRequestLabels.ps1; Invoke-PullRequestLabelCheck"
 
   devops-link-check:
+    # Run on code changes and PR body/title edits
+    if: github.event.action != 'labeled' && github.event.action != 'unlabeled'
     name: DevOps Link Check
     runs-on: ubuntu-latest
     permissions:

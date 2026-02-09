@@ -37,8 +37,9 @@ function Invoke-AppSourceMergeCheck {
 	# Branches allowed to change protected files.
 	$ProtectedFileAllowedBranches = '^(meta|update)/|^patch-'
 
-	# Get changed files in the PR range.
-	$diff = git diff --name-only $baseSha $headSha
+	# Get changed files in the PR range (only changes made in the head branch).
+	# Using three-dot syntax to compare against merge-base, not absolute diff.
+	$diff = git diff --name-only "$baseSha...$headSha"
 	if ($LASTEXITCODE -ne 0) {
 		throw "Failed to compute diff between $baseSha and $headSha."
 	}
