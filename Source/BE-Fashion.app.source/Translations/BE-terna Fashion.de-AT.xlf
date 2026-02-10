@@ -843,6 +843,54 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet Report - View - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 629974051 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>External Document Upload</source>
+          <target state="translated">Upload externe Dokumente</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Fashion Doc. Multiple Upload - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 629974051 - Control 1374210327 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Select an Attachment Type for storing the external document.</source>
+          <target state="translated">Zum Speichern des externen Dokuments einen Dateianhangstyp auswählen.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Fashion Doc. Multiple Upload - Control Attachment Type Rec - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 629974051 - Control 1374210327 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Attachment Type</source>
+          <target state="translated">Dateianhangstyp</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Fashion Doc. Multiple Upload - Control Attachment Type Rec - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 629974051 - Action 2092600478 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Store the uploaded files.</source>
+          <target state="translated">Datei speichern.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Fashion Doc. Multiple Upload - Action ActOK - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 629974051 - Action 2092600478 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Import files</source>
+          <target state="translated">Dateien importieren</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Fashion Doc. Multiple Upload - Action ActOK - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 629974051 - Action 2314666416 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Chooes an Attachment Type for the selected documents.</source>
+          <target state="translated">Dateianhangstyp für die markierten Dateien auswählen.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Fashion Doc. Multiple Upload - Action SetAttachmentTypeInSelection - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 629974051 - Action 2314666416 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Set Attachment Type</source>
+          <target state="translated">Setze Dateianhangstyp</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Fashion Doc. Multiple Upload - Action SetAttachmentTypeInSelection - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 336492977 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>External Document</source>
+          <target state="translated">Externe Dokumente</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Tenant Media Set FactBox - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PermissionSet 2242863656 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BE-terna Fashion Intercompany, Edit</source>
           <target state="translated">FN Intercompany bearbeiten</target>
@@ -4403,7 +4451,7 @@
         </trans-unit>
         <trans-unit id="Enum 473853571 - EnumValue 3595860675 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Inventory Matrix</source>
-          <target state="needs-translation"/>
+          <target state="translated">Bestandsanzeige Matrix</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum Keep In Stock Source Type - EnumValue Inventory Matrix - Property Caption</note>
         </trans-unit>
@@ -4421,13 +4469,13 @@
         </trans-unit>
         <trans-unit id="Enum 473853571 - EnumValue 387971303 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Purchase Order</source>
-          <target state="needs-translation"/>
+          <target state="translated">Einkaufsbestellung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum Keep In Stock Source Type - EnumValue Purchase Order - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 473853571 - EnumValue 1673401186 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Sales Order</source>
-          <target state="needs-translation"/>
+          <target state="translated">Verkaufsauftrag</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum Keep In Stock Source Type - EnumValue Sales Order - Property Caption</note>
         </trans-unit>
@@ -43743,6 +43791,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Document - Field Storage Type Ex - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 65077076 - Field 1144581363 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Storage Type Filter</source>
+          <target state="translated">Dateianhangstypfilter</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Document - Field Storage Type Filter - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 65077076 - Field 3816938409 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Tracking-ID</source>
           <target state="translated">Tracking-ID</target>
@@ -44074,8 +44128,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Centr. Whse. Def. Loc. In SO - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 3778302012 - Field 3715925261 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Use Central Whse. as Def. Location in Sales Order</source>
-          <target state="translated">Zentrallager als Vorgabelagerort in VK-Auftrag verwenden</target>
+          <source>Use Central Whse. Wholesale as Def. Location in Sales Order</source>
+          <target state="translated">Zentrallager Großhandel als Vorgabelagerort in VK-Auftrag verwenden</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Centr. Whse. Def. Loc. In SO - Property Caption</note>
         </trans-unit>
@@ -45988,8 +46043,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Stocktakings - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3778302012 - Field 2732618636 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies whether suppress commit should be checked.</source>
-          <target state="translated">Gibt an, ob Commit unterdrücken aktiviert werden soll.</target>
+          <source>Specifies whether database commits should be suppressed during posting operations. When enabled, transactions are batched for better performance and to allow complete rollback in case of errors.</source>
+          <target state="translated">Legt fest, ob Datenbank-Commits während Buchungsvorgängen unterdrückt werden sollen. Wenn diese Option aktiviert ist, werden Batch-Transaktionen (Verbesserung der Leistung) durchgeführt und ein vollständiges Rollback im Fehlerfall sichergestellt.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Suppress Commit - Property ToolTip</note>
         </trans-unit>
@@ -82229,7 +82285,7 @@
         </trans-unit>
         <trans-unit id="Table 2990732175 - Field 1882905478 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Source No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Herkunftsnummer</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Keep In Stock Qties - Field Source No. - Property Caption</note>
         </trans-unit>
@@ -82241,7 +82297,7 @@
         </trans-unit>
         <trans-unit id="Table 2990732175 - Field 1753214751 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Source Type</source>
-          <target state="needs-translation"/>
+          <target state="translated">Herkunftsart</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Keep In Stock Qties - Field Source Type - Property Caption</note>
         </trans-unit>
@@ -125211,6 +125267,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Price Notif. Entry - Field Colour Code - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2415515570 - Field 61633210 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Colour Description.</source>
+          <target state="translated">Spezifiziert das Feld Farbbeschreibung.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Price Notif. Entry - Field Colour Description - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Table 2415515570 - Field 61633210 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Colour Description</source>
           <target state="translated">Farbbeschreibung</target>
@@ -125265,6 +125327,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Price Notif. Entry - Field Inventory - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2415515570 - Field 2842094365 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Item Description.</source>
+          <target state="translated">Gibt die Beschreibung des Artikels an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Price Notif. Entry - Field Item Description - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2415515570 - Field 2842094365 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item Description</source>
+          <target state="translated">Artikelbeschreibung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Price Notif. Entry - Field Item Description - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 2415515570 - Field 568743302 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item No.</source>
           <target state="translated">Gibt die Artikelnr. an.</target>
@@ -125276,6 +125350,18 @@
           <target state="translated">Artikelnr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Price Notif. Entry - Field Item No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2415515570 - Field 1805115540 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Item No. 2.</source>
+          <target state="translated">Gibt die Artikelnummer 2 an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Price Notif. Entry - Field Item No. 2 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2415515570 - Field 1805115540 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item No. 2</source>
+          <target state="translated">Artikelnr. 2</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Price Notif. Entry - Field Item No. 2 - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2415515570 - Field 2161572060 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Location Code.</source>
@@ -164103,6 +164189,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Fashion Document Mgt - Method CreateDocumentFromCamera - NamedType CouldNotTakePictureErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 611412178 - Method 1611734126 - NamedType 3764383116" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Some uploaded files have no %1 assigned. These files will be ignored. Continue?</source>
+          <target state="translated">Einigen hochgeladenen Dateien ist kein %1 zugewiesen. Diese Dateien werden ignoriert. Fortfahren?</target>
+          <note from="Developer" annotates="general" priority="2">%1 = Attachment Type</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Fashion Document Mgt - Method CreateFashionDocumentsFromTempRec - NamedType ConfirmLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 611412178 - Method 2728534814 - NamedType 857054006" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Importing %1 files.</source>
+          <target state="translated">Importiere %1 Dateien.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = No. of files</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Fashion Document Mgt - Method FillMultipleImportTempRec - NamedType DialogLbl</note>
+        </trans-unit>
         <trans-unit id="Codeunit 611412178 - Method 2248347168 - NamedType 2808463212" size-unit="char" translate="yes" xml:space="preserve">
           <source>Do you want to remove %1?</source>
           <target state="translated">Möchten Sie %1 entfernen?</target>
@@ -164126,6 +164224,12 @@
           <target state="translated">Abbruch wegen vorhandener Dokumente.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Fashion Document Mgt - Method RemoveDocumentsEx - NamedType ExistingDocumentsErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 611412178 - Method 1212835878 - NamedType 2180186744" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Choose %1 to upload files for %2 %3 %4</source>
+          <target state="translated">Wählen Sie %1, um Dateien für %2 %3 %4 hochzuladen.</target>
+          <note from="Developer" annotates="general" priority="2">%1: Caption Attachment Type; %2: Source Table Name; %3: Key Field Name, %4: Source No.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Fashion Document Mgt - Method UploadMulipleFiles - NamedType CaptionLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 3967952753 - NamedType 896234604" size-unit="char" translate="yes" xml:space="preserve">
           <source>Allocation</source>
@@ -167728,8 +167832,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE Free Movement Mgt - Method GetFreeTakeCaption - NamedType FreeTakeTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 757393674 - Method 1529647749 - NamedType 1154289936" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Scan Barcode or Source Bin</source>
-          <target state="translated">Barcode oder Herkunftslagerplatz scannen</target>
+          <source>Scan GTIN or Source Bin</source>
+          <target state="translated">GTIN oder Herkunftslagerplatz scannen</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE Free Movement Mgt - Method GetPutBoxLabelFreeTake - NamedType ScanBarcodeOrSourceBinLbl</note>
         </trans-unit>
@@ -193917,12 +194022,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Doc Typ Assgd - Control Shared Key IS - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 1932313237 - Property 2019332006" size-unit="char" translate="yes" xml:space="preserve">
-          <source>New,Process,Report,Attachment</source>
-          <target state="translated">Neu,Vorgang,Bericht,Dateianhänge</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Documents - Property PromotedActionCategories</note>
-        </trans-unit>
         <trans-unit id="Page 1932313237 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>External Documents</source>
           <target state="translated">Externe Dokumente</target>
@@ -193973,13 +194072,13 @@
         </trans-unit>
         <trans-unit id="Page 1932313237 - Action 841080877 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Create a new external document.</source>
-          <target state="translated">Errichten Sie ein neues Externes Dokument.</target>
+          <target state="translated">URL hinzufügen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Documents - Action New Ext. File Doc. - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1932313237 - Action 841080877 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>New</source>
-          <target state="translated">Neu</target>
+          <target state="translated">URL hinzufügen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Documents - Action New Ext. File Doc. - Property Caption</note>
         </trans-unit>
@@ -194018,6 +194117,18 @@
           <target state="translated">Importieren</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Documents - Action Upload File Ex - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1932313237 - Action 4286102274 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Upload one or more files. After selecting the files you have to assign Attachment Types to each file.</source>
+          <target state="translated">Laden Sie eine oder mehrere Dateien hoch. Nachdem Sie die Dateien ausgewählt haben, müssen Sie jeder Datei einen Anhangstyp zuweisen.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Documents - Action UploadMultipleFiles - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1932313237 - Action 4286102274 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Upload files...</source>
+          <target state="translated">Dateien hochladen...</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Documents - Action UploadMultipleFiles - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 753667950 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>External Documents Pictures</source>
@@ -198806,6 +198917,18 @@
           <target state="translated">Datei-Upload</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN FNDoc DragDrop Area - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 579679959 - Action 4286102274 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Upload one or more files. After selecting the files you have to assign Attachment Types to each file.</source>
+          <target state="translated">Laden Sie eine oder mehrere Dateien hoch. Nachdem Sie die Dateien ausgewählt haben, müssen Sie jeder Datei einen Anhangstyp zuweisen.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN FNDoc DragDrop Area - Action UploadMultipleFiles - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 579679959 - Action 4286102274 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Upload files...</source>
+          <target state="translated">Dateien hochladen...</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN FNDoc DragDrop Area - Action UploadMultipleFiles - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3039401296 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Lines</source>
@@ -279286,8 +279409,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Physical Invt Rcdg Ext - Action BET FN Check Document - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 3738422012 - Action 3328474737 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1097750429">
-          <source>Import a list of counted inventory items from a file.</source>
-          <target state="translated">Eine Liste der gezählten Lagerartikel aus einer Datei importieren.</target>
+          <source>Import a list of counted inventory items from a file. You will need following values: Location Code, GTIN, Quantity, Date, Time, Responsible Employee, Shelf Bin Code</source>
+          <target state="translated">Eine Liste der gezählten Lagerartikel aus einer Datei importieren. Sie benötigen folgende Werte: Lagerortcode, GTIN, Menge, Datum, Uhrzeit, Mitarbeiter Nr., Lagerplatzcode.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Physical Invt Rcdg Ext - Action BET FN I&amp;mport Recording Lines_FN - Property ToolTip</note>
         </trans-unit>
@@ -286936,8 +287060,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN EDI PurchHeader Ext - Field BET FN EDI Order No Vendor - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2396353283 - Field 3813142574 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2072992664">
-          <source>Specifies the Freight Charge.</source>
-          <target state="translated">Gibt die Frachtkosten an.</target>
+          <source>Specifies the freight charge amount in the document currency. The freight charge line is automatically added when the document is released.</source>
+          <target state="translated">Gibt den Betrag der Frachtkosten in der Belegwährung an. Die Frachtkostenzeile wird automatisch hinzugefügt, wenn der Beleg freigegeben wird.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN EDI PurchHeader Ext - Field BET FN Freight Charge - Property ToolTip</note>
         </trans-unit>
@@ -286948,8 +287073,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN EDI PurchHeader Ext - Field BET FN Freight Charge - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2396353283 - Field 1042001609 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2072992664">
-          <source>Specifies the Freight Charge Code.</source>
-          <target state="translated">Gibt 'Frachtkosten Zu-/Abschlagscode' an.</target>
+          <source>Specifies the item charge code to use for the freight charge line. The freight charge line is automatically added when the document is released.</source>
+          <target state="translated">Gibt 'Frachtkosten Zu-/Abschlagscode' an. Die Frachtkostenzeile wird automatisch hinzugefügt, wenn der Beleg freigegeben wird.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN EDI PurchHeader Ext - Field BET FN Freight Charge Code - Property ToolTip</note>
         </trans-unit>
