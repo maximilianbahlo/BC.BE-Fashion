@@ -9,7 +9,7 @@ page 5407649 "Process Chain Templ Ln"
     Caption = 'Process Chain Template Line';
     PageType = List;
     SourceTable = "Process Chain Templ Ln";
-    UsageCategory = Lists;
+    UsageCategory = None;
     Editable = false;
     InsertAllowed = false;
     ModifyAllowed = false;
