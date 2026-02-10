@@ -63,7 +63,7 @@ tableextension 5079235 "BET FN EDI PurchHeader Ext" extends "Purchase Header"
             Caption = 'Freight Charge (Document Currency)';
             DecimalPlaces = 2 : 2;
             MinValue = 0;
-            ToolTip = 'Specifies the Freight Charge.';
+            ToolTip = 'Specifies the freight charge amount in the document currency. The freight charge line is automatically added when the document is released.';
             trigger OnValidate()
             begin
                 TestStatusOpen();
@@ -77,7 +77,7 @@ tableextension 5079235 "BET FN EDI PurchHeader Ext" extends "Purchase Header"
             DataClassification = CustomerContent;
             Caption = 'Freight Charge Code';
             TableRelation = "Item Charge";
-            ToolTip = 'Specifies the Freight Charge Code.';
+            ToolTip = 'Specifies the item charge code to use for the freight charge line. The freight charge line is automatically added when the document is released.';
         }
         field(5407709; "BET FN OUT SLSRPT No Consgt"; Code[35])
         {
