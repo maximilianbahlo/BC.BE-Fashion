@@ -81,6 +81,7 @@ table 5079319 "BET FN Price Notif. Entry"
             CalcFormula = lookup("BET FN Colours Assigned"."Colour Description" where("Item No." = field("Item No."),
                                                                                 "Colour Code" = field("Colour Code")));
             Caption = 'Colour Description';
+            ToolTip = 'Specifies the Colour Description.';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -93,6 +94,22 @@ table 5079319 "BET FN Price Notif. Entry"
         {
             Caption = 'Reduction Date';
             ToolTip = 'Specifies the Reduction Date.';
+        }
+        field(14; "Item No. 2"; Code[20])
+        {
+            Caption = 'Item No. 2';
+            ToolTip = 'Specifies the Item No. 2.';
+            FieldClass = FlowField;
+            CalcFormula = lookup(Item."No. 2" where("No." = field("Item No.")));
+            Editable = false;
+        }
+        field(15; "Item Description"; Text[100])
+        {
+            Caption = 'Item Description';
+            ToolTip = 'Specifies the Item Description.';
+            FieldClass = FlowField;
+            CalcFormula = lookup(Item.Description where("No." = field("Item No.")));
+            Editable = false;
         }
     }
 

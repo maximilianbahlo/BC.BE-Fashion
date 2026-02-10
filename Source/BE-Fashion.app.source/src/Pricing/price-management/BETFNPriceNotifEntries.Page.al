@@ -36,8 +36,20 @@ page 5407561 "BET FN Price Notif. Entries"
                 field("Item No."; Rec."Item No.")
                 {
                 }
+                field("Item No. 2"; Rec."Item No. 2")
+                {
+                    Visible = false;
+                }
+                field("Item Description"; Rec."Item Description")
+                {
+                    Visible = false;
+                }
                 field("Colour Code"; Rec."Colour Code")
                 {
+                }
+                field("Colour Description"; Rec."Colour Description")
+                {
+                    Visible = false;
                 }
                 field(Status; Rec.Status)
                 {
