@@ -914,7 +914,7 @@ table 5079200 "BET FN Fashion Setup"
         field(5407840; "Centr. Whse. Def. Loc. In SO"; Boolean)
         {
 
-            Caption = 'Use Central Whse. as Def. Location in Sales Order';
+            Caption = 'Use Central Whse. Wholesale as Def. Location in Sales Order';
             ToolTip = 'Specifies the default Location Code for Sales Orders.';
         }
         field(5407841; "Use Item Category"; Boolean)
