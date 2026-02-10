@@ -106,11 +106,11 @@ page 5079282 "BET FN Main Waregroup"
     /// <returns>Return value of type Text.</returns>
     procedure GetSelectionFilter(): Text
     var
-        MainWaregroup_LT: Record "BET FN Main Waregroup";
-        SelectionFilterManagement_LC: Codeunit "BET FN Selctn Fltr Mgt Funcs";
+        BETFNMainWaregroup: Record "BET FN Main Waregroup";
+        BETFNSelctnFltrMgtFuncs: Codeunit "BET FN Selctn Fltr Mgt Funcs";
     begin
-        CurrPage.SetSelectionFilter(MainWaregroup_LT);
-        exit(SelectionFilterManagement_LC.GetSelectionFilterForMainWaregroup_FN(MainWaregroup_LT));
+        CurrPage.SetSelectionFilter(BETFNMainWaregroup);
+        exit(BETFNSelctnFltrMgtFuncs.GetSelectionFilter(BETFNMainWaregroup, BETFNMainWaregroup.FieldNo(Code)));
     end;
 
     /// <summary>

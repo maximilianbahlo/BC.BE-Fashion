@@ -60,20 +60,20 @@ page 5079301 "BET FN Posting Code Selection"
 
     procedure GetSelectionFilterPostCode_FN(): Text
     var
-        PostCode_LT: Record "Post Code";
-        SelectionFilterManagement_LC: Codeunit "BET FN Selctn Fltr Mgt Funcs";
+        PostCode: Record "Post Code";
+        BETFNSelctnFltrMgtFuncs: Codeunit "BET FN Selctn Fltr Mgt Funcs";
     begin
-        CurrPage.SetSelectionFilter(PostCode_LT);
-        exit(SelectionFilterManagement_LC.GetSelectionFilterForPostCode_FN(PostCode_LT));
+        CurrPage.SetSelectionFilter(PostCode);
+        exit(BETFNSelctnFltrMgtFuncs.GetSelectionFilter(PostCode, PostCode.FieldNo(Code)));
     end;
 
     procedure GetSelectionFilterCity_FN(): Text
     var
-        PostCode_LT: Record "Post Code";
-        SelectionFilterManagement_LC: Codeunit "BET FN Selctn Fltr Mgt Funcs";
+        PostCode: Record "Post Code";
+        BETFNSelctnFltrMgtFuncs: Codeunit "BET FN Selctn Fltr Mgt Funcs";
     begin
-        CurrPage.SetSelectionFilter(PostCode_LT);
-        exit(SelectionFilterManagement_LC.GetSelectionFilterForCity_FN(PostCode_LT));
+        CurrPage.SetSelectionFilter(PostCode);
+        exit(BETFNSelctnFltrMgtFuncs.GetSelectionFilter(PostCode, PostCode.FieldNo(City)));
     end;
 }
 

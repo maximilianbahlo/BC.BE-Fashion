@@ -21,10 +21,10 @@ pageextension 5407695 "BET FN Countries Regions Ext" extends "Countries/Regions"
     /// <returns>Return value of type Text.</returns>
     procedure BETFNGetSelectionFilter(): Text
     var
-        CountryRegion_LT: Record "Country/Region";
-        SelectionFilterManagement_LC: Codeunit "BET FN Selctn Fltr Mgt Funcs";
+        CountryRegion: Record "Country/Region";
+        BETFNSelctnFltrMgtFuncs: Codeunit "BET FN Selctn Fltr Mgt Funcs";
     begin
-        CurrPage.SetSelectionFilter(CountryRegion_LT);
-        exit(SelectionFilterManagement_LC.GetSelectionFilterForCountryRegionCode_FN(CountryRegion_LT));
+        CurrPage.SetSelectionFilter(CountryRegion);
+        exit(BETFNSelctnFltrMgtFuncs.GetSelectionFilter(CountryRegion, CountryRegion.FieldNo(Code)));
     end;
 }

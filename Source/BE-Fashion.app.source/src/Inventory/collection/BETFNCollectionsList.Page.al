@@ -141,11 +141,11 @@ page 5138724 "BET FN Collections List"
     /// <returns>Return value of type Text.</returns>
     procedure GetSelectionFilter(): Text
     var
-        Collection_LT: Record "BET FN Collection Header";
-        SelectionFilterManagement_LC: Codeunit "BET FN Selctn Fltr Mgt Funcs";
+        Collection: Record "BET FN Collection Header";
+        BETFNSelctnFltrMgtFuncs: Codeunit "BET FN Selctn Fltr Mgt Funcs";
     begin
-        CurrPage.SetSelectionFilter(Collection_LT);
-        exit(SelectionFilterManagement_LC.GetSelectionFilterForCollection_FN(Collection_LT));
+        CurrPage.SetSelectionFilter(Collection);
+        exit(BETFNSelctnFltrMgtFuncs.GetSelectionFilter(Collection, Collection.FieldNo("No.")));
     end;
 }
 

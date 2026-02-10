@@ -172,11 +172,11 @@ page 5079239 "BET FN Agent List"
     /// <returns>Return value of type Text.</returns>
     procedure GetSelectionFilter_FN(): Text
     var
-        Agent: Record "BET FN Agent";
-        SelectionFilterManagement: Codeunit "BET FN Selctn Fltr Mgt Funcs";
+        BETFNAgent: Record "BET FN Agent";
+        BETFNSelctnFltrMgtFuncs: Codeunit "BET FN Selctn Fltr Mgt Funcs";
     begin
-        CurrPage.SetSelectionFilter(Agent);
-        exit(SelectionFilterManagement.GetSelectionFilterForAgent_FN(Agent));
+        CurrPage.SetSelectionFilter(BETFNAgent);
+        exit(BETFNSelctnFltrMgtFuncs.GetSelectionFilter(BETFNAgent, BETFNAgent.FieldNo(Code)));
     end;
 
     /// <summary>

@@ -218,7 +218,7 @@ pageextension 5407878 "BET FN Purchase Order List Ext" extends "Purchase Order L
         BETFNSelctnFltrMgtFuncs: Codeunit "BET FN Selctn Fltr Mgt Funcs";
     begin
         CurrPage.SetSelectionFilter(PurchaseHeader);
-        exit(BETFNSelctnFltrMgtFuncs.GetSelectionFilterForPurchHeader_FN(PurchaseHeader));
+        exit(BETFNSelctnFltrMgtFuncs.GetSelectionFilter(PurchaseHeader, PurchaseHeader.FieldNo("No.")));
     end;
 
     var

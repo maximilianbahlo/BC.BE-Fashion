@@ -26,7 +26,7 @@ pageextension 5079267 "BET FN Item Lookup Ext" extends "Item Lookup"
         BETFNSelctnFltrMgtFuncs: Codeunit "BET FN Selctn Fltr Mgt Funcs";
     begin
         CurrPage.SetSelectionFilter(Item);
-        exit(BETFNSelctnFltrMgtFuncs.GetSelectionFilterForItemNo2_FN(Item));
+        exit(BETFNSelctnFltrMgtFuncs.GetSelectionFilter(Item, Item.FieldNo("No. 2")));
     end;
 
     /// <summary>
@@ -39,7 +39,7 @@ pageextension 5079267 "BET FN Item Lookup Ext" extends "Item Lookup"
         BETFNSelctnFltrMgtFuncs: Codeunit "BET FN Selctn Fltr Mgt Funcs";
     begin
         CurrPage.SetSelectionFilter(Item);
-        exit(BETFNSelctnFltrMgtFuncs.GetSelectionFilterForVendorItemNo_FN(Item));
+        exit(BETFNSelctnFltrMgtFuncs.GetSelectionFilter(Item, Item.FieldNo("Vendor Item No.")));
     end;
 
 }

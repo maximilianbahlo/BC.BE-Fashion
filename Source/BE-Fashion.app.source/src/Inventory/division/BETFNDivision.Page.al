@@ -106,11 +106,11 @@ page 5079243 "BET FN Division"
     /// <returns>Return value of type Text.</returns>
     procedure GetSelectionFilter(): Text
     var
-        Division_LT: Record "BET FN Division";
-        SelectionFilterManagement_LC: Codeunit "BET FN Selctn Fltr Mgt Funcs";
+        BETFNDivision: Record "BET FN Division";
+        BETFNSelctnFltrMgtFuncs: Codeunit "BET FN Selctn Fltr Mgt Funcs";
     begin
-        CurrPage.SetSelectionFilter(Division_LT);
-        exit(SelectionFilterManagement_LC.GetSelectionFilterForDivision_FN(Division_LT));
+        CurrPage.SetSelectionFilter(BETFNDivision);
+        exit(BETFNSelctnFltrMgtFuncs.GetSelectionFilter(BETFNDivision, BETFNDivision.FieldNo(Code)));
     end;
 
     /// <summary>

@@ -41,7 +41,10 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
         Inbound_L: Boolean;
         PostingType_L: Option Shipment,Receipt,WithoutTransit;
     begin
+#pragma warning disable AL0432
         OnBeforePostTransferWithoutTransit(Rec);
+#pragma warning restore AL0432
+        OnBeforePostTransferWithoutTransit2(Rec, TempWhseShptHeader_GT, TempWhseRcptHeader_GTT);
 
         // [Innercompany] Innercompany Umlagerungen: Es wird keine Umlagerung gebucht, sondern über VK- und EK-Rechnung gebucht.
         PostAsInnercompany_G := InnercompanyPostingMgt_LC.IsSalesNeeded(Rec, Inbound_L, PostingType_L::WithoutTransit);
@@ -877,8 +880,14 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
     begin
     end;
 
+    [Obsolete('#47850: use OnBeforePostTransferWithoutTransit2() instead.', '27.3')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforePostTransferWithoutTransit(var TransferHeader: Record "Transfer Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePostTransferWithoutTransit2(var TransferHeader: Record "Transfer Header"; var TempWhseShptHeader: Record "Warehouse Shipment Header" temporary; var TempWhseRcptHeader: Record "Warehouse Receipt Header" temporary)
     begin
     end;
 

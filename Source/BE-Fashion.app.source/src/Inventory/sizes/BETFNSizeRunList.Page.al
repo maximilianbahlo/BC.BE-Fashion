@@ -443,11 +443,11 @@ page 5079205 "BET FN Size Run List"
     /// <returns>Return value of type Text.</returns>
     procedure GetSelectionFilter(): Text
     var
-        SizeRunsTotal: Record "BET FN Size Runs Total";
+        BETFNSizeRunsTotal: Record "BET FN Size Runs Total";
         BETFNSelctnFltrMgtFuncs: Codeunit "BET FN Selctn Fltr Mgt Funcs";
     begin
-        CurrPage.SetSelectionFilter(SizeRunsTotal);
-        exit(BETFNSelctnFltrMgtFuncs.GetSelectionFilterForSizeRun_FN(SizeRunsTotal));
+        CurrPage.SetSelectionFilter(BETFNSizeRunsTotal);
+        exit(BETFNSelctnFltrMgtFuncs.GetSelectionFilter(BETFNSizeRunsTotal, BETFNSizeRunsTotal.FieldNo(Code)));
     end;
 
     /// <summary>
