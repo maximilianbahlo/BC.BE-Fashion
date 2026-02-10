@@ -7,6 +7,8 @@ codeunit 5240974 "Demo Tool Event Subscribers"
 {
     Access = Internal;
 
+    Permissions =
+        tabledata "BET FN Fashion Setup" = R;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Company-Initialize", OnCompanyInitialize, '', false, false)]
     local procedure OnCompanyInitialize()
