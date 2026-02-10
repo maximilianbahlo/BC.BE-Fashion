@@ -106,7 +106,7 @@ page 5079206 "BET FN Assigned Size Runs"
         BETFNSelctnFltrMgtFuncs: Codeunit "BET FN Selctn Fltr Mgt Funcs";
     begin
         CurrPage.SetSelectionFilter(BETFNSizeRunsAssigned);
-        exit(BETFNSelctnFltrMgtFuncs.GetSelectionFilterForSizeRunsAssigned_FN(BETFNSizeRunsAssigned));
+        exit(BETFNSelctnFltrMgtFuncs.GetSelectionFilter(BETFNSizeRunsAssigned, BETFNSizeRunsAssigned.FieldNo("Size Run")));
     end;
 }
 

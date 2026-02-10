@@ -71,11 +71,11 @@ page 5079204 "BET FN Size List"
     /// <returns>Return value of type Text.</returns>
     procedure GetSelectionFilter(): Text
     var
-        SizesTotal_LT: Record "BET FN Sizes Total";
-        SelectionFilterManagement_LC: Codeunit "BET FN Selctn Fltr Mgt Funcs";
+        BETFNSizesTotal: Record "BET FN Sizes Total";
+        BETFNSelctnFltrMgtFuncs: Codeunit "BET FN Selctn Fltr Mgt Funcs";
     begin
-        CurrPage.SetSelectionFilter(SizesTotal_LT);
-        exit(SelectionFilterManagement_LC.GetSelectionFilterForSize_FN(SizesTotal_LT));
+        CurrPage.SetSelectionFilter(BETFNSizesTotal);
+        exit(BETFNSelctnFltrMgtFuncs.GetSelectionFilter(BETFNSizesTotal, BETFNSizesTotal.FieldNo(Code)));
     end;
 
     /// <summary>

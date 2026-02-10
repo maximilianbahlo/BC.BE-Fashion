@@ -128,11 +128,11 @@ page 5079226 "BET FN Brands List"
     /// <returns>Return value of type Text.</returns>
     procedure GetSelectionFilter(): Text
     var
-        Brand_LT: Record "BET FN Brand";
-        SelectionFilterManagement_LC: Codeunit "BET FN Selctn Fltr Mgt Funcs";
+        Brand: Record "BET FN Brand";
+        BETFNSelctnFltrMgtFuncs: Codeunit "BET FN Selctn Fltr Mgt Funcs";
     begin
-        CurrPage.SetSelectionFilter(Brand_LT);
-        exit(SelectionFilterManagement_LC.GetSelectionFilterForBrand_FN(Brand_LT));
+        CurrPage.SetSelectionFilter(Brand);
+        exit(BETFNSelctnFltrMgtFuncs.GetSelectionFilter(Brand, Brand.FieldNo(Code)));
     end;
 
     /// <summary>

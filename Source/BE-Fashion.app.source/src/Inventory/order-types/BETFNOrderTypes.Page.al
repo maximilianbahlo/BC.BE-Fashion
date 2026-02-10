@@ -62,11 +62,11 @@ page 5079370 "BET FN Order Types"
     /// <returns>Return value of type Text.</returns>
     procedure GetSelectionFilter_FN(): Text
     var
-        OrderType_LT: Record "BET FN Order Type";
-        SelectionFilterManagement: Codeunit "BET FN Selctn Fltr Mgt Funcs";
+        OrderType: Record "BET FN Order Type";
+        BETFNSelctnFltrMgtFuncs: Codeunit "BET FN Selctn Fltr Mgt Funcs";
     begin
-        CurrPage.SetSelectionFilter(OrderType_LT);
-        exit(SelectionFilterManagement.GetSelectionFilterForOrderType_FN(OrderType_LT));
+        CurrPage.SetSelectionFilter(OrderType);
+        exit(BETFNSelctnFltrMgtFuncs.GetSelectionFilter(OrderType, OrderType.FieldNo(Code)));
     end;
 
     /// <summary>

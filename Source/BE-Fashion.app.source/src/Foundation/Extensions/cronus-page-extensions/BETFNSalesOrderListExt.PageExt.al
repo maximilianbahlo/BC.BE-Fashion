@@ -198,6 +198,6 @@ pageextension 5407905 "BET FN Sales Order List Ext" extends "Sales Order List"
         BETFNSelctnFltrMgtFuncs: Codeunit "BET FN Selctn Fltr Mgt Funcs";
     begin
         CurrPage.SetSelectionFilter(SalesHeader);
-        exit(BETFNSelctnFltrMgtFuncs.GetSelectionFilterForSalesHeader_FN(SalesHeader));
+        exit(BETFNSelctnFltrMgtFuncs.GetSelectionFilter(SalesHeader, SalesHeader.FieldNo("No.")));
     end;
 }

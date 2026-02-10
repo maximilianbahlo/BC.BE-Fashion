@@ -11,6 +11,7 @@ codeunit 5079425 "BET FN Selctn Fltr Mgt Funcs"
     /// </summary>
     /// <param name="Brand_PT">VAR Record "BET FN Brand".</param>
     /// <returns>Return value of type Text.</returns>
+    [Obsolete('#47783. Pending removal - Will be removed - Use function GetSelectionFilter instead', '27.3')]
     procedure GetSelectionFilterForBrand_FN(var Brand_PT: Record "BET FN Brand"): Text
     var
         SelectionFilterManagement_LC: Codeunit SelectionFilterManagement;
@@ -25,6 +26,7 @@ codeunit 5079425 "BET FN Selctn Fltr Mgt Funcs"
     /// </summary>
     /// <param name="ItemCategory_PT">VAR Record "Item Category".</param>
     /// <returns>Return value of type Text.</returns>
+    [Obsolete('#47783. Pending removal - Will be removed - Use function GetSelectionFilter instead', '27.3')]
     procedure GetSelectionFilterForItemCategory_FN(var ItemCategory_PT: Record "Item Category"): Text
     var
         SelectionFilterManagement_LC: Codeunit SelectionFilterManagement;
@@ -39,6 +41,7 @@ codeunit 5079425 "BET FN Selctn Fltr Mgt Funcs"
     /// </summary>
     /// <param name="MainWaregroup_PT">VAR Record "BET FN Main Waregroup".</param>
     /// <returns>Return value of type Text.</returns>
+    [Obsolete('#47783. Pending removal - Will be removed - Use function GetSelectionFilter instead', '27.3')]
     procedure GetSelectionFilterForMainWaregroup_FN(var MainWaregroup_PT: Record "BET FN Main Waregroup"): Text
     var
         SelectionFilterManagement_LC: Codeunit SelectionFilterManagement;
@@ -53,6 +56,7 @@ codeunit 5079425 "BET FN Selctn Fltr Mgt Funcs"
     /// </summary>
     /// <param name="Division_PT">VAR Record "BET FN Division".</param>
     /// <returns>Return value of type Text.</returns>
+    [Obsolete('#47783. Pending removal - Will be removed - Use function GetSelectionFilter instead', '27.3')]
     procedure GetSelectionFilterForDivision_FN(var Division_PT: Record "BET FN Division"): Text
     var
         SelectionFilterManagement_LC: Codeunit SelectionFilterManagement;
@@ -67,6 +71,7 @@ codeunit 5079425 "BET FN Selctn Fltr Mgt Funcs"
     /// </summary>
     /// <param name="BETFNColour">VAR Record "BET FN Colour".</param>
     /// <returns>Return value of type Text.</returns>
+    [Obsolete('#47783. Pending removal - Will be removed - Use function GetSelectionFilter instead', '27.3')]
     procedure GetSelectionFilterForColour_FN(var BETFNColour: Record "BET FN Colour"): Text
     var
         SelectionFilterManagement: Codeunit SelectionFilterManagement;
@@ -81,6 +86,7 @@ codeunit 5079425 "BET FN Selctn Fltr Mgt Funcs"
     /// </summary>
     /// <param name="BETFNColoursAssigned">VAR Record "BET FN Colours Assigned".</param>
     /// <returns>Return value of type Text.</returns>
+    [Obsolete('#47783. Pending removal - Will be removed - Use function GetSelectionFilter instead', '27.3')]
     procedure GetSelectionFilterForColoursAssigned_FN(var BETFNColoursAssigned: Record "BET FN Colours Assigned"): Text
     var
         SelectionFilterManagement: Codeunit SelectionFilterManagement;
@@ -95,6 +101,7 @@ codeunit 5079425 "BET FN Selctn Fltr Mgt Funcs"
     /// </summary>
     /// <param name="SizeRunsTotal">VAR Record "BET FN Size Runs Total".</param>
     /// <returns>Return value of type Text.</returns>
+    [Obsolete('#47783. Pending removal - Will be removed - Use function GetSelectionFilter instead', '27.3')]
     procedure GetSelectionFilterForSizeRun_FN(var SizeRunsTotal: Record "BET FN Size Runs Total"): Text
     var
         SelectionFilterManagement: Codeunit SelectionFilterManagement;
@@ -109,6 +116,7 @@ codeunit 5079425 "BET FN Selctn Fltr Mgt Funcs"
     /// </summary>
     /// <param name="BETFNSizeRunsAssigned">VAR Record "BET FN Size Runs Assigned".</param>
     /// <returns>Return value of type Text.</returns>
+    [Obsolete('#47783. Pending removal - Will be removed - Use function GetSelectionFilter instead', '27.3')]
     procedure GetSelectionFilterForSizeRunsAssigned_FN(var BETFNSizeRunsAssigned: Record "BET FN Size Runs Assigned"): Text
     var
         SelectionFilterManagement: Codeunit SelectionFilterManagement;
@@ -123,6 +131,7 @@ codeunit 5079425 "BET FN Selctn Fltr Mgt Funcs"
     /// </summary>
     /// <param name="SizesTotal_PT">VAR Record "BET FN Sizes Total".</param>
     /// <returns>Return value of type Text.</returns>
+    [Obsolete('#47783. Pending removal - Will be removed - Use function GetSelectionFilter instead', '27.3')]
     procedure GetSelectionFilterForSize_FN(var SizesTotal_PT: Record "BET FN Sizes Total"): Text
     var
         SelectionFilterManagement_LC: Codeunit SelectionFilterManagement;
@@ -137,6 +146,7 @@ codeunit 5079425 "BET FN Selctn Fltr Mgt Funcs"
     /// </summary>
     /// <param name="PurchaseHeader_PT">VAR Record "Purchase Header".</param>
     /// <returns>Return value of type Text.</returns>
+    [Obsolete('#47783. Pending removal - Will be removed - Use function GetSelectionFilter instead', '27.3')]
     procedure GetSelectionFilterForPurchHeader_FN(var PurchaseHeader_PT: Record "Purchase Header"): Text
     var
         SelectionFilterManagement_LC: Codeunit SelectionFilterManagement;
@@ -151,6 +161,7 @@ codeunit 5079425 "BET FN Selctn Fltr Mgt Funcs"
     /// </summary>
     /// <param name="SalesHeader_PT">VAR Record "Sales Header".</param>
     /// <returns>Return value of type Text.</returns>
+    [Obsolete('#47783. Pending removal - Will be removed - Use function GetSelectionFilter instead', '27.3')]
     procedure GetSelectionFilterForSalesHeader_FN(var SalesHeader_PT: Record "Sales Header"): Text
     var
         SelectionFilterManagement_LC: Codeunit SelectionFilterManagement;
@@ -165,6 +176,7 @@ codeunit 5079425 "BET FN Selctn Fltr Mgt Funcs"
     /// </summary>
     /// <param name="Item">VAR Record Item.</param>
     /// <returns>Return value of type Text.</returns>
+    [Obsolete('#47783. Pending removal - Will be removed - Use function GetSelectionFilter instead', '27.3')]
     procedure GetSelectionFilterForItemNo2_FN(var Item: Record Item): Text
     var
         SelectionFilterManagement_LC: Codeunit SelectionFilterManagement;
@@ -179,6 +191,7 @@ codeunit 5079425 "BET FN Selctn Fltr Mgt Funcs"
     /// </summary>
     /// <param name="Season_PT">VAR Record "BET FN Season".</param>
     /// <returns>Return value of type Text.</returns>
+    [Obsolete('#47783. Pending removal - Will be removed - Use function GetSelectionFilter instead', '27.3')]
     procedure GetSelectionFilterForSeason_FN(var Season_PT: Record "BET FN Season"): Text
     var
         SelectionFilterManagement_LC: Codeunit SelectionFilterManagement;
@@ -193,6 +206,7 @@ codeunit 5079425 "BET FN Selctn Fltr Mgt Funcs"
     /// </summary>
     /// <param name="Collection_PT">VAR Record "BET FN Collection Header".</param>
     /// <returns>Return value of type Text.</returns>
+    [Obsolete('#47783. Pending removal - Will be removed - Use function GetSelectionFilter instead', '27.3')]
     procedure GetSelectionFilterForCollection_FN(var Collection_PT: Record "BET FN Collection Header"): Text
     var
         SelectionFilterManagement_LC: Codeunit SelectionFilterManagement;
@@ -207,6 +221,7 @@ codeunit 5079425 "BET FN Selctn Fltr Mgt Funcs"
     /// </summary>
     /// <param name="Agent_PT">VAR Record "BET FN Agent".</param>
     /// <returns>Return value of type Text.</returns>
+    [Obsolete('#47783. Pending removal - Will be removed - Use function GetSelectionFilter instead', '27.3')]
     procedure GetSelectionFilterForAgent_FN(var Agent_PT: Record "BET FN Agent"): Text
     var
         SelectionFilterManagement_LC: Codeunit SelectionFilterManagement;
@@ -222,6 +237,7 @@ codeunit 5079425 "BET FN Selctn Fltr Mgt Funcs"
     /// </summary>
     /// <param name="PostCode_PT">VAR Record "Post Code".</param>
     /// <returns>Return value of type Text.</returns>
+    [Obsolete('#47783. Pending removal - Will be removed - Use function GetSelectionFilter instead', '27.3')]
     procedure GetSelectionFilterForPostCode_FN(var PostCode_PT: Record "Post Code"): Text
     var
         SelectionFilterManagement_LC: Codeunit SelectionFilterManagement;
@@ -237,6 +253,7 @@ codeunit 5079425 "BET FN Selctn Fltr Mgt Funcs"
     /// </summary>
     /// <param name="PostCode_PT">VAR Record "Post Code".</param>
     /// <returns>Return value of type Text.</returns>
+    [Obsolete('#47783. Pending removal - Will be removed - Use function GetSelectionFilter instead', '27.3')]
     procedure GetSelectionFilterForCity_FN(var PostCode_PT: Record "Post Code"): Text
     var
         SelectionFilterManagement_LC: Codeunit SelectionFilterManagement;
@@ -252,6 +269,7 @@ codeunit 5079425 "BET FN Selctn Fltr Mgt Funcs"
     /// </summary>
     /// <param name="CountryRegion_PT">VAR Record "Country/Region".</param>
     /// <returns>Return value of type Text.</returns>
+    [Obsolete('#47783. Pending removal - Will be removed - Use function GetSelectionFilter instead', '27.3')]
     procedure GetSelectionFilterForCountryRegionCode_FN(var CountryRegion_PT: Record "Country/Region"): Text
     var
         SelectionFilterManagement_LC: Codeunit SelectionFilterManagement;
@@ -267,6 +285,7 @@ codeunit 5079425 "BET FN Selctn Fltr Mgt Funcs"
     /// </summary>
     /// <param name="Item">VAR Record Item.</param>
     /// <returns>Return value of type Text.</returns>
+    [Obsolete('#47783. Pending removal - Will be removed - Use function GetSelectionFilter instead', '27.3')]
     procedure GetSelectionFilterForVendorItemNo_FN(var Item: Record Item): Text
     var
         SelectionFilterManagement_LC: Codeunit SelectionFilterManagement;
@@ -281,6 +300,7 @@ codeunit 5079425 "BET FN Selctn Fltr Mgt Funcs"
     /// </summary>
     /// <param name="OrderType_LT">VAR Record "BET FN Order Type".</param>
     /// <returns>Return value of type Text.</returns>
+    [Obsolete('#47783. Pending removal - Will be removed - Use function GetSelectionFilter instead', '27.3')]
     procedure GetSelectionFilterForOrderType_FN(var OrderType_LT: Record "BET FN Order Type"): Text
     var
         SelectionFilterManagement_LC: Codeunit SelectionFilterManagement;
@@ -296,6 +316,7 @@ codeunit 5079425 "BET FN Selctn Fltr Mgt Funcs"
     /// </summary>
     /// <param name="Area_PT">VAR Record "Area".</param>
     /// <returns>Return value of type Text.</returns>
+    [Obsolete('#47783. Pending removal - Will be removed - Use function GetSelectionFilter instead', '27.3')]
     procedure GetSelectionFilterForArea_FN(var Area_PT: Record "Area"): Text
     var
         SelectionFilterManagement_LC: Codeunit SelectionFilterManagement;
@@ -310,6 +331,7 @@ codeunit 5079425 "BET FN Selctn Fltr Mgt Funcs"
     /// </summary>
     /// <param name="LocationGroup_PT">VAR Record "BET FN Location Group".</param>
     /// <returns>Return value of type Text.</returns>
+    [Obsolete('#47783. Pending removal - Will be removed - Use function GetSelectionFilter instead', '27.3')]
     procedure GetSelectionFilterForLocationGroup_FN(var LocationGroup_PT: Record "BET FN Location Group"): Text
     var
         SelectionFilterManagement_LC: Codeunit SelectionFilterManagement;
@@ -324,6 +346,7 @@ codeunit 5079425 "BET FN Selctn Fltr Mgt Funcs"
     /// </summary>
     /// <param name="BETFNItemSearch">VAR Record "BET FN Item Search".</param>
     /// <returns>Return value of type Text.</returns>
+    [Obsolete('#47783. Pending removal - Will be removed - Use function GetSelectionFilter instead', '27.3')]
     procedure GetSelectionFilterForItemNoFromItemSearch(var BETFNItemSearch: Record "BET FN Item Search"): Text
     var
         SelectionFilterManagement: Codeunit SelectionFilterManagement;
@@ -338,6 +361,7 @@ codeunit 5079425 "BET FN Selctn Fltr Mgt Funcs"
     /// </summary>
     /// <param name="DefaultLotHeader">VAR Record DefaultLotHeader.</param>
     /// <returns>Return value of type Text.</returns>
+    [Obsolete('#47783. Pending removal - Will be removed - Use function GetSelectionFilter instead', '27.3')]
     procedure GetSelectionFilterForDefaultLot(var DefaultLotHeader: Record "Default Lot Header"): Text
     var
         SelectionFilterManagement: Codeunit SelectionFilterManagement;
@@ -347,17 +371,22 @@ codeunit 5079425 "BET FN Selctn Fltr Mgt Funcs"
         exit(SelectionFilterManagement.GetSelectionFilter(RecRef, DefaultLotHeader.FieldNo("No.")));
     end;
 
+    /// <summary>
+    /// Generic GetSelectionFilter function
+    /// </summary>
+    /// <param name="VariantRecord"></param>
+    /// <param name="FieldNo"></param>
+    /// <returns></returns>
     procedure GetSelectionFilter(VariantRecord: Variant; FieldNo: Integer): Text
     var
         SelectionFilterManagement: Codeunit SelectionFilterManagement;
-        RecRef: RecordRef;
+        RecordRef: RecordRef;
     begin
         if not VariantRecord.IsRecord() then
             exit('');
 
-        RecRef.GetTable(VariantRecord);
-        exit(SelectionFilterManagement.GetSelectionFilter(RecRef, FieldNo));
+        RecordRef.GetTable(VariantRecord);
+        exit(SelectionFilterManagement.GetSelectionFilter(RecordRef, FieldNo));
     end;
-
 }
 

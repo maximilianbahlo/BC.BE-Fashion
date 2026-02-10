@@ -915,9 +915,12 @@ page 5407555 "BET FN Item Search Mobile"
     local procedure GetSelectionFilter(): Text
     var
         BETFNSelctnFltrMgtFuncs: Codeunit "BET FN Selctn Fltr Mgt Funcs";
+        FilterString: Text;
     begin
         CurrPage.SetSelectionFilter(Rec);
-        exit(BETFNSelctnFltrMgtFuncs.GetSelectionFilterForItemNoFromItemSearch(Rec));
+        FilterString := BETFNSelctnFltrMgtFuncs.GetSelectionFilter(Rec, Rec.FieldNo("Item No."));
+        Rec.MarkedOnly := false; // Clear selection marks so subsequent page operations are not limited to the current selection.
+        exit(FilterString);
     end;
 
     /// <summary>

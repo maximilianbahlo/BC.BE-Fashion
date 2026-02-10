@@ -44,11 +44,11 @@ page 5407859 "BET FN Campaign Location Sched"
 
                     trigger OnLookup(var Text: Text): Boolean
                     var
-                        Area_LT: Record "Area";
-                        BranchDistribDistrict_LT: Record "BET FN Location Group";
-                        SelectionFilterManagement_LC: Codeunit "BET FN Selctn Fltr Mgt Funcs";
-                        Areas_LF: Page Areas;
-                        BranchDistribDistrictList_LF: Page "BET FN Location Group";
+                        AreaRecord: Record "Area";
+                        BETFNLocationGroup: Record "BET FN Location Group";
+                        BETFNSelctnFltrMgtFuncs: Codeunit "BET FN Selctn Fltr Mgt Funcs";
+                        Areas: Page Areas;
+                        BETFNLocationGroupPage: Page "BET FN Location Group";
                         AddDirectlyMsg: Label 'Locations can be added directly via the Add button.';
                     begin
                         case FilterOption_G of
@@ -59,24 +59,24 @@ page 5407859 "BET FN Campaign Location Sched"
                                 end;
                             FilterOption_G::Area:
                                 begin
-                                    Area_LT.Reset();
-                                    Clear(Areas_LF);
-                                    Areas_LF.LookupMode := true;
-                                    Areas_LF.SetTableView(Area_LT);
-                                    if Areas_LF.RunModal() = Action::LookupOK then
-                                        FilterString_G := CopyStr(SelectionFilterManagement_LC.GetSelectionFilterForArea_FN(Area_LT), 1, MaxStrLen(FilterString_G));
+                                    AreaRecord.Reset();
+                                    Clear(Areas);
+                                    Areas.LookupMode := true;
+                                    Areas.SetTableView(AreaRecord);
+                                    if Areas.RunModal() = Action::LookupOK then
+                                        FilterString_G := CopyStr(BETFNSelctnFltrMgtFuncs.GetSelectionFilter(AreaRecord, AreaRecord.FieldNo(Code)), 1, MaxStrLen(FilterString_G));
                                 end;
                             // FilterOption_G::Region:
                             //     begin
                             //     end;
                             FilterOption_G::"Distribution District":
                                 begin
-                                    BranchDistribDistrict_LT.Reset();
-                                    Clear(BranchDistribDistrictList_LF);
-                                    BranchDistribDistrictList_LF.LookupMode := true;
-                                    BranchDistribDistrictList_LF.SetTableView(BranchDistribDistrict_LT);
-                                    if BranchDistribDistrictList_LF.RunModal() = Action::LookupOK then
-                                        FilterString_G := CopyStr(SelectionFilterManagement_LC.GetSelectionFilterForLocationGroup_FN(BranchDistribDistrict_LT), 1, MaxStrLen(FilterString_G));
+                                    BETFNLocationGroup.Reset();
+                                    Clear(BETFNLocationGroupPage);
+                                    BETFNLocationGroupPage.LookupMode := true;
+                                    BETFNLocationGroupPage.SetTableView(BETFNLocationGroup);
+                                    if BETFNLocationGroupPage.RunModal() = Action::LookupOK then
+                                        FilterString_G := CopyStr(BETFNSelctnFltrMgtFuncs.GetSelectionFilter(BETFNLocationGroup, BETFNLocationGroup.FieldNo(Code)), 1, MaxStrLen(FilterString_G));
                                 end;
                         end;
                     end;

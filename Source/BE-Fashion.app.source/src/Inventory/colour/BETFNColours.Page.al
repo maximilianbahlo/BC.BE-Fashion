@@ -213,11 +213,11 @@ page 5079215 "BET FN Colours"
     /// <returns>Return value of type Text.</returns>
     procedure GetSelectionFilter(): Text
     var
-        Colour_LT: Record "BET FN Colour";
-        SelectionFilterManagement_LC: Codeunit "BET FN Selctn Fltr Mgt Funcs";
+        BETFNColour: Record "BET FN Colour";
+        BETFNSelctnFltrMgtFuncs: Codeunit "BET FN Selctn Fltr Mgt Funcs";
     begin
-        CurrPage.SetSelectionFilter(Colour_LT);
-        exit(SelectionFilterManagement_LC.GetSelectionFilterForColour_FN(Colour_LT));
+        CurrPage.SetSelectionFilter(BETFNColour);
+        exit(BETFNSelctnFltrMgtFuncs.GetSelectionFilter(BETFNColour, BETFNColour.FieldNo(Code)));
     end;
 
     /// <summary>

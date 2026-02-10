@@ -81,11 +81,11 @@ page 5079230 "BET FN Season"
     /// <returns>Return value of type Text.</returns>
     procedure GetSelectionFilter_FN(): Text
     var
-        Season_LT: Record "BET FN Season";
-        SelectionFilterManagement_LC: Codeunit "BET FN Selctn Fltr Mgt Funcs";
+        BETFNSeason: Record "BET FN Season";
+        BETFNSelctnFltrMgtFuncs: Codeunit "BET FN Selctn Fltr Mgt Funcs";
     begin
-        CurrPage.SetSelectionFilter(Season_LT);
-        exit(SelectionFilterManagement_LC.GetSelectionFilterForSeason_FN(Season_LT));
+        CurrPage.SetSelectionFilter(BETFNSeason);
+        exit(BETFNSelctnFltrMgtFuncs.GetSelectionFilter(BETFNSeason, BETFNSeason.FieldNo(Code)));
     end;
 
     /// <summary>
