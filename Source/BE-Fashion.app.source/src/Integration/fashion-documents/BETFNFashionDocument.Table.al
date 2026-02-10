@@ -187,7 +187,7 @@ table 5232722 "BET FN Fashion Document"
         field(19; "Attachment Type"; Code[10])
         {
             Caption = 'Attachment Type';
-            TableRelation = "BET FN Fashion Doc Typ Assgd"."Attachment Type" where("Source Table" = field("Source Table"));
+            TableRelation = "BET FN Fashion Doc Typ Assgd"."Attachment Type" where("Source Table" = field("Source Table"), "Storage Type Ex" = field("Storage Type Filter"));
             ToolTip = 'Specifies the attachment type for the external document.';
             trigger OnValidate()
             var
@@ -200,14 +200,15 @@ table 5232722 "BET FN Fashion Document"
                 if (xRec."Attachment Type" <> Rec."Attachment Type") and ("Attachment Type" <> '') then begin
                     BETFNFashionDocTypAssgd2.Get(Rec."Source Table", Rec."Attachment Type");
 
-                    // embedded cannot be used with a storage pointer
-                    if (Rec."Storage Pointer" <> '') and (BETFNFashionDocTypAssgd2."Storage Type Ex" = BETFNFashionDocTypAssgd2."Storage Type Ex"::"Database") then
-                        Error(FileuploadSupportBlobOnlyErr);
+                    if not Rec.IsTemporary then begin
+                        // embedded cannot be used with a storage pointer
+                        if (Rec."Storage Pointer" <> '') and (BETFNFashionDocTypAssgd2."Storage Type Ex" = BETFNFashionDocTypAssgd2."Storage Type Ex"::"Database") then
+                            Error(FileuploadSupportBlobOnlyErr);
 
-                    // external cannot be used with a mediaset
-                    if (Rec.Media.Count > 0) and (BETFNFashionDocTypAssgd2."Storage Type Ex" <> BETFNFashionDocTypAssgd2."Storage Type Ex"::"Database") then
-                        Error(EmbeddedFileExistsErr);
-
+                        // external cannot be used with a mediaset
+                        if (Rec.Media.Count > 0) and (BETFNFashionDocTypAssgd2."Storage Type Ex" <> BETFNFashionDocTypAssgd2."Storage Type Ex"::"Database") then
+                            Error(EmbeddedFileExistsErr);
+                    end;
                     Rec."Storage Type Ex" := BETFNFashionDocTypAssgd2."Storage Type Ex";
                 end;
 
@@ -258,6 +259,13 @@ table 5232722 "BET FN Fashion Document"
             Caption = 'Source SystemId';
             ToolTip = 'Specifies the source systemid of the source table record.';
         }
+        field(31; "Storage Type Filter"; Enum "BET FN FN Doc Stg Provider Ex")
+        {
+            Caption = 'Storage Type Filter';
+            Editable = false;
+            FieldClass = FlowFilter;
+        }
+
         #region [shipping-label]
         field(5079200; "Tracking-ID"; Text[30])
         {

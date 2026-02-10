@@ -511,6 +511,147 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
         BETFNFashionDocStorage := BETFNFashionDocument."Storage Type Ex";
     end;
 
+    procedure UploadMultipleFiles(files: List of [FileUpload]; SourceTable: Integer; SourceSystemId: Guid)
+    begin
+        this.UploadMulipleFiles(files, SourceTable, SourceSystemId);
+    end;
+
+    procedure UploadMultipleFiles(files: List of [FileUpload]; RecRef: RecordRef)
+    begin
+        this.UploadMulipleFiles(files, RecRef.Number(), RecRef.Field(RecRef.SystemIdNo()).Value());
+    end;
+
+    local procedure UploadMulipleFiles(files: List of [FileUpload]; SourceTable: Integer; SourceSystemId: Guid)
+    var
+        TempBETFNFashionDocument: Record "BET FN Fashion Document" temporary;
+        BETFNTenantMediaMgt: Codeunit "BET FN Tenant Media Mgt";
+        FashionDocMultipleUpload: Page "Fashion Doc. Multiple Upload";
+        RecRef: RecordRef;
+        CaptionLbl: Label 'Choose %1 to upload files for %2 %3 %4', Comment = '%1: Caption Attachment Type; %2: Source Table Name; %3: Key Field Name, %4: Source No.';
+    begin
+        if not this.FillMultipleImportTempRec(files, SourceTable, SourceSystemId, TempBETFNFashionDocument) then
+            exit;
+
+        FashionDocMultipleUpload.SetTempRecord(TempBETFNFashionDocument);
+
+        RecRef.Open(SourceTable);
+        RecRef.GetBySystemId(SourceSystemId);
+        FashionDocMultipleUpload.Caption(StrSubstNo(CaptionLbl, TempBETFNFashionDocument.FieldCaption("Attachment Type"),
+                                                             RecRef.Caption(),
+                                                             Format(RecRef.KeyIndex(1).FieldIndex(1).Caption),
+                                                             Format(RecRef.KeyIndex(1).FieldIndex(1).Value())));
+        Commit();
+        FashionDocMultipleUpload.RunModal();
+        FashionDocMultipleUpload.GetTempRecord(TempBETFNFashionDocument);
+        if FashionDocMultipleUpload.GetConfirmed() then
+            this.CreateFashionDocumentsFromTempRec(TempBETFNFashionDocument, RecRef)
+        else
+            // Clean up temp media sets
+            if TempBETFNFashionDocument.FindSet() then
+                repeat
+                    BETFNTenantMediaMgt.DeleteTenantMediaSet(TempBETFNFashionDocument.Media.MediaId());
+                until TempBETFNFashionDocument.Next() = 0;
+    end;
+
+    internal procedure GetStorageTypeFilter(var StorageTypeFilter: Text[100]; StorageType: Enum "BET FN FN Doc Stg Provider Ex"; Exclude: Boolean)
+    var
+        Operator: Text[10];
+    begin
+        if Exclude then
+            Operator := (StorageTypeFilter = '') ? '<>' : '&<>'
+        else
+            Operator := (StorageTypeFilter = '') ? '' : '|';
+
+        StorageTypeFilter += Operator + Format(StorageType);
+    end;
+
+    local procedure FillMultipleImportTempRec(var files: List of [FileUpload]; SourceTable: Integer; SourceSystemId: Guid; var TempBETFNFashionDocument: Record "BET FN Fashion Document" temporary): Boolean
+    var
+        BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
+        CurrentFile: FileUpload;
+        EntryNo: Integer;
+        TempStream: InStream;
+        DialogLbl: Label 'Importing %1 files.', Comment = '%1 = No. of files';
+        IsHandled: Boolean;
+    begin
+        OnBeforeFillMultipleImportTempRec(files, SourceTable, SourceSystemId, TempBETFNFashionDocument, IsHandled);
+        if IsHandled then
+            exit(TempBETFNFashionDocument.Count() > 0);
+
+        Clear(TempBETFNFashionDocument);
+
+        if GuiAllowed then
+            BETFNDialogMgt.OpenDialog(files.Count, StrSubstNo(DialogLbl, files.Count));
+
+        foreach CurrentFile in files do begin
+            CurrentFile.CreateInStream(TempStream);
+            TempBETFNFashionDocument.Init();
+            EntryNo += 1;
+            TempBETFNFashionDocument."Entry No." += EntryNo;
+            TempBETFNFashionDocument."Source Table" := SourceTable;
+            TempBETFNFashionDocument."Source SystemId" := SourceSystemId;
+            TempBETFNFashionDocument."File Name" := CopyStr(CurrentFile.FileName, 1, MaxStrLen(TempBETFNFashionDocument."File Name"));
+            TempBETFNFashionDocument.Description := CopyStr(CurrentFile.FileName, 1, MaxStrLen(TempBETFNFashionDocument."File Name"));
+            TempBETFNFashionDocument.SystemId := TempBETFNFashionDocument.Media.ImportStream(TempStream, CurrentFile.FileName);
+            TempBETFNFashionDocument.Insert(false);
+            if GuiAllowed then
+                BETFNDialogMgt.UpdateDialog(0);
+        end;
+
+        if GuiAllowed then
+            BETFNDialogMgt.CloseDialog();
+
+        exit(TempBETFNFashionDocument.Count() > 0);
+    end;
+
+    internal procedure CreateFashionDocumentsFromTempRec(var TempBETFNFashionDocument: Record "BET FN Fashion Document" temporary; var RecRef: RecordRef)
+    var
+        TenantMediaSet: Record "Tenant Media Set";
+        BETFNFashionDocument: Record "BET FN Fashion Document";
+        BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
+        TempBlob: Codeunit "Temp Blob";
+        BETFNTenantMediaMgt: Codeunit "BET FN Tenant Media Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
+        ConfirmLbl: Label 'Some uploaded files have no %1 assigned. These files will be ignored. Continue?', Comment = '%1 = Attachment Type';
+        TempInStream: InStream;
+        TempOutStream: OutStream;
+        IsHandled: Boolean;
+    begin
+        OnBeforeCreateFashionDocumentsFromTempRec(TempBETFNFashionDocument, RecRef, IsHandled);
+
+        if IsHandled then
+            exit;
+
+        TempBETFNFashionDocument.SetRange("Attachment Type", '');
+        if not TempBETFNFashionDocument.IsEmpty() and GuiAllowed then
+            if not ConfirmManagement.GetResponse(StrSubstNo(ConfirmLbl, TempBETFNFashionDocument.FieldCaption("Attachment Type")), true) then
+                exit;
+
+        TempBETFNFashionDocument.SetRange("Attachment Type");
+        if TempBETFNFashionDocument.FindSet() then
+            repeat
+                if TempBETFNFashionDocument."Attachment Type" = '' then begin
+                    BETFNTenantMediaMgt.DeleteTenantMediaSet(TempBETFNFashionDocument.Media.MediaId());
+                    continue;
+                end;
+
+                TenantMediaSet.Reset();
+                TenantMediaSet.SetRange(ID, TempBETFNFashionDocument.SystemId);
+                TenantMediaSet.FindFirst();
+                TempBlob.CreateOutStream(TempOutStream);
+                TenantMediaSet."Media ID".ExportStream(TempOutStream);
+                TempBlob.CreateInStream(TempInStream);
+
+                BETFNFashionDocument := BETFNFashionDocumentMgt.CreateDocument(RecRef);
+                BETFNFashionDocument.Validate("Attachment Type", TempBETFNFashionDocument."Attachment Type");
+
+                BETFNFashionDocumentMgt.UploadFromStream(BETFNFashionDocument, TempInStream, TempBETFNFashionDocument."File Name");
+                BETFNFashionDocumentMgt.CreateThumbnailEx(BETFNFashionDocument);
+
+                OnAfterCreateFashionDocumentFromTempRec(BETFNFashionDocument, TempBETFNFashionDocument);
+            until TempBETFNFashionDocument.Next() = 0;
+    end;
+
     #endregion
 
     #region media
@@ -708,7 +849,6 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
     begin
         CalledFromItemDelete_G := CalledFromItemDelete;
     end;
-
     #endregion
 
     #region events
@@ -719,6 +859,21 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeGetPictureFromFDocInBlob(BETFNFashionDocument: Record "BET FN Fashion Document"; var TempBlob: Codeunit System.Utilities."Temp Blob"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCreateFashionDocumentFromTempRec(var BETFNFashionDocument: Record "BET FN Fashion Document"; TempBETFNFashionDocument: Record "BET FN Fashion Document" temporary)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateFashionDocumentsFromTempRec(var TempBETFNFashionDocument: Record "BET FN Fashion Document" temporary; var RecRef: RecordRef; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFillMultipleImportTempRec(Files: List of [FileUpload]; SourceTable: Integer; SourceSystemId: Guid; var TempBETFNFashionDocument: Record "BET FN Fashion Document" temporary; var IsHandled: Boolean)
     begin
     end;
     #endregion

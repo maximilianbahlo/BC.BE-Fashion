@@ -16,7 +16,6 @@ page 5138707 "BET FN Fashion Documents"
     InsertAllowed = false;
     PageType = List;
     PopulateAllFields = true;
-    PromotedActionCategories = 'New,Process,Report,Attachment';
     SourceTable = "BET FN Fashion Document";
     Extensible = true;
     Permissions = tabledata "BET FN Fashion Doc Src Tabs" = r;
@@ -162,7 +161,23 @@ page 5138707 "BET FN Fashion Documents"
                 var
                     BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
                 begin
-                    BETFNFashionDocumentMgt.CreateDocument(SourceRecordRef);
+                    BETFNFashionDocumentMgt.CreateDocument(this.SourceRecordRef);
+                end;
+            }
+            fileuploadaction(UploadMultipleFiles)
+            {
+                ApplicationArea = Basic, Suite;
+                Caption = 'Upload files...';
+                AllowMultipleFiles = true;
+                ToolTip = 'Upload one or more files. After selecting the files you have to assign Attachment Types to each file.';
+                Visible = SourceRefInitialized;
+                Image = Import;
+
+                trigger OnAction(files: List of [FileUpload])
+                var
+                    BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
+                begin
+                    BETFNFashionDocumentMgt.UploadMultipleFiles(files, this.SourceRecordRef);
                 end;
             }
             action("Upload File Ex")
@@ -221,8 +236,29 @@ page 5138707 "BET FN Fashion Documents"
                 var
                     BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
                 begin
-                    BETFNFashionDocumentMgt.CreateDocumentFromCamera(SourceRecordRef);
+                    BETFNFashionDocumentMgt.CreateDocumentFromCamera(this.SourceRecordRef);
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_New)
+            {
+                actionref("New Ext. File Doc._Promoted"; "New Ext. File Doc.")
+                {
+                }
+                actionref(TakePicture_Promoted; TakePicture)
+                {
+                }
+            }
+            group(Category_Process)
+            {
+                actionref(UploadMultipleFilesPromoted; UploadMultipleFiles)
+                {
+                }
+                actionref(OpenEx_Promoted; OpenEx)
+                {
+                }
             }
         }
     }
@@ -234,10 +270,10 @@ page 5138707 "BET FN Fashion Documents"
 
     trigger OnOpenPage()
     begin
-        if Format(SourceRecordRef) <> '' then begin
-            SourceRefInitialized := true;
-            CurrPage.BETFNFNDocDragDropArea.Page.SetRecRef(SourceRecordRef);
-            CurrPage.Caption('External Documents - ' + SourceRecordRef.Caption() + ' ' + Format(SourceRecordRef.KeyIndex(1).FieldIndex(1).Caption) + ' ' + Format(SourceRecordRef.KeyIndex(1).FieldIndex(1).Value()));
+        if Format(this.SourceRecordRef) <> '' then begin
+            this.SourceRefInitialized := true;
+            CurrPage.BETFNFNDocDragDropArea.Page.SetRecRef(this.SourceRecordRef);
+            CurrPage.Caption('External Documents - ' + this.SourceRecordRef.Caption() + ' ' + Format(this.SourceRecordRef.KeyIndex(1).FieldIndex(1).Caption) + ' ' + Format(this.SourceRecordRef.KeyIndex(1).FieldIndex(1).Value()));
         end;
         CurrPage."BET FN Fashion Doc Prevw Part".Page.SetNoOfAssignedDocumentsVisibility(true);
     end;
@@ -256,7 +292,7 @@ page 5138707 "BET FN Fashion Documents"
     /// <param name="RecordRef">The RecordRef of the source table.</param>
     procedure SetSourceRef(RecordRef: RecordRef)
     begin
-        SourceRecordRef := RecordRef;
+        this.SourceRecordRef := RecordRef;
     end;
 
     procedure ManageColumns(RecordRef: RecordRef)
@@ -274,6 +310,7 @@ page 5138707 "BET FN Fashion Documents"
     procedure EditFashionDocuments(RecordRef: RecordRef)
     begin
         Rec.SetRange("Source SystemId", RecordRef.Field(RecordRef.SystemIdNo()).Value());
+        Rec.SetRange("Source Table", RecordRef.Number());
     end;
 
     local procedure SetStoragePointEditableEx()

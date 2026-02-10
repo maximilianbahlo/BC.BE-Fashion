@@ -40,6 +40,25 @@ page 5079270 "BET FN FNDoc DragDrop Area"
 
     actions
     {
+        area(Processing)
+        {
+            fileuploadaction(UploadMultipleFiles)
+            {
+                ApplicationArea = Basic, Suite;
+                Caption = 'Upload files...';
+                AllowMultipleFiles = true;
+                ToolTip = 'Upload one or more files. After selecting the files you have to assign Attachment Types to each file.';
+                Image = Import;
+
+                trigger OnAction(files: List of [FileUpload])
+                var
+                    BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
+                begin
+                    BETFNFashionDocumentMgt.UploadMultipleFiles(files, this.RecordRef);
+                    CurrPage.Update();
+                end;
+            }
+        }
     }
 
     var

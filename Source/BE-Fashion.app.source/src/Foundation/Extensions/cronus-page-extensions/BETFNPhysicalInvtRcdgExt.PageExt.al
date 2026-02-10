@@ -249,7 +249,7 @@ pageextension 5407723 "BET FN Physical Invt Rcdg Ext" extends "Phys. Inventory R
                 Caption = 'Import Recording Lines (Fashion)';
                 Ellipsis = true;
                 Image = Import;
-                ToolTip = 'Import a list of counted inventory items from a file.';
+                ToolTip = 'Import a list of counted inventory items from a file. You will need following values: Location Code, GTIN, Quantity, Date, Time, Responsible Employee, Shelf Bin Code';
 
                 trigger OnAction()
                 var

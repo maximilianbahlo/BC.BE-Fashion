@@ -73,12 +73,7 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
 
         CreateOrderSplitDocument(PurchaseHeader_PT, TempPurchaseOrderSplitEntry_LTT);
 
-        PurchaseOrderSplitHeader_LT.Reset();
-        PurchaseOrderSplitHeader_LT.SetCurrentKey("Source Document No.", Finished);
-        PurchaseOrderSplitHeader_LT.SetRange("Source Document No.", PurchaseHeader_PT."No.");
-        PurchaseOrderSplitHeader_LT.SetRange(Finished, false);
-        if PurchaseOrderSplitHeader_LT.FindFirst() then
-            Page.Run(Page::"BET FN Purchase Order Spt Crd", PurchaseOrderSplitHeader_LT);
+        CallRunOrderSplitPage(PurchaseHeader_PT, PurchaseOrderSplitHeader_LT);
     end;
 
     procedure CheckIfVariantIsInPurchaseOrder(DocumentNo_P: Code[20]; ItemNo_P: Code[20]; VariantCode_P: Code[10]): Boolean
@@ -566,6 +561,7 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
         PurchaseOrderSplitHeader_LT."Exit Point" := PurchaseHeader_PT."BET FN Exit Point";
         PurchaseOrderSplitHeader_LT."Lead Time Calculation" := PurchaseHeader_PT."Lead Time Calculation";
         PurchaseOrderSplitHeader_LT."Shipment Method Code" := PurchaseHeader_PT."Shipment Method Code";
+        OnBeforePurchaseOrderSplitHeaderInsert(PurchaseOrderSplitHeader_LT, PurchaseHeader_PT);
         PurchaseOrderSplitHeader_LT.Insert(true);
 
         CreateOrderSplitDocumentLines(PurchaseOrderSplitHeader_LT);
@@ -751,6 +747,7 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
         PurchaseOrderSplitLine_LT."Planned Shipment Date" := PurchaseOrderSplitHeader_PT."Shipment Date Ex Work";
         PurchaseOrderSplitLine_LT."Lead Time Calculation" := PurchaseOrderSplitHeader_PT."Lead Time Calculation";
         PurchaseOrderSplitLine_LT."Source Document No." := PurchaseOrderSplitHeader_PT."Source Document No.";
+        OnBeforePurchaseOrderSplitLineInsert(PurchaseOrderSplitLine_LT, PurchaseLine_LTT, PurchaseOrderSplitHeader_PT);
         PurchaseOrderSplitLine_LT.Insert();
 
         if LineType_P <> LineType_P::Separator then begin
@@ -866,6 +863,22 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
             end;
     end;
 
+    local procedure CallRunOrderSplitPage(var PurchaseHeader_PT: Record "Purchase Header"; var PurchaseOrderSplitHeader_LT: Record "BET FN Purchase Order Spt Hdr")
+    var
+        IsHandled: Boolean;
+    begin
+        OnBeforeCallRunOrderSplitPage(PurchaseHeader_PT, PurchaseOrderSplitHeader_LT, IsHandled);
+        if IsHandled then
+            exit;
+
+        PurchaseOrderSplitHeader_LT.Reset();
+        PurchaseOrderSplitHeader_LT.SetCurrentKey("Source Document No.", Finished);
+        PurchaseOrderSplitHeader_LT.SetRange("Source Document No.", PurchaseHeader_PT."No.");
+        PurchaseOrderSplitHeader_LT.SetRange(Finished, false);
+        if PurchaseOrderSplitHeader_LT.FindFirst() then
+            Page.Run(Page::"BET FN Purchase Order Spt Crd", PurchaseOrderSplitHeader_LT);
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnBeforeValidateBuyFromVendorNo(var DestPurchaseHeader: Record "Purchase Header"; SrcPurchaseHeader: Record "Purchase Header"; BETFNPurchaseOrderSptHdr: Record "BET FN Purchase Order Spt Hdr"; var IsHandled: Boolean)
     begin
@@ -888,6 +901,21 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterSetPurchaseLineFilters(var PurchaseLine: Record "Purchase Line"; var PurchaseHeader: Record "Purchase Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCallRunOrderSplitPage(var PurchaseHeader_PT: Record "Purchase Header"; var PurchaseOrderSplitHeader_LT: Record "BET FN Purchase Order Spt Hdr"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePurchaseOrderSplitHeaderInsert(var PurchaseOrderSplitHeader_LT: Record "BET FN Purchase Order Spt Hdr"; var PurchaseHeader_PT: Record "Purchase Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePurchaseOrderSplitLineInsert(var PurchaseOrderSplitLine_LT: Record "BET FN Purchase Order Split Ln"; var PurchaseLine_LTT: Record "Purchase Line" temporary; var PurchaseOrderSplitHeader_PT: Record "BET FN Purchase Order Spt Hdr")
     begin
     end;
 }

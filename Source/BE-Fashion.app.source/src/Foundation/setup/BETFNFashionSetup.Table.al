@@ -1260,7 +1260,7 @@ table 5079200 "BET FN Fashion Setup"
         {
             Caption = 'Suppress Commit';
             InitValue = true;
-            ToolTip = 'Specifies whether suppress commit should be checked.';
+            ToolTip = 'Specifies whether database commits should be suppressed during posting operations. When enabled, transactions are batched for better performance and to allow complete rollback in case of errors.';
         }
         field(5594114; "CsdrRets in SalesEntrsToRplnsh"; Boolean)
         {
