@@ -82,8 +82,9 @@ codeunit 5594111 "BET FN Restacking Mgt."
             RestackingItemColour_LT.DeleteAll(true);
         end;
 
-        Dialog_LC.OpenDialog(Item_LT.Count(), GetItemColours_Lbl);
         Item_LT.SetRange(Blocked, false);
+        OnGetItemColoursOnBeforeFindItems(Item_LT, RestackingHeader_PT);
+        Dialog_LC.OpenDialog(Item_LT.Count(), GetItemColours_Lbl);
         if Item_LT.FindSet() then
             repeat
                 if not Item_LT."BET FN NOS" or
@@ -94,6 +95,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
                     ColourAssigned_LT.SetRange("Item No.", Item_LT."No.");
                     if Item_LT.GetFilter("BET FN Colour Filter") <> '' then
                         ColourAssigned_LT.SetFilter("Colour Code", Item_LT.GetFilter("BET FN Colour Filter"));
+                    OnGetItemColoursOnBeforeFindColoursAssigned(ColourAssigned_LT, Item_LT, RestackingHeader_PT);
                     if ColourAssigned_LT.FindSet() then
                         repeat
                             // Artikel(Farbe) ohne Sollbestände NACH Datum X
@@ -2211,6 +2213,16 @@ codeunit 5594111 "BET FN Restacking Mgt."
 
     [IntegrationEvent(false, false)]
     local procedure OnCalcInboundQtyOnBeforeFindToLocations(var ColourToLocation_LT: Record "BET FN Restacking Col. To-Loc."; var RestackingHeader_PT: Record "BET FN Restacking Header"; var OutboundQuantity_LT: Record "BET FN Restacking Outbound")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnGetItemColoursOnBeforeFindItems(var Item: Record Item; var RestackingHeader: Record "BET FN Restacking Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnGetItemColoursOnBeforeFindColoursAssigned(var ColourAssigned: Record "BET FN Colours Assigned"; var Item: Record Item; var RestackingHeader: Record "BET FN Restacking Header")
     begin
     end;
 }
