@@ -333,17 +333,13 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
     local procedure InsertStockValueEntry(var ValueEntry_PT: Record "Value Entry"; ItemJournalLine_PT: Record "Item Journal Line")
     var
         SalesBonusEntry_LT: Record "BET FN Sales Bonus Entry";
+        SequenceNoMgt: Codeunit "Sequence No. Mgt.";
         NextEntryNo_L: Integer;
     begin
         // Verkaufsprämienposten buchen
         if (ItemJournalLine_PT."Entry Type" = ItemJournalLine_PT."Entry Type"::Sale) and (ItemJournalLine_PT."BET FN Sales Bonus" <> '') and (ItemJournalLine_PT.Quantity <> 0) then begin
-            SalesBonusEntry_LT.Reset();
-            SalesBonusEntry_LT.ReadIsolation := SalesBonusEntry_LT.ReadIsolation::UpdLock;
 
-            if SalesBonusEntry_LT.FindLast() then
-                NextEntryNo_L := SalesBonusEntry_LT."Line No" + 1
-            else
-                NextEntryNo_L := 1;
+            NextEntryNo_L := SequenceNoMgt.GetNextSeqNo(Database::"BET FN Sales Bonus Entry");
 
             SalesBonusEntry_LT.Init();
             SalesBonusEntry_LT."Line No" := NextEntryNo_L;

@@ -110,6 +110,7 @@ codeunit 5079311 "BET FN Correction Mgt Item"
     var
         CorrectionEntry_LT: Record "BET FN Correction Entry Item";
         Field_LT: Record "Field";
+        SequenceNoMgt: Codeunit "Sequence No. Mgt.";
         EntryNo_L: Integer;
         IsHandled: Boolean;
     begin
@@ -117,11 +118,7 @@ codeunit 5079311 "BET FN Correction Mgt Item"
         if IsHandled then
             exit;
 
-        CorrectionEntry_LT.Reset();
-        if CorrectionEntry_LT.FindLast() then
-            EntryNo_L := CorrectionEntry_LT."Entry No." + 1
-        else
-            EntryNo_L := 1;
+        EntryNo_L := SequenceNoMgt.GetNextSeqNo(Database::"BET FN Correction Entry Item");
 
         CorrectionEntry_LT.Init();
         CorrectionEntry_LT."Entry No." := EntryNo_L;
@@ -146,13 +143,11 @@ codeunit 5079311 "BET FN Correction Mgt Item"
         BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item";
         FieldTable: Record "Field";
         Item: Record Item;
+        SequenceNoMgt: Codeunit "Sequence No. Mgt.";
         EntryNo: Integer;
     begin
-        BETFNCorrectionEntryItem.Reset();
-        if BETFNCorrectionEntryItem.FindLast() then
-            EntryNo := BETFNCorrectionEntryItem."Entry No." + 1
-        else
-            EntryNo := 1;
+
+        EntryNo := SequenceNoMgt.GetNextSeqNo(Database::"BET FN Correction Entry Item");
 
         BETFNCorrectionEntryItem.Init();
         BETFNCorrectionEntryItem."Entry No." := EntryNo;

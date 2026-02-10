@@ -137,18 +137,9 @@ table 5407710 "BET FN EDI Export Handler"
 
     trigger OnInsert()
     var
-        EDIExportHandler_LT: Record "BET FN EDI Export Handler";
-        NextEntryNo_L: Integer;
+        SequenceNoMgt: Codeunit "Sequence No. Mgt.";
     begin
-        EDIExportHandler_LT.Reset();
-        EDIExportHandler_LT.ReadIsolation := EDIExportHandler_LT.ReadIsolation::UpdLock;
-
-        if EDIExportHandler_LT.FindLast() then
-            NextEntryNo_L := EDIExportHandler_LT."Entry No." + 1
-        else
-            NextEntryNo_L := 1;
-
-        "Entry No." := NextEntryNo_L;
+        "Entry No." := SequenceNoMgt.GetNextSeqNo(Database::"BET FN EDI Export Handler");
     end;
 
     trigger OnRename()

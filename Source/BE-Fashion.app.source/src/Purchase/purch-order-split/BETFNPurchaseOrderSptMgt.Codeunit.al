@@ -543,6 +543,7 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
     var
         PurchaseOrderSplitEntry_LT: Record "BET FN Purchase Order Spt Ent";
         PurchaseOrderSplitHeader_LT: Record "BET FN Purchase Order Spt Hdr";
+        SequenceNoMgt: Codeunit "Sequence No. Mgt.";
         NextEntryNo_L: Integer;
     begin
         FashionSetup_GT.Get();
@@ -567,13 +568,7 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
         CreateOrderSplitDocumentLines(PurchaseOrderSplitHeader_LT);
 
         //gemerkte Eintragungen aus altem Beleg auf neuen Beleg schreiben
-        PurchaseOrderSplitEntry_LT.Reset();
-        PurchaseOrderSplitEntry_LT.ReadIsolation := PurchaseOrderSplitEntry_LT.ReadIsolation::UpdLock;
-
-        if PurchaseOrderSplitEntry_LT.FindLast() then
-            NextEntryNo_L := PurchaseOrderSplitEntry_LT."Entry No." + 1
-        else
-            NextEntryNo_L := 1;
+        NextEntryNo_L := SequenceNoMgt.GetNextSeqNo(Database::"BET FN Purchase Order Spt Ent");
 
         PurchaseOrderSplitEntry_PTT.Reset();
         if PurchaseOrderSplitEntry_PTT.FindSet(false) then
@@ -772,16 +767,11 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
     local procedure PostPurchaseOrderSplitEntry(PurchaseOrderSplitLine_PT: Record "BET FN Purchase Order Split Ln"; Variant_P: Code[10]; NewQuantity_P: Decimal): Decimal
     var
         PurchaseOrderSplitEntry_LT: Record "BET FN Purchase Order Spt Ent";
+        SequenceNoMgt: Codeunit "Sequence No. Mgt.";
         QuantityToPost_L: Decimal;
         NextEntryNo_L: Integer;
     begin
-        PurchaseOrderSplitEntry_LT.Reset();
-        PurchaseOrderSplitEntry_LT.ReadIsolation := PurchaseOrderSplitEntry_LT.ReadIsolation::UpdLock;
-
-        if PurchaseOrderSplitEntry_LT.FindLast() then
-            NextEntryNo_L := PurchaseOrderSplitEntry_LT."Entry No." + 1
-        else
-            NextEntryNo_L := 1;
+        NextEntryNo_L := SequenceNoMgt.GetNextSeqNo(Database::"BET FN Purchase Order Spt Ent");
 
         PurchaseOrderSplitEntry_LT.SetCurrentKey("Document No.", "Item No.", "Variant Code");
         PurchaseOrderSplitEntry_LT.SetRange("Document No.", PurchaseOrderSplitLine_PT."Document No.");

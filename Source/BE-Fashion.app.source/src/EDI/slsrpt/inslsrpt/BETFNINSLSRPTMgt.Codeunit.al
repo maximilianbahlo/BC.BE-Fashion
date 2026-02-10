@@ -1769,6 +1769,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         INSLSRPTHeader_LT: Record "BET FN IN SLSRPT Header";
         INSLSRPTLine_LT: Record "BET FN IN SLSRPT Line";
         INSLSRPTStatisticEntry_LT: Record "BET FN IN SLSRPT Statistic Ent";
+        SequenceNoMgt: Codeunit "Sequence No. Mgt.";
         NextEntryNo_L: Integer;
     begin
         if INSLSRPTHeader_PT."Has Error" or INSLSRPTHeader_PT."Document created" then
@@ -1777,13 +1778,8 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         INSLSRPTLine_LT.Reset();
         INSLSRPTLine_LT.SetRange("Document No.", INSLSRPTHeader_PT."No.");
         if INSLSRPTLine_LT.FindSet(false) then begin
-            INSLSRPTStatisticEntry_LT.Reset();
-            INSLSRPTStatisticEntry_LT.ReadIsolation := INSLSRPTStatisticEntry_LT.ReadIsolation::UpdLock;
-
-            if INSLSRPTStatisticEntry_LT.FindLast() then
-                NextEntryNo_L := INSLSRPTStatisticEntry_LT."Entry No." + 1
-            else
-                NextEntryNo_L := 1;
+     
+            NextEntryNo_L := SequenceNoMgt.GetNextSeqNo(Database::"BET FN IN SLSRPT Statistic Ent");
 
             Clear(INSLSRPTStatisticEntry_LT);
 
