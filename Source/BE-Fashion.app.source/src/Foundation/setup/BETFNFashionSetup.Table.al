@@ -838,7 +838,8 @@ table 5079200 "BET FN Fashion Setup"
         field(5232715; "Use Phys. Inventory Query"; Boolean)
         {
             Caption = 'Use Phys. Inventory Query';
-            ToolTip = 'Specifies if the calculation in Physical Inventory Documents uses the BE-terna Fashion-query.';
+            ToolTip = 'Specifies if the calculation in Physical Inventory Documents uses the BE-terna Fashion-query. Do not use with item tracking.';
+            InitValue = true;
         }
         field(5232716; "Gen. Bus. Posting Group Tr."; Code[20])
         {

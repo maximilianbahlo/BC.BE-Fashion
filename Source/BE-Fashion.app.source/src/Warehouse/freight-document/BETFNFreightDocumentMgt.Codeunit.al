@@ -664,7 +664,7 @@ codeunit 5407716 "BET FN Freight Document Mgt"
                     WarehouseShipment_LP.RunModal();
                 end else begin
                     PackageHeaderArchive_LT.Get(FreightDocumentLineArchive_PT."Source No.");
-                    PostedWhseShipmentHeader_LT.Get(FreightDocumentLineArchive_PT."Logistic Document");
+                    PostedWhseShipmentHeader_LT.Get(FreightDocumentLineArchive_PT."Posted Logistic Document");
                     PostedWhseShipment_LP.SetRecord(PostedWhseShipmentHeader_LT);
                     PostedWhseShipment_LP.RunModal();
                 end;

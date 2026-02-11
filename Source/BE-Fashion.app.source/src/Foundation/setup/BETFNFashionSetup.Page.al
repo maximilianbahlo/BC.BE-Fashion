@@ -13,6 +13,7 @@ page 5079200 "BET FN Fashion Setup"
     SourceTable = "BET FN Fashion Setup";
     UsageCategory = Administration;
     Extensible = true;
+    AdditionalSearchTerms = 'FN Setup';
 
     layout
     {

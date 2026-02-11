@@ -12,6 +12,37 @@ pageextension 5407719 "BET FN Physical Invt Ord Ext" extends "Physical Inventory
             Visible = false;
             Enabled = false;
         }
+        modify(CalculateLines)
+        {
+            Visible = not FnCalcLinesVisible;
+        }
+        addafter(CalculateLines)
+        {
+            action(BETFNCalculateLines)
+            {
+                ApplicationArea = Warehouse;
+                Caption = '&Calculate Lines';
+                Ellipsis = true;
+                Image = CalculateLines;
+                ToolTip = 'Add physical inventory lines for items that are currently recorded in inventory (Fashion version with query).';
+                Visible = FnCalcLinesVisible;
+
+                trigger OnAction()
+                var
+                    CalcPhysInvtOrderLines: Report "BET FN CalcPhysInvtOrderLines";
+                    IsHandled: Boolean;
+                begin
+                    IsHandled := false;
+                    BETFNOnBeforeCalculateLinesFn(Rec, IsHandled);
+                    if IsHandled then
+                        exit;
+
+                    CalcPhysInvtOrderLines.SetPhysInvtOrderHeader(Rec);
+                    CalcPhysInvtOrderLines.RunModal();
+                    Clear(CalcPhysInvtOrderLines);
+                end;
+            }
+        }
         addafter("Post and &Print")
         {
             action("BET FN Post and &Print")
@@ -147,8 +178,18 @@ pageextension 5407719 "BET FN Physical Invt Ord Ext" extends "Physical Inventory
         }
     }
 
-    trigger OnOpenPage()
-    begin
+    var
+        FnCalcLinesVisible: Boolean;
 
+    trigger OnOpenPage()
+    var
+        PhysicalInventoryMgt: Codeunit "BET FN Physical Inventory Mgt";
+    begin
+        FnCalcLinesVisible := PhysicalInventoryMgt.GetFnSetupUsePhysInventoryQuery();
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure BETFNOnBeforeCalculateLinesFn(var Rec: Record "Phys. Invt. Order Header"; var IsHandled: Boolean)
+    begin
     end;
 }
