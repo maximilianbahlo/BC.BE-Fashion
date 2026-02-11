@@ -4,9 +4,8 @@ using Microsoft.Foundation.NoSeries;
 codeunit 5240914 "Library - Utility"
 {
     Access = Internal;
-    Permissions =
-        tabledata "No. Series" = RI,
-        tabledata "No. Series Line" = RI;
+    InherentPermissions = X;
+    InherentEntitlements = X;
 
     var
         KeyNotFoundErr: Label 'Field "%1" must be part of the primary key in the Table "%2".', Comment = '%1: field, %2: table';

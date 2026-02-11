@@ -7,8 +7,8 @@ page 5594404 "Fashion Demo Data Setup"
     UsageCategory = None;
     ApplicationArea = All;
     Extensible = true;
-    Permissions =
-        tabledata "Fashion Demo Data Setup" = RIMD;
+    InherentPermissions = X;
+    InherentEntitlements = X;
 
     layout
     {

@@ -4,10 +4,8 @@ codeunit 5240913 "On Install"
 {
     Subtype = Install;
     Access = Internal;
-
-    Permissions =
-        tabledata "Fashion Demo Data Setup" = RIMD,
-        tabledata "BET FN Fashion Setup" = R;
+    InherentPermissions = X;
+    InherentEntitlements = X;
 
     trigger OnInstallAppPerCompany()
     var

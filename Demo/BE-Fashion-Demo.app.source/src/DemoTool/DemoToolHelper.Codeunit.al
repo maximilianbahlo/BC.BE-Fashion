@@ -5,8 +5,8 @@ using System.Globalization;
 codeunit 5240915 "Demo Tool Helper"
 {
     Access = Internal;
-    Permissions =
-        tabledata "Fashion Demo Data Setup" = R;
+    InherentPermissions = X;
+    InherentEntitlements = X;
 
 
     var

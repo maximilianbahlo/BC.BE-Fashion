@@ -4,8 +4,8 @@ using Microsoft.Inventory.Location;
 codeunit 5240912 "Default Setup Creation"
 {
     Access = Internal;
-    Permissions =
-        tabledata "Fashion Demo Data Setup" = RiM;
+    InherentPermissions = X;
+    InherentEntitlements = X;
 
     procedure CreateDefaultDemoDataSetup()
     var

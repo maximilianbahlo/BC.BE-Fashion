@@ -5,6 +5,8 @@ table 5594404 "Fashion Demo Data Setup"
     Caption = 'Fashion Demo Data Setup';
     Access = Internal;
     DataClassification = SystemMetadata;
+    InherentPermissions = X;
+    InherentEntitlements = X;
 
     fields
     {

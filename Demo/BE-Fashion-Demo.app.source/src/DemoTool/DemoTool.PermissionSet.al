@@ -14,6 +14,7 @@ permissionset 5594453 "Demo Tool"
         table "Fashion Demo Data Setup" = X,
         tabledata "No. Series" = RI,
         tabledata "No. Series Line" = RI,
+        tabledata "BET FN Fashion Setup" = Ri,
         // Codeunits
         codeunit "Default Setup Creation" = X,
         codeunit "On Install" = X,
