@@ -150,11 +150,11 @@ page 5138707 "BET FN Fashion Documents"
     {
         area(Processing)
         {
-            action("New Ext. File Doc.")
+            action("Add URL")
             {
-                Caption = 'New';
-                Image = New;
-                ToolTip = 'Create a new external document.';
+                Caption = 'Add URL';
+                Image = LinkWeb;
+                ToolTip = 'Create a new entry in external document, insert the URL in field "storage pointer". If the file format is supported, it will be shown in the factbox.';
                 Visible = SourceRefInitialized;
 
                 trigger OnAction()
@@ -187,7 +187,9 @@ page 5138707 "BET FN Fashion Documents"
                 Image = Import;
                 ToolTip = 'Upload a file.';
                 Visible = SourceRefInitialized;
-
+                ObsoleteState = Pending;
+                ObsoleteReason = '#47796 TicketNo. Pending removal - Not in use anymore. For Uploading files use "Upload files" action or "Drag&Drop" FactBox, for creating an URL use "Add URL"';
+                ObsoleteTag = '27.3';
                 trigger OnAction()
                 var
                     BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
@@ -244,7 +246,7 @@ page 5138707 "BET FN Fashion Documents"
         {
             group(Category_New)
             {
-                actionref("New Ext. File Doc._Promoted"; "New Ext. File Doc.")
+                actionref("Add URL_Promoted"; "Add URL")
                 {
                 }
                 actionref(TakePicture_Promoted; TakePicture)
