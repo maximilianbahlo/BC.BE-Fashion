@@ -1443,6 +1443,7 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         PhysInvtOrderLine_LT: Record "Phys. Invt. Order Line";
         DimensionManagement: Codeunit DimensionManagement;
         DimSource: List of [Dictionary of [Integer, Code[20]]];
+        SaveOnRecordingLines: Boolean;
     begin
         PhysInvtOrderLine_LT.Init();
         PhysInvtOrderLine_LT."Document No." := PhysInventoryOrderHeader_PT."No.";
@@ -1473,11 +1474,16 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
             PhysInvtOrderLine_LT."Neg. Qty. (Base)" := PhysInvtOrderLine_LT."Quantity (Base)";
 
         PhysInvtOrderLine_LT."Qty. Exp. Calculated" := true;
+        SaveOnRecordingLines := PhysInvtOrderLine_LT."On Recording Lines";
+        if not PhysInvtOrderLine_LT."On Recording Lines" then
+            PhysInvtOrderLine_LT."On Recording Lines" := true; // to prevent TestField errors in PhysInvtOrderLine.CalcCosts
         PhysInvtOrderLine_LT.CalcCosts();
+        if SaveOnRecordingLines <> PhysInvtOrderLine_LT."On Recording Lines" then
+            PhysInvtOrderLine_LT."On Recording Lines" := SaveOnRecordingLines;
         DimensionManagement.AddDimSource(DimSource, Database::Item, PhysInvtOrderLine_LT."Item No.", true);
         PhysInvtOrderLine_LT.CreateDim(DimSource);
         PhysInvtOrderLine_LT.Insert(true);
-        NextLineNo_P := NextLineNo_P + 100;
+        NextLineNo_P += 100;
     end;
 
     procedure FillGenBusPostingGroup(var PhysInvtOrderHeader: Record "Phys. Invt. Order Header")
@@ -1504,6 +1510,15 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
             then
                 Error(CreatedFromPhysInvMgtErr);
         end;
+    end;
+
+    internal procedure GetFnSetupUsePhysInventoryQuery(): Boolean
+    var
+        FashionSetup: Record "BET FN Fashion Setup";
+    begin
+        if not FashionSetup.Get('') then
+            Clear(FashionSetup);
+        exit(FashionSetup."Use Phys. Inventory Query");
     end;
 
     [Obsolete('#37291 Pending removal - change of signature', '25.4')]
