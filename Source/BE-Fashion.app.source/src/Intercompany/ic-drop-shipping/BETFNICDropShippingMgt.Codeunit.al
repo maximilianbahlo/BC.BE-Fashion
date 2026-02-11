@@ -25,7 +25,12 @@
     procedure SetCompanyNameForAvailCalc(SalesLine: Record "Sales Line"; var CompanyNameString: Text[30])
     var
         Location: Record Location;
+        IsHandled: Boolean;
     begin
+        OnBeforeSetCompanyNameForAvailCalc(SalesLine, CompanyNameString, IsHandled);
+        if IsHandled then
+            exit;
+
         if IsFNICDropShipping(SalesLine."Location Code") then begin
             Location.Get(SalesLine."Location Code");
             CompanyNameString := Location."BET FN Attached To Company";
@@ -238,6 +243,11 @@
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckWarehouseSetupForLocation(Location: Record Location; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeSetCompanyNameForAvailCalc(SalesLine: Record "Sales Line"; var CompanyNameString: Text[30]; var IsHandled: Boolean)
     begin
     end;
 }
