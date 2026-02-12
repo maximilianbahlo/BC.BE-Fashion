@@ -1,7 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/microsoft/AL-Go-Actions/v8.2/.Modules/settings.schema.json",
   "country": "de",
-  "projectName": "Demo",
+  "projectName": "FashionDemo",
   "skipUpgrade": true,
   "doNotPublishApps": true,
   "useCompilerFolder": true,
