@@ -13,8 +13,8 @@
     "release/*"
   ],
   "projects": [
-    "FashionSource",
-    "FashionDemo"
+    "Source",
+    "Demo"
   ],
   "deployToFashion-Dev-QA": {
     "EnvironmentName": "Fashion-Dev-QA",
