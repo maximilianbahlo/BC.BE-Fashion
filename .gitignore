@@ -24,17 +24,17 @@ FashionSource/BE-Fashion-Tests.app.source/*.docx
 FashionSource/BE-Fashion-Tests.app.source/.vscode/launch.json
 
 # FN Demo App
-FashionDemo/BE-Fashion.app.source/.vscode/.alcache/*
-FashionDemo/BE-Fashion.app.source/.vscode/rad.json
-FashionDemo/BE-Fashion.app.source/.snapshots
-FashionDemo/BE-Fashion.app.source/.netpackages
-FashionDemo/BE-Fashion.app.source/.alpackages
-FashionDemo/BE-Fashion.app.source/*.app
-FashionDemo/BE-Fashion.app.source/Translations/*.g.xlf
-FashionDemo/BE-Fashion.app.source/*.rdlc
-FashionDemo/BE-Fashion.app.source/*.docx
-FashionDemo/BE-Fashion.app.source/AppSourceCop.json
-FashionDemo/BE-Fashion.app.source/.vscode/launch.json
+FashionDemo/BE-Fashion-Demo.app.source/.vscode/.alcache/*
+FashionDemo/BE-Fashion-Demo.app.source/.vscode/rad.json
+FashionDemo/BE-Fashion-Demo.app.source/.snapshots
+FashionDemo/BE-Fashion-Demo.app.source/.netpackages
+FashionDemo/BE-Fashion-Demo.app.source/.alpackages
+FashionDemo/BE-Fashion-Demo.app.source/*.app
+FashionDemo/BE-Fashion-Demo.app.source/Translations/*.g.xlf
+FashionDemo/BE-Fashion-Demo.app.source/*.rdlc
+FashionDemo/BE-Fashion-Demo.app.source/*.docx
+FashionDemo/BE-Fashion-Demo.app.source/AppSourceCop.json
+FashionDemo/BE-Fashion-Demo.app.source/.vscode/launch.json
 
 # AL-Go
 *.app
