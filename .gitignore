@@ -1,30 +1,40 @@
 # FN App
-Source/BE-Fashion.app.source/.vscode/.alcache/*
-Source/BE-Fashion.app.source/.vscode/rad.json
-Source/BE-Fashion.app.source/.snapshots
-Source/BE-Fashion.app.source/.netpackages
-Source/BE-Fashion.app.source/.alpackages
-Source/BE-Fashion.app.source/*.app
-Source/BE-Fashion.app.source/Translations/*.g.xlf
-Source/BE-Fashion.app.source/*.rdlc
-Source/BE-Fashion.app.source/*.docx
-Source/BE-Fashion.app.source/AppSourceCop.json
-Source/BE-Fashion.app.source/.vscode/launch.json
+FashionSource/BE-Fashion.app.source/.vscode/.alcache/*
+FashionSource/BE-Fashion.app.source/.vscode/rad.json
+FashionSource/BE-Fashion.app.source/.snapshots
+FashionSource/BE-Fashion.app.source/.netpackages
+FashionSource/BE-Fashion.app.source/.alpackages
+FashionSource/BE-Fashion.app.source/*.app
+FashionSource/BE-Fashion.app.source/Translations/*.g.xlf
+FashionSource/BE-Fashion.app.source/*.rdlc
+FashionSource/BE-Fashion.app.source/*.docx
+FashionSource/BE-Fashion.app.source/AppSourceCop.json
+FashionSource/BE-Fashion.app.source/.vscode/launch.json
 
 # FN Test App
-Source/BE-Fashion-Tests.app.source/.vscode/.alcache/*
-Source/BE-Fashion-Tests.app.source/.vscode/rad.json
-Source/BE-Fashion-Tests.app.source/.netpackages
-Source/BE-Fashion-Tests.app.source/.alpackages
-Source/BE-Fashion-Tests.app.source/.snapshots
-Source/BE-Fashion-Tests.app.source/*.app
-Source/BE-Fashion-Tests.app.source/Translations/*.g.xlf
-Source/BE-Fashion-Tests.app.source/*.rdlc
-Source/BE-Fashion-Tests.app.source/*.docx
-Source/BE-Fashion-Tests.app.source/.vscode/launch.json
+FashionSource/BE-Fashion-Tests.app.source/.vscode/.alcache/*
+FashionSource/BE-Fashion-Tests.app.source/.vscode/rad.json
+FashionSource/BE-Fashion-Tests.app.source/.netpackages
+FashionSource/BE-Fashion-Tests.app.source/.alpackages
+FashionSource/BE-Fashion-Tests.app.source/.snapshots
+FashionSource/BE-Fashion-Tests.app.source/*.app
+FashionSource/BE-Fashion-Tests.app.source/Translations/*.g.xlf
+FashionSource/BE-Fashion-Tests.app.source/*.rdlc
+FashionSource/BE-Fashion-Tests.app.source/*.docx
+FashionSource/BE-Fashion-Tests.app.source/.vscode/launch.json
 
 # FN Demo App
-Source/BE-Fashion-Demo.app.source/.vscode/launch.json
+FashionDemo/BE-Fashion.app.source/.vscode/.alcache/*
+FashionDemo/BE-Fashion.app.source/.vscode/rad.json
+FashionDemo/BE-Fashion.app.source/.snapshots
+FashionDemo/BE-Fashion.app.source/.netpackages
+FashionDemo/BE-Fashion.app.source/.alpackages
+FashionDemo/BE-Fashion.app.source/*.app
+FashionDemo/BE-Fashion.app.source/Translations/*.g.xlf
+FashionDemo/BE-Fashion.app.source/*.rdlc
+FashionDemo/BE-Fashion.app.source/*.docx
+FashionDemo/BE-Fashion.app.source/AppSourceCop.json
+FashionDemo/BE-Fashion.app.source/.vscode/launch.json
 
 # AL-Go
 *.app
@@ -48,6 +58,6 @@ rad.json
 .snapshots/
 cache_*
 ~$*
-Source/BE-Fashion.app.source/app.json
+FashionSource/BE-Fashion.app.source/app.json
 .github/copilot-instructions.md
-Source/BE-Fashion.app.source/app.json
+FashionSource/BE-Fashion.app.source/app.json
