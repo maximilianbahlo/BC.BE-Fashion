@@ -52,23 +52,23 @@
 	"folders": [
 		{
 			"name": "BE-Fashion",
-			"path": "Source\\BE-Fashion.app.source"
+			"path": "FashionSource\\BE-Fashion.app.source"
 		},
 		{
 			"name": "BE-Fashion-Tests",
-			"path": "Source\\BE-Fashion-Tests.app.source"
+			"path": "FashionSource\\BE-Fashion-Tests.app.source"
 		},
 		{
 			"name": "BE-Fashion-Demo",
-			"path": "Demo\\BE-Fashion-Demo.app.source"
+			"path": "FashionDemo\\BE-Fashion-Demo.app.source"
 		},
 		{
 			"name": "AL-Go-Source",
-			"path": "Source\\.AL-Go"
+			"path": "FashionSource\\.AL-Go"
 		},
 		{
 			"name": "AL-Go-Demo",
-			"path": "Demo\\.AL-Go"
+			"path": "FashionDemo\\.AL-Go"
 		},
 		{
 			"name": ".github",
