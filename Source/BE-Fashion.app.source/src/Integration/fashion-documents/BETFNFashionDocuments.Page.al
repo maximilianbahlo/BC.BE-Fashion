@@ -150,7 +150,7 @@ page 5138707 "BET FN Fashion Documents"
     {
         area(Processing)
         {
-            action("Add URL")
+            action("New Ext. File Doc.")
             {
                 Caption = 'Add URL';
                 Image = LinkWeb;
@@ -186,7 +186,7 @@ page 5138707 "BET FN Fashion Documents"
                 Ellipsis = true;
                 Image = Import;
                 ToolTip = 'Upload a file.';
-                Visible = SourceRefInitialized;
+                Visible = false;
                 ObsoleteState = Pending;
                 ObsoleteReason = '#47796 TicketNo. Pending removal - Not in use anymore. For Uploading files use "Upload files" action or "Drag&Drop" FactBox, for creating an URL use "Add URL"';
                 ObsoleteTag = '27.3';
@@ -246,7 +246,7 @@ page 5138707 "BET FN Fashion Documents"
         {
             group(Category_New)
             {
-                actionref("Add URL_Promoted"; "Add URL")
+                actionref("New Ext. File Doc._Promoted"; "New Ext. File Doc.")
                 {
                 }
                 actionref(TakePicture_Promoted; TakePicture)
