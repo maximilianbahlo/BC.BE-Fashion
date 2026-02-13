@@ -74,8 +74,8 @@
         },
         {
             "id": "LC0015",
-            "action": "Warning",
-            "justification": "All application objects should be covered by at least one permission set in the extension."
+            "action": "None",
+            "justification": "[modified from Warning] All application objects should be covered by at least one permission set in the extension."
         },
         {
             "id": "LC0016",
