@@ -864,6 +864,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                         AvailDec_L[Index_L] := InventoryDec_L[Index_L] - SalesOrderDec_L[Index_L];
                         if AvailDec_L[Index_L] <> 0 then
                             AvailCode_L[Index_L] := Format(AvailDec_L[Index_L]);
+                        OnAfterCalcAvailDec(SalesLine_PT, SalesLine_LT, AssemblyLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, SizeBuffer_PT, SalesLocationFilter_L, '', IsAvailPerLatestShipDate_G, Index_L, InventoryDec_L[Index_L], SalesOrderDec_L[Index_L], AvailDec_L[Index_L], AvailCode_L[Index_L]);
                     end;
                 until SizeBuffer_PT.Next() = 0;
             end;
@@ -921,6 +922,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                         AvailDec_L[Index_L] := InventoryDec_L[Index_L] - SalesOrderDec_L[Index_L];
                         if AvailDec_L[Index_L] <> 0 then
                             AvailCode_L[Index_L] := Format(AvailDec_L[Index_L]);
+                        OnAfterCalcAvailDec(SalesLine_PT, SalesLine_LT, AssemblyLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, SizeBuffer_PT, SalesLocationFilter_L, StrSubstNo('%1..%2', 0D, AvailDateBuffer_PT.Date - 1), IsAvailPerLatestShipDate_G, Index_L, InventoryDec_L[Index_L], SalesOrderDec_L[Index_L], AvailDec_L[Index_L], AvailCode_L[Index_L]);
                     end;
                 until SizeBuffer_PT.Next() = 0;
             end;
@@ -1043,6 +1045,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                                     if AvailDec_L[Index_L] <> 0 then
                                         AvailCode_L[Index_L] := Format(AvailDec_L[Index_L]);
                                     NewCalculated_L := true;
+                                    OnAfterCalcAvailDec(SalesLine_PT, SalesLine_LT, AssemblyLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, SizeBuffer_PT, SalesLocationFilter_L, StrSubstNo('%1..%2', FromDate1_L, ToDate_P), IsAvailPerLatestShipDate_G, Index_L, InventoryDec_L[Index_L], SalesOrderDec_L[Index_L], AvailDec_L[Index_L], AvailCode_L[Index_L]);
                                 end;
                             until SizeBuffer_PT.Next() = 0;
                         end;
@@ -1141,6 +1144,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
 
                         if AvailDec_L[Index_L] <> 0 then
                             AvailCode_L[Index_L] := Format(AvailDec_L[Index_L]);
+                        OnAfterCalcAvailDec(SalesLine_PT, SalesLine_LT, AssemblyLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, SizeBuffer_PT, SalesLocationFilter_L, StrSubstNo('>=%1', FromDate1_L), IsAvailPerLatestShipDate_G, Index_L, InventoryDec_L[Index_L], SalesOrderDec_L[Index_L], AvailDec_L[Index_L], AvailCode_L[Index_L]);
                     end;
                 until SizeBuffer_PT.Next() = 0;
             end;
@@ -2728,6 +2732,11 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterCalculateInventory(SalesLine_PT: Record "Sales Line"; VariantCode_L: Code[10]; LocationInventory_LT: Record Location; ZoneFilter_L: Text; var InventoryQty_L: Decimal)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCalcAvailDec(var SourceSalesLine: Record "Sales Line"; var SalesLineFilter: Record "Sales Line"; var AssemblyLine: Record "Assembly Line"; var ProdOrderComponent: Record "Prod. Order Component"; var NegAdjTransferLine: Record "Transfer Line"; var SizeBuffer: Record "BET FN Sizes Assigned"; var SalesLocationFilter: Text; DateFilter: Text; IsAvailPerLatestShipDate: Boolean; Index: Integer; var InventoryDec: Decimal; var SalesOrderDec: Decimal; var AvailDec: Decimal; var AvailCode: Code[10])
     begin
     end;
     #endregion    
