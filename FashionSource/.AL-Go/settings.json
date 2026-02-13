@@ -39,6 +39,6 @@
   "vsixFile": "latest",
   "failOn": "warning",
   "rulesetFile": "BE-Fashion.app.source\\rulesets\\BE-Fashion.ruleset.json",
-  "repoVersion": "27.3",
+  "repoVersion": "27.4",
   "artifact": "//*//latest"
 }
