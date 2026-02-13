@@ -309,6 +309,9 @@ page 5232717 "BET FN Picking Proposal"
 
     procedure SetVisibleSubform()
     begin
+        CustOrderVisible_G := false;
+        OrderVisible_G := false;
+
         case Rec."Allocation sequence" of
             Rec."Allocation sequence"::"Customer and Order sorted by Max Shipment Amount":
                 begin
