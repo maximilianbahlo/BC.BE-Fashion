@@ -1,6 +1,4 @@
 namespace BeTerna.Fashion.Demo.Pricing;
-
-using BeTerna.Fashion.Demo.Pricing;
 using Microsoft.DemoTool;
 using BeTerna.Fashion.Demo.Tool;
 using Microsoft.Sales.Pricing;

@@ -1,10 +1,10 @@
 namespace BeTerna.Fashion.Demo.MerchandiseMgt;
 
-permissionset 5594404 "BET FN Fashion MerchandiseMgt"
+permissionset 5594404 "Fashion MerchandiseMgt Demo"
 {
     Access = Internal;
     Assignable = false;
-    Caption = 'BET FN Fashion MerchandiseMgt';
+    Caption = 'Fashion MerchandiseMgt Demo';
 
     Permissions =
                     codeunit "Create Shop Clssfctn" = x,

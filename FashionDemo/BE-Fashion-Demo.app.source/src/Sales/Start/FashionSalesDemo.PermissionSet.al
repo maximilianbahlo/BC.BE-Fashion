@@ -3,11 +3,11 @@ using Microsoft.Sales.Document;
 using Microsoft.Sales.Customer;
 using Microsoft.CRM.Team;
 
-permissionset 5594401 "BET FN Fashion Sales"
+permissionset 5594401 "Fashion Sales Demo"
 {
     Access = Internal;
     Assignable = false;
-    Caption = 'BET FN Fashion Sales';
+    Caption = 'Fashion Sales Demo';
 
     Permissions =
                     codeunit "Create Agent" = x,

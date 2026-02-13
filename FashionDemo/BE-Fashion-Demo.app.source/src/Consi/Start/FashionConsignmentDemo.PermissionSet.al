@@ -1,10 +1,10 @@
 namespace BeTerna.Fashion.Demo.Consi;
 
-permissionset 5594406 "BET FN Fashion Consignment"
+permissionset 5594406 "Fashion Consignment Demo"
 {
     Access = Internal;
     Assignable = false;
-    Caption = 'BET FN Fashion Consignment';
+    Caption = 'Fashion Consignment Demo';
 
     Permissions =
                     codeunit "Create Consignment Item" = x,

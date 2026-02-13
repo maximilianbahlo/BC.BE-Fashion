@@ -2,11 +2,11 @@ namespace BeTerna.Fashion.Demo.Warehouse;
 
 using Microsoft.Warehouse.Setup;
 
-permissionset 5594403 "Fashion Warehouse"
+permissionset 5594403 "Fashion Warehouse Demo"
 {
     Access = Internal;
     Assignable = false;
-    Caption = 'BET FN Fashion Sales';
+    Caption = 'Fashion Warehouse Demo';
 
     Permissions =
         codeunit "Create Warehouse No Series" = X,

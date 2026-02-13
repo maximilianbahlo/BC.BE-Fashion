@@ -2,11 +2,11 @@ namespace BeTerna.Fashion.Demo.Pricing;
 
 using Microsoft.Sales.Pricing;
 
-permissionset 5594405 "BET FN Fashion Pricing"
+permissionset 5594405 "Fashion Pricing Demo"
 {
     Access = Internal;
     Assignable = false;
-    Caption = 'BET FN Fashion Pricing';
+    Caption = 'Fashion Pricing Demo';
     Permissions =
                     codeunit "Create Customer Price Group" = X,
                     codeunit "Create Price Classification" = X,

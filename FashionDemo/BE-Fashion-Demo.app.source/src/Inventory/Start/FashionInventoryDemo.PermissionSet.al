@@ -13,11 +13,11 @@ using Microsoft.Inventory.Setup;
 using Microsoft.Foundation.NoSeries;
 using Microsoft.Inventory.Journal;
 
-permissionset 5594451 "BET FN Fashion Inventory"
+permissionset 5594451 "Fashion Inventory Demo"
 {
     Access = Internal;
     Assignable = false;
-    Caption = 'BET FN Fashion Inventory';
+    Caption = 'Fashion Inventory Demo';
 
     Permissions =
         codeunit "BE-Fashion Inventory Impl" = X,

@@ -5,11 +5,11 @@ using BeTerna.Fashion.Demo.Pricing;
 
 
 
-permissionset 5594408 "BET FN Fashion Purchase"
+permissionset 5594408 "Fashion Purchase Demo"
 {
     Access = Internal;
     Assignable = false;
-    Caption = 'BET FN Fashion Purchase';
+    Caption = 'Fashion Purchase Demo';
 
     Permissions =
                     codeunit "BE-Fashion Purchase Impl" = x,

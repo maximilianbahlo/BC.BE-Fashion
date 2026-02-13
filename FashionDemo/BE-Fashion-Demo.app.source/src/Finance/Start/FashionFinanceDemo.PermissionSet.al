@@ -2,10 +2,10 @@ namespace BeTerna.Fashion.Demo.Finance;
 using Microsoft.Finance.Currency;
 using Microsoft.Finance.GeneralLedger.Account;
 
-permissionset 5594402 "BET FN Fashion Finance"
+permissionset 5594402 "Fashion Finance Demo"
 {
     Access = Internal;
-    Caption = 'BET FN Fashion Finance';
+    Caption = 'Fashion Finance Demo';
 
     Permissions =
                     codeunit "Create Curr. Exch. Rate" = x,

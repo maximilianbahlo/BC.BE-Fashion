@@ -1,5 +1,4 @@
 namespace BeTerna.Fashion.Demo.Tool;
-using BeTerna.Fashion.Demo.Tool;
 using Microsoft.Foundation.Company;
 using Microsoft.DemoTool;
 
@@ -26,5 +25,4 @@ codeunit 5240974 "Demo Tool Event Subscribers"
         if DemoToolHelper.GetAllMSDemoDataModules().Contains(Module) then
             DefaultSetupCreation.CreateFashionContosoCompatibility();
     end;
-
 }
