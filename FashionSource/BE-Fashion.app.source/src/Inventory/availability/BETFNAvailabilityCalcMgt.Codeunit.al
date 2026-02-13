@@ -2736,7 +2736,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterCalcAvailDec(var SalesLine_PT: Record "Sales Line"; var SalesLine_LT: Record "Sales Line"; var AssemblyLine_LT: Record "Assembly Line"; var ProdOrderComponent_LT: Record "Prod. Order Component"; var NegAdjTransferLine_LT: Record "Transfer Line"; var SizeBuffer_PT: Record "BET FN Sizes Assigned"; SalesLocationFilter_L: Code[20]; DateFilter_L: Text; IsAvailPerLatestShipDate_G: Boolean; Index_L: Integer; var InventoryDec_L: Decimal; var SalesOrderDec_L: Decimal; var AvailDec_L: Decimal; var AvailCode_L: Code[10])
+    local procedure OnAfterCalcAvailDec(var SalesLine_PT: Record "Sales Line"; var SalesLine_LT: Record "Sales Line"; var AssemblyLine_LT: Record "Assembly Line"; var ProdOrderComponent_LT: Record "Prod. Order Component"; var NegAdjTransferLine_LT: Record "Transfer Line"; var SizeBuffer_PT: Record "BET FN Sizes Assigned"; SalesLocationFilter_L: Text; DateFilter_L: Text; IsAvailPerLatestShipDate_G: Boolean; Index_L: Integer; var InventoryDec_L: Decimal; var SalesOrderDec_L: Decimal; var AvailDec_L: Decimal; var AvailCode_L: Code[10])
     begin
     end;
     #endregion
