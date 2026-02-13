@@ -756,6 +756,7 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
             SetError(WeightMsg);
             exit(false);
         end;
+        OnAfterCheckWeight(Weight_P);
         exit(true);
     end;
 
@@ -1261,6 +1262,11 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforePrintShippingAgentLabel(var BETFNPackageHeader: Record "BET FN Package Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCheckWeight(var Weight_P: Decimal)
     begin
     end;
     #endregion Event Publisher
