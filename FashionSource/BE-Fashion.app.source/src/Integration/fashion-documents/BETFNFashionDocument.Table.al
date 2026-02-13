@@ -137,7 +137,7 @@ table 5232722 "BET FN Fashion Document"
         field(18; "Default Picture"; Boolean)
         {
             Caption = 'Default Picture';
-            ToolTip = 'Specifies if this picture is used as default picture, e.g. on item card.';
+            ToolTip = 'Specifies if this picture is used as the first picture on the item factbox. This picture is then also set on the item table as the default picture, this can later be used for further use e.g. print on report.';
             trigger OnValidate()
             var
                 BETFNFashionDocTypAssgd: Record "BET FN Fashion Doc Typ Assgd";
@@ -182,6 +182,9 @@ table 5232722 "BET FN Fashion Document"
                 // Update media field on source table
                 if "Default Picture" then
                     BETFNFashionDocumentMgt.UpdateMediaOnSourceTable(Rec);
+
+                if not "Default Picture" then
+                    BETFNFashionDocumentMgt.DeleteMediaOnSourceTable(Rec);
             end;
         }
         field(19; "Attachment Type"; Code[10])
