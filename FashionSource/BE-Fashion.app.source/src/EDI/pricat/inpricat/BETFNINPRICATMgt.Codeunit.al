@@ -1540,6 +1540,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                 TempPurchaseLine."BET FN Division" := ItemCategory."BET FN Division";
                 TempPurchaseLine."BET FN Main Waregroup" := ItemCategory."BET FN Main Waregroup";
                 TempPurchaseLine."BET FN Label Type" := ItemCategory."BET FN Def Label Type";
+                TempPurchaseLine."VAT Prod. Posting Group" := ItemCategory."BET FN Def VAT Prod Post Gr";
 
                 TempPurchaseLine."BET FN Vendor Colour Code" := BETFNINPRICATLine."Vendor Colour (int.)";
                 TempPurchaseLine."BET FN Vendor Colour Desc" := BETFNINPRICATLine."Colour Description (int.)";

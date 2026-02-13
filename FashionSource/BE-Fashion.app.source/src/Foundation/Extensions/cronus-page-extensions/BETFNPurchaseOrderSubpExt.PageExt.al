@@ -113,6 +113,12 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
                 ApplicationArea = All;
                 ToolTip = 'Specifies the Item Category Code.';
             }
+            field("BET FN Main Waregroup"; Rec."BET FN Main Waregroup")
+            {
+                ApplicationArea = All;
+                Visible = false;
+                Editable = true;
+            }
         }
 
         addafter("Unit Price (LCY)")
@@ -239,6 +245,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
                 ApplicationArea = All;
                 ToolTip = 'Specifies the Posting Group.';
                 Visible = false;
+                Editable = true;
             }
             field("BET FN Vendor Colour Code"; Rec."BET FN Vendor Colour Code")
             {
@@ -633,7 +640,6 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
         Item: Record Item;
         BETFNCreateItemsFromOrder: Codeunit "BET FN Create Items From Order";
         ConfirmManagement: Codeunit "Confirm Management";
-        IsHandled: Boolean;
         CreateItemCardQst: Label 'Create new item?';
     begin
 #pragma warning disable LC0068 // TODO: - refactor Code in PageExtension        
@@ -642,15 +648,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
             exit;
         if (Rec."No." <> '') then
             Item.Get(Rec."No.")
-        else begin
-            IsHandled := false;
-            BETFNOnCreateItemBeforeTestfields(Rec, IsHandled);
-
-            if not IsHandled then begin
-                Rec.TestField("BET FN Size Run");
-                Rec.TestField("BET FN Colour");
-            end;
-
+        else
             if ConfirmManagement.GetResponse(CreateItemCardQst, true) then begin
                 CurrPage.SaveRecord();
                 BETFNCreateItemsFromOrder.SetBETFNPriceListSourceType(Enum::"BET FN Price List Source Type"::"Purchase Order");
@@ -664,7 +662,6 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
                 CurrPage.Update();
                 Commit();
             end;
-        end;
 #pragma warning restore LC0068 // TODO: - refactor Code in PageExtension        
     end;
 
@@ -886,6 +883,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
         BETFNLicenseCheckMgt1.CheckLicense();
     end;
 
+    [Obsolete('#37315 Pending removal - Remove Use OnBeforeTestPurchLineFields in CU "BET FN Create Items From Order" instead', '27.3')]
     [IntegrationEvent(false, false)]
     local procedure BETFNOnCreateItemBeforeTestfields(var PurchaseLine: Record "Purchase Line"; var IsHandled: Boolean)
     begin

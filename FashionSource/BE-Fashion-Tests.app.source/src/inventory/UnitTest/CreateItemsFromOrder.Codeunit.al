@@ -746,6 +746,7 @@ codeunit 92002 "Create Items From Order"
         TempPurchaseLine.Type := TempPurchaseLine.Type::Item;
         TempPurchaseLine."Document Type" := TempPurchaseLine."Document Type"::Order;
         TempPurchaseLine."Posting Group" := InventoryPostingGroup.Code;
+        TempPurchaseLine."VAT Prod. Posting Group" := ItemCategory."BET FN Def VAT Prod Post Gr";
 
         TempPurchaseLine.Description := CopyStr(LibraryRandom.RandText(MaxStrLen(TempPurchaseLine.Description)), 1, MaxStrLen(TempPurchaseLine.Description));
         TempPurchaseLine."Order Date" := WorkDate();

@@ -505,54 +505,74 @@ codeunit 5079300 "BET FN Create Items From Order"
         this.OnAfterInsertPurchasePrice(PriceListHeader, PriceListLine, PurchaseLine);
     end;
 
+    [ErrorBehavior(ErrorBehavior::Collect)]
     local procedure TestPurchLineFields(var PurchaseLine: Record "Purchase Line"; SkipOptional: Boolean)
     var
         Vendor: Record Vendor;
+        TempErrorMessage: Record "Error Message" temporary;
+        ErrorMessageManagement: Codeunit "Error Message Management";
+        ErrorMessageHandler: Codeunit "Error Message Handler";
+        ErrorContextElement: Codeunit "Error Context Element";
         IsHandled: Boolean;
     begin
+        ErrorMessageManagement.Activate(ErrorMessageHandler);
+        ErrorMessageManagement.PushContext(ErrorContextElement, PurchaseLine.RecordId, 0, '');
+
+        TestFieldErrorAction(PurchaseLine, PurchaseLine.FieldNo("Buy-from Vendor No."));
         Vendor.Get(PurchaseLine."Buy-from Vendor No.");
 
         this.OnBeforeTestPurchLineFields(PurchaseLine, Vendor, IsHandled);
         if IsHandled then
             exit;
-
-        PurchaseLine.TestField("Description");
-        PurchaseLine.TestField("Buy-from Vendor No.");
-
-        if not this.BETFNFashionSetup."Use Item Category" then
-            PurchaseLine.TestField("Item Category Code");
-
         this.OnBeforeTestItemNo(PurchaseLine, IsHandled);
-
         if not IsHandled then
             if PurchaseLine."No." = '' then
-                PurchaseLine.TestField("Vendor Item No.")
+                TestFieldErrorAction(PurchaseLine, PurchaseLine.FieldNo("Vendor Item No."))
             else
-                PurchaseLine.TestField("No.");
+                TestFieldErrorAction(PurchaseLine, PurchaseLine.FieldNo("No."));
+
+        TestFieldErrorAction(PurchaseLine, PurchaseLine.FieldNo(Description));
+
+        if this.BETFNFashionSetup."Use Item Category" then
+            TestFieldErrorAction(PurchaseLine, PurchaseLine.FieldNo("Item Category Code"))
+        else begin
+            if this.BETFNFashionSetup."Main Waregroups used" then
+                TestFieldErrorAction(PurchaseLine, PurchaseLine.FieldNo("BET FN Main Waregroup"))
+            else
+                if this.BETFNFashionSetup."Division used" then
+                    TestFieldErrorAction(PurchaseLine, PurchaseLine.FieldNo("BET FN Division"));
+            TestFieldErrorAction(PurchaseLine, PurchaseLine.FieldNo("Gen. Prod. Posting Group"));
+            TestFieldErrorAction(PurchaseLine, PurchaseLine.FieldNo("BET FN Ident Nos Type Enum"));
+        end;
 
         if not this.CalledFromEDI then
-            PurchaseLine.TestField("Posting Group");
+            TestFieldErrorAction(PurchaseLine, PurchaseLine.FieldNo("Posting Group"));
 
-        if not SkipOptional then begin
-            PurchaseLine.TestField("BET FN Season");
-            PurchaseLine.TestField("Unit Cost (LCY)");
-            PurchaseLine.TestField("BET FN Gross Sales Price LCY");
-            PurchaseLine.TestField("BET FN Label Price LCY");
-        end;
+        if this.BETFNFashionSetup."Brands used" then
+            TestFieldErrorAction(PurchaseLine, PurchaseLine.FieldNo("BET FN Brand"));
+        this.OnAfterTestPurchLineFields(PurchaseLine, Vendor);
+
+        TestFieldErrorAction(PurchaseLine, PurchaseLine.FieldNo("BET FN Size Run"));
+        TestFieldErrorAction(PurchaseLine, PurchaseLine.FieldNo("BET FN Colour"));
+
 
         if Vendor."BET FN Use Vendor Colours" then begin
-            PurchaseLine.TestField("BET FN Vendor Colour Code");
-            PurchaseLine.TestField("BET FN Vendor Colour Desc");
+            TestFieldErrorAction(PurchaseLine, PurchaseLine.FieldNo("BET FN Vendor Colour Code"));
+            TestFieldErrorAction(PurchaseLine, PurchaseLine.FieldNo("BET FN Vendor Colour Desc"));
         end;
 
-        if this.BETFNFashionSetup."Division used" then
-            PurchaseLine.TestField("BET FN Division");
-        if this.BETFNFashionSetup."Main Waregroups used" then
-            PurchaseLine.TestField("BET FN Main Waregroup");
-        if this.BETFNFashionSetup."Brands used" then
-            PurchaseLine.TestField("BET FN Brand");
+        if not SkipOptional then begin
+            TestFieldErrorAction(PurchaseLine, PurchaseLine.FieldNo("BET FN Season"));
+            TestFieldErrorAction(PurchaseLine, PurchaseLine.FieldNo("BET FN Gross Sales Price LCY"));
+            TestFieldErrorAction(PurchaseLine, PurchaseLine.FieldNo("BET FN Label Price LCY"));
+        end;
 
-        this.OnAfterTestPurchLineFields(PurchaseLine, Vendor);
+
+        if ErrorMessageManagement.GetErrors(TempErrorMessage) then begin
+            ErrorMessageManagement.PopContext(ErrorContextElement);
+            Page.RunModal(Page::"Error Messages", TempErrorMessage);
+            Error(''); // to stop the CreateItem process
+        end;
     end;
 
     /// <summary>
@@ -587,6 +607,8 @@ codeunit 5079300 "BET FN Create Items From Order"
         // Statt: Item_GT."Inventory Posting Group" := PurchaseLine_PT."Posting Group";
         Item."BET FN Sales Zone" := PurchaseLine."BET FN Sales Zone";
         Item."BET FN Purchase Type" := PurchaseLine."BET FN Purchase Type";
+        Item."Gen. Prod. Posting Group" := PurchaseLine."Gen. Prod. Posting Group";
+        Item."VAT Prod. Posting Group" := PurchaseLine."VAT Prod. Posting Group";
         if (PurchaseLine."BET FN Ident Nos Type Enum" = PurchaseLine."BET FN Ident Nos Type Enum"::Default) and (PurchaseLine."No." = PurchaseLine."Item Category Code") then begin
             Item."Last Direct Cost" := 0;
             Item."Unit Cost" := 0;
@@ -787,6 +809,36 @@ codeunit 5079300 "BET FN Create Items From Order"
             BETFNHelpersSetup.GetFashionSetup(this.BETFNFashionSetup);
             this.GotFashionSetup := true;
         end;
+    end;
+
+    /// <summary>
+    /// Edits the empty Purchase Line Value. Returns true if value is not empty.
+    /// </summary>
+    /// <param name="RecRef"></param>
+    /// <param name="FieldRef"></param>
+    /// <param name="PurchaseLine"></param>
+    /// <returns></returns>
+    procedure EditValueOnPage(var RecRef: RecordRef; var FieldRef: FieldRef; PurchaseLine: Record "Purchase Line"): Boolean
+    var
+        ChangePurchLineValue: Page "BET FN Change Purch Line Value";
+    begin
+        RecRef.GetTable(PurchaseLine);
+        ChangePurchLineValue.SetRecord(PurchaseLine);
+        ChangePurchLineValue.SetVisibility(FieldRef.Number);
+
+        if ChangePurchLineValue.RunModal() = Action::OK then begin
+            ChangePurchLineValue.GetRecord(PurchaseLine);
+            RecRef.GetTable(PurchaseLine);
+            FieldRef.TestField();
+            exit(true);
+        end;
+    end;
+
+    local procedure TestFieldErrorAction(PurchaseLine: Record "Purchase Line"; FieldNo: Integer)
+    var
+        ErrorFacade: Codeunit "Error Facade";
+    begin
+        ErrorFacade.LogTestFieldErrorWithSubcontext(PurchaseLine, FieldNo, Format(Enum::"Error Msg. Fix Implementation"::BETFNCreateItemsFromPurchOrder));
     end;
 
     [Obsolete('#4734 procedure will be removed in future updates', '25.0.')]
