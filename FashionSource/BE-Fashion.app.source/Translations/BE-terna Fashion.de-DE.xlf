@@ -43606,8 +43606,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Document - Field Colour Code - Method OnValidate - NamedType ColourNotFoundErr</note>
         </trans-unit>
         <trans-unit id="Table 65077076 - Field 3277431561 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies if this picture is used as default picture, e.g. on item card.</source>
-          <target state="translated">Gibt an ob das Bild als Vorgabebild genutzt wird, z.B. auf der Artikelkarte.</target>
+          <source>Specifies if this picture is used as the first picture on the item factbox. This picture is then also set on the item table as the default picture, this can later be used for further use e.g. print on report.</source>
+          <target state="needs-adaptation">Gibt an ob das Bild als Vorgabebild genutzt wird, z.B. auf der Artikelkarte.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Document - Field Default Picture - Property ToolTip</note>
         </trans-unit>
@@ -44130,7 +44131,6 @@
         <trans-unit id="Table 3778302012 - Field 3715925261 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Use Central Whse. Wholesale as Def. Location in Sales Order</source>
           <target state="translated">Zentrallager Großhandel als Vorgabelagerort in VK-Auftrag verwenden</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Centr. Whse. Def. Loc. In SO - Property Caption</note>
         </trans-unit>
@@ -46045,7 +46045,6 @@
         <trans-unit id="Table 3778302012 - Field 2732618636 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies whether database commits should be suppressed during posting operations. When enabled, transactions are batched for better performance and to allow complete rollback in case of errors.</source>
           <target state="translated">Legt fest, ob Datenbank-Commits während Buchungsvorgängen unterdrückt werden sollen. Wenn diese Option aktiviert ist, werden Batch-Transaktionen (Verbesserung der Leistung) durchgeführt und ein vollständiges Rollback im Fehlerfall sichergestellt.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Suppress Commit - Property ToolTip</note>
         </trans-unit>
@@ -46284,8 +46283,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Use Order Type (Variable) Sal. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3778302012 - Field 2015290665 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies if the calculation in Physical Inventory Documents uses the BE-terna Fashion-query.</source>
-          <target state="translated">Gibt an, ob die Berechnung in Inventuraufträgen das BE-terna Fashion-Query verwendet.</target>
+          <source>Specifies if the calculation in Physical Inventory Documents uses the BE-terna Fashion-query. Do not use with item tracking.</source>
+          <target state="needs-adaptation">Gibt an, ob die Berechnung in Inventuraufträgen das BE-terna Fashion-Query verwendet.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Use Phys. Inventory Query - Property ToolTip</note>
         </trans-unit>
@@ -162623,6 +162623,24 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Create Inventory Matrix - Method WriteKeepInStockQty - NamedType SaveKeepInStockQuantitiesLbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 1063497147 - Method 2874076642 - NamedType 2529303356" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Missing values on Purchase Line</source>
+          <target state="translated">Fehlende Werte auf der Einkaufszeile.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Create Item Fr PO Impl - Method OnSetErrorMessageProps - NamedType PurchLineTestFieldsErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1063497147 - Method 2874076642 - NamedType 3241387289" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Please fill the field %1</source>
+          <target state="translated">Bitten füllen Sie das Feld %1</target>
+          <note from="Developer" annotates="general" priority="2">%1 - Field Name</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Create Item Fr PO Impl - Method OnSetErrorMessageProps - NamedType PurchLineRequiredActionLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1063497147 - Method 3299557251 - NamedType 3854350619" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Value of %1 set successfully.</source>
+          <target state="translated">Wert von %1 erfolgreich gesetzt.</target>
+          <note from="Developer" annotates="general" priority="2">%1 - Field Name</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Create Item Fr PO Impl - Method OnSuccessMessage - NamedType SuccessLbl</note>
+        </trans-unit>
         <trans-unit id="Codeunit 1485453219 - NamedType 770402602" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item %1 already exists. Check number series.</source>
           <target state="translated">Artikelnr. %1 existiert bereits. Prüfen Sie die Nummernserie.</target>
@@ -167834,7 +167852,6 @@
         <trans-unit id="Codeunit 757393674 - Method 1529647749 - NamedType 1154289936" size-unit="char" translate="yes" xml:space="preserve">
           <source>Scan GTIN or Source Bin</source>
           <target state="translated">GTIN oder Herkunftslagerplatz scannen</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE Free Movement Mgt - Method GetPutBoxLabelFreeTake - NamedType ScanBarcodeOrSourceBinLbl</note>
         </trans-unit>
@@ -182820,6 +182837,42 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Cancel Reason - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 396998632 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Change Purch Line Value</source>
+          <target state="translated">Wert auf der Einkaufszeile ändern</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Change Purch Line Value - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 396998632 - Control 739346273 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Details</source>
+          <target state="translated">Details</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Change Purch Line Value - Control Group - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 396998632 - Control 2139693550 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the general product posting group for the item.</source>
+          <target state="translated">Gibt die Produktbuchungsgruppe an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Change Purch Line Value - Control Gen. Prod. Posting Group - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 396998632 - Control 1037119892 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the item category code for the item.</source>
+          <target state="translated">Gibt die Artikelkategorie an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Change Purch Line Value - Control Item Category Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 396998632 - Control 1915851633 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the posting group for the item.</source>
+          <target state="translated">Gibt die Buchungsgruppe für den Artikel an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Change Purch Line Value - Control Posting Group - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 396998632 - Control 2903269170 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the vendor item number for the item.</source>
+          <target state="translated">Gibt die Kreditor-Artikelnummer für den Artikel an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Change Purch Line Value - Control Vendor Item No. - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 1139071211 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Click &amp; Collect Activities</source>
           <target state="translated">Click &amp; Collect Aktivitäten</target>
@@ -194071,14 +194124,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Documents - Action Delete Ex - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1932313237 - Action 841080877 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Create a new external document.</source>
-          <target state="translated">URL hinzufügen</target>
+          <source>Create a new entry in external document, insert the URL in field "storage pointer". If the file format is supported, it will be shown in the factbox.</source>
+          <target state="needs-adaptation">URL hinzufügen</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Documents - Action New Ext. File Doc. - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1932313237 - Action 841080877 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>New</source>
-          <target state="translated">URL hinzufügen</target>
+          <source>Add URL</source>
+          <target state="needs-adaptation">URL hinzufügen</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Documents - Action New Ext. File Doc. - Property Caption</note>
         </trans-unit>
@@ -197795,6 +197850,12 @@
           <target state="translated">BE-terna Fashion Einrichtung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3778302012 - Property 3863440606" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FN Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup - Property AdditionalSearchTerms</note>
         </trans-unit>
         <trans-unit id="Page 3778302012 - Control 1448569012 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Additional Modules</source>
@@ -210641,12 +210702,6 @@
           <target state="translated">Bilder: %1</target>
           <note from="Developer" annotates="general" priority="2">%1: number of pictures</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Picture Part - Method GetNoOfPicturesText - NamedType NoOfPicturesTextLbl</note>
-        </trans-unit>
-        <trans-unit id="Page 2032218999 - Method 2917400936 - NamedType 4180034541" size-unit="char" translate="yes" xml:space="preserve">
-          <source> (Item Picture)</source>
-          <target state="translated"> (Artikelbild)</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Picture Part - Method GetNoOfPicturesText - NamedType ItemPictureLbl</note>
         </trans-unit>
         <trans-unit id="Page 2032218999 - Method 2917400936 - NamedType 2613029319" size-unit="char" translate="yes" xml:space="preserve">
           <source> (Default Picture)</source>
@@ -259002,6 +259057,78 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Brief InFormation Dyn - Control Show Quota - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Report 2595644470 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Calc. Phys. Invt. Order Lines</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Report BET FN CalcPhysInvtOrderLines - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 2595644470 - NamedType 1661018128" size-unit="char" translate="yes" xml:space="preserve">
+          <source>There is at least one blocked item that was skipped.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Report BET FN CalcPhysInvtOrderLines - NamedType BlockedItemMsg</note>
+        </trans-unit>
+        <trans-unit id="Report 2595644470 - NamedType 3895069519" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Calculating the order lines...\\</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Report BET FN CalcPhysInvtOrderLines - NamedType CalculatingLinesMsg</note>
+        </trans-unit>
+        <trans-unit id="Report 2595644470 - NamedType 2725014895" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item No.  #1##################</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2">%1 = Item No.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report BET FN CalcPhysInvtOrderLines - NamedType ItemNoMsg</note>
+        </trans-unit>
+        <trans-unit id="Report 2595644470 - NamedType 3130079872" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 new lines have been created.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2">%1 = counter</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report BET FN CalcPhysInvtOrderLines - NamedType LinesCreatedMsg</note>
+        </trans-unit>
+        <trans-unit id="Report 2595644470 - Control 2346885236 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Options</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Report BET FN CalcPhysInvtOrderLines - Control Options - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 2595644470 - Control 3386589015 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies if you want the program to calculate and insert the contents of the field quantity expected for new created physical inventory order lines.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Report BET FN CalcPhysInvtOrderLines - Control CalcQtyExpectedField - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Report 2595644470 - Control 3386589015 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Calculate Qty. Expected</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Report BET FN CalcPhysInvtOrderLines - Control CalcQtyExpectedField - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 2595644470 - Control 957755968 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies if physical inventory order lines should be created for items that are not on inventory and are not used in any transactions.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Report BET FN CalcPhysInvtOrderLines - Control IncludeItemWithNoTransactionField - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Report 2595644470 - Control 957755968 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Include Items without Transactions</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Report BET FN CalcPhysInvtOrderLines - Control IncludeItemWithNoTransactionField - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 2595644470 - Control 3599843664 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies if physical inventory order lines should be created for items that are not on inventory, that is, items where the value in the Qty. Expected (Base) field is 0.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Report BET FN CalcPhysInvtOrderLines - Control ZeroQtyField - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Report 2595644470 - Control 3599843664 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Items Not on Inventory</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Report BET FN CalcPhysInvtOrderLines - Control ZeroQtyField - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Report 3797023984 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Calculate Stockt. Depreciation</source>
           <target state="translated">Berechne Inv.-Abschreibung</target>
@@ -279300,6 +279427,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Physical Invt Jnl Ext - Control BET FN Inventory Posting Group - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="PageExtension 3275290093 - Action 3439932438 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2431002931">
+          <source>Add physical inventory lines for items that are currently recorded in inventory (Fashion version with query).</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Physical Invt Ord Ext - Action BETFNCalculateLines - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3275290093 - Action 3439932438 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2431002931">
+          <source>&amp;Calculate Lines</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Physical Invt Ord Ext - Action BETFNCalculateLines - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 3275290093 - Action 3830182401 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2431002931">
           <source>Update the involved item ledger entries with the counted inventory and print the Phys. Inventory Order Difference List report, which shows counted quantities compared to expected as negative or positive differences.</source>
           <target state="translated">Aktualisiert die beteiligten Artikelposten mit dem gezählten Lagerbestand und druckt den Bericht "Inventurauftragsdifferenz - Übersicht" mit den erfassten Mengen im Vergleich zu den erwarteten negativen oder positiven Abweichungen.</target>
@@ -279411,7 +279550,6 @@
         <trans-unit id="PageExtension 3738422012 - Action 3328474737 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1097750429">
           <source>Import a list of counted inventory items from a file. You will need following values: Location Code, GTIN, Quantity, Date, Time, Responsible Employee, Shelf Bin Code</source>
           <target state="translated">Eine Liste der gezählten Lagerartikel aus einer Datei importieren. Sie benötigen folgende Werte: Lagerortcode, GTIN, Menge, Datum, Uhrzeit, Mitarbeiter Nr., Lagerplatzcode.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Physical Invt Rcdg Ext - Action BET FN I&amp;mport Recording Lines_FN - Property ToolTip</note>
         </trans-unit>
@@ -287062,7 +287200,6 @@
         <trans-unit id="TableExtension 2396353283 - Field 3813142574 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2072992664">
           <source>Specifies the freight charge amount in the document currency. The freight charge line is automatically added when the document is released.</source>
           <target state="translated">Gibt den Betrag der Frachtkosten in der Belegwährung an. Die Frachtkostenzeile wird automatisch hinzugefügt, wenn der Beleg freigegeben wird.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN EDI PurchHeader Ext - Field BET FN Freight Charge - Property ToolTip</note>
         </trans-unit>
@@ -287075,7 +287212,6 @@
         <trans-unit id="TableExtension 2396353283 - Field 1042001609 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2072992664">
           <source>Specifies the item charge code to use for the freight charge line. The freight charge line is automatically added when the document is released.</source>
           <target state="translated">Gibt 'Frachtkosten Zu-/Abschlagscode' an. Die Frachtkostenzeile wird automatisch hinzugefügt, wenn der Beleg freigegeben wird.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN EDI PurchHeader Ext - Field BET FN Freight Charge Code - Property ToolTip</note>
         </trans-unit>
