@@ -20,7 +20,7 @@
     "EnvironmentName": "Fashion-Dev-QA",
     "ContinuousDeployment": false,
     "Scope": "Dev",
-    "DependencyInstallMode": "upgrade",
+    "DependencyInstallMode": "install",
     "SyncMode": "ForceSync",
     "Branches": [
       "main",
