@@ -15,24 +15,35 @@ page 5079270 "BET FN FNDoc DragDrop Area"
     {
         area(Content)
         {
-            usercontrol(BETADDDragDrop; "BET ADD Drag Drop")
+            usercontrol(BETADDDragDrop; "BET ADD Multi Upload")
             {
-
-                trigger OnInitializeTransfer(FileName: Text)
+                trigger FilesSelected(JsonMeta: Text)
+                var
+                    toUploadTxt: Text;
                 begin
-                    BETFNDragDropManagement.InitializeTransfer(FileName);
-                    CurrPage.BETADDDragDrop.Transfer(FileName);
+                    ClearGlobals();
+                    toUploadTxt := DragDropManagement.PrepareSelectedFilesForMultiUpload(JsonMeta, NoOfFilesSelected);
+                    CurrPage.BETADDDragDrop.SetUploadDelayMs(100); // delay between chunks to make sure AL processing can keep up
+                    CurrPage.BETADDDragDrop.BeginUploadIds(toUploadTxt);
                 end;
 
-                trigger OnTransfer(Data: Text)
+                trigger OnInit(FileId: Text; Name: Text; Size: BigInteger; Mime: Text)
                 begin
-                    BETFNDragDropManagement.Transfer(Data);
-                    CurrPage.BETADDDragDrop.Transfer(BETFNDragDropManagement.GetCurrentFileName());
+                    Base64ById := DragDropManagement.InitMultiUploadFile(FileId);
+                    FileNameGlobal := Name;
                 end;
 
-                trigger OnFinalizeTransfer()
+                trigger OnChunk(FileId: Text; ChunkBase64: Text)
                 begin
-                    BETFNDragDropManagement.FinalizeTransfer(Enum::"BET FN DragDrop Area"::"Fashion Documents", RecordRef);
+                    DragDropManagement.ProcessMultiUploadChunk(FileId, ChunkBase64, Base64ById);
+                end;
+
+                trigger OnEnd(FileId: Text)
+                var
+                    TempBlob: Codeunit "Temp Blob";
+                begin
+                    DragDropManagement.FinalizeMultiUploadFile(FileId, Base64ById, TempBlob);
+                    AddToFilesUploaded(TempBlob, FileNameGlobal);
                 end;
             }
         }
@@ -62,11 +73,34 @@ page 5079270 "BET FN FNDoc DragDrop Area"
     }
 
     var
-        BETFNDragDropManagement: Codeunit "BET FN DragDrop Management";
+        DragDropManagement: Codeunit "BET FN DragDrop Management";
+        TempBlobList: Codeunit "Temp Blob List";
         RecordRef: RecordRef;
+        Base64ById: Dictionary of [Text, TextBuilder];
+        FileNames: List of [Text];
+        NoOfFilesSelected: Integer;
+        FileNameGlobal: Text;
 
     procedure SetRecRef(RecordRef2: RecordRef)
     begin
         RecordRef := RecordRef2;
+    end;
+
+    local procedure ClearGlobals()
+    begin
+        Clear(TempBlobList);
+        Clear(FileNames);
+        Clear(NoOfFilesSelected);
+        Clear(FileNameGlobal);
+    end;
+
+    local procedure AddToFilesUploaded(TempBlob: Codeunit "Temp Blob"; FileName: Text)
+    var
+        BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
+    begin
+        TempBlobList.Add(TempBlob);
+        FileNames.Add(FileName);
+        if TempBlobList.Count() = NoOfFilesSelected then
+            BETFNFashionDocumentMgt.UploadMultipleFiles(TempBlobList, FileNames, RecordRef);
     end;
 }

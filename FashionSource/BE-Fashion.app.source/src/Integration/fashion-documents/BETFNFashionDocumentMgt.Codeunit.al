@@ -512,16 +512,34 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
     end;
 
     procedure UploadMultipleFiles(files: List of [FileUpload]; SourceTable: Integer; SourceSystemId: Guid)
+    var
+        TempBlobList: Codeunit "Temp Blob List";
+        FileNames: List of [Text];
     begin
-        this.UploadMulipleFiles(files, SourceTable, SourceSystemId);
+        ExtractFilesFromFileUpload(files, TempBlobList, FileNames);
+        this.UploadMulipleFiles(TempBlobList, FileNames, SourceTable, SourceSystemId);
     end;
 
     procedure UploadMultipleFiles(files: List of [FileUpload]; RecRef: RecordRef)
+    var
+        TempBlobList: Codeunit "Temp Blob List";
+        FileNames: List of [Text];
     begin
-        this.UploadMulipleFiles(files, RecRef.Number(), RecRef.Field(RecRef.SystemIdNo()).Value());
+        ExtractFilesFromFileUpload(files, TempBlobList, FileNames);
+        this.UploadMulipleFiles(TempBlobList, FileNames, RecRef.Number(), RecRef.Field(RecRef.SystemIdNo()).Value());
     end;
 
-    local procedure UploadMulipleFiles(files: List of [FileUpload]; SourceTable: Integer; SourceSystemId: Guid)
+    procedure UploadMultipleFiles(TempBlobList: Codeunit "Temp Blob List"; FileNames: List of [Text]; SourceTable: Integer; SourceSystemId: Guid)
+    begin
+        this.UploadMulipleFiles(TempBlobList, FileNames, SourceTable, SourceSystemId);
+    end;
+
+    procedure UploadMultipleFiles(TempBlobList: Codeunit "Temp Blob List"; FileNames: List of [Text]; RecRef: RecordRef)
+    begin
+        this.UploadMulipleFiles(TempBlobList, FileNames, RecRef.Number(), RecRef.Field(RecRef.SystemIdNo()).Value());
+    end;
+
+    local procedure UploadMulipleFiles(TempBlobList: Codeunit "Temp Blob List"; FileNames: List of [Text]; SourceTable: Integer; SourceSystemId: Guid)
     var
         TempBETFNFashionDocument: Record "BET FN Fashion Document" temporary;
         BETFNTenantMediaMgt: Codeunit "BET FN Tenant Media Mgt";
@@ -529,7 +547,7 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
         RecRef: RecordRef;
         CaptionLbl: Label 'Choose %1 to upload files for %2 %3 %4', Comment = '%1: Caption Attachment Type; %2: Source Table Name; %3: Key Field Name, %4: Source No.';
     begin
-        if not this.FillMultipleImportTempRec(files, SourceTable, SourceSystemId, TempBETFNFashionDocument) then
+        if not this.FillMultipleImportTempRec(TempBlobList, FileNames, SourceTable, SourceSystemId, TempBETFNFashionDocument) then
             exit;
 
         FashionDocMultipleUpload.SetTempRecord(TempBETFNFashionDocument);
@@ -565,34 +583,34 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
         StorageTypeFilter += Operator + Format(StorageType);
     end;
 
-    local procedure FillMultipleImportTempRec(var files: List of [FileUpload]; SourceTable: Integer; SourceSystemId: Guid; var TempBETFNFashionDocument: Record "BET FN Fashion Document" temporary): Boolean
+    local procedure FillMultipleImportTempRec(TempBlobList: Codeunit "Temp Blob List"; FileNames: List of [Text]; SourceTable: Integer; SourceSystemId: Guid; var TempBETFNFashionDocument: Record "BET FN Fashion Document" temporary): Boolean
     var
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
-        CurrentFile: FileUpload;
+        CurrentFileBlob: Codeunit "Temp Blob";
         EntryNo: Integer;
         TempStream: InStream;
         DialogLbl: Label 'Importing %1 files.', Comment = '%1 = No. of files';
         IsHandled: Boolean;
     begin
-        OnBeforeFillMultipleImportTempRec(files, SourceTable, SourceSystemId, TempBETFNFashionDocument, IsHandled);
+        OnBeforeFillMultipleImportTempRec2(TempBlobList, FileNames, SourceTable, SourceSystemId, TempBETFNFashionDocument, IsHandled);
         if IsHandled then
             exit(TempBETFNFashionDocument.Count() > 0);
 
         Clear(TempBETFNFashionDocument);
 
         if GuiAllowed then
-            BETFNDialogMgt.OpenDialog(files.Count, StrSubstNo(DialogLbl, files.Count));
+            BETFNDialogMgt.OpenDialog(TempBlobList.Count(), StrSubstNo(DialogLbl, TempBlobList.Count()));
 
-        foreach CurrentFile in files do begin
-            CurrentFile.CreateInStream(TempStream);
+        for EntryNo := 1 to TempBlobList.Count() do begin
+            TempBlobList.Get(EntryNo, CurrentFileBlob);
+            CurrentFileBlob.CreateInStream(TempStream);
             TempBETFNFashionDocument.Init();
-            EntryNo += 1;
             TempBETFNFashionDocument."Entry No." += EntryNo;
             TempBETFNFashionDocument."Source Table" := SourceTable;
             TempBETFNFashionDocument."Source SystemId" := SourceSystemId;
-            TempBETFNFashionDocument."File Name" := CopyStr(CurrentFile.FileName, 1, MaxStrLen(TempBETFNFashionDocument."File Name"));
-            TempBETFNFashionDocument.Description := CopyStr(CurrentFile.FileName, 1, MaxStrLen(TempBETFNFashionDocument."File Name"));
-            TempBETFNFashionDocument.SystemId := TempBETFNFashionDocument.Media.ImportStream(TempStream, CurrentFile.FileName);
+            TempBETFNFashionDocument."File Name" := CopyStr(FileNames.Get(EntryNo), 1, MaxStrLen(TempBETFNFashionDocument."File Name"));
+            TempBETFNFashionDocument.Description := CopyStr(FileNames.Get(EntryNo), 1, MaxStrLen(TempBETFNFashionDocument.Description));
+            TempBETFNFashionDocument.SystemId := TempBETFNFashionDocument.Media.ImportStream(TempStream, FileNames.Get(EntryNo));
             TempBETFNFashionDocument.Insert(false);
             if GuiAllowed then
                 BETFNDialogMgt.UpdateDialog(0);
@@ -604,6 +622,23 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
         exit(TempBETFNFashionDocument.Count() > 0);
     end;
 
+    local procedure ExtractFilesFromFileUpload(files: List of [FileUpload]; var TempBlobList: Codeunit "Temp Blob List"; var FileNames: List of [Text])
+    var
+        TempBlob: Codeunit "Temp Blob";
+        File: FileUpload;
+        FileInStream: InStream;
+        BlobOutStream: OutStream;
+    begin
+        foreach File in files do begin
+            Clear(TempBlob);
+            File.CreateInStream(FileInStream);
+            TempBlob.CreateOutStream(BlobOutStream);
+            CopyStream(BlobOutStream, FileInStream);
+            TempBlobList.Add(TempBlob);
+            FileNames.Add(File.FileName);
+        end;
+    end;
+
     internal procedure CreateFashionDocumentsFromTempRec(var TempBETFNFashionDocument: Record "BET FN Fashion Document" temporary; var RecRef: RecordRef)
     var
         TenantMediaSet: Record "Tenant Media Set";
@@ -612,10 +647,12 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
         TempBlob: Codeunit "Temp Blob";
         BETFNTenantMediaMgt: Codeunit "BET FN Tenant Media Mgt";
         ConfirmManagement: Codeunit "Confirm Management";
+        DialogMgt: Codeunit "BET FN Dialog Mgt";
         ConfirmLbl: Label 'Some uploaded files have no %1 assigned. These files will be ignored. Continue?', Comment = '%1 = Attachment Type';
         TempInStream: InStream;
         TempOutStream: OutStream;
         IsHandled: Boolean;
+        DialogLbl: Label 'Creating %1 documents.', Comment = '%1 = No. of fashion documents to create';
     begin
         OnBeforeCreateFashionDocumentsFromTempRec(TempBETFNFashionDocument, RecRef, IsHandled);
 
@@ -628,7 +665,9 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
                 exit;
 
         TempBETFNFashionDocument.SetRange("Attachment Type");
-        if TempBETFNFashionDocument.FindSet() then
+        if TempBETFNFashionDocument.FindSet() then begin
+            if GuiAllowed then
+                DialogMgt.OpenDialog(TempBETFNFashionDocument.Count(), StrSubstNo(DialogLbl, TempBETFNFashionDocument.Count()));
             repeat
                 if TempBETFNFashionDocument."Attachment Type" = '' then begin
                     BETFNTenantMediaMgt.DeleteTenantMediaSet(TempBETFNFashionDocument.Media.MediaId());
@@ -649,7 +688,12 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
                 BETFNFashionDocumentMgt.CreateThumbnailEx(BETFNFashionDocument);
 
                 OnAfterCreateFashionDocumentFromTempRec(BETFNFashionDocument, TempBETFNFashionDocument);
+                if GuiAllowed then
+                    DialogMgt.UpdateDialog(0);
             until TempBETFNFashionDocument.Next() = 0;
+            if GuiAllowed then
+                DialogMgt.CloseDialog();
+        end;
     end;
 
     #endregion
@@ -872,8 +916,14 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
     begin
     end;
 
+    [Obsolete('#39798 Pending removal - Reason Replaced by OnBeforeFillMultipleImportTempRec2, because of deviating parameters.', '27.3')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeFillMultipleImportTempRec(Files: List of [FileUpload]; SourceTable: Integer; SourceSystemId: Guid; var TempBETFNFashionDocument: Record "BET FN Fashion Document" temporary; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFillMultipleImportTempRec2(var TempBlobList: Codeunit "Temp Blob List"; var FileNames: List of [Text]; SourceTable: Integer; SourceSystemId: Guid; var TempBETFNFashionDocument: Record "BET FN Fashion Document" temporary; var IsHandled: Boolean)
     begin
     end;
     #endregion
