@@ -29,11 +29,9 @@ codeunit 5407752 "BET FN C7301WhseJnlRegLnEH"
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse. Jnl.-Register Line", OnBeforeUpdateBinEmpty, '', false, false)]
     local procedure OnBeforeModifyBin_FN(WarehouseEntry: Record "Warehouse Entry"; var Bin: Record Bin; var IsHandled: Boolean)
-    var
-        WarehouseEntryFunctions_LC: Codeunit "BET FN Warehouse Entry Funcs";
     begin
         // [cronus-object-functions] FN Bin Update per FN Postenausgleich.
-        WarehouseEntryFunctions_LC.UpdateBinIsEmpty(WarehouseEntry, Bin, IsHandled);
+        // WarehouseEntryFunctions_LC.UpdateBinIsEmpty(WarehouseEntry, Bin, IsHandled); <- this function from 2016 was nice in BC14 - but now the base app is even faster, since "BET FN Open" and "BET FN Remaining" are not in the same table anymore. So we can´t have a nice key for that. But don´t worry the base app seems quite fast.
     end;
 }
 

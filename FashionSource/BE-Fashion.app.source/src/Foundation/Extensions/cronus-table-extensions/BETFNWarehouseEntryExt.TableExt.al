@@ -137,5 +137,10 @@ tableextension 5232684 "BET FN Warehouse Entry Ext" extends "Warehouse Entry"
 
     keys
     {
+        key(BETFN_ItemBinVarLoc; "Item No.", "Bin Code", "Variant Code", "Location Code", "Unit of Measure Code")
+        {
+            IncludedFields = "Qty. (Base)";
+        }
+
     }
 }

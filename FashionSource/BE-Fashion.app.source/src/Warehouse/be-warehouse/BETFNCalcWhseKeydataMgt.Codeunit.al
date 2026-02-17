@@ -94,15 +94,13 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
         //Optionswert ShowOnlyLines_P hat aktuell keine Funktion!!!!!!!
 
         WarehouseEntry_LT.Reset();
-        WarehouseEntry_LT.SetCurrentKey("Item No.", "Variant Code", "Bin Code", "Location Code", "Zone Code", "BET FN Positive", "BET FN Open");
         WarehouseEntry_LT.SetFilter("Item No.", ItemNo_P);
+        WarehouseEntry_LT.SetFilter("Bin Code", BinCode_P);
         WarehouseEntry_LT.SetFilter("Variant Code", VariantCode_P);
         WarehouseEntry_LT.SetFilter("Location Code", LocationCode_P);
         WarehouseEntry_LT.SetFilter("Zone Code", ZoneCode_P);
-        WarehouseEntry_LT.SetFilter("Bin Code", BinCode_P);
-        WarehouseEntry_LT.SetRange("BET FN Open", true);
-        WarehouseEntry_LT.CalcSums("BET FN Remaining Quantity");
-        InventoryQty_L := WarehouseEntry_LT."BET FN Remaining Quantity";
+        WarehouseEntry_LT.CalcSums("Qty. (Base)");
+        InventoryQty_L := WarehouseEntry_LT."Qty. (Base)";
 
 
         NegativeWhseActLine_L := "-GetNegativWhseActLine"(ItemNo_P,

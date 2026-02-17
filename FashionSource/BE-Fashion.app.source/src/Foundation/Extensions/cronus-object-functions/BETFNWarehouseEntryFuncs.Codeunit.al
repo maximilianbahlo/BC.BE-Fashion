@@ -53,20 +53,20 @@ codeunit 5138667 "BET FN Warehouse Entry Funcs"
     begin
         // Fashion WHS...
         WhseEntry1_LT.Reset();
-        // Faschion YB 25.11.16 ...
-        // statt ..  WhseEntry1_LT.SetCurrentKey("Item No.","Bin Code","Variant Code","Location Code","Unit of Measure Code",Positive,Open);
-        WhseEntry1_LT.SetCurrentKey("Location Code", "Bin Code", "Item No.", "Variant Code", "BET FN Open");
-        //.. Faschion YB 25.11.16
-        WhseEntry1_LT.SetRange("BET FN Open", true);
-        WhseEntry1_LT.SetRange("BET FN Positive", not WhseEntry_PT."BET FN Positive");
-        WhseEntry1_LT.SetRange("Location Code", WhseEntry_PT."Location Code");
-        WhseEntry1_LT.SetRange("Bin Code", WhseEntry_PT."Bin Code");
+        WhseEntry1_LT.SetCurrentKey("Item No.", "Bin Code", "Variant Code", "Location Code", "Unit of Measure Code");
         WhseEntry1_LT.SetRange("Item No.", WhseEntry_PT."Item No.");
+        WhseEntry1_LT.SetRange("Bin Code", WhseEntry_PT."Bin Code");
         WhseEntry1_LT.SetRange("Variant Code", WhseEntry_PT."Variant Code");
+        WhseEntry1_LT.SetRange("Location Code", WhseEntry_PT."Location Code");
         WhseEntry1_LT.SetRange("Unit of Measure Code", WhseEntry_PT."Unit of Measure Code");
+        if WhseEntry_PT."BET FN Positive" then
+            WhseEntry1_LT.SetFilter("Qty. (Base)", '..0')
+        else
+            WhseEntry1_LT.SetFilter("Qty. (Base)", '>0');
+        WhseEntry1_LT.SetRange("BET FN Open", true);
         if WhseEntry1_LT.FindSet(true) then
             repeat
-                WhseEntry2_LT.Get(WhseEntry1_LT."Entry No.");
+                WhseEntry2_LT := WhseEntry1_LT;
                 if (Abs(WhseEntry2_LT."BET FN Remaining Quantity") > Abs(-WhseEntry_PT."BET FN Remaining Quantity")) then begin
                     WhseEntry2_LT."BET FN Remaining Quantity" := WhseEntry2_LT."BET FN Remaining Quantity" + WhseEntry_PT."BET FN Remaining Quantity";
                     WhseEntry2_LT."BET FN Remaining Quantity Base" := WhseEntry2_LT."BET FN Remaining Quantity Base" +
