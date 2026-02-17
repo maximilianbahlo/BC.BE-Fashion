@@ -43607,8 +43607,7 @@
         </trans-unit>
         <trans-unit id="Table 65077076 - Field 3277431561 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies if this picture is used as the first picture on the item factbox. This picture is then also set on the item table as the default picture, this can later be used for further use e.g. print on report.</source>
-          <target state="needs-adaptation">Gibt an ob das Bild als Vorgabebild genutzt wird, z.B. auf der Artikelkarte.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
+          <target state="translated">Gibt an ob das Bild als erstes an der Artikel FactBox angezeigt wird. Dieses Bild ist dann außerdem an der Artikeltabelle als Standard Bild hinterlegt, das kann für weitere Funktionen von Bedeutung sein z.B. Druck von Berichten.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Document - Field Default Picture - Property ToolTip</note>
         </trans-unit>
@@ -46285,7 +46284,6 @@
         <trans-unit id="Table 3778302012 - Field 2015290665 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies if the calculation in Physical Inventory Documents uses the BE-terna Fashion-query. Do not use with item tracking.</source>
           <target state="needs-adaptation">Gibt an, ob die Berechnung in Inventuraufträgen das BE-terna Fashion-Query verwendet.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Use Phys. Inventory Query - Property ToolTip</note>
         </trans-unit>
@@ -163577,6 +163575,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN DPD Ship. Lbl. EH - Method OnBeforeCheckTariffNo - NamedType EmptyTariffNoErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 3500462763 - Method 2983036520 - NamedType 1196320441" size-unit="char" translate="yes" xml:space="preserve">
+          <source>At least one file exceeds the size of 50MB, this could lead to the file not being uploaded successfully.</source>
+          <target state="translated">Mindestens eine Datei überschreitet die Größe von 50 MB, das könnte dazu führen, dass der Upload nicht erfolgreich ist.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN DragDrop Management - Method PrepareSelectedFilesForMultiUpload - NamedType FileTooBigMsg</note>
+        </trans-unit>
         <trans-unit id="Codeunit 3571816070 - Method 578564344 - NamedType 1687821319" size-unit="char" translate="yes" xml:space="preserve">
           <source>Export Archive</source>
           <target state="translated">Exportarchiv</target>
@@ -194125,15 +194129,13 @@
         </trans-unit>
         <trans-unit id="Page 1932313237 - Action 841080877 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Create a new entry in external document, insert the URL in field "storage pointer". If the file format is supported, it will be shown in the factbox.</source>
-          <target state="needs-adaptation">URL hinzufügen</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
+          <target state="translated">Erstellt neuen Eintrag in externen Dokumenten. Die URL muss im Feld Speicherverweis eingetragen werden. Wenn das Dateiformat unterstützt wird, wird die Vorschau in der FactBox angezeigt.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Documents - Action New Ext. File Doc. - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1932313237 - Action 841080877 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Add URL</source>
-          <target state="needs-adaptation">URL hinzufügen</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
+          <target state="translated">URL hinzufügen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Documents - Action New Ext. File Doc. - Property Caption</note>
         </trans-unit>
