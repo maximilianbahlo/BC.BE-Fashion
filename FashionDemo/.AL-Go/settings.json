@@ -17,7 +17,12 @@
     "continuousDelivery": false,
     "mainAppFolder": "BE-Fashion-Demo.app.source",
     "includeDependencies": [
-      "BE-terna_BE-Fashion_27.*.*.app"
+      "BE-terna_BE-Fashion_27.*.*.app",
+      "BE-terna_BE-License-Management_27.0.*.app",
+      "BE-terna_BE-terna Barcode Service_27.0.*.app",
+      "BE-terna_BE-terna Controladdins_27.0.*.app",
+      "BE-terna_BE-terna Shipping Labels_27.0.*.app",
+      "BE-terna_BE-terna Core_27.0.*.app"
     ]
   },
   "bcpTestFolders": [],
