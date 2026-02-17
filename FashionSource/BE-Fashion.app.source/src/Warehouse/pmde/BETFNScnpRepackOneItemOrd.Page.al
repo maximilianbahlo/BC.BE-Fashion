@@ -747,6 +747,9 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
     /// <param name="Weight_P">Decimal.</param>
     /// <returns>Return value of type Boolean.</returns>
     procedure CheckWeight(Weight_P: Decimal): Boolean
+    var
+        IsValid: Boolean;
+        ErrorTxt: Text;
     begin
         if Weight_P < 0 then begin
             SetError(WeightNotNegativeErr);
@@ -756,7 +759,12 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
             SetError(WeightMsg);
             exit(false);
         end;
-        OnAfterCheckWeight(Weight_P);
+        IsValid := true;
+        OnBeforeFinishCheckWeight(Weight_P, Input_G, IsValid, ErrorTxt);
+        if not IsValid then begin
+            SetError(ErrorTxt);
+            exit(false);
+        end;
         exit(true);
     end;
 
@@ -1266,7 +1274,13 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
     end;
 
     [IntegrationEvent(false, false)]
+    [Obsolete('#47890: replaced by OnBeforeFinishCheckWeight, switch to the new event immediately.', '27.4')]
     local procedure OnAfterCheckWeight(var Weight_P: Decimal)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFinishCheckWeight(var Weight_P: Decimal; Input_G: Text; var IsValid: Boolean; var ErrorTxt: Text)
     begin
     end;
     #endregion Event Publisher
