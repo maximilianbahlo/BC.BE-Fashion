@@ -93,6 +93,17 @@ pageextension 5407824 "BET FN Posted Whse Rcpt Ext" extends "Posted Whse. Receip
                 }
                 field("BET FN Container Type"; Rec."BET FN Container Type")
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#47518. Pending removal - Reason: Replaced by "BET FN Container Type 2" with newly linked table "BET FN Container Type" to allow extensibility.';
+                    ObsoleteTag = '27.4';
+                    ApplicationArea = All;
+                    Importance = Promoted;
+                    Visible = false;
+                    Enabled = false;
+                    Editable = false;
+                }
+                field("BET FN Container Type 2"; Rec."BET FN Container Type 2")
+                {
                     ApplicationArea = All;
                     Importance = Promoted;
                 }

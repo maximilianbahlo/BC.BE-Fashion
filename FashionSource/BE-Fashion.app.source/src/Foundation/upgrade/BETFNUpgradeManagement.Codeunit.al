@@ -4,7 +4,7 @@
     Subtype = Upgrade;
     Permissions = tabledata "Assembly Header" = r,
                               tabledata "Assembly Line" = r,
-                              tabledata "BET FN Advice Header" = r,
+                              tabledata "BET FN Advice Header" = rm,
                               tabledata "BET FN Advice Line" = r,
                               tabledata "BET FN Colours Assigned" = r,
                               tabledata "BET FN Commission Calcu Ln" = r,
@@ -59,7 +59,7 @@
                               tabledata "BET FN Picking Proposal Agg" = r,
                               tabledata "BET FN Picking Proposal Line" = r,
                               tabledata "BET FN Picking Prpsl Ln Arch" = r,
-                              tabledata "BET FN Posted Advice Header" = r,
+                              tabledata "BET FN Posted Advice Header" = rm,
                               tabledata "BET FN Posted Advice Line" = r,
                               tabledata "BET FN Posted Document Comm Ln" = r,
                               tabledata "BET FN Posted Logistic Cor Ln" = r,
@@ -142,7 +142,10 @@
                               tabledata "Warehouse Shipment Line" = r,
                               tabledata "BET FN Shpg Stations Rel Rpt" = rm,
                               tabledata "BET FN Shipping Cost" = r,
-                              tabledata "BET FN Ship. Cost" = ri;
+                              tabledata "BET FN Ship. Cost" = ri,
+                              tabledata "BET FN Container Type" = ri,
+                              tabledata "Warehouse Receipt Header" = rm,
+                              tabledata "Posted Whse. Receipt Header" = rm;
 
     trigger OnUpgradePerCompany()
     var
@@ -515,6 +518,11 @@
         if not UpgradeTagMgt.HasUpgradeTag(GetShippingCostTypeOfCalculationEnumTag()) then begin
             UpgradeShippingCostTypeOfCalculationToEnum();
             UpgradeTagMgt.SetUpgradeTag(GetShippingCostTypeOfCalculationEnumTag());
+        end;
+
+        if not UpgradeTagMgt.HasUpgradeTag(GetContainerTypeWhseReceiptAdviceTag()) then begin
+            UpgradeContainerTypeWhseReceiptAdvice();
+            UpgradeTagMgt.SetUpgradeTag(GetContainerTypeWhseReceiptAdviceTag());
         end;
     end;
 
@@ -3203,6 +3211,132 @@
             until ShippingCost.Next() = 0;
     end;
     #endregion Shipping Cost Type of Calculation Enum
+
+    #region ContainerTypeWhseReceiptAdvice
+    local procedure GetContainerTypeWhseReceiptAdviceTag(): Code[250]
+    begin
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('Be-Fashion-47518-ContainerTypeWhseReceiptAdvice-20260210');
+    end;
+
+    local procedure UpgradeContainerTypeWhseReceiptAdvice()
+    var
+        ContainerType: Record "BET FN Container Type";
+        WarehouseReceiptHeader: Record "Warehouse Receipt Header";
+        PostedWhseReceiptHeader: Record "Posted Whse. Receipt Header";
+        AdviceHeader: Record "BET FN Advice Header";
+        PostedAdviceHeader: Record "BET FN Posted Advice Header";
+        AdvcInfoBufferMDE: Record "BET FN Advc Info Buffer MDE";
+        OldOptionValue: Integer;
+    begin
+        ContainerType.Init();
+        ContainerType.Code := '20ft Container';
+        ContainerType.Description := '20ft Container';
+        ContainerType.Insert(false, true);
+        ContainerType.Init();
+        ContainerType.Code := '40ft Container';
+        ContainerType.Description := '40ft Container';
+        ContainerType.Insert(false, true);
+        ContainerType.Init();
+        ContainerType.Code := '40ft High Cube';
+        ContainerType.Description := '40ft High Cube';
+        ContainerType.Insert(false, true);
+        ContainerType.Init();
+        ContainerType.Code := 'LCL';
+        ContainerType.Description := 'LCL';
+        ContainerType.Insert(false, true);
+
+        if WarehouseReceiptHeader.FindSet() then
+            repeat
+                OldOptionValue := WarehouseReceiptHeader."BET FN Container Type";
+                case OldOptionValue of
+                    0:
+                        WarehouseReceiptHeader."BET FN Container Type 2" := '';
+                    1:
+                        WarehouseReceiptHeader."BET FN Container Type 2" := '20ft Container';
+                    2:
+                        WarehouseReceiptHeader."BET FN Container Type 2" := '40ft Container';
+                    3:
+                        WarehouseReceiptHeader."BET FN Container Type 2" := '40ft High Cube';
+                    4:
+                        WarehouseReceiptHeader."BET FN Container Type 2" := 'LCL';
+                end;
+                WarehouseReceiptHeader.Modify(false);
+            until WarehouseReceiptHeader.Next() = 0;
+
+        if PostedWhseReceiptHeader.FindSet() then
+            repeat
+                OldOptionValue := PostedWhseReceiptHeader."BET FN Container Type";
+                case OldOptionValue of
+                    0:
+                        PostedWhseReceiptHeader."BET FN Container Type 2" := '';
+                    1:
+                        PostedWhseReceiptHeader."BET FN Container Type 2" := '20ft Container';
+                    2:
+                        PostedWhseReceiptHeader."BET FN Container Type 2" := '40ft Container';
+                    3:
+                        PostedWhseReceiptHeader."BET FN Container Type 2" := '40ft High Cube';
+                    4:
+                        PostedWhseReceiptHeader."BET FN Container Type 2" := 'LCL';
+                end;
+                PostedWhseReceiptHeader.Modify(false);
+            until PostedWhseReceiptHeader.Next() = 0;
+
+        if AdviceHeader.FindSet() then
+            repeat
+                OldOptionValue := AdviceHeader."Container Type";
+                case OldOptionValue of
+                    0:
+                        AdviceHeader."Container Type 2" := '';
+                    1:
+                        AdviceHeader."Container Type 2" := '20ft Container';
+                    2:
+                        AdviceHeader."Container Type 2" := '40ft Container';
+                    3:
+                        AdviceHeader."Container Type 2" := '40ft High Cube';
+                    4:
+                        AdviceHeader."Container Type 2" := 'LCL';
+                end;
+                AdviceHeader.Modify(false);
+            until AdviceHeader.Next() = 0;
+
+        if PostedAdviceHeader.FindSet() then
+            repeat
+                OldOptionValue := PostedAdviceHeader."Container Type";
+                case OldOptionValue of
+                    0:
+                        PostedAdviceHeader."Container Type 2" := '';
+                    1:
+                        PostedAdviceHeader."Container Type 2" := '20ft Container';
+                    2:
+                        PostedAdviceHeader."Container Type 2" := '40ft Container';
+                    3:
+                        PostedAdviceHeader."Container Type 2" := '40ft High Cube';
+                    4:
+                        PostedAdviceHeader."Container Type 2" := 'LCL';
+                end;
+                PostedAdviceHeader.Modify(false);
+            until PostedAdviceHeader.Next() = 0;
+
+        if AdvcInfoBufferMDE.FindSet() then
+            repeat
+                OldOptionValue := AdvcInfoBufferMDE."Container Type";
+                case OldOptionValue of
+                    0:
+                        AdvcInfoBufferMDE."Container Type 2" := '';
+                    1:
+                        AdvcInfoBufferMDE."Container Type 2" := '20ft Container';
+                    2:
+                        AdvcInfoBufferMDE."Container Type 2" := '40ft Container';
+                    3:
+                        AdvcInfoBufferMDE."Container Type 2" := '40ft High Cube';
+                    4:
+                        AdvcInfoBufferMDE."Container Type 2" := 'LCL';
+                end;
+                AdvcInfoBufferMDE.Modify(false);
+            until AdvcInfoBufferMDE.Next() = 0;
+    end;
+    #endregion ContainerTypeWhseReceiptAdvice
 
     // Register the new upgrade tag for new companies when they are created.
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Upgrade Tag", OnGetPerCompanyUpgradeTags, '', false, false)]

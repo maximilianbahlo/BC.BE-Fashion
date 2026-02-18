@@ -152,6 +152,9 @@ tableextension 5232574 "BET FN Warehouse Rcpt Hdr Ext" extends "Warehouse Receip
         }
         field(5079310; "BET FN Container Type"; Option)
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#47518. Pending removal - Reason: Replaced by "BET FN Container Type 2" with newly linked table "BET FN Container Type" to allow extensibility.';
+            ObsoleteTag = '27.4';
             DataClassification = CustomerContent;
             Caption = 'Container Type';
             OptionCaption = ' ,20ft Container,40ft Container,40ft High Cube,LCL';
@@ -370,6 +373,14 @@ tableextension 5232574 "BET FN Warehouse Rcpt Hdr Ext" extends "Warehouse Receip
         {
             Caption = 'Location Filter';
             DataClassification = CustomerContent;
+        }
+        field(5407753; "BET FN Container Type 2"; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Container Type';
+            TableRelation = "BET FN Container Type";
+            ToolTip = 'Specifies the Container Type.';
+            AllowInCustomizations = AsReadOnly;
         }
     }
 

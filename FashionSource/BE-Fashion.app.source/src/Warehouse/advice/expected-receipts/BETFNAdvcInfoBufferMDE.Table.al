@@ -255,6 +255,9 @@ table 5407681 "BET FN Advc Info Buffer MDE"
         }
         field(213; "Container Type"; Option)
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#47518. Pending removal - Reason: Replaced by "BET FN Container Type 2" with newly linked table "BET FN Container Type" to allow extensibility.';
+            ObsoleteTag = '27.4';
             Caption = 'Container Type';
             OptionCaption = ' ,20ft Container,40ft Container,40ft High Cube,LCL';
             OptionMembers = " ","20ft Container","40ft Container","40ft High Cube",LCL;
@@ -317,6 +320,12 @@ table 5407681 "BET FN Advc Info Buffer MDE"
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the value of the Division Description field.';
+        }
+        field(5407753; "Container Type 2"; Code[20])
+        {
+            Caption = 'Container Type';
+            TableRelation = "BET FN Container Type";
+            ToolTip = 'Specifies the Container Type.';
         }
         field(1000; Identation; Integer)
         {

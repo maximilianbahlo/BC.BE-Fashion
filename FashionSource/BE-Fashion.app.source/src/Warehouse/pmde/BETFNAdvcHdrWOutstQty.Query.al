@@ -92,7 +92,7 @@ query 5407681 "BET FN Advc Hdr W Outst Qty"
                 column(Customs_Registration_No; "Customs Registration No.")
                 {
                 }
-                column(Container_Type; "Container Type")
+                column(Container_Type; "Container Type 2")
                 {
                 }
             }

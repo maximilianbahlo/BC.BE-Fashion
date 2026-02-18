@@ -158,7 +158,7 @@ codeunit 5079203 "BET FN Advice Mgt"
             BETFNAdviceHeader."Unit Volume" := PostedWhseReceiptHeader."BET FN Unit Volume";
             BETFNAdviceHeader.Weight := PostedWhseReceiptHeader."BET FN Weight";
             BETFNAdviceHeader."Customs Registration No." := PostedWhseReceiptHeader."BET FN Customers Regn No";
-            BETFNAdviceHeader."Container Type" := PostedWhseReceiptHeader."BET FN Container Type";
+            BETFNAdviceHeader."Container Type 2" := PostedWhseReceiptHeader."BET FN Container Type 2";
             BETFNAdviceHeader."Transport Method" := PostedWhseReceiptHeader."BET FN Transport Method";
 
             OnBeforeAdviceHeaderModify(BETFNAdviceHeader, PostedWhseReceiptHeader);

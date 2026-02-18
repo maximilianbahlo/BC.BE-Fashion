@@ -187,6 +187,15 @@ page 5407735 "BET FN Advc Imp Info Buffer"
                 }
                 field("Container Type"; Rec."Container Type")
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#47518. Pending removal - Reason: Replaced by "BET FN Container Type 2" with newly linked table "BET FN Container Type" to allow extensibility.';
+                    ObsoleteTag = '27.4';
+                    Visible = false;
+                    Enabled = false;
+                    Editable = false;
+                }
+                field("Container Type 2"; Rec."Container Type 2")
+                {
                 }
             }
         }

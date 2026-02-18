@@ -132,6 +132,9 @@ tableextension 5407875 "BET FN Posted Whse Rec Hd Ext" extends "Posted Whse. Rec
         }
         field(5079310; "BET FN Container Type"; Option)
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#47518. Pending removal - Reason: Replaced by "BET FN Container Type 2" with newly linked table "BET FN Container Type" to allow extensibility.';
+            ObsoleteTag = '27.4';
             DataClassification = CustomerContent;
             Caption = 'Containertyp';
             OptionCaption = ' ,20ft Container,40ft Container,40ft High Cube,LCL';
@@ -302,6 +305,14 @@ tableextension 5407875 "BET FN Posted Whse Rec Hd Ext" extends "Posted Whse. Rec
             TableRelation = "BET FN Whse. Rcpt. Freight H.";
         }
         #endregion [package-preacquisition]
+        field(5407753; "BET FN Container Type 2"; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Container Type';
+            TableRelation = "BET FN Container Type";
+            ToolTip = 'Specifies the Container Type.';
+            AllowInCustomizations = AsReadOnly;
+        }
     }
 
     keys

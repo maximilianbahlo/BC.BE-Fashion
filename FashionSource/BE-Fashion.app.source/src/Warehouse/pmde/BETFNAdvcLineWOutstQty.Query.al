@@ -104,7 +104,7 @@ query 5407682 "BET FN Advc Line W Outst Qty"
                 column(Customs_Registration_No; "Customs Registration No.")
                 {
                 }
-                column(Container_Type; "Container Type")
+                column(Container_Type; "Container Type 2")
                 {
                 }
             }
