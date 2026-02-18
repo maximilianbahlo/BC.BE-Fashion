@@ -1197,6 +1197,9 @@ table 5079200 "BET FN Fashion Setup"
         {
             Caption = 'Use BE-terna Fashion Posting';
             InitValue = true;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#39631 Pending removal - only in BETFNFeatureKeyMgt will be checked (27.6)';
+            ObsoleteTag = '27.4';
             ToolTip = 'Specifies if the BE-terna Fashion posting codeunits will be used for warehouse Receipt and shipment posting.';
         }
         field(5594105; "Create Barcodes with BE-Code"; Boolean)

@@ -499,6 +499,7 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
     /// <summary>
     /// ShowErrorForWrongPostingCodeunit.
     /// </summary>
+    [Obsolete('#39631 Pending removal - only in BETFNFeatureKeyMgt will be checked(27.6)', '27.4')]
     procedure ShowErrorForWrongPostingCodeunit()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";

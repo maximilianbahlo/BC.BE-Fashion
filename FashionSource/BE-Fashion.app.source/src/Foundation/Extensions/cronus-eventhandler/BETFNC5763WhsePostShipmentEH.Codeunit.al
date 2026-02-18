@@ -114,20 +114,19 @@ codeunit 5407868 "BET FN C5763WhsePostShipmentEH"
         BETFNSalesPostingFunctions: Codeunit "BET FN Sales Posting Functions";
     begin
         if not BETFNFeatureKeyMgt.IsCronusWhseShipmentPostingEnabled() then
-            // [fn-core] Show error if cronus posting codeunit is used.
-            BETFNWhsePostShptFuncs.ShowErrorForWrongPostingCodeunit()
-        else begin
-            BETFNSalesPostingFunctions.SuppressCommit(SuppressCommit);
+            exit;
 
-            // [general-whs] Warehouse Journal Bin Posting: Clear buffer before whse shipment posting.
-            BETFNWarehouseJnlLnBuf.ClearBuffer();
+        BETFNSalesPostingFunctions.SuppressCommit(SuppressCommit);
 
-            // [cronus-object-functions] Fashion checks before warehouse shipment posting.
-            BETFNWhsePostShptFuncs.CheckBeforePosting(WarehouseShipmentLine);
+        // [general-whs] Warehouse Journal Bin Posting: Clear buffer before whse shipment posting.
+        BETFNWarehouseJnlLnBuf.ClearBuffer();
 
-            // [cronus-object-functions] initialize qty. to ship, calculate freight costs.
-            BETFNWhsePostShptFuncs.PreparePosting_FN(WarehouseShipmentLine);
-        end;
+        // [cronus-object-functions] Fashion checks before warehouse shipment posting.
+        BETFNWhsePostShptFuncs.CheckBeforePosting(WarehouseShipmentLine);
+
+        // [cronus-object-functions] initialize qty. to ship, calculate freight costs.
+        BETFNWhsePostShptFuncs.PreparePosting_FN(WarehouseShipmentLine);
+
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Shipment", OnAfterPostWhseShipment, '', false, false)]

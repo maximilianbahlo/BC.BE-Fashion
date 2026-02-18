@@ -137,6 +137,10 @@ page 5079200 "BET FN Fashion Setup"
                 Caption = 'Logistics';
                 field("Use FN Whse. Posting CODs"; Rec."Use FN Whse. Posting CODs")
                 {
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#39631 Pending removal - Field will be removed. (27.6)';
+                    ObsoleteTag = '27.4';
                 }
                 field("Check Warehouse Employee"; Rec."Check Warehouse Employee")
                 {

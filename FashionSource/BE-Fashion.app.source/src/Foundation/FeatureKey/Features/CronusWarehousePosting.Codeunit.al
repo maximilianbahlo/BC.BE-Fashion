@@ -9,9 +9,9 @@ codeunit 5407571 "Cronus Warehouse Posting" implements "I Register Feature Key"
     procedure RegisterFeatureKey(): Record "Feature Key"
     var
         FeatureKey: Record "Feature Key";
-        FunctionLbl: Label 'Enables Cronus Warehouse Posting functionality (Fashion).';
+        FunctionLbl: Label 'Enables Cronus Warehouse Shipment Posting functionality (Fashion).';
         LinkTok: Label 'https://dev.azure.com/BE-terna-Development/BC.BE-Fashion/_workitems/edit/20742', Locked = true;
-        NoRollbackReasonLbl: Label 'It replaces the fashion functionality for warehouse postings by the cronus standard functionality, therefore it cannot be rolled back.';
+        NoRollbackReasonLbl: Label 'It replaces the fashion functionality for warehouse shipment postings by the cronus standard functionality, therefore it cannot be rolled back.';
     begin
         FeatureKey.Init();
         FeatureKey.Validate("Feature Key", Enum::"Feature Key"::"BET FN Cronus Warehouse Posting");

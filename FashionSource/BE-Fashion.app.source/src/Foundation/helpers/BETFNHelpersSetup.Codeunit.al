@@ -935,6 +935,7 @@ codeunit 5079260 "BET FN Helpers - Setup"
     /// <summary>
     /// Enable fashion psting codeunits for whse receipt and shipment.
     /// </summary>
+    [Obsolete('#39631 Pending removal - only in BETFNFeatureKeyMgt will be checked (27.6)', '27.4')]
     procedure EnableUseFNWhsePostingCODs()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -948,6 +949,7 @@ codeunit 5079260 "BET FN Helpers - Setup"
     /// <summary>
     /// Disable fashion psting codeunits for whse receipt and shipment.
     /// </summary>
+    [Obsolete('#39631 Pending removal - only in BETFNFeatureKeyMgt will be checked (27.6)', '27.4')]
     procedure DisableUseFNWhsePostingCODs()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
