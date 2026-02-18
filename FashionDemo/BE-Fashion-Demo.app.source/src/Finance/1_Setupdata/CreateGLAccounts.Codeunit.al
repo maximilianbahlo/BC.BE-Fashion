@@ -35,6 +35,9 @@ codeunit 5240916 "Create GL Accounts"
     var
         VATBusPostingGroup: Record "VAT Business Posting Group";
     begin
+        if VATBusPostingGroup.Get(InventoryLabelMgmt.GetInlandLbl()) then
+            exit;
+
         VATBusPostingGroup.Init();
         VATBusPostingGroup.Validate("Code", InventoryLabelMgmt.GetInlandLbl());
         VATBusPostingGroup.Validate("Description", InventoryLabelMgmt.GetInlandLbl());
@@ -117,8 +120,8 @@ codeunit 5240916 "Create GL Accounts"
         No: Code[20];
         Name: Text[100];
         AccountType: Enum "G/L Account Type";
-                         IncomeBalance: Enum "G/L Account Report Type";
-                         AccountCategory: Enum "G/L Account Category"
+        IncomeBalance: Enum "G/L Account Report Type";
+        AccountCategory: Enum "G/L Account Category"
     )
     begin
         if not GLAccount.Get(No) then begin
@@ -137,6 +140,7 @@ codeunit 5240916 "Create GL Accounts"
     begin
         if GeneralPostingSetup.Get(GenBusPostingGroup, GenProdPostingGroup) then
             exit;
+
         GeneralPostingSetup.Init();
         GeneralPostingSetup.Validate("Gen. Bus. Posting Group", GenBusPostingGroup);
         GeneralPostingSetup.Validate("Gen. Prod. Posting Group", GenProdPostingGroup);

@@ -45,6 +45,9 @@ codeunit 5240939 "Purchase No. Series Setup"
         VendorPostingGroup: Record "Vendor Posting Group";
         VendorPostingGroup2: Record "Vendor Posting Group";
     begin
+        if VendorPostingGroup.Get(Code) then
+            exit;
+
         VendorPostingGroup2.FindFirst();
         VendorPostingGroup.Init();
         VendorPostingGroup.Validate("Code", Code);
