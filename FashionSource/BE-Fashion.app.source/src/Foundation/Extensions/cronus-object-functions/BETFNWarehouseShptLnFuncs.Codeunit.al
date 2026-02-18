@@ -160,6 +160,8 @@ codeunit 5138701 "BET FN Warehouse Shpt Ln Funcs"
         GeneralLedgerSetup_LT.Get();
         WhseShpmtLine_PT."BET FN Curr Code Sugd Ret Pr" := GeneralLedgerSetup_LT."LCY Code";
         WhseShpmtLine_PT."BET FN Customer Price Group" := SalesLine_PT."Customer Price Group";
+
+        OnAfterFillWhseShpmtLineFields(WhseShpmtLine_PT, SalesLine_PT);
     end;
 
     /// <summary>
@@ -282,6 +284,11 @@ codeunit 5138701 "BET FN Warehouse Shpt Ln Funcs"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterCheckQtyToShipEqualsPackageQty(var WarehouseShipmentLine: Record "Warehouse Shipment Line"; var xWarehouseShipmentLine: Record "Warehouse Shipment Line"; CurrFieldNo: Integer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterFillWhseShpmtLineFields(var WarehouseShipmentLine: Record "Warehouse Shipment Line"; SalesLine: Record "Sales Line")
     begin
     end;
 }
