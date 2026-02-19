@@ -13497,6 +13497,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Advc Info Buffer MDE - Field Container Type - Property OptionCaption</note>
         </trans-unit>
+        <trans-unit id="Table 3575835963 - Field 1471413007 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Container Type.</source>
+          <target state="translated">Gibt 'Containertyp' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Advc Info Buffer MDE - Field Container Type 2 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 3575835963 - Field 1471413007 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Container Type</source>
+          <target state="translated">Containertyp</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Advc Info Buffer MDE - Field Container Type 2 - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 3575835963 - Field 1952265882 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Customs Registration No. field.</source>
           <target state="translated">Gibt 'Zollregistrierungsnr.' an.</target>
@@ -14096,6 +14108,18 @@
           <target state="translated"> ,20ft Container,40ft Container,40ft High Cube,LCL</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Advice Header - Field Container Type - Property OptionCaption</note>
+        </trans-unit>
+        <trans-unit id="Table 592439772 - Field 1471413007 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Container Type.</source>
+          <target state="translated">Gibt 'Containertyp' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Advice Header - Field Container Type 2 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 592439772 - Field 1471413007 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Container Type</source>
+          <target state="translated">Containertyp</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Advice Header - Field Container Type 2 - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 592439772 - Field 4198939294 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Currency Code.</source>
@@ -25760,6 +25784,36 @@
           <target state="translated">Variantencode</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Contact Statistic View - Field Variant Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1155897456 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Container Type</source>
+          <target state="translated">Containertyp</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Container Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1155897456 - Field 3004954119 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Code.</source>
+          <target state="translated">Gibt den Code an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Container Type - Field Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 1155897456 - Field 3004954119 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Code</source>
+          <target state="translated">Code</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Container Type - Field Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1155897456 - Field 3461834954 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Description.</source>
+          <target state="translated">Gibt die Beschreibung an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Container Type - Field Description - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 1155897456 - Field 3461834954 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Description</source>
+          <target state="translated">Beschreibung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Container Type - Field Description - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 496100574 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Control Line</source>
@@ -119013,6 +119067,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Posted Advice Header - Field Container Type - Property OptionCaption</note>
         </trans-unit>
+        <trans-unit id="Table 3144148139 - Field 1471413007 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Container Type.</source>
+          <target state="translated">Gibt 'Containertyp' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Posted Advice Header - Field Container Type 2 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 3144148139 - Field 1471413007 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Container Type</source>
+          <target state="translated">Containertyp</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Posted Advice Header - Field Container Type 2 - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 3144148139 - Field 4198939294 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Currency Code</source>
           <target state="translated">Währungscode</target>
@@ -164217,6 +164283,12 @@
           <note from="Developer" annotates="general" priority="2">%1 = Attachment Type</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Fashion Document Mgt - Method CreateFashionDocumentsFromTempRec - NamedType ConfirmLbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 611412178 - Method 1611734126 - NamedType 857054006" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Creating %1 documents.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2">%1 = No. of fashion documents to create</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Fashion Document Mgt - Method CreateFashionDocumentsFromTempRec - NamedType DialogLbl</note>
+        </trans-unit>
         <trans-unit id="Codeunit 611412178 - Method 2728534814 - NamedType 857054006" size-unit="char" translate="yes" xml:space="preserve">
           <source>Importing %1 files.</source>
           <target state="translated">Importiere %1 Dateien.</target>
@@ -184862,6 +184934,12 @@
           <target state="translated">Umsatzdetails</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Contact Statistic View - Method SetParam - NamedType Text005Lbl</note>
+        </trans-unit>
+        <trans-unit id="Page 681594065 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Container Types</source>
+          <target state="translated">Containertypen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Container Types - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3728138363 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Controll Line Company Setup</source>
@@ -292263,6 +292341,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Posted Whse Rec Hd Ext - Field BET FN Container Type - Property OptionCaption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 4222150174 - Field 3174370690 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2338847983">
+          <source>Specifies the Container Type.</source>
+          <target state="translated">Gibt 'Containertyp' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Posted Whse Rec Hd Ext - Field BET FN Container Type 2 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 4222150174 - Field 3174370690 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2338847983">
+          <source>Container Type</source>
+          <target state="translated">Containertyp</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Posted Whse Rec Hd Ext - Field BET FN Container Type 2 - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 4222150174 - Field 727533341 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2338847983">
           <source>Create Advice</source>
           <target state="translated">Avis erstellen</target>
@@ -311570,6 +311660,18 @@
           <target state="translated"> ,20ft Container,40ft Container,40ft High Cube,LCL</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Warehouse Rcpt Hdr Ext - Field BET FN Container Type - Property OptionCaption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 642393120 - Field 3174370690 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1003430490">
+          <source>Specifies the Container Type.</source>
+          <target state="translated">Gibt 'Containertyp' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Warehouse Rcpt Hdr Ext - Field BET FN Container Type 2 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 642393120 - Field 3174370690 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1003430490">
+          <source>Container Type</source>
+          <target state="translated">Containertyp</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Warehouse Rcpt Hdr Ext - Field BET FN Container Type 2 - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 642393120 - Field 727533341 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1003430490">
           <source>Specifies if an advice will be created.</source>
