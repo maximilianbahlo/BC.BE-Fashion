@@ -624,6 +624,7 @@ codeunit 5079207 "BET FN Email Document Mgt"
 
                     SalesHeader.GetBySystemId(BETFNEmailDocumentEntry."Source SystemId");
                     SourceRecord.GetTable(SalesHeader);
+                    SourceRecord.SetRecFilter();
 
                     BETFNMultiChannelMgt.GetSendToAddressForSalesOrder(SalesHeader, CustomerNo, SendToAddress);
 
@@ -639,6 +640,7 @@ codeunit 5079207 "BET FN Email Document Mgt"
                     ReportSelectionUsage := Enum::"Report Selection Usage"::"S.Invoice";
                     SalesInvoiceHeader.GetBySystemId(BETFNEmailDocumentEntry."Source SystemId");
                     SourceRecord.GetTable(SalesInvoiceHeader);
+                    SourceRecord.SetRecFilter();
                     DocumentName := SalesInvoiceHeader.GetDefaultEmailDocumentName();
                     DocumentNo := SalesInvoiceHeader."No.";
                     CustomerNo := SalesInvoiceHeader."Bill-to Customer No.";
@@ -654,6 +656,7 @@ codeunit 5079207 "BET FN Email Document Mgt"
                     ReportSelectionUsage := Enum::"Report Selection Usage"::"S.Cr.Memo";
                     SalesCrMemoHeader.GetBySystemId(BETFNEmailDocumentEntry."Source SystemId");
                     SourceRecord.GetTable(SalesCrMemoHeader);
+                    SourceRecord.SetRecFilter();
                     DocumentName := ReportDistributionMgt.GetFullDocumentTypeText(SalesCrMemoHeader);
                     DocumentNo := SalesCrMemoHeader."No.";
                     CustomerNo := SalesCrMemoHeader."Bill-to Customer No.";
@@ -669,6 +672,7 @@ codeunit 5079207 "BET FN Email Document Mgt"
                     ReportSelectionUsage := Enum::"Report Selection Usage"::"BET FN Pack.Rec.";
                     BETFNPackageHeaderArchive.GetBySystemId(BETFNEmailDocumentEntry."Source SystemId");
                     SourceRecord.GetTable(BETFNPackageHeaderArchive);
+                    SourceRecord.SetRecFilter();
 
                     case BETFNEmailDocumentEntry."Entry Type" of
                         BETFNEmailDocumentEntry."Entry Type"::"Rec.Package":
@@ -692,6 +696,7 @@ codeunit 5079207 "BET FN Email Document Mgt"
                     ReportSelectionUsage := Enum::"Report Selection Usage"::"BET FN Inh.Coll.";
                     PostedWhseShipmentHeader.GetBySystemId(BETFNEmailDocumentEntry."Source SystemId");
                     SourceRecord.GetTable(PostedWhseShipmentHeader);
+                    SourceRecord.SetRecFilter();
 
                     case BETFNEmailDocumentEntry."Entry Type" of
                         BETFNEmailDocumentEntry."Entry Type"::"Inh.Coll.":
