@@ -28,6 +28,7 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
     /// </summary>
     /// <param name="WhseActivLine_PT">Record "Warehouse Activity Line".</param>
     /// <param name="PostedWhseReceiptLine_PT">Record "Posted Whse. Receipt Line".</param>
+    [Obsolete('#47800 Pending removal - missing var parameter (will be removed on version 30.4)', '27.4')]
     procedure FillFNFieldsInWhseActivLine(WhseActivLine_PT: Record "Warehouse Activity Line"; PostedWhseReceiptLine_PT: Record "Posted Whse. Receipt Line")
     begin
         WhseActivLine_PT."BET FN Item No 2" := PostedWhseReceiptLine_PT."BET FN Item No 2";
@@ -39,6 +40,24 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
         WhseActivLine_PT."BET FN Create Date" := WorkDate();
         WhseActivLine_PT."BET FN Create Time" := Time();
         WhseActivLine_PT."BET FN Process Type" := WhseActivLine_PT."BET FN Process Type"::Stacking;
+    end;
+
+    /// <summary>
+    /// FillFNFieldsInWarehouseActivityLine.
+    /// </summary>
+    /// <param name="WarehouseActivityLine">VAR Record "Warehouse Activity Line".</param>
+    /// <param name="PostedWhseReceiptLine">Record "Posted Whse. Receipt Line".</param>
+    internal procedure FillFNFieldsInWarehouseActivityLine(var WarehouseActivityLine: Record "Warehouse Activity Line"; PostedWhseReceiptLine: Record "Posted Whse. Receipt Line")
+    begin
+        WarehouseActivityLine."BET FN Item No 2" := PostedWhseReceiptLine."BET FN Item No 2";
+        WarehouseActivityLine."BET FN Colour" := PostedWhseReceiptLine."BET FN Colour";
+        WarehouseActivityLine."BET FN Size Run" := PostedWhseReceiptLine."BET FN Size Run";
+        WarehouseActivityLine."BET FN Size" := PostedWhseReceiptLine."BET FN Size";
+        WarehouseActivityLine."BET FN GTIN Code" := PostedWhseReceiptLine."BET FN GTIN Code";
+        WarehouseActivityLine."BET FN Create From User" := BETFNHelpersGeneral.ReturnUserId();
+        WarehouseActivityLine."BET FN Create Date" := WorkDate();
+        WarehouseActivityLine."BET FN Create Time" := Time();
+        WarehouseActivityLine."BET FN Process Type" := WarehouseActivityLine."BET FN Process Type"::Stacking;
     end;
 
     /// <summary>

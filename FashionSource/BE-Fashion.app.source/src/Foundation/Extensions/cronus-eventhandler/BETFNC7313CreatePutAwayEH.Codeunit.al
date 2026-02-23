@@ -12,7 +12,7 @@ codeunit 5407853 "BET FN C7313CreatePutAwayEH"
         WhseActivLineFunctions_LC: Codeunit "BET FN Whse Activity Ln Funcs";
     begin
         // [cronus-object-functions] Fill FN fields in WarehouseActivityLine.
-        WhseActivLineFunctions_LC.FillFNFieldsInWhseActivLine(WarehouseActivityLine, PostedWhseRcptLine);
+        WhseActivLineFunctions_LC.FillFNFieldsInWarehouseActivityLine(WarehouseActivityLine, PostedWhseRcptLine);
     end;
 }
 
