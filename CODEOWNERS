@@ -5,163 +5,163 @@
 * @BE-terna-OneBC/fashion-review
 
 # DemoData
-/Source/BE-Fashion-Demo.app.source @BE-terna-OneBC/fashion-review Maximilian.Bahlo@be-terna.com
+/FashionDemo/BE-Fashion-Demo.app.source @BE-terna-OneBC/fashion-review Maximilian.Bahlo@be-terna.com
 
 # Consignment
-/Source/BE-Fashion.app.source/src/Consignment/ @BE-terna-OneBC/fashion-review Oliver.Stolle@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Consignment/ @BE-terna-OneBC/fashion-review Oliver.Stolle@be-terna.com
 
 # CRM
-/Source/BE-Fashion.app.source/src/CRM/document-sending/ @BE-terna-OneBC/fashion-review Julian.Hesselbach@be-terna.com
-/Source/BE-Fashion.app.source/src/CRM/retail-action/ @BE-terna-OneBC/fashion-review Julian.Hesselbach@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/CRM/document-sending/ @BE-terna-OneBC/fashion-review Julian.Hesselbach@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/CRM/retail-action/ @BE-terna-OneBC/fashion-review Julian.Hesselbach@be-terna.com
 
 # EDI
-/Source/BE-Fashion.app.source/src/EDI/ @BE-terna-OneBC/fashion-review Bianca.Liebscher@be-terna.com Christoph.Zacher@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/EDI/ @BE-terna-OneBC/fashion-review Bianca.Liebscher@be-terna.com Christoph.Zacher@be-terna.com
 
 # Finance
-/Source/BE-Fashion.app.source/src/Finance/fn-dimensions/ @BE-terna-OneBC/fashion-review Julian.Hesselbach@be-terna.com Falk.Denecke@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Finance/fn-dimensions/ @BE-terna-OneBC/fashion-review Julian.Hesselbach@be-terna.com Falk.Denecke@be-terna.com
 
 # Foundation
-/Source/BE-Fashion.app.source/src/Foundation/core-data-creation/ @BE-terna-OneBC/fashion-review Julian.Hesselbach@be-terna.com
-/Source/BE-Fashion.app.source/src/Foundation/document-search/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
-/Source/BE-Fashion.app.source/src/Foundation/extended-document-statistic/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
-/Source/BE-Fashion.app.source/src/Foundation/factboxes/ @BE-terna-OneBC/fashion-review Julian.Hesselbach@be-terna.com
-/Source/BE-Fashion.app.source/src/Foundation/fashion-layout/ @BE-terna-OneBC/fashion-review Daniel.Puschmann@be-terna.com
-/Source/BE-Fashion.app.source/src/Foundation/feature-management/ @BE-terna-OneBC/fashion-review Oliver.Schulz@be-terna.com
-/Source/BE-Fashion.app.source/src/Foundation/fn-reports/ @BE-terna-OneBC/fashion-review Daniel.Puschmann@be-terna.com
-/Source/BE-Fashion.app.source/src/Foundation/helper/ @BE-terna-OneBC/fashion-review Julian.Hesselbach@be-terna.com
-/Source/BE-Fashion.app.source/src/Foundation/job-queue/ @BE-terna-OneBC/fashion-review Julian.Hesselbach@be-terna.com
-/Source/BE-Fashion.app.source/src/Foundation/notification/ @BE-terna-OneBC/fashion-review Julian.Hesselbach@be-terna.com
-/Source/BE-Fashion.app.source/src/Foundation/permissionsets/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
-/Source/BE-Fashion.app.source/src/Foundation/rolecenter/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
-/Source/BE-Fashion.app.source/src/Foundation/upgrade/ @BE-terna-OneBC/fashion-review Oliver.Schulz@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Foundation/core-data-creation/ @BE-terna-OneBC/fashion-review Julian.Hesselbach@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Foundation/document-search/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Foundation/extended-document-statistic/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Foundation/factboxes/ @BE-terna-OneBC/fashion-review Julian.Hesselbach@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Foundation/fashion-layout/ @BE-terna-OneBC/fashion-review Daniel.Puschmann@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Foundation/feature-management/ @BE-terna-OneBC/fashion-review Oliver.Schulz@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Foundation/fn-reports/ @BE-terna-OneBC/fashion-review Daniel.Puschmann@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Foundation/helper/ @BE-terna-OneBC/fashion-review Julian.Hesselbach@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Foundation/job-queue/ @BE-terna-OneBC/fashion-review Julian.Hesselbach@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Foundation/notification/ @BE-terna-OneBC/fashion-review Julian.Hesselbach@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Foundation/permissionsets/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Foundation/rolecenter/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Foundation/upgrade/ @BE-terna-OneBC/fashion-review Oliver.Schulz@be-terna.com
 
 # Integration
-/Source/BE-Fashion.app.source/src/Integration/barcode/ @BE-terna-OneBC/fashion-review Julian.Hesselbach@be-terna.com
-/Source/BE-Fashion.app.source/src/Integration/controladdin/ @BE-terna-OneBC/fashion-review Julian.Hesselbach@be-terna.com
-/Source/BE-Fashion.app.source/src/Integration/fashion-documents/ @BE-terna-OneBC/fashion-review Julian.Hesselbach@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Integration/barcode/ @BE-terna-OneBC/fashion-review Julian.Hesselbach@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Integration/controladdin/ @BE-terna-OneBC/fashion-review Julian.Hesselbach@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Integration/fashion-documents/ @BE-terna-OneBC/fashion-review Julian.Hesselbach@be-terna.com
 
 # Intercompany
-/Source/BE-Fashion.app.source/src/Intercompany/control-lines/ @BE-terna-OneBC/fashion-review Axel.Sehm@be-terna.com
-/Source/BE-Fashion.app.source/src/Intercompany/ic-drop-shipping/ @BE-terna-OneBC/fashion-review Axel.Sehm@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Intercompany/control-lines/ @BE-terna-OneBC/fashion-review Axel.Sehm@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Intercompany/ic-drop-shipping/ @BE-terna-OneBC/fashion-review Axel.Sehm@be-terna.com
 
 # Intracompany
-/Source/BE-Fashion.app.source/src/Intracompany/innercompany-posting/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
-/Source/BE-Fashion.app.source/src/Intracompany/transfer-customer/ @BE-terna-OneBC/fashion-review Axel.Sehm@be-terna.com Oliver.Stolle@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Intracompany/innercompany-posting/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Intracompany/transfer-customer/ @BE-terna-OneBC/fashion-review Axel.Sehm@be-terna.com Oliver.Stolle@be-terna.com
 
 # Inventory
-/Source/BE-Fashion.app.source/src/Inventory/adv-inv-inf/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
-/Source/BE-Fashion.app.source/src/Inventory/availability/ @BE-terna-OneBC/fashion-review Axel.Sehm@be-terna.com
-/Source/BE-Fashion.app.source/src/Inventory/collection/ @BE-terna-OneBC/fashion-review Frank.Lipfert@be-terna.com
-/Source/BE-Fashion.app.source/src/Inventory/copy-item/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
-/Source/BE-Fashion.app.source/src/Inventory/distribution/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
-/Source/BE-Fashion.app.source/src/Inventory/general-transfer/ @BE-terna-OneBC/fashion-review Thomas.Knabe@be-terna.com
-/Source/BE-Fashion.app.source/src/Inventory/ident/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
-/Source/BE-Fashion.app.source/src/Inventory/in-season-controlling/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
-/Source/BE-Fashion.app.source/src/Inventory/inventory-matrix/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
-/Source/BE-Fashion.app.source/src/Inventory/inventory-matrix-restacking/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
-/Source/BE-Fashion.app.source/src/Inventory/inventory-valuation/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
-/Source/BE-Fashion.app.source/src/Inventory/item-avail-matrix/ @BE-terna-OneBC/fashion-review Axel.Sehm@be-terna.com
-/Source/BE-Fashion.app.source/src/Inventory/item-correction/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
-/Source/BE-Fashion.app.source/src/Inventory/item-cost-tracing/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
-/Source/BE-Fashion.app.source/src/Inventory/item-distribution-purchase/ @BE-terna-OneBC/fashion-review Steve.Fischer@be-terna.com
-/Source/BE-Fashion.app.source/src/Inventory/item-journal/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
-/Source/BE-Fashion.app.source/src/Inventory/item-ledger-entry/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
-/Source/BE-Fashion.app.source/src/Inventory/item-request/ @BE-terna-OneBC/fashion-review Oliver.Schulz@be-terna.com
-/Source/BE-Fashion.app.source/src/Inventory/item-search/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
-/Source/BE-Fashion.app.source/src/Inventory/location-attributes/ @BE-terna-OneBC/fashion-review Oliver.Schulz@be-terna.com
-/Source/BE-Fashion.app.source/src/Inventory/lot/ @BE-terna-OneBC/fashion-review Frank.Lipfert@be-terna.com
-/Source/BE-Fashion.app.source/src/Inventory/nos/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
-/Source/BE-Fashion.app.source/src/Inventory/phys-invt/ @BE-terna-OneBC/fashion-review Thomas.Knabe@be-terna.com
-/Source/BE-Fashion.app.source/src/Inventory/pullback/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
-/Source/BE-Fashion.app.source/src/Inventory/replenishment/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
-/Source/BE-Fashion.app.source/src/Inventory/restacking/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
-/Source/BE-Fashion.app.source/src/Inventory/store-manager/ @BE-terna-OneBC/fashion-review Oliver.Schulz@be-terna.com
-/Source/BE-Fashion.app.source/src/Inventory/transfer-order-statistic/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
-/Source/BE-Fashion.app.source/src/Inventory/washing-labels/ @BE-terna-OneBC/fashion-review Frank.Lipfert@be-terna.com
-/Source/BE-Fashion.app.source/src/Inventory/wholesale-availability/ @BE-terna-OneBC/fashion-review Axel.Sehm@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Inventory/adv-inv-inf/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Inventory/availability/ @BE-terna-OneBC/fashion-review Axel.Sehm@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Inventory/collection/ @BE-terna-OneBC/fashion-review Frank.Lipfert@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Inventory/copy-item/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Inventory/distribution/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Inventory/general-transfer/ @BE-terna-OneBC/fashion-review Thomas.Knabe@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Inventory/ident/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Inventory/in-season-controlling/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Inventory/inventory-matrix/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Inventory/inventory-matrix-restacking/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Inventory/inventory-valuation/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Inventory/item-avail-matrix/ @BE-terna-OneBC/fashion-review Axel.Sehm@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Inventory/item-correction/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Inventory/item-cost-tracing/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Inventory/item-distribution-purchase/ @BE-terna-OneBC/fashion-review Steve.Fischer@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Inventory/item-journal/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Inventory/item-ledger-entry/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Inventory/item-request/ @BE-terna-OneBC/fashion-review Oliver.Schulz@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Inventory/item-search/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Inventory/location-attributes/ @BE-terna-OneBC/fashion-review Oliver.Schulz@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Inventory/lot/ @BE-terna-OneBC/fashion-review Frank.Lipfert@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Inventory/nos/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Inventory/phys-invt/ @BE-terna-OneBC/fashion-review Thomas.Knabe@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Inventory/pullback/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Inventory/replenishment/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Inventory/restacking/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Inventory/store-manager/ @BE-terna-OneBC/fashion-review Oliver.Schulz@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Inventory/transfer-order-statistic/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Inventory/washing-labels/ @BE-terna-OneBC/fashion-review Frank.Lipfert@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Inventory/wholesale-availability/ @BE-terna-OneBC/fashion-review Axel.Sehm@be-terna.com
 
 # Manufacturing
-/Source/BE-Fashion.app.source/src/Manufactoring/accessory/ @BE-terna-OneBC/fashion-review Frank.Lipfert@be-terna.com
-/Source/BE-Fashion.app.source/src/Manufactoring/admeas/ @BE-terna-OneBC/fashion-review Frank.Lipfert@be-terna.com
-/Source/BE-Fashion.app.source/src/Manufactoring/calculation/ @BE-terna-OneBC/fashion-review Frank.Lipfert@be-terna.com
-/Source/BE-Fashion.app.source/src/Manufactoring/component-providing/ @BE-terna-OneBC/fashion-review Steve.Fischer@be-terna.com
-/Source/BE-Fashion.app.source/src/Manufactoring/ingredient/ @BE-terna-OneBC/fashion-review Frank.Lipfert@be-terna.com
-/Source/BE-Fashion.app.source/src/Manufactoring/product-planning/ @BE-terna-OneBC/fashion-review Frank.Lipfert@be-terna.com
-/Source/BE-Fashion.app.source/src/Manufactoring/production/ @BE-terna-OneBC/fashion-review Frank.Lipfert@be-terna.com
-/Source/BE-Fashion.app.source/src/Manufactoring/property/ @BE-terna-OneBC/fashion-review Frank.Lipfert@be-terna.com
-/Source/BE-Fashion.app.source/src/Manufactoring/required-components/ @BE-terna-OneBC/fashion-review Frank.Lipfert@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Manufactoring/accessory/ @BE-terna-OneBC/fashion-review Frank.Lipfert@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Manufactoring/admeas/ @BE-terna-OneBC/fashion-review Frank.Lipfert@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Manufactoring/calculation/ @BE-terna-OneBC/fashion-review Frank.Lipfert@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Manufactoring/component-providing/ @BE-terna-OneBC/fashion-review Steve.Fischer@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Manufactoring/ingredient/ @BE-terna-OneBC/fashion-review Frank.Lipfert@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Manufactoring/product-planning/ @BE-terna-OneBC/fashion-review Frank.Lipfert@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Manufactoring/production/ @BE-terna-OneBC/fashion-review Frank.Lipfert@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Manufactoring/property/ @BE-terna-OneBC/fashion-review Frank.Lipfert@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Manufactoring/required-components/ @BE-terna-OneBC/fashion-review Frank.Lipfert@be-terna.com
 
 # PDM
-/Source/BE-Fashion.app.source/src/PDM/ @BE-terna-OneBC/fashion-review Frank.Lipfert@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/PDM/ @BE-terna-OneBC/fashion-review Frank.Lipfert@be-terna.com
 
 # Planning
-/Source/BE-Fashion.app.source/src/Planning/fashion-statistic/ @BE-terna-OneBC/fashion-review Andre.Sehmisch@be-terna.com
-/Source/BE-Fashion.app.source/src/Planning/scenario/ @BE-terna-OneBC/fashion-review Andre.Sehmisch@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Planning/fashion-statistic/ @BE-terna-OneBC/fashion-review Andre.Sehmisch@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Planning/scenario/ @BE-terna-OneBC/fashion-review Andre.Sehmisch@be-terna.com
 
 # Pricing
-/Source/BE-Fashion.app.source/src/Pricing/price-management/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
-/Source/BE-Fashion.app.source/src/Pricing/stock-value/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Pricing/price-management/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Pricing/stock-value/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
 
 # Purchase
-/Source/BE-Fashion.app.source/src/Purchase/general-purchase/ @BE-terna-OneBC/fashion-review Steve.Fischer@be-terna.com
-/Source/BE-Fashion.app.source/src/Purchase/order-proposal/ @BE-terna-OneBC/fashion-review Axel.Sehm@be-terna.com
-/Source/BE-Fashion.app.source/src/Purchase/purch-line-matrix/ @BE-terna-OneBC/fashion-review Steve.Fischer@be-terna.com
-/Source/BE-Fashion.app.source/src/Purchase/purch-order-split/ @BE-terna-OneBC/fashion-review Steve.Fischer@be-terna.com
-/Source/BE-Fashion.app.source/src/Purchase/vendor-type/ @BE-terna-OneBC/fashion-review Steve.Fischer@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Purchase/general-purchase/ @BE-terna-OneBC/fashion-review Steve.Fischer@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Purchase/order-proposal/ @BE-terna-OneBC/fashion-review Axel.Sehm@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Purchase/purch-line-matrix/ @BE-terna-OneBC/fashion-review Steve.Fischer@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Purchase/purch-order-split/ @BE-terna-OneBC/fashion-review Steve.Fischer@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Purchase/vendor-type/ @BE-terna-OneBC/fashion-review Steve.Fischer@be-terna.com
 
 # Sales
-/Source/BE-Fashion.app.source/src/Sales/collective-invoice/ @BE-terna-OneBC/fashion-review Axel.Sehm@be-terna.com
-/Source/BE-Fashion.app.source/src/Sales/combine-documents/ @BE-terna-OneBC/fashion-review Axel.Sehm@be-terna.com
-/Source/BE-Fashion.app.source/src/Sales/commission/ @BE-terna-OneBC/fashion-review Axel.Sehm@be-terna.com
-/Source/BE-Fashion.app.source/src/Sales/customer/ @BE-terna-OneBC/fashion-review Axel.Sehm@be-terna.com
-/Source/BE-Fashion.app.source/src/Sales/customer-block/ @BE-terna-OneBC/fashion-review Axel.Sehm@be-terna.com
-/Source/BE-Fashion.app.source/src/Sales/customer-search/ @BE-terna-OneBC/fashion-review Axel.Sehm@be-terna.com
-/Source/BE-Fashion.app.source/src/Sales/customer-structure/ @BE-terna-OneBC/fashion-review Axel.Sehm@be-terna.com
-/Source/BE-Fashion.app.source/src/Sales/general-sales/ @BE-terna-OneBC/fashion-review Axel.Sehm@be-terna.com
-/Source/BE-Fashion.app.source/src/Sales/gratification/ @BE-terna-OneBC/fashion-review Axel.Sehm@be-terna.com
-/Source/BE-Fashion.app.source/src/Sales/order-correction/ @BE-terna-OneBC/fashion-review Axel.Sehm@be-terna.com
-/Source/BE-Fashion.app.source/src/Sales/picking-proposal/ @BE-terna-OneBC/fashion-review Axel.Sehm@be-terna.com
-/Source/BE-Fashion.app.source/src/Sales/prepayment/ @BE-terna-OneBC/fashion-review Axel.Sehm@be-terna.com
-/Source/BE-Fashion.app.source/src/Sales/sales-bonus/ @BE-terna-OneBC/fashion-review Axel.Sehm@be-terna.com
-/Source/BE-Fashion.app.source/src/Sales/sales-order-statistic/ @BE-terna-OneBC/fashion-review Axel.Sehm@be-terna.com
-/Source/BE-Fashion.app.source/src/Sales/sales-orders-to-ship/ @BE-terna-OneBC/fashion-review Axel.Sehm@be-terna.com
-/Source/BE-Fashion.app.source/src/Sales/value-added-service/ @BE-terna-OneBC/fashion-review Axel.Sehm@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Sales/collective-invoice/ @BE-terna-OneBC/fashion-review Axel.Sehm@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Sales/combine-documents/ @BE-terna-OneBC/fashion-review Axel.Sehm@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Sales/commission/ @BE-terna-OneBC/fashion-review Axel.Sehm@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Sales/customer/ @BE-terna-OneBC/fashion-review Axel.Sehm@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Sales/customer-block/ @BE-terna-OneBC/fashion-review Axel.Sehm@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Sales/customer-search/ @BE-terna-OneBC/fashion-review Axel.Sehm@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Sales/customer-structure/ @BE-terna-OneBC/fashion-review Axel.Sehm@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Sales/general-sales/ @BE-terna-OneBC/fashion-review Axel.Sehm@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Sales/gratification/ @BE-terna-OneBC/fashion-review Axel.Sehm@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Sales/order-correction/ @BE-terna-OneBC/fashion-review Axel.Sehm@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Sales/picking-proposal/ @BE-terna-OneBC/fashion-review Axel.Sehm@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Sales/prepayment/ @BE-terna-OneBC/fashion-review Axel.Sehm@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Sales/sales-bonus/ @BE-terna-OneBC/fashion-review Axel.Sehm@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Sales/sales-order-statistic/ @BE-terna-OneBC/fashion-review Axel.Sehm@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Sales/sales-orders-to-ship/ @BE-terna-OneBC/fashion-review Axel.Sehm@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Sales/value-added-service/ @BE-terna-OneBC/fashion-review Axel.Sehm@be-terna.com
 
 # Warehouse
-/Source/BE-Fashion.app.source/src/Warehouse/advice/ @BE-terna-OneBC/fashion-review Steve.Fischer@be-terna.com
-/Source/BE-Fashion.app.source/src/Warehouse/be-warehouse/ @BE-terna-OneBC/fashion-review Thomas.Knabe@be-terna.com
-/Source/BE-Fashion.app.source/src/Warehouse/deficiency/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
-/Source/BE-Fashion.app.source/src/Warehouse/freight-costs/ @BE-terna-OneBC/fashion-review Thomas.Knabe@be-terna.com
-/Source/BE-Fashion.app.source/src/Warehouse/freight-document/ @BE-terna-OneBC/fashion-review Thomas.Knabe@be-terna.com
-/Source/BE-Fashion.app.source/src/Warehouse/general-whs/ @BE-terna-OneBC/fashion-review Thomas.Knabe@be-terna.com
-/Source/BE-Fashion.app.source/src/Warehouse/label-print-job/ @BE-terna-OneBC/fashion-review Thomas.Knabe@be-terna.com
-/Source/BE-Fashion.app.source/src/Warehouse/logistic-correction/ @BE-terna-OneBC/fashion-review Thomas.Knabe@be-terna.com
-/Source/BE-Fashion.app.source/src/Warehouse/multi-channel/ @BE-terna-OneBC/fashion-review Axel.Sehm@be-terna.com
-/Source/BE-Fashion.app.source/src/Warehouse/package/ @BE-terna-OneBC/fashion-review Thomas.Knabe@be-terna.com
-/Source/BE-Fashion.app.source/src/Warehouse/package-preacquisition/ @BE-terna-OneBC/fashion-review Thomas.Knabe@be-terna.com
-/Source/BE-Fashion.app.source/src/Warehouse/package-scan/ @BE-terna-OneBC/fashion-review Thomas.Knabe@be-terna.com
-/Source/BE-Fashion.app.source/src/Warehouse/pmde/ @BE-terna-OneBC/fashion-review Steve.Fischer@be-terna.com
-/Source/BE-Fashion.app.source/src/Warehouse/purch-freight-cost/ @BE-terna-OneBC/fashion-review Steve.Fischer@be-terna.com
-/Source/BE-Fashion.app.source/src/Warehouse/quality-check/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
-/Source/BE-Fashion.app.source/src/Warehouse/receipt-book/ @BE-terna-OneBC/fashion-review Thomas.Knabe@be-terna.com
-/Source/BE-Fashion.app.source/src/Warehouse/scancheck/ @BE-terna-OneBC/fashion-review Oliver.Schulz@be-terna.com
-/Source/BE-Fashion.app.source/src/Warehouse/scanpage/ @BE-terna-OneBC/fashion-review Thomas.Knabe@be-terna.com
-/Source/BE-Fashion.app.source/src/Warehouse/shadow-stock/ @BE-terna-OneBC/fashion-review Axel.Sehm@be-terna.com
-/Source/BE-Fashion.app.source/src/Warehouse/shipping-label/ @BE-terna-OneBC/fashion-review Tom.Helling@be-terna.com
-/Source/BE-Fashion.app.source/src/Warehouse/stocktaking/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
-/Source/BE-Fashion.app.source/src/Warehouse/whse-cockpit/ @BE-terna-OneBC/fashion-review Thomas.Knabe@be-terna.com
-/Source/BE-Fashion.app.source/src/Warehouse/whse-receipt-matrix/ @BE-terna-OneBC/fashion-review Thomas.Knabe@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Warehouse/advice/ @BE-terna-OneBC/fashion-review Steve.Fischer@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Warehouse/be-warehouse/ @BE-terna-OneBC/fashion-review Thomas.Knabe@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Warehouse/deficiency/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Warehouse/freight-costs/ @BE-terna-OneBC/fashion-review Thomas.Knabe@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Warehouse/freight-document/ @BE-terna-OneBC/fashion-review Thomas.Knabe@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Warehouse/general-whs/ @BE-terna-OneBC/fashion-review Thomas.Knabe@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Warehouse/label-print-job/ @BE-terna-OneBC/fashion-review Thomas.Knabe@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Warehouse/logistic-correction/ @BE-terna-OneBC/fashion-review Thomas.Knabe@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Warehouse/multi-channel/ @BE-terna-OneBC/fashion-review Axel.Sehm@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Warehouse/package/ @BE-terna-OneBC/fashion-review Thomas.Knabe@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Warehouse/package-preacquisition/ @BE-terna-OneBC/fashion-review Thomas.Knabe@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Warehouse/package-scan/ @BE-terna-OneBC/fashion-review Thomas.Knabe@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Warehouse/pmde/ @BE-terna-OneBC/fashion-review Steve.Fischer@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Warehouse/purch-freight-cost/ @BE-terna-OneBC/fashion-review Steve.Fischer@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Warehouse/quality-check/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Warehouse/receipt-book/ @BE-terna-OneBC/fashion-review Thomas.Knabe@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Warehouse/scancheck/ @BE-terna-OneBC/fashion-review Oliver.Schulz@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Warehouse/scanpage/ @BE-terna-OneBC/fashion-review Thomas.Knabe@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Warehouse/shadow-stock/ @BE-terna-OneBC/fashion-review Axel.Sehm@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Warehouse/shipping-label/ @BE-terna-OneBC/fashion-review Tom.Helling@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Warehouse/stocktaking/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Warehouse/whse-cockpit/ @BE-terna-OneBC/fashion-review Thomas.Knabe@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Warehouse/whse-receipt-matrix/ @BE-terna-OneBC/fashion-review Thomas.Knabe@be-terna.com
 
 # X_TOCHECK - Modules under review
-/Source/BE-Fashion.app.source/src/X_TOCHECK/adv-text/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
-/Source/BE-Fashion.app.source/src/X_TOCHECK/analysis-view/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
-/Source/BE-Fashion.app.source/src/X_TOCHECK/chart/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
-/Source/BE-Fashion.app.source/src/X_TOCHECK/depreciated-objects/ @BE-terna-OneBC/fashion-review Oliver.Schulz@be-terna.com
-/Source/BE-Fashion.app.source/src/X_TOCHECK/external-link/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
-/Source/BE-Fashion.app.source/src/X_TOCHECK/import-export-interface/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
-/Source/BE-Fashion.app.source/src/X_TOCHECK/olap-tool/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
-/Source/BE-Fashion.app.source/src/X_TOCHECK/posted-doc-deletion/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
-/Source/BE-Fashion.app.source/src/X_TOCHECK/sets/ @BE-terna-OneBC/fashion-review Frank.Lipfert@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/X_TOCHECK/adv-text/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/X_TOCHECK/analysis-view/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/X_TOCHECK/chart/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/X_TOCHECK/depreciated-objects/ @BE-terna-OneBC/fashion-review Oliver.Schulz@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/X_TOCHECK/external-link/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/X_TOCHECK/import-export-interface/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/X_TOCHECK/olap-tool/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/X_TOCHECK/posted-doc-deletion/ @BE-terna-OneBC/fashion-review Falk.Denecke@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/X_TOCHECK/sets/ @BE-terna-OneBC/fashion-review Frank.Lipfert@be-terna.com
 
 # X_OBSOLETE - Obsolete modules
-/Source/BE-Fashion.app.source/src/X_OBSOLETE/ @BE-terna-OneBC/fashion-review Oliver.Schulz@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/X_OBSOLETE/ @BE-terna-OneBC/fashion-review Oliver.Schulz@be-terna.com

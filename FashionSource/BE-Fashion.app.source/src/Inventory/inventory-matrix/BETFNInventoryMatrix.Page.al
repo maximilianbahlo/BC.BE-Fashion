@@ -51,9 +51,10 @@ page 5079316 "BET FN Inventory Matrix"
                         begin
                             ItemList.LookupMode(true);
                             if not (ItemList.RunModal() = Action::LookupOK) then
-                                exit(false)
-                            else
-                                Text := ItemList.GetSelectionFilter();
+                                exit(false);
+
+                            ItemNoFilterGlobal := CopyStr(ItemList.GetSelectionFilter(), 1, 250);
+                            Text := ItemNoFilterGlobal;
                             exit(true);
                         end;
 
@@ -76,14 +77,14 @@ page 5079316 "BET FN Inventory Matrix"
                         begin
                             ItemLookup.LookupMode(true);
                             if not (ItemLookup.RunModal() = Action::LookupOK) then
-                                exit(false)
-                            else begin
-                                Text := ItemLookup.BETFN_GetSelectionFilterItemNo2();
-                                Item.Reset();
-                                Item.SetFilter("No. 2", Text);
-                                ItemNoFilterGlobal := CopyStr(SelectionFilterManagement.GetSelectionFilterForItem(Item), 1, 250);
-                                exit(true);
-                            end;
+                                exit(false);
+
+                            ItemNo2FilterGlobal := CopyStr(ItemLookup.BETFN_GetSelectionFilterItemNo2(), 1, 250);
+                            Text := ItemNo2FilterGlobal;
+                            Item.Reset();
+                            Item.SetFilter("No. 2", ItemNo2FilterGlobal);
+                            ItemNoFilterGlobal := CopyStr(SelectionFilterManagement.GetSelectionFilterForItem(Item), 1, 250);
+                            exit(true);
                         end;
 
                         trigger OnValidate()
@@ -101,15 +102,18 @@ page 5079316 "BET FN Inventory Matrix"
                         trigger OnLookup(var Text: Text): Boolean
                         var
                             BETFNDivision: Record "BET FN Division";
+                            BETFNSelctnFltrMgtFuncs: Codeunit "BET FN Selctn Fltr Mgt Funcs";
                         begin
                             BETFNDivision.Reset();
-                            if Page.RunModal(0, BETFNDivision) = Action::LookupOK then
-                                if DivisionFilterGlobal = '' then
-                                    DivisionFilterGlobal := BETFNDivision.Code
-                                else
-                                    DivisionFilterGlobal := CopyStr(DivisionFilterGlobal + '|' + BETFNDivision.Code, 1, 250);
+                            if Page.RunModal(0, BETFNDivision) <> Action::LookupOK then
+                                exit(false);
 
-                            DivisionFilterGOnAfterValidate();
+                            DivisionFilterGlobal := CopyStr(BETFNSelctnFltrMgtFuncs.GetSelectionFilter(BETFNDivision, BETFNDivision.FieldNo(Code)), 1, 250);
+                            if DivisionFilterGlobal = '' then
+                                DivisionFilterGlobal := BETFNDivision.Code;
+
+                            Text := DivisionFilterGlobal;
+                            exit(true);
                         end;
 
                         trigger OnValidate()
@@ -127,15 +131,18 @@ page 5079316 "BET FN Inventory Matrix"
                         trigger OnLookup(var Text: Text): Boolean
                         var
                             BETFNMainWaregroup: Record "BET FN Main Waregroup";
+                            BETFNSelctnFltrMgtFuncs: Codeunit "BET FN Selctn Fltr Mgt Funcs";
                         begin
                             BETFNMainWaregroup.Reset();
-                            if Page.RunModal(0, BETFNMainWaregroup) = Action::LookupOK then
-                                if MainWaregroupFilterGlobal = '' then
-                                    MainWaregroupFilterGlobal := BETFNMainWaregroup.Code
-                                else
-                                    MainWaregroupFilterGlobal := CopyStr(MainWaregroupFilterGlobal + '|' + BETFNMainWaregroup.Code, 1, 250);
+                            if Page.RunModal(0, BETFNMainWaregroup) <> Action::LookupOK then
+                                exit(false);
 
-                            MainWaregroupFilterGOnAfterVal();
+                            MainWaregroupFilterGlobal := CopyStr(BETFNSelctnFltrMgtFuncs.GetSelectionFilter(BETFNMainWaregroup, BETFNMainWaregroup.FieldNo(Code)), 1, 250);
+                            if MainWaregroupFilterGlobal = '' then
+                                MainWaregroupFilterGlobal := BETFNMainWaregroup.Code;
+
+                            Text := MainWaregroupFilterGlobal;
+                            exit(true);
                         end;
 
                         trigger OnValidate()
@@ -153,15 +160,18 @@ page 5079316 "BET FN Inventory Matrix"
                         trigger OnLookup(var Text: Text): Boolean
                         var
                             ItemCategory: Record "Item Category";
+                            BETFNSelctnFltrMgtFuncs: Codeunit "BET FN Selctn Fltr Mgt Funcs";
                         begin
                             ItemCategory.Reset();
-                            if Page.RunModal(0, ItemCategory) = Action::LookupOK then
-                                if ItemCategoryFilterGlobal = '' then
-                                    ItemCategoryFilterGlobal := ItemCategory.Code
-                                else
-                                    ItemCategoryFilterGlobal := CopyStr(ItemCategoryFilterGlobal + '|' + ItemCategory.Code, 1, 250);
+                            if Page.RunModal(0, ItemCategory) <> Action::LookupOK then
+                                exit(false);
 
-                            ItemCatFilterGOnAfterValidate();
+                            ItemCategoryFilterGlobal := CopyStr(BETFNSelctnFltrMgtFuncs.GetSelectionFilter(ItemCategory, ItemCategory.FieldNo(Code)), 1, 250);
+                            if ItemCategoryFilterGlobal = '' then
+                                ItemCategoryFilterGlobal := ItemCategory.Code;
+
+                            Text := ItemCategoryFilterGlobal;
+                            exit(true);
                         end;
 
                         trigger OnValidate()
@@ -178,15 +188,18 @@ page 5079316 "BET FN Inventory Matrix"
                         trigger OnLookup(var Text: Text): Boolean
                         var
                             BETFNBrand: Record "BET FN Brand";
+                            BETFNSelctnFltrMgtFuncs: Codeunit "BET FN Selctn Fltr Mgt Funcs";
                         begin
                             BETFNBrand.Reset();
-                            if Page.RunModal(0, BETFNBrand) = Action::LookupOK then
-                                if BrandFilterGlobal = '' then
-                                    BrandFilterGlobal := BETFNBrand.Code
-                                else
-                                    BrandFilterGlobal := CopyStr(BrandFilterGlobal + '|' + BETFNBrand.Code, 1, 250);
+                            if Page.RunModal(0, BETFNBrand) <> Action::LookupOK then
+                                exit(false);
 
-                            BrandFilterGOnAfterValidate();
+                            BrandFilterGlobal := CopyStr(BETFNSelctnFltrMgtFuncs.GetSelectionFilter(BETFNBrand, BETFNBrand.FieldNo(Code)), 1, 250);
+                            if BrandFilterGlobal = '' then
+                                BrandFilterGlobal := BETFNBrand.Code;
+
+                            Text := BrandFilterGlobal;
+                            exit(true);
                         end;
 
                         trigger OnValidate()
@@ -206,9 +219,10 @@ page 5079316 "BET FN Inventory Matrix"
                         begin
                             VendorList.LookupMode(true);
                             if not (VendorList.RunModal() = Action::LookupOK) then
-                                exit(false)
-                            else
-                                Text := VendorList.GetSelectionFilter();
+                                exit(false);
+
+                            VendorFilterGlobal := CopyStr(VendorList.GetSelectionFilter(), 1, 250);
+                            Text := VendorFilterGlobal;
                             exit(true);
 
                         end;
@@ -240,14 +254,16 @@ page 5079316 "BET FN Inventory Matrix"
                                 if not (BETFNModelAssignedColours.RunModal() = Action::LookupOK) then
                                     exit(false);
 
-                                Text := BETFNModelAssignedColours.GetSelectionFilter();
+                                ColourFilterGlobal := CopyStr(BETFNModelAssignedColours.GetSelectionFilter(), 1, 250);
+                                Text := ColourFilterGlobal;
                                 exit(true);
                             end else begin
                                 BETFNColours.LookupMode(true);
                                 if not (BETFNColours.RunModal() = Action::LookupOK) then
                                     exit(false);
 
-                                Text := BETFNColours.GetSelectionFilter();
+                                ColourFilterGlobal := CopyStr(BETFNColours.GetSelectionFilter(), 1, 250);
+                                Text := ColourFilterGlobal;
                                 exit(true);
                             end;
                         end;
@@ -279,14 +295,16 @@ page 5079316 "BET FN Inventory Matrix"
                                 if not (BETFNAssigendSizeRuns.RunModal() = Action::LookupOK) then
                                     exit(false);
 
-                                Text := BETFNAssigendSizeRuns.GetSelectionFilter();
+                                SizeRunFilterGlobal := CopyStr(BETFNAssigendSizeRuns.GetSelectionFilter(), 1, 250);
+                                Text := SizeRunFilterGlobal;
                                 exit(true);
                             end else begin
                                 BETFNSizeRunList.LookupMode(true);
                                 if not (BETFNSizeRunList.RunModal() = Action::LookupOK) then
                                     exit(false);
 
-                                Text := BETFNSizeRunList.GetSelectionFilter();
+                                SizeRunFilterGlobal := CopyStr(BETFNSizeRunList.GetSelectionFilter(), 1, 250);
+                                Text := SizeRunFilterGlobal;
                                 exit(true);
                             end;
                         end;
@@ -310,7 +328,8 @@ page 5079316 "BET FN Inventory Matrix"
                             if not (LocationList.RunModal() = Action::LookupOK) then
                                 exit(false);
 
-                            Text := LocationList.GetSelectionFilter();
+                            LocationFilterGlobal := CopyStr(LocationList.GetSelectionFilter(), 1, 250);
+                            Text := LocationFilterGlobal;
                             exit(true);
                         end;
 
@@ -328,14 +347,22 @@ page 5079316 "BET FN Inventory Matrix"
                         trigger OnLookup(var Text: Text): Boolean
                         var
                             Company: Record Company;
+                            BETFNSelctnFltrMgtFuncs: Codeunit "BET FN Selctn Fltr Mgt Funcs";
+                            Companies: Page Companies;
                         begin
-                            if Page.RunModal(Page::Companies, Company) = Action::LookupOK then
-                                if CompanyFilterGlobal = '' then
-                                    CompanyFilterGlobal := Company.Name
-                                else
-                                    CompanyFilterGlobal := CompanyFilterGlobal + '|' + Company.Name;
+                            Companies.LookupMode(true);
+                            if Companies.RunModal() <> Action::LookupOK then
+                                exit(false);
 
-                            CompanyFilterGOnAfterValidate();
+                            Companies.SetSelectionFilter(Company);
+
+                            CompanyFilterGlobal := BETFNSelctnFltrMgtFuncs.GetSelectionFilter(Company, Company.FieldNo(Name));
+                            if CompanyFilterGlobal = '' then
+                                CompanyFilterGlobal := Company.Name;
+
+                            Text := CompanyFilterGlobal;
+
+                            exit(true);
                         end;
 
                         trigger OnValidate()
@@ -363,15 +390,18 @@ page 5079316 "BET FN Inventory Matrix"
                         trigger OnLookup(var Text: Text): Boolean
                         var
                             BETFNSeason: Record "BET FN Season";
+                            BETFNSelctnFltrMgtFuncs: Codeunit "BET FN Selctn Fltr Mgt Funcs";
                         begin
                             BETFNSeason.Reset();
-                            if Page.RunModal(0, BETFNSeason) = Action::LookupOK then
-                                if SeasonFilterGlobal = '' then
-                                    SeasonFilterGlobal := BETFNSeason.Code
-                                else
-                                    SeasonFilterGlobal := CopyStr(SeasonFilterGlobal + '|' + BETFNSeason.Code, 1, 250);
+                            if Page.RunModal(0, BETFNSeason) <> Action::LookupOK then
+                                exit(false);
 
-                            SeasonFilterGOnAfterValidate();
+                            SeasonFilterGlobal := CopyStr(BETFNSelctnFltrMgtFuncs.GetSelectionFilter(BETFNSeason, BETFNSeason.FieldNo(Code)), 1, 250);
+                            if SeasonFilterGlobal = '' then
+                                SeasonFilterGlobal := BETFNSeason.Code;
+
+                            Text := SeasonFilterGlobal;
+                            exit(true);
                         end;
 
                         trigger OnValidate()
@@ -1016,10 +1046,27 @@ page 5079316 "BET FN Inventory Matrix"
     end;
 
     local procedure ItemNoFilterGOnAfterValidate()
+    var
+        ItemRec: Record Item;
+        BETFNSelctnFltrMgtFuncs: Codeunit "BET FN Selctn Fltr Mgt Funcs";
     begin
         ShowOnPush();
         Rec.SetFilter("Item No. Filter", ItemNoFilterGlobal);
         ItemNoFilterGlobal := CopyStr(Rec.GetFilter("Item No. Filter"), 1, 250);
+
+        if ItemNoFilterGlobal = '' then begin
+            ItemNo2FilterGlobal := '';
+            Rec.SetFilter("Item No. 2 Filter", ItemNo2FilterGlobal);
+            CurrPage.Update(false);
+            exit;
+        end;
+
+        ItemRec.Reset();
+        ItemRec.SetFilter("No.", ItemNoFilterGlobal);
+        ItemNo2FilterGlobal := CopyStr(BETFNSelctnFltrMgtFuncs.GetSelectionFilter(ItemRec, ItemRec.FieldNo("No. 2")), 1, 250);
+        Rec.SetFilter("Item No. 2 Filter", ItemNo2FilterGlobal);
+        ItemNo2FilterGlobal := CopyStr(Rec.GetFilter("Item No. 2 Filter"), 1, 250);
+        CurrPage.Update(false);
     end;
 
     local procedure ItemNo2FilterGOnAfterValidate()
@@ -1031,12 +1078,20 @@ page 5079316 "BET FN Inventory Matrix"
         Rec.SetFilter("Item No. 2 Filter", ItemNo2FilterGlobal);
         ItemNo2FilterGlobal := CopyStr(Rec.GetFilter("Item No. 2 Filter"), 1, 250);
 
-        if ItemNo2FilterGlobal <> '' then begin
-            ItemNo2FilterGlobal := CopyStr(Rec.GetFilter("Item No. 2 Filter"), 1, 250);
-            Item2.Reset();
-            Item2.SetFilter("No. 2", ItemNo2FilterGlobal);
-            SetItemFilter(CopyStr(SelectionFilterManagement.GetSelectionFilterForItem(Item2), 1, 250));
+        if ItemNo2FilterGlobal = '' then begin
+            ItemNoFilterGlobal := '';
+            Rec.SetFilter("Item No. Filter", ItemNoFilterGlobal);
+            CurrPage.Update(false);
+            exit;
         end;
+
+        Item2.Reset();
+        Item2.SetFilter("No. 2", ItemNo2FilterGlobal);
+        ItemNoFilterGlobal := CopyStr(SelectionFilterManagement.GetSelectionFilterForItem(Item2), 1, 250);
+        Rec.SetFilter("Item No. Filter", ItemNoFilterGlobal);
+        ItemNoFilterGlobal := CopyStr(Rec.GetFilter("Item No. Filter"), 1, 250);
+
+        CurrPage.Update(false);
     end;
 
     local procedure DivisionFilterGOnAfterValidate()
@@ -1151,7 +1206,7 @@ page 5079316 "BET FN Inventory Matrix"
     begin
         ShowOnPush();
         Rec.SetFilter("Company Filter", CompanyFilterGlobal);
-        CompanyFilterGlobal := CopyStr(Rec.GetFilter("Company Filter"), 1, 250);
+        CompanyFilterGlobal := Rec.GetFilter("Company Filter");
     end;
 
     local procedure DateFilterWhsShipmentGOnAfterVa()

@@ -264,8 +264,8 @@ table 5407839 "BET FN Picking Prpsl Bat Setup"
         field(121; "Processing Type"; Option)
         {
             Caption = 'Processing Type';
-            OptionCaption = 'Allocation Proposal,Alloc. Prop.  Create Whse. Shipments';
-            OptionMembers = "Allocation Proposal","Alloc. Prop. and Create Whse. Shipments";
+            OptionCaption = 'Allocation Proposal,Alloc. Prop.  Create Whse. Shipments,Alloc. Prop. and Create and Release Whse. Shipments';
+            OptionMembers = "Allocation Proposal","Alloc. Prop. and Create Whse. Shipments","Alloc. Prop. and Create and Release Whse. Shipments";
             ToolTip = 'Specifies the Processing Type.';
         }
         field(122; Sequence; Integer)

@@ -331,6 +331,8 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
             OrderProposalLine_LT.Balance := OrderProposalLine_PT.Balance;
             if OrderProposalLine_PT.Balance > 0 then
                 OrderProposalLine_LT."Replenishment Qty." := OrderProposalLine_PT.Balance;
+
+            OnWriteSumLineBeforeInsertOrderPropLine(OrderProposalLine_PT, OrderProposalLine_LT);
             OrderProposalLine_LT.Insert();
 
             SumItem_PTT.Init();
@@ -774,6 +776,11 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckVendorNo(OrderProposalLine_PT: Record "BET FN Order Proposal Line"; var PurchHeader_PT: Record "Purchase Header"; var SkipCheckVendorNo: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnWriteSumLineBeforeInsertOrderPropLine(var OrderProposalLine: Record "BET FN Order Proposal Line"; var SumOrderProposalLine: Record "BET FN Order Proposal Line")
     begin
     end;
 }

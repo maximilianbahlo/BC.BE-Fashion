@@ -100,13 +100,21 @@ codeunit 5407734 "BET FN NAS Picking Prpsl Mgt"
                 PickingProposalMgt_LC.SetPercentValueToCreateWarehouseShipment(PickPropBatchSetup_PT."Create Whse.Ship for till %");
                 PickingProposalMgt_LC.StartCreateWhsShpWithPresel(PickPropHeader_LT, PickPropPreselection_LT);
             end;
+
+            // Automatically Release all Created Whse Shipments
+            if PickPropBatchSetup_PT."Processing Type" = PickPropBatchSetup_PT."Processing Type"::"Alloc. Prop. and Create and Release Whse. Shipments" then begin
+                PickingProposalMgt_LC.SetPercentValueToCreateWarehouseShipment(PickPropBatchSetup_PT."Create Whse.Ship for till %");
+                PickingProposalMgt_LC.StartCreateWhsShpWithPresel(PickPropHeader_LT, PickPropPreselection_LT);
+                PickingProposalMgt_LC.ReleaseCreatedWarehouseShipments(PickPropHeader_LT);
+            end;
         end;
 
         PickPropBatchSetup_PT.IncreaseDocumentDate(PickPropBatchSetup_PT);
         PickPropBatchSetup_PT."Last Executing" := CurrentDateTime();
         PickPropBatchSetup_PT.Modify();
 
-        if PickPropBatchSetup_PT."Processing Type" = PickPropBatchSetup_PT."Processing Type"::"Alloc. Prop. and Create Whse. Shipments" then begin
+        if (PickPropBatchSetup_PT."Processing Type" = PickPropBatchSetup_PT."Processing Type"::"Alloc. Prop. and Create Whse. Shipments")
+            or (PickPropBatchSetup_PT."Processing Type" = PickPropBatchSetup_PT."Processing Type"::"Alloc. Prop. and Create and Release Whse. Shipments") then begin
             PickingProposalMgt_LC.FinishAllocation(PickPropHeader_LT);
             PickingProposalMgt_LC.FinishPickingProposal(PickPropHeader_LT, false);
         end;

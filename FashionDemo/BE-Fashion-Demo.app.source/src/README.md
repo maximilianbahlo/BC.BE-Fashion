@@ -1,8 +1,12 @@
-# BE-terna Fashion Demo Dataset
+# BE-terna Fashion Demo Dataset - Developer Guide
+
+> **📖 Looking for user documentation? See [docs/README.md](../docs/README.md)**
 
 ## Overview
 
 The **BE-terna Fashion Demo Dataset** app provides comprehensive demo data for exploring and testing BE-terna Fashion capabilities in Business Central. This app creates setup, master data, transactional data, and historical data across all Fashion modules.
+
+**This document is for developers who want to contribute to the demo dataset.**
 
 ## Architecture
 

@@ -2723,8 +2723,11 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         if CalculateThisCompany_L and (InventoryMatrixFilter_PT.GetFilter("Company Filter") <> '') then begin
             // set company filter by user
             CheckCompanyFilter_LT.Reset();
+            CheckCompanyFilter_LT.FilterGroup(10);
             CheckCompanyFilter_LT.SetFilter(Name, InventoryMatrixFilter_PT.GetFilter("Company Filter"));
-            CheckCompanyFilter_LT.Name := CopyStr(ThisCompanyName_P, 1, 30);
+            CheckCompanyFilter_LT.FilterGroup(0);
+            CheckCompanyFilter_LT.SetFilter(Name, ThisCompanyName_P);
+
             CalculateThisCompany_L := not CheckCompanyFilter_LT.IsEmpty(); // is this company in the company filter which was set by the user?
         end;
     end;

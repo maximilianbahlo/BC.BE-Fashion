@@ -2507,6 +2507,22 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
             until PickingProposalPreselection_LT.Next() = 0;
     end;
 
+    ///<summary>
+    /// Releases all warehouse shipments that are created for the picking proposal header
+    ///</summary>
+    internal procedure ReleaseCreatedWarehouseShipments(BETFNPickingProposalHeader: Record "BET FN Picking Proposal Header")
+    var
+        WarehouseShipmentHeader: Record "Warehouse Shipment Header";
+        WhseShipmentRelease: Codeunit "Whse.-Shipment Release";
+    begin
+        WarehouseShipmentHeader.Reset();
+        WarehouseShipmentHeader.SetRange("BET FN Allocation Document No", BETFNPickingProposalHeader."No.");
+        WarehouseShipmentHeader.SetRange(Status, WarehouseShipmentHeader.Status::Open);
+        if WarehouseShipmentHeader.FindSet() then
+            repeat
+                WhseShipmentRelease.Release(WarehouseShipmentHeader);
+            until WarehouseShipmentHeader.Next() = 0;
+    end;
 
     [IntegrationEvent(false, false)]
     local procedure OnCreatePreselectionOrderOnBeforePickingPropPreselectionInsert(var BETFNPickingProposalPresel: Record "BET FN Picking Proposal Presel"; var SalesHeader: Record "Sales Header")
