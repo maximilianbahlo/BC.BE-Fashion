@@ -1,5 +1,7 @@
 # BE-terna Fashion Demo Dataset
 
+> **👨‍💻 Contributing? See [src/README.md](../src/README.md)**
+
 A comprehensive demo data creation app for Business Central that provides realistic fashion industry data to explore and learn the BE-terna Fashion solution capabilities.
 
 ## Overview
@@ -14,6 +16,20 @@ The **BE-terna Fashion Demo** app automatically creates a complete set of demo d
 ## What It Does
 
 The app creates demo data across multiple business domains:
+
+### Demo Data Modules
+
+| Module | Description | Data Created |
+|--------|-------------|--------------|
+| **Core** | Foundation data for fashion business | Setup data, master data, labels, and core entities |
+| **Consi** | Consignment management | Master data and transactional documents for consignment operations |
+| **Finance** | Financial setup and data | Setup data, master data, labels for financial operations |
+| **Inventory** | Stock and warehouse data | Setup data, items, labels for inventory management |
+| **Merchandise Management** | Fashion-specific item handling | Setup data, master data, labels for merchandise operations |
+| **Pricing** | Pricing structures | Price configurations and pricing rules |
+| **Purchase** | Procurement data | Vendor data, purchase documents, and procurement workflows |
+| **Sales** | Sales operations | Customer data, sales documents, and sales workflows |
+| **Warehouse** | Advanced warehouse operations | Warehouse setup, deficiency management, and warehouse documents |
 
 ### Data Types Generated
 
@@ -30,8 +46,8 @@ For each module, the app creates:
 
 Before installing the BE-terna Fashion Demo app, ensure you have:
 
-1. **Business Central Environment**: BC 27.0 or higher (Cloud)
-2. **BE-terna Fashion App**: Version 27.0.0.0 or higher must be installed
+1. **Business Central Environment**
+2. **BE-terna Fashion App**
 3. **Contoso Coffee Demo Datasets**: The app depends on:
    - Contoso Coffee Demo Dataset (Microsoft)
    - Contoso Coffee Demo Dataset (DE) (Microsoft)
@@ -62,6 +78,17 @@ The app provides flexible data creation:
 - **Selective Creation**: Choose specific modules to generate data for
 - **Full Suite**: Generate complete demo dataset across all modules
 
+## Technical Details
+
+### Architecture
+
+The app follows a modular architecture with:
+
+- **Interface-Based Design**: Each module implements `Fashion Demo Data Module` interface
+- **Phase-Based Creation**: Data created in logical phases (Setup → Master → Transactional → Historical)
+- **Module Independence**: Modules can be executed independently or as a complete suite
+- **Integration with Contoso**: Leverages Microsoft's Contoso Coffee demo framework
+
 ## Troubleshooting
 
 ### Common Issues
@@ -82,4 +109,3 @@ For developers working with this app:
 - Module implementations are in `/src/<ModuleName>/Start/` folders
 - Each module has separate codeunits for Setup, Master Data, and Transactional Data
 - Comprehensive documentation available in `/docs/` folder
-- To create your own demo data, read the `src/README.md` for detailed instructions on how to contribute and implement new demo data logic.
