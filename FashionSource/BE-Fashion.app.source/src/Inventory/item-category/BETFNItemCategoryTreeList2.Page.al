@@ -41,6 +41,14 @@ page 5407627 "BET FN Item CategoryTree List2"
                     trigger OnValidate()
                     begin
                         SearchActive_G := Search_G <> '';
+
+                        if SearchActive_G then begin
+                            SearchNext();
+                            if SearchFound_G then
+                                SetCurrentRecord();
+                        end else
+                            SearchFound_G := false;
+
                         CurrPage.Update(false);
                     end;
                 }
@@ -115,6 +123,9 @@ page 5407627 "BET FN Item CategoryTree List2"
                 trigger OnAction()
                 begin
                     SearchPrev();
+                    if SearchFound_G then
+                        SetCurrentRecord();
+                    CurrPage.Update(false);
                 end;
             }
             action(Next)
@@ -127,6 +138,9 @@ page 5407627 "BET FN Item CategoryTree List2"
                 trigger OnAction()
                 begin
                     SearchNext();
+                    if SearchFound_G then
+                        SetCurrentRecord();
+                    CurrPage.Update(false);
                 end;
             }
             action(Rebuilt)
@@ -141,9 +155,6 @@ page 5407627 "BET FN Item CategoryTree List2"
                     CurrPage.Update(false);
                 end;
             }
-        }
-        area(Navigation)
-        {
             group("Item Category Group")
             {
                 Caption = 'Item Category';
@@ -151,41 +162,42 @@ page 5407627 "BET FN Item CategoryTree List2"
                 {
                     Caption = 'Dimensions';
                     ToolTip = 'Dimensions.';
-                    Enabled = IsItemCatetory;
+                    Enabled = IsItemCategory;
                     Image = Dimensions;
                     RunObject = page "Default Dimensions";
-                    RunPageLink = "Table ID" = const(5722),
-                                  "No." = field(Code);
+                    RunPageLink = "Table ID" = const(Database::"Item Category"),
+                                  "No." = field("Parent Category");
                     Visible = false;
                 }
                 action("&Properties2")
                 {
-                    Caption = 'Properties';
-                    ToolTip = 'Properties.';
-                    Enabled = IsItemCatetory;
+                    Caption = 'Allowed Fashion Dimensions';
+                    ToolTip = 'Allowed Fashion Dimensions for items in this category';
+                    Enabled = IsItemCategory;
                     Image = DimensionSets;
                     RunObject = page "BET FN Fashion Default Dims";
-                    RunPageLink = "Table ID" = const(5722),
-                                  "No." = field(Code);
+                    RunPageLink = "Table ID" = const(Database::"Item Category"),
+                                  "No." = field("Parent Category");
                     RunPageView = sorting("Table ID", "No.", "Dimension Code");
+                    Visible = ManageFashionDimensionsOnItemCategory;
                 }
                 action("Size Runs2")
                 {
                     Caption = 'Size Runs';
                     ToolTip = 'Size Runs.';
-                    Enabled = IsItemCatetory;
+                    Enabled = IsItemCategory;
                     Image = ShowMatrix;
                     RunObject = page "BET FN Item Category Size Runs";
-                    RunPageLink = "Item Category Code" = field(Code);
+                    RunPageLink = "Item Category Code" = field("Parent Category");
                 }
                 action(Vendors2)
                 {
                     Caption = 'Vendors';
                     ToolTip = 'Vendors.';
-                    Enabled = IsItemCatetory;
+                    Enabled = IsItemCategory;
                     Image = Shipment;
                     RunObject = page "BET FN Item Category Vendor";
-                    RunPageLink = "Item Category Code" = field(Code);
+                    RunPageLink = "Item Category Code" = field("Parent Category");
                     RunPageView = sorting("Item Category Code", "Vendor No.");
                 }
             }
@@ -197,36 +209,37 @@ page 5407627 "BET FN Item CategoryTree List2"
                 {
                     Caption = 'NOS Correction Factor';
                     ToolTip = 'NOS Correction Factor';
-                    Enabled = IsItemCatetory;
+                    Enabled = IsItemCategory;
                     Image = ViewDetails;
                     RunObject = page "BET FN NOS Correction Factor";
-                    RunPageLink = Division = field(Code);
+                    RunPageLink = Division = field("BET FN Division"),
+                                  "Main Waregroup" = field("BET FN Main Waregroup"),
+                                  "Item Category Code" = field("Parent Category");
                     RunPageView = sorting(Division, "Main Waregroup", "Item Category Code", "Item No.");
                 }
                 action("NOS &Default Quantities")
                 {
                     Caption = 'NOS Default Quantities';
                     ToolTip = 'NOS Default Quantities';
-                    Enabled = IsItemCatetory;
+                    Enabled = IsItemCategory;
                     Image = ViewDescription;
                     RunObject = page "BET FN NOS Sales Ent To Rplnsh";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#47949 Pending removal - Not useful on item category (will be removed on version 30.4)';
+                    ObsoleteTag = '27.4';
+                    Visible = false;
                 }
             }
         }
         area(Promoted)
         {
-            group(Category_New)
-            {
-                Caption = 'New';
-
-                actionref(ShowCard_Promoted; ShowCard)
-                {
-                }
-            }
             group(Category_Process)
             {
                 Caption = 'Process';
 
+                actionref(ShowCard_Promoted; ShowCard)
+                {
+                }
                 actionref(Prev_Promoted; Prev)
                 {
                 }
@@ -236,11 +249,26 @@ page 5407627 "BET FN Item CategoryTree List2"
                 actionref(Rebuilt_Promoted; Rebuilt)
                 {
                 }
+                actionref("&Properties2_Promoted"; "&Properties2")
+                {
+                }
+                actionref("Size Runs2_Promoted"; "Size Runs2")
+                {
+                }
+                actionref(Vendors2_Promoted; Vendors2)
+                {
+                }
                 actionref("NOS &Correction Factor_Promoted"; "NOS &Correction Factor")
                 {
                 }
+#pragma warning disable AL0432
                 actionref("NOS &Default Quantities_Promoted"; "NOS &Default Quantities")
+#pragma warning restore AL0432
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#47949 Pending removal - Not useful on item category (will be removed on version 30.4)';
+                    ObsoleteTag = '27.4';
+                    Visible = false;
                 }
             }
         }
@@ -250,9 +278,9 @@ page 5407627 "BET FN Item CategoryTree List2"
     begin
         Description_G := Rec."Parent Category" + ' - ' + Rec.Description;
         StyleTxt := GetStyleText_FN();
-        IsItemCatetory := Rec.Indentation = 2;
+        IsItemCategory := IsItemCategoryNode();
 
-        if IsItemCatetory then
+        if IsItemCategory then
             CurrPage.ItemAttributesFactbox.Page.LoadCategoryAttributesData(Rec."Parent Category")
         else
             CurrPage.ItemAttributesFactbox.Page.LoadCategoryAttributesData('');
@@ -263,76 +291,52 @@ page 5407627 "BET FN Item CategoryTree List2"
         Description_G := Rec."Parent Category" + ' - ' + Rec.Description;
 
         StyleTxt := GetStyleText_FN();
-        IsItemCatetory := Rec.Indentation = 2;
+        IsItemCategory := IsItemCategoryNode();
     end;
 
     trigger OnOpenPage()
+    var
+        BETFNFashionDimensionMgt: Codeunit "BET FN Fashion Dimension Mgt.";
     begin
+        ManageFashionDimensionsOnItemCategory := BETFNFashionDimensionMgt.ManageFashionDimensionsOnItemCategory();
         BuiltTree();
     end;
 
     var
-        IsItemCatetory: Boolean;
+        IsItemCategory: Boolean;
         SearchActive_G: Boolean;
         CalledFromCode_G: Code[20];
         CalledFromIndent_G: Integer;
         Description_G: Text;
         Search_G: Text;
+        SearchFound_G: Boolean;
         StyleTxt: Text;
+        UseDivision_G: Boolean;
+        UseMainWaregroup_G: Boolean;
+        ManageFashionDimensionsOnItemCategory: Boolean;
 
     /// <summary>
     /// Creates Waregroup Tree
     /// </summary>
     local procedure BuiltTree()
     var
-        BETFNDivision: Record "BET FN Division";
         BETFNFashionSetup: Record "BET FN Fashion Setup";
-        BETFNMainWaregroup: Record "BET FN Main Waregroup";
-        ItemCategory: Record "Item Category";
         JumpToCode: Code[20];
-        Sort: Code[10];
+        PresentationOrder: Code[10];
     begin
         if not Rec.IsEmpty() then
             Rec.DeleteAll();
 
         BETFNFashionSetup.Get();
+        UseDivision_G := BETFNFashionSetup."Division used";
+        UseMainWaregroup_G := BETFNFashionSetup."Main Waregroups used";
 
-        BETFNDivision.Reset();
-        BETFNDivision.FindSet();
-        repeat
-            InsertNode(BETFNDivision.Code, BETFNDivision.Description, 0, Sort);
-            BETFNMainWaregroup.Reset();
-            BETFNMainWaregroup.SetCurrentKey(Division);
-            BETFNMainWaregroup.SetRange(Division, BETFNDivision.Code);
-            if (BETFNMainWaregroup.FindSet()) or
-               (not BETFNFashionSetup."Main Waregroups used")
-            then
-                repeat
-                    if BETFNFashionSetup."Main Waregroups used" then
-                        InsertNode(BETFNMainWaregroup.Code, BETFNMainWaregroup.Description, 1, Sort);
+        if UseDivision_G then
+            BuildTreeWithDivision(PresentationOrder)
+        else
+            BuildTreeWithoutDivision(PresentationOrder);
 
-                    ItemCategory.Reset();
-                    ItemCategory.SetCurrentKey("BET FN Division", "BET FN Main Waregroup");
-                    if BETFNFashionSetup."Main Waregroups used" then begin
-                        ItemCategory.SetRange("BET FN Division", BETFNMainWaregroup.Division);
-                        ItemCategory.SetRange("BET FN Main Waregroup", BETFNMainWaregroup.Code);
-                    end else
-                        ItemCategory.SetRange("BET FN Division", BETFNDivision.Code);
-
-                    if ItemCategory.FindSet() then
-                        repeat
-                            InsertNode(CopyStr(ItemCategory.Code, 1, 10), ItemCategory.Description, 2, Sort);
-                        until ItemCategory.Next() = 0;
-                until BETFNMainWaregroup.Next() = 0;
-        until BETFNDivision.Next() = 0;
-
-        if CalledFromCode_G <> '' then begin
-            Rec.Reset();
-            Rec.SetRange(Indentation, CalledFromIndent_G);
-            Rec.SetRange("Parent Category", CalledFromCode_G);
-            if Rec.FindFirst() then
-                JumpToCode := Rec.Code;
-        end;
+        JumpToCode := ResolveJumpToCode();
 
         Rec.Reset();
         Rec.SetCurrentKey("Presentation Order");
@@ -342,20 +346,104 @@ page 5407627 "BET FN Item CategoryTree List2"
             if Rec.FindFirst() then;
     end;
 
-    local procedure InsertNode(Code_P: Code[10]; Desc_P: Text; Indentation_P: Integer; var Sort_P: Code[10])
+    local procedure BuildTreeWithDivision(var PresentationOrder: Code[10])
+    var
+        BETFNDivision: Record "BET FN Division";
+        BETFNMainWaregroup: Record "BET FN Main Waregroup";
+        ItemCategory: Record "Item Category";
     begin
-        if Sort_P = '' then
-            Sort_P := '0001'
+        BETFNDivision.Reset();
+        BETFNDivision.FindSet();
+        repeat
+            InsertNode(BETFNDivision.Code, BETFNDivision.Description, 0, PresentationOrder);
+            if UseMainWaregroup_G then begin
+                BETFNMainWaregroup.Reset();
+                BETFNMainWaregroup.SetCurrentKey(Division);
+                BETFNMainWaregroup.SetRange(Division, BETFNDivision.Code);
+                if BETFNMainWaregroup.FindSet() then
+                    repeat
+                        InsertNode(BETFNMainWaregroup.Code, BETFNMainWaregroup.Description, 1, PresentationOrder);
+
+                        InitializeItemCategory(ItemCategory);
+                        ItemCategory.SetRange("BET FN Division", BETFNMainWaregroup.Division);
+                        ItemCategory.SetRange("BET FN Main Waregroup", BETFNMainWaregroup.Code);
+                        InsertItemCategoryNodes(ItemCategory, 2, PresentationOrder);
+                    until BETFNMainWaregroup.Next() = 0;
+            end else begin
+                InitializeItemCategory(ItemCategory);
+                ItemCategory.SetRange("BET FN Division", BETFNDivision.Code);
+                InsertItemCategoryNodes(ItemCategory, 2, PresentationOrder);
+            end;
+        until BETFNDivision.Next() = 0;
+    end;
+
+    local procedure BuildTreeWithoutDivision(var PresentationOrder: Code[10])
+    var
+        BETFNMainWaregroup: Record "BET FN Main Waregroup";
+        ItemCategory: Record "Item Category";
+    begin
+        if UseMainWaregroup_G then begin
+            BETFNMainWaregroup.Reset();
+            BETFNMainWaregroup.SetCurrentKey(Division);
+            if BETFNMainWaregroup.FindSet() then
+                repeat
+                    InsertNode(BETFNMainWaregroup.Code, BETFNMainWaregroup.Description, 0, PresentationOrder);
+
+                    InitializeItemCategory(ItemCategory);
+                    ItemCategory.SetRange("BET FN Main Waregroup", BETFNMainWaregroup.Code);
+                    InsertItemCategoryNodes(ItemCategory, 1, PresentationOrder);
+                until BETFNMainWaregroup.Next() = 0;
+        end else begin
+            InitializeItemCategory(ItemCategory);
+            InsertItemCategoryNodes(ItemCategory, 0, PresentationOrder);
+        end;
+    end;
+
+    local procedure InitializeItemCategory(var ItemCategory: Record "Item Category")
+    begin
+        ItemCategory.Reset();
+        if UseDivision_G and not UseMainWaregroup_G then
+            ItemCategory.SetCurrentKey("BET FN Division")
         else
-            Sort_P := IncStr(Sort_P);
+            if UseDivision_G and UseMainWaregroup_G then
+                ItemCategory.SetCurrentKey("BET FN Division", "BET FN Main Waregroup");
+    end;
+
+    local procedure InsertItemCategoryNodes(var ItemCategory: Record "Item Category"; Indentation_P: Integer; var PresentationOrder: Code[10])
+    begin
+        if ItemCategory.FindSet() then
+            repeat
+                InsertNode(ItemCategory.Code, ItemCategory.Description, Indentation_P, PresentationOrder);
+            until ItemCategory.Next() = 0;
+    end;
+
+    local procedure ResolveJumpToCode(): Code[20]
+    begin
+        if CalledFromCode_G = '' then
+            exit('');
+
+        Rec.Reset();
+        Rec.SetRange(Indentation, CalledFromIndent_G);
+        Rec.SetRange("Parent Category", CalledFromCode_G);
+        if Rec.FindFirst() then
+            exit(Rec.Code);
+
+        exit('');
+    end;
+
+    local procedure InsertNode(Code_P: Code[20]; Description_P: Text[100]; Indentation_P: Integer; var PresentationOrder: Code[10])
+    begin
+        if PresentationOrder = '' then
+            PresentationOrder := '0001'
+        else
+            PresentationOrder := IncStr(PresentationOrder);
 
         Rec.Init();
-        Rec.Code := Sort_P;
+        Rec.Code := PresentationOrder;
         Rec."Parent Category" := Code_P;
-        //"Parent Category" := Parent_P;
-        Rec.Description := CopyStr(Desc_P, 1, MaxStrLen(Rec.Description));
+        Rec.Description := Description_P;
         Rec.Indentation := Indentation_P;
-        Evaluate(Rec."Presentation Order", Sort_P);
+        Evaluate(Rec."Presentation Order", PresentationOrder);
         Rec.Insert();
     end;
 
@@ -380,23 +468,67 @@ page 5407627 "BET FN Item CategoryTree List2"
     end;
 
     local procedure ShowCard_FN()
+    begin
+        if OpenItemCategoryCard() then
+            exit;
+
+        if OpenDivisionCard() then
+            exit;
+
+        OpenMainWaregroupCard();
+    end;
+
+    local procedure OpenItemCategoryCard(): Boolean
     var
-        Division_LT: Record "BET FN Division";
-        MainWaregroup_LT: Record "BET FN Main Waregroup";
         ItemCategory_LT: Record "Item Category";
         PageManagement: Codeunit "Page Management";
     begin
-        case Rec.Indentation of
-            0:
-                if Division_LT.Get(Rec."Parent Category") then
-                    PageManagement.PageRun(Division_LT);
-            1:
-                if MainWaregroup_LT.Get(Rec."Parent Category") then
-                    PageManagement.PageRun(MainWaregroup_LT);
-            2:
-                if ItemCategory_LT.Get(Rec."Parent Category") then
-                    PageManagement.PageRun(ItemCategory_LT);
-        end;
+        if not IsItemCategoryNode() then
+            exit(false);
+
+        if ItemCategory_LT.Get(Rec."Parent Category") then
+            PageManagement.PageRun(ItemCategory_LT);
+
+        exit(true);
+    end;
+
+    local procedure OpenDivisionCard(): Boolean
+    var
+        Division_LT: Record "BET FN Division";
+        PageManagement: Codeunit "Page Management";
+    begin
+        if not (UseDivision_G and (Rec.Indentation = 0)) then
+            exit(false);
+
+        if Division_LT.Get(Rec."Parent Category") then
+            PageManagement.PageRun(Division_LT);
+
+        exit(true);
+    end;
+
+    local procedure OpenMainWaregroupCard()
+    var
+        MainWaregroup_LT: Record "BET FN Main Waregroup";
+        PageManagement: Codeunit "Page Management";
+    begin
+        if not ((UseDivision_G and UseMainWaregroup_G and (Rec.Indentation = 1)) or
+                ((not UseDivision_G) and UseMainWaregroup_G and (Rec.Indentation = 0)))
+        then
+            exit;
+
+        if MainWaregroup_LT.Get(Rec."Parent Category") then
+            PageManagement.PageRun(MainWaregroup_LT);
+    end;
+
+    local procedure IsItemCategoryNode(): Boolean
+    begin
+        if UseDivision_G then
+            exit(Rec.Indentation = 2);
+
+        if UseMainWaregroup_G then
+            exit(Rec.Indentation = 1);
+
+        exit(Rec.Indentation = 0);
     end;
 
     /// <summary>
@@ -427,19 +559,49 @@ page 5407627 "BET FN Item CategoryTree List2"
         Found_L: Boolean;
         Curr_L: Code[20];
     begin
+        Rec.SetCurrentKey("Presentation Order");
         Curr_L := Rec.Code;
         repeat
             if Rec.Next() = 0 then
                 Rec.FindFirst();
             Found_L := CompareSearchString();
         until (Curr_L = Rec.Code) or Found_L;
+
+        SearchFound_G := Found_L;
+        if not SearchFound_G then
+            Rec.Get(Curr_L);
     end;
+
+    // local procedure SearchFirst()
+    // var
+    //     Found_L: Boolean;
+    //     Curr_L: Code[20];
+    // begin
+    //     Rec.SetCurrentKey("Presentation Order");
+    //     Curr_L := Rec.Code;
+    //     SearchFound_G := false;
+
+    //     if not Rec.FindFirst() then
+    //         exit;
+
+    //     repeat
+    //         Found_L := CompareSearchString();
+    //         if Found_L then begin
+    //             SearchFound_G := true;
+    //             exit;
+    //         end;
+    //     until Rec.Next() = 0;
+
+    //     if Curr_L <> '' then
+    //         Rec.Get(Curr_L);
+    // end;
 
     local procedure SearchPrev()
     var
         Found_L: Boolean;
         Curr_L: Code[20];
     begin
+        Rec.SetCurrentKey("Presentation Order");
         Curr_L := Rec.Code;
         repeat
             if Rec.Next(-1) = 0 then
@@ -452,11 +614,23 @@ page 5407627 "BET FN Item CategoryTree List2"
             while Rec.Code <> Curr_L do
                 Rec.Next();
         end;
+
+        SearchFound_G := Found_L;
+        if not SearchFound_G then
+            Rec.Get(Curr_L);
+    end;
+
+    local procedure SetCurrentRecord()
+    begin
+        CurrPage.SetRecord(Rec);
     end;
 
     local procedure CompareSearchString(): Boolean
+    var
+        Description_L: Text;
     begin
-        exit(StrPos(UpperCase(Rec.Description), UpperCase(Search_G)) <> 0);
+        Description_L := Rec."Parent Category" + ' - ' + Rec.Description;
+        exit(StrPos(UpperCase(Description_L), UpperCase(Search_G)) <> 0);
     end;
 }
 

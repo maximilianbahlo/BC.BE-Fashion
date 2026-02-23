@@ -125,6 +125,10 @@ pageextension 5407708 "BET FN Item Categories Ext" extends "Item Categories"
                         RunObject = page "BET FN NOS Sales Ent To Rplnsh";
                         // RunPageLink = "Entry No." = FIELD(Code);
                         // RunPageView = SORTING("Entry No.", "Item Ledger Entry No.");
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#47949 Pending removal - Not useful on item category (will be removed on version 30.4)';
+                        ObsoleteTag = '27.4';
+                        Visible = false;
                     }
                 }
             }
@@ -146,8 +150,14 @@ pageextension 5407708 "BET FN Item Categories Ext" extends "Item Categories"
             actionref("BET FN NOS &Correction Factor_Promoted"; "BET FN NOS &Correction Factor")
             {
             }
+#pragma warning disable AL0432
             actionref("BET FN NOS &Default Quantities_Promoted"; "BET FN NOS &Default Quantities")
+#pragma warning restore AL0432
             {
+                ObsoleteState = Pending;
+                ObsoleteReason = '#47949 Pending removal - Not useful on item category (will be removed on version 30.4)';
+                ObsoleteTag = '27.4';
+                Visible = false;
             }
             actionref("BET FN &Fashion Default Dimension_Promoted"; "BET FN &Properties")
             {
