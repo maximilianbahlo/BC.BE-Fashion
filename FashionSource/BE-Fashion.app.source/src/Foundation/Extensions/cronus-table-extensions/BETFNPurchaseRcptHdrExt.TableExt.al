@@ -374,7 +374,11 @@ tableextension 5232566 "BET FN Purchase Rcpt Hdr Ext" extends "Purch. Rcpt. Head
             DataClassification = CustomerContent;
             Caption = 'Agency Country Region Code';
         }
-        field(5407720; "BET FN Factory Name"; Text[50])
+#pragma warning disable AS0138
+#pragma warning disable AS0086
+        field(5407720; "BET FN Factory Name"; Text[100])
+#pragma warning restore AS0086
+#pragma warning restore AS0138
         {
             DataClassification = CustomerContent;
             Caption = 'Factory Name';
