@@ -155,15 +155,6 @@ codeunit 5407796 "BET FN C90PurchPostEH"
         PurchPostFunctions_LC.CheckPurchaseType(PurchHeader);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", OnBeforeDeleteAfterPosting, '', false, false)]
-    local procedure OnBeforeDeleteAfterPosting_FN(var PurchaseHeader: Record "Purchase Header"; var PurchInvHeader: Record "Purch. Inv. Header"; var PurchCrMemoHdr: Record "Purch. Cr. Memo Hdr."; var SkipDelete: Boolean; CommitIsSupressed: Boolean)
-    var
-        PurchPostFunctions_LC: Codeunit "BET FN Purchase Posting Funcs";
-    begin
-        // [cronus-object-functions] Archivieren von Einkaufsbestellung/Einkaufsreklamation beim Löschen der Belege.
-        PurchPostFunctions_LC.ArchivePurchaseDocumentOnDelete(PurchaseHeader, SkipDelete);
-    end;
-
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", OnBeforePurchInvLineInsert, '', false, false)]
     local procedure OnBeforePurchInvLineInsert_FN(var PurchInvLine: Record "Purch. Inv. Line"; var PurchInvHeader: Record "Purch. Inv. Header"; var PurchaseLine: Record "Purchase Line"; CommitIsSupressed: Boolean)
     var

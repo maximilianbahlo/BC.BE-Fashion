@@ -91,6 +91,7 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
     /// <param name="PurchaseHeader_PT">Record "Purchase Header".</param>
     /// <param name="SkipDelete_P">Boolean.</param>
 #pragma warning disable AA0150
+    [Obsolete('#47389 Pending removal - MS standard already handles archiving (will be removed in version 30.3)', '27.3')]
     procedure ArchivePurchaseDocumentOnDelete(PurchaseHeader_PT: Record "Purchase Header"; var SkipDelete_P: Boolean)
 #pragma warning restore AA0150
     var
@@ -103,7 +104,9 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
         then
             ArchiveManagement_LC.StorePurchDocument(PurchaseHeader_PT, false);
 
+#pragma warning disable AL0432
         OnAfterStorePurchDocument(PurchaseHeader_PT);
+#pragma warning restore AL0432
     end;
 
     /// <summary>
@@ -689,6 +692,7 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
     begin
     end;
 
+    [Obsolete('#47389 Pending removal - MS standard already handles archiving. This Event will not be raised anymore. (will be removed in version 30.3)', '27.3')]
     [IntegrationEvent(false, false)]
     local procedure OnAfterStorePurchDocument(var PurchaseHeader: Record "Purchase Header")
     begin
