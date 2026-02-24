@@ -6,7 +6,9 @@
 codeunit 5407668 "BET FN MDE Put Away Mgt"
 {
     Access = Public;
-    Permissions = tabledata "Warehouse Employee" = r;
+    Permissions = tabledata "Warehouse Employee" = r,
+                  tabledata Location = r,
+                  tabledata "Warehouse Activity Header" = r;
 
     var
         BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
@@ -71,6 +73,7 @@ codeunit 5407668 "BET FN MDE Put Away Mgt"
     /// <returns>true, if location selected, false if no location selected</returns>
     procedure ScanLocation(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; Value: Text; var ErrorText: Text): Boolean
     var
+        Location: Record Location;
         WarehouseEmployee: Record "Warehouse Employee";
     begin
         if not BETFNMDEGeneralMgt.LookupWarehouseEmpoyee(WarehouseEmployee, Value) then begin
@@ -79,6 +82,15 @@ codeunit 5407668 "BET FN MDE Put Away Mgt"
         end;
 
         TempBETFNMDEProcess."Location Code" := WarehouseEmployee."Location Code";
+
+        // Check if Put-away Worksheet is not used, then show put-away document selection
+        if not Location.Get(WarehouseEmployee."Location Code") then
+            exit(true);
+
+        if not Location."Use Put-away Worksheet" then
+            if not LookUpPutAwayHeader(TempBETFNMDEProcess, ErrorText) then
+                exit(false);
+
         InitMDEProcessForPutAwayFromReceipt(TempBETFNMDEProcess);
         exit(true);
     end;
@@ -139,5 +151,41 @@ codeunit 5407668 "BET FN MDE Put Away Mgt"
     end;
 
     #endregion Get Captions
+
+    #region Put-Away Document Selection
+
+    /// <summary>
+    /// Displays a list of available put-away documents for the location and allows selection.
+    /// </summary>
+    /// <param name="TempBETFNMDEProcess">MDE Buffer Table</param>
+    /// <param name="ErrorText">Error Text</param>
+    /// <returns>true if a document was selected, false if cancelled or no documents available</returns>
+    local procedure LookUpPutAwayHeader(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; var ErrorText: Text): Boolean
+    var
+        WarehouseActivityHeader: Record "Warehouse Activity Header";
+        BETFNMDEWarehouseActivLt: Page "BET FN MDE Warehouse Activ Lt";
+        NoPutAwayDocFoundErr: Label 'No put-away documents found for location %1.', Comment = '%1 = Location Code';
+    begin
+        WarehouseActivityHeader.SetRange(Type, WarehouseActivityHeader.Type::"Put-away");
+        WarehouseActivityHeader.SetRange("Location Code", TempBETFNMDEProcess."Location Code");
+
+        if not WarehouseActivityHeader.FindFirst() then begin
+            ErrorText := StrSubstNo(NoPutAwayDocFoundErr, TempBETFNMDEProcess."Location Code");
+            exit(false);
+        end;
+
+        BETFNMDEWarehouseActivLt.SetTableView(WarehouseActivityHeader);
+        BETFNMDEWarehouseActivLt.LookupMode(true);
+
+        if BETFNMDEWarehouseActivLt.RunModal() = Action::LookupOK then begin
+            BETFNMDEWarehouseActivLt.GetRecord(WarehouseActivityHeader);
+            TempBETFNMDEProcess."Source Document No." := WarehouseActivityHeader."No.";
+            exit(true);
+        end;
+
+        exit(false);
+    end;
+
+    #endregion Put-Away Document Selection
 }
 

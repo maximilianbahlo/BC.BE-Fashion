@@ -951,10 +951,14 @@ codeunit 5407666 "BET FN MDE General Mgt"
     /// <param name="BinContent"></param>
     /// <returns>the available quantity of a bin content</returns>
     procedure GetAvailabilityBinContent(BinContent: Record "Bin Content"): Decimal
+    var
+        Location: Record Location;
     begin
         BinContent.CalcFields(Quantity);
         BinContent.CalcFields("Pick Qty.");
-
+        if Location.Get(BinContent."Location Code") then
+            if not Location."Use Put-away Worksheet" then
+                BinContent."Pick Qty." := 0;
         exit(BinContent.Quantity - BinContent."Pick Qty.");
     end;
 

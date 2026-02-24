@@ -170,7 +170,6 @@ page 5407676 "BET FN MDE Put Away"
 
     var
         TempBETFNMDEProcess: Record "BET FN MDE Process" temporary;
-        WarehouseEmployee: Record "Warehouse Employee";
         BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
         BETFNMDEPutAwayMgt: Codeunit "BET FN MDE Put Away Mgt";
         DeactivateScan: Boolean;
@@ -190,16 +189,16 @@ page 5407676 "BET FN MDE Put Away"
     /// </summary>
     local procedure ValidateButton()
     var
-        Value: Text;
+        ErrorText: Text;
     begin
         // bei deaktiviertem Scanner kein Event
         if DeactivateScan then
             exit;
 
-        if BETFNMDEGeneralMgt.LookupWarehouseEmpoyee(WarehouseEmployee, Value) then begin
-            TempBETFNMDEProcess."Location Code" := WarehouseEmployee."Location Code";
-            BETFNMDEPutAwayMgt.InitMDEProcessForPutAwayFromReceipt(TempBETFNMDEProcess);
-        end;
+        if not BETFNMDEPutAwayMgt.ScanLocation(TempBETFNMDEProcess, '', ErrorText) then
+            PlaySound(Enum::"BET ADD AudioType"::ErrorScan, ErrorText)
+        else
+            PlaySound(Enum::"BET ADD AudioType"::Success, '');
         UpdateXpansionControlls();
     end;
 
