@@ -5081,8 +5081,10 @@ codeunit 5079202 "BET FN Matrix Mgt"
                 MatrixBuffer_PT.Get(CurrentMatrixBuffer_LT."Entry No.");
             end;
 
-        if HasChanged_L then
+        if HasChanged_L then begin
             RecRefQuantity_LTR.Modify();
+            MatrixBuffer_PT := RecRefQuantity_LTR;
+        end;
     end;
 
     local procedure GetLocationFilter(LocationCode_P: Code[10]; var LocationFilter_P: Text)
