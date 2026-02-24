@@ -182,18 +182,27 @@ tableextension 5232573 "BET FN Warehouse Activ Ln Ext" extends "Warehouse Activi
             DataClassification = CustomerContent;
             Caption = 'Create from user';
             ToolTip = 'Specifies the creating user.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#47981 Pending removal - use SystemCreatedBy (will be removed on version 30.4)';
+            ObsoleteTag = '27.4';
         }
         field(5232657; "BET FN Create Date"; Date)
         {
             DataClassification = CustomerContent;
             Caption = 'Create Date';
             ToolTip = 'Specifies the creation date.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#47981 Pending removal - use SystemCreatedAt (will be removed on version 30.4)';
+            ObsoleteTag = '27.4';
         }
         field(5232658; "BET FN Create Time"; Time)
         {
             DataClassification = CustomerContent;
             Caption = 'Create Time';
             ToolTip = 'Specifies the creation time.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#47981 Pending removal - use SystemCreatedAt (will be removed on version 30.4)';
+            ObsoleteTag = '27.4';
         }
         field(5232659; "BET FN Process Type"; Option)
         {

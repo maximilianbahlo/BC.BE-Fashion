@@ -67,24 +67,47 @@ pageextension 5079232 "BET FN Warehouse Mvmt Subp Ext" extends "Warehouse Moveme
 
         addafter(Cubage)
         {
+            field("BET FN SystemCreatedBy"; Rec.SystemCreatedBy)
+            {
+                ApplicationArea = All;
+                ToolTip = 'Specifies the user who created the record.';
+                Editable = false;
+                Visible = false;
+            }
+            field("BET FN SystemCreatedAt"; Rec.SystemCreatedAt)
+            {
+                ApplicationArea = All;
+                ToolTip = 'Specifies the date and time when the record was created.';
+                Editable = false;
+                Visible = false;
+            }
+
             field("BET FN Create From User"; Rec."BET FN Create From User")
             {
                 ApplicationArea = All;
                 Editable = false;
                 Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#47981 Pending removal - use SystemCreatedBy (will be removed on version 30.4)';
+                ObsoleteTag = '27.4';
             }
             field("BET FN Create Date"; Rec."BET FN Create Date")
             {
                 ApplicationArea = All;
                 Editable = false;
                 Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#47981 Pending removal - use SystemCreatedAt (will be removed on version 30.4)';
+                ObsoleteTag = '27.4';
             }
             field("BET FN Create Time"; Rec."BET FN Create Time")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the creation date.';
                 Editable = false;
                 Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#47981 Pending removal - use SystemCreatedAt (will be removed on version 30.4)';
+                ObsoleteTag = '27.4';
             }
         }
     }

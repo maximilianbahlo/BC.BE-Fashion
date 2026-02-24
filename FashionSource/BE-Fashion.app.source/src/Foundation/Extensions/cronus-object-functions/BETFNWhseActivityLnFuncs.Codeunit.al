@@ -54,9 +54,11 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
         WarehouseActivityLine."BET FN Size Run" := PostedWhseReceiptLine."BET FN Size Run";
         WarehouseActivityLine."BET FN Size" := PostedWhseReceiptLine."BET FN Size";
         WarehouseActivityLine."BET FN GTIN Code" := PostedWhseReceiptLine."BET FN GTIN Code";
+#pragma warning disable AL0432
         WarehouseActivityLine."BET FN Create From User" := BETFNHelpersGeneral.ReturnUserId();
         WarehouseActivityLine."BET FN Create Date" := WorkDate();
         WarehouseActivityLine."BET FN Create Time" := Time();
+#pragma warning restore AL0432
         WarehouseActivityLine."BET FN Process Type" := WarehouseActivityLine."BET FN Process Type"::Stacking;
     end;
 
@@ -84,9 +86,11 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
                 TempWarehouseActivityLine_PT."Bin Type Code" := Zone_LT."Bin Type Code";
             end;
 
+#pragma warning disable AL0432
         TempWarehouseActivityLine_PT."BET FN Create Date" := WorkDate();
         TempWarehouseActivityLine_PT."BET FN Create Time" := Time();
         TempWarehouseActivityLine_PT."BET FN Create From User" := BETFNHelpersGeneral.ReturnUserId();
+#pragma warning restore AL0432
     end;
 
     /// <summary>
