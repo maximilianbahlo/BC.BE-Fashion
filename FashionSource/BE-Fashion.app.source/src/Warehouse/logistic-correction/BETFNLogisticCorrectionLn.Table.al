@@ -66,6 +66,9 @@ table 5407654 "BET FN Logistic Correction Ln"
                     "Item Description" := '';
                 end;
 
+                GetHeader();
+                InitHeaderDefaults(LogisticCorrectionHeader_GT);
+
                 if "Item No." <> '' then begin
                     Item_LT.Get("Item No.");
                     "Item No. 2" := Item_LT."No. 2";
@@ -429,11 +432,19 @@ table 5407654 "BET FN Logistic Correction Ln"
         LogisticCorrectionHeader_GT.TestField("Gen. Bus. Posting Group");
         LogisticCorrectionHeader_GT.TestField("Location Code");
 
-        "Entry Type" := LogisticCorrectionHeader_GT."Entry Type";
-        "Location Code" := LogisticCorrectionHeader_GT."Location Code";
-        "Reason Code" := LogisticCorrectionHeader_GT."Reason Code";
-        "Gen. Bus. Posting Group" := LogisticCorrectionHeader_GT."Gen. Bus. Posting Group";
-        "Posting Date" := LogisticCorrectionHeader_GT."Posting Date";
+        if "Location Code" = '' then begin
+            "Location Code" := LogisticCorrectionHeader_GT."Location Code";
+
+            if "Item No." <> '' then
+                CreateDim(Database::Item, "Item No.",
+                          Database::Location, "Location Code");
+        end;
+        if "Reason Code" = '' then
+            "Reason Code" := LogisticCorrectionHeader_GT."Reason Code";
+        if "Gen. Bus. Posting Group" = '' then
+            "Gen. Bus. Posting Group" := LogisticCorrectionHeader_GT."Gen. Bus. Posting Group";
+        if "Posting Date" = 0D then
+            "Posting Date" := LogisticCorrectionHeader_GT."Posting Date";
     end;
 
     var
@@ -442,6 +453,19 @@ table 5407654 "BET FN Logistic Correction Ln"
     local procedure GetHeader()
     begin
         LogisticCorrectionHeader_GT.Get("Document No.");
+    end;
+
+    local procedure InitHeaderDefaults(LogisticCorrectionHeader: Record "BET FN Logistic Correction Hdr")
+    begin
+        GetHeader();
+
+        LogisticCorrectionHeader_GT.TestField("Gen. Bus. Posting Group");
+        LogisticCorrectionHeader_GT.TestField("Location Code");
+
+        "Location Code" := LogisticCorrectionHeader."Location Code";
+        "Reason Code" := LogisticCorrectionHeader."Reason Code";
+        "Gen. Bus. Posting Group" := LogisticCorrectionHeader."Gen. Bus. Posting Group";
+        "Posting Date" := LogisticCorrectionHeader."Posting Date";
     end;
 
     local procedure VerifyFashionAttributes(var LogisticCorrectionLine_PT: Record "BET FN Logistic Correction Ln"; CalledByFieldNo_P: Integer)
