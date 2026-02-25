@@ -7,15 +7,15 @@ permissionset 5079401 "IVA - Edit"
     Caption = 'FN Inventory Valuation, Edit';
     IncludedPermissionSets = "IVA - View";
     Permissions =
-        tabledata "BET FN Inventory Val. Header" = Rimd,
-        tabledata "BET FN Inventory Val. Line" = Rimd,
-        tabledata "BET FN Inventory Val. Level" = Rimd,
-        tabledata "BET FN Inventory Val. Ind. Lev" = Rimd,
-        tabledata "BET FN Stock Depr Age Group" = Rimd,
-        tabledata "BET FN Stocktaking Depr" = Rimd,
-        tabledata "BET FN Stock Depr Div" = Rimd,
-        tabledata "BET FN Stock Depr Div Prd" = Rimd,
-        tabledata "BET FN Stock Depr Item Cat" = Rimd,
-        tabledata "BET FN Stock Depr Item Cat Prd" = Rimd,
-        tabledata "BET FN Stocktaking Depr Invt" = Rimd;
+        tabledata "BET FN Inventory Val. Header" = RIMD,
+        tabledata "BET FN Inventory Val. Line" = RIMD,
+        tabledata "BET FN Inventory Val. Level" = RIMD,
+        tabledata "BET FN Inventory Val. Ind. Lev" = RIMD,
+        tabledata "BET FN Stock Depr Age Group" = RIMD,
+        tabledata "BET FN Stocktaking Depr" = RIMD,
+        tabledata "BET FN Stock Depr Div" = RIMD,
+        tabledata "BET FN Stock Depr Div Prd" = RIMD,
+        tabledata "BET FN Stock Depr Item Cat" = RIMD,
+        tabledata "BET FN Stock Depr Item Cat Prd" = RIMD,
+        tabledata "BET FN Stocktaking Depr Invt" = RIMD;
 }

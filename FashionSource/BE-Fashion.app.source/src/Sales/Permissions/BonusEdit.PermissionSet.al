@@ -7,7 +7,7 @@ permissionset 5079446 "Bonus - Edit"
     Caption = 'FN Sales Bonus, Edit';
     IncludedPermissionSets = "Bonus - View";
     Permissions =
-        tabledata "BET FN Sales Bonus" = imd,
-        tabledata "BET FN Sales Bonus Item" = imd,
+        tabledata "BET FN Sales Bonus" = IMD,
+        tabledata "BET FN Sales Bonus Item" = IMD,
         tabledata "BET FN Sales Bonus Entry" = im;
 }

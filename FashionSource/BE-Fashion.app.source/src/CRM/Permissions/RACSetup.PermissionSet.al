@@ -6,5 +6,5 @@ permissionset 5079301 "RAC - Setup"
     Access = Public;
     Caption = 'FN Retail Action, Setup';
     Permissions =
-        tabledata "BET FN Fashion Setup" = Rimd;
+        tabledata "BET FN Fashion Setup" = RIMd;
 }

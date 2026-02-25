@@ -7,8 +7,8 @@ permissionset 5079440 "MDA-Sales - Edit"
     Caption = 'FN Master Data Sales, Edit';
     IncludedPermissionSets = "MDA-Sales - View";
     Permissions =
-        tabledata "BET FN Agent" = Rimd,
-        tabledata "BET FN Agents Assigned" = Rimd,
-        tabledata "BET FN Value Added Serv. Ass." = Rimd,
-        tabledata "BET FN Ring" = Rimd;
+        tabledata "BET FN Agent" = RIMD,
+        tabledata "BET FN Agents Assigned" = RIMD,
+        tabledata "BET FN Value Added Serv. Ass." = RIMD,
+        tabledata "BET FN Ring" = RIMD;
 }

@@ -6,9 +6,9 @@ permissionset 5079411 "MPD - Setup"
     Access = Public;
     Caption = 'FN Admeasurement, Setup';
     Permissions =
-        tabledata "BET FN PDM Setup" = Rimd,
-        tabledata "BET FN Admeasurement Template" = Rimd,
-        tabledata "BET FN Admeasurement Tmplt Ln" = Rimd,
-        tabledata "BET FN Admeasurement Col Tmplt" = Rimd,
-        tabledata "BET FN Admeas Col Tmplt Ln" = Rimd;
+        tabledata "BET FN PDM Setup" = RIMd,
+        tabledata "BET FN Admeasurement Template" = RIMD,
+        tabledata "BET FN Admeasurement Tmplt Ln" = RIMD,
+        tabledata "BET FN Admeasurement Col Tmplt" = RIMD,
+        tabledata "BET FN Admeas Col Tmplt Ln" = RIMD;
 }

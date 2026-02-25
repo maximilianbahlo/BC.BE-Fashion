@@ -6,6 +6,6 @@ permissionset 5079480 "WST - Setup"
     Access = Public;
     Caption = 'FN Whse. Shipment, Setup';
     Permissions =
-        tabledata "BET FN Fashion Setup" = Rimd,
-        tabledata "BET FN BE Warehouse Setup" = Rimd;
+        tabledata "BET FN Fashion Setup" = RIMd,
+        tabledata "BET FN BE Warehouse Setup" = RIMd;
 }

@@ -7,7 +7,7 @@ permissionset 5079309 "EIO - Edit"
     Caption = 'BE-terna Fashion IN ORDERS, Edit';
     IncludedPermissionSets = "EIO - View";
     Permissions =
-        tabledata "BET FN EDI Partner IN Ord Typ" = Rimd,
+        tabledata "BET FN EDI Partner IN Ord Typ" = RIMD,
         tabledata "BET FN IN ORDERS Header" = Rimd,
         tabledata "BET FN IN Orders Line" = Rimd,
         tabledata "BET FN IN ORDERS Header Arch" = Rimd,

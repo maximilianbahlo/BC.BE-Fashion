@@ -7,8 +7,8 @@ permissionset 5079491 "QAG - Edit"
     Caption = 'FN Quality Check, Edit';
     IncludedPermissionSets = "QAG - View";
     Permissions =
-        tabledata "BET FN Quality Check Cmt Ln" = Rimd,
-        tabledata "BET FN Quality Check Header" = Rimd,
-        tabledata "BET FN Quality Check Line" = Rimd,
-        tabledata "BET FN Quality Check Line Crit" = Rimd;
+        tabledata "BET FN Quality Check Cmt Ln" = RIMD,
+        tabledata "BET FN Quality Check Header" = RiMd,
+        tabledata "BET FN Quality Check Line" = RIMd,
+        tabledata "BET FN Quality Check Line Crit" = RiMd;
 }

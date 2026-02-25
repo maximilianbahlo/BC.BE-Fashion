@@ -7,5 +7,5 @@ permissionset 5079476 "WRB - Edit"
     Caption = 'FN Receipt Book, Edit';
     IncludedPermissionSets = "WRB - View";
     Permissions =
-        tabledata "BET FN Receipt Book" = Rimd;
+        tabledata "BET FN Receipt Book" = RIMD;
 }

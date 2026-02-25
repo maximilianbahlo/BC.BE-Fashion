@@ -6,5 +6,5 @@ permissionset 5079304 "MAI - Setup"
     Access = Public;
     Caption = 'FN Mailing, Setup';
     Permissions =
-        tabledata "BET FN Type Of Send Document" = Rimd;
+        tabledata "BET FN Type Of Send Document" = RIMD;
 }

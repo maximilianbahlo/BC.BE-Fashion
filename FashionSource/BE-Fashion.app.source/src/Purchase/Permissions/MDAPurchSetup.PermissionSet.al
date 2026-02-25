@@ -6,5 +6,5 @@ permissionset 5079435 "MDA-Purch - Setup"
     Access = Public;
     Caption = 'FN Master Data Purchase, Setup';
     Permissions =
-        tabledata "BET FN Fashion Setup" = Rimd;
+        tabledata "BET FN Fashion Setup" = RIMd;
 }

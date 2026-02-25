@@ -7,8 +7,8 @@ permissionset 5079488 "LPT - Edit"
     Caption = 'FN Label Print, Edit';
     IncludedPermissionSets = "LPT - View";
     Permissions =
-        tabledata "BET FN Label Print Job Header" = Rimd,
-        tabledata "BET FN Label Print Job Line" = Rimd,
-        tabledata "BET FN Label Print Job Trkg Ln" = Rimd,
-        tabledata "BET FN Label Prt Job Item Fltr" = Rimd;
+        tabledata "BET FN Label Print Job Header" = RIMD,
+        tabledata "BET FN Label Print Job Line" = RIMD,
+        tabledata "BET FN Label Print Job Trkg Ln" = RIMD,
+        tabledata "BET FN Label Prt Job Item Fltr" = RIMD;
 }

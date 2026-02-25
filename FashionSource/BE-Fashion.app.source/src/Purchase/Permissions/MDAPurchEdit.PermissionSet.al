@@ -7,9 +7,9 @@ permissionset 5079434 "MDA-Purch - Edit"
     Caption = 'FN Master Data Purchase, Edit';
     IncludedPermissionSets = "MDA-Purch - View";
     Permissions =
-        tabledata "BET FN Vendor Colour" = Rimd,
-        tabledata "BET FN Vendor Oversizes" = Rimd,
-        tabledata "BET FN Supplier Condition" = Rimd,
-        tabledata "BET FN Agencies Assigned" = Rimd,
-        tabledata "BET FN Factories Assigned" = Rimd;
+        tabledata "BET FN Vendor Colour" = RIMD,
+        tabledata "BET FN Vendor Oversizes" = RIMD,
+        tabledata "BET FN Supplier Condition" = RIMD,
+        tabledata "BET FN Agencies Assigned" = RIMD,
+        tabledata "BET FN Factories Assigned" = RIMD;
 }

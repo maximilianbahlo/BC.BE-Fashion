@@ -7,5 +7,5 @@ permissionset 5079386 "PBP - Edit"
     Caption = 'FN Pullback Store, Edit';
     IncludedPermissionSets = "PBP - View";
     Permissions =
-        tabledata "BET FN Pull Back Scan Request" = Rm;
+        tabledata "BET FN Pull Back Scan Request" = RM;
 }

@@ -6,5 +6,5 @@ permissionset 5079483 "FRD - Setup"
     Access = Public;
     Caption = 'FN Freight Document, Setup';
     Permissions =
-        tabledata "BET FN Fashion Setup" = Rimd;
+        tabledata "BET FN Fashion Setup" = RIMd;
 }

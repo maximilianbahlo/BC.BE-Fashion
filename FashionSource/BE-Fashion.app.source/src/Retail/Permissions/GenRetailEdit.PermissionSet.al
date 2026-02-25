@@ -7,5 +7,5 @@ permissionset 5079237 "Gen-Retail - Edit"
     Caption = 'FN General Retail, Edit';
     IncludedPermissionSets = "Gen-Retail - View";
     Permissions =
-        tabledata "BET FN Sales Area Mgt Cue" = Rimd;
+        tabledata "BET FN Sales Area Mgt Cue" = RIMD;
 }

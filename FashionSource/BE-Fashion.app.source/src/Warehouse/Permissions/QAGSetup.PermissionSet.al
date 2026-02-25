@@ -6,9 +6,9 @@ permissionset 5079492 "QAG - Setup"
     Access = Public;
     Caption = 'FN Quality Check, Setup';
     Permissions =
-        tabledata "BET FN Quality Check Setup" = Rimd,
-        tabledata "BET FN Quality Check Criteria" = Rimd,
-        tabledata "BET FN Quality Check Rating" = Rimd,
-        tabledata "BET FN Quality Check Type" = Rimd,
-        tabledata "BET FN Quality Check Type Crit" = Rimd;
+        tabledata "BET FN Quality Check Setup" = RIMD,
+        tabledata "BET FN Quality Check Criteria" = RIMD,
+        tabledata "BET FN Quality Check Rating" = RIMD,
+        tabledata "BET FN Quality Check Type" = RIMD,
+        tabledata "BET FN Quality Check Type Crit" = RIMD;
 }

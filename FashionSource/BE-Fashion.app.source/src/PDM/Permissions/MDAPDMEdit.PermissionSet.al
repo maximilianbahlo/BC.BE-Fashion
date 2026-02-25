@@ -11,26 +11,26 @@ permissionset 5079415 "MDA-PDM - Edit"
                             "Process Chain Edit";
 
     Permissions =
-        tabledata "BET FN PDM Cue" = Rimd,
-        tabledata "BET FN Colour Position" = Rimd,
-        tabledata "BET FN Colour Position Text" = Rimd,
-        tabledata "BET FN Colour Position Matrix" = Rimd,
-        tabledata "BET FN Colour Position Mtx Txt" = Rimd,
-        tabledata "BET FN Washing Labels Assigned" = Rimd,
-        tabledata "BET FN Accessory" = Rimd,
-        tabledata "BET FN Accessory Class" = Rimd,
-        tabledata "BET FN Fibre" = Rimd,
-        tabledata "BET FN Ingredient Content" = Rimd,
-        tabledata "BET FN Ingredient Content Line" = Rimd,
-        tabledata "BET FN Material" = Rimd,
-        tabledata "BET FN Material Classification" = Rimd,
-        tabledata "BET FN Material Description" = Rimd,
-        tabledata "BET FN Material Producer" = Rimd,
-        tabledata "BET FN Material Season Colours" = Rimd,
+        tabledata "BET FN PDM Cue" = RIMD,
+        tabledata "BET FN Colour Position" = RIMD,
+        tabledata "BET FN Colour Position Text" = RIMD,
+        tabledata "BET FN Colour Position Matrix" = RIMD,
+        tabledata "BET FN Colour Position Mtx Txt" = RIMD,
+        tabledata "BET FN Washing Labels Assigned" = RIMD,
+        tabledata "BET FN Accessory" = RIMD,
+        tabledata "BET FN Accessory Class" = RIMD,
+        tabledata "BET FN Fibre" = RIMD,
+        tabledata "BET FN Ingredient Content" = RIMD,
+        tabledata "BET FN Ingredient Content Line" = RIMD,
+        tabledata "BET FN Material" = RIMD,
+        tabledata "BET FN Material Classification" = RIMD,
+        tabledata "BET FN Material Description" = RIMD,
+        tabledata "BET FN Material Producer" = RIMD,
+        tabledata "BET FN Material Season Colours" = RIMD,
 #pragma warning disable AL0432
-        tabledata "BET FN Process Chain Header" = Rimd,
-        tabledata "BET FN Model Procedure Line" = Rimd,
-        tabledata "BET FN Model Status Mtx Items" = Rimd,
+        tabledata "BET FN Process Chain Header" = RIMD,
+        tabledata "BET FN Model Procedure Line" = RIMD,
+        tabledata "BET FN Model Status Mtx Items" = RIMD,
 #pragma warning restore AL0432
-        tabledata "BET FN Bundle Line" = Rimd;
+        tabledata "BET FN Bundle Line" = RIMD;
 }

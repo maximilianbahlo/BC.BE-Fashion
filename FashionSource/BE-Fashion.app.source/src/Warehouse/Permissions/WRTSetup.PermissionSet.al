@@ -6,6 +6,6 @@ permissionset 5079471 "WRT - Setup"
     Access = Public;
     Caption = 'FN Whse. Receipt, Setup';
     Permissions =
-        tabledata "BET FN Fashion Setup" = Rimd,
-        tabledata "BET FN Container Type" = Rimd;
+        tabledata "BET FN Fashion Setup" = RIMd,
+        tabledata "BET FN Container Type" = RIMD;
 }

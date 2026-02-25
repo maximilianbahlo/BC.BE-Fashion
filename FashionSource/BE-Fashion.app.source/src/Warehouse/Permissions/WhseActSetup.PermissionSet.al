@@ -6,5 +6,5 @@ permissionset 5079486 "WhseAct - Setup"
     Access = Public;
     Caption = 'FN Warehouse Activity, Setup';
     Permissions =
-        tabledata "BET FN BE Warehouse Setup" = Rimd;
+        tabledata "BET FN BE Warehouse Setup" = RIMd;
 }

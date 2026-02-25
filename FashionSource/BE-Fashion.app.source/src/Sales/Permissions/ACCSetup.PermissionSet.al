@@ -6,6 +6,6 @@ permissionset 5079459 "ACC - Setup"
     Access = Public;
     Caption = 'FN Agent Commission, Setup';
     Permissions =
-        tabledata "BET FN Commission Setup" = Rimd,
-        tabledata "BET FN Commission" = Rimd;
+        tabledata "BET FN Commission Setup" = RIMD,
+        tabledata "BET FN Commission" = RIMD;
 }

@@ -7,5 +7,5 @@ permissionset 5079380 "REP - Edit"
     Caption = 'FN Restacking Store, Edit';
     IncludedPermissionSets = "REP - View";
     Permissions =
-        tabledata "BET FN Restacking Scan Request" = Rm;
+        tabledata "BET FN Restacking Scan Request" = RM;
 }

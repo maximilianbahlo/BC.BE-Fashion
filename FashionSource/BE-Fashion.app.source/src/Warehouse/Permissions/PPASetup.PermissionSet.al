@@ -6,5 +6,5 @@ permissionset 5079474 "PPA - Setup"
     Access = Public;
     Caption = 'FN Package Preacqu., Setup';
     Permissions =
-        tabledata "BET FN Package Pre. Setup" = Rimd;
+        tabledata "BET FN Package Pre. Setup" = RIMD;
 }

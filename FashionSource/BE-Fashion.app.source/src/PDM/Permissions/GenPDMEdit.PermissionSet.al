@@ -7,6 +7,6 @@ permissionset 5079291 "Gen-PDM - Edit"
     Caption = 'FN General PDM, Edit';
     IncludedPermissionSets = "Gen-PDM - View";
     Permissions =
-        tabledata "BET FN PDM Cue" = Rimd,
-        tabledata "BET FN Product Planning" = Rimd;
+        tabledata "BET FN PDM Cue" = RIMD,
+        tabledata "BET FN Product Planning" = RIMD;
 }

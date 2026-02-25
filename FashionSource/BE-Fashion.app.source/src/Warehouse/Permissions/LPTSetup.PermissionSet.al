@@ -6,5 +6,5 @@ permissionset 5079489 "LPT - Setup"
     Access = Public;
     Caption = 'FN Label Print, Setup';
     Permissions =
-        tabledata "BET FN Fashion Setup" = Rimd;
+        tabledata "BET FN Fashion Setup" = RIMd;
 }

@@ -6,5 +6,5 @@ permissionset 5079465 "MDA-Whse - Setup"
     Access = Public;
     Caption = 'FN Master Data Whse., Setup';
     Permissions =
-        tabledata "BET FN BE Warehouse Setup" = Rimd;
+        tabledata "BET FN BE Warehouse Setup" = RIMD;
 }

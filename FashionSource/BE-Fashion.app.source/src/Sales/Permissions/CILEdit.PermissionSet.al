@@ -7,6 +7,6 @@ permissionset 5079452 "CIL - Edit"
     Caption = 'FN Collective Invoice, Edit';
     IncludedPermissionSets = "CIL - View";
     Permissions =
-        tabledata "BET FN Collective Inv Lt Hdr" = imd,
-        tabledata "BET FN Collective Inv Lt Ln" = imd;
+        tabledata "BET FN Collective Inv Lt Hdr" = IMD,
+        tabledata "BET FN Collective Inv Lt Ln" = IMD;
 }

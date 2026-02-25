@@ -6,5 +6,5 @@ permissionset 5079396 "InvPost - Setup"
     Access = Public;
     Caption = 'FN Inventory Posting, Setup';
     Permissions =
-        tabledata "BET FN Fashion Setup" = Rimd;
+        tabledata "BET FN Fashion Setup" = RIMd;
 }

@@ -6,5 +6,5 @@ permissionset 5079226 "Report - Setup"
     Access = Public;
     Caption = 'FN Reports, Setup';
     Permissions =
-        tabledata "BET FN Print Container Setup" = Rimd;
+        tabledata "BET FN Print Container Setup" = RIMD;
 }

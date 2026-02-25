@@ -7,14 +7,14 @@ permissionset 5079464 "MDA-Whse - Edit"
     Caption = 'FN Master Data Whse., Edit';
     IncludedPermissionSets = "MDA-Whse - View";
     Permissions =
-        tabledata "BET FN Shipping Unit" = Rimd,
-        tabledata "BET FN Ship. Cost" = Rimd,
-        tabledata "BET FN Label Type" = Rimd,
-        tabledata "BET FN Picking Carriage Header" = Rimd,
-        tabledata "BET FN Picking Carriage Line" = Rimd,
-        tabledata "BET FN Shipping Station" = Rimd,
-        tabledata "BET FN Shpg Stations Rel Rpt" = Rimd,
-        tabledata "BET FN Zone Group" = Rimd,
-        tabledata "BET FN Zone Assigned" = Rimd,
-        tabledata "BET FN Multipicking Colour" = Rimd;
+        tabledata "BET FN Shipping Unit" = RIMD,
+        tabledata "BET FN Ship. Cost" = RIMD,
+        tabledata "BET FN Label Type" = RIMD,
+        tabledata "BET FN Picking Carriage Header" = RIMD,
+        tabledata "BET FN Picking Carriage Line" = RIMD,
+        tabledata "BET FN Shipping Station" = RIMD,
+        tabledata "BET FN Shpg Stations Rel Rpt" = RIMD,
+        tabledata "BET FN Zone Group" = RIMD,
+        tabledata "BET FN Zone Assigned" = RIMD,
+        tabledata "BET FN Multipicking Colour" = RIMD;
 }

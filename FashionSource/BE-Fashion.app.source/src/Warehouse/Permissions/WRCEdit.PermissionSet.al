@@ -7,6 +7,6 @@ permissionset 5079494 "WRC - Edit"
     Caption = 'FN Deficiency, Edit';
     IncludedPermissionSets = "WRC - View";
     Permissions =
-        tabledata "BET FN Deficiency Header" = Rimd,
-        tabledata "BET FN Deficiency Line" = Rimd;
+        tabledata "BET FN Deficiency Header" = RIMD,
+        tabledata "BET FN Deficiency Line" = RIMD;
 }

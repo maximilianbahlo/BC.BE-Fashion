@@ -6,5 +6,5 @@ permissionset 5079405 "ICO - Setup"
     Access = Public;
     Caption = 'FN Phys. Inventory Count, Setup';
     Permissions =
-        tabledata "BET FN Fashion Setup" = Rimd;
+        tabledata "BET FN Fashion Setup" = RIMd;
 }

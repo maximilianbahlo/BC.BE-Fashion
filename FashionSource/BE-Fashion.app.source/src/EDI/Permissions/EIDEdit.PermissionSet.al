@@ -8,8 +8,8 @@ permissionset 5079317 "EID - Edit"
     IncludedPermissionSets = "EID - View";
     Permissions =
         tabledata "BET FN IN DESADV Cor Prot" = Rimd,
-        tabledata "BET FN IN DESADV Header" = Rimd,
-        tabledata "BET FN IN DESADV Line" = Rimd,
+        tabledata "BET FN IN DESADV Header" = RiMd,
+        tabledata "BET FN IN DESADV Line" = RiMd,
         tabledata "BET FN IN DESADV Header Arch" = Rimd,
         tabledata "BET FN IN DESADV Line Arch" = Rimd,
         tabledata "BET FN VERPAC Line" = Rimd,

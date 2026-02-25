@@ -6,5 +6,5 @@ permissionset 5079361 "Gen-Purch - Setup"
     Access = Public;
     Caption = 'FN General Purchase, Setup';
     Permissions =
-        tabledata "BET FN Fashion Setup" = Rimd;
+        tabledata "BET FN Fashion Setup" = RIMd;
 }

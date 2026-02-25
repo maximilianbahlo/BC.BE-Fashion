@@ -6,5 +6,5 @@ permissionset 5079375 "PRN - Setup"
     Access = Public;
     Caption = 'FN Price Notification, Setup';
     Permissions =
-        tabledata "BET FN Fashion Setup" = Rimd;
+        tabledata "BET FN Fashion Setup" = RIMd;
 }

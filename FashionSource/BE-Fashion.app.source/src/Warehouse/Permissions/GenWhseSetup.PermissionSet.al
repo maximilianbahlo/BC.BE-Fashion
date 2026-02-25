@@ -6,5 +6,5 @@ permissionset 5079289 "Gen-Whse - Setup"
     Access = Public;
     Caption = 'FN Gen. Warehouse, Setup';
     Permissions =
-        tabledata "BET FN BE Warehouse Setup" = Rimd;
+        tabledata "BET FN BE Warehouse Setup" = RIMD;
 }

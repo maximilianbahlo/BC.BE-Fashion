@@ -6,5 +6,5 @@ permissionset 5079422 "MDA-Plan - Setup"
     Access = Public;
     Caption = 'FN Master Data Planning, Setup';
     Permissions =
-        tabledata "BET FN Planning Setup" = Rimd;
+        tabledata "BET FN Planning Setup" = RIMD;
 }

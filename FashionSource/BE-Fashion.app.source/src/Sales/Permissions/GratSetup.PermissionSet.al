@@ -6,5 +6,5 @@ permissionset 5079444 "Grat - Setup"
     Access = Public;
     Caption = 'FN Gratification, Setup';
     Permissions =
-        tabledata "BET FN Fashion Setup" = Rimd;
+        tabledata "BET FN Fashion Setup" = RIMd;
 }

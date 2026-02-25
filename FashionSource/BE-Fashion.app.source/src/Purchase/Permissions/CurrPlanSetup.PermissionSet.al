@@ -6,5 +6,5 @@ permissionset 5079425 "CurrPlan - Setup"
     Access = Public;
     Caption = 'FN Currency Plan, Setup';
     Permissions =
-        tabledata "BET FN Fashion Setup" = Rimd;
+        tabledata "BET FN Fashion Setup" = RIMd;
 }

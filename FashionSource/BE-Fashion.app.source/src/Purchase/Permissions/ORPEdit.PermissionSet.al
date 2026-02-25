@@ -7,6 +7,6 @@ permissionset 5079427 "ORP - Edit"
     Caption = 'FN Order Proposal, Edit';
     IncludedPermissionSets = "ORP - View";
     Permissions =
-        tabledata "BET FN Order Proposal Header" = Rimd,
-        tabledata "BET FN Order Proposal Line" = Rimd;
+        tabledata "BET FN Order Proposal Header" = RIMD,
+        tabledata "BET FN Order Proposal Line" = RIMD;
 }

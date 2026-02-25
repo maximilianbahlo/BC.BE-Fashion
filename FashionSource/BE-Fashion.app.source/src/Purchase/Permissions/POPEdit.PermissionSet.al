@@ -7,5 +7,5 @@ permissionset 5079433 "POP - Edit"
     Caption = 'FN Purchase Order, Edit';
     IncludedPermissionSets = "POP - View";
     Permissions =
-        tabledata "BET FN Purchase Line Matrix" = Rimd;
+        tabledata "BET FN Purchase Line Matrix" = RIMD;
 }

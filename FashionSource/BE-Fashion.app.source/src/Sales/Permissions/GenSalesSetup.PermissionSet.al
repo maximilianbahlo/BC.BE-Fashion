@@ -6,5 +6,5 @@ permissionset 5079229 "Gen-Sales - Setup"
     Access = Public;
     Caption = 'FN General Sales, Setup';
     Permissions =
-        tabledata "BET FN Fashion Setup" = Rimd;
+        tabledata "BET FN Fashion Setup" = RIMd;
 }

@@ -6,5 +6,5 @@ permissionset 5079431 "POC - Setup"
     Access = Public;
     Caption = 'FN Component Providing, Setup';
     Permissions =
-        tabledata "BET FN Providing Setup" = Rimd;
+        tabledata "BET FN Providing Setup" = RIMD;
 }

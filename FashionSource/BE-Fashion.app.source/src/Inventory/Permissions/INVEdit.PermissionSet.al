@@ -8,6 +8,6 @@ permissionset 5079398 "INV - Edit"
     IncludedPermissionSets = "INV - View";
     Permissions =
         tabledata "BET FN Inventory Control" = Rimd,
-        tabledata "BET FN Physical Inventory Mgt" = Rimd,
+        tabledata "BET FN Physical Inventory Mgt" = RIMD,
         tabledata "BET FN Physical Invt D Arch" = Rimd;
 }

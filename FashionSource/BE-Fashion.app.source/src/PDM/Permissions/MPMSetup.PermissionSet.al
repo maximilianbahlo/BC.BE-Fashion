@@ -6,5 +6,5 @@ permissionset 5079414 "MPM - Setup"
     Access = Public;
     Caption = 'FN Admeasurement Monitoring, Setup';
     Permissions =
-        tabledata "BET FN PDM Setup" = Rimd;
+        tabledata "BET FN PDM Setup" = RIMd;
 }

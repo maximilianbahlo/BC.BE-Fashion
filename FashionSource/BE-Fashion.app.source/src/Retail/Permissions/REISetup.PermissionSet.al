@@ -6,5 +6,5 @@ permissionset 5079378 "REI - Setup"
     Access = Public;
     Caption = 'FN Restacking Instruction, Setup';
     Permissions =
-        tabledata "BET FN Fashion Setup" = Rimd;
+        tabledata "BET FN Fashion Setup" = RIMd;
 }

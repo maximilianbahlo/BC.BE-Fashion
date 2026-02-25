@@ -6,5 +6,5 @@ permissionset 5079468 "LOC - Setup"
     Access = Public;
     Caption = 'FN Log. Correction, Setup';
     Permissions =
-        tabledata "BET FN Fashion Setup" = Rimd;
+        tabledata "BET FN Fashion Setup" = RIMd;
 }

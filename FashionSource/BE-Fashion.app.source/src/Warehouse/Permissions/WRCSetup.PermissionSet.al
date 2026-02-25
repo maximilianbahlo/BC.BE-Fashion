@@ -6,8 +6,8 @@ permissionset 5079495 "WRC - Setup"
     Access = Public;
     Caption = 'FN Deficiency, Setup';
     Permissions =
-        tabledata "BET FN Fashion Setup" = Rimd,
-        tabledata "BET FN Deficiency Task" = Rimd,
-        tabledata "BET FN Deficiency Tmplt Header" = Rimd,
-        tabledata "BET FN Deficiency Tmplt Line" = Rimd;
+        tabledata "BET FN Fashion Setup" = RIMd,
+        tabledata "BET FN Deficiency Task" = RIMD,
+        tabledata "BET FN Deficiency Tmplt Header" = RIMD,
+        tabledata "BET FN Deficiency Tmplt Line" = RIMD;
 }

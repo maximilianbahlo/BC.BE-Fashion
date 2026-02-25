@@ -6,5 +6,5 @@ permissionset 5079450 "SOP - Setup"
     Access = Public;
     Caption = 'FN Sales Order, Setup';
     Permissions =
-        tabledata "BET FN Fashion Setup" = Rimd;
+        tabledata "BET FN Fashion Setup" = RIMd;
 }

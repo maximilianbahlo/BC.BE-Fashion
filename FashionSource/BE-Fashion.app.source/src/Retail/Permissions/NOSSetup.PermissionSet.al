@@ -6,5 +6,5 @@ permissionset 5079369 "NOS - Setup"
     Access = Public;
     Caption = 'FN NOS Replenishment, Setup';
     Permissions =
-        tabledata "BET FN Fashion Setup" = Rimd;
+        tabledata "BET FN Fashion Setup" = RIMd;
 }

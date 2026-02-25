@@ -6,7 +6,7 @@ permissionset 5079408 "SDM - Setup"
     Access = Public;
     Caption = 'FN Style Description, Setup';
     Permissions =
-        tabledata "BET FN PDM Setup" = Rimd,
-        tabledata "BET FN Property Template" = Rimd,
-        tabledata "BET FN Property Template Line" = Rimd;
+        tabledata "BET FN PDM Setup" = RIMd,
+        tabledata "BET FN Property Template" = RIMD,
+        tabledata "BET FN Property Template Line" = RIMD;
 }

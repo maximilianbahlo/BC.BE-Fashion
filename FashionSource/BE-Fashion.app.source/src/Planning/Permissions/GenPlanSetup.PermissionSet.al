@@ -6,5 +6,5 @@ permissionset 5079420 "Gen-Plan - Setup"
     Access = Public;
     Caption = 'FN General Planning, Setup';
     Permissions =
-        tabledata "BET FN Planning Setup" = Rimd;
+        tabledata "BET FN Planning Setup" = RIMd;
 }

@@ -6,5 +6,5 @@ permissionset 5079292 "Gen-PDM - Setup"
     Access = Public;
     Caption = 'FN General PDM, Setup';
     Permissions =
-        tabledata "BET FN PDM Setup" = Rimd;
+        tabledata "BET FN PDM Setup" = RIMd;
 }

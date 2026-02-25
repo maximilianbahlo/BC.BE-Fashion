@@ -6,5 +6,5 @@ permissionset 5079477 "WRB - Setup"
     Access = Public;
     Caption = 'FN Receipt Book, Setup';
     Permissions =
-        tabledata "BET FN Fashion Setup" = Rimd;
+        tabledata "BET FN Fashion Setup" = RIMd;
 }

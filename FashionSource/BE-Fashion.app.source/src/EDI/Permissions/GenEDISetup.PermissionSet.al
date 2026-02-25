@@ -6,8 +6,8 @@ permissionset 5079286 "Gen-EDI - Setup"
     Access = Public;
     Caption = 'BE-terna Fashion EDI General, Setup';
     Permissions =
-        tabledata "BET FN EDI Setup" = Rimd,
-        tabledata "BET FN EDI Error Codes Setup" = Rimd,
-        tabledata "BET FN EDI Error Codes" = Rimd,
-        tabledata "BET FN IN EDI Message Setup" = Rimd;
+        tabledata "BET FN EDI Setup" = RIMd,
+        tabledata "BET FN EDI Error Codes Setup" = RIMD,
+        tabledata "BET FN EDI Error Codes" = RIMD,
+        tabledata "BET FN IN EDI Message Setup" = RIMD;
 }

@@ -6,6 +6,6 @@ permissionset 5079363 "MDA-Inv - Setup"
     Access = Public;
     Caption = 'FN Master Data Inventory, Setup';
     Permissions =
-        tabledata "BET FN Cancel Reason" = Rimd,
-        tabledata "BET FN Order Type" = Rimd;
+        tabledata "BET FN Cancel Reason" = RIMD,
+        tabledata "BET FN Order Type" = RIMD;
 }

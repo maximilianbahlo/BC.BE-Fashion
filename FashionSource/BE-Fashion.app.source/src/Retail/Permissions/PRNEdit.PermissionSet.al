@@ -7,5 +7,5 @@ permissionset 5079374 "PRN - Edit"
     Caption = 'FN Price Notification, Edit';
     IncludedPermissionSets = "PRN - View";
     Permissions =
-        tabledata "BET FN Price Notif. Entry" = Rmd;
+        tabledata "BET FN Price Notif. Entry" = RMd;
 }

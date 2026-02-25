@@ -6,6 +6,6 @@ permissionset 5079498 "ScanCheck - Setup"
     Access = Public;
     Caption = 'FN Scan Check, Setup';
     Permissions =
-        tabledata "BET FN Scan Check Source Table" = Rimd,
-        tabledata "BET FN Mob Storemanager Setup" = Rimd;
+        tabledata "BET FN Scan Check Source Table" = RIMD,
+        tabledata "BET FN Mob Storemanager Setup" = RIMD;
 }

@@ -7,8 +7,8 @@ permissionset 5079467 "LOC - Edit"
     Caption = 'FN Log. Correction, Edit';
     IncludedPermissionSets = "LOC - View";
     Permissions =
-        tabledata "BET FN Logistic Correction Hdr" = Rimd,
-        tabledata "BET FN Logistic Correction Ln" = Rimd,
+        tabledata "BET FN Logistic Correction Hdr" = RIMD,
+        tabledata "BET FN Logistic Correction Ln" = RIMD,
         tabledata "BET FN Posted Logistic Cor Hdr" = Rimd,
         tabledata "BET FN Posted Logistic Cor Ln" = Rimd;
 }

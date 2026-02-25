@@ -7,6 +7,6 @@ permissionset 5079455 "SOD - Edit"
     Caption = 'FN Sales Order Distribution, Edit';
     IncludedPermissionSets = "SOD - View";
     Permissions =
-        tabledata "BET FN Distribution Hdr Sale" = Rimd,
-        tabledata "BET FN Distribution Line Sale" = Rimd;
+        tabledata "BET FN Distribution Hdr Sale" = RIMD,
+        tabledata "BET FN Distribution Line Sale" = RiMD;
 }

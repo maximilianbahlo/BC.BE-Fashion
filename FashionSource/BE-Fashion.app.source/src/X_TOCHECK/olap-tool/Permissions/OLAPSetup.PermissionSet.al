@@ -6,5 +6,5 @@ permissionset 5138636 "OLAP - Setup"
     Access = Public;
     Caption = 'FN OLAP Tool, Setup';
     Permissions =
-        tabledata "BET FN OLAP Setup" = Rimd;
+        tabledata "BET FN OLAP Setup" = RIMD;
 }

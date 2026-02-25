@@ -6,5 +6,5 @@ permissionset 5079390 "IRE - Setup"
     Access = Public;
     Caption = 'FN Item Request, Setup';
     Permissions =
-        tabledata "BET FN Item Request Setup" = Rimd;
+        tabledata "BET FN Item Request Setup" = RIMD;
 }

@@ -6,6 +6,6 @@ permissionset 5079462 "PPP - Setup"
     Access = Public;
     Caption = 'FN Picking Proposal, Setup';
     Permissions =
-        tabledata "BET FN Fashion Setup" = Rimd,
-        tabledata "BET FN Picking Prpsl Bat Setup" = Rimd;
+        tabledata "BET FN Fashion Setup" = RIMd,
+        tabledata "BET FN Picking Prpsl Bat Setup" = RIMD;
 }

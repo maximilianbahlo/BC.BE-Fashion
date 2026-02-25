@@ -6,5 +6,5 @@ permissionset 5138633 "PMDE - Setup"
     Access = Public;
     Caption = 'FN MDE, Setup';
     Permissions =
-        tabledata "BET FN BE Warehouse Setup" = Rimd;
+        tabledata "BET FN BE Warehouse Setup" = RIMd;
 }

@@ -9,5 +9,5 @@ permissionset 5079360 "Gen-Purch - Edit"
     Permissions =
         tabledata "BET FN Purchase Cancel Entry" = Rimd,
         tabledata "BET FN Purch. Canc. Entry Ar." = Rimd,
-        tabledata "BET FN Supplier Portal Cue" = Rimd;
+        tabledata "BET FN Supplier Portal Cue" = RIMD;
 }

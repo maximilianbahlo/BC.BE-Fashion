@@ -9,10 +9,10 @@ permissionset 5079416 "MDA-PDM - Setup"
     IncludedPermissionSets = "Process Chain Setup";
 
     Permissions =
-        tabledata "BET FN PDM Setup" = Rimd,
-        tabledata "BET FN Status Colours" = Rimd,
-        tabledata "BET FN Washing Labels" = Rimd,
-        tabledata "BET FN Sample Type" = Rimd,
+        tabledata "BET FN PDM Setup" = RIMd,
+        tabledata "BET FN Status Colours" = RIMD,
+        tabledata "BET FN Washing Labels" = RIMD,
+        tabledata "BET FN Sample Type" = RIMD,
 #pragma warning disable AL0432
         tabledata "BET FN Model Procedure Tmplt" = Rimd,
         tabledata "BET FN Model Proc Tmplt Ln" = Rimd,

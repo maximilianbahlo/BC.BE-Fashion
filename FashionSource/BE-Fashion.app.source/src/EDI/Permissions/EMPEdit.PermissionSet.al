@@ -7,5 +7,5 @@ permissionset 5079320 "EMP - Edit"
     IncludedPermissionSets = "EMP - View";
     Caption = 'BE-terna Fashion EDI Import, Edit';
     Permissions =
-        tabledata "BET FN EDI File Browser" = Rimd;
+        tabledata "BET FN EDI File Browser" = RIMD;
 }

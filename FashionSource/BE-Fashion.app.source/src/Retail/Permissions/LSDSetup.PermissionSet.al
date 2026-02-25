@@ -6,5 +6,5 @@ permissionset 5079393 "LSD - Setup"
     Access = Public;
     Caption = 'FN Store Distribution, Setup';
     Permissions =
-        tabledata "BET FN Fashion Setup" = Rimd;
+        tabledata "BET FN Fashion Setup" = RIMd;
 }
