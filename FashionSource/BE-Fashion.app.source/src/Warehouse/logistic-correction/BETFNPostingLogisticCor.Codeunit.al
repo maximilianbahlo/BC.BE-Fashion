@@ -289,6 +289,7 @@ codeunit 5407654 "BET FN Posting Logistic Cor"
         TempTrackingSpecification: Record "Tracking Specification" temporary;
         WMSMgmt: Codeunit "WMS Management";
         ItemTrackingMgt: Codeunit "Item Tracking Management";
+        WhseJnlRegisterLine: Codeunit "Whse. Jnl.-Register Line";
         BETFNWhseGoodDataMgt: Codeunit "BET FN Whse Good Data Mgt";
         ItemJnlTemplateType: Enum "Item Journal Template Type";
         ToTransfer: Boolean;
@@ -299,9 +300,6 @@ codeunit 5407654 "BET FN Posting Logistic Cor"
             exit;
 
         if not Location."Bin Mandatory" then
-            exit;
-
-        if not Location."Directed Put-away and Pick" then
             exit;
 
         ItemJournalLine.TestField("Bin Code");
@@ -315,9 +313,12 @@ codeunit 5407654 "BET FN Posting Logistic Cor"
         if TempWhseJnlLine.FindSet() then
             repeat
                 WMSMgmt.CheckWhseJnlLine(TempWhseJnlLine, 1, 0, ToTransfer);
-                BETFNWhseGoodDataMgt.RegWhseJnlLineAfterPostItemJnlLine(ItemJournalLine, TempWhseJnlLine, IsHandled);
-                if not IsHandled then
-                    Error(WhseJnlLineNotRegisteredErr, ItemJournalLine."Line No.");
+                if Location."Directed Put-away and Pick" then begin
+                    BETFNWhseGoodDataMgt.RegWhseJnlLineAfterPostItemJnlLine(ItemJournalLine, TempWhseJnlLine, IsHandled);
+                    if not IsHandled then
+                        Error(WhseJnlLineNotRegisteredErr, ItemJournalLine."Line No.");
+                end else
+                    WhseJnlRegisterLine.Run(TempWhseJnlLine);
             until TempWhseJnlLine.Next() = 0;
     end;
 

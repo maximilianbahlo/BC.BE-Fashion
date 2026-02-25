@@ -5,7 +5,7 @@
 page 5407716 "BET FN MDE Warehouse Cor"
 {
     Caption = 'Warehouse Correction';
-    DataCaptionExpression = NegativeAdjusmentLbl;
+    DataCaptionExpression = CorrectionTypeLbl;
     DeleteAllowed = false;
     InsertAllowed = false;
     ModifyAllowed = true;
@@ -241,7 +241,10 @@ page 5407716 "BET FN MDE Warehouse Cor"
                 ScanState_G := ScanState_G::Bin;
             end;
         end;
-        NegAdjustment_G := true;
+        if CorrectionTypeLbl = '' then begin
+            NegAdjustment_G := true;
+            CorrectionTypeLbl := NegativeAdjustmentLbl;
+        end;
         Cancel_G := false;
     end;
 
@@ -253,18 +256,29 @@ page 5407716 "BET FN MDE Warehouse Cor"
     var
         TempMDEProcess_GTT: Record "BET FN MDE Process" temporary;
         Cancel_G: Boolean;
+        CorrectionTypeLbl: Text;
         NegAdjustment_G: Boolean;
         BinLbl: Label 'Bin';
         CancelScanLbl: Label 'Cancel';
-        ConfirmBeforeCloseQst: Label 'The negative Adjustment was not registered.\Do you really want to close, because the Scan results will be  lost.';
+        ConfirmBeforeCloseQst: Label 'The adjustment was not registered.\Do you really want to close, because the Scan results will be lost.';
         ItemLbl: Label 'Item';
         LocationLbl: Label 'Location';
-        NegativeAdjusmentLbl: Label 'Neg. Adjustment';
+        NegativeAdjustmentLbl: Label 'Neg. Adjustment';
+        PositiveAdjustmentLbl: Label 'Pos. Adjustment';
         PostLbl: Label 'Post';
         ScannedNoBinErr: Label 'A bin must be selected first.';
         ScannedNoItemErr: Label 'No items scanned.';
         WasPostedMsg: Label 'Warehouse Correction posted.';
         ScanState_G: Option Bin,Item,Location;
+
+    procedure SetNegativeAdjustment(NegativeAdjustment_P: Boolean)
+    begin
+        NegAdjustment_G := NegativeAdjustment_P;
+        if NegAdjustment_G then
+            CorrectionTypeLbl := NegativeAdjustmentLbl
+        else
+            CorrectionTypeLbl := PositiveAdjustmentLbl;
+    end;
 
     /// <summary>
     /// Initializes the Button controladdin.
@@ -290,7 +304,6 @@ page 5407716 "BET FN MDE Warehouse Cor"
         end;
 
         CurrPage.BETADDButton.Text(TextPushButton_L);
-        NegAdjustment_G := true;
         Cancel_G := false;
     end;
 
@@ -301,10 +314,7 @@ page 5407716 "BET FN MDE Warehouse Cor"
     begin
         case ScanState_G of
             ScanState_G::Location:
-                begin
-                    SelectLocation(Rec);
-                    LocationScan(Rec, Rec."Location Code");
-                end;
+                SelectLocation(Rec);
             ScanState_G::Bin:
                 Error(ScannedNoItemErr);
             ScanState_G::Item:
@@ -334,7 +344,6 @@ page 5407716 "BET FN MDE Warehouse Cor"
 
         CurrPage.BETFNScanField.Value(Text_L);
         CurrPage.BETFNScanField.Create();
-        NegAdjustment_G := true;
         Cancel_G := false;
     end;
 
@@ -371,7 +380,6 @@ page 5407716 "BET FN MDE Warehouse Cor"
 
         CurrPage.BETADDToggleSwitch.Caption(CancelScanLbl);
         CurrPage.BETADDToggleSwitch.Create();
-        NegAdjustment_G := true;
         Cancel_G := false;
     end;
 
@@ -449,11 +457,10 @@ page 5407716 "BET FN MDE Warehouse Cor"
                 ScanState_G := ScanState_G::Bin;
             end;
 
-            CurrPage.BETADDButton.Text(PostLbl);
+            CurrPage.BETADDButton.Text(TextPushButton_L);
 
             CurrPage.BETFNScanField.Value('');
-            CurrPage.BETFNScanField.Caption(BinLbl);
-            ScanState_G := ScanState_G::Bin;
+            CurrPage.BETFNScanField.Caption(Text_L);
         end else begin
             Message(ErrorMessage_L);
             PlaySound(Enum::"BET ADD AudioType"::Error);
@@ -529,6 +536,7 @@ page 5407716 "BET FN MDE Warehouse Cor"
             CurrPage.BETFNScanField.Caption(ItemLbl);
             ScanState_G := ScanState_G::Item;
         end;
+        CurrPage.BETADDButton.Text(PostLbl);
     end;
 
     local procedure SelectReasonCode(var MDEProcess_PT: Record "BET FN MDE Process")
