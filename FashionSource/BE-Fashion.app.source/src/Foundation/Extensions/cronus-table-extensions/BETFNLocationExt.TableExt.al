@@ -624,7 +624,7 @@ tableextension 5407866 "BET FN Location Ext" extends Location
         {
             Caption = 'Shadow Location';
             DataClassification = CustomerContent;
-            ToolTip = 'Specifies the Shadow Location.';
+            ToolTip = 'Specifies if the Location can be attached to a Customer and used for shadow stock postings out of Sales Orders.';
         }
         #endregion [shadow-stock]
         field(5594100; "BET FN Location Group Filter"; Code[10])
@@ -720,9 +720,9 @@ tableextension 5407866 "BET FN Location Ext" extends Location
 
         field(5079207; "BET FN Consignment Location"; Boolean)
         {
-            Caption = 'Consignment Location';
+            Caption = 'Transfer Customer Location';
             DataClassification = CustomerContent;
-            ToolTip = 'Specifies the Consignment Location.';
+            ToolTip = 'Specifies if the Location can be attached to a Customer and used for transfer postings out of Sales Orders.';
         }
     }
 
