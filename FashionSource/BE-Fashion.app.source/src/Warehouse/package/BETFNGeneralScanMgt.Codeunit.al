@@ -639,7 +639,8 @@ codeunit 5407507 "BET FN General Scan Mgt"
         if IsHandled then
             exit;
 
-        SalesHeader_LT.Get(WhsShipHeader_PT."BET FN Source Subtype", WhsShipHeader_PT."BET FN Source No");
+        if not SalesHeader_LT.Get(WhsShipHeader_PT."BET FN Source Subtype", WhsShipHeader_PT."BET FN Source No") then
+            exit;
         if SalesHeader_LT."BET FN IC Drop Shipping" then begin
             CustNo_P := SalesHeader_LT."BET FN Final Customer No.";
             InCompany_P := SalesHeader_LT."BET FN ICDS Company Name";
