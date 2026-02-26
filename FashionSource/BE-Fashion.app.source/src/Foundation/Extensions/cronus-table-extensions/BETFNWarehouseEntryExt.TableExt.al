@@ -63,17 +63,26 @@ tableextension 5232684 "BET FN Warehouse Entry Ext" extends "Warehouse Entry"
             DataClassification = CustomerContent;
             Caption = 'Offen';
             ToolTip = 'Specifies if the entry is open.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#47924 - Not useful anymore since BC14';
+            ObsoleteTag = '27.4';
         }
         field(5232656; "BET FN Positive"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Positive';
             ToolTip = 'Specifies if the entry is positive.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#47924 - Not useful anymore since BC14';
+            ObsoleteTag = '27.4';
         }
         field(5232657; "BET FN Closed By Entry No"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'Closed by Entry No.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#47924 - Not useful anymore since BC14';
+            ObsoleteTag = '27.4';
         }
         field(5232658; "BET FN Remaining Quantity"; Decimal)
         {
@@ -81,6 +90,9 @@ tableextension 5232684 "BET FN Warehouse Entry Ext" extends "Warehouse Entry"
             Caption = 'Remaining Quantity';
             DecimalPlaces = 0 : 5;
             ToolTip = 'Specifies the Remaining Quantity.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#47924 - Not useful anymore since BC14';
+            ObsoleteTag = '27.4';
         }
         field(5232659; "BET FN Remaining Quantity Base"; Decimal)
         {
@@ -88,6 +100,9 @@ tableextension 5232684 "BET FN Warehouse Entry Ext" extends "Warehouse Entry"
             Caption = 'Remaining Quantity (Base)';
             DecimalPlaces = 0 : 5;
             ToolTip = 'Specifies the Remaining Quantity (Base).';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#47924 - Not useful anymore since BC14';
+            ObsoleteTag = '27.4';
         }
         field(5232660; "BET FN Source Type Name"; Text[30])
         {

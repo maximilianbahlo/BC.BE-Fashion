@@ -85,6 +85,10 @@ page 5594069 "BET FN Whse. Cockpit Entries"
                 }
                 field(RemainingQuantityBase; Rec."BET FN Remaining Quantity Base")
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#47924 - Not useful anymore since BC14';
+                    ObsoleteTag = '27.4';
+                    Visible = false;
                 }
                 field(SourceType; Rec."Source Type")
                 {

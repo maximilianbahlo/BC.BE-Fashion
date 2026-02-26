@@ -261,7 +261,6 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         Clear(BETFNGetBinContentsForPhysInventory_LQ);
         BETFNGetBinContentsForPhysInventory_LQ.SetRange(Location_Code, MDEProcess_PT."Location Code");
         BETFNGetBinContentsForPhysInventory_LQ.SetRange(Bin_Code, MDEProcess_PT."Bin Code");
-        BETFNGetBinContentsForPhysInventory_LQ.SetRange(Open_Filter, true);
         BETFNGetBinContentsForPhysInventory_LQ.Open();
         while BETFNGetBinContentsForPhysInventory_LQ.Read() do
             if BETFNGetBinContentsForPhysInventory_LQ.Sum_Quantity <> 0 then

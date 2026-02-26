@@ -170,6 +170,7 @@ codeunit 5232651 "BET FN Whse Posting Mgt"
         Page.Run(ItemJnlTemplate."Page ID", ItemJnlLine);
     end;
 
+    [Obsolete('#47924 - Not useful since BC14', '27.4')]
     procedure FillInvJournalLineFromAdjBins(var ItemJournalLine_PT: Record "Item Journal Line")
     var
         Item_LT: Record Item;

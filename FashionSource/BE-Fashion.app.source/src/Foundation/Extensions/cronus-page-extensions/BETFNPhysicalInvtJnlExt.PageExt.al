@@ -66,13 +66,17 @@ pageextension 5407722 "BET FN Physical Invt Jnl Ext" extends "Phys. Inventory Jo
                 ToolTip = 'Calculate Inventory';
                 Image = CalculateBinReplenishment;
                 Scope = Repeater;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#47924 - Not useful anymore since BC14';
+                ObsoleteTag = '27.4';
+                Visible = false;
 
                 trigger OnAction()
                 var
                     WHSPostMgt_LC: Codeunit "BET FN Whse Posting Mgt";
                 begin
                     Clear(WHSPostMgt_LC);
-                    WHSPostMgt_LC.FillInvJournalLineFromAdjBins(Rec);
+                    //WHSPostMgt_LC.FillInvJournalLineFromAdjBins(Rec);
                 end;
             }
         }
@@ -153,9 +157,14 @@ pageextension 5407722 "BET FN Physical Invt Jnl Ext" extends "Phys. Inventory Jo
         }
         addlast(Category_Process)
         {
+#pragma warning disable AL0432
             actionref("BET FN CalcBinInventory_Promoted"; "BET FN CalcBinInventory")
             {
+                ObsoleteState = Pending;
+                ObsoleteReason = '#47924 - Not useful anymore since BC14';
+                ObsoleteTag = '27.4';
             }
+#pragma warning restore AL0432
             actionref("BET FN Physical Inventory Difference List_Promoted"; "BET FN Physical Inventory Difference List")
             {
             }

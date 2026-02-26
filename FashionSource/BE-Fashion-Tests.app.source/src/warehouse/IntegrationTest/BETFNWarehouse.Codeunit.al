@@ -50,57 +50,6 @@ codeunit 92017 "BET FN Warehouse"
     end;
 
     [Test]
-    procedure CheckFNBinIsEmptyUpdate()
-    var
-        Item: Record Item;
-        ItemVariant: Record "Item Variant";
-        Location: Record Location;
-        Bin: Record Bin;
-        WarehouseEntry: Record "Warehouse Entry";
-    begin
-        // [FEATURE] [Inventory] [WHS]
-        // [SCENARIO] Zugang und Abgang auf lagerplatzgeführten Lagerort buchen und prüfen, ob der Lagerplatz durch die FN Funktionalität korrekt als "leer" markiert wurde.
-
-        // [GIVEN] FN Test Setup.
-        Initialize();
-
-        // [GIVEN] Lagerort mit Lagerplatz anlegen
-        LibraryWarehouse.CreateLocationWMS(Location, true, false, false, false, false); // Simple Location w/o Shipment/Receive; Bin Mandatory
-        LibraryWarehouse.CreateBin(Bin, Location.Code, LibraryUtility.GenerateGUID(), '', '');
-
-        // [GIVEN] Zugangsbuchung für einen Artikel
-        BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
-        CreateAndPostItemJournalLine(2, Item."No.", ItemVariant.Code, Location.Code, Bin.Code, 1);
-
-        Bin.Get(Location.Code, Bin.Code);
-        Bin.TestField(Empty, false);
-
-        WarehouseEntry.Reset();
-        WarehouseEntry.SetRange("Location Code", Location.Code);
-        WarehouseEntry.SetRange("Bin Code", Bin.Code);
-        WarehouseEntry.SetRange("Item No.", Item."No.");
-        WarehouseEntry.SetRange("Variant Code", ItemVariant.Code);
-        WarehouseEntry.FindLast();
-        WarehouseEntry.TestField("BET FN Open", true);
-
-        // [WHEN] Abgangsbuchung für einen Artikel
-        CreateAndPostItemJournalLine(3, Item."No.", ItemVariant.Code, Location.Code, Bin.Code, 1);
-
-        // [THEN] Der Lagerplatz muss als "leer" gekennzeichnet sein
-        Bin.Get(Location.Code, Bin.Code);
-        Bin.TestField(Empty, true);
-
-        // [THEN] Der Lagerplatzposten muss geschlossen sein
-        WarehouseEntry.Reset();
-        WarehouseEntry.SetRange("Location Code", Location.Code);
-        WarehouseEntry.SetRange("Bin Code", Bin.Code);
-        WarehouseEntry.SetRange("Item No.", Item."No.");
-        WarehouseEntry.SetRange("Variant Code", ItemVariant.Code);
-        WarehouseEntry.FindLast();
-        WarehouseEntry.TestField("BET FN Open", false);
-    end;
-
-    [Test]
     procedure CheckFashionAttributesOnWarehouseEntries()
     var
         Item: Record Item;
@@ -132,64 +81,6 @@ codeunit 92017 "BET FN Warehouse"
         WarehouseEntry.TestField("BET FN Size Run", ItemVariant."BET FN Size Run");
         WarehouseEntry.TestField("BET FN Size", ItemVariant."BET FN Size");
         WarehouseEntry.TestField("BET FN Colour", ItemVariant."BET FN Colour");
-    end;
-
-    [Test]
-    procedure CheckIfEntryIsClosed()
-    var
-        Item: Record Item;
-        ItemVariant: Record "Item Variant";
-        Location: Record Location;
-        Bin: Record Bin;
-        WarehouseEntry: Record "Warehouse Entry";
-        WarehouseEntry2: Record "Warehouse Entry";
-    begin
-        // [FEATURE] [Inventory] [WHS]
-        // [SCENARIO] Post positive and negative adjustment for a bin and check if the warehouse entries are closed.
-
-        // [GIVEN] Create location with bin and post positive adjustment 
-        Initialize();
-        LibraryWarehouse.CreateLocationWMS(Location, true, false, false, false, false); // Simple Location w/o Shipment/Receive; Bin Mandatory
-        LibraryWarehouse.CreateBin(Bin, Location.Code, LibraryUtility.GenerateGUID(), '', '');
-        BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
-        CreateAndPostItemJournalLine(2, Item."No.", ItemVariant.Code, Location.Code, Bin.Code, 1);
-
-        Bin.Get(Location.Code, Bin.Code);
-        Bin.TestField(Empty, false);
-
-        WarehouseEntry.Reset();
-        WarehouseEntry.SetRange("Entry Type", WarehouseEntry."Entry Type"::"Positive Adjmt.");
-        WarehouseEntry.SetRange("Location Code", Location.Code);
-        WarehouseEntry.SetRange("Bin Code", Bin.Code);
-        WarehouseEntry.SetRange("Item No.", Item."No.");
-        WarehouseEntry.SetRange("Variant Code", ItemVariant.Code);
-        WarehouseEntry.FindLast();
-        WarehouseEntry.TestField("BET FN Open", true);
-
-        // [WHEN] Post negative adjustment 
-        CreateAndPostItemJournalLine(3, Item."No.", ItemVariant.Code, Location.Code, Bin.Code, 1);
-
-        // [THEN] The entry must be closed
-        WarehouseEntry.Reset();
-        WarehouseEntry.SetRange("Entry Type", WarehouseEntry."Entry Type"::"Positive Adjmt.");
-        WarehouseEntry.SetRange("Location Code", Location.Code);
-        WarehouseEntry.SetRange("Bin Code", Bin.Code);
-        WarehouseEntry.SetRange("Item No.", Item."No.");
-        WarehouseEntry.SetRange("Variant Code", ItemVariant.Code);
-        WarehouseEntry.FindLast();
-        WarehouseEntry.TestField("BET FN Open", false);
-
-        // Find negative entry
-        WarehouseEntry2.Reset();
-        WarehouseEntry2.SetRange("Entry Type", WarehouseEntry."Entry Type"::"Negative Adjmt.");
-        WarehouseEntry2.SetRange("Location Code", Location.Code);
-        WarehouseEntry2.SetRange("Bin Code", Bin.Code);
-        WarehouseEntry2.SetRange("Item No.", Item."No.");
-        WarehouseEntry2.SetRange("Variant Code", ItemVariant.Code);
-        WarehouseEntry2.FindLast();
-
-        WarehouseEntry.TestField("BET FN Closed By Entry No", WarehouseEntry2."Entry No.");
-
     end;
 
     [Test]

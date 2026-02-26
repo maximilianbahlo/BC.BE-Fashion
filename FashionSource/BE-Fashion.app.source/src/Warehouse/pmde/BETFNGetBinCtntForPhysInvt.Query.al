@@ -15,6 +15,9 @@ query 5407669 "BET FN GetBinCtntForPhysInvt"
         {
             filter(Open_Filter; "BET FN Open")
             {
+                ObsoleteReason = '#47924 - Not useful anymore since BC14';
+                ObsoleteState = Pending;
+                ObsoleteTag = '27.4';
             }
             column(Location_Code; "Location Code")
             {

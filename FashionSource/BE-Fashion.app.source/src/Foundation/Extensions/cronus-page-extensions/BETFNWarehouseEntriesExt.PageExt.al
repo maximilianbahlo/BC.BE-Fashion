@@ -35,18 +35,34 @@ pageextension 5079228 "BET FN Warehouse Entries Ext" extends "Warehouse Entries"
             field("BET FN Remaining Quantity"; Rec."BET FN Remaining Quantity")
             {
                 ApplicationArea = All;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#47924 - Not useful anymore since BC14';
+                ObsoleteTag = '27.4';
+                Visible = false;
             }
             field("BET FN Remaining Quantity Base"; Rec."BET FN Remaining Quantity Base")
             {
                 ApplicationArea = All;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#47924 - Not useful anymore since BC14';
+                ObsoleteTag = '27.4';
+                Visible = false;
             }
             field("BET FN Open"; Rec."BET FN Open")
             {
                 ApplicationArea = All;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#47924 - Not useful anymore since BC14';
+                ObsoleteTag = '27.4';
+                Visible = false;
             }
             field("BET FN Positive"; Rec."BET FN Positive")
             {
                 ApplicationArea = All;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#47924 - Not useful anymore since BC14';
+                ObsoleteTag = '27.4';
+                Visible = false;
             }
         }
 

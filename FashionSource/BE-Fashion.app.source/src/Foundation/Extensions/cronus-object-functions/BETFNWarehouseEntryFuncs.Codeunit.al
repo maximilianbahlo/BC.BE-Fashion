@@ -34,11 +34,6 @@ codeunit 5138667 "BET FN Warehouse Entry Funcs"
         WarehouseEntry_PT."BET FN Size" := WarehouseJournalLine_PT."BET FN Size";
         WarehouseEntry_PT."BET FN Colour" := WarehouseJournalLine_PT."BET FN Colour";
         WarehouseEntry_PT."BET FN Item Category Code" := WarehouseJournalLine_PT."BET FN Item Category Code";
-        //statt: WarehouseEntry_PT.Open := true;
-        WarehouseEntry_PT."BET FN Open" := (WarehouseEntry_PT.Quantity <> 0);
-        WarehouseEntry_PT."BET FN Positive" := (WarehouseEntry_PT.Quantity > 0);
-        WarehouseEntry_PT."BET FN Remaining Quantity" := WarehouseEntry_PT.Quantity;
-        WarehouseEntry_PT."BET FN Remaining Quantity Base" := WarehouseEntry_PT."Qty. (Base)";
 
     end;
 
@@ -46,6 +41,7 @@ codeunit 5138667 "BET FN Warehouse Entry Funcs"
     /// CloseEntry.
     /// </summary>
     /// <param name="WhseEntry_PT">VAR Record "Warehouse Entry".</param>
+    [Obsolete('#47925 - Not useful since BC14', '27.4')]
     procedure CloseEntry(var WhseEntry_PT: Record "Warehouse Entry")
     var
         WhseEntry1_LT: Record "Warehouse Entry";
@@ -138,6 +134,7 @@ codeunit 5138667 "BET FN Warehouse Entry Funcs"
     /// <param name="WhseEntry_PT">Record "Warehouse Entry".</param>
     /// <param name="Bin_PT">VAR Record Bin.</param>
     /// <param name="IsHandled_P">VAR Boolean.</param>
+    [Obsolete('#47924 - Not useful anymore since BC14', '27.4')]
     procedure UpdateBinIsEmpty(WhseEntry_PT: Record "Warehouse Entry"; var Bin_PT: Record Bin; var IsHandled_P: Boolean)
     var
         WhseEntry2_LT: Record "Warehouse Entry";

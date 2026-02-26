@@ -2121,8 +2121,8 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         WarehouseEntry_LT.SetFilter("Zone Code", Zone_P);
         WarehouseEntry_LT.SetRange("Location Code", Location_P);
         WarehouseEntry_LT.SetRange("Variant Code", VariantCode_P);
-        WarehouseEntry_LT.CalcSums("BET FN Remaining Quantity");
-        exit(WarehouseEntry_LT."BET FN Remaining Quantity");
+        WarehouseEntry_LT.CalcSums("Qty. (Base)");
+        exit(WarehouseEntry_LT."Qty. (Base)");
     end;
 
     procedure CreatePickingPropFromSalesOrder(SalesHeader_PT: Record "Sales Header"; ShowWhseShipments_P: Boolean; ReleaseWhseShipments_P: Boolean; AskConfirm_P: Boolean)

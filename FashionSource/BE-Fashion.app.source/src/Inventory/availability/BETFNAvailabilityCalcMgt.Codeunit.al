@@ -765,8 +765,8 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                             WarehouseEntry_LT.SetFilter("Zone Code", ZoneFilter_L);
                             WarehouseEntry_LT.SetRange("Location Code", LocationInventory_LT.Code);
                             WarehouseEntry_LT.SetRange("Variant Code", VariantCode_L);
-                            WarehouseEntry_LT.CalcSums("BET FN Remaining Quantity");
-                            InventoryQty_L := InventoryQty_L + WarehouseEntry_LT."BET FN Remaining Quantity";
+                            WarehouseEntry_LT.CalcSums("Qty. (Base)");
+                            InventoryQty_L := InventoryQty_L + WarehouseEntry_LT."Qty. (Base)";
                         end else begin
                             ValueEntry_LT.SetFilter("Location Code", LocationInventory_LT.Code);
                             ValueEntry_LT.CalcSums("Item Ledger Entry Quantity");
