@@ -298,6 +298,32 @@ page 5079310 "BET FN Item Distribution"
                     end;
                 }
             }
+            group("Related Information")
+            {
+                Caption = 'Related Information';
+                action("Open Purchase Orders")
+                {
+                    Caption = 'Open Purchase Orders';
+                    ToolTip = 'Open purchase orders created from this distribution';
+                    Image = Purchase;
+                    Visible = not CreateTransfOrderVisible_G;
+                    Enabled = not CreateTransfOrderVisible_G;
+                    RunObject = page "Purchase Order List";
+                    RunPageLink = "BET FN Source Type" = const(Database::"BET FN Distribution Line Purch"),
+                                        "BET FN Source No" = field("No.");
+                }
+                action("Open Transfer Orders")
+                {
+                    Caption = 'Open Transfer Orders';
+                    ToolTip = 'Open transfer orders created from this distribution';
+                    Image = TransferOrder;
+                    Enabled = CreateTransfOrderVisible_G;
+                    Visible = CreateTransfOrderVisible_G;
+                    RunObject = page "Transfer Orders";
+                    RunPageLink = "BET FN Source Type" = const(Database::"BET FN Distribution Line Purch"),
+                                        "BET FN Source No" = field("No.");
+                }
+            }
             group("&Print")
             {
                 Caption = 'Print';
@@ -363,6 +389,12 @@ page 5079310 "BET FN Item Distribution"
                 {
                 }
                 actionref("Create IC Orders_Promoted"; "Create IC Orders")
+                {
+                }
+                actionref("Open Purchase Orders_Promoted"; "Open Purchase Orders")
+                {
+                }
+                actionref("Open Transfer Orders_Promoted"; "Open Transfer Orders")
                 {
                 }
             }

@@ -2257,6 +2257,8 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                 NEWPurchaseHeader_LT.Status := NEWPurchaseHeader_LT.Status::Open;
                 NEWPurchaseHeader_LT.Insert(true);
 
+                NEWPurchaseHeader_LT."BET FN Source Type" := Database::"BET FN Distribution Line Purch";
+                NEWPurchaseHeader_LT."BET FN Source No" := DistribLinePurch_PT."Distribution No.";
                 NEWPurchaseHeader_LT.Validate("Location Code", DistribLinePurch_PT."Location Code");
                 NEWPurchaseHeader_LT."BET FN Attached To Order" := SourcePurchHead_PT."No.";
                 NEWPurchaseHeader_LT."BET FN Direct Order" := true;
@@ -2388,8 +2390,6 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         TransferHeader_LT.SetCurrentKey("Transfer-from Code", TransferHeader_LT."Transfer-to Code");
         TransferHeader_LT.SetRange("Transfer-from Code", DistributionLine_PT."Distribute from Location Code");
         TransferHeader_LT.SetRange("Transfer-to Code", DistributionLine_PT."Location Code");
-        TransferHeader_LT.SetRange("BET FN Source Type", Database::"BET FN Distribution Hdr Purch");
-        TransferHeader_LT.SetRange("BET FN Source No", DistributionLine_PT."Distribution No.");
 
         if not TransferHeader_LT.Find('-') then begin
             TransferHeader_LT.Init();
@@ -2751,7 +2751,6 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         DistributionHeader_PT.Stored := true;
         DistributionHeader_PT.Modify();
     end;
-
 
     /// <summary>
     /// CheckOpenItemDistribution.
