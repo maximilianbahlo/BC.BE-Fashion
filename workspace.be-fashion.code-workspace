@@ -35,6 +35,9 @@
 		"git.branchPrefix": "feature/",
 		//#endregion
 		//#region Copilot
+		"chat.agentFilesLocations": {
+			"../.github/agents": true,
+		},
 		"github.copilot.chat.codeGeneration.useInstructionFiles": true,
 		"github.copilot.chat.commitMessageGeneration.instructions": [
 			{
