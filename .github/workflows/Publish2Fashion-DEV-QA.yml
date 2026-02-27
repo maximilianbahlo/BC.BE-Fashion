@@ -5,8 +5,8 @@ name: 'Publish2Fashion-DEV-QA'
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "0 2 * * 1-5"
+  # schedule:
+  #   - cron: "0 2 * * 1-5"
 
 env:
   appVersion: 'Latest'
