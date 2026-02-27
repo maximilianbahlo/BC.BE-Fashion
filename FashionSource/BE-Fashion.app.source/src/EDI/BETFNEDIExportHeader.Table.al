@@ -72,6 +72,12 @@ table 5407711 "BET FN EDI Export Header"
             TableRelation = if ("Document Type" = filter("OUT INVRPT" | "OUT SLSRPT")) "BET FN Brands Assigned"."Brand Code" where("Vendor No." = field("Vendor No."));
             ToolTip = 'Specifies the Brand.';
         }
+        field(11; "OUT INVRPT without Entries"; Boolean)
+        {
+            Caption = 'Full OUT INVRPT without Entries';
+            ToolTip = 'Specifies, that this is a full OUT INVRPT message that will be created without creating OUT INVRPT Entries and EDI Export Documents in the process.';
+            Editable = false;
+        }
         field(100; "EDI Export Entry Created"; Boolean)
         {
             Caption = 'EDI Export Entry Created';

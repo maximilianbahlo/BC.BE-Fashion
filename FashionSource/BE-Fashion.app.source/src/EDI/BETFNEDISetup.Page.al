@@ -456,6 +456,9 @@ page 5079440 "BET FN EDI Setup"
                 field("OUT INVRPT Immediately Export"; Rec."OUT INVRPT Immediately Export")
                 {
                 }
+                field("OUT INVRPT without Entries"; Rec."OUT INVRPT without Entries")
+                {
+                }
                 field("Summarize OUT Documents"; Rec."Summarize OUT Documents")
                 {
                 }

@@ -72,6 +72,7 @@
     var
         BETFNEDIErrorCodesSetup: Record "BET FN EDI Error Codes Setup";
         BETFNEDIExportHeader: Record "BET FN EDI Export Header";
+        TempBETFNEDIExportLine: Record "BET FN EDI Export Line" temporary;
         BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
         BETFNEDIExportMgt: Codeunit "BET FN EDI Export Mgt";
         BETFNOUTINVRPTMgt: Codeunit "BET FN OUT INVRPT Mgt";
@@ -82,8 +83,8 @@
             Database::"BET FN EDI Export Header":
                 if BETFNEDIExportHeader.Get(BETFNEDIExportHandler."Source No.") then begin
                     Clear(BETFNOUTINVRPTMgt);
-                    if BETFNOUTINVRPTMgt.CheckEDIInformation(BETFNEDIExportHandler, BETFNEDIExportHeader) then begin
-                        BETFNOUTINVRPTMgt.CreateINVRPTFromEDIExport(BETFNEDIExportHeader, BETFNEDIExportHandler);
+                    if BETFNOUTINVRPTMgt.CheckEDIInformationEx(BETFNEDIExportHandler, BETFNEDIExportHeader, TempBETFNEDIExportLine) then begin
+                        BETFNOUTINVRPTMgt.CreateINVRPTFromEDIExportEx(BETFNEDIExportHeader, BETFNEDIExportHandler, TempBETFNEDIExportLine);
                         BETFNEDIExportMgt.UpdateStatusEdiExportHandlerEx(BETFNEDIExportHandler."Entry No.", BETFNEDIExportHandler.Status::Export);
                     end;
                 end else begin

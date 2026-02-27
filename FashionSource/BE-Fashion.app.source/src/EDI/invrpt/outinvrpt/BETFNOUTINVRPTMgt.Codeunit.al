@@ -180,11 +180,13 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
                         OUTINVRPTHeader_LT.Modify();
 
                         if WriteStatus then begin
-                            EDIExportEntry_LT.Reset();
-                            EDIExportEntry_LT.SetRange("OUT Document No.", TempOUTINVRPTHeaderTemp_GTT."No.");
+                            if not OUTINVRPTHeader_LT."OUT INVRPT without Entries" then begin
+                                EDIExportEntry_LT.Reset();
+                                EDIExportEntry_LT.SetRange("OUT Document No.", TempOUTINVRPTHeaderTemp_GTT."No.");
 
-                            if not EDIExportEntry_LT.IsEmpty() then
-                                EDIExportEntry_LT.ModifyAll("OUT Document Exported", true);
+                                if not EDIExportEntry_LT.IsEmpty() then
+                                    EDIExportEntry_LT.ModifyAll("OUT Document Exported", true);
+                            end;
 
                             //Aktualisieren des Status bei zugehörigem Export Handler
                             OUTINVRPTHeader2_LT.Reset();
@@ -681,6 +683,7 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
         exit(EDIPartner_LT."Create OUT INVRPT Adjustment");
     end;
 
+    [Obsolete('Use CreateINVRPTFromEDIExportEx instead.', '27.3')]
     procedure CreateINVRPTFromEDIExport(var EDIExportHeader_PT: Record "BET FN EDI Export Header"; var EDIExportHandler_PT: Record "BET FN EDI Export Handler")
     var
         EDIExportLine_LT: Record "BET FN EDI Export Line";
@@ -699,6 +702,50 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
                 NextPosNo_L := NextPosNo_L + 1;
                 CreateOutInvrptLineFromEdiExportLine(OUTINVRPTHeader_LT, EDIExportHeader_PT, EDIExportLine_LT, NextLineNo_L);
             until EDIExportLine_LT.Next() = 0;
+        end;
+    end;
+
+    procedure CreateINVRPTFromEDIExportEx(var BETFNEDIExportHeader: Record "BET FN EDI Export Header"; var BETFNEDIExportHandler: Record "BET FN EDI Export Handler"; var TempBETFNEDIExportLine: Record "BET FN EDI Export Line" temporary)
+    var
+        BETFNEDIExportLine: Record "BET FN EDI Export Line";
+        BETFNOUTINVRPTHeader: Record "BET FN OUT INVRPT Header";
+        NextLineNo: Integer;
+        NextPosNo: Integer;
+    begin
+        if BETFNEDIExportHeader."OUT INVRPT without Entries" then begin
+            TempBETFNEDIExportLine.Reset();
+            TempBETFNEDIExportLine.SetRange("Document No.", BETFNEDIExportHeader."No.");
+
+            if TempBETFNEDIExportLine.Find('-') then begin
+                this.CreateOutInvrptHeader(BETFNOUTINVRPTHeader, BETFNEDIExportHeader, BETFNEDIExportHandler);
+
+                Clear(NextLineNo);
+                Clear(NextPosNo);
+
+                repeat
+                    NextLineNo += 10000;
+                    NextPosNo += 1;
+
+                    this.CreateOutInvrptLineFromEdiExportLine(BETFNOUTINVRPTHeader, BETFNEDIExportHeader, TempBETFNEDIExportLine, NextLineNo);
+                until TempBETFNEDIExportLine.Next() = 0;
+            end;
+        end else begin
+            BETFNEDIExportLine.Reset();
+            BETFNEDIExportLine.SetRange("Document No.", BETFNEDIExportHeader."No.");
+
+            if BETFNEDIExportLine.FindSet(false) then begin
+                this.CreateOutInvrptHeader(BETFNOUTINVRPTHeader, BETFNEDIExportHeader, BETFNEDIExportHandler);
+
+                Clear(NextLineNo);
+                Clear(NextPosNo);
+
+                repeat
+                    NextLineNo += 10000;
+                    NextPosNo += 1;
+
+                    this.CreateOutInvrptLineFromEdiExportLine(BETFNOUTINVRPTHeader, BETFNEDIExportHeader, BETFNEDIExportLine, NextLineNo);
+                until BETFNEDIExportLine.Next() = 0;
+            end;
         end;
     end;
 
@@ -768,6 +815,8 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
         if OUTINVRPTHeader_PT."Inventory Report No." = '' then
             OUTINVRPTHeader_PT."Inventory Report No." := OUTINVRPTHeader_PT."No.";
 
+        OUTINVRPTHeader_PT."OUT INVRPT without Entries" := EDIExportHeader_PT."OUT INVRPT without Entries";
+
         OnBeforeModifyOUTINVRPTHeader(EDIExportHandler_PT, EDIExportHeader_PT, OUTINVRPTHeader_PT);
 
         OUTINVRPTHeader_PT.Modify();
@@ -799,19 +848,21 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
 
         OUTINVRPTLine_LT."EDI Export Entry No." := EDIExportLine_PT."Source Entry No.";
 
-        if EDIExportEntry_LT.Get(OUTINVRPTLine_LT."EDI Export Entry No.") then begin
-            EDIExportEntry_LT."OUT Document Created" := true;
-            EDIExportEntry_LT."OUT Document No." := OUTINVRPTHeader_PT."No.";
-            EDIExportEntry_LT."Document No." := OUTINVRPTHeader_PT."No.";
-            EDIExportEntry_LT."OUT Document Creation Date" := WorkDate();
-            EDIExportEntry_LT.Modify();
-        end;
+        if OUTINVRPTLine_LT."EDI Export Entry No." <> 0 then
+            if EDIExportEntry_LT.Get(OUTINVRPTLine_LT."EDI Export Entry No.") then begin
+                EDIExportEntry_LT."OUT Document Created" := true;
+                EDIExportEntry_LT."OUT Document No." := OUTINVRPTHeader_PT."No.";
+                EDIExportEntry_LT."Document No." := OUTINVRPTHeader_PT."No.";
+                EDIExportEntry_LT."OUT Document Creation Date" := WorkDate();
+                EDIExportEntry_LT.Modify();
+            end;
 
         OnBeforeInsertOUTINVRPTLine(EDIExportHeader_PT, EDIExportLine_PT, OUTINVRPTHeader_PT, OUTINVRPTLine_LT);
 
         OUTINVRPTLine_LT.Insert();
     end;
 
+    [Obsolete('Replaced by CheckEDIInformationEx, use this method instead.', '27.3')]
     procedure CheckEDIInformation(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; EDIExportHeader_PT: Record "BET FN EDI Export Header"): Boolean
     var
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
@@ -959,6 +1010,235 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
 
     end;
 
+    procedure CheckEDIInformationEx(var BETFNEDIExportHandler: Record "BET FN EDI Export Handler"; BETFNEDIExportHeader: Record "BET FN EDI Export Header"; var TempBETFNEDIExportLine: Record "BET FN EDI Export Line" temporary): Boolean
+    var
+        BETFNEDIErrorCodesSetup: Record "BET FN EDI Error Codes Setup";
+        BETFNEDIExportLine: Record "BET FN EDI Export Line";
+        BETFNOUTINVRPTHeader: Record "BET FN OUT INVRPT Header";
+        BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
+        DocumentIsEmptyErr: Label 'Document %1, Line %2, Field %3 is empty.', Comment = '%1 document no., %2 line no., %3 field caption';
+        NoExportExistingExportLinesErr: Label 'No Export existing export lines.';
+        ErrorText_L: Text;
+    begin
+        // Prüft den Export Entry auf Fehler
+        TempBETFNEDIExportLine.Reset();
+        TempBETFNEDIExportLine.DeleteAll();
+
+        BETFNEDIMgt.ClearAssignedErrorCodes(Database::"BET FN EDI Export Handler", '', BETFNEDIExportHandler."Entry No.");
+        BETFNEDIErrorCodesSetup.Get();
+
+        Clear(BETFNEDIMgt);
+        BETFNEDIMgt.SetSkipError(true);
+        BETFNEDIExportHandler."Has Error" := false;
+
+        BETFNEDIExportLine.Reset();
+        BETFNEDIExportLine.SetCurrentKey("Document No.", GTIN, Quantity);
+        BETFNEDIExportLine.SetRange("Document No.", BETFNEDIExportHeader."No.");
+
+        // with OUT INVRPT without entries, there are no EDI export lines
+        if not BETFNEDIExportLine.IsEmpty() or BETFNEDIExportHeader."OUT INVRPT without Entries" then begin
+            case BETFNEDIExportHeader."OUT INVRPT Type" of
+                BETFNEDIExportHeader."OUT INVRPT Type"::Transfer:
+                    begin
+                        // GLN Umlagerung von überprüfen !!
+                        BETFNEDIMgt.GetGLN(Enum::"BET FN EDI Source Part. Type"::Location, BETFNEDIExportHeader."Transfer from Location Code", '', ErrorText_L);
+                        if ErrorText_L <> '' then begin
+                            BETFNEDIExportHandler."Has Error" := true;
+                            BETFNEDIMgt.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', BETFNEDIExportHandler."Entry No.",
+                                                                BETFNEDIErrorCodesSetup."Default Error Code", ErrorText_L, BETFNOUTINVRPTHeader.FieldCaption("GLN Sender Location"));
+                        end;
+
+                        // GLN Umlagerung nach überprüfen !!
+                        BETFNEDIMgt.GetGLN(Enum::"BET FN EDI Source Part. Type"::Location, BETFNEDIExportHeader."Transfer To Location Code", '', ErrorText_L);
+                        if ErrorText_L <> '' then begin
+                            BETFNEDIExportHandler."Has Error" := true;
+                            BETFNEDIMgt.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', BETFNEDIExportHandler."Entry No.", BETFNEDIErrorCodesSetup."Default Error Code", ErrorText_L, BETFNOUTINVRPTHeader.FieldCaption("GLN Receiver Location"));
+                        end;
+                    end;
+
+                BETFNEDIExportHeader."OUT INVRPT Type"::Inventory:
+                    begin
+                        // GLN Lagerort überprüfen !!
+                        BETFNEDIMgt.GetGLN(Enum::"BET FN EDI Source Part. Type"::Location, BETFNEDIExportHeader."Inventory Location Code", '', ErrorText_L);
+                        if ErrorText_L <> '' then begin
+                            BETFNEDIExportHandler."Has Error" := true;
+                            BETFNEDIMgt.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', BETFNEDIExportHandler."Entry No.", BETFNEDIErrorCodesSetup."Default Error Code", ErrorText_L, BETFNOUTINVRPTHeader.FieldCaption("GLN Location"));
+                        end;
+                    end;
+
+                BETFNEDIExportHeader."OUT INVRPT Type"::Adjustment:
+                    begin
+                        // GLN Lagerort überprüfen !!
+                        BETFNEDIMgt.GetGLN(Enum::"BET FN EDI Source Part. Type"::Location, BETFNEDIExportHeader."Location Code", '', ErrorText_L);
+                        if ErrorText_L <> '' then begin
+                            BETFNEDIExportHandler."Has Error" := true;
+                            BETFNEDIMgt.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', BETFNEDIExportHandler."Entry No.", BETFNEDIErrorCodesSetup."Default Error Code", ErrorText_L, BETFNOUTINVRPTHeader.FieldCaption("GLN Location"));
+                        end;
+                    end;
+            end;
+
+            // GLN Empfänger überprüfen !!
+            BETFNEDIMgt.GetGLN(Enum::"BET FN EDI Source Part. Type"::Vendor, BETFNEDIExportHeader."Vendor No.", '', ErrorText_L);
+
+            if BETFNEDIMgt.GetReceiverFromEdiPartnerCode(BETFNEDIExportHeader."EDI Partner Code", ErrorText_L) = '' then
+                BETFNEDIMgt.GetGLN(Enum::"BET FN EDI Source Part. Type"::Vendor, BETFNEDIExportHeader."Vendor No.", '', ErrorText_L);
+
+            if ErrorText_L <> '' then begin
+                BETFNEDIExportHandler."Has Error" := true;
+                BETFNEDIMgt.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', BETFNEDIExportHandler."Entry No.", BETFNEDIErrorCodesSetup."Default Error Code", ErrorText_L, BETFNOUTINVRPTHeader.FieldCaption("ID Receiver"));
+            end;
+
+            // GLN Absender überprüfen !!
+            BETFNEDIMgt.GetGLN(Enum::"BET FN EDI Source Part. Type"::"Own ILN", '', '', ErrorText_L);
+
+            if ErrorText_L <> '' then begin
+                BETFNEDIExportHandler."Has Error" := true;
+                BETFNEDIMgt.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', BETFNEDIExportHandler."Entry No.", BETFNEDIErrorCodesSetup."Default Error Code", ErrorText_L, BETFNOUTINVRPTHeader.FieldCaption("ID Sender"));
+            end;
+
+            if BETFNEDIExportHeader."OUT INVRPT without Entries" then
+                this.CreateTemporaryEDIExportLinesOUTINVRPT(BETFNEDIExportHandler, BETFNEDIExportHeader, BETFNEDIErrorCodesSetup, TempBETFNEDIExportLine)
+            else begin
+                BETFNEDIExportLine.SetRange(GTIN, '');  // GTIN Prüfen, ob gefüllt !!
+
+                if BETFNEDIExportLine.FindSet(false) then
+                    repeat
+                        BETFNEDIExportHandler."Has Error" := true;
+                        ErrorText_L := StrSubstNo(DocumentIsEmptyErr, BETFNEDIExportLine."Document No.", BETFNEDIExportLine."Line No.", BETFNEDIExportLine.FieldCaption(GTIN));
+                        BETFNEDIMgt.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', BETFNEDIExportHandler."Entry No.", BETFNEDIErrorCodesSetup."Default Error Code", ErrorText_L, BETFNEDIExportLine.FieldCaption(GTIN));
+                    until BETFNEDIExportLine.Next() = 0;
+            end;
+        end else begin
+            BETFNEDIExportHandler."Has Error" := true;
+            BETFNEDIMgt.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', BETFNEDIExportHandler."Entry No.", BETFNEDIErrorCodesSetup."Default Error Code", NoExportExistingExportLinesErr, '');
+        end;
+
+        BETFNEDIExportHandler.Modify();
+        exit(not BETFNEDIExportHandler."Has Error");
+    end;
+
+    local procedure CreateTemporaryEDIExportLinesOUTINVRPT(var BETFNEDIExportHandler: Record "BET FN EDI Export Handler"; BETFNEDIExportHeader: Record "BET FN EDI Export Header"; BETFNEDIErrorCodesSetup: Record "BET FN EDI Error Codes Setup"; var TempBETFNEDIExportLine: Record "BET FN EDI Export Line" temporary)
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+        BETFNOUTINVRPTCalcDirect: Query "BET FN OUT INVRPT Calc. Direct";
+        NextLineNo: Integer;
+        InventoriesFound: Boolean;
+        IsHandled: Boolean;
+        ErrorText: Text;
+        ProgressDialog: Dialog;
+        Progress: Integer;
+        GTINMissingForItemVariantErr: Label 'There is no valid GTIN for item no. %1, colour code %2, size run %3 and size %4. The INVRPT cannot be created.', Comment = '%1 item no., %2 colour code, %3 size run, %4 size';
+        NoInventoriesFoundForCombinationErr: Label 'There are no inventories for the combination of vendor, location and posting date.';
+        ProgressLbl: Label 'Calculating inventories for vendor %1 and location %2', Comment = '%1 vendor no., %2 location code';
+        ProgressTxt: Label ' ... #1#####', Comment = '#1 progress';
+    begin
+        BETFNEDIExportHeader.TestField("OUT INVRPT without Entries");
+        BETFNEDIExportHeader.TestField("OUT INVRPT Type", BETFNEDIExportHeader."OUT INVRPT Type"::Inventory);
+        BETFNEDIExportHeader.TestField("Vendor No.");
+        BETFNEDIExportHeader.TestField("Posting Date To");
+        BETFNEDIExportHeader.TestField("Inventory Location Code");
+
+        IsHandled := false;
+
+        this.OnBeforeCreateTemporaryEDIExportLinesOUTINVRPT(BETFNEDIExportHandler, BETFNEDIExportHeader, BETFNEDIErrorCodesSetup, TempBETFNEDIExportLine, IsHandled);
+
+        if IsHandled then
+            exit;
+
+        Clear(BETFNOUTINVRPTCalcDirect);
+        BETFNOUTINVRPTCalcDirect.SetRange(VendorNo, BETFNEDIExportHeader."Vendor No.");
+        BETFNOUTINVRPTCalcDirect.SetFilter(PostingDate, '..%1', BETFNEDIExportHeader."Posting Date To");
+        BETFNOUTINVRPTCalcDirect.SetRange(LocationCode, BETFNEDIExportHeader."Inventory Location Code");
+        BETFNOUTINVRPTCalcDirect.SetFilter(Quantity, '<>%1', 0);
+        BETFNOUTINVRPTCalcDirect.Open();
+
+        NextLineNo := 10000;
+        InventoriesFound := false;
+
+        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+
+        if GuiAllowed() then begin
+            Progress := 0;
+            ProgressDialog.Open(StrSubstNo(ProgressLbl, BETFNEDIExportHeader."Vendor No.", BETFNEDIExportHeader."Inventory Location Code") + ProgressTxt, Progress);
+        end;
+
+        while BETFNOUTINVRPTCalcDirect.Read() do begin
+            if GuiAllowed() then begin
+                Progress += 1;
+
+                ProgressDialog.Update(1, Progress);
+            end;
+
+            InventoriesFound := true;
+            Clear(TempBETFNEDIExportLine);
+
+            TempBETFNEDIExportLine."Document No." := BETFNEDIExportHeader."No.";
+            TempBETFNEDIExportLine."Line No." := NextLineNo;
+
+            NextLineNo += 10000;
+
+            TempBETFNEDIExportLine."Posting Date" := BETFNEDIExportHeader."Posting Date To";
+            TempBETFNEDIExportLine."Item No." := BETFNOUTINVRPTCalcDirect.ItemNo;
+            TempBETFNEDIExportLine."Variant Code" := BETFNOUTINVRPTCalcDirect.VariantCode;
+            TempBETFNEDIExportLine."Vendor Item No. 50" := BETFNOUTINVRPTCalcDirect.Vendor_Item_No_;
+            TempBETFNEDIExportLine."Size Run" := BETFNOUTINVRPTCalcDirect.BET_FN_Size_Run;
+            TempBETFNEDIExportLine.Size := BETFNOUTINVRPTCalcDirect.BETFNSize;
+            TempBETFNEDIExportLine.Colour := BETFNOUTINVRPTCalcDirect.BETFNColour;
+            TempBETFNEDIExportLine."EDI Partner Code" := BETFNEDIExportHeader."EDI Partner Code";
+            TempBETFNEDIExportLine.GTIN := this.FindGTIN(BETFNOUTINVRPTCalcDirect.ItemNo, BETFNOUTINVRPTCalcDirect.VariantCode, BETFNFashionSetup);
+            TempBETFNEDIExportLine.Quantity := BETFNOUTINVRPTCalcDirect.Quantity;
+            TempBETFNEDIExportLine."Source Type" := 0;
+            TempBETFNEDIExportLine."Source Entry No." := 0;
+
+            if TempBETFNEDIExportLine.GTIN = '' then begin
+                BETFNEDIExportHandler."Has Error" := true;
+                ErrorText := StrSubstNo(GTINMissingForItemVariantErr, TempBETFNEDIExportLine."Item No.", TempBETFNEDIExportLine.Colour, TempBETFNEDIExportLine."Size Run", TempBETFNEDIExportLine.Size);
+                BETFNEDIMgt.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', BETFNEDIExportHandler."Entry No.", BETFNEDIErrorCodesSetup."Default Error Code", ErrorText, TempBETFNEDIExportLine.FieldCaption(GTIN));
+            end else
+                TempBETFNEDIExportLine.Insert();
+        end;
+
+        if GuiAllowed() then
+            ProgressDialog.Close();
+
+        if not InventoriesFound then begin
+            BETFNEDIExportHandler."Has Error" := true;
+            BETFNEDIMgt.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', BETFNEDIExportHandler."Entry No.", BETFNEDIErrorCodesSetup."Default Error Code", NoInventoriesFoundForCombinationErr, '');
+        end;
+    end;
+
+    procedure FindGTIN(ItemNo: Code[20]; VariantCode: Code[10]; BETFNFashionSetup: Record "BET FN Fashion Setup"): Code[50]
+    var
+        ItemReference: Record "Item Reference";
+        IsHandled: Boolean;
+        Result: Code[50];
+    begin
+        IsHandled := false;
+        Result := '';
+
+        this.OnBeforeFindGTIN(ItemNo, VariantCode, BETFNFashionSetup, IsHandled, Result);
+
+        if IsHandled then
+            exit(Result);
+
+        Clear(ItemReference);
+
+        ItemReference.Reset();
+        ItemReference.SetCurrentKey("Item No.", "Variant Code");
+        ItemReference.SetRange("Item No.", ItemNo);
+        ItemReference.SetRange("Variant Code", VariantCode);
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+
+        if not BETFNFashionSetup."Test Database" then
+            ItemReference.SetFilter("Reference No.", '<>2*');    // do not use internal EANs
+
+        if ItemReference.FindFirst() then;
+
+        exit(ItemReference."Reference No.");
+    end;
+
     procedure SetHideDialog(HideDialog_P: Boolean)
     begin
         HideDialog_G := HideDialog_P;
@@ -966,7 +1246,6 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
 
     procedure CreateEDIExportEntriesForFullExport(BETFNEDIPartner: Record "BET FN EDI Partner"; VendorNo: Code[20])
     var
-        ItemReference: Record "Item Reference";
         BETFNEDIExportEntry: Record "BET FN EDI Export Entry";
         ItemVariant: Record "Item Variant";
         Location: Record Location;
@@ -976,9 +1255,10 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
         BETFNOUTINVRPTCalcInv: Query "BET FN OUT INVRPT Calc. Inv.";
         IsHandled: Boolean;
         EntryNo: Integer;
+        GTIN: Code[50];
     begin
         IsHandled := false;
-        OnBeforeCreateEDIExportEntriesForFullExportsBETFNEDIPartner(BETFNEDIPartner, VendorNo, IsHandled);
+        this.OnBeforeCreateEDIExportEntriesForFullExportsBETFNEDIPartner(BETFNEDIPartner, VendorNo, IsHandled);
 
         if IsHandled then
             exit;
@@ -1000,21 +1280,12 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
         while BETFNOUTINVRPTCalcInv.Read() do begin
             Location.Get(BETFNOUTINVRPTCalcInv.LocationCode);   // must exist
 
-            if CheckCreateEDIExportEntryForEDIPartnerAndLocation(BETFNEDIPartner, Location) then begin
+            if this.CheckCreateEDIExportEntryForEDIPartnerAndLocation(BETFNEDIPartner, Location) then begin
                 ItemVariant.Get(BETFNOUTINVRPTCalcInv.ItemNo, BETFNOUTINVRPTCalcInv.VariantCode);   // must exist
 
-                Clear(ItemReference);
-                ItemReference.Reset();
-                ItemReference.SetCurrentKey("Item No.", "Variant Code");
-                ItemReference.SetRange("Item No.", BETFNOUTINVRPTCalcInv.ItemNo);
-                ItemReference.SetRange("Variant Code", BETFNOUTINVRPTCalcInv.VariantCode);
-                ItemReference.BETFNSetGTINReferenceTypeFilter();
-
                 BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
-                if not BETFNFashionSetup."Test Database" then
-                    ItemReference.SetFilter("Reference No.", '<>2*');    // do not use internal EANs
 
-                if ItemReference.FindFirst() then;
+                GTIN := this.FindGTIN(BETFNOUTINVRPTCalcInv.ItemNo, BETFNOUTINVRPTCalcInv.VariantCode, BETFNFashionSetup);
 
                 Clear(BETFNEDIExportEntry);
                 BETFNEDIExportEntry.Reset();
@@ -1022,7 +1293,7 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
                 BETFNEDIExportEntry.SetRange("OUT INVRPT Type", BETFNEDIExportEntry."OUT INVRPT Type"::Inventory);
                 BETFNEDIExportEntry.SetRange("OUT INVRPT Document Type", BETFNEDIPartner."OUT INVRPT Phy. Inv. Doc Type");
                 BETFNEDIExportEntry.SetRange("EDI Partner Code", BETFNEDIPartner.Code);
-                BETFNEDIExportEntry.SetRange(GTIN, ItemReference."Reference No.");
+                BETFNEDIExportEntry.SetRange(GTIN, GTIN);
                 BETFNEDIExportEntry.SetRange("Posting Date", WorkDate());
                 BETFNEDIExportEntry.SetRange("Location Code", BETFNOUTINVRPTCalcInv.LocationCode);
 
@@ -1034,7 +1305,7 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
                     BETFNEDIExportEntry."OUT INVRPT Document Type" := BETFNEDIPartner."OUT INVRPT Phy. Inv. Doc Type";
                     BETFNEDIExportEntry."Item Category Code" := BETFNOUTINVRPTCalcInv.ItemCategoryCode;
                     BETFNEDIExportEntry.Division := BETFNOUTINVRPTCalcInv.DivisionCode;
-                    BETFNEDIExportEntry.GTIN := CopyStr(ItemReference."Reference No.", 1, MaxStrLen(BETFNEDIExportEntry.GTIN));
+                    BETFNEDIExportEntry.GTIN := GTIN;
                     BETFNEDIExportEntry."EDI Partner Code" := BETFNEDIPartner.Code;
                     BETFNEDIExportEntry."Item No." := BETFNOUTINVRPTCalcInv.ItemNo;
                     BETFNEDIExportEntry."Location Code" := BETFNOUTINVRPTCalcInv.LocationCode;
@@ -1059,7 +1330,7 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
         end;
     end;
 
-    local procedure CheckCreateEDIExportEntryForEDIPartnerAndLocation(BETFNEDIPartner: Record "BET FN EDI Partner"; Location: Record Location): Boolean
+    internal procedure CheckCreateEDIExportEntryForEDIPartnerAndLocation(BETFNEDIPartner: Record "BET FN EDI Partner"; Location: Record Location): Boolean
     var
         IsHandled: Boolean;
         Result: Boolean;
@@ -1118,6 +1389,16 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeInsertOUTINVRPTLine(BETFNEDIExportHeader: Record "BET FN EDI Export Header"; BETFNEDIExportLine: Record "BET FN EDI Export Line"; BETFNOUTINVRPTHeader: Record "BET FN OUT INVRPT Header"; var BETFNOUTINVRPTLine: Record "BET FN OUT INVRPT Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateTemporaryEDIExportLinesOUTINVRPT(var BETFNEDIExportHandler: Record "BET FN EDI Export Handler"; BETFNEDIExportHeader: Record "BET FN EDI Export Header"; BETFNEDIErrorCodesSetup: Record "BET FN EDI Error Codes Setup"; var TempBETFNEDIExportLine: Record "BET FN EDI Export Line" temporary; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFindGTIN(ItemNo: Code[20]; VariantCode: Code[10]; BETFNFashionSetup: Record "BET FN Fashion Setup"; var IsHandled: Boolean; var Result: Code[50])
     begin
     end;
 }

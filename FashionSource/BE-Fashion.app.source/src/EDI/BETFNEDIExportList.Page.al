@@ -55,6 +55,9 @@ page 5407769 "BET FN EDI Export List"
                 field("OUT INVRPT Type"; Rec."OUT INVRPT Type")
                 {
                 }
+                field("OUT INVRPT without Entries"; Rec."OUT INVRPT without Entries")
+                {
+                }
                 field("Posting Date From"; Rec."Posting Date From")
                 {
                     ToolTip = 'Specifies the Posting Date From.';

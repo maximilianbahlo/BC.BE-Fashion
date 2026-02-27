@@ -41,6 +41,9 @@ query 5407705 "BET FN Calc INVRPT Expt Ent Lt"
                 column(CreateOUTINVRPTAdjustment; "Create OUT INVRPT Adjustment")
                 {
                 }
+                filter(OUT_INVRPT_Full_Export; "OUT INVRPT Full Export")
+                {
+                }
                 filter(EDIPartnerCode_Filter; "Code")
                 {
                 }

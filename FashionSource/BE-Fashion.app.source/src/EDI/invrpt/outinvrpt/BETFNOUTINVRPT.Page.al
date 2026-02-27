@@ -51,6 +51,9 @@ page 5079475 "BET FN OUT INVRPT"
                 field("Event No."; Rec."Event No.")
                 {
                 }
+                field("OUT INVRPT without Entries"; Rec."OUT INVRPT without Entries")
+                {
+                }
                 field("Record Key"; Rec."Record Key")
                 {
                 }

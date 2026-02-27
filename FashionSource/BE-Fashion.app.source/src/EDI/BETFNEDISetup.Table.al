@@ -810,6 +810,11 @@ table 5079440 "BET FN EDI Setup"
                     Rec.TestField("ExportFileEncoding", Rec."ExportFileEncoding"::"UTF-8");
             end;
         }
+        field(316; "OUT INVRPT without Entries"; Boolean)
+        {
+            Caption = 'Full OUT INVRPT without Entries';
+            ToolTip = 'Specifies if full OUT INVRPT messages will be created and exported without creating OUT INVRPT Entries and EDI Export Documents in the process.';
+        }
     }
 
     keys

@@ -57,6 +57,9 @@ page 5407770 "BET FN EDI Export"
                     field("OUT INVRPT Type"; Rec."OUT INVRPT Type")
                     {
                     }
+                    field("OUT INVRPT without Entries"; Rec."OUT INVRPT without Entries")
+                    {
+                    }
                     field("OUT INVRPT Document Type"; Rec."OUT INVRPT Document Type")
                     {
                     }

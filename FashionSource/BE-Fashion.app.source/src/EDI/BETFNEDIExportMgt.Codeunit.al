@@ -1137,6 +1137,7 @@ codeunit 5407707 "BET FN EDI Export Mgt"
     var
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
         EDIExportHeader_LT: Record "BET FN EDI Export Header";
+        TempBETFNEDIExportLine: Record "BET FN EDI Export Line" temporary;
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         OUTINVRPTMgt_LC: Codeunit "BET FN OUT INVRPT Mgt";
         EdiExportDocDoesNotExistErr: Label 'EDI Export-Doc. %1 does not exist.', Comment = '%1 primary key';
@@ -1146,8 +1147,8 @@ codeunit 5407707 "BET FN EDI Export Mgt"
             Database::"BET FN EDI Export Header":
                 if EDIExportHeader_LT.Get(EDIExportHandler_PT."Source No.") then begin
                     Clear(OUTINVRPTMgt_LC);
-                    if OUTINVRPTMgt_LC.CheckEDIInformation(EDIExportHandler_PT, EDIExportHeader_LT) then begin
-                        OUTINVRPTMgt_LC.CreateINVRPTFromEDIExport(EDIExportHeader_LT, EDIExportHandler_PT);
+                    if OUTINVRPTMgt_LC.CheckEDIInformationEx(EDIExportHandler_PT, EDIExportHeader_LT, TempBETFNEDIExportLine) then begin
+                        OUTINVRPTMgt_LC.CreateINVRPTFromEDIExportEx(EDIExportHeader_LT, EDIExportHandler_PT, TempBETFNEDIExportLine);
                         UpdateStatusEdiExportHandlerEx(EDIExportHandler_PT."Entry No.", EDIExportHandler_PT.Status::Export);
                     end;
                 end else begin

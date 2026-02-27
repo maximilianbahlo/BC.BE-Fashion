@@ -78,6 +78,12 @@ table 5079467 "BET FN OUT INVRPT Header"
             TableRelation = "BET FN EDI Event Journal"."Event No.";
             ToolTip = 'Specifies the Event No.';
         }
+        field(17; "OUT INVRPT without Entries"; Boolean)
+        {
+            Caption = 'Full OUT INVRPT without Entries';
+            ToolTip = 'Specifies, that this is a full OUT INVRPT message that will be created without creating OUT INVRPT Entries and EDI Export Documents in the process.';
+            Editable = false;
+        }
         field(100; "Source Subtype"; Integer)
         {
             Caption = 'Source Subtype';
