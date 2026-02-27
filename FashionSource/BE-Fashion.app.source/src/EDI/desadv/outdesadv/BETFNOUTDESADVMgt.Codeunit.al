@@ -185,7 +185,6 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
                     // Positionsdaten
                     OUTDESADVLine_LT.Reset();
                     OUTDESADVLine_LT.SetRange("Document No.", TempOUTDESADVHeader_GTT."No.");
-                    OUTDESADVLine_LT.SetFilter("Source No.", VERPACLine_LT."Source No.");
                     if OUTDESADVLine_LT.FindSet() then begin
                         LastFieldNo_L := EDIMgt_LC.GetLastFieldNo(OUTDESADVLine_LT);
                         if not HideDialog_G then
