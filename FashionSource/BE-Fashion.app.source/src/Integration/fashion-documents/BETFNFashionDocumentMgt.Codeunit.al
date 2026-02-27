@@ -57,34 +57,24 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
     /// <param name="RecordRef">The RecordRef of the source table.</param>
     procedure CreateDocumentFromCamera(RecordRef: RecordRef)
     var
-        BETFNFashionDocument: Record "BET FN Fashion Document";
-        BETFNFashionSetup: Record "BET FN Fashion Setup";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         Camera: Codeunit Camera;
+        TempBlob: Codeunit "Temp Blob";
+        TempBlobList: Codeunit "Temp Blob List";
         PictureInStream: InStream;
+        TempBlobOutStream: OutStream;
+        FileNames: List of [Text];
         CameraNotAvailableErr: Label 'Camera is not available. Please check your device settings and make sure you are logged-in via a secure connection (HTTPS).';
         CouldNotTakePictureErr: Label 'Could not take a picture. Please check your device settings and make sure you are logged-in via a secure connection (HTTPS).';
         PictureName: Text;
     begin
         if not Camera.IsAvailable() then
             Error(CameraNotAvailableErr);
-
         if Camera.GetPicture(PictureInStream, PictureName) then begin
-            BETFNFashionDocument := CreateDocument(RecordRef);
-
-            BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
-            case BETFNFashionDocument."Source Table" of
-                Database::"Purchase Line":
-                    if BETFNFashionSetup."Img Attachment Type (Purchase)" <> '' then
-                        BETFNFashionDocument.Validate("Attachment Type", BETFNFashionSetup."Img Attachment Type (Purchase)");
-                Database::"Sales Line":
-                    if BETFNFashionSetup."Img Attachment Type (Sales)" <> '' then
-                        BETFNFashionDocument.Validate("Attachment Type", BETFNFashionSetup."Img Attachment Type (Sales)");
-            end;
-
-            UploadFromStream(BETFNFashionDocument, PictureInStream, 'Camera');
-
-            BETFNFashionDocument.Modify(true);
+            FileNames.Add(PictureName);
+            TempBlobOutStream := TempBlob.CreateOutStream();
+            CopyStream(TempBlobOutStream, PictureInStream);
+            TempBlobList.Add(TempBlob);
+            UploadMultipleFiles(TempBlobList, FileNames, RecordRef);
         end else
             Error(CouldNotTakePictureErr);
     end;
@@ -550,10 +540,18 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
         if not this.FillMultipleImportTempRec(TempBlobList, FileNames, SourceTable, SourceSystemId, TempBETFNFashionDocument) then
             exit;
 
-        FashionDocMultipleUpload.SetTempRecord(TempBETFNFashionDocument);
-
         RecRef.Open(SourceTable);
         RecRef.GetBySystemId(SourceSystemId);
+
+        // skip page if attachment types already set (e.g. default type from setups)
+        TempBETFNFashionDocument.SetRange("Attachment Type", '');
+        if TempBETFNFashionDocument.IsEmpty() then begin
+            this.CreateFashionDocumentsFromTempRec(TempBETFNFashionDocument, RecRef);
+            exit;
+        end;
+        TempBETFNFashionDocument.SetRange("Attachment Type");
+
+        FashionDocMultipleUpload.SetTempRecord(TempBETFNFashionDocument);
         FashionDocMultipleUpload.Caption(StrSubstNo(CaptionLbl, TempBETFNFashionDocument.FieldCaption("Attachment Type"),
                                                              RecRef.Caption(),
                                                              Format(RecRef.KeyIndex(1).FieldIndex(1).Caption),
@@ -585,8 +583,11 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
 
     local procedure FillMultipleImportTempRec(TempBlobList: Codeunit "Temp Blob List"; FileNames: List of [Text]; SourceTable: Integer; SourceSystemId: Guid; var TempBETFNFashionDocument: Record "BET FN Fashion Document" temporary): Boolean
     var
+        FashionSetup: Record "BET FN Fashion Setup";
+        FashionDocTypAssgd: Record "BET FN Fashion Doc Typ Assgd";
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
         CurrentFileBlob: Codeunit "Temp Blob";
+        HelpersSetup: Codeunit "BET FN Helpers - Setup";
         EntryNo: Integer;
         TempStream: InStream;
         DialogLbl: Label 'Importing %1 files.', Comment = '%1 = No. of files';
@@ -597,6 +598,7 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
             exit(TempBETFNFashionDocument.Count() > 0);
 
         Clear(TempBETFNFashionDocument);
+        HelpersSetup.GetFashionSetup(FashionSetup);
 
         if GuiAllowed then
             BETFNDialogMgt.OpenDialog(TempBlobList.Count(), StrSubstNo(DialogLbl, TempBlobList.Count()));
@@ -611,6 +613,23 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
             TempBETFNFashionDocument."File Name" := CopyStr(FileNames.Get(EntryNo), 1, MaxStrLen(TempBETFNFashionDocument."File Name"));
             TempBETFNFashionDocument.Description := CopyStr(FileNames.Get(EntryNo), 1, MaxStrLen(TempBETFNFashionDocument.Description));
             TempBETFNFashionDocument.SystemId := TempBETFNFashionDocument.Media.ImportStream(TempStream, FileNames.Get(EntryNo));
+
+            FashionDocTypAssgd.SetRange("Source Table", SourceTable);
+            if FashionDocTypAssgd.Count() = 1 then begin
+                FashionDocTypAssgd.FindFirst();
+                TempBETFNFashionDocument.Validate("Attachment Type", FashionDocTypAssgd."Attachment Type");
+            end;
+
+            if TempBETFNFashionDocument."Attachment Type" = '' then
+                case TempBETFNFashionDocument."Source Table" of
+                    Database::"Purchase Line":
+                        if FashionSetup."Img Attachment Type (Purchase)" <> '' then
+                            TempBETFNFashionDocument.Validate("Attachment Type", FashionSetup."Img Attachment Type (Purchase)");
+                    Database::"Sales Line":
+                        if FashionSetup."Img Attachment Type (Sales)" <> '' then
+                            TempBETFNFashionDocument.Validate("Attachment Type", FashionSetup."Img Attachment Type (Sales)");
+                end;
+
             TempBETFNFashionDocument.Insert(false);
             if GuiAllowed then
                 BETFNDialogMgt.UpdateDialog(0);
