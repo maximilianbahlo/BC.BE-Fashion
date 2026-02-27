@@ -468,14 +468,12 @@
         <trans-unit id="Codeunit 111228277 - Method 453789302 - NamedType 864024036" size-unit="char" translate="yes" xml:space="preserve">
           <source>Enables Cronus Warehouse Shipment Posting functionality (Fashion).</source>
           <target state="needs-adaptation">Aktiviere Cronus Warenausgangsbuchung (Fashion).</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Cronus Warehouse Posting - Method RegisterFeatureKey - NamedType FunctionLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 111228277 - Method 453789302 - NamedType 559654435" size-unit="char" translate="yes" xml:space="preserve">
           <source>It replaces the fashion functionality for warehouse shipment postings by the cronus standard functionality, therefore it cannot be rolled back.</source>
           <target state="needs-adaptation">Die Fashion Warenausgangsbuchung wird durch Cronus Standard ersetzt. Kann nicht zurückgerollt werden.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Cronus Warehouse Posting - Method RegisterFeatureKey - NamedType NoRollbackReasonLbl</note>
         </trans-unit>
@@ -37085,6 +37083,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Export Header - Field OUT INVRPT Type - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 3727038724 - Field 1803363489 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies, that this is a full OUT INVRPT message that will be created without creating OUT INVRPT Entries and EDI Export Documents in the process.</source>
+          <target state="translated">Gibt an, dass es sich um einen OUT INVRPT-Nachricht handelt, die ohne Erstellung von OUT INVRPT-Posten und EDI-Exportbelegen erstellt wird.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Export Header - Field OUT INVRPT without Entries - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 3727038724 - Field 1803363489 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Full OUT INVRPT without Entries</source>
+          <target state="translated">OUT INVRPT-Vollexport ohne Posten</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Export Header - Field OUT INVRPT without Entries - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 3727038724 - Field 1093298454 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Starting Date for the Posting Date.</source>
           <target state="translated">Gibt das Startdatum für das Buchungsdatum an.</target>
@@ -40366,6 +40376,18 @@
           <target state="translated">OUT INVRPT sofortiger Export</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Setup - Field OUT INVRPT Immediately Export - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2988888992 - Field 1803363489 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies if full OUT INVRPT messages will be created and exported without creating OUT INVRPT Entries and EDI Export Documents in the process.</source>
+          <target state="translated">Gibt an, dass  OUT INVRPT-Vollexporte ohne die Erstellung von OUT INVRPT-Posten und EDI-Exportbelegen exportiert werden.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Setup - Field OUT INVRPT without Entries - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2988888992 - Field 1803363489 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Full OUT INVRPT without Entries</source>
+          <target state="translated">OUT INVRPT-Vollexport ohne Posten</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Setup - Field OUT INVRPT without Entries - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2988888992 - Field 96359636 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the OUT INVRPT number series.</source>
@@ -97043,6 +97065,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN OUT INVRPT Header - Field No. Series - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2052271559 - Field 1803363489 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies, that this is a full OUT INVRPT message that will be created without creating OUT INVRPT Entries and EDI Export Documents in the process.</source>
+          <target state="translated">Gibt an, dass es sich um eine vollständige OUT INVRPT-Nachricht handelt, die ohne Erstellung von OUT INVRPT-Einträgen und EDI-Exportdokumenten erstellt wird.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN OUT INVRPT Header - Field OUT INVRPT without Entries - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2052271559 - Field 1803363489 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Full OUT INVRPT without Entries</source>
+          <target state="translated">OUT INVRPT-Vollexport ohne Posten</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN OUT INVRPT Header - Field OUT INVRPT without Entries - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 2052271559 - Field 2113358486 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Purchasing Department.</source>
           <target state="translated">Gibt 'Einkaufsabteilung' an.</target>
@@ -110756,7 +110790,6 @@
         <trans-unit id="Table 3555396649 - Field 1737583157 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
           <source>Allocation Proposal,Alloc. Prop.  Create Whse. Shipments,Alloc. Prop. and Create and Release Whse. Shipments</source>
           <target state="needs-adaptation">Zuteilung vorschlagen,Zuteilung vorschl. u. Warenausg. errichten</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Picking Prpsl Bat Setup - Field Processing Type - Property OptionCaption</note>
         </trans-unit>
@@ -168696,6 +168729,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE Warehouse Cor Mgt - Method CreateAndPostWhseCorrection - NamedType NothingToPostTxt</note>
         </trans-unit>
+        <trans-unit id="Codeunit 1119397430 - Method 2590758516 - NamedType 1293619786" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Do you want to post warehouse journal %1?</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2">%1</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE Warehouse Cor Mgt - Method CreateAndPostWhseCorrection - NamedType PostWhseJournalQst</note>
+        </trans-unit>
         <trans-unit id="Codeunit 1119397430 - Method 1646934585 - NamedType 968389205" size-unit="char" translate="yes" xml:space="preserve">
           <source>There is nothing to cancel.</source>
           <target state="translated">Es gibt nichts zu stornieren.</target>
@@ -169331,6 +169370,42 @@
           <target state="translated">Es gibt keine zu exportierenden Zeilen.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN OUT INVRPT Mgt - Method CheckEDIInformation - NamedType NoExportExistingExportLinesErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3364362880 - Method 2037353489 - NamedType 2097917391" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Document %1, Line %2, Field %3 is empty.</source>
+          <target state="translated">Beleg %1, Zeile %2, Feld %3 ist leer.</target>
+          <note from="Developer" annotates="general" priority="2">%1 document no., %2 line no., %3 field caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN OUT INVRPT Mgt - Method CheckEDIInformationEx - NamedType DocumentIsEmptyErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3364362880 - Method 2037353489 - NamedType 3101226966" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No Export existing export lines.</source>
+          <target state="translated">Keine bestehenden Exportzeilen exportieren.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN OUT INVRPT Mgt - Method CheckEDIInformationEx - NamedType NoExportExistingExportLinesErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3364362880 - Method 3471830105 - NamedType 1161412040" size-unit="char" translate="yes" xml:space="preserve">
+          <source>There is no valid GTIN for item no. %1, colour code %2, size run %3 and size %4. The INVRPT cannot be created.</source>
+          <target state="translated">Es gibt keine gültige GTIN für die Artikelnummer %1, den Farbcode %2, den Größengang %3 und die Größe %4. Der INVRPT kann nicht erstellt werden.</target>
+          <note from="Developer" annotates="general" priority="2">%1 item no., %2 colour code, %3 size run, %4 size</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN OUT INVRPT Mgt - Method CreateTemporaryEDIExportLinesOUTINVRPT - NamedType GTINMissingForItemVariantErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3364362880 - Method 3471830105 - NamedType 2846393856" size-unit="char" translate="yes" xml:space="preserve">
+          <source>There are no inventories for the combination of vendor, location and posting date.</source>
+          <target state="translated">Es gibt keine Bestände für die Kombination aus Kreditor, Lagerort und Buchungsdatum.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN OUT INVRPT Mgt - Method CreateTemporaryEDIExportLinesOUTINVRPT - NamedType NoInventoriesFoundForCombinationErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3364362880 - Method 3471830105 - NamedType 3950098385" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Calculating inventories for vendor %1 and location %2</source>
+          <target state="translated">Berechne Bestände für Kreditor %1 und Lageort %2.</target>
+          <note from="Developer" annotates="general" priority="2">%1 vendor no., %2 location code</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN OUT INVRPT Mgt - Method CreateTemporaryEDIExportLinesOUTINVRPT - NamedType ProgressLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3364362880 - Method 3471830105 - NamedType 2379887463" size-unit="char" translate="yes" xml:space="preserve">
+          <source> ... #1#####</source>
+          <target state="translated"> ... #1#####</target>
+          <note from="Developer" annotates="general" priority="2">#1 progress</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN OUT INVRPT Mgt - Method CreateTemporaryEDIExportLinesOUTINVRPT - NamedType ProgressTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 3364362880 - Method 3779199934 - NamedType 3073031771" size-unit="char" translate="yes" xml:space="preserve">
           <source>Exporting to file</source>
@@ -209601,14 +209676,12 @@
         <trans-unit id="Page 117435012 - Action 992697495 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Allowed Fashion Dimensions for items in this category</source>
           <target state="needs-adaptation">Eigenschaften.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item CategoryTree List2 - Action &amp;Properties2 - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 117435012 - Action 992697495 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Allowed Fashion Dimensions</source>
           <target state="needs-adaptation">Eigenschaften</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item CategoryTree List2 - Action &amp;Properties2 - Property Caption</note>
         </trans-unit>
@@ -215381,14 +215454,12 @@
         <trans-unit id="Page 3990030520 - Action 2793596036 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Record a positive or a negative Warehouse adjustment.</source>
           <target state="needs-adaptation">Erfassen eines Lagerabgangs oder Zugangs.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Activities - Action Warehouse Neg. Adjustment - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3990030520 - Action 2793596036 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Warehouse Adjustment</source>
           <target state="needs-adaptation">Lagerabgang</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Activities - Action Warehouse Neg. Adjustment - Property Caption</note>
         </trans-unit>
@@ -218509,7 +218580,6 @@
         <trans-unit id="Page 2808787888 - NamedType 3895352469" size-unit="char" translate="yes" xml:space="preserve">
           <source>The adjustment was not registered.\Do you really want to close, because the Scan results will be lost.</source>
           <target state="needs-adaptation">Der Lagerabgang wurde nicht gebucht.Wirklich schließen, die Scanergebnisse gehen verloren.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Warehouse Cor - NamedType ConfirmBeforeCloseQst</note>
         </trans-unit>
@@ -276965,6 +277035,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Query BET FN AdvInvInfo Res Entry - QueryColumn Sum_Quantity - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Query 3362534013 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Calculate OUT INVRPT Full Export</source>
+          <target state="translated">OUT INVRPT-Vollexport berechnen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Query BET FN Clc. OUT INVRPT F. Exp. - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Query 741767029 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Component Providing Inventory </source>
           <target state="translated">Bestand Komponentenbeistellung</target>
@@ -277012,6 +277088,12 @@
           <target state="translated">Etikettendruckauftrag Lagerplatzinhalt</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Query BET FN Label Prt Job Bin Ctnt - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Query 728503360 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>OUT INVRPT Calc. Direct</source>
+          <target state="translated">OUT INVRPT direkt berechnen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Query BET FN OUT INVRPT Calc. Direct - Property Caption</note>
         </trans-unit>
         <trans-unit id="Query 3025120146 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>OUT INVRPT Calc. Inv.</source>
@@ -290906,14 +290988,12 @@
         <trans-unit id="TableExtension 2788112969 - Field 2990496495 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3891454143">
           <source>Specifies if the Location can be attached to a Customer and used for transfer postings out of Sales Orders.</source>
           <target state="translated">Gibt an, ob der Lagerort einem Kunden zugeordnet und für Umlagerungen aus Kundenaufträgen verwendet werden kann.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Location Ext - Field BET FN Consignment Location - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="TableExtension 2788112969 - Field 2990496495 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3891454143">
           <source>Transfer Customer Location</source>
           <target state="translated">Umlagerungsdebitor Lagerort</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Location Ext - Field BET FN Consignment Location - Property Caption</note>
         </trans-unit>
@@ -291214,7 +291294,6 @@
         <trans-unit id="TableExtension 2788112969 - Field 2061665500 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3891454143">
           <source>Specifies if the Location can be attached to a Customer and used for shadow stock postings out of Sales Orders.</source>
           <target state="translated">Gibt an, ob der Lagerort einem Kunden zugeordnet und für Schattenbestandsbuchungen aus Kundenaufträgen verwendet werden kann.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Location Ext - Field BET FN Shadow Location - Property ToolTip</note>
         </trans-unit>
