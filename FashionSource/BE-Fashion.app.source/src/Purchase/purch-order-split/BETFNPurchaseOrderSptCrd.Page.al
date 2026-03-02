@@ -5,7 +5,7 @@
 page 5407536 "BET FN Purchase Order Spt Crd"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'Purchase Order Split';
     InsertAllowed = false;
     PageType = ListPlus;
