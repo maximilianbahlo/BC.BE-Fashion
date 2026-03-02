@@ -1,20 +1,31 @@
 codeunit 5232692 "BET FN Proc Ch Hdl Sal Ord EH"
 {
-    Access = Internal;
+    Access = Public;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Proc Chain Handle Sales Order", OnBeforeInsertTargetSalesOrder, '', true, true)]
-    local procedure OnBeforeInsertTargetSalesOrder(SalesHeader: Record "Sales Header"; var ProcessChainLn: Record "Process Chain Ln")
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Proc Chain Handle Sales Order", OnBeforeInsertTargetSalesOrd, '', true, true)]
+    local procedure OnBeforeInsertTargetSalesOrd(var SalesHeader: Record "Sales Header"; var ProcessChainLn: Record "Process Chain Ln")
     var
         BETFNProcChHdlSalOrdMgt: Codeunit "BET FN Proc Ch Hdl Sal Ord Mgt";
+        IsHandled: Boolean;
     begin
+        OnBeforeInsertTargetSalesOrderFromBETFN(SalesHeader, ProcessChainLn, IsHandled);
+        if IsHandled then
+            exit;
+
         BETFNProcChHdlSalOrdMgt.GetSampleNoSeriesForSalesHeader(SalesHeader, ProcessChainLn);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Proc Chain Handle Sales Order", OnBeforeModifyTargetSalesOrder, '', true, true)]
-    local procedure OnBeforeModifyTargetSalesOrder(SalesHeader: Record "Sales Header"; var ProcessChainLn: Record "Process Chain Ln")
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Proc Chain Handle Sales Order", OnBeforeModifyTargetSalesOrd, '', true, true)]
+    local procedure OnBeforeModifyTargetSalesOrd(var SalesHeader: Record "Sales Header"; var ProcessChainLn: Record "Process Chain Ln")
     var
         BETFNProcChHdlSalOrdMgt: Codeunit "BET FN Proc Ch Hdl Sal Ord Mgt";
     begin
         BETFNProcChHdlSalOrdMgt.GetSampleValuesForSalesHeader(SalesHeader, ProcessChainLn);
     end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertTargetSalesOrderFromBETFN(var SalesHeader: Record "Sales Header"; var ProcessChainLn: Record "Process Chain Ln"; var IsHandled: Boolean)
+    begin
+    end;
+
 }

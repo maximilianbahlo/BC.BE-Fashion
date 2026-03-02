@@ -5,7 +5,7 @@ codeunit 5232689 "BET FN Proc Ch Hdl Pur Ord Mgt"
         tabledata "BET FN PDM Setup" = r,
         tabledata "BET FN Sample Type" = r;
 
-    procedure GetSampleNoSeriesForPurchHeader(PurchaseHeader: Record "Purchase Header"; var ProcessChainLn: Record "Process Chain Ln")
+    procedure GetSampleNoSeriesForPurchHeader(var PurchaseHeader: Record "Purchase Header"; var ProcessChainLn: Record "Process Chain Ln")
     var
         BETFNPDMSetup: Record "BET FN PDM Setup";
     begin
@@ -18,7 +18,7 @@ codeunit 5232689 "BET FN Proc Ch Hdl Pur Ord Mgt"
             PurchaseHeader."No. Series" := BETFNPDMSetup."Sample Sales Orders"
     end;
 
-    procedure GetSampleValuesForPurchHeader(PurchaseHeader: Record "Purchase Header"; var ProcessChainLn: Record "Process Chain Ln")
+    procedure GetSampleValuesForPurchHeader(var PurchaseHeader: Record "Purchase Header"; var ProcessChainLn: Record "Process Chain Ln")
     var
         BETFNSampleType: Record "BET FN Sample Type";
         BETFNPDMSetup: Record "BET FN PDM Setup";

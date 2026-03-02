@@ -92,6 +92,7 @@ codeunit 5232604 "Proc Chain Handle Sales Order" implements "IProc Chain Handle 
             ProcessChainLn."Quantity Type"::"One Variant":
                 ItemVariant.SetRange(Code, ProcessChainLn."Variant Code");
         end;
+        OnAfterItemVariantSetFilterForCreationTargetSalesDocument(ItemVariant, ProcessChainLn);
         if ItemVariant.FindSet() then begin
             DialogMgt.OpenDialog(ItemVariant.Count, '');
             // Create Sales Header
@@ -101,7 +102,7 @@ codeunit 5232604 "Proc Chain Handle Sales Order" implements "IProc Chain Handle 
             SalesHeader."No." := '';
             SalesHeader."No. Series" := SalesReceivablesSetup."Order Nos.";
 
-            OnBeforeInsertTargetSalesOrder(SalesHeader, ProcessChainLn);
+            OnBeforeInsertTargetSalesOrd(SalesHeader, ProcessChainLn);
 
             SalesHeader.Insert(true);
 
@@ -111,7 +112,7 @@ codeunit 5232604 "Proc Chain Handle Sales Order" implements "IProc Chain Handle 
             SalesHeader.Validate("Posting Date", WorkDate());
             //!!SalesHeader.Validate("Shipment Date", SourceDate_P);
 
-            OnBeforeModifyTargetSalesOrder(SalesHeader, ProcessChainLn);
+            OnBeforeModifyTargetSalesOrd(SalesHeader, ProcessChainLn);
 
             SalesHeader.Modify();
 
@@ -136,6 +137,7 @@ codeunit 5232604 "Proc Chain Handle Sales Order" implements "IProc Chain Handle 
                 SalesLine.Validate("No.", ItemVariant."Item No.");
                 SalesLine.Validate("Variant Code", ItemVariant.Code);
                 SalesLine.Validate(Quantity, ProcessChainLn.Quantity);
+                OnBeforeInsertTargetSalesOrderLine(SalesLine, ProcessChainLn);
                 SalesLine.Insert();
             until ItemVariant.Next() = 0;
             DialogMgt.CloseDialog();
@@ -177,12 +179,34 @@ codeunit 5232604 "Proc Chain Handle Sales Order" implements "IProc Chain Handle 
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnAfterItemVariantSetFilterForCreationTargetSalesDocument(var ItemVariant: Record "Item Variant"; var ProcessChainLn: Record "Process Chain Ln")
+    begin
+    end;
+
+    [Obsolete('Use OnBeforeInsertTargetSalesOrd instead.', '27.4')]
+    [IntegrationEvent(false, false)]
     local procedure OnBeforeInsertTargetSalesOrder(SalesHeader: Record "Sales Header"; var ProcessChainLn: Record "Process Chain Ln")
     begin
     end;
 
+    [Obsolete('Use OnBeforeModifyTargetSalesOrd instead.', '27.4')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeModifyTargetSalesOrder(SalesHeader: Record "Sales Header"; var ProcessChainLn: Record "Process Chain Ln")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertTargetSalesOrd(var SalesHeader: Record "Sales Header"; var ProcessChainLn: Record "Process Chain Ln")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifyTargetSalesOrd(var SalesHeader: Record "Sales Header"; var ProcessChainLn: Record "Process Chain Ln")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertTargetSalesOrderLine(var SalesLine: Record "Sales Line"; var ProcessChainLn: Record "Process Chain Ln")
     begin
     end;
 

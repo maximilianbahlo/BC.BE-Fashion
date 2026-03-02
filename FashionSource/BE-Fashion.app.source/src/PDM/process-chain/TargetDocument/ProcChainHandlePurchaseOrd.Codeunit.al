@@ -98,6 +98,7 @@ codeunit 5138688 "Proc Chain Handle Purchase Ord" implements "IProc Chain Handle
             ProcessChainLn."Quantity Type"::"One Variant":
                 ItemVariant.SetRange(Code, ProcessChainLn."Variant Code");
         end;
+        OnAfterItemVariantSetFilterForCreationTargetPurchaseDocument(ItemVariant, ProcessChainLn);
         if ItemVariant.FindSet() then begin
             DialogMgt.OpenDialog(ItemVariant.Count, '');
             // Create Sales Header
@@ -106,7 +107,7 @@ codeunit 5138688 "Proc Chain Handle Purchase Ord" implements "IProc Chain Handle
             PurchaseHeader."Document Type" := PurchaseHeader."Document Type"::Order;
             PurchaseHeader."No. Series" := PurchasesPayablesSetup."Order Nos.";
             PurchaseHeader."No." := '';
-            OnBeforeInsertTargetPurchaseOrder(PurchaseHeader, ProcessChainLn);
+            OnBeforeInsertTargetPurchaseOrd(PurchaseHeader, ProcessChainLn);
 
             PurchaseHeader.Insert(true);
 
@@ -115,7 +116,7 @@ codeunit 5138688 "Proc Chain Handle Purchase Ord" implements "IProc Chain Handle
             PurchaseHeader.Validate("Order Date", WorkDate());
             PurchaseHeader.Validate("Posting Date", WorkDate());
 
-            OnBeforeModifyTargetPurchaseOrder(PurchaseHeader, ProcessChainLn);
+            OnBeforeModifyTargetPurchaseOrd(PurchaseHeader, ProcessChainLn);
 
             PurchaseHeader.Modify();
 
@@ -140,6 +141,7 @@ codeunit 5138688 "Proc Chain Handle Purchase Ord" implements "IProc Chain Handle
                 PurchaseLine.Validate("No.", ItemVariant."Item No.");
                 PurchaseLine.Validate("Variant Code", ItemVariant.Code);
                 PurchaseLine.Validate(Quantity, ProcessChainLn.Quantity);
+                OnBeforeInsertTargetPurchaseOrderLine(PurchaseLine, ProcessChainLn);
                 PurchaseLine.Insert();
             until ItemVariant.Next() = 0;
             DialogMgt.CloseDialog();
@@ -181,18 +183,38 @@ codeunit 5138688 "Proc Chain Handle Purchase Ord" implements "IProc Chain Handle
         end;
     end;
 
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterItemVariantSetFilterForCreationTargetPurchaseDocument(var ItemVariant: Record "Item Variant"; var ProcessChainLn: Record "Process Chain Ln")
+    begin
+    end;
 
-
+    [Obsolete('Use OnBeforeInsertTargetPurchaseOrd instead.', '27.4')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeInsertTargetPurchaseOrder(PurchaseHeader: Record "Purchase Header"; var ProcessChainLn: Record "Process Chain Ln")
     begin
     end;
 
+    [Obsolete('Use OnBeforeModifyTargetPurchaseOrd instead.', '27.4')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeModifyTargetPurchaseOrder(PurchaseHeader: Record "Purchase Header"; var ProcessChainLn: Record "Process Chain Ln")
     begin
     end;
 
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertTargetPurchaseOrd(var PurchaseHeader: Record "Purchase Header"; var ProcessChainLn: Record "Process Chain Ln")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifyTargetPurchaseOrd(var PurchaseHeader: Record "Purchase Header"; var ProcessChainLn: Record "Process Chain Ln")
+    begin
+    end;
+
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertTargetPurchaseOrderLine(var PurchaseLine: Record "Purchase Line"; var ProcessChainLn: Record "Process Chain Ln")
+    begin
+    end;
 
 
     var
