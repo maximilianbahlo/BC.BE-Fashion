@@ -12023,7 +12023,7 @@
         </trans-unit>
         <trans-unit id="Table 3332083163 - Field 346344467 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Total Quantity.</source>
-          <target state="translated">Gibt 'Gesamt- menge' an.</target>
+          <target state="translated">Gibt 'Gesamtmenge' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Advanced Inventory Info - Field Total Quantity - Property ToolTip</note>
         </trans-unit>
@@ -16337,7 +16337,7 @@
         </trans-unit>
         <trans-unit id="Table 3832615925 - Field 346344467 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Total Quantity.</source>
-          <target state="translated">Gibt 'Gesamt- menge' an.</target>
+          <target state="translated">Gibt 'Gesamtmenge' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Availability Matrix Ln - Field Total Quantity - Property ToolTip</note>
         </trans-unit>
@@ -47849,7 +47849,7 @@
         </trans-unit>
         <trans-unit id="Table 2409417850 - Field 346344467 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Total Quantity.</source>
-          <target state="translated">Gibt 'Gesamt- menge' an.</target>
+          <target state="translated">Gibt 'Gesamtmenge' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Freight Doc Hdr Arch - Field Total Quantity - Property ToolTip</note>
         </trans-unit>
@@ -48539,7 +48539,7 @@
         </trans-unit>
         <trans-unit id="Table 2830655964 - Field 346344467 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Total Quantity.</source>
-          <target state="translated">Gibt 'Gesamt- menge' an.</target>
+          <target state="translated">Gibt 'Gesamtmenge' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Freight Document Header - Field Total Quantity - Property ToolTip</note>
         </trans-unit>
@@ -76943,7 +76943,7 @@
         </trans-unit>
         <trans-unit id="Table 2488649014 - Field 346344467 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Total Quantity.</source>
-          <target state="translated">Gibt 'Gesamt- menge' an.</target>
+          <target state="translated">Gibt 'Gesamtmenge' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Inventory Matrix - Field Total Quantity - Property ToolTip</note>
         </trans-unit>
@@ -78041,7 +78041,7 @@
         </trans-unit>
         <trans-unit id="Table 1752495813 - Field 346344467 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Total Quantity.</source>
-          <target state="translated">Gibt 'Gesamt- menge' an.</target>
+          <target state="translated">Gibt 'Gesamtmenge' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Inventory Matrix Rstkg - Field Total Quantity - Property ToolTip</note>
         </trans-unit>
@@ -90551,7 +90551,7 @@
         </trans-unit>
         <trans-unit id="Table 862942965 - Field 346344467 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Total Quantity.</source>
-          <target state="translated">Gibt 'Gesamt- menge' an.</target>
+          <target state="translated">Gibt 'Gesamtmenge' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN NOS Proposal Line - Field Total Quantity - Property ToolTip</note>
         </trans-unit>
@@ -159143,7 +159143,7 @@
         </trans-unit>
         <trans-unit id="Table 1275943092 - Field 346344467 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Total Quantity.</source>
-          <target state="translated">Gibt 'Gesamt- menge' an.</target>
+          <target state="translated">Gibt 'Gesamtmenge' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Warehouse Rcpt Ln Mtx - Field Total Quantity - Property ToolTip</note>
         </trans-unit>
@@ -160241,7 +160241,7 @@
         </trans-unit>
         <trans-unit id="Table 4032129180 - Field 346344467 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Total Quantity.</source>
-          <target state="translated">Gibt 'Gesamt- menge' an.</target>
+          <target state="translated">Gibt 'Gesamtmenge' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Whole Sale Availability - Field Total Quantity - Property ToolTip</note>
         </trans-unit>
@@ -239765,7 +239765,7 @@
         </trans-unit>
         <trans-unit id="Page 788016073 - Control 649223790 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the size 10.</source>
-          <target state="translated">Gibt die Größe 1 0an.</target>
+          <target state="translated">Gibt die Größe 10 an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Split Subp - Control Value10 - Property ToolTip</note>
         </trans-unit>
@@ -239975,7 +239975,7 @@
         </trans-unit>
         <trans-unit id="Page 788016073 - Control 2082925218 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Total</source>
-          <target state="translated">Gesamtbetrag</target>
+          <target state="translated">Gesamtmenge</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Split Subp - Control Value41 - Property Caption</note>
         </trans-unit>
@@ -243647,7 +243647,7 @@
         </trans-unit>
         <trans-unit id="Page 2531511479 - Control 1599475104 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Saled Quantity.</source>
-          <target state="translated">Gibt die gesalrte Menge an.</target>
+          <target state="translated">Gibt die verkaufte Menge an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Retail Action Subpage - Control Quantity Saled - Property ToolTip</note>
         </trans-unit>
@@ -249941,7 +249941,7 @@
         </trans-unit>
         <trans-unit id="Page 2630402344 - Control 3004456300 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Total Quantity.</source>
-          <target state="translated">Gibt 'Gesamt- menge' an.</target>
+          <target state="translated">Gibt 'Gesamtmenge' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scanpage Package Stats - Control TotalQuantity_N - Property ToolTip</note>
         </trans-unit>
@@ -252377,7 +252377,7 @@
         </trans-unit>
         <trans-unit id="Page 1055404638 - Control 3004456300 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Total Quantity.</source>
-          <target state="translated">Gibt 'Gesamt- menge' an.</target>
+          <target state="translated">Gibt 'Gesamtmenge' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scnp Whse Shpt Stats - Control TotalQuantity_N - Property ToolTip</note>
         </trans-unit>
@@ -295073,7 +295073,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 52841523 - Field 1671357510 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2260220107">
           <source>Specifies the Total Quantity.</source>
-          <target state="translated">Gibt 'Gesamt- menge' an.</target>
+          <target state="translated">Gibt 'Gesamtmenge' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Pstd Whse Shpt Hdr Ext - Field BET FN Total Quantity - Property ToolTip</note>
         </trans-unit>
@@ -311231,7 +311231,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3372701684 - Field 1671357510 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 809570257">
           <source>Specifies the Total Quantity.</source>
-          <target state="translated">Gibt 'Gesamt- menge' an.</target>
+          <target state="translated">Gibt 'Gesamtmenge' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Warehouse Activ Hdr Ext - Field BET FN Total Quantity - Property ToolTip</note>
         </trans-unit>
@@ -311255,7 +311255,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3372701684 - Field 919988827 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 809570257">
           <source>Specifies the Total Quantity.</source>
-          <target state="translated">Gibt 'Gesamt- menge' an.</target>
+          <target state="translated">Gibt 'Gesamtmenge' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Warehouse Activ Hdr Ext - Field BET FN Total Quantity Place - Property ToolTip</note>
         </trans-unit>
@@ -312125,7 +312125,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 642393120 - Field 1671357510 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1003430490">
           <source>Specifies the Total Quantity.</source>
-          <target state="translated">Gibt 'Gesamt- menge' an.</target>
+          <target state="translated">Gibt 'Gesamtmenge' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Warehouse Rcpt Hdr Ext - Field BET FN Total Quantity - Property ToolTip</note>
         </trans-unit>
@@ -313301,7 +313301,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 988468914 - Field 1671357510 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3880947038">
           <source>Specifies the Total Quantity.</source>
-          <target state="translated">Gibt 'Gesamt- menge' an.</target>
+          <target state="translated">Gibt 'Gesamtmenge' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Warehouse Shpt Hdr Ext - Field BET FN Total Quantity - Property ToolTip</note>
         </trans-unit>
