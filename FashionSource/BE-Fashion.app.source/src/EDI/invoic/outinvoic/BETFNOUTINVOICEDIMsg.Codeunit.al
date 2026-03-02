@@ -2,13 +2,16 @@
 {
     Access = Internal;
     TableNo = "BET FN EDI Export Handler";
-    Permissions = tabledata "BET FN EDI Error Codes Setup" = r,
-                      tabledata "BET FN EDI Export Handler" = rm,
-                      tabledata "BET FN EDI Partner" = r,
-                      tabledata "BET FN EDI Setup" = r,
-                      tabledata "BET FN OUT INVOIC Header" = rm,
-                      tabledata "Sales Cr.Memo Header" = r,
-                      tabledata "Sales Invoice Header" = r;
+    Permissions =
+        tabledata "BET FN EDI Error Codes Setup" = r,
+        tabledata "BET FN EDI Export Handler" = rm,
+        tabledata "BET FN EDI Partner" = r,
+        tabledata "BET FN EDI Setup" = r,
+        tabledata "BET FN OUT INVOIC Header" = rm,
+        tabledata "Sales Cr.Memo Header" = r,
+        tabledata "Sales Cr.Memo Line" = r,
+        tabledata "Sales Invoice Header" = r,
+        tabledata "Sales Invoice Line" = r;
 
     trigger OnRun()
     begin
@@ -49,6 +52,9 @@
                     if SalesCrMemoHeader."BET FN Source Type" in [Database::"BET FN IN SLSRPT Header", Database::"BET FN IN INVRPT Header"] then
                         exit(false);
 
+                    if not HasItemLinesInPostedSalesDocument(Database::"Sales Cr.Memo Header", SalesCrMemoHeader."No.") then
+                        exit(false);
+
                     IsHandled := false;
                     EDIExportMgt.CheckCreateOUTINVOICEForSalesCrMemo(BETFNEDIPartner, SalesCrMemoHeader, ErrorText, Result, IsHandled);
                     if IsHandled then
@@ -74,6 +80,9 @@
                     end;
 
                     if SalesInvoiceHeader."BET FN Source Type" in [Database::"BET FN IN SLSRPT Header", Database::"BET FN IN INVRPT Header"] then
+                        exit(false);
+
+                    if not HasItemLinesInPostedSalesDocument(Database::"Sales Invoice Header", SalesInvoiceHeader."No.") then
                         exit(false);
 
                     IsHandled := false;
@@ -261,6 +270,35 @@
 
             BETFNOUTINVOICMgt.ExportGlobalTempRecToFile(BETFNEDIMgt.CheckSummarizedExportPerReceiverID(Database::"BET FN OUT INVOIC Header"));
         end;
+    end;
+
+    /// <summary>
+    /// Checks whether the specified posted sales document contains at least one item line.
+    /// </summary>
+    /// <param name="SourceType">The source document table ID (Sales Invoice Header or Sales Cr.Memo Header).</param>
+    /// <param name="SourceNo">The posted document number to check.</param>
+    /// <returns>True when at least one item line exists for the document; otherwise false.</returns>
+    local procedure HasItemLinesInPostedSalesDocument(SourceType: Integer; SourceNo: Code[20]): Boolean
+    var
+        SalesCrMemoLine: Record "Sales Cr.Memo Line";
+        SalesInvoiceLine: Record "Sales Invoice Line";
+    begin
+        case SourceType of
+            Database::"Sales Cr.Memo Header":
+                begin
+                    SalesCrMemoLine.SetRange("Document No.", SourceNo);
+                    SalesCrMemoLine.SetRange(Type, SalesCrMemoLine.Type::Item);
+                    exit(not SalesCrMemoLine.IsEmpty());
+                end;
+            Database::"Sales Invoice Header":
+                begin
+                    SalesInvoiceLine.SetRange("Document No.", SourceNo);
+                    SalesInvoiceLine.SetRange(Type, SalesInvoiceLine.Type::Item);
+                    exit(not SalesInvoiceLine.IsEmpty());
+                end;
+        end;
+
+        exit(false);
     end;
 
     local procedure RecordVariant2OUTINVOICHeader(var RecordVariant: Variant; var BETFNOUTINVOICPHeader: Record "BET FN OUT INVOIC Header")
