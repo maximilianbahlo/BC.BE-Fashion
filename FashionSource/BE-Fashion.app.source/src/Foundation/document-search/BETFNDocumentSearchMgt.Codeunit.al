@@ -49,6 +49,7 @@ codeunit 5407520 "BET FN Document Search Mgt."
 
     var
         InclArchiv_G: Boolean;
+        SkipDialogUpdate: Boolean;
         ParaTallSmall_G: Code[10];
         Window_G: Dialog;
         Count_G: Integer;
@@ -151,6 +152,11 @@ codeunit 5407520 "BET FN Document Search Mgt."
         SearchOption_G := SearchOption_P;
         ParaTallSmall_G := ParaTallSmall_P;
         MaxNoOfEntries_G := MaxNoOfEntries_P;
+    end;
+
+    procedure SetSkipDialogUpdate(Set: Boolean)
+    begin
+        SkipDialogUpdate := Set;
     end;
 
     #endregion
@@ -926,7 +932,8 @@ codeunit 5407520 "BET FN Document Search Mgt."
             Copy_L := not WhseShptLine_LT.IsEmpty();
         end;
 
-        Window_G.Update(4, GettingPostedWarehouseShipmentsLbl);
+        if not SkipDialogUpdate then // because of wrapper function
+            Window_G.Update(4, GettingPostedWarehouseShipmentsLbl);
 
         if Copy_L then begin
 
@@ -4851,6 +4858,49 @@ codeunit 5407520 "BET FN Document Search Mgt."
 
 
         Window_G.Close();
+    end;
+
+    #endregion
+    #region Wrapper Functions
+
+    procedure CallInsertDocumentSearch(DocumentNo: Code[20]; DocumentType: Option; EntryNo: Integer; Indentation: Integer; SourceType: Integer; SourceSubtype: Option; SourceNo: Code[20]; Description: Text; OrderNo: Code[20]; DestinationType: Option; DestinationNo: Code[20]; DestinationName: Text; OriginallySearched: Boolean; AttachedToEntryNo: Integer; PostingDate: Date; var TempDocumentSearch: Record "BET FN Document Search")
+    begin
+        InsertDocumentSearch(DocumentNo, DocumentType, EntryNo, Indentation, SourceType, SourceSubtype, SourceNo, Description, OrderNo, DestinationType, DestinationNo, DestinationName, OriginallySearched, AttachedToEntryNo, PostingDate, TempDocumentSearch);
+    end;
+
+    procedure CallGetSalesHeader(var TempDocumentSearch: Record "BET FN Document Search"; var TempSalesHeader: Record "Sales Header" temporary): Boolean
+    begin
+        exit(GetSalesHeader(TempDocumentSearch, TempSalesHeader));
+    end;
+
+    procedure CallInsertSalesHeader(var TempDocumentSearch: Record "BET FN Document Search"; var TempSalesHeader: Record "Sales Header" temporary; RootDocNo: Code[20]; IsArchive: Boolean)
+    begin
+        InsertSalesHeader(TempDocumentSearch, TempSalesHeader, RootDocNo, IsArchive);
+    end;
+
+    procedure CallGetAssignedSalesDocuments(var TempSalesHeader: Record "Sales Header" temporary; LastEntry: Integer; var TempDocumentSearch: Record "BET FN Document Search"; RootDocNo: Code[20]; Indentation: Integer)
+    begin
+        GetAssignedSalesDocuments(TempSalesHeader, LastEntry, TempDocumentSearch, RootDocNo, Indentation);
+    end;
+
+    procedure CallGetSalesHeaderArchive(var TempDocumentSearch: Record "BET FN Document Search"; var TempSalesHeader: Record "Sales Header" temporary): Boolean
+    begin
+        exit(GetSalesHeaderArchive(TempDocumentSearch, TempSalesHeader));
+    end;
+
+    procedure CallGetFilterString(FilterString_P: Text): Text[1024]
+    begin
+        exit(GetFilterString(FilterString_P));
+    end;
+
+    procedure CallDetailSearchPostedWShpts(var TempDocumentSearch: Record "BET FN Document Search"; PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header"): Boolean
+    var
+        Result: Boolean;
+    begin
+        SetSkipDialogUpdate(true);
+        Result := DetailSearchPostedWShpts(TempDocumentSearch, PostedWhseShipmentHeader);
+        SetSkipDialogUpdate(false);
+        exit(Result);
     end;
 
     #endregion
