@@ -108,7 +108,7 @@ page 5407625 "BET FN Advanced Invt Info"
             repeater(Group)
             {
                 Editable = false;
-                FreezeColumn = "Total Quantity";
+                FreezeColumn = "Item No. 2";
                 IndentationColumn = Rec.Indentation;
                 IndentationControls = "Item No.";
                 ShowAsTree = true;
