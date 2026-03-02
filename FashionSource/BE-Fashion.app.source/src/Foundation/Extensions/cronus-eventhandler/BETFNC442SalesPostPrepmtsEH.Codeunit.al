@@ -49,5 +49,25 @@ codeunit 5407841 "BET FN C442SalesPostPrepmtsEH"
         // [fn-core] Show error if cronus posting codeunit is used without commit.
         SalesPostPrepaymentFunctions_LC.ShowNoSuppressCommitError(CommitIsSuppressed);
     end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post Prepayments", OnAfterSalesInvHeaderInsert, '', false, false)]
+    local procedure OnAfterSalesInvHeaderInsert_FN(var SalesInvoiceHeader: Record "Sales Invoice Header"; SalesHeader: Record "Sales Header"; CommitIsSuppressed: Boolean)
+    var
+        BETFNEmailDocumentMgt: Codeunit "BET FN Email Document Mgt";
+    begin
+        if SalesInvoiceHeader.IsTemporary then
+            exit;
+        BETFNEmailDocumentMgt.CreateEmailDocumentEntryWithSourceNo(SalesInvoiceHeader."No.", Database::"Sales Invoice Header", SalesInvoiceHeader.SystemId, false, "BET FN Email Doc. Entry Type"::Invoice);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post Prepayments", OnAfterSalesCrMemoHeaderInsert, '', false, false)]
+    local procedure OnAfterSalesCrMemoHeaderInsert_FN(var SalesCrMemoHeader: Record "Sales Cr.Memo Header"; SalesHeader: Record "Sales Header"; CommitIsSuppressed: Boolean)
+    var
+        BETFNEmailDocumentMgt: Codeunit "BET FN Email Document Mgt";
+    begin
+        if SalesCrMemoHeader.IsTemporary then
+            exit;
+        BETFNEmailDocumentMgt.CreateEmailDocumentEntryWithSourceNo(SalesCrMemoHeader."No.", Database::"Sales Cr.Memo Header", SalesCrMemoHeader.SystemId, false, "BET FN Email Doc. Entry Type"::"Cr.Memo");
+    end;
 }
 
