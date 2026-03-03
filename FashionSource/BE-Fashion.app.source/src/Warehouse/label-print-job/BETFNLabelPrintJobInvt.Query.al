@@ -48,6 +48,7 @@ query 5407667 "BET FN Label Print Job Invt"
             {
                 DataItemLink = Code = Item_Ledger_Entry."Location Code";
                 DataItemTableFilter = "Bin Mandatory" = const(false);
+                SqlJoinType = InnerJoin;
             }
         }
     }
