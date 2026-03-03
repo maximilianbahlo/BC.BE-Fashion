@@ -250,10 +250,8 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
         ValueEntry_PT."Salespers./Purch. Code" := ItemLedgerEntry_PT."BET FN Salesperson Purchr Code";
         // EDI / [consignment]
         ValueEntry_PT."BET FN Retail Consignment Type" := ItemJournalLine_PT."BET FN Retail Consignment Type";
-        if ValueEntry_PT."BET FN Retail Consignment Type" in [ValueEntry_PT."BET FN Retail Consignment Type"::"Consignment (Inventory)", ValueEntry_PT."BET FN Retail Consignment Type"::"Consignment (No Inventory)"] then begin
-            ValueEntry_PT."BET FN VAT Bus Posting Gr Pr" := ItemJournalLine_PT."BET FN VAT Bus Posting Gr Pr";
-            ValueEntry_PT."BET FN VAT Prod Posting Group" := ItemJournalLine_PT."BET FN VAT Prod Posting Group";
-        end;
+        ValueEntry_PT."BET FN VAT Bus Posting Gr Pr" := ItemJournalLine_PT."BET FN VAT Bus Posting Gr Pr";
+        ValueEntry_PT."BET FN VAT Prod Posting Group" := ItemJournalLine_PT."BET FN VAT Prod Posting Group";
         if ItemJournalLine_PT."BET FN Real Gs Sales Pr LCY" <> 0 then
             ValueEntry_PT."BET FN Real Gs Sales Pr LCY" := ItemJournalLine_PT."BET FN Real Gs Sales Pr LCY"
         else
