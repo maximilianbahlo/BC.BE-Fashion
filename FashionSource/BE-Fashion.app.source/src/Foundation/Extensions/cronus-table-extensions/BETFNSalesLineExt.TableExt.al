@@ -659,6 +659,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             Caption = 'Attached to Block Order No.';
             ToolTip = 'Specifies the attached Block Order No.';
             TableRelation = "Sales Line"."Document No." where("Document Type" = const(Order));
+            Editable = false;
         }
         field(5079387; "BET FN Attached To Blk Ord Ln"; Integer)
         {
@@ -667,6 +668,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             ToolTip = 'Specifies the attached Block Order Line.';
             TableRelation = "Sales Line"."Line No." where("Document Type" = const(Order),
                                                            "Document No." = field("Blanket Order No."));
+            Editable = false;
         }
         #endregion [distribution]
         field(5079388; "BET FN Cancel Reason Code"; Code[10])

@@ -154,6 +154,16 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
                 Enabled = UseCancelEntries;
                 BlankZero = true;
             }
+            field("BET FN Attached To Blk Ord No"; Rec."BET FN Attached To Blk Ord No")
+            {
+                ApplicationArea = All;
+                Visible = false;
+            }
+            field("BET FN Attached To Blk Ord Ln"; Rec."BET FN Attached To Blk Ord Ln")
+            {
+                ApplicationArea = All;
+                Visible = false;
+            }
         }
 
         addlast(Control1)
