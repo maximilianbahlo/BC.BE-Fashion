@@ -220,6 +220,8 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
 
                             UpdateShippingAndPayToOptions(DstPurchaseHeader_LT, SrcPurchaseHeader_LT);
 
+                            OnCreateOrderFromSplitDocBeforeDestPurchHdrModify(DstPurchaseHeader_LT, SrcPurchaseHeader_LT, PurchaseOrderSplitHeader_PT);
+
                             DstPurchaseHeader_LT.Modify();
 
                             if BETFNFashionSetup."Split Order Nos." = '' then
@@ -906,6 +908,11 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforePurchaseOrderSplitLineInsert(var PurchaseOrderSplitLine_LT: Record "BET FN Purchase Order Split Ln"; var PurchaseLine_LTT: Record "Purchase Line" temporary; var PurchaseOrderSplitHeader_PT: Record "BET FN Purchase Order Spt Hdr")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateOrderFromSplitDocBeforeDestPurchHdrModify(var DstPurchaseHeader: Record "Purchase Header"; SrcPurchaseHeader: Record "Purchase Header"; PurchaseOrderSplitHeader: Record "BET FN Purchase Order Spt Hdr")
     begin
     end;
 }
