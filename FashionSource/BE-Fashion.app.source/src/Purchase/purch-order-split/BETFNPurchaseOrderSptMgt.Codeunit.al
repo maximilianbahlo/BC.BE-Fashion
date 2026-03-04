@@ -792,6 +792,7 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
             PurchaseOrderSplitEntry_LT."Item No." := PurchaseOrderSplitLine_PT."Item No.";
             PurchaseOrderSplitEntry_LT."Variant Code" := Variant_P;
             PurchaseOrderSplitEntry_LT.Quantity := QuantityToPost_L;
+            OnPostPurchaseOrderSplitEntryBeforeInsert(PurchaseOrderSplitEntry_LT, PurchaseOrderSplitLine_PT);
             PurchaseOrderSplitEntry_LT.Insert(true);
         end;
     end;
@@ -913,6 +914,11 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnCreateOrderFromSplitDocBeforeDestPurchHdrModify(var DstPurchaseHeader: Record "Purchase Header"; SrcPurchaseHeader: Record "Purchase Header"; PurchaseOrderSplitHeader: Record "BET FN Purchase Order Spt Hdr")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnPostPurchaseOrderSplitEntryBeforeInsert(var PurchaseOrderSplitEntry: Record "BET FN Purchase Order Spt Ent"; PurchaseOrderSplitLine: Record "BET FN Purchase Order Split Ln")
     begin
     end;
 }
