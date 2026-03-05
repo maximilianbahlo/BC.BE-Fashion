@@ -8,6 +8,9 @@
     begin
     end;
 
+    var
+        BETFNGLAccApplImplEH: Codeunit "BET FN G/L Acc. Appl. Impl. EH";
+
     procedure FindItemLedgerEntriesToCleanup(VendorNo: Code[20]; PostingDateFilter: Text; PostingDate: Date; VendorInvoiceNo: Code[20]; VendorCrMemoNo: Code[20]; var TempPurchaseHeader: Record "Purchase Header" temporary): Boolean
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -93,7 +96,7 @@
             PurchaseLine2."Document Type" := PurchaseHeader."Document Type";
             PurchaseLine2."Document No." := PurchaseHeader."No.";
             PurchaseLine2."Line No." := LineNo;
-            OnBeforeInsertPurchaseLine_AddGLAccountLinesToDocument(PurchaseHeader, BETFNFashionSetup, PurchaseLine, PurchaseLine2);
+            BETFNGLAccApplImplEH.OnBeforeInsertPurchaseLine_AddGLAccountLinesToDocument(PurchaseHeader, BETFNFashionSetup, PurchaseLine, PurchaseLine2);
             PurchaseLine2.Insert(true);
 
             PurchaseLine2.Validate(Type, PurchaseLine.Type::"G/L Account");
@@ -112,20 +115,24 @@
             PurchaseLine2."BET FN Source No" := PurchaseLine."BET FN Source No";
             PurchaseLine2."BET FN Source Line No" := PurchaseLine."BET FN Source Line No";
             PurchaseLine2."BET FN Source Entry No" := PurchaseLine."BET FN Source Entry No";
-            OnBeforeModifyPurchaseLine_AddGLAccountLinesToDocument(PurchaseHeader, BETFNFashionSetup, PurchaseLine, PurchaseLine2);
+            BETFNGLAccApplImplEH.OnBeforeModifyPurchaseLine_AddGLAccountLinesToDocument(PurchaseHeader, BETFNFashionSetup, PurchaseLine, PurchaseLine2);
             PurchaseLine2.Modify();
 
             LineNo += 10000;
         until PurchaseLine.Next() = 0;
     end;
 
+#pragma warning disable LC0018
+    [Obsolete('#39573: Moved to codeunit BET FN G/L Acc. Appl. Impl. EH', '27.4')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeInsertPurchaseLine_AddGLAccountLinesToDocument(PurchaseHeader: Record "Purchase Header"; BETFNFashionSetup: Record "BET FN Fashion Setup"; PurchaseLine: Record "Purchase Line"; var PurchaseLine2: Record "Purchase Line")
     begin
     end;
 
+    [Obsolete('#39573: Moved to codeunit BET FN G/L Acc. Appl. Impl. EH', '27.4')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeModifyPurchaseLine_AddGLAccountLinesToDocument(PurchaseHeader: Record "Purchase Header"; BETFNFashionSetup: Record "BET FN Fashion Setup"; PurchaseLine: Record "Purchase Line"; var PurchaseLine2: Record "Purchase Line")
     begin
     end;
+#pragma warning restore LC0018
 }
