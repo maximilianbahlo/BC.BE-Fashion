@@ -1,7 +1,7 @@
 ####### 1. Personal Parameters #######
 $Username = "$env:username" # the username for your container (Windows or UserPassword). Change if you are using UserPassword
 $credential = Get-Credential -UserName $Username -Message "Enter Your Password ... "
-$containerName = "Cronus27-4" # Allowed characters are letters (a-z), numbers (0-9) and dashes (-)
+$containerName = "Cronus27-4" # Allowed characters are letters (a-z), numbers (0-9) and dashes (-); Container name should not exceed 15 characters
 $authMethode = "Windows" # Windows, UserPassword
 
 $projectPath = "D:\Apps\Cronus27-4" # path where the project folder will be created
@@ -15,6 +15,9 @@ $global:PARAMS_PROJECT = @{
     ManagerName          = "BC DACH Dev" # to have a contact person
     ManagerEmail         = "BCDev@be-terna.com" # to have a contact person
     projectPlatform      = "GitHub" # GitHub, AzureDevOps, LocalDir
+    # For AzureDevOpsNuGet (works only with NuGet packages):
+    # nugetSource          = "https://pkgs.dev.azure.com/{YourOrganization}/_packaging/{YourFeedName}/nuget/v3/index.json" 
+    # nugetPackageName     = @("package1") # use @
     # For AzureDevOps (works only with universal packages):
     # azureTenantId        = "tenantID"
     # azureOrganizationURL = "https://dev.azure.com/Orga"
@@ -90,8 +93,12 @@ $global:PARAMS_PATHS = @{
     # add more paths if needed
 }
 
+$global:PARAMS_FEATURES = @{
+    appSourceCopAnalyzer = $true # set to $true to enable AppSourceCop configuration update
+}
+
 $global:PARAMS_METADATA = @{
-    version = "1.0.4"
+    version = "1.0.7"
     support = "https://github.com/BE-terna-OneBC/BC.DevTool/issues"
     wiki    = "https://github.com/BE-terna-OneBC/BC.DevTool/wiki"
 }
