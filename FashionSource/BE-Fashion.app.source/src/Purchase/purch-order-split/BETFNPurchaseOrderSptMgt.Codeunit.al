@@ -295,18 +295,7 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
                                 DirectUnitCost_L := SrcPurchaseLine_LT."Direct Unit Cost";
                                 GrossSalesPrice_L := SrcPurchaseLine_LT."BET FN Gross Sales Price LCY";
 
-                                if SrcPurchaseLine_LT.Quantity >= QtyToSplit_L then begin
-                                    DstPurchaseLine_LT.Validate(Quantity, QtyToSplit_L);
-
-                                    SrcPurchaseLine_LT.Validate(Quantity, SrcPurchaseLine_LT.Quantity - QtyToSplit_L);
-                                    SrcPurchaseLine_LT.Validate("Direct Unit Cost", DirectUnitCost_L);
-                                    SrcPurchaseLine_LT.Validate("BET FN Gross Sales Price LCY", GrossSalesPrice_L);
-                                    SrcPurchaseLine_LT.Modify();
-                                    QtyToSplit_L := 0;
-                                end else begin
-                                    DstPurchaseLine_LT.Validate(Quantity, SrcPurchaseLine_LT.Quantity);
-                                    QtyToSplit_L := QtyToSplit_L - DstPurchaseLine_LT.Quantity;
-                                end;
+                                HandleDeductionSrcPurchLineQty(PurchaseOrderSplitHeader_PT, DstPurchaseLine_LT, SrcPurchaseLine_LT, DirectUnitCost_L, GrossSalesPrice_L, QtyToSplit_L);
 
                                 DstPurchaseLine_LT.Validate("Direct Unit Cost", DirectUnitCost_L);
                                 DstPurchaseLine_LT.Validate("BET FN Gross Sales Price LCY", GrossSalesPrice_L);
@@ -336,6 +325,38 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
         end;
 
         exit(OrderCreated_L);
+    end;
+
+    /// <summary>
+    /// Distributes the split quantity to the destination purchase line and deducts it from the source purchase line.
+    /// </summary>
+    /// <param name="DstPurchaseLine">Destination purchase line to which the quantity is applied.</param>
+    /// <param name="SrcPurchaseLine">Source purchase line from which the quantity is deducted.</param>
+    /// <param name="DirectUnitCost">Direct unit cost that is restored on both source and destination lines after the quantity change.</param>
+    /// <param name="GrossSalesPrice">Gross sales price (LCY) that is restored after the quantity change.</param>
+    /// <param name="QtyToSplit">Split quantity to distribute; set to 0 after full transfer or reduced by the transferred quantity.</param>
+    local procedure HandleDeductionSrcPurchLineQty(PurchaseOrderSptHdr: Record "BET FN Purchase Order Spt Hdr"; var DstPurchaseLine: Record "Purchase Line"; var SrcPurchaseLine: Record "Purchase Line"; DirectUnitCost: Decimal; GrossSalesPrice: Decimal; var QtyToSplit: Decimal)
+    var
+        IsHandled: Boolean;
+    begin
+        OnBeforeHandleDeductionSrcPurchLineQty(PurchaseOrderSptHdr, DstPurchaseLine, SrcPurchaseLine, DirectUnitCost, GrossSalesPrice, QtyToSplit, IsHandled);
+        if IsHandled then
+            exit;
+
+        if SrcPurchaseLine.Quantity >= QtyToSplit then begin
+            DstPurchaseLine.Validate(Quantity, QtyToSplit);
+
+            SrcPurchaseLine.Validate(Quantity, SrcPurchaseLine.Quantity - QtyToSplit);
+            SrcPurchaseLine.Validate("Direct Unit Cost", DirectUnitCost);
+            SrcPurchaseLine.Validate("BET FN Gross Sales Price LCY", GrossSalesPrice);
+            SrcPurchaseLine.Modify();
+            QtyToSplit := 0;
+        end else begin
+            DstPurchaseLine.Validate(Quantity, SrcPurchaseLine.Quantity);
+            QtyToSplit := QtyToSplit - DstPurchaseLine.Quantity;
+            SrcPurchaseLine.Validate(Quantity, 0);
+            SrcPurchaseLine.Modify();
+        end;
     end;
 
     [IntegrationEvent(false, false)]
@@ -872,6 +893,7 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
             Page.Run(Page::"BET FN Purchase Order Spt Crd", PurchaseOrderSplitHeader_LT);
     end;
 
+
     [IntegrationEvent(false, false)]
     local procedure OnBeforeValidateBuyFromVendorNo(var DestPurchaseHeader: Record "Purchase Header"; SrcPurchaseHeader: Record "Purchase Header"; BETFNPurchaseOrderSptHdr: Record "BET FN Purchase Order Spt Hdr"; var IsHandled: Boolean)
     begin
@@ -919,6 +941,12 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnPostPurchaseOrderSplitEntryBeforeInsert(var PurchaseOrderSplitEntry: Record "BET FN Purchase Order Spt Ent"; PurchaseOrderSplitLine: Record "BET FN Purchase Order Split Ln")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeHandleDeductionSrcPurchLineQty(PurchaseOrderSptHdr: Record "BET FN Purchase Order Spt Hdr"; var DstPurchaseLine: Record "Purchase Line"; var SrcPurchaseLine
+    : Record "Purchase Line"; DirectUnitCost: Decimal; GrossSalesPrice: Decimal; var QtyToSplit: Decimal; var IsHandled: Boolean)
     begin
     end;
 }
