@@ -5,7 +5,7 @@ using BeTerna.PDM.ProcessChain.Document;
 
 codeunit 5232629 "Process Chain Facade"
 {
-    Access = Internal;
+    Access = Public;
     InherentPermissions = X;
     Permissions =
         tabledata "Process Chain Hdr" = r;

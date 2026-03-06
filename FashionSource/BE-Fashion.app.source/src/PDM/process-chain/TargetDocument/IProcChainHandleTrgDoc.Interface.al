@@ -6,6 +6,7 @@ using BeTerna.PDM.ProcessChain.Document;
 /// </summary>
 interface "IProc Chain Handle Trg Doc"
 {
+    Access = Public;
     /// <summary>
     /// This interface is used to create a target document for the process chain.
     /// </summary>

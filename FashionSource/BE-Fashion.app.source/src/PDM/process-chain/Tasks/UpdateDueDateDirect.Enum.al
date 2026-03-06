@@ -5,6 +5,7 @@ namespace BeTerna.PDM.ProcessChain.Task;
 /// </summary>
 enum 5079321 "Update Due Date Direct"
 {
+    Access = Public;
     Extensible = true;
 
     value(0; Allways)

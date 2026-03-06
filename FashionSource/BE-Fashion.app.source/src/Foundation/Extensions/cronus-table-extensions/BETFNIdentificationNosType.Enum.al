@@ -6,6 +6,7 @@ enum 5079383 "BET FN Identification Nos Type"
 {
     Extensible = true;
     Caption = 'Ident Numbers Type';
+    Access = Public;
 
     value(0; Default)
     {

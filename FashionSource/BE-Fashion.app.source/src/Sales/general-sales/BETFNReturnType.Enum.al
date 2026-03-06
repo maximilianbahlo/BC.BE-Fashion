@@ -4,6 +4,7 @@
 /// </summary>
 enum 5079372 "BET FN Return Type"
 {
+    Access = Public;
     Extensible = true;
 
     value(0; " ")

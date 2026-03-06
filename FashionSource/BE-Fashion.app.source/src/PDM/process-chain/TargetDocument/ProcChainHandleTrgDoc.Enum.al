@@ -5,6 +5,7 @@ namespace BeTerna.PDM.ProcessChain.TargetDocument;
 /// </summary>
 enum 5079352 "Proc Chain Handle Trg Doc" implements "IProc Chain Handle Trg Doc"
 {
+    Access = Public;
     Extensible = true;
     DefaultImplementation = "IProc Chain Handle Trg Doc" = "Proc Chain Handle Default Trgt";
     UnknownValueImplementation = "IProc Chain Handle Trg Doc" = "Proc Chain Handle Default Trgt";

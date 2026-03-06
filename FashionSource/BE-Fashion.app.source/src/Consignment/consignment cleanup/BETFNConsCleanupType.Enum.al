@@ -4,6 +4,7 @@ enum 5079325 "BET FN Cons. Cleanup Type" implements "BET FN Consignment Cleanup"
     Caption = 'Consignment Cleanup Type';
     DefaultImplementation = "BET FN Consignment Cleanup" = "BET FN Cons. Cl. Def. Impl.";
     UnknownValueImplementation = "BET FN Consignment Cleanup" = "BET FN Cons. Cl. Def. Impl.";
+    Access = Public;
 
     value(0; " ")
     {

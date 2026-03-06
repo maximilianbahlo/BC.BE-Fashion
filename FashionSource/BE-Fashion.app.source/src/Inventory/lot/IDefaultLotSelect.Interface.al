@@ -4,6 +4,7 @@ using BeTerna.Fashion.Inventory.Lot.Document;
 
 interface "I Default Lot Select"
 {
+    Access = Public;
     /// <summary>
     /// Shows the default lots for the given variant record and source code.
     /// </summary>

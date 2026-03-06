@@ -5,6 +5,7 @@
 enum 5079384 "BET FN MDE Process Type"
 {
     Caption = 'MDE Process Type';
+    Access = Public;
     Extensible = true;
 
     value(0; " ")
