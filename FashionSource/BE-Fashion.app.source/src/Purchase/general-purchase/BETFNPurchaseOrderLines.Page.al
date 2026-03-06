@@ -5,7 +5,7 @@
 page 5232582 "BET FN Purchase Order Lines"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'Purchase Order Lines';
     Editable = false;
     PageType = List;
