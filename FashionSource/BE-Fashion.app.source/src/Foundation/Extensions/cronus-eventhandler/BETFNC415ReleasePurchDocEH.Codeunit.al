@@ -32,7 +32,7 @@ codeunit 5407843 "BET FN C415ReleasePurchDocEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Purchase Document", OnAfterReleasePurchaseDoc, '', false, false)]
-    local procedure OnAfterReleasePurchaseDoc_FN(var PurchaseHeader: Record "Purchase Header"; PreviewMode: Boolean; LinesWereModified: Boolean)
+    local procedure OnAfterReleasePurchaseDoc_FN(var PurchaseHeader: Record "Purchase Header"; PreviewMode: Boolean; var LinesWereModified: Boolean)
     var
         CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
         EdiExportMgt_LC: Codeunit "BET FN EDI Export Mgt";

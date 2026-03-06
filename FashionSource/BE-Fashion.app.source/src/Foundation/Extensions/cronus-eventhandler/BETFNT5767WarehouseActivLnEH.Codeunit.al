@@ -47,7 +47,7 @@ codeunit 5232646 "BET FN T5767WarehouseActivLnEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Warehouse Activity Line", OnBeforeShowDeletedMessage, '', false, false)]
-    local procedure OnBeforeShowDeletedMessage_FN(WarehouseActivityLine: Record "Warehouse Activity Line"; var IsHandled: Boolean)
+    local procedure OnBeforeShowDeletedMessage_FN(var WarehouseActivityLine: Record "Warehouse Activity Line"; var IsHandled: Boolean)
     var
         WhseActivLineFunctions_LC: Codeunit "BET FN Whse Activity Ln Funcs";
     begin

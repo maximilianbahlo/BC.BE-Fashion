@@ -8,7 +8,7 @@ codeunit 5407804 "BET FN C414ReleaseSalesDocEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Sales Document", OnBeforeReleaseSalesDoc, '', false, false)]
-    local procedure OnBeforeReleaseSalesDoc_FN(var SalesHeader: Record "Sales Header"; PreviewMode: Boolean; SkipCheckReleaseRestrictions: Boolean)
+    local procedure OnBeforeReleaseSalesDoc_FN(var SalesHeader: Record "Sales Header"; PreviewMode: Boolean; var SkipCheckReleaseRestrictions: Boolean)
     var
         CustomerBlockReasonMgt_LC: Codeunit "BET FN Customer Block Rsn Mgt";
         ReleaseSalesDocumentFcts_LC: Codeunit "BET FN Release Sales Doc Funcs";

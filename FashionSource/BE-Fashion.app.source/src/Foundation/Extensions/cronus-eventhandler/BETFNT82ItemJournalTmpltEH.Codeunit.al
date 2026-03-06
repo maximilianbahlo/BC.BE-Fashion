@@ -10,7 +10,7 @@ codeunit 5407645 "BET FN T82ItemJournalTmpltEH"
     ObsoleteTag = '27.1';
 
     [EventSubscriber(ObjectType::Table, Database::"Item Journal Template", OnAfterValidateType, '', false, false)]
-    local procedure OnAfterValidateType(ItemJournalTemplate: Record "Item Journal Template"; SourceCodeSetup: Record "Source Code Setup")
+    local procedure OnAfterValidateType(var ItemJournalTemplate: Record "Item Journal Template"; SourceCodeSetup: Record "Source Code Setup")
     var
         ItemJournalTemplateFcts_LC: Codeunit "BET FN Item Jnl Tmplt Funcs";
     begin

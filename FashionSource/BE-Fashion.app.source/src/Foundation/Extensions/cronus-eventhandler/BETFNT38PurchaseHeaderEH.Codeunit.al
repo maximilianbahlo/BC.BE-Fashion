@@ -195,7 +195,7 @@ codeunit 5407811 "BET FN T38PurchaseHeaderEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnBeforeUpdatePurchLineAmounts, '', false, false)]
-    local procedure OnBeforeUpdatePurchLineAmounts(PurchaseHeader: Record "Purchase Header"; xPurchaseHeader: Record "Purchase Header"; CurrentFieldNo: Integer; var IsHandled: Boolean)
+    local procedure OnBeforeUpdatePurchLineAmounts(var PurchaseHeader: Record "Purchase Header"; var xPurchaseHeader: Record "Purchase Header"; CurrentFieldNo: Integer; var IsHandled: Boolean)
     var
         PurchaseHeaderFunctions_LC: Codeunit "BET FN Purchase Header Funcs";
     begin

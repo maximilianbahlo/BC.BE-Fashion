@@ -270,7 +270,7 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Header", OnBeforeUpdateSalesLineAmounts, '', false, false)]
-    local procedure OnBeforeUpdateSalesLineAmounts(SalesHeader: Record "Sales Header"; xSalesHeader: Record "Sales Header"; CurrentFieldNo: Integer; var IsHandled: Boolean)
+    local procedure OnBeforeUpdateSalesLineAmounts(var SalesHeader: Record "Sales Header"; xSalesHeader: Record "Sales Header"; CurrentFieldNo: Integer; var IsHandled: Boolean)
     var
         SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
     begin

@@ -91,7 +91,7 @@ codeunit 5138700 "Process Chain Team Mgt"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Team Salesperson", OnAfterValidateEvent, "Salesperson Code", false, false)]
-    local procedure OnValidateSalesPersonOnTeamSalesPerson(Rec: Record "Team Salesperson")
+    local procedure OnValidateSalesPersonOnTeamSalesPerson(var Rec: Record "Team Salesperson")
     begin
         CheckSalesPersonOnTeamSalesPerson(Rec);
     end;

@@ -108,7 +108,7 @@ codeunit 5407887 "BET FN C6620CopyDocumentMgtEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Document Mgt.", OnAfterCopySalesLineFromSalesLineBuffer, '', false, false)]
-    local procedure OnAfterCopySalesLineFromSalesLineBuffer_FN(var ToSalesLine: Record "Sales Line"; FromSalesInvLine: Record "Sales Invoice Line"; IncludeHeader: Boolean; RecalculateLines: Boolean; var TempDocSalesLine: Record "Sales Line" temporary; ToSalesHeader: Record "Sales Header"; FromSalesLineBuf: Record "Sales Line")
+    local procedure OnAfterCopySalesLineFromSalesLineBuffer_FN(var ToSalesLine: Record "Sales Line"; FromSalesInvLine: Record "Sales Invoice Line"; IncludeHeader: Boolean; RecalculateLines: Boolean; var TempDocSalesLine: Record "Sales Line" temporary; ToSalesHeader: Record "Sales Header"; var FromSalesLineBuf: Record "Sales Line")
     var
         CopyDocumentMgtFunctions_LC: Codeunit "BET FN Copy Document Mgt Funcs";
     begin

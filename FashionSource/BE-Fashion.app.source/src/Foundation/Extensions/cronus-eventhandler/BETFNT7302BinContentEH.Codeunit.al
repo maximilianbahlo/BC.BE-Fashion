@@ -48,7 +48,7 @@ codeunit 5407787 "BET FN T7302BinContentEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Bin Content", OnAfterValidateEvent, "Zone Code", false, false)]
-    local procedure OnAfterValidateZoneCode(var Rec: Record "Bin Content"; xRec: Record "Bin Content"; CurrFieldNo: Integer)
+    local procedure OnAfterValidateZoneCode(var Rec: Record "Bin Content"; var xRec: Record "Bin Content"; CurrFieldNo: Integer)
     var
         BinContentFunctions_LC: Codeunit "BET FN Bin Content Functions";
     begin

@@ -52,7 +52,7 @@ codeunit 5407742 "BET FN C1315ChartMgtEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Chart Management", OnBeforeUpdateNextPrevious, '', false, false)]
-    local procedure OnBeforeUpdateNextPrevious_FN(ChartDefinition: Record "Chart Definition"; var Result: Boolean; var IsHandled: Boolean)
+    local procedure OnBeforeUpdateNextPrevious_FN(var ChartDefinition: Record "Chart Definition"; var Result: Boolean; var IsHandled: Boolean)
     var
         ChartManagementFunctions_LC: Codeunit "BET FN Chart Mgt Functions";
     begin

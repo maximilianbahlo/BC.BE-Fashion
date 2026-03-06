@@ -25,7 +25,7 @@ codeunit 5232615 "BET FN R5753GetSourceDocsEH"
     end;
 
     [EventSubscriber(ObjectType::Report, Report::"Get Source Documents", OnSalesLineOnAfterGetRecordOnBeforeCreateShptHeader, '', false, false)]
-    local procedure OnSalesLineOnAfterGetRecordOnBeforeCreateShptHeader_FN(var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; WhseHeaderCreated: Boolean; OneHeaderCreated: Boolean; SalesLine: Record "Sales Line"; WarehouseRequest: Record "Warehouse Request"; var IsHandled: Boolean; var ErrorOccured: Boolean; var LinesCreated: Boolean)
+    local procedure OnSalesLineOnAfterGetRecordOnBeforeCreateShptHeader_FN(var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var WhseHeaderCreated: Boolean; var OneHeaderCreated: Boolean; SalesLine: Record "Sales Line"; var WarehouseRequest: Record "Warehouse Request"; var IsHandled: Boolean; var ErrorOccured: Boolean; var LinesCreated: Boolean)
     var
         BETFNGetSourceDocsMgt: Codeunit "BET FN Get Source Docs Mgt";
     begin
@@ -93,7 +93,7 @@ codeunit 5232615 "BET FN R5753GetSourceDocsEH"
     end;
 
     [EventSubscriber(ObjectType::Report, Report::"Get Source Documents", OnAfterProcessDocumentLine, '', false, false)]
-    local procedure OnAfterProcessDocumentLine_FN(WarehouseRequest: Record "Warehouse Request"; var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; LineCreated: Boolean)
+    local procedure OnAfterProcessDocumentLine_FN(var WarehouseRequest: Record "Warehouse Request"; var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var LineCreated: Boolean)
     var
         BETFNGetSourceDocsMgt: Codeunit "BET FN Get Source Docs Mgt";
     begin
