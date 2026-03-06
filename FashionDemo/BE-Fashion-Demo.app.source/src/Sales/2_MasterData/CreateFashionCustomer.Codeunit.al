@@ -1505,4 +1505,3 @@ codeunit 5240966 "Create Fashion Customer"
         Result.Add(FashionCustomerGlobal."BET FN Customer Block Rsn Code");
     end;
 }
-
