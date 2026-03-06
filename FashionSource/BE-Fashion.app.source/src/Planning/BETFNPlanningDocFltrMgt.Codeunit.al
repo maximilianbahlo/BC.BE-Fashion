@@ -82,10 +82,10 @@ codeunit 5138634 "BET FN Planning Doc Fltr Mgt"
     /// <returns>Return value of type Integer.</returns>
     procedure GetViewEntryNoFromStack(): Integer
     var
-        Continue: Boolean;
+        Proceed: Boolean;
         i, ViewEntryNo : Integer;
     begin
-        Continue := true;
+        Proceed := true;
         i := ArrayLen(ViewEntryNoStack_G);
         repeat
             if ViewEntryNoStack_G[i] <> 0 then begin
@@ -97,7 +97,7 @@ codeunit 5138634 "BET FN Planning Doc Fltr Mgt"
             // Sonderfall beim ersten Planbeleg mit Zeilennummer 0:
             if i = 0 then
                 exit(0);
-        until Continue = false;
+        until Proceed = false;
     end;
 
 }

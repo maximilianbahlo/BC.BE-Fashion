@@ -5,8 +5,10 @@
 table 5079439 "BET FN Process Chain Line"
 {
     Caption = 'Model Procedure Line';
+#pragma warning disable PC0017
     DrillDownPageId = "BET FN Model Procedure Line";
     LookupPageId = "BET FN Model Procedure Line";
+#pragma warning restore PC0017
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;

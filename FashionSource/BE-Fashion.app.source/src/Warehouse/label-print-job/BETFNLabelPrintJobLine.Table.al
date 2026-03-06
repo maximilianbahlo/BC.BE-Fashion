@@ -263,7 +263,6 @@ table 5079321 "BET FN Label Print Job Line"
         field(27; "Item No. 2"; Code[20])
         {
             Caption = 'Item No. 2';
-            DataClassification = CustomerContent;
             ToolTip = 'Specifies the number 2 of the item a label has to be printed.';
             trigger OnLookup()
             var
