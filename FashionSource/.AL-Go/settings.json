@@ -3,8 +3,17 @@
   "country": "de",
   "projectName": "FashionSource",
   "enableAppSourceCop": true,
-  "enableCodeCop": true,
   "enableUICop": true,
+  "enableCodeCop": true,
+  "customCodeCops": [
+    ".alcops/ALCops.ApplicationCop.dll",
+    ".alcops/ALCops.DocumentationCop.dll",
+    ".alcops/ALCops.FormattingCop.dll",
+    ".alcops/ALCops.LinterCop.dll",
+    ".alcops/ALCops.PlatformCop.dll",
+    ".alcops/ALCops.TestAutomationCop.dll",
+    ".alcops/ALCops.Common.dll"
+  ],
   "appFolders": [
     "BE-Fashion.app.source"
   ],
@@ -32,9 +41,6 @@
   "appSourceCopMandatoryAffixes": [
     "BET FN",
     "BETFN"
-  ],
-  "customCodeCops": [
-    "https://github.com/StefanMaron/BusinessCentral.LinterCop/releases/latest/download/BusinessCentral.LinterCop.dll"
   ],
   "vsixFile": "latest",
   "failOn": "warning",
