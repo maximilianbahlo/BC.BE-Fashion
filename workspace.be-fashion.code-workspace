@@ -18,8 +18,18 @@
 			"${CodeCop}",
 			"${UICop}",
 			"${AppSourceCop}",
-			"${analyzerFolder}BusinessCentral.LinterCop.dll"
+			"${analyzerFolder}ALCops.ApplicationCop.dll",
+			"${analyzerFolder}ALCops.DocumentationCop.dll",
+			"${analyzerFolder}ALCops.FormattingCop.dll",
+			"${analyzerFolder}ALCops.LinterCop.dll",
+			"${analyzerFolder}ALCops.PlatformCop.dll",
+			"${analyzerFolder}ALCops.TestAutomationCop.dll",
+			"${analyzerFolder}ALCops.Common.dll"
 		],
+		"alcops.automaticUpdates": true,
+		"alcops.updateNotification": "notify-only",
+		"alcops.versionChannel": "stable",
+		"alcops.checkUpdateInterval": 24,
 		"al.ruleSetPath": "rulesets\\BE-Fashion.ruleset.json",
 		"[al]": {
 			"editor.formatOnSave": true,
@@ -85,8 +95,6 @@
 		"recommendations": [
 			// AL Extension
 			"ms-dynamics-smb.al",
-			// CodeCop
-			"stefanmaron.businesscentral-lintercop",
 			// Object Ninja
 			"vjeko.vjeko-al-objid",
 			// Docker
@@ -102,7 +110,9 @@
 			// extract procedure / add OnBefore Publisher
 			"davidfeldhoff.al-codeactions",
 			// al object wizard / code actions
-			"andrzejzwierzchowski.al-code-outline"
+			"andrzejzwierzchowski.al-code-outline",
+			// AL Cops - code analyzers
+			"Arthurvdv.alcops"
 		]
 	},
 	"launch": {

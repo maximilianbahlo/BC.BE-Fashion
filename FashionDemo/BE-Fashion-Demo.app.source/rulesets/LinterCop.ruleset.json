@@ -1,461 +1,291 @@
 {
-    "name": "LinterCopRuleset",
-    "description": "These are the default rules of the linter cop. You can use this file as a template to start from",
-    "rules": [
-        {
-            "id": "LC0001",
-            "action": "Warning",
-            "justification": "FlowFields should not be editable."
-        },
-        {
-            "id": "LC0002",
-            "action": "None",
-            "justification": "[modified from Warning] Commit() needs a comment to justify its existence. Either a leading or a trailing comment."
-        },
-        {
-            "id": "LC0003",
-            "action": "Warning",
-            "justification": "Do not use an Object ID for properties or variable declarations."
-        },
-        {
-            "id": "LC0004",
-            "action": "None",
-            "justification": "[modified from Warning] DrillDownPageId and LookupPageId must be filled in table when table is used in list page."
-        },
-        {
-            "id": "LC0005",
-            "action": "Warning",
-            "justification": "The casing of variable/method usage must align with the definition."
-        },
-        {
-            "id": "LC0006",
-            "action": "Error",
-            "justification": "Fields with property AutoIncrement cannot be used in temporary table (TableType = Temporary)."
-        },
-        {
-            "id": "LC0007",
-            "action": "None",
-            "justification": "[modified from Hidden] Every table needs to specify a value for the DataPerCompany property. Either true or false."
-        },
-        {
-            "id": "LC0008",
-            "action": "Error",
-            "justification": "Filter operators should not be used in SetRange"
-        },
-        {
-            "id": "LC0009",
-            "action": "None",
-            "justification": "[modified from Hidden] Show info message about code metrics for each function or trigger."
-        },
-        {
-            "id": "LC0010",
-            "action": "Hidden",
-            "justification": "[modified from Warning] Show warning about code metrics for each function or trigger if either cyclomatic complexity is 8 or greater or maintainability index 20 or lower."
-        },
-        {
-            "id": "LC0011",
-            "action": "Warning",
-            "justification": "[modified from Hidden] Every object needs to specify a value for the Access property. Either true or false. Optionally this can also be activated for table fields with the setting enableRule0011ForTableFields."
-        },
-        {
-            "id": "LC0012",
-            "action": "None",
-            "justification": "[modified from Warning] Using hardcoded IDs in functions like Codeunit.Run() is not allowed."
-        },
-        {
-            "id": "LC0013",
-            "action": "None",
-            "justification": "[modified from Warning] Any table with a single field in the PK of type code or text, should have set NotBlank on the PK field."
-        },
-        {
-            "id": "LC0014",
-            "action": "None",
-            "justification": "[modified from Warning] The Caption of permissionset objects should not exceed the maximum length."
-        },
-        {
-            "id": "LC0015",
-            "action": "None",
-            "justification": "[modified from Warning] All application objects should be covered by at least one permission set in the extension."
-        },
-        {
-            "id": "LC0016",
-            "action": "None",
-            "justification": "[modified from Warning] Caption is missing. Optionally this can also be activated for fields on API objects with the setting enableRule0016ForApiObjects"
-        },
-        {
-            "id": "LC0017",
-            "action": "None",
-            "justification": "[modified from Warning] Writing to a FlowField is not common. Add a comment to explain this."
-        },
-        {
-            "id": "LC0018",
-            "action": "Info",
-            "justification": "Events in internal codeunits are not accessible to extensions and should therefore be avoided."
-        },
-        {
-            "id": "LC0019",
-            "action": "Info",
-            "justification": "If Data Classification is set on the Table. Fields do not need the same classification."
-        },
-        {
-            "id": "LC0020",
-            "action": "Warning",
-            "justification": "[modified from Info] If Application Area is set on the TablePage. Controls do not need the same classification."
-        },
-        {
-            "id": "LC0021",
-            "action": "Warning",
-            "justification": "[modified from Info] Confirm() must be implemented through the Confirm Management codeunit from the System Application."
-        },
-        {
-            "id": "LC0022",
-            "action": "Info",
-            "justification": "GlobalLanguage() must be implemented through the Translation Helper codeunit from the Base Application."
-        },
-        {
-            "id": "LC0023",
-            "action": "None",
-            "justification": "[modified from Info] Always provide fieldsgroups DropDown and Brick on tables."
-        },
-        {
-            "id": "LC0024",
-            "action": "None",
-            "justification": "[modified from Info] Procedure or Trigger declaration should not end with semicolon."
-        },
-        {
-            "id": "LC0025",
-            "action": "None",
-            "justification": "[modified from Info] Procedure must be either local, internal or define a documentation comment."
-        },
-        {
-            "id": "LC0026",
-            "action": "None",
-            "justification": "[modified from Info] ToolTip must end with a dot."
-        },
-        {
-            "id": "LC0027",
-            "action": "Info",
-            "justification": "Utilize the Page Management codeunit for launching page."
-        },
-        {
-            "id": "LC0028",
-            "action": "Warning",
-            "justification": "[modified from Info] Event subscriber arguments now use identifier syntax instead of string literals. Convert the argument literal to an identifier."
-        },
-        {
-            "id": "LC0029",
-            "action": "None",
-            "justification": "[modified from Info] Use CompareDateTime method in Type Helper codeunit for DateTime variable comparisons."
-        },
-        {
-            "id": "LC0030",
-            "action": "Error",
-            "justification": "[modified from Info] Set Access property to Internal for Install/Upgrade codeunits."
-        },
-        {
-            "id": "LC0031",
-            "action": "Error",
-            "justification": "[modified from Info] Use ReadIsolation instead of LockTable."
-        },
-        {
-            "id": "LC0032",
-            "action": "Warning",
-            "justification": "Clear(All) does not affect or change values for global variables in single instance codeunits."
-        },
-        {
-            "id": "LC0033",
-            "action": "None",
-            "justification": "[modified from Info] The specified runtime version in app.json is falling behind."
-        },
-        {
-            "id": "LC0034",
-            "action": "Warning",
-            "justification": "[modified from Hidden] The property Extensible should be explicitly set for public objects."
-        },
-        {
-            "id": "LC0035",
-            "action": "None",
-            "justification": "[modified from Info] Explicitly set AllowInCustomizations for fields omitted on pages."
-        },
-        {
-            "id": "LC0036",
-            "action": "None",
-            "justification": "[modified from Info] ToolTip must start with the verb Specifies."
-        },
-        {
-            "id": "LC0037",
-            "action": "None",
-            "justification": "[modified from Info] Do not use line breaks in ToolTip."
-        },
-        {
-            "id": "LC0038",
-            "action": "None",
-            "justification": "[modified from Info] Try to not exceed 200 characters (including spaces)."
-        },
-        {
-            "id": "LC0039",
-            "action": "Warning",
-            "justification": "The given argument has a different type from the one expected."
-        },
-        {
-            "id": "LC0040",
-            "action": "None",
-            "justification": "[modified from Info] Explicitly set the RunTrigger parameter on build-in methods."
-        },
-        {
-            "id": "LC0041",
-            "action": "Warning",
-            "justification": "[modified from Info] Empty Captions should be Locked."
-        },
-        {
-            "id": "LC0042",
-            "action": "Warning",
-            "justification": "AutoCalcFields should only be used for FlowFields or Blob fields."
-        },
-        {
-            "id": "LC0043",
-            "action": "Warning",
-            "justification": "[modified from Info] Use SecretText type to protect credentials and sensitive textual values from being revealed."
-        },
-        {
-            "id": "LC0044",
-            "action": "None",
-            "justification": "[modified from Warning] Tables coupled with TransferFields must have matching fields."
-        },
-        {
-            "id": "LC0045",
-            "action": "None",
-            "justification": "[modified from Info] Zero (0) Enum value should be reserved for Empty Value."
-        },
-        {
-            "id": "LC0046",
-            "action": "None",
-            "justification": "[modified from Info] Label with suffix Tok must be locked."
-        },
-        {
-            "id": "LC0047",
-            "action": "None",
-            "justification": "Locked Label must have a suffix Tok."
-        },
-        {
-            "id": "LC0048",
-            "action": "None",
-            "justification": "[modified from Info] Use Error with a ErrorInfo or Label variable to improve telemetry details."
-        },
-        {
-            "id": "LC0049",
-            "action": "Info",
-            "justification": "SourceTable property not defined on Page."
-        },
-        {
-            "id": "LC0050",
-            "action": "Info",
-            "justification": "SetFilter with unsupported operator in filter expression."
-        },
-        {
-            "id": "LC0051",
-            "action": "None",
-            "justification": "[modified from Warning] Do not assign a text to a target with smaller size."
-        },
-        {
-            "id": "LC0052",
-            "action": "Info",
-            "justification": "The internal procedure is declared but never used."
-        },
-        {
-            "id": "LC0053",
-            "action": "Info",
-            "justification": "The internal procedure is only used in the object in which it is declared. Consider making the procedure local."
-        },
-        {
-            "id": "LC0054",
-            "action": "None",
-            "justification": "[modified from Info] Interface name must start with the capital 'I' without any spaces following it."
-        },
-        {
-            "id": "LC0055",
-            "action": "Info",
-            "justification": "The suffix 'Tok' is meant to be used when the value of the label matches the name."
-        },
-        {
-            "id": "LC0056",
-            "action": "None",
-            "justification": "[modified from Info] Empty Enum values should not have a specified Caption property."
-        },
-        {
-            "id": "LC0057",
-            "action": "None",
-            "justification": "[modified from Info] Enum values must have non-empty a Caption to be selectable in the client."
-        },
-        {
-            "id": "LC0058",
-            "action": "None",
-            "justification": "[modified from Warning] PageVariable.SetRecord(): You cannot use a temporary record for the Record parameter."
-        },
-        {
-            "id": "LC0059",
-            "action": "Warning",
-            "justification": "Single quote escaping issue detected."
-        },
-        {
-            "id": "LC0060",
-            "action": "Info",
-            "justification": "The ApplicationArea property is not applicable to API pages."
-        },
-        {
-            "id": "LC0061",
-            "action": "Warning",
-            "justification": "[modified from Info] Pages of type API must have the ODataKeyFields property set to the SystemId field."
-        },
-        {
-            "id": "LC0062",
-            "action": "Warning",
-            "justification": "[modified from Info] Mandatory field is missing on API page."
-        },
-        {
-            "id": "LC0063",
-            "action": "Info",
-            "justification": "Consider naming field with a more descriptive name."
-        },
-        {
-            "id": "LC0064",
-            "action": "Warning",
-            "justification": "[modified from Info] Missing ToolTip property on table field."
-        },
-        {
-            "id": "LC0065",
-            "action": "None",
-            "justification": "[modified from Info] Event subscriber var keyword mismatch."
-        },
-        {
-            "id": "LC0066",
-            "action": "Warning",
-            "justification": "[modified from Info] Duplicate ToolTip between page and table field."
-        },
-        {
-            "id": "LC0067",
-            "action": "None",
-            "justification": "[modified from Warning] Set NotBlank property to false when 'No. Series' TableRelation exists."
-        },
-        {
-            "id": "LC0068",
-            "action": "None",
-            "justification": "[modified] Informs the user that there are missing permission to access tabledata."
-        },
-        {
-            "id": "LC0069",
-            "action": "None",
-            "justification": "[modified from Info] Empty statements should be avoided or should have a leading or trailing comment explaining their use."
-        },
-        {
-            "id": "LC0070",
-            "action": "Warning",
-            "justification": "Zero index access on 1-based List objects."
-        },
-        {
-            "id": "LC0071",
-            "action": "None",
-            "justification": "[modified from Info] The IsHandled event subscriber parameter reference value should never be set to a value that may be false."
-        },
-        {
-            "id": "LC0072",
-            "action": "None",
-            "justification": "[modified from Info] The documentation comment of a procedure should match its snytax structure exactly."
-        },
-        {
-            "id": "LC0073",
-            "action": "Warning",
-            "justification": "Handled parameters in event signatures should be passed by var."
-        },
-        {
-            "id": "LC0074",
-            "action": "Warning",
-            "justification": "Set values for FlowFilter fields using filtering methods."
-        },
-        {
-            "id": "LC0075",
-            "action": "None",
-            "justification": "[modified from Warning] Incorrect number or type of arguments in .Get() method on Record object."
-        },
-        {
-            "id": "LC0076",
-            "action": "Info",
-            "justification": "[modified from Warning] The field with table relation should have at least the same length as the referenced field."
-        },
-        {
-            "id": "LC0077",
-            "action": "None",
-            "justification": "[modified from Info] Methods that require parenthesis should always be called with parenthesis."
-        },
-        {
-            "id": "LC0078",
-            "action": "None",
-            "justification": "[modified from Info] Temporary records should not trigger table triggers."
-        },
-        {
-            "id": "LC0079",
-            "action": "None",
-            "justification": "[modified from Info] Event publishers should not be public."
-        },
-        {
-            "id": "LC0080",
-            "action": "Warning",
-            "justification": "Replace double quotes in JPath expressions with two single quotes."
-        },
-        {
-            "id": "LC0081",
-            "action": "None",
-            "justification": "[modified from Info] Use Rec.IsEmpty() for checking record existence."
-        },
-        {
-            "id": "LC0082",
-            "action": "None",
-            "justification": "[modified from Info] Use Rec.Find('-') with Rec.Next() for checking exactly one record."
-        },
-        {
-            "id": "LC0083",
-            "action": "None",
-            "justification": "[modified from Info] Use new Date/Time/DateTime methods for extracting parts."
-        },
-        {
-            "id": "LC0084",
-            "action": "None",
-            "justification": "[modified from Info] Use return value for better error handling."
-        },
-        {
-            "id": "LC0085",
-            "action": "None",
-            "justification": "[modified from Info] Use the (CR)LFSeparator from the Type Helper codeunit."
-        },
-        {
-            "id": "LC0086",
-            "action": "None",
-            "justification": "[modified from Info] Use the new PageStyle datatype instead string literals."
-        },
-        {
-            "id": "LC0087",
-            "action": "Warning",
-            "justification": "Use IsNullGuid() to check for empty GUID values."
-        },
-        {
-            "id": "LC0088",
-            "action": "Hidden",
-            "justification": "[modified from Info] Avoid option types to get rid of some of the bad patterns that come along with option fields."
-        },
-        {
-            "id": "LC0089",
-            "action": "Hidden",
-            "justification": "Show Cognitive Complexity diagnostics for all methods."
-        },
-        {
-            "id": "LC0090",
-            "action": "Hidden",
-            "justification": "[modified from Info] Show Cognitive Complexity diagnostics for methods above threshold."
-        },
-        {
-            "id": "LC0091",
-            "action": "None",
-            "justification": "[modified from Info] Translatable texts should be translated"
-        }
-    ]
+  "name": "LinterCopRuleset",
+  "description": "These are the default rules of the linter cop. You can use this file as a template to start from",
+  "rules": [
+    {
+      "id": "AC0001",
+      "action": "None",
+      "justification": "[modified from Info] DrillDownPageId and LookupPageId must be defined for tables used in list pages"
+    },
+    {
+      "id": "AC0002",
+      "action": "None",
+      "justification": "[modified from Warning] Single-field primary key requires the NotBlank property"
+    },
+    {
+      "id": "AC0003",
+      "action": "None",
+      "justification": "[modified from Warning] Set NotBlank property to false when No. Series TableRelation exists"
+    },
+    {
+      "id": "AC0004",
+      "action": "Warning",
+      "justification": "[modified from Info] Confirm() must be implemented through the Confirm Management codeunit"
+    },
+    {
+      "id": "AC0006",
+      "action": "Info",
+      "justification": "[modified from Warning] Use the Page Management codeunit instead of invoking Page.Run directly"
+    },
+    {
+      "id": "AC0007",
+      "action": "Info",
+      "justification": "[modified from Warning] Install and Upgrade codeunits should have Access set to Internal"
+    },
+    {
+      "id": "AC0008",
+      "action": "None",
+      "justification": "[modified from Info] DataPerCompany must be explicitly set on table objects"
+    },
+    {
+      "id": "AC0009",
+      "action": "None",
+      "justification": "[modified from Warning] The Caption of permissionset objects should not exceed the maximum length."
+    },
+    {
+      "id": "AC0011",
+      "action": "None",
+      "justification": "[modified from Info] Captions must be defined on user-facing objects and controls"
+    },
+    {
+      "id": "AC0014",
+      "action": "None",
+      "justification": "[modified from Info] ToolTip must end with a dot"
+    },
+    {
+      "id": "AC0015",
+      "action": "None",
+      "justification": "[modified from Info] ToolTip should start with Specifies"
+    },
+    {
+      "id": "AC0016",
+      "action": "None",
+      "justification": "[modified from Info] Do not use line breaks in ToolTip"
+    },
+    {
+      "id": "AC0017",
+      "action": "None",
+      "justification": "[modified from Info] Try to not exceed 200 characters"
+    },
+    {
+      "id": "AC0019",
+      "action": "None",
+      "justification": "[modified from Info] Reserve Enum value zero (0) for empty value"
+    },
+    {
+      "id": "AC0020",
+      "action": "None",
+      "justification": "[modified from Warning] Labels suffixed with Tok must be locked"
+    },
+    {
+      "id": "AC0021",
+      "action": "None",
+      "justification": "[modified from Info] Locked Label must have a suffix Tok"
+    },
+    {
+      "id": "AC0024",
+      "action": "Info",
+      "justification": "[modified from Warning] Event publisher methods should not be public"
+    },
+    {
+      "id": "AC0026",
+      "action": "None",
+      "justification": "[modified from Info] Explicitly set AllowInCustomizations for excluded fields"
+    },
+    {
+      "id": "AC0028",
+      "action": "Warning",
+      "justification": "[modified from Info] Table field must define a ToolTip"
+    },
+    {
+      "id": "AC0029",
+      "action": "Warning",
+      "justification": "[modified from Info] Duplicate ToolTip between page and table field"
+    },
+    {
+      "id": "AC0030",
+      "action": "None",
+      "justification": "[modified from Info] Use return value for better error handling"
+    },
+    {
+      "id": "AC0031",
+      "action": "None",
+      "justification": "[modified from Info] Informs the user that there are missing permission to access tabledata."
+    },
+    {
+      "id": "DC0001",
+      "action": "None",
+      "justification": "[modified from Warning] Commit requires a comment explaining why"
+    },
+    {
+      "id": "DC0002",
+      "action": "Info",
+      "justification": "[modified from Warning] Writing to a FlowField requires a comment explaining why"
+    },
+    {
+      "id": "DC0003",
+      "action": "None",
+      "justification": "[modified from Warning] Empty statement requires a comment explaining why"
+    },
+    {
+      "id": "DC0004",
+      "action": "None",
+      "justification": "[modified from Info] Public procedure requires XML documentation"
+    },
+    {
+      "id": "DC0005",
+      "action": "None",
+      "justification": "[modified from Warning] XML documentation must match procedure signature"
+    },
+    {
+      "id": "FC0001",
+      "action": "None",
+      "justification": "[modified from Warning] Semicolon after method or trigger declaration"
+    },
+    {
+      "id": "FC0003",
+      "action": "None",
+      "justification": "[modified from Warning] Use parenthesis for function calls"
+    },
+    {
+      "id": "LC0003",
+      "action": "Warning",
+      "justification": "[modified from Info] Object ID should not be in declaration"
+    },
+    {
+      "id": "LC0007",
+      "action": "None",
+      "justification": "[modified from Info] Maintainability Index metric"
+    },
+    {
+      "id": "LC0008",
+      "action": "None",
+      "justification": "[modified from Warning] Maintainability Index threshold exceeded"
+    },
+    {
+      "id": "LC0009",
+      "action": "None",
+      "justification": "[modified from Info] Cyclomatic Complexity metric"
+    },
+    {
+      "id": "LC0010",
+      "action": "None",
+      "justification": "[modified from Warning] Cyclomatic Complexity threshold exceeded"
+    },
+    {
+      "id": "LC0020",
+      "action": "Warning",
+      "justification": "[modified from Info] ApplicationArea redundancy"
+    },
+    {
+      "id": "LC0040",
+      "action": "None",
+      "justification": "[modified from Info] Explicitly set RunTrigger"
+    },
+    {
+      "id": "LC0048",
+      "action": "None",
+      "justification": "[modified from Warning] Error invocation using text constant"
+    },
+    {
+      "id": "LC0054",
+      "action": "None",
+      "justification": "[modified from Info] Interface object name guide"
+    },
+    {
+      "id": "LC0081",
+      "action": "Info",
+      "justification": "[modified from Info but shows as Warning] Use Query or Find with Next instead of Count"
+    },
+    {
+      "id": "LC0082",
+      "action": "None",
+      "justification": "[modified from Info] Use Query or Find with Next instead of Count"
+    },
+    {
+      "id": "LC0083",
+      "action": "Hidden",
+      "justification": "[modified from Info] Use built-in date/time methods"
+    },
+    {
+      "id": "LC0086",
+      "action": "None",
+      "justification": "[modified from Info] Page style should not use string literal"
+    },
+    {
+      "id": "LC0088",
+      "action": "Hidden",
+      "justification": "[modified from Info] Option type should be Enum"
+    },
+    {
+      "id": "LC0089",
+      "action": "Hidden",
+      "justification": "[modified from Info] Cognitive Complexity metric"
+    },
+    {
+      "id": "LC0090",
+      "action": "Hidden",
+      "justification": "[modified from Warning] SCognitive Complexity threshold exceeded"
+    },
+    {
+      "id": "PC0005",
+      "action": "Warning",
+      "justification": "[modified from Info] Extensible property explicitly set"
+    },
+    {
+      "id": "PC0006",
+      "action": "Warning",
+      "justification": "[modified from Info] Access property explicitly set"
+    },
+    {
+      "id": "PC0010",
+      "action": "Warning",
+      "justification": "[modified from Warning] EventSubscriber var keyword"
+    },
+    {
+      "id": "PC0013",
+      "action": "None",
+      "justification": "[modified from Warning] Record.Get procedure arguments"
+    },
+    {
+      "id": "PC0018",
+      "action": "Warning",
+      "justification": "Page record method requires SourceTable"
+    },
+    {
+      "id": "PC0020",
+      "action": "None",
+      "justification": "[modified from Warning] Tables coupled with TransferFields must have matching fields."
+    },
+    {
+      "id": "PC0021",
+      "action": "None",
+      "justification": "[modified from Info] TransferFields name mismatch"
+    },
+    {
+      "id": "PC0022",
+      "action": "Hidden",
+      "justification": "[modified from Warning] Possible overflow assigning"
+    },
+    {
+      "id": "PC0023",
+      "action": "Info",
+      "justification": "[modified from Warning] IsHandled parameter assignment"
+    },
+    {
+      "id": "PC0025",
+      "action": "Warning",
+      "justification": "[modified from Info] ODataKeyFields should use SystemId"
+    },
+    {
+      "id": "PC0027",
+      "action": "Info",
+      "justification": "[modified from Warning] Temporary record trigger invocation"
+    },
+    {
+      "id": "PC0028",
+      "action": "Info",
+      "justification": "[modified from Warning] TableRelation field length"
+    }
+  ]
 }
