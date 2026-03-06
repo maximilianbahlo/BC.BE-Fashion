@@ -29,12 +29,11 @@
   },
   "deployToFashion-Dev": {
     "EnvironmentName": "Fashion-Dev",
-    "ContinuousDeployment": false,
+    "ContinuousDeployment": true,
     "Scope": "Dev",
     "SyncMode": "ForceSync",
     "Branches": [
-      "main",
-      "feature/*"
+      "main"
     ]
   },
   "PartnerTelemetryConnectionString": "InstrumentationKey=fb694f3b-a35c-4205-ba43-52dbc18230a2;IngestionEndpoint=https://germanywestcentral-1.in.applicationinsights.azure.com/;LiveEndpoint=https://germanywestcentral.livediagnostics.monitor.azure.com/;ApplicationId=b344d2bb-5de6-4dbd-9f1d-8f469c270b00"
