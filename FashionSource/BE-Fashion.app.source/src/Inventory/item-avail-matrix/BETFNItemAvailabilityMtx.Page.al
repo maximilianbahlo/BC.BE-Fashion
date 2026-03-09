@@ -664,6 +664,9 @@ page 5232545 "BET FN Item Availability Mtx"
 
     protected var
         TempWholeSaleAvailability_GTT: Record "BET FN Whole Sale Availability" temporary;
+        ShowAllColours_G: Boolean;
+        LocationCode_G: Code[10];
+        LocationFilter_G: Code[50];
 
     var
         FashionSetup_GT: Record "BET FN Fashion Setup";
@@ -710,15 +713,12 @@ page 5232545 "BET FN Item Availability Mtx"
         FieldAttention39_G: Boolean;
         FieldAttention40_G: Boolean;
         SetFilter_G: Boolean;
-        ShowAllColours_G: Boolean;
         TotalQuantityAttention_G: Boolean;
         UseAssignedColours: Boolean;
-        LocationCode_G: Code[10];
         SizeCaption_G: array[40] of Code[30];
         ColourFilter_G: Code[50];
         ItemNo2Filter_G: Code[50];
         ItemNoFilter_G: Code[50];
-        LocationFilter_G: Code[50];
         SizeRunFilter_G: Code[50];
         Week_G: Text[30];
 
