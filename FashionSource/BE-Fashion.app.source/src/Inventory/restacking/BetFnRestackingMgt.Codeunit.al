@@ -1220,9 +1220,13 @@ codeunit 5594111 "BET FN Restacking Mgt."
         CreateScanRequests_Lbl: Label 'Create Scan Requests';
         ReleaseDocForScan_Qst: Label 'Would you like to release the document for scan?';
         ScanRequestsExist_Err: Label 'Scan requests exists!';
+        SkipConfirmation: Boolean;
     begin
-        if not ConfirmManagement.GetResponse(ReleaseDocForScan_Qst, false) then
-            exit;
+        SkipConfirmation := false;
+        OnBeforeConfirmReleaseForScan(RestackingHeader_PT, SkipConfirmation);
+        if not SkipConfirmation then
+            if not ConfirmManagement.GetResponse(ReleaseDocForScan_Qst, false) then
+                exit;
 
         RestackingHeader_PT.TestField(RestackingHeader_PT.Status, RestackingHeader_PT.Status::"Inbound Qty. calc.");
 
@@ -1232,7 +1236,10 @@ codeunit 5594111 "BET FN Restacking Mgt."
 
         FashionSetup_LT.Get();
         if FashionSetup_LT."Restacking Scan Nos." = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Restacking Scan Nos."));
+            if not SkipConfirmation then
+                BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Restacking Scan Nos."))
+            else
+                FashionSetup_LT.TestField("Restacking Scan Nos.");
 
         TransferQty_LT.Reset();
         TransferQty_LT.SetRange("Document No.", RestackingHeader_PT."No.");
@@ -2223,6 +2230,11 @@ codeunit 5594111 "BET FN Restacking Mgt."
 
     [IntegrationEvent(false, false)]
     local procedure OnGetItemColoursOnBeforeFindColoursAssigned(var ColourAssigned: Record "BET FN Colours Assigned"; var Item: Record Item; var RestackingHeader: Record "BET FN Restacking Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeConfirmReleaseForScan(var RestackingHeader_PT: Record "BET FN Restacking Header"; var SkipConfirmation: Boolean)
     begin
     end;
 }
