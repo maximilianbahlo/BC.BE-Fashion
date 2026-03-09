@@ -343,6 +343,7 @@ table 5407540 "BET FN Transfer Order Stats"
     {
     }
 
+    [Obsolete('#36361 Pending - Module not used/ not working properly (Will be removed-On-Version 29)', '27.4')]
     procedure OpenFilterPageAsRunModal(TranferFromCodeAsFilter_P: Code[20]; TranferToCodeAsFilter_P: Code[20])
     var
         TransferOrderStatistic_LT: Record "BET FN Transfer Order Stats";
@@ -360,7 +361,9 @@ table 5407540 "BET FN Transfer Order Stats"
         Clear(TranferOrderStatisticFil_LP);
         TranferOrderStatisticFil_LP.Editable(true);
         TranferOrderStatisticFil_LP.LookupMode(true);
+#pragma warning disable PC0018
         TranferOrderStatisticFil_LP.SetRecord(TransferOrderStatistic_LT);
+#pragma warning restore PC0018
         TranferOrderStatisticFil_LP.RunModal();
     end;
 
