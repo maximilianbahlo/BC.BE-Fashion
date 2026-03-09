@@ -18,6 +18,9 @@ query 5407680 "BET FN Purch Line W Outst Qty"
             filter(Document_No_Filter; "Document No.")
             {
             }
+            filter(Type_Filter; Type)
+            {
+            }
             filter(Location_Code_Filter; "Location Code")
             {
             }

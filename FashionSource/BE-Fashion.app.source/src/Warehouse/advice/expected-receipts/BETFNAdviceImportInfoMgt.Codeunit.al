@@ -144,6 +144,7 @@ codeunit 5079217 "BET FN Advice Import Info Mgt"
                 Clear(PurchLinewithOutstQty_LQ);
                 PurchLinewithOutstQty_LQ.SetRange(Document_Type_Filter, PurchHeaderwithOutstQty_LQ.Document_Type);
                 PurchLinewithOutstQty_LQ.SetRange(Document_No_Filter, PurchHeaderwithOutstQty_LQ.Document_No);
+                PurchLinewithOutstQty_LQ.SetRange(Type_Filter, PurchaseLine_LT.Type::Item);
                 PurchLinewithOutstQty_LQ.SetFilter(Outstanding_Quantity_Filter, '>0');
                 PurchLinewithOutstQty_LQ.Open();
                 while PurchLinewithOutstQty_LQ.Read() do
