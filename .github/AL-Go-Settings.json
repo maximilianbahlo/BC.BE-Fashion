@@ -16,17 +16,6 @@
     "FashionSource",
     "FashionDemo"
   ],
-  "deployToFashion-Dev-QA": {
-    "EnvironmentName": "Fashion-Dev-QA",
-    "ContinuousDeployment": false,
-    "Scope": "Dev",
-    "DependencyInstallMode": "upgrade",
-    "SyncMode": "ForceSync",
-    "Branches": [
-      "main",
-      "feature/*"
-    ]
-  },
   "deployToFashion-Dev": {
     "EnvironmentName": "Fashion-Dev",
     "ContinuousDeployment": true,

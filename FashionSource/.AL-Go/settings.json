@@ -6,14 +6,15 @@
   "enableUICop": true,
   "enableCodeCop": true,
   "customCodeCops": [
-    ".alcops/ALCops.ApplicationCop.dll",
-    ".alcops/ALCops.DocumentationCop.dll",
-    ".alcops/ALCops.FormattingCop.dll",
-    ".alcops/ALCops.LinterCop.dll",
-    ".alcops/ALCops.PlatformCop.dll",
-    ".alcops/ALCops.TestAutomationCop.dll",
-    ".alcops/ALCops.Common.dll"
+    "../.alcops/ALCops.ApplicationCop.dll",
+    "../.alcops/ALCops.DocumentationCop.dll",
+    "../.alcops/ALCops.FormattingCop.dll",
+    "../.alcops/ALCops.LinterCop.dll",
+    "../.alcops/ALCops.PlatformCop.dll",
+    "../.alcops/ALCops.TestAutomationCop.dll",
+    "../.alcops/ALCops.Common.dll"
   ],
+  "rulesetFile": "BE-Fashion.app.source\\rulesets\\BE-Fashion.ruleset.json",
   "appFolders": [
     "BE-Fashion.app.source"
   ],
@@ -42,9 +43,7 @@
     "BET FN",
     "BETFN"
   ],
-  "vsixFile": "latest",
   "failOn": "warning",
-  "rulesetFile": "BE-Fashion.app.source\\rulesets\\BE-Fashion.ruleset.json",
   "repoVersion": "27.4",
   "artifact": "//*//latest"
 }

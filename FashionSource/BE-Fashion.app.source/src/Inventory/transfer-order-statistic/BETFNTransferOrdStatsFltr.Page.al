@@ -2,6 +2,7 @@
 /// [transfer-order-statistic]
 /// Modules: 
 /// </summary>
+#pragma warning disable PC0018 
 page 5407541 "BET FN Transfer Ord Stats Fltr"
 {
     ObsoleteState = Pending;
@@ -21,3 +22,4 @@ page 5407541 "BET FN Transfer Ord Stats Fltr"
     }
 }
 
+#pragma warning restore PC0018
