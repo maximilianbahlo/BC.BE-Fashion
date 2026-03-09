@@ -40,7 +40,12 @@
     {
       "id": "AC0009",
       "action": "None",
-      "justification": "[modified from Warning] The Caption of permissionset objects should not exceed the maximum length."
+      "justification": "[modified from Warning] The Caption of permissionset objects should not exceed the maximum length"
+    },
+    {
+      "id": "AC0010",
+      "action": "None",
+      "justification": "[modified from Warning] All application objects must be covered by a PermissionSet"
     },
     {
       "id": "AC0011",
@@ -231,11 +236,6 @@
       "id": "PC0005",
       "action": "Warning",
       "justification": "[modified from Info] Extensible property explicitly set"
-    },
-    {
-      "id": "PC0006",
-      "action": "Warning",
-      "justification": "[modified from Info] Access property explicitly set"
     },
     {
       "id": "PC0010",
