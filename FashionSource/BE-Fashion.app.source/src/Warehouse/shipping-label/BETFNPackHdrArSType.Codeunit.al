@@ -43,7 +43,7 @@
         OnBeforeInsertBETSALShLabelBufHeader(PostedWhseShipmentHeader, PackageHeaderArchive, BETSALShLabelBufHeader);
         BETSALShLabelBufHeader.Insert();
 
-        BETSALShippingLabelMgt.SetBufferLineFields(BETSALShipLabelBufLine, BETSALShLabelBufHeader, PackageHeaderArchive."No.", 0, '', '', '', '', 0, 0);
+        BETSALShippingLabelMgt.SetBufferLineFields(BETSALShipLabelBufLine, BETSALShLabelBufHeader, PackageHeaderArchive."No.", PackageHeaderArchive.Weight, '', '', '', '', 0, 0);
 
         OnAfterFillLabelDataFromRecord(BETSALShipLabelBufLine, BETSALShLabelBufHeader, PackageHeaderArchive);
 
