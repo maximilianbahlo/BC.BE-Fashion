@@ -60,15 +60,20 @@ page 5407660 "BET FN Posted Logistic Cors"
                 field("Source No. Series"; Rec."Source No. Series")
                 {
                 }
-                field("Posted Date"; Rec."Posted Date")
+                field("Posted Date"; Rec."SystemCreatedAt")
                 {
+                    ToolTip = 'Specifies the Creation Date.';
                 }
                 field("Posted Time"; Rec."Posted Time")
                 {
                     Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#47983 Pending removal - Use SystemCreatedBy/SystemCreatedAt (will be removed in version 30.4)';
+                    ObsoleteTag = '27.4';
                 }
-                field("Posted by User"; Rec."Posted by User")
+                field("Posted by User"; Rec."SystemCreatedBy")
                 {
+                    ToolTip = 'Specifies the user who created the record.';
                 }
                 field("Qty. Positive Adjustment"; Rec."Qty. Positive Adjustment")
                 {

@@ -55,12 +55,18 @@ table 5232710 "BET FN Order Proposal Header"
         }
         field(13; "Creation Date"; Date)
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#47983 Pending removal - Use SystemCreatedBy/SystemCreatedAt (will be removed in version 30.4)';
+            ObsoleteTag = '27.4';
             Caption = 'Creation Date';
             Editable = false;
             ToolTip = 'Specifies the Creation Date.';
         }
         field(14; "Creation Time"; Time)
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#47983 Pending removal - Use SystemCreatedBy/SystemCreatedAt (will be removed in version 30.4)';
+            ObsoleteTag = '27.4';
             Caption = 'Creation Time';
             Editable = false;
             ToolTip = 'Specifies the Creation Time.';
@@ -298,8 +304,10 @@ table 5232710 "BET FN Order Proposal Header"
                 "No. Series" := FashionSetup_GT."Order Proposal Nos.";
             "No." := NoSeries.GetNextNo("No. Series", WorkDate());
         end;
+#pragma warning disable AL0432
         "Creation Date" := WorkDate();
         "Creation Time" := Time();
+#pragma warning restore AL0432
         "User ID" := BETFNHelpersGeneral.ReturnUserId();
     end;
 

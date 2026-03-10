@@ -296,8 +296,10 @@ codeunit 5138653 "BET FN Customer Block Rsn Mgt"
         CustBlockChangelogEntry_LT."Source No." := SourceNo_P;
         CustBlockChangelogEntry_LT."Old Value" := OldValue_P;
         CustBlockChangelogEntry_LT."New Value" := NewValue_P;
+#pragma warning disable AL0432
         CustBlockChangelogEntry_LT."Changed By User" := BETFNHelpersGeneral.ReturnUserId();
         CustBlockChangelogEntry_LT."Changed At Datetime" := CurrentDateTime();
+#pragma warning restore AL0432
         CustBlockChangelogEntry_LT."Customer No." := SellToCustomer_P;
         CustBlockChangelogEntry_LT."Bill-To Customer No." := BillToCustomer_P;
         CustBlockChangelogEntry_LT.Insert(true);

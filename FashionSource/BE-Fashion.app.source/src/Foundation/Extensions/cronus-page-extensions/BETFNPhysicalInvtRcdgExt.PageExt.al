@@ -86,8 +86,15 @@ pageextension 5407723 "BET FN Physical Invt Rcdg Ext" extends "Phys. Inventory R
             {
                 ApplicationArea = All;
                 Editable = false;
+                QuickEntry = false;
+            }
+            field("BET FN User Recorded At"; Rec."SystemCreatedAt")
+            {
+                ApplicationArea = All;
+                Editable = false;
                 Importance = Additional;
                 QuickEntry = false;
+                ToolTip = 'Specifies the date and time when the record was created.';
             }
             field("BET FN Is Cancel Recording"; Rec."BET FN Is Cancel Recording")
             {

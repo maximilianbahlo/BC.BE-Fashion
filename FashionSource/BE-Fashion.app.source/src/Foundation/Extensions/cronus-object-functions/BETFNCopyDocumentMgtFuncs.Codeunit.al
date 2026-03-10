@@ -489,8 +489,10 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
             ToTransferHeader_PT."Shipment Date" := WorkDate();
             ToTransferHeader_PT."Receipt Date" := WorkDate();
             ToTransferHeader_PT."Assigned User ID" := '';
+#pragma warning disable AL0432
             ToTransferHeader_PT."BET FN Creation Date" := 0D;
             ToTransferHeader_PT."BET FN Creation Time" := 0T;
+#pragma warning restore AL0432
             ToTransferHeader_PT.Modify();
 
             if ToTransferHeader_PT.Status = ToTransferHeader_PT.Status::Released then

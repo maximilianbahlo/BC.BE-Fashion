@@ -45,8 +45,9 @@ page 5079247 "BET FN Gratification List"
                 field("Ending Date"; Rec."Ending Date")
                 {
                 }
-                field("Creation Date"; Rec."Creation Date")
+                field("Creation Date"; Rec."SystemCreatedAt")
                 {
+                    ToolTip = 'Specifies the date and time when the record was created.';
                 }
             }
         }

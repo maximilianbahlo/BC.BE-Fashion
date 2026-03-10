@@ -28,18 +28,27 @@ tableextension 5232703 "BET FN Transfer Header Ext" extends "Transfer Header"
         #endregion [nos]
         field(5232651; "BET FN Creation From User"; Code[50])
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#47983 Pending removal - Use SystemCreatedBy/SystemCreatedAt (will be removed in version 30.4)';
+            ObsoleteTag = '27.4';
             DataClassification = CustomerContent;
             Caption = 'Created From User';
             ToolTip = 'Specifies the value of the Created From User field.';
         }
         field(5232652; "BET FN Creation Date"; Date)
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#47983 Pending removal - Use SystemCreatedBy/SystemCreatedAt (will be removed in version 30.4)';
+            ObsoleteTag = '27.4';
             DataClassification = CustomerContent;
             Caption = 'Creation Date';
             ToolTip = 'Specifies the value of the Creation Date field.';
         }
         field(5232653; "BET FN Creation Time"; Time)
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#47983 Pending removal - Use SystemCreatedBy/SystemCreatedAt (will be removed in version 30.4)';
+            ObsoleteTag = '27.4';
             DataClassification = CustomerContent;
             Caption = 'Creation Time';
             ToolTip = 'Specifies the value of the Creation Time field.';

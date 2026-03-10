@@ -92,12 +92,17 @@ page 5232713 "BET FN Order Proposal"
                 {
                     Importance = Promoted;
                 }
-                field("Creation Date"; Rec."Creation Date")
+                field("Creation Date"; Rec."SystemCreatedAt")
                 {
+                    ToolTip = 'Specifies the value of the Creation Date field.';
                     Importance = Promoted;
                 }
                 field("Creation Time"; Rec."Creation Time")
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#47983 Pending removal - Use SystemCreatedBy/SystemCreatedAt (will be removed in version 30.4)';
+                    ObsoleteTag = '27.4';
+                    Visible = false;
                 }
                 field("Replenishment Qty."; Rec."Replenishment Qty.")
                 {

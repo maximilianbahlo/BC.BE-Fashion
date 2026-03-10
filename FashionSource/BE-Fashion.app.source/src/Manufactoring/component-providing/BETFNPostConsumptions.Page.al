@@ -17,11 +17,15 @@ page 5407610 "BET FN Post Consumptions"
         {
             repeater(General)
             {
-                field("Created at"; Rec."Created at")
+                field("Created at"; Rec."SystemCreatedAt")
                 {
+                    Caption = 'Created at';
+                    ToolTip = 'Specifies the value of the Created at field.';
                 }
-                field("Created from"; Rec."Created from")
+                field("Created from"; Rec."SystemCreatedBy")
                 {
+                    Caption = 'Created by';
+                    ToolTip = 'Specifies the value of the Created by field.';
                 }
                 field("Error Text"; Rec."Error Text")
                 {

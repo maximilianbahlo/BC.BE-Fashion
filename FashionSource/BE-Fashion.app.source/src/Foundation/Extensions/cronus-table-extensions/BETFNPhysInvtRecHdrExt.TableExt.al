@@ -100,7 +100,7 @@ tableextension 5407871 "BET FN Phys Invt Rec Hdr Ext" extends "Phys. Invt. Recor
             Caption = 'Cancelled by Recording No.';
             ToolTip = 'Specifies the Recording No. that has cancelled the document.';
         }
-        field(5407892; "BET FN User Recorded"; Code[50])
+        field(5407892; "BET FN User Recorded"; Code[50]) 
         {
             DataClassification = CustomerContent;
             Caption = 'Recorded By';

@@ -35,14 +35,20 @@ page 5232710 "BET FN Order Proposal List"
                 field("Type of Calculation"; Rec."Type of Calculation")
                 {
                 }
-                field("Creation Date"; Rec."Creation Date")
+                field("Creation Date"; Rec."SystemCreatedAt")
                 {
+                    ToolTip = 'Specifies the value of the Creation Date field.';
                 }
                 field("Creation Time"; Rec."Creation Time")
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#47983 Pending removal - Use SystemCreatedBy/SystemCreatedAt (will be removed in version 30.4)';
+                    ObsoleteTag = '27.4';
+                    Visible = false;
                 }
-                field("User ID"; Rec."User ID")
+                field("User ID"; Rec."SystemCreatedBy")
                 {
+                    ToolTip = 'Specifies the value of the User ID field.';
                 }
                 field("Sales Orders until Ship.-Date"; Rec."Sales Orders until Ship.-Date")
                 {

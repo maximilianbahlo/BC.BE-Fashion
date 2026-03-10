@@ -71,12 +71,14 @@ page 5079393 "BET FN Receipt Book Card"
                 field(Comment; Rec.Comment)
                 {
                 }
-                field(Time; Rec.Time)
+                field(Time; Rec.SystemCreatedAt)
                 {
                     Caption = 'Time';
+                    ToolTip = 'Specifies the Time.';
                 }
-                field("User ID"; Rec."User ID")
+                field("User ID"; Rec."SystemCreatedBy")
                 {
+                    ToolTip = 'Specifies the User ID.';
                 }
                 field(Status; Rec.Status)
                 {

@@ -30,9 +30,11 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
     begin
         // FN Felder füllen bei InitRecord() auf Transfer Header
         // Erstellt durch
+#pragma warning disable AL0432
         TransferHeader_PT."BET FN Creation From User" := BETFNHelpersGeneral.ReturnUserId();
         TransferHeader_PT."BET FN Creation Date" := WorkDate();
         TransferHeader_PT."BET FN Creation Time" := Time();
+#pragma warning restore AL0432
         // Geschäftsbuchungsgruppe Umlagerung
         BETFNHelpersSetup_LC.GetFashionSetup(FashionSetup_LT);
         TransferHeader_PT."BET FN General Bus Post Gr" := FashionSetup_LT."Gen. Bus. Posting Group Tr.";

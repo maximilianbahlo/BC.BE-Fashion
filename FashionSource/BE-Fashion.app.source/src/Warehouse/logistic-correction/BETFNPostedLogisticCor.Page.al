@@ -85,14 +85,20 @@ page 5407661 "BET FN Posted Logistic Cor"
                 group(Posted)
                 {
                     Caption = 'Posted';
-                    field("Posted by User"; Rec."Posted by User")
+                    field("Posted by User"; Rec."SystemCreatedBy")
                     {
+                        ToolTip = 'Specifies the user who created the record.';
                     }
-                    field("Posted Date"; Rec."Posted Date")
+                    field("Posted Date"; Rec."SystemCreatedAt")
                     {
+                        ToolTip = 'Specifies the Creation Date and Time.';
                     }
                     field("Posted Time"; Rec."Posted Time")
                     {
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#47983 Pending removal - Use SystemCreatedBy/SystemCreatedAt (will be removed in version 30.4)';
+                        ObsoleteTag = '27.4';
+                        Visible = false;
                     }
                 }
             }

@@ -37,11 +37,17 @@ table 5079369 "BET FN Post Consumptions"
         }
         field(6; "Created from"; Code[50])
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#47983 Pending removal - Use SystemCreatedBy/SystemCreatedAt (will be removed in version 30.4)';
+            ObsoleteTag = '27.4';
             Caption = 'Created from';
             ToolTip = 'Specifies the value of the Created from field.';
         }
         field(7; "Created at"; DateTime)
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#47983 Pending removal - Use SystemCreatedBy/SystemCreatedAt (will be removed in version 30.4)';
+            ObsoleteTag = '27.4';
             Caption = 'Created at';
             ToolTip = 'Specifies the value of the Created at field.';
         }

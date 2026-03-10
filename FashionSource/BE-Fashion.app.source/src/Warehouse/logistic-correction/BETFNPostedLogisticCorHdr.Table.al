@@ -168,16 +168,25 @@ table 5407655 "BET FN Posted Logistic Cor Hdr"
         }
         field(902; "Posted Date"; Date)
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#47983 Pending removal - Use SystemCreatedBy/SystemCreatedAt (will be removed in version 30.4)';
+            ObsoleteTag = '27.4';
             Caption = 'Posted Date';
             ToolTip = 'Specifies the Posting Date.';
         }
         field(903; "Posted Time"; Time)
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#47983 Pending removal - Use SystemCreatedBy/SystemCreatedAt (will be removed in version 30.4)';
+            ObsoleteTag = '27.4';
             Caption = 'Posted Time';
             ToolTip = 'Specifies the Posting Time.';
         }
         field(904; "Posted by User"; Code[50])
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#47983 Pending removal - Use SystemCreatedBy/SystemCreatedAt (will be removed in version 30.4)';
+            ObsoleteTag = '27.4';
             Caption = 'Posted by User';
             ToolTip = 'Specifies the posting user.';
         }
@@ -209,9 +218,11 @@ table 5407655 "BET FN Posted Logistic Cor Hdr"
 
     trigger OnInsert()
     begin
+#pragma warning disable AL0432
         "Posted Date" := WorkDate();
         "Posted Time" := Time();
         "Posted by User" := BETFNHelpersGeneral.ReturnUserId();
+#pragma warning restore AL0432
     end;
 
     procedure ShowDimensions()

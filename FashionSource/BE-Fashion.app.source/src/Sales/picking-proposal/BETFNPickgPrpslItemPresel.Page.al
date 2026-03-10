@@ -71,14 +71,20 @@ page 5232724 "BET FN Pickg Prpsl Item Presel"
                 field("Source Line No."; Rec."Source Line No.")
                 {
                 }
-                field("Created from User"; Rec."Created from User")
+                field("Created from User"; Rec."SystemCreatedBy")
                 {
+                    ToolTip = 'Specifies the user that has created the record.';
                 }
-                field("Created Date"; Rec."Created Date")
+                field("Created Date"; Rec."SystemCreatedAt")
                 {
+                    ToolTip = 'Specifies the Creation Date.';
                 }
                 field("Created Time"; Rec."Created Time")
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#47983 Pending removal - Use SystemCreatedBy/SystemCreatedAt (will be removed in version 30.4)';
+                    ObsoleteTag = '27.4';
+                    Visible = false;
                 }
             }
         }

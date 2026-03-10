@@ -429,16 +429,25 @@ table 5407531 "BET FN Physical Inventory Mgt"
         }
         field(203; "Last Modification Date"; Date)
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#47983 Pending removal - Use SystemCreatedBy/SystemCreatedAt (will be removed in version 30.4)';
+            ObsoleteTag = '27.4';
             Caption = 'Last Modification Date';
             Editable = false;
         }
         field(204; "Last Modification Time"; Time)
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#47983 Pending removal - Use SystemCreatedBy/SystemCreatedAt (will be removed in version 30.4)';
+            ObsoleteTag = '27.4';
             Caption = 'Last Modification Time';
             Editable = false;
         }
         field(205; "Last Modification by User"; Code[50])
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#47983 Pending removal - Use SystemCreatedBy/SystemCreatedAt (will be removed in version 30.4)';
+            ObsoleteTag = '27.4';
             Caption = 'Last Modification by User';
         }
         field(5079200; "Not Finish Recording exists"; Boolean)
@@ -496,9 +505,11 @@ table 5407531 "BET FN Physical Inventory Mgt"
 
     trigger OnModify()
     begin
+#pragma warning disable AL0432
         "Last Modification Date" := WorkDate();
         "Last Modification Time" := Time();
         "Last Modification by User" := BETFNHelpersGeneral.ReturnUserId();
+#pragma warning restore AL0432
     end;
 
     trigger OnRename()

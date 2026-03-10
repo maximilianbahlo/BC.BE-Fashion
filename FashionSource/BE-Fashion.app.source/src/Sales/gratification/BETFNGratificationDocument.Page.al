@@ -52,12 +52,14 @@ page 5079244 "BET FN Gratification Document"
                 group(Control1117300013)
                 {
                     ShowCaption = false;
-                    field("Created by"; Rec."Created by")
+                    field("Created by"; Rec."SystemCreatedBy")
                     {
+                        ToolTip = 'Specifies the user who created the record.';
                         Editable = false;
                     }
-                    field("Creation Date"; Rec."Creation Date")
+                    field("Creation Date"; Rec."SystemCreatedAt")
                     {
+                        ToolTip = 'Specifies the date and time when the record was created.';
                         Editable = false;
                     }
                     field("No. Lines"; Rec."No. Lines")

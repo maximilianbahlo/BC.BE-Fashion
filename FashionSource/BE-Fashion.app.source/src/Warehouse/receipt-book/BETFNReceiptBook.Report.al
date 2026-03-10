@@ -58,7 +58,7 @@ report 5079390 "BET FN Receipt Book"
             column(Receipt_Book1_Costs; Costs)
             {
             }
-            column(Receipt_Book1_Time; Time)
+            column(Receipt_Book1_Time; SystemCreatedAt)
             {
             }
             column(VendorCity_G; VendorCity_G)
@@ -124,7 +124,7 @@ report 5079390 "BET FN Receipt Book"
             column(Receipt_Book1_CostsCaption; FieldCaption(Costs))
             {
             }
-            column(Receipt_Book1_TimeCaption; FieldCaption(Time))
+            column(Receipt_Book1_TimeCaption; FieldCaption(SystemCreatedAt))
             {
             }
             column(CityCaption; CityCaptionLbl)

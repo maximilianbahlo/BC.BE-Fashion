@@ -157,12 +157,18 @@ table 5079390 "BET FN Receipt Book"
         }
         field(35; Time; Time)
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#47983 Pending removal - Use SystemCreatedBy/SystemCreatedAt (will be removed in version 30.4)';
+            ObsoleteTag = '27.4';
             Caption = 'Time';
             Editable = false;
             ToolTip = 'Specifies the Time.';
         }
         field(36; "User ID"; Code[50])
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#47983 Pending removal - Use SystemCreatedBy/SystemCreatedAt (will be removed in version 30.4)';
+            ObsoleteTag = '27.4';
             Caption = 'User ID';
             Editable = false;
             ToolTip = 'Specifies the User ID.';
@@ -245,8 +251,10 @@ table 5079390 "BET FN Receipt Book"
         end;
         if "Receipt Date" = 0D then
             "Receipt Date" := WorkDate();
+#pragma warning disable AL0432
         Time := Time();
         "User ID" := BETFNHelpersGeneral.ReturnUserId();
+#pragma warning restore AL0432
     end;
 
     var

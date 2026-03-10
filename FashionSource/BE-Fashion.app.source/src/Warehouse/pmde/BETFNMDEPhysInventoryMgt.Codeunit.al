@@ -497,7 +497,9 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         PhysInvtRecordHeader_LT.Init();
         PhysInvtRecordHeader_LT."Order No." := MDEProcess_PT."Phys. Inventory Order No.";
         PhysInvtRecordHeader_LT."Recording No." := 0;
+#pragma warning disable AL0432
         PhysInvtRecordHeader_LT."BET FN User Recorded" := BETFNHelpersGeneral.ReturnUserId();
+#pragma warning restore AL0432
         PhysInvtRecordHeader_LT."Date Recorded" := WorkDate();
         PhysInvtRecordHeader_LT."Time Recorded" := Time();
         PhysInvtRecordHeader_LT."Allow Recording Without Order" := true;

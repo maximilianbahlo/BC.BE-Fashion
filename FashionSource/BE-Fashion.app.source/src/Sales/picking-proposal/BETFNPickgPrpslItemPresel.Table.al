@@ -179,18 +179,27 @@ table 5232725 "BET FN Pickg Prpsl Item Presel"
         }
         field(200; "Created from User"; Code[50])
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#47983 Pending removal - Use SystemCreatedBy/SystemCreatedAt (will be removed in version 30.4)';
+            ObsoleteTag = '27.4';
             Caption = 'Created from User';
             Editable = false;
             ToolTip = 'Specifies the creating user.';
         }
         field(201; "Created Date"; Date)
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#47983 Pending removal - Use SystemCreatedBy/SystemCreatedAt (will be removed in version 30.4)';
+            ObsoleteTag = '27.4';
             Caption = 'Created Date';
             Editable = false;
             ToolTip = 'Specifies the creation date.';
         }
         field(202; "Created Time"; Time)
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#47983 Pending removal - Use SystemCreatedBy/SystemCreatedAt (will be removed in version 30.4)';
+            ObsoleteTag = '27.4';
             Caption = 'Created Time';
             Editable = false;
             ToolTip = 'Specifies the Creation Time.';
@@ -217,9 +226,11 @@ table 5232725 "BET FN Pickg Prpsl Item Presel"
         TestField("Picking Proposal No.");
         TestField("Line No.");
 
+#pragma warning disable AL0432
         "Created from User" := BETFNHelpersGeneral.ReturnUserId();
         "Created Date" := Today();
         "Created Time" := Time();
+#pragma warning restore AL0432
     end;
 
     trigger OnModify()

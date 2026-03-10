@@ -29,14 +29,23 @@ table 5232601 "BET FN Advanced Text Mgt Ln"
         }
         field(4; "Change Date"; Date)
         {
+                        ObsoleteState = Pending;
+            ObsoleteReason = '#47983 Pending removal - Use SystemCreatedBy/SystemCreatedAt (will be removed in version 30.4)';
+            ObsoleteTag = '27.4';
             Caption = 'Change Date';
         }
         field(5; "Change Time"; Time)
         {
+                        ObsoleteState = Pending;
+            ObsoleteReason = '#47983 Pending removal - Use SystemCreatedBy/SystemCreatedAt (will be removed in version 30.4)';
+            ObsoleteTag = '27.4';
             Caption = 'Change Time';
         }
         field(6; "Change User"; Code[50])
         {
+                        ObsoleteState = Pending;
+            ObsoleteReason = '#47983 Pending removal - Use SystemCreatedBy/SystemCreatedAt (will be removed in version 30.4)';
+            ObsoleteTag = '27.4';
             Caption = 'Change User';
         }
     }
@@ -58,16 +67,20 @@ table 5232601 "BET FN Advanced Text Mgt Ln"
 
     trigger OnInsert()
     begin
+#pragma warning disable AL0432
         "Change Date" := Today();
         "Change Time" := Time();
         "Change User" := BETFNHelpersGeneral.ReturnUserId();
+#pragma warning restore AL0432
     end;
 
     trigger OnModify()
     begin
+#pragma warning disable AL0432
         "Change Date" := Today();
         "Change Time" := Time();
         "Change User" := BETFNHelpersGeneral.ReturnUserId();
+#pragma warning restore AL0432
     end;
 }
 

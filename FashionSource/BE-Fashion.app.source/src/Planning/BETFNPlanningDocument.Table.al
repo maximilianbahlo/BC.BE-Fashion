@@ -178,10 +178,16 @@ table 5138642 "BET FN Planning Document"
         }
         field(21; "User ID"; Text[50])
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#47983 Pending removal - Use SystemCreatedBy/SystemCreatedAt (will be removed in version 30.4)';
+            ObsoleteTag = '27.4';
             Caption = 'Changed From User';
         }
         field(22; "Owner ID"; Text[50])
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#47983 Pending removal - Use SystemCreatedBy/SystemCreatedAt (will be removed in version 30.4)';
+            ObsoleteTag = '27.4';
             Caption = 'Created From User';
 
             trigger OnValidate()
@@ -191,6 +197,9 @@ table 5138642 "BET FN Planning Document"
         }
         field(23; "Last Alteration"; DateTime)
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#47983 Pending removal - Use SystemCreatedBy/SystemCreatedAt (will be removed in version 30.4)';
+            ObsoleteTag = '27.4';
             Caption = 'Last Alteration';
         }
         field(24; "Starting Level"; Code[20])
@@ -1560,8 +1569,10 @@ table 5138642 "BET FN Planning Document"
     /// </summary>
     procedure SetChanged()
     begin
+#pragma warning disable AL0432
         "User ID" := BETFNHelpersGeneral.ReturnUserId();
         "Last Alteration" := CurrentDateTime();
+#pragma warning restore AL0432
     end;
 
     /// <summary>

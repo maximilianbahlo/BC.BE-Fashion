@@ -45,11 +45,13 @@ page 5232580 "BET FN Cust Blk Chglog Entrs"
                 field("New Value"; Rec."New Value")
                 {
                 }
-                field("Changed By User"; Rec."Changed By User")
+                field("Changed By User"; Rec."SystemCreatedBy")
                 {
+                    ToolTip = 'Specifies the user who made the change.';
                 }
-                field("Changed At Datetime"; Rec."Changed At Datetime")
+                field("Changed At Datetime"; Rec."SystemCreatedAt")
                 {
+                    ToolTip = 'Specifies the date and time when the change was made.';
                 }
             }
         }

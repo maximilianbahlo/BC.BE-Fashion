@@ -50,11 +50,17 @@ table 5138722 "BET FN Customer Blk Chglog Ent"
         }
         field(8; "Changed By User"; Code[50])
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#47983 Pending removal - Use SystemCreatedBy/SystemCreatedAt (will be removed in version 30.4)';
+            ObsoleteTag = '27.4';
             Caption = 'Changed By User';
             ToolTip = 'Specifies the changing user.';
         }
         field(9; "Changed At Datetime"; DateTime)
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#47983 Pending removal - Use SystemCreatedBy/SystemCreatedAt (will be removed in version 30.4)';
+            ObsoleteTag = '27.4';
             Caption = 'Changed At Datetime';
             ToolTip = 'Specifies the changing timestamp.';
         }

@@ -35,6 +35,9 @@ table 5079247 "BET FN Gratification Header"
         }
         field(2; "Creation Date"; Date)
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#47983 Pending removal - Use SystemCreatedBy/SystemCreatedAt (will be removed in version 30.4)';
+            ObsoleteTag = '27.4';
             Caption = 'Creation Date';
             ToolTip = 'Specifies the Creation Date.';
         }
@@ -124,6 +127,9 @@ table 5079247 "BET FN Gratification Header"
         }
         field(25; "Created by"; Code[50])
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#47983 Pending removal - Use SystemCreatedBy/SystemCreatedAt (will be removed in version 30.4)';
+            ObsoleteTag = '27.4';
             Caption = 'Created by';
             ToolTip = 'Specifies the Created by.';
         }
@@ -165,8 +171,10 @@ table 5079247 "BET FN Gratification Header"
                 "No. Series" := FashionSetup_GT.Gratifications;
             "No." := NoSeries.GetNextNo("No. Series", WorkDate());
         end;
+#pragma warning disable AL0432
         "Creation Date" := WorkDate();
         "Created by" := BETFNHelpersGeneral.ReturnUserId();
+#pragma warning restore AL0432
     end;
 
     trigger OnModify()

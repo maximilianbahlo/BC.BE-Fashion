@@ -104,14 +104,23 @@ table 5079308 "BET FN Posting Order Cor Hdr"
         }
         field(30; "Creation Date"; Date)
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#47983 Pending removal - Use SystemCreatedBy/SystemCreatedAt (will be removed in version 30.4)';
+            ObsoleteTag = '27.4';
             Caption = 'Creation Date';
         }
         field(31; "Creation Time"; Time)
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#47983 Pending removal - Use SystemCreatedBy/SystemCreatedAt (will be removed in version 30.4)';
+            ObsoleteTag = '27.4';
             Caption = 'Creation Time';
         }
         field(32; "Created by"; Code[50])
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#47983 Pending removal - Use SystemCreatedBy/SystemCreatedAt (will be removed in version 30.4)';
+            ObsoleteTag = '27.4';
             Caption = 'Created by';
         }
         field(40; "Location Filter"; Code[10])
@@ -183,9 +192,11 @@ table 5079308 "BET FN Posting Order Cor Hdr"
 
     trigger OnInsert()
     begin
+#pragma warning disable AL0432
         "Creation Date" := WorkDate();
         "Creation Time" := Time();
         "Created by" := BETFNHelpersGeneral.ReturnUserId();
+#pragma warning restore AL0432
     end;
 }
 

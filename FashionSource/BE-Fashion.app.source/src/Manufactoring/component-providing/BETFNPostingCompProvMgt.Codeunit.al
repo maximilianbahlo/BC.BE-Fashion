@@ -266,8 +266,10 @@ codeunit 5407733 "BET FN Posting Comp Prov Mgt"
         if (PurchRcpHdrNo <> '') and not BETFNPostConsumptions.Get(PurchRcpHdrNo) then begin
             BETFNPostConsumptions.Init();
             BETFNPostConsumptions."Purch. Rcpt. No." := PurchRcpHdrNo;
+#pragma warning disable AL0432
             BETFNPostConsumptions."Created at" := CurrentDateTime();
             BETFNPostConsumptions."Created from" := BETFNHelpersGeneral.ReturnUserId();
+#pragma warning restore AL0432
             BETFNPostConsumptions."Purchase Order No." := PurchaseOrderNo;
             BETFNPostConsumptions.Insert();
         end;
