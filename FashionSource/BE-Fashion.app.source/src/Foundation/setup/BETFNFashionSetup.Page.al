@@ -115,6 +115,9 @@ page 5079200 "BET FN Fashion Setup"
                 field("Use former Matrix Calculation"; Rec."Use former Matrix Calculation")
                 {
                 }
+                field("Show Lot Fields in Documents"; Rec."Show Lot Fields in Documents")
+                {
+                }
             }
             group(Availability)
             {
@@ -349,6 +352,11 @@ page 5079200 "BET FN Fashion Setup"
                     field("Check Purch Direct Unit Cost"; Rec."Check Purch Direct Unit Cost")
                     {
                     }
+                }
+                group(Lot)
+                {
+                    Caption = 'Lot';
+                    field("Sync Price for Lot Lines"; Rec."Sync Price for Lot Lines") { }
                 }
             }
             group(Retail)

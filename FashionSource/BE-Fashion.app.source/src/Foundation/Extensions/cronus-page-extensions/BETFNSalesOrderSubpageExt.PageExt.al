@@ -66,7 +66,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
             field("BET FN Lot Code"; Rec."BET FN Lot Code")
             {
                 ApplicationArea = All;
-                Visible = false;
+                Visible = LotFieldsVisible;
 
                 trigger OnValidate()
                 begin
@@ -76,7 +76,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
             field("BET FN Lot Quantity"; Rec."BET FN Lot Quantity")
             {
                 ApplicationArea = All;
-                Visible = false;
+                Visible = LotFieldsVisible;
 
                 trigger OnValidate()
                 var
@@ -89,7 +89,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
             field("BET FN Lot Quantity Base"; Rec."BET FN Lot Quantity Base")
             {
                 ApplicationArea = All;
-                Visible = false;
+                Visible = LotFieldsVisible;
             }
         }
 
@@ -422,10 +422,14 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
         BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
         BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
         UseCancelEntries: Boolean;
+        LotFieldsVisible: Boolean;
 
     trigger OnOpenPage()
+    var
+        BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
     begin
-        UseCancelEntries := BETFNFeatureKeyMgt.IsCancelEntryEnabled()
+        UseCancelEntries := BETFNFeatureKeyMgt.IsCancelEntryEnabled();
+        LotFieldsVisible := BETFNFashionCheckMgt.GetLotVisibility(Page::"Sales Order Subform");
     end;
 
     local procedure ItemReferenceNoOnAfterValidate()

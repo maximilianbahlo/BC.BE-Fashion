@@ -62,14 +62,14 @@ page 5079294 "BET FN Distribution Order Subp"
                 field(Lot; Rec.Lot)
                 {
                     Editable = LotEditable_G;
-                    Visible = LotVisible_G;
+                    Visible = LotFieldsVisible_G;
                 }
                 field("Lot Quantity"; Rec."Lot Quantity")
                 {
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                     Editable = LotEditable_G;
-                    Visible = LotVisible_G;
+                    Visible = LotFieldsVisible_G;
 
                     trigger OnValidate()
                     begin
@@ -379,9 +379,18 @@ page 5079294 "BET FN Distribution Order Subp"
     end;
 
     trigger OnInit()
+    var
+        FashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
     begin
-        LotVisible_G := false;
+        LotFieldsVisible_G := FashionCheckMgt.GetLotVisibility(Page::"BET FN Distribution Order Subp");
         LotEditable_G := false;
+    end;
+
+    trigger OnOpenPage()
+    var
+        FashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
+    begin
+        LotFieldsVisible_G := FashionCheckMgt.GetLotVisibility(Page::"BET FN Distribution Order Subp");
     end;
 
     var
@@ -448,7 +457,7 @@ page 5079294 "BET FN Distribution Order Subp"
         Field30Visible_G: Boolean;
         FieldEmphasize_G: Boolean;
         LotEditable_G: Boolean;
-        LotVisible_G: Boolean;
+        LotFieldsVisible_G: Boolean;
         OrderNoEditable_G: Boolean;
         VisibilityProcessed_G: Boolean;
         xAttachedTo_G: Integer;
@@ -498,16 +507,19 @@ page 5079294 "BET FN Distribution Order Subp"
         Field30Editable_G := CheckFieldEditable(Rec.FieldNo("Field 30")) and Editable_L;
     end;
 
+
     /// <summary>
     /// UpdateLot.
     /// </summary>
     /// <param name="LP_Anzeige">Boolean.</param>
+    [Obsolete('#42548 Pending removal - unused procedure (will be removed on version 28.0)', '27.4')]
     procedure UpdateLot(LP_Anzeige: Boolean)
     begin
-        LotVisible_G := LP_Anzeige;
+        //LotVisible_G := LP_Anzeige;
         LotEditable_G := LP_Anzeige;
         CurrPage.Update(false);
     end;
+
 
     local procedure LotQuantityOnAfterValidate()
     begin

@@ -79,17 +79,17 @@ pageextension 5079210 "BET FN Sales Ret Ord Subp Ext" extends "Sales Return Orde
             field("BET FN Lot Code"; Rec."BET FN Lot Code")
             {
                 ApplicationArea = All;
-                Visible = false;
+                Visible = LotFieldsVisible;
             }
             field("BET FN Lot Quantity"; Rec."BET FN Lot Quantity")
             {
                 ApplicationArea = All;
-                Visible = false;
+                Visible = LotFieldsVisible;
             }
             field("BET FN Lot Quantity Base"; Rec."BET FN Lot Quantity Base")
             {
                 ApplicationArea = All;
-                Visible = false;
+                Visible = LotFieldsVisible;
             }
             field("BET FN Colour"; Rec."BET FN Colour")
             {
@@ -329,10 +329,14 @@ pageextension 5079210 "BET FN Sales Ret Ord Subp Ext" extends "Sales Return Orde
     var
         BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
         UseCancelEntries: Boolean;
+        LotFieldsVisible: Boolean;
 
     trigger OnOpenPage()
+    var
+        FashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
     begin
-        UseCancelEntries := BETFNFeatureKeyMgt.IsCancelEntryEnabled()
+        UseCancelEntries := BETFNFeatureKeyMgt.IsCancelEntryEnabled();
+        LotFieldsVisible := FashionCheckMgt.GetLotVisibility(Page::"Sales Return Order Subform");
     end;
     // local procedure NoOnAfterValidate()
     // var

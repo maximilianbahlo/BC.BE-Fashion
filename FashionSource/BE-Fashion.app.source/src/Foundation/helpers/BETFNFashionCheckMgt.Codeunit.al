@@ -1728,6 +1728,19 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
         exit(BETFNFashionSetup."Main Waregroups used");
     end;
 
+    procedure GetLotVisibility(PageID: Integer): Boolean
+    var
+        FashionSetup: Record "BET FN Fashion Setup";
+        IsHandled: Boolean;
+    begin
+        OnBeforeGetLotVisibility(PageID, IsHandled);
+        if IsHandled then
+            exit;
+
+        FashionSetup.Get();
+        exit(FashionSetup."Show Lot Fields in Documents");
+    end;
+
     internal procedure ShowSystemMessage()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -1828,6 +1841,11 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeTestFNFields(ItemJournalLine: Record "Item Journal Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetLotVisibility(PageID: Integer; var IsHandled: Boolean)
     begin
     end;
 }

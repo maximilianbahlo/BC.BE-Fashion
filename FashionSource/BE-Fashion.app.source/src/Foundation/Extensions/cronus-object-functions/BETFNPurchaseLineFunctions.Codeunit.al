@@ -1833,6 +1833,36 @@ codeunit 5079403 "BET FN Purchase Line Functions"
             CreateItemVisible := false;
     end;
 
+    internal procedure SyncDirectUnitCostForLotLines(var PurchaseLine: Record "Purchase Line"; xPurchaseLine: Record "Purchase Line")
+    var
+        PurchaseLine2: Record "Purchase Line";
+        FashionSetup: Record "BET FN Fashion Setup";
+    begin
+        if PurchaseLine."BET FN Lot Code" = '' then
+            exit
+        else
+            if PurchaseLine."Direct Unit Cost" = xPurchaseLine."Direct Unit Cost" then
+                exit;
+
+        FashionSetup.Get();
+        if not FashionSetup."Sync Price for Lot Lines" then
+            exit;
+
+        // Set Prices in other Lot Lines
+        PurchaseLine2.Reset();
+        PurchaseLine2.SetRange("Document Type", PurchaseLine."Document Type");
+        PurchaseLine2.SetRange("Document No.", PurchaseLine."Document No.");
+        PurchaseLine2.SetRange(Type, PurchaseLine.Type::Item);
+        PurchaseLine2.SetRange("No.", PurchaseLine."No.");
+        PurchaseLine2.SetRange("BET FN Lot Code", PurchaseLine."BET FN Lot Code");
+        PurchaseLine2.SetFilter("Line No.", '<>%1', PurchaseLine."Line No.");
+        if PurchaseLine2.FindSet(true) then begin
+            PurchaseLine2.ModifyAll("Direct Unit Cost", PurchaseLine."Direct Unit Cost");
+            PurchaseLine2.ModifyAll("Unit Cost (LCY)", PurchaseLine."Unit Cost (LCY)");
+            PurchaseLine2.ModifyAll("BET FN Gross Sales Profit Pctg", PurchaseLine."BET FN Gross Sales Profit Pctg");
+        end;
+    end;
+
     [Obsolete('#34214 Pending removal - Combined InitRecord_FN + InitHeaderDefaults_FN')]
     [IntegrationEvent(false, false)]
     local procedure OnAfterInitRecord_FN(var PurchaseLine_PT: Record "Purchase Line"; PurchHeader_PT: Record "Purchase Header")

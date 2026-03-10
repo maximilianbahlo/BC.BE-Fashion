@@ -144,7 +144,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
             field("BET FN Lot Code"; Rec."BET FN Lot Code")
             {
                 ApplicationArea = All;
-                Visible = false;
+                Visible = LotFieldsVisible;
 
                 trigger OnValidate()
                 begin
@@ -154,7 +154,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
             field("BET FN Lot Quantity"; Rec."BET FN Lot Quantity")
             {
                 ApplicationArea = All;
-                Visible = false;
+                Visible = LotFieldsVisible;
 
                 trigger OnValidate()
                 begin
@@ -164,7 +164,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
             field("BET FN Lot Quantity Base"; Rec."BET FN Lot Quantity Base")
             {
                 ApplicationArea = All;
-                Visible = false;
+                Visible = LotFieldsVisible;
             }
         }
         addafter("Variant Code")
@@ -623,13 +623,16 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
         BETFNShowVendorColours: Boolean;
         UseCancelEntries: Boolean;
         CreateItemVisible: Boolean;
+        LotFieldsVisible: Boolean;
 
     trigger OnOpenPage()
     var
         BETFNPurchaseLineFunctions: Codeunit "BET FN Purchase Line Functions";
+        BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
     begin
         UseCancelEntries := BETFNFeatureKeyMgt.IsCancelEntryEnabled();
         BETFNPurchaseLineFunctions.CheckCreateItemVisibility(CreateItemVisible);
+        LotFieldsVisible := BETFNFashionCheckMgt.GetLotVisibility(Page::"Purchase Order Subform");
     end;
 
     /// <summary>

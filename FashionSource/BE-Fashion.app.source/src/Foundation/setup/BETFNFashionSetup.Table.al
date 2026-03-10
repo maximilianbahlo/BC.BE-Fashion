@@ -1100,6 +1100,16 @@ table 5079200 "BET FN Fashion Setup"
             ToolTip = 'Specifies the Reason Code for automatic adjustment effects by Transfer Shipment.';
         }
         #endregion [Adjustment for Transfer Shipment]
+        field(5407867; "Sync Price for Lot Lines"; Boolean)
+        {
+            Caption = 'Sync Price for Lot Lines';
+            ToolTip = 'Synchronizes the Direct Unit Cost, Unit Cost (LCY) and Gross Sales Profit Percentage in all Lot Lines of a Purchase Order when it is changed.';
+        }
+        field(5407868; "Show Lot Fields in Documents"; Boolean)
+        {
+            Caption = 'Show Lot Fields in Documents';
+            ToolTip = 'Controls the visibility of the Lot fields in documents';
+        }
         #region [inventory-valuation]
         field(5594080; "Inventory Valuation Nos."; Code[20])
         {

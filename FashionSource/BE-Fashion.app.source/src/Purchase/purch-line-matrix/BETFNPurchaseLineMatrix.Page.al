@@ -947,6 +947,7 @@ page 5079330 "BET FN Purchase Line Matrix"
     var
         PurchaseHeader_LT: Record "Purchase Header";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+        FashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
     begin
         if OrderLine_GT."Document No." <> '' then begin
             Rec.SetRange("Document Class", Rec."Document Class"::Purchase);
@@ -975,7 +976,9 @@ page 5079330 "BET FN Purchase Line Matrix"
                       Rec."Line Type"::"Gross Sales Price",
                       Rec."Line Type"::"Label Price");
 
-        if OrderLine_GT."BET FN Lot Code" = '' then begin
+
+        LotFieldsVisible_G := FashionCheckMgt.GetLotVisibility(Page::"BET FN Purchase Line Matrix");
+        if (OrderLine_GT."BET FN Lot Code" = '') or (not LotFieldsVisible_G) then begin
             LotCodeVisible_G := false;
             LotQuantityVisible_G := false;
         end else begin
@@ -1044,6 +1047,7 @@ page 5079330 "BET FN Purchase Line Matrix"
         FieldsEmphasize: Boolean;
         ItemNoVisible_G: Boolean;
         LotCodeVisible_G: Boolean;
+        LotFieldsVisible_G: Boolean;
         LotQuantityEditable_G: Boolean;
         LotQuantityVisible_G: Boolean;
         MatrixDisbandedFromActionMenu: Boolean;

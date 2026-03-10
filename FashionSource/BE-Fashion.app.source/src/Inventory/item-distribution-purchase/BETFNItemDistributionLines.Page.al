@@ -90,12 +90,12 @@ page 5079311 "BET FN Item Distribution Lines"
                 field("Lot Code"; Rec."Lot Code")
                 {
                     Editable = false;
-                    Visible = LotVisible_G;
+                    Visible = LotFieldsVisible_G;
                 }
                 field("Lot Quantity"; Rec."Lot Quantity")
                 {
                     Editable = false;
-                    Visible = LotVisible_G;
+                    Visible = LotFieldsVisible_G;
                 }
                 field("Attached to"; Rec."Attached to")
                 {
@@ -571,6 +571,8 @@ page 5079311 "BET FN Item Distribution Lines"
     end;
 
     trigger OnInit()
+    var
+        FashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
     begin
         FieldEditable_G := true;
         RankingColumnEditable := true;
@@ -580,14 +582,17 @@ page 5079311 "BET FN Item Distribution Lines"
         NosOfProposalColumnVisible := true;
         ProposalColumnVisible := true;
         ShopClassVisibile := true;
-        LotVisible_G := false;
+        LotFieldsVisible_G := FashionCheckMgt.GetLotVisibility(Page::"BET FN Item Distribution Lines");
     end;
 
     trigger OnOpenPage()
+    var
+        FashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
     begin
         Rec.FilterGroup(2);
         Rec.SetFilter("Line Type", '<>' + Format(Rec."Line Type"::Size));
         Rec.FilterGroup(0);
+        LotFieldsVisible_G := FashionCheckMgt.GetLotVisibility(Page::"BET FN Item Distribution Lines");
     end;
 
     var
@@ -675,7 +680,7 @@ page 5079311 "BET FN Item Distribution Lines"
         Field40Visible_G: Boolean;
         FieldEditable_G: Boolean;
         FieldEmphasize_G: Boolean;
-        LotVisible_G: Boolean;
+        LotFieldsVisible_G: Boolean;
         NosOfProposalColumnVisible: Boolean;
         PackingUnitsColumnVisible: Boolean;
         ProposalColumnEditable: Boolean;
