@@ -157,6 +157,50 @@ codeunit 5079241 "BET FN Tenant Media Mgt"
             until TenantMediaSet.Next() = 0;
     end;
 
+    procedure IsPDF(MediaSetId: Guid): Boolean
+    var
+        TenantMedia: Record "Tenant Media";
+        TenantMediaSet: Record "Tenant Media Set";
+        MimeType: Text[100];
+    begin
+        if IsNullGuid(MediaSetId) then
+            exit(false);
+
+        TenantMediaSet.Reset();
+        TenantMediaSet.SetRange(ID, MediaSetId);
+        if TenantMediaSet.FindSet(true) then
+            repeat
+                TenantMedia.Get(TenantMediaSet."Media ID".MediaId());
+                TenantMedia.TestField("Mime Type");
+                MimeType := TenantMedia."Mime Type";
+                if not MimeTypeIsPDF(MimeType) then
+                    exit(false);
+            until TenantMediaSet.Next() = 0;
+        exit(true);
+    end;
+
+    procedure IsMSWord(MediaSetId: Guid): Boolean
+    var
+        TenantMedia: Record "Tenant Media";
+        TenantMediaSet: Record "Tenant Media Set";
+        MimeType: Text[100];
+    begin
+        if IsNullGuid(MediaSetId) then
+            exit(false);
+
+        TenantMediaSet.Reset();
+        TenantMediaSet.SetRange(ID, MediaSetId);
+        if TenantMediaSet.FindSet(true) then
+            repeat
+                TenantMedia.Get(TenantMediaSet."Media ID".MediaId());
+                TenantMedia.TestField("Mime Type");
+                MimeType := TenantMedia."Mime Type";
+                if not MimeTypeIsMSWord(MimeType) then
+                    exit(false);
+            until TenantMediaSet.Next() = 0;
+        exit(true);
+    end;
+
     #region misc
 
     /// <summary>
@@ -173,6 +217,37 @@ codeunit 5079241 "BET FN Tenant Media Mgt"
         or (MimeType = 'image/png') then
             exit(true);
 
+        exit(false);
+    end;
+
+    procedure MimeTypeIsPDF(MimeType: Text[100]): Boolean
+    begin
+        // Check if mime type is an pdf mime type
+        if (MimeType = 'application/pdf') or
+            (MimeType = 'application/x-pdf') or
+            (MimeType = 'application/x-bzpdf') or
+            (MimeType = 'application/x-gzpdf') or
+            (MimeType = 'application/octet-stream') then
+            exit(true);
+        exit(false);
+    end;
+
+    procedure MimeTypeIsMSWord(MimeType: Text[100]): Boolean
+    begin
+        // Check if mime type is an pdf mime type
+        if (MimeType = 'application/msword') or
+            (MimeType = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document') or
+            (MimeType = 'application/vnd.ms-word.document.macroEnabled.12') or
+            (MimeType = 'application/vnd.ms-word.template.macroEnabled.12') or
+            (MimeType = 'application/vnd.ms-word.subdocument') or
+            (MimeType = 'application/vnd.ms-word.document') or
+            (MimeType = 'application/vnd.ms-word.template') or
+            (MimeType = 'application/vnd.ms-word.document.legacy') or
+            (MimeType = 'application/vnd.ms-word.template.legacy') or
+            (MimeType = 'application/vnd.ms-word.document.legacy.12') or
+            (MimeType = 'application/vnd.ms-word.template.legacy.12') or
+            (MimeType = 'application/octet-stream') then
+            exit(true);
         exit(false);
     end;
 

@@ -62,11 +62,11 @@ codeunit 5079313 "BET FN FN Doc URL Storage Ex" implements "BET FN Fashion Doc S
     procedure DeleteFile(BETFNFashionDocument: Record "BET FN Fashion Document"; ThrowError: Boolean)
     var
         BETFNFashionDocTypAssgd: Record "BET FN Fashion Doc Typ Assgd";
-        CannotDeleteErr: Label 'The file %1 cannot be deleted.', Comment = '%1 = storage pointer';
+        CannotDeleteErr: Label 'The file in %1 cannot be deleted. Please change the setting in the "%2" field of the %3 table.', Comment = '%1 = Storage Type Ex,%2 = "Delete Storage File" field, %3 = "BET FN Fashion Doc Typ Assgd" table';
     begin
         BETFNFashionDocTypAssgd.Get(BETFNFashionDocument."Source Table", BETFNFashionDocument."Attachment Type");
         if BETFNFashionDocTypAssgd."Delete Storage File" then
-            Error(CannotDeleteErr, BETFNFashionDocument."Storage Pointer");
+            Error(CannotDeleteErr, BETFNFashionDocument."Storage Type Ex", BETFNFashionDocTypAssgd.FieldCaption("Delete Storage File"), BETFNFashionDocTypAssgd.TableCaption());
     end;
 
     procedure CheckConnection(BETFNFashionDocTypAssgd: Record "BET FN Fashion Doc Typ Assgd")

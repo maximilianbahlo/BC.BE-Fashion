@@ -89,6 +89,7 @@ codeunit 5079309 "BET FN FN Doc DB Storage Ex" implements "BET FN Fashion Doc St
     var
         Base64Convert: Codeunit "Base64 Convert";
         TempBlob: Codeunit "Temp Blob";
+        BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
         FileInStream: InStream;
         FileOutStream: OutStream;
     begin
@@ -97,6 +98,7 @@ codeunit 5079309 "BET FN FN Doc DB Storage Ex" implements "BET FN Fashion Doc St
         Base64Convert.FromBase64(Data, FileOutStream);
         TempBlob.CreateInStream(FileInStream);
 
+        BETFNFashionDocumentMgt.ConvertFileToStream(TempBlob, BETFNFashionDocument, FileInStream, FileName);
         UploadFromStream(BETFNFashionDocument, FileInStream, FileName);
     end;
 

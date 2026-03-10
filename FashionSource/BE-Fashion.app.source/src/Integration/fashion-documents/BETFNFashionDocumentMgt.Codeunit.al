@@ -423,6 +423,10 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
         FetchFileFromRemoteEx(BETFNFashionDocument, TempBlob);
 
         TempBlob.CreateInStream(ResponseInStream);
+        if BETFNFashionDocument."Storage Type Ex" = BETFNFashionDocTypAssgd."Storage Type Ex"::URL then
+            ConvertFileToStream(TempBlob, BETFNFashionDocument, ResponseInStream, BETFNFashionDocument."Storage Pointer")
+        else
+            ConvertFileToStream(TempBlob, BETFNFashionDocument, ResponseInStream, BETFNFashionDocument."File Name");
         BETFNFashionDocument.Media.ImportStream(ResponseInStream, BETFNFashionDocument.Description);
 
         if BETFNTenantMediaMgt.IsPicture(BETFNFashionDocument.Media.MediaId()) then begin
@@ -435,6 +439,27 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
             Clear(BETFNFashionDocument.Media);
 
         BETFNFashionDocument.Modify();
+    end;
+
+    procedure ConvertFileToStream(var TempBlob: Codeunit "Temp Blob"; BETFNFashionDocument: Record "BET FN Fashion Document"; var FileInStream: InStream; FileName: Text)
+    var
+        PDFDocument: Codeunit "PDF Document";
+        DocumentReportMgt: Codeunit "Document Report Mgt.";
+        BETFNTenantMediaMgt: Codeunit "BET FN Tenant Media Mgt";
+        InStr: InStream;
+    begin
+
+        BETFNFashionDocument.Media.ImportStream(FileInStream, BETFNFashionDocument.Description);
+
+        if BETFNTenantMediaMgt.IsPDF(BETFNFashionDocument.Media.MediaId()) or BETFNTenantMediaMgt.IsMSWord(BETFNFashionDocument.Media.MediaId()) then begin
+            if not (FileName.EndsWith('.pdf')) then
+                DocumentReportMgt.ConvertWordToPdf(TempBlob, 0);
+            TempBlob.CreateInStream(InStr);
+            PDFDocument.Load(InStr);
+            PDFDocument.ConvertPdfToImage(FileInStream, Enum::"Image Format"::Jpeg, 1);
+        end;
+        Clear(BETFNFashionDocument.Media);
+
     end;
 
     procedure OpenFileEx(var BETFNFashionDocument: Record "BET FN Fashion Document")
@@ -583,15 +608,17 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
 
     local procedure FillMultipleImportTempRec(TempBlobList: Codeunit "Temp Blob List"; FileNames: List of [Text]; SourceTable: Integer; SourceSystemId: Guid; var TempBETFNFashionDocument: Record "BET FN Fashion Document" temporary): Boolean
     var
-        FashionSetup: Record "BET FN Fashion Setup";
         FashionDocTypAssgd: Record "BET FN Fashion Doc Typ Assgd";
+        FashionSetup: Record "BET FN Fashion Setup";
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
-        CurrentFileBlob: Codeunit "Temp Blob";
         HelpersSetup: Codeunit "BET FN Helpers - Setup";
-        EntryNo: Integer;
-        TempStream: InStream;
-        DialogLbl: Label 'Importing %1 files.', Comment = '%1 = No. of files';
+        BETFNTenantMediaMgt: Codeunit "BET FN Tenant Media Mgt";
+        CurrentFileBlob: Codeunit "Temp Blob";
+        TempBlob: Codeunit "Temp Blob";
         IsHandled: Boolean;
+        TempStream: InStream;
+        EntryNo: Integer;
+        DialogLbl: Label 'Importing %1 files.', Comment = '%1 = No. of files';
     begin
         OnBeforeFillMultipleImportTempRec2(TempBlobList, FileNames, SourceTable, SourceSystemId, TempBETFNFashionDocument, IsHandled);
         if IsHandled then
@@ -611,8 +638,12 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
             TempBETFNFashionDocument."Source Table" := SourceTable;
             TempBETFNFashionDocument."Source SystemId" := SourceSystemId;
             TempBETFNFashionDocument."File Name" := CopyStr(FileNames.Get(EntryNo), 1, MaxStrLen(TempBETFNFashionDocument."File Name"));
-            TempBETFNFashionDocument.Description := CopyStr(FileNames.Get(EntryNo), 1, MaxStrLen(TempBETFNFashionDocument.Description));
+            TempBETFNFashionDocument.Description := CopyStr(FileNames.Get(EntryNo), 1, MaxStrLen(TempBETFNFashionDocument."File Name"));
             TempBETFNFashionDocument.SystemId := TempBETFNFashionDocument.Media.ImportStream(TempStream, FileNames.Get(EntryNo));
+            GetPictureFromFDocInBlob(TempBETFNFashionDocument, TempBlob);
+            ConvertFileToStream(TempBlob, TempBETFNFashionDocument, TempStream, FileNames.Get(EntryNo));
+            BETFNTenantMediaMgt.DeleteTenantMediaSet(TempBETFNFashionDocument.Media.MediaId());
+            TempBETFNFashionDocument.Media.ImportStream(TempStream, FileNames.Get(EntryNo));
 
             FashionDocTypAssgd.SetRange("Source Table", SourceTable);
             if FashionDocTypAssgd.Count() = 1 then begin
@@ -702,7 +733,7 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
 
                 BETFNFashionDocument := BETFNFashionDocumentMgt.CreateDocument(RecRef);
                 BETFNFashionDocument.Validate("Attachment Type", TempBETFNFashionDocument."Attachment Type");
-
+                ConvertFileToStream(TempBlob, BETFNFashionDocument, TempInStream, TempBETFNFashionDocument."File Name");
                 BETFNFashionDocumentMgt.UploadFromStream(BETFNFashionDocument, TempInStream, TempBETFNFashionDocument."File Name");
                 BETFNFashionDocumentMgt.CreateThumbnailEx(BETFNFashionDocument);
 
