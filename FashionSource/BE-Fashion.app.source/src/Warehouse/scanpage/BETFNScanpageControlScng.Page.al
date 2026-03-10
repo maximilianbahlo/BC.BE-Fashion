@@ -739,7 +739,15 @@ page 5407509 "BET FN Scanpage Control Scng"
     /// <param name="WhseShipHeader_PT">VAR Record "Warehouse Shipment Header".</param>
     /// <returns>Return value of type Boolean.</returns>
     procedure CheckWhseShipAddr(var WhseShipHeader_PT: Record "Warehouse Shipment Header"): Boolean
+    var
+        IsHandled, OnBeforeReturnValue : Boolean;
     begin
+        IsHandled := false;
+        OnBeforeReturnValue := false;
+        OnBeforeCheckWhseShipAddr(WhseShipHeader_PT, OnBeforeReturnValue, IsHandled);
+        if IsHandled then
+            exit(OnBeforeReturnValue);
+
         // Adressprüfung
         if WhseShipHeader_PT."BET FN Ship To Name" = '' then begin
             this.SetError(StrSubstNo(this.FieldNotEnteredTxt, WhseShipHeader_PT.FieldCaption(WhseShipHeader_PT."BET FN Ship To Name"), WhseShipHeader_PT.TableCaption(), WhseShipHeader_PT."No."));
@@ -2106,6 +2114,11 @@ page 5407509 "BET FN Scanpage Control Scng"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeTryToFindScanValueInItemReferences(WarehouseShipmentHeader_GT: Record "Warehouse Shipment Header"; PackageHeader_GT: Record "BET FN Package Header"; var ItemReference: Record "Item Reference"; Input_G: Text)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckWhseShipAddr(var WhseShipHeader_PT: Record "Warehouse Shipment Header"; var ReturnValue: Boolean; var IsHandled: Boolean)
     begin
     end;
 }

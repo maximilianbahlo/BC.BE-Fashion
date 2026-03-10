@@ -91,7 +91,24 @@ codeunit 5079398 "BET FN Whse Post Shpt Flags"
     /// SetSalesInvoiceToPost.
     /// </summary>
     /// <param name="TempSalesHeaderCreated">Temporary Record "Sales Header".</param>
+    [Obsolete('Use internal procedure SetTempSalesInvoiceToPost instead. Because it has a var parameter', '27.4')]
     procedure SetSalesInvoiceToPost(TempSalesHeaderCreated: Record "Sales Header" temporary)
+    var
+        BETFNDocumentSendingMgt: Codeunit "BET FN Document Sending Mgt";
+    begin
+        // If the invoice is in the package, then post the invoice immediately
+        TempSalesHeaderCreated.Reset();
+        if TempSalesHeaderCreated.FindSet() then
+            repeat
+                if BETFNDocumentSendingMgt.CheckDocumentInPackage(TempSalesHeaderCreated."Bill-to Customer No.", Enum::"BET FN Document Delivery Types"::"Sales Invoice") then begin
+                    TempSalesHeaderInvoice.Init();
+                    TempSalesHeaderInvoice.TransferFields(TempSalesHeaderCreated);
+                    TempSalesHeaderInvoice.Insert();
+                end;
+            until TempSalesHeaderCreated.Next() = 0;
+    end;
+
+    internal procedure SetTempSalesInvoiceToPost(var TempSalesHeaderCreated: Record "Sales Header" temporary)
     var
         BETFNDocumentSendingMgt: Codeunit "BET FN Document Sending Mgt";
     begin

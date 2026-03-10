@@ -615,7 +615,7 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
             end;
 
         if HeaderInserted then
-            BETFNWhsePostShptFlags.SetSalesInvoiceToPost(TempSalesHeaderCreated);
+            this.BETFNWhsePostShptFlags.SetTempSalesInvoiceToPost(TempSalesHeaderCreated);
     end;
 
     /// <summary>
