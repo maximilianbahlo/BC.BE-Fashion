@@ -71,13 +71,14 @@ page 5079393 "BET FN Receipt Book Card"
                 field(Comment; Rec.Comment)
                 {
                 }
-                field(Time; Rec.SystemCreatedAt)
+                field("Time"; Rec.SystemCreatedAt)
                 {
                     Caption = 'Time';
                     ToolTip = 'Specifies the Time.';
                 }
-                field("User ID"; Rec."SystemCreatedBy")
+                field("User ID"; FNHelperFuncs.GetUserNameFromSecurityId(Rec."SystemCreatedBy"))
                 {
+                    Caption = 'Created by User';
                     ToolTip = 'Specifies the User ID.';
                 }
                 field(Status; Rec.Status)
@@ -212,5 +213,6 @@ page 5079393 "BET FN Receipt Book Card"
 
     var
         ReceiptBook_GT: Record "BET FN Receipt Book";
+        FNHelperFuncs: Codeunit "BET FN Helpers General";
 }
 

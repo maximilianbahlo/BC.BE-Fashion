@@ -71,8 +71,9 @@ page 5232724 "BET FN Pickg Prpsl Item Presel"
                 field("Source Line No."; Rec."Source Line No.")
                 {
                 }
-                field("Created from User"; Rec."SystemCreatedBy")
+                field("Created from User"; FNHelperFuncs.GetUserNameFromSecurityId(Rec."SystemCreatedBy"))
                 {
+                    Caption = 'Created by User';
                     ToolTip = 'Specifies the user that has created the record.';
                 }
                 field("Created Date"; Rec."SystemCreatedAt")
@@ -131,6 +132,7 @@ page 5232724 "BET FN Pickg Prpsl Item Presel"
     end;
 
     var
+        FNHelperFuncs: Codeunit "BET FN Helpers General";
         SourceTypeDescr_G: Text;
 }
 

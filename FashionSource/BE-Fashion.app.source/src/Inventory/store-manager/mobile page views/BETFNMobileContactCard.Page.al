@@ -42,10 +42,11 @@ page 5407562 "BET FN Mobile Contact Card"
                     Importance = Additional;
                     ToolTip = 'Specifies the creation date.';
                 }
-                field(SystemCreatedBy; Rec.SystemCreatedBy)
+                field(SystemCreatedBy; FNHelperFuncs.GetUserNameFromSecurityId(Rec.SystemCreatedBy))
                 {
                     ApplicationArea = Basic, Suite;
                     Importance = Additional;
+                    Caption = 'Created by User';
                     ToolTip = 'Specifies the creating user id.';
                 }
                 field(Name; Rec.Name)
@@ -219,5 +220,6 @@ page 5407562 "BET FN Mobile Contact Card"
     end;
 
     var
+        FNHelperFuncs: Codeunit "BET FN Helpers General";
         ShowMapLbl: Label 'Show Map';
 }

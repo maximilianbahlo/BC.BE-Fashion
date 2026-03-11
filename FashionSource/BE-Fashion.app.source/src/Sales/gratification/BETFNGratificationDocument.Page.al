@@ -52,8 +52,9 @@ page 5079244 "BET FN Gratification Document"
                 group(Control1117300013)
                 {
                     ShowCaption = false;
-                    field("Created by"; Rec."SystemCreatedBy")
+                    field("Created by"; FNHelperFuncs.GetUserNameFromSecurityId(Rec."SystemCreatedBy"))
                     {
+                        Caption = 'Created by User';
                         ToolTip = 'Specifies the user who created the record.';
                         Editable = false;
                     }
@@ -232,6 +233,7 @@ page 5079244 "BET FN Gratification Document"
     }
 
     var
+        FNHelperFuncs: Codeunit "BET FN Helpers General";
         GratificationMgt_GC: Codeunit "BET FN Gratification Mgt";
 }
 

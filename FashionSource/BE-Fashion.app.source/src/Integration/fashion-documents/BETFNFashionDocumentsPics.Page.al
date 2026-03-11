@@ -66,8 +66,9 @@ page 5079201 "BET FN Fashion Documents Pics"
                 {
                     ToolTip = 'Indicates the time at which the data record was modifed.';
                 }
-                field(SystemModifiedBy; Rec.SystemModifiedBy)
+                field(SystemModifiedBy; FNHelperFuncs.GetUserNameFromSecurityId(Rec.SystemModifiedBy))
                 {
+                    Caption = 'Modified by User';
                     ToolTip = 'Specifies the user who modified the data record.';
                     Visible = false;
                 }
@@ -76,8 +77,9 @@ page 5079201 "BET FN Fashion Documents Pics"
                     ToolTip = 'Indicates the time at which the data record was created.';
                     Visible = false;
                 }
-                field(SystemCreatedBy; Rec.SystemCreatedBy)
+                field(SystemCreatedBy; FNHelperFuncs.GetUserNameFromSecurityId(Rec.SystemCreatedBy))
                 {
+                    Caption = 'Created by User';
                     ToolTip = 'Specifies the user who created the data record.';
                     Visible = false;
                 }
@@ -191,6 +193,7 @@ page 5079201 "BET FN Fashion Documents Pics"
     end;
 
     var
+        FNHelperFuncs: Codeunit "BET FN Helpers General";
         SourceRecordRef: RecordRef;
         ColourVisible: Boolean;
 

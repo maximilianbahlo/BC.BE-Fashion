@@ -48,11 +48,15 @@ page 5407741 "BET FN Cons. Cleanup Entries"
                 {
                     ToolTip = 'The creation timestamp of the entry.';
                 }
-                field(SystemCreatedBy; Rec.SystemCreatedBy)
+                field(SystemCreatedBy; FNHelperFuncs.GetUserNameFromSecurityId(Rec.SystemCreatedBy))
                 {
+                    Caption = 'Created by User';
                     ToolTip = 'The user who created the entry.';
                 }
             }
         }
     }
+
+    var
+        FNHelperFuncs: Codeunit "BET FN Helpers General";
 }

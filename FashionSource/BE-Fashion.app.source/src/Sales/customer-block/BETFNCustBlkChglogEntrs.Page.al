@@ -45,11 +45,12 @@ page 5232580 "BET FN Cust Blk Chglog Entrs"
                 field("New Value"; Rec."New Value")
                 {
                 }
-                field("Changed By User"; Rec."SystemCreatedBy")
+                field("Changed By User"; FNHelperFuncs.GetUserNameFromSecurityId(Rec.SystemModifiedBy))
                 {
+                    Caption = 'Modified by User';
                     ToolTip = 'Specifies the user who made the change.';
                 }
-                field("Changed At Datetime"; Rec."SystemCreatedAt")
+                field("Changed At Datetime"; Rec.SystemModifiedAt)
                 {
                     ToolTip = 'Specifies the date and time when the change was made.';
                 }
@@ -60,5 +61,8 @@ page 5232580 "BET FN Cust Blk Chglog Entrs"
     actions
     {
     }
+
+    var
+        FNHelperFuncs: Codeunit "BET FN Helpers General";
 }
 

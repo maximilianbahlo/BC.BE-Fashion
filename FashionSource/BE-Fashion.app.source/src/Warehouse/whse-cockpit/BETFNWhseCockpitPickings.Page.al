@@ -135,8 +135,9 @@ page 5594066 "BET FN Whse. Cockpit Pickings"
                     ToolTip = 'Specifies the Created at date and time.';
                     StyleExpr = LineStyle_G;
                 }
-                field(SystemCreatedByUser; Rec.SystemCreatedBy)
+                field(SystemCreatedByUser; FNHelperFuncs.GetUserNameFromSecurityId(Rec.SystemCreatedBy))
                 {
+                    Caption = 'Created by User';
                     ToolTip = 'Specifies the Created by user.';
                     StyleExpr = LineStyle_G;
                 }
@@ -154,6 +155,7 @@ page 5594066 "BET FN Whse. Cockpit Pickings"
     end;
 
     var
+        FNHelperFuncs: Codeunit "BET FN Helpers General";
         LineStyle_G: Text;
 
     local procedure SetLineStyle()

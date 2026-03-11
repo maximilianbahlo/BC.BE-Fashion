@@ -67,9 +67,10 @@ pageextension 5079232 "BET FN Warehouse Mvmt Subp Ext" extends "Warehouse Moveme
 
         addafter(Cubage)
         {
-            field("BET FN SystemCreatedBy"; Rec.SystemCreatedBy)
+            field("BET FN SystemCreatedBy"; FNHelperFuncs.GetUserNameFromSecurityId(Rec.SystemCreatedBy))
             {
                 ApplicationArea = All;
+                Caption = 'Created by User';
                 ToolTip = 'Specifies the user who created the record.';
                 Editable = false;
                 Visible = false;
@@ -111,4 +112,7 @@ pageextension 5079232 "BET FN Warehouse Mvmt Subp Ext" extends "Warehouse Moveme
             }
         }
     }
+
+    var
+        FNHelperFuncs: Codeunit "BET FN Helpers General";
 }

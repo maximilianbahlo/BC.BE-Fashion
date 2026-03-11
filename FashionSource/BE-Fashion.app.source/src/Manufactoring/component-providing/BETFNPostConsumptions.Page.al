@@ -22,7 +22,7 @@ page 5407610 "BET FN Post Consumptions"
                     Caption = 'Created at';
                     ToolTip = 'Specifies the value of the Created at field.';
                 }
-                field("Created from"; Rec."SystemCreatedBy")
+                field("Created from"; FNHelperFuncs.GetUserNameFromSecurityId(Rec."SystemCreatedBy"))
                 {
                     Caption = 'Created by';
                     ToolTip = 'Specifies the value of the Created by field.';
@@ -52,8 +52,9 @@ page 5407610 "BET FN Post Consumptions"
                 {
                     ToolTip = 'Specifies the value of the SystemCreatedAt field.';
                 }
-                field(SystemCreatedBy; Rec.SystemCreatedBy)
+                field(SystemCreatedBy; FNHelperFuncs.GetUserNameFromSecurityId(Rec.SystemCreatedBy))
                 {
+                    Caption = 'Created by User';
                     ToolTip = 'Specifies the value of the SystemCreatedBy field.';
                 }
                 field(SystemId; Rec.SystemId)
@@ -64,8 +65,9 @@ page 5407610 "BET FN Post Consumptions"
                 {
                     ToolTip = 'Specifies the value of the SystemModifiedAt field.';
                 }
-                field(SystemModifiedBy; Rec.SystemModifiedBy)
+                field(SystemModifiedBy; FNHelperFuncs.GetUserNameFromSecurityId(Rec.SystemModifiedBy))
                 {
+                    Caption = 'Modified by User';
                     ToolTip = 'Specifies the value of the SystemModifiedBy field.';
                 }
             }
@@ -75,7 +77,7 @@ page 5407610 "BET FN Post Consumptions"
     {
         area(Processing)
         {
-            group("Function")
+            group(Function)
             {
                 Caption = 'Function';
                 action(ResetError)
@@ -113,4 +115,7 @@ page 5407610 "BET FN Post Consumptions"
             }
         }
     }
+
+    var
+        FNHelperFuncs: Codeunit "BET FN Helpers General";
 }

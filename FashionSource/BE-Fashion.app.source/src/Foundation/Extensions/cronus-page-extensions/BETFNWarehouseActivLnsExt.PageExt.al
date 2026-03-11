@@ -48,9 +48,10 @@ pageextension 5079225 "BET FN Warehouse Activ Lns Ext" extends "Warehouse Activi
 
         addafter("Whse. Document Line No.")
         {
-            field("BET FN SystemCreatedBy"; Rec.SystemCreatedBy)
+            field("BET FN SystemCreatedBy"; FNHelperFuncs.GetUserNameFromSecurityId(Rec.SystemCreatedBy))
             {
                 ApplicationArea = All;
+                Caption = 'Created by User';
                 ToolTip = 'Specifies the user who created the record.';
                 Editable = false;
                 Visible = false;
@@ -92,4 +93,7 @@ pageextension 5079225 "BET FN Warehouse Activ Lns Ext" extends "Warehouse Activi
             }
         }
     }
+
+    var
+        FNHelperFuncs: Codeunit "BET FN Helpers General";
 }

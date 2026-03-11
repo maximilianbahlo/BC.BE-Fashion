@@ -85,8 +85,9 @@ page 5407661 "BET FN Posted Logistic Cor"
                 group(Posted)
                 {
                     Caption = 'Posted';
-                    field("Posted by User"; Rec."SystemCreatedBy")
+                    field("Posted by User"; FNHelperFuncs.GetUserNameFromSecurityId(Rec."SystemCreatedBy"))
                     {
+                        Caption = 'Posted by User';
                         ToolTip = 'Specifies the user who created the record.';
                     }
                     field("Posted Date"; Rec."SystemCreatedAt")
@@ -186,6 +187,7 @@ page 5407661 "BET FN Posted Logistic Cor"
 
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
+        FNHelperFuncs: Codeunit "BET FN Helpers General";
         UseAssignedColours: Boolean;
 }
 

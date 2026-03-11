@@ -4,8 +4,9 @@
 codeunit 5079362 "BET FN Helpers General"
 {
     Access = Public;
-    Permissions = tabledata "User" = r,
-                      tabledata "Warehouse Employee" = r;
+    Permissions =
+        tabledata "User" = r,
+        tabledata "Warehouse Employee" = r;
 
     /// <summary>
     /// Gets the default location set up in the Warehouse Employee table. Optionally throws an error, if no definite default location can be found.
@@ -65,5 +66,19 @@ codeunit 5079362 "BET FN Helpers General"
         User: Record User;
     begin
         exit(CopyStr(UserId(), 1, MaxStrLen(User."User Name")));
+    end;
+
+    /// <summary>
+    /// GetUserNameFromSecurityId provides the clear name of the user using the UserSecurityId (Guid).
+    /// </summary>
+    /// <returns>Returns the UserName Code[50].</returns>
+    procedure GetUserNameFromSecurityId(UserSecurityId: Guid): Code[50]
+    var
+        User: Record User;
+    begin
+        if User.Get(UserSecurityId) then
+            exit(User."User Name");
+
+        exit('');
     end;
 }

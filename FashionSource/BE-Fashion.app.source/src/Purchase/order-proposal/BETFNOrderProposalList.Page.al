@@ -46,8 +46,9 @@ page 5232710 "BET FN Order Proposal List"
                     ObsoleteTag = '27.4';
                     Visible = false;
                 }
-                field("User ID"; Rec."SystemCreatedBy")
+                field("User ID"; FNHelperFuncs.GetUserNameFromSecurityId(Rec."SystemCreatedBy"))
                 {
+                    Caption = 'Created by User';
                     ToolTip = 'Specifies the value of the User ID field.';
                 }
                 field("Sales Orders until Ship.-Date"; Rec."Sales Orders until Ship.-Date")
@@ -94,6 +95,9 @@ page 5232710 "BET FN Order Proposal List"
     actions
     {
     }
+
+    var
+        FNHelperFuncs: Codeunit "BET FN Helpers General";
 
     trigger OnOpenPage()
     var

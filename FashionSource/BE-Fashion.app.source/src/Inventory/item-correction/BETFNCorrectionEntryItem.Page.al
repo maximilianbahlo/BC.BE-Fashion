@@ -49,16 +49,18 @@ page 5232556 "BET FN Correction Entry Item"
                 {
                     ToolTip = 'Specifies when the record was created.';
                 }
-                field("System Created By"; Rec.SystemCreatedBy)
+                field("System Created By"; FNHelperFuncs.GetUserNameFromSecurityId(Rec.SystemCreatedBy))
                 {
+                    Caption = 'Created by User';
                     ToolTip = 'Specifies who created the record.';
                 }
                 field("System Modified At"; Rec.SystemModifiedAt)
                 {
                     ToolTip = 'Specifies when the record was modified.';
                 }
-                field("System Modified By"; Rec.SystemModifiedBy)
+                field("System Modified By"; FNHelperFuncs.GetUserNameFromSecurityId(Rec.SystemModifiedBy))
                 {
+                    Caption = 'Modified by User';
                     ToolTip = 'Specifies who modified the record.';
                 }
                 field("Correction Done"; Rec."Correction Done")
@@ -80,5 +82,8 @@ page 5232556 "BET FN Correction Entry Item"
     actions
     {
     }
+
+    var
+        FNHelperFuncs: Codeunit "BET FN Helpers General";
 }
 

@@ -19,13 +19,17 @@ pageextension 5079226 "BET FN Warehouse Activ Lt Ext" extends "Warehouse Activit
                 Importance = Additional;
                 Visible = false;
             }
-            field("BET FN System Created By User"; Rec.SystemCreatedBy)
+            field("BET FN System Created By User"; FNHelperFuncs.GetUserNameFromSecurityId(Rec.SystemCreatedBy))
             {
                 ApplicationArea = All;
+                Caption = 'Created by User';
                 ToolTip = 'Specifies the Created by user.';
                 Importance = Additional;
                 Visible = false;
             }
         }
     }
+
+    var
+        FNHelperFuncs: Codeunit "BET FN Helpers General";
 }

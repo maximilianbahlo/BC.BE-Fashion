@@ -43,9 +43,10 @@ pageextension 5079230 "BET FN Warehouse Movement Ext" extends "Warehouse Movemen
                 ToolTip = 'Specifies the Created at date and time.';
                 Importance = Additional;
             }
-            field("BET FN System Created By User"; Rec.SystemCreatedBy)
+            field("BET FN System Created By User"; FNHelperFuncs.GetUserNameFromSecurityId(Rec.SystemCreatedBy))
             {
                 ApplicationArea = All;
+                Caption = 'Created by User';
                 ToolTip = 'Specifies the Created by user.';
                 Importance = Additional;
             }
@@ -64,6 +65,7 @@ pageextension 5079230 "BET FN Warehouse Movement Ext" extends "Warehouse Movemen
     end;
 
     var
+        FNHelperFuncs: Codeunit "BET FN Helpers General";
         EditWhseMovRequests_G: Boolean;
         ShowWhseMovRequests_G: Boolean;
 }

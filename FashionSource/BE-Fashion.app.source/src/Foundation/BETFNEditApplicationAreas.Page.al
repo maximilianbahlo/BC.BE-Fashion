@@ -41,7 +41,7 @@ page 5232565 "BET FN Edit Application Areas"
                     ToolTip = 'Specifies the value of the Advanced field.';
                     Editable = FieldsEditable;
                 }
-                field("Assembly"; Rec."Assembly")
+                field(Assembly; Rec."Assembly")
                 {
                     ToolTip = 'Specifies the value of the Assembly field.';
                     Editable = FieldsEditable;
@@ -326,8 +326,9 @@ page 5232565 "BET FN Edit Application Areas"
                     ToolTip = 'Specifies the value of the SystemCreatedAt field.';
                     Editable = false;
                 }
-                field(SystemCreatedBy; Rec.SystemCreatedBy)
+                field(SystemCreatedBy; FNHelperFuncs.GetUserNameFromSecurityId(Rec.SystemCreatedBy))
                 {
+                    Caption = 'Created by User';
                     ToolTip = 'Specifies the value of the SystemCreatedBy field.';
                     Editable = false;
                 }
@@ -341,8 +342,9 @@ page 5232565 "BET FN Edit Application Areas"
                     ToolTip = 'Specifies the value of the SystemModifiedAt field.';
                     Editable = false;
                 }
-                field(SystemModifiedBy; Rec.SystemModifiedBy)
+                field(SystemModifiedBy; FNHelperFuncs.GetUserNameFromSecurityId(Rec.SystemModifiedBy))
                 {
+                    Caption = 'Modified by User';
                     ToolTip = 'Specifies the value of the SystemModifiedBy field.';
                     Editable = false;
                 }
@@ -351,6 +353,7 @@ page 5232565 "BET FN Edit Application Areas"
     }
 
     var
+        FNHelperFuncs: Codeunit "BET FN Helpers General";
         FieldsEditable: Boolean;
 
     trigger OnOpenPage()

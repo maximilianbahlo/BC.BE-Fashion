@@ -44,8 +44,9 @@ page 5407660 "BET FN Posted Logistic Cors"
                 {
                     ToolTip = 'Specifies the Creation Date and Time.';
                 }
-                field("Created by"; Rec.SystemCreatedBy)
+                field("Created by"; FNHelperFuncs.GetUserNameFromSecurityId(Rec.SystemCreatedBy))
                 {
+                    Caption = 'Created by User';
                     ToolTip = 'Specifies the creating user.';
                 }
                 field("Reason Code"; Rec."Reason Code")
@@ -71,8 +72,9 @@ page 5407660 "BET FN Posted Logistic Cors"
                     ObsoleteReason = '#47983 Pending removal - Use SystemCreatedBy/SystemCreatedAt (will be removed in version 30.4)';
                     ObsoleteTag = '27.4';
                 }
-                field("Posted by User"; Rec."SystemCreatedBy")
+                field("Posted by User"; FNHelperFuncs.GetUserNameFromSecurityId(Rec."SystemCreatedBy"))
                 {
+                    Caption = 'Posted by User';
                     ToolTip = 'Specifies the user who created the record.';
                 }
                 field("Qty. Positive Adjustment"; Rec."Qty. Positive Adjustment")
@@ -140,5 +142,8 @@ page 5407660 "BET FN Posted Logistic Cors"
             }
         }
     }
+
+    var
+        FNHelperFuncs: Codeunit "BET FN Helpers General";
 }
 
