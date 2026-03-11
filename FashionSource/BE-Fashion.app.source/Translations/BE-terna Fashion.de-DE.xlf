@@ -45969,6 +45969,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Shop Class Sales Period - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 3778302012 - Field 1099452002 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Controls the visibility of the Lot fields in documents</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Show Lot Fields in Documents - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 3778302012 - Field 1099452002 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Show Lot Fields in Documents</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Show Lot Fields in Documents - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 3778302012 - Field 2397619039 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies whether to show a system message at startup like "This is the TEST database.".</source>
           <target state="translated">Gibt an, ob beim Starten eine Systemmeldung wie "Dies ist die TEST-Datenbank" angezeigt werden soll.</target>
@@ -46142,6 +46154,18 @@
           <target state="translated">Zeichen ungültige Varianten Matrix</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Symb. Invalid Variants Matrix - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3778302012 - Field 849882789 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Synchronizes the Direct Unit Cost, Unit Cost (LCY) and Gross Sales Profit Percentage in all Lot Lines of a Purchase Order when it is changed.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Sync Price for Lot Lines - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 3778302012 - Field 849882789 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sync Price for Lot Lines</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Sync Price for Lot Lines - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3778302012 - Field 4147940549 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Test Database.</source>
@@ -110789,7 +110813,7 @@
         </trans-unit>
         <trans-unit id="Table 3555396649 - Field 1737583157 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
           <source>Allocation Proposal,Alloc. Prop.  Create Whse. Shipments,Alloc. Prop. and Create and Release Whse. Shipments</source>
-          <target state="needs-adaptation">Zuteilung vorschlagen,Zuteilung vorschl. u. Warenausg. errichten</target>
+          <target state="translated">Zuteilung vorschlagen,Zuteilung vorschl. u. Warenausg. errichten, Zuteilung vorschl. und Warenausg. errichten und freigeben</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Picking Prpsl Bat Setup - Field Processing Type - Property OptionCaption</note>
         </trans-unit>
@@ -164656,9 +164680,10 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN FN Doc URL Storage Ex - Method CheckConnection - NamedType SucessfulMsg</note>
         </trans-unit>
         <trans-unit id="Codeunit 1758908056 - Method 4193334241 - NamedType 28698063" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The file %1 cannot be deleted.</source>
-          <target state="translated">Die Datei %1 kann nicht gelöscht werden.</target>
-          <note from="Developer" annotates="general" priority="2">%1 = storage pointer</note>
+          <source>The file in %1 cannot be deleted. Please change the setting in the "%2" field of the %3 table.</source>
+          <target state="needs-adaptation">Die Datei %1 kann nicht gelöscht werden.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
+          <note from="Developer" annotates="general" priority="2">%1 = Storage Type Ex,%2 = "Delete Storage File" field, %3 = "BET FN Fashion Doc Typ Assgd" table</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN FN Doc URL Storage Ex - Method DeleteFile - NamedType CannotDeleteErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1758908056 - Method 4126200004 - NamedType 778628962" size-unit="char" translate="yes" xml:space="preserve">
@@ -176728,10 +176753,59 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Assgd Qlty Chk Ln Crit - Control Line Criteria - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 746180819 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Assigned Washing Labels</source>
-          <target state="translated">Zugeordnete Pflegesymbole</target>
+          <source>Washing Labels</source>
+          <target state="needs-adaptation">Zugeordnete Pflegesymbole</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Assgd Wshg Lbls FactB - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 746180819 - Method 2632683046 - NamedType 2871054791" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The current item could not be determined.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Assgd Wshg Lbls FactB - Method AssignWashingLabel - NamedType ItemNoMissingErr</note>
+        </trans-unit>
+        <trans-unit id="Page 746180819 - Method 2632683046 - NamedType 210051120" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Washing label %1 is already assigned to item %2.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2">%1 = Washing Label Code, %2 = Item No</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Assgd Wshg Lbls FactB - Method AssignWashingLabel - NamedType WashingLabelAlreadyAssignedMsg</note>
+        </trans-unit>
+        <trans-unit id="Page 746180819 - Control 1318645338 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Code</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Assgd Wshg Lbls FactB - Control Washing Label Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 746180819 - Control 3544352767 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Description</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Assgd Wshg Lbls FactB - Control Washing Label Description - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 746180819 - Action 493856328 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Assign a new washing label to the current item.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Assgd Wshg Lbls FactB - Action AssignWashingLabelAction - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 746180819 - Action 493856328 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Assign Washing Label</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Assgd Wshg Lbls FactB - Action AssignWashingLabelAction - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 746180819 - Action 491969968 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>View and edit assigned washing labels for this item.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Assgd Wshg Lbls FactB - Action EditAssignedWashingLabels - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 746180819 - Action 491969968 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Washing Labels</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Assgd Wshg Lbls FactB - Action EditAssignedWashingLabels - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 746180819 - Action 344948748 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Washing Labels</source>
@@ -186812,6 +186886,18 @@
           <target state="translated">Debitorensperrgrund Änderungsprotokollposten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Cust Blk Chglog Entrs - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1441579371 - Control 277991770 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the date and time when the change was made.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Cust Blk Chglog Entrs - Control Changed At Datetime - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1441579371 - Control 2325480884 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the user who made the change.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Cust Blk Chglog Entrs - Control Changed By User - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 168661956 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Cust. Pick Comments</source>
@@ -198195,6 +198281,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup - Control Control5079318 - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 3778302012 - Control 4230226825 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Lot</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup - Control Lot - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 3778302012 - Control 3958843921 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Retail</source>
           <target state="translated">Retail</target>
@@ -199929,6 +200021,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Gratification Document - Control General - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 3006119656 - Control 98207365 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the user who created the record.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Gratification Document - Control Created by - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3006119656 - Control 1407200743 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the date and time when the record was created.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Gratification Document - Control Creation Date - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 3006119656 - Action 625408010 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Gratification</source>
           <target state="translated">Bonus</target>
@@ -200102,6 +200206,12 @@
           <target state="translated">Bonusbelege</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Gratification List - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1204598451 - Control 1407200743 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the date and time when the record was created.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Gratification List - Control Creation Date - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2534104610 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Lines</source>
@@ -227985,6 +228095,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Order Proposal - Control Information - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 4073412115 - Control 1407200743 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Creation Date field.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Order Proposal - Control Creation Date - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 4073412115 - Control 387971303 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Purchase Order</source>
           <target state="translated">Einkaufsbestellung</target>
@@ -228104,6 +228220,18 @@
           <target state="translated">Ordervorschläge</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Order Proposal List - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 792786749 - Control 1407200743 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Creation Date field.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Order Proposal List - Control Creation Date - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 792786749 - Control 2708250016 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the User ID field.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Order Proposal List - Control User ID - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2578699802 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Lines</source>
@@ -232503,6 +232631,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Pickg Prpsl Item Presel - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 695168108 - Control 2500892784 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Creation Date.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Pickg Prpsl Item Presel - Control Created Date - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 695168108 - Control 2889140185 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the user that has created the record.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Pickg Prpsl Item Presel - Control Created from User - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 695168108 - Control 1058739062 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Source Type Desc.</source>
           <target state="translated">Gibt die Herkunftsart DESC an.</target>
@@ -235467,6 +235607,30 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Post Consumptions - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 2538781687 - Control 340792511 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Created at field.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Post Consumptions - Control Created at - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2538781687 - Control 340792511 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Created at</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Post Consumptions - Control Created at - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2538781687 - Control 3486763658 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Created by field.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Post Consumptions - Control Created from - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2538781687 - Control 3486763658 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Created by</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Post Consumptions - Control Created from - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 2538781687 - Control 577209412 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the SystemCreatedAt field.</source>
           <target state="translated">Gibt 'SystemCreatedAt' an.</target>
@@ -235737,6 +235901,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Posted Logistic Cor - Control Posted - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 2107900192 - Control 1496448709 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the user who created the record.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Posted Logistic Cor - Control Posted by User - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2107900192 - Control 322225615 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Creation Date and Time.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Posted Logistic Cor - Control Posted Date - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 2107900192 - Control 1034300564 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Values</source>
           <target state="translated">Werte</target>
@@ -235796,6 +235972,18 @@
           <target state="translated">Gibt den erstellenden Benutzer an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Posted Logistic Cors - Control Created by - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3750338209 - Control 1496448709 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the user who created the record.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Posted Logistic Cors - Control Posted by User - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3750338209 - Control 322225615 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Creation Date.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Posted Logistic Cors - Control Posted Date - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3750338209 - Action 2173385693 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Dimensions</source>
@@ -241509,11 +241697,23 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Receipt Book Card - Control General - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 1189321734 - Control 1230148255 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Time.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Receipt Book Card - Control Time - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 1189321734 - Control 1230148255 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Time</source>
           <target state="translated">Zeit</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Receipt Book Card - Control Time - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1189321734 - Control 2708250016 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the User ID.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Receipt Book Card - Control User ID - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1189321734 - Action 3610178918 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Deficiency Lists</source>
@@ -279806,6 +280006,12 @@
           <target state="translated">Inventur &amp;erfassen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Physical Invt Rcdg Ext - Action BET FN Record Physical Inventory - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3738422012 - Control 3842610357 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1097750429">
+          <source>Specifies the date and time when the record was created.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Physical Invt Rcdg Ext - Control BET FN User Recorded At - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 3738422012 - Control 716092547 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1097750429">
           <source>Item Scan</source>
