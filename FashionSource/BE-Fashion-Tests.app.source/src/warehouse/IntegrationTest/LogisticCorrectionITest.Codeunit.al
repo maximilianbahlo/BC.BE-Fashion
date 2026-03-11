@@ -87,6 +87,9 @@ codeunit 92118 "Logistic Correction ITest"
             BETFNCorrectionHeader."Gen. Bus. Posting Group"
         );
 
+        // [WHEN] Release the Logistic Correction Document
+        SetStatusToRelease(BETFNCorrectionHeader);
+
         // [WHEN] Posting the Logistic Correction Document
         PostLogisticCorrectionDocument(BETFNCorrectionHeader);
 
@@ -304,6 +307,13 @@ codeunit 92118 "Logistic Correction ITest"
         PostLogisticCorrection: Codeunit "BET FN Posting Logistic Cor";
     begin
         PostLogisticCorrection.PostCorrectionDoc(BETFNCorrectionHeader);
+    end;
+
+    local procedure SetStatusToRelease(var BETFNCorrectionHeader: Record "BET FN Logistic Correction Hdr")
+    var
+        PostLogisticCorrection: Codeunit "BET FN Posting Logistic Cor";
+    begin
+        PostLogisticCorrection.SetStatus(BETFNCorrectionHeader, BETFNCorrectionHeader.Status::Released);
     end;
 
     [ConfirmHandler]

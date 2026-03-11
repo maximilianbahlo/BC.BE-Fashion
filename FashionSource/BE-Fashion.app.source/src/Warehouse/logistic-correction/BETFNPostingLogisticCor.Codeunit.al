@@ -7,7 +7,7 @@ codeunit 5407654 "BET FN Posting Logistic Cor"
     Access = Public;
     Permissions = tabledata "BET FN BE Warehouse Setup" = r,
                       tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN Logistic Correction Hdr" = rd,
+                      tabledata "BET FN Logistic Correction Hdr" = rdm,
                       tabledata "BET FN Logistic Correction Ln" = rd,
                       tabledata "BET FN Posted Logistic Cor Hdr" = ri,
                       tabledata "BET FN Posted Logistic Cor Ln" = ri,
@@ -32,12 +32,13 @@ codeunit 5407654 "BET FN Posting Logistic Cor"
         MissingSetupLbl: Label 'Missing Setup';
         GoToFieldLbl: Label 'Go to Setup';
         NoPermissionToPostErr: Label 'User %1 has no permission to post correction documents.', Comment = '%1';
-        NothingToPostErr: Label 'There is nothing to post.';
         PostingDateDifferentToWorkDateQst: Label 'Attention: Posting Date %1 is different to WorkDate() %2.\Continue?', Comment = '%1 %2';
         PostInventoryCorrectionDocumentQst: Label 'Would you like to post the inventory correction document %1?', Comment = '%1';
         PostLbl: Label 'Post:';
         IsHandled: Boolean;
     begin
+        LogisticCorrectionHeader.TestField(Status, LogisticCorrectionHeader.Status::Released);
+
         OnBeforeConfirm(LogisticCorrectionHeader, IsHandled);
         if not IsHandled then
             if not ConfirmManagement.GetResponse(StrSubstNo(PostInventoryCorrectionDocumentQst, LogisticCorrectionHeader."No."), false) then
@@ -61,36 +62,12 @@ codeunit 5407654 "BET FN Posting Logistic Cor"
             Error(ErrorInfo);
         end;
 
-        LogisticCorrectionHeader.TestField("Posting Date");
-        LogisticCorrectionHeader.TestField("Gen. Bus. Posting Group");
         IsHandled := false;
         OnBeforeConfirm(LogisticCorrectionHeader, IsHandled);
         if not IsHandled then
             if LogisticCorrectionHeader."Posting Date" <> WorkDate() then
                 if not ConfirmManagement.GetResponse(StrSubstNo(PostingDateDifferentToWorkDateQst, LogisticCorrectionHeader."Posting Date", WorkDate()), false) then
                     Error('');
-
-        LogisticCorrectionLine.Reset();
-        LogisticCorrectionLine.SetRange("Document No.", LogisticCorrectionHeader."No.");
-
-        LogisticCorrectionLine.SetRange("Variant Code", '');
-        if LogisticCorrectionLine.FindFirst() then
-            LogisticCorrectionLine.TestField("Variant Code");
-        LogisticCorrectionLine.SetRange("Variant Code");
-
-        LogisticCorrectionLine.SetRange("Gen. Bus. Posting Group", '');
-        if LogisticCorrectionLine.FindFirst() then
-            LogisticCorrectionLine.TestField("Gen. Bus. Posting Group");
-        LogisticCorrectionLine.SetRange("Gen. Bus. Posting Group");
-
-        LogisticCorrectionLine.SetRange("Reason Code", '');
-        if LogisticCorrectionLine.FindFirst() then
-            LogisticCorrectionLine.TestField("Reason Code");
-        LogisticCorrectionLine.SetRange("Reason Code");
-
-        LogisticCorrectionLine.SetFilter(Quantity, '>%1', 0);
-        if LogisticCorrectionLine.IsEmpty() then
-            Error(NothingToPostErr);
 
         DialogMgt.OpenDialog(LogisticCorrectionLine.Count(), PostLbl);
 
@@ -103,7 +80,6 @@ codeunit 5407654 "BET FN Posting Logistic Cor"
                     LogisticCorrectionLine."Entry Type"::"Positive Adjmt.",
                     LogisticCorrectionLine."Entry Type"::"Negative Adjmt.":
                         begin
-                            LogisticCorrectionLine.TestField("Reason Code");
                             OnBeforeCreateItemJnlLine(LogisticCorrectionLine);
                             CreateItemJnlLine(
                                 LogisticCorrectionHeader,
@@ -159,7 +135,6 @@ codeunit 5407654 "BET FN Posting Logistic Cor"
         BETFNShadowStockMgt: Codeunit "BET FN Shadow Stock Mgt.";
         BETFNLogisticCorrectionMgt: Codeunit "BET FN Logistic Correction Mgt";
         InvPostingGroupCode: Code[20];
-        ValueMustNotBeEmptyErr: Label 'The value of the field "%1" of record "%2" must not be empty.', Comment = '%1 = FieldCaption, %2 = RecordId';
     begin
         ItemJournalLine.Init();
         ItemJournalLine."Line No." := ItemJournalLine."Line No." + 1;
@@ -204,13 +179,6 @@ codeunit 5407654 "BET FN Posting Logistic Cor"
                 ItemJournalLine."Inventory Posting Group" := InvPostingGroupCode;
         end;
         #endregion [shadow-stock]
-
-        if ItemJournalLine."Location Code" = '' then
-            Error(ValueMustNotBeEmptyErr, ItemJournalLine.FieldCaption("Location Code"), ItemJournalLine.RecordId());
-        if ItemJournalLine."Gen. Bus. Posting Group" = '' then
-            Error(ValueMustNotBeEmptyErr, ItemJournalLine.FieldCaption("Gen. Bus. Posting Group"), ItemJournalLine.RecordId());
-        if ItemJournalLine."Reason Code" = '' then
-            Error(ValueMustNotBeEmptyErr, ItemJournalLine.FieldCaption("Reason Code"), ItemJournalLine.RecordId());
     end;
 
     local procedure CallAdjustment(LogisticCorrectionHeader_PT: Record "BET FN Logistic Correction Hdr")
@@ -302,7 +270,6 @@ codeunit 5407654 "BET FN Posting Logistic Cor"
         if not Location."Bin Mandatory" then
             exit;
 
-        ItemJournalLine.TestField("Bin Code");
         ItemJnlTemplateType := ItemJnlTemplateType::Item;
         ToTransfer := false;
 
@@ -320,6 +287,49 @@ codeunit 5407654 "BET FN Posting Logistic Cor"
                 end else
                     WhseJnlRegisterLine.Run(TempWhseJnlLine);
             until TempWhseJnlLine.Next() = 0;
+    end;
+
+    procedure SetStatus(var BETFNLogisticCorrectionHdr: Record "BET FN Logistic Correction Hdr"; StatusParam: Option Open,Released)
+    begin
+        if StatusParam = StatusParam::Released then
+            CheckBeforeRelease(BETFNLogisticCorrectionHdr);
+
+        BETFNLogisticCorrectionHdr.Validate(Status, StatusParam);
+        BETFNLogisticCorrectionHdr.Modify();
+    end;
+
+    local procedure CheckBeforeRelease(var LogisticCorrectionHeader: Record "BET FN Logistic Correction Hdr")
+    var
+        LogisticCorrectionLine: Record "BET FN Logistic Correction Ln";
+        Location: Record Location;
+        NothingToReleaseErr: Label 'There is nothing to release.';
+    begin
+        LogisticCorrectionHeader.TestField("Posting Date");
+        LogisticCorrectionHeader.TestField("Gen. Bus. Posting Group");
+
+        LogisticCorrectionLine.Reset();
+        LogisticCorrectionLine.SetRange("Document No.", LogisticCorrectionHeader."No.");
+        LogisticCorrectionLine.SetFilter(Quantity, '>%1', 0);
+        if LogisticCorrectionLine.IsEmpty() then
+            Error(NothingToReleaseErr);
+
+        LogisticCorrectionLine.SetRange(Quantity);
+
+        if LogisticCorrectionLine.FindSet() then
+            repeat
+                LogisticCorrectionLine.TestField("Item No.");
+                LogisticCorrectionLine.TestField("Location Code");
+                LogisticCorrectionLine.TestField("Variant Code");
+                LogisticCorrectionLine.TestField("Unit of Measure Code");
+                LogisticCorrectionLine.TestField("Quantity");
+                LogisticCorrectionLine.TestField("Gen. Bus. Posting Group");
+                LogisticCorrectionLine.TestField("Reason Code");
+
+                if Location.Get(LogisticCorrectionLine."Location Code") then
+                    if Location."Bin Mandatory" then
+                        LogisticCorrectionLine.TestField("Bin Code");
+
+            until LogisticCorrectionLine.Next() = 0;
     end;
 
     [IntegrationEvent(false, false)]

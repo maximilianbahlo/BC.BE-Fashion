@@ -203,6 +203,13 @@ table 5407653 "BET FN Logistic Correction Hdr"
             Caption = 'Source No.';
             Editable = false;
         }
+        field(16; Status; Option)
+        {
+            Caption = 'Status';
+            Editable = false;
+            OptionCaption = 'Open,Released';
+            OptionMembers = Open,Released;
+        }
     }
 
     keys
