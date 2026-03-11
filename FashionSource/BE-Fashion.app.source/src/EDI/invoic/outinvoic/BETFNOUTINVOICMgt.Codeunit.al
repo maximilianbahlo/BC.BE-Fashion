@@ -1250,8 +1250,10 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         OUTINVOICLine_LT."Origin Country Code" := EDIMgt_LC.GetEDICountry(Item_LT."Country/Region of Origin Code");
         OUTINVOICLine_LT."Tariff Regulation Type" := '';
         OUTINVOICLine_LT."Discount Code" := '';
-        OUTINVOICLine_LT."Net Price" := CopyStr(EDIMgt_LC.ConvertInternalPrice(SalesInvoiceLine_PT."Unit Price"), 1, MaxStrLen(OUTINVOICLine_LT."Net Price"));
-        OUTINVOICLine_LT."Gross Price" := '';
+        if not SalesInvoiceHeader_PT."Prices Including VAT" then
+            OUTINVOICLine_LT."Net Price" := CopyStr(EDIMgt_LC.ConvertInternalPrice(SalesInvoiceLine_PT."Unit Price"), 1, MaxStrLen(OUTINVOICLine_LT."Net Price"))
+        else
+            OUTINVOICLine_LT."Gross Price" := CopyStr(EDIMgt_LC.ConvertInternalPrice(SalesInvoiceLine_PT."Unit Price"), 1, MaxStrLen(OUTINVOICLine_LT."Gross Price"));
         OUTINVOICLine_LT."Line Amount excl. Charge" := CopyStr(EDIMgt_LC.ConvertInternalPrice(SalesInvoiceLine_PT.Quantity * SalesInvoiceLine_PT."Unit Price"), 1, MaxStrLen(OUTINVOICLine_LT."Line Amount excl. Charge"));
         OUTINVOICLine_LT."Line Amount incl. Charge" := CopyStr(EDIMgt_LC.ConvertInternalPrice(SalesInvoiceLine_PT."Line Amount"), 1, MaxStrLen(OUTINVOICLine_LT."Line Amount incl. Charge"));
 
@@ -1735,8 +1737,10 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         OUTINVOICLine_LT."Origin Country Code" := EDIMgt_LC.GetEDICountry(Item_LT."Country/Region of Origin Code");
         OUTINVOICLine_LT."Tariff Regulation Type" := '';
         OUTINVOICLine_LT."Discount Code" := '';
-        OUTINVOICLine_LT."Net Price" := CopyStr(EDIMgt_LC.ConvertInternalPrice(SalesCreditMemoLine_PT."Unit Price"), 1, MaxStrLen(OUTINVOICLine_LT."Net Price"));
-        OUTINVOICLine_LT."Gross Price" := '';
+        if not SalesCrMemoHeader_PT."Prices Including VAT" then
+            OUTINVOICLine_LT."Net Price" := CopyStr(EDIMgt_LC.ConvertInternalPrice(SalesCreditMemoLine_PT."Unit Price"), 1, MaxStrLen(OUTINVOICLine_LT."Net Price"))
+        else
+            OUTINVOICLine_LT."Gross Price" := CopyStr(EDIMgt_LC.ConvertInternalPrice(SalesCreditMemoLine_PT."Unit Price"), 1, MaxStrLen(OUTINVOICLine_LT."Gross Price"));
         OUTINVOICLine_LT."Line Amount excl. Charge" := CopyStr(EDIMgt_LC.ConvertInternalPrice(SalesCreditMemoLine_PT.Quantity * SalesCreditMemoLine_PT."Unit Price"), 1, MaxStrLen(OUTINVOICLine_LT."Line Amount excl. Charge"));
         OUTINVOICLine_LT."Line Amount incl. Charge" := CopyStr(EDIMgt_LC.ConvertInternalPrice(SalesCreditMemoLine_PT."Line Amount"), 1, MaxStrLen(OUTINVOICLine_LT."Line Amount incl. Charge"));
 
