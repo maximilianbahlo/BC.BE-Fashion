@@ -768,6 +768,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
             //CreateWhseRcptHeader(SalesShipmentHeader, WarehouseReceiptHeader);
             CreateWhseRcptHeaderEx(ICInboxTransaction_PT, SalesShipmentHeader, WarehouseReceiptHeader);
             HandledICInboxTrans."BET FN Warehouse Receipt No" := WarehouseReceiptHeader."No.";
+            UpdateICInboxTransAfterCreateWarehouseReceipt(WarehouseReceiptHeader, ICInboxTransaction_PT);
             repeat
                 CreateWhseRcptLine(SalesShipmentLine, WarehouseReceiptHeader);
             until SalesShipmentLine.Next() = 0;
@@ -783,6 +784,21 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                 BETFNWarehousePostRcptEx.Run(WarehouseReceiptLine);
             end;
         end;
+    end;
+
+    /// <summary>
+    /// Updates the IC inbox transaction after a warehouse receipt has been created.
+    /// Sets the "BET FN Warehouse Receipt No" on the IC inbox transaction to the created warehouse receipt number.
+    /// </summary>
+    /// <param name="WarehouseReceiptHeader">Record "Warehouse Receipt Header" used to retrieve the warehouse receipt number.</param>
+    /// <param name="ICInboxTransaction">Record "IC Inbox Transaction" to update with the warehouse receipt number.</param>
+    procedure UpdateICInboxTransAfterCreateWarehouseReceipt(WarehouseReceiptHeader: Record "Warehouse Receipt Header"; ICInboxTransaction: Record "IC Inbox Transaction")
+    var
+        ICInboxTransactionTOModify: Record "IC Inbox Transaction";
+    begin
+        ICInboxTransactionTOModify := ICInboxTransaction;
+        ICInboxTransactionTOModify."BET FN Warehouse Receipt No" := WarehouseReceiptHeader."No.";
+        ICInboxTransactionTOModify.Modify();
     end;
 
     /// <summary>
