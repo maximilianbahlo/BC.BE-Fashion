@@ -14,6 +14,14 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             Editable = false;
             ToolTip = 'Specifies the Amount (LCY).';
         }
+        field(5079203; "BET FN Original Quantity"; Decimal)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Original Quantity';
+            ToolTip = 'Specifies the Original Quantity ordered on the sales line. Set on Release.';
+            DecimalPlaces = 0 : 5;
+            Editable = false;
+        }
         field(5079204; "BET FN Identification Nos Type"; Option)
         {
             DataClassification = CustomerContent;

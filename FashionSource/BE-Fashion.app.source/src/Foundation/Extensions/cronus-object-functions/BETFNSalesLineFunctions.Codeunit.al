@@ -1254,6 +1254,95 @@ codeunit 5079401 "BET FN Sales Line Functions"
     end;
 
     /// <summary>
+    /// FillOriginalQuantity.
+    /// </summary>
+    /// <param name="SalesLine">VAR Record "Sales Line".</param>
+    procedure FillOriginalQuantity(var SalesLine: Record "Sales Line")
+    var
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforeFillOriginalQuantity(SalesLine, IsHandled);
+        if IsHandled then
+            exit;
+
+        if SalesLine.Type <> SalesLine.Type::Item then
+            exit;
+
+        if SalesLine."BET FN Original Quantity" <> 0 then
+            exit;
+
+        if SalesLine."BET FN Original Quantity" = SalesLine.Quantity then
+            exit;
+
+        SalesLine.Validate("BET FN Original Quantity", SalesLine.Quantity);
+        SalesLine.Modify(true);
+    end;
+
+    /// <summary>
+    /// FillOriginalQuantityFromHeader.
+    /// </summary>
+    /// <param name="SalesHeader">VAR Record "Sales Header".</param>
+    /// <returns>Return value of type Integer.</returns>
+    procedure FillOriginalQuantityFromHeader(var SalesHeader: Record "Sales Header"): Integer
+    var
+        SalesLine: Record "Sales Line";
+        ConfirmManagement: Codeunit "Confirm Management";
+        UpdatedLines: Integer;
+        IsHandled: Boolean;
+        Confirmed: Boolean;
+        ConfirmFillOriginalQtyQst: Label 'Original Quantity will be filled for item lines. Previous value will be overwritten. Do you want to continue?';
+    begin
+        IsHandled := false;
+        OnBeforeFillOriginalQuantityFromHeader(SalesHeader, IsHandled);
+        if IsHandled then
+            exit;
+
+        Confirmed := true;
+        if GuiAllowed() then
+            Confirmed := ConfirmManagement.GetResponse(ConfirmFillOriginalQtyQst, false);
+        if not Confirmed then
+            exit;
+
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.SetRange(Type, SalesLine.Type::Item);
+
+        if SalesLine.FindSet(true) then
+            repeat
+                if SalesLine.Quantity <> SalesLine."BET FN Original Quantity" then begin
+                    SalesLine.Validate("BET FN Original Quantity", SalesLine.Quantity);
+                    SalesLine.Modify(true);
+                    UpdatedLines += 1;
+                end;
+            until SalesLine.Next() = 0;
+
+        exit(UpdatedLines);
+    end;
+
+    /// <summary>
+    /// FillOriginalQuantityOnRelease.
+    /// </summary>
+    /// <param name="SalesHeader">VAR Record "Sales Header".</param>
+    /// <param name="LinesWereModified">VAR Boolean.</param>
+    procedure FillOriginalQuantityOnRelease(var SalesHeader: Record "Sales Header"; var LinesWereModified: Boolean)
+    var
+        SalesLine: Record "Sales Line";
+        OriginalQuantityBefore: Decimal;
+    begin
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.SetRange(Type, SalesLine.Type::Item);
+        if SalesLine.FindSet(true) then
+            repeat
+                OriginalQuantityBefore := SalesLine."BET FN Original Quantity";
+                FillOriginalQuantity(SalesLine);
+                if SalesLine."BET FN Original Quantity" <> OriginalQuantityBefore then
+                    LinesWereModified := true;
+            until SalesLine.Next() = 0;
+    end;
+
+    /// <summary>
     /// BETFNCancelSelectedLines.
     /// </summary>
     /// <param name="SalesLine">VAR Record "Sales Line".</param>
@@ -1390,6 +1479,16 @@ codeunit 5079401 "BET FN Sales Line Functions"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeFindLastInvoicePrice_FN(var SalesLine: Record "Sales Line"; var IsHandled: Boolean; var Result: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFillOriginalQuantity(var SalesLine: Record "Sales Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFillOriginalQuantityFromHeader(var SalesHeader: Record "Sales Header"; var IsHandled: Boolean)
     begin
     end;
 

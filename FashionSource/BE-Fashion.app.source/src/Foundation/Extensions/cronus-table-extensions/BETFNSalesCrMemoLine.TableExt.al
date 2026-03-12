@@ -10,6 +10,7 @@ tableextension 5232708 "BET FN Sales Cr Memo Line" extends "Sales Cr.Memo Line"
 
     fields
     {
+        // Field no. 5079203 is used for "BET FN Original Quantity" on sales line.
         field(5079204; "BET FN Identification Nos Type"; Option)
         {
             DataClassification = CustomerContent;

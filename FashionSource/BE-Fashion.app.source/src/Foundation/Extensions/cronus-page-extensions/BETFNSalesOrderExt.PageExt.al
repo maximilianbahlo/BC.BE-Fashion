@@ -806,6 +806,24 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
 
         addafter(IncomingDocument)
         {
+            action("BET FN Fill Original Quantity")
+            {
+                ApplicationArea = All;
+                Caption = 'Fill Original Quantity';
+                ToolTip = 'Updates Original Quantity with Quantity for item lines and overwrites previous values.';
+                Image = UpdateDescription;
+
+                trigger OnAction()
+                var
+                    BETFNSalesLineFunctions: Codeunit "BET FN Sales Line Functions";
+                    UpdatedLines: Integer;
+                    OriginalQtyFilledMsg: Label '%1 sales lines updated.', Comment = '%1 is the number of lines that have been updated.';
+                begin
+
+                    UpdatedLines := BETFNSalesLineFunctions.FillOriginalQuantityFromHeader(Rec);
+                    Message(OriginalQtyFilledMsg, UpdatedLines);
+                end;
+            }
             action("BET FN Create &Keep In Stock Qties.")
             {
                 ApplicationArea = All;

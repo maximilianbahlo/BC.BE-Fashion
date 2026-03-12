@@ -46,6 +46,7 @@ codeunit 5407804 "BET FN C414ReleaseSalesDocEH"
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Sales Document", OnAfterReleaseSalesDoc, '', false, false)]
     local procedure OnAfterReleaseSalesDoc_FN(var SalesHeader: Record "Sales Header"; PreviewMode: Boolean; var LinesWereModified: Boolean)
     var
+        BETFNSalesLineFunctions: Codeunit "BET FN Sales Line Functions";
         CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
         EDIExportMgt_LC: Codeunit "BET FN EDI Export Mgt";
         BETFNICDSPurchaseMgt: Codeunit "BET FN ICDS Purchase Mgt.";
@@ -64,6 +65,9 @@ codeunit 5407804 "BET FN C414ReleaseSalesDocEH"
 
             // [ic-drop-shipping] Sync. Purchase Order with Sales Order
             BETFNICDSPurchaseMgt.SynchICDropShippingPurchase(SalesHeader);
+
+            // [cronus-object-functions] Fill original quantity before release.
+            BETFNSalesLineFunctions.FillOriginalQuantityOnRelease(SalesHeader, LinesWereModified);
         end;
 
         // [cronus-object-functions] Status auf Sales Lines setzen.

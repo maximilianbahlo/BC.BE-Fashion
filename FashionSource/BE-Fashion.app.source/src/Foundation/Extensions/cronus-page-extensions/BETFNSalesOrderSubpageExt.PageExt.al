@@ -127,6 +127,11 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
                 Editable = not UseCancelEntries;
                 Enabled = not UseCancelEntries;
             }
+            field("BET FN Original Quantity"; Rec."BET FN Original Quantity")
+            {
+                ApplicationArea = All;
+                Visible = false;
+            }
             field("BET FN Cancel Reason Code"; Rec."BET FN Cancel Reason Code")
             {
                 ApplicationArea = All;

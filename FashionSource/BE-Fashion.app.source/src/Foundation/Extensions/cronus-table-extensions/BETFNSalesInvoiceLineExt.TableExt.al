@@ -11,6 +11,7 @@ tableextension 5232706 "BET FN Sales Invoice Line Ext" extends "Sales Invoice Li
 
     fields
     {
+        // Field no. 5079203 is used for "BET FN Original Quantity" on sales line.
         field(5079204; "BET FN Identification Nos Type"; Option)
         {
             DataClassification = CustomerContent;

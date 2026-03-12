@@ -391,6 +391,7 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
         SalesLine."BET FN Canceled Amount" := 0;
         SalesLine."BET FN Quantity To Package" := 0;
         SalesLine."BET FN Quantity To Pkg Base" := 0;
+        SalesLine."BET FN Original Quantity" := 0;
 
         // [distribution]
         SalesLine."BET FN Block Order Quantity" := 0;

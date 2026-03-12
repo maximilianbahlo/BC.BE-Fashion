@@ -1312,6 +1312,7 @@ table 5079291 "BET FN Distribution Hdr Sale"
                     BlockOrderLine_LT.SetRange("BET FN Lot Code", SizeCode_P);
             end;
             BlockOrderLine_LT.Find('-');
+            SalesLineFunctions_LC.FillOriginalQuantity(BlockOrderLine_LT);
 
             // Abtragen der Blockmengen
             SourceBlockOrderLine_LT := BlockOrderLine_LT;
