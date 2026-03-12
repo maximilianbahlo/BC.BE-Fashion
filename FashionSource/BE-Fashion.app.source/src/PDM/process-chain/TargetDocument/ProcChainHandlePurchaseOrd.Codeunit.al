@@ -115,6 +115,7 @@ codeunit 5138688 "Proc Chain Handle Purchase Ord" implements "IProc Chain Handle
             PurchaseHeader.Validate("Buy-from Vendor No.", ProcessChainLn.Receiver);
             PurchaseHeader.Validate("Order Date", WorkDate());
             PurchaseHeader.Validate("Posting Date", WorkDate());
+            PurchaseHeader.Validate("Expected Receipt Date", WorkDate());
 
             OnBeforeModifyTargetPurchaseOrd(PurchaseHeader, ProcessChainLn);
 

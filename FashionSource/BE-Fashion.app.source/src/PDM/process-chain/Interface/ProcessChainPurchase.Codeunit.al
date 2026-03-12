@@ -108,6 +108,8 @@ codeunit 5407551 "Process Chain Purchase" implements "I Process Chain"
         if not PurchaseHeader.Get(ProcessChainHdr."Source Subtype", ProcessChainHdr."Source No.") then
             exit;
 
+        ProcessChainLn.Validate(Receiver, PurchaseHeader."Buy-from Vendor No.");
+
         PurchaseLine.Reset();
         PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
         PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");

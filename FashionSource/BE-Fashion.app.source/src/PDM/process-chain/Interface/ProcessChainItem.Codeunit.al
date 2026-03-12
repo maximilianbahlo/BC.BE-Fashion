@@ -150,12 +150,17 @@ codeunit 5407542 "Process Chain Item" implements "I Process Chain"
     end;
 
     procedure SetItemNoForProcessChainLn(ProcessChainHdr: Record "Process Chain Hdr"; var ProcessChainLn: Record "Process Chain Ln")
+    var
+        Item: Record Item;
     begin
         if ProcessChainLn."Receiver Type" = ProcessChainLn."Receiver Type"::" " then
             exit;
 
         // For Item source, return the Item No. from Source No.
         ProcessChainLn."Item No." := ProcessChainHdr."Source No.";
+
+        if Item.Get(ProcessChainHdr."Source No.") then
+            ProcessChainLn.Validate("Receiver", Item."Vendor No.");
     end;
 
     #region helpers

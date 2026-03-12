@@ -110,7 +110,7 @@ codeunit 5232604 "Proc Chain Handle Sales Order" implements "IProc Chain Handle 
             SalesHeader.Validate("Sell-to Customer No.", ProcessChainLn.Receiver);
             SalesHeader.Validate("Order Date", WorkDate());
             SalesHeader.Validate("Posting Date", WorkDate());
-            //!!SalesHeader.Validate("Shipment Date", SourceDate_P);
+            SalesHeader.Validate("Shipment Date", WorkDate());
 
             OnBeforeModifyTargetSalesOrd(SalesHeader, ProcessChainLn);
 

@@ -104,7 +104,8 @@ codeunit 5138657 "Process Chain Ln Mgt"
                         ProcessChainLn.Insert();
 
                         ProcessChainFacade.SetItemNoForProcessChainLn(ProcessChainHdr, ProcessChainLn);
-                        if ProcessChainLn."Item No." <> '' then
+
+                        if (ProcessChainLn."Item No." <> '') or (ProcessChainLn.Receiver <> '') then
                             ProcessChainLn.Modify();
                     until ProcessChainTemplLn.Next() = 0;
             until ProcessChainHdrTpAs.Next() = 0;
