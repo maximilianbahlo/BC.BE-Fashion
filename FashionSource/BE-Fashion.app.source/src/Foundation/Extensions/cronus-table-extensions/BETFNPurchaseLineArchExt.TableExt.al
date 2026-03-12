@@ -23,6 +23,14 @@ tableextension 5232572 "BET FN Purchase Line Arch Ext" extends "Purchase Line Ar
             Caption = 'Amount (LCY)';
             Editable = false;
         }
+        field(5079203; "BET FN Original Quantity"; Decimal)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Original Quantity';
+            ToolTip = 'Specifies the Original Quantity ordered on the purchase line.';
+            DecimalPlaces = 0 : 5;
+            Editable = false;
+        }
         field(5079204; "BET FN Identification Nos Type"; Option)
         {
             DataClassification = CustomerContent;

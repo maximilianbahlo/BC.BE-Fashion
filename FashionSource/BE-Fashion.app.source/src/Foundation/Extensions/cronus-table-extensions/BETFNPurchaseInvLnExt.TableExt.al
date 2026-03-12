@@ -29,6 +29,7 @@ tableextension 5232565 "BET FN Purchase Inv Ln Ext" extends "Purch. Inv. Line"
             Caption = 'Receipt Line No.';
             Editable = false;
         }
+        // Field no. 5079203 is used for "BET FN Original Quantity" on purchase line.
         field(5079204; "BET FN Identification Nos Type"; Option)
         {
             DataClassification = CustomerContent;

@@ -854,6 +854,25 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                     Page.RunModal(Page::"BET FN Item Distribution List", BETFNDistributionHeader)
                 end;
             }
+
+            action("BET FN Fill Original Quantity")
+            {
+                ApplicationArea = All;
+                Caption = 'Fill Original Quantity';
+                ToolTip = 'Updates Original Quantity with Quantity for item lines and overwrites previous values.';
+                Image = UpdateDescription;
+
+                trigger OnAction()
+                var
+                    BETFNPurchaseLineFunctions: Codeunit "BET FN Purchase Line Functions";
+                    UpdatedLines: Integer;
+                    OriginalQtyFilledMsg: Label '%1 purchase lines updated.', Comment = '%1 is the number of lines that have been updated.';
+                begin
+
+                    UpdatedLines := BETFNPurchaseLineFunctions.FillOriginalQuantityFromHeader(Rec);
+                    Message(OriginalQtyFilledMsg, UpdatedLines);
+                end;
+            }
         }
         addlast("O&rder")
         {

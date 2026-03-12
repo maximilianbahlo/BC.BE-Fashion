@@ -36,6 +36,7 @@ codeunit 5407843 "BET FN C415ReleasePurchDocEH"
     var
         CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
         EdiExportMgt_LC: Codeunit "BET FN EDI Export Mgt";
+        BETFNPurchaseLineFunctions: Codeunit "BET FN Purchase Line Functions";
         ReleasePurchDocumentFcts_LC: Codeunit "BET FN Release Purch Doc Funcs";
     begin
         OnAfterOnBeforeReleasePurchaseDoc(PurchaseHeader, PreviewMode, LinesWereModified);
@@ -46,6 +47,9 @@ codeunit 5407843 "BET FN C415ReleasePurchDocEH"
 
             // [edi] Als EDI senden.
             EdiExportMgt_LC.SendPurchHeaderAsEDI(PurchaseHeader);
+
+            // [cronus-object-functions] Fill original quantity before release.
+            BETFNPurchaseLineFunctions.FillOriginalQuantityOnRelease(PurchaseHeader, LinesWereModified);
         end;
 
         // [cronus-object-functions] Status auf Purchase Lines setzen.

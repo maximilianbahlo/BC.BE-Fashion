@@ -337,12 +337,15 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
     /// <param name="QtyToSplit">Split quantity to distribute; set to 0 after full transfer or reduced by the transferred quantity.</param>
     local procedure HandleDeductionSrcPurchLineQty(PurchaseOrderSptHdr: Record "BET FN Purchase Order Spt Hdr"; var DstPurchaseLine: Record "Purchase Line"; var SrcPurchaseLine: Record "Purchase Line"; DirectUnitCost: Decimal; GrossSalesPrice: Decimal; var QtyToSplit: Decimal)
     var
+        BETFNPurchaseLineFunctions: Codeunit "BET FN Purchase Line Functions";
         IsHandled: Boolean;
     begin
         OnBeforeHandleDeductionSrcPurchLineQty(PurchaseOrderSptHdr, DstPurchaseLine, SrcPurchaseLine, DirectUnitCost, GrossSalesPrice, QtyToSplit, IsHandled);
         if IsHandled then
             exit;
 
+        BETFNPurchaseLineFunctions.FillOriginalQuantity(SrcPurchaseLine);
+        
         if SrcPurchaseLine.Quantity >= QtyToSplit then begin
             DstPurchaseLine.Validate(Quantity, QtyToSplit);
 

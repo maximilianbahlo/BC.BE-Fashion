@@ -268,6 +268,7 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
         PurchLine_PT."BET FN Quantity Canceled" := 0;
         PurchLine_PT."BET FN Canceled Amount LCY" := 0;
         PurchLine_PT."BET FN Canceled Amount" := 0;
+        PurchLine_PT."BET FN Original Quantity" := 0;
 
         // [commission]
         //PurchLine_PT."Agent No." := '';

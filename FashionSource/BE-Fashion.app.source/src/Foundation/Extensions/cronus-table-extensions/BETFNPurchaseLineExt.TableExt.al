@@ -14,6 +14,14 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             ToolTip = 'Specifies the Amount (LCY).';
             Editable = false;
         }
+        field(5079203; "BET FN Original Quantity"; Decimal)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Original Quantity';
+            ToolTip = 'Specifies the Original Quantity ordered on the purchase line. Set on Release or Split Order';
+            DecimalPlaces = 0 : 5;
+            Editable = false;
+        }
         field(5079204; "BET FN Identification Nos Type"; Option)
         {
             DataClassification = CustomerContent;

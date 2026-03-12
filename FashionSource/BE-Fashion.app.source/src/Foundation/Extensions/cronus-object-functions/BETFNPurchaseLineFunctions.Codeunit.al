@@ -924,6 +924,95 @@ codeunit 5079403 "BET FN Purchase Line Functions"
     end;
 
     /// <summary>
+    /// FillOriginalQuantity.
+    /// </summary>
+    /// <param name="PurchaseLine">VAR Record "Purchase Line".</param>
+    procedure FillOriginalQuantity(var PurchaseLine: Record "Purchase Line")
+    var
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforeFillOriginalQuantity(PurchaseLine, IsHandled);
+        if IsHandled then
+            exit;
+
+        if PurchaseLine.Type <> PurchaseLine.Type::Item then
+            exit;
+
+        if PurchaseLine."BET FN Original Quantity" <> 0 then
+            exit;
+
+        if PurchaseLine."BET FN Original Quantity" = PurchaseLine.Quantity then
+            exit;
+
+        PurchaseLine.Validate("BET FN Original Quantity", PurchaseLine.Quantity);
+        PurchaseLine.Modify(true);
+    end;
+
+    /// <summary>
+    /// FillOriginalQuantityFromHeader.
+    /// </summary>
+    /// <param name="PurchaseHeader">VAR Record "Purchase Header".</param>
+    /// <returns>Return value of type Integer.</returns>
+    procedure FillOriginalQuantityFromHeader(var PurchaseHeader: Record "Purchase Header"): Integer
+    var
+        PurchaseLine: Record "Purchase Line";
+        ConfirmManagement: Codeunit "Confirm Management";
+        UpdatedLines: Integer;
+        IsHandled: Boolean;
+        Confirmed: Boolean;
+        ConfirmFillOriginalQtyQst: Label 'Original Quantity will be filled for item lines. Previous value will be overwritten. Do you want to continue?';
+    begin
+        IsHandled := false;
+        OnBeforeFillOriginalQuantityFromHeader(PurchaseHeader, IsHandled);
+        if IsHandled then
+            exit;
+
+        Confirmed := true;
+        if GuiAllowed() then
+            Confirmed := ConfirmManagement.GetResponse(ConfirmFillOriginalQtyQst, false);
+        if not Confirmed then
+            exit;
+
+        PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+        PurchaseLine.SetRange(Type, PurchaseLine.Type::Item);
+
+        if PurchaseLine.FindSet(true) then
+            repeat
+                if PurchaseLine.Quantity <> PurchaseLine."BET FN Original Quantity" then begin
+                    PurchaseLine.Validate("BET FN Original Quantity", PurchaseLine.Quantity);
+                    PurchaseLine.Modify(true);
+                    UpdatedLines += 1;
+                end;
+            until PurchaseLine.Next() = 0;
+
+        exit(UpdatedLines);
+    end;
+
+    /// <summary>
+    /// FillOriginalQuantityOnRelease.
+    /// </summary>
+    /// <param name="PurchaseHeader">VAR Record "Purchase Header".</param>
+    /// <param name="LinesWereModified">VAR Boolean.</param>
+    procedure FillOriginalQuantityOnRelease(var PurchaseHeader: Record "Purchase Header"; var LinesWereModified: Boolean)
+    var
+        PurchaseLine: Record "Purchase Line";
+        OriginalQuantityBefore: Decimal;
+    begin
+        PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+        PurchaseLine.SetRange(Type, PurchaseLine.Type::Item);
+        if PurchaseLine.FindSet(true) then
+            repeat
+                OriginalQuantityBefore := PurchaseLine."BET FN Original Quantity";
+                FillOriginalQuantity(PurchaseLine);
+                if PurchaseLine."BET FN Original Quantity" <> OriginalQuantityBefore then
+                    LinesWereModified := true;
+            until PurchaseLine.Next() = 0;
+    end;
+
+    /// <summary>
     /// SetQtyToOneForGLAccAndRessource.
     /// </summary>
     /// <param name="PurchaseLine_PT">VAR Record "Purchase Line".</param>
@@ -1863,6 +1952,8 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         end;
     end;
 
+
+
     [Obsolete('#34214 Pending removal - Combined InitRecord_FN + InitHeaderDefaults_FN')]
     [IntegrationEvent(false, false)]
     local procedure OnAfterInitRecord_FN(var PurchaseLine_PT: Record "Purchase Line"; PurchHeader_PT: Record "Purchase Header")
@@ -1901,6 +1992,16 @@ codeunit 5079403 "BET FN Purchase Line Functions"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeGetPurchHeader(var PurchaseLine_PT: Record "Purchase Line"; var PurchHeader_PT: Record "Purchase Header"; var Currency: Record Currency; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFillOriginalQuantity(var PurchaseLine: Record "Purchase Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFillOriginalQuantityFromHeader(var PurchaseHeader: Record "Purchase Header"; var IsHandled: Boolean)
     begin
     end;
 

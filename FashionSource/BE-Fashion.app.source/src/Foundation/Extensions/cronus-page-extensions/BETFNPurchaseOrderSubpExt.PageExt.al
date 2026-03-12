@@ -333,6 +333,11 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
                 Enabled = UseCancelEntries;
                 BlankZero = true;
             }
+            field("BET FN Original Quantity"; Rec."BET FN Original Quantity")
+            {
+                ApplicationArea = All;
+                Visible = false;
+            }
         }
 
 
