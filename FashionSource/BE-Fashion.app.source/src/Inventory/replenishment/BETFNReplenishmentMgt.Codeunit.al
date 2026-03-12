@@ -516,7 +516,10 @@ codeunit 5079327 "BET FN Replenishment Mgt"
             ReplenishmentLineBuffer_PT.Size := ItemVariant_LT."BET FN Size";
             ReplenishmentLineBuffer_PT.Colour := ItemVariant_LT."BET FN Colour";
             ReplenishmentLineBuffer_PT."Item Description" := Item_LT.Description;
-            ReplenishmentLineBuffer_PT."NOS Order Limit Quantity" := Item_LT."BET FN NOS Order Limit Qty";
+            if ItemVariant_LT."BET FN NOS Order Limit Qty" <> 0 then
+                ReplenishmentLineBuffer_PT."NOS Order Limit Quantity" := ItemVariant_LT."BET FN NOS Order Limit Qty"
+            else
+                ReplenishmentLineBuffer_PT."NOS Order Limit Quantity" := Item_LT."BET FN NOS Order Limit Qty";
             ReplenishmentLineBuffer_PT."NOS Pick Quantity" := Item_LT."BET FN NOS Pick Quantity";
             ReplenishmentLineBuffer_PT."Location Code" := Location_P;
             ReplenishmentLineBuffer_PT."Variant Code" := VariantCode_P;

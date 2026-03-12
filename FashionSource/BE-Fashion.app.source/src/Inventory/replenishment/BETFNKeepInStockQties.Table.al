@@ -97,6 +97,15 @@ table 5079395 "BET FN Keep In Stock Qties"
             DecimalPlaces = 0 : 3;
             ToolTip = 'Specifies the Keep in Stock Quantity.';
         }
+        field(51; "Min. Keep in Stock Qty."; Decimal)
+        {
+            AllowInCustomizations = AsReadOnly;
+            BlankZero = true;
+            Caption = 'Minimum Keep in Stock Quantity';
+            MinValue = 0;
+            DecimalPlaces = 0 : 3;
+            ToolTip = 'Specifies the minimum inventory for this SKU. If the inventory is less than this minimum quantity, the replenishment to refill up to the "Keep In Stock Quantity" will be triggered.';
+        }
         field(59; "Unit of Measure"; Code[10])
         {
             Caption = 'Unit of Measure';
@@ -149,11 +158,15 @@ table 5079395 "BET FN Keep In Stock Qties"
         if Item."BET FN Ident Nos Type Enum" <> Item."BET FN Ident Nos Type Enum"::Default then begin
             if "Variant Code" = '' then
                 Error(FieldMustBeFilledErr, Rec.FieldCaption("Variant Code"));
+            if Item."BET FN NOS Order Limit Qty" <> 0 then
+                "Min. Keep in Stock Qty." := Item."BET FN NOS Order Limit Qty";
 
             if ItemVariant.Get("Item No.", "Variant Code") then begin
                 Colour := ItemVariant."BET FN Colour";
                 Size := ItemVariant."BET FN Size";
                 "Size Run" := ItemVariant."BET FN Size Run";
+                if ItemVariant."BET FN NOS Order Limit Qty" <> 0 then
+                    "Min. Keep in Stock Qty." := ItemVariant."BET FN NOS Order Limit Qty";
             end;
         end;
 

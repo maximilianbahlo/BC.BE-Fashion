@@ -191,6 +191,16 @@ tableextension 5407865 "BET FN Item Variant Ext" extends "Item Variant"
             ToolTip = 'Specifies whether the description was changed manually and was not synced from the item.';
         }
         #endregion [item-desc-sync]
+        field(5079200; "BET FN NOS Order Limit Qty"; Decimal)
+        {
+            AllowInCustomizations = AsReadWrite;
+            DataClassification = CustomerContent;
+            BlankZero = true;
+            Caption = 'NOS Minimum Quantity';
+            MinValue = 0;
+            DecimalPlaces = 0 : 3;
+            ToolTip = 'Specifies the minimum quantity that must be calculated as a replenishment quantity in order for a line to be created as a replenishment order proposal.';
+        }
     }
     keys
     {

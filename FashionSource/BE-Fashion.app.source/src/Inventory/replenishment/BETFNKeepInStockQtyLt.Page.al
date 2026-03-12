@@ -52,6 +52,9 @@ page 5079366 "BET FN Keep In Stock Qty Lt"
                 field("Keep in Stock Quantity"; Rec."Keep in Stock Quantity")
                 {
                 }
+                field("Min. Keep in Stock Qty."; Rec."Min. Keep in Stock Qty.")
+                {
+                }
             }
         }
     }

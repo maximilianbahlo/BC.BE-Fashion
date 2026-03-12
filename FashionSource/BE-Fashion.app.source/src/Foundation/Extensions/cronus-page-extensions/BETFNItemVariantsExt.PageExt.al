@@ -73,6 +73,13 @@ pageextension 5079250 "BET FN Item Variants Ext" extends "Item Variants"
                 Visible = false;
             }
         }
+        addafter("BET FN Inventory")
+        {
+            field("BET FN NOS Order Limit Qty"; Rec."BET FN NOS Order Limit Qty")
+            {
+                ApplicationArea = All;
+            }
+        }
     }
     actions
     {
