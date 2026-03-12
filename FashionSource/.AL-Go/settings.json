@@ -44,6 +44,6 @@
     "BETFN"
   ],
   "failOn": "warning",
-  "repoVersion": "27.4",
+  "repoVersion": "27.5",
   "artifact": "//*//latest"
 }

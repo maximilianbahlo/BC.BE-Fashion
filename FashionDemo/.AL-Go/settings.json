@@ -42,5 +42,5 @@
   ],
   "failOn": "warning",
   "repoVersion": "27.0",
-  "artifact": "//27.4//latest"
+  "artifact": "//27.5//latest"
 }

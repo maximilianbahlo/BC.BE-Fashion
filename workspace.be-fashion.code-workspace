@@ -121,8 +121,8 @@
 			{
 				"type": "al",
 				"request": "launch",
-				"name": "Cronus27-4",
-				"server": "https://Cronus27-4",
+				"name": "Cronus27-5",
+				"server": "https://Cronus27-5",
 				"port": 7049,
 				"serverInstance": "BC",
 				"authentication": "Windows",
