@@ -345,8 +345,8 @@ page 5407509 "BET FN Scanpage Control Scng"
                 Image = Shipment;
                 action("1 Choose Package manually")
                 {
-                    Caption = '1 Choose Package manually';
-                    ToolTip = '1 Choose Package manually';
+                    Caption = 'Choose Package manually';
+                    ToolTip = 'Enables the page to scan an existing package to further process it.';
                     Image = CopyItem;
 
                     trigger OnAction()
@@ -356,8 +356,8 @@ page 5407509 "BET FN Scanpage Control Scng"
                 }
                 action("2 &Retoure Scanning")
                 {
-                    Caption = '2 Returns Scan';
-                    ToolTip = '2 Returns Scan';
+                    Caption = 'Unpack Package';
+                    ToolTip = 'Opens a new scanpage to unpack items from a package.';
                     Image = UntrackedQuantity;
 
                     trigger OnAction()
@@ -377,8 +377,8 @@ page 5407509 "BET FN Scanpage Control Scng"
                 }
                 action("3 Delete Package")
                 {
-                    Caption = '3 Delete Package';
-                    ToolTip = '3 Delete Package';
+                    Caption = 'Delete Package';
+                    ToolTip = 'Deletes the selected package.';
                     Image = Delete;
 
                     trigger OnAction()
@@ -393,8 +393,8 @@ page 5407509 "BET FN Scanpage Control Scng"
                 }
                 action("4 Open Whse. Shipment for posting")
                 {
-                    Caption = '4 Open Whse. Shipment for posting';
-                    ToolTip = '4 Open Whse. Shipment for posting';
+                    Caption = 'Open Whse. Shipment for posting';
+                    ToolTip = 'Opens the warehouse shipment only if it is ready for posting.';
                     Enabled = false;
                     Image = PostedShipment;
                     Visible = false;
@@ -406,8 +406,8 @@ page 5407509 "BET FN Scanpage Control Scng"
                 }
                 action("5 P&ost Shipment")
                 {
-                    Caption = '5 Post Shipment';
-                    ToolTip = '5 Post Shipment';
+                    Caption = 'Post and Print';
+                    ToolTip = 'Posts the shipment and prints the necessary documents.';
                     Ellipsis = true;
                     Image = PostPrint;
                     ShortcutKey = 'F9';
@@ -419,8 +419,8 @@ page 5407509 "BET FN Scanpage Control Scng"
                 }
                 action(CreatePackage_N)
                 {
-                    Caption = '80 Create Package manual';
-                    ToolTip = '80 Create Package manual';
+                    Caption = 'Create Package manually';
+                    ToolTip = 'Opens a new scanpage to create a package by scanning a warehouse shipment.';
                     Image = NewItem;
 
                     trigger OnAction()
@@ -442,8 +442,8 @@ page 5407509 "BET FN Scanpage Control Scng"
                 }
                 action(PackageWeighing_N)
                 {
-                    Caption = '80 Weighing Package';
-                    ToolTip = '80 Weighing Package';
+                    Caption = 'Weighting Package';
+                    ToolTip = 'Opens a new page to enter the weight of the package.';
                     Image = Balance;
 
                     trigger OnAction()
@@ -454,8 +454,8 @@ page 5407509 "BET FN Scanpage Control Scng"
                 }
                 action(PackageTracking_N)
                 {
-                    Caption = '85 Scan Tracking';
-                    ToolTip = '85 Scan Tracking';
+                    Caption = 'Scan Tracking';
+                    ToolTip = 'Opens a new page to scan tracking information for the package.';
                     Image = Track;
 
                     trigger OnAction()
@@ -466,8 +466,8 @@ page 5407509 "BET FN Scanpage Control Scng"
                 }
                 action("90 Package modify package type")
                 {
-                    Caption = '90 Package modify package type';
-                    ToolTip = '90 Package modify package type';
+                    Caption = 'Modify Package Type';
+                    ToolTip = 'Opens a list of available package types to select from and assign to the package.';
                     Ellipsis = true;
                     Image = UpdateDescription;
                     ShortcutKey = 'F9';
@@ -479,25 +479,14 @@ page 5407509 "BET FN Scanpage Control Scng"
                 }
                 action("95 Update Quantity Factor")
                 {
-                    Caption = '95 Update Quantity Factor';
-                    ToolTip = '95 Update Quantity Factor';
+                    Caption = 'Modify Quantity Factor';
+                    ToolTip = 'Enables the page to update the quantity factor for the scanned items, which is used to assign the items to the correct package.';
                     Image = UpdateDescription;
 
                     trigger OnAction()
                     begin
                         this.MultiplierIsEditable_G := true;
                         this.InputIsEditable_G := false;
-                    end;
-                }
-                action("96 Open Whse. Shipment")
-                {
-                    Caption = '96 Open Whse. Shipment';
-                    ToolTip = '96 Open Whse. Shipment';
-                    Image = PostedShipment;
-
-                    trigger OnAction()
-                    begin
-                        this.OpenShipment();
                     end;
                 }
             }
@@ -510,8 +499,8 @@ page 5407509 "BET FN Scanpage Control Scng"
                 Image = Shipment;
                 action(PStatistic_N)
                 {
-                    Caption = 'Pack. Statistic';
-                    ToolTip = 'Pack. Statistic';
+                    Caption = 'Package Statistic';
+                    ToolTip = 'Opens a page to view general package statistics.';
                     Image = Statistics;
 
                     trigger OnAction()
@@ -525,7 +514,7 @@ page 5407509 "BET FN Scanpage Control Scng"
                 action("Package Statistic &Details")
                 {
                     Caption = 'Package Statistic Details';
-                    ToolTip = 'Package Statistic Details';
+                    ToolTip = 'Opens a page to view detailed package statistics like the packaged items.';
                     Image = Statistics;
                     ShortcutKey = 'F6';
 
@@ -540,8 +529,8 @@ page 5407509 "BET FN Scanpage Control Scng"
                 }
                 action(Statistic_N)
                 {
-                    Caption = 'WS Statistic';
-                    ToolTip = 'WS Statistic';
+                    Caption = 'Whse. Shipment Statistic';
+                    ToolTip = 'Opens a page to view general statistics of the assigned warehouse shipment.';
                     Image = Statistics;
 
                     trigger OnAction()
@@ -554,8 +543,8 @@ page 5407509 "BET FN Scanpage Control Scng"
                 }
                 action("&WS Statistic Details")
                 {
-                    Caption = 'WS Statistic Details';
-                    ToolTip = 'WS Statistic Details';
+                    Caption = 'Whse. Shipment Statistic Details';
+                    ToolTip = 'Opens a page to view detailed statistics of the assigned warehouse shipment like the shipped items.';
                     Image = Statistics;
                     ShortcutKey = 'F7';
 
@@ -574,12 +563,24 @@ page 5407509 "BET FN Scanpage Control Scng"
             action("BET FN Value Added Service")
             {
                 Caption = 'Value Added Services';
-                ToolTip = 'Value Added Services';
+                ToolTip = 'Opens a page to show the value added services for the shipment and the items.';
                 Image = ServiceAccessories;
 
                 trigger OnAction()
                 begin
                     this.GetValueAddedServices(0);
+                end;
+            }
+
+            action("96 Open Whse. Shipment")
+            {
+                Caption = 'Warehouse Shipment';
+                ToolTip = 'Opens the warehouse shipment document related to the current package.';
+                Image = PostedShipment;
+
+                trigger OnAction()
+                begin
+                    this.OpenShipment();
                 end;
             }
         }
@@ -592,26 +593,23 @@ page 5407509 "BET FN Scanpage Control Scng"
                 actionref("1 Choose Package manually_Promoted"; "1 Choose Package manually")
                 {
                 }
-                actionref("2 &Retoure Scanning_Promoted"; "2 &Retoure Scanning")
+                actionref("5 P&ost Shipment_Promoted"; "5 P&ost Shipment")
                 {
                 }
-                actionref("3 Delete Package_Promoted"; "3 Delete Package")
+                actionref("96 Open Whse. Shipment_Promoted"; "96 Open Whse. Shipment")
                 {
                 }
                 actionref("4 Open Whse. Shipment for posting_Promoted"; "4 Open Whse. Shipment for posting")
                 {
                 }
-                actionref("5 P&ost Shipment_Promoted"; "5 P&ost Shipment")
-                {
-                }
-                actionref("90 Package modify package type_Promoted"; "90 Package modify package type")
-                {
-                }
+#pragma warning disable AL0432
                 actionref("95 Update Quantity Factor_Promoted"; "95 Update Quantity Factor")
+#pragma warning restore AL0432
                 {
-                }
-                actionref("96 Open Whse. Shipment_Promoted"; "96 Open Whse. Shipment")
-                {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#42565. Pending removal - Warehouse Shipment Scanpage Rework (will be removed in version 27.6)';
+                    ObsoleteTag = '27.4';
+                    Visible = false;
                 }
             }
             group(Category_Report)
@@ -635,6 +633,15 @@ page 5407509 "BET FN Scanpage Control Scng"
             {
                 Caption = 'Package', Comment = 'Generated from the PromotedActionCategories property index 3.';
 
+                actionref("2 &Retoure Scanning_Promoted"; "2 &Retoure Scanning")
+                {
+                }
+                actionref("3 Delete Package_Promoted"; "3 Delete Package")
+                {
+                }
+                actionref("90 Package modify package type_Promoted"; "90 Package modify package type")
+                {
+                }
                 actionref(CreatePackage_N_Promoted; CreatePackage_N)
                 {
                 }
