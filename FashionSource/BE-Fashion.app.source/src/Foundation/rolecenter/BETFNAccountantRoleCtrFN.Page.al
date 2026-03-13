@@ -15,21 +15,28 @@ page 5232604 "BET FN Accountant Role Ctr FN"
         {
             group(Control1900724808)
             {
+                ObsoleteState = Pending;
+                ObsoleteReason = '#48254 Pending removal - Legacy placeholder group no longer used in this role center (will be removed in 30.5)';
+                ObsoleteTag = '27.5';
+                Visible = false;
                 ShowCaption = false;
-                part(Control1905946108; "BET FN Accountant Activs FN")
-                {
-                }
-                systempart(Control1901420308; Outlook)
-                {
-                }
-                systempart(Control1901377608; MyNotes)
-                {
-                }
             }
             group(Control1900724708)
             {
+                ObsoleteState = Pending;
+                ObsoleteReason = '#48254 Pending removal - Legacy placeholder group no longer used in this role center (will be removed in 30.5)';
+                ObsoleteTag = '27.5';
                 ShowCaption = false;
                 Visible = false;
+            }
+            part(Control1905946108; "BET FN Accountant Activs FN")
+            {
+            }
+            systempart(Control1901420308; Outlook)
+            {
+            }
+            systempart(Control1901377608; MyNotes)
+            {
             }
             part(Control1907692008; "My Customers")
             {

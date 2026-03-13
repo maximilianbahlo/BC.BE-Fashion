@@ -15,16 +15,20 @@ page 5232606 "BET FN Bus Mgr Role Ctr FN"
         {
             group(Control1900724808)
             {
+                ObsoleteState = Pending;
+                ObsoleteReason = '#48254 Pending removal - Legacy Role Center container no longer used; functionality has been replaced and this control will be removed in version 30.5.';
+                ObsoleteTag = '27.5';
+                Visible = false;
                 ShowCaption = false;
-                part(Control1901157908; "BET FN Business Manager Activs")
-                {
-                }
-                systempart(Control1901420308; Outlook)
-                {
-                }
-                systempart(Control1901377608; MyNotes)
-                {
-                }
+            }
+            part(Control1901157908; "BET FN Business Manager Activs")
+            {
+            }
+            systempart(Control1901420308; Outlook)
+            {
+            }
+            systempart(Control1901377608; MyNotes)
+            {
             }
         }
     }

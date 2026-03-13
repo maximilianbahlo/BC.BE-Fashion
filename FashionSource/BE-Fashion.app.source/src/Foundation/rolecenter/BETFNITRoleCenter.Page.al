@@ -25,29 +25,32 @@ page 5407550 "BET FN IT Role Center"
         {
             group(Control5079208)
             {
+                ObsoleteState = Pending;
+                ObsoleteReason = '#48254 Pending removal - Legacy role center group replaced by ""BET FN IT Activities"" and scheduled for removal in version 30.5.';
+                ObsoleteTag = '27.5';
+                Visible = false;
                 ShowCaption = false;
-                part(Control5079207; "BET FN IT Activities")
-                {
-                }
-                // part(Control5079200; "Master Data Activities")
-                // {
-                //    ApplicationArea = All;
-                // }
-                systempart(Control5079206; MyNotes)
-                {
-                }
-                systempart(Control5079205; Outlook)
-                {
-                    Enabled = false;
-                    Visible = false;
-                }
             }
             group(Control5079204)
             {
+                ObsoleteState = Pending;
+                ObsoleteReason = '#48254 Pending removal - Legacy role center group replaced by ""BET FN IT Activities"" and scheduled for removal in version 30.5.';
+                ObsoleteTag = '27.5';
                 ShowCaption = false;
                 Visible = false;
             }
 
+            part(Control5079207; "BET FN IT Activities")
+            {
+            }
+            systempart(Control5079206; MyNotes)
+            {
+            }
+            systempart(Control5079205; Outlook)
+            {
+                Enabled = false;
+                Visible = false;
+            }
             part(Aufgabewarteschlangenposten; "My Job Queue")
             {
                 Caption = 'Job Queue Entries';

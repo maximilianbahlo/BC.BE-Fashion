@@ -4,8 +4,6 @@
 /// </summary>
 page 5232615 "BET FN EDI Role Center"
 {
-    // 
-
     Caption = 'EDI Role Center';
     PageType = RoleCenter;
     ApplicationArea = All;
@@ -17,19 +15,26 @@ page 5232615 "BET FN EDI Role Center"
         {
             group(Control5079203)
             {
+                ObsoleteState = Pending;
+                ObsoleteReason = '#48254 Pending removal - Legacy EDI Role Center groups replaced by "BET FN EDI Retail Activities" (will be removed in 30.5)';
+                ObsoleteTag = '27.5';
+                Visible = false;
                 ShowCaption = false;
-                part("EDI Retail Activities"; "BET FN EDI Retail Activities")
-                {
-                    Caption = 'EDI Retail Activities';
-                }
-                part(Control5079202; "BET FN EDI Whole Sale Activs")
-                {
-                }
             }
             group(Control5079204)
             {
+                ObsoleteState = Pending;
+                ObsoleteReason = '#48254 Pending removal - Legacy EDI Role Center groups replaced by "BET FN EDI Retail Activities" (will be removed in 30.5)';
+                ObsoleteTag = '27.5';
                 ShowCaption = false;
                 Visible = false;
+            }
+            part("EDI Retail Activities"; "BET FN EDI Retail Activities")
+            {
+                Caption = 'EDI Retail Activities';
+            }
+            part(Control5079202; "BET FN EDI Whole Sale Activs")
+            {
             }
             part("<My Job Queue>"; "My Job Queue")
             {

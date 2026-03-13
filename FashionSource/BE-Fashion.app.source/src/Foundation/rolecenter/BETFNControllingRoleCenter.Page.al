@@ -15,16 +15,20 @@ page 5232605 "BET FN Controlling Role Center"
         {
             group(Control1900724808)
             {
+                ObsoleteState = Pending;
+                ObsoleteReason = '#48254 Legacy control no longer used on this Role Center; pending removal (will be removed in 30.5)';
+                ObsoleteTag = '27.5';
+                Visible = false;
                 ShowCaption = false;
-                part(Control1905493408; "BET FN Controlling Activities")
-                {
-                }
-                systempart(Control1901420308; Outlook)
-                {
-                }
-                systempart(Control1901377608; MyNotes)
-                {
-                }
+            }
+            part(Control1905493408; "BET FN Controlling Activities")
+            {
+            }
+            systempart(Control1901420308; Outlook)
+            {
+            }
+            systempart(Control1901377608; MyNotes)
+            {
             }
         }
     }

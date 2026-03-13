@@ -4,13 +4,6 @@
 /// </summary>
 page 5232620 "BET FN Fashion Role Center"
 {
-    // 
-    // Fashion Scan Kommissionierung Scan-Page
-    // 
-    //                   ExpandedType    SubTypeName      CaptionML
-    //                   0        Action        <Page 670>DEU=Aufgabenwarteschlangen;ENU=Job Queues
-    // 
-
     Caption = 'Role Center';
     PageType = RoleCenter;
     Extensible = true;
@@ -21,29 +14,36 @@ page 5232620 "BET FN Fashion Role Center"
         {
             group(Control1900724808)
             {
+                ObsoleteState = Pending;
+                ObsoleteReason = '#48254 Pending removal - Legacy role center groups replaced by updated activity parts (will be removed in 30.5)';
+                ObsoleteTag = '27.5';
+                Visible = false;
                 ShowCaption = false;
-                part(Control1117300009; "BET FN Purchaser Activities")
-                {
-                    ApplicationArea = All;
-                }
-                part(Control1117300010; "BET FN Sales Agent Activities")
-                {
-                    ApplicationArea = All;
-                }
-                part(Control5079274; "Report Inbox Part")
-                {
-                    ApplicationArea = All;
-                }
-                systempart(Control1901377608; MyNotes)
-                {
-                    ApplicationArea = All;
-                }
             }
             group(Control1900724708)
             {
+                ObsoleteState = Pending;
+                ObsoleteReason = '#48254 Pending removal - Legacy role center groups replaced by updated activity parts (will be removed in 30.5)';
+                ObsoleteTag = '27.5';
                 ShowCaption = false;
                 Visible = false;
 
+            }
+            part(Control1117300009; "BET FN Purchaser Activities")
+            {
+                ApplicationArea = All;
+            }
+            part(Control1117300010; "BET FN Sales Agent Activities")
+            {
+                ApplicationArea = All;
+            }
+            part(Control5079274; "Report Inbox Part")
+            {
+                ApplicationArea = All;
+            }
+            systempart(Control1901377608; MyNotes)
+            {
+                ApplicationArea = All;
             }
             part(BusinessPerformance; "Help And Chart Wrapper")
             {
