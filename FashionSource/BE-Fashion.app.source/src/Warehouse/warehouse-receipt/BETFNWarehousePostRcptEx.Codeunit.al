@@ -87,6 +87,7 @@ codeunit 5079322 "BET FN Warehouse Post Rcpt Ex"
     /// </summary>
     /// <param name="PostedWhseRcptHeader_PT">Record "Posted Whse. Receipt Header".</param>
     /// <param name="OpenForm_P">Boolean.</param>
+    [Obsolete('#39564 Pending removal - Code duplication of 5079319 "BET FN C5760WhsePostRc Man EH" (will be removed in version 27.6)', '27.4')]
     procedure BETFNCreateInvoiceFromPstdWhseRcpt(PostedWhseRcptHeader_PT: Record "Posted Whse. Receipt Header"; OpenForm_P: Boolean)
     var
         PostedWhseReceiptLine_LT: Record "Posted Whse. Receipt Line";
