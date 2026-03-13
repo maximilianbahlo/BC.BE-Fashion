@@ -17,6 +17,7 @@ codeunit 5240912 "Default Setup Creation"
         end;
 
         FashionDemoDataSetup.Validate("Data Creation Type", FashionDemoDataSetup."Data Creation Type"::Minimal);
+        FashionDemoDataSetup.Validate("Enforce German Language", true);
         FashionDemoDataSetup.Modify(true);
     end;
 

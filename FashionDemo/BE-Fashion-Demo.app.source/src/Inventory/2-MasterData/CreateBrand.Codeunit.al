@@ -34,7 +34,6 @@ codeunit 5594409 "Create Brand"
         CreateEpicBrand();
         CreateNectarBrand();
         CreateDrapesBrand();
-        CreateZenithBrand();
         CreateCrazeBrand();
         CreateVelourBrand();
         CreateRaimentBrand();
@@ -247,7 +246,7 @@ codeunit 5594409 "Create Brand"
     procedure CreateZephyrBrand(): Code[10]
     begin
         Clear(BETFNBrandGlobal);
-        CreateBrand(BETFNBrandGlobal, LabelMgmt.GetZephyrLbl(), LabelMgmt.GetZenithZephyrLbl());
+        CreateBrand(BETFNBrandGlobal, LabelMgmt.GetZephyrLbl(), LabelMgmt.GetZephyrZestLbl());
         exit(BETFNBrandGlobal.Code);
     end;
 
@@ -304,13 +303,6 @@ codeunit 5594409 "Create Brand"
     begin
         Clear(BETFNBrandGlobal);
         CreateBrand(BETFNBrandGlobal, LabelMgmt.GetDrapesLbl(), LabelMgmt.GetDreamDrapesLbl());
-        exit(BETFNBrandGlobal.Code);
-    end;
-
-    procedure CreateZenithBrand(): Code[10]
-    begin
-        Clear(BETFNBrandGlobal);
-        CreateBrand(BETFNBrandGlobal, LabelMgmt.GetZenithLbl(), LabelMgmt.GetZenithZaraLbl());
         exit(BETFNBrandGlobal.Code);
     end;
 

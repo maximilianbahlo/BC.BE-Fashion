@@ -52,22 +52,16 @@ codeunit 5240893 "Create Vendor Colour Assign"
         CreateVendorColourAssigned(BETFNVendorColoursAssignedGlobal, ItemModule.CreateItemBlousePeggyNebula(), ColourModule.CreateColourYellow(), VendorModule.CreateVendorStilvollModeGmbH(), VendorColourList.Get(4));
 
         Clear(BETFNVendorColoursAssignedGlobal);
-        CreateVendorColourAssigned(BETFNVendorColoursAssignedGlobal, ItemModule.CreateItemSkirtZenith5(), ColourModule.CreateColourWhite(), VendorModule.CreateVendorStilvollModeGmbH(), VendorColourList.Get(5));
 
         Clear(BETFNVendorColoursAssignedGlobal);
-        CreateVendorColourAssigned(BETFNVendorColoursAssignedGlobal, ItemModule.CreateItemShirtSummerZenith(), ColourModule.CreateColourYellow(), VendorModule.CreateVendorStilvollModeGmbH(), VendorColourList.Get(6));
 
         Clear(BETFNVendorColoursAssignedGlobal);
-        CreateVendorColourAssigned(BETFNVendorColoursAssignedGlobal, ItemModule.CreateItemShirtSummerZenith(), ColourModule.CreateColourRed(), VendorModule.CreateVendorStilvollModeGmbH(), VendorColourList.Get(7));
 
         Clear(BETFNVendorColoursAssignedGlobal);
-        CreateVendorColourAssigned(BETFNVendorColoursAssignedGlobal, ItemModule.CreateItemShirtWinterZenith(), ColourModule.CreateColourBlack(), VendorModule.CreateVendorStilvollModeGmbH(), VendorColourList.Get(8));
 
         Clear(BETFNVendorColoursAssignedGlobal);
-        CreateVendorColourAssigned(BETFNVendorColoursAssignedGlobal, ItemModule.CreateItemShirtWinterZenith(), ColourModule.CreateColourOlive(), VendorModule.CreateVendorStilvollModeGmbH(), VendorColourList.Get(9));
 
         Clear(BETFNVendorColoursAssignedGlobal);
-        CreateVendorColourAssigned(BETFNVendorColoursAssignedGlobal, ItemModule.CreateItemShirtWinterZenith(), ColourModule.CreateColourLilac(), VendorModule.CreateVendorStilvollModeGmbH(), VendorColourList.Get(10));
 
         Clear(BETFNVendorColoursAssignedGlobal);
         CreateVendorColourAssigned(BETFNVendorColoursAssignedGlobal, ItemModule.CreateItemTShirtJiveNebula(), ColourModule.CreateColourPeaGreen(), VendorModule.CreateVendorStilvollModeGmbH(), VendorColourList.Get(11));

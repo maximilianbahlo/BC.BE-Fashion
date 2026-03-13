@@ -31,6 +31,12 @@ table 5594404 "Fashion Demo Data Setup"
             Caption = 'Currency Code';
             ToolTip = 'Specifies the currency code for sales transactions.';
         }
+        field(5; "Enforce German Language"; Boolean)
+        {
+            Caption = 'Enforce German Language';
+            ToolTip = 'Specifies whether demo data creation requires German (Germany) as global language.';
+            InitValue = true;
+        }
     }
 
     keys

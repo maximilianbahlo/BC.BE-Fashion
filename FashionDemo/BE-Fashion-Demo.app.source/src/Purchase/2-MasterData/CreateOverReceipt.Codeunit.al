@@ -105,14 +105,25 @@ codeunit 5240891 "Create Over Receipt"
     end;
 
     local procedure CreatePurchaseOrderWithOverReceipt(var PurchaseHeader: Record "Purchase Header"; ItemNo: Code[20]; LocationCode: Code[10])
-
+    var
+        VendorNo: Code[20];
+        VariantCode: Code[10];
     begin
+        ItemGlobal.Get(ItemNo);
+        VendorNo := ItemGlobal."Vendor No.";
+        ItemVariantGlobal.Reset();
+        ItemVariantGlobal.SetRange("Item No.", ItemNo);
+        if ItemVariantGlobal.FindFirst() then
+            VariantCode := ItemVariantGlobal.Code;
+
+        if ExistsOverReceiptScenario(VendorNo, ItemNo, VariantCode, LocationCode) then
+            exit;
+
         //Header
         PurchaseHeader.Init();
         PurchaseHeader.SetHideValidationDialog(true);
         PurchaseHeader.Validate("Document Type", PurchaseHeader."Document Type"::Order);
         PurchaseHeader.Insert(true);
-        ItemGlobal.Get(ItemNo);
         PurchaseHeader.Validate("Buy-from Vendor No.", ItemGlobal."Vendor No.");
         PurchaseHeader.Modify(true);
         BETFNOrderTypeGlobal.Reset();
@@ -151,5 +162,33 @@ codeunit 5240891 "Create Over Receipt"
         ReleasePurchaseDocumentGlobal.PerformManualRelease(PurchaseHeader);
         PurchaseLine.Validate("Qty. to Receive", 11);
         PurchaseLine.Modify();
+    end;
+
+    local procedure ExistsOverReceiptScenario(VendorNo: Code[20]; ItemNo: Code[20]; VariantCode: Code[10]; LocationCode: Code[10]): Boolean
+    var
+        PurchaseHeader: Record "Purchase Header";
+        ScenarioPurchaseLine: Record "Purchase Line";
+    begin
+        PurchaseHeader.SetRange("Document Type", PurchaseHeader."Document Type"::Order);
+        PurchaseHeader.SetRange("Buy-from Vendor No.", VendorNo);
+        PurchaseHeader.SetRange("Location Code", LocationCode);
+        PurchaseHeader.SetRange("Vendor Shipment No.", LabelMgmt.GetVendorShipmentNo1234Tok());
+        PurchaseHeader.SetRange("Vendor Invoice No.", LabelMgmt.GetVendorInvoiceNo5678Tok());
+        if not PurchaseHeader.FindSet() then
+            exit(false);
+
+        repeat
+            ScenarioPurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+            ScenarioPurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+            ScenarioPurchaseLine.SetRange(Type, ScenarioPurchaseLine.Type::Item);
+            ScenarioPurchaseLine.SetRange("No.", ItemNo);
+            if VariantCode <> '' then
+                ScenarioPurchaseLine.SetRange("Variant Code", VariantCode);
+            if ScenarioPurchaseLine.FindFirst() then
+                exit(true);
+            ScenarioPurchaseLine.Reset();
+        until PurchaseHeader.Next() = 0;
+
+        exit(false);
     end;
 }

@@ -1,7 +1,5 @@
 namespace BeTerna.Fashion.Demo.POCs;
 
-using Microsoft.Sales.Pricing;
-
 permissionset 5594407 "Fashion POCs Demo"
 {
     Access = Internal;

@@ -8,6 +8,7 @@ USING BeTerna.Fashion.Demo.Inventory;
 using Microsoft.Inventory.Posting;
 using BeTerna.Fashion.Demo.Tool;
 using Microsoft.Warehouse.Structure;
+using Microsoft.Inventory.Ledger;
 
 codeunit 5594426 "Create Inventory for Item"
 {
@@ -18,8 +19,8 @@ codeunit 5594426 "Create Inventory for Item"
         tabledata Bin = rimd,
         tabledata "Item Variant" = rimd,
         tabledata "BET FN Fashion Setup" = rim,
-        tabledata Vendor = r;
-
+        tabledata Vendor = r,
+        tabledata "Item Ledger Entry" = r;
 
     var
         // Record variables
@@ -39,7 +40,6 @@ codeunit 5594426 "Create Inventory for Item"
 
         IsFirstInventoryPosting: Boolean;
 
-
     trigger OnRun()
     var
         DemoToolHelper: Codeunit "Demo Tool Helper";
@@ -52,7 +52,6 @@ codeunit 5594426 "Create Inventory for Item"
         CreateInventoryForItemSkirtSapporoCrest();
         CreateInventoryForItemSkirtAlinaMirage();
         CreateInventoryForItemSkirtPeggNebula();
-        CreateInventoryForItemSkirtPetraZenith();
         CreateInventoryForItemBlousePeruVerve();
         CreateInventoryForItemBlousePeggyNebula();
         CreateInventoryForItemPantQuasar();
@@ -100,11 +99,6 @@ codeunit 5594426 "Create Inventory for Item"
     procedure CreateInventoryForItemSkirtPeggNebula()
     begin
         CreateInventoryForItem(ItemModule.CreateItemSkirtPeggNebula());
-    end;
-
-    procedure CreateInventoryForItemSkirtPetraZenith()
-    begin
-        CreateInventoryForItem(ItemModule.CreateItemSkirtPetraZenith());
     end;
 
     procedure CreateInventoryForItemBlousePeruVerve()
@@ -219,6 +213,9 @@ codeunit 5594426 "Create Inventory for Item"
         ItemVariantGlobal.SetRange("Item No.", ItemNo);
         if ItemVariantGlobal.FindSet() then
             repeat
+                if ExistsPostedDemoInventory(ItemNo, ItemVariantGlobal.Code, LocationCode) then
+                    continue;
+
                 ItemJournalLine.Init();
                 ItemJournalLine.Validate("Journal Template Name", LabelMgmt.GetItemJournalTemplateTok());
                 ItemJournalLine.Validate("Journal Batch Name", LabelMgmt.GetDefaultBatchTok());
@@ -238,6 +235,18 @@ codeunit 5594426 "Create Inventory for Item"
                 ItemJournalLine.Insert(true);
                 ItemJnlPostLine.Run(ItemJournalLine);
             until ItemVariantGlobal.Next() = 0;
+    end;
+
+    local procedure ExistsPostedDemoInventory(ItemNo: Code[20]; VariantCode: Code[10]; LocationCode: Code[10]): Boolean
+    var
+        ItemLedgerEntry: Record "Item Ledger Entry";
+    begin
+        ItemLedgerEntry.SetRange("Document No.", LabelMgmt.GetFNDemoDataDocNoTok());
+        ItemLedgerEntry.SetRange("Entry Type", ItemLedgerEntry."Entry Type"::"Positive Adjmt.");
+        ItemLedgerEntry.SetRange("Item No.", ItemNo);
+        ItemLedgerEntry.SetRange("Variant Code", VariantCode);
+        ItemLedgerEntry.SetRange("Location Code", LocationCode);
+        exit(not ItemLedgerEntry.IsEmpty());
     end;
 
     local procedure CreateAdjustmentBin(var Location: Record Location)

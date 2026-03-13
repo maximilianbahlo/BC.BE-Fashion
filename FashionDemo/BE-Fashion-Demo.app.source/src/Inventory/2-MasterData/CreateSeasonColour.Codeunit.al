@@ -13,8 +13,6 @@ codeunit 5594418 "Create Season Colour"
         SeasonModule: Codeunit "Create Season";
         ItemModule: Codeunit "Create Fashion Item";
 
-
-
     trigger OnRun()
     var
         DemoToolHelper: Codeunit "Demo Tool Helper";
@@ -51,28 +49,16 @@ codeunit 5594418 "Create Season Colour"
         CreateItemTshirtBasicRaimentWithColourWhiteForSeasonSpringSummerInYear2024();
         CreateItemTshirtBasicRaimentWithColourBlackForSeasonSpringSummerInYear2024();
         CreateItemTwitchUnisexChromaWithColourWhiteForSeasonAutumnWinterInYear2021();
-        CreateItemFivePocketPantZenithWithColourBlackForSeasonSpringSummerInYear2024();
         CreateItemJeansVividWithColourSkyBlueForSeasonAutumnWinterInYear2010();
         CreateItemSkirtRhapsodyWithColourLightGreenForSeasonAutumnWinterInYear2010();
         CreateItemSkirtRhapsodyWithColourPinkForSeasonAutumnWinterInYear2010();
         CreateItemTShirtDenserPoshWithColourWhiteForSeasonAutumnWinterInYear2025();
         CreateItemTShirtDenserPoshWithColourPeaGreenForSeasonAutumnWinterInYear2025();
         CreateItemTShirtDenserPoshWithColourAnthraciteForSeasonAutumnWinterInYear2025();
-        CreateItemShirtZenithWithColourBeigeForSeasonSpringSummerInYear2024();
-        CreateItemShirtZenithWithColourLightGreenForSeasonSpringSummerInYear2024();
-        CreateItemShirtZenithWithColourNavyForSeasonSpringSummerInYear2024();
-        CreateItemShirtZenithWithColourRedForSeasonSpringSummerInYear2024();
-        CreateItemShirtZenithWithColourBeigeForSeasonAutumnWinterInYear2023();
-        CreateItemTshirtZenith6WithColourGreyForSeasonSpringSummerInYear2024();
         CreateItemPantsPaninoRhapsodyWithColourWhiteForSeasonAutumnWinterInYear2024();
         CreateItemPantsPaninoRhapsodyWithColourBeigeForSeasonAutumnWinterInYear2024();
         CreateItemPantsPaninoRhapsodyWithColourGreenForSeasonAutumnWinterInYear2024();
-        CreateItemTestTshirtZenithWithColourPeaGreenForSeasonFullYearInYear2024();
-        CreateItemTestTshirtZenithWithColourGoldForSeasonSpringSummerInYear2024();
-        CreateItemTestTshirtZenithWithColourGoldForSeasonAutumnWinterInYear2024();
         CreateItemShirtPatternedMytikasWithColourYellowForSeasonSpringSummerInYear2024();
-        CreateItemShirtZenithWithColourBlackMistForSeasonSpringSummerInYear2024();
-        CreateItemShirtZenithWithColourAnthraciteForSeasonSpringSummerInYear2024();
         CreateItemPantsPaninoRhapsodyWithColourTurquoiseForSeasonAutumnWinterInYear2024();
     end;
 
@@ -453,19 +439,6 @@ codeunit 5594418 "Create Season Colour"
         exit(Result);
     end;
 
-    procedure CreateItemFivePocketPantZenithWithColourBlackForSeasonSpringSummerInYear2024(): List of [Code[35]]
-    var
-        Result: List of [Code[35]];
-    begin
-        Clear(BETFNSeasonColourGlobal);
-        CreateSeasonColour(BETFNSeasonColourGlobal, ItemModule.CreateItemFivePocketPantZenith(), ColourModule.CreateColourBlack(), SeasonModule.CreateSeasonSpringSummerInYear2024());
-
-        Result.Add(BETFNSeasonColourGlobal."Item No."); //PK1
-        Result.Add(BETFNSeasonColourGlobal."Colour Code"); //PK2
-        Result.Add(BETFNSeasonColourGlobal."Season Code"); //PK3
-        exit(Result);
-    end;
-
     procedure CreateItemJeansVividWithColourSkyBlueForSeasonAutumnWinterInYear2010(): List of [Code[35]]
     var
         Result: List of [Code[35]];
@@ -544,84 +517,6 @@ codeunit 5594418 "Create Season Colour"
         exit(Result);
     end;
 
-    procedure CreateItemShirtZenithWithColourBeigeForSeasonSpringSummerInYear2024(): List of [Code[35]]
-    var
-        Result: List of [Code[35]];
-    begin
-        Clear(BETFNSeasonColourGlobal);
-        CreateSeasonColour(BETFNSeasonColourGlobal, ItemModule.CreateItemShirtZenith(), ColourModule.CreateColourBeige(), SeasonModule.CreateSeasonSpringSummerInYear2024());
-
-        Result.Add(BETFNSeasonColourGlobal."Item No."); //PK1
-        Result.Add(BETFNSeasonColourGlobal."Colour Code"); //PK2
-        Result.Add(BETFNSeasonColourGlobal."Season Code"); //PK3
-        exit(Result);
-    end;
-
-    procedure CreateItemShirtZenithWithColourLightGreenForSeasonSpringSummerInYear2024(): List of [Code[35]]
-    var
-        Result: List of [Code[35]];
-    begin
-        Clear(BETFNSeasonColourGlobal);
-        CreateSeasonColour(BETFNSeasonColourGlobal, ItemModule.CreateItemShirtZenith(), ColourModule.CreateColourLightGreen(), SeasonModule.CreateSeasonSpringSummerInYear2024());
-
-        Result.Add(BETFNSeasonColourGlobal."Item No."); //PK1
-        Result.Add(BETFNSeasonColourGlobal."Colour Code"); //PK2
-        Result.Add(BETFNSeasonColourGlobal."Season Code"); //PK3
-        exit(Result);
-    end;
-
-    procedure CreateItemShirtZenithWithColourBlackMistForSeasonSpringSummerInYear2024(): List of [Code[35]]
-    var
-        Result: List of [Code[35]];
-    begin
-        Clear(BETFNSeasonColourGlobal);
-        CreateSeasonColour(BETFNSeasonColourGlobal, ItemModule.CreateItemShirtZenith(), ColourModule.CreateColourBlack(), SeasonModule.CreateSeasonSpringSummerInYear2024());
-
-        Result.Add(BETFNSeasonColourGlobal."Item No."); //PK1
-        Result.Add(BETFNSeasonColourGlobal."Colour Code"); //PK2
-        Result.Add(BETFNSeasonColourGlobal."Season Code"); //PK3
-        exit(Result);
-    end;
-
-    procedure CreateItemShirtZenithWithColourAnthraciteForSeasonSpringSummerInYear2024(): List of [Code[35]]
-    var
-        Result: List of [Code[35]];
-    begin
-        Clear(BETFNSeasonColourGlobal);
-        CreateSeasonColour(BETFNSeasonColourGlobal, ItemModule.CreateItemShirtZenith(), ColourModule.CreateColourAnthracite(), SeasonModule.CreateSeasonSpringSummerInYear2024());
-
-        Result.Add(BETFNSeasonColourGlobal."Item No."); //PK1
-        Result.Add(BETFNSeasonColourGlobal."Colour Code"); //PK2
-        Result.Add(BETFNSeasonColourGlobal."Season Code"); //PK3
-        exit(Result);
-    end;
-
-    procedure CreateItemShirtZenithWithColourBeigeForSeasonAutumnWinterInYear2023(): List of [Code[35]]
-    var
-        Result: List of [Code[35]];
-    begin
-        Clear(BETFNSeasonColourGlobal);
-        CreateSeasonColour(BETFNSeasonColourGlobal, ItemModule.CreateItemShirtZenith(), ColourModule.CreateColourBeige(), SeasonModule.CreateSeasonAutumnWinterInYear2023());
-
-        Result.Add(BETFNSeasonColourGlobal."Item No."); //PK1
-        Result.Add(BETFNSeasonColourGlobal."Colour Code"); //PK2
-        Result.Add(BETFNSeasonColourGlobal."Season Code"); //PK3
-        exit(Result);
-    end;
-
-    procedure CreateItemTshirtZenith6WithColourGreyForSeasonSpringSummerInYear2024(): List of [Code[35]]
-    var
-        Result: List of [Code[35]];
-    begin
-        Clear(BETFNSeasonColourGlobal);
-        CreateSeasonColour(BETFNSeasonColourGlobal, ItemModule.CreateItemTshirtZenith6(), ColourModule.CreateColourAnthracite(), SeasonModule.CreateSeasonSpringSummerInYear2024());
-
-        Result.Add(BETFNSeasonColourGlobal."Item No."); //PK1
-        Result.Add(BETFNSeasonColourGlobal."Colour Code"); //PK2
-        Result.Add(BETFNSeasonColourGlobal."Season Code"); //PK3
-        exit(Result);
-    end;
-
     procedure CreateItemPantsPaninoRhapsodyWithColourWhiteForSeasonAutumnWinterInYear2024(): List of [Code[35]]
     var
         Result: List of [Code[35]];
@@ -661,51 +556,12 @@ codeunit 5594418 "Create Season Colour"
         exit(Result);
     end;
 
-    procedure CreateItemTestTshirtZenithWithColourPeaGreenForSeasonFullYearInYear2024(): List of [Code[35]]
-    var
-        Result: List of [Code[35]];
-    begin
-        Clear(BETFNSeasonColourGlobal);
-        CreateSeasonColour(BETFNSeasonColourGlobal, ItemModule.CreateItemTestTshirtZenith(), ColourModule.CreateColourPeaGreen(), SeasonModule.CreateSeasonFullYearInYear2024());
-
-        Result.Add(BETFNSeasonColourGlobal."Item No."); //PK1
-        Result.Add(BETFNSeasonColourGlobal."Colour Code"); //PK2
-        Result.Add(BETFNSeasonColourGlobal."Season Code"); //PK3
-        exit(Result);
-    end;
-
-    procedure CreateItemShirtZenithWithColourRedForSeasonSpringSummerInYear2024(): List of [Code[35]]
-    var
-        Result: List of [Code[35]];
-    begin
-        Clear(BETFNSeasonColourGlobal);
-        CreateSeasonColour(BETFNSeasonColourGlobal, ItemModule.CreateItemShirtZenith(), ColourModule.CreateColourRed(), SeasonModule.CreateSeasonSpringSummerInYear2024());
-
-        Result.Add(BETFNSeasonColourGlobal."Item No."); //PK1
-        Result.Add(BETFNSeasonColourGlobal."Colour Code"); //PK2
-        Result.Add(BETFNSeasonColourGlobal."Season Code"); //PK3
-        exit(Result);
-    end;
-
     procedure CreateItemShirtPatternedMytikasWithColourYellowForSeasonSpringSummerInYear2024(): List of [Code[35]]
     var
         Result: List of [Code[35]];
     begin
         Clear(BETFNSeasonColourGlobal);
         CreateSeasonColour(BETFNSeasonColourGlobal, ItemModule.CreateItemShirtPatternedMytikas(), ColourModule.CreateColourYellow(), SeasonModule.CreateSeasonSpringSummerInYear2024());
-
-        Result.Add(BETFNSeasonColourGlobal."Item No."); //PK1
-        Result.Add(BETFNSeasonColourGlobal."Colour Code"); //PK2
-        Result.Add(BETFNSeasonColourGlobal."Season Code"); //PK3
-        exit(Result);
-    end;
-
-    procedure CreateItemShirtZenithWithColourNavyForSeasonSpringSummerInYear2024(): List of [Code[35]]
-    var
-        Result: List of [Code[35]];
-    begin
-        Clear(BETFNSeasonColourGlobal);
-        CreateSeasonColour(BETFNSeasonColourGlobal, ItemModule.CreateItemShirtZenith(), ColourModule.CreateColourNavy(), SeasonModule.CreateSeasonSpringSummerInYear2024());
 
         Result.Add(BETFNSeasonColourGlobal."Item No."); //PK1
         Result.Add(BETFNSeasonColourGlobal."Colour Code"); //PK2
@@ -725,33 +581,6 @@ codeunit 5594418 "Create Season Colour"
         Result.Add(BETFNSeasonColourGlobal."Season Code"); //PK3
         exit(Result);
     end;
-
-    procedure CreateItemTestTshirtZenithWithColourGoldForSeasonSpringSummerInYear2024(): List of [Code[35]]
-    var
-        Result: List of [Code[35]];
-    begin
-        Clear(BETFNSeasonColourGlobal);
-        CreateSeasonColour(BETFNSeasonColourGlobal, ItemModule.CreateItemTestTshirtZenith(), ColourModule.CreateColourGold(), SeasonModule.CreateSeasonSpringSummerInYear2024());
-
-        Result.Add(BETFNSeasonColourGlobal."Item No."); //PK1
-        Result.Add(BETFNSeasonColourGlobal."Colour Code"); //PK2
-        Result.Add(BETFNSeasonColourGlobal."Season Code"); //PK3
-        exit(Result);
-    end;
-
-    procedure CreateItemTestTshirtZenithWithColourGoldForSeasonAutumnWinterInYear2024(): List of [Code[35]]
-    var
-        Result: List of [Code[35]];
-    begin
-        Clear(BETFNSeasonColourGlobal);
-        CreateSeasonColour(BETFNSeasonColourGlobal, ItemModule.CreateItemTestTshirtZenith(), ColourModule.CreateColourGold(), SeasonModule.CreateSeasonAutumnWinterInYear2024());
-
-        Result.Add(BETFNSeasonColourGlobal."Item No."); //PK1
-        Result.Add(BETFNSeasonColourGlobal."Colour Code"); //PK2
-        Result.Add(BETFNSeasonColourGlobal."Season Code"); //PK3
-        exit(Result);
-    end;
-
 
     local procedure CreateSeasonColour(var BETFNSeasonColour: Record "BET FN Season Colour"; ItemNo: Code[20]; ColourCode: Code[35]; SeasonCode: Code[10])
     begin

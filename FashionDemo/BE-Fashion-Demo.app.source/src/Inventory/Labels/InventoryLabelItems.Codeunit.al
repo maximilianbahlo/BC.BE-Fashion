@@ -746,7 +746,460 @@ codeunit 5594423 "Inventory Label Items"
         ItemCategory936Tok: Label '936';
         ItemCategory938Tok: Label '938';
 
+        CreateItem2DescLbl: Label '2';
+        CreateItem5000050DescLbl: Label '5000050';
+        CreateItem5000081DescLbl: Label '5000081';
+        CreateItem5000146DescLbl: Label '5000146';
+        CreateItem5000148DescLbl: Label '5000148';
+        CreateItem500169DescLbl: Label '500169';
+        CreateItem500174DescLbl: Label '500174';
+        CreateItemCarolineStretchJeansPulse2DescLbl: Label 'Caroline Stretch Jeans Pulse 2';
+        CreateItemCarolineStretchJeansPulseDescLbl: Label 'Caroline Stretch Jeans Pulse';
+        CreateItemClassicSuitRift2DescLbl: Label 'Classic Suit Rift 2';
+        CreateItemClassicSuitRiftDescLbl: Label 'Classic Suit Rift';
+        CreateItemCoatTheoDream2DescLbl: Label 'Coat Theo Dream 2';
+        CreateItemCoatTheoDreamDescLbl: Label 'Coat Theo Dream';
+        CreateItemCostumeEpicDescLbl: Label 'Costume Epic';
+        CreateItemCostumeRiftDescLbl: Label 'Costume Rift';
+        CreateItemDiament1DescLbl: Label 'Diament 1';
+        CreateItemDiament2DescLbl: Label 'Diament 2';
+        CreateItemDunagreesMosaicDescLbl: Label 'Dunagrees Mosaic';
+        CreateItemDungareesEchoDescLbl: Label 'Dungarees Echo';
+        CreateItemElegantStripedSuitRift2DescLbl: Label 'Elegant Striped Suit Rift 2';
+        CreateItemElegantStripedSuitRiftDescLbl: Label 'Elegant Striped Suit Rift';
+        CreateItemHatStellarDescLbl: Label 'Hat Stellar';
+        CreateItemJeansPantheon2DescLbl: Label 'Jeans Pantheon 2';
+        CreateItemJeansPantheonDescLbl: Label 'Jeans Pantheon';
+        CreateItemJeansVividDescLbl: Label 'Jeans Vivid';
+        CreateItemMensSuitEthereal2DescLbl: Label 'Mens Suit Ethereal 2';
+        CreateItemMensSuitEtherealDescLbl: Label 'Mens Suit Ethereal';
+        CreateItemPantBrendaPulse2DescLbl: Label 'Pant Brenda Pulse 2';
+        CreateItemPantBrendaPulseDescLbl: Label 'Pant Brenda Pulse';
+        CreateItemPulloverDrapes2DescLbl: Label 'Pullover Drapes 2';
+        CreateItemPulloverDrapesDescLbl: Label 'Pullover Drapes';
+        CreateItemPulloverEtherealDescLbl: Label 'Pullover Ethereal';
+        CreateItemSkirtAlina2DescLbl: Label 'Skirt Alina 2';
+        CreateItemSkirtAlinaMirageDescLbl: Label 'Skirt Alina Mirage';
+        CreateItemSweatshirtEtherealDescLbl: Label 'Sweatshirt Ethereal';
+        CreateItemSwimsuitOutdoorDescLbl: Label 'Swimsuit Outdoor';
+        CreateItemSwimsuitRiftDescLbl: Label 'Swimsuit Rift';
+        CreateItemTopDrapesDescLbl: Label 'Top Drapes';
+        CreateItemTshirtBasicRaimentDescLbl: Label 'Tshirt Basic Raiment';
+        CreateItemTshirtClassicDescLbl: Label 'Tshirt Classic';
+        CreateItemTshirtShirtNexusDescLbl: Label 'Tshirt Shirt Nexus';
+        CreateItemTshirtShirtRhapsodyDescLbl: Label 'Tshirt Shirt Rhapsody';
+        CreateItemTshirtShirtRiftDescLbl: Label 'Tshirt Shirt Rift';
+        CreateItemVestOutdoorDescLbl: Label 'Vest Outdoor';
+        CreateItemVestRadiantDescLbl: Label 'Vest Radiant';
+        CreateItemWomensCoatEmber2DescLbl: Label 'Womens Coat Ember 2';
+        CreateItemWomensCoatEmberDescLbl: Label 'Womens Coat Ember';
+        CreateItemWorkJacketMosaic2DescLbl: Label 'Work Jacket Mosaic 2';
+        CreateItemWorkJacketMosaicDescLbl: Label 'Work Jacket Mosaic';
+        CreateSweatshirtDrapesDescLbl: Label 'Sweatshirt Drapes';
+        CreateSweatshirtVortexDescLbl: Label 'Sweatshirt Vortex';
+        CreateItemBlouseThreadsDescLbl: Label 'Blouse Threads';
+        CreateItemPantCipherDescLbl: Label 'Pant Cipher';
+        CreateItemPantDreamDescLbl: Label 'Pant Dream';
+        CreateItemPantNoirDescLbl: Label 'Pant Noir';
+        CreateItemPantPoshDescLbl: Label 'Pant Posh';
+        CreateItemPantQuasarDescLbl: Label 'Pant Quasar';
+        CreateItemPantRhapsodyDescLbl: Label 'Pant Rhapsody';
+        CreateItemShirtDrapesDescLbl: Label 'Shirt Drapes';
+        CreateItemShirtKoutureDescLbl: Label 'Shirt Kouture';
+        CreateItemShirtMytikas2DescLbl: Label 'Shirt Mytikas 2';
+        CreateItemShirtMytikas3DescLbl: Label 'Shirt Mytikas 3';
+        CreateItemShirtMytikasDescLbl: Label 'Shirt Mytikas';
+        CreateItemSkirtCraze3DescLbl: Label 'Skirt Craze 3';
+        CreateItemSkirtCrazeDescLbl: Label 'Skirt Craze';
+        CreateItemSkirtCrestDescLbl: Label 'Skirt Crest';
+        CreateItemSkirtDescLbl: Label 'Skirt';
+        CreateItemSkirtDrapes2DescLbl: Label 'Skirt Drapes 2';
+        CreateItemSkirtDrapes3DescLbl: Label 'Skirt Drapes 3';
+        CreateItemSkirtDrapesDescLbl: Label 'Skirt Drapes';
+        CreateItemSkirtEtherealDescLbl: Label 'Skirt Ethereal';
+        CreateItemSkirtInstyleDescLbl: Label 'Skirt Instyle';
+        CreateItemSkirtPulseDescLbl: Label 'Skirt Pulse';
+        CreateItemSkirtRhapsodyDescLbl: Label 'Skirt Rhapsody';
+        CreateItemTShirtRhapsodyDescLbl: Label 'T Shirt Rhapsody';
     //Getters
+
+    //region Migrated description getters
+    procedure GetCreateItem2DescLbl(): Text[100]
+    begin
+        exit(CreateItem2DescLbl);
+    end;
+
+    procedure GetCreateItem5000050DescLbl(): Text[100]
+    begin
+        exit(CreateItem5000050DescLbl);
+    end;
+
+    procedure GetCreateItem5000081DescLbl(): Text[100]
+    begin
+        exit(CreateItem5000081DescLbl);
+    end;
+
+    procedure GetCreateItem5000146DescLbl(): Text[100]
+    begin
+        exit(CreateItem5000146DescLbl);
+    end;
+
+    procedure GetCreateItem5000148DescLbl(): Text[100]
+    begin
+        exit(CreateItem5000148DescLbl);
+    end;
+
+    procedure GetCreateItem500169DescLbl(): Text[100]
+    begin
+        exit(CreateItem500169DescLbl);
+    end;
+
+    procedure GetCreateItem500174DescLbl(): Text[100]
+    begin
+        exit(CreateItem500174DescLbl);
+    end;
+
+    procedure GetCreateItemCarolineStretchJeansPulse2DescLbl(): Text[100]
+    begin
+        exit(CreateItemCarolineStretchJeansPulse2DescLbl);
+    end;
+
+    procedure GetCreateItemCarolineStretchJeansPulseDescLbl(): Text[100]
+    begin
+        exit(CreateItemCarolineStretchJeansPulseDescLbl);
+    end;
+
+    procedure GetCreateItemClassicSuitRift2DescLbl(): Text[100]
+    begin
+        exit(CreateItemClassicSuitRift2DescLbl);
+    end;
+
+    procedure GetCreateItemClassicSuitRiftDescLbl(): Text[100]
+    begin
+        exit(CreateItemClassicSuitRiftDescLbl);
+    end;
+
+    procedure GetCreateItemCoatTheoDream2DescLbl(): Text[100]
+    begin
+        exit(CreateItemCoatTheoDream2DescLbl);
+    end;
+
+    procedure GetCreateItemCoatTheoDreamDescLbl(): Text[100]
+    begin
+        exit(CreateItemCoatTheoDreamDescLbl);
+    end;
+
+    procedure GetCreateItemCostumeEpicDescLbl(): Text[100]
+    begin
+        exit(CreateItemCostumeEpicDescLbl);
+    end;
+
+    procedure GetCreateItemCostumeRiftDescLbl(): Text[100]
+    begin
+        exit(CreateItemCostumeRiftDescLbl);
+    end;
+
+    procedure GetCreateItemDiament1DescLbl(): Text[100]
+    begin
+        exit(CreateItemDiament1DescLbl);
+    end;
+
+    procedure GetCreateItemDiament2DescLbl(): Text[100]
+    begin
+        exit(CreateItemDiament2DescLbl);
+    end;
+
+    procedure GetCreateItemDunagreesMosaicDescLbl(): Text[100]
+    begin
+        exit(CreateItemDunagreesMosaicDescLbl);
+    end;
+
+    procedure GetCreateItemDungareesEchoDescLbl(): Text[100]
+    begin
+        exit(CreateItemDungareesEchoDescLbl);
+    end;
+
+    procedure GetCreateItemElegantStripedSuitRift2DescLbl(): Text[100]
+    begin
+        exit(CreateItemElegantStripedSuitRift2DescLbl);
+    end;
+
+    procedure GetCreateItemElegantStripedSuitRiftDescLbl(): Text[100]
+    begin
+        exit(CreateItemElegantStripedSuitRiftDescLbl);
+    end;
+
+    procedure GetCreateItemHatStellarDescLbl(): Text[100]
+    begin
+        exit(CreateItemHatStellarDescLbl);
+    end;
+
+    procedure GetCreateItemJeansPantheon2DescLbl(): Text[100]
+    begin
+        exit(CreateItemJeansPantheon2DescLbl);
+    end;
+
+    procedure GetCreateItemJeansPantheonDescLbl(): Text[100]
+    begin
+        exit(CreateItemJeansPantheonDescLbl);
+    end;
+
+    procedure GetCreateItemJeansVividDescLbl(): Text[100]
+    begin
+        exit(CreateItemJeansVividDescLbl);
+    end;
+
+    procedure GetCreateItemMensSuitEthereal2DescLbl(): Text[100]
+    begin
+        exit(CreateItemMensSuitEthereal2DescLbl);
+    end;
+
+    procedure GetCreateItemMensSuitEtherealDescLbl(): Text[100]
+    begin
+        exit(CreateItemMensSuitEtherealDescLbl);
+    end;
+
+    procedure GetCreateItemPantBrendaPulse2DescLbl(): Text[100]
+    begin
+        exit(CreateItemPantBrendaPulse2DescLbl);
+    end;
+
+    procedure GetCreateItemPantBrendaPulseDescLbl(): Text[100]
+    begin
+        exit(CreateItemPantBrendaPulseDescLbl);
+    end;
+
+    procedure GetCreateItemPulloverDrapes2DescLbl(): Text[100]
+    begin
+        exit(CreateItemPulloverDrapes2DescLbl);
+    end;
+
+    procedure GetCreateItemPulloverDrapesDescLbl(): Text[100]
+    begin
+        exit(CreateItemPulloverDrapesDescLbl);
+    end;
+
+    procedure GetCreateItemPulloverEtherealDescLbl(): Text[100]
+    begin
+        exit(CreateItemPulloverEtherealDescLbl);
+    end;
+
+    procedure GetCreateItemSkirtAlina2DescLbl(): Text[100]
+    begin
+        exit(CreateItemSkirtAlina2DescLbl);
+    end;
+
+    procedure GetCreateItemSkirtAlinaMirageDescLbl(): Text[100]
+    begin
+        exit(CreateItemSkirtAlinaMirageDescLbl);
+    end;
+
+    procedure GetCreateItemSweatshirtEtherealDescLbl(): Text[100]
+    begin
+        exit(CreateItemSweatshirtEtherealDescLbl);
+    end;
+
+    procedure GetCreateItemSwimsuitOutdoorDescLbl(): Text[100]
+    begin
+        exit(CreateItemSwimsuitOutdoorDescLbl);
+    end;
+
+    procedure GetCreateItemSwimsuitRiftDescLbl(): Text[100]
+    begin
+        exit(CreateItemSwimsuitRiftDescLbl);
+    end;
+
+    procedure GetCreateItemTopDrapesDescLbl(): Text[100]
+    begin
+        exit(CreateItemTopDrapesDescLbl);
+    end;
+
+    procedure GetCreateItemTshirtBasicRaimentDescLbl(): Text[100]
+    begin
+        exit(CreateItemTshirtBasicRaimentDescLbl);
+    end;
+
+    procedure GetCreateItemTshirtClassicDescLbl(): Text[100]
+    begin
+        exit(CreateItemTshirtClassicDescLbl);
+    end;
+
+    procedure GetCreateItemTshirtShirtNexusDescLbl(): Text[100]
+    begin
+        exit(CreateItemTshirtShirtNexusDescLbl);
+    end;
+
+    procedure GetCreateItemTshirtShirtRhapsodyDescLbl(): Text[100]
+    begin
+        exit(CreateItemTshirtShirtRhapsodyDescLbl);
+    end;
+
+    procedure GetCreateItemTshirtShirtRiftDescLbl(): Text[100]
+    begin
+        exit(CreateItemTshirtShirtRiftDescLbl);
+    end;
+
+    procedure GetCreateItemVestOutdoorDescLbl(): Text[100]
+    begin
+        exit(CreateItemVestOutdoorDescLbl);
+    end;
+
+    procedure GetCreateItemVestRadiantDescLbl(): Text[100]
+    begin
+        exit(CreateItemVestRadiantDescLbl);
+    end;
+
+    procedure GetCreateItemWomensCoatEmber2DescLbl(): Text[100]
+    begin
+        exit(CreateItemWomensCoatEmber2DescLbl);
+    end;
+
+    procedure GetCreateItemWomensCoatEmberDescLbl(): Text[100]
+    begin
+        exit(CreateItemWomensCoatEmberDescLbl);
+    end;
+
+    procedure GetCreateItemWorkJacketMosaic2DescLbl(): Text[100]
+    begin
+        exit(CreateItemWorkJacketMosaic2DescLbl);
+    end;
+
+    procedure GetCreateItemWorkJacketMosaicDescLbl(): Text[100]
+    begin
+        exit(CreateItemWorkJacketMosaicDescLbl);
+    end;
+
+    procedure GetCreateSweatshirtDrapesDescLbl(): Text[100]
+    begin
+        exit(CreateSweatshirtDrapesDescLbl);
+    end;
+
+    procedure GetCreateSweatshirtVortexDescLbl(): Text[100]
+    begin
+        exit(CreateSweatshirtVortexDescLbl);
+    end;
+
+    procedure GetCreateItemBlouseThreadsDescLbl(): Text[100]
+    begin
+        exit(CreateItemBlouseThreadsDescLbl);
+    end;
+
+    procedure GetCreateItemPantCipherDescLbl(): Text[100]
+    begin
+        exit(CreateItemPantCipherDescLbl);
+    end;
+
+    procedure GetCreateItemPantDreamDescLbl(): Text[100]
+    begin
+        exit(CreateItemPantDreamDescLbl);
+    end;
+
+    procedure GetCreateItemPantNoirDescLbl(): Text[100]
+    begin
+        exit(CreateItemPantNoirDescLbl);
+    end;
+
+    procedure GetCreateItemPantPoshDescLbl(): Text[100]
+    begin
+        exit(CreateItemPantPoshDescLbl);
+    end;
+
+    procedure GetCreateItemPantQuasarDescLbl(): Text[100]
+    begin
+        exit(CreateItemPantQuasarDescLbl);
+    end;
+
+    procedure GetCreateItemPantRhapsodyDescLbl(): Text[100]
+    begin
+        exit(CreateItemPantRhapsodyDescLbl);
+    end;
+
+    procedure GetCreateItemShirtDrapesDescLbl(): Text[100]
+    begin
+        exit(CreateItemShirtDrapesDescLbl);
+    end;
+
+    procedure GetCreateItemShirtKoutureDescLbl(): Text[100]
+    begin
+        exit(CreateItemShirtKoutureDescLbl);
+    end;
+
+    procedure GetCreateItemShirtMytikas2DescLbl(): Text[100]
+    begin
+        exit(CreateItemShirtMytikas2DescLbl);
+    end;
+
+    procedure GetCreateItemShirtMytikas3DescLbl(): Text[100]
+    begin
+        exit(CreateItemShirtMytikas3DescLbl);
+    end;
+
+    procedure GetCreateItemShirtMytikasDescLbl(): Text[100]
+    begin
+        exit(CreateItemShirtMytikasDescLbl);
+    end;
+
+    procedure GetCreateItemSkirtCraze3DescLbl(): Text[100]
+    begin
+        exit(CreateItemSkirtCraze3DescLbl);
+    end;
+
+    procedure GetCreateItemSkirtCrazeDescLbl(): Text[100]
+    begin
+        exit(CreateItemSkirtCrazeDescLbl);
+    end;
+
+    procedure GetCreateItemSkirtCrestDescLbl(): Text[100]
+    begin
+        exit(CreateItemSkirtCrestDescLbl);
+    end;
+
+    procedure GetCreateItemSkirtDescLbl(): Text[100]
+    begin
+        exit(CreateItemSkirtDescLbl);
+    end;
+
+    procedure GetCreateItemSkirtDrapes2DescLbl(): Text[100]
+    begin
+        exit(CreateItemSkirtDrapes2DescLbl);
+    end;
+
+    procedure GetCreateItemSkirtDrapes3DescLbl(): Text[100]
+    begin
+        exit(CreateItemSkirtDrapes3DescLbl);
+    end;
+
+    procedure GetCreateItemSkirtDrapesDescLbl(): Text[100]
+    begin
+        exit(CreateItemSkirtDrapesDescLbl);
+    end;
+
+    procedure GetCreateItemSkirtEtherealDescLbl(): Text[100]
+    begin
+        exit(CreateItemSkirtEtherealDescLbl);
+    end;
+
+    procedure GetCreateItemSkirtInstyleDescLbl(): Text[100]
+    begin
+        exit(CreateItemSkirtInstyleDescLbl);
+    end;
+
+    procedure GetCreateItemSkirtPulseDescLbl(): Text[100]
+    begin
+        exit(CreateItemSkirtPulseDescLbl);
+    end;
+
+    procedure GetCreateItemSkirtRhapsodyDescLbl(): Text[100]
+    begin
+        exit(CreateItemSkirtRhapsodyDescLbl);
+    end;
+
+    procedure GetCreateItemTShirtRhapsodyDescLbl(): Text[100]
+    begin
+        exit(CreateItemTShirtRhapsodyDescLbl);
+    end;
+
+    //endregion
     procedure GetItemCategory105Tok(): Code[20]
     begin
         exit(ItemCategory105Tok);
@@ -3772,8 +4225,4 @@ codeunit 5594423 "Inventory Label Items"
         exit(WomensClothingSize13Lbl);
     end;
 }
-
-
-
-
 

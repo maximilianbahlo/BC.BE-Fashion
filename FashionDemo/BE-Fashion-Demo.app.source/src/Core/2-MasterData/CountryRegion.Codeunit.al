@@ -1,6 +1,5 @@
 namespace BeTerna.Fashion.Demo.Core; using Microsoft.Foundation.Address;
 
-using BeTerna.Fashion.Demo.Inventory;
 using BeTerna.Fashion.Demo.Tool;
 codeunit 5240900 "Country/Region"
 {

@@ -21,8 +21,12 @@ codeunit 5240938 "BE-Fashion Pricing Impl" implements "Contoso Demo Data Module"
     procedure GetDependencies(): List of [Enum "Contoso Demo Data Module"]
     var
         DemoDataHelper: Codeunit "Demo Tool Helper";
+        Dependencies: List of [Enum "Contoso Demo Data Module"];
     begin
-        exit(DemoDataHelper.GetAllMSDemoDataModules());
+        Dependencies := DemoDataHelper.GetAllMSDemoDataModules();
+        Dependencies.Add(Enum::"Contoso Demo Data Module"::"BET FN Fashion Core");
+        Dependencies.Add(Enum::"Contoso Demo Data Module"::"BET FN Fashion Inventory");
+        exit(Dependencies);
     end;
 
     procedure CreateSetupData()

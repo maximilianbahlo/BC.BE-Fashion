@@ -1,4 +1,5 @@
 namespace BeTerna.Fashion.Demo.Inventory;
+using BeTerna.Fashion.Demo.Tool;
 
 codeunit 5594499 "Inventory Label Mgmt"
 {
@@ -240,9 +241,6 @@ codeunit 5594499 "Inventory Label Mgmt"
         VortexLbl: Label 'Vortex';
         WhimsyLbl: Label 'Whimsy';
         WhimsyWardrobeLbl: Label 'WhimsyWardrobe';
-        ZenithLbl: Label 'Zenith';
-        ZenithZaraLbl: Label 'ZenithZara';
-        ZenithZephyrLbl: Label 'ZenithZephyr';
         ZephyrZestLbl: Label 'ZephyrZest';
         ZestLbl: Label 'Zest';
 #pragma warning disable AA0240
@@ -337,13 +335,10 @@ codeunit 5594499 "Inventory Label Mgmt"
 
         // === Posting Groups ===
         EULbl: Label 'EU';
-        FNDemoGenPostingGroupTok: Label 'FN DEMO';
-        HandelLbl: Label 'Handel';
-        InlandLbl: Label 'Inland';
         InventoryPostingGrp1Tok: Label '1';
         InventoryPostingGrp2Tok: Label '2';
         InventoryPostingGrp3Tok: Label '3';
-        VAT19Tok: Label 'VAT19', Locked = true;
+
         PostingGroupAUSLANDLbl: Label 'AUSLAND';
         PostingGroupEXPORTLbl: Label 'EXPORT';
         VAT7Tok: Label 'VAT7', Locked = true;
@@ -377,7 +372,7 @@ codeunit 5594499 "Inventory Label Mgmt"
         DemodataQualitycheckLbl: Label 'DemodataQualitycheck';
         DemodataSalesinvoiceLbl: Label 'DemodataSalesinvoice';
         FNDemoDataDocNoTok: Label 'FN DEMO DATA';
-        FNDemoDescriptionLbl: Label 'Fashion Demonstration Data';
+
         ItemStorageLbl: Label 'ItemStorage';
         ProductionStorageLbl: Label 'ProductionStorage';
         SalesInvoiceStorageLbl: Label 'SalesInvoiceStorage';
@@ -467,7 +462,7 @@ codeunit 5594499 "Inventory Label Mgmt"
         ReceivingNoSeriesTok: Label 'LOG-EING+';
         RegisteringNoSeriesTok: Label 'LOG-EINL';
         RetLabelLbl: Label 'Ret-Label';
-        RohmatTok: Label 'Rohmat';
+
         ShipLbl: Label 'Ship';
         ShoesLbl: Label 'Shoes';
         SideLbl: Label 'Side';
@@ -495,7 +490,6 @@ codeunit 5594499 "Inventory Label Mgmt"
         ZephyrLbl: Label 'Zephyr';
         ZonePrefixTok: Label 'ZonePrefix';
 #pragma warning restore AA0240
-
 
     // === Locations & Warehouses ===
 
@@ -688,8 +682,6 @@ codeunit 5594499 "Inventory Label Mgmt"
     begin
         exit(VendorWarehouseLbl);
     end;
-
-
 
     // === Seasons ===
 
@@ -923,8 +915,6 @@ codeunit 5594499 "Inventory Label Mgmt"
         exit(SpringSummerLbl);
     end;
 
-
-
     // === Years ===
 
     procedure GetYear2010Tok(): Text[30]
@@ -1001,8 +991,6 @@ codeunit 5594499 "Inventory Label Mgmt"
     begin
         exit(Year2031Tok);
     end;
-
-
 
     // === Brands & Fashion Lines ===
 
@@ -1643,21 +1631,6 @@ codeunit 5594499 "Inventory Label Mgmt"
         exit(WhimsyWardrobeLbl);
     end;
 
-    procedure GetZenithLbl(): Code[10]
-    begin
-        exit(ZenithLbl);
-    end;
-
-    procedure GetZenithZaraLbl(): Text[30]
-    begin
-        exit(ZenithZaraLbl);
-    end;
-
-    procedure GetZenithZephyrLbl(): Text[30]
-    begin
-        exit(ZenithZephyrLbl);
-    end;
-
     procedure GetZephyrZestLbl(): Text[30]
     begin
         exit(ZephyrZestLbl);
@@ -1862,8 +1835,6 @@ codeunit 5594499 "Inventory Label Mgmt"
         exit(MainWaregroup99Tok);
     end;
 
-
-
     // === Tariff Numbers ===
 
     procedure GetTariffNo61011090000Tok(): Code[20]
@@ -1998,8 +1969,6 @@ codeunit 5594499 "Inventory Label Mgmt"
         exit(TariffNo65050090000Tok);
     end;
 
-
-
     // === Transport Methods ===
 
     procedure GetAirLbl(): Text[100]
@@ -2072,28 +2041,11 @@ codeunit 5594499 "Inventory Label Mgmt"
         exit(TruckLbl);
     end;
 
-
-
     // === Posting Groups ===
 
     procedure GetEULbl(): Code[20]
     begin
         exit(EULbl);
-    end;
-
-    procedure GetFNDemoGenPostingGroupTok(): Code[10]
-    begin
-        exit(FNDemoGenPostingGroupTok);
-    end;
-
-    procedure GetHandelLbl(): Code[20]
-    begin
-        exit(HandelLbl);
-    end;
-
-    procedure GetInlandLbl(): Code[10]
-    begin
-        exit(InlandLbl);
     end;
 
     procedure GetInventoryPostingGrp1Tok(): Code[20]
@@ -2109,11 +2061,6 @@ codeunit 5594499 "Inventory Label Mgmt"
     procedure GetInventoryPostingGrp3Tok(): Code[20]
     begin
         exit(InventoryPostingGrp3Tok);
-    end;
-
-    procedure GetVAT19Tok(): Code[20]
-    begin
-        exit(VAT19Tok);
     end;
 
     procedure GetPostingGroupAUSLANDLbl(): Code[20]
@@ -2145,8 +2092,6 @@ codeunit 5594499 "Inventory Label Mgmt"
     begin
         exit(VVKTok);
     end;
-
-
 
     // === Production BOM ===
 
@@ -2190,8 +2135,6 @@ codeunit 5594499 "Inventory Label Mgmt"
         exit(ProdBOMNoF00050Tok);
     end;
 
-
-
     // === Routing ===
 
     procedure GetRoutingNoA00010Tok(): Code[20]
@@ -2203,8 +2146,6 @@ codeunit 5594499 "Inventory Label Mgmt"
     begin
         exit(RoutingNoA00020Tok);
     end;
-
-
 
     // === EDI ===
 
@@ -2223,8 +2164,6 @@ codeunit 5594499 "Inventory Label Mgmt"
         exit(PrEdiTok);
     end;
 
-
-
     // === Demo Data ===
 
     procedure GetDemodataColoursassignedLbl(): Text[30]
@@ -2236,7 +2175,6 @@ codeunit 5594499 "Inventory Label Mgmt"
     begin
         exit(DemodataItemLbl);
     end;
-
 
     procedure GetDemodataPackageheaderLbl(): Text[50]
     begin
@@ -2258,11 +2196,6 @@ codeunit 5594499 "Inventory Label Mgmt"
         exit(FNDemoDataDocNoTok);
     end;
 
-    procedure GetFNDemoDescriptionLbl(): Text[100]
-    begin
-        exit(FNDemoDescriptionLbl);
-    end;
-
     procedure GetItemStorageLbl(): Text[50]
     begin
         exit(ItemStorageLbl);
@@ -2277,8 +2210,6 @@ codeunit 5594499 "Inventory Label Mgmt"
     begin
         exit(SalesInvoiceStorageLbl);
     end;
-
-
 
     // === Miscellaneous ===
 
@@ -2712,11 +2643,6 @@ codeunit 5594499 "Inventory Label Mgmt"
         exit(RetLabelLbl);
     end;
 
-    procedure GetRohmatTok(): Code[20]
-    begin
-        exit(RohmatTok);
-    end;
-
     procedure GetShipLbl(): Code[10]
     begin
         exit(ShipLbl);
@@ -2846,8 +2772,47 @@ codeunit 5594499 "Inventory Label Mgmt"
     begin
         exit(ZonePrefixTok);
     end;
+
+    procedure GetFNDemoGenPostingGroupTok(): Code[10]
+    var
+        SharedLabelProvider: Codeunit "Shared Label Provider";
+    begin
+        exit(SharedLabelProvider.GetFNDemoGenPostingGroupTok());
+    end;
+
+    procedure GetHandelLbl(): Code[20]
+    var
+        SharedLabelProvider: Codeunit "Shared Label Provider";
+    begin
+        exit(SharedLabelProvider.GetHandelLbl());
+    end;
+
+    procedure GetInlandLbl(): Code[10]
+    var
+        SharedLabelProvider: Codeunit "Shared Label Provider";
+    begin
+        exit(SharedLabelProvider.GetInlandLbl());
+    end;
+
+    procedure GetVAT19Tok(): Code[20]
+    var
+        SharedLabelProvider: Codeunit "Shared Label Provider";
+    begin
+        exit(SharedLabelProvider.GetVAT19Tok());
+    end;
+
+    procedure GetFNDemoDescriptionLbl(): Text[100]
+    var
+        SharedLabelProvider: Codeunit "Shared Label Provider";
+    begin
+        exit(SharedLabelProvider.GetFNDemoDescriptionLbl());
+    end;
+
+    procedure GetRohmatTok(): Code[20]
+    var
+        SharedLabelProvider: Codeunit "Shared Label Provider";
+    begin
+        exit(SharedLabelProvider.GetRohmatTok());
+    end;
 }
-
-
-
 

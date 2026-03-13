@@ -16,11 +16,9 @@ codeunit 5240976 "Item Distribution With AI" implements "Fashion Demo Data Modul
 
     procedure CreateTransactionalData()
     begin
-
     end;
 
     procedure CreateHistoricalData()
     begin
-
     end;
 }

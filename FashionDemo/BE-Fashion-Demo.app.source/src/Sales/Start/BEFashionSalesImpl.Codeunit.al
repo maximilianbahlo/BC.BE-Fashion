@@ -20,6 +20,7 @@ codeunit 5240955 "BE-Fashion Sales Impl" implements "Contoso Demo Data Module"
         Dependencies: List of [Enum "Contoso Demo Data Module"];
     begin
         Dependencies := DemoDataHelper.GetAllMSDemoDataModules();
+        Dependencies.Add(Enum::"Contoso Demo Data Module"::"BET FN Fashion Core");
         Dependencies.Add(Enum::"Contoso Demo Data Module"::"BET FN Fashion Warehouse");
         Dependencies.Add(Enum::"Contoso Demo Data Module"::"BET FN Fashion Inventory");
         Dependencies.Add(Enum::"Contoso Demo Data Module"::"BET FN Fashion Pricing");

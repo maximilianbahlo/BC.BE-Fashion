@@ -194,22 +194,14 @@ codeunit 5240964 "Vendor No/Colour Labels"
         // ========================================
         // VENDOR ITEM NUMBERS
         // ========================================
-        VendorItem01234567Tok: Label 'VendorItem01234567';
         VendorItem016546512Tok: Label 'VendorItem016546512';
-        VendorItem040503Tok: Label 'VendorItem040503';
         VendorItem050901Tok: Label 'VendorItem050901';
         VendorItem0509012Tok: Label 'VendorItem0509012';
         VendorItem060822Tok: Label 'VendorItem060822';
-        VendorItem07890797Tok: Label 'VendorItem07890797';
         VendorItem080410Tok: Label 'VendorItem080410';
         VendorItem080729Tok: Label 'VendorItem080729';
-        VendorItem080919Tok: Label 'VendorItem080919';
-        VendorItem0815Tok: Label 'VendorItem0815';
-        VendorItem08154711Tok: Label 'VendorItem08154711';
         VendorItem0815123Tok: Label 'VendorItem0815123';
-        VendorItem0815SUMMERCHICTok: Label 'VendorItem0815SUMMERCHIC';
         VendorItem0879Tok: Label 'VendorItem0879';
-        VendorItem0916WINTERCHICTok: Label 'VendorItem0916WINTERCHIC';
         VendorItem0945988Tok: Label 'VendorItem0945988';
         VendorItem1020099Tok: Label 'VendorItem1020099';
         VendorItem1040224Tok: Label 'VendorItem1040224';
@@ -223,20 +215,15 @@ codeunit 5240964 "Vendor No/Colour Labels"
         VendorItem1111Tok: Label 'VendorItem1111';
         VendorItem1130002Tok: Label 'VendorItem1130002';
         VendorItem1130007Tok: Label 'VendorItem1130007';
-        VendorItem114455Tok: Label 'VendorItem114455';
         VendorItem12345Tok: Label 'VendorItem12345';
         VendorItem123456Tok: Label 'VendorItem123456';
         VendorItem123456789Tok: Label 'VendorItem123456789';
 
 #pragma warning disable AA0240
-        VendorItem123456988965Tok: Label 'VendorItem123456988965';
-        VendorItem123569879663Tok: Label 'VendorItem123569879663';
         VendorItem12345679869887Tok: Label 'VendorItem12345679869887';
 #pragma warning restore AA0240
         VendorItem12347789ITok: Label 'VendorItem12347789I';
-        VendorItem1234555Tok: Label 'VendorItem1234555';
         VendorItem12475Tok: Label 'VendorItem12475';
-        VendorItem1605889Tok: Label 'VendorItem1605889';
         VendorItem1850Tok: Label 'VendorItem1850';
         VendorItem1901500Tok: Label 'VendorItem1901500';
         VendorItem20100419Tok: Label 'VendorItem20100419';
@@ -248,21 +235,12 @@ codeunit 5240964 "Vendor No/Colour Labels"
         VendorItem201211283Tok: Label 'VendorItem201211283';
         VendorItem201211284Tok: Label 'VendorItem201211284';
         VendorItem201211291Tok: Label 'VendorItem201211291';
-        VendorItem2013051301Tok: Label 'VendorItem2013051301';
 #pragma warning disable AA0240
         VendorItem20130527001Tok: Label 'VendorItem20130527001';
         VendorItem201306200001Tok: Label 'VendorItem201306200001';
 #pragma warning restore AA0240
 
         VendorItem2013110901Tok: Label 'VendorItem2013110901';
-        VendorItem201350601Tok: Label 'VendorItem201350601';
-        VendorItem2014062501Tok: Label 'VendorItem2014062501';
-        VendorItem2014070701Tok: Label 'VendorItem2014070701';
-        VendorItem2014073001Tok: Label 'VendorItem2014073001';
-        VendorItem2015071701Tok: Label 'VendorItem2015071701';
-        VendorItem2015093003Tok: Label 'VendorItem2015093003';
-        VendorItem2015093004Tok: Label 'VendorItem2015093004';
-        VendorItem2015093005Tok: Label 'VendorItem2015093005';
 #pragma warning disable AA0240
         VendorItem20150930003Tok: Label 'VendorItem20150930003';
 #pragma warning restore AA0240
@@ -282,7 +260,6 @@ codeunit 5240964 "Vendor No/Colour Labels"
         VendorItem37183137Tok: Label 'VendorItem37183137';
         VendorItem38292001Tok: Label 'VendorItem38292001';
         VendorItem3874Tok: Label 'VendorItem3874';
-        VendorItem447788LL99LTok: Label 'VendorItem447788LL99L';
         VendorItem452123Tok: Label 'VendorItem452123';
         VendorItem4584234Tok: Label 'VendorItem4584234';
         VendorItem4605Tok: Label 'VendorItem4605';
@@ -307,7 +284,6 @@ codeunit 5240964 "Vendor No/Colour Labels"
         VendorItem728Tok: Label 'VendorItem728';
         VendorItem752Tok: Label 'VendorItem752';
         VendorItem765345Tok: Label 'VendorItem765345';
-        VendorItem7799666Tok: Label 'VendorItem7799666';
         VendorItem812Tok: Label 'VendorItem812';
         VendorItem85114Tok: Label 'VendorItem85114';
         VendorItem863Tok: Label 'VendorItem863';
@@ -318,19 +294,16 @@ codeunit 5240964 "Vendor No/Colour Labels"
         VendorItem9430968Tok: Label 'VendorItem9430968';
         VendorItem918840Tok: Label 'VendorItem918840';
         VendorItem91834Tok: Label 'VendorItem91834';
-        VendorItem945678Tok: Label 'VendorItem945678';
         VendorItemALFTok: Label 'VendorItemALF';
         VendorItemB507Tok: Label 'VendorItemB507';
         VendorItemBrittaTok: Label 'VendorItemBritta';
         VendorItemCB101Tok: Label 'VendorItemCB101';
         VendorItemCloth123456Tok: Label 'VendorItemCloth123456';
-        VendorItemDDDDTok: Label 'VendorItemDDDD';
         VendorItemFSBBGRJTok: Label 'VendorItemFSBBGRJ';
         VendorItemG813Tok: Label 'VendorItemG813';
         VendorItemGeorgWilhelmTok: Label 'VendorItemGeorgWilhelm';
         VendorItemHJ0100200Tok: Label 'VendorItemHJ0100200';
         VendorItemJosefineTok: Label 'VendorItemJosefine';
-        VendorItemKN105Tok: Label 'VendorItemKN105';
         VendorItemM1801L502Tok: Label 'VendorItemM1801L502';
         VendorItemMAXIMTok: Label 'VendorItemMAXIM';
         VendorItemProduct425baTok: Label 'VendorItemProduct425ba';
@@ -339,14 +312,7 @@ codeunit 5240964 "Vendor No/Colour Labels"
 #pragma warning disable AA0240
         VendorItemPU764217842187Tok: Label 'VendorItemPU764217842187';
 #pragma warning restore AA0240
-        VendorItemQWRADVTok: Label 'VendorItemQWRADV';
-        VendorItemS2547Tok: Label 'VendorItemS2547';
-        VendorItemS36547Tok: Label 'VendorItemS36547';
-        VendorItemS56473Tok: Label 'VendorItemS56473';
         VendorItemSH001234Tok: Label 'VendorItemSH001234';
-        VendorItemTESTMTH123Tok: Label 'VendorItemTESTMTH123';
-        VendorItemTESTMTH234Tok: Label 'VendorItemTESTMTH234';
-        VendorItemTEST99Tok: Label 'VendorItemTEST99';
         VendorItemTESTTHKTok: Label 'VendorItemTESTTHK';
         VendorItemTFD1507311Tok: Label 'VendorItemTFD1507311';
         VendorItemTFD160129P1Tok: Label 'VendorItemTFD160129P1';
@@ -1278,11 +1244,6 @@ codeunit 5240964 "Vendor No/Colour Labels"
         exit(VendorItem37183137Tok);
     end;
 
-    procedure GetVendorItem040503Tok(): Code[20]
-    begin
-        exit(VendorItem040503Tok);
-    end;
-
     procedure GetVendorItem1020099Tok(): Code[20]
     begin
         exit(VendorItem1020099Tok);
@@ -1318,11 +1279,6 @@ codeunit 5240964 "Vendor No/Colour Labels"
         exit(VendorItemProduct425DTok);
     end;
 
-    procedure GetVendorItem08154711Tok(): Code[20]
-    begin
-        exit(VendorItem08154711Tok);
-    end;
-
     procedure GetVendorItemBrittaTok(): Code[20]
     begin
         exit(VendorItemBrittaTok);
@@ -1356,11 +1312,6 @@ codeunit 5240964 "Vendor No/Colour Labels"
     procedure GetVendorItemJosefineTok(): Code[20]
     begin
         exit(VendorItemJosefineTok);
-    end;
-
-    procedure GetVendorItem0815Tok(): Code[20]
-    begin
-        exit(VendorItem0815Tok);
     end;
 
     procedure GetVendorItem12475Tok(): Code[20]
@@ -1515,11 +1466,6 @@ codeunit 5240964 "Vendor No/Colour Labels"
         exit(VendorItem110155Tok);
     end;
 
-    procedure GetVendorItem07890797Tok(): Code[20]
-    begin
-        exit(VendorItem07890797Tok);
-    end;
-
     procedure GetVendorItem470975Tok(): Code[20]
     begin
         exit(VendorItem470975Tok);
@@ -1533,11 +1479,6 @@ codeunit 5240964 "Vendor No/Colour Labels"
     procedure GetVendorItem5844Tok(): Code[20]
     begin
         exit(VendorItem5844Tok);
-    end;
-
-    procedure GetVendorItem080919Tok(): Code[20]
-    begin
-        exit(VendorItem080919Tok);
     end;
 
     procedure GetVendorItemHJ0100200Tok(): Code[20]
@@ -1670,19 +1611,9 @@ codeunit 5240964 "Vendor No/Colour Labels"
         exit(VendorItem080729Tok);
     end;
 
-    procedure GetVendorItem201350601Tok(): Code[20]
-    begin
-        exit(VendorItem201350601Tok);
-    end;
-
     procedure GetVendorItem20130527001Tok(): Text[30]
     begin
         exit(VendorItem20130527001Tok);
-    end;
-
-    procedure GetVendorItem2013051301Tok(): Code[20]
-    begin
-        exit(VendorItem2013051301Tok);
     end;
 
     procedure GetVendorItem452123Tok(): Code[20]
@@ -1700,29 +1631,9 @@ codeunit 5240964 "Vendor No/Colour Labels"
         exit(VendorItem201306200001Tok);
     end;
 
-    procedure GetVendorItem945678Tok(): Code[20]
-    begin
-        exit(VendorItem945678Tok);
-    end;
-
-    procedure GetVendorItem123456988965Tok(): Text[50]
-    begin
-        exit(VendorItem123456988965Tok);
-    end;
-
-    procedure GetVendorItem447788LL99LTok(): Text[50]
-    begin
-        exit(VendorItem447788LL99LTok);
-    end;
-
     procedure GetVendorItem2013110901Tok(): Code[20]
     begin
         exit(VendorItem2013110901Tok);
-    end;
-
-    procedure GetVendorItemQWRADVTok(): Code[20]
-    begin
-        exit(VendorItemQWRADVTok);
     end;
 
     procedure GetVendorItem2012121201Tok(): Code[20]
@@ -1730,29 +1641,9 @@ codeunit 5240964 "Vendor No/Colour Labels"
         exit(VendorItem2012121201Tok);
     end;
 
-    procedure GetVendorItem2014062501Tok(): Code[20]
-    begin
-        exit(VendorItem2014062501Tok);
-    end;
-
-    procedure GetVendorItem2014070701Tok(): Code[20]
-    begin
-        exit(VendorItem2014070701Tok);
-    end;
-
-    procedure GetVendorItem2014073001Tok(): Code[20]
-    begin
-        exit(VendorItem2014073001Tok);
-    end;
-
     procedure GetVendorItemFSBBGRJTok(): Code[20]
     begin
         exit(VendorItemFSBBGRJTok);
-    end;
-
-    procedure GetVendorItem2015071701Tok(): Code[20]
-    begin
-        exit(VendorItem2015071701Tok);
     end;
 
     procedure GetVendorItemTFD1507311Tok(): Code[20]
@@ -1760,39 +1651,9 @@ codeunit 5240964 "Vendor No/Colour Labels"
         exit(VendorItemTFD1507311Tok);
     end;
 
-    procedure GetVendorItem1605889Tok(): Code[20]
-    begin
-        exit(VendorItem1605889Tok);
-    end;
-
-    procedure GetVendorItem2015093003Tok(): Code[20]
-    begin
-        exit(VendorItem2015093003Tok);
-    end;
-
-    procedure GetVendorItem2015093004Tok(): Code[20]
-    begin
-        exit(VendorItem2015093004Tok);
-    end;
-
-    procedure GetVendorItem2015093005Tok(): Code[20]
-    begin
-        exit(VendorItem2015093005Tok);
-    end;
-
     procedure GetVendorItem20150930003Tok(): Text[50]
     begin
         exit(VendorItem20150930003Tok);
-    end;
-
-    procedure GetVendorItem0815SUMMERCHICTok(): Text[50]
-    begin
-        exit(VendorItem0815SUMMERCHICTok);
-    end;
-
-    procedure GetVendorItem0916WINTERCHICTok(): Text[50]
-    begin
-        exit(VendorItem0916WINTERCHICTok);
     end;
 
     procedure GetVendorItemTESTTHKTok(): Code[20]
@@ -1885,49 +1746,14 @@ codeunit 5240964 "Vendor No/Colour Labels"
         exit(VendorItem0945988Tok);
     end;
 
-    procedure GetVendorItemS2547Tok(): Code[20]
-    begin
-        exit(VendorItemS2547Tok);
-    end;
-
-    procedure GetVendorItemS56473Tok(): Code[20]
-    begin
-        exit(VendorItemS56473Tok);
-    end;
-
-    procedure GetVendorItemS36547Tok(): Code[20]
-    begin
-        exit(VendorItemS36547Tok);
-    end;
-
-    procedure GetVendorItemTESTMTH123Tok(): Code[20]
-    begin
-        exit(VendorItemTESTMTH123Tok);
-    end;
-
-    procedure GetVendorItemTESTMTH234Tok(): Code[20]
-    begin
-        exit(VendorItemTESTMTH234Tok);
-    end;
-
     procedure GetVendorItemPU764217842187Tok(): Text[30]
     begin
         exit(VendorItemPU764217842187Tok);
     end;
 
-    procedure GetVendorItemKN105Tok(): Code[20]
-    begin
-        exit(VendorItemKN105Tok);
-    end;
-
     procedure GetVendorItem016546512Tok(): Code[20]
     begin
         exit(VendorItem016546512Tok);
-    end;
-
-    procedure GetVendorItem01234567Tok(): Code[20]
-    begin
-        exit(VendorItem01234567Tok);
     end;
 
     procedure GetVendorItem20100419Tok(): Code[20]
@@ -1978,36 +1804,6 @@ codeunit 5240964 "Vendor No/Colour Labels"
     procedure GetVendorItem1111Tok(): Code[20]
     begin
         exit(VendorItem1111Tok);
-    end;
-
-    procedure GetVendorItemDDDDTok(): Code[20]
-    begin
-        exit(VendorItemDDDDTok);
-    end;
-
-    procedure GetVendorItem114455Tok(): Code[20]
-    begin
-        exit(VendorItem114455Tok);
-    end;
-
-    procedure GetVendorItem7799666Tok(): Code[20]
-    begin
-        exit(VendorItem7799666Tok);
-    end;
-
-    procedure GetVendorItem1234555Tok(): Code[20]
-    begin
-        exit(VendorItem1234555Tok);
-    end;
-
-    procedure GetVendorItemTEST99Tok(): Code[20]
-    begin
-        exit(VendorItemTEST99Tok);
-    end;
-
-    procedure GetVendorItem123569879663Tok(): Text[30]
-    begin
-        exit(VendorItem123569879663Tok);
     end;
 
     // ========================================

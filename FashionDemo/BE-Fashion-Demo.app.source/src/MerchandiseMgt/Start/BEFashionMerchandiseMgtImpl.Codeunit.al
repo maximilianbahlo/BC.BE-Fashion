@@ -25,6 +25,7 @@ codeunit 5240933 "BE-Fashion MerchandiseMgt Impl" implements "Contoso Demo Data 
         Dependencies := DemoDataHelper.GetAllMSDemoDataModules();
         Dependencies.Add(Enum::"Contoso Demo Data Module"::"BET FN Fashion Core");
         Dependencies.Add(Enum::"Contoso Demo Data Module"::"BET FN Fashion Finance");
+        Dependencies.Add(Enum::"Contoso Demo Data Module"::"BET FN Fashion Inventory");
         exit(Dependencies);
     end;
 

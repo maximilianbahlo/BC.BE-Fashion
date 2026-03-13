@@ -175,7 +175,6 @@ codeunit 5594442 "BET FD Create Brand"
         Clear(BETFNBrand);
         CreateBrand(BETFNBrand, 'VERVE', 'Velvet Verve');
         Clear(BETFNBrand);
-        CreateBrand(BETFNBrand, 'ZEPHYR', 'Zenith Zephyr');
         Clear(BETFNBrand);
         CreateBrand(BETFNBrand, 'NEBULA', 'Nebula Niche');
         Clear(BETFNBrand);
@@ -193,7 +192,6 @@ codeunit 5594442 "BET FD Create Brand"
         Clear(BETFNBrand);
         CreateBrand(BETFNBrand, 'DRAPES', 'Dream Drapes');
         Clear(BETFNBrand);
-        CreateBrand(BETFNBrand, 'ZENITH', 'Zenith Zara');
         Clear(BETFNBrand);
         CreateBrand(BETFNBrand, 'CRAZE', 'Celestia Craze');
         Clear(BETFNBrand);

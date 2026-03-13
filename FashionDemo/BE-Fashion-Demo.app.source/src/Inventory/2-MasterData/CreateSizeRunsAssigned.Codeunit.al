@@ -14,12 +14,10 @@ codeunit 5240970 "Create SizeRuns Assigned"
         SizeRunModule: Codeunit "Create Size Run";
         ItemModule: Codeunit "Create Fashion Item";
 
-
     trigger OnRun()
     begin
         // CreateSizeRunsAssigned Aufurfe in Fashion Item
     end;
-
 
     local procedure CreateSizeRunAssigned(var BETFNSizeRunsAssigned: Record "BET FN Size Runs Assigned";
     "Size Run": Code[10];
@@ -63,7 +61,6 @@ codeunit 5240970 "Create SizeRuns Assigned"
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunCupsizeB(), ItemModule.CreateItemCupBraPetal(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
-
 
     procedure CreateSizeRunCupCAssignedtoBodyZest(): Record "BET FN Size Runs Assigned"
     begin
@@ -170,13 +167,6 @@ codeunit 5240970 "Create SizeRuns Assigned"
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunDGAssignedtoSkirtPetraZenith(): Record "BET FN Size Runs Assigned"
-    begin
-        Clear(BETFNSizeRunsAssignedGlobal);
-        CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunWomensSize34to56(), ItemModule.CreateItemSkirtPetraZenith(), 0);
-        exit(BETFNSizeRunsAssignedGlobal)
-    end;
-
     procedure CreateSizeRunDGAssignedtoBlousePeggyNebula(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
@@ -244,13 +234,6 @@ codeunit 5240970 "Create SizeRuns Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunWomensSize34to56(), ItemModule.CreateItemPulloverTurinApparel(), 0);
-        exit(BETFNSizeRunsAssignedGlobal)
-    end;
-
-    procedure CreateSizeRunDGAssignedtoShirtZenith(): Record "BET FN Size Runs Assigned"
-    begin
-        Clear(BETFNSizeRunsAssignedGlobal);
-        CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunWomensSize34to56(), ItemModule.CreateItemShirtZenith(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
@@ -390,21 +373,18 @@ codeunit 5240970 "Create SizeRuns Assigned"
     procedure CreateSizeRunDGAssignedtoItem5000000(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
-        CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunWomensSize34to56(), ItemModule.CreateItemBlouseZenith(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
     procedure CreateSizeRunDGAssignedtoItem5000001(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
-        CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunWomensSize34to56(), ItemModule.CreateItemSkirtSpringZenith(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
     procedure CreateSizeRunDGAssignedtoItem5000002(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
-        CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunWomensSize34to56(), ItemModule.CreateItemSkirtSpringZenith2(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
@@ -418,28 +398,24 @@ codeunit 5240970 "Create SizeRuns Assigned"
     procedure CreateSizeRunDGAssignedtoItem5000004(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
-        CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunWomensSize34to56(), ItemModule.CreateItemSkirtSpringLIFOZenith(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
     procedure CreateSizeRunDGAssignedtoItem5000005(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
-        CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunWomensSize34to56(), ItemModule.CreateItemSkirtSpringStandardZenith(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
     procedure CreateSizeRunDGAssignedtoItem5000007(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
-        CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunWomensSize34to56(), ItemModule.CreateItemBlouseZenith2(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
     procedure CreateSizeRunDGAssignedtoItem5000008(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
-        CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunWomensSize34to56(), ItemModule.CreateItemBlouseZenith3(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
@@ -467,35 +443,30 @@ codeunit 5240970 "Create SizeRuns Assigned"
     procedure CreateSizeRunDGAssignedtoItem5000013(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
-        CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunWomensSize34to56(), ItemModule.CreateItemTopZenith(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
     procedure CreateSizeRunDGAssignedtoItem5000014(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
-        CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunWomensSize34to56(), ItemModule.CreateItemSkirtZenith(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
     procedure CreateSizeRunDGAssignedtoItem5000015(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
-        CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunWomensSize34to56(), ItemModule.CreateItemSkirtZenith2(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
     procedure CreateSizeRunDGAssignedtoItem5000037(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
-        CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunWomensSize34to56(), ItemModule.CreateItemSkirtZenith3(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
     procedure CreateSizeRunDGAssignedtoItem5000038(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
-        CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunWomensSize34to56(), ItemModule.CreateItemSkirtZenith4(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
@@ -509,21 +480,18 @@ codeunit 5240970 "Create SizeRuns Assigned"
     procedure CreateSizeRunDGAssignedtoItem5000041(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
-        CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunWomensSize34to56(), ItemModule.CreateItemPantsSpringZenith(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
     procedure CreateSizeRunDGAssignedtoItem5000042(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
-        CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunWomensSize34to56(), ItemModule.CreateItemSkirtZenith5(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
     procedure CreateSizeRunDGAssignedtoItem5000043(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
-        CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunWomensSize34to56(), ItemModule.CreateItemBlouseZenith4(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
@@ -537,28 +505,24 @@ codeunit 5240970 "Create SizeRuns Assigned"
     procedure CreateSizeRunDGAssignedtoItem5000049(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
-        CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunWomensSize34to56(), ItemModule.CreateItemSkirtZenith6(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
     procedure CreateSizeRunDGAssignedtoItem5000051(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
-        CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunWomensSize34to56(), ItemModule.CreateItemBlouseAutumnZenith(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
     procedure CreateSizeRunDGAssignedtoItem5000052(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
-        CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunWomensSize34to56(), ItemModule.CreateItemSkaterSweatZenith(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
     procedure CreateSizeRunDGAssignedtoItem5000053(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
-        CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunWomensSize34to56(), ItemModule.CreateItemSweaterlZenith(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
@@ -572,14 +536,12 @@ codeunit 5240970 "Create SizeRuns Assigned"
     procedure CreateSizeRunDGAssignedtoItem5000055(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
-        CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunWomensSize34to56(), ItemModule.CreateItemShirtSummerZenith(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
     procedure CreateSizeRunDGAssignedtoItem5000059(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
-        CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunWomensSize34to56(), ItemModule.CreateItemShirtWinterZenith(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
@@ -607,7 +569,6 @@ codeunit 5240970 "Create SizeRuns Assigned"
     procedure CreateSizeRunDGAssignedtoItem5000076(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
-        CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunWomensSize34to56(), ItemModule.CreateItemChesterPulloverZenith(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
@@ -621,7 +582,6 @@ codeunit 5240970 "Create SizeRuns Assigned"
     procedure CreateSizeRunDGAssignedtoItem5000078(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
-        CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunWomensSize34to56(), ItemModule.CreateItemPulloverLogoFrontZenith(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
@@ -635,14 +595,12 @@ codeunit 5240970 "Create SizeRuns Assigned"
     procedure CreateSizeRunDGAssignedtoItem5000121(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
-        CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunWomensSize34to56(), ItemModule.CreateItemTShirtZenith2(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
     procedure CreateSizeRunDGAssignedtoItem5000122(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
-        CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunWomensSize34to56(), ItemModule.CreateItemTShirtZenith3(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
@@ -677,42 +635,36 @@ codeunit 5240970 "Create SizeRuns Assigned"
     procedure CreateSizeRunDGAssignedtoItem70083(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
-        CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunWomensSize34to56(), ItemModule.CreateItemSkirtZenith8(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
     procedure CreateSizeRunDGAssignedtoItem70084(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
-        CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunWomensSize34to56(), ItemModule.CreateItemSkirtZenith9(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
     procedure CreateSizeRunDGAssignedtoItem70085(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
-        CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunWomensSize34to56(), ItemModule.CreateItemSkirtZenith10(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
     procedure CreateSizeRunDGAssignedtoItem70086(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
-        CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunWomensSize34to56(), ItemModule.CreateItemSkirtZenith11(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
     procedure CreateSizeRunDGAssignedtoItem70087(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
-        CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunWomensSize34to56(), ItemModule.CreateItemSkirtZenith12(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
     procedure CreateSizeRunDGAssignedtoItem70088(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
-        CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunWomensSize34to56(), ItemModule.CreateItemSkirtZenith13(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
@@ -726,7 +678,6 @@ codeunit 5240970 "Create SizeRuns Assigned"
     procedure CreateSizeRunDGAssignedtoItem700891(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
-        CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunWomensSize34to56(), ItemModule.CreateItemSkirtZenith14(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
@@ -817,7 +768,6 @@ codeunit 5240970 "Create SizeRuns Assigned"
     procedure CreateSizeRunHgAssignedtoItem2030048(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
-        CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunMensSize44to66(), ItemModule.CreateItemFivePocketPantZenith(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
@@ -845,7 +795,6 @@ codeunit 5240970 "Create SizeRuns Assigned"
     procedure CreateSizeRunHgAssignedtoItem2030052(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
-        CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunMensSize44to66(), ItemModule.CreateItemPantZenith(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
@@ -964,14 +913,12 @@ codeunit 5240970 "Create SizeRuns Assigned"
     procedure CreateSizeRunHgAssignedtoItem5000129(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
-        CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunMensSize44to66(), ItemModule.CreateItemPantZenith2(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
     procedure CreateSizeRunHgAssignedtoItem5000130(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
-        CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunMensSize44to66(), ItemModule.CreateItemPantZenith3(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
@@ -1069,7 +1016,6 @@ codeunit 5240970 "Create SizeRuns Assigned"
     procedure CreateSizeRunHZAssignedtoItem2030048(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
-        CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunMensInter90to114(), ItemModule.CreateItemFivePocketPantZenith(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
@@ -1125,7 +1071,6 @@ codeunit 5240970 "Create SizeRuns Assigned"
     procedure CreateSizeRunKG1AssignedtoItem2030048(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
-        CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunChildrensSize86to176(), ItemModule.CreateItemFivePocketPantZenith(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
@@ -1584,7 +1529,6 @@ codeunit 5240970 "Create SizeRuns Assigned"
     procedure CreateSizeRunUSAssignedtoItem1040228(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
-        CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), ItemModule.CreateItemJeansZenith(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
@@ -1731,7 +1675,6 @@ codeunit 5240970 "Create SizeRuns Assigned"
     procedure CreateSizeRunUSAssignedtoItem5000047(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
-        CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), ItemModule.CreateItemPulloverAutumnZenith(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
@@ -1773,7 +1716,6 @@ codeunit 5240970 "Create SizeRuns Assigned"
     procedure CreateSizeRunUSAssignedtoItem5000075(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
-        CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), ItemModule.CreateItemHatZenith(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
@@ -1794,14 +1736,12 @@ codeunit 5240970 "Create SizeRuns Assigned"
     procedure CreateSizeRunUSAssignedtoItem5000142(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
-        CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), ItemModule.CreateItemTshirtZenith5(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
     procedure CreateSizeRunUSAssignedtoItem5000143(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
-        CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), ItemModule.CreateItemTshirtZenith6(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
@@ -1822,7 +1762,6 @@ codeunit 5240970 "Create SizeRuns Assigned"
     procedure CreateSizeRunUSAssignedtoItem5000168(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
-        CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), ItemModule.CreateItemTestTshirtZenith(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
@@ -1836,7 +1775,6 @@ codeunit 5240970 "Create SizeRuns Assigned"
     procedure CreateSizeRunUSAssignedtoItem500140(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
-        CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), ItemModule.CreateItemTshirtZenith7(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 

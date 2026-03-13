@@ -23,6 +23,8 @@ codeunit 5594482 "BE-Fashion Consignment Impl" implements "Contoso Demo Data Mod
         Dependencies.Add(Enum::"Contoso Demo Data Module"::"BET FN Fashion Finance");
         Dependencies.Add(Enum::"Contoso Demo Data Module"::"BET FN Fashion Inventory");
         Dependencies.Add(Enum::"Contoso Demo Data Module"::"BET FN Fashion Warehouse");
+        Dependencies.Add(Enum::"Contoso Demo Data Module"::"BET FN Fashion Purchase");
+        Dependencies.Add(Enum::"Contoso Demo Data Module"::"BET FN Fashion Sales");
         exit(Dependencies);
     end;
 

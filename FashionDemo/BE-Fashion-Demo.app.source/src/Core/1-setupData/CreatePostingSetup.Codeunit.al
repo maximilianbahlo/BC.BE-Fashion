@@ -2,7 +2,7 @@ namespace BeTerna.Fashion.Demo.Core;
 
 using Microsoft.Finance.GeneralLedger.Setup;
 using Microsoft.Foundation.NoSeries;
-using BeTerna.Fashion.Demo.Inventory;
+using BeTerna.Fashion.Demo.Tool;
 using Microsoft.Foundation.UOM;
 using Microsoft.Foundation.AuditCodes;
 
@@ -19,7 +19,7 @@ codeunit 5240899 "Create Posting Setup"
 
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
-        InventoryLabelMgmt: Codeunit "Inventory Label Mgmt";
+        SharedLabelProvider: Codeunit "Shared Label Provider";
         AVISDIFFLbl: Label 'AVISDIFF';
         AVISDIFFDescriptionLbl: Label 'Different Advice';
 
@@ -46,7 +46,7 @@ codeunit 5240899 "Create Posting Setup"
     local procedure SetupAdviceProcess()
     begin
         BETFNFashionSetup.Get();
-        BETFNFashionSetup.Validate("Dif. AdviceGenB. Posting Group", InventoryLabelMgmt.GetInlandLbl());
+        BETFNFashionSetup.Validate("Dif. AdviceGenB. Posting Group", SharedLabelProvider.GetInlandLbl());
         BETFNFashionSetup.Validate("Dif. Advice Reason Code", AVISDIFFLbl);
         BETFNFashionSetup.Modify();
     end;
@@ -67,9 +67,9 @@ codeunit 5240899 "Create Posting Setup"
         GenBusinessPostingGroup: Record "Gen. Business Posting Group";
     begin
         Clear(GenBusinessPostingGroup);
-        CreateGenBusPostingGroup(GenBusinessPostingGroup, InventoryLabelMgmt.GetFNDemoGenPostingGroupTok(), InventoryLabelMgmt.GetFNDemoDescriptionLbl());
+        CreateGenBusPostingGroup(GenBusinessPostingGroup, SharedLabelProvider.GetFNDemoGenPostingGroupTok(), SharedLabelProvider.GetFNDemoDescriptionLbl());
         Clear(GenBusinessPostingGroup);
-        CreateGenBusPostingGroup(GenBusinessPostingGroup, InventoryLabelMgmt.GetInlandLbl(), InventoryLabelMgmt.GetInlandLbl());
+        CreateGenBusPostingGroup(GenBusinessPostingGroup, SharedLabelProvider.GetInlandLbl(), SharedLabelProvider.GetInlandLbl());
     end;
 
     local procedure CreateDiffAdviceReasonCodeGroup(var DiffrentAvisReasonCode: Record "Reason Code"; Code: Code[10]; Description: Text[100])

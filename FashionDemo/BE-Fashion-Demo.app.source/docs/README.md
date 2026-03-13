@@ -78,6 +78,58 @@ The app provides flexible data creation:
 - **Selective Creation**: Choose specific modules to generate data for
 - **Full Suite**: Generate complete demo dataset across all modules
 
+## Scenario-Driven Walkthrough
+
+Use the following guided scenarios after generation to quickly validate that the demo dataset is usable for presentations and onboarding.
+
+### Scenario 1: End-to-End Sales And Shipment
+
+Goal: show a complete sales flow from order to warehouse shipment.
+
+1. Open **Sales Orders** and search for customer `10200` (or `Trendy Ways GmbH`).
+2. Open the seeded order containing item `Pants Slim Rift` and variant `112`.
+3. Verify that quantities and location are filled with demo values.
+4. Open **Warehouse Shipments** for the same source document.
+5. Review posted shipment outcome and confirm no duplicate documents were created after rerun.
+
+What to highlight:
+- Sales and warehouse modules are connected.
+- Seeded transactional data is idempotent for reruns.
+
+### Scenario 2: Purchase Over-Receipt Behavior
+
+Goal: demonstrate purchasing controls and tolerance setup.
+
+1. Open **Over-Receipt Codes** and verify the seeded tolerance entry.
+2. Open a seeded purchase order with the configured over-receipt scenario.
+3. Inspect line quantities and over-receipt tolerance behavior.
+4. Confirm vendor and item are aligned with the scenario setup.
+
+What to highlight:
+- Procurement setup, vendor setup, and document behavior are aligned.
+- Over-receipt is configured, reproducible, and visible for training.
+
+### Scenario 3: Merchandise And Store Setup Baseline
+
+Goal: validate that store-related module data is present and reusable.
+
+1. Open **Locations** and verify `Leipzig`, `Vienna`, and `Munich` exist.
+2. Confirm location group assignments for merchandise/store flows.
+3. Open **Shop Classifications** and validate seeded classes.
+4. Re-run Merchandise Management generation and verify records remain consistent.
+
+What to highlight:
+- Core merchandise setup is ready for demos.
+- Baseline flows are idempotent and safe for repeated workshops.
+
+### Recommended Demo Sequence
+
+1. Start with Scenario 3 (setup visibility).
+2. Continue with Scenario 2 (process rules).
+3. Finish with Scenario 1 (end-to-end operational flow).
+
+This order keeps the walkthrough intuitive: first structure, then controls, then full business execution.
+
 ## Technical Details
 
 ### Architecture

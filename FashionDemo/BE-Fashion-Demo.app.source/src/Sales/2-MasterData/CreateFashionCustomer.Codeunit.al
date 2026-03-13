@@ -31,6 +31,7 @@ codeunit 5240966 "Create Fashion Customer"
         LocationModule: Codeunit "Create Fashion Location";
         FashionDocumentModule: Codeunit "Create Fashion Document";
         CustomerPriceGroupModule: Codeunit "Create Customer Price Group";
+        SharedLabelProvider: Codeunit "Shared Label Provider";
         Counter: Integer;
         PreviousCurrencyCode: Code[10];
 
@@ -195,7 +196,7 @@ codeunit 5240966 "Create Fashion Customer"
             exit(CustomerLabels.GetCustomerNum10001Tok());
 
         Clear(FashionCustomerGlobal);
-        InsertStandardData(FashionCustomerGlobal, CustomerLabels.GetCustomerNum10001Tok(), CustomerNameLabels.GetCustomerNameFashionXpressLbl(), AllAddressLabels.GetAddressBachstrae123Lbl(), '', AllAddressLabels.GetCityDuesseldorfLbl(), CreateShipmentMethod.CreateCostAndFreightShipmentMethod(), '', '', CountryRegion.CreateGermany(), '', CustomerLabels.GetVATDE123456789Tok(), '', '', '', '', '', InventoryLabelMgmt.GetInlandLbl(), InventoryLabelMgmt.GetInlandLbl(), CustomerLabels.GetPaymentTerms1M8TTok(), '', SalespnPurchaserModule.CreateSalespersonPurchaserJoachimRichter());
+        InsertStandardData(FashionCustomerGlobal, CustomerLabels.GetCustomerNum10001Tok(), CustomerNameLabels.GetCustomerNameFashionXpressLbl(), AllAddressLabels.GetAddressBachstrae123Lbl(), '', AllAddressLabels.GetCityDuesseldorfLbl(), CreateShipmentMethod.CreateCostAndFreightShipmentMethod(), '', '', CountryRegion.CreateGermany(), '', CustomerLabels.GetVATDE123456789Tok(), '', '', '', '', '', SharedLabelProvider.GetInlandLbl(), SharedLabelProvider.GetInlandLbl(), CustomerLabels.GetPaymentTerms1M8TTok(), '', SalespnPurchaserModule.CreateSalespersonPurchaserJoachimRichter());
         InsertFashionData(FashionCustomerGlobal, CustomerLabels.GetCustomerNum10001Tok(), '', '', '', Enum::"BET FN Customer Type"::"Whole Sale Customer", '', '', '', '', true);
         exit(FashionCustomerGlobal."No.")
     end;

@@ -59,10 +59,10 @@ table 5594430 "BET FD Demo Data Setup"
 
             trigger OnValidate()
             begin
-                CalcFields("Data Language Name");
-                WindowsLanguage.Reset();
-                WindowsLanguage.Get("Data Language ID");
-                Validate("Language Code", WindowsLanguage."Abbreviated Name");
+                // CalcFields("Data Language Name");
+                // WindowsLanguage.Reset();
+                // WindowsLanguage.Get("Data Language ID");
+                // Validate("Language Code", WindowsLanguage."Abbreviated Name");
             end;
         }
         field(8; "Data Language Name"; Text[80])
@@ -87,13 +87,13 @@ table 5594430 "BET FD Demo Data Setup"
         }
     }
 
-    var
-        WindowsLanguage: Record "Windows Language";
-        XRETAILTxt: Label 'RETAIL';
+    // var
+    // WindowsLanguage: Record "Windows Language";
+    // XRETAILTxt: Label 'RETAIL';
 
     procedure RetailCode(): Code[10]
     begin
-        exit(XRETAILTxt);
+        // exit(XRETAILTxt);
     end;
 }
 

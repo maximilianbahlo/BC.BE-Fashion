@@ -81,9 +81,14 @@ codeunit 5240915 "Demo Tool Helper"
     procedure ValidateGlobalLanguage()
     var
         WindowsLanguage: Record "Windows Language";
+        DemoDataSetup: Record "Fashion Demo Data Setup";
         LanguageNotSupportedErr: Label 'The demo data can only be created with German (Germany) as the global language. Current language: %1. Please change the global language to German (Germany) and try again.', Comment = '%1 = Current Language Name';
         CurrentLanguageId: Integer;
     begin
+        if DemoDataSetup.Get() then
+            if not DemoDataSetup."Enforce German Language" then
+                exit;
+
         InitializeConstants();
         CurrentLanguageId := GlobalLanguage();
 

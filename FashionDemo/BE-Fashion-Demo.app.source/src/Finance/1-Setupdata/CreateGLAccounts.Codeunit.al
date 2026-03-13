@@ -1,7 +1,7 @@
 namespace BeTerna.Fashion.Demo.Finance;
 using Microsoft.Finance.GeneralLedger.Account;
 using Microsoft.Finance.GeneralLedger.Setup;
-using BeTerna.Fashion.Demo.Inventory;
+using BeTerna.Fashion.Demo.Tool;
 using Microsoft.Finance.VAT.Setup;
 
 codeunit 5240916 "Create GL Accounts"
@@ -16,7 +16,7 @@ codeunit 5240916 "Create GL Accounts"
     var
         GLAccountGlobal: Record "G/L Account";
         FinanceLabels: Codeunit "Finance Labels";
-        InventoryLabelMgmt: Codeunit "Inventory Label Mgmt";
+        SharedLabelProvider: Codeunit "Shared Label Provider";
 
     trigger OnRun()
     begin
@@ -35,12 +35,12 @@ codeunit 5240916 "Create GL Accounts"
     var
         VATBusPostingGroup: Record "VAT Business Posting Group";
     begin
-        if VATBusPostingGroup.Get(InventoryLabelMgmt.GetInlandLbl()) then
+        if VATBusPostingGroup.Get(SharedLabelProvider.GetInlandLbl()) then
             exit;
 
         VATBusPostingGroup.Init();
-        VATBusPostingGroup.Validate("Code", InventoryLabelMgmt.GetInlandLbl());
-        VATBusPostingGroup.Validate("Description", InventoryLabelMgmt.GetInlandLbl());
+        VATBusPostingGroup.Validate("Code", SharedLabelProvider.GetInlandLbl());
+        VATBusPostingGroup.Validate("Description", SharedLabelProvider.GetInlandLbl());
         VATBusPostingGroup.Insert(true);
     end;
 
@@ -48,18 +48,18 @@ codeunit 5240916 "Create GL Accounts"
 
     begin
         CreateGenPostingGroup(
-            InventoryLabelMgmt.GetHandelLbl(),
-            InventoryLabelMgmt.GetHandelLbl(),
-            InventoryLabelMgmt.GetVAT19Tok()
+            SharedLabelProvider.GetHandelLbl(),
+            SharedLabelProvider.GetHandelLbl(),
+            SharedLabelProvider.GetVAT19Tok()
         );
     end;
 
     local procedure CreateGenPostingGroupRohmat();
     begin
         CreateGenPostingGroup(
-            InventoryLabelMgmt.GetRohmatTok(),
-            InventoryLabelMgmt.GetRohmatTok(),
-            InventoryLabelMgmt.GetVAT19Tok()
+            SharedLabelProvider.GetRohmatTok(),
+            SharedLabelProvider.GetRohmatTok(),
+            SharedLabelProvider.GetVAT19Tok()
         );
     end;
 
@@ -153,7 +153,7 @@ codeunit 5240916 "Create GL Accounts"
         GeneralPostingSetup: Record "General Posting Setup";
     begin
         Clear(GeneralPostingSetup);
-        CreateGenPostingSetup(GeneralPostingSetup, InventoryLabelMgmt.GetFNDemoGenPostingGroupTok(), InventoryLabelMgmt.GetHandelLbl());
+        CreateGenPostingSetup(GeneralPostingSetup, SharedLabelProvider.GetFNDemoGenPostingGroupTok(), SharedLabelProvider.GetHandelLbl());
     end;
     #endregion
 }

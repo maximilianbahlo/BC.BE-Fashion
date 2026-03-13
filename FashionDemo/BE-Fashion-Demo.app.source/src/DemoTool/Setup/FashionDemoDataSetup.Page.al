@@ -30,6 +30,9 @@ page 5594404 "Fashion Demo Data Setup"
                 field("Currency Code"; Rec."Currency Code")
                 {
                 }
+                field("Enforce German Language"; Rec."Enforce German Language")
+                {
+                }
             }
         }
     }
