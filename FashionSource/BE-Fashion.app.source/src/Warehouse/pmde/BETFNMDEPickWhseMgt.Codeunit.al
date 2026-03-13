@@ -47,7 +47,13 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
     procedure InitMDEProcessFromPick(var BETFNMDEProcess: Record "BET FN MDE Process"; WarehouseActivityHeader: Record "Warehouse Activity Header"; WarehouseDocumentNo: Code[20])
     var
         BETFNPackageHeader: Record "BET FN Package Header";
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeInitMDEProcessFromPick(BETFNMDEProcess, WarehouseActivityHeader, WarehouseDocumentNo, IsHandled);
+        if IsHandled then
+            exit;
+
         //Steuerung TEMP extern
         BETFNMDEProcess."Source Table" := Database::"Warehouse Activity Header";
         BETFNMDEProcess."Source Document Type" := WarehouseActivityHeader.Type;
@@ -136,15 +142,27 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
     procedure ScanWhseDocument(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary
                                     ; var WarehouseActivityHeader: Record "Warehouse Activity Header"; Value: Text
                                     ; var WarehouseActivityLine: Record "Warehouse Activity Line"
-                                    ; var ErrorText: Text): Boolean
+                                    ; var ErrorText: Text) Result: Boolean
+    var
+        PreviousSrcDocNo: Code[20];
+        UnknownScanErrorLbl: Label 'An unknown error occurred while scanning the warehouse document.';
     begin
+        PreviousSrcDocNo := TempBETFNMDEProcess."Source Document No.";
+
         if not BETFNMDEGeneralMgtGlobal.LookUpActivityHeader(WarehouseActivityHeader, TempBETFNMDEProcess, Value, Enum::"BET FN Picking Type"::"Single Order") then begin
             ErrorText := GetNoWhseDocumentFoundErrorText(Value);
             exit(false);
         end;
 
         InitMDEProcessFromPick(TempBETFNMDEProcess, WarehouseActivityHeader, WarehouseActivityLine."Whse. Document No.");
-        exit(true);
+
+        Result := true;
+        OnAfterScanWhseDocumentInitializedProcess(TempBETFNMDEProcess, WarehouseActivityHeader, WarehouseActivityLine, Value, ErrorText, PreviousSrcDocNo, Result);
+
+        if (not Result) and (ErrorText = '') then
+            ErrorText := UnknownScanErrorLbl;
+
+        exit(Result);
     end;
 
     /// <summary>
@@ -1890,6 +1908,16 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnSetWarehouseActivityLineFilterBeforeSetCurrKey(var WarehouseActivityLine: Record "Warehouse Activity Line"; TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; var TempWarehouseActivityLine: Record "Warehouse Activity Line" temporary; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInitMDEProcessFromPick(var BETFNMDEProcess: Record "BET FN MDE Process"; WarehouseActivityHeader: Record "Warehouse Activity Header"; WarehouseDocumentNo: Code[20]; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterScanWhseDocumentInitializedProcess(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; var WarehouseActivityHeader: Record "Warehouse Activity Header"; var WarehouseActivityLine: Record "Warehouse Activity Line"; Value: Text; var ErrorText: Text; PreviousSrcDocNo: Code[20]; var Result: Boolean)
     begin
     end;
 

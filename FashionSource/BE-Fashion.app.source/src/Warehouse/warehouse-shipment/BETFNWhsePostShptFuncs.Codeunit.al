@@ -627,6 +627,7 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
         SalesHeader: Record "Sales Header";
         SalesHeaderToPost: Record "Sales Header";
         SalesHeaderFunctions: Codeunit "BET FN Sales Header Functions";
+        PrintPostedInvoice, IsHandled: Boolean;
     begin
         BETFNWhsePostShptFlags.GetSalesInvoiceToPost(TempSalesHeaderInvoice);
         // Posting sales invoice
@@ -641,10 +642,15 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
                     SalesHeaderToPost.SetRange("Document Type", SalesHeader."Document Type");
                     SalesHeaderToPost.SetRange("No.", SalesHeader."No.");
 
-                    SalesHeaderFunctions.PostMarkedDocuments_FN(SalesHeaderToPost,
-                                                                true,                   //Print
-                                                                false                  //askConfirm
-                                                                );
+                    IsHandled := false;
+                    PrintPostedInvoice := true;
+                    OnBeforePostMarkedDocuments(SalesHeaderToPost, PrintPostedInvoice, IsHandled);
+
+                    if not IsHandled then
+                        SalesHeaderFunctions.PostMarkedDocuments_FN(SalesHeaderToPost,
+                                                                    PrintPostedInvoice,    //Print
+                                                                    false                  //askConfirm
+                                                                    );
                 end;
             until TempSalesHeaderInvoice.Next() = 0;
         end;
@@ -855,6 +861,11 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeFindPackageHeadersToArchive(var PackageHeader: Record "BET FN Package Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePostMarkedDocuments(var SalesHeaderToPost: Record "Sales Header"; var PrintPostedInvoice: Boolean; var IsHandled: Boolean)
     begin
     end;
 }

@@ -347,6 +347,7 @@ page 5407679 "BET FN MDE Pick Whse Activity"
     local procedure ValidateButton()
     var
         ErrorText: Text;
+        RequestPageUpdate: Boolean;
     begin
         BETFNMDEGeneralMgt.LookUpActivityHeader(WarehouseActivityHeader, TempBETFNMDEProcess, '', Enum::"BET FN Picking Type"::"Single Order"); //nur Singles anzeigen, Multi separat
         if not BETFNMDEPickWhseMgt.GetWarehouseActivityLine(WarehouseActivityHeader, WarehouseActivityLine, ErrorText) then begin
@@ -359,6 +360,11 @@ page 5407679 "BET FN MDE Pick Whse Activity"
         FillLines();
         ClearPutBox();
         UpdateXpansionControls();
+
+        RequestPageUpdate := false;
+        OnAfterValidateButtonLoadDocument(TempBETFNMDEProcess, WarehouseActivityHeader, WarehouseActivityLine, ScanQty_G, TotalQty_G, LastLine_G, DeactivateScan_G, RequestPageUpdate);
+        if RequestPageUpdate then
+            CurrPage.Update(false);
     end;
 
     local procedure InitializeScanField()
@@ -371,10 +377,13 @@ page 5407679 "BET FN MDE Pick Whse Activity"
     local procedure ValidateScanField(Value: Text[50])
     var
         ErrorText: Text;
+        PreviousSrcDocNo: Code[20];
+        RequestPageUpdate: Boolean;
     begin
         if (not DeactivateScan_G) then begin
             DeactivateScan_G := true;
 
+            PreviousSrcDocNo := TempBETFNMDEProcess."Source Document No.";
             if not BETFNMDEPickWhseMgt.HandleScanFieldValidatePickWhseActivity(TempBETFNMDEProcess
                                                                               , WarehouseActivityHeader
                                                                               , WarehouseActivityLine
@@ -392,6 +401,12 @@ page 5407679 "BET FN MDE Pick Whse Activity"
             FillLines();
             ClearPutBox();
             UpdateXpansionControls();
+
+            RequestPageUpdate := false;
+            OnAfterValidateScanFieldStateUpdated(Value, PreviousSrcDocNo, TempBETFNMDEProcess, WarehouseActivityHeader, WarehouseActivityLine, ScanQty_G, TotalQty_G, LastLine_G, RequestPageUpdate);
+            if RequestPageUpdate then
+                CurrPage.Update(false);
+
             DeactivateScan_G := false;
         end;
     end;
@@ -474,6 +489,7 @@ page 5407679 "BET FN MDE Pick Whse Activity"
     procedure SetParameters(LocationCode_P: Code[10]; UserID_P: Code[50]; WhseActivityNo_P: Code[20]; FromExternal_P: Boolean)
     var
         ErrorText: Text;
+        RequestPageUpdate: Boolean;
     begin
         WarehouseActivityHeader.Get(WarehouseActivityHeader.Type::Pick, WhseActivityNo_P);
         if not BETFNMDEPickWhseMgt.GetWarehouseActivityLine(WarehouseActivityHeader, WarehouseActivityLine, ErrorText) then
@@ -484,6 +500,11 @@ page 5407679 "BET FN MDE Pick Whse Activity"
         //geht hier nicht UpdateInfo;
         BETFNMDEPickWhseMgt.GetScanQuantitiesFromWarehouseActivity(WarehouseActivityHeader, TotalQty_G, ScanQty_G);
         FillLines();
+
+        RequestPageUpdate := false;
+        OnAfterSetParametersLoadDocument(LocationCode_P, UserID_P, WhseActivityNo_P, FromExternal_P, TempBETFNMDEProcess, WarehouseActivityHeader, WarehouseActivityLine, ScanQty_G, TotalQty_G, LastLine_G, RequestPageUpdate);
+        if RequestPageUpdate then
+            CurrPage.Update(false);
     end;
 
     local procedure FinishedPicking()
@@ -538,5 +559,19 @@ page 5407679 "BET FN MDE Pick Whse Activity"
     begin
     end;
 
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterValidateButtonLoadDocument(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; var WarehouseActivityHeader: Record "Warehouse Activity Header"; var WarehouseActivityLine: Record "Warehouse Activity Line"; var ScanQty: Decimal; var TotalQty: Decimal; var LastLine: Text; var DeactivateScan: Boolean; var RequestPageUpdate: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterSetParametersLoadDocument(LocationCode: Code[10]; UserID: Code[50]; WhseActivityNo: Code[20]; FromExternal: Boolean; var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; var WarehouseActivityHeader: Record "Warehouse Activity Header"; var WarehouseActivityLine: Record "Warehouse Activity Line"; var ScanQty: Decimal; var TotalQty: Decimal; var LastLine: Text; var RequestPageUpdate: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterValidateScanFieldStateUpdated(Value: Text[50]; PreviousSrcDocNo: Code[20]; var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; var WarehouseActivityHeader: Record "Warehouse Activity Header"; var WarehouseActivityLine: Record "Warehouse Activity Line"; var ScanQty: Decimal; var TotalQty: Decimal; var LastLine: Text; var RequestPageUpdate: Boolean)
+    begin
+    end;
 }
 
