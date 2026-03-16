@@ -273,6 +273,41 @@ codeunit 5079274 "Item Fast Entry Mgt"
         exit(GrossSalesPrice);
     end;
 
+    /// <summary>
+    /// Applies the default item category calculation to determine the gross sales price from the unit cost.
+    /// Uses the "BET FN Def Calculation Pctg" of the item category. Skipped for consignment vendors with a margin.
+    /// Returns true only if a new gross sales price was calculated that differs from the current value.
+    /// </summary>
+    /// <param name="UnitCost">the unit cost</param>
+    /// <param name="ItemCategoryCode">the item category code</param>
+    /// <param name="RetailConsignmentType">the retail consignment type</param>
+    /// <param name="RetailConsignmentMarginPct">the retail consignment margin %</param>
+    /// <param name="GrossSalesPrice">passes the current gross sales price, receives the calculated gross sales price</param>
+    /// <returns>true if a new gross sales price was calculated that differs from the current value</returns>
+    internal procedure CalcDefaultGrossSalesPrice(UnitCost: Decimal; ItemCategoryCode: Code[20]; RetailConsignmentType: Enum "BET FN Retail Consignment Type"; RetailConsignmentMarginPct: Decimal; var GrossSalesPrice: Decimal): Boolean
+    var
+        ItemCategory: Record "Item Category";
+        CalculatedGrossSalesPrice: Decimal;
+    begin
+        if (UnitCost = 0) or (ItemCategoryCode = '') then
+            exit(false);
+
+        ItemCategory.Get(ItemCategoryCode);
+        if ItemCategory."BET FN Def Calculation Pctg" = 0 then
+            exit(false);
+
+        CalculatedGrossSalesPrice := Round(((ItemCategory."BET FN Def Calculation Pctg" * UnitCost / 100) + UnitCost));
+
+        if ItemCategory."BET FN Rounded Prices Code" <> '' then
+            CalculatedGrossSalesPrice := CalculateRoundedPrice(ItemCategory."BET FN Rounded Prices Code", CalculatedGrossSalesPrice);
+
+        if CalculatedGrossSalesPrice = GrossSalesPrice then
+            exit(false);
+
+        GrossSalesPrice := CalculatedGrossSalesPrice;
+        exit(true);
+    end;
+
     [TryFunction]
     local procedure TryTestField(var FieldRefToTest: FieldRef)
     begin

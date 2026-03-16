@@ -10,12 +10,18 @@ codeunit 5079387 "IFE Variant Default"
     procedure ValidateUnitCostLCY(var Rec: Record "Item Fast Entry Variant"; var xRec: Record "Item Fast Entry Variant"; CurrFieldNo: Integer)
     var
         TempItemFastEntryVariant: Record "Item Fast Entry Variant" temporary;
+        ItemFastEntryMgt: Codeunit "Item Fast Entry Mgt";
+        NewGrossSalesPrice: Decimal;
         UnitCostCalculatedWithGrossSalesPriceErr: Label 'The unit cost cannot be changed since it is calculated out of the gross sales price.';
         UnitCostMustBeLessThanGrossSalesPriceErr: Label 'The unit cost (LCY) must be less than the gross sales price (LCY).';
     begin
         if CurrFieldNo = Rec.FieldNo("Unit Cost (LCY)") then
             if (Rec."Retail Consignment Type" <> Rec."Retail Consignment Type"::" ") and (Rec."Retail Consignment Margin %" <> 0) then
                 Error(UnitCostCalculatedWithGrossSalesPriceErr);
+
+        NewGrossSalesPrice := Rec."Gross Sales Price (LCY)";
+        if ItemFastEntryMgt.CalcDefaultGrossSalesPrice(Rec."Unit Cost (LCY)", Rec."Item Category Code", Rec."Retail Consignment Type", Rec."Retail Consignment Margin %", NewGrossSalesPrice) then
+            Rec.Validate("Gross Sales Price (LCY)", NewGrossSalesPrice);
 
         if (Rec."Gross Sales Price (LCY)" > 0) and (Rec."Unit Cost (LCY)" > Rec."Gross Sales Price (LCY)") then
             Error(UnitCostMustBeLessThanGrossSalesPriceErr);
