@@ -23,7 +23,7 @@ page 5079232 "BET FN Material Picture Part"
         {
 
 #pragma warning disable AW0009
-            field(Picture; TempTenantMedia_GTT.Content)
+            field(Picture; TempTenantMedia.Content)
 #pragma warning restore AW0009
             {
                 ToolTip = 'Specifies the Picture.';
@@ -35,40 +35,38 @@ page 5079232 "BET FN Material Picture Part"
     {
     }
 
-    trigger OnAfterGetRecord()
+    trigger OnAfterGetCurrRecord()
     var
-        FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
-        RecRef_LTR: RecordRef;
-        InStream_L: InStream;
-        OutStream_L: OutStream;
+        FashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
+        RecRefR: RecordRef;
+        InStream: InStream;
+        OutStream: OutStream;
     begin
-        if not UserHideAttachment_G then begin
-            Clear(TempBlob_GC);
-            TempTenantMedia_GTT.Reset();
-            TempTenantMedia_GTT.DeleteAll();
+        if not UserHideAttachment then begin
+            Clear(TempBlob);
+            TempTenantMedia.Reset();
+            TempTenantMedia.DeleteAll();
 
-            RecRef_LTR.GetTable(Rec);
-            // UserHideAttachment_G := FashionDocumentMgt_LC.GetPictureForRecord(TempBlob_GC, RecRef_LTR)
-            if FashionDocumentMgt_LC.GetPictureForRecord(TempBlob_GC, RecRef_LTR) then begin
-                TempBlob_GC.CreateInStream(InStream_L);
-                TempTenantMedia_GTT.Content.CreateOutStream(OutStream_L);
-                CopyStream(OutStream_L, InStream_L);
-                UserHideAttachment_G := true;
+            RecRefR.GetTable(Rec);
+            if FashionDocumentMgt.GetPictureForRecord(TempBlob, RecRefR) then begin
+                TempBlob.CreateInStream(InStream);
+                TempTenantMedia.Content.CreateOutStream(OutStream);
+                CopyStream(OutStream, InStream);
             end;
         end;
     end;
 
     trigger OnOpenPage()
     var
-        UserSetup_LT: Record "User Setup";
+        UserSetup: Record "User Setup";
     begin
-        if UserSetup_LT.Get(UserId()) and UserSetup_LT."BET FN Hide Fashion Documents" then
-            UserHideAttachment_G := true;
+        if UserSetup.Get(UserId()) and UserSetup."BET FN Hide Fashion Documents" then
+            UserHideAttachment := true;
     end;
 
     var
-        TempTenantMedia_GTT: Record "Tenant Media" temporary;
-        TempBlob_GC: Codeunit "Temp Blob";
-        UserHideAttachment_G: Boolean;
+        TempTenantMedia: Record "Tenant Media" temporary;
+        TempBlob: Codeunit "Temp Blob";
+        UserHideAttachment: Boolean;
 }
 
