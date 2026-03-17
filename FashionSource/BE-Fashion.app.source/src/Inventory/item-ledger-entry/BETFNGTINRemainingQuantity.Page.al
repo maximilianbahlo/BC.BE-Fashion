@@ -5,7 +5,7 @@
 page 5407872 "BET FN GTIN Remaining Quantity"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'GTIN Remaining Quantity';
     DataCaptionFields = "BET FN GTIN Code";
     Editable = false;
@@ -13,6 +13,9 @@ page 5407872 "BET FN GTIN Remaining Quantity"
     SourceTable = "Item Ledger Entry";
     Extensible = true;
     Permissions = tabledata "Location" = r;
+    ObsoleteState = Pending;
+    ObsoleteReason = '#48293 Pending removal - Reason deprecated (will be removed in version 30.5)';
+    ObsoleteTag = '27.5';
 
     layout
     {

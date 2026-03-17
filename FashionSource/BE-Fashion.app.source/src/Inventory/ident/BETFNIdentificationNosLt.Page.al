@@ -107,10 +107,16 @@ page 5079202 "BET FN Identification Nos Lt"
                         Caption = 'Remaining Quantity';
                         ToolTip = 'Remaining Quantity.';
                         Image = ItemLedger;
+                        Visible = false;
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#48293 Pending removal - Reason deprecated (will be removed in version 30.5)';
+                        ObsoleteTag = '27.5';
 
                         trigger OnAction()
                         begin
+#pragma warning disable AL0432
                             Rec.ShowEntries(true);
+#pragma warning restore AL0432
                         end;
                     }
                     action("&All Entries2")
@@ -118,10 +124,16 @@ page 5079202 "BET FN Identification Nos Lt"
                         Caption = 'All Entries';
                         ToolTip = 'All Entries.';
                         Image = ItemLedger;
+                        Visible = false;
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#48293 Pending removal - Reason deprecated (will be removed in version 30.5)';
+                        ObsoleteTag = '27.5';
 
                         trigger OnAction()
                         begin
+#pragma warning disable AL0432
                             Rec.ShowEntries(false);
+#pragma warning restore AL0432
                         end;
                     }
                 }

@@ -202,10 +202,16 @@ page 5079438 "BET FN Identification Card"
                         Caption = 'Remaining Quantity';
                         ToolTip = 'Remaining Quantity';
                         Image = ItemLedger;
+                        Visible = false;
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#48293 Pending removal - Reason deprecated (will be removed in version 30.5)';
+                        ObsoleteTag = '27.5';
 
                         trigger OnAction()
                         begin
+#pragma warning disable AL0432
                             Rec.ShowEntries(true);
+#pragma warning restore AL0432
                         end;
                     }
                     action("&All Entries")
@@ -213,10 +219,16 @@ page 5079438 "BET FN Identification Card"
                         Caption = 'All Entries';
                         ToolTip = 'All Entries';
                         Image = ItemLedger;
+                        Visible = false;
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#48293 Pending removal - Reason deprecated (will be removed in version 30.5)';
+                        ObsoleteTag = '27.5';
 
                         trigger OnAction()
                         begin
+#pragma warning disable AL0432
                             Rec.ShowEntries(false);
+#pragma warning restore AL0432
                         end;
                     }
                 }
@@ -231,11 +243,23 @@ page 5079438 "BET FN Identification Card"
                 actionref("&Statistics_Promoted"; "&Statistics")
                 {
                 }
+#pragma warning disable AL0432
                 actionref("&Remaining Quantity_Promoted"; "&Remaining Quantity")
+#pragma warning restore AL0432
                 {
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#48293 Pending removal - Reason deprecated (will be removed in version 30.5)';
+                    ObsoleteTag = '27.5';
                 }
+#pragma warning disable AL0432
                 actionref("&All Entries_Promoted"; "&All Entries")
+#pragma warning restore AL0432
                 {
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#48293 Pending removal - Reason deprecated (will be removed in version 30.5)';
+                    ObsoleteTag = '27.5';
                 }
             }
         }

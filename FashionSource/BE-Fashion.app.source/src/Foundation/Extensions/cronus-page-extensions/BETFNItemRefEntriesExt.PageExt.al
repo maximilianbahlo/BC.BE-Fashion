@@ -49,6 +49,10 @@ pageextension 5079312 "BET FN ItemRefEntries Ext" extends "Item Reference Entrie
                                   Open = const(true);
                     RunPageView = sorting("Item No.", Open, "Variant Code", Positive, "Location Code", "Posting Date");
                     ShortcutKey = 'Ctrl+F7';
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#48293 Pending removal - Reason deprecated (will be removed in version 30.5)';
+                    ObsoleteTag = '27.5';
                 }
             }
         }

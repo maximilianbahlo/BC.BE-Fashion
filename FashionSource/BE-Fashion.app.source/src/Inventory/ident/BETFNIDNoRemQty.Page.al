@@ -5,7 +5,7 @@
 page 5079234 "BET FN ID No Rem Qty"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'Ident No. Remaining Quantity';
     DataCaptionFields = "Lot No.";
     Editable = false;
@@ -13,6 +13,9 @@ page 5079234 "BET FN ID No Rem Qty"
     SourceTable = "Item Ledger Entry";
     Extensible = true;
     Permissions = tabledata "Location" = r;
+    ObsoleteState = Pending;
+    ObsoleteReason = '#48293 Pending removal - Reason deprecated (will be removed in version 30.5)';
+    ObsoleteTag = '27.5';
 
     layout
     {

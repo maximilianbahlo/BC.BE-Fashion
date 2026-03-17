@@ -745,6 +745,7 @@ table 5079201 "BET FN Identification Card"
         SetChangeCheckOff_G := SetChangeCheckOff_P;
     end;
 
+    [Obsolete('#48293 Pending removal - Reason deprecated (will be removed in version 30.5)', '27.5')]
     procedure ShowEntries(OnlyOpenEntries_P: Boolean)
     var
         ItemLedgerEntry_LT: Record "Item Ledger Entry";
