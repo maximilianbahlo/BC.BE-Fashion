@@ -150,16 +150,9 @@ table 5594071 "BET FN Value Added Serv. Ass."
 
     trigger OnInsert()
     var
-        ValueAddedServicesAssigned_LT: Record "BET FN Value Added Serv. Ass.";
+        SequenceNoMgt: Codeunit "Sequence No. Mgt.";
     begin
-        if "Entry No." = 0 then begin
-            ValueAddedServicesAssigned_LT.Reset();
-            if ValueAddedServicesAssigned_LT.FindLast() then
-                "Entry No." := ValueAddedServicesAssigned_LT."Entry No." + 1
-            else
-                "Entry No." := 1;
-        end else
-            "Entry No." := "Entry No." + 1;
+        "Entry No." := SequenceNoMgt.GetNextSeqNo(Database::"BET FN Value Added Serv. Ass.");
     end;
 
     procedure SetSource(RecRef_PRR: RecordRef; MasterData_P: Boolean)
