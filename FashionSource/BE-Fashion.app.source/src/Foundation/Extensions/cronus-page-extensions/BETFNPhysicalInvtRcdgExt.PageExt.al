@@ -260,23 +260,9 @@ pageextension 5407723 "BET FN Physical Invt Rcdg Ext" extends "Phys. Inventory R
 
                 trigger OnAction()
                 var
-                    // PhysInvtRecordHeader: Record "Phys. Invt. Record Header";
-                    PhysInventoryOrderHeader_LT: Record "Phys. Invt. Order Header";
-                    // ImportPhysInvtRecording: XMLport "Import Phys. Invt. Recording";
                     PhysInventoryMgt_LC: Codeunit "BET FN Physical Inventory Mgt";
                 begin
-                    Rec.TestField("Order No.");
-#pragma warning disable LC0068 // TODO: - refactor Code in PageExtension
-                    PhysInventoryOrderHeader_LT.Get(Rec."Order No.");
-#pragma warning restore LC0068 // TODO: - refactor Code in PageExtension
-                    PhysInventoryMgt_LC.ImportPhysInventoryFile('', false, false, false, false, PhysInventoryOrderHeader_LT, Rec);
-                    exit;
-
-                    // PhysInvtRecordHeader.Copy(Rec);
-
-                    // ImportPhysInvtRecording.Set(PhysInvtRecordHeader);
-                    // ImportPhysInvtRecording.Run();
-                    // Clear(ImportPhysInvtRecording);
+                    PhysInventoryMgt_LC.ImportRecordingLines(Rec);
                 end;
             }
             action("BET FN Check Document")
@@ -335,23 +321,12 @@ pageextension 5407723 "BET FN Physical Invt Rcdg Ext" extends "Phys. Inventory R
 
     trigger OnOpenPage()
     var
-        UserSetup_LT: Record "User Setup";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+        PhysInvtRecordHeaderFunc_LC: Codeunit "BET FN Phys Invt Rec Hdr Func";
     begin
-#pragma warning disable LC0068 // TODO: - refactor Code in PageExtension
-        EnabledScanFactor_G := UserSetup_LT.Get(UserId()); //AND UserSetup_LT."Inv. Change Scan Qty. allowed";
-#pragma warning restore LC0068 // TODO: - refactor Code in PageExtension
-        Factor_G := 1;
-
-        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
-        if BETFNFashionSetup."Item Picture Level" = BETFNFashionSetup."Item Picture Level"::"Assigned Colours" then
-            UseAssignedColours := true
-        else
-            UseAssignedColours := false;
+        PhysInvtRecordHeaderFunc_LC.PreparePageSettings_FN(Factor_G, EnabledScanFactor_G, UseAssignedColours);
     end;
 
     var
-        BETFNFashionSetup: Record "BET FN Fashion Setup";
         BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
         Cancel_G: Boolean;
         EnabledScanFactor_G: Boolean;

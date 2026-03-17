@@ -51,6 +51,42 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
         BETFNFashionDocument.Insert(true);
     end;
 
+    procedure TakePictureForSalesLine(var SalesLine: Record "Sales Line")
+    var
+        BETFNFashionDocSrcTabs: Record "BET FN Fashion Doc Src Tabs";
+        MyNotification: Notification;
+        SourceRef: RecordRef;
+        ExternalDocumentErrorLbl: Label 'No external documents can be created for table %1. Please add the table in the external documents setup.', Comment = '%1';
+    begin
+        if not BETFNFashionDocSrcTabs.Get(Database::"Sales Line") then begin
+            MyNotification.Message := StrSubstNo(ExternalDocumentErrorLbl, SalesLine.TableCaption);
+            MyNotification.Scope := NotificationScope::LocalScope;
+            MyNotification.Send();
+        end
+        else begin
+            SourceRef.GetTable(SalesLine);
+            CreateDocumentFromCamera(SourceRef);
+        end;
+    end;
+
+    procedure TakePictureForPurchaseLine(var PurchaseLine: Record "Purchase Line")
+    var
+        BETFNFashionDocSrcTabs: Record "BET FN Fashion Doc Src Tabs";
+        MyNotification: Notification;
+        SourceRef: RecordRef;
+        ExternalDocumentErrorLbl: Label 'No external documents can be created for table %1. Please add the table in the external documents setup.', Comment = '%1';
+    begin
+        if not BETFNFashionDocSrcTabs.Get(Database::"Purchase Line") then begin
+            MyNotification.Message := StrSubstNo(ExternalDocumentErrorLbl, PurchaseLine.TableCaption);
+            MyNotification.Scope := NotificationScope::LocalScope;
+            MyNotification.Send();
+        end
+        else begin
+            SourceRef.GetTable(PurchaseLine);
+            CreateDocumentFromCamera(SourceRef);
+        end;
+    end;
+
     /// <summary>
     /// Creates a new fashion document from a camera upload.
     /// </summary>

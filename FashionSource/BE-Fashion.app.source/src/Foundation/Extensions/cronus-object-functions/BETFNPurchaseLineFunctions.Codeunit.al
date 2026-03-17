@@ -1952,7 +1952,15 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         end;
     end;
 
+    procedure SetVendorColourVisible(VendorNo: Code[20]; var BETFNShowVendorColours: Boolean)
+    var
+        Vendor: Record Vendor;
+    begin
+        Vendor.SetLoadFields("BET FN Use Vendor Colours");
 
+        if Vendor.Get(VendorNo) then
+            BETFNShowVendorColours := Vendor."BET FN Use Vendor Colours";
+    end;
 
     [Obsolete('#34214 Pending removal - Combined InitRecord_FN + InitHeaderDefaults_FN')]
     [IntegrationEvent(false, false)]

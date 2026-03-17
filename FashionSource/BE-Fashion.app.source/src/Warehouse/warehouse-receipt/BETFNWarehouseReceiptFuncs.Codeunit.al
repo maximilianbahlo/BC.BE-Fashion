@@ -199,6 +199,25 @@ codeunit 5138690 "BET FN Warehouse Receipt Funcs"
         WhsRecInsNotOrderedPos_LR.RunModal();
     end;
 
+    procedure SetCreateAdviceAllowed(Location_P: Code[10]; IsSourceAdvice: Boolean; var CreateAdviceAllowed: Boolean)
+    var
+        Location_LT: Record Location;
+    begin
+        if Location_LT.Get(Location_P) then
+            CreateAdviceAllowed := (not IsSourceAdvice and (Location_LT."BET FN Advice Def Target Loc" <> '') and Location_LT."BET FN Advice Location")
+        else
+            CreateAdviceAllowed := false;
+    end;
+
+    procedure IsBinMandatory(Location_P: Code[10]; var IsBinMandantory: Boolean)
+    var
+        Location_LT: Record Location;
+    begin
+        IsBinMandantory := (Location_P <> '') and
+                             Location_LT.Get(Location_P) and
+                             Location_LT."Bin Mandatory";
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnBeforeValidatePurchOrderNo(var WarehouseReceiptHeader_PT: Record "Warehouse Receipt Header"; var WarehouseRequest_PT: Record "Warehouse Request"; var PurchOrder_P: Code[20]; var IsHandled: Boolean)
     begin

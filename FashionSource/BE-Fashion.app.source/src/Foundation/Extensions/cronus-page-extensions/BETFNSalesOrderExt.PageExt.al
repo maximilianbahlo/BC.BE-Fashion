@@ -506,8 +506,10 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                 ApplicationArea = All;
 
                 trigger OnValidate()
+                var
+                    BETFNSalesHeaderFunctions: Codeunit "BET FN Sales Header Functions";
                 begin
-                    SetReceivingAddressFieldsEditable();
+                    BETFNSalesHeaderFunctions.SetReceivingAddressFieldsEditable(Rec, ReceivingAddressFieldsEditable);
                 end;
             }
         }
@@ -858,22 +860,12 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
 
                     trigger OnAction()
                     var
-                        SalesLine: Record "Sales Line";
+                        SalesLineFunctions: Codeunit "BET FN Sales Line Functions";
                     begin
-#pragma warning disable LC0068 // TODO: - refactor Code in PageExtension                        
                         // [licensing]
                         BETFNLicenseCheckMgt.CheckLicense();
-
-                        SalesLine.Reset();
-                        SalesLine.SetRange("Document Type", Rec."Document Type");
-                        SalesLine.SetRange("Document No.", Rec."No.");
-                        if SalesLine.FindSet(true) then
-                            repeat
-                                SalesLine.Validate("Qty. to Ship", SalesLine."Outstanding Quantity");
-                                SalesLine.Modify();
-                            until SalesLine.Next() = 0;
+                        SalesLineFunctions.SetQtyToShipToOutstanding(Rec);
                         CurrPage.Update(false);
-#pragma warning restore LC0068 // TODO: - refactor Code in PageExtension                        
                     end;
                 }
                 action("BET FN Quantity To &receive To Zero")
@@ -885,23 +877,11 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
 
                     trigger OnAction()
                     var
-                        SalesLine: Record "Sales Line";
+                        SalesLineFunctions: Codeunit "BET FN Sales Line Functions";
                     begin
                         // [licensing]
                         BETFNLicenseCheckMgt.CheckLicense();
-
-                        SalesLine.Reset();
-                        SalesLine.SetRange("Document Type", Rec."Document Type");
-                        SalesLine.SetRange("Document No.", Rec."No.");
-#pragma warning disable LC0068 // TODO: - refactor Code in PageExtension
-                        if SalesLine.FindSet(true) then
-#pragma warning restore LC0068 // TODO: - refactor Code in PageExtension
-                            repeat
-                                SalesLine.Validate("Qty. to Ship", 0);
-#pragma warning disable LC0068 // TODO: - refactor Code in PageExtension
-                                SalesLine.Modify();
-#pragma warning restore LC0068 // TODO: - refactor Code in PageExtension
-                            until SalesLine.Next() = 0;
+                        SalesLineFunctions.SetQtyToReceiveToZero(Rec);
                         CurrPage.Update(false);
                     end;
                 }
@@ -914,21 +894,13 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
 
                     trigger OnAction()
                     var
-                        SalesLine: Record "Sales Line";
+                        SalesLineFunctions: Codeunit "BET FN Sales Line Functions";
                     begin
-#pragma warning disable LC0068 // TODO: - refactor Code in PageExtension                        
                         // [licensing]
                         BETFNLicenseCheckMgt.CheckLicense();
+                        SalesLineFunctions.SetQtyToInvoiceFromShippedNotInvoiced(Rec);
+                        CurrPage.Update(false);
 
-                        SalesLine.Reset();
-                        SalesLine.SetRange("Document Type", Rec."Document Type");
-                        SalesLine.SetRange("Document No.", Rec."No.");
-                        if SalesLine.FindSet(true) then
-                            repeat
-                                SalesLine.Validate("Qty. to Invoice", SalesLine."Qty. Shipped Not Invoiced");
-                                SalesLine.Modify();
-                            until SalesLine.Next() = 0;
-#pragma warning restore LC0068 // TODO: - refactor Code in PageExtension                            
                     end;
                 }
                 action("BET FN Quantity To i&nvoice = 0")
@@ -940,22 +912,12 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
 
                     trigger OnAction()
                     var
-                        SalesLine: Record "Sales Line";
+                        SalesLineFunctions: Codeunit "BET FN Sales Line Functions";
                     begin
-#pragma warning disable LC0068 // TODO: - refactor Code in PageExtension                          
                         // [licensing]
                         BETFNLicenseCheckMgt.CheckLicense();
-
-                        SalesLine.Reset();
-                        SalesLine.SetRange("Document Type", Rec."Document Type");
-                        SalesLine.SetRange("Document No.", Rec."No.");
-
-                        if SalesLine.FindSet(true) then
-                            repeat
-                                SalesLine.Validate("Qty. to Invoice", 0);
-                                SalesLine.Modify();
-                            until SalesLine.Next() = 0;
-#pragma warning restore LC0068 // TODO: - refactor Code in PageExtension                              
+                        SalesLineFunctions.SetQtyToInvoiceZero(Rec);
+                        CurrPage.Update(false);
                     end;
                 }
                 action("BET FN Quantity To in&voice = Quantity To Receive")
@@ -967,23 +929,11 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
 
                     trigger OnAction()
                     var
-                        SalesLine: Record "Sales Line";
+                        SalesLineFunctions: Codeunit "BET FN Sales Line Functions";
                     begin
                         // [licensing]
                         BETFNLicenseCheckMgt.CheckLicense();
-
-                        SalesLine.Reset();
-                        SalesLine.SetRange("Document Type", Rec."Document Type");
-                        SalesLine.SetRange("Document No.", Rec."No.");
-#pragma warning disable LC0068 // TODO: - refactor Code in PageExtension                        
-                        if SalesLine.FindSet(true) then
-#pragma warning restore LC0068 // TODO: - refactor Code in PageExtension
-                            repeat
-                                SalesLine.Validate("Qty. to Invoice", SalesLine."Qty. to Ship");
-#pragma warning disable LC0068 // TODO: - refactor Code in PageExtension                                
-                                SalesLine.Modify();
-#pragma warning restore LC0068 // TODO: - refactor Code in PageExtension
-                            until SalesLine.Next() = 0;
+                        SalesLineFunctions.SetQtyToInvoiceFromQtyToShip(Rec);
                         CurrPage.Update(false);
                     end;
                 }
@@ -1112,10 +1062,12 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
     end;
 
     trigger OnAfterGetCurrRecord()
+    var
+        BETFNSalesHeaderFunctions: Codeunit "BET FN Sales Header Functions";
     begin
         CurrPage."BET FN ICDS Factbox".Page.SetSourceRecord(Rec);
-        SetVASVisibility();
-        SetReceivingAddressFieldsEditable();
+        BETFNSalesHeaderFunctions.SetVASVisibility(Rec, VASFactboxVisibleDocument, VASFactboxVisibleItem);
+        BETFNSalesHeaderFunctions.SetReceivingAddressFieldsEditable(Rec, ReceivingAddressFieldsEditable);
     end;
 
     var
@@ -1160,47 +1112,6 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
     begin
         // [licensing]
         BETFNLicenseCheckMgt1.CheckLicense();
-    end;
-
-    local procedure SetVASVisibility()
-    var
-        BETFNValueAddedServicesAssigned: Record "BET FN Value Added Serv. Ass.";
-        SalesLine: Record "Sales Line";
-    begin
-#pragma warning disable LC0068 // TODO: - refactor Code in PageExtension         
-        //Visibility of VAS Factbox for whole order
-        BETFNValueAddedServicesAssigned.Reset();
-        BETFNValueAddedServicesAssigned.SetRange("Source Table", Database::"Sales Header");
-        BETFNValueAddedServicesAssigned.SetRange("Source SystemId", Rec.SystemId);
-        if BETFNValueAddedServicesAssigned.IsEmpty() then
-            VASFactboxVisibleDocument := false
-        else
-            VASFactboxVisibleDocument := true;
-
-        //Visibility of VAS Factbox for sales lines  
-        SalesLine.Reset();
-        SalesLine.SetRange("Document No.", Rec."No.");
-        if SalesLine.FindSet() then
-            repeat
-                BETFNValueAddedServicesAssigned.Reset();
-                BETFNValueAddedServicesAssigned.SetRange("Source Table", Database::"Sales Line");
-                BETFNValueAddedServicesAssigned.SetRange("Source SystemId", SalesLine.SystemId);
-                if not BETFNValueAddedServicesAssigned.IsEmpty() then begin
-                    VASFactboxVisibleItem := true;
-                    exit;
-                end;
-            until SalesLine.Next() = 0;
-        VASFactboxVisibleItem := false;
-#pragma warning restore LC0068 // TODO: - refactor Code in PageExtension        
-    end;
-
-    local procedure SetReceivingAddressFieldsEditable()
-    var
-        BETFNSalesChannel: Record "BET FN Sales Channel";
-    begin
-#pragma warning disable LC0068 // TODO: - refactor Code in PageExtension        
-        ReceivingAddressFieldsEditable := BETFNSalesChannel.Get(Rec."BET FN Sales Channel Code") and BETFNSalesChannel."Use Receiving Address";
-#pragma warning restore LC0068 // TODO: - refactor Code in PageExtension
     end;
 
     /// <summary>

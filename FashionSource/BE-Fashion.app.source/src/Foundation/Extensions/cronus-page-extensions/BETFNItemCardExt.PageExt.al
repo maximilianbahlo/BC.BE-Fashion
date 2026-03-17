@@ -914,20 +914,9 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
 
                 trigger OnAction()
                 var
-                    BETFNFashionSetup: Record "BET FN Fashion Setup";
-                    BETFNProductPlanning: Record "BET FN Product Planning";
-                    BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
-                    NoProductPlanDefinedErr: Label 'No Product Plan defined for Season %1.', Comment = '%1';
+                    BETFNItemFunctions: Codeunit "BET FN Item Functions";
                 begin
-#pragma warning disable LC0068 // TODO: refactor Code in PageExtension
-                    BETFNFashionSetup.Get();
-#pragma warning restore LC0068 // TODO: refactor Code in PageExtension
-                    if BETFNFashionSetup."Current Purchase Season" = '' then
-                        BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", BETFNFashionSetup.FieldNo("Current Purchase Season"));
-                    if not BETFNProductPlanning.PlanExistsForItem(Rec, BETFNProductPlanning) then
-                        Error(NoProductPlanDefinedErr, BETFNFashionSetup."Current Purchase Season")
-                    else
-                        Page.RunModal(0, BETFNProductPlanning);
+                    BETFNItemFunctions.OpenPlannedDeliveryDates(Rec);
                 end;
             }
 

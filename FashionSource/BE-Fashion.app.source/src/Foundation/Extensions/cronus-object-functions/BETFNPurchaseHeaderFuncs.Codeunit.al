@@ -527,6 +527,38 @@ codeunit 5079402 "BET FN Purchase Header Funcs"
             PurchaseHeader."Inbound Whse. Handling Time" := TargetLocation."Inbound Whse. Handling Time";
     end;
 
+    procedure PreparePageSettings_FN(var ShowAllColours: Boolean; var ProductionSubVisible: Boolean; var ShowExpRecDateMandatory: Boolean; var UseAssignedColours: Boolean)
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNProvidingSetup: Record "BET FN Providing Setup";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+    begin
+        ShowAllColours := true;
+        if not BETFNProvidingSetup.Get() then
+            Clear(BETFNProvidingSetup);
+
+        ProductionSubVisible := BETFNProvidingSetup."Component Providing active";
+
+        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+        ShowExpRecDateMandatory := BETFNFashionSetup."Check PO Exp. Rec. Date";
+
+        if BETFNFashionSetup."Item Picture Level" = BETFNFashionSetup."Item Picture Level"::"Assigned Colours" then
+            UseAssignedColours := true
+        else
+            UseAssignedColours := false;
+    end;
+
+    procedure GetReturnReasonDescription(ReturnReason: Code[10]; var ReturnReasonText: Text[100])
+    var
+        ReturnReason_LT: Record "Return Reason";
+    begin
+        ReturnReasonText := '';
+        if ReturnReason <> '' then begin
+            ReturnReason_LT.Get(ReturnReason);
+            ReturnReasonText := ReturnReason_LT.Description;
+        end;
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnCalcLeadTimeFN_OnBeforeValidateExpectedReceiptDate(var PurchaseHeader: Record "Purchase Header"; FieldNo: Integer; var IsHandled: Boolean)
     begin

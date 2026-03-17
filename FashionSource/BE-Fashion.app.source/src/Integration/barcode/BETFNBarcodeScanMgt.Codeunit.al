@@ -793,6 +793,85 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
         exit("BET FN Barcode Scan Source"::" ");
     end;
 
+    procedure HandleBarcodeScan(Barcode: Code[50]; Cancel: Boolean; LocationCode: Code[10]; PostingDate: Date; DocumentNo: Code[20]; EntryType: Option; var ItemJnlLine: Record "Item Journal Line"; var LastScanItemNo: Code[20]; var LastScanItemDescription: Text[50]; var LastScanSize: Code[10]; var LastScanColour: Code[35]; var LastScanColourText: Text[50]; var LastEAN: Code[50]; var QtyScannedLastSKU: Decimal; var QtyTotalScanned: Decimal)
+    var
+        ColoursAssigned_LT: Record "BET FN Colours Assigned";
+        IdentCard_LT: Record "BET FN Identification Card";
+        ItemJournalLine_LT: Record "Item Journal Line";
+        ItemVariant: Record "Item Variant";
+        VariantCode_L: Code[10];
+        Barcode_L: Code[20];
+        ItemNo_L: Code[20];
+        BETFNBarcodeScanSource: Enum "BET FN Barcode Scan Source";
+    begin
+        Clear(LastScanItemNo);
+        Clear(LastScanItemDescription);
+        Clear(LastScanSize);
+        Clear(LastScanColour);
+        Clear(LastScanColourText);
+        Clear(LastEAN);
+
+        if Barcode = '' then
+            exit;
+
+        if LocationCode = '' then
+            exit;
+
+        if PostingDate = 0D then
+            exit;
+
+        if DocumentNo = '' then
+            exit;
+
+        Clear(ItemJournalLine_LT);
+
+        Barcode_L := CopyStr(Barcode, 1, MaxStrLen(Barcode_L));
+        InsertEANFromBarcodeToItemJournalLine(Barcode_L, Cancel, LocationCode, PostingDate, DocumentNo, EntryType, ItemJnlLine);
+
+        BETFNBarcodeScanSource := CheckBarcodeEx(Barcode_L, ItemNo_L, VariantCode_L);
+        if BETFNBarcodeScanSource = BETFNBarcodeScanSource::" " then
+            exit;
+
+        case BETFNBarcodeScanSource of
+            BETFNBarcodeScanSource::GTIN, BETFNBarcodeScanSource::"Item Identifier", BETFNBarcodeScanSource::"Item Reference":
+                begin
+                    ItemVariant.Get(ItemNo_L, VariantCode_L);
+                    LastScanItemNo := ItemNo_L;
+                    LastScanItemDescription := CopyStr(ItemVariant.Description, 1, MaxStrLen(LastScanItemDescription));
+                    LastScanSize := ItemVariant."BET FN Size";
+                    LastScanColour := ItemVariant."BET FN Colour";
+                    LastEAN := Barcode_L;
+                end;
+            BETFNBarcodeScanSource::"Identification Card":
+                begin
+                    IdentCard_LT.Get(Barcode_L);
+                    LastScanItemNo := IdentCard_LT."Item No.";
+                    LastScanItemDescription := CopyStr(IdentCard_LT.Description, 1, MaxStrLen(LastScanItemDescription));
+                    LastScanSize := IdentCard_LT.Size;
+                    LastScanColour := IdentCard_LT.Colour;
+                    LastEAN := IdentCard_LT."No.";
+                end;
+        end;
+
+        ColoursAssigned_LT.Get(LastScanItemNo, LastScanColour);
+        LastScanColourText := ColoursAssigned_LT."Colour Description";
+
+        ItemJournalLine_LT.Reset();
+        ItemJournalLine_LT.SetRange("Journal Template Name", ItemJnlLine."Journal Template Name");
+        ItemJournalLine_LT.SetRange("Journal Batch Name", ItemJnlLine."Journal Batch Name");
+        ItemJournalLine_LT.SetRange("Document No.", DocumentNo);
+        ItemJournalLine_LT.SetRange("Location Code", LocationCode);
+        ItemJournalLine_LT.SetRange("Posting Date", PostingDate);
+        ItemJournalLine_LT.SetRange("Item No.", ItemNo_L);
+        ItemJournalLine_LT.SetRange("Variant Code", VariantCode_L);
+        ItemJournalLine_LT.CalcSums(Quantity);
+        QtyScannedLastSKU := ItemJournalLine_LT.Quantity;
+        ItemJournalLine_LT.SetRange("Item No.");
+        ItemJournalLine_LT.SetRange("Variant Code");
+        ItemJournalLine_LT.CalcSums(Quantity);
+        QtyTotalScanned := ItemJournalLine_LT.Quantity;
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnAfterInsertEANFromBarcodeToTransLine(TransferHeader: Record "Transfer Header"; var TransferLine: Record "Transfer Line"; IsCancel: Boolean)
     begin

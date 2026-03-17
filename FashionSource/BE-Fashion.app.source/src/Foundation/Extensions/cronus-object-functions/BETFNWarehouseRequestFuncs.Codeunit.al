@@ -62,6 +62,61 @@ codeunit 5079414 "BET FN Warehouse Request Funcs"
 
     end;
 
+    procedure RunSourceDocumentPage(var WarehouseRequest: Record "Warehouse Request")
+    var
+        AdviceHeader: Record "BET FN Advice Header";
+        ProdOrder: Record "Production Order";
+        PurchHeader: Record "Purchase Header";
+        SalesHeader: Record "Sales Header";
+        ServiceHeader: Record "Service Header";
+        TransHeader: Record "Transfer Header";
+        PageManagement: Codeunit "Page Management";
+    begin
+        case WarehouseRequest."Source Document" of
+            WarehouseRequest."Source Document"::"Purchase Order":
+                begin
+                    PurchHeader.Get(WarehouseRequest."Source Subtype", WarehouseRequest."Source No.");
+                    PageManagement.PageRun(PurchHeader);
+                end;
+            WarehouseRequest."Source Document"::"Purchase Return Order":
+                begin
+                    PurchHeader.Get(WarehouseRequest."Source Subtype", WarehouseRequest."Source No.");
+                    PageManagement.PageRun(PurchHeader);
+                end;
+            WarehouseRequest."Source Document"::"Sales Order":
+                begin
+                    SalesHeader.Get(WarehouseRequest."Source Subtype", WarehouseRequest."Source No.");
+                    PageManagement.PageRun(SalesHeader);
+                end;
+            WarehouseRequest."Source Document"::"Sales Return Order":
+                begin
+                    SalesHeader.Get(WarehouseRequest."Source Subtype", WarehouseRequest."Source No.");
+                    PageManagement.PageRun(SalesHeader);
+                end;
+            WarehouseRequest."Source Document"::"Inbound Transfer", WarehouseRequest."Source Document"::"Outbound Transfer":
+                begin
+                    TransHeader.Get(WarehouseRequest."Source No.");
+                    PageManagement.PageRun(TransHeader);
+                end;
+            WarehouseRequest."Source Document"::"Prod. Consumption", WarehouseRequest."Source Document"::"Prod. Output":
+                begin
+                    ProdOrder.Get(WarehouseRequest."Source Subtype", WarehouseRequest."Source No.");
+                    PageManagement.PageRun(ProdOrder);
+                end;
+            WarehouseRequest."Source Document"::"Service Order":
+                begin
+                    ServiceHeader.Get(WarehouseRequest."Source Subtype", WarehouseRequest."Source No.");
+                    PageManagement.PageRun(ServiceHeader);
+                end;
+            WarehouseRequest."Source Document"::"BET FN Advice":
+                begin
+                    AdviceHeader.Get(WarehouseRequest."Source No.");
+                    PageManagement.PageRun(AdviceHeader);
+                    exit;
+                end;
+        end;
+    end;
+
     /// <summary>
     /// InsertBillToInfoFromSalesHeader.
     /// </summary>

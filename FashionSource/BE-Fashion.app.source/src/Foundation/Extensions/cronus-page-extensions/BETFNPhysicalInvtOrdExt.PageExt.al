@@ -112,18 +112,11 @@ pageextension 5407719 "BET FN Physical Invt Ord Ext" extends "Physical Inventory
 
                 trigger OnAction()
                 var
-                    PhysInvtRecordingHeader_LT: Record "Phys. Invt. Record Header";
                     PhysInventoryMgt_LC: Codeunit "BET FN Physical Inventory Mgt";
                 begin
                     Clear(PhysInventoryMgt_LC);
                     PhysInventoryMgt_LC.StartImportFile(Rec);
-
-                    PhysInvtRecordingHeader_LT.Reset();
-                    PhysInvtRecordingHeader_LT.SetRange("Order No.", Rec."No.");
-#pragma warning disable LC0068 // TODO: - refactor Code in PageExtension
-                    if PhysInvtRecordingHeader_LT.FindLast() then
-#pragma warning restore LC0068 // TODO: - refactor Code in PageExtension
-                        Page.Run(Page::"Phys. Inventory Recording", PhysInvtRecordingHeader_LT);
+                    PhysInventoryMgt_LC.OpenLastPhysInvRecording(Rec);
                 end;
             }
         }
@@ -140,24 +133,10 @@ pageextension 5407719 "BET FN Physical Invt Ord Ext" extends "Physical Inventory
 
                 trigger OnAction()
                 var
-                    PhysInvtOrderHeader_LT: Record "Phys. Invt. Order Header";
-                    PhysInvtRecordingHeader_LT: Record "Phys. Invt. Record Header";
                     PhysInventoryMgt_LC: Codeunit "BET FN Physical Inventory Mgt";
-                    RecordingNo_L: Integer;
                 begin
-                    PhysInvtOrderHeader_LT := Rec;
-                    PhysInvtOrderHeader_LT.SetRecFilter();
-
                     Clear(PhysInventoryMgt_LC);
-                    RecordingNo_L := PhysInventoryMgt_LC.CreateManualNewPhysInvRecording(Rec);
-
-                    if RecordingNo_L > 0 then
-#pragma warning disable LC0068 // TODO: - refactor Code in PageExtension
-                        if PhysInvtRecordingHeader_LT.Get(PhysInvtOrderHeader_LT."No.", RecordingNo_L) then begin
-#pragma warning restore LC0068 // TODO: - refactor Code in PageExtension
-                            PhysInvtRecordingHeader_LT.SetRecFilter();
-                            Page.Run(Page::"Phys. Inventory Recording", PhysInvtRecordingHeader_LT);
-                        end;
+                    PhysInventoryMgt_LC.CreateAndOpenManualRecording(Rec);
                 end;
             }
         }

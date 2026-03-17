@@ -111,88 +111,12 @@ pageextension 5407709 "BET FN Item Journal Ext" extends "Item Journal"
 
                     trigger OnValidate()
                     var
-                        ColoursAssigned_LT: Record "BET FN Colours Assigned";
-                        IdentCard_LT: Record "BET FN Identification Card";
-                        ItemJournalLine_LT: Record "Item Journal Line";
-                        ItemVariant: Record "Item Variant";
                         BarcodeScanMgt_LC: Codeunit "BET FN Barcode Scan Mgt";
-                        VariantCode_L: Code[10];
-                        Barcode_L: Code[20];
-                        ItemNo_L: Code[20];
-                        BETFNBarcodeScanSource: Enum "BET FN Barcode Scan Source";
                     begin
-#pragma warning disable LC0068 // TODO: - refactor Code in PageExtension                        
-                        Clear(LastScanItemNo_G);
-                        Clear(LastScanItemDescription_G);
-                        Clear(LastScanSize_G);
-                        Clear(LastScanColour_G);
-                        Clear(LastScanColourText_G);
-                        Clear(LastEAN_G);
-
-                        if Barcode_G = '' then
-                            exit;
-
-                        if LocationCode_G = '' then
-                            exit;
-
-                        if PostingDate_G = 0D then
-                            exit;
-
-                        if DocumentNo_G = '' then
-                            exit;
-
-                        Clear(ItemJournalLine_LT);
-
-                        Barcode_L := CopyStr(Barcode_G, 1, MaxStrLen(Barcode_L));
-                        BarcodeScanMgt_LC.InsertEANFromBarcodeToItemJournalLine(Barcode_L, Cancel_G, LocationCode_G, PostingDate_G, DocumentNo_G, EntryType_G, Rec);
-
-                        BETFNBarcodeScanSource := BarcodeScanMgt_LC.CheckBarcodeEx(Barcode_L, ItemNo_L, VariantCode_L);
-                        if BETFNBarcodeScanSource = BETFNBarcodeScanSource::" " then
-                            exit;
-
-                        case BETFNBarcodeScanSource of
-                            BETFNBarcodeScanSource::GTIN, BETFNBarcodeScanSource::"Item Identifier", BETFNBarcodeScanSource::"Item Reference":
-                                if ItemVariant.Get(ItemNo_L, VariantCode_L) then begin
-                                    LastScanItemNo_G := ItemNo_L;
-                                    LastScanItemDescription_G := CopyStr(ItemVariant.Description, 1, MaxStrLen(LastScanItemDescription_G));
-                                    LastScanSize_G := ItemVariant."BET FN Size";
-                                    LastScanColour_G := ItemVariant."BET FN Colour";
-                                    LastEAN_G := Barcode_L;
-                                end;
-                            BETFNBarcodeScanSource::"Identification Card":
-                                begin
-                                    IdentCard_LT.Get(Barcode_L);
-                                    LastScanItemNo_G := IdentCard_LT."Item No.";
-                                    LastScanItemDescription_G := CopyStr(IdentCard_LT.Description, 1, MaxStrLen(LastScanItemDescription_G));
-                                    LastScanSize_G := IdentCard_LT.Size;
-                                    LastScanColour_G := IdentCard_LT.Colour;
-                                    LastEAN_G := IdentCard_LT."No.";
-                                end;
-                        end;
-
-                        ColoursAssigned_LT.Get(LastScanItemNo_G, LastScanColour_G);
-                        LastScanColourText_G := ColoursAssigned_LT."Colour Description";
-
-                        ItemJournalLine_LT.Reset();
-                        ItemJournalLine_LT.SetRange("Journal Template Name", Rec."Journal Template Name");
-                        ItemJournalLine_LT.SetRange("Journal Batch Name", Rec."Journal Batch Name");
-                        ItemJournalLine_LT.SetRange("Document No.", DocumentNo_G);
-                        ItemJournalLine_LT.SetRange("Location Code", LocationCode_G);
-                        ItemJournalLine_LT.SetRange("Posting Date", PostingDate_G);
-                        ItemJournalLine_LT.SetRange("Item No.", ItemNo_L);
-                        ItemJournalLine_LT.SetRange("Variant Code", VariantCode_L);
-                        ItemJournalLine_LT.CalcSums(Quantity);
-                        QtyScannedLastSKU_G := ItemJournalLine_LT.Quantity;
-                        ItemJournalLine_LT.SetRange("Item No.");
-                        ItemJournalLine_LT.SetRange("Variant Code");
-                        ItemJournalLine_LT.CalcSums(Quantity);
-                        QtyTotalScanned_G := ItemJournalLine_LT.Quantity;
-
+                        BarcodeScanMgt_LC.HandleBarcodeScan(Barcode_G, Cancel_G, LocationCode_G, PostingDate_G, DocumentNo_G, EntryType_G, Rec, LastScanItemNo_G, LastScanItemDescription_G, LastScanSize_G, LastScanColour_G, LastScanColourText_G, LastEAN_G, QtyScannedLastSKU_G, QtyTotalScanned_G);
                         Clear(Barcode_G);
                         Cancel_G := false;
-
                         CurrPage.Update(false);
-#pragma warning restore LC0068 // TODO: - refactor Code in PageExtension                        
                     end;
                 }
                 field("BET FN Cancel"; Cancel_G)

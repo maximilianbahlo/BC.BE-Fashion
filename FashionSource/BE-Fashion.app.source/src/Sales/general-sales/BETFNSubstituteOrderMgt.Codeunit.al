@@ -9,6 +9,14 @@ codeunit 5079393 "BET FN Substitute Order Mgt"
                       tabledata "Sales Header" = rmi,
                       tabledata "Sales Line" = rmi;
 
+    procedure CreateSubstOrderFromReturnOrdFromLine(var SalesLine: Record "Sales Line")
+    var
+        SalesHeader: Record "Sales Header";
+    begin
+        SalesHeader.Get(SalesLine."Document Type", SalesLine."Document No.");
+        CreateSubstOrderFromReturnOrd(SalesHeader, SalesLine, false);
+    end;
+
     procedure CreateSubstOrderFromReturnOrd(SalesHeader_PT: Record "Sales Header"; var SalesLine_PT: Record "Sales Line"; HideDialog_P: Boolean)
     var
         NewSalesHeader_LT: Record "Sales Header";

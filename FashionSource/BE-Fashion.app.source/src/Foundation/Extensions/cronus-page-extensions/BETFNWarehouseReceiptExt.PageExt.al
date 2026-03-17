@@ -21,8 +21,9 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
             trigger OnAfterValidate()
             begin
                 CurrPage.SaveRecord();
-                IsBinMandatory(Rec."Location Code");
-                SetCreateAdviceAllowed(Rec."Location Code");
+                BETFNWarehouseReceiptFuncs.IsBinMandatory(Rec."Location Code", IsBinMandantory_G);
+                BETFNWarehouseReceiptFuncs.SetCreateAdviceAllowed(Rec."Location Code", IsSourceAdvice_G, CreateAdviceAllowed_G);
+                CurrPage.Update(false);
             end;
         }
 
@@ -475,19 +476,20 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
 
     trigger OnAfterGetCurrRecord()
     begin
-        IsBinMandatory(Rec."Location Code");
+        BETFNWarehouseReceiptFuncs.IsBinMandatory(Rec."Location Code", IsBinMandantory_G);
         IsSourceAdvice();
-        SetCreateAdviceAllowed(Rec."Location Code");
+        BETFNWarehouseReceiptFuncs.SetCreateAdviceAllowed(Rec."Location Code", IsSourceAdvice_G, CreateAdviceAllowed_G);
         CurrPage.WhseReceiptLines.Page.BETFNSetQSQuantEditable(not CreateAdviceAllowed_G);
+        CurrPage.Update(false);
     end;
 
     trigger OnOpenPage()
     var
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
-        IsBinMandatory(Rec."Location Code");
+        BETFNWarehouseReceiptFuncs.IsBinMandatory(Rec."Location Code", IsBinMandantory_G);
         IsSourceAdvice();
-        SetCreateAdviceAllowed(Rec."Location Code");
+        BETFNWarehouseReceiptFuncs.SetCreateAdviceAllowed(Rec."Location Code", IsSourceAdvice_G, CreateAdviceAllowed_G);
         CurrPage.WhseReceiptLines.Page.BETFNSetQSQuantEditable(not CreateAdviceAllowed_G);
 
         BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
@@ -495,17 +497,7 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
             UseAssignedColours := true
         else
             UseAssignedColours := false;
-    end;
 
-    local procedure IsBinMandatory(Location_P: Code[10])
-    var
-        Location_LT: Record Location;
-    begin
-        IsBinMandantory_G := (Location_P <> '') and
-#pragma warning disable LC0068 // TODO: - refactor Code in PageExtension
-                             Location_LT.Get(Location_P) and
-#pragma warning restore LC0068 // TODO: - refactor Code in PageExtension
-                             Location_LT."Bin Mandatory";
         CurrPage.Update(false);
     end;
 
@@ -513,19 +505,6 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
     var
     begin
         IsSourceAdvice_G := Rec."BET FN Source Type" = 5079407;
-    end;
-
-    local procedure SetCreateAdviceAllowed(Location_P: Code[10])
-    var
-        Location_LT: Record Location;
-    begin
-#pragma warning disable LC0068 // TODO: - refactor Code in PageExtension
-        if Location_LT.Get(Location_P) then
-#pragma warning restore LC0068 // TODO: - refactor Code in PageExtension
-            CreateAdviceAllowed_G := (not IsSourceAdvice_G and (Location_LT."BET FN Advice Def Target Loc" <> '') and Location_LT."BET FN Advice Location")
-        else
-            CreateAdviceAllowed_G := false;
-
     end;
 
     local procedure SetActionsVisible()
@@ -558,6 +537,7 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
+        BETFNWarehouseReceiptFuncs: Codeunit "BET FN Warehouse Receipt Funcs";
         CreateAdviceAllowed_G: Boolean;
         ExtDocsNewVisible_G: Boolean;
         ExtDocsVisible_G: Boolean;

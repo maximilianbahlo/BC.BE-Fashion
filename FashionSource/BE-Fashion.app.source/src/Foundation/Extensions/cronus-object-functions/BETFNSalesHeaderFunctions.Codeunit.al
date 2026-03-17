@@ -1295,6 +1295,54 @@ codeunit 5079400 "BET FN Sales Header Functions"
         exit(true);
     end;
 
+    procedure SetReturnReasonText(var ReturnReasonText: Text[100]; ReturnCode: Code[10])
+    var
+        ReturnReason: Record "Return Reason";
+    begin
+        ReturnReasonText := '';
+        if ReturnCode <> '' then begin
+            ReturnReason.Get(ReturnCode);
+            ReturnReasonText := ReturnReason.Description;
+        end;
+    end;
+
+    procedure SetVASVisibility(SalesHeader: Record "Sales Header"; var VASFactboxVisibleDocument: Boolean; var VASFactboxVisibleItem: Boolean)
+    var
+        BETFNValueAddedServicesAssigned: Record "BET FN Value Added Serv. Ass.";
+        SalesLine: Record "Sales Line";
+    begin
+        //Visibility of VAS Factbox for whole order
+        BETFNValueAddedServicesAssigned.Reset();
+        BETFNValueAddedServicesAssigned.SetRange("Source Table", Database::"Sales Header");
+        BETFNValueAddedServicesAssigned.SetRange("Source SystemId", SalesHeader.SystemId);
+        if BETFNValueAddedServicesAssigned.IsEmpty() then
+            VASFactboxVisibleDocument := false
+        else
+            VASFactboxVisibleDocument := true;
+
+        //Visibility of VAS Factbox for sales lines  
+        SalesLine.Reset();
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        if SalesLine.FindSet() then
+            repeat
+                BETFNValueAddedServicesAssigned.Reset();
+                BETFNValueAddedServicesAssigned.SetRange("Source Table", Database::"Sales Line");
+                BETFNValueAddedServicesAssigned.SetRange("Source SystemId", SalesLine.SystemId);
+                if not BETFNValueAddedServicesAssigned.IsEmpty() then begin
+                    VASFactboxVisibleItem := true;
+                    exit;
+                end;
+            until SalesLine.Next() = 0;
+        VASFactboxVisibleItem := false;
+    end;
+
+    procedure SetReceivingAddressFieldsEditable(SalesHeader: Record "Sales Header"; var ReceivingAddressFieldsEditable: Boolean)
+    var
+        BETFNSalesChannel: Record "BET FN Sales Channel";
+    begin
+        ReceivingAddressFieldsEditable := BETFNSalesChannel.Get(SalesHeader."BET FN Sales Channel Code") and BETFNSalesChannel."Use Receiving Address";
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnBeforeValidateShipmentDate(var SalesHeader: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header"; CurrFieldNo_P: Integer; var IsHandled: Boolean)
     begin

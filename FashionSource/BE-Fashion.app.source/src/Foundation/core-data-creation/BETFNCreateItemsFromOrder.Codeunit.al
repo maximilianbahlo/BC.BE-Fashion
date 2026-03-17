@@ -218,6 +218,29 @@ codeunit 5079300 "BET FN Create Items From Order"
         this.PriceListBETFNSourceID := NewValue;
     end;
 
+    procedure CreateItem(var PurchaseLine: Record "Purchase Line")
+    var
+        Item: Record Item;
+        ConfirmManagement: Codeunit "Confirm Management";
+        CreateItemCardQst: Label 'Create new item?';
+    begin
+        if (PurchaseLine.Type <> PurchaseLine.Type::Item) then
+            exit;
+        if (PurchaseLine."No." <> '') then
+            Item.Get(PurchaseLine."No.")
+        else
+            if ConfirmManagement.GetResponse(CreateItemCardQst, true) then begin
+                SetBETFNPriceListSourceType(Enum::"BET FN Price List Source Type"::"Purchase Order");
+                // SetBETFNPriceListSourceSubtype();
+                SetBETFNPriceListSourceNo(PurchaseLine."Document No.");
+                SetBETFNPriceListSourceLineNo(PurchaseLine."Line No.");
+                SetBETFNPriceListSourceNo(PurchaseLine."Document No.");
+                SetBETFNPriceListSourceID(PurchaseLine.SystemId);
+                CreateItemFromOrderLine(PurchaseLine);
+                Commit();
+            end;
+    end;
+
     procedure CreatePrices(PurchaseLine: Record "Purchase Line")
     var
         PriceListHeader: Record "Price List Header";

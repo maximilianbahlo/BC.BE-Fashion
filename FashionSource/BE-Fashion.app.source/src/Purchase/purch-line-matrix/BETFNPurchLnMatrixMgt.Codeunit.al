@@ -1399,6 +1399,15 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
             CheckItemVariant(BETFNPurchaseLineMatrix);
     end;
 
+    procedure HandlePurchaseLineMatrix(var PurchaseLine: Record "Purchase Line")
+    var
+        Vendor: Record Vendor;
+    begin
+        Vendor.Get(PurchaseLine."Buy-from Vendor No.");
+        SetVendorColours(Vendor."BET FN Use Vendor Colours");
+        MatrixOpenPrefacing(PurchaseLine);
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnBeforeMatrixOpenPrefacing(var PurchaseLine: Record "Purchase Line"; var IsHandled: Boolean)
     begin

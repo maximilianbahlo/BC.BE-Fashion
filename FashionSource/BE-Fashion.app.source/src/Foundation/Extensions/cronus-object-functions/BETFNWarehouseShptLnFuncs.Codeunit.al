@@ -277,6 +277,36 @@ codeunit 5138701 "BET FN Warehouse Shpt Ln Funcs"
         OnAfterCheckQtyToShipEqualsPackageQty(WarehouseShipmentLine, xWarehouseShipmentLine, CurrFieldNo);
     end;
 
+    procedure SetVASVisibility(WhseShipmentHeader: Record "Warehouse Shipment Header"; var VASFactboxVisibleDocument: Boolean; var VASFactboxVisibleItem: Boolean)
+    var
+        AssignedVAS: Record "BET FN Value Added Serv. Ass.";
+        WhseShipmentLine: Record "Warehouse Shipment Line";
+    begin
+        //Visibility of VAS Factbox for whole order
+        AssignedVAS.Reset();
+        AssignedVAS.SetRange("Source Table", Database::"Warehouse Shipment Header");
+        AssignedVAS.SetRange("Source SystemId", WhseShipmentHeader.SystemId);
+        if AssignedVAS.IsEmpty() then
+            VASFactboxVisibleDocument := false
+        else
+            VASFactboxVisibleDocument := true;
+
+        //Visibility of VAS Factbox for sales lines  
+        WhseShipmentLine.Reset();
+        WhseShipmentLine.SetRange("No.", WhseShipmentHeader."No.");
+        if WhseShipmentLine.FindSet() then
+            repeat
+                AssignedVAS.Reset();
+                AssignedVAS.SetRange("Source Table", Database::"Warehouse Shipment Line");
+                AssignedVAS.SetRange("Source SystemId", WhseShipmentLine.SystemId);
+                if not AssignedVAS.IsEmpty() then begin
+                    VASFactboxVisibleItem := true;
+                    exit;
+                end;
+            until WhseShipmentLine.Next() = 0;
+        VASFactboxVisibleItem := false;
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckQtyToShipEqualsPackageQty(var WarehouseShipmentLine: Record "Warehouse Shipment Line"; var xWarehouseShipmentLine: Record "Warehouse Shipment Line"; CurrFieldNo: Integer; var IsHandled: Boolean)
     begin

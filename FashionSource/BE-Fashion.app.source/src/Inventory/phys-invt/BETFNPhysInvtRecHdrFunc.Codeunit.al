@@ -148,5 +148,21 @@ codeunit 5138722 "BET FN Phys Invt Rec Hdr Func"
 
         PhysInvtRecordHeader_PT."Location Code" := PhysInvtOrderHeader_LT."Location Code";
     end;
+
+    procedure PreparePageSettings_FN(var Factor: Integer; var EnabledScanFactor: Boolean; var UseAssignedColours: Boolean)
+    var
+        UserSetup_LT: Record "User Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+    begin
+        EnabledScanFactor := UserSetup_LT.Get(UserId()); //AND UserSetup_LT."Inv. Change Scan Qty. allowed";
+        Factor := 1;
+
+        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+        if BETFNFashionSetup."Item Picture Level" = BETFNFashionSetup."Item Picture Level"::"Assigned Colours" then
+            UseAssignedColours := true
+        else
+            UseAssignedColours := false;
+    end;
 }
 

@@ -618,7 +618,6 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                 begin
                     // [licensing]
                     BETFNLicenseCheckMgt.CheckLicense();
-#pragma warning disable LC0068 // TODO: - refactor Code in PageExtension                    
 
                     BETFNProcessChainHeader.Reset();
                     BETFNProcessChainHeader.SetCurrentKey("Assigned Order No.");
@@ -631,7 +630,6 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                     end;
                     Commit();
                     Page.RunModal(Page::"BET FN Process Chain List", BETFNProcessChainHeader);
-#pragma warning restore LC0068 // TODO: - refactor Code in PageExtension                    
                 end;
             }
 
@@ -936,28 +934,12 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
 
     trigger OnOpenPage()
     var
-        BETFNProvidingSetup: Record "BET FN Providing Setup";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+        BETFNPurchaseHeaderFuncs: Codeunit "BET FN Purchase Header Funcs";
     begin
-#pragma warning disable LC0068 // TODO: - refactor Code in PageExtension        
-        ShowAllColours := true;
-        if not BETFNProvidingSetup.Get() then
-            Clear(BETFNProvidingSetup);
-
-        ProductionSubVisibile := BETFNProvidingSetup."Component Providing active";
-
-        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
-        ShowExpRecDateMandatory := BETFNFashionSetup."Check PO Exp. Rec. Date";
-
-        if BETFNFashionSetup."Item Picture Level" = BETFNFashionSetup."Item Picture Level"::"Assigned Colours" then
-            UseAssignedColours := true
-        else
-            UseAssignedColours := false;
-#pragma warning restore LC0068 // TODO: - refactor Code in PageExtension            
+        BETFNPurchaseHeaderFuncs.PreparePageSettings_FN(ShowAllColours, ProductionSubVisibile, ShowExpRecDateMandatory, UseAssignedColours);
     end;
 
     var
-        BETFNFashionSetup: Record "BET FN Fashion Setup";
         BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
         IsCompleteDocument: Boolean;
         ProductionSubVisibile: Boolean;

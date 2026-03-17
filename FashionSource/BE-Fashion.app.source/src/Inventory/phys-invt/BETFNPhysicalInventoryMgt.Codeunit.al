@@ -905,12 +905,49 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         exit(PhysInvtRecordingHeader_LT."Recording No.");
     end;
 
+    procedure CreateAndOpenManualRecording(var PhysInvtOrderHeader: Record "Phys. Invt. Order Header")
+    var
+        PhysInvtRecordingHeader_LT: Record "Phys. Invt. Record Header";
+        PhysInvtOrderHeader_LT: Record "Phys. Invt. Order Header";
+        RecordingNo_L: Integer;
+    begin
+        PhysInvtOrderHeader_LT := PhysInvtOrderHeader;
+        PhysInvtOrderHeader_LT.SetRecFilter();
+
+        RecordingNo_L := CreateManualNewPhysInvRecording(PhysInvtOrderHeader);
+        if RecordingNo_L > 0 then
+            if PhysInvtRecordingHeader_LT.Get(PhysInvtOrderHeader."No.", RecordingNo_L) then begin
+                PhysInvtRecordingHeader_LT.SetRecFilter();
+                Page.Run(Page::"Phys. Inventory Recording", PhysInvtRecordingHeader_LT);
+            end;
+    end;
+
     procedure StartImportFile(var PhysInventoryOrderHeader_PT: Record "Phys. Invt. Order Header")
     var
         PhysInvtRecordingHeader_LT: Record "Phys. Invt. Record Header";
     begin
         Clear(PhysInvtRecordingHeader_LT);
         ImportPhysInventoryFile('', false, false, true, true, PhysInventoryOrderHeader_PT, PhysInvtRecordingHeader_LT);
+    end;
+
+    procedure OpenLastPhysInvRecording(var PhysInvtOrderHeader: Record "Phys. Invt. Order Header")
+    var
+        PhysInvtRecordingHeader_LT: Record "Phys. Invt. Record Header";
+    begin
+        PhysInvtRecordingHeader_LT.Reset();
+        PhysInvtRecordingHeader_LT.SetRange("Order No.", PhysInvtOrderHeader."No.");
+        if PhysInvtRecordingHeader_LT.FindLast() then
+            Page.Run(Page::"Phys. Inventory Recording", PhysInvtRecordingHeader_LT);
+    end;
+
+    procedure ImportRecordingLines(var PhysInvtRecordHeader: Record "Phys. Invt. Record Header")
+    var
+        PhysInventoryOrderHeader_LT: Record "Phys. Invt. Order Header";
+    begin
+        PhysInvtRecordHeader.TestField("Order No.");
+        PhysInventoryOrderHeader_LT.Get(PhysInvtRecordHeader."Order No.");
+        ImportPhysInventoryFile('', false, false, false, false, PhysInventoryOrderHeader_LT, PhysInvtRecordHeader);
+        exit;
     end;
 
     procedure ImportPhysInventoryFile(FileName_P: Text; EraseFileAfterProcessing_P: Boolean; WithoutGUI_P: Boolean; ThrowError_P: Boolean; CreateNewRecording_P: Boolean; var PhysInvtOrderHeader_PT: Record "Phys. Invt. Order Header"; var PhysInvtRecordingHeader_PT: Record "Phys. Invt. Record Header")

@@ -624,7 +624,6 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
     var
         BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
         BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
-        SourceRef: RecordRef;
         BETFNShowVendorColours: Boolean;
         UseCancelEntries: Boolean;
         CreateItemVisible: Boolean;
@@ -645,32 +644,11 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
     /// </summary>
     procedure BETFNCreateItem()
     var
-        Item: Record Item;
         BETFNCreateItemsFromOrder: Codeunit "BET FN Create Items From Order";
-        ConfirmManagement: Codeunit "Confirm Management";
-        CreateItemCardQst: Label 'Create new item?';
     begin
-#pragma warning disable LC0068 // TODO: - refactor Code in PageExtension        
         CurrPage.SaveRecord();
-        if (Rec.Type <> Rec.Type::Item) then
-            exit;
-        if (Rec."No." <> '') then
-            Item.Get(Rec."No.")
-        else
-            if ConfirmManagement.GetResponse(CreateItemCardQst, true) then begin
-                CurrPage.SaveRecord();
-                BETFNCreateItemsFromOrder.SetBETFNPriceListSourceType(Enum::"BET FN Price List Source Type"::"Purchase Order");
-                // BETFNCreateItemsFromOrder.SetBETFNPriceListSourceSubtype();
-                BETFNCreateItemsFromOrder.SetBETFNPriceListSourceNo(Rec."Document No.");
-                BETFNCreateItemsFromOrder.SetBETFNPriceListSourceLineNo(Rec."Line No.");
-                BETFNCreateItemsFromOrder.SetBETFNPriceListSourceNo(Rec."Document No.");
-                BETFNCreateItemsFromOrder.SetBETFNPriceListSourceID(Rec.SystemId);
-                BETFNCreateItemsFromOrder.CreateItemFromOrderLine(Rec);
-                Clear(BETFNCreateItemsFromOrder);
-                CurrPage.Update();
-                Commit();
-            end;
-#pragma warning restore LC0068 // TODO: - refactor Code in PageExtension        
+        BETFNCreateItemsFromOrder.CreateItem(Rec);
+        CurrPage.Update();
     end;
 
     /// <summary>
@@ -678,23 +656,9 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
     /// </summary>
     procedure BETFNTakePicture()
     var
-        BETFNFashionDocSrcTabs: Record "BET FN Fashion Doc Src Tabs";
-        PurchaseLine: Record "Purchase Line";
         BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
-        MyNotification: Notification;
-        ExternalDocumentErrorLbl: Label 'No external documents can be created for table %1. Please add the table in the external documents setup.', Comment = '%1';
     begin
-#pragma warning disable LC0068 // TODO: - refactor Code in PageExtension
-        if not BETFNFashionDocSrcTabs.Get(Database::"Purchase Line") then begin
-            MyNotification.Message := StrSubstNo(ExternalDocumentErrorLbl, PurchaseLine.TableCaption);
-            MyNotification.Scope := NotificationScope::LocalScope;
-            MyNotification.Send();
-        end
-        else begin
-            SourceRef.GetTable(Rec);
-            BETFNFashionDocumentMgt.CreateDocumentFromCamera(SourceRef);
-        end;
-#pragma warning restore LC0068 // TODO: - refactor Code in PageExtension        
+        BETFNFashionDocumentMgt.TakePictureForPurchaseLine(Rec);
     end;
 
     /// <summary>
@@ -702,19 +666,11 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
     /// </summary>
     procedure BETFNCallPurchaseLineMatrix()
     var
-        Vendor: Record Vendor;
         BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
-#pragma warning disable LC0068 // TODO: - refactor Code in PageExtension
-        Vendor.Get(Rec."Buy-from Vendor No.");
-        BETFNPurchLnMatrixMgt.SetVendorColours(Vendor."BET FN Use Vendor Colours");
-
+        BETFNPurchLnMatrixMgt.HandlePurchaseLineMatrix(Rec);
         BETFNCreateItem();
-
-        BETFNPurchLnMatrixMgt.MatrixOpenPrefacing(Rec);
-
         CurrPage.Update();
-#pragma warning restore LC0068 // TODO: - refactor Code in PageExtension        
     end;
 
     /// <summary>
@@ -855,14 +811,9 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
 
     procedure BETFNSetVendorColourVisible(VendorNo: Code[20])
     var
-        Vendor: Record Vendor;
+        BETFNPurchaseLineFunctions: Codeunit "BET FN Purchase Line Functions";
     begin
-#pragma warning disable LC0068 // TODO: - refactor Code in PageExtension        
-        Vendor.SetLoadFields("BET FN Use Vendor Colours");
-
-        if Vendor.Get(VendorNo) then
-            BETFNShowVendorColours := Vendor."BET FN Use Vendor Colours";
-#pragma warning restore LC0068 // TODO: - refactor Code in PageExtension            
+        BETFNPurchaseLineFunctions.SetVendorColourVisible(VendorNo, BETFNShowVendorColours);
     end;
 
     /// <summary>

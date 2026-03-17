@@ -1441,6 +1441,76 @@ codeunit 5079401 "BET FN Sales Line Functions"
         BETFNSalesLineMatrix2.Run();
     end;
 
+    procedure SetQtyToShipToOutstanding(SalesHeader: Record "Sales Header")
+    var
+        SalesLine: Record "Sales Line";
+    begin
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        if SalesLine.FindSet(true) then
+            repeat
+                SalesLine.Validate("Qty. to Ship", SalesLine."Outstanding Quantity");
+                SalesLine.Modify();
+            until SalesLine.Next() = 0;
+    end;
+
+    procedure SetQtyToInvoiceFromQtyToShip(SalesHeader: Record "Sales Header")
+    var
+        SalesLine: Record "Sales Line";
+    begin
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        if SalesLine.FindSet(true) then
+            repeat
+                SalesLine.Validate("Qty. to Invoice", SalesLine."Qty. to Ship");
+                SalesLine.Modify();
+            until SalesLine.Next() = 0;
+    end;
+
+    procedure SetQtyToInvoiceZero(SalesHeader: Record "Sales Header")
+    var
+        SalesLine: Record "Sales Line";
+    begin
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        if SalesLine.FindSet(true) then
+            repeat
+                SalesLine.Validate("Qty. to Invoice", 0);
+                SalesLine.Modify();
+            until SalesLine.Next() = 0;
+    end;
+
+    procedure SetQtyToInvoiceFromShippedNotInvoiced(SalesHeader: Record "Sales Header")
+    var
+        SalesLine: Record "Sales Line";
+    begin
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        if SalesLine.FindSet(true) then
+            repeat
+                SalesLine.Validate("Qty. to Invoice", SalesLine."Qty. Shipped Not Invoiced");
+                SalesLine.Modify();
+            until SalesLine.Next() = 0;
+    end;
+
+    procedure SetQtyToReceiveToZero(SalesHeader: Record "Sales Header")
+    var
+        SalesLine: Record "Sales Line";
+    begin
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        if SalesLine.FindSet(true) then
+            repeat
+                SalesLine.Validate("Qty. to Ship", 0);
+                SalesLine.Modify();
+            until SalesLine.Next() = 0;
+    end;
+
     [Obsolete('#38558: replaced by OnBeforeGetGTINFromSalesLine, switch to the new event immediately', '25.2')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeGetEANFromSalesLine(var SalesLine_PT: Record "Sales Line"; var IsHandled: Boolean)

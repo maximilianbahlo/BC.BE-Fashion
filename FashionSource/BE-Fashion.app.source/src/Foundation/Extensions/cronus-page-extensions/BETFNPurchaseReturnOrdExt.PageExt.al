@@ -77,15 +77,9 @@ pageextension 5407882 "BET FN Purchase Return Ord Ext" extends "Purchase Return 
 
                     trigger OnValidate()
                     var
-                        ReturnReason_LT: Record "Return Reason";
+                        BETFNPurchaseHeaderFuncs: Codeunit "BET FN Purchase Header Funcs";
                     begin
-                        ReturnReasonText_G := '';
-                        if ReturnReason_G <> '' then begin
-#pragma warning disable LC0068 // TODO: - refactor Code in PageExtension
-                            ReturnReason_LT.Get(ReturnReason_G);
-#pragma warning restore LC0068 // TODO: - refactor Code in PageExtension
-                            ReturnReasonText_G := ReturnReason_LT.Description;
-                        end;
+                        BETFNPurchaseHeaderFuncs.GetReturnReasonDescription(ReturnReason_G, ReturnReasonText_G);
                     end;
                 }
                 field("BET FN ReturnReasonText"; ReturnReasonText_G)

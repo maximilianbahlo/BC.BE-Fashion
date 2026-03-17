@@ -164,15 +164,9 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
 
                     trigger OnValidate()
                     var
-                        ReturnReason_LT: Record "Return Reason";
+                        SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
                     begin
-                        ReturnReasonText_G := '';
-                        if ReturnReason_G <> '' then begin
-#pragma warning disable LC0068 // TODO: - refactor Code in PageExtension
-                            ReturnReason_LT.Get(ReturnReason_G);
-#pragma warning restore LC0068 // TODO: - refactor Code in PageExtension
-                            ReturnReasonText_G := ReturnReason_LT.Description;
-                        end;
+                        SalesHeaderFunctions_LC.SetReturnReasonText(ReturnReasonText_G, ReturnReason_G);
                     end;
                 }
                 field("BET FN ReturnReasonText"; ReturnReasonText_G)

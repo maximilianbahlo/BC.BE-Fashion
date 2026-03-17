@@ -1017,6 +1017,24 @@ codeunit 5079410 "BET FN Item Functions"
         end;
     end;
 
+    procedure OpenPlannedDeliveryDates(var Item: Record "Item")
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNProductPlanning: Record "BET FN Product Planning";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+        PageManagement: Codeunit "Page Management";
+        NoProductPlanDefinedErr: Label 'No Product Plan defined for Season %1.', Comment = '%1';
+
+    begin
+        BETFNFashionSetup.Get();
+        if BETFNFashionSetup."Current Purchase Season" = '' then
+            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", BETFNFashionSetup.FieldNo("Current Purchase Season"));
+        if not BETFNProductPlanning.PlanExistsForItem(Item, BETFNProductPlanning) then
+            Error(NoProductPlanDefinedErr, BETFNFashionSetup."Current Purchase Season")
+        else
+            PageManagement.PageRun(BETFNProductPlanning);
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnAfterCopyDefaultValuesFromItemCategory(ItemCategory_LT: Record "Item Category"; var Item_PT: Record Item; var xItem_PT: Record Item)
     begin
