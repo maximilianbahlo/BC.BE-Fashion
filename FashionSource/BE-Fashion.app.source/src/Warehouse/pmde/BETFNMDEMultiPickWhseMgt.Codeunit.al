@@ -650,7 +650,11 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
             PickingCarriageHeader_PT.Type::"One Item Order":
                 WarehouseShipmentHeader_LT.SetRange("BET FN Picking Type", WarehouseShipmentHeader_LT."BET FN Picking Type"::"One Item Order");
         end;
-        WarehouseShipmentHeader_LT.SetFilter("Document Status", '<>%1&<>%2', WarehouseShipmentHeader_LT."Document Status"::"Completely Picked", WarehouseShipmentHeader_LT."Document Status"::"Completely Shipped");
+        WarehouseShipmentHeader_LT.SetFilter("Document Status", '<>%1&<>%2&<>%3&<>%4',
+            WarehouseShipmentHeader_LT."Document Status"::"Completely Picked",
+            WarehouseShipmentHeader_LT."Document Status"::"Completely Shipped",
+            WarehouseShipmentHeader_LT."Document Status"::"Partially Picked",
+            WarehouseShipmentHeader_LT."Document Status"::"Partially Shipped");
         WarehouseShipmentHeader_LT.SetRange("BET FN No Printed", 0);
         OnAfterFilterWhseShipment(WarehouseShipmentHeader_LT, PickingCarriageHeader_PT, LocationCode_P);
         if WarehouseShipmentHeader_LT.FindSet() then
