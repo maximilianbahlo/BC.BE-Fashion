@@ -16,6 +16,7 @@ codeunit 5079476 "BET FN C8510 OverReceiptMgt EH"
         if IsHandled then
             exit;
 
-        IsHandled := BETFNOverReceiptMgt.VerifyOverReceiptQuantity(PurchaseLine, xPurchaseLine);
+        IsHandled := true;
+        BETFNOverReceiptMgt.VerifyOverReceiptQtyWithError(PurchaseLine, xPurchaseLine);
     end;
 }

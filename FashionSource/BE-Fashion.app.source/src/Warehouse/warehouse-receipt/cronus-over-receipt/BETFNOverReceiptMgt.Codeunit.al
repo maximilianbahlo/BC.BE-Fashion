@@ -8,6 +8,9 @@
                       tabledata "Purchase Line" = rm,
                       tabledata "Warehouse Receipt Line" = rm;
 
+    var
+        QtyToSetCustomDimKeyTxt: Label 'Qty. to Set', Locked = true;
+
     trigger OnRun()
     begin
     end;
@@ -171,5 +174,70 @@
 
         BETFNOverReceiptCheck := BETFNFashionSetup."Over-Receipt Percent Handling";
         exit(true);
+    end;
+
+    procedure VerifyOverReceiptQtyWithError(var PurchaseLine: Record "Purchase Line"; var xPurchaseLine: Record "Purchase Line")
+    var
+        OverReceiptCode: Record "Over-Receipt Code";
+        BETFNOverReceiptMgt: Codeunit "BET FN Over-Receipt Mgt.";
+        OverReceiptMgt: Codeunit "Over-Receipt Mgt.";
+        UoMMgt: Codeunit "Unit of Measure Management";
+        ErrorMessageManagement: Codeunit "Error Message Management";
+        OverReceiptQtyBase: Decimal;
+        LineBaseQty: Decimal;
+        MaxOverReceiptBaseQtyAllowed: Decimal;
+        MaxQtyAllowed: Decimal;
+        ShouldCallError: Boolean;
+        ActionableErrorInfo: ErrorInfo;
+        OverReceiptQuantityErrTitleTxt: Label 'Qty. to Receive isn''t valid.';
+        OverReceiptQuantityErrDescriptionTxt: Label 'The selected Over-Receipt Code - %1, allows you to receive up to %2 units.', Comment = '%1 = Over Receipt Code, %2 = numbers of allowed quantity to receive.';
+        OverReceiptSetQtyActionCaptionTxt: Label 'Set value to %1', Comment = '%1 = Quantity to set';
+        OverReceiptSetQtyActionTooltipTxt: Label 'Corrects %1 value to %2.', Comment = '%1 = FieldCaption Qty. to Receive, %2 = Max Quantity Allowed';
+    begin
+        if BETFNOverReceiptMgt.VerifyOverReceiptQuantity(PurchaseLine, xPurchaseLine) then
+            exit;
+        if not OverReceiptMgt.IsOverReceiptAllowed() then
+            exit;
+        OverReceiptCode.Get(PurchaseLine."Over-Receipt Code");
+        OverReceiptQtyBase := UoMMgt.CalcBaseQty(PurchaseLine."Over-Receipt Quantity", PurchaseLine."Qty. per Unit of Measure");
+        LineBaseQty := UoMMgt.CalcBaseQty(xPurchaseLine.Quantity - xPurchaseLine."Over-Receipt Quantity", xPurchaseLine."Qty. per Unit of Measure");
+        MaxOverReceiptBaseQtyAllowed := UoMMgt.RoundQty(LineBaseQty / 100 * OverReceiptCode."Over-Receipt Tolerance %");
+        MaxQtyAllowed := (xPurchaseLine.Quantity - xPurchaseLine."Over-Receipt Quantity") * (1 + OverReceiptCode."Over-Receipt Tolerance %" / 100);
+        MaxQtyAllowed := UoMMgt.RoundQty(MaxQtyAllowed, xPurchaseLine."Qty. Rounding Precision", '<');
+
+        ShouldCallError := OverReceiptQtyBase > MaxOverReceiptBaseQtyAllowed;
+        if ShouldCallError then
+            if MaxQtyAllowed = xPurchaseLine."Qty. to Receive" then
+                Error(OverReceiptQuantityErrTitleTxt)
+            else begin
+                ActionableErrorInfo := ErrorMessageManagement.BuildActionableErrorInfo(OverReceiptQuantityErrTitleTxt,
+                    StrSubstNo(OverReceiptQuantityErrDescriptionTxt, OverReceiptCode.Code, MaxQtyAllowed),
+                    PurchaseLine.SystemId,
+                    StrSubstNo(OverReceiptSetQtyActionCaptionTxt, MaxQtyAllowed),
+                    Codeunit::"BET FN Over-Receipt Mgt.",
+                    'SetMaxAllowedOverReceiptQtyOnWhseReceiptLine',
+                    StrSubstNo(OverReceiptSetQtyActionTooltipTxt, PurchaseLine.FieldCaption("Qty. to Receive"), MaxQtyAllowed));
+                ActionableErrorInfo.CustomDimensions.Add(QtyToSetCustomDimKeyTxt, Format(MaxQtyAllowed));
+                Error(ActionableErrorInfo);
+            end;
+    end;
+
+    internal procedure SetMaxAllowedOverReceiptQtyOnWhseReceiptLine(ErrorInfo: ErrorInfo)
+    var
+        PurchaseLine: Record "Purchase Line";
+        WarehouseReceiptLine: Record "Warehouse Receipt Line";
+        QtyToReceive: Decimal;
+    begin
+        Evaluate(QtyToReceive, ErrorInfo.CustomDimensions.Get(QtyToSetCustomDimKeyTxt));
+        PurchaseLine.GetBySystemId(ErrorInfo.SystemId);
+
+        WarehouseReceiptLine.SetRange("Source Type", Database::"Purchase Line");
+        WarehouseReceiptLine.SetRange("Source Subtype", PurchaseLine."Document Type");
+        WarehouseReceiptLine.SetRange("BET FN Order No", PurchaseLine."Document No.");
+        WarehouseReceiptLine.SetRange("BET FN Order Line No", PurchaseLine."Line No.");
+        if WarehouseReceiptLine.FindFirst() then begin
+            WarehouseReceiptLine.Validate("Qty. to Receive", QtyToReceive);
+            WarehouseReceiptLine.Modify(true);
+        end;
     end;
 }
