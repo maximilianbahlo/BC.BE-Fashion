@@ -71,6 +71,15 @@ page 5407509 "BET FN Scanpage Control Scng"
                             this.TopMost_G := this.SetFormTopMost(true);
                     end;
                 }
+                field(NextScan; this.Instruction_G)
+                {
+                    ToolTip = 'Specifies the next expected scan action. Please follow the displayed instructions.';
+                    ShowCaption = false;
+                    Editable = false;
+                    QuickEntry = false;
+                    Style = Ambiguous;
+                    StyleExpr = true;
+                }
                 field(Multiplier_N; this.Multiplier_G)
                 {
                     ToolTip = 'Specifies the EAN.';
@@ -720,9 +729,15 @@ page 5407509 "BET FN Scanpage Control Scng"
         NoPackageSelectedTxt: Label 'No package selected';
         ScanWhseShipFirstTxt: Label 'Scan a Whse. Shipment first.';
         WeightExpectedTxt: Label 'Weight expected';
+        NextScanShipStationTxt: Label 'Please scan/enter the shipping station.';
+        NextScanWhseShptPackageTxt: Label 'Please scan/enter the warehouse shipment or the package.';
+        NextScanPackageTypeTxt: Label 'Please scan/enter the package type.';
+        NextScanItemTxt: Label 'Please scan/enter the item.';
+        NextScanWeightTxt: Label 'Please enter the weight of the package.';
         ErrorMsg_G: Text;
         Hint_G: Text;
         Input_G: Text;
+        Instruction_G: Text;
         ActualNumberFromTotalText_G: Text[30];
 
         ShippingStationCode: Code[10];
@@ -1314,6 +1329,7 @@ page 5407509 "BET FN Scanpage Control Scng"
                         ShippingStationCode := BETFNShpgStatFcts.UpdateShippingStationValue(ShippingStation);
                         ClearValues(10);
                         BETFNShpgStatFcts.UpdatePrinterSelection(ShippingStationCode);
+                        this.UpdateInstructionText();
                         exit;
                     end else begin
                         SetError(NoShippingStationTxt);
@@ -1342,6 +1358,7 @@ page 5407509 "BET FN Scanpage Control Scng"
                     this.ShippingUnit_GT.Get(this.PackageHeader."Shipping Unit");
                     this.ClearValues(2);
                     this.ScanConfirmSound();
+                    this.UpdateInstructionText();
                 end else
                     this.ClearValues(0);
                 exit;
@@ -1368,6 +1385,7 @@ page 5407509 "BET FN Scanpage Control Scng"
                     end;
                     this.OnEvaluateInputOnAfterSetHintWhseShipment(this.WarehouseShipmentHeader);
                     this.ScanConfirmSound();
+                    this.UpdateInstructionText();
                 end else
                     this.ClearValues(0);
 
@@ -1394,6 +1412,7 @@ page 5407509 "BET FN Scanpage Control Scng"
                         end;
                         this.ClearValues(2);
                         this.ScanConfirmSound();
+                        this.UpdateInstructionText();
                     end else
                         this.ClearValues(1);
                     exit;
@@ -1406,6 +1425,7 @@ page 5407509 "BET FN Scanpage Control Scng"
                     this.Hint_G := this.WeightExpectedTxt;
                     this.ClearValues(3);
                     this.ScanConfirmSound();
+                    this.UpdateInstructionText();
                     this.OnScanCodeWeightBeforeExit();
                     exit;
                 end else
@@ -1447,6 +1467,7 @@ page 5407509 "BET FN Scanpage Control Scng"
                     this.UpdateVASFilterItem();
                     this.ClearValues(3);
                     this.ScanConfirmSound();
+                    this.UpdateInstructionText();
                 end else
                     this.ClearValues(2);
                 exit;
@@ -1484,6 +1505,7 @@ page 5407509 "BET FN Scanpage Control Scng"
                         this.UpdateQuantities();
                         this.ClearValues(3);
                         this.ScanConfirmSound();
+                        this.UpdateInstructionText();
                     end else
                         this.ClearValues(2);
                     exit;
@@ -1524,6 +1546,7 @@ page 5407509 "BET FN Scanpage Control Scng"
                         this.UpdateQuantities();
                         this.ClearValues(3);
                         this.ScanConfirmSound();
+                        this.UpdateInstructionText();
                     end else
                         this.ClearValues(2);
                     exit;
@@ -1541,6 +1564,7 @@ page 5407509 "BET FN Scanpage Control Scng"
                     this.PackageHeader.Validate(Weight, Weight_L);
                     this.PackageHeader.Modify();
                     this.ScanConfirmSound();
+                    this.UpdateInstructionText();
                     Commit();
 
                     case this.Customer_GT."BET FN Package List" of
@@ -1805,6 +1829,8 @@ page 5407509 "BET FN Scanpage Control Scng"
             this.ClearValues(0);
         end else
             this.SetError(this.ScanWhseShipFirstTxt);
+
+        this.UpdateInstructionText();
     end;
 
     /// <summary>
@@ -2055,11 +2081,46 @@ page 5407509 "BET FN Scanpage Control Scng"
         this.InputIsEditable_G := true;
 
         this.ShippingStationEnabled := BETFNShpgStatFunction.SetShippingStationVisibility();
+
+        this.UpdateInstructionText();
     end;
 
     procedure SetShippingStationCode(ShippingStationCodeExt: Code[10])
     begin
         ShippingStationCode := ShippingStationCodeExt;
+    end;
+
+    local procedure UpdateInstructionText()
+    begin
+        Clear(Instruction_G);
+
+        case true of
+            ShippingStationEnabled and (ShippingStationCode = ''):
+                begin
+                    Instruction_G := NextScanShipStationTxt;
+                    exit;
+                end;
+            WarehouseShipmentHeader."No." = '':
+                begin
+                    Instruction_G := NextScanWhseShptPackageTxt;
+                    exit;
+                end;
+            (WarehouseShipmentHeader."No." <> '') and (PackageHeader."No." = '') and (ShippingUnit_GT.Code = ''):
+                begin
+                    Instruction_G := NextScanPackageTypeTxt;
+                    exit;
+                end;
+            QtyTotalToPack_G > 0:
+                begin
+                    Instruction_G := NextScanItemTxt;
+                    exit;
+                end;
+            ModeWeight_G:
+                begin
+                    Instruction_G := NextScanWeightTxt;
+                    exit;
+                end;
+        end;
     end;
 
     [Obsolete('This method is obsolete. Please use ClosePageFunction() in Codeunit "BET FN Shpg Stat Function".', '26.2')]
