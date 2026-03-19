@@ -403,5 +403,72 @@ codeunit 5079418 "BET FN Assembly Line Functions"
         if AssemblyLine_PT."Unit Cost" = 0 then
             AssemblyLine_PT."Unit Cost" := AssemblyLineFunctions_LC.GetUnitPrice_FN(AssemblyLine_PT);
     end;
+
+    /// <summary>
+    /// ValidateGTINCode_FN.
+    /// </summary>
+    /// <param name="AssemblyLine"></param>
+    /// <param name="xAssemblyLine"></param>
+    procedure ValidateGTINCode_FN(var AssemblyLine: Record "Assembly Line"; var xAssemblyLine: Record "Assembly Line")
+    var
+        AssemblyLine_LT: Record "Assembly Line";
+        ItemReference: Record "Item Reference";
+        BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
+    begin
+        AssemblyLine.TestField(Type, AssemblyLine.Type::Item);
+        if (AssemblyLine."BET FN GTIN Code" <> '') and (AssemblyLine."BET FN GTIN Code" <> xAssemblyLine."BET FN GTIN Code") then begin
+            BETFNFashionCheckMgt.CheckGTINCode(AssemblyLine."BET FN GTIN Code", true);
+
+            ItemReference.Reset();
+            ItemReference.BETFNSetGTINReferenceTypeFilter();
+            ItemReference.SetRange("Reference No.", AssemblyLine."BET FN GTIN Code");
+            ItemReference.FindFirst();
+
+            case ItemReference."Reference Type" of
+                "Item Reference Type"::"BET FN GTIN":
+                    begin
+                        AssemblyLine_LT := AssemblyLine;
+                        AssemblyLine.Validate("No.", ItemReference."Item No.");
+                        AssemblyLine.Validate("Variant Code", ItemReference."Variant Code");
+                        AssemblyLine."BET FN GTIN Code" := AssemblyLine_LT."BET FN GTIN Code";
+                    end;
+            end;
+        end;
+    end;
+
+    /// <summary>
+    /// LookupItemNo2_FN.
+    /// </summary>
+    /// <param name="AssemblyLine"></param>
+    procedure LookupItemNo2_FN(var AssemblyLine: Record "Assembly Line")
+    var
+        Item_LT: Record Item;
+    begin
+        Item_LT.Reset();
+        if (AssemblyLine."No." <> '') then
+            Item_LT.Get(AssemblyLine."No.");
+        if Page.RunModal(0, Item_LT) = Action::LookupOK then
+            AssemblyLine.Validate("BET FN Item No 2", Item_LT."No. 2");
+    end;
+
+    /// <summary>
+    /// ValidateItemNo2_FN.
+    /// </summary>
+    /// <param name="AssemblyLine"></param>
+    procedure ValidateItemNo2_FN(var AssemblyLine: Record "Assembly Line")
+    var
+        Item_LT: Record Item;
+        NoIsNotUniqueErr: Label 'No. 2 is not unique.';
+    begin
+        if AssemblyLine."BET FN Item No 2" <> '' then begin
+            Item_LT.Reset();
+            Item_LT.SetCurrentKey("No. 2");
+            Item_LT.SetRange("No. 2", AssemblyLine."BET FN Item No 2");
+            if Item_LT.Find('-') and (Item_LT.Next() = 0) then
+                AssemblyLine.Validate("No.", Item_LT."No.")
+            else
+                Error(NoIsNotUniqueErr);
+        end;
+    end;
 }
 

@@ -876,8 +876,287 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
             end;
     end;
 
+    /// <summary>
+    /// UpdateColour_FN.
+    /// </summary>
+    /// <param name="ItemJournalLine"></param>
+    procedure UpdateColour_FN(var ItemJournalLine: Record "Item Journal Line")
+    var
+        ColourAssi_LT: Record "BET FN Colours Assigned";
+        IdentNoTypeDefaultNotAllowedErr: Label 'Ident No Type Default is not allowed.';
+    begin
+        if ItemJournalLine."BET FN Colour" <> '' then
+            if ItemJournalLine."BET FN Ident Nos Type Enum" = ItemJournalLine."BET FN Ident Nos Type Enum"::Default then
+                Error(IdentNoTypeDefaultNotAllowedErr);
+        if (ItemJournalLine."Item No." <> '') and (ItemJournalLine."BET FN Colour" <> '') then begin
+            ColourAssi_LT.Get(ItemJournalLine."Item No.", ItemJournalLine."BET FN Colour");
+            ItemJournalLine."BET FN Statistic Colour Code" := ColourAssi_LT."Statistic Colour Code";
+            ItemJournalLine."BET FN Colour Description" := ColourAssi_LT."Colour Description";
+        end;
+    end;
+
+    /// <summary>
+    /// UpdateVendorItemNo50_FN.
+    /// </summary>
+    /// <param name="ItemJournalLine"></param>
+    procedure UpdateVendorItemNo50_FN(var ItemJournalLine: Record "Item Journal Line")
+    var
+        Item_LT: Record Item;
+        ItemHasVendorItemNoErr: Label 'Item %1 has a Vendor Item No. %2, and not %3.', Comment = '%1, %2, %3';
+    begin
+        if ItemJournalLine."BET FN Vendor Item No 50" <> '' then begin
+            if ItemJournalLine."Item No." <> '' then begin
+                Item_LT.Get(ItemJournalLine."Item No.");
+                if ItemJournalLine."BET FN Vendor Item No 50" <> Item_LT."Vendor Item No." then
+                    Error(ItemHasVendorItemNoErr, ItemJournalLine."Item No.", Item_LT."Vendor Item No.", ItemJournalLine."BET FN Vendor Item No 50");
+            end;
+            Item_LT.SetCurrentKey("Vendor Item No.");
+            Item_LT.SetRange("Vendor Item No.", ItemJournalLine."BET FN Vendor Item No 50");
+            if ItemJournalLine."BET FN Vendor No" <> '' then
+                Item_LT.SetRange("Vendor No.", ItemJournalLine."BET FN Vendor No");
+            if Item_LT.Find('-') then
+                if Item_LT.Next() = 0 then
+                    ItemJournalLine.Validate("Item No.", Item_LT."No.")
+                else
+                    if Page.RunModal(Page::"Item List", Item_LT) = Action::LookupOK then
+                        ItemJournalLine.Validate("Item No.", Item_LT."No.");
+        end;
+    end;
+
+    /// <summary>
+    /// CheckSeason_FN.
+    /// </summary>
+    /// <param name="ItemJournalLine"></param>
+    /// <param name="xItemJournalLine"></param>
+    procedure CheckSeason_FN(var ItemJournalLine: Record "Item Journal Line"; var xItemJournalLine: Record "Item Journal Line")
+    var
+        Item: Record Item;
+        ItemIsRelatedToSeasonErr: Label 'Item %1 is related to Season %2.', Comment = '%1, %2';
+    begin
+        if Item."No." <> ItemJournalLine."Item No." then
+            Item.Get(ItemJournalLine."Item No.");
+
+        if (ItemJournalLine."BET FN Season" <> xItemJournalLine."BET FN Season") and
+           (ItemJournalLine."Item No." <> '') and
+           (Item."BET FN Season" <> ItemJournalLine."BET FN Season")
+        then
+            Error(ItemIsRelatedToSeasonErr, Item."No.", Item."BET FN Season");
+    end;
+
+    /// <summary>
+    /// UpdateGrossSalesPriceLCY_FN.
+    /// </summary>
+    /// <param name="ItemJournalLine"></param>
+    /// <param name="xItemJournalLine"></param>
+    procedure UpdateGrossSalesPriceLCY_FN(var ItemJournalLine: Record "Item Journal Line"; var xItemJournalLine: Record "Item Journal Line")
+    var
+        Item_LT: Record Item;
+        ItemCat_LT: Record "Item Category";
+        VATPostingSetup_LT: Record "VAT Posting Setup";
+        BETFNItemJnlLineFunctions: Codeunit "BET FN Item Jnl Line Funcs";
+        IsHandled: Boolean;
+        YouCannotChangeErr: Label 'You cannot change %1 when %2 is %3.', Comment = '%1, %2, %3';
+    begin
+        BETFNOnBeforeValidateGrossSalesPriceLCY(ItemJournalLine, IsHandled);
+        if IsHandled then
+            exit;
+
+        if ItemJournalLine."Entry Type" = ItemJournalLine."Entry Type"::Sale then begin
+            Item_LT.Get(ItemJournalLine."Item No.");
+            Item_LT.TestField(Blocked, false);
+
+            ItemJournalLine.TestField("BET FN VAT Prod Posting Group");
+            ItemJournalLine.TestField("BET FN VAT Bus Posting Gr Pr");
+            VATPostingSetup_LT.Get(ItemJournalLine."BET FN VAT Bus Posting Gr Pr", ItemJournalLine."BET FN VAT Prod Posting Group");
+
+            case VATPostingSetup_LT."VAT Calculation Type" of
+                VATPostingSetup_LT."VAT Calculation Type"::"Reverse Charge VAT":
+                    VATPostingSetup_LT."VAT %" := 0;
+                VATPostingSetup_LT."VAT Calculation Type"::"Sales Tax":
+                    Error(YouCannotChangeErr,
+                        ItemJournalLine.FieldCaption("BET FN Gross Sales Price LCY"),
+                        VATPostingSetup_LT.FieldCaption("VAT Calculation Type"),
+                        VATPostingSetup_LT."VAT Calculation Type");
+            end;
+            ItemJournalLine."Unit Amount" := Round(ItemJournalLine."BET FN Gross Sales Price LCY" / (1 + VATPostingSetup_LT."VAT %" / 100), 0.00001);
+
+            if ItemCat_LT.Get(ItemJournalLine."Item Category Code") then
+                if (ItemCat_LT."BET FN Def Calculation Pctg" <> 0) and
+                  (ItemJournalLine."BET FN Ident Nos Type Enum" = ItemJournalLine."BET FN Ident Nos Type Enum"::Default)
+                then
+                    ItemJournalLine."Unit Cost" := Round((ItemJournalLine."BET FN Gross Sales Price LCY" / ((1 + ItemCat_LT."BET FN Def Calculation Pctg" / 100))));
+        end;
+        if (ItemJournalLine."BET FN Real Gs Sales Pr LCY" = 0) and (ItemJournalLine."Entry Type" = ItemJournalLine."Entry Type"::Sale) then
+            ItemJournalLine."BET FN Real Gs Sales Pr LCY" := ItemJournalLine."BET FN Gross Sales Price LCY";
+        if (ItemJournalLine."BET FN Real Gs Sales Pr LCY" <> 0) and (ItemJournalLine."Entry Type" = ItemJournalLine."Entry Type"::Sale) then
+            ItemJournalLine.Validate(ItemJournalLine."BET FN Real Gs Sales Pr LCY")
+        else
+            ItemJournalLine."BET FN Discount Amount Gs LCY" := 0;
+
+        ItemJournalLine."BET FN Valuation Price" := ItemJournalLine."BET FN Gross Sales Price LCY";
+
+        // [consignment]
+        if (ItemJournalLine."BET FN Gross Sales Price LCY" <> xItemJournalLine."BET FN Gross Sales Price LCY") then
+            BETFNItemJnlLineFunctions.CalcUnitCostConsignment(ItemJournalLine);
+    end;
+
+    /// <summary>
+    /// UpdateRealGrossSalesPriceLCY_FN.
+    /// </summary>
+    /// <param name="ItemJournalLine"></param>
+    /// <param name="xItemJournalLine"></param>
+    procedure UpdateRealGrossSalesPriceLCY_FN(var ItemJournalLine: Record "Item Journal Line"; var xItemJournalLine: Record "Item Journal Line"; CurrFieldNo: Integer)
+    var
+        Item_LT: Record Item;
+        ItemCat_LT: Record "Item Category";
+        VATPostingSetup_LT: Record "VAT Posting Setup";
+        BETFNItemJnlLineFunctions: Codeunit "BET FN Item Jnl Line Funcs";
+        NewUnitPrice_L: Decimal;
+        OldUnitPrice_L: Decimal;
+        IsHandled: Boolean;
+        YouCannotChangeErr: Label 'You cannot change %1 when %2 is %3.', Comment = '%1, %2, %3';
+    begin
+        BETFNOnBeforeValidateRealGsSalesPrLCY(ItemJournalLine, IsHandled);
+        if IsHandled then
+            exit;
+
+        if ItemJournalLine."Entry Type" = ItemJournalLine."Entry Type"::Sale then begin
+            Item_LT.Get(ItemJournalLine."Item No.");
+            Item_LT.TestField(Blocked, false);
+
+            ItemJournalLine.TestField("BET FN VAT Prod Posting Group");
+            ItemJournalLine.TestField("BET FN VAT Bus Posting Gr Pr");
+            VATPostingSetup_LT.Get(ItemJournalLine."BET FN VAT Bus Posting Gr Pr", ItemJournalLine."BET FN VAT Prod Posting Group");
+
+            case VATPostingSetup_LT."VAT Calculation Type" of
+                VATPostingSetup_LT."VAT Calculation Type"::"Reverse Charge VAT":
+                    VATPostingSetup_LT."VAT %" := 0;
+                VATPostingSetup_LT."VAT Calculation Type"::"Sales Tax":
+                    Error(YouCannotChangeErr,
+                        ItemJournalLine.FieldCaption("BET FN Real Gs Sales Pr LCY"),
+                        VATPostingSetup_LT.FieldCaption("VAT Calculation Type"),
+                        VATPostingSetup_LT."VAT Calculation Type");
+            end;
+            if (CurrFieldNo = ItemJournalLine.FieldNo("BET FN Real Gs Sales Pr LCY")) and
+               (ItemJournalLine."BET FN Gross Sales Price LCY" = 0)
+            then begin
+                ItemJournalLine."BET FN Gross Sales Price LCY" := ItemJournalLine."BET FN Real Gs Sales Pr LCY";
+                ItemJournalLine."BET FN Valuation Price" := ItemJournalLine."BET FN Gross Sales Price LCY";
+            end;
+            OldUnitPrice_L := Round(ItemJournalLine."BET FN Gross Sales Price LCY" / (1 + VATPostingSetup_LT."VAT %" / 100), 0.00001);
+            ItemJournalLine."Unit Amount" := OldUnitPrice_L;
+
+            if (ItemJournalLine."BET FN Real Gs Sales Pr LCY" <> ItemJournalLine."BET FN Gross Sales Price LCY") then begin
+
+                NewUnitPrice_L := Round(ItemJournalLine."BET FN Real Gs Sales Pr LCY" / (1 + VATPostingSetup_LT."VAT %" / 100), 0.00001);
+                ItemJournalLine."Unit Amount" := NewUnitPrice_L;
+                ItemJournalLine."BET FN Discount Amount Gs LCY" := ItemJournalLine.Quantity * (ItemJournalLine."BET FN Gross Sales Price LCY" - ItemJournalLine."BET FN Real Gs Sales Pr LCY");
+                ItemJournalLine."Discount Amount" := Round(ItemJournalLine."BET FN Discount Amount Gs LCY" / (1 + VATPostingSetup_LT."VAT %" / 100), 0.00001);
+            end else begin
+                ItemJournalLine."BET FN Discount Amount Gs LCY" := 0;
+                ItemJournalLine."Discount Amount" := 0;
+            end;
+
+            if (ItemJournalLine."Item No." = ItemJournalLine."Item Category Code") and ItemCat_LT.Get(ItemJournalLine."Item Category Code") then
+                if (ItemCat_LT."BET FN Def Calculation Pctg" <> 0) and
+                   (ItemJournalLine."BET FN Ident Nos Type Enum" = ItemJournalLine."BET FN Ident Nos Type Enum"::Default)
+                then
+                    ItemJournalLine."Unit Cost" := Round((ItemJournalLine."BET FN Gross Sales Price LCY" / ((1 + ItemCat_LT."BET FN Def Calculation Pctg" / 100))));
+
+            ItemJournalLine.Validate("Unit Amount");
+        end;
+
+        // [consignment]
+        if (ItemJournalLine."BET FN Real Gs Sales Pr LCY" <> xItemJournalLine."BET FN Real Gs Sales Pr LCY") then
+            BETFNItemJnlLineFunctions.CalcUnitCostConsignment(ItemJournalLine);
+    end;
+
+    /// <summary>
+    /// UpdateDiscountAmountGrossLCY_FN.
+    /// </summary>
+    /// <param name="ItemJournalLine"></param>
+    /// <param name="xItemJournalLine"></param>
+    procedure UpdateDiscountAmountGrossLCY_FN(var ItemJournalLine: Record "Item Journal Line"; var xItemJournalLine: Record "Item Journal Line")
+    var
+        Item_LT: Record Item;
+        VATPostingSetup_LT: Record "VAT Posting Setup";
+        GrossDiscount_L: Decimal;
+        GrossReduceMustNotBeLargerThanErr: Label 'Gross Reduce must not be larger than %1.', Comment = '%1';
+        YouCannotChangeErr: Label 'You cannot change %1 when %2 is %3.', Comment = '%1, %2, %3';
+    begin
+        GrossDiscount_L := (ItemJournalLine.Quantity * ItemJournalLine."BET FN Gross Sales Price LCY") -
+                           (ItemJournalLine.Quantity * ItemJournalLine."BET FN Real Gs Sales Pr LCY");
+        if ItemJournalLine."BET FN Discount Amount Gs LCY" > GrossDiscount_L then
+            Error(GrossReduceMustNotBeLargerThanErr, GrossDiscount_L);
+        Item_LT.Get(ItemJournalLine."Item No.");
+        if ItemJournalLine."BET FN Real Gs Sales Pr LCY" <> 0 then
+            Item_LT.TestField("Price Includes VAT", true);
+        Item_LT.TestField(Blocked, false);
+        if Item_LT."Price Includes VAT" then begin
+            ItemJournalLine.TestField("BET FN VAT Prod Posting Group");
+            VATPostingSetup_LT.Get(ItemJournalLine."BET FN VAT Bus Posting Gr Pr", ItemJournalLine."BET FN VAT Prod Posting Group");
+            case VATPostingSetup_LT."VAT Calculation Type" of
+                VATPostingSetup_LT."VAT Calculation Type"::"Reverse Charge VAT":
+                    VATPostingSetup_LT."VAT %" := 0;
+                VATPostingSetup_LT."VAT Calculation Type"::"Sales Tax":
+                    Error(YouCannotChangeErr,
+                        ItemJournalLine.FieldCaption("BET FN Discount Amount Gs LCY"),
+                        VATPostingSetup_LT.FieldCaption("VAT Calculation Type"),
+                        VATPostingSetup_LT."VAT Calculation Type");
+            end;
+            ItemJournalLine."Discount Amount" := Round(ItemJournalLine."BET FN Discount Amount Gs LCY" / (1 + VATPostingSetup_LT."VAT %" / 100), 0.00001);
+        end else
+            ItemJournalLine."Discount Amount" := ItemJournalLine."Discount Amount";
+    end;
+
+    /// <summary>
+    /// UpdateItemNo2_FN.
+    /// </summary>
+    /// <param name="ItemJournalLine"></param>
+    /// <param name="xItemJournalLine"></param>
+    procedure UpdateItemNo2_FN(var ItemJournalLine: Record "Item Journal Line"; var xItemJournalLine: Record "Item Journal Line")
+    var
+        Item_LT: Record Item;
+        NoIsNotUniqueErr: Label 'No. 2 is not unique.';
+    begin
+        if ItemJournalLine."BET FN Item No 2" <> '' then begin
+            Item_LT.Reset();
+            Item_LT.SetCurrentKey("No. 2");
+            Item_LT.SetRange("No. 2", ItemJournalLine."BET FN Item No 2");
+            if Item_LT.Find('-') and (Item_LT.Next() = 0) then
+                ItemJournalLine.Validate("Item No.", Item_LT."No.")
+            else
+                Error(NoIsNotUniqueErr);
+        end;
+    end;
+
+    /// <summary>
+    /// LookupItemNo2_FN.
+    /// </summary>
+    /// <param name="ItemJournalLine"></param>
+    procedure LookupItemNo2_FN(var ItemJournalLine: Record "Item Journal Line")
+    var
+        Item_LT: Record Item;
+    begin
+        if ItemJournalLine."Item No." <> '' then
+            Item_LT.Get(ItemJournalLine."Item No.");
+
+        if Page.RunModal(0, Item_LT) = Action::LookupOK then
+            ItemJournalLine.Validate("BET FN Item No 2", Item_LT."No. 2");
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCalcUnitAmountForPositiveAdjustment(var ItemJournalLine: Record "Item Journal Line"; CalledByFieldNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure BETFNOnBeforeValidateGrossSalesPriceLCY(var ItemJournalLine_PT: Record "Item Journal Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure BETFNOnBeforeValidateRealGsSalesPrLCY(var ItemJournalLine_PT: Record "Item Journal Line"; var IsHandled: Boolean)
     begin
     end;
 }

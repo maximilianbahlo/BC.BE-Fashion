@@ -35,29 +35,9 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             ToolTip = 'Specifies if the sales order is a Block Order.';
             trigger OnValidate()
             var
-                SalesLine_LT: Record "Sales Line";
+                BETFNSalesHeaderFunctions: Codeunit "BET FN Sales Header Functions";
             begin
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension                
-                SalesLine_LT.Reset();
-                SalesLine_LT.SetRange("Document Type", "Document Type");
-                SalesLine_LT.SetRange("Document No.", "No.");
-                SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
-                if SalesLine_LT.Find('-') then
-                    repeat
-                        if "BET FN Block Order" then
-                            SalesLine_LT."BET FN Block Order Quantity" := SalesLine_LT.Quantity
-                        else
-                            SalesLine_LT."BET FN Block Order Quantity" := 0;
-                        SalesLine_LT.Modify();
-                    until SalesLine_LT.Next() = 0;
-
-                SalesLine_LT.Reset();
-                SalesLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");
-                SalesLine_LT.SetRange("Document Type", "Document Type");
-                SalesLine_LT.SetRange("Document No.", "No.");
-                if not SalesLine_LT.IsEmpty() then
-                    SalesLine_LT.ModifyAll("BET FN Block Order", "BET FN Block Order");
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension                    
+                BETFNSalesHeaderFunctions.UpdateBlockOrder_FN(Rec);
             end;
         }
         field(5079242; "BET FN Attached To Blk Ord No"; Code[20])
@@ -122,43 +102,9 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             ToolTip = 'Specifies the Supplier Condition.';
             trigger OnValidate()
             var
-                SupplierCondition_LT: Record "BET FN Supplier Condition";
-                SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
+                BETFNSalesHeaderFunctions: Codeunit "BET FN Sales Header Functions";
             begin
-                if "BET FN Supplier Condition" = '' then begin
-                    Validate("Payment Terms Code", '');
-                    Validate("BET FN Value Date Days", 0);
-                    Validate("Due Date", 0D);
-                    "BET FN Discount Type" := SupplierCondition_LT."Reducing Type";
-                    "BET FN Discount 1 Pctg" := 0;
-                    "BET FN Discount 2 Pctg" := 0;
-                    "BET FN Discount 3 Pctg" := 0;
-                    "BET FN Discount 4 Pctg" := 0;
-                    "BET FN Discount 5 Pctg" := 0;
-                    "BET FN Whole Discount Pctg" := 0;
-                    SalesHeaderFunctions_LC.CalculateReduce_FN(Rec);
-                    Validate("Sell-to Customer No.");
-                end else
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
-                    if SupplierCondition_LT.Get(SupplierCondition_LT.Type::Customer, "Sell-to Customer No.", "BET FN Supplier Condition") then begin
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
-                        if SupplierCondition_LT."Payment Terms Code" <> '' then
-                            Validate("Payment Terms Code", SupplierCondition_LT."Payment Terms Code");
-                        if SupplierCondition_LT."Valuta Days" <> 0 then
-                            Validate("BET FN Value Date Days", SupplierCondition_LT."Valuta Days");
-                        if SupplierCondition_LT."Fixed Due Date" <> 0D then
-                            Validate("Due Date", SupplierCondition_LT."Fixed Due Date");
-                        if SupplierCondition_LT.Season <> '' then
-                            Validate("BET FN Order Season", SupplierCondition_LT.Season);
-                        "BET FN Discount Type" := SupplierCondition_LT."Reducing Type";
-                        "BET FN Discount 1 Pctg" := SupplierCondition_LT."1. Reduce %";
-                        "BET FN Discount 2 Pctg" := SupplierCondition_LT."2. Reduce %";
-                        "BET FN Discount 3 Pctg" := SupplierCondition_LT."3. Reduce %";
-                        "BET FN Discount 4 Pctg" := SupplierCondition_LT."4. Reduce %";
-                        "BET FN Discount 5 Pctg" := SupplierCondition_LT."5. Reduce %";
-                        "BET FN Whole Discount Pctg" := SupplierCondition_LT."Whole Reduce %";
-                        SalesHeaderFunctions_LC.CalculateReduce_FN(Rec);
-                    end;
+                BETFNSalesHeaderFunctions.UpdateSupplierCondition_FN(Rec);
             end;
         }
         field(5079256; "BET FN Order Season"; Code[10])
@@ -337,23 +283,9 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             ToolTip = 'Specifies the Order Type.';
             trigger OnValidate()
             var
-                OrderType_LT: Record "BET FN Order Type";
-                SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
-                OrderTypeRequiresInventoryCheckErr: Label 'The change was prevented because the order type %1 requires an inventory check.\\Changes in an order type without inventory check are allowed.', Comment = '%1';
-                OrderTypeRequiresSeasonColoursCheckErr: Label 'The change was prevented because the order type %1 requires a season colours check.\\Changes in an order type without season colours check are allowed.', Comment = '%1';
+                BETFNSalesHeaderFunctions: Codeunit "BET FN Sales Header Functions";
             begin
-                if xRec."BET FN Order Type Variable" <> "BET FN Order Type Variable" then
-                    if "BET FN Order Type Variable" <> '' then begin
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
-                        OrderType_LT.Get(OrderType_LT.Type::Sale, "BET FN Order Type Variable");
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
-                        if OrderType_LT."Check Availability" then
-                            SalesHeaderFunctions_LC.ErrorIfSalesLinesExist_FN(Rec, FieldCaption("BET FN Order Type Variable"), StrSubstNo(OrderTypeRequiresInventoryCheckErr, "BET FN Order Type Variable"));
-                        if OrderType_LT."Check Season Colours" then
-                            SalesHeaderFunctions_LC.ErrorIfSalesLinesExist_FN(Rec, FieldCaption("BET FN Order Type Variable"), StrSubstNo(OrderTypeRequiresSeasonColoursCheckErr, "BET FN Order Type Variable"));
-                    end else
-                        SalesHeaderFunctions_LC.ErrorIfSalesLinesExist_FN(Rec, FieldCaption("BET FN Order Type Variable"), StrSubstNo(OrderTypeRequiresInventoryCheckErr, "BET FN Order Type Variable"));
-
+                BETFNSalesHeaderFunctions.UpdateOrderTypeVariable_FN(Rec, xRec);
                 UpdateSalesLines(CopyStr(FieldCaption("BET FN Order Type Variable"), 1, 100), false);
             end;
         }
@@ -516,32 +448,9 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             ToolTip = 'Specifies the Agent No.';
             trigger OnValidate()
             var
-                BETFNDocumentCommissionLn: Record "BET FN Document Commission Ln";
-                ConfirmManagement: Codeunit "Confirm Management";
-                UpdateSalesLines: Boolean;
-                RecreateProvLinesMsg: Label 'If you change %1, the existing commission lines will be deleted and new commission lines based on the new information on the header will be created.\\Do you want to continue?', Comment = '%1: FieldCaption';
+                BETFNSalesHeaderFunctions: Codeunit "BET FN Sales Header Functions";
             begin
-                Rec.TestField(Status, Rec.Status::Open);
-
-                if (Rec."BET FN Agent No" <> xRec."BET FN Agent No") and
-                  (Rec."BET FN Agent No" <> '')
-                then begin
-                    BETFNDocumentCommissionLn.Reset();
-                    BETFNDocumentCommissionLn.SetRange("Document Type", Rec."Document Type");
-                    BETFNDocumentCommissionLn.SetRange("Document No.", Rec."No.");
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
-                    if BETFNDocumentCommissionLn.IsEmpty() then
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
-                        UpdateSalesLines := true
-                    else
-                        if GetHideValidationDialog() then
-                            UpdateSalesLines := true
-                        else
-                            UpdateSalesLines := ConfirmManagement.GetResponse(StrSubstNo(RecreateProvLinesMsg, Rec.FieldCaption("BET FN Agent No")), false);
-                end;
-
-                if UpdateSalesLines then
-                    UpdateSalesLines(CopyStr(FieldCaption("BET FN Agent No"), 1, 100), false);
+                BETFNSalesHeaderFunctions.UpdateAgentNo_FN(Rec, xRec);
             end;
         }
         field(5079362; "BET FN Option Order"; Boolean)
@@ -605,16 +514,9 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             ToolTip = 'Specifies the Priority.';
             trigger OnValidate()
             var
-                SalesLine_LT: Record "Sales Line";
+                BETFNSalesHeaderFunctions: Codeunit "BET FN Sales Header Functions";
             begin
-                SalesLine_LT.Reset();
-                SalesLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");
-                SalesLine_LT.SetRange("Document Type", "Document Type");
-                SalesLine_LT.SetRange("Document No.", "No.");
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
-                if not SalesLine_LT.IsEmpty() then
-                    SalesLine_LT.ModifyAll("BET FN Priority", "BET FN Priority");
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension                    
+                BETFNSalesHeaderFunctions.UpdatePriority_FN(Rec);
             end;
         }
         field(5079381; "BET FN Order Quantity"; Decimal)

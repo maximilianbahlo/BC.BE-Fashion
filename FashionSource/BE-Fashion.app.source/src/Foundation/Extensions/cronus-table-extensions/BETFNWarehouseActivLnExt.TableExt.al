@@ -33,21 +33,9 @@ tableextension 5232573 "BET FN Warehouse Activ Ln Ext" extends "Warehouse Activi
 
             trigger OnValidate()
             var
-                Item_LT: Record Item;
-                NoIsNotUniqueErr: Label 'No. 2 is not unique.';
+                WhseActivLineFunctions_LC: Codeunit "BET FN Whse Activity Ln Funcs";
             begin
-                // Fashion WHS...
-                if "BET FN Item No 2" <> '' then begin
-                    Item_LT.Reset();
-                    Item_LT.SetCurrentKey("No. 2");
-                    Item_LT.SetRange("No. 2", "BET FN Item No 2");
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
-                    if Item_LT.Find('-') and (Item_LT.Next() = 0) then
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
-                        Validate("Item No.", Item_LT."No.")
-                    else
-                        Error(NoIsNotUniqueErr);
-                end;
+                WhseActivLineFunctions_LC.ValidateItemNo2_FN(Rec);
             end;
         }
         field(5232651; "BET FN Colour"; Code[35])
@@ -119,7 +107,7 @@ tableextension 5232573 "BET FN Warehouse Activ Ln Ext" extends "Warehouse Activi
                 WarehouseActivityLineBuffer_LT: Record "Warehouse Activity Line";
                 FashionCheckMgt_LC: Codeunit "BET FN Fashion Check Mgt";
             begin
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension                
+#pragma warning disable LC0068              
                 // Fashion WHS...
                 if ("BET FN EAN Code" <> '') and ("BET FN EAN Code" <> xRec."BET FN EAN Code") then begin
 #pragma warning disable AL0432                    
@@ -137,7 +125,7 @@ tableextension 5232573 "BET FN Warehouse Activ Ln Ext" extends "Warehouse Activi
                             end;
                     end;
                 end;
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension                
+#pragma warning restore LC0068  
             end;
         }
         field(5232663; "BET FN GTIN Code"; Code[50])
@@ -149,32 +137,9 @@ tableextension 5232573 "BET FN Warehouse Activ Ln Ext" extends "Warehouse Activi
             ToolTip = 'Specifies the GTIN Code.';
             trigger OnValidate()
             var
-                ItemReference: Record "Item Reference";
-                ItemVariant: Record "Item Variant";
-                WarehouseActivityLineBuffer: Record "Warehouse Activity Line";
-                BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
+                WhseActivLineFunctions_LC: Codeunit "BET FN Whse Activity Ln Funcs";
             begin
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension                
-                if (Rec."BET FN GTIN Code" <> '') and (Rec."BET FN GTIN Code" <> xRec."BET FN GTIN Code") then begin
-                    BETFNFashionCheckMgt.CheckGTINCode(Rec."BET FN GTIN Code", true);
-
-                    ItemReference.Reset();
-                    ItemReference.BETFNSetGTINReferenceTypeFilter();
-                    ItemReference.SetRange("Reference No.", Rec."BET FN GTIN Code");
-                    ItemReference.FindFirst();  // must exist
-
-                    case ItemReference."Reference Type" of
-                        "Item Reference Type"::"BET FN GTIN":
-                            begin
-                                ItemVariant.Get(ItemReference."Item No.", ItemReference."Variant Code");
-                                WarehouseActivityLineBuffer := Rec;
-                                Rec.Validate("Item No.", ItemReference."Item No.");
-                                Rec.Validate("Variant Code", ItemReference."Variant Code");
-                                Rec."BET FN GTIN Code" := WarehouseActivityLineBuffer."BET FN GTIN Code";
-                            end;
-                    end;
-                end;
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension                
+                WhseActivLineFunctions_LC.ValidateGTINCode(Rec, xRec);
             end;
         }
         field(5232656; "BET FN Create From User"; Code[50])

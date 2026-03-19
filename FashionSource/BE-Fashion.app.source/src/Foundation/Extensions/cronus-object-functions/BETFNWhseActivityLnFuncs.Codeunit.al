@@ -538,6 +538,50 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
         IsHandled_P := true;
     end;
 
+    procedure ValidateItemNo2_FN(var WarehouseActivityLine_PT: Record "Warehouse Activity Line")
+    var
+        Item_LT: Record Item;
+        NoIsNotUniqueErr: Label 'No. 2 is not unique.';
+    begin
+        if WarehouseActivityLine_PT."BET FN Item No 2" <> '' then begin
+            Item_LT.Reset();
+            Item_LT.SetCurrentKey("No. 2");
+            Item_LT.SetRange("No. 2", WarehouseActivityLine_PT."BET FN Item No 2");
+            if Item_LT.Find('-') and (Item_LT.Next() = 0) then
+                WarehouseActivityLine_PT.Validate("Item No.", Item_LT."No.")
+            else
+                Error(NoIsNotUniqueErr);
+        end;
+    end;
+
+    procedure ValidateGTINCode(var WarehouseActivityLine_PT: Record "Warehouse Activity Line"; var xWarehouseActivityLine_PT: Record "Warehouse Activity Line")
+    var
+        ItemReference: Record "Item Reference";
+        ItemVariant: Record "Item Variant";
+        WarehouseActivityLineBuffer: Record "Warehouse Activity Line";
+        BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
+    begin
+        if (WarehouseActivityLine_PT."BET FN GTIN Code" <> '') and (WarehouseActivityLine_PT."BET FN GTIN Code" <> xWarehouseActivityLine_PT."BET FN GTIN Code") then begin
+            BETFNFashionCheckMgt.CheckGTINCode(WarehouseActivityLine_PT."BET FN GTIN Code", true);
+
+            ItemReference.Reset();
+            ItemReference.BETFNSetGTINReferenceTypeFilter();
+            ItemReference.SetRange("Reference No.", WarehouseActivityLine_PT."BET FN GTIN Code");
+            ItemReference.FindFirst();  // must exist
+
+            case ItemReference."Reference Type" of
+                "Item Reference Type"::"BET FN GTIN":
+                    begin
+                        ItemVariant.Get(ItemReference."Item No.", ItemReference."Variant Code");
+                        WarehouseActivityLineBuffer := WarehouseActivityLine_PT;
+                        WarehouseActivityLine_PT.Validate("Item No.", ItemReference."Item No.");
+                        WarehouseActivityLine_PT.Validate("Variant Code", ItemReference."Variant Code");
+                        WarehouseActivityLine_PT."BET FN GTIN Code" := WarehouseActivityLineBuffer."BET FN GTIN Code";
+                    end;
+            end;
+        end;
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnAfterFirstLineSetWhsDocumentOnHeader(var WarehouseActivityHeader: Record "Warehouse Activity Header"; WarehouseActivityLine: Record "Warehouse Activity Line"; WarehouseShipmentHeader: Record "Warehouse Shipment Header")
     begin

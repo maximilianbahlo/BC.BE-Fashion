@@ -60,19 +60,10 @@ tableextension 5079439 "BET FN Warehouse Shpt Ln Ext" extends "Warehouse Shipmen
             ToolTip = 'Specifies the Size.';
             trigger OnValidate()
             var
-                SizesAss_LT: Record "BET FN Sizes Assigned";
                 WhseShptLineFunctions_LC: Codeunit "BET FN Warehouse Shpt Ln Funcs";
             begin
                 WhseShptLineFunctions_LC.UpdateAmountsToShip_FN(Rec);
-
-                if "BET FN Size" <> '' then begin
-                    SizesAss_LT.Reset();
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
-                    SizesAss_LT.Get("BET FN Size Run", "BET FN Size");
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
-                    "BET FN Size Sequence" := SizesAss_LT.Sequence;
-                end else
-                    "BET FN Size Sequence" := 0;
+                WhseShptLineFunctions_LC.UpdateSizeFields_FN(Rec);
             end;
         }
         field(5079215; "BET FN Colour"; Code[35])
@@ -83,19 +74,10 @@ tableextension 5079439 "BET FN Warehouse Shpt Ln Ext" extends "Warehouse Shipmen
             ToolTip = 'Specifies the Colour.';
             trigger OnValidate()
             var
-                ColAss_LT: Record "BET FN Colours Assigned";
                 WhseShptLineFunctions_LC: Codeunit "BET FN Warehouse Shpt Ln Funcs";
             begin
                 WhseShptLineFunctions_LC.UpdateAmountsToShip_FN(Rec);
-
-                if "BET FN Colour" <> '' then begin
-                    ColAss_LT.Reset();
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
-                    ColAss_LT.Get("Item No.", "BET FN Colour");
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
-                    "BET FN Colour Description" := ColAss_LT."Colour Description";
-                end else
-                    "BET FN Colour Description" := '';
+                WhseShptLineFunctions_LC.UpdateColourInfo_FN(Rec);
             end;
         }
         field(5079220; "BET FN EAN Code"; Code[20])
@@ -318,13 +300,9 @@ tableextension 5079439 "BET FN Warehouse Shpt Ln Ext" extends "Warehouse Shipmen
             ToolTip = 'Specifies the Item No. 2.';
             trigger OnLookup()
             var
-                Item_LT: Record Item;
+                WhseShptLineFunctions_LC: Codeunit "BET FN Warehouse Shpt Ln Funcs";
             begin
-                Item_LT.Reset();
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
-                Item_LT.Get("Item No.");
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
-                if Page.RunModal(0, Item_LT) = Action::LookupOK then;
+                WhseShptLineFunctions_LC.LookupItemNo2_FN(Rec);
             end;
         }
         field(5407508; "BET FN Quantity For Manual Pkg"; Decimal)

@@ -147,5 +147,40 @@ codeunit 5138710 "BET FN BOM Component Functions"
         // Übernommen aus TAB90 CopyFromItem().
         BOMComponent_PT."BET FN No 2" := Item_PT."No. 2";
     end;
+
+    /// <summary>
+    /// LookupNo2_FN.
+    /// </summary>
+    /// <param name="BOMComponent"></param>
+    procedure LookupNo2_FN(var BOMComponent: Record "BOM Component")
+    var
+        Item_LT: Record Item;
+    begin
+        Item_LT.Reset();
+        if (BOMComponent."No." <> '') then
+            Item_LT.Get(BOMComponent."No.");
+        if Page.RunModal(0, Item_LT) = Action::LookupOK then
+            BOMComponent.Validate("BET FN No 2", Item_LT."No. 2");
+    end;
+
+    /// <summary>
+    /// ValidateNo2_FN.
+    /// </summary>
+    /// <param name="BOMComponent"></param>
+    procedure ValidateNo2_FN(var BOMComponent: Record "BOM Component")
+    var
+        Item_LT: Record Item;
+        NoIsNotUniqueErr: Label 'No. 2 is not unique.';
+    begin
+        if BOMComponent."BET FN No 2" <> '' then begin
+            Item_LT.Reset();
+            Item_LT.SetCurrentKey("No. 2");
+            Item_LT.SetRange("No. 2", BOMComponent."BET FN No 2");
+            if Item_LT.Find('-') and (Item_LT.Next() = 0) then
+                BOMComponent.Validate("No.", Item_LT."No.")
+            else
+                Error(NoIsNotUniqueErr);
+        end;
+    end;
 }
 

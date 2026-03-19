@@ -229,5 +229,71 @@ codeunit 5138728 "BET FN Assembly Header Funcs"
         AssemblyHeader_PT."BET FN Item No 2" := Item_PT."No. 2";
         GetGTIN(AssemblyHeader_PT);
     end;
+
+    /// <summary>
+    /// ValidateGTINCode.
+    /// </summary>
+    /// <param name="AssemblyHeader"></param>
+    /// <param name="xAssemblyHeader"></param>
+    procedure ValidateGTINCode(var AssemblyHeader: Record "Assembly Header"; var xAssemblyHeader: Record "Assembly Header")
+    var
+        AssemblyHeader_LT: Record "Assembly Header";
+        ItemReference: Record "Item Reference";
+        BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
+    begin
+        if (AssemblyHeader."BET FN GTIN Code" <> '') and (AssemblyHeader."BET FN GTIN Code" <> xAssemblyHeader."BET FN GTIN Code") then begin
+            BETFNFashionCheckMgt.CheckGTINCode(AssemblyHeader."BET FN GTIN Code", true);
+
+            ItemReference.Reset();
+            ItemReference.BETFNSetGTINReferenceTypeFilter();
+            ItemReference.SetRange("Reference No.", AssemblyHeader."BET FN GTIN Code");
+            ItemReference.FindFirst();
+
+            case ItemReference."Reference Type" of
+                "Item Reference Type"::"BET FN GTIN":
+                    begin
+                        AssemblyHeader_LT := AssemblyHeader;
+                        AssemblyHeader.Validate("No.", ItemReference."Item No.");
+                        AssemblyHeader.Validate("Variant Code", ItemReference."Variant Code");
+                        AssemblyHeader."BET FN GTIN Code" := AssemblyHeader_LT."BET FN GTIN Code";
+                    end;
+            end;
+        end;
+    end;
+
+    /// <summary>
+    /// LookupItemNo2_FN.
+    /// </summary>
+    /// <param name="AssemblyHeader"></param>
+    procedure LookupItemNo2_FN(var AssemblyHeader: Record "Assembly Header")
+    var
+        Item_LT: Record Item;
+    begin
+        Item_LT.Reset();
+        if AssemblyHeader."Item No." <> '' then
+            Item_LT.Get(AssemblyHeader."Item No.");
+        if Page.RunModal(0, Item_LT) = Action::LookupOK then
+            AssemblyHeader.Validate("BET FN Item No 2", Item_LT."No. 2");
+    end;
+
+    /// <summary>
+    /// ValidateItemNo2_FN.
+    /// </summary>
+    /// <param name="AssemblyHeader"></param>
+    procedure ValidateItemNo2_FN(var AssemblyHeader: Record "Assembly Header")
+    var
+        Item_LT: Record Item;
+        NoIsNotUniqueErr: Label 'No. 2 is not unique.';
+    begin
+        if AssemblyHeader."BET FN Item No 2" <> '' then begin
+            Item_LT.Reset();
+            Item_LT.SetCurrentKey("No. 2");
+            Item_LT.SetRange("No. 2", AssemblyHeader."BET FN Item No 2");
+            if Item_LT.Find('-') and (Item_LT.Next() = 0) then
+                AssemblyHeader.Validate("Item No.", Item_LT."No.")
+            else
+                Error(NoIsNotUniqueErr);
+        end;
+    end;
 }
 

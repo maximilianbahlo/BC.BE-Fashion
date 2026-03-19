@@ -83,9 +83,9 @@ tableextension 5407841 "BET FN Assembly Header Ext" extends "Assembly Header"
 #pragma warning disable AL0432                    
                     FashionCheckMgt_LC.CheckEANCode("BET FN EAN Code", true);
 #pragma warning restore AL0432                    
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
+#pragma warning disable LC0068 
                     EAN_LT.Get("BET FN EAN Code");
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
+#pragma warning restore LC0068
                     case EAN_LT."EAN Type" of
                         EAN_LT."EAN Type"::"Item Variant":
                             begin
@@ -112,30 +112,9 @@ tableextension 5407841 "BET FN Assembly Header Ext" extends "Assembly Header"
 
             trigger OnValidate()
             var
-                AssemblyHeader: Record "Assembly Header";
-                ItemReference: Record "Item Reference";
-                BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
+                AssemblyHeaderFunctions_LC: Codeunit "BET FN Assembly Header Funcs";
             begin
-                if (Rec."BET FN GTIN Code" <> '') and (Rec."BET FN GTIN Code" <> xRec."BET FN GTIN Code") then begin
-                    BETFNFashionCheckMgt.CheckGTINCode(Rec."BET FN GTIN Code", true);
-
-                    ItemReference.Reset();
-                    ItemReference.BETFNSetGTINReferenceTypeFilter();
-                    ItemReference.SetRange("Reference No.", Rec."BET FN GTIN Code");
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
-                    ItemReference.FindFirst();  // must exist
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
-
-                    case ItemReference."Reference Type" of
-                        "Item Reference Type"::"BET FN GTIN":
-                            begin
-                                AssemblyHeader := Rec;
-                                Rec.Validate("No.", ItemReference."Item No.");
-                                Rec.Validate("Variant Code", ItemReference."Variant Code");
-                                Rec."BET FN GTIN Code" := AssemblyHeader."BET FN GTIN Code";
-                            end;
-                    end;
-                end;
+                AssemblyHeaderFunctions_LC.ValidateGTINCode(Rec, xRec);
             end;
         }
 
@@ -146,33 +125,16 @@ tableextension 5407841 "BET FN Assembly Header Ext" extends "Assembly Header"
             ToolTip = 'Specifies the Item No. 2.';
             trigger OnLookup()
             var
-                Item_LT: Record Item;
+                AssemblyHeaderFunctions_LC: Codeunit "BET FN Assembly Header Funcs";
             begin
-                Item_LT.Reset();
-                if ("Item No." <> '') then
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
-                    Item_LT.Get("Item No.");
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
-                if Page.RunModal(0, Item_LT) = Action::LookupOK then
-                    Validate("BET FN Item No 2", Item_LT."No. 2");
+                AssemblyHeaderFunctions_LC.LookupItemNo2_FN(Rec);
             end;
 
             trigger OnValidate()
             var
-                Item_LT: Record Item;
-                NoIsNotUniqueErr: Label 'No. 2 is not unique.';
+                AssemblyHeaderFunctions_LC: Codeunit "BET FN Assembly Header Funcs";
             begin
-                if "BET FN Item No 2" <> '' then begin
-                    Item_LT.Reset();
-                    Item_LT.SetCurrentKey("No. 2");
-                    Item_LT.SetRange("No. 2", "BET FN Item No 2");
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
-                    if Item_LT.Find('-') and (Item_LT.Next() = 0) then
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
-                        Validate("Item No.", Item_LT."No.")
-                    else
-                        Error(NoIsNotUniqueErr);
-                end;
+                AssemblyHeaderFunctions_LC.ValidateItemNo2_FN(Rec);
             end;
         }
     }

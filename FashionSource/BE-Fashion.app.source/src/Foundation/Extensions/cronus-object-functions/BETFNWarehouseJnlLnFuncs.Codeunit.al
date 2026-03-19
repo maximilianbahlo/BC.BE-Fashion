@@ -221,5 +221,50 @@ codeunit 5079412 "BET FN Warehouse Jnl Ln Funcs"
         WarehouseJournalLine_PT.Validate("BET FN Size");
         WarehouseJournalLine_PT.Validate("BET FN Colour");
     end;
+
+    procedure LookupItemNo2_FN(var WarehouseJournalLine: Record "Warehouse Journal Line")
+    var
+        Item_LT: Record Item;
+    begin
+        if WarehouseJournalLine."Item No." <> '' then
+            Item_LT.Get(WarehouseJournalLine."Item No.");
+
+        if Page.RunModal(0, Item_LT) = Action::LookupOK then
+            WarehouseJournalLine.Validate("BET FN Item No 2", Item_LT."No. 2");
+    end;
+
+    procedure ValidateGTINCode(var WhseJnlLine: Record "Warehouse Journal Line")
+    var
+        ItemReference: Record "Item Reference";
+    begin
+        if WhseJnlLine."BET FN GTIN" <> '' then begin
+            ItemReference.Reset();
+            ItemReference.BETFNSetGTINReferenceTypeFilter();
+            ItemReference.SetRange("Reference No.", WhseJnlLine."BET FN GTIN");
+            if ItemReference.FindFirst() then begin
+                WhseJnlLine.Validate("Item No.", ItemReference."Item No.");
+                WhseJnlLine.Validate("Variant Code", ItemReference."Variant Code");
+            end;
+        end else begin
+            WhseJnlLine.Validate("Variant Code", '');
+            WhseJnlLine.Validate("Item No.", '');
+        end;
+    end;
+
+    procedure ValidateItemNo2_FN(var WhseJnlLine: Record "Warehouse Journal Line")
+    var
+        Item_LT: Record Item;
+        NoIsNotUniqueErr: Label 'No. 2 is not unique.';
+    begin
+        if WhseJnlLine."BET FN Item No 2" <> '' then begin
+            Item_LT.Reset();
+            Item_LT.SetCurrentKey("No. 2");
+            Item_LT.SetRange("No. 2", WhseJnlLine."BET FN Item No 2");
+            if Item_LT.Find('-') and (Item_LT.Next() = 0) then
+                WhseJnlLine.Validate("Item No.", Item_LT."No.")
+            else
+                Error(NoIsNotUniqueErr);
+        end;
+    end;
 }
 

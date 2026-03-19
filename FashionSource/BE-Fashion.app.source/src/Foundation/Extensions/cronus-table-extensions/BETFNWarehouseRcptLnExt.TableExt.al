@@ -74,25 +74,13 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
             ToolTip = 'Specifies the Colour.';
             trigger OnValidate()
             var
-                ColAss_LT: Record "BET FN Colours Assigned";
                 WhseRcptLineFunctions_LC: Codeunit "BET FN Warehouse Rcpt Ln Funcs";
             begin
                 if (CurrFieldNo = FieldNo("BET FN Colour")) and ("BET FN Colour" <> xRec."BET FN Colour") then
                     TestField("Source No.", '');
 
                 WhseRcptLineFunctions_LC.GetVariant_FN(Rec);
-
-                if "BET FN Colour" <> '' then begin
-                    ColAss_LT.Reset();
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
-                    ColAss_LT.Get("Item No.", "BET FN Colour");
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
-                    "BET FN Colour Description" := ColAss_LT."Colour Description";
-                    "BET FN Statistic Colour Code" := ColAss_LT."Statistic Colour Code";
-                end else begin
-                    "BET FN Colour Description" := '';
-                    "BET FN Statistic Colour Code" := '';
-                end;
+                WhseRcptLineFunctions_LC.UpdateColourInfo_FN(Rec);
             end;
         }
         field(5079220; "BET FN EAN Code"; Code[20])
@@ -145,71 +133,16 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
             ToolTip = 'Specifies the Vendor Item No.';
             trigger OnLookup()
             var
-                Item_LT: Record Item;
-                WhsReceiptHeader_LT: Record "Warehouse Receipt Header";
+                WhseRcptLineFunctions_LC: Codeunit "BET FN Warehouse Rcpt Ln Funcs";
             begin
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension                
-                if "BET FN Vendor Item No 50" <> '' then begin
-                    WhsReceiptHeader_LT.Get("No.");
-                    if "BET FN Vendor No" = '' then
-                        "BET FN Vendor No" := WhsReceiptHeader_LT."BET FN Vendor No";
-                    Item_LT.SetCurrentKey("Vendor Item No.", Item_LT."Vendor No.");
-                    Item_LT.SetRange("Vendor Item No.", "BET FN Vendor Item No 50");
-                    Item_LT.SetRange("Vendor No.", "BET FN Vendor No");
-                    if Item_LT.Find('-') then
-                        if Page.RunModal(Page::"BET FN Fashion Items By Vendor", Item_LT) = Action::LookupOK then
-                            Validate("Item No.", Item_LT."No.");
-                end else begin
-                    WhsReceiptHeader_LT.Get("No.");
-                    if "BET FN Vendor No" = '' then
-                        "BET FN Vendor No" := WhsReceiptHeader_LT."BET FN Vendor No";
-                    Item_LT.SetCurrentKey("Vendor No.");
-                    Item_LT.SetRange("Vendor No.", "BET FN Vendor No");
-                    if Item_LT.Find('-') then
-                        if Page.RunModal(Page::"BET FN Fashion Items By Vendor", Item_LT) = Action::LookupOK then
-                            Validate("Item No.", Item_LT."No.");
-                end;
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension                
+                WhseRcptLineFunctions_LC.LookupVendorItemNo50_FN(Rec);
             end;
 
             trigger OnValidate()
             var
-                Item_LT: Record Item;
-                WhsReceiptHeader_LT: Record "Warehouse Receipt Header";
-                VendorItemNoAlreadyInUseErr: Label 'Vendor Item No. is used by %1another Vendor.', Comment = '%1';
-                VendorItemNoInvalidErr: Label 'Vendor Item No. of Item No. %1 is %2,  not %3.', Comment = '%1, %2, %3';
+                WhseRcptLineFunctions_LC: Codeunit "BET FN Warehouse Rcpt Ln Funcs";
             begin
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
-                WhsReceiptHeader_LT.Get("No.");
-
-
-                if ("BET FN Vendor Item No 50" <> '') and (CurrFieldNo = FieldNo("BET FN Vendor Item No 50")) then begin
-                    if "Item No." <> '' then begin
-                        Item_LT.Get("Item No.");
-                        if "BET FN Vendor Item No 50" <> Item_LT."Vendor Item No." then
-                            Error(VendorItemNoInvalidErr, "Item No.", Item_LT."Vendor Item No.", "BET FN Vendor Item No 50");
-                    end;
-                    if "BET FN Vendor No" = '' then
-                        "BET FN Vendor No" := WhsReceiptHeader_LT."BET FN Vendor No";
-                    Item_LT.SetCurrentKey("Vendor Item No.");
-                    Item_LT.SetRange("Vendor Item No.", "BET FN Vendor Item No 50");
-                    Item_LT.SetRange("Vendor No.", "BET FN Vendor No");
-                    if Item_LT.Find('-') then begin
-                        if Item_LT.Next() = 0 then
-                            Validate("Item No.", Item_LT."No.")
-                        else begin
-                            Commit();
-                            if Page.RunModal(Page::"BET FN Fashion Items By Vendor", Item_LT) = Action::LookupOK then
-                                Validate("Item No.", Item_LT."No.");
-                        end;
-                    end else
-                        if CurrFieldNo = FieldNo("BET FN Vendor Item No 50") then begin
-                            Item_LT.SetRange("Vendor No.");
-                            if Item_LT.Find('-') then
-                                Message(VendorItemNoAlreadyInUseErr, Item_LT.Count());
-                        end;
-                end;
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension                
+                WhseRcptLineFunctions_LC.ValidateVendorItemNo_FN(Rec, CurrFieldNo);
             end;
         }
         field(5079293; "BET FN Change Outstanding Qty"; Boolean)
@@ -219,51 +152,9 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
             ToolTip = 'Specifies if outstanding quantity should be changed.';
             trigger OnValidate()
             var
-                BETFNFashionSetup: Record "BET FN Fashion Setup";
-                PurchaseLine_LT: Record "Purchase Line";
-                PurchaseLineBuffer_LT: Record "Purchase Line";
-                PurchaseLineFlags_LC: Codeunit "BET FN Purchase Line Flags";
-                ConfirmManagement: Codeunit "Confirm Management";
-                BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
-                BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
-                SetOutstandingQtyToZeroQst: Label 'Do You really want to set the outstanding quantity to "0"?';
+                WhseRcptLineFunctions_LC: Codeunit "BET FN Warehouse Rcpt Ln Funcs";
             begin
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension                
-                if Rec."BET FN Change Outstanding Qty" then
-                    if Rec."Qty. to Receive" + Rec."Qty. Received" < Rec.Quantity then begin
-                        if CurrFieldNo <> 0 then
-                            if not ConfirmManagement.GetResponse(SetOutstandingQtyToZeroQst, false) then
-                                Error('');
-
-                        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
-                        BETFNFashionSetup.TestField("Under-Rec. Cancel Reason Code");
-
-                        Rec.Validate(Quantity, Rec."Qty. to Receive" + Rec."Qty. Received");
-
-                        PurchaseLine_LT.ReadIsolation := PurchaseLine_LT.ReadIsolation::UpdLock;
-
-                        if (Rec."Source Type" = Database::"Purchase Line") and PurchaseLine_LT.Get("Source Subtype", "Source No.", "Source Line No.") then
-                            if Abs(Rec.Quantity) < Abs(PurchaseLine_LT.Quantity) then begin
-                                // Restmenge stornieren
-                                PurchaseLine_LT.SuspendStatusCheck(true); // replaces SetCallFromWhsReceipt_FN
-                                PurchaseLineFlags_LC.SetFashionWHAllowChangeQty(true);
-
-                                PurchaseLine_LT."BET FN Cancel Reason Code" := BETFNFashionSetup."Under-Rec. Cancel Reason Code";
-                                if not BETFNFeatureKeyMgt.IsCancelEntryEnabled() then
-                                    PurchaseLine_LT.Validate("BET FN Canceled Quantity", PurchaseLine_LT."BET FN Canceled Quantity" + Abs(PurchaseLine_LT.Quantity) - Abs(Rec.Quantity))
-                                else
-                                    PurchaseLine_LT.Validate("BET FN Qty. to Cancel", Abs(PurchaseLine_LT.Quantity) - Abs(Rec.Quantity));
-
-                                PurchaseLineBuffer_LT := PurchaseLine_LT;
-                                PurchaseLine_LT.Validate(Quantity, Rec.Quantity);
-                                PurchaseLine_LT.Validate("Direct Unit Cost", PurchaseLineBuffer_LT."Direct Unit Cost");
-                                PurchaseLine_LT.Validate("Line Discount %", PurchaseLineBuffer_LT."Line Discount %");
-                                PurchaseLine_LT.Modify();
-
-                                PurchaseLineFlags_LC.SetFashionWHAllowChangeQty(false);
-                            end;
-                    end;
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension                    
+                WhseRcptLineFunctions_LC.UpdateOutstandingQty_FN(Rec, CurrFieldNo);
             end;
         }
 
@@ -388,34 +279,16 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
             ToolTip = 'Specifies the Item No. 2.';
             trigger OnLookup()
             var
-                Item_LT: Record Item;
+                WhseRcptLineFunctions_LC: Codeunit "BET FN Warehouse Rcpt Ln Funcs";
             begin
-                Item_LT.Reset();
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
-                Item_LT.Get("Item No.");
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
-                if Page.RunModal(0, Item_LT) = Action::LookupOK then;
+                WhseRcptLineFunctions_LC.LookupItemNo2_FN(Rec);
             end;
 
             trigger OnValidate()
             var
-                Item_LT: Record Item;
                 WhseRcptLineFunctions_LC: Codeunit "BET FN Warehouse Rcpt Ln Funcs";
-                NoIsNotUniqueErr: Label 'No. 2 is not unique.';
             begin
-                if "BET FN Item No 2" <> '' then begin
-                    Item_LT.Reset();
-                    Item_LT.SetCurrentKey("No. 2");
-                    Item_LT.SetRange("No. 2", "BET FN Item No 2");
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
-                    if Item_LT.Find('-') and (Item_LT.Next() = 0) then begin
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
-                        Validate("Item No.", Item_LT."No.");
-                        if CurrFieldNo = FieldNo("BET FN Item No 2") then
-                            WhseRcptLineFunctions_LC.GetSingleFashionAttributes_FN(Rec);
-                    end else
-                        Error(NoIsNotUniqueErr);
-                end;
+                WhseRcptLineFunctions_LC.ValidateItemNo2_FN(Rec, CurrFieldNo);
             end;
         }
         field(5079307; "BET FN Order No"; Code[20])

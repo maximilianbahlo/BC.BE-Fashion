@@ -85,20 +85,9 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
             ToolTip = 'Specifies the Colour.';
             trigger OnValidate()
             var
-                ColourAssi_LT: Record "BET FN Colours Assigned";
                 ItemJournalLineFunctions_LC: Codeunit "BET FN Item Jnl Line Funcs";
-                IdentNoTypeDefaultNotAllowedErr: Label 'Ident No Type Default is not allowed.';
             begin
-                if "BET FN Colour" <> '' then
-                    if "BET FN Ident Nos Type Enum" = "BET FN Ident Nos Type Enum"::Default then
-                        Error(IdentNoTypeDefaultNotAllowedErr);
-                if ("Item No." <> '') and ("BET FN Colour" <> '') then begin
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
-                    ColourAssi_LT.Get("Item No.", "BET FN Colour");
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
-                    "BET FN Statistic Colour Code" := ColourAssi_LT."Statistic Colour Code";
-                    "BET FN Colour Description" := ColourAssi_LT."Colour Description";
-                end;
+                ItemJournalLineFunctions_LC.UpdateColour_FN(Rec);
                 ItemJournalLineFunctions_LC.GetVariant_FN(Rec);
             end;
         }
@@ -215,28 +204,9 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
 
             trigger OnValidate()
             var
-                Item_LT: Record Item;
-                ItemHasVendorItemNoErr: Label 'Item %1 has a Vendor Item No. %2, and not %3.', Comment = '%1, %2, %3';
+                ItemJournalLineFunctions_LC: Codeunit "BET FN Item Jnl Line Funcs";
             begin
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
-                if "BET FN Vendor Item No 50" <> '' then begin
-                    if "Item No." <> '' then begin
-                        Item_LT.Get("Item No.");
-                        if "BET FN Vendor Item No 50" <> Item_LT."Vendor Item No." then
-                            Error(ItemHasVendorItemNoErr, "Item No.", Item_LT."Vendor Item No.", "BET FN Vendor Item No 50");
-                    end;
-                    Item_LT.SetCurrentKey("Vendor Item No.");
-                    Item_LT.SetRange("Vendor Item No.", "BET FN Vendor Item No 50");
-                    if "BET FN Vendor No" <> '' then
-                        Item_LT.SetRange("Vendor No.", "BET FN Vendor No");
-                    if Item_LT.Find('-') then
-                        if Item_LT.Next() = 0 then
-                            Validate("Item No.", Item_LT."No.")
-                        else
-                            if Page.RunModal(Page::"Item List", Item_LT) = Action::LookupOK then
-                                Validate("Item No.", Item_LT."No.");
-                end;
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension                
+                ItemJournalLineFunctions_LC.UpdateVendorItemNo50_FN(Rec);
             end;
         }
         field(5079226; "BET FN Vendor No"; Code[20])
@@ -253,19 +223,9 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
 
             trigger OnLookup()
             var
-                Item: Record Item;
-                ItemIsRelatedToSeasonErr: Label 'Item %1 is related to Season %2.', Comment = '%1, %2';
+                ItemJournalLineFunctions_LC: Codeunit "BET FN Item Jnl Line Funcs";
             begin
-                if Item."No." <> "Item No." then
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
-                    Item.Get("Item No.");
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
-
-                if ("BET FN Season" <> xRec."BET FN Season") and
-                   ("Item No." <> '') and
-                   (Item."BET FN Season" <> "BET FN Season")
-                then
-                    Error(ItemIsRelatedToSeasonErr, Item."No.", Item."BET FN Season");
+                ItemJournalLineFunctions_LC.CheckSeason_FN(Rec, xRec);
             end;
         }
         field(5079231; "BET FN Sales Zone"; Code[10])
@@ -346,55 +306,9 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
             ToolTip = 'Specifies the Gross Sales Price (LCY).';
             trigger OnValidate()
             var
-                Item_LT: Record Item;
-                ItemCat_LT: Record "Item Category";
-                VATPostingSetup_LT: Record "VAT Posting Setup";
-                BETFNItemJnlLineFunctions: Codeunit "BET FN Item Jnl Line Funcs";
-                IsHandled: Boolean;
+                ItemJournalLineFunctions_LC: Codeunit "BET FN Item Jnl Line Funcs";
             begin
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension                
-                BETFNOnBeforeValidateGrossSalesPriceLCY(Rec, IsHandled);
-                if IsHandled then
-                    exit;
-
-                if "Entry Type" = "Entry Type"::Sale then begin
-                    Item_LT.Get("Item No.");
-                    Item_LT.TestField(Blocked, false);
-
-                    TestField("BET FN VAT Prod Posting Group");
-                    TestField("BET FN VAT Bus Posting Gr Pr");
-                    VATPostingSetup_LT.Get("BET FN VAT Bus Posting Gr Pr", "BET FN VAT Prod Posting Group");
-
-                    case VATPostingSetup_LT."VAT Calculation Type" of
-                        VATPostingSetup_LT."VAT Calculation Type"::"Reverse Charge VAT":
-                            VATPostingSetup_LT."VAT %" := 0;
-                        VATPostingSetup_LT."VAT Calculation Type"::"Sales Tax":
-                            Error(YouCannotChangeErr,
-                                Rec.FieldCaption("BET FN Gross Sales Price LCY"),
-                                VATPostingSetup_LT.FieldCaption("VAT Calculation Type"),
-                                VATPostingSetup_LT."VAT Calculation Type");
-                    end;
-                    "Unit Amount" := Round("BET FN Gross Sales Price LCY" / (1 + VATPostingSetup_LT."VAT %" / 100), 0.00001);
-
-                    if ItemCat_LT.Get("Item Category Code") then
-                        if (ItemCat_LT."BET FN Def Calculation Pctg" <> 0) and
-                          ("BET FN Ident Nos Type Enum" = "BET FN Ident Nos Type Enum"::Default)
-                        then
-                            "Unit Cost" := Round(("BET FN Gross Sales Price LCY" / ((1 + ItemCat_LT."BET FN Def Calculation Pctg" / 100))));
-                end;
-                if ("BET FN Real Gs Sales Pr LCY" = 0) and ("Entry Type" = "Entry Type"::Sale) then
-                    "BET FN Real Gs Sales Pr LCY" := "BET FN Gross Sales Price LCY";
-                if ("BET FN Real Gs Sales Pr LCY" <> 0) and ("Entry Type" = "Entry Type"::Sale) then
-                    Validate("BET FN Real Gs Sales Pr LCY")
-                else
-                    "BET FN Discount Amount Gs LCY" := 0;
-
-                "BET FN Valuation Price" := "BET FN Gross Sales Price LCY";
-
-                // [consignment]
-                if (Rec."BET FN Gross Sales Price LCY" <> xRec."BET FN Gross Sales Price LCY") then
-                    BETFNItemJnlLineFunctions.CalcUnitCostConsignment(Rec);
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension                    
+                ItemJournalLineFunctions_LC.UpdateGrossSalesPriceLCY_FN(Rec, xRec);
             end;
         }
         field(5079330; "BET FN Real Gs Sales Pr LCY"; Decimal)
@@ -405,69 +319,9 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
             ToolTip = 'Specifies the Realized Gross Sales Price (LCY).';
             trigger OnValidate()
             var
-                Item_LT: Record Item;
-                ItemCat_LT: Record "Item Category";
-                VATPostingSetup_LT: Record "VAT Posting Setup";
-                BETFNItemJnlLineFunctions: Codeunit "BET FN Item Jnl Line Funcs";
-                NewUnitPrice_L: Decimal;
-                OldUnitPrice_L: Decimal;
-                IsHandled: Boolean;
+                ItemJournalLineFunctions_LC: Codeunit "BET FN Item Jnl Line Funcs";
             begin
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension                
-                BETFNOnBeforeValidateRealGsSalesPrLCY(Rec, IsHandled);
-                if IsHandled then
-                    exit;
-
-                if "Entry Type" = "Entry Type"::Sale then begin
-                    Item_LT.Get("Item No.");
-                    Item_LT.TestField(Blocked, false);
-
-                    TestField("BET FN VAT Prod Posting Group");
-                    TestField("BET FN VAT Bus Posting Gr Pr");
-                    VATPostingSetup_LT.Get("BET FN VAT Bus Posting Gr Pr", "BET FN VAT Prod Posting Group");
-
-                    case VATPostingSetup_LT."VAT Calculation Type" of
-                        VATPostingSetup_LT."VAT Calculation Type"::"Reverse Charge VAT":
-                            VATPostingSetup_LT."VAT %" := 0;
-                        VATPostingSetup_LT."VAT Calculation Type"::"Sales Tax":
-                            Error(YouCannotChangeErr,
-                                Rec.FieldCaption("BET FN Real Gs Sales Pr LCY"),
-                                VATPostingSetup_LT.FieldCaption("VAT Calculation Type"),
-                                VATPostingSetup_LT."VAT Calculation Type");
-                    end;
-                    if (CurrFieldNo = FieldNo("BET FN Real Gs Sales Pr LCY")) and
-                       ("BET FN Gross Sales Price LCY" = 0)
-                    then begin
-                        "BET FN Gross Sales Price LCY" := "BET FN Real Gs Sales Pr LCY";
-                        "BET FN Valuation Price" := "BET FN Gross Sales Price LCY";
-                    end;
-                    OldUnitPrice_L := Round("BET FN Gross Sales Price LCY" / (1 + VATPostingSetup_LT."VAT %" / 100), 0.00001);
-                    "Unit Amount" := OldUnitPrice_L;
-
-                    if ("BET FN Real Gs Sales Pr LCY" <> "BET FN Gross Sales Price LCY") then begin
-
-                        NewUnitPrice_L := Round("BET FN Real Gs Sales Pr LCY" / (1 + VATPostingSetup_LT."VAT %" / 100), 0.00001);
-                        "Unit Amount" := NewUnitPrice_L;
-                        "BET FN Discount Amount Gs LCY" := Quantity * ("BET FN Gross Sales Price LCY" - "BET FN Real Gs Sales Pr LCY");
-                        "Discount Amount" := Round("BET FN Discount Amount Gs LCY" / (1 + VATPostingSetup_LT."VAT %" / 100), 0.00001);
-                    end else begin
-                        "BET FN Discount Amount Gs LCY" := 0;
-                        "Discount Amount" := 0;
-                    end;
-
-                    if ("Item No." = "Item Category Code") and ItemCat_LT.Get("Item Category Code") then
-                        if (ItemCat_LT."BET FN Def Calculation Pctg" <> 0) and
-                           ("BET FN Ident Nos Type Enum" = "BET FN Ident Nos Type Enum"::Default)
-                        then
-                            "Unit Cost" := Round(("BET FN Gross Sales Price LCY" / ((1 + ItemCat_LT."BET FN Def Calculation Pctg" / 100))));
-
-                    Validate("Unit Amount");
-                end;
-
-                // [consignment]
-                if (Rec."BET FN Real Gs Sales Pr LCY" <> xRec."BET FN Real Gs Sales Pr LCY") then
-                    BETFNItemJnlLineFunctions.CalcUnitCostConsignment(Rec);
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension                    
+                ItemJournalLineFunctions_LC.UpdateRealGrossSalesPriceLCY_FN(Rec, xRec, CurrFieldNo);
             end;
         }
         field(5079331; "BET FN Gross Staff Disc Gr LCY"; Decimal)
@@ -611,36 +465,9 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
 
             trigger OnValidate()
             var
-                Item_LT: Record Item;
-                VATPostingSetup_LT: Record "VAT Posting Setup";
-                GrossDiscount_L: Decimal;
-                GrossReduceMustNotBeLargerThanErr: Label 'Gross Reduce must not be larger than %1.', Comment = '%1';
+                ItemJournalLineFunctions_LC: Codeunit "BET FN Item Jnl Line Funcs";
             begin
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension                
-                GrossDiscount_L := (Quantity * "BET FN Gross Sales Price LCY") -
-                                   (Quantity * "BET FN Real Gs Sales Pr LCY");
-                if "BET FN Discount Amount Gs LCY" > GrossDiscount_L then
-                    Error(GrossReduceMustNotBeLargerThanErr, GrossDiscount_L);
-                Item_LT.Get("Item No.");
-                if "BET FN Real Gs Sales Pr LCY" <> 0 then
-                    Item_LT.TestField("Price Includes VAT", true);
-                Item_LT.TestField(Blocked, false);
-                if Item_LT."Price Includes VAT" then begin
-                    TestField("BET FN VAT Prod Posting Group");
-                    VATPostingSetup_LT.Get("BET FN VAT Bus Posting Gr Pr", "BET FN VAT Prod Posting Group");
-                    case VATPostingSetup_LT."VAT Calculation Type" of
-                        VATPostingSetup_LT."VAT Calculation Type"::"Reverse Charge VAT":
-                            VATPostingSetup_LT."VAT %" := 0;
-                        VATPostingSetup_LT."VAT Calculation Type"::"Sales Tax":
-                            Error(YouCannotChangeErr,
-                                Rec.FieldCaption("BET FN Discount Amount Gs LCY"),
-                                VATPostingSetup_LT.FieldCaption("VAT Calculation Type"),
-                                VATPostingSetup_LT."VAT Calculation Type");
-                    end;
-                    "Discount Amount" := Round("BET FN Discount Amount Gs LCY" / (1 + VATPostingSetup_LT."VAT %" / 100), 0.00001);
-                end else
-                    "Discount Amount" := "Discount Amount";
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension                    
+                ItemJournalLineFunctions_LC.UpdateDiscountAmountGrossLCY_FN(Rec, xRec);
             end;
         }
         field(5079382; "BET FN Purchase Type"; Option)
@@ -740,33 +567,16 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
             ToolTip = 'Specifies the Item No. 2';
             trigger OnLookup()
             var
-                Item_LT: Record Item;
+                ItemJournalLineFunctions_LC: Codeunit "BET FN Item Jnl Line Funcs";
             begin
-                if "Item No." <> '' then
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
-                    Item_LT.Get("Item No.");
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
-
-                if Page.RunModal(0, Item_LT) = Action::LookupOK then
-                    Validate("BET FN Item No 2", Item_LT."No. 2");
+                ItemJournalLineFunctions_LC.LookupItemNo2_FN(Rec);
             end;
 
             trigger OnValidate()
             var
-                Item_LT: Record Item;
-                NoIsNotUniqueErr: Label 'No. 2 is not unique.';
+                ItemJournalLineFunctions_LC: Codeunit "BET FN Item Jnl Line Funcs";
             begin
-                if "BET FN Item No 2" <> '' then begin
-                    Item_LT.Reset();
-                    Item_LT.SetCurrentKey("No. 2");
-                    Item_LT.SetRange("No. 2", "BET FN Item No 2");
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
-                    if Item_LT.Find('-') and (Item_LT.Next() = 0) then
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
-                        Validate("Item No.", Item_LT."No.")
-                    else
-                        Error(NoIsNotUniqueErr);
-                end;
+                ItemJournalLineFunctions_LC.UpdateItemNo2_FN(Rec, xRec);
             end;
         }
         field(5232659; "BET FN New Gross Sales Pr LCY"; Decimal)
@@ -840,15 +650,13 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
         }
         #endregion [consignment]
     }
-
-    var
-        YouCannotChangeErr: Label 'You cannot change %1 when %2 is %3.', Comment = '%1, %2, %3';
-
+    [Obsolete('#39948: Moved to codeunit BET FN Item Jnl Line Funcs', '27.4')]
     [IntegrationEvent(false, false)]
     local procedure BETFNOnBeforeValidateGrossSalesPriceLCY(var ItemJournalLine_PT: Record "Item Journal Line"; var IsHandled: Boolean)
     begin
     end;
 
+    [Obsolete('#39948: Moved to codeunit BET FN Item Jnl Line Funcs', '27.4')]
     [IntegrationEvent(false, false)]
     local procedure BETFNOnBeforeValidateRealGsSalesPrLCY(var ItemJournalLine_PT: Record "Item Journal Line"; var IsHandled: Boolean)
     begin

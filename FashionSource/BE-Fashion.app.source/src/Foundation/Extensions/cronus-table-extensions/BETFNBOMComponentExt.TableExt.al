@@ -107,33 +107,16 @@ tableextension 5407846 "BET FN BOM Component Ext" extends "BOM Component"
 
             trigger OnLookup()
             var
-                Item_LT: Record Item;
+                BOMComponentFunctions_LC: Codeunit "BET FN BOM Component Functions";
             begin
-                Item_LT.Reset();
-                if ("No." <> '') then
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
-                    Item_LT.Get("No.");
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
-                if Page.RunModal(0, Item_LT) = Action::LookupOK then
-                    Validate("BET FN No 2", Item_LT."No. 2");
+                BOMComponentFunctions_LC.LookupNo2_FN(Rec);
             end;
 
             trigger OnValidate()
             var
-                Item_LT: Record Item;
-                NoIsNotUniqueErr: Label 'No. 2 is not unique.';
+                BOMComponentFunctions_LC: Codeunit "BET FN BOM Component Functions";
             begin
-                if "BET FN No 2" <> '' then begin
-                    Item_LT.Reset();
-                    Item_LT.SetCurrentKey("No. 2");
-                    Item_LT.SetRange("No. 2", "BET FN No 2");
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
-                    if Item_LT.Find('-') and (Item_LT.Next() = 0) then
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
-                        Validate("No.", Item_LT."No.")
-                    else
-                        Error(NoIsNotUniqueErr);
-                end;
+                BOMComponentFunctions_LC.ValidateNo2_FN(Rec);
             end;
         }
         field(5079231; "BET FN Parent Item No 2"; Code[20])
@@ -144,36 +127,6 @@ tableextension 5407846 "BET FN BOM Component Ext" extends "BOM Component"
             FieldClass = FlowField;
             Editable = false;
             ToolTip = 'Specifies the Parent Item No. 2.';
-            trigger OnLookup()
-            var
-                Item_LT: Record Item;
-            begin
-                Item_LT.Reset();
-                if ("Parent Item No." <> '') then
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
-                    Item_LT.Get("No.");
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
-                if Page.RunModal(0, Item_LT) = Action::LookupOK then
-                    Validate("BET FN Parent Item No 2", Item_LT."No. 2");
-            end;
-
-            trigger OnValidate()
-            var
-                Item_LT: Record Item;
-                ParentItemNoIsNotUniqueErr: Label 'Parent Item No. 2 is not unique.';
-            begin
-                if "BET FN Parent Item No 2" <> '' then begin
-                    Item_LT.Reset();
-                    Item_LT.SetCurrentKey("No. 2");
-                    Item_LT.SetRange("No. 2", "BET FN Parent Item No 2");
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
-                    if Item_LT.Find('-') and (Item_LT.Next() = 0) then
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
-                        Validate("Parent Item No.", Item_LT."No.")
-                    else
-                        Error(ParentItemNoIsNotUniqueErr);
-                end;
-            end;
         }
     }
 

@@ -455,6 +455,160 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
         WhseReceiptLine_PT."BET FN Quantity To Rc Part QM" := 0;
     end;
 
+    procedure UpdateColourInfo_FN(var WhsReceiptLine_PT: Record "Warehouse Receipt Line")
+    var
+        ColAss_LT: Record "BET FN Colours Assigned";
+    begin
+        if WhsReceiptLine_PT."BET FN Colour" <> '' then begin
+            ColAss_LT.Reset();
+            ColAss_LT.Get(WhsReceiptLine_PT."Item No.", WhsReceiptLine_PT."BET FN Colour");
+            WhsReceiptLine_PT."BET FN Colour Description" := ColAss_LT."Colour Description";
+            WhsReceiptLine_PT."BET FN Statistic Colour Code" := ColAss_LT."Statistic Colour Code";
+        end else begin
+            WhsReceiptLine_PT."BET FN Colour Description" := '';
+            WhsReceiptLine_PT."BET FN Statistic Colour Code" := '';
+        end;
+    end;
+
+    procedure LookupVendorItemNo50_FN(var WhsReceiptLine_PT: Record "Warehouse Receipt Line")
+    var
+        Item_LT: Record Item;
+        WhsReceiptHeader_LT: Record "Warehouse Receipt Header";
+    begin
+        if WhsReceiptLine_PT."BET FN Vendor Item No 50" <> '' then begin
+            WhsReceiptHeader_LT.Get(WhsReceiptLine_PT."No.");
+            if WhsReceiptLine_PT."BET FN Vendor No" = '' then
+                WhsReceiptLine_PT."BET FN Vendor No" := WhsReceiptHeader_LT."BET FN Vendor No";
+            Item_LT.SetCurrentKey("Vendor Item No.", Item_LT."Vendor No.");
+            Item_LT.SetRange("Vendor Item No.", WhsReceiptLine_PT."BET FN Vendor Item No 50");
+            Item_LT.SetRange("Vendor No.", WhsReceiptLine_PT."BET FN Vendor No");
+            if Item_LT.Find('-') then
+                if Page.RunModal(Page::"BET FN Fashion Items By Vendor", Item_LT) = Action::LookupOK then
+                    WhsReceiptLine_PT.Validate("Item No.", Item_LT."No.");
+        end else begin
+            WhsReceiptHeader_LT.Get(WhsReceiptLine_PT."No.");
+            if WhsReceiptLine_PT."BET FN Vendor No" = '' then
+                WhsReceiptLine_PT."BET FN Vendor No" := WhsReceiptHeader_LT."BET FN Vendor No";
+            Item_LT.SetCurrentKey("Vendor No.");
+            Item_LT.SetRange("Vendor No.", WhsReceiptLine_PT."BET FN Vendor No");
+            if Item_LT.Find('-') then
+                if Page.RunModal(Page::"BET FN Fashion Items By Vendor", Item_LT) = Action::LookupOK then
+                    WhsReceiptLine_PT.Validate("Item No.", Item_LT."No.");
+        end;
+    end;
+
+    procedure ValidateVendorItemNo_FN(var WhsReceiptLine_PT: Record "Warehouse Receipt Line"; CurrFieldNo: Integer)
+    var
+        Item_LT: Record Item;
+        WhsReceiptHeader_LT: Record "Warehouse Receipt Header";
+        VendorItemNoAlreadyInUseErr: Label 'Vendor Item No. is used by %1 another Vendor.', Comment = '%1';
+        VendorItemNoInvalidErr: Label 'Vendor Item No. of Item No. %1 is %2, not %3.', Comment = '%1, %2, %3';
+    begin
+        WhsReceiptHeader_LT.Get(WhsReceiptLine_PT."No.");
+
+
+        if (WhsReceiptLine_PT."BET FN Vendor Item No 50" <> '') and (CurrFieldNo = WhsReceiptLine_PT.FieldNo("BET FN Vendor Item No 50")) then begin
+            if WhsReceiptLine_PT."Item No." <> '' then begin
+                Item_LT.Get(WhsReceiptLine_PT."Item No.");
+                if WhsReceiptLine_PT."BET FN Vendor Item No 50" <> Item_LT."Vendor Item No." then
+                    Error(VendorItemNoInvalidErr, WhsReceiptLine_PT."Item No.", Item_LT."Vendor Item No.", WhsReceiptLine_PT."BET FN Vendor Item No 50");
+            end;
+            if WhsReceiptLine_PT."BET FN Vendor No" = '' then
+                WhsReceiptLine_PT."BET FN Vendor No" := WhsReceiptHeader_LT."BET FN Vendor No";
+            Item_LT.SetCurrentKey("Vendor Item No.");
+            Item_LT.SetRange("Vendor Item No.", WhsReceiptLine_PT."BET FN Vendor Item No 50");
+            Item_LT.SetRange("Vendor No.", WhsReceiptLine_PT."BET FN Vendor No");
+            if Item_LT.Find('-') then begin
+                if Item_LT.Next() = 0 then
+                    WhsReceiptLine_PT.Validate("Item No.", Item_LT."No.")
+                else begin
+                    Commit();
+                    if Page.RunModal(Page::"BET FN Fashion Items By Vendor", Item_LT) = Action::LookupOK then
+                        WhsReceiptLine_PT.Validate("Item No.", Item_LT."No.");
+                end;
+            end else
+                if CurrFieldNo = WhsReceiptLine_PT.FieldNo("BET FN Vendor Item No 50") then begin
+                    Item_LT.SetRange("Vendor No.");
+                    if Item_LT.Find('-') then
+                        Message(VendorItemNoAlreadyInUseErr, Item_LT.Count());
+                end;
+        end;
+    end;
+
+    procedure UpdateOutstandingQty_FN(var WhsReceiptLine_PT: Record "Warehouse Receipt Line"; CurrFieldNo: Integer)
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        PurchaseLine_LT: Record "Purchase Line";
+        PurchaseLineBuffer_LT: Record "Purchase Line";
+        PurchaseLineFlags_LC: Codeunit "BET FN Purchase Line Flags";
+        ConfirmManagement: Codeunit "Confirm Management";
+        BETFNFeatureKeyMig: Codeunit "BET FN Feature Key Mig";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+        SetOutstandingQtyToZeroQst: Label 'Do You really want to set the outstanding quantity to "0"?';
+    begin
+        if WhsReceiptLine_PT."BET FN Change Outstanding Qty" then
+            if WhsReceiptLine_PT."Qty. to Receive" + WhsReceiptLine_PT."Qty. Received" < WhsReceiptLine_PT.Quantity then begin
+                if CurrFieldNo <> 0 then
+                    if not ConfirmManagement.GetResponse(SetOutstandingQtyToZeroQst, false) then
+                        Error('');
+
+                BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+                BETFNFashionSetup.TestField("Under-Rec. Cancel Reason Code");
+
+                WhsReceiptLine_PT.Validate(Quantity, WhsReceiptLine_PT."Qty. to Receive" + WhsReceiptLine_PT."Qty. Received");
+
+                PurchaseLine_LT.ReadIsolation := PurchaseLine_LT.ReadIsolation::UpdLock;
+
+                if (WhsReceiptLine_PT."Source Type" = Database::"Purchase Line") and PurchaseLine_LT.Get(WhsReceiptLine_PT."Source Subtype", WhsReceiptLine_PT."Source No.", WhsReceiptLine_PT."Source Line No.") then
+                    if Abs(WhsReceiptLine_PT.Quantity) < Abs(PurchaseLine_LT.Quantity) then begin
+                        // Restmenge stornieren
+                        PurchaseLine_LT.SuspendStatusCheck(true); // replaces SetCallFromWhsReceipt_FN
+                        PurchaseLineFlags_LC.SetFashionWHAllowChangeQty(true);
+
+                        PurchaseLine_LT."BET FN Cancel Reason Code" := BETFNFashionSetup."Under-Rec. Cancel Reason Code";
+                        if not BETFNFeatureKeyMig.IsCancelEntryEnabled() then
+                            PurchaseLine_LT.Validate("BET FN Canceled Quantity", PurchaseLine_LT."BET FN Canceled Quantity" + Abs(PurchaseLine_LT.Quantity) - Abs(WhsReceiptLine_PT.Quantity))
+                        else
+                            PurchaseLine_LT.Validate("BET FN Qty. to Cancel", Abs(PurchaseLine_LT.Quantity) - Abs(WhsReceiptLine_PT.Quantity));
+
+                        PurchaseLineBuffer_LT := PurchaseLine_LT;
+                        PurchaseLine_LT.Validate(Quantity, WhsReceiptLine_PT.Quantity);
+                        PurchaseLine_LT.Validate("Direct Unit Cost", PurchaseLineBuffer_LT."Direct Unit Cost");
+                        PurchaseLine_LT.Validate("Line Discount %", PurchaseLineBuffer_LT."Line Discount %");
+                        PurchaseLine_LT.Modify();
+
+                        PurchaseLineFlags_LC.SetFashionWHAllowChangeQty(false);
+                    end;
+            end;
+    end;
+
+    procedure LookupItemNo2_FN(var WhsReceiptLine_PT: Record "Warehouse Receipt Line")
+    var
+        Item_LT: Record Item;
+    begin
+        Item_LT.Reset();
+        Item_LT.Get(WhsReceiptLine_PT."Item No.");
+        if Page.RunModal(0, Item_LT) = Action::LookupOK then;
+    end;
+
+    procedure ValidateItemNo2_FN(var WhsReceiptLine_PT: Record "Warehouse Receipt Line"; CurrFieldNo: Integer)
+    var
+        Item_LT: Record Item;
+        NoIsNotUniqueErr: Label 'No. 2 is not unique.';
+    begin
+        if WhsReceiptLine_PT."BET FN Item No 2" <> '' then begin
+            Item_LT.Reset();
+            Item_LT.SetCurrentKey("No. 2");
+            Item_LT.SetRange("No. 2", WhsReceiptLine_PT."BET FN Item No 2");
+            if Item_LT.Find('-') and (Item_LT.Next() = 0) then begin
+                WhsReceiptLine_PT.Validate("Item No.", Item_LT."No.");
+                if CurrFieldNo = WhsReceiptLine_PT.FieldNo("BET FN Item No 2") then
+                    GetSingleFashionAttributes_FN(WhsReceiptLine_PT);
+            end else
+                Error(NoIsNotUniqueErr);
+        end;
+    end;
+
     [Obsolete('replaced by Cronus Over-Receipt module', '24.0')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeConfirmIncreaseOrderQty(var WarehouseReceiptLine_PT: Record "Warehouse Receipt Line"; xWarehouseReceiptLine_PT: Record "Warehouse Receipt Line"; var WarehouseReceiptHeader_LT: Record "Warehouse Receipt Header"; CurrFieldNo_P: Integer; var IsHandled: Boolean);

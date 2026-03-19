@@ -1273,6 +1273,148 @@ codeunit 5079400 "BET FN Sales Header Functions"
     end;
 
     /// <summary>
+    /// UpdateBlockOrder_FN.
+    /// </summary>
+    /// <param name="SalesHeader"></param>
+    procedure UpdateBlockOrder_FN(var SalesHeader: Record "Sales Header")
+    var
+        SalesLine_LT: Record "Sales Line";
+    begin
+        SalesLine_LT.Reset();
+        SalesLine_LT.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine_LT.SetRange("Document No.", SalesHeader."No.");
+        SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
+        if SalesLine_LT.Find('-') then
+            repeat
+                if SalesHeader."BET FN Block Order" then
+                    SalesLine_LT."BET FN Block Order Quantity" := SalesLine_LT.Quantity
+                else
+                    SalesLine_LT."BET FN Block Order Quantity" := 0;
+                SalesLine_LT.Modify();
+            until SalesLine_LT.Next() = 0;
+
+        SalesLine_LT.Reset();
+        SalesLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");
+        SalesLine_LT.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine_LT.SetRange("Document No.", SalesHeader."No.");
+        if not SalesLine_LT.IsEmpty() then
+            SalesLine_LT.ModifyAll("BET FN Block Order", SalesHeader."BET FN Block Order");
+    end;
+
+    /// <summary>
+    /// UpdateSupplierCondition_FN.
+    /// </summary>
+    /// <param name="SalesHeader"></param>
+    procedure UpdateSupplierCondition_FN(var SalesHeader: Record "Sales Header")
+    var
+        SupplierCondition_LT: Record "BET FN Supplier Condition";
+    begin
+        if SalesHeader."BET FN Supplier Condition" = '' then begin
+            SalesHeader.Validate("Payment Terms Code", '');
+            SalesHeader.Validate("BET FN Value Date Days", 0);
+            SalesHeader.Validate("Due Date", 0D);
+            SalesHeader."BET FN Discount Type" := SupplierCondition_LT."Reducing Type";
+            SalesHeader."BET FN Discount 1 Pctg" := 0;
+            SalesHeader."BET FN Discount 2 Pctg" := 0;
+            SalesHeader."BET FN Discount 3 Pctg" := 0;
+            SalesHeader."BET FN Discount 4 Pctg" := 0;
+            SalesHeader."BET FN Discount 5 Pctg" := 0;
+            SalesHeader."BET FN Whole Discount Pctg" := 0;
+            CalculateReduce_FN(SalesHeader);
+            SalesHeader.Validate("Sell-to Customer No.");
+        end else
+            if SupplierCondition_LT.Get(SupplierCondition_LT.Type::Customer, SalesHeader."Sell-to Customer No.", SalesHeader."BET FN Supplier Condition") then begin
+                if SupplierCondition_LT."Payment Terms Code" <> '' then
+                    SalesHeader.Validate("Payment Terms Code", SupplierCondition_LT."Payment Terms Code");
+                if SupplierCondition_LT."Valuta Days" <> 0 then
+                    SalesHeader.Validate("BET FN Value Date Days", SupplierCondition_LT."Valuta Days");
+                if SupplierCondition_LT."Fixed Due Date" <> 0D then
+                    SalesHeader.Validate("Due Date", SupplierCondition_LT."Fixed Due Date");
+                if SupplierCondition_LT.Season <> '' then
+                    SalesHeader.Validate("BET FN Order Season", SupplierCondition_LT.Season);
+                SalesHeader."BET FN Discount Type" := SupplierCondition_LT."Reducing Type";
+                SalesHeader."BET FN Discount 1 Pctg" := SupplierCondition_LT."1. Reduce %";
+                SalesHeader."BET FN Discount 2 Pctg" := SupplierCondition_LT."2. Reduce %";
+                SalesHeader."BET FN Discount 3 Pctg" := SupplierCondition_LT."3. Reduce %";
+                SalesHeader."BET FN Discount 4 Pctg" := SupplierCondition_LT."4. Reduce %";
+                SalesHeader."BET FN Discount 5 Pctg" := SupplierCondition_LT."5. Reduce %";
+                SalesHeader."BET FN Whole Discount Pctg" := SupplierCondition_LT."Whole Reduce %";
+                CalculateReduce_FN(SalesHeader);
+            end;
+    end;
+
+    /// <summary>
+    /// UpdateOrderTypeVariable_FN.
+    /// </summary>
+    /// <param name="SalesHeader"></param>
+    /// <param name="xSalesHeader"></param>
+    procedure UpdateOrderTypeVariable_FN(var SalesHeader: Record "Sales Header"; var xSalesHeader: Record "Sales Header")
+    var
+        OrderType_LT: Record "BET FN Order Type";
+        OrderTypeRequiresInventoryCheckErr: Label 'The change was prevented because the order type %1 requires an inventory check.\\Changes in an order type without inventory check are allowed.', Comment = '%1';
+        OrderTypeRequiresSeasonColoursCheckErr: Label 'The change was prevented because the order type %1 requires a season colours check.\\Changes in an order type without season colours check are allowed.', Comment = '%1';
+    begin
+        if xSalesHeader."BET FN Order Type Variable" <> SalesHeader."BET FN Order Type Variable" then
+            if SalesHeader."BET FN Order Type Variable" <> '' then begin
+                OrderType_LT.Get(OrderType_LT.Type::Sale, SalesHeader."BET FN Order Type Variable");
+                if OrderType_LT."Check Availability" then
+                    ErrorIfSalesLinesExist_FN(SalesHeader, SalesHeader.FieldCaption("BET FN Order Type Variable"), StrSubstNo(OrderTypeRequiresInventoryCheckErr, SalesHeader."BET FN Order Type Variable"));
+                if OrderType_LT."Check Season Colours" then
+                    ErrorIfSalesLinesExist_FN(SalesHeader, SalesHeader.FieldCaption("BET FN Order Type Variable"), StrSubstNo(OrderTypeRequiresSeasonColoursCheckErr, SalesHeader."BET FN Order Type Variable"));
+            end else
+                ErrorIfSalesLinesExist_FN(SalesHeader, SalesHeader.FieldCaption("BET FN Order Type Variable"), StrSubstNo(OrderTypeRequiresInventoryCheckErr, SalesHeader."BET FN Order Type Variable"));
+    end;
+
+    /// <summary>
+    /// UpdateAgentNo_FN.
+    /// </summary>
+    /// <param name="SalesHeader"></param>
+    /// <param name="xSalesHeader"></param>
+    procedure UpdateAgentNo_FN(var SalesHeader: Record "Sales Header"; var xSalesHeader: Record "Sales Header")
+    var
+        BETFNDocumentCommissionLn: Record "BET FN Document Commission Ln";
+        ConfirmManagement: Codeunit "Confirm Management";
+        UpdateSalesLines: Boolean;
+        RecreateProvLinesMsg: Label 'If you change %1, the existing commission lines will be deleted and new commission lines based on the new information on the header will be created.\\Do you want to continue?', Comment = '%1: FieldCaption';
+    begin
+        SalesHeader.TestField(Status, SalesHeader.Status::Open);
+
+        if (SalesHeader."BET FN Agent No" <> xSalesHeader."BET FN Agent No") and
+          (SalesHeader."BET FN Agent No" <> '')
+        then begin
+            BETFNDocumentCommissionLn.Reset();
+            BETFNDocumentCommissionLn.SetRange("Document Type", SalesHeader."Document Type");
+            BETFNDocumentCommissionLn.SetRange("Document No.", SalesHeader."No.");
+            if BETFNDocumentCommissionLn.IsEmpty() then
+                UpdateSalesLines := true
+            else
+                if SalesHeader.GetHideValidationDialog() then
+                    UpdateSalesLines := true
+                else
+                    UpdateSalesLines := ConfirmManagement.GetResponse(StrSubstNo(RecreateProvLinesMsg, SalesHeader.FieldCaption("BET FN Agent No")), false);
+        end;
+
+        if UpdateSalesLines then
+            SalesHeader.UpdateSalesLines(CopyStr(SalesHeader.FieldCaption("BET FN Agent No"), 1, 100), false);
+    end;
+
+    /// <summary>
+    /// UpdatePriority_FN.
+    /// </summary>
+    /// <param name="SalesHeader">Current Sales Header record.</param>
+    procedure UpdatePriority_FN(var SalesHeader: Record "Sales Header")
+    var
+        SalesLine_LT: Record "Sales Line";
+    begin
+        SalesLine_LT.Reset();
+        SalesLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");
+        SalesLine_LT.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine_LT.SetRange("Document No.", SalesHeader."No.");
+        if not SalesLine_LT.IsEmpty() then
+            SalesLine_LT.ModifyAll("BET FN Priority", SalesHeader."BET FN Priority");
+    end;
+
+    /// <summary>
     /// Handle scan field validation for sales order - returns success/error without throwing errors
     /// </summary>
     /// <param name="Barcode">The scanned barcode value</param>

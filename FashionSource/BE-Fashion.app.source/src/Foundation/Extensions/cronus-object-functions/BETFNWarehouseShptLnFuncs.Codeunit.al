@@ -277,6 +277,39 @@ codeunit 5138701 "BET FN Warehouse Shpt Ln Funcs"
         OnAfterCheckQtyToShipEqualsPackageQty(WarehouseShipmentLine, xWarehouseShipmentLine, CurrFieldNo);
     end;
 
+    procedure UpdateSizeFields_FN(var WhsShipLine_PT: Record "Warehouse Shipment Line")
+    var
+        SizesAss_LT: Record "BET FN Sizes Assigned";
+    begin
+        if WhsShipLine_PT."BET FN Size" <> '' then begin
+            SizesAss_LT.Reset();
+            SizesAss_LT.Get(WhsShipLine_PT."BET FN Size Run", WhsShipLine_PT."BET FN Size");
+            WhsShipLine_PT."BET FN Size Sequence" := SizesAss_LT.Sequence;
+        end else
+            WhsShipLine_PT."BET FN Size Sequence" := 0;
+    end;
+
+    procedure UpdateColourInfo_FN(var WhsShipLine_PT: Record "Warehouse Shipment Line")
+    var
+        ColAss_LT: Record "BET FN Colours Assigned";
+    begin
+        if WhsShipLine_PT."BET FN Colour" <> '' then begin
+            ColAss_LT.Reset();
+            ColAss_LT.Get(WhsShipLine_PT."Item No.", WhsShipLine_PT."BET FN Colour");
+            WhsShipLine_PT."BET FN Colour Description" := ColAss_LT."Colour Description";
+        end else
+            WhsShipLine_PT."BET FN Colour Description" := '';
+    end;
+
+    procedure LookupItemNo2_FN(var WhsShipLine_PT: Record "Warehouse Shipment Line")
+    var
+        Item_LT: Record Item;
+    begin
+        Item_LT.Reset();
+        Item_LT.Get(WhsShipLine_PT."Item No.");
+        if Page.RunModal(0, Item_LT) = Action::LookupOK then;
+    end;
+
     procedure SetVASVisibility(WhseShipmentHeader: Record "Warehouse Shipment Header"; var VASFactboxVisibleDocument: Boolean; var VASFactboxVisibleItem: Boolean)
     var
         AssignedVAS: Record "BET FN Value Added Serv. Ass.";

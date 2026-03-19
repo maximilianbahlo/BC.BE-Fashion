@@ -34,9 +34,9 @@ tableextension 5232683 "BET FN Warehouse Jnl Ln Ext" extends "Warehouse Journal 
             begin
                 // Fashion WHS...
                 if "BET FN EAN" <> '' then begin
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
+#pragma warning disable LC0068
                     if EAN_LT.Get("BET FN EAN") then begin
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
+#pragma warning restore LC0068
                         Validate("Item No.", EAN_LT."Item No.");
                         Validate("Variant Code", EAN_LT."Variant Code");
                     end;
@@ -54,23 +54,9 @@ tableextension 5232683 "BET FN Warehouse Jnl Ln Ext" extends "Warehouse Journal 
 
             trigger OnValidate()
             var
-                ItemReference: Record "Item Reference";
+                WhseJnlLineFunctions_LC: Codeunit "BET FN Warehouse Jnl Ln Funcs";
             begin
-                if Rec."BET FN GTIN" <> '' then begin
-                    ItemReference.Reset();
-                    ItemReference.BETFNSetGTINReferenceTypeFilter();
-                    ItemReference.SetRange("Reference No.", Rec."BET FN GTIN");
-
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
-                    if ItemReference.FindFirst() then begin
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
-                        Rec.Validate("Item No.", ItemReference."Item No.");
-                        Rec.Validate("Variant Code", ItemReference."Variant Code");
-                    end;
-                end else begin
-                    Rec.Validate("Variant Code", '');
-                    Rec.Validate("Item No.", '');
-                end;
+                WhseJnlLineFunctions_LC.ValidateGTINCode(Rec);
             end;
         }
         field(5232652; "BET FN Item Category Code"; Code[20])
@@ -93,35 +79,16 @@ tableextension 5232683 "BET FN Warehouse Jnl Ln Ext" extends "Warehouse Journal 
             ToolTip = 'Specifies the Item No. 2.';
             trigger OnLookup()
             var
-                Item_LT: Record Item;
+                WhseJnlLineFunctions_LC: Codeunit "BET FN Warehouse Jnl Ln Funcs";
             begin
-                // Fashion WHS...
-                if "Item No." <> '' then
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
-                    Item_LT.Get("Item No.");
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
-
-                if Page.RunModal(0, Item_LT) = Action::LookupOK then
-                    Validate("BET FN Item No 2", Item_LT."No. 2");
+                WhseJnlLineFunctions_LC.LookupItemNo2_FN(Rec);
             end;
 
             trigger OnValidate()
             var
-                Item_LT: Record Item;
-                NoIsNotUniqueErr: Label 'No. 2 is not unique.';
+                WhseJnlLineFunctions_LC: Codeunit "BET FN Warehouse Jnl Ln Funcs";
             begin
-                // Fashion WHS...
-                if "BET FN Item No 2" <> '' then begin
-                    Item_LT.Reset();
-                    Item_LT.SetCurrentKey("No. 2");
-                    Item_LT.SetRange("No. 2", "BET FN Item No 2");
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
-                    if Item_LT.Find('-') and (Item_LT.Next() = 0) then
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
-                        Validate("Item No.", Item_LT."No.")
-                    else
-                        Error(NoIsNotUniqueErr);
-                end;
+                WhseJnlLineFunctions_LC.ValidateItemNo2_FN(Rec);
             end;
         }
         field(5232660; "BET FN Size Run"; Code[10])

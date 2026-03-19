@@ -14,19 +14,11 @@ tableextension 5232574 "BET FN Warehouse Rcpt Hdr Ext" extends "Warehouse Receip
             ToolTip = 'Specifies the vendor of warehouse receipt.';
             trigger OnValidate()
             var
-                Vendor_LT: Record Vendor;
                 WarehouseReceiptHeaderFunc_LC: Codeunit "BET FN Warehouse Rcpt Hdr Func";
             begin
                 WarehouseReceiptHeaderFunc_LC.CheckIfLinesExists_FN(Rec);
-
                 CalcFields("BET FN Name");
-
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
-                if Vendor_LT.Get("BET FN Vendor No") then
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
-                    "BET FN Currency Code" := Vendor_LT."Currency Code"
-                else
-                    "BET FN Currency Code" := '';
+                WarehouseReceiptHeaderFunc_LC.UpdateCurrencyFromVendor_FN(Rec);
             end;
         }
         field(5079292; "BET FN Name"; Text[100])
@@ -192,36 +184,9 @@ tableextension 5232574 "BET FN Warehouse Rcpt Hdr Ext" extends "Warehouse Receip
             ToolTip = 'Specifies the Destination No.';
             trigger OnValidate()
             var
-                Customer_LT: Record Customer;
-                Location_LT: Record Location;
-                Vendor_LT: Record Vendor;
                 WarehouseReceiptHeaderFunc_LC: Codeunit "BET FN Warehouse Rcpt Hdr Func";
             begin
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension                
-                if "BET FN Destination No" <> xRec."BET FN Destination No" then begin
-                    WarehouseReceiptHeaderFunc_LC.CheckIfLinesExists_FN(Rec);
-
-                    "BET FN Currency Code" := '';
-                    "BET FN Destination Name" := '';
-
-                    case "BET FN Destination Type" of
-                        "BET FN Destination Type"::Vendor:
-                            if Vendor_LT.Get("BET FN Destination No") then begin
-                                "BET FN Currency Code" := Vendor_LT."Currency Code";
-                                "BET FN Vendor No" := Vendor_LT."No."; //old FN
-                                "BET FN Destination Name" := Vendor_LT.Name;
-                            end;
-                        "BET FN Destination Type"::Customer:
-                            if Customer_LT.Get("BET FN Destination No") then begin
-                                "BET FN Currency Code" := Customer_LT."Currency Code";
-                                "BET FN Destination Name" := Customer_LT.Name;
-                            end;
-                        "BET FN Destination Type"::Location:
-                            if Location_LT.Get("BET FN Destination No") then
-                                "BET FN Destination Name" := Location_LT.Name;
-                    end;
-                end;
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension                
+                WarehouseReceiptHeaderFunc_LC.UpdateDestinationData_FN(Rec, xRec);
             end;
         }
         field(5079314; "BET FN Destination Name"; Text[100])
