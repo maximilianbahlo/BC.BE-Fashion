@@ -1728,6 +1728,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
         NextEntryNo_L: Integer;
         NextLineNo_L: Integer;
         LocationFilter_L: Text;
+        NoColoursMatchErr: Label 'No colours from item "%1" are available for season "%2". Possible reasons:\- No season colours assigned for this season\- No NOS colours assigned to the item', Comment = '%1 = Item No., %2 = Order Season';
     begin
         FashionSetup_LT.Get();
 
@@ -1899,6 +1900,9 @@ codeunit 5079202 "BET FN Matrix Mgt"
                         //  end;
                         // end;
                         until ColoursAssigned_LT.Next() = 0;
+
+                        if TempColoursAssigned_LTT.IsEmpty() then
+                            Error(NoColoursMatchErr, SalesLine_PT."No.", SalesLine_PT."BET FN Order Season");
                     end;
 
                     TempColoursAssigned_LTT.Reset();
