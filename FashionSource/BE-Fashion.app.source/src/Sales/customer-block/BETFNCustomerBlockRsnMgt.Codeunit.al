@@ -310,6 +310,56 @@ codeunit 5138653 "BET FN Customer Block Rsn Mgt"
         SkipCheckReleaseRestrictions := SkipCheckReleaseRestrictionsParam;
     end;
 
+    procedure SetCustomerBlockForCustomers(CustomerBlockReason: Record "BET FN Customer Block Reason"; xCustomerBlockReason: Record "BET FN Customer Block Reason")
+    var
+        Customer: Record Customer;
+        ConfirmManagement: Codeunit "Confirm Management";
+        ConfirmModifyCustomerBlockedQst: Label 'This will set the %1 table %2 field for all customers with this reason code to %3. Do you want to continue?', Comment = '%1 = "Customer Table Caption", %2 = "Customer.Blocked Field Caption", %3 = value of "Customer Blocked" field on "BET FN Customer Block Reason" table';
+    begin
+        if CustomerBlockReason.IsTemporary() then
+            exit;
+
+        if CustomerBlockReason.Code = '' then
+            exit;
+
+        if CustomerBlockReason."Customer Block" <> xCustomerBlockReason."Customer Block" then
+            if ConfirmManagement.GetResponseOrDefault(StrSubstNo(ConfirmModifyCustomerBlockedQst, Customer.TableCaption(), Customer.FieldCaption(Blocked), CustomerBlockReason."Customer Block"), true) then begin
+                Customer.SetRange("BET FN Customer Block Rsn Code", CustomerBlockReason.Code);
+                if not Customer.IsEmpty() then
+                    Customer.ModifyAll("Blocked", CustomerBlockReason."Customer Block");
+            end else
+                Error('');
+    end;
+
+    procedure ConfirmUpdateBlockedField(Customer: Record Customer; xCustomer: Record Customer)
+    var
+        ConfirmManagement: Codeunit "Confirm Management";
+        ResetCustBlockReasonQst: Label 'This will reset the value of %1. Do you want to continue?', Comment = '%1 = "Customer Block Reason Code" field on Customer Card';
+    begin
+        if Customer.IsTemporary() then
+            exit;
+
+        if not GuiAllowed then
+            exit;
+
+        if (Customer.Blocked <> xCustomer.Blocked) and (Customer."BET FN Customer Block Rsn Code" <> '') then
+            if not ConfirmManagement.GetResponseOrDefault(StrSubstNo(ResetCustBlockReasonQst, Customer.FieldCaption("BET FN Customer Block Rsn Code")), true) then
+                Error('');
+    end;
+
+    procedure UpdateBlockReasonOnCustomer(var Customer: Record Customer; xCustomer: Record Customer)
+    begin
+        if Customer.IsTemporary() then
+            exit;
+
+        if (Customer.Blocked <> xCustomer.Blocked) and (Customer."BET FN Customer Block Rsn Code" <> '') then begin
+            Customer."BET FN Customer Block Rsn Code" := '';
+            Customer.Modify();
+            CreateChangeLogEntry(Database::Customer, 0, Customer."No.", xCustomer."BET FN Customer Block Rsn Code", Customer."BET FN Customer Block Rsn Code", Customer."No.", '');
+            UpdateCustomerBlocks(Customer);
+        end;
+    end;
+
     #region Events
     [IntegrationEvent(false, false)]
     local procedure OnBeforeSetBlockReasonFromCustomer(var SalesHeader_PT: Record "Sales Header"; Customer_PT: Record Customer; var IsHandled: Boolean)

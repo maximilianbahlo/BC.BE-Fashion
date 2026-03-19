@@ -76,5 +76,21 @@ codeunit 5407802 "BET FN T18CustomerEH"
         // [shadow-stock]
         CustomerFunctions.CheckTransferAndShadowCustomer(Rec, xRec);
     end;
+
+    [EventSubscriber(ObjectType::Table, Database::Customer, OnBeforeValidateEvent, Blocked, false, false)]
+    local procedure OnBeforeValidateBlocked(var Rec: Record Customer; var xRec: Record Customer; CurrFieldNo: Integer)
+    var
+        CustomerBlockRsnMgt: Codeunit "BET FN Customer Block Rsn Mgt";
+    begin
+        CustomerBlockRsnMgt.ConfirmUpdateBlockedField(Rec, xRec);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::Customer, OnAfterValidateEvent, Blocked, false, false)]
+    local procedure OnAfterValidateBlocked(var Rec: Record Customer; var xRec: Record Customer; CurrFieldNo: Integer)
+    var
+        CustomerBlockRsnMgt: Codeunit "BET FN Customer Block Rsn Mgt";
+    begin
+        CustomerBlockRsnMgt.UpdateBlockReasonOnCustomer(Rec, xRec);
+    end;
 }
 

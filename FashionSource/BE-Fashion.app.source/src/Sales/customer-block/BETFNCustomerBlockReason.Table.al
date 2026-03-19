@@ -56,6 +56,13 @@ table 5407716 "BET FN Customer Block Reason"
         {
             Caption = 'Customer Blocked';
             ToolTip = 'Specifies if the customer is blocked.';
+
+            trigger OnValidate()
+            var
+                CustomerBlockReasonMgt: Codeunit "BET FN Customer Block Rsn Mgt";
+            begin
+                CustomerBlockReasonMgt.SetCustomerBlockForCustomers(Rec, xRec);
+            end;
         }
         field(100; "No. of Customers"; Integer)
         {
