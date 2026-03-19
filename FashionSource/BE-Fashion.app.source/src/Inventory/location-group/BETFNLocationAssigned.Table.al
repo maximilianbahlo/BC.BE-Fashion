@@ -27,7 +27,6 @@ table 5079409 "BET FN Location Assigned"
         }
         field(3; "Location Name"; Text[100])
         {
-
             CalcFormula = lookup(Location.Name where(Code = field("Location Code")));
             Caption = 'Location Name';
             Editable = false;

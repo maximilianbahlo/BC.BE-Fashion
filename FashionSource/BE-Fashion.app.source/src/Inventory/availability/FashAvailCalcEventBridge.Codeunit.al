@@ -1,0 +1,32 @@
+namespace BeTerna.Fashion.Inventory.Availability.Document;
+using BeTerna.Fashion.Inventory.Availability.Entry;
+using Microsoft.Sales.Document;
+using Microsoft.Inventory.Item;
+using Microsoft.Inventory.Journal;
+
+/// <summary>
+/// Event bridge for availability document calculation extensibility.
+/// Provides a centralized event system that allows extending filter logic before CalcSums operations
+/// across multiple document implementations (Item Ledger, Sales Orders, Purchase Orders, etc.).
+/// 
+/// Pattern: Uses Variant-based polymorphic event handling to support different record types
+/// through a single event subscriber interface.
+/// </summary>
+codeunit 5407619 "Fash Avail Calc Event Bridge"
+{
+    Access = Public;
+
+    /// <summary>
+    /// Raised before CalcSums is executed on filtered records during availability calculation.
+    /// Allows subscribers to add or modify filters on the record
+    /// </summary>
+    [IntegrationEvent(false, false)]
+    internal procedure OnGetItemJournalLineQty_OnBeforeCalcSums(AvailabilityEntry: Record "Availability Entry"; LocationCode: Code[10]; CompanyName: Text[30]; PositiveAdjustment: Boolean; var ItemJournalLine: Record "Item Journal Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    internal procedure OnCreateVariantBuffer_OnBeforeFindset(SalesLine: Record "Sales Line"; var ItemVariant: Record "Item Variant")
+    begin
+    end;
+}

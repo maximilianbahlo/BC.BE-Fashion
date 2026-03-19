@@ -8,7 +8,7 @@ page 5079457 "BET FN Availability Editing"
     // SKe 30.08.2021 - #14907 unused user setup.
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = None;
     AutoSplitKey = true;
     Caption = 'Availability Editing';
     DeleteAllowed = false;

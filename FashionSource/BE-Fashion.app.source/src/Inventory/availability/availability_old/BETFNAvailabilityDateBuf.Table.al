@@ -12,7 +12,7 @@ table 5079307 "BET FN Availability Date Buf"
 
     fields
     {
-        field(1; Date; Date)
+        field(1; "Date"; Date)
         {
             Caption = 'Date';
         }

@@ -24,7 +24,7 @@ codeunit 5138701 "BET FN Warehouse Shpt Ln Funcs"
         WhseShptLine_PT.Validate(WhseShptLine_PT."Item No.", SalesLine_PT."No.");
         WhseShptLine_PT.Validate(WhseShptLine_PT."Variant Code", SalesLine_PT."Variant Code");
         WhseShptLine_PT."BET FN GTIN Code" := SalesLine_PT."BET FN GTIN Code";
-
+        WhseShptLine_PT."BET FN Shpt Date (Source No.)" := SalesLine_PT."Shipment Date";
     end;
 
     /// <summary>
@@ -53,7 +53,7 @@ codeunit 5138701 "BET FN Warehouse Shpt Ln Funcs"
         WhseShptLine_PT.Validate(WhseShptLine_PT."Item No.", PurchLine_PT."No.");
         WhseShptLine_PT.Validate(WhseShptLine_PT."Variant Code", PurchLine_PT."Variant Code");
         WhseShptLine_PT."BET FN GTIN Code" := PurchLine_PT."BET FN GTIN Code";
-
+        WhseShptLine_PT."BET FN Shpt Date (Source No.)" := PurchLine_PT."Expected Receipt Date";
     end;
 
     /// <summary>
@@ -66,7 +66,17 @@ codeunit 5138701 "BET FN Warehouse Shpt Ln Funcs"
         WhseShptLine_PT.Validate(WhseShptLine_PT."Item No.", TransLine_PT."Item No.");
         WhseShptLine_PT.Validate(WhseShptLine_PT."Variant Code", TransLine_PT."Variant Code");
         WhseShptLine_PT."BET FN GTIN Code" := TransLine_PT."BET FN GTIN Code";
+        WhseShptLine_PT."BET FN Shpt Date (Source No.)" := TransLine_PT."Shipment Date";
+    end;
 
+    /// <summary>
+    /// Fill FN Fields from Service Line into Shipment Line.
+    /// </summary>
+    /// <param name="WarehouseShipmentLine"></param>
+    /// <param name="ServiceLine"></param>
+    procedure FillFNFieldsInServiceLine2ShptLine(var WarehouseShipmentLine: Record "Warehouse Shipment Line"; ServiceLine: Record "Service Line")
+    begin
+        WarehouseShipmentLine."BET FN Shpt Date (Source No.)" := ServiceLine.GetShipmentDate();
     end;
 
     /// <summary>
@@ -160,6 +170,7 @@ codeunit 5138701 "BET FN Warehouse Shpt Ln Funcs"
         GeneralLedgerSetup_LT.Get();
         WhseShpmtLine_PT."BET FN Curr Code Sugd Ret Pr" := GeneralLedgerSetup_LT."LCY Code";
         WhseShpmtLine_PT."BET FN Customer Price Group" := SalesLine_PT."Customer Price Group";
+        WhseShpmtLine_PT."BET FN Shpt Date (Source No.)" := SalesLine_PT."Shipment Date";
 
         OnAfterFillWhseShpmtLineFields(WhseShpmtLine_PT, SalesLine_PT);
     end;

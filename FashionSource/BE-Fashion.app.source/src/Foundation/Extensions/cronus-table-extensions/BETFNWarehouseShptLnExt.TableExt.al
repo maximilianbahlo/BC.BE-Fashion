@@ -345,6 +345,14 @@ tableextension 5079439 "BET FN Warehouse Shpt Ln Ext" extends "Warehouse Shipmen
             ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
             ObsoleteTag = '21.1';
         }
+        field(5407512; "BET FN Shpt Date (Source No.)"; Date)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Shipment Date (Source Line No.)';
+            ToolTip = 'Specifies the Shipment Date (Source Line No.)';
+            Editable = false;
+        }
+
         field(5079201; "BET FN Bill-to Customer No."; Code[20])
         {
             DataClassification = CustomerContent;
