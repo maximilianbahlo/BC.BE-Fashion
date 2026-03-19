@@ -535,6 +535,16 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 RunPageLink = "Item No." = field("No.");
                 RunPageView = sorting("Item No.");
             }
+            action("BET FN Historical Entries")
+            {
+                ApplicationArea = All;
+                Caption = 'Historical Entries';
+                ToolTip = 'Opens the Historical Entries for this item from previously migrated systems.';
+                Image = History;
+                RunObject = page "Historical Entries";
+                RunPageLink = "Item No." = field("No.");
+                RunPageView = sorting("Item No.", "Posting Date", "Item Ledger Entry Type", "Entry Type");
+            }
             action("BET FN Deducer Entries")
             {
                 ApplicationArea = All;

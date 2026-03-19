@@ -1,4 +1,5 @@
 namespace BeTerna.Fashion.Foundation;
+using BeTerna.Fashion.Integration.HistoricalData;
 
 permissionset 5079281 "Foundation - View"
 {
@@ -23,5 +24,6 @@ permissionset 5079281 "Foundation - View"
         tabledata "BET FN Fashion Ansis View Txt" = R,
         tabledata "BET FN User Chart Period Setup" = R,
         tabledata "BET FN Control Line" = R,
-        tabledata "BET FN Control Line Co Setup" = R;
+        tabledata "BET FN Control Line Co Setup" = R,
+        tabledata "Historical Entry" = R;
 }
