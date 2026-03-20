@@ -1,4 +1,5 @@
 namespace BeTerna.Fashion.Integration;
+using BeTerna.Fashion.Integration.HistoricalData;
 
 permissionset 5079296 "Integration - View"
 {
@@ -10,5 +11,6 @@ permissionset 5079296 "Integration - View"
         tabledata "BET FN Fashion Doc Typ Assgd" = R,
         tabledata "BET FN Fashion Document" = R,
         tabledata "BET FN External Link" = R,
-        tabledata "BET FN Import Export Path" = R;
+        tabledata "BET FN Import Export Path" = R,
+        tabledata "Historical Entry" = R;
 }
