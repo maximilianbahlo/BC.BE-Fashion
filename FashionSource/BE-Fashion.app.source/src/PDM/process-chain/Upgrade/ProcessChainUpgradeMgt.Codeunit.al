@@ -226,11 +226,11 @@ codeunit 5407531 "Process Chain Upgrade Mgt"
                 NextLineNo := 0;
                 //  Process Chain Lines
                 BETFNProcessChainLine.Reset();
-                BETFNProcessChainLine.SetRange("Document No.", BETFNProcessChainHeader."No.");
+                BETFNProcessChainLine.SetRange("Process Chain No.", BETFNProcessChainHeader."No.");
                 if BETFNProcessChainLine.FindSet(false) then
                     repeat
                         ProcessChainLn.Init();
-                        ProcessChainLn."Document No." := BETFNProcessChainLine."Document No.";
+                        ProcessChainLn."Document No." := BETFNProcessChainLine."Process Chain No.";
                         NextLineNo += 10000;
                         ProcessChainLn."Line No." := NextLineNo;
                         ProcessChainLn."BET FN Sample Type" := BETFNProcessChainLine."Sample Type";
@@ -249,16 +249,19 @@ codeunit 5407531 "Process Chain Upgrade Mgt"
                         ProcessChainLn."Task Code" := BETFNProcessChainLine."Task Code";
                         ProcessChainLn."Task Description" := BETFNProcessChainLine.Description;
                         ProcessChainLn."Task Description 2" := BETFNProcessChainLine."Description 2";
+                        ProcessChainLn."Target Type" := Database::"Purchase Header";
+                        ProcessChainLn."Target Subtype" := ProcessChainLn."Target Subtype"::"1";
+                        ProcessChainLn."Target No." := BETFNProcessChainLine."Document No.";
                         ProcessChainLn.Insert();
                     until BETFNProcessChainLine.Next() = 0;
 
                 //  Model Procedure Lines
                 BETFNModelProcedureLine.Reset();
-                BETFNModelProcedureLine.SetRange("Document No.", BETFNProcessChainHeader."No.");
+                BETFNModelProcedureLine.SetRange("Process Chain No.", BETFNProcessChainHeader."No.");
                 if BETFNModelProcedureLine.FindSet(false) then
                     repeat
                         ProcessChainLn.Init();
-                        ProcessChainLn."Document No." := BETFNModelProcedureLine."Document No.";
+                        ProcessChainLn."Document No." := BETFNModelProcedureLine."Process Chain No.";
                         NextLineNo += 10000;
                         ProcessChainLn."Line No." := NextLineNo;
                         ProcessChainLn."BET FN Sample Type" := BETFNModelProcedureLine."Sample Type";
@@ -277,6 +280,9 @@ codeunit 5407531 "Process Chain Upgrade Mgt"
                         ProcessChainLn."Task Code" := BETFNModelProcedureLine."Task Code";
                         ProcessChainLn."Task Description" := BETFNModelProcedureLine.Description;
                         ProcessChainLn."Task Description 2" := BETFNModelProcedureLine."Description 2";
+                        ProcessChainLn."Target Type" := Database::"Purchase Header";
+                        ProcessChainLn."Target Subtype" := ProcessChainLn."Target Subtype"::"1";
+                        ProcessChainLn."Target No." := BETFNModelProcedureLine."Process Chain No.";
                         ProcessChainLn.Insert();
                     until BETFNModelProcedureLine.Next() = 0;
             until BETFNProcessChainHeader.Next() = 0;
