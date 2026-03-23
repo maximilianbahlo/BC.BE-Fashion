@@ -132,6 +132,13 @@ codeunit 5079436 "BET FN Sales Get Shpt Funcs"
             SalesHeader_PT."BET FN Freight Cost From Shop" := SalesShipmentHeader_PT."BET FN Freight Cost From Shop";
         end;
 
+        if SalesHeader_PT."Gen. Bus. Posting Group" <> SalesShipmentHeader_PT."Gen. Bus. Posting Group" then
+            SalesHeader_PT.Validate("Gen. Bus. Posting Group", SalesShipmentHeader_PT."Gen. Bus. Posting Group");
+        if SalesHeader_PT."VAT Bus. Posting Group" <> SalesShipmentHeader_PT."VAT Bus. Posting Group" then
+            SalesHeader_PT.Validate("VAT Bus. Posting Group", SalesShipmentHeader_PT."VAT Bus. Posting Group");
+        if SalesHeader_PT."Customer Posting Group" <> SalesShipmentHeader_PT."Customer Posting Group" then
+            SalesHeader_PT.Validate("Customer Posting Group", SalesShipmentHeader_PT."Customer Posting Group");
+
         OnFillSalesHeaderInvFieldsFromSaleShpHeader_FNBeforeModifySalesHeader(SalesHeader_PT, SalesShipmentHeader_PT);
 
         SalesHeader_PT.Validate("Document Date");
@@ -180,6 +187,9 @@ codeunit 5079436 "BET FN Sales Get Shpt Funcs"
                     SalesHeader_PTT.SetRange("BET FN Order Type Variable", SalesShipmentHeader_PT."BET FN Order Type Variable");
                     SalesHeader_PTT.SetRange("Currency Code", SalesShipmentHeader_PT."Currency Code");
                     SalesHeader_PTT.SetRange("BET FN Freight Cost From Shop", SalesShipmentHeader_PT."BET FN Freight Cost From Shop");
+                    SalesHeader_PTT.SetRange("Gen. Bus. Posting Group", SalesShipmentHeader_PT."Gen. Bus. Posting Group");
+                    SalesHeader_PTT.SetRange("VAT Bus. Posting Group", SalesShipmentHeader_PT."VAT Bus. Posting Group");
+                    SalesHeader_PTT.SetRange("Customer Posting Group", SalesShipmentHeader_PT."Customer Posting Group");
 
                     OnCheckSalesHeaderInFieldsWithSalesShpHeader_FNFilterSalesHeader(SalesHeader_PTT, SalesShipmentHeader_PT);
 
@@ -232,6 +242,19 @@ codeunit 5079436 "BET FN Sales Get Shpt Funcs"
 
                     if SalesHeader_PT."BET FN Freight Cost From Shop" <> SalesShipmentHeader_PT."BET FN Freight Cost From Shop" then begin
                         Message(XDifferentErr, SalesHeader_PT.FieldCaption("BET FN Freight Cost From Shop"));
+                        TransferLine_L := false;
+                    end;
+
+                    if SalesHeader_PT."Gen. Bus. Posting Group" <> SalesShipmentHeader_PT."Gen. Bus. Posting Group" then begin
+                        Message(XDifferentErr, SalesHeader_PT.FieldCaption("Gen. Bus. Posting Group"));
+                        TransferLine_L := false;
+                    end;
+                    if SalesHeader_PT."VAT Bus. Posting Group" <> SalesShipmentHeader_PT."VAT Bus. Posting Group" then begin
+                        Message(XDifferentErr, SalesHeader_PT.FieldCaption("VAT Bus. Posting Group"));
+                        TransferLine_L := false;
+                    end;
+                    if SalesHeader_PT."Customer Posting Group" <> SalesShipmentHeader_PT."Customer Posting Group" then begin
+                        Message(XDifferentErr, SalesHeader_PT.FieldCaption("Customer Posting Group"));
                         TransferLine_L := false;
                     end;
 
