@@ -11,6 +11,7 @@ page 5079227 "BET FN Brands Assigned"
     PageType = List;
     SourceTable = "BET FN Brands Assigned";
     Extensible = true;
+    DelayedInsert = true;
 
     layout
     {
