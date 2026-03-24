@@ -421,7 +421,14 @@ codeunit 5079401 "BET FN Sales Line Functions"
         SizeRunsAssigned_LT: Record "BET FN Size Runs Assigned";
         SizesAssigned_LT: Record "BET FN Sizes Assigned";
         ItemVariant_LT: Record "Item Variant";
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+
+        this.OnBeforeGetSingleFashionAttributesForItemNo(SalesLine_PT, IsHandled);
+        if IsHandled then
+            exit;
+
         // Get() item variant, size run, size or colour if only one of them exists for the item
         if (SalesLine_PT.Type <> SalesLine_PT.Type::Item) or (SalesLine_PT."No." = '') then
             exit;
@@ -1582,5 +1589,9 @@ codeunit 5079401 "BET FN Sales Line Functions"
     begin
     end;
 
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetSingleFashionAttributesForItemNo(var SalesLine: Record "Sales Line"; var IsHandled: Boolean)
+    begin
+    end;
 }
 
