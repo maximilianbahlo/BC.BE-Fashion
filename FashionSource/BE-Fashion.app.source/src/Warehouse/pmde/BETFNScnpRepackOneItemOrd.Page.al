@@ -1140,6 +1140,9 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
                 Clear(WhsePostShipmentFN_LC);
                 BETFNWhsePostShptFlags.SetCreateInvoice(true);
                 BETFNWhsePostShptFlags.SetPrintDocuments(true);
+
+                OnAfterSetPrintDocuments(BETFNWhsePostShptFlags);
+
                 OnDirectShipmentPostOnBeforeWhsePostShipmentRunCronus(WhsePostShipment, Customer_GT, WarehouseShipmentHeader_GT);
                 WhsePostShipment.SetSuppressCommit(true);
                 Clear(BETFNC5763WhsePostShipManEH);
@@ -1281,6 +1284,11 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeFinishCheckWeight(var Weight_P: Decimal; Input_G: Text; var IsValid: Boolean; var ErrorTxt: Text)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterSetPrintDocuments(var BETFNWhsePostShptFlags: Codeunit "BET FN Whse Post Shpt Flags")
     begin
     end;
     #endregion Event Publisher

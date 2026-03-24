@@ -1815,6 +1815,9 @@ page 5407509 "BET FN Scanpage Control Scng"
                 Clear(WhsePostShipment);
                 BETFNWhsePostShptFlags.SetCreateInvoice(true);
                 BETFNWhsePostShptFlags.SetPrintDocuments(true);
+
+                OnAfterSetPrintDocuments(BETFNWhsePostShptFlags);
+
                 this.OnDirectShipmentPostingOnBeforeWhsePostShipRun(PackageHeader_LT, WhseShptLine_LT, WhsePostShipment);
                 WhsePostShipment.SetSuppressCommit(true);
                 Clear(BETFNC5763WhsePostShipManEH);
@@ -2187,6 +2190,11 @@ page 5407509 "BET FN Scanpage Control Scng"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckWhseShipAddr(var WhseShipHeader_PT: Record "Warehouse Shipment Header"; var ReturnValue: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterSetPrintDocuments(BETFNWhsePostShptFlags: Codeunit "BET FN Whse Post Shpt Flags")
     begin
     end;
 }
