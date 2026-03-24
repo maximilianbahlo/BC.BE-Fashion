@@ -5,7 +5,7 @@
 page 5407847 "BET FN Commission Lines 2"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'Commission Lines';
     PageType = List;
     SourceTable = "BET FN Commission Line 2";
