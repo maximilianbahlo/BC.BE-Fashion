@@ -24,9 +24,10 @@ tableextension 5232692 "BET FN Requisition Line Ext" extends "Requisition Line"
             trigger OnValidate()
             var
                 Item_LT: Record Item;
+                RequisitionLineFunctions_LC: Codeunit "BET FN Requisition Line Funcs";
             begin
                 if ("No." <> '') then begin
-                    BETFNGetItem(Item_LT, "No.");
+                    RequisitionLineFunctions_LC.BETFNGetItem(Item_LT, "No.");
                     TestField("BET FN Identification Nos Type", Item_LT."BET FN Identification Nos Type");
                 end;
             end;
@@ -40,9 +41,10 @@ tableextension 5232692 "BET FN Requisition Line Ext" extends "Requisition Line"
             trigger OnValidate()
             var
                 Item_LT: Record Item;
+                RequisitionLineFunctions_LC: Codeunit "BET FN Requisition Line Funcs";
             begin
                 if ("No." <> '') then begin
-                    BETFNGetItem(Item_LT, "No.");
+                    RequisitionLineFunctions_LC.BETFNGetItem(Item_LT, "No.");
                     TestField("BET FN Ident Nos Type Enum", Item_LT."BET FN Ident Nos Type Enum");
                 end;
             end;
@@ -59,19 +61,9 @@ tableextension 5232692 "BET FN Requisition Line Ext" extends "Requisition Line"
             ToolTip = 'Specifies the Size Run.';
             trigger OnValidate()
             var
-                SizesAssi_LT: Record "BET FN Sizes Assigned";
                 RequisitionLineFunctions_LC: Codeunit "BET FN Requisition Line Funcs";
             begin
-                if "BET FN Size Run" <> '' then begin
-                    SizesAssi_LT.Reset();
-                    SizesAssi_LT.SetRange("Size Run", "BET FN Size Run");
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
-                    if SizesAssi_LT.Find('-') and (SizesAssi_LT.Next() = 0) then
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
-                        Validate("BET FN Size", SizesAssi_LT.Size);
-                end;
-                RequisitionLineFunctions_LC.GetVariant_FN(Rec);
-                RequisitionLineFunctions_LC.CheckChangeOK_FN(Rec, xRec);
+                RequisitionLineFunctions_LC.ValidateSizeRun_FN(Rec, xRec);
             end;
         }
         field(5079207; "BET FN Size"; Code[10])
@@ -154,11 +146,12 @@ tableextension 5232692 "BET FN Requisition Line Ext" extends "Requisition Line"
     /// </summary>
     /// <param name="Item_PT">VAR Record Item.</param>
     /// <param name="ItemNo_P">Code[20].</param>
+    [Obsolete('#39948: Moved to codeunit BET FN Requisition Line Funcs', '27.4')]
     procedure BETFNGetItem(var Item_PT: Record Item; ItemNo_P: Code[20])
     begin
         if ItemNo_P <> '' then
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
+#pragma warning disable LC0068 
             Item_PT.Get(ItemNo_P);
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
+#pragma warning restore LC0068 
     end;
 }

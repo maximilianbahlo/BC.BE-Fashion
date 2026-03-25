@@ -17,14 +17,9 @@ tableextension 5079294 "BET FN Production BOM Line Ext" extends "Production BOM 
             ToolTip = 'Specifies the value of the Model No. field.';
             trigger OnValidate()
             var
-                Item_LT: Record Item;
+                BETFNProductionBOMLnFuncs: Codeunit "BET FN Production BOM Ln Funcs";
             begin
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
-                if Item_LT.Get("BET FN Model No") then
-                    "BET FN Model No 2" := Item_LT."No. 2"
-                else
-                    "BET FN Model No 2" := '';
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension                    
+                BETFNProductionBOMLnFuncs.ValidateModelNo_FN(Rec);
             end;
         }
         field(5138662; "BET FN Model Variant"; Code[10])
@@ -157,40 +152,16 @@ tableextension 5079294 "BET FN Production BOM Line Ext" extends "Production BOM 
             ToolTip = 'Specifies the No. 2.';
             trigger OnLookup()
             var
-                Item_LT: Record Item;
+                ProductionBOMLineFunctions_LC: Codeunit "BET FN Production BOM Ln Funcs";
             begin
-                case Type of
-                    Type::Item:
-                        begin
-                            if "No." <> '' then
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
-                                Item_LT.Get("No.");
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
-                            if Page.RunModal(Page::"BET FN Ingredient List", Item_LT) = Action::LookupOK then
-                                Validate("BET FN No 2", Item_LT."No. 2");
-                        end;
-                end;
+                ProductionBOMLineFunctions_LC.LookupNo2_FN(Rec);
             end;
 
             trigger OnValidate()
             var
-                Item_LT: Record Item;
-                NoIsNotUniqueErr: Label 'No.2 not unique.';
+                ProductionBOMLineFunctions_LC: Codeunit "BET FN Production BOM Ln Funcs";
             begin
-                case Type of
-                    Type::Item:
-                        if "BET FN No 2" <> '' then begin
-                            Item_LT.Reset();
-                            Item_LT.SetCurrentKey("No. 2");
-                            Item_LT.SetRange("No. 2", "BET FN No 2");
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
-                            if Item_LT.Find('-') and (Item_LT.Next() = 0) then
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
-                                Validate("No.", Item_LT."No.")
-                            else
-                                Error(NoIsNotUniqueErr);
-                        end;
-                end;
+                ProductionBOMLineFunctions_LC.ValidateNo2_FN(Rec);
             end;
         }
         field(5138682; "BET FN Model No 2"; Code[20])
@@ -201,40 +172,16 @@ tableextension 5079294 "BET FN Production BOM Line Ext" extends "Production BOM 
             ToolTip = 'Specifies the value of the Model No. 2 field.';
             trigger OnLookup()
             var
-                Item_LT: Record Item;
+                ProductionBOMLineFunctions_LC: Codeunit "BET FN Production BOM Ln Funcs";
             begin
-                case Type of
-                    Type::Item:
-                        begin
-                            if "BET FN Model No" <> '' then
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
-                                Item_LT.Get("BET FN Model No");
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
-                            if Page.RunModal(Page::"BET FN Model List", Item_LT) = Action::LookupOK then
-                                Validate("BET FN Model No 2", Item_LT."No. 2");
-                        end;
-                end;
+                ProductionBOMLineFunctions_LC.LookupModelNo2_FN(Rec);
             end;
 
             trigger OnValidate()
             var
-                Item_LT: Record Item;
-                NoIsNotUniqueErr: Label 'No.2 not unique.';
+                ProductionBOMLineFunctions_LC: Codeunit "BET FN Production BOM Ln Funcs";
             begin
-                case Type of
-                    Type::Item:
-                        if "BET FN Model No 2" <> '' then begin
-                            Item_LT.Reset();
-                            Item_LT.SetCurrentKey("No. 2");
-                            Item_LT.SetRange("No. 2", "BET FN Model No 2");
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
-                            if Item_LT.Find('-') and (Item_LT.Next() = 0) then
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
-                                Validate("BET FN Model No", Item_LT."No.")
-                            else
-                                Error(NoIsNotUniqueErr);
-                        end;
-                end;
+                ProductionBOMLineFunctions_LC.ValidateModelNo2_FN(Rec);
             end;
         }
         #endregion FN PDM
@@ -247,21 +194,9 @@ tableextension 5079294 "BET FN Production BOM Line Ext" extends "Production BOM 
             ToolTip = 'Specifies the Will Be Provided.';
             trigger OnValidate()
             var
-                ProductionBOMLine_LT: Record "Production BOM Line";
+                ProductionBOMLineFunctions_LC: Codeunit "BET FN Production BOM Ln Funcs";
             begin
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension                
-                TestField(Type, Type::Item);
-
-                if "BET FN Base BOM" then begin
-                    ProductionBOMLine_LT.Reset();
-                    ProductionBOMLine_LT.SetRange("Production BOM No.", "Production BOM No.");
-                    ProductionBOMLine_LT.SetRange("Version Code", "Version Code");
-                    ProductionBOMLine_LT.SetRange("BET FN Prod BOM Ln No Base", "Line No.");
-                    ProductionBOMLine_LT.SetRange("BET FN Base BOM", false);
-                    if not ProductionBOMLine_LT.IsEmpty() then
-                        ProductionBOMLine_LT.ModifyAll("BET FN Will Be Provided", "BET FN Will Be Provided");
-                end;
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension                
+                ProductionBOMLineFunctions_LC.UpdateWillBeProvided_FN(Rec);
             end;
         }
         #endregion FN KBS

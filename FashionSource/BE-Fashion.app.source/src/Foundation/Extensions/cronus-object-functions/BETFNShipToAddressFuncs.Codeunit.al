@@ -34,5 +34,36 @@ codeunit 5232558 "BET FN Ship To Address Funcs"
         // Übernommen aus TAB222 "Ship-to Address" - OnRename().
         Error(RenameNotAllowedErr);
     end;
+
+    procedure UpdateDistributionCenter_FN(var ShiptoAddress_PT: Record "Ship-to Address")
+    var
+        DestinationCustomer_LT: Record Customer;
+        CustomerStructureMgt_LC: Codeunit "BET FN Customer Structure Mgt";
+    begin
+        ShiptoAddress_PT.TestField("BET FN Src Shp To Addr Cust No", '');
+        ShiptoAddress_PT.TestField("BET FN Source Ship To Code", '');
+        ShiptoAddress_PT.Modify();
+
+        if ShiptoAddress_PT."BET FN Distribution Center" then begin
+            //2. Ebene
+            DestinationCustomer_LT.Reset();
+            DestinationCustomer_LT.SetRange("BET FN Head Establishment No", ShiptoAddress_PT."Customer No.");
+            if DestinationCustomer_LT.FindSet() then
+                repeat
+                    if DestinationCustomer_LT."No." <> ShiptoAddress_PT."Customer No." then
+                        CustomerStructureMgt_LC.SetDCAddress(DestinationCustomer_LT);
+                until DestinationCustomer_LT.Next() = 0;
+
+            //3. Ebene
+            DestinationCustomer_LT.Reset();
+            DestinationCustomer_LT.SetRange("BET FN Organization Unit No", ShiptoAddress_PT."Customer No.");
+            if DestinationCustomer_LT.FindSet() then
+                repeat
+                    if DestinationCustomer_LT."No." <> ShiptoAddress_PT."Customer No." then
+                        CustomerStructureMgt_LC.SetDCAddress(DestinationCustomer_LT);
+                until DestinationCustomer_LT.Next() = 0;
+        end else
+            CustomerStructureMgt_LC.DeleteDCAddress(ShiptoAddress_PT);
+    end;
 }
 

@@ -154,9 +154,9 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
 #pragma warning disable AL0432                    
                     FashionCheckMgt_LC.CheckEANCode("BET FN EAN Code", true);
 #pragma warning restore AL0432                    
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
+#pragma warning disable LC0068
                     EAN_LT.Get("BET FN EAN Code");
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
+#pragma warning restore LC0068
                     case EAN_LT."EAN Type" of
                         EAN_LT."EAN Type"::"Item Variant":
                             begin
@@ -178,34 +178,9 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
             ToolTip = 'Specifies the GTIN Code.';
             trigger OnValidate()
             var
-                ItemReference: Record "Item Reference";
-                TransferLineBuffer: Record "Transfer Line";
-                BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
-                BETFNDocumentLinesCheck: Codeunit "BET FN Document Lines Check";
+                TransferLineFunctions_LC: Codeunit "BET FN Transfer Line Functions";
             begin
-                // [fn core] Checks if the document line is allowed to modify the variant releated fields (variant, colour, size run, size).
-                BETFNDocumentLinesCheck.CheckModifyVariantReleatedFieldsAllowed(Database::"Transfer Line", xRec, Rec, Rec.FieldNo("BET FN GTIN Code"));
-
-                if (Rec."BET FN GTIN Code" <> '') and (Rec."BET FN GTIN Code" <> xRec."BET FN GTIN Code") then begin
-                    BETFNFashionCheckMgt.CheckGTINCode(Rec."BET FN GTIN Code", true);
-
-                    ItemReference.Reset();
-                    ItemReference.BETFNSetGTINReferenceTypeFilter();
-                    ItemReference.SetRange("Reference No.", Rec."BET FN GTIN Code");
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
-                    ItemReference.FindFirst();  // must exist
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
-
-                    case ItemReference."Reference Type" of
-                        "Item Reference Type"::"BET FN GTIN":
-                            begin
-                                TransferLineBuffer := Rec;
-                                Rec.Validate("Item No.", ItemReference."Item No.");
-                                Rec.Validate("Variant Code", ItemReference."Variant Code");
-                                Rec."BET FN GTIN Code" := TransferLineBuffer."BET FN GTIN Code";
-                            end;
-                    end;
-                end;
+                TransferLineFunctions_LC.ValidateGTINCode(Rec, xRec);
             end;
         }
 
@@ -311,40 +286,16 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
             ToolTip = 'Specifies the Item No. 2.';
             trigger OnLookup()
             var
-                Item_LT: Record Item;
+                TransferLineFunctions_LC: Codeunit "BET FN Transfer Line Functions";
             begin
-                // Fashion WHS...
-                if "Item No." <> '' then
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
-                    Item_LT.Get("Item No.");
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
-
-                if Page.RunModal(0, Item_LT) = Action::LookupOK then
-                    Validate("BET FN Item No 2", Item_LT."No. 2");
+                TransferLineFunctions_LC.LookupItemNo2_FN(Rec);
             end;
 
             trigger OnValidate()
             var
-                Item_LT: Record Item;
                 TransferLineFunctions_LC: Codeunit "BET FN Transfer Line Functions";
-                NoIsNotUniqueErr: Label 'No. 2 is not unique.';
             begin
-                // Fashion WHS...
-                if "BET FN Item No 2" <> '' then begin
-                    Item_LT.Reset();
-                    Item_LT.SetCurrentKey("No. 2");
-                    Item_LT.SetRange("No. 2", "BET FN Item No 2");
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
-                    if Item_LT.Find('-') and (Item_LT.Next() = 0) then begin
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
-                        Validate("Item No.", Item_LT."No.");
-
-                        if CurrFieldNo = FieldNo("BET FN Item No 2") then
-                            TransferLineFunctions_LC.GetSingleFashionAttributes_FN(Rec);
-
-                    end else
-                        Error(NoIsNotUniqueErr);
-                end;
+                TransferLineFunctions_LC.ValidateItemNo2_FN(Rec, CurrFieldNo);
             end;
         }
         field(5232651; "BET FN Colour Description"; Text[50])
@@ -398,8 +349,10 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
             Caption = 'Gen. Bus. Posting Group';
 
             trigger OnValidate()
+            var
+                TransferLineFunctions_LC: Codeunit "BET FN Transfer Line Functions";
             begin
-                TestStatusOpen_BETFN(Rec);
+                TransferLineFunctions_LC.TestStatusOpen_BETFN(Rec);
             end;
         }
         #region [innercompany-posting]
@@ -483,15 +436,5 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
         BETFNScanCheckMgt: Codeunit "BET FN Scan Check Mgt";
     begin
         BETFNScanCheckMgt.ErrorIfScanCheckDocumentCreated(Rec);
-    end;
-
-    local procedure TestStatusOpen_BETFN(TransferLine_PT: Record "Transfer Line")
-    var
-        TransferHeader_LT: Record "Transfer Header";
-    begin
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
-        TransferHeader_LT.Get(TransferLine_PT."Document No.");
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
-        TransferHeader_LT.TestStatusOpen();
     end;
 }

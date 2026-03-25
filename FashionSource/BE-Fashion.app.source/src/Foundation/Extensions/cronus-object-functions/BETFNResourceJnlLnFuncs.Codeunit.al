@@ -39,5 +39,41 @@ codeunit 5079408 "BET FN Resource Jnl Ln Funcs"
         if ResLedgEntry_PT."Entry Type" = ResLedgEntry_PT."Entry Type"::Sale then
             ResLedgEntry_PT."BET FN Total Price Gross" := -ResLedgEntry_PT."BET FN Total Price Gross";
     end;
+
+    local procedure GetGLSetup_BETFN(var GLSetupRead: Boolean; var GLSetup: Record "General Ledger Setup")
+    begin
+        if not GLSetupRead then
+            GLSetup.Get();
+        GLSetupRead := true;
+    end;
+
+    procedure CalculateNetUnitPriceGross_FN(var ResJournalLine_PT: Record "Res. Journal Line"; var GLSetupRead: Boolean; var GLSetup: Record "General Ledger Setup")
+    var
+        Res_LT: Record Resource;
+        VATPostingSetup_LT: Record "VAT Posting Setup";
+    begin
+        GetGLSetup_BETFN(GLSetupRead, GLSetup);
+        Res_LT.Get(ResJournalLine_PT."Resource No.");
+        VATPostingSetup_LT.Get(Res_LT."BET FN VAT Bus Posting Gr Pr", Res_LT."VAT Prod. Posting Group");
+        ResJournalLine_PT."Unit Price" := Round(ResJournalLine_PT."BET FN Unit Price Gross" / (1 + VATPostingSetup_LT."VAT %" / 100), GLSetup."Unit-Amount Rounding Precision");
+        ResJournalLine_PT.Validate("Unit Price");
+    end;
+
+    procedure CalculateTotalPriceGross_FN(var ResJournalLine_PT: Record "Res. Journal Line"; var GLSetupRead: Boolean; var GLSetup: Record "General Ledger Setup")
+    var
+        Res_LT: Record Resource;
+        VATPostingSetup_LT: Record "VAT Posting Setup";
+    begin
+        ResJournalLine_PT.TestField(Quantity);
+        GetGLSetup_BETFN(GLSetupRead, GLSetup);
+        ResJournalLine_PT."BET FN Unit Price Gross" := Round(ResJournalLine_PT."BET FN Total Price Gross" / ResJournalLine_PT.Quantity, GLSetup."Unit-Amount Rounding Precision");
+
+        Res_LT.Get(ResJournalLine_PT."Resource No.");
+        // statt:  VATPostingSetup_LT.Get(Res."VAT Bus. Posting Gr. (Price)",Res."VAT Prod. Posting Group");
+        ResJournalLine_PT.TestField("BET FN VAT Bus Posting Gr Pr");
+        VATPostingSetup_LT.Get(ResJournalLine_PT."BET FN VAT Bus Posting Gr Pr", Res_LT."VAT Prod. Posting Group");
+        ResJournalLine_PT."Unit Price" := Round(ResJournalLine_PT."BET FN Unit Price Gross" / (1 + VATPostingSetup_LT."VAT %" / 100), GLSetup."Unit-Amount Rounding Precision");
+        ResJournalLine_PT."Total Price" := Round(ResJournalLine_PT."BET FN Total Price Gross" / (1 + VATPostingSetup_LT."VAT %" / 100), GLSetup."Unit-Amount Rounding Precision");
+    end;
 }
 

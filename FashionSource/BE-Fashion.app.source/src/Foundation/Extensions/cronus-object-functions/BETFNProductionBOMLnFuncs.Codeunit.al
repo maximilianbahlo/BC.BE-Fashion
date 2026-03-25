@@ -224,4 +224,99 @@ codeunit 5232585 "BET FN Production BOM Ln Funcs"
         // Übernommen aus TAB99000772 "Production BOM Line"
         Rec."BET FN Amount" := Rec.Quantity * Rec."BET FN Factor" * Rec."BET FN Calculate Price";
     end;
+
+    procedure ValidateModelNo_FN(var ProductionBOMLine: Record "Production BOM Line")
+    var
+        Item_LT: Record Item;
+    begin
+        if Item_LT.Get(ProductionBOMLine."BET FN Model No") then
+            ProductionBOMLine."BET FN Model No 2" := Item_LT."No. 2"
+        else
+            ProductionBOMLine."BET FN Model No 2" := '';
+    end;
+
+    procedure LookupNo2_FN(var ProductionBOMLine: Record "Production BOM Line")
+    var
+        Item_LT: Record Item;
+    begin
+        case ProductionBOMLine.Type of
+            ProductionBOMLine.Type::Item:
+                begin
+                    if ProductionBOMLine."No." <> '' then
+                        Item_LT.Get(ProductionBOMLine."No.");
+                    if Page.RunModal(Page::"BET FN Ingredient List", Item_LT) = Action::LookupOK then
+                        ProductionBOMLine.Validate("BET FN No 2", Item_LT."No. 2");
+                end;
+        end;
+    end;
+
+    procedure ValidateNo2_FN(var ProductionBOMLine: Record "Production BOM Line")
+    var
+        Item_LT: Record Item;
+        NoIsNotUniqueErr: Label 'No.2 not unique.';
+    begin
+        case ProductionBOMLine.Type of
+            ProductionBOMLine.Type::Item:
+                if ProductionBOMLine."BET FN No 2" <> '' then begin
+                    Item_LT.Reset();
+                    Item_LT.SetCurrentKey("No. 2");
+                    Item_LT.SetRange("No. 2", ProductionBOMLine."BET FN No 2");
+                    if Item_LT.Find('-') and (Item_LT.Next() = 0) then
+                        ProductionBOMLine.Validate("No.", Item_LT."No.")
+                    else
+                        Error(NoIsNotUniqueErr);
+                end;
+        end;
+    end;
+
+    procedure LookupModelNo2_FN(var ProductionBOMLine: Record "Production BOM Line")
+    var
+        Item_LT: Record Item;
+    begin
+        case ProductionBOMLine.Type of
+            ProductionBOMLine.Type::Item:
+                begin
+                    if ProductionBOMLine."BET FN Model No" <> '' then
+                        Item_LT.Get(ProductionBOMLine."BET FN Model No");
+                    if Page.RunModal(Page::"BET FN Model List", Item_LT) = Action::LookupOK then
+                        ProductionBOMLine.Validate("BET FN Model No 2", Item_LT."No. 2");
+                end;
+        end;
+    end;
+
+    procedure ValidateModelNo2_FN(var ProductionBOMLine: Record "Production BOM Line")
+    var
+        Item_LT: Record Item;
+        NoIsNotUniqueErr: Label 'No.2 not unique.';
+    begin
+        case ProductionBOMLine.Type of
+            ProductionBOMLine.Type::Item:
+                if ProductionBOMLine."BET FN Model No 2" <> '' then begin
+                    Item_LT.Reset();
+                    Item_LT.SetCurrentKey("No. 2");
+                    Item_LT.SetRange("No. 2", ProductionBOMLine."BET FN Model No 2");
+                    if Item_LT.Find('-') and (Item_LT.Next() = 0) then
+                        ProductionBOMLine.Validate("BET FN Model No", Item_LT."No.")
+                    else
+                        Error(NoIsNotUniqueErr);
+                end;
+        end;
+    end;
+
+    procedure UpdateWillBeProvided_FN(var ProdBOMLine: Record "Production BOM Line")
+    var
+        ProductionBOMLine_LT: Record "Production BOM Line";
+    begin
+        ProdBOMLine.TestField(Type, ProdBOMLine.Type::Item);
+
+        if ProdBOMLine."BET FN Base BOM" then begin
+            ProductionBOMLine_LT.Reset();
+            ProductionBOMLine_LT.SetRange("Production BOM No.", ProdBOMLine."Production BOM No.");
+            ProductionBOMLine_LT.SetRange("Version Code", ProdBOMLine."Version Code");
+            ProductionBOMLine_LT.SetRange("BET FN Prod BOM Ln No Base", ProdBOMLine."Line No.");
+            ProductionBOMLine_LT.SetRange("BET FN Base BOM", false);
+            if not ProductionBOMLine_LT.IsEmpty() then
+                ProductionBOMLine_LT.ModifyAll("BET FN Will Be Provided", ProdBOMLine."BET FN Will Be Provided");
+        end;
+    end;
 }

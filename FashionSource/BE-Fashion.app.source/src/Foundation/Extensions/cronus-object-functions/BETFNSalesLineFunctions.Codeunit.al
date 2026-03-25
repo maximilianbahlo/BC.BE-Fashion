@@ -1518,6 +1518,89 @@ codeunit 5079401 "BET FN Sales Line Functions"
             until SalesLine.Next() = 0;
     end;
 
+    procedure ValidateGTINCode(var SalesLine: Record "Sales Line"; var xSalesLine: Record "Sales Line")
+    var
+        ItemReference: Record "Item Reference";
+        SalesLine_LT: Record "Sales Line";
+        BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
+        BETFNDocumentLinesCheck: Codeunit "BET FN Document Lines Check";
+    begin
+        // [fn core] Checks if the document line is allowed to modify the variant releated fields (variant, colour, size run, size).
+        BETFNDocumentLinesCheck.CheckModifyVariantReleatedFieldsAllowed(Database::"Sales Line", xSalesLine, SalesLine, SalesLine.FieldNo("BET FN GTIN Code"));
+
+        SalesLine.TestField(Type, SalesLine.Type::Item);
+        if (SalesLine."BET FN GTIN Code" <> '') and (SalesLine."BET FN GTIN Code" <> xSalesLine."BET FN GTIN Code") then begin
+            BETFNFashionCheckMgt.CheckGTINCode(SalesLine."BET FN GTIN Code", true);
+
+            ItemReference.Reset();
+            ItemReference.BETFNSetGTINReferenceTypeFilter();
+            ItemReference.SetRange("Reference No.", SalesLine."BET FN GTIN Code");
+            ItemReference.FindFirst();  // must exist
+
+            ItemReference.TestField("Reference Type", ItemReference."Reference Type"::"BET FN GTIN");
+
+            SalesLine_LT := SalesLine;
+            SalesLine.Validate("No.", ItemReference."Item No.");
+            SalesLine.Validate("Variant Code", ItemReference."Variant Code");
+
+            SalesLine."BET FN GTIN Code" := SalesLine_LT."BET FN GTIN Code";
+            SalesLine.UpdateUnitPrice(SalesLine.FieldNo("BET FN GTIN Code"));
+        end;
+    end;
+
+    procedure LookupNo2_FN(var SalesLine: Record "Sales Line"; CurrFieldNo: Integer)
+    var
+        Item: Record Item;
+    begin
+        Item.Reset();
+        if (SalesLine.Type = SalesLine.Type::Item) and (SalesLine."No." <> '') then
+            Item.Get(SalesLine."No.");
+        if Page.RunModal(0, Item) = Action::LookupOK then begin
+            SalesLine.Validate("BET FN No 2", Item."No. 2");
+            SalesLine.UpdateUnitPrice(SalesLine.FieldNo("BET FN No 2"));
+        end;
+    end;
+
+    procedure ValidateNo2_FN(var SalesLine: Record "Sales Line"; CurrFieldNo: Integer)
+    var
+        Item: Record Item;
+        NoIsNotUniqueErr: Label 'No. 2 is not unique.';
+    begin
+        if SalesLine."BET FN No 2" <> '' then begin
+            Item.Reset();
+            Item.SetCurrentKey("No. 2");
+            Item.SetRange("No. 2", SalesLine."BET FN No 2");
+            if Item.Find('-') and (Item.Next() = 0) then begin
+                SalesLine.Validate("No.", Item."No.");
+                SalesLine.UpdateUnitPrice(SalesLine.FieldNo("BET FN No 2"));
+                if CurrFieldNo = SalesLine.FieldNo("BET FN No 2") then
+                    GetSingleFashionAttributes_FN(SalesLine);
+            end else
+                Error(NoIsNotUniqueErr);
+        end;
+    end;
+
+    procedure ValidateIdentNosType_FN(var SalesLine: Record "Sales Line")
+    var
+        Item: Record Item;
+        ItemCategory: Record "Item Category";
+    begin
+        // Sync new Enum field back to old Option field for backward compatibility
+#pragma warning disable AL0432
+        SalesLine."BET FN Identification Nos Type" := SalesLine."BET FN Ident Nos Type Enum".AsInteger();
+#pragma warning restore AL0432
+
+        if (SalesLine.Type = SalesLine.Type::Item) then
+            if (SalesLine."No." <> '') then begin
+                SalesLine.GetItem(Item);
+                SalesLine.TestField("BET FN Ident Nos Type Enum", Item."BET FN Ident Nos Type Enum");
+            end else
+                if SalesLine."Item Category Code" <> '' then begin
+                    ItemCategory.Get(SalesLine."Item Category Code");
+                    SalesLine.TestField("BET FN Ident Nos Type Enum", ItemCategory."BET FN Def Ident Nos Type Enum");
+                end;
+    end;
+
     [Obsolete('#38558: replaced by OnBeforeGetGTINFromSalesLine, switch to the new event immediately', '25.2')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeGetEANFromSalesLine(var SalesLine_PT: Record "Sales Line"; var IsHandled: Boolean)

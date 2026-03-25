@@ -20,21 +20,9 @@ tableextension 5232693 "BET FN Resource Journal Ln Ext" extends "Res. Journal Li
 
             trigger OnValidate()
             var
-                Res_LT: Record Resource;
-                VATPostingSetup_LT: Record "VAT Posting Setup";
+                BETFNResourceJnlLnFuncs: Codeunit "BET FN Resource Jnl Ln Funcs";
             begin
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension                
-                TestField(Quantity);
-                GetGLSetup_BETFN();
-                "BET FN Unit Price Gross" := Round("BET FN Total Price Gross" / Quantity, GLSetup_GT."Unit-Amount Rounding Precision");
-
-                Res_LT.Get("Resource No.");
-                // statt:  VATPostingSetup_LT.Get(Res."VAT Bus. Posting Gr. (Price)",Res."VAT Prod. Posting Group");
-                TestField("BET FN VAT Bus Posting Gr Pr");
-                VATPostingSetup_LT.Get("BET FN VAT Bus Posting Gr Pr", Res_LT."VAT Prod. Posting Group");
-                "Unit Price" := Round("BET FN Unit Price Gross" / (1 + VATPostingSetup_LT."VAT %" / 100), GLSetup_GT."Unit-Amount Rounding Precision");
-                "Total Price" := Round("BET FN Total Price Gross" / (1 + VATPostingSetup_LT."VAT %" / 100), GLSetup_GT."Unit-Amount Rounding Precision");
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension                
+                BETFNResourceJnlLnFuncs.CalculateTotalPriceGross_FN(Rec, GLSetupRead_G, GLSetup_GT);
             end;
         }
         field(5079202; "BET FN VAT Bus Posting Gr Pr"; Code[20])
@@ -82,16 +70,9 @@ tableextension 5232693 "BET FN Resource Journal Ln Ext" extends "Res. Journal Li
 
             trigger OnValidate()
             var
-                Res_LT: Record Resource;
-                VATPostingSetup_LT: Record "VAT Posting Setup";
+                BETFNResourceJnlLnFuncs: Codeunit "BET FN Resource Jnl Ln Funcs";
             begin
-                GetGLSetup_BETFN();
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
-                Res_LT.Get("Resource No.");
-                VATPostingSetup_LT.Get(Res_LT."BET FN VAT Bus Posting Gr Pr", Res_LT."VAT Prod. Posting Group");
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
-                "Unit Price" := Round("BET FN Unit Price Gross" / (1 + VATPostingSetup_LT."VAT %" / 100), GLSetup_GT."Unit-Amount Rounding Precision");
-                Validate("Unit Price");
+                BETFNResourceJnlLnFuncs.CalculateNetUnitPriceGross_FN(Rec, GLSetupRead_G, GLSetup_GT);
             end;
         }
     }
@@ -99,13 +80,4 @@ tableextension 5232693 "BET FN Resource Journal Ln Ext" extends "Res. Journal Li
     var
         GLSetup_GT: Record "General Ledger Setup";
         GLSetupRead_G: Boolean;
-
-    local procedure GetGLSetup_BETFN()
-    begin
-        if not GLSetupRead_G then
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
-            GLSetup_GT.Get();
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
-        GLSetupRead_G := true;
-    end;
 }

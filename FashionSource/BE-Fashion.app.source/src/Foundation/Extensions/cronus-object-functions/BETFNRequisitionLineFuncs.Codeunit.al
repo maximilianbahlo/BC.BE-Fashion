@@ -181,5 +181,25 @@ codeunit 5138707 "BET FN Requisition Line Funcs"
             RequisitionLineFunctions_LC.GetGTIN(RequisitionLine_PT);
 
     end;
+
+    procedure ValidateSizeRun_FN(var ReqLine: Record "Requisition Line"; var xReqLine: Record "Requisition Line")
+    var
+        SizesAssi_LT: Record "BET FN Sizes Assigned";
+    begin
+        if ReqLine."BET FN Size Run" <> '' then begin
+            SizesAssi_LT.Reset();
+            SizesAssi_LT.SetRange("Size Run", ReqLine."BET FN Size Run");
+            if SizesAssi_LT.Find('-') and (SizesAssi_LT.Next() = 0) then
+                ReqLine.Validate("BET FN Size", SizesAssi_LT.Size);
+        end;
+        GetVariant_FN(ReqLine);
+        CheckChangeOK_FN(ReqLine, xReqLine);
+    end;
+
+    procedure BETFNGetItem(var Item_PT: Record Item; ItemNo_P: Code[20])
+    begin
+        if ItemNo_P <> '' then
+            Item_PT.Get(ItemNo_P);
+    end;
 }
 

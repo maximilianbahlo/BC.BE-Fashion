@@ -606,6 +606,74 @@ codeunit 5079406 "BET FN Transfer Line Functions"
                     TransferLine."Inventory Posting Group" := BETFNFashionSetup."Transfer Shadow Inv.PostingGrp";
     end;
 
+    procedure ValidateGTINCode(var TransferLine: Record "Transfer Line"; var xTransferLine: Record "Transfer Line")
+    var
+        ItemReference: Record "Item Reference";
+        TransferLineBuffer: Record "Transfer Line";
+        BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
+        BETFNDocumentLinesCheck: Codeunit "BET FN Document Lines Check";
+    begin
+        // [fn core] Checks if the document line is allowed to modify the variant releated fields (variant, colour, size run, size).
+        BETFNDocumentLinesCheck.CheckModifyVariantReleatedFieldsAllowed(Database::"Transfer Line", xTransferLine, TransferLine, TransferLine.FieldNo("BET FN GTIN Code"));
+
+        if (TransferLine."BET FN GTIN Code" <> '') and (TransferLine."BET FN GTIN Code" <> xTransferLine."BET FN GTIN Code") then begin
+            BETFNFashionCheckMgt.CheckGTINCode(TransferLine."BET FN GTIN Code", true);
+
+            ItemReference.Reset();
+            ItemReference.BETFNSetGTINReferenceTypeFilter();
+            ItemReference.SetRange("Reference No.", TransferLine."BET FN GTIN Code");
+            ItemReference.FindFirst();  // must exist
+
+            case ItemReference."Reference Type" of
+                "Item Reference Type"::"BET FN GTIN":
+                    begin
+                        TransferLineBuffer := TransferLine;
+                        TransferLine.Validate("Item No.", ItemReference."Item No.");
+                        TransferLine.Validate("Variant Code", ItemReference."Variant Code");
+                        TransferLine."BET FN GTIN Code" := TransferLineBuffer."BET FN GTIN Code";
+                    end;
+            end;
+        end;
+    end;
+
+    procedure LookupItemNo2_FN(var TransferLine: Record "Transfer Line")
+    var
+        Item_LT: Record Item;
+    begin
+        if TransferLine."Item No." <> '' then
+            Item_LT.Get(TransferLine."Item No.");
+
+        if Page.RunModal(0, Item_LT) = Action::LookupOK then
+            TransferLine.Validate("BET FN Item No 2", Item_LT."No. 2");
+    end;
+
+    procedure ValidateItemNo2_FN(var TransferLine: Record "Transfer Line"; CurrFieldNo: Integer)
+    var
+        Item_LT: Record Item;
+        NoIsNotUniqueErr: Label 'No. 2 is not unique.';
+    begin
+        if TransferLine."BET FN Item No 2" <> '' then begin
+            Item_LT.Reset();
+            Item_LT.SetCurrentKey("No. 2");
+            Item_LT.SetRange("No. 2", TransferLine."BET FN Item No 2");
+            if Item_LT.Find('-') and (Item_LT.Next() = 0) then begin
+                TransferLine.Validate("Item No.", Item_LT."No.");
+
+                if CurrFieldNo = TransferLine.FieldNo("BET FN Item No 2") then
+                    GetSingleFashionAttributes_FN(TransferLine);
+
+            end else
+                Error(NoIsNotUniqueErr);
+        end;
+    end;
+
+    procedure TestStatusOpen_BETFN(TransferLine_PT: Record "Transfer Line")
+    var
+        TransferHeader_LT: Record "Transfer Header";
+    begin
+        TransferHeader_LT.Get(TransferLine_PT."Document No.");
+        TransferHeader_LT.TestStatusOpen();
+    end;
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeSetFashionAtrributes(var TransferLine: Record "Transfer Line"; var IsHandled: Boolean)

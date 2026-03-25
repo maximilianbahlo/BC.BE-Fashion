@@ -15,25 +15,9 @@ tableextension 5079295 "BET FN Production BOM Hdr Ext" extends "Production BOM H
             ToolTip = 'Specifies the value of the Style field';
             trigger OnValidate()
             var
-                Item_LT: Record Item;
-                ProdBOMLine_LT: Record "Production BOM Line";
-                LineAlreadyExistsErr: Label 'Lines already exist, delete them before.';
+                BETFNProductionBOMHdFuncs: Codeunit "BET FN Production BOM Hd Funcs";
             begin
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension                
-                ProdBOMLine_LT.Reset();
-                ProdBOMLine_LT.SetRange("Production BOM No.", "No.");
-                if not ProdBOMLine_LT.IsEmpty() then
-                    Error(LineAlreadyExistsErr);
-
-                Item_LT.Get("BET FN Model No");
-                Description := Item_LT.Description;
-                "Search Name" := Item_LT."Search Description";
-                "Unit of Measure Code" := Item_LT."Base Unit of Measure";
-                "Creation Date" := WorkDate();
-                "BET FN Season" := Item_LT."BET FN Season";
-                "BET FN Vendor No" := Item_LT."Vendor No.";
-                "BET FN Model No 2" := Item_LT."No. 2";
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension                
+                BETFNProductionBOMHdFuncs.ValidateModelNo_FN(Rec);
             end;
         }
         field(5138662; "BET FN Vendor No"; Code[20])
@@ -109,32 +93,16 @@ tableextension 5079295 "BET FN Production BOM Hdr Ext" extends "Production BOM H
             ToolTip = 'Specifies the Model No. 2.';
             trigger OnLookup()
             var
-                Item_LT: Record Item;
+                BETFNProductionBOMHdFuncs: Codeunit "BET FN Production BOM Hd Funcs";
             begin
-                if "BET FN Model No" <> '' then
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
-                    Item_LT.Get("BET FN Model No");
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
-                if Page.RunModal(Page::"BET FN Model List", Item_LT) = Action::LookupOK then
-                    Validate("BET FN Model No 2", Item_LT."No. 2");
+                BETFNProductionBOMHdFuncs.LookupModelNo2_FN(Rec);
             end;
 
             trigger OnValidate()
             var
-                Item_LT: Record Item;
-                NoIsNotUniqueErr: Label 'No.2 not unique.';
+                BETFNProductionBOMHdFuncs: Codeunit "BET FN Production BOM Hd Funcs";
             begin
-                if "BET FN Model No 2" <> '' then begin
-                    Item_LT.Reset();
-                    Item_LT.SetCurrentKey("No. 2");
-                    Item_LT.SetRange("No. 2", "BET FN Model No 2");
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
-                    if Item_LT.Find('-') and (Item_LT.Next() = 0) then
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
-                        Validate("BET FN Model No", Item_LT."No.")
-                    else
-                        Error(NoIsNotUniqueErr);
-                end;
+                BETFNProductionBOMHdFuncs.ValidateModelNo2_FN(Rec);
             end;
         }
     }
