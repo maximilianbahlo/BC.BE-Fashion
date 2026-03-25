@@ -6,6 +6,14 @@ codeunit 5232615 "BET FN R5753GetSourceDocsEH"
 {
     Access = Public;
 
+    [EventSubscriber(ObjectType::Report, Report::"Get Source Documents", OnBeforeCreateRcptHeader, '', false, false)]
+    local procedure OnBeforeCreateRcptHeader(var WarehouseReceiptHeader: Record "Warehouse Receipt Header"; var WarehouseRequest: Record "Warehouse Request"; PurchaseLine: Record "Purchase Line"; var IsHandled: Boolean; var SuppressCommit: Boolean)
+    var
+        BETFNSalesPostingFunctions: Codeunit "BET FN Sales Posting Functions";
+    begin
+        BETFNSalesPostingFunctions.SuppressCommit(SuppressCommit);
+    end;
+
     [EventSubscriber(ObjectType::Report, Report::"Get Source Documents", OnSalesLineOnAfterGetRecordOnBeforeCreateRcptHeader, '', false, false)]
     local procedure OnSalesLineOnAfterGetRecordOnBeforeCreateRcptHeader_FN(SalesLine: Record "Sales Line"; var WarehouseRequest: Record "Warehouse Request"; var WarehouseReceiptHeader: Record "Warehouse Receipt Header"; var WhseHeaderCreated: Boolean; var OneHeaderCreated: Boolean)
     var
