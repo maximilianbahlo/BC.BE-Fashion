@@ -212,6 +212,26 @@ table 5079396 "BET FN Replenishment Header"
                 CheckIfLinesExists(Rec, true);
             end;
         }
+        field(24; "Item No. Filter"; Text[100])
+        {
+            Caption = 'Item No. Filter';
+            TableRelation = "Item";
+            ToolTip = 'Specifies the Item No. Filter.';
+            trigger OnValidate()
+            begin
+                CheckIfLinesExists(Rec, true);
+            end;
+        }
+        field(28; "Colour Filter"; Text[100])
+        {
+            Caption = 'Colour Filter';
+            TableRelation = "BET FN Colour";
+            ToolTip = 'Specifies the Colour Filter.';
+            trigger OnValidate()
+            begin
+                CheckIfLinesExists(Rec, true);
+            end;
+        }
         field(68; "Consider Availability"; Boolean)
         {
             Caption = 'Consider Availability';

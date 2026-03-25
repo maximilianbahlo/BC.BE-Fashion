@@ -99,6 +99,10 @@ page 5079364 "BET FN Replenishment Line Subp"
                 {
                     Editable = false;
                 }
+                field("Qty. Surcharge Corr.Fact."; Rec."Qty. Surcharge Corr.Fact.")
+                {
+                    Editable = false;
+                }
                 field("Intentory Qty. Repl. Loc."; Rec."Intentory Qty. Repl. Loc.")
                 {
                     Editable = false;
@@ -128,10 +132,6 @@ page 5079364 "BET FN Replenishment Line Subp"
                     Editable = false;
                 }
                 field("Quantity not possible to repl."; Rec."Quantity not possible to repl.")
-                {
-                    Editable = false;
-                }
-                field("Qty. Surcharge Corr.Fact."; Rec."Qty. Surcharge Corr.Fact.")
                 {
                     Editable = false;
                 }

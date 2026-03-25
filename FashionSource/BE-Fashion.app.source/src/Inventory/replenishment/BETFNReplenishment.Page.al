@@ -54,6 +54,12 @@ page 5079363 "BET FN Replenishment"
                 field("Location Filter"; Rec."Location Filter")
                 {
                 }
+                field("Item No. Filter"; Rec."Item No. Filter")
+                {
+                }
+                field("Colour Filter"; Rec."Colour Filter")
+                {
+                }
                 field("Delete after Processing"; Rec."Delete after Processing")
                 {
                 }

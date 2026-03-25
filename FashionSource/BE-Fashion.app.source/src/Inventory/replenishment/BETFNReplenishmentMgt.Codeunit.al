@@ -383,6 +383,10 @@ codeunit 5079327 "BET FN Replenishment Mgt"
                 ColoursAssigned_PT.SetRange("Active For Replenishment", true)
             else
                 ColoursAssigned_PT.SetRange(NOS, true);
+            if ReplenishmentHeader_PT."Item No. Filter" <> '' then
+                ColoursAssigned_PT.SetRange("Item No.", ReplenishmentHeader_PT."Item No. Filter");
+            if ReplenishmentHeader_PT."Colour Filter" <> '' then
+                ColoursAssigned_PT.SetRange("Colour Code", ReplenishmentHeader_PT."Colour Filter");
             ColoursAssigned_PT.SetFilter("Restocking by", '<>%1', ColoursAssigned_PT."Restocking by"::" ");
             ColoursAssigned_PT.SetFilter("NOS Starting Date", '..%1|%2', WorkDate(), 0D);
             ColoursAssigned_PT.SetFilter("NOS Ending Date", '%1..|%2', WorkDate(), 0D);
