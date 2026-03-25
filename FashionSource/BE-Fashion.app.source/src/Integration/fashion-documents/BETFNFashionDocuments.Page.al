@@ -277,7 +277,7 @@ page 5138707 "BET FN Fashion Documents"
         if Format(this.SourceRecordRef) <> '' then begin
             this.SourceRefInitialized := true;
             CurrPage.BETFNFNDocDragDropArea.Page.SetRecRef(this.SourceRecordRef);
-            CurrPage.Caption('External Documents - ' + this.SourceRecordRef.Caption() + ' ' + Format(this.SourceRecordRef.KeyIndex(1).FieldIndex(1).Caption) + ' ' + Format(this.SourceRecordRef.KeyIndex(1).FieldIndex(1).Value()));
+            CurrPage.Caption(Rec.TableCaption + ' - ' + this.SourceRecordRef.Caption() + ' ' + Format(this.SourceRecordRef.KeyIndex(1).FieldIndex(1).Caption) + ' ' + Format(this.SourceRecordRef.KeyIndex(1).FieldIndex(1).Value()));
         end;
         CurrPage."BET FN Fashion Doc Prevw Part".Page.SetNoOfAssignedDocumentsVisibility(true);
     end;
