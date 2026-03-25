@@ -1227,7 +1227,13 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         Customer: Record Customer;
         NoCustomerErr: Label 'There is no Related Customer for location %1.', Comment = '%1: location code';
         customerFound: Boolean;
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeCreateSalesHeader(BETFNReplenishmentLine, BETFNReplenishmentHeader, SalesHeader, IsHandled);
+        if IsHandled then
+            exit;
+
         customerFound := false;
         //  Find or create a Sales Header with a Transfer Customer for a Replenishment Line.
         Customer.Reset();
@@ -1839,6 +1845,11 @@ codeunit 5079327 "BET FN Replenishment Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterCalcAvailableQty_ReplFromLocation(ReplenishmentHeader_PT: Record "BET FN Replenishment Header"; var TempReplenishmentLineBuffer_LTT: Record "BET FN Replenishment Line" temporary; var AvailQty_L: Decimal)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateSalesHeader(BETFNReplenishmentLine: Record "BET FN Replenishment Line"; BETFNReplenishmentHeader: Record "BET FN Replenishment Header"; var SalesHeader: Record "Sales Header"; var IsHandled: Boolean)
     begin
     end;
     #endregion
