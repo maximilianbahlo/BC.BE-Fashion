@@ -319,6 +319,15 @@ codeunit 5079322 "BET FN Warehouse Post Rcpt Ex"
         end;
     end;
 
+    procedure LookupItemNo2_FN(var PostedWhsRecLine: Record "Posted Whse. Receipt Line")
+    var
+        Item_LT: Record Item;
+    begin
+        Item_LT.Reset();
+        Item_LT.Get(PostedWhsRecLine."Item No.");
+        if Page.RunModal(0, Item_LT) = Action::LookupOK then;
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnBeforePostItemJnlLine(var ItemJnlLine: Record "Item Journal Line"; PostedWhsRecLine: Record "Posted Whse. Receipt Line"; var IsHandled: Boolean)
     begin

@@ -627,7 +627,7 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
         SalesHeader: Record "Sales Header";
         SalesHeaderToPost: Record "Sales Header";
         SalesHeaderFunctions: Codeunit "BET FN Sales Header Functions";
-        PrintPostedInvoice, IsHandled: Boolean;
+        PrintPostedInvoice, IsHandled : Boolean;
     begin
         BETFNWhsePostShptFlags.GetSalesInvoiceToPost(TempSalesHeaderInvoice);
         // Posting sales invoice
@@ -820,6 +820,15 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
             ErrorMessage := 'BET FN Blocked:' + StrSubstNo(WhseShipmentCannotBeReleasedErr, WhseShptHeader_PT."No.", WhseShptHeader_PT."BET FN Customer Name");
             Error(ErrorMessage);
         end;
+    end;
+
+    procedure LookupItemNo2_FN(var PostedWhsShptLine: Record "Posted Whse. Shipment Line")
+    var
+        Item_LT: Record Item;
+    begin
+        Item_LT.Reset();
+        Item_LT.Get(PostedWhsShptLine."Item No.");
+        if Page.RunModal(0, Item_LT) = Action::LookupOK then;
     end;
 
 

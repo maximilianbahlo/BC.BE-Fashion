@@ -178,13 +178,9 @@ tableextension 5407876 "BET FN Pstd Whse Rcpt Ln Ext" extends "Posted Whse. Rece
             ToolTip = 'Specifies the Item No. 2.';
             trigger OnLookup()
             var
-                Item_LT: Record Item;
+                BETFNWarehousePostRcptEx: Codeunit "BET FN Warehouse Post Rcpt Ex";
             begin
-                Item_LT.Reset();
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
-                Item_LT.Get("Item No.");
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
-                if Page.RunModal(0, Item_LT) = Action::LookupOK then;
+                BETFNWarehousePostRcptEx.LookupItemNo2_FN(Rec);
             end;
         }
         field(5079307; "BET FN Order No"; Code[20])

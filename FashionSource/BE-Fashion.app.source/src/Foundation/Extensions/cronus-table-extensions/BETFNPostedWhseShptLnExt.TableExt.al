@@ -151,13 +151,9 @@ tableextension 5079298 "BET FN Posted Whse Shpt Ln Ext" extends "Posted Whse. Sh
 
             trigger OnLookup()
             var
-                Item_LT: Record Item;
+                BETFNWhsePostShptFuncs: Codeunit "BET FN Whse Post Shpt Funcs";
             begin
-                Item_LT.Reset();
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
-                Item_LT.Get("Item No.");
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
-                if Page.RunModal(0, Item_LT) = Action::LookupOK then;
+                BETFNWhsePostShptFuncs.LookupItemNo2_FN(Rec);
             end;
         }
         #region FN Scan

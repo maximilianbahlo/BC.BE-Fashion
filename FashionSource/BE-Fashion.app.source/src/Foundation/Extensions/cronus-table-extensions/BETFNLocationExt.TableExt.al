@@ -16,19 +16,9 @@ tableextension 5407866 "BET FN Location Ext" extends Location
             ToolTip = 'Specifies the Type.';
             trigger OnValidate()
             var
-                ItemLedgerEntry: Record "Item Ledger Entry";
-                TypeChangeNotAllowedErr: Label 'Changing Type is not allowed, because they are open item entries in location %1.', Comment = '%1';
+                BETFNLocationFunctions: Codeunit "BET FN Location Functions";
             begin
-                if xRec."BET FN Type" <> "BET FN Type" then begin
-                    ItemLedgerEntry.SetCurrentKey("Lot No.", "Item No.", "Location Code", Open);
-                    ItemLedgerEntry.SetFilter("Lot No.", '<>%1', '');
-                    ItemLedgerEntry.SetRange("Location Code", Code);
-                    ItemLedgerEntry.SetRange(Open, true);
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
-                    if not ItemLedgerEntry.IsEmpty() then
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
-                        Error(TypeChangeNotAllowedErr, Code);
-                end;
+                BETFNLocationFunctions.CheckTypeChangeAllowed_FN(Rec, xRec);
             end;
         }
         field(5079241; "BET FN Sequence"; Integer)
@@ -93,61 +83,15 @@ tableextension 5407866 "BET FN Location Ext" extends Location
             ToolTip = 'Specifies if "Deliver with In-Transit" is used.';
             trigger OnValidate()
             var
-                NoTransitLocation: Record Location;
-                TransitLocation: Record Location;
-                TransferRoute: Record "Transfer Route";
-                ConfirmManagement: Codeunit "Confirm Management";
+                BETFNLocationFunctions: Codeunit "BET FN Location Functions";
                 IsHandled: Boolean;
-                TransitLocationString: Code[10];
-                CreateTransitLocationQst: Label 'Create Transit Location %1?', Comment = '%1';
             begin
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
                 IsHandled := false;
                 BETFNOnBeforeOnValidate_BETFNDeliverWithINTranst(Rec, IsHandled);
                 if IsHandled then
                     exit;
-                if "BET FN Deliver With IN Transt" then begin
-                    TestField("Use As In-Transit", false);
-                    TransitLocationString := CopyStr(Code, 1, 9) + '#';
-                    if TransitLocation.Get(TransitLocationString) then
-                        TransitLocation.TestField("Use As In-Transit")
-                    else
-                        if ConfirmManagement.GetResponse(StrSubstNo(CreateTransitLocationQst, TransitLocationString), true) then begin
-                            TransitLocation.Reset();
-                            TransitLocation.Init();
-                            TransitLocation := Rec;
-                            TransitLocation.Code := TransitLocationString;
-                            TransitLocation.Name := 'TRANSIT ' + CopyStr(Name, 1, 22);
-                            TransitLocation."Use As In-Transit" := true;
-                            TransitLocation."BET FN Deliver With IN Transt" := false;
-                            TransitLocation."BET FN Shop" := false;
-                            TransitLocation."BET FN Ranking" := 0;
-                            TransitLocation.Insert();
-                        end;
-                    TransferRoute.Reset();
-                    TransferRoute.SetRange("Transfer-to Code", Code);
-                    TransferRoute.DeleteAll();
-                    TransferRoute.Reset();
 
-                    NoTransitLocation.Reset();
-                    NoTransitLocation.SetRange("Use As In-Transit", false);
-                    NoTransitLocation.SetFilter(Code, '<>%1', Code);
-                    if NoTransitLocation.Find('-') then
-                        repeat
-                            TransferRoute.Reset();
-                            TransferRoute.Init();
-                            TransferRoute."Transfer-from Code" := NoTransitLocation.Code;
-                            TransferRoute."Transfer-to Code" := Code;
-                            TransferRoute."In-Transit Code" := TransitLocation.Code;
-                            TransferRoute.Insert();
-                        until NoTransitLocation.Next() = 0;
-                end else begin
-                    TransferRoute.Reset();
-                    TransferRoute.SetRange("Transfer-to Code", Code);
-                    TransferRoute.DeleteAll();
-                    TransferRoute.Reset();
-                end;
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension                
+                BETFNLocationFunctions.ValidateDeliverWithInTransit_FN(Rec);
             end;
         }
         field(5079348; "BET FN Shop"; Boolean)
@@ -262,19 +206,9 @@ tableextension 5407866 "BET FN Location Ext" extends Location
             ToolTip = 'Specifies the default Target Location for advices.';
             trigger OnValidate()
             var
-                Location: Record Location;
-                CannotBeErr: Label 'cannot be %1.', Comment = '%1';
+                BETFNLocationFunctions: Codeunit "BET FN Location Functions";
             begin
-                if "BET FN Advice Def Target Loc" = Code then
-                    FieldError("BET FN Advice Def Target Loc", StrSubstNo(CannotBeErr, Code));
-                if "BET FN Advice Def Target Loc" <> '' then begin
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
-                    Location.Get("BET FN Advice Def Target Loc");
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
-                    Location.TestField("BET FN Advice Location", false);
-                end;
-
-                "BET FN Advice Location" := "BET FN Advice Def Target Loc" <> '';
+                BETFNLocationFunctions.ValidateAdviceDefaultTargetLoc_FN(Rec);
             end;
         }
         field(5079399; "BET FN Advice Location QM"; Code[10])
@@ -302,25 +236,9 @@ tableextension 5407866 "BET FN Location Ext" extends Location
             ToolTip = 'Specifies the Company where the location is attached to.';
             trigger OnValidate()
             var
-                Company: Record Company;
-                ItemLedgerEntry: Record "Item Ledger Entry";
-                LocationCannotBeAssignedToCompanyErr: Label 'Location %1 can not be assigned to the company %2 since this location is already has item ledger entries in company %3.', Comment = '%1, %2, %3';
+                BETFNLocationFunctions: Codeunit "BET FN Location Functions";
             begin
-                if "BET FN Attached To Company" <> '' then begin
-                    Company.FindSet();
-                    repeat
-                        if Company.Name <> "BET FN Attached To Company" then
-                            if ItemLedgerEntry.ChangeCompany(Company.Name) then begin
-                                ItemLedgerEntry.Reset();
-                                ItemLedgerEntry.SetCurrentKey("Entry Type", "Location Code");
-                                ItemLedgerEntry.SetRange("Location Code", Code);
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
-                                if not ItemLedgerEntry.IsEmpty() then
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
-                                    Error(LocationCannotBeAssignedToCompanyErr, Code, "BET FN Attached To Company", Company.Name);
-                            end;
-                    until Company.Next() = 0;
-                end;
+                BETFNLocationFunctions.ValidateAttachedCompany_FN(Rec);
             end;
         }
         field(5079403; "BET FN Shipping Agent Code"; Code[10])
@@ -653,10 +571,11 @@ tableextension 5407866 "BET FN Location Ext" extends Location
             trigger OnValidate()
             var
                 LocationAttributeManagement: Codeunit "BET FN Loc Attr Mgt";
+                LocationFunctions_LC: Codeunit "BET FN Location Functions";
             begin
                 if not IsTemporary() then
                     LocationAttributeManagement.InheritAttributesFromLocationCategory(Rec, "BET FN Location Category Code", xRec."BET FN Location Category Code");
-                BETFNUpdateLocationCategoryId();
+                LocationFunctions_LC.BETFNUpdateLocationCategoryId(Rec);
             end;
         }
         field(5079201; "BET FN Location Category Id"; Guid)
@@ -751,14 +670,9 @@ tableextension 5407866 "BET FN Location Ext" extends Location
 
     trigger OnDelete()
     var
-        LocationAttributeValueMapping: Record "BET FN Loc Attr Value Mapping";
+        BETFNLocationFunctions: Codeunit "BET FN Location Functions";
     begin
-        LocationAttributeValueMapping.Reset();
-        LocationAttributeValueMapping.SetRange("Table ID", Database::Location);
-        LocationAttributeValueMapping.SetRange(Code, Code);
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
-        LocationAttributeValueMapping.DeleteAll();
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
+        BETFNLocationFunctions.DeleteLocationAttributeMappings_FN(Rec);
     end;
     #endregion [location-attributes]
 
@@ -766,6 +680,7 @@ tableextension 5407866 "BET FN Location Ext" extends Location
     /// <summary>
     /// BETFNUpdateLocationCategoryId.
     /// </summary>
+    [Obsolete('#39948: Moved to codeunit BET FN Location Functions', '27.4')]
     procedure BETFNUpdateLocationCategoryId()
     var
         BETFNLocationAttrCategory: Record "BET FN Location Attr Category";
@@ -782,9 +697,9 @@ tableextension 5407866 "BET FN Location Ext" extends Location
             exit;
         end;
 
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
+#pragma warning disable LC0068
         if not BETFNLocationAttrCategory.Get("BET FN Location Category Code") then
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
+#pragma warning restore LC0068
             exit;
 
         "BET FN Location Category Id" := BETFNLocationAttrCategory.SystemId;

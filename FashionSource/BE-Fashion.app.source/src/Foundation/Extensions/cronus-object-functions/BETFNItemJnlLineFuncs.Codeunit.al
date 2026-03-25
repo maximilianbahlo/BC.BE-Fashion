@@ -1145,6 +1145,27 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
             ItemJournalLine.Validate("BET FN Item No 2", Item_LT."No. 2");
     end;
 
+    procedure ValidateLocationCode_FN(var ItemJournalBatch: Record "Item Journal Batch")
+    var
+        ItemJournalBatch_LT: Record "Item Journal Batch";
+        ItemJournalTemplate_LT: Record "Item Journal Template";
+        RecordAlreadyExistingErr: Label '%1 %2 for %3 %4 is already existing.', Comment = '%1, %2, %3, %4';
+    begin
+        if ItemJournalBatch."BET FN Location Code" <> '' then begin
+            ItemJournalTemplate_LT.Reset();
+            ItemJournalTemplate_LT.SetRange(Type, ItemJournalTemplate_LT.Type::"Phys. Inventory");
+            if ItemJournalTemplate_LT.Find('-') then
+                repeat
+                    ItemJournalBatch_LT.Reset();
+                    ItemJournalBatch_LT.SetRange("Journal Template Name", ItemJournalTemplate_LT.Name);
+                    ItemJournalBatch_LT.SetRange("BET FN Location Code", ItemJournalBatch."BET FN Location Code");
+                    ItemJournalBatch_LT.SetFilter(Name, '<>%1', ItemJournalBatch.Name);
+                    if ItemJournalBatch_LT.FindFirst() then
+                        Error(RecordAlreadyExistingErr, ItemJournalBatch_LT.TableCaption(), ItemJournalBatch_LT.Name, ItemJournalBatch.FieldCaption("BET FN Location Code"), ItemJournalBatch."BET FN Location Code");
+                until ItemJournalTemplate_LT.Next() = 0;
+        end;
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCalcUnitAmountForPositiveAdjustment(var ItemJournalLine: Record "Item Journal Line"; CalledByFieldNo: Integer; var IsHandled: Boolean)
     begin

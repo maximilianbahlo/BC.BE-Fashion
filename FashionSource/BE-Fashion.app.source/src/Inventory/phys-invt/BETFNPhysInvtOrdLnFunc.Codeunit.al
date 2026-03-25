@@ -313,6 +313,41 @@ codeunit 5138723 "BET FN Phys Invt Ord Ln Func"
                 exit(false);
     end;
 
+    procedure ValidateIdentNosType_FN(var PhysInvtOrderLine: Record "Phys. Invt. Order Line")
+    var
+        Item: Record Item;
+        ItemCat_LT: Record "Item Category";
+    begin
+        // Sync new Enum field back to old Option field for backward compatibility
+#pragma warning disable AL0432
+        PhysInvtOrderLine."BET FN Identification Nos Type" := PhysInvtOrderLine."BET FN Ident Nos Type Enum".AsInteger();
+#pragma warning restore AL0432
+        if (PhysInvtOrderLine."Item No." <> '') then begin
+            if Item."No." <> PhysInvtOrderLine."Item No." then
+                Item.Get(PhysInvtOrderLine."Item No.");
+
+            PhysInvtOrderLine.TestField("BET FN Ident Nos Type Enum", Item."BET FN Ident Nos Type Enum");
+        end else
+            if PhysInvtOrderLine."Item Category Code" <> '' then begin
+                ItemCat_LT.Get(PhysInvtOrderLine."Item Category Code");
+                PhysInvtOrderLine.TestField("BET FN Ident Nos Type Enum", ItemCat_LT."BET FN Def Ident Nos Type Enum");
+            end;
+    end;
+
+    procedure ValidateSizeRun_FN(var PhysInvtOrderLine: Record "Phys. Invt. Order Line"; var xPhysInvtOrderLine: Record "Phys. Invt. Order Line")
+    var
+        SizesAssi_LT: Record "BET FN Sizes Assigned";
+    begin
+        if PhysInvtOrderLine."BET FN Size Run" <> '' then begin
+            SizesAssi_LT.Reset();
+            SizesAssi_LT.SetRange("Size Run", PhysInvtOrderLine."BET FN Size Run");
+            if SizesAssi_LT.Find('-') and (SizesAssi_LT.Next() = 0) then
+                PhysInvtOrderLine.Validate("BET FN Size", SizesAssi_LT.Size);
+        end;
+        VerifyFashionAttributes(PhysInvtOrderLine, PhysInvtOrderLine.FieldNo("BET FN Size Run"));
+        CheckChangeOK_FN(PhysInvtOrderLine, xPhysInvtOrderLine);
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnBeforeVerifyFashionAttributes(var PhysInvtOrderLine: Record "Phys. Invt. Order Line"; var IsHandled: Boolean)
     begin

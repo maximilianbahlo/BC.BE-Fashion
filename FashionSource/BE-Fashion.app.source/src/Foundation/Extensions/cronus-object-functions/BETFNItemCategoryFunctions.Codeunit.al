@@ -80,5 +80,42 @@ codeunit 5079411 "BET FN Item Category Functions"
         if not ItemCatDim_LT.IsEmpty() then
             ItemCatDim_LT.DeleteAll();
     end;
+
+    procedure ValidateDefaultIdentNosType_FN(var ItemCategory_PT: Record "Item Category")
+    var
+        FashSetup_LT: Record "BET FN Fashion Setup";
+    begin
+        if ItemCategory_PT."BET FN Def Ident Nos Type Enum" = ItemCategory_PT."BET FN Def Ident Nos Type Enum"::"Single Ident" then begin
+            FashSetup_LT.Get();
+            FashSetup_LT.TestField("Single Ident Allowed");
+        end;
+    end;
+
+    procedure ValidateRoundedPricesCode_FN(var ItemCategory_PT: Record "Item Category")
+    var
+        RoundedPricesHeader_LT: Record "BET FN Rounded Prices Header";
+    begin
+        RoundedPricesHeader_LT.Get(ItemCategory_PT."BET FN Rounded Prices Code");
+        RoundedPricesHeader_LT.TestField("Currency Code", '');
+    end;
+
+    procedure ValidateDivision_FN(var ItemCategory_PT: Record "Item Category")
+    var
+        MainWaregroup_LT: Record "BET FN Main Waregroup";
+    begin
+        if ItemCategory_PT."BET FN Division" <> '' then
+            if MainWaregroup_LT.Get(ItemCategory_PT."BET FN Main Waregroup") then
+                if MainWaregroup_LT.Division <> ItemCategory_PT."BET FN Division" then
+                    ItemCategory_PT."BET FN Main Waregroup" := '';
+    end;
+
+    procedure UpdateDivisionFromMainWaregroup_FN(var ItemCategory_PT: Record "Item Category")
+    var
+        MainWaregroup_LT: Record "BET FN Main Waregroup";
+    begin
+        if ItemCategory_PT."BET FN Main Waregroup" <> '' then
+            if MainWaregroup_LT.Get(ItemCategory_PT."BET FN Main Waregroup") then
+                ItemCategory_PT."BET FN Division" := MainWaregroup_LT.Division;
+    end;
 }
 

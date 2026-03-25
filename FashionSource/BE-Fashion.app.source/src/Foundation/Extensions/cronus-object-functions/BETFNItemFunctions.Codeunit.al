@@ -1035,6 +1035,88 @@ codeunit 5079410 "BET FN Item Functions"
             PageManagement.PageRun(BETFNProductPlanning);
     end;
 
+    procedure GetGTIN_FN(ItemNo: Code[20]; ItemVariantCode: Code[10]; var ItemReference: Record "Item Reference"): Boolean
+    begin
+        if ItemNo = '' then
+            exit(false);
+
+        if ItemVariantCode = '' then
+            exit(false);
+
+        ItemReference.Reset();
+        ItemReference.SetCurrentKey("Item No.", "Variant Code");
+        ItemReference.SetRange("Item No.", ItemNo);
+        ItemReference.SetRange("Variant Code", ItemVariantCode);
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+        if ItemReference.Find('-') and (ItemReference.Next() = 0) then
+            exit(true);
+        exit(false);
+    end;
+
+    procedure CheckSingleGTIN_FN(var ItemReference_PT: Record "Item Reference")
+    var
+        ItemReference: Record "Item Reference";
+        ItemReferenceIsAlreadyInUseErr: Label 'The GTIN %1 is already in use.', Comment = '%1 GTIN';
+    begin
+        ItemReference.Reset();
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+        ItemReference.SetRange("Reference No.", ItemReference_PT."Reference No.");
+
+        ItemReference.FilterGroup(-1);
+        ItemReference.SetFilter("Item No.", '<>%1', ItemReference_PT."Item No.");
+        ItemReference.SetFilter("Variant Code", '<>%1', ItemReference_PT."Variant Code");
+        ItemReference.SetFilter("Reference Type No.", '<>%1', ItemReference_PT."Reference Type No.");
+        ItemReference.FilterGroup(0);
+
+        if not ItemReference.IsEmpty() then
+            Error(ItemReferenceIsAlreadyInUseErr, ItemReference_PT."Reference No.");
+    end;
+
+    procedure CreateNewGTIN_FN(var ItemReference_PT: Record "Item Reference")
+    var
+        ItemReference: Record "Item Reference";
+        BETFNCreateVrntsandMore: Codeunit "BET FN Create Vrnts And More";
+        GTINAlreadyExistsErr: Label 'GTIN %1 already exists.', Comment = '%1';
+    begin
+        ItemReference_PT."Reference No." := BETFNCreateVrntsandMore.CreateNewGTIN(CopyStr(ItemReference_PT."Reference No.", 1, 12));
+
+        ItemReference.Reset();
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+        ItemReference.SetRange("Reference No.", ItemReference_PT."Reference No.");
+        if not ItemReference.IsEmpty() then
+            Error(GTINAlreadyExistsErr, ItemReference_PT."Reference No.");
+    end;
+
+    procedure UpdateFromItemVariant_FN(var ItemReference_PT: Record "Item Reference")
+    var
+        ItemVariant: Record "Item Variant";
+    begin
+        Clear(ItemVariant);
+
+        if ItemReference_PT."Variant Code" <> '' then
+            ItemVariant.Get(ItemReference_PT."Item No.", ItemReference_PT."Variant Code");    // must exist
+
+        ItemReference_PT."BET FN Size Run" := ItemVariant."BET FN Size Run";
+        ItemReference_PT."BET FN Size" := ItemVariant."BET FN Size";
+        ItemReference_PT."BET FN Colour" := ItemVariant."BET FN Colour";
+    end;
+
+    procedure SetColourAndSizeRunFromItem_FN(var ItemReference_PT: Record "Item Reference")
+    var
+        BETFNColoursAssigned: Record "BET FN Colours Assigned";
+        BETFNSizeRunsAssigned: Record "BET FN Size Runs Assigned";
+    begin
+        BETFNColoursAssigned.SetRange("Item No.", ItemReference_PT."Item No.");
+
+        if BETFNColoursAssigned.Find('-') and (BETFNColoursAssigned.Next() = 0) then
+            ItemReference_PT."BET FN Colour" := BETFNColoursAssigned."Colour Code";
+
+        BETFNSizeRunsAssigned.SetRange("Item No.", ItemReference_PT."Item No.");
+
+        if BETFNSizeRunsAssigned.Find('-') and (BETFNSizeRunsAssigned.Next() = 0) then
+            ItemReference_PT."BET FN Size Run" := BETFNSizeRunsAssigned."Size Run";
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnAfterCopyDefaultValuesFromItemCategory(ItemCategory_LT: Record "Item Category"; var Item_PT: Record Item; var xItem_PT: Record Item)
     begin

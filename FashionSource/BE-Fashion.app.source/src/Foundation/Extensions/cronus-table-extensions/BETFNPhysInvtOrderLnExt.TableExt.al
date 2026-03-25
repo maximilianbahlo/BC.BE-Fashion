@@ -43,7 +43,7 @@ tableextension 5407870 "BET FN Phys Invt Order Ln Ext" extends "Phys. Invt. Orde
 #pragma warning restore AL0432
                 "BET FN Ident Nos Type Enum" := IdentNosTypeEnum;
 
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
+#pragma warning disable LC0068
                 if ("Item No." <> '') then begin
                     if Item."No." <> "Item No." then
                         Item.Get("Item No.");
@@ -57,7 +57,7 @@ tableextension 5407870 "BET FN Phys Invt Order Ln Ext" extends "Phys. Invt. Orde
                         TestField("BET FN Identification Nos Type", ItemCat_LT."BET FN Def Ident No Type");
 #pragma warning restore AL0432
                     end;
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension                    
+#pragma warning restore LC0068                    
             end;
         }
         field(5079206; "BET FN Ident Nos Type Enum"; Enum "BET FN Identification Nos Type")
@@ -69,26 +69,9 @@ tableextension 5407870 "BET FN Phys Invt Order Ln Ext" extends "Phys. Invt. Orde
 
             trigger OnValidate()
             var
-                Item: Record Item;
-                ItemCat_LT: Record "Item Category";
+                PhysInvtOrderLineFunct_LC: Codeunit "BET FN Phys Invt Ord Ln Func";
             begin
-                // Sync new Enum field back to old Option field for backward compatibility
-#pragma warning disable AL0432
-                "BET FN Identification Nos Type" := "BET FN Ident Nos Type Enum".AsInteger();
-#pragma warning restore AL0432
-
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
-                if ("Item No." <> '') then begin
-                    if Item."No." <> "Item No." then
-                        Item.Get("Item No.");
-
-                    TestField("BET FN Ident Nos Type Enum", Item."BET FN Ident Nos Type Enum");
-                end else
-                    if "Item Category Code" <> '' then begin
-                        ItemCat_LT.Get("Item Category Code");
-                        TestField("BET FN Ident Nos Type Enum", ItemCat_LT."BET FN Def Ident Nos Type Enum");
-                    end;
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension                    
+                PhysInvtOrderLineFunct_LC.ValidateIdentNosType_FN(Rec);
             end;
         }
         field(5079205; "BET FN Size Run"; Code[10])
@@ -99,19 +82,9 @@ tableextension 5407870 "BET FN Phys Invt Order Ln Ext" extends "Phys. Invt. Orde
             ToolTip = 'Specifies the Size Run.';
             trigger OnValidate()
             var
-                SizesAssi_LT: Record "BET FN Sizes Assigned";
                 PhysInvtOrderLineFunct_LC: Codeunit "BET FN Phys Invt Ord Ln Func";
             begin
-                if "BET FN Size Run" <> '' then begin
-                    SizesAssi_LT.Reset();
-                    SizesAssi_LT.SetRange("Size Run", "BET FN Size Run");
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
-                    if SizesAssi_LT.Find('-') and (SizesAssi_LT.Next() = 0) then
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
-                        Validate("BET FN Size", SizesAssi_LT.Size);
-                end;
-                PhysInvtOrderLineFunct_LC.VerifyFashionAttributes(Rec, FieldNo("BET FN Size Run"));
-                PhysInvtOrderLineFunct_LC.CheckChangeOK_FN(Rec, xRec);
+                PhysInvtOrderLineFunct_LC.ValidateSizeRun_FN(Rec, xRec);
             end;
         }
         field(5079207; "BET FN Size"; Code[10])

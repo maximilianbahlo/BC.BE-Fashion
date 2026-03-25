@@ -559,6 +559,67 @@ codeunit 5079402 "BET FN Purchase Header Funcs"
         end;
     end;
 
+    procedure ValidateShippingAgentService_FN(var PurchaseHeader: Record "Purchase Header")
+    var
+        ShippingAgentServices_LT: Record "Shipping Agent Services";
+    begin
+        if PurchaseHeader."BET FN Shipping Agt Serv Code" = '' then begin
+            PurchaseHeader."BET FN Shipping Cntry Rgn Code" := '';
+            PurchaseHeader."Entry Point" := '';
+            PurchaseHeader."BET FN Exit Point" := '';
+            Clear(PurchaseHeader."Lead Time Calculation");
+        end else begin
+            ShippingAgentServices_LT.Get(PurchaseHeader."BET FN Shipping Agent Code", PurchaseHeader."BET FN Shipping Agt Serv Code");
+            PurchaseHeader."Lead Time Calculation" := ShippingAgentServices_LT."Shipping Time";
+        end;
+        PurchaseHeader.Validate("Lead Time Calculation");
+    end;
+
+    procedure ValidateSupplierCondition_FN(var PurchaseHeader: Record "Purchase Header")
+    var
+        SupplierCondition_LT: Record "BET FN Supplier Condition";
+    begin
+        if PurchaseHeader."BET FN Supplier Condition" = '' then begin
+            PurchaseHeader.Validate("Payment Terms Code", '');
+            PurchaseHeader.Validate("BET FN Value Date Days", 0);
+            PurchaseHeader.Validate("Due Date", 0D);
+            PurchaseHeader."BET FN Discount Type" := SupplierCondition_LT."Reducing Type";
+            PurchaseHeader."BET FN Discount 1 Pctg" := 0;
+            PurchaseHeader."BET FN Discount 2 Pctg" := 0;
+            PurchaseHeader."BET FN Discount 3 Pctg" := 0;
+            PurchaseHeader."BET FN Discount 4 Pctg" := 0;
+            PurchaseHeader."BET FN Discount 5 Pctg" := 0;
+            PurchaseHeader."BET FN Total Discount Pctg" := 0;
+            CalculateReduce_FN(PurchaseHeader);
+            //  Validate("Buy-from Vendor No.");
+        end else
+            if SupplierCondition_LT.Get(SupplierCondition_LT.Type::Vendor, PurchaseHeader."Buy-from Vendor No.", PurchaseHeader."BET FN Supplier Condition") then begin
+                if SupplierCondition_LT."Payment Terms Code" <> '' then  // USC 17.07.14
+                    PurchaseHeader.Validate("Payment Terms Code", SupplierCondition_LT."Payment Terms Code");
+                if SupplierCondition_LT."Valuta Days" <> 0 then  // USC 17.07.14
+                    PurchaseHeader.Validate("BET FN Value Date Days", SupplierCondition_LT."Valuta Days");
+                if SupplierCondition_LT."Fixed Due Date" <> 0D then
+                    PurchaseHeader.Validate("Due Date", SupplierCondition_LT."Fixed Due Date");
+                if SupplierCondition_LT.Season <> '' then
+                    PurchaseHeader.Validate("BET FN Order Season", SupplierCondition_LT.Season);
+                PurchaseHeader."BET FN Vendor Labeling" := SupplierCondition_LT."Vendor Labelling";
+                PurchaseHeader."BET FN Discount Type" := SupplierCondition_LT."Reducing Type";
+                PurchaseHeader."BET FN Discount 1 Pctg" := SupplierCondition_LT."1. Reduce %";
+                PurchaseHeader."BET FN Discount 2 Pctg" := SupplierCondition_LT."2. Reduce %";
+                PurchaseHeader."BET FN Discount 3 Pctg" := SupplierCondition_LT."3. Reduce %";
+                PurchaseHeader."BET FN Discount 4 Pctg" := SupplierCondition_LT."4. Reduce %";
+                PurchaseHeader."BET FN Discount 5 Pctg" := SupplierCondition_LT."5. Reduce %";
+                PurchaseHeader."BET FN Total Discount Pctg" := SupplierCondition_LT."Whole Reduce %";
+                CalculateReduce_FN(PurchaseHeader);
+
+                if SupplierCondition_LT."Currency Code" <> PurchaseHeader."Currency Code" then
+                    PurchaseHeader.Validate("Currency Code", SupplierCondition_LT."Currency Code");
+
+                if SupplierCondition_LT."Shipment Method Code" <> '' then
+                    PurchaseHeader.Validate("Shipment Method Code", SupplierCondition_LT."Shipment Method Code");
+            end;
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnCalcLeadTimeFN_OnBeforeValidateExpectedReceiptDate(var PurchaseHeader: Record "Purchase Header"; FieldNo: Integer; var IsHandled: Boolean)
     begin

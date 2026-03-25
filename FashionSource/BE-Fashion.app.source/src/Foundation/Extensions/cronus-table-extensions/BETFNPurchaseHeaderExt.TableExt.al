@@ -32,50 +32,9 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
             ToolTip = 'Specifies the Supplier Condition.';
             trigger OnValidate()
             var
-                SupplierCondition_LT: Record "BET FN Supplier Condition";
                 PurchaseHeaderFunctions_LC: Codeunit "BET FN Purchase Header Funcs";
             begin
-                if "BET FN Supplier Condition" = '' then begin
-                    Validate("Payment Terms Code", '');
-                    Validate("BET FN Value Date Days", 0);
-                    Validate("Due Date", 0D);
-                    "BET FN Discount Type" := SupplierCondition_LT."Reducing Type";
-                    "BET FN Discount 1 Pctg" := 0;
-                    "BET FN Discount 2 Pctg" := 0;
-                    "BET FN Discount 3 Pctg" := 0;
-                    "BET FN Discount 4 Pctg" := 0;
-                    "BET FN Discount 5 Pctg" := 0;
-                    "BET FN Total Discount Pctg" := 0;
-                    PurchaseHeaderFunctions_LC.CalculateReduce_FN(Rec);
-                    //  Validate("Buy-from Vendor No.");
-                end else
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
-                    if SupplierCondition_LT.Get(SupplierCondition_LT.Type::Vendor, "Buy-from Vendor No.", "BET FN Supplier Condition") then begin
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
-                        if SupplierCondition_LT."Payment Terms Code" <> '' then  // USC 17.07.14
-                            Validate("Payment Terms Code", SupplierCondition_LT."Payment Terms Code");
-                        if SupplierCondition_LT."Valuta Days" <> 0 then  // USC 17.07.14
-                            Validate("BET FN Value Date Days", SupplierCondition_LT."Valuta Days");
-                        if SupplierCondition_LT."Fixed Due Date" <> 0D then
-                            Validate("Due Date", SupplierCondition_LT."Fixed Due Date");
-                        if SupplierCondition_LT.Season <> '' then
-                            Validate("BET FN Order Season", SupplierCondition_LT.Season);
-                        "BET FN Vendor Labeling" := SupplierCondition_LT."Vendor Labelling";
-                        "BET FN Discount Type" := SupplierCondition_LT."Reducing Type";
-                        "BET FN Discount 1 Pctg" := SupplierCondition_LT."1. Reduce %";
-                        "BET FN Discount 2 Pctg" := SupplierCondition_LT."2. Reduce %";
-                        "BET FN Discount 3 Pctg" := SupplierCondition_LT."3. Reduce %";
-                        "BET FN Discount 4 Pctg" := SupplierCondition_LT."4. Reduce %";
-                        "BET FN Discount 5 Pctg" := SupplierCondition_LT."5. Reduce %";
-                        "BET FN Total Discount Pctg" := SupplierCondition_LT."Whole Reduce %";
-                        PurchaseHeaderFunctions_LC.CalculateReduce_FN(Rec);
-
-                        if SupplierCondition_LT."Currency Code" <> "Currency Code" then
-                            Validate("Currency Code", SupplierCondition_LT."Currency Code");
-
-                        if SupplierCondition_LT."Shipment Method Code" <> '' then
-                            Validate("Shipment Method Code", SupplierCondition_LT."Shipment Method Code");
-                    end;
+                PurchaseHeaderFunctions_LC.ValidateSupplierCondition_FN(Rec);
             end;
         }
         field(5079256; "BET FN Order Season"; Code[10])
@@ -368,21 +327,10 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
             ToolTip = 'Specifies the Shipping Agent Service Code.';
             trigger OnValidate()
             var
-                ShippingAgentServices_LT: Record "Shipping Agent Services";
+                PurchaseHeaderFunctions_LC: Codeunit "BET FN Purchase Header Funcs";
             begin
                 TestStatusOpen();
-                if "BET FN Shipping Agt Serv Code" = '' then begin
-                    "BET FN Shipping Cntry Rgn Code" := '';
-                    "Entry Point" := '';
-                    "BET FN Exit Point" := '';
-                    Clear("Lead Time Calculation");
-                end else begin
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
-                    ShippingAgentServices_LT.Get("BET FN Shipping Agent Code", "BET FN Shipping Agt Serv Code");
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
-                    "Lead Time Calculation" := ShippingAgentServices_LT."Shipping Time";
-                end;
-                Validate("Lead Time Calculation");
+                PurchaseHeaderFunctions_LC.ValidateShippingAgentService_FN(Rec);
             end;
         }
         field(5079451; "BET FN Shipment Date Ex Work"; Date)

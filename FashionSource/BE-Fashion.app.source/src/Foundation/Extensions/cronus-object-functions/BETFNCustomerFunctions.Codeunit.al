@@ -119,4 +119,89 @@ codeunit 5232554 "BET FN Customer Functions"
             Customer."BET FN Transfer Cust Loc Code" := '';
         end;
     end;
+
+    procedure UpdateConsignmentLocation_FN(var Customer: Record "Customer"; CurrFieldNo: Integer)
+    var
+        Location: Record Location;
+    begin
+        if CurrFieldNo = Customer.FieldNo("BET FN Transfer Cust Loc Code") then
+            Customer.Validate("BET FN Transfer Customer", Customer."BET FN Transfer Cust Loc Code" <> '');
+
+        if Customer."BET FN Transfer Cust Loc Code" <> '' then
+            if (Location.Get(Customer."BET FN Transfer Cust Loc Code")) and (Location."BET FN Consignment Location" <> true) then begin
+                Location."BET FN Consignment Location" := true;
+                Location.Modify();
+            end;
+    end;
+
+    procedure UpdateCustomerStructureOnHead_FN(var Customer: Record Customer; xCustomer: Record Customer)
+    var
+        ShipToAddress_LT: Record "Ship-to Address";
+        CustomerStructureMgt_LC: Codeunit "BET FN Customer Structure Mgt";
+    begin
+        if Customer."BET FN Is Head Establishment" then
+            if Customer."BET FN Head Establishment No" = '' then
+                Customer."BET FN Head Establishment No" := Customer."No."
+            else
+                Customer.TestField("BET FN Head Establishment No", Customer."No.");
+
+        CustomerStructureMgt_LC.SetCustomerStructureSorting(Customer);
+
+        if (Customer."BET FN Head Establishment No" <> Customer."No.")
+           and (xCustomer."BET FN Head Establishment No" <> Customer."BET FN Head Establishment No")
+        then begin
+            ShipToAddress_LT.Reset();
+            ShipToAddress_LT.SetRange("Customer No.", Customer."BET FN Head Establishment No");
+            ShipToAddress_LT.SetRange("BET FN Distribution Center", true);
+            if not ShipToAddress_LT.IsEmpty() then
+                CustomerStructureMgt_LC.SetDCAddress(Customer);
+        end;
+    end;
+
+    procedure UpdateCustomerStructureOnOrgUnit_FN(var Customer: Record Customer; xCustomer: Record Customer)
+    var
+        ShipToAddress_LT: Record "Ship-to Address";
+        CustomerStructureMgt_LC: Codeunit "BET FN Customer Structure Mgt";
+    begin
+        if Customer."BET FN Is Organization Unit" then
+            if Customer."BET FN Organization Unit No" = '' then
+                Customer."BET FN Organization Unit No" := Customer."No."
+            else
+                Customer.TestField("BET FN Organization Unit No", Customer."No.");
+        Customer.TestField("BET FN Head Establishment No");
+
+        CustomerStructureMgt_LC.SetCustomerStructureSorting(Customer);
+
+        if (Customer."BET FN Organization Unit No" <> Customer."No.")
+           and (xCustomer."BET FN Organization Unit No" <> Customer."BET FN Organization Unit No")
+        then begin
+            ShipToAddress_LT.Reset();
+            ShipToAddress_LT.SetRange("Customer No.", Customer."BET FN Organization Unit No");
+            ShipToAddress_LT.SetRange("BET FN Distribution Center", true);
+            if not ShipToAddress_LT.IsEmpty() then
+                CustomerStructureMgt_LC.SetDCAddress(Customer);
+        end;
+    end;
+
+    procedure ValidateHeadEstablishmentNo_FN(var Customer: Record Customer)
+    var
+        Customer_LT: Record Customer;
+        CustomerStructureMgt_LC: Codeunit "BET FN Customer Structure Mgt";
+        CustomerMustNotBeHeadEstablishmentErr: Label 'Customer %1 is head establishment for %2 and must not get a head establishment.', Comment = '%1, %2';
+    begin
+        if Customer."BET FN Head Establishment No" <> '' then begin
+            Customer_LT.Reset();
+            Customer_LT.SetRange("BET FN Head Establishment No", Customer."No.");
+            Customer_LT.SetFilter("No.", '<>%1', Customer."No.");
+            if not Customer_LT.IsEmpty() then begin
+                Customer_LT.FindFirst();
+                Error(CustomerMustNotBeHeadEstablishmentErr, Customer."No.", Customer_LT."No.");
+            end;
+        end;
+        CustomerStructureMgt_LC.SetDCAddress(Customer);
+
+        if Customer_LT.Get(Customer."BET FN Head Establishment No") then // if No is empty
+            if Customer_LT."BET FN Is Organization Unit" and (Customer_LT."BET FN Organization Unit No" <> '') then
+                Customer.Validate("BET FN Organization Unit No", Customer_LT."BET FN Organization Unit No");
+    end;
 }

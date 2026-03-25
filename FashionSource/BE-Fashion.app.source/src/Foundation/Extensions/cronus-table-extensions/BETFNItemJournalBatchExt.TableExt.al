@@ -24,26 +24,9 @@ tableextension 5407861 "BET FN Item Journal Batch Ext" extends "Item Journal Bat
             ToolTip = 'Specifies the Location Code.';
             trigger OnValidate()
             var
-                ItemJournalBatch_LT: Record "Item Journal Batch";
-                ItemJournalTemplate_LT: Record "Item Journal Template";
-                RecordAlreadyExistingErr: Label '%1 %2 for %3 %4 is already existing.', Comment = '%1, %2, %3, %4';
+                ItemJnlLineFuncs: Codeunit "BET FN Item Jnl Line Funcs";
             begin
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension                
-                // Fashion WHS...
-                if "BET FN Location Code" <> '' then begin
-                    ItemJournalTemplate_LT.Reset();
-                    ItemJournalTemplate_LT.SetRange(Type, ItemJournalTemplate_LT.Type::"Phys. Inventory");
-                    if ItemJournalTemplate_LT.Find('-') then
-                        repeat
-                            ItemJournalBatch_LT.Reset();
-                            ItemJournalBatch_LT.SetRange("Journal Template Name", ItemJournalTemplate_LT.Name);
-                            ItemJournalBatch_LT.SetRange("BET FN Location Code", "BET FN Location Code");
-                            ItemJournalBatch_LT.SetFilter(Name, '<>%1', Name);
-                            if ItemJournalBatch_LT.FindFirst() then
-                                Error(RecordAlreadyExistingErr, ItemJournalBatch_LT.TableCaption(), ItemJournalBatch_LT.Name, FieldCaption("BET FN Location Code"), "BET FN Location Code");
-                        until ItemJournalTemplate_LT.Next() = 0;
-                end;
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension                
+                ItemJnlLineFuncs.ValidateLocationCode_FN(Rec);
             end;
         }
         field(5232651; "BET FN Posting Date"; Date)

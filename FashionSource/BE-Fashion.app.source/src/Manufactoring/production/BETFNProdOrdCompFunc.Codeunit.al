@@ -103,5 +103,18 @@ codeunit 5138726 "BET FN Prod Ord Comp Func"
         if Item_PT."No." <> ProdOrderComponent_PT."Item No." then
             Item_PT.Get(ProdOrderComponent_PT."Item No.");
     end;
+
+    procedure ValidateSizeRun_FN(var ProdOrderComponent_PT: Record "Prod. Order Component")
+    var
+        SizesAssi_LT: Record "BET FN Sizes Assigned";
+    begin
+        if ProdOrderComponent_PT."BET FN Size Run" <> '' then begin
+            SizesAssi_LT.Reset();
+            SizesAssi_LT.SetRange("Size Run", ProdOrderComponent_PT."BET FN Size Run");
+            if SizesAssi_LT.Find('-') and (SizesAssi_LT.Next() = 0) then
+                ProdOrderComponent_PT.Validate("BET FN Size", SizesAssi_LT.Size);
+        end;
+        GetVariant_FN(ProdOrderComponent_PT);
+    end;
 }
 

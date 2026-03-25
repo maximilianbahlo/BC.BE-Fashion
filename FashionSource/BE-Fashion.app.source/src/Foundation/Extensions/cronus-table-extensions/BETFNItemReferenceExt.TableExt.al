@@ -78,20 +78,9 @@ tableextension 5407860 "BET FN Item Reference Ext" extends "Item Reference"
         {
             trigger OnAfterValidate()
             var
-                BETFNColoursAssigned: Record "BET FN Colours Assigned";
-                BETFNSizeRunsAssigned: Record "BET FN Size Runs Assigned";
+                BETFNItemFunctions: Codeunit "BET FN Item Functions";
             begin
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension                
-                BETFNColoursAssigned.SetRange("Item No.", "Item No.");
-
-                if BETFNColoursAssigned.Find('-') and (BETFNColoursAssigned.Next() = 0) then
-                    Rec."BET FN Colour" := BETFNColoursAssigned."Colour Code";
-
-                BETFNSizeRunsAssigned.SetRange("Item No.", "Item No.");
-
-                if BETFNSizeRunsAssigned.Find('-') and (BETFNSizeRunsAssigned.Next() = 0) then
-                    Rec."BET FN Size Run" := BETFNSizeRunsAssigned."Size Run";
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension                    
+                BETFNItemFunctions.SetColourAndSizeRunFromItem_FN(Rec);
             end;
         }
 
@@ -99,18 +88,9 @@ tableextension 5407860 "BET FN Item Reference Ext" extends "Item Reference"
         {
             trigger OnAfterValidate()
             var
-                ItemVariant: Record "Item Variant";
+                BETFNItemFunctions: Codeunit "BET FN Item Functions";
             begin
-                Clear(ItemVariant);
-
-                if "Variant Code" <> '' then
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
-                    ItemVariant.Get("Item No.", "Variant Code");    // must exist
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
-
-                Rec."BET FN Size Run" := ItemVariant."BET FN Size Run";
-                Rec."BET FN Size" := ItemVariant."BET FN Size";
-                Rec."BET FN Colour" := ItemVariant."BET FN Colour";
+                BETFNItemFunctions.UpdateFromItemVariant_FN(Rec);
             end;
         }
 
@@ -213,46 +193,20 @@ tableextension 5407860 "BET FN Item Reference Ext" extends "Item Reference"
 
     internal procedure BETFNCreateNewGTIN()
     var
-        ItemReference: Record "Item Reference";
-        BETFNCreateVrntsandMore: Codeunit "BET FN Create Vrnts And More";
-        GTINAlreadyExistsErr: Label 'GTIN %1 already exists.', Comment = '%1';
+        BETFNItemFunctions: Codeunit "BET FN Item Functions";
     begin
         this.BETFNCheckGTINOrLotGTINReference();
-
-        Rec."Reference No." := BETFNCreateVrntsandMore.CreateNewGTIN(CopyStr(Rec."Reference No.", 1, 12));
-
-        ItemReference.Reset();
-        ItemReference.BETFNSetGTINReferenceTypeFilter();
-        ItemReference.SetRange("Reference No.", Rec."Reference No.");
-
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
-        if not ItemReference.IsEmpty() then
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
-            Error(GTINAlreadyExistsErr, Rec."Reference No.");
+        BETFNItemFunctions.CreateNewGTIN_FN(Rec);
     end;
 
     local procedure BETFNCheckSingleGTIN()
     var
-        ItemReference: Record "Item Reference";
-        ItemReferenceIsAlreadyInUseErr: Label 'The GTIN %1 is already in use.', Comment = '%1 GTIN';
+        BETFNItemFunctions: Codeunit "BET FN Item Functions";
     begin
         if not BETFNIsGTINOrLotGTINReference() then
             exit;
 
-        ItemReference.Reset();
-        ItemReference.BETFNSetGTINReferenceTypeFilter();
-        ItemReference.SetRange("Reference No.", Rec."Reference No.");
-
-        ItemReference.FilterGroup(-1);
-        ItemReference.SetFilter("Item No.", '<>%1', Rec."Item No.");
-        ItemReference.SetFilter("Variant Code", '<>%1', Rec."Variant Code");
-        ItemReference.SetFilter("Reference Type No.", '<>%1', Rec."Reference Type No.");
-        ItemReference.FilterGroup(0);
-
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
-        if not ItemReference.IsEmpty() then
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
-            Error(ItemReferenceIsAlreadyInUseErr, Rec."Reference No.");
+        BETFNItemFunctions.CheckSingleGTIN_FN(Rec);
     end;
 
     procedure BETFNCheckGTINOrLotGTINReference()
@@ -265,6 +219,7 @@ tableextension 5407860 "BET FN Item Reference Ext" extends "Item Reference"
 
     procedure BETFNGetGTIN(ItemNo: Code[20]; ItemVariantCode: Code[10]; var ItemReference: Record "Item Reference"): Boolean
     var
+        BETFNItemFunctions: Codeunit "BET FN Item Functions";
         IsHandled: Boolean;
         Result: Boolean;
     begin
@@ -276,24 +231,7 @@ tableextension 5407860 "BET FN Item Reference Ext" extends "Item Reference"
         if IsHandled then
             exit(Result);
 
-        if ItemNo = '' then
-            exit(false);
-
-        if ItemVariantCode = '' then
-            exit(false);
-
-        ItemReference.Reset();
-        ItemReference.SetCurrentKey("Item No.", "Variant Code");
-        ItemReference.SetRange("Item No.", ItemNo);
-        ItemReference.SetRange("Variant Code", ItemVariantCode);
-        ItemReference.BETFNSetGTINReferenceTypeFilter();
-
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
-        if ItemReference.Find('-') and (ItemReference.Next() = 0) then
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
-            exit(true);
-
-        exit(false);
+        exit(BETFNItemFunctions.GetGTIN_FN(ItemNo, ItemVariantCode, ItemReference));
     end;
 
     internal procedure BETFNAssistEdit(OldItemReference: Record "Item Reference"): Boolean

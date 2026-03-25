@@ -27,9 +27,9 @@ tableextension 5079433 "BET FN Production Order Ln Ext" extends "Prod. Order Lin
             begin
                 if ("Item No." <> '') then begin
                     if Item."No." <> "Item No." then
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
+#pragma warning disable LC0068
                         Item.Get("Item No.");
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
+#pragma warning restore LC0068
                     TestField("BET FN Ident Nos Type Enum", Item."BET FN Ident Nos Type Enum");
                 end;
             end;
@@ -42,15 +42,9 @@ tableextension 5079433 "BET FN Production Order Ln Ext" extends "Prod. Order Lin
 
             trigger OnValidate()
             var
-                Item: Record Item;
+                ProdOrderLineFunctions_LC: Codeunit "BET FN Production Ord Ln Funcs";
             begin
-                if ("Item No." <> '') then begin
-                    if Item."No." <> "Item No." then
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
-                        Item.Get("Item No.");
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
-                    TestField("BET FN Ident Nos Type Enum", Item."BET FN Ident Nos Type Enum");
-                end;
+                ProdOrderLineFunctions_LC.ValidateIdentNosType_FN(Rec);
             end;
         }
         field(5079205; "BET FN Size Run"; Code[10])
@@ -62,19 +56,9 @@ tableextension 5079433 "BET FN Production Order Ln Ext" extends "Prod. Order Lin
             ToolTip = 'Specifies the Size Run.';
             trigger OnValidate()
             var
-                SizesAssi_LT: Record "BET FN Sizes Assigned";
                 ProdOrderLineFunctions_LC: Codeunit "BET FN Production Ord Ln Funcs";
             begin
-                if "BET FN Size Run" <> '' then begin
-                    SizesAssi_LT.Reset();
-                    SizesAssi_LT.SetRange("Size Run", "BET FN Size Run");
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
-                    if SizesAssi_LT.Find('-') and (SizesAssi_LT.Next() = 0) then
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
-                        Validate("BET FN Size", SizesAssi_LT.Size);
-                end;
-                ProdOrderLineFunctions_LC.GetVariant_FN(Rec);
-                ProdOrderLineFunctions_LC.CheckChangeOK_FN(Rec, xRec);
+                ProdOrderLineFunctions_LC.ValidateSizeRun_FN(Rec, xRec);
             end;
         }
         field(5079207; "BET FN Size"; Code[10])

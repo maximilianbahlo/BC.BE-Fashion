@@ -62,18 +62,9 @@ tableextension 5079432 "BET FN Production Ord Comp Ext" extends "Prod. Order Com
 
             trigger OnValidate()
             var
-                SizesAssi_LT: Record "BET FN Sizes Assigned";
                 ProdOrderComponentFunction_LC: Codeunit "BET FN Prod Ord Comp Func";
             begin
-                if "BET FN Size Run" <> '' then begin
-                    SizesAssi_LT.Reset();
-                    SizesAssi_LT.SetRange("Size Run", "BET FN Size Run");
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
-                    if SizesAssi_LT.Find('-') and (SizesAssi_LT.Next() = 0) then
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
-                        Validate("BET FN Size", SizesAssi_LT.Size);
-                end;
-                ProdOrderComponentFunction_LC.GetVariant_FN(Rec);
+                ProdOrderComponentFunction_LC.ValidateSizeRun_FN(Rec);
             end;
         }
         field(5079207; "BET FN Size"; Code[10])

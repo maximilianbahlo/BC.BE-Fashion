@@ -169,6 +169,43 @@ codeunit 5138721 "BET FN Phys Invt Rec Ln Func"
         end
     end;
 
+    procedure ValidateIdentNosType_FN(var PhysInvtRecordLine_PT: Record "Phys. Invt. Record Line")
+    var
+        Item: Record Item;
+        ItemCat_LT: Record "Item Category";
+    begin
+        if (PhysInvtRecordLine_PT."Item No." <> '') then begin
+            if Item."No." <> PhysInvtRecordLine_PT."Item No." then
+                Item.Get(PhysInvtRecordLine_PT."Item No.");
+
+            PhysInvtRecordLine_PT.TestField("BET FN Ident Nos Type Enum", Item."BET FN Ident Nos Type Enum");
+        end else
+            if PhysInvtRecordLine_PT."BET FN Item Category Code" <> '' then begin
+                ItemCat_LT.Get(PhysInvtRecordLine_PT."BET FN Item Category Code");
+                PhysInvtRecordLine_PT.TestField("BET FN Ident Nos Type Enum", ItemCat_LT."BET FN Def Ident Nos Type Enum");
+            end;
+    end;
+
+    procedure ValidateSizeRun_FN(var PhysInvtRecordLine_PT: Record "Phys. Invt. Record Line"; var xPhysInvtRecordLine_PT: Record "Phys. Invt. Record Line"; CurrFieldNo: Integer)
+    var
+        SizesAssi_LT: Record "BET FN Sizes Assigned";
+    begin
+        if (CurrFieldNo = PhysInvtRecordLine_PT.FieldNo("BET FN Size Run")) and (PhysInvtRecordLine_PT."BET FN Size Run" <> xPhysInvtRecordLine_PT."BET FN Size Run") then begin
+            PhysInvtRecordLine_PT.TestField("Lot No.", '');
+            PhysInvtRecordLine_PT.TestField("Serial No.", '');
+            PhysInvtRecordLine_PT.TestField("BET FN GTIN Code", '');
+        end;
+
+        if PhysInvtRecordLine_PT."BET FN Size Run" <> '' then begin
+            SizesAssi_LT.Reset();
+            SizesAssi_LT.SetRange("Size Run", PhysInvtRecordLine_PT."BET FN Size Run");
+            if SizesAssi_LT.Find('-') and (SizesAssi_LT.Next() = 0) then
+                PhysInvtRecordLine_PT.Validate("BET FN Size", SizesAssi_LT.Size);
+        end;
+        GetVariant_FN(PhysInvtRecordLine_PT);
+        CheckChangeOK_FN(PhysInvtRecordLine_PT, xPhysInvtRecordLine_PT);
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckVariantCode(PhysInvRecLine: Record "Phys. Invt. Record Line"; var IsHandled: Boolean)
     begin

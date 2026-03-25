@@ -37,19 +37,9 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
             ToolTip = 'Specifies the Location Code of the Transfer Customer.';
             trigger OnValidate()
             var
-                Location: Record Location;
+                BETFNCustomerFunctions: Codeunit "BET FN Customer Functions";
             begin
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension                
-                if CurrFieldNo = FieldNo("BET FN Transfer Cust Loc Code") then
-                    Validate("BET FN Transfer Customer", "BET FN Transfer Cust Loc Code" <> '');
-
-                if "BET FN Transfer Cust Loc Code" <> '' then
-                    if (Location.Get("BET FN Transfer Cust Loc Code")) and (Location."BET FN Consignment Location" <> true) then begin
-                        Location."BET FN Consignment Location" := true;
-                        Location.Modify();
-                    end;
-
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
+                BETFNCustomerFunctions.UpdateConsignmentLocation_FN(Rec, CurrFieldNo);
             end;
         }
         #region [customer-structure]
@@ -60,28 +50,9 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
             ToolTip = 'Specifies if the Customer is a Head Establishment.';
             trigger OnValidate()
             var
-                ShipToAddress_LT: Record "Ship-to Address";
-                CustomerStructureMgt_LC: Codeunit "BET FN Customer Structure Mgt";
+                BETFNCustomerFunctions: Codeunit "BET FN Customer Functions";
             begin
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension                
-                if "BET FN Is Head Establishment" then
-                    if "BET FN Head Establishment No" = '' then
-                        "BET FN Head Establishment No" := "No."
-                    else
-                        TestField("BET FN Head Establishment No", "No.");
-
-                CustomerStructureMgt_LC.SetCustomerStructureSorting(Rec);
-
-                if ("BET FN Head Establishment No" <> "No.")
-                   and (xRec."BET FN Head Establishment No" <> Rec."BET FN Head Establishment No")
-                then begin
-                    ShipToAddress_LT.Reset();
-                    ShipToAddress_LT.SetRange("Customer No.", "BET FN Head Establishment No");
-                    ShipToAddress_LT.SetRange("BET FN Distribution Center", true);
-                    if not ShipToAddress_LT.IsEmpty() then
-                        CustomerStructureMgt_LC.SetDCAddress(Rec);
-                end;
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension                
+                BETFNCustomerFunctions.UpdateCustomerStructureOnHead_FN(Rec, xRec);
             end;
         }
         field(5079248; "BET FN Is Organization Unit"; Boolean)
@@ -91,29 +62,9 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
             ToolTip = 'Specifies the Customer is a Organization Unit.';
             trigger OnValidate()
             var
-                ShipToAddress_LT: Record "Ship-to Address";
-                CustomerStructureMgt_LC: Codeunit "BET FN Customer Structure Mgt";
+                BETFNCustomerFunctions: Codeunit "BET FN Customer Functions";
             begin
-                if "BET FN Is Organization Unit" then
-                    if "BET FN Organization Unit No" = '' then
-                        "BET FN Organization Unit No" := "No."
-                    else
-                        TestField("BET FN Organization Unit No", "No.");
-                TestField("BET FN Head Establishment No");
-
-                CustomerStructureMgt_LC.SetCustomerStructureSorting(Rec);
-
-                if ("BET FN Organization Unit No" <> "No.")
-                   and (xRec."BET FN Organization Unit No" <> Rec."BET FN Organization Unit No")
-                then begin
-                    ShipToAddress_LT.Reset();
-                    ShipToAddress_LT.SetRange("Customer No.", "BET FN Organization Unit No");
-                    ShipToAddress_LT.SetRange("BET FN Distribution Center", true);
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
-                    if not ShipToAddress_LT.IsEmpty() then
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
-                        CustomerStructureMgt_LC.SetDCAddress(Rec);
-                end;
+                BETFNCustomerFunctions.UpdateCustomerStructureOnOrgUnit_FN(Rec, xRec);
             end;
         }
         field(5079249; "BET FN Is Customer"; Boolean)
@@ -204,26 +155,9 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
             ToolTip = 'Specifies the Head Establishment No.';
             trigger OnValidate()
             var
-                Customer_LT: Record Customer;
-                CustomerStructureMgt_LC: Codeunit "BET FN Customer Structure Mgt";
-                CustomerMustNotBeHeadEstablishmentErr: Label 'Customer %1 is head establishment for %2 and must not get a head establishment.', Comment = '%1, %2';
+                BETFNCustomerFunctions: Codeunit "BET FN Customer Functions";
             begin
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
-                if "BET FN Head Establishment No" <> '' then begin
-                    Customer_LT.Reset();
-                    Customer_LT.SetRange("BET FN Head Establishment No", "No.");
-                    Customer_LT.SetFilter("No.", '<>%1', "No.");
-                    if not Customer_LT.IsEmpty() then begin
-                        Customer_LT.FindFirst();
-                        Error(CustomerMustNotBeHeadEstablishmentErr, "No.", Customer_LT."No.");
-                    end;
-                end;
-                CustomerStructureMgt_LC.SetDCAddress(Rec);
-
-                if Customer_LT.Get("BET FN Head Establishment No") then // if No is empty
-                    if Customer_LT."BET FN Is Organization Unit" and (Customer_LT."BET FN Organization Unit No" <> '') then
-                        Validate("BET FN Organization Unit No", Customer_LT."BET FN Organization Unit No");
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension                                                
+                BETFNCustomerFunctions.ValidateHeadEstablishmentNo_FN(Rec);
             end;
         }
         #endregion [customer-structure]

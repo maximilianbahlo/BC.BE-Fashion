@@ -1962,6 +1962,236 @@ codeunit 5079403 "BET FN Purchase Line Functions"
             BETFNShowVendorColours := Vendor."BET FN Use Vendor Colours";
     end;
 
+    procedure ValidateIdentNosType_FN(var PurchaseLine: Record "Purchase Line")
+    var
+        Item: Record Item;
+        ItemCategory: Record "Item Category";
+    begin
+        if (PurchaseLine.Type = PurchaseLine.Type::Item) then
+            if (PurchaseLine."No." <> '') then begin
+                GetItem_BETFN(Item, PurchaseLine."No.");
+                PurchaseLine.TestField("BET FN Ident Nos Type Enum", Item."BET FN Ident Nos Type Enum");
+            end else
+                if PurchaseLine."Item Category Code" <> '' then begin
+                    ItemCategory.Get(PurchaseLine."Item Category Code");
+                    PurchaseLine.TestField("BET FN Ident Nos Type Enum", ItemCategory."BET FN Def Ident Nos Type Enum");
+                end;
+    end;
+
+    procedure GetItem_BETFN(var Item: Record Item; ItemNo: Code[20])
+    begin
+        if ItemNo <> '' then
+            Item.Get(ItemNo);
+    end;
+
+    procedure GetPurchHeader_BETFN(var PurchaseHeader: Record "Purchase Header"; PurchaseLine: Record "Purchase Line")
+    begin
+
+        PurchaseHeader.Get(PurchaseLine."Document Type", PurchaseLine."Document No.");
+    end;
+
+    procedure ValidateComponentPriceLCY_FN(var PurchaseLine: Record "Purchase Line")
+    var
+        Item: Record Item;
+    begin
+        PurchaseLine.TestField(Type, PurchaseLine.Type::Item);
+        PurchaseLine.TestField("No.");
+
+        Item.Get(PurchaseLine."No.");
+        PurchaseLine.Validate("Overhead Rate", Item."Overhead Rate" + PurchaseLine."BET FN Component Price LCY");
+    end;
+
+    procedure UpdateComponentProvidingDate_FN(var PurchaseLine: Record "Purchase Line")
+    var
+        BETFNPurchaseComponentLine: Record "BET FN Purchase Component Line";
+    begin
+
+        BETFNPurchaseComponentLine.Reset();
+        BETFNPurchaseComponentLine.SetRange("Document Type", PurchaseLine."Document Type");
+        BETFNPurchaseComponentLine.SetRange("Document No.", PurchaseLine."Document No.");
+        BETFNPurchaseComponentLine.SetRange("Document Line No.", PurchaseLine."Line No.");
+        if not BETFNPurchaseComponentLine.IsEmpty() then
+            BETFNPurchaseComponentLine.ModifyAll("Providing Date", PurchaseLine."BET FN Component Providing D");
+    end;
+
+    procedure LookupNo2_FN(var PurchaseLine: Record "Purchase Line")
+    var
+        Item: Record Item;
+    begin
+        Item.Reset();
+        if (PurchaseLine.Type = PurchaseLine.Type::Item) and (PurchaseLine."No." <> '') then
+            Item.Get(PurchaseLine."No.");
+        if Page.RunModal(0, Item) = Action::LookupOK then begin
+            PurchaseLine.Validate("BET FN No 2", Item."No. 2");
+            PurchaseLine.UpdateDirectUnitCost(PurchaseLine.FieldNo("BET FN No 2"));
+        end;
+    end;
+
+    procedure ValidateNo2_FN(var PurchaseLine: Record "Purchase Line"; CurrFieldNo: Integer)
+    var
+        Item: Record Item;
+        NoIsNotUniqueErr: Label 'No. 2 is not unique.';
+    begin
+        if PurchaseLine."BET FN No 2" <> '' then begin
+            Item.Reset();
+            Item.SetCurrentKey("No. 2");
+            Item.SetRange("No. 2", PurchaseLine."BET FN No 2");
+            if Item.Find('-') and (Item.Next() = 0) then begin
+                PurchaseLine.Validate("No.", Item."No.");
+                PurchaseLine.UpdateDirectUnitCost(PurchaseLine.FieldNo("BET FN No 2"));
+
+                if CurrFieldNo = PurchaseLine.FieldNo("BET FN No 2") then
+                    GetSingleFashionAttributes_FN(PurchaseLine);
+
+            end else
+                Error(NoIsNotUniqueErr);
+        end;
+    end;
+
+    procedure UpdateVendorColourDescription_FN(var PurchaseLine: Record "Purchase Line"; var xPurchaseLine: Record "Purchase Line")
+    var
+        BETFNVendorColour: Record "BET FN Vendor Colour";
+        BETFNVendorColoursAssigned: Record "BET FN Vendor Colours Assigned";
+        Vendor: Record Vendor;
+    begin
+        if (PurchaseLine."Document Type" <> PurchaseLine."Document Type"::Order)
+          or (PurchaseLine.Type <> PurchaseLine.Type::Item)
+          or (not CheckItemExists_FN(PurchaseLine))
+        then
+            exit;
+
+        if PurchaseLine."BET FN Vendor Colour Desc" <> xPurchaseLine."BET FN Vendor Colour Desc" then begin
+            Vendor.Get(PurchaseLine."Buy-from Vendor No.");
+            if Vendor."BET FN Unified Vend Colour Lt" then
+                if BETFNVendorColour.Get(PurchaseLine."Buy-from Vendor No.", PurchaseLine."BET FN Vendor Colour Code") then begin
+                    BETFNVendorColour."Vendor Colour Description 2" := PurchaseLine."BET FN Vendor Colour Desc";
+                    BETFNVendorColour.Modify();
+                end;
+            if BETFNVendorColoursAssigned.Get(PurchaseLine."No.", PurchaseLine."BET FN Colour", PurchaseLine."Buy-from Vendor No.", PurchaseLine."BET FN Vendor Colour Code") then begin
+                BETFNVendorColoursAssigned."Vendor Colour Description" := PurchaseLine."BET FN Vendor Colour Desc";
+                BETFNVendorColoursAssigned.Modify();
+            end;
+        end;
+    end;
+
+    procedure LookupSizeCode_FN(var PurchaseLine: Record "Purchase Line")
+    var
+        BETFNSizesAssigned: Record "BET FN Sizes Assigned";
+        ItemVariant: Record "Item Variant";
+        Vendor: Record Vendor;
+    begin
+        Vendor.Get(PurchaseLine."Buy-from Vendor No.");
+        if Vendor."BET FN Purch Only Allowd Vrnts" then begin
+            ItemVariant.Reset();
+            ItemVariant.SetCurrentKey("Item No.", "BET FN Colour", "BET FN Size Run", "BET FN Sequence Size");
+            ItemVariant.SetRange("Item No.", PurchaseLine."No.");
+            ItemVariant.SetRange("BET FN Size Run", PurchaseLine."BET FN Size Run");
+            ItemVariant.SetRange("BET FN Colour", PurchaseLine."BET FN Colour");
+
+            if PurchaseLine.Type = PurchaseLine.Type::Item then
+                if Page.RunModal(Page::"Item Variants", ItemVariant) = Action::LookupOK then
+                    PurchaseLine.Validate("BET FN Size", ItemVariant."BET FN Size");
+        end else
+            if PurchaseLine."BET FN Size Run" <> '' then begin
+                BETFNSizesAssigned.Reset();
+                BETFNSizesAssigned.SetRange("Size Run", PurchaseLine."BET FN Size Run");
+
+                if Page.RunModal(Page::"BET FN Sizes Assigned", BETFNSizesAssigned) = Action::LookupOK then
+                    PurchaseLine.Validate("BET FN Size", BETFNSizesAssigned.Size);
+            end;
+    end;
+
+    procedure ValidateStatisticColourCode_FN(var PurchaseLine: Record "Purchase Line")
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNStatisticColour: Record "BET FN Statistic Colour";
+    begin
+        BETFNFashionSetup.Get();
+        if BETFNFashionSetup."Source for Colour Description" = BETFNFashionSetup."Source for Colour Description"::"Statistic Colour" then
+            if PurchaseLine."BET FN Statistic Colour Code" <> '' then begin
+                BETFNStatisticColour.Get(PurchaseLine."BET FN Statistic Colour Code");
+                PurchaseLine."BET FN Colour Description" := BETFNStatisticColour.Description;
+            end else
+                PurchaseLine."BET FN Colour Description" := '';
+    end;
+
+    procedure UpdateColourDescription_FN(var PurchaseLine: Record "Purchase Line"; var xPurchaseLine: Record "Purchase Line")
+    var
+        BETFNColoursAssigned: Record "BET FN Colours Assigned";
+    begin
+        if (PurchaseLine."Document Type" <> PurchaseLine."Document Type"::Order)
+          or (PurchaseLine.Type <> PurchaseLine.Type::Item)
+          or (not CheckItemExists_FN(PurchaseLine))
+        then
+            exit;
+
+        if PurchaseLine."BET FN Colour Description" <> xPurchaseLine."BET FN Colour Description" then
+            if BETFNColoursAssigned.Get(PurchaseLine."No.", PurchaseLine."BET FN Colour") then begin
+                BETFNColoursAssigned."Colour Description" := PurchaseLine."BET FN Colour Description";
+                BETFNColoursAssigned.Modify();
+            end;
+    end;
+
+    procedure ValidateGTINCode_FN(var PurchaseLine: Record "Purchase Line"; var xPurchaseLine: Record "Purchase Line")
+    var
+        ItemReference: Record "Item Reference";
+        PurchaseLine_LT: Record "Purchase Line";
+        BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
+        BETFNDocumentLinesCheck: Codeunit "BET FN Document Lines Check";
+    begin
+        // [fn core] Checks if the document line is allowed to modify the variant releated fields (variant, colour, size run, size).
+        BETFNDocumentLinesCheck.CheckModifyVariantReleatedFieldsAllowed(Database::"Purchase Line", xPurchaseLine, PurchaseLine, PurchaseLine.FieldNo("BET FN GTIN Code"));
+
+        PurchaseLine.TestField(Type, PurchaseLine.Type::Item);
+        if (PurchaseLine."BET FN GTIN Code" <> '') and (PurchaseLine."BET FN GTIN Code" <> xPurchaseLine."BET FN GTIN Code") then begin
+            BETFNFashionCheckMgt.CheckGTINCode(PurchaseLine."BET FN GTIN Code", true);
+
+            ItemReference.Reset();
+            ItemReference.BETFNSetGTINReferenceTypeFilter();
+            ItemReference.SetRange("Reference No.", PurchaseLine."BET FN GTIN Code");
+            ItemReference.FindFirst();  // must exist
+
+            case ItemReference."Reference Type" of
+                "Item Reference Type"::"BET FN GTIN":
+                    begin
+                        PurchaseLine_LT := PurchaseLine;
+                        PurchaseLine.Validate("No.", ItemReference."Item No.");
+                        PurchaseLine.Validate("Variant Code", ItemReference."Variant Code");
+                        PurchaseLine.UpdateDirectUnitCost(PurchaseLine.FieldNo("BET FN GTIN Code"));
+                        PurchaseLine."BET FN GTIN Code" := PurchaseLine_LT."BET FN GTIN Code";
+
+                    end;
+
+                "Item Reference Type"::"BET FN Lot GTIN":
+                    begin
+                        PurchaseLine.Validate("No.", ItemReference."Item No.");
+                        PurchaseLine.Validate("BET FN Lot Code", ItemReference."Reference Type No.");
+                    end;
+            end;
+        end;
+    end;
+
+    procedure ValidateGrossSalesPriceLCY_FN(var PurchaseLine: Record "Purchase Line"; CurrFieldNo: Integer)
+    var
+        VATPostingSetup: Record "VAT Posting Setup";
+        CanNotBeNegativeErr: Label '%1 can not be negative.', Comment = '%1';
+    begin
+        if PurchaseLine."BET FN Gross Sales Price LCY" < 0 then
+            Error(CanNotBeNegativeErr, PurchaseLine.FieldCaption("BET FN Gross Sales Price LCY"));
+        if (PurchaseLine.Type = PurchaseLine.Type::Item) then
+            if VATPostingSetup.Get(PurchaseLine."VAT Bus. Posting Group", PurchaseLine."VAT Prod. Posting Group") then begin
+                if VATPostingSetup."VAT Calculation Type" = VATPostingSetup."VAT Calculation Type"::"Normal VAT" then
+                    PurchaseLine."Unit Price (LCY)" := Round(PurchaseLine."BET FN Gross Sales Price LCY" / (1 + VATPostingSetup."VAT %" / 100), 0.00001);
+                PurchaseLine.UpdateAmounts();
+                if PurchaseLine.Type = PurchaseLine.Type::Item then
+                    CalculateProfit_FN(PurchaseLine);
+                PurchaseLine."BET FN Label Price LCY" := PurchaseLine."BET FN Gross Sales Price LCY";
+            end;
+
+        if CurrFieldNo <> PurchaseLine.FieldNo("Direct Unit Cost") then
+            CalcUnitCostConsignment(PurchaseLine);
+    end;
+
     [Obsolete('#34214 Pending removal - Combined InitRecord_FN + InitHeaderDefaults_FN')]
     [IntegrationEvent(false, false)]
     local procedure OnAfterInitRecord_FN(var PurchaseLine_PT: Record "Purchase Line"; PurchHeader_PT: Record "Purchase Header")

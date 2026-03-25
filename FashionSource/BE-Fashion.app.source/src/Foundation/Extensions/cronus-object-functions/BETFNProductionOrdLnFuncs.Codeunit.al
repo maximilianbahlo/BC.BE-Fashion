@@ -191,5 +191,30 @@ codeunit 5138727 "BET FN Production Ord Ln Funcs"
         end;
 
     end;
+
+    procedure ValidateIdentNosType_FN(var ProdOrderLine_PT: Record "Prod. Order Line")
+    var
+        Item: Record Item;
+    begin
+        if (ProdOrderLine_PT."Item No." <> '') then begin
+            if Item."No." <> ProdOrderLine_PT."Item No." then
+                Item.Get(ProdOrderLine_PT."Item No.");
+            ProdOrderLine_PT.TestField("BET FN Ident Nos Type Enum", Item."BET FN Ident Nos Type Enum");
+        end;
+    end;
+
+    procedure ValidateSizeRun_FN(var ProdOrderLine_PT: Record "Prod. Order Line"; var xProdOrderLine_PT: Record "Prod. Order Line")
+    var
+        SizesAssi_LT: Record "BET FN Sizes Assigned";
+    begin
+        if ProdOrderLine_PT."BET FN Size Run" <> '' then begin
+            SizesAssi_LT.Reset();
+            SizesAssi_LT.SetRange("Size Run", ProdOrderLine_PT."BET FN Size Run");
+            if SizesAssi_LT.Find('-') and (SizesAssi_LT.Next() = 0) then
+                ProdOrderLine_PT.Validate("BET FN Size", SizesAssi_LT.Size);
+        end;
+        GetVariant_FN(ProdOrderLine_PT);
+        CheckChangeOK_FN(ProdOrderLine_PT, xProdOrderLine_PT);
+    end;
 }
 

@@ -37,9 +37,9 @@ tableextension 5407859 "BET FN Item Category Ext" extends "Item Category"
                 FashSetup_LT: Record "BET FN Fashion Setup";
             begin
                 if "BET FN Def Ident No Type" = "BET FN Def Ident No Type"::"Single Ident" then begin
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
+#pragma warning disable LC0068
                     FashSetup_LT.Get();
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
+#pragma warning restore LC0068
                     FashSetup_LT.TestField("Single Ident Allowed");
                 end;
                 // Synchronize with Enum field
@@ -56,16 +56,9 @@ tableextension 5407859 "BET FN Item Category Ext" extends "Item Category"
 
             trigger OnValidate()
             var
-                FashSetup_LT: Record "BET FN Fashion Setup";
+                BETFNItemCategoryFunctions: Codeunit "BET FN Item Category Functions";
             begin
-                if "BET FN Def Ident Nos Type Enum" = "BET FN Def Ident Nos Type Enum"::"Single Ident" then begin
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
-                    FashSetup_LT.Get();
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
-                    FashSetup_LT.TestField("Single Ident Allowed");
-                end;
-                // Synchronize with Option field for backward compatibility
-                "BET FN Def Ident Nos Type Enum" := "BET FN Def Ident Nos Type Enum";
+                BETFNItemCategoryFunctions.ValidateDefaultIdentNosType_FN(Rec);
             end;
         }
         field(5079205; "BET FN Def Size Run"; Code[10])
@@ -90,12 +83,9 @@ tableextension 5407859 "BET FN Item Category Ext" extends "Item Category"
             ToolTip = 'Specifies the Rounded Prices Code.';
             trigger OnValidate()
             var
-                RoundedPricesHeader_LT: Record "BET FN Rounded Prices Header";
+                BETFNItemCategoryFunctions: Codeunit "BET FN Item Category Functions";
             begin
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension
-                RoundedPricesHeader_LT.Get("BET FN Rounded Prices Code");
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension
-                RoundedPricesHeader_LT.TestField("Currency Code", '');
+                BETFNItemCategoryFunctions.ValidateRoundedPricesCode_FN(Rec);
             end;
         }
         field(5079280; "BET FN Division"; Code[10])
@@ -106,14 +96,9 @@ tableextension 5407859 "BET FN Item Category Ext" extends "Item Category"
             ToolTip = 'Specifies the Division.';
             trigger OnValidate()
             var
-                MainWaregroup_LT: Record "BET FN Main Waregroup";
+                BETFNItemCategoryFunctions: Codeunit "BET FN Item Category Functions";
             begin
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension                
-                if "BET FN Division" <> '' then
-                    if MainWaregroup_LT.Get("BET FN Main Waregroup") then
-                        if MainWaregroup_LT.Division <> "BET FN Division" then
-                            "BET FN Main Waregroup" := '';
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension                
+                BETFNItemCategoryFunctions.ValidateDivision_FN(Rec);
             end;
         }
         field(5079281; "BET FN Main Waregroup"; Code[10])
@@ -124,13 +109,9 @@ tableextension 5407859 "BET FN Item Category Ext" extends "Item Category"
             ToolTip = 'Specifies the Main Waregroup.';
             trigger OnValidate()
             var
-                MainWaregroup_LT: Record "BET FN Main Waregroup";
+                BETFNItemCategoryFunctions: Codeunit "BET FN Item Category Functions";
             begin
-#pragma warning disable LC0068 // TODO: - refactor Code in TableExtension                
-                if "BET FN Main Waregroup" <> '' then
-                    if MainWaregroup_LT.Get("BET FN Main Waregroup") then
-                        "BET FN Division" := MainWaregroup_LT.Division;
-#pragma warning restore LC0068 // TODO: - refactor Code in TableExtension                
+                BETFNItemCategoryFunctions.UpdateDivisionFromMainWaregroup_FN(Rec);
             end;
         }
         field(5079282; "BET FN Def VAT Bus Post Gr Pr"; Code[20])
