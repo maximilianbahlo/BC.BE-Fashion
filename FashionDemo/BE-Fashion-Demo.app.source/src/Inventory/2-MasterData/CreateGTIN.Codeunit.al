@@ -18,12 +18,7 @@ codeunit 5240973 "Create GTIN"
         VariantModule: Codeunit "Create Item Variant";
 
     trigger OnRun()
-    var
-        DemoToolHelper: Codeunit "Demo Tool Helper";
     begin
-        if DemoToolHelper.IsDataCreationTypeMinimal() then
-            exit;
-
         CreateGTINsForJeansVivid();
         CreateGTINsForCreateItemBlouseThreads();
         CreateGTINsForItemSkirtSapporoCrest();
@@ -3144,7 +3139,7 @@ codeunit 5240973 "Create GTIN"
         if ReferenceNo = '' then
             Error(GTINMustBeGivenErr);
 
-        if ItemVariant.Get(ItemNo, VariantCode) then // must exist
+        if not ItemVariant.Get(ItemNo, VariantCode) then // must exist
             exit;
 
         Clear(ItemReference);
