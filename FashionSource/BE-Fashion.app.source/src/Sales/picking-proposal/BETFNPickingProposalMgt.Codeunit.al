@@ -1631,7 +1631,93 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
             until PickingProposalPresCust_LT.Next() = 0;
     end;
 
+    [Obsolete('#48377 Pending removal - use CreateWhseShptWithPreselection instead. (30.5)', '27.5')]
     procedure StartCreateWhsShpWithPresel(PickingProposalHeader_PT: Record "BET FN Picking Proposal Header"; var PickingProposalPreselection_PT: Record "BET FN Picking Proposal Presel")
+    var
+        PickingProposalAggregation_LT: Record "BET FN Picking Proposal Agg";
+        PickingProposalPreselection_LT: Record "BET FN Picking Proposal Presel";
+        TempCustomerCreated_LTT: Record Customer temporary;
+        TempWhsShipHeaderCreated_LTT: Record "Warehouse Shipment Header" temporary;
+        ConfirmManagement: Codeunit "Confirm Management";
+        StartAllocation_L: Boolean;
+        AllocablePercent_L: Decimal;
+        CreateWhseShipmentsForLinesQst: Label 'Would you like to create the whs. shipments for %1 lines?', Comment = '%1';
+        CreateWhseShipmentsWithPartialQst: Label 'Do you want to create the whs. shipment for order %1 even though not all quantities are allocable and the shipping advice calls for complete shipments?', Comment = '%1';
+    begin
+        PickingProposalPreselection_PT.SetRange("Whs. Shipment created", false);
+        PickingProposalPreselection_PT.SetRange(Allocated, true);
+        if not SkipAskConfirm_G then
+            if not ConfirmManagement.GetResponse(StrSubstNo(CreateWhseShipmentsForLinesQst, PickingProposalPreselection_PT.Count()), false) then
+                exit;
+
+        PickingProposalPreselection_PT.SetRange("Whs. Shipment created");
+        PickingProposalPreselection_PT.SetRange(Allocated);
+
+
+        PickingProposalPreselection_PT.SetFilter("Line Type", '<>%1', PickingProposalPreselection_PT."Line Type"::"Empty Line");
+        PickingProposalPreselection_PT.Find('-');
+        repeat
+
+            PickingProposalPreselection_LT.Reset();
+            PickingProposalPreselection_LT.SetCurrentKey("Document No.", "Outstanding Amount (LCY)");
+            PickingProposalPreselection_LT.Ascending(false);
+            PickingProposalPreselection_LT.SetRange("Document No.", PickingProposalHeader_PT."No.");
+            PickingProposalPreselection_LT.SetRange("Line Type", PickingProposalPreselection_LT."Line Type"::"Sales Order");
+            PickingProposalPreselection_LT.SetRange(Allocated, true);
+            PickingProposalPreselection_LT.SetRange("Block Allocation", false);
+            PickingProposalPreselection_LT.SetRange("Whs. Shipment created", false);
+            PickingProposalPreselection_LT.SetRange("Is Block Order", false);
+            case PickingProposalPreselection_PT."Line Type" of
+                PickingProposalPreselection_PT."Line Type"::Customer:
+                    begin
+                        PickingProposalPreselection_LT.SetRange("Sell-to Customer No.", PickingProposalPreselection_PT."Sell-to Customer No.");
+                        PickingProposalPreselection_LT.SetRange("Ship-to Code", PickingProposalPreselection_PT."Ship-to Code");
+                    end;
+                PickingProposalPreselection_PT."Line Type"::"Sales Order":
+                    PickingProposalPreselection_LT.SetRange("No.", PickingProposalPreselection_PT."No.");
+            end;
+            OnBeforePickingProposalPreselection(PickingProposalPreselection_LT, PickingProposalPreselection_PT, PickingProposalHeader_PT);
+            if PickingProposalPreselection_LT.Find('-') then
+                repeat
+
+                    StartAllocation_L := false;
+                    if (PickingProposalPreselection_LT."Shipping Advice" = PickingProposalPreselection_LT."Shipping Advice"::Complete) and
+                       (PickingProposalPreselection_LT."Not Allocable Amount (LCY)" <> 0)
+                    then
+                        StartAllocation_L := ConfirmManagement.GetResponse(StrSubstNo(CreateWhseShipmentsWithPartialQst, PickingProposalPreselection_LT."No."), false)
+                    else
+                        StartAllocation_L := true;
+                    if PercentValueToCreateWhseShipment_G > 0 then
+                        if PickingProposalPreselection_LT."Outstanding Quantity" <> 0 then begin
+                            AllocablePercent_L := Round((PickingProposalPreselection_LT."Allocable Quantity" * 100) / PickingProposalPreselection_LT."Outstanding Quantity", 1);
+                            if AllocablePercent_L < PercentValueToCreateWhseShipment_G then
+                                StartAllocation_L := false;
+                        end;
+
+                    if StartAllocation_L then begin
+                        Clear(PickingProposalAggregation_LT);
+                        PickingProposalAggregation_LT."Source No." := PickingProposalPreselection_LT."No.";
+
+                        CreateWhseShipments(PickingProposalHeader_PT,
+                                            PickingProposalAggregation_LT,
+                                            true,
+                                            TempWhsShipHeaderCreated_LTT,
+                                            TempCustomerCreated_LTT,
+                                            false);
+
+                        PickingProposalPreselection_LT."Whs. Shipment created" := true;
+                        PickingProposalPreselection_LT.Modify();
+                    end;
+                until PickingProposalPreselection_LT.Next() = 0;
+        until PickingProposalPreselection_PT.Next() = 0;
+        PreselectionSetWhsShipCreated(PickingProposalHeader_PT);
+        if CheckIfToFinishPickingProposal(PickingProposalHeader_PT) then
+            FinishPickingProposal(PickingProposalHeader_PT, false);
+
+        OnAfterStartCreateWhsShpWithPresel(PickingProposalHeader_PT, TempWhsShipHeaderCreated_LTT, TempCustomerCreated_LTT);
+    end;
+
+    procedure CreateWhseShptWithPreselection(var PickingProposalHeader_PT: Record "BET FN Picking Proposal Header"; var PickingProposalPreselection_PT: Record "BET FN Picking Proposal Presel")
     var
         PickingProposalAggregation_LT: Record "BET FN Picking Proposal Agg";
         PickingProposalPreselection_LT: Record "BET FN Picking Proposal Presel";

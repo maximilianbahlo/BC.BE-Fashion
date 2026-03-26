@@ -399,7 +399,7 @@ page 5232719 "BET FN PickgPrpsl CustOrd Subp"
         PickingProposalPreselection_LT.FindFirst();
         PickingProposalHeader_LT.Get(PickingProposalPreselection_LT."Document No.");
         Clear(PickingProposalMgt_LC);
-        PickingProposalMgt_LC.StartCreateWhsShpWithPresel(PickingProposalHeader_LT, PickingProposalPreselection_LT);
+        PickingProposalMgt_LC.CreateWhseShptWithPreselection(PickingProposalHeader_LT, PickingProposalPreselection_LT);
     end;
 
     procedure CallSalesOrderLines()
