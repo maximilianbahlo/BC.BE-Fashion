@@ -34,7 +34,6 @@ table 5079489 "Availability Document Assigned"
         {
             Caption = 'Document No.';
             ToolTip = 'Specifies the Document No.';
-AllowInCustomizations = AsReadOnly;           
         }
         field(5; "Sell-to/Buy-from"; Code[20])
         {

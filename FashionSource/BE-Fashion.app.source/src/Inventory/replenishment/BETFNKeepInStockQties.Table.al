@@ -99,7 +99,6 @@ table 5079395 "BET FN Keep In Stock Qties"
         }
         field(51; "Min. Keep in Stock Qty."; Decimal)
         {
-            AllowInCustomizations = AsReadOnly;
             BlankZero = true;
             Caption = 'Minimum Keep in Stock Quantity';
             MinValue = 0;

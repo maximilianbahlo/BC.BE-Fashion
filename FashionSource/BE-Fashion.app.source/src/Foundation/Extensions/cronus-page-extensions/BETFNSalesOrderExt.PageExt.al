@@ -1004,6 +1004,25 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                     BETFNExtendedDocumentStatistic.Run();
                 end;
             }
+
+            action("BET FN Visual Overview")
+            {
+                Caption = 'Visual Overview';
+                Image = View;
+                ApplicationArea = All;
+                ToolTip = 'Opens a visual overview of the items ordered in the sales lines.';
+
+                trigger OnAction()
+                var
+                    VisualDocMgt: Codeunit "Visual Doc. Mgt.";
+                    VisualDocSortingBy: Enum "Visual Doc. Sorting By";
+                begin
+                    // [licensing]
+                    BETFNLicenseCheckMgt.CheckLicense();
+
+                    VisualDocMgt.ShowVisualDocOverview(Database::"Sales Line", Rec."Document Type".AsInteger(), Rec."No.", VisualDocSortingBy::" ");
+                end;
+            }
         }
         addlast("F&unctions")
         {
@@ -1033,6 +1052,9 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
             {
             }
             actionref("BET FN Extended Statistics_Promoted"; "BET FN Extended Statistics")
+            {
+            }
+            actionref("BET FN Visual Overview_Promoted"; "BET FN Visual Overview")
             {
             }
             actionref("BET FN InsertAdvancedTexts_Promoted"; "BET FN InsertAdvancedTexts")

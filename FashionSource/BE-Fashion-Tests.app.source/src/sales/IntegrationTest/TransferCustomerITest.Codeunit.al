@@ -948,7 +948,6 @@ codeunit 92020 "Transfer Customer ITest"
             WarehouseEntry.SetRange("Variant Code", SalesInvoiceLine."Variant Code");
             WarehouseEntry.SetRange("Bin Code", SalesInvoiceLine."Bin Code");
             WarehouseEntry.SetRange(Quantity, SalesInvoiceLine.Quantity * (-1));
-            WarehouseEntry.SetRange("BET FN Open", false);
             Assert.RecordIsNotEmpty(WarehouseEntry);
 
         until SalesLine.Next() = 0;

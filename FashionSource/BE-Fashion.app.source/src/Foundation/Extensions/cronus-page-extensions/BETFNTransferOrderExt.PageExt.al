@@ -321,6 +321,25 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
                     TransferHeaderFunctions_LC.GetAvailableQuantityWithItemFilter_FN(Rec);
                 end;
             }
+
+            action("BET FN Visual Overview")
+            {
+                Caption = 'Visual Overview';
+                Image = View;
+                ApplicationArea = All;
+                ToolTip = 'Opens a visual overview of the items handled in the transfer lines.';
+
+                trigger OnAction()
+                var
+                    VisualDocMgt: Codeunit "Visual Doc. Mgt.";
+                    VisualDocSortingBy: Enum "Visual Doc. Sorting By";
+                begin
+                    // [licensing]
+                    BETFNLicenseCheckMgt.CheckLicense();
+
+                    VisualDocMgt.ShowVisualDocOverview(Database::"Transfer Line", 0, Rec."No.", VisualDocSortingBy::" ");
+                end;
+            }
         }
         addlast(processing)
         {
@@ -369,6 +388,13 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
                     Visible = false;
                 }
 #pragma warning restore AL0432
+            }
+        }
+
+        addbefore("Create &Whse. Receipt_Promoted")
+        {
+            actionref("BET FN Visual Overview_Promoted"; "BET FN Visual Overview")
+            {
             }
         }
     }

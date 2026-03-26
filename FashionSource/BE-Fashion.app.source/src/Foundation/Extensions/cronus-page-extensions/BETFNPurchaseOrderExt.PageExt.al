@@ -378,6 +378,25 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                     BETFNExtendedDocumentStatistic.Run();
                 end;
             }
+
+            action("BET FN Visual Overview")
+            {
+                Caption = 'Visual Overview';
+                Image = View;
+                ApplicationArea = All;
+                ToolTip = 'Opens a visual overview of the items ordered in the purchase lines.';
+
+                trigger OnAction()
+                var
+                    VisualDocMgt: Codeunit "Visual Doc. Mgt.";
+                    VisualDocSortingBy: Enum "Visual Doc. Sorting By";
+                begin
+                    // [licensing]
+                    BETFNLicenseCheckMgt.CheckLicense();
+
+                    VisualDocMgt.ShowVisualDocOverview(Database::"Purchase Line", Rec."Document Type".AsInteger(), Rec."No.", VisualDocSortingBy::" ");
+                end;
+            }
         }
 
         addlast("O&rder")
@@ -899,6 +918,9 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
             {
             }
             actionref("BET FN Extended Statistics_Promoted"; "BET FN Extended Statistics")
+            {
+            }
+            actionref("BET FN Visual Overview_Promoted"; "BET FN Visual Overview")
             {
             }
             actionref("BET FN &External Procedures_Promoted"; "BET FN &External Procedures")

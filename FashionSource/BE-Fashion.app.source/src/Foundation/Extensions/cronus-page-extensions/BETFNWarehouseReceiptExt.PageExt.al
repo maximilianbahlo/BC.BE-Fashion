@@ -247,6 +247,25 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
                     WhseDocStatistics_LP.RunModal();
                 end;
             }
+
+            action("BET FN Visual Overview")
+            {
+                Caption = 'Visual Overview';
+                Image = View;
+                ApplicationArea = All;
+                ToolTip = 'Opens a visual overview of the items to be shipped with the document.';
+
+                trigger OnAction()
+                var
+                    VisualDocMgt: Codeunit "Visual Doc. Mgt.";
+                    VisualDocSortingBy: Enum "Visual Doc. Sorting By";
+                begin
+                    // [licensing]
+                    BETFNLicenseCheckMgt.CheckLicense();
+
+                    VisualDocMgt.ShowVisualDocOverview(Database::"Warehouse Receipt Line", 0, Rec."No.", VisualDocSortingBy::" ");
+                end;
+            }
         }
 
         addafter("Posted &Whse. Receipts")
@@ -428,6 +447,9 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
         addlast(Category_Process)
         {
             actionref("BET FN Statistics_Promoted"; "BET FN Statistics")
+            {
+            }
+            actionref("BET FN Visual Overview_Promoted"; "BET FN Visual Overview")
             {
             }
             actionref("BET FN Label Print Jobs_Promoted"; "BET FN Label Print Jobs")

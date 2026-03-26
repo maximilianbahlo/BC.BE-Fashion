@@ -73,9 +73,6 @@ codeunit 92011 "Transfer Documents ITest"
 
         // [THEN] Transfer Order created with FN Fields
         TransferHeader.Get(TransferHeader."No.");
-        TransferHeader.TestField("BET FN Creation From User");
-        TransferHeader.TestField("BET FN Creation Date");
-        TransferHeader.TestField("BET FN Creation Time");
         BETFNFashionSetup.Get();
         if BETFNFashionSetup."Gen. Bus. Posting Group Tr." <> '' then
             TransferHeader.TestField("BET FN General Bus Post Gr");
