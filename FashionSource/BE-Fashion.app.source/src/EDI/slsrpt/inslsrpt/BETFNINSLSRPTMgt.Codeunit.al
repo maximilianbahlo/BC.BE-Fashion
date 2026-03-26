@@ -561,6 +561,8 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         if not CalculateUnitPrice(INSLSRPTHeader_PT, INSLSRPTLine_PT, Customer_LT) then
             INSLSRPTHeader_PT."Has Error" := true;
 
+        if not UpdateLCYPriceFields(INSLSRPTHeader_PT, INSLSRPTLine_PT) then
+            INSLSRPTHeader_PT."Has Error" := true;
         OnCheckINSLSRPTLineBeforeSLSRPTLnModify(INSLSRPTHeader_PT, INSLSRPTLine_PT);
         INSLSRPTLine_PT.Modify();
         exit(not INSLSRPTLine_PT."Has Error");
@@ -918,6 +920,78 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         exit(true);
     end;
 
+    local procedure UpdateLCYPriceFields(INSLSRPTHeader: Record "BET FN IN SLSRPT Header"; var INSLSRPTLine: Record "BET FN IN SLSRPT Line"): Boolean
+    var
+        EDIErrorCodesSetup: Record "BET FN EDI Error Codes Setup";
+        EDIMgt: Codeunit "BET FN EDI Mgt";
+    begin
+        if TryUpdateLCYPriceFields(INSLSRPTHeader, INSLSRPTLine) then
+            exit(true);
+
+        INSLSRPTLine."Has Error" := true;
+
+        EDIErrorCodesSetup.Get();
+        EDIMgt.CreateAssignedErrorCode(Database::"BET FN IN SLSRPT Line", INSLSRPTLine."Document No.", INSLSRPTLine."Line No.",
+                                       EDIErrorCodesSetup."Default Error Code", GetLastErrorText(), '');
+        exit(false);
+    end;
+
+    [TryFunction]
+    local procedure TryUpdateLCYPriceFields(INSLSRPTHeader: Record "BET FN IN SLSRPT Header"; var INSLSRPTLine: Record "BET FN IN SLSRPT Line")
+    var
+        CurrencyExchangeRate: Record "Currency Exchange Rate";
+    begin
+        Clear(INSLSRPTLine."Realized Sls. Price (LCY int.)");
+        Clear(INSLSRPTLine."Original Sls. Price (LCY int.)");
+        Clear(INSLSRPTLine."Posting Date (int.)");
+        Clear(INSLSRPTLine."Currency Factor (int.)");
+
+        INSLSRPTLine."Posting Date (int.)" := GetEffectiveInvoicePostingDate(INSLSRPTHeader, INSLSRPTLine);
+
+        if INSLSRPTHeader."Currency Code (internal)" <> '' then
+            INSLSRPTLine."Currency Factor (int.)" := CurrencyExchangeRate.ExchangeRate(INSLSRPTLine."Posting Date (int.)", INSLSRPTHeader."Currency Code (internal)")
+        else
+            INSLSRPTLine."Currency Factor (int.)" := 1;
+
+        if INSLSRPTHeader."Currency Code (internal)" <> '' then begin
+            if INSLSRPTLine."Real. Gross Sales Price (int.)" <> 0 then
+                INSLSRPTLine."Realized Sls. Price (LCY int.)" := Round(
+                    CurrencyExchangeRate.ExchangeAmtFCYToLCY(
+                        INSLSRPTLine."Posting Date (int.)",
+                        INSLSRPTHeader."Currency Code (internal)",
+                        INSLSRPTLine."Real. Gross Sales Price (int.)",
+                        INSLSRPTLine."Currency Factor (int.)"));
+
+            if INSLSRPTLine."Original Sales Price (int.)" <> 0 then
+                INSLSRPTLine."Original Sls. Price (LCY int.)" := Round(
+                    CurrencyExchangeRate.ExchangeAmtFCYToLCY(
+                        INSLSRPTLine."Posting Date (int.)",
+                        INSLSRPTHeader."Currency Code (internal)",
+                        INSLSRPTLine."Original Sales Price (int.)",
+                        INSLSRPTLine."Currency Factor (int.)"));
+        end else begin
+            INSLSRPTLine."Realized Sls. Price (LCY int.)" := INSLSRPTLine."Real. Gross Sales Price (int.)";
+            INSLSRPTLine."Original Sls. Price (LCY int.)" := INSLSRPTLine."Original Sales Price (int.)";
+        end;
+    end;
+
+    local procedure GetEffectiveInvoicePostingDate(INSLSRPTHeader: Record "BET FN IN SLSRPT Header"; INSLSRPTLine: Record "BET FN IN SLSRPT Line"): Date
+    begin
+        if INSLSRPTHeader."New Posting Date" <> 0D then
+            exit(INSLSRPTHeader."New Posting Date");
+
+        case INSLSRPTHeader."SLSRPT Invoice Posting Date" of
+            INSLSRPTHeader."SLSRPT Invoice Posting Date"::"Document Date":
+                exit(INSLSRPTHeader."Document Date (internal)");
+            INSLSRPTHeader."SLSRPT Invoice Posting Date"::"Sales Period End (Header)":
+                exit(INSLSRPTHeader."Sales Period End (internal)");
+            INSLSRPTHeader."SLSRPT Invoice Posting Date"::"Sales Period End (Line)":
+                exit(INSLSRPTLine."Sales Period End (internal)");
+        end;
+
+        exit(INSLSRPTLine."Sales Period End (internal)");
+    end;
+
     procedure BatchProcessInSLSRPT(var INSLSRPTHeader_PT: Record "BET FN IN SLSRPT Header"; FileImport_P: Boolean): Boolean
     var
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
@@ -1166,10 +1240,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
             else
                 SalesHeaderCreated_LTT.SetRange("Document Type", SalesHeaderCreated_LTT."Document Type"::Order);
         SalesHeaderCreated_LTT.SetRange("Sell-to Customer No.", INSLSRPTLine_PT."Sell-to Customer No.");
-        if INSLSRPTHeader_PT."New Posting Date" <> 0D then
-            SalesHeaderCreated_LTT.SetRange("Posting Date", INSLSRPTHeader_PT."New Posting Date")
-        else
-            SalesHeaderCreated_LTT.SetRange("Posting Date", INSLSRPTLine_PT."Sales Period End (internal)");
+        SalesHeaderCreated_LTT.SetRange("Posting Date", INSLSRPTLine_PT."Posting Date (int.)");    
         OnAfterFilterSalesHeader(SalesHeaderCreated_LTT, INSLSRPTHeader_PT, INSLSRPTLine_PT);
         if SalesHeaderCreated_LTT.FindFirst() then begin
             SalesHeader_PT.Get(SalesHeaderCreated_LTT."Document Type", SalesHeaderCreated_LTT."No.");
@@ -1241,11 +1312,8 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
             SalesHeader_PT.Validate("Ship-to Code", '');
 
         SalesHeader_PT.Validate("Document Date", INSLSRPTLine_PT."Sales Period End (internal)");
-        if INSLSRPTHeader_PT."New Posting Date" <> 0D then
-            SalesHeader_PT.Validate("Posting Date", INSLSRPTHeader_PT."New Posting Date")
-        else
-            SalesHeader_PT.Validate("Posting Date", INSLSRPTLine_PT."Sales Period End (internal)");
-
+        SalesHeader_PT.Validate("Posting Date", INSLSRPTLine_PT."Posting Date (int.)");
+        
         SalesHeader_PT.Validate("Shipment Date", SalesHeader_PT."Posting Date");
         SalesHeader_PT.Validate("Order Date", SalesHeader_PT."Posting Date");
         SalesHeader_PT.Validate("Currency Code", INSLSRPTHeader_PT."Currency Code (internal)");
@@ -1409,11 +1477,8 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
     var
         INSLSRPTLine_LT: Record "BET FN IN SLSRPT Line";
         ItemJournalLine_LT: Record "Item Journal Line";
-        CurrencyExchangeRate: Record "Currency Exchange Rate";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         ItemJnlPostLine_LC: Codeunit "Item Jnl.-Post Line";
-        CurrencyFactor: Decimal;
-        PostingDate: Date;
         CreateDocumentLbl: Label 'Create Document';
     begin
         INSLSRPTLine_LT.Reset();
@@ -1422,19 +1487,9 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
             Clear(DialogMgt_LC);
             DialogMgt_LC.OpenDialog(INSLSRPTLine_LT.Count(), CreateDocumentLbl);
 
-            if INSLSRPTHeader_PT."New Posting Date" <> 0D then
-                PostingDate := INSLSRPTHeader_PT."New Posting Date"
-            else
-                PostingDate := INSLSRPTLine_LT."Sales Period End (internal)";
-
-            CurrencyFactor := 1;
-
-            if INSLSRPTHeader_PT."Currency Code (internal)" <> '' then
-                CurrencyFactor := CurrencyExchangeRate.ExchangeRate(PostingDate, INSLSRPTHeader_PT."Currency Code (internal)");
-
             repeat
                 if not INSLSRPTLine_LT."Ignore Line" then begin //HB AxS 24.07.14
-                    CreateItemJournalLineEx(INSLSRPTHeader_PT, INSLSRPTLine_LT, ItemJournalLine_LT, CurrencyFactor);
+                    CreateItemJnlLine(INSLSRPTHeader_PT, INSLSRPTLine_LT, ItemJournalLine_LT);
                     Clear(ItemJnlPostLine_LC);
                     ItemJnlPostLine_LC.Run(ItemJournalLine_LT);
 
@@ -1525,12 +1580,19 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         OnAfterCreateItemJournalLine(ItemJournalLine_PT, INSLSRPTLine_PT, INSLSRPTHeader_PT);
     end;
 
+    [Obsolete('use CreateItemJnlLine', '27.5')]
     procedure CreateItemJournalLineEx(BETFNINSLSRPTHeader: Record "BET FN IN SLSRPT Header"; var BETFNINSLSRPTLine: Record "BET FN IN SLSRPT Line"; var ItemJournalLine: Record "Item Journal Line"; CurrencyFactor: Decimal)
+    begin
+        if CurrencyFactor <> 0 then; //CurrencyFactor is persisted on INSLSRPT Line
+
+        CreateItemJnlLine(BETFNINSLSRPTHeader, BETFNINSLSRPTLine, ItemJournalLine);
+    end;
+
+    local procedure CreateItemJnlLine(BETFNINSLSRPTHeader: Record "BET FN IN SLSRPT Header"; var BETFNINSLSRPTLine: Record "BET FN IN SLSRPT Line"; var ItemJournalLine: Record "Item Journal Line")
     var
         Customer: Record Customer;
         Location: Record Location;
         BETFNFashionSetup: Record "BET FN Fashion Setup";
-        CurrencyExchangeRate: Record "Currency Exchange Rate";
         LocationCodesNotDefinedErr: Label '%1 and %2 not defined', Comment = 'DEU=%1 und %2 nicht definiert;ENU=%1 and %2 not defined';
         LocationCode: Code[10];
         EqualValueErr: Label 'The value of field "%1" of record "%2" must not be the same as the value of field "%3" of record "%4".', Comment = '%1 = FieldCaption, %2 = Customer.RecordId, %3 = FieldCaption", %4 = Location.RecordId';
@@ -1569,10 +1631,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         ItemJournalLine."Document No." := BETFNINSLSRPTLine."Document No.";
         ItemJournalLine."Document Line No." := BETFNINSLSRPTLine."Line No.";
 
-        if BETFNINSLSRPTHeader."New Posting Date" <> 0D then
-            ItemJournalLine.Validate("Posting Date", BETFNINSLSRPTHeader."New Posting Date")
-        else
-            ItemJournalLine.Validate("Posting Date", BETFNINSLSRPTLine."Sales Period End (internal)");
+        ItemJournalLine.Validate("Posting Date", BETFNINSLSRPTLine."Posting Date (int.)");
 
         ItemJournalLine."Source Type" := ItemJournalLine."Source Type"::Customer;
         ItemJournalLine."Source No." := BETFNINSLSRPTLine."Sell-to Customer No.";
@@ -1586,16 +1645,6 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         ItemJournalLine.Validate("Location Code", Location.Code);
 
         ItemJournalLine.Validate(Quantity, BETFNINSLSRPTLine."Sales Quantity (internal)");
-
-        if BETFNINSLSRPTLine."Real. Gross Sales Price (int.)" <> 0 then begin
-            if BETFNINSLSRPTHeader."Currency Code (internal)" <> '' then
-                BETFNINSLSRPTLine."Realized Sls. Price (LCY int.)" := Round(CurrencyExchangeRate.ExchangeAmtFCYToLCY(ItemJournalLine."Posting Date", BETFNINSLSRPTHeader."Currency Code (internal)", BETFNINSLSRPTLine."Real. Gross Sales Price (int.)", CurrencyFactor))
-            else
-                BETFNINSLSRPTLine."Realized Sls. Price (LCY int.)" := BETFNINSLSRPTLine."Real. Gross Sales Price (int.)";
-
-            BETFNINSLSRPTLine.Modify();
-        end;
-
         ItemJournalLine.Validate("BET FN Real Gs Sales Pr LCY", BETFNINSLSRPTLine."Realized Sls. Price (LCY int.)");
         ItemJournalLine.Validate("Unit Amount", BETFNINSLSRPTLine."Unit Price");
 
@@ -1661,7 +1710,6 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
     var
         ItemReference: Record "Item Reference";
         INSLSRPTHeader_LT: Record "BET FN IN SLSRPT Header";
-        CurrencyExchangeRate_LT: Record "Currency Exchange Rate";
         GLSetup_LT: Record "General Ledger Setup";
         Item_LT: Record Item;
         ItemVariant_LT: Record "Item Variant";
@@ -1675,43 +1723,26 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         NextEntryNo_P := NextEntryNo_P + 1;
 
         INSLSRPTStatisticEntry_PT."Statistic Only" := INSLSRPTHeader_LT."SLSRPT Proccesing Type" = INSLSRPTHeader_LT."SLSRPT Proccesing Type"::"Statistic only";
-        INSLSRPTStatisticEntry_PT."Posting Date" := WorkDate();
+        INSLSRPTStatisticEntry_PT."Posting Date" := INSLSRPTLine_PT."Posting Date (int.)";
         INSLSRPTStatisticEntry_PT."IN SLSRPT Document No." := INSLSRPTLine_PT."Document No.";
         INSLSRPTStatisticEntry_PT."IN SLSRPT Line No." := INSLSRPTLine_PT."Line No.";
         INSLSRPTStatisticEntry_PT."IN SLSPRT Position No." := INSLSRPTLine_PT."Position No.";
         INSLSRPTStatisticEntry_PT."Sales Period Beginning" := INSLSRPTLine_PT."Sales Period Beginning (int.)";
         INSLSRPTStatisticEntry_PT."Sales Period End" := INSLSRPTLine_PT."Sales Period End (internal)";
         INSLSRPTStatisticEntry_PT."Sales Quantity" := INSLSRPTLine_PT."Sales Quantity (internal)";
-        if INSLSRPTHeader_LT."Currency Code (internal)" <> '' then begin
-            INSLSRPTStatisticEntry_PT."Realized Sales Price (LCY)" :=
-              CurrencyExchangeRate_LT.ExchangeAmtFCYToLCY(INSLSRPTHeader_LT."Document Date (internal)",
-                                                          INSLSRPTHeader_LT."Currency Code (internal)",
-                                                          INSLSRPTLine_PT."Real. Gross Sales Price (int.)",
-                                                          CurrencyExchangeRate_LT.ExchangeRate(INSLSRPTHeader_LT."Document Date (internal)",
-                                                                                               INSLSRPTHeader_LT."Currency Code (internal)"));
-
-            INSLSRPTStatisticEntry_PT."Original Sales Price (LCY)" :=
-              CurrencyExchangeRate_LT.ExchangeAmtFCYToLCY(INSLSRPTHeader_LT."Document Date (internal)",
-                                                          INSLSRPTHeader_LT."Currency Code (internal)",
-                                                          INSLSRPTLine_PT."Original Sales Price (int.)",
-                                                          CurrencyExchangeRate_LT.ExchangeRate(INSLSRPTHeader_LT."Document Date (internal)",
-                                                                                               INSLSRPTHeader_LT."Currency Code (internal)"));
-        end else begin
-            INSLSRPTStatisticEntry_PT."Realized Sales Price (LCY)" := INSLSRPTLine_PT."Real. Gross Sales Price (int.)";
-            INSLSRPTStatisticEntry_PT."Original Sales Price (LCY)" := INSLSRPTLine_PT."Original Sales Price (int.)";
-        end;
+        INSLSRPTStatisticEntry_PT."Realized Sales Price (LCY)" := INSLSRPTLine_PT."Realized Sls. Price (LCY int.)";
+        INSLSRPTStatisticEntry_PT."Original Sales Price (LCY)" := INSLSRPTLine_PT."Original Sls. Price (LCY int.)";
 
         if INSLSRPTStatisticEntry_PT."Original Sales Price (LCY)" <> 0 then
             INSLSRPTStatisticEntry_PT."Discount Amount Gross (LCY)" :=
-                    Round((INSLSRPTLine_PT."Original Sales Price (int.)" - INSLSRPTLine_PT."Real. Gross Sales Price (int.)") *
+                    Round((INSLSRPTLine_PT."Original Sls. Price (LCY int.)" - INSLSRPTLine_PT."Realized Sls. Price (LCY int.)") *
                            INSLSRPTLine_PT."Sales Quantity (internal)", GLSetup_LT."Amount Rounding Precision")
         else
             INSLSRPTStatisticEntry_PT."Discount Amount Gross (LCY)" := 0;
 
         //HB AxS 17.10.14...
         INSLSRPTStatisticEntry_PT."Currency Code" := INSLSRPTHeader_LT."Currency Code (internal)";
-        INSLSRPTStatisticEntry_PT."Currency Factor" := CurrencyExchangeRate_LT.ExchangeRate(INSLSRPTHeader_LT."Document Date (internal)",
-                                                                                            INSLSRPTHeader_LT."Currency Code (internal)");
+        INSLSRPTStatisticEntry_PT."Currency Factor" := INSLSRPTLine_PT."Currency Factor (int.)";
         INSLSRPTStatisticEntry_PT."Realized Sales Price" := INSLSRPTLine_PT."Real. Gross Sales Price (int.)";
         INSLSRPTStatisticEntry_PT."Original Sales Price" := INSLSRPTLine_PT."Original Sales Price (int.)";
 
@@ -1778,7 +1809,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         INSLSRPTLine_LT.Reset();
         INSLSRPTLine_LT.SetRange("Document No.", INSLSRPTHeader_PT."No.");
         if INSLSRPTLine_LT.FindSet(false) then begin
-     
+
             NextEntryNo_L := SequenceNoMgt.GetNextSeqNo(Database::"BET FN IN SLSRPT Statistic Ent");
 
             Clear(INSLSRPTStatisticEntry_LT);

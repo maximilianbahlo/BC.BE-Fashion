@@ -46,6 +46,9 @@ page 5407778 "BET FN IN SLSRPT Archive Subp"
                 field("Sales Period End (internal)"; Rec."Sales Period End (internal)")
                 {
                 }
+                field("Posting Date (int.)"; Rec."Posting Date (int.)")
+                {
+                }
                 field("Unit Price"; Rec."Unit Price")
                 {
                 }
@@ -61,6 +64,9 @@ page 5407778 "BET FN IN SLSRPT Archive Subp"
                 field("Realized Sls. Price (LCY int.)"; Rec."Realized Sls. Price (LCY int.)")
                 {
                 }
+                field("Currency Factor (int.)"; Rec."Currency Factor (int.)")
+                {
+                }
                 field("Real. Gross Sales Price VAT %"; Rec."Real. Gross Sales Price VAT %")
                 {
                 }
@@ -68,6 +74,9 @@ page 5407778 "BET FN IN SLSRPT Archive Subp"
                 {
                 }
                 field("Original Sales Price (int.)"; Rec."Original Sales Price (int.)")
+                {
+                }
+                field("Original Sls. Price (LCY int.)"; Rec."Original Sls. Price (LCY int.)")
                 {
                 }
                 field("Record Key"; Rec."Record Key")

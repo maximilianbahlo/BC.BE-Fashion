@@ -75,6 +75,21 @@ table 5079461 "BET FN IN SLSRPT Line"
             Caption = 'Realized Sales Price (LCY int.)';
             ToolTip = 'Specifies the Realized Sales Price (LCY internal).';
         }
+        field(108; "Posting Date (int.)"; Date)
+        {
+            Caption = 'Posting Date (int.)';
+            ToolTip = 'Specifies the posting date used for internal processing.';
+        }
+        field(109; "Currency Factor (int.)"; Decimal)
+        {
+            Caption = 'Currency Factor (int.)';
+            ToolTip = 'Specifies the currency factor used for internal processing.';
+        }
+        field(110; "Original Sls. Price (LCY int.)"; Decimal)
+        {
+            Caption = 'Original Sales Price (LCY int.)';
+            ToolTip = 'Specifies the Original Sales Price (LCY internal).';
+        }
         field(1001; "Record Key"; Text[6])
         {
             Caption = 'Record Key';
