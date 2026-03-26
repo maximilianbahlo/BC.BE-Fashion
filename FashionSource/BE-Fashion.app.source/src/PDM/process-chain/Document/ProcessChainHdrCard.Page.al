@@ -11,6 +11,7 @@ page 5407664 "Process Chain Hdr Card"
     SourceTable = "Process Chain Hdr";
     Extensible = true;
     UsageCategory = None;
+    InsertAllowed = false;
     layout
     {
         area(Content)

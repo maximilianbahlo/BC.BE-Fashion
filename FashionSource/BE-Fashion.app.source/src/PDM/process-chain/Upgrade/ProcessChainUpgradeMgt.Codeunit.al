@@ -99,6 +99,8 @@ codeunit 5407531 "Process Chain Upgrade Mgt"
                 ProcessChainSetup.Insert();
             end;
             ProcessChainSetup."Process Chain Document Nos" := BETFNFashionSetup."Process Chain Nos.";
+            ProcessChainSetup."Show PO Proc. Chain on Item" := true;
+            ProcessChainSetup."Auto Apply Template" := true;
             ProcessChainSetup.Modify();
         end;
     end;
@@ -118,6 +120,8 @@ codeunit 5407531 "Process Chain Upgrade Mgt"
                 ProcessChainTask.Duration := BETFNModelProcedureTasks.Duration;
                 ProcessChainTask.Responsibility := BETFNModelProcedureTasks.Responsibility;
                 ProcessChainTask."BET FN Sample Type" := BETFNModelProcedureTasks."Sample Type";
+                if ProcessChainTask."BET FN Sample Type" <> '' then
+                    ProcessChainTask."Receiver Type" := ProcessChainTask."Receiver Type"::"Vendor Purchase Order";
                 ProcessChainTask.Insert();
             until BETFNModelProcedureTasks.Next() = 0;
     end;
@@ -186,6 +190,7 @@ codeunit 5407531 "Process Chain Upgrade Mgt"
                 ProcessChainHdr."No." := BETFNProcessChainHeader."No.";
                 ProcessChainHdr.Description := BETFNProcessChainHeader.Description;
                 ProcessChainHdr."No. Series" := BETFNProcessChainHeader."No. Series";
+                ProcessChainHdr."Item No." := BETFNProcessChainHeader."Item No.";
                 case true of
                     BETFNProcessChainHeader."Assigned Order No." <> '':
                         begin
@@ -252,6 +257,8 @@ codeunit 5407531 "Process Chain Upgrade Mgt"
                         ProcessChainLn."Target Type" := Database::"Purchase Header";
                         ProcessChainLn."Target Subtype" := ProcessChainLn."Target Subtype"::"1";
                         ProcessChainLn."Target No." := BETFNProcessChainLine."Document No.";
+                        ProcessChainLn."BET FN Size Run Selection" := BETFNProcessChainLine."Size Run";
+                        ProcessChainLn."BET FN Size Selection" := BETFNProcessChainLine.Size;
                         ProcessChainLn.Insert();
                     until BETFNProcessChainLine.Next() = 0;
 
@@ -283,6 +290,8 @@ codeunit 5407531 "Process Chain Upgrade Mgt"
                         ProcessChainLn."Target Type" := Database::"Purchase Header";
                         ProcessChainLn."Target Subtype" := ProcessChainLn."Target Subtype"::"1";
                         ProcessChainLn."Target No." := BETFNModelProcedureLine."Process Chain No.";
+                        ProcessChainLn."BET FN Size Run Selection" := BETFNModelProcedureLine."Size Run";
+                        ProcessChainLn."BET FN Size Selection" := BETFNModelProcedureLine.Size;
                         ProcessChainLn.Insert();
                     until BETFNModelProcedureLine.Next() = 0;
             until BETFNProcessChainHeader.Next() = 0;

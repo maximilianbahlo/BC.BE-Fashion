@@ -19,6 +19,9 @@ page 5407820 "Process Chain Setup"
                 field("Process Chain Document Nos"; Rec."Process Chain Document Nos")
                 {
                 }
+                field("Show PO Proc. Chain on Item"; Rec."Show PO Proc. Chain on Item")
+                {
+                }
             }
         }
     }

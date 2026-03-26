@@ -35,10 +35,14 @@ codeunit 5232604 "Proc Chain Handle Sales Order" implements "IProc Chain Handle 
         ConfirmLbl: Label 'Create Target Document for Process Chain Line %1. Continue?', Comment = '%1 = Task Description';
 
     begin
-        ProcessChainLn.TestField(Status, ProcessChainLn.Status::Open);
-        ProcessChainLn.TestField("Receiver Type", ProcessChainLn."Receiver Type"::"Customer Sales Order");
+        // If Target Document already exists, only open it - do not create a new one
+        if ProcessChainLn."Target No." <> '' then
+            CreateTrgDoc := false;
 
         if CreateTrgDoc then begin
+            ProcessChainLn.TestField(Status, ProcessChainLn.Status::Open);
+            ProcessChainLn.TestField("Receiver Type", ProcessChainLn."Receiver Type"::"Customer Sales Order");
+
             if GuiAllowed then
                 if not ConfirmManagement.GetResponseOrDefault(StrSubstNo(ConfirmLbl, ProcessChainLn."Task Description"), true) then
                     exit;
@@ -50,6 +54,7 @@ codeunit 5232604 "Proc Chain Handle Sales Order" implements "IProc Chain Handle 
             //2. Step: Set Status to Finished...
             ProcessChainLn.Validate("Confirmed Date", WorkDate());
             ProcessChainLnMgt.CalcDatesForProcessChainLine(ProcessChainLn, ProcessChainLn.FieldNo("Due Date"), ProcessChainLn.FieldNo("Due Date"), true);
+            ProcessChainLn.Modify();
         end;
 
         if OpenTrgDoc then begin
@@ -93,55 +98,57 @@ codeunit 5232604 "Proc Chain Handle Sales Order" implements "IProc Chain Handle 
                 ItemVariant.SetRange(Code, ProcessChainLn."Variant Code");
         end;
         OnAfterItemVariantSetFilterForCreationTargetSalesDocument(ItemVariant, ProcessChainLn);
-        if ItemVariant.FindSet() then begin
-            DialogMgt.OpenDialog(ItemVariant.Count, '');
-            // Create Sales Header
-            Clear(SalesHeader);
-            SalesHeader.Init();
-            SalesHeader."Document Type" := SalesHeader."Document Type"::Order;
-            SalesHeader."No." := '';
-            SalesHeader."No. Series" := SalesReceivablesSetup."Order Nos.";
+        if not ItemVariant.FindSet() then
+            Error(NoItemVariantsFoundErr, ProcessChainLn."Item No.", ItemVariant.GetFilters());
 
-            OnBeforeInsertTargetSalesOrd(SalesHeader, ProcessChainLn);
+        DialogMgt.OpenDialog(ItemVariant.Count, '');
+        // Create Sales Header
+        Clear(SalesHeader);
+        SalesHeader.Init();
+        SalesHeader."Document Type" := SalesHeader."Document Type"::Order;
+        SalesHeader."No." := '';
+        SalesHeader."No. Series" := SalesReceivablesSetup."Order Nos.";
 
-            SalesHeader.Insert(true);
+        OnBeforeInsertTargetSalesOrd(SalesHeader, ProcessChainLn);
 
-            SalesHeader.Validate("Posting Date", WorkDate());
-            SalesHeader.Validate("Sell-to Customer No.", ProcessChainLn.Receiver);
-            SalesHeader.Validate("Order Date", WorkDate());
-            SalesHeader.Validate("Posting Date", WorkDate());
-            SalesHeader.Validate("Shipment Date", WorkDate());
+        SalesHeader.Insert(true);
 
-            OnBeforeModifyTargetSalesOrd(SalesHeader, ProcessChainLn);
+        SalesHeader.Validate("Posting Date", WorkDate());
+        SalesHeader.Validate("Sell-to Customer No.", ProcessChainLn.Receiver);
+        SalesHeader.Validate("Order Date", WorkDate());
+        SalesHeader.Validate("Posting Date", WorkDate());
+        SalesHeader.Validate("Shipment Date", WorkDate());
 
-            SalesHeader.Modify();
+        OnBeforeModifyTargetSalesOrd(SalesHeader, ProcessChainLn);
 
-            ProcessChainLn."Target Type" := Database::"Sales Header";
+        SalesHeader.Modify();
+
+        ProcessChainLn."Target Type" := Database::"Sales Header";
 #pragma warning disable AL0603
-            ProcessChainLn."Target Subtype" := SalesHeader."Document Type";
+        ProcessChainLn."Target Subtype" := SalesHeader."Document Type";
 #pragma warning restore AL0603
-            ProcessChainLn."Target No." := SalesHeader."No.";
+        ProcessChainLn."Target No." := SalesHeader."No.";
+        ProcessChainLn.Modify();
 
-            NextLineNo := 10000;
+        NextLineNo := 10000;
 
-            // Create Sales Lines
-            repeat
-                DialogMgt.UpdateDialog(1);
+        // Create Sales Lines
+        repeat
+            DialogMgt.UpdateDialog(1);
 
-                SalesLine.Init();
-                SalesLine."Document Type" := SalesHeader."Document Type";
-                SalesLine."Document No." := SalesHeader."No.";
-                SalesLine."Line No." := NextLineNo;
-                NextLineNo += 10000;
-                SalesLine.Validate(Type, SalesLine.Type::Item);
-                SalesLine.Validate("No.", ItemVariant."Item No.");
-                SalesLine.Validate("Variant Code", ItemVariant.Code);
-                SalesLine.Validate(Quantity, ProcessChainLn.Quantity);
-                OnBeforeInsertTargetSalesOrderLine(SalesLine, ProcessChainLn);
-                SalesLine.Insert();
-            until ItemVariant.Next() = 0;
-            DialogMgt.CloseDialog();
-        end;
+            SalesLine.Init();
+            SalesLine."Document Type" := SalesHeader."Document Type";
+            SalesLine."Document No." := SalesHeader."No.";
+            SalesLine."Line No." := NextLineNo;
+            NextLineNo += 10000;
+            SalesLine.Validate(Type, SalesLine.Type::Item);
+            SalesLine.Validate("No.", ItemVariant."Item No.");
+            SalesLine.Validate("Variant Code", ItemVariant.Code);
+            SalesLine.Validate(Quantity, ProcessChainLn.Quantity);
+            OnBeforeInsertTargetSalesOrderLine(SalesLine, ProcessChainLn);
+            SalesLine.Insert();
+        until ItemVariant.Next() = 0;
+        DialogMgt.CloseDialog();
     end;
 
     local procedure OpenTargetDocument(ProcessChainLn: Record "Process Chain Ln")
@@ -213,4 +220,5 @@ codeunit 5232604 "Proc Chain Handle Sales Order" implements "IProc Chain Handle 
     var
         SalesReceivablesSetup: Record "Sales & Receivables Setup";
         PurchasesPayablesSetup: Record "Purchases & Payables Setup";
+        NoItemVariantsFoundErr: Label 'No item variants found for item %1 with filters: %2', Comment = '%1 = Item No., %2 = Filters';
 }

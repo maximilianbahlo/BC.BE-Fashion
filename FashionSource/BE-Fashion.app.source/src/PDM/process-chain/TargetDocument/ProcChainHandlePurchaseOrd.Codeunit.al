@@ -40,10 +40,14 @@ codeunit 5138688 "Proc Chain Handle Purchase Ord" implements "IProc Chain Handle
         ConfirmLbl: Label 'Create Target Document for Process Chain Line %1. Continue?', Comment = '%1 = Task Description';
 
     begin
-        ProcessChainLn.TestField(Status, ProcessChainLn.Status::Open);
-        ProcessChainLn.TestField("Receiver Type", ProcessChainLn."Receiver Type"::"Vendor Purchase Order");
+        // If Target Document already exists, only open it - do not create a new one
+        if ProcessChainLn."Target No." <> '' then
+            CreateTrgDoc := false;
 
         if CreateTrgDoc then begin
+            ProcessChainLn.TestField(Status, ProcessChainLn.Status::Open);
+            ProcessChainLn.TestField("Receiver Type", ProcessChainLn."Receiver Type"::"Vendor Purchase Order");
+
             if GuiAllowed then
                 if not ConfirmManagement.GetResponseOrDefault(StrSubstNo(ConfirmLbl, ProcessChainLn."Task Description"), true) then
                     exit;
@@ -54,6 +58,7 @@ codeunit 5138688 "Proc Chain Handle Purchase Ord" implements "IProc Chain Handle
             //2. Step: Set Status to Finished...
             ProcessChainLn.Validate("Confirmed Date", WorkDate());
             ProcessChainLnMgt.CalcDatesForProcessChainLine(ProcessChainLn, 0/*ProcessChainLn.FieldNo("Due Date")*/, ProcessChainLn.FieldNo("Due Date"), true);
+            ProcessChainLn.Modify();
         end;
 
         if OpenTrgDoc then begin
@@ -99,54 +104,56 @@ codeunit 5138688 "Proc Chain Handle Purchase Ord" implements "IProc Chain Handle
                 ItemVariant.SetRange(Code, ProcessChainLn."Variant Code");
         end;
         OnAfterItemVariantSetFilterForCreationTargetPurchaseDocument(ItemVariant, ProcessChainLn);
-        if ItemVariant.FindSet() then begin
-            DialogMgt.OpenDialog(ItemVariant.Count, '');
-            // Create Sales Header
-            Clear(PurchaseHeader);
-            PurchaseHeader.Init();
-            PurchaseHeader."Document Type" := PurchaseHeader."Document Type"::Order;
-            PurchaseHeader."No. Series" := PurchasesPayablesSetup."Order Nos.";
-            PurchaseHeader."No." := '';
-            OnBeforeInsertTargetPurchaseOrd(PurchaseHeader, ProcessChainLn);
+        if not ItemVariant.FindSet() then
+            Error(NoItemVariantsFoundErr, ProcessChainLn."Item No.", ItemVariant.GetFilters());
 
-            PurchaseHeader.Insert(true);
+        DialogMgt.OpenDialog(ItemVariant.Count, '');
+        // Create Sales Header
+        Clear(PurchaseHeader);
+        PurchaseHeader.Init();
+        PurchaseHeader."Document Type" := PurchaseHeader."Document Type"::Order;
+        PurchaseHeader."No. Series" := PurchasesPayablesSetup."Order Nos.";
+        PurchaseHeader."No." := '';
+        OnBeforeInsertTargetPurchaseOrd(PurchaseHeader, ProcessChainLn);
 
-            PurchaseHeader.Validate("Posting Date", WorkDate());
-            PurchaseHeader.Validate("Buy-from Vendor No.", ProcessChainLn.Receiver);
-            PurchaseHeader.Validate("Order Date", WorkDate());
-            PurchaseHeader.Validate("Posting Date", WorkDate());
-            PurchaseHeader.Validate("Expected Receipt Date", WorkDate());
+        PurchaseHeader.Insert(true);
 
-            OnBeforeModifyTargetPurchaseOrd(PurchaseHeader, ProcessChainLn);
+        PurchaseHeader.Validate("Posting Date", WorkDate());
+        PurchaseHeader.Validate("Buy-from Vendor No.", ProcessChainLn.Receiver);
+        PurchaseHeader.Validate("Order Date", WorkDate());
+        PurchaseHeader.Validate("Posting Date", WorkDate());
+        PurchaseHeader.Validate("Expected Receipt Date", WorkDate());
 
-            PurchaseHeader.Modify();
+        OnBeforeModifyTargetPurchaseOrd(PurchaseHeader, ProcessChainLn);
 
-            ProcessChainLn."Target Type" := Database::"Purchase Header";
+        PurchaseHeader.Modify();
+
+        ProcessChainLn."Target Type" := Database::"Purchase Header";
 #pragma warning disable AL0603
-            ProcessChainLn."Target Subtype" := PurchaseHeader."Document Type";
+        ProcessChainLn."Target Subtype" := PurchaseHeader."Document Type";
 #pragma warning restore AL0603
-            ProcessChainLn."Target No." := PurchaseHeader."No.";
+        ProcessChainLn."Target No." := PurchaseHeader."No.";
+        //!!ProcessChainLn.Modify();
 
-            NextLineNo := 10000;
+        NextLineNo := 10000;
 
-            // Create Sales Lines
-            repeat
-                DialogMgt.UpdateDialog(1);
+        // Create Sales Lines
+        repeat
+            DialogMgt.UpdateDialog(1);
 
-                PurchaseLine.Init();
-                PurchaseLine."Document Type" := PurchaseHeader."Document Type";
-                PurchaseLine."Document No." := PurchaseHeader."No.";
-                PurchaseLine."Line No." := NextLineNo;
-                NextLineNo += 10000;
-                PurchaseLine.Validate(Type, PurchaseLine.Type::Item);
-                PurchaseLine.Validate("No.", ItemVariant."Item No.");
-                PurchaseLine.Validate("Variant Code", ItemVariant.Code);
-                PurchaseLine.Validate(Quantity, ProcessChainLn.Quantity);
-                OnBeforeInsertTargetPurchaseOrderLine(PurchaseLine, ProcessChainLn);
-                PurchaseLine.Insert();
-            until ItemVariant.Next() = 0;
-            DialogMgt.CloseDialog();
-        end;
+            PurchaseLine.Init();
+            PurchaseLine."Document Type" := PurchaseHeader."Document Type";
+            PurchaseLine."Document No." := PurchaseHeader."No.";
+            PurchaseLine."Line No." := NextLineNo;
+            NextLineNo += 10000;
+            PurchaseLine.Validate(Type, PurchaseLine.Type::Item);
+            PurchaseLine.Validate("No.", ItemVariant."Item No.");
+            PurchaseLine.Validate("Variant Code", ItemVariant.Code);
+            PurchaseLine.Validate(Quantity, ProcessChainLn.Quantity);
+            OnBeforeInsertTargetPurchaseOrderLine(PurchaseLine, ProcessChainLn);
+            PurchaseLine.Insert();
+        until ItemVariant.Next() = 0;
+        DialogMgt.CloseDialog();
 
     end;
 
@@ -221,4 +228,5 @@ codeunit 5138688 "Proc Chain Handle Purchase Ord" implements "IProc Chain Handle
     var
         SalesReceivablesSetup: Record "Sales & Receivables Setup";
         PurchasesPayablesSetup: Record "Purchases & Payables Setup";
+        NoItemVariantsFoundErr: Label 'No item variants found for item %1 with filters: %2', Comment = '%1 = Item No., %2 = Filters';
 }

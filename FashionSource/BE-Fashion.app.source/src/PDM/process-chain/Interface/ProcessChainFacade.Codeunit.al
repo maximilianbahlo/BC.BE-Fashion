@@ -2,13 +2,15 @@ namespace BeTerna.PDM.ProcessChain.Interface;
 using Microsoft.Inventory.Item;
 using Microsoft.Purchases.Document;
 using BeTerna.PDM.ProcessChain.Document;
+using BeTerna.PDM.ProcessChain.Setup;
 
 codeunit 5232629 "Process Chain Facade"
 {
     Access = Public;
     InherentPermissions = X;
     Permissions =
-        tabledata "Process Chain Hdr" = r;
+        tabledata "Process Chain Hdr" = r,
+        tabledata "Process Chain Setup" = r;
 
     var
         ProcessChainItem: Codeunit "Process Chain Item";
@@ -62,6 +64,14 @@ codeunit 5232629 "Process Chain Facade"
     begin
         IProcessChains := GetImplementationBySourceType(ProcessChainHdr."Source Type");
         IProcessChains.SetItemNoForProcessChainLn(ProcessChainHdr, ProcessChainLn);
+    end;
+
+    procedure IsSameProcessChainForItemAndPO(): Boolean
+    var
+        ProcessChainSetup: Record "Process Chain Setup";
+    begin
+        ProcessChainSetup.Get();
+        exit(ProcessChainSetup."Show PO Proc. Chain on Item");
     end;
 
     local procedure GetImplementation(SourceRecord: Variant): Interface "I Process Chain"

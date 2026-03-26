@@ -2,6 +2,7 @@ namespace BeTerna.PDM.ProcessChain.Interface;
 using Microsoft.Purchases.Document;
 using System.Utilities;
 using BeTerna.PDM.ProcessChain.Document;
+using BeTerna.PDM.ProcessChain.Setup;
 using Microsoft.Utilities;
 
 codeunit 5407551 "Process Chain Purchase" implements "I Process Chain"
@@ -10,12 +11,15 @@ codeunit 5407551 "Process Chain Purchase" implements "I Process Chain"
     Permissions =
         tabledata "Process Chain Hdr" = ri,
         tabledata "Purchase Header" = r,
-        tabledata "Purchase Line" = r;
+        tabledata "Purchase Line" = r,
+        tabledata "Process Chain Setup" = r;
 
     procedure CreateProcessChain(SourceRecord: Variant; Confirm: Boolean; OnlyIfNotExists: Boolean; OpenPage: Boolean)
     var
         ProcessChainHdr: Record "Process Chain Hdr";
         PurchaseHeader: Record "Purchase Header";
+        PurchaseLine: Record "Purchase Line";
+        ProcessChainFacade: Codeunit "Process Chain Facade";
         ConfirmManagement: Codeunit "Confirm Management";
         ConfirmLbl: Label 'Create Process Chain for Purch. Order %1. Continue?', Comment = '%1 = Document No.';
     begin
@@ -40,6 +44,17 @@ codeunit 5407551 "Process Chain Purchase" implements "I Process Chain"
                 ProcessChainHdr."Source No." := PurchaseHeader."No.";
                 ProcessChainHdr."Source Line No." := 0;
                 ProcessChainHdr."Description" := CopyStr(PurchaseHeader."Buy-from Vendor Name", 1, MaxStrLen((ProcessChainHdr.Description)));
+
+                // Set Item No. from first Purchase Line with Type = Item if enabled in Setup
+                if ProcessChainFacade.IsSameProcessChainForItemAndPO() then begin
+                    PurchaseLine.Reset();
+                    PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+                    PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+                    PurchaseLine.SetRange(Type, PurchaseLine.Type::Item);
+                    if PurchaseLine.FindFirst() then
+                        ProcessChainHdr."Item No." := PurchaseLine."No.";
+                end;
+
                 ProcessChainHdr.Insert(true);
             end;
 

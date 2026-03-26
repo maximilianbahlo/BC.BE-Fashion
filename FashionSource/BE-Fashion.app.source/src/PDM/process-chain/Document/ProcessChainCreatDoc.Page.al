@@ -113,12 +113,14 @@ page 5407734 "Process Chain Creat Doc"
                 Caption = 'Create Document';
                 ToolTip = 'Create Document';
                 Image = NewDocument;
+                Visible = not HasTargetDocument;
 
                 trigger OnAction()
                 var
                     PCTargetDocumentMgt: Codeunit "Proc Chain Target Document Mgt";
                 begin
                     PCTargetDocumentMgt.HandleTargetDocumentForProcessChain(Rec, true, true);
+                    CurrPage.Update(false);
                 end;
             }
         }
@@ -129,6 +131,7 @@ page 5407734 "Process Chain Creat Doc"
                 Caption = 'Show Document';
                 ToolTip = 'Show Document';
                 Image = View;
+                Visible = HasTargetDocument;
 
                 trigger OnAction()
                 var
@@ -138,11 +141,26 @@ page 5407734 "Process Chain Creat Doc"
                 end;
             }
         }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(CreateDocument_Promoted; "&Create Document")
+                {
+                }
+                actionref(ShowDocument_Promoted; "&Show Document")
+                {
+                }
+            }
+        }
     }
     var
         FashionSetup: Record "BET FN Fashion Setup";
         UseAssignedColours: Boolean;
         IsItemNoEditable: Boolean;
+        HasTargetDocument: Boolean;
 
     trigger OnOpenPage()
     var
@@ -158,10 +176,14 @@ page 5407734 "Process Chain Creat Doc"
     var
         ProcessChainHdr: Record "Process Chain Hdr";
     begin
-        CurrPage.Editable := (Rec.Status = Rec.Status::Open) and (Rec."Target No." = '');
+        // Page is editable as long as no target document has been created yet
+        // Status check will be performed when creating the document
+        CurrPage.Editable := (Rec."Target No." = '');
 
         IsItemNoEditable := false;
         if ProcessChainHdr.Get(Rec."Document No.") then
-            IsItemNoEditable := ProcessChainHdr."Source Type" = Database::"Purchase Header"
+            IsItemNoEditable := ProcessChainHdr."Source Type" = Database::"Purchase Header";
+
+        HasTargetDocument := Rec."Target No." <> '';
     end;
 }

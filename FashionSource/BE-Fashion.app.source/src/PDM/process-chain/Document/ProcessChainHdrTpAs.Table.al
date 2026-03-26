@@ -1,5 +1,6 @@
 namespace BeTerna.PDM.ProcessChain.Document;
 using BeTerna.PDM.ProcessChain.Template;
+using BeTerna.PDM.ProcessChain.Setup;
 
 table 5138716 "Process Chain Hdr Tp As"
 {
@@ -26,6 +27,17 @@ table 5138716 "Process Chain Hdr Tp As"
             Caption = 'Template Code';
             ToolTip = 'Template Code';
             TableRelation = "Process Chain Templ Hdr";
+
+            trigger OnValidate()
+            var
+                ProcessChainLnMgt: Codeunit "Process Chain Ln Mgt";
+            begin
+                // Check for duplicate template codes in the same process chain
+                ProcessChainLnMgt.CheckDuplicateTemplateCode(Rec);
+
+                // Handle template code change (checks auto-apply and UI change internally)
+                ProcessChainLnMgt.HandleTemplateCodeChange(Rec, xRec, CurrFieldNo);
+            end;
         }
         field(4; "Template Description"; Text[53])
         {
@@ -54,6 +66,13 @@ table 5138716 "Process Chain Hdr Tp As"
     begin
         if Sequence = 0 then
             Sequence := Round("Line No." / 1000, 1);
+    end;
+
+    trigger OnDelete()
+    var
+        ProcessChainLnMgt: Codeunit "Process Chain Ln Mgt";
+    begin
+        ProcessChainLnMgt.RemoveLinesForTemplateAssignment(Rec);
     end;
 
 }

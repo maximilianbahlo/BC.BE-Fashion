@@ -11,7 +11,7 @@ pageextension 5079291 "BET FN Proc Chain PDM Setup Ex" extends "BET FN PDM Setup
                 TableRelation = "No. Series";
                 trigger OnValidate()
                 begin
-                    SetDocumentNosForProcessChainSetup(ProcessChainSetup."Process Chain Document Nos");
+                    SetValuesFromProcessChainSetup(ProcessChainSetup.FieldNo("Process Chain Document Nos"), ProcessChainSetup."Process Chain Document Nos");
                 end;
             }
         }
@@ -19,7 +19,7 @@ pageextension 5079291 "BET FN Proc Chain PDM Setup Ex" extends "BET FN PDM Setup
     }
     trigger OnOpenPage()
     begin
-        ProcessChainSetup."Process Chain Document Nos" := GetDocumentNosForProcessChainSetup()
+        ProcessChainSetup."Process Chain Document Nos" := GetValuesFromProcessChainSetup(ProcessChainSetup.FieldNo("Process Chain Document Nos"));
     end;
 
     var

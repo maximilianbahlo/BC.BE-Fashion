@@ -80,6 +80,13 @@ table 5079447 "Process Chain Hdr"
             Editable = false;
             ToolTip = 'Specifies the Source Line No.';
         }
+        field(34; "Item No."; Code[20])
+        {
+            Caption = 'Item No.';
+            Editable = false;
+            ToolTip = 'Specifies the Item No.';
+            TableRelation = Item;
+        }
         field(50; "Date Calculation Direction"; Option)
         {
             OptionMembers = "Forward","Backward";

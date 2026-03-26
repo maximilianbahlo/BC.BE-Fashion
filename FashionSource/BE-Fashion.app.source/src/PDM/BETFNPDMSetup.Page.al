@@ -88,6 +88,35 @@ page 5138670 "BET FN PDM Setup"
                 {
                 }
             }
+            group("Process Chain")
+            {
+                Caption = 'Process Chain';
+
+                field("Show PO Proc. Chain on Item"; ShowPOProcChainOnItem)
+                {
+                    Caption = 'Show Purchase Order Process Chains on Item';
+                    ToolTip = 'Specifies whether process chains from purchase orders should also be displayed on the item card. When enabled, the Item No. field is populated on process chain headers to enable filtering by item.';
+
+                    trigger OnValidate()
+                    var
+                        BETFNProcessChainSetup: Record "Process Chain Setup";
+                    begin
+                        SetValuesFromProcessChainSetup(BETFNProcessChainSetup.FieldNo("Show PO Proc. Chain on Item"), ShowPOProcChainOnItem);
+                    end;
+                }
+                field("Auto Apply Template"; AutoApplyTemplate)
+                {
+                    Caption = 'Automatically Apply Template on Assignment';
+                    ToolTip = 'Specifies whether template lines should be automatically applied when a template is assigned to a process chain header. When enabled, the template lines are immediately created without requiring the Get Templates action.';
+
+                    trigger OnValidate()
+                    var
+                        BETFNProcessChainSetup: Record "Process Chain Setup";
+                    begin
+                        SetValuesFromProcessChainSetup(BETFNProcessChainSetup.FieldNo("Auto Apply Template"), AutoApplyTemplate);
+                    end;
+                }
+            }
             group(Path)
             {
                 Caption = 'Path';
@@ -125,25 +154,106 @@ page 5138670 "BET FN PDM Setup"
         end;
     end;
 
-    procedure SetDocumentNosForProcessChainSetup(DocumentNos: Code[20])
+    trigger OnAfterGetCurrRecord()
     var
         BETFNProcessChainSetup: Record "Process Chain Setup";
+    begin
+        ShowPOProcChainOnItem := GetValuesFromProcessChainSetup(BETFNProcessChainSetup.FieldNo("Show PO Proc. Chain on Item"));
+        AutoApplyTemplate := GetValuesFromProcessChainSetup(BETFNProcessChainSetup.FieldNo("Auto Apply Template"));
+    end;
+
+    var
+        ShowPOProcChainOnItem: Boolean;
+        AutoApplyTemplate: Boolean;
+
+    procedure SetValuesFromProcessChainSetup(ProcessChainSetupFieldNo: Integer; ValueVariant: Variant)
+    var
+        BETFNProcessChainSetup: Record "Process Chain Setup";
+        RecRef: RecordRef;
+        FieldRef: FieldRef;
     begin
         if not BETFNProcessChainSetup.Get() then begin
             BETFNProcessChainSetup.Init();
             BETFNProcessChainSetup.Insert();
         end;
-        BETFNProcessChainSetup."Process Chain Document Nos" := DocumentNos;
-        BETFNProcessChainSetup.Modify();
-
+        RecRef.GetTable(BETFNProcessChainSetup);
+        FieldRef := RecRef.Field(ProcessChainSetupFieldNo);
+        FieldRef.Value := ValueVariant;
+        RecRef.Modify()
     end;
 
+    procedure GetValuesFromProcessChainSetup(ProcessChainSetupFieldNo: Integer): Variant
+    var
+        ProcessChainSetup: Record "Process Chain Setup";
+        RecRef: RecordRef;
+        FieldRef: FieldRef;
+    begin
+        if not ProcessChainSetup.Get() then
+            exit('');
+        RecRef.GetTable(ProcessChainSetup);
+        FieldRef := RecRef.Field(ProcessChainSetupFieldNo);
+        exit(FieldRef.Value);
+    end;
+
+    procedure SetShowPOProcChainOnItemForProcessChainSetup(ShowPOProcChain: Boolean)
+    var
+        BETFNProcessChainSetup: Record "Process Chain Setup";
+        RecRef: RecordRef;
+        FieldRef: FieldRef;
+    begin
+        if not BETFNProcessChainSetup.Get() then begin
+            BETFNProcessChainSetup.Init();
+            BETFNProcessChainSetup.Insert();
+        end;
+        RecRef.GetTable(BETFNProcessChainSetup);
+        FieldRef := RecRef.Field(20); // Show PO Proc. Chain on Item
+        FieldRef.Value := ShowPOProcChain;
+        RecRef.SetTable(BETFNProcessChainSetup);
+        BETFNProcessChainSetup.Modify();
+    end;
+
+    procedure GetShowPOProcChainOnItemForProcessChainSetup(): Boolean
+    var
+        BETFNProcessChainSetup: Record "Process Chain Setup";
+        RecRef: RecordRef;
+        FieldRef: FieldRef;
+    begin
+        if not BETFNProcessChainSetup.Get() then
+            exit(false);
+        RecRef.GetTable(BETFNProcessChainSetup);
+        FieldRef := RecRef.Field(20); // Show PO Proc. Chain on Item
+        exit(FieldRef.Value);
+    end;
+
+    [Obsolete('#0815 Pending removal - Procedure Changed', '27.5')]
+    procedure SetDocumentNosForProcessChainSetup(DocumentNos: Code[20])
+    var
+        BETFNProcessChainSetup: Record "Process Chain Setup";
+        RecRef: RecordRef;
+        FieldRef: FieldRef;
+    begin
+        if not BETFNProcessChainSetup.Get() then begin
+            BETFNProcessChainSetup.Init();
+            BETFNProcessChainSetup.Insert();
+        end;
+        RecRef.GetTable(BETFNProcessChainSetup);
+        FieldRef := RecRef.Field(10); // Process Chain Document Nos
+        FieldRef.Value := DocumentNos;
+        RecRef.SetTable(BETFNProcessChainSetup);
+        BETFNProcessChainSetup.Modify();
+    end;
+
+    [Obsolete('#0815 Pending removal - Procedure Changed', '27.5')]
     procedure GetDocumentNosForProcessChainSetup(): Code[20]
     var
         BETFNProcessChainSetup: Record "Process Chain Setup";
+        RecRef: RecordRef;
+        FieldRef: FieldRef;
     begin
         if not BETFNProcessChainSetup.Get() then
             exit('');
-        exit(BETFNProcessChainSetup."Process Chain Document Nos");
+        RecRef.GetTable(BETFNProcessChainSetup);
+        FieldRef := RecRef.Field(10); // Process Chain Document Nos
+        exit(FieldRef.Value);
     end;
 }

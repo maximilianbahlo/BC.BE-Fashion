@@ -1,5 +1,6 @@
 namespace BeTerna.PDM.ProcessChain.Interface;
 using BeTerna.pdm.ProcessChain.Document;
+using BeTerna.PDM.ProcessChain.Setup;
 using System.Utilities;
 using Microsoft.Inventory.Item;
 
@@ -10,12 +11,14 @@ codeunit 5407542 "Process Chain Item" implements "I Process Chain"
         tabledata Item = r,
         tabledata "Process Chain Hdr" = rim,
         tabledata "Process Chain Hdr Tp As" = ri,
-        tabledata "Process Chain Ln" = ri;
+        tabledata "Process Chain Ln" = ri,
+        tabledata "Process Chain Setup" = r;
 
     procedure CreateProcessChain(SourceRecord: Variant; Confirm: Boolean; OnlyIfNotExists: Boolean; OpenPage: Boolean)
     var
         ProcessChainHdr: Record "Process Chain Hdr";
         Item: Record Item;
+        ProcessChainFacade: Codeunit "Process Chain Facade";
         ConfirmManagement: Codeunit "Confirm Management";
         ConfirmLbl: Label 'Create Process Chain for Item %1. Continue?', Comment = '%1 = Item No. 2';
     begin
@@ -45,6 +48,10 @@ codeunit 5407542 "Process Chain Item" implements "I Process Chain"
         ProcessChainHdr."Source Subtype" := 0;
         ProcessChainHdr."Source Line No." := 0;
         ProcessChainHdr."Description" := CopyStr(Item.Description, 1, MaxStrLen((ProcessChainHdr.Description)));
+
+        if ProcessChainFacade.IsSameProcessChainForItemAndPO() then
+            ProcessChainHdr."Item No." := Item."No.";
+
         ProcessChainHdr.Insert(true);
         if OpenPage then
             OpenProcessChainList(Item);
@@ -54,15 +61,24 @@ codeunit 5407542 "Process Chain Item" implements "I Process Chain"
     var
         ProcessChainHdr: Record "Process Chain Hdr";
         Item: Record Item;
+        ProcessChainFacade: Codeunit "Process Chain Facade";
     begin
         SetItem(Item, SourceRecord);
 
         ProcessChainHdr.Reset();
         ProcessChainHdr.SetCurrentKey("Source No.", "Source Subtype", "Source Line No.", "Source Type");
-        ProcessChainHdr.SetRange("Source Type", Database::Item);
-        ProcessChainHdr.SetRange("Source No.", Item."No.");
-        ProcessChainHdr.SetRange("Source Subtype", 0);
-        ProcessChainHdr.SetRange("Source Line No.", 0);
+
+        if ProcessChainFacade.IsSameProcessChainForItemAndPO() then
+            // Filter by Item No. to include Process Chains from Purchase Orders
+            ProcessChainHdr.SetRange("Item No.", Item."No.")
+        else begin
+            // Filter by Source Type and Source No. (Item only)
+            ProcessChainHdr.SetRange("Source Type", Database::Item);
+            ProcessChainHdr.SetRange("Source No.", Item."No.");
+            ProcessChainHdr.SetRange("Source Subtype", 0);
+            ProcessChainHdr.SetRange("Source Line No.", 0);
+        end;
+
         Page.Run(Page::"Process Chain Hdr List", ProcessChainHdr);
     end;
 
@@ -127,15 +143,23 @@ codeunit 5407542 "Process Chain Item" implements "I Process Chain"
     var
         ProcessChainHdr: Record "Process Chain Hdr";
         Item: Record Item;
+        ProcessChainFacade: Codeunit "Process Chain Facade";
     begin
         SetItem(Item, SourceRecord);
 
         ProcessChainHdr.Reset();
         ProcessChainHdr.SetCurrentKey("Source No.", "Source Subtype", "Source Line No.", "Source Type");
-        ProcessChainHdr.SetRange("Source Type", Database::Item);
-        ProcessChainHdr.SetRange("Source No.", Item."No.");
-        ProcessChainHdr.SetRange("Source Subtype", 0);
-        ProcessChainHdr.SetRange("Source Line No.", 0);
+
+        if ProcessChainFacade.IsSameProcessChainForItemAndPO() then
+            // Filter by Item No. to include Process Chains from Purchase Orders
+            ProcessChainHdr.SetRange("Item No.", Item."No.")
+        else begin
+            // Filter by Source Type and Source No. (Item only)
+            ProcessChainHdr.SetRange("Source Type", Database::Item);
+            ProcessChainHdr.SetRange("Source No.", Item."No.");
+            ProcessChainHdr.SetRange("Source Subtype", 0);
+            ProcessChainHdr.SetRange("Source Line No.", 0);
+        end;
         exit(not ProcessChainHdr.IsEmpty());
     end;
 
