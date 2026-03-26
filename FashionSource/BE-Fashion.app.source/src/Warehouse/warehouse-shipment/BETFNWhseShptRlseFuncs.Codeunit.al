@@ -208,7 +208,7 @@ codeunit 5138677 "BET FN Whse Shpt Rlse Funcs"
     var
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         ConfirmManagement: Codeunit "Confirm Management";
-        WhseShipmentRelease_LC: Codeunit "Whse.-Shipment Release";
+        BETFNWhseShipBatch: Codeunit "BET FN Whse. Ship Batch";
         ReleaseWhseShipmentLbl: Label 'Release Whs. Shipment';
         ReleaseWhseShipmentsInBatchQst: Label 'Would you like to release %1 whs. shipments in batch?', Comment = '%1';
     begin
@@ -216,17 +216,18 @@ codeunit 5138677 "BET FN Whse Shpt Rlse Funcs"
         if AskConfirm_P then
             if not ConfirmManagement.GetResponse(StrSubstNo(ReleaseWhseShipmentsInBatchQst, WarehouseShipmentHeader_PT.Count()), false) then
                 exit;
-
-        WarehouseShipmentHeader_PT.FindSet(true);
+        Clear(BETFNWhseShipBatch);
+        WarehouseShipmentHeader_PT.FindSet(false);
         DialogMgt_LC.OpenDialog(WarehouseShipmentHeader_PT.Count(), ReleaseWhseShipmentLbl);
         repeat
             DialogMgt_LC.UpdateDialog(1);
-            Clear(WhseShipmentRelease_LC);
-            WhseShipmentRelease_LC.SetSuppressCommit(true);
-            WhseShipmentRelease_LC.Release(WarehouseShipmentHeader_PT);
-            Commit();
+            BETFNWhseShipBatch.SetWarehouseShipmentHeader(WarehouseShipmentHeader_PT);
+            if not BETFNWhseShipBatch.Run() then
+                BETFNWhseShipBatch.CreateErrorList(WarehouseShipmentHeader_PT."No.", GetLastErrorText());
         until WarehouseShipmentHeader_PT.Next() = 0;
         DialogMgt_LC.CloseDialog();
+
+        BETFNWhseShipBatch.BuildBatchReleaseErrorsMessage();
     end;
 
     /// <summary>

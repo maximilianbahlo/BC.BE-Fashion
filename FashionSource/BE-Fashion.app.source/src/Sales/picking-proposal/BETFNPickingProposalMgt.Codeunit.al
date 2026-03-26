@@ -2599,15 +2599,20 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
     internal procedure ReleaseCreatedWarehouseShipments(BETFNPickingProposalHeader: Record "BET FN Picking Proposal Header")
     var
         WarehouseShipmentHeader: Record "Warehouse Shipment Header";
-        WhseShipmentRelease: Codeunit "Whse.-Shipment Release";
+        BETFNWhseShipBatch: Codeunit "BET FN Whse. Ship Batch";
     begin
+        Clear(BETFNWhseShipBatch);
         WarehouseShipmentHeader.Reset();
         WarehouseShipmentHeader.SetRange("BET FN Allocation Document No", BETFNPickingProposalHeader."No.");
         WarehouseShipmentHeader.SetRange(Status, WarehouseShipmentHeader.Status::Open);
-        if WarehouseShipmentHeader.FindSet() then
+        Commit(); // We have to commit the previous transactions before releasing the shipments, by using Codeunit.Run
+        if WarehouseShipmentHeader.FindSet(false) then
             repeat
-                WhseShipmentRelease.Release(WarehouseShipmentHeader);
+                BETFNWhseShipBatch.SetWarehouseShipmentHeader(WarehouseShipmentHeader);
+                if not BETFNWhseShipBatch.Run() then
+                    BETFNWhseShipBatch.CreateErrorList(WarehouseShipmentHeader."No.", GetLastErrorText());
             until WarehouseShipmentHeader.Next() = 0;
+        BETFNWhseShipBatch.BuildBatchReleaseErrorsMessage();
     end;
 
     [IntegrationEvent(false, false)]
