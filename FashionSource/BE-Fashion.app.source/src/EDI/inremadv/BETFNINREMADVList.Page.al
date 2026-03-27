@@ -14,7 +14,7 @@ page 5232594 "BET FN IN REMADV List"
     ModifyAllowed = false;
     PageType = List;
     SourceTable = "BET FN IN REMADV Header";
-    UsageCategory = Lists;
+    UsageCategory = None;
     Extensible = true;
     ObsoleteState = Pending;
     ObsoleteReason = '#37394 Pending - IN REMADV message will be ommited from the system';

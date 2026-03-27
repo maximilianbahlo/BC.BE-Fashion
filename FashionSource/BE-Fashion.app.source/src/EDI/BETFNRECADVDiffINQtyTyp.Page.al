@@ -6,7 +6,7 @@ page 5232665 "BET FN RECADV Diff IN Qty Typ"
 {
 
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     PageType = List;
     SourceTable = "BET FN RECADV Diff IN Qty Typ";
     Caption = 'RECADV Differences in Quantites Types';

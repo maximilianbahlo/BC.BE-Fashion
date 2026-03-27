@@ -7,7 +7,7 @@ page 5407611 "BET FN Standard Unit Costs"
     Caption = 'Standard Unit Costs';
     PageType = List;
     SourceTable = "BET FN Standard Unit Cost";
-    UsageCategory = Documents;
+    UsageCategory = None;
     DelayedInsert = true;
     Extensible = true;
     ObsoleteState = Pending;

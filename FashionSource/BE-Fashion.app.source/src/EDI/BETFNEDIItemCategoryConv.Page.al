@@ -9,7 +9,7 @@ page 5079443 "BET FN EDI Item Category Conv"
     Caption = 'EDI Item Category Conversion';
     PageType = List;
     SourceTable = "BET FN EDI Item Category Conv";
-    UsageCategory = Lists;
+    UsageCategory = None;
     ObsoleteState = Pending;
     ObsoleteReason = '#32422 replaced by page 5407629';
     ObsoleteTag = '25.0';

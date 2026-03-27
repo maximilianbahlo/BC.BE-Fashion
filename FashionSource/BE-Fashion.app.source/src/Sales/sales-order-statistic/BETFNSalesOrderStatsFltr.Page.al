@@ -9,7 +9,7 @@ page 5232540 "BET FN Sales Order Stats Fltr"
     Caption = 'Order Statistic Filter';
     PageType = Card;
     SourceTable = "BET FN Sales Order Statistic";
-    UsageCategory = ReportsAndAnalysis;
+    UsageCategory = None;
     Extensible = true;
     Permissions = tabledata "BET FN Agent" = r,
                       tabledata "BET FN Brand" = r,

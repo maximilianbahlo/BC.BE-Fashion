@@ -5,7 +5,7 @@
 page 5138688 "BET FN Model Procedure Cal"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'Model Procedur Calender';
     Editable = false;
     PageType = List;

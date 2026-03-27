@@ -6,7 +6,7 @@
 page 5079331 "BET FN Sales Line Matrix"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = None;
     Caption = 'Sales Line Matrix';
     DataCaptionFields = "Document Type", "Document No.";
     PageType = Worksheet;

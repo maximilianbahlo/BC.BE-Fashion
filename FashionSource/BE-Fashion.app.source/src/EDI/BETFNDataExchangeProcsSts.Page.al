@@ -5,7 +5,7 @@
 page 5232555 "BET FN Data Exchange Procs Sts"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'Data Exchange Proc. Status';
     DeleteAllowed = false;
     InsertAllowed = false;

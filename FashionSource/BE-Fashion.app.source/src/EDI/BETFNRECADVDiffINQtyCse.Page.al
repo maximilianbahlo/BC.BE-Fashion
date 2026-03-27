@@ -6,7 +6,7 @@ page 5232666 "BET FN RECADV Diff IN Qty Cse"
 {
 
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     PageType = List;
     SourceTable = "BET FN RECADV Diff IN Qty Cse";
     Extensible = true;

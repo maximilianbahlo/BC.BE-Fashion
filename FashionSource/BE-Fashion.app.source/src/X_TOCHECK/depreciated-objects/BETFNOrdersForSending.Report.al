@@ -5,7 +5,7 @@
 report 5079454 "BET FN Orders For Sending"
 {
     ApplicationArea = All;
-    UsageCategory = ReportsAndAnalysis;
+    UsageCategory = None;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/Ordersforsending.rdlc';
     Caption = 'Orders to send';

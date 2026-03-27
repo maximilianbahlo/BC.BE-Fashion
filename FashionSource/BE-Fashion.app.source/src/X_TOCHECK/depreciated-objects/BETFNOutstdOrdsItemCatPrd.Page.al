@@ -9,7 +9,7 @@ page 5079413 "BET FN Outstd Ords ItemCat Prd"
     PageType = Card;
     SaveValues = true;
     SourceTable = "Item Category";
-    UsageCategory = ReportsAndAnalysis;
+    UsageCategory = None;
     ObsoleteState = Pending;
     ObsoleteReason = 'This page is no longer used.';
     ObsoleteTag = '25.3';

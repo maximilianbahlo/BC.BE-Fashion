@@ -5,7 +5,7 @@
 page 5232663 "BET FN OUT RECADV List"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     PageType = List;
     SourceTable = "BET FN OUT RECADV Header";
     Extensible = true;

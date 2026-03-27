@@ -10,7 +10,7 @@ page 5079319 "BET FN Sales Orders By Date"
     SaveValues = true;
     SourceTable = Customer;
     SourceTableView = sorting("No.");
-    UsageCategory = ReportsAndAnalysis;
+    UsageCategory = None;
     ObsoleteState = Pending;
     ObsoleteReason = 'This page is no longer used.';
     ObsoleteTag = '25.3';
