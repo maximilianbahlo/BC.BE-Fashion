@@ -223,9 +223,9 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
     procedure RegisterWhsePhysInvt(var MDEProcess_PT: Record "BET FN MDE Process"; var MDEProcess2_PT: Record "BET FN MDE Process"): Boolean
     var
         Bin_LT: Record Bin;
-        BinContent_LT: Record "Bin Content";
         TempInventoryBuffer_LTT: Record "Inventory Buffer" temporary;
         ConfirmManagement: Codeunit "Confirm Management";
+        WhseGoodDataMgt: Codeunit "BET FN Whse Good Data Mgt";
         BETFNGetBinContentsForPhysInventory_LQ: Query "BET FN GetBinCtntForPhysInvt";
         ItemMissed_L: Boolean;
         Quantity_L: Decimal;
@@ -291,22 +291,16 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         if TempInventoryBuffer_LTT.FindSet() then
             repeat
                 CreateAndRegPhysInvtMDE(TempInventoryBuffer_LTT, WorkDate(), TempInventoryBuffer_LTT.Quantity, Quantity_L, '', true);
-            until TempInventoryBuffer_LTT.Next() = 0;
+            until TempInventoryBuffer_LTT.Next() = 0
+        else begin
+            // if there is nothing to register (no inventory buffer entries), we still want to mark the bin as inventoried
+            // set phys. inventory time stamps (Inventurkennzeichnung setzen)
+            Clear(WhseGoodDataMgt);
+            WhseGoodDataMgt.SetInventoryDataOnBin(CopyStr(MDEProcess_PT."Location Code", 1, 10), MDEProcess_PT."Bin Code", WorkDate(), Time(), BETFNHelpersGeneral.ReturnUserId());
 
-        // set phys. inventory time stamps (Inventurkennzeichnung setzen)
-        Bin_LT.ReadIsolation := Bin_LT.ReadIsolation::UpdLock;
-        Bin_LT.Get(MDEProcess_PT."Location Code", MDEProcess_PT."Bin Code");
-        Bin_LT."BET FN Last Physical Invt Date" := WorkDate();
-        Bin_LT."BET FN Last Physical Invt Time" := Time();
-        Bin_LT."BET FN Last Physical Invt User" := BETFNHelpersGeneral.ReturnUserId();
-        Bin_LT.Modify();
-
-        BinContent_LT.Reset();
-        BinContent_LT.SetRange("Location Code", Bin_LT."Location Code");
-        BinContent_LT.SetRange("Bin Code", Bin_LT.Code);
-        BinContent_LT.ModifyAll("BET FN Last Physical Invt Date", Bin_LT."BET FN Last Physical Invt Date");
-        BinContent_LT.ModifyAll("BET FN Last Physical Invt Time", Bin_LT."BET FN Last Physical Invt Time");
-        BinContent_LT.ModifyAll("BET FN Last Physical Invt User", Bin_LT."BET FN Last Physical Invt User");
+            Bin_LT.Get(MDEProcess_PT."Location Code", MDEProcess_PT."Bin Code");
+            WhseGoodDataMgt.SetInventoryDataOnBinContent(CopyStr(MDEProcess_PT."Location Code", 1, 10), MDEProcess_PT."Bin Code", '', '', Bin_LT."BET FN Last Physical Invt Date", Bin_LT."BET FN Last Physical Invt Time", Bin_LT."BET FN Last Physical Invt User");
+        end;
 
         // reset data entry page (Erfassungsmaske zurücksetzen)
         MDEProcess2_PT.Reset();

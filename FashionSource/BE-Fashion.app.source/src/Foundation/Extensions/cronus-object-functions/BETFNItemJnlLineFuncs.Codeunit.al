@@ -569,11 +569,14 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
     begin
+        FashionSetup_LT.Get();
         // Get() Gen. Bus. Posting Group from Fashion Setup
-        if ItemJnlLine_PT."Entry Type" in [ItemJnlLine_PT."Entry Type"::Transfer] then begin
-            FashionSetup_LT.Get();
+        if ItemJnlLine_PT."Entry Type" in [ItemJnlLine_PT."Entry Type"::Transfer] then
             ItemJnlLine_PT."Gen. Bus. Posting Group" := FashionSetup_LT."Gen. Bus. Posting Group Tr.";
-        end;
+
+        if (ItemJnlLine_PT."Phys. Inventory" or ItemJnlLine_PT."Warehouse Adjustment") and (ItemJnlLine_PT."Gen. Bus. Posting Group" = '') then
+            if FashionSetup_LT."Gen. Bus. Posting Gr. P. Inv." <> '' then
+                ItemJnlLine_PT."Gen. Bus. Posting Group" := FashionSetup_LT."Gen. Bus. Posting Gr. P. Inv.";
     end;
 
     /// <summary>

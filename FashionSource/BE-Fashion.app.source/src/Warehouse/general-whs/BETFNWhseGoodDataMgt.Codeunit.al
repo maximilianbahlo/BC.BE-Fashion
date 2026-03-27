@@ -138,10 +138,11 @@ codeunit 5232650 "BET FN Whse Good Data Mgt"
             Error(BinAlreadyExistsErr, Bin_PT.Code);
     end;
 
-    procedure SetInventoryDataOnBin(LocationCode_P: Code[10]; BinCode_P: Code[20]; InventoryDate_P: Date; InventoryTime_P: Time; InventoryUser_P: Text[30])
+    procedure SetInventoryDataOnBin(LocationCode_P: Code[10]; BinCode_P: Code[20]; InventoryDate_P: Date; InventoryTime_P: Time; InventoryUser_P: Text[50])
     var
         Bin_LT: Record Bin;
     begin
+        Bin_LT.ReadIsolation(IsolationLevel::UpdLock);
         if not Bin_LT.Get(LocationCode_P, BinCode_P) then
             exit;
 
@@ -289,22 +290,21 @@ codeunit 5232650 "BET FN Whse Good Data Mgt"
         end;
     end;
 
-    procedure SetInventoryDataOnBinContent(LocationCode_P: Code[10]; BinCode_P: Code[20]; ItemNo_P: Code[20]; VariantCode_P: Code[10]; InventoryDate_P: Date; InventoryTime_P: Time; InventoryUser_P: Text[30])
+    procedure SetInventoryDataOnBinContent(LocationCode_P: Code[10]; BinCode_P: Code[20]; ItemNo_P: Code[20]; VariantCode_P: Code[10]; InventoryDate_P: Date; InventoryTime_P: Time; InventoryUser_P: Text[50])
     var
         BinContent_LT: Record "Bin Content";
     begin
+        BinContent_LT.ReadIsolation(IsolationLevel::UpdLock);
         BinContent_LT.Reset();
         BinContent_LT.SetRange("Location Code", LocationCode_P);
         BinContent_LT.SetRange("Bin Code", BinCode_P);
-        BinContent_LT.SetRange("Item No.", ItemNo_P);
-        BinContent_LT.SetRange("Variant Code", VariantCode_P);
-        if BinContent_LT.FindSet(true) then
-            repeat
-                BinContent_LT.Validate("BET FN Last Physical Invt Date", InventoryDate_P);
-                BinContent_LT.Validate("BET FN Last Physical Invt Time", InventoryTime_P);
-                BinContent_LT.Validate("BET FN Last Physical Invt User", InventoryUser_P);
-                BinContent_LT.Modify();
-            until BinContent_LT.Next() = 0;
+        BinContent_LT.SetFilter("Item No.", ItemNo_P); // SetFilter is used intentionally as items may not be filtered
+        BinContent_LT.SetFilter("Variant Code", VariantCode_P); // SetFilter is used intentionally as variants may not be filtered
+        if not BinContent_LT.IsEmpty then begin
+            BinContent_LT.ModifyAll("BET FN Last Physical Invt Date", InventoryDate_P);
+            BinContent_LT.ModifyAll("BET FN Last Physical Invt Time", InventoryTime_P);
+            BinContent_LT.ModifyAll("BET FN Last Physical Invt User", InventoryUser_P);
+        end;
     end;
 
     procedure LookUpItemNoWhseJnlLine(var WarehouseJournalLine_PT: Record "Warehouse Journal Line")
@@ -574,6 +574,24 @@ codeunit 5232650 "BET FN Whse Good Data Mgt"
                     Clear(WhseJnlRegisterBatch_LC);
                     WhseJnlRegisterBatch_LC.Run(WarehouseJournalLine_LT);
                 end;
+    end;
+
+    internal procedure SetInventoryDataFromRegisteredWhseJnlLine(var WarehouseJournalLine: Record "Warehouse Journal Line")
+    var
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
+        RegisteredDate: Date;
+        RegisteredTime: Time;
+        RegisteredUser: Text[50];
+    begin
+        if not WarehouseJournalLine."Phys. Inventory" then
+            exit;
+
+        RegisteredDate := WarehouseJournalLine."Registering Date";
+        RegisteredTime := Time();
+        RegisteredUser := BETFNHelpersGeneral.ReturnUserId();
+
+        SetInventoryDataOnBin(WarehouseJournalLine."Location Code", WarehouseJournalLine."Bin Code", RegisteredDate, RegisteredTime, RegisteredUser);
+        SetInventoryDataOnBinContent(WarehouseJournalLine."Location Code", WarehouseJournalLine."Bin Code", WarehouseJournalLine."Item No.", WarehouseJournalLine."Variant Code", RegisteredDate, RegisteredTime, RegisteredUser);
     end;
 
 }
