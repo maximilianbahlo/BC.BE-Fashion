@@ -1720,7 +1720,6 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
 
         INSLSRPTStatisticEntry_PT.Init();
         INSLSRPTStatisticEntry_PT."Entry No." := NextEntryNo_P;
-        NextEntryNo_P := NextEntryNo_P + 1;
 
         INSLSRPTStatisticEntry_PT."Statistic Only" := INSLSRPTHeader_LT."SLSRPT Proccesing Type" = INSLSRPTHeader_LT."SLSRPT Proccesing Type"::"Statistic only";
         INSLSRPTStatisticEntry_PT."Posting Date" := INSLSRPTLine_PT."Posting Date (int.)";
@@ -1781,16 +1780,10 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
 
     procedure InsertStatisticEntry(var INSLSRPTStatisticEntry_PT: Record "BET FN IN SLSRPT Statistic Ent")
     var
-        INSLSRPTStatisticEntry_LT: Record "BET FN IN SLSRPT Statistic Ent";
+        SequenceNoMgt: Codeunit "Sequence No. Mgt.";
     begin
-        if INSLSRPTStatisticEntry_PT."Entry No." = 0 then begin
-            INSLSRPTStatisticEntry_LT.ReadIsolation := INSLSRPTStatisticEntry_LT.ReadIsolation::UpdLock;
-
-            if INSLSRPTStatisticEntry_LT.FindLast() then
-                INSLSRPTStatisticEntry_PT."Entry No." := INSLSRPTStatisticEntry_LT."Entry No." + 1
-            else
-                INSLSRPTStatisticEntry_PT."Entry No." := 1;
-        end;
+        if INSLSRPTStatisticEntry_PT."Entry No." = 0 then
+            INSLSRPTStatisticEntry_PT."Entry No." := SequenceNoMgt.GetNextSeqNo(Database::"BET FN IN SLSRPT Statistic Ent");
 
         INSLSRPTStatisticEntry_PT.Insert();
     end;
