@@ -877,6 +877,7 @@ page 5079316 "BET FN Inventory Matrix"
         ItemCategoryCodeVisible := BETFNFashionCheckMgt.GetItemCategoryFieldVisibility(Page::"BET FN Inventory Matrix");
         MainWaregroupVisible := BETFNFashionCheckMgt.GetMainWaregroupFieldVisibility(Page::"BET FN Inventory Matrix");
         DivisionVisible := BETFNFashionCheckMgt.GetDivisionFieldVisibility(Page::"BET FN Inventory Matrix");
+        SetGeneralVisibility();
 
         SetItemFilter(CopyStr(Rec.GetFilter("Item No. Filter"), 1, 250));
 
@@ -1231,8 +1232,36 @@ page 5079316 "BET FN Inventory Matrix"
         ShowKeepInStockQtyGlobal := ShowKeepInStockQty;
     end;
 
+    local procedure SetGeneralVisibility()
+    begin
+        OnSetGeneralVisibilityOnSetItemNoVisible(ItemNoVisible);
+        OnSetGeneralVisibilityOnSetItemNo2Visible(ItemNo2Visible);
+        OnSetGeneralVisibilityOnSetItemDescriptionVisible(ItemDescriptionVisible);
+        OnSetGeneralVisibilityOnSetLocationNameVisible(LocationNameVisible);
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCopyKeepInStockQty(var BETFNInventoryMatrixTemp: Record "BET FN Inventory Matrix" temporary; var BETFNInventoryMatrix: Record "BET FN Inventory Matrix")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnSetGeneralVisibilityOnSetItemNoVisible(var ItemNoVisible: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnSetGeneralVisibilityOnSetItemNo2Visible(var ItemNo2Visible: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnSetGeneralVisibilityOnSetItemDescriptionVisible(var ItemDescriptionVisible: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnSetGeneralVisibilityOnSetLocationNameVisible(var LocationNameVisible: Boolean)
     begin
     end;
 }
