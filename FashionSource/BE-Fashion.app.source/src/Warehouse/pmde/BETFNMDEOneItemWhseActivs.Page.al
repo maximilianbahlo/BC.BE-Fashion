@@ -295,8 +295,8 @@ page 5407708 "BET FN MDE One Item WhseActivs"
     begin
         CurrPage.BETFNScanField.Value('');
         CurrPage.BETFNScanField.Caption(MDEOneItemPickWhseMgt_GC.GetScanFieldLabel(TempMDEProcess_GTT));
-        CurrPage.BETFNScanField.Focus();
         CurrPage.BETFNScanField.Create();
+        CurrPage.BETFNScanField.Focus();
     end;
 
     local procedure ValidateScanField(Value: Text[50])
@@ -359,6 +359,7 @@ page 5407708 "BET FN MDE One Item WhseActivs"
         DeactivateScan_G := true;
         TempMDEProcess_GTT.Quantity := MDEGeneralMgt_GC.LookupNumpad(TempMDEProcess_GTT.Quantity);
         DeactivateScan_G := false;
+        CurrPage.BETFNScanField.Focus();
     end;
 
     /// <summary>
