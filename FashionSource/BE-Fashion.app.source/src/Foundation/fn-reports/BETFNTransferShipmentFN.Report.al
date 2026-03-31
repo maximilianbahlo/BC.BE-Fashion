@@ -865,7 +865,7 @@ report 5079398 "BET FN Transfer Shipment FN"
         ReportItemNo_G: Code[20];
         NoOfCopies: Integer;
         NoOfLoops: Integer;
-        CopyLbl: Label 'COPY';
+        CopyLbl: Label 'COPY', MaxLength = 30;
         HdrDimCaptionLbl: Label 'Header Dimensions';
         LineDimCaptionLbl: Label 'Line Dimensions';
         TransferShipmentLbl: Label 'Transfer Shipment %1', Comment = '%1';

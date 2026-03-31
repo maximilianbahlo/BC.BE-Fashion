@@ -260,7 +260,7 @@ codeunit 5232650 "BET FN Whse Good Data Mgt"
         NoOfTotalRecToDelete_L: Integer;
         BinContentsDeletedMsg: Label '%1 of %2 Bin Contents are deleted.', Comment = '%1 %2';
         DeleteBinContentQst: Label 'Delete %1 Bin Contents. Continue?', Comment = '%1';
-        DeleteItemBinContentQst: Label 'Delete Item Bin Content?';
+        DeleteItemBinContentQst: Label 'Delete Item Bin Content?', MaxLength = 250;
         QuestionText_L: Text[250];
     begin
         if OnlyActuallRec_P then begin

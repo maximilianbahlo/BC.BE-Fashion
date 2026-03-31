@@ -27,7 +27,7 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         CalledByScheduler_G: Boolean;
         HideDialog_G: Boolean;
         DifferenceDocumentLineAndDocumentNoErr: Label '%1 in Document Line differs from %1 in Document Header', Comment = '%1';
-        ErrorInLinesErr: Label 'Error in lines.';
+        ErrorInLinesErr: Label 'Error in lines.', MaxLength = 250;
         FileHasAlreadyBeenImportedErr: Label 'The file has already been imported. (Phys. Invt. document no. : %1, Phys. Invt. Recording no.: %2).', Comment = '%1 %2';
         OpenFileFailedErr: Label 'Open File failed';
 

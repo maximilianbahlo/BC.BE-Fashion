@@ -507,7 +507,7 @@ page 5232542 "BET FN Purchase Lines Selctn"
         VendorFilterEditable: Boolean;
         "Vendor Item No.Emphasize": Boolean;
         ShortcutDimCode: array[8] of Code[20];
-        NoFilterActiveTxt: Label 'No Filter activ.';
+        NoFilterActiveTxt: Label 'No Filter activ.', MaxLength = 1024;
         CurrencyFilter_G: Text[30];
         LocationName_G: Text[50];
         ColourFilter_G: Text;

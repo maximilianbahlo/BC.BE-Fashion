@@ -615,7 +615,7 @@ table 5138709 "BET FN Collection Line"
                 end;
                 Item_LT."No." := NoSeries.GetNextNo(NoSeries_L, WorkDate(), true);
                 Item_LT."No. Series" := NoSeries_L;
-                Item_LT.Validate(Description, CollLine_PT."Source Description" + ' ' + Format(k));
+                Item_LT.Validate(Description, CopyStr(CollLine_PT."Source Description" + ' ' + Format(k), 1, MaxStrLen(Item_LT.Description)));
                 Item_LT."Description 2" := StrSubstNo(ItemWithColoursMsg, Format(CollLine_PT."Nos. Colours per Item planned"));
                 Item_LT."Unit Price" := CollLine_PT."Gross Sales Price";
                 Item_LT."BET FN Model Status" := Item_LT."BET FN Model Status"::Preparation;

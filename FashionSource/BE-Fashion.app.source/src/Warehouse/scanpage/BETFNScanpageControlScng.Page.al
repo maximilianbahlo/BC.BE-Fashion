@@ -1242,10 +1242,10 @@ page 5407509 "BET FN Scanpage Control Scng"
     begin
         case Step_P of
             0:  //Paket
-                PackageHeader_LT.Get(Input_P);
+                PackageHeader_LT.Get(CopyStr(Input_P, 1, MaxStrLen(PackageHeader_LT."No.")));
             1: // Warenausgang
                 begin
-                    WarehouseShipmentHeader_LT.Get(Input_P);
+                    WarehouseShipmentHeader_LT.Get(CopyStr(Input_P, 1, MaxStrLen(WarehouseShipmentHeader_LT."No.")));
                     if WarehouseShipmentHeader_LT.Status <> WarehouseShipmentHeader_LT.Status::Released then begin
                         this.SetError(StrSubstNo(ShipmentNotReleasedTxt, WarehouseShipmentHeader_LT."No."));
                         exit(false);
@@ -1320,7 +1320,7 @@ page 5407509 "BET FN Scanpage Control Scng"
         if BETFNFeatureKeyMgt.IsShippingStationEnabled() then
             if ShippingStationCode = '' then begin
                 if StrLen(this.Input_G) <= MaxStrLen(ShippingStation.Code) then
-                    if ShippingStation.Get(this.Input_G) then begin
+                    if ShippingStation.Get(CopyStr(this.Input_G, 1, MaxStrLen(ShippingStation.Code))) then begin
                         if not BETFNShpgStatFcts.CheckShippingStation(Input_G) then begin
                             SetError(StrSubstNo(UserAlreadyAssignedTxt, BETFNShpgStatFcts.GetShippingStationCode()));
                             ClearValues(10);
@@ -1338,7 +1338,7 @@ page 5407509 "BET FN Scanpage Control Scng"
                     end;
             end else
                 if StrLen(this.Input_G) <= MaxStrLen(ShippingStation.Code) then
-                    if ShippingStation.Get(this.Input_G) then begin
+                    if ShippingStation.Get(CopyStr(this.Input_G, 1, MaxStrLen(ShippingStation.Code))) then begin
                         if not BETFNShpgStatFcts.CheckShippingStation(Input_G) then
                             SetError(StrSubstNo(UserAlreadyAssignedTxt, BETFNShpgStatFcts.GetShippingStationCode()));
                         ClearValues(10);
@@ -1346,7 +1346,7 @@ page 5407509 "BET FN Scanpage Control Scng"
                     end;
 
         if StrLen(this.Input_G) <= MaxStrLen(this.PackageHeader."No.") then
-            if this.PackageHeader.Get(this.Input_G) then begin                                 // Package
+            if this.PackageHeader.Get(CopyStr(this.Input_G, 1, MaxStrLen(this.PackageHeader."No."))) then begin                                 // Package
                 this.PackageHeader.CalcFields(Quantity);
                 WarehouseShipmentHeader_LT.Get(this.PackageHeader."Shipment No.");
                 if this.CheckStep(1, WarehouseShipmentHeader_LT."No.") then begin
@@ -1365,7 +1365,7 @@ page 5407509 "BET FN Scanpage Control Scng"
             end;
 
         if StrLen(this.Input_G) <= MaxStrLen(WarehouseShipmentHeader_LT."No.") then
-            if WarehouseShipmentHeader_LT.Get(this.Input_G) then begin                       // Whse. Shipment
+            if WarehouseShipmentHeader_LT.Get(CopyStr(this.Input_G, 1, MaxStrLen(WarehouseShipmentHeader_LT."No."))) then begin                       // Whse. Shipment
                 if this.CheckStep(1, this.Input_G) then begin
                     this.WarehouseShipmentHeader := WarehouseShipmentHeader_LT;
                     this.GetCustomer();
@@ -1394,7 +1394,7 @@ page 5407509 "BET FN Scanpage Control Scng"
 
         if not this.ModeWeight_G then
             if StrLen(this.Input_G) <= MaxStrLen(ShippingUnit_LT.Code) then
-                if ShippingUnit_LT.Get(this.Input_G) then begin                              // Package Tye
+                if ShippingUnit_LT.Get(CopyStr(this.Input_G, 1, MaxStrLen(ShippingUnit_LT.Code))) then begin                              // Package Tye
                     if this.CheckStep(2, this.Input_G) then begin
                         if (this.ShippingUnit_GT.Code = ShippingUnit_LT.Code) and (ShippingUnit_LT.Code <> '') and (this.PackageHeader."No." <> '') then begin
                             PackageLine_LT.Reset();
@@ -1476,7 +1476,7 @@ page 5407509 "BET FN Scanpage Control Scng"
 
         if this.BETFNBEWarehouseSetup."Main ScanPage enable Ident No." then
             if StrLen(this.Input_G) <= MaxStrLen(IdentificationCard."No.") then
-                if IdentificationCard.Get(this.Input_G) then begin                         // Ident No.
+                if IdentificationCard.Get(CopyStr(this.Input_G, 1, MaxStrLen(IdentificationCard."No."))) then begin                         // Ident No.
                     if this.CheckStep(3, this.Input_G) then begin
                         if not this.GetItem(IdentificationCard."Item No.") then begin
                             this.ClearValues(2);

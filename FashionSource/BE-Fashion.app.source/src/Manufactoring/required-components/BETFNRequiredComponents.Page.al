@@ -721,7 +721,7 @@ page 5079485 "BET FN Required Components"
                                 NextLineNo += 10000;
                                 PurchaseLine.Validate(Type, PurchaseLine.Type::Item);
                                 PurchaseLine.Validate("No.", TempRequiredComponents."Item No.");
-                                PurchaseLine.Validate("Variant Code", TempRequiredComponents."Variant Code");
+                                PurchaseLine.Validate("Variant Code", CopyStr(TempRequiredComponents."Variant Code", 1, MaxStrLen(PurchaseLine."Variant Code")));
                                 PurchaseLine.Insert();
                                 TempRequiredComponents := TempRequiredComponents;
                             until TempRequiredComponents.Next() = 0;

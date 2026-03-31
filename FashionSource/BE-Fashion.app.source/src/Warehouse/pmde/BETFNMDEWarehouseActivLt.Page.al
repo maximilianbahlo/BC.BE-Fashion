@@ -162,13 +162,13 @@ page 5407718 "BET FN MDE Warehouse Activ Lt"
 
     local procedure FormCaption(): Text[250]
     var
-        InventoryMovementListLbl: Label 'Inventory Movement List';
-        InventoryPickListLbl: Label 'Inventory Pick List';
-        InventoryPutawayListLbl: Label 'Inventory Put-away List';
-        WhseActivityListLbl: Label 'Warehouse Activity List';
-        WhseMovementListLbl: Label 'Warehouse Movement List';
-        WhsePickListLbl: Label 'Warehouse Pick List';
-        WhsePutawayListLbl: Label 'Warehouse Put-away List';
+        InventoryMovementListLbl: Label 'Inventory Movement List', MaxLength = 250;
+        InventoryPickListLbl: Label 'Inventory Pick List', MaxLength = 250;
+        InventoryPutawayListLbl: Label 'Inventory Put-away List', MaxLength = 250;
+        WhseActivityListLbl: Label 'Warehouse Activity List', MaxLength = 250;
+        WhseMovementListLbl: Label 'Warehouse Movement List', MaxLength = 250;
+        WhsePickListLbl: Label 'Warehouse Pick List', MaxLength = 250;
+        WhsePutawayListLbl: Label 'Warehouse Put-away List', MaxLength = 250;
     begin
         case Rec.Type of
             Rec.Type::"Put-away":

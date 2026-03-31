@@ -959,10 +959,10 @@ page 5407510 "BET FN Scanpage Return Scng"
     begin
         case Step_P of
             0:  //Paket
-                PackageHeader_LT.Get(Input_P);
+                PackageHeader_LT.Get(CopyStr(Input_P, 1, 20));
             1: // Warenausgang
                 begin
-                    WarehouseShipmentHeader_LT.Get(Input_P);
+                    WarehouseShipmentHeader_LT.Get(CopyStr(Input_P, 1, 20));
                     if not CheckWhseShipAddr(WarehouseShipmentHeader_LT) then
                         exit(false);
                     if not CheckWhseShipQty(WarehouseShipmentHeader_LT, 0) then
@@ -970,7 +970,7 @@ page 5407510 "BET FN Scanpage Return Scng"
                 end;
             2: // Paketkopf
                 begin
-                    PackageHeader_LT.Get(Input_P);
+                    PackageHeader_LT.Get(CopyStr(Input_P, 1, 20));
                     if PackageHeader_LT."Shipping Unit" = '' then begin
                         SetError(StrSubstNo(PackageHasNoPackageTypeTxt, PackageHeader_LT."No."));
                         exit(false);
@@ -1157,7 +1157,7 @@ page 5407510 "BET FN Scanpage Return Scng"
         if Input_G = '' then
             exit;
         if StrLen(Input_G) <= MaxStrLen(PackageHeader."No.") then
-            if PackageHeader.Get(Input_G) then begin
+            if PackageHeader.Get(CopyStr(Input_G, 1, MaxStrLen(PackageHeader."No."))) then begin
                 PackageHeader.CalcFields(Quantity);
                 WarehouseShipmentHeader_LT.Get(PackageHeader."Shipment No.");
                 if CheckStep(1, WarehouseShipmentHeader_LT."No.") then begin
@@ -1173,7 +1173,7 @@ page 5407510 "BET FN Scanpage Return Scng"
             end;
 
         if StrLen(Input_G) <= MaxStrLen(WarehouseShipmentHeader_LT."No.") then
-            if WarehouseShipmentHeader_LT.Get(Input_G) then begin                // whse. shipment
+            if WarehouseShipmentHeader_LT.Get(CopyStr(Input_G, 1, MaxStrLen(WarehouseShipmentHeader_LT."No."))) then begin                // whse. shipment
                 if CheckStep(1, Input_G) then begin
                     WarehouseShipmentHeader := WarehouseShipmentHeader_LT;
                     GetCustomer();
@@ -1186,7 +1186,7 @@ page 5407510 "BET FN Scanpage Return Scng"
             end;
 
         if StrLen(Input_G) <= MaxStrLen(PackageHeader_LT."No.") then
-            if PackageHeader_LT.Get(Input_G) then begin                           // package header
+            if PackageHeader_LT.Get(CopyStr(Input_G, 1, MaxStrLen(PackageHeader_LT."No."))) then begin                           // package header
                 if CheckStep(2, Input_G) then begin
                     PackageHeader := PackageHeader_LT;
                     ShippingUnit_GT.Get(PackageHeader."Shipping Unit");
@@ -1258,7 +1258,7 @@ page 5407510 "BET FN Scanpage Return Scng"
 
         if BEWarehouseSetup_GT."Main ScanPage enable Ident No." then
             if StrLen(Input_G) <= MaxStrLen(IdentificationCard."No.") then
-                if IdentificationCard.Get(Input_G) then begin                         // Ident No.
+                if IdentificationCard.Get(CopyStr(Input_G, 1, MaxStrLen(IdentificationCard."No."))) then begin                         // Ident No.
                     if CheckStep(3, Input_G) then begin
                         if not GetItem(IdentificationCard."Item No.") then begin
                             ClearValues(2);

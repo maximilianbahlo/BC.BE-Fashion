@@ -264,7 +264,7 @@
     },
     {
       "id": "PC0022",
-      "action": "Hidden",
+      "action": "Warning",
       "justification": "[modified from Warning] Possible overflow assigning"
     },
     {

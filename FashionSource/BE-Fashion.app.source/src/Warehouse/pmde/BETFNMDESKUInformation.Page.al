@@ -253,7 +253,7 @@ page 5407720 "BET FN MDE SKU Information"
     var
         Location_LT: Record Location;
     begin
-        if not Location_LT.Get(Value_P) then begin
+        if not Location_LT.Get(CopyStr(Value_P, 1, MaxStrLen(Location_LT."Code"))) then begin
             ErrorOption_G := ErrorOption_G::Lagerort;
             HasError_P := true;
         end else begin

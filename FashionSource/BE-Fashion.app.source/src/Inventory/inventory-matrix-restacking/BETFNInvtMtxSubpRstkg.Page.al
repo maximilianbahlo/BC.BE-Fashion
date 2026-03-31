@@ -38,7 +38,7 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
                 {
                     StyleExpr = MasterDataStyle_G;
                 }
-                field(Text; Rec.Text)
+                field("Text"; Rec.Text)
                 {
                     StyleExpr = MasterDataStyle_G;
                 }
@@ -1590,11 +1590,11 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
         DeliverQuantity_L: Decimal;
         InventoryQuantity_L: Decimal;
         EntryNo_L: Integer;
-        CollectleviseInOneItemVariantLbl: Label 'You can only collect levies in one item variant.';
-        NoDepositPossibleLbl: Label 'No deposit possible. Goods are already being removed.';
-        NoRemovalPossibleLbl: Label 'No removal possible. Goods have already been received.';
-        NotEnoughQtyLbl: Label 'Not enough quantity to take anything out.';
-        PlaceOnlyInSameSizeLbl: Label 'It can only be placed in the same size run.';
+        CollectleviseInOneItemVariantLbl: Label 'You can only collect levies in one item variant.', MaxLength = 100;
+        NoDepositPossibleLbl: Label 'No deposit possible. Goods are already being removed.', MaxLength = 100;
+        NoRemovalPossibleLbl: Label 'No removal possible. Goods have already been received.', MaxLength = 100;
+        NotEnoughQtyLbl: Label 'Not enough quantity to take anything out.', MaxLength = 100;
+        PlaceOnlyInSameSizeLbl: Label 'It can only be placed in the same size run.', MaxLength = 100;
     begin
         // Nur 1 User darf denselben Artikel umschichten
         InventoryRestackingLines_LT.Reset();
@@ -1951,11 +1951,11 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
     procedure UpdateStatusText()
     var
-        CancelTxt: Label 'Cancel';
+        CancelTxt: Label 'Cancel', MaxLength = 100;
         CollectLeviesTxt: Label 'Collect levies';
-        ReceiveTxt: Label 'Receive';
+        ReceiveTxt: Label 'Receive', MaxLength = 100;
         SplitReceptionTxt: Label 'Split reception';
-        SubmitTxt: Label 'Submit';
+        SubmitTxt: Label 'Submit', MaxLength = 100;
     begin
         if RestackingType_G = RestackingType_G::Deliver then
             StatusText_G := SubmitTxt

@@ -8,8 +8,8 @@ codeunit 5407511 "BET FN Top Ten Items Chart Mgt"
     Permissions = tabledata "Item" = r;
 
     var
-        AllOtherItemsTxt: Label 'All Other Customers';
-        ItemXCaptionTxt: Label 'Customer Name';
+        AllOtherItemsTxt: Label 'All Other Items', MaxLength = 100;
+        ItemXCaptionTxt: Label 'Item Name';
         SalesLCYYCaptionTxt: Label 'Sales (LCY)';
 
     procedure UpdateChart(var BusChartBuf_PT: Record "Business Chart Buffer")

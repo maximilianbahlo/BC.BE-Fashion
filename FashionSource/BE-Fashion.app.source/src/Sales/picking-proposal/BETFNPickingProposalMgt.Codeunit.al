@@ -1164,7 +1164,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         NextLineNo_L: Integer;
         ConsolidationByCustomerLbl: Label 'Consolidation by Customer @1@@@@@@@@@@@@@@@@';
         ConsolidationByOrderLbl: Label 'Consolidation by Sales Order @1@@@@@@@@@@@@@@@@';
-        HorizontalRuleTxt: Label '------------------------';
+        HorizontalRuleTxt: Label '------------------------', MaxLength = 200;
         SalesOrderLbl: Label 'Sales Order  ';
         SortDeliveryValueLbl: Label 'Sorting delivery value @1@@@@@@@@@@@@@@@@';
     begin

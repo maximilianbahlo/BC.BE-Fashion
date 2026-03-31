@@ -1166,7 +1166,7 @@ page 5079457 "BET FN Availability Editing"
         SumDec_L: Decimal;
         Index_L: Integer;
         NextLineNo_L: Integer;
-        ShippedTxt: Label 'May be shipped.';
+        ShippedTxt: Label 'May be shipped.', MaxLength = 50;
     begin
         FashionSetup_LT.Get();
 

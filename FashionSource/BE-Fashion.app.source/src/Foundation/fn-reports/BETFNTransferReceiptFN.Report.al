@@ -850,7 +850,7 @@ report 5079399 "BET FN Transfer Receipt FN"
         ReportItemNo_G: Code[20];
         NoOfCopies: Integer;
         NoOfLoops: Integer;
-        CopyLbl: Label 'COPY';
+        CopyLbl: Label 'COPY', MaxLength = 30;
         HdrDimCaptionLbl: Label 'Header Dimensions';
         LineDimCaptionLbl: Label 'Line Dimensions';
         TransferReceiptLbl: Label 'Transfer Receipt %1', Comment = '%1';

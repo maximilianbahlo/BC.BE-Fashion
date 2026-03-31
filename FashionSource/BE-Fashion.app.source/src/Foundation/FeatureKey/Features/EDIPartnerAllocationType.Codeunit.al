@@ -18,9 +18,9 @@ codeunit 5407570 "EDI Partner Allocation Type" implements "I Register Feature Ke
     procedure RegisterFeatureKey(): Record "Feature Key"
     var
         FeatureKey: Record "Feature Key";
-        FunctionLbl: Label 'Enables EDI Partner Allocation Type functionality (Fashion).';
+        FunctionLbl: Label 'Enables EDI Partner Allocation Type functionality (Fashion).', MaxLength = 250;
         LinkTok: Label 'https://dev.azure.com/BE-terna-Development/BC%20DACH/_workitems/edit/37924', Locked = true;
-        NoRollbackReasonLbl: Label 'EDI Partner Allocation Type functionality cannot be rolled back automatically.';
+        NoRollbackReasonLbl: Label 'EDI Partner Allocation Type functionality cannot be rolled back automatically.', MaxLength = 2048;
     begin
         FeatureKey.Init();
         FeatureKey.Validate("Feature Key", Enum::"Feature Key"::"BET FN EDI Partner Allocation Type");

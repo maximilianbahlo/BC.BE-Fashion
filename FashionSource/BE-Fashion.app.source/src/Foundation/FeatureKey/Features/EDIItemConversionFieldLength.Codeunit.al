@@ -13,9 +13,9 @@ codeunit 5407566 "EDI ItemConversion FieldLength" implements "I Register Feature
     procedure RegisterFeatureKey(): Record "Feature Key"
     var
         FeatureKey: Record "Feature Key";
-        FunctionLbl: Label 'Enables increased field length for EDI Item Conversion fields (Fashion).';
+        FunctionLbl: Label 'Enables increased field length for EDI Item Conversion fields (Fashion).', MaxLength = 250;
         LinkTok: Label 'https://dev.azure.com/BE-terna-Development/BC%20DACH/_workitems/edit/34976', Locked = true;
-        NoRollbackReasonLbl: Label 'Increased field length for EDI Item Conversion fields cannot be rolled back automatically because it involves schema changes.';
+        NoRollbackReasonLbl: Label 'Increased field length for EDI Item Conversion fields cannot be rolled back automatically because it involves schema changes.', MaxLength = 2048;
     begin
         FeatureKey.Init();
         FeatureKey.Validate("Feature Key", Enum::"Feature Key"::"BET FN EDI ItemConversion FieldLength");

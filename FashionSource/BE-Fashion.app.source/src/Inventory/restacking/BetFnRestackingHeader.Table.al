@@ -273,7 +273,7 @@ table 5594111 "BET FN Restacking Header"
         //     Editable = false;
         //     FieldClass = FlowField;
         // }
-        field(200; "Purchaser Code"; Code[10])
+        field(200; "Purchaser Code"; Code[20])
         {
             Caption = 'Purchaser Code';
             TableRelation = "Salesperson/Purchaser";

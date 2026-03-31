@@ -73,7 +73,7 @@ page 5138653 "BET FN Planning View"
             repeater(Control1117300000)
             {
                 ShowCaption = false;
-                field("Fixed"; Rec.Fixed)
+                field(Fixed; Rec.Fixed)
                 {
                     Visible = ShowFixed_G;
 
@@ -82,7 +82,7 @@ page 5138653 "BET FN Planning View"
                         SetLineFixed();
                     end;
                 }
-                field(Date; Rec.Date)
+                field("Date"; Rec.Date)
                 {
                     Editable = false;
                     Visible = ShowDate_G;
@@ -1146,7 +1146,7 @@ page 5138653 "BET FN Planning View"
                     QuickAccessFilter(-1);
                 end;
             }
-            action(Next)
+            action("Next")
             {
                 Caption = 'Next';
                 ToolTip = 'Next';
@@ -1184,7 +1184,7 @@ page 5138653 "BET FN Planning View"
                         CalcTopDown();
                     end;
                 }
-                action("Layout")
+                action(Layout)
                 {
                     Caption = 'Layout';
                     ToolTip = 'Layout';
@@ -1325,7 +1325,7 @@ page 5138653 "BET FN Planning View"
         LockFilters();  // die übergebenen Filter auf Filterebene 2 heben
 
         Rec.FilterGroup(2);
-        PlanDoc_LT.Get(Rec.GetFilter("Planning Document No."));
+        PlanDoc_LT.Get(CopyStr(Rec.GetFilter("Planning Document No."), 1, MaxStrLen(PlanDoc_LT."No.")));
         DistributionType_G := PlanDoc_LT."Distribution Type";
         Rec.FilterGroup(0);
         PlanDoc_GT := PlanDoc_LT;
@@ -1495,7 +1495,7 @@ page 5138653 "BET FN Planning View"
         MsgText_L: Text;
     begin
         Rec.FilterGroup(2);
-        PlanDoc_LT.Get(Rec.GetFilter("Planning Document No."));
+        PlanDoc_LT.Get(CopyStr(Rec.GetFilter("Planning Document No."), 1, 20));
         Evaluate(LevelIndex_L, Rec.GetFilter("Planning Document Level"));
         Rec.FilterGroup(0);
 
@@ -1647,7 +1647,7 @@ page 5138653 "BET FN Planning View"
     begin
         Rec.FilterGroup(2);
         Evaluate(Level_L, Rec.GetFilter("Planning Document Level"));
-        PlanDocLevel_LT.Get(Rec.GetFilter("Planning Document No."), Level_L);
+        PlanDocLevel_LT.Get(CopyStr(Rec.GetFilter("Planning Document No."), 1, MaxStrLen(PlanDocLevel_LT."Planning Document No.")), Level_L);
         Rec.FilterGroup(0);
 
         IndexTextArray_G[1] := PlanDocLevel_LT."Index Code 1";
@@ -2151,7 +2151,7 @@ page 5138653 "BET FN Planning View"
         PlanDoc_LT: Record "BET FN Planning Document";
     begin
         Rec.FilterGroup(2);
-        PlanDoc_LT.Get(Rec.GetFilter("Planning Document No."));
+        PlanDoc_LT.Get(CopyStr(Rec.GetFilter("Planning Document No."), 1, MaxStrLen(PlanDoc_LT."No.")));
         DistributionType_G := PlanDoc_LT."Distribution Type";
         Rec.FilterGroup(0);
         PlanDoc_GT := PlanDoc_LT;

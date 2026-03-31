@@ -514,7 +514,7 @@ codeunit 5407666 "BET FN MDE General Mgt"
     procedure LookupWarehouseEmpoyee(var WarehouseEmployee: Record "Warehouse Employee"; InputBarcode: Text): Boolean
     begin
         if InputBarcode <> '' then begin
-            if not WarehouseEmployee.Get(UserId(), InputBarcode) then
+            if not WarehouseEmployee.Get(UserId(), CopyStr(InputBarcode, 1, 10)) then
                 exit(false);
 
         end else begin
@@ -559,8 +559,8 @@ codeunit 5407666 "BET FN MDE General Mgt"
         end;
 
         if InputBarcode <> '' then begin
-            if not WarehouseActivityHeader.Get(WarehouseActivityHeader.Type::Pick, InputBarcode) then begin
-                if not WarehouseShipmentHeader.Get(InputBarcode) then
+            if not WarehouseActivityHeader.Get(WarehouseActivityHeader.Type::Pick, CopyStr(InputBarcode, 1, 10)) then begin
+                if not WarehouseShipmentHeader.Get(CopyStr(InputBarcode, 1, MaxStrLen(WarehouseShipmentHeader."No."))) then
                     exit(false);
 
                 if BETFNMDEProcess."Location Code" <> '' then
@@ -725,7 +725,7 @@ codeunit 5407666 "BET FN MDE General Mgt"
     procedure LookUpWhseReceiptHeader(var WarehouseReceiptHeader: Record "Warehouse Receipt Header"; InputBarcode: Text; LocationCode_P: Code[10]): Boolean
     begin
         if InputBarcode <> '' then begin
-            if not WarehouseReceiptHeader.Get(InputBarcode) then
+            if not WarehouseReceiptHeader.Get(CopyStr(InputBarcode, 1, MaxStrLen(WarehouseReceiptHeader."No."))) then
                 exit(false);
 
         end else begin
@@ -783,7 +783,7 @@ codeunit 5407666 "BET FN MDE General Mgt"
     begin
         if InputBarcode <> '' then begin
             if LocationCode <> '' then begin
-                if not Bin.Get(LocationCode, InputBarcode) then
+                if not Bin.Get(LocationCode, CopyStr(InputBarcode, 1, MaxStrLen(Bin.Code))) then
                     exit(false);
             end else begin
                 Bin.Reset();
@@ -811,7 +811,7 @@ codeunit 5407666 "BET FN MDE General Mgt"
     procedure LookUpPackage(var BETFNPackageHeader: Record "BET FN Package Header"; InputBarcode: Text): Boolean
     begin
         if InputBarcode <> '' then begin
-            if not BETFNPackageHeader.Get(InputBarcode) then
+            if not BETFNPackageHeader.Get(CopyStr(InputBarcode, 1, MaxStrLen(BETFNPackageHeader."No."))) then
                 exit(false);
         end else
             if not (Page.RunModal(0, BETFNPackageHeader) = Action::LookupOK) then

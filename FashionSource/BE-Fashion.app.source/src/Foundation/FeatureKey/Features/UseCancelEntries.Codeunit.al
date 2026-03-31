@@ -9,9 +9,9 @@ codeunit 5407565 "Use Cancel Entries" implements "I Register Feature Key", "I Fe
     procedure RegisterFeatureKey(): Record "Feature Key"
     var
         FeatureKey: Record "Feature Key";
-        FunctionLbl: Label 'Use Cancel Entries (Fashion)';
+        FunctionLbl: Label 'Use Cancel Entries (Fashion)', MaxLength = 250;
         LinkTok: Label 'https://dev.azure.com/BE-terna-Development/BC%20DACH/_workitems/edit/21730', Locked = true;
-        NoRollbackReasonLbl: Label 'The Feature has many occurances (44) and cannot be rolled back.';
+        NoRollbackReasonLbl: Label 'The Feature has many occurances (44) and cannot be rolled back.', MaxLength = 2048;
     begin
         FeatureKey.Init();
         FeatureKey.Validate("Feature Key", Enum::"Feature Key"::"BET FN Cancel Entries");

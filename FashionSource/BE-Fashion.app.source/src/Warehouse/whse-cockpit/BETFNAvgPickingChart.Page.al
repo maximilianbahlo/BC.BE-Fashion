@@ -98,7 +98,7 @@
 
     procedure SetChartID(CodeunitID_P: Integer)
     var
-        AvgPicksPerPeriodNameTxt_Lbl: Label 'Avg. Picks by Period';
+        AvgPicksPerPeriodNameTxt_Lbl: Label 'Avg. Picks by Period', MaxLength = 60;
     begin
         SelectedChartDefinition_GT.Reset();
         if CodeunitID_P <> 0 then

@@ -432,15 +432,15 @@ table 5079412 "BET FN Print Matrix Cntr Hdr"
     var
         CompanyInformation_LT: Record "Company Information";
         FormatAddress_LC: Codeunit "Format Address";
-        BankAccountNoTxt: Label 'Bank Account No.';
-        BankBranchNoTxt: Label 'Bank Branch No.';
-        BankNameTxt: Label 'Bank Name';
-        EmailTxt: Label 'E-Mail:';
-        FaxNoTxt: Label 'Fax No.';
-        ManagingDirectorTxt: Label 'Managing Director';
-        TelTxt: Label 'Tel.:';
-        VATNoTxt: Label 'Ust ID number:';
-        WebTxt: Label 'Web:';
+        BankAccountNoTxt: Label 'Bank Account No.', MaxLength = 50;
+        BankBranchNoTxt: Label 'Bank Branch No.', MaxLength = 50;
+        BankNameTxt: Label 'Bank Name', MaxLength = 50;
+        EmailTxt: Label 'E-Mail:', MaxLength = 30;
+        FaxNoTxt: Label 'Fax No.', MaxLength = 50;
+        ManagingDirectorTxt: Label 'Managing Director', MaxLength = 30;
+        TelTxt: Label 'Tel.:', MaxLength = 50;
+        VATNoTxt: Label 'Ust ID number:', MaxLength = 50;
+        WebTxt: Label 'Web:', MaxLength = 30;
         Company_L: array[8] of Text[80];
     begin
         CompanyInformation_LT.Get();
@@ -527,8 +527,8 @@ table 5079412 "BET FN Print Matrix Cntr Hdr"
     procedure SetAdditionalPurchaseInformation(var PrintMatrixContainer_PTT: Record "BET FN Print Matrix Cntr Hdr" temporary; PurchaseHeader_PT: Record "Purchase Header")
     var
         ShippingAgent_LT: Record "Shipping Agent";
-        ShippingAgentTxt: Label 'Shipping Agent';
-        VATNoTxt: Label 'VAT No.';
+        ShippingAgentTxt: Label 'Shipping Agent', MaxLength = 30;
+        VATNoTxt: Label 'VAT No.', MaxLength = 30;
     begin
         PrintMatrixContainer_PTT.BuyFromSellToNo := PurchaseHeader_PT."Buy-from Vendor No.";
         PrintMatrixContainer_PTT.BuyFromSellToNo_Caption := CopyStr(PurchaseHeader_PT.FieldCaption("Buy-from Vendor No."), 1, MaxStrLen(PrintMatrixContainer_PTT.BuyFromSellToNo_Caption));
@@ -546,7 +546,7 @@ table 5079412 "BET FN Print Matrix Cntr Hdr"
 
     procedure SetAdditionalPurchaseInvoiceInformation(var PrintMatrixContainer_PTT: Record "BET FN Print Matrix Cntr Hdr" temporary; PurchInvHeader_PT: Record "Purch. Inv. Header")
     var
-        VatNoTxt: Label 'VAT No.';
+        VatNoTxt: Label 'VAT No.', MaxLength = 30;
     begin
         PrintMatrixContainer_PTT.BuyFromSellToNo := PurchInvHeader_PT."Buy-from Vendor No.";
         PrintMatrixContainer_PTT.BuyFromSellToNo_Caption := CopyStr(PurchInvHeader_PT.FieldCaption("Buy-from Vendor No."), 1, MaxStrLen(PrintMatrixContainer_PTT.BuyFromSellToNo_Caption));
@@ -561,7 +561,7 @@ table 5079412 "BET FN Print Matrix Cntr Hdr"
 
     procedure SetAdditionalPurchaseCrMemoInformation(var PrintMatrixContainer_PTT: Record "BET FN Print Matrix Cntr Hdr" temporary; PurchCrMemoHdr_PT: Record "Purch. Cr. Memo Hdr.")
     var
-        VATNoTxt: Label 'VAT No.';
+        VATNoTxt: Label 'VAT No.', MaxLength = 30;
     begin
         PrintMatrixContainer_PTT.BuyFromSellToNo := PurchCrMemoHdr_PT."Buy-from Vendor No.";
         PrintMatrixContainer_PTT.BuyFromSellToNo_Caption := CopyStr(PurchCrMemoHdr_PT.FieldCaption("Buy-from Vendor No."), 1, MaxStrLen(PrintMatrixContainer_PTT.BuyFromSellToNo_Caption));
@@ -578,10 +578,10 @@ table 5079412 "BET FN Print Matrix Cntr Hdr"
     var
         Agent_LT: Record "BET FN Agent";
         ShippingAgent_LT: Record "Shipping Agent";
-        AgentTxt: Label 'Agent';
-        ReferenceTxt: Label 'Your reference';
-        ShippingAgentTxt: Label 'Shipping Agent';
-        VATNoTxt: Label 'VAT No.';
+        AgentTxt: Label 'Agent', MaxLength = 30;
+        ReferenceTxt: Label 'Your reference', MaxLength = 30;
+        ShippingAgentTxt: Label 'Shipping Agent', MaxLength = 30;
+        VATNoTxt: Label 'VAT No.', MaxLength = 30;
     begin
         PrintMatrixContainer_PTT.BuyFromSellToNo := SalesHeader_PT."Sell-to Customer No.";
         PrintMatrixContainer_PTT.BuyFromSellToNo_Caption := CopyStr(SalesHeader_PT.FieldCaption("Sell-to Customer No."), 1, MaxStrLen(PrintMatrixContainer_PTT.BuyFromSellToNo_Caption));
@@ -616,10 +616,10 @@ table 5079412 "BET FN Print Matrix Cntr Hdr"
     var
         Agent_LT: Record "BET FN Agent";
         ShippingAgent_LT: Record "Shipping Agent";
-        AgentTxt: Label 'Agent';
-        ReferenceTxt: Label 'Your reference';
-        ShippingAgentTxt: Label 'Shipping Agent';
-        VATNoTxt: Label 'VAT No.';
+        AgentTxt: Label 'Agent', MaxLength = 30;
+        ReferenceTxt: Label 'Your reference', MaxLength = 30;
+        ShippingAgentTxt: Label 'Shipping Agent', MaxLength = 30;
+        VATNoTxt: Label 'VAT No.', MaxLength = 30;
     begin
         PrintMatrixContainer_PTT.BuyFromSellToNo := SalesInvoiceHeader_PT."Sell-to Customer No.";
         PrintMatrixContainer_PTT.BuyFromSellToNo_Caption := CopyStr(SalesInvoiceHeader_PT.FieldCaption("Sell-to Customer No."), 1, MaxStrLen(PrintMatrixContainer_PTT.BuyFromSellToNo_Caption));
@@ -653,9 +653,9 @@ table 5079412 "BET FN Print Matrix Cntr Hdr"
     procedure SetAdditionalSalesCrMemoInformation(var PrintMatrixContainer_PTT: Record "BET FN Print Matrix Cntr Hdr" temporary; SalesCrMemoHeader_PT: Record "Sales Cr.Memo Header")
     var
         Agent_LT: Record "BET FN Agent";
-        AgentTxt: Label 'Agent';
-        ReferenceTxt: Label 'Your reference';
-        VATNoTxt: Label 'VAT No.';
+        AgentTxt: Label 'Agent', MaxLength = 30;
+        ReferenceTxt: Label 'Your reference', MaxLength = 30;
+        VATNoTxt: Label 'VAT No.', MaxLength = 30;
     begin
         PrintMatrixContainer_PTT.BuyFromSellToNo := SalesCrMemoHeader_PT."Sell-to Customer No.";
         PrintMatrixContainer_PTT.BuyFromSellToNo_Caption := CopyStr(SalesCrMemoHeader_PT.FieldCaption("Sell-to Customer No."), 1, MaxStrLen(PrintMatrixContainer_PTT.BuyFromSellToNo_Caption));
@@ -687,10 +687,10 @@ table 5079412 "BET FN Print Matrix Cntr Hdr"
     var
         Agent_LT: Record "BET FN Agent";
         ShippingAgent_LT: Record "Shipping Agent";
-        AgentTxt: Label 'Agent';
-        ReferenceTxt: Label 'Your reference';
-        ShippingAgentTxt: Label 'Shipping Agent';
-        VATNoTxt: Label 'VAT No.';
+        AgentTxt: Label 'Agent', MaxLength = 30;
+        ReferenceTxt: Label 'Your reference', MaxLength = 30;
+        ShippingAgentTxt: Label 'Shipping Agent', MaxLength = 30;
+        VATNoTxt: Label 'VAT No.', MaxLength = 30;
     begin
         PrintMatrixContainer_PTT.BuyFromSellToNo := SalesShipmentHeader_PT."Sell-to Customer No.";
         PrintMatrixContainer_PTT.BuyFromSellToNo_Caption := CopyStr(SalesShipmentHeader_PT.FieldCaption("Sell-to Customer No."), 1, MaxStrLen(PrintMatrixContainer_PTT.BuyFromSellToNo_Caption));

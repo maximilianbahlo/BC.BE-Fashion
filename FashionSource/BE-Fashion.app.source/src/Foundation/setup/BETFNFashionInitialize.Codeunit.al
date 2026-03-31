@@ -25,30 +25,30 @@ codeunit 5079200 "BET FN Fashion Initialize"
 
     var
         FashionSetup_GT: Record "BET FN Fashion Setup";
-        AllocationTxt: Label 'Allocation';
-        BundleTxt: Label 'BUNDLE';
-        ConsgmInvTxt: Label 'ConsgmInv';
-        DistribuTxt: Label 'Distribu';
+        AllocationTxt: Label 'Allocation', MaxLength = 20;
+        BundleTxt: Label 'BUNDLE', MaxLength = 20;
+        ConsgmInvTxt: Label 'ConsgmInv', MaxLength = 20;
+        DistribuTxt: Label 'Distribu', MaxLength = 20;
         GTINCodesTxt: Label 'GTIN Codes';
         GTINTxt: Label 'GTIN', Locked = true;
-        GIDNOTxt: Label 'G-IDNO';
-        GratifiTxt: Label 'Gratifi';
-        GroupIdentNosTxt: Label 'Group Ident Nos.';
+        GIDNOTxt: Label 'G-IDNO', MaxLength = 20;
+        GratifiTxt: Label 'Gratifi', MaxLength = 20;
+        GroupIdentNosTxt: Label 'Group Ident Nos.', MaxLength = 100;
         NoSeriesTxt: Label 'No. Series';
-        NosPropTxt: Label 'NOSPROP';
-        OrdPropTxt: Label 'ORD_PROP';
-        PackageTxt: Label 'PACKAGE';
-        PricelistTxt: Label 'PRICELIST';
-        PriceReduPlusTxt: Label 'PriceRedu+';
-        PriceReduTxt: Label 'PriceRedu';
-        ProdPlanTxt: Label 'ProdPlan';
-        RecBookTxt: Label 'Rec_Book';
-        SalDistribTxt: Label 'SalDistrib';
-        SalOrdCorrTxt: Label 'SalOrdCorr';
-        SIDNOTxt: Label 'S-IDNO';
-        SingleIdentNosTxt: Label 'Single Ident Nos.';
-        StBinCheckTxt: Label 'StBinCheck';
-        StocktakTxt: Label 'Stocktak';
+        NosPropTxt: Label 'NOSPROP', MaxLength = 20;
+        OrdPropTxt: Label 'ORD_PROP', MaxLength = 20;
+        PackageTxt: Label 'PACKAGE', MaxLength = 20;
+        PricelistTxt: Label 'PRICELIST', MaxLength = 20;
+        PriceReduPlusTxt: Label 'PriceRedu+', MaxLength = 20;
+        PriceReduTxt: Label 'PriceRedu', MaxLength = 20;
+        ProdPlanTxt: Label 'ProdPlan', MaxLength = 20;
+        RecBookTxt: Label 'Rec_Book', MaxLength = 20;
+        SalDistribTxt: Label 'SalDistrib', MaxLength = 20;
+        SalOrdCorrTxt: Label 'SalOrdCorr', MaxLength = 20;
+        SIDNOTxt: Label 'S-IDNO', MaxLength = 20;
+        SingleIdentNosTxt: Label 'Single Ident Nos.', MaxLength = 100;
+        StBinCheckTxt: Label 'StBinCheck', MaxLength = 20;
+        StocktakTxt: Label 'Stocktak', MaxLength = 20;
 
     /// <summary>
     /// CreateItemTracking.
@@ -60,7 +60,7 @@ codeunit 5079200 "BET FN Fashion Initialize"
         FashionSetup_GT."Tracking Code Group Ident" := GIDNOTxt;
         if not ItemTrackingCode_LT.Get(GIDNOTxt) then begin
             ItemTrackingCode_LT.Init();
-            ItemTrackingCode_LT.Code := GIDNOTxt;
+            ItemTrackingCode_LT.Code := CopyStr(GIDNOTxt, 1, MaxStrLen(ItemTrackingCode_LT.Code));
             ItemTrackingCode_LT.Description := GroupIdentNosTxt;
             ItemTrackingCode_LT."Lot Specific Tracking" := true;
             ItemTrackingCode_LT."Lot Info. Inbound Must Exist" := true;
@@ -82,7 +82,7 @@ codeunit 5079200 "BET FN Fashion Initialize"
         FashionSetup_GT."Tracking Code Single Ident" := SIDNOTxt;
         if not ItemTrackingCode_LT.Get(SIDNOTxt) then begin
             ItemTrackingCode_LT.Init();
-            ItemTrackingCode_LT.Code := SIDNOTxt;
+            ItemTrackingCode_LT.Code := CopyStr(SIDNOTxt, 1, MaxStrLen(ItemTrackingCode_LT.Code));
             ItemTrackingCode_LT.Description := SingleIdentNosTxt;
             ItemTrackingCode_LT."SN Specific Tracking" := true;
             ItemTrackingCode_LT."SN Info. Inbound Must Exist" := true;
@@ -110,13 +110,13 @@ codeunit 5079200 "BET FN Fashion Initialize"
     var
         NoSeries_LT: Record "No. Series";
         NoSeriesLine_LT: Record "No. Series Line";
-        PrintjobTxt: Label 'LabelPrintJob';
+        PrintjobTxt: Label 'LabelPrintJob', MaxLength = 20;
     begin
         FashionSetup_GT."Group Ident Nos." := GIDNOTxt;
         if not NoSeries_LT.Get(GIDNOTxt) then begin
             NoSeries_LT.Init();
             NoSeries_LT.Code := GIDNOTxt;
-            NoSeries_LT.Description := NoSeriesTxt + ' ' + GroupIdentNosTxt;
+            NoSeries_LT.Description := CopyStr(NoSeriesTxt + ' ' + GroupIdentNosTxt, 1, MaxStrLen(NoSeries_LT.Description));
             NoSeries_LT."Default Nos." := true;
             NoSeries_LT."Manual Nos." := true;
             NoSeries_LT.Insert();
@@ -132,7 +132,7 @@ codeunit 5079200 "BET FN Fashion Initialize"
         if not NoSeries_LT.Get(SIDNOTxt) then begin
             NoSeries_LT.Init();
             NoSeries_LT.Code := SIDNOTxt;
-            NoSeries_LT.Description := NoSeriesTxt + ' ' + SingleIdentNosTxt;
+            NoSeries_LT.Description := CopyStr(NoSeriesTxt + ' ' + SingleIdentNosTxt, 1, MaxStrLen(NoSeries_LT.Description));
             NoSeries_LT."Default Nos." := true;
             NoSeries_LT."Manual Nos." := true;
             NoSeries_LT.Insert();
@@ -165,7 +165,7 @@ codeunit 5079200 "BET FN Fashion Initialize"
         if not NoSeries_LT.Get(GTINTxt) then begin
             NoSeries_LT.Init();
             NoSeries_LT.Code := GTINTxt;
-            NoSeries_LT.Description := NoSeriesTxt + ' ' + GTINCodesTxt;
+            NoSeries_LT.Description := CopyStr(NoSeriesTxt + ' ' + GTINCodesTxt, 1, MaxStrLen(NoSeries_LT.Description));
             NoSeries_LT."Default Nos." := true;
             NoSeries_LT."Manual Nos." := true;
             NoSeries_LT.Insert();
@@ -181,7 +181,7 @@ codeunit 5079200 "BET FN Fashion Initialize"
         if not NoSeries_LT.Get(PrintjobTxt) then begin
             NoSeries_LT.Init();
             NoSeries_LT.Code := PrintjobTxt;
-            NoSeries_LT.Description := NoSeriesTxt + ' ' + PrintjobTxt;
+            NoSeries_LT.Description := CopyStr(NoSeriesTxt + ' ' + PrintjobTxt, 1, MaxStrLen(NoSeries_LT.Description));
             NoSeries_LT."Default Nos." := true;
             NoSeries_LT."Manual Nos." := true;
             NoSeries_LT.Insert();
@@ -197,7 +197,7 @@ codeunit 5079200 "BET FN Fashion Initialize"
         if not NoSeries_LT.Get(DistribuTxt) then begin
             NoSeries_LT.Init();
             NoSeries_LT.Code := DistribuTxt;
-            NoSeries_LT.Description := NoSeriesTxt + ' ' + DistribuTxt;
+            NoSeries_LT.Description := CopyStr(NoSeriesTxt + ' ' + DistribuTxt, 1, MaxStrLen(NoSeries_LT.Description));
             NoSeries_LT."Default Nos." := true;
             NoSeries_LT."Manual Nos." := true;
             NoSeries_LT.Insert();
@@ -213,7 +213,7 @@ codeunit 5079200 "BET FN Fashion Initialize"
         if not NoSeries_LT.Get(GratifiTxt) then begin
             NoSeries_LT.Init();
             NoSeries_LT.Code := GratifiTxt;
-            NoSeries_LT.Description := NoSeriesTxt + ' ' + GratifiTxt;
+            NoSeries_LT.Description := CopyStr(NoSeriesTxt + ' ' + GratifiTxt, 1, MaxStrLen(NoSeries_LT.Description));
             NoSeries_LT."Default Nos." := true;
             NoSeries_LT."Manual Nos." := true;
             NoSeries_LT.Insert();
@@ -229,7 +229,7 @@ codeunit 5079200 "BET FN Fashion Initialize"
         if not NoSeries_LT.Get(PriceReduTxt) then begin
             NoSeries_LT.Init();
             NoSeries_LT.Code := PriceReduTxt;
-            NoSeries_LT.Description := NoSeriesTxt + ' ' + PriceReduTxt;
+            NoSeries_LT.Description := CopyStr(NoSeriesTxt + ' ' + PriceReduTxt, 1, MaxStrLen(NoSeries_LT.Description));
             NoSeries_LT."Default Nos." := true;
             NoSeries_LT."Manual Nos." := true;
             NoSeries_LT.Insert();
@@ -245,7 +245,7 @@ codeunit 5079200 "BET FN Fashion Initialize"
         if not NoSeries_LT.Get(PriceReduPlusTxt) then begin
             NoSeries_LT.Init();
             NoSeries_LT.Code := PriceReduPlusTxt;
-            NoSeries_LT.Description := NoSeriesTxt + ' ' + PriceReduPlusTxt;
+            NoSeries_LT.Description := CopyStr(NoSeriesTxt + ' ' + PriceReduPlusTxt, 1, MaxStrLen(NoSeries_LT.Description));
             NoSeries_LT."Default Nos." := true;
             NoSeries_LT."Manual Nos." := true;
             NoSeries_LT.Insert();
@@ -261,7 +261,7 @@ codeunit 5079200 "BET FN Fashion Initialize"
         if not NoSeries_LT.Get(StBinCheckTxt) then begin
             NoSeries_LT.Init();
             NoSeries_LT.Code := StBinCheckTxt;
-            NoSeries_LT.Description := NoSeriesTxt + ' ' + StBinCheckTxt;
+            NoSeries_LT.Description := CopyStr(NoSeriesTxt + ' ' + StBinCheckTxt, 1, MaxStrLen(NoSeries_LT.Description));
             NoSeries_LT."Default Nos." := true;
             NoSeries_LT."Manual Nos." := true;
             NoSeries_LT.Insert();
@@ -277,7 +277,7 @@ codeunit 5079200 "BET FN Fashion Initialize"
         if not NoSeries_LT.Get(AllocationTxt) then begin
             NoSeries_LT.Init();
             NoSeries_LT.Code := AllocationTxt;
-            NoSeries_LT.Description := NoSeriesTxt + ' ' + AllocationTxt;
+            NoSeries_LT.Description := CopyStr(NoSeriesTxt + ' ' + AllocationTxt, 1, MaxStrLen(NoSeries_LT.Description));
             NoSeries_LT."Default Nos." := true;
             NoSeries_LT."Manual Nos." := true;
             NoSeries_LT.Insert();
@@ -293,7 +293,7 @@ codeunit 5079200 "BET FN Fashion Initialize"
         if not NoSeries_LT.Get(SalOrdCorrTxt) then begin
             NoSeries_LT.Init();
             NoSeries_LT.Code := SalOrdCorrTxt;
-            NoSeries_LT.Description := NoSeriesTxt + ' ' + SalOrdCorrTxt;
+            NoSeries_LT.Description := CopyStr(NoSeriesTxt + ' ' + SalOrdCorrTxt, 1, MaxStrLen(NoSeries_LT.Description));
             NoSeries_LT."Default Nos." := true;
             NoSeries_LT."Manual Nos." := true;
             NoSeries_LT.Insert();
@@ -309,7 +309,7 @@ codeunit 5079200 "BET FN Fashion Initialize"
         if not NoSeries_LT.Get(SalDistribTxt) then begin
             NoSeries_LT.Init();
             NoSeries_LT.Code := SalDistribTxt;
-            NoSeries_LT.Description := NoSeriesTxt + ' ' + SalDistribTxt;
+            NoSeries_LT.Description := CopyStr(NoSeriesTxt + ' ' + SalDistribTxt, 1, MaxStrLen(NoSeries_LT.Description));
             NoSeries_LT."Default Nos." := true;
             NoSeries_LT."Manual Nos." := true;
             NoSeries_LT.Insert();
@@ -325,7 +325,7 @@ codeunit 5079200 "BET FN Fashion Initialize"
         if not NoSeries_LT.Get(ProdPlanTxt) then begin
             NoSeries_LT.Init();
             NoSeries_LT.Code := ProdPlanTxt;
-            NoSeries_LT.Description := NoSeriesTxt + ' ' + ProdPlanTxt;
+            NoSeries_LT.Description := CopyStr(NoSeriesTxt + ' ' + ProdPlanTxt, 1, MaxStrLen(NoSeries_LT.Description));
             NoSeries_LT."Default Nos." := true;
             NoSeries_LT."Manual Nos." := true;
             NoSeries_LT.Insert();
@@ -341,7 +341,7 @@ codeunit 5079200 "BET FN Fashion Initialize"
         if not NoSeries_LT.Get(StocktakTxt) then begin
             NoSeries_LT.Init();
             NoSeries_LT.Code := StocktakTxt;
-            NoSeries_LT.Description := NoSeriesTxt + ' ' + StocktakTxt;
+            NoSeries_LT.Description := CopyStr(NoSeriesTxt + ' ' + StocktakTxt, 1, MaxStrLen(NoSeries_LT.Description));
             NoSeries_LT."Default Nos." := true;
             NoSeries_LT."Manual Nos." := true;
             NoSeries_LT.Insert();
@@ -357,7 +357,7 @@ codeunit 5079200 "BET FN Fashion Initialize"
         if not NoSeries_LT.Get(ConsgmInvTxt) then begin
             NoSeries_LT.Init();
             NoSeries_LT.Code := ConsgmInvTxt;
-            NoSeries_LT.Description := NoSeriesTxt + ' ' + ConsgmInvTxt;
+            NoSeries_LT.Description := CopyStr(NoSeriesTxt + ' ' + ConsgmInvTxt, 1, MaxStrLen(NoSeries_LT.Description));
             NoSeries_LT."Default Nos." := true;
             NoSeries_LT."Manual Nos." := true;
             NoSeries_LT.Insert();
@@ -373,7 +373,7 @@ codeunit 5079200 "BET FN Fashion Initialize"
         if not NoSeries_LT.Get(RecBookTxt) then begin
             NoSeries_LT.Init();
             NoSeries_LT.Code := RecBookTxt;
-            NoSeries_LT.Description := NoSeriesTxt + ' ' + RecBookTxt;
+            NoSeries_LT.Description := CopyStr(NoSeriesTxt + ' ' + RecBookTxt, 1, MaxStrLen(NoSeries_LT.Description));
             NoSeries_LT."Default Nos." := true;
             NoSeries_LT."Manual Nos." := true;
             NoSeries_LT.Insert();
@@ -389,7 +389,7 @@ codeunit 5079200 "BET FN Fashion Initialize"
         if not NoSeries_LT.Get(PricelistTxt) then begin
             NoSeries_LT.Init();
             NoSeries_LT.Code := PricelistTxt;
-            NoSeries_LT.Description := NoSeriesTxt + ' ' + PricelistTxt;
+            NoSeries_LT.Description := CopyStr(NoSeriesTxt + ' ' + PricelistTxt, 1, MaxStrLen(NoSeries_LT.Description));
             NoSeries_LT."Default Nos." := true;
             NoSeries_LT."Manual Nos." := true;
             NoSeries_LT.Insert();
@@ -405,7 +405,7 @@ codeunit 5079200 "BET FN Fashion Initialize"
         if not NoSeries_LT.Get(OrdPropTxt) then begin
             NoSeries_LT.Init();
             NoSeries_LT.Code := OrdPropTxt;
-            NoSeries_LT.Description := NoSeriesTxt + ' ' + OrdPropTxt;
+            NoSeries_LT.Description := CopyStr(NoSeriesTxt + ' ' + OrdPropTxt, 1, MaxStrLen(NoSeries_LT.Description));
             NoSeries_LT."Default Nos." := true;
             NoSeries_LT."Manual Nos." := true;
             NoSeries_LT.Insert();
@@ -421,7 +421,7 @@ codeunit 5079200 "BET FN Fashion Initialize"
         if not NoSeries_LT.Get(BundleTxt) then begin
             NoSeries_LT.Init();
             NoSeries_LT.Code := BundleTxt;
-            NoSeries_LT.Description := NoSeriesTxt + ' ' + BundleTxt;
+            NoSeries_LT.Description := CopyStr(NoSeriesTxt + ' ' + BundleTxt, 1, MaxStrLen(NoSeries_LT.Description));
             NoSeries_LT."Default Nos." := true;
             NoSeries_LT."Manual Nos." := true;
             NoSeries_LT.Insert();
@@ -437,7 +437,7 @@ codeunit 5079200 "BET FN Fashion Initialize"
         if not NoSeries_LT.Get(SalOrdCorrTxt) then begin
             NoSeries_LT.Init();
             NoSeries_LT.Code := SalOrdCorrTxt;
-            NoSeries_LT.Description := NoSeriesTxt + ' ' + SalOrdCorrTxt;
+            NoSeries_LT.Description := CopyStr(NoSeriesTxt + ' ' + SalOrdCorrTxt, 1, MaxStrLen(NoSeries_LT.Description));
             NoSeries_LT."Default Nos." := true;
             NoSeries_LT."Manual Nos." := true;
             NoSeries_LT.Insert();
@@ -453,7 +453,7 @@ codeunit 5079200 "BET FN Fashion Initialize"
         if not NoSeries_LT.Get(SalOrdCorrTxt) then begin
             NoSeries_LT.Init();
             NoSeries_LT.Code := SalOrdCorrTxt;
-            NoSeries_LT.Description := NoSeriesTxt + ' ' + SalOrdCorrTxt;
+            NoSeries_LT.Description := CopyStr(NoSeriesTxt + ' ' + SalOrdCorrTxt, 1, MaxStrLen(NoSeries_LT.Description));
             NoSeries_LT."Default Nos." := true;
             NoSeries_LT."Manual Nos." := true;
             NoSeries_LT.Insert();
@@ -469,7 +469,7 @@ codeunit 5079200 "BET FN Fashion Initialize"
         if not NoSeries_LT.Get(PackageTxt) then begin
             NoSeries_LT.Init();
             NoSeries_LT.Code := PackageTxt;
-            NoSeries_LT.Description := NoSeriesTxt + ' ' + PackageTxt;
+            NoSeries_LT.Description := CopyStr(NoSeriesTxt + ' ' + PackageTxt, 1, MaxStrLen(NoSeries_LT.Description));
             NoSeries_LT."Default Nos." := true;
             NoSeries_LT."Manual Nos." := true;
             NoSeries_LT.Insert();
@@ -485,7 +485,7 @@ codeunit 5079200 "BET FN Fashion Initialize"
         if not NoSeries_LT.Get(NosPropTxt) then begin
             NoSeries_LT.Init();
             NoSeries_LT.Code := NosPropTxt;
-            NoSeries_LT.Description := NoSeriesTxt + ' ' + NosPropTxt;
+            NoSeries_LT.Description := CopyStr(NoSeriesTxt + ' ' + NosPropTxt, 1, MaxStrLen(NoSeries_LT.Description));
             NoSeries_LT."Default Nos." := true;
             NoSeries_LT."Manual Nos." := true;
             NoSeries_LT.Insert();

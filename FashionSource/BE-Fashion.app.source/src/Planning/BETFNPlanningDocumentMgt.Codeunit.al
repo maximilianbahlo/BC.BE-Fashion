@@ -167,7 +167,7 @@ codeunit 5138633 "BET FN Planning Document Mgt"
     var
         PlanDocLevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
         DummyDescriptionLbl: Label 'Dummy - ';
-        DummyIndexLbl: Label 'DUMMY';
+        DummyIndexLbl: Label 'DUMMY', MaxLength = 20;
     begin
         // Einfügen von Dummy-Elementen in die Buffer-Tabelle:
         if PlanLevel_PT."Use Dummy" then begin
@@ -1179,7 +1179,7 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         PlanView1_LT.CopyFilters(PlanView_RT);
 
         //### veraltete Viewdaten raussuchen
-        PlanDoc_LT.Get(PlanView_RT.GetFilter("Planning Document No."));
+        PlanDoc_LT.Get(CopyStr(PlanView_RT.GetFilter("Planning Document No."), 1, MaxStrLen(PlanDoc_LT."No.")));
 
         //### Vergleich mit Planwert-Cube
         PlanView1_LT.SetRange("To Update (Plan)", false);
@@ -1297,7 +1297,7 @@ codeunit 5138633 "BET FN Planning Document Mgt"
     begin
         //### Aktualisierung nur für Planungsbelege
 
-        PlanDoc_LT.Get(PlanView_RT.GetFilter("Planning Document No."));
+        PlanDoc_LT.Get(CopyStr(PlanView_RT.GetFilter("Planning Document No."), 1, MaxStrLen(PlanDoc_LT."No.")));
 
         Evaluate(VertLevel_L, PlanView_RT.GetFilter("Planning Document Level"));
 

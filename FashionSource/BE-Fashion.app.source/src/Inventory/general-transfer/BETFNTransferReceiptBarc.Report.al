@@ -488,7 +488,7 @@ report 5407805 "BET FN Transfer Receipt Barc"
         TotalQty_G: Decimal;
         NoOfCopies: Integer;
         NoOfLoops: Integer;
-        CopyLbl: Label 'COPY';
+        CopyLbl: Label 'COPY', MaxLength = 30;
         Description_CaptionLbl: Label 'Description';
         DocumentDate_CaptionLbl: Label 'Doc. Date';
         DocumentNo_CaptionLbl: Label 'Doc. No.';

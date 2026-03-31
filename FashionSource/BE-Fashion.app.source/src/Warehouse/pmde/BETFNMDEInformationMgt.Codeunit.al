@@ -16,7 +16,7 @@ codeunit 5407680 "BET FN MDE Information Mgt"
     /// <returns>Return value of type Text[20].</returns>
     procedure GetMDEScanTitle(): Text[20]
     var
-        InputScanfieldLbl: Label 'Input/Scanfield';
+        InputScanfieldLbl: Label 'Input/Scanfield', MaxLength = 20;
     begin
         exit(InputScanfieldLbl);
     end;
@@ -78,7 +78,7 @@ codeunit 5407680 "BET FN MDE Information Mgt"
     begin
         NoOfDocumentsAllow_L := 0; //all Anzeigen
         if InputBarcode_P <> '' then begin
-            if not WarehouseActivityHeader_PT.Get(WarehouseActivityHeader_PT.Type::Pick, InputBarcode_P) then
+            if not WarehouseActivityHeader_PT.Get(WarehouseActivityHeader_PT.Type::Pick, CopyStr(InputBarcode_P, 1, 20)) then
                 exit(false);
         end else begin
             WarehouseActivityHeader_PT.Reset();
@@ -111,7 +111,7 @@ codeunit 5407680 "BET FN MDE Information Mgt"
     local procedure LookUpWarehouseShipment(InputBarcode_P: Text; var WarehouseActivityHeader_PT: Record "Warehouse Activity Header"; var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"): Boolean
     begin
         if InputBarcode_P <> '' then begin
-            if not WarehouseShipmentHeader_PT.Get(InputBarcode_P) then
+            if not WarehouseShipmentHeader_PT.Get(CopyStr(InputBarcode_P, 1, 20)) then
                 exit(false)
             else
                 CheckAndChooseWhseActivityHeader(WarehouseActivityHeader_PT, WarehouseShipmentHeader_PT);

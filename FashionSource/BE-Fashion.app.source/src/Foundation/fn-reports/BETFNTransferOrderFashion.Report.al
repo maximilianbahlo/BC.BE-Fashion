@@ -923,7 +923,7 @@ report 5079397 "BET FN Transfer Order Fashion"
         NoOfCopies: Integer;
         NoOfLoops: Integer;
         CommentLbl: Label 'Comment';
-        CopyLbl: Label 'COPY';
+        CopyLbl: Label 'COPY', MaxLength = 30;
         HdrDimensionsCaptionLbl: Label 'Header Dimensions';
         LineDimensionsCaptionLbl: Label 'Line Dimensions';
         TotalLbl: Label 'Total';

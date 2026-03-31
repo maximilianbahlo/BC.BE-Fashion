@@ -11,9 +11,9 @@ codeunit 5407568 "Purchasing Blocked" implements "I Register Feature Key", "I Fe
     procedure RegisterFeatureKey(): Record "Feature Key"
     var
         FeatureKey: Record "Feature Key";
-        FunctionLbl: Label 'Enables Purchasing Blocked functionality (Fashion).';
+        FunctionLbl: Label 'Enables Purchasing Blocked functionality (Fashion).', MaxLength = 250;
         LinkTok: Label 'https://dev.azure.com/BE-terna-Development/BC%20DACH/_workitems/edit/32748', Locked = true;
-        NoRollbackReasonLbl: Label 'Purchasing Blocked functionality cannot be rolled back automatically because it wasnt designed to be rolled back.';
+        NoRollbackReasonLbl: Label 'Purchasing Blocked functionality cannot be rolled back automatically because it wasnt designed to be rolled back.', MaxLength = 2048;
     begin
         FeatureKey.Init();
         FeatureKey.Validate("Feature Key", Enum::"Feature Key"::"BET FN Purchasing Blocked");

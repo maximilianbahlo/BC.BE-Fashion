@@ -300,7 +300,7 @@ table 5407531 "BET FN Physical Inventory Mgt"
                 Clear(ItemList_LF);
                 ItemList_LF.LookupMode(true);
                 if ItemList_LF.RunModal() = Action::LookupOK then
-                    Validate("Item Filter", ItemList_LF.GetSelectionFilter());
+                    Validate("Item Filter", CopyStr(ItemList_LF.GetSelectionFilter(), 1, 250));
             end;
 
             trigger OnValidate()

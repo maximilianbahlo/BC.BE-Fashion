@@ -236,7 +236,7 @@ table 5079252 "BET FN Price Mgt Line"
                 ColoursAssigned_LT.Reset();
                 ColoursAssigned_LT.SetFilter("Item No.", "Item No.");
                 if Page.RunModal(0, ColoursAssigned_LT) = Action::LookupOK then
-                    Validate("Colour Code", DelChr("Colour Code" + '|' + ColoursAssigned_LT."Colour Code", '<', '|'));
+                    Validate("Colour Code", CopyStr(DelChr("Colour Code" + '|' + ColoursAssigned_LT."Colour Code", '<', '|'), 1, MaxStrLen("Colour Code")));
             end;
 
             trigger OnValidate()

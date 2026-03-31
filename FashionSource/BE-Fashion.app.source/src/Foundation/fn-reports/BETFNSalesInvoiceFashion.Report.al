@@ -2599,7 +2599,7 @@ report 5079401 "BET FN Sales Invoice Fashion"
         BankNameCaptionLbl: Label 'Bank';
         BillToCustNoLbl: Label 'Bill-to Customer No.';
         ColourLbl: Label 'Colour';
-        CopyLbl: Label ' COPY';
+        CopyLbl: Label ' COPY', MaxLength = 30;
         CountryOfOriginLbl: Label 'Country of Origin';
         DescriptionLbl: Label 'Description';
         DimensionsCaptionLbl: Label 'Header Dimensions';
@@ -2640,8 +2640,8 @@ report 5079401 "BET FN Sales Invoice Fashion"
         QtyLbl: Label 'Qty';
         QuantitiyLbl: Label 'Quantity';
         RegNoCaptionLbl: Label 'Registration No.';
-        SalesInvoiceLbl: Label 'Sales - Invoice%1', Comment = '%1';
-        SalesPrepInvoiceLbl: Label 'Sales - Prepayment Invoice %1', Comment = '%1';
+        SalesInvoiceLbl: Label 'Sales - Invoice%1', Comment = '%1', MaxLength = 250;
+        SalesPrepInvoiceLbl: Label 'Sales - Prepayment Invoice %1', Comment = '%1', MaxLength = 250;
         SellToCustNoLbl: Label 'Sell-to Customer No.';
         ShipmentCaptionLbl: Label 'Shipment';
         ShipmentMethodCaptionLbl: Label 'Shipment Method';

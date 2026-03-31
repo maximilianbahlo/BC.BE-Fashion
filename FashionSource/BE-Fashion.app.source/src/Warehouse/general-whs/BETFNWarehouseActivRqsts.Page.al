@@ -205,12 +205,12 @@ page 5079300 "BET FN Warehouse Activ Rqsts"
 
     local procedure FormCaption(): Text[250]
     var
-        InventoryPickRequestsTxt: Label 'Inventory Pick Requests';
-        InventoryPutawayRequestsTxt: Label 'Inventory Put-away Requests';
-        WarehouseActivityRequestsTxt: Label 'Warehouse Activity Requests';
-        WarehouseMovementRequestsTxt: Label 'Warehouse Movement Requests';
-        WarehousePickRequestsTxt: Label 'Warehouse Pick Requests';
-        WarehousePutawayRequestsTxt: Label 'Warehouse Put-away Requests';
+        InventoryPickRequestsTxt: Label 'Inventory Pick Requests', MaxLength = 250;
+        InventoryPutawayRequestsTxt: Label 'Inventory Put-away Requests', MaxLength = 250;
+        WarehouseActivityRequestsTxt: Label 'Warehouse Activity Requests', MaxLength = 250;
+        WarehouseMovementRequestsTxt: Label 'Warehouse Movement Requests', MaxLength = 250;
+        WarehousePickRequestsTxt: Label 'Warehouse Pick Requests', MaxLength = 250;
+        WarehousePutawayRequestsTxt: Label 'Warehouse Put-away Requests', MaxLength = 250;
     begin
         case Rec."Activity Type" of
             Rec."Activity Type"::"Put-away":

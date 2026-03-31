@@ -81,7 +81,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
         CounterSourceDocOK: Integer;
         CounterSourceDocTotal: Integer;
         FullATONotPostedErr: Label 'Warehouse shipment %1, Line No. %2 cannot be posted, because the full assemble-to-order quantity on the source document line must be shipped first.', Comment = '%1 %2';
-        NoOfSourceDocsPostedMsg: Label 'Number of source documents posted: %1 out of a total of %2.', Comment = '%1 %2';
+        NoOfSourceDocsPostedMsg: Label 'Number of source documents posted: %1 out of a total of %2.', Comment = '%1 %2', MaxLength = 250;
         NothingToPostErr: Label 'There is nothing to post.';
         NotWithinRangeErr: Label 'is not within your range of allowed posting dates';
         ShipLinesPostedMsg: Label 'Ship lines have been posted.';

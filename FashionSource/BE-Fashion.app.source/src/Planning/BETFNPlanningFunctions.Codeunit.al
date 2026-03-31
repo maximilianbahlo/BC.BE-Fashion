@@ -380,7 +380,7 @@ codeunit 5138647 "BET FN Planning Functions"
         ConfirmManagement: Codeunit "Confirm Management";
         Window_L: Dialog;
         i_L: Integer;
-        TotalLineLbl: Label 'Total line';
+        TotalLineLbl: Label 'Total line', MaxLength = 250;
         MsgText_L: Text[250];
     begin
 
@@ -1617,8 +1617,8 @@ codeunit 5138647 "BET FN Planning Functions"
         BETFNPlanningDocumentLevel: Record "BET FN Planning Document Level";
         NoSeries: Codeunit "No. Series";
         IsHandled: Boolean;
-        TotalCodeLbl: Label 'TOTAL';
-        TotalDescLbl: Label 'Total';
+        TotalCodeLbl: Label 'TOTAL', MaxLength = 20;
+        TotalDescLbl: Label 'Total', MaxLength = 30;
     begin
         OnBeforeInsertPlanDoc(BETFNPlanningDocument, IsHandled);
 

@@ -2605,7 +2605,7 @@ report 5079400 "BET FN Sales Order Cnfrmn FN"
         CompanyInfo__Phone_No__CaptionLbl: Label 'Phone No.';
         CompanyInfo__VAT_Registration_No__CaptionLbl: Label 'VAT Reg. No.';
         CompanyInfo_Email_CaptionLbl: Label 'E-Mail';
-        CopyLbl: Label 'COPY';
+        CopyLbl: Label 'COPY', MaxLength = 30;
         DescriptionLbl: Label 'Description';
         DiscountPercentageLbl: Label 'Disc. %';
         DocumenDateLbl: Label 'Document Date';

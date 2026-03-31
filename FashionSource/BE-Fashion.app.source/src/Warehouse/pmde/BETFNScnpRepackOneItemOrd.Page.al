@@ -294,7 +294,7 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
         PackageTypNoExistsErr: Label 'Package type %1 does not exist', Comment = '%1';
         PickingCarriageIsEmptyMsg: Label 'Picking Carriage are empty. All piece are shipped.';
         QtyOverInWhsShipmentErr: Label 'Qty. for Shipment %1 exceeded.', Comment = '%1';
-        RepackContainerMsg: Label 'Repack Container to Package';
+        RepackContainerMsg: Label 'Repack Container to Package', MaxLength = 250;
         SaveWeightMsg: Label 'Weight %1 saved to package %2', Comment = '%1 %2';
         ScanAtFirstEANErr: Label 'Scan at first a EAN Code.';
         ScanAtFirstPackageTypeErr: Label 'At first scan package type or select package manually.';
@@ -303,8 +303,8 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
         ScannedContainerLbl: Label 'Container No. %1 scanned', Comment = '%1';
         ScannedPackageTypeLbl: Label 'Packagetype %1 scanned', Comment = '%1';
         ScannedValueTwoPlaceHolderMsg: Label 'Qty. %1 of item %2 scanned into package', Comment = '%1 %2';
-        ScanSequenceLbl: Label '1. Scan Container / 2. Scan GTIN / 3. Scan Shipping Unit / 4. Scan Weight';
-        ScanSequenceWithShpgStatLbl: Label '0. Scan Shipping Station / 1. Scan Container / 2. Scan GTIN / 3. Scan Shipping Unit / 4. Scan Weight';
+        ScanSequenceLbl: Label '1. Scan Container / 2. Scan GTIN / 3. Scan Shipping Unit / 4. Scan Weight', MaxLength = 250;
+        ScanSequenceWithShpgStatLbl: Label '0. Scan Shipping Station / 1. Scan Container / 2. Scan GTIN / 3. Scan Shipping Unit / 4. Scan Weight', MaxLength = 250;
         ShippingAgendMustbeFilledErr: Label 'Shipping Agend must be filled in Whse. Shipment %1.', Comment = '%1';
         SkipChoosePackageErr: Label 'Manual Package Choice aborted';
         WeightMsg: Label 'Enter the weight';
@@ -390,7 +390,7 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
         if BETFNFeatureKeyMgt.IsShippingStationEnabled() then
             if ShippingStationCode = '' then begin
                 if StrLen(this.Input_G) <= MaxStrLen(ShippingStation.Code) then
-                    if ShippingStation.Get(this.Input_G) then begin
+                    if ShippingStation.Get(CopyStr(this.Input_G, 1, MaxStrLen(ShippingStation.Code))) then begin
                         if not BETFNShpgStatFcts.CheckShippingStation(Input_G) then begin
                             SetError(StrSubstNo(UserAlreadyAssignedTxt, BETFNShpgStatFcts.GetShippingStationCode()));
                             ClearValues(10);
@@ -407,7 +407,7 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
                     end;
             end else
                 if StrLen(this.Input_G) <= MaxStrLen(ShippingStation.Code) then
-                    if ShippingStation.Get(this.Input_G) then begin
+                    if ShippingStation.Get(CopyStr(this.Input_G, 1, MaxStrLen(ShippingStation.Code))) then begin
                         if not BETFNShpgStatFcts.CheckShippingStation(Input_G) then
                             SetError(StrSubstNo(UserAlreadyAssignedTxt, BETFNShpgStatFcts.GetShippingStationCode()));
                         ClearValues(10);
@@ -497,7 +497,7 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
 
         //3. Pakettyp
         if StrLen(Input_G) <= MaxStrLen(ShippingUnit_LT.Code) then
-            if ShippingUnit_LT.Get(Input_G) then     // Pakettyp
+            if ShippingUnit_LT.Get(CopyStr(Input_G, 1, MaxStrLen(ShippingUnit_LT.Code))) then     // Pakettyp
                                                      //Behälter muss als 1. gescannt werden
                 if CheckStep(2, Input_G) then begin
 
@@ -683,7 +683,7 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
         case Step_P of
             1: // Warenausgang
                 begin
-                    WarehouseShipmentHeader_LT.Get(Input_P);
+                    WarehouseShipmentHeader_LT.Get(CopyStr(Input_P, 1, MaxStrLen(WarehouseShipmentHeader_LT."No.")));
                     if WarehouseShipmentHeader_LT.Status <> WarehouseShipmentHeader_LT.Status::Released then begin
                         SetError(StrSubstNo(NotReleasedErr, WarehouseShipmentHeader_LT."No."));
                         exit(false);

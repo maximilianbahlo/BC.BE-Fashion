@@ -552,7 +552,7 @@ report 5079405 "BET FN Purchase Invoice FN"
                         var
                             PurchInvLine_LT: Record "Purch. Inv. Line";
                             VATIdentifier_L: Code[10];
-                            VatAmountTxt: Label 'VAT Amount';
+                            VatAmountTxt: Label 'VAT Amount', MaxLength = 30;
                             VatTxt: Label '%1% VAT', Comment = '%1';
                         begin
                             TempVATAmountLine_GTT.DeleteAll();
@@ -928,7 +928,7 @@ report 5079405 "BET FN Purchase Invoice FN"
 
                 trigger OnAfterGetRecord()
                 var
-                    CopyLbl: Label 'COPY';
+                    CopyLbl: Label 'COPY', MaxLength = 10;
                 begin
                     if Number > 1 then begin
                         OutputNo_G := OutputNo_G + 1;
@@ -961,7 +961,7 @@ report 5079405 "BET FN Purchase Invoice FN"
             trigger OnAfterGetRecord()
             var
                 Language_LC: Codeunit Language;
-                PurchaserTxt: Label 'Purchaser';
+                PurchaserTxt: Label 'Purchaser', MaxLength = 30;
                 TotalExclVatTxt: Label 'Total %1 Excl. VAT', Comment = '%1';
                 TotalInclVatTxt: Label 'Total %1 Incl. VAT', Comment = '%1';
                 TotalTxt: Label 'Total %1', Comment = '%1';
@@ -1192,8 +1192,8 @@ report 5079405 "BET FN Purchase Invoice FN"
 
     local procedure DocumentCaption(): Text[250]
     var
-        PurchInvoiceTxt: Label 'Purchase - Invoice %1', Comment = '%1';
-        PurchPrepInvTxt: Label 'Purchase - Prepayment Invoice %1', Comment = '%1';
+        PurchInvoiceTxt: Label 'Purchase - Invoice %1', Comment = '%1', MaxLength = 250;
+        PurchPrepInvTxt: Label 'Purchase - Prepayment Invoice %1', Comment = '%1', MaxLength = 250;
     begin
         if "Purch. Inv. Header"."Prepayment Invoice" then
             exit(PurchPrepInvTxt);

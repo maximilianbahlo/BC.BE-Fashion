@@ -322,7 +322,7 @@
         FileInStream: InStream;
         LineCount: Integer;
         StorageServiceAuthorization: Interface "Storage Service Authorization";
-        FileContentEmptyErr: Label 'The file content is empty.';
+        FileContentEmptyErr: Label 'The file content is empty.', MaxLength = 250;
         FileOutStream: OutStream;
         Line: Text;
         StorageAccount: Text;

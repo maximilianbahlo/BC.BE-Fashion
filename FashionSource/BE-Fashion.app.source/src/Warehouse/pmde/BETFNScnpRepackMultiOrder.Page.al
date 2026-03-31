@@ -285,8 +285,8 @@ page 5407704 "BET FN Scnp Repack Multi Order"
         ContainerNoErr: Label 'Please, scan Containerno. ';
         ContainerNoLbl: Label 'Container No. %1 scanned', Comment = '%1';
         ContainerPackageNoErr: Label 'For Containernr %1 dont found a package.', Comment = '%1';
-        InformationLbl: Label 'Repack Container to Package (1. Scan Container / 2. Scan Shipping Unit)';
-        InformationWithShpgStatLbl: Label 'Repack Container to Package (0. Scan Shipping Station / 1. Scan Container / 2. Scan Shipping Unit)';
+        InformationLbl: Label 'Repack Container to Package (1. Scan Container / 2. Scan Shipping Unit)', MaxLength = 250;
+        InformationWithShpgStatLbl: Label 'Repack Container to Package (0. Scan Shipping Station / 1. Scan Container / 2. Scan Shipping Unit)', MaxLength = 250;
         InvalidValueErr: Label 'Invalid Value. %1', Comment = '%1';
         NoPackageChooseErr: Label 'No package selected';
         NoPackageForWhsShipErr: Label 'No packages available for Shipment %1', Comment = '%1';
@@ -366,7 +366,7 @@ page 5407704 "BET FN Scnp Repack Multi Order"
         if BETFNFeatureKeyMgt.IsShippingStationEnabled() then
             if ShippingStationCode = '' then begin
                 if StrLen(this.Input_G) <= MaxStrLen(ShippingStation.Code) then
-                    if ShippingStation.Get(this.Input_G) then begin
+                    if ShippingStation.Get(CopyStr(this.Input_G, 1, MaxStrLen(ShippingStation.Code))) then begin
                         if not BETFNShpgStatFcts.CheckShippingStation(Input_G) then begin
                             SetError(StrSubstNo(UserAlreadyAssignedTxt, BETFNShpgStatFcts.GetShippingStationCode()));
                             ClearValues(10);
@@ -383,7 +383,7 @@ page 5407704 "BET FN Scnp Repack Multi Order"
                     end;
             end else
                 if StrLen(this.Input_G) <= MaxStrLen(ShippingStation.Code) then
-                    if ShippingStation.Get(this.Input_G) then begin
+                    if ShippingStation.Get(CopyStr(this.Input_G, 1, MaxStrLen(ShippingStation.Code))) then begin
                         if not BETFNShpgStatFcts.CheckShippingStation(Input_G) then
                             SetError(StrSubstNo(UserAlreadyAssignedTxt, BETFNShpgStatFcts.GetShippingStationCode()));
                         ClearValues(10);
@@ -421,8 +421,8 @@ page 5407704 "BET FN Scnp Repack Multi Order"
 
         //2. Pakettyp
         if StrLen(Input_G) <= MaxStrLen(ShippingUnit_LT.Code) then
-            if ShippingUnit_LT.Get(Input_G) then     // package type
-                                                     //Behälter muss als 1. gescannt werden
+            if ShippingUnit_LT.Get(CopyStr(Input_G, 1, MaxStrLen(ShippingUnit_LT.Code))) then     // package type
+                                                                                                  //Behälter muss als 1. gescannt werden
                 if CheckStep(2, Input_G) then begin
 
                     ShippingUnit_GT := ShippingUnit_LT;
@@ -599,7 +599,7 @@ page 5407704 "BET FN Scnp Repack Multi Order"
         case Step_P of
             1: // Warenausgang
                 begin
-                    WarehouseShipmentHeader_LT.Get(Input_P);
+                    WarehouseShipmentHeader_LT.Get(CopyStr(Input_P, 1, MaxStrLen(WarehouseShipmentHeader_LT."No.")));
                     if WarehouseShipmentHeader_LT.Status <> WarehouseShipmentHeader_LT.Status::Released then begin
                         SetError(StrSubstNo(WhsShipNoReleasedErr, WarehouseShipmentHeader_LT."No."));
                         exit(false);

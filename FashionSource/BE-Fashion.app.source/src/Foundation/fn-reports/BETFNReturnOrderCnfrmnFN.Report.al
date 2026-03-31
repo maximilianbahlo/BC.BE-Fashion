@@ -1650,7 +1650,7 @@ report 5079404 "BET FN Return Order Cnfrmn FN"
         AmountLbl: Label 'Amount';
         BankNameCaptionLbl: Label 'Bank';
         ColourLbl: Label 'Colour';
-        CopyLbl: Label ' COPY';
+        CopyLbl: Label ' COPY', MaxLength = 30;
         DocDateCaptionLbl: Label 'Document Date';
         EmailCaptionLbl: Label 'E-Mail';
         ExchangeRateLbl: Label 'Exchange rate: %1/%2', Comment = '%1 %2';
@@ -1668,7 +1668,7 @@ report 5079404 "BET FN Return Order Cnfrmn FN"
         QuantityLbl: Label 'Quantity';
         ReturnOrderConfirmationLbl: Label 'Return Order Confirmation %1', Comment = '%1';
         ReturnOrderNoCaptionLbl: Label 'Return Order No.';
-        SalespersonLbl: Label 'Salesperson';
+        SalespersonLbl: Label 'Salesperson', MaxLength = 30;
         ShiptoAddrCaptionLbl: Label 'Ship-to Address';
         SizeLbl: Label 'Size';
         SrLbl: Label 'SR';

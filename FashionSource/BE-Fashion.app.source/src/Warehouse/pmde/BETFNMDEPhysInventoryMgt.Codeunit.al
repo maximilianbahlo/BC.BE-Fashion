@@ -84,7 +84,7 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         BinNotExistingTxt: Label 'Bin %1 does not exist in location %2.', Comment = '%1 %2';
     begin
         MDEProcess_PT.TestField("Location Code");
-        if Bin_LT.Get(MDEProcess_PT."Location Code", Value_P) then begin
+        if Bin_LT.Get(MDEProcess_PT."Location Code", CopyStr(Value_P, 1, 20)) then begin
             WarehouseEntry_LT.Reset();
             WarehouseEntry_LT.SetCurrentKey("Bin Code", "Location Code", "Item No.");
             WarehouseEntry_LT.SetRange("Bin Code", Bin_LT.Code);
@@ -116,12 +116,12 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         LocNotConfiguredTxt: Label 'Location %1 for %2 %3 not setup.', Comment = '%1 %2 %3';
         LocNotExistingTxt: Label 'Location %1 doesn''t exists.', Comment = '%1';
     begin
-        if not Location_LT.Get(Value_P) then begin
+        if not Location_LT.Get(CopyStr(Value_P, 1, 10)) then begin
             ErrorMessage_P := StrSubstNo(LocNotExistingTxt, Value_P);
             exit(false);
         end;
 
-        if not WarehouseEmployee_LT.Get(UserId, Value_P) then begin
+        if not WarehouseEmployee_LT.Get(UserId, CopyStr(Value_P, 1, 10)) then begin
             ErrorMessage_P := StrSubstNo(LocNotConfiguredTxt, Value_P, WarehouseEmployee_LT.TableCaption, UserId);
             exit(false);
         end;
@@ -144,7 +144,7 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         PhysInvtOrderHeader_LT: Record "Phys. Invt. Order Header";
         PhysInvNotFoundTxt: Label '%1 (%2) was not found.', Comment = '%1 %2';
     begin
-        if not PhysInvtOrderHeader_LT.Get(Value_P) then begin
+        if not PhysInvtOrderHeader_LT.Get(CopyStr(Value_P, 1, 10)) then begin
             ErrorMessage_P := StrSubstNo(PhysInvNotFoundTxt, PhysInvtOrderHeader_LT.TableCaption, Value_P);
             exit(false);
         end;

@@ -1658,7 +1658,7 @@ report 5079321 "BET FN Return Order Fashion"
         BankAccNoCaptionLbl: Label 'Account No.';
         BankNameCaptionLbl: Label 'Bank';
         ColourLbl: Label 'Colour';
-        CopyLbl: Label 'COPY';
+        CopyLbl: Label 'COPY', MaxLength = 30;
         DirectUnitCostCaptionLbl: Label 'Direct Unit Cost';
         DiscPercentCaptionLbl: Label 'Discount %';
         DocumentDateCaptionLbl: Label 'Document Date';
@@ -1674,7 +1674,7 @@ report 5079321 "BET FN Return Order Fashion"
         LocalCurrencyLbl: Label 'Local Currency';
         PageLbl: Label 'Page %1', Comment = '%1';
         PhoneNoCaptionLbl: Label 'Phone No.';
-        PurchaserLbl: Label 'Purchaser';
+        PurchaserLbl: Label 'Purchaser', MaxLength = 30;
         QuantityLbl: Label 'Quantity';
         ReturnOrderLbl: Label 'Return Order %1', Comment = '%1';
         ReturnOrderNoCaptionLbl: Label 'Return Order No.';

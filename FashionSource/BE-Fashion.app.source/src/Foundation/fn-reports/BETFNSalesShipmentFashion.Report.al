@@ -1630,7 +1630,7 @@ report 5079402 "BET FN Sales Shipment Fashion"
         BilltoAddressCaptionLbl: Label 'Bill-to Address';
         BillToCustomerNoLbl: Label 'Bill-to Customer No.';
         ColourLbl: Label 'Colour';
-        CopyLbl: Label 'COPY';
+        CopyLbl: Label 'COPY', MaxLength = 30;
         DescriptionCaptionLbl: Label 'Description';
         DescriptionLbl: Label 'Description';
         DocumentDateCaptionLbl: Label 'Document Date';
@@ -1646,7 +1646,7 @@ report 5079402 "BET FN Sales Shipment Fashion"
         NoLbl: Label 'No.';
         PageCaptionCapLbl: Label 'Page %1 of %2', Comment = '%1 %2';
         PhoneNoCaptionLbl: Label 'Phone No.';
-        PriceLbl: Label 'Price';
+        PriceLbl: Label 'Price', MaxLength = 50;
         QuantityCaptionLbl: Label 'Quantity';
         QuantityLbl: Label 'Quantity';
         SalesShipmentLbl: Label 'Sales - Shipment %1', Comment = '%1';
@@ -1656,10 +1656,10 @@ report 5079402 "BET FN Sales Shipment Fashion"
         ShipmentNoCaptionLbl: Label 'Shipment No.';
         SizeLbl: Label 'Size';
         SrLbl: Label 'SR';
-        SuggRetailPriceLbl: Label 'Sugg. Retail Price';
+        SuggRetailPriceLbl: Label 'Sugg. Retail Price', MaxLength = 50;
         TotalLbl: Label 'Total';
         TotalQuantityLbl: Label 'Total Quantity';
-        TotalValueLbl: Label 'Total Value';
+        TotalValueLbl: Label 'Total Value', MaxLength = 50;
         UomLbl: Label 'UOM';
         VATRegNoCaptionLbl: Label 'VAT Reg. No.';
         YourReferenceLbl: Label 'Your Reference';

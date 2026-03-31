@@ -386,7 +386,7 @@ table 5594100 "BET FN Pull Back Header"
             Clear(UserSetup_LT);
 
         if UserSetup_LT."Salespers./Purch. Code" <> '' then
-            Validate("Purchaser Code", UserSetup_LT."Salespers./Purch. Code");
+            Validate("Purchaser Code", CopyStr(UserSetup_LT."Salespers./Purch. Code", 1, MaxStrLen("Purchaser Code")));
     end;
 
     trigger OnModify()

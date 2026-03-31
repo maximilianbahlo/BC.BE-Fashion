@@ -235,7 +235,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
         if IsHandled then
             exit(ErrorText = '');
 
-        if BETFNPackageHeader.Get(Value) then
+        if BETFNPackageHeader.Get(CopyStr(Value, 1, 20)) then
             exit(ScanExistingPackage(TempBETFNMDEProcess
                                , WarehouseActivityHeader
                                , WarehouseActivityLine
@@ -275,7 +275,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
         //1. Wenn noch kein Logistikbeleg gescannt, aber mit Paket gestartet wird (Einstieg über Paket)
         //2. Gehört dieses Paket zum richtigen WA
         //3. Wenn ja, WA und Kommissionierung aktivieren, das in diese Paket gescant wird
-        PackageHeader.Get(Value);
+        PackageHeader.Get(CopyStr(Value, 1, 20));
         PackageHeader.TestField("Warehouse Activity No.");
         PackageHeader.TestField("Shipment No.");
         PackageHeader.TestField(Status, PackageHeader.Status::Open);
@@ -334,12 +334,12 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
         //kann dann nur noch ein neues Paket sein
         //Längen Prüfung einbauen?
         if TempBETFNMDEProcess."Curr. Package to Pick in" = '' then begin
-            if BETFNPackageHeader.Get(Value) then begin
+            if BETFNPackageHeader.Get(CopyStr(Value, 1, 20)) then begin
                 ErrorText := PackageNumberExistsMsg;
                 exit(false);
             end;
 
-            if BETFNPackageHeaderArchive.Get(Value) then begin
+            if BETFNPackageHeaderArchive.Get(CopyStr(Value, 1, 20)) then begin
                 ErrorText := PackageNumberExistsAsArchiveMsg;
                 exit(false);
             end;

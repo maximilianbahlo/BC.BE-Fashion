@@ -576,7 +576,7 @@ codeunit 5079331 "BET FN Create Sales Matrix"
 
     procedure CreateDisposableLine(SizeRun_P: Code[10]; Colour_P: Code[35]; Summary_P: Decimal)
     var
-        DisposableLbl: Label 'disposable';
+        DisposableLbl: Label 'disposable', MaxLength = 50;
     begin
         TempInventoryMatrix_GT.Init();
         TempInventoryMatrix_GT."Item No." := Item2_GT."No.";

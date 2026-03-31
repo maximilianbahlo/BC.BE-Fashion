@@ -54,7 +54,7 @@ codeunit 5138639 "BET FN Calculate Top Down"
         //### bei allen Verteilungsarten (außer nach Plan) muß gewarnt werden, um ein versehentliches
         //### Überschreiben der bereits eingegebenen Planzahlen auf unteren Ebenen zu vermeiden:
         //### 070731
-        if PlanDoc_LT.Get(PlanView_RT.GetFilter("Planning Document No.")) and
+        if PlanDoc_LT.Get(CopyStr(PlanView_RT.GetFilter("Planning Document No."), 1, MaxStrLen(PlanDoc_LT."No."))) and
           (PlanDoc_LT."Distribution Type" <> PlanDoc_LT."Distribution Type"::Planwerte) then
             if not ConfirmManagement.GetResponse(StrSubstNo(DistributeQst, PlanDoc_LT."Distribution Type"), false) then
                 exit;
@@ -108,7 +108,7 @@ codeunit 5138639 "BET FN Calculate Top Down"
         end;
 
         //### bei allen Verteilungsarten (außer nach Plan) muß nach dem ersten Top-Down auf Plan umgestellt werden
-        if PlanDoc_LT.Get(PlanView_RT.GetFilter("Planning Document No.")) and
+        if PlanDoc_LT.Get(CopyStr(PlanView_RT.GetFilter("Planning Document No."), 1, MaxStrLen(PlanDoc_LT."No."))) and
           (PlanDoc_LT."Distribution Type" <> PlanDoc_LT."Distribution Type"::Planwerte) then begin
             PlanDoc_LT."Distribution Type" := PlanDoc_LT."Distribution Type"::Planwerte;
             PlanDoc_LT.Modify();

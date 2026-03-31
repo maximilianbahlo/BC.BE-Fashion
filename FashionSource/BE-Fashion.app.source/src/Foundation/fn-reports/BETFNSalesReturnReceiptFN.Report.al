@@ -1191,7 +1191,7 @@ report 5079231 "BET FN Sales Return Receipt FN"
         CompanyInfoGiroNoCaptionLbl: Label 'Giro No.';
         CompanyInfoPhoneNoCaptionLbl: Label 'Phone No.';
         CompanyInfoVATRegNoCptnLbl: Label 'VAT Reg. No.';
-        CopyLbl: Label 'COPY';
+        CopyLbl: Label 'COPY', MaxLength = 30;
         DocumentDateCaptionLbl: Label 'Document Date';
         EmailCaptionLbl: Label 'E-Mail';
         HeaderDimensionsCaptionLbl: Label 'Header Dimensions';
@@ -1201,7 +1201,7 @@ report 5079231 "BET FN Sales Return Receipt FN"
         QtyLbl: Label 'Qty';
         ReturnRcptHdrShptDtCptnLbl: Label 'Shipment Date';
         ReturnReceiptHeaderNoCptnLbl: Label 'Receipt No.';
-        SalespersonLbl: Label 'Salesperson';
+        SalespersonLbl: Label 'Salesperson', MaxLength = 20;
         SalesReturnReceiptLbl: Label 'Sales - Return Receipt %1', Comment = '%1';
         SizeLbl: Label 'Size';
         SrLbl: Label 'SR';

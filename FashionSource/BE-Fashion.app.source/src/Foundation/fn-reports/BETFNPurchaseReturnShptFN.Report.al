@@ -1219,14 +1219,14 @@ report 5079407 "BET FN Purchase Return Shpt FN"
         CompanyInfoHomePageCaptionLbl: Label 'Home Page';
         CompanyInfoPhoneNoCaptionLbl: Label 'Phone No.';
         CompanyInfoVATRegNoCaptionLbl: Label 'VAT Reg. No.';
-        CopyLbl: Label ' COPY';
+        CopyLbl: Label ' COPY', MaxLength = 30;
         DocumentDataCaptionLbl: Label 'Document Date';
         HeaderDimensionsCaptionLbl: Label 'Header Dimensions';
         LineDimensionsCaptionLbl: Label 'Line Dimensions';
         PageLbl: Label 'Page';
         PaytoAddressCaptionLbl: Label 'Pay-to Address';
         PurchaseReturnShipmentLbl: Label 'Purchase - Return Shipment%1', Comment = '%1';
-        PurchaserLbl: Label 'Purchaser';
+        PurchaserLbl: Label 'Purchaser', MaxLength = 30;
         QuantityLbl: Label 'Quantity';
         ReturnReasonLbl: Label 'Return Reason';
         ReturnShipmentHeaderNoCaptionLbl: Label 'Shipment No.';

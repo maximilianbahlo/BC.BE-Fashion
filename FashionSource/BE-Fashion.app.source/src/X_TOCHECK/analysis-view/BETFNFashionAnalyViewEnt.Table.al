@@ -76,10 +76,10 @@ table 5079340 "BET FN Fashion Analy View Ent"
 
     procedure GetCaptionClass(AnalysisViewDimType_P: Integer): Text[250]
     var
-        Dimension1ValueCodeTxt: Label '1,5,,Dimension 1 Value Code';
-        Dimension2ValueCodeTxt: Label '1,5,,Dimension 2 Value Code';
-        Dimension3ValueCodeTxt: Label '1,5,,Dimension 3 Value Code';
-        Dimension4ValueCodeTxt: Label '1,5,,Dimension 4 Value Code';
+        Dimension1ValueCodeTxt: Label '1,5,,Dimension 1 Value Code', MaxLength = 250;
+        Dimension2ValueCodeTxt: Label '1,5,,Dimension 2 Value Code', MaxLength = 250;
+        Dimension3ValueCodeTxt: Label '1,5,,Dimension 3 Value Code', MaxLength = 250;
+        Dimension4ValueCodeTxt: Label '1,5,,Dimension 4 Value Code', MaxLength = 250;
     begin
         if AnalysisView_GT.Code <> "Analysis View Code" then
             AnalysisView_GT.Get("Analysis View Code");

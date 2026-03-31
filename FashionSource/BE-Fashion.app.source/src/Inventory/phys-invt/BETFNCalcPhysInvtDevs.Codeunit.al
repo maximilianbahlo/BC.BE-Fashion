@@ -100,7 +100,7 @@ codeunit 5079231 "BET FN Calc Phys Invt Devs"
         i: Integer;
         SumEntryNo_L: array[6] of Integer;
         CalculateDeviancesLbl: Label 'Calculate Deviances #1#', Comment = '%1';
-        FormatTxt: Label '_/_';
+        FormatTxt: Label '_/_', MaxLength = 10;
         QueryDataLbl: Label 'Query Data';
         Donut_L: Option "-","\","|","/";
     begin
@@ -244,16 +244,16 @@ codeunit 5079231 "BET FN Calc Phys Invt Devs"
         CalculateDeviancesLbl: Label 'Calculate Deviances #1#', Comment = '%1';
         QueryDataLbl: Label 'Query Data';
         Donut_L: Option "-","\","|","/";
-        NotEmptyLbl: Label '_/_';
+        NotEmptyLbl: Label '_/_', MaxLength = 35;
     begin
 
         // Fast ?
 
         xItemColour_L := NotEmptyLbl;
-        xItemNo_L := NotEmptyLbl;
-        xItemCategory_L := NotEmptyLbl;
-        xMainWaregroup_L := NotEmptyLbl;
-        xDivision_L := NotEmptyLbl;
+        xItemNo_L := CopyStr(NotEmptyLbl, 1, MaxStrLen(xItemNo_L));
+        xItemCategory_L := CopyStr(NotEmptyLbl, 1, MaxStrLen(xItemCategory_L));
+        xMainWaregroup_L := CopyStr(NotEmptyLbl, 1, MaxStrLen(xMainWaregroup_L));
+        xDivision_L := CopyStr(NotEmptyLbl, 1, MaxStrLen(xDivision_L));
 
         PhysInvDevianceLoop_LQ.SetRange(DocumentNo, PostPhysInvtOrderHeader_PT."No.");
 

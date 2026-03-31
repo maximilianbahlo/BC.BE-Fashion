@@ -199,7 +199,7 @@ page 5232589 "BET FN Stock Value Entries"
                     SourceTableName_L := CopyStr(ObjTransl_LT.TranslateObject(ObjTransl_LT."Object Type"::Table, 27), 1, 100);
                     SourceFilter_L := Rec.GetFilter("Item No.");
                     if MaxStrLen(Item_LT."No.") >= StrLen(SourceFilter_L) then
-                        if Item_LT.Get(SourceFilter_L) then
+                        if Item_LT.Get(CopyStr(SourceFilter_L, 1, MaxStrLen(Item_LT."No."))) then
                             Description_L := Item_LT.Description;
                 end;
             Rec.GetFilter("Location Code") <> '':
@@ -207,7 +207,7 @@ page 5232589 "BET FN Stock Value Entries"
                     SourceTableName_L := CopyStr(ObjTransl_LT.TranslateObject(ObjTransl_LT."Object Type"::Table, 14), 1, 100);
                     SourceFilter_L := Rec.GetFilter("Location Code");
                     if MaxStrLen(Location_LT.Code) >= StrLen(SourceFilter_L) then
-                        if Location_LT.Get(SourceFilter_L) then
+                        if Location_LT.Get(CopyStr(SourceFilter_L, 1, MaxStrLen(Location_LT.Code))) then
                             Description_L := Location_LT.Name;
                 end;
         end;

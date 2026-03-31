@@ -8,7 +8,7 @@ codeunit 5407510 "BET FN Top Five Items Cht Mgt"
     Permissions = tabledata "Item" = r;
 
     var
-        AllOtherItemsTxt: Label 'All Other Items';
+        AllOtherItemsTxt: Label 'All Other Items', MaxLength = 100;
         ItemXCaptionTxt: Label 'Item Name';
         SalesLCYYCaptionTxt: Label 'Sales (LCY)';
 

@@ -2041,7 +2041,7 @@ report 5079403 "BET FN Sales Credit Memo FN"
         CompanyInfoPhoneNoCaptionLbl: Label 'Phone No.';
         CompanyInfoRegNoCaptionLbl: Label 'Reg. No.';
         CompanyInfoVATRegNoCaptionLbl: Label 'VAT Reg. No.';
-        CopyLbl: Label 'COPY';
+        CopyLbl: Label 'COPY', MaxLength = 30;
         DESalesHeaderNoLbl: Label 'Corrective Invoice No.';
         DescriptionLbl: Label 'Description';
         DiscLbl: Label 'Disc. %';

@@ -27,7 +27,7 @@ codeunit 5138642 "BET FN Planning Analysis Mgt"
         Window_L: Dialog;
         LineNo_L: Integer;
         CalculateLinesTxt: Label 'Calculate lines...';
-        TotalTxt: Label 'Total';
+        TotalTxt: Label 'Total', MaxLength = 250;
     begin
 
         Window_L.Open(CalculateLinesTxt);

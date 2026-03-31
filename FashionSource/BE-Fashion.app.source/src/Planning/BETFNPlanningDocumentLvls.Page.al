@@ -167,7 +167,7 @@ page 5138644 "BET FN Planning Document Lvls"
                     end;
                 }
             }
-            group("Function")
+            group(Function)
             {
                 Caption = 'Functions';
                 action("Edit Source Records")
@@ -238,9 +238,9 @@ page 5138644 "BET FN Planning Document Lvls"
         LevelLbl: Label ' Levels';
     begin
         Rec.FilterGroup(2);
-        if not PlanDoc_GT.Get(Rec.GetFilter("Planning Document No.")) then begin
+        if not PlanDoc_GT.Get(CopyStr(Rec.GetFilter("Planning Document No."), 1, MaxStrLen(PlanDoc_GT."No."))) then begin
             Rec.FilterGroup(0);
-            PlanDoc_GT.Get(Rec.GetFilter("Planning Document No."));
+            PlanDoc_GT.Get(CopyStr(Rec.GetFilter("Planning Document No."), 1, MaxStrLen(PlanDoc_GT."No.")));
         end;
         Rec.FilterGroup(0);
 

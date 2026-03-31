@@ -2288,7 +2288,7 @@ report 5079320 "BET FN Purchase Order Fashion"
         CompanyInfo__Giro_No__CaptionLbl: Label 'Giro No.';
         CompanyInfo__Phone_No__CaptionLbl: Label 'Phone No.';
         CompanyInfo__VAT_Registration_No__CaptionLbl: Label 'VAT Reg. No.';
-        CopyLbl: Label 'COPY';
+        CopyLbl: Label 'COPY', MaxLength = 30;
         Direct_Unit_CostCaptionLbl: Label 'Price';
         DiscountPercentLbl: Label 'Disc. %';
         ExchangeRateLbl: Label 'Exchange rate: %1/%2', Comment = '%1 %2';
@@ -2324,7 +2324,6 @@ report 5079320 "BET FN Purchase Order Fashion"
         SizeLbl: Label 'Size';
         SrLbl: Label 'SR';
         SubtotalCaptionLbl: Label 'Subtotal';
-        // PurchaserLbl: Label 'Purchaser';
         Total2Lbl: Label 'Total';
         UoMLbl: Label 'UOM';
         VALVATAmountLCY_Control158CaptionLbl: Label 'VAT Amount';

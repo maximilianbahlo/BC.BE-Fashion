@@ -65,6 +65,7 @@ codeunit 5079252 "BET FN Price Mgt"
     begin
         LastEntryNo_L := GetLastEntryNo(PriceManagementLine_PT);
 
+#pragma warning disable PC0022
         ItemVariant_LT.Reset();
         ItemVariant_LT.SetRange("Item No.", Item_PT."No.");
         if Item_PT.GetFilter("Variant Filter") <> '' then
@@ -73,6 +74,7 @@ codeunit 5079252 "BET FN Price Mgt"
             ItemVariant_LT.SetFilter("BET FN Colour", '%1', Item_PT.GetFilter("BET FN Colour Filter"));
         if not HideDialog_G then
             DialogMgt_LC.OpenDialog(ItemVariant_LT.Count(), CalculateTxt);
+#pragma warning restore PC0022
         if ItemVariant_LT.FindSet() then
             repeat
                 InsertItemVariant(ItemVariant_LT,
@@ -1267,7 +1269,7 @@ codeunit 5079252 "BET FN Price Mgt"
     procedure InsertOldPriceIntoPriceMatrix(var MatrixBuffer_PTT: Record "BET FN Matrix Buffer" temporary; PriceMgtDetailLine_PT: Record "BET FN Price Mgt Detail Line"; var EntryNo_P: Integer; SizeRunGroup_P: Code[10])
     var
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
-        OldPriceTxt: Label 'Old Price';
+        OldPriceTxt: Label 'Old Price', MaxLength = 100;
     begin
         MatrixBuffer_PTT.Reset();
         MatrixBuffer_PTT.SetRange("Item No.", PriceMgtDetailLine_PT."Item No.");
@@ -1302,7 +1304,7 @@ codeunit 5079252 "BET FN Price Mgt"
     procedure InsertNewPriceIntoPriceMatrix(var MatrixBuffer_PTT: Record "BET FN Matrix Buffer" temporary; PriceMgtDetailLine_PT: Record "BET FN Price Mgt Detail Line"; var EntryNo_P: Integer; SizeRunGroup_P: Code[10])
     var
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
-        NewPriceTxt: Label 'New Price';
+        NewPriceTxt: Label 'New Price', MaxLength = 100;
     begin
         MatrixBuffer_PTT.Reset();
         MatrixBuffer_PTT.SetRange("Item No.", PriceMgtDetailLine_PT."Item No.");

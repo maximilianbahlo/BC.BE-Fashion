@@ -32,7 +32,7 @@ codeunit 5407507 "BET FN General Scan Mgt"
             PackageHeader_LT."No." := '';
         PackageHeader_LT.Validate("Shipment No.", WhsShipHeader_PT."No.");
         if ShippingUnit_G <> '' then
-            PackageHeader_LT.Validate("Shipping Unit", ShippingUnit_G);
+            PackageHeader_LT.Validate("Shipping Unit", CopyStr(ShippingUnit_G, 1, MaxStrLen(PackageHeader_LT."Shipping Unit")));
         if WarehouseActivityNo_G <> '' then
             PackageHeader_LT."Warehouse Activity No." := WarehouseActivityNo_G;
         FillAddionalFieldsPackageHeader(PackageHeader_LT, WhsShipHeader_PT."No.");

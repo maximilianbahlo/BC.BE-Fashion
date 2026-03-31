@@ -628,7 +628,7 @@ report 5079406 "BET FN Purchase Credit Memo FN"
                     var
                         PurchCrMemoLine: Record "Purch. Cr. Memo Line";
                         VATIdentifier: Code[20];
-                        VatAmountTxt: Label 'VAT Amount';
+                        VatAmountTxt: Label 'VAT Amount', MaxLength = 30;
                         VatTxt: Label '%1% VAT', Comment = '%1';
                     begin
                         if PrintMatrix_G then
@@ -1853,7 +1853,7 @@ report 5079406 "BET FN Purchase Credit Memo FN"
         BankAccountNoCaptionLbl: Label 'Account No.';
         BankNameCaptionLbl: Label 'Bank';
         ColourLbl: Label 'Colour';
-        CopyLbl: Label 'COPY';
+        CopyLbl: Label 'COPY', MaxLength = 30;
         DirectUnitCostCaptionLbl: Label 'Price';
         DiscLbl: Label 'Disc. %';
         DocumentDateCaptionLbl: Label 'Document Date';
@@ -1924,8 +1924,8 @@ report 5079406 "BET FN Purchase Credit Memo FN"
 
     local procedure DocumentCaption(): Text[250]
     var
-        PurchaseCreditMemoTxt: Label 'Purchase - Credit Memo %1', Comment = '%1';
-        PurchPrepCredMemoTxt: Label 'Purchase - Prepmt. Credit Memo %1', Comment = '%1';
+        PurchaseCreditMemoTxt: Label 'Purchase - Credit Memo %1', Comment = '%1', MaxLength = 250;
+        PurchPrepCredMemoTxt: Label 'Purchase - Prepmt. Credit Memo %1', Comment = '%1', MaxLength = 250;
     begin
         if "Purch. Cr. Memo Hdr."."Prepayment Credit Memo" then
             exit(PurchPrepCredMemoTxt);

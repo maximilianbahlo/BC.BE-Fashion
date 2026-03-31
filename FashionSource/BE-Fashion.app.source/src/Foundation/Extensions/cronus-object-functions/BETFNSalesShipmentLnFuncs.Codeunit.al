@@ -203,7 +203,7 @@ codeunit 5232561 "BET FN Sales Shipment Ln Funcs"
     var
         SalesShpmtHeader_LT: Record "Sales Shipment Header";
         TranslationHelper: Codeunit "Translation Helper";
-        ShippedToTxt: Label 'Shipped to';
+        ShippedToTxt: Label 'Shipped to', MaxLength = 100;
         IsHandled: Boolean;
     begin
         IsHandled := false;

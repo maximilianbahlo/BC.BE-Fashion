@@ -298,8 +298,8 @@ page 5079309 "BET FN Phys Invt Rcdg Barc"
         PhysInvRecordingLine_LT: Record "Phys. Invt. Record Line";
         PhysInvRecordingMgt_LC: Codeunit "BET FN Physical Invt Rcdg Mgt";
         DecimalBuffer_L: Decimal;
-        BarcodeConfirmedTxt: Label 'Barcode confirmed';
-        CancelTxt: Label 'Cancel';
+        BarcodeConfirmedTxt: Label 'Barcode confirmed', MaxLength = 30;
+        CancelTxt: Label 'Cancel', MaxLength = 30;
         BarcodeType_L: Enum "BET FN Identification Nos Type";
     begin
         case InputType_G of

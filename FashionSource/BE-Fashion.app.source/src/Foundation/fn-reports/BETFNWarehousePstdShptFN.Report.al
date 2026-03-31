@@ -1074,9 +1074,9 @@ report 5079413 "BET FN Warehouse Pstd Shpt FN"
         CurrReportNo: Integer;
         ColourLbl: Label 'Colour';
         CurrReportPAGENOCaptionLbl: Label 'Page';
-        CustomerNoLbl: Label 'Customer No.';
+        CustomerNoLbl: Label 'Customer No.', MaxLength = 50;
         DescriptionLbl: Label 'Description';
-        DestLocationLbl: Label 'Dest. Location';
+        DestLocationLbl: Label 'Dest. Location', MaxLength = 50;
         EmailLbl: Label 'E-Mail';
         ExternalDocumentNoLbl: Label 'External Document No.';
         FaxNoLbl: Label 'Fax No.';
@@ -1096,7 +1096,7 @@ report 5079413 "BET FN Warehouse Pstd Shpt FN"
         TotalQuantityLbl: Label 'Total Quantity';
         TotalValueLbl: Label 'Total Value';
         UomLbl: Label 'UOM';
-        VendorNoLbl: Label 'Vendor No.';
+        VendorNoLbl: Label 'Vendor No.', MaxLength = 50;
         WarehousePostedShipmentCaptionLbl: Label 'Warehouse Posted Shipment';
         WarehouseShipmentNoLbl: Label 'Warehouse Shipment No.';
         CompAddr_G: array[8] of Text[50];

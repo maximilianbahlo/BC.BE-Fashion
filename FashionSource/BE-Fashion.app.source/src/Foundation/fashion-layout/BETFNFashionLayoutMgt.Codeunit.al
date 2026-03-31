@@ -16,8 +16,8 @@ codeunit 5407727 "BET FN Fashion Layout Mgt"
                       tabledata "Company Information" = r;
 
     var
-        PurchaserTxt: Label 'Purchaser';
-        SalespersonTxt: Label 'Salesperson';
+        PurchaserTxt: Label 'Purchaser', MaxLength = 50;
+        SalespersonTxt: Label 'Salesperson', MaxLength = 50;
         TotalExclVATTxt: Label 'Total %1 Excl. VAT', Comment = '%1 = Currency Code';
         TotalInclVATTxt: Label 'Total %1 Incl. VAT', Comment = '%1 = Currency Code';
         TotalTxt: Label 'Total %1', Comment = '%1 = Currency Code';

@@ -622,10 +622,10 @@ table 5079291 "BET FN Distribution Hdr Sale"
     var
         DistributionLine_LT: Record "BET FN Distribution Line Sale";
         IsHandled: Boolean;
-        BlockOrderQtyTxt: Label 'Block Order Qty.';
-        CalledLotQtyTxt: Label 'Called Lot Qty.';
-        CalledQtyTxt: Label 'Called Qty.';
-        OrderQtyLotsTxt: Label 'Order Qty. /Lots';
+        BlockOrderQtyTxt: Label 'Block Order Qty.', MaxLength = 150;
+        CalledLotQtyTxt: Label 'Called Lot Qty.', MaxLength = 150;
+        CalledQtyTxt: Label 'Called Qty.', MaxLength = 150;
+        OrderQtyLotsTxt: Label 'Order Qty. /Lots', MaxLength = 150;
     begin
 #pragma warning disable AL0432
         OnBeforeFillOutboundLine(DistribHead_PT, IsHandled);
@@ -1447,7 +1447,7 @@ table 5079291 "BET FN Distribution Hdr Sale"
     procedure CreateDistributionTypeLot(DistribHead_PT: Record "BET FN Distribution Hdr Sale")
     var
         DistributionLine_LT: Record "BET FN Distribution Line Sale";
-        LotCodeTxt: Label 'Lot Code';
+        LotCodeTxt: Label 'Lot Code', MaxLength = 150;
     begin
         AssignedTo_G := 1;
         DistribHeader_GT := DistribHead_PT;

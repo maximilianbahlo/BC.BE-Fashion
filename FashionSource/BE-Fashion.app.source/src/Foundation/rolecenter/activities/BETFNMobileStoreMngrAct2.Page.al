@@ -239,7 +239,7 @@ page 5407560 "BET FN Mobile Storemngr Act2"
         ItemActionsVisible: Boolean;
         MultiChannelActionsVisible: Boolean;
         SetupVisible: Boolean;
-        LocationFilter: Text;
+        LocationFilter: Code[10];
 
     procedure GetFilterValues()
     var

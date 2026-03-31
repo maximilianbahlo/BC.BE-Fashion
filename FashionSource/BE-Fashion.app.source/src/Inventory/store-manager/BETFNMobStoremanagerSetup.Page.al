@@ -66,7 +66,7 @@ page 5407542 "BET FN Mob Storemanager Setup"
                     trigger OnValidate()
                     var
                         JobQueueEntry: Record "Job Queue Entry";
-                        JobQueueNotFounMsg: Label 'Job Queue Not Found!';
+                        JobQueueNotFounMsg: Label 'Job Queue Not Found!', MaxLength = 250;
                     begin
                         if (Rec."Delete Old and Empty Docs") and (Rec."Go To Job Queue" <> '') then
                             if JobQueueEntry.FindJobQueueEntry(JobQueueEntry."Object Type to Run"::Codeunit, Codeunit::"BET FN Del Old Docs With No Ln") then

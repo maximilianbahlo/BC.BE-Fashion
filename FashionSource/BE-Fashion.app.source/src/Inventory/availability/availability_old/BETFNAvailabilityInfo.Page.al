@@ -759,7 +759,7 @@ page 5079314 "BET FN Availability Info"
         NextDate_L: Date;
         ToDate_L: Date;
         NextLineNo_L: Integer;
-        MayBeShippedTxt: Label 'May be shipped';
+        MayBeShippedTxt: Label 'May be shipped', MaxLength = 50;
     begin
         AvailMatrixLine_PT.Reset();
         AvailMatrixLine_PT.SetRange("Line Type", AvailMatrixLine_PT."Line Type"::"To ship");

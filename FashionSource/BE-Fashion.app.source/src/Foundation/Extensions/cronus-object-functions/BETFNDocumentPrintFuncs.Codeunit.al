@@ -20,8 +20,8 @@ codeunit 5079448 "BET FN Document Print Funcs"
     var
         ReportSelection_LT: Record "Report Selections";
         DocumentPrint: Codeunit "Document-Print";
-        OrderLbl: Label 'Purchase Order';
-        QuoteLbl: Label 'Purchase Quote';
+        OrderLbl: Label 'Purchase Order', MaxLength = 150;
+        QuoteLbl: Label 'Purchase Quote', MaxLength = 150;
         DocName_L: Text[150];
     begin
         PurchHeader_PT.SetRange("No.", PurchHeader_PT."No.");

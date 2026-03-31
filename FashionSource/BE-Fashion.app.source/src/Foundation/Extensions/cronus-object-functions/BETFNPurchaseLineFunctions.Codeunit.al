@@ -2165,7 +2165,7 @@ codeunit 5079403 "BET FN Purchase Line Functions"
                 "Item Reference Type"::"BET FN Lot GTIN":
                     begin
                         PurchaseLine.Validate("No.", ItemReference."Item No.");
-                        PurchaseLine.Validate("BET FN Lot Code", ItemReference."Reference Type No.");
+                        PurchaseLine.Validate("BET FN Lot Code", CopyStr(ItemReference."Reference Type No.", 1, 10));
                     end;
             end;
         end;

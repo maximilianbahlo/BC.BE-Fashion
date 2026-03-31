@@ -608,7 +608,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         FieldRef: FieldRef;
         Count: Integer;
         SizeRunLbl: Label 'Size Run';
-        VariantsLbl: Label 'Variant(s)';
+        VariantsLbl: Label 'Variant(s)', MaxLength = 50;
     begin
         NextLineNo := NextLineNo + 10000;
         TempBETFNInventoryMatrix.Init();
@@ -2000,7 +2000,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
 
     procedure CreateEmptyLine(ItemNo_P: Code[20]; SizeRun_P: Code[10]; var InventoryMatrix_PT: Record "BET FN Inventory Matrix"; var NextLineNo_P: Integer)
     var
-        EmptyLineTxt: Label '------------------------';
+        EmptyLineTxt: Label '------------------------', MaxLength = 50;
     begin
         NextLineNo_P := NextLineNo_P + 10000;
 

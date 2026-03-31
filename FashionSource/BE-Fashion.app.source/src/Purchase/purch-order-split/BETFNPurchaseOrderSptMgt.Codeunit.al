@@ -173,7 +173,7 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
                             if BETFNFashionSetup."Split Order Nos." = '' then begin
                                 //Splitextension bestimmen
                                 SplitNo_L := 1;
-                                while DstPurchaseHeader_LT.Get(DstPurchaseHeader_LT."Document Type"::Order, SrcPurchaseHeader_LT."No." + '+' + Format(SplitNo_L)) do
+                                while DstPurchaseHeader_LT.Get(DstPurchaseHeader_LT."Document Type"::Order, CopyStr(SrcPurchaseHeader_LT."No." + '+' + Format(SplitNo_L), 1, MaxStrLen(DstPurchaseHeader_LT."No."))) do
                                     SplitNo_L := SplitNo_L + 1;
                             end;
                             DstPurchaseHeader_LT.SetHideValidationDialog(true);
@@ -345,7 +345,7 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
             exit;
 
         BETFNPurchaseLineFunctions.FillOriginalQuantity(SrcPurchaseLine);
-        
+
         if SrcPurchaseLine.Quantity >= QtyToSplit then begin
             DstPurchaseLine.Validate(Quantity, QtyToSplit);
 

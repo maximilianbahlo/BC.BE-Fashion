@@ -2269,7 +2269,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         ItemIndex_L: Integer;
         NextLineNo_L: Integer;
         CurrentSalesSeasonErr: Label 'In the BE-terna Fashion setup, a value must be set in the "%1" field. The value cannot be empty.', Comment = '%1 = Fieldcaption of field BE-terna Setup "Current Sales Season"';
-        HyphenTxt: Label '----------';
+        HyphenTxt: Label '----------', MaxLength = 20;
         IsHandled: Boolean;
     begin
         if not IsCalledFromTempAvailMatrix_P then begin
@@ -2606,7 +2606,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
     procedure SetFullAvail(var Text_P: Text[1024])
     var
         DecimalBuffer_L: Decimal;
-        HyphenTxt: Label '---';
+        HyphenTxt: Label '---', MaxLength = 1024;
     begin
         if not Evaluate(DecimalBuffer_L, Text_P) then
             DecimalBuffer_L := 0;

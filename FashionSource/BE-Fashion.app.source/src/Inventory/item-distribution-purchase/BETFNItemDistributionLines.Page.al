@@ -523,7 +523,7 @@ page 5079311 "BET FN Item Distribution Lines"
         DistribLineSize_LT: Record "BET FN Distribution Line Purch";
         Location_LT: Record Location;
         BranchTxt: Label 'Branch';
-        PackingUnitTxt: Label 'Packing Unit';
+        PackingUnitTxt: Label 'Packing Unit', MaxLength = 80;
         ProposalTxt: Label 'Proposal';
         ShopClassTxt: Label 'Shop Class';
     begin

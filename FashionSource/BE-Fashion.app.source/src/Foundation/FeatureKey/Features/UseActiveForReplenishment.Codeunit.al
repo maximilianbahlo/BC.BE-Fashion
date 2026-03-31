@@ -11,9 +11,9 @@ codeunit 5407613 "Use Active For Replenishment" implements "I Register Feature K
     procedure RegisterFeatureKey(): Record "Feature Key"
     var
         FeatureKey: Record "Feature Key";
-        FunctionLbl: Label 'Enables the use of "Active For Replenishment" functionality instead of NOS-only replenishment (Fashion) and will become mandatory with 30.0.';
+        FunctionLbl: Label 'Enables the use of "Active For Replenishment" functionality instead of NOS-only replenishment (Fashion) and will become mandatory with 30.0.', MaxLength = 250;
         LinkTok: Label 'https://dev.azure.com/BE-terna-Development/BC.BE-Fashion/_workitems/edit/47284', Locked = true;
-        NoRollbackReasonLbl: Label 'Handover of replenishment logic to "Active For Replenishment" cannot be rolled back as the NOS-only replenishment is more restricted.';
+        NoRollbackReasonLbl: Label 'Handover of replenishment logic to "Active For Replenishment" cannot be rolled back as the NOS-only replenishment is more restricted.', MaxLength = 2048;
     begin
         FeatureKey.Init();
         FeatureKey.Validate("Feature Key", Enum::"Feature Key"::"BET FN Use Active For Replenishment");

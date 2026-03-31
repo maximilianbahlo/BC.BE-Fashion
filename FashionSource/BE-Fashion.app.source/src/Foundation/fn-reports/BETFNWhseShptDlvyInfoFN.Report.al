@@ -416,42 +416,6 @@ report 5079408 "BET FN Whse Shpt Dlvy Info FN"
                 Agent_GT.Reset();
                 if SalesHeader_GT."BET FN Agent No" <> '' then
                     Agent_GT.Get(SalesHeader_GT."BET FN Agent No");
-
-                FashionSetup_GT.Get();
-
-                BankText_G := '';
-                if BankAccount_GT.Name <> '' then begin
-                    BankText_G := BankLbl;
-                    BankText := BankLbl;
-                end;
-
-                KtoText_G := '';
-                if BankAccount_GT."Bank Account No." <> '' then begin
-                    KtoText_G := AccNoLbl;
-                    KtoNrText := AccNoLbl;
-                end;
-
-                BLZText_G := '';
-                if BankAccount_GT."Bank Branch No." <> '' then begin
-                    BLZText_G := CodeLbl;
-                    BLZText := CodeLbl;
-                end;
-
-                AdrText_G := '';
-                if BankAccount_GT.Address <> '' then begin
-                    AdrText_G := Code2Lbl;
-                    FilialnrText := Code2Lbl;
-                end;
-
-                IbanText_G := '';
-                if BankAccount_GT.IBAN <> '' then
-                    IbanText_G := IbanLbl;
-
-                AusliefAdr := DistributionCenterLbl;
-
-                swifttext := '';
-                if BankAccount_GT."SWIFT Code" <> '' then
-                    swifttext := SwiftLbl;
             end;
         }
     }
@@ -513,9 +477,7 @@ report 5079408 "BET FN Whse Shpt Dlvy Info FN"
     end;
 
     var
-        BankAccount_GT: Record "Bank Account";
         Agent_GT: Record "BET FN Agent";
-        FashionSetup_GT: Record "BET FN Fashion Setup";
         TempPrintMatrixContainerEntr_GTT: Record "BET FN Print Matrix Cntr Ent" temporary;
         TempPrintMatrixContainer_GTT: Record "BET FN Print Matrix Container" temporary;
         CompanyInfo: Record "Company Information";
@@ -541,21 +503,15 @@ report 5079408 "BET FN Whse Shpt Dlvy Info FN"
         i: Integer;
         NoOfCopies: Integer;
         NoOfLoops: Integer;
-        AccNoLbl: Label 'Acc. No: ';
         AgentCaptionLbl: Label 'Agent';
         Amount_incl__VATCaptionLbl: Label 'Amount incl. VAT';
         Article_No_CaptionLbl: Label 'Article No.';
-        BankLbl: Label 'Bank:';
-        Code2Lbl: Label 'Code: "';
-        CodeLbl: Label 'Code:';
         ColourCaptionLbl: Label 'Colour';
-        CopyLbl: Label 'COPY';
+        CopyLbl: Label 'COPY', MaxLength = 30;
         Cust__No_tCaptionLbl: Label 'Cust. No.t';
         Del__Address_CaptionLbl: Label 'Del. Address:';
         Delivery_InformationCaptionLbl: Label 'Delivery Information';
         DescriptionCaptionLbl: Label 'Description';
-        DistributionCenterLbl: Label 'Distribution Centre:';
-        IbanLbl: Label 'IBAN:';
         IntraLbl: Label 'Intra.';
         Order_No_CaptionLbl: Label 'Order No.';
         PageCaptionLbl: Label 'Page';
@@ -564,25 +520,13 @@ report 5079408 "BET FN Whse Shpt Dlvy Info FN"
         Ship_to_CodeCaptionLbl: Label 'Ship to Code';
         Shipment_DateCaptionLbl: Label 'Shipment Date';
         Size_RunCaptionLbl: Label 'Size Run';
-        SwiftLbl: Label 'Swift:';
         Total_QuantityCaptionLbl: Label 'Total Quantity';
         TotalCaption_Control1140069Lbl: Label 'Total';
         TotalCaptionLbl: Label 'Total';
         VAT_No_CaptionLbl: Label 'VAT No.';
         Whs__ShipmentCaptionLbl: Label 'Whs. Shipment';
-        BankText: Text[10];
-        BLZText: Text[10];
-        KtoNrText: Text[20];
-        AdrText_G: Text[30];
-        AusliefAdr: Text[30];
-        BankText_G: Text[30];
-        BLZText_G: Text[30];
         CopyText: Text[30];
-        FilialnrText: Text[30];
-        IbanText_G: Text[30];
-        KtoText_G: Text[30];
         LineDiscount_G: Text[30];
-        swifttext: Text[30];
         UserName_G: Text[30];
         CompanyAddr: array[8] of Text[50];
         CustAddr: array[8] of Text[50];

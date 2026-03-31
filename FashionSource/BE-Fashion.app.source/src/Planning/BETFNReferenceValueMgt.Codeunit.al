@@ -1094,9 +1094,9 @@ codeunit 5138637 "BET FN Reference Value Mgt"
         PlanStat_LT: Record "BET FN Planning Statistic";
         PlanView_LT: Record "BET FN Planning View";
         LineNo_L: Integer;
-        PlanValuesLbl: Label 'Plan values';
-        RefValuesLbl: Label 'Ref. Values';
-        SavedPlanValuesLbl: Label 'Plan values (saved)';
+        PlanValuesLbl: Label 'Plan values', MaxLength = 50;
+        RefValuesLbl: Label 'Ref. Values', MaxLength = 50;
+        SavedPlanValuesLbl: Label 'Plan values (saved)', MaxLength = 50;
         DateFilter_L: Text;
         IsHandled: Boolean;
     begin

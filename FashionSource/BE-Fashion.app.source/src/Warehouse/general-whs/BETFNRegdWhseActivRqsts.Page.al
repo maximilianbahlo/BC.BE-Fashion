@@ -197,10 +197,10 @@ page 5407737 "BET FN Regd Whse Activ Rqsts"
 
     local procedure FormCaption(): Text[250]
     var
-        WarehouseActivityRequestsLbl: Label 'Warehouse Activity Requests';
-        WarehouseMovementRequestsLbl: Label 'Warehouse Movement Requests';
-        WarehousePickRequestsLbl: Label 'Warehouse Pick Requests';
-        WarehousePutAwayRequestsLbl: Label 'Warehouse Put-away Requests';
+        WarehouseActivityRequestsLbl: Label 'Warehouse Activity Requests', MaxLength = 250;
+        WarehouseMovementRequestsLbl: Label 'Warehouse Movement Requests', MaxLength = 250;
+        WarehousePickRequestsLbl: Label 'Warehouse Pick Requests', MaxLength = 250;
+        WarehousePutAwayRequestsLbl: Label 'Warehouse Put-away Requests', MaxLength = 250;
     begin
         case Rec."Activity Type" of
             Rec."Activity Type"::"Put-away":

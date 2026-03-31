@@ -8,9 +8,9 @@ codeunit 5407567 "Ingredient Content Fibre" implements "I Register Feature Key"
     procedure RegisterFeatureKey(): Record "Feature Key"
     var
         FeatureKey: Record "Feature Key";
-        FunctionLbl: Label 'Enables Ingredient Content Fibre functionality (Fashion).';
+        FunctionLbl: Label 'Enables Ingredient Content Fibre functionality (Fashion).', MaxLength = 250;
         LinkTok: Label 'https://dev.azure.com/BE-terna-Development/BC%20DACH/_workitems/edit/34007', Locked = true;
-        NoRollbackReasonLbl: Label 'Ingredient Content Fibre functionality cannot be rolled back because it obsoletes legacy functionality.';
+        NoRollbackReasonLbl: Label 'Ingredient Content Fibre functionality cannot be rolled back because it obsoletes legacy functionality.', MaxLength = 2048;
     begin
         FeatureKey.Init();
         FeatureKey.Validate("Feature Key", Enum::"Feature Key"::"BET FN Ingredient Content Fibre");

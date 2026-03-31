@@ -117,7 +117,7 @@ codeunit 5407679 "BET FN MDE Warehouse Cor Mgt"
         BinMissingTxt: Label 'Bin %1 does not exist in location %2.', Comment = '%1 %2';
     begin
         MDEProcess_PT.TestField("Location Code");
-        if Bin_LT.Get(MDEProcess_PT."Location Code", Value_P) then begin
+        if Bin_LT.Get(MDEProcess_PT."Location Code", CopyStr(Value_P, 1, MaxStrLen(Bin_LT.Code))) then begin
             MDEProcess_PT."Zone Code" := Bin_LT."Zone Code";
             MDEProcess_PT."Bin Code" := Bin_LT.Code;
             MDEProcess_PT.Modify();
@@ -178,12 +178,12 @@ codeunit 5407679 "BET FN MDE Warehouse Cor Mgt"
         LocMissingTxt: Label 'Location %1 doesn''t exists.', Comment = '%1';
         LocNotConfiguredTxt: Label 'Location %1 for %2 %3 not setup.', Comment = '%1 %2 %3';
     begin
-        if not Location_LT.Get(Value_P) then begin
+        if not Location_LT.Get(CopyStr(Value_P, 1, MaxStrLen(Location_LT.Code))) then begin
             ErrorMessage_P := StrSubstNo(LocMissingTxt, Value_P);
             exit(false);
         end;
 
-        if not WarehouseEmployee_LT.Get(UserId, Value_P) then begin
+        if not WarehouseEmployee_LT.Get(UserId, CopyStr(Value_P, 1, MaxStrLen(WarehouseEmployee_LT."Location Code"))) then begin
             ErrorMessage_P := StrSubstNo(LocNotConfiguredTxt, Value_P, WarehouseEmployee_LT.TableCaption, UserId);
             exit(false);
         end;
@@ -320,7 +320,7 @@ codeunit 5407679 "BET FN MDE Warehouse Cor Mgt"
                 WarehouseJournalLine_LT.Init();
                 WarehouseJournalLine_LT.Validate("Journal Template Name", BEWarehouseSetup_LT."Whse. Cor. J. Template");
                 WarehouseJournalLine_LT.Validate("Journal Batch Name", BEWarehouseSetup_LT."Whse. Cor. J. Batch Name");
-                WarehouseJournalLine_LT.Validate("Location Code", MDEProcess2_PT."Location Code");
+                WarehouseJournalLine_LT.Validate("Location Code", CopyStr(MDEProcess2_PT."Location Code", 1, 10));
                 WarehouseJournalLine_LT.Validate("Line No.", NextLineNo_L);
                 WarehouseJournalLine_LT."Source Code" := WarehouseJournalTemplate_LT."Source Code";
                 WarehouseJournalLine_LT.Validate("Reason Code", MDEProcess_PT."Reason Code");

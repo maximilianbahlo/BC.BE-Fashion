@@ -479,7 +479,7 @@ codeunit 5079410 "BET FN Item Functions"
                     BETFNFashionSetup.TestField("Single Ident Allowed");
                     BETFNFashionSetup.TestField("Tracking Code Single Ident");
                     BETFNFashionSetup.TestField("Single Ident Nos.");
-                    Item.Validate(Item."Item Tracking Code", BETFNFashionSetup."Tracking Code Single Ident");
+                    Item.Validate(Item."Item Tracking Code", CopyStr(BETFNFashionSetup."Tracking Code Single Ident", 1, MaxStrLen(Item."Item Tracking Code")));
                     Item.Validate(Item."Serial Nos.", BETFNFashionSetup."Single Ident Nos.");
                 end;
             Item."BET FN Ident Nos Type Enum"::"Group Ident":
@@ -487,7 +487,7 @@ codeunit 5079410 "BET FN Item Functions"
                     BETFNFashionSetup.Get();
                     BETFNFashionSetup.TestField("Tracking Code Group Ident");
                     BETFNFashionSetup.TestField("Group Ident Nos.");
-                    Item.Validate(Item."Item Tracking Code", BETFNFashionSetup."Tracking Code Group Ident");
+                    Item.Validate(Item."Item Tracking Code", CopyStr(BETFNFashionSetup."Tracking Code Group Ident", 1, MaxStrLen(Item."Item Tracking Code")));
                     Item.Validate(Item."Serial Nos.", '');
                     Item.Validate(Item."Lot Nos.", BETFNFashionSetup."Group Ident Nos.");
                 end;
