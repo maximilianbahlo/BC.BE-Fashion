@@ -273,7 +273,9 @@ table 5594111 "BET FN Restacking Header"
         //     Editable = false;
         //     FieldClass = FlowField;
         // }
+#pragma warning disable AS0086
         field(200; "Purchaser Code"; Code[20])
+#pragma warning restore AS0086
         {
             Caption = 'Purchaser Code';
             TableRelation = "Salesperson/Purchaser";
