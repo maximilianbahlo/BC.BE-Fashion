@@ -317,13 +317,13 @@ codeunit 92041 "IC Drop Shipping ITest"
         BETFNIntercompanySetup."Post Whse. Receipts" := true;
         BETFNIntercompanySetup."IC Drop Shipping" := true;
         BETFNIntercompanySetup."Vendor No" := VendorNo;
-        BETFNIntercompanySetup."Order Type Variable" := BETFNOrderType.Code;
+        BETFNIntercompanySetup."Purchase Order Type Var" := BETFNOrderType.Code;
         BETFNIntercompanySetup."Price Calc. Options" := BETFNIntercompanySetup."Price Calc. Options"::Reduction;
         BETFNIntercompanySetup.Reduction := 30;  // for example
         BETFNIntercompanySetup.Modify();
 
         BETFNOrderType.Init();
-        BETFNOrderType.Code := CopyStr(BETFNIntercompanySetup."Order Type Variable", 1, 10);
+        BETFNOrderType.Code := BETFNIntercompanySetup."Purchase Order Type Var";
         BETFNOrderType.Type := BETFNOrderType.Type::Sale;
         BETFNOrderType.Insert();
 

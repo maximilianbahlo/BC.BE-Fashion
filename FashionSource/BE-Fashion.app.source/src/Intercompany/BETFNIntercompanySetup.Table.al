@@ -73,6 +73,9 @@ table 5232605 "BET FN Intercompany Setup"
             Caption = 'Order Type (variable)';
             TableRelation = "BET FN Order Type".Code where(Type = const(Purchase));
             ToolTip = 'Specifies the order type (var.) for the intercompany purchase order.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#48425 Pending removal - Length parameter needs to be adjusted (29.5)';
+            ObsoleteTag = '27.5';
         }
         field(16; "Ignore Invoicing Sequence"; Boolean)
         {
@@ -108,7 +111,12 @@ table 5232605 "BET FN Intercompany Setup"
             Caption = 'Post Whse-Rcpt for Return-Shipment';
             ToolTip = 'Specifies that the warehouse receipt for a return shipment is posted in intercompany drop shipment scenarios.';
         }
-
+        field(22; "Purchase Order Type Var"; Code[10])
+        {
+            Caption = 'Order Type (variable)';
+            TableRelation = "BET FN Order Type".Code where(Type = const(Purchase));
+            ToolTip = 'Specifies the order type (var.) for the intercompany purchase order.';
+        }
     }
 
     keys

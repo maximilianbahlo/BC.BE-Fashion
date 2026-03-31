@@ -60,7 +60,15 @@ page 5232645 "BET FN Intercompany Setup FN"
                 field("Vendor No"; Rec."Vendor No")
                 {
                 }
+
                 field("Order Type Variable"; Rec."Order Type Variable")
+                {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#48425 Pending removal - Length parameter needs to be adjusted (29.5)';
+                    ObsoleteTag = '27.5';
+                    Visible = false;
+                }
+                field("Purchase Order Type Var"; Rec."Purchase Order Type Var")
                 {
                 }
                 field("Ignore Invoicing Sequence"; Rec."Ignore Invoicing Sequence")

@@ -524,8 +524,12 @@
             UpgradeContainerTypeWhseReceiptAdvice();
             UpgradeTagMgt.SetUpgradeTag(GetContainerTypeWhseReceiptAdviceTag());
         end;
-    end;
 
+        if not UpgradeTagMgt.HasUpgradeTag(GetUpdateOrderTypeVariableICSetupTag()) then begin
+            UpdateOrderTypeVariableICSetup();
+            UpgradeTagMgt.SetUpgradeTag(GetUpdateOrderTypeVariableICSetupTag());
+        end;
+    end;
     #region MoveBrandPictures
     /// <summary>
     /// Move brand pictures from blob to mediaset. #11158
@@ -1105,6 +1109,27 @@
         exit('Be-Fashion-ReplaceScanCheckLineTypeOptionToEnum-20240723');
     end;
     #endregion VendorItemNo50
+
+    #region OrderTypeVariable
+    procedure UpdateOrderTypeVariableICSetup()
+    var
+        BETFNICSetup: Record "BET FN Intercompany Setup";
+    begin
+        if BETFNICSetup.Get() then begin
+            BETFNICSetup."Purchase Order Type Var" := CopyStr(BETFNICSetup."Order Type Variable", 1, MaxStrLen(BETFNICSetup."Purchase Order Type Var"));
+            BETFNICSetup.Modify();
+        end
+    end;
+
+    local procedure GetUpdateOrderTypeVariableICSetupTag(): Code[250]
+    begin
+        // #48425
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('Be-Fashion-48425-UpdateOrderTypeVariableICSetup-20230823');
+    end;
+    #endregion OrderTypeVariable
+
+
 
     #region Property Text Description
     procedure UpdatePropertyTextDescription()
