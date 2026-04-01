@@ -33,6 +33,16 @@ table 5407682 "BET FN Picking Carriage Header"
             OptionCaption = 'Open,Picking,Picking Complete,Pack';
             OptionMembers = Open,Picking,"Picking Complete",Pack;
             ToolTip = 'Specifies the Status of this Document. The Status is changing by the process.';
+            trigger OnValidate()
+            var
+                ReOpenNotPossibleErr: Label 'Picking Carriage %1 cannot be reopened because packages are still assigned.', Comment = '%1 = Picking carriage no.';
+            begin
+                if (Status = Status::Open) and (xRec.Status <> xRec.Status::Open) then
+                    if PickingCarriageFunctions_GC.CheckReOpenPickingCarriage(Rec) then
+                        PickingCarriageFunctions_GC.PrepareReOpenPickingCarriage(Rec)
+                    else
+                        Error(ReOpenNotPossibleErr, "No.");
+            end;
         }
         field(5; "Location Code"; Code[10])
         {

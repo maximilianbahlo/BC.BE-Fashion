@@ -171,6 +171,16 @@ codeunit 5407674 "BET FN Picking Carriage Funcs"
     /// <param name="PickingCarriageHeader_PT">VAR Record "BET FN Picking Carriage Header".</param>
     procedure ReOpenPickingCarriage(var PickingCarriageHeader_PT: Record "BET FN Picking Carriage Header")
     begin
+        PrepareReOpenPickingCarriage(PickingCarriageHeader_PT);
+        PickingCarriageHeader_PT.Modify();
+    end;
+
+    /// <summary>
+    /// PrepareReOpenPickingCarriage.
+    /// </summary>
+    /// <param name="PickingCarriageHeader_PT">VAR Record "BET FN Picking Carriage Header".</param>
+    procedure PrepareReOpenPickingCarriage(var PickingCarriageHeader_PT: Record "BET FN Picking Carriage Header")
+    begin
         PickingCarriageHeader_PT.Status := PickingCarriageHeader_PT.Status::Open;
         PickingCarriageHeader_PT."Handover Pack User ID" := '';
         PickingCarriageHeader_PT."Handover Pack Date" := 0D;
@@ -178,7 +188,6 @@ codeunit 5407674 "BET FN Picking Carriage Funcs"
         PickingCarriageHeader_PT."Warehouse Activity Header Type" := PickingCarriageHeader_PT."Warehouse Activity Header Type"::" ";
         PickingCarriageHeader_PT."Warehouse Activity Header No." := '';
         PickingCarriageHeader_PT."User-ID Picking" := '';
-        PickingCarriageHeader_PT.Modify();
     end;
 
     /// <summary>
