@@ -1511,7 +1511,7 @@ page 5407509 "BET FN Scanpage Control Scng"
                     exit;
                 end;
 
-        if this.BETFNBEWarehouseSetup."Main ScanPage enable Ident No." then                  // Reference No.
+        if this.BETFNBEWarehouseSetup."Main ScanPage enable Ref. No." then                  // Reference No.
             if StrLen(this.Input_G) <= MaxStrLen(ItemReference."Reference No.") then begin
                 ItemReference.Reset();
                 ItemReference.SetRange("Reference No.", this.Input_G);
