@@ -239,47 +239,47 @@ table 5232610 "BET FN Notification Tmplt Hdr"
         BETFNNotifTempRcptAssgd.SetFilter("User ID", '<>%1', '');
 
         if BETFNNotifTempRcptAssgd.FindSet() then begin
-            UserSetup_LT.Get(BETFNNotifTempRcptAssgd."User ID");
-            if UserSetup_LT."E-Mail" <> '' then
-                if not MailBodyCreated then begin
-                    CommentLine_LT.Reset();
-                    // CommentLine_LT.SetRange("Table Name", CommentLine_LT."Table Name"::Notification); #todo table name musste für AL entfernt werden. Wäre per enum möglich, wenn Modul noch benötigt.
-                    CommentLine_LT.SetRange("No.", NotificationUseSetup_PT."Notification Template Code");
-                    if CommentLine_LT.FindSet() then
-                        repeat
-                            EmailBody := EmailBody + CommentLine_LT.Comment;
-                        until CommentLine_LT.Next() = 0;
-
-                    OnBeforeAddAdditionalInformations(RecRef_P, AdditionalText_PTT, NotificationUseSetup_PT."Notification Template Code");
-
-                    AdditionalText_PTT.Reset();
-                    if AdditionalText_PTT.FindSet() then begin
-                        EmailBody := EmailBody + '<br>';
-                        repeat
-                            EmailBody := EmailBody + '<br>';
-                            EmailBody := EmailBody + AdditionalText_PTT.Comment;
-                        until AdditionalText_PTT.Next() = 0;
-                    end;
-
-                    OnAfterAddAdditionalInformations(RecRef_P, EmailBody, NotificationUseSetup_PT."Notification Template Code");
-
-                    Link_L := GetThisUrl(RecRef_P, NotificationUseSetup_PT."Page No. to Show Rec in NAV");
-                    EmailBody := EmailBody + '<br><br><a href="' + Link_L + '">' + LinkToTxt + ' ' + RecRef_P.Caption() + '</a>';
-                    EmailBody := EmailBody + '<br>' + Link_L;
-                    BETFNFashionSetup.Get();
-                    EmailBody := EmailBody + '<br><br>' + StrSubstNo(MailWasSentAutomaticallyTxt, BETFNFashionSetup."Noti.LinkAddress Legal Details");
-
-                    MailBodyCreated := true;
-
+            if not MailBodyCreated then begin
+                CommentLine_LT.Reset();
+                // CommentLine_LT.SetRange("Table Name", CommentLine_LT."Table Name"::Notification); #todo table name musste für AL entfernt werden. Wäre per enum möglich, wenn Modul noch benötigt.
+                CommentLine_LT.SetRange("No.", NotificationUseSetup_PT."Notification Template Code");
+                if CommentLine_LT.FindSet() then
                     repeat
+                        EmailBody := EmailBody + CommentLine_LT.Comment;
+                    until CommentLine_LT.Next() = 0;
+
+                OnBeforeAddAdditionalInformations(RecRef_P, AdditionalText_PTT, NotificationUseSetup_PT."Notification Template Code");
+
+                AdditionalText_PTT.Reset();
+                if AdditionalText_PTT.FindSet() then begin
+                    EmailBody := EmailBody + '<br>';
+                    repeat
+                        EmailBody := EmailBody + '<br>';
+                        EmailBody := EmailBody + AdditionalText_PTT.Comment;
+                    until AdditionalText_PTT.Next() = 0;
+                end;
+
+                OnAfterAddAdditionalInformations(RecRef_P, EmailBody, NotificationUseSetup_PT."Notification Template Code");
+
+                Link_L := GetThisUrl(RecRef_P, NotificationUseSetup_PT."Page No. to Show Rec in NAV");
+                EmailBody := EmailBody + '<br><br><a href="' + Link_L + '">' + LinkToTxt + ' ' + RecRef_P.Caption() + '</a>';
+                EmailBody := EmailBody + '<br>' + Link_L;
+                BETFNFashionSetup.Get();
+                EmailBody := EmailBody + '<br><br>' + StrSubstNo(MailWasSentAutomaticallyTxt, BETFNFashionSetup."Noti.LinkAddress Legal Details");
+
+                MailBodyCreated := true;
+            end;
+
+            repeat
+                if UserSetup_LT.Get(BETFNNotifTempRcptAssgd."User ID") then
+                    if UserSetup_LT."E-Mail" <> '' then
                         case BETFNNotifTempRcptAssgd."Receiver Type" of
                             BETFNNotifTempRcptAssgd."Receiver Type"::"Action necessary":
                                 Recipients.Add(UserSetup_LT."E-Mail");
                             BETFNNotifTempRcptAssgd."Receiver Type"::Information:
                                 CCRecipients.Add(UserSetup_LT."E-Mail");
                         end;
-                    until BETFNNotifTempRcptAssgd.Next() = 0;
-                end;
+            until BETFNNotifTempRcptAssgd.Next() = 0;
 
             // Description
             NotificationUseSetup_PT.CalcFields("Notification Template Desc.");
@@ -289,7 +289,7 @@ table 5232610 "BET FN Notification Tmplt Hdr"
                 Subject := StrSubstNo(NAVNotificationTxt, Format(NotificationUseSetup_PT."Type of Use"), NotificationUseSetup_PT.Code, NotificationUseSetup_PT."Notification Template Desc.");
 
             // Send E-Mail
-            if MailBodyCreated then begin
+            if MailBodyCreated and ((Recipients.Count() > 0) or (CCRecipients.Count() > 0)) then begin
                 EmailMessage.Create(Recipients, Subject, EmailBody, true, CCRecipients, BCCRecipients);
                 EmailScenario.GetEmailAccount(Enum::"Email Scenario"::Notification, EmailAccount);
                 Email.Send(EmailMessage, EmailAccount."Account Id", EmailAccount.Connector)
