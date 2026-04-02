@@ -2,7 +2,6 @@ namespace BeTerna.Fashion.Inventory.Availability.Matrix;
 
 using Microsoft.Foundation.Enums;
 using Microsoft.Inventory.Item;
-
 using BeTerna.Fashion.Inventory.Availability.Entry;
 using BeTerna.Fashion.Inventory.Availability;
 

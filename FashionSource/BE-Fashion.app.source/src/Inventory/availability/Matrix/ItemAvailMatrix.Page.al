@@ -1,9 +1,7 @@
 namespace BeTerna.Fashion.Inventory.Availability.Matrix;
 
-using BeTerna.Fashion.Inventory.Availability.Matrix;
 using Microsoft.Inventory.Item;
 using Microsoft.Inventory.Location;
-
 using BeTerna.Fashion.Inventory.Availability.Entry;
 using BeTerna.Fashion.Inventory.Availability;
 
@@ -151,21 +149,26 @@ page 5407744 "Item Avail Matrix"
                 }
                 field("Show All Colours"; TempAvailabilityParameter."Show All Colours")
                 {
+                    Caption = 'All colours (else act. colour season)';
                 }
                 field("Do Not Handle Neg. Avail."; TempAvailabilityParameter."Do Not Handle Neg. Avail.")
                 {
+                    Caption = 'Do Not Handle Negative Availability';
                     Importance = Additional;
                 }
                 field("Cumulative Availability"; TempAvailabilityParameter."Cumulative Availability")
                 {
+                    Caption = 'Cumulative Availability';
                     Importance = Additional;
                 }
                 field("Use Avail. Apply Entries"; TempAvailabilityParameter."Use Avail. Apply Entries")
                 {
+                    Caption = 'Use Availability Apply Entries';
                     Importance = Additional;
                 }
                 field("Product Planning Quantity"; TempAvailabilityParameter."Product Planning Quantity")
                 {
+                    Caption = 'Product Planning Quantity';
                     Importance = Additional;
                 }
             }

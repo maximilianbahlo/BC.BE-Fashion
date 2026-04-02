@@ -1,16 +1,11 @@
 namespace BeTerna.Fashion.Inventory.Availability.Matrix;
 
-using Microsoft.Purchases.Document;
-using Microsoft.Sales.Document;
-using Microsoft.Inventory.Journal;
 using Microsoft.Foundation.Enums;
 using Microsoft.Inventory.Item;
 using Microsoft.Finance.Analysis;
-
 using BeTerna.Fashion.Inventory.Availability.Document;
 using BeTerna.Fashion.Inventory.Availability.Entry;
 using BeTerna.Fashion.Inventory.Availability;
-using Microsoft.Inventory.Posting;
 
 /// <summary>
 /// [availability]
@@ -19,7 +14,7 @@ using Microsoft.Inventory.Posting;
 codeunit 5232581 "Item Avail Mtx Function"
 {
     Access = Public;
-                                                                                                                                          Permissions = 
+    Permissions =
         tabledata "Availability Apply Entry" = rid,
         tabledata "Availability Entry" = r,
         tabledata "Availability Parameter" = r,
