@@ -1110,6 +1110,11 @@ table 5079200 "BET FN Fashion Setup"
             Caption = 'Show Lot Fields in Documents';
             ToolTip = 'Controls the visibility of the Lot fields in documents';
         }
+        field(5407869; "Skip Size Run Grp Cons. Check"; Boolean)
+        {
+            Caption = 'Skip Size Run Group Consistency Check';
+            ToolTip = 'Specifies whether consistency checks for size run groups are skipped.';
+        }
         #region [inventory-valuation]
         field(5594080; "Inventory Valuation Nos."; Code[20])
         {

@@ -20,6 +20,10 @@ page 5079209 "BET FN Sizes Assigned Subpage"
                 ShowCaption = false;
                 field(Size; Rec.Size)
                 {
+                    trigger OnValidate()
+                    begin
+                        UpdateDescription();
+                    end;
                 }
                 field(Sequence; Rec.Sequence)
                 {
@@ -31,7 +35,7 @@ page 5079209 "BET FN Sizes Assigned Subpage"
                     ToolTip = 'Specifies the Print Size.';
                     Visible = false;
                 }
-                field(Descrip; Descrip_G)
+                field(Descrip; Description)
                 {
                     ToolTip = 'Specifies the Description';
                     Caption = 'Description';
@@ -176,12 +180,8 @@ page 5079209 "BET FN Sizes Assigned Subpage"
     trigger OnAfterGetRecord()
     var
         MatrixMgt_LC: Codeunit "BET FN Matrix Mgt";
-        SizeTxt: Label 'Size';
     begin
-        Descrip_G := '';
-        if Rec.Size <> '' then
-            if SizeRunsTotal_GT.Get(Rec."Size Run") then
-                Descrip_G := SizeRunsTotal_GT.Description + ' ' + SizeTxt + ' ' + Rec.Size;
+        UpdateDescription();
 
         MatrixMgt_LC.GetCountrySizeTranslations(Rec, CountryArray_G, SizeTranslationArray_G);
 
@@ -209,7 +209,7 @@ page 5079209 "BET FN Sizes Assigned Subpage"
         FieldCaptionVisible10_G: Boolean;
         CountryArray_G: array[10] of Code[10];
         SizeTranslationArray_G: array[10] of Code[10];
-        Descrip_G: Text[250];
+        Description: Text[250];
 
     local procedure SetVisibility()
     begin
@@ -233,6 +233,16 @@ page 5079209 "BET FN Sizes Assigned Subpage"
             FieldCaptionVisible9_G := true;
         if CountryArray_G[10] <> '' then
             FieldCaptionVisible10_G := true;
+    end;
+
+    local procedure UpdateDescription()
+    var
+        SizeTxt: Label 'Size';
+    begin
+        Description := '';
+        if Rec.Size <> '' then
+            if SizeRunsTotal_GT.Get(Rec."Size Run") then
+                Description := SizeRunsTotal_GT.Description + ' ' + SizeTxt + ' ' + Rec.Size;
     end;
 }
 

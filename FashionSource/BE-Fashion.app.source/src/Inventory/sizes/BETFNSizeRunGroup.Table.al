@@ -12,7 +12,8 @@ table 5079213 "BET FN Size Run Group"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Size Runs Total" = r,
-                      tabledata "BET FN Sizes Assigned" = r;
+                      tabledata "BET FN Sizes Assigned" = r,
+                      tabledata "BET FN Fashion Setup" = r;
 
     fields
     {
@@ -53,10 +54,16 @@ table 5079213 "BET FN Size Run Group"
     var
         SizeRunsTotal_LT: Record "BET FN Size Runs Total";
         SizesAssigned_LT: Record "BET FN Sizes Assigned";
+        FashionSetup_LT: Record "BET FN Fashion Setup";
         EndLoop_L: Boolean;
         EndLoopComp_L: Boolean;
-        ConsistencyErr: Label '%1 %2 is not consistent.', Comment = '%1, %2';
+        ConsistencyValueErr: Label 'Size inconsistency in %1 %2. In size run %3 at sequence %4, found size %5, but reference size run %6 has size %7.', Comment = '%1 = Table caption, %2 = Size run group code, %3 = Compared size run code, %4 = Sequence, %5 = Found size code, %6 = Reference size run code, %7 = Expected/reference size code';
+        ConsistencyCountErr: Label 'Size inconsistency in %1 %2. Size run %3 has a different number of assigned sizes than reference size run %4.', Comment = '%1 = Table caption, %2 = Size run group code, %3 = Compared size run code, %4 = Reference size run code';
     begin
+        if FashionSetup_LT.Get() then
+            if FashionSetup_LT."Skip Size Run Grp Cons. Check" then
+                exit;
+
         SizeRunsTotal_LT.Reset();
         SizeRunsTotal_LT.SetRange("Size Run Group", SizeRunGroup_PT.Code);
 
@@ -74,12 +81,23 @@ table 5079213 "BET FN Size Run Group"
                     SizesAssignedTemp_PT.Find('-');
                     repeat
                         if SizesAssigned_LT.Size <> SizesAssignedTemp_PT.Size then
-                            Error(ConsistencyErr, SizeRunGroup_PT.TableCaption(), SizeRunGroup_PT.Code);
+                            Error(ConsistencyValueErr,
+                              SizeRunGroup_PT.TableCaption(),
+                              SizeRunGroup_PT.Code,
+                              SizesAssigned_LT."Size Run",
+                              SizesAssigned_LT.Sequence,
+                              SizesAssigned_LT.Size,
+                              SizesAssignedTemp_PT."Size Run",
+                              SizesAssignedTemp_PT.Size);
                         EndLoop_L := SizesAssigned_LT.Next() = 0;
                         EndLoopComp_L := SizesAssignedTemp_PT.Next() = 0;
                     until EndLoop_L or EndLoopComp_L;
                     if EndLoop_L <> EndLoopComp_L then
-                        Error(ConsistencyErr, SizeRunGroup_PT.TableCaption(), SizeRunGroup_PT.Code);
+                        Error(ConsistencyCountErr,
+                          SizeRunGroup_PT.TableCaption(),
+                          SizeRunGroup_PT.Code,
+                          SizesAssigned_LT."Size Run",
+                          SizesAssignedTemp_PT."Size Run");
                 end;
             until SizeRunsTotal_LT.Next() = 0;
     end;
@@ -99,9 +117,7 @@ table 5079213 "BET FN Size Run Group"
             repeat
                 SizesAssignedTemp_PT.Init();
                 SizesAssignedTemp_PT.TransferFields(SizesAssigned_LT);
-#pragma warning disable LC0068
                 SizesAssignedTemp_PT.Insert();
-#pragma warning restore LC0068
             until SizesAssigned_LT.Next() = 0;
     end;
 
@@ -118,24 +134,18 @@ table 5079213 "BET FN Size Run Group"
                 begin
                     SizesAssignedTemp_PT.Init();
                     SizesAssignedTemp_PT.TransferFields(CurrentSizesAssigned_PT);
-#pragma warning disable LC0068
                     SizesAssignedTemp_PT.Insert();
-#pragma warning restore LC0068
                 end;
             AlterationType_P::modify:
                 begin
                     SizesAssignedTemp_PT.Get(CurrentSizesAssigned_PT."Size Run", CurrentSizesAssigned_PT.Size);
                     SizesAssignedTemp_PT.TransferFields(CurrentSizesAssigned_PT);
-#pragma warning disable LC0068
                     SizesAssignedTemp_PT.Modify();
-#pragma warning restore LC0068
                 end;
             AlterationType_P::delete:
                 begin
                     SizesAssignedTemp_PT.Get(CurrentSizesAssigned_PT."Size Run", CurrentSizesAssigned_PT.Size);
-#pragma warning disable LC0068                    
                     SizesAssignedTemp_PT.Delete();
-#pragma warning restore LC0068
                 end;
         end;
     end;

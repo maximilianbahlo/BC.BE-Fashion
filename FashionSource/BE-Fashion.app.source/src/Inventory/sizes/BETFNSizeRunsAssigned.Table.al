@@ -56,13 +56,13 @@ table 5079206 "BET FN Size Runs Assigned"
             Caption = 'Size Run Group';
             Editable = false;
             FieldClass = FlowField;
-            ToolTip = 'Specifies the Size Run Group.';
+            ToolTip = 'Specifies the Size Run Group of the selected Size Run. Size Runs in the same group share the same size structure and can be checked and processed together.';
         }
         field(5; "Size Run Group Sequence"; Integer)
         {
             Caption = 'Size Run Group Sequence';
             MinValue = 0;
-            ToolTip = 'Specifies the Size Run Group Sequence.';
+            ToolTip = 'Specifies the order in which the assigned Size Run is processed or shown within the item and its Size Run Group.';
         }
     }
 

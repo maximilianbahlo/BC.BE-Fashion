@@ -440,6 +440,9 @@ page 5079200 "BET FN Fashion Setup"
                 field("Item Picture Level"; Rec."Item Picture Level")
                 {
                 }
+                field("Skip Size Run Group Cons. Check"; Rec."Skip Size Run Grp Cons. Check")
+                {
+                }
                 group("Item Creation from Purchase Order")
                 {
                     Caption = 'Item Creation from Purchase Order';
