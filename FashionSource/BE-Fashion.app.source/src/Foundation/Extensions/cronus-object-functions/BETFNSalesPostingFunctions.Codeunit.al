@@ -623,6 +623,7 @@ codeunit 5079437 "BET FN Sales Posting Functions"
     var
         ReturnRcptLine: Record "Return Receipt Line";
     begin
+        SalesCrMemoLine."BET FN Currency Code" := SalesCrMemoHeader."Currency Code";
         // FN Felder füllen in Sales Cr. Memo Line
         if (SalesCrMemoLine."Return Receipt No." = '') and
               (SalesCrMemoLine."Return Receipt Line No." = 0) and
