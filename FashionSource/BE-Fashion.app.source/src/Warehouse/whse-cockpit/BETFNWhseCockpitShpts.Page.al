@@ -255,7 +255,6 @@
     local procedure SetLineStyle()
     var
         Location_LT: Record Location;
-        RegisteredWhseActivityLine_LT: Record "Registered Whse. Activity Line";
         WarehouseActivityLine_LT: Record "Warehouse Activity Line";
         IsHandled: Boolean;
     begin
@@ -266,34 +265,36 @@
         if IsHandled then
             exit;
 
+        if Rec."Shipment Date" < WorkDate() then begin
+            LineStyle_G := 'Unfavorable';
+            exit;
+        end;
+
         if Location_LT.Get(Rec."Location Code") then
-            if Location_LT."Require Pick" then begin
-                WarehouseActivityLine_LT.Reset();
-                WarehouseActivityLine_LT.SetCurrentKey("Whse. Document No.", "Whse. Document Type", "Activity Type");
-                WarehouseActivityLine_LT.SetRange("Activity Type", WarehouseActivityLine_LT."Activity Type"::Pick);
-                WarehouseActivityLine_LT.SetRange("Whse. Document Type", WarehouseActivityLine_LT."Whse. Document Type"::Shipment);
-                WarehouseActivityLine_LT.SetRange("Whse. Document No.", Rec."No.");
-                if WarehouseActivityLine_LT.IsEmpty() then
-                    LineStyle_G := 'Attention'
-                else begin
-                    RegisteredWhseActivityLine_LT.Reset();
-                    RegisteredWhseActivityLine_LT.SetCurrentKey("Whse. Document No.", "Whse. Document Type", "Activity Type");
-                    RegisteredWhseActivityLine_LT.SetRange("Activity Type", RegisteredWhseActivityLine_LT."Activity Type"::Pick);
-                    RegisteredWhseActivityLine_LT.SetRange("Whse. Document Type", RegisteredWhseActivityLine_LT."Whse. Document Type"::Shipment);
-                    RegisteredWhseActivityLine_LT.SetRange("Whse. Document No.", Rec."No.");
-                    if not RegisteredWhseActivityLine_LT.IsEmpty() then
-                        LineStyle_G := 'Favorable'
-                    else
-                        LineStyle_G := 'StandardAccent';
-                end;
-            end else
+            if Location_LT."Require Pick" then
+                case Rec."Document Status" of
+                    "Warehouse Shipment Status"::" ":
+                        begin
+                            WarehouseActivityLine_LT.Reset();
+                            WarehouseActivityLine_LT.SetCurrentKey("Whse. Document No.", "Whse. Document Type", "Activity Type");
+                            WarehouseActivityLine_LT.SetRange("Activity Type", WarehouseActivityLine_LT."Activity Type"::Pick);
+                            WarehouseActivityLine_LT.SetRange("Whse. Document Type", WarehouseActivityLine_LT."Whse. Document Type"::Shipment);
+                            WarehouseActivityLine_LT.SetRange("Whse. Document No.", Rec."No.");
+                            if WarehouseActivityLine_LT.IsEmpty() then
+                                LineStyle_G := 'Attention' // No picking lines created and picking not started
+                            else
+                                LineStyle_G := 'StandardAccent'; // Picking lines exist but picking not started, yet
+                        end;
+                    "Warehouse Shipment Status"::"Partially Picked":
+                        LineStyle_G := 'StrongAccent';
+                    "Warehouse Shipment Status"::"Completely Picked":
+                        LineStyle_G := 'Favorable';
+                end
+            else
                 if not Rec."BET FN Picking List Printed" then
                     LineStyle_G := 'Attention'
                 else
                     LineStyle_G := 'Ambiguous';
-
-        if Rec."Shipment Date" < WorkDate() then
-            LineStyle_G := 'Unfavorable';
     end;
 
     procedure UpdateFilters(LocationCode_P: Code[10]; AllocDoc_P: Code[20])
