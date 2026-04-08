@@ -657,6 +657,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
             WarehouseShipmentHeader_LT."Document Status"::"Partially Shipped");
         WarehouseShipmentHeader_LT.SetRange("BET FN No Printed", 0);
         OnAfterFilterWhseShipment(WarehouseShipmentHeader_LT, PickingCarriageHeader_PT, LocationCode_P);
+        WarehouseShipmentHeader_LT.ReadIsolation := IsolationLevel::UpdLock;
         if WarehouseShipmentHeader_LT.FindSet() then
             repeat
                 if not WhseShipmentAlreadyInMultiPicking(WarehouseShipmentHeader_LT) then begin
