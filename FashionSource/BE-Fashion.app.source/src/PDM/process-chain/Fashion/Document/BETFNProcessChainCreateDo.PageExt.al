@@ -59,7 +59,7 @@ pageextension 5079298 "BET FN Process Chain Create Do" extends "Process Chain Cr
                 // Variant Code bei "One Variant" und "One Variant per Colour" editierbar
                 VariantCodeEditable := (Rec."Quantity Type" = ProcessChainQtyType::"One Variant") or (Rec."Quantity Type" = ProcessChainQtyType::"One Variant per Colour");
 
-                CurrPage.Update(false);
+                CurrPage.Update(true);
             end;
         }
 
