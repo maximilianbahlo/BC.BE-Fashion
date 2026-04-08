@@ -116,8 +116,10 @@ codeunit 5079442 "BET FN Regd WhseActivReq Funcs"
         if BETFNBEWarehouseSetup.Get() then
             if BETFNBEWarehouseSetup."Skip SumWhseRegDocument" then
                 exit;
+
         LineNo_L := 10000;
         RegisteredWhseActivityLine_LT.Reset();
+        RegisteredWhseActivityLine_LT.SetRange("Activity Type", RegisteredWhseActivityLine_PT."Activity Type");
         RegisteredWhseActivityLine_LT.SetRange("No.", RegisteredWhseActivityLine_PT."No.");
         if RegisteredWhseActivityLine_LT.FindLast() then
             LineNo_L := LineNo_L + RegisteredWhseActivityLine_LT."Line No.";
