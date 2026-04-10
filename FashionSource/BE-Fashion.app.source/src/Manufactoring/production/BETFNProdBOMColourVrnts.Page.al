@@ -9,7 +9,7 @@ page 5079284 "BET FN Prod BOM Colour Vrnts"
     PageType = Document;
     RefreshOnActivate = true;
     SourceTable = "Production BOM Header";
-    UsageCategory = Tasks;
+    UsageCategory = None;
     Extensible = true;
     Permissions = tabledata "BET FN Colours Assigned" = r;
 

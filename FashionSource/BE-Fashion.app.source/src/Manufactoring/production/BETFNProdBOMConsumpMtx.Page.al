@@ -13,7 +13,7 @@ page 5079427 "BET FN Prod BOM Consump Mtx"
     PageType = Worksheet;
     SourceTable = "BET FN Prod BOM Mtx Buf";
     UsageCategory = None;
-    SourceTableView = where("Line Type" = const(Component));
+    SourceTableTemporary = true;
     ApplicationArea = All;
     Extensible = true;
     Permissions = tabledata "BET FN Colours Assigned" = r,
@@ -679,6 +679,8 @@ page 5079427 "BET FN Prod BOM Consump Mtx"
                         TempProdBOMMatrixSize_GT.Reset();
                         TempProdBOMMatrixSize_GT.DeleteAll();
                         ProdBOMMatrix_GC.CreateMatrixConsumption(ProdBOMNo_G, Item_GT, ModelColour_G, TempProdBOMMatrixSize_GT);
+                        Rec.SetRange("Line Type", Rec."Line Type"::Component);
+                        CurrPage.Update(false);
                     end;
                 }
             }
@@ -698,6 +700,10 @@ page 5079427 "BET FN Prod BOM Consump Mtx"
 
     trigger OnAfterGetCurrRecord()
     begin
+        if not TempProdBOMMatrixSize_GT.Get(Rec."Entry No. Size") then begin
+            Clear(SizeCaptions_G);
+            exit;
+        end;
         UpdateSizeCaptions(SizeCaptions_G, TempProdBOMMatrixSize_GT);
     end;
 
@@ -705,16 +711,6 @@ page 5079427 "BET FN Prod BOM Consump Mtx"
     begin
         SetFieldsEditable();
         FieldsOnFormat();
-    end;
-
-    trigger OnFindRecord(Which: Text): Boolean
-    var
-        Found_L: Boolean;
-    begin
-        TempProdBOMMatrixSize_GT.Copy(Rec);
-        Found_L := TempProdBOMMatrixSize_GT.Find(Which);
-        Rec := TempProdBOMMatrixSize_GT;
-        exit(Found_L);
     end;
 
     trigger OnInit()
@@ -761,31 +757,19 @@ page 5079427 "BET FN Prod BOM Consump Mtx"
         Field1Editable_G := true;
     end;
 
-    trigger OnModifyRecord(): Boolean
-    begin
-        ModifyTempRecord();
-        exit(false);
-    end;
-
-    trigger OnNextRecord(Steps: Integer): Integer
-    var
-        ResultSteps_L: Integer;
-    begin
-        TempProdBOMMatrixSize_GT.Copy(Rec);
-        ResultSteps_L := TempProdBOMMatrixSize_GT.Next(Steps);
-        Rec := TempProdBOMMatrixSize_GT;
-        exit(ResultSteps_L);
-    end;
-
     trigger OnOpenPage()
     begin
         if not Item_GT.Get(ModelNo_G) then
             Clear(Item_GT);
         if not ColoursAssigned_GT.Get(ModelNo_G, ModelColour_G) then
             Clear(ColoursAssigned_GT);
-        ProdBOMMatrix_GC.CreateMatrixConsumption(ProdBOMNo_G, Item_GT, ModelColour_G, TempProdBOMMatrixSize_GT);
+        ProdBOMMatrix_GC.CreateMatrixConsumption(ProdBOMNo_G, Item_GT, ModelColour_G, Rec);
 
         ModelNo2_G := Item_GT."No. 2";
+
+        Rec.Reset();
+        TempProdBOMMatrixSize_GT.Copy(Rec, true);
+        Rec.SetRange("Line Type", Rec."Line Type"::Component);
     end;
 
     var
@@ -850,6 +834,7 @@ page 5079427 "BET FN Prod BOM Consump Mtx"
 
     local procedure ModifyTempRecord()
     begin
+        TempProdBOMMatrixSize_GT.SetPosition(Rec.GetPosition());
         TempProdBOMMatrixSize_GT := Rec;
         TempProdBOMMatrixSize_GT.Modify();
     end;

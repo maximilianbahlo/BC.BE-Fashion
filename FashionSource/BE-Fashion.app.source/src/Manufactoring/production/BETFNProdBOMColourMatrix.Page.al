@@ -6,11 +6,11 @@ page 5079336 "BET FN Prod BOM Colour Matrix"
 {
 
     ApplicationArea = All;
-    UsageCategory = Lists;
     Caption = 'Prod. BOM Colour Matrix';
     DeleteAllowed = false;
     InsertAllowed = false;
     PageType = Worksheet;
+    UsageCategory = None;
     Extensible = true;
     SourceTable = "Production BOM Line";
     SourceTableView = sorting(Type, "No.")
