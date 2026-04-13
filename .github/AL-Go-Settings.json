@@ -1,7 +1,7 @@
 {
-  "$schema": "https://raw.githubusercontent.com/microsoft/AL-Go-Actions/v8.3/.Modules/settings.schema.json",
+  "$schema": "https://raw.githubusercontent.com/microsoft/AL-Go-Actions/v9.0/.Modules/settings.schema.json",
   "type": "AppSource App",
-  "templateSha": "c8588b4bac12badcd57d74274df32e80d2b0a96e",
+  "templateSha": "04f60f74bafd03df919955477c3dd27964fec65c",
   "templateUrl": "https://github.com/microsoft/AL-Go-AppSource@main",
   "runNumberOffset": 200000,
   "installOnlyReferencedApps": true,
