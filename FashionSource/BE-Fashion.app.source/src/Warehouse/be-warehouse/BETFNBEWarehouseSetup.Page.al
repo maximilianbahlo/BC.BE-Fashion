@@ -6,7 +6,7 @@ page 5232650 "BET FN BE Warehouse Setup"
 {
     //                      - "Whse. Cor. J. Template" und "Whse. Cor. J. Batch" hinzugefügt
 
-    Caption = 'BE-Warehouse Setup';
+    Caption = 'BE-terna Warehouse Setup';
     DeleteAllowed = false;
     InsertAllowed = false;
     PageType = Card;
