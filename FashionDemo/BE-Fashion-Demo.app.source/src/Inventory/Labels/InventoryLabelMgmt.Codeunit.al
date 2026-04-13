@@ -40,7 +40,7 @@ codeunit 5594499 "Inventory Label Mgmt"
         LocHash101Tok: Label '101';
         LocHash102Tok: Label '102';
         LocHash103Tok: Label '103';
-        OutletDELbl: Label 'OUTLET_DE';
+        OutletDELbl: Label 'OUTLET_DE', Locked = true;
         QAWarehouseLbl: Label 'QA-WH';
         RawMaterialWarehouseLbl: Label 'RAW-MAT-WH';
         ReturnsWarehouseLbl: Label 'RETURN-WH';
@@ -288,32 +288,32 @@ codeunit 5594499 "Inventory Label Mgmt"
         MainWaregroup99Tok: Label '99';
 
         // === Tariff Numbers ===
-        TariffNo61011090000Tok: Label '61011090000';
-        TariffNo61022010000Tok: Label '61022010000';
-        TariffNo61031200000Tok: Label '61031200000';
-        TariffNo61034110000Tok: Label '61034110000';
-        TariffNo61044200000Tok: Label '61044200000';
-        TariffNo61045200000Tok: Label '61045200000';
-        TariffNo61046110000Tok: Label '61046110000';
-        TariffNo61046210000Tok: Label '61046210000';
-        TariffNo61051000000Tok: Label '61051000000';
-        TariffNo61069010000Tok: Label '61069010000';
-        TariffNo61091000100Tok: Label '61091000100';
-        TariffNo61091000900Tok: Label '61091000900';
-        TariffNo61099020000Tok: Label '61099020000';
-        TariffNo61101031000Tok: Label '61101031000';
-        TariffNo61101190000Tok: Label '61101190000';
-        TariffNo61102099000Tok: Label '61102099000';
-        TariffNo61151090000Tok: Label '61151090000';
-        TariffNo61159330000Tok: Label '61159330000';
-        TariffNo61159900000Tok: Label '61159900000';
-        TariffNo61172000000Tok: Label '61172000000';
-        TariffNo62092000020Tok: Label '62092000020';
-        TariffNo62099000200Tok: Label '62099000200';
-        TariffNo62114100000Tok: Label '62114100000';
-        TariffNo64032000000Tok: Label '64032000000';
-        TariffNo64035991000Tok: Label '64035991000';
-        TariffNo65050090000Tok: Label '65050090000';
+        TariffNo61011090000Tok: Label '61011090000', Locked = true;
+        TariffNo61022010000Tok: Label '61022010000', Locked = true;
+        TariffNo61031200000Tok: Label '61031200000', Locked = true;
+        TariffNo61034110000Tok: Label '61034110000', Locked = true;
+        TariffNo61044200000Tok: Label '61044200000', Locked = true;
+        TariffNo61045200000Tok: Label '61045200000', Locked = true;
+        TariffNo61046110000Tok: Label '61046110000', Locked = true;
+        TariffNo61046210000Tok: Label '61046210000', Locked = true;
+        TariffNo61051000000Tok: Label '61051000000', Locked = true;
+        TariffNo61069010000Tok: Label '61069010000', Locked = true;
+        TariffNo61091000100Tok: Label '61091000100', Locked = true;
+        TariffNo61091000900Tok: Label '61091000900', Locked = true;
+        TariffNo61099020000Tok: Label '61099020000', Locked = true;
+        TariffNo61101031000Tok: Label '61101031000', Locked = true;
+        TariffNo61101190000Tok: Label '61101190000', Locked = true;
+        TariffNo61102099000Tok: Label '61102099000', Locked = true;
+        TariffNo61151090000Tok: Label '61151090000', Locked = true;
+        TariffNo61159330000Tok: Label '61159330000', Locked = true;
+        TariffNo61159900000Tok: Label '61159900000', Locked = true;
+        TariffNo61172000000Tok: Label '61172000000', Locked = true;
+        TariffNo62092000020Tok: Label '62092000020', Locked = true;
+        TariffNo62099000200Tok: Label '62099000200', Locked = true;
+        TariffNo62114100000Tok: Label '62114100000', Locked = true;
+        TariffNo64032000000Tok: Label '64032000000', Locked = true;
+        TariffNo64035991000Tok: Label '64035991000', Locked = true;
+        TariffNo65050090000Tok: Label '65050090000', Locked = true;
 
         // === Transport Methods ===
         AirLbl: Label 'Air';

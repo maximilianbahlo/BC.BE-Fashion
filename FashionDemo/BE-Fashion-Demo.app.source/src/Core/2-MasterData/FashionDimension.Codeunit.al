@@ -47,7 +47,7 @@ codeunit 5240907 "Fashion Dimension"
         WithoutSleevesLbl: Label 'Without sleeves';
         // Fashion Dimension 3: Fit
         FitTok: Label 'PF', Locked = true;
-        FitLbl: Label 'Fit';
+        FitLbl: Label 'Fit shape';
         FitCodeCaptionLbl: Label 'Fit Code';
         FitFilterCaptionLbl: Label 'Fit Filter';
         ComfortFitTok: Label 'COMFORT', Locked = true;
@@ -96,7 +96,7 @@ codeunit 5240907 "Fashion Dimension"
         HeelHeight7CMLbl: Label '7 CM';
         // Fashion Dimension 6: Soles
         SolesTok: Label 'SO', Locked = true;
-        SolesLbl: Label 'Soles';
+        SolesLbl: Label 'Soles shape';
         SolesCodeCaptionLbl: Label 'Soles Code';
         SolesFilterCaptionLbl: Label 'Soles Filter';
         LeatherSoleTok: Label '01', Locked = true;
@@ -123,51 +123,56 @@ codeunit 5240907 "Fashion Dimension"
     var
         DemoToolHelper: Codeunit "Demo Tool Helper";
     begin
+        // Create 7 required master dimensions BEFORE minimal mode check
+        // These are foundational and must always be present
+        CreateCollarDimension();      // KF - Collar shape
+        CreateSleeveLengthDimension(); // AL - Sleeve length
+        CreateFitDimension();         // PF - Fit shape
+        CreatePantsShapeDimension();  // HF - Pants shape
+        CreateHeelHeightDimension();  // AS - Heel height
+        CreateSolesDimension();       // SO - Soles shape
+        CreateLiningDimension();      // FU - Lining
+
         CreateComfortFitDimension();
         CreateLooseFitDimension();
         CreateModernFitDimension();
         CreateRegularFitPantsDimension();
         CreateSlimFitPantsDimension();
 
+        // Update Fashion Setup with dimension codes, so that they are available when creating minimal demo data. The dimension records themselves will be created when the system tries to use them during demo data creation, but the setup record needs to be in place beforehand.
+        UpdateFashionSetup();
+
         if DemoToolHelper.IsDataCreationTypeMinimal() then
             exit;
 
-        CreateCollarDimension();
         CreateButtonDownDimension();
         CreateKentDimension();
         CreateLapelDimension();
         CreateStandUpDimension();
         CreateVNeckDimension();
-        CreateSleeveLengthDimension();
         CreateHalfSleevesDimension();
         CreateShortSleeveDimension();
         CreateLongSleeveDimension();
         CreateWithoutSleevesDimension();
-        CreateFitDimension();
         CreateRegularFitDimension();
         CreateSlimFitDimension();
-        CreatePantsShapeDimension();
         CreateStraightFitDimension();
         CreateBootcutDimension();
         CreateHighWaistDimension();
         CreateLowWaistDimension();
-        CreateHeelHeightDimension();
         CreateHeelHeight2CMDimension();
         CreateHeelHeight3CMDimension();
         CreateHeelHeight4CMDimension();
         CreateHeelHeight5CMDimension();
         CreateHeelHeight6CMDimension();
         CreateHeelHeight7CMDimension();
-        CreateSolesDimension();
         CreateLeatherSoleDimension();
         CreateFauxLeatherSoleDimension();
         CreateRubberSoleDimension();
-        CreateLiningDimension();
         CreateSuedeDimension();
         CreateCowhideDimension();
         CreateTextilBreathableDimension();
         CreateJerseyDimension();
-        UpdateFashionSetup();
     end;
 
     procedure CreateCollarDimension(): Code[10]

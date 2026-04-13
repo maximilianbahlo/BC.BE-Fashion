@@ -1,13 +1,15 @@
 namespace BeTerna.Fashion.Demo.Finance;
 
 using Microsoft.Finance.Currency;
+using Microsoft.Finance.GeneralLedger.Setup;
 using BeTerna.Fashion.Demo.Tool;
 
 codeunit 5240917 "Create Curr. Exch. Rate"
 {
     Access = Internal;
     Permissions =
-        tabledata "Currency Exchange Rate" = rimd;
+        tabledata "Currency Exchange Rate" = rimd,
+        tabledata Currency = r;
 
     var
         CurrencyExchangeRateGlobal: Record "Currency Exchange Rate";
@@ -52,6 +54,10 @@ codeunit 5240917 "Create Curr. Exch. Rate"
     var
         date: Date;
     begin
+        if IsLocalCurrency(CurrencyCode) then
+            exit;
+
+        EnsureCurrencyExists(CurrencyCode);
         date := CalcDate('<CY - 2Y + 1D>', WorkDate());
 
         if not CurrencyExchangeRate.Get(CurrencyCode, date) then begin
@@ -64,5 +70,26 @@ codeunit 5240917 "Create Curr. Exch. Rate"
             CurrencyExchangeRate.Validate("Relational Adjmt Exch Rate Amt", RelationExchRateAmount);
             CurrencyExchangeRate.Insert(true);
         end;
+    end;
+
+    local procedure EnsureCurrencyExists(CurrencyCode: Code[10])
+    var
+        Currency: Record Currency;
+    begin
+        if IsLocalCurrency(CurrencyCode) then
+            exit;
+
+        if Currency.Get(CurrencyCode) then
+            exit;
+    end;
+
+    local procedure IsLocalCurrency(CurrencyCode: Code[10]): Boolean
+    var
+        GeneralLedgerSetup: Record "General Ledger Setup";
+    begin
+        if not GeneralLedgerSetup.Get() then
+            exit(false);
+
+        exit(CurrencyCode = GeneralLedgerSetup."LCY Code");
     end;
 }

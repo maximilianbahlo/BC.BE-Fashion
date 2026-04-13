@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:oasis:names:tc:xliff:document:1.2 xliff-core-1.2-transitional.xsd">
+  <file datatype="xml" source-language="en-US" target-language="de-DE" original="BE-terna Fashion Demo">
+    <body>
+      <group id="body">
+        <trans-unit id="Codeunit 2720597081 - NamedType 467215547" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Meter</source>
+          <target state="translated">Meter</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Label Mgmt - NamedType MeterLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2720597081 - NamedType 665111636" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Package</source>
+          <target state="translated">Paket</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Label Mgmt - NamedType PackageLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2720597081 - NamedType 506334796" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Pair</source>
+          <target state="translated">Paar</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Label Mgmt - NamedType PairLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2720597081 - NamedType 3817152812" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Piece</source>
+          <target state="translated">Stück</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Label Mgmt - NamedType PieceLbl</note>
+        </trans-unit>
+      </group>
+    </body>
+  </file>
+</xliff>

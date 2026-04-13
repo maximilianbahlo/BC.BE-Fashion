@@ -705,7 +705,7 @@ codeunit 5594486 "Create Vendor"
     procedure CreateVendorEliteElegance(): Code[20]
     begin
         Clear(VendorGlobal);
-        InsertData(VendorGlobal, VendorNoLabels.GetVendorNo70308Tok(), VendorNameLabels.GetEliteEleganceLbl(), '', '', '', '', '', '', '', '', '', '', LocationModule.CreateLocationCentralWarehouseWholesale(), '', SalesPnPurchaserModule.CreateSalespersonPurchaserKatarinaCvetkovic(), VendorCommonLabels.GetVendorPaymentTerms14DaysTok(), ShipmentModule.CreateShipmentMethodCostInsuranceFreight(), InventoryLabelMgmt.GetInlandLbl(), InventoryLabelMgmt.GetPostingGroupEXPORTLbl(), VendorCommonLabels.GetEDIPartnerCodeDEUTok());
+        InsertData(VendorGlobal, VendorNoLabels.GetVendorNo70308Tok(), VendorNameLabels.GetEliteEleganceLbl(), '', '', '', '', '', '', '', '', '', '', LocationModule.CreateLocationCentralWarehouseWholesale(), '', SalesPnPurchaserModule.CreateSalespersonPurchaserMaximilianBahlo(), VendorCommonLabels.GetVendorPaymentTerms14DaysTok(), ShipmentModule.CreateShipmentMethodCostInsuranceFreight(), InventoryLabelMgmt.GetInlandLbl(), InventoryLabelMgmt.GetPostingGroupEXPORTLbl(), VendorCommonLabels.GetEDIPartnerCodeDEUTok());
         exit(VendorGlobal."No.");
     end;
 
@@ -845,7 +845,7 @@ codeunit 5594486 "Create Vendor"
     procedure CreateVendorEleganceGMBHPakistan(): Code[20]
     begin
         Clear(VendorGlobal);
-        InsertData(VendorGlobal, VendorNoLabels.GetVendorNo81301Tok(), VendorNameLabels.GetEleganceGMBHLbl(), AddressLabels.GetAddressDarHouseJinnahStreetTok(), AddressLabels.GetPostCode51310Tok(), AddressLabels.GetCitySialkotLbl(), '', ContactLabels.GetHerrJuHuLbl(), CurrencyModule.CreateCurrencyExchangeRatesfromUSD(), CountryRegionModule.CreatePakistan(), '', '', LocationModule.CreateLocationFloatingGoodsCentralWarehouse(), AddressLabels.GetAddress2MuradiaRoadModelTownLbl(), '', SalesPnPurchaserModule.CreateSalespersonPurchaserKatarinaCvetkovic(), VendorCommonLabels.GetVendorPaymentTerms1Month8DaysTok(), ShipmentModule.CreateShipmentMethodFreeOnBoard(), InventoryLabelMgmt.GetPostingGroupAUSLANDLbl(), InventoryLabelMgmt.GetPostingGroupEXPORTLbl(), VendorCommonLabels.GetEDIPartnerCodeBEDAVTok());
+        InsertData(VendorGlobal, VendorNoLabels.GetVendorNo81301Tok(), VendorNameLabels.GetEleganceGMBHLbl(), AddressLabels.GetAddressDarHouseJinnahStreetTok(), AddressLabels.GetPostCode51310Tok(), AddressLabels.GetCitySialkotLbl(), '', ContactLabels.GetHerrJuHuLbl(), CurrencyModule.CreateCurrencyExchangeRatesfromUSD(), CountryRegionModule.CreatePakistan(), '', '', LocationModule.CreateLocationFloatingGoodsCentralWarehouse(), AddressLabels.GetAddress2MuradiaRoadModelTownLbl(), '', SalesPnPurchaserModule.CreateSalespersonPurchaserMaximilianBahlo(), VendorCommonLabels.GetVendorPaymentTerms1Month8DaysTok(), ShipmentModule.CreateShipmentMethodFreeOnBoard(), InventoryLabelMgmt.GetPostingGroupAUSLANDLbl(), InventoryLabelMgmt.GetPostingGroupEXPORTLbl(), VendorCommonLabels.GetEDIPartnerCodeBEDAVTok());
         exit(VendorGlobal."No.");
     end;
 

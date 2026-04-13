@@ -1,6 +1,6 @@
 namespace BeTerna.Fashion.Demo.Core;
-using Microsoft.DemoTool;
 using BeTerna.Fashion.Demo.Tool;
+using Microsoft.DemoTool;
 
 codeunit 5240911 "BE-Fashion Core Impl" implements "Contoso Demo Data Module"
 {

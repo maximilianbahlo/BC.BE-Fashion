@@ -1,5 +1,7 @@
 namespace BeTerna.Fashion.Demo.Tool;
 
+using BeTerna.Fashion.Demo.Core;
+
 page 5594404 "Fashion Demo Data Setup"
 {
     PageType = Card;
@@ -36,6 +38,38 @@ page 5594404 "Fashion Demo Data Setup"
             }
         }
     }
+
+    actions
+    {
+        area(Processing)
+        {
+            action(InitializeFashionSetup)
+            {
+                ApplicationArea = All;
+                Caption = 'Initialize Fashion Setup';
+                Image = Setup;
+                ToolTip = 'Applies demo-specific values to Fashion Setup for the current company.';
+
+                trigger OnAction()
+                var
+                    CompanySetup: Codeunit "Company Setup";
+                begin
+                    CompanySetup.ApplyDemoFashionSetupValues();
+                    Message(FashionSetupInitializedMsg);
+                end;
+            }
+        }
+        area(Promoted)
+        {
+            actionref(InitializeFashionSetup_Promoted; InitializeFashionSetup)
+            {
+            }
+        }
+    }
+
+    var
+        FashionSetupInitializedMsg: Label 'Demo values were applied to Fashion Setup.';
+
     trigger OnOpenPage()
     var
     begin

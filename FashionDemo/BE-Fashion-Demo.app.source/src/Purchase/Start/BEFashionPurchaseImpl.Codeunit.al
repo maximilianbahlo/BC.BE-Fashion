@@ -22,6 +22,7 @@ codeunit 5240945 "BE-Fashion Purchase Impl" implements "Contoso Demo Data Module
         Dependencies.Add(Enum::"Contoso Demo Data Module"::"BET FN Fashion Finance");
         Dependencies.Add(Enum::"Contoso Demo Data Module"::"BET FN Fashion Warehouse");
         Dependencies.Add(Enum::"Contoso Demo Data Module"::"BET FN Fashion Inventory");
+        Dependencies.Add(Enum::"Contoso Demo Data Module"::"BET FN Fashion Sales");
         exit(Dependencies);
     end;
 

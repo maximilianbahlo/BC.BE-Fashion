@@ -28,32 +28,32 @@ codeunit 5240931 "Create Shop Clssfctn"
     procedure CreateShopClassA(): Code[10]
     begin
         Clear(BETFNShopClassificationGlobal);
-        CreateShopClass(BETFNShopClassificationGlobal, MerchandiseLabels.GetShopClassATok(), '', 1, 70, 50, 100);
+        CreateShopClass(BETFNShopClassificationGlobal, MerchandiseLabels.GetShopClassATok(), '', 1, 70, 50);
         exit(BETFNShopClassificationGlobal.Code);
     end;
 
     procedure CreateShopClassB(): Code[10]
     begin
         Clear(BETFNShopClassificationGlobal);
-        CreateShopClass(BETFNShopClassificationGlobal, MerchandiseLabels.GetShopClassBTok(), '', 2, 60, 20, 100);
+        CreateShopClass(BETFNShopClassificationGlobal, MerchandiseLabels.GetShopClassBTok(), '', 2, 60, 20);
         exit(BETFNShopClassificationGlobal.Code);
     end;
 
     procedure CreateShopClassC(): Code[10]
     begin
         Clear(BETFNShopClassificationGlobal);
-        CreateShopClass(BETFNShopClassificationGlobal, MerchandiseLabels.GetShopClassCTok(), '', 3, 50, 15, 100);
+        CreateShopClass(BETFNShopClassificationGlobal, MerchandiseLabels.GetShopClassCTok(), '', 3, 50, 15);
         exit(BETFNShopClassificationGlobal.Code);
     end;
 
     procedure CreateShopClassD(): Code[10]
     begin
         Clear(BETFNShopClassificationGlobal);
-        CreateShopClass(BETFNShopClassificationGlobal, MerchandiseLabels.GetShopClassDTok(), '', 4, 30, 15, 100);
+        CreateShopClass(BETFNShopClassificationGlobal, MerchandiseLabels.GetShopClassDTok(), '', 4, 30, 15);
         exit(BETFNShopClassificationGlobal.Code);
     end;
 
-    local procedure CreateShopClass(var BETFNShopClassification: Record "BET FN Shop Classification"; ShopClassesCode: Code[10]; ShopClassesDescription: Text[30]; ShopClassesSequence: Integer; ShopClassesDefaultTurnover: Decimal; ShopClassesShareofBranches: Decimal; ShopClassesShareTotal: Decimal)
+    local procedure CreateShopClass(var BETFNShopClassification: Record "BET FN Shop Classification"; ShopClassesCode: Code[10]; ShopClassesDescription: Text[30]; ShopClassesSequence: Integer; ShopClassesDefaultTurnover: Decimal; ShopClassesShareofBranches: Decimal)
     begin
         if not BETFNShopClassification.Get(ShopClassesCode) then begin
             BETFNShopClassification.Init();
@@ -62,7 +62,6 @@ codeunit 5240931 "Create Shop Clssfctn"
             BETFNShopClassification.Validate(Sequence, ShopClassesSequence);
             BETFNShopClassification.Validate("Default Turnover Distrib. %", ShopClassesDefaultTurnover);
             BETFNShopClassification.Validate("Share of Branches %", ShopClassesShareofBranches);
-            BETFNShopClassification.Validate("Share Total %", ShopClassesShareTotal);
             BETFNShopClassification.Insert(true);
         end;
     end;

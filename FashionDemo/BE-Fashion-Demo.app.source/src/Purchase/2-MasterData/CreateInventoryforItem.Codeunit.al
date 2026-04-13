@@ -26,7 +26,6 @@ codeunit 5594426 "Create Inventory for Item"
         // Record variables
         ItemGlobal: Record Item;
         ItemJournalLineGlobal: Record "Item Journal Line";
-        ItemVariantGlobal: Record "Item Variant";
         LocationGlobal: Record Location;
 
         // Codeunit variables
@@ -188,6 +187,7 @@ codeunit 5594426 "Create Inventory for Item"
     var
         Vendor: Record Vendor;
         Location: Record Location;
+        ItemVariant: Record "Item Variant";
     begin
         Location.Get(LocationCode);
 
@@ -210,10 +210,11 @@ codeunit 5594426 "Create Inventory for Item"
 
         end;
 
-        ItemVariantGlobal.SetRange("Item No.", ItemNo);
-        if ItemVariantGlobal.FindSet() then
+        ItemVariant.Reset();
+        ItemVariant.SetRange("Item No.", ItemNo);
+        if ItemVariant.FindSet() then
             repeat
-                if ExistsPostedDemoInventory(ItemNo, ItemVariantGlobal.Code, LocationCode) then
+                if ExistsPostedDemoInventory(ItemNo, ItemVariant.Code, LocationCode) then
                     continue;
 
                 ItemJournalLine.Init();
@@ -225,7 +226,7 @@ codeunit 5594426 "Create Inventory for Item"
                 ItemJournalLine.Validate("Entry Type", ItemJournalLine."Entry Type"::"Positive Adjmt.");
                 ItemJournalLine.Validate("Document No.", LabelMgmt.GetFNDemoDataDocNoTok());
                 ItemJournalLine.Validate("Item No.", ItemNo);
-                ItemJournalLine.Validate("Variant Code", ItemVariantGlobal.Code);
+                ItemJournalLine.Validate("Variant Code", ItemVariant.Code);
                 ItemJournalLine.Validate("Gen. Bus. Posting Group", LabelMgmt.GetFNDemoGenPostingGroupTok());
                 ItemJournalLine.Validate("Location Code", LocationCode);
                 if Location."Bin Mandatory" then
@@ -234,7 +235,7 @@ codeunit 5594426 "Create Inventory for Item"
                 ItemJournalLine.Validate("Unit Cost", ItemGlobal."Unit Cost");
                 ItemJournalLine.Insert(true);
                 ItemJnlPostLine.Run(ItemJournalLine);
-            until ItemVariantGlobal.Next() = 0;
+            until ItemVariant.Next() = 0;
     end;
 
     local procedure ExistsPostedDemoInventory(ItemNo: Code[20]; VariantCode: Code[10]; LocationCode: Code[10]): Boolean

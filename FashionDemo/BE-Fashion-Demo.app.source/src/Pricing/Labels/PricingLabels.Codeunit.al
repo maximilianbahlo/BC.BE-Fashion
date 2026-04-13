@@ -24,7 +24,7 @@ codeunit 5240937 "Pricing Labels"
         RetailATTok: Label 'RETAIL_AT', Locked = true;
         RetailCHTok: Label 'RETAIL_CH', Locked = true;
         RetailDETok: Label 'RETAIL_DE', Locked = true;
-        RetailLbl: Label 'RETAIL';
+        RetailLbl: Label 'RETAIL', Locked = true;
         WholesaleATTok: Label 'WS-AT', Locked = true;
         WholesaleCHTok: Label 'WS-CH', Locked = true;
         WholesaleGBTok: Label 'WS-GB', Locked = true;
@@ -57,7 +57,7 @@ codeunit 5240937 "Pricing Labels"
         PriceClass3Tok: Label '3', Locked = true;
         PriceClass4Tok: Label '4', Locked = true;
         PriceClass5Tok: Label '5', Locked = true;
-        PriceListLbl: Label 'PRICELIST';
+        PriceListLbl: Label 'PRICELIST', Locked = true;
 
         // ========================================
         // PRICE CLASSIFICATION DESCRIPTIONS
@@ -206,17 +206,17 @@ codeunit 5240937 "Pricing Labels"
         exit(RetailTradeGermanyLbl);
     end;
 
-    procedure GetRetailATLbl(): Code[10]
+    procedure GetRetailATLbl(): Text[100]
     begin
         exit(RetailATLbl);
     end;
 
-    procedure GetRetailCHLbl(): Code[10]
+    procedure GetRetailCHLbl(): Text[100]
     begin
         exit(RetailCHLbl);
     end;
 
-    procedure GetRetailDELbl(): Code[10]
+    procedure GetRetailDELbl(): Text[100]
     begin
         exit(RetailDELbl);
     end;

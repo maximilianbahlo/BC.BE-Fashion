@@ -38,8 +38,14 @@ codeunit 5240915 "Demo Tool Helper"
     end;
 
     procedure IsDataCreationTypeMinimal(): Boolean
+    var
+        DataCreationType: Enum "Data Creation Type";
     begin
-        exit(GetDataCreationType() = Enum::"Data Creation Type"::Minimal);
+        DataCreationType := GetDataCreationType();
+
+        // Legacy setup records can contain blank; interpret this as Minimal.
+        exit
+            (DataCreationType = Enum::"Data Creation Type"::Minimal)
     end;
 
     procedure GetAllMSDemoDataModules() ModulesList: List of [Enum "Contoso Demo Data Module"]

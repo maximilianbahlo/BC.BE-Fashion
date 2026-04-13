@@ -20,6 +20,22 @@ codeunit 5240897 "Company Setup"
         SetSeasonColoursOnFashionSetup();
     end;
 
+    procedure ApplyDemoFashionSetupValues()
+    begin
+        SetItemCategoryOnFashionSetup();
+        SetUseFNItemVariantsOnFashionSetup();
+        SetMainWaregroupsOnFashionSetup();
+        SetBrandsOnFashionSetup();
+        SetCurrentSalesSeason();
+        SetSymbolInvalidVariantsMatrix();
+        SetMatrixViewfornoneditable();
+        SetPostDirectTransferwithFN();
+        SetCentrWhseDefLocInSO();
+        SetOverwriteExtDocNoOnSlsHdr();
+        SetCheckSalesDocRetReasonCodes();
+        SetManageFNDimOnItemCategory();
+    end;
+
     local procedure SetDemoCompanyFlag()
     begin
         if CompanyInformation.Get() then begin
@@ -40,6 +56,137 @@ codeunit 5240897 "Company Setup"
     begin
         if FashionSetup.Get() then begin
             FashionSetup.Validate("Use Colour Seasons", true);
+            FashionSetup.Modify(true);
+        end;
+    end;
+
+    local procedure SetUseFNItemVariantsOnFashionSetup()
+    begin
+        if FashionSetup.Get() then begin
+            FashionSetup.Validate("Use FN Item Variant", true);
+            FashionSetup.Modify(true);
+        end;
+    end;
+
+    local procedure SetItemCategoryOnFashionSetup()
+    begin
+        if FashionSetup.Get() then begin
+            FashionSetup.Validate("Use Item Category", true);
+            FashionSetup.Modify(true);
+        end;
+    end;
+
+    local procedure SetMainWaregroupsOnFashionSetup()
+    begin
+        if FashionSetup.Get() then begin
+            FashionSetup.Validate("Main Waregroups used", true);
+            FashionSetup.Modify(true);
+        end;
+    end;
+
+    local procedure SetBrandsOnFashionSetup()
+    begin
+        if FashionSetup.Get() then begin
+            FashionSetup.Validate("Brands used", true);
+            FashionSetup.Modify(true);
+        end;
+    end;
+
+    local procedure SetSymbolInvalidVariantsMatrix()
+    begin
+        if FashionSetup.Get() then begin
+            FashionSetup.Validate("Symb. Invalid Variants Matrix", 'X');
+            FashionSetup.Modify(true);
+        end;
+    end;
+
+    local procedure SetMatrixViewfornoneditable()
+    begin
+        if FashionSetup.Get() then begin
+            FashionSetup.Validate("Matrix View for non editable", '---');
+            FashionSetup.Modify(true);
+        end;
+    end;
+
+    local procedure SetPostDirectTransferwithFN()
+    begin
+        if FashionSetup.Get() then begin
+            FashionSetup.Validate("Post direct Transfer with FN", true);
+            FashionSetup.Modify(true);
+        end;
+    end;
+
+    local procedure SetCurrentSalesSeason()
+    var
+        SeasonCode: Code[10];
+    begin
+        if not FashionSetup.Get() then
+            exit;
+
+        if not TryGetSeasonCodeByDate(WorkDate(), SeasonCode) then
+            SeasonCode := '';
+
+        FashionSetup.Validate("Current Sales Season", SeasonCode);
+        FashionSetup.Modify(true);
+    end;
+
+    local procedure TryGetSeasonCodeByDate(ReferenceDate: Date; var SeasonCode: Code[10]): Boolean
+    var
+        Season: Record "BET FN Season";
+    begin
+        if ReferenceDate = 0D then
+            exit(false);
+
+        // Prefer Summer/Winter over Complete Year when periods overlap.
+        Season.SetCurrentKey("Starting Date");
+        Season.SetRange("Starting Date", 0D, ReferenceDate);
+        Season.SetFilter("End Date", '>=%1', ReferenceDate);
+        Season.SetFilter("Season Type", '<>%1', Season."Season Type"::"Complete Year");
+        if Season.FindLast() then begin
+            SeasonCode := Season.Code;
+            exit(true);
+        end;
+
+        Season.SetCurrentKey("Starting Date");
+        Season.SetRange("Starting Date", 0D, ReferenceDate);
+        Season.SetFilter("End Date", '>=%1', ReferenceDate);
+        Season.SetRange("Season Type", Season."Season Type"::"Complete Year");
+        if Season.FindLast() then begin
+            SeasonCode := Season.Code;
+            exit(true);
+        end;
+
+        exit(false);
+    end;
+
+    local procedure SetCentrWhseDefLocInSO()
+    begin
+        if FashionSetup.Get() then begin
+            FashionSetup.Validate("Centr. Whse. Def. Loc. In SO", true);
+            FashionSetup.Modify(true);
+        end;
+    end;
+
+    local procedure SetOverwriteExtDocNoOnSlsHdr()
+    begin
+        if FashionSetup.Get() then begin
+            FashionSetup.Validate("Overwrite ExtDocNo on SlsHdr", false);
+            FashionSetup.Modify(true);
+        end;
+    end;
+
+    local procedure SetCheckSalesDocRetReasonCodes()
+    begin
+        if FashionSetup.Get() then begin
+            FashionSetup.Validate("Check Sales Doc. Ret. Reason", true);
+            FashionSetup.Modify(true);
+        end;
+    end;
+
+    local procedure SetManageFNDimOnItemCategory()
+    begin
+        if FashionSetup.Get() then begin
+            FashionSetup.Validate("Manage FN Dim on Item Category", true);
             FashionSetup.Modify(true);
         end;
     end;

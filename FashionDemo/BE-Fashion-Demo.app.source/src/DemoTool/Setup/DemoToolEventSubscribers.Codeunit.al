@@ -1,6 +1,6 @@
 namespace BeTerna.Fashion.Demo.Tool;
-using Microsoft.Foundation.Company;
 using Microsoft.DemoTool;
+using Microsoft.Foundation.Company;
 
 codeunit 5240974 "Demo Tool Event Subscribers"
 {

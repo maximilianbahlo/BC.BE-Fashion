@@ -15,6 +15,8 @@ codeunit 5240958 "Create Deficiency"
         BETFNDeficiencyTmpltHeaderGlobal: Record "BET FN Deficiency Tmplt Header";
         BETFNDeficiencyTmpltLineGlobal: Record "BET FN Deficiency Tmplt Line";
         WarehouseModule: Codeunit "Warehouse Labels";
+        SmallTestsTemplateNo: Code[20];
+        ExpensesTemplateNo: Code[20];
 
     trigger OnRun()
     var
@@ -34,8 +36,8 @@ codeunit 5240958 "Create Deficiency"
         CreateDeficiencyTaskOther();
         // Deficiency Templates
         // 1. Header
-        CreateDeficiencyTemplateSmallTests();
-        CreateDeficiencyTemplateExpenses();
+        SmallTestsTemplateNo := CreateDeficiencyTemplateSmallTests();
+        ExpensesTemplateNo := CreateDeficiencyTemplateExpenses();
         // 2. Lines
         CreateDeficiencyTemplateCartonsHeadline();
         CreateDeficiencyTemplateTaskNo01();
@@ -124,63 +126,63 @@ codeunit 5240958 "Create Deficiency"
     procedure CreateDeficiencyTemplateCartonsHeadline(): Record "BET FN Deficiency Tmplt Line"
     begin
         Clear(BETFNDeficiencyTmpltLineGlobal);
-        CreateDeficiencyTmpltLines(BETFNDeficiencyTmpltLineGlobal, BETFNDeficiencyTmpltLineGlobal.Type::Headline, '', WarehouseModule.GetTemplateMLV0002Tok(), 5000, WarehouseModule.GetCartonsHeadlineLbl());
+        CreateDeficiencyTmpltLines(BETFNDeficiencyTmpltLineGlobal, BETFNDeficiencyTmpltLineGlobal.Type::Headline, '', SmallTestsTemplateNo, 5000, WarehouseModule.GetCartonsHeadlineLbl());
         exit(BETFNDeficiencyTmpltLineGlobal);
     end;
 
     procedure CreateDeficiencyTemplateTaskNo01(): Record "BET FN Deficiency Tmplt Line"
     begin
         Clear(BETFNDeficiencyTmpltLineGlobal);
-        CreateDeficiencyTmpltLines(BETFNDeficiencyTmpltLineGlobal, BETFNDeficiencyTmpltLineGlobal.Type::Task, WarehouseModule.GetDeficiencyCode01Tok(), WarehouseModule.GetTemplateMLV0002Tok(), 10000, '');
+        CreateDeficiencyTmpltLines(BETFNDeficiencyTmpltLineGlobal, BETFNDeficiencyTmpltLineGlobal.Type::Task, WarehouseModule.GetDeficiencyCode01Tok(), SmallTestsTemplateNo, 10000, '');
         exit(BETFNDeficiencyTmpltLineGlobal);
     end;
 
     procedure CreateDeficiencyTemplateTask02(): Record "BET FN Deficiency Tmplt Line"
     begin
         Clear(BETFNDeficiencyTmpltLineGlobal);
-        CreateDeficiencyTmpltLines(BETFNDeficiencyTmpltLineGlobal, BETFNDeficiencyTmpltLineGlobal.Type::Task, WarehouseModule.GetDeficiencyCode02Tok(), WarehouseModule.GetTemplateMLV0002Tok(), 20000, '');
+        CreateDeficiencyTmpltLines(BETFNDeficiencyTmpltLineGlobal, BETFNDeficiencyTmpltLineGlobal.Type::Task, WarehouseModule.GetDeficiencyCode02Tok(), SmallTestsTemplateNo, 20000, '');
         exit(BETFNDeficiencyTmpltLineGlobal);
     end;
 
     procedure CreateDeficiencyTemplateTask03(): Record "BET FN Deficiency Tmplt Line"
     begin
         Clear(BETFNDeficiencyTmpltLineGlobal);
-        CreateDeficiencyTmpltLines(BETFNDeficiencyTmpltLineGlobal, BETFNDeficiencyTmpltLineGlobal.Type::Task, WarehouseModule.GetDeficiencyCode03Tok(), WarehouseModule.GetTemplateMLV0002Tok(), 30000, '');
+        CreateDeficiencyTmpltLines(BETFNDeficiencyTmpltLineGlobal, BETFNDeficiencyTmpltLineGlobal.Type::Task, WarehouseModule.GetDeficiencyCode03Tok(), SmallTestsTemplateNo, 30000, '');
         exit(BETFNDeficiencyTmpltLineGlobal);
     end;
 
     procedure CreateDeficiencyTemplateAdditionalExpensesHeadline(): Record "BET FN Deficiency Tmplt Line"
     begin
         Clear(BETFNDeficiencyTmpltLineGlobal);
-        CreateDeficiencyTmpltLines(BETFNDeficiencyTmpltLineGlobal, BETFNDeficiencyTmpltLineGlobal.Type::Headline, '', WarehouseModule.GetTemplateMLV0003Tok(), 10000, WarehouseModule.GetAdditionalExpensesLbl());
+        CreateDeficiencyTmpltLines(BETFNDeficiencyTmpltLineGlobal, BETFNDeficiencyTmpltLineGlobal.Type::Headline, '', ExpensesTemplateNo, 10000, WarehouseModule.GetAdditionalExpensesLbl());
         exit(BETFNDeficiencyTmpltLineGlobal);
     end;
 
     procedure CreateDeficiencyTemplateTask30(): Record "BET FN Deficiency Tmplt Line"
     begin
         Clear(BETFNDeficiencyTmpltLineGlobal);
-        CreateDeficiencyTmpltLines(BETFNDeficiencyTmpltLineGlobal, BETFNDeficiencyTmpltLineGlobal.Type::Task, WarehouseModule.GetDeficiencyCode30Tok(), WarehouseModule.GetTemplateMLV0003Tok(), 20000, '');
+        CreateDeficiencyTmpltLines(BETFNDeficiencyTmpltLineGlobal, BETFNDeficiencyTmpltLineGlobal.Type::Task, WarehouseModule.GetDeficiencyCode30Tok(), ExpensesTemplateNo, 20000, '');
         exit(BETFNDeficiencyTmpltLineGlobal);
     end;
 
     procedure CreateDeficiencyTemplateTask31(): Record "BET FN Deficiency Tmplt Line"
     begin
         Clear(BETFNDeficiencyTmpltLineGlobal);
-        CreateDeficiencyTmpltLines(BETFNDeficiencyTmpltLineGlobal, BETFNDeficiencyTmpltLineGlobal.Type::Task, WarehouseModule.GetDeficiencyCode31Tok(), WarehouseModule.GetTemplateMLV0003Tok(), 30000, '');
+        CreateDeficiencyTmpltLines(BETFNDeficiencyTmpltLineGlobal, BETFNDeficiencyTmpltLineGlobal.Type::Task, WarehouseModule.GetDeficiencyCode31Tok(), ExpensesTemplateNo, 30000, '');
         exit(BETFNDeficiencyTmpltLineGlobal);
     end;
 
     procedure CreateDeficiencyTemplateTask33(): Record "BET FN Deficiency Tmplt Line"
     begin
         Clear(BETFNDeficiencyTmpltLineGlobal);
-        CreateDeficiencyTmpltLines(BETFNDeficiencyTmpltLineGlobal, BETFNDeficiencyTmpltLineGlobal.Type::Task, WarehouseModule.GetDeficiencyCode33Tok(), WarehouseModule.GetTemplateMLV0003Tok(), 40000, '');
+        CreateDeficiencyTmpltLines(BETFNDeficiencyTmpltLineGlobal, BETFNDeficiencyTmpltLineGlobal.Type::Task, WarehouseModule.GetDeficiencyCode33Tok(), ExpensesTemplateNo, 40000, '');
         exit(BETFNDeficiencyTmpltLineGlobal);
     end;
 
     procedure CreateDeficiencyTemplateTask36(): Record "BET FN Deficiency Tmplt Line"
     begin
         Clear(BETFNDeficiencyTmpltLineGlobal);
-        CreateDeficiencyTmpltLines(BETFNDeficiencyTmpltLineGlobal, BETFNDeficiencyTmpltLineGlobal.Type::Task, WarehouseModule.GetDeficiencyCode36Tok(), WarehouseModule.GetTemplateMLV0003Tok(), 50000, '');
+        CreateDeficiencyTmpltLines(BETFNDeficiencyTmpltLineGlobal, BETFNDeficiencyTmpltLineGlobal.Type::Task, WarehouseModule.GetDeficiencyCode36Tok(), ExpensesTemplateNo, 50000, '');
         exit(BETFNDeficiencyTmpltLineGlobal);
     end;
 
@@ -199,9 +201,16 @@ codeunit 5240958 "Create Deficiency"
     local procedure CreateDeficiencyTmpltHeaders(var BETFNDeficiencyTmpltHeader: Record "BET FN Deficiency Tmplt Header"; DeficiencyTmpltCode: Code[20]; Description: Text[50])
     begin //änderung
         if BETFNDeficiencyTmpltHeader.Get(DeficiencyTmpltCode) then
-            exit; // Already exists, skip creation
+            exit; // Existing legacy template with expected code
+
+        BETFNDeficiencyTmpltHeader.SetRange(Description, Description);
+        if BETFNDeficiencyTmpltHeader.FindFirst() then begin
+            BETFNDeficiencyTmpltHeader.SetRange(Description);
+            exit; // Already exists with generated number
+        end;
+        BETFNDeficiencyTmpltHeader.SetRange(Description);
+
         BETFNDeficiencyTmpltHeader.Init();
-        BETFNDeficiencyTmpltHeader.Validate("No.", DeficiencyTmpltCode);
         BETFNDeficiencyTmpltHeader.Validate(Description, Description);
         BETFNDeficiencyTmpltHeader.Insert(true);
     end;

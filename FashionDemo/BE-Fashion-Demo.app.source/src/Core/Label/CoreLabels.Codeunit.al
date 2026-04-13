@@ -11,7 +11,7 @@ codeunit 5240908 "Core Labels"
         LMTok: Label 'LM';
         LGTok: Label 'LG';
         SSTok: Label 'SS';
-        KatarinaCvetkovicLbl: Label 'Katarina Cvetkovic';
+        MaximilianBahloLbl: Label 'Maximilian Bahlo';
         JoachimRichterLbl: Label 'Joachim Richter';
         LindaMartinLbl: Label 'Linda Martin';
         LisaGonzalezLbl: Label 'Lisa Gonzalez';
@@ -43,9 +43,9 @@ codeunit 5240908 "Core Labels"
         exit(SSTok);
     end;
 
-    procedure GetKatarinaCvetkovicLbl(): Text[50]
+    procedure GetMaximilianBahloLbl(): Text[50]
     begin
-        exit(KatarinaCvetkovicLbl);
+        exit(MaximilianBahloLbl);
     end;
 
     procedure GetJoachimRichterLbl(): Text[50]

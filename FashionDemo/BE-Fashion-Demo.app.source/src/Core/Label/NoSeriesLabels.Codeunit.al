@@ -13,7 +13,7 @@ codeunit 5240910 "No Series Labels"
         // NoSeries Codes
         GIDNRTok: Label 'G-IDNR', Locked = true;
         EIDNRTok: Label 'E-IDNR', Locked = true;
-        EANTok: Label 'EAN', Locked = true;
+        GTINTok: Label 'GTIN', Locked = true;
         PRODPLANTok: Label 'PRODPLAN', Locked = true;
         KOMMRECHTok: Label 'KOMMRECH', Locked = true;
         PRICELISTTok: Label 'PRICELIST', Locked = true;
@@ -51,7 +51,7 @@ codeunit 5240910 "No Series Labels"
         // Descriptions
         GroupIdentsLbl: Label 'Group Idents';
         SingleIdentsLbl: Label 'Single Idents';
-        EANCodesLbl: Label 'EAN-Codes';
+        GTINCodesLbl: Label 'GTIN-Codes';
         ProductPlanningsLbl: Label 'Product plannings';
         ConsignmentInvoicesLbl: Label 'Consignment Invoices';
         WholeSalePriceListsLbl: Label 'Whole Sale Price Lists';
@@ -97,9 +97,9 @@ codeunit 5240910 "No Series Labels"
         exit(EIDNRTok);
     end;
 
-    procedure GetEANTok(): Code[20]
+    procedure GetGTINTok(): Code[20]
     begin
-        exit(EANTok);
+        exit(GTINTok);
     end;
 
     procedure GetPRODPLANTok(): Code[20]
@@ -278,9 +278,9 @@ codeunit 5240910 "No Series Labels"
         exit(SingleIdentsLbl);
     end;
 
-    procedure GetEANCodesLbl(): Text[100]
+    procedure GetGTINCodesLbl(): Text[100]
     begin
-        exit(EANCodesLbl);
+        exit(GTINCodesLbl);
     end;
 
     procedure GetProductPlanningsLbl(): Text[100]

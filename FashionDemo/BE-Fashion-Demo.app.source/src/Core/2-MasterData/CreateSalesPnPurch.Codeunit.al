@@ -16,7 +16,7 @@ codeunit 5240903 "Create Sales Pn/Purch"
     var
         DemoToolHelper: Codeunit "Demo Tool Helper";
     begin
-        CreateSalespersonPurchaserKatarinaCvetkovic();
+        CreateSalespersonPurchaserMaximilianBahlo();
         CreateSalespersonPurchaserJoachimRichter();
         CreateSalespersonPurchaserLindaMartin();
         CreateSalespersonPurchaserLisaGonzalez();
@@ -26,10 +26,10 @@ codeunit 5240903 "Create Sales Pn/Purch"
             exit;
     end;
 
-    procedure CreateSalespersonPurchaserKatarinaCvetkovic(): Code[20]
+    procedure CreateSalespersonPurchaserMaximilianBahlo(): Code[20]
     begin
         Clear(SalespersonPurchaserGlobal);
-        CreateSalespersonPurchaser(SalespersonPurchaserGlobal, CoreLbls.GetKCTok(), CoreLbls.GetKatarinaCvetkovicLbl(), 0);
+        CreateSalespersonPurchaser(SalespersonPurchaserGlobal, CoreLbls.GetKCTok(), CoreLbls.GetMaximilianBahloLbl(), 0);
         exit(SalespersonPurchaserGlobal.Code);
     end;
 

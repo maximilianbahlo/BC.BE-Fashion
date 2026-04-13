@@ -56,10 +56,8 @@ codeunit 5240898 "Create Core No Series"
         BETFNFashionSetup."Single Ident Nos." := NoSeriesGlobal.Code;
 
         Clear(NoSeriesGlobal);
-        CreateNoSeriesCode(NoSeriesGlobal, NoSeriesLbl.GetEANTok(), NoSeriesLbl.GetEANCodesLbl(), true, false, '0000000000', '9999999999');
-#pragma warning disable AL0432
-        BETFNFashionSetup."EAN Codes" := NoSeriesGlobal.Code;
-#pragma warning restore AL0432
+        CreateNoSeriesCode(NoSeriesGlobal, NoSeriesLbl.GetGTINTok(), NoSeriesLbl.GetGTINCodesLbl(), true, false, '200000000000', '999999999999');
+        BETFNFashionSetup."GTIN Codes" := NoSeriesGlobal.Code;
 
         Clear(NoSeriesGlobal);
         CreateNoSeriesCode(NoSeriesGlobal, NoSeriesLbl.GetPRODPLANTok(), NoSeriesLbl.GetProductPlanningsLbl(), true, false, 'PP00000', '');

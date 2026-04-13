@@ -26,7 +26,7 @@ codeunit 5240954 "Sales Labels"
         // ========================================
         EsbjergSkindLbl: Label 'Esbjerg Skind';
         JeanDrescherLbl: Label 'Jean Drescher';
-        KatarinaCvetkovicLbl: Label 'Katarina Cvetkovic';
+        MaximilianBahloLbl: Label 'Maximilian Bahlo';
         MaxMusterLbl: Label 'Max Muster';
         MeyerRolandLbl: Label 'Meyer Roland';
         NikolaNikolicLbl: Label 'Nikola Nikolic';
@@ -181,9 +181,9 @@ codeunit 5240954 "Sales Labels"
         exit(JeanDrescherLbl);
     end;
 
-    procedure GetKatarinaCvetkovicLbl(): Text[50]
+    procedure GetMaximilianBahloLbl(): Text[50]
     begin
-        exit(KatarinaCvetkovicLbl);
+        exit(MaximilianBahloLbl);
     end;
 
     procedure GetMaxMusterLbl(): Text[50]

@@ -11,7 +11,7 @@ codeunit 5594423 "Inventory Label Items"
         // ========================================
         ATCTok: Label 'ATC', Locked = true;
         ItemJournalTemplateTok: Label 'ItemJournalTemplate';
-        ItemStorageLbl: Label 'ItemStorage';
+        ItemStorageLbl: Label 'Item Storage';
         ItemTrackingEIDNRTok: Label 'EIDNR';
         ItemTrackingGIDNRTok: Label 'GIDNR';
         PhoneTok: Label '034297 6480';
@@ -20,85 +20,85 @@ codeunit 5594423 "Inventory Label Items"
         // WOMEN'S FASHION - BLAZERS & JACKETS
         // ========================================
         BlazerLbl: Label 'BLAZER';
-        BlazerPeggyLbl: Label 'BlazerPeggy';
-        BlazerSignoraLbl: Label 'BlazerSignora';
-        BlazerStructuredKnitLbl: Label 'BlazerStructuredKnit';
+        BlazerPeggyLbl: Label 'Blazer Peggy';
+        BlazerSignoraLbl: Label 'Blazer Signora';
+        BlazerStructuredKnitLbl: Label 'Blazer Structured Knit';
         BlousonLbl: Label 'Blouson';
-        IndoorBlazerLbl: Label 'IndoorBlazer';
-        JacketBlazerLbl: Label 'JacketBlazer';
-        JacketFurEdgeLbl: Label 'JacketFurEdge';
-        JacketJacketLbl: Label 'JacketJacket';
+        IndoorBlazerLbl: Label 'Indoor Blazer';
+        JacketBlazerLbl: Label 'Jacket Blazer';
+        JacketFurEdgeLbl: Label 'Jacket Fur Edge';
+        JacketJacketLbl: Label 'Jacket Jacket';
         JacketLbl: Label 'Jacket';
-        LeatherJacketLbl: Label 'LeatherJacket';
-        NitroTeamLbl: Label 'NitroTeamJacket';
-        RoadJacketsLbl: Label 'RoadJackets';
-        RunnersJacketMenLbl: Label 'RunnersJacketMen';
-        SkiJacketLbl: Label 'SkiJacket';
-        SweatJacketLbl: Label 'SweatJacket';
-        TegernseerHeTrachtenJacketLbl: Label 'TegernseerHeTrachtenJacket';
-        VentaJacketLbl: Label 'VentaJacket';
-        WorkJacketLbl: Label 'WorkJacket';
+        LeatherJacketLbl: Label 'Leather Jacket';
+        NitroTeamLbl: Label 'Nitro Team Jacket';
+        RoadJacketsLbl: Label 'Road Jackets';
+        RunnersJacketMenLbl: Label 'Runners Jacket Men';
+        SkiJacketLbl: Label 'Ski Jacket';
+        SweatJacketLbl: Label 'Sweat Jacket';
+        TegernseerHeTrachtenJacketLbl: Label 'Tegernseer He Trachten Jacket';
+        VentaJacketLbl: Label 'Venta Jacket';
+        WorkJacketLbl: Label 'Work Jacket';
 
         // ========================================
         // WOMEN'S FASHION - BLOUSES & TOPS
         // ========================================
-        BlouseAutumnLbl: Label 'BlouseAutumn';
-        BlouseBoliviaLbl: Label 'BlouseBolivia';
-        BlouseCarmenLbl: Label 'BlouseCarmen';
+        BlouseAutumnLbl: Label 'Blouse Autumn';
+        BlouseBoliviaLbl: Label 'Blouse Bolivia';
+        BlouseCarmenLbl: Label 'Blouse Carmen';
         BlouseLbl: Label 'Blouse';
-        BlousePeggyLbl: Label 'BlousePeggy';
-        BlousePeruLbl: Label 'BlousePeru';
+        BlousePeggyLbl: Label 'Blouse Peggy';
+        BlousePeruLbl: Label 'Blouse Peru';
         LongtopLbl: Label 'Longtop';
         TopLbl: Label 'Top';
         TopLongTopLbl: Label 'Top Long Top';
-        TshirtBasicLbl: Label 'TshirtBasic';
-        TshirtClassicLbl: Label 'TshirtClassic';
-        TshirtJiveLbl: Label 'TshirtJive';
-        TshirtLbl: Label 'TshirtLbl';
-        TshirtLotLbl: Label 'TshirtLot';
-        TshirtShirtLbl: Label 'TshirtShirt';
-        TShirtDenserLbl: Label 'TShirtDenser';
-        TShirtWithPrintLbl: Label 'TShirtWithPrint';
+        TshirtBasicLbl: Label 'Tshirt Basic';
+        TshirtClassicLbl: Label 'Tshirt Classic';
+        TshirtJiveLbl: Label 'Tshirt Jive';
+        TshirtLbl: Label 'Tshirt Lbl';
+        TshirtLotLbl: Label 'Tshirt Lot';
+        TshirtShirtLbl: Label 'Tshirt Shirt';
+        TShirtDenserLbl: Label 'T Shirt Denser';
+        TShirtWithPrintLbl: Label 'T Shirt With Print';
 
         // ========================================
         // WOMEN'S FASHION - SKIRTS
         // ========================================
-        SkirtAlinaLbl: Label 'SkirtAlina';
+        SkirtAlinaLbl: Label 'Skirt Alina';
         SkirtLbl: Label 'Skirt';
-        SkirtPeggLbl: Label 'SkirtPegg';
-        SkirtPetraLbl: Label 'SkirtPetra';
-        SkirtSapporoLbl: Label 'SkirtSapporo';
-        SkirtSpringLbl: Label 'SkirtSpring';
-        SkirtSpringLIFOLbl: Label 'SkirtSpringLIFO';
-        SkirtSpringStandardLbl: Label 'SkirtSpringStandard';
-        SkirtSusiLbl: Label 'SkirtSusi';
+        SkirtPeggLbl: Label 'Skirt Pegg';
+        SkirtPetraLbl: Label 'Skirt Petra';
+        SkirtSapporoLbl: Label 'Skirt Sapporo';
+        SkirtSpringLbl: Label 'Skirt Spring';
+        SkirtSpringLIFOLbl: Label 'Skirt Spring LIFO';
+        SkirtSpringStandardLbl: Label 'Skirt Spring Standard';
+        SkirtSusiLbl: Label 'Skirt Susi';
 
         // ========================================
         // WOMEN'S FASHION - PANTS & JEANS
         // ========================================
-        CargoBermudaLbl: Label 'CargoBermuda';
+        CargoBermudaLbl: Label 'Cargo Bermuda';
         CarolineLbl: Label 'Caroline';
-        CarolineStretchJeansLbl: Label 'CarolineStretchJeans';
+        CarolineStretchJeansLbl: Label 'Caroline Stretch Jeans';
         DungareesLbl: Label 'Dungarees';
-        FivePocketBermudaLbl: Label 'FivePocketBermuda';
-        FivePocketPantLbl: Label 'FivePocketPant';
+        FivePocketBermudaLbl: Label 'Five Pocket Bermuda';
+        FivePocketPantLbl: Label 'Five Pocket Pant';
         JeansLbl: Label 'Jeans';
-        JeansLength28Lbl: Label 'JeansLength28';
-        JeansLength29Lbl: Label 'JeansLength29';
-        JeansLength30Lbl: Label 'JeansLength30';
-        JeansLength32Lbl: Label 'JeansLength32';
-        JeansLength34Lbl: Label 'JeansLength34';
-        JeansLength36Lbl: Label 'JeansLength36';
-        JeansLength38Lbl: Label 'JeansLength38';
-        JeansLength40Lbl: Label 'JeansLength40';
-        JeansLength42Lbl: Label 'JeansLength42';
-        JeggingsSlimFitLbl: Label 'JeggingsSlimFit';
-        LeeArizonaLbl: Label 'LeeArizona';
-        LeeBrooklynLbl: Label 'LeeBrooklyn';
-        LeeDenverLbl: Label 'LeeDenver';
-        LeeNevadaLbl: Label 'LeeNevada';
-        LeePhoenixLbl: Label 'LeePhoenix';
-        PantBrendaLbl: Label 'PantBrenda';
+        JeansLength28Lbl: Label 'Jeans Length 28';
+        JeansLength29Lbl: Label 'Jeans Length 29';
+        JeansLength30Lbl: Label 'Jeans Length 30';
+        JeansLength32Lbl: Label 'Jeans Length 32';
+        JeansLength34Lbl: Label 'Jeans Length 34';
+        JeansLength36Lbl: Label 'Jeans Length 36';
+        JeansLength38Lbl: Label 'Jeans Length 38';
+        JeansLength40Lbl: Label 'Jeans Length 40';
+        JeansLength42Lbl: Label 'Jeans Length 42';
+        JeggingsSlimFitLbl: Label 'Jeggings Slim Fit';
+        LeeArizonaLbl: Label 'Lee Arizona';
+        LeeBrooklynLbl: Label 'Lee Brooklyn';
+        LeeDenverLbl: Label 'Lee Denver';
+        LeeNevadaLbl: Label 'Lee Nevada';
+        LeePhoenixLbl: Label 'Lee Phoenix';
+        PantBrendaLbl: Label 'Pant Brenda';
         PantLbl: Label 'PANT';
         PantPerfectSlimLbl: Label 'Pant PERFECT SLIM';
         PantSlimLbl: Label 'Pant Slim';
@@ -107,24 +107,24 @@ codeunit 5594423 "Inventory Label Items"
         PantsSpringLbl: Label 'Pants spring';
         PantsSuitLbl: Label 'Pants suit';
         PantsWinterLbl: Label 'Pants Winter';
-        ShortsBermudaCapriLbl: Label 'ShortsBermudaCapri';
-        SkiPantLbl: Label 'SkiPant';
-        SlimFitJeansOrlandoLbl: Label 'SlimFitJeansOrlando';
+        ShortsBermudaCapriLbl: Label 'Shorts Bermuda Capri';
+        SkiPantLbl: Label 'Ski Pant';
+        SlimFitJeansOrlandoLbl: Label 'Slim Fit Jeans Orlando';
 
         // ========================================
         // WOMEN'S FASHION - KNITWEAR & PULLOVERS
         // ========================================
-        CardiganDwayneLbl: Label 'CardiganDwayne';
-        ChesterPulloverLbl: Label 'ChesterPullover';
+        CardiganDwayneLbl: Label 'Cardigan Dwayne';
+        ChesterPulloverLbl: Label 'Chester Pullover';
         DiamentLbl: Label 'Diament';
         PulloverAutumnLbl: Label 'Pullover Autumn';
-        PulloverDidrickLbl: Label 'PulloverDidrick';
+        PulloverDidrickLbl: Label 'Pullover Didrick';
         PulloverLbl: Label 'Pullover';
-        PulloverLogoFrontLbl: Label 'PulloverLogoFront';
-        PulloverSnowLbl: Label 'PulloverSnow';
-        PulloverTurinLbl: Label 'PulloverTurin';
-        PulloverWinterLbl: Label 'PulloverWinter';
-        PulloverZenaLbl: Label 'PulloverZena';
+        PulloverLogoFrontLbl: Label 'Pullover Logo Front';
+        PulloverSnowLbl: Label 'Pullover Snow';
+        PulloverTurinLbl: Label 'Pullover Turin';
+        PulloverWinterLbl: Label 'Pullover Winter';
+        PulloverZenaLbl: Label 'Pullover Zena';
         SweaterlLbl: Label 'Sweaterl';
         SweatshirtLbl: Label 'Sweatshirt';
 
@@ -133,20 +133,20 @@ codeunit 5594423 "Inventory Label Items"
         // ========================================
         BodyLbl: Label 'Body';
         CostumeLbl: Label 'Costume';
-        CostumeEleganceLbl: Label 'CostumeElegance';
+        CostumeEleganceLbl: Label 'Costume Elegance';
         DressLbl: Label 'Dress';
-        DressMerleLbl: Label 'DressMerle';
-        DressWithoutSleevesLbl: Label 'DressWithoutSleeves';
-        JoggingSuitLbl: Label 'JoggingSuit';
-        JoggingSuitXFitLbl: Label 'JoggingSuitXFit';
-        KaleidoKoutureLbl: Label 'KaleidoKouture';
+        DressMerleLbl: Label 'Dress Merle';
+        DressWithoutSleevesLbl: Label 'Dress Without Sleeves';
+        JoggingSuitLbl: Label 'Jogging Suit';
+        JoggingSuitXFitLbl: Label 'Jogging Suit X Fit';
+        KaleidoKoutureLbl: Label 'Kaleido Kouture';
         MirageLbl: Label 'Mirage';
-        MirageModeLbl: Label 'MirageMode';
-        OdysseyOutfitLbl: Label 'OdysseyOutfit';
-        SetPeggyLbl: Label 'SetPeggy';
-        SkaterSweatLbl: Label 'SkaterSweat';
+        MirageModeLbl: Label 'Mirage Mode';
+        OdysseyOutfitLbl: Label 'Odyssey Outfit';
+        SetPeggyLbl: Label 'Set Peggy';
+        SkaterSweatLbl: Label 'Skater Sweat';
         SketchLbl: Label 'Sketch';
-        SkiKombiLbl: Label 'SkiKombi';
+        SkiKombiLbl: Label 'Ski Kombi';
         SuitLbl: Label 'Suit';
         SwimsuitLbl: Label 'Swimsuit';
         SwimwearLbl: Label 'Swimwear';
@@ -155,29 +155,29 @@ codeunit 5594423 "Inventory Label Items"
         // ========================================
         // WOMEN'S FASHION - COATS & VESTS
         // ========================================
-        CoatKurtLbl: Label 'CoatKurt';
+        CoatKurtLbl: Label 'Coat Kurt';
         CoatLbl: Label 'Coat';
-        CoatTheoLbl: Label 'CoatTheo';
-        VestKopenhagenLbl: Label 'VestKopenhagen';
+        CoatTheoLbl: Label 'Coat Theo';
+        VestKopenhagenLbl: Label 'Vest Kopenhagen';
         VestLbl: Label 'Vest';
-        WomensCoatLbl: Label 'WomensCoat';
+        WomensCoatLbl: Label 'Womens Coat';
 
         // ========================================
         // WOMEN'S FASHION - UNDERWEAR
         // ========================================
-        CupBraLbl: Label 'CupBra';
-        FlyandCare40Lbl: Label 'FlyandCare40';
-        FreshUpLbl: Label 'FreshUp';
-        LingeriBodiceLbl: Label 'LingeriBodice';
-        SatinLook20Lbl: Label 'SatinLook20';
+        CupBraLbl: Label 'Cup Bra';
+        FlyandCare40Lbl: Label 'Flyand Care 40';
+        FreshUpLbl: Label 'Fresh Up';
+        LingeriBodiceLbl: Label 'Lingeri Bodice';
+        SatinLook20Lbl: Label 'Satin Look 20';
 
         // ========================================
         // WOMEN'S FASHION - SHOES & SOCKS
         // ========================================
         PumpsLbl: Label 'Pumps';
-        WomensKneeSocksLbl: Label 'Womens KneeSocks';
+        WomensKneeSocksLbl: Label 'Womens Knee Socks';
         WomensShoeLbl: Label 'Womens Shoe';
-        WomensShoesEleganceLbl: Label 'WomensShoesElegance';
+        WomensShoesEleganceLbl: Label 'Womens Shoes Elegance';
         WomensShoesLbl: Label 'Womens Shoes';
         WomensSocksLbl: Label 'Womens Socks';
         WomensTightsLbl: Label 'Womens Tights';
@@ -196,63 +196,63 @@ codeunit 5594423 "Inventory Label Items"
         // MEN'S FASHION - SHIRTS
         // ========================================
         BlackLineBusinessShirtLbl: Label 'Black Line Business shirt';
-        ShirtBlueCollarLbl: Label 'ShirtBlueCollar';
-        ShirtElvioLbl: Label 'ShirtElvio';
-        ShirtFinePatternLbl: Label 'ShirtFinePattern';
-        ShirtFinePatternParenLbl: Label 'ShirtFinePatternParen';
-        ShirtGreenLawLbl: Label 'ShirtGreenLaw';
+        ShirtBlueCollarLbl: Label 'Shirt Blue Collar';
+        ShirtElvioLbl: Label 'Shirt Elvio';
+        ShirtFinePatternLbl: Label 'Shirt Fine Pattern';
+        ShirtFinePatternParenLbl: Label 'Shirt Fine Pattern Paren';
+        ShirtGreenLawLbl: Label 'Shirt Green Law';
         ShirtGreenLawTok: Label 'ShirtGreenLaw';
         ShirtLbl: Label 'Shirt';
-        ShirtModernFitKentLbl: Label 'ShirtModernFitKent';
-        ShirtPatternedLbl: Label 'ShirtPatterned';
-        ShirtPatternedRetroLbl: Label 'ShirtPatternedRetro';
-        ShirtShirtLbl: Label 'ShirtShirt';
-        ShirtStretchLbl: Label 'ShirtStretch';
-        ShirtSummerLbl: Label 'ShirtSummer';
-        ShirtSuperSlimLbl: Label 'ShirtSuperSlim';
-        ShirtWinterLbl: Label 'ShirtWinter';
+        ShirtModernFitKentLbl: Label 'Shirt Modern Fit Kent';
+        ShirtPatternedLbl: Label 'Shirt Patterned';
+        ShirtPatternedRetroLbl: Label 'Shirt Patterned Retro';
+        ShirtShirtLbl: Label 'Shirt Shirt';
+        ShirtStretchLbl: Label 'Shirt Stretch';
+        ShirtSummerLbl: Label 'Shirt Summer';
+        ShirtSuperSlimLbl: Label 'Shirt Super Slim';
+        ShirtWinterLbl: Label 'Shirt Winter';
 
         // ========================================
         // MEN'S FASHION - SUITS & TRADITIONAL
         // ========================================
-        ClassicSuitLbl: Label 'ClassicSuit';
-        ElegantStripedSuitLbl: Label 'ElegantStripedSuit';
-        MensSuitFlintLbl: Label 'MensSuitFlint';
-        MensSuitSimonLbl: Label 'MensSuitSimon';
-        SaccoJankerLbl: Label 'SaccoJanker';
-        WildbockJankerLbl: Label 'WildbockJanker';
+        ClassicSuitLbl: Label 'Classic Suit';
+        ElegantStripedSuitLbl: Label 'Elegant Striped Suit';
+        MensSuitFlintLbl: Label 'Mens Suit Flint';
+        MensSuitSimonLbl: Label 'Mens Suit Simon';
+        SaccoJankerLbl: Label 'Sacco Janker';
+        WildbockJankerLbl: Label 'Wildbock Janker';
 
         // ========================================
         // MEN'S FASHION - SHOES
         // ========================================
         BlackLeatherShoeLbl: Label 'Black leather shoe';
-        CowboybootLbl: Label 'CowboybootLbl';
-        F1LeisureShoeLbl: Label 'F1LeisureShoe';
-        FootballShoeLbl: Label 'FootballShoe';
-        HikingBootLbl: Label 'HikingBoot';
-        HikingBootWsLbl: Label 'HikingBootWs';
-        MensKneeSocksLbl: Label 'Mens KneeSocks';
+        CowboybootLbl: Label 'Cowboyboot Lbl';
+        F1LeisureShoeLbl: Label 'F 1 Leisure Shoe';
+        FootballShoeLbl: Label 'Football Shoe';
+        HikingBootLbl: Label 'Hiking Boot';
+        HikingBootWsLbl: Label 'Hiking Boot Ws';
+        MensKneeSocksLbl: Label 'Mens Knee Socks';
         MensShoesLbl: Label 'Mens Shoes';
-        ShoeBerndLbl: Label 'ShoeBernd';
-        TreckingShoeLbl: Label 'TreckingShoe';
-        TwitchUnisexLbl: Label 'TwitchUnisex';
+        ShoeBerndLbl: Label 'Shoe Bernd';
+        TreckingShoeLbl: Label 'Trecking Shoe';
+        TwitchUnisexLbl: Label 'Twitch Unisex';
 
         // ========================================
         // MEN'S FASHION - SOCKS
         // ========================================
-        CountryClubLbl: Label 'CountryClub';
-        FinestCottonMerinoWoolLbl: Label 'FinestCottonMerinoWool';
-        KneeSocksLbl: Label 'KneeSocks';
-        MenRugbySocksLbl: Label 'MenRugbySocks';
+        CountryClubLbl: Label 'Country Club';
+        FinestCottonMerinoWoolLbl: Label 'Finest Cotton Merino Wool';
+        KneeSocksLbl: Label 'Knee Socks';
+        MenRugbySocksLbl: Label 'Men Rugby Socks';
         MensSocksLbl: Label 'Mens Socks';
-        SocksEu36to46Lbl: Label 'SocksEu36to46';
+        SocksEu36to46Lbl: Label 'Socks Eu 36 to 46';
         SocksLbl: Label 'Socks';
-        SocksUk9to13Lbl: Label 'SocksUk9to13';
-        SoftSocksLbl: Label 'SoftSocks';
-        SportQuarter2PairLbl: Label 'SportQuarter2Pair';
-        SportQuarter3PairLbl: Label 'SportQuarter3Pair';
-        SportQuarterLbl: Label 'SportQuarter';
-        SportSocksLbl: Label 'SportSocks';
+        SocksUk9to13Lbl: Label 'Socks Uk 9 to 13';
+        SoftSocksLbl: Label 'Soft Socks';
+        SportQuarter2PairLbl: Label 'Sport Quarter 2 Pair';
+        SportQuarter3PairLbl: Label 'Sport Quarter 3 Pair';
+        SportQuarterLbl: Label 'Sport Quarter';
+        SportSocksLbl: Label 'Sport Socks';
 
         // ========================================
         // MEN'S FASHION - CATEGORY LABELS
@@ -272,71 +272,71 @@ codeunit 5594423 "Inventory Label Items"
         // ========================================
         BagLbl: Label 'Bag';
         GloveLbl: Label 'Glove';
-        Gloves6to13Lbl: Label 'Gloves6to13';
-        HandShoeParisLbl: Label 'HandShoeParis';
+        Gloves6to13Lbl: Label 'Gloves 6 to 13';
+        HandShoeParisLbl: Label 'Hand Shoe Paris';
         HatLbl: Label 'Hat';
         NecktieLbl: Label 'Necktie';
-        NecktieSlimLbl: Label 'NecktieSlim';
+        NecktieSlimLbl: Label 'Necktie Slim';
         OpticsLbl: Label 'Optics';
-        PocketSquareLbl: Label 'PocketSquares';
+        PocketSquareLbl: Label 'Pocket Squares';
         RingLbl: Label 'Ring';
         ScarfLbl: Label 'Scarf';
-        SkisSnowboardsLbl: Label 'SkisSnowboards';
+        SkisSnowboardsLbl: Label 'Skis Snowboards';
         SnowboardsLbl: Label 'Snowboards';
-        StableSilverRingLbl: Label 'StableSilverRing';
+        StableSilverRingLbl: Label 'Stable Silver Ring';
 
         // ========================================
         // FABRICS & MATERIALS
         // ========================================
-        AllTerrainMerinoIndex4Lbl: Label 'AllTerrainMerinoIndex4';
+        AllTerrainMerinoIndex4Lbl: Label 'All Terrain Merino Index 4';
         BleachedLbl: Label 'Bleached';
-        CertifiedFleeceLbl: Label 'CertifiedFleece';
-        ClothSarahLbl: Label 'ClothSarah';
-        FinelyWovenLbl: Label 'FinelyWoven';
-        FleeceLbl: Label 'FleeceFabric';
-        IronOnFleeceG813Lbl: Label 'IronOnFleeceG813';
+        CertifiedFleeceLbl: Label 'Certified Fleece';
+        ClothSarahLbl: Label 'Cloth Sarah';
+        FinelyWovenLbl: Label 'Finely Woven';
+        FleeceLbl: Label 'Fleece Fabric';
+        IronOnFleeceG813Lbl: Label 'Iron On Fleece G 813';
         KragenfleeceLbl: Label 'Kragenfleece';
-        LiningLbl: Label 'LiningFabric';
-        NetLiningForBagsLbl: Label 'NetLiningForBags';
-        OuterFabric67130Lbl: Label 'OuterFabric67130';
-        OuterFabricD51963Lbl: Label 'OuterFabric';
+        LiningLbl: Label 'Lining Fabric';
+        NetLiningForBagsLbl: Label 'Net Lining For Bags';
+        OuterFabric67130Lbl: Label 'Outer Fabric 67130';
+        OuterFabricD51963Lbl: Label 'Outer Fabric';
         OuterFabricLbl: Label 'Outer Fabric';
 
         // ========================================
         // YARNS & THREADS
         // ========================================
-        DenimYarnExtraThickLbl: Label 'DenimYarnExtraThick';
-        ElasticBandFlatLbl: Label 'ElasticBandFlat';
-        PremiumYarn30Lbl: Label 'PremiumYarn30L';
-        PremiumYarn50Lbl: Label 'PremiumYarn50L';
-        PremiumYarn75Lbl: Label 'PremiumYarn75L';
-        SewingThreadLbl: Label 'SewingThread';
-        ZipperBandElasticLbl: Label 'ZipperBandElastic';
+        DenimYarnExtraThickLbl: Label 'Denim Yarn Extra Thick';
+        ElasticBandFlatLbl: Label 'Elastic Band Flat';
+        PremiumYarn30Lbl: Label 'Premium Yarn 30 L';
+        PremiumYarn50Lbl: Label 'Premium Yarn 50 L';
+        PremiumYarn75Lbl: Label 'Premium Yarn 75 L';
+        SewingThreadLbl: Label 'Sewing Thread';
+        ZipperBandElasticLbl: Label 'Zipper Band Elastic';
 
         // ========================================
         // BUTTONS & HARDWARE
         // ========================================
-        MetalButtonsLbl: Label 'MetalButtons';
+        MetalButtonsLbl: Label 'Metal Buttons';
         MetallknopfLbl: Label 'Metallknopf';
-        PlasticButtonsLbl: Label 'PlasticButtons';
+        PlasticButtonsLbl: Label 'Plastic Buttons';
 
         // ========================================
         // ZIPPERS & CLOSURES
         // ========================================
-        InfoZipperTagLbl: Label 'InfoZipperTag';
-        MiddleZipperLbl: Label 'MiddleZipper';
-        NylonSpiralZipperNo3Lbl: Label 'NylonSpiralZipperNo3';
-        ZipperCenterConicGripLbl: Label 'ZipperCenterConicGrip';
+        InfoZipperTagLbl: Label 'Info Zipper Tag';
+        MiddleZipperLbl: Label 'Middle Zipper';
+        NylonSpiralZipperNo3Lbl: Label 'Nylon Spiral Zipper No 3';
+        ZipperCenterConicGripLbl: Label 'Zipper Center Conic Grip';
 
         // ========================================
         // LABELS & TAGS
         // ========================================
         AufstickerLbl: Label 'Aufsticker';
-        CareLabelLbl: Label 'CareLabel';
+        CareLabelLbl: Label 'Care Label';
         InfotagLbl: Label 'Infotag';
-        RegularHangtagLbl: Label 'RegularHangtag';
-        SizeLabelLbl: Label 'SizeLabel';
-        SizelabelDetailsLbl: Label 'SizelabelDetails';
+        RegularHangtagLbl: Label 'Regular Hangtag';
+        SizeLabelLbl: Label 'Size Label';
+        SizelabelDetailsLbl: Label 'Sizelabel Details';
 
         // ========================================
         // EMBELLISHMENTS & DECORATION
@@ -346,29 +346,29 @@ codeunit 5594423 "Inventory Label Items"
         // ========================================
         // SIZING
         // ========================================
-        WomensClothingSize5Lbl: Label 'WomensClothingSize5';
-        WomensClothingSize6Lbl: Label 'WomensClothingSize6';
-        WomensClothingSize7Lbl: Label 'WomensClothingSize7';
-        WomensClothingSize8Lbl: Label 'WomensClothingSize8';
-        WomensClothingSize9Lbl: Label 'WomensClothingSize9';
-        WomensClothingSize10Lbl: Label 'WomensClothingSize10';
-        WomensClothingSize11Lbl: Label 'WomensClothingSize11';
-        WomensClothingSize12Lbl: Label 'WomensClothingSize12';
-        WomensClothingSize13Lbl: Label 'WomensClothingSize13';
+        WomensClothingSize5Lbl: Label 'Womens Clothing Size 5';
+        WomensClothingSize6Lbl: Label 'Womens Clothing Size 6';
+        WomensClothingSize7Lbl: Label 'Womens Clothing Size 7';
+        WomensClothingSize8Lbl: Label 'Womens Clothing Size 8';
+        WomensClothingSize9Lbl: Label 'Womens Clothing Size 9';
+        WomensClothingSize10Lbl: Label 'Womens Clothing Size 10';
+        WomensClothingSize11Lbl: Label 'Womens Clothing Size 11';
+        WomensClothingSize12Lbl: Label 'Womens Clothing Size 12';
+        WomensClothingSize13Lbl: Label 'Womens Clothing Size 13';
 
         // ========================================
         // CATEGORY GROUPS
         // ========================================
         AssortmentsLbl: Label 'Assortments';
-        BabyFashionLbl: Label 'BabyFashion';
+        BabyFashionLbl: Label 'Baby Fashion';
         BabyLbl: Label 'Baby';
         ButtonsLbl: Label 'Buttons';
-        CareProductsLbl: Label 'CareProducts';
+        CareProductsLbl: Label 'Care Products';
         ElasticBandsLbl: Label 'Elastic Bands';
         HangtagsLbl: Label 'Hangtags';
         HardwareLbl: Label 'Hardware';
         LabelsLbl: Label 'Labels';
-        SalesRangesLbl: Label 'SalesRanges';
+        SalesRangesLbl: Label 'Sales Ranges';
         YarnsLbl: Label 'Yarns';
         ZipperLbl: Label 'Zipper';
 
@@ -376,18 +376,18 @@ codeunit 5594423 "Inventory Label Items"
         // BOOKS & MEDIA
         // ========================================
         BookLbl: Label 'Book';
-        FashionBookLbl: Label 'FashionBook';
+        FashionBookLbl: Label 'Fashion Book';
 
         // ========================================
         // TEST ITEMS
         // ========================================
-        ClothTestLbl: Label 'ClothTest';
-        EPTestLbl: Label 'EPTest';
+        ClothTestLbl: Label 'Cloth Test';
+        EPTestLbl: Label 'EP Test';
         TealLbl: Label 'Teal';
         TerraLbl: Label 'Terra';
-        TestDurchschnittLbl: Label 'TestDurchschnitt';
-        TestItemAaLbl: Label 'TestItemAa';
-        TestTShirtLbl: Label 'TestTShirt';
+        TestDurchschnittLbl: Label 'Test Durchschnitt';
+        TestItemAaLbl: Label 'Test Item Aa';
+        TestTShirtLbl: Label 'Test T Shirt';
 
         // ========================================
         // ITEM NUMBERS - 0000 Series

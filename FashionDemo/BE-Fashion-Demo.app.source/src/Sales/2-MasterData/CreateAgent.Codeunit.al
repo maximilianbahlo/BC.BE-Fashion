@@ -22,7 +22,7 @@ codeunit 5240947 "Create Agent"
     var
         DemoToolHelper: Codeunit "Demo Tool Helper";
     begin
-        CreateAgentKatarinaCvetkovic();
+        CreateAgentMaximilianBahlo();
         CreateAgentOrfanidisVasilios();
         CreateAgentEsbjergSkind();
         CreateAgentNikolaNikolic();
@@ -39,10 +39,10 @@ codeunit 5240947 "Create Agent"
         CreateAgentMaxMuster();
     end;
 
-    procedure CreateAgentKatarinaCvetkovic(): Record "BET FN Agent"
+    procedure CreateAgentMaximilianBahlo(): Record "BET FN Agent"
     begin
         Clear(BETFNAgentsGlobal);
-        CreateAgent(BETFNAgentsGlobal, AgentLbl.GetAgent001Tok(), 3, '', AgentLbl.GetKatarinaCvetkovicLbl(), BETFNAgentsGlobal."Accounting Type"::"Sales Credit Memo", CustomerModule.CreateCustomerFashionExpress(), CommisionModule.CreateCommissionLineN3()."Commission Code");
+        CreateAgent(BETFNAgentsGlobal, AgentLbl.GetAgent001Tok(), 3, '', AgentLbl.GetMaximilianBahloLbl(), BETFNAgentsGlobal."Accounting Type"::"Sales Credit Memo", CustomerModule.CreateCustomerFashionExpress(), CommisionModule.CreateCommissionLineN3()."Commission Code");
         exit(BETFNAgentsGlobal)
     end;
 

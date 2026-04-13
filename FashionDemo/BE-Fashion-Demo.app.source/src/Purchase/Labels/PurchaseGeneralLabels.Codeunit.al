@@ -28,13 +28,6 @@ codeunit 5240895 "Purchase General Labels"
         OverReceiptDescLbl: Label 'Over receipt up to 10% of quantity';
 
         // ========================================
-        // SOURCE NUMBERS
-        // ========================================
-        SourceNo10200Tok: Label '10200', Locked = true;
-        SourceNo70009Tok: Label '70009', Locked = true;
-        SourceNo70033Tok: Label '70033', Locked = true;
-
-        // ========================================
         // SUPPLIER CODES
         // ========================================
         SupplierCode001Tok: Label '001', Locked = true;
@@ -92,25 +85,6 @@ codeunit 5240895 "Purchase General Labels"
     procedure GetOverReceiptDescLbl(): Text[100]
     begin
         exit(OverReceiptDescLbl);
-    end;
-
-    // ========================================
-    // GETTERS: SOURCE NUMBERS
-    // ========================================
-
-    procedure GetSourceNo10200Tok(): Code[20]
-    begin
-        exit(SourceNo10200Tok);
-    end;
-
-    procedure GetSourceNo70009Tok(): Code[20]
-    begin
-        exit(SourceNo70009Tok);
-    end;
-
-    procedure GetSourceNo70033Tok(): Code[20]
-    begin
-        exit(SourceNo70033Tok);
     end;
 
     // ========================================

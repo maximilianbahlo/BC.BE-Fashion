@@ -1,4 +1,5 @@
 namespace BeTerna.Fashion.Demo.Tool;
+using BeTerna.Fashion.Demo.Core;
 using Microsoft.Inventory.Location;
 
 codeunit 5240912 "Default Setup Creation"
@@ -16,7 +17,6 @@ codeunit 5240912 "Default Setup Creation"
             FashionDemoDataSetup.Insert(true);
         end;
 
-        FashionDemoDataSetup.Validate("Data Creation Type", FashionDemoDataSetup."Data Creation Type"::Minimal);
         FashionDemoDataSetup.Validate("Enforce German Language", true);
         FashionDemoDataSetup.Modify(true);
     end;

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:oasis:names:tc:xliff:document:1.2 xliff-core-1.2-transitional.xsd">
   <file datatype="xml" source-language="en-US" target-language="de-CH" original="BE-terna Fashion">
     <body>
@@ -9231,20 +9231,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table Process Chain Hdr - Field Item Collection - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Table 874161180 - Field 568743302 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Item No.</source>
-          <target state="translated">Gibt die Artikelnr. an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table Process Chain Hdr - Field Item No. - Property ToolTip</note>
-          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Specifies the Item No.</note>
-        </trans-unit>
-        <trans-unit id="Table 874161180 - Field 568743302 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Item No.</source>
-          <target state="translated">Artikelnr.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table Process Chain Hdr - Field Item No. - Property Caption</note>
-          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator (mit Tooltip-Kontext): Item No. &lt;&lt;&lt;CTX Specifies the Item No.</note>
-        </trans-unit>
         <trans-unit id="Table 874161180 - Field 668743676 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Season.</source>
           <target state="translated">Gibt Artikel Saison an.</target>
@@ -9935,13 +9921,6 @@
           <note from="Developer" annotates="general" priority="2">%1 = Sequence number, %2 = Maximum sequence number</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Process Chain Date Mgt - Method SetProcessChainLnSequenceforward - NamedType NoOfMaxErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 3459620670 - Method 2412787728 - NamedType 1746558134" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Template Code %1 is already assigned to this Process Chain. Each template can only be assigned once.</source>
-          <target state="translated">Der Vorlagencode %1 ist dieser Prozesskette bereits zugeordnet. Jede Vorlage kann nur einmal zugewiesen werden.</target>
-          <note from="Developer" annotates="general" priority="2">%1 = Template Code</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Process Chain Ln Mgt - Method CheckDuplicateTemplateCode - NamedType DuplicateTemplateErr</note>
-          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Template Code %1 is already assigned to this Process Chain. Each template can only be assigned once.</note>
-        </trans-unit>
         <trans-unit id="Codeunit 3459620670 - Method 1426713174 - NamedType 3764383116" size-unit="char" translate="yes" xml:space="preserve">
           <source>Delete all lines for the process chain. Continue?</source>
           <target state="translated">Löschen der Zeilen der Prozesskette. Fortfahren?</target>
@@ -9955,9 +9934,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Process Chain Ln Mgt - Method DeleteProcessChainLines - NamedType CancelErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 3459620670 - Method 3526237356 - NamedType 3764383116" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Get assigned templates for Process Chain. Continue?</source>
+          <source>Get assigned Templatse to Process Chain. Continue?</source>
           <target state="translated">Übernahme zugeordnete Vorlagen für die Prozesskette. Fortfahren?</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Process Chain Ln Mgt - Method GetProcessChainTemplateLinesForProcessChain - NamedType ConfirmLbl</note>
         </trans-unit>
@@ -9966,13 +9944,6 @@
           <target state="translated">Benutzerabbruch.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Process Chain Ln Mgt - Method GetProcessChainTemplateLinesForProcessChain - NamedType CancelErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 3459620670 - Method 3276048381 - NamedType 910891765" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Cannot delete template %1 because there are tasks that have been processed (Status &lt;&gt; Open).</source>
-          <target state="translated">Die Vorlage %1 kann nicht gelöscht werden, da Aufgaben vorhanden sind, die verarbeitet wurden (Status &lt;&gt; Offen).</target>
-          <note from="Developer" annotates="general" priority="2">%1 = Template Code</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Process Chain Ln Mgt - Method RemoveLinesForTemplateAssignment - NamedType NonOpenLinesErr</note>
-          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Cannot delete template %1 because there are tasks that have been processed (Status &lt;&gt; Open).</note>
         </trans-unit>
         <trans-unit id="Page 2282525020 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Process Chain Hdr Tp As</source>
@@ -10021,13 +9992,6 @@
           <target state="translated">Erstelle Beleg</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page Process Chain Creat Doc - Action &amp;Create Document - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1688483265 - Action 3383493608 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Process</source>
-          <target state="translated">Prozess</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Process Chain Creat Doc - Action Category_Process - Property Caption</note>
-          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Process</note>
         </trans-unit>
         <trans-unit id="Page 156828072 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Process Chain Card</source>
@@ -11068,32 +11032,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page Proc Chain Tsks by SlsPr Sub - Control Total Nos Tasks - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 472032008 - Action 3714240115 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 387971303">
-          <source>Create Process Chain for Purchase Order</source>
+          <source>Process Chain for Purchase Order</source>
           <target state="translated">Prozesskette für Bestellung</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension Proc Chain Purch Order Crd - Action BETFNProcessChainNew - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 472032008 - Action 3714240115 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 387971303">
-          <source>Create Process Chain</source>
+          <source>Process Chain</source>
           <target state="translated">Prozesskette</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension Proc Chain Purch Order Crd - Action BETFNProcessChainNew - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 472032008 - Action 156893610 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 387971303">
-          <source>Show existing Process Chain for Purchase Order</source>
-          <target state="translated">Vorhandene Prozesskette für EK-Bestellung anzeigen</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension Proc Chain Purch Order Crd - Action BETFNProcessChainShow - Property ToolTip</note>
-          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Show existing Process Chain for Purchase Order</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 472032008 - Action 156893610 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 387971303">
-          <source>Show Process Chain</source>
-          <target state="translated">Zeige Prozesskette</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension Proc Chain Purch Order Crd - Action BETFNProcessChainShow - Property Caption</note>
-          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator (mit Tooltip-Kontext): Show Process Chain &lt;&lt;&lt;CTX Show existing Process Chain for Purchase Order</note>
         </trans-unit>
         <trans-unit id="PageExtension 337073614 - Action 3714240115 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3195034673">
           <source>Process Chain for Purchase Order</source>
@@ -11112,20 +11060,6 @@
           <target state="translated">Prozesskette Einrichtung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table Process Chain Setup - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 1682329803 - Field 268722789 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies whether template lines should be automatically applied when a template is assigned to a process chain header. When enabled, the template lines are immediately created without requiring the Get Templates action.</source>
-          <target state="translated">Gibt an, ob Vorlagenzeilen automatisch angewendet werden sollen, wenn eine Vorlage einem Prozesskettenkopf zugewiesen wird. Wenn diese Option aktiviert ist, werden die Vorlagenzeilen sofort erstellt, ohne dass die Aktion "Vorlagen abrufen" erforderlich ist.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table Process Chain Setup - Field Auto Apply Template - Property ToolTip</note>
-          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Specifies whether template lines should be automatically applied when a template is assigned to a process chain header. When enabled, the template lines are immediately created without requiring the Get Templates action.</note>
-        </trans-unit>
-        <trans-unit id="Table 1682329803 - Field 268722789 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Automatically Apply Template on Assignment</source>
-          <target state="translated">Vorlage automatisch bei Zuweisung anwenden</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table Process Chain Setup - Field Auto Apply Template - Property Caption</note>
-          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator (mit Tooltip-Kontext): Automatically Apply Template on Assignment &lt;&lt;&lt;CTX Specifies whether template lines should be automatically applied when a template is assigned to a process chain header. When enabled, the template lines are immediately created without requiring the Get Templates action.</note>
         </trans-unit>
         <trans-unit id="Table 1682329803 - Field 3348941625 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Key</source>
@@ -11151,20 +11085,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table Process Chain Setup - Field Process Chain Document Nos - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Table 1682329803 - Field 169835815 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies whether process chains from purchase orders should also be displayed on the item card. When enabled, the Item No. field is populated on process chain headers to enable filtering by item.</source>
-          <target state="translated">Gibt an, ob Prozessketten aus Bestellungen auch auf der Artikelkarte angezeigt werden sollen. Wenn diese Option aktiviert ist, wird die Artikelnr. Das Feld wird in Prozesskettenköpfen ausgefüllt, um die Filterung nach Artikel zu ermöglichen.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table Process Chain Setup - Field Show PO Proc. Chain on Item - Property ToolTip</note>
-          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Specifies whether process chains from purchase orders should also be displayed on the item card. When enabled, the Item No. field is populated on process chain headers to enable filtering by item.</note>
-        </trans-unit>
-        <trans-unit id="Table 1682329803 - Field 169835815 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Show Purchase Order Process Chains on Item</source>
-          <target state="translated">Prozessketten der Einkaufsbestellung auch am Artikel anzeigen</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table Process Chain Setup - Field Show PO Proc. Chain on Item - Property Caption</note>
-          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator (mit Tooltip-Kontext): Show Purchase Order Process Chains on Item &lt;&lt;&lt;CTX Specifies whether process chains from purchase orders should also be displayed on the item card. When enabled, the Item No. field is populated on process chain headers to enable filtering by item.</note>
-        </trans-unit>
         <trans-unit id="Page 1682329803 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Process Chain Setup</source>
           <target state="translated">Prozesskette Einrichtung</target>
@@ -11183,25 +11103,11 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Proc Chain Handle Default Trgt - Method HandleTargetDocument - NamedType DefaultTargetDocumentNotImplementedErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 3516467453 - NamedType 3856482317" size-unit="char" translate="yes" xml:space="preserve">
-          <source>No item variants found for item %1 with filters: %2</source>
-          <target state="translated">Keine Artikelvarianten für Artikel %1 mit Filtern gefunden: %2</target>
-          <note from="Developer" annotates="general" priority="2">%1 = Item No., %2 = Filters</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Proc Chain Handle Purchase Ord - NamedType NoItemVariantsFoundErr</note>
-          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: No item variants found for item %1 with filters: %2</note>
-        </trans-unit>
         <trans-unit id="Codeunit 3516467453 - Method 1085624872 - NamedType 3764383116" size-unit="char" translate="yes" xml:space="preserve">
           <source>Create Target Document for Process Chain Line %1. Continue?</source>
           <target state="translated">Erstelle Zielbeleg für Prozesskette %1. Fortfahren?</target>
           <note from="Developer" annotates="general" priority="2">%1 = Task Description</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Proc Chain Handle Purchase Ord - Method HandleTargetDocument - NamedType ConfirmLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1821863465 - NamedType 3856482317" size-unit="char" translate="yes" xml:space="preserve">
-          <source>No item variants found for item %1 with filters: %2</source>
-          <target state="translated">Keine Artikelvarianten für Artikel %1 mit Filtern gefunden: %2</target>
-          <note from="Developer" annotates="general" priority="2">%1 = Item No., %2 = Filters</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Proc Chain Handle Sales Order - NamedType NoItemVariantsFoundErr</note>
-          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: No item variants found for item %1 with filters: %2</note>
         </trans-unit>
         <trans-unit id="Codeunit 1821863465 - Method 1085624872 - NamedType 3764383116" size-unit="char" translate="yes" xml:space="preserve">
           <source>Create Target Document for Process Chain Line %1. Continue?</source>
@@ -235513,41 +235419,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN PDM Setup - Control Photos - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2713789095 - Control 3490983842 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Process Chain</source>
-          <target state="translated">Prozesskette</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN PDM Setup - Control Process Chain - Property Caption</note>
-          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Process Chain</note>
-        </trans-unit>
-        <trans-unit id="Page 2713789095 - Control 268722789 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies whether template lines should be automatically applied when a template is assigned to a process chain header. When enabled, the template lines are immediately created without requiring the Get Templates action.</source>
-          <target state="translated">Gibt an, ob Vorlagenzeilen automatisch angewendet werden sollen, wenn eine Vorlage einem Prozesskettenkopf zugewiesen wird. Wenn diese Option aktiviert ist, werden die Vorlagenzeilen sofort erstellt, ohne dass die Aktion "Vorlagen abrufen" erforderlich ist.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN PDM Setup - Control Auto Apply Template - Property ToolTip</note>
-          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Specifies whether template lines should be automatically applied when a template is assigned to a process chain header. When enabled, the template lines are immediately created without requiring the Get Templates action.</note>
-        </trans-unit>
-        <trans-unit id="Page 2713789095 - Control 268722789 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Automatically Apply Template on Assignment</source>
-          <target state="translated">Vorlage automatisch bei Zuweisung anwenden</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN PDM Setup - Control Auto Apply Template - Property Caption</note>
-          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator (mit Tooltip-Kontext): Automatically Apply Template on Assignment &lt;&lt;&lt;CTX Specifies whether template lines should be automatically applied when a template is assigned to a process chain header. When enabled, the template lines are immediately created without requiring the Get Templates action.</note>
-        </trans-unit>
-        <trans-unit id="Page 2713789095 - Control 169835815 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies whether process chains from purchase orders should also be displayed on the item card. When enabled, the Item No. field is populated on process chain headers to enable filtering by item.</source>
-          <target state="translated">Gibt an, ob Prozessketten aus Bestellungen auch auf der Artikelkarte angezeigt werden sollen. Wenn diese Option aktiviert ist, wird die Artikelnr. Das Feld wird in Prozesskettenköpfen ausgefüllt, um die Filterung nach Artikel zu ermöglichen.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN PDM Setup - Control Show PO Proc. Chain on Item - Property ToolTip</note>
-          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Specifies whether process chains from purchase orders should also be displayed on the item card. When enabled, the Item No. field is populated on process chain headers to enable filtering by item.</note>
-        </trans-unit>
-        <trans-unit id="Page 2713789095 - Control 169835815 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Show Purchase Order Process Chains on Item</source>
-          <target state="translated">Prozessketten der Einkaufsbestellung auch am Artikel anzeigen</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN PDM Setup - Control Show PO Proc. Chain on Item - Property Caption</note>
-          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator (mit Tooltip-Kontext): Show Purchase Order Process Chains on Item &lt;&lt;&lt;CTX Specifies whether process chains from purchase orders should also be displayed on the item card. When enabled, the Item No. field is populated on process chain headers to enable filtering by item.</note>
-        </trans-unit>
         <trans-unit id="Page 2236025672 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Phys. Inv. Recording Barcode</source>
           <target state="translated">Inventurerfassung Barcode</target>
@@ -284736,20 +284607,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Proc. Chain PDM Role C. - Action BET FN Prcess Chain Task Matrix - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 1688483265 - Control 608683025 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1688483265">
-          <source>Specifies the Size Run for filtering by size when Quantity Type is One Variant per Colour.</source>
-          <target state="translated">Gibt den Größengang zum Filtern nach Größe an, wenn die Mengenart Eine Variante pro Farbe ist.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Process Chain Create Do - Control BET FN Size Run Selection - Property ToolTip</note>
-          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Specifies the Size Run for filtering by size when Quantity Type is One Variant per Colour.</note>
-        </trans-unit>
-        <trans-unit id="Page 1688483265 - Control 3712548298 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1688483265">
-          <source>Specifies the Size for filtering when Quantity Type is One Variant per Colour.</source>
-          <target state="translated">Gibt die Größe für die Filterung an, wenn die Mengenart Eine Variante pro Farbe ist.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Process Chain Create Do - Control BET FN Size Selection - Property ToolTip</note>
-          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Specifies the Size for filtering when Quantity Type is One Variant per Colour.</note>
-        </trans-unit>
         <trans-unit id="Page 2782619524 - Action 2530198705 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2782619524">
           <source>Process Chain</source>
           <target state="translated">Prozesskette</target>
@@ -297350,34 +297207,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Printer Selection Ext - Field BET FN Printer Path - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Table 2380620936 - Field 1805367693 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2380620936">
-          <source>Specifies the Colour from the Item Variant.</source>
-          <target state="translated">Gibt die Farbe aus der Artikelvariante an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Process Chain Ln - Field BET FN Colour - Property ToolTip</note>
-          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Specifies the Colour from the Item Variant.</note>
-        </trans-unit>
-        <trans-unit id="Table 2380620936 - Field 1805367693 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2380620936">
-          <source>Colour</source>
-          <target state="translated">Farbe</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Process Chain Ln - Field BET FN Colour - Property Caption</note>
-          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator (mit Tooltip-Kontext): Colour &lt;&lt;&lt;CTX Specifies the Colour from the Item Variant.</note>
-        </trans-unit>
-        <trans-unit id="Table 2380620936 - Field 2417366583 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2380620936">
-          <source>Specifies the Colour Description.</source>
-          <target state="translated">Gibt die Farbbeschreibung an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Process Chain Ln - Field BET FN Colour Description - Property ToolTip</note>
-          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Specifies the Colour Description.</note>
-        </trans-unit>
-        <trans-unit id="Table 2380620936 - Field 2417366583 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2380620936">
-          <source>Colour Description</source>
-          <target state="translated">Farbbeschreibung</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Process Chain Ln - Field BET FN Colour Description - Property Caption</note>
-          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator (mit Tooltip-Kontext): Colour Description &lt;&lt;&lt;CTX Specifies the Colour Description.</note>
-        </trans-unit>
         <trans-unit id="Table 2380620936 - Field 2687555607 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2380620936">
           <source>Specifies the Sample Type.</source>
           <target state="translated">Gibt 'Musterart' an.</target>
@@ -297389,62 +297218,6 @@
           <target state="translated">Musterart</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Process Chain Ln - Field BET FN Sample Type - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 2380620936 - Field 28570594 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2380620936">
-          <source>Specifies the Size from the Item Variant.</source>
-          <target state="translated">Gibt die Größe aus der Artikelvariante an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Process Chain Ln - Field BET FN Size - Property ToolTip</note>
-          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Specifies the Size from the Item Variant.</note>
-        </trans-unit>
-        <trans-unit id="Table 2380620936 - Field 28570594 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2380620936">
-          <source>Size</source>
-          <target state="translated">Größe</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Process Chain Ln - Field BET FN Size - Property Caption</note>
-          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator (mit Tooltip-Kontext): Size &lt;&lt;&lt;CTX Specifies the Size from the Item Variant.</note>
-        </trans-unit>
-        <trans-unit id="Table 2380620936 - Field 1811535545 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2380620936">
-          <source>Specifies the Size Run from the Item Variant.</source>
-          <target state="translated">Gibt den Größengang aus der Artikelvariante an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Process Chain Ln - Field BET FN Size Run - Property ToolTip</note>
-          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Specifies the Size Run from the Item Variant.</note>
-        </trans-unit>
-        <trans-unit id="Table 2380620936 - Field 1811535545 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2380620936">
-          <source>Size Run</source>
-          <target state="translated">Größengang</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Process Chain Ln - Field BET FN Size Run - Property Caption</note>
-          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator (mit Tooltip-Kontext): Size Run &lt;&lt;&lt;CTX Specifies the Size Run from the Item Variant.</note>
-        </trans-unit>
-        <trans-unit id="Table 2380620936 - Field 608683025 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2380620936">
-          <source>Specifies the Size Run when Quantity Type is One Variant per Colour.</source>
-          <target state="translated">Gibt den Größengang an, wenn die Mengenart "Eine Variante pro Farbe" ist.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Process Chain Ln - Field BET FN Size Run Selection - Property ToolTip</note>
-          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Specifies the Size Run when Quantity Type is One Variant per Colour.</note>
-        </trans-unit>
-        <trans-unit id="Table 2380620936 - Field 608683025 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2380620936">
-          <source>Size Run Selection</source>
-          <target state="translated">Größengangauswahl</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Process Chain Ln - Field BET FN Size Run Selection - Property Caption</note>
-          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator (mit Tooltip-Kontext): Size Run Selection &lt;&lt;&lt;CTX Specifies the Size Run when Quantity Type is One Variant per Colour.</note>
-        </trans-unit>
-        <trans-unit id="Table 2380620936 - Field 3712548298 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2380620936">
-          <source>Specifies the Size when Quantity Type is One Variant per Colour. Only this size will be included for each colour.</source>
-          <target state="translated">Gibt die Größe an, wenn die Mengenart "Eine Variante pro Farbe" ist. Nur diese Größe wird für jede Farbe einbezogen.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Process Chain Ln - Field BET FN Size Selection - Property ToolTip</note>
-          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: Specifies the Size when Quantity Type is One Variant per Colour. Only this size will be included for each colour.</note>
-        </trans-unit>
-        <trans-unit id="Table 2380620936 - Field 3712548298 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2380620936">
-          <source>Size Selection</source>
-          <target state="translated">Größenauswahl</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Process Chain Ln - Field BET FN Size Selection - Property Caption</note>
-          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator (mit Tooltip-Kontext): Size Selection &lt;&lt;&lt;CTX Specifies the Size when Quantity Type is One Variant per Colour. Only this size will be included for each colour.</note>
         </trans-unit>
         <trans-unit id="Table 1704583477 - Field 2687555607 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1704583477">
           <source>Specifies the Sample Type.</source>
@@ -321175,13 +320948,6 @@
           <target state="translated">BE-terna Fashion</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">EnumExtension BET FN Price Calcu Hndlr - EnumValue BET FN BE-Fashion - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Enum 2780266798 - EnumValue 689874640 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 2780266798">
-          <source>One Variant per Colour</source>
-          <target state="translated">Eine Variante pro Farbe</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">EnumExtension BET FN Process Chain Qty Type - EnumValue One Variant per Colour - Property Caption</note>
-          <note from="XLIFF Translator" annotates="general" priority="1">Custom Translator: One Variant per Colour</note>
         </trans-unit>
         <trans-unit id="EnumExtension 2291185193 - EnumValue 3027568259 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 977722840">
           <source>Item Group</source>

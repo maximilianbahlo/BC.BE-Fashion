@@ -220,7 +220,7 @@ codeunit 5240964 "Vendor No/Colour Labels"
         VendorItem123456789Tok: Label 'VendorItem123456789';
 
 #pragma warning disable AA0240
-        VendorItem12345679869887Tok: Label 'VendorItem12345679869887';
+        VendorItem12345679869887Tok: Label 'VendorItem12345679869887', Locked = true;
 #pragma warning restore AA0240
         VendorItem12347789ITok: Label 'VendorItem12347789I';
         VendorItem12475Tok: Label 'VendorItem12475';
@@ -236,13 +236,13 @@ codeunit 5240964 "Vendor No/Colour Labels"
         VendorItem201211284Tok: Label 'VendorItem201211284';
         VendorItem201211291Tok: Label 'VendorItem201211291';
 #pragma warning disable AA0240
-        VendorItem20130527001Tok: Label 'VendorItem20130527001';
-        VendorItem201306200001Tok: Label 'VendorItem201306200001';
+        VendorItem20130527001Tok: Label 'VendorItem20130527001', Locked = true;
+        VendorItem201306200001Tok: Label 'VendorItem201306200001', Locked = true;
 #pragma warning restore AA0240
 
         VendorItem2013110901Tok: Label 'VendorItem2013110901';
 #pragma warning disable AA0240
-        VendorItem20150930003Tok: Label 'VendorItem20150930003';
+        VendorItem20150930003Tok: Label 'VendorItem20150930003', Locked = true;
 #pragma warning restore AA0240
         VendorItem20160704Tok: Label 'VendorItem20160704';
         VendorItem2059Tok: Label 'VendorItem2059';
@@ -310,7 +310,7 @@ codeunit 5240964 "Vendor No/Colour Labels"
         VendorItemProduct425DTok: Label 'VendorItemProduct425D';
         VendorItemProduct501LnTok: Label 'VendorItemProduct501Ln';
 #pragma warning disable AA0240
-        VendorItemPU764217842187Tok: Label 'VendorItemPU764217842187';
+        VendorItemPU764217842187Tok: Label 'VendorItemPU764217842187', Locked = true;
 #pragma warning restore AA0240
         VendorItemSH001234Tok: Label 'VendorItemSH001234';
         VendorItemTESTTHKTok: Label 'VendorItemTESTTHK';

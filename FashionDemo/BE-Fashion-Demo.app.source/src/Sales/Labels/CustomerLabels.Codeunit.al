@@ -174,7 +174,7 @@ codeunit 5240965 "Customer Labels"
         // ========================================
         // VAT REGISTRATION NUMBERS
         // ========================================
-        VATasdfsadfTok: Label 'asdfsadf', Locked = true;
+        VATDE121287019Tok: Label 'DE121287019', Locked = true;
         VATDE121287018Tok: Label 'DE121287018', Locked = true;
         VATDE123456780Tok: Label 'DE123456780', Locked = true;
         VATDE123456789Tok: Label 'DE123456789', Locked = true;
@@ -187,7 +187,7 @@ codeunit 5240965 "Customer Labels"
         VATDE852147963Tok: Label 'DE852147963', Locked = true;
         VATDE951753846Tok: Label 'DE951753846', Locked = true;
         VATDE974563215Tok: Label 'DE974563215', Locked = true;
-        VATxxxTok: Label 'xxx', Locked = true;
+        VATDE121287020Tok: Label 'DE121287020', Locked = true;
 
     // ========================================
     // CUSTOMER DISCOUNT GROUP CODES
@@ -884,9 +884,9 @@ codeunit 5240965 "Customer Labels"
     // ========================================
     // VAT REGISTRATION NUMBERS
     // ========================================
-    procedure GetVATasdfsadfTok(): Text[20]
+    procedure GetVATDE121287019Tok(): Text[20]
     begin
-        exit(VATasdfsadfTok);
+        exit(VATDE121287019Tok);
     end;
 
     procedure GetVATDE121287018Tok(): Text[20]
@@ -949,9 +949,9 @@ codeunit 5240965 "Customer Labels"
         exit(VATDE974563215Tok);
     end;
 
-    procedure GetVATxxxTok(): Text[20]
+    procedure GetVATDE121287020Tok(): Text[20]
     begin
-        exit(VATxxxTok);
+        exit(VATDE121287020Tok);
     end;
 }
 
