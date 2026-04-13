@@ -175,8 +175,10 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
     /// <param name="TrackingSpecification_PT">VAR Record "Tracking Specification".</param>
     /// <param name="SNInfoRequired_P">Boolean.</param>
     /// <param name="LotInfoRequired_P">Boolean.</param>
+    [Obsolete('#35011 Pending removal - deprecated procedure (will be removed in version 30.5)', '27.5')]
     procedure CheckItemTrackingInfo_FN(var ItemJnlLine_PT: Record "Item Journal Line"; var TrackingSpecification_PT: Record "Tracking Specification"; SNInfoRequired_P: Boolean; LotInfoRequired_P: Boolean)
     begin
+#pragma warning disable AL0432
         // zusätzliche FN-Prüfungen in CheckItemTrackingInfo().
         if SNInfoRequired_P then begin
             CheckInsertSNLotInfo_FN(ItemJnlLine_PT."Item No.", ItemJnlLine_PT."Variant Code", TrackingSpecification_PT."Serial No.", '', ItemJnlLine_PT.Description);
@@ -188,8 +190,10 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
             if TrackingSpecification_PT."New Lot No." <> '' then
                 CheckInsertSNLotInfo_FN(ItemJnlLine_PT."Item No.", ItemJnlLine_PT."Variant Code", '', TrackingSpecification_PT."New Lot No.", ItemJnlLine_PT.Description);
         end
+#pragma warning restore AL0432
     end;
 
+    [Obsolete('#35011 Pending removal - deprecated procedure (will be removed in version 30.5)', '27.5')]
     local procedure CheckInsertSNLotInfo_FN(ItemNo_P: Code[20]; VariantCode_P: Code[10]; SerialNo_P: Code[50]; LotNo_P: Code[50]; Description_P: Text[100])
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";

@@ -368,11 +368,17 @@ table 5079200 "BET FN Fashion Setup"
         {
             Caption = 'Save Lot-No.-Info-Record';
             ToolTip = 'Specifies "Save Lot-No.-Info-Record".';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#35011 Pending removal - deprecated field (will be removed in version 30.5)';
+            ObsoleteTag = '27.5';
         }
         field(69; "Save Serial-No.-Info-Record"; Boolean)
         {
             Caption = 'Save Serial-No.-Info-Record';
             ToolTip = 'Specifies "Save Serial-No.-Info-Record".';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#35011 Pending removal - deprecated field (will be removed in version 30.5)';
+            ObsoleteTag = '27.5';
         }
         field(70; "Purch. Invoice updates Receipt"; Boolean)
         {

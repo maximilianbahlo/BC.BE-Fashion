@@ -414,9 +414,17 @@ page 5079200 "BET FN Fashion Setup"
                 }
                 field("Save Serial-No.-Info-Record"; Rec."Save Serial-No.-Info-Record")
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#35011 Pending removal - deprecated field (will be removed in version 30.5)';
+                    ObsoleteTag = '27.5';
+                    Visible = false;
                 }
                 field("Save Lot-No.-Info-Record"; Rec."Save Lot-No.-Info-Record")
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#35011 Pending removal - deprecated field (will be removed in version 30.5)';
+                    ObsoleteTag = '27.5';
+                    Visible = false;
                 }
                 field("Create EAN card automaticly"; Rec."Create EAN card automaticly")
                 {
