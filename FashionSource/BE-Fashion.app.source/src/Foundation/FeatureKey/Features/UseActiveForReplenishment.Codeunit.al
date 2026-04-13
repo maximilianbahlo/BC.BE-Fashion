@@ -1,11 +1,13 @@
 namespace BeTerna.Fashion.Foundation.FeatureKey;
 using BeTerna.Core.FeatureKey;
+using System.Environment;
 
 codeunit 5407613 "Use Active For Replenishment" implements "I Register Feature Key", "I Feature Key Data Upgrade"
 {
     Access = Internal;
     Permissions =
         tabledata "Feature Key" = rimd,
+        tabledata "Company" = r,
         tabledata "BET FN Colours Assigned" = rm;
 
     procedure RegisterFeatureKey(): Record "Feature Key"
@@ -41,9 +43,24 @@ codeunit 5407613 "Use Active For Replenishment" implements "I Register Feature K
 
     procedure UpgradeData(): Boolean
     var
+#pragma warning disable AL0432
+        Company: Record Company;
+#pragma warning restore AL0432
+    begin
+        if Company.FindSet() then
+            repeat
+                UpgradeDataForCompany(Company.Name);
+            until Company.Next() = 0;
+    end;
+
+    local procedure UpgradeDataForCompany(TargetCompanyName: Text[30])
+    var
         ColoursAssigned: Record "BET FN Colours Assigned";
         ColoursAssignedMod: Record "BET FN Colours Assigned";
     begin
+        ColoursAssigned.ChangeCompany(TargetCompanyName);
+        ColoursAssignedMod.ChangeCompany(TargetCompanyName);
+
         ColoursAssigned.Reset();
         ColoursAssigned.SetRange("NOS", true);
         ColoursAssigned.SetRange("Active For Replenishment", false);
@@ -72,16 +89,30 @@ codeunit 5407613 "Use Active For Replenishment" implements "I Register Feature K
 
     procedure GetUpgradeEstimate(): Duration
     var
-        ColoursAssigned: Record "BET FN Colours Assigned";
+#pragma warning disable AL0432
+        Company: Record Company;
+#pragma warning restore AL0432
         TotalCount: Integer;
         EstimatedMillisecondsPerRecord: Integer;
     begin
-        ColoursAssigned.Reset();
-        ColoursAssigned.SetRange("NOS", true);
-        TotalCount := ColoursAssigned.Count();
+        if Company.FindSet() then
+            repeat
+                TotalCount += GetUpgradeRecordCount(Company.Name);
+            until Company.Next() = 0;
+
         EstimatedMillisecondsPerRecord := 10; // 10ms per record
 
         exit(TotalCount * EstimatedMillisecondsPerRecord); // Duration in milliseconds
+    end;
+
+    local procedure GetUpgradeRecordCount(TargetCompanyName: Text[30]): Integer
+    var
+        ColoursAssigned: Record "BET FN Colours Assigned";
+    begin
+        ColoursAssigned.ChangeCompany(TargetCompanyName);
+        ColoursAssigned.Reset();
+        ColoursAssigned.SetRange("NOS", true);
+        exit(ColoursAssigned.Count());
     end;
 
     procedure GetUpgradeDescription(): Text

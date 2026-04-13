@@ -1,10 +1,12 @@
 namespace BeTerna.Fashion.Foundation.FeatureKey;
 using BeTerna.Core.FeatureKey;
+using System.Environment;
 
 codeunit 5407566 "EDI ItemConversion FieldLength" implements "I Register Feature Key", "I Feature Key Data Upgrade"
 {
     Access = Internal;
     Permissions = tabledata "Feature Key" = rimd,
+                  tabledata "Company" = r,
 #pragma warning disable AL0432
                   tabledata "BET FN EDI Item Category Conv" = r,
 #pragma warning restore AL0432
@@ -44,10 +46,25 @@ codeunit 5407566 "EDI ItemConversion FieldLength" implements "I Register Feature
     procedure UpgradeData(): Boolean
     var
 #pragma warning disable AL0432
+        Company: Record Company;
+#pragma warning restore AL0432
+    begin
+        if Company.FindSet() then
+            repeat
+                UpgradeDataForCompany(Company.Name);
+            until Company.Next() = 0;
+    end;
+
+    local procedure UpgradeDataForCompany(TargetCompanyName: Text[30])
+    var
+#pragma warning disable AL0432
         BETFNEDIItemCategoryConv: Record "BET FN EDI Item Category Conv";
 #pragma warning restore AL0432
         BETFNEDIItemCtgryConvUpd: Record "BET FN EDI Item Category Con";
     begin
+        BETFNEDIItemCategoryConv.ChangeCompany(TargetCompanyName);
+        BETFNEDIItemCtgryConvUpd.ChangeCompany(TargetCompanyName);
+
         BETFNEDIItemCategoryConv.Reset();
         BETFNEDIItemCtgryConvUpd.Reset();
 
@@ -89,16 +106,30 @@ codeunit 5407566 "EDI ItemConversion FieldLength" implements "I Register Feature
     procedure GetUpgradeEstimate(): Duration
     var
 #pragma warning disable AL0432
-        BETFNEDIItemCategoryConv: Record "BET FN EDI Item Category Conv";
+        Company: Record Company;
 #pragma warning restore AL0432
         TotalCount: Integer;
         EstimatedMillisecondsPerRecord: Integer;
     begin
-        BETFNEDIItemCategoryConv.Reset();
-        TotalCount := BETFNEDIItemCategoryConv.Count();
+        if Company.FindSet() then
+            repeat
+                TotalCount += GetUpgradeRecordCount(Company.Name);
+            until Company.Next() = 0;
+
         EstimatedMillisecondsPerRecord := 10; // 10ms per record (simple copy operation)
 
         exit(TotalCount * EstimatedMillisecondsPerRecord); // Duration in milliseconds
+    end;
+
+    local procedure GetUpgradeRecordCount(TargetCompanyName: Text[30]): Integer
+    var
+#pragma warning disable AL0432
+        BETFNEDIItemCategoryConv: Record "BET FN EDI Item Category Conv";
+#pragma warning restore AL0432
+    begin
+        BETFNEDIItemCategoryConv.ChangeCompany(TargetCompanyName);
+        BETFNEDIItemCategoryConv.Reset();
+        exit(BETFNEDIItemCategoryConv.Count());
     end;
 
     procedure GetUpgradeDescription(): Text

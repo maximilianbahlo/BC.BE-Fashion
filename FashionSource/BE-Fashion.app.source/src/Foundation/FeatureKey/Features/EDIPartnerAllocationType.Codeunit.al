@@ -1,10 +1,12 @@
 namespace BeTerna.Fashion.Foundation.FeatureKey;
 using BeTerna.Core.FeatureKey;
+using System.Environment;
 
 codeunit 5407570 "EDI Partner Allocation Type" implements "I Register Feature Key", "I Feature Key Data Upgrade"
 {
     Access = Internal;
     Permissions = tabledata "Feature Key" = rimd,
+                  tabledata "Company" = r,
 #pragma warning disable AL0432
                   tabledata "BET FN EDI Ptnr ItemHrchy Conv" = r,
 #pragma warning restore AL0432
@@ -49,6 +51,18 @@ codeunit 5407570 "EDI Partner Allocation Type" implements "I Register Feature Ke
     procedure UpgradeData(): Boolean
     var
 #pragma warning disable AL0432
+        Company: Record Company;
+#pragma warning restore AL0432
+    begin
+        if Company.FindSet() then
+            repeat
+                UpgradeDataForCompany(Company.Name);
+            until Company.Next() = 0;
+    end;
+
+    local procedure UpgradeDataForCompany(TargetCompanyName: Text[30])
+    var
+#pragma warning disable AL0432
         BETFNEDIPtnrItemHrchyConvOld: Record "BET FN EDI Ptnr ItemHrchy Conv";
         BETFNEDIPtnrProdGrConvOld: Record "BET FN EDI Ptnr Prod Gr Conv";
 #pragma warning restore AL0432
@@ -60,6 +74,11 @@ codeunit 5407570 "EDI Partner Allocation Type" implements "I Register Feature Ke
         OldOptionValue: Integer;
         IsHandled: Boolean;
     begin
+        BETFNEDIPtnrItemHrchyConvOld.ChangeCompany(TargetCompanyName);
+        BETFNEDIPtnrProdGrConvOld.ChangeCompany(TargetCompanyName);
+        BETFNEDIPtnrItemHrchyConvNew.ChangeCompany(TargetCompanyName);
+        BETFNEDIPtnrProdGrConvNew.ChangeCompany(TargetCompanyName);
+
         // Update Code for BETFNEDIPtnrItemHrchyConv
         FeatureKeyMgt.OnIsEDIPtnrAllocTypeEnumEnabled(IsHandled);
         if IsHandled then
@@ -146,21 +165,33 @@ codeunit 5407570 "EDI Partner Allocation Type" implements "I Register Feature Ke
     procedure GetUpgradeEstimate(): Duration
     var
 #pragma warning disable AL0432
-        BETFNEDIPtnrItemHrchyConvOld: Record "BET FN EDI Ptnr ItemHrchy Conv";
-        BETFNEDIPtnrProdGrConvOld: Record "BET FN EDI Ptnr Prod Gr Conv";
+        Company: Record Company;
 #pragma warning restore AL0432
         TotalCount: Integer;
         EstimatedMillisecondsPerRecord: Integer;
     begin
-        BETFNEDIPtnrItemHrchyConvOld.Reset();
-        TotalCount := BETFNEDIPtnrItemHrchyConvOld.Count();
-
-        BETFNEDIPtnrProdGrConvOld.Reset();
-        TotalCount += BETFNEDIPtnrProdGrConvOld.Count();
+        if Company.FindSet() then
+            repeat
+                TotalCount += GetUpgradeRecordCount(Company.Name);
+            until Company.Next() = 0;
 
         EstimatedMillisecondsPerRecord := 10; // 10ms per record (enum conversion + insert)
 
         exit(TotalCount * EstimatedMillisecondsPerRecord); // Duration in milliseconds
+    end;
+
+    local procedure GetUpgradeRecordCount(TargetCompanyName: Text[30]): Integer
+    var
+#pragma warning disable AL0432
+        BETFNEDIPtnrItemHrchyConvOld: Record "BET FN EDI Ptnr ItemHrchy Conv";
+        BETFNEDIPtnrProdGrConvOld: Record "BET FN EDI Ptnr Prod Gr Conv";
+#pragma warning restore AL0432
+    begin
+        BETFNEDIPtnrItemHrchyConvOld.ChangeCompany(TargetCompanyName);
+        BETFNEDIPtnrProdGrConvOld.ChangeCompany(TargetCompanyName);
+        BETFNEDIPtnrItemHrchyConvOld.Reset();
+        BETFNEDIPtnrProdGrConvOld.Reset();
+        exit(BETFNEDIPtnrItemHrchyConvOld.Count() + BETFNEDIPtnrProdGrConvOld.Count());
     end;
 
     procedure GetUpgradeDescription(): Text

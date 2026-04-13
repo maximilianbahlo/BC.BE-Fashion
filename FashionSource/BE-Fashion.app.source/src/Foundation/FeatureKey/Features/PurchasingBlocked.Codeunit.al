@@ -1,11 +1,13 @@
 namespace BeTerna.Fashion.Foundation.FeatureKey;
 using BeTerna.Core.FeatureKey;
 using Microsoft.Inventory.Item;
+using System.Environment;
 
 codeunit 5407568 "Purchasing Blocked" implements "I Register Feature Key", "I Feature Key Data Upgrade"
 {
     Access = Internal;
     Permissions = tabledata "Feature Key" = rimd,
+                  tabledata "Company" = r,
                   tabledata "Item Variant" = rm;
 
     procedure RegisterFeatureKey(): Record "Feature Key"
@@ -41,8 +43,21 @@ codeunit 5407568 "Purchasing Blocked" implements "I Register Feature Key", "I Fe
 
     procedure UpgradeData(): Boolean
     var
+#pragma warning disable AL0432
+        Company: Record Company;
+#pragma warning restore AL0432
+    begin
+        if Company.FindSet() then
+            repeat
+                UpgradeDataForCompany(Company.Name);
+            until Company.Next() = 0;
+    end;
+
+    local procedure UpgradeDataForCompany(TargetCompanyName: Text[30])
+    var
         ItemVariant: Record "Item Variant";
     begin
+        ItemVariant.ChangeCompany(TargetCompanyName);
 #pragma warning disable AL0432
         ItemVariant.SetRange("BET FN Blocked For Purchase", true);
 #pragma warning restore AL0432
@@ -67,17 +82,31 @@ codeunit 5407568 "Purchasing Blocked" implements "I Register Feature Key", "I Fe
 
     procedure GetUpgradeEstimate(): Duration
     var
-        ItemVariant: Record "Item Variant";
+#pragma warning disable AL0432
+        Company: Record Company;
+#pragma warning restore AL0432
         TotalCount: Integer;
         EstimatedMillisecondsPerRecord: Integer;
     begin
-#pragma warning disable AL0432
-        ItemVariant.SetRange("BET FN Blocked For Purchase", true);
-#pragma warning restore AL0432
-        TotalCount := ItemVariant.Count();
+        if Company.FindSet() then
+            repeat
+                TotalCount += GetUpgradeRecordCount(Company.Name);
+            until Company.Next() = 0;
+
         EstimatedMillisecondsPerRecord := 5; // 5ms per record (simple field copy)
 
         exit(TotalCount * EstimatedMillisecondsPerRecord); // Duration in milliseconds
+    end;
+
+    local procedure GetUpgradeRecordCount(TargetCompanyName: Text[30]): Integer
+    var
+        ItemVariant: Record "Item Variant";
+    begin
+        ItemVariant.ChangeCompany(TargetCompanyName);
+#pragma warning disable AL0432
+        ItemVariant.SetRange("BET FN Blocked For Purchase", true);
+#pragma warning restore AL0432
+        exit(ItemVariant.Count());
     end;
 
     procedure GetUpgradeDescription(): Text
