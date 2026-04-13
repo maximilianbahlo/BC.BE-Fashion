@@ -14,8 +14,7 @@ table 5407531 "BET FN Physical Inventory Mgt"
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
-    Permissions = tabledata "BET FN Inventory Control" = rd,
-                      tabledata "BET FN Physical Inventory Mgt" = r,
+    Permissions = tabledata "BET FN Physical Inventory Mgt" = r,
                       tabledata "Item Journal Batch" = rd,
                       tabledata "Location" = r,
                       tabledata "User Setup" = r,
@@ -483,7 +482,6 @@ table 5407531 "BET FN Physical Inventory Mgt"
 
     trigger OnDelete()
     var
-        InventoryControl_LT: Record "BET FN Inventory Control";
         ItemJournalBatch_LT: Record "Item Journal Batch";
         PhysInventoryMgt_LC: Codeunit "BET FN Physical Inventory Mgt";
     begin
@@ -493,12 +491,6 @@ table 5407531 "BET FN Physical Inventory Mgt"
         if ItemJournalBatch_LT.Get("Journal Template Name", "Journal Batch Name") then
             ItemJournalBatch_LT.Delete(true);
 
-        InventoryControl_LT.Reset();
-        InventoryControl_LT.SetRange("Location Code", "Location Code");
-        InventoryControl_LT.SetRange("Phys. Inventory Date", "Phys. Inventory Date");
-        InventoryControl_LT.SetRange("Phys. Inventory Date Precision", "Phys. Inventory Date Precision");
-        InventoryControl_LT.SetRange("Phys. Inventory Type", "Phys. Inventory Type");
-        InventoryControl_LT.DeleteAll();
         Clear(PhysInventoryMgt_LC);
         PhysInventoryMgt_LC.DeletePhysInvtOrderByInvtMgt(Rec);
     end;

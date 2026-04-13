@@ -9,6 +9,9 @@ table 5407533 "BET FN Inventory Control"
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
+    ObsoleteState = Pending;
+    ObsoleteReason = '#48508 Pending removal - deprecated table (will be removed in version 30.5)';
+    ObsoleteTag = '27.5';
 
     fields
     {

@@ -5,12 +5,15 @@
 page 5407533 "BET FN Inventory Control"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'Inventory Control';
     PageType = Worksheet;
     SourceTable = "BET FN Inventory Control";
     Extensible = true;
     Permissions = tabledata "BET FN Physical Inventory Mgt" = r;
+    ObsoleteState = Pending;
+    ObsoleteReason = '#48508 Pending removal - deprecated page (will be removed in version 30.5)';
+    ObsoleteTag = '27.5';
 
     layout
     {
