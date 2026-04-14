@@ -88,10 +88,12 @@ table 5407532 "BET FN Physical Invt D Arch"
             Editable = false;
             ToolTip = 'Specifies the Document No.';
         }
-        field(16; "No. Series"; Code[10])
+#pragma warning disable AS0086
+        field(16; "No. Series"; Code[20])
         {
             Caption = 'No. Series';
         }
+#pragma warning restore AS0086
         field(17; "Phys. Inv. File Imported"; Boolean)
         {
             Caption = 'Phys. Inv. File Imported';
@@ -101,10 +103,12 @@ table 5407532 "BET FN Physical Invt D Arch"
             Caption = 'In-Transit';
             Editable = false;
         }
-        field(21; "Document No. Series"; Code[10])
+#pragma warning disable AS0086
+        field(21; "Document No. Series"; Code[20])
         {
             Caption = 'Document No. Series';
         }
+#pragma warning restore AS0086
         field(23; "Phys. Inventory Checked"; Boolean)
         {
             Caption = 'Phys. Inventory Checked';

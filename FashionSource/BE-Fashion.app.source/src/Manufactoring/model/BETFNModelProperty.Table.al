@@ -155,7 +155,7 @@ table 5138680 "BET FN Model Property"
                     "Property Group Description" := '';
                     "Property Group Description 2" := '';
                 end else begin
-                    PropGroup_LT.Get("Property Group");
+                    PropGroup_LT.Get(CopyStr("Property Group", 1, MaxStrLen(PropGroup_LT."Code")));
                     "Property Group Description" := PropGroup_LT.Description;
                     "Property Group Description 2" := PropGroup_LT."Description 2";
                 end;

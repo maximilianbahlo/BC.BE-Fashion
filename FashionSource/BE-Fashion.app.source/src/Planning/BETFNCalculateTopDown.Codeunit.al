@@ -150,7 +150,7 @@ codeunit 5138639 "BET FN Calculate Top Down"
         PlanCubeNotFoundErr: Label 'PlanCube not found';
         FilterText_L: Text[1024];
     begin
-        PlanSetup_LT.Get();
+        PlanSetup_LT.Get(0);
 
         RR_G.Open(Database::"BET FN Planning Statistic");
         PlanCube_LT.Reset();

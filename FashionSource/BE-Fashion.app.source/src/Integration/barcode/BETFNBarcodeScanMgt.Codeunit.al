@@ -755,7 +755,7 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
             exit("BET FN Barcode Scan Source"::GTIN);
         end;
 
-        if BETFNIdentificationCard.Get(Barcode) then begin
+        if BETFNIdentificationCard.Get(CopyStr(Barcode, 1, MaxStrLen(BETFNIdentificationCard."No."))) then begin
             ItemNo := BETFNIdentificationCard."Item No.";
             VariantCode := BETFNIdentificationCard."Variant Code";
 
@@ -774,14 +774,14 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
             exit("BET FN Barcode Scan Source"::"Item Reference")
         end;
 
-        if ItemIdentifier.Get(Barcode) then begin
+        if ItemIdentifier.Get(CopyStr(Barcode, 1, MaxStrLen(ItemIdentifier.Code))) then begin
             ItemNo := ItemIdentifier."Item No.";
             VariantCode := ItemIdentifier."Variant Code";
 
             exit("BET FN Barcode Scan Source"::"Item Identifier");
         end;
 
-        if BETFNWhseReceiptPHeader.Get(Barcode) then
+        if BETFNWhseReceiptPHeader.Get(CopyStr(Barcode, 1, MaxStrLen(BETFNWhseReceiptPHeader."No."))) then
             exit("BET FN Barcode Scan Source"::"Warehouse Receipt Package Header");
 
         IsHandled := false;

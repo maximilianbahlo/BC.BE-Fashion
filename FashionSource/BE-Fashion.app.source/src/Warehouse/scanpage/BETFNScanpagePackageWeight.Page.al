@@ -45,7 +45,7 @@ page 5407511 "BET FN Scanpage Package Weight"
                         begin
                             case ExpectedInput_G of
                                 ExpectedInput_G::Package:
-                                    if PackageHeader_GT.Get(Input_G) then begin
+                                    if PackageHeader_GT.Get(CopyStr(Input_G, 1, 20)) then begin
                                         WhsShipHeader_LT.Get(PackageHeader_GT."Shipment No.");
                                         WarehouseShipmentHeader_GT := WhsShipHeader_LT;
                                         LogisticMgt_LC.GetCustNoForWhsShip(WhsShipHeader_LT, CustNo_G, CustFromCompany_G);

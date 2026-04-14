@@ -128,7 +128,7 @@ page 5407627 "BET FN Item CategoryTree List2"
                     CurrPage.Update(false);
                 end;
             }
-            action(Next)
+            action("Next")
             {
                 Caption = 'Next';
                 ToolTip = 'Next';
@@ -500,7 +500,7 @@ page 5407627 "BET FN Item CategoryTree List2"
         if not (UseDivision_G and (Rec.Indentation = 0)) then
             exit(false);
 
-        if Division_LT.Get(Rec."Parent Category") then
+        if Division_LT.Get(CopyStr(Rec."Parent Category", 1, MaxStrLen(Division_LT.Code))) then
             PageManagement.PageRun(Division_LT);
 
         exit(true);
@@ -516,7 +516,7 @@ page 5407627 "BET FN Item CategoryTree List2"
         then
             exit;
 
-        if MainWaregroup_LT.Get(Rec."Parent Category") then
+        if MainWaregroup_LT.Get(CopyStr(Rec."Parent Category", 1, MaxStrLen(MainWaregroup_LT.Code))) then
             PageManagement.PageRun(MainWaregroup_LT);
     end;
 

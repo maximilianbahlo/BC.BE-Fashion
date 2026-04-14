@@ -245,7 +245,7 @@ page 5079316 "BET FN Inventory Matrix"
                             BETFNColours: Page "BET FN Colours";
                             BETFNModelAssignedColours: Page "BET FN Model Assigned Colours";
                         begin
-                            if Item.Get(ItemNoFilterGlobal) then begin
+                            if Item.Get(CopyStr(ItemNoFilterGlobal, 1, MaxStrLen(Item."No."))) then begin
                                 BETFNColoursAssigned.Reset();
                                 BETFNColoursAssigned.SetRange("Item No.", ItemNoFilterGlobal);
 
@@ -286,7 +286,7 @@ page 5079316 "BET FN Inventory Matrix"
                             BETFNAssigendSizeRuns: Page "BET FN Assigned Size Runs";
                             BETFNSizeRunList: Page "BET FN Size Run List";
                         begin
-                            if Item.Get(ItemNoFilterGlobal) then begin
+                            if Item.Get(CopyStr(ItemNoFilterGlobal, 1, MaxStrLen(Item."No."))) then begin
                                 BETFNSizeRunAssigend.Reset();
                                 BETFNSizeRunAssigend.SetRange("Item No.", ItemNoFilterGlobal);
 
@@ -816,18 +816,18 @@ page 5079316 "BET FN Inventory Matrix"
                     BETFNItemAvailabilityMtx: Page "BET FN Item Availability Mtx";
                     MultipleItemsErr: Label 'Availability matrix needs one specific item. Empty filter or filter with multiple items not allowed.';
                 begin
-                    if Item.Get(ItemNoFilterGlobal) then
+                    if Item.Get(CopyStr(ItemNoFilterGlobal, 1, MaxStrLen(Item."No."))) then
                         BETFNItemAvailabilityMtx.SetItemNoFilter(CopyStr(ItemNoFilterGlobal, 1, 20))
                     else
                         Error(MultipleItemsErr);
                     if LocationFilterGlobal <> '' then
-                        if Location.Get(LocationFilterGlobal) then
+                        if Location.Get(CopyStr(LocationFilterGlobal, 1, MaxStrLen(Location."Code"))) then
                             BETFNItemAvailabilityMtx.SetLocationFilter(CopyStr(LocationFilterGlobal, 1, 10));
                     if ColourFilterGlobal <> '' then
-                        if BETFNColour.Get(ColourFilterGlobal) then
+                        if BETFNColour.Get(CopyStr(ColourFilterGlobal, 1, MaxStrLen(BETFNColour.Code))) then
                             BETFNItemAvailabilityMtx.SetColourFilter(CopyStr(ColourFilterGlobal, 1, 35));
                     if SizeRunFilterGlobal <> '' then
-                        if BETFNSizeRunsTotal.Get(SizeRunFilterGlobal) then
+                        if BETFNSizeRunsTotal.Get(CopyStr(SizeRunFilterGlobal, 1, MaxStrLen(BETFNSizeRunsTotal.Code))) then
                             BETFNItemAvailabilityMtx.SetSizeRunFilter(CopyStr(SizeRunFilterGlobal, 1, 10));
                     BETFNItemAvailabilityMtx.RunModal();
                 end;

@@ -1951,7 +1951,9 @@ codeunit 5079459 "BET FN EDI Mgt"
                     INORDRSPHeaderArchive_LT.Reset();
 
                     INORDRSPHeaderArchive_LT.Init();
+#pragma warning disable PC0020
                     INORDRSPHeaderArchive_LT.TransferFields(INORDRSPHeader_LT);
+#pragma warning restore PC0020
                     INORDRSPHeaderArchive_LT."Time Archived" := Time();
                     INORDRSPHeaderArchive_LT."Date Archived" := WorkDate();
                     INORDRSPHeaderArchive_LT."Archived By" := this.BETFNHelpersGeneral.ReturnUserId();
@@ -2044,7 +2046,9 @@ codeunit 5079459 "BET FN EDI Mgt"
                     INPRICATLineArchive_LT.Reset();
 
                     INPRICATLineArchive_LT.Init();
+#pragma warning disable PC0020
                     INPRICATLineArchive_LT.TransferFields(INPRICATLine_LT);
+#pragma warning restore PC0020
                     INPRICATLineArchive_LT."Time Archived" := Time();
                     INPRICATLineArchive_LT."Date Archived" := WorkDate();
                     INPRICATLineArchive_LT."Archived By" := this.BETFNHelpersGeneral.ReturnUserId();
@@ -2065,7 +2069,9 @@ codeunit 5079459 "BET FN EDI Mgt"
                     ININVOICHeaderArchive_LT.Reset();
 
                     ININVOICHeaderArchive_LT.Init();
+#pragma warning disable PC0020
                     ININVOICHeaderArchive_LT.TransferFields(ININVOICHeader_LT);
+#pragma warning restore PC0020
                     ININVOICHeaderArchive_LT."Time Archived" := Time();
                     ININVOICHeaderArchive_LT."Date Archived" := WorkDate();
                     ININVOICHeaderArchive_LT."Archived By" := this.BETFNHelpersGeneral.ReturnUserId();

@@ -38,7 +38,7 @@
 
                 SalesHeader2.Reset();
                 SalesHeader2.ChangeCompany(SalesHeader."BET FN Intercompany Source Co");
-                SalesHeader2.Get(PurchaseHeader."BET FN Source Subtype", PurchaseHeader."BET FN Source No");
+                SalesHeader2.Get(Enum::"Sales Document Type".FromInteger(PurchaseHeader."BET FN Source Subtype"), PurchaseHeader."BET FN Source No");
 
                 SalesHeader."External Document No." := SalesHeader2."External Document No.";
                 SalesHeader."Order Date" := SalesHeader2."Order Date";

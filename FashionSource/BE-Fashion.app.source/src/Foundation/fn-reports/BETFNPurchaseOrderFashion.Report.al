@@ -1265,7 +1265,7 @@ report 5079320 "BET FN Purchase Order Fashion"
                             else
                                 TempPrintMatrixContainerEntry_GTT.Next();
 
-                            TempPurchLine2.Get(TempPrintMatrixContainerEntry_GTT."Document Type",
+                            TempPurchLine2.Get("Purchase Document Type".FromInteger(TempPrintMatrixContainerEntry_GTT."Document Type".AsInteger()),
                               TempPrintMatrixContainerEntry_GTT."Document No.", TempPrintMatrixContainerEntry_GTT."Document Line No.");
 
                             if not SizesAssigned_LT.Get(TempPurchLine2."BET FN Size Run", TempPurchLine2."BET FN Size") then
@@ -1305,7 +1305,7 @@ report 5079320 "BET FN Purchase Order Fashion"
                             else
                                 TempPrintMatrixContainerEntry_GTT.Next();
 
-                            TempPurchLine2.Get(TempPrintMatrixContainerEntry_GTT."Document Type",
+                            TempPurchLine2.Get("Purchase Document Type".FromInteger(TempPrintMatrixContainerEntry_GTT."Document Type".AsInteger()),
                               TempPrintMatrixContainerEntry_GTT."Document No.", TempPrintMatrixContainerEntry_GTT."Document Line No.");
 
                             if TempPurchLine2."Item Reference No." = '' then

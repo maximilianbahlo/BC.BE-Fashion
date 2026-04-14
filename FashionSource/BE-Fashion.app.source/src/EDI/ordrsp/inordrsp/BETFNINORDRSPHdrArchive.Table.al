@@ -77,7 +77,9 @@ table 5079471 "BET FN IN ORDRSP Hdr Archive"
             Caption = 'Import Date';
             ToolTip = 'Specifies the Import Date.';
         }
+#pragma warning disable PC0020
         field(13; "File Name"; Text[250])
+#pragma warning restore PC0020
         {
             Caption = 'File Name';
             ToolTip = 'Specifies the File Name.';

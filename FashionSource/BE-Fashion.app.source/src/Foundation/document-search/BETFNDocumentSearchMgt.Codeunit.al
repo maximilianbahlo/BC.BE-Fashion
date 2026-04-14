@@ -3345,9 +3345,9 @@ codeunit 5407520 "BET FN Document Search Mgt."
             DocumentSearch_PT."Document Type"::"Sales Order":
                 exit(true);
             DocumentSearch_PT."Document Type"::Invoice:
-                if SalesHeader2_LT.Get(DocumentSearch_PT."Source Subtype", DocumentSearch_PT."Source No.") then begin
+                if SalesHeader2_LT.Get(Enum::"Sales Document Type".FromInteger(DocumentSearch_PT."Source Subtype"), DocumentSearch_PT."Source No.") then begin
                     SalesLine_LT.Reset();
-                    SalesLine_LT.SetRange("Document Type", DocumentSearch_PT."Source Subtype");
+                    SalesLine_LT.SetRange("Document Type", Enum::"Sales Document Type".FromInteger(DocumentSearch_PT."Source Subtype"));
                     SalesLine_LT.SetRange("Document No.", DocumentSearch_PT."Source No.");
                     SalesLine_LT.SetFilter("Shipment No.", '<>%1', '');
                     if SalesLine_LT.Find('-') then

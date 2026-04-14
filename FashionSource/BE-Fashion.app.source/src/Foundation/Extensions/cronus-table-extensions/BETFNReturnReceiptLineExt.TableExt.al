@@ -432,13 +432,11 @@ tableextension 5232563 "BET FN Return Receipt Line Ext" extends "Return Receipt 
             DataClassification = CustomerContent;
             Caption = 'Latest Shipment Date';
         }
-        field(5079404; "BET FN Status"; Option)
+        field(5079404; "BET FN Status"; Enum "Sales Document Status")
         {
             DataClassification = CustomerContent;
             Caption = 'Status';
             Editable = false;
-            OptionCaption = 'Open,Released,Pending Approval,Pending Prepayment';
-            OptionMembers = Open,Released,"Pending Approval","Pending Prepayment";
         }
         field(5079405; "BET FN Priority"; Integer)
         {

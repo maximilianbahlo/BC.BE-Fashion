@@ -141,12 +141,14 @@ table 5079493 "BET FN Freight Doc Hdr Arch"
             Caption = 'Ship-to Address 2';
             ToolTip = 'Specifies the Ship-to Address 2.';
         }
-        field(105; "Ship-to City"; Text[30])
+#pragma warning disable AS0086
+        field(105; "Ship-to City"; Text[100])
         {
 
             Caption = 'Ship-to City';
             ToolTip = 'Specifies the Ship-to City.';
         }
+#pragma warning restore AS0086
         field(106; "Ship-to Contact"; Text[100])
         {
 
@@ -252,24 +254,28 @@ table 5079493 "BET FN Freight Doc Hdr Arch"
                 end;
             end;
         }
-        field(700; "Sender Name"; Text[50])
+#pragma warning disable AS0086
+        field(700; "Sender Name"; Text[100])
         {
 
             Caption = 'Name';
             ToolTip = 'Specifies the Sender Name.';
         }
+#pragma warning restore AS0086
         field(701; "Sender Name 2"; Text[50])
         {
 
             Caption = 'Name 2';
             ToolTip = 'Specifies the Sender Name 2.';
         }
-        field(702; "Sender Address"; Text[50])
+#pragma warning disable AS0086
+        field(702; "Sender Address"; Text[100])
         {
 
             Caption = 'Address';
             ToolTip = 'Specifies the Sender Address.';
         }
+#pragma warning restore AS0086
         field(703; "Sender Address 2"; Text[50])
         {
 

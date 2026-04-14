@@ -74,14 +74,14 @@ table 5138670 "BET FN Calcu BOM"
                     Type::Material:
 
                         if "Component No." <> '' then begin
-                            Material_LT.Get("Component No.");
+                            Material_LT.Get(CopyStr("Component No.", 1, MaxStrLen(Material_LT.Code)));
                             Description := Material_LT.Description;
                         end else
                             Description := '';
                     Type::Accessories:
 
                         if "Component No." <> '' then begin
-                            Accessoires_LT.Get("Component No.");
+                            Accessoires_LT.Get(CopyStr("Component No.", 1, MaxStrLen(Accessoires_LT.Code)));
                             Description := Accessoires_LT.Description;
                         end else
                             Description := '';

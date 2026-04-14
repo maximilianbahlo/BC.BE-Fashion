@@ -117,11 +117,13 @@ table 5407835 "BET FN Posted Purchase Comp Ln"
 
             Caption = 'Item No. 2';
         }
-        field(26; Description; Text[50])
+#pragma warning disable AS0086
+        field(26; Description; Text[100])
         {
 
             Caption = 'Description';
         }
+#pragma warning restore AS0086
         field(30; "Purchase Quantity"; Decimal)
         {
 

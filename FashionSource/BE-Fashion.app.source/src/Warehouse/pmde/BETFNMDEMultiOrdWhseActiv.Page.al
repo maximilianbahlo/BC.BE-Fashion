@@ -403,7 +403,7 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
     begin
         WarehouseActivityHeader.Get(WarehouseActivityHeader.Type::Pick, WhseActivityNo_P);
         if WarehouseActivityHeader."BET FN Picking Carriage No" <> '' then
-            BETFNPickingCarriageHeader.Get(WarehouseActivityHeader."BET FN Picking Carriage No");
+            BETFNPickingCarriageHeader.Get(CopyStr(WarehouseActivityHeader."BET FN Picking Carriage No", 1, MaxStrLen(BETFNPickingCarriageHeader."No.")));
         //Notwendig? MDEGeneralMgt_GC.LookUpActivityHeader(WarehouseActivityHeader_GT,MDEProcess_GTT,WarehouseActivityHeader_GT."No.",3);
         BETFNMDEMultiPickWhseMgt.InitMDEProcessFromMultiOrder(TempBETFNMDEProcess, BETFNPickingCarriageHeader, WarehouseActivityHeader);
         BETFNMDEPickWhseMgt.GetScanQuantitiesFromWarehouseActivity(WarehouseActivityHeader, TotalQty_G, ScanQty_G);

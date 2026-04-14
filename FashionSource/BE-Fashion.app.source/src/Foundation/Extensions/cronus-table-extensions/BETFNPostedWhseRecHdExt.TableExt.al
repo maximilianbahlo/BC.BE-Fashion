@@ -148,12 +148,10 @@ tableextension 5407875 "BET FN Posted Whse Rec Hd Ext" extends "Posted Whse. Rec
             TableRelation = "Transport Method";
             ToolTip = 'Specifies the Transport Method.';
         }
-        field(5079312; "BET FN Destination Type"; Option)
+        field(5079312; "BET FN Destination Type"; Enum Microsoft.Warehouse.Request."Warehouse Destination Type")
         {
             DataClassification = CustomerContent;
             Caption = 'Destination Type';
-            OptionCaption = ' ,Customer,Vendor,Location';
-            OptionMembers = " ",Customer,Vendor,Location;
             ToolTip = 'Specifies the Destination Type.';
         }
         field(5079313; "BET FN Destination No"; Code[20])

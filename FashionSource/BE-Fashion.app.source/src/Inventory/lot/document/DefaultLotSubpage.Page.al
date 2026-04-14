@@ -750,7 +750,7 @@ page 5407892 "Default Lot Subpage"
         Size31Style: Text;
         Size32Style: Text;
         ValueSet: array[32] of Text;
-        SizeSet: array[32] of Text[80];
+        SizeSet: array[32] of Text[10];
 
 
 }

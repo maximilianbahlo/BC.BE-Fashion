@@ -42,10 +42,12 @@ table 5079303 "BET FN IC Inbox Item Chrg"
             Caption = 'Item No.';
             TableRelation = Item;
         }
-        field(7; Description; Text[50])
+#pragma warning disable AS0086
+        field(7; Description; Text[100])
         {
             Caption = 'Description';
         }
+#pragma warning restore AS0086
         field(8; "Qty. to Assign"; Decimal)
         {
             BlankZero = true;
@@ -102,17 +104,13 @@ table 5079303 "BET FN IC Inbox Item Chrg"
         {
             Caption = 'Handled';
         }
-        field(5079203; "Applies-to Purch. Doc. Type"; Option)
+        field(5079203; "Applies-to Purch. Doc. Type"; Enum "Purchase Applies-to Document Type")
         {
             Caption = 'Applies-to Purch. Doc. Type';
-            OptionCaption = 'Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order,Receipt,Transfer Receipt,Return Shipment,Sales Shipment,Return Receipt';
-            OptionMembers = Quote,"Order",Invoice,"Credit Memo","Blanket Order","Return Order",Receipt,"Transfer Receipt","Return Shipment","Sales Shipment","Return Receipt";
         }
-        field(5079204; "Applies-to Sales Doc. Type"; Option)
+        field(5079204; "Applies-to Sales Doc. Type"; Enum "Sales Applies-to Document Type")
         {
             Caption = 'Applies-to Sales Doc. Type';
-            OptionCaption = 'Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order,Shipment,Return Receipt';
-            OptionMembers = Quote,"Order",Invoice,"Credit Memo","Blanket Order","Return Order",Shipment,"Return Receipt";
         }
         field(5079205; "Variant Code"; Code[10])
         {

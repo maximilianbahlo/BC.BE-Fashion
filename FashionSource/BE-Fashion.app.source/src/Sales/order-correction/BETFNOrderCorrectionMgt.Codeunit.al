@@ -226,7 +226,7 @@ codeunit 5079261 "BET FN Order Correction Mgt"
                     end;
                 1:
                     begin
-                        Location_LT.Get(CorrectionDocInfoBuffer_PT."Source No.");
+                        Location_LT.Get(CopyStr(CorrectionDocInfoBuffer_PT."Source No.", 1, MaxStrLen(Location_LT."Code")));
                         LocationAddr(Addr_L, Location_LT);
                     end;
             end;
@@ -810,7 +810,7 @@ codeunit 5079261 "BET FN Order Correction Mgt"
                 if Customer_LT.Get(PostOrderCorrectionEntry_LT."Source No.") then
                     PostOrderCorrectionEntry_LT."Source No. Name" := Customer_LT.Name;
             PostOrderCorrectionEntry_LT."Source Type"::Location:
-                if Location_LT.Get(PostOrderCorrectionEntry_LT."Source No.") then
+                if Location_LT.Get(CopyStr(PostOrderCorrectionEntry_LT."Source No.", 1, MaxStrLen(Location_LT."Code"))) then
                     PostOrderCorrectionEntry_LT."Source No. Name" := Location_LT.Name;
 
         end;

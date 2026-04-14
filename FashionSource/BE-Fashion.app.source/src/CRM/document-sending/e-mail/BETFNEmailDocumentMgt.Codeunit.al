@@ -805,7 +805,7 @@ codeunit 5079207 "BET FN Email Document Mgt"
                 end;
             Database::"Sales Header":
                 begin
-                    SalesHeader.Get(BETFNEmailDocumentEntry."Source No.");
+                    SalesHeader.GetBySystemId(BETFNEmailDocumentEntry."Source No.");
                     SalesHeader.SetRecFilter();
                     SalesHeader.EmailRecords(false);
                     exit(false);

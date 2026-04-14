@@ -12,10 +12,12 @@ table 5079302 "BET FN IC Outbx Item Chrg"
 
     fields
     {
+#pragma warning disable PC0020
         field(1; "Document Type"; Enum "Purchase Document Type")
         {
             Caption = 'Document Type';
         }
+#pragma warning restore PC0020
         field(2; "Document No."; Code[20])
         {
             Caption = 'Document No.';
@@ -42,10 +44,12 @@ table 5079302 "BET FN IC Outbx Item Chrg"
             Caption = 'Item No.';
             TableRelation = Item;
         }
-        field(7; Description; Text[50])
+#pragma warning disable AS0086
+        field(7; Description; Text[100])
         {
             Caption = 'Description';
         }
+#pragma warning restore AS0086
         field(8; "Qty. to Assign"; Decimal)
         {
             BlankZero = true;
@@ -69,11 +73,13 @@ table 5079302 "BET FN IC Outbx Item Chrg"
             AutoFormatType = 1;
             Caption = 'Amount to Assign';
         }
+#pragma warning disable PC0020
         field(12; "Applies-to Doc. Type"; Option)
         {
             Caption = 'Applies-to Doc. Type';
             OptionMembers = "0","1","2","3","4","5","6","7","8","9","10","11","12";
         }
+#pragma warning restore PC0020
         field(13; "Applies-to Doc. No."; Code[20])
         {
             Caption = 'Applies-to Doc. No.';
@@ -102,17 +108,13 @@ table 5079302 "BET FN IC Outbx Item Chrg"
         {
             Caption = 'Handled';
         }
-        field(5079203; "Applies-to Purch. Doc. Type"; Option)
+        field(5079203; "Applies-to Purch. Doc. Type"; Enum "Purchase Applies-to Document Type")
         {
             Caption = 'Applies-to Purch. Doc. Type';
-            OptionCaption = 'Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order,Receipt,Transfer Receipt,Return Shipment,Sales Shipment,Return Receipt';
-            OptionMembers = Quote,"Order",Invoice,"Credit Memo","Blanket Order","Return Order",Receipt,"Transfer Receipt","Return Shipment","Sales Shipment","Return Receipt";
         }
-        field(5079204; "Applies-to Sales Doc. Type"; Option)
+        field(5079204; "Applies-to Sales Doc. Type"; Enum "Sales Applies-to Document Type")
         {
             Caption = 'Applies-to Sales Doc. Type';
-            OptionCaption = 'Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order,Shipment,Return Receipt';
-            OptionMembers = Quote,"Order",Invoice,"Credit Memo","Blanket Order","Return Order",Shipment,"Return Receipt";
         }
         field(5079205; "Variant Code"; Code[10])
         {

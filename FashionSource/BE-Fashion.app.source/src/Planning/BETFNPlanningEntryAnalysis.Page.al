@@ -369,7 +369,7 @@ page 5138666 "BET FN Planning Entry Analysis"
         //FilterArray_G[1] := '010115..311215';
         //FilterArray_G[2] := '2848..2860';
 
-        PlanSetup_GT.Get();
+        PlanSetup_GT.Get(0);
     end;
 
     var
@@ -400,7 +400,7 @@ page 5138666 "BET FN Planning Entry Analysis"
     var
         PlanSetup_LT: Record "BET FN Planning Setup";
     begin
-        PlanSetup_LT.Get();
+        PlanSetup_LT.Get(0);
         case Level_P of
             1:
                 PlanSetup_LT.Validate("OTB Level 1", PlanSetup_GT."OTB Level 1");

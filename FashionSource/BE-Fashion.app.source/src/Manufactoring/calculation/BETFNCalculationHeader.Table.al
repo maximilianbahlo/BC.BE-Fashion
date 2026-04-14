@@ -166,7 +166,7 @@ table 5138666 "BET FN Calculation Header"
                                 OnBeforeGetMaterial("Description Calculation 1", "Compare Code 1", Mat_LT, IsHandled);
                                 if not IsHandled then
                                     if "Compare Code 1" <> '' then begin
-                                        Mat_LT.Get("Compare Code 1");
+                                        Mat_LT.Get(CopyStr("Compare Code 1", 1, MaxStrLen(Mat_LT.Code)));
                                         "Description Calculation 1" := Mat_LT.Description;
                                     end;
                             end;
@@ -179,13 +179,13 @@ table 5138666 "BET FN Calculation Header"
                         "Compare Type"::Country:
 
                             if "Compare Code 1" <> '' then begin
-                                Country_LT.Get("Compare Code 1");
+                                Country_LT.Get(CopyStr("Compare Code 1", 1, MaxStrLen(Country_LT.Code)));
                                 "Description Calculation 1" := Country_LT.Name;
                             end;
                         "Compare Type"::"Shipping Method":
 
                             if "Compare Code 1" <> '' then begin
-                                ShipMeth_LT.Get("Compare Code 1");
+                                ShipMeth_LT.Get(CopyStr("Compare Code 1", 1, MaxStrLen(ShipMeth_LT.Code)));
                                 "Description Calculation 1" := ShipMeth_LT.Description;
                             end;
                     end;
@@ -228,7 +228,7 @@ table 5138666 "BET FN Calculation Header"
                                 OnBeforeGetMaterial("Description Calculation 2", "Compare Code 2", Mat_LT, IsHandled);
                                 if not IsHandled then
                                     if "Compare Code 2" <> '' then begin
-                                        Mat_LT.Get("Compare Code 2");
+                                        Mat_LT.Get(CopyStr("Compare Code 2", 1, MaxStrLen(Mat_LT.Code)));
                                         "Description Calculation 2" := Mat_LT.Description;
                                     end;
                             end;
@@ -241,13 +241,13 @@ table 5138666 "BET FN Calculation Header"
                         "Compare Type"::Country:
 
                             if "Compare Code 2" <> '' then begin
-                                Country_LT.Get("Compare Code 2");
+                                Country_LT.Get(CopyStr("Compare Code 2", 1, MaxStrLen(Country_LT.Code)));
                                 "Description Calculation 2" := Country_LT.Name;
                             end;
                         "Compare Type"::"Shipping Method":
 
                             if "Compare Code 2" <> '' then begin
-                                ShipMeth_LT.Get("Compare Code 2");
+                                ShipMeth_LT.Get(CopyStr("Compare Code 2", 1, MaxStrLen(ShipMeth_LT.Code)));
                                 "Description Calculation 2" := ShipMeth_LT.Description;
                             end;
                     end;
@@ -290,7 +290,7 @@ table 5138666 "BET FN Calculation Header"
                                 OnBeforeGetMaterial("Description Calculation 3", "Compare Code 3", Mat_LT, IsHandled);
                                 if not IsHandled then
                                     if "Compare Code 3" <> '' then begin
-                                        Mat_LT.Get("Compare Code 3");
+                                        Mat_LT.Get(CopyStr("Compare Code 3", 1, MaxStrLen(Mat_LT.Code)));
                                         "Description Calculation 3" := Mat_LT.Description;
                                     end;
                             end;
@@ -303,13 +303,13 @@ table 5138666 "BET FN Calculation Header"
                         "Compare Type"::Country:
 
                             if "Compare Code 3" <> '' then begin
-                                Country_LT.Get("Compare Code 3");
+                                Country_LT.Get(CopyStr("Compare Code 3", 1, MaxStrLen(Country_LT.Code)));
                                 "Description Calculation 3" := Country_LT.Name;
                             end;
                         "Compare Type"::"Shipping Method":
 
                             if "Compare Code 3" <> '' then begin
-                                ShipMeth_LT.Get("Compare Code 3");
+                                ShipMeth_LT.Get(CopyStr("Compare Code 3", 1, MaxStrLen(ShipMeth_LT.Code)));
                                 "Description Calculation 3" := ShipMeth_LT.Description;
                             end;
                     end;
@@ -352,7 +352,7 @@ table 5138666 "BET FN Calculation Header"
                                 OnBeforeGetMaterial("Description Calculation 4", "Compare Code 4", Mat_LT, IsHandled);
                                 if not IsHandled then
                                     if "Compare Code 4" <> '' then begin
-                                        Mat_LT.Get("Compare Code 4");
+                                        Mat_LT.Get(CopyStr("Compare Code 4", 1, MaxStrLen(Mat_LT.Code)));
                                         "Description Calculation 4" := Mat_LT.Description;
                                     end;
                             end;
@@ -365,13 +365,13 @@ table 5138666 "BET FN Calculation Header"
                         "Compare Type"::Country:
 
                             if "Compare Code 4" <> '' then begin
-                                Country_LT.Get("Compare Code 4");
+                                Country_LT.Get(CopyStr("Compare Code 4", 1, MaxStrLen(Country_LT.Code)));
                                 "Description Calculation 4" := Country_LT.Name;
                             end;
                         "Compare Type"::"Shipping Method":
 
                             if "Compare Code 4" <> '' then begin
-                                ShipMeth_LT.Get("Compare Code 4");
+                                ShipMeth_LT.Get(CopyStr("Compare Code 4", 1, MaxStrLen(ShipMeth_LT.Code)));
                                 "Description Calculation 4" := ShipMeth_LT.Description;
                             end;
                     end;
@@ -414,7 +414,7 @@ table 5138666 "BET FN Calculation Header"
                                 OnBeforeGetMaterial("Description Calculation 5", "Compare Code 5", Mat_LT, IsHandled);
                                 if not IsHandled then
                                     if "Compare Code 5" <> '' then begin
-                                        Mat_LT.Get("Compare Code 5");
+                                        Mat_LT.Get(CopyStr("Compare Code 5", 1, MaxStrLen(Mat_LT.Code)));
                                         "Description Calculation 5" := Mat_LT.Description;
                                     end;
                             end;
@@ -427,13 +427,13 @@ table 5138666 "BET FN Calculation Header"
                         "Compare Type"::Country:
 
                             if "Compare Code 5" <> '' then begin
-                                Country_LT.Get("Compare Code 5");
+                                Country_LT.Get(CopyStr("Compare Code 5", 1, MaxStrLen(Country_LT.Code)));
                                 "Description Calculation 5" := Country_LT.Name;
                             end;
                         "Compare Type"::"Shipping Method":
 
                             if "Compare Code 5" <> '' then begin
-                                ShipMeth_LT.Get("Compare Code 5");
+                                ShipMeth_LT.Get(CopyStr("Compare Code 5", 1, MaxStrLen(ShipMeth_LT.Code)));
                                 "Description Calculation 5" := ShipMeth_LT.Description;
                             end;
                     end;

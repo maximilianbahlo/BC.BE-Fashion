@@ -122,7 +122,7 @@ page 5407684 "BET FN Scan Check Source Tabs"
 
     trigger OnOpenPage()
     begin
-        if not Rec.Get() then begin
+        if not Rec.Get(0) then begin
             Rec.Init();
             Rec.Insert();
         end;

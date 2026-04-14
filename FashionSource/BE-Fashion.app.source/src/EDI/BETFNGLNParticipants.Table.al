@@ -41,7 +41,7 @@ table 5407702 "BET FN GLN Participants"
             ObsoleteReason = '#37690 Pending - replaced by "Source Type Enum"';
             ObsoleteTag = '25.5';
         }
-        field(50; "SourceType"; Enum "BET FN EDI Source Part. Type")
+        field(50; SourceType; Enum "BET FN EDI Source Part. Type")
         {
             Caption = 'Source Type';
             ToolTip = 'Specifies the Source Type.';
@@ -83,7 +83,9 @@ table 5407702 "BET FN GLN Participants"
                             end;
                         "SourceType"::Location:
                             begin
+#pragma warning disable PC0013
                                 Location_LT.Get("Source No.");
+#pragma warning restore PC0013
                                 "Source Name" := Location_LT.Name;
                                 "Source Name 2" := Location_LT."Name 2";
 

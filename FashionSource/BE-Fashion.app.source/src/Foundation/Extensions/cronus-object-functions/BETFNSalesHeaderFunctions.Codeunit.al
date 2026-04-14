@@ -276,7 +276,7 @@ codeunit 5079400 "BET FN Sales Header Functions"
 
             BETFNBarcodeScanSource::"Identification Card":
                 begin
-                    BETFNIdentificationCard.Get(GTIN);
+                    BETFNIdentificationCard.Get(CopyStr(GTIN, 1, MaxStrLen(BETFNIdentificationCard."No.")));
                     LastScanItemNo := BETFNIdentificationCard."Item No.";
                     LastScanItemDescription := CopyStr(BETFNIdentificationCard.Description, 1, MaxStrLen(LastScanItemDescription));
                     LastScanSize := BETFNIdentificationCard.Size;

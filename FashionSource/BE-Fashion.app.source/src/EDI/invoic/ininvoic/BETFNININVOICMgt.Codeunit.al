@@ -443,7 +443,9 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         DiscountPercent2_L: Decimal;
         DiscountPercent3_L: Decimal;
     begin
+#pragma warning disable PC0013
         PurchaseHeader_LT.Get(ININVOICHeader_PT."Document Type", ININVOICHeader_PT."Document No.");
+#pragma warning restore PC0013
         EDISetup_LT.Get();
         if ININVOICHeader_PT."Charge Sign 1" = EDIChargeSign_LT.GetEDIChargeSign(EDISetup_LT."Discount Charge Sign") then begin
             DiscountPercent1_L := ININVOICHeader_PT."Charge % 1 (internal)";
@@ -811,7 +813,9 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
                 ININVOICHeader_PT."Referring Document No. (int.)" := ININVOICHeaderExtension_LT."Referring Document No.";
 
                 // Prüfen, ob es einen SLSRPT dafür gibt
+#pragma warning disable PC0013
                 if not OUTSLSRPTHeader_LT.Get(ININVOICHeader_PT."Referring Document No. (int.)") then begin
+#pragma warning restore PC0013
                     ININVOICHeader_PT."Has Error" := true;
                     ErrorText_L := StrSubstNo(NoSlsrptExistsErr, ININVOICHeader_PT.FieldCaption("Referring Document No. (int.)"), ININVOICHeader_PT."Referring Document No. (int.)");
                     EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN INVOIC Header", ININVOICHeader_PT."No.", 0,

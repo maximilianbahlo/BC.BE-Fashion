@@ -150,7 +150,7 @@ page 5407517 "BET FN Scanpage Package Trkg"
             this.ExpectedInput_G::"Tracking-ID":
                 begin
                     Clear(this.WarehouseShipmentHeader_GT);
-                    if not TestPackageHeader_LT.Get(this.Input_G) then begin
+                    if not TestPackageHeader_LT.Get(CopyStr(this.Input_G, 1, 20)) then begin
                         this.PackageHeader_GT.Validate("Tracking ID No.", this.Input_G);
                         this.PackageHeader_GT.Modify();
 
@@ -188,7 +188,7 @@ page 5407517 "BET FN Scanpage Package Trkg"
         LogisticMgt_LC: Codeunit "BET FN General Scan Mgt";
         PackageNotFoundMsg: Label 'Package %1 not found.', Comment = '%1';
     begin
-        if this.PackageHeader_GT.Get(this.Input_G) then begin
+        if this.PackageHeader_GT.Get(CopyStr(this.Input_G, 1, 20)) then begin
             WhsShipHeader_LT.Get(this.PackageHeader_GT."Shipment No.");
             this.WarehouseShipmentHeader_GT := WhsShipHeader_LT;
             LogisticMgt_LC.GetCustNoForWhsShip(WhsShipHeader_LT, this.CustNo_G, this.CustFromCompany_G);

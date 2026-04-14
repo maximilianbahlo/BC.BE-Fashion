@@ -163,7 +163,7 @@ table 5138657 "BET FN Scenario Dimension"
 
                 //### inaktive Filialen nicht verwenden:
                 if (ScenarioDim_PT."Table No." = 14) then
-                    if Location_LT.Get(ScenarioDimLine_LT.Code) then
+                    if Location_LT.Get(CopyStr(ScenarioDimLine_LT.Code, 1, MaxStrLen(Location_LT."Code"))) then
                         InsertLine_L := Location_LT."BET FN Active";
 
                 ScenarioDimLine_LT.Weight := 10;       //### Standardgewichtung

@@ -433,7 +433,7 @@ codeunit 5079316 "BET FN Package Scan Mgt."
             if not PostedWhseShipmentHeader.Get(BETFNPackageHeaderArchive."Posted Ship. No.") then
                 exit;
 
-            if SalesHeader.Get(PostedWhseShipmentHeader."BET FN Source Subtype", PostedWhseShipmentHeader."BET FN Source No") then
+            if SalesHeader.Get(Enum::"Sales Document Type".FromInteger(PostedWhseShipmentHeader."BET FN Source Subtype"), PostedWhseShipmentHeader."BET FN Source No") then
                 if (SalesHeader."BET FN Sales Channel Code" <> '') then
                     BETFNSalesChannel.Get(SalesHeader."BET FN Sales Channel Code");
 

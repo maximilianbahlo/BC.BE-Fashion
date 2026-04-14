@@ -239,11 +239,13 @@ page 5138696 "BET FN Admeas Prod Dvlpmt Ln"
             Code := Format(FieldRef.Value());
             if Code <> '' then begin
                 Text := '';
+#pragma warning disable PC0013
                 if BETFNAdmeasProdRcdgHdr.Get(BETFNAdmeasProdDvlpmtLnSizeLine."Document No.", Code) then
                     Text := BETFNAdmeasProdRcdgHdr.Description
                 else
                     Text := DelChr(Code, '>', ' ');
                 SizeCaption[k] := '11,' + BETFNAdmeasProdDvlpmtLnSizeLine."Size Run" + ',' + Format(k) + ',' + Text;
+#pragma warning restore PC0013
             end;
         end;
     end;

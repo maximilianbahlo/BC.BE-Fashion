@@ -93,16 +93,18 @@ page 5407761 "BET FN EDI PRICAT FactBox"
         end;
 
         if BETFNFeatureKeyManagement.IsCronusEDIFieldLengthEnabled() then
+#pragma warning disable PC0013
             if EDIItemCategoryConversion_LT.Get(Rec."Vendor No.",
                                                         Rec."Product Group Code Vendor",
-                                                        Rec."Product Group Code BTE",
-                                                        Rec."Product Group Code DTB") then
+                                            Rec."Product Group Code BTE",
+                                            Rec."Product Group Code DTB") then
                 ItemCategoryCode_G := EDIItemCategoryConversion_LT."Item Category Code"
             else
                 if EDIItemCategoryConversion.Get(Rec."Vendor No.",
                                                             Rec."Product Group Code Vendor",
                                                             Rec."Product Group Code BTE",
                                                             Rec."Product Group Code DTB") then
+#pragma warning restore PC0013
                     ItemCategoryCode_G := EDIItemCategoryConversion."Item Category Code";
 
         if EDISeasonConversion_LT.Get(Rec."Vendor No.",

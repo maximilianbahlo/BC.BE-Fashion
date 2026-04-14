@@ -104,7 +104,7 @@ page 5407690 "BET FN MDE Warehouse Picks"
                 begin
                     if Rec."BET FN Picking Type" = Rec."BET FN Picking Type"::"One Item Order" then begin
                         if Rec."BET FN Picking Carriage No" <> '' then
-                            PickingCarriageHeader.Get(Rec."BET FN Picking Carriage No");
+                            PickingCarriageHeader.Get(CopyStr(Rec."BET FN Picking Carriage No", 1, MaxStrLen(PickingCarriageHeader."No.")));
                         if not MDEOneItemPickWhseMgt.InitMDEProcessFromOneItemPicking(TempMDEProcess, PickingCarriageHeader, Rec, ErrorText) then begin
                             CurrPage.BETADDSoundHandler.Play(Enum::"BET ADD AudioType"::Error);
                             Sleep(50);

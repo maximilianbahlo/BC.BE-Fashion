@@ -150,7 +150,7 @@
                     exit;
                 end;
             Rec."Source Document"::"Sales Return Order":
-                if SalesHeader_LT.Get(PurchHeader_LT."Document Type"::Order, Rec."Source Document No.") then begin
+                if SalesHeader_LT.Get(SalesHeader_LT."Document Type"::"Return Order", Rec."Source Document No.") then begin
                     SalesHeader_LT.FilterGroup(2);
                     SalesHeader_LT.SetRange("Document Type", SalesHeader_LT."Document Type"::"Return Order");
                     SalesHeader_LT.SetRange("No.", Rec."Source Document No.");

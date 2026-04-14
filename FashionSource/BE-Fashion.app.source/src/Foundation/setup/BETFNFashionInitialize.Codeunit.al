@@ -31,7 +31,7 @@ codeunit 5079200 "BET FN Fashion Initialize"
         DistribuTxt: Label 'Distribu', MaxLength = 20;
         GTINCodesTxt: Label 'GTIN Codes';
         GTINTxt: Label 'GTIN', Locked = true;
-        GIDNOTxt: Label 'G-IDNO', MaxLength = 20;
+        GIDNOTxt: Label 'G-IDNO', MaxLength = 10;
         GratifiTxt: Label 'Gratifi', MaxLength = 20;
         GroupIdentNosTxt: Label 'Group Ident Nos.', MaxLength = 100;
         NoSeriesTxt: Label 'No. Series';
@@ -45,7 +45,7 @@ codeunit 5079200 "BET FN Fashion Initialize"
         RecBookTxt: Label 'Rec_Book', MaxLength = 20;
         SalDistribTxt: Label 'SalDistrib', MaxLength = 20;
         SalOrdCorrTxt: Label 'SalOrdCorr', MaxLength = 20;
-        SIDNOTxt: Label 'S-IDNO', MaxLength = 20;
+        SIDNOTxt: Label 'S-IDNO', MaxLength = 10;
         SingleIdentNosTxt: Label 'Single Ident Nos.', MaxLength = 100;
         StBinCheckTxt: Label 'StBinCheck', MaxLength = 20;
         StocktakTxt: Label 'Stocktak', MaxLength = 20;

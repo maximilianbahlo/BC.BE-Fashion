@@ -121,7 +121,7 @@ codeunit 5079343 "BET FN Multi-Channel Mgt."
         SalesLine.SetRange(Type, SalesLine.Type::Item);
         if SalesLine.FindSet(true) then begin
             PostedWhseShipmentHeader.Get(SalesLine."BET FN Posted Whse Shpt No");
-            if OriginalSalesHeader.Get(PostedWhseShipmentHeader."BET FN Source Subtype", PostedWhseShipmentHeader."BET FN Source No") and
+            if OriginalSalesHeader.Get("Sales Document Type".FromInteger(PostedWhseShipmentHeader."BET FN Source Subtype"), PostedWhseShipmentHeader."BET FN Source No") and
               (OriginalSalesHeader."BET FN Sales Channel Code" <> '')
             then begin
                 SalesHeader.Validate("Payment Method Code", OriginalSalesHeader."Payment Method Code");
@@ -281,7 +281,7 @@ codeunit 5079343 "BET FN Multi-Channel Mgt."
         if not PostedWhseShipmentHeader."BET FN In-house Collection" then
             exit;
 
-        if SalesHeader.Get(PostedWhseShipmentHeader."BET FN Source Subtype", PostedWhseShipmentHeader."BET FN Source No") then
+        if SalesHeader.Get("Sales Document Type".FromInteger(PostedWhseShipmentHeader."BET FN Source Subtype"), PostedWhseShipmentHeader."BET FN Source No") then
             if (SalesHeader."BET FN Sales Channel Code" <> '') then
                 BETFNSalesChannel.Get(SalesHeader."BET FN Sales Channel Code");
 

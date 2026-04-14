@@ -768,7 +768,7 @@ page 5232542 "BET FN Purchase Lines Selctn"
                 PuchLines2_PT.TestField(PuchLines2_PT."Buy-from Vendor No.", ReceiptHd_GT."BET FN Vendor No");
                 i := i + 1;
                 if WhseRequest_LT.Get(WhseRequest_LT.Type::Inbound, PuchLines2_PT."Location Code",
-                    Database::"Purchase Line", PuchLines2_PT."Document Type", PuchLines2_PT."Document No.") and
+                    Database::"Purchase Line", PuchLines2_PT."Document Type".AsInteger(), PuchLines2_PT."Document No.") and
                     (WhseRequest_LT."Document Status" = WhseRequest_LT."Document Status"::Released) and
                     not WhseRequest_LT."Completely Handled"
                 then

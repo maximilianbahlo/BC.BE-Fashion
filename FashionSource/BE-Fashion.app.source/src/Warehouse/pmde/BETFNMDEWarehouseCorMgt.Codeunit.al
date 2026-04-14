@@ -117,7 +117,7 @@ codeunit 5407679 "BET FN MDE Warehouse Cor Mgt"
         BinMissingTxt: Label 'Bin %1 does not exist in location %2.', Comment = '%1 %2';
     begin
         MDEProcess_PT.TestField("Location Code");
-        if Bin_LT.Get(MDEProcess_PT."Location Code", CopyStr(Value_P, 1, MaxStrLen(Bin_LT.Code))) then begin
+        if Bin_LT.Get(CopyStr(MDEProcess_PT."Location Code", 1, MaxStrLen(Bin_LT."Location Code")), CopyStr(Value_P, 1, MaxStrLen(Bin_LT.Code))) then begin
             MDEProcess_PT."Zone Code" := Bin_LT."Zone Code";
             MDEProcess_PT."Bin Code" := Bin_LT.Code;
             MDEProcess_PT.Modify();
@@ -243,12 +243,12 @@ codeunit 5407679 "BET FN MDE Warehouse Cor Mgt"
         MDEProcess_PT.TestField("Item No.");
         MDEProcess_PT.TestField("Reason Code");
 
-        Location_LT.Get(MDEProcess_PT."Location Code");
+        Location_LT.Get(CopyStr(MDEProcess_PT."Location Code", 1, MaxStrLen(Location_LT.Code)));
         if Location_LT."Directed Put-away and Pick" then begin
             BEWarehouseSetup_LT.Get();
             BEWarehouseSetup_LT.TestField("Whse. Cor. J. Template");
             BEWarehouseSetup_LT.TestField("Whse. Cor. J. Batch Name");
-            WarehouseJournalBatch_LT.Get(BEWarehouseSetup_LT."Whse. Cor. J. Template", BEWarehouseSetup_LT."Whse. Cor. J. Batch Name", MDEProcess_PT."Location Code");
+            WarehouseJournalBatch_LT.Get(BEWarehouseSetup_LT."Whse. Cor. J. Template", BEWarehouseSetup_LT."Whse. Cor. J. Batch Name", CopyStr(MDEProcess_PT."Location Code", 1, MaxStrLen(Location_LT.Code)));
 
             if WarehouseJournalBatch_LT."Registering No. Series" <> '' then
                 WhseJournalNo_L := NoSeries.GetNextNo(WarehouseJournalBatch_LT."Registering No. Series", WorkDate(), false)
@@ -310,7 +310,7 @@ codeunit 5407679 "BET FN MDE Warehouse Cor Mgt"
             BETFNHelpersSetup.TestSetupFields(Database::"BET FN BE Warehouse Setup", BEWarehouseSetup_LT.FieldNo("Whse. Cor. J. Batch Name"));
 
         WarehouseJournalTemplate_LT.Get(BEWarehouseSetup_LT."Whse. Cor. J. Template");
-        WarehouseJournalBatch_LT.Get(BEWarehouseSetup_LT."Whse. Cor. J. Template", BEWarehouseSetup_LT."Whse. Cor. J. Batch Name", MDEProcess_PT."Location Code");
+        WarehouseJournalBatch_LT.Get(BEWarehouseSetup_LT."Whse. Cor. J. Template", BEWarehouseSetup_LT."Whse. Cor. J. Batch Name", CopyStr(MDEProcess_PT."Location Code", 1, MaxStrLen(WarehouseJournalBatch_LT."Location Code")));
 
         MDEProcess2_PT.SetCurrentKey("Item No.", "Variant Code", "Lot No.", "Serial No.");
         if MDEProcess2_PT.FindSet() then
@@ -335,7 +335,7 @@ codeunit 5407679 "BET FN MDE Warehouse Cor Mgt"
                 WarehouseJnlLnFuncs_LC.FillVariantFieldsOnWhseJnlLine(WarehouseJournalLine_LT, ItemVariant_LT);
 
                 if MDEProcess2_PT."Bin Code" <> '' then begin
-                    if Bin_LT.Get(MDEProcess2_PT."Location Code", MDEProcess2_PT."Bin Code") then
+                    if Bin_LT.Get(CopyStr(MDEProcess2_PT."Location Code", 1, MaxStrLen(Bin_LT."Location Code")), MDEProcess2_PT."Bin Code") then
                         WarehouseJournalLine_LT.Validate("Zone Code", Bin_LT."Zone Code");
                     WarehouseJournalLine_LT.Validate("Bin Code", MDEProcess2_PT."Bin Code");
                 end;
@@ -443,7 +443,7 @@ codeunit 5407679 "BET FN MDE Warehouse Cor Mgt"
         MDEProcess2_PT."Unit of Measure Code" := Item_LT."Base Unit of Measure";
         MDEProcess2_PT."Location Code" := MDEProcess_PT."Location Code";
         MDEProcess2_PT."Bin Code" := MDEProcess_PT."Bin Code";
-        if Bin_LT.Get(MDEProcess_PT."Location Code", MDEProcess_PT."Bin Code") then
+        if Bin_LT.Get(CopyStr(MDEProcess_PT."Location Code", 1, MaxStrLen(Bin_LT."Location Code")), MDEProcess_PT."Bin Code") then
             MDEProcess2_PT."Zone Code" := Bin_LT."Zone Code";
         MDEProcess2_PT.Insert();
         SetItemInfoOnMDEProcess(MDEProcess_PT, MDEProcess2_PT);

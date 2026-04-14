@@ -373,7 +373,7 @@ page 5407708 "BET FN MDE One Item WhseActivs"
     begin
         WarehouseActivityHeader_GT.Get(WarehouseActivityHeader_GT.Type::Pick, WhseActivityNo_P);
         if WarehouseActivityHeader_GT."BET FN Picking Carriage No" <> '' then
-            PickingCarriageHeader_GT.Get(WarehouseActivityHeader_GT."BET FN Picking Carriage No");
+            PickingCarriageHeader_GT.Get(CopyStr(WarehouseActivityHeader_GT."BET FN Picking Carriage No", 1, MaxStrLen(PickingCarriageHeader_GT."No.")));
         //Notwendig? MDEGeneralMgt_GC.LookUpActivityHeader(WarehouseActivityHeader_GT,MDEProcess_GTT,WarehouseActivityHeader_GT."No.",2);
         if not MDEOneItemPickWhseMgt_GC.InitMDEProcessFromOneItemPicking(TempMDEProcess_GTT, PickingCarriageHeader_GT, WarehouseActivityHeader_GT, ErrorText) then begin
             PlaySound(Enum::"BET ADD AudioType"::Error, ErrorText);

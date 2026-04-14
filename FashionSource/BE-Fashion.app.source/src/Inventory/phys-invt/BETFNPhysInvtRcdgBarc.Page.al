@@ -304,7 +304,7 @@ page 5079309 "BET FN Phys Invt Rcdg Barc"
     begin
         case InputType_G of
             InputType_G::Location:
-                if Location_LT.Get(Input_G) then begin
+                if Location_LT.Get(CopyStr(Input_G, 1, MaxStrLen(Location_LT."Code"))) then begin
                     LocationCode_G := CopyStr(Input_G, 1, 10);
                     InputType_G := InputType_G::Shelf;
                 end;

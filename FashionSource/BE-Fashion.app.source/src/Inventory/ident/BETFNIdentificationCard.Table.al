@@ -632,7 +632,7 @@ table 5079201 "BET FN Identification Card"
                 case Item_LT."BET FN Ident Nos Type Enum" of
                     Item_LT."BET FN Ident Nos Type Enum"::"Single Ident":
                         begin
-                            IdentCard_LT.Get(ItemLedgerEntry_LT."Serial No.");
+                            IdentCard_LT.Get(CopyStr(ItemLedgerEntry_LT."Serial No.", 1, MaxStrLen(IdentCard_LT."No.")));
 
                             if IdentCard_LT."Unit Cost (LCY)" <> PurchaseLine_PT."Unit Cost (LCY)" then begin
                                 IdentCard_LT."Unit Cost (LCY)" := PurchaseLine_PT."Unit Cost (LCY)";
@@ -642,7 +642,7 @@ table 5079201 "BET FN Identification Card"
 
                     Item_LT."BET FN Ident Nos Type Enum"::"Group Ident":
                         begin
-                            IdentCard_LT.Get(ItemLedgerEntry_LT."Lot No.");
+                            IdentCard_LT.Get(CopyStr(ItemLedgerEntry_LT."Lot No.", 1, MaxStrLen(IdentCard_LT."No.")));
 
                             if IdentCard_LT."Unit Cost (LCY)" <> PurchaseLine_PT."Unit Cost (LCY)" then begin
                                 IdentCard_LT."Unit Cost (LCY)" := PurchaseLine_PT."Unit Cost (LCY)";

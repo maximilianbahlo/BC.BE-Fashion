@@ -91,7 +91,9 @@ table 5232610 "BET FN Notification Tmplt Hdr"
     begin
         if NotificationCode_P = '' then
             exit;
-        NotificationUseSetup_LT.Get(NotificationCode_P);
+#pragma warning disable PC0013
+        NotificationUseSetup_LT.Get(NotificationCode_P); //TODO - check if get with primary key is necessary or setrange find first with field notification template code
+#pragma warning restore PC0013
         if not NotificationUseSetup_LT.Active then
             exit;
 

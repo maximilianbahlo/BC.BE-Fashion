@@ -1405,7 +1405,7 @@ codeunit 5407609 "BET FN OLAP Mgt"
                 BETFNResultsDlySalesCmpsn.Init();
                 BETFNResultsDlySalesCmpsn."Rec ID" := LastRecId + J;
                 BETFNResultsDlySalesCmpsn."Request ID" := RequestId;
-                BETFNResultsDlySalesCmpsn."Location Code" := Location.Code;
+                BETFNResultsDlySalesCmpsn."Loc. Code" := Location.Code;
                 BETFNResultsDlySalesCmpsn."Date CY" := DateCY;
                 BETFNResultsDlySalesCmpsn."Net Sales Amount CY" := Random(99999);
                 BETFNResultsDlySalesCmpsn."Net Sales Amount PY" := Random(99999);

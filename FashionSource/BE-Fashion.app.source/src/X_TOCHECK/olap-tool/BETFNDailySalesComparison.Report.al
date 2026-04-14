@@ -71,7 +71,7 @@ report 5407618 "BET FN Daily Sales Comparison"
                 column(RequestIDResults; Results."Request ID")
                 {
                 }
-                column(LocationCodeResults; Results."Location Code")
+                column(LocationCodeResults; Results."Loc. Code")
                 {
                 }
                 column(DateCYResults; Results."Date CY")
@@ -150,7 +150,7 @@ report 5407618 "BET FN Daily Sales Comparison"
                             DayText := SundayLbl;
                     end;
 
-                    if Location.Get("Location Code") then
+                    if Location.Get("Loc. Code") then
                         LocationName := Location.Name
                     else
                         LocationName := '';

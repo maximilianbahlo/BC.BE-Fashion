@@ -51,7 +51,7 @@ page 5407699 "BET FN Posted Whse Add Cst"
                 {
                     Editable = false;
                 }
-                field("Warehouse Shipment No."; Rec."Warehouse Shipment No.")
+                field("Warehouse Shipment No."; Rec."Warehouse Shipment No")
                 {
                     Editable = false;
                 }

@@ -218,6 +218,7 @@ codeunit 5407709 "BET FN EDI Partner Mgt"
                 if Vendor_LT.Get(SourceNo_P) then
                     EdiParticipantCode_RP := Vendor_LT."BET FN EDI Partner Code";
             2:    //Lagerort
+#pragma warning disable PC0013
                 if Location_LT.Get(SourceNo_P) then begin
                     Customer_LT.Reset();
                     Customer_LT.SetCurrentKey("BET FN Transfer Cust Loc Code");
@@ -226,6 +227,7 @@ codeunit 5407709 "BET FN EDI Partner Mgt"
                     if Customer_LT.FindFirst() then
                         EdiParticipantCode_RP := Customer_LT."BET FN EDI Partner Code";
                 end;
+#pragma warning restore PC0013
         end;
     end;
 

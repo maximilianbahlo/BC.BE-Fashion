@@ -115,7 +115,9 @@
 
         EDIPartnerCode := BETFNEDIPartnerMgt.GetEdiPartnerCode(CustomerNo, 0);
 
+#pragma warning disable PC0013
         if not BETFNEDIPartner.Get(EDIPartnerCode) then begin
+#pragma warning restore PC0013
             ErrorText := StrSubstNo(DoesNotExistErr, BETFNEDIPartner.TableCaption(), EDIPartnerCode);
             exit(false);
         end;
@@ -152,7 +154,9 @@
             Database::"Sales Header":
                 if BETFNEDIExportHandler."Source Subtype" in [SalesHeader."Document Type"::Quote.AsInteger(), SalesHeader."Document Type"::Order.AsInteger()] then
                     //Errichtung Beleg für Verkaufsangebot oder Verkaufsauftrag
+#pragma warning disable PC0013
                     if SalesHeader.Get(BETFNEDIExportHandler."Source Subtype", BETFNEDIExportHandler."Source No.") then begin
+#pragma warning restore PC0013
                         if BETFNOUTPRICATMgt.CheckEDIInformationOnSalesQuoteOrOrder(BETFNEDIExportHandler, SalesHeader) then begin
                             BETFNOUTPRICATMgt.CreatePRICATFromSalesQuoteOrOrder(SalesHeader, BETFNEDIExportHandler);
                             BETFNEDIExportMgt.UpdateStatusEdiExportHandlerEx(BETFNEDIExportHandler."Entry No.", BETFNEDIExportHandler.Status::Export);

@@ -118,6 +118,7 @@ report 5407802 "BET FN Prt Item Info Mtx Rstkg"
                         Brand_G := Brand_LT.Description;
 
                 if "Ident No." <> '' then
+#pragma warning disable PC0013
                     if IdentCard_LT.Get("Ident No.") then
                         UnitPrice_G := IdentCard_LT."Gross Sales Price (LCY)"
                     else
@@ -126,6 +127,7 @@ report 5407802 "BET FN Prt Item Info Mtx Rstkg"
                         else
                             if Item_LT.Get("Item No.") then
                                 UnitPrice_G := Item_LT."Unit Price";
+#pragma warning restore PC0013
             end;
 
             trigger OnPostDataItem()

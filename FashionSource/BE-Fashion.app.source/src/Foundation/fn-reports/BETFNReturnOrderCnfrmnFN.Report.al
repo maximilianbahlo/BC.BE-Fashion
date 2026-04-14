@@ -1052,8 +1052,7 @@ report 5079404 "BET FN Return Order Cnfrmn FN"
                             else
                                 TempPrintMatrixContainerEntry_GTT.Next();
 
-                            TempSalesLine.Get(TempPrintMatrixContainerEntry_GTT."Document Type",
-                              TempPrintMatrixContainerEntry_GTT."Document No.", TempPrintMatrixContainerEntry_GTT."Document Line No.");
+                            TempSalesLine.Get(Enum::"Sales Document Type".FromInteger(TempPrintMatrixContainerEntry_GTT."Document Type".AsInteger()), TempPrintMatrixContainerEntry_GTT."Document No.", TempPrintMatrixContainerEntry_GTT."Document Line No.");
                         end;
 
                         trigger OnPreDataItem()

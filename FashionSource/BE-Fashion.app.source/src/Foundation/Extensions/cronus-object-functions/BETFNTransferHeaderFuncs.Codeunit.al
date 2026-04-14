@@ -254,7 +254,7 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
         case BETFNBarcodeScanSource of
             BETFNBarcodeScanSource::"Identification Card":
                 begin
-                    BETFNIdentificationCard.Get(GTIN);
+                    BETFNIdentificationCard.Get(CopyStr(GTIN, 1, MaxStrLen(BETFNIdentificationCard."No.")));
                     LastScanItemNo := BETFNIdentificationCard."Item No.";
                     LastScanItemDescription := CopyStr(BETFNIdentificationCard.Description, 1, MaxStrLen(LastScanItemDescription));
                     LastScanSize := BETFNIdentificationCard.Size;

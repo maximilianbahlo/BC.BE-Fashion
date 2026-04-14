@@ -72,7 +72,8 @@ table 5079419 "BET FN Posted Advice Header"
             TableRelation = Vendor;
             ToolTip = 'Specifies the Buy-from Vendor No.';
         }
-        field(12; "Buy-from Vendor Name"; Text[50])
+#pragma warning disable AS0086
+        field(12; "Buy-from Vendor Name"; Text[100])
         {
             Caption = 'Buy-from Vendor Name';
             ToolTip = 'Specifies the Buy-from Vendor Name.';
@@ -80,6 +81,8 @@ table 5079419 "BET FN Posted Advice Header"
             ObsoleteReason = '#38868 Removed - field will be replaced with field 27 "Buy-from Vendor Name 100"';
             ObsoleteTag = '26.2';
         }
+#pragma warning restore AS0086
+
         field(13; Status; Option)
         {
             Caption = 'Status';

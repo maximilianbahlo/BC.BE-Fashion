@@ -529,6 +529,22 @@
             UpdateOrderTypeVariableICSetup();
             UpgradeTagMgt.SetUpgradeTag(GetUpdateOrderTypeVariableICSetupTag());
         end;
+
+        if not UpgradeTagMgt.HasUpgradeTag(GetUpdateLocationCodeOnResultsDailySalesComparisonTag()) then begin
+            UpdateLocationCodeOnResultsDailySalesComparison();
+            UpgradeTagMgt.SetUpgradeTag(GetUpdateLocationCodeOnResultsDailySalesComparisonTag());
+        end;
+
+        if not UpgradeTagMgt.HasUpgradeTag(GetUpdateEmptyOnWarehouseAddCstTag()) then begin
+            UpdateEmptyOnWarehouseAddCst();
+            UpgradeTagMgt.SetUpgradeTag(GetUpdateEmptyOnWarehouseAddCstTag());
+        end;
+
+        if not UpgradeTagMgt.HasUpgradeTag(GetUpdateWarehouseShipmentNoOnPostedWarehouseAddCstTag()) then begin
+            UpdateWarehouseShipmentNoOnPostedWarehouseAddCst();
+            UpgradeTagMgt.SetUpgradeTag(GetUpdateWarehouseShipmentNoOnPostedWarehouseAddCstTag());
+        end;
+
     end;
     #region MoveBrandPictures
     /// <summary>
@@ -1110,6 +1126,69 @@
     end;
     #endregion VendorItemNo50
 
+    #region Empty Warehouse No
+    procedure UpdateEmptyOnWarehouseAddCst()
+    var
+        BETFNWarehouseAddCst: Record "BET FN Warehouse Add Cst";
+    begin
+        if BETFNWarehouseAddCst.FindSet(true) then
+            repeat
+                BETFNWarehouseAddCst."EmptyNo" := CopyStr(Format(BETFNWarehouseAddCst.Empty), 1, MaxStrLen(BETFNWarehouseAddCst."EmptyNo"));
+                BETFNWarehouseAddCst.Modify();
+            until BETFNWarehouseAddCst.Next() = 0;
+    end;
+
+    local procedure GetUpdateEmptyOnWarehouseAddCstTag(): Code[250]
+    begin
+        // #48402
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('Be-Fashion-48402-UpdateEmptyOnWarehouseAddCst-20260409');
+
+    end;
+    #endregion Empty Warehouse No
+
+    #region Warehouse Shipment No
+    procedure UpdateWarehouseShipmentNoOnPostedWarehouseAddCst()
+    var
+        BETFNPostedWarehouseAddCst: Record "BET FN Posted Whse Add Cst";
+    begin
+        // if BETFNPostedWarehouseAddCst.Get() then begin
+        //     BETFNPostedWarehouseAddCst."Warehouse Shipment No" := CopyStr(Format(BETFNPostedWarehouseAddCst."Warehouse Shipment No."), 1, MaxStrLen(BETFNPostedWarehouseAddCst."Warehouse Shipment No"));
+        //     BETFNPostedWarehouseAddCst.Modify();
+        // end;
+
+        CopyFields(Database::"BET FN Posted Whse Add Cst", BETFNPostedWarehouseAddCst.FieldNo("Warehouse Shipment No."), BETFNPostedWarehouseAddCst.FieldNo("Warehouse Shipment No"));
+    end;
+
+    local procedure GetUpdateWarehouseShipmentNoOnPostedWarehouseAddCstTag(): Code[250]
+    begin
+        // #48402
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('Be-Fashion-48402-UpdateWarehouseShipmentNoOnPostedWarehouseAddCst-20260409');
+    end;
+    #endregion Warehouse Shipment No
+
+    #region Location Code on Results Daily Sales Comparison
+    procedure UpdateLocationCodeOnResultsDailySalesComparison()
+    var
+        BETFNResultsDlySalesCmpsn: Record "BET FN Results Dly Sales Cmpsn";
+    begin
+        if BETFNResultsDlySalesCmpsn.FindSet(true) then
+            repeat
+                BETFNResultsDlySalesCmpsn."Loc. Code" := CopyStr(BETFNResultsDlySalesCmpsn."Location Code", 1, MaxStrLen(BETFNResultsDlySalesCmpsn."Loc. Code"));
+                BETFNResultsDlySalesCmpsn.Modify();
+            until BETFNResultsDlySalesCmpsn.Next() = 0;
+    end;
+
+    local procedure GetUpdateLocationCodeOnResultsDailySalesComparisonTag(): Code[250]
+    begin
+        // #48489
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('Be-Fashion-48489-UpdateLocationCodeOnResultsDailySalesComparison-20260408');
+    end;
+
+    #endregion Location Code on Results Daily Sales Comparison
+
     #region OrderTypeVariable
     procedure UpdateOrderTypeVariableICSetup()
     var
@@ -1125,7 +1204,7 @@
     begin
         // #48425
         // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
-        exit('Be-Fashion-48425-UpdateOrderTypeVariableICSetup-20230823');
+        exit('Be-Fashion-48425-UpdateOrderTypeVariableICSetup-20260331');
     end;
     #endregion OrderTypeVariable
 

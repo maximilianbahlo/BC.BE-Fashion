@@ -45,7 +45,7 @@
         SalesHeader: Record "Sales Header";
     begin
         if BETFNIntercompanySetup.Get() and BETFNIntercompanySetup."IC Drop Shipping" then
-            if SalesHeader.Get(PostedWhseShipmentHeader."BET FN Source Subtype", PostedWhseShipmentHeader."BET FN Source No") and SalesHeader."BET FN IC Drop Shipping" and
+            if SalesHeader.Get(Enum::"Sales Document Type".FromInteger(PostedWhseShipmentHeader."BET FN Source Subtype"), PostedWhseShipmentHeader."BET FN Source No") and SalesHeader."BET FN IC Drop Shipping" and
                (SalesHeader."BET FN Final Customer No." <> '')
             then begin
                 DestinationNo := SalesHeader."BET FN Final Customer No.";
@@ -62,7 +62,7 @@
     begin
         if WarehouseShipmentHeader."BET FN Destination Type" = WarehouseShipmentHeader."BET FN Destination Type"::Customer then
             if BETFNIntercompanySetup.Get() and BETFNIntercompanySetup."IC Drop Shipping" then
-                if SalesHeader.Get(WarehouseShipmentHeader."BET FN Source Subtype", WarehouseShipmentHeader."BET FN Source No") and SalesHeader."BET FN IC Drop Shipping" and
+                if SalesHeader.Get(Enum::"Sales Document Type".FromInteger(WarehouseShipmentHeader."BET FN Source Subtype"), WarehouseShipmentHeader."BET FN Source No") and SalesHeader."BET FN IC Drop Shipping" and
                    (SalesHeader."BET FN Final Customer No." <> '')
                 then begin
                     Customer.Reset();

@@ -177,7 +177,7 @@ report 5079387 "BET FN NOS Proposal Create"
     begin
         Counter := Counter + 1;
         DialWindow.Update(1, Round(Counter / Sum * 10000, 1));
-        if not KeepInStock_LT.Get(ItemVar_PT.Code, ItemVar_PT."Item No.", Loca_PT.Code) then begin
+        if not KeepInStock_LT.Get(ItemVar_PT."Item No.", ItemVar_PT.Code, Loca_PT.Code, 0D) then begin
             Item_LT.Get(ItemVar_PT."Item No.");
             KeepInStock_LT.Init();
             KeepInStock_LT."Item No." := ItemVar_PT."Item No.";

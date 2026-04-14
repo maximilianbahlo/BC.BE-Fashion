@@ -5,11 +5,9 @@
     Permissions = tabledata "BET FN BE Warehouse Setup" = ri,
                       tabledata "BET FN Commission Setup" = ri,
                       tabledata "BET FN Control Line Co Setup" = ri,
-                      tabledata "BET FN Document Footer Setup" = ri,
                       tabledata "BET FN EDI Error Codes Setup" = ri,
                       tabledata "BET FN EDI Setup" = ri,
                       tabledata "BET FN Fashion Setup" = rmi,
-                      tabledata "BET FN IN EDI Message Setup" = ri,
                       tabledata "BET FN Intercompany Setup" = ri,
                       tabledata "BET FN Item Request Setup" = ri,
                       tabledata "BET FN Mob Storemanager Setup" = ri,
@@ -18,7 +16,6 @@
                       tabledata "BET FN Package Pre. Setup" = ri,
                       tabledata "BET FN PDM Setup" = ri,
                       tabledata "BET FN Picking Prpsl Bat Setup" = ri,
-                      tabledata "BET FN Planning Setup" = ri,
                       tabledata "BET FN Print Container Setup" = ri,
                       tabledata "BET FN Providing Setup" = ri,
                       tabledata "BET FN Quality Check Setup" = ri,
@@ -47,16 +44,12 @@
         BETFNQualityCheckSetup: Record "BET FN Quality Check Setup";
         BETFNEDISetup: Record "BET FN EDI Setup";
         BETFNEDIErrorCodesSetup: Record "BET FN EDI Error Codes Setup";
-        INEDIMessageSetup: Record "BET FN IN EDI Message Setup";
         SalesReceivablesSetup: Record "Sales & Receivables Setup";
         PurchasesPayablesSetup: Record "Purchases & Payables Setup";
         BETFNOLAPSetup: Record "BET FN OLAP Setup";
-        BETFNPlanningSetup: Record "BET FN Planning Setup";
         BETFNPackagePreSetup: Record "BET FN Package Pre. Setup";
-        BETFNControlLineCoSetup: Record "BET FN Control Line Co Setup";
         BETFNMobStoremanagerSetup: Record "BET FN Mob Storemanager Setup";
         BETFNPickingPrpslBatSetup: Record "BET FN Picking Prpsl Bat Setup";
-        BETFNDocumentFooterSetup: Record "BET FN Document Footer Setup";
         BETFNPrintContainerSetup: Record "BET FN Print Container Setup";
         BETFNNotificationUseSetup: Record "BET FN Notification Use Setup";
     begin
@@ -110,11 +103,6 @@
             BETFNEDIErrorCodesSetup.Insert();
         end;
 
-        if not INEDIMessageSetup.Get() then begin
-            INEDIMessageSetup.Init();
-            INEDIMessageSetup.Insert();
-        end;
-
         if not PurchasesPayablesSetup.Get() then begin
             PurchasesPayablesSetup.Init();
             PurchasesPayablesSetup.Insert();
@@ -135,16 +123,6 @@
             BETFNOLAPSetup.Insert();
         end;
 
-        if not BETFNPlanningSetup.Get() then begin
-            BETFNPlanningSetup.Init();
-            BETFNPlanningSetup.Insert();
-        end;
-
-        if not BETFNControlLineCoSetup.Get() then begin
-            BETFNControlLineCoSetup.Init();
-            BETFNControlLineCoSetup.Insert();
-        end;
-
         if not BETFNMobStoremanagerSetup.Get() then begin
             BETFNMobStoremanagerSetup.Init();
             BETFNMobStoremanagerSetup.Insert();
@@ -153,11 +131,6 @@
         if not BETFNPickingPrpslBatSetup.Get() then begin
             BETFNPickingPrpslBatSetup.Init();
             BETFNPickingPrpslBatSetup.Insert();
-        end;
-
-        if not BETFNDocumentFooterSetup.Get() then begin
-            BETFNDocumentFooterSetup.Init();
-            BETFNDocumentFooterSetup.Insert();
         end;
 
         if not BETFNPrintContainerSetup.Get() then begin

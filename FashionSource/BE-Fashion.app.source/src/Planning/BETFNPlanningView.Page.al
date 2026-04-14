@@ -1319,7 +1319,7 @@ page 5138653 "BET FN Planning View"
         PlanSetup_LT: Record "BET FN Planning Setup";
         PlanFunctions_LC: Codeunit "BET FN Planning Functions";
     begin
-        PlanSetup_LT.Get();
+        PlanSetup_LT.Get(0);
 
         PlanFunctions_LC.InitPlanningStatistic();
         LockFilters();  // die übergebenen Filter auf Filterebene 2 heben

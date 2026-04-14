@@ -339,6 +339,7 @@ table 5079262 "BET FN Order Correction Line"
                     Validate("Substitute Item No.", '');
             end;
         }
+#pragma warning disable PC0020
         field(42; "Substitute Item Description"; Text[100])
         {
             Caption = 'Substitute Item Description';
@@ -346,6 +347,7 @@ table 5079262 "BET FN Order Correction Line"
             ObsoleteReason = 'Replaced by field "Substitute Item Descr."';
             ObsoleteTag = '26.5';
         }
+#pragma warning restore PC0020
         field(43; "Substitute Item Descr."; Text[100])
         {
             Caption = 'Substitute Item Description';

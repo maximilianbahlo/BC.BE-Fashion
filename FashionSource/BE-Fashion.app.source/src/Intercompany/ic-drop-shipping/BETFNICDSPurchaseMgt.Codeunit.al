@@ -273,7 +273,9 @@
 
                                         repeat
                                             BETFNPurchaseCancelEntry.Init();
+#pragma warning disable PC0020
                                             BETFNPurchaseCancelEntry.TransferFields(BETFNSalesCancelEntry);
+#pragma warning restore PC0020
                                             BETFNPurchaseCancelEntry."Entry No." := 0;
                                             BETFNPurchaseCancelEntry."Document Type" := PurchaseLine."Document Type";
                                             BETFNPurchaseCancelEntry."Document No." := PurchaseLine."Document No.";
@@ -319,7 +321,7 @@
     begin
         if BETFNIntercompanySetup.Get() and BETFNIntercompanySetup."IC Drop Shipping" then
             if Location.Get(PurchaseHeader."Location Code") and Location."BET FN IC Drop Shipping" then
-                if SalesHeader.Get(PurchaseHeader."BET FN Source Subtype", PurchaseHeader."BET FN Source No") then
+                if SalesHeader.Get(Enum::"Sales Document Type".FromInteger(PurchaseHeader."BET FN Source Subtype"), PurchaseHeader."BET FN Source No") then
                     IsHandled := true;
     end;
 

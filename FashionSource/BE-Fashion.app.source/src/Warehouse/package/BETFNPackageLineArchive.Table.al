@@ -122,12 +122,10 @@ table 5079424 "BET FN Package Line Archive"
             Caption = 'Source Line No.';
             Editable = false;
         }
-        field(104; "Source Document"; Option)
+        field(104; "Source Document"; Enum "Warehouse Activity Source Document")
         {
             Caption = 'Source Document';
             Editable = false;
-            OptionCaption = ',Sales Order,,,Sales Return Order,Purchase Order,,,Purchase Return Order,,Outbound Transfer';
-            OptionMembers = ,"Sales Order",,,"Sales Return Order","Purchase Order",,,"Purchase Return Order",,"Outbound Transfer";
         }
         field(105; "Create from User"; Code[50])
         {

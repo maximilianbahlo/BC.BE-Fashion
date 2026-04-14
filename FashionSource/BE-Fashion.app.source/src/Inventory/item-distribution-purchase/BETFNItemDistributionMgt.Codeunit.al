@@ -1390,6 +1390,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                     ShopClassesAssigned_LT.SetRange("Item Category Code", Item_LT."Item Category Code");
                     if ShopClassesAssigned_LT.FindSet(false) then
                         repeat
+#pragma warning disable PC0013
                             Location_LT.Get(ShopClassesAssigned_LT."Location Code");
                             if Location_LT."BET FN Active" then begin
                                 ShopClassesAssigned_LT.TestField("Shop Class Code");
@@ -1402,6 +1403,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                                 end;
                             end;
                         until ShopClassesAssigned_LT.Next() = 0;
+#pragma warning restore PC0013
 
 
                     TEMPShopClass_LTT.Reset();
@@ -1432,6 +1434,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                         ShopClassesAssigned_LT.SetRange("Shop Class Code", TEMPShopClass_LTT.Code);
                         if ShopClassesAssigned_LT.FindSet(false) then
                             repeat
+#pragma warning disable PC0013
                                 Location_LT.Get(ShopClassesAssigned_LT."Location Code");
                                 if not Location_LT."BET FN Active" then begin
                                     if not TEMPLocation_PTT.Get(Location_LT.Code) then begin
@@ -1439,6 +1442,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                                         TEMPLocation_PTT := Location_LT;
                                         TEMPLocation_PTT.Insert();
                                     end;
+#pragma warning restore PC0013
                                 end else begin
                                     // Filiale
                                     IsHandled := false;

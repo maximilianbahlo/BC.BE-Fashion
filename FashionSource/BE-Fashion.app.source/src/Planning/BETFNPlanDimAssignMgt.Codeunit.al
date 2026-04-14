@@ -196,7 +196,7 @@ codeunit 5079354 "BET FN Plan. Dim. Assign. Mgt."
         if IsHandled then
             exit;
 
-        PlanSetup_LT.Get();
+        PlanSetup_LT.Get(0);
 
         if ShowConfirm_P then
             if not ConfirmManagement.GetResponse(ConfirmLbl, false) then

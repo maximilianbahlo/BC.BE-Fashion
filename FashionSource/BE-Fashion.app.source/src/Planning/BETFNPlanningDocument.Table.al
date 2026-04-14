@@ -34,7 +34,7 @@ table 5138642 "BET FN Planning Document"
                 NoSeries: Codeunit "No. Series";
             begin
                 if "No." <> xRec."No." then begin
-                    PlanSetup_LT.Get();
+                    PlanSetup_LT.Get(0);
                     NoSeries.TestManual(PlanSetup_LT."No. Series");
                     "No." := '';
                 end;
@@ -1515,7 +1515,7 @@ table 5138642 "BET FN Planning Document"
         NoSeriesDoesNotExistErr: Label 'No. series %1 does not exist.', Comment = '%1';
     begin
         PlanDoc_LT := Rec;
-        PlanSetup_LT.Get();
+        PlanSetup_LT.Get(0);
         if PlanSetup_LT."No. Series" = '' then
             BETFNHelpersSetup.TestSetupFields(Database::"BET FN Planning Setup", PlanSetup_LT.FieldNo("No. Series"));
 
@@ -1524,7 +1524,7 @@ table 5138642 "BET FN Planning Document"
 
         if NoSeries.LookupRelatedNoSeries(PlanSetup_LT."No. Series", OldDoc_PT."No.", PlanDoc_LT."No.")
         then begin
-            PlanSetup_LT.Get();
+            PlanSetup_LT.Get(0);
             if PlanSetup_LT."No. Series" = '' then
                 BETFNHelpersSetup.TestSetupFields(Database::"BET FN Planning Setup", PlanSetup_LT.FieldNo("No. Series"));
             Rec := PlanDoc_LT;

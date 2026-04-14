@@ -22,11 +22,13 @@ table 5079336 "BET FN Document Commission Ln"
             OptionCaption = 'Purchase,Sale';
             OptionMembers = Purchase,Sale;
         }
+#pragma warning disable PC0020
         field(2; "Document Type"; Enum "Sales Document Type")
         {
             Caption = 'Document Type';
             NotBlank = true;
         }
+#pragma warning restore PC0020
         field(3; "Document No."; Code[20])
         {
             Caption = 'Document No.';

@@ -2083,7 +2083,7 @@ report 5079401 "BET FN Sales Invoice Fashion"
 
                         if not TariffNumber_GT.Get(TempTariffNoBuffer_GTT."No.") then
                             Clear(TariffNumber_GT);
-                        if not CountryRegionOfOrigin_GT.Get(TempTariffNoBuffer_GTT.Colour) then
+                        if not CountryRegionOfOrigin_GT.Get(CopyStr(TempTariffNoBuffer_GTT.Colour, 1, MaxStrLen(CountryRegionOfOrigin_GT.Code))) then
                             Clear(CountryRegionOfOrigin_GT);
 
                         Quantity_G := TempTariffNoBuffer_GTT.Price; // damit das AutoFormat raus ist

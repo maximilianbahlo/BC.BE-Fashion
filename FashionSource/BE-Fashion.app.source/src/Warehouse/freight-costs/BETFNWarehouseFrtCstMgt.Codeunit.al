@@ -37,7 +37,7 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
                 PostedWhseAdditionalCosts_LT.Init();
                 PostedWhseAdditionalCosts_LT.TransferFields(WhseAdditionalCosts_LT);
 
-                PostedWhseAdditionalCosts_LT."Warehouse Shipment No." := WhseAdditionalCosts_LT."Warehouse Shipment No.";
+                PostedWhseAdditionalCosts_LT."Warehouse Shipment No" := WhseAdditionalCosts_LT."Warehouse Shipment No.";
                 PostedWhseAdditionalCosts_LT."Posted Warehouse Shipment No." := PostedWhseShipmentNo_P;
                 PostedWhseAdditionalCosts_LT.Insert();
 

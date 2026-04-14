@@ -164,7 +164,7 @@
             until ItemLedgEntry.Next() = 0;
     end;
 
-    local procedure LocationIsBinMandatory(LocationCode: Code[20]): Boolean
+    local procedure LocationIsBinMandatory(LocationCode: Code[10]): Boolean
     var
         Location: Record Location;
     begin

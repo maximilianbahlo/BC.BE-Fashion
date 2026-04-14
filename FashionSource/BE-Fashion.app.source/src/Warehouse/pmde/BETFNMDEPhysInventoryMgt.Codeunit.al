@@ -84,7 +84,7 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         BinNotExistingTxt: Label 'Bin %1 does not exist in location %2.', Comment = '%1 %2';
     begin
         MDEProcess_PT.TestField("Location Code");
-        if Bin_LT.Get(MDEProcess_PT."Location Code", CopyStr(Value_P, 1, 20)) then begin
+        if Bin_LT.Get(CopyStr(MDEProcess_PT."Location Code", 1, MaxStrLen(Bin_LT."Location Code")), CopyStr(Value_P, 1, MaxStrLen(Bin_LT.Code))) then begin
             WarehouseEntry_LT.Reset();
             WarehouseEntry_LT.SetCurrentKey("Bin Code", "Location Code", "Item No.");
             WarehouseEntry_LT.SetRange("Bin Code", Bin_LT.Code);
@@ -177,9 +177,15 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
     procedure PhysInvRecordingCodeIsValid(var MDEProcess_PT: Record "BET FN MDE Process"; Value_P: Text; var ErrorMessage_P: Text): Boolean
     var
         PhysInvtRecordHeader_LT: Record "Phys. Invt. Record Header";
+        RecordingNo_L: Integer;
         PhysInvNotFoundTxt: Label '%1 (%2) was not found.', Comment = '%1 %2';
     begin
-        if not PhysInvtRecordHeader_LT.Get(MDEProcess_PT."Phys. Inventory Order No.", Value_P) then begin
+        if not Evaluate(RecordingNo_L, Value_P) then begin
+            ErrorMessage_P := StrSubstNo(PhysInvNotFoundTxt, PhysInvtRecordHeader_LT.TableCaption, Value_P);
+            exit(false);
+        end;
+
+        if not PhysInvtRecordHeader_LT.Get(MDEProcess_PT."Phys. Inventory Order No.", RecordingNo_L) then begin
             ErrorMessage_P := StrSubstNo(PhysInvNotFoundTxt, PhysInvtRecordHeader_LT.TableCaption, Value_P);
             exit(false);
         end;
@@ -241,7 +247,7 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         MDEProcess2_PT.Reset();
         if MDEProcess2_PT.FindSet() then
             repeat
-                if not TempInventoryBuffer_LTT.Get(MDEProcess2_PT."Item No.", MDEProcess2_PT."Variant Code", 0, MDEProcess_PT."Location Code", MDEProcess_PT."Bin Code", MDEProcess2_PT."Lot No.", MDEProcess2_PT."Serial No.")
+                if not TempInventoryBuffer_LTT.Get(MDEProcess2_PT."Item No.", MDEProcess2_PT."Variant Code", 0, CopyStr(MDEProcess_PT."Location Code", 1, MaxStrLen(TempInventoryBuffer_LTT."Location Code")), MDEProcess_PT."Bin Code", MDEProcess2_PT."Lot No.", MDEProcess2_PT."Serial No.")
                 then begin
                     TempInventoryBuffer_LTT.Init();
                     TempInventoryBuffer_LTT."Item No." := MDEProcess2_PT."Item No.";
@@ -298,7 +304,7 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
             Clear(WhseGoodDataMgt);
             WhseGoodDataMgt.SetInventoryDataOnBin(CopyStr(MDEProcess_PT."Location Code", 1, 10), MDEProcess_PT."Bin Code", WorkDate(), Time(), BETFNHelpersGeneral.ReturnUserId());
 
-            Bin_LT.Get(MDEProcess_PT."Location Code", MDEProcess_PT."Bin Code");
+            Bin_LT.Get(CopyStr(MDEProcess_PT."Location Code", 1, MaxStrLen(Bin_LT."Location Code")), MDEProcess_PT."Bin Code");
             WhseGoodDataMgt.SetInventoryDataOnBinContent(CopyStr(MDEProcess_PT."Location Code", 1, 10), MDEProcess_PT."Bin Code", '', '', Bin_LT."BET FN Last Physical Invt Date", Bin_LT."BET FN Last Physical Invt Time", Bin_LT."BET FN Last Physical Invt User");
         end;
 
@@ -575,9 +581,9 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         MDEProcess2_PT."Unit of Measure Code" := Item_LT."Base Unit of Measure";
         MDEProcess2_PT."Location Code" := MDEProcess_PT."Location Code";
         MDEProcess2_PT."Bin Code" := MDEProcess_PT."Bin Code";
-        if Bin_LT.Get(MDEProcess_PT."Location Code", MDEProcess_PT."Bin Code") then begin
+        if Bin_LT.Get(CopyStr(MDEProcess_PT."Location Code", 1, MaxStrLen(Bin_LT."Location Code")), MDEProcess_PT."Bin Code") then begin
             MDEProcess2_PT."Zone Code" := Bin_LT."Zone Code";
-            if BinContent_LT.Get(MDEProcess_PT."Location Code", MDEProcess_PT."Bin Code", ItemNo_P, VariantCode_P, MDEProcess2_PT."Unit of Measure Code") then begin
+            if BinContent_LT.Get(CopyStr(MDEProcess_PT."Location Code", 1, MaxStrLen(BinContent_LT."Location Code")), MDEProcess_PT."Bin Code", ItemNo_P, VariantCode_P, MDEProcess2_PT."Unit of Measure Code") then begin
                 if SerialNo_P <> '' then
                     BinContent_LT.SetFilter("Serial No. Filter", SerialNo_P);
                 if LotNo_P <> '' then

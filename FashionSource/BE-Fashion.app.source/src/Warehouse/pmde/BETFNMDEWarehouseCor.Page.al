@@ -236,7 +236,7 @@ page 5407716 "BET FN MDE Warehouse Cor"
             Text_L := ItemLbl;
             TextPushButton_L := PostLbl;
             ScanState_G := ScanState_G::Item;
-            if Location_LT.Get(Rec."Location Code") and Location_LT."Bin Mandatory" then begin
+            if Location_LT.Get(CopyStr(Rec."Location Code", 1, MaxStrLen(Location_LT.Code))) and Location_LT."Bin Mandatory" then begin
                 Text_L := BinLbl;
                 ScanState_G := ScanState_G::Bin;
             end;
@@ -297,7 +297,7 @@ page 5407716 "BET FN MDE Warehouse Cor"
             Text_L := ItemLbl;
             TextPushButton_L := PostLbl;
             ScanState_G := ScanState_G::Item;
-            if Location_LT.Get(Rec."Location Code") and Location_LT."Bin Mandatory" then begin
+            if Location_LT.Get(CopyStr(Rec."Location Code", 1, MaxStrLen(Location_LT.Code))) and Location_LT."Bin Mandatory" then begin
                 Text_L := BinLbl;
                 ScanState_G := ScanState_G::Bin;
             end;
@@ -336,7 +336,7 @@ page 5407716 "BET FN MDE Warehouse Cor"
         end else begin
             Text_L := ItemLbl;
             ScanState_G := ScanState_G::Item;
-            if Location_LT.Get(Rec."Location Code") and Location_LT."Bin Mandatory" then begin
+            if Location_LT.Get(CopyStr(Rec."Location Code", 1, MaxStrLen(Location_LT.Code))) and Location_LT."Bin Mandatory" then begin
                 Text_L := BinLbl;
                 ScanState_G := ScanState_G::Bin;
             end;
@@ -374,7 +374,7 @@ page 5407716 "BET FN MDE Warehouse Cor"
             ScanState_G := ScanState_G::Location
         else begin
             ScanState_G := ScanState_G::Item;
-            if Location_LT.Get(Rec."Location Code") and Location_LT."Bin Mandatory" then
+            if Location_LT.Get(CopyStr(Rec."Location Code", 1, MaxStrLen(Location_LT.Code))) and Location_LT."Bin Mandatory" then
                 ScanState_G := ScanState_G::Bin;
         end;
 
@@ -452,7 +452,7 @@ page 5407716 "BET FN MDE Warehouse Cor"
             Text_L := ItemLbl;
             TextPushButton_L := PostLbl;
             ScanState_G := ScanState_G::Item;
-            if Location_LT.Get(MDEProcess_PT."Location Code") and Location_LT."Bin Mandatory" then begin
+            if Location_LT.Get(CopyStr(MDEProcess_PT."Location Code", 1, MaxStrLen(Location_LT.Code))) and Location_LT."Bin Mandatory" then begin
                 Text_L := BinLbl;
                 ScanState_G := ScanState_G::Bin;
             end;
@@ -528,7 +528,7 @@ page 5407716 "BET FN MDE Warehouse Cor"
     var
         Location_LT: Record Location;
     begin
-        Location_LT.Get(MDEProcess_PT."Location Code");
+        Location_LT.Get(CopyStr(MDEProcess_PT."Location Code", 1, MaxStrLen(Location_LT.Code)));
         if Location_LT."Bin Mandatory" then begin
             CurrPage.BETFNScanField.Caption(BinLbl);
             ScanState_G := ScanState_G::Bin;

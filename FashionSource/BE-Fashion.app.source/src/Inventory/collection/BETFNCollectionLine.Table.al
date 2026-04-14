@@ -56,12 +56,12 @@ table 5138709 "BET FN Collection Line"
                     case "Source Typ" of
                         0:
                             begin
-                                Divis_LT.Get("Source Code");
+                                Divis_LT.Get(CopyStr("Source Code", 1, MaxStrLen(Divis_LT.Code)));
                                 "Source Description" := Divis_LT.Description;
                             end;
                         1:
                             begin
-                                MainWareGr_LT.Get("Source Code");
+                                MainWareGr_LT.Get(CopyStr("Source Code", 1, MaxStrLen(MainWareGr_LT.Code)));
                                 "Source Description" := MainWareGr_LT.Description;
                             end;
                         2:
@@ -584,14 +584,14 @@ table 5138709 "BET FN Collection Line"
                 case CollLine_PT."Source Typ" of
                     CollLine_PT."Source Typ"::Abteilung:
                         begin
-                            Div_LT.Get(CollLine_PT."Source Code");
+                            Div_LT.Get(CopyStr(CollLine_PT."Source Code", 1, MaxStrLen(Div_LT.Code)));
                             Item_LT."BET FN Division" := Div_LT.Code;
                             Div_LT.TestField("Def. No. Series");
                             NoSeries_L := CopyStr(Div_LT."Def. No. Series", 1, MaxStrLen(NoSeries_L));
                         end;
                     CollLine_PT."Source Typ"::Haupwarengruppe:
                         begin
-                            MWG_LT.Get(CollLine_PT."Source Code");
+                            MWG_LT.Get(CopyStr(CollLine_PT."Source Code", 1, MaxStrLen(MWG_LT.Code)));
                             Item_LT."BET FN Division" := MWG_LT.Division;
                             Item_LT."BET FN Main Waregroup" := MWG_LT.Code;
                             MWG_LT.TestField("Def. No. Series");

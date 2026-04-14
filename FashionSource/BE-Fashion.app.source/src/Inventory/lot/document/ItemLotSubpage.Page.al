@@ -35,7 +35,7 @@ page 5407867 "Item Lot Subpage"
                     Editable = false;
                     Style = Strong;
                 }
-                field("Colour"; Rec.Colour)
+                field(Colour; Rec.Colour)
                 {
                     Editable = false;
                     Style = Strong;
@@ -779,5 +779,5 @@ page 5407867 "Item Lot Subpage"
         Size32Style: Text;
         VariantSet: array[32] of Code[10];
         ValueSet: array[32] of Text;
-        SizeSet: array[32] of Text[80];
+        SizeSet: array[32] of Text[10];
 }

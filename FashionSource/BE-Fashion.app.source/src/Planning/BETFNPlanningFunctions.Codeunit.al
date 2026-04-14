@@ -208,7 +208,7 @@ codeunit 5138647 "BET FN Planning Functions"
     var
         PlanStat_LT: Record "BET FN Planning Statistic";
     begin
-        if not PlanStat_LT.Get() then begin
+        if not PlanStat_LT.Get(0) then begin
             PlanStat_LT.Init();
             PlanStat_LT.Insert();
         end;
@@ -1624,7 +1624,7 @@ codeunit 5138647 "BET FN Planning Functions"
 
         if not IsHandled then begin
             // Nummer aus Nummernserie vergeben
-            BETFNPlanningSetup.Get();
+            BETFNPlanningSetup.Get(0);
             BETFNPlanningSetup.TestField("No. Series");
             BETFNPlanningDocument."No." := NoSeries.GetNextNo(BETFNPlanningSetup."No. Series", 0D, true);
             BETFNPlanningDocument."Use Global Layout" := true;

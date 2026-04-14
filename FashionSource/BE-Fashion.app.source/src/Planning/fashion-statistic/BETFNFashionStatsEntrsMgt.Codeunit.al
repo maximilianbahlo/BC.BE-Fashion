@@ -26,7 +26,7 @@ codeunit 5138632 "BET FN Fashion Stats Entrs Mgt"
         // //### echte Statistiktabelle und COMMIT:
         // CommitRange_G := 50;
 
-        // if not PlanSetup_LT.Get() then
+        // if not PlanSetup_LT.Get(0) then
         //     Error(PlanningSetupNotFoundErr);
 
         // case PlanSetup_LT."Next Update Fash. Stat. Entr." of
@@ -56,7 +56,7 @@ codeunit 5138632 "BET FN Fashion Stats Entrs Mgt"
         //     FashStatEntry_LT.DeleteAll();
 
         // PlanSetup_LT.ReadIsolation := PlanSetup_LT.ReadIsolation::UpdLock;
-        // PlanSetup_LT.Get();
+        // PlanSetup_LT.Get(0);
 
         // PlanSetup_LT."Last Value Entry in FSE" := 0;
 
@@ -72,7 +72,7 @@ codeunit 5138632 "BET FN Fashion Stats Entrs Mgt"
     procedure UpdateTableTemp()
     begin
         // PlanSetup_LT.ReadIsolation := PlanSetup_LT.ReadIsolation::UpdLock;
-        // PlanSetup_LT.Get();
+        // PlanSetup_LT.Get(0);
 
         // FashStatEntry_LT.Reset();
         // Window_G.Open('#3################################## #2###############\' +

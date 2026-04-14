@@ -81,7 +81,17 @@ table 5079269 "BET FN Warehouse Add Cst"
             OptionMembers = Manually,"From Freight Cost Calculation";
             ToolTip = 'Specifies the Source Type.';
         }
+#pragma warning disable PC0020
         field(15; Empty; Integer)
+        {
+            Caption = 'Warehouse Shipment No.';
+            Enabled = false;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#48402 Pending removal - Field Empty uses wrong data type (29.5)';
+            ObsoleteTag = '27.5';
+        }
+#pragma warning restore PC0020
+        field(16; EmptyNo; Code[20])
         {
             Caption = 'Warehouse Shipment No.';
             Enabled = false;
@@ -91,6 +101,7 @@ table 5079269 "BET FN Warehouse Add Cst"
             Caption = 'Is Freight';
             ToolTip = 'Specifies the Is Freight.';
         }
+
     }
 
     keys

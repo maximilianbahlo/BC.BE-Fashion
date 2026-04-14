@@ -426,7 +426,7 @@ codeunit 5407623 "Visual Doc. Mgt."
         PurchLine.FilterGroup(0);
 
         if VisualDocBuffer."Source Type" = Database::"Purchase Line" then begin
-            PurchHeader.Get(VisualDocBuffer."Source SubType", VisualDocBuffer."Source No.");
+            PurchHeader.Get(Enum::"Purchase Document Type".FromInteger(VisualDocBuffer."Source SubType"), VisualDocBuffer."Source No.");
             PurchLine.SetRange("Buy-from Vendor No.", PurchHeader."Buy-from Vendor No.");
         end;
 
@@ -447,7 +447,7 @@ codeunit 5407623 "Visual Doc. Mgt."
         PurchRcptLine.FilterGroup(0);
 
         if VisualDocBuffer."Source Type" = Database::"Purchase Line" then begin
-            PurchHeader.Get(VisualDocBuffer."Source SubType", VisualDocBuffer."Source No.");
+            PurchHeader.Get(Enum::"Purchase Document Type".FromInteger(VisualDocBuffer."Source SubType"), VisualDocBuffer."Source No.");
             PurchRcptLine.SetRange("Buy-from Vendor No.", PurchHeader."Buy-from Vendor No.");
         end;
 
@@ -468,7 +468,7 @@ codeunit 5407623 "Visual Doc. Mgt."
         PurchInvoiceLine.FilterGroup(0);
 
         if VisualDocBuffer."Source Type" = Database::"Purchase Line" then begin
-            PurchHeader.Get(VisualDocBuffer."Source SubType", VisualDocBuffer."Source No.");
+            PurchHeader.Get(Enum::"Purchase Document Type".FromInteger(VisualDocBuffer."Source SubType"), VisualDocBuffer."Source No.");
             PurchInvoiceLine.SetRange("Buy-from Vendor No.", PurchHeader."Buy-from Vendor No.");
         end;
 
@@ -490,7 +490,7 @@ codeunit 5407623 "Visual Doc. Mgt."
         SalesLine.FilterGroup(0);
 
         if VisualDocBuffer."Source Type" = Database::"Sales Line" then begin
-            SalesHeader.Get(VisualDocBuffer."Source SubType", VisualDocBuffer."Source No.");
+            SalesHeader.Get(Enum::"Sales Document Type".FromInteger(VisualDocBuffer."Source SubType"), VisualDocBuffer."Source No.");
             SalesLine.SetRange("Sell-to Customer No.", SalesHeader."Sell-to Customer No.");
         end;
 
@@ -511,7 +511,7 @@ codeunit 5407623 "Visual Doc. Mgt."
         SalesShipmentLine.FilterGroup(0);
 
         if VisualDocBuffer."Source Type" = Database::"Sales Line" then begin
-            SalesHeader.Get(VisualDocBuffer."Source SubType", VisualDocBuffer."Source No.");
+            SalesHeader.Get(Enum::"Sales Document Type".FromInteger(VisualDocBuffer."Source SubType"), VisualDocBuffer."Source No.");
             SalesShipmentLine.SetRange("Sell-to Customer No.", SalesHeader."Sell-to Customer No.");
         end;
 
@@ -532,7 +532,7 @@ codeunit 5407623 "Visual Doc. Mgt."
         SalesInvoiceLine.FilterGroup(0);
 
         if VisualDocBuffer."Source Type" = Database::"Sales Line" then begin
-            SalesHeader.Get(VisualDocBuffer."Source SubType", VisualDocBuffer."Source No.");
+            SalesHeader.Get(Enum::"Sales Document Type".FromInteger(VisualDocBuffer."Source SubType"), VisualDocBuffer."Source No.");
             SalesInvoiceLine.SetRange("Sell-to Customer No.", SalesHeader."Sell-to Customer No.");
         end;
 

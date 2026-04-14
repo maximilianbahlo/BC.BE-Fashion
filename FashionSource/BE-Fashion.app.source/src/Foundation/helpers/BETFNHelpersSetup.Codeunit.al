@@ -1079,7 +1079,7 @@ codeunit 5079260 "BET FN Helpers - Setup"
     var
         NoSetupFoundErr: Label 'No setup found for Planning. Please open Page "Planning Setup" to configure Planning.';
     begin
-        if not BETFNPlanningSetup.Get() then
+        if not BETFNPlanningSetup.FindFirst() then
             Error(NoSetupFoundErr);
     end;
 

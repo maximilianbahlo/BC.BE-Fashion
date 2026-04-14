@@ -56,7 +56,9 @@ table 5079475 "BET FN IN INVOIC Header"
             Caption = 'Document created';
             ToolTip = 'Specifies if the Document has been created.';
         }
+#pragma warning disable PC0020
         field(7; "Document Type"; Enum "Sales Document Type")
+#pragma warning restore PC0020
         {
             Caption = 'Document Type';
             ToolTip = 'Specifies the Document Type.';

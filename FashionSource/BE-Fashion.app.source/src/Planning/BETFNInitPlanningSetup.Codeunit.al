@@ -166,7 +166,7 @@ codeunit 5079353 "BET FN Init Planning Setup"
         PlanEntry_LT: Record "BET FN Planning Entry (DWH)";
         PlanningSetup_LT: Record "BET FN Planning Setup";
     begin
-        if PlanningSetup_LT.Get() then
+        if PlanningSetup_LT.Get(0) then
             exit;
 
         PlanningSetup_LT.Init();

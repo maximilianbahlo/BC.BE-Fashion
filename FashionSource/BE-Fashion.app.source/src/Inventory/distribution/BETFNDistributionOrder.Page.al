@@ -116,7 +116,7 @@ page 5079293 "BET FN Distribution Order"
                         if DistributionLine_LT.Find('-') then
                             repeat
                                 if (DistributionLine_LT."Order No." <> '') and
-                                   Salesheader_LT.Get(Rec."Document Type"::Order, DistributionLine_LT."Order No.")
+                                   Salesheader_LT.Get(Salesheader_LT."Document Type"::Order, DistributionLine_LT."Order No.")
                                 then
                                     Salesheader_LT.Mark(true);
                             until DistributionLine_LT.Next() = 0;

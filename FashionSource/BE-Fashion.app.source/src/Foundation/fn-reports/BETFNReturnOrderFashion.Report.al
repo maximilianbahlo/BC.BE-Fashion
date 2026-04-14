@@ -1072,7 +1072,7 @@ report 5079321 "BET FN Return Order Fashion"
                             else
                                 TempPrintMatrixContainerEntry_GTT.Next();
 
-                            TempPurchLine.Get(TempPrintMatrixContainerEntry_GTT."Document Type",
+                            TempPurchLine.Get(Enum::"Purchase Document Type"::"Return Order",
                               TempPrintMatrixContainerEntry_GTT."Document No.", TempPrintMatrixContainerEntry_GTT."Document Line No.");
                         end;
 

@@ -174,7 +174,6 @@ page 5594121 "BET FN Restacking Qty. Stat."
         Loc1_L: Code[10];
         Loc2_L: Code[10];
         ItemNo: Code[20];
-        Col_L: Code[56];
         Cod_L: array[4] of Code[80];
         Inv_L: array[4] of Decimal;
         TransQty_L: Decimal;
@@ -196,8 +195,6 @@ page 5594121 "BET FN Restacking Qty. Stat."
             ItemNo := InQty_PT."Item No. 2"
         else
             ItemNo := InQty_PT."Item No.";
-
-        Col_L := ItemNo + ' ' + InQty_PT.Colour;
 
         // Beschreibungen erstellen
         InQty_PT.CalcFields("From-Location Name", "To-Location Name", "Item Description", "Colour Description");
@@ -321,8 +318,8 @@ page 5594121 "BET FN Restacking Qty. Stat."
         end;
 
         // Zeilen schreiben
-        InsEntryEx(Rec.Grouping::"Item Size", InQty_PT, Cod_L[4], Des_L[4], Loc1_L, Loc2_L, Col_L, Inv_L[4], TransQty_L, FromLoc_P, InQty_PT."Size Run", InQty_PT.Size);
-        InsEntryEx(Rec.Grouping::"Item Colour", InQty_PT, Cod_L[3], Des_L[3], Loc1_L, Loc2_L, Col_L, Inv_L[3], TransQty_L, FromLoc_P, '', '');
+        InsEntryEx(Rec.Grouping::"Item Size", InQty_PT, Cod_L[4], Des_L[4], Loc1_L, Loc2_L, InQty_PT.Colour, Inv_L[4], TransQty_L, FromLoc_P, InQty_PT."Size Run", InQty_PT.Size);
+        InsEntryEx(Rec.Grouping::"Item Colour", InQty_PT, Cod_L[3], Des_L[3], Loc1_L, Loc2_L, InQty_PT.Colour, Inv_L[3], TransQty_L, FromLoc_P, '', '');
         InsEntryEx(Rec.Grouping::"Location 2", InQty_PT, Cod_L[2], Des_L[2], Loc1_L, Loc2_L, '', Inv_L[2], TransQty_L, FromLoc_P, '', '');
         InsEntryEx(Rec.Grouping::"Location 1", InQty_PT, Cod_L[1], Des_L[1], Loc1_L, '', '', Inv_L[1], TransQty_L, FromLoc_P, '', '');
     end;
@@ -332,7 +329,7 @@ page 5594121 "BET FN Restacking Qty. Stat."
                                                Description_P: Text;
                                                Loc1_P: Code[10];
                                                Loc2_P: Code[10];
-                                               Col_P: Code[56];
+                                               Col_P: Code[35];
                                                Inv_P: Decimal;
                                                TransQty_P: Decimal;
                                                FromLoc_P: Boolean;
@@ -347,7 +344,7 @@ page 5594121 "BET FN Restacking Qty. Stat."
             Rec."Document No." := InQty_PT."Document No.";
             Rec."Location Code 1" := Loc1_P;
             Rec."Location Code 2" := Loc2_P;
-            Rec."Item Colour" := CopyStr(Col_P, 0, MaxStrLen(Rec."Item Colour"));
+            Rec."Item Colour" := Col_P;
             Rec.Code := CopyStr(Code_P, 0, MaxStrLen(Rec.Code));
             Rec.Description := CopyStr(Description_P, 0, MaxStrLen(Rec.Description));
             Rec."From-Location Code" := InQty_PT."From-Location Code";

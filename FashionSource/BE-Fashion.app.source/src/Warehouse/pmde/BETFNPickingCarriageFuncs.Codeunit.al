@@ -47,9 +47,18 @@ codeunit 5407674 "BET FN Picking Carriage Funcs"
     /// <summary>
     /// CheckDocumentIsOpen.
     /// </summary>
-    /// <param name="DocumentNo_P">Code[10].</param>
+    /// <param name="DocumentNo_P">Code[20].</param>
     /// <returns>Return value of type Boolean.</returns>
+    [Obsolete('#48402 Pending removal - DocumentNo_P has wrong length (29.5)', '27.5')]
     procedure CheckDocumentIsOpen(DocumentNo_P: Code[20]): Boolean
+    var
+        PickingCarriageHeader_LT: Record "BET FN Picking Carriage Header";
+    begin
+        PickingCarriageHeader_LT.Get(DocumentNo_P);
+        exit(PickingCarriageHeader_LT.Status = PickingCarriageHeader_LT.Status::Open);
+    end;
+
+    procedure CheckDocIsOpen(DocumentNo_P: Code[10]): Boolean
     var
         PickingCarriageHeader_LT: Record "BET FN Picking Carriage Header";
     begin
@@ -92,7 +101,7 @@ codeunit 5407674 "BET FN Picking Carriage Funcs"
     var
         CantDeleteLineErr: Label 'Line cannot be deleted, because the documents status is not open!';
     begin
-        if not CheckDocumentIsOpen(PickingCarriageLine_PT."Document No.") then begin
+        if not CheckDocIsOpen(PickingCarriageLine_PT."Document No.") then begin
             if WithError_P then
                 Error(CantDeleteLineErr);
             exit(false);

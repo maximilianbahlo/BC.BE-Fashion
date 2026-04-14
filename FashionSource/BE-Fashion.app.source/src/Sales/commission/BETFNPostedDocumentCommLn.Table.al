@@ -21,12 +21,14 @@ table 5079338 "BET FN Posted Document Comm Ln"
             OptionCaption = 'Purchase,Sale';
             OptionMembers = Purchase,Sale;
         }
+#pragma warning disable PC0020
         field(2; "Source Document Type"; Enum "BET FN Doc Com Line Doc Typ")
         {
             Caption = 'Document Type';
             NotBlank = true;
             ToolTip = 'Specifies the Source Document Type.';
         }
+#pragma warning restore PC0020
         field(3; "Source Document No."; Code[20])
         {
             Caption = 'Document No.';
@@ -71,7 +73,8 @@ table 5079338 "BET FN Posted Document Comm Ln"
             Caption = 'Posted Document Line No.';
             ToolTip = 'Specifies the Posted Document Line No.';
         }
-        field(14; "Commission Code"; Code[10])
+#pragma warning disable AS0086
+        field(14; "Commission Code"; Code[20])
         {
             Caption = 'Commission Code';
             TableRelation = "BET FN Commission";
@@ -80,6 +83,7 @@ table 5079338 "BET FN Posted Document Comm Ln"
             ObsoleteReason = '#35780 - Field Removed - Use Commission Code 20 instead';
             ObsoleteTag = '26.2';
         }
+#pragma warning disable AS0086
         field(15; "Commission %"; Decimal)
         {
             Caption = 'Commission %';
@@ -95,7 +99,8 @@ table 5079338 "BET FN Posted Document Comm Ln"
             Caption = 'Original Commission %';
             ToolTip = 'Specifies the Original Commission.';
         }
-        field(18; "Original Commission Code"; Code[10])
+#pragma warning disable AS0086
+        field(18; "Original Commission Code"; Code[20])
         {
             Caption = 'Original Commission Code';
             TableRelation = "BET FN Commission";
@@ -104,6 +109,7 @@ table 5079338 "BET FN Posted Document Comm Ln"
             ObsoleteReason = '#35780 - Field Removed - Use Original Commission Code 20 instead';
             ObsoleteTag = '26.2';
         }
+#pragma warning restore AS0086
         field(20; "Commission From Posted Invoice"; Boolean)
         {
             Caption = 'Commission From Posted Invoice';

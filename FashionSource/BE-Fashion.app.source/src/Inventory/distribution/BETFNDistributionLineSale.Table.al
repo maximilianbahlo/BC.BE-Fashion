@@ -103,7 +103,7 @@ table 5079292 "BET FN Distribution Line Sale"
                 DistribLineLoc.SetRange("Line Type", DistribLineLoc."Line Type"::Lot);
                 DistribLineLoc.SetRange("Attached to", "Attached to");
                 if DistribLineLoc.FindFirst() and (DistribLineLoc."Packing Units" = 0) then begin
-                    DistribHeaderLoc.Get("Allocation Type", "Distribution No.");
+                    DistribHeaderLoc.Get("Distribution No.");
                     CalculateLotQty(DistribHeaderLoc);
                 end;
 
@@ -111,7 +111,7 @@ table 5079292 "BET FN Distribution Line Sale"
                 if "Line Type" = "Line Type"::Branch then begin
                     xDistribLine_GT := xRec;
                     CalculateBranchLineLotQty(Rec, true);
-                    DistribHeaderLoc.Get("Allocation Type", "Distribution No.");
+                    DistribHeaderLoc.Get("Distribution No.");
                     CalculateRestLine(xDistribLine_GT, NewDistribLine_GT);
                 end;
             end;

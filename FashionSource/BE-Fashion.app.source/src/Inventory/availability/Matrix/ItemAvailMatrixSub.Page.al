@@ -619,7 +619,7 @@ page 5407815 "Item Avail Matrix Sub"
                     CurrentNoOfColumnsDictionary.Add(TempBETFNAvailability_Items."Entry No.", CurrentNoOfColumns);
 
                 for i := 1 to CurrentNoOfColumns do begin
-                    TempItemVariant.Get(TempBETFNAvailability_Items."Item No.", VariantSet[i]);
+                    TempItemVariant.Get(TempBETFNAvailability_Items."Item No.", CopyStr(VariantSet[i], 1, MaxStrLen(TempItemVariant.Code)));
 
                     TempItemVariantMatrix.Init();
                     TempItemVariantMatrix := TempItemVariant;

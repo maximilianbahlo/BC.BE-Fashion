@@ -95,7 +95,7 @@
         IsVisible: Boolean;
         TranslatedValuesVisible: Boolean;
         CategoryAttrCode: Code[20];
-        ContextValue: Code[20];
+        ContextValue: Code[10];
         LocationAttrCode: Code[20];
         ContextType: Option None,Location,Category;
 
@@ -124,7 +124,7 @@
     local procedure SetContext(NewType: Option; NewValue: Code[20])
     begin
         ContextType := NewType;
-        ContextValue := NewValue;
+        ContextValue := CopyStr(NewValue, 1, MaxStrLen(ContextValue));
         IsLocation := ContextType = ContextType::Location;
     end;
 }

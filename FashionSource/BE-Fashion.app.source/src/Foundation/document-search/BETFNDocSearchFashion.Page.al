@@ -496,7 +496,7 @@ page 5581097 "BET FN Doc. Search Fashion"
             Database::"Sales Header":
                 begin
                     SalesHeader_LT.Reset();
-                    if SalesHeader_LT.Get(DocumentSearch_PT."Source Subtype", DocumentSearch_PT."Source No.") then begin
+                    if SalesHeader_LT.Get(Enum::"Sales Document Type".FromInteger(DocumentSearch_PT."Source Subtype"), DocumentSearch_PT."Source No.") then begin
                         SalesHeader_LT.SetRecFilter();
                         case SalesHeader_LT."Document Type" of
                             SalesHeader_LT."Document Type"::Order:
@@ -513,7 +513,7 @@ page 5581097 "BET FN Doc. Search Fashion"
             Database::"Purchase Header":
                 begin
                     PurchHeader_LT.Reset();
-                    if PurchHeader_LT.Get(DocumentSearch_PT."Source Subtype", DocumentSearch_PT."Source No.") then begin
+                    if PurchHeader_LT.Get(Enum::"Purchase Document Type".FromInteger(DocumentSearch_PT."Source Subtype"), DocumentSearch_PT."Source No.") then begin
                         PurchHeader_LT.SetRecFilter();
                         case PurchHeader_LT."Document Type" of
                             PurchHeader_LT."Document Type"::Order:

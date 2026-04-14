@@ -142,7 +142,7 @@ table 5138637 "BET FN Planning Setup"
                 Object_LT: Record AllObjWithCaption;
                 IndexTableNotFoundErr: Label 'Index Table not found.';
             begin
-                if not Object_LT.Get(Object_LT."Object Type"::Table, '', "Export Table No.") then
+                if not Object_LT.Get(Object_LT."Object Type"::Table, "Export Table No.") then
                     Error(IndexTableNotFoundErr);
             end;
         }

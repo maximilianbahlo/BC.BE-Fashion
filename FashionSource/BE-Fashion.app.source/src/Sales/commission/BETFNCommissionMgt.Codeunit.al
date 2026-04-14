@@ -273,7 +273,9 @@ codeunit 5079326 "BET FN Commission Mgt"
         PostedDocCommissionLine_LT: Record "BET FN Posted Document Comm Ln";
     begin
         PostedDocCommissionLine_LT.Init();
+#pragma warning disable PC0020
         PostedDocCommissionLine_LT.TransferFields(DocumentCommissionLine_PT);
+#pragma warning restore PC0020
         PostedDocCommissionLine_LT."Posted Document No." := DocNo_P;
         PostedDocCommissionLine_LT."Posted Document Line No." := LineNo_P;
         PostedDocCommissionLine_LT.Insert();
@@ -777,7 +779,9 @@ codeunit 5079326 "BET FN Commission Mgt"
         if DocumentCommissionLine_LT.FindSet() then
             repeat
                 DocCommissionLineArchiv_LT.Init();
+#pragma warning disable PC0020
                 DocCommissionLineArchiv_LT.TransferFields(DocumentCommissionLine_LT);
+#pragma warning restore PC0020
                 DocCommissionLineArchiv_LT."Version No." := SalesHeaderArchive_PT."Version No.";
                 DocCommissionLineArchiv_LT."Doc. No. Occurrence" := SalesHeader_PT."Doc. No. Occurrence";
                 DocCommissionLineArchiv_LT.Insert();
@@ -909,7 +913,9 @@ codeunit 5079326 "BET FN Commission Mgt"
         if PostedDocCommissionLine_LT.FindSet() then
             repeat
                 NEWDocCommissionLine_LT.Init();
+#pragma warning disable PC0020
                 NEWDocCommissionLine_LT.TransferFields(PostedDocCommissionLine_LT);
+#pragma warning restore PC0020
                 NEWDocCommissionLine_LT."Document Type" := ToSalesLine_PT."Document Type";
                 NEWDocCommissionLine_LT."Document No." := ToSalesLine_PT."Document No.";
                 NEWDocCommissionLine_LT."Document Line No." := ToSalesLine_PT."Line No.";
@@ -1128,7 +1134,9 @@ codeunit 5079326 "BET FN Commission Mgt"
         if DocumentCommissionLine_LT.FindSet() then
             repeat
                 DocCommissionLineArchiv_LT.Init();
+#pragma warning disable PC0020
                 DocCommissionLineArchiv_LT.TransferFields(DocumentCommissionLine_LT);
+#pragma warning restore PC0020
                 DocCommissionLineArchiv_LT."Version No." := PurchHeaderArchive_PT."Version No.";
                 DocCommissionLineArchiv_LT."Doc. No. Occurrence" := PurchHeader_PT."Doc. No. Occurrence";
                 DocCommissionLineArchiv_LT.Insert();
@@ -1224,7 +1232,9 @@ codeunit 5079326 "BET FN Commission Mgt"
         if PostedDocCommissionLine_LT.FindSet() then
             repeat
                 NEWDocCommissionLine_LT.Init();
+#pragma warning disable PC0020
                 NEWDocCommissionLine_LT.TransferFields(PostedDocCommissionLine_LT);
+#pragma warning restore PC0020
                 NEWDocCommissionLine_LT."Document Type" := ToPurchaseLine_PT."Document Type";
                 NEWDocCommissionLine_LT."Document No." := ToPurchaseLine_PT."Document No.";
                 NEWDocCommissionLine_LT."Document Line No." := ToPurchaseLine_PT."Line No.";

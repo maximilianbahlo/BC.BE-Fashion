@@ -160,7 +160,7 @@ codeunit 5232700 "Default Lot Helper"
     /// <param name="ValueSet"></param>
     internal procedure CalculateDefaultLotMatrixValues(DefaultLotLine: Record "Default Lot Line";
                                                        var BETFNSizesAssigned: Record "BET FN Sizes Assigned";
-                                                       var SizeSet: array[32] of Text[80];
+                                                       var SizeSet: array[32] of Text[10];
                                                        var ValueSet: array[32] of Text)
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -200,7 +200,7 @@ codeunit 5232700 "Default Lot Helper"
     /// <param name="SizeSet"></param>
     internal procedure CreateSizeArray(DefaultLotLine: Record "Default Lot Line";
                                        var BETFNSizesAssigned: Record "BET FN Sizes Assigned";
-                                       var SizeSet: array[32] of Text[80])
+                                       var SizeSet: array[32] of Text[10])
     var
         i: Integer;
     begin
@@ -363,7 +363,7 @@ codeunit 5232700 "Default Lot Helper"
     internal procedure GenerateSizeCaptionsForSizeRun(StepType: Enum "Matrix Page Step Type";
                                                       var BETFNSizesAssigned: Record "BET FN Sizes Assigned";
                                                       var Records: array[32] of Record "BET FN Sizes Assigned";
-                                                      var CaptionSet: array[32] of Text[80];
+                                                      var CaptionSet: array[32] of Text[10];
                                                       var PKFirstRecInCurrSet: Text;
                                                       var CaptionRange: Text;
                                                       var CurrentNoOfColumns: Integer)

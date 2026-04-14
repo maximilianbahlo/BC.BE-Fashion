@@ -2038,7 +2038,7 @@ page 5079307 "BET FN Whole Sale Availability"
         ItemNoFilter := DelChr(ItemNoFilter, '=', Format(Apostrophe_L));
 
         if ItemNoFilter <> '' then begin
-            Item_LT.Get(ItemNoFilter);
+            Item_LT.Get(CopyStr(ItemNoFilter, 1, 20)); //TODO: Check functionality if filter steing exceeds 20
             ItemNo2Filter := Item_LT."No. 2";
         end;
         if (ItemColour_G <> '') and (ItemNoFilter <> '') then

@@ -843,7 +843,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
         if not RegisteredWhseActivityHdr.IsEmpty() then
             exit;
 
-        PickingCarriageHeader_LT.Get(WarehouseActivityHeader_PT."BET FN Picking Carriage No");
+        PickingCarriageHeader_LT.Get(CopyStr(WarehouseActivityHeader_PT."BET FN Picking Carriage No", 1, MaxStrLen(PickingCarriageHeader_LT."No.")));
         if PickingCarriageHeader_LT.Status <> PickingCarriageHeader_LT.Status::Open then begin
 
             //manuelles löschen

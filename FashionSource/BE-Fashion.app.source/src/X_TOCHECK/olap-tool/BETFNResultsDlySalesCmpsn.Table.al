@@ -25,6 +25,9 @@ table 5407659 "BET FN Results Dly Sales Cmpsn"
         field(3; "Location Code"; Code[20])
         {
             Caption = 'Location Code';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#48489. Pending removal - Location Code has to be Code 10 (29.5)';
+            ObsoleteTag = '27.5';
         }
         field(4; "Date CY"; Date)
         {
@@ -45,6 +48,10 @@ table 5407659 "BET FN Results Dly Sales Cmpsn"
         field(13; "Sales Gross Profit PY"; Decimal)
         {
             Caption = 'Sales Gross Profit PY';
+        }
+        field(14; "Loc. Code"; Code[10])
+        {
+            Caption = 'Location Code';
         }
     }
 

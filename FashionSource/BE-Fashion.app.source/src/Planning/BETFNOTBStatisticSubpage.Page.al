@@ -242,8 +242,8 @@ page 5138635 "BET FN OTB Statistic Subpage"
         ThisOrderPurchaseAttention_G: Boolean;
         ThisOrderQuantityAttention_G: Boolean;
         ThisOrderSaleAttention_G: Boolean;
-        LevelCaption_G: array[10] of Text[30];
-        LevelText_G: array[10] of Text[30];
+        LevelCaption_G: array[10] of Text[20];
+        LevelText_G: array[10] of Text[20];
         FilterText_G: array[10] of Text[250];
 
     /// <summary>
@@ -317,7 +317,7 @@ page 5138635 "BET FN OTB Statistic Subpage"
     begin
         case TableNo_P of
             Database::Location:        // ### Filiale
-                if Location_LT.Get(Code_P) then
+                if Location_LT.Get(CopyStr(Code_P, 1, MaxStrLen(Location_LT.Code))) then
                     Page.RunModal(0, Location_LT);
             Database::Vendor:        // ### Lieferant
                 if Vendor_LT.Get(Code_P) then
@@ -326,13 +326,13 @@ page 5138635 "BET FN OTB Statistic Subpage"
                 if ItemCat_LT.Get(Code_P) then
                     Page.RunModal(0, ItemCat_LT);
             Database::"BET FN Division":   // ### Abteilung
-                if Division_LT.Get(Code_P) then
+                if Division_LT.Get(CopyStr(Code_P, 1, MaxStrLen(Division_LT.Code))) then
                     Page.RunModal(0, Division_LT);
             Database::"BET FN Brand":   // ### Marke
-                if Brand_LT.Get(Code_P) then
+                if Brand_LT.Get(CopyStr(Code_P, 1, MaxStrLen(Brand_LT.Code))) then
                     Page.RunModal(0, Brand_LT);
             Database::"BET FN Main Waregroup":   // ### HWG
-                if MainWG_LT.Get(Code_P) then
+                if MainWG_LT.Get(CopyStr(Code_P, 1, MaxStrLen(MainWG_LT.Code))) then
                     Page.RunModal(0, MainWG_LT);
         end;
     end;

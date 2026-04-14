@@ -256,7 +256,7 @@ page 5138644 "BET FN Planning Document Lvls"
         PlanView_LT.Reset();
         PlanView_LT.SetRange("Planning Document No.", Rec.GetFilter("Planning Document No."));
 
-        PlanSetup_GT.Get();
+        PlanSetup_GT.Get(0);
     end;
 
     var

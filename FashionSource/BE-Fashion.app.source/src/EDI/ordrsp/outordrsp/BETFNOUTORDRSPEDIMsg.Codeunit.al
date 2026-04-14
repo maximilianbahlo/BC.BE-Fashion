@@ -122,7 +122,9 @@
 
         // Errichtung Beleg für VK-Auftrag....
         // nur wenn dieser in Status "Freigegeben" ist, wird auch OUT ORDRSP Beleg erstellt....
+#pragma warning disable PC0013
         if SalesHeader.Get(BETFNEDIExportHandler."Source Subtype", BETFNEDIExportHandler."Source No.") then begin
+#pragma warning restore PC0013
             if BETFNOUTORDRSPMgt.CheckEDIInfoInSalesOrder(BETFNEDIExportHandler, SalesHeader) then begin
                 BETFNOUTORDRSPMgt.CreateORDRSPFromSalesOrder(SalesHeader, BETFNEDIExportHandler);
                 EDIExportMgt.UpdateStatusEdiExportHandlerEx(BETFNEDIExportHandler."Entry No.", BETFNEDIExportHandler.Status::Export);

@@ -189,7 +189,7 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         case PlanLevel_PT."Index Table No." of
             Database::Location:
                 // nur aktive Filialen und kein Zentrallager  
-                if Location_LT.Get(Index_P) then
+                if Location_LT.Get(CopyStr(Index_P, 1, MaxStrLen(Location_LT."Code"))) then
                     if (not Location_LT."BET FN Active") or (Location_LT."BET FN Main Warehouse") or (not Location_LT."BET FN Shop") then
                         IndexOK_P := false;
         end;
@@ -1301,7 +1301,7 @@ codeunit 5138633 "BET FN Planning Document Mgt"
 
         Evaluate(VertLevel_L, PlanView_RT.GetFilter("Planning Document Level"));
 
-        PlanStat_LT.Get();
+        PlanStat_LT.Get(0);
 
         //### Aktualisierung der View-Planwerte ("To Update (Plan)")
         PlanView1_LT.Reset();
@@ -1953,7 +1953,7 @@ codeunit 5138633 "BET FN Planning Document Mgt"
             end;
 
             //### Planungsebenen für Cube und Views ermitteln
-            PlanSetup_LT.Get();
+            PlanSetup_LT.Get(0);
 
             PlanDocLevelBuffer_LT.Reset();
             PlanDocLevelBuffer_LT.SetRange("Planning Document No.", PlanDoc_PT."No.");
@@ -2110,7 +2110,7 @@ codeunit 5138633 "BET FN Planning Document Mgt"
 
             CheckPlanDocCreated(PlanDoc_PT, true);
 
-            PlanSetup_LT.Get();
+            PlanSetup_LT.Get(0);
             // Prüfung auf nicht gespeicherte Daten 
             if PlanSetup_LT."Check For Unsaved Lines" then
                 PlanFunctions_LC.PlanView_CheckForUnsavedLines(PlanDoc_PT);
@@ -2239,7 +2239,7 @@ codeunit 5138633 "BET FN Planning Document Mgt"
 
 
         //### Nummer aus Nummernserie vergeben
-        PlanSetup_LT.Get();
+        PlanSetup_LT.Get(0);
         if PlanSetup_LT."No. Series" = '' then
             BETFNHelpersSetup.TestSetupFields(Database::"BET FN Planning Setup", PlanSetup_LT.FieldNo("No. Series"));
         PlanDocNoNew_L := NoSeries.GetNextNo(PlanSetup_LT."No. Series", WorkDate(), true);
@@ -2395,7 +2395,7 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
         PlanSetup_LT: Record "BET FN Planning Setup";
     begin
-        PlanSetup_LT.Get();
+        PlanSetup_LT.Get(0);
 
         PlanDocLevel_LT.Reset();
         PlanDocLevel_LT.SetRange("Planning Document No.", DocNo_P);

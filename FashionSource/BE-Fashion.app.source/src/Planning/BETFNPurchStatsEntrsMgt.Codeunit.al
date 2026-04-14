@@ -32,7 +32,7 @@ codeunit 5138640 "BET FN Purch Stats Entrs Mgt"
 
         // Window_L.Open(Text001_L);
 
-        // PlanSetup_LT.Get();
+        // PlanSetup_LT.Get(0);
 
         // //### Abfrage über ODBC-Verbindung
 

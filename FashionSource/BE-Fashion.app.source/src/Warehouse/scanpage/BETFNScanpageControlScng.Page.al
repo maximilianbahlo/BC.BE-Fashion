@@ -1448,7 +1448,7 @@ page 5407509 "BET FN Scanpage Control Scng"
                         this.ClearValues(2);
                         exit;
                     end;
-                    if not this.GetSize(ItemReferenceGTIN2."BET FN Size") then begin
+                    if not this.CheckGetSize(ItemReferenceGTIN2."BET FN Size") then begin
                         this.ClearValues(2);
                         exit;
                     end;
@@ -1486,7 +1486,7 @@ page 5407509 "BET FN Scanpage Control Scng"
                             this.ClearValues(2);
                             exit;
                         end;
-                        if not this.GetSize(IdentificationCard.Size) then begin
+                        if not this.CheckGetSize(IdentificationCard.Size) then begin
                             this.ClearValues(2);
                             exit;
                         end;
@@ -1528,7 +1528,7 @@ page 5407509 "BET FN Scanpage Control Scng"
                             this.ClearValues(2);
                             exit;
                         end;
-                        if not this.GetSize(ItemVariant."BET FN Size") then begin
+                        if not this.CheckGetSize(ItemVariant."BET FN Size") then begin
                             this.ClearValues(2);
                             exit;
                         end;
@@ -1658,7 +1658,20 @@ page 5407509 "BET FN Scanpage Control Scng"
     /// </summary>
     /// <param name="Size_P">Code[20].</param>
     /// <returns>Return value of type Boolean.</returns>
+    [Obsolete('#48402 Pending removal - Size_P has false length (29.5)', '27.5')]
     procedure GetSize(Size_P: Code[20]): Boolean
+    var
+        SizeNotFoundTxt: Label 'Size %1 not found', Comment = '%1';
+    begin
+        if not this.Size_GT.Get(Size_P) then begin
+            this.SetError(StrSubstNo(SizeNotFoundTxt, Size_P));
+            this.ClearValues(2);
+            exit(false);
+        end else
+            exit(true);
+    end;
+
+    procedure CheckGetSize(Size_P: Code[10]): Boolean
     var
         SizeNotFoundTxt: Label 'Size %1 not found', Comment = '%1';
     begin

@@ -107,13 +107,13 @@ codeunit 5407666 "BET FN MDE General Mgt"
 
         // Lagerort
         if StrLen(Value) <= MaxStrLen(WarehouseEmployee."Location Code") then
-            if WarehouseEmployee.Get(UserId(), Value) then
+            if WarehouseEmployee.Get(UserId(), CopyStr(Value, 1, MaxStrLen(WarehouseEmployee."Location Code"))) then
                 exit(Enum::"BET FN MDE Scanned Value"::Location);
 
         // 8 - Kommissionierwagen
         if (StrLen(Value) <= MaxStrLen(BETFNPickingCarriageHeader."No.")) then begin
             Clear(BETFNPickingCarriageHeader);
-            if BETFNPickingCarriageHeader.Get(Value) then
+            if BETFNPickingCarriageHeader.Get(CopyStr(Value, 1, MaxStrLen(BETFNPickingCarriageHeader."No."))) then
                 exit(Enum::"BET FN MDE Scanned Value"::"Picking Trolley");
         end;
 
@@ -138,11 +138,11 @@ codeunit 5407666 "BET FN MDE General Mgt"
             exit(Enum::"BET FN MDE Scanned Value"::Quantity);
 
         if (StrLen(Value) <= MaxStrLen(BETFNPackageHeader."No.")) then
-            if BETFNPackageHeader.Get(Value) then
+            if BETFNPackageHeader.Get(CopyStr(Value, 1, MaxStrLen(BETFNPackageHeader."No."))) then
                 exit(Enum::"BET FN MDE Scanned Value"::Package);
 
         if (StrLen(Value) <= MaxStrLen(WarehouseReceiptHeader."No.")) then
-            if WarehouseReceiptHeader.Get(Value) then
+            if WarehouseReceiptHeader.Get(CopyStr(Value, 1, MaxStrLen(WarehouseReceiptHeader."No."))) then
                 exit(Enum::"BET FN MDE Scanned Value"::"Whse. Receipt");
 
         // kein richtiger Code
@@ -1239,9 +1239,9 @@ codeunit 5407666 "BET FN MDE General Mgt"
         TempBETFNMDEProcess.TestField("Variant Code");
 
         ItemVariant.Get(TempBETFNMDEProcess."Item No.", TempBETFNMDEProcess."Variant Code");
-        Location.Get(TempBETFNMDEProcess."Location Code");
+        Location.Get(CopyStr(TempBETFNMDEProcess."Location Code", 1, MaxStrLen(Location.Code)));
         if Location."Bin Mandatory" then
-            Bin.Get(TempBETFNMDEProcess."Location Code", TempBETFNMDEProcess."Bin Code");
+            Bin.Get(CopyStr(TempBETFNMDEProcess."Location Code", 1, MaxStrLen(Bin."Location Code")), CopyStr(TempBETFNMDEProcess."Bin Code", 1, MaxStrLen(Bin.Code)));
     end;
 
     /// <summary>

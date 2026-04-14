@@ -192,17 +192,16 @@ codeunit 5232658 "Avail Doc Assemb Ingr" implements "I Availability Document Cal
     var
         AvailabilityDocumentAssigned: Record "Availability Document Assigned";
         AssemblyLine: Record "Assembly Line";
-        PageID: Integer;
     begin
         AvailabilityDocumentAssigned := Variant;
-        PageID := Page::"Assembly Lines";
 
         AssemblyLine.ChangeCompany(AvailabilityDocumentAssigned."Company Name");
-        AssemblyLine.Get(AssemblyLine."Document Type"::Order, AvailabilityDocumentAssigned."Document No.");
+        AssemblyLine.SetRange("Document Type", AssemblyLine."Document Type"::Order);
+        AssemblyLine.SetRange("Document No.", AvailabilityDocumentAssigned."Document No.");
 
         if CompanyName <> AvailabilityDocumentAssigned."Company Name" then
-            Hyperlink(GetUrl(ClientType::Current, AvailabilityDocumentAssigned."Company Name", ObjectType::Page, PageID, AssemblyLine))
+            Hyperlink(GetUrl(ClientType::Current, AvailabilityDocumentAssigned."Company Name", ObjectType::Page, Page::"Assembly Lines", AssemblyLine))
         else
-            Page.Run(PageID, AssemblyLine);
+            Page.Run(Page::"Assembly Lines", AssemblyLine);
     end;
 }

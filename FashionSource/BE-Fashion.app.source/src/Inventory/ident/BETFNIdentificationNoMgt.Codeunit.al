@@ -792,7 +792,7 @@ codeunit 5079473 "BET FN Identification No Mgt"
             exit;
         BETFNFashionSetup.Get();
         if ReservationEntry_PT."Serial No." <> '' then begin
-            if IdentCard_LT.Get(ReservationEntry_PT."Serial No.") then begin
+            if IdentCard_LT.Get(CopyStr(ReservationEntry_PT."Serial No.", 1, MaxStrLen(IdentCard_LT."No."))) then begin
                 if BETFNFashionSetup."Check Identcard existing" then
                     CheckExistingIdentCard(ReservationEntry_PT, IdentCard_LT);
                 if IdentCard_LT."Main Ident No." <> ReservationEntry_PT."Lot No." then begin
@@ -805,7 +805,7 @@ codeunit 5079473 "BET FN Identification No Mgt"
             IdentNo_L := ReservationEntry_PT."Serial No.";
             MainIdentNo_L := ReservationEntry_PT."Lot No.";
         end else begin
-            if IdentCard_LT.Get(ReservationEntry_PT."Lot No.") then begin
+            if IdentCard_LT.Get(CopyStr(ReservationEntry_PT."Lot No.", 1, MaxStrLen(IdentCard_LT."No."))) then begin
                 if BETFNFashionSetup."Check Identcard existing" then
                     CheckExistingIdentCard(ReservationEntry_PT, IdentCard_LT);
                 exit;
@@ -828,7 +828,7 @@ codeunit 5079473 "BET FN Identification No Mgt"
                 end;
             83:
                 begin
-                    ItemJournalLine_LT.Get(ReservationEntry_PT."Source ID", ReservationEntry_PT."Source Batch Name", ReservationEntry_PT."Source Ref. No.");
+                    ItemJournalLine_LT.Get(CopyStr(ReservationEntry_PT."Source ID", 1, MaxStrLen(ItemJournalLine_LT."Journal Template Name")), ReservationEntry_PT."Source Batch Name", ReservationEntry_PT."Source Ref. No.");
                     AddIdentCardFieldsFromItemJrnlLine(IdentCard_LT, ItemJournalLine_LT);
                 end;
         end;
@@ -995,7 +995,7 @@ codeunit 5079473 "BET FN Identification No Mgt"
                         PurchaseLine_LT.Get(WarehouseReceiptLine_LT."Source Subtype", WarehouseReceiptLine_LT."Source No.", WarehouseReceiptLine_LT."Source Line No.");
                         if PurchaseLine_LT."BET FN Ident Nos Type Enum" = PurchaseLine_LT."BET FN Ident Nos Type Enum"::"Group Ident" then begin
                             if QtyAssigned_L <> 0 then begin
-                                IdentCard_LT.Get(ReservationEntry_LT."Lot No.");
+                                IdentCard_LT.Get(CopyStr(ReservationEntry_LT."Lot No.", 1, MaxStrLen(IdentCard_LT."No.")));
                                 CreateEntryFromPurchase(PurchaseLine_LT, IdentCard_LT, QtyToAssign_L, true);
                             end else
                                 CreateIdentNoForPurchLine(PurchaseLine_LT, QtyToAssign_L);
@@ -1044,7 +1044,7 @@ codeunit 5079473 "BET FN Identification No Mgt"
                         QtyToAssign_L := PurchaseLine_LT.Quantity - QtyAssigned_L;
                         if PurchaseLine_LT."BET FN Ident Nos Type Enum" = PurchaseLine_LT."BET FN Ident Nos Type Enum"::"Group Ident" then begin
                             if QtyAssigned_L <> 0 then begin
-                                IdentCard_LT.Get(ReservationEntry_LT."Lot No.");
+                                IdentCard_LT.Get(CopyStr(ReservationEntry_LT."Lot No.", 1, MaxStrLen(IdentCard_LT."No.")));
                                 CreateEntryFromPurchase(PurchaseLine_LT, IdentCard_LT, QtyToAssign_L, true);
                             end else
                                 CreateIdentNoForPurchLine(PurchaseLine_LT, QtyToAssign_L);

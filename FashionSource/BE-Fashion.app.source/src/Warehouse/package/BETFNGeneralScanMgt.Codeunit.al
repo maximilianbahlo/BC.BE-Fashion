@@ -639,7 +639,7 @@ codeunit 5407507 "BET FN General Scan Mgt"
         if IsHandled then
             exit;
 
-        if not SalesHeader_LT.Get(WhsShipHeader_PT."BET FN Source Subtype", WhsShipHeader_PT."BET FN Source No") then
+        if not SalesHeader_LT.Get(Enum::"Sales Document Type".FromInteger(WhsShipHeader_PT."BET FN Source Subtype"), WhsShipHeader_PT."BET FN Source No") then
             exit;
         if SalesHeader_LT."BET FN IC Drop Shipping" then begin
             CustNo_P := SalesHeader_LT."BET FN Final Customer No.";
@@ -758,9 +758,9 @@ codeunit 5407507 "BET FN General Scan Mgt"
                                 else
                                     ReservationEntry_LT.Next();
                                 if Item."BET FN Ident Nos Type Enum" = Item."BET FN Ident Nos Type Enum"::"Single Ident" then
-                                    IdentificationCard.Get(ReservationEntry_LT."Serial No.")
+                                    IdentificationCard.Get(CopyStr(ReservationEntry_LT."Serial No.", 1, MaxStrLen(IdentificationCard."No.")))
                                 else
-                                    IdentificationCard.Get(ReservationEntry_LT."Lot No.");
+                                    IdentificationCard.Get(CopyStr(ReservationEntry_LT."Lot No.", 1, MaxStrLen(IdentificationCard."No.")));
                                 CreatePackageLine(PackageHeader_LT, WarehouseShipmentLine_LT, IdentificationCard, 1);
                             end;
                         end;

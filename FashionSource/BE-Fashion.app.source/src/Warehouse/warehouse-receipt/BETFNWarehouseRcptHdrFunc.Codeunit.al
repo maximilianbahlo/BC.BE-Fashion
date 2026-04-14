@@ -57,7 +57,7 @@ codeunit 5138716 "BET FN Warehouse Rcpt Hdr Func"
                         WhseRcptHeader."BET FN Destination Name" := Customer_LT.Name;
                     end;
                 WhseRcptHeader."BET FN Destination Type"::Location:
-                    if Location_LT.Get(WhseRcptHeader."BET FN Destination No") then
+                    if Location_LT.Get(CopyStr(WhseRcptHeader."BET FN Destination No", 1, MaxStrLen(Location_LT.Code))) then
                         WhseRcptHeader."BET FN Destination Name" := Location_LT.Name;
             end;
         end;

@@ -598,7 +598,20 @@ page 5407510 "BET FN Scanpage Return Scng"
     /// </summary>
     /// <param name="Size_P">Code[20].</param>
     /// <returns>Return value of type Boolean.</returns>
+    [Obsolete('#48402 Pending removal - Size_P has wrong length (29.5)', '27.5')]
     procedure GetSize(Size_P: Code[20]): Boolean
+    var
+        SizeNotFoundTxt: Label 'Size %1 not found', Comment = '%1';
+    begin
+        if not Size_GT.Get(Size_P) then begin
+            SetError(StrSubstNo(SizeNotFoundTxt, Size_P));
+            ClearValues(2);
+            exit(false);
+        end else
+            exit(true);
+    end;
+
+    procedure CheckGetSize(Size_P: Code[10]): Boolean
     var
         SizeNotFoundTxt: Label 'Size %1 not found', Comment = '%1';
     begin
@@ -1233,7 +1246,7 @@ page 5407510 "BET FN Scanpage Return Scng"
                         ClearValues(2);
                         exit;
                     end;
-                    if not GetSize(ItemReferenceGTIN2."BET FN Size") then begin
+                    if not CheckGetSize(ItemReferenceGTIN2."BET FN Size") then begin
                         ClearValues(2);
                         exit;
                     end;
@@ -1268,7 +1281,7 @@ page 5407510 "BET FN Scanpage Return Scng"
                             ClearValues(2);
                             exit;
                         end;
-                        if not GetSize(IdentificationCard.Size) then begin
+                        if not CheckGetSize(IdentificationCard.Size) then begin
                             ClearValues(2);
                             exit;
                         end;
@@ -1307,7 +1320,7 @@ page 5407510 "BET FN Scanpage Return Scng"
                             ClearValues(2);
                             exit;
                         end;
-                        if not GetSize(ItemVariant."BET FN Size") then begin
+                        if not CheckGetSize(ItemVariant."BET FN Size") then begin
                             ClearValues(2);
                             exit;
                         end;

@@ -31,11 +31,13 @@ table 5407699 "BET FN Posted Whse Add Cst"
             TableRelation = Resource;
             ToolTip = 'Specifies the Resource.';
         }
-        field(11; "Resource Description"; Text[50])
+#pragma warning disable AS0086
+        field(11; "Resource Description"; Text[100])
         {
             Caption = 'Resource Description';
             ToolTip = 'Specifies the Resource Description.';
         }
+#pragma warning restore AS0086
         field(12; Quantity; Decimal)
         {
             Caption = 'Quantity';
@@ -55,7 +57,18 @@ table 5407699 "BET FN Posted Whse Add Cst"
             OptionMembers = Manually,"From Freight Cost Calculation";
             ToolTip = 'Specifies the Source Type.';
         }
+#pragma warning disable PC0020
         field(15; "Warehouse Shipment No."; Code[20])
+        {
+            Caption = 'Warehouse Shipment No.';
+            TableRelation = "Warehouse Shipment Header";
+            ToolTip = 'Specifies the Warehouse Shipment No.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#48402 Pending removal - Field No needs to be changed, cause of relation to other fields on other table (29.5)';
+            ObsoleteTag = '27.5';
+        }
+#pragma warning restore PC0020
+        field(16; "Warehouse Shipment No"; Code[20])
         {
             Caption = 'Warehouse Shipment No.';
             TableRelation = "Warehouse Shipment Header";

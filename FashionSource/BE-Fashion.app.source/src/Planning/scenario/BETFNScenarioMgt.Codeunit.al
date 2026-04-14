@@ -730,7 +730,7 @@ codeunit 5138641 "BET FN Scenario Mgt"
                     end;
 
                 Database::"BET FN Main Waregroup": //### HWG: Abteilung ergänzen
-                    if MainWG_LT.Get(DimLineCode_P) then begin
+                    if MainWG_LT.Get(CopyStr(DimLineCode_P, 1, MaxStrLen(MainWG_LT."Code"))) then begin
                         FR_L := RR_L.Field(101);    //### Abteilung
                         FR_L.Value(MainWG_LT.Division);
                     end;
@@ -739,12 +739,12 @@ codeunit 5138641 "BET FN Scenario Mgt"
                 Database::Location:
                     begin
                         //### Lagerortgruppe:
-                        if Location_LT.Get(DimLineCode_P) then begin
+                        if Location_LT.Get(CopyStr(DimLineCode_P, 1, MaxStrLen(Location_LT."Code"))) then begin
                             FR_L := RR_L.Field(10);    //### Lagerortgruppe
                             FR_L.Value(Location_LT."BET FN No Of GLN");
                         end;
                         //### Land:
-                        if Location_LT.Get(DimLineCode_P) then begin
+                        if Location_LT.Get(CopyStr(DimLineCode_P, 1, MaxStrLen(Location_LT."Code"))) then begin
                             FR_L := RR_L.Field(11);
                             FR_L.Value(Location_LT."Country/Region Code");
                         end;
@@ -803,7 +803,7 @@ codeunit 5138641 "BET FN Scenario Mgt"
                     end;
 
                 Database::"BET FN Main Waregroup": //### HWG: Abteilung ergänzen
-                    if MainWG_LT.Get(DimLineCode_P) then begin
+                    if MainWG_LT.Get(CopyStr(DimLineCode_P, 1, MaxStrLen(MainWG_LT."Code"))) then begin
                         FR_L := RR_L.Field(101);    //### Abteilung
                         FR_L.Value(MainWG_LT.Division);
                     end;

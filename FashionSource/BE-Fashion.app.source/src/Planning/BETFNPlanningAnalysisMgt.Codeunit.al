@@ -214,7 +214,7 @@ codeunit 5138642 "BET FN Planning Analysis Mgt"
     begin
         //### flexible
 
-        PlanSetup_LT.Get();
+        PlanSetup_LT.Get(0);
 
         //### Planungsposten durchlaufen und Werte addieren:
         PlanEntry_LT.Reset();

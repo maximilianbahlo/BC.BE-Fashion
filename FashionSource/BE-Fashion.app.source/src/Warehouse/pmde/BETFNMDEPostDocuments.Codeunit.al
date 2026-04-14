@@ -208,7 +208,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
 
                     if BETFNMDEScannedValue <> BETFNMDEScannedValue::Bin then
                         Error(BETFNMDEGeneralMgt.GetScanBinFirst());
-                    if Bin.Get(BETFNMDEProcess."Location Code", BETFNMDEProcess."Scan Input") then begin
+                    if Bin.Get(CopyStr(BETFNMDEProcess."Location Code", 1, MaxStrLen(Bin."Location Code")), BETFNMDEProcess."Scan Input") then begin
                         if BETFNMDEProcess.Barcode = '' then
                             Error(BETFNMDEGeneralMgt.GetScanEANFirstError());
                         if BETFNMDEProcess.Quantity = 0 then
@@ -291,7 +291,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
                     if BETFNMDEScannedValue <> BETFNMDEScannedValue::Bin then
                         Error(BETFNMDEGeneralMgt.GetMissingTargetBinErr());
 
-                    Bin.Get(TempBETFNMDEProcess."Location Code", TempBETFNMDEProcess."Scan Input");
+                    Bin.Get(CopyStr(TempBETFNMDEProcess."Location Code", 1, MaxStrLen(Bin."Location Code")), TempBETFNMDEProcess."Scan Input");
 
                     TempBETFNMDEProcess."Transfer Bin Code" := Bin.Code;
                     TempBETFNMDEProcess."Transfer Bin Scanned Descr." := Bin.Description;
@@ -410,7 +410,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
         if BETFNMDEScannedValue <> BETFNMDEScannedValue::Bin then
             Error(BETFNMDEGeneralMgt.GetMissingSourceBinErr());
 
-        Bin.Get(TempBETFNMDEProcess."Location Code", TempBETFNMDEProcess."Scan Input");
+        Bin.Get(CopyStr(TempBETFNMDEProcess."Location Code", 1, MaxStrLen(Bin."Location Code")), TempBETFNMDEProcess."Scan Input");
 
         TempBETFNMDEProcess."Bin Code" := Bin.Code;
         TempBETFNMDEProcess."Bin Scanned Descr." := Bin.Description;
@@ -613,7 +613,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
         if BETFNMDEScannedValue <> BETFNMDEScannedValue::Bin then
             Error(BETFNMDEGeneralMgt.GetMissingSourceBinErr());
 
-        Bin.Get(TempBETFNMDEProcess."Location Code", TempBETFNMDEProcess."Scan Input");
+        Bin.Get(CopyStr(TempBETFNMDEProcess."Location Code", 1, MaxStrLen(Bin."Location Code")), TempBETFNMDEProcess."Scan Input");
 
         TempBETFNMDEProcess."Transfer Bin Code" := Bin.Code;
         TempBETFNMDEProcess."Transfer Bin Scanned Descr." := Bin.Description;
@@ -683,7 +683,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
         if BETFNMDEScannedValue <> BETFNMDEScannedValue::Bin then
             Error(BETFNMDEGeneralMgt.GetMissingTargetBinErr());
 
-        Bin.Get(TempBETFNMDEProcess."Location Code", TempBETFNMDEProcess."Scan Input");
+        Bin.Get(CopyStr(TempBETFNMDEProcess."Location Code", 1, MaxStrLen(Bin."Location Code")), TempBETFNMDEProcess."Scan Input");
 
         TempBETFNMDEProcess."Bin Code" := Bin.Code;
         TempBETFNMDEProcess."Bin Scanned Descr." := Bin.Description;
@@ -734,7 +734,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
                 begin
                     if (BETFNMDEProcess."Scan Input" <> BETFNMDEProcess."Next Bin Code For Pick") then
                         Error(WrongBinErr, BETFNMDEProcess."Scan Input", BETFNMDEProcess."Next Bin Code For Pick");
-                    if not Bin.Get(BETFNMDEProcess."Location Code", BETFNMDEProcess."Scan Input") then begin
+                    if not Bin.Get(CopyStr(BETFNMDEProcess."Location Code", 1, MaxStrLen(Bin."Location Code")), BETFNMDEProcess."Scan Input") then begin
                         //Regalnr.
                         Clear(Item);
                         Item.SetCurrentKey("Shelf No.");
@@ -847,7 +847,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
         end;
 
         //1. BIn
-        if Bin.Get(BETFNMDEProcess."Location Code", BETFNMDEProcess."Scan Input") then begin
+        if Bin.Get(CopyStr(BETFNMDEProcess."Location Code", 1, MaxStrLen(Bin."Location Code")), BETFNMDEProcess."Scan Input") then begin
             if (BETFNMDEProcess."Scan Input" <> BETFNMDEProcess."Next Bin Code For Pick") then
                 Error(WrongBinErr, BETFNMDEProcess."Scan Input", BETFNMDEProcess."Next Bin Code For Pick");
             BETFNMDEProcess."Bin Code" := Bin.Code;
@@ -995,7 +995,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
             end;
 
         //2. BIn
-        if Bin.Get(BETFNMDEProcess."Location Code", BETFNMDEProcess."Scan Input") then begin
+        if Bin.Get(CopyStr(BETFNMDEProcess."Location Code", 1, MaxStrLen(Bin."Location Code")), BETFNMDEProcess."Scan Input") then begin
             if (BETFNMDEProcess."Scan Input" <> BETFNMDEProcess."Next Bin Code For Pick") then
                 Error(WrongBinErr, BETFNMDEProcess."Scan Input", BETFNMDEProcess."Next Bin Code For Pick");
             if BETFNMDEProcess."Container No." = '' then
@@ -1097,7 +1097,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
     begin
         BETFNMDEGeneralMgt.CheckMDEProcessContainer(BETFNMDEProcess);
 
-        Location.Get(BETFNMDEProcess."Location Code");
+        Location.Get(CopyStr(BETFNMDEProcess."Location Code", 1, MaxStrLen(Location.Code)));
         Location.TestField("Bin Mandatory");
 
         case BETFNMDEProcess."Process Type" of
@@ -1335,7 +1335,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
         if BETFNBEWarehouseSetup."MDE Whse. J. Batch Name" = '' then
             BETFNHelpersSetup.TestSetupFields(Database::"BET FN BE Warehouse Setup", BETFNBEWarehouseSetup.FieldNo("MDE Whse. J. Batch Name"));
 
-        Location.Get(TempBETFNMDEProcess."Location Code");
+        Location.Get(CopyStr(TempBETFNMDEProcess."Location Code", 1, MaxStrLen(Location.Code)));
 
         if FromBinCode <> '' then
             FromBin.Get(Location.Code, FromBinCode);
@@ -1469,7 +1469,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
         LastText3: Text;
     begin
         Item.Get(TempBETFNMDEProcess."Item No.");
-        Location.Get(TempBETFNMDEProcess."Location Code");
+        Location.Get(CopyStr(TempBETFNMDEProcess."Location Code", 1, MaxStrLen(Location.Code)));
         ItemVariant.Get(TempBETFNMDEProcess."Item No.", TempBETFNMDEProcess."Variant Code");
         ItemVariant.CalcFields("BET FN Colour Description");
         TempBETFNMDEProcess."Last Item No. Scanned" := TempBETFNMDEProcess."Item No.";
@@ -1479,9 +1479,9 @@ codeunit 5407671 "BET FN MDE Post Documents"
         TempBETFNMDEProcess."Last Bin Scanned" := TempBETFNMDEProcess."Bin Code";
         TempBETFNMDEProcess."Las Container No. For Pick" := TempBETFNMDEProcess."Container No.";
 
-        Location.Get(TempBETFNMDEProcess."Location Code");
+        Location.Get(CopyStr(TempBETFNMDEProcess."Location Code", 1, MaxStrLen(Location.Code)));
         if Location."Directed Put-away and Pick" then
-            Bin.Get(TempBETFNMDEProcess."Location Code", TempBETFNMDEProcess."Last Bin Scanned");
+            Bin.Get(CopyStr(TempBETFNMDEProcess."Location Code", 1, MaxStrLen(Bin."Location Code")), TempBETFNMDEProcess."Last Bin Scanned");
 
         TempBETFNMDEProcess."Last Bin Scanned Descr." := Bin.Description;
 
@@ -1694,7 +1694,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
     begin
         if (BETFNMDEProcess."Item No." = '') or (BETFNMDEProcess."Variant Code" = '') then
             exit;
-        if not Location.Get(BETFNMDEProcess."Location Code") then
+        if not Location.Get(CopyStr(BETFNMDEProcess."Location Code", 1, MaxStrLen(Location.Code))) then
             exit;
 
         if Location."BET FN Allocation Zone Group" = '' then

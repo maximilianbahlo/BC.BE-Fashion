@@ -218,7 +218,7 @@ codeunit 5594080 "BET FN Inventory Val. Mgt."
 
     local procedure GetIndividualReductionLevel(InvValuation_PT: Record "BET FN Inventory Val. Header"; ReferenceType_P: Enum "BET FN Inventory Val Ref Type"; var InvValualtionIndividualLevel_PT: Record "BET FN Inventory Val. Ind. Lev"; SourceNo1_P: Code[50]; SourceNo2_P: Code[50]; Level_P: Integer; var LevelExistsWithoutReduction_P: Boolean): Boolean
     begin
-        if not InvValualtionIndividualLevel_PT.Get(ReferenceType_P, SourceNo1_P, SourceNo2_P, Level_P) then begin
+        if not InvValualtionIndividualLevel_PT.Get(ReferenceType_P, CopyStr(SourceNo1_P, 1, MaxStrLen(InvValualtionIndividualLevel_PT."Source No. 1")), CopyStr(SourceNo2_P, 1, MaxStrLen(InvValualtionIndividualLevel_PT."Source No. 2")), Level_P) then begin
             InvValualtionIndividualLevel_PT.Reset();
             InvValualtionIndividualLevel_PT.SetRange("Reference Type", ReferenceType_P);
             InvValualtionIndividualLevel_PT.SetRange("Source No. 1", SourceNo1_P);

@@ -85,7 +85,7 @@
         PurchaseHeader.ChangeCompany(ICPartner."Inbox Details");
         PurchaseHeader.Get(PurchaseHeader."Document Type"::"Return Order", ICInboxTransaction."Document No.");
         if PurchaseHeader."BET FN Intercompany Dest Co" <> '' then begin
-            SalesHeader.Get(PurchaseHeader."BET FN Intercompany Dest Subt", PurchaseHeader."BET FN Intercompany Dest No");
+            SalesHeader.Get(Enum::"Sales Document Type".FromInteger(PurchaseHeader."BET FN Intercompany Dest Subt"), PurchaseHeader."BET FN Intercompany Dest No");
             SalesHeader.TestField("BET FN Intercompany Source No", PurchaseHeader."No.");
             ReleaseSalesDocument.Reopen(SalesHeader);
             if BETFNICDSSalesMgt.IsOnlyReOpenForICDropShipping(SalesHeader, ICInboxTransaction) then
@@ -165,7 +165,7 @@
         if PurchaseLine.FindSet(true) then
             repeat
                 if PurchaseLine."BET FN Intercompany Dest Co" <> '' then begin
-                    SalesLine.Get(PurchaseLine."BET FN Intercompany Dest Subt", PurchaseLine."BET FN Intercompany Dest No", PurchaseLine."BET FN Intercompany Dest Ln No");
+                    SalesLine.Get(Enum::"Sales Document Type".FromInteger(PurchaseLine."BET FN Intercompany Dest Subt"), PurchaseLine."BET FN Intercompany Dest No", PurchaseLine."BET FN Intercompany Dest Ln No");
                     Clear(ModifySalesLine);
                     if SalesLine."No." <> PurchaseLine."No." then begin
                         SalesLine.Validate("No.", PurchaseLine."No.");
@@ -203,7 +203,9 @@
 
                                 repeat
                                     BETFNSalesCancelEntry.Init();
+#pragma warning disable PC0020
                                     BETFNSalesCancelEntry.TransferFields(BETFNPurchaseCancelEntry);
+#pragma warning restore PC0020
                                     BETFNSalesCancelEntry."Entry No." := 0;
                                     BETFNSalesCancelEntry."Document Type" := SalesLine."Document Type";
                                     BETFNSalesCancelEntry."Document No." := SalesLine."Document No.";
@@ -383,7 +385,7 @@
                     ResetPurchaseLineQty(SalesLine."BET FN Intercompany Src Subt", SalesLine."BET FN Intercompany Source No");
                     PurchaseLineQtyReset := true;
                 end;
-                PurchaseLine.Get(SalesLine."BET FN Intercompany Src Subt", SalesLine."BET FN Intercompany Source No", SalesLine."BET FN Intercompany Src Ln No");
+                PurchaseLine.Get(Enum::"Purchase Document Type".FromInteger(SalesLine."BET FN Intercompany Src Subt"), SalesLine."BET FN Intercompany Source No", SalesLine."BET FN Intercompany Src Ln No");
 
                 PurchaseLine.Validate("Return Qty. to Ship", ReturnReceiptLine.Quantity);
                 PurchaseLine.Validate("Qty. to Invoice", 0);
@@ -455,7 +457,7 @@
         Clear(PurchaseLineQtyReset);
         Clear(PostPurchaseOrderDoc);
 
-        PurchaseHeader.Get(SalesShipmentHeader."BET FN Intercompany Src Subt", SalesShipmentHeader."BET FN Intercompany Source No");
+        PurchaseHeader.Get(Enum::"Purchase Document Type".FromInteger(SalesShipmentHeader."BET FN Intercompany Src Subt"), SalesShipmentHeader."BET FN Intercompany Source No");
         Location.Get(PurchaseHeader."Location Code");
         Location.TestField("BET FN IC Drop Shipping");
         BETFNICDropShippingMgt.CheckWarehouseSetupForLocation(Location);
@@ -476,7 +478,7 @@
                     PurchaseLineQtyReset := true;
                 end;
 
-                PurchaseLine.Get(SalesShipmentLine."BET FN Intercompany Src Subt", SalesShipmentLine."BET FN Intercompany Source No", SalesShipmentLine."BET FN Intercompany Src Ln No");
+                PurchaseLine.Get(Enum::"Purchase Document Type".FromInteger(SalesShipmentLine."BET FN Intercompany Src Subt"), SalesShipmentLine."BET FN Intercompany Source No", SalesShipmentLine."BET FN Intercompany Src Ln No");
                 PurchaseLine.Validate("Qty. to Receive", SalesShipmentLine.Quantity);
                 PurchaseLine.Validate("Qty. to Invoice", 0);
                 PurchaseLine."BET FN Shipment No" := SalesShipmentLine."Document No.";

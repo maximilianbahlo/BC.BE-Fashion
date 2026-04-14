@@ -177,7 +177,7 @@ report 5407507 "BET FN Package Label"
                         end;
                     WhseShipmentHeader_GT."BET FN Destination Type"::Location:
                         begin
-                            Location_LT.Get(WhseShipmentHeader_GT."BET FN Destination No");
+                            Location_LT.Get(CopyStr(WhseShipmentHeader_GT."BET FN Destination No", 1, MaxStrLen(Location_LT.Code)));
                             Name_G := CopyStr(Location_LT.Name, 1, 50);
                         end;
                 end;

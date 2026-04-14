@@ -95,7 +95,9 @@
                 if BETFNEDIExportHandler."Source Subtype" = PurchaseHeader."Document Type"::Order.AsInteger() then
                     //Errichtung Beleg für EK-Bestellung....
                     //nur wenn dieser in Status "Freigegeben" ist, wird auch OUT ORDERS Beleg erstellt....
+#pragma warning disable PC0013
                     if PurchaseHeader.Get(BETFNEDIExportHandler."Source Subtype", BETFNEDIExportHandler."Source No.") then begin
+#pragma warning restore PC0013
                         if BETFNOUTORDERSMgt.CheckEDIInformation(BETFNEDIExportHandler, PurchaseHeader) then begin
                             BETFNOUTORDERSMgt.CreateORDERSFromPurchaseOrder(PurchaseHeader, BETFNEDIExportHandler);
                             BETFNEDIExportMgt.UpdateStatusEdiExportHandlerEx(BETFNEDIExportHandler."Entry No.", BETFNEDIExportHandler.Status::Export);

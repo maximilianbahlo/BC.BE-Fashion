@@ -267,7 +267,7 @@ page 5138634 "BET FN OTB Statistic"
     var
         PlanSetup_LT: Record "BET FN Planning Setup";
     begin
-        if PlanSetup_LT.Get() then begin
+        if PlanSetup_LT.Get(0) then begin
             LevelCodeArray_G[1] := PlanSetup_LT."OTB Level 1";
             LevelCodeArray_G[2] := PlanSetup_LT."OTB Level 2";
             LevelCodeArray_G[3] := PlanSetup_LT."OTB Level 3";

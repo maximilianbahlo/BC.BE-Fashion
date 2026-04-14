@@ -16,11 +16,13 @@ table 5079392 "BET FN Sales Cancel Entry"
             ToolTip = 'Specifies the Entry No.';
             AutoIncrement = true;
         }
+#pragma warning disable PC0020
         field(2; "Document Type"; Enum "Sales Document Type")
         {
             Caption = 'Source Type';
             ToolTip = 'Specifies the Source Type.';
         }
+#pragma warning restore PC0020
         field(3; "Document No."; Code[20])
         {
             Caption = 'Source No.';

@@ -706,7 +706,7 @@ codeunit 5138651 "BET FN Calculation Mgt"
             CalculationLine_LT.SetFilter("Calculation 1", '>%1', 0);
             if CalculationLine_LT.FindSet(false) then begin
                 repeat
-                    CustomerPriceGroup_LT.Get(CalculationLine_LT."Sales Code");
+                    CustomerPriceGroup_LT.Get(CopyStr(CalculationLine_LT."Sales Code", 1, MaxStrLen(CustomerPriceGroup_LT.Code)));
                     InsertSalesPrice(CalculationHeader_PT."Item No.",
                                      CalculationLine_LT."Sales Type",
                                      CalculationLine_LT."Sales Code",
@@ -730,7 +730,7 @@ codeunit 5138651 "BET FN Calculation Mgt"
             CalculationLine_LT.SetFilter("Calculation 2", '>%1', 0);
             if CalculationLine_LT.FindSet(false) then begin
                 repeat
-                    CustomerPriceGroup_LT.Get(CalculationLine_LT."Sales Code");
+                    CustomerPriceGroup_LT.Get(CopyStr(CalculationLine_LT."Sales Code", 1, MaxStrLen(CustomerPriceGroup_LT.Code)));
                     InsertSalesPrice(CalculationHeader_PT."Item No.",
                                      CalculationLine_LT."Sales Type",
                                      CalculationLine_LT."Sales Code",
@@ -754,7 +754,7 @@ codeunit 5138651 "BET FN Calculation Mgt"
             CalculationLine_LT.SetFilter("Calculation 3", '>%1', 0);
             if CalculationLine_LT.FindSet(false) then begin
                 repeat
-                    CustomerPriceGroup_LT.Get(CalculationLine_LT."Sales Code");
+                    CustomerPriceGroup_LT.Get(CopyStr(CalculationLine_LT."Sales Code", 1, MaxStrLen(CustomerPriceGroup_LT.Code)));
                     InsertSalesPrice(CalculationHeader_PT."Item No.",
                                      CalculationLine_LT."Sales Type",
                                      CalculationLine_LT."Sales Code",
@@ -778,7 +778,7 @@ codeunit 5138651 "BET FN Calculation Mgt"
             CalculationLine_LT.SetFilter("Calculation 4", '>%1', 0);
             if CalculationLine_LT.FindSet(false) then begin
                 repeat
-                    CustomerPriceGroup_LT.Get(CalculationLine_LT."Sales Code");
+                    CustomerPriceGroup_LT.Get(CopyStr(CalculationLine_LT."Sales Code", 1, MaxStrLen(CustomerPriceGroup_LT.Code)));
                     InsertSalesPrice(CalculationHeader_PT."Item No.",
                                      CalculationLine_LT."Sales Type",
                                      CalculationLine_LT."Sales Code",
@@ -802,7 +802,7 @@ codeunit 5138651 "BET FN Calculation Mgt"
             CalculationLine_LT.SetFilter("Calculation 5", '>%1', 0);
             if CalculationLine_LT.FindSet(false) then begin
                 repeat
-                    CustomerPriceGroup_LT.Get(CalculationLine_LT."Sales Code");
+                    CustomerPriceGroup_LT.Get(CopyStr(CalculationLine_LT."Sales Code", 1, MaxStrLen(CustomerPriceGroup_LT.Code)));
                     InsertSalesPrice(CalculationHeader_PT."Item No.",
                                      CalculationLine_LT."Sales Type",
                                      CalculationLine_LT."Sales Code",
@@ -896,7 +896,7 @@ codeunit 5138651 "BET FN Calculation Mgt"
         case PriceSourceType of
             PriceSourceType::"Customer Price Group":
                 begin
-                    CustomerPriceGroup.Get(PriceListHeader."Source No.");
+                    CustomerPriceGroup.Get(CopyStr(PriceListHeader."Source No.", 1, MaxStrLen(CustomerPriceGroup."Code")));
                     PriceIncludesVAT := CustomerPriceGroup."Price Includes VAT";
                 end;
             PriceSourceType::Customer:

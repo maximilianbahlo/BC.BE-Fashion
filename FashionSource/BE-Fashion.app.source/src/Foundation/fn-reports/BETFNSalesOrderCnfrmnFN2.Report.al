@@ -1587,7 +1587,7 @@ report 5079213 "BET FN Sales Order Cnfrmn FN 2"
                             else
                                 TempPrintMatrixContainerEntry_GTT.Next();
 
-                            TempSalesLine.Get(TempPrintMatrixContainerEntry_GTT."Document Type",
+                            TempSalesLine.Get(Enum::"Sales Document Type".FromInteger(TempPrintMatrixContainerEntry_GTT."Document Type".AsInteger()),
                               TempPrintMatrixContainerEntry_GTT."Document No.", TempPrintMatrixContainerEntry_GTT."Document Line No.");
 
                             if DisplayAssemblyInfo then
@@ -1623,7 +1623,7 @@ report 5079213 "BET FN Sales Order Cnfrmn FN 2"
                             else
                                 TempPrintMatrixContainerEntry_GTT.Next();
 
-                            TempSalesLine.Get(TempPrintMatrixContainerEntry_GTT."Document Type",
+                            TempSalesLine.Get(Enum::"Sales Document Type".FromInteger(TempPrintMatrixContainerEntry_GTT."Document Type".AsInteger()),
                               TempPrintMatrixContainerEntry_GTT."Document No.", TempPrintMatrixContainerEntry_GTT."Document Line No.");
 
                             if TempSalesLine."Item Reference No." = '' then

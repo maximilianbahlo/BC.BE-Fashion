@@ -544,7 +544,7 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
         PostedWhseShipmentHeader.Get(ShippingNo);
         if PostedWhseShipmentHeader."BET FN Source Subtype" <> SalesHeader."Document Type"::Order.AsInteger() then
             exit;
-        SalesHeader.Get(PostedWhseShipmentHeader."BET FN Source Subtype", PostedWhseShipmentHeader."BET FN Source No");
+        SalesHeader.Get(Enum::"Sales Document Type".FromInteger(PostedWhseShipmentHeader."BET FN Source Subtype"), PostedWhseShipmentHeader."BET FN Source No");
         // [transfer-customer] A sales invoice from whse shipment is never created for transfer customers.
         if BETFNWhsePostShptFlags.GetCreateInvoice() and (not SalesHeader."BET FN Transfer Customer") then
             CreateInvoiceFromPstdWhseSh(PostedWhseShipmentHeader."No.");

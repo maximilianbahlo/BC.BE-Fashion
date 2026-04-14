@@ -102,7 +102,7 @@ page 5138647 "BET FN Plng Doc Lvl Buf Edit"
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
         vert_L: Integer;
         PlanDocNotFoundErr: Label 'Planning Document not found.';
-        DocNo_L: Text[30];
+        DocNo_L: Text[20];
     begin
         Rec.FilterGroup(2);
         if not Evaluate(DocNo_L, Rec.GetFilter("Planning Document No.")) then

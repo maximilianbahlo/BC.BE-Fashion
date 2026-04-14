@@ -332,21 +332,25 @@ tableextension 5232569 "BET FN Purchase Hdr Arch Ext" extends "Purchase Header A
             TableRelation = "BET FN Component Providing Hdr"."No.";
         }
         #endregion FN KBS
-        field(5407711; "BET FN Agency Name"; Text[50])
+#pragma warning disable AS0086
+        field(5407711; "BET FN Agency Name"; Text[100])
         {
             DataClassification = CustomerContent;
             Caption = 'Agency Name';
         }
+#pragma warning restore AS0086
         field(5407712; "BET FN Agency Name 2"; Text[50])
         {
             DataClassification = CustomerContent;
             Caption = 'Agency Name 2';
         }
-        field(5407713; "BET FN Agency Address"; Text[50])
+#pragma warning disable AS0086
+        field(5407713; "BET FN Agency Address"; Text[100])
         {
             DataClassification = CustomerContent;
             Caption = 'Agency Address';
         }
+#pragma warning restore AS0086
         field(5407714; "BET FN Agency Address 2"; Text[50])
         {
             DataClassification = CustomerContent;

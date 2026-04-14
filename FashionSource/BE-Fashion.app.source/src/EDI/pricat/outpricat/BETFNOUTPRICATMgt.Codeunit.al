@@ -1024,7 +1024,9 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
                     Evaluate(PostedWhseShipmentCode, FieldRefNo_L.Value());
                     if PostedWhseShipmentHeader_LT.Get(PostedWhseShipmentCode) then
                         if PostedWhseShipmentHeader_LT."BET FN Source Type" = Database::"Sales Line" then begin
+#pragma warning disable PC0013
                             if SalesHeader_LT.Get(PostedWhseShipmentHeader_LT."BET FN Source Subtype", PostedWhseShipmentHeader_LT."BET FN Source No") then begin
+#pragma warning restore PC0013
                                 TempSalesHeader_LTT.TransferFields(SalesHeader_LT);
                                 TempSalesHeader_LTT.Insert();
                             end else begin
@@ -1081,7 +1083,9 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
         Clear(SalesLineTemp_PTT);
         Clear(SalesHeaderTemp_PTT);
 
+#pragma warning disable PC0013
         if SalesHeader_LT.Get(PostedWhseShipmentHeader_PT."BET FN Source Subtype", PostedWhseShipmentHeader_PT."BET FN Source No") then
+#pragma warning restore PC0013
             SalesHeaderTemp_PTT.TransferFields(SalesHeader_LT)
         else begin
             SalesHeaderArchive_LT.SetCurrentKey("Document Type", "No.", "Version No.");

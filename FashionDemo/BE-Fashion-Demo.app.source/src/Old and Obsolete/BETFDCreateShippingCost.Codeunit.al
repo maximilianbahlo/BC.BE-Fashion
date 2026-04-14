@@ -29,7 +29,9 @@ codeunit 5594477 "BET FD Create Shipping Cost"
     Costs: Decimal; Description: Text[30]; "Inland/Abroad": Option)
     begin
         BETFNShippingCost.Init();
+#pragma warning disable AL0603
         BETFNShippingCost."Type of Calculation" := TypeOfCalculation;
+#pragma warning restore AL0603
         BETFNShippingCost."Shipping Agent Code" := ShippingAgentCode;
         if ShippingAgentServiceCode <> '' then
             BETFNShippingCost."Shipping Agent Service Code" := ShippingAgentServiceCode;

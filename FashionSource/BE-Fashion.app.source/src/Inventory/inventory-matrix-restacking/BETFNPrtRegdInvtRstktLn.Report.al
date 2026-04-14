@@ -136,7 +136,7 @@ report 5407803 "BET FN Prt Regd Invt Rstkt Ln"
                 end;
 
                 if "Ident No." <> '' then
-                    if IdentCard_LT.Get("Ident No.") then
+                    if IdentCard_LT.Get(CopyStr("Ident No.", 1, MaxStrLen(IdentCard_LT."No."))) then
                         UnitPrice_G := IdentCard_LT."Gross Sales Price (LCY)"
                     else
                         if Item_LT.Get("Item No.") then

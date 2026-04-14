@@ -131,12 +131,14 @@ table 5407804 "BET FN Regd Invt Rstkg Lns"
             Caption = 'First Printing Date';
             ToolTip = 'Specifies the First Printing Date.';
         }
-        field(25; "Ident No."; Code[20])
+#pragma warning disable AS0086
+        field(25; "Ident No."; Code[50])
         {
             Caption = 'Ident No.';
             TableRelation = "BET FN Identification Card";
             ToolTip = 'Specifies the Ident No.';
         }
+#pragma warning restore AS0086
         field(26; "Remaining Quantity"; Decimal)
         {
             Caption = 'Remaining Quantity';

@@ -60,12 +60,12 @@ codeunit 5079269 "BET FN DPD Ship. Lbl. EH"
                             case BETFNPackageLine."Source Document" of
                                 BETFNPackageLine."Source Document"::"Sales Order", BETFNPackageLine."Source Document"::"Sales Return Order":
                                     begin
-                                        SalesLine.Get(BETFNPackageLine."Source Document", BETFNPackageLine."Source No.", BETFNPackageLine."Source Line No.");
+                                        SalesLine.Get(Enum::"Sales Document Type".FromInteger(BETFNPackageLine."Source Document".AsInteger()), BETFNPackageLine."Source No.", BETFNPackageLine."Source Line No.");
                                         CustomsAmountLine := SalesLine."Line Amount";
                                     end;
                                 BETFNPackageLine."Source Document"::"Purchase Order":
                                     begin
-                                        PurchaseLine.Get(BETFNPackageLine."Source Document", BETFNPackageLine."Source No.", BETFNPackageLine."Source Line No.");
+                                        PurchaseLine.Get(Enum::"Purchase Document Type".FromInteger(BETFNPackageLine."Source Document".AsInteger()), BETFNPackageLine."Source No.", BETFNPackageLine."Source Line No.");
                                         CustomsAmountLine := PurchaseLine."Line Amount";
                                     end;
                             end;

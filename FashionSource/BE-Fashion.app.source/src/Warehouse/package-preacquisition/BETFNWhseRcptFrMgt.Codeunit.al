@@ -408,7 +408,7 @@
                                                   PurchaseLine."Buy-from Vendor No.", PurchaseHeader);
                 SetPackageInfoOnWhseRcptHeader(WarehouseReceiptHeader, TempBETFNPackagePreVariant);
 
-                WarehouseRequest.Get(WarehouseRequest.Type::Inbound, PurchaseLine."Location Code", Database::"Purchase Line", PurchaseLine."Document Type", PurchaseLine."Document No.");
+                WarehouseRequest.Get(WarehouseRequest.Type::Inbound, PurchaseLine."Location Code", Database::"Purchase Line", PurchaseLine."Document Type".AsInteger(), PurchaseLine."Document No.");
                 WarehouseRequest.TestField("Document Status", WarehouseRequest."Document Status"::Released);
                 if WarehouseRequest."Completely Handled" then
                     if not TempPurchaseLine2."BET FN Canceled" then  // Boolean-Field with a temp. different purpose

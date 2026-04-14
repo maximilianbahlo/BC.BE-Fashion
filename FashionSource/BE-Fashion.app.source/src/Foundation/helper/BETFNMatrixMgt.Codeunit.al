@@ -705,7 +705,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
             exit(false);
 
         if MatrixBuffer_PT."Source Type" = Database::"Purchase Line" then begin
-            PurchaseHeader_LT.Get(MatrixBuffer_PT."Source Subtype", MatrixBuffer_PT."Source No.");
+            PurchaseHeader_LT.Get(Enum::"Purchase Document Type".FromInteger(MatrixBuffer_PT."Source Subtype"), MatrixBuffer_PT."Source No.");
             Vendor_LT.Get(PurchaseHeader_LT."Buy-from Vendor No.");
             FashionSetup_LT.Get();
             if not Vendor_LT."BET FN Purch Only Allowd Vrnts" then
@@ -1532,7 +1532,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
         if MatrixBuffer_PT.Colour = '' then
             exit;
 
-        PurchaseHeader_LT.Get(MatrixBuffer_PT."Source Subtype", MatrixBuffer_PT."Source No.");
+        PurchaseHeader_LT.Get(Enum::"Purchase Document Type".FromInteger(MatrixBuffer_PT."Source Subtype"), MatrixBuffer_PT."Source No.");
 
         if VendorColours_LT.Get(PurchaseHeader_LT."Buy-from Vendor No.", MatrixBuffer_PT.Colour) then
             if not ColoursAssigned_LT.Get(MatrixBuffer_PT."Item No.", MatrixBuffer_PT.Colour) then begin
@@ -1555,7 +1555,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
         VendorColours_LT: Record "BET FN Vendor Colour";
         PurchaseHeader_LT: Record "Purchase Header";
     begin
-        PurchaseHeader_LT.Get(MatrixBuffer_PT."Source Subtype", MatrixBuffer_PT."Source No.");
+        PurchaseHeader_LT.Get(Enum::"Purchase Document Type".FromInteger(MatrixBuffer_PT."Source Subtype"), MatrixBuffer_PT."Source No.");
         VendorColours_LT.Reset();
         VendorColours_LT.SetRange("Vendor No.", PurchaseHeader_LT."Buy-from Vendor No.");
         if Page.RunModal(0, VendorColours_LT) = Action::LookupOK then begin
@@ -2941,7 +2941,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     if MatrixBuffer_PT."Source Type" = Database::"Sales Line" then begin
                         if not GetPriceFromSalesLine2(MatrixBuffer_PT, ItemVariant_LT.Code, Price_L, RetPrice_L, Location_L) then begin
                             Clear(TempSalesLine_LTT);
-                            SalesHeader_LT.Get(MatrixBuffer_PT."Source Subtype", MatrixBuffer_PT."Source No.");
+                            SalesHeader_LT.Get(Enum::"Sales Document Type".FromInteger(MatrixBuffer_PT."Source Subtype"), MatrixBuffer_PT."Source No.");
                             SalesPriceCalcFunctions_LC.GetSalesPrice_FN(TempSalesLine_LTT, SalesHeader_LT."Sell-to Customer No.",
                                                                   MatrixBuffer_PT."Item No.", ItemVariant_LT, '',
                                                                   SalesHeader_LT."Currency Code", SalesHeader_LT."BET FN Order Season",
@@ -2952,7 +2952,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                         if MatrixBuffer_PT."Source Type" <> Database::"Warehouse Receipt Line" then begin
                             if not GetPriceFromPurchLine(MatrixBuffer_PT, ItemVariant_LT.Code, Price_L) then begin
                                 Clear(TempPurchLine_LTT);
-                                PurchHeader_LT.Get(MatrixBuffer_PT."Source Subtype", MatrixBuffer_PT."Source No.");
+                                PurchHeader_LT.Get(Enum::"Purchase Document Type".FromInteger(MatrixBuffer_PT."Source Subtype"), MatrixBuffer_PT."Source No.");
                                 PurchPriceCalcFunctions_LC.SetPurchHeader_FN(PurchHeader_LT);
                                 PurchPriceCalcFunctions_LC.GetPurchPrice_FN(TempPurchLine_LTT, PurchHeader_LT."Pay-to Vendor No.",
                                                                       MatrixBuffer_PT."Item No.", ItemVariant_LT,
@@ -3092,7 +3092,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                         if MatrixBuffer_PT."Source Type" = Database::"Sales Line" then begin
                             if not GetPriceFromSalesLine2(MatrixBuffer_PT, ItemVariant_LT.Code, Price_L, RetPrice_L, LocationCode_L) then begin
                                 Clear(TempSalesLine_LTT);
-                                SalesHeader_LT.Get(MatrixBuffer_PT."Source Subtype", MatrixBuffer_PT."Source No.");
+                                SalesHeader_LT.Get(Enum::"Sales Document Type".FromInteger(MatrixBuffer_PT."Source Subtype"), MatrixBuffer_PT."Source No.");
                                 SalesPriceCalcFunctions_LC.GetSalesPrice_FN(TempSalesLine_LTT, SalesHeader_LT."Sell-to Customer No.",
                                                                         MatrixBuffer_PT."Item No.", ItemVariant_LT, '',
                                                                         SalesHeader_LT."Currency Code", SalesHeader_LT."BET FN Order Season",
@@ -3103,7 +3103,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                             if MatrixBuffer_PT."Source Type" <> Database::"Warehouse Receipt Line" then begin
                                 if not GetPriceFromPurchLine(MatrixBuffer_PT, ItemVariant_LT.Code, Price_L) then begin
                                     Clear(TempPurchLine_LTT);
-                                    PurchHeader_LT.Get(MatrixBuffer_PT."Source Subtype", MatrixBuffer_PT."Source No.");
+                                    PurchHeader_LT.Get(Enum::"Purchase Document Type".FromInteger(MatrixBuffer_PT."Source Subtype"), MatrixBuffer_PT."Source No.");
                                     PurchPriceCalcFunctions_LC.GetPurchPrice_FN(TempPurchLine_LTT, PurchHeader_LT."Pay-to Vendor No.",
                                                                             MatrixBuffer_PT."Item No.", ItemVariant_LT,
                                                                             PurchHeader_LT."Currency Code", PurchHeader_LT."Order Date", '', '');
@@ -8109,7 +8109,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
     procedure GetItemRefSalesOrder(var ItemReference_PT: Record "Item Reference"; var PrintMatrixContainer_PT: Record "BET FN Print Matrix Container"; var PrintMatrixContainerEntry_PT: Record "BET FN Print Matrix Cntr Ent")
     var
-        PrintMatrixContainer_LT: Record "BET FN Print Matrix Container";
         SalesLine_LT: Record "Sales Line";
     begin
         ItemReference_PT.Reset();
@@ -8120,7 +8119,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
         if PrintMatrixContainerEntry_PT.Find('-') then
             repeat
-                SalesLine_LT.Get(PrintMatrixContainer_LT."Document Type"::Order,
+                SalesLine_LT.Get(SalesLine_LT."Document Type"::Order,
                   PrintMatrixContainerEntry_PT."Document No.", PrintMatrixContainerEntry_PT."Document Line No.");
                 if SalesLine_LT.Type = SalesLine_LT.Type::Item then
                     GetCustItemVarUOMItemReference(

@@ -256,7 +256,7 @@ codeunit 5232701 "Item Lot Helper"
     internal procedure CalculateItemLotMatrixValues(BETFNLotLine: Record "BET FN Lot Line";
                                                     var BETFNSizesAssigned: Record "BET FN Sizes Assigned";
                                                     var ItemVariant: Record "Item Variant";
-                                                    var SizeSet: array[32] of Text[80];
+                                                    var SizeSet: array[32] of Text[10];
                                                     var VariantSet: array[32] of Code[10];
                                                     var ValueSet: array[32] of Text)
     var
@@ -300,7 +300,7 @@ codeunit 5232701 "Item Lot Helper"
     internal procedure CreateSizeArray(BETFNLotLine: Record "BET FN Lot Line";
                                        var BETFNSizesAssigned: Record "BET FN Sizes Assigned";
                                        var ItemVariant: Record "Item Variant";
-                                       var SizeSet: array[32] of Text[80];
+                                       var SizeSet: array[32] of Text[10];
                                        var VariantSet: array[32] of Code[10])
     var
         i: Integer;
@@ -385,7 +385,7 @@ codeunit 5232701 "Item Lot Helper"
     /// Updates the item lot header information based on the provided lot line.
     /// </summary>
     /// <param name="BETFNLotLine"></param>
-    internal procedure UpdateItemLotHeaderInformation(ItemNo: Code[20]; LotCode: Code[20]);
+    internal procedure UpdateItemLotHeaderInformation(ItemNo: Code[20]; LotCode: Code[10]);
     var
         BETFNLotHeader: Record "BET FN Lot Header";
         ItemLotHeaderInfo: Query "Item Lot Header Info";
@@ -440,7 +440,7 @@ codeunit 5232701 "Item Lot Helper"
     internal procedure GenerateSizeCaptionsForSizeRun(StepType: Enum "Matrix Page Step Type";
                                                       var BETFNSizesAssigned: Record "BET FN Sizes Assigned";
                                                       var Records: array[32] of Record "BET FN Sizes Assigned";
-                                                      var CaptionSet: array[32] of Text[80];
+                                                      var CaptionSet: array[32] of Text[10];
                                                       var PKFirstRecInCurrSet: Text;
                                                       var CaptionRange: Text;
                                                       var CurrentNoOfColumns: Integer)

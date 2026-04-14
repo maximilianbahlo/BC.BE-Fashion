@@ -636,7 +636,9 @@ table 5079451 "BET FN IN PRICAT Line"
             Caption = 'Season (internal)';
             ToolTip = 'Specifies the Season (internal).';
         }
+#pragma warning disable PC0020
         field(5407708; "Item Category (internal)"; Code[20])
+#pragma warning restore PC0020
         {
             Caption = 'Item Category (internal)';
             ToolTip = 'Specifies the Item Category (internal).';

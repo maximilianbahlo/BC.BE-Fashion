@@ -58,7 +58,7 @@ codeunit 5138637 "BET FN Reference Value Mgt"
         if FashionStatEntry_LT.IsEmpty() then
             Error('%1 not found.', FashionStatEntry_LT.TableCaption());
 
-        PlanSetup_LT.Get();
+        PlanSetup_LT.Get(0);
         PlanStat_LT.Reset();
 
         RefCube_LT.Reset();
@@ -500,7 +500,7 @@ codeunit 5138637 "BET FN Reference Value Mgt"
         if IsHandled then
             exit;
 
-        if not PlanStat_LT.Get() then begin
+        if not PlanStat_LT.Get(0) then begin
             PlanStat_LT.Init();
             PlanStat_LT.Insert();
         end;

@@ -227,7 +227,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         SourcePurchHeader.ChangeCompany(ICPartner."Inbox Details");
         SourcePurchHeader.Get(SourcePurchHeader."Document Type"::Order, ICInboxTransaction."Document No.");
         if SourcePurchHeader."BET FN Intercompany Dest Co" <> '' then begin
-            SalesHeader.Get(SourcePurchHeader."BET FN Intercompany Dest Subt", SourcePurchHeader."BET FN Intercompany Dest No");
+            SalesHeader.Get(Enum::"Sales Document Type".FromInteger(SourcePurchHeader."BET FN Intercompany Dest Subt"), SourcePurchHeader."BET FN Intercompany Dest No");
 
             SalesHeader.TestField("BET FN Intercompany Source No", SourcePurchHeader."No.");
 
@@ -308,7 +308,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         if SourcePurchLine.FindSet(true) then
             repeat
                 if SourcePurchLine."BET FN Intercompany Dest Co" <> '' then begin
-                    SalesLine.Get(SourcePurchLine."BET FN Intercompany Dest Subt", SourcePurchLine."BET FN Intercompany Dest No", SourcePurchLine."BET FN Intercompany Dest Ln No");
+                    SalesLine.Get(Enum::"Sales Document Type".FromInteger(SourcePurchLine."BET FN Intercompany Dest Subt"), SourcePurchLine."BET FN Intercompany Dest No", SourcePurchLine."BET FN Intercompany Dest Ln No");
                     UpdateICSalesLine(SalesLine, SourcePurchLine);
                 end else begin
                     if SalesLine.Get(SalesHeader."Document Type", SalesHeader."No.", SourcePurchLine."Line No.") then begin
@@ -611,7 +611,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
             exit;
 
         SalesLine.ChangeCompany(NewPurchaseLine."BET FN Intercompany Dest Co");
-        if not SalesLine.Get(NewPurchaseLine."BET FN Intercompany Dest Subt", NewPurchaseLine."BET FN Intercompany Dest No",
+        if not SalesLine.Get(Enum::"Sales Document Type".FromInteger(NewPurchaseLine."BET FN Intercompany Dest Subt"), NewPurchaseLine."BET FN Intercompany Dest No",
            NewPurchaseLine."BET FN Intercompany Dest Ln No")
         then
             exit;
@@ -949,7 +949,9 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                     repeat
                         Clear(BETFNSalesCancelEntry);
                         BETFNSalesCancelEntry.Init();
+#pragma warning disable PC0020
                         BETFNSalesCancelEntry.TransferFields(SourceBETFNPurchaseCancelEntry);
+#pragma warning restore PC0020
                         BETFNSalesCancelEntry."Entry No." := 0;
                         BETFNSalesCancelEntry."Document Type" := SalesLine."Document Type";
                         BETFNSalesCancelEntry."Document No." := SalesLine."Document No.";
@@ -2365,7 +2367,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         if PurchaseLine.FindSet(true) then
             repeat
                 DestSalesLine.ChangeCompany(ICPartner."Inbox Details");
-                if not DestSalesLine.Get(PurchaseLine."BET FN Intercompany Dest Subt", PurchaseLine."BET FN Intercompany Dest No", PurchaseLine."BET FN Intercompany Dest Ln No") then begin
+                if not DestSalesLine.Get(Enum::"Sales Document Type".FromInteger(PurchaseLine."BET FN Intercompany Dest Subt"), PurchaseLine."BET FN Intercompany Dest No", PurchaseLine."BET FN Intercompany Dest Ln No") then begin
                     PurchaseLineForDelete.Get(PurchaseLine."Document Type", PurchaseLine."Document No.", PurchaseLine."Line No.");
                     PurchaseLineForDelete.Delete(true);
                 end;
@@ -2501,7 +2503,9 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                     repeat
                         Clear(BETFNPurchaseCancelEntry);
                         BETFNPurchaseCancelEntry.Init();
+#pragma warning disable PC0020
                         BETFNPurchaseCancelEntry.TransferFields(DestBETFNSalesCancelEntry);
+#pragma warning restore PC0020
                         BETFNPurchaseCancelEntry."Entry No." := 0;
                         BETFNPurchaseCancelEntry."Document Type" := PurchaseLine."Document Type";
                         BETFNPurchaseCancelEntry."Document No." := PurchaseLine."Document No.";
@@ -3021,12 +3025,14 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                     if ItemChargeAssignmentSales.FindSet() then
                         repeat
                             BETFNICOutboxItemChargeAs.Init();
+#pragma warning disable PC0020
                             BETFNICOutboxItemChargeAs.TransferFields(ItemChargeAssignmentSales);
+#pragma warning restore PC0020
 
                             case ItemChargeAssignmentSales."Applies-to Doc. Type" of
                                 ItemChargeAssignmentSales."Applies-to Doc. Type"::Invoice,
                                 ItemChargeAssignmentSales."Applies-to Doc. Type"::"Credit Memo":
-                                    if SalesLine.Get(ItemChargeAssignmentSales."Applies-to Doc. Type",
+                                    if SalesLine.Get(Enum::"Sales Document Type".FromInteger(ItemChargeAssignmentSales."Applies-to Doc. Type".AsInteger()),
                                         ItemChargeAssignmentSales."Applies-to Doc. No.",
                                         ItemChargeAssignmentSales."Applies-to Doc. Line No."
                                     ) then
@@ -3066,12 +3072,12 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                 case Type of
                     0:
                         begin
-                            ICOutboxItemChargeAs."Applies-to Purch. Doc. Type" := ICOutboxItemChargeAs_PT."Applies-to Doc. Type";
+                            ICOutboxItemChargeAs."Applies-to Purch. Doc. Type" := Enum::"Purchase Applies-to Document Type".FromInteger(ICOutboxItemChargeAs_PT."Applies-to Doc. Type");
                             Clear(ICOutboxItemChargeAs."Applies-to Sales Doc. Type");
                         end;
                     1:
                         begin
-                            ICOutboxItemChargeAs."Applies-to Sales Doc. Type" := ICOutboxItemChargeAs_PT."Applies-to Doc. Type";
+                            ICOutboxItemChargeAs."Applies-to Sales Doc. Type" := Enum::"Sales Applies-to Document Type".FromInteger(ICOutboxItemChargeAs_PT."Applies-to Doc. Type");
                             Clear(ICOutboxItemChargeAs."Applies-to Purch. Doc. Type");
                         end;
                 end;
@@ -3104,7 +3110,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
             1:
                 case AppliesToDocType of
                     2, 3:
-                        if SalesLine.Get(AppliesToDocType, AppliesToDocNo, AppliesToDocLineNo) then begin
+                        if SalesLine.Get(Enum::"Sales Document Type".FromInteger(AppliesToDocType), AppliesToDocNo, AppliesToDocLineNo) then begin
                             Customer.Get(SalesLine."Sell-to Customer No.");
                             exit(Customer."IC Partner Code" <> '');
                         end;

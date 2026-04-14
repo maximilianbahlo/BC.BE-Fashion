@@ -152,9 +152,9 @@ codeunit 5079384 "BET FN Shadow Stock Mgt."
         if TempItemLedgerEntry.FindSet(false) then
             repeat
                 if TempItemLedgerEntry."Serial No." <> '' then
-                    BETFNIdentificationCard.Get(TempItemLedgerEntry."Serial No.")
+                    BETFNIdentificationCard.Get(CopyStr(TempItemLedgerEntry."Serial No.", 1, MaxStrLen(BETFNIdentificationCard."No.")))
                 else
-                    BETFNIdentificationCard.Get(TempItemLedgerEntry."Lot No.");
+                    BETFNIdentificationCard.Get(CopyStr(TempItemLedgerEntry."Lot No.", 1, MaxStrLen(BETFNIdentificationCard."No.")));
                 IdentNoQty := TempItemLedgerEntry.Quantity;
                 BETFNIdentificationNoMgt.InsertReservationEntry(ItemJournalLine, BETFNIdentificationCard, IdentNoQty);
             until TempItemLedgerEntry.Next() = 0;
@@ -338,9 +338,9 @@ codeunit 5079384 "BET FN Shadow Stock Mgt."
             ReservationEntry.FindSet(true);
             repeat
                 if ReservationEntry."Serial No." <> '' then
-                    BETFNIdentificationCard.Get(ReservationEntry."Serial No.")
+                    BETFNIdentificationCard.Get(CopyStr(ReservationEntry."Serial No.", 1, MaxStrLen(BETFNIdentificationCard."No.")))
                 else
-                    BETFNIdentificationCard.Get(ReservationEntry."Lot No.");
+                    BETFNIdentificationCard.Get(CopyStr(ReservationEntry."Lot No.", 1, MaxStrLen(BETFNIdentificationCard."No.")));
                 IdentNoQty := ReservationEntry.Quantity;
                 BETFNIdentificationNoMgt.InsertReservationEntry(ItemJournalLine, BETFNIdentificationCard, IdentNoQty);
             until ReservationEntry.Next() = 0;

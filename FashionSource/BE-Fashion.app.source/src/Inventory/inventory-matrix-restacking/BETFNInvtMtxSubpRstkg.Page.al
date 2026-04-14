@@ -2177,7 +2177,7 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
         FashionSetup_LT.Get();
 
         KeepInStockQuantities_LT.Reset();
-        if KeepInStockQuantities_LT.Get(ItemVariant_P, ItemNo_P, FromLocationCode_P) then begin
+        if KeepInStockQuantities_LT.Get(ItemNo_P, ItemVariant_P, FromLocationCode_P, 0D) then begin
             if ToLocationCode_P = FashionSetup_LT."Central Warehouse Retail" then
                 KeepInStockQuantities_LT.Validate("Keep in Stock Quantity", 0)
             else
@@ -2189,7 +2189,7 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
         if ToLocationCode_P <> FashionSetup_LT."Central Warehouse Retail" then begin
             KeepInStockQuantities_LT.Reset();
-            if KeepInStockQuantities_LT.Get(ItemVariant_P, ItemNo_P, ToLocationCode_P) then begin
+            if KeepInStockQuantities_LT.Get(ItemNo_P, ItemVariant_P, ToLocationCode_P, 0D) then begin
                 KeepInStockQuantities_LT.Validate("Keep in Stock Quantity",
                                                   KeepInStockQuantities_LT."Keep in Stock Quantity" + RedistributedQty_P);
 

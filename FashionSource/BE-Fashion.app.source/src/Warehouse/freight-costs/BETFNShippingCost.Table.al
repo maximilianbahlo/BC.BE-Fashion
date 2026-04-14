@@ -17,11 +17,9 @@ table 5079268 "BET FN Shipping Cost"
 
     fields
     {
-        field(1; "Type of Calculation"; Option)
+        field(1; "Type of Calculation"; Enum "BET FN Type of Calculation")
         {
             Caption = 'Type of Calculation';
-            OptionCaption = 'Weight,Volume,No. of Shipping Units';
-            OptionMembers = Weight,Volume,"No. of Shipping Units";
             ToolTip = 'Specifies the Type of Calculation.';
         }
         field(2; "Shipping Agent Code"; Code[20])

@@ -97,7 +97,7 @@ page 5232708 "BET FN Mobile Inventory Matrix"
                             BETFNColours: Page "BET FN Colours";
                             BETFNModelAssignedColours: Page "BET FN Model Assigned Colours";
                         begin
-                            if Item.Get(ItemNoFilter_G) then begin // only if one item is specified
+                            if Item.Get(CopyStr(ItemNoFilter_G, 1, MaxStrLen(Item."No."))) then begin // only if one item is specified
                                 BETFNColoursAssigned.Reset();
                                 BETFNColoursAssigned.SetRange("Item No.", ItemNoFilter_G);
 
@@ -136,7 +136,7 @@ page 5232708 "BET FN Mobile Inventory Matrix"
                             BETFNAssigendSizeRuns: Page "BET FN Assigned Size Runs";
                             BETFNSizeRunList: Page "BET FN Size Run List";
                         begin
-                            if Item.Get(ItemNoFilter_G) then begin // only if one item is specified
+                            if Item.Get(CopyStr(ItemNoFilter_G, 1, MaxStrLen(Item."No."))) then begin // only if one item is specified
                                 BETFNSizeRunAssigend.Reset();
                                 BETFNSizeRunAssigend.SetRange("Item No.", ItemNoFilter_G);
 

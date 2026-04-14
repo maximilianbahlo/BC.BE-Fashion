@@ -63,10 +63,10 @@ table 5079389 "BET FN Sales Area"
             begin
                 case Type of
                     Type::Division:
-                        if Division_GT.Get(Code) then
+                        if Division_GT.Get(CopyStr(Code, 1, MaxStrLen(Division_GT."Code"))) then
                             Description := Division_GT.Description;
                     Type::"Main Waregroup":
-                        if MainWaregroup_GT.Get(Code) then
+                        if MainWaregroup_GT.Get(CopyStr(Code, 1, MaxStrLen(MainWaregroup_GT."Code"))) then
                             Description := MainWaregroup_GT.Description;
                     Type::"Item Category":
                         if ItemCategory_GT.Get(Code) then

@@ -22,7 +22,9 @@ table 5138644 "BET FN EDI Ptnr ItemHrchyConv"
             TableRelation = "BET FN EDI Partner";
             ToolTip = 'Specifies the EDI Partner Code.';
         }
+#pragma warning disable PC0020
         field(2; "Allocation Type"; Enum "BET FN EDI Allocation Type")
+#pragma warning restore PC0020
         {
             Caption = 'Allocation Type';
             ToolTip = 'Specifies the Allocation Type.';

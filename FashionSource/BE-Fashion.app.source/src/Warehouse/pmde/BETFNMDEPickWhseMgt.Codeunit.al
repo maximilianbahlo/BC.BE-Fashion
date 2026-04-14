@@ -647,7 +647,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
         if WarehouseActivityHeader.Type <> WarehouseActivityHeader.Type::Pick then
             Error(TypeNotValidErr);
 
-        Location.Get(TempBETFNMDEProcess."Location Code");
+        Location.Get(CopyStr(TempBETFNMDEProcess."Location Code", 1, MaxStrLen(Location.Code)));
 
         if TempBETFNMDEProcess."Next Bin Code For Pick" <> TempBETFNMDEProcess."Bin Code" then
             Error(NextBinNotScannedErr);
@@ -949,7 +949,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
                                                     + ' ' + ItemVariant."BET FN Size", 1, MaxStrLen(TempBETFNMDEProcess."Next Item Descr. For Pick"));
         TempBETFNMDEProcess."Next Bin Code For Pick" := TempWarehouseActivityLine."Bin Code";
 
-        if not Bin.Get(TempBETFNMDEProcess."Location Code", TempBETFNMDEProcess."Next Bin Code For Pick") then
+        if not Bin.Get(CopyStr(TempBETFNMDEProcess."Location Code", 1, MaxStrLen(Bin."Location Code")), TempBETFNMDEProcess."Next Bin Code For Pick") then
             Clear(Bin);
         if Bin.Description <> '' then
             TempBETFNMDEProcess."Next Bin Description For Pick" := Bin.Description
@@ -1362,7 +1362,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
         if WarehouseActivityHeader."BET FN Picking Carriage No" = '' then
             exit;
 
-        BETFNPickingCarriageHeader.Get(WarehouseActivityHeader."BET FN Picking Carriage No");
+        BETFNPickingCarriageHeader.Get(CopyStr(WarehouseActivityHeader."BET FN Picking Carriage No", 1, MaxStrLen(BETFNPickingCarriageHeader."No.")));
         BETFNPickingCarriageHeader.Status := BETFNPickingCarriageHeader.Status::"Picking Complete";
         BETFNPickingCarriageHeader.Modify();
     end;

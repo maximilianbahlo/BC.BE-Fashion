@@ -168,7 +168,7 @@ page 5407681 "BET FN Scan Check List"
                         Database::"Phys. Invt. Record Header":
                             begin
                                 PhysInvtRecordHeader.Reset();
-                                PhysInvtRecordHeader.Get(Rec."Source No.");
+                                PhysInvtRecordHeader.Get(Rec."Source No.", 0);
                                 PhysInvtRecordHeader.SetRecFilter();
                                 Page.Run(Page::"Phys. Inventory Recording");
                             end;

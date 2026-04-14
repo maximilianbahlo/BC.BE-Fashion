@@ -1060,8 +1060,10 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
 
         if BETFNFeatureKeyManagement.IsCronusEDIFieldLengthEnabled() then begin
             //Artikelkategoriekonvertierung NEW
+#pragma warning disable PC0013
             if not BETFNEDIItemCatConversion.Get(Vendor."No.", BETFNINPRICATLine."Product Group Code Vendor",
                BETFNINPRICATLine."Product Group Code BTE", BETFNINPRICATLine."Product Group Code DTB")
+#pragma warning restore PC0013
             then begin
                 BETFNEDIItemCatConversion.Init();
                 BETFNEDIItemCatConversion."Vendor No. internal" := Vendor."No.";
@@ -1087,8 +1089,10 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
             BETFNINPRICATLine."Item Category (internal)" := BETFNEDIItemCatConversion."Item Category Code"; //New Variant
         end else begin
             //Artikelkategoriekonvertierung OLD
+#pragma warning disable PC0013
             if not BETFNEDIItemCategoryConversion.Get(Vendor."No.", BETFNINPRICATLine."Product Group Code Vendor",
                BETFNINPRICATLine."Product Group Code BTE", BETFNINPRICATLine."Product Group Code DTB")
+#pragma warning restore PC0013
             then begin
 
                 BETFNEDIItemCategoryConversion.Init();
@@ -2140,7 +2144,9 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         if SuggestedRetailPrice <= 0 then
             SuggestedRetailPrice := GrSalesPrice;
 
+#pragma warning disable PC0013
         if CustomerPriceGroup.Get(SourceNo) then;       // Init!
+#pragma warning restore PC0013
 
         BETFNHelpersPriceCalc.CreatePriceListLine(PriceListLine,
                                     NextLineNo, // LineNo = 0

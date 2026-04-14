@@ -244,7 +244,7 @@
     },
     {
       "id": "PC0013",
-      "action": "None",
+      "action": "Warning",
       "justification": "[modified from Warning] Record.Get procedure arguments"
     },
     {
@@ -254,7 +254,7 @@
     },
     {
       "id": "PC0020",
-      "action": "None",
+      "action": "Warning",
       "justification": "[modified from Warning] Tables coupled with TransferFields must have matching fields."
     },
     {

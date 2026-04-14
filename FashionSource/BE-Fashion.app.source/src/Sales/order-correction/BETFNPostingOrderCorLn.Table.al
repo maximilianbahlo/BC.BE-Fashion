@@ -133,6 +133,7 @@ table 5079309 "BET FN Posting Order Cor Ln"
         {
             Caption = 'Substitute Item No. 2';
         }
+#pragma warning disable PC0020
         field(42; "Substitute Item Description"; Text[50])
         {
             Caption = 'Substitute Item Description';
@@ -140,6 +141,7 @@ table 5079309 "BET FN Posting Order Cor Ln"
             ObsoleteReason = 'Replaced by field "Substitute Item Descr."';
             ObsoleteTag = '26.5';
         }
+#pragma warning restore PC0020
         field(43; "Substitute Item Descr."; Text[100])
         {
             Caption = 'Substitute Item Description';

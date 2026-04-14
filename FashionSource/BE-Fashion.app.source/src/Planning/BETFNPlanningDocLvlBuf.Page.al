@@ -59,7 +59,7 @@ page 5138646 "BET FN Planning Doc Lvl Buf"
     var
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
         vert_L: Integer;
-        DocNo_L: Text[30];
+        DocNo_L: Text[20];
     begin
         Rec.FilterGroup(2);
         if not Evaluate(DocNo_L, Rec.GetFilter("Planning Document No.")) then

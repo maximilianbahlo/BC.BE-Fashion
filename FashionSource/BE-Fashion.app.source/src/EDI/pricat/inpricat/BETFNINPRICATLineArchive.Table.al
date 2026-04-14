@@ -656,7 +656,9 @@ table 5079452 "BET FN IN PRICAT Line Archive"
         {
             Caption = 'Season (internal)';
         }
+#pragma warning disable PC0020
         field(5407708; "Item Category (internal)"; Code[10])
+#pragma warning restore PC0020
         {
             Caption = 'Item Category (internal)';
         }

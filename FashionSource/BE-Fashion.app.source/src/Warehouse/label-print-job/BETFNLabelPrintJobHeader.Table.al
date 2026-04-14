@@ -113,7 +113,7 @@ table 5079320 "BET FN Label Print Job Header"
                             Error(SalesCodeBlankErr, FieldCaption("Sales Code"));
                         "Sales Type"::"Customer Price Group":
                             begin
-                                CustomerPriceGroup_LT.Get("Sales Code");
+                                CustomerPriceGroup_LT.Get(CopyStr("Sales Code", 1, MaxStrLen(CustomerPriceGroup_LT."Code")));
                                 "Currency Code" := CustomerPriceGroup_LT."BET FN Currency Code";
                             end;
                         "Sales Type"::Customer:

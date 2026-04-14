@@ -218341,7 +218341,7 @@
         </trans-unit>
         <trans-unit id="Page 161601526 - Action 2882327954 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Create purchase orders to mirror sales documents that vendors send to you. This enables you to record the cost of purchases and to track accounts payable. Posting purchase orders dynamically updates inventory levels so that you can minimize inventory costs and provide better customer service. Purchase orders allow partial receipts, unlike with purchase invoices, and enable drop shipment directly from your vendor to your customer. Purchase orders can be created automatically from PDF or image files from your vendors by using the Incoming Documents feature.</source>
-          <target state="translated">Einkaufsreklamationen erstellen, um Verkaufsbelege widerzuspiegeln, die Kreditoren an Sie senden. Dies ermöglicht Ihnen das Erfassen der Kosten der Einkäufe und das Nachverfolgen der Verbindlichkeiten. Durch dynamisches Buchen von Bestellungen werden die Lagerebenen aktualisiert, sodass Sie Lagerkosten minimieren und besseren Debitorenservice bieten können. Bestellungen erlauben Teillieferungen und ermöglichen im Gegensatz zu Einkaufsrechnungen Direktlieferungen von Ihrem Kreditor an Ihren Debitor. Bestellungen können von Ihren Kreditoren automatisch mithilfe der Funktion "Eingehende Belege" aus PDF- oder Bilddateien erstellt werden.</target>
+          <target state="translated">Einkaufsreklamationen erstellen, um Verkaufsbelege widerzuspiegeln, die Kreditoren an Sie senden. Dies ermöglicht Ihnen das Erfassen der Kosten der Einkäufe und das Nachverfolgen der Verbindlichkeiten. Durch dynamisches Buchen von Bestellungen werden die Lagerebenen aktualisiert, sodass Sie Lagerkosten minimieren und besseren Debitorenservice bieten können. Bestellungen erlauben Teillieferungen und ermöglichen im Gegensatz zu Einkaufsrechnungen Direktlieferungen von Ihrem Kreditor an Ihren Debitor. Bestellungen können von Ihren Kreditoren automatisch mithilfe der Funktion "Eingehende Belege" aus PDF- oder Bilddateien erstellt werden.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Logistician Role Center - Action Purchase Orders - Property ToolTip</note>
         </trans-unit>
@@ -224353,7 +224353,7 @@
         </trans-unit>
         <trans-unit id="Page 2970281539 - Action 1020083076 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>View or set up sales price lines for products that you sell to the customer. A product price is automatically granted on invoice lines when the specified criteria are met, such as customer, quantity, or ending date.</source>
-          <target state="translated">Zeigen Sie Verkaufspreiszeilen für Produkte, die Sie an den Debitor verkaufen, an, oder richten Sie sie ein. Ein Produktpreis wird automatisch in Rechnungszeilen gewährt, wenn die angegebenen Kriterien erfüllt sind, z. B. Debitor, Menge oder Enddatum.</target>
+          <target state="translated">Zeigen Sie Verkaufspreiszeilen für Produkte, die Sie an den Debitor verkaufen, an, oder richten Sie sie ein. Ein Produktpreis wird automatisch in Rechnungszeilen gewährt, wenn die angegebenen Kriterien erfüllt sind, z. B. Debitor, Menge oder Enddatum.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Contact List - Action PriceLines - Property ToolTip</note>
         </trans-unit>
@@ -224365,7 +224365,7 @@
         </trans-unit>
         <trans-unit id="Page 2970281539 - Action 3453557664 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>View or set up sales price lists for products that you sell to the customer. A product price is automatically granted on invoice lines when the specified criteria are met, such as customer, quantity, or ending date.</source>
-          <target state="translated">Zeigen Sie Verkaufspreislisten für Produkte, die Sie an den Debitor verkaufen, an, oder richten Sie sie ein. Ein Produktpreis wird automatisch in Rechnungszeilen gewährt, wenn die angegebenen Kriterien erfüllt sind, z. B. Debitor, Menge oder Enddatum.</target>
+          <target state="translated">Zeigen Sie Verkaufspreislisten für Produkte, die Sie an den Debitor verkaufen, an, oder richten Sie sie ein. Ein Produktpreis wird automatisch in Rechnungszeilen gewährt, wenn die angegebenen Kriterien erfüllt sind, z. B. Debitor, Menge oder Enddatum.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Contact List - Action PriceLists - Property ToolTip</note>
         </trans-unit>
@@ -225919,7 +225919,7 @@
         </trans-unit>
         <trans-unit id="Page 1416773058 - Control 2307065988 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the in-transit code for the transfer order, such as a shipping agent.</source>
-          <target state="translated">Gibt den In Transit Code für den Umlagerungsauftrag wie z. B. einen Zusteller an.</target>
+          <target state="translated">Gibt den In Transit Code für den Umlagerungsauftrag wie z. B. einen Zusteller an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Transfer Order - Control In-Transit Code - Property ToolTip</note>
         </trans-unit>
@@ -226021,7 +226021,7 @@
         </trans-unit>
         <trans-unit id="Page 1416773058 - Action 84074407 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>View statistical information about the transfer order, such as the quantity and total weight transferred.</source>
-          <target state="translated">Zeigt statistische Informationen über den Umlagerungsauftrag an, wie z. B. die übertragene Menge und das Gesamtgewicht.</target>
+          <target state="translated">Zeigt statistische Informationen über den Umlagerungsauftrag an, wie z. B. die übertragene Menge und das Gesamtgewicht.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Transfer Order - Action Statistics - Property ToolTip</note>
         </trans-unit>
@@ -247429,7 +247429,7 @@
         </trans-unit>
         <trans-unit id="Page 3115175750 - Action 3453557664 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>View or set up sales price lists for products that you sell to the customer. A product price is automatically granted on invoice lines when the specified criteria are met, such as customer, quantity, or ending date.</source>
-          <target state="translated">Zeigen Sie Verkaufspreislisten für Produkte, die Sie an den Debitor verkaufen, an, oder richten Sie sie ein. Ein Produktpreis wird automatisch in Rechnungszeilen gewährt, wenn die angegebenen Kriterien erfüllt sind, z. B. Debitor, Menge oder Enddatum.</target>
+          <target state="translated">Zeigen Sie Verkaufspreislisten für Produkte, die Sie an den Debitor verkaufen, an, oder richten Sie sie ein. Ein Produktpreis wird automatisch in Rechnungszeilen gewährt, wenn die angegebenen Kriterien erfüllt sind, z. B. Debitor, Menge oder Enddatum.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Retail Action - Action PriceLists - Property ToolTip</note>
         </trans-unit>
@@ -247675,7 +247675,7 @@
         </trans-unit>
         <trans-unit id="Page 3192767364 - Action 3453557664 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>View or set up sales price lists for products that you sell to the customer. A product price is automatically granted on invoice lines when the specified criteria are met, such as customer, quantity, or ending date.</source>
-          <target state="translated">Zeigen Sie Verkaufspreislisten für Produkte, die Sie an den Debitor verkaufen, an, oder richten Sie sie ein. Ein Produktpreis wird automatisch in Rechnungszeilen gewährt, wenn die angegebenen Kriterien erfüllt sind, z. B. Debitor, Menge oder Enddatum.</target>
+          <target state="translated">Zeigen Sie Verkaufspreislisten für Produkte, die Sie an den Debitor verkaufen, an, oder richten Sie sie ein. Ein Produktpreis wird automatisch in Rechnungszeilen gewährt, wenn die angegebenen Kriterien erfüllt sind, z. B. Debitor, Menge oder Enddatum.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Retail Action List - Action PriceLists - Property ToolTip</note>
         </trans-unit>
@@ -259129,7 +259129,7 @@
         </trans-unit>
         <trans-unit id="Page 3170142284 - Control 2105307182 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies how many units, such as pieces, boxes, or cans, of the item are in inventory.</source>
-          <target state="translated">Gibt an, wie viele Einheiten (z. B. Stück, Schachteln oder Dosen) eines Artikels am Lager verfügbar sind.</target>
+          <target state="translated">Gibt an, wie viele Einheiten (z. B. Stück, Schachteln oder Dosen) eines Artikels am Lager verfügbar sind.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Temp Item List - Control Inventory - Property ToolTip</note>
         </trans-unit>
