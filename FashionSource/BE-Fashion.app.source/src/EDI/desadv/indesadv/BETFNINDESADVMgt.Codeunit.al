@@ -472,16 +472,6 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         exit(not INDESADVHeader_PT."Has Error");
     end;
 
-    [IntegrationEvent(false, false)]
-    local procedure OnCheckINDESADV_AfterFilterWarehouseReceiptHeader(BETFNINDESADVHeader: Record "BET FN IN DESADV Header"; var WarehouseReceiptHeader: Record "Warehouse Receipt Header")
-    begin
-    end;
-
-    [IntegrationEvent(false, false)]
-    local procedure OnCheckINDESADV_AfterFilterPostedWarehouseReceiptHeader(BETFNINDESADVHeader: Record "BET FN IN DESADV Header"; var PostedWhseReceiptHeader: Record "Posted Whse. Receipt Header")
-    begin
-    end;
-
     procedure CheckINDESADVLine(var INDESADVHeader_PT: Record "BET FN IN DESADV Header"; var INDESADVLine_PT: Record "BET FN IN DESADV Line"): Boolean
     var
         ItemReference: Record "Item Reference";
@@ -579,13 +569,18 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         end;
 
         if (INDESADVLine_PT."Purchase Order No. (int.)" <> '') and (INDESADVLine_PT."Purchase Order Line No. (int.)" <> 0) and (INDESADVLine_PT."Delivery Qty (internal)" > 0) then begin
-            PurchaseLine.SetAutoCalcFields("BET FN Outstanding Qty In Whse");
-            PurchaseLine.SetLoadFields("Outstanding Quantity");
-            PurchaseLine.Get(PurchaseLine."Document Type"::Order, INDESADVLine_PT."Purchase Order No. (int.)", INDESADVLine_PT."Purchase Order Line No. (int.)"); // must exist
+            IsHandled := false;
+            this.OnCheckINDESADVLine_BeforeCheckSufficientOutstandingQuantity(INDESADVHeader_PT, INDESADVLine_PT, IsHandled);
 
-            if PurchaseLine."BET FN Outstanding Qty In Whse" >= PurchaseLine."Outstanding Quantity" then begin
-                INDESADVLine_PT."Has Error" := true;
-                EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN DESADV Line", INDESADVLine_PT."Document No.", INDESADVLine_PT."Line No.", EDIErrorCodesSetup_LT."Order Quantity not Valid", StrSubstNo(NoRemainingQtyForWhseRcptErr, INDESADVLine_PT."Purchase Order No. (int.)", INDESADVLine_PT."Purchase Order Line No. (int.)"), '');
+            if not IsHandled then begin
+                PurchaseLine.SetAutoCalcFields("BET FN Outstanding Qty In Whse");
+                PurchaseLine.SetLoadFields("Outstanding Quantity");
+                PurchaseLine.Get(PurchaseLine."Document Type"::Order, INDESADVLine_PT."Purchase Order No. (int.)", INDESADVLine_PT."Purchase Order Line No. (int.)"); // must exist
+
+                if PurchaseLine."BET FN Outstanding Qty In Whse" >= PurchaseLine."Outstanding Quantity" then begin
+                    INDESADVLine_PT."Has Error" := true;
+                    EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN DESADV Line", INDESADVLine_PT."Document No.", INDESADVLine_PT."Line No.", EDIErrorCodesSetup_LT."Order Quantity not Valid", StrSubstNo(NoRemainingQtyForWhseRcptErr, INDESADVLine_PT."Purchase Order No. (int.)", INDESADVLine_PT."Purchase Order Line No. (int.)"), '');
+                end;
             end;
         end;
 
@@ -1689,6 +1684,21 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnProcessInDesadv_OnBeforeCompressInDesadvLine(var BETFNINDESADVHeader: Record "BET FN IN DESADV Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCheckINDESADV_AfterFilterWarehouseReceiptHeader(BETFNINDESADVHeader: Record "BET FN IN DESADV Header"; var WarehouseReceiptHeader: Record "Warehouse Receipt Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCheckINDESADV_AfterFilterPostedWarehouseReceiptHeader(BETFNINDESADVHeader: Record "BET FN IN DESADV Header"; var PostedWhseReceiptHeader: Record "Posted Whse. Receipt Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCheckINDESADVLine_BeforeCheckSufficientOutstandingQuantity(BETFNINDESADVHeader: Record "BET FN IN DESADV Header"; var BETFNINDESADVLine: Record "BET FN IN DESADV Line"; var IsHandled: Boolean)
     begin
     end;
 }
