@@ -660,11 +660,9 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
         WarehouseShipmentHeader_LT.ReadIsolation := IsolationLevel::UpdLock;
         if WarehouseShipmentHeader_LT.FindSet() then
             repeat
-                if not WhseShipmentAlreadyInMultiPicking(WarehouseShipmentHeader_LT) then begin
+                if not WhseShipmentAlreadyInMultiPicking(WarehouseShipmentHeader_LT) then
                     AddWhseShptHeader(TempWarehouseShipmentHeader_LTT, WarehouseShipmentHeader_LT);
-                    NoOfWhseShipmentsToCollect_L -= 1;
-                end;
-            until (WarehouseShipmentHeader_LT.Next() = 0) or (NoOfWhseShipmentsToCollect_L = 0);
+            until (WarehouseShipmentHeader_LT.Next() = 0) or (TempWarehouseShipmentHeader_LTT.Count() = NoOfWhseShipmentsToCollect_L);
 
         if TempWarehouseShipmentHeader_LTT.Count() > 0 then
             exit(CreateWhsePickFromWhseWorksheetLine(TempWarehouseShipmentHeader_LTT, LocationCode_P));
