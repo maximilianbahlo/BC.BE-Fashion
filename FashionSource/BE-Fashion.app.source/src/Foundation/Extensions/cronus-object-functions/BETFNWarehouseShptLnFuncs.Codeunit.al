@@ -64,6 +64,7 @@ codeunit 5138701 "BET FN Warehouse Shpt Ln Funcs"
     procedure FillFNFieldsInTransLine2ShptLine(var WhseShptLine_PT: Record "Warehouse Shipment Line"; TransLine_PT: Record "Transfer Line")
     begin
         WhseShptLine_PT.Validate(WhseShptLine_PT."Item No.", TransLine_PT."Item No.");
+        WhseShptLine_PT.Validate(WhseShptLine_PT."BET FN Item No 2", TransLine_PT."BET FN Item No 2");
         WhseShptLine_PT.Validate(WhseShptLine_PT."Variant Code", TransLine_PT."Variant Code");
         WhseShptLine_PT."BET FN GTIN Code" := TransLine_PT."BET FN GTIN Code";
         WhseShptLine_PT."BET FN Shpt Date (Source No.)" := TransLine_PT."Shipment Date";
