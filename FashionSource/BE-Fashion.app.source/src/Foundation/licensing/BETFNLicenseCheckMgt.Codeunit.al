@@ -22,11 +22,11 @@ codeunit 5079286 "BET FN License Check Mgt"
     /// <returns></returns>
     procedure IsModuleEnabled(EnableMessage: Boolean; ThrowError: Boolean; ShowContact: Boolean): Boolean
     var
-        BETLIZModuleMgt: Codeunit "BET LIZ Module Mgt.";
+        LicenseFacade: Codeunit "License Facade";
         BETFNBEFashionContact: Page "BET FN BE-Fashion Contact";
         IsEnabled: Boolean;
     begin
-        IsEnabled := BETLIZModuleMgt.IsModuleEnabled(BeFashionPrefixTok, Enum::"BET LIZ Module"::FN_Trial, Enum::"BET LIZ Module"::FN_Basic, EnableMessage, ThrowError);
+        IsEnabled := LicenseFacade.IsModuleEnabled(BeFashionPrefixTok, Enum::"License Module"::FN_Trial, Enum::"License Module"::FN_Basic, EnableMessage, ThrowError);
         if (not IsEnabled) and ShowContact then begin
             BETFNBEFashionContact.RunModal();
             Error(''); // make sure to break current action

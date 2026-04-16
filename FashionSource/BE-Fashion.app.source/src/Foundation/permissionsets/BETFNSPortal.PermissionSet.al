@@ -1,7 +1,7 @@
 permissionset 5079202 "BET FN S. Portal"
 {
     Caption = 'Supplier Portal';
-    IncludedPermissionSets = LOGIN, "Permissions & Licenses - Read", "BET LIZ Modul Mgt.";
+    IncludedPermissionSets = LOGIN, "Permissions & Licenses - Read", "License Mgt. User";
     ExcludedPermissionSets = "BET FN S. Portal Ex.";
     Assignable = true;
     Access = Public;
