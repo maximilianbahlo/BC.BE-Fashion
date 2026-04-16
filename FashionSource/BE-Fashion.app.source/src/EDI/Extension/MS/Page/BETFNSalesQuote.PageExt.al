@@ -65,24 +65,6 @@ pageextension 5079307 "BET FN Sales Quote" extends "Sales Quote"
                                         BETFNEDIExportHandler."EDI Document Type"::"OUT PRICAT", BETFNEDIExportHandler, BETFNEDIExportHandler.Status::Create, true, Enum::"BET FN EDI OUT Processing Type"::" ");
                     end;
                 }
-                action("BET FN Item Proposal For PRICAT")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Item Proposal for PRICAT';
-                    ToolTip = 'Item Proposal for PRICAT';
-                    Image = CreateForm;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#37237 Pending - No longer needed';
-                    ObsoleteTag = '25.5';
-
-                    trigger OnAction()
-                    var
-                        BETFNItemProporsalPRICAT: Report "BET FN Item Proposal PRICAT";
-                    begin
-                        BETFNItemProporsalPRICAT.SetOfferForItemProposalPRICAT(Rec);
-                        BETFNItemProporsalPRICAT.RunModal();
-                    end;
-                }
             }
         }
     }

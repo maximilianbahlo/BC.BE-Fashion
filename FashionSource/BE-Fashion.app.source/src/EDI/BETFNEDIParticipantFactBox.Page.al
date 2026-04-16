@@ -1,4 +1,4 @@
-﻿/// <summary>
+/// <summary>
 /// [edi]
 /// Modules: 
 /// </summary>
@@ -28,13 +28,6 @@ page 5407760 "BET FN EDI Participant FactBox"
                 field("Source No."; Rec."Source No.")
                 {
                 }
-                field("Source Type"; Rec."Source Type")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#37690 Pending - replaced by "SourceType" Enum';
-                    ObsoleteTag = '25,5';
-                    Visible = false;
-                }
                 field("SourceType"; Rec."SourceType")
                 {
                 }
@@ -51,19 +44,6 @@ page 5407760 "BET FN EDI Participant FactBox"
             group("Ungemappte Informationen")
             {
                 Visible = false;
-                field("Unmapped Item Category"; UnmappedItemCategory_G)
-                {
-                    ToolTip = 'Specifies the Unmapped Item Category.';
-                    Caption = 'Unmapped Item Categories';
-#pragma warning disable AL0432                    
-                    LookupPageId = "BET FN EDI Item Category Conv";
-                    TableRelation = "BET FN EDI Item Category Conv" where("Vendor No. internal" = field("Source No."), "Item Category Code" = const(''));
-#pragma warning restore AL0432
-                    Visible = not this.EDIFieldsVisibility;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#32422: replaced by field Unmapped Item Category 2';
-                    ObsoleteTag = '25.0';
-                }
                 field("Unmapped Item Category 2"; UnmappedItemCategory_G)
                 {
                     ToolTip = 'Specifies the Unmapped Item Category.';

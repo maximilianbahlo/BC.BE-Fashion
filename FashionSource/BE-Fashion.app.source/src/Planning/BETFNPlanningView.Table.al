@@ -1,4 +1,4 @@
-﻿/// <summary>
+/// <summary>
 /// [planning]
 /// Modules: 
 /// </summary>
@@ -621,7 +621,7 @@ table 5138649 "BET FN Planning View"
         }
         field(2514; "Plan Purch. Limit 1"; Decimal)
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '25.2';
             ObsoleteReason = '#35131 Pending removal - field will be removed in future updates';
 
@@ -630,7 +630,7 @@ table 5138649 "BET FN Planning View"
         }
         field(2515; "Plan Purch. Limit 2"; Decimal)
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '25.2';
             ObsoleteReason = '#35131 Pending removal - field will be removed in future updates';
 
@@ -639,7 +639,7 @@ table 5138649 "BET FN Planning View"
         }
         field(2516; "Plan Purch. Limit 3"; Decimal)
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '25.2';
             ObsoleteReason = '#35131 Pending removal - field will be removed in future updates';
 
@@ -648,7 +648,7 @@ table 5138649 "BET FN Planning View"
         }
         field(2517; "Plan Purch. Limit 4"; Decimal)
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '25.2';
             ObsoleteReason = '#35131 Pending removal - field will be removed in future updates';
 
@@ -657,7 +657,7 @@ table 5138649 "BET FN Planning View"
         }
         field(2518; "Plan Purch. Limit 5"; Decimal)
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '25.2';
             ObsoleteReason = '#35131 Pending removal - field will be removed in future updates';
 
@@ -948,7 +948,7 @@ table 5138649 "BET FN Planning View"
         {
             Caption = 'Ref. Calc. Closing Inv. %';
 
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.4';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
             ToolTip = 'Specifies the Ref. Calc. Closing Inv. %.';
@@ -1195,23 +1195,12 @@ table 5138649 "BET FN Planning View"
 
     trigger OnModify()
     var
-        PlanDoc_LT: Record "BET FN Planning Document";
-        PlanFunctions_LC: Codeunit "BET FN Planning Functions";
         IsHandled: Boolean;
         AlterationOfFixedLinesNotAllowedErr: Label 'Alteration of fixed lines not allowed.';
     begin
         OnBeforeModify(Rec, xRec, IsHandled);
         if IsHandled then
             exit;
-
-        // Ändern von Ist-Zeilen unterbinden
-        PlanDoc_LT.Get("Planning Document No.");
-
-        if PlanFunctions_LC.CheckActualLine(PlanDoc_LT, Date) then begin
-            Rec := xRec;
-            exit;
-        end;
-
         if xRec.Fixed = Fixed then
             if Fixed then begin
                 Message(AlterationOfFixedLinesNotAllowedErr);

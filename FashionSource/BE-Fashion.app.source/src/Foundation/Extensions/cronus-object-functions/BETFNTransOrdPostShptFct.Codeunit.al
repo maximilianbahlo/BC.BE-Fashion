@@ -19,33 +19,6 @@ codeunit 5079340 "BET FN Trans Ord Post Shpt Fct"
     end;
 
     /// <summary>
-    /// SetSupressCommitTransferShipment.
-    /// </summary>
-    /// <param name="TransferOrderPostShipment">VAR Codeunit "TransferOrder-Post Shipment".</param>
-    [Obsolete('#33964: SuppressCommit is now handled via an event.', '25.0')]
-    procedure SetSupressCommitTransferShipment(var TransferOrderPostShipment: Codeunit "TransferOrder-Post Shipment")
-    begin
-        TransferOrderPostShipment.SetSuppressCommit(true);
-    end;
-
-    /// <summary>
-    /// [fn-core] Show error if cronus posting codeunit is used without suppress commit.
-    /// </summary>
-    /// <param name="SuppressCommit"></param>
-    [Obsolete('#33964: suppressed commit is now handled via an event. The procedure will be removed.', '25.0')]
-    procedure ShowNoSuppressCommitError(SuppressCommit: Boolean)
-    var
-        BETFNFashionSetup: Record "BET FN Fashion Setup";
-        NoSuppressCommitErr: Label 'The transfer order posting codeunit must be called with SuppressCommit set to true.';
-    begin
-        BETFNFashionSetup.Get();
-        if not BETFNFashionSetup."Suppress Commit" then
-            exit;
-        if not SuppressCommit then
-            Error(NoSuppressCommitErr);
-    end;
-
-    /// <summary>
     /// Direct transfer must not be booked via COD 5704/5705 if it is to be booked via FN functionality
     /// Instead, Codeunit "TransferOrder-Without Transfer" must be used
     /// </summary>

@@ -1308,22 +1308,6 @@ table 5138678 "BET FN Model Procedure Line"
 
     end;
 
-    [Obsolete('#37518 not needed - will be removed in the future', '25.5')]
-    procedure SetOrderStatus_AssistEdit(var ProcLine_PT: Record "BET FN Model Procedure Line")
-    // var
-    //     ProcessChainHeader_LT: Record "Process Chain Header";
-    //     PurchHead_LT: Record "Purchase Header";
-    begin
-        //ML FD 20.04.12
-        /*
-        ProcessChainHeader_LT.Get(ProcLine_PT."Process Chain No.");
-        PurchHead_LT.Get(PurchHead_LT."Document Type"::Order,ProcessChainHeader_LT."Assigned Order No.");
-        PurchHead_LT.Validate("Order Status (Variable)",ProcLine_PT."Linked To var. Order Status");
-        PurchHead_LT.Modify();
-        */
-
-    end;
-
     procedure UpdatePurchOrderDates(OrderNo_P: Code[20])
     var
         ProcLine_LT: Record "BET FN Model Procedure Line";

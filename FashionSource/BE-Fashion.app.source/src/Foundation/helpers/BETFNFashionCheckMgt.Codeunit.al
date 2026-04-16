@@ -518,41 +518,6 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
     end;
 
     /// <summary>
-    /// FindDependenciesPerName.
-    /// </summary>
-    /// <param name="FieldRef">FieldRef.</param>
-    [Obsolete('Not used', '25.1')]
-    procedure FindDependenciesPerName(FieldRef: FieldRef)
-    var
-        TempAllObjWithCaption: Record AllObjWithCaption temporary;
-        FieldSearch: Record "Field";
-        FieldToFindWith: Record "Field";
-        RecRefSearch: RecordRef;
-        RecRefToFindWith: RecordRef;
-        ViewText: Text[250];
-    begin
-        RecRefToFindWith := FieldRef.Record();
-        FieldToFindWith.Get(RecRefToFindWith.Number(), FieldRef.Number());
-
-        FieldSearch.Reset();
-        FieldSearch.SetRange(FieldName, FieldToFindWith.FieldName);
-        if FieldSearch.FindSet() then
-            repeat
-                RecRefSearch.Open(FieldSearch.TableNo);
-#pragma warning disable AA0217
-                ViewText := CopyStr(StrSubstNo('SORTING(%1) WHERE(%2=%3)', RecRefSearch.CurrentKey(), FieldRef.Caption(),
-                  FieldRef.Value()), 1, MaxStrLen(ViewText));
-#pragma warning restore AA0217
-                if RecRefSearch.FindFirst() then begin
-                    TempAllObjWithCaption.Init();
-                    TempAllObjWithCaption."Object Type" := TempAllObjWithCaption."Object Type"::Table;
-                    TempAllObjWithCaption."Object ID" := RecRefSearch.Number();
-                    TempAllObjWithCaption.Insert();
-                end;
-            until FieldSearch.Next() = 0;
-    end;
-
-    /// <summary>
     /// FindTransactions.
     /// </summary>
     /// <param name="ItemNo">Code[20].</param>

@@ -1,4 +1,4 @@
-﻿/// <summary>
+/// <summary>
 /// [store-manager]
 /// </summary>
 page 5407563 "BET FN Mobile Contact List"
@@ -1001,28 +1001,6 @@ page 5407563 "BET FN Mobile Contact List"
             {
                 Caption = 'Prices & Discounts';
                 Visible = false;
-
-                actionref(PriceLists_Promoted; PriceLists)
-                {
-                    ObsoleteReason = '#32289 Pending removal - Action not used';
-                    ObsoleteState = Pending;
-                    ObsoleteTag = '25.2';
-                    Visible = false;
-                }
-                actionref(PriceLines_Promoted; PriceLines)
-                {
-                    ObsoleteReason = '#32289 Pending removal - Action not used';
-                    ObsoleteState = Pending;
-                    ObsoleteTag = '25.2';
-                    Visible = false;
-                }
-                actionref(DiscountLines_Promoted; DiscountLines)
-                {
-                    ObsoleteReason = '#32289 Pending removal - Action not used';
-                    ObsoleteState = Pending;
-                    ObsoleteTag = '25.2';
-                    Visible = false;
-                }
             }
             group(Category_Category5)
             {
@@ -1135,12 +1113,6 @@ page 5407563 "BET FN Mobile Contact List"
     procedure SetSelection(var Contact: Record Contact)
     begin
         CurrPage.SetSelectionFilter(Contact);
-    end;
-
-    [IntegrationEvent(false, false)]
-    [Obsolete('#36025 Pending removal. Use Event on standard contact list.', '25.2')]
-    local procedure OnBeforeUpdateContactBusinessRelationOnContacts(Contact: Record Contact; var IsHandled: Boolean)
-    begin
     end;
 }
 

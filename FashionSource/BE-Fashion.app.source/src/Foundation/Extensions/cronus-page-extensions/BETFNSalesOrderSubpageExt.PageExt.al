@@ -379,23 +379,6 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
                                     "Document Line No." = field("Line No.");
                 RunPageMode = View;
             }
-            action("BET FN Select Item Substitution")
-            {
-                ApplicationArea = All;
-                Caption = 'Select Item Substitution';
-                ToolTip = 'Select Item Substitution';
-                ObsoleteState = Pending;
-                ObsoleteReason = '#21730 Action will be removed in the Future because Action exists in the Base Application';
-                ObsoleteTag = '25.2';
-                Image = SelectItemSubstitution;
-                Visible = false;
-                Enabled = false;
-
-                trigger OnAction()
-                begin
-                    Rec.ShowItemSub();
-                end;
-            }
             action("BET FN Value Added Service")
             {
                 ApplicationArea = All;

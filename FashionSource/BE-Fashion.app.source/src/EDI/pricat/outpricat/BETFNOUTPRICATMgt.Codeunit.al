@@ -1183,23 +1183,6 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
             until SalesShipmentLine_LT.Next() = 0;
     end;
 
-    [Obsolete('#36315: Use ResetForNewExport in BET FN EDI OUT EDI Message Mgt. instead.', '25.5')]
-    procedure ReExportToFile(var BETFNOUTPRICATHeader: Record "BET FN OUT PRICAT Header")
-    var
-        BETFNEDIExportHandler: Record "BET FN EDI Export Handler";
-    begin
-        BETFNOUTPRICATHeader."File created" := false;
-        BETFNOUTPRICATHeader."File Creation Date" := 0D;
-        BETFNOUTPRICATHeader."File Creation Time" := 0T;
-        BETFNOUTPRICATHeader."File Name" := '';
-        BETFNOUTPRICATHeader.Modify();
-
-        BETFNEDIExportHandler.ReadIsolation := BETFNEDIExportHandler.ReadIsolation::UpdLock;
-        BETFNEDIExportHandler.Get(BETFNOUTPRICATHeader."Export Entry No.");
-        BETFNEDIExportHandler.Status := BETFNEDIExportHandler.Status::Export;
-        BETFNEDIExportHandler.Modify();
-    end;
-
     [IntegrationEvent(false, false)]
     local procedure OnCreatePRICATLineSlsLnBeforePRICATModify(BETFNOUTPRICATHeader: Record "BET FN OUT PRICAT Header"; var BETFNOUTPRICATLine: Record "BET FN OUT PRICAT Line"; SalesLine: Record "Sales Line");
     begin

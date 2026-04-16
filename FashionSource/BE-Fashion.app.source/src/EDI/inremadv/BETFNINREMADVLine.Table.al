@@ -6,13 +6,11 @@ table 5232533 "BET FN IN REMADV Line"
 {
 
     Caption = 'IN REMADV Line';
-    LookupPageId = "BET FN IN REMADV Lines";
-    DrillDownPageId = "BET FN IN REMADV Lines";
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
-    ObsoleteState = Pending;
+    ObsoleteState = Removed;
     ObsoleteReason = '#37394 Pending - IN REMADV message will be ommited from the system';
     ObsoleteTag = '25.5';
 

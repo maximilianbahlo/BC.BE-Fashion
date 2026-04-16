@@ -200,16 +200,5 @@ table 5138641 "BET FN Planning Level"
     var
         IndexTableNotFoundErr: Label 'Index table not found.';
         RenameNotAllowedErr: Label 'Rename not possible. Please delete and create new.';
-
-    /// <summary>
-    /// CheckUsed.
-    /// </summary>
-    /// <param name="PlanLevel_P">Record "BET FN Planning Level".</param>
-    /// <returns>Return value of type Boolean.</returns>
-    [Obsolete('#35131 Pending removal - procedure will be removed in future', '25.2')]
-
-    procedure CheckUsed(PlanLevel_P: Record "BET FN Planning Level"): Boolean
-    begin
-    end;
 }
 

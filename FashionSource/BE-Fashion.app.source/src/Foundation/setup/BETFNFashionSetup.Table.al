@@ -1,4 +1,4 @@
-﻿/// <summary>
+/// <summary>
 /// [fn-core]
 /// Modules: [scancheck] [restacking] [price-management] [core-data-creation] [inventory-valuation]
 /// </summary>
@@ -115,7 +115,7 @@ table 5079200 "BET FN Fashion Setup"
         {
             Caption = 'Redistribution';
             TableRelation = "No. Series";
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '25.0';
             ObsoleteReason = '#33434 Field will be removed, because of usage.';
             ToolTip = 'Specifies the number-series for Redistributions.';
@@ -524,7 +524,7 @@ table 5079200 "BET FN Fashion Setup"
         {
             Caption = 'Disable Reservation';
             ToolTip = 'Specifies if Reservation is disabled.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#18447 Pending removal - field will be removed in the future.';
             ObsoleteTag = '25.1';
         }
@@ -888,7 +888,7 @@ table 5079200 "BET FN Fashion Setup"
         {
             Caption = 'Check Warehouse Employee';
             ToolTip = 'Specifies if Warehouse Employee will be checked.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#34646 Pending removal - Field will be removed.';
             ObsoleteTag = '25.1';
         }
@@ -913,7 +913,7 @@ table 5079200 "BET FN Fashion Setup"
         field(5407839; "Use Order Type (Variable) Pur."; Boolean)
         {
             Caption = 'Use Order Type (Variable) (Purchase)';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#34316 Pending removal - field will be removed in the future, because of no essential usage.';
             ObsoleteTag = '25.1';
             ToolTip = 'Specifies if Order Type (Variable) is used.';
@@ -1271,7 +1271,7 @@ table 5079200 "BET FN Fashion Setup"
         {
             Caption = 'Advanced Consignment Handling';
             InitValue = true;
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#31289 - Will be removed in the future.';
             ObsoleteTag = '24.0';
             ToolTip = 'Specifies if advanced consignment handling should be used.';
@@ -1491,32 +1491,7 @@ table 5079200 "BET FN Fashion Setup"
     end;
 
     var
-        ValueEntry: Record "Value Entry";
         XMustNotBeLikeYErr: Label '%1 must not be like %2.', Comment = '%1, %2';
-
-    /// <summary>
-    /// CheckEntries.
-    /// </summary>
-    [Obsolete('Not Used and moved to C BETFNFashionDimensionMgt.', '25.2')]
-
-    procedure CheckEntries()
-    var
-        YouCannotChangeDimensionsErr: Label 'There are Postings. You can not change the dimensions.';
-    begin
-        ValueEntry.Reset();
-        if not ValueEntry.IsEmpty() then
-            Error(YouCannotChangeDimensionsErr);
-    end;
-
-    /// <summary>
-    /// CheckIfReservationIsDisabled.
-    /// </summary>
-    /// <returns>Return value of type Boolean.</returns>
-
-    [Obsolete('#18447 FashionSetup."Disable Reservation --> removed', '25.1')]
-    procedure CheckIfReservationIsDisabled(): Boolean
-    begin
-    end;
 
     /// <summary>
     /// IsTestDatabase.

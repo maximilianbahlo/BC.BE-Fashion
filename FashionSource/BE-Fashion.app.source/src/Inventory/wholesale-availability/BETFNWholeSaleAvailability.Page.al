@@ -1,4 +1,4 @@
-﻿/// <summary>
+/// <summary>
 /// [wholesale-availability]
 /// Modules: 
 /// </summary>
@@ -311,36 +311,6 @@ page 5079307 "BET FN Whole Sale Availability"
     {
         area(Processing)
         {
-            action(Prev10)
-            {
-                Caption = 'Prev. Location';
-                ToolTip = 'Prev. Location';
-                Image = PreviousSet;
-                Visible = false;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#32253 Pending removal - not working -> useless';
-                ObsoleteTag = '24.2';
-                trigger OnAction()
-                begin
-                    //GetNextLocation(1);  // 1=Rückwärts
-                    Calculate();
-                end;
-            }
-            action(Next10)
-            {
-                Caption = 'Next Location';
-                ToolTip = 'Next Location';
-                Image = NextSet;
-                Visible = false;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#32253 Pending removal - not working -> useless';
-                ObsoleteTag = '24.2';
-                trigger OnAction()
-                begin
-                    //GetNextLocation(0);  // 0=Vorwärts
-                    Calculate();
-                end;
-            }
             action(Calc)
             {
                 Caption = 'Calculate Values';
@@ -358,20 +328,6 @@ page 5079307 "BET FN Whole Sale Availability"
             group(Category_Process)
             {
                 Caption = 'Process';
-#pragma warning disable AL0432
-                actionref(Prev10_Promoted; Prev10)
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#32253 Pending removal - not working -> useless';
-                    ObsoleteTag = '24.2';
-                }
-                actionref(Next10_Promoted; Next10)
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#32253 Pending removal - not working -> useless';
-                    ObsoleteTag = '24.2';
-                }
-#pragma warning restore AL0432
                 actionref(Calc_Promoted; Calc)
                 {
                 }
@@ -553,13 +509,6 @@ page 5079307 "BET FN Whole Sale Availability"
     begin
         if ItemColour_P <> '' then
             ItemColour_G := ItemColour_P;
-    end;
-
-    [Obsolete('#32253 Pending removal - useless ', '24.2')]
-    procedure GetNextLocation(ForwardBack_P: Option Forward,Back)
-    var
-        Location_LT: Record Location;
-    begin
     end;
 
     procedure GetAvailability()

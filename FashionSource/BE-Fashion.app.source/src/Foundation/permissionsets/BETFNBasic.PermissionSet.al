@@ -151,12 +151,6 @@ permissionset 5079201 "BET FN Basic"
                 tabledata "BET FN IN DESADV Line Arch" = RIMD,
                 tabledata "BET FN OUT DESADV Header" = RIMD,
                 tabledata "BET FN OUT DESADV Line" = RIMD,
-#pragma warning disable AL0432 // Task#37394 
-                tabledata "BET FN IN REMADV Header" = RIMD,
-                tabledata "BET FN IN REMADV Header Arch" = RIMD,
-                tabledata "BET FN IN REMADV Line" = RIMD,
-                tabledata "BET FN IN REMADV Line Archive" = RIMD,
-#pragma warning restore AL0432 // Task#37394 
                 tabledata "BET FN IN INVOIC Hdr Ext Arch" = RIMD,
                 tabledata "BET FN IN INVOIC Header" = RIMD,
                 tabledata "BET FN IN INVOIC Header Arch" = RIMD,
@@ -184,7 +178,6 @@ permissionset 5079201 "BET FN Basic"
                 tabledata "BET FN OUT ORDRSP Header" = RIMD,
                 tabledata "BET FN OUT ORDRSP Line" = RIMD,
 #pragma warning disable AL0432
-                tabledata "BET FN OUT RECADV Header" = RIMD,
                 tabledata "BET FN OUT RECADV Line" = RIMD,
 #pragma warning restore AL0432
                 tabledata "BET FN IN PRICAT Header" = RIMD,

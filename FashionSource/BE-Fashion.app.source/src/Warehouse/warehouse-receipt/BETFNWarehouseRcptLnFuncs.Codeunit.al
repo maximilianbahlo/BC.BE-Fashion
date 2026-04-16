@@ -609,12 +609,6 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
         end;
     end;
 
-    [Obsolete('replaced by Cronus Over-Receipt module', '24.0')]
-    [IntegrationEvent(false, false)]
-    local procedure OnBeforeConfirmIncreaseOrderQty(var WarehouseReceiptLine_PT: Record "Warehouse Receipt Line"; xWarehouseReceiptLine_PT: Record "Warehouse Receipt Line"; var WarehouseReceiptHeader_LT: Record "Warehouse Receipt Header"; CurrFieldNo_P: Integer; var IsHandled: Boolean);
-    begin
-    end;
-
     [IntegrationEvent(false, false)]
     local procedure OnAfterCheckQuantities_FN(WarehouseReceiptLine: Record "Warehouse Receipt Line")
     begin

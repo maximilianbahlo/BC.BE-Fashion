@@ -92,18 +92,6 @@ codeunit 5079357 "BET FN Ingredient Mgt"
             exit(StrSubstNo(InformationTextLbl, BETFNIngredientContentLocal.Code));
     end;
 
-    [Obsolete('Replaced by OnBeforeGenerateIngredientContentDescription2. Second Variable is false', '25.4')]
-    [IntegrationEvent(false, false)]
-    local procedure OnBeforeGenerateIngredientContentDescription(var Rec: Record "BET FN Ingredient Content"; var BETFNIngredientContent: Record "BET FN Ingredient Content"; var IsHandled: Boolean)
-    begin
-    end;
-
-    [Obsolete('Replaced by OnAfterGenerateIngredientContentDescription2. Second Variable is false', '25.4')]
-    [IntegrationEvent(false, false)]
-    local procedure OnAfterGenerateIngredientContentDescription(var Rec: Record "BET FN Ingredient Content"; IngredientText: Text; var BETFNIngredientContent: Record "BET FN Ingredient Content")
-    begin
-    end;
-
     [IntegrationEvent(false, false)]
     local procedure OnBeforeGenerateIngredientContentDescription2(var Rec: Record "BET FN Ingredient Content"; var BETFNIngredientContentLine: Record "BET FN Ingredient Content Line"; var IsHandled: Boolean)
     begin

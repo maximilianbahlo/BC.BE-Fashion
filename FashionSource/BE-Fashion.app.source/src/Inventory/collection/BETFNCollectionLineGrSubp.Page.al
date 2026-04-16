@@ -71,7 +71,7 @@ page 5138728 "BET FN Collection Line Gr Subp"
                     //DecimalPlaces = 0:0;
                     Editable = false;
                 }
-                field("Value"; Value_G)
+                field(Value; Value_G)
                 {
                     ToolTip = 'Specifies the Value.';
                     Caption = 'Status';
@@ -162,112 +162,6 @@ page 5138728 "BET FN Collection Line Gr Subp"
         Value_G: Decimal;
         NosOfItems_G: Integer;
         NosOfReleasedItems_G: Integer;
-
-        //[Obsolete('Not Used and moved to BET FN Fashion Dimension Mgt.', '25.2')]
-        DimCaption: array[10] of Text[30];
-
-    /// <summary>
-    /// ShowDim.
-    /// </summary>
-    [Obsolete('Not Used and moved to BET FN Fashion Dimension Mgt.', '25.2')]
-    procedure ShowDim()
-    var
-        FashionSetup: Record "BET FN Fashion Setup";
-        FashionDim_LT: Record Dimension;
-    begin
-        FashionSetup.Reset();
-        FashionSetup.Get();
-
-        if FashionSetup.FDim1 <> '' then begin
-            FashionDim_LT.Get(FashionSetup.FDim1);
-            if FashionDim_LT.Name <> '' then
-                DimCaption[1] := CopyStr('12,' + FashionDim_LT.Name + ',1', 1, MaxStrLen(DimCaption[1]))
-            else
-                DimCaption[1] := '12,' + FashionSetup.FDim1 + ',1'
-        end else
-            DimCaption[1] := '12,' + 'Dimension 1' + ',1';
-
-        if FashionSetup.FDim2 <> '' then begin
-            FashionDim_LT.Get(FashionSetup.FDim2);
-            if FashionDim_LT.Name <> '' then
-                DimCaption[2] := CopyStr('12,' + FashionDim_LT.Name + ',1', 1, MaxStrLen(DimCaption[2]))
-            else
-                DimCaption[2] := '12,' + FashionSetup.FDim2 + ',1'
-        end else
-            DimCaption[2] := '12,' + 'Dimension 2' + ',1';
-
-        if FashionSetup.FDim3 <> '' then begin
-            FashionDim_LT.Get(FashionSetup.FDim3);
-            if FashionDim_LT.Name <> '' then
-                DimCaption[3] := CopyStr('12,' + FashionDim_LT.Name + ',1', 1, MaxStrLen(DimCaption[3]))
-            else
-                DimCaption[3] := '12,' + FashionSetup.FDim3 + ',1'
-        end else
-            DimCaption[3] := '12,' + 'Dimension 3' + ',1';
-
-        if FashionSetup.FDim4 <> '' then begin
-            FashionDim_LT.Get(FashionSetup.FDim4);
-            if FashionDim_LT.Name <> '' then
-                DimCaption[4] := CopyStr('12,' + FashionDim_LT.Name + ',1', 1, MaxStrLen(DimCaption[4]))
-            else
-                DimCaption[4] := '12,' + FashionSetup.FDim4 + ',1'
-        end else
-            DimCaption[4] := '12,' + 'Dimension 4' + ',1';
-
-        if FashionSetup.FDim5 <> '' then begin
-            FashionDim_LT.Get(FashionSetup.FDim5);
-            if FashionDim_LT.Name <> '' then
-                DimCaption[5] := CopyStr('12,' + FashionDim_LT.Name + ',1', 1, MaxStrLen(DimCaption[5]))
-            else
-                DimCaption[5] := '12,' + FashionSetup.FDim5 + ',1'
-        end else
-            DimCaption[5] := '12,' + 'Dimension 5' + ',1';
-
-        if FashionSetup.FDim6 <> '' then begin
-            FashionDim_LT.Get(FashionSetup.FDim6);
-            if FashionDim_LT.Name <> '' then
-                DimCaption[6] := CopyStr('12,' + FashionDim_LT.Name + ',1', 1, MaxStrLen(DimCaption[6]))
-            else
-                DimCaption[6] := '12,' + FashionSetup.FDim6 + ',1'
-        end else
-            DimCaption[6] := '12,' + 'Dimension 6' + ',1';
-
-        if FashionSetup.FDim7 <> '' then begin
-            FashionDim_LT.Get(FashionSetup.FDim7);
-            if FashionDim_LT.Name <> '' then
-                DimCaption[7] := CopyStr('12,' + FashionDim_LT.Name + ',1', 1, MaxStrLen(DimCaption[7]))
-            else
-                DimCaption[7] := '12,' + FashionSetup.FDim7 + ',1'
-        end else
-            DimCaption[7] := '12,' + 'Dimension 7' + ',1';
-
-        if FashionSetup.FDim8 <> '' then begin
-            FashionDim_LT.Get(FashionSetup.FDim8);
-            if FashionDim_LT.Name <> '' then
-                DimCaption[8] := CopyStr('12,' + FashionDim_LT.Name + ',1', 1, MaxStrLen(DimCaption[8]))
-            else
-                DimCaption[8] := '12,' + FashionSetup.FDim8 + ',1'
-        end else
-            DimCaption[8] := '12,' + 'Dimension 8' + ',1';
-
-        if FashionSetup.FDim9 <> '' then begin
-            FashionDim_LT.Get(FashionSetup.FDim9);
-            if FashionDim_LT.Name <> '' then
-                DimCaption[9] := CopyStr('12,' + FashionDim_LT.Name + ',1', 1, MaxStrLen(DimCaption[9]))
-            else
-                DimCaption[9] := '12,' + FashionSetup.FDim9 + ',1'
-        end else
-            DimCaption[9] := '12,' + 'Dimension 9' + ',1';
-
-        if FashionSetup.FDim10 <> '' then begin
-            FashionDim_LT.Get(FashionSetup.FDim10);
-            if FashionDim_LT.Name <> '' then
-                DimCaption[10] := CopyStr('12,' + FashionDim_LT.Name + ',1', 1, MaxStrLen(DimCaption[10]))
-            else
-                DimCaption[10] := '12,' + FashionSetup.FDim10 + ',1'
-        end else
-            DimCaption[10] := '12,' + 'Dimension 10' + ',1';
-    end;
 
     /// <summary>
     /// FormCreateItems.

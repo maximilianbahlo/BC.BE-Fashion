@@ -69,7 +69,7 @@ tableextension 5232703 "BET FN Transfer Header Ext" extends "Transfer Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Shipping No.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#35273 Pending removal - field will be removed in the future. Use the Shipment No. field instead.';
             ObsoleteTag = '25.1';
 

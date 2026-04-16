@@ -63,24 +63,6 @@ codeunit 5232563 "BET FN Get Source Docs Mgt"
     end;
 
     /// <summary>
-    /// Fill FN fields on warehouse receipt header with values from purchase line.
-    /// </summary>
-    /// <param name="WarehouseRequest">source</param>
-    /// <param name="WarehouseReceiptHeader">target</param>
-    [Obsolete('#18567 Pending Removal - Use FillFNFieldsForPurchaseLineOnRcptHeader_FN2 instead.', '25.0')]
-    procedure FillFNFieldsForPurchaseLineOnRcptHeader_FN(WarehouseRequest: Record "Warehouse Request"; var WarehouseReceiptHeader: Record "Warehouse Receipt Header")
-    begin
-        if CheckIfWhseRcptLinesExist_FN(WarehouseReceiptHeader) then
-            WarehouseReceiptHeader.TestField("BET FN Source Type", Database::"Purchase Line")
-        else begin
-            WarehouseReceiptHeader."BET FN Source Type" := Database::"Purchase Line";
-            WarehouseReceiptHeader."BET FN Source No" := WarehouseRequest."Source No.";
-            AddWhsReceiptHeaderFieldsFromPurchaseHeader_FN(WarehouseRequest, WarehouseReceiptHeader);
-            WarehouseReceiptHeader.Modify();
-        end;
-    end;
-
-    /// <summary>
     /// Fill FN fields on warehouse receipt header with values from purchase line, if Whse Receipt Header was created
     /// </summary>
     /// <param name="WarehouseRequest"></param>
@@ -100,46 +82,6 @@ codeunit 5232563 "BET FN Get Source Docs Mgt"
                 WarehouseReceiptHeader.Modify();
             end;
     end;
-
-    /// <summary>
-    /// Fill FN fields on warehouse receipt header with values from purchase line, if Whse Receipt HEader was manually created 
-    /// </summary>
-    /// <param name="WarehouseRequest"></param>
-    /// <param name="WarehouseReceiptHeader"></param>
-    /// <param name="OnHeaderCreated"></param>
-    /// <param name="LineCreated"></param>
-    /// <param name="PurchaseLine"></param>
-    [Obsolete('#18567 Pending Removal - Use FillFNFieldsForPurchaseLineOnRcptHeader_FN2 instead.', '25.0')]
-    procedure FillFNFieldsForPurchaseLineOnRcptHeader_FN(WarehouseRequest: Record "Warehouse Request"; var WarehouseReceiptHeader: Record "Warehouse Receipt Header"; OnHeaderCreated: Boolean; LineCreated: Boolean; PurchaseLine: Record "Purchase Line")
-    begin
-        if OnHeaderCreated and LineCreated and (WarehouseReceiptHeader."BET FN Source Type" = 0) then begin
-            WarehouseReceiptHeader."BET FN Source Type" := Database::"Purchase Line";
-            WarehouseReceiptHeader."BET FN Source Subtype" := PurchaseLine."Document Type".AsInteger();
-            WarehouseReceiptHeader."BET FN Source No" := PurchaseLine."Document No.";
-            AddWhsReceiptHeaderFieldsFromPurchaseHeader_FN(WarehouseRequest, WarehouseReceiptHeader);
-
-            WarehouseReceiptHeader.Modify();
-        end;
-    end;
-
-    /// <summary>
-    /// Fill FN fields on warehouse receipt header with values from transfer line.
-    /// </summary>
-    /// <param name="WarehouseRequest">source</param>
-    /// <param name="WarehouseReceiptHeader">target</param>
-    [Obsolete('#18567 Pending Removal - Use FillFNFieldsForTransferLineOnRcptHeader_FN2 instead.', '25.0')]
-    procedure FillFNFieldsForTransferLineOnRcptHeader_FN(WarehouseRequest: Record "Warehouse Request"; var WarehouseReceiptHeader: Record "Warehouse Receipt Header")
-    begin
-        if CheckIfWhseRcptLinesExist_FN(WarehouseReceiptHeader) then
-            WarehouseReceiptHeader.TestField("BET FN Source Type", Database::"Transfer Line")
-        else begin
-            WarehouseReceiptHeader."BET FN Source Type" := Database::"Transfer Line";
-            WarehouseReceiptHeader."BET FN Source No" := WarehouseRequest."Source No.";
-            AddWhsReceiptHeaderFieldsFromTransferHeader_FN(WarehouseRequest, WarehouseReceiptHeader);
-            WarehouseReceiptHeader.Modify();
-        end;
-    end;
-
     /// <summary>
     /// Fill FN fields on warehouse receipt header with values from transfer line.
     /// </summary>
@@ -159,26 +101,6 @@ codeunit 5232563 "BET FN Get Source Docs Mgt"
                 WarehouseReceiptHeader.Modify();
             end;
     end;
-
-    /// <summary>
-    /// Fill FN fields on warehouse receipt header with values from sales line.
-    /// </summary>
-    /// <param name="WarehouseRequest">source</param>
-    /// <param name="WarehouseReceiptHeader">target</param>
-    [Obsolete('#18567 Pending Removal - Use FillFNFieldsForSalesLineOnRcptHeader_FN2 instead.', '25.0')]
-    procedure FillFNFieldsForSalesLineOnRcptHeader_FN(WarehouseRequest: Record "Warehouse Request"; var WarehouseReceiptHeader: Record "Warehouse Receipt Header")
-    begin
-        if CheckIfWhseRcptLinesExist_FN(WarehouseReceiptHeader) then
-            WarehouseReceiptHeader.TestField("BET FN Source Type", Database::"Sales Line")
-        else begin
-            WarehouseReceiptHeader."BET FN Source Type" := Database::"Sales Line";
-            WarehouseReceiptHeader."BET FN Source No" := WarehouseRequest."Source No.";
-            WarehouseReceiptHeader."BET FN Source Subtype" := WarehouseRequest."Source Subtype";
-            AddWhsReceiptHeaderFieldsFromSalesHeader_FN(WarehouseRequest, WarehouseReceiptHeader);
-            WarehouseReceiptHeader.Modify();
-        end;
-    end;
-
     /// <summary>
     /// Fill FN fields on warehouse receipt header with values from sales line.
     /// </summary>
@@ -298,26 +220,6 @@ codeunit 5232563 "BET FN Get Source Docs Mgt"
         WarehouseReceiptHeader."BET FN Destination No" := TransferHeader."Transfer-to Code";
         WarehouseReceiptHeader."BET FN Shipping Agent Code" := TransferHeader."Shipping Agent Code";
         WarehouseReceiptHeader."BET FN Expected Receipt Date" := TransferHeader."Receipt Date";
-    end;
-
-    /// <summary>
-    /// Fill FN Fields on Warehouse Shipment Header from Purch. Return Header
-    /// </summary>
-    /// <param name="WarehouseShipmentHeader"></param>
-    /// <param name="PurchaseHeader"></param>
-    [Obsolete('#18567 Pending Removal - Use FillFNFieldsForPurchLineOnShipmentHeader instead.', '25.0')]
-    procedure FillFNFieldsPurchHeaderOnShipmentHeader(var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; PurchaseHeader: Record "Purchase Header")
-    begin
-        if WarehouseShipmentHeader."BET FN Source Type" <> 0 then
-            exit;
-
-        if PurchaseHeader."Document Type" <> "Purchase Document Type"::"Return Order" then
-            exit;
-
-        WarehouseShipmentHeader."BET FN Source Type" := Database::"Purchase Line";
-        WarehouseShipmentHeader."BET FN Source Subtype" := PurchaseHeader."Document Type".AsInteger();
-        WarehouseShipmentHeader."BET FN Source No" := PurchaseHeader."No.";
-        WarehouseShipmentHeader.Modify();
     end;
 
     /// <summary>

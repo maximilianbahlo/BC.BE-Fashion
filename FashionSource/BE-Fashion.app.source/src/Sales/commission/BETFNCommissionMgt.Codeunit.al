@@ -2178,14 +2178,6 @@ codeunit 5079326 "BET FN Commission Mgt"
     begin
     end;
 
-    [Obsolete('#37250 Pending removal - event will be removed in future updates, use OnBeforeModifyPuchaseLn_CreatePurchInvFromComDoc', '25.4')]
-    [IntegrationEvent(false, false)]
-    local procedure OnBeforeModifyPurchaseLine_CreatePurchInvFromComDoc(var PurchaseLine: Record "Purchase Line";
-                                                                        var CommCalculationHeader: Record "BET FN Commission Calcu Hdr")
-
-    begin
-    end;
-
     [IntegrationEvent(false, false)]
     local procedure OnBeforeModifyPurchaseLn_CreatePurchInvFromComDoc(var PurchaseLine: Record "Purchase Line";
                                                                      var CommissionLine: Record "BET FN Commission Calcu Ln")
@@ -2202,16 +2194,6 @@ codeunit 5079326 "BET FN Commission Mgt"
     local procedure OnBeforeDocumentCommissionLineInsert_CreateSalesCommissionLines(var DocumentCommissionLine_LT: Record "BET FN Document Commission Ln";
                                                                                     var SalesLine_PT: Record "Sales Line";
                                                                                     Agent_LT: Record "BET FN Agent")
-    begin
-    end;
-
-    [Obsolete('#37250 Pending removal - event will be removed in future updates, use OnBeforeCalcCommission_CalcCommissionFromDocComLine', '25.4')]
-    [IntegrationEvent(false, false)]
-    local procedure OnBeforeCalcCommissionFromDocComLine(var DocCommissionLine: Record "BET FN Document Commission Ln";
-                                                             DocAmt: Decimal;
-                                                             DocAmtVAT: Decimal;
-                                                             DocDiscPercent: Decimal;
-                                                             var IsHandled: Boolean)
     begin
     end;
 

@@ -47,27 +47,6 @@ page 5079344 "BET FN Washing Labels"
                 {
                     Visible = false;
                 }
-                field(Fontsize; Rec.Fontsize)
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = 'Font is not used anymore to show the washing label symbols.';
-                    ObsoleteTag = '25.2';
-                    Visible = false;
-                }
-                field(Width; Rec.Width)
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = 'Font is not used anymore to show the washing label symbols.';
-                    ObsoleteTag = '25.2';
-                    Visible = false;
-                }
-                field(Height; Rec.Height)
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = 'Font is not used anymore to show the washing label symbols.';
-                    ObsoleteTag = '25.2';
-                    Visible = false;
-                }
                 field(Sequence; Rec.Sequence)
                 {
                     Visible = false;

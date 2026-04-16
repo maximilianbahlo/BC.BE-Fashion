@@ -1,4 +1,4 @@
-﻿/// <summary>
+/// <summary>
 /// [edi]
 /// Modules: 
 /// </summary>
@@ -52,7 +52,7 @@ table 5407710 "BET FN EDI Export Handler"
         field(7; "EDI Source Type"; Integer)
         {
             Caption = 'EDI Source Type';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#37397 Pending - no longer needed';
             ObsoleteTag = '25.5';
         }
@@ -61,14 +61,14 @@ table 5407710 "BET FN EDI Export Handler"
             Caption = 'EDI Source Subtype';
             OptionCaption = '0,1,2,3,4,5,6,7,8,9,10';
             OptionMembers = "0","1","2","3","4","5","6","7","8","9","10";
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#37397 Pending - no longer needed';
             ObsoleteTag = '25.5';
         }
         field(9; "EDI Source No."; Code[20])
         {
             Caption = 'EDI Source No.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#37397 Pending - no longer needed';
             ObsoleteTag = '25.5';
         }
@@ -107,7 +107,7 @@ table 5407710 "BET FN EDI Export Handler"
         key(Key3; "EDI Source No.", "EDI Source Type", "EDI Source Subtype")
         {
             MaintainSiftIndex = false;
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#37397 Pending - no longer needed';
             ObsoleteTag = '25.5';
         }

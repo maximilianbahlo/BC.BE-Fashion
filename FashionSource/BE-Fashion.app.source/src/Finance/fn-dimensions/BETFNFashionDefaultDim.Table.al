@@ -1,4 +1,4 @@
-﻿/// <summary>
+/// <summary>
 /// [fn-dimensions]
 /// Modules: 
 /// </summary>
@@ -223,7 +223,7 @@ table 5079368 "BET FN Fashion Default Dim"
         }
         field(5; "Value Posting"; Option)
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#35395 Pending removal - field will be removed in the future.';
             ObsoleteTag = '25.2';
 
@@ -316,52 +316,6 @@ table 5079368 "BET FN Fashion Default Dim"
             exit(StrSubstNo('%1 %2', SourceTableName_L, NewNo_L));
 
         exit('');
-    end;
-
-
-    [Obsolete('Pending removal - #35395 - Repalced by CU BET FN Fashion Dimension Mgt.', '25.2.')]
-    procedure FashDimNeedInput(TableNo_P: Integer; Code_P: Code[20]; var DimEdit_P: array[10] of Boolean)
-    var
-        FashDefDim_LT: Record "BET FN Fashion Default Dim";
-        FashSetup_LT: Record "BET FN Fashion Setup";
-        DimCode_L: Code[20];
-        i: Integer;
-    begin
-        FashSetup_LT.Get();
-        for i := 1 to 10 do begin
-            case i of
-                1:
-                    DimCode_L := FashSetup_LT.FDim1;
-                2:
-                    DimCode_L := FashSetup_LT.FDim2;
-                3:
-                    DimCode_L := FashSetup_LT.FDim3;
-                4:
-                    DimCode_L := FashSetup_LT.FDim4;
-                5:
-                    DimCode_L := FashSetup_LT.FDim5;
-                6:
-                    DimCode_L := FashSetup_LT.FDim6;
-                7:
-                    DimCode_L := FashSetup_LT.FDim7;
-                8:
-                    DimCode_L := FashSetup_LT.FDim8;
-                9:
-                    DimCode_L := FashSetup_LT.FDim9;
-                10:
-                    DimCode_L := FashSetup_LT.FDim10;
-            end;
-            DimEdit_P[i] := false;
-            if DimCode_L <> '' then begin
-                FashDefDim_LT.Reset();
-                FashDefDim_LT.SetRange("Table ID", TableNo_P);
-                FashDefDim_LT.SetRange("No.", Code_P);
-                FashDefDim_LT.SetRange("Dimension Code", DimCode_L);
-                FashDefDim_LT.SetRange("Value Posting", FashDefDim_LT."Value Posting"::"Code Mandatory");
-                if not FashDefDim_LT.IsEmpty() then
-                    DimEdit_P[i] := true;
-            end;
-        end;
     end;
 
     procedure FashDimCaptions(var DimCaption_P: array[10] of Text[100])

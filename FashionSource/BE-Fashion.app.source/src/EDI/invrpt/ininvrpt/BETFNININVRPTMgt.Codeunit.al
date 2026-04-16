@@ -760,26 +760,6 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
 
         exit(not ININVRPTHeader_PT."Has Error");
     end;
-
-    [Obsolete('#37238 Pending removal - Parameter_P -> var removed: use internal proc. GetEDIPartnerFromGLN instead  ', '25.5')]
-    procedure GetEDIPartnerFromGLN(GLN_P: Text[13]; Parameter_P: Text[35]; var EDIPartner_P: Code[10]): Boolean
-    var
-        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
-        EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
-        InternalParticipantNo_L: Code[20];
-        ErrorText_L: Text;
-    begin
-        Clear(EDIMgt_LC);
-        EDIMgt_LC.GetInternalParticipantNo4(GLN_P, Enum::"BET FN EDI Source Part. Type"::Customer, InternalParticipantNo_L, ErrorText_L);
-        if ErrorText_L <> '' then begin
-            EDIPartner_P := '';
-            exit(false);
-        end else
-            EDIPartner_P := EDIPartnerMgt_LC.GetEdiPartnerCode(InternalParticipantNo_L, 0);
-
-        exit(true);
-    end;
-
     internal procedure GetEDIPartnerFromGLN(GLN_P: Text[13]; var EDIPartner_P: Code[10]): Boolean
     var
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";

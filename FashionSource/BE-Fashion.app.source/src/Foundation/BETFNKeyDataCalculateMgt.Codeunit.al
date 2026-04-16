@@ -123,39 +123,6 @@ codeunit 5232655 "BET FN Key Data Calculate Mgt"
         exit(true);
     end;
 
-
-    /// <summary>
-    /// GetAverageUnitCostFromExternal.
-    /// </summary>
-    /// <param name="ItemNo_P">Code[20].</param>
-    /// <param name="VariantCode_P">Code[10].</param>
-    /// <param name="Location_P">Code[10].</param>
-    /// <param name="DateFilter_P">Text[50].</param>
-    /// <param name="LastUnitCost_P">Boolean.</param>
-    /// <param name="UnitCost_P">VAR Decimal.</param>
-    /// <returns>Return value of type Boolean.</returns>
-    [Obsolete('#15543 Pending removal - Use GetAverageUnitCostFromExternal2 instead', '25.0')]
-    procedure GetAverageUnitCostFromExternal(ItemNo_P: Code[20]; VariantCode_P: Code[10]; Location_P: Code[10]; DateFilter_P: Text[50]; LastUnitCost_P: Boolean; var UnitCost_P: Decimal): Boolean
-    begin
-
-        if ItemNo_P = '' then
-            exit(false);
-
-        if VariantCode_P = '' then
-            exit(false);
-
-        if Location_P = '' then
-            exit(false);
-
-        UnitCost_P := CalculateAvarageUnitCost(ItemNo_P,
-                                               VariantCode_P,
-                                               Location_P,
-                                               true); //Last positiv Unit Cost
-
-
-        exit(true)
-    end;
-
     /// <summary>
     /// GetAverageUnitCostFromExternal2.
     /// </summary>

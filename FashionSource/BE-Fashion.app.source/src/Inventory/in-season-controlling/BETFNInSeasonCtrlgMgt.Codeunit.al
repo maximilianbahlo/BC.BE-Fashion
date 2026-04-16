@@ -1213,18 +1213,6 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
     end;
 
     /// <summary>
-    /// CheckIfRestackExist.
-    /// </summary>
-    /// <param name="ItemNo_P">Code[20].</param>
-    /// <param name="ColourCode_P">Code[35].</param>
-    /// <returns>Return value of type Boolean.</returns>
-    [Obsolete('#35256. Pending removal - not needed, no calls', '25.1')]
-    procedure CheckIfRestackExist(ItemNo_P: Code[20]; ColourCode_P: Code[35]): Boolean
-    begin
-
-    end;
-
-    /// <summary>
     /// UpdateGrSalesPriceRedLine.
     /// </summary>
     /// <param name="ControllingMatrix_PTT">Temporary VAR Record "BET FN In Season Ctrlg Mtx".</param>

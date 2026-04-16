@@ -1,4 +1,4 @@
-﻿/// <summary>
+/// <summary>
 /// [edi]
 /// Modules: 
 /// </summary>
@@ -31,7 +31,7 @@ table 5079487 "BET FN EDI Event Journal"
         {
             Caption = 'Event Date';
             ToolTip = 'Specifies the Event Date.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#37396 Pending - refactor: replaced by "Event Timestamp"';
             ObsoleteTag = '25.5';
         }
@@ -39,7 +39,7 @@ table 5079487 "BET FN EDI Event Journal"
         {
             Caption = 'Event Time';
             ToolTip = 'Specifies the Event Time.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#37396 Pending - refactor: replaced by "Event Timestamp"';
             ObsoleteTag = '25.5';
         }
@@ -59,7 +59,7 @@ table 5079487 "BET FN EDI Event Journal"
             OptionCaption = 'Import,Export';
             OptionMembers = Import,Export;
             ToolTip = 'Specifies the Event Type.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#37711 Pending - replaced by "EventType"';
             ObsoleteTag = '25.5';
         }
@@ -77,7 +77,7 @@ table 5079487 "BET FN EDI Event Journal"
         {
             Caption = 'Start Time';
             ToolTip = 'Specifies the Start Time.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#37396 Pending - refactor: replaced by "Start Timestamp"';
             ObsoleteTag = '25.5';
         }
@@ -90,7 +90,7 @@ table 5079487 "BET FN EDI Event Journal"
         {
             Caption = 'End Time';
             ToolTip = 'Specifies the End Time.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#37396 Pending - refactor: replaced by "End Timestamp"';
             ObsoleteTag = '25.5';
         }
@@ -103,7 +103,7 @@ table 5079487 "BET FN EDI Event Journal"
         {
             Caption = 'Error Text';
             ToolTip = 'Specifies the Error Text.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#37396 Pending - refactor: replaced by "ErrorText"';
             ObsoleteTag = '25.5';
         }

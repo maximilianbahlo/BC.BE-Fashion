@@ -144,7 +144,7 @@ tableextension 5232561 "BET FN Return Shipment Hdr Ext" extends "Return Shipment
             FieldClass = FlowField;
             ToolTip = 'Specifies the Quantity that is received but not invoiced.';
             ObsoleteReason = '#35122 Field will be replaced by 5079200; "BET FN Quantity Rcd Not Inv"';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '25.2';
         }
         field(5079485; "BET FN Quantity In Invoice"; Decimal)
@@ -158,7 +158,7 @@ tableextension 5232561 "BET FN Return Shipment Hdr Ext" extends "Return Shipment
             FieldClass = FlowField;
             ToolTip = 'Specifies the quantity that is alreade contained in an invoice.';
             ObsoleteReason = '#35122 Field will be replaced by 5079201; "BET FN Quantity In Inv"';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '25.2';
         }
         field(5079490; "BET FN Vendor Shipment No"; Code[35])

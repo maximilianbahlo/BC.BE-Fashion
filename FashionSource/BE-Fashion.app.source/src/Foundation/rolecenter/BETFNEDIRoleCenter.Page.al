@@ -283,15 +283,6 @@ page 5232615 "BET FN EDI Role Center"
                     ToolTip = 'EDI Size Conversion.';
                     RunObject = page "BET FN EDI Size Conversion";
                 }
-                action("EDI Item Category Conversion")
-                {
-                    Caption = 'EDI Item Category Conversion';
-                    ToolTip = 'EDI Item Category Conversion.';
-                    RunObject = page "BET FN EDI Item Category Conv";
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#32422: replaced by action &Item Categories New';
-                    ObsoleteTag = '25.0';
-                }
                 action("EDI Item Category Conversion New")
                 {
                     Caption = 'EDI Item Category Conversion';
@@ -367,9 +358,11 @@ page 5232615 "BET FN EDI Role Center"
                 {
                     Caption = 'IN REMADV Archive';
                     ToolTip = 'IN REMADV Archive';
-#pragma warning disable AL0432 // Task#37394 
-                    RunObject = page "BET FN IN REMADV Archive List";
-#pragma warning restore AL0432 // Task#37394 
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'Pending removal - not used anymore (will be removed in version 30.5)';
+                    ObsoleteTag = '27.5';
+                    Visible = false;
+                    RunObject = page "BET FN IN ORDERS Archive List"; //To avoid warning
                 }
                 action("IN ORDERS Archive")
                 {

@@ -6,13 +6,11 @@ table 5232662 "BET FN OUT RECADV Header"
 {
 
     Caption = 'OUT RECADV Header';
-    DrillDownPageId = "BET FN OUT RECADV List";
-    LookupPageId = "BET FN OUT RECADV List";
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
-    ObsoleteState = Pending;
+    ObsoleteState = Removed;
     ObsoleteReason = '#37393 Pending - OUT RECADV message will be omitted from the system.';
     ObsoleteTag = '25.5';
 

@@ -2121,9 +2121,7 @@
                     GLNParticipants."SourceType" := Enum::"BET FN EDI Source Part. Type"::"Ship-to Address";
                 5:
                     GLNParticipants."SourceType" := Enum::"BET FN EDI Source Part. Type"::"Own ILN";
-                8:
-                    GLNParticipants."SourceType" := Enum::"BET FN EDI Source Part. Type"::"Bill-to Address";
-                4, 6, 7:
+                4, 6, 7, 8:
                     GLNParticipants."SourceType" := Enum::"BET FN EDI Source Part. Type"::" ";
                 else
                     Error('Unexpected Option Value: %1', OldOptionValue);

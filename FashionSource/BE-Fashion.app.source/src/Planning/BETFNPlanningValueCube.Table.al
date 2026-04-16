@@ -186,7 +186,7 @@ table 5138650 "BET FN Planning Value Cube"
         }
         field(2514; "Plan Purch. Limit 1"; Decimal)
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '25.2';
             ObsoleteReason = '#35131 Pending removal - field will be removed in future updates';
 
@@ -194,7 +194,7 @@ table 5138650 "BET FN Planning Value Cube"
         }
         field(2515; "Plan Purch. Limit 2"; Decimal)
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '25.2';
             ObsoleteReason = '#35131 Pending removal - field will be removed in future updates';
 
@@ -202,7 +202,7 @@ table 5138650 "BET FN Planning Value Cube"
         }
         field(2516; "Plan Purch. Limit 3"; Decimal)
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '25.2';
             ObsoleteReason = '#35131 Pending removal - field will be removed in future updates';
 
@@ -210,7 +210,7 @@ table 5138650 "BET FN Planning Value Cube"
         }
         field(2517; "Plan Purch. Limit 4"; Decimal)
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '25.2';
             ObsoleteReason = '#35131 Pending removal - field will be removed in future updates';
 
@@ -218,7 +218,7 @@ table 5138650 "BET FN Planning Value Cube"
         }
         field(2518; "Plan Purch. Limit 5"; Decimal)
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '25.2';
             ObsoleteReason = '#35131 Pending removal - field will be removed in future updates';
 
@@ -374,9 +374,6 @@ table 5138650 "BET FN Planning Value Cube"
         }
         key(Key11; "Planning Document No.", "Fixed", "Index 1", "Index 2", "Index 3", "Index 4", "Index 5", "Index 6", Date, "Time-Stamp")
         {
-#pragma warning disable AL0432
-            IncludedFields = "Plan Purch. Limit 1", "Plan Purch. Limit 2", "Plan Purch. Limit 3", "Plan Purch. Limit 4", "Plan Purch. Limit 5";
-#pragma warning restore AL0432
         }
         key(Key12; "Planning Document No.", "Line Type", Date)
         {

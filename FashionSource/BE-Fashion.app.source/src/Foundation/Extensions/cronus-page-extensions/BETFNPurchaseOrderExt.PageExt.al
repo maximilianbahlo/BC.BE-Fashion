@@ -617,41 +617,6 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                     BETFNLabelPrintJobMgt.CreateLabelPrintJobFromPurchaseOrder(Rec, false, false, false, true);
                 end;
             }
-
-            action("BET FN Process Chain")
-            {
-                ApplicationArea = All;
-                Caption = 'Process chain';
-                ToolTip = 'Process chain';
-                Image = Shipment;
-                Visible = false;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#37157 Removed to  Process Chain';
-                ObsoleteTag = '25.4';
-
-
-                trigger OnAction()
-                var
-                    BETFNProcessChainHeader: Record "BET FN Process Chain Header";
-
-                begin
-                    // [licensing]
-                    BETFNLicenseCheckMgt.CheckLicense();
-
-                    BETFNProcessChainHeader.Reset();
-                    BETFNProcessChainHeader.SetCurrentKey("Assigned Order No.");
-                    BETFNProcessChainHeader.SetRange("Assigned Order No.", Rec."No.");
-                    if not BETFNProcessChainHeader.FindFirst() then begin
-                        BETFNProcessChainHeader.Init();
-                        BETFNProcessChainHeader."No." := '';
-                        BETFNProcessChainHeader."Assigned Order No." := Rec."No.";
-                        BETFNProcessChainHeader.Insert(true);
-                    end;
-                    Commit();
-                    Page.RunModal(Page::"BET FN Process Chain List", BETFNProcessChainHeader);
-                end;
-            }
-
             group("BET FN Cancel")
             {
                 Caption = 'Cancel';

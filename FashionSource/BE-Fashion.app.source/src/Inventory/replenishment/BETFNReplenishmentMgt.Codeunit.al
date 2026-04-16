@@ -539,22 +539,6 @@ codeunit 5079327 "BET FN Replenishment Mgt"
     end;
 
     #region CalcValues
-
-    [Obsolete('replaced by GetInventoryQtyEx', '25.2')]
-    procedure GetInventoryQty(ItemNo_P: Code[20]; VariantCode_P: Code[10]; LocationCode_P: Code[10]; Company_P: Text): Decimal
-    var
-        ValueEntry_LT: Record "Value Entry";
-    begin
-        ValueEntry_LT.Reset();
-        ValueEntry_LT.ChangeCompany(Company_P);
-        ValueEntry_LT.SetCurrentKey("Item No.", "Variant Code", "BET FN Colour", "BET FN Size Run", "BET FN Size", "Item Ledger Entry Type", "Location Code");
-        ValueEntry_LT.SetRange("Item No.", ItemNo_P);
-        ValueEntry_LT.SetRange("Variant Code", VariantCode_P);
-        ValueEntry_LT.SetRange("Location Code", LocationCode_P);
-        ValueEntry_LT.CalcSums("Item Ledger Entry Quantity");
-        exit(ValueEntry_LT."Item Ledger Entry Quantity");
-    end;
-
     procedure GetInventoryQtyEx(ItemNo: Code[20]; VariantCode: Code[10]; LocationCode: Code[10]; Company: Text; ConsiderAvailability: Boolean): Decimal
     var
         ValueEntry: Record "Value Entry";
@@ -696,27 +680,6 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         PurchLine_LT.SetRange("Location Code", LocationCode_P);
         PurchLine_LT.CalcSums("Outstanding Quantity");
         exit(PurchLine_LT."Outstanding Quantity");
-    end;
-
-    [Obsolete('replaced by GetInvQtyReplenishmentLocationEx', '25.2')]
-    procedure GetInvQtyReplenishmentLocation(var InvQtyReplacmentLocBuffer_PT: Record "BET FN NOS Sales Ent To Rplnsh"; ItemNo_P: Code[20]; VariantCode_P: Code[10]; LocationCode_P: Code[10]; EntryNo_P: Integer): Decimal
-    begin
-        InvQtyReplacmentLocBuffer_PT.Reset();
-        InvQtyReplacmentLocBuffer_PT.SetRange("Item No.", ItemNo_P);
-        InvQtyReplacmentLocBuffer_PT.SetRange("Variant Code", VariantCode_P);
-        InvQtyReplacmentLocBuffer_PT.SetRange("Location Code", LocationCode_P);
-        if InvQtyReplacmentLocBuffer_PT.FindFirst() then
-            exit(InvQtyReplacmentLocBuffer_PT.Quantity);
-
-        InvQtyReplacmentLocBuffer_PT.Init();
-        InvQtyReplacmentLocBuffer_PT."Entry No." := EntryNo_P;
-        InvQtyReplacmentLocBuffer_PT."Item No." := ItemNo_P;
-        InvQtyReplacmentLocBuffer_PT."Variant Code" := VariantCode_P;
-        InvQtyReplacmentLocBuffer_PT."Location Code" := LocationCode_P;
-        InvQtyReplacmentLocBuffer_PT.Quantity := GetInventoryQtyEx(ItemNo_P, VariantCode_P, LocationCode_P, CompanyName(), false);
-        InvQtyReplacmentLocBuffer_PT.Insert();
-
-        exit(InvQtyReplacmentLocBuffer_PT.Quantity);
     end;
 
     procedure GetInvQtyReplenishmentLocationEx(var TempBETFNNOSSalesEntToRplnsh: Record "BET FN NOS Sales Ent To Rplnsh" temporary; ItemNo: Code[20]; VariantCode: Code[10]; LocationCode: Code[10]; EntryNo: Integer; ConsiderAvailability: Boolean): Decimal

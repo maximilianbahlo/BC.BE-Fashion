@@ -1103,29 +1103,6 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
         MainWaregroupVisible: Boolean;
         ItemCategoryVisible: Boolean;
 
-
-    [Obsolete('Not Used anymore', '25.2')]
-    procedure BETFNShowDim()
-    var
-        BETFNFashionDefaultDim: Record "BET FN Fashion Default Dim";
-        DimEdit: array[10] of Boolean;
-    begin
-#pragma warning disable AL0432
-        BETFNFashionDefaultDim.FashDimNeedInput(Database::"Item Category", Rec."Item Category Code", DimEdit);
-#pragma warning restore AL0432
-
-        FDim1Editable := DimEdit[1];
-        FDim2Editable := DimEdit[2];
-        FDim3Editable := DimEdit[3];
-        FDim4Editable := DimEdit[4];
-        FDim5Editable := DimEdit[5];
-        FDim6Editable := DimEdit[6];
-        FDim7Editable := DimEdit[7];
-        FDim8Editable := DimEdit[8];
-        FDim9Editable := DimEdit[9];
-        FDim10Editable := DimEdit[10];
-    end;
-
     procedure BETFNShowAndEditableDim()
     var
         BETFNFashionDimensionMgt: Codeunit "BET FN Fashion Dimension Mgt.";

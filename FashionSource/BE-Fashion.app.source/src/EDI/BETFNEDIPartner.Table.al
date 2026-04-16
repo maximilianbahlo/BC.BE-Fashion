@@ -1,4 +1,4 @@
-﻿/// <summary>
+/// <summary>
 /// [edi]
 /// Modules: 
 /// </summary>
@@ -123,7 +123,7 @@ table 5407700 "BET FN EDI Partner"
             OptionCaption = 'Manual,Automatic,Blocked';
             OptionMembers = Manual,Automatic,Blocked;
             ToolTip = 'Specifies the Process Type IN PRICAT.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#36313 - field replaced by "Process Type Enum IN PRICAT"';
             ObsoleteTag = '25.4';
         }
@@ -153,7 +153,7 @@ table 5407700 "BET FN EDI Partner"
             OptionCaption = 'Manual,Automatic,Blocked';
             OptionMembers = Manual,Automatic,Blocked;
             ToolTip = 'Specifies the Process Type IN ORDRSP.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#36313 - field replaced by "Process Type Enum IN ORDRSP"';
             ObsoleteTag = '25.4';
         }
@@ -183,7 +183,7 @@ table 5407700 "BET FN EDI Partner"
             OptionCaption = 'Manual,Automatic,Blocked';
             OptionMembers = Manual,Automatic,Blocked;
             ToolTip = 'Specifies the Process Type IN DESADV.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#36313 - field replaced by "Process Type Enum IN DESADV"';
             ObsoleteTag = '25.4';
         }
@@ -213,7 +213,7 @@ table 5407700 "BET FN EDI Partner"
             OptionCaption = 'Manual,Automatic,Blocked';
             OptionMembers = Manual,Automatic,Blocked;
             ToolTip = 'Specifies the Process Type IN INVOIC.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#36313 - field replaced by "Process Type Enum IN INVOIC"';
             ObsoleteTag = '25.4';
         }
@@ -374,7 +374,7 @@ table 5407700 "BET FN EDI Partner"
             OptionCaption = 'Manual,Automatic,Blocked';
             OptionMembers = Manual,Automatic,Blocked;
             ToolTip = 'Specifies the Process Type IN ORDERS.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#36313 - field replaced by "Process Type Enum IN ORDERS"';
             ObsoleteTag = '25.4';
         }
@@ -424,7 +424,7 @@ table 5407700 "BET FN EDI Partner"
             OptionCaption = 'Manual,Automatic,Blocked';
             OptionMembers = Manual,Automatic,Blocked;
             ToolTip = 'Specifies the Process Type IN SLSRPT.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#36313 - field replaced by "Process Type Enum IN SLSRPT"';
             ObsoleteTag = '25.4';
         }
@@ -530,7 +530,7 @@ table 5407700 "BET FN EDI Partner"
             OptionCaption = 'Manual,Automatic,Blocked';
             OptionMembers = Manual,Automatic,Blocked;
             ToolTip = 'Specifies the Process Type IN INVRPT.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#36313 - field replaced by "Process Type Enum IN INVRPT"';
             ObsoleteTag = '25.4';
         }

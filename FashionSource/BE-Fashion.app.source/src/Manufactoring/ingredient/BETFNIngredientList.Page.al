@@ -953,9 +953,6 @@ page 5232585 "BET FN Ingredient List"
     }
     var
         CalculateStdCost: Codeunit "Calculate Standard Cost";
-
-        DimCaption_G: array[10] of Text[30];
-
     procedure GetSelectionFilter(): Code[250]
     var
         Item: Record Item;
@@ -1006,105 +1003,6 @@ page 5232585 "BET FN Ingredient List"
     procedure SetSelection(var Item: Record Item)
     begin
         CurrPage.SetSelectionFilter(Item);
-    end;
-
-    [Obsolete('Not Used.', '25.2')]
-    procedure ShowDim_FN()
-    var
-        Dim_LT: Record "BET FN Fashion Dimensions";
-        FashionSetup: Record "BET FN Fashion Setup";
-    begin
-        FashionSetup.Reset();
-        FashionSetup.Get();
-        if FashionSetup.FDim1 <> '' then begin
-            Dim_LT.Get(FashionSetup.FDim1);
-            if Dim_LT.Name <> '' then
-                DimCaption_G[1] := CopyStr('12,' + Dim_LT.Name + ',1', 1, 30)
-            else
-                DimCaption_G[1] := '12,' + FashionSetup.FDim1 + ',1'
-        end else
-            DimCaption_G[1] := '12,' + 'Dimension 1' + ',1';
-
-        if FashionSetup.FDim2 <> '' then begin
-            Dim_LT.Get(FashionSetup.FDim2);
-            if Dim_LT.Name <> '' then
-                DimCaption_G[2] := CopyStr('12,' + Dim_LT.Name + ',1', 1, 30)
-            else
-                DimCaption_G[2] := '12,' + FashionSetup.FDim2 + ',1'
-        end else
-            DimCaption_G[2] := '12,' + 'Dimension 2' + ',1';
-
-        if FashionSetup.FDim3 <> '' then begin
-            Dim_LT.Get(FashionSetup.FDim3);
-            if Dim_LT.Name <> '' then
-                DimCaption_G[3] := CopyStr('12,' + Dim_LT.Name + ',1', 1, 30)
-            else
-                DimCaption_G[3] := '12,' + FashionSetup.FDim3 + ',1'
-        end else
-            DimCaption_G[3] := '12,' + 'Dimension 3' + ',1';
-
-        if FashionSetup.FDim4 <> '' then begin
-            Dim_LT.Get(FashionSetup.FDim4);
-            if Dim_LT.Name <> '' then
-                DimCaption_G[4] := CopyStr('12,' + Dim_LT.Name + ',1', 1, 30)
-            else
-                DimCaption_G[4] := '12,' + FashionSetup.FDim4 + ',1'
-        end else
-            DimCaption_G[4] := '12,' + 'Dimension 4' + ',1';
-
-        if FashionSetup.FDim5 <> '' then begin
-            Dim_LT.Get(FashionSetup.FDim5);
-            if Dim_LT.Name <> '' then
-                DimCaption_G[5] := CopyStr('12,' + Dim_LT.Name + ',1', 1, 30)
-            else
-                DimCaption_G[5] := '12,' + FashionSetup.FDim5 + ',1'
-        end else
-            DimCaption_G[5] := '12,' + 'Dimension 5' + ',1';
-
-        if FashionSetup.FDim6 <> '' then begin
-            Dim_LT.Get(FashionSetup.FDim6);
-            if Dim_LT.Name <> '' then
-                DimCaption_G[6] := CopyStr('12,' + Dim_LT.Name + ',1', 1, 30)
-            else
-                DimCaption_G[6] := '12,' + FashionSetup.FDim6 + ',1'
-        end else
-            DimCaption_G[6] := '12,' + 'Dimension 6' + ',1';
-
-        if FashionSetup.FDim7 <> '' then begin
-            Dim_LT.Get(FashionSetup.FDim7);
-            if Dim_LT.Name <> '' then
-                DimCaption_G[7] := CopyStr('12,' + Dim_LT.Name + ',1', 1, 30)
-            else
-                DimCaption_G[7] := '12,' + FashionSetup.FDim7 + ',1'
-        end else
-            DimCaption_G[7] := '12,' + 'Dimension 7' + ',1';
-
-        if FashionSetup.FDim8 <> '' then begin
-            Dim_LT.Get(FashionSetup.FDim8);
-            if Dim_LT.Name <> '' then
-                DimCaption_G[8] := CopyStr('12,' + Dim_LT.Name + ',1', 1, 30)
-            else
-                DimCaption_G[8] := '12,' + FashionSetup.FDim8 + ',1'
-        end else
-            DimCaption_G[8] := '12,' + 'Dimension 8' + ',1';
-
-        if FashionSetup.FDim9 <> '' then begin
-            Dim_LT.Get(FashionSetup.FDim9);
-            if Dim_LT.Name <> '' then
-                DimCaption_G[9] := CopyStr('12,' + Dim_LT.Name + ',1', 1, 30)
-            else
-                DimCaption_G[9] := '12,' + FashionSetup.FDim9 + ',1'
-        end else
-            DimCaption_G[9] := '12,' + 'Dimension 9' + ',1';
-
-        if FashionSetup.FDim10 <> '' then begin
-            Dim_LT.Get(FashionSetup.FDim10);
-            if Dim_LT.Name <> '' then
-                DimCaption_G[10] := CopyStr('12,' + Dim_LT.Name + ',1', 1, 30)
-            else
-                DimCaption_G[10] := '12,' + FashionSetup.FDim10 + ',1'
-        end else
-            DimCaption_G[10] := '12,' + 'Dimension 10' + ',1';
     end;
 
     procedure FashionGetSelectionFilter(var Item_PT: Record Item)

@@ -1431,9 +1431,6 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
 
         IsHandled := false;
         this.OnProcessInPricatLineOnBeforeDeleteINPRICATLLines3(INPRICATLine_PT, ErrorText, FileImport, IsHandled);
-#pragma warning disable AL0432
-        this.OnProcessInPricatLineOnBeforeDeleteINPRICATLLines2(BETFNINPRICATLine, ErrorText, FileImport, IsHandled);
-#pragma warning restore AL0432
         if not IsHandled then begin
             BETFNINPRICATLine.Reset();
             BETFNINPRICATLine.SetCurrentKey("EAN (internal)", "GLN Vendor", "GLN Customer");
@@ -2422,12 +2419,6 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
     begin
     end;
 
-    [IntegrationEvent(false, false)]
-    [Obsolete('Event obsoleted, not used', '25.1')]
-    local procedure OnAfterFillAssocTablesCreateNewVariant(var INPRICATLine_PT: Record "BET FN IN PRICAT Line"; ItemNo: Code[20]; VariantCode: Code[10])
-    begin
-    end;
-
 #pragma warning disable AL0432
     [Obsolete('#38558: replaced by OnBeforeFillAssocTablesInsertGTIN, move to the new event immediately', '26.3')]
     [IntegrationEvent(false, false)]
@@ -2453,12 +2444,6 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnProcessInPricatLineOnBeforeDeleteINPRICATLLines3(INPRICATLine_PT: Record "BET FN IN PRICAT Line"; var ErrorText_P: Text; FileImport_P: Boolean; var IsHandled: Boolean)
-    begin
-    end;
-
-    [Obsolete('#33803 Pending removal - Replaced by procedure OnProcessInPricatLineOnBeforeDeleteINPRICATLLines3', '25.3')]
-    [IntegrationEvent(false, false)]
-    local procedure OnProcessInPricatLineOnBeforeDeleteINPRICATLLines2(INPRICATLine_LT: Record "BET FN IN PRICAT Line"; var ErrorText_P: Text; FileImport_P: Boolean; var IsHandled: Boolean)
     begin
     end;
 

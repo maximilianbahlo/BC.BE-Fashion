@@ -1,4 +1,4 @@
-﻿/// <summary>
+/// <summary>
 /// [general-purchase]
 /// Modules: 
 /// </summary>
@@ -110,20 +110,6 @@ page 5407530 "BET FN Get Purchase Ret Shpts"
                 {
                     ToolTip = 'Specifies the Posting Description.';
                     Editable = false;
-                }
-                field("Qty. Rcd. Not Invoiced"; Rec."BET FN Quantity Rcd Not Invd")
-                {
-                    ObsoleteReason = '#35122 Field will be replaced by "Qty. Rcd. Not Inv".';
-                    ObsoleteState = Pending;
-                    ObsoleteTag = '25.2';
-                    Visible = false;
-                }
-                field("Quantity in Invoice"; Rec."BET FN Quantity In Invoice")
-                {
-                    Visible = false;
-                    ObsoleteReason = '#35122 Field will be replaced by 5079201; "Quantity In Inv".';
-                    ObsoleteState = Pending;
-                    ObsoleteTag = '25.2';
                 }
                 field("Qty. Rcd. Not Inv"; Rec."BET FN Quantity Rcd Not Inv")
                 {

@@ -69,7 +69,7 @@ table 5138710 "BET FN Required Components"
         field(10; "Variant Code"; Code[20])
         {
             Caption = 'Variant Code';
-            TableRelation = "Item Category";
+            TableRelation = "Item Variant";
         }
         field(11; "Size Run Code"; Code[10])
         {

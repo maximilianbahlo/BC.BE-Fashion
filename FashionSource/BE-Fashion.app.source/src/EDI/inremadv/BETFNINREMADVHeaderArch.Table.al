@@ -6,13 +6,11 @@ table 5232534 "BET FN IN REMADV Header Arch"
 {
 
     Caption = 'IN REMADV Header Archive';
-    DrillDownPageId = "BET FN IN REMADV Archive List";
-    LookupPageId = "BET FN IN REMADV Archive List";
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
-    ObsoleteState = Pending;
+    ObsoleteState = Removed;
     ObsoleteReason = '#37394 Pending - IN REMADV message will be ommited from the system';
     ObsoleteTag = '25.5';
 

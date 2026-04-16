@@ -1,4 +1,4 @@
-﻿/// <summary>
+/// <summary>
 /// 
 /// Modules: [fashion-documents] [shipping-label]
 /// </summary>
@@ -233,7 +233,7 @@ table 5232722 "BET FN Fashion Document"
         {
             Caption = 'Show in Colours Assigned';
             ToolTip = 'Specifies if picture is used on assigned colours as default picture.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = 'This field is not used anymore. Displayed picture is managed by fields "Default Picture" and "Use for Factbox Scrolling".';
             ObsoleteTag = '25.5';
         }

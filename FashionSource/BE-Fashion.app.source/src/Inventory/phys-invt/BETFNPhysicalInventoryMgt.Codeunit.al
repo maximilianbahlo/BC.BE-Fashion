@@ -1558,12 +1558,6 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         exit(FashionSetup."Use Phys. Inventory Query");
     end;
 
-    [Obsolete('#37291 Pending removal - change of signature', '25.4')]
-    [IntegrationEvent(false, false)]
-    local procedure OnBeforeGetImportValues(PhysInventoryOrderHeader: Record "Phys. Invt. Order Header"; var PhysInvtRecordingHeader: Record "Phys. Invt. Record Header"; PhysInvtRecordLine: Record "Phys. Invt. Record Line"; StringRead: Text; ConstSeparator: Code[1]; HeaderCreated: Boolean; FileName: Text; NextLineNo: Integer; var IsHandled: Boolean)
-    begin
-    end;
-
     [IntegrationEvent(false, false)]
     local procedure OnBeforePhysInvGetImportValues(PhysInventoryOrderHeader: Record "Phys. Invt. Order Header"; var PhysInvtRecordingHeader: Record "Phys. Invt. Record Header"; PhysInvtRecordLine: Record "Phys. Invt. Record Line"; StringRead: Text; ConstSeparator: Code[1]; var HeaderCreated: Boolean; FileName: Text; var NextLineNo: Integer; var IsHandled: Boolean)
     begin

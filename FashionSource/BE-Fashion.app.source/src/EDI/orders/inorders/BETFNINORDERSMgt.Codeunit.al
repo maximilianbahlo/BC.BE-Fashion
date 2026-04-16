@@ -1059,31 +1059,13 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         end;
     end;
 
-    [Obsolete('#37238 Pending removal - Usage of obsolete Parameter: use "OnBeforeGetParticipantForCustomerGLN" instead', '25.5')]
-    [IntegrationEvent(false, false)]
-    local procedure OnBeforeGetEDIParticipantCustomerGLN(var INORDERSHeader: Record "BET FN IN ORDERS Header"; var Customer: Record Customer; var Parameter: Code[10]; var IsHandled: Boolean)
-    begin
-    end;
-
     [IntegrationEvent(false, false)]
     local procedure OnBeforeGetEDIParticipantForCustomerGLN(var INORDERSHeader: Record "BET FN IN ORDERS Header"; var Customer: Record Customer; var IsHandled: Boolean)
     begin
     end;
 
-    [Obsolete('#37238 Pending removal - Usage of obsolete Parameter: use "OnBeforeGetParticipantForInvoiceGLN" instead', '25.5')]
-    [IntegrationEvent(false, false)]
-    local procedure OnBeforeGetEDIParticipantInvoiceGLN(var INORDERSHeader: Record "BET FN IN ORDERS Header"; var Customer: Record Customer; var Parameter: Code[10]; var IsHandled: Boolean)
-    begin
-    end;
-
     [IntegrationEvent(false, false)]
     local procedure OnBeforeGetEDIParticipantForInvoiceGLN(var INORDERSHeader: Record "BET FN IN ORDERS Header"; var Customer: Record Customer; var IsHandled: Boolean)
-    begin
-    end;
-
-    [Obsolete('#37238 Pending removal - Usage of obsolete Parameter: use "OnBeforeGetParticipantForConsigneeGLN" instead', '25.5')]
-    [IntegrationEvent(false, false)]
-    local procedure OnBeforeGetPArticipantConsigneeGLN(var INORDERSHeader: Record "BET FN IN ORDERS Header"; var Parameter: Code[10]; var IsHandled: Boolean)
     begin
     end;
 

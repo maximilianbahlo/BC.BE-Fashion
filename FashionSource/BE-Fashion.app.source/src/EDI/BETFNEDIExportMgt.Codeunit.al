@@ -135,12 +135,6 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         exit(true);
     end;
 
-    [Obsolete('#36315: Use CheckIfExportEntryExistEx instead', '25.5')]
-    procedure CheckIfExportEntryExist(SourceType_P: Integer; SourceSubtype_P: Integer; SourceNo_P: Code[20]; EDIDocumentType_P: Integer; var EDIExportHandler_PT: Record "BET FN EDI Export Handler"): Boolean
-    begin
-        exit(CheckIfExportEntryExistEx(SourceType_P, SourceSubtype_P, SourceNo_P, Enum::"BET FN EDI OUT Document Type".FromInteger(EDIDocumentType_P), EDIExportHandler_PT));
-    end;
-
     procedure CheckIfExportEntryExistEx(SourceType: Integer; SourceSubtype: Integer; SourceNo: Code[20]; EDIDocumentType: Enum "BET FN EDI OUT Document Type"; var BETFNEDIExportHandler: Record "BET FN EDI Export Handler"): Boolean
     begin
         //Prüfen, ob bereits ein Export Entry existiert...
@@ -155,12 +149,6 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         exit(BETFNEDIExportHandler.IsEmpty());
     end;
 
-    [Obsolete('#36315: Use CreateEdiExportHandlerEntry instead', '25.5')]
-    procedure CheckSendEdiDocument(SourceType_P: Integer; SourceSubtype_P: Integer; SourceNo_P: Code[20]; EDIDocumentType_P: Integer; IsManualCall_P: Boolean; CalledBy_P: Option " ",Release,"Whse. Shipment Creation","Whse. Shipment Post"; var ErrorText_P: Text): Boolean
-    begin
-        exit(CheckSendEdiDocumentEx(SourceType_P, SourceSubtype_P, SourceNo_P, Enum::"BET FN EDI OUT Document Type".FromInteger(EDIDocumentType_P), IsManualCall_P, Enum::"BET FN EDI OUT Processing Type".FromInteger(CalledBy_P), ErrorText_P));
-    end;
-
     procedure CheckSendEdiDocumentEx(SourceType: Integer; SourceSubtype: Integer; SourceNo: Code[20]; EDIDocumentType: Enum "BET FN EDI OUT Document Type"; IsManualCall: Boolean; CalledBy: Enum "BET FN EDI OUT Processing Type"; var ErrorText: Text): Boolean
     var
         BETFNEDISetup: Record "BET FN EDI Setup";
@@ -170,13 +158,6 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         DoesNotExistErr: Label '%1 does not exist.', Comment = '%1 table caption';
     begin
         IsHandled := false;
-#pragma warning disable AL0432
-        OnBeforeCheckSendEdiDocument2(SourceType, SourceSubtype, SourceNo, EDIDocumentType.AsInteger(), IsManualCall, CalledBy.AsInteger(), ErrorText, Result, IsHandled);
-#pragma warning restore AL0432
-
-        if IsHandled then
-            exit(Result);
-
         OnBeforeCheckSendEdiDocumentEx(SourceType, SourceSubtype, SourceNo, EDIDocumentType, IsManualCall, CalledBy, ErrorText, Result, IsHandled);
 
         if IsHandled then
@@ -236,12 +217,6 @@ codeunit 5407707 "BET FN EDI Export Mgt"
     internal procedure CheckCreateOUTSLSRPTForExportHdr(var BETFNEDIPartner: Record "BET FN EDI Partner"; var BETFNEDIExportHeader: Record "BET FN EDI Export Header"; var ErrorText: Text; var Result: Boolean; var IsHandled: Boolean)
     begin
         OnAfterCheckCreateOUTSLSRPTForExportHdr(BETFNEDIPartner, BETFNEDIExportHeader, ErrorText, Result, IsHandled);
-    end;
-
-    [Obsolete('#36315: Use CreateEdiExportHandlerEntryEx instead', '25.5')]
-    procedure CreateEdiExportHandlerEntry(SourceType_P: Integer; SourceSubtype_P: Integer; SourceNo_P: Code[20]; EDIDocumentType_P: Integer; var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; Status_P: Integer; IsManualCall_P: Boolean; CalledBy_P: Option " ","Sales Release","Whse. Shipment Creation","Whse. Shipment Post"): Boolean
-    begin
-        exit(CreateEdiExportHandlerEntryEx(SourceType_P, SourceSubtype_P, SourceNo_P, Enum::"BET FN EDI OUT Document Type".FromInteger(EDIDocumentType_P), EDIExportHandler_PT, Enum::"BET FN EDI Ex. Handler Status".FromInteger(Status_P), IsManualCall_P, Enum::"BET FN EDI OUT Processing Type".FromInteger(CalledBy_P)));
     end;
 
     procedure CreateEdiExportHandlerEntryEx(SourceType: Integer; SourceSubtype: Integer; SourceNo: Code[20]; EDIDocumentType: Enum "BET FN EDI OUT Document Type"; var BETFNEDIExportHandler: Record "BET FN EDI Export Handler"; Status: Enum "BET FN EDI Ex. Handler Status"; IsManualCall: Boolean; CalledBy: Enum "BET FN EDI OUT Processing Type"): Boolean
@@ -413,127 +388,6 @@ codeunit 5407707 "BET FN EDI Export Mgt"
                                                             EDIErrorCodesSetup_LT."Default Error Code", StrSubstNo(PurchaseOrderDoesNotExistErr, EDIExportHandler_PT."Source No."), '');
                         EDIExportHandler_PT.Modify();
                     end;
-        end;
-    end;
-
-    [Obsolete('#37720 Pending removal - Use ProcessEntryForCreation in BET FN OUT EDI Message Mgt. instead.', '25.5')]
-    procedure CreateExportDocumentForOutOrdrsp(var EDIExportHandler_PT: Record "BET FN EDI Export Handler")
-    var
-        EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
-        SalesHeader_LT: Record "Sales Header";
-        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
-        OUTORDRSPMgt_LC: Codeunit "BET FN OUT ORDRSP Mgt";
-        PurchaseOrderDoesNotExistErr: Label 'Purchase Order %1 does not exist.', Comment = '%1 primary key';
-    begin
-        case EDIExportHandler_PT."Source Type" of
-            Database::"Sales Header":
-                if EDIExportHandler_PT."Source Subtype" = SalesHeader_LT."Document Type"::Order.AsInteger() then
-                    // Errichtung Beleg für VK-Auftrag....
-                    // nur wenn dieser in Status "Freigegeben" ist, wird auch OUT ORDRSP Beleg erstellt....
-                    if SalesHeader_LT.Get(EDIExportHandler_PT."Source Subtype", EDIExportHandler_PT."Source No.") then begin
-                        if OUTORDRSPMgt_LC.CheckEDIInfoInSalesOrder(EDIExportHandler_PT, SalesHeader_LT) then begin
-                            OUTORDRSPMgt_LC.CreateORDRSPFromSalesOrder(SalesHeader_LT, EDIExportHandler_PT);
-                            UpdateStatusEdiExportHandlerEx(EDIExportHandler_PT."Entry No.", EDIExportHandler_PT.Status::Export);
-                        end;
-                    end else begin
-                        Clear(EDIMgt_LC);
-                        EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.");
-                        EDIErrorCodesSetup_LT.Get();
-                        EDIExportHandler_PT."Has Error" := true;
-                        EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
-                                                            EDIErrorCodesSetup_LT."Default Error Code", StrSubstNo(PurchaseOrderDoesNotExistErr, EDIExportHandler_PT."Source No."), '');
-                        EDIExportHandler_PT.Modify();
-                    end;
-        end;
-    end;
-
-    [Obsolete('#36315: Use ProcessEntryForCreation in BET FN OUT EDI Message Mgt. instead.', '25.5')]
-    procedure CreateExportDocumentForOutPricat(var EDIExportHandler_PT: Record "BET FN EDI Export Handler")
-    var
-        EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
-        PostedWhseShipmentHeader_LT: Record "Posted Whse. Shipment Header";
-        SalesHeader_LT: Record "Sales Header";
-        SalesHeaderArchive_LT: Record "Sales Header Archive";
-        SalesShipmentHeader_LT: Record "Sales Shipment Header";
-        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
-        OUTPRICATMgt_LC: Codeunit "BET FN OUT PRICAT Mgt";
-        ArchivedSalesQuoteDoesNotExistErr: Label 'Archived Sales Quote %1 does not exist.', Comment = '%1 primary key';
-        SalesQuoteDoesNotExistErr: Label 'Sales Quote %1 does not exist.', Comment = '%1 primary key';
-    begin
-        // BL 09.03.16
-        case EDIExportHandler_PT."Source Type" of
-            Database::"Sales Header":
-                if EDIExportHandler_PT."Source Subtype" in [SalesHeader_LT."Document Type"::Quote.AsInteger(), SalesHeader_LT."Document Type"::Order.AsInteger()] then
-                    //Errichtung Beleg für Verkaufsangebot oder Verkaufsauftrag
-                    if SalesHeader_LT.Get(EDIExportHandler_PT."Source Subtype", EDIExportHandler_PT."Source No.") then begin
-                        if OUTPRICATMgt_LC.CheckEDIInformationOnSalesQuoteOrOrder(EDIExportHandler_PT, SalesHeader_LT) then begin
-                            OUTPRICATMgt_LC.CreatePRICATFromSalesQuoteOrOrder(SalesHeader_LT, EDIExportHandler_PT);
-                            UpdateStatusEdiExportHandlerEx(EDIExportHandler_PT."Entry No.", EDIExportHandler_PT.Status::Export);
-                        end;
-                    end else begin
-                        Clear(EDIMgt_LC);
-                        EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.");
-                        EDIErrorCodesSetup_LT.Get();
-                        EDIExportHandler_PT."Has Error" := true;
-                        EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
-                                                            EDIErrorCodesSetup_LT."Default Error Code", StrSubstNo(SalesQuoteDoesNotExistErr, EDIExportHandler_PT."Source No."), '');
-                        EDIExportHandler_PT.Modify();
-                    end;
-            Database::"Sales Header Archive":
-                begin
-                    //Verkaufsarchiv
-                    SalesHeaderArchive_LT.Reset();
-                    SalesHeaderArchive_LT.SetCurrentKey("Document Type", "No.", "Version No.");
-                    SalesHeaderArchive_LT.SetRange("No.", EDIExportHandler_PT."Source No.");
-                    SalesHeaderArchive_LT.SetRange("Document Type", EDIExportHandler_PT."Source Subtype");
-                    SalesHeaderArchive_LT.SetRange("BET FN Last Archived Version", true);
-                    if SalesHeaderArchive_LT.FindLast() then begin
-                        if OUTPRICATMgt_LC.CheckEDIInformationOnSalesArchive(EDIExportHandler_PT, SalesHeaderArchive_LT) then begin
-                            OUTPRICATMgt_LC.CreatePRICATFromArchSalesOrder(SalesHeaderArchive_LT, EDIExportHandler_PT);
-                            UpdateStatusEdiExportHandlerEx(EDIExportHandler_PT."Entry No.", EDIExportHandler_PT.Status::Export);
-                        end;
-                    end else begin
-                        Clear(EDIMgt_LC);
-                        EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.");
-                        EDIErrorCodesSetup_LT.Get();
-                        EDIExportHandler_PT."Has Error" := true;
-                        EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
-                                                            EDIErrorCodesSetup_LT."Default Error Code", StrSubstNo(ArchivedSalesQuoteDoesNotExistErr, EDIExportHandler_PT."Source No."), '');
-                        EDIExportHandler_PT.Modify();
-                    end;
-                end;
-            Database::"Posted Whse. Shipment Header":
-                //Geb. Warenausgang
-                if PostedWhseShipmentHeader_LT.Get(EDIExportHandler_PT."Source No.") then begin
-                    if OUTPRICATMgt_LC.CheckEDIInformationOnPstdWhseShipment(EDIExportHandler_PT, PostedWhseShipmentHeader_LT) then begin
-                        OUTPRICATMgt_LC.CreatePRICATFromPostedWhseShip(PostedWhseShipmentHeader_LT, EDIExportHandler_PT);
-                        UpdateStatusEdiExportHandlerEx(EDIExportHandler_PT."Entry No.", EDIExportHandler_PT.Status::Export);
-                    end;
-                end else begin
-                    Clear(EDIMgt_LC);
-                    EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.");
-                    EDIErrorCodesSetup_LT.Get();
-                    EDIExportHandler_PT."Has Error" := true;
-                    EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
-                                                        EDIErrorCodesSetup_LT."Default Error Code", StrSubstNo(ArchivedSalesQuoteDoesNotExistErr, EDIExportHandler_PT."Source No."), '');
-                    EDIExportHandler_PT.Modify();
-                end;
-            Database::"Sales Shipment Header":
-                //Verkaufslieferung
-                if SalesShipmentHeader_LT.Get(EDIExportHandler_PT."Source No.") then begin
-                    if OUTPRICATMgt_LC.CheckEDIInformationOnSalesShipment(EDIExportHandler_PT, SalesShipmentHeader_LT) then begin
-                        OUTPRICATMgt_LC.CreatePRICATFromSalesShipment(SalesShipmentHeader_LT, EDIExportHandler_PT);
-                        UpdateStatusEdiExportHandlerEx(EDIExportHandler_PT."Entry No.", EDIExportHandler_PT.Status::Export);
-                    end;
-                end else begin
-                    Clear(EDIMgt_LC);
-                    EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.");
-                    EDIErrorCodesSetup_LT.Get();
-                    EDIExportHandler_PT."Has Error" := true;
-                    EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
-                                                        EDIErrorCodesSetup_LT."Default Error Code", StrSubstNo(ArchivedSalesQuoteDoesNotExistErr, EDIExportHandler_PT."Source No."), '');
-                    EDIExportHandler_PT.Modify();
-                end;
         end;
     end;
 
@@ -746,73 +600,6 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         end;
 
         OUTORDERSMgt_LC.ExportGlobalTempRecToFile(EDIMgt_LC.CheckSummarizedExportPerReceiverID(Database::"BET FN OUT ORDERS Header"));
-
-        exit(true);
-    end;
-
-    [Obsolete('#37720 Pending removal - Use ProcessEntryForExport in BET FN OUT EDI Message Mgt. instead.', '25.5')]
-    procedure ExportOutOrdrsp(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"): Boolean
-    var
-        OUTORDRSPHeader_LT: Record "BET FN OUT ORDRSP Header";
-        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
-        OUTORDRSPMgt_LC: Codeunit "BET FN OUT ORDRSP Mgt";
-        ExportOutOrdrspLbl: Label 'Export OUT ORDRSP: ';
-    begin
-        //Exportiert alle Out ORDRSP die zum Export Posten gehören...
-        EDIExportHandler_PT.SetRange(Status, EDIExportHandler_PT.Status::Export);
-        EDIExportHandler_PT.SetRange("EDI Document Type", EDIExportHandler_PT."EDI Document Type"::"OUT ORDRSP");
-        if EDIExportHandler_PT.FindSet(true) then begin
-            Clear(DialogMgt_GC);
-            DialogMgt_GC.OpenDialog(EDIExportHandler_PT.Count(), ExportOutOrdrspLbl);
-            repeat
-                DialogMgt_GC.UpdateDialog(0);
-                OUTORDRSPHeader_LT.Reset();
-                OUTORDRSPHeader_LT.SetCurrentKey("Export Entry No.");
-                OUTORDRSPHeader_LT.SetRange("Export Entry No.", EDIExportHandler_PT."Entry No.");
-                OUTORDRSPHeader_LT.SetRange("File created", false);
-                if OUTORDRSPHeader_LT.FindSet() then
-                    repeat
-                        OUTORDRSPMgt_LC.AddORDRSPToGlobalTempRec(OUTORDRSPHeader_LT);
-                    until OUTORDRSPHeader_LT.Next() = 0;
-            until EDIExportHandler_PT.Next() = 0;
-            DialogMgt_GC.CloseDialog();
-        end;
-
-        OUTORDRSPMgt_LC.ExportGlobalTempRecToFile(EDIMgt_LC.CheckSummarizedExportPerReceiverID(Database::"BET FN OUT ORDRSP Header"));
-
-        exit(true);
-    end;
-
-    [Obsolete('#36315: Use ProcessEntryForExport in BET FN OUT EDI Message Mgt. instead.', '25.5')]
-    procedure ExportOutPricat(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"): Boolean
-    var
-        OUTPRICATHeader_LT: Record "BET FN OUT PRICAT Header";
-        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
-        OUTPRICATMgt_LC: Codeunit "BET FN OUT PRICAT Mgt";
-        ExportOutPricatLbl: Label 'Export OUT PRICAT: ';
-    begin
-        //Exportiert alle Out Pricat die zum Export Posten gehören...
-        EDIExportHandler_PT.SetRange(Status, EDIExportHandler_PT.Status::Export);
-        EDIExportHandler_PT.SetRange("EDI Document Type", EDIExportHandler_PT."EDI Document Type"::"OUT PRICAT");
-        if EDIExportHandler_PT.FindSet(true) then begin
-            Clear(DialogMgt_GC);
-            DialogMgt_GC.OpenDialog(EDIExportHandler_PT.Count(), ExportOutPricatLbl);
-            repeat
-                DialogMgt_GC.UpdateDialog(0);
-                OUTPRICATHeader_LT.Reset();
-                OUTPRICATHeader_LT.SetCurrentKey("Export Entry No.");
-                OUTPRICATHeader_LT.SetRange("Export Entry No.", EDIExportHandler_PT."Entry No.");
-                OUTPRICATHeader_LT.SetRange("File created", false);
-                if OUTPRICATHeader_LT.FindSet() then
-                    repeat
-                        OUTPRICATMgt_LC.AddPRICATToGlobalTempRec(OUTPRICATHeader_LT);
-                    until OUTPRICATHeader_LT.Next() = 0;
-
-            until EDIExportHandler_PT.Next() = 0;
-            DialogMgt_GC.CloseDialog();
-        end;
-
-        OUTPRICATMgt_LC.ExportGlobalTempRecToFile(EDIMgt_LC.CheckSummarizedExportPerReceiverID(Database::"BET FN OUT PRICAT Header"));
 
         exit(true);
     end;
@@ -1116,12 +903,6 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         end;
     end;
 
-    [Obsolete('Use UpdateStatusEdiExportHandlerEx instead', '25.5')]
-    procedure UpdateStatusEdiExportHandler(EntryNo_P: Integer; Status_P: Option " ",Create,Export,Processed)
-    begin
-        UpdateStatusEdiExportHandlerEx(EntryNo_P, Enum::"BET FN EDI Ex. Handler Status".FromInteger(Status_P));
-    end;
-
     procedure UpdateStatusEdiExportHandlerEx(EntryNo: Integer; Status: Enum "BET FN EDI Ex. Handler Status")
     var
         BETFNEDIExportHandler: Record "BET FN EDI Export Handler";
@@ -1229,11 +1010,6 @@ codeunit 5407707 "BET FN EDI Export Mgt"
     begin
     end;
 
-    [Obsolete('#36315: use OnBeforeCheckSendEdiDocumentEx instead', '25.5')]
-    [IntegrationEvent(false, false)]
-    local procedure OnBeforeCheckSendEdiDocument2(SourceType: Integer; SourceSubtype: Integer; SourceNo: Code[20]; EDIDocumentType: Integer; IsManualCall: Boolean; CalledBy: Option; var ErrorText: Text; var Result: Boolean; var IsHandled: Boolean)
-    begin
-    end;
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckSendEdiDocumentEx(SourceType: Integer; SourceSubtype: Integer; SourceNo: Code[20]; EDIDocumentType: Enum "BET FN EDI OUT Document Type"; IsManualCall: Boolean; CalledBy: Enum "BET FN EDI OUT Processing Type"; var ErrorText: Text; var Result: Boolean; var IsHandled: Boolean)

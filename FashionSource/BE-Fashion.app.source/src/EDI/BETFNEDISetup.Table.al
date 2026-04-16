@@ -20,7 +20,7 @@ table 5079440 "BET FN EDI Setup"
         {
             Caption = 'Jounal Template Pos. Adj.';
             TableRelation = "Res. Journal Template";
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#37398 Pending - no longer needed';
             ObsoleteTag = '25.5';
         }
@@ -28,7 +28,7 @@ table 5079440 "BET FN EDI Setup"
         {
             Caption = 'Journal Name';
             TableRelation = "Res. Journal Batch".Name;
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#37398 Pending - no longer needed';
             ObsoleteTag = '25.5';
         }
@@ -36,7 +36,7 @@ table 5079440 "BET FN EDI Setup"
         {
             Caption = 'Jounal Template Neg. Adj.';
             TableRelation = "Res. Journal Template";
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#37398 Pending - no longer needed';
             ObsoleteTag = '25.5';
         }
@@ -44,7 +44,7 @@ table 5079440 "BET FN EDI Setup"
         {
             Caption = 'No. Series';
             TableRelation = "No. Series";
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#37398 Pending - no longer needed';
             ObsoleteTag = '25.5';
         }
@@ -53,7 +53,7 @@ table 5079440 "BET FN EDI Setup"
             Caption = 'Windows Version Import Client';
             OptionCaption = 'XP,2000';
             OptionMembers = XP,"2000";
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#37398 Pending - no longer needed';
             ObsoleteTag = '25.5';
         }
@@ -156,7 +156,7 @@ table 5079440 "BET FN EDI Setup"
         {
             Caption = 'ABS SAS Expiry Date';
             ToolTip = 'Specifies the azure blob storage sas-token expiry date.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#35642 Pending removal - field will be removed not needed for AZ shared access signature.';
             ObsoleteTag = '25.2';
         }
@@ -209,7 +209,7 @@ table 5079440 "BET FN EDI Setup"
         {
             Caption = 'ABS SAS Expiry Date Test';
             ToolTip = 'Specifies the azure blob storage sas-token expiry date for the test system.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#35642 Pending removal - field will be removed not needed for AZ shared access signature.';
             ObsoleteTag = '25.2';
         }
@@ -218,7 +218,7 @@ table 5079440 "BET FN EDI Setup"
         {
             Caption = 'BTE Days Tolerance Delivery';
             ToolTip = 'Specifies the number of Tolerance Days for Delivery.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#37398 Pending - no longer needed';
             ObsoleteTag = '25.5';
         }
@@ -226,7 +226,7 @@ table 5079440 "BET FN EDI Setup"
         {
             Caption = 'No.-Series Order';
             TableRelation = "No. Series";
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#37398 Pending - no longer needed';
             ObsoleteTag = '25.5';
         }
@@ -234,14 +234,14 @@ table 5079440 "BET FN EDI Setup"
         {
             Caption = 'No.-Series Purchase Credit Memo';
             TableRelation = "No. Series";
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#37398 Pending - no longer needed';
             ObsoleteTag = '25.5';
         }
         field(77; "INVRPT Error Journal Name"; Code[20])
         {
             Caption = 'INVRPT Error Journal Name';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#37398 Pending - no longer needed';
             ObsoleteTag = '25.5';
         }
@@ -250,7 +250,7 @@ table 5079440 "BET FN EDI Setup"
             Caption = 'SLSRPT Jounal Template';
             TableRelation = "Item Journal Template";
             ToolTip = 'Specifies the SLSRPT Jounal Template.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#37398 Pending - no longer needed';
             ObsoleteTag = '25.5';
         }
@@ -261,7 +261,7 @@ table 5079440 "BET FN EDI Setup"
             else
             if ("SLSRPT Jounal Template" = const('')) "Item Journal Batch".Name;
             ToolTip = 'Specifies the SLSRPT Journal Name.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#37398 Pending - no longer needed';
             ObsoleteTag = '25.5';
         }
@@ -272,7 +272,7 @@ table 5079440 "BET FN EDI Setup"
             else
             if ("SLSRPT Jounal Template" = const('')) "Item Journal Batch".Name;
             ToolTip = 'Specifies the SLSRPT Failure Journal Name.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#37398 Pending - no longer needed';
             ObsoleteTag = '25.5';
         }
@@ -374,7 +374,7 @@ table 5079440 "BET FN EDI Setup"
             Caption = 'Freight Charge Sign';
             TableRelation = "BET FN EDI Charge Sign";
             ToolTip = 'Specifies the Freight Charge Sign.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#37398 Pending - no longer needed';
             ObsoleteTag = '25.5';
         }
@@ -383,7 +383,7 @@ table 5079440 "BET FN EDI Setup"
             Caption = 'Packaging Charge Sign';
             TableRelation = "BET FN EDI Charge Sign";
             ToolTip = 'Specifies the Packaging Charge Sign.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#37398 Pending - no longer needed';
             ObsoleteTag = '25.5';
         }
@@ -392,7 +392,7 @@ table 5079440 "BET FN EDI Setup"
             Caption = 'Freight Item Charge';
             TableRelation = "Item Charge";
             ToolTip = 'Specifies the Freight Item Charge.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#37398 Pending - no longer needed';
             ObsoleteTag = '25.5';
         }
@@ -401,7 +401,7 @@ table 5079440 "BET FN EDI Setup"
             Caption = 'Packaging Item Charge';
             TableRelation = "Item Charge";
             ToolTip = 'Specifies the Packaging Item Charge.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#37398 Pending - no longer needed';
             ObsoleteTag = '25.5';
         }
@@ -435,7 +435,7 @@ table 5079440 "BET FN EDI Setup"
         {
             Caption = 'Resource Freight';
             TableRelation = Resource;
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#37398 Pending - no longer needed';
             ObsoleteTag = '25.5';
         }
@@ -452,7 +452,7 @@ table 5079440 "BET FN EDI Setup"
             else
             if ("INVRPT Journal Template" = const('')) "Item Journal Batch".Name;
             ToolTip = 'Specifies the INVRPT Journal Name.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#37398 Pending - no longer needed';
             ObsoleteTag = '25.5';
         }
@@ -483,7 +483,7 @@ table 5079440 "BET FN EDI Setup"
         field(140; "Create Dep.-Order from DESADV"; Boolean)
         {
             Caption = 'Create Dep.-Order from DESADV';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#37398 Pending - no longer needed';
             ObsoleteTag = '25.5';
         }
@@ -528,7 +528,7 @@ table 5079440 "BET FN EDI Setup"
         {
             Caption = 'DESADV Return Receipt Flag';
             ToolTip = 'Specifies the DESADV Return Receipt Flag.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#37398 Pending - no longer needed';
             ObsoleteTag = '25.5';
         }
@@ -537,7 +537,7 @@ table 5079440 "BET FN EDI Setup"
             Caption = 'EDI external address';
             TableRelation = "No. Series";
             ToolTip = 'Specifies the external EDI address.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#37398 Pending - no longer needed';
             ObsoleteTag = '25.5';
         }
@@ -546,7 +546,7 @@ table 5079440 "BET FN EDI Setup"
             Caption = 'Default EDI Order Type';
             TableRelation = "BET FN Order Type".Code where(Type = const(Sale));
             ToolTip = 'Specifies the Default EDI Order Type.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#37398 Pending - no longer needed';
             ObsoleteTag = '25.5';
         }
@@ -554,7 +554,7 @@ table 5079440 "BET FN EDI Setup"
         {
             Caption = 'REMADV Message Name';
             ToolTip = 'Specifies the REMADV Message Name.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#37394 Pending - IN REMADV message will be ommited from the system';
             ObsoleteTag = '25.5';
         }
@@ -563,7 +563,7 @@ table 5079440 "BET FN EDI Setup"
             Caption = 'IN REMADV-Nos.';
             TableRelation = "No. Series";
             ToolTip = 'Specifies the IN REMADV number series.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#37394 Pending - IN REMADV message will be ommited from the system';
             ObsoleteTag = '25.5';
         }
@@ -572,7 +572,7 @@ table 5079440 "BET FN EDI Setup"
             Caption = 'OUT RECADV-Nos.';
             TableRelation = "No. Series";
             ToolTip = 'Specifies the OUT RECADV number series.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#37393 Pending - OUT RECADV message will be omitted from the system.';
             ObsoleteTag = '25.5';
         }
@@ -580,7 +580,7 @@ table 5079440 "BET FN EDI Setup"
         {
             Caption = 'RECADV Message name';
             ToolTip = 'Specifies the RECADV Message name.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#37393 Pending - OUT RECADV message will be omitted from the system.';
             ObsoleteTag = '25.5';
         }
@@ -617,7 +617,7 @@ table 5079440 "BET FN EDI Setup"
         field(162; "Process IN REMADV"; Boolean)
         {
             Caption = 'Process IN REMADV';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#37394 Pending - IN REMADV message will be ommited from the system';
             ObsoleteTag = '25.5';
         }
@@ -637,7 +637,7 @@ table 5079440 "BET FN EDI Setup"
             Caption = 'EDI Partner Exp. Nos.';
             TableRelation = "No. Series";
             ToolTip = 'Specifies the Export Planning number series.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#37398 Pending - no longer needed';
             ObsoleteTag = '25.5';
         }
@@ -709,7 +709,7 @@ table 5079440 "BET FN EDI Setup"
         {
             Caption = 'Delete Date Formular';
             ToolTip = 'Specifies the Deletion Date.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#37394 Pending - IN REMADV message will be ommited from the system';
             ObsoleteTag = '25.5';
         }
@@ -867,15 +867,6 @@ table 5079440 "BET FN EDI Setup"
         exit(CalcDate("Del. Date For. IN DESADV Arch.", Today()));
     end;
 
-    [Obsolete('#37394 Pending removal - IN REMADV message will be ommited from the system', '25.5')]
-    procedure CalcDateArchiv_INREMADV(): Date
-    begin
-        if not this.Get() then
-            exit(0D);
-
-        exit(CalcDate("Del. Date For. IN REMADV Arch.", Today()));
-    end;
-
     procedure CalcDateArchiv_INSLSRPT(): Date
     begin
         if not this.Get() then
@@ -944,16 +935,6 @@ table 5079440 "BET FN EDI Setup"
         IsolatedStorage.Set(this.EDIABSSAStokenTestTok, ABSSAStokenTestSecretText, DataScope::Module);
     end;
 
-    [Obsolete('#35642 Pending removal - use GetABSSharedKeyImportSecret()', '25.2')]
-    [NonDebuggable]
-    procedure GetABSSharedKeyImport(): Text
-    var
-        ABSSharedKeyImport: Text;
-    begin
-        if IsolatedStorage.Get('EDI-ABSSharedKeyImport', DataScope::Module, ABSSharedKeyImport) then
-            exit(ABSSharedKeyImport);
-    end;
-
     [NonDebuggable]
     procedure GetABSSharedKeyImportSecret(): SecretText
     var
@@ -961,16 +942,6 @@ table 5079440 "BET FN EDI Setup"
     begin
         if IsolatedStorage.Get('EDI-ABSSharedKeyImport', DataScope::Module, ABSSharedKeyImport) then
             exit(ABSSharedKeyImport);
-    end;
-
-    [Obsolete('#35642 Pending removal - use GetABSTokenSecret()', '25.2')]
-    [NonDebuggable]
-    procedure GetABSSAStoken(): Text
-    var
-        ABSSAStoken: Text;
-    begin
-        if IsolatedStorage.Get(this.EDIABSSAStokenTok, DataScope::Module, ABSSAStoken) then
-            exit(ABSSAStoken);
     end;
 
     [NonDebuggable]
@@ -982,16 +953,6 @@ table 5079440 "BET FN EDI Setup"
             exit(ABSSAStoken);
     end;
 
-    [Obsolete('#35642 Pending removal - use GetABSSharedKeyImportTestSecret()', '25.2')]
-    [NonDebuggable]
-    procedure GetABSSharedKeyImportTest(): Text
-    var
-        ABSSharedKeyImportTest: Text;
-    begin
-        if IsolatedStorage.Get('EDI-ABSSharedKeyImportTest', DataScope::Module, ABSSharedKeyImportTest) then
-            exit(ABSSharedKeyImportTest);
-    end;
-
     [NonDebuggable]
     procedure GetABSSharedKeyImportTestSecret(): SecretText
     var
@@ -999,16 +960,6 @@ table 5079440 "BET FN EDI Setup"
     begin
         if IsolatedStorage.Get('EDI-ABSSharedKeyImportTest', DataScope::Module, ABSSharedKeyImportTest) then
             exit(ABSSharedKeyImportTest);
-    end;
-
-    [Obsolete('#35642 Pending removal - use GetABSSAStokenTestSecret()', '25.2')]
-    [NonDebuggable]
-    procedure GetABSSAStokenTest(): Text
-    var
-        ABSSAStokenTest: Text;
-    begin
-        if IsolatedStorage.Get(this.EDIABSSAStokenTestTok, DataScope::Module, ABSSAStokenTest) then
-            exit(ABSSAStokenTest);
     end;
 
     [NonDebuggable]

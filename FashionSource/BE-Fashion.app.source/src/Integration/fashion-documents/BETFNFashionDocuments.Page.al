@@ -1,4 +1,4 @@
-﻿/// <summary>
+/// <summary>
 /// This page displays a list of all fashion documents.
 /// 
 /// Modules: [fashion-documents]
@@ -53,13 +53,6 @@ page 5138707 "BET FN Fashion Documents"
                 field("Colour Code"; Rec."Colour Code")
                 {
                     Visible = ColourVisible;
-                }
-                field("Show in Colours Assigned"; Rec."Show in Colours Assigned")
-                {
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = 'This field is not used anymore. Displayed picture is managed by fields "Default Picture" and "Use for Factbox Scrolling".';
-                    ObsoleteTag = '25.5';
                 }
                 field("Output Sequence"; Rec."Output Sequence")
                 {
@@ -328,12 +321,6 @@ page 5138707 "BET FN Fashion Documents"
             else
                 OnElseStoragePointerVisibleEx(Rec, StoragePointerVisibleEx);
         end;
-    end;
-
-    [IntegrationEvent(false, false)]
-    [Obsolete('Replaced by event OnElseStoragePointerVisibleEx', '20.4')]
-    local procedure OnElseStoragePointerVisible(BETFNFashionDocument: Record "BET FN Fashion Document"; var StoragePointerVisible: Boolean)
-    begin
     end;
 
     [IntegrationEvent(false, false)]

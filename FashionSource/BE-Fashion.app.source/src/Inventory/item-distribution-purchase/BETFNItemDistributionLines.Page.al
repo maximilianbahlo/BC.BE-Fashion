@@ -814,15 +814,6 @@ page 5079311 "BET FN Item Distribution Lines"
     end;
 
     /// <summary>
-    /// FieldsOnAfterValidate.
-    /// </summary>
-    [Obsolete('#32763 remove currpage.update, there will be no public replacement', '25.0')]
-    procedure FieldsOnAfterValidate()
-    begin
-        CurrPage.Update(true);
-    end;
-
-    /// <summary>
     /// GetCaptionClassValue.
     /// </summary>
     /// <param name="FieldNo_P">Integer.</param>

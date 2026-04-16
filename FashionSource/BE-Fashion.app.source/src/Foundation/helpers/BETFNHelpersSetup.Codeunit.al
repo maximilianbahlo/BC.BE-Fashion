@@ -81,36 +81,6 @@ codeunit 5079260 "BET FN Helpers - Setup"
     end;
 
     /// <summary>
-    /// EnablePurchOrderReleaseChecks.
-    /// </summary>
-    [Obsolete('#34316: Function contains only a field, which would be removed in the furure.', '25.1')]
-    procedure EnablePurchOrderReleaseChecks()
-    var
-        BETFNFashionSetup: Record "BET FN Fashion Setup";
-    begin
-        // Einkaufsbestellung
-        BETFNFashionSetup.ReadIsolation := BETFNFashionSetup.ReadIsolation::UpdLock;
-        BETFNFashionSetup.Get();
-        BETFNFashionSetup."Use Order Type (Variable) Pur." := true;
-        BETFNFashionSetup.Modify();
-    end;
-
-    /// <summary>
-    /// DisablePurchOrderReleaseChecks.
-    /// </summary>
-    [Obsolete('#34316: Function contains only a field, which would be removed in the furure.', '25.1')]
-    procedure DisablePurchOrderReleaseChecks()
-    var
-        BETFNFashionSetup: Record "BET FN Fashion Setup";
-    begin
-        // Einkaufsbestellung
-        BETFNFashionSetup.ReadIsolation := BETFNFashionSetup.ReadIsolation::UpdLock;
-        BETFNFashionSetup.Get();
-        BETFNFashionSetup."Use Order Type (Variable) Pur." := false;
-        BETFNFashionSetup.Modify();
-    end;
-
-    /// <summary>
     /// EnableCentralWhseAsDefaultLocationInSalesOrder.
     /// </summary>
     procedure EnableCentralWhseAsDefaultLocationInSalesOrder()

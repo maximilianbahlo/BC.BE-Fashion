@@ -1,4 +1,4 @@
-﻿/// <summary>
+/// <summary>
 /// [general-whs]
 /// Modules: 
 /// </summary>
@@ -40,13 +40,6 @@ page 5407535 "BET FN Inventory Journal Bat"
                 field("Reason Code"; Rec."Reason Code")
                 {
                     ToolTip = 'Specifies the Reason Code.';
-                }
-                field("Stockout Warning"; Rec."BET FN Stockout Warning")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#34747 Feature is not used in projects and therefore not longer maintained.';
-                    ObsoleteTag = '25.1';
-                    ToolTip = 'Specifies the Stockout Warning.';
                 }
             }
         }

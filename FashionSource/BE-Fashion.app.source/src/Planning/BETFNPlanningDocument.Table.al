@@ -1,4 +1,4 @@
-﻿/// <summary>
+/// <summary>
 /// [planning]
 /// Modules: 
 /// </summary>
@@ -330,7 +330,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Last Update Control Doc.';
 
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '25.2';
             ObsoleteReason = '#19247 Removed - field will be removed in future updates';
             ToolTip = 'Specifies the Last Update Control Doc.';
@@ -435,7 +435,7 @@ table 5138642 "BET FN Planning Document"
             OptionCaption = 'Planning Document,Control Document';
             OptionMembers = "Planning Document","Control Document";
 
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '25.2';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
             ToolTip = 'Specifies the Document Type.';
@@ -1530,37 +1530,6 @@ table 5138642 "BET FN Planning Document"
             Rec := PlanDoc_LT;
             Rec."No." := NoSeries.GetNextNo(PlanSetup_LT."No. Series");
             exit(true);
-        end;
-
-    end;
-
-    /// <summary>
-    /// GetIndexField.
-    /// </summary>
-    /// <param name="PlanDocNo_P">Code[20].</param>
-    /// <param name="IndexCode_P">Code[20].</param>
-    /// <returns>Return value of type Integer.</returns>
-    [Obsolete('#35131 Pending removal - procedure will be removed in future', '25.2')]
-    procedure GetIndexField(PlanDocNo_P: Code[20]; IndexCode_P: Code[20]): Integer
-    var
-        PlanDocLevel_LT: Record "BET FN Planning Document Level";
-    begin
-        PlanDocLevel_LT.Reset();
-        PlanDocLevel_LT.SetRange("Planning Document No.", PlanDocNo_P);
-        PlanDocLevel_LT.SetRange("Index Code", IndexCode_P);
-        if PlanDocLevel_LT.FindFirst() then begin
-            if PlanDocLevel_LT."Index Code 1" = IndexCode_P then
-                exit(1);
-            if PlanDocLevel_LT."Index Code 2" = IndexCode_P then
-                exit(2);
-            if PlanDocLevel_LT."Index Code 3" = IndexCode_P then
-                exit(3);
-            if PlanDocLevel_LT."Index Code 4" = IndexCode_P then
-                exit(4);
-            if PlanDocLevel_LT."Index Code 5" = IndexCode_P then
-                exit(5);
-            if PlanDocLevel_LT."Index Code 6" = IndexCode_P then
-                exit(6);
         end;
     end;
 

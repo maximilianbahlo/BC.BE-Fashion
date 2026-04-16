@@ -80,15 +80,6 @@ page 5138649 "BET FN Planning Type"
                 field("Check Dim. Assign. Table"; Rec."Check Dim. Assign. Table")
                 {
                 }
-                field("Type of Calculation"; Rec."Type of Calculation")
-                {
-                    Visible = false;
-                    Enabled = false;
-
-                    ObsoleteState = Pending;
-                    ObsoleteTag = '25.2';
-                    ObsoleteReason = '#35131 Pending removal - field will be removed in future updates';
-                }
                 field("Planning Process Type"; Rec."Planning Process Type")
                 {
                 }

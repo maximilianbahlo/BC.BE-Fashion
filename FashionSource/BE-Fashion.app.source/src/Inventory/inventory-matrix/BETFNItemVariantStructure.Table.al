@@ -48,7 +48,7 @@ table 5079387 "BET FN Item Variant Structure"
             Caption = 'Variant Filter', Locked = true;
             TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
             ValidateTableRelation = false;
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#37147: Replaced by "Variant Filter Blob" field.';
             ObsoleteTag = '25.4';
         }

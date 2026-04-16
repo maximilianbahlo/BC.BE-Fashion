@@ -148,13 +148,6 @@ codeunit 5240898 "Create Core No Series"
         BETFNFashionSetup."Sales Distribution" := NoSeriesGlobal.Code;
 
         Clear(NoSeriesGlobal);
-        CreateNoSeriesCode(NoSeriesGlobal, NoSeriesLbl.GetUMSCHICHTTok(), NoSeriesLbl.GetRestackingsLbl(), true, false, 'UMSCHICHT00001', '');
-        BETFNFashionSetup."Restacking Nos." := NoSeriesGlobal.Code;
-#pragma warning disable AL0432
-        BETFNFashionSetup.Redistribution := NoSeriesGlobal.Code;
-#pragma warning restore AL0432
-
-        Clear(NoSeriesGlobal);
         CreateNoSeriesCode(NoSeriesGlobal, NoSeriesLbl.GetLIEFERKETTTok(), NoSeriesLbl.GetProcessChainsLbl(), true, false, 'L000001', '');
 #pragma warning disable AL0432
         BETFNFashionSetup."Process Chain Nos." := NoSeriesGlobal.Code;

@@ -110,31 +110,5 @@ codeunit 5407528 "BET FN Delete Old Datas"
         if not BETFNEDIEventJournal.IsEmpty() then
             BETFNEDIEventJournal.DeleteAll(true);
     end;
-
-    [Obsolete('Pending removal - the records in table Session Event can be deleted by setting the parameter SessionEventTableRetainInterval on the Business Central Server Instance', '20.2')]
-    procedure ClearSessionEvents()
-    var
-        BETFNFashionSetup: Record "BET FN Fashion Setup";
-        SessionEvent: Record "Session Event";
-        DeleteDate: Date;
-        DeleteDateTime: DateTime;
-        TIme: Time;
-    begin
-        BETFNFashionSetup.Get();
-        if Format(BETFNFashionSetup."Delete Session Events") = '' then
-            exit;
-
-        DeleteDate := CalcDate(BETFNFashionSetup."Delete Session Events", Today());
-        if DeleteDate >= Today() then
-            exit;
-
-        Clear(TIme);
-        DeleteDateTime := CreateDateTime(DeleteDate, TIme);
-
-        SessionEvent.Reset();
-        SessionEvent.SetRange("Event Datetime", 0DT, DeleteDateTime);
-        if not SessionEvent.IsEmpty() then
-            SessionEvent.DeleteAll(false);
-    end;
 }
 

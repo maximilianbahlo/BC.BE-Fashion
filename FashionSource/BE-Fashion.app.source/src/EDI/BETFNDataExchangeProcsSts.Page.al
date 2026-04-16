@@ -371,6 +371,9 @@ page 5232555 "BET FN Data Exchange Procs Sts"
                     field("POS New Journal Lines"; Rec."POS New Journal Lines")
                     {
                         Caption = 'Unposted POS Lines';
+                        ObsoleteState = Pending;
+                        ObsoleteReason = 'not used anymore (will be removed in version 30.5)';
+                        ObsoleteTag = '27.5';
                     }
                     field("Item Journal Template Filter"; Rec."Item Journal Template Filter")
                     {
@@ -379,6 +382,10 @@ page 5232555 "BET FN Data Exchange Procs Sts"
                     field("Journal Batch Filter"; Rec."Journal Batch Filter")
                     {
                         Caption = 'Journal Name Filter';
+                        ObsoleteState = Pending;
+                        ObsoleteReason = 'not used anymore (will be removed in version 30.5)';
+                        ObsoleteTag = '27.5';
+                        Visible = false;
                     }
                 }
             }

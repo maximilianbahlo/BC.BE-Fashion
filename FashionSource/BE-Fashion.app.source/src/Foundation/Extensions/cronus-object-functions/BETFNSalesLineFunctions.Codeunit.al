@@ -248,9 +248,7 @@ codeunit 5079401 "BET FN Sales Line Functions"
         IsHandled: Boolean;
     begin
         IsHandled := false;
-#pragma warning disable AL0432        
-        OnBeforeGetEANFromSalesLine(SalesLine_PT, IsHandled);
-#pragma warning restore AL0432        
+   
         if IsHandled then
             exit;
         // Übernommen aus TAB37
@@ -884,47 +882,7 @@ codeunit 5079401 "BET FN Sales Line Functions"
         SalesLine."BET FN Canceled Amount" := CanceledLineAmount;
     end;
 
-    [Obsolete('#21730 use UpdCanceledAmountLCY_FN instead, procedure will be removed in future updates', '25.2')]
-    /// <summary>
-    /// CalcCanceledAmountLCY_FN.
-    /// </summary>
-    /// <param name="SalesLineSave_PT">Record "Sales Line".</param>
-    /// <returns>Return value of type Decimal.</returns>
-    procedure CalcCanceledAmountLCY_FN(SalesLineSave_PT: Record "Sales Line"): Decimal
-    var
-        Currency_LT: Record Currency;
-        CurrExchRate_LT: Record "Currency Exchange Rate";
-        SalesHeader_LT: Record "Sales Header";
-        Date_L: Date;
-    begin
-        // Calculate "Canceled Amount (LCY)"
-        // aus Sales Line
-        // instead of: SalesHeader.GetDate()
-        SalesHeader_LT.Get(SalesLineSave_PT."Document Type", SalesLineSave_PT."Document No.");
-        if SalesHeader_LT."Posting Date" <> 0D then
-            Date_L := SalesHeader_LT."Posting Date"
-        else
-            Date_L := WorkDate();
-
-        if SalesLineSave_PT.Quantity <> 0 then begin
-            if SalesHeader_LT."Currency Code" <> '' then begin
-                Currency_LT.Get(SalesHeader_LT."Currency Code");
-
-                exit(Round(CurrExchRate_LT.ExchangeAmtFCYToLCY(Date_L, SalesLineSave_PT."Currency Code", (SalesLineSave_PT."Line Amount" /
-                  SalesLineSave_PT.Quantity) * SalesLineSave_PT."BET FN Canceled Quantity", SalesHeader_LT."Currency Factor"),
-                  Currency_LT."Amount Rounding Precision"))
-            end else begin
-                Currency_LT.InitRoundingPrecision();
-
-                exit(Round((SalesLineSave_PT."Line Amount" / SalesLineSave_PT.Quantity) * SalesLineSave_PT."BET FN Canceled Quantity",
-                  Currency_LT."Amount Rounding Precision"));
-            end;
-        end else
-            exit(0);
-
-    end;
-
-    /// <summary>
+   /// <summary>
     /// CalcRealizedGrossSalesPrice_FN.
     /// </summary>
     /// <param name="SalesLine_PT">VAR Record "Sales Line".</param>
@@ -1599,12 +1557,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
                     ItemCategory.Get(SalesLine."Item Category Code");
                     SalesLine.TestField("BET FN Ident Nos Type Enum", ItemCategory."BET FN Def Ident Nos Type Enum");
                 end;
-    end;
-
-    [Obsolete('#38558: replaced by OnBeforeGetGTINFromSalesLine, switch to the new event immediately', '25.2')]
-    [IntegrationEvent(false, false)]
-    local procedure OnBeforeGetEANFromSalesLine(var SalesLine_PT: Record "Sales Line"; var IsHandled: Boolean)
-    begin
     end;
 
     [IntegrationEvent(false, false)]

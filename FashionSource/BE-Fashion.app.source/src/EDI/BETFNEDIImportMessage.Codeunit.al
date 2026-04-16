@@ -51,12 +51,6 @@ codeunit 5407704 "BET FN EDI Import Message"
                 BETFNINEDIMessageMgt.Import(EDISetup_LT."ORDERS Message name", FileName_G, HideDialog_G);
             EDISetup_LT."INVOIC Message name":
                 BETFNINEDIMessageMgt.Import(EDISetup_LT."INVOIC Message name", FileName_G, HideDialog_G);
-#pragma warning disable AL0432 // Task#37394             
-            EDISetup_LT."REMADV Message Name":
-#pragma warning restore AL0432 // Task#37394
-                Error('Verboten');
-            // INREMADVMgt_LC.ImportFromFile(FileName_G);
-
             else
                 OnEDIImportMessageOnRunElseCase(SourceType_G, FileName_G, HideDialog_G);
         end;

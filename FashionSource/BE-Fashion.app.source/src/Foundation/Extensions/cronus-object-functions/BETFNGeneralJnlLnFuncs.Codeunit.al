@@ -18,15 +18,6 @@ codeunit 5079434 "BET FN General Jnl Ln Funcs"
     end;
 
     /// <summary>
-    /// SetCommit_FN.
-    /// </summary>
-    [Obsolete('#35256. Pending removal - Security Improvement: Global Commit not allowed!', '25.1')]
-    procedure SetCommit_FN()
-    begin
-        Commit();
-    end;
-
-    /// <summary>
     /// CopyFNFieldsFromPurchHeader.
     /// </summary>
     /// <param name="PurchaseHeader_PT">Record "Purchase Header".</param>

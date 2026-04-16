@@ -1227,24 +1227,5 @@ table 5138643 "BET FN Planning Document Level"
         BETFNPlanningDocumentMgt.CheckPathEnd(Rec);
     end;
 
-    /// <summary>
-    /// SetLevelLayoutToGlobal.
-    /// </summary>
-    /// <param name="DocNo_P">Code[20].</param>
-    [Obsolete('#35131 Pending removal - procedure will be removed in future', '25.2')]
-
-    procedure SetLevelLayoutToGlobal(DocNo_P: Code[20])
-    begin
-    end;
-
-    /// <summary>
-    /// UpdateNoOfRecords.
-    /// </summary>
-    /// <param name="PlanDocLevel_RT">VAR Record "BET FN Planning Document Level".</param>
-    [Obsolete('#35131 Pending removal - procedure will be removed in future', '25.2')]
-
-    procedure UpdateNoOfRecords(var PlanDocLevel_RT: Record "BET FN Planning Document Level")
-    begin
-    end;
 }
 

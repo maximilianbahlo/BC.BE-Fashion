@@ -1,4 +1,4 @@
-﻿/// <summary>
+/// <summary>
 /// [be-warehouse]
 /// Modules: 
 /// </summary>
@@ -231,7 +231,7 @@ table 5232650 "BET FN BE Warehouse Setup"
         }
         field(34; "Item Jnl. Template Name"; Code[10])
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = 'AB#25696 Pending - not needed, no calls';
             ObsoleteTag = '25.1';
 
@@ -241,7 +241,7 @@ table 5232650 "BET FN BE Warehouse Setup"
         }
         field(35; "Item Jnl. Batch Name"; Code[10])
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = 'AB#25696 Pending - not needed, no calls';
             ObsoleteTag = '25.1';
 

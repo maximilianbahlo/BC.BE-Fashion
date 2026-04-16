@@ -36,7 +36,6 @@ codeunit 5240910 "No Series Labels"
         KORRSTORNOTok: Label 'KORRSTORNO', Locked = true;
         KORRSTOPlusTok: Label 'KORRSTO+', Locked = true;
         VKVERTEILETok: Label 'VKVERTEILE', Locked = true;
-        UMSCHICHTTok: Label 'UMSCHICHT', Locked = true;
         LIEFERKETTTok: Label 'LIEFERKETT', Locked = true;
         ORDERVORSCTok: Label 'ORDERVORSC', Locked = true;
         ORDSPLITTok: Label 'ORDSPLIT', Locked = true;
@@ -74,7 +73,6 @@ codeunit 5240910 "No Series Labels"
         SalesOrderCorrectionsLbl: Label 'Sales Order Corrections';
         PostedSalesOrderCorrectionsLbl: Label 'Posted Sales Order Corrections';
         SalesDistributionLbl: Label 'Sales Distribution';
-        RestackingsLbl: Label 'Restackings';
         ProcessChainsLbl: Label 'Process Chains';
         OrderProposalsLbl: Label 'Order Proposals';
         OrderSplitsLbl: Label 'Order Splits';
@@ -210,11 +208,6 @@ codeunit 5240910 "No Series Labels"
     procedure GetVKVERTEILETok(): Code[20]
     begin
         exit(VKVERTEILETok);
-    end;
-
-    procedure GetUMSCHICHTTok(): Code[20]
-    begin
-        exit(UMSCHICHTTok);
     end;
 
     procedure GetLIEFERKETTTok(): Code[20]
@@ -391,11 +384,6 @@ codeunit 5240910 "No Series Labels"
     procedure GetSalesDistributionLbl(): Text[100]
     begin
         exit(SalesDistributionLbl);
-    end;
-
-    procedure GetRestackingsLbl(): Text[100]
-    begin
-        exit(RestackingsLbl);
     end;
 
     procedure GetProcessChainsLbl(): Text[100]

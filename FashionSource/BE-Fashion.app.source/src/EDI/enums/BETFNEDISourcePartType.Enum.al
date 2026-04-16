@@ -28,12 +28,4 @@ enum 5079337 "BET FN EDI Source Part. Type"
     {
         Caption = 'Own ILN';
     }
-    value(6; "Bill-to Address")
-    {
-        Caption = 'Bill-to Address';
-        ObsoleteState = Pending;
-        ObsoleteReason = '#37690 Pending - not used in the product';
-        ObsoleteTag = '25.5';
-    }
-
 }

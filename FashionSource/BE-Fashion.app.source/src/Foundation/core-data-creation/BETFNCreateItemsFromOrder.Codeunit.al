@@ -155,22 +155,6 @@ codeunit 5079300 "BET FN Create Items From Order"
         exit(NewItemNo);
     end;
 
-    [Obsolete('#34210 Pending removal - Not used.', '25.3')]
-    procedure CreateNewItemNo(ItemCategoryCode: Code[10]; var NoSeriesCode: Code[10]) NewItemNo: Code[20]
-    var
-        InventorySetup: Record "Inventory Setup";
-        NoSeries: Codeunit "No. Series";
-    begin
-        InventorySetup.Get();
-        InventorySetup.TestField("Item Nos.");
-        if NoSeries.AreRelated(InventorySetup."Item Nos.", '') then
-            NoSeriesCode := ''
-        else
-            NoSeriesCode := CopyStr(InventorySetup."Item Nos.", 1, MaxStrLen(NoSeriesCode));
-        NewItemNo := NoSeries.GetNextNo(NoSeriesCode);
-        exit(NewItemNo);
-    end;
-
     procedure SetCalledFromEDI(SetToValue: Boolean)
     begin
         this.CalledFromEDI := SetToValue;
@@ -659,9 +643,6 @@ codeunit 5079300 "BET FN Create Items From Order"
 
         Item."No. Series" := NoSeries;
 
-#pragma warning disable AL0432
-        OnBeforeInsertNewItemFromOrderLine(Item);
-#pragma warning restore AL0432 // Remove
         OnBeforeInsertNewItemFromOrdLine(Item, PurchaseLine);
         Item.Insert(true);
     end;
@@ -877,12 +858,6 @@ codeunit 5079300 "BET FN Create Items From Order"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCreateNewItemFromOrderLine(var PurchaseLine: Record "Purchase Line")
-    begin
-    end;
-
-    [Obsolete('#34210. Pending removal - Replaced by OnBeforeInsertNewItemFromOrdLine', '25.3')]
-    [IntegrationEvent(false, false)]
-    local procedure OnBeforeInsertNewItemFromOrderLine(var Item: Record Item)
     begin
     end;
 

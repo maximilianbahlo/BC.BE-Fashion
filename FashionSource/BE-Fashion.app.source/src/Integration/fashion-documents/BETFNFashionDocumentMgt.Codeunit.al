@@ -291,59 +291,6 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
     #endregion
 
     #region picture
-
-    /// <summary>
-    /// Gets "best" picture for an item by searching for assigned pictures for item/assigned colours. 
-    /// </summary>
-    /// <param name="ItemNo">The item no. to find a picture for.</param>
-    /// <param name="ColourCode">The colour code to find a picture for.</param>
-    /// <param name="BETFNFashionDocument">The fashion document/picture that might be found.</param>
-    /// <returns>True if a picture was found.</returns>
-    [Obsolete('Procedure is not used anymore', '25.5')]
-    procedure GetColourPicture(ItemNo: Code[20]; ColourCode: Code[35]; var BETFNFashionDocument: Record "BET FN Fashion Document"): Boolean
-    var
-        BETFNColoursAssigned: Record "BET FN Colours Assigned";
-        BETFNFashionDocSrcTabs: Record "BET FN Fashion Doc Src Tabs";
-        Item: Record Item;
-        RecordRef: RecordRef;
-    begin
-        if (ItemNo = '') and (ColourCode = '') then
-            exit(false);
-
-        // Get default picture for item no. if no colour is given
-        if ColourCode = '' then begin
-            Item.Get(ItemNo);
-            RecordRef.GetTable(Item);
-            exit(GetDefaultPicture(RecordRef, BETFNFashionDocument));
-        end;
-
-        // Check if Assigned Colour has a default picture
-        if BETFNFashionDocSrcTabs.Get(Database::"BET FN Colours Assigned") then begin
-            BETFNFashionDocument.Reset();
-            BETFNFashionDocument.SetRange("Source Table", Database::"BET FN Colours Assigned");
-            BETFNColoursAssigned.Get(ItemNo, ColourCode);
-            BETFNFashionDocument.SetRange("Source SystemId", BETFNColoursAssigned.SystemId);
-            BETFNFashionDocument.SetRange("Default Picture", true);
-            if BETFNFashionDocument.FindFirst() then
-                exit(true);
-        end;
-
-        // Check if item has a picture with an assigned colour code (that is not a default picture)
-        BETFNFashionDocument.Reset();
-        BETFNFashionDocument.SetRange("Source Table", Database::Item);
-        Item.Get(ItemNo);
-        BETFNFashionDocument.SetRange("Source SystemId", Item.SystemId);
-        BETFNFashionDocument.SetRange("Colour Code", ColourCode);
-        BETFNFashionDocument.SetRange("Show in Colours Assigned", true);
-        if BETFNFashionDocument.FindFirst() then
-            exit(true)
-        else begin
-            Item.Get(ItemNo);
-            RecordRef.GetTable(Item);
-            exit(GetDefaultPicture(RecordRef, BETFNFashionDocument));
-        end;
-    end;
-
     /// <summary>
     /// Get default picture for RecRef.
     /// </summary>
@@ -824,30 +771,6 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
             Clear(BETFNColoursAssigned."Picture (Media)");
             BETFNColoursAssigned.Modify();
         end;
-    end;
-
-    /// <summary>
-    /// Update media field on "Colours Assigned" table using a fashion document for an item as source.
-    /// </summary>
-    /// <param name="BETFNFashionDocument">The media of this fashion document will be transfered to the colours assigned media field.</param>
-    [Obsolete('Procedure is not used anymore', '25.5')]
-    procedure UpdateMediaOnColoursAssignedFromItem(BETFNFashionDocument: Record "BET FN Fashion Document")
-    var
-        BETFNColoursAssigned: Record "BET FN Colours Assigned";
-        BETFNFashionDocSrcTabs: Record "BET FN Fashion Doc Src Tabs";
-        Item: Record Item;
-    begin
-        if not (BETFNFashionDocument."Source Table" = Database::Item) or (BETFNFashionDocument."Colour Code" = '') then
-            exit;
-
-        BETFNFashionDocSrcTabs.Get(Database::"BET FN Colours Assigned");
-
-        Item.GetBySystemId(BETFNFashionDocument."Source SystemId");
-        BETFNColoursAssigned.Get(Item."No.", BETFNFashionDocument."Colour Code");
-
-        Clear(BETFNColoursAssigned."Picture (Media)");
-        BETFNColoursAssigned."Picture (Media)".Insert(BETFNFashionDocument.Media.Item(1));
-        BETFNColoursAssigned.Modify();
     end;
 
     /// <summary>

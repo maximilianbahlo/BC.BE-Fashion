@@ -800,13 +800,6 @@ codeunit 5138713 "BET FN Crt Prod Ord Lns Func"
     begin
     end;
 
-#if not CLEAN20
-    [Obsolete('Event is never raised', '20.0')]
-    [IntegrationEvent(false, false)]
-    local procedure OnCopyOnProdOrderSourceTypeEnumExtension(var ProductionOrder: Record "Production Order")
-    begin
-    end;
-#endif
     [IntegrationEvent(false, false)]
     local procedure OnBeforeIsReplSystemProdOrder(SalesLine: Record "Sales Line"; var ReplanSystemProdOrder: Boolean; var IsHandled: Boolean);
     begin

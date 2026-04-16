@@ -1,4 +1,4 @@
-﻿/// <summary>
+/// <summary>
 /// [planning]
 /// Modules: 
 /// </summary>
@@ -185,7 +185,7 @@ table 5138648 "BET FN Planning Type"
         }
         field(125; "Type of Calculation"; Option)
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '25.2';
             ObsoleteReason = '#35131 Pending removal - field will be removed in future updates';
 

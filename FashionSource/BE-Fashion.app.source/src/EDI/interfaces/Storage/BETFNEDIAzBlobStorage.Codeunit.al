@@ -774,26 +774,6 @@
         exit(NewFullFileName);
     end;
 
-    /// <summary>
-    /// Creates an account SAS (Shared Access Signature) for authorizing HTTP request to Azure Storage Services.
-    /// </summary>
-    /// <param name="URL">The URL to connect a ABS via SAS</param>
-    /// <returns>An account SAS authorization.</returns>
-    [Obsolete('Procedure will be replaced with CreateAccountSAS from Codeunit "Storage Service Authorization"', '25.1')]
-    procedure CreateAccountSAS(URL: Text): Interface "Storage Service Authorization"
-    var
-    // StorageServiceAuth: Codeunit "BET FN Stor Serv Auth SAS URL";
-    // List: List of [Text];
-    // Query: Text;
-    begin
-        // // Get Query
-        // List := URL.Split('?');
-        // Query := List.Get(2);
-
-        // StorageServiceAuth.SetQuery(Query);
-        // exit(StorageServiceAuth);
-    end;
-
     [IntegrationEvent(false, false)]
     local procedure OnArchiveFileOnBeforeCopyBlob(var ArchiveFileName: Text; FullFileName: Text[2048])
     begin

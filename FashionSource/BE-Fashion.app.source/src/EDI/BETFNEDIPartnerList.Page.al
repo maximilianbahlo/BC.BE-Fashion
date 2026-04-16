@@ -32,49 +32,17 @@ page 5407750 "BET FN EDI Partner List"
                 field("No. of Customer Assigned"; Rec."No. of Customer Assigned")
                 {
                 }
-                field("Process Type IN PRICAT"; Rec."Process Type IN PRICAT")
-                {
-                    ToolTip = 'Specifies the IN PRICAT Process Type.';
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#36313 - field replaced by "Process Type Enum IN PRICAT"';
-                    ObsoleteTag = '25.4';
-                    Visible = false;
-                }
                 field("Process Type Enum IN PRICAT"; Rec."Process Type Enum IN PRICAT")
                 {
                     ToolTip = 'Specifies the IN PRICAT Process Type.';
-                }
-                field("Process Type IN ORDRSP"; Rec."Process Type IN ORDRSP")
-                {
-                    ToolTip = 'Specifies the IN ORDRSP Process Type.';
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#36313 - field replaced by "Process Type Enum IN ORDRSP"';
-                    ObsoleteTag = '25.4';
-                    Visible = false;
                 }
                 field("Process Type Enum IN ORDRSP"; Rec."Process Type Enum IN ORDRSP")
                 {
                     ToolTip = 'Specifies the IN ORDRSP Process Type.';
                 }
-                field("Process Type IN DESADV"; Rec."Process Type IN DESADV")
-                {
-                    ToolTip = 'Specifies the IN DESADV Process Type.';
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#36313 - field replaced by "Process Type Enum IN DESADV"';
-                    ObsoleteTag = '25.4';
-                    Visible = false;
-                }
                 field("Process Type Enum IN DESADV"; Rec."Process Type Enum IN DESADV")
                 {
                     ToolTip = 'Specifies the IN DESADV Process Type.';
-                }
-                field("Process Type IN INVOIC"; Rec."Process Type IN INVOIC")
-                {
-                    ToolTip = 'Specifies the IN INVOIC Process Type.';
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#36313 - field replaced by "Process Type Enum IN INVOIC"';
-                    ObsoleteTag = '25.4';
-                    Visible = false;
                 }
                 field("Process Type Enum IN INVOIC"; Rec."Process Type Enum IN INVOIC")
                 {

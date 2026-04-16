@@ -542,16 +542,6 @@ page 5079315 "BET FN Inventory Matrix Subp"
         ItemNo2Visible: Boolean;
         ItemDescriptionVisible: Boolean;
 
-    /// <summary>
-    /// #region [store-manager]
-    /// </summary>
-    /// <param name="BETFNTypeofSorting"></param>
-    [Obsolete('#36962 Pending removal - Not used', '25.3')]
-    procedure SetStoremanagerLocationSorting(BETFNTypeofSorting: Enum "BET FN Type of Sorting")
-    begin
-        BETFNTypeofSortingGlobal := BETFNTypeofSorting;
-    end;
-
     procedure CallInventoryMatrixCreation(var InventoryMatrix_PT: Record "BET FN Inventory Matrix"; ShowInventory_P: Boolean; ShowSale_P: Boolean; ShowPurchase_P: Boolean; ShowSalesOrder_P: Boolean; ShowPurchaseOrder_P: Boolean; ShowKeepInStockQty_P: Boolean; ShowWhsShipment_P: Boolean)
     var
         CreateInventoryMatrix_LC: Codeunit "BET FN Create Inventory Matrix";
@@ -601,14 +591,6 @@ page 5079315 "BET FN Inventory Matrix Subp"
         InventoryMatrix_PT.Reset();
     end;
 
-    [Obsolete('#36962 Pending removal - Not used', '25.3')]
-    procedure GetTmpRecSingle(var InventoryMatrix_PT: Record "BET FN Inventory Matrix")
-    begin
-        InventoryMatrix_PT.Reset();
-        InventoryMatrix_PT.DeleteAll();
-        InventoryMatrix_PT.TransferFields(Rec);
-    end;
-
     procedure CheckIfLineTypeEditable(var InventoryMatrix_PT: Record "BET FN Inventory Matrix"): Boolean
     begin
         if InventoryMatrix_PT."Line Type" <> InventoryMatrix_PT."Line Type"::"Keep in Stock Quantities" then
@@ -620,33 +602,6 @@ page 5079315 "BET FN Inventory Matrix Subp"
     procedure SetItemsWithInventoryOnly(ItemsWithInventoryOnly_P: Boolean)
     begin
         ItemsWithInventoryOnly_G := ItemsWithInventoryOnly_P;
-    end;
-
-    [Obsolete('#36962 Pending removal - Not used anymore', '25.3')]
-    procedure PrintInventoryMatrix()
-    var
-#pragma warning disable AL0432
-        PrintItemInfomatrix_LR: Report "BET FN Print Invt Info Mtx";
-#pragma warning restore AL0432
-    begin
-        PrintItemInfomatrix_LR.TypeToShow(CopyStr(Rec.GetFilter("Line Type"), 1, 250), CopyStr(Rec.GetFilter(Colour), 1, 30), CopyStr(Rec.GetFilter("Size Run"), 1, 30));
-        PrintItemInfomatrix_LR.FillInventoryMatrixTable(Rec);
-        PrintItemInfomatrix_LR.RunModal();
-    end;
-
-    [Obsolete('#36962 Pending removal - procdure not used', '25.3')]
-    procedure ColourForLineType(): Integer
-    begin
-        case Rec."Line Type" of
-            Rec."Line Type"::Inventory:
-                exit(0);                       // Black
-            Rec."Line Type"::Sale:
-                exit(16711680);                // Blue
-            Rec."Line Type"::"Purch. Order":
-                exit(255);                     // Red
-            Rec."Line Type"::Purchase:
-                exit(32768);                   // Green
-        end;
     end;
 
     local procedure SetFieldsEditable()

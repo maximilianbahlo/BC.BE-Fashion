@@ -86,10 +86,6 @@
                             ImportSingleEDIFile(BETFNEDISetup."DESADV Message name", BETFNEDIFileBrowser."Full File Name");
                         BETFNEDISetup."INVOIC Message name":
                             ImportSingleEDIFile(BETFNEDISetup."INVOIC Message name", BETFNEDIFileBrowser."Full File Name");
-#pragma warning disable AL0432 // Task#37394 
-                        BETFNEDISetup."REMADV Message Name":
-                            ImportSingleEDIFile(BETFNEDISetup."REMADV Message Name", BETFNEDIFileBrowser."Full File Name");
-#pragma warning restore AL0432 // Task#37394
                         else begin
                             IsHandled := false;
                             OnInitFileImportFromBrowserElseCaseEx(TempBETFNEDIFileBrowser."Message Name", BETFNEDIFileBrowser."Full File Name", HideDialog, IsHandled);
@@ -228,9 +224,6 @@
 
             BETFNEDIEventJournal2.Reset();
             BETFNEDIEventJournal2.SetRange("File Name", FullFileName);
-#pragma warning disable AL0432
-            BETFNEDIEventJournal2.SetRange("Error Text", CopyStr(ErrorText, 1, MaxStrLen(BETFNEDIEventJournal2."Error Text")));
-#pragma warning restore AL0432
             BETFNEDIEventJournal2.SetRange(EventType, BETFNEDIEventJournal2.EventType::Import);
             BETFNEDIEventJournal2.SetRange(Finished, false);
             if BETFNEDIEventJournal2.IsEmpty() then begin

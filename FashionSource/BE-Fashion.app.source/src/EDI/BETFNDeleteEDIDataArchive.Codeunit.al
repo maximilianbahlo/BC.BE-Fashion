@@ -27,9 +27,6 @@ codeunit 5079471 "BET FN Delete EDI Data Archive"
         INPRICATArchive_DeleteOldData();
         INORDRSPArchive_DeleteOldData();
         INDESADVArchive_DeleteOldData();
-#pragma warning disable AL0432 // Task#37394        
-        INREMADVArchive_DeleteOldData();
-#pragma warning restore AL0432 // Task#37394
         INSLSRPTArchive_DeleteOldData();
         ININVOICEArchive_DeleteOldData();
         ININVRPTArchive_DeleteOldData();
@@ -162,49 +159,6 @@ codeunit 5079471 "BET FN Delete EDI Data Archive"
         DeleteDataTxt: Label 'Table %1 - delete data', Comment = '%1';
     begin
         DeleteDate_L := EDISetup_LT.CalcDateArchiv_INDESADV();
-        if DeleteDate_L >= Today() then
-            exit;
-
-        Record2Delete_LT.Reset();
-        Record2Delete_LT.SetCurrentKey(Record2Delete_LT."Date Archived");
-        Record2Delete_LT.SetRange(Record2Delete_LT."Date Archived", 0D, DeleteDate_L);
-        if not Record2Delete_LT.IsEmpty() then begin
-            i := 1;
-            DialogMgt_LC.OpenDialog(Record2Delete_LT.Count(), StrSubstNo(DeleteDataTxt, Record2Delete_LT.TableCaption()));
-            Record2Delete_LT.FindSet(true);
-            repeat
-                DialogMgt_LC.UpdateDialog(100);
-
-                i += 1;
-                if i mod GetCounter() = 0 then
-                    Commit();
-
-                Record2Delete2_LT := Record2Delete_LT;
-                Record2Delete2_LT.Delete(true);
-            // Zeilen werden dadurch mit gelöscht
-            until Record2Delete_LT.Next() = 0;
-        end;
-
-
-        Commit();
-    end;
-
-    [Obsolete('#37394 Pending removal - IN REMADV message will be ommited from the system', '25.5')]
-    procedure INREMADVArchive_DeleteOldData()
-    var
-        EDISetup_LT: Record "BET FN EDI Setup";
-#pragma warning disable AL0432 // Task#37394         
-        Record2Delete2_LT: Record "BET FN IN REMADV Header Arch";
-        Record2Delete_LT: Record "BET FN IN REMADV Header Arch";
-#pragma warning restore AL0432 // Task#37394
-        DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
-        DeleteDate_L: Date;
-        i: Integer;
-        DeleteDataTxt: Label 'Table %1 - delete data', Comment = '%1';
-    begin
-#pragma warning disable AL0432 // Task#37394
-        DeleteDate_L := EDISetup_LT.CalcDateArchiv_INREMADV();
-#pragma warning restore AL0432 // Task#37394 
         if DeleteDate_L >= Today() then
             exit;
 

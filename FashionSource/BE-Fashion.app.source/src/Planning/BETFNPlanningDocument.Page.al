@@ -1,4 +1,4 @@
-﻿/// <summary>
+/// <summary>
 /// 
 /// 
 /// Modules: [planning]
@@ -47,27 +47,6 @@ page 5138640 "BET FN Planning Document"
                     begin
                         CurrPage.Update();
                     end;
-                }
-
-                field("Document Type"; Rec."Document Type")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteTag = '25.2';
-                    ObsoleteReason = '#35131 Pending removal - will be removed in future updates';
-
-                    Visible = false;
-                    Editable = false;
-                    Enabled = false;
-                }
-                field("Last Update Control Doc."; Rec."Last Update Control Doc.")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteTag = '25.2';
-                    ObsoleteReason = '#35131 Pending removal - will be removed in future updates';
-
-                    Visible = false;
-                    Editable = false;
-                    Enabled = false;
                 }
             }
             group(Periods)

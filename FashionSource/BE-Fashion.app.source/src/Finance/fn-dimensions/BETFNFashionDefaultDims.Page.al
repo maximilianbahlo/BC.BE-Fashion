@@ -35,15 +35,6 @@ page 5079361 "BET FN Fashion Default Dims"
                 field("Dimension Name"; Rec."Dimension Name")
                 {
                 }
-
-                field("Value Posting"; Rec."Value Posting")
-                {
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#35395 Pending removal - field will be removed in the future.';
-                    ObsoleteTag = '25.2';
-
-                }
                 field("Dimension Value Code"; Rec."Dimension Value Code")
                 {
                 }

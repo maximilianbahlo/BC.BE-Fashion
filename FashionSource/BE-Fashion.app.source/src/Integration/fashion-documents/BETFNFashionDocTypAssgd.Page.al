@@ -87,13 +87,6 @@ page 5232723 "BET FN Fashion Doc Typ Assgd"
                 field(Timeout; Rec.Timeout)
                 {
                 }
-                field("SAS Expiry Date"; Rec."SAS Expiry Date")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#35642 Pending removal - field will be removed not needed for AZ shared access signature.';
-                    ObsoleteTag = '25.2';
-                    Visible = false;
-                }
             }
         }
 

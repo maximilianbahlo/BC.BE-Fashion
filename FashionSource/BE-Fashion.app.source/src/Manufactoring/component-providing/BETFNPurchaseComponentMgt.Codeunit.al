@@ -963,10 +963,6 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
         IsHandled: Boolean;
         LineNo_L: Integer;
     begin
-
-#pragma warning disable AL0432
-        OnBeforeGetProductionBomHeader(ProductionBOMHeader, PurchaseLine, IsHandled);
-#pragma warning restore AL0432
         OnBeforeGetProdBomHdr(ProductionBOMHeader, PurchaseLine, IsHandled);
         if not IsHandled then begin
             ProductionBOMHeader.Get(Item."Production BOM No.");
@@ -1172,12 +1168,6 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterFilterPurchaseComponentLine(var PurchaseComponentLine: Record "BET FN Purchase Component Line"; PurchaseLine: Record "Purchase Line")
-    begin
-    end;
-
-    [Obsolete('35713 - Replaced by OnBeforeGetProdBomHdr - Parameter var is missing', '25.2')]
-    [IntegrationEvent(false, false)]
-    local procedure OnBeforeGetProductionBomHeader(var ProductionBOMHeader: Record "Production BOM Header"; PurchaseLine: Record "Purchase Line"; IsHandled: Boolean)
     begin
     end;
 

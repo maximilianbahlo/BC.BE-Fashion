@@ -436,9 +436,6 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
         OutstandingQty: Decimal;
         NextLineNo: Integer;
     begin
-#pragma warning disable AL0432
-        OnBeforeWriteBinProposalToWarehouseActivityLine(TempBETFNMDEProcess, TempWarehouseActivityLine, Location, IsHandled);
-#pragma warning restore AL0432
         OnBeforeWriteBinProposalToWhseActivityLine(TempBETFNMDEProcess, TempWarehouseActivityLine, Location, IsHandled);
         if IsHandled then
             exit;
@@ -466,9 +463,6 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
         TempBinContent.SetAscending("Bin Ranking", false); //Laut Definition am Lagerplatz muss die mit der höchsten Prio angezeigt werden
 
         IsHandled := false;
-#pragma warning disable AL0432
-        OnBeforeTempBinContentFind_WriteBinPropToWhseActivLine(TempBinContent, TempWarehouseActivityLine, TempBETFNMDEProcess, IsHandled);
-#pragma warning restore AL0432
         OnBeforeTempBinContentFind_WriteBinPropToWhseActLine(TempBinContent, TempWarehouseActivityLine, TempBETFNMDEProcess, IsHandled);
         if IsHandled then
             exit;
@@ -633,9 +627,6 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
         ProcessStockOutQst: Label 'Do you want to process stock out for Item %1, Colour %2, Size %3 on Bin %4. %5 items will be transfered to the adjustment bin ? ', Comment = '%1 Item No., %2 Colour, %3 Size, %4 Bin %5 Quantity';
         TypeNotValidErr: Label 'Stock-out handling is only allowed in picking process.';
     begin
-#pragma warning disable AL0432
-        OnBeforeHandleStockOut(TempBETFNMDEProcess, IsHandled);
-#pragma warning restore AL0432
         OnBeforeHandleStockOutFct(TempBETFNMDEProcess, IsHandled);
         if IsHandled then
             exit;
@@ -1057,9 +1048,6 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
         Location: Record Location;
         IsHandled: Boolean;
     begin
-#pragma warning disable AL0432
-        OnBeforeGetNextWhseActivityLineForPicking(TempBETFNMDEProcess, TempWarehouseActivityLine, IsHandled);
-#pragma warning restore AL0432
         OnBeforeGetNextWhseActLineForPicking(TempBETFNMDEProcess, TempWarehouseActivityLine, IsHandled);
         if IsHandled then
             exit;
@@ -1095,9 +1083,6 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
         if WarehouseActivityLine.FindFirst() then begin
 
             IsHandled := false;
-#pragma warning disable AL0432
-            OnBeforeWhseActivLineFind_GetNextWhseActivityLine(WarehouseActivityLine, TempBETFNMDEProcess, IsHandled);
-#pragma warning restore AL0432
             OnBeforeWhseActivLineFind_GetNextWhseActLine(WarehouseActivityLine, TempBETFNMDEProcess, IsHandled);
             if IsHandled then
                 exit;
@@ -1726,20 +1711,8 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
     #endregion Label & Messages
 
     #region Eventpublisher
-    [Obsolete('35713 - Replaced by OnBeforeHandleStockOutFct - Parameter var is missing', '25.2')]
-    [IntegrationEvent(false, false)]
-    local procedure OnBeforeHandleStockOut(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; IsHandled: Boolean)
-    begin
-    end;
-
     [IntegrationEvent(false, false)]
     local procedure OnBeforeHandleStockOutFct(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; var IsHandled: Boolean)
-    begin
-    end;
-
-    [Obsolete('35713 - Replaced by OnBeforeGetNextWhseActLineForPicking - Parameter var is missing', '25.2')]
-    [IntegrationEvent(false, false)]
-    local procedure OnBeforeGetNextWhseActivityLineForPicking(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; var TempWarehouseActivityLine: Record "Warehouse Activity Line" temporary; IsHandled: Boolean)
     begin
     end;
 
@@ -1748,31 +1721,13 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
     begin
     end;
 
-    [Obsolete('35713 - Replaced by OnBeforeWhseActivLineFind_GetNextWhseActLine - Parameter var is missing', '25.2')]
-    [IntegrationEvent(false, false)]
-    local procedure OnBeforeWhseActivLineFind_GetNextWhseActivityLine(var WarehouseActivityLine: Record "Warehouse Activity Line"; var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; IsHandled: Boolean)
-    begin
-    end;
-
     [IntegrationEvent(false, false)]
     local procedure OnBeforeWhseActivLineFind_GetNextWhseActLine(var WarehouseActivityLine: Record "Warehouse Activity Line"; var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; var IsHandled: Boolean)
     begin
     end;
 
-    [Obsolete('35713 - Replaced by OnBeforeWriteBinProposalToWhseActivityLine - Parameter var is missing', '25.2')]
-    [IntegrationEvent(false, false)]
-    local procedure OnBeforeWriteBinProposalToWarehouseActivityLine(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; var TempWarehouseActivityLine: Record "Warehouse Activity Line" temporary; Location: Record Location; IsHandled: Boolean)
-    begin
-    end;
-
     [IntegrationEvent(false, false)]
     local procedure OnBeforeWriteBinProposalToWhseActivityLine(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; var TempWarehouseActivityLine: Record "Warehouse Activity Line" temporary; Location: Record Location; var IsHandled: Boolean)
-    begin
-    end;
-
-    [Obsolete('35713 - Replaced by OnBeforeTempBinContentFind_WriteBinPropToWhseActLine - Parameter var is missing', '25.2')]
-    [IntegrationEvent(false, false)]
-    local procedure OnBeforeTempBinContentFind_WriteBinPropToWhseActivLine(var TempBinContent: Record "Bin Content" temporary; var TempWarehouseActivityLine: Record "Warehouse Activity Line" temporary; var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; IsHandled: Boolean)
     begin
     end;
 

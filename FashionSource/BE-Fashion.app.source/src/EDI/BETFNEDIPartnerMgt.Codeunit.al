@@ -263,10 +263,6 @@ codeunit 5407709 "BET FN EDI Partner Mgt"
                     EDIPartner_LT.TestField("Process Type Enum IN INVRPT");
                     exit(EDIPartner_LT."Process Type Enum IN INVRPT" = EDIPartner_LT."Process Type Enum IN INVRPT"::Automatic);
                 end;
-#pragma warning disable AL0432 // Task#37394 
-            Database::"BET FN IN REMADV Header":
-#pragma warning restore AL0432 // Task#37394
-                Error('Verboten.');
             Database::"BET FN IN INVOIC Header":
                 begin
                     EDIPartner_LT.TestField("Process Type Enum IN INVOIC");
@@ -312,10 +308,6 @@ codeunit 5407709 "BET FN EDI Partner Mgt"
                     EDIPartner_LT.TestField("Process Type Enum IN INVRPT");
                     exit(EDIPartner_LT."Process Type Enum IN INVRPT" = EDIPartner_LT."Process Type Enum IN INVRPT"::Blocked);
                 end;
-#pragma warning disable AL0432 // Task#37394                 
-            Database::"BET FN IN REMADV Header":
-#pragma warning restore AL0432 // Task#37394
-                Error('Verboten.');
             Database::"BET FN IN INVOIC Header":
                 begin
                     EDIPartner_LT.TestField("Process Type Enum IN INVOIC");

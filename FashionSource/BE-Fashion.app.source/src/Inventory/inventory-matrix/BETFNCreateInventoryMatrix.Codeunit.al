@@ -40,8 +40,6 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
 
     procedure StartCreateMatrix(var InventoryMatrixFilter_PT: Record "BET FN Inventory Matrix"; var InventoryMatrix_PT: Record "BET FN Inventory Matrix"; ShowInventory_P: Boolean; ShowSale_P: Boolean; ShowPurchase_P: Boolean; ShowSalesOrder_P: Boolean; ShowPurchaseOrder_P: Boolean; ShowKeepInStockQty_P: Boolean; ShowWhsShipment_P: Boolean)
     var
-        ColourAssigned_LT: Record "BET FN Colours Assigned";
-        SizeRunsAssigned_LT: Record "BET FN Size Runs Assigned";
         Item_LT: Record Item;
         Location_LT: Record Location;
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -54,7 +52,6 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         Count_L: Integer;
         Index_L: Integer;
         NextLineNo_L: Integer;
-        IsHandled: Boolean;
         ChooseValuesLbl: Label 'Choose values to show.';
         CreateInventoryMatrixLbl: Label 'Create Inventory Matrix               \';
         ItemsLbl: Label 'Items:';
@@ -115,436 +112,208 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                         ShowPurchaseOrder_P,
                         ShowKeepInStockQty_P
                     )
-                else
-                    if BETFNFashionSetup."Use former Matrix Calculation" then begin
-#pragma warning disable AL0432                        
-                        SizeRunsAssigned_LT.Reset();
-                        SizeRunsAssigned_LT.SetFilter("Size Run", InventoryMatrixFilter_PT.GetFilter("Size Run Filter"));
-                        SizeRunsAssigned_LT.SetRange("Item No.", Item_LT."No.");
-                        if SizeRunsAssigned_LT.Find('-') then
-                            repeat
-                                if this.CheckIfItemHasInventory(InventoryMatrixFilter_PT, Item_LT."No.", '', SizeRunsAssigned_LT."Size Run", '') then begin
+                else begin
+                    this.AnalyseAndSortItemVariants(Item_LT."No.",
+                        InventoryMatrixFilter_PT.GetFilter("Size Run Filter"),
+                        InventoryMatrixFilter_PT.GetFilter("Colour Filter"),
+                        TempBETFNItemVariantStructureSizeRun);
 
-                                    ColourAssigned_LT.Reset();
-                                    ColourAssigned_LT.SetRange("Item No.", Item_LT."No.");
-                                    ColourAssigned_LT.SetFilter("Colour Code", InventoryMatrixFilter_PT.GetFilter("Colour Filter"));
-                                    if ColourAssigned_LT.Find('-') then begin
-                                        Clear(Sizes_L);
-                                        this.CreateSizeLine(Item_LT, SizeRunsAssigned_LT, InventoryMatrix_PT, NextLineNo_L, Sizes_L);
-                                        this.CurrSizeLineNo_G := InventoryMatrix_PT."Line No.";
-                                        repeat
-                                            if this.CheckIfItemHasInventory(InventoryMatrixFilter_PT, Item_LT."No.", ColourAssigned_LT."Colour Code", SizeRunsAssigned_LT."Size Run", '') then begin
-                                                Location_LT.FindSet(false);
+                    TempBETFNItemVariantStructureColour.Copy(TempBETFNItemVariantStructureSizeRun, true);
 
-                                                IsHandled := false;
-                                                this.OnBeforeLocationLoop(Location_LT, Item_LT, ColourAssigned_LT, SizeRunsAssigned_LT, InventoryMatrixFilter_PT, InventoryMatrix_PT, Sizes_L, IsHandled);
-                                                if not IsHandled then
-                                                    // Zahlen für Gesamtunternehmen (lagerortunabhängig)...
-                                                    this.CreateLinesForAllLocations(
-                                                        InventoryMatrixFilter_PT, Item_LT, ColourAssigned_LT, SizeRunsAssigned_LT, InventoryMatrix_PT,
-                                                        ShowInventory_P, ShowSale_P, ShowPurchase_P, ShowSalesOrder_P, ShowPurchaseOrder_P, ShowWhsShipment_P,
-                                                        NextLineNo_L, Sizes_L);
+                    TempBETFNItemVariantStructureSizeRun.Reset();
+                    TempBETFNItemVariantStructureSizeRun.SetRange("Item No.", Item_LT."No.");
+                    TempBETFNItemVariantStructureSizeRun.SetRange(Type, TempBETFNItemVariantStructureSizeRun.Type::"Size Run");
 
-                                                repeat
-                                                    // Transitlager sollen nur angezeigt werden, wenn es eine "Transfer Route" gibt.
-                                                    // D.h. inaktive Transitlager werden übersprungen
-                                                    IsHandled := false;
-                                                    this.OnBeforeCreateLines(Location_LT, Item_LT, ColourAssigned_LT, SizeRunsAssigned_LT, InventoryMatrixFilter_PT, InventoryMatrix_PT, Sizes_L, IsHandled);
-                                                    if not IsHandled then
-                                                        this.CreateLinesPerLocation(Location_LT,
-                                                            InventoryMatrixFilter_PT, Item_LT, ColourAssigned_LT, SizeRunsAssigned_LT, InventoryMatrix_PT,
-                                                            ShowInventory_P, ShowSale_P, ShowPurchase_P, ShowSalesOrder_P, ShowPurchaseOrder_P, ShowKeepInStockQty_P, ShowWhsShipment_P,
-                                                            NextLineNo_L, Sizes_L);
+                    if TempBETFNItemVariantStructureSizeRun.Find('-') then
+                        repeat
+                            if this.CheckIfItemHasInventoryEx(InventoryMatrixFilter_PT, Item_LT."No.", '', '', '', TempBETFNItemVariantStructureSizeRun.GetVariantFilter()) then begin
+                                TempBETFNItemVariantStructureColour.Reset();
+                                TempBETFNItemVariantStructureColour.SetRange("Item No.", TempBETFNItemVariantStructureSizeRun."Item No.");
+                                TempBETFNItemVariantStructureColour.SetRange("Size Run Code", TempBETFNItemVariantStructureSizeRun."Size Run Code");
+                                TempBETFNItemVariantStructureColour.SetRange(Type, TempBETFNItemVariantStructureColour.Type::Colour);
 
-                                                until Location_LT.Next() = 0;
-                                                this.CreateEmptyLine(Item_LT."No.", SizeRunsAssigned_LT."Size Run", InventoryMatrix_PT, NextLineNo_L); //HB AxS 05.03.14
-                                            end;
-                                        until ColourAssigned_LT.Next() = 0;
-                                    end;
-                                end;
-                            until SizeRunsAssigned_LT.Next() = 0;
-#pragma warning restore AL0432
-                    end else begin
-                        this.AnalyseAndSortItemVariants(Item_LT."No.",
-                            InventoryMatrixFilter_PT.GetFilter("Size Run Filter"),
-                            InventoryMatrixFilter_PT.GetFilter("Colour Filter"),
-                            TempBETFNItemVariantStructureSizeRun);
+                                if TempBETFNItemVariantStructureColour.Find('-') then begin
+                                    Clear(Sizes_L);
+                                    this.CreateSizeLine(Item_LT, TempBETFNItemVariantStructureSizeRun."Size Run Code", InventoryMatrix_PT, NextLineNo_L, Sizes_L);
+                                    this.CurrSizeLineNo_G := InventoryMatrix_PT."Line No.";
 
-                        TempBETFNItemVariantStructureColour.Copy(TempBETFNItemVariantStructureSizeRun, true);
+                                    repeat
+                                        if this.CheckIfItemHasInventoryEx(InventoryMatrixFilter_PT, TempBETFNItemVariantStructureColour."Item No.", '', '', '', TempBETFNItemVariantStructureColour.GetVariantFilter()) then begin
+                                            // allgemein über alle Lagerorte
+                                            if InventoryMatrixFilter_PT.GetFilter("Location Filter") = '' then begin
+                                                if ShowPurchase_P then
+                                                    this.CreatePurchaseLine(
+                                                        '',
+                                                        InventoryMatrix_PT,
+                                                        CopyStr(InventoryMatrixFilter_PT.GetFilter("Date Filter Purchase"), 1, 30),
+                                                        NextLineNo_L,
+                                                        Sizes_L,
+                                                        TempBETFNItemVariantStructureColour,
+                                                        CurrSizeLineNo_G);
 
-                        TempBETFNItemVariantStructureSizeRun.Reset();
-                        TempBETFNItemVariantStructureSizeRun.SetRange("Item No.", Item_LT."No.");
-                        TempBETFNItemVariantStructureSizeRun.SetRange(Type, TempBETFNItemVariantStructureSizeRun.Type::"Size Run");
+                                                if ShowSale_P then
+                                                    this.CreateSalesLine(
+                                                        '',
+                                                        InventoryMatrix_PT,
+                                                        CopyStr(InventoryMatrixFilter_PT.GetFilter("Date Filter Sales"), 1, 30),
+                                                        NextLineNo_L,
+                                                        Sizes_L,
+                                                        TempBETFNItemVariantStructureColour,
+                                                        CurrSizeLineNo_G);
 
-                        if TempBETFNItemVariantStructureSizeRun.Find('-') then
-                            repeat
-                                if this.CheckIfItemHasInventoryEx(InventoryMatrixFilter_PT, Item_LT."No.", '', '', '', TempBETFNItemVariantStructureSizeRun.GetVariantFilter()) then begin
-                                    TempBETFNItemVariantStructureColour.Reset();
-                                    TempBETFNItemVariantStructureColour.SetRange("Item No.", TempBETFNItemVariantStructureSizeRun."Item No.");
-                                    TempBETFNItemVariantStructureColour.SetRange("Size Run Code", TempBETFNItemVariantStructureSizeRun."Size Run Code");
-                                    TempBETFNItemVariantStructureColour.SetRange(Type, TempBETFNItemVariantStructureColour.Type::Colour);
+                                                if ShowInventory_P then begin
+                                                    Clear(DateBuffer_L);
+                                                    if InventoryMatrixFilter_PT.GetFilter("Date Filter Inventory") <> '' then
+                                                        DateBuffer_L := InventoryMatrixFilter_PT.GetRangeMax("Date Filter Inventory");
 
-                                    if TempBETFNItemVariantStructureColour.Find('-') then begin
-                                        Clear(Sizes_L);
-                                        this.CreateSizeLine(Item_LT, TempBETFNItemVariantStructureSizeRun."Size Run Code", InventoryMatrix_PT, NextLineNo_L, Sizes_L);
-                                        this.CurrSizeLineNo_G := InventoryMatrix_PT."Line No.";
-
-                                        repeat
-                                            if this.CheckIfItemHasInventoryEx(InventoryMatrixFilter_PT, TempBETFNItemVariantStructureColour."Item No.", '', '', '', TempBETFNItemVariantStructureColour.GetVariantFilter()) then begin
-                                                // allgemein über alle Lagerorte
-                                                if InventoryMatrixFilter_PT.GetFilter("Location Filter") = '' then begin
-                                                    if ShowPurchase_P then
-                                                        this.CreatePurchaseLine(
-                                                            '',
-                                                            InventoryMatrix_PT,
-                                                            CopyStr(InventoryMatrixFilter_PT.GetFilter("Date Filter Purchase"), 1, 30),
-                                                            NextLineNo_L,
-                                                            Sizes_L,
-                                                            TempBETFNItemVariantStructureColour,
-                                                            CurrSizeLineNo_G);
-
-                                                    if ShowSale_P then
-                                                        this.CreateSalesLine(
-                                                            '',
-                                                            InventoryMatrix_PT,
-                                                            CopyStr(InventoryMatrixFilter_PT.GetFilter("Date Filter Sales"), 1, 30),
-                                                            NextLineNo_L,
-                                                            Sizes_L,
-                                                            TempBETFNItemVariantStructureColour,
-                                                            CurrSizeLineNo_G);
-
-                                                    if ShowInventory_P then begin
-                                                        Clear(DateBuffer_L);
-                                                        if InventoryMatrixFilter_PT.GetFilter("Date Filter Inventory") <> '' then
-                                                            DateBuffer_L := InventoryMatrixFilter_PT.GetRangeMax("Date Filter Inventory");
-
-                                                        this.CreateInventoryLine(
-                                                            '',
-                                                            InventoryMatrix_PT,
-                                                            DateBuffer_L,
-                                                            NextLineNo_L,
-                                                            Sizes_L,
-                                                            '',
-                                                            InventoryMatrixFilter_PT,
-                                                            TempBETFNItemVariantStructureColour,
-                                                            CurrSizeLineNo_G);
-                                                    end;
-
-                                                    if ShowPurchaseOrder_P then
-                                                        this.CreatePurchaseOrderLine(
-                                                            '',
-                                                            InventoryMatrix_PT,
-                                                            CopyStr(InventoryMatrixFilter_PT.GetFilter("Date Filter Purchase Order"), 1, 30),
-                                                            NextLineNo_L,
-                                                            Sizes_L,
-                                                            TempBETFNItemVariantStructureColour,
-                                                            CurrSizeLineNo_G);
-
-                                                    if ShowSalesOrder_P then
-                                                        this.CreateSalesOrderLine(
-                                                            '',
-                                                            InventoryMatrix_PT,
-                                                            CopyStr(InventoryMatrixFilter_PT.GetFilter("Date Filter Sales Order"), 1, 30),
-                                                            NextLineNo_L,
-                                                            Sizes_L,
-                                                            TempBETFNItemVariantStructureColour,
-                                                            CurrSizeLineNo_G);
-
-                                                    if ShowWhsShipment_P then
-                                                        this.CreateWhsShipLine(
-                                                            '',
-                                                            InventoryMatrix_PT,
-                                                            CopyStr(InventoryMatrixFilter_PT.GetFilter("Date Filter Whs. Shipment"), 1, 30),
-                                                            NextLineNo_L,
-                                                            Sizes_L,
-                                                            TempBETFNItemVariantStructureColour,
-                                                            CurrSizeLineNo_G);
-
-                                                    this.CreateEmptyLine(Item_LT."No.", TempBETFNItemVariantStructureSizeRun."Size Run Code", InventoryMatrix_PT, NextLineNo_L);
+                                                    this.CreateInventoryLine(
+                                                        '',
+                                                        InventoryMatrix_PT,
+                                                        DateBuffer_L,
+                                                        NextLineNo_L,
+                                                        Sizes_L,
+                                                        '',
+                                                        InventoryMatrixFilter_PT,
+                                                        TempBETFNItemVariantStructureColour,
+                                                        CurrSizeLineNo_G);
                                                 end;
 
-                                                Location_LT.FindSet(false);  // must exist
+                                                if ShowPurchaseOrder_P then
+                                                    this.CreatePurchaseOrderLine(
+                                                        '',
+                                                        InventoryMatrix_PT,
+                                                        CopyStr(InventoryMatrixFilter_PT.GetFilter("Date Filter Purchase Order"), 1, 30),
+                                                        NextLineNo_L,
+                                                        Sizes_L,
+                                                        TempBETFNItemVariantStructureColour,
+                                                        CurrSizeLineNo_G);
 
-                                                repeat
-                                                    // Transitlager sollen nur angezeigt werden, wenn es eine "Transfer Route" gibt.
-                                                    // D.h. inaktive Transitlager werden übersprungen
-                                                    if this.CheckLocation(Location_LT) then
-                                                        if this.CheckIfItemHasInventoryEx(
-                                                            InventoryMatrixFilter_PT,
-                                                            Item_LT."No.",
-                                                            '',
-                                                            '',
-                                                            Location_LT.Code,
-                                                            TempBETFNItemVariantStructureColour.GetVariantFilter())
-                                                        then begin
-                                                            if ShowPurchase_P then
-                                                                this.CreatePurchaseLine(
-                                                                    Location_LT.Code,
-                                                                    InventoryMatrix_PT,
-                                                                    CopyStr(InventoryMatrixFilter_PT.GetFilter("Date Filter Purchase"), 1, 30),
-                                                                    NextLineNo_L,
-                                                                    Sizes_L,
-                                                                    TempBETFNItemVariantStructureColour,
-                                                                    CurrSizeLineNo_G);
+                                                if ShowSalesOrder_P then
+                                                    this.CreateSalesOrderLine(
+                                                        '',
+                                                        InventoryMatrix_PT,
+                                                        CopyStr(InventoryMatrixFilter_PT.GetFilter("Date Filter Sales Order"), 1, 30),
+                                                        NextLineNo_L,
+                                                        Sizes_L,
+                                                        TempBETFNItemVariantStructureColour,
+                                                        CurrSizeLineNo_G);
 
-                                                            if ShowSale_P then
-                                                                this.CreateSalesLine(
-                                                                    Location_LT.Code,
-                                                                    InventoryMatrix_PT,
-                                                                    CopyStr(InventoryMatrixFilter_PT.GetFilter("Date Filter Sales"), 1, 30),
-                                                                    NextLineNo_L,
-                                                                    Sizes_L,
-                                                                    TempBETFNItemVariantStructureColour,
-                                                                    CurrSizeLineNo_G);
-
-                                                            if ShowInventory_P then begin
-                                                                Clear(DateBuffer_L);
-                                                                if InventoryMatrixFilter_PT.GetFilter("Date Filter Inventory") <> '' then
-                                                                    DateBuffer_L := InventoryMatrixFilter_PT.GetRangeMax("Date Filter Inventory");
-
-                                                                this.CreateInventoryLine(
-                                                                    Location_LT.Code,
-                                                                    InventoryMatrix_PT,
-                                                                    DateBuffer_L,
-                                                                    NextLineNo_L,
-                                                                    Sizes_L,
-                                                                    Location_LT."BET FN Attached To Company",
-                                                                    InventoryMatrixFilter_PT,
-                                                                    TempBETFNItemVariantStructureColour,
-                                                                    CurrSizeLineNo_G);
-                                                            end;
-
-                                                            if ShowKeepInStockQty_P then
-                                                                this.CreateKeepInStockQtyLine(
-                                                                    Location_LT.Code,
-                                                                    InventoryMatrix_PT,
-                                                                    NextLineNo_L,
-                                                                    Sizes_L,
-                                                                    TempBETFNItemVariantStructureColour,
-                                                                    CurrSizeLineNo_G);
-
-                                                            if ShowPurchaseOrder_P then
-                                                                this.CreatePurchaseOrderLine(
-                                                                    Location_LT.Code,
-                                                                    InventoryMatrix_PT,
-                                                                    CopyStr(InventoryMatrixFilter_PT.GetFilter("Date Filter Purchase Order"), 1, 30),
-                                                                    NextLineNo_L,
-                                                                    Sizes_L,
-                                                                    TempBETFNItemVariantStructureColour,
-                                                                    CurrSizeLineNo_G);
-
-                                                            if ShowSalesOrder_P then
-                                                                this.CreateSalesOrderLine(
-                                                                    Location_LT.Code,
-                                                                    InventoryMatrix_PT,
-                                                                    CopyStr(InventoryMatrixFilter_PT.GetFilter("Date Filter Sales Order"), 1, 30),
-                                                                    NextLineNo_L,
-                                                                    Sizes_L,
-                                                                    TempBETFNItemVariantStructureColour,
-                                                                    CurrSizeLineNo_G);
-
-                                                            if ShowWhsShipment_P then
-                                                                this.CreateWhsShipLine(
-                                                                    Location_LT.Code,
-                                                                    InventoryMatrix_PT,
-                                                                    CopyStr(InventoryMatrixFilter_PT.GetFilter("Date Filter Whs. Shipment"), 1, 30),
-                                                                    NextLineNo_L,
-                                                                    Sizes_L,
-                                                                    TempBETFNItemVariantStructureColour,
-                                                                    CurrSizeLineNo_G);
-                                                        end;
-                                                until Location_LT.Next() = 0;
+                                                if ShowWhsShipment_P then
+                                                    this.CreateWhsShipLine(
+                                                        '',
+                                                        InventoryMatrix_PT,
+                                                        CopyStr(InventoryMatrixFilter_PT.GetFilter("Date Filter Whs. Shipment"), 1, 30),
+                                                        NextLineNo_L,
+                                                        Sizes_L,
+                                                        TempBETFNItemVariantStructureColour,
+                                                        CurrSizeLineNo_G);
 
                                                 this.CreateEmptyLine(Item_LT."No.", TempBETFNItemVariantStructureSizeRun."Size Run Code", InventoryMatrix_PT, NextLineNo_L);
                                             end;
-                                        until TempBETFNItemVariantStructureColour.Next() = 0;
-                                    end;
+
+                                            Location_LT.FindSet(false);  // must exist
+
+                                            repeat
+                                                // Transitlager sollen nur angezeigt werden, wenn es eine "Transfer Route" gibt.
+                                                // D.h. inaktive Transitlager werden übersprungen
+                                                if this.CheckLocation(Location_LT) then
+                                                    if this.CheckIfItemHasInventoryEx(
+                                                        InventoryMatrixFilter_PT,
+                                                        Item_LT."No.",
+                                                        '',
+                                                        '',
+                                                        Location_LT.Code,
+                                                        TempBETFNItemVariantStructureColour.GetVariantFilter())
+                                                    then begin
+                                                        if ShowPurchase_P then
+                                                            this.CreatePurchaseLine(
+                                                                Location_LT.Code,
+                                                                InventoryMatrix_PT,
+                                                                CopyStr(InventoryMatrixFilter_PT.GetFilter("Date Filter Purchase"), 1, 30),
+                                                                NextLineNo_L,
+                                                                Sizes_L,
+                                                                TempBETFNItemVariantStructureColour,
+                                                                CurrSizeLineNo_G);
+
+                                                        if ShowSale_P then
+                                                            this.CreateSalesLine(
+                                                                Location_LT.Code,
+                                                                InventoryMatrix_PT,
+                                                                CopyStr(InventoryMatrixFilter_PT.GetFilter("Date Filter Sales"), 1, 30),
+                                                                NextLineNo_L,
+                                                                Sizes_L,
+                                                                TempBETFNItemVariantStructureColour,
+                                                                CurrSizeLineNo_G);
+
+                                                        if ShowInventory_P then begin
+                                                            Clear(DateBuffer_L);
+                                                            if InventoryMatrixFilter_PT.GetFilter("Date Filter Inventory") <> '' then
+                                                                DateBuffer_L := InventoryMatrixFilter_PT.GetRangeMax("Date Filter Inventory");
+
+                                                            this.CreateInventoryLine(
+                                                                Location_LT.Code,
+                                                                InventoryMatrix_PT,
+                                                                DateBuffer_L,
+                                                                NextLineNo_L,
+                                                                Sizes_L,
+                                                                Location_LT."BET FN Attached To Company",
+                                                                InventoryMatrixFilter_PT,
+                                                                TempBETFNItemVariantStructureColour,
+                                                                CurrSizeLineNo_G);
+                                                        end;
+
+                                                        if ShowKeepInStockQty_P then
+                                                            this.CreateKeepInStockQtyLine(
+                                                                Location_LT.Code,
+                                                                InventoryMatrix_PT,
+                                                                NextLineNo_L,
+                                                                Sizes_L,
+                                                                TempBETFNItemVariantStructureColour,
+                                                                CurrSizeLineNo_G);
+
+                                                        if ShowPurchaseOrder_P then
+                                                            this.CreatePurchaseOrderLine(
+                                                                Location_LT.Code,
+                                                                InventoryMatrix_PT,
+                                                                CopyStr(InventoryMatrixFilter_PT.GetFilter("Date Filter Purchase Order"), 1, 30),
+                                                                NextLineNo_L,
+                                                                Sizes_L,
+                                                                TempBETFNItemVariantStructureColour,
+                                                                CurrSizeLineNo_G);
+
+                                                        if ShowSalesOrder_P then
+                                                            this.CreateSalesOrderLine(
+                                                                Location_LT.Code,
+                                                                InventoryMatrix_PT,
+                                                                CopyStr(InventoryMatrixFilter_PT.GetFilter("Date Filter Sales Order"), 1, 30),
+                                                                NextLineNo_L,
+                                                                Sizes_L,
+                                                                TempBETFNItemVariantStructureColour,
+                                                                CurrSizeLineNo_G);
+
+                                                        if ShowWhsShipment_P then
+                                                            this.CreateWhsShipLine(
+                                                                Location_LT.Code,
+                                                                InventoryMatrix_PT,
+                                                                CopyStr(InventoryMatrixFilter_PT.GetFilter("Date Filter Whs. Shipment"), 1, 30),
+                                                                NextLineNo_L,
+                                                                Sizes_L,
+                                                                TempBETFNItemVariantStructureColour,
+                                                                CurrSizeLineNo_G);
+                                                    end;
+                                            until Location_LT.Next() = 0;
+
+                                            this.CreateEmptyLine(Item_LT."No.", TempBETFNItemVariantStructureSizeRun."Size Run Code", InventoryMatrix_PT, NextLineNo_L);
+                                        end;
+                                    until TempBETFNItemVariantStructureColour.Next() = 0;
                                 end;
-                            until TempBETFNItemVariantStructureSizeRun.Next() = 0;
-                    end;
+                            end;
+                        until TempBETFNItemVariantStructureSizeRun.Next() = 0;
+                end;
         until Item_LT.Next() = 0;
         Window_L.Close();
     end;
 
-    local procedure CreateLinesPerLocation(Location: Record Location; var InventoryMatrixFilter: Record "BET FN Inventory Matrix"; Item: Record Item; ColourAssigned: Record "BET FN Colours Assigned"; SizeRunsAssigned: Record "BET FN Size Runs Assigned"; var InventoryMatrix: Record "BET FN Inventory Matrix"; ShowInventory: Boolean; ShowSale: Boolean; ShowPurchase: Boolean; ShowSalesOrder: Boolean; ShowPurchaseOrder: Boolean; ShowKeepInStockQty: Boolean; ShowWhsShipment: Boolean; var NextLineNo: Integer; var SizesArray: array[40] of Code[10])
-    var
-        DateBuffer: Date;
-    begin
-        // transit locations should only be displayed if a "Transfer Route" exists
-        // this means that inactive transit warehouses will be skipped
-
-        if this.CheckLocation(Location) then
-            if this.CheckIfItemHasInventoryEx(
-                InventoryMatrixFilter,
-                Item."No.",
-                ColourAssigned."Colour Code",
-                SizeRunsAssigned."Size Run",
-                Location.Code, '') then begin
-
-                if ShowPurchase then
-                    this.CreatePurchaseLine(
-                        Item."No.",
-                        ColourAssigned."Colour Code",
-                        SizeRunsAssigned."Size Run",
-                        Location.Code,
-                        InventoryMatrix,
-                        CopyStr(InventoryMatrixFilter.GetFilter("Date Filter Purchase"), 1, 30),
-                        NextLineNo, SizesArray);
-
-                if ShowSale then
-                    this.CreateSalesLine(
-                        Item."No.",
-                        ColourAssigned."Colour Code",
-                        SizeRunsAssigned."Size Run",
-                        Location.Code,
-                        InventoryMatrix,
-                        CopyStr(InventoryMatrixFilter.GetFilter("Date Filter Sales"), 1, 30),
-                        NextLineNo, SizesArray);
-
-                if ShowInventory then begin
-                    Clear(DateBuffer);
-                    if InventoryMatrixFilter.GetFilter("Date Filter Inventory") <> '' then
-                        DateBuffer := InventoryMatrixFilter.GetRangeMax("Date Filter Inventory");
-
-                    this.CreateInventoryLine(
-                        Item."No.",
-                        ColourAssigned."Colour Code",
-                        SizeRunsAssigned."Size Run",
-                        Location.Code,
-                        InventoryMatrix,
-                        DateBuffer,
-                        NextLineNo,
-                        SizesArray,
-                        Location."BET FN Attached To Company",
-                        InventoryMatrixFilter);
-                end;
-
-                if ShowKeepInStockQty then
-                    this.CreateKeepInStockQtyLine(
-                        Item."No.",
-                        ColourAssigned."Colour Code",
-                        SizeRunsAssigned."Size Run",
-                        Location.Code,
-                        InventoryMatrix,
-                        InventoryMatrixFilter,
-                        NextLineNo, SizesArray);
-
-                if ShowPurchaseOrder then
-                    this.CreatePurchaseOrderLine(
-                        Item."No.",
-                        ColourAssigned."Colour Code",
-                        SizeRunsAssigned."Size Run",
-                        Location.Code,
-                        InventoryMatrix,
-                        CopyStr(InventoryMatrixFilter.GetFilter("Date Filter Purchase Order"), 1, 30),
-                        NextLineNo, SizesArray);
-
-                if ShowSalesOrder then
-                    this.CreateSalesOrderLine(
-                        Item."No.",
-                        ColourAssigned."Colour Code",
-                        SizeRunsAssigned."Size Run",
-                        Location.Code,
-                        InventoryMatrix,
-                        CopyStr(InventoryMatrixFilter.GetFilter("Date Filter Sales Order"), 1, 30),
-                        NextLineNo, SizesArray);
-
-                if ShowWhsShipment then
-                    this.CreateWhsShipLine(
-                        Item."No.",
-                        ColourAssigned."Colour Code",
-                        SizeRunsAssigned."Size Run",
-                        Location.Code,
-                        InventoryMatrix,
-                        CopyStr(InventoryMatrixFilter.GetFilter("Date Filter Whs. Shipment"), 1, 30),
-                        NextLineNo, SizesArray);
-            end;
-    end;
-
-    local procedure CreateLinesForAllLocations(var InventoryMatrixFilter: Record "BET FN Inventory Matrix"; Item: Record Item; ColourAssigned: Record "BET FN Colours Assigned"; SizeRunsAssigned: Record "BET FN Size Runs Assigned"; var InventoryMatrix: Record "BET FN Inventory Matrix"; ShowInventory: Boolean; ShowSale: Boolean; ShowPurchase: Boolean; ShowSalesOrder: Boolean; ShowPurchaseOrder: Boolean; ShowWhsShipment: Boolean; var NextLineNo: Integer; var SizesArray: array[40] of Code[10])
-    var
-        DateBuffer: Date;
-    begin
-        if (InventoryMatrixFilter.GetFilter("Location Filter") = '') and
-           this.CheckIfItemHasInventoryEx(InventoryMatrixFilter, Item."No.", ColourAssigned."Colour Code", SizeRunsAssigned."Size Run", '', '') then begin
-
-            if ShowPurchase then
-                this.CreatePurchaseLine(
-                    Item."No.",
-                    ColourAssigned."Colour Code",
-                    SizeRunsAssigned."Size Run",
-                    '',
-                    InventoryMatrix,
-                    CopyStr(InventoryMatrixFilter.GetFilter("Date Filter Purchase"), 1, 30),
-                    NextLineNo,
-                    SizesArray);
-
-            if ShowSale then
-                this.CreateSalesLine(
-                    Item."No.",
-                    ColourAssigned."Colour Code",
-                    SizeRunsAssigned."Size Run",
-                    '',
-                    InventoryMatrix,
-                    CopyStr(InventoryMatrixFilter.GetFilter("Date Filter Sales"), 1, 30),
-                    NextLineNo,
-                    SizesArray);
-
-            if ShowInventory then begin
-                Clear(DateBuffer);
-                if InventoryMatrixFilter.GetFilter("Date Filter Inventory") <> '' then
-                    DateBuffer := InventoryMatrixFilter.GetRangeMax("Date Filter Inventory");
-                this.CreateInventoryLine(
-                    Item."No.",
-                    ColourAssigned."Colour Code",
-                    SizeRunsAssigned."Size Run",
-                    '',
-                    InventoryMatrix,
-                    DateBuffer,
-                    NextLineNo,
-                    SizesArray,
-                    '',
-                    InventoryMatrixFilter);
-            end;
-
-            if ShowPurchaseOrder then
-                this.CreatePurchaseOrderLine(
-                    Item."No.",
-                    ColourAssigned."Colour Code",
-                    SizeRunsAssigned."Size Run",
-                    '',
-                    InventoryMatrix,
-                    CopyStr(InventoryMatrixFilter.GetFilter("Date Filter Purchase Order"), 1, 30),
-                    NextLineNo,
-                    SizesArray);
-
-            if ShowSalesOrder then
-                this.CreateSalesOrderLine(
-                    Item."No.",
-                    ColourAssigned."Colour Code",
-                    SizeRunsAssigned."Size Run",
-                    '',
-                    InventoryMatrix,
-                    CopyStr(InventoryMatrixFilter.GetFilter("Date Filter Sales Order"), 1, 30),
-                    NextLineNo,
-                    SizesArray);
-
-            if ShowWhsShipment then
-                this.CreateWhsShipLine(
-                    Item."No.",
-                    ColourAssigned."Colour Code",
-                    SizeRunsAssigned."Size Run",
-                    '',
-                    InventoryMatrix,
-                    CopyStr(InventoryMatrixFilter.GetFilter("Date Filter Whs. Shipment"), 1, 30),
-                    NextLineNo,
-                    SizesArray);
-
-            this.CreateEmptyLine(Item."No.", SizeRunsAssigned."Size Run", InventoryMatrix, NextLineNo);
-        end;
-    end;
-
-    [Obsolete('#33436: replaced by CreateSizeLine with SizeRunCode parameter', '25.1')]
     procedure CreateSizeLine(Item_PT: Record Item; SizeRunsAssigned_PT: Record "BET FN Size Runs Assigned"; var InventoryMatrix_PT: Record "BET FN Inventory Matrix"; var NextLineNo_P: Integer; var Sizes_P: array[40] of Code[10])
     var
         SizesAssigned_LT: Record "BET FN Sizes Assigned";
@@ -563,7 +332,9 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         InventoryMatrix_PT."Line Type" := InventoryMatrix_PT."Line Type"::Size;
         if Item_PT."BET FN Ident Nos Type Enum" = Item_PT."BET FN Ident Nos Type Enum"::Default then begin
             InventoryMatrix_PT."Size Run" := '';
+#pragma warning disable PC0022
             InventoryMatrix_PT.Text := VariantsTxt;
+#pragma warning restore PC0022
 
             RecRef_L.GetTable(InventoryMatrix_PT);
 
@@ -2396,7 +2167,6 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
     end;
 
 #pragma warning disable AL0432
-    [Obsolete('#33436: replaced by CheckIfItemHasInventory with VariantFilter parameter', '25.1')]
     procedure CheckIfItemHasInventory(var InventoryMatrixFilter_PT: Record "BET FN Inventory Matrix"; ItemNo_P: Code[20]; Colour_P: Code[35]; SizeRun_P: Code[10]; LocationCode_P: Code[10]): Boolean
     var
         Company_LT: Record Company;
@@ -2427,43 +2197,6 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                                         InventoryMatrixFilter_PT,
                                         CheckCompanyInLocationFilter_L) then
                     if CheckIfCompanyItemHasInventory(InventoryMatrixFilter_PT, ItemNo_P, Colour_P, SizeRun_P, LocationCode_P, Company_LT.Name) then
-                        exit(true);
-
-            until Company_LT.Next() = 0;
-        exit(false);
-    end;
-
-    [Obsolete('#37147: replaced by CheckIfItemHasInventoryEx with VariantFilter Text parameter', '25.4')]
-    procedure CheckIfItemHasInventory(var InventoryMatrixFilter_PT: Record "BET FN Inventory Matrix"; ItemNo_P: Code[20]; Colour_P: Code[35]; SizeRun_P: Code[10]; LocationCode_P: Code[10]; VariantFilter: Code[2048]): Boolean
-    var
-        Company_LT: Record Company;
-        Location_LT: Record Location;
-        CheckCompanyInLocationFilter_L: Boolean;
-    begin
-        if not ItemsWithInventoryOnly_G then
-            exit(true);
-
-        CheckCompanyInLocationFilter_L := false;
-        if LocationCode_P = '' then begin
-            if InventoryMatrixFilter_PT.GetFilter("Location Filter") <> '' then begin
-                Location_LT.Reset();
-                Location_LT.SetCurrentKey("BET FN Attached To Company");
-                Location_LT.SetFilter(Code, InventoryMatrixFilter_PT.GetFilter("Location Filter"));
-                Location_LT.SetRange("BET FN Attached To Company", '');
-                CheckCompanyInLocationFilter_L := Location_LT.IsEmpty();
-            end;
-            // else all Companies
-        end else
-            if Location_LT."BET FN Attached To Company" <> '' then
-                Company_LT.SetFilter(Name, Location_LT."BET FN Attached To Company");
-
-        if Company_LT.FindSet(false) then
-            repeat
-
-                if CalculateThisCompany(Company_LT.Name,
-                                        InventoryMatrixFilter_PT,
-                                        CheckCompanyInLocationFilter_L) then
-                    if CheckIfCompanyItemHasInventory(InventoryMatrixFilter_PT, ItemNo_P, Colour_P, SizeRun_P, LocationCode_P, Company_LT.Name, VariantFilter) then
                         exit(true);
 
             until Company_LT.Next() = 0;
@@ -2607,7 +2340,6 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
     end;
 #pragma warning restore AL0432
 
-    [Obsolete('#33436: replaced by CheckIfCompanyItemHasInventory with VariantFilter parameter', '25.1')]
     procedure CheckIfCompanyItemHasInventory(var InventoryMatrixFilter_PT: Record "BET FN Inventory Matrix"; ItemNo_P: Code[20]; Colour_P: Code[35]; SizeRun_P: Code[10]; LocationCode_P: Code[10]; Company_P: Text): Boolean
     var
         ItemLedgerEntry_LT: Record "Item Ledger Entry";
@@ -2632,42 +2364,6 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
 
                 exit(not ItemLedgerEntry_LT.IsEmpty());
             end;
-    end;
-
-    [Obsolete('#37147: replaced by CheckIfCompanyItemHasInventory with VariantFilter Text parameter', '25.4')]
-    procedure CheckIfCompanyItemHasInventory(var InventoryMatrixFilter_PT: Record "BET FN Inventory Matrix"; ItemNo_P: Code[20]; Colour_P: Code[35]; SizeRun_P: Code[10]; LocationCode_P: Code[10]; Company_P: Text; VariantFilter: Code[2048]): Boolean
-    var
-        ItemLedgerEntry_LT: Record "Item Ledger Entry";
-    begin
-        if not ItemsWithInventoryOnly_G then
-            exit(true);
-
-        if Company_P = '' then
-            exit(false);
-
-
-        if not ItemLedgerEntry_LT.ChangeCompany(Company_P) then
-            exit(false);
-
-        ItemLedgerEntry_LT.Reset();
-        ItemLedgerEntry_LT.SetCurrentKey("Item No.", Open, "Variant Code", Positive, "Location Code", "Posting Date");
-        ItemLedgerEntry_LT.SetRange("Item No.", ItemNo_P);
-        ItemLedgerEntry_LT.SetRange(Open, true);
-        ItemLedgerEntry_LT.SetFilter("Location Code", InventoryMatrixFilter_PT.GetFilter("Location Filter"));
-        if LocationCode_P <> '' then
-            ItemLedgerEntry_LT.SetRange("Location Code", LocationCode_P);
-
-        if VariantFilter <> '' then
-            ItemLedgerEntry_LT.SetFilter("Variant Code", VariantFilter)
-        else begin
-            if Colour_P <> '' then
-                ItemLedgerEntry_LT.SetRange("BET FN Colour", Colour_P);
-
-            if SizeRun_P <> '' then
-                ItemLedgerEntry_LT.SetRange("BET FN Size Run", SizeRun_P);
-        end;
-
-        exit(not ItemLedgerEntry_LT.IsEmpty());
     end;
 
     procedure CheckIfCompanyItemHasInventory(var InventoryMatrixFilter_PT: Record "BET FN Inventory Matrix"; ItemNo_P: Code[20]; Colour_P: Code[35]; SizeRun_P: Code[10]; LocationCode_P: Code[10]; Company_P: Text; VariantFilter: Text): Boolean
@@ -2845,11 +2541,13 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
     begin
     end;
 
+    [Obsolete('#48411 Pending removal - procedure where event was called is already removed', '27.5')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeLocationLoop(var Location: Record Location; Item: Record Item; ColourAssigned: Record "BET FN Colours Assigned"; SizeRunsAssigned: Record "BET FN Size Runs Assigned"; var InventoryMatrixFilter: Record "BET FN Inventory Matrix"; var InventoryMatrix: Record "BET FN Inventory Matrix"; SizesArray: array[40] of Code[10]; var IsHandled: Boolean)
     begin
     end;
 
+    [Obsolete('#48411 Pending removal - procedure where event was called is already removed', '27.5')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCreateLines(var Location: Record Location; Item: Record Item; ColourAssigned: Record "BET FN Colours Assigned"; SizeRunsAssigned: Record "BET FN Size Runs Assigned"; var InventoryMatrixFilter: Record "BET FN Inventory Matrix"; var InventoryMatrix: Record "BET FN Inventory Matrix"; SizesArray: array[40] of Code[10]; var IsHandled: Boolean)
     begin

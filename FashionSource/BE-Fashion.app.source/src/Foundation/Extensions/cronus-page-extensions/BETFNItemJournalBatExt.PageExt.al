@@ -8,13 +8,6 @@ pageextension 5407711 "BET FN Item Journal Bat Ext" extends "Item Journal Batche
     {
         addafter("Reason Code")
         {
-            field("BET FN Stockout Warning"; Rec."BET FN Stockout Warning")
-            {
-                ObsoleteState = Pending;
-                ObsoleteReason = '#34747 Feature is not used in projects and therefore not longer maintained.';
-                ObsoleteTag = '25.1';
-                ApplicationArea = All;
-            }
             field("BET FN Location Code"; Rec."BET FN Location Code")
             {
                 ApplicationArea = All;

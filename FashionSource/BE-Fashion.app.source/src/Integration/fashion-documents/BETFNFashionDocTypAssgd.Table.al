@@ -1,4 +1,4 @@
-﻿/// <summary>
+/// <summary>
 /// 
 /// Modules: [fashion-documents]
 /// </summary>
@@ -150,7 +150,7 @@ table 5232723 "BET FN Fashion Doc Typ Assgd"
         {
             Caption = 'SAS-token Expiry Date';
             ToolTip = 'Specifies the SAS-token Expiry Date';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#35642 Pending removal - field will be removed not needed for AZ shared access signature.';
             ObsoleteTag = '25.2';
         }
@@ -203,26 +203,6 @@ table 5232723 "BET FN Fashion Doc Typ Assgd"
     begin
         AzSharedAccessSignatureSecret := Format(AzSharedAccessSignature);
         IsolatedStorage.Set(this.GetIsolatedStorageKey(Rec."Az Storage Account", Rec."Az Storage Container"), AzSharedAccessSignatureSecret, DataScope::Module);
-    end;
-
-    [Obsolete('#35642 Pending removal - use GetAzSharedKeySecretText()', '25.2')]
-    [NonDebuggable]
-    procedure GetAzSharedKey(): Text
-    var
-        AzSharedKey: Text;
-    begin
-        if IsolatedStorage.Get(this.FNDocAzSharedKeyTok, DataScope::Module, AzSharedKey) then
-            exit(AzSharedKey);
-    end;
-
-    [Obsolete('#35642 Pending removal - use GetAzSharedAccessSignatureSecret()', '25.2')]
-    [NonDebuggable]
-    procedure GetAzSharedAccessSignature(): Text
-    var
-        AzSharedAccessSignature: Text;
-    begin
-        if IsolatedStorage.Get(this.FNDocAzSharedAccessSignatureTok, DataScope::Module, AzSharedAccessSignature) then
-            exit(AzSharedAccessSignature);
     end;
 
     /// <summary>

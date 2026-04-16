@@ -186,47 +186,6 @@ codeunit 5407666 "BET FN MDE General Mgt"
 
     /// <summary>
     /// Get barcode from item variant
-    /// GetBarcodeFromItemVariant.
-    /// </summary>
-    /// <param name="ItemVariant">VAR Record "Item Variant".</param>
-    /// <param name="Barcode">VAR Code[20].</param>
-    /// <param name="BarcodeType">VAR Option " ",EAN,"Barcode Cross Reference".</param>
-    [Obsolete('Replaced by GetBarcodeFromItemVariant2().', '17.0')]
-    procedure GetBarcodeFromItemVariant(var ItemVariant: Record "Item Variant"; var Barcode: Code[20]; var BarcodeType: Option " ",EAN,"Barcode Cross Reference")
-    var
-#pragma warning disable AL0432    
-        BETFNEAN: Record "BET FN EAN";
-#pragma warning restore AL0432        
-        ItemReference: Record "Item Reference";
-    begin
-        BETFNEAN.Reset();
-        BETFNEAN.SetCurrentKey("Item No.", "Variant Code", "Unit of Measure Code");
-        BETFNEAN.SetRange("Item No.", ItemVariant."Item No.");
-        BETFNEAN.SetRange("Variant Code", ItemVariant.Code);
-        if BETFNEAN.FindLast() then begin
-            Barcode := BETFNEAN.Code;
-            BarcodeType := BarcodeType::EAN;
-            exit;
-        end else begin
-            ItemReference.Reset();
-            ItemReference.SetCurrentKey("Item No.", "Variant Code", "Unit of Measure", "Reference Type", "Reference No.");
-            ItemReference.SetRange("Item No.", ItemVariant."Item No.");
-            ItemReference.SetRange("Variant Code", ItemVariant.Code);
-            ItemReference.SetRange("Reference Type", ItemReference."Reference Type"::"Bar Code");
-            if ItemReference.FindLast() then begin
-                Barcode := CopyStr(ItemReference."Reference No.", 1, MaxStrLen(Barcode));
-                BarcodeType := BarcodeType::"Barcode Cross Reference";
-                exit;
-            end;
-        end;
-
-        //wenn nichts gefunden wird dann Typ und Barcode zurücksetrzten
-        Clear(Barcode);
-        BarcodeType := BarcodeType::" ";
-    end;
-
-    /// <summary>
-    /// Get barcode from item variant
     /// </summary>
     /// <param name="ItemVariant"></param>
     /// <param name="Barcode"></param>

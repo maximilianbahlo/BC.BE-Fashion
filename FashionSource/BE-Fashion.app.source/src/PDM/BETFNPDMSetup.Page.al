@@ -43,14 +43,6 @@ page 5138670 "BET FN PDM Setup"
                     ObsoleteState = Pending;
                     ObsoleteReason = '#37157 Pending - Not used anymore';
                     ObsoleteTag = '26.5';
-
-                }
-                field("Washing Labels Font"; Rec."Washing Labels Font")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = 'Font is not used anymore to show the washing label symbols.';
-                    ObsoleteTag = '25.2';
-                    Visible = false;
                 }
                 field("Show Details Page"; Rec."Show Details Page")
                 {

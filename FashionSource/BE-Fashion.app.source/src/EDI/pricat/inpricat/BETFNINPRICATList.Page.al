@@ -1,4 +1,4 @@
-﻿/// <summary>
+/// <summary>
 /// [edi]
 /// Modules: 
 /// </summary>
@@ -168,20 +168,6 @@ page 5079452 "BET FN IN PRICAT List"
         }
         area(Navigation)
         {
-            action("&Item Categories")
-            {
-                Caption = 'Item Categories';
-                ToolTip = 'Item Categories';
-                Image = ItemGroup;
-                RunObject = page "BET FN EDI Item Category Conv";
-                RunPageLink = "Vendor No. internal" = field("Vendor No.");
-                RunPageView = sorting("Vendor No. internal", "Vendor Item Category Code", "BTE Item Category Code", "MODA Item Category Code");
-                ShortcutKey = 'Ctrl+3';
-                ObsoleteState = Pending;
-                ObsoleteReason = '#32422: replaced by action &Item Categories New';
-                ObsoleteTag = '25.0';
-                Visible = not ItemCategoryNewActionVisible;
-            }
             action("&Item Categories New")
             {
                 Caption = 'Item Categories';
@@ -254,15 +240,6 @@ page 5079452 "BET FN IN PRICAT List"
             group(Category_Category4)
             {
                 Caption = 'Mapping', Comment = 'Generated from the PromotedActionCategories property index 3.';
-
-#pragma warning disable AL0432
-                actionref("&Item Categories_Promoted"; "&Item Categories")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#32422: replaced by action &Item Categories New';
-                    ObsoleteTag = '25.0';
-                }
-#pragma warning restore AL0432                
                 actionref("&Item Categories_Promoted New"; "&Item Categories New")
                 {
                 }

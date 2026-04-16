@@ -1,4 +1,4 @@
-﻿/// <summary>
+/// <summary>
 /// This page shows detailed information about a fashion model.
 /// 
 /// Modules: [fn-core]
@@ -368,19 +368,6 @@ page 5138671 "BET FN Model Card"
                         ApplicationArea = All;
                         ToolTip = 'Specifies the Global Dimension 2 Code.';
                     }
-                }
-
-
-                group(Control1117300044)
-                {
-
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#15365 Pending removal - group will be removed in future.';
-                    ObsoleteTag = '25.2';
-
-                    ShowCaption = false;
-                    Visible = false;
-
                 }
                 group("BET FN FDim1Group")
                 {
@@ -2198,35 +2185,6 @@ page 5138671 "BET FN Model Card"
         PlanningParameters."Dampener Quantity Enabled" := DampenerQtyEnabled;
         PlanningParameters."Overflow Level Enabled" := OverflowLevelEnabled;
     end;
-
-    /// <summary>
-    /// ShowDim.
-    /// </summary>
-
-
-
-    [Obsolete('Not Used anymore', '25.2')]
-    procedure ShowDim()
-    var
-        BETFNFashionDimensionMgt: Codeunit "BET FN Fashion Dimension Mgt.";
-        FashionDimShow: array[10] of Boolean;
-    begin
-        //BETFNFashionDimensionMgt.VisibleFashionDimensionsOnItem(FashionDimShow);
-
-        FDim1Visible := FashionDimShow[1];
-        FDim2Visible := FashionDimShow[2];
-        FDim3Visible := FashionDimShow[3];
-        FDim4Visible := FashionDimShow[4];
-        FDim5Visible := FashionDimShow[5];
-        FDim6Visible := FashionDimShow[6];
-        FDim7Visible := FashionDimShow[7];
-        FDim8Visible := FashionDimShow[8];
-        FDim9Visible := FashionDimShow[9];
-        FDim10Visible := FashionDimShow[10];
-    end;
-
-
-
     procedure BETFNShowAndEditableDim()
     var
         BETFNFashionDimensionMgt: Codeunit "BET FN Fashion Dimension Mgt.";

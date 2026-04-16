@@ -1545,16 +1545,12 @@ page 5079217 "BET FN Bundle Card"
         ReorderQtyEnable: Boolean;
         SafetyLeadTimeEnable: Boolean;
         SafetyStockQtyEnable: Boolean;
-        [Obsolete('Not Used', '25.2')]
-        DimCaption: array[10] of Text[30];
         AverageCostACY: Decimal;
         AverageCostLCY: Decimal;
         CreateNewTxt: Label 'Create New...';
         ViewExistingTxt: Label 'View Existing Prices and Discounts...';
         PurchPriceListsText: Text;
         SalesPriceListsText: Text;
-        [Obsolete('Not Used', '25.2')]
-        DimName: array[10] of Text[50];
         ItemCatDescription: Text[100];
         FDim1Visible: Boolean;
         FDim2Visible: Boolean;
@@ -1626,119 +1622,6 @@ page 5079217 "BET FN Bundle Card"
         this.OrderMultipleEnable := OrderMultipleEnabled;
         this.IncludeInventoryEnable := IncludeInventoryEnabled;
     end;
-
-    [Obsolete('Not Used.', '25.2')]
-    procedure ShowDim()
-    var
-        FashionSetup: Record "BET FN Fashion Setup";
-        DimensionValue: Record "Dimension Value";
-    begin
-        FashionSetup.Reset();
-        FashionSetup.Get();
-
-        if FashionSetup.FDim1 <> '' then
-            this.DimCaption[1] := '12,' + FashionSetup.FDim1 + ',1'
-        else
-            this.DimCaption[1] := '12,' + 'Dimension 1' + ',1';
-        if FashionSetup.FDim2 <> '' then
-            this.DimCaption[2] := '12,' + FashionSetup.FDim2 + ',2'
-        else
-            this.DimCaption[2] := '12,' + 'Dimension 2' + ',2';
-        if FashionSetup.FDim3 <> '' then
-            this.DimCaption[3] := '12,' + FashionSetup.FDim3 + ',3'
-        else
-            this.DimCaption[3] := '12,' + 'Dimension 3' + ',3';
-        if FashionSetup.FDim4 <> '' then
-            this.DimCaption[4] := '12,' + FashionSetup.FDim4 + ',4'
-        else
-            this.DimCaption[4] := '12,' + 'Dimension 4' + ',4';
-        if FashionSetup.FDim5 <> '' then
-            this.DimCaption[5] := '12,' + FashionSetup.FDim5 + ',5'
-        else
-            this.DimCaption[5] := '12,' + 'Dimension 5' + ',5';
-        if FashionSetup.FDim6 <> '' then
-            this.DimCaption[6] := '12,' + FashionSetup.FDim6 + ',6'
-        else
-            this.DimCaption[6] := '12,' + 'Dimension 6' + ',6';
-        if FashionSetup.FDim7 <> '' then
-            this.DimCaption[7] := '12,' + FashionSetup.FDim7 + ',7'
-        else
-            this.DimCaption[7] := '12,' + 'Dimension 7' + ',7';
-        if FashionSetup.FDim8 <> '' then
-            this.DimCaption[8] := '12,' + FashionSetup.FDim8 + ',8'
-        else
-            this.DimCaption[8] := '12,' + 'Dimension 8' + ',8';
-        if FashionSetup.FDim9 <> '' then
-            this.DimCaption[9] := '12,' + FashionSetup.FDim9 + ',9'
-        else
-            this.DimCaption[9] := '12,' + 'Dimension 9' + ',9';
-        if FashionSetup.FDim10 <> '' then
-            this.DimCaption[10] := '12,' + FashionSetup.FDim10 + ',10'
-        else
-            this.DimCaption[10] := '12,' + 'Dimension 10' + ',10';
-
-        // Dim Werte holen...
-        if Rec."BET FN FDim1" <> '' then begin
-            DimensionValue.Get(FashionSetup.FDim1, Rec."BET FN FDim1");
-            this.DimName[1] := DimensionValue.Name;
-        end else
-            this.DimName[1] := '';
-
-        if Rec."BET FN FDim2" <> '' then begin
-            DimensionValue.Get(FashionSetup.FDim2, Rec."BET FN FDim2");
-            this.DimName[2] := DimensionValue.Name;
-        end else
-            this.DimName[2] := '';
-
-        if Rec."BET FN FDim3" <> '' then begin
-            DimensionValue.Get(FashionSetup.FDim3, Rec."BET FN FDim3");
-            this.DimName[3] := DimensionValue.Name;
-        end else
-            this.DimName[3] := '';
-
-        if Rec."BET FN FDim4" <> '' then begin
-            DimensionValue.Get(FashionSetup.FDim4, Rec."BET FN FDim4");
-            this.DimName[4] := DimensionValue.Name;
-        end else
-            this.DimName[4] := '';
-
-        if Rec."BET FN FDim5" <> '' then begin
-            DimensionValue.Get(FashionSetup.FDim5, Rec."BET FN FDim5");
-            this.DimName[5] := DimensionValue.Name;
-        end else
-            this.DimName[5] := '';
-
-        if Rec."BET FN FDim6" <> '' then begin
-            DimensionValue.Get(FashionSetup.FDim6, Rec."BET FN FDim6");
-            this.DimName[6] := DimensionValue.Name;
-        end else
-            this.DimName[6] := '';
-
-        if Rec."BET FN FDim7" <> '' then begin
-            DimensionValue.Get(FashionSetup.FDim7, Rec."BET FN FDim7");
-            this.DimName[7] := DimensionValue.Name;
-        end else
-            this.DimName[7] := '';
-
-        if Rec."BET FN FDim8" <> '' then begin
-            DimensionValue.Get(FashionSetup.FDim8, Rec."BET FN FDim8");
-            this.DimName[8] := DimensionValue.Name;
-        end else
-            this.DimName[8] := '';
-
-        if Rec."BET FN FDim9" <> '' then begin
-            DimensionValue.Get(FashionSetup.FDim9, Rec."BET FN FDim9");
-            this.DimName[9] := DimensionValue.Name;
-        end else
-            this.DimName[9] := '';
-
-        if Rec."BET FN FDim10" <> '' then begin
-            DimensionValue.Get(FashionSetup.FDim10, Rec."BET FN FDim10");
-            this.DimName[10] := DimensionValue.Name;
-        end else
-            this.DimName[10] := '';
-    end;
-
     procedure FashionFindPlan(ItemNo: Code[20]; ColourCodeText: Text[250]; VendorNo: Code[20]; ProdGroupCode: Code[10]; DivisCode: Code[10]; ItemCatCode: Code[10]; SaisCode: Code[10]) Found: Boolean
     var
         DivisTab: Record "BET FN Division";

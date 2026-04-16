@@ -45,16 +45,6 @@ page 5138643 "BET FN Planning Documents"
                 field("Copy From Document No."; Rec."Copy From Document No.")
                 {
                 }
-                field("Document Type"; Rec."Document Type")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteTag = '25.2';
-                    ObsoleteReason = '#19247 Pending removal - will be removed in future updates';
-
-                    Visible = false;
-                    Editable = false;
-                    Enabled = false;
-                }
             }
         }
         area(FactBoxes)

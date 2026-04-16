@@ -1,4 +1,4 @@
-﻿/// <summary>
+/// <summary>
 /// [edi]
 /// Modules: 
 /// </summary>
@@ -46,29 +46,8 @@ page 5079499 "BET FN EDI Event Journal"
                 field("Event No."; Rec."Event No.")
                 {
                 }
-                field("Event Type"; Rec."Event Type")
-                {
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#37711 Pending - replaced by "EventType"';
-                    ObsoleteTag = '25.5';
-                }
                 field(EventType; Rec.EventType)
                 {
-                }
-                field("Event Date"; Rec."Event Date")
-                {
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#37396 Pending - refactor: replaced by "Event Timestamp"';
-                    ObsoleteTag = '25.5';
-                }
-                field("Event Time"; Rec."Event Time")
-                {
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#37396 Pending - refactor: replaced by "Event Timestamp"';
-                    ObsoleteTag = '25.5';
                 }
                 field("Event Timestamp"; Rec."Event Timestamp")
                 {
@@ -76,32 +55,11 @@ page 5079499 "BET FN EDI Event Journal"
                 field("File Name"; Rec."File Name")
                 {
                 }
-                field("Start Time"; Rec."Start Time")
-                {
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#37396 Pending - refactor: replaced by "Start Timestamp"';
-                    ObsoleteTag = '25.5';
-                }
                 field("Start Timestamp"; Rec."Start Timestamp")
                 {
                 }
-                field("End Time"; Rec."End Time")
-                {
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#37396 Pending - refactor: replaced by "End Timestamp"';
-                    ObsoleteTag = '25.5';
-                }
                 field("End Timestamp"; Rec."End Timestamp")
                 {
-                }
-                field("Error Text"; Rec."Error Text")
-                {
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#37396 Pending - refactor: replaced by "ErrorText"';
-                    ObsoleteTag = '25.5';
                 }
                 field("Has Error"; Rec."Has Error")
                 {

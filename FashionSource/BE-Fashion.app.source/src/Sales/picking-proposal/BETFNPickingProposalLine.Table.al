@@ -1,4 +1,4 @@
-﻿/// <summary>
+/// <summary>
 /// [picking-proposal]
 /// Modules: 
 /// </summary>
@@ -381,7 +381,7 @@ table 5232715 "BET FN Picking Proposal Line"
         {
             Enabled = false;
             SumIndexFields = Quantity, "Amount (LCY)", "Qty. not allocated", "Amount (LCY) not allocated";
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#32766 Pending removal - key will be removed in the future. Use key "Key8" instead.';
             ObsoleteTag = '25.1';
         }

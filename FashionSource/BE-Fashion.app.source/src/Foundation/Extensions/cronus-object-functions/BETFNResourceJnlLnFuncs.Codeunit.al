@@ -7,15 +7,6 @@ codeunit 5079408 "BET FN Resource Jnl Ln Funcs"
     Access = Public;
 
     /// <summary>
-    /// SetCommit_FN.
-    /// </summary>
-    [Obsolete('#35256. Pending removal - Security Improvement: Global Commit not allowed!', '25.1')]
-    procedure SetCommit_FN()
-    begin
-        Commit();
-    end;
-
-    /// <summary>
     /// FillFNFieldsInResLedgEntryFromResJnlLine.
     /// </summary>
     /// <param name="ResLedgerEntry_PT">VAR Record "Res. Ledger Entry".</param>

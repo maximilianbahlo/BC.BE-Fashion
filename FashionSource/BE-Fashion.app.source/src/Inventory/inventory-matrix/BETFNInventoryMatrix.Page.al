@@ -1,4 +1,4 @@
-﻿/// <summary>
+/// <summary>
 /// [inventory-matrix]
 /// Modules: 
 /// </summary>
@@ -782,24 +782,6 @@ page 5079316 "BET FN Inventory Matrix"
                     CurrPage.SubForm.Page.ActivateFirstLine();
                 end;
             }
-            action("&Print")
-            {
-                Caption = 'Print';
-                ToolTip = 'Print';
-                Image = Print;
-                Visible = false;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#36962 Pending - Not used anymore';
-                ObsoleteTag = '25.3';
-
-
-                trigger OnAction()
-                begin
-#pragma warning disable AL0432
-                    CurrPage.SubForm.Page.PrintInventoryMatrix();
-#pragma warning restore AL0432
-                end;
-            }
             action(AvailabilityMatrix)
             {
                 Caption = 'Availability Matrix';
@@ -847,15 +829,6 @@ page 5079316 "BET FN Inventory Matrix"
                 }
                 actionref("Copy Keep in Stock Qties._Promoted"; "Copy Keep in Stock Qties.")
                 {
-                }
-#pragma warning disable AL0432
-                actionref("&Print_Promoted"; "&Print")
-#pragma warning restore AL0432
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#36962 Pending - Not used anymore';
-                    ObsoleteTag = '25.3';
-                    Visible = false;
                 }
             }
             group(Category_Report)

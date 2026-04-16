@@ -145,13 +145,6 @@ page 5079200 "BET FN Fashion Setup"
                     ObsoleteReason = '#39631 Pending removal - Field will be removed. (27.6)';
                     ObsoleteTag = '27.4';
                 }
-                field("Check Warehouse Employee"; Rec."Check Warehouse Employee")
-                {
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#34646 Pending removal - Field will be removed.';
-                    ObsoleteTag = '25.1';
-                }
                 field("Central Warehouse Retail"; Rec."Central Warehouse Retail")
                 {
                 }
@@ -333,13 +326,6 @@ page 5079200 "BET FN Fashion Setup"
                 group(Control5079318)
                 {
                     Caption = 'Mandatory Fields';
-                    field("Use Order Type (Variable) Pur."; Rec."Use Order Type (Variable) Pur.")
-                    {
-                        Visible = false;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#34316 Pending removal - field will be removed in the future.';
-                        ObsoleteTag = '25.1';
-                    }
                     field("Check PO Exp. Rec. Date"; Rec."Check PO Exp. Rec. Date")
                     {
                     }
@@ -404,13 +390,6 @@ page 5079200 "BET FN Fashion Setup"
                 }
                 field("Source for Colour Description"; Rec."Source for Colour Description")
                 {
-                }
-                field("Disable Reservation"; Rec."Disable Reservation")
-                {
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#18447 Pending removal - field will be removed in the future.';
-                    ObsoleteTag = '25.1';
                 }
                 field("Save Serial-No.-Info-Record"; Rec."Save Serial-No.-Info-Record")
                 {
@@ -559,13 +538,6 @@ page 5079200 "BET FN Fashion Setup"
                 }
                 field("Sales Distribution"; Rec."Sales Distribution")
                 {
-                }
-                field(Redistribution; Rec.Redistribution)
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteTag = '25.0';
-                    ObsoleteReason = '#33434 Field will be removed, because of usage.';
-                    Visible = false;
                 }
                 field("Reg. Inv. Restacking Nos."; Rec."Reg. Inv. Restacking Nos.")
                 {

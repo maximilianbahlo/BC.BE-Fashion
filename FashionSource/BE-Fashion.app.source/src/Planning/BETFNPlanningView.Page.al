@@ -1,4 +1,4 @@
-﻿/// <summary>
+/// <summary>
 /// 
 /// 
 /// Modules: [planning]
@@ -1024,12 +1024,18 @@ page 5138653 "BET FN Planning View"
                     ObsoleteTag = '26.5';
 
                 }
-                field("Ref. Calc. Closing Inv. %"; Rec."Ref. Calc. Closing Inv. %")
+                field("Ref. Calc. Closing Inv. %"; Rec."Plan Calc. Init. Inv. %")
                 {
                     CaptionClass = CaptionArray_G[42];
                     DecimalPlaces = 1 : 1;
                     Editable = false;
-                    Visible = Visible079_G;
+                    Visible = false;
+                    ObsoleteState = Pending;
+#pragma warning disable AC0028
+                    ToolTip = 'empty', Locked = true;
+#pragma warning restore AC0028
+                    ObsoleteTag = '27.5';
+                    ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
                 }
 #pragma warning disable AL0433
 #pragma warning disable AA0218
@@ -1070,17 +1076,6 @@ page 5138653 "BET FN Planning View"
 
     actions
     {
-        area(Navigation)
-        {
-            group(PlanMenu)
-            {
-                Caption = 'Planning';
-
-                ObsoleteState = Pending;
-                ObsoleteTag = '25.2';
-                ObsoleteReason = '#35131 Pending removal - will be removed in future updates';
-            }
-        }
         area(Processing)
         {
             action(LevelUp)
@@ -1461,7 +1456,6 @@ page 5138653 "BET FN Planning View"
         Visible075_G: Boolean;
         Visible076_G: Boolean;
         Visible077_G: Boolean;
-        Visible079_G: Boolean;
         Visible082_G: Boolean;
         Visible083_G: Boolean;
         Visible084_G: Boolean;
@@ -1593,7 +1587,7 @@ page 5138653 "BET FN Planning View"
             Visible075_G := LayoutTemplate_LT."Ref. Calc. Sales %";
             Visible076_G := LayoutTemplate_LT."Ref. Calc. Sales incl. Disc. %";
             Visible077_G := LayoutTemplate_LT."Ref. Calc. Purchase %";
-            Visible079_G := LayoutTemplate_LT."Ref. Calc. Closing Inv. %";
+            //Visible079_G := LayoutTemplate_LT."Ref. Calc. Closing Inv. %";
             //Visible080_G := LayoutTemplate_LT."Plan Calc. Sales Target %";
             //Visible081_G := LayoutTemplate_LT."Plan Calc. Sales Diff. %";
             Visible082_G := LayoutTemplate_LT."Plan Sal. Am. Difference %";

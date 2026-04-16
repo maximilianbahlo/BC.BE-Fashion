@@ -159,13 +159,6 @@ codeunit 5594460 "BET FD Create Fashion NoSeries"
         BETFNFashionSetup."Sales Distribution" := NoSeries.Code;
 
         Clear(NoSeries);
-        CreateNoSeriesCode(NoSeries, 'UMSCHICHT', 'Restackings', true, false, 'UMSCHICHT00001', '');
-        BETFNFashionSetup."Restacking Nos." := NoSeries.Code;
-#pragma warning disable AL0432
-        BETFNFashionSetup.Redistribution := NoSeries.Code;
-#pragma warning restore AL0432
-
-        Clear(NoSeries);
         CreateNoSeriesCode(NoSeries, 'ORDERVORSC', 'Order Proposals', true, false, 'OV000001', '');
         BETFNFashionSetup."Order Proposal Nos." := NoSeries.Code;
 

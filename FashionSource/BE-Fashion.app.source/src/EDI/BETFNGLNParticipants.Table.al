@@ -1,4 +1,4 @@
-﻿/// <summary>
+/// <summary>
 /// [edi]
 /// Modules: 
 /// </summary>
@@ -37,7 +37,7 @@ table 5407702 "BET FN GLN Participants"
             OptionCaption = 'Vendor,Customer,Location,Ship-to Address,,Own ILN';
             OptionMembers = Vendor,Customer,Location,"Ship-to Address",,"Own ILN";
             ToolTip = 'Specifies the Source Type.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#37690 Pending - replaced by "Source Type Enum"';
             ObsoleteTag = '25.5';
         }
@@ -143,7 +143,7 @@ table 5407702 "BET FN GLN Participants"
             Caption = 'Brand Code';
             TableRelation = "BET FN Brand";
             ToolTip = 'Specifies the Parameter 1.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#37238 - no usage outside the corresponding table and page';
             ObsoleteTag = '25.5';
         }
@@ -151,7 +151,7 @@ table 5407702 "BET FN GLN Participants"
         {
             Caption = 'Brand Description';
             ToolTip = 'Specifies the Parameter 2.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#37238 - no usage outside the corresponding table and page';
             ObsoleteTag = '25.5';
         }

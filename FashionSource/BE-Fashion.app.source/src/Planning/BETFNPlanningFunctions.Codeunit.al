@@ -192,16 +192,6 @@ codeunit 5138647 "BET FN Planning Functions"
     end;
 
     /// <summary>
-    /// FillTablesWithPercentage.
-    /// </summary>
-    /// <param name="DocNo_P">Code[20].</param>
-    [Obsolete('#35131 Pending removal - procedure will be removed in future', '25.2')]
-    procedure FillTablesWithPercentage(DocNo_P: Code[20])
-    begin
-
-    end;
-
-    /// <summary>
     /// InitPlanningStatistic.
     /// </summary>
     procedure InitPlanningStatistic()
@@ -212,24 +202,6 @@ codeunit 5138647 "BET FN Planning Functions"
             PlanStat_LT.Init();
             PlanStat_LT.Insert();
         end;
-    end;
-
-    /// <summary>
-    /// CalcInvStockRotation.
-    /// </summary>
-    /// <param name="PlanView_RT">VAR Record "BET FN Planning View".</param>
-    [Obsolete('#35131 Pending removal - procedure will be removed in future', '25.2')]
-    procedure CalcInvStockRotation(var PlanView_RT: Record "BET FN Planning View")
-    begin
-    end;
-
-    /// <summary>
-    /// CalcInvStockRotationVJ.
-    /// </summary>
-    /// <param name="PlanView_RT">VAR Record "BET FN Planning View".</param>
-    [Obsolete('#35131 Pending removal - procedure will be removed in future', '25.2')]
-    procedure CalcInvStockRotationVJ(var PlanView_RT: Record "BET FN Planning View")
-    begin
     end;
 
     /// <summary>
@@ -510,18 +482,6 @@ codeunit 5138647 "BET FN Planning Functions"
             PlanView_LT.Modify();
             SetFixedLinesOnUpperLevels(PlanView_LT);    //### weiter nach oben
         end;
-    end;
-
-    /// <summary>
-    /// CheckActualLine.
-    /// </summary>
-    /// <param name="PlanDoc_PT">Record "BET FN Planning Document".</param>
-    /// <param name="Date_P">Date.</param>
-    /// <returns>Return value of type Boolean.</returns>
-    [Obsolete('#35131 Pending removal - procedure will be removed in future', '25.2')]
-
-    procedure CheckActualLine(PlanDoc_PT: Record "BET FN Planning Document"; Date_P: Date): Boolean
-    begin
     end;
 
     /// <summary>

@@ -827,24 +827,6 @@ codeunit 5079410 "BET FN Item Functions"
 
     end;
 
-    [Obsolete('This function is not used anymore. Use OnAfterValidateNoCheckUnitCostNec_FN instead.', '25.3')]
-    /// <summary>
-    /// OnAfterValidateNoCheckUnitCostNecessary_FN.
-    /// </summary>
-    /// <param name="Item">VAR Record Item.</param>
-    /// <param name="xItem">VAR Record Item.</param>
-    /// <param name="CurrFieldNo">Integer.</param>
-    procedure OnAfterValidateNoCheckUnitCostNecessary_FN(var Item: Record Item; var xItem: Record Item; CurrFieldNo: Integer)
-    var
-        ConfirmManagement: Codeunit "Confirm Management";
-        PostWithoutUnitCostQst: Label 'Post any Pos. Adjustment without Unit Cost for Item %1. Continue?', Comment = '%1';
-    begin
-        // Übernommen aus TAB27 No Check Unit Cost necessary - OnValidate().
-        if Item."BET FN No Check Unit Cost Nec" and (CurrFieldNo = Item.FieldNo(Item."BET FN No Check Unit Cost Nec")) then
-            if not ConfirmManagement.GetResponse(StrSubstNo(PostWithoutUnitCostQst, Item."No."), false) then
-                Item.Validate(Item."BET FN No Check Unit Cost Nec", false);
-    end;
-
     /// <summary>
     /// Asks for confirmation, if Boolean field "BET FN No Check Unit Cost Nec" is set to true in Table Item / Location.
     /// </summary>
@@ -1140,12 +1122,6 @@ codeunit 5079410 "BET FN Item Functions"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterFuncOnAfterValidateItemCategoryCode_FN(var Item: Record Item; xItem: Record Item; CurrFieldNo_P: Integer)
-    begin
-    end;
-
-    [Obsolete('Not used anymore', '25.1')]
-    [IntegrationEvent(false, false)]
-    local procedure OnBeforeCheckValidateFDim_FN(ItemNo_P: Code[20]; var IsHandled: Boolean)
     begin
     end;
 

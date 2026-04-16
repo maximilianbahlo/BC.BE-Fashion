@@ -1,4 +1,4 @@
-﻿/// <summary>
+/// <summary>
 /// [be-warehouse]
 /// Modules: 
 /// </summary>
@@ -36,20 +36,6 @@ page 5232650 "BET FN BE Warehouse Setup"
                 group("Warehouse Correction")
                 {
                     Caption = 'Warehouse Correction';
-                    field("Item Jnl. Template Name"; Rec."Item Jnl. Template Name")
-                    {
-                        ObsoleteState = Pending;
-                        ObsoleteReason = 'AB#25696 Pending - not needed, no calls';
-                        ObsoleteTag = '25.1';
-                        Caption = 'Item Journal Template Name';
-                    }
-                    field("Item Jnl. Batch Name"; Rec."Item Jnl. Batch Name")
-                    {
-                        ObsoleteState = Pending;
-                        ObsoleteReason = 'AB#25696 Pending - not needed, no calls';
-                        ObsoleteTag = '25.1';
-                        Caption = 'Item Journal Batch Name';
-                    }
                     field("Whse. Cor. J. Template"; Rec."Whse. Cor. J. Template")
                     {
                         Caption = 'Warehouse Correction Journal Template';

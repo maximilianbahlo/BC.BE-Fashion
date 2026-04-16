@@ -1,4 +1,4 @@
-﻿/// <summary>
+/// <summary>
 /// 
 /// 
 /// Modules: [washing-labels]
@@ -71,7 +71,7 @@ table 5138713 "BET FN Washing Labels"
         }
         field(101; Fontsize; Integer)
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = 'Font is not used anymore to show the washing label symbols.';
             ObsoleteTag = '25.2';
             Caption = 'Fontsize';
@@ -79,7 +79,7 @@ table 5138713 "BET FN Washing Labels"
         }
         field(102; Width; Integer)
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = 'Font is not used anymore to show the washing label symbols.';
             ObsoleteTag = '25.2';
             Caption = 'Width';
@@ -87,7 +87,7 @@ table 5138713 "BET FN Washing Labels"
         }
         field(103; Height; Integer)
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = 'Font is not used anymore to show the washing label symbols.';
             ObsoleteTag = '25.2';
             Caption = 'Height';

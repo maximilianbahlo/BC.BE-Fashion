@@ -1,4 +1,4 @@
-﻿/// <summary>
+/// <summary>
 /// [commission]
 /// Modules: 
 /// </summary>
@@ -279,7 +279,7 @@ table 5079324 "BET FN Commission Entry"
         {
             Enabled = false;
             SumIndexFields = Amount, "Amount (LCY)", "Amount Including VAT", "Amount Including VAT (LCY)", "Discount Amount", "Discount Amount (LCY)";
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#32766 Pending removal - key will be removed in the future. Use key "Key6" instead.';
             ObsoleteTag = '25.1';
         }
@@ -287,7 +287,7 @@ table 5079324 "BET FN Commission Entry"
         {
             Enabled = false;
             SumIndexFields = Amount, "Amount (LCY)", "Amount Including VAT", "Amount Including VAT (LCY)", "Discount Amount", "Discount Amount (LCY)";
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#32766 Pending removal - key will be removed in the future. Use key "Key7" instead.';
             ObsoleteTag = '25.1';
         }

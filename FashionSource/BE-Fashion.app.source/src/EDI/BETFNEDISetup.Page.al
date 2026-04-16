@@ -1,4 +1,4 @@
-﻿/// <summary>
+/// <summary>
 /// 
 /// Modules: [edi]
 /// </summary>
@@ -22,20 +22,6 @@ page 5079440 "BET FN EDI Setup"
                 field("LCY Code ISO"; Rec."LCY Code ISO")
                 {
                 }
-                field("Freight Charge Sign"; Rec."Freight Charge Sign")
-                {
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#37398 Pending - no longer needed.';
-                    ObsoleteTag = '25.5';
-                }
-                field("Packaging Charge Sign"; Rec."Packaging Charge Sign")
-                {
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#37398 Pending - no longer needed.';
-                    ObsoleteTag = '25.5';
-                }
                 field("Discount Charge Sign"; Rec."Discount Charge Sign")
                 {
                 }
@@ -58,39 +44,11 @@ page 5079440 "BET FN EDI Setup"
                 field("OUT DESADV SourceType"; Rec."OUT DESADV SourceType")
                 {
                 }
-                field("Default EDI Order Type"; Rec."Default EDI Order Type")
-                {
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#37398 Pending - no longer needed.';
-                    ObsoleteTag = '25.5';
-                }
                 field("Order Type Consignation"; Rec."Order Type Consignation")
                 {
                 }
                 field("Return Reason Consignation"; Rec."Return Reason Consignation")
                 {
-                }
-                field("DESADV Return Receipt Flag"; Rec."DESADV Return Receipt Flag")
-                {
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#37398 Pending - no longer needed.';
-                    ObsoleteTag = '25.5';
-                }
-                field("Freight Item Charge"; Rec."Freight Item Charge")
-                {
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#37398 Pending - no longer needed.';
-                    ObsoleteTag = '25.5';
-                }
-                field("Packaging Item Charge"; Rec."Packaging Item Charge")
-                {
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#37398 Pending - no longer needed.';
-                    ObsoleteTag = '25.5';
                 }
                 field("Create Master Data"; Rec."Create Master Data")
                 {
@@ -109,20 +67,6 @@ page 5079440 "BET FN EDI Setup"
                 }
                 field("Cancel Reason Not Avail. Qty."; Rec."Cancel Reason Not Avail. Qty.")
                 {
-                }
-                field("Days Tolerance Delivery"; Rec."Days Tolerance Delivery")
-                {
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#37398 Pending - no longer needed.';
-                    ObsoleteTag = '25.5';
-                }
-                field("EDI external address"; Rec."EDI external address")
-                {
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#37398 Pending - no longer needed.';
-                    ObsoleteTag = '25.5';
                 }
                 field("Overwrite Purchase Prices"; Rec."Overwrite Purchase Prices")
                 {
@@ -161,13 +105,6 @@ page 5079440 "BET FN EDI Setup"
                         begin
                             Rec.SetABSSAStoken(ABSSAStoken);
                         end;
-                    }
-                    field("ABS SAS Expiry Date"; Rec."ABS SAS Expiry Date")
-                    {
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#35642 Pending removal - field will be removed not needed for AZ shared access signature.';
-                        ObsoleteTag = '25.2';
-                        Visible = false;
                     }
                     field("ABS StgAcc."; Rec."ABS StgAcc.")
                     {
@@ -211,13 +148,6 @@ page 5079440 "BET FN EDI Setup"
                         begin
                             Rec.SetABSSAStokenTest(ABSSAStokenTest);
                         end;
-                    }
-                    field("ABS SAS Expiry Date Test"; Rec."ABS SAS Expiry Date Test")
-                    {
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#35642 Pending removal - field will be removed not needed for AZ shared access signature.';
-                        ObsoleteTag = '25.2';
-                        Visible = false;
                     }
                     field("ABS StgAcc. Test"; Rec."ABS StgAcc. Test")
                     {
@@ -280,41 +210,6 @@ page 5079440 "BET FN EDI Setup"
             {
                 Caption = 'Journals';
                 Visible = false;
-                field("SLSRPT Jounal Template"; Rec."SLSRPT Jounal Template")
-                {
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#37398 Pending - no longer needed.';
-                    ObsoleteTag = '25.5';
-                }
-                field("SLSRPT Journal Name"; Rec."SLSRPT Journal Name")
-                {
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#37398 Pending - no longer needed.';
-                    ObsoleteTag = '25.5';
-                }
-                field("SLSRPT Failure Journal Name"; Rec."SLSRPT Failure Journal Name")
-                {
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#37398 Pending - no longer needed.';
-                    ObsoleteTag = '25.5';
-                }
-                field("INVRPT Journal Template"; Rec."INVRPT Journal Template")
-                {
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#37398 Pending - no longer needed.';
-                    ObsoleteTag = '25.5';
-                }
-                field("INVRPT Journal Name"; Rec."INVRPT Journal Name")
-                {
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#37398 Pending - no longer needed.';
-                    ObsoleteTag = '25.5';
-                }
                 field("INVRPT Trans. Journal Template"; Rec."INVRPT Trans. Journal Template")
                 {
                 }
@@ -371,27 +266,16 @@ page 5079440 "BET FN EDI Setup"
                 {
                 }
 #pragma warning disable AL0432 // Task#37394 
-                field("IN REMADV-Nos."; Rec."IN REMADV-Nos.")
+                field("IN REMADV-Nos."; Rec."OUT INVRPT-Nos.")
 #pragma warning restore AL0432 // Task#37394 
                 {
-                }
-                field("OUT RECADV-Nos."; Rec."OUT RECADV-Nos.")
-                {
-                    Enabled = false;
-                    Visible = false;
                     ObsoleteState = Pending;
-                    ObsoleteReason = '#37393 Pending - OUT RECADV message will be omitted from the system.';
-                    ObsoleteTag = '25.5';
+                    ObsoleteReason = 'REMADV not supported anymore (will be removed in version 30.5)';
+                    ObsoleteTag = '27.5';
+                    Visible = false;
                 }
                 field("EDI Export Nos."; Rec."EDI Export Nos.")
                 {
-                }
-                field("Export Plan. Nos."; Rec."Export Plan. Nos.")
-                {
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#37398 Pending - no longer needed.';
-                    ObsoleteTag = '25.5';
                 }
             }
             group("Message Names")
@@ -419,17 +303,13 @@ page 5079440 "BET FN EDI Setup"
                 {
                 }
 #pragma warning disable AL0432 // Task#37394 
-                field("REMADV Message Name"; Rec."REMADV Message Name")
+                field("REMADV Message Name"; Rec."INVRPT Message name")
 #pragma warning restore AL0432 // Task#37394 
                 {
-                }
-                field("RECADV Message name"; Rec."RECADV Message name")
-                {
-                    Enabled = false;
-                    Visible = false;
                     ObsoleteState = Pending;
-                    ObsoleteReason = '#37393 Pending - OUT RECADV message will be omitted from the system.';
-                    ObsoleteTag = '25.5';
+                    ObsoleteReason = 'REMADV not supported anymore (will be removed in version 30.5)';
+                    ObsoleteTag = '27.5';
+                    Visible = false;
                 }
             }
             group("Immediately Export")
@@ -546,19 +426,32 @@ page 5079440 "BET FN EDI Setup"
                 group("IN REMADV")
                 {
                     Caption = 'IN REMADV';
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'REMADV not supported anymore (will be removed in version 30.5)';
+                    ObsoleteTag = '27.5';
+                    Visible = false;
 #pragma warning disable AL0432 // Task#37394 
-                    field("Del. Date For. IN REMADV Arch."; Rec."Del. Date For. IN REMADV Arch.")
+                    field("Del. Date For. IN REMADV Arch."; Rec."Del. Date For. IN DESADV Arch.")
 #pragma warning restore AL0432 // Task#37394 
                     {
+                        ObsoleteState = Pending;
+                        ObsoleteReason = 'REMADV not supported anymore (will be removed in version 30.5)';
+                        ObsoleteTag = '27.5';
+                        Visible = false;
                     }
 #pragma warning disable AL0432 // Task#37394 
-                    field(CalcDateArchiv_INREMADV; Rec.CalcDateArchiv_INREMADV())
+                    field(CalcDateArchiv_INREMADV; Rec.CalcDateArchiv_INDESADV())
 #pragma warning restore AL0432 // Task#37394 
                     {
                         ToolTip = 'Specifies the Deletion Date.';
                         Caption = 'Delete Data to (from Today())';
                         Editable = false;
+                        ObsoleteState = Pending;
+                        ObsoleteReason = 'REMADV not supported anymore (will be removed in version 30.5)';
+                        ObsoleteTag = '27.5';
+                        Visible = false;
                     }
+
                 }
                 group("IN SLSRPT")
                 {

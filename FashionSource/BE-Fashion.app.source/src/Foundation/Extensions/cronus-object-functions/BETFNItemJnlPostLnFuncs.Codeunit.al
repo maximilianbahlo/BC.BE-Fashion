@@ -550,13 +550,6 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
         NewItemLedgerEntry_PT."BET FN Valuation Price" := ItemJournalLine_PT."BET FN New Valuation Price";
     end;
 
-
-    [Obsolete('#35256. Pending removal - Security Improvement: Global Commit not allowed!', '25.1')]
-    procedure SetCommit_FN()
-    begin
-        Commit();
-    end;
-
     /// <summary>
     /// CheckValueEntryWithoutCostAmount.
     /// </summary>

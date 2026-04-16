@@ -70,7 +70,7 @@ page 5407564 "BET FN Mobile Inv Matrix Subp"
                     StyleExpr = StyleTxt_G;
                     Width = 10;
                 }
-                field(Text; Rec.Text)
+                field("Text"; Rec.Text)
                 {
                     Editable = false;
                     Style = Strong;
@@ -642,40 +642,6 @@ page 5407564 "BET FN Mobile Inv Matrix Subp"
     procedure SetItemsWithInventoryOnly(ItemsWithInventoryOnly_P: Boolean)
     begin
         ItemsWithInventoryOnly_G := ItemsWithInventoryOnly_P;
-    end;
-
-    /// <summary>
-    /// PrintInventoryMatrix.
-    /// </summary>
-    [Obsolete('#36962 Pending removal - not used anymore', '25.3')]
-    procedure PrintInventoryMatrix()
-    var
-#pragma warning disable AL0432
-        PrintItemInfomatrix_LR: Report "BET FN Print Invt Info Mtx";
-#pragma warning restore AL0432
-    begin
-        PrintItemInfomatrix_LR.TypeToShow(CopyStr(Rec.GetFilter("Line Type"), 1, 250), CopyStr(Rec.GetFilter(Colour), 1, 30), CopyStr(Rec.GetFilter("Size Run"), 1, 30));
-        PrintItemInfomatrix_LR.FillInventoryMatrixTable(Rec);
-        PrintItemInfomatrix_LR.RunModal();
-    end;
-
-    /// <summary>
-    /// ColourForLineType.
-    /// </summary>
-    /// <returns>Return value of type Integer.</returns>
-    [Obsolete('#36962 Pending removal - Not used anymore', '25.3')]
-    procedure ColourForLineType(): Integer
-    begin
-        case Rec."Line Type" of
-            Rec."Line Type"::Inventory:
-                exit(0);                       // Black
-            Rec."Line Type"::Sale:
-                exit(16711680);                // Blue
-            Rec."Line Type"::"Purch. Order":
-                exit(255);                     // Red
-            Rec."Line Type"::Purchase:
-                exit(32768);                   // Green
-        end;
     end;
 
     local procedure SetFieldsEditable()

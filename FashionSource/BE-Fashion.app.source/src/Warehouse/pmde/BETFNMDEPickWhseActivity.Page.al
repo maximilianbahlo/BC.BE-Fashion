@@ -327,11 +327,7 @@ page 5407679 "BET FN MDE Pick Whse Activity"
         WarehouseActivityHeader: Record "Warehouse Activity Header";
         WarehouseActivityLine: Record "Warehouse Activity Line";
         BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
-        BETFNMDEPickWhseMgt: Codeunit "BET FN MDE Pick Whse Mgt";
-        [Obsolete('Removal of unsed variable', '25.1')]
-#pragma warning disable AA0137
-        FromExternal_G: Boolean;
-#pragma warning restore AA0137        
+        BETFNMDEPickWhseMgt: Codeunit "BET FN MDE Pick Whse Mgt";   
         DeactivateScan_G: Boolean;
         ScanQty_G: Decimal;
         TotalQty_G: Decimal;

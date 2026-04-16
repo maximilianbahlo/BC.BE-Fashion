@@ -25,13 +25,6 @@ page 5407753 "BET FN GLN Participants"
                 field("Line No."; Rec."Line No.")
                 {
                 }
-                field("Source Type"; Rec."Source Type")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#37690 Pending - replaced by "Source Type Enum"';
-                    ObsoleteTag = '25.5';
-                    Visible = false;
-                }
                 field("Source Type Enum"; Rec."SourceType")
                 {
                 }
@@ -52,20 +45,6 @@ page 5407753 "BET FN GLN Participants"
                 }
                 field("Blocked For Export"; Rec."Blocked For Export")
                 {
-                }
-                field("Parameter 1"; Rec."Parameter 1")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#37238 - no usage outside the corresponding table and page';
-                    ObsoleteTag = '25.5';
-                    Visible = false;
-                }
-                field("Parameter 2"; Rec."Parameter 2")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#37238 - no usage outside the corresponding table and page';
-                    ObsoleteTag = '25.5';
-                    Visible = false;
                 }
             }
         }

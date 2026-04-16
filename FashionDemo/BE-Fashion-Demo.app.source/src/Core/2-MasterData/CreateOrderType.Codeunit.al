@@ -96,9 +96,6 @@ codeunit 5240901 "Create Order Type"
         BETFNFashionSetup.Validate("Use Order Type (Variable) Sal.", true);
         BETFNFashionSetup.Validate("Sales Preorder Order Type", PreorderSalesLbl);
         BETFNFashionSetup.Validate("Sales Reorder Order Type", ImmediateOrderLbl);
-#pragma warning disable AL0432
-        BETFNFashionSetup.Validate("Use Order Type (Variable) Pur.", true);
-#pragma warning restore AL0432
         BETFNFashionSetup.Validate("Purch. Preorder Order Type", PreorderLbl);
         BETFNFashionSetup.Validate("Purch. Reorder Order Type", ReorderCodeLbl);
         BETFNFashionSetup.Modify();

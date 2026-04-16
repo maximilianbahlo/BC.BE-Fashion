@@ -1357,7 +1357,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         {
             Enabled = false;
             SumIndexFields = "Outstanding Qty. (Base)";
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#32766 Pending removal - key will be removed in the future. Use key "BET FN Key36" instead.';
             ObsoleteTag = '25.1';
         }
@@ -1392,7 +1392,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             Enabled = false;
             MaintainSiftIndex = false;
             SumIndexFields = "Outstanding Amt. Ex. VAT (LCY)", "A. Rcd. Not Inv. Ex. VAT (LCY)";
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#32766 Pending removal - key will be removed in the future. Use key "BET FN Key37" instead.';
             ObsoleteTag = '25.1';
         }
@@ -1411,7 +1411,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             Enabled = false;
             MaintainSiftIndex = false;
             SumIndexFields = "Outstanding Qty. (Base)";
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#32766 Pending removal - key will be removed in the future. Use key "BET FN Key38" instead.';
             ObsoleteTag = '25.1';
         }
