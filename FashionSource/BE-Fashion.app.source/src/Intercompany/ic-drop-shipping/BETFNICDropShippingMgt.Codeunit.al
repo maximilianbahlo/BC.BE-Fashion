@@ -109,6 +109,7 @@
             end;
     end;
 
+    [Obsolete('#48627 Pending removal - event is removed by MS (will be removed in BC 30.0)', '28.0')]
     procedure CheckIgnoreInvoiceSequence(LocationCode: Code[10]; var IsHandled: Boolean)
     var
         BETFNIntercompanySetup: Record "BET FN Intercompany Setup";

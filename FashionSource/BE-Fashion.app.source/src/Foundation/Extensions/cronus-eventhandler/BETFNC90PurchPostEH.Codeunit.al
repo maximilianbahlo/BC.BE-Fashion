@@ -275,14 +275,6 @@ codeunit 5407796 "BET FN C90PurchPostEH"
                 BETFNConsignmentMgt.PurchDiffOrderEntryNoOnBETFNEDIExportEntry(ItemLedgerEntry, ItemLedgerDocumentType::"Purchase Return Shipment", ReturnShptLine."Document No.", ReturnShptLine."Line No.", ReturnShptLine.Quantity);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", OnBeforeCheckAssociatedSalesOrderLine, '', false, false)]
-    local procedure OnBeforeCheckAssociatedSalesOrderLine(PurchaseLine: Record "Purchase Line"; var IsHandled: Boolean)
-    var
-        BETFNICDropShippingMgt: Codeunit "BET FN IC Drop Shipping Mgt.";
-    begin
-        BETFNICDropShippingMgt.CheckIgnoreInvoiceSequence(PurchaseLine."Location Code", IsHandled);
-    end;
-
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", "OnPostPurchLineOnBeforeInsertInvoiceLine", '', false, false)]
     local procedure OnPostPurchLineOnBeforeInsertInvoiceLine(PurchaseHeader: Record "Purchase Header"; PurchaseLine: Record "Purchase Line"; var IsHandled: Boolean; var PurchInvLine: Record "Purch. Inv. Line");
     var

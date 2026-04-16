@@ -56,7 +56,9 @@ page 5232605 "BET FN Controlling Role Center"
             {
                 Caption = 'Customer - Top 10 List';
                 ToolTip = 'Customer - Top 10 List';
+#pragma warning disable AL0432
                 RunObject = report "Customer - Top 10 List";
+#pragma warning restore AL0432
             }
             action("Customer/Item Sales")
             {
@@ -89,7 +91,9 @@ page 5232605 "BET FN Controlling Role Center"
             {
                 Caption = 'G/L Trial Balance';
                 ToolTip = 'G/L Trial Balance';
+#pragma warning disable AL0432
                 RunObject = report "Trial Balance";
+#pragma warning restore AL0432
             }
             action("Trial Balance by Period")
             {
@@ -116,13 +120,17 @@ page 5232605 "BET FN Controlling Role Center"
             {
                 Caption = 'Aged Accounts Receivable';
                 ToolTip = 'Aged Accounts Receivable';
+#pragma warning disable AL0432
                 RunObject = report "Aged Accounts Receivable";
+#pragma warning restore AL0432
             }
             action("Aged Accounts Payable")
             {
                 Caption = 'Aged Accounts Payable';
                 ToolTip = 'Aged Accounts Payable';
+#pragma warning disable AL0432
                 RunObject = report "Aged Accounts Payable";
+#pragma warning restore AL0432
             }
             action("Reconcile Cust. and Vend. Accs")
             {

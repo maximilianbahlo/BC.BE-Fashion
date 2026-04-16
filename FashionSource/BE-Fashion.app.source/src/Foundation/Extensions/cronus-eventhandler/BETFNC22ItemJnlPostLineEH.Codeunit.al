@@ -1,5 +1,5 @@
 ﻿/// <summary>
-/// Codeunit contains event subscribers for codeunit 22 "Item Jnl.-Post Line".
+/// Codeunit contains event subscribers for code_unit 22 "Item Jnl.-Post Line".
 /// Modules: [cronus-object-functions] [consignment] [stock-value] [edi] [replenishment] [advice] [LDIFF] [in-season-controlling]
 /// </summary>
 codeunit 5407798 "BET FN C22ItemJnlPostLineEH"
@@ -187,14 +187,6 @@ codeunit 5407798 "BET FN C22ItemJnlPostLineEH"
         BETFNConsgtReturnMgt: Codeunit "BET FN Consgt. Return Mgt";
     begin
         BETFNConsgtReturnMgt.PostShipmentAndReceiveWithC22Check();
-    end;
-
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Jnl.-Post Line", OnBeforeVerifyInvoicedQty, '', false, false)]
-    local procedure OnBeforeVerifyInvoicedQty(ItemLedgerEntry: Record "Item Ledger Entry"; var IsHandled: Boolean; ValueEntry: Record "Value Entry")
-    var
-        BETFNICDropShippingMgt: Codeunit "BET FN IC Drop Shipping Mgt.";
-    begin
-        BETFNICDropShippingMgt.CheckIgnoreInvoiceSequence(ItemLedgerEntry."Location Code", IsHandled);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Jnl.-Post Line", OnAfterUndoQuantityPosting, '', false, false)]

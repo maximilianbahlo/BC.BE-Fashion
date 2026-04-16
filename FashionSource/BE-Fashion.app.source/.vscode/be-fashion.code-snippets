@@ -25,7 +25,7 @@
 		"prefix": "BE-ObsoleteProperty",
 		"body": [
 			"ObsoleteState = Pending;",
-			"ObsoleteReason = '#${1:TicketNo.} Pending removal - ${2:Reason} (${3:will be removed in version})';",
+			"ObsoleteReason = '#${1:TicketNo.} Pending removal - ${2:Reason} (${3:will be removed in [CurrentVersion +2 Major Version]})';",
 			"ObsoleteTag = '${4:Current-BC-Version}';"
 		],
 		"description": "Snippet: Obsolete Reason, Tag, State"
@@ -33,7 +33,7 @@
 	"Snippet: BE-ObsoleteProcedure": {
 		"prefix": "BE-ObsoleteProcedure",
 		"body": [
-			"[Obsolete('#${1:TicketNo.} Pending removal - ${2:Reason} (${3:will be removed in version})', '${4:Current-BC-Version}')]"
+			"[Obsolete('#${1:TicketNo.} Pending removal - ${2:Reason} (${3:will be removed in [CurrentVersion +2 Major Version]})', '${4:Current-BC-Version}')]"
 		],
 		"description": "Snippet: Obsolete Reason, Tag, State"
 	},
