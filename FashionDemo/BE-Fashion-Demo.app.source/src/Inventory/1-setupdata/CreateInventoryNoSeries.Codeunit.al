@@ -28,6 +28,7 @@ codeunit 5240920 "Create Inventory No Series"
     begin
         CreateFashionNoSeries();
         CreateFN_Article();
+        CreateDefaultLotNoSeries();
         RessourcesSetup();
         CreateArticle1();
         InventorySetupNoSeries();
@@ -141,6 +142,12 @@ codeunit 5240920 "Create Inventory No Series"
         CoreNo.CreateNoSeriesCode(NoSeries, NoSeriesLbl.GetARTICLE1(), NoSeriesLbl.GetFashionItemsLbl(), true, true, '5000000', '');
     end;
 
+    local procedure CreateDefaultLotNoSeries()
+    begin
+        Clear(NoSeries);
+        CoreNo.CreateNoSeriesCode(NoSeries, NoSeriesLbl.GetDefaultLotLbl(), 'Default Lot Nos.', true, true, '001', '999');
+    end;
+
     local procedure RessourcesSetup()
     begin
         ResourcesSetup.Validate("Resource Nos.", 'RES');
@@ -197,6 +204,7 @@ codeunit 5240920 "Create Inventory No Series"
         InventorySetup.Validate("Item Nos.", NoSeriesLbl.GetFNArticleLbl());
         InventorySetup.Validate("Phys. Invt. Order Nos.", NoSeriesLbl.GetInventoryLbl());
         InventorySetup.Validate("Posted Phys. Invt. Order Nos.", NoSeriesLbl.GetPostedInventoryPlusLbl());
+        InventorySetup.Validate("BET FN Default Lot Nos.", NoSeriesLbl.GetDefaultLotLbl());
         InventorySetup.Modify();
     end;
 }

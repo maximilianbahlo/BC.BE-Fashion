@@ -275,6 +275,12 @@ codeunit 5594424 "Create Item Variant"
         CreateItemSkirtPeggNebulaVariant99();
         CreateItemBlousePeruVerveVariant1();
         CreateItemBlousePeruVerveVariant2();
+        CreateItemBlouseBoliviaVerveVariant1();
+        CreateItemBlouseBoliviaVerveVariant2();
+        CreateItemBlouseBoliviaVerveVariant3();
+        CreateItemBlouseBoliviaVerveVariant4();
+        CreateItemBlouseBoliviaVerveVariant5();
+        CreateItemBlouseBoliviaVerveVariant6();
         CreateItemBlousePeruVerveVariant3();
         CreateItemBlousePeruVerveVariant4();
         CreateItemBlousePeggyNebulaVariant1();
@@ -308,11 +314,14 @@ codeunit 5594424 "Create Item Variant"
         CreateItemCarolinePulseVariant2();
         CreateItemCarolinePulseVariant3();
         CreateItemCarolinePulseVariant4();
+        CreateItemCarolinePulseVariant6();
         CreateItemJeansPantheon2Variant1();
         CreateItemJeansPantheon2Variant2();
         CreateItemJeansPantheon2Variant3();
         CreateItemJeansPantheon2Variant4();
         CreateItemJeansPantheon2Variant5();
+        CreateItemJeansPantheon2Variant6();
+        CreateItemJeansPantheon2Variant7();
         CreateItemPantBrendaPulse2Variant1();
         CreateItemPantBrendaPulse2Variant10();
         CreateItemPantBrendaPulse2Variant11();
@@ -338,6 +347,7 @@ codeunit 5594424 "Create Item Variant"
         CreateItemPantBrendaPulse2Variant3();
         CreateItemPantBrendaPulse2Variant30();
         CreateItemPantBrendaPulse2Variant31();
+        CreateItemPantBrendaPulse2Variant32();
         CreateItemPantBrendaPulse2Variant4();
         CreateItemPantBrendaPulse2Variant5();
         CreateItemPantBrendaPulse2Variant6();
@@ -348,6 +358,7 @@ codeunit 5594424 "Create Item Variant"
         CreateItemShortsBermudaCapriDreamVariant2();
         CreateItemShortsBermudaCapriDreamVariant3();
         CreateItemShortsBermudaCapriDreamVariant4();
+        CreateItemShortsBermudaCapriDreamVariant5();
         CreateItemTshirtShirtRiftVariant1();
         CreateItemTshirtShirtRiftVariant2();
         CreateItemTshirtShirtRiftVariant3();
@@ -757,6 +768,7 @@ codeunit 5594424 "Create Item Variant"
         CreateItemBlackLeatherShoeCrystalVariant5();
         CreateItemBlackLeatherShoeCrystalVariant6();
         CreateItemBlackLeatherShoeCrystalVariant7();
+        CreateItemBlackLeatherShoeCrystalVariant8();
         CreateItemNecktieSlimMytikasVariant1();
         CreateItemNecktieSlimMytikasVariant2();
         CreateItemShirtFinePatternParenMytikasVariant1();
@@ -1303,7 +1315,6 @@ codeunit 5594424 "Create Item Variant"
         CreateItemCarolinePulseVariant11();
         CreateItemCarolinePulseVariant12();
         CreateItemCarolinePulseVariant5();
-        CreateItemCarolinePulseVariant6();
         CreateItemCarolinePulseVariant7();
         CreateItemCarolinePulseVariant8();
         CreateItemCarolinePulseVariant9();
@@ -1324,7 +1335,6 @@ codeunit 5594424 "Create Item Variant"
         CreateItemPantQuasarVariant34();
         CreateItemPantQuasarVariant35();
         CreateItemPantQuasarVariant36();
-        CreateItemShortsBermudaCapriDreamVariant5();
         CreateItemSweatshirtVortexVariant1();
         CreateItemSweatshirtVortexVariant2();
         CreateItemSweatshirtVortexVariant3();
@@ -5343,6 +5353,54 @@ codeunit 5594424 "Create Item Variant"
         exit(ItemVariantGlobal);
     end;
 
+    procedure CreateItemBlouseBoliviaVerveVariant1(): Record "Item Variant"
+    begin
+        Clear(ItemVariantGlobal);
+        CreateItemVariant(ItemVariantGlobal, VariantCodeModule.GetVariantCode1Tok(), ItemModule.CreateItemBlouseBoliviaVerve(), SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), SizeModule.CreateSizeXS(), 2, ColourModule.CreateColourGold(), '', 1);
+
+        exit(ItemVariantGlobal);
+    end;
+
+    procedure CreateItemBlouseBoliviaVerveVariant2(): Record "Item Variant"
+    begin
+        Clear(ItemVariantGlobal);
+        CreateItemVariant(ItemVariantGlobal, VariantCodeModule.GetVariantCode2Tok(), ItemModule.CreateItemBlouseBoliviaVerve(), SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), SizeModule.CreateS(), 3, ColourModule.CreateColourGold(), ColourModule.CreateStatisticColourGold(), 2);
+
+        exit(ItemVariantGlobal);
+    end;
+
+    procedure CreateItemBlouseBoliviaVerveVariant3(): Record "Item Variant"
+    begin
+        Clear(ItemVariantGlobal);
+        CreateItemVariant(ItemVariantGlobal, VariantCodeModule.GetVariantCode3Tok(), ItemModule.CreateItemBlouseBoliviaVerve(), SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), SizeModule.CreateM(), 4, ColourModule.CreateColourGold(), ColourModule.CreateStatisticColourGold(), 3);
+
+        exit(ItemVariantGlobal);
+    end;
+
+    procedure CreateItemBlouseBoliviaVerveVariant4(): Record "Item Variant"
+    begin
+        Clear(ItemVariantGlobal);
+        CreateItemVariant(ItemVariantGlobal, VariantCodeModule.GetVariantCode4Tok(), ItemModule.CreateItemBlouseBoliviaVerve(), SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), SizeModule.CreateL(), 5, ColourModule.CreateColourGold(), ColourModule.CreateStatisticColourGold(), 4);
+
+        exit(ItemVariantGlobal);
+    end;
+
+    procedure CreateItemBlouseBoliviaVerveVariant5(): Record "Item Variant"
+    begin
+        Clear(ItemVariantGlobal);
+        CreateItemVariant(ItemVariantGlobal, VariantCodeModule.GetVariantCode5Tok(), ItemModule.CreateItemBlouseBoliviaVerve(), SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), SizeModule.CreateXL(), 6, ColourModule.CreateColourGold(), '', 5);
+
+        exit(ItemVariantGlobal);
+    end;
+
+    procedure CreateItemBlouseBoliviaVerveVariant6(): Record "Item Variant"
+    begin
+        Clear(ItemVariantGlobal);
+        CreateItemVariant(ItemVariantGlobal, VariantCodeModule.GetVariantCode6Tok(), ItemModule.CreateItemBlouseBoliviaVerve(), SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), SizeModule.CreateSizeXXL(), 7, ColourModule.CreateColourGold(), '', 6);
+
+        exit(ItemVariantGlobal);
+    end;
+
     // Item: 1020099
     procedure CreateItemBlousePeggyNebulaVariant1(): Record "Item Variant"
     begin
@@ -5835,6 +5893,22 @@ codeunit 5594424 "Create Item Variant"
         exit(ItemVariantGlobal);
     end;
 
+    procedure CreateItemJeansPantheon2Variant6(): Record "Item Variant"
+    begin
+        Clear(ItemVariantGlobal);
+        CreateItemVariant(ItemVariantGlobal, VariantCodeModule.GetVariantCode6Tok(), ItemModule.CreateItemJeansPantheon(), SizeRunModule.CreateSizeRunWomensSize34to56(), SizeModule.CreateSize34(), 1, ColourModule.CreateColourBrown(), ColourModule.CreateStatisticColourBrown(), 6);
+
+        exit(ItemVariantGlobal);
+    end;
+
+    procedure CreateItemJeansPantheon2Variant7(): Record "Item Variant"
+    begin
+        Clear(ItemVariantGlobal);
+        CreateItemVariant(ItemVariantGlobal, VariantCodeModule.GetVariantCode7Tok(), ItemModule.CreateItemJeansPantheon(), SizeRunModule.CreateSizeRunWomensSize34to56(), SizeModule.CreateSize36(), 2, ColourModule.CreateColourBrown(), ColourModule.CreateStatisticColourBrown(), 7);
+
+        exit(ItemVariantGlobal);
+    end;
+
     // Item: 1040227
     procedure CreateItemPantBrendaPulse2Variant1(): Record "Item Variant"
     begin
@@ -6032,6 +6106,14 @@ codeunit 5594424 "Create Item Variant"
     begin
         Clear(ItemVariantGlobal);
         CreateItemVariant(ItemVariantGlobal, VariantCodeModule.GetVariantCode31Tok(), ItemModule.CreateItemPantBrendaPulse2(), SizeRunModule.CreateSizeRunWomensSize34to56(), SizeModule.CreateSize46(), 7, ColourModule.CreateColourBlueBlack(), ColourModule.CreateStatisticColourBlue(), 31);
+
+        exit(ItemVariantGlobal);
+    end;
+
+    procedure CreateItemPantBrendaPulse2Variant32(): Record "Item Variant"
+    begin
+        Clear(ItemVariantGlobal);
+        CreateItemVariant(ItemVariantGlobal, VariantCodeModule.GetVariantCode32Tok(), ItemModule.CreateItemPantBrendaPulse2(), SizeRunModule.CreateSizeRunWomensSize34to56(), SizeModule.CreateSize34(), 1, ColourModule.CreateColourBeige(), ColourModule.CreateStatisticColourBeige(), 32);
 
         exit(ItemVariantGlobal);
     end;
@@ -9931,6 +10013,14 @@ codeunit 5594424 "Create Item Variant"
     begin
         Clear(ItemVariantGlobal);
         CreateItemVariant(ItemVariantGlobal, VariantCodeModule.GetVariantCode7Tok(), ItemModule.CreateItemBlackLeatherShoeCrystal(), SizeRunModule.CreateSizeRunMensShoesEu39to47(), SizeModule.CreateSize46(), 8, ColourModule.CreateColourBlack(), '', 7);
+
+        exit(ItemVariantGlobal);
+    end;
+
+    procedure CreateItemBlackLeatherShoeCrystalVariant8(): Record "Item Variant"
+    begin
+        Clear(ItemVariantGlobal);
+        CreateItemVariant(ItemVariantGlobal, VariantCodeModule.GetVariantCode8Tok(), ItemModule.CreateItemBlackLeatherShoeCrystal(), SizeRunModule.CreateSizeRunMensShoesEu39to47(), SizeModule.CreateSize39(), 1, ColourModule.CreateColourBlack(), '', 8);
 
         exit(ItemVariantGlobal);
     end;

@@ -20,7 +20,7 @@ codeunit 5240897 "Company Setup"
         SetSeasonColoursOnFashionSetup();
     end;
 
-    procedure ApplyDemoFashionSetupValues()
+    internal procedure ApplyDemoFashionSetupValues()
     begin
         SetItemCategoryOnFashionSetup();
         SetUseFNItemVariantsOnFashionSetup();
@@ -52,7 +52,7 @@ codeunit 5240897 "Company Setup"
         end;
     end;
 
-    local procedure SetSeasonColoursOnFashionSetup()
+    internal procedure SetSeasonColoursOnFashionSetup()
     begin
         if FashionSetup.Get() then begin
             FashionSetup.Validate("Use Colour Seasons", true);

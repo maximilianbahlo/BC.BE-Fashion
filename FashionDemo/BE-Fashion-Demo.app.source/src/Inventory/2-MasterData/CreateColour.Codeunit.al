@@ -950,6 +950,17 @@ codeunit 5240962 "Create Colour"
         Result.Add(BETFNColoursAssignedGlobal."Item No.", ColourList);
     end;
 
+    procedure CreateColoursAssignedtoBlouseBoliviaVerve() Result: Dictionary of [Code[20], List of [Code[35]]]
+    var
+        ColourList: List of [Code[35]];
+    begin
+        Clear(BETFNColoursAssignedGlobal);
+        CreateColourAssigned(BETFNColoursAssignedGlobal, ItemModule.CreateItemBlouseBoliviaVerve(), CreateColourGold());
+        ColourList.Add(BETFNColoursAssignedGlobal."Colour Code");
+
+        Result.Add(BETFNColoursAssignedGlobal."Item No.", ColourList);
+    end;
+
     procedure CreateColoursAssignedtoBlousePeggyNebula() Result: Dictionary of [Code[20], List of [Code[35]]]
     var
         ColourList: List of [Code[35]];

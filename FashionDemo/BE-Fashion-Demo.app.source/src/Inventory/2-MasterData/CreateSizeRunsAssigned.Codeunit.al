@@ -1519,6 +1519,13 @@ codeunit 5240970 "Create SizeRuns Assigned"
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
+    procedure CreateSizeRunUSAssignedtoItem1020098(): Record "BET FN Size Runs Assigned"
+    begin
+        Clear(BETFNSizeRunsAssignedGlobal);
+        CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), ItemModule.CreateItemBlouseBoliviaVerve(), 0);
+        exit(BETFNSizeRunsAssignedGlobal)
+    end;
+
     procedure CreateSizeRunUSAssignedtoItem1030077(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);

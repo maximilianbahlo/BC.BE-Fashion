@@ -234,6 +234,7 @@ codeunit 5594416 "Create Fashion Item"
         BETFDCreateColour.CreateColoursAssignedtoSkirtSapporoCrest();
         BETFDCreateColour.CreateColoursAssignedtoSkirtAlinaMirage();
         BETFDCreateColour.CreateColoursAssignedtoBlousePeruVerve();
+        BETFDCreateColour.CreateColoursAssignedtoBlouseBoliviaVerve();
         BETFDCreateColour.CreateColoursAssignedtoBlousePeggyNebula();
         BETFDCreateColour.CreateColoursAssignedtoPantQuasar();
         BETFDCreateColour.CreateColoursAssignedtoCarolinePulse();
@@ -610,6 +611,7 @@ codeunit 5594416 "Create Fashion Item"
         RunsAssigned.CreateSizeRunSONAssignedtoItem5000094();
         RunsAssigned.CreateSizeRunSPORTLblAssignedtoItem5000071();
         RunsAssigned.CreateSizeRunUSAssignedtoItem1020096();
+        RunsAssigned.CreateSizeRunUSAssignedtoItem1020098();
         RunsAssigned.CreateSizeRunUSAssignedtoItem1030077();
         RunsAssigned.CreateSizeRunUSAssignedtoItem1040228();
         RunsAssigned.CreateSizeRunUSAssignedtoItem1070102();
@@ -2382,7 +2384,7 @@ codeunit 5594416 "Create Fashion Item"
         exit(ItemGlobal."No.");
     end;
 
-    local procedure InsertStandardData(
+    internal procedure InsertStandardData(
         var Item: Record Item;
         No: Code[20];
         Description: Text[100];

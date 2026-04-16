@@ -66,6 +66,7 @@ codeunit 5240929 "Inventory No Series Labels"
         InventoryorderLbl: Label 'PHYS-INV';
         PostedInventoryOrderLbl: Label 'PHYS-INV+';
         ARTICLE1Lbl: Label 'ARTICLE1';
+        DefaultLotLbl: Label 'DEF-LOT';
 
         // ========================================
         // DESCRIPTIONS - WOMEN'S FASHION
@@ -377,6 +378,11 @@ codeunit 5240929 "Inventory No Series Labels"
     procedure GetARTICLE1(): Code[20]
     begin
         exit(ARTICLE1Lbl)
+    end;
+
+    procedure GetDefaultLotLbl(): Code[20]
+    begin
+        exit(DefaultLotLbl);
     end;
 
     // ========================================

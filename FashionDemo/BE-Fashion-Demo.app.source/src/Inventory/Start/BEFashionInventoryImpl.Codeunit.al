@@ -62,7 +62,8 @@ codeunit 5240930 "BE-Fashion Inventory Impl" implements "Contoso Demo Data Modul
         CreateItemVariant: Codeunit "Create Item Variant";
         CreateLocation: Codeunit "Create Fashion Location";
         CreateGTIN: Codeunit "Create GTIN";
-
+        CreateLot: Codeunit "Create Fashion Demo Lot";
+        CreateLotAssigned: Codeunit "Create Lot Assigned";
 
     begin
         CreateBrand.Run();
@@ -88,6 +89,8 @@ codeunit 5240930 "BE-Fashion Inventory Impl" implements "Contoso Demo Data Modul
         CreateItemVariant.Run();
         CreateLocation.Run();
         CreateGTIN.Run();
+        CreateLot.Run();
+        CreateLotAssigned.Run();
     end;
 
     procedure CreateTransactionalData()
