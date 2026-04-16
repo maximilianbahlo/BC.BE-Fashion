@@ -2169,6 +2169,7 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
         Rec.PrintRegInventoryMatrix(PrintAsMail, RegistrationNo_P, '');
     end;
 
+    [Obsolete('#48537. Pending removal - procedure is no longer used (29.5)', '27.5')]
     procedure SetKeepInStockQuantities(ItemNo_P: Code[20]; ItemVariant_P: Code[10]; FromLocationCode_P: Code[10]; ToLocationCode_P: Code[10]; RedistributedQty_P: Decimal; RegistrationNo_P: Code[20])
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
