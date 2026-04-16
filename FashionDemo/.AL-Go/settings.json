@@ -27,12 +27,12 @@
     "continuousDelivery": false,
     "mainAppFolder": "BE-Fashion-Demo.app.source",
     "includeDependencies": [
-      "BE-terna_BE-Fashion_27.*.app",
-      "BE-terna_BE-License-Management_27.0.*.app",
-      "BE-terna_BE-terna Barcode Service_27.0.*.app",
-      "BE-terna_BE-terna Controladdins_27.0.*.app",
-      "BE-terna_BE-terna Shipping Labels_27.0.*.app",
-      "BE-terna_BE-terna Core_27.0.*.app"
+      "BE-terna_BE-Fashion_28.*.app",
+      "BE-terna_BE-License-Management_28.0.*.app",
+      "BE-terna_BE-terna Barcode Service_28.0.*.app",
+      "BE-terna_BE-terna Controladdins_28.0.*.app",
+      "BE-terna_BE-terna Shipping Labels_28.0.*.app",
+      "BE-terna_BE-terna Core_28.0.*.app"
     ]
   },
   "bcpTestFolders": [],
@@ -41,6 +41,6 @@
     "BETFN"
   ],
   "failOn": "warning",
-  "repoVersion": "27.0",
-  "artifact": "//27.5//latest"
+  "repoVersion": "28.0",
+  "artifact": "//28.0//latest"
 }
