@@ -1,11 +1,11 @@
 namespace BeTerna.Fashion.Foundation;
-using System;
-using BeTerna.Fashion.Sales;
-using System.Security.AccessControl;
-using BeTerna.Fashion.Pricing;
-using BeTerna.Fashion.Warehouse;
 using BeTerna.Fashion.EDI;
 using BeTerna.Fashion.Inventory;
+using BeTerna.Fashion.Pricing;
+using BeTerna.Fashion.Sales;
+using BeTerna.Fashion.Warehouse;
+using System;
+using System.Security.AccessControl;
 
 permissionset 5138646 "FN Sales Agent, View"
 {

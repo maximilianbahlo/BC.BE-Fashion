@@ -1,9 +1,9 @@
 namespace BeTerna.Fashion.Inventory.Availability;
-using Microsoft.Sales.Document;
+using BeTerna.Fashion.Inventory.Availability.Document;
+using BeTerna.Fashion.Inventory.Availability.Entry;
 
 using BeTerna.Fashion.Inventory.Availability.Matrix;
-using BeTerna.Fashion.Inventory.Availability.Entry;
-using BeTerna.Fashion.Inventory.Availability.Document;
+using Microsoft.Sales.Document;
 
 interface "I Availability Calculation"
 {

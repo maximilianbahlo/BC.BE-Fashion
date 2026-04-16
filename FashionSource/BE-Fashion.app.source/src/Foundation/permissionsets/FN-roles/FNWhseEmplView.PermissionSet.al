@@ -1,10 +1,10 @@
 namespace BeTerna.Fashion.Foundation;
-using BeTerna.Fashion.Inventory;
-using BeTerna.Fashion.Sales;
-using System.Security.AccessControl;
 using BeTerna.Fashion.EDI;
+using BeTerna.Fashion.Inventory;
 using BeTerna.Fashion.Purchase;
+using BeTerna.Fashion.Sales;
 using BeTerna.Fashion.Warehouse;
+using System.Security.AccessControl;
 
 permissionset 5138649 "FN WhseEmpl, View"
 {

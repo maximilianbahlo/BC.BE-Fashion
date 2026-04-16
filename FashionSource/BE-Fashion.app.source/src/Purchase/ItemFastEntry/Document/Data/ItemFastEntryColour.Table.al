@@ -1,8 +1,8 @@
 namespace BeTerna.Fashion.Inventory.ItemFastEntry.Document;
 
+using BeTerna.Fashion.Inventory.ItemFastEntry;
 using Microsoft.Inventory.Item;
 using Microsoft.Purchases.Vendor;
-using BeTerna.Fashion.Inventory.ItemFastEntry;
 
 table 5079431 "Item Fast Entry Colour"
 {

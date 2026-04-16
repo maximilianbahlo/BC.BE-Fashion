@@ -1,7 +1,7 @@
 namespace BeTerna.Fashion.Inventory.ItemFastEntry.Permission;
 
-using BeTerna.Fashion.Inventory.ItemFastEntry.Setup;
 using BeTerna.Fashion.Inventory.ItemFastEntry.Document;
+using BeTerna.Fashion.Inventory.ItemFastEntry.Setup;
 
 permissionset 5079204 "Item Fast Entry"
 {

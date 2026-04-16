@@ -1,6 +1,6 @@
 namespace BeTerna.Fashion.Foundation.VisualDocOverview;
-using Microsoft.Sales.Document;
 using Microsoft.Purchases.Document;
+using Microsoft.Sales.Document;
 
 page 5594138 "Visual Doc. Overview"
 {

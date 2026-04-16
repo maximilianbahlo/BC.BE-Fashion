@@ -1,6 +1,6 @@
 namespace BeTerna.PDM.ProcessChain.CopyItem;
-using Microsoft.Inventory.Item;
 using BeTerna.PDM.ProcessChain.Interface;
+using Microsoft.Inventory.Item;
 codeunit 5232617 "C730 Copy Item Pr Ch EH"
 {
     Access = Internal;

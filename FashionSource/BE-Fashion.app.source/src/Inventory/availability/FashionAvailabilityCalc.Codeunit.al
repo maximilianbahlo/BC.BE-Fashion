@@ -1,11 +1,11 @@
 namespace BeTerna.Fashion.Inventory.Availability;
-using BeTerna.Fashion.Inventory.Availability.Matrix;
 using BeTerna.Fashion.Inventory.Availability.Document;
 using BeTerna.Fashion.Inventory.Availability.Entry;
-using Microsoft.Sales.Document;
-using Microsoft.Inventory.Location;
+using BeTerna.Fashion.Inventory.Availability.Matrix;
 using Microsoft.Inventory.Item;
 using Microsoft.Inventory.Journal;
+using Microsoft.Inventory.Location;
+using Microsoft.Sales.Document;
 using Microsoft.Utilities;
 
 codeunit 5232633 "Fashion Availability Calc" implements "I Availability Calculation"

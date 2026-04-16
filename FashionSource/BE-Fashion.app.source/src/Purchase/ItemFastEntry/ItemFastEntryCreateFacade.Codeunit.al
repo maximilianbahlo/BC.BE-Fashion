@@ -1,7 +1,7 @@
 namespace BeTerna.Fashion.ItemFastEntry;
+using BeTerna.Fashion.Inventory.ItemFastEntry;
 using BeTerna.Fashion.Inventory.ItemFastEntry.Document;
 using BeTerna.Fashion.Inventory.ItemFastEntry.Setup;
-using BeTerna.Fashion.Inventory.ItemFastEntry;
 codeunit 5407540 "Item Fast Entry Create Facade"
 {
     Access = Public;

@@ -1,6 +1,5 @@
 namespace BeTerna.Fashion.Foundation;
 using BeTerna.Fashion.Consignment;
-using System.Security.AccessControl;
 using BeTerna.Fashion.CRM;
 using Beterna.Fashion.EDI;
 using BeTerna.Fashion.Intercompany;
@@ -13,6 +12,7 @@ using BeTerna.Fashion.Purchase;
 using BeTerna.Fashion.Retail;
 using BeTerna.Fashion.Sales;
 using BeTerna.Fashion.Warehouse;
+using System.Security.AccessControl;
 
 permissionset 5138653 "FN Admin, Setup"
 {

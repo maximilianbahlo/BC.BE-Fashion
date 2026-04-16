@@ -1,10 +1,10 @@
 namespace BeTerna.PDM.ProcessChain.Upgrade;
+using BeTerna.PDM.ProcessChain.Document;
+using BeTerna.PDM.ProcessChain.Setup;
 using BeTerna.PDM.ProcessChain.Task;
 using BeTerna.PDM.ProcessChain.Template;
-using BeTerna.PDM.ProcessChain.Document;
-using Microsoft.Purchases.Document;
 using Microsoft.Inventory.Item;
-using BeTerna.PDM.ProcessChain.Setup;
+using Microsoft.Purchases.Document;
 using System.Upgrade;
 
 codeunit 5407531 "Process Chain Upgrade Mgt"

@@ -1,7 +1,7 @@
 namespace BeTerna.Fashion.Foundation;
-using BeTerna.Fashion.Warehouse;
-using BeTerna.Fashion.Inventory;
 using BeTerna.Fashion.EDI;
+using BeTerna.Fashion.Inventory;
+using BeTerna.Fashion.Warehouse;
 using System.Security.AccessControl;
 
 permissionset 5138650 "FN WhseEmpl, Edit"

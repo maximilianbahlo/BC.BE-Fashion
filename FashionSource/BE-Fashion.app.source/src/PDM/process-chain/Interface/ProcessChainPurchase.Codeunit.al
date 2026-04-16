@@ -1,9 +1,9 @@
 namespace BeTerna.PDM.ProcessChain.Interface;
-using Microsoft.Purchases.Document;
-using System.Utilities;
 using BeTerna.PDM.ProcessChain.Document;
 using BeTerna.PDM.ProcessChain.Setup;
+using Microsoft.Purchases.Document;
 using Microsoft.Utilities;
+using System.Utilities;
 
 codeunit 5407551 "Process Chain Purchase" implements "I Process Chain"
 {

@@ -1,9 +1,9 @@
 namespace BeTerna.PDM.ProcessChain.TargetDocument;
 using BeTerna.PDM.ProcessChain.Document;
-using Microsoft.Purchases.Document;
-using Microsoft.Sales.Document;
 using Microsoft.Inventory.Item;
+using Microsoft.Purchases.Document;
 using Microsoft.Purchases.Setup;
+using Microsoft.Sales.Document;
 using Microsoft.Sales.Setup;
 using System.Utilities;
 /// <summary>

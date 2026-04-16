@@ -1,16 +1,16 @@
 namespace BeTerna.Fashion.Inventory.ItemFastEntry.Document;
 
 using BeTerna.Fashion.Inventory.ItemFastEntry.Setup;
-using Microsoft.Inventory.Item;
+using BeTerna.Fashion.ItemFastEntry;
 using Microsoft.Foundation.NoSeries;
-using Microsoft.Purchases.Vendor;
-using Microsoft.Purchases.Document;
+using Microsoft.Inventory.Item;
 using Microsoft.Inventory.Item.Catalog;
 using Microsoft.Pricing.PriceList;
-using Microsoft.Sales.Pricing;
 using Microsoft.Pricing.Source;
+using Microsoft.Purchases.Document;
+using Microsoft.Purchases.Vendor;
+using Microsoft.Sales.Pricing;
 using System.Reflection;
-using BeTerna.Fashion.ItemFastEntry;
 
 codeunit 5079274 "Item Fast Entry Mgt"
 {

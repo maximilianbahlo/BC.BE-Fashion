@@ -1,9 +1,9 @@
 namespace BeTerna.Fashion.Foundation;
-using BeTerna.Fashion.Inventory;
-using BeTerna.Fashion.Sales;
-using BeTerna.Fashion.Purchase;
-using BeTerna.Fashion.Warehouse;
 using BeTerna.Fashion.EDI;
+using BeTerna.Fashion.Inventory;
+using BeTerna.Fashion.Purchase;
+using BeTerna.Fashion.Sales;
+using BeTerna.Fashion.Warehouse;
 using System.Security.AccessControl;
 
 permissionset 5138663 "FN Whse Mgr, View"

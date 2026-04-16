@@ -1,8 +1,8 @@
 namespace BeTerna.Fashion.Inventory.Availability.Document;
+using BeTerna.Fashion.Inventory.Availability.Entry;
 using Microsoft.Inventory.Location;
 using Microsoft.Sales.Document;
 using Microsoft.Warehouse.Document;
-using BeTerna.Fashion.Inventory.Availability.Entry;
 codeunit 5232669 "Avail Doc Whse Shpt" implements "I Availability Document Calculation"
 {
     Access = Internal;

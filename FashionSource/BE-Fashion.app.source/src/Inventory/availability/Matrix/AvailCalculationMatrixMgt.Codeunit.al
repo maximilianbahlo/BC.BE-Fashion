@@ -1,10 +1,10 @@
 namespace BeTerna.Fashion.Inventory.Availability.Matrix;
 
-using Microsoft.Inventory.Item;
-using Microsoft.Sales.Document;
-using Microsoft.Inventory.Location;
-using BeTerna.Fashion.Inventory.Availability.Entry;
 using BeTerna.Fashion.Inventory.Availability;
+using BeTerna.Fashion.Inventory.Availability.Entry;
+using Microsoft.Inventory.Item;
+using Microsoft.Inventory.Location;
+using Microsoft.Sales.Document;
 
 codeunit 5232532 "Avail Calculation Matrix Mgt"
 {

@@ -1,8 +1,8 @@
-﻿namespace BeTerna.Fashion.Inventory.Lot.Document;
+namespace BeTerna.Fashion.Inventory.Lot.Document;
 
 using BeTerna.Fashion.Inventory.Lot;
-using Microsoft.Inventory.Item;
 using Microsoft.Foundation.Enums;
+using Microsoft.Inventory.Item;
 
 page 5407867 "Item Lot Subpage"
 {

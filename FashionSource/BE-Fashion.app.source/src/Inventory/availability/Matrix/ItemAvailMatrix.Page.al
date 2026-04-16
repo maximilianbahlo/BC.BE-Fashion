@@ -1,9 +1,9 @@
 namespace BeTerna.Fashion.Inventory.Availability.Matrix;
 
+using BeTerna.Fashion.Inventory.Availability;
+using BeTerna.Fashion.Inventory.Availability.Entry;
 using Microsoft.Inventory.Item;
 using Microsoft.Inventory.Location;
-using BeTerna.Fashion.Inventory.Availability.Entry;
-using BeTerna.Fashion.Inventory.Availability;
 
 page 5407744 "Item Avail Matrix"
 {

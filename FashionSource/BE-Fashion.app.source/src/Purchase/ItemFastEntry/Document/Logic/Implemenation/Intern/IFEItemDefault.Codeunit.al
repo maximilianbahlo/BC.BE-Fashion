@@ -1,6 +1,6 @@
 namespace BeTerna.Fashion.Inventory.ItemFastEntry.Document;
-using Microsoft.Purchases.Vendor;
 using Microsoft.Inventory.Item;
+using Microsoft.Purchases.Vendor;
 
 codeunit 5079382 "IFE Item Default"
 {

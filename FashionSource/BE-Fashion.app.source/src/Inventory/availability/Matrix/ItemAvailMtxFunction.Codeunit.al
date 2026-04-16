@@ -1,11 +1,11 @@
 namespace BeTerna.Fashion.Inventory.Availability.Matrix;
 
-using Microsoft.Foundation.Enums;
-using Microsoft.Inventory.Item;
-using Microsoft.Finance.Analysis;
+using BeTerna.Fashion.Inventory.Availability;
 using BeTerna.Fashion.Inventory.Availability.Document;
 using BeTerna.Fashion.Inventory.Availability.Entry;
-using BeTerna.Fashion.Inventory.Availability;
+using Microsoft.Finance.Analysis;
+using Microsoft.Foundation.Enums;
+using Microsoft.Inventory.Item;
 
 /// <summary>
 /// [availability]

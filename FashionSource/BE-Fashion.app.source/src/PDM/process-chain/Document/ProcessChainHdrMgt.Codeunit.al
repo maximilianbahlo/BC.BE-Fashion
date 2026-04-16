@@ -1,7 +1,7 @@
 namespace BeTerna.PDM.ProcessChain.Document;
 using Microsoft.Inventory.Item;
-using Microsoft.Utilities;
 using Microsoft.Purchases.Document;
+using Microsoft.Utilities;
 /// <summary>
 /// [PDM]
 /// Modules: [ProcessChain] 

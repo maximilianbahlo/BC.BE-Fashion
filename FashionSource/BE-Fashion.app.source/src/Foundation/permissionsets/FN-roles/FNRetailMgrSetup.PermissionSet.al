@@ -1,6 +1,6 @@
 namespace BeTerna.Fashion.Foundation;
-using BeTerna.Fashion.Retail;
 using BeTerna.Fashion.Inventory;
+using BeTerna.Fashion.Retail;
 
 permissionset 5138643 "FN Retail Mgr, Setup"
 {

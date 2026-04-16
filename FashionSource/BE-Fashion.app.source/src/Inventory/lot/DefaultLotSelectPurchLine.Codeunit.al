@@ -1,7 +1,7 @@
-﻿namespace BeTerna.Fashion.Inventory.Lot;
+namespace BeTerna.Fashion.Inventory.Lot;
 
-using Microsoft.Purchases.Document;
 using BeTerna.Fashion.Inventory.Lot.Document;
+using Microsoft.Purchases.Document;
 
 codeunit 5232707 "Default Lot Select Purch Line" implements "I Default Lot Select"
 {

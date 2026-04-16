@@ -1,8 +1,8 @@
 namespace BeTerna.PDM.ProcessChain.Interface;
 using BeTerna.pdm.ProcessChain.Document;
 using BeTerna.PDM.ProcessChain.Setup;
-using System.Utilities;
 using Microsoft.Inventory.Item;
+using System.Utilities;
 
 codeunit 5407542 "Process Chain Item" implements "I Process Chain"
 {

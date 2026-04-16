@@ -1,13 +1,13 @@
 namespace BeTerna.Fashion.Foundation;
-using BeTerna.Fashion.Purchase;
-using BeTerna.Fashion.Inventory;
-using BeTerna.Fashion.Pricing;
 using BeTerna.Fashion.EDI;
-using System.Security.AccessControl;
+using BeTerna.Fashion.Inventory;
 using BeTerna.Fashion.PDM;
-using BeTerna.Fashion.Warehouse;
+using BeTerna.Fashion.Pricing;
+using BeTerna.Fashion.Purchase;
 using BeTerna.Fashion.Retail;
+using BeTerna.Fashion.Warehouse;
 using BeTerna.PDM.ProcessChain;
+using System.Security.AccessControl;
 
 permissionset 5138639 "FN Purchaser, Edit"
 {

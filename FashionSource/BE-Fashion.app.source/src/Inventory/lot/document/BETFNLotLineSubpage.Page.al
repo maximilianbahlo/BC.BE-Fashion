@@ -1,7 +1,7 @@
-﻿namespace BeTerna.Fashion.Inventory.Lot.Document;
+namespace BeTerna.Fashion.Inventory.Lot.Document;
 
-using Microsoft.Inventory.Item;
 using BeTerna.Fashion.Inventory.Lot;
+using Microsoft.Inventory.Item;
 
 
 page 5079212 "BET FN Lot Line Subpage"

@@ -1,9 +1,9 @@
 namespace BeTerna.PDM.ProcessChain.Document;
-using Microsoft.Foundation.Calendar;
-using Microsoft.Foundation.NoSeries;
 using BeTerna.PDM.ProcessChain.Setup;
-using Microsoft.Inventory.Item;
+using Microsoft.Foundation.Calendar;
 using Microsoft.Foundation.Company;
+using Microsoft.Foundation.NoSeries;
+using Microsoft.Inventory.Item;
 
 /// <summary>
 /// [PDM]

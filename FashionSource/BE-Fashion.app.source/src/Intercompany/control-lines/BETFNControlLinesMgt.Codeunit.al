@@ -1,11 +1,11 @@
 namespace BEFashion.app.source.BEFashion.app.source;
 
-using Microsoft.Intercompany.Inbox;
 using Microsoft.Finance.GeneralLedger.Setup;
+using Microsoft.Intercompany.Inbox;
 using Microsoft.Inventory.Setup;
-using System.Threading;
 using Microsoft.Purchases.History;
 using Microsoft.Sales.History;
+using System.Threading;
 
 codeunit 5079273 "BET FN ControlLines Mgt"
 {

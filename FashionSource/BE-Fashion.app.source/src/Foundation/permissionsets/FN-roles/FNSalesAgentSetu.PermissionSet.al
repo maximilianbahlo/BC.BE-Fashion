@@ -1,8 +1,8 @@
 namespace BeTerna.Fashion.Foundation;
-using BeTerna.Fashion.Sales;
-using BeTerna.Fashion.Pricing;
-using BeTerna.Fashion.Warehouse;
 using BeTerna.Fashion.EDI;
+using BeTerna.Fashion.Pricing;
+using BeTerna.Fashion.Sales;
+using BeTerna.Fashion.Warehouse;
 
 permissionset 5138648 "FN Sales Agent, Setu"
 {

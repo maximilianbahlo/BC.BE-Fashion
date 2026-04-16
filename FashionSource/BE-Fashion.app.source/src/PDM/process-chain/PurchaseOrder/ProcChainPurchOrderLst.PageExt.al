@@ -1,6 +1,6 @@
 namespace BeTerna.PDM.ProcessChain.Purchase;
-using Microsoft.Purchases.Document;
 using BeTerna.PDM.ProcessChain.Interface;
+using Microsoft.Purchases.Document;
 
 pageextension 5079289 "Proc Chain Purch Order Lst" extends "Purchase Order List"
 {

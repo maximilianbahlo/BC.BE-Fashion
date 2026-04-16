@@ -1,9 +1,9 @@
 namespace BeTerna.Fashion.Foundation.FeatureKey;
 
-using Microsoft.Sales.Document;
-using Microsoft.Sales.Archive;
-using Microsoft.Purchases.Document;
 using Microsoft.Purchases.Archive;
+using Microsoft.Purchases.Document;
+using Microsoft.Sales.Archive;
+using Microsoft.Sales.Document;
 using System.Environment;
 
 codeunit 5407607 "Use Cancel Entries Upgrade"

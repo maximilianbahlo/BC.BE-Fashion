@@ -1,8 +1,8 @@
 namespace BeTerna.Fashion.Inventory.Availability.Document;
 using BeTerna.Fashion.Inventory.Availability;
+using BeTerna.Fashion.Inventory.Availability.Entry;
 using Microsoft.Inventory.Location;
 using Microsoft.Sales.Document;
-using BeTerna.Fashion.Inventory.Availability.Entry;
 
 codeunit 5232663 "Avail Doc Sales Order" implements "I Availability Document Calculation"
 {

@@ -1,9 +1,9 @@
 namespace BeTerna.Fashion.Inventory.ItemFastEntry.Document;
 
-using Microsoft.Sales.Pricing;
+using BeTerna.Fashion.Inventory.ItemFastEntry;
 using Microsoft.Finance.VAT.Setup;
 using Microsoft.Purchases.Vendor;
-using BeTerna.Fashion.Inventory.ItemFastEntry;
+using Microsoft.Sales.Pricing;
 
 table 5079386 "Item Fast Entry Item"
 {

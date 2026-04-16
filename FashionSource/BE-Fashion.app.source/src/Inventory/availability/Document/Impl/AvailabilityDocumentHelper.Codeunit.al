@@ -1,9 +1,9 @@
 namespace BeTerna.Fashion.Inventory.Availability.Document;
 
-using Microsoft.Inventory.Location;
-using Microsoft.Sales.Document;
 using BeTerna.Fashion.Inventory.Availability.Entry;
 using Microsoft.Inventory.Ledger;
+using Microsoft.Inventory.Location;
+using Microsoft.Sales.Document;
 using Microsoft.Warehouse.Ledger;
 
 codeunit 5232680 "Availability Document Helper"

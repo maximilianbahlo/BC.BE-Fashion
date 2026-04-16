@@ -1,7 +1,7 @@
 namespace BeTerna.Fashion.Inventory.Availability;
 
-using BeTerna.Fashion.Inventory.Availability.Entry;
 using BeTerna.Fashion.Inventory.Availability.Document;
+using BeTerna.Fashion.Inventory.Availability.Entry;
 using BeTerna.Fashion.Inventory.Availability.Matrix;
 
 permissionset 5079206 "Availability"

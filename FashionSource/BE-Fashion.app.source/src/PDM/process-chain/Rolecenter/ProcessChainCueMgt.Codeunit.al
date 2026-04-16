@@ -1,6 +1,6 @@
 namespace BeTerna.PDM.ProcessChain.Activitie;
-using System.Security.User;
 using BeTerna.PDM.ProcessChain.Team;
+using System.Security.User;
 codeunit 5232625 "Process Chain Cue Mgt"
 {
     Access = Public;

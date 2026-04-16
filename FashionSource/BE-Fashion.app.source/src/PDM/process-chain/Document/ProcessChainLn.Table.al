@@ -1,13 +1,13 @@
 
 namespace BeTerna.PDM.ProcessChain.Document;
 
+using BeTerna.PDM.ProcessChain.TargetDocument;
+using BeTerna.PDM.ProcessChain.Task;
+using BeTerna.PDM.ProcessChain.Template;
+using Microsoft.CRM.Team;
+using Microsoft.Inventory.Item;
 using Microsoft.Purchases.Vendor;
 using Microsoft.Sales.Customer;
-using Microsoft.Inventory.Item;
-using BeTerna.PDM.ProcessChain.Task;
-using Microsoft.CRM.Team;
-using BeTerna.PDM.ProcessChain.Template;
-using BeTerna.PDM.ProcessChain.TargetDocument;
 
 /// <summary>
 /// [PDM]

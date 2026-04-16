@@ -1,8 +1,8 @@
 namespace BeTerna.PDM.ProcessChain.Interface;
-using Microsoft.Inventory.Item;
-using Microsoft.Purchases.Document;
 using BeTerna.PDM.ProcessChain.Document;
 using BeTerna.PDM.ProcessChain.Setup;
+using Microsoft.Inventory.Item;
+using Microsoft.Purchases.Document;
 
 codeunit 5232629 "Process Chain Facade"
 {

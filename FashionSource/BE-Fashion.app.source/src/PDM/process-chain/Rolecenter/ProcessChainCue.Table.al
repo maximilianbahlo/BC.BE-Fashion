@@ -1,6 +1,6 @@
 namespace BeTerna.PDM.ProcessChain.Activitie;
-using Microsoft.CRM.Team;
 using BeTerna.PDM.ProcessChain.Document;
+using Microsoft.CRM.Team;
 table 5138715 "Process Chain Cue"
 {
     Caption = 'Process Chain Cue';

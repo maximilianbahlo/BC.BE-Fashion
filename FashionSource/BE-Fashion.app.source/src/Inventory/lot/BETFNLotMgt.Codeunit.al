@@ -1,11 +1,11 @@
-﻿namespace BeTerna.Fashion.Inventory.Lot;
+namespace BeTerna.Fashion.Inventory.Lot;
 
 using BeTerna.Fashion.Inventory.Lot;
 using BeTerna.Fashion.Inventory.Lot.Document;
 using Microsoft.Inventory.Item;
-using System.Utilities;
-using Microsoft.Sales.Document;
 using Microsoft.Purchases.Document;
+using Microsoft.Sales.Document;
+using System.Utilities;
 
 codeunit 5079210 "BET FN Lot Mgt"
 {

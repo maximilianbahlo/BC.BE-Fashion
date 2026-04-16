@@ -1,9 +1,9 @@
 namespace BeTerna.PDM.ProcessChain;
-using BeTerna.PDM.ProcessChain.Document;
-using BeTerna.PDM.ProcessChain.Task;
 using BeTerna.PDM.ProcessChain.Activitie;
-using BeTerna.PDM.ProcessChain.Template;
+using BeTerna.PDM.ProcessChain.Document;
 using BeTerna.PDM.ProcessChain.Setup;
+using BeTerna.PDM.ProcessChain.Task;
+using BeTerna.PDM.ProcessChain.Template;
 
 permissionset 5079354 "Process Chain Edit"
 {

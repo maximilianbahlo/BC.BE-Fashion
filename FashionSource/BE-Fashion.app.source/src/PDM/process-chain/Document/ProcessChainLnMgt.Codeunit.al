@@ -1,13 +1,13 @@
 
 namespace BeTerna.PDM.ProcessChain.Document;
-using Microsoft.Inventory.Item;
-using Microsoft.CRM.Team;
-using BeTerna.PDM.ProcessChain.Template;
-using System.Utilities;
-using Microsoft.Foundation.Calendar;
 using BeTerna.PDM.ProcessChain.Interface;
-using Microsoft.Purchases.Document;
 using BeTerna.PDM.ProcessChain.Setup;
+using BeTerna.PDM.ProcessChain.Template;
+using Microsoft.CRM.Team;
+using Microsoft.Foundation.Calendar;
+using Microsoft.Inventory.Item;
+using Microsoft.Purchases.Document;
+using System.Utilities;
 
 /// <summary>
 /// [PDM]

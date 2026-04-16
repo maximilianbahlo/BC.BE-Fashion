@@ -1,8 +1,7 @@
 namespace BeTerna.Fashion.Inventory.Availability;
 
-using Microsoft.Warehouse.Document;
-
 using BeTerna.Fashion.Inventory.Availability.Entry;
+using Microsoft.Warehouse.Document;
 
 /// <summary>
 /// This codeunit contains general functions to calculate the availability values

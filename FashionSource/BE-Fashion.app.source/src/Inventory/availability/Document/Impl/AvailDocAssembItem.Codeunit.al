@@ -1,9 +1,9 @@
 namespace BeTerna.Fashion.Inventory.Availability.Document;
 using BeTerna.Fashion.Inventory.Availability;
 using BeTerna.Fashion.Inventory.Availability.Entry;
+using Microsoft.Assembly.Document;
 
 using Microsoft.Inventory.Location;
-using Microsoft.Assembly.Document;
 using Microsoft.Sales.Document;
 
 codeunit 5232657 "Avail Doc Assemb Item" implements "I Availability Document Calculation"

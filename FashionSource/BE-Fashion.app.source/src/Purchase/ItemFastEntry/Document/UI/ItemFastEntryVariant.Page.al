@@ -1,7 +1,7 @@
 namespace BeTerna.Fashion.Inventory.ItemFastEntry.Document;
 
-using System.Utilities;
 using BeTerna.Fashion.Inventory.ItemFastEntry;
+using System.Utilities;
 
 page 5079416 "Item Fast Entry Variant"
 {

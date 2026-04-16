@@ -1,9 +1,9 @@
 namespace BeTerna.Fashion.Inventory.Availability;
 
-using BeTerna.Fashion.Inventory.Availability.Matrix;
-using Microsoft.Sales.Document;
 using BeTerna.Fashion.Inventory.Availability.Document;
 using BeTerna.Fashion.Inventory.Availability.Entry;
+using BeTerna.Fashion.Inventory.Availability.Matrix;
+using Microsoft.Sales.Document;
 
 codeunit 5232706 "Availability Facade"
 {

@@ -1,8 +1,8 @@
 namespace BeTerna.Fashion.Inventory.Availability.Document;
 using BeTerna.Fashion.Inventory.Availability.Entry;
-using Microsoft.Sales.Document;
 using Microsoft.Inventory.Item;
 using Microsoft.Inventory.Journal;
+using Microsoft.Sales.Document;
 
 /// <summary>
 /// Event bridge for availability document calculation extensibility.

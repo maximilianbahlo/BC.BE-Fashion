@@ -1,12 +1,12 @@
-﻿namespace BeTerna.Fashion.Inventory.Lot.Document;
+namespace BeTerna.Fashion.Inventory.Lot.Document;
 
-using Microsoft.Inventory.Item;
-using Microsoft.Purchases.Document;
-using Microsoft.Inventory.Location;
-using Microsoft.Sales.Document;
-using Microsoft.Foundation.NoSeries;
 using BeTerna.Fashion.Inventory.Lot;
+using Microsoft.Foundation.NoSeries;
+using Microsoft.Inventory.Item;
 using Microsoft.Inventory.Item.Catalog;
+using Microsoft.Inventory.Location;
+using Microsoft.Purchases.Document;
+using Microsoft.Sales.Document;
 
 table 5079211 "BET FN Lot Header"
 {

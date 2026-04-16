@@ -1,10 +1,10 @@
 
 namespace BeTerna.PDM.ProcessChain.Matrix;
-using Microsoft.Inventory.Item;
 using BeTerna.PDM.ProcessChain.Document;
 using BeTerna.PDM.ProcessChain.Task;
 using BeTerna.PDM.ProcessChain.Template;
 using microsoft.Foundation.Company;
+using Microsoft.Inventory.Item;
 
 page 5407808 "Proc Chain Tasks by Item Crd"
 {

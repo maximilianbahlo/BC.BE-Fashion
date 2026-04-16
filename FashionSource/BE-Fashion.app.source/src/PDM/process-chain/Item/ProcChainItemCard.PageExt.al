@@ -1,7 +1,7 @@
 namespace BEFashion.app.source.BEFashion.app.source;
 
-using Microsoft.Inventory.Item;
 using BeTerna.PDM.ProcessChain.Interface;
+using Microsoft.Inventory.Item;
 
 pageextension 5079292 ProcChainItemCard extends "Item Card"
 {

@@ -1,8 +1,8 @@
 namespace BeTerna.Fashion.Inventory.Availability.Document;
-using Microsoft.Inventory.Location;
-using Microsoft.Sales.Document;
-using Microsoft.Inventory.Transfer;
 using BeTerna.Fashion.Inventory.Availability.Entry;
+using Microsoft.Inventory.Location;
+using Microsoft.Inventory.Transfer;
+using Microsoft.Sales.Document;
 
 codeunit 5232654 "Avail Doc Transfer Rcpt" implements "I Availability Document Calculation"
 {

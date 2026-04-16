@@ -1,7 +1,7 @@
 namespace BeTerna.Fashion.Inventory.Availability.Entry;
 
-using BeTerna.Fashion.Inventory.Availability.Matrix;
 using BeTerna.Fashion.Inventory.Availability;
+using BeTerna.Fashion.Inventory.Availability.Matrix;
 
 /// <summary>
 /// [availability]

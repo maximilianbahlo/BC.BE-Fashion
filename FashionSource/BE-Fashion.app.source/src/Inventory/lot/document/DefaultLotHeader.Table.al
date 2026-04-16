@@ -1,11 +1,11 @@
-﻿namespace BeTerna.Fashion.Inventory.Lot.Document;
+namespace BeTerna.Fashion.Inventory.Lot.Document;
 
-using BeTerna.Fashion.Inventory.Lot.Document;
 using BeTerna.Fashion.Inventory.Lot;
+using BeTerna.Fashion.Inventory.Lot.Document;
 using Microsoft.Foundation.NoSeries;
+using Microsoft.Inventory.Item;
 using Microsoft.Inventory.Setup;
 using Microsoft.Purchases.Vendor;
-using Microsoft.Inventory.Item;
 
 table 5138725 "Default Lot Header"
 {

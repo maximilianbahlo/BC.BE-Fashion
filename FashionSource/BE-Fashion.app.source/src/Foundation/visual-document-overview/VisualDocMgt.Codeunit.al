@@ -1,13 +1,13 @@
 namespace BeTerna.Fashion.Foundation.VisualDocOverview;
-using Microsoft.Sales.Document;
+using Microsoft.Inventory.Item;
 using Microsoft.Inventory.Transfer;
-using Microsoft.Sales.History;
+using Microsoft.Purchases.Document;
 using Microsoft.Purchases.History;
+using Microsoft.Sales.Document;
+using Microsoft.Sales.History;
+using Microsoft.Utilities;
 using Microsoft.Warehouse.Document;
 using System.Utilities;
-using Microsoft.Inventory.Item;
-using Microsoft.Purchases.Document;
-using Microsoft.Utilities;
 
 codeunit 5407623 "Visual Doc. Mgt."
 {

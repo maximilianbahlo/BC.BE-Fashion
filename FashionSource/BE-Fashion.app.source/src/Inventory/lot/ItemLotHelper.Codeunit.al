@@ -1,9 +1,9 @@
-﻿namespace BeTerna.Fashion.Inventory.Lot;
+namespace BeTerna.Fashion.Inventory.Lot;
 
-using Microsoft.Inventory.Item;
 using BeTerna.Fashion.Inventory.Lot.Document;
 using Microsoft.Finance.Analysis;
 using Microsoft.Foundation.Enums;
+using Microsoft.Inventory.Item;
 
 codeunit 5232701 "Item Lot Helper"
 {

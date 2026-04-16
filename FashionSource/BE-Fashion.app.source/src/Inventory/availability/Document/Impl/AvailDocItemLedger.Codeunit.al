@@ -1,7 +1,7 @@
 namespace BeTerna.Fashion.Inventory.Availability.Document;
+using BeTerna.Fashion.Inventory.Availability.Entry;
 using Microsoft.Inventory.Location;
 using Microsoft.Sales.Document;
-using BeTerna.Fashion.Inventory.Availability.Entry;
 
 codeunit 5232665 "Avail Doc Item Ledger" implements "I Availability Document Calculation"
 {

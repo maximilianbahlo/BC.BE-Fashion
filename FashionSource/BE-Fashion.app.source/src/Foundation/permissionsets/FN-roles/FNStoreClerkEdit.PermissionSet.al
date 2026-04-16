@@ -1,7 +1,7 @@
 namespace BeTerna.Fashion.Foundation;
 using BeTerna.Fashion.Inventory;
-using System.Security.AccessControl;
 using BeTerna.Fashion.Retail;
+using System.Security.AccessControl;
 
 permissionset 5138645 "FN Store Clerk, Edit"
 {

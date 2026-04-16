@@ -1,6 +1,6 @@
 namespace BeTerna.PDM.ProcessChain.Document;
-using BeTerna.PDM.ProcessChain.Template;
 using BeTerna.PDM.ProcessChain.Setup;
+using BeTerna.PDM.ProcessChain.Template;
 
 table 5138716 "Process Chain Hdr Tp As"
 {

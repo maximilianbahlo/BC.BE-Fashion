@@ -1,6 +1,6 @@
 namespace BeTerna.PDM.ProcessChain.Calendar;
-using Microsoft.Foundation.Company;
 using Microsoft.CRM.Team;
+using Microsoft.Foundation.Company;
 using Microsoft.Foundation.Enums;
 using System.Text;
 /// <summary>

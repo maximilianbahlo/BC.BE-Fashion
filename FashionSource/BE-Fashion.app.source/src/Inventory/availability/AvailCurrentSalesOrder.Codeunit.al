@@ -1,9 +1,8 @@
 namespace BeTerna.Fashion.Inventory.Availability.Matrix;
 
+using BeTerna.Fashion.Inventory.Availability.Entry;
 using Microsoft.Sales.Document;
 using Microsoft.Warehouse.Document;
-
-using BeTerna.Fashion.Inventory.Availability.Entry;
 
 /// <summary>
 /// [availability]
