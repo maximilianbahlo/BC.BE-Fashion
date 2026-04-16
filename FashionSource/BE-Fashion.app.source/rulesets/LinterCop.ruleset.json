@@ -99,7 +99,7 @@
     },
     {
       "id": "AC0029",
-      "action": "Warning",
+      "action": "None",
       "justification": "[modified from Info] Duplicate ToolTip between page and table field"
     },
     {
