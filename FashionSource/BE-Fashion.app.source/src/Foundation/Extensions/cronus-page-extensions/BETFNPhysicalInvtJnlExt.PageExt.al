@@ -107,7 +107,7 @@ pageextension 5407722 "BET FN Physical Invt Jnl Ext" extends "Phys. Inventory Jo
             {
                 ApplicationArea = All;
                 Caption = 'Phys. Inventory Diff. List';
-                ToolTip = 'Phys. Inventory Diff. List';
+                ToolTip = 'Shows the physical inventory difference list for the current journal.';
                 Ellipsis = true;
                 Image = Print;
 
@@ -127,6 +127,11 @@ pageextension 5407722 "BET FN Physical Invt Jnl Ext" extends "Phys. Inventory Jo
                 ToolTip = 'Inventory List';
                 Ellipsis = true;
                 Image = Print;
+                Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#47994 Pending removal - not used anymore (will be removed in version 30.5)';
+                ObsoleteTag = '27.5';
+
 
                 trigger OnAction()
                 var
@@ -144,6 +149,10 @@ pageextension 5407722 "BET FN Physical Invt Jnl Ext" extends "Phys. Inventory Jo
                 ToolTip = 'Inventory List Location / Item Category';
                 Ellipsis = true;
                 Image = Print;
+                Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#47994 Pending removal - not used anymore (will be removed in version 30.5)';
+                ObsoleteTag = '27.5';
 
                 trigger OnAction()
                 var
@@ -163,16 +172,30 @@ pageextension 5407722 "BET FN Physical Invt Jnl Ext" extends "Phys. Inventory Jo
                 ObsoleteState = Pending;
                 ObsoleteReason = '#47924 - Not useful anymore since BC14';
                 ObsoleteTag = '27.4';
+                Visible = false;
             }
 #pragma warning restore AL0432
             actionref("BET FN Physical Inventory Difference List_Promoted"; "BET FN Physical Inventory Difference List")
             {
             }
+#pragma warning disable AL0432
             actionref("BET FN Inventory List_Promoted"; "BET FN Inventory List")
+#pragma warning restore AL0432
             {
+                ObsoleteState = Pending;
+                ObsoleteReason = '#47994 Pending removal - not used anymore (will be removed in version 30.5)';
+                ObsoleteTag = '27.5';
+                Visible = false;
+
             }
+#pragma warning disable AL0432
             actionref("BET FN Inventory List Location Item Category_Promoted"; "BET FN Inventory List Location Item Category")
+#pragma warning restore AL0432
             {
+                ObsoleteState = Pending;
+                ObsoleteReason = '#47994 Pending removal - not used anymore (will be removed in version 30.5)';
+                ObsoleteTag = '27.5';
+                Visible = false;
             }
         }
     }

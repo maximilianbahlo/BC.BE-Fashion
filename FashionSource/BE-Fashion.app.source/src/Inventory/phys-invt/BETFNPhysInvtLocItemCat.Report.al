@@ -5,7 +5,7 @@
 report 5079377 "BET FN Phys Invt Loc Item Cat"
 {
     ApplicationArea = All;
-    UsageCategory = ReportsAndAnalysis;
+    UsageCategory = None;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/PhysInvListLocItemCat.rdlc';
     Caption = 'Phys. Inv. List Loc./Item Cat.';
@@ -13,6 +13,9 @@ report 5079377 "BET FN Phys Invt Loc Item Cat"
     Permissions = tabledata "Item Journal Line" = r,
                     tabledata Location = r,
                     tabledata "Item Category" = r;
+    ObsoleteState = Pending;
+    ObsoleteReason = '#47994 Pending removal - not used anymore (will be removed in version 30.5)';
+    ObsoleteTag = '27.5';
 
     dataset
     {

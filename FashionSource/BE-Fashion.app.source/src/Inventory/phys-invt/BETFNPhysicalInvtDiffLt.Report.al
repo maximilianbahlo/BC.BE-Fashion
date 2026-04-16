@@ -7,8 +7,9 @@ report 5079375 "BET FN Physical Invt Diff Lt"
 
     ApplicationArea = All;
     UsageCategory = ReportsAndAnalysis;
-    DefaultLayout = RDLC;
+    DefaultLayout = Excel;
     RDLCLayout = 'layout/PhysInventoryDiffList.rdlc';
+    ExcelLayout = 'layout/PhysInventoryDiffList.xlsx';
 
     Caption = 'Phys. Inventory Diff. List';
     Extensible = true;
@@ -48,23 +49,31 @@ report 5079375 "BET FN Physical Invt Diff Lt"
             }
             column(Item_Journal_Line__Item_No__; "Item No.")
             {
+                IncludeCaption = true;
             }
             column(Item_Journal_Line__Location_Code_; "Location Code")
             {
+                IncludeCaption = true;
             }
             column(Item_Journal_Line_Size; "BET FN Size")
             {
+                IncludeCaption = true;
             }
             column(Item_Journal_Line__Size_Run_; "BET FN Size Run")
             {
+                IncludeCaption = true;
             }
             column(Item_Journal_Line__Qty___Calculated__; "Qty. (Calculated)")
             {
                 DecimalPlaces = 0 : 0;
+                Caption = 'Quantity (Calculated)';
+                IncludeCaption = true;
+
             }
             column(Item_Journal_Line__Qty___Phys__Inventory__; "Qty. (Phys. Inventory)")
             {
                 DecimalPlaces = 0 : 0;
+                IncludeCaption = true;
             }
             column(ExpPurchAmount_G; ExpPurchAmount_G)
             {
@@ -90,6 +99,7 @@ report 5079375 "BET FN Physical Invt Diff Lt"
             }
             column(Item_Journal_Line__Gross_Sales_Price__LCY__; "BET FN Gross Sales Price LCY")
             {
+                Caption = 'Gross Sales Price (LCY)';
             }
             column(IdentCard_GT__Posting_Date_; PostingDate_G)
             {
@@ -102,6 +112,7 @@ report 5079375 "BET FN Physical Invt Diff Lt"
             }
             column(Item_Journal_Line__Unit_Cost_; "Unit Cost")
             {
+                Caption = 'Unit Cost';
             }
             column(DiffQuantity_G_Control52; DiffQuantity_G)
             {
@@ -116,6 +127,7 @@ report 5079375 "BET FN Physical Invt Diff Lt"
             }
             column(ExpPurchAmount_G_Control1117300029; ExpPurchAmount_G)
             {
+                Caption = 'Purchase Amount (Calculated)';
             }
             column(Item_Journal_Line__Qty___Phys__Inventory___Control1117300030; "Qty. (Phys. Inventory)")
             {
@@ -127,10 +139,12 @@ report 5079375 "BET FN Physical Invt Diff Lt"
             column(PosDiff_G; PosDiff_G)
             {
                 DecimalPlaces = 0 : 0;
+                Caption = 'Positive Difference';
             }
             column(NegDiff_G; NegDiff_G)
             {
                 DecimalPlaces = 0 : 0;
+                Caption = 'Negative Difference';
             }
             column(CntPurchAmount_G; CntPurchAmount_G)
             {
@@ -140,15 +154,18 @@ report 5079375 "BET FN Physical Invt Diff Lt"
             }
             column(PosDiffPurchAmount_G; PosDiffPurchAmount_G)
             {
+                Caption = 'Positive Diff. Purch. Amount';
             }
             column(PosDiffSalesAmount_G; PosDiffSalesAmount_G)
             {
             }
             column(NegDiffPurchAmount_G; NegDiffPurchAmount_G)
             {
+                Caption = 'Negative Diff. Purch. Amount';
             }
             column(NegDiffSalesAmount_G; NegDiffSalesAmount_G)
             {
+                Caption = 'Negative Diff. Sales Amount';
             }
             column(PosDiffSalesAmount_G_NegDiffSalesAmount_G; PosDiffSalesAmount_G - NegDiffSalesAmount_G)
             {
@@ -196,9 +213,11 @@ report 5079375 "BET FN Physical Invt Diff Lt"
             column(DiffQuantity_G_Control1117300060; DiffQuantity_G)
             {
                 DecimalPlaces = 0 : 0;
+                Caption = 'Difference Quantity';
             }
             column(DiffPurchAmount_G_Control1117300061; DiffPurchAmount_G)
             {
+                Caption = 'Difference Purchase Amount';
             }
             column(PosDiffSalesAmount_G_NegDiffSalesAmount_G_Control1117300063; PosDiffSalesAmount_G - NegDiffSalesAmount_G)
             {
@@ -407,9 +426,10 @@ report 5079375 "BET FN Physical Invt Diff Lt"
                 ItemLedgerEntry_LT: Record "Item Ledger Entry";
             begin
                 PostingDate_G := 0D;
-                case "BET FN Ident Nos Type Enum" of
+                IdentNo_G := '';
+                case "Item Journal Line"."BET FN Ident Nos Type Enum" of
                     "BET FN Ident Nos Type Enum"::Default:
-                        IdentNo_G := '';
+                        ;
                     "BET FN Ident Nos Type Enum"::"Single Ident":
                         begin
                             IdentNo_G := "Serial No.";
@@ -422,7 +442,7 @@ report 5079375 "BET FN Physical Invt Diff Lt"
                                 PostingDate_G := ItemLedgerEntry_LT."Posting Date";
                         end;
 
-                    "BET FN Ident Nos Type Enum"::"Group Ident":
+                    "Item Journal Line"."BET FN Ident Nos Type Enum"::"Group Ident":
                         begin
                             IdentNo_G := "Lot No.";
                             ItemLedgerEntry_LT.Reset();
@@ -434,21 +454,18 @@ report 5079375 "BET FN Physical Invt Diff Lt"
                                 PostingDate_G := ItemLedgerEntry_LT."Posting Date";
                         end;
 
-                    "BET FN Ident Nos Type Enum"::GTIN:
-                        begin
-                            ItemReference.Init();
-                            if "BET FN GTIN Code" <> '' then
-                                IdentNo_G := "BET FN GTIN Code"
-                            else begin
-                                ItemReference.Reset();
-                                ItemReference.BETFNSetGTINReferenceTypeFilter();
-                                ItemReference.SetRange("Item No.", "Item No.");
-                                ItemReference.SetRange("Variant Code", "Variant Code");
+                    "Item Journal Line"."BET FN Ident Nos Type Enum"::GTIN:
+                        if "Item Journal Line"."BET FN GTIN Code" <> '' then
+                            IdentNo_G := "Item Journal Line"."BET FN GTIN Code"
+                        else begin
+                            ItemReference.Reset();
+                            ItemReference.BETFNSetGTINReferenceTypeFilter();
+                            ItemReference.SetRange("Item No.", "Item No.");
+                            ItemReference.SetRange("Variant Code", "Variant Code");
 
-                                if ItemReference.Count() = 1 then begin
-                                    ItemReference.FindFirst();
-                                    IdentNo_G := ItemReference."Reference No.";
-                                end;
+                            if ItemReference.Count() = 1 then begin
+                                ItemReference.FindFirst();
+                                IdentNo_G := ItemReference."Reference No.";
                             end;
                         end;
                 end;

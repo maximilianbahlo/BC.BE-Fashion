@@ -6,7 +6,7 @@ report 5079376 "BET FN Physical Invt Lt FN"
 {
 
     ApplicationArea = All;
-    UsageCategory = ReportsAndAnalysis;
+    UsageCategory = None;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/PhysInventoryListFashion.rdlc';
 
@@ -16,6 +16,10 @@ report 5079376 "BET FN Physical Invt Lt FN"
                       tabledata "Item Journal Batch" = r,
                       tabledata "Item Ledger Entry" = r,
                       tabledata "Item Reference" = r;
+    ObsoleteState = Pending;
+    ObsoleteReason = '#47994 Pending removal - not used anymore (will be removed in version 30.5)';
+    ObsoleteTag = '27.5';
+
 
     dataset
     {
@@ -209,9 +213,10 @@ report 5079376 "BET FN Physical Invt Lt FN"
                     ItemLedgerEntry_LT: Record "Item Ledger Entry";
                 begin
                     PostingDate_G := 0D;
+                    IdentNo_G := '';
                     case "BET FN Ident Nos Type Enum" of
                         "BET FN Ident Nos Type Enum"::Default:
-                            IdentNo_G := '';
+                            ;
 
                         "BET FN Ident Nos Type Enum"::"Single Ident":
                             begin

@@ -5837,6 +5837,62 @@
       </Page>
     </ReportSection>
   </ReportSections>
+  <ReportParameters>
+    <ReportParameter Name="Item_Journal_Line__Item_No__Caption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>Item_Journal_Line__Item_No__Caption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>Item_Journal_Line__Item_No__Caption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="Item_Journal_Line__Location_Code_Caption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>Item_Journal_Line__Location_Code_Caption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>Item_Journal_Line__Location_Code_Caption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="Item_Journal_Line_SizeCaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>Item_Journal_Line_SizeCaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>Item_Journal_Line_SizeCaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="Item_Journal_Line__Size_Run_Caption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>Item_Journal_Line__Size_Run_Caption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>Item_Journal_Line__Size_Run_Caption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="Item_Journal_Line__Qty___Calculated__Caption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>Item_Journal_Line__Qty___Calculated__Caption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>Item_Journal_Line__Qty___Calculated__Caption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="Item_Journal_Line__Qty___Phys__Inventory__Caption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>Item_Journal_Line__Qty___Phys__Inventory__Caption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>Item_Journal_Line__Qty___Phys__Inventory__Caption</Prompt>
+    </ReportParameter>
+  </ReportParameters>
   <Code>Public Function BlankZero(ByVal Value As Decimal)
     if Value = 0 then
         Return ""
