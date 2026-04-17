@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [transfer-order-statistic]
 /// Modules: 
 /// </summary>
@@ -355,7 +355,7 @@ table 5407540 "BET FN Transfer Order Stats"
             TransferOrderStatistic_LT.Reset();
             TransferOrderStatistic_LT.Init();
             TransferOrderStatistic_LT.Insert();
-            Commit();
+            Commit(); // persist the created transfer order statistics before continuing
         end;
 
         Clear(TranferOrderStatisticFil_LP);

@@ -89,7 +89,7 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
                 SalesLine_LT.Delete(true);
 
             if (SalesLine_LT."No." <> '') and OpenMatrix_G then begin
-                Commit();
+                Commit(); // preserve sales line before opening matrix
                 if SlsLineMatrix_LP.SetSalesLine(SalesLine_LT, false, true) then
                     SlsLineMatrix_LP.RunModal();
             end;
@@ -133,7 +133,7 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
             OnAfterInsertedSalesLine(SalesLine_LT, SalesHeader_PT, Barcode_P, ItemNo_L, VariantCode_L, ReturnReason_P);
 
             if OpenMatrix_G then begin
-                Commit();
+                Commit(); // preserve sales line before opening matrix
                 if SlsLineMatrix_LP.SetSalesLine(SalesLine_LT, false, true) then
                     SlsLineMatrix_LP.RunModal();
             end;

@@ -22,6 +22,7 @@ table 5079235 "BET FN Rounded Prices Header"
         {
             Caption = 'Code';
             ToolTip = 'Specifies the Code.';
+            NotBlank = true;
             trigger OnValidate()
             begin
                 if Code = '' then
@@ -36,7 +37,7 @@ table 5079235 "BET FN Rounded Prices Header"
             Caption = 'Description';
             ToolTip = 'Specifies the Description.';
         }
-        field(3; Date; Date)
+        field(3; "Date"; Date)
         {
             Caption = 'Date';
             ToolTip = 'Specifies the Date.';

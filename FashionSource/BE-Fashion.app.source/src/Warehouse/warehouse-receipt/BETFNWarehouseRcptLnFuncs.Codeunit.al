@@ -522,7 +522,7 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
                 if Item_LT.Next() = 0 then
                     WhsReceiptLine_PT.Validate("Item No.", Item_LT."No.")
                 else begin
-                    Commit();
+                    Commit(); // persist the current changes before opening the page
                     if Page.RunModal(Page::"BET FN Fashion Items By Vendor", Item_LT) = Action::LookupOK then
                         WhsReceiptLine_PT.Validate("Item No.", Item_LT."No.");
                 end;

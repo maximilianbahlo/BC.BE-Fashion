@@ -324,8 +324,7 @@ page 5594109 "BET FN Scan Pull B. and Rest."
         BETFNScanCheckMgt: Codeunit "BET FN Scan Check Mgt";
     begin
         BETFNPullBackMgt.CreateTransferOrderToPullBackOrRestackingDocument(SourceDocumentType_G, CopyStr(SourceDocumentNo_G, 1, 20), FromLocation_GT.Code, ToLocation_GT.Code, TransferHeader, false);
-        Commit();
-
+        Commit(); // persist the created transfer order before creating the scan document
         if TransferHeader."No." <> '' then
             BETFNScanCheckMgt.CreateScanDocument(TransferHeader, true);
 
@@ -341,8 +340,7 @@ page 5594109 "BET FN Scan Pull B. and Rest."
         BETFNScanCheckMgt: Codeunit "BET FN Scan Check Mgt";
     begin
         BETFNPullBackMgt.CreatePurchaseReturnOrderToPullBackOrRestackingDocument(SourceDocumentType_G, CopyStr(SourceDocumentNo_G, 1, 20), FromLocation_GT.Code, ToLocation_GT.Code, PurchaseHeader, true);
-        Commit();
-
+        Commit(); // persist the created purchase return order before opening or scanning it
         if PurchaseHeader."No." <> '' then begin
             FashionSetup.Get();
             if FashionSetup."Skip Ret. Order for Vendor PB" then

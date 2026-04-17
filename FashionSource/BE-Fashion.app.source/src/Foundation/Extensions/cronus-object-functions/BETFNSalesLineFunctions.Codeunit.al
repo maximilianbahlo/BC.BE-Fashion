@@ -537,7 +537,7 @@ codeunit 5079401 "BET FN Sales Line Functions"
         SalesLine_PT.TestField(Type, SalesLine_PT.Type::Item);
         SalesLine_PT.TestField("No.");
         MatrixLine_LT.CreateLines(SalesLine_PT, true);
-        Commit();
+        Commit(); // persist the created changes before opening the page
         SalesLineMatrix_LP.DefPrefacing(SalesLine_PT, true);
         SalesLineMatrix_LP.RunModal();
         Clear(SalesLineMatrix_LP);
@@ -1119,6 +1119,7 @@ codeunit 5079401 "BET FN Sales Line Functions"
     /// SkipUpdateDates.
     /// </summary>
     /// <param name="IsHandled_P">VAR Boolean.</param>
+    [Obsolete('#48403. Pending removal - No longer needed (29.5)', '27.5')]
     procedure SkipUpdateDates(var IsHandled_P: Boolean)
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";

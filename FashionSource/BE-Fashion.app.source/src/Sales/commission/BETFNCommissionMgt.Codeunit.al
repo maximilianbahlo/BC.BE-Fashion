@@ -459,8 +459,7 @@ codeunit 5079326 "BET FN Commission Mgt"
             if CommissionCalculationLine_LT.IsEmpty() then
                 CommissionCalculationHeader_LT.Delete(true);
 
-            Commit();
-
+            Commit(); // persist the current changes before processing the next record
         until Agent_PT.Next() = 0;
     end;
 

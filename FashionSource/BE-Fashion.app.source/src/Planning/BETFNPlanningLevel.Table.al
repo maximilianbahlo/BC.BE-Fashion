@@ -20,6 +20,7 @@ table 5138641 "BET FN Planning Level"
         {
             Caption = 'Index Code';
             ToolTip = 'Specifies the Index Code.';
+            NotBlank = true;
         }
         field(2; "Index Description"; Text[30])
         {

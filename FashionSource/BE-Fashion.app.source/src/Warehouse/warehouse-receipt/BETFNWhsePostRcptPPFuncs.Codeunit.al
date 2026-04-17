@@ -59,7 +59,7 @@ codeunit 5138668 "BET FN WhsePostRcpt PP Funcs"
         WhsePostReceiptFN_LC.Run(WarehouseReceiptLine_PT);
         WhsePostReceiptFN_LC.GetResultMessage();
 
-        Commit();
+        Commit(); // persist the posted changes before printing the document
 
         PostedWhseRcptHeader_LT.SetRange("Whse. Receipt No.", WarehouseReceiptLine_PT."No.");
         PostedWhseRcptHeader_LT.SetRange("Location Code", WarehouseReceiptLine_PT."Location Code");

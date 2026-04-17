@@ -368,10 +368,13 @@ codeunit 5407826 "BET FN T37SalesLineEH"
     [EventSubscriber(ObjectType::Table, Database::"Sales Line", OnBeforeUpdateDates, '', false, false)]
     local procedure OnBeforeUpdateDates_FN(var SalesLine: Record "Sales Line"; var IsHandled: Boolean)
     var
-        SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
+        FashionSetup_LT: Record "BET FN Fashion Setup";
+        BETFNHelpersSetup_LC: Codeunit "BET FN Helpers - Setup";
     begin
         // [cronus-object-functions] Skip date updates in sales order.
-        SalesLineFunctions_LC.SkipUpdateDates(IsHandled);
+        BETFNHelpersSetup_LC.GetFashionSetup(FashionSetup_LT);
+        if not FashionSetup_LT."Use Calendar for Sale" then
+            IsHandled := true;
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Line", OnBeforeCheckItemAvailable, '', false, false)]

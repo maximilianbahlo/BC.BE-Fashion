@@ -286,7 +286,7 @@ page 5407530 "BET FN Get Purchase Ret Shpts"
                         Rec.Insert();
                     end;
             until ReturnShipmentHeader_LT.Next() = 0;
-            Commit();
+            Commit(); // persist the collected return shipments before creating credit memo lines
         end;
     end;
 

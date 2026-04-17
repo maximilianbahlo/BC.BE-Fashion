@@ -18,6 +18,7 @@ table 5407593 "BET FN Quality Check Type"
         {
             Caption = 'Code';
             ToolTip = 'Specifies the Code.';
+            NotBlank = true;
         }
         field(2; Description; Text[50])
         {

@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [fn-core]
 /// Modules: 
 /// </summary>
@@ -31,7 +31,7 @@ report 5079339 "BET FN Invt Adjmt Per Item"
                 AdjustCostItemEntries_LR.InitializeRequest("No.", '');
                 AdjustCostItemEntries_LR.UseRequestPage(false);
                 AdjustCostItemEntries_LR.RunModal();
-                Commit();
+                Commit(); // persist the item cost adjustment before processing the next item
             end;
 
             trigger OnPostDataItem()

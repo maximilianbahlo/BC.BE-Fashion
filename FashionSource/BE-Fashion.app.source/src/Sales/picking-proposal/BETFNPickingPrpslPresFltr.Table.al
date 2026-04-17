@@ -17,6 +17,7 @@ table 5232726 "BET FN Picking Prpsl Pres Fltr"
         {
             Caption = 'Picking Proposal No.';
             TableRelation = "BET FN Picking Proposal Header"."No.";
+            NotBlank = true;
         }
         field(100; "Item No."; Code[20])
         {

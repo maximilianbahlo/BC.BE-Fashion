@@ -20,6 +20,7 @@ table 5232603 "BET FN Advanced Text Mgt Cat"
         {
             Caption = 'Code';
             ToolTip = 'Specifies the Code.';
+            NotBlank = true;
         }
         field(2; Description; Text[50])
         {

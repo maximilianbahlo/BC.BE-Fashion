@@ -20,6 +20,7 @@ table 5079241 "BET FN Price Classification"
         {
             Caption = 'Code';
             ToolTip = 'Specifies the Code.';
+            NotBlank = true;
         }
         field(5; Description; Text[30])
         {

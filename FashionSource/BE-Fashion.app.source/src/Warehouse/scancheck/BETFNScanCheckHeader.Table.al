@@ -20,6 +20,7 @@ table 5407678 "BET FN Scan Check Header"
         {
             Caption = 'Document No.';
             ToolTip = 'Specifies the value of the Document No. field.';
+            NotBlank = true;
         }
         field(10; "Source Type"; Integer)
         {

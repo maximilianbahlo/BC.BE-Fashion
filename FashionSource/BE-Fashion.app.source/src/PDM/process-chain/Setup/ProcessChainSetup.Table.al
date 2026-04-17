@@ -14,6 +14,7 @@ table 5138723 "Process Chain Setup"
         {
             Caption = 'Key';
             ToolTip = 'Key';
+            NotBlank = true;
         }
         field(10; "Process Chain Document Nos"; Code[20])
         {

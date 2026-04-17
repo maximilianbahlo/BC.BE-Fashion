@@ -17,6 +17,7 @@ table 5407592 "BET FN Quality Check Setup"
         field(1; "Primary Key"; Code[10])
         {
             Caption = 'Primary Key';
+            NotBlank = true;
         }
         field(2; "Quality Check Document Nos."; Code[20])
         {

@@ -19,6 +19,7 @@ table 5232654 "BET FN Zone Group"
         {
             Caption = 'Code';
             ToolTip = 'Specifies the Code.';
+            NotBlank = true;
         }
         field(2; Description; Text[50])
         {

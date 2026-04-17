@@ -52,7 +52,7 @@ codeunit 5407717 "BET FN Register Frt Doc Mgt"
 
         FreightDocumentHeaderArchive_LT.Get(FreightDocumentHeader_PT."Posted No.");
         if Print_P then begin
-            Commit();
+            Commit(); // persist the posted changes before printing the document
             FreightDocumentHeaderArchive_LT.SetRecFilter();
             PrintDocument(FreightDocumentHeaderArchive_LT);
         end;
@@ -272,8 +272,7 @@ codeunit 5407717 "BET FN Register Frt Doc Mgt"
         if FreightDocumentLineArchive_PT.GetFilters() = '' then
             Error(WrongFunctionCallErr);
 
-        Commit();
-
+        Commit(); // persist the freight document state before starting warehouse shipment posting
         if BETFNFeatureKeyMgt.IsCronusWhseShipmentPostingEnabled() then begin
             // Cronus Warehouse Shipment Posting
             WhsePostShipment.SetSuppressCommit(true);
@@ -322,7 +321,7 @@ codeunit 5407717 "BET FN Register Frt Doc Mgt"
             end;
         end;
 
-        Commit();
+        Commit(); // persist the posted changes before printing the document
     end;
 
     [IntegrationEvent(false, false)]

@@ -38,7 +38,7 @@ codeunit 5079391 "BET FN Post Consumptions NAS"
                     BETFNPostConsumptions2."Error Text" := CopyStr(GetLastErrorText(), 1, 250);
                     BETFNPostConsumptions2.Modify();
                 end;
-                Commit();
+                Commit(); // persist the current changes before processing the next record
             until BETFNPostConsumptions.Next() = 0;
     end;
 

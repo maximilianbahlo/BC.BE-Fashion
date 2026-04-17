@@ -202,7 +202,7 @@
             PurchaseHeader.Get(TempPurchaseHeader."Document Type", TempPurchaseHeader."No.");   // must exist
 
             BETFNPurchasePostingFuncs.CallPurchPostWithSupressedCommit(PurchaseHeader);
-            Commit();
+            Commit();  // commit after each document to isolate posting transactions
         until TempPurchaseHeader.Next() = 0;
     end;
 

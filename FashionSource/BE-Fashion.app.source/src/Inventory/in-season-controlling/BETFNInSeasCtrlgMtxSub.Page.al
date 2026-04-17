@@ -423,7 +423,7 @@ page 5407583 "BET FN In Seas Ctrlg Mtx Sub"
 
     local procedure IgnoreItemOnPush()
     begin
-        Rec.Validate("Ignore Item", not Rec."Ignore Item");
+        Rec."Ignore Item" := not Rec."Ignore Item";
         Rec.Modify();
     end;
 

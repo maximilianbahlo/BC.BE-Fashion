@@ -498,7 +498,7 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
         //3. Pakettyp
         if StrLen(Input_G) <= MaxStrLen(ShippingUnit_LT.Code) then
             if ShippingUnit_LT.Get(CopyStr(Input_G, 1, MaxStrLen(ShippingUnit_LT.Code))) then     // Pakettyp
-                                                     //Behälter muss als 1. gescannt werden
+                                                                                                  //Behälter muss als 1. gescannt werden
                 if CheckStep(2, Input_G) then begin
 
                     ShippingUnit_GT := ShippingUnit_LT;
@@ -530,8 +530,7 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
                         ClearValues(2);
                         exit;
                     end;
-                    Commit();
-
+                    Commit(); // persist the repack changes before printing the package documents
                     case Customer_GT."BET FN Package List" of
                         Customer_GT."BET FN Package List"::Label:                              // auf Etikett
                             begin

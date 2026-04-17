@@ -15,6 +15,7 @@ table 5079234 "BET FN Store Mgt Cue"
         field(1; "Primary Key"; Code[10])
         {
             Caption = 'Primary Key';
+            NotBlank = true;
         }
         field(10; "Date Filter"; Date)
         {

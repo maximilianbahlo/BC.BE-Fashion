@@ -485,27 +485,27 @@ codeunit 5138651 "BET FN Calculation Mgt"
                     case i of
                         1:
                             if CalculationHeader_PT."Compare Code 1" <> '' then begin
-                                Vend_LT.Get(CalculationHeader_PT."Compare Code 1");
+                                Vend_LT.Get(CopyStr(CalculationHeader_PT."Compare Code 1", 1, MaxStrLen(Vend_LT."No.")));
                                 VendNo_L := Vend_LT."No.";
                             end;
                         2:
                             if CalculationHeader_PT."Compare Code 2" <> '' then begin
-                                Vend_LT.Get(CalculationHeader_PT."Compare Code 2");
+                                Vend_LT.Get(CopyStr(CalculationHeader_PT."Compare Code 2", 1, MaxStrLen(Vend_LT."No.")));
                                 VendNo_L := Vend_LT."No.";
                             end;
                         3:
                             if CalculationHeader_PT."Compare Code 3" <> '' then begin
-                                Vend_LT.Get(CalculationHeader_PT."Compare Code 3");
+                                Vend_LT.Get(CopyStr(CalculationHeader_PT."Compare Code 3", 1, MaxStrLen(Vend_LT."No.")));
                                 VendNo_L := Vend_LT."No.";
                             end;
                         4:
                             if CalculationHeader_PT."Compare Code 4" <> '' then begin
-                                Vend_LT.Get(CalculationHeader_PT."Compare Code 4");
+                                Vend_LT.Get(CopyStr(CalculationHeader_PT."Compare Code 4", 1, MaxStrLen(Vend_LT."No.")));
                                 VendNo_L := Vend_LT."No.";
                             end;
                         5:
                             if CalculationHeader_PT."Compare Code 5" <> '' then begin
-                                Vend_LT.Get(CalculationHeader_PT."Compare Code 5");
+                                Vend_LT.Get(CopyStr(CalculationHeader_PT."Compare Code 5", 1, MaxStrLen(Vend_LT."No.")));
                                 VendNo_L := Vend_LT."No.";
                             end;
                     end;

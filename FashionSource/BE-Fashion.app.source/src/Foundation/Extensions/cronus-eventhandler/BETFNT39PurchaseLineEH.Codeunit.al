@@ -447,10 +447,8 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
         if FNPurchaseLineFlags.GetSupressQuantityValidationCheck() then begin
             StatusCheckSuspended := true;
             IsHandled := true;
-        end else begin
+        end else
             StatusCheckSuspended := false;
-            IsHandled := false;
-        end;
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnUpdateUnitCostOnAfterCalcStandardUnitCostLCY, '', false, false)]

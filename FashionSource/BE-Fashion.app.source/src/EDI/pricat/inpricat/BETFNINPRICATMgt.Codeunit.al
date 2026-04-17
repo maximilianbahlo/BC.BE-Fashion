@@ -280,7 +280,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                 BETFNDialogMgt.CloseDialog();
         end else begin
             BETFNEDIMgt.FinishEventJournalEntry(BETFNEDIEventJournal, FileName_P, true, CouldNotBeOpenedErr, "BET FN EDI Ev. Jnl. Doc. Type"::"IN PRICAT");
-            Commit();
+            Commit(); // persist the event journal result before archiving the source file
             exit;
         end;
 

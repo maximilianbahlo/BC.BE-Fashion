@@ -16,6 +16,7 @@ table 5079400 "BET FN Print Container Setup"
         field(1; "Primary Key"; Code[10])
         {
             Caption = 'Primary Key';
+            NotBlank = true;
         }
         field(14; "Sales Order Item No. Compr."; Boolean)
         {

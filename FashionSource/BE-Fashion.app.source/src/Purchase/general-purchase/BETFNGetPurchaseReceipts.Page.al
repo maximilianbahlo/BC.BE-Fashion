@@ -301,7 +301,7 @@ page 5232564 "BET FN Get Purchase Receipts"
                         TempPurchRcptHeader_GTT.Insert();
                     end;
             until PurchRcptHeader_LT.Next() = 0;
-            Commit();
+            Commit(); // persist the collected receipt headers before creating invoice lines
         end;
     end;
 

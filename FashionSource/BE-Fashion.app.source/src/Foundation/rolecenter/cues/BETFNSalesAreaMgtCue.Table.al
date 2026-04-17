@@ -16,6 +16,7 @@ table 5232731 "BET FN Sales Area Mgt Cue"
         field(1; "Primary Key"; Code[10])
         {
             Caption = 'Primary Key';
+            NotBlank = true;
         }
         field(11; "Location Filter"; Code[10])
         {

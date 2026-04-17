@@ -67,7 +67,7 @@ codeunit 5079286 "BET FN License Check Mgt"
         if EnvironmentInfo.IsSandbox() then // auskommentiert für dev
             exit(false);
 
-        Commit();
+        Commit(); // ensure clean transaction before licensing check
 
         exit(true);
     end;
@@ -197,7 +197,7 @@ codeunit 5079286 "BET FN License Check Mgt"
         end;
 
         ClickEvaluationNotification();
-        Commit();
+        Commit(); // commit after evaluation notification click
 
         DisableEvaluationNotification();
 

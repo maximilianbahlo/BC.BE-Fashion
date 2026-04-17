@@ -18,6 +18,7 @@ table 5079360 "BET FN Fashion Dimension 4"
         {
             Caption = 'Code';
             ToolTip = 'Specifies the Code.';
+            NotBlank = true;
         }
         field(2; Description; Text[50])
         {

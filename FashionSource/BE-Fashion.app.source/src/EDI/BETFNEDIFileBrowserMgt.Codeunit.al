@@ -217,7 +217,7 @@
         BETFNEDIImportMessage.SetInEdiSourceType(MessageType);
         BETFNEDIImportMessage.SetFileName(FullFileName);
         BETFNEDIImportMessage.SetHideDialog(HideDialog);
-        Commit();
+        Commit(); // ensure clean transaction before EDI import
         if not BETFNEDIImportMessage.Run() then begin
 
             ErrorText := StrSubstNo(ErrorDuringImportTxt, GetLastErrorText());

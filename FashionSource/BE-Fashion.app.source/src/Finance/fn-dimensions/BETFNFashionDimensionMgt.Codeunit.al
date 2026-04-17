@@ -1,4 +1,4 @@
-﻿codeunit 5079484 "BET FN Fashion Dimension Mgt."
+codeunit 5079484 "BET FN Fashion Dimension Mgt."
 {
     Access = Public;
     Permissions = tabledata "BET FN Fashion Default Dim" = rd,
@@ -45,55 +45,55 @@
         // Check if the fashion dimension is not multiple assigned in the fashion setup
         if BETFNFashionSetup.FDim1 <> '' then begin
             TempBETFNFashionDimensions.Code := BETFNFashionSetup.FDim1;
-            TempBETFNFashionDimensions.Insert(true);
+            TempBETFNFashionDimensions.Insert();
         end;
         if BETFNFashionSetup.FDim2 <> '' then begin
             if TempBETFNFashionDimensions.Get(BETFNFashionSetup.FDim2) then
                 Error(LabelErr, BETFNFashionSetup.FDim2);
             TempBETFNFashionDimensions.Code := BETFNFashionSetup.FDim2;
-            TempBETFNFashionDimensions.Insert(true);
+            TempBETFNFashionDimensions.Insert();
         end;
         if BETFNFashionSetup.FDim3 <> '' then begin
             if TempBETFNFashionDimensions.Get(BETFNFashionSetup.FDim3) then
                 Error(LabelErr, BETFNFashionSetup.FDim3);
             TempBETFNFashionDimensions.Code := BETFNFashionSetup.FDim3;
-            TempBETFNFashionDimensions.Insert(true);
+            TempBETFNFashionDimensions.Insert();
         end;
         if BETFNFashionSetup.FDim4 <> '' then begin
             if TempBETFNFashionDimensions.Get(BETFNFashionSetup.FDim4) then
                 Error(LabelErr, BETFNFashionSetup.FDim4);
             TempBETFNFashionDimensions.Code := BETFNFashionSetup.FDim4;
-            TempBETFNFashionDimensions.Insert(true);
+            TempBETFNFashionDimensions.Insert();
         end;
         if BETFNFashionSetup.FDim5 <> '' then begin
             if TempBETFNFashionDimensions.Get(BETFNFashionSetup.FDim5) then
                 Error(LabelErr, BETFNFashionSetup.FDim5);
             TempBETFNFashionDimensions.Code := BETFNFashionSetup.FDim5;
-            TempBETFNFashionDimensions.Insert(true);
+            TempBETFNFashionDimensions.Insert();
         end;
         if BETFNFashionSetup.FDim6 <> '' then begin
             if TempBETFNFashionDimensions.Get(BETFNFashionSetup.FDim6) then
                 Error(LabelErr, BETFNFashionSetup.FDim6);
             TempBETFNFashionDimensions.Code := BETFNFashionSetup.FDim6;
-            TempBETFNFashionDimensions.Insert(true);
+            TempBETFNFashionDimensions.Insert();
         end;
         if BETFNFashionSetup.FDim7 <> '' then begin
             if TempBETFNFashionDimensions.Get(BETFNFashionSetup.FDim7) then
                 Error(LabelErr, BETFNFashionSetup.FDim7);
             TempBETFNFashionDimensions.Code := BETFNFashionSetup.FDim7;
-            TempBETFNFashionDimensions.Insert(true);
+            TempBETFNFashionDimensions.Insert();
         end;
         if BETFNFashionSetup.FDim8 <> '' then begin
             if TempBETFNFashionDimensions.Get(BETFNFashionSetup.FDim8) then
                 Error(LabelErr, BETFNFashionSetup.FDim8);
             TempBETFNFashionDimensions.Code := BETFNFashionSetup.FDim8;
-            TempBETFNFashionDimensions.Insert(true);
+            TempBETFNFashionDimensions.Insert();
         end;
         if BETFNFashionSetup.FDim9 <> '' then begin
             if TempBETFNFashionDimensions.Get(BETFNFashionSetup.FDim9) then
                 Error(LabelErr, BETFNFashionSetup.FDim9);
             TempBETFNFashionDimensions.Code := BETFNFashionSetup.FDim9;
-            TempBETFNFashionDimensions.Insert(true);
+            TempBETFNFashionDimensions.Insert();
         end;
         if BETFNFashionSetup.FDim10 <> '' then
             if TempBETFNFashionDimensions.Get(BETFNFashionSetup.FDim10) then

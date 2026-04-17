@@ -19,6 +19,7 @@ table 5079496 "BET FN IN INVOIC Hdr Ext Arch"
             Caption = 'No.';
             Editable = false;
             TableRelation = "BET FN IN INVOIC Header Arch"."No.";
+            NotBlank = true;
         }
         field(2501; "Record Key 2_2"; Text[6])
         {

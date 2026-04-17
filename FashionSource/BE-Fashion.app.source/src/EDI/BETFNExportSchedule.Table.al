@@ -19,6 +19,7 @@ table 5407708 "BET FN Export Schedule"
         {
             Caption = 'Code';
             ToolTip = 'Specifies the Code.';
+            NotBlank = true;
         }
         field(3; Description; Text[50])
         {

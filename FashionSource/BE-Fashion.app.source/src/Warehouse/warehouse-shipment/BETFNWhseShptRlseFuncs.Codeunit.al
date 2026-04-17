@@ -255,7 +255,7 @@ codeunit 5138677 "BET FN Whse Shpt Rlse Funcs"
             Clear(WhseShipmentRelease_LC);
             WhseShipmentRelease_LC.SetSuppressCommit(true);
             WhseShipmentRelease_LC.Reopen(WarehouseShipmentHeader_PT);
-            Commit();
+            Commit(); // persist the current changes before processing the next record
         until WarehouseShipmentHeader_PT.Next() = 0;
         DialogMgt_LC.CloseDialog();
     end;

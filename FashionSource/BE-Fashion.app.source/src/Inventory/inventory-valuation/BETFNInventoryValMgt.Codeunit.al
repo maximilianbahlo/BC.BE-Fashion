@@ -608,8 +608,7 @@ codeunit 5594080 "BET FN Inventory Val. Mgt."
             TempItemJnlLine_LTT.Insert();
         end;
 
-        Commit();
-
+        Commit(); // persist the prepared journal batch before generating valuation journal lines
         RevaluationBySKU_L := InventorySetup_LT."Average Cost Calc. Type" = InventorySetup_LT."Average Cost Calc. Type"::"Item & Location & Variant";
 
         if InventoryValuationLine_LT.Find('-') then begin
@@ -694,7 +693,7 @@ codeunit 5594080 "BET FN Inventory Val. Mgt."
                 InventoryValuation_LT."Posted by Date" := WorkDate();
                 InventoryValuation_LT.Modify();
 
-                Commit();
+                Commit(); // persist the posted revaluation status before updating valuation lines
                 UpdateValuationLines(InventoryValuation_LT);
             end;
         end;

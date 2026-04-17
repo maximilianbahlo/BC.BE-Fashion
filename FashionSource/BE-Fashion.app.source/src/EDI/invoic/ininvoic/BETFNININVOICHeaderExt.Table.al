@@ -20,6 +20,7 @@ table 5079495 "BET FN IN INVOIC Header Ext"
             Caption = 'No.';
             Editable = false;
             TableRelation = "BET FN IN INVOIC Header"."No.";
+            NotBlank = true;
         }
         field(2501; "Record Key 2_2"; Text[6])
         {

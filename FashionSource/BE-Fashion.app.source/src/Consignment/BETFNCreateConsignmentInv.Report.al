@@ -363,7 +363,7 @@ report 5079335 "BET FN Create Consignment Inv"
                 TempReservEntry_GT."Source Ref. No." := ToPurchInvLine_GT_PT."Line No.";
                 TempReservEntry_GT."Reservation Status" := TempReservEntry_GT."Reservation Status"::Prospect;
                 TempReservEntry_GT."Quantity Invoiced (Base)" := 0;
-                TempReservEntry_GT.Validate("Quantity (Base)", QtyBase_L);
+                TempReservEntry_GT."Quantity (Base)" := QtyBase_L;
                 TempReservEntry_GT.Positive := (TempReservEntry_GT."Quantity (Base)" > 0);
                 TempReservEntry_GT."BET FN Size Run" := SalesEntryLine_PT."BET FN Size Run";
                 TempReservEntry_GT."BET FN Size" := SalesEntryLine_PT."BET FN Size";
@@ -374,7 +374,7 @@ report 5079335 "BET FN Create Consignment Inv"
                 TrackingLinesExists_G := true;
             end else begin
                 TempReservEntry_GT."Quantity Invoiced (Base)" := 0;
-                TempReservEntry_GT.Validate("Quantity (Base)", TempReservEntry_GT."Quantity (Base)" + QtyBase_L);
+                TempReservEntry_GT."Quantity (Base)" := TempReservEntry_GT."Quantity (Base)" + QtyBase_L;
                 if (TempReservEntry_GT."Quantity (Base)" <= 0) then
                     TempReservEntry_GT.Delete()
                 else

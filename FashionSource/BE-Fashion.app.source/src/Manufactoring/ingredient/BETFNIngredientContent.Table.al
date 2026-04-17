@@ -19,6 +19,7 @@ table 5138712 "BET FN Ingredient Content"
         {
             Caption = 'Code';
             ToolTip = 'Specifies the Code.';
+            NotBlank = true;
         }
         field(2; Description; Text[250])
         {

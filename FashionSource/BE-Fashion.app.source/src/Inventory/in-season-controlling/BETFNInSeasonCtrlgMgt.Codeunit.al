@@ -927,7 +927,7 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
             GrossSalesPriceReduction_LT."From In-Season Controlling" := true;
             GrossSalesPriceReduction_LT."Customer Price Group" := CopyStr(ControllingMatrix_PT.GetFilter("Price Group Filter"), 1, MaxStrLen(GrossSalesPriceReduction_LT."Customer Price Group"));
             GrossSalesPriceReduction_LT.Insert(true);
-            Commit();
+            Commit(); // persist the created reduction header before creating its lines
         end;
 
         GrossSalesPriceReduction_LT.Find();

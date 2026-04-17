@@ -48,11 +48,9 @@ codeunit 5232646 "BET FN T5767WarehouseActivLnEH"
 
     [EventSubscriber(ObjectType::Table, Database::"Warehouse Activity Line", OnBeforeShowDeletedMessage, '', false, false)]
     local procedure OnBeforeShowDeletedMessage_FN(var WarehouseActivityLine: Record "Warehouse Activity Line"; var IsHandled: Boolean)
-    var
-        WhseActivLineFunctions_LC: Codeunit "BET FN Whse Activity Ln Funcs";
     begin
-        // [cronus-object-functions] Hide Message when Warehouse Activity Line has been deleted.
-        WhseActivLineFunctions_LC.HideMessage(IsHandled);
+        // [cronus-object-functions] Hide Message when Warehouse Activity Line has been obsoleted.
+        IsHandled := true;
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Warehouse Activity Line", OnAfterTransferFromPickWkshLine, '', false, false)]

@@ -134,7 +134,10 @@ codeunit 5138713 "BET FN Crt Prod Ord Lns Func"
                         TempSalesPlanningLine.Init();
                         TempSalesPlanningLine."Sales Order No." := SalesLine."Document No.";
                         TempSalesPlanningLine."Sales Order Line No." := SalesLine."Line No.";
+                        // Validate required to apply Sales Planning Line item initialization logic (e.g., planning-related derived fields).
+#pragma warning disable PC0027
                         TempSalesPlanningLine.Validate("Item No.", SalesLine."No.");
+#pragma warning restore PC0027
                         OnCopyFromSalesOrderOnBeforeSalesPlanLineInsert(SalesLine, TempSalesPlanningLine);
                         TempSalesPlanningLine.Insert();
                     end;

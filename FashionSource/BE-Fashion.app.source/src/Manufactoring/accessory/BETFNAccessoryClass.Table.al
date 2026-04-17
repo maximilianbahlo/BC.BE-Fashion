@@ -18,6 +18,7 @@ table 5138702 "BET FN Accessory Class"
         {
             Caption = 'Code';
             ToolTip = 'Specifies the Code.';
+            NotBlank = true;
         }
         field(2; Description; Text[30])
         {

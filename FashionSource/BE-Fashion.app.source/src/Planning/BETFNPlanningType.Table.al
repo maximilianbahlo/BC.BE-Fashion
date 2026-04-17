@@ -19,6 +19,7 @@ table 5138648 "BET FN Planning Type"
         {
             Caption = 'Code';
             ToolTip = 'Specifies the Code.';
+            NotBlank = true;
         }
         field(2; Description; Text[50])
         {

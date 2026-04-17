@@ -17,6 +17,7 @@ table 5079341 "BET FN Fashion Ansis View Txt"
         field(2; "Item Analysis View Code"; Code[40])
         {
             Caption = 'Item Analysis View Code';
+            NotBlank = true;
 
             trigger OnValidate()
             begin

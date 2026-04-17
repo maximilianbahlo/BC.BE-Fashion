@@ -33,7 +33,7 @@ codeunit 5079303 "BET FN Del Rec Item Requests"
                 if deleteDocument then begin
                     BETFNItemRequestMgt.ArchiveItemRequestDocument(BETFNItemRequestHeader);
                     BETFNItemRequestHeader.Delete(true);
-                    Commit();
+                    Commit(); // persist the archive and delete before processing the next request document
                 end
             until BETFNItemRequestHeader.Next() = 0;
     end;

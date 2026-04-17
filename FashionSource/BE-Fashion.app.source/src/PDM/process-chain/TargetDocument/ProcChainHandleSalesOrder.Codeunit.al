@@ -1,4 +1,4 @@
-namespace BeTerna.PDM.ProcessChain.TargetDocument;
+﻿namespace BeTerna.PDM.ProcessChain.TargetDocument;
 using BeTerna.PDM.ProcessChain.Document;
 using Microsoft.Inventory.Item;
 using Microsoft.Purchases.Document;
@@ -58,7 +58,7 @@ codeunit 5232604 "Proc Chain Handle Sales Order" implements "IProc Chain Handle 
         end;
 
         if OpenTrgDoc then begin
-            Commit();
+            Commit(); // persist the created target document before opening it
             OpenTargetDocument(ProcessChainLn);
         end;
     end;

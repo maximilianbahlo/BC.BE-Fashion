@@ -48,7 +48,7 @@ codeunit 5138680 "BET FN Sales Posting Print FN"
             GetReport(SalesHeader);
         end;
 
-        Commit();
+        Commit(); // persist the posted changes before printing the document
     end;
 
     procedure GetReport(var SalesHeader: Record "Sales Header")
@@ -136,8 +136,7 @@ codeunit 5138680 "BET FN Sales Posting Print FN"
     var
         ReturnRcptHeader: Record "Return Receipt Header";
     begin
-        Commit();
-
+        Commit(); // persist the posting before reading the posted return receipt for printing
         ReturnRcptHeader."No." := SalesHeader."Last Return Receipt No.";
         if ReturnRcptHeader.Find() then;
         ReturnRcptHeader.SetRecFilter();
@@ -152,7 +151,7 @@ codeunit 5138680 "BET FN Sales Posting Print FN"
     var
         SalesInvHeader: Record "Sales Invoice Header";
     begin
-        Commit();
+        Commit(); // persist the posting before reading the posted sales invoice for printing
         if SalesHeader."Last Posting No." = '' then
             SalesInvHeader."No." := SalesHeader."No."
         else
@@ -170,7 +169,7 @@ codeunit 5138680 "BET FN Sales Posting Print FN"
     var
         SalesShptHeader: Record "Sales Shipment Header";
     begin
-        Commit();
+        Commit(); // persist the posting before reading the posted sales shipment for printing
         SalesShptHeader."No." := SalesHeader."Last Shipping No.";
         if SalesShptHeader.Find() then;
         SalesShptHeader.SetRecFilter();
@@ -185,7 +184,7 @@ codeunit 5138680 "BET FN Sales Posting Print FN"
     var
         SalesCrMemoHeader: Record "Sales Cr.Memo Header";
     begin
-        Commit();
+        Commit(); // persist the posting before reading the posted sales credit memo for printing
         if SalesHeader."Last Posting No." = '' then
             SalesCrMemoHeader."No." := SalesHeader."No."
         else

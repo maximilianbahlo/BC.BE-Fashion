@@ -455,7 +455,7 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
 
         if IncludeHeader then
             if not ToTransferLine_LT.IsEmpty() then begin
-                Commit();
+                Commit(); // persist the transfer document changes before prompting for posted shipment selection
                 if not
                    ConfirmManagement.GetResponse(StrSubstNo(SelectPostedShipmentQst, ToTransferHeader_PT."No."), true)
                 then

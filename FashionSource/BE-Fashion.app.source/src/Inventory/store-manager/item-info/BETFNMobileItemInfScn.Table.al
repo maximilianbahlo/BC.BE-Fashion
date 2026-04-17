@@ -17,6 +17,7 @@ table 5079301 "BET FN Mobile Item Inf Scn"
         {
             Caption = 'Barcode';
             ToolTip = 'Specifies the Barcode.';
+            NotBlank = true;
         }
     }
 

@@ -21,6 +21,7 @@ table 5079304 "BET FN Mobile Item Info"
         {
             Caption = 'EAN Code';
             ToolTip = 'Specifies the value of the EAN Code field.';
+            NotBlank = true;
         }
         field(3; "Item No."; Code[20])
         {

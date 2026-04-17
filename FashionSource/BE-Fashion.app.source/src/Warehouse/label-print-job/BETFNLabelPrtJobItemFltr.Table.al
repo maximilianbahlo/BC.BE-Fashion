@@ -16,6 +16,7 @@ table 5079323 "BET FN Label Prt Job Item Fltr"
         {
             Caption = 'Item No.';
             TableRelation = Item;
+            NotBlank = true;
         }
         field(2; "Variant Code"; Code[10])
         {

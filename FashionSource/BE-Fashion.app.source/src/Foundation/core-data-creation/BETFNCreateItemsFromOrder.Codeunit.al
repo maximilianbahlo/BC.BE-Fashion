@@ -221,7 +221,7 @@ codeunit 5079300 "BET FN Create Items From Order"
                 SetBETFNPriceListSourceNo(PurchaseLine."Document No.");
                 SetBETFNPriceListSourceID(PurchaseLine.SystemId);
                 CreateItemFromOrderLine(PurchaseLine);
-                Commit();
+                Commit(); // preserve newly created item
             end;
     end;
 

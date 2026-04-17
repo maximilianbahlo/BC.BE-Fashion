@@ -18,6 +18,7 @@ table 5079430 "BET FN Type Of Send Document"
         {
             Caption = 'Code';
             ToolTip = 'Specifies the Code.';
+            NotBlank = true;
         }
         field(2; Description; Text[50])
         {

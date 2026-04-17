@@ -18,9 +18,9 @@ codeunit 5407612 "BET FN Create Item Fr PO Impl" implements ErrorMessageFix
     begin
         if not PurchaseLine.Get(ErrorMessage."Context Record ID") then
             exit;
-        ErrorMessage.Validate(Title, StrSubstNo(PurchLineTestFieldsErr));
+        ErrorMessage.Title := StrSubstNo(PurchLineTestFieldsErr);
         DataTypeManagement.GetRecordRefAndFieldRef(PurchaseLine, ErrorMessage."Field Number", RecRef, FieldRef);
-        ErrorMessage.Validate("Recommended Action Caption", StrSubstNo(PurchLineRequiredActionLbl, FieldRef.Caption()));
+        ErrorMessage."Recommended Action Caption" := StrSubstNo(PurchLineRequiredActionLbl, FieldRef.Caption());
     end;
 
     procedure OnFixError(ErrorMessage: Record "Error Message" temporary): Boolean
@@ -64,8 +64,8 @@ codeunit 5407612 "BET FN Create Item Fr PO Impl" implements ErrorMessageFix
             RecRef.GetTable(VariantRec);
             if RecRef.Number = Database::"Purchase Line" then begin
                 RecRef.SetTable(PurchaseLine);
-                ErrorMessage.Validate("Sub-Context Record ID", PurchaseLine.RecordId);
-                ErrorMessage.Validate("Error Msg. Fix Implementation", Enum::"Error Msg. Fix Implementation"::BETFNCreateItemsFromPurchOrder);
+                ErrorMessage."Sub-Context Record ID" := PurchaseLine.RecordId;
+                ErrorMessage."Error Msg. Fix Implementation" := Enum::"Error Msg. Fix Implementation"::BETFNCreateItemsFromPurchOrder;
 
                 IErrorMessageFix := ErrorMessage."Error Msg. Fix Implementation";
                 IErrorMessageFix.OnSetErrorMessageProps(ErrorMessage);

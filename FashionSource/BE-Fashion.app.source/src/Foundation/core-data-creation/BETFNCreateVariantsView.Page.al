@@ -624,7 +624,7 @@ page 5079369 "BET FN Create Variants View"
                 end;
             until CreateVariants_LT.Next() = 0;
 
-        Commit();
+        Commit(); // preserve all variant changes
         Message(VariantsCreatedDeletedMsg, CreatedVariants_L, DeletedVariants_L);
         exit(true);
     end;

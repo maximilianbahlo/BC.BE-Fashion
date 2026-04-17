@@ -18,6 +18,7 @@ table 5407596 "BET FN Quality Check Criteria"
         {
             Caption = 'Code';
             ToolTip = 'Specifies the Code.';
+            NotBlank = true;
         }
         field(2; Description; Text[50])
         {

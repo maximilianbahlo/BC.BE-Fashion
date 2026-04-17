@@ -190,7 +190,7 @@ page 5138687 "BET FN Model Procedure Card"
                             Rec."Kind of receiver"::Customer:
                                 Rec.CreateCustomerSampleOrder(Rec, QtyType_G, SourceShipDate_G);
                         end;
-                        Commit();
+                        Commit(); // persist the created sample order before opening it
                         Rec.OpenDocument(Rec);
                     end;
                 end;

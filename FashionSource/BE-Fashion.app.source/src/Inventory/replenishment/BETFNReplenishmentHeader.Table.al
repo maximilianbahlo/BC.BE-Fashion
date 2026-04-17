@@ -24,6 +24,7 @@ table 5079396 "BET FN Replenishment Header"
         {
             Caption = 'No.';
             ToolTip = 'Specifies the No.';
+            NotBlank = true;
             trigger OnValidate()
             var
                 FashionSetup_LT: Record "BET FN Fashion Setup";

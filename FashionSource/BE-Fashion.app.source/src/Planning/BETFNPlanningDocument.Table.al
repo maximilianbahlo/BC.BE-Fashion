@@ -28,6 +28,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'No.';
             ToolTip = 'Specifies the No.';
+            NotBlank = true;
             trigger OnValidate()
             var
                 PlanSetup_LT: Record "BET FN Planning Setup";

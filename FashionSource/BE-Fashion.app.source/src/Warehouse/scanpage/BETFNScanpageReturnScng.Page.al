@@ -1352,8 +1352,7 @@ page 5407510 "BET FN Scanpage Return Scng"
                     end;
                     PackageHeader.Validate(Weight, Weight_L);
                     PackageHeader.Modify();
-                    Commit();
-
+                    Commit(); // persist the updated package before printing the package output
                     case Customer_GT."BET FN Package List" of
                         Customer_GT."BET FN Package List"::Label:                              // auf Etikett
                             begin

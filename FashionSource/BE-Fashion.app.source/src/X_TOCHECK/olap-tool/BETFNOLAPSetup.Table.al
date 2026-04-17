@@ -18,6 +18,7 @@ table 5407609 "BET FN OLAP Setup"
         {
             Caption = 'List ID';
             Editable = false;
+            NotBlank = true;
         }
         field(2; Description; Text[30])
         {

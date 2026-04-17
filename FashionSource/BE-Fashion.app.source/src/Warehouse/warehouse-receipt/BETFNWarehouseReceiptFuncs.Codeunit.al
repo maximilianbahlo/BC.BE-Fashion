@@ -153,8 +153,7 @@ codeunit 5138690 "BET FN Warehouse Receipt Funcs"
         Matrix_LT.Reset();
         Matrix_LT.SetRange("Warehouse Receipt No.", WarehouseReceiptLine_PT."No.");
         Matrix_LT.DeleteAll();
-        Commit();
-
+        Commit(); // persist the deletion before opening the page
         Clear(Matrix_LP);
         Matrix_LP.SetRecord(WarehouseReceiptLine_PT);
         Matrix_LP.RunModal();

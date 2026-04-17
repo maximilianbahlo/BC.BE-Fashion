@@ -98,7 +98,7 @@ codeunit 5079311 "BET FN Correction Mgt Item"
                             CorrectionEntryItem2_LT.Modify();
                         end;
                     until CorrectionEntryItem_LT.Next() = 0;
-                Commit();
+                Commit(); // persist the completed correction entries before closing the dialog
             end;
         DialogMgt_LC.CloseQueryDialog();
 

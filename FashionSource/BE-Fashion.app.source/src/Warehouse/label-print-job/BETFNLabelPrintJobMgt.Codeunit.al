@@ -1659,8 +1659,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
                   1, '', '', '', TempSalesLine."Unit Price", TempSalesLine."Unit Price", '');
 
         Release(BETFNLabelPrintJobHeader, true);
-        Commit();
-
+        Commit(); // persist the released print job before creating the notification
         CreateNotification(BETFNLabelPrintJobHeader."No.");
         Page.Run(Page::"BET FN Label Print Job", BETFNLabelPrintJobHeader);
 

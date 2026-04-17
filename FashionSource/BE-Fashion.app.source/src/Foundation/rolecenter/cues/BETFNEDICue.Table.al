@@ -16,6 +16,7 @@ table 5079491 "BET FN EDI Cue"
         field(1; PK; Code[10])
         {
             Caption = 'Primary Key';
+            NotBlank = true;
         }
         field(2; "Date Filter"; Date)
         {

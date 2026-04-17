@@ -312,7 +312,7 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
                         RegistrationNo_L: Code[20];
                     begin
                         if CurrPage.MatrixSub.Page.RegRestacking(Rec."No.", RegistrationNo_L) then begin
-                            Commit();
+                            Commit(); // persist the restacking registration before printing it
                             CurrPage.MatrixSub.Page.PrintRegInventoryMatrix(false, RegistrationNo_L);
                         end;
                     end;
@@ -328,7 +328,7 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
                         RegistrationNo_L: Code[20];
                     begin
                         if CurrPage.MatrixSub.Page.RegRestacking(Rec."No.", RegistrationNo_L) then begin
-                            Commit();
+                            Commit(); // persist the restacking registration before printing and emailing it
                             CurrPage.MatrixSub.Page.PrintRegInventoryMatrix(true, RegistrationNo_L);
                         end;
                     end;

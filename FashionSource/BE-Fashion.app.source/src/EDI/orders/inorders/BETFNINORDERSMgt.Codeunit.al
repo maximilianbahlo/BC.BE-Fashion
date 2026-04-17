@@ -801,8 +801,7 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
 
         DialogMgt_LC.CloseDialog();
 
-        Commit();
-
+        Commit(); // persist the created sales order before releasing it
         if not INORDERSHeader_PT."No Sales Order Relase" then begin
             Clear(ReleaseSalesDocumentFN_LC);
             SalesHeader_LT.Get(SalesHeader_LT."Document Type", SalesHeader_LT."No.");

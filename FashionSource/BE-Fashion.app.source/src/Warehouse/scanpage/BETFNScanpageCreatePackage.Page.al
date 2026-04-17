@@ -71,7 +71,7 @@ page 5407508 "BET FN Scanpage Create Package"
         PackageHeader_GT."No." := LogisticMgt_GC.CreatePackageHeader(WarehouseShipmentHeader_GT, '');
         PackageHeader_GT.Find();
         PackageHeader_GT.SetRecFilter();
-        Commit();
+        Commit(); // persist the posted changes before printing the document
 
         PackageHeader_GT.PrintDefaultLabel(PackageHeader_GT, false);
         WhsShipNo_G := '';

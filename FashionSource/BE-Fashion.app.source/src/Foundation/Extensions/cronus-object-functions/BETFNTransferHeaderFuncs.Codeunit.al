@@ -480,7 +480,7 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
         TransferLine_LT.Modify();
 
         if OpenMatrix_P then begin
-            Commit();
+            Commit(); // persist the current changes before opening the page
             TransferLineMatrix_LP.SetTransferLine(TransferLine_LT);
             TransferLineMatrix_LP.RunModal();
         end;

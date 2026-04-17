@@ -114,15 +114,13 @@
             BETFNHelpersSetup.GetEDISetup(BETFNEDISetup);
 
             if BETFNEDISetup."OUT INVRPT Immediately Export" then begin
-                Commit();
-
+                Commit(); // persist the EDI entry before starting the immediate export
                 ClearLastError();
                 Clear(BETFNOUTINVRPTEDIMsg);
 
                 Result := BETFNOUTINVRPTEDIMsg.Run(BETFNEDIExportHandler);
 
-                Commit();
-
+                Commit(); // finish the immediate export transaction before evaluating the result
                 if not Result then begin
                     ErrorText := GetLastErrorText();
                     exit(false);

@@ -15,6 +15,7 @@ table 5079317 "BET FN Mob Storemanager Setup"
         field(1; "Primary Key"; Code[10])
         {
             Caption = 'Primary Key';
+            NotBlank = true;
         }
         field(2; "Type of Sorting"; Enum "BET FN Type of Sorting")
         {

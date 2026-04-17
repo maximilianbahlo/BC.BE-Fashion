@@ -91,7 +91,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
         CheckAllPickLinesHasAContainerNo(WarehouseActivityHeader_PT, PickingCarriageHeader_PT, false, true); //only Check, ShowError
         //nächste Komm Zeile
         MDEPickWhseMgt_LC.WriteNextItemToPickOnMDEProcessContainer(MDEProcess_PT);
-        Commit();
+        Commit(); // persist the updated MDE process container before continuing
     end;
 
     #region Lookup

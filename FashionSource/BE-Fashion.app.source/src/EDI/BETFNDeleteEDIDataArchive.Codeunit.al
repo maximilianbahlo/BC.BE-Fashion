@@ -62,15 +62,14 @@ codeunit 5079471 "BET FN Delete EDI Data Archive"
 
                 i += 1;
                 if i mod GetCounter() = 0 then
-                    Commit();
+                    Commit(); // periodic commit to avoid lock timeout during bulk archive deletion
 
                 Record2Delete2_LT := Record2Delete_LT;
                 Record2Delete2_LT.Delete(true);
             until Record2Delete_LT.Next() = 0;
         end;
 
-
-        Commit();
+        Commit();  // commit final changes after archive deletion
     end;
 
     procedure INPRICATArchive_DeleteOldData()
@@ -99,15 +98,14 @@ codeunit 5079471 "BET FN Delete EDI Data Archive"
 
                 i += 1;
                 if i mod GetCounter() = 0 then
-                    Commit();
+                    Commit();  // commit periodically to avoid lock timeout during bulk delete
 
                 Record2Delete2_LT := Record2Delete_LT;
                 Record2Delete2_LT.Delete(true);
             until Record2Delete_LT.Next() = 0;
         end;
 
-
-        Commit();
+        Commit();  // commit final changes after archive deletion
     end;
 
     procedure INORDRSPArchive_DeleteOldData()
@@ -136,7 +134,7 @@ codeunit 5079471 "BET FN Delete EDI Data Archive"
 
                 i += 1;
                 if i mod GetCounter() = 0 then
-                    Commit();
+                    Commit();  // commit periodically to avoid lock timeout during bulk delete
 
                 Record2Delete2_LT := Record2Delete_LT;
                 Record2Delete2_LT.Delete(true);
@@ -144,8 +142,7 @@ codeunit 5079471 "BET FN Delete EDI Data Archive"
             until Record2Delete_LT.Next() = 0;
         end;
 
-
-        Commit();
+        Commit();  // commit final changes after archive deletion
     end;
 
     procedure INDESADVArchive_DeleteOldData()
@@ -174,7 +171,7 @@ codeunit 5079471 "BET FN Delete EDI Data Archive"
 
                 i += 1;
                 if i mod GetCounter() = 0 then
-                    Commit();
+                    Commit();  // commit periodically to avoid lock timeout during bulk delete
 
                 Record2Delete2_LT := Record2Delete_LT;
                 Record2Delete2_LT.Delete(true);
@@ -182,8 +179,7 @@ codeunit 5079471 "BET FN Delete EDI Data Archive"
             until Record2Delete_LT.Next() = 0;
         end;
 
-
-        Commit();
+        Commit();  // commit final changes after archive deletion
     end;
 
     procedure INSLSRPTArchive_DeleteOldData()
@@ -212,7 +208,7 @@ codeunit 5079471 "BET FN Delete EDI Data Archive"
 
                 i += 1;
                 if i mod GetCounter() = 0 then
-                    Commit();
+                    Commit();  // commit periodically to avoid lock timeout during bulk delete
 
                 Record2Delete2_LT := Record2Delete_LT;
                 Record2Delete2_LT.Delete(true);
@@ -220,8 +216,7 @@ codeunit 5079471 "BET FN Delete EDI Data Archive"
             until Record2Delete_LT.Next() = 0;
         end;
 
-
-        Commit();
+        Commit();  // commit final changes after archive deletion
     end;
 
     procedure ININVOICEArchive_DeleteOldData()
@@ -250,7 +245,7 @@ codeunit 5079471 "BET FN Delete EDI Data Archive"
 
                 i += 1;
                 if i mod GetCounter() = 0 then
-                    Commit();
+                    Commit();  // commit periodically to avoid lock timeout during bulk delete
 
                 Record2Delete2_LT := Record2Delete_LT;
                 Record2Delete2_LT.Delete(true);
@@ -258,8 +253,7 @@ codeunit 5079471 "BET FN Delete EDI Data Archive"
             until Record2Delete_LT.Next() = 0;
         end;
 
-
-        Commit();
+        Commit();  // commit final changes after archive deletion
     end;
 
     procedure ININVRPTArchive_DeleteOldData()
@@ -288,7 +282,7 @@ codeunit 5079471 "BET FN Delete EDI Data Archive"
 
                 i += 1;
                 if i mod GetCounter() = 0 then
-                    Commit();
+                    Commit();  // commit periodically to avoid lock timeout during bulk delete
 
                 Record2Delete2_LT := Record2Delete_LT;
                 Record2Delete2_LT.Delete(true);
@@ -296,8 +290,7 @@ codeunit 5079471 "BET FN Delete EDI Data Archive"
             until Record2Delete_LT.Next() = 0;
         end;
 
-
-        Commit();
+        Commit();  // commit final changes after archive deletion
     end;
 
     procedure INORDERSArchive_DeleteOldData()
@@ -326,7 +319,7 @@ codeunit 5079471 "BET FN Delete EDI Data Archive"
 
                 i += 1;
                 if i mod GetCounter() = 0 then
-                    Commit();
+                    Commit();  // commit periodically to avoid lock timeout during bulk delete
 
                 Record2Delete2_LT := Record2Delete_LT;
                 Record2Delete2_LT.Delete(true);
@@ -334,8 +327,7 @@ codeunit 5079471 "BET FN Delete EDI Data Archive"
             until Record2Delete_LT.Next() = 0;
         end;
 
-
-        Commit();
+        Commit();  // commit final changes after archive deletion
     end;
 
     local procedure GetCounter(): Integer

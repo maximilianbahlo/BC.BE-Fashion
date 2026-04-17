@@ -665,8 +665,7 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
         BETFNWarehousePstdShptFN: Report "BET FN Warehouse Pstd Shpt FN";
     begin
         if BETFNWhsePostShptFlags.GetPrintDocuments() then begin
-            Commit();
-
+            Commit(); // persist the current changes before opening the page
             if PostedWhseShipmentHeader.Get(ShippingNo) then begin
                 PostedWhseShipmentHeader.SetRecFilter();
                 BETFNWarehousePstdShptFN.SetTableView(PostedWhseShipmentHeader);

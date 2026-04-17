@@ -20,6 +20,7 @@ table 5079346 "BET FN Stock Depr Age Group"
         {
             Caption = 'Code';
             ToolTip = 'Specifies the Code.';
+            NotBlank = true;
         }
         field(2; Description; Text[50])
         {

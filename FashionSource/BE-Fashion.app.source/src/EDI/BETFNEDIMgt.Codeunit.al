@@ -2225,15 +2225,15 @@ codeunit 5079459 "BET FN EDI Mgt"
         EDIProcessBatchMgt_LC: Codeunit "BET FN EDI Process Batch Mgt";
     begin
         //Startet die Verarbeitung von EDI-Nachrichten..
-        Commit();
+        Commit(); // commit before starting batch processing to ensure clean transaction
         Clear(EDIProcessBatchMgt_LC);
         EDIProcessBatchMgt_LC.SetSourceType(SourceType_P, FromImport_P, HideDialog_P);
         if EDIProcessBatchMgt_LC.Run() then begin
-            Commit();
+            Commit(); // commit successful batch processing
             exit(true);
         end;
 
-        Commit();
+        Commit(); // finish the batch-processing transaction before returning failure
         exit(false);
     end;
 
@@ -2242,15 +2242,15 @@ codeunit 5079459 "BET FN EDI Mgt"
         EDIProcessMgt_LC: Codeunit "BET FN EDI Process Mgt";
     begin
         //Startet die Verarbeitung von EDI-Nachrichten..
-        Commit();
+        Commit(); // commit before starting processing to ensure clean transaction
         Clear(EDIProcessMgt_LC);
         EDIProcessMgt_LC.SetParameter(SourceType_P, SourceNo_P, SourceLineEntryNo_P, FromImport_P, HideDialog_P);
         if EDIProcessMgt_LC.Run() then begin
-            Commit();
+            Commit(); // commit successful processing
             exit(true);
         end;
 
-        Commit();
+        Commit(); // finish the processing transaction before returning failure
         exit(false);
     end;
 

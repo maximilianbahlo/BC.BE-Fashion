@@ -16,6 +16,7 @@ table 5232605 "BET FN Intercompany Setup"
         field(1; "Primary Key"; Code[10])
         {
             Caption = 'Primary Key';
+            NotBlank = true;
         }
         field(2; "Use IC Transfer Order"; Boolean)
         {

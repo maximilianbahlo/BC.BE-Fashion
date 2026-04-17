@@ -121,7 +121,7 @@ page 5079295 "BET FN Distribution Shipment D"
                                         Rec."Item Allocation Type"::Lot:
                                             Rec.CreateDistributionTypeLot(Rec);
                                     end;
-                                    Commit();
+                                    Commit(); // persist the generated distribution lines before reopening the distribution card
                                 end;
                                 // Anzeige des Verteilers
                                 DistribHead_LT.Reset();

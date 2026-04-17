@@ -902,7 +902,7 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
             TempPurchaseHeader.Reset();
             if TempPurchaseHeader.Count() > 0 then begin
                 Message(PurchOrdersMsg);
-                Commit();
+                Commit(); // persist the current changes before opening the page
                 Page.RunModal(0, TempPurchaseHeader);
             end;
         end;

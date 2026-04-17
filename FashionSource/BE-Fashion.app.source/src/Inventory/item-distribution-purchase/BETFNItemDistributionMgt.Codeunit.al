@@ -1119,8 +1119,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
     begin
         CreateDistribHeaderFromPstdWhseReceipt(PostedWhseReceiptHeader_PT);
 
-        Commit();
-
+        Commit(); // persist the created distribution header before opening the distribution list
         DistributionHeader_LT.Reset();
         DistributionHeader_LT.SetRange("Allocation Type", DistributionHeader_LT."Allocation Type"::Receipt);
         DistributionHeader_LT.SetRange("Source Document No.", PostedWhseReceiptHeader_PT."No.");

@@ -16,6 +16,7 @@ table 5232580 "BET FN Fashion Cue"
         field(1; "Primary Key"; Code[10])
         {
             Caption = 'Primary Key';
+            NotBlank = true;
         }
         field(2; "Released Sales Quotes"; Integer)
         {

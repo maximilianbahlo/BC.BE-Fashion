@@ -16,6 +16,7 @@ table 5407830 "BET FN Providing Setup"
         field(1; "Primary Key"; Code[10])
         {
             Caption = 'Primary Key';
+            NotBlank = true;
         }
         field(10; "Component Providing active"; Boolean)
         {

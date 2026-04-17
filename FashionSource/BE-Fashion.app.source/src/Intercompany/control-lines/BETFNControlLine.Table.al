@@ -39,6 +39,7 @@ table 5232609 "BET FN Control Line"
             Caption = 'Company';
             TableRelation = Company;
             ToolTip = 'Specifies the Company.';
+            NotBlank = true;
         }
         field(11; "IC Error"; Integer)
         {

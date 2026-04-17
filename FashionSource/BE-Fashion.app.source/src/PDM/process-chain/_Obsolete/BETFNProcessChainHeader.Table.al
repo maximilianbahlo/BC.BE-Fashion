@@ -282,7 +282,7 @@ table 5138688 "BET FN Process Chain Header"
                     ProcessChain_LT.SetRange("Assigned Order No.", '');
                     if ProcessChain_LT.FindSet(true) then begin
                         if (ProcessChain_LT.Next() <> 0) then begin
-                            Commit();
+                            Commit(); // persist the current changes before opening the page
                             if Page.RunModal(0, ProcessChain_LT) = Action::LookupOK then begin
                                 ProcessChain_LT.Validate("Assigned Order No.", OrderNo_P);
                                 ProcessChain_LT.Modify();

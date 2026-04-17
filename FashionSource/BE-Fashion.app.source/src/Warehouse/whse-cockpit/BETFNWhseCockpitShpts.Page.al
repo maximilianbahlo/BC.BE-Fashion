@@ -353,7 +353,7 @@
         if not WarehouseShipmentHeader_RPT.FindSet(true) then
             exit;
 
-        Commit();
+        Commit(); // persist the selected shipments before opening the warehouse employee lookup
         WarehouseEmployee_LT.SetRange("Location Code", WarehouseShipmentHeader_RPT."Location Code"); //Lagerort aller Zeilen indentisch
         if not (Page.RunModal(0, WarehouseEmployee_LT) = Action::LookupOK) then begin
             if ConfirmManagement.GetResponse(StrSubstNo(RemoveExistingEntries_Qst, WarehouseShipmentHeader_RPT.FieldCaption("Assigned User ID")), false) then begin
@@ -398,7 +398,7 @@
             repeat
                 if WhseShipmentHeader_LT.Status = WhseShipmentHeader_LT.Status::Open then
                     ReleaseWhseShptDoc_GC.Release(WhseShipmentHeader_LT);
-                Commit();
+                Commit(); // persist the current changes before processing the next record
             until WhseShipmentHeader_LT.Next() = 0;
 
         CurrPage.Update(false);
@@ -413,7 +413,7 @@
         if WhseShipmentHeader_LT.FindSet(true) then
             repeat
                 ReleaseWhseShptDoc_GC.Reopen(WhseShipmentHeader_LT);
-                Commit();
+                Commit(); // persist the current changes before processing the next record
             until WhseShipmentHeader_LT.Next() = 0;
 
         CurrPage.Update(false);

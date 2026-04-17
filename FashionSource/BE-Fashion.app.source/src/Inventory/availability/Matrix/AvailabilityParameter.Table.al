@@ -15,6 +15,7 @@ table 5079498 "Availability Parameter"
         {
             Caption = 'Primary Key';
             ToolTip = 'Specifies the Primary Key.';
+            NotBlank = true;
         }
         field(10; "Item No. Filter"; Code[250])
         {

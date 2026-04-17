@@ -16,6 +16,7 @@ table 5232581 "BET FN Logistician Cue"
         field(1; "Primary Key"; Code[10])
         {
             Caption = 'Primary Key';
+            NotBlank = true;
         }
         field(10; "Due Date Filter"; Date)
         {

@@ -17,6 +17,7 @@ table 5138661 "BET FN PDM Setup"
         field(1; "Primary Key"; Code[10])
         {
             Caption = 'Primary Key';
+            NotBlank = true;
         }
         field(2; Calculations; Code[20])
         {

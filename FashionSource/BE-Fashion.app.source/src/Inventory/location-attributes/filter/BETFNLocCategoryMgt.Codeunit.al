@@ -75,9 +75,9 @@
                 LocationCategory.Validate("Has Children", HasChildren);
                 LocationCategory.Modify();
                 TempLocationCategory.Get(TempCurLocationCategory.Code);
-                TempLocationCategory.Validate("Presentation Order", PresentationOrder);
-                TempLocationCategory.Validate(Indentation, Indentation);
-                TempLocationCategory.Validate("Has Children", HasChildren);
+                TempLocationCategory."Presentation Order" := PresentationOrder;
+                TempLocationCategory.Indentation := Indentation;
+                TempLocationCategory."Has Children" := HasChildren;
                 TempLocationCategory.Modify();
             end;
         end;

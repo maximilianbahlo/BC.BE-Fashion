@@ -13,6 +13,7 @@ codeunit 5079433 "BET FN WMS Mgt Functions"
     /// SetIsHandled_FN.
     /// </summary>
     /// <param name="IsHandled_P">VAR Boolean.</param>
+    [Obsolete('#48403 Pending removal - No longer needed (29.5)', '27.5')]
     procedure SetIsHandled_FN(var IsHandled_P: Boolean)
     begin
         IsHandled_P := true;

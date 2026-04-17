@@ -14,6 +14,7 @@ table 5138715 "Process Chain Cue"
         field(1; "Primary Key"; Code[10])
         {
             Caption = 'Primary Key';
+            NotBlank = true;
         }
         #region Flowffilters
         field(100; "PC Responsibility Filter"; Code[20])

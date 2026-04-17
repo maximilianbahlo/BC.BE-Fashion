@@ -165,7 +165,7 @@ codeunit 5079295 "BET FN Item Request Mgt"
                 BETFNItemRequestLine.Delete(true);
 
             if (BETFNItemRequestLine."Item No." <> '') and OpenMatrix then begin
-                Commit();
+                Commit(); // persist the updated item request line before opening the matrix
                 OpenMatrixFromItemRequestLine(BETFNItemRequestLine, ItemNo);
             end;
         end else begin
@@ -196,7 +196,7 @@ codeunit 5079295 "BET FN Item Request Mgt"
             BETFNItemRequestLine.Insert(true);
 
             if OpenMatrix then begin
-                Commit();
+                Commit(); // persist the inserted item request line before opening the matrix
                 OpenMatrixFromItemRequestLine(BETFNItemRequestLine, ItemNo);
             end;
         end;

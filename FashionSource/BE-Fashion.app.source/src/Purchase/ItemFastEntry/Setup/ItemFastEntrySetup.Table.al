@@ -17,6 +17,7 @@ table 5079393 "Item Fast Entry Setup"
             Caption = 'Primary Key';
             Editable = false;
             ToolTip = 'Specifies the unique identifier for the item fast entry setup.';
+            NotBlank = true;
         }
 
         field(10; "Item Fast Entry Item Type"; Enum "Item Fast Entry Item Type")

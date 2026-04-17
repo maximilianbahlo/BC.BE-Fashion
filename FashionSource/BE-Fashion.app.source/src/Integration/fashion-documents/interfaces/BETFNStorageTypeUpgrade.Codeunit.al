@@ -1,7 +1,9 @@
-﻿codeunit 5079314 "BET FN Storage Type Upgrade"
+﻿#pragma warning disable AC0007
+codeunit 5079314 "BET FN Storage Type Upgrade"
 {
     Subtype = Upgrade;
     Access = Public;
+#pragma warning restore AC0007
     Permissions = tabledata "BET FN Fashion Doc Typ Assgd" = rm,
                       tabledata "BET FN Fashion Document" = rm;
 

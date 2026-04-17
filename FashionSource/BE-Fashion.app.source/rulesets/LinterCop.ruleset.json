@@ -9,12 +9,12 @@
     },
     {
       "id": "AC0002",
-      "action": "None",
+      "action": "Warning",
       "justification": "[modified from Warning] Single-field primary key requires the NotBlank property"
     },
     {
       "id": "AC0003",
-      "action": "None",
+      "action": "Warning",
       "justification": "[modified from Warning] Set NotBlank property to false when No. Series TableRelation exists"
     },
     {
@@ -29,7 +29,7 @@
     },
     {
       "id": "AC0007",
-      "action": "Info",
+      "action": "Warning",
       "justification": "[modified from Warning] Install and Upgrade codeunits should have Access set to Internal"
     },
     {
@@ -114,7 +114,7 @@
     },
     {
       "id": "DC0001",
-      "action": "None",
+      "action": "Warning",
       "justification": "[modified from Warning] Commit requires a comment explaining why"
     },
     {
@@ -269,7 +269,7 @@
     },
     {
       "id": "PC0023",
-      "action": "Info",
+      "action": "Warning",
       "justification": "[modified from Warning] IsHandled parameter assignment"
     },
     {
@@ -279,12 +279,12 @@
     },
     {
       "id": "PC0027",
-      "action": "Info",
+      "action": "Warning",
       "justification": "[modified from Warning] Temporary record trigger invocation"
     },
     {
       "id": "PC0028",
-      "action": "Info",
+      "action": "Warning",
       "justification": "[modified from Warning] TableRelation field length"
     }
   ]

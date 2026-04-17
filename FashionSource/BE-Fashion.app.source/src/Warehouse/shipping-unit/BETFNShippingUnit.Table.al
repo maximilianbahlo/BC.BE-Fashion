@@ -18,6 +18,7 @@ table 5407698 "BET FN Shipping Unit"
         {
             Caption = 'Code';
             ToolTip = 'Specifies the Package Type of the current Package.';
+            NotBlank = true;
         }
         field(10; Description; Text[30])
         {

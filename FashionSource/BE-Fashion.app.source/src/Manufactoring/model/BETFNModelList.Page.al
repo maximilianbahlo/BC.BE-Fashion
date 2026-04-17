@@ -264,7 +264,7 @@ page 5138689 "BET FN Model List"
                             BETFNProcessChainHeader."Item No." := Rec."No.";
                             BETFNProcessChainHeader.Insert(true);
                         end;
-                        Commit();
+                        Commit(); // persist the current changes before opening the page
                         Page.RunModal(Page::"BET FN Process Chain List", BETFNProcessChainHeader);
                     end;
                 }

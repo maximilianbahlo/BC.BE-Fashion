@@ -564,7 +564,7 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
                                                              RecRef.Caption(),
                                                              Format(RecRef.KeyIndex(1).FieldIndex(1).Caption),
                                                              Format(RecRef.KeyIndex(1).FieldIndex(1).Value())));
-        Commit();
+        Commit(); // preserve document data before opening dialog
         FashionDocMultipleUpload.RunModal();
         FashionDocMultipleUpload.GetTempRecord(TempBETFNFashionDocument);
         if FashionDocMultipleUpload.GetConfirmed() then
@@ -631,17 +631,26 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
             FashionDocTypAssgd.SetRange("Source Table", SourceTable);
             if FashionDocTypAssgd.Count() = 1 then begin
                 FashionDocTypAssgd.FindFirst();
+                // Validate required to set Storage Type Ex and Use for Factbox Scrolling based on attachment type lookup.
+#pragma warning disable PC0027
                 TempBETFNFashionDocument.Validate("Attachment Type", FashionDocTypAssgd."Attachment Type");
+#pragma warning restore PC0027
             end;
 
             if TempBETFNFashionDocument."Attachment Type" = '' then
                 case TempBETFNFashionDocument."Source Table" of
                     Database::"Purchase Line":
                         if FashionSetup."Img Attachment Type (Purchase)" <> '' then
+                            // Validate required to set Storage Type Ex and Use for Factbox Scrolling from setup default.
+#pragma warning disable PC0027
                             TempBETFNFashionDocument.Validate("Attachment Type", FashionSetup."Img Attachment Type (Purchase)");
+#pragma warning restore PC0027
                     Database::"Sales Line":
                         if FashionSetup."Img Attachment Type (Sales)" <> '' then
+                            // Validate required to set Storage Type Ex and Use for Factbox Scrolling from setup default.
+#pragma warning disable PC0027
                             TempBETFNFashionDocument.Validate("Attachment Type", FashionSetup."Img Attachment Type (Sales)");
+#pragma warning restore PC0027
                 end;
 
             TempBETFNFashionDocument.Insert(false);

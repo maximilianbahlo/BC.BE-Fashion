@@ -386,7 +386,7 @@ table 5079411 "BET FN Sales Order Statistic"
             SalesOrderStatistic_LT.Reset();
             SalesOrderStatistic_LT.Init();
             SalesOrderStatistic_LT.Insert();
-            Commit();
+            Commit(); // persist the statistic record before opening the follow-up statistics page
         end;
 
         Clear(SalesOrderStatisticFilter_LP);

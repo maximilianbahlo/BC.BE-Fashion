@@ -56,7 +56,9 @@ table 5079237 "BET FN Agents Assigned"
             FieldClass = FlowField;
             ToolTip = 'Specifies the Name (Sub Agent).';
         }
-        field(4; "Commission Code (Sub Agent)"; Code[10])
+#pragma warning disable AS0086
+
+        field(4; "Commission Code (Sub Agent)"; Code[20])
         {
             Caption = 'Commission Code (Sub Agent)';
             TableRelation = "BET FN Commission";
@@ -66,6 +68,7 @@ table 5079237 "BET FN Agents Assigned"
                 "Commission % (Sub Agent)" := 0;
             end;
         }
+#pragma warning restore AS0086
         field(5; "Commission % (Sub Agent)"; Decimal)
         {
             Caption = 'Commission % (Sub Agent)';

@@ -180,26 +180,23 @@ codeunit 5079343 "BET FN Multi-Channel Mgt."
             ReleaseSalesDocument.PerformManualRelease(SalesHeader);
 
         if Location."Require Receive" then begin
-            Commit();
-
+            Commit(); // persist the posted changes before printing the document
             if GetSourceDocInbound.CreateFromSalesReturnOrderHideDialog(SalesHeader) then begin //contains Commit by default
                 PostWhseReceiptForFinishStoreReturn(SalesHeader);
 
                 FindAndPostSalesCrMemoForFinishStoreReturn(SalesHeader, SalesLine, SalesHeader_CrMemo);
-                Commit();
-
+                Commit(); // persist the posted changes before printing the document
                 if ConfirmManagement.GetResponse(WithPrintQst, true) then
                     SalesPostPrint.PrintCrMemo(SalesHeader_CrMemo);
             end;
         end else begin
-            Commit();
+            Commit(); // persist the store return changes before posting the sales document
             SalesHeader.Receive := true;
             SalesHeader.Invoice := true;
 
             Clear(BETFNSalesPostingFunctions);
             BETFNSalesPostingFunctions.CallSalesPostWithSupressedCommit(SalesHeader);
-            Commit();
-
+            Commit(); // persist the posted changes before printing the document
             if ConfirmManagement.GetResponse(WithPrintQst, true) then
                 SalesPostPrint.PrintCrMemo(SalesHeader);
         end;

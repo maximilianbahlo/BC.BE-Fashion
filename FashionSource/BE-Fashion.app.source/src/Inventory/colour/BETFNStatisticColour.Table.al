@@ -19,6 +19,7 @@ table 5079218 "BET FN Statistic Colour"
         {
             Caption = 'Code';
             ToolTip = 'Specifies the Code.';
+            NotBlank = true;
         }
         field(2; Description; Text[30])
         {

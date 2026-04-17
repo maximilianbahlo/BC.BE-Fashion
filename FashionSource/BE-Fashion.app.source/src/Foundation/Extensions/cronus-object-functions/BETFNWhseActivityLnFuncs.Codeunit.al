@@ -72,13 +72,14 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
         Zone_LT: Record Zone;
     begin
         if TempWarehouseActivityLine_PT."Item No." <> '' then begin
+            // Validate required to trigger item-related field setup and fashion attribute resolution via event subscribers.
+#pragma warning disable PC0027
             TempWarehouseActivityLine_PT.Validate("Item No.");
             if TempWarehouseActivityLine_PT."Variant Code" <> '' then
+                // Validate required to trigger variant-to-fashion-attribute mapping (Size Run, Size, Colour) via event subscribers.
                 TempWarehouseActivityLine_PT.Validate("Variant Code");
+#pragma warning restore PC0027
         end;
-
-        if TempWarehouseActivityLine_PT."Bin Code" <> '' then
-            TempWarehouseActivityLine_PT.Validate("Bin Code");
 
         if Bin_LT.Get(TempWarehouseActivityLine_PT."Location Code", TempWarehouseActivityLine_PT."Bin Code") then
             if Zone_LT.Get(TempWarehouseActivityLine_PT."Location Code", Bin_LT."Zone Code") then begin
@@ -533,6 +534,7 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
     /// HideMessage.
     /// </summary>
     /// <param name="IsHandled_P">VAR Boolean.</param>
+    [Obsolete('#48403 Pending removal - No longer needed (29.5)', '27.5')]
     procedure HideMessage(var IsHandled_P: Boolean)
     begin
         IsHandled_P := true;

@@ -66,7 +66,7 @@ codeunit 5138665 "BET FN Whse Post Rec Prt Func"
 
         PrintedDocuments_L := 0;
         if WhsePostReceiptFN_LC.GetFirstPutAwayDocument(WhseActivHeader_LT) then begin
-            Commit();
+            Commit(); // persist the posted changes before printing the document
             repeat
                 WhseActivHeader_LT.SetRecFilter();
                 Report.Run(Report::"Put-away List", false, false, WhseActivHeader_LT);

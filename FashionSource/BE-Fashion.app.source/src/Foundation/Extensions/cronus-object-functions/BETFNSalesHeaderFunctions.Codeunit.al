@@ -360,7 +360,7 @@ codeunit 5079400 "BET FN Sales Header Functions"
         SalesLine_LT.Insert(true);
 
         if OpenMatrix_P then begin
-            Commit();
+            Commit(); // persist the created changes before opening the page
             if SlsLineMatrix_LP.SetSalesLine(SalesLine_LT, false, true) then
                 SlsLineMatrix_LP.RunModal();
         end;
@@ -404,11 +404,10 @@ codeunit 5079400 "BET FN Sales Header Functions"
             Clear(SalesPostPrint_LC);
             Clear(BETFNSalesPostingFunctions);
             BETFNSalesPostingFunctions.CallSalesPostWithSupressedCommit(SalesHeader_PT);
-            Commit();
-
+            Commit(); // persist the posted changes before printing the document
             if Print_P then
                 SalesPostPrint_LC.GetReport(SalesHeader_PT);
-            Commit();
+            Commit(); // persist the current changes before processing the next record
         until SalesHeader_PT.Next() = 0;
     end;
 

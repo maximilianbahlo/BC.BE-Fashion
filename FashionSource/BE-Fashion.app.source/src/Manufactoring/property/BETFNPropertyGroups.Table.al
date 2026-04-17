@@ -18,6 +18,7 @@ table 5138717 "BET FN Property Groups"
         {
             Caption = 'Code';
             ToolTip = 'Specifies the Code.';
+            NotBlank = true;
         }
         field(2; Description; Text[30])
         {

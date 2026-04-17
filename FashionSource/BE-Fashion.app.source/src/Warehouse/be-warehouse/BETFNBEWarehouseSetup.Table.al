@@ -18,6 +18,7 @@ table 5232650 "BET FN BE Warehouse Setup"
         field(1; "Primary Key"; Code[10])
         {
             Caption = 'Primary Key';
+            NotBlank = true;
         }
         field(10; "Fashion Whse. Entry Posting"; Boolean)
         {

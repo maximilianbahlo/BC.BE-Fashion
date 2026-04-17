@@ -992,8 +992,7 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
             TempPurchaseHeader_LTT.TransferFields(PurchaseHeader_LT);
 
             PurchaseHeader_LT.Delete(true);
-            Commit();
-
+            Commit(); // persist the archived and deleted purchase document before the IC follow-up starts
             ICSetup.Get();
 
             //Falls im Reihengeschäft eine ORDRSP eine Bestellung aktualisiert, soll hier gewartet werden, bis die Transaktion im Reihengeschäftsmandanten durchgelaufen ist...
@@ -1022,10 +1021,10 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
                     ICInboxTransaction.ReadIsolation := ICInboxTransaction.ReadIsolation::ReadCommitted;
 
                     if not ICInboxTransaction.IsEmpty() then begin
-                        Commit();
+                        Commit(); // persist the current changes before the next IC inbox polling attempt
                         Sleep(50)
                     end else begin
-                        Commit();
+                        Commit(); // persist the current changes before leaving the IC polling loop
                         i := MaxI_L;
                     end;
                 end;

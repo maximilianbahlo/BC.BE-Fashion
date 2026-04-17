@@ -15,6 +15,7 @@ table 5232607 "BET FN Intercompany Cue"
         field(1; "Primary Key"; Code[10])
         {
             Caption = 'Primary Key';
+            NotBlank = true;
         }
         field(20; "Date Filter"; Date)
         {

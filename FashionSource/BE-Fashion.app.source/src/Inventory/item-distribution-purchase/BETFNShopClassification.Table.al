@@ -18,6 +18,7 @@ table 5079312 "BET FN Shop Classification"
         {
             Caption = 'Code';
             ToolTip = 'Specifies the Code.';
+            NotBlank = true;
         }
         field(2; Description; Text[30])
         {

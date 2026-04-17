@@ -17,6 +17,7 @@
             Caption = 'Attribute';
             DataClassification = SystemMetadata;
             ToolTip = 'Specifies the name of the attribute to filter on.';
+            NotBlank = true;
             trigger OnValidate()
             var
                 LocationAttribute: Record "BET FN Location Attribute";

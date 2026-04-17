@@ -14,6 +14,7 @@ table 5079369 "BET FN Post Consumptions"
         {
             Caption = 'Purch. Rcpt. No.';
             ToolTip = 'Specifies the value of the Purch. Rcpt. No. field.';
+            NotBlank = true;
         }
         field(2; "Not Needed"; Boolean)
         {

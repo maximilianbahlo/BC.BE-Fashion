@@ -16,6 +16,7 @@
         {
             Caption = 'IN EDI Message Name';
             ToolTip = 'Specifies the value of the IN EDI Message Name field.';
+            NotBlank = true;
         }
 
         field(10; "IN EDI Message Implementation"; Enum "BET FN IN EDI Message")

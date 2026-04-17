@@ -196,8 +196,7 @@ page 5232699 "BET FN Scan PB and Rest. MDE"
         NoTransferDocumentErr: Label 'No Transfer Document was created.';
     begin
         PullBackMgt.CreateTransferOrderToPullBackOrRestackingDocument(SourceDocumentType_G, CopyStr(SourceDocumentNo_G, 1, 20), FromLocation_GT.Code, ToLocation_GT.Code, TransferHeader, false);
-        Commit();
-
+        Commit(); // persist the created transfer order before opening the scan document
         if TransferHeader."No." <> '' then begin
             PlaySound(Enum::"BET ADD AudioType"::Success, '');
             ScanCheckMgt.CreateScanDocument(TransferHeader, true)

@@ -18,6 +18,7 @@ table 5407526 "BET FN Customer Search"
             Caption = 'Customer No.';
             TableRelation = Customer;
             ToolTip = 'Specifies the Customer No.';
+            NotBlank = true;
         }
         field(2; Name; Text[100])
         {

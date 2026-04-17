@@ -90,7 +90,7 @@ report 5079467 "BET FN Crt Qte As PRICAT Ctlg"
 
                 trigger OnAfterGetRecord()
                 begin
-                    Commit();
+                    Commit(); // persist the generated catalog data before processing the next record
                 end;
 
                 trigger OnPostDataItem()

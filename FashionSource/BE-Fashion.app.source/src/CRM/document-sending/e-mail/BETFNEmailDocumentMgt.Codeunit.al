@@ -415,7 +415,7 @@ codeunit 5079207 "BET FN Email Document Mgt"
         Report.SaveAs(ReportID, '', ReportFormat::Html, OStream, SourceRecord);
         ReportLayoutSelection.SetTempLayoutSelected('');
 
-        Commit();
+        Commit(); // persist the report layout reset before continuing the email generation
     end;
 
     /// <summary>
@@ -489,8 +489,7 @@ codeunit 5079207 "BET FN Email Document Mgt"
 
         BETFNEmailDocumentEntry.Get(BETFNEmailDocumentEntry."Entry No.");
 
-        Commit();
-
+        Commit(); // persist the updated email entry before storing the generated body and attachment
         StoreHTMLBodyAndAttachment(BETFNEmailDocumentEntry, TempReportSelections, FileName, AttachmentBlob, BodyBlob);
     end;
 
@@ -840,7 +839,7 @@ codeunit 5079207 "BET FN Email Document Mgt"
             exit;
 
         if UseTestEmailFromFashionSetup(TestSendToMail) then
-            TempEmailItem.Validate("Send to", TestSendToMail);
+            TempEmailItem."Send to" := TestSendToMail;
 
         OnAfterChangeMailSendTo(TempEmailItem, IsFromPostedDoc, PostedDocNo, HideDialog, ReportUsage);
     end;

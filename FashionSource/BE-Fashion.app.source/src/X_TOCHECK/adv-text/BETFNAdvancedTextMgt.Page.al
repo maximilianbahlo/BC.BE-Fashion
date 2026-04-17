@@ -187,7 +187,7 @@ page 5232638 "BET FN Advanced Text Mgt"
                         Rec."Starting Date" := Today();
                         CurrPage.SaveRecord();
                     end;
-                    Commit();
+                    Commit(); // persist the current comment line before opening the text editor
                     Rec.EditTextLines();
                 end;
             }

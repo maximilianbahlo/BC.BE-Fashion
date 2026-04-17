@@ -298,6 +298,7 @@ codeunit 5079243 "BET FN Price Calculation" implements "Price Calculation"
         TempPriceCalculationSetup.Init();
         // statt:
         // TempPriceCalculationSetup.Validate(Implementation, TempPriceCalculationSetup.Implementation::"Business Central (Version 16.0)");
+#pragma warning disable PC0027
         TempPriceCalculationSetup.Validate(Implementation, TempPriceCalculationSetup.Implementation::"BET FN BE-Fashion");
         TempPriceCalculationSetup.Method := TempPriceCalculationSetup.Method::"Lowest Price";
         TempPriceCalculationSetup.Enabled := not IsDisabled();
@@ -306,6 +307,7 @@ codeunit 5079243 "BET FN Price Calculation" implements "Price Calculation"
         TempPriceCalculationSetup.Insert(true);
         TempPriceCalculationSetup.Type := TempPriceCalculationSetup.Type::Sale;
         TempPriceCalculationSetup.Insert(true);
+#pragma warning restore PC0027
     end;
 
     local procedure IsDisabled() Result: Boolean;

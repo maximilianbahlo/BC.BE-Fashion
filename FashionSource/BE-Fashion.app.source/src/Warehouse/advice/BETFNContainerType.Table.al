@@ -14,6 +14,7 @@ table 5232583 "BET FN Container Type"
         {
             Caption = 'Code';
             ToolTip = 'Specifies the Code.';
+            NotBlank = true;
         }
         field(2; Description; Text[50])
         {

@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [cronus-page-extensions]
 /// Modules: 
 /// </summary>
@@ -828,8 +828,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                         Error(DirectOrderCannotDistributeErr, Rec."No.");
                     Clear(BETFNItemDistributionMgt);
                     BETFNItemDistributionMgt.CreateDistribHeaderFromPurchOrder(Rec);
-                    Commit();
-
+                    Commit(); // persist the created changes before opening the page
                     BETFNDistributionHeader.Reset();
                     BETFNDistributionHeader.SetRange("Allocation Type", BETFNDistributionHeader."Allocation Type"::Purchase);
                     BETFNDistributionHeader.SetRange("Source Document No.", Rec."No.");

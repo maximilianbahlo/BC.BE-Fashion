@@ -21,6 +21,7 @@ table 5079374 "BET FN NOS Proposal Header"
         {
             Caption = 'No.';
             ToolTip = 'Specifies the No.';
+            NotBlank = true;
             trigger OnValidate()
             begin
                 if "No." <> xRec."No." then begin

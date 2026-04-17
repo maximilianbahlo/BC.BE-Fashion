@@ -18,6 +18,7 @@ table 5138639 "BET FN Planning Layout Tmplt"
         {
             Caption = 'Code';
             ToolTip = 'Specifies the Code.';
+            NotBlank = true;
         }
         field(2; Description; Text[50])
         {

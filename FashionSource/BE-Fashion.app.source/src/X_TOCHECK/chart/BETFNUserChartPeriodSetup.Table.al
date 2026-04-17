@@ -18,6 +18,7 @@ table 5407512 "BET FN User Chart Period Setup"
         {
             Caption = 'User ID';
             Editable = false;
+            NotBlank = true;
         }
         field(31; "Start Date"; Date)
         {

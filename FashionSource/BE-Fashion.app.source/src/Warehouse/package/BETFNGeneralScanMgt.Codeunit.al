@@ -775,7 +775,7 @@ codeunit 5407507 "BET FN General Scan Mgt"
         if PrintPackageLabel_P then
             PackageHeader_LT.PrintDefaultLabel(PackageHeader_LT, false);
 
-        Commit();
+        Commit(); // persist the created package before showing the confirmation
         if AskConfirm_P then
             Message(PackageCreatedMsg, PackageHeader_LT."No.");
     end;

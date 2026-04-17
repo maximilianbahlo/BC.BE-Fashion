@@ -165,7 +165,7 @@ page 5407596 "BET FN Store S. Return Order"
                     begin
                         if BETFNMultiChannelMgt.GetSalesShipmentLinesToReverse(Rec, PostedWhseShipmentNo, EANCode, ShowRevLinesOnly) then begin
                             BETFNMultiChannelMgt.ModifyStoreReturnAfterGettingLinesToReverse(Rec, ReturnReason);
-                            Commit();
+                            Commit(); // persist the updated return lines before refreshing the page part
                             CurrPage.ReturnLines.Page.Update(false);
                         end;
                     end;
@@ -187,7 +187,7 @@ page 5407596 "BET FN Store S. Return Order"
                     begin
                         if Rec.Status <> Rec.Status::Released then begin
                             ReleaseSalesDoc.PerformManualRelease(Rec);
-                            Commit();
+                            Commit(); // persist the manual release before continuing with the return order
                         end;
                     end;
                 }

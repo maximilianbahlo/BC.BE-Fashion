@@ -92,7 +92,7 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
                     OrderProposalLine2_LT.Modify();
                     i += 1;
                     if (i mod 10) = 0 then
-                        Commit();
+                        Commit(); // persist the current changes before processing the next record
                 end;
             until OrderProposalLine_LT.Next() = 0;
 

@@ -21,6 +21,7 @@ table 5079277 "BET FN Branch Ranking"
         {
             Caption = 'Code';
             ToolTip = 'Specifies the Code.';
+            NotBlank = true;
         }
         field(2; Description; Text[30])
         {

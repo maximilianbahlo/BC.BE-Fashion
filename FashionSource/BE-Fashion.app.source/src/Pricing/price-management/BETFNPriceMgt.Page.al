@@ -57,7 +57,7 @@ page 5079252 "BET FN Price Mgt"
                         BarcodeScanMgt_LC: Codeunit "BET FN Barcode Scan Mgt";
                     begin
                         Rec.Modify();
-                        Commit();
+                        Commit(); // persist the current price management line before processing the scan
                         //Ende
 
                         Clear(BarcodeScanMgt_LC);

@@ -60,7 +60,7 @@ page 5232680 "BET FN Quality Check Comments"
                         Rec.Date := Today();
                         CurrPage.Update(true);
                     end;
-                    Commit();
+                    Commit(); // persist the current comment line before opening the text editor
 
                     QualityCheckCommentLine_LT.Reset();
                     QualityCheckCommentLine_LT.SetFilter("No.", Rec.GetFilter("No."));

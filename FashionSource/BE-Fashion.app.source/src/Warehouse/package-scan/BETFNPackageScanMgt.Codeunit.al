@@ -35,8 +35,7 @@ codeunit 5079316 "BET FN Package Scan Mgt."
         BETFNPackageScanHeader."Location Code" := BETFNHelpersGeneral.GetDefaultLocation(CopyStr(UserId(), 1, 50), true);
         BETFNPackageScanHeader.Insert(true);
 
-        Commit();
-
+        Commit(); // persist the created changes before opening the page
         BETFNPackageScan.SetRecord(BETFNPackageScanHeader);
         BETFNPackageScan.SetMinimizedView(true);
         BETFNPackageScan.LookupMode(true);
@@ -312,8 +311,7 @@ codeunit 5079316 "BET FN Package Scan Mgt."
             end;
 
             BETFNPackageScanHdrArch.ArchivePackageScan(BETFNPackageScanHeader, BETFNPackageScanHdrArch);
-            Commit();
-
+            Commit(); // persist the posted changes before printing the document
             case BETFNPackageScanHeader."Document Type" of
                 "BET FN Package Scan Type"::Receive:
                     BatchSendMailsReceiveForPackageScanArchive(BETFNPackageScanHdrArch);

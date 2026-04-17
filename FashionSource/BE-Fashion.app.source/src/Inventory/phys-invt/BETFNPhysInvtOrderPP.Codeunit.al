@@ -26,7 +26,7 @@ codeunit 5079256 "BET FN Phys Invt Order-P P"
         BETFNPhysInvtOrdPostFunc.CallPhysInvtOrdPostWithSupressedCommit(PhysInvtOrderHeader);
 
         OnAfterPostPhysInvtOrder(PhysInvtOrderHeader);
-        Commit();
+        Commit(); // persist the posted inventory order before printing the posted document
 
         PstdPhysInvtOrderHdr.Init();
         PstdPhysInvtOrderHdr."No." := PhysInvtOrderHeader."Last Posting No.";

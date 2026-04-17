@@ -27,6 +27,7 @@ table 5232610 "BET FN Notification Tmplt Hdr"
         {
             Caption = 'Code';
             ToolTip = 'Specifies the Code.';
+            NotBlank = true;
         }
         field(20; Description; Text[50])
         {

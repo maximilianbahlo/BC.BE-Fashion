@@ -20,6 +20,7 @@ table 5079437 "Process Chain Templ Hdr"
         {
             Caption = 'Code';
             ToolTip = 'Specifies the Code.';
+            NotBlank = true;
         }
         field(2; Description; Text[30])
         {

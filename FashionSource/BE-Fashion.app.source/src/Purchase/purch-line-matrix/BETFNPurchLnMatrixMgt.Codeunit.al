@@ -893,7 +893,10 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
                     TempPurchLine2_LT."Qty. Assigned" := 0;
 
                     TempPurchLine2_LT."Variant Code" := '';
-                    TempPurchLine2_LT.Validate("No.", MatrixLine_PT."Item No.");
+                       // Validate required to populate UOM, Description, and other item-related fields needed for CalcGrossSalesPrice calculation.
+    #pragma warning disable PC0027
+                       TempPurchLine2_LT.Validate("No.", MatrixLine_PT."Item No.");
+    #pragma warning restore PC0027
                     TempPurchLine2_LT."BET FN Size Run" := MatrixLine_PT."Size Run";
                     TempPurchLine2_LT."BET FN Colour" := MatrixLine_PT.Colour;
                     TempPurchLine2_LT."BET FN Size" := Format(MatrixLineFieldRefSize_G.Value());

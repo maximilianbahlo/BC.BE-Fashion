@@ -18,6 +18,7 @@ table 5079378 "BET FN Fibre"
         {
             Caption = 'Code';
             ToolTip = 'Specifies the Code.';
+            NotBlank = true;
         }
         field(2; Description; Text[50])
         {

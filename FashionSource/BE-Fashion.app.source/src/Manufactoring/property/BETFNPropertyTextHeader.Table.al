@@ -19,6 +19,7 @@ table 5138684 "BET FN Property Text Header"
         {
             Caption = 'Code';
             ToolTip = 'Specifies the Code.';
+            NotBlank = true;
         }
         field(2; Description; Text[30])
         {

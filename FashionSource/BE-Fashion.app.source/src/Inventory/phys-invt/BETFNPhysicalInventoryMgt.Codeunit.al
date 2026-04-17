@@ -1081,8 +1081,7 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         DialogMgt_LC.CloseDialog();
 
         //Einlesen ist beendet, Daten sind im System
-        Commit();
-
+        Commit(); // persist the imported recording lines before validating the recording header
         CheckInventoryRecordingHeader(PhysInvtRecordingHeader_LT);
     end;
 
@@ -1216,7 +1215,7 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         end;
 
         PhysInvtRecordingHeader_PT.Modify();
-        Commit();
+        Commit(); // persist the header error status before returning the validation result
         exit(PhysInvtRecordingHeader_PT."BET FN Has Error");
     end;
 

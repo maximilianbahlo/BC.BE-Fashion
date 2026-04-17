@@ -15,6 +15,7 @@ table 5407704 "BET FN EDI Error Codes Setup"
     {
         field(1; "Code"; Code[10])
         {
+            NotBlank = true;
         }
         field(10; "EAN not Valid"; Code[10])
         {

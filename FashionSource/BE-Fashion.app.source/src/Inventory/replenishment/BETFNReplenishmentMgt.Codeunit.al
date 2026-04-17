@@ -342,7 +342,7 @@ codeunit 5079327 "BET FN Replenishment Mgt"
                         this.OnInitBeforeInsertReplenishmentLineBuffer(ReplenishmentHeader_PT, TempReplenishmentLineBuffer_LTT, ReplenishmentLine_LT);
                         ReplenishmentLine_LT.Insert();
                     end else
-                        TempReplenishmentLineBuffer_LTT.Delete(true);
+                        TempReplenishmentLineBuffer_LTT.Delete();
                 end;
             until TempReplenishmentLineBuffer_LTT.Next() = 0;
             DialogMgt_LC.CloseDialog();

@@ -86,8 +86,7 @@ codeunit 5138679 "BET FN TransOrd PostPrint Func"
 
     procedure PrintReport(TransHeaderSource: Record "Transfer Header"; Selection: Option " ",Shipment,Receipt,WithoutTransit)
     begin
-        Commit();
-
+        Commit(); // persist posting results before printing the transfer document
         case Selection of
             Selection::Shipment, Selection::WithoutTransit:
                 PrintShipment(TransHeaderSource."Last Shipment No.");

@@ -18,6 +18,7 @@ table 5138686 "BET FN Property Template"
         {
             Caption = 'Code';
             ToolTip = 'Specifies the Code.';
+            NotBlank = true;
         }
         field(2; Description; Text[30])
         {

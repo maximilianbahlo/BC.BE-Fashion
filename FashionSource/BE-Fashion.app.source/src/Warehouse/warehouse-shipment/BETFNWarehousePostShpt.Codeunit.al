@@ -1909,8 +1909,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
             exit;
 
         if Print then begin
-            Commit();
-
+            Commit(); // persist the posted warehouse shipment before printing the posted document
             if PostedWhseShpmtHeader_LT.Get(ShippingNo_P) then begin
                 PostedWhseShpmtHeader_LT.SetRecFilter();
 

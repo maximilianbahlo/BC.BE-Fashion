@@ -18,6 +18,7 @@ table 5407520 "BET FN Item Search"
             Caption = 'Item No.';
             TableRelation = Item;
             ToolTip = 'Specifies the Item No.';
+            NotBlank = true;
         }
         field(2; "No. 2"; Code[20])
         {

@@ -54,7 +54,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
             if not ConfirmManagement.GetResponse(DeleteExistingValues_Qst, false) then
                 Error('');
             PullBackItemColour_LT.DeleteAll(true);
-            Commit();
+            Commit(); // persist deletion of existing pull-back colours before collecting new ones
         end;
 
         PullBackGetItem_LR.SetTableView(Item_LT);
@@ -1187,8 +1187,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
 
     begin
         CreateTransferOrderToPullBackOrRestackingDocument(SourceDocumentType::"Pull Back Document", BETFNPullBackScanRequest."Document No.", BETFNPullBackScanRequest."From Location Code", BETFNPullBackScanRequest."To Location Code", TransferHeader, false);
-        Commit();
-
+        Commit(); // persist the created transfer order before creating the scan document
         if TransferHeader."No." <> '' then
             ScanCheckMgt.CreateScanDocument(TransferHeader, true)
         else
@@ -1203,8 +1202,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
         SourceDocumentType: Option " ","Pull Back Document","Restacking Document";
     begin
         CreatePurchaseReturnOrderToPullBackOrRestackingDocument(SourceDocumentType::"Pull Back Document", BETFNPullBackScanRequest."Document No.", BETFNPullBackScanRequest."From Location Code", BETFNPullBackScanRequest."To Location Code", PurchaseHeader, true);
-        Commit();
-
+        Commit(); // persist the created purchase return order before creating the scan document
         if PurchaseHeader."No." <> '' then
             ScanCheckMgt.CreateScanDocument(PurchaseHeader, true)
         else

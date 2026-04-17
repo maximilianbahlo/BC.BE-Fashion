@@ -1,4 +1,4 @@
-/// <summary>
+﻿/// <summary>
 /// [cronus-page-extensions]
 /// Modules: 
 /// </summary>
@@ -503,7 +503,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
 
         Rec.TestField("No.");
         BETFNSalesLineMatrix.CreateLines(Rec, true);
-        Commit();
+        Commit(); // persist the generated sales line matrix before opening it
         BETFNSalesLineMatrix.SetRange("Document Class", BETFNSalesLineMatrix."Document Class"::Sale);
         BETFNSalesLineMatrix.SetRange("Document Type", BETFNSalesLineMatrix."Document Type"::Order);
         BETFNSalesLineMatrix.SetRange("Document No.", Rec."Document No.");
@@ -530,7 +530,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
 
         Rec.TestField("No.");
         BETFNSalesLineMatrix.CreateLines(Rec, false);
-        Commit();
+        Commit(); // persist the generated sales line matrix before opening it
         BETFNSalesLineMatrix.SetRange("Document Class", BETFNSalesLineMatrix."Document Class"::Sale);
         BETFNSalesLineMatrix.SetRange("Document Type", BETFNSalesLineMatrix."Document Type"::Order);
         BETFNSalesLineMatrix.SetRange("Document No.", Rec."Document No.");

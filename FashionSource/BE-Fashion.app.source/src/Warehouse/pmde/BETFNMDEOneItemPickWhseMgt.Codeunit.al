@@ -100,7 +100,7 @@ codeunit 5407677 "BET FN MDE One ItemPickWhseMgt"
         MDEMultiPickWhseMgt_LC.CheckAllPickLinesHasAContainerNo(WarehouseActivityHeader_PT, PickingCarriageHeader_PT, false, true); //only Check, ShowError
         //nächste Komm Zeile
         MDEPickWhseMgt_LC.WriteNextItemToPickOnMDEProcessContainer(MDEProcess_PT);
-        Commit();
+        Commit(); // persist the updated MDE process container before continuing
         exit(true);
     end;
 

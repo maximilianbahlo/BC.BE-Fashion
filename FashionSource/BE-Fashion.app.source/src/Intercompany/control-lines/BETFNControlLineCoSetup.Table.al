@@ -20,6 +20,7 @@ table 5232608 "BET FN Control Line Co Setup"
         field(1; "Company Name"; Text[50])
         {
             ToolTip = 'Specifies the Company Name.';
+            NotBlank = true;
         }
         field(10; "Show in EDI Control Center"; Boolean)
         {

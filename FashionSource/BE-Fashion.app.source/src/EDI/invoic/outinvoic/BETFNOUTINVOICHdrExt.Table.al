@@ -21,6 +21,7 @@ table 5079497 "BET FN OUT INVOIC Hdr Ext"
             Caption = 'No.';
             Editable = false;
             TableRelation = "BET FN IN INVOIC Header"."No.";
+            NotBlank = true;
         }
         field(6; "Source Type"; Option)
         {
@@ -32,7 +33,7 @@ table 5079497 "BET FN OUT INVOIC Hdr Ext"
             ObsoleteReason = '#37924 Pending - Replaced by enum: use SourceType instead (Removed-On-Version)';
             ObsoleteTag = '26.0';
         }
-        field(60; "SourceType"; Enum "BET FN EDI OUT INVOIC SrcType")
+        field(60; SourceType; Enum "BET FN EDI OUT INVOIC SrcType")
         {
             Caption = 'Source Type';
             Editable = false;

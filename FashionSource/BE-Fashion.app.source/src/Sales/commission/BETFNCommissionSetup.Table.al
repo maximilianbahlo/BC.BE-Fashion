@@ -16,6 +16,7 @@ table 5079339 "BET FN Commission Setup"
         field(1; "Key"; Code[10])
         {
             Caption = 'Key';
+            NotBlank = true;
         }
         field(2; "Commission Nos."; Code[20])
         {

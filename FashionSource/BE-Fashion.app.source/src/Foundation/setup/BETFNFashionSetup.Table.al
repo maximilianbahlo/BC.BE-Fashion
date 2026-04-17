@@ -20,6 +20,7 @@ table 5079200 "BET FN Fashion Setup"
         field(1; "Key"; Code[10])
         {
             Caption = 'Key';
+            NotBlank = true;
         }
         field(2; "Central Warehouse Whole Sale"; Code[10])
         {

@@ -29,6 +29,7 @@ table 5079447 "Process Chain Hdr"
         {
             Caption = 'No.';
             ToolTip = 'Specifies the No.';
+            NotBlank = true;
             trigger OnValidate()
             var
                 ProcessChainSetup: Record "Process Chain Setup";

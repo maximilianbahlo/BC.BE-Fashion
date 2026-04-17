@@ -297,12 +297,14 @@ table 5594100 "BET FN Pull Back Header"
             FieldClass = FlowField;
             ToolTip = 'Specifies the Vendor Name.';
         }
-        field(200; "Purchaser Code"; Code[10])
+#pragma warning disable AS0086
+        field(200; "Purchaser Code"; Code[20])
         {
             Caption = 'Purchaser Code';
             TableRelation = "Salesperson/Purchaser";
             ToolTip = 'Specifies the Purchaser Code.';
         }
+#pragma warning restore AS0086
         field(201; "Total Inventory"; Decimal)
         {
             CalcFormula = sum("BET FN Pull Back SKU per Loc."."Inventory Quantity" where("Document No." = field("No.")));

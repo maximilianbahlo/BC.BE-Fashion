@@ -18,6 +18,7 @@ table 5079296 "BET FN Sales Channel"
         {
             Caption = 'Code';
             ToolTip = 'Specifies the value of the Code field.';
+            NotBlank = true;
         }
         field(2; Description; Text[50])
         {

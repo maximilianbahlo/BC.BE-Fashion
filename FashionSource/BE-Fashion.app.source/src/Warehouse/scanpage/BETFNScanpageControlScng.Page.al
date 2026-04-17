@@ -999,7 +999,7 @@ page 5407509 "BET FN Scanpage Control Scng"
         this.PackageHeader.Get(this.GeneralScanMgt_GC.CreatePackageHeader(this.WarehouseShipmentHeader, ''));
         this.PackageHeader.SetRecFilter();
         this.PackageCount_G += 1;
-        Commit();
+        Commit(); // persist the created package header before continuing package scanning
     end;
 
     local procedure DeletePackage()
@@ -1565,8 +1565,7 @@ page 5407509 "BET FN Scanpage Control Scng"
                     this.PackageHeader.Modify();
                     this.ScanConfirmSound();
                     this.UpdateInstructionText();
-                    Commit();
-
+                    Commit(); // persist the updated package before printing the package output
                     case this.Customer_GT."BET FN Package List" of
                         this.Customer_GT."BET FN Package List"::Label:                   // on label
                             begin

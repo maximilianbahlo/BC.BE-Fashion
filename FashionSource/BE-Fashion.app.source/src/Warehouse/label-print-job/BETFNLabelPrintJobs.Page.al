@@ -124,7 +124,7 @@ page 5079320 "BET FN Label Print Jobs"
                     if BETFNLabelPrintJobHeader.Status = BETFNLabelPrintJobHeader.Status::Open then
                         BETFNLabelPrintJobMgt.Release(BETFNLabelPrintJobHeader, true);
                     BETFNLabelPrintJobMgt.PrintLabels(BETFNLabelPrintJobHeader, true);
-                    Commit();
+                    Commit(); // persist the posted changes before printing the document
                 until BETFNLabelPrintJobHeader.Next() = 0;
     end;
 

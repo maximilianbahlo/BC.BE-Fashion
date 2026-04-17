@@ -15,6 +15,7 @@ table 5079345 "BET FN Barcode Key EAN"
         field(1; "Field 1"; Text[1])
         {
             Caption = 'Field 1';
+            NotBlank = true;
         }
         field(2; "Field 2"; Text[1])
         {

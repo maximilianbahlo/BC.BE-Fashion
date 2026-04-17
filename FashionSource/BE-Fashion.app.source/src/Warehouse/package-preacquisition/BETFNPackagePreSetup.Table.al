@@ -11,6 +11,7 @@ table 5581066 "BET FN Package Pre. Setup"
         field(1; "Primary Key"; Code[10])
         {
             Caption = 'Primary Key';
+            NotBlank = true;
         }
 
         field(2; "Package Preacquisition Nos."; Code[20])

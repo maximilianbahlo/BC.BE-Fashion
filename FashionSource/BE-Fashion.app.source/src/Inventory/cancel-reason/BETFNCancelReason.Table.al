@@ -18,6 +18,7 @@ table 5079404 "BET FN Cancel Reason"
         {
             Caption = 'Code';
             ToolTip = 'Specifies the Code.';
+            NotBlank = true;
         }
         field(2; Description; Text[50])
         {

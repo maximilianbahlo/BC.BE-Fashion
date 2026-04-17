@@ -58,12 +58,16 @@ page 5232544 "BET FN Colour Entry Buffer"
                             VendorColour_LT.Reset();
                             VendorColour_LT.SetRange("Vendor No.", Vendor_LT."No.");
                             if Page.RunModal(0, VendorColour_LT) = Action::LookupOK then
-                                Rec.Validate("Colour Code", VendorColour_LT."Vendor Colour Code")
-                            else
-                                exit;
+                                // Validate required to populate colour description, RGB values, and statistic colour code from lookup.
+#pragma warning disable PC0027
+                                Rec.Validate("Colour Code", VendorColour_LT."Vendor Colour Code");
+#pragma warning restore PC0027
                         end else
                             if Page.RunModal(Page::"BET FN Colours", Colour_LT) = Action::LookupOK then begin
+                                // Validate required to populate colour description, RGB values, and statistic colour code from lookup.
+#pragma warning disable PC0027
                                 Rec.Validate("Colour Code", Colour_LT.Code);
+#pragma warning restore PC0027
                                 RecRef_LTR.GetTable(Rec);
                                 PictureMgt_LC.GetColourPicture(RecRef_LTR);
                                 RecRef_LTR.SetTable(Rec);

@@ -1591,7 +1591,7 @@ page 5079373 "BET FN Purch Line Matrix Lot"
                 TempColourEntryBuffer_GTT.Init();
                 TempColourEntryBuffer_GTT.TransferFields(ColoursAssigned_LT);
 
-                TempColourEntryBuffer_GTT.Validate("Statistic Colour Code", ColoursAssigned_LT."Statistic Colour Code");
+                TempColourEntryBuffer_GTT."Statistic Colour Code" := ColoursAssigned_LT."Statistic Colour Code";
                 TempColourEntryBuffer_GTT."Colour Description" := ColoursAssigned_LT."Colour Description";
 
                 TempColourEntryBuffer_GTT."Vendor No." := PurchLine_PT."Buy-from Vendor No.";

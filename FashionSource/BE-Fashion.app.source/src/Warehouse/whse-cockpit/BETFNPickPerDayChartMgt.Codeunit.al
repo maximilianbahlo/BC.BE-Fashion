@@ -73,7 +73,7 @@
                 end;
             until BETFNPackageLineArchive_LT.Next() = 0;
 
-        Commit();
+        Commit(); // persist the current changes before opening the page
         Page.RunModal(Page::"BET FN Package Line List", TempBETFNPackageLine_LTT);
     end;
 

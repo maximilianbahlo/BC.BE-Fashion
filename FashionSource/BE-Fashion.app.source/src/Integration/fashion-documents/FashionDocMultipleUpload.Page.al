@@ -122,7 +122,10 @@ page 5594110 "Fashion Doc. Multiple Upload"
             if Page.RunModal(0, BETFNFNDocTypAssgdSelected) = Action::LookupOK then begin
                 TempBETFNFashionDocument.FindSet();
                 repeat
+                    // Validate required to set Storage Type Ex and Use for Factbox Scrolling based on selected attachment type.
+#pragma warning disable PC0027
                     TempBETFNFashionDocument.Validate("Attachment Type", BETFNFNDocTypAssgdSelected."Attachment Type");
+#pragma warning restore PC0027
                     TempBETFNFashionDocument.Modify(false);
                 until TempBETFNFashionDocument.Next() = 0;
             end;

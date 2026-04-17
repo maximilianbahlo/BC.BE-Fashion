@@ -164,9 +164,15 @@ codeunit 5232575 "BET FN Purchase Pr Calc Funcs"
         TempPurchaseHeader."Order Date" := PriceDate;
 
         if VendorCode <> '' then
+            // Validate required to populate Currency Code, Pay-to Vendor No. and other vendor defaults needed for price calculation.
+#pragma warning disable PC0027
             TempPurchaseHeader.Validate("Buy-from Vendor No.", VendorCode);
+#pragma warning restore PC0027
 
+        // Validate required to set Currency Factor, which is essential for correct price calculation.
+#pragma warning disable PC0027
         TempPurchaseHeader.Validate("Currency Code", CurrencyCode);
+#pragma warning restore PC0027
         TempPurchaseHeader."Expected Receipt Date" := PriceDate;
 
         TempPurchaseHeader."BET FN Order Type Variable" := PurchHeader_GT."BET FN Order Type Variable";
