@@ -99,7 +99,6 @@ page 5407704 "BET FN Scnp Repack Multi Order"
                     {
                         Caption = 'Whs. Shipment No.';
                         Editable = false;
-                        ToolTip = 'Specifies the number of the involved entry or record, according to the specified number series.';
                     }
                     field(CustomerNo; Customer_GT."No.")
                     {

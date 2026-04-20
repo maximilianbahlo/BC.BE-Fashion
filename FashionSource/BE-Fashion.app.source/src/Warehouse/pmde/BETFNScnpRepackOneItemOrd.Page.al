@@ -114,7 +114,6 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
                     {
                         Caption = 'Whs. Shipment No.';
                         Editable = false;
-                        ToolTip = 'Specifies the number of the involved entry or record, according to the specified number series.';
                     }
                     field(CustomerNo; Customer_GT."No.")
                     {

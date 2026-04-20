@@ -38,15 +38,12 @@ page 5407548 "BET FN Mob. Transf. Order Sub"
                 }
                 field(Quantity; Rec.Quantity)
                 {
-                    ToolTip = 'Specifies the quantity of the item that will be processed as the document stipulates.';
                 }
                 field("Qty. to Ship"; Rec."Qty. to Ship")
                 {
-                    ToolTip = 'Specifies the quantity of items that remain to be shipped.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies a description of the item.';
                 }
                 field("BET FN EAN Code"; Rec."BET FN EAN Code")
                 {
@@ -59,7 +56,6 @@ page 5407548 "BET FN Mob. Transf. Order Sub"
                 }
                 field("Variant Code"; Rec."Variant Code")
                 {
-                    ToolTip = 'Specifies the variant of the item on the line.';
                     Visible = false;
                 }
             }

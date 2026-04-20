@@ -25,7 +25,6 @@ page 5407568 "BET FN Temp Item List"
                 field(No; Rec."No.")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the number of the item.';
                 }
                 field(No2; Rec."No. 2")
                 {
@@ -36,7 +35,6 @@ page 5407568 "BET FN Temp Item List"
                 field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies a description of the item.';
                 }
                 field(Description2; Rec."Description 2")
                 {
@@ -58,7 +56,6 @@ page 5407568 "BET FN Temp Item List"
                 field(Inventory; Rec.Inventory)
                 {
                     ApplicationArea = Basic, Suite;
-                    ToolTip = 'Specifies how many units, such as pieces, boxes, or cans, of the item are in inventory.';
                 }
                 field(BaseUnitOfMeasure; Rec."Base Unit of Measure")
                 {

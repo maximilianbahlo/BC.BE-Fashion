@@ -8,16 +8,6 @@
       "justification": "[modified from Info] DrillDownPageId and LookupPageId must be defined for tables used in list pages"
     },
     {
-      "id": "AC0002",
-      "action": "Warning",
-      "justification": "[modified from Warning] Single-field primary key requires the NotBlank property"
-    },
-    {
-      "id": "AC0003",
-      "action": "Warning",
-      "justification": "[modified from Warning] Set NotBlank property to false when No. Series TableRelation exists"
-    },
-    {
       "id": "AC0004",
       "action": "Warning",
       "justification": "[modified from Info] Confirm() must be implemented through the Confirm Management codeunit"
@@ -26,11 +16,6 @@
       "id": "AC0006",
       "action": "Info",
       "justification": "[modified from Warning] Use the Page Management codeunit instead of invoking Page.Run directly"
-    },
-    {
-      "id": "AC0007",
-      "action": "Warning",
-      "justification": "[modified from Warning] Install and Upgrade codeunits should have Access set to Internal"
     },
     {
       "id": "AC0008",
@@ -99,7 +84,7 @@
     },
     {
       "id": "AC0029",
-      "action": "None",
+      "action": "Warning",
       "justification": "[modified from Info] Duplicate ToolTip between page and table field"
     },
     {
@@ -111,11 +96,6 @@
       "id": "AC0031",
       "action": "None",
       "justification": "[modified from Info] Informs the user that there are missing permission to access tabledata."
-    },
-    {
-      "id": "DC0001",
-      "action": "Warning",
-      "justification": "[modified from Warning] Commit requires a comment explaining why"
     },
     {
       "id": "DC0002",
@@ -243,19 +223,9 @@
       "justification": "[modified from Warning] EventSubscriber var keyword"
     },
     {
-      "id": "PC0013",
-      "action": "Warning",
-      "justification": "[modified from Warning] Record.Get procedure arguments"
-    },
-    {
       "id": "PC0018",
       "action": "Warning",
       "justification": "Page record method requires SourceTable"
-    },
-    {
-      "id": "PC0020",
-      "action": "Warning",
-      "justification": "[modified from Warning] Tables coupled with TransferFields must have matching fields."
     },
     {
       "id": "PC0021",
@@ -263,29 +233,9 @@
       "justification": "[modified from Info] TransferFields name mismatch"
     },
     {
-      "id": "PC0022",
-      "action": "Warning",
-      "justification": "[modified from Warning] Possible overflow assigning"
-    },
-    {
-      "id": "PC0023",
-      "action": "Warning",
-      "justification": "[modified from Warning] IsHandled parameter assignment"
-    },
-    {
       "id": "PC0025",
       "action": "Warning",
       "justification": "[modified from Info] ODataKeyFields should use SystemId"
-    },
-    {
-      "id": "PC0027",
-      "action": "Warning",
-      "justification": "[modified from Warning] Temporary record trigger invocation"
-    },
-    {
-      "id": "PC0028",
-      "action": "Warning",
-      "justification": "[modified from Warning] TableRelation field length"
     }
   ]
 }

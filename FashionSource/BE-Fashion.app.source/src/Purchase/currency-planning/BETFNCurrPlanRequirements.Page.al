@@ -84,13 +84,11 @@ page 5407620 "BET FN Curr Plan Requirements"
                     }
                     field(Name; Rec.Name)
                     {
-                        ToolTip = 'Specifies the vendor''s name. You can enter a maximum of 30 characters, both numbers and letters.';
                     }
                     field(NoOfOrders; Rec."No. of Orders")
                     {
                         Editable = false;
                         Visible = false;
-                        ToolTip = 'Specifies the number of purchase orders that exist for the vendor.';
                     }
                     field(Field1; MATRIX_CellData_G[1])
                     {

@@ -73,7 +73,6 @@ page 5407597 "BET FN Store S. Ret. Order Sub"
                 field("Return Reason Code"; Rec."Return Reason Code")
                 {
                     ShowMandatory = Rec.Type <> Rec.Type::" ";
-                    ToolTip = 'Specifies the code explaining why the item was returned.';
                 }
                 field("Unit Price"; Rec."Unit Price")
                 {

@@ -27,7 +27,6 @@ page 5407574 "BET FN Mobile Transfer Order"
                 {
                     ApplicationArea = Location;
                     Importance = Promoted;
-                    ToolTip = 'Specifies the number of the involved entry or record, according to the specified number series.';
                     Visible = DocNoVisible;
 
                     trigger OnAssistEdit()
@@ -41,7 +40,6 @@ page 5407574 "BET FN Mobile Transfer Order"
                     ApplicationArea = Location;
                     Editable = (Rec.Status = Rec.Status::Open) and EnableTransferFields;
                     Importance = Promoted;
-                    ToolTip = 'Specifies the code of the location that items are transferred from.';
 
                     trigger OnValidate()
                     begin
@@ -54,7 +52,6 @@ page 5407574 "BET FN Mobile Transfer Order"
                     ApplicationArea = Location;
                     Editable = (Rec.Status = Rec.Status::Open) and EnableTransferFields;
                     Importance = Promoted;
-                    ToolTip = 'Specifies the code of the location that the items are transferred to.';
 
                     trigger OnValidate()
                     begin
@@ -78,34 +75,29 @@ page 5407574 "BET FN Mobile Transfer Order"
                     ApplicationArea = Location;
                     Editable = EnableTransferFields;
                     Enabled = (not Rec."Direct Transfer") and (Rec.Status = Rec.Status::Open);
-                    ToolTip = 'Specifies the in-transit code for the transfer order, such as a shipping agent.';
                 }
                 field("Shortcut Dimension 1 Code"; Rec."Shortcut Dimension 1 Code")
                 {
                     ApplicationArea = Dimensions;
                     Editable = EnableTransferFields;
                     Importance = Additional;
-                    ToolTip = 'Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.';
                 }
                 field("Shortcut Dimension 2 Code"; Rec."Shortcut Dimension 2 Code")
                 {
                     ApplicationArea = Dimensions;
                     Editable = EnableTransferFields;
                     Importance = Additional;
-                    ToolTip = 'Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.';
                 }
                 field("Assigned User ID"; Rec."Assigned User ID")
                 {
                     ApplicationArea = Location;
                     Editable = EnableTransferFields;
                     Importance = Additional;
-                    ToolTip = 'Specifies the ID of the user who is responsible for the document.';
                 }
                 field(Status; Rec.Status)
                 {
                     ApplicationArea = Location;
                     Importance = Promoted;
-                    ToolTip = 'Specifies whether the transfer order is open or has been released for warehouse handling.';
                 }
                 group("BET FN Fast Entry")
                 {

@@ -358,7 +358,6 @@ page 5138672 "BET FN Ingredient Card"
                 field(Critical; Rec.Critical)
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies if the item is included in availability calculations to promise a shipment date for its parent item.';
                 }
                 field("Safety Lead Time"; Rec."Safety Lead Time")
                 {

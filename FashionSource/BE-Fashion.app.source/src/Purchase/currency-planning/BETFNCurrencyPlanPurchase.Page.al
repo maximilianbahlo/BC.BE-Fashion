@@ -20,15 +20,12 @@ page 5407609 "BET FN Currency Plan Purchase"
                 Editable = false;
                 field(No; Rec."No.")
                 {
-                    ToolTip = 'Specifies the number of the involved entry or record, according to the specified number series.';
                 }
                 field(Name; Rec.Name)
                 {
-                    ToolTip = 'Specifies the name of the bank where you have the bank account.';
                 }
                 field(CurrencyCode; Rec."Currency Code")
                 {
-                    ToolTip = 'Specifies the relevant currency code for the bank account.';
                 }
             }
             part(Control73309; "BET FN Curr Plan Purch Subpage")

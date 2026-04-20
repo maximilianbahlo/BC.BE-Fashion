@@ -119,20 +119,16 @@ page 5138689 "BET FN Model List"
                 }
                 field("Base Unit of Measure"; Rec."Base Unit of Measure")
                 {
-                    ToolTip = 'Specifies the base unit used to measure the item, such as piece, box, or pallet. The base unit of measure also serves as the conversion basis for alternate units of measure.';
                 }
                 field("Costing Method"; Rec."Costing Method")
                 {
-                    ToolTip = 'Specifies how the item''s cost flow is recorded and whether an actual or budgeted value is capitalized and used in the cost calculation.';
                     Visible = false;
                 }
                 field("Cost is Adjusted"; Rec."Cost is Adjusted")
                 {
-                    ToolTip = 'Specifies whether the item''s unit cost has been adjusted, either automatically or manually.';
                 }
                 field("Inventory Posting Group"; Rec."Inventory Posting Group")
                 {
-                    ToolTip = 'Specifies links between business transactions made for the item and an inventory account in the general ledger, to group amounts for that item type.';
                     Visible = false;
                 }
                 field("Gen. Prod. Posting Group"; Rec."Gen. Prod. Posting Group")

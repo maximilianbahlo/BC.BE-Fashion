@@ -323,7 +323,6 @@ page 5079217 "BET FN Bundle Card"
                 field(Critical; Rec.Critical)
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies if the item is included in availability calculations to promise a shipment date for its parent item.';
                 }
                 field("Safety Lead Time"; Rec."Safety Lead Time")
                 {
@@ -1622,6 +1621,7 @@ page 5079217 "BET FN Bundle Card"
         this.OrderMultipleEnable := OrderMultipleEnabled;
         this.IncludeInventoryEnable := IncludeInventoryEnabled;
     end;
+
     procedure FashionFindPlan(ItemNo: Code[20]; ColourCodeText: Text[250]; VendorNo: Code[20]; ProdGroupCode: Code[10]; DivisCode: Code[10]; ItemCatCode: Code[10]; SaisCode: Code[10]) Found: Boolean
     var
         DivisTab: Record "BET FN Division";

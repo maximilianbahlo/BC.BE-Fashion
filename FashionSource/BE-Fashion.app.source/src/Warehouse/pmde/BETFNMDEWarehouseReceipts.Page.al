@@ -28,7 +28,6 @@ page 5407717 "BET FN MDE Warehouse Receipts"
                 ShowCaption = false;
                 field("No."; Rec."No.")
                 {
-                    ToolTip = 'Specifies the number of the involved entry or record, according to the specified number series.';
                 }
                 field("Destination Type"; Rec."BET FN Destination Type")
                 {

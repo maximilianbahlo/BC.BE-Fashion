@@ -22,7 +22,6 @@ page 5407718 "BET FN MDE Warehouse Activ Lt"
                 {
                     ApplicationArea = Warehouse;
                     StyleExpr = StyleMeAssigned_G;
-                    ToolTip = 'Specifies the number of the involved entry or record, according to the specified number series.';
                 }
                 field("Shipment Date"; Rec."Shipment Date")
                 {
@@ -39,7 +38,6 @@ page 5407718 "BET FN MDE Warehouse Activ Lt"
                 {
                     ApplicationArea = Warehouse;
                     StyleExpr = StyleMeAssigned_G;
-                    ToolTip = 'Specifies the ID of the user who is responsible for the document.';
                 }
             }
         }

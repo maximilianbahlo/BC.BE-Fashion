@@ -44,12 +44,10 @@ page 5079303 "BET FN Pstd Sales Shpts Selctn"
                 }
                 field("Sell-to Country/Region Code"; Rec."Sell-to Country/Region Code")
                 {
-                    ToolTip = 'Specifies the country/region code of the customer''s main address.';
                     Visible = false;
                 }
                 field("Sell-to Contact"; Rec."Sell-to Contact")
                 {
-                    ToolTip = 'Specifies the name of the contact person at the customer''s main address.';
                     Visible = false;
                 }
                 field("Bill-to Customer No."; Rec."Bill-to Customer No.")
@@ -59,12 +57,10 @@ page 5079303 "BET FN Pstd Sales Shpts Selctn"
                 }
                 field("Bill-to Name"; Rec."Bill-to Name")
                 {
-                    ToolTip = 'Specifies the name of the customer that you send or sent the invoice or credit memo to.';
                     Visible = false;
                 }
                 field("Bill-to Post Code"; Rec."Bill-to Post Code")
                 {
-                    ToolTip = 'Specifies the postal code of the customer''s billing address.';
                     Visible = false;
                 }
                 field("Bill-to Country/Region Code"; Rec."Bill-to Country/Region Code")
@@ -74,7 +70,6 @@ page 5079303 "BET FN Pstd Sales Shpts Selctn"
                 }
                 field("Bill-to Contact"; Rec."Bill-to Contact")
                 {
-                    ToolTip = 'Specifies the name of the contact person at the customer''s billing address.';
                     Visible = false;
                 }
                 field("Ship-to Code"; Rec."Ship-to Code")
@@ -84,12 +79,10 @@ page 5079303 "BET FN Pstd Sales Shpts Selctn"
                 }
                 field("Ship-to Name"; Rec."Ship-to Name")
                 {
-                    ToolTip = 'Specifies the name of the customer at the address that the items are shipped to.';
                     Visible = false;
                 }
                 field("Ship-to Post Code"; Rec."Ship-to Post Code")
                 {
-                    ToolTip = 'Specifies the postal code of the address that the items are shipped to.';
                     Visible = false;
                 }
                 field("Ship-to Country/Region Code"; Rec."Ship-to Country/Region Code")
@@ -116,43 +109,35 @@ page 5079303 "BET FN Pstd Sales Shpts Selctn"
                 field("Shortcut Dimension 1 Code"; Rec."Shortcut Dimension 1 Code")
                 {
                     ApplicationArea = Dimensions;
-                    ToolTip = 'Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.';
                     Visible = false;
                 }
                 field("Shortcut Dimension 2 Code"; Rec."Shortcut Dimension 2 Code")
                 {
                     ApplicationArea = Dimensions;
-                    ToolTip = 'Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.';
                     Visible = false;
                 }
                 field("Currency Code"; Rec."Currency Code")
                 {
                     ApplicationArea = Suite;
-                    ToolTip = 'Specifies the currency code of the shipment.';
                 }
                 field("Location Code"; Rec."Location Code")
                 {
                     ApplicationArea = Location;
-                    ToolTip = 'Specifies the location from which the items were shipped.';
                     Visible = true;
                 }
                 field("No. Printed"; Rec."No. Printed")
                 {
-                    ToolTip = 'Specifies how many times the document has been printed.';
                 }
                 field("Document Date"; Rec."Document Date")
                 {
-                    ToolTip = 'Specifies the date when the related document was created.';
                     Visible = false;
                 }
                 field("Requested Delivery Date"; Rec."Requested Delivery Date")
                 {
-                    ToolTip = 'Specifies the date that the customer has asked for the order to be delivered.';
                     Visible = false;
                 }
                 field("Shipment Method Code"; Rec."Shipment Method Code")
                 {
-                    ToolTip = 'Specifies the delivery conditions of the related shipment, such as free on board (FOB).';
                 }
                 field("Shipment Method Description"; Rec."BET FN Shipment Method Desc")
                 {
@@ -176,12 +161,10 @@ page 5079303 "BET FN Pstd Sales Shpts Selctn"
 #pragma warning restore AL0432
                 {
                     ApplicationArea = Suite;
-                    ToolTip = 'Specifies the shipping agent''s package number.';
                     Visible = false;
                 }
                 field("Shipment Date"; Rec."Shipment Date")
                 {
-                    ToolTip = 'Specifies when items on the document are shipped or were shipped. A shipment date is usually calculated from a requested delivery date plus lead time.';
                     Visible = false;
                 }
                 field("Payment Method Code"; Rec."Payment Method Code")
@@ -222,7 +205,6 @@ page 5079303 "BET FN Pstd Sales Shpts Selctn"
                 }
                 field("External Document No."; Rec."External Document No.")
                 {
-                    ToolTip = 'Specifies the number that the customer uses in their own system to refer to this sales document.';
                     Visible = false;
                 }
             }

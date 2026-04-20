@@ -27,19 +27,15 @@ page 5407575 "BET FN Mobile Transfer Orders"
 
                 field("No."; Rec."No.")
                 {
-                    ToolTip = 'Specifies the number of the involved entry or record, according to the specified number series.';
                 }
                 field("Transfer-from Code"; Rec."Transfer-from Code")
                 {
-                    ToolTip = 'Specifies the code of the location that items are transferred from.';
                 }
                 field("Transfer-to Code"; Rec."Transfer-to Code")
                 {
-                    ToolTip = 'Specifies the code of the location that the items are transferred to.';
                 }
                 field(Status; Rec.Status)
                 {
-                    ToolTip = 'Specifies whether the transfer order is open or has been released for warehouse handling.';
                 }
                 field("BET FN Quantity"; Rec."BET FN Quantity")
                 {
@@ -55,7 +51,6 @@ page 5407575 "BET FN Mobile Transfer Orders"
                 }
                 field("Shipment Date"; Rec."Shipment Date")
                 {
-                    ToolTip = 'Specifies when items on the document are shipped or were shipped. A shipment date is usually calculated from a requested delivery date plus lead time.';
                 }
             }
         }

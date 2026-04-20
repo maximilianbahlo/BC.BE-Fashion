@@ -70,12 +70,10 @@ pageextension 5407717 "BET FN Location List Ext" extends "Location List"
             field("BET FN Require Receive"; Rec."Require Receive")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies if the location requires a receipt document when receiving items.';
             }
             field("BET FN Require Shipment"; Rec."Require Shipment")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies if the location requires a shipment document when shipping items.';
             }
             field("BET FN Advice Location"; Rec."BET FN Advice Location")
             {
@@ -89,7 +87,6 @@ pageextension 5407717 "BET FN Location List Ext" extends "Location List"
             field("BET FN Use As In-Transit"; Rec."Use As In-Transit")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies that this location is an in-transit location.';
             }
             field("BET FN Location Price Group"; Rec."BET FN Location Price Group")
             {

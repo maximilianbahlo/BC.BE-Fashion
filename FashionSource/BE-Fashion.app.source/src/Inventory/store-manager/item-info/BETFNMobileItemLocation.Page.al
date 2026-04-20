@@ -23,12 +23,10 @@ page 5232698 "BET FN Mobile Item Location"
                 field("Location Code"; Rec."Location Code")
                 {
                     Caption = 'Location Code';
-                    ToolTip = 'Specifies the code of the location in which the employee works.';
                 }
                 field(Default; Rec.Default)
                 {
                     Caption = 'Default';
-                    ToolTip = 'Specifies that the location code that is defined as the default location for this employee''s activities.';
                 }
 
             }

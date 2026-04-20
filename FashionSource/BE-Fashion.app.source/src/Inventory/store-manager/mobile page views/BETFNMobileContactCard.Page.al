@@ -30,7 +30,6 @@ page 5407562 "BET FN Mobile Contact Card"
                 {
                     ApplicationArea = Basic, Suite;
                     Importance = Additional;
-                    ToolTip = 'Specifies the salutation code that will be used when you interact with the contact. The salutation code is only used in Word documents. To see a list of the salutation codes already defined, click the field.';
                 }
                 field("BET FN Salutation Description"; Rec."BET FN Salutation Description")
                 {
@@ -90,28 +89,23 @@ page 5407562 "BET FN Mobile Contact Card"
                     field(Address; Rec.Address)
                     {
                         ApplicationArea = Basic, Suite;
-                        ToolTip = 'Specifies the contact''s address.';
                     }
                     field("Address 2"; Rec."Address 2")
                     {
                         ApplicationArea = Basic, Suite;
-                        ToolTip = 'Specifies additional address information.';
                     }
                     field("Country/Region Code"; Rec."Country/Region Code")
                     {
                         ApplicationArea = Basic, Suite;
-                        ToolTip = 'Specifies the country/region of the address.';
                     }
                     field("Post Code"; Rec."Post Code")
                     {
                         ApplicationArea = Basic, Suite;
                         Importance = Promoted;
-                        ToolTip = 'Specifies the postal code.';
                     }
                     field(City; Rec.City)
                     {
                         ApplicationArea = Basic, Suite;
-                        ToolTip = 'Specifies the city where the contact is located.';
                     }
                     field(ShowMap; ShowMapLbl)
                     {
@@ -135,26 +129,22 @@ page 5407562 "BET FN Mobile Contact Card"
                     field("Phone No."; Rec."Phone No.")
                     {
                         ApplicationArea = Basic, Suite;
-                        ToolTip = 'Specifies the contact''s phone number.';
                     }
                     field("Mobile Phone No."; Rec."Mobile Phone No.")
                     {
                         ApplicationArea = Basic, Suite;
-                        ToolTip = 'Specifies the contact''s mobile telephone number.';
                     }
                     field("E-Mail"; Rec."E-Mail")
                     {
                         ApplicationArea = Basic, Suite;
                         ExtendedDatatype = EMail;
                         Importance = Promoted;
-                        ToolTip = 'Specifies the email address of the contact.';
                     }
                     field("Fax No."; Rec."Fax No.")
                     {
                         ApplicationArea = Basic, Suite;
                         Importance = Additional;
                         Visible = false;
-                        ToolTip = 'Specifies the contact''s fax number.';
                     }
 #pragma warning disable AL0432
                     field("Home Page"; Rec."Home Page")
@@ -162,19 +152,16 @@ page 5407562 "BET FN Mobile Contact Card"
                     {
                         ApplicationArea = Basic, Suite;
                         Visible = false;
-                        ToolTip = 'Specifies the contact''s web site.';
                     }
                     field("Correspondence Type"; Rec."Correspondence Type")
                     {
                         ApplicationArea = Basic, Suite;
                         Importance = Additional;
-                        ToolTip = 'Specifies the preferred type of correspondence for the interaction.';
                     }
                     field("Language Code"; Rec."Language Code")
                     {
                         ApplicationArea = Basic, Suite;
                         Importance = Promoted;
-                        ToolTip = 'Specifies the language that is used when translating specified text on documents to foreign business partner, such as an item description on an order confirmation.';
                     }
                 }
             }

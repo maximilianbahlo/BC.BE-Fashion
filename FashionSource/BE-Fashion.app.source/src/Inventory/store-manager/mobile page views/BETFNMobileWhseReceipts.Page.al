@@ -24,7 +24,6 @@ page 5407557 "BET FN Mobile Whse Receipts"
                 field("No."; Rec."No.")
                 {
                     ApplicationArea = Warehouse;
-                    ToolTip = 'Specifies the number of the involved entry or record, according to the specified number series.';
                 }
                 field("Expected Receipt Date"; Rec."BET FN Expected Receipt Date")
                 {
@@ -34,7 +33,6 @@ page 5407557 "BET FN Mobile Whse Receipts"
                 field("Location Code"; Rec."Location Code")
                 {
                     ApplicationArea = Location;
-                    ToolTip = 'Specifies the code of the location in which the items are being received.';
                 }
                 field("Vendor No"; Rec."BET FN Vendor No")
                 {

@@ -72,7 +72,6 @@ page 5407596 "BET FN Store S. Return Order"
                 field("Payment Method Code"; Rec."Payment Method Code")
                 {
                     ApplicationArea = Basic, Suite;
-                    ToolTip = 'Specifies how to make payment, such as with bank transfer, cash, or check.';
                     Importance = Additional;
                     Visible = IsPaymentMethodCodeVisible;
                 }
