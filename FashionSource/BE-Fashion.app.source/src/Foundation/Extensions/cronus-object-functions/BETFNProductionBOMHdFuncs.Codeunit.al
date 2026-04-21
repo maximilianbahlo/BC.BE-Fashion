@@ -83,4 +83,10 @@ codeunit 5079474 "BET FN Production BOM Hd Funcs"
                 Error(NoIsNotUniqueErr);
         end;
     end;
+
+    procedure OnBeforeCheckVariantIfMandatory(ProductionBOMLine: Record "Production BOM Line"; var IsHandled: Boolean)
+    begin
+        if ProductionBOMLine."BET FN Base BOM" then
+            IsHandled := true;
+    end;
 }

@@ -13,4 +13,12 @@ codeunit 5079475 "BET FN T99000771ProdBOMHeadeEH"
     begin
         BETFNProductionBOMHdFuncs.OnAfterValidateStatus_FN(Rec, xRec, CurrFieldNo);
     end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Production BOM Header", OnBeforeCheckVariantIfMandatory, '', false, false)]
+    local procedure "Production BOM Header_OnBeforeCheckVariantIfMandatory"(var ProductionBOMHeader: Record "Production BOM Header"; xProductionBOMHeader: Record "Production BOM Header"; var ProductionBOMLine: Record "Production BOM Line"; var IsHandled: Boolean)
+    var
+        ProductionBOMHdFuncs: Codeunit "BET FN Production BOM Hd Funcs";
+    begin
+        ProductionBOMHdFuncs.OnBeforeCheckVariantIfMandatory(ProductionBOMLine, IsHandled);
+    end;
 }
