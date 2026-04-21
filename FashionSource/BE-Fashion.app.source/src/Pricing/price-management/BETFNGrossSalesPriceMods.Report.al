@@ -6,7 +6,7 @@ report 5079252 "BET FN Gross Sales Price Mods"
 {
 
     ApplicationArea = All;
-    UsageCategory = ReportsAndAnalysis;
+    UsageCategory = None;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/GrossSalesPriceMod.rdlc';
 
