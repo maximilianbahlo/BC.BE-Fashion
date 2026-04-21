@@ -1,10 +1,10 @@
 namespace BeTerna.Fashion.Foundation;
 using BeTerna.Fashion.EDI;
+using BeTerna.Fashion.Intercompany;
 using BeTerna.Fashion.Inventory;
 using BeTerna.Fashion.Pricing;
 using BeTerna.Fashion.Sales;
 using BeTerna.Fashion.Warehouse;
-using System;
 using System.Security.AccessControl;
 
 permissionset 5138646 "FN Sales Agent, View"
@@ -15,6 +15,7 @@ permissionset 5138646 "FN Sales Agent, View"
     IncludedPermissionSets =
         "FN Base",
         "FN Core - View",
+        "FN Intercomp - View",
         "MDA-Item - View",
         "MDA-Inv - View",
         "MDA-Sales - View",
@@ -39,5 +40,5 @@ permissionset 5138646 "FN Sales Agent, View"
         "EMP - View",
         "InvStat - View",
         "InvPost - View",
-        "D365 SALES";
+        "D365 READ";
 }

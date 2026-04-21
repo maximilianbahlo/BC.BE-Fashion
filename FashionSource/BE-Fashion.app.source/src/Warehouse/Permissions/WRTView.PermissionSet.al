@@ -13,5 +13,6 @@ permissionset 5079469 "WRT - View"
         tabledata "BET FN Advice Line" = R,
         tabledata "BET FN Posted Advice Header" = R,
         tabledata "BET FN Posted Advice Line" = R,
-        tabledata "BET FN Receipt Difference" = R;
+        tabledata "BET FN Receipt Difference" = R,
+        tabledata "BET FN Container Type" = R;
 }

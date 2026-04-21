@@ -45,6 +45,5 @@ permissionset 5138637 "FN Purchaser, View"
         "D365 PURCH DOC, EDIT",
         "D365 WHSE, VIEW",
         "D365 VENDOR, VIEW",
-        "Process Chain View"
-;
+        "Process Chain View";
 }

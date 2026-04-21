@@ -24,8 +24,13 @@ permissionset 5138650 "FN WhseEmpl, Edit"
         "EOD - Edit",
         "EOR - Edit",
         "EOP - Edit",
+        "EXP - Edit",
         "QAG - Edit",
         "LPT - Edit",
         "FRD - Edit",
-        "D365 WHSE, EDIT";
+        "D365 WHSE, EDIT",
+        "D365 SALES DOC, POST",
+        "D365 PURCH DOC, POST",
+        "Warehouse Documents - Edit",
+        "Warehouse Documents - Post";
 }

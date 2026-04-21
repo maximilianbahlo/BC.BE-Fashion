@@ -1,5 +1,8 @@
 namespace BeTerna.Fashion.Foundation;
+
+using BeTerna.Fashion.CRM;
 using BeTerna.Fashion.EDI;
+using BeTerna.Fashion.Intercompany;
 using BeTerna.Fashion.Inventory;
 using BeTerna.Fashion.Purchase;
 using BeTerna.Fashion.Sales;
@@ -14,6 +17,8 @@ permissionset 5138649 "FN WhseEmpl, View"
     IncludedPermissionSets =
         "FN Base",
         "FN Core - View",
+        "FN Intercomp - View",
+        "MAI - View",
         "MDA-Inv - View",
         "MDA-Item - View",
         "MDA-Whse - View",
@@ -39,5 +44,7 @@ permissionset 5138649 "FN WhseEmpl, View"
         "QAG - View",
         "LPT - View",
         "FRD - View",
-        "D365 WHSE, VIEW";
+        "D365 WHSE, VIEW",
+        "D365 IC, VIEW",
+        "Inventory - View";
 }

@@ -10,5 +10,6 @@ permissionset 5079228 "Gen-Sales - Edit"
         tabledata "BET FN Shipment Date" = RIMD,
         tabledata "BET FN Sales Cancel Entry" = Rimd,
         tabledata "BET FN Sales Canc. Entry Ar." = Rimd,
-        tabledata "BET FN Customer Blk Chglog Ent" = Rimd;
+        tabledata "BET FN Customer Blk Chglog Ent" = Rimd,
+        tabledata "BET FN Value Added Serv. Ass." = Rimd;
 }
