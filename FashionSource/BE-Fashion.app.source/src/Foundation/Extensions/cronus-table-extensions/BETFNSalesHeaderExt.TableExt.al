@@ -929,6 +929,11 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             Caption = 'Return Type';
             DataClassification = CustomerContent;
             ToolTip = 'Specifies the type of the return order.';
+
+            trigger OnValidate()
+            begin
+                TestStatusOpen();
+            end;
         }
     }
 

@@ -20,6 +20,7 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
             field("BET FN ReturnType"; Rec."BET FN ReturnType")
             {
                 ApplicationArea = All;
+                Editable = Rec.Status = Rec.Status::Open;
             }
         }
         addbefore(Status)
@@ -87,6 +88,14 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
                     Rec.Validate("Sell-to Customer No.", CustomerSearch_LP.GetSelectedCustomerNo());
                 CurrPage.Update(true);
             end;
+        }
+
+        addafter("External Document No.")
+        {
+            field("BET FN Location Code"; Rec."Location Code")
+            {
+                ApplicationArea = All;
+            }
         }
 
         addafter("Foreign Trade")
@@ -393,6 +402,9 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
         addfirst(Category_Process)
         {
             actionref("BET FN Create Shipping Label_Promoted"; "BET FN Create Shipping Label")
+            {
+            }
+            actionref("BET FN Register Return Order_Promoted"; "BET FN Register Return Order")
             {
             }
         }
