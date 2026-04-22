@@ -70,7 +70,8 @@ codeunit 5232629 "Process Chain Facade"
     var
         ProcessChainSetup: Record "Process Chain Setup";
     begin
-        ProcessChainSetup.Get();
+        if not ProcessChainSetup.Get() then
+            exit(false);
         exit(ProcessChainSetup."Show PO Proc. Chain on Item");
     end;
 
