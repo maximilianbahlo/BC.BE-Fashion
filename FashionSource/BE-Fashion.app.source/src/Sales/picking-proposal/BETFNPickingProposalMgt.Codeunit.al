@@ -1614,6 +1614,16 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         until PickingProposalPreselection_PT.Next() = 0;
 
         PreselectionSetAllocated(PickingProposalHeader_PT);
+
+        PickingProposalPreselection_LT.Reset();
+        PickingProposalPreselection_LT.SetRange("Document No.", PickingProposalHeader_PT."No.");
+        PickingProposalPreselection_LT.SetRange("Line Type", PickingProposalPreselection_LT."Line Type"::"Sales Order");
+        PickingProposalPreselection_LT.SetRange(Allocated, true);
+        if PickingProposalPreselection_LT.IsEmpty() and (PickingProposalHeader_PT.Status = PickingProposalHeader_PT.Status::Allocated) then begin
+            PickingProposalHeader_PT.Status := PickingProposalHeader_PT.Status::"Preselection created";
+            PickingProposalHeader_PT.Modify();
+        end;
+
         Dialog_L.Close();
     end;
 
