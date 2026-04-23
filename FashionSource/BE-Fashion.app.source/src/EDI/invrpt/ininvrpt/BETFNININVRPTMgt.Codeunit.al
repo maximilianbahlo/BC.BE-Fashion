@@ -760,6 +760,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
 
         exit(not ININVRPTHeader_PT."Has Error");
     end;
+
     internal procedure GetEDIPartnerFromGLN(GLN_P: Text[13]; var EDIPartner_P: Code[10]): Boolean
     var
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
@@ -1638,7 +1639,9 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         Item_LT: Record Item;
         FashionSetup_LT: Record "BET FN Fashion Setup";
         Location_LT: Record Location;
+        CalcPhysInvtOrderLinesWithQuery: Report "BET FN CalcPhysInvtOrderLines";
         CalcPhysInvtOrderLines: Report "Calc. Phys. Invt. Order Lines";
+        PhysInvtManagement: Codeunit "BET FN Physical Inventory Mgt";
         PhysInvtOrderAlreadyExistingErr: Label 'Phys. Inventory Order already existing for Location %1', Comment = '%1';
         ValueMustNotBeEmptyFashionSetupErr: Label 'The value of the field "%1" in "%2" must not be empty.', Comment = '%1 = Fieldcaption, %2 = TableCaption';
     begin
@@ -1683,13 +1686,23 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         Item_LT.SetRange("Location Filter", PhysInventoryOrderHeader_PT."Location Code");
         Item_LT.SetRange("Date Filter", 0D, PhysInventoryOrderHeader_PT."Posting Date");
 
-        Clear(CalcPhysInvtOrderLines);
-        CalcPhysInvtOrderLines.SetTableView(Item_LT);
-        CalcPhysInvtOrderLines.InitializeRequest(false, true); // statt SetCalcExpectedQty_FN(true);
-        CalcPhysInvtOrderLines.SetPhysInvtOrderHeader(PhysInventoryOrderHeader_PT);
-        CalcPhysInvtOrderLines.SetHideValidationDialog(true);
-        CalcPhysInvtOrderLines.UseRequestPage(false);
-        CalcPhysInvtOrderLines.RunModal();
+        if not PhysInvtManagement.GetFnSetupUsePhysInventoryQuery() then begin
+            Clear(CalcPhysInvtOrderLines);
+            CalcPhysInvtOrderLines.SetTableView(Item_LT);
+            CalcPhysInvtOrderLines.InitializeRequest(false, true); // statt SetCalcExpectedQty_FN(true);
+            CalcPhysInvtOrderLines.SetPhysInvtOrderHeader(PhysInventoryOrderHeader_PT);
+            CalcPhysInvtOrderLines.SetHideValidationDialog(true);
+            CalcPhysInvtOrderLines.UseRequestPage(false);
+            CalcPhysInvtOrderLines.RunModal();
+        end else begin
+            Clear(CalcPhysInvtOrderLinesWithQuery);
+            CalcPhysInvtOrderLinesWithQuery.SetTableView(Item_LT);
+            CalcPhysInvtOrderLinesWithQuery.InitializeRequest(false, true);
+            CalcPhysInvtOrderLinesWithQuery.SetPhysInvtOrderHeader(PhysInventoryOrderHeader_PT);
+            CalcPhysInvtOrderLinesWithQuery.SetHideValidationDialog(true);
+            CalcPhysInvtOrderLinesWithQuery.UseRequestPage(false);
+            CalcPhysInvtOrderLinesWithQuery.RunModal();
+        end;
     end;
 
     procedure CreatePhysInventoryRecord(ININVRPTHeader_PT: Record "BET FN IN INVRPT Header"; PhysInventoryOrderHeader_PT: Record "Phys. Invt. Order Header"; var PhysInvtRecordingHeader_PT: Record "Phys. Invt. Record Header")

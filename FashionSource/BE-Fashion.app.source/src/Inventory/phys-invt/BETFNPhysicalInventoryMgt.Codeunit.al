@@ -731,6 +731,7 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         PhysInventoryOrderHeader_LT: Record "Phys. Invt. Order Header";
         PhysInventoryOrderLine_LT: Record "Phys. Invt. Order Line";
         CalcPhysInvtOrderLines_LR: Report "Calc. Phys. Invt. Order Lines";
+        CalcPhysInvtOrderLinesWithQuery: Report "BET FN CalcPhysInvtOrderLines";
         // CreationDate_L: Date;
         PhysInvtOrderForLocationAlreadyExistsMsg: Label 'There is already an existing phys. inventory order for location %1.', Comment = '%1';
     begin
@@ -765,14 +766,22 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         PhysInventoryOrderHeader_LT."BET FN Crtd By Phys Invt Mgt" := true;
         PhysInventoryOrderHeader_LT.Modify(true);
 
-        if PhysInventoryManagement_PT."Phys. Inventory Type" = PhysInventoryManagement_PT."Phys. Inventory Type"::"Phys. Inventory" then begin
-            Clear(CalcPhysInvtOrderLines_LR);
-            CalcPhysInvtOrderLines_LR.SetHideValidationDialog(HideDialog_G);
-            CalcPhysInvtOrderLines_LR.SetPhysInvtOrderHeader(PhysInventoryOrderHeader_LT);
-            CalcPhysInvtOrderLines_LR.InitializeRequest(false, true); // statt SetCalcExpectedQty_FN(true);
-            CalcPhysInvtOrderLines_LR.UseRequestPage := false;
-            CalcPhysInvtOrderLines_LR.Run();
-        end;
+        if PhysInventoryManagement_PT."Phys. Inventory Type" = PhysInventoryManagement_PT."Phys. Inventory Type"::"Phys. Inventory" then
+            if not GetFnSetupUsePhysInventoryQuery() then begin
+                Clear(CalcPhysInvtOrderLines_LR);
+                CalcPhysInvtOrderLines_LR.SetHideValidationDialog(HideDialog_G);
+                CalcPhysInvtOrderLines_LR.SetPhysInvtOrderHeader(PhysInventoryOrderHeader_LT);
+                CalcPhysInvtOrderLines_LR.InitializeRequest(false, true); // statt SetCalcExpectedQty_FN(true);
+                CalcPhysInvtOrderLines_LR.UseRequestPage := false;
+                CalcPhysInvtOrderLines_LR.Run();
+            end else begin
+                Clear(CalcPhysInvtOrderLinesWithQuery);
+                CalcPhysInvtOrderLinesWithQuery.SetHideValidationDialog(HideDialog_G);
+                CalcPhysInvtOrderLinesWithQuery.SetPhysInvtOrderHeader(PhysInventoryOrderHeader_LT);
+                CalcPhysInvtOrderLinesWithQuery.InitializeRequest(false, true);
+                CalcPhysInvtOrderLinesWithQuery.UseRequestPage := false;
+                CalcPhysInvtOrderLinesWithQuery.Run();
+            end;
 
         PhysInventoryOrderLine_LT.Reset();
         PhysInventoryOrderLine_LT.SetRange("Document No.", PhysInventoryOrderHeader_LT."No.");

@@ -43,6 +43,10 @@ pageextension 5407719 "BET FN Physical Invt Ord Ext" extends "Physical Inventory
                 end;
             }
         }
+        addafter(CalculateLines_Promoted)
+        {
+            actionref(BETFNCalculateLines_Promoted; BETFNCalculateLines) { }
+        }
         addafter("Post and &Print")
         {
             action("BET FN Post and &Print")
