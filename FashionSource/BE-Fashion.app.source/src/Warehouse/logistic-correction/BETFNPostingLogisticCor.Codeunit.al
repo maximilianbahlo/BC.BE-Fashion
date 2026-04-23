@@ -69,6 +69,9 @@ codeunit 5407654 "BET FN Posting Logistic Cor"
                 if not ConfirmManagement.GetResponse(StrSubstNo(PostingDateDifferentToWorkDateQst, LogisticCorrectionHeader."Posting Date", WorkDate()), false) then
                     Error('');
 
+        LogisticCorrectionLine.Reset();
+        LogisticCorrectionLine.SetRange("Document No.", LogisticCorrectionHeader."No.");
+
         DialogMgt.OpenDialog(LogisticCorrectionLine.Count(), PostLbl);
 
         if LogisticCorrectionLine.FindSet(true) then begin
