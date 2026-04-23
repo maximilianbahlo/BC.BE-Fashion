@@ -1184,17 +1184,17 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnCreatePRICATLineSlsLnBeforePRICATModify(BETFNOUTPRICATHeader: Record "BET FN OUT PRICAT Header"; var BETFNOUTPRICATLine: Record "BET FN OUT PRICAT Line"; SalesLine: Record "Sales Line");
+    local procedure OnCreatePRICATLineSlsLnBeforePRICATModify(BETFNOUTPRICATHeader: Record "BET FN OUT PRICAT Header"; var BETFNOUTPRICATLine: Record "BET FN OUT PRICAT Line"; SalesLine: Record "Sales Line")
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterCheckEDIInfoInSalesLine(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; SalesLine_PT: Record "Sales Line"; SalesHeader_PT: Record "Sales Header"; var EDIMgt_PC: Codeunit "BET FN EDI Mgt"; var EDIPartner_LT: Record "BET FN EDI Partner");
+    local procedure OnAfterCheckEDIInfoInSalesLine(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; SalesLine_PT: Record "Sales Line"; SalesHeader_PT: Record "Sales Header"; var EDIMgt_PC: Codeunit "BET FN EDI Mgt"; var EDIPartner_LT: Record "BET FN EDI Partner")
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterCheckEDIInfoInSalesHeader(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; SalesHeader_PT: Record "Sales Header"; var EDIMgt_PC: Codeunit "BET FN EDI Mgt");
+    local procedure OnAfterCheckEDIInfoInSalesHeader(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; SalesHeader_PT: Record "Sales Header"; var EDIMgt_PC: Codeunit "BET FN EDI Mgt")
     begin
     end;
 

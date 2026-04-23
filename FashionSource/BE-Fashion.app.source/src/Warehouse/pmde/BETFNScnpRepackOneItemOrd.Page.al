@@ -1214,22 +1214,22 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
 
     #region Event Publisher
     [IntegrationEvent(false, false)]
-    local procedure OnDirectShipmentPostOnBeforeWhsePostShipmentRun(var BETFNWarehousePostShpt: Codeunit "BET FN Warehouse Post Shpt"; Customer: Record Customer; var WarehouseShipmentHeader: Record "Warehouse Shipment Header");
+    local procedure OnDirectShipmentPostOnBeforeWhsePostShipmentRun(var BETFNWarehousePostShpt: Codeunit "BET FN Warehouse Post Shpt"; Customer: Record Customer; var WarehouseShipmentHeader: Record "Warehouse Shipment Header")
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnDirectShipmentPostOnBeforeWhsePostShipmentRunCronus(var WhsePostShipment: Codeunit "Whse.-Post Shipment"; Customer: Record Customer; var WarehouseShipmentHeader: Record "Warehouse Shipment Header");
+    local procedure OnDirectShipmentPostOnBeforeWhsePostShipmentRunCronus(var WhsePostShipment: Codeunit "Whse.-Post Shipment"; Customer: Record Customer; var WarehouseShipmentHeader: Record "Warehouse Shipment Header")
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnEvaluateInputPrintPackageContentListDocument(var BETFNPackageHeader: Record "BET FN Package Header"; var IsHandled: Boolean);
+    local procedure OnEvaluateInputPrintPackageContentListDocument(var BETFNPackageHeader: Record "BET FN Package Header"; var IsHandled: Boolean)
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnEvaluateInputPrintPackageContentListLabelAndDocument(var BETFNPackageHeader: Record "BET FN Package Header"; var IsHandled: Boolean);
+    local procedure OnEvaluateInputPrintPackageContentListLabelAndDocument(var BETFNPackageHeader: Record "BET FN Package Header"; var IsHandled: Boolean)
     begin
     end;
 

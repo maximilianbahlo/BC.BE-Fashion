@@ -435,12 +435,12 @@ table 5079216 "BET FN Colours Assigned"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeColourCodeOnValidate(var BETFNColoursAssigned: Record "BET FN Colours Assigned"; var IsHandled: Boolean);
+    local procedure OnBeforeColourCodeOnValidate(var BETFNColoursAssigned: Record "BET FN Colours Assigned"; var IsHandled: Boolean)
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeStatisticColourCodeOnValidate(var BETFNColoursAssigned: Record "BET FN Colours Assigned"; var IsHandled: Boolean);
+    local procedure OnBeforeStatisticColourCodeOnValidate(var BETFNColoursAssigned: Record "BET FN Colours Assigned"; var IsHandled: Boolean)
     begin
     end;
 

@@ -477,7 +477,7 @@ page 5079276 "BET FN Fashion Setup Wizard"
                 Enabled = BackActionEnabled;
                 Image = PreviousRecord;
                 InFooterBar = true;
-                trigger OnAction();
+                trigger OnAction()
                 begin
                     this.NextStep(true);
                 end;
@@ -488,7 +488,7 @@ page 5079276 "BET FN Fashion Setup Wizard"
                 Enabled = NextActionEnabled;
                 Image = NextRecord;
                 InFooterBar = true;
-                trigger OnAction();
+                trigger OnAction()
                 begin
                     this.NextStep(false);
                 end;
@@ -557,12 +557,12 @@ page 5079276 "BET FN Fashion Setup Wizard"
         QuitQst: Label 'Do you want to exit and lose all progress?';
         Step: Option Start,Step1,Step2,Step3,Step4,Step5NoSeries,Final;
 
-    trigger OnInit();
+    trigger OnInit()
     begin
         this.LoadTopBanners();
     end;
 
-    trigger OnOpenPage();
+    trigger OnOpenPage()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
@@ -589,7 +589,7 @@ page 5079276 "BET FN Fashion Setup Wizard"
     end;
 
 
-    local procedure EnableControls();
+    local procedure EnableControls()
     begin
         this.ResetControls();
 
@@ -611,7 +611,7 @@ page 5079276 "BET FN Fashion Setup Wizard"
         end;
     end;
 
-    local procedure StoreBETFNFashionSetup();
+    local procedure StoreBETFNFashionSetup()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
@@ -624,7 +624,7 @@ page 5079276 "BET FN Fashion Setup Wizard"
         BETFNFashionSetup.Modify(true);
     end;
 
-    local procedure NextStep(Backwards: Boolean);
+    local procedure NextStep(Backwards: Boolean)
     begin
         if Backwards then
             this.Step := this.Step - 1
@@ -634,7 +634,7 @@ page 5079276 "BET FN Fashion Setup Wizard"
         this.EnableControls();
     end;
 
-    local procedure ShowStart();
+    local procedure ShowStart()
     begin
         this.StartVisible := true;
 
@@ -642,32 +642,32 @@ page 5079276 "BET FN Fashion Setup Wizard"
         this.BackActionEnabled := false;
     end;
 
-    local procedure ShowStep1();
+    local procedure ShowStep1()
     begin
         this.Step1Visible := true;
     end;
 
-    local procedure ShowStep2();
+    local procedure ShowStep2()
     begin
         this.Step2Visible := true;
     end;
 
-    local procedure ShowStep3();
+    local procedure ShowStep3()
     begin
         this.Step3Visible := true;
     end;
 
-    local procedure ShowStep4();
+    local procedure ShowStep4()
     begin
         this.Step4Visible := true;
     end;
 
-    local procedure ShowStep5NoSeries();
+    local procedure ShowStep5NoSeries()
     begin
         this.Step5NoSeriesVisible := true;
     end;
 
-    local procedure ShowStepFinal();
+    local procedure ShowStepFinal()
     begin
         this.StepFinalVisible := true;
 
@@ -675,7 +675,7 @@ page 5079276 "BET FN Fashion Setup Wizard"
         this.FinishActionEnabled := true;
     end;
 
-    local procedure ResetControls();
+    local procedure ResetControls()
     begin
         this.FinishActionEnabled := false;
         this.BackActionEnabled := true;
@@ -690,7 +690,7 @@ page 5079276 "BET FN Fashion Setup Wizard"
         this.StepFinalVisible := false;
     end;
 
-    local procedure LoadTopBanners();
+    local procedure LoadTopBanners()
     begin
         if this.MediaRepositoryStandard.Get('AssistedSetup-NoText-400px.png', Format(CurrentClientType())) and
            this.MediaRepositoryDone.Get('AssistedSetupDone-NoText-400px.png', Format(CurrentClientType()))
@@ -709,7 +709,7 @@ page 5079276 "BET FN Fashion Setup Wizard"
         this.ValidateSalesDefaultSettings(false);
     end;
 
-    local procedure ValidateLogisticDefaultSettings(CreateDefaultLogisticsSettings: Boolean);
+    local procedure ValidateLogisticDefaultSettings(CreateDefaultLogisticsSettings: Boolean)
     begin
         this.CompleteWhseDocuments := CreateDefaultLogisticsSettings;
         this.SetInitWhseQtyToShip := CreateDefaultLogisticsSettings;

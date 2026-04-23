@@ -111,7 +111,7 @@ codeunit 5407844 "BET FN T5740TransferHeaderEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Transfer Header", OnDeleteOneTransferOrderOnBeforeTransHeaderDelete, '', false, false)]
-    local procedure OnDeleteOneTransferOrderOnBeforeTransHeaderDelete(var TransferHeader: Record "Transfer Header"; var HideValidationDialog: Boolean);
+    local procedure OnDeleteOneTransferOrderOnBeforeTransHeaderDelete(var TransferHeader: Record "Transfer Header"; var HideValidationDialog: Boolean)
     var
         BETFNPullBackMgt: Codeunit "BET FN Pull Back Mgt.";
         BETFNRestackingMgt: Codeunit "BET FN Restacking Mgt.";

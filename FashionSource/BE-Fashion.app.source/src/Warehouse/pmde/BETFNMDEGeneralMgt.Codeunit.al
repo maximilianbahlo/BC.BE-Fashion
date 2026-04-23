@@ -1207,7 +1207,7 @@ codeunit 5407666 "BET FN MDE General Mgt"
     /// PlaySound.
     /// </summary>
     /// <returns>Return value of type Boolean.</returns>
-    procedure PlaySound(): Boolean;
+    procedure PlaySound(): Boolean
     var
         BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
     begin
@@ -1227,12 +1227,12 @@ codeunit 5407666 "BET FN MDE General Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnDrillDownActivityHeaderBeforeCollectWhseActHdr(var WarehouseActivityHeader: Record "Warehouse Activity Header"; var DocsCounter: Integer
-    ; var EnoughDocs: Boolean; var NoOfDocumentsAllowed: Integer; BETFNPickingType: Enum "BET FN Picking Type");
+    ; var EnoughDocs: Boolean; var NoOfDocumentsAllowed: Integer; BETFNPickingType: Enum "BET FN Picking Type")
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnLookUpActivityHeaderBeforeCollectWhseActivHdr(var WarehouseActivityHeader: Record "Warehouse Activity Header"; BETFNPickingType: Enum "BET FN Picking Type");
+    local procedure OnLookUpActivityHeaderBeforeCollectWhseActivHdr(var WarehouseActivityHeader: Record "Warehouse Activity Header"; BETFNPickingType: Enum "BET FN Picking Type")
     begin
     end;
 

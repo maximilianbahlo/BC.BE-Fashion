@@ -14,7 +14,7 @@ codeunit 5079259 "BET FN EDI DragDrop Management" implements "BET ADD DragDrop"
         GotEDISetup: Boolean;
         GotFashionSetup: Boolean;
 
-    procedure FinalizeTransfer(RecRef: RecordRef; Data: Text; FileName: Text);
+    procedure FinalizeTransfer(RecRef: RecordRef; Data: Text; FileName: Text)
     var
         ABSBlobClient: Codeunit "ABS Blob Client";
         ABSOperationResponse: Codeunit "ABS Operation Response";

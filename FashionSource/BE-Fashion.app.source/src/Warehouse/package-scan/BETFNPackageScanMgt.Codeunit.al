@@ -139,7 +139,7 @@ codeunit 5079316 "BET FN Package Scan Mgt."
     /// <param name="BETFNPackageScanHeader">The Package Scan Header the package was scanned into. May be modified during the checking process.</param>
     /// <param name="ThrowError">If true, the function will throw an Error message for a failed check. If false, the result can be deduced from the return value.</param>
     /// <returns>Returns true if all checks were passed, returns false if at least one check failed.</returns>
-    local procedure CheckScannedPackage(BETFNPackageHeaderArchive: Record "BET FN Package Header Archive"; var BETFNPackageScanHeader: Record "BET FN Package Scan Header"; ThrowError: Boolean): Boolean;
+    local procedure CheckScannedPackage(BETFNPackageHeaderArchive: Record "BET FN Package Header Archive"; var BETFNPackageScanHeader: Record "BET FN Package Scan Header"; ThrowError: Boolean): Boolean
     var
         AlreadyClaimedErr: Label 'Package %1 is already marked as having been claimed', Comment = '%1: Package ID';
         AlreadyReceivedErr: Label 'Package %1 is already marked as having been received.', Comment = '%1: Package ID';
@@ -250,7 +250,7 @@ codeunit 5079316 "BET FN Package Scan Mgt."
     /// <param name="BETFNPackageScanHeader">The Package Scan Header the posted warehouse shipment was scanned into. May be modified during the checking process.</param>
     /// <param name="ThrowError">If true, the function will throw an Error message for a failed check. If false, the result can be deduced from the return value.</param>
     /// <returns>Returns true if all checks were passed, returns false if at least one check failed.</returns>
-    local procedure CheckPostedWhseShipment(PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header"; var BETFNPackageScanHeader: Record "BET FN Package Scan Header"; ThrowError: Boolean): Boolean;
+    local procedure CheckPostedWhseShipment(PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header"; var BETFNPackageScanHeader: Record "BET FN Package Scan Header"; ThrowError: Boolean): Boolean
     var
         AlreadyCollectedErr: Label 'Posted Warehouse Shipment %1 is already marked as having been collected.', Comment = '%1: External Document No.';
         LocationMismatchErr: Label 'Location of the posted warehouse shipment (%1) does not match that of the current document (%2).', Comment = '%1: Location Code, %2: Current Location Code';

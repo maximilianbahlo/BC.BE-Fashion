@@ -717,7 +717,7 @@ tableextension 5407866 "BET FN Location Ext" extends Location
     #endregion [location-attributes]
 
     [IntegrationEvent(false, false)]
-    local procedure BETFNOnBeforeOnValidate_BETFNDeliverWithINTranst(var Location: Record Location; var IsHandled: Boolean);
+    local procedure BETFNOnBeforeOnValidate_BETFNDeliverWithINTranst(var Location: Record Location; var IsHandled: Boolean)
     begin
     end;
 }

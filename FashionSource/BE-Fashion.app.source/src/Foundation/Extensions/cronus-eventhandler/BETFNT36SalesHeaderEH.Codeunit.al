@@ -329,7 +329,7 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Header", OnAfterValidateEvent, "BET FN Shadow Loc Customer", false, false)]
-    local procedure OnAfterValidateShadowLocationCustomer_FN(var Rec: Record "Sales Header"; var xRec: Record "Sales Header"; CurrFieldNo: Integer);
+    local procedure OnAfterValidateShadowLocationCustomer_FN(var Rec: Record "Sales Header"; var xRec: Record "Sales Header"; CurrFieldNo: Integer)
     var
         SalesHeaderFunctions: Codeunit "BET FN Sales Header Functions";
     begin
@@ -338,7 +338,7 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Header", OnAfterValidateEvent, "BET FN Shadow Location Code", false, false)]
-    local procedure OnAfterValidateShadowLocationCode_FN(var Rec: Record "Sales Header"; var xRec: Record "Sales Header"; CurrFieldNo: Integer);
+    local procedure OnAfterValidateShadowLocationCode_FN(var Rec: Record "Sales Header"; var xRec: Record "Sales Header"; CurrFieldNo: Integer)
     var
         SalesHeaderFunctions: Codeunit "BET FN Sales Header Functions";
     begin
@@ -347,7 +347,7 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Header", OnBeforeValidateEvent, "BET FN Transfer Customer", false, false)]
-    local procedure OnBeforeValidateTransferCustomer_FN(var Rec: Record "Sales Header"; var xRec: Record "Sales Header"; CurrFieldNo: Integer);
+    local procedure OnBeforeValidateTransferCustomer_FN(var Rec: Record "Sales Header"; var xRec: Record "Sales Header"; CurrFieldNo: Integer)
     var
         SalesHeaderFunctions: Codeunit "BET FN Sales Header Functions";
     begin
@@ -356,7 +356,7 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Header", OnBeforeValidateEvent, "BET FN Shadow Loc Customer", false, false)]
-    local procedure OnBeforeValidateShadowLocationCustomer_FN(var Rec: Record "Sales Header"; var xRec: Record "Sales Header"; CurrFieldNo: Integer);
+    local procedure OnBeforeValidateShadowLocationCustomer_FN(var Rec: Record "Sales Header"; var xRec: Record "Sales Header"; CurrFieldNo: Integer)
     var
         SalesHeaderFunctions: Codeunit "BET FN Sales Header Functions";
     begin

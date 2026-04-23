@@ -562,7 +562,7 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterCreateOUTORDERSHeader(var OUTORDERSHeader: Record "BET FN OUT ORDERS Header"; var PurchaseHeader: Record "Purchase Header");
+    local procedure OnAfterCreateOUTORDERSHeader(var OUTORDERSHeader: Record "BET FN OUT ORDERS Header"; var PurchaseHeader: Record "Purchase Header")
     begin
     end;
 
@@ -577,7 +577,7 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeModifyOUTORDERSHeaderOnCreateORDERSHeader(var OUTORDERSHeader: Record "BET FN OUT ORDERS Header"; var PurchaseHeader: Record "Purchase Header");
+    local procedure OnBeforeModifyOUTORDERSHeaderOnCreateORDERSHeader(var OUTORDERSHeader: Record "BET FN OUT ORDERS Header"; var PurchaseHeader: Record "Purchase Header")
     begin
     end;
 }

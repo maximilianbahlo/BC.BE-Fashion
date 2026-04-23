@@ -1339,7 +1339,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
     #endregion scanning
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterFinishPullBackOrRestackingDocument(var BETFNRestackingScanRequest: Record "BET FN Restacking Scan Request"; var IsHandled: Boolean);
+    local procedure OnAfterFinishPullBackOrRestackingDocument(var BETFNRestackingScanRequest: Record "BET FN Restacking Scan Request"; var IsHandled: Boolean)
     begin
     end;
 

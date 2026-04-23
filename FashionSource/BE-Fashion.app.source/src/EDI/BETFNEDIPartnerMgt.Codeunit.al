@@ -322,7 +322,7 @@ codeunit 5407709 "BET FN EDI Partner Mgt"
     end;
 
     #region [shadow-stock]
-    procedure CheckEDIPartnerSLSRPTProcessingType(var BETFNEDIPartner: Record "BET FN EDI Partner");
+    procedure CheckEDIPartnerSLSRPTProcessingType(var BETFNEDIPartner: Record "BET FN EDI Partner")
     var
         Customer: Record Customer;
         ValueNotTrueErr: Label 'The value of the field "%1" of record "%2" must be true.', Comment = '%1 = FieldCaption, %2 = RecordId';

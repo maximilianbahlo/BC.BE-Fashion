@@ -133,7 +133,7 @@ page 5407802 "BET FN OLAP Setup Wizard"
                 Enabled = BackActionEnabled;
                 Image = PreviousRecord;
                 InFooterBar = true;
-                trigger OnAction();
+                trigger OnAction()
                 begin
                     NextStep(true);
                 end;
@@ -144,7 +144,7 @@ page 5407802 "BET FN OLAP Setup Wizard"
                 Enabled = NextActionEnabled;
                 Image = NextRecord;
                 InFooterBar = true;
-                trigger OnAction();
+                trigger OnAction()
                 begin
                     NextStep(false);
                 end;
@@ -187,12 +187,12 @@ page 5407802 "BET FN OLAP Setup Wizard"
         OLEDBUSER: Text[30];
         OLEPWUSER: Text[30];
 
-    trigger OnInit();
+    trigger OnInit()
     begin
         LoadTopBanners();
     end;
 
-    trigger OnOpenPage();
+    trigger OnOpenPage()
     var
         BETFNOLAPSetup: Record "BET FN OLAP Setup";
     begin
@@ -219,7 +219,7 @@ page 5407802 "BET FN OLAP Setup Wizard"
     end;
 
 
-    local procedure EnableControls();
+    local procedure EnableControls()
     begin
         ResetControls();
 
@@ -233,7 +233,7 @@ page 5407802 "BET FN OLAP Setup Wizard"
         end;
     end;
 
-    local procedure NextStep(Backwards: Boolean);
+    local procedure NextStep(Backwards: Boolean)
     begin
         if Backwards then
             case Step of
@@ -258,7 +258,7 @@ page 5407802 "BET FN OLAP Setup Wizard"
         EnableControls();
     end;
 
-    local procedure ShowStart();
+    local procedure ShowStart()
     begin
         StartVisible := true;
 
@@ -266,12 +266,12 @@ page 5407802 "BET FN OLAP Setup Wizard"
         BackActionEnabled := false;
     end;
 
-    local procedure ShowStep1();
+    local procedure ShowStep1()
     begin
         Step1Visible := true;
     end;
 
-    local procedure ShowStepFinal();
+    local procedure ShowStepFinal()
     begin
         StepFinalVisible := true;
 
@@ -279,7 +279,7 @@ page 5407802 "BET FN OLAP Setup Wizard"
         FinishActionEnabled := true;
     end;
 
-    local procedure ResetControls();
+    local procedure ResetControls()
     begin
         FinishActionEnabled := false;
         BackActionEnabled := true;
@@ -290,7 +290,7 @@ page 5407802 "BET FN OLAP Setup Wizard"
         StepFinalVisible := false;
     end;
 
-    local procedure LoadTopBanners();
+    local procedure LoadTopBanners()
     begin
         if MediaRepositoryStandard.Get('AssistedSetup-NoText-400px.png', Format(CurrentClientType())) and
            MediaRepositoryDone.Get('AssistedSetupDone-NoText-400px.png', Format(CurrentClientType()))

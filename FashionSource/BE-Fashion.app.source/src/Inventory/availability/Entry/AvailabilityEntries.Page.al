@@ -278,7 +278,7 @@ page 5407742 "Availability Entries"
     /// <summary>
     /// Sets the style for the quantity fields based on their values.
     /// </summary>
-    local procedure SetQuantityStyle();
+    local procedure SetQuantityStyle()
     begin
         StyleQuantityNegAdjmt := ItemAvailMtxFunction.SetQuantityStyleInAvailabilityEntry(false);
         StyleQuantityPosAdjmt := ItemAvailMtxFunction.SetQuantityStyleInAvailabilityEntry(true);

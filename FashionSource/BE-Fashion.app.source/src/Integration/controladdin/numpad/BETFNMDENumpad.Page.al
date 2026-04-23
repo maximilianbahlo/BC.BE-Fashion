@@ -82,7 +82,7 @@ page 5407675 "BET FN MDE Numpad"
     /// </summary>
     /// <param name="LanguageId">The current language id.</param>
     /// <returns>The name of the culture information.</returns>
-    local procedure GetCultureInfoName(LanguageId: Integer): Text;
+    local procedure GetCultureInfoName(LanguageId: Integer): Text
     var
         DotNetCultureInfo: Codeunit DotNet_CultureInfo;
     begin

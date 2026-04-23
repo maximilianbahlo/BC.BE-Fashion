@@ -159,7 +159,7 @@ codeunit 5407733 "BET FN Posting Comp Prov Mgt"
         BETFNPostedPurchaseCompLn_LT.Insert();
     end;
 
-    local procedure PostConsumptions(PurchaseOrderNo_P: Code[20]; PurchRcpHdrNo_P: Code[20]): Boolean;
+    local procedure PostConsumptions(PurchaseOrderNo_P: Code[20]; PurchRcpHdrNo_P: Code[20]): Boolean
     var
         BETFNPurchaseComponentLine: Record "BET FN Purchase Component Line";
         PurchPurchRcptLine: Record "Purch. Rcpt. Line";

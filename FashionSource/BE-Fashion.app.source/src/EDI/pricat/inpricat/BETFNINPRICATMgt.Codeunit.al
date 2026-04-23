@@ -2252,40 +2252,40 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeCreatePurchasePriceListHeader(var PriceListHeader: Record "Price List Header"; var Description: Text[250]; CurrencyCode: Code[10]; VendorNo: Code[10]; StartingDate: Date);
+    local procedure OnBeforeCreatePurchasePriceListHeader(var PriceListHeader: Record "Price List Header"; var Description: Text[250]; CurrencyCode: Code[10]; VendorNo: Code[10]; StartingDate: Date)
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnCreatePurchasePriceListHeaderPriceListType(var PriceListHeader: Record "Price List Header"; Description: Text[250]; CurrencyCode: Code[10]; VendorNo: Code[10]; StartingDate: Date);
+    local procedure OnCreatePurchasePriceListHeaderPriceListType(var PriceListHeader: Record "Price List Header"; Description: Text[250]; CurrencyCode: Code[10]; VendorNo: Code[10]; StartingDate: Date)
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterCreatePurchasePriceListHeader(var PriceListHeader: Record "Price List Header"; CurrencyCode: Code[10]; VendorNo: Code[10]; StartingDate: Date);
+    local procedure OnAfterCreatePurchasePriceListHeader(var PriceListHeader: Record "Price List Header"; CurrencyCode: Code[10]; VendorNo: Code[10]; StartingDate: Date)
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeCreatePurchasePriceListLine(PriceListHeader: Record "Price List Header"; BETFNEDISetup: Record "BET FN EDI Setup"; ItemNo: Code[20]; VariantCode: Code[10]; UOM: Code[10]; CurrencyCode: Code[10]; VendorNo: Code[10]; StartingDate: Date; PurchPrice: Decimal; var IsHandled: Boolean);
+    local procedure OnBeforeCreatePurchasePriceListLine(PriceListHeader: Record "Price List Header"; BETFNEDISetup: Record "BET FN EDI Setup"; ItemNo: Code[20]; VariantCode: Code[10]; UOM: Code[10]; CurrencyCode: Code[10]; VendorNo: Code[10]; StartingDate: Date; PurchPrice: Decimal; var IsHandled: Boolean)
     begin
     end;
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCreateSalesPriceListHeader(var PriceListHeader: Record "Price List Header"; var Description: Text[250]; BETFNEDISetup: Record "BET FN EDI Setup"; CurrencyCode: Code[10]; PriceSourceType: Enum "Price Source Type"; SourceNo: Code[20];
-                                                                                                                                                                                                                           StartingDate: Date);
+                                                                                                                                                                                                                           StartingDate: Date)
     begin
     end;
 
     [IntegrationEvent(false, false)]
     local procedure OnCreateSalesPriceListHeaderPriceListType(var PriceListHeader: Record "Price List Header"; Description: Text[250]; BETFNEDISetup: Record "BET FN EDI Setup"; CurrencyCode: Code[10]; PriceSourceType: Enum "Price Source Type"; SourceNo: Code[20];
-                                                                                                                                                                                                                              StartingDate: Date);
+                                                                                                                                                                                                                              StartingDate: Date)
     begin
     end;
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterCreateSalesPriceListHeader(var PriceListHeader: Record "Price List Header"; BETFNEDISetup: Record "BET FN EDI Setup"; CurrencyCode: Code[10]; PriceSourceType: Enum "Price Source Type"; SourceNo: Code[20];
-                                                                                                                                                                                              StartingDate: Date);
+                                                                                                                                                                                              StartingDate: Date)
     begin
     end;
 
@@ -2293,27 +2293,27 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
     local procedure OnBeforeCreateSalesPriceListLine(PriceListHeader: Record "Price List Header"; ItemNo: Code[20]; VariantCode: Code[10]; UOMCode: Code[10]; CurrencyCode: Code[10]; PriceSourceType: Enum "Price Source Type"; SourceNo: Code[20];
                                                                                                                                                                                                            StartingDate: Date;
                                                                                                                                                                                                            GrSalesPrice: Decimal;
-                                                                                                                                                                                                           SuggestedRetailPrice: Decimal; var IsHandled: Boolean);
+                                                                                                                                                                                                           SuggestedRetailPrice: Decimal; var IsHandled: Boolean)
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterProcessINPricatLineForItem(var INPRICATLine: Record "BET FN IN PRICAT Line"; var Item: Record Item);
+    local procedure OnAfterProcessINPricatLineForItem(var INPRICATLine: Record "BET FN IN PRICAT Line"; var Item: Record Item)
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterInsertColoursAssigned(var INPRICATLine: Record "BET FN IN PRICAT Line"; Item: Record Item; var BETFNColoursAssigned: Record "BET FN Colours Assigned");
+    local procedure OnAfterInsertColoursAssigned(var INPRICATLine: Record "BET FN IN PRICAT Line"; Item: Record Item; var BETFNColoursAssigned: Record "BET FN Colours Assigned")
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterCreateVariant(var INPRICATLine: Record "BET FN IN PRICAT Line");
+    local procedure OnAfterCreateVariant(var INPRICATLine: Record "BET FN IN PRICAT Line")
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeUpdatePurchasePrice(var BETFNINPRICATLine: Record "BET FN IN PRICAT Line"; var IsHandled: Boolean);
+    local procedure OnBeforeUpdatePurchasePrice(var BETFNINPRICATLine: Record "BET FN IN PRICAT Line"; var IsHandled: Boolean)
     begin
     end;
 
@@ -2483,7 +2483,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeThrowSizeConversionErrorEx(var BETFNINPRICATLine: Record "BET FN IN PRICAT Line"; BETFNEDISizeConversion: Record "BET FN EDI Size Conversion"; BETFNEDIItemCategoryCon: Record "BET FN EDI Item Category Con"; var SkipSizeConversionError: Boolean);
+    local procedure OnBeforeThrowSizeConversionErrorEx(var BETFNINPRICATLine: Record "BET FN IN PRICAT Line"; BETFNEDISizeConversion: Record "BET FN EDI Size Conversion"; BETFNEDIItemCategoryCon: Record "BET FN EDI Item Category Con"; var SkipSizeConversionError: Boolean)
     begin
     end;
 

@@ -34,7 +34,7 @@ codeunit 5407841 "BET FN C442SalesPostPrepmtsEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post Prepayments", OnBeforeInvoice, '', false, false)]
-    local procedure OnBeforeInvoice(var Sender: Codeunit "Sales-Post Prepayments"; var SalesHeader: Record "Sales Header"; var Handled: Boolean);
+    local procedure OnBeforeInvoice(var Sender: Codeunit "Sales-Post Prepayments"; var SalesHeader: Record "Sales Header"; var Handled: Boolean)
     var
         BETFWPrepaymentMgt: Codeunit "BET FN Prepayment Fashion Mgt";
     begin

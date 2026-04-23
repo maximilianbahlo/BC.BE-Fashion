@@ -168,7 +168,7 @@ codeunit 5407797 "BET FN C80SalesPostEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", OnBeforeReturnRcptHeaderInsert, '', false, false)]
-    local procedure OnBeforeReturnRcptHeaderInsert(var ReturnRcptHeader: Record "Return Receipt Header"; SalesHeader: Record "Sales Header"; CommitIsSuppressed: Boolean; var TempWhseRcptHeader: Record "Warehouse Receipt Header"; WhseReceive: Boolean; var TempWhseShptHeader: Record "Warehouse Shipment Header"; WhseShip: Boolean);
+    local procedure OnBeforeReturnRcptHeaderInsert(var ReturnRcptHeader: Record "Return Receipt Header"; SalesHeader: Record "Sales Header"; CommitIsSuppressed: Boolean; var TempWhseRcptHeader: Record "Warehouse Receipt Header"; WhseReceive: Boolean; var TempWhseShptHeader: Record "Warehouse Shipment Header"; WhseShip: Boolean)
     var
         BETFNSalesPostFunctions: Codeunit "BET FN Sales Posting Functions";
     begin

@@ -229,7 +229,7 @@ page 5407511 "BET FN Scanpage Package Weight"
         Input_G: Text[30];
 
     [IntegrationEvent(false, false)]
-    local procedure OnValidateInputWeightBeforePrintPackageContentLine(var BETFNPackageHeader: Record "BET FN Package Header"; var IsHandled: Boolean);
+    local procedure OnValidateInputWeightBeforePrintPackageContentLine(var BETFNPackageHeader: Record "BET FN Package Header"; var IsHandled: Boolean)
     begin
     end;
 

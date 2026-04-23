@@ -335,7 +335,7 @@ codeunit 5232532 "Avail Calculation Matrix Mgt"
     /// <param name="Item"></param>
     /// <param name="AvailabilityParameter"></param>
     /// <param name="BETFNColoursAssigned"></param>
-    local procedure GetColoursAssigned(Item: Record Item; var AvailabilityParameter: Record "Availability Parameter"; var BETFNColoursAssigned: Record "BET FN Colours Assigned");
+    local procedure GetColoursAssigned(Item: Record Item; var AvailabilityParameter: Record "Availability Parameter"; var BETFNColoursAssigned: Record "BET FN Colours Assigned")
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         BETFNColoursAssignedLoop: Record "BET FN Colours Assigned";

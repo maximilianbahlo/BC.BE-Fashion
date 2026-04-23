@@ -16,7 +16,7 @@ codeunit 5079325 "BET FN Consgt Calc Mgt" implements "BET FN Consignment Calcula
     /// <param name="Item No.">Code[20].</param>
     /// <param name="Date">Date.</param>
     /// <param name="BETFNVendorConsgtCondition">VAR Record "BET FN Vendor Consgt Condition".</param>
-    procedure CalcVendorConsignmentCondition("Vendor No.": Code[20]; "Item No.": Code[20]; Date: Date; var BETFNVendorConsgtCondition: Record "BET FN Vendor Consgt Condition");
+    procedure CalcVendorConsignmentCondition("Vendor No.": Code[20]; "Item No.": Code[20]; Date: Date; var BETFNVendorConsgtCondition: Record "BET FN Vendor Consgt Condition")
     var
         Vendor: Record Vendor;
         EmptyDateErr: Label 'The date can''t be empty.';
@@ -50,7 +50,7 @@ codeunit 5079325 "BET FN Consgt Calc Mgt" implements "BET FN Consignment Calcula
     /// <param name="Item No.">Code[20].</param>
     /// <param name="Date">Date.</param>
     /// <returns>Return value of type Enum "BET FN Procs End Cust Rets as".</returns>
-    procedure CalcProcessEndCustomerReturns("Vendor No.": Code[20]; "Item No.": Code[20]; Date: Date): Enum "BET FN Procs End Cust Rets as";
+    procedure CalcProcessEndCustomerReturns("Vendor No.": Code[20]; "Item No.": Code[20]; Date: Date): Enum "BET FN Procs End Cust Rets as"
     var
         BETFNVendorConsgtCondition: Record "BET FN Vendor Consgt Condition";
         NoProcessEndCustomerReturnsErr: Label 'Process End Customer Returns as can''t be empty.';
@@ -75,7 +75,7 @@ codeunit 5079325 "BET FN Consgt Calc Mgt" implements "BET FN Consignment Calcula
     /// <param name="Sales Price incl. VAT (LCY)">Decimal.</param>
     /// <param name="Realized Sales Price incl. VAT (LCY)">Decimal.</param>
     /// <returns>Return variable Purchase Price of type Decimal.</returns>
-    procedure CalcPurchasePriceFromSalesPriceInclVAT("Vendor No.": Code[20]; "Item No.": Code[20]; Date: Date; "VAT Bus. Posting Gr. (Price)": Code[20]; "VAT Prod. Posting Group": Code[20]; "Sales Price incl. VAT (LCY)": Decimal; "Realized Sales Price incl. VAT (LCY)": Decimal) "Purchase Price": Decimal;
+    procedure CalcPurchasePriceFromSalesPriceInclVAT("Vendor No.": Code[20]; "Item No.": Code[20]; Date: Date; "VAT Bus. Posting Gr. (Price)": Code[20]; "VAT Prod. Posting Group": Code[20]; "Sales Price incl. VAT (LCY)": Decimal; "Realized Sales Price incl. VAT (LCY)": Decimal) "Purchase Price": Decimal
     var
         BETFNVendorConsgtCondition: Record "BET FN Vendor Consgt Condition";
         SalesPrice: Decimal;

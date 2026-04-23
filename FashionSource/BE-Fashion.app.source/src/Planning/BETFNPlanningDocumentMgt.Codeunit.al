@@ -2091,7 +2091,7 @@ codeunit 5138633 "BET FN Planning Document Mgt"
     /// </summary>
     /// <param name="PlanDoc_PT">Record "BET FN Planning Document".</param>
     /// <param name="ShowConfirm_P">Boolean.</param>
-    procedure ReleasePlanDoc(PlanDoc_PT: Record "BET FN Planning Document"; ShowConfirm_P: Boolean);
+    procedure ReleasePlanDoc(PlanDoc_PT: Record "BET FN Planning Document"; ShowConfirm_P: Boolean)
     var
         PlanSetup_LT: Record "BET FN Planning Setup";
         PlanType_LT: Record "BET FN Planning Type";

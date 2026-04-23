@@ -74,7 +74,7 @@ codeunit 5232575 "BET FN Purchase Pr Calc Funcs"
     /// <param name="UOMCode">Code[10].</param>
     /// <param name="SeasonCode">Code[10].</param>
     /// <returns>Return value of type Decimal.</returns>
-    procedure GetPurchasePriceV16(VendorCode: Code[20]; ItemNo: Code[20]; ItemVariantCode: Code[10]; CurrencyCode: Code[10]; PriceDate: Date; UOMCode: Code[10]; SeasonCode: Code[10]): Decimal;
+    procedure GetPurchasePriceV16(VendorCode: Code[20]; ItemNo: Code[20]; ItemVariantCode: Code[10]; CurrencyCode: Code[10]; PriceDate: Date; UOMCode: Code[10]; SeasonCode: Code[10]): Decimal
     var
         PurchaseLine: Record "Purchase Line";
     begin
@@ -208,7 +208,7 @@ codeunit 5232575 "BET FN Purchase Pr Calc Funcs"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeGetPurchasePriceV16(var PurchaseLine: Record "Purchase Line"; VendorCode: Code[20]; ItemNo: Code[20]; ItemVariant: Record "Item Variant"; CurrencyCode: Code[10]; PriceDate: Date; UOMCode: Code[10]; SeasonCode: Code[10]; var IsHandled: Boolean);
+    local procedure OnBeforeGetPurchasePriceV16(var PurchaseLine: Record "Purchase Line"; VendorCode: Code[20]; ItemNo: Code[20]; ItemVariant: Record "Item Variant"; CurrencyCode: Code[10]; PriceDate: Date; UOMCode: Code[10]; SeasonCode: Code[10]; var IsHandled: Boolean)
     begin
     end;
 }

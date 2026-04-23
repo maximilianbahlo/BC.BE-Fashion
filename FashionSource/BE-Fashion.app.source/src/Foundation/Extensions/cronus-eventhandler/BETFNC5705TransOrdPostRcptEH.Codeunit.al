@@ -47,7 +47,7 @@ codeunit 5407871 "BET FN C5705TransOrdPostRcptEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Receipt", OnAfterTransLineUpdateQtyReceived, '', false, false)]
-    local procedure OnAfterTransLineUpdateQtyReceived(var TransferLine: Record "Transfer Line"; CommitIsSuppressed: Boolean);
+    local procedure OnAfterTransLineUpdateQtyReceived(var TransferLine: Record "Transfer Line"; CommitIsSuppressed: Boolean)
     var
         BETFNItemRequestProcess: Codeunit "BET FN Item Request Process";
     begin

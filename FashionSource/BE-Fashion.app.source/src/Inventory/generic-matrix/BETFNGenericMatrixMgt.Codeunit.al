@@ -47,7 +47,7 @@ codeunit 5079299 "BET FN Generic Matrix Mgt"
     /// <param name="ColourCode">Optional</param>
     /// <param name="Date">Optional, default Workdate</param>
     /// <param name="OwnLocation">Code[10].</param>
-    procedure SetRecordFilters(LocationGroupCode: Code[10]; ItemCode: Code[20]; SizeRunCode: Code[10]; ColourCode: Code[35]; Date: Date; OwnLocation: Code[10]);
+    procedure SetRecordFilters(LocationGroupCode: Code[10]; ItemCode: Code[20]; SizeRunCode: Code[10]; ColourCode: Code[35]; Date: Date; OwnLocation: Code[10])
     begin
         SetLocationGroupCode(LocationGroupCode);
         SetItemNo(ItemCode);

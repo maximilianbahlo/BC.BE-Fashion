@@ -152,7 +152,7 @@
         RecordVariant := BETFNOUTINVRPTHeader;
     end;
 
-    procedure OpenDocuments(BETFNEDIExportHandler: Record "BET FN EDI Export Handler");
+    procedure OpenDocuments(BETFNEDIExportHandler: Record "BET FN EDI Export Handler")
     var
         BETFNOUTINVRPTHeader: Record "BET FN OUT INVRPT Header";
         PageManagement: Codeunit "Page Management";
@@ -167,7 +167,7 @@
             PageManagement.PageRun(BETFNOUTINVRPTHeader);
     end;
 
-    procedure OpenSourceDocument(BETFNEDIExportHandler: Record "BET FN EDI Export Handler");
+    procedure OpenSourceDocument(BETFNEDIExportHandler: Record "BET FN EDI Export Handler")
     var
         BETFNEDIExportHeader: Record "BET FN EDI Export Header";
         BETFNEDIExport: Page "BET FN EDI Export";

@@ -9,7 +9,7 @@ codeunit 5079267 "BET FN FNDoc DragDrop Mgt" implements "BET ADD DragDrop"
     Permissions = tabledata "BET FN Fashion Doc Typ Assgd" = r,
                       tabledata "BET FN Fashion Document" = r;
 
-    procedure FinalizeTransfer(RecordRef: RecordRef; Data: Text; FileName: Text);
+    procedure FinalizeTransfer(RecordRef: RecordRef; Data: Text; FileName: Text)
     var
         BETFNFashionDocTypAssgd: Record "BET FN Fashion Doc Typ Assgd";
         BETFNFashionDocument: Record "BET FN Fashion Document";

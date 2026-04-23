@@ -43,7 +43,7 @@ codeunit 5079256 "BET FN Phys Invt Order-P P"
         ConfirmPostQst: Label 'Do you want to post and print the order?';
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterPostPhysInvtOrder(var PhysInvtOrderHeader: Record "Phys. Invt. Order Header");
+    local procedure OnAfterPostPhysInvtOrder(var PhysInvtOrderHeader: Record "Phys. Invt. Order Header")
     begin
     end;
 }

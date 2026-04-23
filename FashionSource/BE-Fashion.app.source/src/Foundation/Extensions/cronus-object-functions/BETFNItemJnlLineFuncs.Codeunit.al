@@ -476,7 +476,7 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
     /// ValidateVariantCode.
     /// </summary>
     /// <param name="ItemJnlLine_PT">VAR Record "Item Journal Line".</param>
-    procedure ValidateVariantCode(var ItemJnlLine_PT: Record "Item Journal Line");
+    procedure ValidateVariantCode(var ItemJnlLine_PT: Record "Item Journal Line")
     begin
         ItemJnlLine_PT.Validate("Variant Code");
     end;
@@ -486,7 +486,7 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
     /// </summary>
     /// <param name="ItemJournalLine">VAR Record "Item Journal Line".</param>
     /// <param name="Item">Record Item.</param>
-    procedure FillFNFieldsInItemJnlLineFromItem(var ItemJournalLine: Record "Item Journal Line"; Item: Record Item);
+    procedure FillFNFieldsInItemJnlLineFromItem(var ItemJournalLine: Record "Item Journal Line"; Item: Record Item)
     var
         SalesReceivablesSetup_LT: Record "Sales & Receivables Setup";
     begin
@@ -529,7 +529,7 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
     /// </summary>
     /// <param name="ItemJournalLine_PT">VAR Record "Item Journal Line".</param>
     /// <param name="xItemJournalLine_PT">VAR Record "Item Journal Line".</param>
-    procedure FillFNFieldsInItemJnlLineFromItemVariant(var ItemJournalLine_PT: Record "Item Journal Line"; var xItemJournalLine_PT: Record "Item Journal Line");
+    procedure FillFNFieldsInItemJnlLineFromItemVariant(var ItemJournalLine_PT: Record "Item Journal Line"; var xItemJournalLine_PT: Record "Item Journal Line")
     var
         ColourAssi_LT: Record "BET FN Colours Assigned";
         ItemVariant_LT: Record "Item Variant";
@@ -565,7 +565,7 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
     /// FillGenBusPostingGroup.
     /// </summary>
     /// <param name="ItemJnlLine_PT">VAR Record "Item Journal Line".</param>
-    procedure FillGenBusPostingGroup(var ItemJnlLine_PT: Record "Item Journal Line");
+    procedure FillGenBusPostingGroup(var ItemJnlLine_PT: Record "Item Journal Line")
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
     begin
@@ -584,7 +584,7 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
     /// </summary>
     /// <param name="ItemJnlLine_PT">VAR Record "Item Journal Line".</param>
     /// <param name="xItemJnlLine_PT">VAR Record "Item Journal Line".</param>
-    procedure CalcGrossSalesPricesForPostingDate(var ItemJnlLine_PT: Record "Item Journal Line"; var xItemJnlLine_PT: Record "Item Journal Line");
+    procedure CalcGrossSalesPricesForPostingDate(var ItemJnlLine_PT: Record "Item Journal Line"; var xItemJnlLine_PT: Record "Item Journal Line")
     begin
         if xItemJnlLine_PT."Posting Date" <> ItemJnlLine_PT."Posting Date" then
             CalcGrossSalesPrices_FN(ItemJnlLine_PT);
@@ -595,7 +595,7 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
     /// </summary>
     /// <param name="ItemJnlLine_PT">VAR Record "Item Journal Line".</param>
     /// <param name="xItemJnlLine_PT">VAR Record "Item Journal Line".</param>
-    procedure CalcGrossSalesPricesForLocationCode(var ItemJnlLine_PT: Record "Item Journal Line"; var xItemJnlLine_PT: Record "Item Journal Line");
+    procedure CalcGrossSalesPricesForLocationCode(var ItemJnlLine_PT: Record "Item Journal Line"; var xItemJnlLine_PT: Record "Item Journal Line")
     begin
         if xItemJnlLine_PT."Location Code" <> ItemJnlLine_PT."Location Code" then
             CalcGrossSalesPrices_FN(ItemJnlLine_PT);
@@ -606,7 +606,7 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
     /// </summary>
     /// <param name="ItemJnlLine_PT">VAR Record "Item Journal Line".</param>
     /// <param name="xItemJnlLine_PT">VAR Record "Item Journal Line".</param>
-    procedure CalcGrossSalesPricesForNewLocationCode(var ItemJnlLine_PT: Record "Item Journal Line"; var xItemJnlLine_PT: Record "Item Journal Line");
+    procedure CalcGrossSalesPricesForNewLocationCode(var ItemJnlLine_PT: Record "Item Journal Line"; var xItemJnlLine_PT: Record "Item Journal Line")
     begin
         if xItemJnlLine_PT."New Location Code" <> ItemJnlLine_PT."New Location Code" then
             CalcGrossSalesPrices_FN(ItemJnlLine_PT);
@@ -617,7 +617,7 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
     /// </summary>
     /// <param name="ItemJournalLine">VAR Record "Item Journal Line".</param>
     /// <param name="xItemJournalLine">VAR Record "Item Journal Line".</param>
-    procedure CalcGrossSalesPricesForUnitOfMeasureCode(var ItemJournalLine: Record "Item Journal Line"; var xItemJournalLine: Record "Item Journal Line");
+    procedure CalcGrossSalesPricesForUnitOfMeasureCode(var ItemJournalLine: Record "Item Journal Line"; var xItemJournalLine: Record "Item Journal Line")
     begin
         if xItemJournalLine."Unit of Measure Code" <> ItemJournalLine."Unit of Measure Code" then
             CalcGrossSalesPrices_FN(ItemJournalLine);
@@ -675,7 +675,7 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
     /// ClearDiscountAmountGross.
     /// </summary>
     /// <param name="ItemJnlLine_PT">VAR Record "Item Journal Line".</param>
-    procedure ClearDiscountAmountGross(var ItemJnlLine_PT: Record "Item Journal Line");
+    procedure ClearDiscountAmountGross(var ItemJnlLine_PT: Record "Item Journal Line")
     begin
         if (ItemJnlLine_PT."BET FN Real Gs Sales Pr LCY" <> 0) and (ItemJnlLine_PT."Entry Type" = ItemJnlLine_PT."Entry Type"::Sale) then
             ItemJnlLine_PT.Validate(ItemJnlLine_PT."BET FN Real Gs Sales Pr LCY")

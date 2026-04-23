@@ -28,7 +28,7 @@ codeunit 5079328 "BET FN Consgt Calc Mgt Def"
     /// <param name="Item No.">Code[20].</param>
     /// <param name="Date">Date.</param>
     /// <returns>Return value of type Enum "BET FN Procs End Cust Rets as".</returns>
-    procedure CalcProcessEndCustomerReturns("Vendor No.": Code[20]; "Item No.": Code[20]; Date: Date): Enum "BET FN Procs End Cust Rets as";
+    procedure CalcProcessEndCustomerReturns("Vendor No.": Code[20]; "Item No.": Code[20]; Date: Date): Enum "BET FN Procs End Cust Rets as"
     var
         BETFNConsignmentCalculation: Interface "BET FN Consignment Calculation";
     begin
@@ -47,7 +47,7 @@ codeunit 5079328 "BET FN Consgt Calc Mgt Def"
     /// <param name="Sales Price incl. VAT (LCY)">Decimal.</param>
     /// <param name="Realized Sales Price incl. VAT (LCY)">Decimal.</param>
     /// <returns>Return variable Purchase Price of type Decimal.</returns>
-    procedure CalcPurchasePriceFromSalesPriceInclVAT("Vendor No.": Code[20]; "Item No.": Code[20]; Date: Date; "VAT Bus. Posting Gr. (Price)": Code[20]; "VAT Prod. Posting Group": Code[20]; "Sales Price incl. VAT (LCY)": Decimal; "Realized Sales Price incl. VAT (LCY)": Decimal) "Purchase Price": Decimal;
+    procedure CalcPurchasePriceFromSalesPriceInclVAT("Vendor No.": Code[20]; "Item No.": Code[20]; Date: Date; "VAT Bus. Posting Gr. (Price)": Code[20]; "VAT Prod. Posting Group": Code[20]; "Sales Price incl. VAT (LCY)": Decimal; "Realized Sales Price incl. VAT (LCY)": Decimal) "Purchase Price": Decimal
     var
         BETFNConsignmentCalculation: Interface "BET FN Consignment Calculation";
     begin

@@ -110,7 +110,7 @@ page 5407598 "BET FN S. Shpt Lns to Reverse"
         Rec.Copy(TempSalesShipmentLine, true);
     end;
 
-    local procedure IsFirstDocLine(): Boolean;
+    local procedure IsFirstDocLine(): Boolean
     var
         OwnDocNo: Code[20];
         PrevDocNo: Code[20];

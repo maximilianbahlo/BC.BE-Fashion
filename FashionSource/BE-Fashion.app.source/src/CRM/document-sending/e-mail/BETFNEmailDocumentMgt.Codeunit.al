@@ -813,7 +813,7 @@ codeunit 5079207 "BET FN Email Document Mgt"
         exit(true);
     end;
 
-    local procedure UseTestEmailFromFashionSetup(var TestSendToMail: Text[250]): Boolean;
+    local procedure UseTestEmailFromFashionSetup(var TestSendToMail: Text[250]): Boolean
     var
         BETFNFashionSetupLocal: Record "BET FN Fashion Setup";
     begin
@@ -878,7 +878,7 @@ codeunit 5079207 "BET FN Email Document Mgt"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnElseGetSourceRecord(SourceType: Integer; SourceSystemId: Guid; var TableCaption: Text; var SourceNo: Code[20]);
+    local procedure OnElseGetSourceRecord(SourceType: Integer; SourceSystemId: Guid; var TableCaption: Text; var SourceNo: Code[20])
     begin
     end;
 

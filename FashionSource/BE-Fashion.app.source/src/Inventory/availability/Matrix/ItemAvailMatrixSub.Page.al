@@ -650,7 +650,7 @@ page 5407815 "Item Avail Matrix Sub"
     /// <summary>
     /// Sets the quantity style for the matrix cells based on the availability calculation.
     /// </summary>
-    local procedure SetQuantityStyle();
+    local procedure SetQuantityStyle()
     begin
         StyleQuantitySize1 := BETFNItemAvailMtxFunction.SetQuantityStyleInMatrix(Rec, ValueSet[1]);
         StyleQuantitySize2 := BETFNItemAvailMtxFunction.SetQuantityStyleInMatrix(Rec, ValueSet[2]);
@@ -692,7 +692,7 @@ page 5407815 "Item Avail Matrix Sub"
     /// <summary>
     /// Hides the quantity value for the matrix cells based on the variant set.
     /// </summary>
-    local procedure HideQuantityValue();
+    local procedure HideQuantityValue()
     begin
         HideQuantitySize1 := VariantSet[1] = '';
         HideQuantitySize2 := VariantSet[2] = '';

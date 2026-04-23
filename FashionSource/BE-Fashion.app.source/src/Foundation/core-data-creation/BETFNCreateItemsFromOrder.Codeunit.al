@@ -734,7 +734,7 @@ codeunit 5079300 "BET FN Create Items From Order"
     /// <param name="BETFNVendorColoursAssigned"></param>
     /// <param name="BETFNColoursAssigned"></param>
     /// <param name="PurchaseLine"></param>
-    local procedure SetVendorColoursAssigned(var BETFNVendorColoursAssigned: Record "BET FN Vendor Colours Assigned"; var BETFNColoursAssigned: Record "BET FN Colours Assigned"; var PurchaseLine: Record "Purchase Line"; var Item: Record Item);
+    local procedure SetVendorColoursAssigned(var BETFNVendorColoursAssigned: Record "BET FN Vendor Colours Assigned"; var BETFNColoursAssigned: Record "BET FN Colours Assigned"; var PurchaseLine: Record "Purchase Line"; var Item: Record Item)
     begin
         BETFNVendorColoursAssigned.Init();
         BETFNVendorColoursAssigned."Item No." := Item."No.";
@@ -917,52 +917,52 @@ codeunit 5079300 "BET FN Create Items From Order"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeCreateSalesPriceListHeader(var PriceListHeader: Record "Price List Header"; PurchaseLine: Record "Purchase Line"; var Description: Text[250]);
+    local procedure OnBeforeCreateSalesPriceListHeader(var PriceListHeader: Record "Price List Header"; PurchaseLine: Record "Purchase Line"; var Description: Text[250])
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnCreateSalesPriceListHeaderPriceListType(var PriceListHeader: Record "Price List Header"; PurchaseLine: Record "Purchase Line"; Description: Text[250]);
+    local procedure OnCreateSalesPriceListHeaderPriceListType(var PriceListHeader: Record "Price List Header"; PurchaseLine: Record "Purchase Line"; Description: Text[250])
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnCreatePurchasePriceListHeaderPriceListType(var PriceListHeader: Record "Price List Header"; PurchaseLine: Record "Purchase Line"; Description: Text[250]);
+    local procedure OnCreatePurchasePriceListHeaderPriceListType(var PriceListHeader: Record "Price List Header"; PurchaseLine: Record "Purchase Line"; Description: Text[250])
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterCreateSalesPriceListHeader(var PriceListHeader: Record "Price List Header"; PurchaseLine: Record "Purchase Line");
+    local procedure OnAfterCreateSalesPriceListHeader(var PriceListHeader: Record "Price List Header"; PurchaseLine: Record "Purchase Line")
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeCreatePurchasePriceListHeader(var PriceListHeader: Record "Price List Header"; PurchaseLine: Record "Purchase Line"; var Description: Text[250]);
+    local procedure OnBeforeCreatePurchasePriceListHeader(var PriceListHeader: Record "Price List Header"; PurchaseLine: Record "Purchase Line"; var Description: Text[250])
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterCreatePurchasePriceListHeader(var PriceListHeader: Record "Price List Header"; PurchaseLine: Record "Purchase Line");
+    local procedure OnAfterCreatePurchasePriceListHeader(var PriceListHeader: Record "Price List Header"; PurchaseLine: Record "Purchase Line")
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeCreateSalesPriceListLine(var PriceListLine: Record "Price List Line"; PriceListHeader: Record "Price List Header"; PurchaseLine: Record "Purchase Line"; var Description: Text[250]; var IsHandled: Boolean);
+    local procedure OnBeforeCreateSalesPriceListLine(var PriceListLine: Record "Price List Line"; PriceListHeader: Record "Price List Header"; PurchaseLine: Record "Purchase Line"; var Description: Text[250]; var IsHandled: Boolean)
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterSetPriceListLineFilter(var PriceListLine: Record "Price List Line"; PriceListHeader: Record "Price List Header"; PurchaseLine: Record "Purchase Line");
+    local procedure OnAfterSetPriceListLineFilter(var PriceListLine: Record "Price List Line"; PriceListHeader: Record "Price List Header"; PurchaseLine: Record "Purchase Line")
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeCreatePurchasePriceListLine(var PriceListLine: Record "Price List Line"; PriceListHeader: Record "Price List Header"; PurchaseLine: Record "Purchase Line"; var Description: Text[250]; var IsHandled: Boolean);
+    local procedure OnBeforeCreatePurchasePriceListLine(var PriceListLine: Record "Price List Line"; PriceListHeader: Record "Price List Header"; PurchaseLine: Record "Purchase Line"; var Description: Text[250]; var IsHandled: Boolean)
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterSetPriceListLineFilter2(var PriceListLine: Record "Price List Line"; PriceListHeader: Record "Price List Header"; PurchaseLine: Record "Purchase Line");
+    local procedure OnAfterSetPriceListLineFilter2(var PriceListLine: Record "Price List Line"; PriceListHeader: Record "Price List Header"; PurchaseLine: Record "Purchase Line")
     begin
     end;
 

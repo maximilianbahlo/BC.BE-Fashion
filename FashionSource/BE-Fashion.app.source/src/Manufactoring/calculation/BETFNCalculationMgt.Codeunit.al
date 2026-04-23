@@ -971,12 +971,12 @@ codeunit 5138651 "BET FN Calculation Mgt"
     local procedure OnBeforeCreateSalesPriceListLine(PriceListHeader: Record "Price List Header"; ItemNo: Code[20]; VariantCode: Code[10]; UOMCode: Code[10]; CurrencyCode: Code[10]; PriceSourceType: Enum "Price Source Type"; SourceNo: Code[20];
                                                                                                                                                                                                            StartingDate: Date;
                                                                                                                                                                                                            GrSalesPrice: Decimal;
-                                                                                                                                                                                                           SuggestedRetailPrice: Decimal);
+                                                                                                                                                                                                           SuggestedRetailPrice: Decimal)
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeCreateSalesPriceListHeader(var PriceListHeader: Record "Price List Header"; var IsHandled: Boolean);
+    local procedure OnBeforeCreateSalesPriceListHeader(var PriceListHeader: Record "Price List Header"; var IsHandled: Boolean)
     begin
     end;
 

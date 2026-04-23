@@ -758,7 +758,7 @@ codeunit 5079437 "BET FN Sales Posting Functions"
         end;
     end;
 
-    local procedure SetReturnedNotCreditedOnReturnReceiptHeaders(var TempReturnReceiptHeader: Record "Return Receipt Header" temporary; IsFromCreditMemo: Boolean);
+    local procedure SetReturnedNotCreditedOnReturnReceiptHeaders(var TempReturnReceiptHeader: Record "Return Receipt Header" temporary; IsFromCreditMemo: Boolean)
     var
         ReturnReceiptLine: Record "Return Receipt Line";
         SalesCrMemoLine: Record "Sales Cr.Memo Line";
@@ -797,7 +797,7 @@ codeunit 5079437 "BET FN Sales Posting Functions"
     /// </summary>
     /// <param name="ReturnReceiptHeaderNo">Code[20].</param>
     /// <param name="ReturnedNotCredited">Boolean.</param>
-    procedure SetReturnedNotCredited(ReturnReceiptHeaderNo: Code[20]; ReturnedNotCredited: Boolean);
+    procedure SetReturnedNotCredited(ReturnReceiptHeaderNo: Code[20]; ReturnedNotCredited: Boolean)
     var
         ReturnReceiptHeader: Record "Return Receipt Header";
     begin
@@ -814,7 +814,7 @@ codeunit 5079437 "BET FN Sales Posting Functions"
     /// </summary>
     /// <param name="ReturnReceiptHeader">VAR Record "Return Receipt Header".</param>
     /// <param name="ReturnedNotCredited">Boolean.</param>
-    procedure SetReturnedNotCreditedNotInsertedYet(var ReturnReceiptHeader: Record "Return Receipt Header"; ReturnedNotCredited: Boolean);
+    procedure SetReturnedNotCreditedNotInsertedYet(var ReturnReceiptHeader: Record "Return Receipt Header"; ReturnedNotCredited: Boolean)
     begin
         ReturnReceiptHeader."BET FN Returned Not Credited" := ReturnedNotCredited;
     end;

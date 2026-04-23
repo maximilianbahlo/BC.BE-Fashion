@@ -835,7 +835,7 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeGetDescriptionsProcedure(LanguageCode_P: Code[10]; TextParameter1: Text; TextParameter2: Text; GetShipmentperCalcTypes: Query "BET FN Get Shipment Calc Types"; var Description: Text[50]; var IsHandled: Boolean);
+    local procedure OnBeforeGetDescriptionsProcedure(LanguageCode_P: Code[10]; TextParameter1: Text; TextParameter2: Text; GetShipmentperCalcTypes: Query "BET FN Get Shipment Calc Types"; var Description: Text[50]; var IsHandled: Boolean)
     begin
     end;
 

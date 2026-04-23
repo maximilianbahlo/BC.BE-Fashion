@@ -2143,7 +2143,7 @@ codeunit 5079326 "BET FN Commission Mgt"
     [IntegrationEvent(false, false)]
     local procedure OnBeforeReleasePurchInvoice_CreatePurchInvFromComDoc(CommCalculationHeader: Record "BET FN Commission Calcu Hdr";
                                                                          PurchaseHeader: Record "Purchase Header";
-                                                                         var IsHandled: Boolean);
+                                                                         var IsHandled: Boolean)
     begin
     end;
 

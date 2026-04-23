@@ -92,7 +92,7 @@ page 5079304 "BET FN BE-Fashion Contact"
         }
     }
 
-    trigger OnInit();
+    trigger OnInit()
     begin
         this.LoadTopBanners();
     end;
@@ -111,7 +111,7 @@ page 5079304 "BET FN BE-Fashion Contact"
         TestPeriodLbl: Label 'The test period has ended. Do you have questions or need more information?';
         UrlTxt: Label 'https://www.be-terna.com/de/industrien/fashion';
 
-    local procedure LoadTopBanners();
+    local procedure LoadTopBanners()
     begin
         if this.MediaRepositoryStandard.Get('AssistedSetup-NoText-400px.png', Format(CurrentClientType())) and
            this.MediaRepositoryDone.Get('AssistedSetupDone-NoText-400px.png', Format(CurrentClientType()))

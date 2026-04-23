@@ -44,7 +44,7 @@ codeunit 5138700 "Process Chain Team Mgt"
     /// [ProcessChain] Get the Process Chain Main Team for the User.
     /// </summary>
     /// <returns></returns>
-    procedure GetProcessChainMainTeamForUser(): Code[10];
+    procedure GetProcessChainMainTeamForUser(): Code[10]
     var
         UserSetup: Record "User Setup";
         TeamSalesperson: Record "Team Salesperson";

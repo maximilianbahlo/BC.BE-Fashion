@@ -7,7 +7,7 @@ codeunit 5079368 "Item Fast Entry GTIN Facade"
 {
     Access = Public;
 
-    procedure CreateInternalGTINsForItemFastEntryColourSizeRun(var TempItemFastEntryVariant: Record "Item Fast Entry Variant" temporary);
+    procedure CreateInternalGTINsForItemFastEntryColourSizeRun(var TempItemFastEntryVariant: Record "Item Fast Entry Variant" temporary)
     begin
         ItemFastEntryGTINCreationFactory().CreateInternalGTINsForItemFastEntryColourSizeRun(TempItemFastEntryVariant);
     end;

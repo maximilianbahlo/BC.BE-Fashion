@@ -13,7 +13,7 @@ codeunit 5232580 "Process Chain Matrix"
     /// <param name="ResponsibilityFilter"></param>
     /// <param name="DueDateFilter"></param>
     /// <returns></returns>
-    procedure GetNoOfTaskForResponsibilityAndDateFilter(ResponsibilityFilter: Text; DueDateFilter: Text): Integer;
+    procedure GetNoOfTaskForResponsibilityAndDateFilter(ResponsibilityFilter: Text; DueDateFilter: Text): Integer
     var
         ProcessChainLn: Record "Process Chain Ln";
     begin
@@ -67,7 +67,7 @@ codeunit 5232580 "Process Chain Matrix"
     /// <param name="ProcessChainHdr"></param>
     /// <param name="ProcessChainTemplLn"></param>
     /// <returns></returns>
-    procedure GetStatusForProcessChainTaskAndProcessChainDocument(ProcessChainHdr: Record "Process Chain Hdr"; ProcessChainTemplLn: Record "Process Chain Templ Ln"): Option " ",Open,Finished,Canceled,Delayed;
+    procedure GetStatusForProcessChainTaskAndProcessChainDocument(ProcessChainHdr: Record "Process Chain Hdr"; ProcessChainTemplLn: Record "Process Chain Templ Ln"): Option " ",Open,Finished,Canceled,Delayed
     var
         ProcessChainLn: Record "Process Chain Ln";
     begin

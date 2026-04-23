@@ -17,30 +17,30 @@ codeunit 5079265 "BET FN EDI Unknown Storage" implements "BET FN EDI Storage"
         InvalidValueErr: Label 'Invalid value assigned for %1. Please assign a new value in %2.', Comment = '%1 = Interface name, %2 = Setup table name';
 
     #region wrapper
-    procedure DownloadFile(FullFileName: Text[2048]): Boolean;
+    procedure DownloadFile(FullFileName: Text[2048]): Boolean
     begin
         ShowMessage();
         exit(false);
     end;
 
-    procedure FileExists(FullFileName: Text[2048]): Boolean;
+    procedure FileExists(FullFileName: Text[2048]): Boolean
     begin
         ShowMessage();
         exit(false);
     end;
 
-    procedure DirectoryExists(Path: Text[2048]): Boolean;
+    procedure DirectoryExists(Path: Text[2048]): Boolean
     begin
         ShowMessage();
         exit(false);
     end;
 
-    procedure ReadDirectory(Path: Text[2048]; var NameValueBuffer: Record "Name/Value Buffer" temporary);
+    procedure ReadDirectory(Path: Text[2048]; var NameValueBuffer: Record "Name/Value Buffer" temporary)
     begin
         ShowMessage();
     end;
 
-    procedure ReadFile(FullFileName: Text[2048]): List of [Text];
+    procedure ReadFile(FullFileName: Text[2048]): List of [Text]
     var
         List: List of [Text];
     begin
@@ -48,7 +48,7 @@ codeunit 5079265 "BET FN EDI Unknown Storage" implements "BET FN EDI Storage"
         exit(List);
     end;
 #pragma warning disable AA0150
-    procedure WriteFile(FileContent: List of [Text]; FileName: Text[2048]; IDReceiver: Text[35]; var ErrorResponse: Text[250]; var FullFileName: Text[2048]): Boolean;
+    procedure WriteFile(FileContent: List of [Text]; FileName: Text[2048]; IDReceiver: Text[35]; var ErrorResponse: Text[250]; var FullFileName: Text[2048]): Boolean
 #pragma warning restore AA0150
     begin
         ShowMessage();

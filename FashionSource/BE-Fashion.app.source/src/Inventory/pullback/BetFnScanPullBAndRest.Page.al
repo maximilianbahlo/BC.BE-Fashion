@@ -331,7 +331,7 @@ page 5594109 "BET FN Scan Pull B. and Rest."
         CurrPage.Close();
     end;
 
-    procedure StartScanReturnOrder();
+    procedure StartScanReturnOrder()
     var
         PurchaseHeader: Record "Purchase Header";
         FashionSetup: Record "BET FN Fashion Setup";
@@ -404,18 +404,18 @@ page 5594109 "BET FN Scan Pull B. and Rest."
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure PullBackScanRequestOnBeforeRunModal(var BETFNPullBackScanRequest: Record "BET FN Pull Back Scan Request");
+    local procedure PullBackScanRequestOnBeforeRunModal(var BETFNPullBackScanRequest: Record "BET FN Pull Back Scan Request")
     begin
     end;
 
 
     [IntegrationEvent(false, false)]
-    local procedure RestackingScanRequestOnBeforeRunModal(var BETFNRestackingScanRequest: Record "BET FN Restacking Scan Request");
+    local procedure RestackingScanRequestOnBeforeRunModal(var BETFNRestackingScanRequest: Record "BET FN Restacking Scan Request")
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeValidateSourcDocumentNo(var BETFNRestackingScanRequest: Record "BET FN Restacking Scan Request");
+    local procedure OnBeforeValidateSourcDocumentNo(var BETFNRestackingScanRequest: Record "BET FN Restacking Scan Request")
     begin
     end;
 

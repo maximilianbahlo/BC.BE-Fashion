@@ -168,7 +168,7 @@ codeunit 5407590 "BET FN Colour Functions FN"
 
     #region Convert Functions
 
-    procedure HexToInt(HexValue: Text): Integer;
+    procedure HexToInt(HexValue: Text): Integer
     var
         Math: Codeunit Math;
         IntBuffer: Integer;

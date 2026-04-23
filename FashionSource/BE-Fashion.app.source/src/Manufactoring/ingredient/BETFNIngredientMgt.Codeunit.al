@@ -77,7 +77,7 @@ codeunit 5079357 "BET FN Ingredient Mgt"
         OnAfterGenerateIngredientContentDescription2(BETFNIngredientContent, IngredientText, BETFNIngredientContentLine);
     end;
 
-    procedure CheckIngredientContentExist(BETFNIngredientContent: Record "BET FN Ingredient Content"): Text;
+    procedure CheckIngredientContentExist(BETFNIngredientContent: Record "BET FN Ingredient Content"): Text
     var
         BETFNIngredientContentLocal: Record "BET FN Ingredient Content";
         InformationTextLbl: Label 'Fibre Assignement already exists in ingredient content %1.', Comment = '%1: BETFNIngredientContentLocal.Code';

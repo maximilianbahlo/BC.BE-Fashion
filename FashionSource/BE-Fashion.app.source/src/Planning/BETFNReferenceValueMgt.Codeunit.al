@@ -1361,7 +1361,7 @@ codeunit 5138637 "BET FN Reference Value Mgt"
 
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeCalcReferenceValueCube(BETFNPlanningDocument: Record "BET FN Planning Document"; var IsHandled: Boolean);
+    local procedure OnBeforeCalcReferenceValueCube(BETFNPlanningDocument: Record "BET FN Planning Document"; var IsHandled: Boolean)
     begin
     end;
 

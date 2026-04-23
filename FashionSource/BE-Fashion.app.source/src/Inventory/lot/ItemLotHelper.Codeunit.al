@@ -385,7 +385,7 @@ codeunit 5232701 "Item Lot Helper"
     /// Updates the item lot header information based on the provided lot line.
     /// </summary>
     /// <param name="BETFNLotLine"></param>
-    internal procedure UpdateItemLotHeaderInformation(ItemNo: Code[20]; LotCode: Code[10]);
+    internal procedure UpdateItemLotHeaderInformation(ItemNo: Code[20]; LotCode: Code[10])
     var
         BETFNLotHeader: Record "BET FN Lot Header";
         ItemLotHeaderInfo: Query "Item Lot Header Info";

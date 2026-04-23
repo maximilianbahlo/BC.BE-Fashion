@@ -246,7 +246,7 @@ codeunit 5079296 "BET FN Release Item Request"
         Contact := Contact2;
     end;
 
-    procedure CalcTransferFromLocation(var BETFNItemRequestLine: Record "BET FN Item Request Line") LocationCode: Code[10];
+    procedure CalcTransferFromLocation(var BETFNItemRequestLine: Record "BET FN Item Request Line") LocationCode: Code[10]
     var
         BETFNItemRequestLocation: Interface "BET FN Item Request Location";
     begin
@@ -255,7 +255,7 @@ codeunit 5079296 "BET FN Release Item Request"
     end;
 
     local procedure GetHandler(var BETFNItemRequestLocation: Interface "BET FN Item Request Location")
-        BETFNItemRequestSetup: Record "BET FN Item Request Setup";
+        BETFNItemRequestSetup: Record "BET FN Item Request Setup"
     begin
         BETFNItemRequestSetup.Get();
         BETFNItemRequestLocation := BETFNItemRequestSetup."Tranfer-from Location Calc."::Default;

@@ -224,12 +224,12 @@ page 5594125 "BET FN Store Act. Requests"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeGetFilterValues(var BETFNSalesAreaMgtCue: Record "BET FN Sales Area Mgt Cue"; var IsHandled: Boolean);
+    local procedure OnBeforeGetFilterValues(var BETFNSalesAreaMgtCue: Record "BET FN Sales Area Mgt Cue"; var IsHandled: Boolean)
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforePrintOpenRestackingDocuments(var BETFNSalesAreaMgtCue: Record "BET FN Sales Area Mgt Cue"; var IsHandled: Boolean);
+    local procedure OnBeforePrintOpenRestackingDocuments(var BETFNSalesAreaMgtCue: Record "BET FN Sales Area Mgt Cue"; var IsHandled: Boolean)
     begin
     end;
 

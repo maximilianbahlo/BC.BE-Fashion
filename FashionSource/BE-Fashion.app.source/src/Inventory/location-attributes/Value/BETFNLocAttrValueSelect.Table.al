@@ -443,7 +443,7 @@
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnPopulateLocationAttributeValueOnBeforeInsert(LocationAttributeValueSelection: Record "BET FN Loc Attr Value Select"; var TempLocationAttributeValue: Record "BET FN Loc Attr Value" temporary);
+    local procedure OnPopulateLocationAttributeValueOnBeforeInsert(LocationAttributeValueSelection: Record "BET FN Loc Attr Value Select"; var TempLocationAttributeValue: Record "BET FN Loc Attr Value" temporary)
     begin
     end;
 

@@ -804,7 +804,7 @@ codeunit 5138713 "BET FN Crt Prod Ord Lns Func"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeIsReplSystemProdOrder(SalesLine: Record "Sales Line"; var ReplanSystemProdOrder: Boolean; var IsHandled: Boolean);
+    local procedure OnBeforeIsReplSystemProdOrder(SalesLine: Record "Sales Line"; var ReplanSystemProdOrder: Boolean; var IsHandled: Boolean)
     begin
     end;
 

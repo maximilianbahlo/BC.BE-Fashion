@@ -713,7 +713,7 @@ page 5232591 "BET FN Item Request"
     /// Manage the editability of the contact fields.
     /// </summary>
     /// <param name="IsNewContact"></param>
-    local procedure ContactFieldsMgt();
+    local procedure ContactFieldsMgt()
     begin
         if Rec."Is New Contact" and (Rec.Status = Rec.Status::Open) then begin
             ContactFieldsEditable := true;

@@ -24,7 +24,7 @@ codeunit 5138697 "BET FN Phys Invt OrdFnsh Funcs"
         end;
     end;
 
-    procedure CheckPhysInventoryOrderLine(var PhysInvtOrderHeader_PT: Record "Phys. Invt. Order Header"; var PhysInvtOrderLine_PT: Record "Phys. Invt. Order Line"; var Item_PT: Record Item; var IsHandled_P: Boolean);
+    procedure CheckPhysInventoryOrderLine(var PhysInvtOrderHeader_PT: Record "Phys. Invt. Order Header"; var PhysInvtOrderLine_PT: Record "Phys. Invt. Order Line"; var Item_PT: Record Item; var IsHandled_P: Boolean)
     var
         PhysInvtOrderLine2_LT: Record "Phys. Invt. Order Line";
         ErrorText_L: Text[250];
@@ -44,7 +44,7 @@ codeunit 5138697 "BET FN Phys Invt OrdFnsh Funcs"
         IsHandled_P := true;
     end;
 
-    local procedure CheckLine_FN(var PhysInvtOrderLine_PT: Record "Phys. Invt. Order Line");
+    local procedure CheckLine_FN(var PhysInvtOrderLine_PT: Record "Phys. Invt. Order Line")
     begin
         // Allow Phys. Inventory Order Lines without recording
         PhysInvtOrderLine_PT.TestField("Item No.");

@@ -1974,12 +1974,12 @@ codeunit 5079252 "BET FN Price Mgt"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeInsertPriceManagementLine(var BETFNPriceManagementLine: Record "BET FN Price Mgt Line"; BETFNPriceMgtHeader: Record "BET FN Price Mgt Header");
+    local procedure OnBeforeInsertPriceManagementLine(var BETFNPriceManagementLine: Record "BET FN Price Mgt Line"; BETFNPriceMgtHeader: Record "BET FN Price Mgt Header")
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeCreateSalesPriceListLineEx(var PriceListHeader: Record "Price List Header"; ItemNo: Code[20]; VariantCode: Code[10]; UOMCode: Code[10]; CurrencyCode: Code[10]; PriceSourceType: Enum "Price Source Type"; SourceNo: Code[20]; StartingDate: Date; GrSalesPrice: Decimal; SuggestedRetailPrice: Decimal; var IsHandled: Boolean; PriceIncludesVAT: Boolean; BETFNSourceType: Enum "BET FN Price List Source Type"; BETFNSourceNo: Code[20]; BETFNSourceLineNo: Integer; BETFNSourceId: Guid);
+    local procedure OnBeforeCreateSalesPriceListLineEx(var PriceListHeader: Record "Price List Header"; ItemNo: Code[20]; VariantCode: Code[10]; UOMCode: Code[10]; CurrencyCode: Code[10]; PriceSourceType: Enum "Price Source Type"; SourceNo: Code[20]; StartingDate: Date; GrSalesPrice: Decimal; SuggestedRetailPrice: Decimal; var IsHandled: Boolean; PriceIncludesVAT: Boolean; BETFNSourceType: Enum "BET FN Price List Source Type"; BETFNSourceNo: Code[20]; BETFNSourceLineNo: Integer; BETFNSourceId: Guid)
     begin
     end;
 
@@ -1990,17 +1990,17 @@ codeunit 5079252 "BET FN Price Mgt"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterCreateSalesPriceListHeader(var PriceListHeader: Record "Price List Header"; PriceMgtSalesPriceList: Enum "BET FN Item Creation Pr Lt Typ"; CurrencyCode: Code[10]; PriceSourceType: Enum "Price Source Type"; SourceNo: Code[20]; StartingDate: Date);
+    local procedure OnAfterCreateSalesPriceListHeader(var PriceListHeader: Record "Price List Header"; PriceMgtSalesPriceList: Enum "BET FN Item Creation Pr Lt Typ"; CurrencyCode: Code[10]; PriceSourceType: Enum "Price Source Type"; SourceNo: Code[20]; StartingDate: Date)
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnCreateSalesPriceListHeaderPriceListType(var PriceListHeader: Record "Price List Header"; Description: Text[250]; PriceMgtSalesPriceList: Enum "BET FN Item Creation Pr Lt Typ"; CurrencyCode: Code[10]; PriceSourceType: Enum "Price Source Type"; SourceNo: Code[20]; StartingDate: Date);
+    local procedure OnCreateSalesPriceListHeaderPriceListType(var PriceListHeader: Record "Price List Header"; Description: Text[250]; PriceMgtSalesPriceList: Enum "BET FN Item Creation Pr Lt Typ"; CurrencyCode: Code[10]; PriceSourceType: Enum "Price Source Type"; SourceNo: Code[20]; StartingDate: Date)
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeCreateSalesPriceListHeaderEx(var PriceListHeader: Record "Price List Header"; PriceMgtSalesPriceList: Enum "BET FN Item Creation Pr Lt Typ"; CurrencyCode: Code[10]; PriceSourceType: Enum "Price Source Type"; SourceNo: Code[20]; StartingDate: Date; BETFNSourceType: Enum "BET FN Price List Source Type"; BETFNSourceNo: Code[20]; BETFNSourceLineNo: Integer; BETFNSourceId: Guid; var IsHandled: Boolean);
+    local procedure OnBeforeCreateSalesPriceListHeaderEx(var PriceListHeader: Record "Price List Header"; PriceMgtSalesPriceList: Enum "BET FN Item Creation Pr Lt Typ"; CurrencyCode: Code[10]; PriceSourceType: Enum "Price Source Type"; SourceNo: Code[20]; StartingDate: Date; BETFNSourceType: Enum "BET FN Price List Source Type"; BETFNSourceNo: Code[20]; BETFNSourceLineNo: Integer; BETFNSourceId: Guid; var IsHandled: Boolean)
     begin
     end;
 

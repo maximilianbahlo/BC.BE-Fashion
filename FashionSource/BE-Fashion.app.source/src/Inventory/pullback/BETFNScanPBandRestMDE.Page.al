@@ -322,18 +322,18 @@ page 5232699 "BET FN Scan PB and Rest. MDE"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure PullBackScanRequestOnBeforeRunModal(var BETFNPullBackScanRequest: Record "BET FN Pull Back Scan Request");
+    local procedure PullBackScanRequestOnBeforeRunModal(var BETFNPullBackScanRequest: Record "BET FN Pull Back Scan Request")
     begin
     end;
 
 
     [IntegrationEvent(false, false)]
-    local procedure RestackingScanRequestOnBeforeRunModal(var BETFNRestackingScanRequest: Record "BET FN Restacking Scan Request");
+    local procedure RestackingScanRequestOnBeforeRunModal(var BETFNRestackingScanRequest: Record "BET FN Restacking Scan Request")
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeValidateSourcDocumentNo(var BETFNRestackingScanRequest: Record "BET FN Restacking Scan Request");
+    local procedure OnBeforeValidateSourcDocumentNo(var BETFNRestackingScanRequest: Record "BET FN Restacking Scan Request")
     begin
     end;
 }

@@ -1014,7 +1014,7 @@ codeunit 5407707 "BET FN EDI Export Mgt"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeEDIExportReturnShipment(PurchaseHeader: Record "Purchase Header"; var RetShptHdrNo: Code[20]; var BETFNEDIExportHandler: Record "BET FN EDI Export Handler"; var IsHandled: Boolean);
+    local procedure OnBeforeEDIExportReturnShipment(PurchaseHeader: Record "Purchase Header"; var RetShptHdrNo: Code[20]; var BETFNEDIExportHandler: Record "BET FN EDI Export Handler"; var IsHandled: Boolean)
     begin
     end;
 

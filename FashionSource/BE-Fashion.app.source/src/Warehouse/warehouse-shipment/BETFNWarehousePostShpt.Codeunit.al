@@ -1224,7 +1224,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
     /// GetCounterSourceDocTotal.
     /// </summary>
     /// <returns>Return value of type Integer.</returns>
-    procedure GetCounterSourceDocTotal(): Integer;
+    procedure GetCounterSourceDocTotal(): Integer
     begin
         exit(CounterSourceDocTotal);
     end;

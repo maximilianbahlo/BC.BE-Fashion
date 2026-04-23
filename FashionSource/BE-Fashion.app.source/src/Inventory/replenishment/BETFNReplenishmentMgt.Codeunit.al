@@ -1550,12 +1550,12 @@ codeunit 5079327 "BET FN Replenishment Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeFindTransferCustomer_CreateSalesHeaderTransferCustomer(var Customer: Record Customer;
-                                                                                   BETFNReplenishmentLine: Record "BET FN Replenishment Line");
+                                                                                   BETFNReplenishmentLine: Record "BET FN Replenishment Line")
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeFindTransferCustomer_CalcSalesOrderQtyForTransferCust(var Customer: Record Customer; BETFNReplenishmentLine: Record "BET FN Replenishment Line");
+    local procedure OnBeforeFindTransferCustomer_CalcSalesOrderQtyForTransferCust(var Customer: Record Customer; BETFNReplenishmentLine: Record "BET FN Replenishment Line")
     begin
     end;
 
@@ -1563,13 +1563,13 @@ codeunit 5079327 "BET FN Replenishment Mgt"
     local procedure OnBeforeCreateSalesOrder_CreateSalesHeaderTransferCustomer(var Customer: Record Customer;
                                                                                BETFNReplenishmentLine: Record "BET FN Replenishment Line";
                                                                                var SalesHeader: Record "Sales Header";
-                                                                               var IsHandled: Boolean);
+                                                                               var IsHandled: Boolean)
     begin
     end;
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeReleaseSalesHeaders_CreateDocuments(var TempSalesHeaderToRelease: Record "Sales Header" temporary;
-                                                                var IsHandled: Boolean);
+                                                                var IsHandled: Boolean)
     begin
     end;
 
@@ -1577,27 +1577,27 @@ codeunit 5079327 "BET FN Replenishment Mgt"
     local procedure OnBeforeAssignColors_CalcReplenishmentBuffer(ReplenishmentHeader_PT: Record "BET FN Replenishment Header";
                                                                 var ReplenishmentLineBuffer_PT: Record "BET FN Replenishment Line";
                                                                 var ColoursAssigned_PT: Record "BET FN Colours Assigned";
-                                                                var IsHandled: Boolean);
+                                                                var IsHandled: Boolean)
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeInitProcessing(ReplenishmentHeader_PT: Record "BET FN Replenishment Header"; AskConfirm_P: Boolean; var IsHandled: Boolean);
+    local procedure OnBeforeInitProcessing(ReplenishmentHeader_PT: Record "BET FN Replenishment Header"; AskConfirm_P: Boolean; var IsHandled: Boolean)
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeModifyReplenishmentLine(var BETFNReplenishmentLine: Record "BET FN Replenishment Line"; var SalesHeader: Record "Sales Header"; var TransferHeader: Record "Transfer Header");
+    local procedure OnBeforeModifyReplenishmentLine(var BETFNReplenishmentLine: Record "BET FN Replenishment Line"; var SalesHeader: Record "Sales Header"; var TransferHeader: Record "Transfer Header")
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeReleasePurchHeaders_CreateDocuments(var TempPurchHeaderToRelease: Record "Purchase Header" temporary; var IsHandled: Boolean);
+    local procedure OnBeforeReleasePurchHeaders_CreateDocuments(var TempPurchHeaderToRelease: Record "Purchase Header" temporary; var IsHandled: Boolean)
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeReleaseTransferHeaders_CreateDocuments(var TempTransferHeaderToRelease: Record "Transfer Header" temporary; var IsHandled: Boolean);
+    local procedure OnBeforeReleaseTransferHeaders_CreateDocuments(var TempTransferHeaderToRelease: Record "Transfer Header" temporary; var IsHandled: Boolean)
     begin
     end;
 

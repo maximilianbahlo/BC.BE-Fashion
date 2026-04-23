@@ -710,7 +710,7 @@ codeunit 5079459 "BET FN EDI Mgt"
         exit(SizeRunCode_P + ' ' + SizeCode_P);
     end;
 
-    procedure DirectoryExists(Path: Text[2048]): Boolean;
+    procedure DirectoryExists(Path: Text[2048]): Boolean
     var
         BETFNEDIStorage: Interface "BET FN EDI Storage";
     begin

@@ -296,7 +296,7 @@ pageextension 5407882 "BET FN Purchase Return Ord Ext" extends "Purchase Return 
         end;
     end;
 
-    local procedure SetPullBackVisible();
+    local procedure SetPullBackVisible()
     begin
         PullBackVisible_G := Rec."BET FN Source Type" = Database::"BET FN Pull Back Scan Request";
     end;

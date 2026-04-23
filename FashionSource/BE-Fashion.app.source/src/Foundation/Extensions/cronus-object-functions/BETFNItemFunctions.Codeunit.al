@@ -833,7 +833,7 @@ codeunit 5079410 "BET FN Item Functions"
     /// <param name = "SrcTable"> Enum that determines the origin of function call</param>
     /// <param name = "BETFNNoCheckUnitCostNec"> Boolean Value of the validated field </param>
     /// <param name = "CurrFieldNo"> FieldNo of adjusted field </param>
-    procedure ConfirmCheckUnitCostNecessary(SrcTable: Integer; BETFNNoCheckUnitCostNec: Boolean; CurrFieldNo: Integer);
+    procedure ConfirmCheckUnitCostNecessary(SrcTable: Integer; BETFNNoCheckUnitCostNec: Boolean; CurrFieldNo: Integer)
     var
         Item: Record Item;
         Location: Record Location;

@@ -146,7 +146,7 @@ codeunit 5079343 "BET FN Multi-Channel Mgt."
     /// </summary>
     /// <param name="SalesHeader">VAR Record "Sales Header".</param>
     /// <returns>Return value of type Boolean. True if the return could be completed.</returns>
-    procedure FinishStoreReturn(var SalesHeader: Record "Sales Header"): Boolean;
+    procedure FinishStoreReturn(var SalesHeader: Record "Sales Header"): Boolean
     var
         Location: Record Location;
         SalesHeader_CrMemo: Record "Sales Header";

@@ -82,7 +82,7 @@ codeunit 5079262 "BET FN Helpers - Price Calc"
     /// <param name="PriceStatus">Enum "Price Status".</param>
     /// <param name="AmountType">Enum "Price Amount Type".</param>
     /// <returns>Existing matching price list header</returns>
-    procedure FindPriceListHeader(var PriceListHeader: Record "Price List Header"; SourceGroup: Enum "Price Source Group"; SourceType: Enum "Price Source Type"; SourceNo: Code[20]; PriceType: Enum "Price Type"; CurrencyCode: Code[10]; StartingDate: Date; EndingDate: Date; PriceStatus: Enum "Price Status"; AmountType: Enum "Price Amount Type"): Boolean;
+    procedure FindPriceListHeader(var PriceListHeader: Record "Price List Header"; SourceGroup: Enum "Price Source Group"; SourceType: Enum "Price Source Type"; SourceNo: Code[20]; PriceType: Enum "Price Type"; CurrencyCode: Code[10]; StartingDate: Date; EndingDate: Date; PriceStatus: Enum "Price Status"; AmountType: Enum "Price Amount Type"): Boolean
     begin
         PriceListHeader.SetRange("Source Group", SourceGroup);
         PriceListHeader.SetRange("Price Type", PriceType);
@@ -104,7 +104,7 @@ codeunit 5079262 "BET FN Helpers - Price Calc"
     /// <param name="BETFNSourceNo">Code[20].</param>
     /// <param name="BETFNSourceLineNo">Integer.</param>
     /// <returns>Return value of type Boolean.</returns>
-    procedure FindPriceListHeader(var PriceListHeader: Record "Price List Header"; BETFNSourceType: Enum "BET FN Price List Source Type"; BETFNSourceNo: Code[20]; BETFNSourceLineNo: Integer): Boolean;
+    procedure FindPriceListHeader(var PriceListHeader: Record "Price List Header"; BETFNSourceType: Enum "BET FN Price List Source Type"; BETFNSourceNo: Code[20]; BETFNSourceLineNo: Integer): Boolean
     begin
         PriceListHeader.SetRange("BET FN Source Type", BETFNSourceType);
         PriceListHeader.SetRange("BET FN Source No", BETFNSourceNo);
@@ -118,7 +118,7 @@ codeunit 5079262 "BET FN Helpers - Price Calc"
     /// <param name="PriceListLine">Specifies the price list line that is used for filtering.</param>
     /// <param name="PriceListHeader">Specifies the found price list header.</param>
     /// <returns>Existing matching price list header</returns>
-    procedure FindPriceListHeader(PriceListLine: Record "Price List Line"; var PriceListHeader: Record "Price List Header"): Boolean;
+    procedure FindPriceListHeader(PriceListLine: Record "Price List Line"; var PriceListHeader: Record "Price List Header"): Boolean
     begin
         PriceListHeader.SetRange("Price Type", PriceListLine."Price Type");
         PriceListHeader.SetRange("Source Type", PriceListLine."Source Type");

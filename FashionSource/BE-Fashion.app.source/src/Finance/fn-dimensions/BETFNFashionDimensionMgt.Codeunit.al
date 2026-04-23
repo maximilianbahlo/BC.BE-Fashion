@@ -36,7 +36,7 @@ codeunit 5079484 "BET FN Fashion Dimension Mgt."
 
     //Check Functions----------------------------------------------------------------------------------------------------------------------------
 
-    procedure CheckFashionDimensionAssignedToFashionSetup(BETFNFashionSetup: Record "BET FN Fashion Setup");
+    procedure CheckFashionDimensionAssignedToFashionSetup(BETFNFashionSetup: Record "BET FN Fashion Setup")
     var
         TempBETFNFashionDimensions: Record "BET FN Fashion Dimensions" temporary;
         LabelErr: Label 'Fashion dimension %1 is already assigned in fashion setup.', Comment = '%1 is the fashion dimension code.';

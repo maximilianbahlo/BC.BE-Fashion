@@ -322,7 +322,7 @@ codeunit 5079217 "BET FN Advice Import Info Mgt"
         AdviceInformationBufferMDE_PT.Modify();
     end;
 
-    local procedure ShowAdviceInfo(ShowFilterPage_P: Boolean);
+    local procedure ShowAdviceInfo(ShowFilterPage_P: Boolean)
     begin
         CreateAndShowBufferForPurchaseOrdersAndAdvices(ShowFilterPage_P);
     end;

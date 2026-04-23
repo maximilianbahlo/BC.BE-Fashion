@@ -74,7 +74,7 @@ codeunit 5232554 "BET FN Customer Functions"
     /// </summary>
     /// <param name="Customer">source customer</param>
     /// <param name="xCustomer">source customer before modification</param>
-    procedure CheckTransferAndShadowCustomer(var Customer: Record Customer; var xCustomer: Record Customer);
+    procedure CheckTransferAndShadowCustomer(var Customer: Record Customer; var xCustomer: Record Customer)
     var
         LocationErr: Label 'The value of the field "%1" of record "%2" must be false.', Comment = '%1 = Fieldcaption, %2 = RecordId';
     begin
@@ -94,7 +94,7 @@ codeunit 5232554 "BET FN Customer Functions"
     /// <param name="Customer">source customer</param>
     /// <param name="xCustomer">source customer before modification</param>
     /// <param name="CurrFieldNo_P">current field no.</param>
-    procedure OnAfterValidateShadowLocationCustomer(var Customer: Record Customer; var xCustomer: Record Customer; CurrFieldNo_P: Integer);
+    procedure OnAfterValidateShadowLocationCustomer(var Customer: Record Customer; var xCustomer: Record Customer; CurrFieldNo_P: Integer)
     begin
         // [shadow-stock]
         if Customer."BET FN Shadow Loc Customer" then begin
@@ -110,7 +110,7 @@ codeunit 5232554 "BET FN Customer Functions"
     /// <param name="Customer">source customer</param>
     /// <param name="xCustomer">source customer before modification</param>
     /// <param name="CurrFieldNo">current field no.</param>
-    procedure OnAfterValidateTransferCustomer(var Customer: Record Customer; var xCustomer: Record Customer; CurrFieldNo: Integer);
+    procedure OnAfterValidateTransferCustomer(var Customer: Record Customer; var xCustomer: Record Customer; CurrFieldNo: Integer)
     begin
         // [shadow-stock]
         if Customer."BET FN Transfer Customer" then begin

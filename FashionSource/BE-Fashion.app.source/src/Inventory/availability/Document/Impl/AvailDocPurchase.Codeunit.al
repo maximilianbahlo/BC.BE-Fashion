@@ -36,7 +36,7 @@ codeunit 5232635 "Avail Doc Purchase" implements "I Availability Document Calcul
     end;
 
 
-    procedure GetLocationInformation(): Dictionary of [Integer, List of [Text]];
+    procedure GetLocationInformation(): Dictionary of [Integer, List of [Text]]
     begin
         exit(LocationDictionary);
     end;

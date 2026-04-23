@@ -307,7 +307,7 @@
         TempRecentlyLocationAttributeValueMapping.DeleteAll();
     end;
 
-    procedure GetLocationCategoryCode(): Code[20];
+    procedure GetLocationCategoryCode(): Code[20]
     begin
         exit(LocationCategoryCode);
     end;

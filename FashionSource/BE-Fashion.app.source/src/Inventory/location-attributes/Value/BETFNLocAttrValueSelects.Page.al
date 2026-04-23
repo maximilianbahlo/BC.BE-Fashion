@@ -166,12 +166,12 @@
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnLoadAttributesOnBeforeTempLocationAttributeValueInsert(var TempLocationAttributeValue: Record "BET FN Loc Attr Value" temporary; LocationAttributeValueMapping: Record "BET FN Loc Attr Value Mapping"; RelatedRecordCode: Code[20]);
+    local procedure OnLoadAttributesOnBeforeTempLocationAttributeValueInsert(var TempLocationAttributeValue: Record "BET FN Loc Attr Value" temporary; LocationAttributeValueMapping: Record "BET FN Loc Attr Value Mapping"; RelatedRecordCode: Code[20])
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeCheckAttributeName(var LocationAttributeValueSelection: Record "BET FN Loc Attr Value Select"; RelatedRecordCode: Code[20]);
+    local procedure OnBeforeCheckAttributeName(var LocationAttributeValueSelection: Record "BET FN Loc Attr Value Select"; RelatedRecordCode: Code[20])
     begin
     end;
 }

@@ -554,7 +554,7 @@ codeunit 5079295 "BET FN Item Request Mgt"
         BETFNItemRequestLine.Insert(true);
     end;
 
-    procedure CreateItemRequestFromSelectedRejectedItems(var BETFNItemRequestLine: Record "BET FN Item Request Line"; LocationCode: Code[10]) BETFNItemRequestHeader: Record "BET FN Item Request Header";
+    procedure CreateItemRequestFromSelectedRejectedItems(var BETFNItemRequestLine: Record "BET FN Item Request Line"; LocationCode: Code[10]) BETFNItemRequestHeader: Record "BET FN Item Request Header"
     var
         BETFNItemRequestHeaderOld: Record "BET FN Item Request Header";
         BETFNItemRequestLineNew: Record "BET FN Item Request Line";

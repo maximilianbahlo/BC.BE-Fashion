@@ -1301,7 +1301,7 @@ codeunit 5079311 "BET FN Correction Mgt Item"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterCorrectItemLedgerEntry(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var ItemLedgerEntry: Record "Item Ledger Entry"; Item: Record Item; ItemVariant: Record "Item Variant");
+    local procedure OnAfterCorrectItemLedgerEntry(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var ItemLedgerEntry: Record "Item Ledger Entry"; Item: Record Item; ItemVariant: Record "Item Variant")
     begin
     end;
 
@@ -1311,7 +1311,7 @@ codeunit 5079311 "BET FN Correction Mgt Item"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterCorrectSalesLine(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var SalesLine: Record "Sales Line"; Item: Record Item; ItemVariant: Record "Item Variant");
+    local procedure OnAfterCorrectSalesLine(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var SalesLine: Record "Sales Line"; Item: Record Item; ItemVariant: Record "Item Variant")
     begin
     end;
 
@@ -1321,7 +1321,7 @@ codeunit 5079311 "BET FN Correction Mgt Item"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterCorrectPurchaseLine(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var PurchaseLine: Record "Purchase Line"; Item: Record Item; ItemVariant: Record "Item Variant");
+    local procedure OnAfterCorrectPurchaseLine(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var PurchaseLine: Record "Purchase Line"; Item: Record Item; ItemVariant: Record "Item Variant")
     begin
     end;
 
@@ -1336,7 +1336,7 @@ codeunit 5079311 "BET FN Correction Mgt Item"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterCorrectPurchaseLineItemVariantDesc(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var PurchaseLine: Record "Purchase Line"; Item: Record Item; ItemVariant: Record "Item Variant");
+    local procedure OnAfterCorrectPurchaseLineItemVariantDesc(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var PurchaseLine: Record "Purchase Line"; Item: Record Item; ItemVariant: Record "Item Variant")
     begin
     end;
 
@@ -1346,7 +1346,7 @@ codeunit 5079311 "BET FN Correction Mgt Item"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterCorrectItemJnlLine(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var ItemJournalLine: Record "Item Journal Line"; Item: Record Item; ItemVariant: Record "Item Variant");
+    local procedure OnAfterCorrectItemJnlLine(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var ItemJournalLine: Record "Item Journal Line"; Item: Record Item; ItemVariant: Record "Item Variant")
     begin
     end;
 
@@ -1356,7 +1356,7 @@ codeunit 5079311 "BET FN Correction Mgt Item"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterCorrectSalesShipLine(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var SalesShipmentLine: Record "Sales Shipment Line"; Item: Record Item; ItemVariant: Record "Item Variant");
+    local procedure OnAfterCorrectSalesShipLine(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var SalesShipmentLine: Record "Sales Shipment Line"; Item: Record Item; ItemVariant: Record "Item Variant")
     begin
     end;
 
@@ -1366,7 +1366,7 @@ codeunit 5079311 "BET FN Correction Mgt Item"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterCorrectSalesInvLine(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var SalesInvoiceLine: Record "Sales Invoice Line"; Item: Record Item; ItemVariant: Record "Item Variant");
+    local procedure OnAfterCorrectSalesInvLine(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var SalesInvoiceLine: Record "Sales Invoice Line"; Item: Record Item; ItemVariant: Record "Item Variant")
     begin
     end;
 
@@ -1376,7 +1376,7 @@ codeunit 5079311 "BET FN Correction Mgt Item"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterCorrectSalesCrMemoLine(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var SalesCrMemoLine: Record "Sales Cr.Memo Line"; Item: Record Item; ItemVariant: Record "Item Variant");
+    local procedure OnAfterCorrectSalesCrMemoLine(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var SalesCrMemoLine: Record "Sales Cr.Memo Line"; Item: Record Item; ItemVariant: Record "Item Variant")
     begin
     end;
 
@@ -1386,7 +1386,7 @@ codeunit 5079311 "BET FN Correction Mgt Item"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterCorrectPurchRecLine(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var PurchRcptLine: Record "Purch. Rcpt. Line"; Item: Record Item; ItemVariant: Record "Item Variant");
+    local procedure OnAfterCorrectPurchRecLine(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var PurchRcptLine: Record "Purch. Rcpt. Line"; Item: Record Item; ItemVariant: Record "Item Variant")
     begin
     end;
 
@@ -1396,7 +1396,7 @@ codeunit 5079311 "BET FN Correction Mgt Item"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterCorrectPurchInvLine(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var PurchInvLine: Record "Purch. Inv. Line"; Item: Record Item; ItemVariant: Record "Item Variant");
+    local procedure OnAfterCorrectPurchInvLine(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var PurchInvLine: Record "Purch. Inv. Line"; Item: Record Item; ItemVariant: Record "Item Variant")
     begin
     end;
 
@@ -1406,7 +1406,7 @@ codeunit 5079311 "BET FN Correction Mgt Item"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterCorrectPurchCrMemoLine(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var PurchCrMemoLine: Record "Purch. Cr. Memo Line"; Item: Record Item; ItemVariant: Record "Item Variant");
+    local procedure OnAfterCorrectPurchCrMemoLine(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var PurchCrMemoLine: Record "Purch. Cr. Memo Line"; Item: Record Item; ItemVariant: Record "Item Variant")
     begin
     end;
 
@@ -1416,7 +1416,7 @@ codeunit 5079311 "BET FN Correction Mgt Item"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterCorrectPhysInvLedger(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var PhysInventoryLedgerEntry: Record "Phys. Inventory Ledger Entry"; Item: Record Item; ItemVariant: Record "Item Variant");
+    local procedure OnAfterCorrectPhysInvLedger(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var PhysInventoryLedgerEntry: Record "Phys. Inventory Ledger Entry"; Item: Record Item; ItemVariant: Record "Item Variant")
     begin
     end;
 
@@ -1426,7 +1426,7 @@ codeunit 5079311 "BET FN Correction Mgt Item"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterCorrectSalesLineArchive(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var SalesLineArchive: Record "Sales Line Archive"; Item: Record Item; ItemVariant: Record "Item Variant");
+    local procedure OnAfterCorrectSalesLineArchive(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var SalesLineArchive: Record "Sales Line Archive"; Item: Record Item; ItemVariant: Record "Item Variant")
     begin
     end;
 
@@ -1436,7 +1436,7 @@ codeunit 5079311 "BET FN Correction Mgt Item"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterCorrectPurchLineArchive(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var PurchaseLineArchive: Record "Purchase Line Archive"; Item: Record Item; ItemVariant: Record "Item Variant");
+    local procedure OnAfterCorrectPurchLineArchive(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var PurchaseLineArchive: Record "Purchase Line Archive"; Item: Record Item; ItemVariant: Record "Item Variant")
     begin
     end;
 
@@ -1446,7 +1446,7 @@ codeunit 5079311 "BET FN Correction Mgt Item"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterCorrectValueEntry(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var ValueEntry: Record "Value Entry"; Item: Record Item; ItemVariant: Record "Item Variant");
+    local procedure OnAfterCorrectValueEntry(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var ValueEntry: Record "Value Entry"; Item: Record Item; ItemVariant: Record "Item Variant")
     begin
     end;
 
@@ -1456,7 +1456,7 @@ codeunit 5079311 "BET FN Correction Mgt Item"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterCorrectReturnShipmLine(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var ReturnShipmentLine: Record "Return Shipment Line"; Item: Record Item; ItemVariant: Record "Item Variant");
+    local procedure OnAfterCorrectReturnShipmLine(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var ReturnShipmentLine: Record "Return Shipment Line"; Item: Record Item; ItemVariant: Record "Item Variant")
     begin
     end;
 
@@ -1466,7 +1466,7 @@ codeunit 5079311 "BET FN Correction Mgt Item"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterCorrectReturnRecLine(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var ReturnReceiptLine: Record "Return Receipt Line"; Item: Record Item; ItemVariant: Record "Item Variant");
+    local procedure OnAfterCorrectReturnRecLine(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var ReturnReceiptLine: Record "Return Receipt Line"; Item: Record Item; ItemVariant: Record "Item Variant")
     begin
     end;
 
@@ -1490,7 +1490,7 @@ codeunit 5079311 "BET FN Correction Mgt Item"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterCorrectIdentCard(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var BETFNIdentificationCard: Record "BET FN Identification Card"; Item: Record Item; ItemVariant: Record "Item Variant");
+    local procedure OnAfterCorrectIdentCard(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var BETFNIdentificationCard: Record "BET FN Identification Card"; Item: Record Item; ItemVariant: Record "Item Variant")
     begin
     end;
 
@@ -1500,7 +1500,7 @@ codeunit 5079311 "BET FN Correction Mgt Item"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterCorrectIdentCardItemVariant(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var BETFNIdentificationCard: Record "BET FN Identification Card"; Item: Record Item; ItemVariant: Record "Item Variant");
+    local procedure OnAfterCorrectIdentCardItemVariant(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var BETFNIdentificationCard: Record "BET FN Identification Card"; Item: Record Item; ItemVariant: Record "Item Variant")
     begin
     end;
 
@@ -1510,7 +1510,7 @@ codeunit 5079311 "BET FN Correction Mgt Item"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterCorrectRequisitionLine(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var RequisitionLine: Record "Requisition Line"; Item: Record Item; ItemVariant: Record "Item Variant");
+    local procedure OnAfterCorrectRequisitionLine(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var RequisitionLine: Record "Requisition Line"; Item: Record Item; ItemVariant: Record "Item Variant")
     begin
     end;
 
@@ -1520,7 +1520,7 @@ codeunit 5079311 "BET FN Correction Mgt Item"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterCorrectNonstockItem(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var NonstockItem: Record "Nonstock Item"; Item: Record Item; ItemVariant: Record "Item Variant");
+    local procedure OnAfterCorrectNonstockItem(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var NonstockItem: Record "Nonstock Item"; Item: Record Item; ItemVariant: Record "Item Variant")
     begin
     end;
 
@@ -1530,7 +1530,7 @@ codeunit 5079311 "BET FN Correction Mgt Item"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterCorrectTransferLine(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var TransferLine: Record "Transfer Line"; Item: Record Item; ItemVariant: Record "Item Variant");
+    local procedure OnAfterCorrectTransferLine(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var TransferLine: Record "Transfer Line"; Item: Record Item; ItemVariant: Record "Item Variant")
     begin
     end;
 
@@ -1540,7 +1540,7 @@ codeunit 5079311 "BET FN Correction Mgt Item"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterCorrectTransferShipmentLine(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var TransferShipmentLine: Record "Transfer Shipment Line"; Item: Record Item; ItemVariant: Record "Item Variant");
+    local procedure OnAfterCorrectTransferShipmentLine(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var TransferShipmentLine: Record "Transfer Shipment Line"; Item: Record Item; ItemVariant: Record "Item Variant")
     begin
     end;
 
@@ -1550,7 +1550,7 @@ codeunit 5079311 "BET FN Correction Mgt Item"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterCorrectTransferRecLine(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var TransferReceiptLine: Record "Transfer Receipt Line"; Item: Record Item; ItemVariant: Record "Item Variant");
+    local procedure OnAfterCorrectTransferRecLine(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var TransferReceiptLine: Record "Transfer Receipt Line"; Item: Record Item; ItemVariant: Record "Item Variant")
     begin
     end;
 
@@ -1560,7 +1560,7 @@ codeunit 5079311 "BET FN Correction Mgt Item"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterCorrectWhsRecLine(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var WarehouseReceiptLine: Record "Warehouse Receipt Line"; Item: Record Item; ItemVariant: Record "Item Variant");
+    local procedure OnAfterCorrectWhsRecLine(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var WarehouseReceiptLine: Record "Warehouse Receipt Line"; Item: Record Item; ItemVariant: Record "Item Variant")
     begin
     end;
 
@@ -1570,7 +1570,7 @@ codeunit 5079311 "BET FN Correction Mgt Item"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterCorrectWhsShipmLine(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var WarehouseShipmentLine: Record "Warehouse Shipment Line"; Item: Record Item; ItemVariant: Record "Item Variant");
+    local procedure OnAfterCorrectWhsShipmLine(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var WarehouseShipmentLine: Record "Warehouse Shipment Line"; Item: Record Item; ItemVariant: Record "Item Variant")
     begin
     end;
 
@@ -1580,7 +1580,7 @@ codeunit 5079311 "BET FN Correction Mgt Item"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterCorrectPostedWhsShipmLine(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var PostedWhseShipmentLine: Record "Posted Whse. Shipment Line"; Item: Record Item; ItemVariant: Record "Item Variant");
+    local procedure OnAfterCorrectPostedWhsShipmLine(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var PostedWhseShipmentLine: Record "Posted Whse. Shipment Line"; Item: Record Item; ItemVariant: Record "Item Variant")
     begin
     end;
 
@@ -1590,7 +1590,7 @@ codeunit 5079311 "BET FN Correction Mgt Item"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterCorrectWhsRecLineMatrix(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var BETFNWarehouseRcptLnMtx: Record "BET FN Warehouse Rcpt Ln Mtx"; Item: Record Item; ItemVariant: Record "Item Variant");
+    local procedure OnAfterCorrectWhsRecLineMatrix(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var BETFNWarehouseRcptLnMtx: Record "BET FN Warehouse Rcpt Ln Mtx"; Item: Record Item; ItemVariant: Record "Item Variant")
     begin
     end;
 
@@ -1600,7 +1600,7 @@ codeunit 5079311 "BET FN Correction Mgt Item"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterCorrectStocktakingDeprInv(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var BETFNStocktakingDeprInvt: Record "BET FN Stocktaking Depr Invt"; Item: Record Item; ItemVariant: Record "Item Variant");
+    local procedure OnAfterCorrectStocktakingDeprInv(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var BETFNStocktakingDeprInvt: Record "BET FN Stocktaking Depr Invt"; Item: Record Item; ItemVariant: Record "Item Variant")
     begin
     end;
 
@@ -1610,7 +1610,7 @@ codeunit 5079311 "BET FN Correction Mgt Item"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterCorrectPostedWhsRecLine(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var PostedWhseReceiptLine: Record "Posted Whse. Receipt Line"; Item: Record Item; ItemVariant: Record "Item Variant");
+    local procedure OnAfterCorrectPostedWhsRecLine(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var PostedWhseReceiptLine: Record "Posted Whse. Receipt Line"; Item: Record Item; ItemVariant: Record "Item Variant")
     begin
     end;
 
@@ -1620,7 +1620,7 @@ codeunit 5079311 "BET FN Correction Mgt Item"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterCorrectStockkeepingUnit(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var StockkeepingUnit: Record "Stockkeeping Unit"; Item: Record Item; ItemVariant: Record "Item Variant");
+    local procedure OnAfterCorrectStockkeepingUnit(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var StockkeepingUnit: Record "Stockkeeping Unit"; Item: Record Item; ItemVariant: Record "Item Variant")
     begin
     end;
 
@@ -1630,7 +1630,7 @@ codeunit 5079311 "BET FN Correction Mgt Item"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterCorrectPriceListLine(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var PriceListLine: Record "Price List Line"; Item: Record Item; ItemVariant: Record "Item Variant");
+    local procedure OnAfterCorrectPriceListLine(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var PriceListLine: Record "Price List Line"; Item: Record Item; ItemVariant: Record "Item Variant")
     begin
     end;
 
@@ -1640,7 +1640,7 @@ codeunit 5079311 "BET FN Correction Mgt Item"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterCorrectPostedPriceMgtLine(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var BETFNPostedPriceMgtLn: Record "BET FN Posted Price Mgt Ln"; Item: Record Item; ItemVariant: Record "Item Variant");
+    local procedure OnAfterCorrectPostedPriceMgtLine(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var BETFNPostedPriceMgtLn: Record "BET FN Posted Price Mgt Ln"; Item: Record Item; ItemVariant: Record "Item Variant")
     begin
     end;
 
