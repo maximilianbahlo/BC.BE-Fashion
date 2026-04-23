@@ -253,7 +253,7 @@
 
         RecordRef.GetTable(RecordVariant);
 
-        if RecordRef.Number <> Database::"BET FN OUT ORDERS Header" then
+        if RecordRef.Number() <> Database::"BET FN OUT ORDERS Header" then
             Error(RecordVariantIsNotOUTORDERSHeaderErr);
 
         RecordRef.SetTable(BETFNOUTORDERSHeader);

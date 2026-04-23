@@ -35,7 +35,7 @@ table 5138669 "BET FN Calculation Template Ln"
                 if xRec."Row No." <> "Row No." then begin
                     CalcTemplateLine_LT.SetRange(Code, Code);
                     CalcTemplateLine_LT.SetRange("Row No.", "Row No.");
-                    if not CalcTemplateLine_LT.IsEmpty then
+                    if not CalcTemplateLine_LT.IsEmpty() then
                         Error(RowNoAlreadyExistsErr, CalcTemplateLine_LT."Line No.");
                 end;
             end;

@@ -240,7 +240,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
                 end;
             Database::"Service Line":
                 begin
-                    ServiceHeader.ReadIsolation := ServiceHeader.ReadIsolation;
+                    ServiceHeader.ReadIsolation := ServiceHeader.ReadIsolation();
                     ServiceHeader.Get(WarehouseShipmentLineGlobal."Source Subtype", WarehouseShipmentLineGlobal."Source No.");
                     SourceHeader := ServiceHeader;
                 end;

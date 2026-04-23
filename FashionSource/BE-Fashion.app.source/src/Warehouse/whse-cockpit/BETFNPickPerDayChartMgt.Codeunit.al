@@ -142,9 +142,9 @@
 
     local procedure GetChartSetupForCurrentUser()
     begin
-        if not UserChartPeriodSetup_GT.Get(UserId) then begin
+        if not UserChartPeriodSetup_GT.Get(UserId()) then begin
             UserChartPeriodSetup_GT.Init();
-            UserChartPeriodSetup_GT."User ID" := CopyStr(UserId, 1, MaxStrLen(UserChartPeriodSetup_GT."User ID"));
+            UserChartPeriodSetup_GT."User ID" := CopyStr(UserId(), 1, MaxStrLen(UserChartPeriodSetup_GT."User ID"));
             UserChartPeriodSetup_GT."Start Date" := WorkDate() - 13;
             UserChartPeriodSetup_GT."Period Length" := UserChartPeriodSetup_GT."Period Length"::Day;
             UserChartPeriodSetup_GT.Insert();

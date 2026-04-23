@@ -198,7 +198,7 @@ codeunit 5407623 "Visual Doc. Mgt."
         VisualDocBuffer."Item Category Code" := Item."Item Category Code";
         VisualDocBuffer."Collection Code" := Item."BET FN Collection";
         GetMediaFromSource(VisualDocBuffer, Database::Item, Item.SystemId);
-        if IsNullGuid(VisualDocBuffer.Image.MediaId) and not IsNullGuid(Item.Picture.MediaId) then
+        if IsNullGuid(VisualDocBuffer.Image.MediaId()) and not IsNullGuid(Item.Picture.MediaId()) then
             VisualDocBuffer.Image := Item.Picture;
 
         if ColoursAssigned.Get(VisualDocBuffer."Item No.", VisualDocBuffer."Colour Code") then begin
@@ -222,7 +222,7 @@ codeunit 5407623 "Visual Doc. Mgt."
         if FashionDocument.FindFirst() then
             case FashionDocument."Storage Type Ex" of
                 FashionDocument."Storage Type Ex"::Database:
-                    if not IsNullGuid(FashionDocument.Media.MediaId) then
+                    if not IsNullGuid(FashionDocument.Media.MediaId()) then
                         VisualDocBuffer.Image := FashionDocument.Media;
                 FashionDocument."Storage Type Ex"::"Azure Blob Storage":
                     if FashionDocument."Storage Pointer" <> '' then begin

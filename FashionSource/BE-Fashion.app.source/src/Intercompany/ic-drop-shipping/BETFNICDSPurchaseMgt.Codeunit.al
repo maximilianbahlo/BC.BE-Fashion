@@ -268,7 +268,7 @@
                                         BETFNPurchaseCancelEntry.SetRange("Document Type", PurchaseLine."Document Type");
                                         BETFNPurchaseCancelEntry.SetRange("Document No.", PurchaseLine."Document No.");
                                         BETFNPurchaseCancelEntry.SetRange("Document Line No.", PurchaseLine."Line No.");
-                                        if not BETFNPurchaseCancelEntry.IsEmpty then
+                                        if not BETFNPurchaseCancelEntry.IsEmpty() then
                                             BETFNPurchaseCancelEntry.DeleteAll();
 
                                         repeat

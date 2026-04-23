@@ -184,7 +184,7 @@ page 5138670 "BET FN PDM Setup"
             exit('');
         RecRef.GetTable(ProcessChainSetup);
         FieldRef := RecRef.Field(ProcessChainSetupFieldNo);
-        exit(FieldRef.Value);
+        exit(FieldRef.Value());
     end;
 
     procedure SetShowPOProcChainOnItemForProcessChainSetup(ShowPOProcChain: Boolean)
@@ -214,7 +214,7 @@ page 5138670 "BET FN PDM Setup"
             exit(false);
         RecRef.GetTable(BETFNProcessChainSetup);
         FieldRef := RecRef.Field(20); // Show PO Proc. Chain on Item
-        exit(FieldRef.Value);
+        exit(FieldRef.Value());
     end;
 
     [Obsolete('#0815 Pending removal - Procedure Changed', '27.5')]
@@ -246,6 +246,6 @@ page 5138670 "BET FN PDM Setup"
             exit('');
         RecRef.GetTable(BETFNProcessChainSetup);
         FieldRef := RecRef.Field(10); // Process Chain Document Nos
-        exit(FieldRef.Value);
+        exit(FieldRef.Value());
     end;
 }

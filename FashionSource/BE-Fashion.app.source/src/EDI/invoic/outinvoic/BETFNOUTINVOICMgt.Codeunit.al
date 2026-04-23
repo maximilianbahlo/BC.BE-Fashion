@@ -205,7 +205,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
                     OUTINVOICHeader_LT.Get(TempOUTINVOICHeader_GTT."No.");
                     if WriteStatus then begin
                         OUTINVOICHeader_LT."File created" := true;
-                        OUTINVOICHeader_LT."File Creation Date" := Today;
+                        OUTINVOICHeader_LT."File Creation Date" := Today();
                         OUTINVOICHeader_LT."File Creation Time" := System.Time();
                         OUTINVOICHeader_LT."File Name" := FullFileName;
                     end;

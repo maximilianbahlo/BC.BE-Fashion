@@ -83,16 +83,16 @@ codeunit 5232629 "Process Chain Facade"
         UnsupportedRecordTypeErr: Label 'No Process Chain implementation found for record type %1. Use OnBeforeGetImplementation event to add support for custom record types.', Comment = '%1 = Table No.';
     begin
         RecRef.GetTable(SourceRecord);
-        case RecRef.Number of
+        case RecRef.Number() of
             Database::Item:
                 exit(ProcessChainItem);
             Database::"Purchase Header":
                 exit(ProcessChainPurchase);
             else begin
-                OnBeforeGetImplementation(SourceRecord, RecRef.Number, ProcessChainImpl, IsHandled);
+                OnBeforeGetImplementation(SourceRecord, RecRef.Number(), ProcessChainImpl, IsHandled);
                 if IsHandled then
                     exit(ProcessChainImpl);
-                Error(UnsupportedRecordTypeErr, RecRef.Number);
+                Error(UnsupportedRecordTypeErr, RecRef.Number());
             end;
         end;
     end;

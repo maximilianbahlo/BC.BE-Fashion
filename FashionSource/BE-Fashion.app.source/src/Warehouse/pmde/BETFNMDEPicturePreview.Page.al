@@ -108,7 +108,7 @@ page 5407688 "BET FN MDE Picture Preview"
         ShowMorePictures_G := PictureCount_G > 1;
 
         if not BETFNFashionDocument.FindSet() then
-            Message(NoItemPictureMsg, TempItem.TableCaption, TempItem."No.")
+            Message(NoItemPictureMsg, TempItem.TableCaption(), TempItem."No.")
         else
             exit(true);
     end;

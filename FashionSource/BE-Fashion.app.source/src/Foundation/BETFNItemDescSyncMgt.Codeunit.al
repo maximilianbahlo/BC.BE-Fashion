@@ -126,7 +126,7 @@ codeunit 5079270 "BET FN Item Desc Sync Mgt"
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
         ConfirmManagement: Codeunit "Confirm Management";
     begin
-        if not ConfirmManagement.GetResponse(StrSubstNo(CopyDescQst, ItemVariant.Count), false) then
+        if not ConfirmManagement.GetResponse(StrSubstNo(CopyDescQst, ItemVariant.Count()), false) then
             exit;
 
         ItemVariant.SetCurrentKey("Item No.", "Code");

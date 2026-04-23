@@ -37,7 +37,7 @@
         ShippingStation: Record "BET FN Shipping Station";
     begin
         ShippingStation.Reset();
-        ShippingStation.SetRange("User ID", UserId);
+        ShippingStation.SetRange("User ID", UserId());
         if ShippingStation.FindFirst() then
             if LowerCase(ShippingStation.Code) <> LowerCase(Input) then
                 exit(false)
@@ -54,7 +54,7 @@
         ShippingStation: Record "BET FN Shipping Station";
     begin
         ShippingStation.Reset();
-        ShippingStation.SetRange("User ID", UserId);
+        ShippingStation.SetRange("User ID", UserId());
         if ShippingStation.FindFirst() then
             exit(ShippingStation.Code);
     end;
@@ -68,7 +68,7 @@
         ShippingStationCode: Code[10];
     begin
         ShippingStationCode := ShippingStation.Code;
-        ShippingStation."User ID" := CopyStr(UserId, 1, MaxStrLen(ShippingStation."User ID"));
+        ShippingStation."User ID" := CopyStr(UserId(), 1, MaxStrLen(ShippingStation."User ID"));
         ShippingStation."Login Date" := WorkDate();
         ShippingStation.Modify();
         exit(ShippingStationCode);
@@ -88,7 +88,7 @@
         if ShippingStationsRelatedReports.FindSet() then
             repeat
                 PrinterSelectionTable.Reset();
-                PrinterSelectionTable.SetRange("User ID", UserId);
+                PrinterSelectionTable.SetRange("User ID", UserId());
                 PrinterSelectionTable.SetRange("Report ID", ShippingStationsRelatedReports."Report ID");
                 if not PrinterSelectionTable.IsEmpty() then
                     PrinterSelectionTable.DeleteAll();
@@ -97,7 +97,7 @@
         if ShippingStationsRelatedReports.FindSet() then
             repeat
                 PrinterSelectionTable.Init();
-                PrinterSelectionTable."User ID" := CopyStr(UserId, 1, MaxStrLen(PrinterSelectionTable."User ID"));
+                PrinterSelectionTable."User ID" := CopyStr(UserId(), 1, MaxStrLen(PrinterSelectionTable."User ID"));
                 PrinterSelectionTable."Report ID" := ShippingStationsRelatedReports."Report ID";
                 PrinterSelectionTable."Printer Name" := ShippingStationsRelatedReports.Printer;
                 OnBeforeInsertPrinterSelection(PrinterSelectionTable, ShippingStationCode, ShippingStationsRelatedReports);
@@ -116,7 +116,7 @@
         ShippingStation: Record "BET FN Shipping Station";
     begin
         ShippingStation.Reset();
-        ShippingStation.SetRange("User ID", UserId);
+        ShippingStation.SetRange("User ID", UserId());
         if ShippingStation.FindFirst() then begin
             ShippingStation."User ID" := '';
             ShippingStation."Login Date" := 0D;

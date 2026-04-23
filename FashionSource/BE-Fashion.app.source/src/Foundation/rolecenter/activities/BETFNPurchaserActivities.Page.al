@@ -223,7 +223,7 @@ page 5232609 "BET FN Purchaser Activities"
         end;
 
         Rec.SetFilter("BET FN Overdue Date Filter", '<%1', WorkDate());
-        Rec.SetFilter("BET FN Location Filter WHS", WMSManagement.GetWarehouseEmployeeLocationFilter(CopyStr(UserId, 1, 50)));
+        Rec.SetFilter("BET FN Location Filter WHS", WMSManagement.GetWarehouseEmployeeLocationFilter(CopyStr(UserId(), 1, 50)));
     end;
 }
 

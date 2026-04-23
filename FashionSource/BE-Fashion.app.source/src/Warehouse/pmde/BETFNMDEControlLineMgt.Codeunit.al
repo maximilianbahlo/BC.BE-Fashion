@@ -27,9 +27,9 @@ codeunit 5407678 "BET FN MDE Control Line Mgt"
 
         ControlLineCompanySetup_LT.Reset();
         ControlLineCompanySetup_LT.SetRange(ControlLineCompanySetup_LT."Show in MDE Log.Control Center", true);
-        ControlLineCompanySetup_LT.SetRange("Company Name", CompanyName);
+        ControlLineCompanySetup_LT.SetRange("Company Name", CompanyName());
         Clear(DialogMgt_LC);
-        DialogMgt_LC.OpenDialog(ControlLineCompanySetup_LT.Count, UpdateListTxt);
+        DialogMgt_LC.OpenDialog(ControlLineCompanySetup_LT.Count(), UpdateListTxt);
         if ControlLineCompanySetup_LT.Find('-') then begin
             repeat
                 DialogMgt_LC.UpdateDialog(0);

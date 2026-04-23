@@ -212,7 +212,7 @@
 
         RecordRef.GetTable(RecordVariant);
 
-        if RecordRef.Number <> Database::"BET FN OUT SLSRPT Header" then
+        if RecordRef.Number() <> Database::"BET FN OUT SLSRPT Header" then
             Error(RecordVariantIsNotOUTSLSRPTHeaderErr);
 
         RecordRef.SetTable(BETFNOUTSLSRPTHeader);

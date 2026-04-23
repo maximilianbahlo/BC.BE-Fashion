@@ -194,7 +194,7 @@ codeunit 5232633 "Fashion Availability Calc" implements "I Availability Calculat
         NextEntryNo := 1;
 
         TempAvailabilityEntry.Reset();
-        if not TempAvailabilityEntry.IsEmpty then
+        if not TempAvailabilityEntry.IsEmpty() then
             TempAvailabilityEntry.DeleteAll();
 
         AvailabilityEntry_Date.Reset();
@@ -492,7 +492,7 @@ codeunit 5232633 "Fashion Availability Calc" implements "I Availability Calculat
             exit;
 
         AvailabilityApplyEntry.Reset();
-        if not AvailabilityApplyEntry.IsEmpty then
+        if not AvailabilityApplyEntry.IsEmpty() then
             AvailabilityApplyEntry.DeleteAll();
 
         NextEntryNo := 1;
@@ -628,7 +628,7 @@ codeunit 5232633 "Fashion Availability Calc" implements "I Availability Calculat
         NextEntryNo: Integer;
     begin
         AvailabilityEntry.Reset();
-        if not AvailabilityEntry.IsEmpty then
+        if not AvailabilityEntry.IsEmpty() then
             AvailabilityEntry.DeleteAll();
 
         NextEntryNo := 1;
@@ -729,7 +729,7 @@ codeunit 5232633 "Fashion Availability Calc" implements "I Availability Calculat
     begin
 
         AvailabilityEntry_Date.Reset();
-        if not AvailabilityEntry_Date.IsEmpty then
+        if not AvailabilityEntry_Date.IsEmpty() then
             AvailabilityEntry_Date.DeleteAll();
 
         NextEndDate := 0D;

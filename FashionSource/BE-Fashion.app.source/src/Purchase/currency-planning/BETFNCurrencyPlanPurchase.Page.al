@@ -57,6 +57,6 @@ page 5407609 "BET FN Currency Plan Purchase"
         FieldIsEmptyErr: Label 'Field %1 in data record %2 %3 cannot be empty.', Comment = '%1 = Fieldname, %2 = Document Caption, %3 = Document No.';
     begin
         if Rec."Currency Code" = '' then
-            Error(FieldIsEmptyErr, Rec.FieldCaption("Currency Code"), Rec.TableCaption, Rec."No.");
+            Error(FieldIsEmptyErr, Rec.FieldCaption("Currency Code"), Rec.TableCaption(), Rec."No.");
     end;
 }

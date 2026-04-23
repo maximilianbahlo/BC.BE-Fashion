@@ -165,7 +165,7 @@ report 5079208 "BET FN Copy Keep In Stck Qty"
 
         if TempInventoryMatrixLines.FindSet() then
             repeat
-                if TextBuilder.Length <> 0 then
+                if TextBuilder.Length() <> 0 then
                     TextBuilder.Append('|');
 
                 TextBuilder.Append(TempInventoryMatrixLines."Location Code")
@@ -182,7 +182,7 @@ report 5079208 "BET FN Copy Keep In Stck Qty"
 
         if TempInventoryMatrixLines.FindSet() then
             repeat
-                if TextBuilder.Length <> 0 then
+                if TextBuilder.Length() <> 0 then
                     TextBuilder.Append('|');
 
                 TextBuilder.Append(TempInventoryMatrixLines."Item No.")

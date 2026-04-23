@@ -107,7 +107,7 @@ page 5407720 "BET FN MDE SKU Information"
                 begin
                     Clear(MDEGeneralMgt_GC);
                     if not MDEGeneralMgt_GC.SKUInformationShowBinsFromItemVariant(ItemVariant_GT."Item No.", ItemVariant_GT.Code) then
-                        MDEGeneralMgt_GC.ShowErrorText(GetLastErrorText);
+                        MDEGeneralMgt_GC.ShowErrorText(GetLastErrorText());
                 end;
             }
             action(Picture)

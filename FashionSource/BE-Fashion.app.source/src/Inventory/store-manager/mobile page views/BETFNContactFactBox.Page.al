@@ -218,7 +218,7 @@ page 5594150 "BET FN Contact FactBox"
         SourceNo := GetSourceNo();
 
         BETFNMobileStoremanagerMgt.GetContactSalesValues(BETFNMobStoremanagerSetup."Contact Statistic Source Type", SourceNo, SaleQty, SaleAmount, 0D, 0D);
-        BETFNMobileStoremanagerMgt.GetContactSalesValues(BETFNMobStoremanagerSetup."Contact Statistic Source Type", SourceNo, SaleQty1Y, SaleAmount1Y, CalcDate('<-1Y>', Today), Today);
+        BETFNMobileStoremanagerMgt.GetContactSalesValues(BETFNMobStoremanagerSetup."Contact Statistic Source Type", SourceNo, SaleQty1Y, SaleAmount1Y, CalcDate('<-1Y>', Today()), Today());
 
         BETFNMobileStoremanagerMgt.GetContactStatistic(BETFNMobStoremanagerSetup."Contact Statistic Source Type", SourceNo, TempBETFNContactStatisticView, 0D, 0D);
         // NoOfBuys := BETFNMobileStoremanagerMgt.GetNoOfStoreStatisticEntries(BETFNContactStatisticView, Database::"POS Receipt");
@@ -227,7 +227,7 @@ page 5594150 "BET FN Contact FactBox"
         NoOfIItem := BETFNMobileStoremanagerMgt.GetNoOfStoreStatisticEntries(TempBETFNContactStatisticView, Database::Item);
         NoOfChannels := BETFNMobileStoremanagerMgt.GetNoOfStoreStatisticEntries(TempBETFNContactStatisticView, Database::Location);
 
-        BETFNMobileStoremanagerMgt.GetContactStatistic(BETFNMobStoremanagerSetup."Contact Statistic Source Type", SourceNo, TempBETFNContactStatisticView1Y, CalcDate('<-1Y>', Today), Today);
+        BETFNMobileStoremanagerMgt.GetContactStatistic(BETFNMobStoremanagerSetup."Contact Statistic Source Type", SourceNo, TempBETFNContactStatisticView1Y, CalcDate('<-1Y>', Today()), Today());
         // NoOfBuys1Y := BEStoreManagement_GC.GetNoOfStoreStatisticEntries(BETFNContactStatisticView1Y, Database::"POS Receipt");
 
         if NoOfBuys <> 0 then begin

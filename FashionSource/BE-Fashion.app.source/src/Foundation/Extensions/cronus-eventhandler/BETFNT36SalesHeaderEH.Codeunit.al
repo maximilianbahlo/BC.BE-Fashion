@@ -15,7 +15,7 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
         BETFNValueAddedServMgt_LC: Codeunit "BET FN Value Added Serv. Mgt.";
         FashionExtendedTextMgt_LC: Codeunit "BET FN Advanced Text Mgt";
     begin
-        if not Rec.IsTemporary then begin
+        if not Rec.IsTemporary() then begin
             // [value-added-services]
             BETFNValueAddedServMgt_LC.TraceSalesHeaderOnInsert(Rec);
 

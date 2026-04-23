@@ -77,7 +77,7 @@ codeunit 5079451 "BET FN Purch Post Yes No Funcs"
         OnBeforeConfirmPost_FN(PurchaseHeader, DefaultOption);
 
         // Skip dialog if HideDialog_P is true OR GUI is not available
-        if HideDialog_P or (not GuiAllowed) then
+        if HideDialog_P or (not GuiAllowed()) then
             exit(true);
 
         case PurchaseHeader."Document Type" of

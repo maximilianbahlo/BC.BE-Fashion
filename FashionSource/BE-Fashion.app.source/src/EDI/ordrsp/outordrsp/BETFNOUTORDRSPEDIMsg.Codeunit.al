@@ -298,7 +298,7 @@
 
         RecordRef.GetTable(RecordVariant);
 
-        if RecordRef.Number <> Database::"BET FN OUT ORDRSP Header" then
+        if RecordRef.Number() <> Database::"BET FN OUT ORDRSP Header" then
             Error(RecordVariantIsNotOUTORDRSPHeaderErr);
 
         RecordRef.SetTable(BETFNOUTORDRSPHeader);

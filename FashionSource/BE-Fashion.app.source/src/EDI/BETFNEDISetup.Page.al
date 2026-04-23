@@ -622,7 +622,7 @@ page 5079440 "BET FN EDI Setup"
     var
         BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
     begin
-        PageEdit := CurrPage.Editable;
+        PageEdit := CurrPage.Editable();
         BETFNLicenseCheckMgt.CheckLicense();
 
         Rec.Reset();
@@ -634,7 +634,7 @@ page 5079440 "BET FN EDI Setup"
 
     trigger OnAfterGetRecord()
     begin
-        PageEdit := CurrPage.Editable;
+        PageEdit := CurrPage.Editable();
     end;
 
     var

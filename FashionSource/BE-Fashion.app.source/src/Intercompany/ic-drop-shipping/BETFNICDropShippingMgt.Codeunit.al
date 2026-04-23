@@ -54,7 +54,7 @@
                 SalesLine.Reset();
                 SalesLine.SetRange("Document Type", SalesHeader."Document Type");
                 SalesLine.SetRange("Document No.", SalesHeader."No.");
-                if not SalesLine.IsEmpty then
+                if not SalesLine.IsEmpty() then
                     CheckValidateLocation(SalesHeader."Location Code", xSalesHeader."Location Code");
 
                 SalesHeader."BET FN IC Drop Shipping" := IsFNICDropShipping(SalesHeader."Location Code");
@@ -134,7 +134,7 @@
         Clear(SalesHeader2);
         Clear(PurchaseHeader);
 
-        if not SourceRecordVariant.IsRecord then
+        if not SourceRecordVariant.IsRecord() then
             exit;
 
         SourceRecordRef.GetTable(SourceRecordVariant);
@@ -143,10 +143,10 @@
             exit;
 
         DocTypeFieldRef := SourceRecordRef.Field(1);
-        SalesDocumentType := DocTypeFieldRef.Value;
-        PurchaseDocumentType := DocTypeFieldRef.Value;
+        SalesDocumentType := DocTypeFieldRef.Value();
+        PurchaseDocumentType := DocTypeFieldRef.Value();
 
-        case SourceRecordRef.Number of
+        case SourceRecordRef.Number() of
             Database::"Sales Header":
                 begin
                     SourceRecordRef.SetTable(SalesHeader3);
@@ -184,10 +184,10 @@
     var
         ICDSDocURL: Text;
     begin
-        if CompanyNameText = CompanyName then
+        if CompanyNameText = CompanyName() then
             exit;
 
-        ICDSDocURL := System.GetUrl(CurrentClientType, CompanyNameText, ObjectType::Page, Page::"Sales Order", SalesHeader);
+        ICDSDocURL := System.GetUrl(CurrentClientType(), CompanyNameText, ObjectType::Page, Page::"Sales Order", SalesHeader);
         System.Hyperlink(ICDSDocURL);
     end;
 
@@ -197,10 +197,10 @@
         ICDSDocURL: Text;
     begin
         SourceRecordRef.GetTable(SourceRecordVariant);
-        if SourceRecordRef.Number = Database::"Purchase Header" then
+        if SourceRecordRef.Number() = Database::"Purchase Header" then
             exit;
 
-        ICDSDocURL := System.GetUrl(CurrentClientType, CompanyNameText, ObjectType::Page, Page::"Purchase Order", PurchaseHeader);
+        ICDSDocURL := System.GetUrl(CurrentClientType(), CompanyNameText, ObjectType::Page, Page::"Purchase Order", PurchaseHeader);
         System.Hyperlink(ICDSDocURL);
     end;
 
@@ -208,10 +208,10 @@
     var
         ICDSDocURL: Text;
     begin
-        if CompanyNameText = CompanyName then
+        if CompanyNameText = CompanyName() then
             exit;
 
-        ICDSDocURL := System.GetUrl(CurrentClientType, CompanyNameText, ObjectType::Page, Page::"Sales Return Order", SalesHeader);
+        ICDSDocURL := System.GetUrl(CurrentClientType(), CompanyNameText, ObjectType::Page, Page::"Sales Return Order", SalesHeader);
         System.Hyperlink(ICDSDocURL);
     end;
 
@@ -221,10 +221,10 @@
         ICDSDocURL: Text;
     begin
         SourceRecordRef.GetTable(SourceRecordVariant);
-        if SourceRecordRef.Number = Database::"Purchase Header" then
+        if SourceRecordRef.Number() = Database::"Purchase Header" then
             exit;
 
-        ICDSDocURL := System.GetUrl(CurrentClientType, CompanyNameText, ObjectType::Page, Page::"Purchase Return Order", PurchaseHeader);
+        ICDSDocURL := System.GetUrl(CurrentClientType(), CompanyNameText, ObjectType::Page, Page::"Purchase Return Order", PurchaseHeader);
         System.Hyperlink(ICDSDocURL);
     end;
 

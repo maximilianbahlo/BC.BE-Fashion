@@ -256,7 +256,7 @@ table 5407680 "BET FN Scan Check Source Table"
 
         RecordRef_LRR.Open("Source Table No.");
         FieldRef_LFR := RecordRef_LRR.Field(FieldNo_P);
-        Caption_L := FieldRef_LFR.Caption;
+        Caption_L := FieldRef_LFR.Caption();
         if Caption_L <> '' then
             exit(CopyStr(Caption_L, 1, MaxStrLen("Info Field Name 1")));
     end;

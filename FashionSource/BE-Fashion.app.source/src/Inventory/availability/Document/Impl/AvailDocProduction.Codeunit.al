@@ -246,7 +246,7 @@ codeunit 5407610 "Avail Doc Production" implements "I Availability Document Calc
         ProductionOrder.SetCurrentKey("No.", Status);
         ProductionOrder.SetRange("No.", AvailabilityDocumentAssigned."Document No.");
 
-        if CompanyName <> AvailabilityDocumentAssigned."Company Name" then
+        if CompanyName() <> AvailabilityDocumentAssigned."Company Name" then
             Hyperlink(GetUrl(ClientType::Current, AvailabilityDocumentAssigned."Company Name", ObjectType::Page, PageID, ProductionOrder))
         else
             Page.Run(PageID, ProductionOrder);

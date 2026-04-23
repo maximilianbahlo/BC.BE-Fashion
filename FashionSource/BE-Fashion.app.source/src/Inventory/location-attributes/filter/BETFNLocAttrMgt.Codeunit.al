@@ -195,7 +195,7 @@
           TempLocationAttributeValueToInsert, TempLocationAttributeValueToDelete, NewLocationCategoryCode, OldLocationCategoryCode);
 
         if not TempLocationAttributeValueToDelete.IsEmpty() then
-            if not GuiAllowed then
+            if not GuiAllowed() then
                 DeleteLocationAttributeValueMapping(Location, TempLocationAttributeValueToDelete)
             else
                 if ConfirmManagement.GetResponse(StrSubstNo(DeleteAttributesInheritedFromOldCategoryQst, OldLocationCategoryCode), false) then
@@ -287,7 +287,7 @@
         GenerateAttributeDifference(TempOldLocationAttributeValue, TempNewLocationAttributeValue, TempLocationAttributeValueToDelete);
 
         if not TempLocationAttributeValueToDelete.IsEmpty() then
-            if not GuiAllowed then
+            if not GuiAllowed() then
                 DeleteCategoryLocationsAttributeValueMapping(TempLocationAttributeValueToDelete, LocationCategoryCode)
             else
                 if ConfirmManagement.GetResponse(StrSubstNo(DeleteLocationInheritedParentCategoryAttributesQst, LocationCategoryCode, OldLocationCategoryCode), false) then

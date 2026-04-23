@@ -39,7 +39,7 @@ table 5138667 "BET FN Calculation Line"
                     CalcLine_LT.Reset();
                     CalcLine_LT.SetRange("No.", "No.");
                     CalcLine_LT.SetRange("Row No.", "Row No.");
-                    if not CalcLine_LT.IsEmpty then
+                    if not CalcLine_LT.IsEmpty() then
                         Error(RowNrAlreadyExistsErr, CalcLine_LT."Line No.");
                 end;
 

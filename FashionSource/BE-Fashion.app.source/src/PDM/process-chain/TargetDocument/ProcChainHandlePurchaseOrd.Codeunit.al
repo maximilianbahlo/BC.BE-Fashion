@@ -48,7 +48,7 @@ codeunit 5138688 "Proc Chain Handle Purchase Ord" implements "IProc Chain Handle
             ProcessChainLn.TestField(Status, ProcessChainLn.Status::Open);
             ProcessChainLn.TestField("Receiver Type", ProcessChainLn."Receiver Type"::"Vendor Purchase Order");
 
-            if GuiAllowed then
+            if GuiAllowed() then
                 if not ConfirmManagement.GetResponseOrDefault(StrSubstNo(ConfirmLbl, ProcessChainLn."Task Description"), true) then
                     exit;
 
@@ -107,7 +107,7 @@ codeunit 5138688 "Proc Chain Handle Purchase Ord" implements "IProc Chain Handle
         if not ItemVariant.FindSet() then
             Error(NoItemVariantsFoundErr, ProcessChainLn."Item No.", ItemVariant.GetFilters());
 
-        DialogMgt.OpenDialog(ItemVariant.Count, '');
+        DialogMgt.OpenDialog(ItemVariant.Count(), '');
         // Create Sales Header
         Clear(PurchaseHeader);
         PurchaseHeader.Init();

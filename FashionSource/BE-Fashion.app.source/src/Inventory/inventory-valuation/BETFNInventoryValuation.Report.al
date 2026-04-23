@@ -25,10 +25,10 @@ report 5594080 "BET FN Inventory Valuation"
             CalcFields = "Cost Amount Tot. (Act)", "Cost Amount Tot. (Exp)", "Total Depr. Amount (Exp.)", Inventory, "Total New Cost Amount", "Total Revaluation Amount", "Total Revaluation Quantity";
             RequestFilterFields = "No.";
             RequestFilterHeading = 'Inventory Valuation';
-            column(Head_PrintDateTime; Format(CurrentDateTime))
+            column(Head_PrintDateTime; Format(CurrentDateTime()))
             {
             }
-            column(Head_UserID; UserId)
+            column(Head_UserID; UserId())
             {
             }
             column(CompanyInfo1Picture; CompanyInfo1_GT.Picture)

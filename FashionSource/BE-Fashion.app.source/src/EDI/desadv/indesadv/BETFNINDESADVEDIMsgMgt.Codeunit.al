@@ -66,7 +66,7 @@
 
         RecordRef.GetTable(RecordVariant);
 
-        if RecordRef.Number <> Database::"BET FN IN DESADV Header" then
+        if RecordRef.Number() <> Database::"BET FN IN DESADV Header" then
             Error(RecordVariantIsNotDESADVHeaderErr);
 
         RecordRef.SetTable(BETFNINDESADVHeader);

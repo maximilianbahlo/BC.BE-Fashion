@@ -270,7 +270,7 @@ page 5138707 "BET FN Fashion Documents"
         if Format(this.SourceRecordRef) <> '' then begin
             this.SourceRefInitialized := true;
             CurrPage.BETFNFNDocDragDropArea.Page.SetRecRef(this.SourceRecordRef);
-            CurrPage.Caption(Rec.TableCaption + ' - ' + this.SourceRecordRef.Caption() + ' ' + Format(this.SourceRecordRef.KeyIndex(1).FieldIndex(1).Caption) + ' ' + Format(this.SourceRecordRef.KeyIndex(1).FieldIndex(1).Value()));
+            CurrPage.Caption(Rec.TableCaption() + ' - ' + this.SourceRecordRef.Caption() + ' ' + Format(this.SourceRecordRef.KeyIndex(1).FieldIndex(1).Caption()) + ' ' + Format(this.SourceRecordRef.KeyIndex(1).FieldIndex(1).Value()));
         end;
         CurrPage."BET FN Fashion Doc Prevw Part".Page.SetNoOfAssignedDocumentsVisibility(true);
     end;
@@ -299,7 +299,7 @@ page 5138707 "BET FN Fashion Documents"
         NoExternalDocsFoundForTableErr: Label 'No record was found in table "%1 %2" for source table "%3 %4".', Comment = '%1 = BETFNFashionDocSrcTabs.RecordId.TableNo, %2 = BETFNFashionDocSrcTabs.TableCaption, %3 = RecRef.Number, %4 = RecRef.Name';
     begin
         if not BETFNFashionDocSrcTabs.Get(RecordRef.Number()) then
-            Error(NoExternalDocsFoundForTableErr, BETFNFashionDocSrcTabs.RecordId.TableNo(), BETFNFashionDocSrcTabs.TableCaption(), RecordRef.Number(), RecordRef.Name());
+            Error(NoExternalDocsFoundForTableErr, BETFNFashionDocSrcTabs.RecordId().TableNo(), BETFNFashionDocSrcTabs.TableCaption(), RecordRef.Number(), RecordRef.Name());
 
         ColourVisible := BETFNFashionDocSrcTabs."Show Colour Code";
         OutputSequenceVisible := BETFNFashionDocSrcTabs."Show Output Sequence";

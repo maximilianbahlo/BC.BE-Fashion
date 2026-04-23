@@ -59,7 +59,7 @@ codeunit 5138638 "BET FN Export Planning Result"
 
         // ---------- Schleife über Cube-Entries
         if PlanCube_LT.FindSet() then begin
-            BETFNDialogMgt.OpenDialog(PlanCube_LT.Count, ExportingPlanningDataLbl);
+            BETFNDialogMgt.OpenDialog(PlanCube_LT.Count(), ExportingPlanningDataLbl);
             PlanDocLevel_LT.FindLast();
             repeat
                 BETFNDialogMgt.UpdateDialog(0);

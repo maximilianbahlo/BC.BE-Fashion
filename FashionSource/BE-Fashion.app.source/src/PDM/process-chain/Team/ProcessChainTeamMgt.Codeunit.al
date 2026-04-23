@@ -24,7 +24,7 @@ codeunit 5138700 "Process Chain Team Mgt"
     begin
         TeamSalesperson.Reset();
         TeamSalesperson.SetRange("Team Code", Team."Code");
-        if not TeamSalesperson.IsEmpty then
+        if not TeamSalesperson.IsEmpty() then
             Error(AssignedSalespersonErr);
     end;
 
@@ -49,7 +49,7 @@ codeunit 5138700 "Process Chain Team Mgt"
         UserSetup: Record "User Setup";
         TeamSalesperson: Record "Team Salesperson";
     begin
-        if not UserSetup.Get(UserId) then
+        if not UserSetup.Get(UserId()) then
             exit('');
 
         TeamSalesperson.Reset();

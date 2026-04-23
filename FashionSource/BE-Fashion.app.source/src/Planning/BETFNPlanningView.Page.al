@@ -1292,7 +1292,7 @@ page 5138653 "BET FN Planning View"
 
         if PlanDoc_GT."Auto Filter On Level Changing" then begin
             PlanViewFilter_GT.FilterGroup(2);
-            if PlanViewFilter_GT.GetFilters <> '' then begin
+            if PlanViewFilter_GT.GetFilters() <> '' then begin
                 Rec.FilterGroup(2);
                 Rec.CopyFilters(PlanViewFilter_GT);
                 Rec.FilterGroup(0);

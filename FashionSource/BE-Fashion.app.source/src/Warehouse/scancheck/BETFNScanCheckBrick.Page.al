@@ -890,7 +890,7 @@ page 5407685 "BET FN Scan Check Brick"
                 RecordRef_LRR.Open(ScanCheckHeader_PT."Source Type");
                 RecordRef_LRR.FindFirst();
                 KeyRef_LKR := RecordRef_LRR.KeyIndex(1);
-                case KeyRef_LKR.FieldCount of
+                case KeyRef_LKR.FieldCount() of
                     1:
                         begin
                             FieldRef_LFR := KeyRef_LKR.FieldIndex(1);

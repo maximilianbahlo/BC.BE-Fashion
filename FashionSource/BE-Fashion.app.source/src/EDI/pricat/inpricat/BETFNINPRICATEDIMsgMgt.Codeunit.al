@@ -98,7 +98,7 @@
 
         RecordRef.GetTable(RecordVariant);
 
-        if RecordRef.Number <> Database::"BET FN IN PRICAT Header" then
+        if RecordRef.Number() <> Database::"BET FN IN PRICAT Header" then
             Error(RecordVariantIsNotINPRICATHeaderErr);
 
         RecordRef.SetTable(BETFNINPRICATHeader);

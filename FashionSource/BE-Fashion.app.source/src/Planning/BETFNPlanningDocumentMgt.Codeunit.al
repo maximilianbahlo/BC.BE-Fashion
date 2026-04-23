@@ -1941,8 +1941,8 @@ codeunit 5138633 "BET FN Planning Document Mgt"
 
             PlanDoc_PT.TestField("Start Date");
             PlanDoc_PT.TestField("End Date");
-            PlanDoc_PT."Timestamp Planning Values" := CreateDateTime(WorkDate(), Time);
-            PlanDoc_PT."Planning Document Created" := CreateDateTime(WorkDate(), Time);
+            PlanDoc_PT."Timestamp Planning Values" := CreateDateTime(WorkDate(), Time());
+            PlanDoc_PT."Planning Document Created" := CreateDateTime(WorkDate(), Time());
             PlanDoc_PT.Modify();
 
             PlanDocLevel_LT.Reset();
@@ -1960,7 +1960,7 @@ codeunit 5138633 "BET FN Planning Document Mgt"
             PlanView_LT.Reset();
             PlanView_LT.SetRange("Planning Document No.", PlanDoc_PT."No.");
 
-            TotalLevels_L := PlanDocLevel_LT.Count;
+            TotalLevels_L := PlanDocLevel_LT.Count();
 
             DialogArray_L[1] := LevelTextLbl;
             DialogArray_L[2] := LineTextLbl;
@@ -1969,7 +1969,7 @@ codeunit 5138633 "BET FN Planning Document Mgt"
             PlanDocLevel_LT.Reset();
             PlanDocLevel_LT.SetRange("Planning Document No.", PlanDoc_PT."No.");
             if PlanDocLevel_LT.FindSet() then begin
-                DialogMgt_LC.UpdateCountArray(1, PlanDocLevel_LT.Count, false);
+                DialogMgt_LC.UpdateCountArray(1, PlanDocLevel_LT.Count(), false);
                 repeat
                     PlanDocLevelBuffer_LT.SetRange("Planning Document Level", PlanDocLevel_LT."Planning Document Level Index");
                     PlanDocLevelBuffer_LT.SetRange(Active, true);
@@ -1982,7 +1982,7 @@ codeunit 5138633 "BET FN Planning Document Mgt"
                         ParentLevel_LT.Get(PlanDocLevel_LT."Planning Document No.", PlanDocLevel_LT."Planning Document Level Index" - 1);
 
                         if PlanView_LT.FindSet(true) then begin
-                            DialogMgt_LC.UpdateCountArray(2, PlanView_LT.Count, false);
+                            DialogMgt_LC.UpdateCountArray(2, PlanView_LT.Count(), false);
                             repeat
                                 if PlanDocLevelBuffer_LT.FindSet() then
                                     repeat
@@ -2044,7 +2044,7 @@ codeunit 5138633 "BET FN Planning Document Mgt"
                             Date_LT.SetRange("Period Start", PlanDoc_PT."Start Date", PlanDoc_PT."End Date");
                             firstmonth_L := true;
                             if Date_LT.FindSet() then begin
-                                DialogMgt_LC.UpdateCountArray(2, Date_LT.Count, false);
+                                DialogMgt_LC.UpdateCountArray(2, Date_LT.Count(), false);
                                 repeat
                                     InsertFirstView(PlanDocLevel_LT, Date_LT."Period Start", firstmonth_L, LastDatePlan_L);
                                     //### Datumsebene 'Gesamt' in Cubes einfügen, wenn keine anderen Datumsebenen vorhanden
@@ -2123,7 +2123,7 @@ codeunit 5138633 "BET FN Planning Document Mgt"
             if (PlanDoc_PT."Planning Version" = PlanDoc_PT."Planning Version"::Origin) and PlanSetup_LT."Auto Create Forecast" then
                 CreateForecastPlan(PlanDoc_PT);
 
-            PlanDoc_PT."Planning Values Exported" := CreateDateTime(WorkDate(), Time);
+            PlanDoc_PT."Planning Values Exported" := CreateDateTime(WorkDate(), Time());
             PlanDoc_PT.Status := PlanDoc_PT.Status::Released;
             PlanDoc_PT.Modify();
         end;
@@ -2146,7 +2146,7 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         PlanDoc_LT.Reset();
         PlanDoc_LT.SetRange("Planning Version", PlanDoc_LT."Planning Version"::Forecast);
         PlanDoc_LT.SetRange("Related Planning Document No.", PlanDoc_PT."No.");
-        if not PlanDoc_LT.IsEmpty then
+        if not PlanDoc_LT.IsEmpty() then
             exit;
 
         CopyPlanningDocument(PlanDoc_PT, false, true);

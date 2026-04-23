@@ -86,7 +86,7 @@
     begin
         ShippingStation.Reset();
         CurrPage.SetSelectionFilter(ShippingStation);
-        NumberOfSelectedRecords := ShippingStation.Count;
+        NumberOfSelectedRecords := ShippingStation.Count();
         if not Confirm(ConfirmationDialogTxt, true, NumberOfSelectedRecords) then
             exit;
 

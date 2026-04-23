@@ -339,7 +339,7 @@ codeunit 5138653 "BET FN Customer Block Rsn Mgt"
         if Customer.IsTemporary() then
             exit;
 
-        if not GuiAllowed then
+        if not GuiAllowed() then
             exit;
 
         if (Customer.Blocked <> xCustomer.Blocked) and (Customer."BET FN Customer Block Rsn Code" <> '') then

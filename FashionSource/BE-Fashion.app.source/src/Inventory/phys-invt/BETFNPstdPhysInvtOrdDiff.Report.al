@@ -30,13 +30,13 @@ report 5079204 "BET FN Pstd Phys Invt Ord Diff"
             dataitem(PageCounter; "Integer")
             {
                 DataItemTableView = sorting(Number) where(Number = const(1));
-                column(USERID; UserId)
+                column(USERID; UserId())
                 {
                 }
                 column(COMPANYNAME; CompanyProperty.DisplayName())
                 {
                 }
-                column(FORMAT_TODAY_0_4_; Format(Today, 0, 4))
+                column(FORMAT_TODAY_0_4_; Format(Today(), 0, 4))
                 {
                 }
                 column(ShowDim; ShowDim)

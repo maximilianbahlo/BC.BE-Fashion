@@ -41,10 +41,10 @@ codeunit 5079376 "BET FN Document Lines Check"
             Database::"Purchase Line":
                 begin
                     RecordRef.SetTable(PurchaseLine);
-                    if xFieldRef.Value <> FieldRef.Value then begin
+                    if xFieldRef.Value() <> FieldRef.Value() then begin
                         if PurchaseLine."Qty. Rcd. Not Invoiced" <> 0 then
                             Error(NotAllowedToModifyErr,
-                            FieldRef.Caption,
+                            FieldRef.Caption(),
                             PurchaseLine.TableCaption(),
                             PurchaseLine."Line No.",
                             PurchaseLine.FieldCaption("Qty. Rcd. Not Invoiced"),
@@ -53,7 +53,7 @@ codeunit 5079376 "BET FN Document Lines Check"
 
                         if PurchaseLine."Quantity Received" <> 0 then
                             Error(NotAllowedToModifyErr,
-                            FieldRef.Caption,
+                            FieldRef.Caption(),
                             PurchaseLine.TableCaption(),
                             PurchaseLine."Line No.",
                             PurchaseLine.FieldCaption("Quantity Received"),
@@ -62,7 +62,7 @@ codeunit 5079376 "BET FN Document Lines Check"
 
                         if PurchaseLine."Receipt No." <> '' then
                             Error(NotAllowedToModifyErr,
-                            FieldRef.Caption,
+                            FieldRef.Caption(),
                             PurchaseLine.TableCaption(),
                             PurchaseLine."Line No.",
                             PurchaseLine.FieldCaption("Receipt No."),
@@ -71,7 +71,7 @@ codeunit 5079376 "BET FN Document Lines Check"
 
                         if PurchaseLine."Prepmt. Amt. Inv." <> 0 then
                             Error(NotAllowedToModifyErr,
-                            FieldRef.Caption,
+                            FieldRef.Caption(),
                             PurchaseLine.TableCaption(),
                             PurchaseLine."Line No.",
                             PurchaseLine.FieldCaption("Prepmt. Amt. Inv."),
@@ -80,7 +80,7 @@ codeunit 5079376 "BET FN Document Lines Check"
 
                         if PurchaseLine."Return Qty. Shipped Not Invd." <> 0 then
                             Error(NotAllowedToModifyErr,
-                            FieldRef.Caption,
+                            FieldRef.Caption(),
                             PurchaseLine.TableCaption(),
                             PurchaseLine."Line No.",
                             PurchaseLine.FieldCaption("Return Qty. Shipped Not Invd."),
@@ -89,7 +89,7 @@ codeunit 5079376 "BET FN Document Lines Check"
 
                         if PurchaseLine."Return Qty. Shipped" <> 0 then
                             Error(NotAllowedToModifyErr,
-                            FieldRef.Caption,
+                            FieldRef.Caption(),
                             PurchaseLine.TableCaption(),
                             PurchaseLine."Line No.",
                             PurchaseLine.FieldCaption("Return Qty. Shipped"),
@@ -98,7 +98,7 @@ codeunit 5079376 "BET FN Document Lines Check"
 
                         if PurchaseLine."Return Shipment No." <> '' then
                             Error(NotAllowedToModifyErr,
-                            FieldRef.Caption,
+                            FieldRef.Caption(),
                             PurchaseLine.TableCaption(),
                             PurchaseLine."Line No.",
                             PurchaseLine.FieldCaption("Return Shipment No."),
@@ -109,10 +109,10 @@ codeunit 5079376 "BET FN Document Lines Check"
             Database::"Sales Line":
                 begin
                     RecordRef.SetTable(SalesLine);
-                    if xFieldRef.Value <> FieldRef.Value then begin
+                    if xFieldRef.Value() <> FieldRef.Value() then begin
                         if SalesLine."Qty. Shipped Not Invoiced" <> 0 then
                             Error(NotAllowedToModifyErr,
-                            FieldRef.Caption,
+                            FieldRef.Caption(),
                             SalesLine.TableCaption(),
                             SalesLine."Line No.",
                             SalesLine.FieldCaption("Qty. Shipped Not Invoiced"),
@@ -121,7 +121,7 @@ codeunit 5079376 "BET FN Document Lines Check"
 
                         if SalesLine."Quantity Shipped" <> 0 then
                             Error(NotAllowedToModifyErr,
-                            FieldRef.Caption,
+                            FieldRef.Caption(),
                             SalesLine.TableCaption(),
                             SalesLine."Line No.",
                             SalesLine.FieldCaption("Quantity Shipped"),
@@ -130,7 +130,7 @@ codeunit 5079376 "BET FN Document Lines Check"
 
                         if SalesLine."Shipment No." <> '' then
                             Error(NotAllowedToModifyErr,
-                            FieldRef.Caption,
+                            FieldRef.Caption(),
                             SalesLine.TableCaption(),
                             SalesLine."Line No.",
                             SalesLine.FieldCaption("Shipment No."),
@@ -139,7 +139,7 @@ codeunit 5079376 "BET FN Document Lines Check"
 
                         if SalesLine."Prepmt. Amt. Inv." <> 0 then
                             Error(NotAllowedToModifyErr,
-                            FieldRef.Caption,
+                            FieldRef.Caption(),
                             SalesLine.TableCaption(),
                             SalesLine."Line No.",
                             SalesLine.FieldCaption("Prepmt. Amt. Inv."),
@@ -147,7 +147,7 @@ codeunit 5079376 "BET FN Document Lines Check"
                             '0');
                         if SalesLine."Return Qty. Rcd. Not Invd." <> 0 then
                             Error(NotAllowedToModifyErr,
-                            FieldRef.Caption,
+                            FieldRef.Caption(),
                             SalesLine.TableCaption(),
                             SalesLine."Line No.",
                             SalesLine.FieldCaption("Return Qty. Rcd. Not Invd."),
@@ -156,7 +156,7 @@ codeunit 5079376 "BET FN Document Lines Check"
 
                         if SalesLine."Return Qty. Received" <> 0 then
                             Error(NotAllowedToModifyErr,
-                            FieldRef.Caption,
+                            FieldRef.Caption(),
                             SalesLine.TableCaption(),
                             SalesLine."Line No.",
                             SalesLine.FieldCaption("Return Qty. Received"),
@@ -165,7 +165,7 @@ codeunit 5079376 "BET FN Document Lines Check"
 
                         if SalesLine."Return Receipt No." <> '' then
                             Error(NotAllowedToModifyErr,
-                            FieldRef.Caption,
+                            FieldRef.Caption(),
                             SalesLine.TableCaption(),
                             SalesLine."Line No.",
                             SalesLine.FieldCaption("Return Receipt No."),
@@ -176,10 +176,10 @@ codeunit 5079376 "BET FN Document Lines Check"
             Database::"Transfer Line":
                 begin
                     RecordRef.SetTable(TransferLine);
-                    if xFieldRef.Value <> FieldRef.Value then begin
+                    if xFieldRef.Value() <> FieldRef.Value() then begin
                         if TransferLine."Quantity Shipped" <> 0 then
                             Error(NotAllowedToModifyErr,
-                            FieldRef.Caption,
+                            FieldRef.Caption(),
                             TransferLine.TableCaption(),
                             TransferLine."Line No.",
                             TransferLine.FieldCaption("Quantity Shipped"),
@@ -188,7 +188,7 @@ codeunit 5079376 "BET FN Document Lines Check"
 
                         if TransferLine."Quantity Received" <> 0 then
                             Error(NotAllowedToModifyErr,
-                            FieldRef.Caption,
+                            FieldRef.Caption(),
                             TransferLine.TableCaption(),
                             TransferLine."Line No.",
                             TransferLine.FieldCaption("Quantity Received"),
@@ -197,7 +197,7 @@ codeunit 5079376 "BET FN Document Lines Check"
 
                         if TransferLine."Qty. in Transit" <> 0 then
                             Error(NotAllowedToModifyErr,
-                            FieldRef.Caption,
+                            FieldRef.Caption(),
                             TransferLine.TableCaption(),
                             TransferLine."Line No.",
                             TransferLine.FieldCaption("Qty. in Transit"),

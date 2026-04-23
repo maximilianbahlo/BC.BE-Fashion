@@ -37,8 +37,8 @@
         BETFNSalesCancelEntry."Quantity" := Quantity;
         BETFNSalesCancelEntry."Cancel Reason Code" := CancelReason;
         BETFNSalesCancelEntry."Cancel (User)" := CopyStr(UserId(), 1, MaxStrLen(BETFNSalesCancelEntry."Cancel (User)"));
-        BETFNSalesCancelEntry."Cancel (Date)" := Today;
-        BETFNSalesCancelEntry."Cancel (Time)" := Time;
+        BETFNSalesCancelEntry."Cancel (Date)" := Today();
+        BETFNSalesCancelEntry."Cancel (Time)" := Time();
         BETFNSalesCancelEntry.Insert();
     end;
 
@@ -99,8 +99,8 @@
         BETFNPurchaseCancelEntry."Quantity" := Quantity;
         BETFNPurchaseCancelEntry."Cancel Reason Code" := CancelReason;
         BETFNPurchaseCancelEntry."Cancel (User)" := CopyStr(UserId(), 1, MaxStrLen(BETFNPurchaseCancelEntry."Cancel (User)"));
-        BETFNPurchaseCancelEntry."Cancel (Date)" := Today;
-        BETFNPurchaseCancelEntry."Cancel (Time)" := Time;
+        BETFNPurchaseCancelEntry."Cancel (Date)" := Today();
+        BETFNPurchaseCancelEntry."Cancel (Time)" := Time();
         BETFNPurchaseCancelEntry.Insert();
     end;
 

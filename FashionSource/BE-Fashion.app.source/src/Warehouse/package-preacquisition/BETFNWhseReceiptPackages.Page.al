@@ -66,7 +66,7 @@
     var
         UserSetup: Record "User Setup";
     begin
-        UserSetup.Get(UserId);
+        UserSetup.Get(UserId());
         if UserSetup."BET FN Vendor No." <> '' then begin
             Rec.FilterGroup(2);
             Rec.SetRange("Vendor No.", UserSetup."BET FN Vendor No.");

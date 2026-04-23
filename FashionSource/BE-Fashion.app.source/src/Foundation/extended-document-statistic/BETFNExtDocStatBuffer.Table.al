@@ -332,21 +332,21 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
                 Grouping_P::Document:
                     Descr_L[Loop_L] := StrSubstNo(PstdShptNo_Lbl, Groups_L[Loop_L]);                                                 // document total line
                 Grouping_P::Location:
-                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, Location_LT.TableCaption, Groups_L[Loop_L], EDS_SalesOrder_PQ.Location_Name), 1, 250);     // location
+                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, Location_LT.TableCaption(), Groups_L[Loop_L], EDS_SalesOrder_PQ.Location_Name), 1, 250);     // location
                 Grouping_P::Division:
-                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, Division_LT.TableCaption, Groups_L[Loop_L], EDS_SalesOrder_PQ.Division_Description), 1, 250);   // division
+                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, Division_LT.TableCaption(), Groups_L[Loop_L], EDS_SalesOrder_PQ.Division_Description), 1, 250);   // division
                 Grouping_P::"Main Waregroup":
-                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, MainWaregroup_LT.TableCaption, Groups_L[Loop_L], EDS_SalesOrder_PQ.Main_Waregroup_Description), 1, 250); // main waregroup
+                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, MainWaregroup_LT.TableCaption(), Groups_L[Loop_L], EDS_SalesOrder_PQ.Main_Waregroup_Description), 1, 250); // main waregroup
                 Grouping_P::"Item Category":
-                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, ItemCategory_LT.TableCaption, Groups_L[Loop_L], EDS_SalesOrder_PQ.Description), 1, 250); // item category
+                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, ItemCategory_LT.TableCaption(), Groups_L[Loop_L], EDS_SalesOrder_PQ.Description), 1, 250); // item category
                 Grouping_P::Item:
-                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, Item_LT.TableCaption, Groups_L[Loop_L], EDS_SalesOrder_PQ.Item_Description), 1, 250); // item
+                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, Item_LT.TableCaption(), Groups_L[Loop_L], EDS_SalesOrder_PQ.Item_Description), 1, 250); // item
                 Grouping_P::Colour:
                     Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, Colour_Lbl, Groups_L[Loop_L], EDS_SalesOrder_PQ.Colour_Description), 1, 250); // colour
                 Grouping_P::Date:
                     Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, ShptDate_Lbl, Groups_L[Loop_L], ''), 1, 250);                                     // shipment date
                 Grouping_P::Brand:
-                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, Brand_LT.TableCaption, Groups_L[Loop_L], ''), 1, 250);                                   // brand
+                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, Brand_LT.TableCaption(), Groups_L[Loop_L], ''), 1, 250);                                   // brand
             end;
 
         // write lines
@@ -493,21 +493,21 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
                 Grouping_P::Document:
                     Descr_L[Loop_L] := StrSubstNo(PstdShptNo_Lbl, Groups_L[Loop_L]);                                                 // document total line
                 Grouping_P::Location:
-                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, Location_LT.TableCaption, Groups_L[Loop_L], EDS_SalesCrM_PQ.Location_Name), 1, 250);     // location
+                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, Location_LT.TableCaption(), Groups_L[Loop_L], EDS_SalesCrM_PQ.Location_Name), 1, 250);     // location
                 Grouping_P::Division:
-                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, Division_LT.TableCaption, Groups_L[Loop_L], EDS_SalesCrM_PQ.Division_Description), 1, 250);   // division
+                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, Division_LT.TableCaption(), Groups_L[Loop_L], EDS_SalesCrM_PQ.Division_Description), 1, 250);   // division
                 Grouping_P::"Main Waregroup":
-                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, MainWaregroup_LT.TableCaption, Groups_L[Loop_L], EDS_SalesCrM_PQ.Main_Waregroup_Description), 1, 250); // main waregroup
+                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, MainWaregroup_LT.TableCaption(), Groups_L[Loop_L], EDS_SalesCrM_PQ.Main_Waregroup_Description), 1, 250); // main waregroup
                 Grouping_P::"Item Category":
-                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, ItemCategory_LT.TableCaption, Groups_L[Loop_L], EDS_SalesCrM_PQ.Description), 1, 250); // item category
+                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, ItemCategory_LT.TableCaption(), Groups_L[Loop_L], EDS_SalesCrM_PQ.Description), 1, 250); // item category
                 Grouping_P::Item:
-                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, Item_LT.TableCaption, Groups_L[Loop_L], EDS_SalesCrM_PQ.Item_Description), 1, 250); // item
+                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, Item_LT.TableCaption(), Groups_L[Loop_L], EDS_SalesCrM_PQ.Item_Description), 1, 250); // item
                 Grouping_P::Colour:
                     Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, Colour_Lbl, Groups_L[Loop_L], EDS_SalesCrM_PQ.Colour_Description), 1, 250); // colour
                 Grouping_P::Date:
                     Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, DueDate_Lbl, Groups_L[Loop_L], ''), 1, 250);                                     // due date
                 Grouping_P::Brand:
-                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, Brand_LT.TableCaption, Groups_L[Loop_L], ''), 1, 250);                                   // brand
+                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, Brand_LT.TableCaption(), Groups_L[Loop_L], ''), 1, 250);                                   // brand
             end;
 
         // write lines
@@ -654,21 +654,21 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
                 Grouping_P::Document:
                     Descr_L[Loop_L] := StrSubstNo(PstdShptNo_Lbl, Groups_L[Loop_L]);                                                 // document total line
                 Grouping_P::Location:
-                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, Location_LT.TableCaption, Groups_L[Loop_L], EDS_SalesInv_PQ.Location_Name), 1, 250);     // location
+                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, Location_LT.TableCaption(), Groups_L[Loop_L], EDS_SalesInv_PQ.Location_Name), 1, 250);     // location
                 Grouping_P::Division:
-                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, Division_LT.TableCaption, Groups_L[Loop_L], EDS_SalesInv_PQ.Division_Description), 1, 250);   // division
+                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, Division_LT.TableCaption(), Groups_L[Loop_L], EDS_SalesInv_PQ.Division_Description), 1, 250);   // division
                 Grouping_P::"Main Waregroup":
-                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, MainWaregroup_LT.TableCaption, Groups_L[Loop_L], EDS_SalesInv_PQ.Main_Waregroup_Description), 1, 250); // main waregroup
+                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, MainWaregroup_LT.TableCaption(), Groups_L[Loop_L], EDS_SalesInv_PQ.Main_Waregroup_Description), 1, 250); // main waregroup
                 Grouping_P::"Item Category":
-                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, ItemCategory_LT.TableCaption, Groups_L[Loop_L], EDS_SalesInv_PQ.Description), 1, 250); // item category
+                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, ItemCategory_LT.TableCaption(), Groups_L[Loop_L], EDS_SalesInv_PQ.Description), 1, 250); // item category
                 Grouping_P::Item:
-                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, Item_LT.TableCaption, Groups_L[Loop_L], EDS_SalesInv_PQ.Item_Description), 1, 250); // item
+                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, Item_LT.TableCaption(), Groups_L[Loop_L], EDS_SalesInv_PQ.Item_Description), 1, 250); // item
                 Grouping_P::Colour:
                     Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, Colour_Lbl, Groups_L[Loop_L], EDS_SalesInv_PQ.Colour_Description), 1, 250); // colour
                 Grouping_P::Date:
                     Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, DueDate_Lbl, Groups_L[Loop_L], ''), 1, 250);                                     //Lieferdatum
                 Grouping_P::Brand:
-                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, Brand_LT.TableCaption, Groups_L[Loop_L], ''), 1, 250);                                   // Marke
+                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, Brand_LT.TableCaption(), Groups_L[Loop_L], ''), 1, 250);                                   // Marke
             end;
 
         // write lines
@@ -815,21 +815,21 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
                 Grouping_P::Document:
                     Descr_L[Loop_L] := StrSubstNo(VendorShptNo_Lbl, Groups_L[Loop_L]);                                                 // document total line
                 Grouping_P::Location:
-                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, Location_LT.TableCaption, Groups_L[Loop_L], EDS_PurchOrder_PQ.Location_Name), 1, 250);     // location
+                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, Location_LT.TableCaption(), Groups_L[Loop_L], EDS_PurchOrder_PQ.Location_Name), 1, 250);     // location
                 Grouping_P::Division:
-                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, Division_LT.TableCaption, Groups_L[Loop_L], EDS_PurchOrder_PQ.Division_Description), 1, 250);   // division
+                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, Division_LT.TableCaption(), Groups_L[Loop_L], EDS_PurchOrder_PQ.Division_Description), 1, 250);   // division
                 Grouping_P::"Main Waregroup":
-                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, MainWaregroup_LT.TableCaption, Groups_L[Loop_L], EDS_PurchOrder_PQ.Main_Waregroup_Description), 1, 250); // main waregroup
+                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, MainWaregroup_LT.TableCaption(), Groups_L[Loop_L], EDS_PurchOrder_PQ.Main_Waregroup_Description), 1, 250); // main waregroup
                 Grouping_P::"Item Category":
-                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, ItemCategory_LT.TableCaption, Groups_L[Loop_L], EDS_PurchOrder_PQ.Description), 1, 250); // item category
+                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, ItemCategory_LT.TableCaption(), Groups_L[Loop_L], EDS_PurchOrder_PQ.Description), 1, 250); // item category
                 Grouping_P::Item:
-                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, Item_LT.TableCaption, Groups_L[Loop_L], EDS_PurchOrder_PQ.Item_Description), 1, 250); // item
+                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, Item_LT.TableCaption(), Groups_L[Loop_L], EDS_PurchOrder_PQ.Item_Description), 1, 250); // item
                 Grouping_P::Colour:
                     Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, Colour_Lbl, Groups_L[Loop_L], EDS_PurchOrder_PQ.Colour_Description), 1, 250); // colour
                 Grouping_P::Date:
                     Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, ReceiptDate_Lbl, Groups_L[Loop_L], ''), 1, 250);                                     // receipt date
                 Grouping_P::Brand:
-                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, Brand_LT.TableCaption, Groups_L[Loop_L], ''), 1, 250);                                   // brand
+                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, Brand_LT.TableCaption(), Groups_L[Loop_L], ''), 1, 250);                                   // brand
             end;
 
         // write lines
@@ -976,21 +976,21 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
                 Grouping_P::Document:
                     Descr_L[Loop_L] := StrSubstNo(ReturnShptNo_Lbl, Groups_L[Loop_L]);                                                 // document total line
                 Grouping_P::Location:
-                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, Location_LT.TableCaption, Groups_L[Loop_L], EDS_PurchCrM_PQ.Location_Name), 1, 250);     // location
+                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, Location_LT.TableCaption(), Groups_L[Loop_L], EDS_PurchCrM_PQ.Location_Name), 1, 250);     // location
                 Grouping_P::Division:
-                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, Division_LT.TableCaption, Groups_L[Loop_L], EDS_PurchCrM_PQ.Division_Description), 1, 250);   // division
+                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, Division_LT.TableCaption(), Groups_L[Loop_L], EDS_PurchCrM_PQ.Division_Description), 1, 250);   // division
                 Grouping_P::"Main Waregroup":
-                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, MainWaregroup_LT.TableCaption, Groups_L[Loop_L], EDS_PurchCrM_PQ.Main_Waregroup_Description), 1, 250); // main waregroup
+                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, MainWaregroup_LT.TableCaption(), Groups_L[Loop_L], EDS_PurchCrM_PQ.Main_Waregroup_Description), 1, 250); // main waregroup
                 Grouping_P::"Item Category":
-                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, ItemCategory_LT.TableCaption, Groups_L[Loop_L], EDS_PurchCrM_PQ.Description), 1, 250); // item category
+                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, ItemCategory_LT.TableCaption(), Groups_L[Loop_L], EDS_PurchCrM_PQ.Description), 1, 250); // item category
                 Grouping_P::Item:
-                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, Item_LT.TableCaption, Groups_L[Loop_L], EDS_PurchCrM_PQ.Item_Description), 1, 250); // item
+                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, Item_LT.TableCaption(), Groups_L[Loop_L], EDS_PurchCrM_PQ.Item_Description), 1, 250); // item
                 Grouping_P::Colour:
                     Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, Colour_Lbl, Groups_L[Loop_L], EDS_PurchCrM_PQ.Colour_Description), 1, 250); // colour
                 Grouping_P::Date:
                     Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, DueDate_Lbl, Groups_L[Loop_L], ''), 1, 250);                                     // due date
                 Grouping_P::Brand:
-                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, Brand_LT.TableCaption, Groups_L[Loop_L], ''), 1, 250);                                   // brand
+                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, Brand_LT.TableCaption(), Groups_L[Loop_L], ''), 1, 250);                                   // brand
             end;
 
         // write lines
@@ -1137,21 +1137,21 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
                 Grouping_P::Document:
                     Descr_L[Loop_L] := StrSubstNo(RcptNo_Lbl, Groups_L[Loop_L]);                                                 // document total line
                 Grouping_P::Location:
-                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, Location_LT.TableCaption, Groups_L[Loop_L], EDS_PurchInv_PQ.Location_Name), 1, 250);     // location
+                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, Location_LT.TableCaption(), Groups_L[Loop_L], EDS_PurchInv_PQ.Location_Name), 1, 250);     // location
                 Grouping_P::Division:
-                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, Division_LT.TableCaption, Groups_L[Loop_L], EDS_PurchInv_PQ.Division_Description), 1, 250);   // division
+                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, Division_LT.TableCaption(), Groups_L[Loop_L], EDS_PurchInv_PQ.Division_Description), 1, 250);   // division
                 Grouping_P::"Main Waregroup":
-                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, MainWaregroup_LT.TableCaption, Groups_L[Loop_L], EDS_PurchInv_PQ.Main_Waregroup_Description), 1, 250); // main waregroup
+                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, MainWaregroup_LT.TableCaption(), Groups_L[Loop_L], EDS_PurchInv_PQ.Main_Waregroup_Description), 1, 250); // main waregroup
                 Grouping_P::"Item Category":
-                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, ItemCategory_LT.TableCaption, Groups_L[Loop_L], EDS_PurchInv_PQ.Description), 1, 250); // item category
+                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, ItemCategory_LT.TableCaption(), Groups_L[Loop_L], EDS_PurchInv_PQ.Description), 1, 250); // item category
                 Grouping_P::Item:
-                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, Item_LT.TableCaption, Groups_L[Loop_L], EDS_PurchInv_PQ.Item_Description), 1, 250); // item
+                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, Item_LT.TableCaption(), Groups_L[Loop_L], EDS_PurchInv_PQ.Item_Description), 1, 250); // item
                 Grouping_P::Colour:
                     Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, Colour_Lbl, Groups_L[Loop_L], EDS_PurchInv_PQ.Colour_Description), 1, 250); // colour
                 Grouping_P::Date:
                     Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, DueDate_Lbl, Groups_L[Loop_L], ''), 1, 250);                                     // due date
                 Grouping_P::Brand:
-                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, Brand_LT.TableCaption, Groups_L[Loop_L], ''), 1, 250);                                   // brand
+                    Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, Brand_LT.TableCaption(), Groups_L[Loop_L], ''), 1, 250);                                   // brand
             end;
 
         // write lines

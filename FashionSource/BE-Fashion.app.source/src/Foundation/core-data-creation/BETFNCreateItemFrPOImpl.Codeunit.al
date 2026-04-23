@@ -60,11 +60,11 @@ codeunit 5407612 "BET FN Create Item Fr PO Impl" implements ErrorMessageFix
         if Tag <> Format(Enum::"Error Msg. Fix Implementation"::BETFNCreateItemsFromPurchOrder) then
             exit;
 
-        if VariantRec.IsRecord then begin
+        if VariantRec.IsRecord() then begin
             RecRef.GetTable(VariantRec);
-            if RecRef.Number = Database::"Purchase Line" then begin
+            if RecRef.Number() = Database::"Purchase Line" then begin
                 RecRef.SetTable(PurchaseLine);
-                ErrorMessage."Sub-Context Record ID" := PurchaseLine.RecordId;
+                ErrorMessage."Sub-Context Record ID" := PurchaseLine.RecordId();
                 ErrorMessage."Error Msg. Fix Implementation" := Enum::"Error Msg. Fix Implementation"::BETFNCreateItemsFromPurchOrder;
 
                 IErrorMessageFix := ErrorMessage."Error Msg. Fix Implementation";

@@ -118,7 +118,7 @@ codeunit 5079400 "BET FN Sales Header Functions"
         SalesLine_LT.SetRange("Document No.", SalesHeader_PT."No.");
         SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
         if SalesLine_LT.FindSet(true) then begin
-            if GuiAllowed then
+            if GuiAllowed() then
                 if not ConfirmManagement.GetResponse(UpdatePurchaseLinesQst, true) then
                     Error(DiscardChangesErr);
             repeat
@@ -389,7 +389,7 @@ codeunit 5079400 "BET FN Sales Header Functions"
             Error(WrongDocumentTypeForPostingErr, Format(SalesHeader_PT."Document Type"));
 
         //SalesHeader_PT.SetRange("Document Type",SalesHeader_PT."Document Type"::Invoice);
-        if not GuiAllowed then
+        if not GuiAllowed() then
             AskConfirm_P := false;
         if AskConfirm_P then
             if Print_P then
@@ -1017,7 +1017,7 @@ codeunit 5079400 "BET FN Sales Header Functions"
         ShowDocsMsg: Label 'Could not find commission lines for the following sales headers: ';
     begin
         TempSalesHeader.Reset();
-        if TempSalesHeader.IsEmpty then
+        if TempSalesHeader.IsEmpty() then
             exit;
 
         if ShowConfirm then begin
@@ -1174,7 +1174,7 @@ codeunit 5079400 "BET FN Sales Header Functions"
         ConfirmQst: Label 'Would you like to update commission lines for %1 marked sales headers?', Comment = '%1 = No of Documents';
     begin
         if ShowConfirm then
-            if not ConfirmManagement.GetResponse(StrSubstNo(ConfirmQst, SalesHeader.Count), true) then
+            if not ConfirmManagement.GetResponse(StrSubstNo(ConfirmQst, SalesHeader.Count()), true) then
                 exit;
 
         SalesHeader.FindSet(true);
@@ -1222,7 +1222,7 @@ codeunit 5079400 "BET FN Sales Header Functions"
             SalesLine.SetRange("Document No.", SalesHeader."No.");
             SalesLine.SetRange(Type, SalesLine.Type::Item);
             SalesLine.SetFilter("Qty. Shipped (Base)", '>0');
-            if not SalesLine.IsEmpty then
+            if not SalesLine.IsEmpty() then
                 UpdateLines := false;
         end;
 
@@ -1246,7 +1246,7 @@ codeunit 5079400 "BET FN Sales Header Functions"
             BETFNDocumentCommissionLn.SetRange(Type, BETFNDocumentCommissionLn.Type::Sale);
             BETFNDocumentCommissionLn.SetRange("Document Type", SalesHeader."Document Type");
             BETFNDocumentCommissionLn.SetRange("Document No.", SalesHeader."No.");
-            if BETFNDocumentCommissionLn.IsEmpty then begin
+            if BETFNDocumentCommissionLn.IsEmpty() then begin
                 TempSalesHeader.Init();
                 TempSalesHeader.TransferFields(SalesHeader);
                 TempSalesHeader.Insert();

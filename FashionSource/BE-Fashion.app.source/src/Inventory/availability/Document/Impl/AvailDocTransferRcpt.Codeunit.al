@@ -239,7 +239,7 @@ codeunit 5232654 "Avail Doc Transfer Rcpt" implements "I Availability Document C
         TransferHeader.ChangeCompany(AvailabilityDocumentAssigned."Company Name");
         TransferHeader.Get(AvailabilityDocumentAssigned."Document No.");
 
-        if CompanyName <> AvailabilityDocumentAssigned."Company Name" then
+        if CompanyName() <> AvailabilityDocumentAssigned."Company Name" then
             Hyperlink(GetUrl(ClientType::Current, AvailabilityDocumentAssigned."Company Name", ObjectType::Page, PageID, TransferHeader))
         else
             Page.Run(PageID, TransferHeader);

@@ -44,7 +44,7 @@ codeunit 5232694 "Default Lot Select Item" implements "I Default Lot Select"
             exit;
 
         VariantRecordRef.GetTable(VariantRecord);
-        if VariantRecordRef.Number <> Database::Item then
+        if VariantRecordRef.Number() <> Database::Item then
             exit;
 
         Item := VariantRecord;
@@ -105,7 +105,7 @@ codeunit 5232694 "Default Lot Select Item" implements "I Default Lot Select"
             exit(false);
 
         VariantRecordRef.GetTable(VariantRecord);
-        if VariantRecordRef.Number <> Database::Item then
+        if VariantRecordRef.Number() <> Database::Item then
             exit(false);
 
         Item := VariantRecord;

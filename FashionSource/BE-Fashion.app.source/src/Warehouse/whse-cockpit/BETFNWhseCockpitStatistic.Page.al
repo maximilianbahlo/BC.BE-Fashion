@@ -140,10 +140,10 @@
         Bin_LT.Reset();
         Bin_LT.SetFilter("Bin Type Code", BinTypeFilter_L);
         Bin_LT.SetRange("Location Code", LocationCode_G);
-        NoOfBins_G := Bin_LT.Count;
+        NoOfBins_G := Bin_LT.Count();
 
         Bin_LT.SetRange(Empty, true);
-        NoOfEmptyBins_G := Bin_LT.Count;
+        NoOfEmptyBins_G := Bin_LT.Count();
 
         Clear(LoadFactor_G);
         if NoOfBins_G <> 0 then

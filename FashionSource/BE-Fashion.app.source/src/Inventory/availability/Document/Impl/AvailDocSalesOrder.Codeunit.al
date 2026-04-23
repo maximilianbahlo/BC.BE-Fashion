@@ -222,7 +222,7 @@ codeunit 5232663 "Avail Doc Sales Order" implements "I Availability Document Cal
         SalesHeader.ChangeCompany(AvailabilityDocumentAssigned."Company Name");
         SalesHeader.Get(SalesHeader."Document Type"::Order, AvailabilityDocumentAssigned."Document No.");
 
-        if CompanyName <> AvailabilityDocumentAssigned."Company Name" then
+        if CompanyName() <> AvailabilityDocumentAssigned."Company Name" then
             Hyperlink(GetUrl(ClientType::Current, AvailabilityDocumentAssigned."Company Name", ObjectType::Page, PageID, SalesHeader))
         else
             Page.Run(PageID, SalesHeader);

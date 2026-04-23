@@ -401,7 +401,7 @@ codeunit 5407826 "BET FN T37SalesLineEH"
     var
         BETFNICDSSalesMgt: Codeunit "BET FN ICDS Sales Mgt.";
     begin
-        if not Rec.IsTemporary then
+        if not Rec.IsTemporary() then
             // [ic-drop-shipping]
             BETFNICDSSalesMgt.CheckAssocPurchaseReturnOrder(Rec, CopyStr(Rec.FieldCaption(Type), 1, 250));
     end;
@@ -411,7 +411,7 @@ codeunit 5407826 "BET FN T37SalesLineEH"
     var
         BETFNICDSSalesMgt: Codeunit "BET FN ICDS Sales Mgt.";
     begin
-        if not Rec.IsTemporary then
+        if not Rec.IsTemporary() then
             // [ic-drop-shipping]
             BETFNICDSSalesMgt.CheckAssocPurchaseReturnOrder(Rec, CopyStr(Rec.FieldCaption("No."), 1, 250));
     end;
@@ -421,7 +421,7 @@ codeunit 5407826 "BET FN T37SalesLineEH"
     var
         BETFNICDSSalesMgt: Codeunit "BET FN ICDS Sales Mgt.";
     begin
-        if not Rec.IsTemporary then
+        if not Rec.IsTemporary() then
             // [ic-drop-shipping]
             BETFNICDSSalesMgt.CheckAssocPurchaseReturnOrder(Rec, CopyStr(Rec.FieldCaption("Variant Code"), 1, 250));
     end;
@@ -431,7 +431,7 @@ codeunit 5407826 "BET FN T37SalesLineEH"
     var
         BETFNICDSSalesMgt: Codeunit "BET FN ICDS Sales Mgt.";
     begin
-        if not Rec.IsTemporary then
+        if not Rec.IsTemporary() then
             // [ic-drop-shipping]
             BETFNICDSSalesMgt.CheckAssocPurchaseReturnOrder(Rec, CopyStr(Rec.FieldCaption("Location Code"), 1, 250));
     end;
@@ -441,7 +441,7 @@ codeunit 5407826 "BET FN T37SalesLineEH"
     var
         BETFNICDSSalesMgt: Codeunit "BET FN ICDS Sales Mgt.";
     begin
-        if not Rec.IsTemporary then
+        if not Rec.IsTemporary() then
             // [ic-drop-shipping]
             BETFNICDSSalesMgt.CheckAssocPurchaseReturnOrder(Rec, CopyStr(Rec.FieldCaption("Unit of Measure Code"), 1, 250));
     end;
@@ -451,7 +451,7 @@ codeunit 5407826 "BET FN T37SalesLineEH"
     var
         BETFNICDSSalesMgt: Codeunit "BET FN ICDS Sales Mgt.";
     begin
-        if not Rec.IsTemporary then
+        if not Rec.IsTemporary() then
             // [ic-drop-shipping]
             BETFNICDSSalesMgt.CheckAssocPurchaseReturnOrder(Rec, CopyStr(Rec.FieldCaption("Purchasing Code"), 1, 250));
     end;

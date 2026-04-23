@@ -68,7 +68,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
                         WarehouseActivityHeader_PT.Get(WarehouseActivityHeader_PT.Type::Pick, MDEProcess_PT."Source Document No.");
                     end;
 
-                    PickingCarriageHeader_PT."User-ID Picking" := CopyStr(UserId, 1, MaxStrLen(PickingCarriageHeader_PT."User-ID Picking"));
+                    PickingCarriageHeader_PT."User-ID Picking" := CopyStr(UserId(), 1, MaxStrLen(PickingCarriageHeader_PT."User-ID Picking"));
                     PickingCarriageHeader_PT.Modify();
                 end;
             PickingCarriageHeader_PT.Status::Picking:
@@ -81,10 +81,10 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
         end;
 
         //Zueghöriger Benutzer schreiben / aktualisieren
-        if WarehouseActivityHeader_PT."Assigned User ID" <> UserId then begin
+        if WarehouseActivityHeader_PT."Assigned User ID" <> UserId() then begin
             if WarehouseActivityHeader_PT."Assigned User ID" <> '' then
-                Error(WhseDocAssignedErr, WarehouseActivityHeader_PT.TableCaption, WarehouseActivityHeader_PT."No.", UserId);
-            WarehouseActivityHeader_PT.Validate("Assigned User ID", UserId);
+                Error(WhseDocAssignedErr, WarehouseActivityHeader_PT.TableCaption(), WarehouseActivityHeader_PT."No.", UserId());
+            WarehouseActivityHeader_PT.Validate("Assigned User ID", UserId());
             WarehouseActivityHeader_PT.Modify();
         end;
         //prüfen ob jedem WA auch ein Container zugewiesen wurde? Wenn die Multi Order manuell erstellt wurde und nicht über die automatische findung
@@ -117,7 +117,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
             Clear(PickingCarriageHeader_PT);
             PickingCarriageHeader_PT.SetRange("No.", InputBarcode_P);
             if Type_P <> Type_P::All then
-                PickingCarriageHeader_PT.SetFilter("User-ID Picking", '%1|%2', UserId, '');
+                PickingCarriageHeader_PT.SetFilter("User-ID Picking", '%1|%2', UserId(), '');
 
             if not PickingCarriageHeader_PT.FindSet() then
                 exit(false);
@@ -125,7 +125,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
             Clear(PickingCarriageHeader_PT);
             if Type_P <> Type_P::All then begin
                 PickingCarriageHeader_PT.SetFilter(Status, '%1|%2', PickingCarriageHeader_PT.Status::Open, PickingCarriageHeader_PT.Status::Picking);
-                PickingCarriageHeader_PT.SetFilter("User-ID Picking", '%1|%2', UserId, '');
+                PickingCarriageHeader_PT.SetFilter("User-ID Picking", '%1|%2', UserId(), '');
             end;
 
             case Type_P of
@@ -263,7 +263,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
 
         WarehouseActivityHeader_LT.SetRange("BET FN Picking Carriage No", PickingCarriageHeader_PT."No.");
         WarehouseActivityHeader_LT.FindFirst();
-        if PickingCarriageHeader_PT."User-ID Picking" <> UserId then
+        if PickingCarriageHeader_PT."User-ID Picking" <> UserId() then
             Error(PickCarrInUseErr, PickingCarriageHeader_PT."User-ID Picking", WarehouseActivityHeader_LT."No.");
 
         exit(WarehouseActivityHeader_LT."No.");
@@ -579,7 +579,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
             PickingCarriageLine_LT.CalcFields(Picture);
             Clear(PackageHeader_PT."Picking Container Picture");
             PackageHeader_PT."Is Picking Container" := true;
-            if PickingCarriageLine_LT.Picture.HasValue then
+            if PickingCarriageLine_LT.Picture.HasValue() then
                 PackageHeader_PT."Picking Container Picture" := PickingCarriageLine_LT.Picture; //reicht das
 
             if WarehouseShipmentHeader_LT."BET FN Picking Type" = "BET FN Picking Type"::"One Item Order".AsInteger() then
@@ -620,7 +620,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
         // Plätze auf dem Kommi-Wagen?
         Clear(PickingCarriageLine_LT);
         PickingCarriageLine_LT.SetRange("Document No.", PickingCarriageHeader_PT."No.");
-        NoOfKLTs_L := PickingCarriageLine_LT.Count;
+        NoOfKLTs_L := PickingCarriageLine_LT.Count();
         if (NoOfKLTs_L < NoOfWhseShipmentsToCollect_L) or (NoOfWhseShipmentsToCollect_L = 0) then
             NoOfWhseShipmentsToCollect_L := NoOfKLTs_L;
 
@@ -781,7 +781,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
 
         WarehouseShipmentLine_LT.Reset();
         WarehouseShipmentLine_LT.SetRange("No.", WarehouseShipmentHeader_PT."No.");
-        NoOfLines_L := WarehouseShipmentLine_LT.Count;
+        NoOfLines_L := WarehouseShipmentLine_LT.Count();
         WarehouseShipmentLine_LT.CalcSums("Qty. Outstanding");
         NoOfSumQuantity_L := WarehouseShipmentLine_LT."Qty. Outstanding";
 

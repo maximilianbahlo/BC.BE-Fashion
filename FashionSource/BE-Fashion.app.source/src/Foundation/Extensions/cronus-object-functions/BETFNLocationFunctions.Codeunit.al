@@ -131,7 +131,7 @@ codeunit 5138712 "BET FN Location Functions"
         BETFNLocationAttrCategory: Record "BET FN Location Attr Category";
         GraphMgtGeneralTools: Codeunit "Graph Mgt - General Tools";
     begin
-        if Location.IsTemporary then
+        if Location.IsTemporary() then
             exit;
 
         if not GraphMgtGeneralTools.IsApiEnabled() then

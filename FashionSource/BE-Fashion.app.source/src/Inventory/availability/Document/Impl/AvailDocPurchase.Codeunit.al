@@ -253,7 +253,7 @@ codeunit 5232635 "Avail Doc Purchase" implements "I Availability Document Calcul
         PurchaseHeader.ChangeCompany(AvailabilityDocumentAssigned."Company Name");
         PurchaseHeader.Get(PurchaseHeader."Document Type"::Order, AvailabilityDocumentAssigned."Document No.");
 
-        if CompanyName <> AvailabilityDocumentAssigned."Company Name" then
+        if CompanyName() <> AvailabilityDocumentAssigned."Company Name" then
             Hyperlink(GetUrl(ClientType::Current, AvailabilityDocumentAssigned."Company Name", ObjectType::Page, PageID, PurchaseHeader))
         else
             Page.Run(PageID, PurchaseHeader);

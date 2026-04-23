@@ -61,9 +61,9 @@ codeunit 5079347 "BET FN Feature Data Upd. Mgt."
 
     procedure FeatureKeyMatches(BETFNFeatureDataUpdateSts: Record "BET FN Feature Data Update Sts"; BETFNFeatureToUpdate: Enum "BET FN Feature To Update"): Boolean
     begin
-        if BETFNFeatureToUpdate.Names.Contains(BETFNFeatureDataUpdateSts."Feature Key") then
+        if BETFNFeatureToUpdate.Names().Contains(BETFNFeatureDataUpdateSts."Feature Key") then
             exit(BETFNFeatureToUpdate.AsInteger() =
-                BETFNFeatureToUpdate.Ordinals.Get(BETFNFeatureToUpdate.Names.IndexOf(BETFNFeatureDataUpdateSts."Feature Key")));
+                BETFNFeatureToUpdate.Ordinals().Get(BETFNFeatureToUpdate.Names().IndexOf(BETFNFeatureDataUpdateSts."Feature Key")));
         exit(false);
     end;
 
@@ -72,8 +72,8 @@ codeunit 5079347 "BET FN Feature Data Upd. Mgt."
     var
         BETFNFeatureToUpdate: Enum "BET FN Feature To Update";
     begin
-        if BETFNFeatureToUpdate.Names.Contains(BETFNFeatureDataUpdateSts."Feature Key") then begin
-            BETFNFeatureToUpdate := Enum::"BET FN Feature To Update".FromInteger(BETFNFeatureToUpdate.Ordinals.Get(BETFNFeatureToUpdate.Names.IndexOf(BETFNFeatureDataUpdateSts."Feature Key")));
+        if BETFNFeatureToUpdate.Names().Contains(BETFNFeatureDataUpdateSts."Feature Key") then begin
+            BETFNFeatureToUpdate := Enum::"BET FN Feature To Update".FromInteger(BETFNFeatureToUpdate.Ordinals().Get(BETFNFeatureToUpdate.Names().IndexOf(BETFNFeatureDataUpdateSts."Feature Key")));
             BETFNFeatureDataUpdate := BETFNFeatureToUpdate;
             ImplementedId := BETFNFeatureDataUpdateSts."Feature Key";
         end else

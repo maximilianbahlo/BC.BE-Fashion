@@ -477,7 +477,7 @@ page 5407704 "BET FN Scnp Repack Multi Order"
                 ClearValues(1);
                 exit;
             end;
-            if PackageHeader_LT.Count > 1 then begin
+            if PackageHeader_LT.Count() > 1 then begin
                 if Page.RunModal(0, PackageHeader_LT) <> Action::LookupOK then begin
                     SetError(CanceldChooseManPackageErr);
                     ClearValues(1);
@@ -665,7 +665,7 @@ page 5407704 "BET FN Scnp Repack Multi Order"
 
             PackageHeader_LT.SetCurrentKey("Shipment No.");
             PackageHeader_LT.SetRange("Shipment No.", WarehouseShipmentHeader_GT."No.");
-            PackageCount_G := PackageHeader_LT.Count;
+            PackageCount_G := PackageHeader_LT.Count();
         end;
 
         if PackageHeader_GT."No." <> '' then
@@ -706,23 +706,23 @@ page 5407704 "BET FN Scnp Repack Multi Order"
     begin
         // Adressprüfung
         if WhseShipHeader_PT."BET FN Ship To Name" = '' then begin
-            SetError(StrSubstNo(ThreePlaceHolderErr, WhseShipHeader_PT.FieldCaption("BET FN Ship To Name"), WhseShipHeader_PT.TableCaption, WhseShipHeader_PT."No."));
+            SetError(StrSubstNo(ThreePlaceHolderErr, WhseShipHeader_PT.FieldCaption("BET FN Ship To Name"), WhseShipHeader_PT.TableCaption(), WhseShipHeader_PT."No."));
             exit(false);
         end;
         if WhseShipHeader_PT."BET FN Ship To Address" = '' then begin
-            SetError(StrSubstNo(ThreePlaceHolderErr, WhseShipHeader_PT.FieldCaption("BET FN Ship To Address"), WhseShipHeader_PT.TableCaption, WhseShipHeader_PT."No."));
+            SetError(StrSubstNo(ThreePlaceHolderErr, WhseShipHeader_PT.FieldCaption("BET FN Ship To Address"), WhseShipHeader_PT.TableCaption(), WhseShipHeader_PT."No."));
             exit(false);
         end;
         if WhseShipHeader_PT."BET FN Ship To City" = '' then begin
-            SetError(StrSubstNo(ThreePlaceHolderErr, WhseShipHeader_PT.FieldCaption("BET FN Ship To City"), WhseShipHeader_PT.TableCaption, WhseShipHeader_PT."No."));
+            SetError(StrSubstNo(ThreePlaceHolderErr, WhseShipHeader_PT.FieldCaption("BET FN Ship To City"), WhseShipHeader_PT.TableCaption(), WhseShipHeader_PT."No."));
             exit(false);
         end;
         if WhseShipHeader_PT."BET FN Ship To Posting Code" = '' then begin
-            SetError(StrSubstNo(ThreePlaceHolderErr, WhseShipHeader_PT.FieldCaption("BET FN Ship To Posting Code"), WhseShipHeader_PT.TableCaption, WhseShipHeader_PT."No."));
+            SetError(StrSubstNo(ThreePlaceHolderErr, WhseShipHeader_PT.FieldCaption("BET FN Ship To Posting Code"), WhseShipHeader_PT.TableCaption(), WhseShipHeader_PT."No."));
             exit(false);
         end;
         if WhseShipHeader_PT."BET FN Ship To Cntry Rgn Code" = '' then begin
-            SetError(StrSubstNo(ThreePlaceHolderErr, WhseShipHeader_PT.FieldCaption("BET FN Ship To Cntry Rgn Code"), WhseShipHeader_PT.TableCaption, WhseShipHeader_PT."No."));
+            SetError(StrSubstNo(ThreePlaceHolderErr, WhseShipHeader_PT.FieldCaption("BET FN Ship To Cntry Rgn Code"), WhseShipHeader_PT.TableCaption(), WhseShipHeader_PT."No."));
             exit(false);
         end;
 

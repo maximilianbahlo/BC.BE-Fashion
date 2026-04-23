@@ -76,7 +76,7 @@
                     WarehouseShipmentLine.SetRange("Source Type", Database::"Sales Line");
                     WarehouseShipmentLine.SetRange("Source Subtype", SalesHeader."Document Type");
                     WarehouseShipmentLine.SetRange("Source No.", SalesHeader."BET FN ICDS Sales Doc. No.");
-                    if not WarehouseShipmentLine.IsEmpty then
+                    if not WarehouseShipmentLine.IsEmpty() then
                         Error(WhseShipmentExistsErr, SalesHeader."No.", SalesHeader."BET FN ICDS Company Name");
                 end;
             SalesHeader."Document Type"::"Return Order":
@@ -86,7 +86,7 @@
                     WarehouseReceiptLine.SetRange("Source Type", Database::"Sales Line");
                     WarehouseReceiptLine.SetRange("Source Subtype", SalesHeader."Document Type");
                     WarehouseReceiptLine.SetRange("Source No.", SalesHeader."BET FN ICDS Sales Doc. No.");
-                    if not WarehouseReceiptLine.IsEmpty then
+                    if not WarehouseReceiptLine.IsEmpty() then
                         Error(WhseReceiptExistsErr, SalesHeader."No.", SalesHeader."BET FN ICDS Company Name");
                 end;
         end;

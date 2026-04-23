@@ -201,7 +201,7 @@ codeunit 5232632 "Avail Doc Prod Comp" implements "I Availability Document Calcu
         ProdOrderComponent.SetCurrentKey("Prod. Order No.", "Prod. Order Line No.", "Line No.", Status);
         ProdOrderComponent.SetRange("Prod. Order No.", AvailabilityDocumentAssigned."Document No.");
 
-        if CompanyName <> AvailabilityDocumentAssigned."Company Name" then
+        if CompanyName() <> AvailabilityDocumentAssigned."Company Name" then
             Hyperlink(GetUrl(ClientType::Current, AvailabilityDocumentAssigned."Company Name", ObjectType::Page, PageID, ProdOrderComponent))
         else
             Page.Run(PageID, ProdOrderComponent);

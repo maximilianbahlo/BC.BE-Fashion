@@ -764,7 +764,7 @@ page 5232591 "BET FN Item Request"
         ErrorMessageManagement: Codeunit "Error Message Management";
     begin
         ErrorMessageManagement.Activate(ErrorMessageHandler);
-        ErrorMessageManagement.PushContext(ErrorContextElement, Rec.RecordId, 0, '');
+        ErrorMessageManagement.PushContext(ErrorContextElement, Rec.RecordId(), 0, '');
 
         Codeunit.Run(PostingCodeunitID, Rec);
     end;

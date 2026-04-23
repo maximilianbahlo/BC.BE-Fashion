@@ -103,7 +103,7 @@ table 5079384 "BET FN CurrPlanPurchWithdr Ent"
         BETFNCurrPlanPurchWithdr.Reset();
         BETFNCurrPlanPurchWithdr.SetRange("Bank Account", "Bank Account");
         BETFNCurrPlanPurchWithdr.SetRange("Forward Contract", "Forward Contract");
-        if not BETFNCurrPlanPurchWithdr.IsEmpty then begin
+        if not BETFNCurrPlanPurchWithdr.IsEmpty() then begin
             BETFNCurrPlanPurchWithdr.CalcFields("No. of Withdrawals Entries");
             if BETFNCurrPlanPurchWithdr."No. of Withdrawals Entries" = 1 then
                 BETFNCurrPlanPurchWithdr.Delete(false);

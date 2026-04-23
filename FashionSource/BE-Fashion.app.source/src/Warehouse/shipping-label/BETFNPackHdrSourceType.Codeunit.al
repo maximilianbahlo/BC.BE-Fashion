@@ -126,7 +126,7 @@
 
         RecordRef.GetTable(RecordVariant);
 
-        if RecordRef.Number <> Database::"BET FN Package Header" then
+        if RecordRef.Number() <> Database::"BET FN Package Header" then
             Error(RecordVariantIsNotAValidRecordErr);
 
         PackageHeader := RecordVariant;

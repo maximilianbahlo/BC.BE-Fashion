@@ -573,7 +573,7 @@ page 5407815 "Item Avail Matrix Sub"
         CreateSizeCaptionsLbl: Label 'Generate Size Captions...';
     begin
         TempItemVariantMatrix.Reset();
-        if not TempItemVariantMatrix.IsEmpty then
+        if not TempItemVariantMatrix.IsEmpty() then
             TempItemVariantMatrix.DeleteAll();
 
         TempBETFNAvailability_Items.Reset();

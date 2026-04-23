@@ -284,11 +284,11 @@ codeunit 5407732 "BET FN Register Component Prov"
 
         BETFNComponentProvDtlLn.Reset();
         BETFNComponentProvDtlLn.SetRange("Document No.", BETFNComponentProvidingHdr."No.");
-        if BETFNComponentProvDtlLn.IsEmpty then
+        if BETFNComponentProvDtlLn.IsEmpty() then
             exit;
         BETFNComponentProvDtlLn.FindFirst();
         BETFNComponentProvDtlLn.SetFilter("Purch. Comp. Document No.", '<>%1', BETFNComponentProvDtlLn."Purch. Comp. Document No.");
-        if not BETFNComponentProvDtlLn.IsEmpty then
+        if not BETFNComponentProvDtlLn.IsEmpty() then
             Error(DifferentPurchOrderErr);
     end;
 

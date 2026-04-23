@@ -35,10 +35,10 @@ report 5594102 "BET FN Pull Back Scan Request"
                 column(Head_WorkDate; Format(WorkDate()))
                 {
                 }
-                column(Head_PrintTime; Format(Time))
+                column(Head_PrintTime; Format(Time()))
                 {
                 }
-                column(Head_UserID; UserId)
+                column(Head_UserID; UserId())
                 {
                 }
                 column(Head_CopyText; CopyText_G)
@@ -282,7 +282,7 @@ report 5594102 "BET FN Pull Back Scan Request"
                     begin
                         TempPullBackSKUperLocation_GTT.Reset();
                         TempPullBackSKUperLocation_GTT.SetRange("Document No.", "Pull Back Scan Request"."Document No.");
-                        SetRange(Number, 1, TempPullBackSKUperLocation_GTT.Count);
+                        SetRange(Number, 1, TempPullBackSKUperLocation_GTT.Count());
                     end;
                 }
 
@@ -317,7 +317,7 @@ report 5594102 "BET FN Pull Back Scan Request"
 
                 PullBackHeader_GT.ChangeCompany(CompanyToUse_G);
                 PullBackHeader_GT.Get("Document No.");
-                if not CurrReport.Preview and not "Requestlist Printed" then begin
+                if not CurrReport.Preview() and not "Requestlist Printed" then begin
                     "Requestlist Printed" := true;
                     Modify();
                 end;
@@ -424,7 +424,7 @@ report 5594102 "BET FN Pull Back Scan Request"
 
     trigger OnInitReport()
     begin
-        CompanyToUse_G := CompanyName;
+        CompanyToUse_G := CompanyName();
     end;
 
     trigger OnPreReport()

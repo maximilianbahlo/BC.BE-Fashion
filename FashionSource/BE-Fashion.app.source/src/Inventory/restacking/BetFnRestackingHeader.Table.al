@@ -552,10 +552,10 @@ table 5594111 "BET FN Restacking Header"
         RestackingScanRequest_LT.Reset();
         RestackingScanRequest_LT.SetRange("Document No.", RestackingHeader_PT."No.");
 
-        if (not RestackingItemColour_LT.IsEmpty) or
-              (not RestackingLocation_LT.IsEmpty) or
-              (not RestackingSKUperLocation_LT.IsEmpty) or
-              (not RestackingSKUperLocation_LT.IsEmpty) then begin
+        if (not RestackingItemColour_LT.IsEmpty()) or
+              (not RestackingLocation_LT.IsEmpty()) or
+              (not RestackingSKUperLocation_LT.IsEmpty()) or
+              (not RestackingSKUperLocation_LT.IsEmpty()) then begin
             if ThrowError_P then
                 Error(LinesExist_Err);
             exit(true);

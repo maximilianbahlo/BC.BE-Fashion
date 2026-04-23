@@ -11,10 +11,10 @@ page 5594077 "BET FN Whse. Cockpit Rcpts."
     {
         area(Content)
         {
-            field(Control5079217; Rec.GetFilters)
+            field(Control5079217; Rec.GetFilters())
             {
                 ToolTip = 'Specifies the Filters.';
-                CaptionClass = Format(Rec.GetFilters);
+                CaptionClass = Format(Rec.GetFilters());
                 Editable = false;
                 ShowCaption = false;
                 Style = Unfavorable;

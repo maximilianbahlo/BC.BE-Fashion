@@ -538,7 +538,7 @@ codeunit 5407731 "BET FN Component Providing Mgt"
         TempLocation: Record Location temporary;
         BETFNComponentProvDtlLn: Record "BET FN Component Prov Dtl Ln";
     begin
-        if not TempLocation.IsTemporary then
+        if not TempLocation.IsTemporary() then
             exit;
         TempLocation.Reset();
         TempLocation.DeleteAll();
@@ -922,7 +922,7 @@ codeunit 5407731 "BET FN Component Providing Mgt"
                 end;
             until BETFNPurchaseComponentLine.Next() = 0;
         TempBETFNPurchaseComponentLine.Reset();
-        if not TempBETFNPurchaseComponentLine.IsEmpty then
+        if not TempBETFNPurchaseComponentLine.IsEmpty() then
             Page.Run(0, TempBETFNPurchaseComponentLine);
     end;
 

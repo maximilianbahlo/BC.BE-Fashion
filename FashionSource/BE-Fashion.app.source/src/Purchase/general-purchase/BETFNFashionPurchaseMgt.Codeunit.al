@@ -37,7 +37,7 @@ codeunit 5407684 "BET FN Fashion Purchase Mgt"
                         ActionType1::Show1:
                             Page.Run(Page::"BET FN Vendor of Agency Fact.", TempVendor);
                         ActionType1::Count1:
-                            exit(TempVendor.Count);
+                            exit(TempVendor.Count());
                     end;
                 end;
 
@@ -59,7 +59,7 @@ codeunit 5407684 "BET FN Fashion Purchase Mgt"
                         ActionType1::Show1:
                             Page.Run(Page::"BET FN Vendor of Agency Fact.", TempVendor);
                         ActionType1::Count1:
-                            exit(TempVendor.Count);
+                            exit(TempVendor.Count());
                     end;
                 end
             else

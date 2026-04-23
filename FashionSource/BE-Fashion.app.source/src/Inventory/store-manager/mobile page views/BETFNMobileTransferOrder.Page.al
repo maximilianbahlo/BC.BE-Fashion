@@ -754,7 +754,7 @@ page 5407574 "BET FN Mobile Transfer Order"
     begin
         TransferLine.SetRange("Document No.", Rec."No.");
         TransferLine.SetFilter("Quantity Shipped", '> 0');
-        exit(not TransferLine.IsEmpty);
+        exit(not TransferLine.IsEmpty());
     end;
 }
 

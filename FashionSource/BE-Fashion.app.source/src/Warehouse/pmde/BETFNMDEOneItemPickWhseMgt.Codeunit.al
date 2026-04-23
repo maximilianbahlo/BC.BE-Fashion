@@ -75,7 +75,7 @@ codeunit 5407677 "BET FN MDE One ItemPickWhseMgt"
                         WarehouseActivityHeader_PT.Get(WarehouseActivityHeader_PT.Type::Pick, MDEProcess_PT."Source Document No.");
                     end;
 
-                    PickingCarriageHeader_PT."User-ID Picking" := CopyStr(UserId, 1, MaxStrLen(PickingCarriageHeader_PT."User-ID Picking"));
+                    PickingCarriageHeader_PT."User-ID Picking" := CopyStr(UserId(), 1, MaxStrLen(PickingCarriageHeader_PT."User-ID Picking"));
                     PickingCarriageHeader_PT.Modify();
                 end;
             PickingCarriageHeader_PT.Status::Picking:
@@ -90,10 +90,10 @@ codeunit 5407677 "BET FN MDE One ItemPickWhseMgt"
         end;
 
         //Zueghöriger Benutzer schreiben / aktualisieren
-        if WarehouseActivityHeader_PT."Assigned User ID" <> UserId then begin
+        if WarehouseActivityHeader_PT."Assigned User ID" <> UserId() then begin
             if WarehouseActivityHeader_PT."Assigned User ID" <> '' then
-                Error(WhseDocAssigned2Err, WarehouseActivityHeader_PT.TableCaption, WarehouseActivityHeader_PT."No.", UserId);
-            WarehouseActivityHeader_PT.Validate("Assigned User ID", UserId);
+                Error(WhseDocAssigned2Err, WarehouseActivityHeader_PT.TableCaption(), WarehouseActivityHeader_PT."No.", UserId());
+            WarehouseActivityHeader_PT.Validate("Assigned User ID", UserId());
             WarehouseActivityHeader_PT.Modify();
         end;
         //prüfen ob jedem WA auch ein Container zugewiesen wurde? Wenn die Multi Order manuell erstellt wurde und nicht über die automatische findung
@@ -130,7 +130,7 @@ codeunit 5407677 "BET FN MDE One ItemPickWhseMgt"
 
         WarehouseShipmentLine_LT.Reset();
         WarehouseShipmentLine_LT.SetRange("No.", WarehouseShipmentHeader_PT."No.");
-        NoOfLines_L := WarehouseShipmentLine_LT.Count;
+        NoOfLines_L := WarehouseShipmentLine_LT.Count();
         WarehouseShipmentLine_LT.CalcSums("Qty. Outstanding");
         NoOfSumQuantity_L := WarehouseShipmentLine_LT."Qty. Outstanding";
 

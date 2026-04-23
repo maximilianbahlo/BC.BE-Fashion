@@ -248,7 +248,7 @@ table 5079283 "BET FN Item Request Header"
             trigger OnValidate()
             begin
                 PostCode.ValidateCity(
-                    City, "Post Code", County, "Country/Region Code", (CurrFieldNo <> 0) and GuiAllowed);
+                    City, "Post Code", County, "Country/Region Code", (CurrFieldNo <> 0) and GuiAllowed());
             end;
         }
         field(29; "Post Code"; Code[20])
@@ -260,7 +260,7 @@ table 5079283 "BET FN Item Request Header"
             trigger OnValidate()
             begin
                 PostCode.ValidatePostCode(
-                    City, "Post Code", County, "Country/Region Code", (CurrFieldNo <> 0) and GuiAllowed);
+                    City, "Post Code", County, "Country/Region Code", (CurrFieldNo <> 0) and GuiAllowed());
             end;
         }
         field(30; County; Text[30])

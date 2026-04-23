@@ -110,7 +110,7 @@ page 5594071 "BET FN Value Added Serv. Ass."
 
     procedure EditValueAddedServices(RecRef_PRR: RecordRef)
     begin
-        Rec.SetRange("Source Table", RecRef_PRR.Number);
+        Rec.SetRange("Source Table", RecRef_PRR.Number());
         Rec.SetRange("Source SystemId", RecRef_PRR.Field(RecRef_PRR.SystemIdNo()).Value());
         Rec.SetSource(RecRef_PRR, IsMasterData_G);
     end;

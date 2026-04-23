@@ -72,7 +72,7 @@
         if not Rec.Get() then
             Rec.Insert();
 
-        if UserSetup.Get(UserId) and (UserSetup."BET FN Vendor No." <> '') then begin
+        if UserSetup.Get(UserId()) and (UserSetup."BET FN Vendor No." <> '') then begin
             Rec.SetFilter("Vendor No. Filter", UserSetup."BET FN Vendor No.");
 
             // To set a global filter on the current vendor no.

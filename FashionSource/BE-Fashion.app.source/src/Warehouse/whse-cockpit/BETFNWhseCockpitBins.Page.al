@@ -11,9 +11,9 @@ page 5594067 "BET FN Whse. Cockpit Bins"
     {
         area(Content)
         {
-            field(Control5079224; Rec.GetFilters)
+            field(Control5079224; Rec.GetFilters())
             {
-                CaptionClass = Format(Rec.GetFilters);
+                CaptionClass = Format(Rec.GetFilters());
                 Editable = false;
                 ShowCaption = false;
                 Style = Unfavorable;

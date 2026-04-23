@@ -332,7 +332,7 @@ table 5407679 "BET FN Scan Check Line"
         if not Item_LT.Get("Item No.") then
             exit;
 
-        if Picture.Count > 0 then
+        if Picture.Count() > 0 then
             Clear(Picture);
 
         if ItemVariant_LT.Get("Item No.", "Variant Code") then
@@ -340,12 +340,12 @@ table 5407679 "BET FN Scan Check Line"
         else
             Colour_L := Colour;
 
-        if ColoursAssigned_LT.Get("Item No.", Colour_L) and (ColoursAssigned_LT."Picture (Media)".Count > 0) then
-            for i_L := 1 to ColoursAssigned_LT."Picture (Media)".Count do
+        if ColoursAssigned_LT.Get("Item No.", Colour_L) and (ColoursAssigned_LT."Picture (Media)".Count() > 0) then
+            for i_L := 1 to ColoursAssigned_LT."Picture (Media)".Count() do
                 Picture.Insert(ColoursAssigned_LT."Picture (Media)".Item(i_L))
         else
-            if Item_LT.Picture.Count > 0 then
-                for i_L := 1 to Item_LT.Picture.Count do
+            if Item_LT.Picture.Count() > 0 then
+                for i_L := 1 to Item_LT.Picture.Count() do
                     Picture.Insert(Item_LT.Picture.Item(i_L));
     end;
 

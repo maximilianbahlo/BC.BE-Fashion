@@ -69,7 +69,7 @@ page 5407690 "BET FN MDE Warehouse Picks"
                 var
                     MDEPickWhseMgt_GC: Codeunit "BET FN MDE Pick Whse Mgt";
                 begin
-                    MDEPickWhseMgt_GC.AssignWarehousePick(Rec, CopyStr(UserId, 1, 50));
+                    MDEPickWhseMgt_GC.AssignWarehousePick(Rec, CopyStr(UserId(), 1, 50));
                 end;
             }
             action(Unsign)
@@ -83,7 +83,7 @@ page 5407690 "BET FN MDE Warehouse Picks"
 
                 trigger OnAction()
                 begin
-                    MDEPickWhseMgt_GC.UnsignWarehousePick(Rec, CopyStr(UserId, 1, 50));
+                    MDEPickWhseMgt_GC.UnsignWarehousePick(Rec, CopyStr(UserId(), 1, 50));
                 end;
             }
             action(Process)

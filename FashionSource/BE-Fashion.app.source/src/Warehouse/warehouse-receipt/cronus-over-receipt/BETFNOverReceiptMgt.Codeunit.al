@@ -217,7 +217,7 @@
                     Codeunit::"BET FN Over-Receipt Mgt.",
                     'SetMaxAllowedOverReceiptQtyOnWhseReceiptLine',
                     StrSubstNo(OverReceiptSetQtyActionTooltipTxt, PurchaseLine.FieldCaption("Qty. to Receive"), MaxQtyAllowed));
-                ActionableErrorInfo.CustomDimensions.Add(QtyToSetCustomDimKeyTxt, Format(MaxQtyAllowed));
+                ActionableErrorInfo.CustomDimensions().Add(QtyToSetCustomDimKeyTxt, Format(MaxQtyAllowed));
                 Error(ActionableErrorInfo);
             end;
     end;
@@ -228,8 +228,8 @@
         WarehouseReceiptLine: Record "Warehouse Receipt Line";
         QtyToReceive: Decimal;
     begin
-        Evaluate(QtyToReceive, ErrorInfo.CustomDimensions.Get(QtyToSetCustomDimKeyTxt));
-        PurchaseLine.GetBySystemId(ErrorInfo.SystemId);
+        Evaluate(QtyToReceive, ErrorInfo.CustomDimensions().Get(QtyToSetCustomDimKeyTxt));
+        PurchaseLine.GetBySystemId(ErrorInfo.SystemId());
 
         WarehouseReceiptLine.SetRange("Source Type", Database::"Purchase Line");
         WarehouseReceiptLine.SetRange("Source Subtype", PurchaseLine."Document Type");

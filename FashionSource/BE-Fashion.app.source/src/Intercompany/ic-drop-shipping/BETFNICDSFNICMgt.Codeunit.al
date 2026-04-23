@@ -198,7 +198,7 @@
                                 BETFNSalesCancelEntry.SetRange("Document Type", SalesLine."Document Type");
                                 BETFNSalesCancelEntry.SetRange("Document No.", SalesLine."Document No.");
                                 BETFNSalesCancelEntry.SetRange("Document Line No.", SalesLine."Line No.");
-                                if not BETFNSalesCancelEntry.IsEmpty then
+                                if not BETFNSalesCancelEntry.IsEmpty() then
                                     BETFNSalesCancelEntry.DeleteAll();
 
                                 repeat

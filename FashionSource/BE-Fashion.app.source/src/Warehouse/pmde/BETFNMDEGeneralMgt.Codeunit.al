@@ -999,11 +999,11 @@ codeunit 5407666 "BET FN MDE General Mgt"
         WarehouseEmployee: Record "Warehouse Employee";
         IsHandled: Boolean;
     begin
-        OnBeforeGetUserLocation(UserId, Location, IsHandled);
+        OnBeforeGetUserLocation(UserId(), Location, IsHandled);
         if IsHandled then
             exit(Location.Code);
 
-        UserSetup.Get(UserId);
+        UserSetup.Get(UserId());
         WarehouseEmployee.SetRange("User ID", UserSetup."User ID");
         WarehouseEmployee.SetRange(Default, true);
         WarehouseEmployee.FindFirst();

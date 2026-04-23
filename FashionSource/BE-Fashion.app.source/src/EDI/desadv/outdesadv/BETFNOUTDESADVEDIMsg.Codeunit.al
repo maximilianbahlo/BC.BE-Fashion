@@ -340,7 +340,7 @@
 
         RecordRef.GetTable(RecordVariant);
 
-        if RecordRef.Number <> Database::"BET FN OUT DESADV Header" then
+        if RecordRef.Number() <> Database::"BET FN OUT DESADV Header" then
             Error(RecordVariantIsNotOUTDESADVHeaderErr);
 
         RecordRef.SetTable(BETFNOUTDESADVHeader);

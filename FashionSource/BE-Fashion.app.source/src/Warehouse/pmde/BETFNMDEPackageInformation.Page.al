@@ -259,7 +259,7 @@ page 5407723 "BET FN MDE Package Information"
 
             PackageHeader_LT.SetCurrentKey("Shipment No.");
             PackageHeader_LT.SetRange("Shipment No.", WarehouseShipmentHeader."No.");
-            PackageCount_G := PackageHeader_LT.Count;
+            PackageCount_G := PackageHeader_LT.Count();
         end;
     end;
 }

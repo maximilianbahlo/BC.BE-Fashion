@@ -41,7 +41,7 @@ codeunit 5407595 "BET FN Comp. Prov. Cancel Mgt."
         BETFNPurchaseComponentLine.Reset();
         BETFNPurchaseComponentLine.SetRange("Document Type", PurchaseHeader."Document Type");
         BETFNPurchaseComponentLine.SetRange("Document No.", PurchaseHeader."No.");
-        if BETFNPurchaseComponentLine.IsEmpty then begin
+        if BETFNPurchaseComponentLine.IsEmpty() then begin
             ErrorText := NoComponentLinesErr;
             exit(false);
         end;
@@ -56,7 +56,7 @@ codeunit 5407595 "BET FN Comp. Prov. Cancel Mgt."
         // bereits verbrauchte Mengen vorhanden:
         BETFNPurchaseComponentLine.SetRange("In Providing Document");
         BETFNPurchaseComponentLine.SetFilter("Consumed Quantity", '<>0');
-        if not BETFNPurchaseComponentLine.IsEmpty then begin
+        if not BETFNPurchaseComponentLine.IsEmpty() then begin
             ErrorText := ConsumedQtyExistErr;
             exit(false);
         end;

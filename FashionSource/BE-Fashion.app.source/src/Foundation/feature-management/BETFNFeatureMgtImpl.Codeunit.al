@@ -302,7 +302,7 @@ codeunit 5079346 "BET FN Feature Mgt Impl."
         SessionEvent.SetRange("Event Type", SessionEvent."Event Type"::Logoff);
         SessionEvent.SetFilter("Event Datetime", '>%1', BETFNFeatureDataUpdateSts."Start Date/Time");
         SessionEvent.SetRange("User SID", UserSecurityId());
-        exit(not SessionEvent.IsEmpty);
+        exit(not SessionEvent.IsEmpty());
     end;
 
     local procedure IsTaskScheduled(var TaskId: Guid): Boolean
@@ -341,7 +341,7 @@ codeunit 5079346 "BET FN Feature Mgt Impl."
             TaskScheduler.CreateTask(
                 Codeunit::"Update Feature Data", Codeunit::"Feature Data Error Handler",
                 true, BETFNFeatureDataUpdateSts."Company Name", BETFNFeatureDataUpdateSts."Start Date/Time",
-                BETFNFeatureDataUpdateSts.RecordId);
+                BETFNFeatureDataUpdateSts.RecordId());
     end;
 
     /// <summary>
@@ -480,7 +480,7 @@ codeunit 5079346 "BET FN Feature Mgt Impl."
     var
         BETFNFeatureDataUpdateSts: Record "BET FN Feature Data Update Sts";
     begin
-        if Rec.IsTemporary then
+        if Rec.IsTemporary() then
             exit;
 
         BETFNFeatureDataUpdateSts.SetRange("Company Name", Rec.Name);
@@ -493,7 +493,7 @@ codeunit 5079346 "BET FN Feature Mgt Impl."
         BETFNFeatureDataUpdateSts: Record "BET FN Feature Data Update Sts";
         RenameBETFNFeatureDataUpdateSts: Record "BET FN Feature Data Update Sts";
     begin
-        if Rec.IsTemporary then
+        if Rec.IsTemporary() then
             exit;
 
         BETFNFeatureDataUpdateSts.SetRange("Company Name", xRec.Name);

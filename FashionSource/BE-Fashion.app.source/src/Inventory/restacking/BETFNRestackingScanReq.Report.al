@@ -35,10 +35,10 @@ report 5594111 "BET FN Restacking Scan Req."
                 column(Head_WorkDate; Format(WorkDate()))
                 {
                 }
-                column(Head_PrintTime; Format(Time))
+                column(Head_PrintTime; Format(Time()))
                 {
                 }
-                column(Head_UserID; UserId)
+                column(Head_UserID; UserId())
                 {
                 }
                 column(Head_CopyText; CopyText_G)
@@ -256,7 +256,7 @@ report 5594111 "BET FN Restacking Scan Req."
 
                 RestackingHeader_GT.ChangeCompany(CompanyToUse_G);
                 RestackingHeader_GT.Get("Document No.");
-                if not CurrReport.Preview and not "Requestlist Printed" then begin
+                if not CurrReport.Preview() and not "Requestlist Printed" then begin
                     "Requestlist Printed" := true;
                     Modify();
                 end;
@@ -317,7 +317,7 @@ report 5594111 "BET FN Restacking Scan Req."
 
     trigger OnInitReport()
     begin
-        CompanyToUse_G := CompanyName;
+        CompanyToUse_G := CompanyName();
     end;
 
     trigger OnPreReport()

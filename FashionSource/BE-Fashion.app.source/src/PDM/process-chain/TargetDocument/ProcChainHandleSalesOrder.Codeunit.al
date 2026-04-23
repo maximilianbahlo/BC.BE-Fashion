@@ -43,7 +43,7 @@ codeunit 5232604 "Proc Chain Handle Sales Order" implements "IProc Chain Handle 
             ProcessChainLn.TestField(Status, ProcessChainLn.Status::Open);
             ProcessChainLn.TestField("Receiver Type", ProcessChainLn."Receiver Type"::"Customer Sales Order");
 
-            if GuiAllowed then
+            if GuiAllowed() then
                 if not ConfirmManagement.GetResponseOrDefault(StrSubstNo(ConfirmLbl, ProcessChainLn."Task Description"), true) then
                     exit;
 
@@ -101,7 +101,7 @@ codeunit 5232604 "Proc Chain Handle Sales Order" implements "IProc Chain Handle 
         if not ItemVariant.FindSet() then
             Error(NoItemVariantsFoundErr, ProcessChainLn."Item No.", ItemVariant.GetFilters());
 
-        DialogMgt.OpenDialog(ItemVariant.Count, '');
+        DialogMgt.OpenDialog(ItemVariant.Count(), '');
         // Create Sales Header
         Clear(SalesHeader);
         SalesHeader.Init();

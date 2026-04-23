@@ -523,7 +523,7 @@ codeunit 5079300 "BET FN Create Items From Order"
         IsHandled: Boolean;
     begin
         ErrorMessageManagement.Activate(ErrorMessageHandler);
-        ErrorMessageManagement.PushContext(ErrorContextElement, PurchaseLine.RecordId, 0, '');
+        ErrorMessageManagement.PushContext(ErrorContextElement, PurchaseLine.RecordId(), 0, '');
 
         TestFieldErrorAction(PurchaseLine, PurchaseLine.FieldNo("Buy-from Vendor No."));
         Vendor.Get(PurchaseLine."Buy-from Vendor No.");
@@ -828,7 +828,7 @@ codeunit 5079300 "BET FN Create Items From Order"
     begin
         RecRef.GetTable(PurchaseLine);
         ChangePurchLineValue.SetRecord(PurchaseLine);
-        ChangePurchLineValue.SetVisibility(FieldRef.Number);
+        ChangePurchLineValue.SetVisibility(FieldRef.Number());
 
         if ChangePurchLineValue.RunModal() = Action::OK then begin
             ChangePurchLineValue.GetRecord(PurchaseLine);

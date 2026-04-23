@@ -15,10 +15,10 @@
     {
         area(Content)
         {
-            field(Control5079213; Rec.GetFilters)
+            field(Control5079213; Rec.GetFilters())
             {
                 ToolTip = 'Specifies the Filters.';
-                CaptionClass = Format(Rec.GetFilters);
+                CaptionClass = Format(Rec.GetFilters());
                 Editable = false;
                 ShowCaption = false;
                 Style = Unfavorable;

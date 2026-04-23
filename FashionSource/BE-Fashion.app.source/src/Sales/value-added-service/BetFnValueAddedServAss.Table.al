@@ -157,7 +157,7 @@ table 5594071 "BET FN Value Added Serv. Ass."
 
     procedure SetSource(RecRef_PRR: RecordRef; MasterData_P: Boolean)
     begin
-        "Source Table" := RecRef_PRR.Number;
+        "Source Table" := RecRef_PRR.Number();
         "Source SystemId" := RecRef_PRR.Field(RecRef_PRR.SystemIdNo()).Value();
         "Master Data" := MasterData_P;
         SetSourceNoFields(RecRef_PRR);
@@ -168,7 +168,7 @@ table 5594071 "BET FN Value Added Serv. Ass."
         PK: array[8] of Variant;
     begin
         GetPKFieldsFromRecordRec(RecRef_PRR, PK);
-        case RecRef_PRR.Number of
+        case RecRef_PRR.Number() of
             Database::Customer:
                 "Source No. 1" := PK[1];
             Database::"Sales Header":
@@ -228,10 +228,10 @@ table 5594071 "BET FN Value Added Serv. Ass."
     begin
         LocalKeyRef := ParamRecordRef.KeyIndex(1);
 
-        for i := 1 to LocalKeyRef.FieldCount do begin
+        for i := 1 to LocalKeyRef.FieldCount() do begin
             LocalFieldRef := LocalKeyRef.FieldIndex(i);
-            if LocalFieldRef.Type = LocalFieldRef.Type::Option then begin
-                OptionBuffer := LocalFieldRef.Value;
+            if LocalFieldRef.Type() = LocalFieldRef.Type::Option then begin
+                OptionBuffer := LocalFieldRef.Value();
                 PK[i] := Format(OptionBuffer);
             end else
                 PK[i] := Format(LocalFieldRef.Value());

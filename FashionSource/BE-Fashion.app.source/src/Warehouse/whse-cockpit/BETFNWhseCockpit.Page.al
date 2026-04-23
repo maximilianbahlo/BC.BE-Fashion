@@ -29,7 +29,7 @@
                     begin
                         WhseEmployee_GT.Reset();
                         WhseEmployee_GT.FilterGroup(2);
-                        WhseEmployee_GT.SetRange("User ID", UserId);
+                        WhseEmployee_GT.SetRange("User ID", UserId());
                         WhseEmployee_GT.FilterGroup(0);
                         if Page.RunModal(0, WhseEmployee_GT) = Action::LookupOK then
                             LocationCode_G := WhseEmployee_GT."Location Code";

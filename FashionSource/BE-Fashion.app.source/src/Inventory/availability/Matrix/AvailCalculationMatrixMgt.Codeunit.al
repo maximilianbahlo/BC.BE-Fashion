@@ -67,23 +67,23 @@ codeunit 5232532 "Avail Calculation Matrix Mgt"
         TextArray[2] := CopyStr(TempBETFNColoursAssigned.TableCaption(), 1, 100);
 
         AvailabilityEntry_Date.Reset();
-        if not AvailabilityEntry_Date.IsEmpty then
+        if not AvailabilityEntry_Date.IsEmpty() then
             AvailabilityEntry_Date.DeleteAll();
 
         AvailabilityEntry.Reset();
-        if not AvailabilityEntry.IsEmpty then
+        if not AvailabilityEntry.IsEmpty() then
             AvailabilityEntry.DeleteAll();
 
         AvailabilityApplyEntry.Reset();
-        if not AvailabilityApplyEntry.IsEmpty then
+        if not AvailabilityApplyEntry.IsEmpty() then
             AvailabilityApplyEntry.DeleteAll();
 
         Availability_Items.Reset();
-        if not Availability_Items.IsEmpty then
+        if not Availability_Items.IsEmpty() then
             Availability_Items.DeleteAll();
 
         ItemVariant.Reset();
-        if not ItemVariant.IsEmpty then
+        if not ItemVariant.IsEmpty() then
             ItemVariant.DeleteAll();
 
         // Get location(s) for calculation
@@ -306,7 +306,7 @@ codeunit 5232532 "Avail Calculation Matrix Mgt"
                                     FromAvailabilityApplyEntry.SetRange("Avail. Entry No.", FromAvailabilityEntry."Entry No.")
                                 else
                                     FromAvailabilityApplyEntry.SetRange("Avail. Entry No. (Apply)", FromAvailabilityEntry."Entry No.");
-                                if not FromAvailabilityApplyEntry.IsEmpty then
+                                if not FromAvailabilityApplyEntry.IsEmpty() then
                                     if not ToAvailabilityEntry.Positive then
                                         FromAvailabilityApplyEntry.ModifyAll("Avail. Entry No. to", ToAvailabilityEntry."Entry No.")
                                     else
@@ -343,7 +343,7 @@ codeunit 5232532 "Avail Calculation Matrix Mgt"
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         BETFNColoursAssigned.Reset();
-        if not BETFNColoursAssigned.IsEmpty then
+        if not BETFNColoursAssigned.IsEmpty() then
             BETFNColoursAssigned.DeleteAll();
 
         if AvailabilityParameter."Show All Colours" then begin

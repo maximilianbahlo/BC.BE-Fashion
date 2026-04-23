@@ -1083,7 +1083,7 @@ codeunit 5079401 "BET FN Sales Line Functions"
         SalesHeader_LT: Record "Sales Header";
         InnercompanyPostingMgt_LC: Codeunit "BET FN Innercompany Post Mgt";
     begin
-        if SalesLine_PT.IsTemporary then
+        if SalesLine_PT.IsTemporary() then
             exit;
 
         // Set inner company fields

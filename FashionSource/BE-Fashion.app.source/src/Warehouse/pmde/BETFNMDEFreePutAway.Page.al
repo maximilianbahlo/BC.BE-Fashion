@@ -132,7 +132,7 @@ page 5407678 "BET FN MDE Free Put Away"
                 begin
 
                     if not BETFNMDEGeneralMgt_LC.SKUInformationShowBinsFromItemVariant(TempBETFNMDEProcess."Item No.", TempBETFNMDEProcess."Variant Code") then
-                        BETFNMDEGeneralMgt_LC.ShowErrorText(GetLastErrorText);
+                        BETFNMDEGeneralMgt_LC.ShowErrorText(GetLastErrorText());
                 end;
             }
             action(Picture)

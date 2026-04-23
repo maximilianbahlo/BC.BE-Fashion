@@ -91,7 +91,7 @@ codeunit 5079286 "BET FN License Check Mgt"
         if FashionSetupExisting() then
             exit;
 
-        if not GuiAllowed then
+        if not GuiAllowed() then
             exit(false);
 
         if ClientTypeManagement.GetCurrentClientType() in [ClientType::Tablet, ClientType::Phone] then

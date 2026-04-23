@@ -252,7 +252,7 @@ codeunit 5232639 "Avail Doc Advice" implements "I Availability Document Calculat
         BETFNAdviceHeader.ChangeCompany(AvailabilityDocumentAssigned."Company Name");
         BETFNAdviceHeader.Get(AvailabilityDocumentAssigned."Document No.");
 
-        if CompanyName <> AvailabilityDocumentAssigned."Company Name" then
+        if CompanyName() <> AvailabilityDocumentAssigned."Company Name" then
             Hyperlink(GetUrl(ClientType::Current, AvailabilityDocumentAssigned."Company Name", ObjectType::Page, PageID, BETFNAdviceHeader))
         else
             Page.Run(PageID, BETFNAdviceHeader);

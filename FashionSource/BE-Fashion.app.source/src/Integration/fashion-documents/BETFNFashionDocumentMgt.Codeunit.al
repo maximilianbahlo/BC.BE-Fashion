@@ -59,7 +59,7 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
         ExternalDocumentErrorLbl: Label 'No external documents can be created for table %1. Please add the table in the external documents setup.', Comment = '%1';
     begin
         if not BETFNFashionDocSrcTabs.Get(Database::"Sales Line") then begin
-            MyNotification.Message := StrSubstNo(ExternalDocumentErrorLbl, SalesLine.TableCaption);
+            MyNotification.Message := StrSubstNo(ExternalDocumentErrorLbl, SalesLine.TableCaption());
             MyNotification.Scope := NotificationScope::LocalScope;
             MyNotification.Send();
         end
@@ -77,7 +77,7 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
         ExternalDocumentErrorLbl: Label 'No external documents can be created for table %1. Please add the table in the external documents setup.', Comment = '%1';
     begin
         if not BETFNFashionDocSrcTabs.Get(Database::"Purchase Line") then begin
-            MyNotification.Message := StrSubstNo(ExternalDocumentErrorLbl, PurchaseLine.TableCaption);
+            MyNotification.Message := StrSubstNo(ExternalDocumentErrorLbl, PurchaseLine.TableCaption());
             MyNotification.Scope := NotificationScope::LocalScope;
             MyNotification.Send();
         end
@@ -562,7 +562,7 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
         FashionDocMultipleUpload.SetTempRecord(TempBETFNFashionDocument);
         FashionDocMultipleUpload.Caption(StrSubstNo(CaptionLbl, TempBETFNFashionDocument.FieldCaption("Attachment Type"),
                                                              RecRef.Caption(),
-                                                             Format(RecRef.KeyIndex(1).FieldIndex(1).Caption),
+                                                             Format(RecRef.KeyIndex(1).FieldIndex(1).Caption()),
                                                              Format(RecRef.KeyIndex(1).FieldIndex(1).Value())));
         Commit(); // preserve document data before opening dialog
         FashionDocMultipleUpload.RunModal();
@@ -610,7 +610,7 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
         Clear(TempBETFNFashionDocument);
         HelpersSetup.GetFashionSetup(FashionSetup);
 
-        if GuiAllowed then
+        if GuiAllowed() then
             BETFNDialogMgt.OpenDialog(TempBlobList.Count(), StrSubstNo(DialogLbl, TempBlobList.Count()));
 
         for EntryNo := 1 to TempBlobList.Count() do begin
@@ -654,11 +654,11 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
                 end;
 
             TempBETFNFashionDocument.Insert(false);
-            if GuiAllowed then
+            if GuiAllowed() then
                 BETFNDialogMgt.UpdateDialog(0);
         end;
 
-        if GuiAllowed then
+        if GuiAllowed() then
             BETFNDialogMgt.CloseDialog();
 
         exit(TempBETFNFashionDocument.Count() > 0);
@@ -677,7 +677,7 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
             TempBlob.CreateOutStream(BlobOutStream);
             CopyStream(BlobOutStream, FileInStream);
             TempBlobList.Add(TempBlob);
-            FileNames.Add(File.FileName);
+            FileNames.Add(File.FileName());
         end;
     end;
 
@@ -702,13 +702,13 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
             exit;
 
         TempBETFNFashionDocument.SetRange("Attachment Type", '');
-        if not TempBETFNFashionDocument.IsEmpty() and GuiAllowed then
+        if not TempBETFNFashionDocument.IsEmpty() and GuiAllowed() then
             if not ConfirmManagement.GetResponse(StrSubstNo(ConfirmLbl, TempBETFNFashionDocument.FieldCaption("Attachment Type")), true) then
                 exit;
 
         TempBETFNFashionDocument.SetRange("Attachment Type");
         if TempBETFNFashionDocument.FindSet() then begin
-            if GuiAllowed then
+            if GuiAllowed() then
                 DialogMgt.OpenDialog(TempBETFNFashionDocument.Count(), StrSubstNo(DialogLbl, TempBETFNFashionDocument.Count()));
             repeat
                 if TempBETFNFashionDocument."Attachment Type" = '' then begin
@@ -730,10 +730,10 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
                 BETFNFashionDocumentMgt.CreateThumbnailEx(BETFNFashionDocument);
 
                 OnAfterCreateFashionDocumentFromTempRec(BETFNFashionDocument, TempBETFNFashionDocument);
-                if GuiAllowed then
+                if GuiAllowed() then
                     DialogMgt.UpdateDialog(0);
             until TempBETFNFashionDocument.Next() = 0;
-            if GuiAllowed then
+            if GuiAllowed() then
                 DialogMgt.CloseDialog();
         end;
     end;

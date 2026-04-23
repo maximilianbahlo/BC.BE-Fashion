@@ -265,22 +265,22 @@
             if not ConfirmManagement.GetResponse(StrSubstNo(CreateWhseRcptQst, BETFNWhseRcptFreightH."No."), false) then
                 exit;
 
-        if not TempPurchaseHeader.IsTemporary then
+        if not TempPurchaseHeader.IsTemporary() then
             Error('');
         TempPurchaseHeader.Reset();
         TempPurchaseHeader.DeleteAll();
 
-        if not TempPurchaseLine.IsTemporary then
+        if not TempPurchaseLine.IsTemporary() then
             Error('');
         TempPurchaseLine.Reset();
         TempPurchaseLine.DeleteAll();
 
-        if not TempPurchaseLine2.IsTemporary then
+        if not TempPurchaseLine2.IsTemporary() then
             Error('');
         TempPurchaseLine2.Reset();
         TempPurchaseLine2.DeleteAll();
 
-        if not TempBETFNPackagePreVariant.IsTemporary then
+        if not TempBETFNPackagePreVariant.IsTemporary() then
             Error('');
         TempBETFNPackagePreVariant.Reset();
         TempBETFNPackagePreVariant.DeleteAll();
@@ -395,7 +395,7 @@
         if TempPurchaseLine2.FindSet(false) then begin
             if not HideDialog then begin
                 Clear(BETFNDialogMgt);
-                BETFNDialogMgt.OpenDialog(TempPurchaseLine2.Count, CreateWhseReceiptsMsg);
+                BETFNDialogMgt.OpenDialog(TempPurchaseLine2.Count(), CreateWhseReceiptsMsg);
             end;
             repeat
                 Clear(PurchaseLine);

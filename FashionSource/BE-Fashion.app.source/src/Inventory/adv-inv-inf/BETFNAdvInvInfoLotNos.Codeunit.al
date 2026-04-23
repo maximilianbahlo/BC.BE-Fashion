@@ -130,7 +130,7 @@
         RecordRef.GetTable(BETFNAdvancedInventoryInfo);
         for FieldIndex := BETFNAdvancedInventoryInfo.FieldNo("Variant 1") to BETFNAdvancedInventoryInfo.FieldNo("Variant 40") do begin
             FieldRef := RecordRef.Field(FieldIndex);
-            if VariantCode = Format(FieldRef.Value) then begin
+            if VariantCode = Format(FieldRef.Value()) then begin
                 FieldRef := RecordRef.Field(FieldIndex + 100);
                 FieldRef.Value(Quantity);
             end;

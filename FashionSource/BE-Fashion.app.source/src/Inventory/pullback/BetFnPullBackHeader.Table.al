@@ -445,10 +445,10 @@ table 5594100 "BET FN Pull Back Header"
         PullBackScanRequest_LT.Reset();
         PullBackScanRequest_LT.SetRange("Document No.", PullBackHeader_PT."No.");
 
-        if (not PullBackItemColour_LT.IsEmpty) or
-              (not PullBackLocations_LT.IsEmpty) or
-              (not PullBackSKUPerLocation_LT.IsEmpty) or
-              (not PullBackScanRequest_LT.IsEmpty)
+        if (not PullBackItemColour_LT.IsEmpty()) or
+              (not PullBackLocations_LT.IsEmpty()) or
+              (not PullBackSKUPerLocation_LT.IsEmpty()) or
+              (not PullBackScanRequest_LT.IsEmpty())
         then begin
             if ThrowError_P then
                 Error(ActionNotAllowed_Err);

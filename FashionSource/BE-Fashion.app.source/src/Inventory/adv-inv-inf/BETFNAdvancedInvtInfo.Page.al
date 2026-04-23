@@ -541,7 +541,7 @@ page 5407625 "BET FN Advanced Invt Info"
         RecordRef.GetTable(BETFNAdvancedInventoryInfo);
         for i := 1 to 40 do begin
             FieldRef := RecordRef.Field(100 + i);
-            ItemVariantCode := FieldRef.Value;
+            ItemVariantCode := FieldRef.Value();
             if ItemVariant.Get(BETFNAdvancedInventoryInfo."Item No.", ItemVariantCode) then
                 SizeCaptionGlobal[i] := '11,' + ConvertStr(BETFNAdvancedInventoryInfo."Size Run", ',', '.') + ',' + Format(i) + ',' + Format(ItemVariant."BET FN Size");
         end;

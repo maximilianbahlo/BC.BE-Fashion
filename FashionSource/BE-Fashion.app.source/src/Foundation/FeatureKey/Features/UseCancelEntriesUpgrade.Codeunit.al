@@ -110,7 +110,7 @@ codeunit 5407607 "Use Cancel Entries Upgrade"
                     BETFNSalesCancelEntry."Cancel Reason Code" := SalesLine."BET FN Cancel Reason Code";
                     BETFNSalesCancelEntry."Cancel (User)" := CopyStr(UserId(), 1, MaxStrLen(BETFNSalesCancelEntry."Cancel (User)"));
                     BETFNSalesCancelEntry."Cancel (Date)" := SalesLine."BET FN Cancel Date";
-                    BETFNSalesCancelEntry."Cancel (Time)" := Time;
+                    BETFNSalesCancelEntry."Cancel (Time)" := Time();
                     BETFNSalesCancelEntry.Insert();
 
                     SalesLine."BET FN Quantity Canceled" := SalesLine."BET FN Canceled Quantity";
@@ -146,8 +146,8 @@ codeunit 5407607 "Use Cancel Entries Upgrade"
                     BETFNSalesCancEntryAr."Quantity" := Abs(SalesLineArchive."BET FN Canceled Quantity");
                     BETFNSalesCancEntryAr."Cancel Reason Code" := SalesLineArchive."BET FN Cancel Reason Code";
                     BETFNSalesCancEntryAr."Cancel (User)" := CopyStr(UserId(), 1, MaxStrLen(BETFNSalesCancEntryAr."Cancel (User)"));
-                    BETFNSalesCancEntryAr."Cancel (Date)" := Today;
-                    BETFNSalesCancEntryAr."Cancel (Time)" := Time;
+                    BETFNSalesCancEntryAr."Cancel (Date)" := Today();
+                    BETFNSalesCancEntryAr."Cancel (Time)" := Time();
                     BETFNSalesCancEntryAr.Insert();
 
                     SalesLineArchive."BET FN Quantity Canceled" := SalesLineArchive."BET FN Canceled Quantity";
@@ -179,7 +179,7 @@ codeunit 5407607 "Use Cancel Entries Upgrade"
                     BETFNPurchaseCancelEntry."Cancel Reason Code" := PurchaseLine."BET FN Cancel Reason Code";
                     BETFNPurchaseCancelEntry."Cancel (User)" := PurchaseLine."BET FN Cancel User";
                     BETFNPurchaseCancelEntry."Cancel (Date)" := PurchaseLine."BET FN Cancel Date";
-                    BETFNPurchaseCancelEntry."Cancel (Time)" := Time;
+                    BETFNPurchaseCancelEntry."Cancel (Time)" := Time();
                     BETFNPurchaseCancelEntry.Insert();
 
                     PurchaseLine."BET FN Quantity Canceled" := PurchaseLine."BET FN Canceled Quantity";
@@ -216,8 +216,8 @@ codeunit 5407607 "Use Cancel Entries Upgrade"
                     BETFNPurchCancEntryAr."Quantity" := Abs(PurchaseLineArchive."BET FN Canceled Quantity");
                     BETFNPurchCancEntryAr."Cancel Reason Code" := PurchaseLineArchive."BET FN Cancel Reason Code";
                     BETFNPurchCancEntryAr."Cancel (User)" := PurchaseLineArchive."BET FN Cancel User";
-                    BETFNPurchCancEntryAr."Cancel (Date)" := Today;
-                    BETFNPurchCancEntryAr."Cancel (Time)" := Time;
+                    BETFNPurchCancEntryAr."Cancel (Date)" := Today();
+                    BETFNPurchCancEntryAr."Cancel (Time)" := Time();
                     BETFNPurchCancEntryAr.Insert();
 
                     PurchaseLineArchive."BET FN Quantity Canceled" := PurchaseLineArchive."BET FN Canceled Quantity";

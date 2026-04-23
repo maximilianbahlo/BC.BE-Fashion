@@ -380,9 +380,9 @@ page 5594135 "BET FN Ext. Doc. Statistic"
         RecordRef_L: RecordRef;
     begin
         Clear(ExtDocStatisticBuffer_GT);
-        if SourceDocument_PT.IsRecord then begin
+        if SourceDocument_PT.IsRecord() then begin
             RecordRef_L.GetTable(SourceDocument_PT);
-            case RecordRef_L.Number of
+            case RecordRef_L.Number() of
                 36:
                     begin
                         RecordRef_L.SetTable(SalesHeader_LT);
@@ -452,7 +452,7 @@ page 5594135 "BET FN Ext. Doc. Statistic"
         RecRef_LRR.GetTable(Rec);
         for i := Rec.FieldNo("Group 1") to Rec.FieldNo("Group 6") do begin
             FieldRef_LFR := RecRef_LRR.Field(i);
-            if Format(FieldRef_LFR.Value) <> '' then
+            if Format(FieldRef_LFR.Value()) <> '' then
                 GroupedByFieldNo_L := i
             else
                 i := Rec.FieldNo("Group 6");

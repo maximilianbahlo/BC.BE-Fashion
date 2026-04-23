@@ -85,7 +85,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
         if PurchaseLine_LT.FindSet(true) then begin
             if not HideDialog_L then begin
                 Clear(DialogMgt_LC);
-                DialogMgt_LC.OpenDialog(PurchaseLine_LT.Count, CreatePrintJobLbl);
+                DialogMgt_LC.OpenDialog(PurchaseLine_LT.Count(), CreatePrintJobLbl);
             end;
             SetLocationCode(LocationCode_L, PurchaseHeader_PT."Location Code");
             CurrencyCode_L := PurchaseHeader_PT."Currency Code";
@@ -177,7 +177,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
         if WarehouseReceiptLine_LT.FindSet(true) then begin
             if not HideDialog_L then begin
                 Clear(DialogMgt_LC);
-                DialogMgt_LC.OpenDialog(WarehouseReceiptLine_LT.Count, CreatePrintjobLbl);
+                DialogMgt_LC.OpenDialog(WarehouseReceiptLine_LT.Count(), CreatePrintjobLbl);
             end;
             SetLocationCode(LocationCode_L, WarehouseReceiptHeader_PT."Location Code");
             CurrencyCode_L := WarehouseReceiptHeader_PT."BET FN Currency Code";
@@ -278,7 +278,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
         if PostedWhseReceiptLine_LT.FindSet(true) then begin
             if not HideDialog_L then begin
                 Clear(DialogMgt_LC);
-                DialogMgt_LC.OpenDialog(PostedWhseReceiptLine_LT.Count, CreatePrintjobLbl);
+                DialogMgt_LC.OpenDialog(PostedWhseReceiptLine_LT.Count(), CreatePrintjobLbl);
             end;
             SetLocationCode(LocationCode_L, PostedWhseReceiptHeader_PT."Location Code");
             CurrencyCode_L := PostedWhseReceiptHeader_PT."BET FN Currency Code";
@@ -393,7 +393,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
         if SalesLine_LT.FindSet(true) then begin
             if not HideDialog_L then begin
                 Clear(DialogMgt_LC);
-                DialogMgt_LC.OpenDialog(SalesLine_LT.Count, CreatePrintjobLbl);
+                DialogMgt_LC.OpenDialog(SalesLine_LT.Count(), CreatePrintjobLbl);
             end;
             SetLocationCode(LocationCode_L, SalesHeader_PT."Location Code");
             CurrencyCode_L := SalesHeader_PT."Currency Code";
@@ -486,7 +486,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
         if WarehouseShipmentLine_LT.FindSet(true) then begin
             if not HideDialog_L then begin
                 Clear(DialogMgt_LC);
-                DialogMgt_LC.OpenDialog(WarehouseShipmentLine_LT.Count, CreatePrintjobLbl);
+                DialogMgt_LC.OpenDialog(WarehouseShipmentLine_LT.Count(), CreatePrintjobLbl);
             end;
             SetLocationCode(LocationCode_L, WarehouseShipmentHeader_PT."Location Code");
             CurrencyCode_L := WarehouseShipmentHeader_PT."BET FN Currency Code";
@@ -1333,7 +1333,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
         if OpenCard_P then begin
             LabelPrintJobHeader_PT.Reset();
             if LabelPrintJobHeader_PT.FindSet() then begin
-                NoOfDocuments_L := LabelPrintJobHeader_PT.Count;
+                NoOfDocuments_L := LabelPrintJobHeader_PT.Count();
                 case true of
                     NoOfDocuments_L = 1:
                         begin
@@ -1510,7 +1510,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
         Item.Get(BETFNPriceNotifBuffer."Item No.");
         Item.TestField("BET FN Label Type");
 
-        UserSetup.Get(UserId);
+        UserSetup.Get(UserId());
         UserSetup.TestField("BET FN Default Printer Name");
 
         //Use source fields from BET FN Price Notif. Entry (5079319)
@@ -1578,7 +1578,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
                 Item.Get(BETFNPriceNotifBuffer."Item No.");
                 Item.TestField("BET FN Label Type");
 
-                UserSetup.Get(UserId);
+                UserSetup.Get(UserId());
                 UserSetup.TestField("BET FN Default Printer Name");
 
                 // Use Source Fields from "BET FN Price Notif. Entry", because is not an temporary table
@@ -1636,7 +1636,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
         Item.Get(ItemVariant."Item No.");
         Item.TestField("BET FN Label Type");
 
-        UserSetup.Get(UserId);
+        UserSetup.Get(UserId());
         UserSetup.TestField("BET FN Default Printer Name");
 
         BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);

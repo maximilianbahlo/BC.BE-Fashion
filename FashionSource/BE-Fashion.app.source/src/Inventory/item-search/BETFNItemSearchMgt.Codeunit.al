@@ -551,7 +551,7 @@ codeunit 5079232 "BET FN Item Search Mgt."
             SalesCode := BETFNFashionSetup."Retail Price Group";
         end;
 
-        UserSetup.Get(UserId);
+        UserSetup.Get(UserId());
         UserSetup.TestField("BET FN Default Printer Name");
 
         BETFNMobStoremanagerSetup.Get();
@@ -569,7 +569,7 @@ codeunit 5079232 "BET FN Item Search Mgt."
         NextLineNo := 10000;
 
         BETFNItemSearch.Reset();
-        BETFNItemSearch.MarkedOnly;
+        BETFNItemSearch.MarkedOnly();
         BETFNItemSearch.FindSet();
         repeat
             ItemVariant.Reset();

@@ -33,12 +33,12 @@
 
         OnAssignPurchaseOrdersChecks(BETFNPackagePreacquHeader);
 
-        if not TempBETFNPackagePrePurchO.IsTemporary then
+        if not TempBETFNPackagePrePurchO.IsTemporary() then
             Error('');
         TempBETFNPackagePrePurchO.Reset();
         TempBETFNPackagePrePurchO.DeleteAll(false);
 
-        if not TempBETFNPackagePrePurchO2.IsTemporary then
+        if not TempBETFNPackagePrePurchO2.IsTemporary() then
             Error('');
         TempBETFNPackagePrePurchO2.Reset();
         TempBETFNPackagePrePurchO2.DeleteAll(false);
@@ -136,7 +136,7 @@
                             CreatePackagePreUnitPerSizeAndLot(BETFNPackagePreacquHeader, PurchaseLine);
                     until PurchaseLine.Next() = 0;
 
-                if (BETFNPackagePreacquHeader."Purchase Order No." = '') and (TempBETFNPackagePrePurchO2.Count = 1) then
+                if (BETFNPackagePreacquHeader."Purchase Order No." = '') and (TempBETFNPackagePrePurchO2.Count() = 1) then
                     BETFNPackagePreacquHeader."Purchase Order No." := BETFNPackagePrePurchO."Purchase Order No.";
             until TempBETFNPackagePrePurchO2.Next() = 0;
 
@@ -172,7 +172,7 @@
             ReOpen(BETFNPackagePreacquHeader)
         else begin
             // Analysieren, wie viele unterschiedliche Artikel in der Bestellung sind
-            if not TempBETFNPackagePreacquLine.IsTemporary then
+            if not TempBETFNPackagePreacquLine.IsTemporary() then
                 Error('');
             TempBETFNPackagePreacquLine.Reset();
             TempBETFNPackagePreacquLine.DeleteAll(false);
@@ -507,7 +507,7 @@
                 if not ConfirmManagement.GetResponse(QuantityPackedQst, false) then
                     exit;
 
-        if not TempPurchaseLine.IsTemporary then
+        if not TempPurchaseLine.IsTemporary() then
             Error('');
         TempPurchaseLine.Reset();
         TempPurchaseLine.DeleteAll(false);
@@ -545,7 +545,7 @@
         if BETFNPackagePreIntP.FindSet(false) then begin
             if not HideDialog then begin
                 Clear(BETFNDialogMgt);
-                BETFNDialogMgt.OpenDialog(BETFNPackagePreIntP.Count, CreateUpdateLbl);
+                BETFNDialogMgt.OpenDialog(BETFNPackagePreIntP.Count(), CreateUpdateLbl);
             end;
             repeat
                 if BETFNPackagePreIntP."No. of Packages" > 0 then

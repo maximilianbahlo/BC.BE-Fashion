@@ -16,7 +16,7 @@ codeunit 5232625 "Process Chain Cue Mgt"
         ProcessChainTeamMgt: Codeunit "Process Chain Team Mgt";
     begin
         ProcessChainCue.SetFilter("PC Overdue Date Filter", '..%1', WorkDate());
-        if not UserSetup.Get(UserId) then
+        if not UserSetup.Get(UserId()) then
             Clear(UserSetup);
         ProcessChainCue.SetFilter("PC Responsibility Filter", UserSetup."BET FN Proc Chain Resp Person");
         ProcessChainCue.SetFilter("PC Responsibility Team Filter", ProcessChainTeamMgt.GetProcessChainMainTeamForUser());

@@ -59,7 +59,7 @@ codeunit 5079399 "BET FN Currency Plan Mgt"
         OnAfterFilterPurchaseLine(PurchaseLine, BETFNCurrencyPlanHeader);
 
         if PurchaseLine.IsEmpty() then
-            Error(NoOrderLinesFoundForFilterErr, PurchaseLine.GetFilters);
+            Error(NoOrderLinesFoundForFilterErr, PurchaseLine.GetFilters());
 
         Clear(DialogMgt);
         Clear(DialogArray_L);
@@ -305,7 +305,7 @@ codeunit 5079399 "BET FN Currency Plan Mgt"
             Error(StatusIsNotOpenErr, BETFNCurrencyPlanHeader."Document No.");
         BETFNCurrencyPlanHeader.CalcFields(Amount, "Planned Amount");
         if BETFNCurrencyPlanHeader."Planned Amount" <> BETFNCurrencyPlanHeader.Amount then
-            Error(AmountIsNotIdenticalErr, BETFNCurrencyPlanHeader.TableCaption, BETFNCurrencyPlanHeader."Document No.", BETFNCurrencyPlanHeader.FieldCaption("Planned Amount"), BETFNCurrencyPlanHeader.FieldCaption(Amount));
+            Error(AmountIsNotIdenticalErr, BETFNCurrencyPlanHeader.TableCaption(), BETFNCurrencyPlanHeader."Document No.", BETFNCurrencyPlanHeader.FieldCaption("Planned Amount"), BETFNCurrencyPlanHeader.FieldCaption(Amount));
         if not ConfirmManagement.GetResponse(AcceptOrderInLetterOfCreditQst, false) then
             exit;
 
@@ -326,7 +326,7 @@ codeunit 5079399 "BET FN Currency Plan Mgt"
                     repeat
                         if PurchaseLine_LT."Document No." <> '' then
                             if PurchaseLine_LT."Document No." <> BETFNCurrencyPlanLine."Order No." then
-                                Error(DocumentNoIsNotIdenticalErr, PurchaseLine_LT.TableCaption, PurchaseLine_LT."Document No.", BETFNCurrencyPlanLine.TableCaption, BETFNCurrencyPlanLine."Order No.");
+                                Error(DocumentNoIsNotIdenticalErr, PurchaseLine_LT.TableCaption(), PurchaseLine_LT."Document No.", BETFNCurrencyPlanLine.TableCaption(), BETFNCurrencyPlanLine."Order No.");
                         PurchaseLine2_LT.Get(PurchaseLine_LT."Document Type", PurchaseLine_LT."Document No.", PurchaseLine_LT."Line No.");
                         PurchaseLine2_LT."BET FN Currency Plan Document" := BETFNCurrencyPlanLine."Document No.";
                         PurchaseLine2_LT.Modify();
@@ -435,10 +435,10 @@ codeunit 5079399 "BET FN Currency Plan Mgt"
         IncorrectProcedureCallErr: Label 'Incorrect internal procedure call', Comment = 'DEU = Falscher Funktionsaufruf.';
         DeleteLinesQst: Label 'Do you want to delete lines %1 (and their associated orders)?\Continue?', Comment = 'DEU = Wollen Sie die Zeilen %1 (und deren zugehörigen Bestellungen) löschen?\Fortfahren?';
     begin
-        if BETFNCurrencyPlanLine.GetFilters = '' then
+        if BETFNCurrencyPlanLine.GetFilters() = '' then
             Error(IncorrectProcedureCallErr);
 
-        if not ConfirmManagement.GetResponse(StrSubstNo(DeleteLinesQst, BETFNCurrencyPlanLine.Count), true) then
+        if not ConfirmManagement.GetResponse(StrSubstNo(DeleteLinesQst, BETFNCurrencyPlanLine.Count()), true) then
             exit;
 
         BETFNCurrencyPlanLine.FindSet(true);
@@ -584,7 +584,7 @@ codeunit 5079399 "BET FN Currency Plan Mgt"
     [EventSubscriber(ObjectType::Table, Database::"BET FN Currency Plan Line", OnAfterDeleteEvent, '', false, false)]
     local procedure OnAfterDeleteEvent(var Rec: Record "BET FN Currency Plan Line"; RunTrigger: Boolean)
     begin
-        if Rec.IsTemporary then
+        if Rec.IsTemporary() then
             exit;
         DeleteCurrencyLine(Rec);
     end;
@@ -592,7 +592,7 @@ codeunit 5079399 "BET FN Currency Plan Mgt"
     [EventSubscriber(ObjectType::Table, Database::"BET FN Currency Plan Header", OnBeforeDeleteEvent, '', false, false)]
     local procedure OnBeforeDeleteEventHeader(var Rec: Record "BET FN Currency Plan Header"; RunTrigger: Boolean)
     begin
-        if Rec.IsTemporary then
+        if Rec.IsTemporary() then
             exit;
         DeleteCurrencyHeader(Rec);
     end;

@@ -34,9 +34,9 @@ codeunit 5407679 "BET FN MDE Warehouse Cor Mgt"
         MDEProcess_PT."Process Type" := MDEProcess_PT."Process Type"::"Warehouse Correction";
 
         WarehouseEmployee_LT.Reset();
-        WarehouseEmployee_LT.SetRange("User ID", UserId);
+        WarehouseEmployee_LT.SetRange("User ID", UserId());
         //WarehouseEmployee_LT.SetRange(Default,true);
-        if WarehouseEmployee_LT.Count = 1 then
+        if WarehouseEmployee_LT.Count() = 1 then
             if WarehouseEmployee_LT.FindFirst() then
                 MDEProcess_PT."Location Code" := WarehouseEmployee_LT."Location Code";
         FashionSetup_LT.Get();
@@ -60,7 +60,7 @@ codeunit 5407679 "BET FN MDE Warehouse Cor Mgt"
         MDEProcess_PT.TestField("Item No.", '');
         MDEProcess_PT.TestField("Bin Code", '');
         WarehouseEmployee_LT.Reset();
-        WarehouseEmployee_LT.SetRange("User ID", UserId);
+        WarehouseEmployee_LT.SetRange("User ID", UserId());
         if WarehouseEmployee_LT.FindSet() then
             repeat
                 if LocationFilter_L = '' then
@@ -69,14 +69,14 @@ codeunit 5407679 "BET FN MDE Warehouse Cor Mgt"
                     LocationFilter_L += '|' + WarehouseEmployee_LT."Location Code";
             until WarehouseEmployee_LT.Next() = 0
         else begin
-            Message(NoWhseEmplMsg, UserId);
+            Message(NoWhseEmplMsg, UserId());
             exit(false);
         end;
 
         Location_LT.Reset();
         Location_LT.SetFilter(Code, LocationFilter_L);
         if Location_LT.IsEmpty() then begin
-            Message(NoLocationsMsg, UserId);
+            Message(NoLocationsMsg, UserId());
             exit(false);
         end;
         if Page.RunModal(Page::"Location List", Location_LT) = Action::LookupOK then begin
@@ -183,8 +183,8 @@ codeunit 5407679 "BET FN MDE Warehouse Cor Mgt"
             exit(false);
         end;
 
-        if not WarehouseEmployee_LT.Get(UserId, CopyStr(Value_P, 1, MaxStrLen(WarehouseEmployee_LT."Location Code"))) then begin
-            ErrorMessage_P := StrSubstNo(LocNotConfiguredTxt, Value_P, WarehouseEmployee_LT.TableCaption, UserId);
+        if not WarehouseEmployee_LT.Get(UserId(), CopyStr(Value_P, 1, MaxStrLen(WarehouseEmployee_LT."Location Code"))) then begin
+            ErrorMessage_P := StrSubstNo(LocNotConfiguredTxt, Value_P, WarehouseEmployee_LT.TableCaption(), UserId());
             exit(false);
         end;
 

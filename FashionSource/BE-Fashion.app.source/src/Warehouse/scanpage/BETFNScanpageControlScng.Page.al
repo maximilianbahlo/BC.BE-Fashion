@@ -189,7 +189,7 @@ page 5407509 "BET FN Scanpage Control Scng"
                             if WarehouseShipmentHeader."No." <> '' then begin
                                 PackageHeader.SetCurrentKey("Shipment No.");
                                 PackageHeader.SetRange("Shipment No.", WarehouseShipmentHeader."No.");
-                                if not PackageHeader.IsEmpty then begin
+                                if not PackageHeader.IsEmpty() then begin
                                     PackageListPage.SetTableView(PackageHeader);
                                     PackageListPage.Editable(false);
                                     PackageListPage.Run();
@@ -1399,7 +1399,7 @@ page 5407509 "BET FN Scanpage Control Scng"
                         if (this.ShippingUnit_GT.Code = ShippingUnit_LT.Code) and (ShippingUnit_LT.Code <> '') and (this.PackageHeader."No." <> '') then begin
                             PackageLine_LT.Reset();
                             PackageLine_LT.SetRange("Document No.", this.PackageHeader."No.");
-                            CreatePackage_L := not PackageLine_LT.IsEmpty; // do not create repeatedly new empty packages if the same shipping unit code is scanned over and over
+                            CreatePackage_L := not PackageLine_LT.IsEmpty(); // do not create repeatedly new empty packages if the same shipping unit code is scanned over and over
                         end else
                             CreatePackage_L := true;
 
@@ -2144,7 +2144,7 @@ page 5407509 "BET FN Scanpage Control Scng"
         ShippingStation: Record "BET FN Shipping Station";
     begin
         ShippingStation.Reset();
-        ShippingStation.SetRange("User ID", UserId);
+        ShippingStation.SetRange("User ID", UserId());
         if ShippingStation.FindFirst() then begin
             ShippingStation."User ID" := '';
             ShippingStation."Login Date" := 0D;

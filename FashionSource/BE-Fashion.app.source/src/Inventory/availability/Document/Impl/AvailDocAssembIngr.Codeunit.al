@@ -199,7 +199,7 @@ codeunit 5232658 "Avail Doc Assemb Ingr" implements "I Availability Document Cal
         AssemblyLine.SetRange("Document Type", AssemblyLine."Document Type"::Order);
         AssemblyLine.SetRange("Document No.", AvailabilityDocumentAssigned."Document No.");
 
-        if CompanyName <> AvailabilityDocumentAssigned."Company Name" then
+        if CompanyName() <> AvailabilityDocumentAssigned."Company Name" then
             Hyperlink(GetUrl(ClientType::Current, AvailabilityDocumentAssigned."Company Name", ObjectType::Page, Page::"Assembly Lines", AssemblyLine))
         else
             Page.Run(Page::"Assembly Lines", AssemblyLine);

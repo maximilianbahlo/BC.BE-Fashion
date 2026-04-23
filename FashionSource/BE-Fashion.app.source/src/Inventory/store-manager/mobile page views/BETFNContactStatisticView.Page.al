@@ -148,12 +148,12 @@ page 5407567 "BET FN Contact Statistic View"
             Database::"Item Category":
                 begin
                     PageCaptionG := Text002Lbl;
-                    SourceCaption := ItemCategory.TableCaption;
+                    SourceCaption := ItemCategory.TableCaption();
                 end;
             Database::Location:
                 begin
                     PageCaptionG := Text003Lbl;
-                    SourceCaption := Location.TableCaption;
+                    SourceCaption := Location.TableCaption();
                 end;
             // Database::"POS Receipt":
             //     begin

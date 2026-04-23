@@ -66,7 +66,7 @@
 
         RecordRef.GetTable(RecordVariant);
 
-        if RecordRef.Number <> Database::"BET FN IN INVRPT Header" then
+        if RecordRef.Number() <> Database::"BET FN IN INVRPT Header" then
             Error(RecordVariantIsNotINVRPTHeaderErr);
 
         RecordRef.SetTable(BETFNININVRPTHeader);

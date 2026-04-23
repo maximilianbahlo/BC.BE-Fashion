@@ -144,7 +144,7 @@ codeunit 5232669 "Avail Doc Whse Shpt" implements "I Availability Document Calcu
         WarehouseShipmentHeader.ChangeCompany(AvailabilityDocumentAssigned."Company Name");
         WarehouseShipmentHeader.Get(AvailabilityDocumentAssigned."Document No.");
 
-        if CompanyName <> AvailabilityDocumentAssigned."Company Name" then
+        if CompanyName() <> AvailabilityDocumentAssigned."Company Name" then
             Hyperlink(GetUrl(ClientType::Current, AvailabilityDocumentAssigned."Company Name", ObjectType::Page, PageID, WarehouseShipmentHeader))
         else
             Page.Run(PageID, WarehouseShipmentHeader);

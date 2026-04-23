@@ -100,7 +100,7 @@ table 5079436 "Process Chain Task"
         ProcessChainTemplLn.Reset();
         ProcessChainTemplLn.SetCurrentKey("Task Code");
         ProcessChainTemplLn.SetRange("Task Code", ProcessChainTask.Code);
-        if not ProcessChainTemplLn.IsEmpty then
+        if not ProcessChainTemplLn.IsEmpty() then
             Error(DeleteMsgErr);
 
     end;

@@ -28,7 +28,7 @@ codeunit 5079273 "BET FN ControlLines Mgt"
         tabledata "Sales Shipment Header" = R;
     procedure DrillDownControLines(var RecordRef: RecordRef; ControlLine: Record "BET FN Control Line")
     begin
-        case RecordRef.RecordId.TableNo of
+        case RecordRef.RecordId().TableNo() of
             Database::"IC Inbox Transaction":
                 CreateURL(ControlLine.Company, ObjectType::Page, Page::"IC Inbox Transactions", RecordRef);
 
@@ -90,7 +90,7 @@ codeunit 5079273 "BET FN ControlLines Mgt"
         URL_L: Text;
     begin
 
-        case RecRef_PTR.RecordId.TableNo of
+        case RecRef_PTR.RecordId().TableNo() of
             Database::"Job Queue Entry":
                 begin
                     JobQueueEntry_LT.Reset();
@@ -98,9 +98,9 @@ codeunit 5079273 "BET FN ControlLines Mgt"
                     if Company_P <> CompanyName() then begin
                         JobQueueEntry_LT.ChangeCompany(Company_P);
                         if JobQueueEntry_LT.FindFirst() then
-                            URL_L := GetUrl(CurrentClientType, Company_P, ObjectType, ObjectID_P, JobQueueEntry_LT)
+                            URL_L := GetUrl(CurrentClientType(), Company_P, ObjectType, ObjectID_P, JobQueueEntry_LT)
                         else
-                            URL_L := GetUrl(CurrentClientType, Company_P, ObjectType, ObjectID_P);
+                            URL_L := GetUrl(CurrentClientType(), Company_P, ObjectType, ObjectID_P);
                         RunURL(URL_L);
                     end
                     else
@@ -114,9 +114,9 @@ codeunit 5079273 "BET FN ControlLines Mgt"
                     if Company_P <> CompanyName() then
                         INPRICATHeader_LT.ChangeCompany(Company_P);
                     if INPRICATHeader_LT.FindFirst() then
-                        URL_L := GetUrl(CurrentClientType, Company_P, ObjectType, ObjectID_P, INPRICATHeader_LT)
+                        URL_L := GetUrl(CurrentClientType(), Company_P, ObjectType, ObjectID_P, INPRICATHeader_LT)
                     else
-                        URL_L := GetUrl(CurrentClientType, Company_P, ObjectType, ObjectID_P);
+                        URL_L := GetUrl(CurrentClientType(), Company_P, ObjectType, ObjectID_P);
                     if Company_P <> CompanyName() then
                         RunURL(URL_L)
                     else
@@ -130,9 +130,9 @@ codeunit 5079273 "BET FN ControlLines Mgt"
                     if Company_P <> CompanyName() then
                         INORDRSPHeader_LT.ChangeCompany(Company_P);
                     if INORDRSPHeader_LT.FindFirst() then
-                        URL_L := GetUrl(CurrentClientType, Company_P, ObjectType, ObjectID_P, INORDRSPHeader_LT)
+                        URL_L := GetUrl(CurrentClientType(), Company_P, ObjectType, ObjectID_P, INORDRSPHeader_LT)
                     else
-                        URL_L := GetUrl(CurrentClientType, Company_P, ObjectType, ObjectID_P);
+                        URL_L := GetUrl(CurrentClientType(), Company_P, ObjectType, ObjectID_P);
                     if Company_P <> CompanyName() then
                         RunURL(URL_L)
                     else
@@ -146,9 +146,9 @@ codeunit 5079273 "BET FN ControlLines Mgt"
                     if Company_P <> CompanyName() then
                         INDESADVHeader_LT.ChangeCompany(Company_P);
                     if INDESADVHeader_LT.FindFirst() then
-                        URL_L := GetUrl(CurrentClientType, Company_P, ObjectType, ObjectID_P, INDESADVHeader_LT)
+                        URL_L := GetUrl(CurrentClientType(), Company_P, ObjectType, ObjectID_P, INDESADVHeader_LT)
                     else
-                        URL_L := GetUrl(CurrentClientType, Company_P, ObjectType, ObjectID_P);
+                        URL_L := GetUrl(CurrentClientType(), Company_P, ObjectType, ObjectID_P);
                     if Company_P <> CompanyName() then
                         RunURL(URL_L)
                     else
@@ -162,9 +162,9 @@ codeunit 5079273 "BET FN ControlLines Mgt"
                     if Company_P <> CompanyName() then
                         ININVOICHeader_LT.ChangeCompany(Company_P);
                     if ININVOICHeader_LT.FindFirst() then
-                        URL_L := GetUrl(CurrentClientType, Company_P, ObjectType, ObjectID_P, ININVOICHeader_LT)
+                        URL_L := GetUrl(CurrentClientType(), Company_P, ObjectType, ObjectID_P, ININVOICHeader_LT)
                     else
-                        URL_L := GetUrl(CurrentClientType, Company_P, ObjectType, ObjectID_P);
+                        URL_L := GetUrl(CurrentClientType(), Company_P, ObjectType, ObjectID_P);
                     if Company_P <> CompanyName() then
                         RunURL(URL_L)
                     else
@@ -178,9 +178,9 @@ codeunit 5079273 "BET FN ControlLines Mgt"
                     if Company_P <> CompanyName() then
                         INSLSRPTHeader_LT.ChangeCompany(Company_P);
                     if INSLSRPTHeader_LT.FindFirst() then
-                        URL_L := GetUrl(CurrentClientType, Company_P, ObjectType, ObjectID_P, INSLSRPTHeader_LT)
+                        URL_L := GetUrl(CurrentClientType(), Company_P, ObjectType, ObjectID_P, INSLSRPTHeader_LT)
                     else
-                        URL_L := GetUrl(CurrentClientType, Company_P, ObjectType, ObjectID_P);
+                        URL_L := GetUrl(CurrentClientType(), Company_P, ObjectType, ObjectID_P);
                     if Company_P <> CompanyName() then
                         RunURL(URL_L)
                     else
@@ -194,9 +194,9 @@ codeunit 5079273 "BET FN ControlLines Mgt"
                     if Company_P <> CompanyName() then
                         ININVRPTHeader_LT.ChangeCompany(Company_P);
                     if ININVRPTHeader_LT.FindFirst() then
-                        URL_L := GetUrl(CurrentClientType, Company_P, ObjectType, ObjectID_P, ININVRPTHeader_LT)
+                        URL_L := GetUrl(CurrentClientType(), Company_P, ObjectType, ObjectID_P, ININVRPTHeader_LT)
                     else
-                        URL_L := GetUrl(CurrentClientType, Company_P, ObjectType, ObjectID_P);
+                        URL_L := GetUrl(CurrentClientType(), Company_P, ObjectType, ObjectID_P);
                     if Company_P <> CompanyName() then
                         RunURL(URL_L)
                     else
@@ -210,9 +210,9 @@ codeunit 5079273 "BET FN ControlLines Mgt"
                     if Company_P <> CompanyName() then
                         EDIExportHandler_LT.ChangeCompany(Company_P);
                     if EDIExportHandler_LT.FindFirst() then
-                        URL_L := GetUrl(CurrentClientType, Company_P, ObjectType, ObjectID_P, EDIExportHandler_LT)
+                        URL_L := GetUrl(CurrentClientType(), Company_P, ObjectType, ObjectID_P, EDIExportHandler_LT)
                     else
-                        URL_L := GetUrl(CurrentClientType, Company_P, ObjectType, ObjectID_P);
+                        URL_L := GetUrl(CurrentClientType(), Company_P, ObjectType, ObjectID_P);
                     if Company_P <> CompanyName() then
                         RunURL(URL_L)
                     else
@@ -226,9 +226,9 @@ codeunit 5079273 "BET FN ControlLines Mgt"
                     if Company_P <> CompanyName() then
                         ICInboxTransaction_LT.ChangeCompany(Company_P);
                     if ICInboxTransaction_LT.FindFirst() then
-                        URL_L := GetUrl(CurrentClientType, Company_P, ObjectType, ObjectID_P, ICInboxTransaction_LT)
+                        URL_L := GetUrl(CurrentClientType(), Company_P, ObjectType, ObjectID_P, ICInboxTransaction_LT)
                     else
-                        URL_L := GetUrl(CurrentClientType, Company_P, ObjectType, ObjectID_P);
+                        URL_L := GetUrl(CurrentClientType(), Company_P, ObjectType, ObjectID_P);
                     if Company_P <> CompanyName() then
                         RunURL(URL_L)
                     else
@@ -242,9 +242,9 @@ codeunit 5079273 "BET FN ControlLines Mgt"
                     if Company_P <> CompanyName() then
                         HandledICInboxTrans_LT.ChangeCompany(Company_P);
                     if HandledICInboxTrans_LT.FindFirst() then
-                        URL_L := GetUrl(CurrentClientType, Company_P, ObjectType, ObjectID_P, HandledICInboxTrans_LT)
+                        URL_L := GetUrl(CurrentClientType(), Company_P, ObjectType, ObjectID_P, HandledICInboxTrans_LT)
                     else
-                        URL_L := GetUrl(CurrentClientType, Company_P, ObjectType, ObjectID_P);
+                        URL_L := GetUrl(CurrentClientType(), Company_P, ObjectType, ObjectID_P);
                     if Company_P <> CompanyName() then
                         RunURL(URL_L)
                     else
@@ -258,9 +258,9 @@ codeunit 5079273 "BET FN ControlLines Mgt"
                     if Company_P <> CompanyName() then
                         SalesShipmentHeader_LT.ChangeCompany(Company_P);
                     if SalesShipmentHeader_LT.FindFirst() then
-                        URL_L := GetUrl(CurrentClientType, Company_P, ObjectType, ObjectID_P, SalesShipmentHeader_LT)
+                        URL_L := GetUrl(CurrentClientType(), Company_P, ObjectType, ObjectID_P, SalesShipmentHeader_LT)
                     else
-                        URL_L := GetUrl(CurrentClientType, Company_P, ObjectType, ObjectID_P);
+                        URL_L := GetUrl(CurrentClientType(), Company_P, ObjectType, ObjectID_P);
                     if Company_P <> CompanyName() then
                         RunURL(URL_L)
                     else
@@ -274,9 +274,9 @@ codeunit 5079273 "BET FN ControlLines Mgt"
                     if Company_P <> CompanyName() then
                         PurchRcptHeader_LT.ChangeCompany(Company_P);
                     if PurchRcptHeader_LT.FindFirst() then
-                        URL_L := GetUrl(CurrentClientType, Company_P, ObjectType, ObjectID_P, PurchRcptHeader_LT)
+                        URL_L := GetUrl(CurrentClientType(), Company_P, ObjectType, ObjectID_P, PurchRcptHeader_LT)
                     else
-                        URL_L := GetUrl(CurrentClientType, Company_P, ObjectType, ObjectID_P);
+                        URL_L := GetUrl(CurrentClientType(), Company_P, ObjectType, ObjectID_P);
                     if Company_P <> CompanyName() then
                         RunURL(URL_L)
                     else
@@ -290,9 +290,9 @@ codeunit 5079273 "BET FN ControlLines Mgt"
                     if Company_P <> CompanyName() then
                         GeneralLedgerSetup_LT.ChangeCompany(Company_P);
                     if GeneralLedgerSetup_LT.FindFirst() then
-                        URL_L := GetUrl(CurrentClientType, Company_P, ObjectType, ObjectID_P, GeneralLedgerSetup_LT)
+                        URL_L := GetUrl(CurrentClientType(), Company_P, ObjectType, ObjectID_P, GeneralLedgerSetup_LT)
                     else
-                        URL_L := GetUrl(CurrentClientType, Company_P, ObjectType, ObjectID_P);
+                        URL_L := GetUrl(CurrentClientType(), Company_P, ObjectType, ObjectID_P);
                     if Company_P <> CompanyName() then
                         RunURL(URL_L)
                     else
@@ -306,9 +306,9 @@ codeunit 5079273 "BET FN ControlLines Mgt"
                     if Company_P <> CompanyName() then
                         InventoryPeriod_LT.ChangeCompany(Company_P);
                     if InventoryPeriod_LT.FindFirst() then
-                        URL_L := GetUrl(CurrentClientType, Company_P, ObjectType, ObjectID_P, InventoryPeriod_LT)
+                        URL_L := GetUrl(CurrentClientType(), Company_P, ObjectType, ObjectID_P, InventoryPeriod_LT)
                     else
-                        URL_L := GetUrl(CurrentClientType, Company_P, ObjectType, ObjectID_P);
+                        URL_L := GetUrl(CurrentClientType(), Company_P, ObjectType, ObjectID_P);
                     if Company_P <> CompanyName() then
                         RunURL(URL_L)
                     else
@@ -316,7 +316,7 @@ codeunit 5079273 "BET FN ControlLines Mgt"
                 end;
 
             else begin
-                URL_L := GetUrl(CurrentClientType, Company_P, ObjectType, ObjectID_P);
+                URL_L := GetUrl(CurrentClientType(), Company_P, ObjectType, ObjectID_P);
                 if Company_P <> CompanyName() then
                     RunURL(URL_L)
                 else

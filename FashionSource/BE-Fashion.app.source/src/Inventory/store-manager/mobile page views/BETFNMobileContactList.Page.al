@@ -263,7 +263,7 @@ page 5407563 "BET FN Mobile Contact List"
                     var
                         CRMIntegrationManagement: Codeunit "CRM Integration Management";
                     begin
-                        CRMIntegrationManagement.ShowCRMEntityFromRecordID(Rec.RecordId);
+                        CRMIntegrationManagement.ShowCRMEntityFromRecordID(Rec.RecordId());
                     end;
                 }
                 action(CRMSynchronizeNow)
@@ -284,8 +284,8 @@ page 5407563 "BET FN Mobile Contact List"
                         CurrPage.SetSelectionFilter(Contact);
                         Contact.Next();
 
-                        if Contact.Count = 1 then
-                            CRMIntegrationManagement.UpdateOneNow(Contact.RecordId)
+                        if Contact.Count() = 1 then
+                            CRMIntegrationManagement.UpdateOneNow(Contact.RecordId())
                         else begin
                             ContactRecordRef.GetTable(Contact);
                             CRMIntegrationManagement.UpdateMultipleNow(ContactRecordRef);
@@ -310,7 +310,7 @@ page 5407563 "BET FN Mobile Contact List"
                         var
                             CRMIntegrationManagement: Codeunit "CRM Integration Management";
                         begin
-                            CRMIntegrationManagement.DefineCoupling(Rec.RecordId);
+                            CRMIntegrationManagement.DefineCoupling(Rec.RecordId());
                         end;
                     }
                     action(MatchBasedCoupling)
@@ -399,7 +399,7 @@ page 5407563 "BET FN Mobile Contact List"
                     var
                         CRMIntegrationManagement: Codeunit "CRM Integration Management";
                     begin
-                        CRMIntegrationManagement.ShowLog(Rec.RecordId);
+                        CRMIntegrationManagement.ShowLog(Rec.RecordId());
                     end;
                 }
             }
@@ -1039,7 +1039,7 @@ page 5407563 "BET FN Mobile Contact List"
     begin
         EnableFields();
         if CRMIntegrationEnabled or CDSIntegrationEnabled then
-            CRMIsCoupledToRecord := CRMCouplingManagement.IsRecordCoupledToCRM(Rec.RecordId);
+            CRMIsCoupledToRecord := CRMCouplingManagement.IsRecordCoupledToCRM(Rec.RecordId());
         SetEnabledRelatedActions();
 
         CurrPage.SetSelectionFilter(Contact);

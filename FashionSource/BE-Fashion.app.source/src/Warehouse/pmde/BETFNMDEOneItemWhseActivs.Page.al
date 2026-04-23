@@ -128,7 +128,7 @@ page 5407708 "BET FN MDE One Item WhseActivs"
                     trigger OnAction()
                     begin
                         if not MDEGeneralMgt_GC.SKUInformationShowBinsFromItemVariant(TempMDEProcess_GTT."Next Item No For Pick", TempMDEProcess_GTT."Next Variant For Pick") then
-                            MDEGeneralMgt_GC.ShowErrorText(GetLastErrorText);
+                            MDEGeneralMgt_GC.ShowErrorText(GetLastErrorText());
                     end;
                 }
                 action(Picture)

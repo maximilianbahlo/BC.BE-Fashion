@@ -48,7 +48,7 @@ table 5232575 "BET FN Comp. Prov. Item Sel."
                 ItemVariant.Reset();
                 ItemVariant.SetRange("Item No.", Rec."New Item No.");
                 ItemVariant.SetRange("BET FN Colour", Rec."Old Colour Code");
-                if ItemVariant.Count = 1 then begin
+                if ItemVariant.Count() = 1 then begin
                     ItemVariant.FindFirst();
                     Rec."New Variant Code" := ItemVariant.Code;
                     Rec."New Colour Code" := ItemVariant."BET FN Colour";

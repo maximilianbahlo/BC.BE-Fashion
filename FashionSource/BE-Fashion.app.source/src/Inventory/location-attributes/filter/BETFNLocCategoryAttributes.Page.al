@@ -282,7 +282,7 @@
     local procedure IsRecentlyAddedCategoryAttribute(AttributeID: Integer): Boolean
     begin
         TempRecentlyLocationAttributeValueMapping.SetRange("Location Attribute ID", AttributeID);
-        exit(not TempRecentlyLocationAttributeValueMapping.IsEmpty)
+        exit(not TempRecentlyLocationAttributeValueMapping.IsEmpty())
     end;
 
     local procedure UpdateRecentlyLocationAttributeValueMapping(var TempLocationAttributeValueToInsert: Record "BET FN Loc Attr Value" temporary)

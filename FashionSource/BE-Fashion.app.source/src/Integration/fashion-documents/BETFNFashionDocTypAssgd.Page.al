@@ -103,13 +103,13 @@ page 5232723 "BET FN Fashion Doc Typ Assgd"
 
     trigger OnAfterGetRecord()
     begin
-        PageEdit := CurrPage.Editable;
+        PageEdit := CurrPage.Editable();
 
     end;
 
     trigger OnOpenPage()
     begin
-        PageEdit := CurrPage.Editable;
+        PageEdit := CurrPage.Editable();
     end;
 
     var

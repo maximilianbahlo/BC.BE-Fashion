@@ -50,7 +50,7 @@ codeunit 5594080 "BET FN Inventory Val. Mgt."
         InvValuationLine_LT.SetRange("Document No.", InvValuation_PT."No.");
         if InvValuationLine_LT.FindSet(true) then begin
             Clear(DialogMgt_LC);
-            DialogMgt_LC.OpenDialog(InvValuationLine_LT.Count, CalculateDepreciation_Lbl);
+            DialogMgt_LC.OpenDialog(InvValuationLine_LT.Count(), CalculateDepreciation_Lbl);
 
             repeat
                 PreCheckLine(InvValuationLine_LT);

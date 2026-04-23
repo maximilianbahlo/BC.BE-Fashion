@@ -1546,7 +1546,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
                 PurchaseLine.FieldError(Quantity, Text002Lbl);
         ItemLedgEntry.Get(PurchaseLine."Appl.-to Item Entry");
         ItemLedgEntry.TestField(Positive, true);
-        ItemLedgEntry.CheckTrackingDoesNotExist(PurchaseLine.RecordId, PurchaseLine.FieldCaption("Appl.-to Item Entry"));
+        ItemLedgEntry.CheckTrackingDoesNotExist(PurchaseLine.RecordId(), PurchaseLine.FieldCaption("Appl.-to Item Entry"));
 
         ItemLedgEntry.TestField("Item No.", PurchaseLine."No.");
         ItemLedgEntry.TestField("Variant Code", PurchaseLine."Variant Code");

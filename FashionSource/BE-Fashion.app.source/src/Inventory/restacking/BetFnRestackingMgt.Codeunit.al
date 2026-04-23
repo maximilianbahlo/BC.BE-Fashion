@@ -65,7 +65,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
         PullBackGetItem_LR.RunModal();
         if not PullBackGetItem_LR.GetItemFilter(Item_LT) then
             Error(CanceledByUser_Err);
-        if Item_LT.GetFilters = '' then
+        if Item_LT.GetFilters() = '' then
             Error(InsertFilter_Err);
 
         AllowItemsWithNOS_L := PullBackGetItem_LR.AllowItemsWithNOS();
@@ -131,7 +131,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
 
         RestackingHeader_PT.Get(RestackingHeader_PT."No.");
         SetStatus(RestackingHeader_PT);
-        RestackingHeader_PT."Item Colour Filtertext" := CopyStr(Item_LT.GetFilters, 1, MaxStrLen(RestackingHeader_PT."Item Colour Filtertext"));
+        RestackingHeader_PT."Item Colour Filtertext" := CopyStr(Item_LT.GetFilters(), 1, MaxStrLen(RestackingHeader_PT."Item Colour Filtertext"));
         RestackingHeader_PT.Modify();
 
     end;
@@ -186,7 +186,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
             FromLocation_LT.DeleteAll(true);
         end;
 
-        if (Location_LT.GetFilters = '') and (LocationGroupFilter_L = '') then
+        if (Location_LT.GetFilters() = '') and (LocationGroupFilter_L = '') then
             Error(InsertLocationFilter_Err);
 
         if LocationGroupFilter_L <> '' then begin
@@ -198,7 +198,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
             Location_LT.SetRange("BET FN Shop");
 
         Location_LT.FindSet();
-        Dialog_LC.OpenDialog(Location_LT.Count, GetFromLocations_Lbl);
+        Dialog_LC.OpenDialog(Location_LT.Count(), GetFromLocations_Lbl);
         repeat
             FromLocation_LT.Init();
             FromLocation_LT."Document No." := RestackingHeader_PT."No.";
@@ -210,7 +210,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
 
         RestackingHeader_PT.Get(RestackingHeader_PT."No.");
         SetStatus(RestackingHeader_PT);
-        RestackingHeader_PT."From-Location Filtertext" := CopyStr(Location_LT.GetFilters, 1, MaxStrLen(RestackingHeader_PT."From-Location Filtertext"));
+        RestackingHeader_PT."From-Location Filtertext" := CopyStr(Location_LT.GetFilters(), 1, MaxStrLen(RestackingHeader_PT."From-Location Filtertext"));
         RestackingHeader_PT."From-Locationgroup Filter" := CopyStr(LocationGroupFilter_L, 1, MaxStrLen(RestackingHeader_PT."From-Locationgroup Filter"));
         RestackingHeader_PT.Modify();
 
@@ -266,7 +266,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
             RestackingLocation_LT.DeleteAll(true);
         end;
 
-        if (Location_LT.GetFilters = '') and (LocationGroupFilter_L = '') then
+        if (Location_LT.GetFilters() = '') and (LocationGroupFilter_L = '') then
             Error(InsertLocationFilter_Err);
 
         if LocationGroupFilter_L <> '' then begin
@@ -290,7 +290,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
 
         RestackingHeader_PT.Get(RestackingHeader_PT."No.");
         SetStatus(RestackingHeader_PT);
-        RestackingHeader_PT."To-Location Filtertext" := CopyStr(Location_LT.GetFilters, 1, MaxStrLen(RestackingHeader_PT."From-Location Filtertext"));
+        RestackingHeader_PT."To-Location Filtertext" := CopyStr(Location_LT.GetFilters(), 1, MaxStrLen(RestackingHeader_PT."From-Location Filtertext"));
         RestackingHeader_PT."To-Locationgroup Filter" := CopyStr(LocationGroupFilter_L, 1, MaxStrLen(RestackingHeader_PT."To-Locationgroup Filter"));
         RestackingHeader_PT.Modify();
 
@@ -1456,7 +1456,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
 
         RestackingScanRequest_LT.SetRange("Document No.", RestackingInboundQuantity_PT."Document No.");
         if not RestackingScanRequest_LT.IsEmpty() then
-            Error(ChangeNotAllowed_Err, RestackingInboundQuantity_PT.TableCaption(), RestackingInboundQuantity_PT.GetPosition(), RestackingScanRequest_LT.TableCaption);
+            Error(ChangeNotAllowed_Err, RestackingInboundQuantity_PT.TableCaption(), RestackingInboundQuantity_PT.GetPosition(), RestackingScanRequest_LT.TableCaption());
 
         RestackingInboundQuantity_LT.Reset();
         RestackingInboundQuantity_LT.SetRange("Document No.", RestackingInboundQuantity_PT."Document No.");
@@ -1550,7 +1550,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
         RestackingScanRequest_LT.SetRange("Document No.", RestackingInboundQuantity_PT."Document No.");
 
         if not RestackingScanRequest_LT.IsEmpty() then
-            Error(ChangeNotAllowed_Err, RestackingInboundQuantity_PT.TableCaption(), RestackingInboundQuantity_PT.GetPosition(), RestackingScanRequest_LT.TableCaption);
+            Error(ChangeNotAllowed_Err, RestackingInboundQuantity_PT.TableCaption(), RestackingInboundQuantity_PT.GetPosition(), RestackingScanRequest_LT.TableCaption());
 
         RestackingInboundQuantity_LT.Reset();
         RestackingInboundQuantity_LT.SetRange("Document No.", RestackingInboundQuantity_PT."Document No.");

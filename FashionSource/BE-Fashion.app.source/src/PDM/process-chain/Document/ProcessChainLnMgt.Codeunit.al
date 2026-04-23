@@ -441,7 +441,7 @@ codeunit 5138657 "Process Chain Ln Mgt"
 
         ProcessChainLn.Reset();
         ProcessChainLn.SetRange("Document No.", ProcessChainDocumentNo);
-        if ProcessChainLn.IsEmpty then
+        if ProcessChainLn.IsEmpty() then
             exit;
         if ConfirmIfLinesExist then
             if not ConfirmManagement.GetResponseOrDefault(ConfirmLbl, true) then

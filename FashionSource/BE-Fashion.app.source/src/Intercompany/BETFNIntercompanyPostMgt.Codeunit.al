@@ -943,7 +943,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                     BETFNSalesCancelEntry.SetRange("Document Type", SalesLine."Document Type");
                     BETFNSalesCancelEntry.SetRange("Document No.", SalesLine."Document No.");
                     BETFNSalesCancelEntry.SetRange("Document Line No.", SalesLine."Line No.");
-                    if not BETFNSalesCancelEntry.IsEmpty then
+                    if not BETFNSalesCancelEntry.IsEmpty() then
                         BETFNSalesCancelEntry.DeleteAll();
 
                     repeat
@@ -2494,7 +2494,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                     BETFNPurchaseCancelEntry.SetRange("Document Type", PurchaseLine."Document Type");
                     BETFNPurchaseCancelEntry.SetRange("Document No.", PurchaseLine."Document No.");
                     BETFNPurchaseCancelEntry.SetRange("Document Line No.", PurchaseLine."Line No.");
-                    if not BETFNPurchaseCancelEntry.IsEmpty then
+                    if not BETFNPurchaseCancelEntry.IsEmpty() then
                         BETFNPurchaseCancelEntry.DeleteAll();
 
                     repeat

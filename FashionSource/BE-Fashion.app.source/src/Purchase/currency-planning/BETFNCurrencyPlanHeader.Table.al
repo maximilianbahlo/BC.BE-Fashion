@@ -153,12 +153,12 @@ table 5079380 "BET FN Currency Plan Header"
     begin
         BETFNCurrencyPlanLine.Reset();
         BETFNCurrencyPlanLine.SetRange("Document No.", "Document No.");
-        if not BETFNCurrencyPlanLine.IsEmpty then
+        if not BETFNCurrencyPlanLine.IsEmpty() then
             BETFNCurrencyPlanLine.DeleteAll();
 
         BETFNCurrPlanPurchWithdrEnt.Reset();
         BETFNCurrPlanPurchWithdrEnt.SetRange("Currency Plan No.", "Document No.");
-        if not BETFNCurrPlanPurchWithdrEnt.IsEmpty then
+        if not BETFNCurrPlanPurchWithdrEnt.IsEmpty() then
             BETFNCurrPlanPurchWithdrEnt.DeleteAll();
     end;
 
@@ -170,7 +170,7 @@ table 5079380 "BET FN Currency Plan Header"
     begin
         BETFNFashionSetup.Get();
         if BETFNFashionSetup."Letter of Credits" = '' then
-            Error(LetterOfCreditsCodeIsEmptyErr, BETFNFashionSetup.FieldCaption("Letter of Credits"), BETFNFashionSetup.TableCaption);
+            Error(LetterOfCreditsCodeIsEmptyErr, BETFNFashionSetup.FieldCaption("Letter of Credits"), BETFNFashionSetup.TableCaption());
         if "Document No." = '' then
             "Document No." := NoSeriesManagement.GetNextNo(BETFNFashionSetup."Letter of Credits", WorkDate(), true);
         if Season = '' then;
@@ -198,7 +198,7 @@ table 5079380 "BET FN Currency Plan Header"
     begin
         BETFNFashionSetup.Get();
         if BETFNFashionSetup."Letter of Credits" = '' then
-            Error(LetterOfCreditsCodeIsEmptyErr, BETFNFashionSetup.FieldCaption("Letter of Credits"), BETFNFashionSetup.TableCaption);
+            Error(LetterOfCreditsCodeIsEmptyErr, BETFNFashionSetup.FieldCaption("Letter of Credits"), BETFNFashionSetup.TableCaption());
         if NoSeriesManagement.LookupRelatedNoSeries(BETFNFashionSetup."Letter of Credits", BETFNCurrencyPlanHeader."No. Series", "No. Series") then begin
             NoSeriesManagement.GetNextNo("Document No.");
             exit(true);

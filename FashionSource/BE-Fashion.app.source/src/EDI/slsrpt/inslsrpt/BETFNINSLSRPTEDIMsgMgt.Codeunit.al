@@ -66,7 +66,7 @@
 
         RecordRef.GetTable(RecordVariant);
 
-        if RecordRef.Number <> Database::"BET FN IN SLSRPT Header" then
+        if RecordRef.Number() <> Database::"BET FN IN SLSRPT Header" then
             Error(RecordVariantIsNotSLSRPTHeaderErr);
 
         RecordRef.SetTable(BETFNINSLSRPTHeader);

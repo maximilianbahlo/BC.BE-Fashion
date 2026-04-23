@@ -13,7 +13,7 @@ codeunit 5232641 "BET FN T7321WarehouseShptLnEH"
         BETFNValueAddedServMgt_LC: Codeunit "BET FN Value Added Serv. Mgt.";
         WhseShptLineFunctions_LC: Codeunit "BET FN Warehouse Shpt Ln Funcs";
     begin
-        if RunTrigger and (not Rec.IsTemporary) then begin
+        if RunTrigger and (not Rec.IsTemporary()) then begin
             // [cronus-object-functions] Delete package lines.
             WhseShptLineFunctions_LC.DeletePackageLines_FN(Rec);
 

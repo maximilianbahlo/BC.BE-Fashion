@@ -57,7 +57,7 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         Location_LT: Record Location;
         CreateFirstLastReceipt_L: Boolean;
     begin
-        if ItemLedgerEntry_PT.IsTemporary then
+        if ItemLedgerEntry_PT.IsTemporary() then
             exit;
 
         if ItemLedgerEntry_PT."Location Code" = '' then
@@ -253,7 +253,7 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
                 ItemLedgerEntry.SetRange("Item No.", Item."No.");
 
                 if ItemLedgerEntry.FindSet() then begin
-                    BETFNDialogMgt.OpenDialog(ItemLedgerEntry.Count, DialogTxt);
+                    BETFNDialogMgt.OpenDialog(ItemLedgerEntry.Count(), DialogTxt);
 
                     repeat
                         BETFNDialogMgt.UpdateDialog(0);

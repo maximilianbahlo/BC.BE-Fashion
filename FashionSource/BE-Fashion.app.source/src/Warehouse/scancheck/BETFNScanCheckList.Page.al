@@ -226,7 +226,7 @@ page 5407681 "BET FN Scan Check List"
                 RecordRef_LRR.Open(ScanCheckHeader_PT."Source Type");
                 RecordRef_LRR.FindFirst();
                 KeyRef_LKR := RecordRef_LRR.KeyIndex(1);
-                case KeyRef_LKR.FieldCount of
+                case KeyRef_LKR.FieldCount() of
                     1:
                         begin
                             FieldRef_LFR := KeyRef_LKR.FieldIndex(1);
@@ -295,7 +295,7 @@ page 5407681 "BET FN Scan Check List"
 
         if SourceTable_L <> 0 then begin
             RecordRef_LRR.Open(SourceTable_L);
-            CurrPage.Caption(RecordRef_LRR.Caption);
+            CurrPage.Caption(RecordRef_LRR.Caption());
         end;
     end;
 

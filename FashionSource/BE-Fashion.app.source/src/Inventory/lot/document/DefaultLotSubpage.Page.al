@@ -629,7 +629,7 @@ page 5407892 "Default Lot Subpage"
         i: Integer;
     begin
         TempBETFNSizesAssignedMatrix.Reset();
-        if not TempBETFNSizesAssignedMatrix.IsEmpty then
+        if not TempBETFNSizesAssignedMatrix.IsEmpty() then
             TempBETFNSizesAssignedMatrix.DeleteAll();
 
         if PKFirstRecInCurrSetDictionary.ContainsKey(Rec."Default Lot Source Code") then

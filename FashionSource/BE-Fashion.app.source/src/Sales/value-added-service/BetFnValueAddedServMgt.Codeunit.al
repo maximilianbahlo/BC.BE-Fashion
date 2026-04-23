@@ -25,7 +25,7 @@ codeunit 5594070 "BET FN Value Added Serv. Mgt."
             (Customer_PT."BET FN Value Added ServGr. Cod" <> xCustomer_PT."BET FN Value Added ServGr. Cod")
         then begin
             ValueAddedServiceGroup_LT.Get(xCustomer_PT."BET FN Value Added ServGr. Cod");
-            if not Customer_PT.IsTemporary then begin
+            if not Customer_PT.IsTemporary() then begin
                 Clear(RecRef_LRR);
                 RecRef_LRR.GetTable(Customer_PT);
                 DetachValueAddedServicesFromGroup(ValueAddedServiceGroup_LT, RecRef_LRR);
@@ -62,7 +62,7 @@ codeunit 5594070 "BET FN Value Added Serv. Mgt."
         Vendor_LT: Record Vendor;
         SrcRecRef_LRR: RecordRef;
     begin
-        case DstRecRef_PRR.Number of
+        case DstRecRef_PRR.Number() of
             36:
                 begin
                     DstRecRef_PRR.SetTable(SalesHeader_LT);
@@ -178,16 +178,16 @@ codeunit 5594070 "BET FN Value Added Serv. Mgt."
         if CheckVASExists(DstRecRef_PRR) then
             if not Unconditionally_P then begin
                 if ConfirmManagement.GetResponse(OverwriteRecords_Qst, false) then
-                    DeleteValueAddedService(DstRecRef_PRR, SrcRecRef_PRR.Number);
+                    DeleteValueAddedService(DstRecRef_PRR, SrcRecRef_PRR.Number());
             end else
-                DeleteValueAddedService(DstRecRef_PRR, SrcRecRef_PRR.Number);
+                DeleteValueAddedService(DstRecRef_PRR, SrcRecRef_PRR.Number());
 
         repeat
             DstValueAddedServicesAssigned_LT.Init();
             DstValueAddedServicesAssigned_LT.TransferFields(SrcValueAddedServicesAssigned_LT);
             DstValueAddedServicesAssigned_LT."Entry No." := 0;
             if SrcValueAddedServicesAssigned_LT."Master Data" then begin
-                DstValueAddedServicesAssigned_LT."Origin Master Table No." := SrcRecRef_PRR.Number;
+                DstValueAddedServicesAssigned_LT."Origin Master Table No." := SrcRecRef_PRR.Number();
                 DstValueAddedServicesAssigned_LT."Origin Source SystemId" := SrcRecRef_PRR.Field(SrcRecRef_PRR.SystemIdNo()).Value();
                 DstValueAddedServicesAssigned_LT.SetSourceNoFields(DstRecRef_PRR);
             end;
@@ -225,10 +225,10 @@ codeunit 5594070 "BET FN Value Added Serv. Mgt."
     begin
         ValueAddedServicesAssigned_LT.Reset();
         ValueAddedServicesAssigned_LT.SetRange("Master Data", true);
-        ValueAddedServicesAssigned_LT.SetRange("Source Table", RecRef_PRR.Number);
+        ValueAddedServicesAssigned_LT.SetRange("Source Table", RecRef_PRR.Number());
         ValueAddedServicesAssigned_LT.SetRange("Source SystemId", RecRef_PRR.Field(RecRef_PRR.SystemIdNo()).Value());
         ValueAddedServicesAssigned_LT.SetRange("VAS Group Code", ValueAddedServiceGroup_PT.Code);
-        if not ValueAddedServicesAssigned_LT.IsEmpty then
+        if not ValueAddedServicesAssigned_LT.IsEmpty() then
             ValueAddedServicesAssigned_LT.DeleteAll();
     end;
 
@@ -263,10 +263,10 @@ codeunit 5594070 "BET FN Value Added Serv. Mgt."
         //Test, ob Mehrwertdienste schon vorhanden
         ValueAddedServicesAssigned_LT.Reset();
         ValueAddedServicesAssigned_LT.SetCurrentKey("Source Table", "Source SystemId");
-        ValueAddedServicesAssigned_LT.SetRange("Source Table", RecRef_PRR.Number);
+        ValueAddedServicesAssigned_LT.SetRange("Source Table", RecRef_PRR.Number());
         ValueAddedServicesAssigned_LT.SetRange("Source SystemId", RecRef_PRR.Field(RecRef_PRR.SystemIdNo()).Value());
         ValueAddedServicesAssigned_LT.SetRange(Disabled, false);
-        exit(not ValueAddedServicesAssigned_LT.IsEmpty);
+        exit(not ValueAddedServicesAssigned_LT.IsEmpty());
     end;
 
     procedure IsVASInFilter(var ValueAddedServicesAssigned_PT: Record "BET FN Value Added Serv. Ass."; SrcRecRef_PRR: RecordRef; DstRecRef_PRR: RecordRef): Boolean
@@ -274,10 +274,10 @@ codeunit 5594070 "BET FN Value Added Serv. Mgt."
         //Quellmehrwertdienste abfiltern
         ValueAddedServicesAssigned_PT.Reset();
         ValueAddedServicesAssigned_PT.SetCurrentKey("Source Table", "Source SystemId");
-        ValueAddedServicesAssigned_PT.SetRange("Source Table", SrcRecRef_PRR.Number);
+        ValueAddedServicesAssigned_PT.SetRange("Source Table", SrcRecRef_PRR.Number());
         ValueAddedServicesAssigned_PT.SetRange("Source SystemId", SrcRecRef_PRR.Field(SrcRecRef_PRR.SystemIdNo()).Value());
 
-        case DstRecRef_PRR.Number of
+        case DstRecRef_PRR.Number() of
             Database::"Sales Header":
                 ValueAddedServicesAssigned_PT.SetRange("VAS Applies-To", ValueAddedServicesAssigned_PT."VAS Applies-To"::Document);
             Database::"Sales Line":
@@ -308,7 +308,7 @@ codeunit 5594070 "BET FN Value Added Serv. Mgt."
         //Löschen vorhandener Mehrwertdienste
         ValueAddedServicesAssigned_LT.Reset();
         ValueAddedServicesAssigned_LT.SetCurrentKey("Source Table", "Source SystemId");
-        ValueAddedServicesAssigned_LT.SetRange("Source Table", RecRef_PRR.Number);
+        ValueAddedServicesAssigned_LT.SetRange("Source Table", RecRef_PRR.Number());
         ValueAddedServicesAssigned_LT.SetRange("Source SystemId", RecRef_PRR.Field(RecRef_PRR.SystemIdNo()).Value());
         if OriginallyTableNo_P <> 0 then
             ValueAddedServicesAssigned_LT.SetRange("Origin Master Table No.", OriginallyTableNo_P);
@@ -337,7 +337,7 @@ codeunit 5594070 "BET FN Value Added Serv. Mgt."
         FieldRef := RecRef_PRR.Field(FieldNo_P);
         xFieldRef := xRecRef_PRR.Field(FieldNo_P);
 
-        if FieldRef.Value <> xFieldRef.Value then begin
+        if FieldRef.Value() <> xFieldRef.Value() then begin
             DeleteValueAddedService(RecRef_PRR, OriginallyTableNo_P);
             InsertValueAddedServices(RecRef_PRR, Unconditionally_P, FieldNo_P);
         end;

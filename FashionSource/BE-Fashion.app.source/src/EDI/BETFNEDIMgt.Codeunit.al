@@ -570,13 +570,13 @@ codeunit 5079459 "BET FN EDI Mgt"
         EDIEventJournal_PT.Init();
         EDIEventJournal_PT."Event No." := '';
         EDIEventJournal_PT.Insert(true);
-        EDIEventJournal_PT."Event Timestamp" := CurrentDateTime;
+        EDIEventJournal_PT."Event Timestamp" := CurrentDateTime();
         if Import_P then
             EDIEventJournal_PT.EventType := EDIEventJournal_PT.EventType::Import
         else
             EDIEventJournal_PT.EventType := EDIEventJournal_PT.EventType::Export;
 
-        EDIEventJournal_PT."Start Timestamp" := CurrentDateTime;
+        EDIEventJournal_PT."Start Timestamp" := CurrentDateTime();
         EDIEventJournal_PT.Modify();
     end;
 
@@ -625,7 +625,7 @@ codeunit 5079459 "BET FN EDI Mgt"
         for ColIndex_L := StartFieldNo_P to EndFieldNo_P do begin
 
             // quick fix for issue #38288
-            if RecRef_PTR.Number = Database::"BET FN OUT ORDRSP Line" then begin
+            if RecRef_PTR.Number() = Database::"BET FN OUT ORDRSP Line" then begin
                 if ColIndex_L = 1026 then begin  // Old Colour Description field
                     TempColIndex := ColIndex_L;
                     ColIndex_L := OUTORDRSPLine.FieldNo("Colour Descr."); // New Colour Description field
@@ -637,7 +637,7 @@ codeunit 5079459 "BET FN EDI Mgt"
             end;
 
             // quick fix for issue #38686
-            if RecRef_PTR.Number = Database::"BET FN OUT DESADV Line" then begin
+            if RecRef_PTR.Number() = Database::"BET FN OUT DESADV Line" then begin
                 if ColIndex_L = 1017 then begin  // Old Colour Description field
                     TempColIndex := ColIndex_L;
                     ColIndex_L := OUTDESADVLine.FieldNo("Colour Descr."); // New Colour Description field
@@ -655,7 +655,7 @@ codeunit 5079459 "BET FN EDI Mgt"
                 if not IsHandled then begin
                     FieldRef_LFR := RecRef_PTR.Field(ColIndex_L);
                     if (ColIndex_L < EndFieldNo_P)
-                    or (IsNewField(RecRef_PTR.Number, ColIndex_L))
+                    or (IsNewField(RecRef_PTR.Number(), ColIndex_L))
                      then
                         Line_P := Line_P + Format(FieldRef_LFR.Value()) + ConstSeparator_P
                     else
@@ -663,7 +663,7 @@ codeunit 5079459 "BET FN EDI Mgt"
                 end;
             end;
 
-            if IsNewField(RecRef_PTR.Number, ColIndex_L) then
+            if IsNewField(RecRef_PTR.Number(), ColIndex_L) then
                 ColIndex_L := TempColIndex; // restore original column index
         end;
 
@@ -1135,7 +1135,7 @@ codeunit 5079459 "BET FN EDI Mgt"
 
         this.OnGetInternalParticipantNoOnFilterGLNParticipants(GLNParticipants_LT, GLN_P, SourceType_P);
 
-        case GLNParticipants_LT.Count of
+        case GLNParticipants_LT.Count() of
             0://kein Treffer;
                 if (SourceType_P = SourceType_P::"Own ILN") then begin
                     ErrorText_P := StrSubstNo(NoInternalParticipantForGlnErr, GLN_P, SourceType_P);
@@ -1185,7 +1185,7 @@ codeunit 5079459 "BET FN EDI Mgt"
 
         this.OnGetInternalParticipantNo2OnFilterGLNParticipants(GLNParticipants_LT, GLN_P, SourceType_P, InternalParticipantNo_P);
 
-        case GLNParticipants_LT.Count of
+        case GLNParticipants_LT.Count() of
             0://kein Treffer;
                 ;
             1://genau ein Treffer

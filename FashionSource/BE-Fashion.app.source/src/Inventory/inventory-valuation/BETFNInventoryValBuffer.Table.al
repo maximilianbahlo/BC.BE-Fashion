@@ -339,41 +339,41 @@ table 5594083 "BET FN Inventory Val. Buffer"
                 Grouping_P::Document:
                     Descr_L[Loop_L] := StrSubstNo(Document_Lbl, Groups_L[Loop_L]); // Beleg Summenzeile
                 Grouping_P::Season:
-                    Caption_L := Season_LT.TableCaption;
+                    Caption_L := Season_LT.TableCaption();
                 Grouping_P::Date:
                     Caption_L := ReceiptDate_Lbl;
                 Grouping_P::Location:
-                    Caption_L := Location_LT.TableCaption;
+                    Caption_L := Location_LT.TableCaption();
                 Grouping_P::Division:
                     begin
-                        Caption_L := Division_LT.TableCaption;
+                        Caption_L := Division_LT.TableCaption();
                         Description_L := InventoryValBuffer_PQ.Division_Description;
                     end;
                 Grouping_P::"Main Waregroup":
                     begin
-                        Caption_L := MainWaregroup_LT.TableCaption;
+                        Caption_L := MainWaregroup_LT.TableCaption();
                         Description_L := InventoryValBuffer_PQ.Main_Waregroup_Description;
                     end;
                 Grouping_P::"Item Category":
                     begin
-                        Caption_L := ItemCategory_LT.TableCaption;
+                        Caption_L := ItemCategory_LT.TableCaption();
                         Description_L := InventoryValBuffer_PQ.Category_Description;
                     end;
                 Grouping_P::Item:
                     begin
-                        Caption_L := Item_LT.TableCaption;
+                        Caption_L := Item_LT.TableCaption();
                         Description_L := InventoryValBuffer_PQ.Description;
                     end;
                 Grouping_P::Colour:
                     begin
-                        Caption_L := Colour_LT.TableCaption;
+                        Caption_L := Colour_LT.TableCaption();
                         Description_L := InventoryValBuffer_PQ.Colour_Description;
                     end;
                 Grouping_P::Brand:
-                    Caption_L := Brand_LT.TableCaption;
+                    Caption_L := Brand_LT.TableCaption();
                 Grouping_P::InventoryPostingGroup:
                     begin
-                        Caption_L := InventoryPostingGroup_LT.TableCaption;
+                        Caption_L := InventoryPostingGroup_LT.TableCaption();
                         Description_L := InventoryValBuffer_PQ.Inventory_Posting_Gr_Descr;
                     end;
             end;

@@ -301,7 +301,7 @@ codeunit 5407733 "BET FN Posting Comp Prov Mgt"
         BETFNPurchaseComponentLine.SetRange("Document No.", PurchaseHeader."No.");
         if BETFNPurchaseComponentLine.FindSet(true) then begin
             if FinishedManually then
-                BETFNDialogMgt.OpenDialog(BETFNPurchaseComponentLine.Count, ProcessLbl);
+                BETFNDialogMgt.OpenDialog(BETFNPurchaseComponentLine.Count(), ProcessLbl);
             repeat
                 ModifyRecord := false;
 

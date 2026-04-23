@@ -349,7 +349,7 @@ codeunit 5079299 "BET FN Generic Matrix Mgt"
                 str := StrSubstNo('%1', FieldRef.Value());
                 if str <> '' then begin
                     Quantity := 0;
-                    if GetItemVariant(ItemVariant, TempBETFNGenericMatrixCopy."Item No.", TempBETFNGenericMatrixCopy."Size Run", FieldRef.Value, TempBETFNGenericMatrixCopy.Colour, false) then
+                    if GetItemVariant(ItemVariant, TempBETFNGenericMatrixCopy."Item No.", TempBETFNGenericMatrixCopy."Size Run", FieldRef.Value(), TempBETFNGenericMatrixCopy.Colour, false) then
                         if (LocationInventory."BET FN Attached To Company" <> '') and (BETFNIntercompanySetup."Use IC Transfer Order") and (BETFNIntercompanySetup."Use Fashion IC") then
                             Quantity := GetInventory(ItemVariant.Code, TempBETFNGenericMatrixCopy, LocationInventory."BET FN Attached To Company")
                         else
@@ -404,7 +404,7 @@ codeunit 5079299 "BET FN Generic Matrix Mgt"
                 str := StrSubstNo('%1', FieldRef.Value());
                 if str <> '' then begin
                     Quantity := 0;
-                    if GetItemVariant(ItemVariant, TempBETFNGenericMatrixCopy."Item No.", TempBETFNGenericMatrixCopy."Size Run", FieldRef.Value, TempBETFNGenericMatrixCopy.Colour, false) then
+                    if GetItemVariant(ItemVariant, TempBETFNGenericMatrixCopy."Item No.", TempBETFNGenericMatrixCopy."Size Run", FieldRef.Value(), TempBETFNGenericMatrixCopy.Colour, false) then
                         Quantity := BETFNAvailabilityCalcMgt.GetVariantAvailability(ItemVariant, Date, TempBETFNGenericMatrixCopy."Location Code");
 
                     FieldRef.Value(Quantity);

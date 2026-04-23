@@ -58,7 +58,7 @@ codeunit 5407807 "BET FN T7320WarehouseShptHdrEH"
         PrepaymentFNMgt_LC: Codeunit "BET FN Prepayment Fashion Mgt";
         WhseShpmtHeaderFunctions_LC: Codeunit "BET FN Whse Shpt Hdr Funcs";
     begin
-        if RunTrigger and (not Rec.IsTemporary) then begin
+        if RunTrigger and (not Rec.IsTemporary()) then begin
             // [prepayment]
             PrepaymentFNMgt_LC.CallCheckAllowDeleteWhseShipment(Rec);
 
@@ -76,7 +76,7 @@ codeunit 5407807 "BET FN T7320WarehouseShptHdrEH"
     var
         WhseShpmtHeaderFunctions_LC: Codeunit "BET FN Whse Shpt Hdr Funcs";
     begin
-        if RunTrigger and (not Rec.IsTemporary) then
+        if RunTrigger and (not Rec.IsTemporary()) then
             // [cronus-object-functions]
             WhseShpmtHeaderFunctions_LC.GetPickingZone_FN(Rec);
 

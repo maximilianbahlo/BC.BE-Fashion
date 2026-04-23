@@ -60,7 +60,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
         RecordRef.GetTable(Variant);
 
-        case RecordRef.Number of
+        case RecordRef.Number() of
             Database::"Transfer Header":
                 begin
                     RecordRef.SetTable(TransferHeader);
@@ -108,7 +108,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
             else begin
                 OnCreateScanDocumentBySourceTableElse(BETFNScanCheckProcessType, RecordRef, ScanDocumentNo, OpenPage, IsHandled);
                 if not IsHandled then
-                    Error(TableNotValidErr, RecordRef.Number);
+                    Error(TableNotValidErr, RecordRef.Number());
             end;
         end;
 
@@ -593,7 +593,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
         RecordRef.GetTable(Variant);
 
-        case RecordRef.Number of
+        case RecordRef.Number() of
             Database::"Transfer Line":
                 begin
                     RecordRef.SetTable(TransferLine);
@@ -2490,7 +2490,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
     var
         BETFNScanCheckHeader: Record "BET FN Scan Check Header";
     begin
-        BETFNScanCheckHeader.GetBySystemId(ErrorInfo.SystemId);
+        BETFNScanCheckHeader.GetBySystemId(ErrorInfo.SystemId());
         OpenScanCheck(BETFNScanCheckHeader."Document No.");
     end;
 
@@ -2602,7 +2602,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
     var
         BETFNScanCheckHeader: Record "BET FN Scan Check Header";
     begin
-        BETFNScanCheckHeader.GetBySystemId(ErrorInfo.SystemId);
+        BETFNScanCheckHeader.GetBySystemId(ErrorInfo.SystemId());
         BETFNScanCheckHeader.Delete(true);
     end;
 
@@ -2923,7 +2923,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         ItemLedgerEntry.SetRange("Variant Code", ItemVariantCode);
         ItemLedgerEntry.SetRange("Location Code", LocationCode);
 
-        if not ItemLedgerEntry.IsEmpty then begin
+        if not ItemLedgerEntry.IsEmpty() then begin
             ItemLedgerEntry.CalcSums(Quantity);
             Quantity := ItemLedgerEntry.Quantity;
         end;

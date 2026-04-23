@@ -1602,7 +1602,7 @@ codeunit 5138647 "BET FN Planning Functions"
             BETFNPlanningDocumentLevel."No. of Source-Records" := 0;
             BETFNPlanningDocumentLevel."No. of Records" := 1;
             BETFNPlanningDocumentLevel."Activate Date Level" := true;
-            BETFNPlanningDocumentLevel."Timestamp Planning Values" := CreateDateTime(WorkDate(), Time);
+            BETFNPlanningDocumentLevel."Timestamp Planning Values" := CreateDateTime(WorkDate(), Time());
             BETFNPlanningDocumentLevel."Timestamp Reference Values" := BETFNPlanningDocumentLevel."Timestamp Planning Values";
             BETFNPlanningDocumentLevel."Layout Template" := BETFNPlanningSetup."Default Layout Template";
             BETFNPlanningDocumentLevel.Insert();

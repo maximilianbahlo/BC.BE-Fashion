@@ -19,7 +19,7 @@
                 Style = Favorable;
                 StyleExpr = EnableTotaling_G;
             }
-            field(WarehouseShipmentHeader_GTCOUNT; WarehouseShipmentHeader_GT.Count)
+            field(WarehouseShipmentHeader_GTCOUNT; WarehouseShipmentHeader_GT.Count())
             {
                 Caption = 'No. of Whse. Shpts. (filtered)';
                 ToolTip = 'Specifies the No. of Whse. Shpts. (filtered).';

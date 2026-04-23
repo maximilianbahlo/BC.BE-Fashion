@@ -23,7 +23,7 @@ codeunit 5079269 "BET FN DPD Ship. Lbl. EH"
                 begin
                     BETFNPackageLine.SetRange("Document No.", BETSALShipLabelBufLine."Package No.");
                     if BETFNPackageLine.FindSet() then begin
-                        NoOfItems := BETFNPackageLine.Count;
+                        NoOfItems := BETFNPackageLine.Count();
                         repeat
                             Item.Get(BETFNPackageLine."Item No."); //type = item
                             if Item."Tariff No." = '' then

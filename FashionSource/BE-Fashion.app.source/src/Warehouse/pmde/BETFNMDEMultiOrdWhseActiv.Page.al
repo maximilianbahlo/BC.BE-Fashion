@@ -128,7 +128,7 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
                     trigger OnAction()
                     begin
                         if not BETFNMDEGeneralMgt.SKUInformationShowBinsFromItemVariant(TempBETFNMDEProcess."Next Item No For Pick", TempBETFNMDEProcess."Next Variant For Pick") then
-                            BETFNMDEGeneralMgt.ShowErrorText(GetLastErrorText);
+                            BETFNMDEGeneralMgt.ShowErrorText(GetLastErrorText());
                     end;
                 }
                 action(Picture)

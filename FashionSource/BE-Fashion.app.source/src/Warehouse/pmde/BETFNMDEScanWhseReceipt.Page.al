@@ -328,7 +328,7 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
                 ErrorOption_G::Lagerort:
                     Message_P := ChooseLocationErr;
                 ErrorOption_G::"Fehler in CU":
-                    Message_P := GetLastErrorText;
+                    Message_P := GetLastErrorText();
                 ErrorOption_G::Wareneingang:
                     Message_P := ChooseWhseReceiptErr;
             end;

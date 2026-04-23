@@ -34,6 +34,6 @@ page 5594129 "Tenant Media Set FactBox"
 
     procedure SetRecord(var BETFNFashionDocument: Record "BET FN Fashion Document")
     begin
-        Rec.Copy(BETFNFashionDocument, BETFNFashionDocument.IsTemporary);
+        Rec.Copy(BETFNFashionDocument, BETFNFashionDocument.IsTemporary());
     end;
 }

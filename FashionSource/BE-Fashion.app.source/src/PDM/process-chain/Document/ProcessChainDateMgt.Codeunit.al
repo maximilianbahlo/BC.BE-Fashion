@@ -53,7 +53,7 @@ codeunit 5138672 "Process Chain Date Mgt"
         ProcessChainLn2.SetRange("Document No.", ProcessChainHdr."No.");
         ProcessChainLn2.ModifyAll("Sequence No. (Actual)", 0);
         SetStatusFilterNotUpdateForProcessChainLn(ProcessChainLn2);
-        MaxSeq := ProcessChainLn2.Count;
+        MaxSeq := ProcessChainLn2.Count();
 
         ProcessChainLn.Reset();
         ProcessChainLn.SetRange("Document No.", ProcessChainHdr."No.");
@@ -91,7 +91,7 @@ codeunit 5138672 "Process Chain Date Mgt"
             ProcessChainLn2.SetRange("Document No.", ProcessChainHdr."No.");
             ProcessChainLn2.ModifyAll("Sequence No. (Actual)", 0);
             SetStatusFilterNotUpdateForProcessChainLn(ProcessChainLn2);
-            MaxSeq := ProcessChainLn2.Count;
+            MaxSeq := ProcessChainLn2.Count();
 
             ProcessChainLn.Reset();
             ProcessChainLn.SetRange("Document No.", ProcessChainHdr."No.");
@@ -132,7 +132,7 @@ codeunit 5138672 "Process Chain Date Mgt"
     begin
         ProcessChainLn.Reset();
         ProcessChainLn.SetRange("Document No.", ProcessChainHdr."No.");
-        if ProcessChainLn.IsEmpty then
+        if ProcessChainLn.IsEmpty() then
             exit;
         if ConfirmQuestion then
             if not ConfirmManagement.GetResponseOrDefault(StrSubstNo(ConfirmLbl, ProcessChainHdr."No.")) then

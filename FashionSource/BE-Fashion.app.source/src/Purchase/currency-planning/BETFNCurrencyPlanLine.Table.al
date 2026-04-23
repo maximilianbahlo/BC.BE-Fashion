@@ -144,7 +144,7 @@ table 5079381 "BET FN Currency Plan Line"
         BETFNCurrPlanPurchWithdrEnt.Reset();
         BETFNCurrPlanPurchWithdrEnt.SetRange("Currency Plan No.", "Document No.");
         BETFNCurrPlanPurchWithdrEnt.SetRange("Currency Plan Line No.", "Line No.");
-        if not BETFNCurrPlanPurchWithdrEnt.IsEmpty then
+        if not BETFNCurrPlanPurchWithdrEnt.IsEmpty() then
             BETFNCurrPlanPurchWithdrEnt.DeleteAll(true);
     end;
 

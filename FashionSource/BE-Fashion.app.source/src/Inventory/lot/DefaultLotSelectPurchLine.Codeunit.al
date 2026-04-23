@@ -44,7 +44,7 @@ codeunit 5232707 "Default Lot Select Purch Line" implements "I Default Lot Selec
             exit;
 
         VariantRecordRef.GetTable(VariantRecord);
-        if VariantRecordRef.Number <> Database::"Purchase Line" then
+        if VariantRecordRef.Number() <> Database::"Purchase Line" then
             exit;
 
         PurchaseLine := VariantRecord;
@@ -104,7 +104,7 @@ codeunit 5232707 "Default Lot Select Purch Line" implements "I Default Lot Selec
             exit(false);
 
         VariantRecordRef.GetTable(VariantRecord);
-        if VariantRecordRef.Number <> Database::"Purchase Line" then
+        if VariantRecordRef.Number() <> Database::"Purchase Line" then
             exit(false);
 
         PurchaseLine := VariantRecord;

@@ -193,7 +193,7 @@
                 BETFNPickingProposalLine.SetRange("Source Type", Database::"Sales Line");
                 BETFNPickingProposalLine.SetRange("Source Subtype", SalesHeader."Document Type");
                 BETFNPickingProposalLine.SetRange(Finished, false);
-                if not BETFNPickingProposalLine.IsEmpty then
+                if not BETFNPickingProposalLine.IsEmpty() then
                     Error(ShippingStatusErr);
 
                 WarehouseShipmentLine.Reset();
@@ -201,7 +201,7 @@
                 WarehouseShipmentLine.SetRange("Source Type", Database::"Sales Line");
                 WarehouseShipmentLine.SetRange("Source Subtype", SalesHeader."Document Type");
                 WarehouseShipmentLine.SetRange("Source No.", SalesHeader."BET FN ICDS Sales Doc. No.");
-                if not WarehouseShipmentLine.IsEmpty then
+                if not WarehouseShipmentLine.IsEmpty() then
                     Error(ShippingStatusErr);
             end;
 
@@ -212,7 +212,7 @@
                 WarehouseReceiptLine.SetRange("Source Type", Database::"Sales Line");
                 WarehouseReceiptLine.SetRange("Source Subtype", SalesHeader."Document Type");
                 WarehouseReceiptLine.SetRange("Source No.", SalesHeader."BET FN ICDS Sales Doc. No.");
-                if not WarehouseReceiptLine.IsEmpty then
+                if not WarehouseReceiptLine.IsEmpty() then
                     Error(ReceivingStatusErr);
             end;
         end;
@@ -265,9 +265,9 @@
         BETFNIntercompanySetup: Record "BET FN Intercompany Setup";
     begin
         if BETFNIntercompanySetup.Get() and BETFNIntercompanySetup."IC Drop Shipping" and SalesHeader."BET FN IC Drop Shipping" then
-            if SalesLine.IsEmpty then begin
+            if SalesLine.IsEmpty() then begin
                 SalesLine.SetRange(Quantity);
-                if not SalesLine.IsEmpty then
+                if not SalesLine.IsEmpty() then
                     IsHandled := true;
                 SalesLine.SetFilter(Quantity, '<>0');
             end;

@@ -661,13 +661,13 @@ codeunit 5079275 "BET FN Fashion Setup Wizard"
         // Find the value of Line No. for a new line in the Record passed as Record Ref.
         // 1. It is assumed that the field passed is part of the primary key.
         // 2. It is assumed that all the primary key fields except Line No. field are already validated on the record.
-        RecRef2.Open(RecRef.Number, false, CompanyName);
+        RecRef2.Open(RecRef.Number(), false, CompanyName());
         KeyRef := RecRef.KeyIndex(1);  // The Primary Key always has index as 1.
-        for FieldCount := 1 to KeyRef.FieldCount do begin
+        for FieldCount := 1 to KeyRef.FieldCount() do begin
             FieldRef := KeyRef.FieldIndex(FieldCount);
-            if FieldRef.Number <> FieldNo then begin
-                FieldRef2 := RecRef2.Field(FieldRef.Number);
-                FieldRef2.SetRange(FieldRef.Value);  // Set filter on fields other than Line No with value as filled in on RecRef.
+            if FieldRef.Number() <> FieldNo then begin
+                FieldRef2 := RecRef2.Field(FieldRef.Number());
+                FieldRef2.SetRange(FieldRef.Value());  // Set filter on fields other than Line No with value as filled in on RecRef.
             end else
                 LineNumberFound := true;
         end;
@@ -679,7 +679,7 @@ codeunit 5079275 "BET FN Fashion Setup Wizard"
 
         if RecRef2.FindLast() then begin
             FieldRef := RecRef2.Field(FieldNo);
-            FieldCount := FieldRef.Value;
+            FieldCount := FieldRef.Value();
         end else
             FieldCount := 0;
         exit(FieldCount + 10000);  // Add 10000 to the last Line No.

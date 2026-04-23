@@ -331,7 +331,7 @@ codeunit 5407727 "BET FN Fashion Layout Mgt"
 
         BETFNDocumentFooterSetup."Picture MS".ImportStream(FileInStream, ClientFileName);
         BETFNDocumentFooterSetup."Picture Exists" := true;
-        BETFNDocumentFooterSetup."Picture Updated" := CurrentDateTime;
+        BETFNDocumentFooterSetup."Picture Updated" := CurrentDateTime();
         BETFNDocumentFooterSetup.Modify();
 
     end;
@@ -340,7 +340,7 @@ codeunit 5407727 "BET FN Fashion Layout Mgt"
     begin
         if not IsNullGuid(BETFNDocumentFooterSetup."Picture MS".MediaId()) then begin
             Clear(BETFNDocumentFooterSetup."Picture MS");
-            BETFNDocumentFooterSetup."Picture Updated" := CurrentDateTime;
+            BETFNDocumentFooterSetup."Picture Updated" := CurrentDateTime();
             BETFNDocumentFooterSetup."Picture Exists" := false;
             BETFNDocumentFooterSetup.Modify();
         end;

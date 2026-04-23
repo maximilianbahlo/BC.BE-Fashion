@@ -1361,7 +1361,7 @@ codeunit 5079274 "Item Fast Entry Mgt"
 
             FieldRef := RecordRef.Field(FieldNo);
 
-            FashionDimensionCodes[idx] := FieldRef.Value;
+            FashionDimensionCodes[idx] := FieldRef.Value();
             idx += 1;
         end;
     end;

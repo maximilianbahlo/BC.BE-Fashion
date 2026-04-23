@@ -359,7 +359,7 @@
 
         RecordRef.GetTable(RecordVariant);
 
-        if RecordRef.Number <> Database::"BET FN OUT PRICAT Header" then
+        if RecordRef.Number() <> Database::"BET FN OUT PRICAT Header" then
             Error(RecordVariantIsNotOUTPRICATHeaderErr);
 
         RecordRef.SetTable(BETFNOUTPRICATHeader);

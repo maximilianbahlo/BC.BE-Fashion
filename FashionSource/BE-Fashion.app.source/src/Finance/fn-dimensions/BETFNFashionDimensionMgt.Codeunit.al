@@ -116,7 +116,7 @@ codeunit 5079484 "BET FN Fashion Dimension Mgt."
             (BETFNFashionSetup.FDim8 = BETFNFashionDimensions.Code) or
             (BETFNFashionSetup.FDim9 = BETFNFashionDimensions.Code) or
             (BETFNFashionSetup.FDim10 = BETFNFashionDimensions.Code) then
-            Error(LabelErr, BETFNFashionDimensions.Code, BETFNFashionSetup.TableCaption);
+            Error(LabelErr, BETFNFashionDimensions.Code, BETFNFashionSetup.TableCaption());
     end;
 
 
@@ -175,13 +175,13 @@ codeunit 5079484 "BET FN Fashion Dimension Mgt."
                 BETFNFashionSetup.FieldNo(FDim10):
                     Item.SetFilter("BET FN FDim10", '<>%1', '');
             end;
-            if Item.IsEmpty then
+            if Item.IsEmpty() then
                 exit;
         end else begin
             BETFNFashionDefaultDim.Reset();
             BETFNFashionDefaultDim.SetRange("Table ID", Database::"Item Category");
             BETFNFashionDefaultDim.SetRange("Dimension Code", xDimValue);
-            if BETFNFashionDefaultDim.IsEmpty then
+            if BETFNFashionDefaultDim.IsEmpty() then
                 exit;
         end;
         Error(DefaultOrItemExistsErr);

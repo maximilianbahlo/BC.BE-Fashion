@@ -66,7 +66,7 @@
 
         RecordRef.GetTable(RecordVariant);
 
-        if RecordRef.Number <> Database::"BET FN IN ORDERS Header" then
+        if RecordRef.Number() <> Database::"BET FN IN ORDERS Header" then
             Error(RecordVariantIsNotORDERSHeaderErr);
 
         RecordRef.SetTable(BETFNINORDERSHeader);

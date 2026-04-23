@@ -196,9 +196,9 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
 
         EDIMgt_LC.ArchiveEDIFile(FileName_P);
         // Check if unintendet errors occurred during archiving (Archive container not available, login error e.g.)
-        if HasCollectedErrors then begin
+        if HasCollectedErrors() then begin
             System.GetCollectedErrors(true).Get(1, Error);
-            Error(Error.Message); // Rollback Everything, Event Journal Entry will be created in ImportSingleEDIFile
+            Error(Error.Message()); // Rollback Everything, Event Journal Entry will be created in ImportSingleEDIFile
         end else begin
             Commit(); // save importet data after Archiving
             TempINSLSRPTHeader_LTT.Reset();
@@ -1900,13 +1900,13 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
 
     internal procedure SetDuplicate(var BETFNINSLSRPTHeaderArch: Record "BET FN IN SLSRPT Header Arch"; SetDuplicateFlag: Boolean)
     begin
-        if not BETFNINSLSRPTHeaderArch.IsEmpty then
+        if not BETFNINSLSRPTHeaderArch.IsEmpty() then
             BETFNINSLSRPTHeaderArch.ModifyAll("Is Duplicate", SetDuplicateFlag);
     end;
 
     internal procedure SetDuplicate(var BETFNINSLSRPTHeader: Record "BET FN IN SLSRPT Header"; SetDuplicateFlag: Boolean)
     begin
-        if not BETFNINSLSRPTHeader.IsEmpty then
+        if not BETFNINSLSRPTHeader.IsEmpty() then
             BETFNINSLSRPTHeader.ModifyAll("Is Duplicate", SetDuplicateFlag);
     end;
 

@@ -203,13 +203,13 @@ table 5232722 "BET FN Fashion Document"
                 if (xRec."Attachment Type" <> Rec."Attachment Type") and ("Attachment Type" <> '') then begin
                     BETFNFashionDocTypAssgd2.Get(Rec."Source Table", Rec."Attachment Type");
 
-                    if not Rec.IsTemporary then begin
+                    if not Rec.IsTemporary() then begin
                         // embedded cannot be used with a storage pointer
                         if (Rec."Storage Pointer" <> '') and (BETFNFashionDocTypAssgd2."Storage Type Ex" = BETFNFashionDocTypAssgd2."Storage Type Ex"::"Database") then
                             Error(FileuploadSupportBlobOnlyErr);
 
                         // external cannot be used with a mediaset
-                        if (Rec.Media.Count > 0) and (BETFNFashionDocTypAssgd2."Storage Type Ex" <> BETFNFashionDocTypAssgd2."Storage Type Ex"::"Database") then
+                        if (Rec.Media.Count() > 0) and (BETFNFashionDocTypAssgd2."Storage Type Ex" <> BETFNFashionDocTypAssgd2."Storage Type Ex"::"Database") then
                             Error(EmbeddedFileExistsErr);
                     end;
                     Rec."Storage Type Ex" := BETFNFashionDocTypAssgd2."Storage Type Ex";

@@ -157,7 +157,7 @@ page 5594121 "BET FN Restacking Qty. Stat."
             LastUpdate_L := CurrentDateTime();
             repeat
                 ActCount_L += 1;
-                if (CurrentDateTime - LastUpdate_L) > 150 then begin
+                if (CurrentDateTime() - LastUpdate_L) > 150 then begin
                     Dia_L.Update(1, Round((ActCount_L * TotalCount_L) / 10000, 1));
                     LastUpdate_L := CurrentDateTime();
                 end;

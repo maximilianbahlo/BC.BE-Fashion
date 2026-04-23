@@ -45,7 +45,7 @@ codeunit 5079473 "BET FN Identification No Mgt"
 
         if (IdentCard_PT."Ident Numbers Type Enum" <> IdentCard_PT."Ident Numbers Type Enum"::"Single Ident") and
             (IdentCard_PT."Ident Numbers Type Enum" <> IdentCard_PT."Ident Numbers Type Enum"::"Group Ident") then
-            Error(IdentNoTypeErr, IdentCard_PT.TableCaption, IdentCard_PT.FieldCaption("Ident Numbers Type Enum"), IdentCard_PT."Ident Numbers Type Enum"::"Single Ident", IdentCard_PT."Ident Numbers Type Enum"::"Group Ident");
+            Error(IdentNoTypeErr, IdentCard_PT.TableCaption(), IdentCard_PT.FieldCaption("Ident Numbers Type Enum"), IdentCard_PT."Ident Numbers Type Enum"::"Single Ident", IdentCard_PT."Ident Numbers Type Enum"::"Group Ident");
 
         if not Variant_PV.IsRecord() then
             Error(YouCanOnlyUseTablesForInputErr);

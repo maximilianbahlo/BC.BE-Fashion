@@ -379,7 +379,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
         WarehouseActivityLine.SetRange("No.", WarehouseActivityHeader."No.");
         WarehouseActivityLine.SetFilter("Action Type", '%1|%2', WarehouseActivityLine."Action Type"::Take, WarehouseActivityLine."Action Type"::" ");
         if not WarehouseActivityLine.FindFirst() then begin
-            ErrorText := StrSubstNo(NoWhseActivityLineFoundErr, WarehouseActivityLine.TableCaption, WarehouseActivityLine.FieldCaption("Action Type"), WarehouseActivityHeader."No.");
+            ErrorText := StrSubstNo(NoWhseActivityLineFoundErr, WarehouseActivityLine.TableCaption(), WarehouseActivityLine.FieldCaption("Action Type"), WarehouseActivityHeader."No.");
             exit(false);
         end;
 
@@ -387,7 +387,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
             ErrorText := StrSubstNo(WhseDocNoErr
                                    , WarehouseActivityLine.FieldCaption("Whse. Document No.")
                                    , WarehouseActivityHeader."BET FN Whse Document No"
-                                   , WarehouseActivityLine.TableCaption
+                                   , WarehouseActivityLine.TableCaption()
                                    , WarehouseActivityLine."No."
                                    , WarehouseActivityLine."Line No.");
             exit(false);

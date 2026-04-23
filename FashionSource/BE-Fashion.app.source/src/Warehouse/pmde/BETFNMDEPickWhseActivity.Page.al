@@ -132,7 +132,7 @@ page 5407679 "BET FN MDE Pick Whse Activity"
                     trigger OnAction()
                     begin
                         if not BETFNMDEGeneralMgt.SKUInformationShowBinsFromItemVariant(TempBETFNMDEProcess."Next Item No For Pick", TempBETFNMDEProcess."Next Variant For Pick") then
-                            BETFNMDEGeneralMgt.ShowErrorText(GetLastErrorText);
+                            BETFNMDEGeneralMgt.ShowErrorText(GetLastErrorText());
                     end;
                 }
                 action(Picture)

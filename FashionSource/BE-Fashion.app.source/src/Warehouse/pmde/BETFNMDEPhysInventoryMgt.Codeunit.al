@@ -121,8 +121,8 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
             exit(false);
         end;
 
-        if not WarehouseEmployee_LT.Get(UserId, CopyStr(Value_P, 1, 10)) then begin
-            ErrorMessage_P := StrSubstNo(LocNotConfiguredTxt, Value_P, WarehouseEmployee_LT.TableCaption, UserId);
+        if not WarehouseEmployee_LT.Get(UserId(), CopyStr(Value_P, 1, 10)) then begin
+            ErrorMessage_P := StrSubstNo(LocNotConfiguredTxt, Value_P, WarehouseEmployee_LT.TableCaption(), UserId());
             exit(false);
         end;
 
@@ -145,7 +145,7 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         PhysInvNotFoundTxt: Label '%1 (%2) was not found.', Comment = '%1 %2';
     begin
         if not PhysInvtOrderHeader_LT.Get(CopyStr(Value_P, 1, 10)) then begin
-            ErrorMessage_P := StrSubstNo(PhysInvNotFoundTxt, PhysInvtOrderHeader_LT.TableCaption, Value_P);
+            ErrorMessage_P := StrSubstNo(PhysInvNotFoundTxt, PhysInvtOrderHeader_LT.TableCaption(), Value_P);
             exit(false);
         end;
 
@@ -181,12 +181,12 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         PhysInvNotFoundTxt: Label '%1 (%2) was not found.', Comment = '%1 %2';
     begin
         if not Evaluate(RecordingNo_L, Value_P) then begin
-            ErrorMessage_P := StrSubstNo(PhysInvNotFoundTxt, PhysInvtRecordHeader_LT.TableCaption, Value_P);
+            ErrorMessage_P := StrSubstNo(PhysInvNotFoundTxt, PhysInvtRecordHeader_LT.TableCaption(), Value_P);
             exit(false);
         end;
 
         if not PhysInvtRecordHeader_LT.Get(MDEProcess_PT."Phys. Inventory Order No.", RecordingNo_L) then begin
-            ErrorMessage_P := StrSubstNo(PhysInvNotFoundTxt, PhysInvtRecordHeader_LT.TableCaption, Value_P);
+            ErrorMessage_P := StrSubstNo(PhysInvNotFoundTxt, PhysInvtRecordHeader_LT.TableCaption(), Value_P);
             exit(false);
         end;
 
@@ -210,10 +210,10 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         MDEProcess_PT."Process Type" := MDEProcess_PT."Process Type"::"Phys. Inventory";
 
         WarehouseEmployee_LT.Reset();
-        WarehouseEmployee_LT.SetRange("User ID", UserId);
+        WarehouseEmployee_LT.SetRange("User ID", UserId());
         WarehouseEmployee_LT.SetRange(Default, true);
         if WarehouseEmployee_LT.FindFirst() then
-            if WarehouseEmployee_LT.Count = 1 then
+            if WarehouseEmployee_LT.Count() = 1 then
                 if Location_LT.Get(WarehouseEmployee_LT."Location Code") then
                     if (Location_LT."Bin Mandatory" and BinMandantory_P) or ((not Location_LT."Bin Mandatory") and (not BinMandantory_P)) then
                         MDEProcess_PT."Location Code" := WarehouseEmployee_LT."Location Code";
@@ -348,7 +348,7 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         MDEProcess_PT.TestField("Phys. Inventory Order No.", '');
         MDEProcess_PT.TestField("Phys. Inventory Recording No.", 0);
         WarehouseEmployee_LT.Reset();
-        WarehouseEmployee_LT.SetRange("User ID", UserId);
+        WarehouseEmployee_LT.SetRange("User ID", UserId());
         if WarehouseEmployee_LT.FindSet() then
             repeat
                 if LocationFilter_L = '' then
@@ -357,7 +357,7 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
                     LocationFilter_L += '|' + WarehouseEmployee_LT."Location Code";
             until WarehouseEmployee_LT.Next() = 0
         else begin
-            Message(NoWhseEmplExistMsg, UserId);
+            Message(NoWhseEmplExistMsg, UserId());
             exit;
         end;
 

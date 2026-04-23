@@ -67,7 +67,7 @@
 
         BETFNLocAttrValueMapping.SetRange("Location Attribute ID", "Location Attribute ID");
         BETFNLocAttrValueMapping.SetRange("Location Attribute Value ID", "Location Attribute Value ID");
-        if BETFNLocAttrValueMapping.Count <> 1 then
+        if BETFNLocAttrValueMapping.Count() <> 1 then
             exit;
 
         BETFNLocAttrValueMapping := Rec;

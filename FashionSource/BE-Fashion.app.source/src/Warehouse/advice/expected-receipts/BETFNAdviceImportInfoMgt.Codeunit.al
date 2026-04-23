@@ -107,7 +107,7 @@ codeunit 5079217 "BET FN Advice Import Info Mgt"
             if not ConfirmManagement.GetResponse(CreateView_Qst, false) then
                 exit;
 
-        if AdviceInformationBufferMDE_PT.IsTemporary then
+        if AdviceInformationBufferMDE_PT.IsTemporary() then
             AdviceInformationBufferMDE_PT.DeleteAll();
 
 
@@ -116,7 +116,7 @@ codeunit 5079217 "BET FN Advice Import Info Mgt"
             PurchHeaderwithOutstQty_LQ.SetFilter(Buy_from_Vendor_No_Filter, BuyFromVendorNoFilter_P);
             PurchHeaderwithOutstQty_LQ.SetFilter(Location_Code_Filter, LocationFilter_P);
             PurchHeaderwithOutstQty_LQ.SetFilter(Expected_Receipt_Date_Filter, ExpectedReceiptDateFilter_P);
-            DialogMgt_LC.OpenQueryDialog(StrSubstNo(Get_Lbl, PurchaseLine_LT.TableCaption));
+            DialogMgt_LC.OpenQueryDialog(StrSubstNo(Get_Lbl, PurchaseLine_LT.TableCaption()));
             PurchHeaderwithOutstQty_LQ.Open();
             while PurchHeaderwithOutstQty_LQ.Read() do begin
                 DialogMgt_LC.UpdateQueryDialogAsDonut(100);
@@ -176,7 +176,7 @@ codeunit 5079217 "BET FN Advice Import Info Mgt"
             AdviceHeaderwithOutstQty_LQ.SetFilter(Buy_from_Vendor_No_Filter, BuyFromVendorNoFilter_P);
             AdviceHeaderwithOutstQty_LQ.SetFilter(Target_Location_Code_Filter, LocationFilter_P);
             AdviceHeaderwithOutstQty_LQ.SetFilter(Expected_Receipt_Date_Filter, ExpectedReceiptDateFilter_P);
-            DialogMgt_LC.OpenQueryDialog(StrSubstNo(Get_Lbl, AdviceLine_LT.TableCaption));
+            DialogMgt_LC.OpenQueryDialog(StrSubstNo(Get_Lbl, AdviceLine_LT.TableCaption()));
             AdviceHeaderwithOutstQty_LQ.Open();
             while AdviceHeaderwithOutstQty_LQ.Read() do begin
                 DialogMgt_LC.UpdateQueryDialogAsDonut(100);

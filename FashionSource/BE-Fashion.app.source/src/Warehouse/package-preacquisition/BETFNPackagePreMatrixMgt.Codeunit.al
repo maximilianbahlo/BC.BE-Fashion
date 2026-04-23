@@ -56,7 +56,7 @@
         BETFNPackagePreacquMatrix.Reset();
         BETFNPackagePreacquMatrix.DeleteAll();
 
-        if not TempBETFNPackagePreIntP.IsTemporary then
+        if not TempBETFNPackagePreIntP.IsTemporary() then
             Error('');
 
         Clear(xColour);
@@ -234,12 +234,12 @@
         Clear(Index);
         Clear(Index2);
 
-        if not BETFNSizeRunsTotal.IsTemporary then
+        if not BETFNSizeRunsTotal.IsTemporary() then
             Error('');
         BETFNSizeRunsTotal.Reset();
         BETFNSizeRunsTotal.DeleteAll(false);
 
-        if not TempBETFNSizesAssigned.IsTemporary then
+        if not TempBETFNSizesAssigned.IsTemporary() then
             Error('');
         TempBETFNSizesAssigned.Reset();
         TempBETFNSizesAssigned.DeleteAll();
@@ -269,7 +269,7 @@
 
                     TempBETFNSizesAssigned.Reset();
                     TempBETFNSizesAssigned.SetRange("Size Run", BETFNPackagePreVariant."Size Run");
-                    CurrSizeNo := TempBETFNSizesAssigned.Count;
+                    CurrSizeNo := TempBETFNSizesAssigned.Count();
                     if (CurrSizeNo >= FromSizeNo) and (CurrSizeNo <= ToSizeNo) then begin
                         Index2 += 1;
                         Sizes[Index, Index2] := BETFNPackagePreVariant.Size;
@@ -288,27 +288,27 @@
         BETFNPackagePreacquLot2: Record "BET FN Package Preacqu. Lot";
         BETFNPackagePreacquUnit2: Record "BET FN Package Preacqu. Unit";
     begin
-        if not BETFNPackagePreacquUnit.IsTemporary then
+        if not BETFNPackagePreacquUnit.IsTemporary() then
             Error('');
         BETFNPackagePreacquUnit.Reset();
         BETFNPackagePreacquUnit.DeleteAll(false);
 
-        if not BETFNPackagePreacquLot.IsTemporary then
+        if not BETFNPackagePreacquLot.IsTemporary() then
             Error('');
         BETFNPackagePreacquLot.Reset();
         BETFNPackagePreacquLot.DeleteAll(false);
 
-        if not BETFNPackagePreVariant.IsTemporary then
+        if not BETFNPackagePreVariant.IsTemporary() then
             Error('');
         BETFNPackagePreVariant.Reset();
         BETFNPackagePreVariant.DeleteAll(false);
 
-        if not BETFNPackagePreIntP.IsTemporary then
+        if not BETFNPackagePreIntP.IsTemporary() then
             Error('');
         BETFNPackagePreIntP.Reset();
         BETFNPackagePreIntP.DeleteAll(false);
 
-        if not BETFNPackagePreacquLine.IsTemporary then
+        if not BETFNPackagePreacquLine.IsTemporary() then
             Error('');
         BETFNPackagePreacquLine.Reset();
         BETFNPackagePreacquLine.DeleteAll(false);
@@ -644,7 +644,7 @@
         then begin
             CheckBeforeValidateNoOfPackages(BETFNPackagePreacquMatrix, xBETFNPackagePreacquMatrix, BETFNPackagePreacquLine, BETFNPackagePreVariant);
 
-            if not TempBETFNPackagePreacquMatrix3.IsTemporary then
+            if not TempBETFNPackagePreacquMatrix3.IsTemporary() then
                 Error('');
             TempBETFNPackagePreacquMatrix3.Reset();
             TempBETFNPackagePreacquMatrix3.DeleteAll();
@@ -925,7 +925,7 @@
         NextIntPackageNo: Integer;
         NextLineNo: Integer;
     begin
-        if not TempBETFNPackagePreacquMatrix2.IsTemporary then
+        if not TempBETFNPackagePreacquMatrix2.IsTemporary() then
             Error('');
         TempBETFNPackagePreacquMatrix2.Reset();
         TempBETFNPackagePreacquMatrix2.DeleteAll();

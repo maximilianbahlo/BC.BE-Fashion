@@ -142,11 +142,11 @@
         SavePos: Text;
         SelectionFilter: Text;
     begin
-        if TempRecRef.IsTemporary then begin
+        if TempRecRef.IsTemporary() then begin
             RecRef := TempRecRef.Duplicate();
             RecRef.Reset();
         end else
-            RecRef.Open(TempRecRef.Number, false, TempRecRef.CurrentCompany);
+            RecRef.Open(TempRecRef.Number(), false, TempRecRef.CurrentCompany());
 
         TempRecRefCount := TempRecRef.Count();
         if TempRecRefCount > 0 then begin
@@ -157,7 +157,7 @@
                 RecRef.SetPosition(TempRecRef.GetPosition());
                 RecRef.Find();
                 FieldRef := RecRef.Field(SelectionFieldID);
-                FirstRecRef := Format(FieldRef.Value);
+                FirstRecRef := Format(FieldRef.Value());
                 LastRecRef := FirstRecRef;
                 More := TempRecRefCount > 0;
                 while More do
@@ -171,7 +171,7 @@
                             TempRecRef.SetPosition(SavePos);
                         end else begin
                             FieldRef := RecRef.Field(SelectionFieldID);
-                            LastRecRef := Format(FieldRef.Value);
+                            LastRecRef := Format(FieldRef.Value());
                             TempRecRefCount := TempRecRefCount - 1;
                             if TempRecRefCount = 0 then
                                 More := false;

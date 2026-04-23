@@ -801,11 +801,11 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
                 BETFNShippingCost.SetRange("Shipping Agent Service Code", WarehouseShipmentHeader."Shipping Agent Service Code");
                 BETFNShippingCost.SetRange("Country Code", WarehouseShipmentHeader."BET FN Ship To Cntry Rgn Code");
                 if BETFNShippingCost.IsEmpty() then
-                    Error(ShippingCostNotFoundErr, BETFNShippingCost.TableCaption,
+                    Error(ShippingCostNotFoundErr, BETFNShippingCost.TableCaption(),
                                                    BETFNShippingCost.FieldCaption("Shipping Agent Code"), WarehouseShipmentHeader."Shipping Agent Code",
                                                    BETFNShippingCost.FieldCaption("Shipping Agent Service Code"), WarehouseShipmentHeader."Shipping Agent Service Code",
                                                    BETFNShippingCost.FieldCaption("Country Code"), WarehouseShipmentHeader."BET FN Ship To Cntry Rgn Code",
-                                                   WarehouseShipmentHeader.TableCaption, WarehouseShipmentHeader."No.");
+                                                   WarehouseShipmentHeader.TableCaption(), WarehouseShipmentHeader."No.");
             end;
     end;
 

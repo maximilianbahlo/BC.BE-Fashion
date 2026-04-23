@@ -550,7 +550,7 @@ page 5407716 "BET FN MDE Warehouse Cor"
     var
         ConfirmManagement: Codeunit "Confirm Management";
     begin
-        if TempMDEProcess_GTT.Count > 0 then
+        if TempMDEProcess_GTT.Count() > 0 then
             if not ConfirmManagement.GetResponse(ConfirmBeforeCloseQst, false) then
                 Error('');
     end;

@@ -93,7 +93,7 @@ codeunit 5594150 "BET FN Mobile Storemanager Mgt"
         Qty: Decimal;
         LastEntry: Integer;
     begin
-        if not BETFNContactStatisticView.IsTemporary then
+        if not BETFNContactStatisticView.IsTemporary() then
             exit;
         BETFNContactStatisticView.Reset();
         BETFNContactStatisticView.DeleteAll();
@@ -205,7 +205,7 @@ codeunit 5594150 "BET FN Mobile Storemanager Mgt"
     begin
         BETFNContactStatisticView.Reset();
         BETFNContactStatisticView.SetRange("Source Table", SourceTable);
-        exit(BETFNContactStatisticView.Count);
+        exit(BETFNContactStatisticView.Count());
     end;
 
     /// <summary>
@@ -367,7 +367,7 @@ codeunit 5594150 "BET FN Mobile Storemanager Mgt"
         end;
         if (DateFrom <> 0D) or (DateTo <> 0D) then begin
             if DateTo = 0D then
-                DateTo := Today;
+                DateTo := Today();
             ValueEntry.SetRange("Posting Date", DateFrom, DateTo);
         end;
     end;
@@ -555,7 +555,7 @@ codeunit 5594150 "BET FN Mobile Storemanager Mgt"
         end;
 
         BETFNMobStoremanagerSetup.Get();
-        UserSetup.Get(UserId);
+        UserSetup.Get(UserId());
 
         // Set Default Label Type 
         if BETFNMobStoremanagerSetup."Default Label Type" <> '' then

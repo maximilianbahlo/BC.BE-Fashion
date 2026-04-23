@@ -885,7 +885,7 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
         PurchOrdersMsg: Label 'The following purchase orders could not be updated:';
     begin
         if PurchaseHeader.FindSet(true) then begin
-            BETFNDialogMgt.OpenDialog(PurchaseHeader.Count, ProcessLbl);
+            BETFNDialogMgt.OpenDialog(PurchaseHeader.Count(), ProcessLbl);
             repeat
                 BETFNDialogMgt.UpdateDialog(0);
                 if PurchaseHeaderHasComponentLines(PurchaseHeader) then
@@ -1135,7 +1135,7 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
         BETFNPurchaseComponentLine.Reset();
         BETFNPurchaseComponentLine.SetRange("Document Type", PurchaseHeader."Document Type");
         BETFNPurchaseComponentLine.SetRange("Document No.", PurchaseHeader."No.");
-        if not BETFNPurchaseComponentLine.IsEmpty then
+        if not BETFNPurchaseComponentLine.IsEmpty() then
             HasComp := true;
     end;
 
@@ -1147,7 +1147,7 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
         PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
         PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
         PurchaseLine.SetFilter("Outstanding Quantity", '<>0');
-        exit(PurchaseLine.IsEmpty);
+        exit(PurchaseLine.IsEmpty());
     end;
 
     //Integrationsevents

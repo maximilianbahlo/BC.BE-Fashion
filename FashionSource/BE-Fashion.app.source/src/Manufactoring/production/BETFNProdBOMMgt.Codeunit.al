@@ -152,7 +152,7 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
             ItemVariant_LT.SetRange("Item No.", ProdBOMMatrixBuffer_PT."Ingredient No.");
             ItemVariant_LT.SetRange("BET FN Size Run", ProdBOMMatrixBuffer_PT."Ingredient Size Run");
             ItemVariant_LT.SetRange("BET FN Size", SizeIngredient_P);
-            if ItemVariant_LT.IsEmpty then
+            if ItemVariant_LT.IsEmpty() then
                 exit;
         end;
 
@@ -172,7 +172,7 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
             ProdBOMConsumption_LT.SetRange("Model No.", CurrentProdBOMMatrixBuffer_PT."Model No.");
             ProdBOMConsumption_LT.SetRange("Model Size Run", CurrentProdBOMMatrixBuffer_PT."Model Size Run");
             ProdBOMConsumption_LT.SetRange("Model Size", SizeModel_L);
-            if not ProdBOMConsumption_LT.IsEmpty then
+            if not ProdBOMConsumption_LT.IsEmpty() then
                 ProdBOMConsumption_LT.DeleteAll(true);
         end;
 
@@ -225,7 +225,7 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
             ProdBOMSize_LT.SetRange("Model Size", SizeModel_L);
             ProdBOMSize_LT.SetRange("Ingredient No.", CurrentProdBOMMatrixBuffer_PT."Ingredient No.");
             ProdBOMSize_LT.SetRange("Ingredient Size Run", CurrentProdBOMMatrixBuffer_PT."Ingredient Size Run");
-            if not ProdBOMSize_LT.IsEmpty then
+            if not ProdBOMSize_LT.IsEmpty() then
                 ProdBOMSize_LT.DeleteAll();
         end;
     end;
@@ -257,7 +257,7 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
             ProdBOMConsumption_LT.SetRange("Model No.", ModelNo_P);
             ProdBOMConsumption_LT.SetRange("Model Colour", ModelColour_P);
             ProdBOMConsumption_LT.SetRange("Ingredient Colour", IngredientColourOld_P);
-            if not ProdBOMConsumption_LT.IsEmpty then
+            if not ProdBOMConsumption_LT.IsEmpty() then
                 ProdBOMConsumption_LT.DeleteAll(true);
         end;
 
@@ -306,7 +306,7 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
             ProdBOMCol_LT.SetRange("Model No.", ModelNo_P);
             ProdBOMCol_LT.SetRange("Model Colour", ModelColour_P);
             ProdBOMCol_LT.SetRange("Ingredient No.", ProdBOMLine_PT."No.");
-            if not ProdBOMCol_LT.IsEmpty then
+            if not ProdBOMCol_LT.IsEmpty() then
                 ProdBOMCol_LT.DeleteAll(true);
         end;
     end;
@@ -626,7 +626,7 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
         ProdBOMLine_LT.SetCurrentKey("Production BOM No.", "BET FN Base BOM");
         ProdBOMLine_LT.SetRange("Production BOM No.", ProdBOMHeader_PT."No.");
         ProdBOMLine_LT.SetRange("BET FN Base BOM", false);
-        if not ProdBOMLine_LT.IsEmpty then
+        if not ProdBOMLine_LT.IsEmpty() then
             ProdBOMLine_LT.DeleteAll(true);
 
         ProdBOMLine_LT.Reset();
@@ -677,7 +677,7 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
                             ProductionBOMSizeMatrix_LT.SetRange("Model Size", ProdBOMConsumption_LT."Model Size");
 
                             // check in case this component-colour and component-size is available for this model colour or size
-                            if (not ProductionBOMColourMatrix_LT.IsEmpty) and (not ProductionBOMSizeMatrix_LT.IsEmpty) then begin
+                            if (not ProductionBOMColourMatrix_LT.IsEmpty()) and (not ProductionBOMSizeMatrix_LT.IsEmpty()) then begin
 
                                 LineNo_L += 1;
 
@@ -804,7 +804,7 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
         ProdBOMConsumption_LT.SetRange("Production BOM No.", ProdBomNo_P);
         ProdBOMConsumption_LT.SetRange("Model No.", ModelNo_P);
         ProdBOMConsumption_LT.SetRange("Model Colour", ModelColour_P);
-        if not ProdBOMConsumption_LT.IsEmpty then
+        if not ProdBOMConsumption_LT.IsEmpty() then
             ProdBOMConsumption_LT.DeleteAll();
 
         ModelVariant_LT.Reset();
@@ -1039,7 +1039,7 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
                             ProdBOMConsumptionDelte_LT.SetRange("Ingredient Size", ProdBOMConsumption_LT."Ingredient Size");
 
                             ProdBOMConsumptionDelte_LT.SetRange("Prod. BOM Line No. Base", ProdBOMConsumption_LT."Prod. BOM Line No. Base");
-                            if not ProdBOMConsumptionDelte_LT.IsEmpty then
+                            if not ProdBOMConsumptionDelte_LT.IsEmpty() then
                                 ProdBOMConsumptionDelte_LT.DeleteAll();
 
                             ProdBOMCol_LT.Reset();

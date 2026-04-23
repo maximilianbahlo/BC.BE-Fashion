@@ -300,7 +300,7 @@ codeunit 5232650 "BET FN Whse Good Data Mgt"
         BinContent_LT.SetRange("Bin Code", BinCode_P);
         BinContent_LT.SetFilter("Item No.", ItemNo_P); // SetFilter is used intentionally as items may not be filtered
         BinContent_LT.SetFilter("Variant Code", VariantCode_P); // SetFilter is used intentionally as variants may not be filtered
-        if not BinContent_LT.IsEmpty then begin
+        if not BinContent_LT.IsEmpty() then begin
             BinContent_LT.ModifyAll("BET FN Last Physical Invt Date", InventoryDate_P);
             BinContent_LT.ModifyAll("BET FN Last Physical Invt Time", InventoryTime_P);
             BinContent_LT.ModifyAll("BET FN Last Physical Invt User", InventoryUser_P);

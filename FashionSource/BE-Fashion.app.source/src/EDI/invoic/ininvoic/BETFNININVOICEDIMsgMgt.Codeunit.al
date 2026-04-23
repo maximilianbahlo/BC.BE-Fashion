@@ -66,7 +66,7 @@
 
         RecordRef.GetTable(RecordVariant);
 
-        if RecordRef.Number <> Database::"BET FN IN INVOIC Header" then
+        if RecordRef.Number() <> Database::"BET FN IN INVOIC Header" then
             Error(RecordVariantIsNotINVOICHeaderErr);
 
         RecordRef.SetTable(BETFNININVOICHeader);

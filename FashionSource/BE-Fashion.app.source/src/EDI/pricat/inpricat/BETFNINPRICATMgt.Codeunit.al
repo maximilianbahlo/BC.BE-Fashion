@@ -287,9 +287,9 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         //Commit(); - no commit here, when error in archiving -> IN SLSRPT will be imported and processed twice or more.
         BETFNEDIMgt.ArchiveEDIFile(FileName_P);
         // Check if unintendet errors occurred during archiving (Archive container not available, login error e.g.)
-        if HasCollectedErrors then begin
+        if HasCollectedErrors() then begin
             System.GetCollectedErrors(true).Get(1, Error);
-            Error(Error.Message); // Rollback Everything, Event Journal Entry will be created in ImportSingleEDIFile
+            Error(Error.Message()); // Rollback Everything, Event Journal Entry will be created in ImportSingleEDIFile
         end else begin
             Commit(); // save importet data after Archiving
             BETFNINPRICATHeader."File Name (Archive)" := FileName_P;
@@ -820,7 +820,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
 
         CountryRegion.Reset();
         CountryRegion.SetRange("ISO Code", BETFNINPRICATLine."Origin Country Code");
-        if CountryRegion.Count <> 1 then begin
+        if CountryRegion.Count() <> 1 then begin
             this.SetCountryError2Pricat(BETFNINPRICATLine, BETFNEDIErrorCodesSetup);
             exit('');
         end;

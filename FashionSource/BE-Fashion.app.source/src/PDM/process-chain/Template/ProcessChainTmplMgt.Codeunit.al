@@ -97,7 +97,7 @@ codeunit 5138645 "Process Chain Tmpl Mgt"
         ProcessChainHdrTpAs.Reset();
         ProcessChainHdrTpAs.SetCurrentKey("Template Code");
         ProcessChainHdrTpAs.SetRange("Template Code", ProcessChainTemplHdr.Code);
-        if not ProcessChainHdrTpAs.IsEmpty then
+        if not ProcessChainHdrTpAs.IsEmpty() then
             Error(DeleteMsgErr);
     end;
 

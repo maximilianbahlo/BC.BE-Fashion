@@ -81,7 +81,7 @@ codeunit 5079358 "BET FN Consgt Adjmt Mgt"
                                                  Abs(Quantity));
                 end;
             until TransferLine.Next() = 0;
-            if not TempPurchaseLineToCollectForConsignment.IsEmpty then
+            if not TempPurchaseLineToCollectForConsignment.IsEmpty() then
                 BETFNConsignmentMgt.CreatePurchRcptFromTranfer(TransferHeader, TempPurchaseLineToCollectForConsignment);
         end;
     end;

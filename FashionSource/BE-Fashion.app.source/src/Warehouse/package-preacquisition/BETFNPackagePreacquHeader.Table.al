@@ -276,7 +276,7 @@
             "No." := NoSeries.GetNextNo("No. Series", WorkDate());
         end;
 
-        "Created From" := CopyStr(UserId, 1, 50);
+        "Created From" := CopyStr(UserId(), 1, 50);
         "Created Date" := WorkDate();
         "Created Time" := Time();
 

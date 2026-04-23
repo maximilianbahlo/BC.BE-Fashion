@@ -32,13 +32,13 @@ report 5079203 "BET FN Phys Invt Ord Diff List"
             dataitem(PageCounter; "Integer")
             {
                 DataItemTableView = sorting(Number) where(Number = const(1));
-                column(USERID; UserId)
+                column(USERID; UserId())
                 {
                 }
                 column(COMPANYNAME; CompanyProperty.DisplayName())
                 {
                 }
-                column(FORMAT_TODAY_0_4_; Format(Today, 0, 4))
+                column(FORMAT_TODAY_0_4_; Format(Today(), 0, 4))
                 {
                 }
                 column(Phys__Inventory_Order_Header___Posting_Date_; Format("Phys. Invt. Order Header"."Posting Date"))

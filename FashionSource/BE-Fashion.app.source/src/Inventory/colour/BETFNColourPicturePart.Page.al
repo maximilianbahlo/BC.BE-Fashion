@@ -155,7 +155,7 @@
         BETFNFashionDocumentDefault.SetRange("Source Table", Database::"BET FN Colour");
         BETFNFashionDocumentDefault.SetRange("Source SystemId", Rec.SystemId);
         BETFNFashionDocumentDefault.SetRange("Default Picture", true);
-        HasDefaultPic := not BETFNFashionDocumentDefault.IsEmpty;
+        HasDefaultPic := not BETFNFashionDocumentDefault.IsEmpty();
         if not HasDefaultPic and ShowDefaultPic then // default picture was deleted
             ShowDefaultPic := false;
 
@@ -164,7 +164,7 @@
         BETFNFashionDocumentGlob.SetRange("Source Table", Database::"BET FN Colour");
         BETFNFashionDocumentGlob.SetRange("Source SystemId", Rec.SystemId);
         BETFNFashionDocumentGlob.SetRange("Use for Factbox Scrolling", true);
-        HasFnDocuments := not BETFNFashionDocumentGlob.IsEmpty;
+        HasFnDocuments := not BETFNFashionDocumentGlob.IsEmpty();
         if not HasFnDocuments and (ShowFnDoc > 0) then  // fashion documents were deleted
             ShowFnDoc := 0;
 

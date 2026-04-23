@@ -39,13 +39,13 @@ codeunit 5079206 "BET FN Picture Mgt"
                     FieldRefPicture := RecordRef.Field(14);
 
                     if BETFNColoursAssigned.Get(Format(FieldRefItemNo), Format(FieldRefColourCode)) and (BETFNColoursAssigned.Picture.HasValue()) then begin
-                        if TenantMedia.Get(BETFNColoursAssigned.Picture.MediaId) then begin
+                        if TenantMedia.Get(BETFNColoursAssigned.Picture.MediaId()) then begin
                             TenantMedia.CalcFields(Content);
                             FieldRefPicture.Value(TenantMedia.Content);
                         end;
                     end else
                         if BETFNColour.Get(Format(FieldRefColourCode)) then
-                            if TenantMedia.Get(BETFNColour.Picture.MediaId) then begin
+                            if TenantMedia.Get(BETFNColour.Picture.MediaId()) then begin
                                 TenantMedia.CalcFields(Content);
                                 FieldRefPicture.Value(TenantMedia.Content);
                             end;
@@ -78,7 +78,7 @@ codeunit 5079206 "BET FN Picture Mgt"
                 end;
         end;
 
-        if TenantMedia.Get(BETFNWashingLabels."Picture Media".MediaId) then begin
+        if TenantMedia.Get(BETFNWashingLabels."Picture Media".MediaId()) then begin
             TenantMedia.CalcFields(Content);
             FieldRefPicture.Value(TenantMedia.Content);
         end;

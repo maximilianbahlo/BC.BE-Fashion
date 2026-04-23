@@ -265,7 +265,7 @@ report 5079218 "BET FN CalcPhysInvtOrderLines"
                                           NextLineNo, InvtCountCode, CycleSourceType, CalcQtyExpected, LastItemLedgEntryNo, LineCount, IsHandled);
                                         if not IsHandled then begin
                                             PhysInvtOrderLineArgs.PrepareLineArgs(WhseEntry, ItemLedgEntry);
-                                            if (not Bin.IsEmpty) and
+                                            if (not Bin.IsEmpty()) and
                                                (PhysInvtOrderHeader.GetSamePhysInvtOrderLine(
                                                   PhysInvtOrderLineArgs,
                                                   ErrorText,

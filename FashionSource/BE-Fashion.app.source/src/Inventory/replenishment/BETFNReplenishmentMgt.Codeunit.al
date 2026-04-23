@@ -991,7 +991,7 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         if ReplenishmentHeader_PT."Delete after Processing" then begin
             ReplenishmentLine_LT.Reset();
             ReplenishmentLine_LT.SetRange("Document No.", ReplenishmentHeader_PT."No.");
-            if not ReplenishmentLine_LT.IsEmpty then
+            if not ReplenishmentLine_LT.IsEmpty() then
                 ReplenishmentLine_LT.DeleteAll();
         end else begin
             ReplenishmentHeader_PT.Validate("Documents Created", true);
@@ -1530,7 +1530,7 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         // Delete Replenishment Locations
         ReplenishmentLocations_LT.Reset();
         ReplenishmentLocations_LT.SetRange("Location Code", Location_PT.Code);
-        if not ReplenishmentLocations_LT.IsEmpty then
+        if not ReplenishmentLocations_LT.IsEmpty() then
             ReplenishmentLocations_LT.DeleteAll(true);
     end;
 
@@ -1541,7 +1541,7 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         // Delete NOS Correction Factors
         NOSCorrectionFactor_LT.Reset();
         NOSCorrectionFactor_LT.SetRange("Location Code", Location_PT.Code);
-        if not NOSCorrectionFactor_LT.IsEmpty then
+        if not NOSCorrectionFactor_LT.IsEmpty() then
             NOSCorrectionFactor_LT.DeleteAll();
     end;
 

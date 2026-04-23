@@ -11,9 +11,9 @@ page 5594069 "BET FN Whse. Cockpit Entries"
     {
         area(Content)
         {
-            field(Control5079220; Rec.GetFilters)
+            field(Control5079220; Rec.GetFilters())
             {
-                CaptionClass = Format(Rec.GetFilters);
+                CaptionClass = Format(Rec.GetFilters());
                 Editable = false;
                 ShowCaption = false;
                 Style = Unfavorable;

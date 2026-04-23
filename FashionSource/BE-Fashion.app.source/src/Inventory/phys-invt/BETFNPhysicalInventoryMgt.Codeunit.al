@@ -992,7 +992,7 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
             CopyStream(NVOutStream, NVInStream);
             exit(Name);
         end;
-        ErrorMessage := GetLastErrorText;
+        ErrorMessage := GetLastErrorText();
         if ErrorMessage <> '' then
             Error(ErrorMessage);
 

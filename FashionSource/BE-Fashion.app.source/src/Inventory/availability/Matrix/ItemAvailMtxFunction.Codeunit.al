@@ -44,7 +44,7 @@ codeunit 5232581 "Item Avail Mtx Function"
     local procedure CalcAvailabilityApplicationEntries(AvailabilityEntry: Record "Availability Entry"; var AvailabilityApplyEntry: Record "Availability Apply Entry"; var AvailabilityApplyEntryRestult: Record "Availability Apply Entry")
     begin
         AvailabilityApplyEntryRestult.Reset();
-        if not AvailabilityApplyEntryRestult.IsEmpty then
+        if not AvailabilityApplyEntryRestult.IsEmpty() then
             AvailabilityApplyEntryRestult.DeleteAll();
 
         AvailabilityApplyEntry.Reset();

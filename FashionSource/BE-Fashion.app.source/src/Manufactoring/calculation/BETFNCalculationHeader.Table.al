@@ -101,7 +101,7 @@ table 5138666 "BET FN Calculation Header"
                         CalcHeader_LT.Reset();
                         CalcHeader_LT.SetRange("Item No.", "Item No.");
                         CalcHeader_LT.SetRange(Status, Status);
-                        if not CalcHeader_LT.IsEmpty then
+                        if not CalcHeader_LT.IsEmpty() then
                             Error(CalculationActiveErr, CalcHeader_LT."No.");
                     end;
             end;

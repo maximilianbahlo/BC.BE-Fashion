@@ -95,7 +95,7 @@ page 5407721 "BET FN MDE Bin Information"
                 begin
                     Clear(MDEGeneralMgt_GC);
                     if not MDEGeneralMgt_GC.BinInformationShowSkusFromBin(Bin_GT."Location Code", Bin_GT.Code) then
-                        MDEGeneralMgt_GC.ShowErrorText(GetLastErrorText);
+                        MDEGeneralMgt_GC.ShowErrorText(GetLastErrorText());
                 end;
             }
         }

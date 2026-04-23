@@ -118,7 +118,7 @@ codeunit 5079354 "BET FN Plan. Dim. Assign. Mgt."
                         // Feld in Viewtabelle:
                         FieldRefView_LFR := RecRefView_LRR.Field(i_L);
 
-                        IndexCode_L := FieldRefView_LFR.Value;
+                        IndexCode_L := FieldRefView_LFR.Value();
                         PlanDocLevelBuffer_LT.Get(PlanDocLevel_LT."Planning Document No.", PlanDocLevel_LT."Planning Document Level Index", IndexCode_L);
 
                         // bei Zuordnungen darf Dummy nur an Dummy angefügt werden, nicht aber an normale Elemente:  
@@ -145,13 +145,13 @@ codeunit 5079354 "BET FN Plan. Dim. Assign. Mgt."
                     // Feld in Viewtabelle:
                     FieldRefView_LFR := RecRefView_LRR.Field(i_L);
 
-                    IndexCode_L := FieldRefView_LFR.Value;
+                    IndexCode_L := FieldRefView_LFR.Value();
                     PlanDocLevelBuffer_LT.Get(PlanDocLevel_LT."Planning Document No.", PlanDocLevel_LT."Planning Document Level Index", IndexCode_L);
                     // echte Elemende prüfen:
                     if not PlanDocLevelBuffer_LT.Dummy then begin
                         // Feld in Zuordnungstabelle:
                         FieldRef_LFR := RecRef_LRR.Field(PlanLevel_LT."Dim. Assign. Field No.");
-                        FieldRef_LFR.SetRange(FieldRefView_LFR.Value);
+                        FieldRef_LFR.SetRange(FieldRefView_LFR.Value());
                     end else
                         // wenn in oberer Ebene Dummy und in aktueller Ebene Verwendung von Dummy, dann dürfen keine normalen Elemente eingefügt werden
                         // z.B. Kreditor=DUMMY ---> Marke=NIKE
@@ -168,7 +168,7 @@ codeunit 5079354 "BET FN Plan. Dim. Assign. Mgt."
         FieldRef_LFR := RecRef_LRR.Field(CurrentLevel_LT."Dim. Assign. Field No.");
         FieldRef_LFR.SetRange(PlanDocLevelBuffer_PT."Index Code");
 
-        exit(not RecRef_LRR.IsEmpty);
+        exit(not RecRef_LRR.IsEmpty());
     end;
 
     /// <summary>
@@ -236,7 +236,7 @@ codeunit 5079354 "BET FN Plan. Dim. Assign. Mgt."
 
             // definierte Felder filtern und zuweisen (nur wenn alle benötigten Felder <> leer sind):
             if SetFiltersFromSetup(PlanSetup_LT, PlanDimAss_LT, PlanDimAss2_LT, PlanDimAss_LQ) then
-                if PlanDimAss_LT.IsEmpty then begin
+                if PlanDimAss_LT.IsEmpty() then begin
                     EntryNo_L += 1;
                     PlanDimAss2_LT."Entry No." := EntryNo_L;
                     PlanDimAss2_LT.Insert();
@@ -258,7 +258,7 @@ codeunit 5079354 "BET FN Plan. Dim. Assign. Mgt."
 
         for FieldNo_L := PlanSetup_PT.FieldNo("Dimension Assignment 1") to PlanSetup_PT.FieldNo("Dimension Assignment 4") do begin
             FieldRef_LFR := RecRef_LRR.Field(FieldNo_L);
-            Evaluate(IndexCode, FieldRef_LFR.Value);
+            Evaluate(IndexCode, FieldRef_LFR.Value());
             if PlanningLevel_LT.Get(IndexCode) then    // Code eingetragen
                 case PlanningLevel_LT."Index Table No." of
                     Database::Vendor:

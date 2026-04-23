@@ -198,7 +198,7 @@ page 5232583 "BET FN Item Picture Part"
         BETFNFashionDocumentDefault.SetRange("Source Table", Database::Item);
         BETFNFashionDocumentDefault.SetRange("Source SystemId", Rec.SystemId);
         BETFNFashionDocumentDefault.SetRange("Default Picture", true);
-        HasDefaultPic := not BETFNFashionDocumentDefault.IsEmpty;
+        HasDefaultPic := not BETFNFashionDocumentDefault.IsEmpty();
         if not HasDefaultPic and ShowDefaultPic then // default picture was deleted
             ShowDefaultPic := false;
 
@@ -209,7 +209,7 @@ page 5232583 "BET FN Item Picture Part"
         BETFNFashionDocumentGlob.SetRange("Use for Factbox Scrolling", true);
         if HasDefaultPic then
             BETFNFashionDocumentGlob.SetRange("Default Picture", false); // if the picture is already shown on the item record, do not show it again as fashion document
-        HasFnDocuments := not BETFNFashionDocumentGlob.IsEmpty;
+        HasFnDocuments := not BETFNFashionDocumentGlob.IsEmpty();
         if not HasFnDocuments and (ShowFnDoc > 0) then  // fashion documents were deleted
             ShowFnDoc := 0;
 
@@ -222,7 +222,7 @@ page 5232583 "BET FN Item Picture Part"
                 end;
             HasFnDocuments:        // fashion documents
                 begin
-                    FnDocCount := BETFNFashionDocumentGlob.Count;
+                    FnDocCount := BETFNFashionDocumentGlob.Count();
                     if ShowFnDoc > 0 then
                         if FnDocCount < ShowFnDoc then
                             ShowFnDoc := 0;

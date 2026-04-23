@@ -83,7 +83,7 @@ codeunit 5079302 "BET FN Rej. Transfer Order Mgt"
 
         // Set cancel qty on item request lines        
         if BETFNItemRequestLine.FindSet(true) then begin
-            BETFNDialogMgt.OpenDialog(BETFNItemRequestLine.Count, RejectTransferOrderMsg);
+            BETFNDialogMgt.OpenDialog(BETFNItemRequestLine.Count(), RejectTransferOrderMsg);
             repeat
                 BETFNDialogMgt.UpdateDialog(0);
 
@@ -153,7 +153,7 @@ codeunit 5079302 "BET FN Rej. Transfer Order Mgt"
         BETFNItemRequestLine.SetRange(Canceled, true);
 
         if BETFNItemRequestLine.FindSet(true) then begin
-            BETFNDialogMgt.OpenDialog(BETFNItemRequestLine.Count, ForwardingProcessMsg);
+            BETFNDialogMgt.OpenDialog(BETFNItemRequestLine.Count(), ForwardingProcessMsg);
             repeat
                 BETFNDialogMgt.UpdateDialog(0);
                 CreateTransferOrderRejectionLine(TransferHeader, BETFNItemRequestLine);
@@ -357,7 +357,7 @@ codeunit 5079302 "BET FN Rej. Transfer Order Mgt"
     var
         TransferHeader: Record "Transfer Header";
     begin
-        TransferHeader.GetBySystemId(ErrorInfo.SystemId);
+        TransferHeader.GetBySystemId(ErrorInfo.SystemId());
         "Code"(TransferHeader);
     end;
 

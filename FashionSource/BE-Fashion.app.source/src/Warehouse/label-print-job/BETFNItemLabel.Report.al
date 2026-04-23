@@ -146,7 +146,7 @@ report 5079340 "BET FN Item Label"
     var
         Company_LT: Record Company;
     begin
-        Company_LT.Get(CompanyName);
+        Company_LT.Get(CompanyName());
         CompanyName_G := Company_LT."Display Name";
 
         CompanyInformation_GT.Get();

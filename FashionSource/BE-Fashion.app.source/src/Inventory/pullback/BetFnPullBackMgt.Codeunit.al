@@ -63,7 +63,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
         if not PullBackGetItem_LR.GetItemFilter(Item_LT) then
             Error(Canceled_Err);
 
-        if Item_LT.GetFilters = '' then
+        if Item_LT.GetFilters() = '' then
             Error(InsertFilter_Err);
 
         Dialog_LC.OpenDialog(Item_LT.Count(), GetItems_Lbl);
@@ -96,7 +96,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
         PullBackHeader_PT.Get(PullBackHeader_PT."No.");
         PullBackHeader_PT.Validate(Status, PullBackHeader_PT.Status::Prepared);
         PullBackHeader_PT."Item Colour Filtertext" :=
-            CopyStr(Item_LT.GetFilters, 1, MaxStrLen(PullBackHeader_PT."Item Colour Filtertext"));
+            CopyStr(Item_LT.GetFilters(), 1, MaxStrLen(PullBackHeader_PT."Item Colour Filtertext"));
         PullBackHeader_PT.Modify();
     end;
 
@@ -234,7 +234,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
         PullBackHeader_PT.Get(PullBackHeader_PT."No.");
         PullBackHeader_PT.Validate(Status, PullBackHeader_PT.Status::Prepared);
         PullBackHeader_PT."Location Filtertext" :=
-            CopyStr(TempAllFilters_LT.GetFilters, 1, MaxStrLen(PullBackHeader_PT."Location Filtertext"));
+            CopyStr(TempAllFilters_LT.GetFilters(), 1, MaxStrLen(PullBackHeader_PT."Location Filtertext"));
         PullBackHeader_PT."Locationgroup Filter" := CopyStr(TempAllFilters_LT.GetFilter("BET FN Location Group Filter"), 1, 10);
         PullBackHeader_PT.Modify();
     end;
@@ -281,7 +281,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
             PullBackFromLocation_LT.DeleteAll(true);
         end;
 
-        if (Location_LT.GetFilters = '') and (LocationGroupFilter_L = '') then
+        if (Location_LT.GetFilters() = '') and (LocationGroupFilter_L = '') then
             Error(InsertLocationFilter_Err);
 
         if LocationGroupFilter_L <> '' then begin

@@ -657,7 +657,7 @@ page 5407867 "Item Lot Subpage"
         i: Integer;
     begin
         TempBETFNSizesAssignedMatrix.Reset();
-        if not TempBETFNSizesAssignedMatrix.IsEmpty then
+        if not TempBETFNSizesAssignedMatrix.IsEmpty() then
             TempBETFNSizesAssignedMatrix.DeleteAll();
 
         if PKFirstRecInCurrSetDictionary.ContainsKey(Rec."Size Run Type Code") then

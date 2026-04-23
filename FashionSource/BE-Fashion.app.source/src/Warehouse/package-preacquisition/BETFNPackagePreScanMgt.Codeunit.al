@@ -41,7 +41,7 @@
         BETFNPackagePreacquHeader.TestField("No.");
         BETFNPackagePreacquHeader.TestField("Purchase Order No.");
 
-        UserSetup.Get(UserId);
+        UserSetup.Get(UserId());
         if UserSetup."BET FN Vendor No." <> '' then
             BETFNPackagePreacquHeader.TestField("Vendor No.");
 
@@ -102,7 +102,7 @@
         if ScanField = '' then
             exit;
 
-        UserSetup.Get(UserId);
+        UserSetup.Get(UserId());
         if UserSetup."BET FN Vendor No." <> '' then
             BETFNPackagePreScanBuf.TestField("Vendor No.");
         BETFNPackagePreScanBuf.TestField("Purchase Order No.");

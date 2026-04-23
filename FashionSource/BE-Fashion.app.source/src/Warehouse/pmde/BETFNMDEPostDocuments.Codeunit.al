@@ -1739,8 +1739,8 @@ codeunit 5407671 "BET FN MDE Post Documents"
 
             OnAfterSetFieldsOnBETFNMDEProcess(BETFNMDEProcess, Location, BinContent);
 
-            if BinContent.Count > 1 then
-                BETFNMDEProcess."First Bin Text" := BETFNMDEProcess."First Bin Text" + StrSubstNo(MoreBinsTxt, Format(BinContent.Count - 1));
+            if BinContent.Count() > 1 then
+                BETFNMDEProcess."First Bin Text" := BETFNMDEProcess."First Bin Text" + StrSubstNo(MoreBinsTxt, Format(BinContent.Count() - 1));
 
         end else begin
             BETFNMDEProcess."First Bin allready ass." := '';

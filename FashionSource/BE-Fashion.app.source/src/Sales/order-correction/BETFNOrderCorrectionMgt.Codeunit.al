@@ -385,7 +385,7 @@ codeunit 5079261 "BET FN Order Correction Mgt"
                         NewSalesLine.SetRange("Document Type", SalesLine_LT."Document Type");
                         NewSalesLine.SetRange("Document No.", SalesLine_LT."Document No.");
                         NewSalesLine.SetRange("Line No.", NewLineNo);
-                        if NewSalesLine.IsEmpty then
+                        if NewSalesLine.IsEmpty() then
                             exit(NewLineNo)
                         else begin
                             SalesLine_LT.SetRange("Line No.");

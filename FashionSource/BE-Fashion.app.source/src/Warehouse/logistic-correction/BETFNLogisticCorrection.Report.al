@@ -59,7 +59,7 @@
                     NextLineNo := BETFNLogisticCorrectionLn."Line No.";
 
                 if not HideValidationDialog then
-                    BETFNDialogMgt.OpenDialog(Item.Count, CalculatingLinesMsg);
+                    BETFNDialogMgt.OpenDialog(Item.Count(), CalculatingLinesMsg);
                 LineCount := 0;
                 ItemsBlocked := false;
 
@@ -125,7 +125,7 @@
                                         LastWhseEntry := WhseEntry;
                                         Bin.SetRange("Location Code", WhseEntry."Location Code");
                                         Bin.SetRange(Code, WhseEntry."Bin Code");
-                                        if (not Bin.IsEmpty) and LogisticCorrectionLnIsEmpty(BETFNLogisticCorrectionHdr."No.", WhseEntry."Location Code", WhseEntry."Bin Code", WhseEntry."Item No.", WhseEntry."Variant Code") then begin
+                                        if (not Bin.IsEmpty()) and LogisticCorrectionLnIsEmpty(BETFNLogisticCorrectionHdr."No.", WhseEntry."Location Code", WhseEntry."Bin Code", WhseEntry."Item No.", WhseEntry."Variant Code") then begin
                                             CalcQuantity(WhseEntry."Location Code", WhseEntry."Bin Code", WhseEntry."Item No.", WhseEntry."Variant Code", Quantity);
                                             if Quantity > 0 then begin
                                                 BETFNLogisticCorrectionMgt.CreateLogisticCorrectionLine(BETFNLogisticCorrectionHdr, BETFNLogisticCorrectionLn,

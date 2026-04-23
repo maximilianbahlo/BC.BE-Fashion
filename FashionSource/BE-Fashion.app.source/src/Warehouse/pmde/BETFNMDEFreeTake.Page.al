@@ -120,7 +120,7 @@ page 5407677 "BET FN MDE Free Take"
                     BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
                 begin
                     if not BETFNMDEGeneralMgt.SKUInformationShowBinsFromItemVariant(TempBETFNMDEProcess."Last Item No. Scanned", TempBETFNMDEProcess."Last Item Variant Scanned") then
-                        BETFNMDEGeneralMgt.ShowErrorText(GetLastErrorText);
+                        BETFNMDEGeneralMgt.ShowErrorText(GetLastErrorText());
                 end;
             }
             action(Picture)

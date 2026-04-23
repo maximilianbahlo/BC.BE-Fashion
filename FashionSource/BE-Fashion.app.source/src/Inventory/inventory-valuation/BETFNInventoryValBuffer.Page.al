@@ -283,9 +283,9 @@ page 5594085 "BET FN Inventory Val. Buffer"
         RecordRef_L: RecordRef;
     begin
         Clear(TempInventoryValBuffer_GTT);
-        if SourceDocument_PT.IsRecord then begin
+        if SourceDocument_PT.IsRecord() then begin
             RecordRef_L.GetTable(SourceDocument_PT);
-            case RecordRef_L.Number of
+            case RecordRef_L.Number() of
                 Database::"BET FN Inventory Val. Header":
                     begin
                         RecordRef_L.SetTable(InventoryValHeader_LT);

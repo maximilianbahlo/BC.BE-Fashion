@@ -107,7 +107,7 @@ page 5407551 "BET FN IT Activities"
             Rec.Init();
             Rec.Insert();
         end;
-        Rec.SetFilter("Location Filter WHS", WMSManagement.GetWarehouseEmployeeLocationFilter(CopyStr(UserId, 1, 50)));
+        Rec.SetFilter("Location Filter WHS", WMSManagement.GetWarehouseEmployeeLocationFilter(CopyStr(UserId(), 1, 50)));
     end;
 }
 

@@ -686,7 +686,7 @@ tableextension 5407866 "BET FN Location Ext" extends Location
         BETFNLocationAttrCategory: Record "BET FN Location Attr Category";
         GraphMgtGeneralTools: Codeunit "Graph Mgt - General Tools";
     begin
-        if IsTemporary then
+        if IsTemporary() then
             exit;
 
         if not GraphMgtGeneralTools.IsApiEnabled() then

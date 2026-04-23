@@ -244,7 +244,7 @@ codeunit 5232657 "Avail Doc Assemb Item" implements "I Availability Document Cal
         AssemblyHeader.ChangeCompany(AvailabilityDocumentAssigned."Company Name");
         AssemblyHeader.Get(AssemblyHeader."Document Type"::Order, AvailabilityDocumentAssigned."Document No.");
 
-        if CompanyName <> AvailabilityDocumentAssigned."Company Name" then
+        if CompanyName() <> AvailabilityDocumentAssigned."Company Name" then
             Hyperlink(GetUrl(ClientType::Current, AvailabilityDocumentAssigned."Company Name", ObjectType::Page, PageID, AssemblyHeader))
         else
             Page.Run(PageID, AssemblyHeader);

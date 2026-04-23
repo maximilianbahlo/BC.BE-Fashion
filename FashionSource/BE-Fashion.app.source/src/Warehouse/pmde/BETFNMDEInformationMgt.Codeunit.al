@@ -92,7 +92,7 @@ codeunit 5407680 "BET FN MDE Information Mgt"
             TempWarehouseActivityHeader_LTT.SetCurrentKey("BET FN MDE Sorting Sequence");
 
             //1. mir zugwiesen
-            WarehouseActivityHeader_PT.SetRange("Assigned User ID", UserId);
+            WarehouseActivityHeader_PT.SetRange("Assigned User ID", UserId());
             MDEGeneralMgt_LC.CollectWhseActivityHeaders(TempWarehouseActivityHeader_LTT, WarehouseActivityHeader_PT, DocsCounter_L, EnoughDocs_L, NoOfDocumentsAllow_L);
             //2. Leer
             WarehouseActivityHeader_PT.SetRange("Assigned User ID", '');

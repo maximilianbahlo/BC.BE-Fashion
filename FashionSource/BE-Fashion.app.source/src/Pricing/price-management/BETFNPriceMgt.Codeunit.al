@@ -950,7 +950,7 @@ codeunit 5079252 "BET FN Price Mgt"
                 begin
                     DefaultPriceListCode := PriceListManagement.GetDefaultPriceListCode(PriceListHeader."Price Type"::Sale, PriceListHeader."Source Group"::Customer, true);
                     if not PriceListHeader.Get(DefaultPriceListCode) then
-                        Error(PriceListMissingErr, DefaultPriceListCode, SalesReceivablesSetup.TableCaption)
+                        Error(PriceListMissingErr, DefaultPriceListCode, SalesReceivablesSetup.TableCaption())
                 end;
             PriceMgtSalesPriceList::"New Price List":
                 BETFNHelpersPriceCalc.CreatePriceListHeader(PriceListHeader,
@@ -1034,8 +1034,8 @@ codeunit 5079252 "BET FN Price Mgt"
         PriceListLine.SetFilter("Ending Date", '%1|>=%2', 0D, BETFNPriceMgtDetailLine."Reduction Date");
         OnAfterFilterPriceListLines(PriceListLine, BETFNPriceMgtDetailLine, BETFNPriceMgtLine);
         if PriceListLine.FindSet(true) then begin
-            if not TempPriceListHeader.IsTemporary then
-                Error(RecordNoTemporaryErr, 'TempPriceListHeader', TempPriceListHeader.TableCaption);
+            if not TempPriceListHeader.IsTemporary() then
+                Error(RecordNoTemporaryErr, 'TempPriceListHeader', TempPriceListHeader.TableCaption());
 
             TempPriceListHeader.Reset();
             TempPriceListHeader.DeleteAll();

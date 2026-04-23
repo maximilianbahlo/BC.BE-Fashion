@@ -201,7 +201,7 @@ page 5407743 "BET FN Curr Plan BalbyPeriods"
         if CurrencyCode_G <> '' then
             PurchaseLine_LT.SetRange("Currency Code", CurrencyCode_G);
 
-        if not PurchaseLine_LT.IsEmpty then begin
+        if not PurchaseLine_LT.IsEmpty() then begin
             PurchaseLine_LT.CalcSums("Amount Including VAT");
             AmountPurchase_P := PurchaseLine_LT."Amount Including VAT";
         end;
@@ -215,7 +215,7 @@ page 5407743 "BET FN Curr Plan BalbyPeriods"
         if CurrencyCode_G <> '' then
             BETFNCurrencyPurchase.SetRange(Currency, CurrencyCode_G);
         BETFNCurrencyPurchase.SetRange(Date, PeriodStart_P, PeriodEnd_P);
-        if not BETFNCurrencyPurchase.IsEmpty then begin
+        if not BETFNCurrencyPurchase.IsEmpty() then begin
             BETFNCurrencyPurchase.CalcSums(Amount);
             CurrencyPurchase_P := BETFNCurrencyPurchase.Amount;
         end;

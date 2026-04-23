@@ -55,7 +55,7 @@ codeunit 5407841 "BET FN C442SalesPostPrepmtsEH"
     var
         BETFNEmailDocumentMgt: Codeunit "BET FN Email Document Mgt";
     begin
-        if SalesInvoiceHeader.IsTemporary then
+        if SalesInvoiceHeader.IsTemporary() then
             exit;
         BETFNEmailDocumentMgt.CreateEmailDocumentEntryWithSourceNo(SalesInvoiceHeader."No.", Database::"Sales Invoice Header", SalesInvoiceHeader.SystemId, false, "BET FN Email Doc. Entry Type"::Invoice);
     end;
@@ -65,7 +65,7 @@ codeunit 5407841 "BET FN C442SalesPostPrepmtsEH"
     var
         BETFNEmailDocumentMgt: Codeunit "BET FN Email Document Mgt";
     begin
-        if SalesCrMemoHeader.IsTemporary then
+        if SalesCrMemoHeader.IsTemporary() then
             exit;
         BETFNEmailDocumentMgt.CreateEmailDocumentEntryWithSourceNo(SalesCrMemoHeader."No.", Database::"Sales Cr.Memo Header", SalesCrMemoHeader.SystemId, false, "BET FN Email Doc. Entry Type"::"Cr.Memo");
     end;
