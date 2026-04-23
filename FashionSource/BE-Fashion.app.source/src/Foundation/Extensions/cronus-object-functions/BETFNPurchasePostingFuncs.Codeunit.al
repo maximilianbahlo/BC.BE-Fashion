@@ -363,7 +363,15 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
     var
         EDIExportEntry_LT: Record "BET FN EDI Export Entry";
         ConsignmentMgt_LC: Codeunit "BET FN Consignment Mgt";
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+
+        this.OnBeforeUpdateEDIExportEntryForInvoice(PurchInvLine_PT, IsHandled);
+
+        if IsHandled then
+            exit;
+
         if PurchInvLine_PT."BET FN Source Type" = Database::"BET FN EDI Export Entry" then begin
             EDIExportEntry_LT.ReadIsolation := EDIExportEntry_LT.ReadIsolation::UpdLock;
 
@@ -700,6 +708,11 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeModifyPurchHdr_CreateAndPostCrMemo_FN(var PurchaseHeader_LT: Record "Purchase Header"; PurchInvHeader_LT: Record "Purch. Inv. Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeUpdateEDIExportEntryForInvoice(var PurchInvLine: Record "Purch. Inv. Line"; var IsHandled: Boolean)
     begin
     end;
 }

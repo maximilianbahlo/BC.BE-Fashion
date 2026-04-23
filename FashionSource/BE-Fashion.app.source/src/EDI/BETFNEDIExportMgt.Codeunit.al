@@ -889,7 +889,15 @@ codeunit 5407707 "BET FN EDI Export Mgt"
     var
         EDIExportEntry_LT: Record "BET FN EDI Export Entry";
         ConsignmentMgt_LC: Codeunit "BET FN Consignment Mgt";
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+
+        this.OnBeforeUpdateEDIExportEntryForCrMemo(PurchCrMemoLine_PT, IsHandled);
+
+        if IsHandled then
+            exit;
+
         // EDI Exportposten aktualisieren bei Buchung der Einkaufsgutschrift
         if PurchCrMemoLine_PT."BET FN Source Type" = Database::"BET FN EDI Export Entry" then begin
             EDIExportEntry_LT.ReadIsolation := EDIExportEntry_LT.ReadIsolation::UpdLock;
@@ -1053,6 +1061,11 @@ codeunit 5407707 "BET FN EDI Export Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterCheckCreateOUTSLSRPTForExportHdr(var BETFNEDIPartner: Record "BET FN EDI Partner"; var BETFNEDIExportHeader: Record "BET FN EDI Export Header"; var ErrorText: Text; var Result: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeUpdateEDIExportEntryForCrMemo(var PurchCrMemoLine: Record "Purch. Cr. Memo Line"; var IsHandled: Boolean)
     begin
     end;
 }
