@@ -118,16 +118,6 @@
       "justification": "[modified from Warning] XML documentation must match procedure signature"
     },
     {
-      "id": "FC0001",
-      "action": "None",
-      "justification": "[modified from Warning] Semicolon after method or trigger declaration"
-    },
-    {
-      "id": "FC0003",
-      "action": "None",
-      "justification": "[modified from Warning] Use parenthesis for function calls"
-    },
-    {
       "id": "LC0003",
       "action": "Warning",
       "justification": "[modified from Info] Object ID should not be in declaration"

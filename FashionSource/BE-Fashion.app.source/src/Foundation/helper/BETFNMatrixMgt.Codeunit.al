@@ -8391,52 +8391,52 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeInitMatrixTransferLine(var MatrixBuffer: Record "BET FN Matrix Buffer"; TransferLine: Record "Transfer Line"; ColoursAssigned: Record "BET FN Colours Assigned"; SizeRunsAssigned: Record "BET FN Size Runs Assigned"; var RecRefCurrentSize_LTR: RecordRef; var NextEntryNo_L: Integer; var CurrentEntryNoSize: Integer);
+    local procedure OnBeforeInitMatrixTransferLine(var MatrixBuffer: Record "BET FN Matrix Buffer"; TransferLine: Record "Transfer Line"; ColoursAssigned: Record "BET FN Colours Assigned"; SizeRunsAssigned: Record "BET FN Size Runs Assigned"; var RecRefCurrentSize_LTR: RecordRef; var NextEntryNo_L: Integer; var CurrentEntryNoSize: Integer)
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterGetColoursAssigned(ColoursAssigned_LTR: Record "BET FN Colours Assigned"; var MatrixBuffer: Record "BET FN Matrix Buffer");
+    local procedure OnAfterGetColoursAssigned(ColoursAssigned_LTR: Record "BET FN Colours Assigned"; var MatrixBuffer: Record "BET FN Matrix Buffer")
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeFindColoursAssigned_CreateMatrixFromSlsLine(var ColoursAssigned: Record "BET FN Colours Assigned"; SalesLine: Record "Sales Line"; IsCompleteDocument: Boolean; ShowAllColours: Boolean);
+    local procedure OnBeforeFindColoursAssigned_CreateMatrixFromSlsLine(var ColoursAssigned: Record "BET FN Colours Assigned"; SalesLine: Record "Sales Line"; IsCompleteDocument: Boolean; ShowAllColours: Boolean)
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeFindColoursAssigned_CreateMatrixFromPurchLineSize(var ColoursAssigned: Record "BET FN Colours Assigned"; var MatrixBuffer: Record "BET FN Matrix Buffer");
+    local procedure OnBeforeFindColoursAssigned_CreateMatrixFromPurchLineSize(var ColoursAssigned: Record "BET FN Colours Assigned"; var MatrixBuffer: Record "BET FN Matrix Buffer")
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeCreatePrintMatrixContainerBuffer_FillPrintContainerFromT36_FN(var PrintMatrixContainerBuffer: Record "BET FN Print Matrix Container"; var TempSalesLine: Record "Sales Line");
+    local procedure OnBeforeCreatePrintMatrixContainerBuffer_FillPrintContainerFromT36_FN(var PrintMatrixContainerBuffer: Record "BET FN Print Matrix Container"; var TempSalesLine: Record "Sales Line")
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeCreatePrintMatrixContainerBuffer_FillPrintContainerFromT112_FN(SalesInvoiceLine: Record "Sales Invoice Line"; SalesInvoiceHeader: Record "Sales Invoice Header"; var PrintMatrixContainerBuffer: Record "BET FN Print Matrix Container");
+    local procedure OnBeforeCreatePrintMatrixContainerBuffer_FillPrintContainerFromT112_FN(SalesInvoiceLine: Record "Sales Invoice Line"; SalesInvoiceHeader: Record "Sales Invoice Header"; var PrintMatrixContainerBuffer: Record "BET FN Print Matrix Container")
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeFindWhseShptLine_FillPrintContainerPickingDoc(var WhsShipLine: Record "Warehouse Shipment Line"; WhsShipHeader: Record "Warehouse Shipment Header");
+    local procedure OnBeforeFindWhseShptLine_FillPrintContainerPickingDoc(var WhsShipLine: Record "Warehouse Shipment Line"; WhsShipHeader: Record "Warehouse Shipment Header")
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeCreatePrintMatrixContainerBuffer_FillPrintContainerFromT7322_FN(PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header"; PostedWhseShipmentLine: Record "Posted Whse. Shipment Line"; var PrintMatrixContainerBuffer: Record "BET FN Print Matrix Container");
+    local procedure OnBeforeCreatePrintMatrixContainerBuffer_FillPrintContainerFromT7322_FN(PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header"; PostedWhseShipmentLine: Record "Posted Whse. Shipment Line"; var PrintMatrixContainerBuffer: Record "BET FN Print Matrix Container")
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeCreatePrintMatrixContainerBuffer_FillPrintContainerFromT5740_FN(TransferHeader: Record "Transfer Header"; TransferLine: Record "Transfer Line"; var PrintMatrixContainerBuffer: Record "BET FN Print Matrix Container");
+    local procedure OnBeforeCreatePrintMatrixContainerBuffer_FillPrintContainerFromT5740_FN(TransferHeader: Record "Transfer Header"; TransferLine: Record "Transfer Line"; var PrintMatrixContainerBuffer: Record "BET FN Print Matrix Container")
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeCreateLineTariffNo_FN(DocumentNo: Code[20]; ItemNo: Code[20]; var Quantity: Decimal; var Amount: Decimal; var Weight: Decimal; var TariffNoBuffer: Record "BET FN Print Matrix Container"; Item: Record Item);
+    local procedure OnBeforeCreateLineTariffNo_FN(DocumentNo: Code[20]; ItemNo: Code[20]; var Quantity: Decimal; var Amount: Decimal; var Weight: Decimal; var TariffNoBuffer: Record "BET FN Print Matrix Container"; Item: Record Item)
     begin
     end;
 

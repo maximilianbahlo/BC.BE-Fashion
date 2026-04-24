@@ -360,7 +360,7 @@ codeunit 5138672 "Process Chain Date Mgt"
             ProcessChainLn2.SetRange("Document No.", ProcessChainLn."Document No.");
             SetStatusFilterNotUpdateForProcessChainLn(ProcessChainLn2);
 #pragma warning disable AA0008
-            if ProcessChainLn2.Find then   // has to be Find and not Find('-')!
+            if ProcessChainLn2.Find() then   // has to be Find and not Find('-')!
 #pragma warning restore AA0008
                 repeat
                     if TotalCalculation then
@@ -426,7 +426,7 @@ codeunit 5138672 "Process Chain Date Mgt"
             ProcessChainLn2.SetRange("Document No.", ProcessChainLn."Document No.");
             SetStatusFilterNotUpdateForProcessChainLn(ProcessChainLn2);
 #pragma warning disable AA0008
-            if ProcessChainLn2.Find then  // has to be Find and not Find('-')!
+            if ProcessChainLn2.Find() then  // has to be Find and not Find('-')!
 #pragma warning restore AA0008
                 repeat
                     if TotalCalculation then
