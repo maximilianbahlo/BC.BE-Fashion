@@ -176,7 +176,7 @@
             while PackagesArchive_LQ.Read() do
                 PickPerDayPackageArchive_L += PackagesArchive_LQ.Sum_Quantity;
 
-        exit(PickPerDayPackage_L + PickPerDayPackageArchive_L);
+        exit(Round(PickPerDayPackage_L + PickPerDayPackageArchive_L, 1));
     end;
 }
 
