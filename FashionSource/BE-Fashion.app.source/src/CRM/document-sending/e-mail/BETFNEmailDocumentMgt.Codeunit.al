@@ -51,6 +51,10 @@ codeunit 5079207 "BET FN Email Document Mgt"
         SendEmailQst: Label 'Do you want to send an email for document %1 %2?\Continue?', Comment = '%1 %2';
         TableCaption: Text;
     begin
+        Clear(IsHandled);
+        OnBeforeCreateAndSendEmailDocumentEntryFromDocument(SourceType, SourceSystemId, IsHandled);
+        if IsHandled then
+            exit;
         //Aufruf aus Beleg (geb. Gutschrift / geb. Rechnung)
         //Posten Erzeugen
         //Posten vorhanden
@@ -169,7 +173,13 @@ codeunit 5079207 "BET FN Email Document Mgt"
     var
         BETFNEmailDocumentEntry: Record "BET FN Email Document Entry";
         EntryNo: Integer;
+        IsHandled: Boolean;
     begin
+        Clear(IsHandled);
+        OnBeforeCreateEmailDocumentEntryWithSourceNo(SourceNo, SourceType, SourceSystemId, Manual, EntryType, EntryNo, IsHandled);
+        if IsHandled then
+            exit(EntryNo);
+
         //direkter Aufruf C 80 mit manual = false
         if SourceType = 0 then
             exit;
@@ -931,4 +941,16 @@ codeunit 5079207 "BET FN Email Document Mgt"
     local procedure OnAfterChangeMailSendTo(var TempEmailItem: Record "Email Item" temporary; var IsFromPostedDoc: Boolean; var PostedDocNo: Code[20]; var HideDialog: Boolean; var ReportUsage: Integer)
     begin
     end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateAndSendEmailDocumentEntryFromDocument(SourceType: Integer; SourceSystemId: Guid; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateEmailDocumentEntryWithSourceNo(SourceNo: Code[20]; SourceType: Integer; SourceSystemId: Guid; Manual: Boolean; EntryType: Enum "BET FN Email Doc. Entry Type"; var EntryNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+
 }
