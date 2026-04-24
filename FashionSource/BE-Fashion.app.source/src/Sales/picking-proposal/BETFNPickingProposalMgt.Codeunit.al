@@ -25,7 +25,8 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                       tabledata "Value Entry" = r,
                       tabledata "Warehouse Entry" = r,
                       tabledata "Warehouse Shipment Header" = rim,
-                      tabledata "Warehouse Shipment Line" = rm;
+                      tabledata "Warehouse Shipment Line" = rm,
+                      tabledata "BET FN Customer Block Reason" = r;
 
     var
         SkipAskConfirm_G: Boolean;
@@ -1540,10 +1541,15 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                 until PickingProposalPreselection_LT.Next() = 0;
         until PickingProposalPreselection_PT.Next() = 0;
 
-        if PickingProposalHeader_PT.Status <> PickingProposalHeader_PT.Status::Allocated then begin
-            PickingProposalHeader_PT.Status := PickingProposalHeader_PT.Status::Allocated;
-            PickingProposalHeader_PT.Modify();
-        end;
+        PickingProposalPreselection_LT.Reset();
+        PickingProposalPreselection_LT.SetRange("Document No.", PickingProposalHeader_PT."No.");
+        PickingProposalPreselection_LT.SetRange("Line Type", PickingProposalPreselection_LT."Line Type"::"Sales Order");
+        PickingProposalPreselection_LT.SetRange(Allocated, true);
+        if not PickingProposalPreselection_LT.IsEmpty() then
+            if PickingProposalHeader_PT.Status <> PickingProposalHeader_PT.Status::Allocated then begin
+                PickingProposalHeader_PT.Status := PickingProposalHeader_PT.Status::Allocated;
+                PickingProposalHeader_PT.Modify();
+            end;
 
         PreselectionSetAllocated(PickingProposalHeader_PT);
         Dialog_L.Close();
@@ -1942,6 +1948,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
 
     procedure PickProposalFromSingleOrder(SalesHeader_PT: Record "Sales Header"; ShowWhseShipments_P: Boolean; ReleaseWhseShipments_P: Boolean)
     var
+        CustomerBlockReason_LT: Record "BET FN Customer Block Reason";
         PickingProposalAggregation_LT: Record "BET FN Picking Proposal Agg";
         PickingProposalHeader_LT: Record "BET FN Picking Proposal Header";
         PickingProposalPresFilter_LT: Record "BET FN Picking Prpsl Pres Fltr";
@@ -1954,7 +1961,9 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         PickingProposalMgt_LC: Codeunit "BET FN Picking Proposal Mgt";
         WhseShipmentRelease_LC: Codeunit "Whse.-Shipment Release";
         WarehouseShipment_LF: Page "Warehouse Shipment";
+        AllocationBlocked_L: Boolean;
         NextLineNo_L: Integer;
+        AllocationBlockedMsg: Label 'Allocation is blocked for sales order %1 due to customer block reason %2. Picking proposal was created but no warehouse shipment.', Comment = '%1 = Sales Order No., %2 = Block Reason Code';
         NoWHSShipmentCreatedErr: Label 'No whs. shipment created.';
         StartedFromOrderTxt: Label 'Started directly from sales order %1.', Comment = '%1';
     begin
@@ -1964,6 +1973,11 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
 
         if SalesHeader_PT.Status = SalesHeader_PT.Status::Open then
             SalesHeader_PT.TestField(Status, SalesHeader_PT.Status::Released);
+
+        AllocationBlocked_L := false;
+        if SalesHeader_PT."BET FN Customer Block Rsn Code" <> '' then
+            if CustomerBlockReason_LT.Get(SalesHeader_PT."BET FN Customer Block Rsn Code") then
+                AllocationBlocked_L := CustomerBlockReason_LT."Block Allocation";
 
         PickingProposalHeader_LT.Init();
         PickingProposalHeader_LT."No." := '';
@@ -1992,6 +2006,15 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
 
         PickingProposalMgt_LC.Preselection(PickingProposalPresFilter_LT, PickingProposalHeader_LT, true, '', '', '');
         PickingProposalMgt_LC.AllocateSalesOrderLines(SalesLine_LT, PickingProposalHeader_LT, NextLineNo_L, SalesHeader_PT."BET FN Customer Block Rsn Code");
+
+        if AllocationBlocked_L then begin
+            PickingProposalHeader_LT.Get(PickingProposalHeader_LT."No.");
+            FinishPickingProposal(PickingProposalHeader_LT, false);
+            if ShowWhseShipments_P then
+                Message(AllocationBlockedMsg, SalesHeader_PT."No.", SalesHeader_PT."BET FN Customer Block Rsn Code");
+            exit;
+        end;
+
         PickingProposalMgt_LC.CreateWhseShipments(PickingProposalHeader_LT, PickingProposalAggregation_LT, false,
                                                   TempWhseShpmtHeader_LTT, TempCustomer_LTT, true);
 
