@@ -10,7 +10,6 @@ codeunit 5407514 "BET FN Adviced Cubage Cht Mgt"
                       tabledata "Transport Method" = ri;
 
     var
-        UserChartPeriodSetup_GT: Record "BET FN User Chart Period Setup";
         BETFNChartMgtFunctions: Codeunit "BET FN Chart Mgt Functions";
         TotalCubageTxt: Label 'Total Cubage';
 
@@ -36,8 +35,8 @@ codeunit 5407514 "BET FN Adviced Cubage Cht Mgt"
         BETFNUserChartPeriodSetup.Get(UserId());
 
         BusChartBuf_PT.Initialize();
-        BusChartBuf_PT."Period Length" := UserChartPeriodSetup_GT."Period Length";
-        BusChartBuf_PT."Period Filter Start Date" := UserChartPeriodSetup_GT."Start Date";
+        BusChartBuf_PT."Period Length" := BETFNUserChartPeriodSetup."Period Length";
+        BusChartBuf_PT."Period Filter Start Date" := BETFNUserChartPeriodSetup."Start Date";
         BusChartBuf_PT."Period Filter End Date" := 0D;
 
         NoOfPeriods_L := 5;
@@ -60,7 +59,7 @@ codeunit 5407514 "BET FN Adviced Cubage Cht Mgt"
         BETFNChartMgtFunctions.GetChartSetupForCurrentUser();
         BETFNUserChartPeriodSetup.Get(UserId());
 
-        BusChartBuf_PT."Period Length" := UserChartPeriodSetup_GT."Period Length";
+        BusChartBuf_PT."Period Length" := BETFNUserChartPeriodSetup."Period Length";
         ToDate_L := BusChartBuf_PT.GetXValueAsDate(BusChartBuf_PT."Drill-Down X Index");
         FromDate_L := BusChartBuf_PT.CalcFromDate(ToDate_L);
         MeasureValueString_L := BusChartBuf_PT.GetMeasureValueString(BusChartBuf_PT."Drill-Down Measure Index");
