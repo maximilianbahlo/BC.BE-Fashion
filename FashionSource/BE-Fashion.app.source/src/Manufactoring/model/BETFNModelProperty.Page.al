@@ -5,7 +5,7 @@
 page 5138708 "BET FN Model Property"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     AutoSplitKey = true;
     Caption = 'Model Property';
     PageType = List;

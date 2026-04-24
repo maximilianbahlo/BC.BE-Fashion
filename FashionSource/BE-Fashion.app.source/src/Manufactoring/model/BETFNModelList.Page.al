@@ -459,11 +459,28 @@ page 5138689 "BET FN Model List"
                     RunPageView = sorting("Item No.", Season);
                     Visible = CalcVisible_G;
                 }
+                action(AdvancedTextsNew)
+                {
+                    Caption = 'Advanced Texts';
+                    ToolTip = 'Advanced Texts';
+                    Image = NewSparkle;
+                    Visible = AdvancedTextsNewVisible_G;
+
+                    trigger OnAction()
+                    var
+                        BETFNAdvancedTextMgt: Codeunit "BET FN Advanced Text Mgt";
+                        RecordRef: RecordRef;
+                    begin
+                        RecordRef.GetTable(Rec);
+                        BETFNAdvancedTextMgt.EditAdvancedText(RecordRef, true);
+                    end;
+                }
                 action(AdvancedTexts)
                 {
                     Caption = 'Advanced Texts';
                     ToolTip = 'Advanced Texts';
-                    Image = Text;
+                    Image = Approve;
+                    Visible = AdvancedTextsVisible_G;
 
                     trigger OnAction()
                     var
@@ -1265,7 +1282,7 @@ page 5138689 "BET FN Model List"
                     ApplicationArea = All;
                     Caption = 'Create GTIN';
                     ToolTip = 'Create GTIN';
-                    Image = New;
+                    Image = BarCode;
                     trigger OnAction()
                     var
                         BETFNItemFunctions: Codeunit "BET FN Item Functions";
@@ -1367,6 +1384,9 @@ page 5138689 "BET FN Model List"
                 actionref(Calc_Promoted; Calc)
                 {
                 }
+                actionref(AdvancedTextsNew_Promoted; AdvancedTextsNew)
+                {
+                }
                 actionref(AdvancedTexts_Promoted; AdvancedTexts)
                 {
                 }
@@ -1412,6 +1432,8 @@ page 5138689 "BET FN Model List"
         ColourPosVisible_G: Boolean;
         ExtDocsNewVisible_G: Boolean;
         ExtDocsVisible_G: Boolean;
+        AdvancedTextsNewVisible_G: Boolean;
+        AdvancedTextsVisible_G: Boolean;
         MaterialNewVisible_G: Boolean;
         MaterialVisible_G: Boolean;
 
@@ -1511,8 +1533,11 @@ page 5138689 "BET FN Model List"
         BETFNColourPosition: Record "BET FN Colour Position";
         BETFNColourPositionMatrix: Record "BET FN Colour Position Matrix";
         BETFNModelProperty: Record "BET FN Model Property";
+        BETFNAdvancedTextMgt: Codeunit "BET FN Advanced Text Mgt";
         BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
         RecordRef: RecordRef;
+        AdvancedTextArray: array[4, 3] of Text;
+        OptionValueCaption: array[4] of Text;
     begin
         // [fashion-documents]...
         RecordRef.GetTable(Rec);
@@ -1594,6 +1619,16 @@ page 5138689 "BET FN Model List"
         end else begin
             CalcNewVisible_G := false;
             CalcVisible_G := true;
+        end;
+
+        RecordRef.GetTable(Item_P);
+        BETFNAdvancedTextMgt.FillAdvancedTextArray(RecordRef, AdvancedTextArray, OptionValueCaption);
+        if BETFNAdvancedTextMgt.CheckAdvancedTextExist(RecordRef, AdvancedTextArray) then begin
+            AdvancedTextsNewVisible_G := false;
+            AdvancedTextsVisible_G := true;
+        end else begin
+            AdvancedTextsNewVisible_G := true;
+            AdvancedTextsVisible_G := false;
         end;
     end;
 

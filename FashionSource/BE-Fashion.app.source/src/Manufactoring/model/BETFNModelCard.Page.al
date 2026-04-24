@@ -801,6 +801,19 @@ page 5138671 "BET FN Model Card"
                         Visible = AdmScaleMonitoringVisible;
                     }
                 }
+                action(CalcNew)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Calculations';
+                    ToolTip = 'Calculations';
+                    Image = NewSparkle;
+                    Visible = CalcNewVisible;
+
+                    RunObject = page "BET FN Calculation";
+                    RunPageLink = Season = field("BET FN Season"),
+                                        "Item No." = field("No.");
+                    RunPageMode = Create;
+                }
                 action(Calc)
                 {
                     ApplicationArea = All;
@@ -811,6 +824,41 @@ page 5138671 "BET FN Model Card"
                     RunPageLink = "Item No." = field("No.");
                     RunPageView = sorting("Item No.", Season);
                     Visible = CalcVisible;
+                }
+                action(AdvancedTextsNew)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Advanced Texts';
+                    ToolTip = 'Advanced Texts';
+                    Image = NewSparkle;
+                    Visible = AdvancedTextsNewVisible;
+
+                    trigger OnAction()
+                    var
+                        BETFNAdvancedTextMgt: Codeunit "BET FN Advanced Text Mgt";
+                        RecRef: RecordRef;
+                    begin
+                        RecRef.GetTable(Rec);
+                        BETFNAdvancedTextMgt.EditAdvancedText(RecRef, true);
+                    end;
+                }
+                action(AdvancedTexts)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Advanced Texts';
+                    ToolTip = 'Advanced Texts';
+                    Image = Approve;
+                    Visible = AdvancedTextsVisible;
+
+                    trigger OnAction()
+                    var
+                        BETFNAdvancedTextMgt: Codeunit "BET FN Advanced Text Mgt";
+                        RecRef: RecordRef;
+                    begin
+                        // Fashion TB
+                        RecRef.GetTable(Rec);
+                        BETFNAdvancedTextMgt.EditAdvancedText(RecRef, true);
+                    end;
                 }
             }
             group("&Item")
@@ -1312,23 +1360,6 @@ page 5138671 "BET FN Model Card"
                         Image = BinContent;
                         RunObject = page "Bin Content";
                         RunPageLink = "Item No." = field("No.");
-                    }
-                    action(AdvancedTexts)
-                    {
-                        ApplicationArea = All;
-                        Caption = 'Advanced Texts';
-                        ToolTip = 'Advanced Texts';
-                        Image = Text;
-
-                        trigger OnAction()
-                        var
-                            BETFNAdvancedTextMgt: Codeunit "BET FN Advanced Text Mgt";
-                            RecRef: RecordRef;
-                        begin
-                            // Fashion TB
-                            RecRef.GetTable(Rec);
-                            BETFNAdvancedTextMgt.EditAdvancedText(RecRef, true);
-                        end;
                     }
                 }
                 group(Montage)
@@ -1834,7 +1865,7 @@ page 5138671 "BET FN Model Card"
                     ApplicationArea = All;
                     Caption = 'Create Item Variants';
                     ToolTip = 'Create Item Variants';
-                    Image = New;
+                    Image = ItemVariant;
 
                     trigger OnAction()
                     var
@@ -1883,7 +1914,7 @@ page 5138671 "BET FN Model Card"
                     ApplicationArea = All;
                     Caption = 'Create GTIN';
                     ToolTip = 'Create GTIN';
-                    Image = New;
+                    Image = BarCode;
                     trigger OnAction()
                     var
                         BETFNItemFunctions: Codeunit "BET FN Item Functions";
@@ -1910,19 +1941,6 @@ page 5138671 "BET FN Model Card"
                         BETFNLotMgt.CreateLot(Rec);
                     end;
                 }
-                action(CalcNew)
-                {
-                    ApplicationArea = All;
-                    Caption = 'Create Calculation';
-                    ToolTip = 'Create Calculation';
-                    Image = NewDocument;
-                    Visible = CalcNewVisible;
-
-                    RunObject = page "BET FN Calculation";
-                    RunPageLink = Season = field("BET FN Season"),
-                                        "Item No." = field("No.");
-                    RunPageMode = Create;
-                }
             }
         }
         area(Promoted)
@@ -1930,9 +1948,18 @@ page 5138671 "BET FN Model Card"
             group(Category_New)
             {
                 Caption = 'New', Comment = 'Generated from the PromotedActionCategories property index 0.';
+                Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = 'AB#48689: Pending removal. Use the replacement promoted structure; this entry will be removed in version 32.0.';
+                ObsoleteTag = '30.0';
+
 
                 actionref("Create &Variants_Promoted"; "Create &Variants")
                 {
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'AB#48689: Pending removal. Use the replacement promoted structure; this entry will be removed in version 32.0.';
+                    ObsoleteTag = '30.0';
                 }
 #pragma warning disable AL0432                
                 actionref("Create &EAN Numbers_Promoted"; "Create &EAN Numbers")
@@ -1945,12 +1972,17 @@ page 5138671 "BET FN Model Card"
                 }
                 actionref("Create &GTIN Numbers_Promoted"; "Create &GTIN Numbers")
                 {
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'AB#48689: Pending removal. Use the replacement promoted structure; this entry will be removed in version 32.0.';
+                    ObsoleteTag = '30.0';
                 }
                 actionref("Create &Lots_Promoted"; "Create &Lots")
                 {
-                }
-                actionref(CalcNew_Promoted; CalcNew)
-                {
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'AB#48689: Pending removal. Use the replacement promoted structure; this entry will be removed in version 32.0.';
+                    ObsoleteTag = '30.0';
                 }
             }
             group(Category_Report)
@@ -2018,7 +2050,16 @@ page 5138671 "BET FN Model Card"
                 actionref(AdmScaleMonitoring_Promoted; AdmScaleMonitoring)
                 {
                 }
+                actionref(CalcNew_Promoted; CalcNew)
+                {
+                }
                 actionref(Calc_Promoted; Calc)
+                {
+                }
+                actionref(AdvancedTextsNew_Promoted; AdvancedTextsNew)
+                {
+                }
+                actionref(AdvancedTexts_Promoted; AdvancedTexts)
                 {
                 }
             }
@@ -2099,6 +2140,8 @@ page 5138671 "BET FN Model Card"
         DivisionVisible: Boolean;
         ExtDocsNewVisible: Boolean;
         ExtDocsVisible: Boolean;
+        AdvancedTextsNewVisible: Boolean;
+        AdvancedTextsVisible: Boolean;
         FDim1Visible: Boolean;
         FDim2Visible: Boolean;
         FDim3Visible: Boolean;
@@ -2185,6 +2228,7 @@ page 5138671 "BET FN Model Card"
         PlanningParameters."Dampener Quantity Enabled" := DampenerQtyEnabled;
         PlanningParameters."Overflow Level Enabled" := OverflowLevelEnabled;
     end;
+
     procedure BETFNShowAndEditableDim()
     var
         BETFNFashionDimensionMgt: Codeunit "BET FN Fashion Dimension Mgt.";
@@ -2230,8 +2274,11 @@ page 5138671 "BET FN Model Card"
         BETFNColourPosition: Record "BET FN Colour Position";
         BETFNColourPositionMatrix: Record "BET FN Colour Position Matrix";
         BETFNModelProperty: Record "BET FN Model Property";
+        BETFNAdvancedTextMgt: Codeunit "BET FN Advanced Text Mgt";
         BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
         RecRef: RecordRef;
+        AdvancedTextArray: array[4, 3] of Text;
+        OptionValueCaption: array[4] of Text;
     begin
         // [fashion-documents]..
         RecRef.GetTable(Rec);
@@ -2314,6 +2361,16 @@ page 5138671 "BET FN Model Card"
             CalcNewVisible := false;
             CalcVisible := true;
         end;
+
+        RecRef.GetTable(Item);
+        BETFNAdvancedTextMgt.FillAdvancedTextArray(RecRef, AdvancedTextArray, OptionValueCaption);
+        if BETFNAdvancedTextMgt.CheckAdvancedTextExist(RecRef, AdvancedTextArray) then begin
+            AdvancedTextsNewVisible := false;
+            AdvancedTextsVisible := true;
+        end else begin
+            AdvancedTextsNewVisible := true;
+            AdvancedTextsVisible := false;
+        end;
     end;
 
     local procedure UpdateSpecialPriceListsTxt(PriceType: Enum "Price Type")
@@ -2352,4 +2409,3 @@ page 5138671 "BET FN Model Card"
 
 
 }
-
