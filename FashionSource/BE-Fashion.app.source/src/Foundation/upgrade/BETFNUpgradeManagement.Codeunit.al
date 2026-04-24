@@ -73,6 +73,7 @@
                               tabledata "BET FN Price Notif. Entry" = rm,
                               tabledata "BET FN Regd Whse Activ Rqst" = r,
                               tabledata "BET FN Sales Bonus" = rm,
+                              tabledata "BET FN Sales Bonus Item" = r,
                               tabledata "BET FN Sanction Header" = r,
                               tabledata "BET FN Sanction Line" = r,
                               tabledata "BET FN Sanction Task" = r,
@@ -545,6 +546,10 @@
             UpgradeTagMgt.SetUpgradeTag(GetUpdateWarehouseShipmentNoOnPostedWarehouseAddCstTag());
         end;
 
+        if not UpgradeTagMgt.HasUpgradeTag(GetSalesBonusCalculationTag()) then begin
+            UpgradeSalesBonusCalculation();
+            UpgradeTagMgt.SetUpgradeTag(GetSalesBonusCalculationTag());
+        end;
     end;
     #region MoveBrandPictures
     /// <summary>
@@ -3440,6 +3445,26 @@
     end;
     #endregion ContainerTypeWhseReceiptAdvice
 
+    #region SalesBonusCalculation
+    local procedure GetSalesBonusCalculationTag(): Code[250]
+    begin
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('Be-Fashion-35440-SalesBonusCalculation-20260423');
+    end;
+
+    local procedure UpgradeSalesBonusCalculation()
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNSalesBonusItem: Record "BET FN Sales Bonus Item";
+    begin
+        if not BETFNSalesBonusItem.IsEmpty() then
+            if BETFNFashionSetup.Get() then begin
+                BETFNFashionSetup."Enable Sales Bonus" := true;
+                BETFNFashionSetup.Modify();
+            end;
+    end;
+    #endregion SalesBonusCalculation
+
     // Register the new upgrade tag for new companies when they are created.
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Upgrade Tag", OnGetPerCompanyUpgradeTags, '', false, false)]
     local procedure OnGetPerCompanyTags(var PerCompanyUpgradeTags: List of [Code[250]])
@@ -3501,5 +3526,6 @@
         PerCompanyUpgradeTags.Add(GetIdentNosTypeToEnumTag());
         PerCompanyUpgradeTags.Add(GetCopyPrintersBETFNShippingStationsRelRptTag());
         PerCompanyUpgradeTags.Add(GetShippingCostTypeOfCalculationEnumTag());
+        PerCompanyUpgradeTags.Add(GetSalesBonusCalculationTag());
     end;
 }

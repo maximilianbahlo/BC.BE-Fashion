@@ -1468,6 +1468,11 @@ table 5079200 "BET FN Fashion Setup"
             Caption = 'Overdue Tolerance Days';
             ToolTip = 'Specifies the number of days for overdue tolerance.';
         }
+        field(54; "Enable Sales Bonus"; Boolean)
+        {
+            Caption = 'Enable Sales Bonus';
+            ToolTip = 'Specifies whether the Sales Bonus feature is enabled. Search priority: 1. Item (most specific), 2. Brand+Subtype, 3. Brand, 4. Vendor+Subtype, 5. Vendor, 6. Sales Person+Subtype, 7. Sales Person.';
+        }
     }
 
     keys

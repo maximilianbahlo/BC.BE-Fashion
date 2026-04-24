@@ -222,6 +222,9 @@ page 5079200 "BET FN Fashion Setup"
                 field("Sales Reorder Order Type"; Rec."Sales Reorder Order Type")
                 {
                 }
+                field("Enable Sales Bonus"; Rec."Enable Sales Bonus")
+                {
+                }
                 field("Check Current Sales Season"; Rec."Check Current Sales Season")
                 {
                 }

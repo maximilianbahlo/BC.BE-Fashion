@@ -67,6 +67,7 @@ page 5079348 "BET FN Sales Bonus Item"
                 }
                 field("Bonus Code"; Rec."Bonus Code")
                 {
+                    Visible = false;
                 }
                 field("Sales Bonus Type"; Rec."Sales Bonus Type")
                 {
@@ -102,6 +103,8 @@ page 5079348 "BET FN Sales Bonus Item"
     trigger OnNewRecord(belowxrec: Boolean)
     begin
         UpdateEditable();
+        if Rec.GetFilter("Bonus Code") <> '' then
+            Rec.Validate("Bonus Code", CopyStr(Rec.GetFilter("Bonus Code"), 1, MaxStrLen(Rec."Bonus Code")));
     end;
 
     var
