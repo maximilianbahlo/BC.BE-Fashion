@@ -221,11 +221,7 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
         BETFNBlockOrderMgt: Codeunit "BET FN Block Order Mgt";
         CustomerBlockReasonMgt_LC: Codeunit "BET FN Customer Block Rsn Mgt";
         SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
-        TransferCustomerMgt_LC: Codeunit "BET FN Transfer Customer Mgt";
     begin
-        // [transfer-customer] Set transfer customer fields.
-        TransferCustomerMgt_LC.SetTransferCustomerFields(SalesHeader, Customer);
-
         // [customer-block] Set "Customer Block Reason Code".
         CustomerBlockReasonMgt_LC.SetBlockReasonFromCustomer(SalesHeader, Customer);
 
@@ -251,8 +247,8 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
         SalesHeaderFunctions_LC.SetSupplierConditionFromCustomer(SalesHeader, Customer);
 
         // [cronus-object-functions] Set "Def. Ship-To-Address".
-        //obsolet 23.5 replaced by standard 
-        //SalesHeaderFunctions_LC.SetDefShipToAddrFromCustomer(SalesHeader, Customer); 
+        //obsolet 23.5 replaced by standard
+        //SalesHeaderFunctions_LC.SetDefShipToAddrFromCustomer(SalesHeader, Customer);
 
         // Set "Ship-to Country/Region Code"
         // SalesHeaderFunctions_LC.SetShipToCountryRegionCodeFromCustomer(SalesHeader,Customer);
@@ -500,6 +496,15 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
     begin
         // [cronus-object-functions] Update "Sell-to Country/Region Code" on Warehouse Shipment Header.
         BETFNWhseShptHdrFuncs.UpdateWarehouseShipmentAddress(Rec, Rec.FieldNo("Ship-to Country/Region Code"));
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", OnValidateSellToCustomerNoOnBeforeValidateLocationCode, '', false, false)]
+    local procedure OnValidateSellToCustomerNoOnBeforeValidateLocationCode(var SalesHeader: Record "Sales Header"; var Cust: Record Customer; var IsHandled: Boolean; xSalesHeader: Record "Sales Header"; var LocationCode: Code[10])
+    var
+        TransferCustomerMgt: Codeunit "BET FN Transfer Customer Mgt";
+    begin
+        // [transfer-customer] Set transfer customer fields.
+        TransferCustomerMgt.SetTransferCustomerFields(SalesHeader, Cust);
     end;
 }
 
