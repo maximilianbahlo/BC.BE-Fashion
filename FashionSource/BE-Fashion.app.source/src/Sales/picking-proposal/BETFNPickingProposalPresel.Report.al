@@ -7,7 +7,7 @@ report 5232714 "BET FN Picking Proposal Presel"
 
     ApplicationArea = All;
     UsageCategory = None;
-    Caption = 'Picking Proposal Preselection';
+    Caption = 'Picking Proposal Pres. Filter';
     ProcessingOnly = true;
     Extensible = true;
     Permissions = tabledata "BET FN Picking Proposal Header" = r,
