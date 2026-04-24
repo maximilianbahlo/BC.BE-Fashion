@@ -2144,7 +2144,9 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
 
     procedure UpdateInvoiceDifference(var PurchaseHeader_PT: Record "Purchase Header")
     begin
+#pragma warning disable AL0432
         PurchaseHeader_PT."BET FN Invoice Amount Diff" := 0;
+#pragma warning restore AL0432
         PurchaseHeader_PT."BET FN Released User" := '';
         PurchaseHeader_PT."BET FN Released Date" := 0D;
         PurchaseHeader_PT."BET FN Released Time" := 0T;
@@ -2168,7 +2170,9 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         if PurchaseHeader_PT."Document Type" in [PurchaseHeader_PT."Document Type"::Invoice, PurchaseHeader_PT."Document Type"::"Credit Memo"] then begin
             PurchaseHeader_PT.TestField(Status, PurchaseHeader_PT.Status::Released);
             PurchaseHeader_PT.CalcFields("Amount Including VAT");
+#pragma warning disable AL0432
             PurchaseHeader_PT."BET FN Invoice Amount Diff" := PurchaseHeader_PT."BET FN Check Total Document" - PurchaseHeader_PT."Amount Including VAT";
+#pragma warning restore AL0432
 
             if PurchaseHeader_PT."BET FN Source Type" in [Database::"BET FN IN INVOIC Header"] then begin
                 ININVOICHeader_LT.ReadIsolation := ININVOICHeader_LT.ReadIsolation::UpdLock;

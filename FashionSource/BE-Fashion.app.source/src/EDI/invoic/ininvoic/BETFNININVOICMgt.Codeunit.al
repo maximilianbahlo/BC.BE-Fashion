@@ -1897,7 +1897,9 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         ININVOICHeader_PT."Amount Diff. % all Doc. (int.)" := Abs(ININVOICHeader_PT."Payable Amount (int.)" - ININVOICHeader_PT."Amount all Doc. (int.)") / Abs(ININVOICHeader_PT."Amount all Doc. (int.)") * 100;
 
         PurchaseHeader_LT.Get(PurchaseHeader_PT."Document Type", PurchaseHeader_PT."No.");
+#pragma warning disable AL0432
         PurchaseHeader_LT."BET FN Check Total Document" := ININVOICHeader_PT."Payable Amount (int.)";
+#pragma warning restore AL0432
         PurchaseHeader_LT.Modify();
     end;
 
@@ -2034,8 +2036,10 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
                 PurchaseHeader_LT.Reset();
                 PurchaseHeader_LT.Get(PurchaseHeader_PT."Document Type", PurchaseHeader_PT."No.");
 
+#pragma warning disable AL0432
                 if PurchaseHeader_LT."BET FN Check Total Document" = 0 then
                     PurchaseHeader_LT."BET FN Check Total Document" := ININVOICHeader_PT."Payable Amount (int.)";
+#pragma warning restore AL0432
 
                 PurchaseHeader_LT.Modify();
                 PurchaseHeader_LT.SetRecFilter();
@@ -2073,7 +2077,9 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
                 PurchaseHeader_LT.Get(PurchaseHeader_PT."Document Type", PurchaseHeader_PT."No.");
 
                 // Prüfen ob es Rechnungsdifferenzen gibt ...
+#pragma warning disable AL0432
                 if PurchaseHeader_LT."BET FN Invoice Amount Diff" = 0 then begin
+#pragma warning restore AL0432
                     PurchaseHeader_LT.Invoice := true;
                     Clear(BETFNPurchasePostingFuncs);
                     BETFNPurchasePostingFuncs.CallPurchPostWithSupressedCommit(PurchaseHeader_LT);

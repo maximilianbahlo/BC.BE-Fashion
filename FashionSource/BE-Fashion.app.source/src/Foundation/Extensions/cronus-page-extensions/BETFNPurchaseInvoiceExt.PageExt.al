@@ -29,11 +29,17 @@ pageextension 5079391 "BET FN Purchase Invoice Ext" extends "Purchase Invoice"
                 Caption = 'Invoice Amount incl. VAT (Document)';
                 Style = Strong;
                 StyleExpr = true;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#42493 Pending removal - Use Check Doc. Total Amounts in Purch. Payables Setup. Will be removed in version 30.0.';
+                ObsoleteTag = '28.0';
             }
             field("BET FN Invoice Amount Diff"; Rec."BET FN Invoice Amount Diff")
             {
                 ApplicationArea = All;
                 Editable = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#42493 Pending removal - Use Check Doc. Total Amounts in Purch. Payables Setup. Will be removed in version 30.0.';
+                ObsoleteTag = '28.0';
             }
         }
 

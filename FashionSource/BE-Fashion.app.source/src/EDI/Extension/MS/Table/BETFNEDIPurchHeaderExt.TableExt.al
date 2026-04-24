@@ -27,6 +27,9 @@ tableextension 5079235 "BET FN EDI PurchHeader Ext" extends "Purchase Header"
             AutoFormatType = 1;
             Caption = 'Check Total (Document)';
             ToolTip = 'Specifies the total amount of the invoice including VAT.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#42493 Pending removal - Use Check Doc. Total Amounts in Purch. Payables Setup. Will be removed in version 30.0.';
+            ObsoleteTag = '28.0';
             trigger OnValidate()
             begin
                 TestStatusOpen();
@@ -37,6 +40,9 @@ tableextension 5079235 "BET FN EDI PurchHeader Ext" extends "Purchase Header"
             DataClassification = CustomerContent;
             Caption = 'Invoice Amount Difference';
             ToolTip = 'Specifies the difference of the invoice amount.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#42493 Pending removal - Use Check Doc. Total Amounts in Purch. Payables Setup. Will be removed in version 30.0.';
+            ObsoleteTag = '28.0';
         }
         field(5407704; "BET FN Released User"; Code[50])
         {
