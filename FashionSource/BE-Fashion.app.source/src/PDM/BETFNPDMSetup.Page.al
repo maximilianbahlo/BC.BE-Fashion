@@ -180,8 +180,10 @@ page 5138670 "BET FN PDM Setup"
         RecRef: RecordRef;
         FieldRef: FieldRef;
     begin
-        if not ProcessChainSetup.Get() then
-            exit('');
+        if not ProcessChainSetup.Get() then begin
+            ProcessChainSetup.Init();
+            ProcessChainSetup.Insert();
+        end;
         RecRef.GetTable(ProcessChainSetup);
         FieldRef := RecRef.Field(ProcessChainSetupFieldNo);
         exit(FieldRef.Value());
