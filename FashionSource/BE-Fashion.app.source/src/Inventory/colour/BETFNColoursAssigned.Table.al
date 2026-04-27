@@ -219,6 +219,12 @@ table 5079216 "BET FN Colours Assigned"
             Caption = 'Active For Replenishment';
             ToolTip = 'Specifies whether the colour will be recognized for replenishment.';
         }
+        field(38; "Comparison Colour Code"; Code[35])
+        {
+            Caption = 'Comparison Colour Code';
+            ToolTip = 'Specifies the comparison colour used as fallback for historical sales data when no data exists for this colour.';
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
+        }
         field(50; Picture; Media)
         {
             Caption = 'Picture';

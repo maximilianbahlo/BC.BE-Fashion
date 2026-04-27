@@ -167,5 +167,14 @@ tableextension 5232568 "BET FN Purchase Cue Ext" extends "Purchase Cue"
             FieldClass = FlowField;
             ToolTip = 'Specifies the value of the Purchase Return Orders - Open field.';
         }
+        field(5079271; "BET FN NOS Dispo Shortfall"; Integer)
+        {
+            CalcFormula = count("Dispo NOS Header" where(Status = const(Open),
+                                                          "Has Shortfall" = const(true)));
+            Caption = 'NOS Dispo - Shortfall';
+            Editable = false;
+            FieldClass = FlowField;
+            ToolTip = 'Specifies the number of open NOS planning documents with insufficient coverage.';
+        }
     }
 }

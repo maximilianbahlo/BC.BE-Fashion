@@ -58,6 +58,9 @@ page 5079216 "BET FN Assigned Colours"
                 field("NOS Ending Date"; Rec."NOS Ending Date")
                 {
                 }
+                field("Comparison Colour Code"; Rec."Comparison Colour Code")
+                {
+                }
                 field("RGB Value"; Rec."RGB Value")
                 {
                     Visible = false;

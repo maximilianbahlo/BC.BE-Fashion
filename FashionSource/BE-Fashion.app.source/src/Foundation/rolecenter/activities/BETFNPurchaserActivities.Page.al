@@ -74,6 +74,15 @@ page 5232609 "BET FN Purchaser Activities"
                     DrillDownPageId = "BET FN Order Proposal List";
                 }
             }
+            cuegroup("NOS Planning")
+            {
+                Caption = 'NOS Planning';
+                field("NOS Dispo Shortfall"; Rec."BET FN NOS Dispo Shortfall")
+                {
+                    ApplicationArea = All;
+                    DrillDownPageId = "Dispo NOS Headers";
+                }
+            }
             cuegroup(Invoices)
             {
                 Caption = 'Invoices';

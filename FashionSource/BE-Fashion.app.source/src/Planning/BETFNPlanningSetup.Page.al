@@ -105,6 +105,39 @@ page 5138638 "BET FN Planning Setup"
                     ToolTip = 'Specifies the OTB Level 4.';
                 }
             }
+            group("NOS Dispo Planning")
+            {
+                field("No. Series Dispo NOS"; Rec."No. Series Dispo NOS")
+                {
+                }
+                field("NOS Size Key Nos."; Rec."NOS Size Key Nos.")
+                {
+                }
+                field("NOS Planning Type"; Rec."NOS Planning Type")
+                {
+                }
+                field("NOS Period Type"; Rec."NOS Period Type")
+                {
+                }
+                field("Dispo NOS Default Factor"; Rec."Dispo NOS Default Factor")
+                {
+                }
+                field("Dispo NOS Default Order Type"; Rec."Dispo NOS Default Order Type")
+                {
+                }
+                field("Order Season NOS"; Rec."Order Season NOS")
+                {
+                }
+                field("Dispo NOS Hist. Val. Edit"; Rec."Dispo NOS Hist. Val. Edit")
+                {
+                }
+                field("NOS Default Periods Before"; Rec."NOS Plan Def Periods Before")
+                {
+                }
+                field("NOS Default Periods After"; Rec."NOS Plan Def Periods After")
+                {
+                }
+            }
             group(Update)
             {
                 Caption = 'Update';

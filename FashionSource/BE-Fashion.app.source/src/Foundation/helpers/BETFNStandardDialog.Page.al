@@ -18,6 +18,12 @@ page 5407579 "BET FN Standard Dialog"
                 ToolTip = 'Specify an value as text.';
                 CaptionClass = CaptionValueText;
             }
+            field(ValueDate; ValueDate)
+            {
+                Visible = VisibleDate;
+                ToolTip = 'Specify a date value.';
+                CaptionClass = CaptionValueDate;
+            }
         }
     }
     /// <summary>
@@ -44,8 +50,33 @@ page 5407579 "BET FN Standard Dialog"
         exit(ValueText);
     end;
 
+    /// <summary>
+    /// SetUpDateValue.
+    /// </summary>
+    /// <param name="SetVisibleDate">Boolean.</param>
+    /// <param name="SetCaptionValueDate">Text.</param>
+    /// <param name="SetValueDate">Date.</param>
+    procedure SetUpDateValue(SetVisibleDate: Boolean; SetCaptionValueDate: Text; SetValueDate: Date)
+    begin
+        VisibleDate := SetVisibleDate;
+        ValueDate := SetValueDate;
+        CaptionValueDate := SetCaptionValueDate;
+    end;
+
+    /// <summary>
+    /// GetValueDate.
+    /// </summary>
+    /// <returns>Return value of type Date.</returns>
+    procedure GetValueDate(): Date
+    begin
+        exit(ValueDate);
+    end;
+
     var
         VisibleText: Boolean;
+        VisibleDate: Boolean;
         CaptionValueText: Text;
+        CaptionValueDate: Text;
         ValueText: Text;
+        ValueDate: Date;
 }

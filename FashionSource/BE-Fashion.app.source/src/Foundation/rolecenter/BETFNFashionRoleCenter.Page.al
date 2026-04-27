@@ -1891,6 +1891,13 @@ page 5232620 "BET FN Fashion Role Center"
                     ToolTip = 'Planning Entries.';
                     RunObject = page "BET FN Planning Entries DWH";
                 }
+                action("NOS Planning")
+                {
+                    ApplicationArea = All;
+                    Caption = 'NOS Planning';
+                    ToolTip = 'NOS Planning.';
+                    RunObject = page "Dispo NOS Headers";
+                }
             }
             group(Journals)
             {

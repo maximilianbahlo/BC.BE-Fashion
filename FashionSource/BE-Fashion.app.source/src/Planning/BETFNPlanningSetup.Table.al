@@ -372,6 +372,68 @@ table 5138637 "BET FN Planning Setup"
             TableRelation = "BET FN Planning Level";
             ToolTip = 'Specifies the Dimension Assignment 4.';
         }
+        field(401; "No. Series Dispo NOS"; Code[20])
+        {
+            Caption = 'No. Series Dispo NOS';
+            ToolTip = 'Specifies the number series for Dispo NOS documents.';
+            TableRelation = "No. Series";
+        }
+        field(402; "Dispo NOS Hist. Val. Edit"; Boolean)
+        {
+            Caption = 'Dispo NOS Hist. Val. Edit';
+            ToolTip = 'Specifies whether historical sales values can be edited for demo purposes.';
+        }
+        field(403; "Dispo NOS Default Factor"; Decimal)
+        {
+            Caption = 'Dispo NOS Default Factor';
+            ToolTip = 'Specifies the default planning factor for NOS disposition.';
+            InitValue = 1;
+        }
+        field(404; "Dispo NOS Default Order Type"; Code[10])
+        {
+            Caption = 'Dispo NOS Default Order Type';
+            ToolTip = 'Specifies the default order type for NOS purchase orders.';
+            TableRelation = "BET FN Order Type".Code where(Type = const(Purchase));
+        }
+        field(405; "Order Season NOS"; Code[10])
+        {
+            Caption = 'Order Season NOS';
+            ToolTip = 'Specifies the order season for NOS purchase orders.';
+            TableRelation = "BET FN Season";
+        }
+        field(406; "NOS Size Key Nos."; Code[20])
+        {
+            Caption = 'NOS Size Key Nos.';
+            ToolTip = 'Specifies the number series for NOS size keys.';
+            TableRelation = "No. Series";
+        }
+        field(407; "NOS Planning Type"; Enum "Dispo NOS Planning Type")
+        {
+            Caption = 'NOS Planning Type';
+            ToolTip = 'Specifies the NOS planning type, either by Item Variant or by Item Colour.';
+        }
+        field(408; "NOS Period Type"; Enum "Dispo NOS Period Type")
+        {
+            Caption = 'NOS Period Type';
+            ToolTip = 'Specifies the NOS period type, either by Week, Decade or Month.';
+        }
+        field(409; "NOS Plan Def Periods Before"; Integer)
+        {
+            Caption = 'NOS Plan Default Periods Before';
+            ToolTip = 'Specifies the default number of periods before the current period for new NOS planning documents.';
+            InitValue = 6;
+            MinValue = 1;
+            MaxValue = 34;
+        }
+        field(410; "NOS Plan Def Periods After"; Integer)
+        {
+            Caption = 'NOS Plan Default Periods After';
+            ToolTip = 'Specifies the default number of periods after the current period for new NOS planning documents.';
+            InitValue = 6;
+            MinValue = 1;
+            MaxValue = 34;
+        }
+
     }
 
     keys
