@@ -26,6 +26,10 @@ codeunit 5240935 "Create Customer Price Group"
         //Customer Discount Groups
         CreateCustomerDiscountGroupRetailDisc();
 
+        //Customer Price Groups
+        CreateRetailDE();
+
+
         if DemoToolHelper.IsDataCreationTypeMinimal() then
             exit;
 
@@ -39,7 +43,6 @@ codeunit 5240935 "Create Customer Price Group"
         CreateRetailTradeGermany();
         CreateRetailAT();
         CreateRetailCH();
-        CreateRetailDE();
         CreateWholesaleGermany();
         CreateWholesaleAustria();
         CreateWholesaleSwitzerland();

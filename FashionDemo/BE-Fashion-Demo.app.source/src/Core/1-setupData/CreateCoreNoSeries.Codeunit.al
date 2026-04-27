@@ -60,59 +60,59 @@ codeunit 5240898 "Create Core No Series"
         BETFNFashionSetup."GTIN Codes" := NoSeriesGlobal.Code;
 
         Clear(NoSeriesGlobal);
-        CreateNoSeriesCode(NoSeriesGlobal, NoSeriesLbl.GetPRODPLANTok(), NoSeriesLbl.GetProductPlanningsLbl(), true, false, 'PP00000', '');
+        CreateNoSeriesCode(NoSeriesGlobal, NoSeriesLbl.GetPRODPLANTok(), NoSeriesLbl.GetProductPlanningsLbl(), true, false, '00000', '');
         BETFNFashionSetup.Productplanning := NoSeriesGlobal.Code;
 
         Clear(NoSeriesGlobal);
-        CreateNoSeriesCode(NoSeriesGlobal, NoSeriesLbl.GetKOMMRECHTok(), NoSeriesLbl.GetConsignmentInvoicesLbl(), true, false, 'KR00000', '');
+        CreateNoSeriesCode(NoSeriesGlobal, NoSeriesLbl.GetKOMMRECHTok(), NoSeriesLbl.GetConsignmentInvoicesLbl(), true, false, '00000', '');
         BETFNFashionSetup."Consignment Invoices" := NoSeriesGlobal.Code;
 
         Clear(NoSeriesGlobal);
-        CreateNoSeriesCode(NoSeriesGlobal, NoSeriesLbl.GetPRICELISTTok(), NoSeriesLbl.GetWholeSalePriceListsLbl(), true, false, 'PL00000', '');
+        CreateNoSeriesCode(NoSeriesGlobal, NoSeriesLbl.GetPRICELISTTok(), NoSeriesLbl.GetWholeSalePriceListsLbl(), true, false, '00000', '');
         BETFNFashionSetup."Whole Sale Price List" := NoSeriesGlobal.Code;
 
         Clear(NoSeriesGlobal);
-        CreateNoSeriesCode(NoSeriesGlobal, NoSeriesLbl.GetORDPROPTok(), NoSeriesLbl.GetReplenishmentsLbl(), true, false, 'OP00000', '');
+        CreateNoSeriesCode(NoSeriesGlobal, NoSeriesLbl.GetORDPROPTok(), NoSeriesLbl.GetReplenishmentsLbl(), true, false, '00000', '');
         BETFNFashionSetup.Replenishments := NoSeriesGlobal.Code;
 
         Clear(NoSeriesGlobal);
-        CreateNoSeriesCode(NoSeriesGlobal, NoSeriesLbl.GetPACKAGETok(), NoSeriesLbl.GetPackagesLbl(), true, false, 'P000001', '');
+        CreateNoSeriesCode(NoSeriesGlobal, NoSeriesLbl.GetPACKAGETok(), NoSeriesLbl.GetPackagesLbl(), true, false, '000001', '');
         BETFNFashionSetup.Packages := NoSeriesGlobal.Code;
 
         Clear(NoSeriesGlobal);
-        CreateNoSeriesCode(NoSeriesGlobal, NoSeriesLbl.GetNOSTok(), NoSeriesLbl.GetNOSProposalsLbl(), true, false, 'NOSV00001', '');
+        CreateNoSeriesCode(NoSeriesGlobal, NoSeriesLbl.GetNOSTok(), NoSeriesLbl.GetNOSProposalsLbl(), true, false, '00001', '');
         BETFNFashionSetup."NOS Proposal" := NoSeriesGlobal.Code;
 
         Clear(NoSeriesGlobal);
-        CreateNoSeriesCode(NoSeriesGlobal, NoSeriesLbl.GetWGV600Tok(), NoSeriesLbl.GetBundlesLbl(), true, false, '600-0000', '600-9999');
+        CreateNoSeriesCode(NoSeriesGlobal, NoSeriesLbl.GetWGV600Tok(), NoSeriesLbl.GetBundlesLbl(), true, false, 'BU600-0000', 'BU600-9999');
         BETFNFashionSetup.Bundle := NoSeriesGlobal.Code;
 
         Clear(NoSeriesGlobal);
-        CreateNoSeriesCode(NoSeriesGlobal, NoSeriesLbl.GetAVISTok(), NoSeriesLbl.GetAdvicesLbl(), true, false, 'ADV00001', '');
+        CreateNoSeriesCode(NoSeriesGlobal, NoSeriesLbl.GetAVISTok(), NoSeriesLbl.GetAdvicesLbl(), true, false, '00001', '');
         BETFNFashionSetup.Advices := NoSeriesGlobal.Code;
 
         Clear(NoSeriesGlobal);
-        CreateNoSeriesCode(NoSeriesGlobal, NoSeriesLbl.GetAVISPlusTok(), NoSeriesLbl.GetPostedAdvicesLbl(), true, false, 'ADVP00001', '');
+        CreateNoSeriesCode(NoSeriesGlobal, NoSeriesLbl.GetAVISPlusTok(), NoSeriesLbl.GetPostedAdvicesLbl(), true, false, '00001', '');
         BETFNFashionSetup."Posted Advice Nos." := NoSeriesGlobal.Code;
 
         Clear(NoSeriesGlobal);
-        CreateNoSeriesCode(NoSeriesGlobal, NoSeriesLbl.GetWEBUCHTok(), NoSeriesLbl.GetReceiptBooksLbl(), true, false, 'RB00000', '');
+        CreateNoSeriesCode(NoSeriesGlobal, NoSeriesLbl.GetWEBUCHTok(), NoSeriesLbl.GetReceiptBooksLbl(), true, false, '00000', '');
         BETFNFashionSetup."Receipt Book" := NoSeriesGlobal.Code;
 
         Clear(NoSeriesGlobal);
-        CreateNoSeriesCode(NoSeriesGlobal, NoSeriesLbl.GetVERTEILUNGTok(), NoSeriesLbl.GetDistributionsLbl(), true, false, 'VT00000', '');
+        CreateNoSeriesCode(NoSeriesGlobal, NoSeriesLbl.GetVERTEILUNGTok(), NoSeriesLbl.GetDistributionsLbl(), true, false, '00000', '');
         BETFNFashionSetup.Distributions := NoSeriesGlobal.Code;
 
         Clear(NoSeriesGlobal);
-        CreateNoSeriesCode(NoSeriesGlobal, NoSeriesLbl.GetABSCHRIFTTok(), NoSeriesLbl.GetRetailPriceReductionsLbl(), true, false, 'AS00000', '');
+        CreateNoSeriesCode(NoSeriesGlobal, NoSeriesLbl.GetABSCHRIFTTok(), NoSeriesLbl.GetRetailPriceReductionsLbl(), true, false, '00000', '');
         BETFNFashionSetup."Retail Price Reductions" := NoSeriesGlobal.Code;
 
         Clear(NoSeriesGlobal);
-        CreateNoSeriesCode(NoSeriesGlobal, NoSeriesLbl.GetABSCHRIFTPlusTok(), NoSeriesLbl.GetPostedRetailPriceReductionsLbl(), true, false, 'GAS000000', '');
+        CreateNoSeriesCode(NoSeriesGlobal, NoSeriesLbl.GetABSCHRIFTPlusTok(), NoSeriesLbl.GetPostedRetailPriceReductionsLbl(), true, false, '000000', '');
         BETFNFashionSetup."Posted Retail Price Reductions" := NoSeriesGlobal.Code;
 
         Clear(NoSeriesGlobal);
-        CreateNoSeriesCode(NoSeriesGlobal, NoSeriesLbl.GetBONITok(), NoSeriesLbl.GetGratificationsLbl(), true, false, 'BO00000', '');
+        CreateNoSeriesCode(NoSeriesGlobal, NoSeriesLbl.GetBONITok(), NoSeriesLbl.GetGratificationsLbl(), true, false, '00000', '');
         BETFNFashionSetup.Gratifications := NoSeriesGlobal.Code;
 
         Clear(NoSeriesGlobal);
@@ -120,35 +120,35 @@ codeunit 5240898 "Create Core No Series"
         BETFNFashionSetup."Posted Gratifications" := NoSeriesGlobal.Code;
 
         Clear(NoSeriesGlobal);
-        CreateNoSeriesCode(NoSeriesGlobal, NoSeriesLbl.GetINVABSCHTok(), NoSeriesLbl.GetStocktakingsLbl(), true, false, 'PP00000', '');
+        CreateNoSeriesCode(NoSeriesGlobal, NoSeriesLbl.GetINVABSCHTok(), NoSeriesLbl.GetStocktakingsLbl(), true, false, '00000', '');
         BETFNFashionSetup.Stocktakings := NoSeriesGlobal.Code;
 
         Clear(NoSeriesGlobal);
-        CreateNoSeriesCode(NoSeriesGlobal, NoSeriesLbl.GetINVFACHKONTok(), NoSeriesLbl.GetStocktakingBinChecksLbl(), true, false, 'FK00000', '');
+        CreateNoSeriesCode(NoSeriesGlobal, NoSeriesLbl.GetINVFACHKONTok(), NoSeriesLbl.GetStocktakingBinChecksLbl(), true, false, '00000', '');
         BETFNFashionSetup."Stocktaking Bin Check" := NoSeriesGlobal.Code;
 
         Clear(NoSeriesGlobal);
-        CreateNoSeriesCode(NoSeriesGlobal, NoSeriesLbl.GetETIKETTENTok(), NoSeriesLbl.GetLabelPrintJobsLbl(), true, false, 'PJ00000001', '');
+        CreateNoSeriesCode(NoSeriesGlobal, NoSeriesLbl.GetETIKETTENTok(), NoSeriesLbl.GetLabelPrintJobsLbl(), true, false, '00000001', '');
         BETFNFashionSetup."Label Print Job Nos." := NoSeriesGlobal.Code;
 
         Clear(NoSeriesGlobal);
-        CreateNoSeriesCode(NoSeriesGlobal, NoSeriesLbl.GetZUTEILUNGTok(), NoSeriesLbl.GetAllocationsLbl(), true, false, 'ZT00000', '');
+        CreateNoSeriesCode(NoSeriesGlobal, NoSeriesLbl.GetZUTEILUNGTok(), NoSeriesLbl.GetAllocationsLbl(), true, false, '00000', '');
         BETFNFashionSetup.Allocations := NoSeriesGlobal.Code;
 
         Clear(NoSeriesGlobal);
-        CreateNoSeriesCode(NoSeriesGlobal, NoSeriesLbl.GetKORRSTORNOTok(), NoSeriesLbl.GetSalesOrderCorrectionsLbl(), true, false, 'KS00000', '');
+        CreateNoSeriesCode(NoSeriesGlobal, NoSeriesLbl.GetKORRSTORNOTok(), NoSeriesLbl.GetSalesOrderCorrectionsLbl(), true, false, '00000', '');
         BETFNFashionSetup."Sales Order Corrections" := NoSeriesGlobal.Code;
 
         Clear(NoSeriesGlobal);
-        CreateNoSeriesCode(NoSeriesGlobal, NoSeriesLbl.GetKORRSTOPlusTok(), NoSeriesLbl.GetPostedSalesOrderCorrectionsLbl(), true, false, 'GKS00001', '');
+        CreateNoSeriesCode(NoSeriesGlobal, NoSeriesLbl.GetKORRSTOPlusTok(), NoSeriesLbl.GetPostedSalesOrderCorrectionsLbl(), true, false, '00001', '');
         BETFNFashionSetup."Posted Sales Order Corrections" := NoSeriesGlobal.Code;
 
         Clear(NoSeriesGlobal);
-        CreateNoSeriesCode(NoSeriesGlobal, NoSeriesLbl.GetVKVERTEILETok(), NoSeriesLbl.GetSalesDistributionLbl(), true, false, 'KS00000', '');
+        CreateNoSeriesCode(NoSeriesGlobal, NoSeriesLbl.GetVKVERTEILETok(), NoSeriesLbl.GetSalesDistributionLbl(), true, false, '00000', '');
         BETFNFashionSetup."Sales Distribution" := NoSeriesGlobal.Code;
 
         Clear(NoSeriesGlobal);
-        CreateNoSeriesCode(NoSeriesGlobal, NoSeriesLbl.GetLIEFERKETTTok(), NoSeriesLbl.GetProcessChainsLbl(), true, false, 'L000001', '');
+        CreateNoSeriesCode(NoSeriesGlobal, NoSeriesLbl.GetLIEFERKETTTok(), NoSeriesLbl.GetProcessChainsLbl(), true, false, '000001', '');
 #pragma warning disable AL0432
         BETFNFashionSetup."Process Chain Nos." := NoSeriesGlobal.Code;
 #pragma warning restore AL0432

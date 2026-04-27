@@ -9,10 +9,9 @@ codeunit 5240939 "Purchase No. Series Setup"
 {
     Access = Internal;
     Permissions =
-                    tabledata "Purchases & Payables Setup" = m;
+        tabledata "Vendor Posting Group" = RIMD;
 
     var
-        PurchasesPayablesSetup: Record "Purchases & Payables Setup";
         InventoryLabelMgmt: Codeunit "Inventory Label Mgmt";
 
     trigger OnRun()
@@ -20,7 +19,6 @@ codeunit 5240939 "Purchase No. Series Setup"
     begin
         CreateVendorPostingGroupInland();
         CreateVendorPostingGroupAusland();
-        PurchasesAndPayablesNoSeries();
     end;
 
     local procedure CreateVendorPostingGroupInland()
@@ -61,25 +59,5 @@ codeunit 5240939 "Purchase No. Series Setup"
         VendorPostingGroup.Validate("Credit Rounding Account", VendorPostingGroup2."Credit Rounding Account");
 
         VendorPostingGroup.Insert(true);
-    end;
-
-
-
-    local procedure PurchasesAndPayablesNoSeries()
-    var
-        LibraryUtility: Codeunit "Library - Utility";
-    begin
-        PurchasesPayablesSetup.Validate("Order Nos.", 'P-ORD');
-        PurchasesPayablesSetup.Validate("Price List Nos.", 'P-PL');
-        PurchasesPayablesSetup.Validate("Posted Receipt Nos.", 'P-RCPT');
-        PurchasesPayablesSetup.Validate("Invoice Nos.", 'P-INV');
-        PurchasesPayablesSetup.Validate("Posted Invoice Nos.", 'P-INV+');
-
-        if LibraryUtility.NoSeriesExists('KRED') then
-            PurchasesPayablesSetup.Validate("Vendor Nos.", 'KRED')
-        else
-            PurchasesPayablesSetup.Validate("Vendor Nos.", 'VEND');
-
-        PurchasesPayablesSetup.Modify();
     end;
 }

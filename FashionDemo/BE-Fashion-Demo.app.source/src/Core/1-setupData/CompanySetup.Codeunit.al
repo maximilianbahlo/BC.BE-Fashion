@@ -7,7 +7,8 @@ codeunit 5240897 "Company Setup"
     Access = Internal;
     Permissions =
         tabledata "Company Information" = RIMD,
-        tabledata "BET FN Fashion Setup" = RM;
+        tabledata "BET FN Fashion Setup" = RM,
+    tabledata System.Environment.Configuration."Feature Key" = RM;
 
     var
         CompanyInformation: Record "Company Information";
@@ -17,6 +18,7 @@ codeunit 5240897 "Company Setup"
     begin
         SetDemoCompanyFlag();
         SetTestDataBaseOnFashionSetup();
+        EnableNewSalesPriceFeature();
         SetSeasonColoursOnFashionSetup();
     end;
 
@@ -58,6 +60,17 @@ codeunit 5240897 "Company Setup"
             FashionSetup.Validate("Use Colour Seasons", true);
             FashionSetup.Modify(true);
         end;
+    end;
+
+    local procedure EnableNewSalesPriceFeature()
+    var
+        FeatureKey: Record System.Environment.Configuration."Feature Key";
+    begin
+        if FeatureKey.Get('SalesPrices') then
+            if FeatureKey.Enabled <> FeatureKey.Enabled::"All Users" then begin
+                FeatureKey.Enabled := FeatureKey.Enabled::"All Users";
+                FeatureKey.Modify(true);
+            end;
     end;
 
     local procedure SetUseFNItemVariantsOnFashionSetup()

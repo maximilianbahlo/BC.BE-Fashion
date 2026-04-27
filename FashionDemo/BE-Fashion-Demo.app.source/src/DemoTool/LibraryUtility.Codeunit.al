@@ -105,14 +105,4 @@ codeunit 5240914 "Library - Utility"
             FieldCount := 0;
         exit(FieldCount + 10000);  // Add 10000 to the last Line No.
     end;
-
-    procedure NoSeriesExists(NoSeriesCode: Code[20]): Boolean
-    var
-        NoSeries: Record "No. Series";
-    begin
-        if NoSeries.Get(NoSeriesCode) then
-            exit(true);
-
-        exit(false);
-    end;
 }
