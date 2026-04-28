@@ -1634,7 +1634,16 @@ codeunit 5594499 "Inventory Label Mgmt"
     [Obsolete('#TicketNo. Pending removal - not needed anymore (will be removed in version 30.0)', '28.0')]
     procedure GetZenithLbl(): Code[10]
     begin
+    end;
 
+    [Obsolete('#TicketNo. Pending removal - not needed anymore (will be removed in version 30.0)', '28.0')]
+    procedure GetZenithZaraLbl(): Text[30]
+    begin
+    end;
+
+    [Obsolete('#TicketNo. Pending removal - not needed anymore (will be removed in version 30.0)', '28.0')]
+    procedure GetZenithZephyrLbl(): Text[30]
+    begin
     end;
 
     procedure GetZephyrZestLbl(): Text[30]
