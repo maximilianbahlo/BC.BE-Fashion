@@ -178115,13 +178115,13 @@
         </trans-unit>
         <trans-unit id="Page 3108892498 - Action 3865570867 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Transfer</source>
-          <target state="translated">Umlagerung</target>
+          <target state="translated">Übernehmen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Availability Editing - Action Save - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3108892498 - Action 3865570867 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Transfer</source>
-          <target state="translated">Umlagerung</target>
+          <target state="translated">Übernehmen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Availability Editing - Action Save - Property Caption</note>
         </trans-unit>
