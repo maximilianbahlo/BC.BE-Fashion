@@ -1462,6 +1462,7 @@ codeunit 5079403 "BET FN Purchase Line Functions"
 
         GetPurchHeader(PurchaseLine, PurchaseHeader);
         if PurchaseHeader."Currency Code" <> '' then begin
+            OnUpdtCnceledAmtLCYBeforeCurrGet(PurchaseLine, PurchaseHeader, Currency);
             Currency.Get(PurchaseHeader."Currency Code");
             PurchaseLine."BET FN Canceled Amount LCY" := Round(CurrencyExchangeRate.ExchangeAmtFCYToLCY(PurchaseLine.GetDate(),
                                                                                                         Currency.Code,
@@ -2260,6 +2261,11 @@ codeunit 5079403 "BET FN Purchase Line Functions"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeFinishComponentProviding(PurchaseHeader: Record "Purchase Header"; PurchaseLine: Record "Purchase Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnUpdtCnceledAmtLCYBeforeCurrGet(var PurchaseLine: Record "Purchase Line"; var PurchaseHeader: Record "Purchase Header"; var Currency: Record Currency)
     begin
     end;
 }
