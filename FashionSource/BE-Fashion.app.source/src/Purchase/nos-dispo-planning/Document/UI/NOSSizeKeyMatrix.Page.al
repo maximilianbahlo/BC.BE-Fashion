@@ -384,7 +384,7 @@ page 5594144 "NOS Size Key Matrix"
         for i := 1 to 20 do begin
             RecRef.GetTable(Rec);
             FldRef := RecRef.Field(i + 10);
-            Evaluate(TextVar, Format(FldRef.Value));
+            Evaluate(TextVar, Format(FldRef.Value()));
             CaptionArray[i] := '1,5,,' + TextVar;
         end;
     end;

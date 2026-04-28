@@ -887,7 +887,7 @@ page 5594139 "Dispo NOS Matrix"
         TotalWeeks := DispoPlanNOSMgt.GetTotalPeriodColumns(GlobalDispoNOSHeader);
         SetWeeksColVisibility(TotalWeeks);
         Rec.Reset();
-        if not Rec.IsEmpty then
+        if not Rec.IsEmpty() then
             Rec.FindSet();
     end;
 

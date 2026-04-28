@@ -476,7 +476,7 @@ page 5594136 "Dispo NOS Header"
         DispoNOSLine.SetRange("Line Type", DispoNOSLine."Line Type"::SKU);
         DispoNOSLine.SetFilter("Plan Order Quantity", '>%1', 0);
 
-        if DispoNOSLine.IsEmpty then
+        if DispoNOSLine.IsEmpty() then
             Error(NoPlanOrderQtyErr);
 
         // Count distinct periods with Plan Order Qty
@@ -601,8 +601,8 @@ page 5594136 "Dispo NOS Header"
         CurrentFieldRef := RecRef.Field(FieldNo);
         PreviousFieldRef := xRecRef.Field(FieldNo);
 
-        CurrentValueTxt := Format(CurrentFieldRef.Value);
-        PreviousValueTxt := Format(PreviousFieldRef.Value);
+        CurrentValueTxt := Format(CurrentFieldRef.Value());
+        PreviousValueTxt := Format(PreviousFieldRef.Value());
 
         exit(CurrentValueTxt <> PreviousValueTxt);
     end;

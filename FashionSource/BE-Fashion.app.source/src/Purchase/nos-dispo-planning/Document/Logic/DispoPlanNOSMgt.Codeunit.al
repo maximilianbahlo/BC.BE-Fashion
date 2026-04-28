@@ -157,7 +157,7 @@ codeunit 5407622 "Dispo Plan NOS Mgt"
         DispoNOSLine.Reset();
         DispoNOSLine.SetLoadFields("Document No.");
         DispoNOSLine.SetRange("Document No.", DispoNOSHeader."No.");
-        if not DispoNOSLine.IsEmpty then
+        if not DispoNOSLine.IsEmpty() then
             DispoNOSLine.DeleteAll();
 
         ColoursAssigned.Reset();
@@ -171,12 +171,12 @@ codeunit 5407622 "Dispo Plan NOS Mgt"
             DispoNOSHeader."End Date" := CalcDocumentEndDate(DispoNOSHeader);
             DispoNOSHeader.Modify();
 
-            if GuiAllowed then
-                DialogMgt.OpenDialog(ColoursAssigned.Count, StrSubstNo(CreateDispoPlanQst, DispoNOSHeader."Item No. Filter"));
+            if GuiAllowed() then
+                DialogMgt.OpenDialog(ColoursAssigned.Count(), StrSubstNo(CreateDispoPlanQst, DispoNOSHeader."Item No. Filter"));
             LineNo := 0;
 
             repeat
-                if GuiAllowed then
+                if GuiAllowed() then
                     DialogMgt.UpdateDialog(0);
                 ColourOK := IsColourInSeason(ColoursAssigned."Item No.", ColoursAssigned."Colour Code", DispoNOSHeader."Colour Season", SeasonColour);
                 if ColourOK then
@@ -203,7 +203,7 @@ codeunit 5407622 "Dispo Plan NOS Mgt"
                             PlanSetup."Dispo NOS Default Factor", PreviousHeaderNo, DoGetLastPlanningValues, LineNo);
             until ColoursAssigned.Next() = 0;
 
-            if GuiAllowed then
+            if GuiAllowed() then
                 DialogMgt.CloseDialog();
             CreateCustomerLines(DispoNOSHeader);
         end;
@@ -330,7 +330,7 @@ codeunit 5407622 "Dispo Plan NOS Mgt"
 
             if Customer.Get(DispoNOSHistSales.Head_Establishment) then begin
                 DispoNOSCustomer.SetRange("Customer No.", DispoNOSHistSales.Head_Establishment);
-                if DispoNOSCustomer.IsEmpty then begin
+                if DispoNOSCustomer.IsEmpty() then begin
 
                     DispoNOSCustomer.Init();
                     DispoNOSCustomer."Document No." := DispoNOSHeader."No.";
@@ -364,7 +364,7 @@ codeunit 5407622 "Dispo Plan NOS Mgt"
         DispoNOSCustomer.Reset();
         DispoNOSCustomer.SetRange("Document No.", DocumentNo);
         DispoNOSCustomer.SetRange(Active, true);
-        if DispoNOSCustomer.IsEmpty then
+        if DispoNOSCustomer.IsEmpty() then
             Error(NoActiveCustErr);
     end;
 
@@ -375,7 +375,7 @@ codeunit 5407622 "Dispo Plan NOS Mgt"
         DispoNOSLineCustomer.Reset();
         DispoNOSLineCustomer.SetRange("Document No.", DocumentNo);
         DispoNOSLineCustomer.SetRange("Line Type", DispoNOSLineCustomer."Line Type"::Customer);
-        if not DispoNOSLineCustomer.IsEmpty then
+        if not DispoNOSLineCustomer.IsEmpty() then
             DispoNOSLineCustomer.DeleteAll();
     end;
 
@@ -390,17 +390,17 @@ codeunit 5407622 "Dispo Plan NOS Mgt"
         if not DispoNOSLineSKU.FindSet() then
             exit;
 
-        if GuiAllowed then
-            DialogMgt.OpenDialog(DispoNOSLineSKU.Count, CreateCustDetailLinesLbl);
+        if GuiAllowed() then
+            DialogMgt.OpenDialog(DispoNOSLineSKU.Count(), CreateCustDetailLinesLbl);
 
         DispoNOSHeader.Get(DocumentNo);
         repeat
             CreateCustomerLinesForSingleSku(DispoNOSLineSKU, DispoNOSCustomer, DispoNOSHeader);
-            if GuiAllowed then
+            if GuiAllowed() then
                 DialogMgt.UpdateDialog(0);
         until DispoNOSLineSKU.Next() = 0;
 
-        if GuiAllowed then
+        if GuiAllowed() then
             DialogMgt.CloseDialog();
     end;
 
@@ -1315,14 +1315,14 @@ codeunit 5407622 "Dispo Plan NOS Mgt"
         DispoNOSLine.SetRange("Line Type", DispoNOSLine."Line Type"::SKU);
         DispoNOSLine.SetRange("Start Date", DispoNOSHeader."Start Date");
         if DispoNOSLine.FindSet() then begin
-            if GuiAllowed then begin
+            if GuiAllowed() then begin
                 DialogMgt.OpenDialogMultiLine(2, TextArray, InvProjectionLbl);
-                CountArray[1] := DispoNOSLine.Count;
+                CountArray[1] := DispoNOSLine.Count();
                 DialogMgt.SetCountArray(2, CountArray);
             end;
 
             repeat
-                if GuiAllowed then
+                if GuiAllowed() then
                     DialogMgt.UpdateDialogMultiLine(1, 0);
 
                 DispoNOSLine2.Reset();
@@ -1333,10 +1333,10 @@ codeunit 5407622 "Dispo Plan NOS Mgt"
                 DispoNOSLine2.SetRange("Variant Code", DispoNOSLine."Variant Code");
                 DispoNOSLine2.SetRange("Colour Code", DispoNOSLine."Colour Code");
                 if DispoNOSLine2.FindSet(true) then begin
-                    if GuiAllowed then
-                        DialogMgt.UpdateCountArray(2, DispoNOSLine2.Count, false);
+                    if GuiAllowed() then
+                        DialogMgt.UpdateCountArray(2, DispoNOSLine2.Count(), false);
                     repeat
-                        if GuiAllowed then
+                        if GuiAllowed() then
                             DialogMgt.UpdateDialogMultiLine(2, 0);
 
                         CalcHistSalesQuantity(DispoNOSHeader, DispoNOSLine2);
@@ -1408,7 +1408,7 @@ codeunit 5407622 "Dispo Plan NOS Mgt"
                     until DispoNOSLine2.Next() = 0;
                 end;
             until DispoNOSLine.Next() = 0;
-            if GuiAllowed then
+            if GuiAllowed() then
                 DialogMgt.CloseDialog();
         end;
     end;
@@ -1497,7 +1497,7 @@ codeunit 5407622 "Dispo Plan NOS Mgt"
 
         OnAfterSetFiltersOnItemLedgerEntry(ItemLedgerEntry, ItemNo, VariantCode, ColourCode, Date, LocFilter);
 
-        if ItemLedgerEntry.IsEmpty then
+        if ItemLedgerEntry.IsEmpty() then
             Result := 0
         else begin
             ItemLedgerEntry.CalcSums(Quantity);
@@ -1532,7 +1532,7 @@ codeunit 5407622 "Dispo Plan NOS Mgt"
 
         OnAfterSetFiltersOnPurchLine(PurchLine, ItemNo, VariantCode, ColourCode, StartDate, EndDate, LocFilter);
 
-        if PurchLine.IsEmpty then
+        if PurchLine.IsEmpty() then
             Result := 0
         else begin
             PurchLine.CalcSums("Outstanding Quantity");
@@ -1561,7 +1561,7 @@ codeunit 5407622 "Dispo Plan NOS Mgt"
 
         OnAfterSetFiltersOnAdviceLine(AdviceLine, ItemNo, VariantCode, ColourCode, StartDate, EndDate);
 
-        if AdviceLine.IsEmpty then
+        if AdviceLine.IsEmpty() then
             Result := 0
         else begin
             AdviceLine.CalcSums("Outstanding Quantity");
@@ -1592,7 +1592,7 @@ codeunit 5407622 "Dispo Plan NOS Mgt"
         PurchLine.SetRange(Type, PurchLine.Type::Item);
         PurchLine.SetRange("Expected Receipt Date", StartDate, EndDate);
         PurchLine.SetFilter("Location Code", LocFilter);
-        if not PurchLine.IsEmpty then
+        if not PurchLine.IsEmpty() then
             PageManagement.PageRun(PurchLine);
     end;
 
@@ -1621,7 +1621,7 @@ codeunit 5407622 "Dispo Plan NOS Mgt"
 
         OnAfterSetFiltersOnSalesLine(SalesLine, ItemNo, VariantCode, ColourCode, StartDate, EndDate, LocFilter);
 
-        if SalesLine.IsEmpty then
+        if SalesLine.IsEmpty() then
             Result := 0
         else begin
             SalesLine.CalcSums("Outstanding Quantity");
@@ -1653,7 +1653,7 @@ codeunit 5407622 "Dispo Plan NOS Mgt"
 
         SalesLine.SetFilter("Location Code", LocFilter);
         SalesLine.SetRange("Shipment Date", StartDate, EndDate);
-        if not SalesLine.IsEmpty then
+        if not SalesLine.IsEmpty() then
             PageManagement.PageRun(SalesLine);
     end;
 
@@ -2028,7 +2028,7 @@ codeunit 5407622 "Dispo Plan NOS Mgt"
     begin
         NOSSizeKeyLine.Reset();
         NOSSizeKeyLine.SetRange("Header No.", HeaderNo);
-        if not NOSSizeKeyLine.IsEmpty then
+        if not NOSSizeKeyLine.IsEmpty() then
             if ConfirmManagement.GetResponse(DeleteExistingLinesQst, false) then
                 NOSSizeKeyLine.DeleteAll()
             else
