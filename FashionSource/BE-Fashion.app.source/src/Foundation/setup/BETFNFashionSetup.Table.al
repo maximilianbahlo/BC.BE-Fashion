@@ -1473,6 +1473,23 @@ table 5079200 "BET FN Fashion Setup"
             Caption = 'Enable Sales Bonus';
             ToolTip = 'Specifies whether the Sales Bonus feature is enabled. Search priority: 1. Item (most specific), 2. Brand+Subtype, 3. Brand, 4. Vendor+Subtype, 5. Vendor, 6. Sales Person+Subtype, 7. Sales Person.';
         }
+        field(55; "Def. Inv. Correction Location"; Code[10])
+        {
+            Caption = 'Default Invoice Correction Location';
+            ToolTip = 'Specifies the default location that should be used for invoice corrections.';
+            TableRelation = "Location".Code;
+        }
+        field(56; "Def. Return Reason Inv. Corr."; Code[10])
+        {
+            Caption = 'Default Return Reason for Invoice Corrections';
+            ToolTip = 'Specifies the default Return Reason Code that should be used for invoice corrections.';
+            TableRelation = "Return Reason".Code;
+        }
+        field(57; "Disable Inv. Corr. with Orders"; Boolean)
+        {
+            Caption = 'Disable Invoice Correction with Orders';
+            ToolTip = 'Specifies whether invoice corrections will be done with BC standard functionality to reset orders or if only the posted invoices will be corrected.';
+        }
     }
 
     keys

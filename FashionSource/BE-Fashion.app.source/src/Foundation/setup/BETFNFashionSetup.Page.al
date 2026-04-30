@@ -266,6 +266,15 @@ page 5079200 "BET FN Fashion Setup"
                 field("Skip update address on Sls Inv"; Rec."Skip update address on Sls Inv")
                 {
                 }
+                field("Default Inv. Corr. Location"; Rec."Def. Inv. Correction Location")
+                {
+                }
+                field("Default Return Reason Inv. Corr."; Rec."Def. Return Reason Inv. Corr.")
+                {
+                }
+                field("Disable Inv. Corr. with Orders"; Rec."Disable Inv. Corr. with Orders")
+                {
+                }
                 group("Mandatory Fields")
                 {
                     Caption = 'Mandatory Fields';

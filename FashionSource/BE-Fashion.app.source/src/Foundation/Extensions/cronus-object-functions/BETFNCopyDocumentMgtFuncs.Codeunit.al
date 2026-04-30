@@ -719,6 +719,69 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
         ToTransferLine.DeleteAll(true);
     end;
 
+    #region Invoice Correction
+    internal procedure GetFNInvoiceCorrectionWithoutOrders(): Boolean
+    var
+        FNSetup: Record "BET FN Fashion Setup";
+    begin
+        if not FNSetup.Get() then
+            Clear(FNSetup);
+
+        exit(FNSetup."Disable Inv. Corr. with Orders");
+    end;
+
+    internal procedure SetCancellingPropertiesForCopyDocBuffer(var ToSalesHeader: Record "Sales Header")
+    var
+        FashionSetup: Record "BET FN Fashion Setup";
+        CopyDocMgtBuf: Codeunit "Copy Document Mgt. Buf";
+        ReturnReason: Code[10];
+        CorrLocation: Code[10];
+        IsHandled: Boolean;
+    begin
+        CopyDocMgtBuf.ClearCopyDocCancelling();
+        OnBeforeRetrieveCancellingProperties(ToSalesHeader, CorrLocation, ReturnReason, IsHandled);
+        if not IsHandled then begin
+            if not FashionSetup.Get() then
+                exit;
+
+            FashionSetup.TestField("Def. Return Reason Inv. Corr.");
+            FashionSetup.TestField("Def. Inv. Correction Location");
+
+            CorrLocation := FashionSetup."Def. Inv. Correction Location";
+            ReturnReason := FashionSetup."Def. Return Reason Inv. Corr.";
+        end;
+
+        if (ReturnReason <> '') or (CorrLocation <> '') then
+            CopyDocMgtBuf.SetCopyDocCancellingProperties(ReturnReason, CorrLocation);
+    end;
+
+    internal procedure SetLocationForCopyDocCancelling(var ToSalesLine: Record "Sales Line")
+    var
+        CopyDocMgtBuf: Codeunit "Copy Document Mgt. Buf";
+        LocationCode: Code[10];
+    begin
+        if not CopyDocMgtBuf.GetIsCopyDocCancelling() then
+            exit;
+
+        LocationCode := CopyDocMgtBuf.GetCancellingLocation();
+        if LocationCode <> '' then
+            ToSalesLine.Validate("Location Code", LocationCode);
+    end;
+
+    internal procedure SetReturnReasonForCopyDocCancelling(var ToSalesLine: Record "Sales Line")
+    var
+        CopyDocMgtBuf: Codeunit "Copy Document Mgt. Buf";
+        ReturnReasonCode: Code[10];
+    begin
+        if not ToSalesLine.IsCreditDocType() or not CopyDocMgtBuf.GetIsCopyDocCancelling() then
+            exit;
+
+        ReturnReasonCode := CopyDocMgtBuf.GetCancellingReturnReason();
+        if ReturnReasonCode <> '' then
+            ToSalesLine.Validate("Return Reason Code", ReturnReasonCode);
+    end;
+    #endregion Invoice Correction
+
     local procedure SalesDocCanReceiveTracking_FN(SalesHeader: Record "Sales Header"): Boolean
     begin
         exit(
@@ -731,6 +794,11 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
         exit(
           (PurchaseHeader."Document Type" <> PurchaseHeader."Document Type"::Quote) and
           (PurchaseHeader."Document Type" <> PurchaseHeader."Document Type"::"Blanket Order"));
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeRetrieveCancellingProperties(var ToSalesHeader: Record "Sales Header"; var CorrLocation: Code[10]; var ReturnReason: Code[10]; var IsHandled: Boolean)
+    begin
     end;
 }
 

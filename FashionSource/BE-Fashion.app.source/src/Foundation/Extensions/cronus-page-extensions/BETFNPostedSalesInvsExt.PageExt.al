@@ -36,4 +36,46 @@ pageextension 5407816 "BET FN Posted Sales Invs Ext" extends "Posted Sales Invoi
             }
         }
     }
+
+    actions
+    {
+        #region Invoice Correction
+        addafter(CorrectInvoice)
+        {
+            action(BETFN_CorrectInvoice)
+            {
+                ApplicationArea = Basic, Suite;
+                Caption = 'Correct';
+                Image = Undo;
+                Scope = Repeater;
+                AboutTitle = 'Correct an invoice';
+                AboutText = 'If you have to make adjustments to this invoice, you can post a correction or cancel the invoice entirely. In both cases, a credit memo is created to represent the adjustment you make.';
+                ToolTip = 'Reverse this posted invoice. A credit memo will be created and matched with the invoice, and the invoice will be canceled. A new invoice will be created with the same details as this invoice, and you can make necessary adjustments on the new invoice before posting it.';
+                Visible = not Rec.Cancelled and FNCorrectInvoiceWithoutOrders;
+
+                trigger OnAction()
+                begin
+                    Codeunit.Run(Codeunit::"CorrectPstdSalesInvYesNoFuncs", Rec);
+                end;
+            }
+        }
+
+        addbefore(CorrectInvoice_Promoted)
+        {
+            actionref(BETFN_CorrectInvoice_Promoted; BETFN_CorrectInvoice) { }
+        }
+
+        modify(CorrectInvoice) { Visible = not Rec.Cancelled and not FNCorrectInvoiceWithoutOrders; }
+        #endregion Invoice Correction
+    }
+
+    var
+        FNCorrectInvoiceWithoutOrders: Boolean;
+
+    trigger OnOpenPage()
+    var
+        CopyDocumentMgtFuncs: Codeunit "BET FN Copy Document Mgt Funcs";
+    begin
+        FNCorrectInvoiceWithoutOrders := CopyDocumentMgtFuncs.GetFNInvoiceCorrectionWithoutOrders();
+    end;
 }

@@ -44,6 +44,12 @@ codeunit 5407887 "BET FN C6620CopyDocumentMgtEH"
 
         // [cronus-object-functions] Copy Sales Comment Line.
         CopyDocumentMgtFunctions_LC.CopySalesLineComment_FN(FromSalesLine."Document No.", FromSalesLine."Line No.", Enum::"Sales Comment Document Type".FromInteger(FromSalesDocType), ToSalesLine."Document No.", ToSalesLine."Line No.", ToSalesLine."Document Type");
+
+        // [cronus-object-functions] Set the Location Code if document is copied for invoice cancelling.
+        CopyDocumentMgtFunctions_LC.SetLocationForCopyDocCancelling(ToSalesLine);
+
+        // [cronus-object-functions] Set the Return Reason Code if document is copied for invoice cancelling and document type is Credit Memo.
+        CopyDocumentMgtFunctions_LC.SetReturnReasonForCopyDocCancelling(ToSalesLine);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Document Mgt.", OnCopySalesDocUpdateHeaderOnBeforeUpdateCustLedgerEntry, '', false, false)]
@@ -181,7 +187,6 @@ codeunit 5407887 "BET FN C6620CopyDocumentMgtEH"
 
     //OnAfterInsertToSalesLine
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Document Mgt.", OnAfterInsertToSalesLine, '', false, false)]
-
     local procedure OnAfterInsertToSalesLine(var ToSalesLine: Record "Sales Line"; FromSalesLine: Record "Sales Line"; RecalculateLines: Boolean; DocLineNo: Integer; FromSalesDocType: Enum "Sales Document Type From"; FromSalesHeader: Record "Sales Header"; var NextLineNo: Integer; var ToSalesHeader: Record "Sales Header")
     var
         BETFNCommissionMgt_LC: Codeunit "BET FN Commission Mgt";
@@ -191,5 +196,36 @@ codeunit 5407887 "BET FN C6620CopyDocumentMgtEH"
             BETFNCommissionMgt_LC.CreateSalesCommissionLines(ToSalesLine);
     end;
 
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Document Mgt.", OnBeforeCopySalesDocForInvoiceCancelling, '', false, false)]
+    local procedure OnBeforeCopySalesDocForInvoiceCancelling_FN(var ToSalesHeader: Record "Sales Header"; FromDocNo: Code[20])
+    var
+        CopyDocMgtFuncs: Codeunit "BET FN Copy Document Mgt Funcs";
+    begin
+        CopyDocMgtFuncs.SetCancellingPropertiesForCopyDocBuffer(ToSalesHeader);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Document Mgt.", OnAfterCopySalesDocForInvoiceCancelling, '', false, false)]
+    local procedure OnAfterCopySalesDocForInvoiceCancelling_FN(FromDocNo: Code[20]; var ToSalesHeader: Record "Sales Header"; IncludeHeader: Boolean; RecalculateLines: Boolean; MoveNegLines: Boolean; CreateToHeader: Boolean; HideDialog: Boolean; ExactCostRevMandatory: Boolean; ApplyFully: Boolean; SkipTestCreditLimit: Boolean; SkipCopyFromDescription: Boolean)
+    var
+        CopyDocMgtBuffer: Codeunit "Copy Document Mgt. Buf";
+    begin
+        CopyDocMgtBuffer.ClearCopyDocCancelling();
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Document Mgt.", OnBeforeCopySalesDocForCrMemoCancelling, '', false, false)]
+    local procedure OnBeforeCopySalesDocForCrMemoCancelling_FN(var ToSalesHeader: Record "Sales Header"; FromDocNo: Code[20]; var CopyJobData: Boolean)
+    var
+        CopyDocMgtFuncs: Codeunit "BET FN Copy Document Mgt Funcs";
+    begin
+        CopyDocMgtFuncs.SetCancellingPropertiesForCopyDocBuffer(ToSalesHeader);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Document Mgt.", OnAfterCopySalesDocForCrMemoCancelling, '', false, false)]
+    local procedure OnAfterCopySalesDocForCrMemoCancelling_FN(FromDocNo: Code[20]; var ToSalesHeader: Record "Sales Header"; IncludeHeader: Boolean; RecalculateLines: Boolean; MoveNegLines: Boolean; CreateToHeader: Boolean; HideDialog: Boolean; ExactCostRevMandatory: Boolean; ApplyFully: Boolean; SkipTestCreditLimit: Boolean; SkipCopyFromDescription: Boolean)
+    var
+        CopyDocMgtBuffer: Codeunit "Copy Document Mgt. Buf";
+    begin
+        CopyDocMgtBuffer.ClearCopyDocCancelling();
+    end;
 }
 
