@@ -2053,9 +2053,9 @@ page 5138653 "BET FN Planning View"
     begin
         //### Umschalten zwischen rot und blau, wenn Zeile geändert wurde:
         if Rec.Changed then
-            LineChangedStyle_G := 'Attention'
+            LineChangedStyle_G := Format(PageStyle::Attention)
         else
-            LineChangedStyle_G := 'StandardAccent';
+            LineChangedStyle_G := Format(PageStyle::StandardAccent);
     end;
 
     /// <summary>

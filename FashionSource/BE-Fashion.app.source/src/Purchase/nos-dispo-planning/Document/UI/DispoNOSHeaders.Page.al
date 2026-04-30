@@ -78,14 +78,14 @@ page 5594137 "Dispo NOS Headers"
 
     local procedure SetStyle()
     begin
-        Style := 'Standard';
+        Style := Format(PageStyle::Standard);
 
         if Rec.Status = Rec.Status::Open then
-            Style := 'Strong';
+            Style := Format(PageStyle::Strong);
 
         if Rec."Has Shortfall" then
-            ShortfallStyle := 'Unfavorable'
+            ShortfallStyle := Format(PageStyle::Unfavorable)
         else
-            ShortfallStyle := 'Favorable';
+            ShortfallStyle := Format(PageStyle::Favorable);
     end;
 }

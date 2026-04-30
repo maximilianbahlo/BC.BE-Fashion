@@ -277,7 +277,7 @@ page 5407627 "BET FN Item CategoryTree List2"
     trigger OnAfterGetCurrRecord()
     begin
         Description_G := Rec."Parent Category" + ' - ' + Rec.Description;
-        StyleTxt := GetStyleText_FN();
+        StyleTxt := Format(GetStyleText_FN());
         IsItemCategory := IsItemCategoryNode();
 
         if IsItemCategory then
@@ -290,7 +290,7 @@ page 5407627 "BET FN Item CategoryTree List2"
     begin
         Description_G := Rec."Parent Category" + ' - ' + Rec.Description;
 
-        StyleTxt := GetStyleText_FN();
+        StyleTxt := Format(GetStyleText_FN());
         IsItemCategory := IsItemCategoryNode();
     end;
 
@@ -447,23 +447,23 @@ page 5407627 "BET FN Item CategoryTree List2"
         Rec.Insert();
     end;
 
-    local procedure GetStyleText_FN(): Text
+    local procedure GetStyleText_FN(): PageStyle
     begin
         if CalledFromCode_G <> '' then
             if (Rec.Indentation = CalledFromIndent_G) and (Rec."Parent Category" = CalledFromCode_G) then
-                exit('Attention');
+                exit(PageStyle::Attention);
 
         if Search_G <> '' then
             if CompareSearchString() then
-                exit('Favorable');
+                exit(PageStyle::Favorable);
 
         case Rec.Indentation of
             0:
-                exit('StrongAccent');
+                exit(PageStyle::StrongAccent);
             1:
-                exit('Strong');
+                exit(PageStyle::Strong);
             2:
-                exit('');
+                exit(PageStyle::None);
         end;
     end;
 

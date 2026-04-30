@@ -240,9 +240,9 @@
     begin
         RowEditable := Rec."Inherited-From Key Value" = '';
         if RowEditable then
-            StyleTxt := 'Standard'
+            StyleTxt := Format(PageStyle::Standard)
         else
-            StyleTxt := 'Strong';
+            StyleTxt := Format(PageStyle::Strong);
     end;
 
     local procedure AttributeExists(AttributeID: Integer) AttribExist: Boolean

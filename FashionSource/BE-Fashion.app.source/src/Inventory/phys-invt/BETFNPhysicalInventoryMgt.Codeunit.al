@@ -790,7 +790,6 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
 
 
         PhysInventoryManagement_LT.Get(PhysInventoryManagement_PT."Location Code", PhysInventoryManagement_PT."Phys. Inventory Date", PhysInventoryManagement_PT."Phys. Inventory Date Precision", PhysInventoryManagement_PT."Phys. Inventory Type");
-        PhysInventoryManagement_LT."Phys. Inventory Expected" := PhysInventoryOrderLine_LT."Qty. Expected (Base)";
         PhysInventoryManagement_LT."Document No." := PhysInventoryOrderHeader_LT."No.";
         PhysInventoryManagement_LT."Journal Created" := true;
         PhysInventoryManagement_LT.Modify();

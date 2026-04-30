@@ -121,7 +121,6 @@ table 5079216 "BET FN Colours Assigned"
             var
                 FashionSetup_LT: Record "BET FN Fashion Setup";
                 StatisticColour_LT: Record "BET FN Statistic Colour";
-                VendorColours_LT: Record "BET FN Vendor Colour";
                 VendorColoursAssigned_LT: Record "BET FN Vendor Colours Assigned";
                 ItemVariant_LT: Record "Item Variant";
                 Vendor_LT: Record Vendor;
@@ -138,15 +137,11 @@ table 5079216 "BET FN Colours Assigned"
                         StatisticColour_LT.Get("Statistic Colour Code");
                         "Colour Description" := StatisticColour_LT.Description;
                     end;
-                if FashionSetup_LT."Use Vendor Colour as Internal" and Vendor_LT.Get(Item_GT."Vendor No.") and Vendor_LT."BET FN Use Vendor Colours" then begin
-                    VendorColours_LT.Get(Item_GT."Vendor No.", "Colour Code");
-                    VendorColours_LT."Statistic Colour Code" := "Statistic Colour Code";
-                    VendorColours_LT.Modify();
+                if FashionSetup_LT."Use Vendor Colour as Internal" and Vendor_LT.Get(Item_GT."Vendor No.") and Vendor_LT."BET FN Use Vendor Colours" then
                     if VendorColoursAssigned_LT.Get("Item No.", "Colour Code", Item_GT."Vendor No.", "Colour Code") then begin
                         VendorColoursAssigned_LT."Statistic Colour Code" := "Statistic Colour Code";
                         VendorColoursAssigned_LT.Modify();
                     end;
-                end;
 
                 ItemVariant_LT.Reset();
                 ItemVariant_LT.SetRange("Item No.", "Item No.");

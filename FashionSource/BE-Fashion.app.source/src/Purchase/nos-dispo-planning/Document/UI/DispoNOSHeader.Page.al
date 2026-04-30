@@ -409,9 +409,9 @@ page 5594136 "Dispo NOS Header"
         IsEditable := (Rec.Status = Rec.Status::Open);
         IsReleased := (Rec.Status = Rec.Status::Released);
         if Rec."Has Shortfall" then
-            ShortfallStyle := 'Unfavorable'
+            ShortfallStyle := Format(PageStyle::Unfavorable)
         else
-            ShortfallStyle := 'Favorable';
+            ShortfallStyle := Format(PageStyle::Favorable);
 
         CurrPage.Editable := IsEditable;
     end;

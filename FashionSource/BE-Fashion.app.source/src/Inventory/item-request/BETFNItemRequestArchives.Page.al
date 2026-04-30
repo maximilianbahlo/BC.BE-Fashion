@@ -136,12 +136,12 @@ page 5232655 "BET FN Item Request Archives"
 
     local procedure StatusOnFormat()
     begin
-        Style := 'None';
+        Style := Format(PageStyle::None);
 
         if Rec.Status = Rec.Status::Released then
-            Style := 'Strong';
+            Style := Format(PageStyle::Strong);
 
         if Rec.Status = Rec.Status::Open then
-            Style := 'Attention';
+            Style := Format(PageStyle::Attention);
     end;
 }

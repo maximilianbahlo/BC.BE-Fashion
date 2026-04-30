@@ -186,7 +186,10 @@ codeunit 5232563 "BET FN Get Source Docs Mgt"
         WarehouseReceiptHeader."BET FN Customers Regn No" := BETFNAdviceHeader."Customs Registration No.";
         WarehouseReceiptHeader."BET FN Transport Method" := BETFNAdviceHeader."Transport Method";
 
+#pragma warning disable AL0432
         OnAfterAddWhseRcptHeaderFieldsFromAdvHeader(BETFNAdviceHeader, WarehouseReceiptHeader);
+#pragma warning restore AL0432
+        OnAfterAddWhseRcptHeaderFields_FromAdvHeader(BETFNAdviceHeader, WarehouseReceiptHeader);
     end;
 
     /// <summary>
@@ -266,8 +269,14 @@ codeunit 5232563 "BET FN Get Source Docs Mgt"
     /// </summary>
     /// <param name="BETFNAdviceHeader">Record "BET FN Advice Header".</param>
     /// <param name="WarehouseReceiptHeader">VAR Record "Warehouse Receipt Header".</param>
+    [Obsolete('#48404 Pending removal - Subscriber should be local (31.0)', '28.0')]
     [IntegrationEvent(false, false)]
     procedure OnAfterAddWhseRcptHeaderFieldsFromAdvHeader(BETFNAdviceHeader: Record "BET FN Advice Header"; var WarehouseReceiptHeader: Record "Warehouse Receipt Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterAddWhseRcptHeaderFields_FromAdvHeader(BETFNAdviceHeader: Record "BET FN Advice Header"; var WarehouseReceiptHeader: Record "Warehouse Receipt Header")
     begin
     end;
 }

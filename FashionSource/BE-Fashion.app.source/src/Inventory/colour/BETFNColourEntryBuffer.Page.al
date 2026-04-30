@@ -84,7 +84,6 @@ page 5232544 "BET FN Colour Entry Buffer"
                             ColoursAssigned_LT."RGB Value (Green)" := Rec."RGB Value (Green)";
                             ColoursAssigned_LT."RGB Value (Blue)" := Rec."RGB Value (Blue)";
                             ColoursAssigned_LT."RGB Value" := Rec."RGB Value";
-                            ColoursAssigned_LT."Item Description" := Rec."Item Description";
                             ColoursAssigned_LT.Insert();
                         end;
 

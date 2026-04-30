@@ -807,7 +807,6 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
             SalesHeader_LT.Get(SalesHeader_LT."Document Type", SalesHeader_LT."No.");
             if not ReleaseSalesDocumentFN_LC.Run(SalesHeader_LT) then begin
                 INORDERSHeader_PT."Has Error" := true;
-                INORDERSHeader_PT."Error Text" := CopyStr(GetLastErrorText(), 1, MaxStrLen(INORDERSHeader_PT."Error Text"));
                 INORDERSHeader_PT.Modify();
             end;
         end;

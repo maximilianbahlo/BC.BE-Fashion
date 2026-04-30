@@ -608,7 +608,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
                             VendorColour_LT."Vendor Colour Code" := PurchLine_PT."BET FN Vendor Colour Code";
                             VendorColour_LT."Vendor Colour Description 2" := PurchLine_PT."BET FN Vendor Colour Desc";
                             VendorColour_LT."Colour Code" := PurchLine_PT."BET FN Colour";
-                            VendorColour_LT."Statistic Colour Code" := PurchLine_PT."BET FN Statistic Colour Code";
                             VendorColour_LT.Insert();
                         end;
                 end;
@@ -715,7 +714,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
                         VendorColour_LT."Vendor Colour Code" := PurchLine_PT."BET FN Vendor Colour Code";
                         VendorColour_LT."Vendor Colour Description 2" := PurchLine_PT."BET FN Vendor Colour Desc";
                         VendorColour_LT."Colour Code" := PurchLine_PT."BET FN Colour";
-                        VendorColour_LT."Statistic Colour Code" := PurchLine_PT."BET FN Statistic Colour Code";
                         VendorColour_LT.Insert();
                     end;
             end;

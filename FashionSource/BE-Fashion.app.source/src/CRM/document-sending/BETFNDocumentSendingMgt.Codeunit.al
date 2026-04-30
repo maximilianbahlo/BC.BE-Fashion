@@ -224,7 +224,10 @@ codeunit 5079279 "BET FN Document Sending Mgt"
                 end;
             else begin
                 IsHandled := false;
+#pragma warning disable AL0432
                 OnElseCheckDocumentWithEDI(CustomerNo, DocumentType, Result, IsHandled);
+#pragma warning restore AL0432
+                OnElseCheckDocument_WithEDI(CustomerNo, DocumentType, Result, IsHandled);
                 if IsHandled then
                     exit(Result);
             end;
@@ -243,8 +246,14 @@ codeunit 5079279 "BET FN Document Sending Mgt"
     /// <param name="DocumentType">Enum "BET FN Document Delivery Types".</param>
     /// <param name="Result">VAR Boolean.</param>
     /// <param name="IsHandled">VAR Boolean.</param>
+    [Obsolete('#48404 Pending removal - Subscriber should be local (31.0)', '28.0')]
     [IntegrationEvent(false, false)]
     procedure OnElseCheckDocumentWithEDI(CustomerNo: Code[20]; DocumentType: Enum "BET FN Document Delivery Types"; var Result: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnElseCheckDocument_WithEDI(CustomerNo: Code[20]; DocumentType: Enum "BET FN Document Delivery Types"; var Result: Boolean; var IsHandled: Boolean)
     begin
     end;
 

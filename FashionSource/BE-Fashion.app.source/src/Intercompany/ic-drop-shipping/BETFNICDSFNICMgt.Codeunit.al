@@ -93,7 +93,10 @@
 
             Clear(ModifySalesHeader);
             BETFNICDSSalesMgt.SetSalesHeaderFieldsFromSourceSalesHeader(SalesHeader, PurchaseHeader, ModifySalesHeader);
+#pragma warning disable AL0432
             OnBeforeModifySalesHeader(SalesHeader, PurchaseHeader, ICPartner."Inbox Details", ModifySalesHeader);
+#pragma warning restore AL0432
+            OnBeforeSalesHeaderModify(SalesHeader, PurchaseHeader, ICPartner."Inbox Details", ModifySalesHeader);
             if ModifySalesHeader then
                 SalesHeader.Modify();
         end else begin
@@ -134,7 +137,10 @@
             SalesHeader."BET FN Intercompany Src Subt" := PurchaseHeader."Document Type".AsInteger();
             SalesHeader."BET FN Intercompany Source No" := PurchaseHeader."No.";
             BETFNICDSSalesMgt.CallSetSalesHeaderFieldsFromSourceSalesHeader(SalesHeader, PurchaseHeader);
+#pragma warning disable AL0432
             OnBeforeModifyCreatedSalesHeader(SalesHeader, PurchaseHeader, ICInboxTransaction);
+#pragma warning restore AL0432
+            OnBeforeCreatedSalesHeaderModify(SalesHeader, PurchaseHeader, ICInboxTransaction);
             SalesHeader.Modify();
 
             PurchaseHeader."BET FN Intercompany Dest Co" := CopyStr(CompanyName(), 1, 30);
@@ -275,7 +281,10 @@
                     SalesLine."BET FN Intercompany Source No" := PurchaseLine."Document No.";
                     SalesLine."BET FN Intercompany Src Ln No" := PurchaseLine."Line No.";
                     BETFNICDSSalesMgt.CallSetSalesLineFieldsFromSourceSalesLine(SalesHeader, SalesLine, PurchaseLine);
+#pragma warning disable AL0432
                     OnBeforeModifySalesLine(SalesLine, PurchaseLine, ICInboxTransaction);
+#pragma warning restore AL0432
+                    OnBeforeSalesLineModify(SalesLine, PurchaseLine, ICInboxTransaction);
                     SalesLine.Modify(true);
 
                     PurchaseLine."BET FN Intercompany Dest Co" := CopyStr(CompanyName(), 1, 30);
@@ -615,18 +624,36 @@
         exit(true);
     end;
 
+    [Obsolete('#48404 Pending removal - Subscriber should be local (31.0)', '28.0')]
     [IntegrationEvent(false, false)]
     procedure OnBeforeModifySalesHeader(var SalesHeader: Record "Sales Header"; PurchaseHeader: Record "Purchase Header"; InBoxDetails: Text[250]; ModifySalesHeader: Boolean)
     begin
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeSalesHeaderModify(var SalesHeader: Record "Sales Header"; PurchaseHeader: Record "Purchase Header"; InBoxDetails: Text[250]; ModifySalesHeader: Boolean)
+    begin
+    end;
+
+    [Obsolete('#48404 Pending removal - Subscriber should be local (31.0)', '28.0')]
+    [IntegrationEvent(false, false)]
     procedure OnBeforeModifyCreatedSalesHeader(var SalesHeader: Record "Sales Header"; PurchaseHeader: Record "Purchase Header"; ICInboxTransaction: Record "IC Inbox Transaction")
     begin
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreatedSalesHeaderModify(var SalesHeader: Record "Sales Header"; PurchaseHeader: Record "Purchase Header"; ICInboxTransaction: Record "IC Inbox Transaction")
+    begin
+    end;
+
+    [Obsolete('#48404 Pending removal - Subscriber should be local (31.0)', '28.0')]
+    [IntegrationEvent(false, false)]
     procedure OnBeforeModifySalesLine(var SalesLine: Record "Sales Line"; PurchaseLine: Record "Purchase Line"; ICInboxTransaction: Record "IC Inbox Transaction")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeSalesLineModify(var SalesLine: Record "Sales Line"; PurchaseLine: Record "Purchase Line"; ICInboxTransaction: Record "IC Inbox Transaction")
     begin
     end;
 

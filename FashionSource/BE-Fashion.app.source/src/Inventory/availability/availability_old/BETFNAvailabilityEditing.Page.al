@@ -650,7 +650,7 @@ page 5079457 "BET FN Availability Editing"
         SetFieldsEditable();
         DateOnFormat();
         CWTextGOnFormat();
-        SizeFieldFormat_G := GetSizeFieldFormat();
+        SizeFieldFormat_G := Format(GetSizeFieldFormat());
         TotalQuantityText := Format(Rec."Total Quantity");
         TotalQuantityTextOnFormat(TotalQuantityText);
         AmountTotalOnFormat();
@@ -1790,7 +1790,7 @@ page 5079457 "BET FN Availability Editing"
         CWTextEmphasize := IsBold(Rec);
     end;
 
-    local procedure GetSizeFieldFormat(): Text
+    local procedure GetSizeFieldFormat(): PageStyle
     begin
         // if "Start Date" = 0D then begin
         //     // BOLD
@@ -1798,11 +1798,11 @@ page 5079457 "BET FN Availability Editing"
 
         case Rec."Line Type" of
             Rec."Line Type"::"To ship":
-                exit('StandardAccent');
+                exit(PageStyle::StandardAccent);
             Rec."Line Type"::Order:
-                exit('Ambiguous');
+                exit(PageStyle::Ambiguous);
             Rec."Line Type"::Remaining:
-                exit('Subordinate');
+                exit(PageStyle::Subordinate);
         end;
     end;
 

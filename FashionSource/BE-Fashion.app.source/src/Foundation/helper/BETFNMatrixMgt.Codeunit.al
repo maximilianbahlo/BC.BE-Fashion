@@ -4887,7 +4887,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
         MatrixBuffer_PT."Size Run" := SizeRun_P;
         MatrixBuffer_PT."Size Run Group" := SizeRunGroup_P;
         MatrixBuffer_PT.Colour := ColourEntryBuffer_PT."Colour Code";
-        MatrixBuffer_PT."Statistic Colour Code" := ColourEntryBuffer_PT."Statistic Colour Code";
         MatrixBuffer_PT."Vendor Colour Code" := ColourEntryBuffer_PT."Vendor Colour Code";
         MatrixBuffer_PT."Vendor Colour Description" := ColourEntryBuffer_PT."Vendor Colour Description";
         MatrixBuffer_PT."Lot Code" := LotCode_P;

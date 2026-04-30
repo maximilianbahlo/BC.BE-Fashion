@@ -910,7 +910,6 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
     /// <param name="TempWarehouseActivityLine">Temporary Record "Warehouse Activity Line".</param>
     procedure FillNextForPickFieldsMDEProcessFromWhseActivityLine(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; TempWarehouseActivityLine: Record "Warehouse Activity Line" temporary)
     var
-        BETFNColoursAssigned: Record "BET FN Colours Assigned";
         Bin: Record Bin;
         Item: Record Item;
         ItemVariant: Record "Item Variant";
@@ -948,18 +947,14 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
             TempBETFNMDEProcess."Next Bin Description For Pick" := TempBETFNMDEProcess."Next Bin Code For Pick";
         TempBETFNMDEProcess."Next Quantity For Pick" := TempWarehouseActivityLine."Qty. Outstanding";
 
-        // für Multi etwas anders darstellen
-        if TempWarehouseActivityLine."BET FN Colour Description" = '' then begin
-            BETFNColoursAssigned.Get(TempWarehouseActivityLine."Item No.", TempWarehouseActivityLine."BET FN Colour");
-            TempWarehouseActivityLine."BET FN Colour Description" := BETFNColoursAssigned."Colour Description";
-        end;
-
         Clear(NextText1);
         Clear(NextText2);
 
         Clear(FillNextTextArray1);
         Clear(FillNextTextArray2);
         Clear(FillNextTextArray2);
+
+        TempWarehouseActivityLine.CalcFields("BET FN Colour Description");
 
         // next Scan Info 1
         // Standard, Abweichungen können je Prozess definiert werden

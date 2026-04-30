@@ -448,7 +448,7 @@ page 5407626 "BET FN Customer Struct List"
 
     trigger OnAfterGetRecord()
     begin
-        StyleExpression_G := SetStyleExpression(Rec);
+        StyleExpression_G := Format(SetStyle(Rec));
     end;
 
     trigger OnOpenPage()
@@ -488,6 +488,7 @@ page 5407626 "BET FN Customer Struct List"
         PostCodeFilter_G: Text[100];
         CustNameFilter_G: Text[250];
 
+    [Obsolete('#48404 Pending removal - Using wrong Datatype (31.0)', '28.0')]
     procedure SetStyleExpression(CustStructBuffer_PT: Record "BET FN Customer Structure Buf"): Text[30]
     var
         StyleExpression_L: Text[30];
@@ -507,6 +508,28 @@ page 5407626 "BET FN Customer Struct List"
 
         exit(StyleExpression_L);
     end;
+
+    procedure SetStyle(CustStructBuffer_PT: Record "BET FN Customer Structure Buf"): PageStyle
+    var
+        StyleExpression_L: PageStyle;
+    begin
+        StyleExpression_L := PageStyle::Standard;
+
+        case true of
+            CustStructBuffer_PT."Line Type" = CustStructBuffer_PT."Line Type"::"Head Establishment":
+                StyleExpression_L := PageStyle::Strong;
+            CustStructBuffer_PT."Line Type" = CustStructBuffer_PT."Line Type"::"Organization Unit":
+                StyleExpression_L := PageStyle::StrongAccent;
+            CustStructBuffer_PT."Line Type" = CustStructBuffer_PT."Line Type"::Customer:
+                StyleExpression_L := PageStyle::Favorable;
+            else
+                StyleExpression_L := PageStyle::Standard;
+        end;
+
+        exit(StyleExpression_L);
+    end;
+
+
 
     procedure SetParaTallSmall()
     begin

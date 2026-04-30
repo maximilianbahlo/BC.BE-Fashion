@@ -37,12 +37,10 @@ table 5594103 "BET FN Pull Back SKU per Loc."
                 if "Item No." <> '' then begin
                     Item_LT.Get("Item No.");
                     "Item No. 2" := Item_LT."No. 2";
-                    "Item Description" := Item_LT.Description;
                     "Vendor No." := Item_LT."Vendor No.";
                     "Vendor Item No." := Item_LT."Vendor Item No.";
                 end else begin
                     "Item No. 2" := '';
-                    "Item Description" := '';
                     "Vendor No." := '';
                     "Vendor Item No." := '';
                 end;

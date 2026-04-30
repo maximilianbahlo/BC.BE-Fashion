@@ -20,7 +20,10 @@ codeunit 5079267 "BET FN FNDoc DragDrop Mgt" implements "BET ADD DragDrop"
         ChooseAttachmentCnfrmLbl: Label 'Please choose an attachment type in the next window.';
         DocTypeAssgPageCaptionLbl: Label 'Please choose an attachment type for %1.', Comment = '%1 = File Name';
     begin
+#pragma warning disable AL0432
         OnBeforeFinalizeTransfer(BETFNFashionDocTypAssgd, IsHandled);
+#pragma warning restore AL0432
+        OnBeforeFinalizeDocumentTransfer(BETFNFashionDocTypAssgd, IsHandled);
         if not IsHandled then begin
             if RecordRef.Number() = 0 then
                 exit;
@@ -47,16 +50,32 @@ codeunit 5079267 "BET FN FNDoc DragDrop Mgt" implements "BET ADD DragDrop"
         BETFNFashionDocumentMgt.UploadBase64Ex(BETFNFashionDocument, Data, FileName);
         BETFNFashionDocumentMgt.CreateThumbnailEx(BETFNFashionDocument);
 
+#pragma warning disable AL0432
         OnAfterFinalizeTransfer(BETFNFashionDocument);
+#pragma warning restore AL0432
+        OnAfterFinalizeDocumentTransfer(BETFNFashionDocument);
     end;
 
+    [Obsolete('#48404 Pending removal - Subscriber should be local (31.0)', '28.0')]
     [IntegrationEvent(false, false)]
     procedure OnBeforeFinalizeTransfer(var FashionDocTypAssgd: Record "BET FN Fashion Doc Typ Assgd"; var IsHandled: Boolean)
     begin
     end;
 
+    [Obsolete('#48404 Pending removal - Subscriber should be local (31.0)', '28.0')]
     [IntegrationEvent(false, false)]
     procedure OnAfterFinalizeTransfer(var BETFNFashionDocument: Record "BET FN Fashion Document")
     begin
     end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFinalizeDocumentTransfer(var FashionDocTypAssgd: Record "BET FN Fashion Doc Typ Assgd"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterFinalizeDocumentTransfer(var BETFNFashionDocument: Record "BET FN Fashion Document")
+    begin
+    end;
+
 }

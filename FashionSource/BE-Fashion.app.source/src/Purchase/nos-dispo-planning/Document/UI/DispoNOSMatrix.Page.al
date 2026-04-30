@@ -930,43 +930,43 @@ page 5594139 "Dispo NOS Matrix"
 
     local procedure SetStyle()
     begin
-        LineStyle := 'Standard';
-        StylePlanFactor := 'Standard';
+        LineStyle := Format(PageStyle::Standard);
+        StylePlanFactor := Format(PageStyle::Standard);
         SetDecadeStyles(LineStyle);
 
         // Colour summary lines get a strong style to stand out
         if IsColourSummaryLineType() then begin
-            LineStyle := 'Strong';
-            StylePlanFactor := 'Strong';
-            SetDecadeStyles('Strong');
+            LineStyle := Format(PageStyle::Strong);
+            StylePlanFactor := Format(PageStyle::Strong);
+            SetDecadeStyles(Format(PageStyle::Strong));
             exit;
         end;
 
         case Rec."Line Type" of
             Rec."Line Type"::Hist, Rec."Line Type"::Depot, Rec."Line Type"::SalesOrder:
                 begin
-                    LineStyle := 'Subordinate';
-                    StylePlanFactor := 'Subordinate';
+                    LineStyle := Format(PageStyle::Subordinate);
+                    StylePlanFactor := Format(PageStyle::Subordinate);
                     SetDecadeStyles(LineStyle);
                 end;
 
             Rec."Line Type"::PurchOrder:
                 begin
-                    LineStyle := 'Ambiguous';
+                    LineStyle := Format(PageStyle::Ambiguous);
                     SetDecadeStyles(LineStyle);
                 end;
 
             Rec."Line Type"::StartInv, Rec."Line Type"::ClosInv:
-                SetNegativeValueStyles('Attention');
+                SetNegativeValueStyles(Format(PageStyle::Attention));
 
             Rec."Line Type"::PlanOrder, Rec."Line Type"::Correction:
                 begin
-                    LineStyle := 'StandardAccent';
+                    LineStyle := Format(PageStyle::StandardAccent);
                     SetDecadeStyles(LineStyle);
                 end;
 
             Rec."Line Type"::Plan:
-                StylePlanFactor := 'StrongAccent';
+                StylePlanFactor := Format(PageStyle::StrongAccent);
         end;
     end;
 

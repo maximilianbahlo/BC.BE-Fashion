@@ -263,21 +263,21 @@ page 5407571 "BET FN Price Notif. Worksheet"
         case Rec."Line Type" of
             Rec."Line Type"::Location:
                 begin
-                    Style := 'Strong';
+                    Style := Format(PageStyle::Strong);
                     HideColorCode := true;
                     HideStatus := true;
                     EditStatus := false;
                 end;
             Rec."Line Type"::"Price Management":
                 begin
-                    Style := 'Standard';
+                    Style := Format(PageStyle::Standard);
                     HideColorCode := true;
                     HideStatus := false;
                     EditStatus := true;
                 end;
             Rec."Line Type"::Item:
                 begin
-                    Style := 'Standard';
+                    Style := Format(PageStyle::Standard);
                     HideColorCode := false;
                     HideStatus := false;
                     EditStatus := true;
@@ -286,9 +286,9 @@ page 5407571 "BET FN Price Notif. Worksheet"
 
         case Rec.Status of
             Rec.Status::Open:
-                StatusColor := 'Favorable';
+                StatusColor := Format(PageStyle::Favorable);
             Rec.Status::Completed:
-                StatusColor := 'Unfavorable';
+                StatusColor := Format(PageStyle::Unfavorable);
         end;
     end;
 

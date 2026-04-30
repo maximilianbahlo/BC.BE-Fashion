@@ -19,13 +19,13 @@ report 5079383 "BET FN Negative Adjustment"
         {
             DataItemTableView = sorting("Entry Type", "Posting Date", "Location Code", "Item No.", "Variant Code") order(ascending) where("Entry Type" = const("Negative Adjmt."));
             RequestFilterFields = "Posting Date", "Location Code", "Item No.";
-            column(GETFILTERS; GetFilters())
+            column("GETFILTERS"; GetFilters())
             {
             }
             column(FORMAT_WORKDATE_0_4_; Format(WorkDate(), 0, 4))
             {
             }
-            column(USERID; UserId())
+            column("USERID"; UserId())
             {
             }
             column(Size_Run___________Size; "BET FN Size Run" + ' ' + "BET FN Size")
@@ -116,7 +116,7 @@ report 5079383 "BET FN Negative Adjustment"
             trigger OnAfterGetRecord()
             begin
                 CalcFields("Cost Amount (Actual)");
-                "Cost Amount (Actual)" := "Cost Amount (Actual)" * (-1);
+                "Cost Amount (Actual)" := "Cost Amount (Actual)" * (-1); //need abs values
                 Quantity := Quantity * (-1);
                 Item_GT.Get("Item No.");
             end;

@@ -190,7 +190,7 @@ page 5407718 "BET FN MDE Warehouse Activ Lt"
     begin
         StyleMeAssigned_G := '';
         if Rec."Assigned User ID" <> '' then
-            StyleMeAssigned_G := 'Strong'
+            StyleMeAssigned_G := Format(PageStyle::Strong);
     end;
 }
 

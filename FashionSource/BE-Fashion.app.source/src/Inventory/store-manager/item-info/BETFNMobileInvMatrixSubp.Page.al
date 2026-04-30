@@ -439,7 +439,7 @@ page 5407564 "BET FN Mobile Inv Matrix Subp"
         Clear(SizeCaption_G);
         // ShowSize(Rec);  // USC test
         SetFieldsEditable();
-        StyleTxt_G := Rec.SetStyle(Rec);
+        StyleTxt_G := Format(Rec.SetStyleExpression(Rec));
     end;
 
     trigger OnInit()

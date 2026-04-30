@@ -581,6 +581,7 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
             until TempPurchaseLineBuffer_LTT.Next() = 0;
     end;
 
+    [Obsolete('#48404. Pending removal - Wrong Return Value (31.0)', '28.0')]
     procedure SetStyle(WhseReceiptLineMatrix_PT: Record "BET FN Warehouse Rcpt Ln Mtx"): Text
     begin
         case WhseReceiptLineMatrix_PT."Line Type" of
@@ -594,6 +595,21 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
                 exit('Strong');                 // bold
         end;
         exit('Standard');
+    end;
+
+    procedure SetWhseReceiptStyle(WhseReceiptLineMatrix_PT: Record "BET FN Warehouse Rcpt Ln Mtx"): PageStyle
+    begin
+        case WhseReceiptLineMatrix_PT."Line Type" of
+            WhseReceiptLineMatrix_PT."Line Type"::Receipt:
+                exit(PageStyle::Favorable);           // green + bold
+            WhseReceiptLineMatrix_PT."Line Type"::"To Receive":
+                exit(PageStyle::StrongAccent);   // blue + bold
+            WhseReceiptLineMatrix_PT."Line Type"::Outstanding:
+                exit(PageStyle::Attention);       // red + italic
+            WhseReceiptLineMatrix_PT."Line Type"::Size:
+                exit(PageStyle::Strong);                 // bold
+        end;
+        exit(PageStyle::Standard);
     end;
 }
 

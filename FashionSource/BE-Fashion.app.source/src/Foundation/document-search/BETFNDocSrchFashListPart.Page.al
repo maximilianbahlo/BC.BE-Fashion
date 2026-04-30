@@ -56,7 +56,7 @@ page 5581096 "BET FN Doc.Srch Fash.ListPart"
 
     trigger OnAfterGetRecord()
     begin
-        Style_G := GetForeColor();
+        Style_G := Format(GetForeColor());
     end;
 
     trigger OnModifyRecord(): Boolean
@@ -67,41 +67,41 @@ page 5581096 "BET FN Doc.Srch Fash.ListPart"
     var
         Style_G: Text;
 
-    local procedure GetForeColor(): Text
+    local procedure GetForeColor(): PageStyle
     begin
         case Rec."Source Type" of
             Database::"Sales Header",
             Database::"Purchase Header":
                 case Rec."Source Subtype" of
                     1:
-                        exit('Standard');        //schwarz Auftrag
+                        exit(PageStyle::Standard);        //schwarz Auftrag
                     2:
-                        exit('Attention');      //rot     ungeb. Rechnung
+                        exit(PageStyle::Attention);      //rot     ungeb. Rechnung
                     3:
-                        exit('Ambiguous');    //gelb    ungeb. Gutschrift
+                        exit(PageStyle::Ambiguous);    //gelb    ungeb. Gutschrift
                 end;
             Database::"Sales Header Archive",
           Database::"Purchase Header Archive":
-                exit('Subordinate');  //grau
+                exit(PageStyle::Subordinate);  //grau
             Database::"Sales Invoice Header",
           Database::"Purch. Inv. Header":
-                exit('AttentionAccent'); //violett
+                exit(PageStyle::AttentionAccent); //violett
             Database::"Sales Cr.Memo Header",
           Database::"Purch. Cr. Memo Hdr.":
-                exit('Ambiguous');    //orange
+                exit(PageStyle::Ambiguous);    //orange
             Database::"Sales Shipment Header",
           Database::"Purch. Rcpt. Header":
-                exit('Strong');    //dunkelgrün
+                exit(PageStyle::Strong);    //dunkelgrün
             Database::"Warehouse Shipment Header",
           Database::"Warehouse Receipt Header":
-                exit('Favorable');  //grün
+                exit(PageStyle::Favorable);  //grün
             Database::"Posted Whse. Shipment Header",
           Database::"Posted Whse. Receipt Header":
-                exit('Favorable');  //grün
+                exit(PageStyle::Favorable);  //grün
             Database::"BET FN Advice Header":
-                exit('StandardAccent'); //blau
+                exit(PageStyle::StandardAccent); //blau
             Database::"BET FN Posted Advice Header":
-                exit('StrongAccent'); //blau-violett
+                exit(PageStyle::StrongAccent); //blau-violett
         end;
     end;
 

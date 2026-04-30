@@ -131,10 +131,10 @@
     procedure GetStyleText(): Text
     begin
         if Indentation = 0 then
-            exit('Strong');
+            exit(Format(PageStyle::Strong));
 
         if HasChildren() then
-            exit('Strong');
+            exit(Format(PageStyle::Strong));
 
         exit('');
     end;

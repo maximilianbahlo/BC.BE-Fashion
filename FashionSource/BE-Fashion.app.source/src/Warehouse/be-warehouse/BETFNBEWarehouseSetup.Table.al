@@ -109,22 +109,32 @@ table 5232650 "BET FN BE Warehouse Setup"
         {
             Caption = 'Show Message or Error in Page';
         }
+#pragma warning disable LC0086
         field(121; "Style Expression Empty Text"; Text[30])
         {
             Caption = 'Style Expression Empty Text';
             ValuesAllowed = 'Standard', 'StandardAccent', 'Strong', 'StrongAccent', 'Attention', 'AttentionAccent', 'Favorable', 'Unfavorable', 'Ambiguous', 'Subordinate';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#48404. Pending removal - Replaced by enum-based style field (Removed in 31.0)';
+            ObsoleteTag = '28.0';
         }
+
         field(122; "Style Expression Entered Text"; Text[30])
         {
             Caption = 'Style Expression Entered Text';
             ValuesAllowed = 'Standard', 'StandardAccent', 'Strong', 'StrongAccent', 'Attention', 'AttentionAccent', 'Favorable', 'Unfavorable', 'Ambiguous', 'Subordinate';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#48404. Pending removal - Replaced by enum-based style field (Removed in 31.0)';
+            ObsoleteTag = '28.0';
         }
+#pragma warning restore LC0086
         field(123; "Phone Client Control Size"; Decimal)
         {
             Caption = 'Phone Client Control Size';
             DecimalPlaces = 0 : 2;
             MinValue = 0;
         }
+
         field(500; "Date Filter"; Date)
         {
 

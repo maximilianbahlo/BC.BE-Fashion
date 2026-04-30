@@ -63,7 +63,6 @@ table 5407654 "BET FN Logistic Correction Ln"
                     Validate("Variant Code", '');
 
                     "Item No. 2" := '';
-                    "Item Description" := '';
                 end;
 
                 GetHeader();
@@ -72,7 +71,6 @@ table 5407654 "BET FN Logistic Correction Ln"
                 if "Item No." <> '' then begin
                     Item_LT.Get("Item No.");
                     "Item No. 2" := Item_LT."No. 2";
-                    "Item Description" := Item_LT.Description;
 
                     GetSingleFashionAttributes(Rec);
 

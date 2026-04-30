@@ -588,7 +588,6 @@ codeunit 5594080 "BET FN Inventory Val. Mgt."
 
             ItemJournalBatch_LT.Description := StrSubstNo(RevaluationBy_Lbl, InventoryValuation_LT."No.", InventoryValuation_LT."Posting Date Revaluation");
             ItemJournalBatch_LT."No. Series" := '';
-            ItemJournalBatch_LT."Template Type" := ItemJournalBatch_LT."Template Type"::Revaluation;
             ItemJournalBatch_LT.Modify();
         end;
 

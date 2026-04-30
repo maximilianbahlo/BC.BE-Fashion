@@ -170,11 +170,11 @@ codeunit 5079402 "BET FN Purchase Header Funcs"
         // Übernommen aus TAB38
         if PurchaseHeader_PT."BET FN Total Outstd Qty Items" > 0 then
             if PurchaseHeader_PT."Expected Receipt Date" < WorkDate() then
-                exit('Attention')
+                exit(Format(PageStyle::Attention))
             else
                 if PurchaseHeader_PT."Expected Receipt Date" < (WorkDate() + 10) then
-                    exit('AttentionAccent');
-        exit('Standard');
+                    exit(Format(PageStyle::AttentionAccent));
+        exit(Format(PageStyle::Standard));
 
     end;
 

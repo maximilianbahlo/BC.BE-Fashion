@@ -917,7 +917,7 @@ codeunit 5407666 "BET FN MDE General Mgt"
         BinContent.CalcFields("Pick Qty.");
         if Location.Get(BinContent."Location Code") then
             if not Location."Use Put-away Worksheet" then
-                BinContent."Pick Qty." := 0;
+                BinContent."Pick Qty." := 0; // For locations without put-away worksheets, Pick Qty. must be treated as unavailable and cleared after CalcFields.
         exit(BinContent.Quantity - BinContent."Pick Qty.");
     end;
 

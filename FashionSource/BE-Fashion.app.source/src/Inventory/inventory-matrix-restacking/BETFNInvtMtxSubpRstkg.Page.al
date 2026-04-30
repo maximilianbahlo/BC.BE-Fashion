@@ -1113,18 +1113,18 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
         TempInventoryMatrix_GTT.Get(Rec."Size Line No.");
         ShowSize(TempInventoryMatrix_GTT);
         UpdateStatusText();
-        FieldTextStyle_G := GetFieldTextStyle();
-        TotalTextStyle_G := GetTotalTextStyle();
-        MasterDataStyle_G := GetMasterDataTextStyle();
+        FieldTextStyle_G := Format(GetFieldTextStyle());
+        TotalTextStyle_G := Format(GetTotalTextStyle());
+        MasterDataStyle_G := Format(GetMasterDataTextStyle());
     end;
 
     trigger OnAfterGetRecord()
     begin
         if Rec."Line Type" = Rec."Line Type"::Inventory then
             CalcAllFields();
-        FieldTextStyle_G := GetFieldTextStyle();
-        TotalTextStyle_G := GetTotalTextStyle();
-        MasterDataStyle_G := GetMasterDataTextStyle();
+        FieldTextStyle_G := Format(GetFieldTextStyle());
+        TotalTextStyle_G := Format(GetTotalTextStyle());
+        MasterDataStyle_G := Format(GetMasterDataTextStyle());
         UpdateStatusText();
     end;
 
@@ -1701,7 +1701,6 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                 ItemVariant_LT.Get(Item_LT."No.", Variant_P);
 
-                InventoryRestackingLines_LT."Item Description" := Item_LT.Description;
                 InventoryRestackingLines_LT."Variant Code" := ItemVariant_LT.Code;
                 InventoryRestackingLines_LT."Item Category Code" := Item_LT."Item Category Code";
                 InventoryRestackingLines_LT."Vendor No." := Item_LT."Vendor No.";
@@ -1908,44 +1907,50 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
         InvRestackingLines_LT.SetRange("From Location", Rec."Location Code");
         InvRestackingLines_LT.SetRange("To Location", '');
         if not InvRestackingLines_LT.IsEmpty() then
-            exit('Attention')
+            exit(Format(PageStyle::Attention))
         else
-            exit('Favorable');
+            exit(Format(PageStyle::Favorable));
     end;
 
-    local procedure GetFieldTextStyle(): Text
+    local procedure GetFieldTextStyle(): PageStyle
     begin
         case Rec."Line Type" of
             Rec."Line Type"::Inventory:
-                exit('Strong');
+                exit(PageStyle::Strong);
             Rec."Line Type"::"Purch. Order":
-                exit('Subordinate');
+                exit(PageStyle::Subordinate);
             Rec."Line Type"::Sale:
-                exit('StandardAccent');
+                exit(PageStyle::StandardAccent);
+            else
+                exit(PageStyle::None);
         end;
     end;
 
-    local procedure GetTotalTextStyle(): Text
+    local procedure GetTotalTextStyle(): PageStyle
     begin
         case Rec."Line Type" of
             Rec."Line Type"::Inventory:
-                exit('Strong');
+                exit(PageStyle::Strong);
             Rec."Line Type"::"Purch. Order":
-                exit('Subordinate');
+                exit(PageStyle::Subordinate);
             Rec."Line Type"::Sale:
-                exit('StrongAccent');
+                exit(PageStyle::StrongAccent);
+            else
+                exit(PageStyle::None);
         end;
     end;
 
-    local procedure GetMasterDataTextStyle(): Text
+    local procedure GetMasterDataTextStyle(): PageStyle
     begin
         case Rec."Line Type" of
             Rec."Line Type"::Inventory:
-                exit('None');
+                exit(PageStyle::None);
             Rec."Line Type"::"Purch. Order":
-                exit('Subordinate');
+                exit(PageStyle::Subordinate);
             Rec."Line Type"::Sale:
-                exit('StandardAccent');
+                exit(PageStyle::StandardAccent);
+            else
+                exit(PageStyle::None);
         end;
     end;
 
@@ -1975,11 +1980,11 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
         case true of
             (RestackingType_G = RestackingType_G::Deliver) and not Cancel_G:
-                StatusTextStyle_G := 'Favorable';
+                StatusTextStyle_G := Format(PageStyle::Favorable);
             (RestackingType_G = RestackingType_G::Receive) and not Cancel_G:
-                StatusTextStyle_G := 'StrongAccent';
+                StatusTextStyle_G := Format(PageStyle::StrongAccent);
             Cancel_G:
-                StatusTextStyle_G := 'Unfavorable';
+                StatusTextStyle_G := Format(PageStyle::Unfavorable);
             else
                 StatusTextStyle_G := '';
         end;

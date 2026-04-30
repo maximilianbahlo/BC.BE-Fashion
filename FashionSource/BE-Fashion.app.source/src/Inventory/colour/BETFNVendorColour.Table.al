@@ -66,16 +66,6 @@ table 5079214 "BET FN Vendor Colour"
             Caption = 'Colour Code';
             TableRelation = "BET FN Colour";
             ToolTip = 'Specifies the Colour Code.';
-            trigger OnValidate()
-            var
-                Colour_LT: Record "BET FN Colour";
-            begin
-                if "Colour Code" <> xRec."Colour Code" then
-                    if Colour_LT.Get("Colour Code") then
-                        "Statistic Colour Code" := Colour_LT."Statistic Colour Code"
-                    else
-                        "Statistic Colour Code" := '';
-            end;
         }
         field(7; "Statistic Colour Code"; Code[10])
         {

@@ -302,9 +302,9 @@ page 5407735 "BET FN Advc Imp Info Buffer"
     trigger OnAfterGetRecord()
     begin
         if Rec."Expected Receipt Date" < CalcDate(CalcDate_Lbl, WorkDate()) then
-            DateStyleExpr_G := 'Attention'
+            DateStyleExpr_G := Format(PageStyle::Attention)
         else
-            DateStyleExpr_G := 'Favorable'
+            DateStyleExpr_G := Format(PageStyle::Favorable);
     end;
 
     var

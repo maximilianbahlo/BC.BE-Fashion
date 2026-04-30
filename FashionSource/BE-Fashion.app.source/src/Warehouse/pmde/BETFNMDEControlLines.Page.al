@@ -189,9 +189,9 @@ page 5407715 "BET FN MDE Control Lines"
     begin
         case Rec."Picking Type" of
             Rec."Picking Type"::Total:
-                TotalStyle_G := 'Strong'
+                TotalStyle_G := Format(PageStyle::Strong);
             else
-                TotalStyle_G := '';
+                TotalStyle_G := Format(PageStyle::None);
 
         end;
     end;

@@ -54,12 +54,12 @@ table 5079315 "BET FN Inventory Matrix"
             TableRelation = Location;
             ToolTip = 'Specifies the Location Code.';
         }
-        field(10; Text; Text[50])
+        field(10; "Text"; Text[50])
         {
             Caption = 'Text';
             ToolTip = 'Specifies the Text.';
         }
-        field(11; Date; Date)
+        field(11; "Date"; Date)
         {
             Caption = 'Date';
         }
@@ -496,6 +496,7 @@ table 5079315 "BET FN Inventory Matrix"
     {
     }
 
+    [Obsolete('#48404 Pending removal - Using wrong Datatype (31.0)', '28.0')]
     procedure SetStyle(InventoryMatrix_PT: Record "BET FN Inventory Matrix"): Text
     begin
         case InventoryMatrix_PT."Line Type" of
@@ -511,6 +512,24 @@ table 5079315 "BET FN Inventory Matrix"
                 exit('Subordinate');
             else
                 exit('Standard');
+        end;
+    end;
+
+    procedure SetStyleExpression(InventoryMatrix_PT: Record "BET FN Inventory Matrix"): PageStyle
+    begin
+        case InventoryMatrix_PT."Line Type" of
+            InventoryMatrix_PT."Line Type"::Size:
+                exit(PageStyle::Strong);
+            InventoryMatrix_PT."Line Type"::Sale:
+                exit(PageStyle::Attention);
+            InventoryMatrix_PT."Line Type"::"Purch. Order":
+                exit(PageStyle::StandardAccent);
+            InventoryMatrix_PT."Line Type"::Purchase:
+                exit(PageStyle::Ambiguous);
+            InventoryMatrix_PT."Line Type"::"Keep in Stock Quantities":
+                exit(PageStyle::Subordinate);
+            else
+                exit(PageStyle::Standard);
         end;
     end;
 }

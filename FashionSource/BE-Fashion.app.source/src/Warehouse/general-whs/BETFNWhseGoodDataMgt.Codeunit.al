@@ -200,11 +200,8 @@ codeunit 5232650 "BET FN Whse Good Data Mgt"
                             BinContent_PT.Validate(BinContent_PT."Variant Code", '');
 
                     if CalledByFieldNo_P = BinContent_PT.FieldNo(BinContent_PT."BET FN Colour") then
-                        if BinContent_PT."BET FN Colour" <> '' then begin
+                        if BinContent_PT."BET FN Colour" <> '' then
                             ColoursAssigned_LT.Get(BinContent_PT."Item No.", BinContent_PT."BET FN Colour");
-                            BinContent_PT."BET FN Colour Description" := ColoursAssigned_LT."Colour Description";
-                        end else
-                            BinContent_PT."BET FN Colour Description" := '';
                 end;
         end;
 

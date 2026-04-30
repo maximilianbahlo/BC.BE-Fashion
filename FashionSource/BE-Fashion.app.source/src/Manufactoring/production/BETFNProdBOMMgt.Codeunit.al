@@ -81,7 +81,6 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
                             ProdBOMMatrixBuffer_PT."Model No." := Item_PT."No.";
                             ProdBOMMatrixBuffer_PT."Model Size Run" := SizeRunsAss_LT."Size Run";
                             ProdBOMMatrixBuffer_PT."Line Type" := ProdBOMMatrixBuffer_PT."Line Type"::Component;
-                            ProdBOMMatrixBuffer_PT."Item Description" := ProdBOMLine_LT.Description;
                             ProdBOMMatrixBuffer_PT."Entry No. Size" := EntrySize_L;
                             ProdBOMMatrixBuffer_PT.Insert();
 
@@ -722,7 +721,6 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
                                 ModelVariant_LT.FindFirst();
                                 ProdBOMLineVariant_LT."BET FN Model Variant" := ModelVariant_LT.Code;
                                 ProdBOMLineVariant_LT."BET FN Model No 2" := ProdBOMHeader_PT."BET FN Model No 2";
-                                ProdBOMLineVariant_LT.Comment := ProdBOMLine_LT.Comment;
                                 ProdBOMLineVariant_LT."BET FN Will Be Provided" := ProdBOMLine_LT."BET FN Will Be Provided";
                                 ProdBOMLineVariant_LT.Modify();
                                 OnAfterInsertProdBomVariantLine(ProdBOMHeader_PT, ProdBOMLineVariant_LT, IngredientVariant_LT, ModelVariant_LT);

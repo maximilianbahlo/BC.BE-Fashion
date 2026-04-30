@@ -216,14 +216,14 @@ page 5138644 "BET FN Planning Document Lvls"
     trigger OnAfterGetRecord()
     begin
         if Rec."No. of Records" > PlanSetup_GT."No. of Records for Warning" then
-            WarningStyle_G := 'Attention'
+            WarningStyle_G := Format(PageStyle::Attention)
         else
-            WarningStyle_G := 'None';
+            WarningStyle_G := Format(PageStyle::None);
 
         if Rec."No. of Records on Date Level" > PlanSetup_GT."No. of Records for Warning" then
-            WarningStyleDate_G := 'Attention'
+            WarningStyleDate_G := Format(PageStyle::Attention)
         else
-            WarningStyleDate_G := 'None';
+            WarningStyleDate_G := Format(PageStyle::None);
     end;
 
     trigger OnInit()

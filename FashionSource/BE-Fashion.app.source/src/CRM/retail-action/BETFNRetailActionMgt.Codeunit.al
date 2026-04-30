@@ -47,7 +47,6 @@ codeunit 5407719 "BET FN Retail Action Mgt"
             RetailActionAssigned_PT."Vendor Item No. 50" := Item_LT."Vendor Item No.";
 
         if Campaign_LT.Get(RetailActionAssigned_PT.Action) then begin
-            RetailActionAssigned_PT.Description := Campaign_LT.Description;
             RetailActionAssigned_PT."Action Reduction %" := Campaign_LT."BET FN Action Reduction Pctg";
             RetailActionAssigned_PT."Rounded Prices" := Campaign_LT."BET FN Rounded Prices";
             RetailActionAssigned_PT."Campaign Starting Date" := Campaign_LT."Starting Date";

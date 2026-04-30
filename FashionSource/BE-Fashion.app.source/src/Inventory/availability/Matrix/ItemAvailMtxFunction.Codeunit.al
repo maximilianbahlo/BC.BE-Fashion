@@ -278,7 +278,7 @@ codeunit 5232581 "Item Avail Mtx Function"
         QuantityDecimal: Decimal;
         ValueStyle: Text;
     begin
-        ValueStyle := 'Standard';
+        ValueStyle := Format(PageStyle::Standard);
 
         if Availability_Matrix."Line Type" = Availability_Matrix."Line Type"::Separator then
             exit(ValueStyle);
@@ -291,12 +291,12 @@ codeunit 5232581 "Item Avail Mtx Function"
 
                     Evaluate(QuantityDecimal, Value);
                     if QuantityDecimal < 0 then
-                        ValueStyle := 'Attention';
+                        ValueStyle := Format(PageStyle::Attention);
 
                 end;
             Availability_Matrix."Line Type"::Size:
                 if Value <> '' then
-                    ValueStyle := 'Strong';
+                    ValueStyle := Format(PageStyle::Strong);
         end;
 
         exit(ValueStyle);
@@ -311,12 +311,12 @@ codeunit 5232581 "Item Avail Mtx Function"
     var
         ValueStyle: Text;
     begin
-        ValueStyle := 'Standard';
+        ValueStyle := Format(PageStyle::Standard);
 
         if Availability_Matrix."Line Type" = Availability_Matrix."Line Type"::Available then
             exit(ValueStyle);
 
-        ValueStyle := 'Strong';
+        ValueStyle := Format(PageStyle::Strong);
 
         exit(ValueStyle);
     end;
@@ -330,12 +330,12 @@ codeunit 5232581 "Item Avail Mtx Function"
     var
         QuantityStyle: Text;
     begin
-        QuantityStyle := 'Standard';
+        QuantityStyle := Format(PageStyle::Standard);
 
         if PosAdjmt then
-            QuantityStyle := 'AttentionAccent'
+            QuantityStyle := Format(PageStyle::AttentionAccent)
         else
-            QuantityStyle := 'Attention';
+            QuantityStyle := Format(PageStyle::Attention);
 
         exit(QuantityStyle);
     end;

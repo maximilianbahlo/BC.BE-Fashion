@@ -485,9 +485,9 @@ page 5138640 "BET FN Planning Document"
     trigger OnAfterGetCurrRecord()
     begin
         if Rec."No. of Date-Records" = Rec."No. of Ref.-Records" then
-            NoOfMonthStyle_G := 'None'
+            NoOfMonthStyle_G := Format(PageStyle::None)
         else
-            NoOfMonthStyle_G := 'Attention';
+            NoOfMonthStyle_G := Format(PageStyle::Attention);
 
         DocNotCreated_G := (Rec."Planning Document Created" = 0DT);   //### Editierbarkeit der Felder bei offenem/erstelltem Beleg
     end;

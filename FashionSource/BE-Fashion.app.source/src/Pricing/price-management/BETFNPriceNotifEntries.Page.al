@@ -158,9 +158,9 @@ page 5407561 "BET FN Price Notif. Entries"
     begin
         case Rec.Status of
             Rec.Status::Open:
-                StatusColor := 'Favorable';
+                StatusColor := Format(PageStyle::Favorable);
             Rec.Status::Completed:
-                StatusColor := 'Unfavorable';
+                StatusColor := Format(PageStyle::Unfavorable);
         end;
     end;
 

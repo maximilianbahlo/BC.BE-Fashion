@@ -1426,7 +1426,10 @@ page 5407509 "BET FN Scanpage Control Scng"
                     this.ClearValues(3);
                     this.ScanConfirmSound();
                     this.UpdateInstructionText();
+#pragma warning disable AL0432
                     this.OnScanCodeWeightBeforeExit();
+#pragma warning restore AL0432
+                    this.OnAfterScanCodeWeightBeforeExit();
                     exit;
                 end else
                     this.ClearValues(2);
@@ -2175,8 +2178,14 @@ page 5407509 "BET FN Scanpage Control Scng"
     /// <summary>
     /// OnScanCodeWeightBeforeExit.
     /// </summary>
+    [Obsolete('#48404 Pending removal - Subscriber should be local (31.0)', '28.0')]
     [IntegrationEvent(true, false)]
     procedure OnScanCodeWeightBeforeExit()
+    begin
+    end;
+
+    [IntegrationEvent(true, false)]
+    local procedure OnAfterScanCodeWeightBeforeExit()
     begin
     end;
 

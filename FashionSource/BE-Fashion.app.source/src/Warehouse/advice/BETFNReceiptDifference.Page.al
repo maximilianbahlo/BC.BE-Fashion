@@ -382,9 +382,9 @@ page 5407710 "BET FN Receipt Difference"
         FontBold_G := Rec.Indentation = 0;
         Rec.CalcFields(Invoiced);
         if Rec.Invoiced then
-            InvoicedStyle_G := 'Favorable'
+            InvoicedStyle_G := Format(PageStyle::Favorable)
         else
-            InvoicedStyle_G := 'Unfavorable';
+            InvoicedStyle_G := Format(PageStyle::Unfavorable);
         InvoicedHide_G := Rec."Item No." = '';
     end;
 

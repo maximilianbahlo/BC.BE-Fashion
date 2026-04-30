@@ -808,30 +808,30 @@ page 5407685 "BET FN Scan Check Brick"
         // Qty fields
         case true of
             Rec."Qty. Difference" > 0:
-                StyleQtyField_G := 'StrongAccent';
+                StyleQtyField_G := Format(PageStyle::StrongAccent);
             Rec."Qty. Difference" = 0:
-                StyleQtyField_G := 'Favorable';
+                StyleQtyField_G := Format(PageStyle::Favorable);
             Rec."Qty. Difference" < 0:
-                StyleQtyField_G := 'Attention'
+                StyleQtyField_G := Format(PageStyle::Attention);
         end;
 
         // all other fields
         if LineView_G <> LineView_G::Tree then
-            StyleNormalField_G := 'Standard'
+            StyleNormalField_G := Format(PageStyle::Standard)
         else
             case Rec."Scan Line Type" of
                 Rec."Scan Line Type"::Item:
-                    StyleNormalField_G := 'StrongAccent';
+                    StyleNormalField_G := Format(PageStyle::StrongAccent);
                 Rec."Scan Line Type"::Colour:
-                    StyleNormalField_G := 'StandardAccent';
+                    StyleNormalField_G := Format(PageStyle::StandardAccent);
                 Rec."Scan Line Type"::Variant:
-                    StyleNormalField_G := 'StandardAccent';
+                    StyleNormalField_G := Format(PageStyle::StandardAccent);
                 Rec."Scan Line Type"::SKU:
-                    StyleNormalField_G := 'Standard';
+                    StyleNormalField_G := Format(PageStyle::Standard);
             end;
 
         if (Rec."Scan Line Type" = Rec."Scan Line Type"::SKU) and (Rec."Variant Code" = '') then
-            StyleItemDescField_G := 'Attention'
+            StyleItemDescField_G := Format(PageStyle::Attention)
         else
             StyleItemDescField_G := StyleNormalField_G;
     end;

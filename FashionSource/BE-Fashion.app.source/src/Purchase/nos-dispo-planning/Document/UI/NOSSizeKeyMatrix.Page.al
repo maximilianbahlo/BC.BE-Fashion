@@ -338,12 +338,12 @@ page 5594144 "NOS Size Key Matrix"
     begin
         LoadDataFromTable();
 
-        TotalStyle := 'None';
+        TotalStyle := Format(PageStyle::None);
         if Rec."Size Run Code" = '' then
             if Total <> 100 then
-                TotalStyle := 'Unfavorable'
+                TotalStyle := Format(PageStyle::Unfavorable)
             else
-                TotalStyle := 'Favorable';
+                TotalStyle := Format(PageStyle::Favorable);
     end;
 
     trigger OnAfterGetCurrRecord()

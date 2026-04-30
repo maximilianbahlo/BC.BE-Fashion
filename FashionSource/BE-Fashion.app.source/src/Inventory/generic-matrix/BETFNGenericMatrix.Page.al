@@ -1131,8 +1131,8 @@ page 5232667 "BET FN Generic Matrix"
     begin
         Clear(this.SizeCaptionArray);
         Clear(this.SizeSelectionCaptionArray);
-        this.MasterDataStyleTxt := this.SetMasterDataStyle();
-        this.StyleTxt := this.SetSizeStyle();
+        this.MasterDataStyleTxt := Format(this.SetMasterDataStyle());
+        this.StyleTxt := Format(this.SetSizeStyle());
         this.IsEditable := this.SetEditable();
     end;
 
@@ -1252,7 +1252,7 @@ page 5232667 "BET FN Generic Matrix"
         this.DisplaySizes(NoOfSizes);
     end;
 
-    local procedure SetSizeStyle(): Text
+    local procedure SetSizeStyle(): PageStyle
     var
         IsHandled: Boolean;
     begin
@@ -1263,19 +1263,19 @@ page 5232667 "BET FN Generic Matrix"
 
         case Rec."Line Type" of
             Rec."Line Type"::"Location-Item-SizeRun":
-                exit('Strong');
+                exit(PageStyle::Strong);
             Rec."Line Type"::Availability:
-                exit('Standard');
+                exit(PageStyle::Standard);
             Rec."Line Type"::Inventory:
-                exit('Standard');
+                exit(PageStyle::Standard);
             Rec."Line Type"::Input:
-                exit('StrongAccent');
+                exit(PageStyle::StrongAccent);
             else
-                exit('Standard');
+                exit(PageStyle::Standard);
         end;
     end;
 
-    local procedure SetMasterDataStyle(): Text
+    local procedure SetMasterDataStyle(): PageStyle
     var
         IsHandled: Boolean;
     begin
@@ -1286,15 +1286,15 @@ page 5232667 "BET FN Generic Matrix"
 
         case Rec."Line Type" of
             Rec."Line Type"::"Location-Item-SizeRun":
-                exit('Strong');
+                exit(PageStyle::Strong);
             Rec."Line Type"::Availability:
-                exit('Strong');
+                exit(PageStyle::Strong);
             Rec."Line Type"::Inventory:
-                exit('Strong');
+                exit(PageStyle::Strong);
             Rec."Line Type"::Input:
-                exit('Strong');
+                exit(PageStyle::Strong);
             else
-                exit('Standard');
+                exit(PageStyle::Standard);
         end;
     end;
 

@@ -262,7 +262,6 @@ table 5079330 "BET FN Purchase Line Matrix"
                         VendorColour_LT."Vendor Colour Code" := "Vendor Colour Code";
                         VendorColour_LT."Vendor Colour Description 2" := "Vendor Colour Description";
                         VendorColour_LT."Colour Code" := Colour;
-                        VendorColour_LT."Statistic Colour Code" := "Statistic Colour Code";
                         VendorColour_LT.Insert();
                     end;
             end;

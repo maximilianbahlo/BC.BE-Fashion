@@ -785,12 +785,12 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         if ((Abs(DiffL) >= ToleranceL) and (ToleranceL > 0))
           or ((ToleranceL = 0) and (Abs(DiffL) > 0))
         then
-            Style := 'Unfavorable'
+            Style := Format(PageStyle::Unfavorable)
         else
             if Abs(DiffL) > 0 then
-                Style := 'Strong'
+                Style := Format(PageStyle::Strong)
             else
-                Style := 'Standard';
+                Style := Format(PageStyle::Standard);
     end;
 
     local procedure GetPDMSetup()

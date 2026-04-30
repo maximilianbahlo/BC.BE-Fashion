@@ -340,7 +340,6 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
     begin
         //Neue Prüffunktion
         BETFNINPRICATHeader."Has Error" := false;
-        BETFNINPRICATHeader."Error Text" := '';
 
         BETFNEDIMgt.ClearAssignedErrorCodes(Database::"BET FN IN PRICAT Header", BETFNINPRICATHeader."No.", 0);
         BETFNEDIErrorCodesSetup.Get();

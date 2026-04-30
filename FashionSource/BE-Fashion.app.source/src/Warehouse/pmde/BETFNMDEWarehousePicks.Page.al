@@ -169,7 +169,7 @@ page 5407690 "BET FN MDE Warehouse Picks"
     begin
         StyleMeAssigned_G := '';
         if Rec."Assigned User ID" <> '' then
-            StyleMeAssigned_G := 'Strong'
+            StyleMeAssigned_G := Format(PageStyle::Strong);
     end;
 }
 

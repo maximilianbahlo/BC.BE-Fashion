@@ -444,7 +444,7 @@ page 5079315 "BET FN Inventory Matrix Subp"
     begin
         Clear(SizeCaption_G);
         SetFieldsEditable();
-        StyleTxt_G := Rec.SetStyle(Rec);
+        StyleTxt_G := Format(Rec.SetStyleExpression(Rec));
     end;
 
     trigger OnInit()

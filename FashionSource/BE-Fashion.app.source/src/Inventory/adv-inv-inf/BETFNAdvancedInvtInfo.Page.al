@@ -565,68 +565,68 @@ page 5407625 "BET FN Advanced Invt Info"
     /// </summary>
     procedure SetStyle()
     begin
-        StyleGlobal := 'Standard';
+        StyleGlobal := Format(PageStyle::Standard);
         case Rec."Line Type" of
             Rec."Line Type"::Inventory:
-                StyleGlobal := 'Strong';
+                StyleGlobal := Format(PageStyle::Strong);
             Rec."Line Type"::Location:
-                StyleGlobal := 'Standard';
+                StyleGlobal := Format(PageStyle::Standard);
 
             //### Verkauf: rot
             Rec."Line Type"::"Sales Order":
-                StyleGlobal := 'Unfavorable';
+                StyleGlobal := Format(PageStyle::Unfavorable);
             Rec."Line Type"::"Sales Order Detail":
-                StyleGlobal := 'Attention';
+                StyleGlobal := Format(PageStyle::Attention);
 
             //### Einkauf: blau
             Rec."Line Type"::"Purchase Order":
-                StyleGlobal := 'StrongAccent';
+                StyleGlobal := Format(PageStyle::StrongAccent);
             Rec."Line Type"::"Assembly Output Detail":
-                StyleGlobal := 'AttentionAccent';
+                StyleGlobal := Format(PageStyle::AttentionAccent);
 
             //### Montagezugang: blau
             Rec."Line Type"::"Assembly Output":
-                StyleGlobal := 'StrongAccent';
+                StyleGlobal := Format(PageStyle::StrongAccent);
 
             //### Produktion: Blau
             Rec."Line Type"::"Production Output":
-                StyleGlobal := 'StrongAccent';
+                StyleGlobal := Format(PageStyle::StrongAccent);
             Rec."Line Type"::"Production Output Detail":
-                StyleGlobal := 'AttentionAccent';
+                StyleGlobal := Format(PageStyle::AttentionAccent);
 
             //### Avis: Blau
             Rec."Line Type"::"Advice Order":
-                StyleGlobal := 'StrongAccent';
+                StyleGlobal := Format(PageStyle::StrongAccent);
             Rec."Line Type"::"Advice Order Detail":
-                StyleGlobal := 'AttentionAccent';
+                StyleGlobal := Format(PageStyle::AttentionAccent);
 
             //### ausgehende Umlagerung: rot
             Rec."Line Type"::"Transfer Shipment":
-                StyleGlobal := 'Unfavorable';
+                StyleGlobal := Format(PageStyle::Unfavorable);
             Rec."Line Type"::"Transfer Shipment Detail":
-                StyleGlobal := 'Attention';
+                StyleGlobal := Format(PageStyle::Attention);
 
             //### eingehende Umlagerung: blau
             Rec."Line Type"::"Transfer Receipt":
-                StyleGlobal := 'StrongAccent';
+                StyleGlobal := Format(PageStyle::StrongAccent);
             Rec."Line Type"::"Transfer Receipt Detail":
-                StyleGlobal := 'AttentionAccent';
+                StyleGlobal := Format(PageStyle::AttentionAccent);
 
             //### Montageverbrauch (reserviert + nicht reserviert): rot
             Rec."Line Type"::"Assembly Cons.":
-                StyleGlobal := 'Unfavorable';
+                StyleGlobal := Format(PageStyle::Unfavorable);
             Rec."Line Type"::"Assembly Cons. Detail":
-                StyleGlobal := 'Attention';
+                StyleGlobal := Format(PageStyle::Attention);
 
             //### Produktion: Rot
             Rec."Line Type"::"Production Consumption":
-                StyleGlobal := 'Attention';
+                StyleGlobal := Format(PageStyle::Attention);
             Rec."Line Type"::"Production Consumption Detail":
-                StyleGlobal := 'Attention';
+                StyleGlobal := Format(PageStyle::Attention);
 
             //### theor. Bestand:
             Rec."Line Type"::TheoreticalInv:
-                StyleGlobal := 'Ambiguous';
+                StyleGlobal := Format(PageStyle::Ambiguous);
 
 
         end;

@@ -278,7 +278,10 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                     SalesHeader."BET FN Order Type Variable" := FashionSetup."Sales Reorder Order Type";
             end;
             BETFNICDSSalesMgt.CallSetSalesHeaderFieldsFromSourceSalesHeader(SalesHeader, SourcePurchHeader);
+#pragma warning disable AL0432
             OnBeforeModifyCreatedSalesHeader_UpdateICDocsFromSourceDoc(SalesHeader, SourcePurchHeader, ICInboxTransaction);
+#pragma warning restore AL0432
+            OnBeforeModifyCreatedSalesHeaderUpdateICDocsFromSourceDoc(SalesHeader, SourcePurchHeader, ICInboxTransaction);
             SalesHeader.Modify();
 
             SourcePurchHeader."BET FN Intercompany Dest Co" := CopyStr(CompanyName(), 1, MaxStrLen(SourcePurchHeader."BET FN Intercompany Dest Co"));
@@ -345,7 +348,10 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                     SalesLine."BET FN Intercompany Source No" := SourcePurchLine."Document No.";
                     SalesLine."BET FN Intercompany Src Ln No" := SourcePurchLine."Line No.";
                     BETFNICDSSalesMgt.CallSetSalesLineFieldsFromSourceSalesLine(SalesHeader, SalesLine, SourcePurchLine);
+#pragma warning disable AL0432
                     OnBeforeModifyCreatedSalesLine_UpdateICDocsFromSourceDoc(SalesLine, SourcePurchLine, ICInboxTransaction);
+#pragma warning restore AL0432
+                    OnBeforeModifyCreatedSalesLineUpdateICDocsFromSourceDoc(SalesLine, SourcePurchLine, ICInboxTransaction);
                     SalesLine.Modify(true);
 
                     SourcePurchLine."BET FN Intercompany Dest Co" := CopyStr(CompanyName(), 1, MaxStrLen(SourcePurchLine."BET FN Intercompany Dest Co"));
@@ -1350,7 +1356,10 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
             ModifySalesHeader := true;
         end;
         BETFNICDSSalesMgt.SetSalesHeaderFieldsFromSourceSalesHeader(SalesHeader, SourcePurchaseHeader, ModifySalesHeader);
+#pragma warning disable AL0432
         UpdateICSalesHeader_OnBeforeModifySalesHeader(SalesHeader, SourcePurchaseHeader, InboxDetails, ModifySalesHeader);
+#pragma warning restore AL0432
+        UpdateICSalesHeaderOnBeforeModifySalesHeader(SalesHeader, SourcePurchaseHeader, InboxDetails, ModifySalesHeader);
 
         if ModifySalesHeader then
             SalesHeader.Modify();
@@ -1461,7 +1470,10 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
             SalesHeader."BET FN Intercompany Source Co" := CopyStr(ICPartner."Inbox Details", 1, MaxStrLen(SalesHeader."BET FN Intercompany Source Co"));
             SalesHeader."BET FN Intercompany Src Subt" := 0;
             SalesHeader."BET FN Intercompany Source No" := ReturnShipmentHeader."No.";
+#pragma warning disable AL0432
             OnBeforeModifyCreatedSalesHeader_CreateRetOrderFromInboxTrans(SalesHeader, ReturnShipmentHeader, ICInboxTransaction);
+#pragma warning restore AL0432
+            OnBeforeModifyCreatedSalesHeaderCreateRetOrderFromInboxTrans(SalesHeader, ReturnShipmentHeader, ICInboxTransaction);
             SalesHeader.Modify();
 
             NextLineNo := 10000;
@@ -1492,8 +1504,10 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                 SalesLine."BET FN Intercompany Src Subt" := 0;
                 SalesLine."BET FN Intercompany Source No" := ReturnShipmentLine."Document No.";
                 SalesLine."BET FN Intercompany Src Ln No" := ReturnShipmentLine."Line No.";
-
+#pragma warning disable AL0432
                 OnBeforeModifyCreatedSalesLine_CreateRetOrderFromInboxTrans(SalesLine, ReturnShipmentLine, ICInboxTransaction);
+#pragma warning restore AL0432
+                OnBeforeModifyCreatedSalesLineCreateRetOrderFromInboxTrans(SalesLine, ReturnShipmentLine, ICInboxTransaction);
 
                 SalesLine.Modify(true);
             until ReturnShipmentLine.Next() = 0;
@@ -2346,7 +2360,10 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                     PurchaseHeader."BET FN Order Type Variable" := FashionSetup."Purch. Reorder Order Type";
             end;
 
+#pragma warning disable AL0432
             OnBeforeModifyCreatedPurchaseHeader_UpdateICDocsFromDestinationDoc(PurchaseHeader, DestSalesHeader, ICInboxTransaction);
+#pragma warning restore AL0432
+            OnBeforeModifyCreatedPurchaseHeaderUpdateICDocsFromDestinationDoc(PurchaseHeader, DestSalesHeader, ICInboxTransaction);
 
             PurchaseHeader.Modify();
 
@@ -3528,8 +3545,14 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     /// <param name="SalesHeader">VAR Record "Sales Header".</param>
     /// <param name="SourcePurchaseHeader">Record "Purchase Header".</param>
     /// <param name="ICInboxTransaction">Record "IC Inbox Transaction".</param>
+    [Obsolete('#48404 Pending removal - Subscriber should be local (31.0)', '28.0')]
     [IntegrationEvent(false, false)]
     procedure OnBeforeModifyCreatedSalesHeader_UpdateICDocsFromSourceDoc(var SalesHeader: Record "Sales Header"; SourcePurchaseHeader: Record "Purchase Header"; ICInboxTransaction: Record "IC Inbox Transaction")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifyCreatedSalesHeaderUpdateICDocsFromSourceDoc(var SalesHeader: Record "Sales Header"; SourcePurchaseHeader: Record "Purchase Header"; ICInboxTransaction: Record "IC Inbox Transaction")
     begin
     end;
 
@@ -3539,8 +3562,14 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     /// <param name="SalesLine">VAR Record "Sales Line".</param>
     /// <param name="PurchaseLine">Record "Purchase Line".</param>
     /// <param name="ICInboxTransaction">Record "IC Inbox Transaction".</param>
+    [Obsolete('#48404 Pending removal - Subscriber should be local (31.0)', '28.0')]
     [IntegrationEvent(false, false)]
     procedure OnBeforeModifyCreatedSalesLine_UpdateICDocsFromSourceDoc(var SalesLine: Record "Sales Line"; PurchaseLine: Record "Purchase Line"; ICInboxTransaction: Record "IC Inbox Transaction")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifyCreatedSalesLineUpdateICDocsFromSourceDoc(var SalesLine: Record "Sales Line"; PurchaseLine: Record "Purchase Line"; ICInboxTransaction: Record "IC Inbox Transaction")
     begin
     end;
 
@@ -3550,8 +3579,14 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     /// <param name="SalesHeader">VAR Record "Sales Header".</param>
     /// <param name="ReturnShipmentHeader">Record "Return Shipment Header".</param>
     /// <param name="ICInboxTransaction">Record "IC Inbox Transaction".</param>
+    [Obsolete('#48404 Pending removal - Subscriber should be local (31.0)', '28.0')]
     [IntegrationEvent(false, false)]
     procedure OnBeforeModifyCreatedSalesHeader_CreateRetOrderFromInboxTrans(var SalesHeader: Record "Sales Header"; ReturnShipmentHeader: Record "Return Shipment Header"; ICInboxTransaction: Record "IC Inbox Transaction")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifyCreatedSalesHeaderCreateRetOrderFromInboxTrans(var SalesHeader: Record "Sales Header"; ReturnShipmentHeader: Record "Return Shipment Header"; ICInboxTransaction: Record "IC Inbox Transaction")
     begin
     end;
 
@@ -3561,8 +3596,14 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     /// <param name="SalesLine">VAR Record "Sales Line".</param>
     /// <param name="ReturnShipmentLine">Record "Return Shipment Line".</param>
     /// <param name="ICInboxTransaction">Record "IC Inbox Transaction".</param>
+    [Obsolete('#48404 Pending removal - Subscriber should be local (31.0)', '28.0')]
     [IntegrationEvent(false, false)]
     procedure OnBeforeModifyCreatedSalesLine_CreateRetOrderFromInboxTrans(var SalesLine: Record "Sales Line"; ReturnShipmentLine: Record "Return Shipment Line"; ICInboxTransaction: Record "IC Inbox Transaction")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifyCreatedSalesLineCreateRetOrderFromInboxTrans(var SalesLine: Record "Sales Line"; ReturnShipmentLine: Record "Return Shipment Line"; ICInboxTransaction: Record "IC Inbox Transaction")
     begin
     end;
 
@@ -3573,8 +3614,14 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     /// <param name="SourcePurchaseHeader">Record "Purchase Header".</param>
     /// <param name="InBoxDetails">Text[250].</param>
     /// <param name="ModifySalesHeader">Boolean.</param>
+    [Obsolete('#48404 Pending removal - Subscriber should be local (31.0)', '28.0')]
     [IntegrationEvent(false, false)]
     procedure UpdateICSalesHeader_OnBeforeModifySalesHeader(var SalesHeader: Record "Sales Header"; SourcePurchaseHeader: Record "Purchase Header"; InBoxDetails: Text[250]; ModifySalesHeader: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure UpdateICSalesHeaderOnBeforeModifySalesHeader(var SalesHeader: Record "Sales Header"; SourcePurchaseHeader: Record "Purchase Header"; InBoxDetails: Text[250]; ModifySalesHeader: Boolean)
     begin
     end;
 
@@ -3584,8 +3631,14 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     /// <param name="PurchaseHeader">VAR Record "Purchase Header".</param>
     /// <param name="DestinationSalesHeader">Record "Sales Header".</param>
     /// <param name="ICInboxTransaction">Record "IC Inbox Transaction".</param>
+    [Obsolete('#48404 Pending removal - Subscriber should be local (31.0)', '28.0')]
     [IntegrationEvent(false, false)]
     procedure OnBeforeModifyCreatedPurchaseHeader_UpdateICDocsFromDestinationDoc(var PurchaseHeader: Record "Purchase Header"; DestinationSalesHeader: Record "Sales Header"; ICInboxTransaction: Record "IC Inbox Transaction")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifyCreatedPurchaseHeaderUpdateICDocsFromDestinationDoc(var PurchaseHeader: Record "Purchase Header"; DestinationSalesHeader: Record "Sales Header"; ICInboxTransaction: Record "IC Inbox Transaction")
     begin
     end;
 

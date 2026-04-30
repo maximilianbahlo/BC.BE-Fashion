@@ -350,15 +350,15 @@ page 5138666 "BET FN Planning Entry Analysis"
 
         case Rec."Line Type" of
             Rec."Line Type"::Total:
-                Style_G := 'Favorable';    //### Gesamt
+                Style_G := Format(PageStyle::Favorable);    //### Gesamt
             Rec."Line Type"::L1:
-                Style_G := 'StrongAccent';      //### Ebene 1
+                Style_G := Format(PageStyle::StrongAccent);      //### Ebene 1
             Rec."Line Type"::L2:
-                Style_G := 'StandardAccent';    //### Ebene 2
+                Style_G := Format(PageStyle::StandardAccent);    //### Ebene 2
             Rec."Line Type"::L3:
-                Style_G := 'Strong';      //### Ebene 3
+                Style_G := Format(PageStyle::Strong);      //### Ebene 3
             Rec."Line Type"::L4:
-                Style_G := 'None';          //### Ebene 4
+                Style_G := Format(PageStyle::None);          //### Ebene 4
         end;
 
     end;

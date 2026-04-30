@@ -542,14 +542,14 @@ table 5079283 "BET FN Item Request Header"
 
     procedure GetStatusStyleText() StatusStyleText: Text
     begin
-        StatusStyleText := 'None';
+        StatusStyleText := Format(PageStyle::None);
         if Rec.Status = Rec.Status::Released then
-            StatusStyleText := 'Strong';
+            StatusStyleText := Format(PageStyle::Strong);
 
         if Rec.Status = Rec.Status::Open then
-            StatusStyleText := 'Attention';
+            StatusStyleText := Format(PageStyle::Attention);
 
         if Rec.Status = Rec.Status::Finished then
-            StatusStyleText := 'Subordinate';
+            StatusStyleText := Format(PageStyle::Subordinate);
     end;
 }

@@ -886,17 +886,12 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
                     TempPurchLine2_LT."Ret. Qty. Shpd Not Invd.(Base)" := 0;
                     TempPurchLine2_LT."Return Qty. Shipped" := 0;
                     TempPurchLine2_LT."Return Qty. Shipped (Base)" := 0;
-                    TempPurchLine2_LT."Reserved Quantity" := 0;
-                    TempPurchLine2_LT."Reserved Qty. (Base)" := 0;
-                    TempPurchLine2_LT."Whse. Outstanding Qty. (Base)" := 0;
-                    TempPurchLine2_LT."Qty. to Assign" := 0;
-                    TempPurchLine2_LT."Qty. Assigned" := 0;
 
                     TempPurchLine2_LT."Variant Code" := '';
-                       // Validate required to populate UOM, Description, and other item-related fields needed for CalcGrossSalesPrice calculation.
-    #pragma warning disable PC0027
-                       TempPurchLine2_LT.Validate("No.", MatrixLine_PT."Item No.");
-    #pragma warning restore PC0027
+                    // Validate required to populate UOM, Description, and other item-related fields needed for CalcGrossSalesPrice calculation.
+#pragma warning disable PC0027
+                    TempPurchLine2_LT.Validate("No.", MatrixLine_PT."Item No.");
+#pragma warning restore PC0027
                     TempPurchLine2_LT."BET FN Size Run" := MatrixLine_PT."Size Run";
                     TempPurchLine2_LT."BET FN Colour" := MatrixLine_PT.Colour;
                     TempPurchLine2_LT."BET FN Size" := Format(MatrixLineFieldRefSize_G.Value());
@@ -1059,7 +1054,6 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
                     VendorColours_LT."Vendor Colour Code" := MatrixLine_PT."Vendor Colour Code";
                     VendorColours_LT."Vendor Colour Description 2" := MatrixLine_PT."Vendor Colour Description";
                     VendorColours_LT."Colour Code" := MatrixLine_PT.Colour;
-                    VendorColours_LT."Statistic Colour Code" := MatrixLine_PT."Statistic Colour Code";
                     VendorColours_LT.Insert();
                 end;
             if not ColoursAssigned_LT.Get(MatrixLine_PT."Item No.", MatrixLine_PT.Colour) then begin

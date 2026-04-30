@@ -258,7 +258,7 @@
         WarehouseActivityLine_LT: Record "Warehouse Activity Line";
         IsHandled: Boolean;
     begin
-        LineStyle_G := 'Standard';
+        LineStyle_G := Format(PageStyle::Standard);
 
         IsHandled := false;
         OnBeforeSetLineStyle(Rec, LineStyle_G, IsHandled);
@@ -266,7 +266,7 @@
             exit;
 
         if Rec."Shipment Date" < WorkDate() then begin
-            LineStyle_G := 'Unfavorable';
+            LineStyle_G := Format(PageStyle::Unfavorable);
             exit;
         end;
 
@@ -281,20 +281,20 @@
                             WarehouseActivityLine_LT.SetRange("Whse. Document Type", WarehouseActivityLine_LT."Whse. Document Type"::Shipment);
                             WarehouseActivityLine_LT.SetRange("Whse. Document No.", Rec."No.");
                             if WarehouseActivityLine_LT.IsEmpty() then
-                                LineStyle_G := 'Attention' // No picking lines created and picking not started
+                                LineStyle_G := Format(PageStyle::Attention) // No picking lines created and picking not started
                             else
-                                LineStyle_G := 'StandardAccent'; // Picking lines exist but picking not started, yet
+                                LineStyle_G := Format(PageStyle::StandardAccent); // Picking lines exist but picking not started, yet
                         end;
                     "Warehouse Shipment Status"::"Partially Picked":
-                        LineStyle_G := 'StrongAccent';
+                        LineStyle_G := Format(PageStyle::StrongAccent);
                     "Warehouse Shipment Status"::"Completely Picked":
-                        LineStyle_G := 'Favorable';
+                        LineStyle_G := Format(PageStyle::Favorable);
                 end
             else
                 if not Rec."BET FN Picking List Printed" then
-                    LineStyle_G := 'Attention'
+                    LineStyle_G := Format(PageStyle::Attention)
                 else
-                    LineStyle_G := 'Ambiguous';
+                    LineStyle_G := Format(PageStyle::Ambiguous);
     end;
 
     procedure UpdateFilters(LocationCode_P: Code[10]; AllocDoc_P: Code[20])

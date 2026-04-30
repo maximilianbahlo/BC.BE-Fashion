@@ -203,11 +203,11 @@ page 5138659 "BET FN Planning View Subpage"
     begin
         case Rec."View Entry No." of
             1:
-                ColourStyle_G := 'Subordinate';     //### VJ-Werte = grau
+                ColourStyle_G := Format(PageStyle::Subordinate);     //### VJ-Werte = grau
             2:
-                ColourStyle_G := 'StandardAccent';  //### Planwerte = blau
+                ColourStyle_G := Format(PageStyle::StandardAccent);  //### Planwerte = blau
             3:
-                ColourStyle_G := 'Standard';        //### Planwerte gespeichert bzw. Vorgabe = schwarz
+                ColourStyle_G := Format(PageStyle::Standard);        //### Planwerte gespeichert bzw. Vorgabe = schwarz
         end;
     end;
 

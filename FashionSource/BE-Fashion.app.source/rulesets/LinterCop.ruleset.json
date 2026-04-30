@@ -68,11 +68,6 @@
       "justification": "[modified from Info] Locked Label must have a suffix Tok"
     },
     {
-      "id": "AC0024",
-      "action": "Info",
-      "justification": "[modified from Warning] Event publisher methods should not be public"
-    },
-    {
       "id": "AC0026",
       "action": "None",
       "justification": "[modified from Info] Explicitly set AllowInCustomizations for excluded fields"
@@ -96,11 +91,6 @@
       "id": "AC0031",
       "action": "None",
       "justification": "[modified from Info] Informs the user that there are missing permission to access tabledata."
-    },
-    {
-      "id": "DC0002",
-      "action": "Info",
-      "justification": "[modified from Warning] Writing to a FlowField requires a comment explaining why"
     },
     {
       "id": "DC0003",
@@ -179,7 +169,7 @@
     },
     {
       "id": "LC0086",
-      "action": "None",
+      "action": "Warning",
       "justification": "[modified from Info] Page style should not use string literal"
     },
     {

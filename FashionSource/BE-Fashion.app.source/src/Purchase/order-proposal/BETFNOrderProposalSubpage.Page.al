@@ -217,9 +217,9 @@ page 5232712 "BET FN Order Proposal Subpage"
     trigger OnAfterGetRecord()
     begin
         if Rec.Sum then
-            Strong_G := 'Strong'
+            Strong_G := Format(PageStyle::Strong)
         else
-            Strong_G := '';
+            Strong_G := Format(PageStyle::None);
     end;
 
     var

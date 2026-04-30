@@ -342,7 +342,6 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         INSLSRPTHeader_PT."SLSRPT Proccesing Type" := INSLSRPTHeader_PT."SLSRPT Proccesing Type"::" ";
         INSLSRPTHeader_PT."SLSRPT Invoice Posting Date" := INSLSRPTHeader_PT."SLSRPT Invoice Posting Date"::" "; //HB AxS 06.06.14
         INSLSRPTHeader_PT."Has Error" := false;
-        INSLSRPTHeader_PT."Error Text" := '';
 
         OnBeforeCheckINSLSRPTHeader(INSLSRPTHeader_PT);
 
@@ -1240,7 +1239,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
             else
                 SalesHeaderCreated_LTT.SetRange("Document Type", SalesHeaderCreated_LTT."Document Type"::Order);
         SalesHeaderCreated_LTT.SetRange("Sell-to Customer No.", INSLSRPTLine_PT."Sell-to Customer No.");
-        SalesHeaderCreated_LTT.SetRange("Posting Date", INSLSRPTLine_PT."Posting Date (int.)");    
+        SalesHeaderCreated_LTT.SetRange("Posting Date", INSLSRPTLine_PT."Posting Date (int.)");
         OnAfterFilterSalesHeader(SalesHeaderCreated_LTT, INSLSRPTHeader_PT, INSLSRPTLine_PT);
         if SalesHeaderCreated_LTT.FindFirst() then begin
             SalesHeader_PT.Get(SalesHeaderCreated_LTT."Document Type", SalesHeaderCreated_LTT."No.");
@@ -1313,7 +1312,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
 
         SalesHeader_PT.Validate("Document Date", INSLSRPTLine_PT."Sales Period End (internal)");
         SalesHeader_PT.Validate("Posting Date", INSLSRPTLine_PT."Posting Date (int.)");
-        
+
         SalesHeader_PT.Validate("Shipment Date", SalesHeader_PT."Posting Date");
         SalesHeader_PT.Validate("Order Date", SalesHeader_PT."Posting Date");
         SalesHeader_PT.Validate("Currency Code", INSLSRPTHeader_PT."Currency Code (internal)");

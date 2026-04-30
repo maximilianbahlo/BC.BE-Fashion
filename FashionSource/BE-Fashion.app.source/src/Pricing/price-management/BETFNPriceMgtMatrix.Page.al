@@ -889,22 +889,22 @@ page 5232625 "BET FN Price Mgt Matrix"
         case Rec."Source Subtype" of
             0:  // alte Preiszeile
                 begin
-                    StyleVar_G := 'Attention';
-                    PriceStyle_G := 'Strong';
+                    StyleVar_G := Format(PageStyle::Attention);
+                    PriceStyle_G := Format(PageStyle::Strong);
                 end;
             1:  // neue Preiszeile
                 begin
-                    StyleVar_G := 'favorable';
-                    PriceStyle_G := 'Standard';
+                    StyleVar_G := Format(PageStyle::Favorable);
+                    PriceStyle_G := Format(PageStyle::Standard);
                 end;
             2:  // Colour Header
                 begin
-                    StyleVar_G := 'Strong';
-                    PriceStyle_G := 'Standard';
+                    StyleVar_G := Format(PageStyle::Strong);
+                    PriceStyle_G := Format(PageStyle::Standard);
                 end;
             else begin
-                StyleVar_G := 'Standard';
-                PriceStyle_G := 'Standard';
+                StyleVar_G := Format(PageStyle::Standard);
+                PriceStyle_G := Format(PageStyle::Standard);
             end;
         end;
     end;

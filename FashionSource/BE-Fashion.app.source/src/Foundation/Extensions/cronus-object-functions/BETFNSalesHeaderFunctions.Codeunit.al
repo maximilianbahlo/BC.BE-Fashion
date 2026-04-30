@@ -140,8 +140,8 @@ codeunit 5079400 "BET FN Sales Header Functions"
     begin
         // Übernommen aus TAB36
         if SalesHeader_PT.Status = SalesHeader_PT.Status::Open then
-            exit('Attention');
-        exit('Standard');
+            exit(Format(PageStyle::Attention));
+        exit(Format(PageStyle::Standard));
     end;
 
     /// <summary>
@@ -154,11 +154,11 @@ codeunit 5079400 "BET FN Sales Header Functions"
         // Übernommen aus TAB36
         if SalesHeader_PT."BET FN Outstanding Order Qty" > 0 then
             if SalesHeader_PT."Shipment Date" <= WorkDate() then
-                exit('Attention')
+                exit(Format(PageStyle::Attention))
             else
                 if SalesHeader_PT."Shipment Date" <= WorkDate() + 10 then
-                    exit('AttentionAccent');
-        exit('Standard');
+                    exit(Format(PageStyle::AttentionAccent));
+        exit(Format(PageStyle::Standard));
     end;
 
     /// <summary>

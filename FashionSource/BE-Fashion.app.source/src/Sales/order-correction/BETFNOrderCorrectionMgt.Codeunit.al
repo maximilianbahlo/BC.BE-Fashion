@@ -248,7 +248,6 @@ codeunit 5079261 "BET FN Order Correction Mgt"
                 CorrectionDocInfoBuffer_PT.Size := OrderCorrectionLine_PT.Size;
                 CorrectionDocInfoBuffer_PT.Description := OrderCorrectionLine_PT.Description;
                 CorrectionDocInfoBuffer_PT."Description 2" := OrderCorrectionLine_PT."Description 2";
-                CorrectionDocInfoBuffer_PT."Colour Description" := OrderCorrectionLine_PT."Colour Description";
                 CorrectionDocInfoBuffer_PT."Item No. 2" := OrderCorrectionLine_PT."Item No. 2";
 
                 CorrectionDocInfoBuffer_PT."Substitute Item No." := OrderCorrectionLine_PT."Substitute Item No.";
@@ -258,7 +257,6 @@ codeunit 5079261 "BET FN Order Correction Mgt"
                 CorrectionDocInfoBuffer_PT."Substitute Size" := OrderCorrectionLine_PT."Substitute Size";
                 CorrectionDocInfoBuffer_PT."Substitute Description" := OrderCorrectionLine_PT."Substitute Item Descr.";
                 CorrectionDocInfoBuffer_PT."Substitute Description 2" := '';
-                CorrectionDocInfoBuffer_PT."Substitute Colour Description" := OrderCorrectionLine_PT."Substitute Colour Description";
                 CorrectionDocInfoBuffer_PT."New Shipment Date" := OrderCorrectionLine_PT."New Shipment Date";
             end;
 

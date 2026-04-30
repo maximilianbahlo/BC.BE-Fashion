@@ -134,7 +134,6 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
         if BETFNColoursAssigned.Get(ItemNo, ColourCode) then
             SalesLine."BET FN Statistic Colour Code" := BETFNColoursAssigned."Statistic Colour Code";
 
-        SalesLine."Posting Date" := PriceDate;
         SalesLine."Shipment Date" := PriceDate;
         SalesLine."BET FN Order Date" := PriceDate;
         SalesLine."Currency Code" := CurrencyCode;

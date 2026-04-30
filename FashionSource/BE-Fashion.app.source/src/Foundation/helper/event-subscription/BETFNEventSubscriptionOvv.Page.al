@@ -115,7 +115,7 @@ page 5079203 "BET FN Event Subscription Ovv"
 
     trigger OnAfterGetRecord()
     begin
-        StyleExpression_G := SetStyleExpression(Rec);
+        StyleExpression_G := Format(SetStyle(Rec));
     end;
 
     trigger OnOpenPage()
@@ -126,6 +126,7 @@ page 5079203 "BET FN Event Subscription Ovv"
     var
         StyleExpression_G: Text[30];
 
+    [Obsolete('#48404. Pending removal - Using wrong Datatype (31.0)', '28.0')]
     procedure SetStyleExpression(EventSubscriptionBuffer_PT: Record "BET FN Event Subscription Buf"): Text[30]
     var
         StyleExpression_L: Text[30];
@@ -141,12 +142,37 @@ page 5079203 "BET FN Event Subscription Ovv"
                 StyleExpression_L := 'Favorable';
             else
                 StyleExpression_L := 'Standard';
-        //StyleExpression_L := 'Subordinate';
+        //StyleExpression_L := PageStyle::Subordinate;
         end;
 
         //Es sollte nur einen Subscriber für jeden Publisher geben
         if Rec."No. of Subscribers" > 1 then
             StyleExpression_L := 'Attention';
+
+        exit(StyleExpression_L);
+    end;
+
+    procedure SetStyle(EventSubscriptionBuffer_PT: Record "BET FN Event Subscription Buf"): PageStyle
+    var
+        StyleExpression_L: PageStyle;
+    begin
+        StyleExpression_L := PageStyle::Standard;
+
+        case true of
+            EventSubscriptionBuffer_PT."Line Type" = EventSubscriptionBuffer_PT."Line Type"::Object:
+                StyleExpression_L := PageStyle::Strong;
+            EventSubscriptionBuffer_PT."Line Type" = EventSubscriptionBuffer_PT."Line Type"::Publisher:
+                StyleExpression_L := PageStyle::StrongAccent;
+            EventSubscriptionBuffer_PT."Line Type" = EventSubscriptionBuffer_PT."Line Type"::Subscriber:
+                StyleExpression_L := PageStyle::Favorable;
+            else
+                StyleExpression_L := PageStyle::Standard;
+        //StyleExpression_L := PageStyle::Subordinate;
+        end;
+
+        //Es sollte nur einen Subscriber für jeden Publisher geben
+        if EventSubscriptionBuffer_PT."No. of Subscribers" > 1 then
+            StyleExpression_L := PageStyle::Attention;
 
         exit(StyleExpression_L);
     end;

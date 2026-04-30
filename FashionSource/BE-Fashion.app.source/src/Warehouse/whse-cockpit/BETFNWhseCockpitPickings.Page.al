@@ -160,7 +160,7 @@ page 5594066 "BET FN Whse. Cockpit Pickings"
 
     local procedure SetLineStyle()
     begin
-        LineStyle_G := 'Standard';
+        LineStyle_G := Format(PageStyle::Standard);
     end;
 
     procedure UpdateFilters(LocationCode_P: Code[10])

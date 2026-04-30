@@ -534,13 +534,13 @@ page 5079281 "BET FN Warehouse Rcpt Mtx Subp"
             ShowSize(WarehouseReceiptLineMatrix_GT);
 
         SetFieldsEditable();
-        SizeFieldsStyle_G := Rec.SetStyle(Rec);
+        SizeFieldsStyle_G := Format(Rec.SetWhseReceiptStyle(Rec));
     end;
 
     trigger OnAfterGetRecord()
     begin
         Rec.CalcFields("Location Name");
-        SizeFieldsStyle_G := Rec.SetStyle(Rec);
+        SizeFieldsStyle_G := Format(Rec.SetWhseReceiptStyle(Rec));
     end;
 
     trigger OnClosePage()
@@ -605,7 +605,7 @@ page 5079281 "BET FN Warehouse Rcpt Mtx Subp"
         WhseReceiptLineMatrixMgmt_GC.DisbandReceiptLineMatrix(Rec, WHRL_R_L);
     end;
 
-      procedure SetFiltersNEW(WarehouseReceiptLine: Record "Warehouse Receipt Line"; LocationFilter: Text; DocumentNoFilter: Text; DateFilter: Text): Boolean
+    procedure SetFiltersNEW(WarehouseReceiptLine: Record "Warehouse Receipt Line"; LocationFilter: Text; DocumentNoFilter: Text; DateFilter: Text): Boolean
     var
         WarehouseReceiptLineMatrix: Record "BET FN Warehouse Rcpt Ln Mtx";
     begin

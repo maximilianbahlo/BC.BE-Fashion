@@ -418,7 +418,7 @@
                 end;
             }
 
-            action(Next)
+            action("Next")
             {
                 Caption = 'Next';
                 ToolTip = 'Loads the next set of sizes into the matrix.';
@@ -548,13 +548,13 @@
     begin
         case BETFNPackagePreacquMatrix."Line Type" of
             BETFNPackagePreacquMatrix."Line Type"::"Quantity to Pack":
-                MatrixFieldStyle := 'Strong';
+                MatrixFieldStyle := Format(PageStyle::Strong);
             BETFNPackagePreacquMatrix."Line Type"::"Outstanding Qty. to Pack":
-                MatrixFieldStyle := 'Attention';
+                MatrixFieldStyle := Format(PageStyle::Attention);
             BETFNPackagePreacquMatrix."Line Type"::"Quantity Packed":
-                MatrixFieldStyle := 'Favorable';
+                MatrixFieldStyle := Format(PageStyle::Favorable);
             else
-                MatrixFieldStyle := 'Standard';
+                MatrixFieldStyle := Format(PageStyle::Standard);
         end;
     end;
 
