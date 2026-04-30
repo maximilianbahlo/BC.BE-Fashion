@@ -118,7 +118,7 @@ codeunit 5138641 "BET FN Scenario Mgt"
 
         ScenarioDimension_LT.Reset();
         ScenarioDimension_LT.SetRange("Scenario Code", Scenario_P);
-        if ScenarioDimension_LT.Count() > 0 then begin
+        if not ScenarioDimension_LT.IsEmpty() then begin
             //LfdNo := 0;
             FSE_LT.Reset();
             if FSE_LT.FindLast() then

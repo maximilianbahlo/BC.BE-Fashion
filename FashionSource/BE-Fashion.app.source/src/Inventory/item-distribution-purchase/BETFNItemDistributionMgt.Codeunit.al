@@ -1067,7 +1067,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
 
             DistributionLineNew_LT.Reset();
             DistributionLineNew_LT.SetRange("Distribution No.", DistributionHeader_PT."No.");
-            if DistributionLineNew_LT.Count() <> 0 then
+            if not DistributionLineNew_LT.IsEmpty() then
                 if ConfirmManagement.GetResponse(DeleteLinesQst, true) then
                     DistributionLineNew_LT.DeleteAll()
                 else

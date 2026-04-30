@@ -22,7 +22,7 @@ table 5079341 "BET FN Fashion Ansis View Txt"
             trigger OnValidate()
             begin
                 ItemAnalysisViewEntry_GT.Reset();
-                if ItemAnalysisViewEntry_GT.Count() > 0 then
+                if not ItemAnalysisViewEntry_GT.IsEmpty() then
                     Error(PostingsExistErr);
             end;
         }
@@ -49,7 +49,7 @@ table 5079341 "BET FN Fashion Ansis View Txt"
             trigger OnValidate()
             begin
                 ItemAnalysisViewEntry_GT.Reset();
-                if ItemAnalysisViewEntry_GT.Count() > 0 then
+                if not ItemAnalysisViewEntry_GT.IsEmpty() then
                     Error(PostingsExistErr);
             end;
         }
@@ -60,7 +60,7 @@ table 5079341 "BET FN Fashion Ansis View Txt"
             trigger OnValidate()
             begin
                 ItemAnalysisViewEntry_GT.Reset();
-                if ItemAnalysisViewEntry_GT.Count() > 0 then
+                if not ItemAnalysisViewEntry_GT.IsEmpty() then
                     Error(PostingsExistErr);
             end;
         }
@@ -121,7 +121,7 @@ table 5079341 "BET FN Fashion Ansis View Txt"
             trigger OnValidate()
             begin
                 ItemAnalysisViewEntry_GT.Reset();
-                if ItemAnalysisViewEntry_GT.Count() > 0 then
+                if not ItemAnalysisViewEntry_GT.IsEmpty() then
                     Error(PostingsExistErr);
             end;
         }

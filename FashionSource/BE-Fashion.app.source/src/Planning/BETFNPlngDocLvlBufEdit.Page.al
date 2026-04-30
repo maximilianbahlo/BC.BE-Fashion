@@ -92,7 +92,7 @@ page 5138647 "BET FN Plng Doc Lvl Buf Edit"
         LevelBuffer_LT.SetRange("Planning Document No.", Rec."Planning Document No.");
         LevelBuffer_LT.SetRange("Planning Document Level", Rec."Planning Document Level");
         LevelBuffer_LT.SetRange(Active, true);
-        if LevelBuffer_LT.Count() < 1 then
+        if LevelBuffer_LT.IsEmpty() then
             Message(OneElementMustbeActivatedMsg);
     end;
 

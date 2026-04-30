@@ -3879,7 +3879,7 @@ table 5079292 "BET FN Distribution Line Sale"
         LotlineQuantity_LT.SetRange("Line Type", LotlineQuantity_LT."Line Type"::Colour);
         LotlineQuantity_LT.SetRange(Colour, DistributionLine_PT.Colour);
         LotlineQuantity_LT.SetRange("Size Run", DistributionLine_PT."Size Run");
-        if LotlineQuantity_LT.Count() = 0 then
+        if LotlineQuantity_LT.IsEmpty() then
             Error(NoLotLinesForItemErr);
         if LotlineQuantity_LT.Count() > 1 then
             Error(NoLotLinesForItemErr);

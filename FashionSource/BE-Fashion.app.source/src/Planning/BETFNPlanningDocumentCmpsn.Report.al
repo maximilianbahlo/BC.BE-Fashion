@@ -513,8 +513,8 @@ report 5138632 "BET FN Planning Document Cmpsn"
                 Error(IntersectionNotFoundErr, PlanDoc2_LT."No.");
 
             // ### Repeatschleife abbrechen, wenn das Pfadende bei einem der Belege erreicht ist:
-            if (SrcPlanDocLevel_LT.Count() = 0) or
-               (DestPlanDocLevel_LT.Count() = 0) then
+            if (SrcPlanDocLevel_LT.IsEmpty()) or
+               (DestPlanDocLevel_LT.IsEmpty()) then
                 stop := true;
 
             // ### jetzt prüfen, ob Quell und Zielebene identisch sind:
@@ -551,7 +551,7 @@ report 5138632 "BET FN Planning Document Cmpsn"
         if buffer_counter = 0 then
             Error(DocumentsDoNotHaveComparableDataErr);
 
-        if (SrcPlanDocLevel_LT.Count() = 0) then
+        if (SrcPlanDocLevel_LT.IsEmpty()) then
             exit(PlanDoc1_LT."No.")
         else
             exit(PlanDoc2_LT."No.");

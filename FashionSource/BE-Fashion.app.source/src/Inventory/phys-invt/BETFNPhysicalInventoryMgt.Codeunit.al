@@ -822,7 +822,7 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
 
             PstdPhysInvtRecordHdr_LT.Reset();
             PstdPhysInvtRecordHdr_LT.SetRange("Order No.", PhysInventoryOrderHeader_LT."No.");
-            if PstdPhysInvtRecordHdr_LT.Count() <> 0 then
+            if not PstdPhysInvtRecordHdr_LT.IsEmpty() then
                 Error(ExistingForErr, PstdPhysInvtRecordHdr_LT.TableCaption(), PhysInventoryOrderHeader_LT.TableCaption(), PhysInventoryOrderHeader_LT."No.");
 
             PhysInventoryOrderLine_LT.Reset();
