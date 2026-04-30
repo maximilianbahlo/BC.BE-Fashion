@@ -804,7 +804,7 @@ table 5079200 "BET FN Fashion Setup"
         field(5079406; "Manage FN Dim on Item Category"; Boolean)
         {
             Caption = 'Manage Fashion Dimension on Item Category';
-            ToolTip = 'Specifies whether the Fashion Dimensions are managed on the Item Category.';
+            ToolTip = 'Specifies whether Fashion Dimensions are managed through Item Categories. If you turn this off, existing "Allowed Fashion Dimensions" assignments on Item Categories are removed after confirmation.';
             trigger OnValidate()
             var
                 BETFNFashionDimensionMgt: Codeunit "BET FN Fashion Dimension Mgt.";

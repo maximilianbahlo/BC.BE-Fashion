@@ -307,8 +307,9 @@ codeunit 5079484 "BET FN Fashion Dimension Mgt."
     var
         BETFNFashionDefaultDim: Record "BET FN Fashion Default Dim";
         ConfirmManagement: Codeunit "Confirm Management";
-        ConfirmLabelMsg: Label 'Delete all existing allowed default dimensions assigned Item categorys?';
-        LabelErr: Label 'Not allowed because of managed dimensions on Item categorys.';
+        ConfirmLabelMsg: Label 'If this setting is disabled, all "Allowed Fashion Dimensions" assignments on item categories will be removed. Do you want to continue?';
+        UserCancelledErr: Label 'The setting was not disabled because you cancelled the confirmation.';
+        ExistingAssignmentsErr: Label 'This setting cannot be disabled because "Allowed Fashion Dimensions" assignments exist on item categories.';
         ShowError: Boolean;
     begin
         if not ManageDimensionsOnItemCategory then begin
@@ -320,12 +321,12 @@ codeunit 5079484 "BET FN Fashion Dimension Mgt."
                         BETFNFashionDefaultDim.DeleteAll(false);
                         ShowError := false;
                     end else
-                        ShowError := true;
+                        Error(UserCancelledErr);
 
                 end else
                     ShowError := true;
             if ShowError then
-                Error(LabelErr);
+                Error(ExistingAssignmentsErr);
         end;
     end;
     // Management and Processing Functions----------------------------------------------------------------------------------------------------------------------------
