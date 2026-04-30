@@ -42,21 +42,24 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
             field("BET FN Destination Name"; Rec."BET FN Destination Name")
             {
                 ApplicationArea = All;
+                Importance = Additional;
             }
             field("BET FN Shipping Agent Code"; Rec."BET FN Shipping Agent Code")
             {
                 ApplicationArea = All;
+                Importance = Additional;
             }
             field("BET FN Currency Code"; Rec."BET FN Currency Code")
             {
                 ApplicationArea = All;
+                Importance = Additional;
             }
             field("BET FN Purch Order"; PurchOrder_G)
             {
                 ApplicationArea = All;
                 ToolTip = 'Specifies the Purchase Order No. or the Advice No.';
                 Caption = 'Purch. Order No./Advice No.';
-
+                Importance = Additional;
                 trigger OnLookup(var Text: Text): Boolean
                 var
                     WarehouseReceiptFunctions_LC: Codeunit "BET FN Warehouse Receipt Funcs";
@@ -80,6 +83,7 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
         modify("Vendor Shipment No.")
         {
             ShowMandatory = true;
+            Importance = Additional;
         }
 
         addafter("Vendor Shipment No.")
@@ -88,10 +92,24 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
             {
                 ApplicationArea = All;
                 ShowMandatory = true;
+                Importance = Additional;
             }
             group("BET FN Advice")
             {
                 Caption = 'Advice';
+                ObsoleteState = Pending;
+                ObsoleteReason = '#37888: No longer needed. Fields are moved to "BET FN Advice Information" group';
+                ObsoleteTag = '28.0';
+                Visible = false;
+            }
+
+        }
+
+        addafter(General)
+        {
+            group("BET FN Advice Information")
+            {
+                Caption = 'Advice Information';
                 field("BET FN Create Advice"; Rec."BET FN Create Advice")
                 {
                     ApplicationArea = All;
@@ -107,48 +125,45 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
                     ApplicationArea = All;
                     Editable = IsSourceAdvice_G;
                 }
-            }
-        }
-
-        addafter(General)
-        {
-            group("BET FN Advice Information")
-            {
-                Caption = 'Advice Information';
                 field("BET FN Transport Method"; Rec."BET FN Transport Method")
                 {
                     ApplicationArea = All;
-                    Importance = Promoted;
+                    Importance = Additional;
                 }
                 field("BET FN Transport Method Desc"; Rec."BET FN Transport Method Desc")
                 {
                     ApplicationArea = All;
+                    Importance = Additional;
                 }
                 field("BET FN Transport Reference"; Rec."BET FN Transport Reference")
                 {
                     ApplicationArea = All;
-                    Importance = Promoted;
+                    Importance = Additional;
                 }
                 field("BET FN Estimated Time Of Dep"; Rec."BET FN Estimated Time Of Dep")
                 {
                     ApplicationArea = All;
+                    Importance = Additional;
                 }
                 field("BET FN Port Of Departure"; Rec."BET FN Port Of Departure")
                 {
                     ApplicationArea = All;
+                    Importance = Additional;
                 }
                 field("BET FN Estimated Time Of Arriv"; Rec."BET FN Estimated Time Of Arriv")
                 {
                     ApplicationArea = All;
+                    Importance = Additional;
                 }
                 field("BET FN Port Of Arrival"; Rec."BET FN Port Of Arrival")
                 {
                     ApplicationArea = All;
+                    Importance = Additional;
                 }
                 field("BET FN Bill Of Freight No"; Rec."BET FN Bill Of Freight No")
                 {
                     ApplicationArea = All;
-                    Importance = Promoted;
+                    Importance = Additional;
                 }
                 field("BET FN Container Type"; Rec."BET FN Container Type")
                 {
@@ -163,31 +178,37 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
                 field("BET FN Container Type 2"; Rec."BET FN Container Type 2")
                 {
                     ApplicationArea = All;
+                    Importance = Additional;
                 }
                 field("BET FN Container No"; Rec."BET FN Container No")
                 {
                     ApplicationArea = All;
-                    Importance = Promoted;
+                    Importance = Additional;
                 }
                 field("BET FN No Of Boxes"; Rec."BET FN No Of Boxes")
                 {
                     ApplicationArea = All;
+                    Importance = Additional;
                 }
                 field("BET FN Type Of Shipment"; Rec."BET FN Type Of Shipment")
                 {
                     ApplicationArea = All;
+                    Importance = Additional;
                 }
                 field("BET FN Unit Volume"; Rec."BET FN Unit Volume")
                 {
                     ApplicationArea = All;
+                    Importance = Additional;
                 }
                 field("BET FN Weight"; Rec."BET FN Weight")
                 {
                     ApplicationArea = All;
+                    Importance = Additional;
                 }
                 field("BET FN Customers Regn No"; Rec."BET FN Customers Regn No")
                 {
                     ApplicationArea = All;
+                    Importance = Additional;
                 }
             }
             group("BET FN Information")
@@ -436,9 +457,6 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
         }
         addfirst(Category_Process)
         {
-            actionref("BET FN Purchase Order Advice_Promoted"; "BET FN Purchase Order Advice")
-            {
-            }
             actionref("BET FN Scan Document_Promoted"; "BET FN Scan Document")
             {
                 Visible = false;
@@ -452,9 +470,6 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
             actionref("BET FN Visual Overview_Promoted"; "BET FN Visual Overview")
             {
             }
-            actionref("BET FN Label Print Jobs_Promoted"; "BET FN Label Print Jobs")
-            {
-            }
         }
         addlast(Category_Category6)
         {
@@ -462,6 +477,9 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
             {
             }
             actionref(BETFNExtDocs_Promoted; BETFNExtDocs)
+            {
+            }
+            actionref("BET FN Label Print Jobs_Promoted"; "BET FN Label Print Jobs")
             {
             }
         }
@@ -479,6 +497,12 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
                 actionref("BET FN Delete Scan Document_Promoted"; "BET FN Delete Scan Document")
                 {
                 }
+            }
+        }
+        addlast(Category_Category8)
+        {
+            actionref("BET FN Purchase Order Advice_Promoted"; "BET FN Purchase Order Advice")
+            {
             }
         }
     }

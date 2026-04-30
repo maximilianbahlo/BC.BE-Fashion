@@ -36,14 +36,16 @@ pageextension 5079240 "BET FN Warehouse Rcpt Subp Ext" extends "Whse. Receipt Su
             field("BET FN Item No 2"; Rec."BET FN Item No 2")
             {
                 ApplicationArea = All;
+                Visible = false;
             }
             field("BET FN Vendor Item No 50"; Rec."BET FN Vendor Item No 50")
             {
                 ApplicationArea = All;
+                Visible = false;
             }
         }
 
-        addafter("Variant Code")
+        addafter(Description)
         {
             field("BET FN Colour"; Rec."BET FN Colour")
             {
@@ -52,6 +54,7 @@ pageextension 5079240 "BET FN Warehouse Rcpt Subp Ext" extends "Whse. Receipt Su
             field("BET FN Colour Description"; Rec."BET FN Colour Description")
             {
                 ApplicationArea = All;
+                Visible = false;
             }
 
             field("BET FN Size Run"; Rec."BET FN Size Run")
@@ -62,10 +65,6 @@ pageextension 5079240 "BET FN Warehouse Rcpt Subp Ext" extends "Whse. Receipt Su
             {
                 ApplicationArea = All;
             }
-        }
-
-        addafter(Description)
-        {
             field("BET FN Vendor Colour Code"; Rec."BET FN Vendor Colour Code")
             {
                 ApplicationArea = All;
@@ -95,6 +94,7 @@ pageextension 5079240 "BET FN Warehouse Rcpt Subp Ext" extends "Whse. Receipt Su
             field("BET FN Change Outstanding Qty"; Rec."BET FN Change Outstanding Qty")
             {
                 ApplicationArea = All;
+                Visible = false;
             }
         }
 
@@ -103,7 +103,7 @@ pageextension 5079240 "BET FN Warehouse Rcpt Subp Ext" extends "Whse. Receipt Su
             field("BET FN Quantity To Rc Part QM"; Rec."BET FN Quantity To Rc Part QM")
             {
                 ApplicationArea = All;
-                Visible = IsQSQuantEditable;
+                Visible = false;
                 Editable = IsQSQuantEditable;
             }
         }
@@ -123,6 +123,7 @@ pageextension 5079240 "BET FN Warehouse Rcpt Subp Ext" extends "Whse. Receipt Su
                     ToolTip = 'Enter Matrix';
                     Image = CalculateLines;
                     ShortcutKey = 'Alt+M';
+                    Visible = false;
 
                     trigger OnAction()
                     var
