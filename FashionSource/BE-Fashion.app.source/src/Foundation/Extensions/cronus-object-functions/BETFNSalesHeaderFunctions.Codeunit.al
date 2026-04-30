@@ -944,9 +944,19 @@ codeunit 5079400 "BET FN Sales Header Functions"
     /// <param name="SalesHeader_PT">Record "Sales Header".</param>
     /// <param name="xSalesHeader_PT">Record "Sales Header".</param>
     /// <param name="Customer_PT">Record Customer.</param>
+    [Obsolete('#48747 Pending removal - Reason (will be removed in [30.0])', '28.0')]
     procedure ClearSupplierConditions(var SalesHeader_PT: Record "Sales Header"; xSalesHeader_PT: Record "Sales Header"; Customer_PT: Record Customer)
     begin
-        // Clear "Supplier Condition" - bei nachträglichem Wechsel Debitor, Kondition zurücksetzen, da sonst ggf. falsche Rabatte im Kopf.
+        ClearSupplierConditions(SalesHeader_PT, xSalesHeader_PT);
+    end;
+
+    /// <summary>
+    /// #48747 ClearSupplierConditions
+    /// </summary>
+    /// <param name="SalesHeader_PT">VAR Record "Sales Header".</param>
+    /// <param name="xSalesHeader_PT">Record "Sales Header".</param>
+    procedure ClearSupplierConditions(var SalesHeader_PT: Record "Sales Header"; xSalesHeader_PT: Record "Sales Header")
+    begin
         if (SalesHeader_PT."Sell-to Customer No." <> xSalesHeader_PT."Sell-to Customer No.") and
                (xSalesHeader_PT."Sell-to Customer No." <> '')
             then

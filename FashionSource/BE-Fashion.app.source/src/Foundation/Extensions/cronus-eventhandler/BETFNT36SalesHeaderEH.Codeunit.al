@@ -260,9 +260,6 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
         if CurrentFieldNo <> 0 then
             SalesHeaderFunctions_LC.CheckIfShipToAddressesExist(Customer);
 
-        // [cronus-object-functions] Clear "Supplier Condition"
-        // Bei nachträglichem Wechsel Debitor, Kondition zurücksetzen, da sonst ggf. falsche Rabatte im Kopf.
-        SalesHeaderFunctions_LC.ClearSupplierConditions(SalesHeader, xSalesHeader, Customer);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Header", OnBeforeUpdateSalesLineAmounts, '', false, false)]
@@ -505,6 +502,15 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
     begin
         // [transfer-customer] Set transfer customer fields.
         TransferCustomerMgt.SetTransferCustomerFields(SalesHeader, Cust);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", OnValidateSellToCustomerNoOnBeforeGetCust, '', false, false)]
+    local procedure OnValidateSellToCustomerNoOnBeforeGetCust_FN(var SalesHeader: Record "Sales Header"; var xSalesHeader: Record "Sales Header")
+    var
+        SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
+    begin
+        // [cronus-object-functions] Clear "Supplier Condition" before GetCust() to avoid nested reentry issue.
+        SalesHeaderFunctions_LC.ClearSupplierConditions(SalesHeader, xSalesHeader);
     end;
 }
 
