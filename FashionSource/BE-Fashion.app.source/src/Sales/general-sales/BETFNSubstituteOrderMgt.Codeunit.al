@@ -13,6 +13,9 @@ codeunit 5079393 "BET FN Substitute Order Mgt"
     var
         SalesHeader: Record "Sales Header";
     begin
+        if not SalesLine.FindFirst() then
+            exit;
+
         SalesHeader.Get(SalesLine."Document Type", SalesLine."Document No.");
         CreateSubstOrderFromReturnOrd(SalesHeader, SalesLine, false);
     end;

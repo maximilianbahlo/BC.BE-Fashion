@@ -199,12 +199,18 @@ pageextension 5079210 "BET FN Sales Ret Ord Subp Ext" extends "Sales Return Orde
                 var
                     SalesLine_LT: Record "Sales Line";
                     SubstituteOrderMgt_LC: Codeunit "BET FN Substitute Order Mgt";
+                    SelectLineMsg: Label 'Please select at least one line before creating a substitute order.';
                 begin
                     // [licensing]
                     BETFNLicenseCheckMgt.CheckLicense();
 
                     SalesLine_LT.Reset();
                     BETFNGetSelectionFilter(SalesLine_LT);
+
+                    if SalesLine_LT.IsEmpty() then begin
+                        Message(SelectLineMsg);
+                        exit;
+                    end;
 
                     SubstituteOrderMgt_LC.CreateSubstOrderFromReturnOrdFromLine(SalesLine_LT);
                 end;
