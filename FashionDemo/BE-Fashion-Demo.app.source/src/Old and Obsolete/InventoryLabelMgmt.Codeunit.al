@@ -4,6 +4,9 @@ using BeTerna.Fashion.Demo.Tool;
 codeunit 5594499 "Inventory Label Mgmt"
 {
     Access = Public;
+    ObsoleteState = Pending;
+    ObsoleteReason = '#48770 Pending removal - Access should be internal (30.0)';
+    ObsoleteTag = '28.0';
 
     var
         // ========================================

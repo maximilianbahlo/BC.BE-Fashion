@@ -16,7 +16,7 @@ codeunit 5240935 "Create Customer Price Group"
         CustomerPriceGroupGlobal: Record "Customer Price Group";
         CustomerDiscountGroupGlobal: Record "Customer Discount Group";
         PricingLabels: Codeunit "Pricing Labels";
-        InventoryLabelMgmt: Codeunit "Inventory Label Mgmt";
+        InventoryLabelMgmt: Codeunit "Inventory General Label Mgmt";
 
     trigger OnRun()
     var

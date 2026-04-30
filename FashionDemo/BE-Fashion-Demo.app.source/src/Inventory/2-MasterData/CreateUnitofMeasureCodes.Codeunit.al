@@ -10,7 +10,7 @@ codeunit 5240926 "Create Unit of Measure Codes"
 
     var
         UnitOfMeasureGlobal: Record "Unit of Measure";
-        LabelMgmt: Codeunit "Inventory Label Mgmt";
+        LabelMgmt: Codeunit "Inventory General Label Mgmt";
 
 
     trigger OnRun()

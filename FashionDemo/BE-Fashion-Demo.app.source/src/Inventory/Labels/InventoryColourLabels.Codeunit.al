@@ -1,10 +1,9 @@
 namespace BeTerna.Fashion.Demo.Inventory;
 
-codeunit 5594500 "Inventory Label Colours"
+codeunit 5240979 "Inventory Colour Labels"
 {
     SingleInstance = true;
-    Access = Public;
-
+    Access = Internal;
     // --- Colour Variables ---
     var
         ZeroOneOneTok: Label '011';
@@ -68,7 +67,7 @@ codeunit 5594500 "Inventory Label Colours"
         ZeroFiveTwoTok: Label '052';
         ZeroFourFourTok: Label '044';
         ZeroFiveFourTok: Label '054';
-        ZeroZeroSevenTokTok: Label '007';
+        ZeroZeroSevenTok: Label '007';
         ZeroOneSixTok: Label '016';
         ZeroTwoOneTok: Label '021';
         ZeroFourFiveTok: Label '045';
@@ -116,8 +115,6 @@ codeunit 5594500 "Inventory Label Colours"
         GraphiteLbl: Label 'Graphite';
         CandyLbl: Label 'Candy';
         TerraLbl: Label 'Terra';
-        LilacSecondLbl: Label 'Lilac';
-        PinkSecondLbl: Label 'Pink';
         SandLbl: Label 'Sand';
         MochaLbl: Label 'Mocha';
         CashmereLbl: Label 'Cashmere';
@@ -180,7 +177,7 @@ codeunit 5594500 "Inventory Label Colours"
 
     procedure GetZeroZeroSevenTok(): Code[35]
     begin
-        exit(ZeroZeroSevenTokTok);
+        exit(ZeroZeroSevenTok);
     end;
 
     procedure GetZeroOneSixTok(): Code[35]
@@ -230,7 +227,7 @@ codeunit 5594500 "Inventory Label Colours"
 
     procedure GetOneZeroTok(): Code[10]
     begin
-        exit(OneZeroTok)
+        exit(OneZeroTok);
     end;
 
     procedure GetTwoZeroTok(): Code[10]
@@ -583,16 +580,6 @@ codeunit 5594500 "Inventory Label Colours"
     procedure GetTerraLbl(): Text[30]
     begin
         exit(TerraLbl);
-    end;
-
-    procedure GetLilacSecondLbl(): Text[30]
-    begin
-        exit(LilacSecondLbl);
-    end;
-
-    procedure GetPinkSecondLbl(): Text[30]
-    begin
-        exit(PinkSecondLbl);
     end;
 
     procedure GetSandLbl(): Text[30]

@@ -11,7 +11,7 @@ codeunit 5240924 "Create Ressources"
 
     var
         ResourceGlobal: Record Resource;
-        LabelMgmt: Codeunit "Inventory Label Mgmt";
+        LabelMgmt: Codeunit "Inventory General Label Mgmt";
         UnitOfMeasureModule: Codeunit "Create Unit of Measure Codes";
 
 

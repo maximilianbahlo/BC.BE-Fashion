@@ -10,7 +10,7 @@ codeunit 5240925 "Create Season"
 
     var
         BETFNSeasonGlobal: Record "BET FN Season";
-        LabelMgmt: Codeunit "Inventory Label Mgmt";
+        LabelMgmt: Codeunit "Inventory General Label Mgmt";
 
     trigger OnRun()
     var

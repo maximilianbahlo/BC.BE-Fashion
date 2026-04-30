@@ -22,7 +22,7 @@ codeunit 5594429 "Create Size Run"
 
         BETFNSizeRunGroupGlobal: Record "BET FN Size Run Group";
         BETFNSizeRunsTotalGlobal: Record "BET FN Size Runs Total";
-        SizeModule: Codeunit "Inventory Label Sizes";
+        SizeModule: Codeunit "Inventory Size Labels";
         SizeRunModule: Codeunit "Inventory Label Size Runs";
 
 

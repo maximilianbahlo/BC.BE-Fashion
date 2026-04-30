@@ -18,7 +18,7 @@ codeunit 5240971 "Create Size"
 
     var
         BETFNSizesTotalGlobal: Record "BET FN Sizes Total";
-        SizeModule: Codeunit "Inventory Label Sizes";
+        SizeModule: Codeunit "Inventory Size Labels";
         SizeRunModule: Codeunit "Inventory Label Size Runs";
 
     trigger OnRun()

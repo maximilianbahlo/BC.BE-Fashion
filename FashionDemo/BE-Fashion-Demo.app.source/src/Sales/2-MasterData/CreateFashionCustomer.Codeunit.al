@@ -27,7 +27,7 @@ codeunit 5240966 "Create Fashion Customer"
         CreateShipmentMethod: Codeunit "Create Shipment Method";
         CountryRegion: Codeunit "Country/Region";
         CreateCustBlockRsn: Codeunit "Create Cust Block Rsn";
-        InventoryLabelMgmt: Codeunit "Inventory Label Mgmt";
+        InventoryLabelMgmt: Codeunit "Inventory General Label Mgmt";
         LocationModule: Codeunit "Create Fashion Location";
         FashionDocumentModule: Codeunit "Create Fashion Document";
         CustomerPriceGroupModule: Codeunit "Create Customer Price Group";

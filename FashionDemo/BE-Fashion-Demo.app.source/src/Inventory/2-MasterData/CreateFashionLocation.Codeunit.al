@@ -42,9 +42,9 @@ codeunit 5594425 "Create Fashion Location"
         BETFNLocationAssignedGlobal: Record "BET FN Location Assigned";
 
         // Codeunit variables
-        LabelMgmt: Codeunit "Inventory Label Mgmt";
+        LabelMgmt: Codeunit "Inventory General Label Mgmt";
         AddressLabels: Codeunit "All Address Labels";
-        ItemModule: Codeunit "Inventory Label Items";
+        ItemModule: Codeunit "Inventory Item Labels";
         LibraryUtility: Codeunit "Library - Utility";
         ContactLabels: Codeunit "Contact Labels";
         CountryRegionModule: Codeunit "Country/Region";

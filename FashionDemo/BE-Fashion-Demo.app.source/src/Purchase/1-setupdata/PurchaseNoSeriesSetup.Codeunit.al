@@ -12,7 +12,7 @@ codeunit 5240939 "Purchase No. Series Setup"
         tabledata "Vendor Posting Group" = RIMD;
 
     var
-        InventoryLabelMgmt: Codeunit "Inventory Label Mgmt";
+        InventoryLabelMgmt: Codeunit "Inventory General Label Mgmt";
 
     trigger OnRun()
 

@@ -11,11 +11,11 @@ codeunit 5594416 "Create Fashion Item"
 
     var
         ItemGlobal: Record Item;
-        LabelMgmt: Codeunit "Inventory Label Mgmt";
+        LabelMgmt: Codeunit "Inventory General Label Mgmt";
         BETFDCreateColour: Codeunit "Create Colour";
         RunsAssigned: Codeunit "Create SizeRuns Assigned";
         CreateBrand: Codeunit "Create Brand";
-        ItemModule: Codeunit "Inventory Label Items";
+        ItemModule: Codeunit "Inventory Item Labels";
         TokModule: Codeunit "Inventory Label Tok";
         NoSeriesLabels: Codeunit "Inventory No Series Labels";
         SeasonModule: Codeunit "Create Season";

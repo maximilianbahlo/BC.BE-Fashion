@@ -9,7 +9,7 @@ codeunit 5594414 "Create Division"
 
     var
         BETFNDivisionGlobal: Record "BET FN Division";
-        LabelMgmt: Codeunit "Inventory Label Mgmt";
+        LabelMgmt: Codeunit "Inventory General Label Mgmt";
         TokModule: Codeunit "Inventory Label Tok";
 
 

@@ -9,7 +9,7 @@ codeunit 5594410 "Create Cancel Reason"
 
     var
         BETFNCancelReasonGlobal: Record "BET FN Cancel Reason";
-        LabelMgmt: Codeunit "Inventory Label Mgmt";
+        LabelMgmt: Codeunit "Inventory General Label Mgmt";
 
 
     trigger OnRun()

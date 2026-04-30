@@ -9,7 +9,7 @@ codeunit 5594409 "Create Brand"
 
     var
         BETFNBrandGlobal: Record "BET FN Brand";
-        LabelMgmt: Codeunit "Inventory Label Mgmt";
+        LabelMgmt: Codeunit "Inventory General Label Mgmt";
 
 
     trigger OnRun()

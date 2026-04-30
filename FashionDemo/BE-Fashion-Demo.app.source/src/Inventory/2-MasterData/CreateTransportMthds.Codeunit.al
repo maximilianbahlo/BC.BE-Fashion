@@ -9,7 +9,7 @@ codeunit 5594427 "Create Transport Mthds"
 
     var
         TransportMethodGlobal: Record "Transport Method";
-        LabelMgmt: Codeunit "Inventory Label Mgmt";
+        LabelMgmt: Codeunit "Inventory General Label Mgmt";
 
 
     trigger OnRun()

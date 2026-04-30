@@ -22,7 +22,7 @@ codeunit 5594420 "Create Fashion Document"
         BETFNFashionDocTypAssgdGlobal: Record "BET FN Fashion Doc Typ Assgd";
         BETFNAttachmentTypeGlobal: Record "BET FN Attachment Type";
         BETFNTypeOfSendDocumentGlobal: Record "BET FN Type Of Send Document";
-        LabelMgmt: Codeunit "Inventory Label Mgmt";
+        LabelMgmt: Codeunit "Inventory General Label Mgmt";
 
 
     trigger OnRun()

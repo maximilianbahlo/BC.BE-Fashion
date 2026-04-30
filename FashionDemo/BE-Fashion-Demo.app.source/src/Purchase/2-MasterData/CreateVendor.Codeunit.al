@@ -17,7 +17,7 @@ codeunit 5594486 "Create Vendor"
     var
         DemoDataSetup: Record "Fashion Demo Data Setup";
         VendorGlobal: Record Vendor;
-        InventoryLabelMgmt: Codeunit "Inventory Label Mgmt";
+        InventoryLabelMgmt: Codeunit "Inventory General Label Mgmt";
         ContactLabels: Codeunit "Contact Labels";
         VendorNameLabels: Codeunit "Vendor Name Labels";
         AddressLabels: Codeunit "All Address Labels";

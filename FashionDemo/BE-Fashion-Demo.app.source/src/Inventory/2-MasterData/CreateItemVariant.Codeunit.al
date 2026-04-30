@@ -15,7 +15,7 @@ codeunit 5594424 "Create Item Variant"
         SizeModule: Codeunit "Create Size";
         ColourModule: Codeunit "Create Colour";
         ItemModule: Codeunit "Create Fashion Item";
-        VariantCodeModule: Codeunit "Inventory Label Variant Codes";
+        VariantCodeModule: Codeunit "Inventory Variant Code Labels";
 
     trigger OnRun()
     var

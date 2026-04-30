@@ -9,8 +9,8 @@ codeunit 5240923 "Create Main Waregroup"
 
     var
         BETFNMainWaregroupGlobal: Record "BET FN Main Waregroup";
-        ItemLabels: Codeunit "Inventory Label Items";
-        InventoryLabelMgmt: Codeunit "Inventory Label Mgmt";
+        ItemLabels: Codeunit "Inventory Item Labels";
+        InventoryLabelMgmt: Codeunit "Inventory General Label Mgmt";
         DivisionModule: Codeunit "Create Division";
 
 

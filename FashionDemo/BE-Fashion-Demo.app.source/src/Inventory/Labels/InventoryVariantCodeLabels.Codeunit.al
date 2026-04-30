@@ -1,9 +1,9 @@
 namespace BeTerna.Fashion.Demo.Inventory;
 
-codeunit 5240928 "Inventory Label Variant Codes"
+codeunit 5399155 "Inventory Variant Code Labels"
 {
     SingleInstance = true;
-    Access = Public;
+    Access = Internal;
 
     var
         // ========================================

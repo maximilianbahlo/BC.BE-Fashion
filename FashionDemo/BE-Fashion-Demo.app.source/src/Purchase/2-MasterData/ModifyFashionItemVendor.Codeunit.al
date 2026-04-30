@@ -13,8 +13,8 @@ codeunit 5240967 "Modify Fashion Item Vendor"
     var
         InventoryModule: Codeunit "Create Fashion Item";
         VendorNoLabels: Codeunit "Vendor No/Colour Labels";
-        ItemModule: Codeunit "Inventory Label Items";
-        LabelMgmt: Codeunit "Inventory Label Mgmt";
+        ItemModule: Codeunit "Inventory Item Labels";
+        LabelMgmt: Codeunit "Inventory General Label Mgmt";
         VendorModule: Codeunit "Create Vendor";
 
     trigger OnRun()

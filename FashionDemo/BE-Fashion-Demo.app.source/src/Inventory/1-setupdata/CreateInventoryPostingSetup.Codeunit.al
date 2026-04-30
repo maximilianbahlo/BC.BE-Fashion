@@ -15,7 +15,7 @@ codeunit 5240921 "Create Inventory Posting Setup"
         tabledata "Item Journal Template" = RI;
 
     var
-        LocLbl: Codeunit "Inventory Label Mgmt";
+        LocLbl: Codeunit "Inventory General Label Mgmt";
 
 
     trigger OnRun()

@@ -35,7 +35,7 @@ codeunit 5240891 "Create Over Receipt"
         ItemModule: Codeunit "Create Fashion Item";
         PurchaseGenLabels: Codeunit "Purchase General Labels";
         LocationModule: Codeunit "Create Fashion Location";
-        LabelMgmt: Codeunit "Inventory Label Mgmt";
+        LabelMgmt: Codeunit "Inventory General Label Mgmt";
         RecordRef: RecordRef;
 
     trigger OnRun()

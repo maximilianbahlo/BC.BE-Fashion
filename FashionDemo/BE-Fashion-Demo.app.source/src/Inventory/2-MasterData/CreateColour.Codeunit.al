@@ -13,7 +13,7 @@ codeunit 5240962 "Create Colour"
         BETFNColourGlobal: Record "BET FN Colour";
         BETFNStatisticColourGlobal: Record "BET FN Statistic Colour";
         BETFNColoursAssignedGlobal: Record "BET FN Colours Assigned";
-        ColourModule: Codeunit "Inventory Label Colours";
+        ColourModule: Codeunit "Inventory Colour Labels";
         ItemModule: Codeunit "Create Fashion Item";
 
     trigger OnRun()

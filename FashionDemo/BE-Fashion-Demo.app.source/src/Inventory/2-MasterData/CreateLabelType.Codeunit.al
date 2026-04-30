@@ -8,7 +8,7 @@ codeunit 5594421 "Create Label Type"
 
     var
         BETFNLabelTypeGlobal: Record "BET FN Label Type";
-        LabelMgmt: Codeunit "Inventory Label Mgmt";
+        LabelMgmt: Codeunit "Inventory General Label Mgmt";
 
 
     trigger OnRun()

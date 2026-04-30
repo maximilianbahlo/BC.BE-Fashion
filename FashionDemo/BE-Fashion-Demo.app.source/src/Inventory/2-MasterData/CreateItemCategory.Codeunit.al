@@ -11,8 +11,8 @@ codeunit 5594419 "Create Item Category"
 
     var
         ItemCategoryGlobal: Record "Item Category";
-        LabelMgmt: Codeunit "Inventory Label Mgmt";
-        ItemLabels: Codeunit "Inventory Label Items";
+        LabelMgmt: Codeunit "Inventory General Label Mgmt";
+        ItemLabels: Codeunit "Inventory Item Labels";
         DivisionModule: Codeunit "Create Division";
         MainWaregroupModule: Codeunit "Create Main Waregroup";
 

@@ -10,8 +10,8 @@ codeunit 5594422 "Create Item Tracking"
 
     var
         ItemTrackingCodeGlobal: Record "Item Tracking Code";
-        LabelMgmt: Codeunit "Inventory Label Mgmt";
-        ItemLabels: Codeunit "Inventory Label Items";
+        LabelMgmt: Codeunit "Inventory General Label Mgmt";
+        ItemLabels: Codeunit "Inventory Item Labels";
 
 
     trigger OnRun()

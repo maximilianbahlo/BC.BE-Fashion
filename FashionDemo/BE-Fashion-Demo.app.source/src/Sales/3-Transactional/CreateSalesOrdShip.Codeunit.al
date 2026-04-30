@@ -33,7 +33,7 @@ codeunit 5240952 "Create Sales Ord & Ship"
         WhseShipmentRelease: Codeunit "Whse.-Shipment Release";
         CustomerModule: Codeunit "Create Fashion Customer";
         VariantModule: Codeunit "Create Item Variant";
-        LabelMgmt: Codeunit "Inventory Label Mgmt";
+        LabelMgmt: Codeunit "Inventory General Label Mgmt";
         SalesModule: Codeunit "Sales Labels";
         FashionItem: Codeunit "Create Fashion Item";
         SeasonModule: Codeunit "Create Season";

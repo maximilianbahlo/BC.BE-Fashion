@@ -22,7 +22,7 @@ codeunit 5240883 "Mod Item Category Postinggrp"
         ItemGlobal: Record Item;
         BETFNVendorConsgtConditionGlobal: Record "BET FN Vendor Consgt Condition";
         BETFNConsignmentMgtGlobal: Codeunit "BET FN Consignment Mgt";
-        InventoryLabelMgmt: Codeunit "Inventory Label Mgmt";
+        InventoryLabelMgmt: Codeunit "Inventory General Label Mgmt";
         LibraryUtility: Codeunit "Library - Utility";
         VendorModule: Codeunit "Create Vendor";
         RecordRef: RecordRef;

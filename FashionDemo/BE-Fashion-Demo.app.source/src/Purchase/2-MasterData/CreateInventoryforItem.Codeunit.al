@@ -31,7 +31,7 @@ codeunit 5594426 "Create Inventory for Item"
         // Codeunit variables
         ItemJnlPostLine: Codeunit "Item Jnl.-Post Line";
         ItemModule: Codeunit "Create Fashion Item";
-        LabelMgmt: Codeunit "Inventory Label Mgmt";
+        LabelMgmt: Codeunit "Inventory General Label Mgmt";
         LibraryUtility: Codeunit "Library - Utility";
 
         // RecordRef variables

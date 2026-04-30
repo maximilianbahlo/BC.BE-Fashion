@@ -4,6 +4,9 @@ codeunit 5594423 "Inventory Label Items"
 {
     Access = Public;
     SingleInstance = true;
+    ObsoleteState = Pending;
+    ObsoleteReason = '#48770 Pending removal - Access should be internal (30.0)';
+    ObsoleteTag = '28.0';
 
     var
         // ========================================
