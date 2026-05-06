@@ -772,6 +772,120 @@ codeunit 92002 "Create Items From Order UTest"
         TempPurchaseLine."BET FN Retail Consignment Type" := Vendor."BET FN Retail Consignment Type";
     end;
 
+    [Test]
+    procedure CreateItemsFromOrderWithoutItemCategory()
+    var
+        BETFNBrand: Record "BET FN Brand";
+        BETFNColour: Record "BET FN Colour";
+        BETFNColoursAssigned: Record "BET FN Colours Assigned";
+        BETFNDivision: Record "BET FN Division";
+        BETFNMainWaregroup: Record "BET FN Main Waregroup";
+        BETFNSeason: Record "BET FN Season";
+        BETFNSalesZone: Record "BET FN Sales Zone";
+        BETFNSizeRunsAssigned: Record "BET FN Size Runs Assigned";
+        BETFNSizeRunsTotal: Record "BET FN Size Runs Total";
+        BETFNSizesTotal: Record "BET FN Sizes Total";
+        BETFNSizesAssigned: Record "BET FN Sizes Assigned";
+        Item: Record Item;
+        TempPurchaseLine: Record "Purchase Line" temporary;
+        Vendor: Record Vendor;
+        InventoryPostingGroup: Record "Inventory Posting Group";
+        BETFNCreateItemsFromOrder: Codeunit "BET FN Create Items From Order";
+        LibInventoryItem: Codeunit "InventoryItemFactory";
+        LibraryInventory: Codeunit "Library - Inventory";
+    begin
+        // [SCENARIO] Create an item from a purchase line when Use Item Category = false.
+        // This tests the else branch where Division, Main Waregroup, Sales Zone, and Purchase Type
+        // are transferred from Purchase Line to Item without Item Category validation.
+        Initialize();
+
+        // [GIVEN] Disable Item Hierarchy (Use Item Category = false)
+        BETFNHelpersSetup.DisableItemHierarchy();
+
+        // [GIVEN] Create core data (size run and sizes, colour, season, brand, division, main waregroup)
+        LibInventoryItem.CreateSizeRun(BETFNSizeRunsTotal);
+        LibInventoryItem.CreateSize(BETFNSizesTotal);
+        BETFNSizesAssigned.Init();
+        BETFNSizesAssigned.Validate("Size Run", BETFNSizeRunsTotal.Code);
+        BETFNSizesAssigned.Validate(Size, BETFNSizesTotal.Code);
+        BETFNSizesAssigned.Validate(Description, BETFNSizesTotal.Description);
+        BETFNSizesAssigned.Insert(true);
+
+        LibInventoryItem.CreateColour(BETFNColour);
+        LibInventoryItem.CreateSeason(BETFNSeason);
+        LibInventoryItem.CreateBrand(BETFNBrand);
+        LibInventoryItem.CreateDivision(BETFNDivision);
+        LibInventoryItem.CreateMainWaregroup(BETFNMainWaregroup, BETFNDivision);
+
+        // [GIVEN] Create Sales Zone
+        BETFNSalesZone.Init();
+        BETFNSalesZone.Code := LibraryUtility.GenerateRandomCode(BETFNSalesZone.FieldNo(Code), Database::"BET FN Sales Zone");
+        BETFNSalesZone.Description := CopyStr(LibraryRandom.RandText(MaxStrLen(BETFNSalesZone.Description)), 1, MaxStrLen(BETFNSalesZone.Description));
+        BETFNSalesZone.Insert(true);
+
+        // [GIVEN] Create vendor
+        PurchaseFactory.CreateVendorWithVATBusinessPostingGroup(Vendor);
+
+        // [GIVEN] Create Inventory Posting Group
+        LibraryInventory.CreateInventoryPostingGroup(InventoryPostingGroup);
+
+        // [GIVEN] Create purchase line WITHOUT Item Category Code but WITH Division, Main Waregroup, Sales Zone, Purchase Type
+        TempPurchaseLine.Init();
+        TempPurchaseLine.Type := TempPurchaseLine.Type::Item;
+        TempPurchaseLine."Document Type" := TempPurchaseLine."Document Type"::Order;
+        TempPurchaseLine."Posting Group" := InventoryPostingGroup.Code;
+        TempPurchaseLine.Description := CopyStr(LibraryRandom.RandText(MaxStrLen(TempPurchaseLine.Description)), 1, MaxStrLen(TempPurchaseLine.Description));
+        TempPurchaseLine."Order Date" := WorkDate();
+        TempPurchaseLine."Direct Unit Cost" := LibraryRandom.RandDecInRange(1, 50, 2);
+        TempPurchaseLine."Unit Cost (LCY)" := LibraryRandom.RandDecInRange(1, 50, 2);
+        TempPurchaseLine."BET FN Gross Sales Price LCY" := LibraryRandom.RandDecInRange(1, 50, 2);
+        TempPurchaseLine."BET FN Label Price LCY" := LibraryRandom.RandDecInRange(1, 50, 2);
+        TempPurchaseLine."BET FN Ident Nos Type Enum" := TempPurchaseLine."BET FN Ident Nos Type Enum"::GTIN;
+        TempPurchaseLine."Vendor Item No." := LibraryUtility.GenerateRandomCode(TempPurchaseLine.FieldNo("Vendor Item No."), Database::"Purchase Line");
+        TempPurchaseLine."Buy-from Vendor No." := Vendor."No.";
+        TempPurchaseLine."BET FN Season" := BETFNSeason.Code;
+        TempPurchaseLine."BET FN Brand" := BETFNBrand.Code;
+        TempPurchaseLine."BET FN Colour" := BETFNColour.Code;
+        TempPurchaseLine."BET FN Colour Description" := BETFNColour.Description;
+        TempPurchaseLine."BET FN Size Run" := BETFNSizeRunsTotal.Code;
+        TempPurchaseLine."BET FN Retail Consignment Type" := Vendor."BET FN Retail Consignment Type";
+        // Key fields for Use Item Category = false scenario
+        TempPurchaseLine."Item Category Code" := ''; // No item category
+        TempPurchaseLine."BET FN Division" := BETFNDivision.Code;
+        TempPurchaseLine."BET FN Main Waregroup" := BETFNMainWaregroup.Code;
+        TempPurchaseLine."BET FN Sales Zone" := BETFNSalesZone.Code;
+        TempPurchaseLine."BET FN Purchase Type" := TempPurchaseLine."BET FN Purchase Type"::"Consigned Goods";
+
+        // [WHEN] Call codeunit and create item
+        BETFNCreateItemsFromOrder.CreateItemFromOrderLine(TempPurchaseLine);
+
+        // [THEN] Item must exist with correct field values
+        Item.Get(TempPurchaseLine."No.");
+        Item.TestField("Vendor No.", TempPurchaseLine."Buy-from Vendor No.");
+        Item.TestField(Description, TempPurchaseLine.Description);
+        // Verify the key fields for Use Item Category = false scenario
+        Item.TestField("Item Category Code", '');
+        Item.TestField("BET FN Division", TempPurchaseLine."BET FN Division");
+        Item.TestField("BET FN Main Waregroup", TempPurchaseLine."BET FN Main Waregroup");
+        Item.TestField("BET FN Sales Zone", TempPurchaseLine."BET FN Sales Zone");
+        Item.TestField("BET FN Purchase Type", TempPurchaseLine."BET FN Purchase Type");
+        // Verify other fields still work
+        Item.TestField("BET FN Season", TempPurchaseLine."BET FN Season");
+        Item.TestField("BET FN Brand", TempPurchaseLine."BET FN Brand");
+
+        BETFNSizeRunsAssigned.Reset();
+        BETFNSizeRunsAssigned.SetRange("Item No.", Item."No.");
+        Assert.RecordIsNotEmpty(BETFNSizeRunsAssigned);
+
+        BETFNColoursAssigned.Reset();
+        BETFNColoursAssigned.SetRange("Item No.", Item."No.");
+        BETFNColoursAssigned.SetRange("Colour Code", TempPurchaseLine."BET FN Colour");
+        Assert.RecordIsNotEmpty(BETFNColoursAssigned);
+
+        // teardown
+        BETFNHelpersSetup.EnableItemHierarchy();
+    end;
+
     #endregion [core-data-creation]
 
     local procedure Initialize()

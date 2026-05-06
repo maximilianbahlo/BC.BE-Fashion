@@ -548,12 +548,8 @@ codeunit 5079300 "BET FN Create Items From Order"
             else
                 if this.BETFNFashionSetup."Division used" then
                     TestFieldErrorAction(PurchaseLine, PurchaseLine.FieldNo("BET FN Division"));
-            TestFieldErrorAction(PurchaseLine, PurchaseLine.FieldNo("Gen. Prod. Posting Group"));
             TestFieldErrorAction(PurchaseLine, PurchaseLine.FieldNo("BET FN Ident Nos Type Enum"));
         end;
-
-        if not this.CalledFromEDI then
-            TestFieldErrorAction(PurchaseLine, PurchaseLine.FieldNo("Posting Group"));
 
         if this.BETFNFashionSetup."Brands used" then
             TestFieldErrorAction(PurchaseLine, PurchaseLine.FieldNo("BET FN Brand"));
@@ -614,8 +610,6 @@ codeunit 5079300 "BET FN Create Items From Order"
         // Statt: Item_GT."Inventory Posting Group" := PurchaseLine_PT."Posting Group";
         Item."BET FN Sales Zone" := PurchaseLine."BET FN Sales Zone";
         Item."BET FN Purchase Type" := PurchaseLine."BET FN Purchase Type";
-        Item."Gen. Prod. Posting Group" := PurchaseLine."Gen. Prod. Posting Group";
-        Item."VAT Prod. Posting Group" := PurchaseLine."VAT Prod. Posting Group";
         if (PurchaseLine."BET FN Ident Nos Type Enum" = PurchaseLine."BET FN Ident Nos Type Enum"::Default) and (PurchaseLine."No." = PurchaseLine."Item Category Code") then begin
             Item."Last Direct Cost" := 0;
             Item."Unit Cost" := 0;
