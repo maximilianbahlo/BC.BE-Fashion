@@ -537,10 +537,12 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                     QuantityToShip_L := QuantityToShip_L - WhseShpmtLineCorrQty_L;
 
                 if QuantityToShip_L <> 0 then begin
+                    OnBeforeFindWhseShipmentHeader(PickingProposalLine_LT, PickingProposalHeader_PT);
                     if not FindWhseShpmtHeader(WhseShpmtHeader_LT, SalesLine_LT, AllocationDocumentNo_L, FilterAllocationDocNo_P, PickingProposalLine_LT."Customer Block Reason Code") then begin
                         InsertWhseShpmtHeader(WhseShpmtHeader_LT, SalesLine_LT, CopyStr(PickingProposalHeader_PT."Whs. Shipments for User", 1, 20));
                         WhseShpmtHeader_LT."BET FN Allocation Document No" := PickingProposalLine_LT."Document No.";
                         WhseShpmtHeader_LT."BET FN Customer Block Rsn Code" := PickingProposalLine_LT."Customer Block Reason Code";
+                        OnBeforeModifyCreatedWhseShpmtHeader(WhseShpmtHeader_LT, PickingProposalHeader_PT, PickingProposalLine_LT);
                         WhseShpmtHeader_LT.Modify();
 
                         CreatedWhseShpmtHeader_PT.Init();
@@ -2816,6 +2818,16 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnCreateWhseShipmentsOnBeforeFindPickPropLines(var PickingProposalLine_LT: Record "BET FN Picking Proposal Line"; var PickingProposalHeader_PT: Record "BET FN Picking Proposal Header"; PickingProposalAggregation_PT: Record "BET FN Picking Proposal Agg")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFindWhseShipmentHeader(PickingProposalLine_LT: Record "BET FN Picking Proposal Line"; PickingProposalHeader_PT: Record "BET FN Picking Proposal Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifyCreatedWhseShpmtHeader(var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; PickingProposalHeader_PT: Record "BET FN Picking Proposal Header"; PickingProposalLine_LT: Record "BET FN Picking Proposal Line")
     begin
     end;
 }
