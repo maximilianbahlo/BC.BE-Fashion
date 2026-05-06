@@ -1058,6 +1058,7 @@ codeunit 5079203 "BET FN Advice Mgt"
             false
         );
 
+        OnAfterCreatePostedDocument(BETFNPostedAdviceHeader, AdviceHeader, Finish);
     end;
 
     /// <summary>
@@ -1632,6 +1633,11 @@ codeunit 5079203 "BET FN Advice Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnCreateAdviceHeaderOnBeforeFindAdvice(PostedWhseReceiptHeader: Record "Posted Whse. Receipt Header"; PostedWhseReceiptLine: Record "Posted Whse. Receipt Line"; var BETFNAdviceHeader: Record "BET FN Advice Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCreatePostedDocument(BETFNPostedAdviceHeader: Record "BET FN Posted Advice Header"; AdviceHeader: Record "BET FN Advice Header"; Finish: Boolean)
     begin
     end;
 }
