@@ -6,6 +6,7 @@ page 5407556 "BET FN Keep In Stock Qty FactB"
 {
     Caption = 'Keep In Stock Qty';
     PageType = ListPart;
+    DeleteAllowed = false;
     SourceTable = "BET FN Keep In Stock Qties";
     InsertAllowed = false;
     ModifyAllowed = false;
@@ -65,10 +66,27 @@ page 5407556 "BET FN Keep In Stock Qty FactB"
         area(Processing)
         {
 
+            action(CreateKeepInStockQty)
+            {
+                Caption = 'Create Keep in Stock Quantity';
+                ToolTip = 'Opens the Keep in Stock Quantity list to create new target stock quantities for the item.';
+                Image = Add;
+
+                trigger OnAction()
+                var
+                    BETFNKeepInStockQties: Record "BET FN Keep In Stock Qties";
+                    KeepInStockQtyLt: Page "BET FN Keep In Stock Qty Lt";
+                begin
+                    BETFNKeepInStockQties.CopyFilters(Rec);
+                    KeepInStockQtyLt.SetTableView(BETFNKeepInStockQties);
+                    KeepInStockQtyLt.RunModal();
+                    CurrPage.Update(false);
+                end;
+            }
             action(ShowItemsForLocation)
             {
                 Caption = 'Show items for location';
-                ToolTip = 'Show itens for location';
+                ToolTip = 'Show items for location';
                 Image = List;
                 RunObject = page "BET FN Keep In Stock Qty Lt";
 

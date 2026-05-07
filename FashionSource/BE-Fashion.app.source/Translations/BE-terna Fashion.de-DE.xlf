@@ -212957,6 +212957,24 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN It. Search GTIN FactBox - Control Variant Code - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="PageExtension 3899317133 - Action 12827421 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
+          <source>Create GTIN Numbers</source>
+          <target state="translated">GTIN Nummern errichten</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Card Ext - Action BET FN Create &amp;EAN Numbers - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3899317133 - Action 12827421 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
+          <source>Create GTIN Codes</source>
+          <target state="translated">GTIN Codes errichten</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Card Ext - Action BET FN Create &amp;EAN Numbers - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3899317133 - Action 12827421 - Method 1377591017 - NamedType 2390606510" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 3899317133">
+          <source>Create GTIN Codes now?</source>
+          <target state="translated">GTINs jetzt errichten?</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Card Ext - Action BET FN Create &amp;EAN Numbers - Method OnAction - NamedType CreateGTINCardQst</note>
+        </trans-unit>
         <trans-unit id="Page 4196646689 - Action 1114197682 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>GTIN List</source>
           <target state="translated">GTIN-Übersicht</target>
@@ -214644,14 +214662,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Picture Part - Control Picture - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2032218999 - Action 2081394104 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Edit External Documents for this item, e.g. set a new default picture.</source>
-          <target state="translated">Externe Dokumente editieren und z.B. ein neues Vorgabebild wählen.</target>
+          <source>Edit Item Pictures for this item, e.g. set a new default picture.</source>
+          <target state="translated">Artikelbilder bearbeiten und z.B. ein neues Vorgabebild wählen.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Picture Part - Action EditFashionDocuments - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2032218999 - Action 2081394104 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Edit External Documents</source>
-          <target state="translated">Externe Dokumente editieren</target>
+          <source>Edit Item Pictures</source>
+          <target state="translated">Artikelbilder bearbeiten</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Picture Part - Action EditFashionDocuments - Property Caption</note>
         </trans-unit>
@@ -214678,18 +214698,6 @@
           <target state="translated">Bilder für Zug. Farben anzeigen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Picture Part - Action OpenFashionDocumentsForColoursAssignedAction - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2032218999 - Action 4152498320 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Show all pictures for this item.</source>
-          <target state="translated">Alle Bilder für diesen Artikel anzeigen.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Picture Part - Action OpenFashionDocumentsForItemAction - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 2032218999 - Action 4152498320 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Show Item Pictures</source>
-          <target state="translated">Artikelbilder anzeigen</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Picture Part - Action OpenFashionDocumentsForItemAction - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2032218999 - Action 2821552751 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Show the previous picture.</source>
@@ -216293,6 +216301,30 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Search Vrnts FactB - Control UnitPriceLCY_Ctrl - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 3259167961 - Action 2355115399 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create Variants</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Search Vrnts FactB - Action BET FN Create &amp;Variants - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3259167961 - Action 2355115399 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create Variants</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Search Vrnts FactB - Action BET FN Create &amp;Variants - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3259167961 - Action 2189147344 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Open the overview of variants assigned to this item.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Search Vrnts FactB - Action BET FN Show Assigned Variants - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3259167961 - Action 2189147344 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Assigned Variants</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Search Vrnts FactB - Action BET FN Show Assigned Variants - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 818325340 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item View Matrix</source>
           <target state="translated">Artikelbeobachtung (In-Season)</target>
@@ -217025,8 +217057,20 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Keep In Stock Qty FactB - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 3448622851 - Action 2242151264 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Opens the Keep in Stock Quantity list to create new target stock quantities for the item.</source>
+          <target state="translated">Öffnet Sollbestandsliste zum Erstellen von Sollbeständen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Keep In Stock Qty FactB - Action CreateKeepInStockQty - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3448622851 - Action 2242151264 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create Keep in Stock Quantity</source>
+          <target state="translated">Erstelle Sollbestände</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Keep In Stock Qty FactB - Action CreateKeepInStockQty - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 3448622851 - Action 3892319725 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Show itens for location</source>
+          <source>Show items for location</source>
           <target state="translated">Zeigt die Artikel für den Lagerort</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Keep In Stock Qty FactB - Action ShowItemsForLocation - Property ToolTip</note>
@@ -226008,8 +226052,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Whse Receipts - View Whse. Rcpts. All - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 19938679 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Assigned Colours</source>
-          <target state="translated">Zugeordnete Farben</target>
+          <source>Colours</source>
+          <target state="needs-adaptation">Zugeordnete Farben</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Assgd Colrs FactB - Property Caption</note>
         </trans-unit>
@@ -230272,6 +230316,18 @@
           <target state="translated">Größenlauf</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Variants FactB - Control Used Sizes - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2004785774 - Action 2355115399 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create Variants</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Variants FactB - Action BET FN Create &amp;Variants - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2004785774 - Action 2355115399 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create Variants</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Variants FactB - Action BET FN Create &amp;Variants - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2903971084 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Multipicking Colours</source>
@@ -244258,6 +244314,18 @@
           <target state="translated">Gibt 'Kommentar' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Quality Check Ovv FactB - Control Tech. Status Comment - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2059003031 - Action 2584381049 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create a new Quality Check entry.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Quality Check Ovv FactB - Action New Quality Check - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2059003031 - Action 2584381049 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>New Quality Check</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Quality Check Ovv FactB - Action New Quality Check - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2059003031 - Action 2153707693 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Open Document</source>
@@ -280756,24 +280824,6 @@
           <target state="translated">Transaktion verarbeiten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN IC Inbox Transacs Ext - Action BET FN Process Transaction - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 3899317133 - Action 12827421 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
-          <source>Create GTIN Numbers</source>
-          <target state="translated">GTIN Nummern errichten</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Card Ext - Action BET FN Create &amp;EAN Numbers - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 3899317133 - Action 12827421 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
-          <source>Create GTIN Codes</source>
-          <target state="translated">GTIN Codes errichten</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Card Ext - Action BET FN Create &amp;EAN Numbers - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 3899317133 - Action 12827421 - Method 1377591017 - NamedType 2390606510" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 3899317133">
-          <source>Create GTIN Codes now?</source>
-          <target state="translated">GTINs jetzt errichten?</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Card Ext - Action BET FN Create &amp;EAN Numbers - Method OnAction - NamedType CreateGTINCardQst</note>
         </trans-unit>
         <trans-unit id="PageExtension 3899317133 - Action 3577975006 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
           <source>Create Lots</source>

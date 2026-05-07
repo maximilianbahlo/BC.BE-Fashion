@@ -234,6 +234,27 @@ codeunit 5079410 "BET FN Item Functions"
             end;
     end;
 
+    procedure OpenCreateVariants(ItemNo: Code[20])
+    var
+        Item: Record Item;
+        ItemVariant: Record "Item Variant";
+        BETFNCreateVariantsView: Page "BET FN Create Variants View";
+    begin
+        if (ItemNo = '') or not Item.Get(ItemNo) then
+            exit;
+
+        if Item."BET FN Ident Nos Type Enum" = Item."BET FN Ident Nos Type Enum"::Default then begin
+            ItemVariant.Reset();
+            ItemVariant.SetRange("Item No.", ItemNo);
+            ItemVariant.FilterGroup(2);
+            Page.RunModal(Page::"Item Variants", ItemVariant);
+        end else begin
+            Clear(BETFNCreateVariantsView);
+            BETFNCreateVariantsView.DefItem(ItemNo);
+            BETFNCreateVariantsView.RunModal();
+        end;
+    end;
+
     procedure CreateGTINs(Item: Record Item)
     var
         ItemReference: Record "Item Reference";

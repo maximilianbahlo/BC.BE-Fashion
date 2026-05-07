@@ -437,5 +437,23 @@ page 5232671 "BET FN Quality Check"
             }
         }
     }
+
+    trigger OnOpenPage()
+    begin
+        if NewItemNo = '' then
+            exit;
+
+        Rec.Init();
+        Rec.Validate("Item No.", NewItemNo);
+        Rec.Insert(true);
+    end;
+
+    var
+        NewItemNo: Code[20];
+
+    procedure InitializeNew(ItemNo: Code[20])
+    begin
+        NewItemNo := ItemNo;
+    end;
 }
 

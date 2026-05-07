@@ -45,15 +45,19 @@ page 5407554 "BET FN Col Assi Picture Part"
     {
         area(Processing)
         {
-            action(OpenFashionDocumentsForItemAction)
+            action(EditFashionDocuments)
             {
-                Caption = 'Show Item Pictures';
-                Image = Documents;
-                ToolTip = 'Show all pictures for this item.';
+                Image = Edit;
+                Caption = 'Edit Item Pictures';
+                ToolTip = 'Edit pictures/documents for the assigned colour';
 
                 trigger OnAction()
+                var
+                    BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
+                    RecordRef: RecordRef;
                 begin
-                    OpenFashionDocumentsForItem();
+                    RecordRef.GetTable(Rec);
+                    BETFNFashionDocumentMgt.EditDocuments(RecordRef);
                 end;
             }
             action(OpenFashionDocumentsForColoursAssignedAction)
@@ -67,20 +71,20 @@ page 5407554 "BET FN Col Assi Picture Part"
                     OpenFashionDocumentsForColoursAssigned();
                 end;
             }
-            action(EditFashionDocuments)
+
+            action(OpenFashionDocumentsForItemAction)
             {
-                Image = Edit;
-                Visible = false;
-                Caption = 'Edit External Documents';
-                ToolTip = 'Edit External Documents for this item, e.g. set a new default picture.';
+                Caption = 'Show Item Pictures';
+                Image = Documents;
+                ToolTip = 'Show all pictures for this item, e.g. all colours.';
+                Visible = false; // this action is obsoleted and will be removed in the future, because it is redundant to the drilldown on the NoOfPicturesText field and to keep the UI simple and consistent
+                ObsoleteState = Pending;
+                ObsoleteReason = '#48118. Pending removal - Refactored and no longer needed for consistent usability (30.0)';
+                ObsoleteTag = '28.0';
 
                 trigger OnAction()
-                var
-                    BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
-                    RecordRef: RecordRef;
                 begin
-                    RecordRef.GetTable(Rec);
-                    BETFNFashionDocumentMgt.EditDocuments(RecordRef);
+                    OpenFashionDocumentsForItem();
                 end;
             }
         }

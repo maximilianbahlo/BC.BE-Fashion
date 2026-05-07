@@ -1238,19 +1238,9 @@ page 5138689 "BET FN Model List"
 
                     trigger OnAction()
                     var
-                        ItemVariant: Record "Item Variant";
-                        BETFNCreateVariantsView: Page "BET FN Create Variants View";
+                        BETFNItemFunctions: Codeunit "BET FN Item Functions";
                     begin
-                        if Rec."BET FN Ident Nos Type Enum" = Rec."BET FN Ident Nos Type Enum"::Default then begin
-                            ItemVariant.Reset();
-                            ItemVariant.SetRange(ItemVariant."Item No.", Rec."No.");
-                            ItemVariant.FilterGroup(2);
-                            Page.RunModal(Page::"Item Variants", ItemVariant);
-                        end else begin
-                            Clear(BETFNCreateVariantsView);
-                            BETFNCreateVariantsView.DefItem(Rec."No.");
-                            BETFNCreateVariantsView.RunModal();
-                        end;
+                        BETFNItemFunctions.OpenCreateVariants(Rec."No.");
                     end;
                 }
                 action("Create &EAN Numbers")

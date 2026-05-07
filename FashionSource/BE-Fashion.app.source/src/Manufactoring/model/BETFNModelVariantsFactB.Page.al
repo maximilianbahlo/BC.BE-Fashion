@@ -40,6 +40,21 @@ page 5232577 "BET FN Model Variants FactB"
 
     actions
     {
+        area(Processing)
+        {
+            action("BET FN Create &Variants")
+            {
+                ApplicationArea = All;
+                Caption = 'Create Variants';
+                ToolTip = 'Create Variants';
+                Image = Add;
+
+                trigger OnAction()
+                begin
+                    ItemFunctions_GC.OpenCreateVariants(Rec."No.");
+                end;
+            }
+        }
     }
 
     var

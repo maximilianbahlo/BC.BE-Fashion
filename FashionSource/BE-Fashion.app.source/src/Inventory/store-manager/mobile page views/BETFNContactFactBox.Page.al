@@ -5,6 +5,7 @@ page 5594150 "BET FN Contact FactBox"
 {
     Caption = 'Contact Statistics';
     PageType = CardPart;
+    DeleteAllowed = false;
     SourceTable = Contact;
     UsageCategory = None;
     Extensible = true;

@@ -427,22 +427,35 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
 
                 trigger OnAction()
                 var
-                    ItemVariant: Record "Item Variant";
-                    BETFNCreateVariantsView: Page "BET FN Create Variants View";
+                    BETFNItemFunctions: Codeunit "BET FN Item Functions";
                 begin
-                    if Rec."BET FN Ident Nos Type Enum" = Rec."BET FN Ident Nos Type Enum"::Default then begin
-                        ItemVariant.Reset();
-                        ItemVariant.SetRange(ItemVariant."Item No.", Rec."No.");
-                        ItemVariant.FilterGroup(2);
-                        Page.RunModal(Page::"Item Variants", ItemVariant);
-                    end else begin
-                        Clear(BETFNCreateVariantsView);
-                        BETFNCreateVariantsView.DefItem(Rec."No.");
-                        BETFNCreateVariantsView.RunModal();
-                    end;
+                    BETFNItemFunctions.OpenCreateVariants(Rec."No.");
                 end;
             }
             action("BET FN Create &EAN Numbers")
+            {
+                ApplicationArea = All;
+                Caption = 'Create GTIN Codes';
+                ToolTip = 'Create GTIN Numbers';
+                Image = BarCode;
+                Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#48118 Pending removal - Should not be EAN Numbers action in name, replace with GTIN Numbers action (30.0)';
+                ObsoleteTag = '28.0';
+
+                trigger OnAction()
+                var
+                    BETFNItemFunctions: Codeunit "BET FN Item Functions";
+                    ConfirmManagement: Codeunit "Confirm Management";
+                    CreateGTINCardQst: Label 'Create GTIN Codes now?';
+                begin
+                    if not ConfirmManagement.GetResponse(CreateGTINCardQst, false) then
+                        exit;
+
+                    BETFNItemFunctions.CreateGTINs(Rec);
+                end;
+            }
+            action("BET FN Create &GTIN Numbers")
             {
                 ApplicationArea = All;
                 Caption = 'Create GTIN Codes';
@@ -1045,9 +1058,14 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
             actionref("BET FN Create &Variants_Promoted"; "BET FN Create &Variants")
             {
             }
+#pragma warning disable AL0432
             actionref("BET FN Create &EAN Numbers_Promoted"; "BET FN Create &EAN Numbers")
             {
+                Visible = false;
             }
+#pragma warning restore AL0432
+            actionref("BET FN Create &GTIN Numbers_Promoted"; "BET FN Create &GTIN Numbers")
+            { }
             actionref("BET FN Items b&y Colours And Sizes_Promoted"; "BET FN Items b&y Colours And Sizes")
             {
             }

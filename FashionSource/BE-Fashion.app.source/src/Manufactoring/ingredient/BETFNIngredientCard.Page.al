@@ -1191,19 +1191,9 @@ page 5138672 "BET FN Ingredient Card"
 
                     trigger OnAction()
                     var
-                        ItemVar_LT: Record "Item Variant";
-                        CreateVariantsView_LP: Page "BET FN Create Variants View";
+                        ItemFunctions_LC: Codeunit "BET FN Item Functions";
                     begin
-                        if Rec."BET FN Ident Nos Type Enum" = Rec."BET FN Ident Nos Type Enum"::Default then begin
-                            ItemVar_LT.Reset();
-                            ItemVar_LT.SetRange(ItemVar_LT."Item No.", Rec."No.");
-                            ItemVar_LT.FilterGroup(2);
-                            Page.RunModal(Page::"Item Variants", ItemVar_LT);
-                        end else begin
-                            Clear(CreateVariantsView_LP);
-                            CreateVariantsView_LP.DefItem(Rec."No.");
-                            CreateVariantsView_LP.RunModal();
-                        end;
+                        ItemFunctions_LC.OpenCreateVariants(Rec."No.");
                     end;
                 }
                 action(CopyItem)

@@ -5,9 +5,10 @@
 page 5232579 "BET FN Model Assgd Colrs FactB"
 {
 
-    Caption = 'Assigned Colours';
+    Caption = 'Colours';
     DataCaptionFields = "Item No.", "Colour Code";
     Editable = false;
+    DeleteAllowed = false;
     PageType = ListPart;
     SourceTable = "BET FN Colours Assigned";
     ApplicationArea = All;
@@ -68,7 +69,7 @@ page 5232579 "BET FN Model Assgd Colrs FactB"
             {
                 Caption = 'Assigned Colours';
                 ToolTip = 'Assigned Colours';
-                Image = List;
+                Image = EditList;
                 RunObject = page "BET FN Model Assigned Colours";
                 RunPageLink = "Item No." = field("Item No.");
             }
@@ -76,7 +77,7 @@ page 5232579 "BET FN Model Assgd Colrs FactB"
             {
                 Caption = 'Season Colours';
                 ToolTip = 'Season Colours';
-                Image = List;
+                Image = EditList;
                 RunObject = page "BET FN Season Colours";
                 RunPageLink = "Item No." = field("Item No."),
                                   "Colour Code" = field("Colour Code");

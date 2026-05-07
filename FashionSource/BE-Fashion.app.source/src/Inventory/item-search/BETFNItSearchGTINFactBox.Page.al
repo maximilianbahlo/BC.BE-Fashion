@@ -3,6 +3,10 @@
 
     Caption = 'GTIN';
     PageType = ListPart;
+    DeleteAllowed = false;
+    Editable = false;
+    InsertAllowed = false;
+    ModifyAllowed = false;
     SourceTable = "Item Reference";
     ApplicationArea = All;
     Extensible = true;
@@ -65,11 +69,35 @@
     {
         area(Processing)
         {
+            action("BET FN Create &GTIN Numbers")
+            {
+                ApplicationArea = All;
+                Caption = 'Create GTIN Codes';
+                ToolTip = 'Create GTIN Numbers';
+                Image = BarCode;
+
+                trigger OnAction()
+                var
+                    Item: Record Item;
+                    BETFNItemFunctions: Codeunit "BET FN Item Functions";
+                    ConfirmManagement: Codeunit "Confirm Management";
+                    CreateGTINCardQst: Label 'Create GTIN Codes now?';
+                    ItemNotFoundErr: Label 'Item %1 was not found.', Comment = '%1 = Item No.';
+                begin
+                    if not ConfirmManagement.GetResponse(CreateGTINCardQst, false) then
+                        exit;
+
+                    if not Item.Get(Rec."Item No.") then
+                        Error(ItemNotFoundErr, Rec."Item No.");
+
+                    BETFNItemFunctions.CreateGTINs(Item);
+                end;
+            }
             action("GTIN List")
             {
                 Caption = 'GTIN List';
                 ToolTip = 'GTIN List';
-                Image = List;
+                Image = EditList;
 
                 trigger OnAction()
                 var

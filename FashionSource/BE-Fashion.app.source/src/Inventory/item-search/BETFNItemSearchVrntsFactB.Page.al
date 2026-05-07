@@ -7,6 +7,7 @@ page 5407522 "BET FN Item Search Vrnts FactB"
 
     Caption = 'Item Variants';
     PageType = ListPart;
+    DeleteAllowed = false;
     SourceTable = "Item Variant";
     SourceTableView = sorting("Item No.", "BET FN Colour", "BET FN Size Run", "BET FN Sequence Size")
                       order(ascending);
@@ -102,6 +103,36 @@ page 5407522 "BET FN Item Search Vrnts FactB"
 
     actions
     {
+        area(Processing)
+        {
+            action("BET FN Create &Variants")
+            {
+                ApplicationArea = All;
+                Caption = 'Create Variants';
+                ToolTip = 'Create Variants';
+                Image = Add;
+
+                trigger OnAction()
+                var
+                    BETFNItemFunctions: Codeunit "BET FN Item Functions";
+                    ItemNo: Code[20];
+                begin
+                    ItemNo := GetCurrentItemNo();
+                    BETFNItemFunctions.OpenCreateVariants(ItemNo);
+                end;
+            }
+
+            action("BET FN Show Assigned Variants")
+            {
+                ApplicationArea = All;
+                Caption = 'Assigned Variants';
+                ToolTip = 'Open the overview of variants assigned to this item.';
+                Image = EditList;
+                RunObject = Page "Item Variants";
+                RunPageLink = "Item No." = field("Item No.");
+            }
+        }
+
     }
 
     trigger OnAfterGetRecord()
@@ -196,6 +227,17 @@ page 5407522 "BET FN Item Search Vrnts FactB"
     begin
         CalcAvailability_G := CalcAvail_P;
         AvailCtrlVisible_G := CalcAvail_P;
+    end;
+
+    local procedure GetCurrentItemNo(): Code[20]
+    begin
+        if Rec."Item No." <> '' then
+            exit(Rec."Item No.");
+
+        if Rec.GetFilter("Item No.") <> '' then
+            exit(Rec.GetRangeMin("Item No."));
+
+        exit('');
     end;
 
     /// <summary>
