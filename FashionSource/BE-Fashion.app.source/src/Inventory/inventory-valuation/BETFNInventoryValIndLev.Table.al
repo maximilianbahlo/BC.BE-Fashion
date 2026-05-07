@@ -98,8 +98,11 @@ table 5594084 "BET FN Inventory Val. Ind. Lev"
     end;
 
     trigger OnRename()
+    var
+        RenameNotAllowedErr: Label 'Not Allowed';
     begin
-        Error('Not Allowed');
+        Error(RenameNotAllowedErr);
     end;
+
 }
 

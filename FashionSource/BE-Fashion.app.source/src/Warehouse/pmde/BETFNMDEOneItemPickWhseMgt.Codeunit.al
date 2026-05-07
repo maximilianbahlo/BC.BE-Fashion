@@ -186,13 +186,14 @@ codeunit 5407677 "BET FN MDE One ItemPickWhseMgt"
     end;
 
     /// <summary>
-    /// Handle Picking Carriage Scan
+    /// Handle Picking Carriage Scan.
     /// </summary>
     /// <param name="TempBETFNMDEProcess">BET FN MDE Process Buffer</param>
     /// <param name="Value">Value</param>
     /// <param name="BETFNPickingCarriageHeader">BET FN Picking Carriage Header</param>
     /// <param name="WarehouseActivityHeader">Warehouse Activity Header</param>
-    /// <returns></returns>
+    /// <param name="ErrorText">Error text returned when the scan fails.</param>
+    /// <returns>True when the picking carriage scan succeeds.</returns>
     local procedure ScanPickingCarriage(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; Value: Text; var BETFNPickingCarriageHeader: Record "BET FN Picking Carriage Header"; var WarehouseActivityHeader: Record "Warehouse Activity Header"; var ErrorText: Text): Boolean
     begin
         if not BETFNMDEMultiPickWhseMgt.LookupPickingCarriage(BETFNPickingCarriageHeader, Value, 1) then begin

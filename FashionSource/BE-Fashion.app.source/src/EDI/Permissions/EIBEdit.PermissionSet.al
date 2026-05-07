@@ -4,7 +4,7 @@ permissionset 5079323 "EIB - Edit"
 {
     Assignable = false;
     Access = Internal;
-    Caption = 'BE-terna Fashion IN INVOIC, Edit';
+    Caption = 'FN IN INVOIC, Edit', MaxLength = 30;
     IncludedPermissionSets = "EIB - View";
     Permissions =
         tabledata "BET FN IN INVOIC Header" = Rimd,

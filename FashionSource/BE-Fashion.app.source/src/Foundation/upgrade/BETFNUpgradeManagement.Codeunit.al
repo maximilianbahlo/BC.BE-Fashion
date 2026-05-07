@@ -2107,6 +2107,7 @@
     var
         GLNParticipants: Record "BET FN GLN Participants";
         OldOptionValue: Integer;
+        UnexpectedOptionValueErr: Label 'Unexpected Option Value: %1', Comment = '%1';
     begin
         GLNParticipants.Reset();
         if not GLNParticipants.FindSet(true) then
@@ -2129,7 +2130,7 @@
                 4, 6, 7, 8:
                     GLNParticipants."SourceType" := Enum::"BET FN EDI Source Part. Type"::" ";
                 else
-                    Error('Unexpected Option Value: %1', OldOptionValue);
+                    Error(UnexpectedOptionValueErr, OldOptionValue);
             end;
 
             GLNParticipants.Modify();
@@ -2180,6 +2181,7 @@
         EDIPartner: Record "BET FN EDI Partner";
         OUTDESADVHeader: Record "BET FN OUT DESADV Header";
         OldOptionValue: Integer;
+        UnexpectedOptionValueErr: Label 'Unexpected Option Value: %1', Comment = '%1';
     begin
         EDIPartner.Reset();
         if not EDIPartner.FindSet(true) then
@@ -2196,7 +2198,7 @@
                 2, 3:
                     EDIPartner."SendPackageData" := Enum::"BET FN EDI Send Package Data"::Detail;
                 else
-                    Error('Unexpected Option Value: %1', OldOptionValue);
+                    Error(UnexpectedOptionValueErr, OldOptionValue);
             end;
 
             EDIPartner.Modify();
@@ -2217,7 +2219,7 @@
                 2, 3:
                     OUTDESADVHeader."SendPackageData" := Enum::"BET FN EDI Send Package Data"::Detail;
                 else
-                    Error('Unexpected Option Value: %1', OldOptionValue);
+                    Error(UnexpectedOptionValueErr, OldOptionValue);
             end;
 
             OUTDESADVHeader.Modify();
@@ -2328,6 +2330,7 @@
     var
         EDIExportSchedule: Record "BET FN Export Schedule";
         OldOptionValue: Integer;
+        UnexpectedOptionValueErr: Label 'Unexpected Option Value: %1', Comment = '%1';
     begin
         EDIExportSchedule.Reset();
         if not EDIExportSchedule.FindSet(true) then
@@ -2346,7 +2349,7 @@
                 3:
                     EDIExportSchedule.Interval := Enum::"BET FN EDI Interval"::Year;
                 else
-                    Error('Unexpected Option Value: %1', OldOptionValue);
+                    Error(UnexpectedOptionValueErr, OldOptionValue);
             end;
 
             EDIExportSchedule.Modify();
@@ -2419,6 +2422,7 @@
     var
         EDIPartnerOrderType: Record "BET FN EDI Partner Order Type";
         OldOptionValue: Integer;
+        UnexpectedOptionValueErr: Label 'Unexpected Option Value: %1', Comment = '%1';
 
     begin
 
@@ -2438,7 +2442,7 @@
                 2:
                     EDIPartnerOrderType."CreateOUTPRICAT" := Enum::"BET FN EDI OUT Processing Type"::"Whse. Shipment Post";
                 else
-                    Error('Unexpected Option Value: %1', OldOptionValue);
+                    Error(UnexpectedOptionValueErr, OldOptionValue);
             end;
 
             OldOptionValue := EDIPartnerOrderType."Create OUT ORDER";
@@ -2448,7 +2452,7 @@
                 1:
                     EDIPartnerOrderType."CreateOUTORDERS" := Enum::"BET FN EDI OUT Processing Type"::"Purchase Order Release";
                 else
-                    Error('Unexpected Option Value: %1', OldOptionValue);
+                    Error(UnexpectedOptionValueErr, OldOptionValue);
             end;
 
             EDIPartnerOrderType.Modify();
@@ -2472,6 +2476,7 @@
     var
         EDIPartner: Record "BET FN EDI Partner";
         OldOptionValue: Integer;
+        UnexpectedOptionValueErr: Label 'Unexpected Option Value: %1', Comment = '%1';
     begin
 
         EDIPartner.Reset();
@@ -2491,7 +2496,7 @@
                 3:
                     EDIPartner.MessageSenderType := Enum::"BET FN EDI Message Entity Type"::" ";
                 else
-                    Error('Unexpected Option Value: %1', OldOptionValue);
+                    Error(UnexpectedOptionValueErr, OldOptionValue);
             end;
 
             EDIPartner.Modify();
@@ -2514,7 +2519,7 @@
                 3, 4:
                     EDIPartner.MessageReceiverType := Enum::"BET FN EDI Message Entity Type"::" ";
                 else
-                    Error('Unexpected Option Value: %1', OldOptionValue);
+                    Error(UnexpectedOptionValueErr, OldOptionValue);
             end;
 
             EDIPartner.Modify();
@@ -3035,6 +3040,7 @@
         SalesHeader: Record "Sales Header";
         SalesHeaderArchive: Record "Sales Header Archive";
         OldOptionValue: Integer;
+        UnexpectedReturnTypeValueErr: Label 'Unexpected value %1 in BET FN Return Type field during upgrade from option to enum.', Comment = '%1';
     begin
 
         SalesHeader.Reset();
@@ -3050,7 +3056,7 @@
                 1:
                     SalesHeader."BET FN ReturnType" := Enum::"BET FN Return Type"::Complaint;
                 else
-                    Error('Unexpected value %1 in BET FN Return Type field during upgrade from option to enum.', OldOptionValue);
+                    Error(UnexpectedReturnTypeValueErr, OldOptionValue);
             end;
 
             SalesHeader.Modify();
@@ -3069,7 +3075,7 @@
                 1:
                     SalesHeaderArchive."BET FN ReturnType" := Enum::"BET FN Return Type"::Complaint;
                 else
-                    Error('Unexpected value %1 in BET FN Return Type field during upgrade from option to enum.', OldOptionValue);
+                    Error(UnexpectedReturnTypeValueErr, OldOptionValue);
             end;
 
             SalesHeaderArchive.Modify();

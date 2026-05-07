@@ -101,6 +101,7 @@ page 5407690 "BET FN MDE Warehouse Picks"
                     TempMDEProcess: Record "BET FN MDE Process" temporary;
                     MDEOneItemPickWhseMgt: Codeunit "BET FN MDE One ItemPickWhseMgt";
                     ErrorText: Text;
+                    ErrorInfo: ErrorInfo;
                 begin
                     if Rec."BET FN Picking Type" = Rec."BET FN Picking Type"::"One Item Order" then begin
                         if Rec."BET FN Picking Carriage No" <> '' then
@@ -108,7 +109,8 @@ page 5407690 "BET FN MDE Warehouse Picks"
                         if not MDEOneItemPickWhseMgt.InitMDEProcessFromOneItemPicking(TempMDEProcess, PickingCarriageHeader, Rec, ErrorText) then begin
                             CurrPage.BETADDSoundHandler.Play(Enum::"BET ADD AudioType"::Error);
                             Sleep(50);
-                            Error(ErrorText);
+                            ErrorInfo.Message(ErrorText);
+                            Error(ErrorInfo);
                         end;
                     end;
                     MDEPickWhseMgt_GC.OpenMDEWarehousePick(Rec."Location Code", CopyStr(UserId(), 1, 50), Rec."No.");

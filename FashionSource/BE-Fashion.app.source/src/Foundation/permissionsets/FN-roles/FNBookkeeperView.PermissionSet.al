@@ -9,7 +9,7 @@ permissionset 5138671 "FN Bookkeeper, View"
 {
     Assignable = true;
     Access = Public;
-    Caption = 'FN Bookkeeper, View';
+    Caption = 'FN Bookkeeper, View', MaxLength = 30;
     IncludedPermissionSets =
         "ACC - View",
         "Gen-EDI - View",

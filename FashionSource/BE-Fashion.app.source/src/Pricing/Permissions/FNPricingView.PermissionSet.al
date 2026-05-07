@@ -5,7 +5,7 @@ permissionset 5079230 "FN Pricing - View"
 {
     Assignable = true;
     Access = Public;
-    Caption = 'BE-terna Fashion Pricing, View';
+    Caption = 'FN Pricing, View', MaxLength = 30;
     IncludedPermissionSets =
         "PRM - View";
     Permissions =

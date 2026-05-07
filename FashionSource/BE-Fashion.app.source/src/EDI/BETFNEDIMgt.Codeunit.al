@@ -721,7 +721,7 @@ codeunit 5079459 "BET FN EDI Mgt"
     /// <summary>
     /// Downloads the specified export file.
     /// </summary>
-    /// <param name="FilePath">The path to the export file.</param>
+    /// <param name="FullFileName">The path to the export file.</param>
     procedure DownloadExportFile(FullFileName: Text[2048])
     var
         BETFNEDIStorage: Interface "BET FN EDI Storage";
@@ -732,7 +732,7 @@ codeunit 5079459 "BET FN EDI Mgt"
     /// <summary>
     /// Downloads the specified import file.
     /// </summary>
-    /// <param name="FullFileName">The path to the import file.</param>
+    /// <param name="ArchiveFileName">The path to the import file.</param>
     procedure DownloadImportFile(ArchiveFileName: Text[2048])
     var
         BETFNEDIStorage: Interface "BET FN EDI Storage";

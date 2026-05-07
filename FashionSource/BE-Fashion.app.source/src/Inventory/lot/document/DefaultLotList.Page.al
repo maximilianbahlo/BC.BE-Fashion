@@ -56,12 +56,12 @@ page 5407823 "Default Lot List"
                 field("Lot Quantity"; Rec."Lot Quantity")
                 {
                 }
-                field("Sizes"; DefaultLotHelper.GetSizeRangeForDefaultLotCode(Rec."No."))
+                field(Sizes; DefaultLotHelper.GetSizeRangeForDefaultLotCode(Rec."No."))
                 {
                     Caption = 'Sizes';
                     ToolTip = 'Specifies the size of the lot.';
                 }
-                field("Blocked"; Rec.Blocked)
+                field(Blocked; Rec.Blocked)
                 {
                 }
             }
@@ -102,8 +102,7 @@ page 5407823 "Default Lot List"
     /// <summary>
     /// Sets the selection filter to the provided record.
     /// </summary>
-    /// <param name="DefaultLotHeader"></param>
-    /// <returns></returns>
+    /// <param name="DefaultLotHeader">The record to set the selection filter for.</param>
     procedure SetSelection(var DefaultLotHeader: Record "Default Lot Header")
     begin
         CurrPage.SetSelectionFilter(DefaultLotHeader);

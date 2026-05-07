@@ -599,6 +599,7 @@ codeunit 5407731 "BET FN Component Providing Mgt"
     var
         CompProvidingDetailLine_LT: Record "BET FN Component Prov Dtl Ln";
         PurchaseHeader_LT: Record "Purchase Header";
+        PageManagement: Codeunit "Page Management";
     begin
 
         Clear(PurchaseHeader_LT);
@@ -621,7 +622,7 @@ codeunit 5407731 "BET FN Component Providing Mgt"
 
         PurchaseHeader_LT.MarkedOnly(true);
 
-        Page.RunModal(0, PurchaseHeader_LT);
+        Page.Run(PageManagement.GetDefaultLookupPageIDByVar(PurchaseHeader_LT), PurchaseHeader_LT);
     end;
 
     /// <summary>
@@ -908,6 +909,7 @@ codeunit 5407731 "BET FN Component Providing Mgt"
     var
         BETFNPurchaseComponentLine: Record "BET FN Purchase Component Line";
         TempBETFNPurchaseComponentLine: Record "BET FN Purchase Component Line" temporary;
+        PageManagement: Codeunit "Page Management";
     begin
         BETFNPurchaseComponentLine.Reset();
         BETFNPurchaseComponentLine.SetRange("Item No.", BETFNComponentProvidingLn."Item No.");
@@ -923,7 +925,7 @@ codeunit 5407731 "BET FN Component Providing Mgt"
             until BETFNPurchaseComponentLine.Next() = 0;
         TempBETFNPurchaseComponentLine.Reset();
         if not TempBETFNPurchaseComponentLine.IsEmpty() then
-            Page.Run(0, TempBETFNPurchaseComponentLine);
+            Page.Run(PageManagement.GetDefaultLookupPageIDByVar(TempBETFNPurchaseComponentLine), TempBETFNPurchaseComponentLine);
     end;
 
     internal procedure ProcessAdditionalQty(BETFNComponentProvidingLn: Record "BET FN Component Providing Ln")

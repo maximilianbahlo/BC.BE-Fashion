@@ -4,7 +4,7 @@ permissionset 5079242 "FN Consi - View"
 {
     Assignable = true;
     Access = Public;
-    Caption = 'BE-terna Fashion Cosignment, View';
+    Caption = 'FN Cosignment, View', MaxLength = 30;
     Permissions =
         tabledata "BET FN Cons. Cleanup Entry" = R,
         tabledata "BET FN Consignment Invoice Ent" = R,

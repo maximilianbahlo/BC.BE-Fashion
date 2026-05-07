@@ -4,7 +4,7 @@ permissionset 5138635 "OLAP - Edit"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'FN OLAP Tool, Edit';
+    Caption = 'FN OLAP Tool, Edit', MaxLength = 30;
     IncludedPermissionSets = "OLAP - View";
     Permissions =
         tabledata "BET FN BI Test Tool Parameter" = RIMD,

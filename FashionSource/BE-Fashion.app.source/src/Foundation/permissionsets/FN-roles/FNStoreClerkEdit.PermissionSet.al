@@ -7,7 +7,7 @@ permissionset 5138645 "FN Store Clerk, Edit"
 {
     Assignable = true;
     Access = Public;
-    Caption = 'FN Store Clerk, Edit';
+    Caption = 'FN Store Clerk, Edit', MaxLength = 30;
     IncludedPermissionSets =
         "FN Store Clerk, View",
         "IRE - Edit",

@@ -4,7 +4,7 @@ permissionset 5079442 "Grat - View"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'FN Gratification, View';
+    Caption = 'FN Gratification, View', MaxLength = 30;
     Permissions =
         tabledata "BET FN Fashion Setup" = R,
         tabledata "BET FN Gratification" = R,

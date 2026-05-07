@@ -4,7 +4,7 @@ permissionset 5079357 "InvStat - Edit"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'FN Inventory Statistics, Edit';
+    Caption = 'FN Inventory Statistics, Edit', MaxLength = 30;
     IncludedPermissionSets = "InvStat - View";
     Permissions =
         tabledata "BET FN Availability Matrix Ln" = RIMD,

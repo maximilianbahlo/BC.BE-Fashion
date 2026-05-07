@@ -343,8 +343,8 @@ codeunit 5232581 "Item Avail Mtx Function"
     /// <summary>
     /// Opens the documents for the selected availability entry.
     /// </summary>
-    /// <param name="BETFNAvailabilityEntry"></param>
-    /// <param name="Fieldno"></param>
+    /// <param name="AvailabilityEntry"></param>
+    /// <param name="FieldNo"></param>
     internal procedure AvailabilityEntryOnDrillDownQty(AvailabilityEntry: Record "Availability Entry"; FieldNo: Integer)
     var
         AvailabilityFacade: Codeunit "Availability Facade";

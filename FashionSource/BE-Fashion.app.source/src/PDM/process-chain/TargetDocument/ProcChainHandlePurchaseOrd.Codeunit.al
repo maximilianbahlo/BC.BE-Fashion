@@ -5,6 +5,7 @@ using Microsoft.Purchases.Document;
 using Microsoft.Purchases.Setup;
 using Microsoft.Sales.Document;
 using Microsoft.Sales.Setup;
+using Microsoft.Utilities;
 using System.Utilities;
 /// <summary>
 /// [PDM]
@@ -161,6 +162,9 @@ codeunit 5138688 "Proc Chain Handle Purchase Ord" implements "IProc Chain Handle
     var
         PurchaseHeader: Record "Purchase Header";
         SalesHeader: Record "Sales Header";
+        PageManagement: Codeunit "Page Management";
+        PurchaseOrder: Page "Purchase Order";
+        SalesOrder: Page "Sales Order";
     begin
         case ProcessChainLn."Target Type" of
             Database::"Sales Header":
@@ -169,10 +173,13 @@ codeunit 5138688 "Proc Chain Handle Purchase Ord" implements "IProc Chain Handle
                         exit;
 
                     case ProcessChainLn."Target Subtype" of
-                        1:    // Order
-                            Page.Run(Page::"Sales Order", SalesHeader);
+                        1:
+                            begin
+                                SalesOrder.SetRecord(SalesHeader);
+                                SalesOrder.Run();
+                            end;
                         else
-                            Page.Run(0, SalesHeader);
+                            PageManagement.PageRun(SalesHeader);
                     end;
 
                 end;
@@ -182,10 +189,13 @@ codeunit 5138688 "Proc Chain Handle Purchase Ord" implements "IProc Chain Handle
                         exit;
 
                     case ProcessChainLn."Target Subtype" of
-                        1:    // Order
-                            Page.Run(Page::"Purchase Order", PurchaseHeader);
+                        1:
+                            begin
+                                PurchaseOrder.SetRecord(PurchaseHeader);
+                                PurchaseOrder.Run();
+                            end;
                         else
-                            Page.Run(0, PurchaseHeader);
+                            PageManagement.PageRun(PurchaseHeader);
                     end;
                 end;
         end;

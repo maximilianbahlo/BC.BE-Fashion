@@ -4,7 +4,7 @@ permissionset 5079228 "Gen-Sales - Edit"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'FN General Sales, Edit';
+    Caption = 'FN General Sales, Edit', MaxLength = 30;
     IncludedPermissionSets = "Gen-Sales - View";
     Permissions =
         tabledata "BET FN Shipment Date" = RIMD,

@@ -4,7 +4,7 @@ permissionset 5079362 "MDA-Inv - Edit"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'FN Master Data Inventory, Edit';
+    Caption = 'FN Master Data Inventory, Edit', MaxLength = 30;
     IncludedPermissionSets = "MDA-Inv - View";
     Permissions =
         tabledata "BET FN Location Attr Category" = RIMD,

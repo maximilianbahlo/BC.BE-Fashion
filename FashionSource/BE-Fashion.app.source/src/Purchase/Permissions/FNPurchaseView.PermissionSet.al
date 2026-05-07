@@ -4,7 +4,7 @@ permissionset 5079272 "FN Purchase - View"
 {
     Assignable = true;
     Access = Public;
-    Caption = 'BE-terna Fashion Purchase, View';
+    Caption = 'FN Purchase, View', MaxLength = 30;
     IncludedPermissionSets =
         "Gen-Purch - View",
         "MDA-Purch - View",

@@ -4,7 +4,7 @@ permissionset 5079400 "IVA - View"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'FN Inventory Valuation, View';
+    Caption = 'FN Inventory Valuation, View', MaxLength = 30;
     Permissions =
         tabledata "BET FN Inventory Val. Header" = R,
         tabledata "BET FN Inventory Val. Line" = R,

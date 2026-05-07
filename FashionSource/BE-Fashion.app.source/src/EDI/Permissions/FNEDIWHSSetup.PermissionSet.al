@@ -4,7 +4,7 @@ permissionset 5138661 "FN EDI WHS, Setup"
 {
     Assignable = true;
     Access = Public;
-    Caption = 'BE-terna Fashion WHS-EDI, Setup';
+    Caption = 'FN WHS-EDI, Setup', MaxLength = 30;
     IncludedPermissionSets =
         "Gen-EDI - Setup",
         "EII - Setup",

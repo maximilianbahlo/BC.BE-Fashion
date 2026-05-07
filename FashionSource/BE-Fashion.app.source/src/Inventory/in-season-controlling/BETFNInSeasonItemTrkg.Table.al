@@ -151,8 +151,11 @@ table 5407605 "BET FN In Season Item Trkg"
     }
 
     trigger OnRename()
+    var
+        RenameNotAllowedErr: Label 'Umbenennen nicht erlaubt.';
     begin
-        Error('Umbenennen nicht erlaubt.');
+        Error(RenameNotAllowedErr);
     end;
+
 }
 

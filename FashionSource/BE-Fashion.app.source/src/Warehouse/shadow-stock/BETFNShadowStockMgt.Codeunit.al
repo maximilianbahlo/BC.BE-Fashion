@@ -353,6 +353,7 @@ codeunit 5079384 "BET FN Shadow Stock Mgt."
         TempReturnReceiptHeader: Record "Return Receipt Header" temporary;
         ValueEntry: Record "Value Entry";
         TempValueEntry: Record "Value Entry" temporary;
+        PageManagement: Codeunit "Page Management";
     begin
         if not ReturnReceiptHeader."BET FN Shadow Loc Customer" then
             exit;
@@ -384,7 +385,7 @@ codeunit 5079384 "BET FN Shadow Stock Mgt."
             until TempReturnReceiptHeader.Next() = 0;
 
         TempValueEntry.Reset();
-        Page.RunModal(0, TempValueEntry);
+        PageManagement.PageRunModal(TempValueEntry);
     end;
 
     #region Events

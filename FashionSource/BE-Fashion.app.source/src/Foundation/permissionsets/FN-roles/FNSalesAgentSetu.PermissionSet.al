@@ -8,7 +8,7 @@ permissionset 5138648 "FN Sales Agent, Setu"
 {
     Assignable = true;
     Access = Public;
-    Caption = 'FN Sales Agent, Setup';
+    Caption = 'FN Sales Agent, Setup', MaxLength = 30;
     IncludedPermissionSets =
         "FN Base",
         "Gen-Sales - Setup",

@@ -4,7 +4,7 @@ permissionset 5079407 "SDM - View"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'FN Style Description, View';
+    Caption = 'FN Style Description, View', MaxLength = 30;
     Permissions =
         tabledata "BET FN PDM Setup" = R,
         tabledata "BET FN Model Property" = R,

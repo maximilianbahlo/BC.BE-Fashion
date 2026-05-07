@@ -86,6 +86,14 @@ codeunit 5232575 "BET FN Purchase Pr Calc Funcs"
     /// <summary>
     /// Ermittlung des aktuellen Einkaufspreises für übergebene Parameter.
     /// </summary>
+    /// <param name="PurchaseLine">Purchase line that receives the calculated price.</param>
+    /// <param name="VendorCode">Vendor code used for the price lookup.</param>
+    /// <param name="ItemNo">Item number used for the price lookup.</param>
+    /// <param name="ItemVariant">Item variant used for the price lookup.</param>
+    /// <param name="CurrencyCode">Currency code used for the price lookup.</param>
+    /// <param name="PriceDate">Date used for the price lookup.</param>
+    /// <param name="UOMCode">Unit of measure code used for the price lookup.</param>
+    /// <param name="SeasonCode">Season code used for the price lookup.</param>
     local procedure GetPurchasePriceV16(var PurchaseLine: Record "Purchase Line"; VendorCode: Code[20]; ItemNo: Code[20]; ItemVariant: Record "Item Variant"; CurrencyCode: Code[10]; PriceDate: Date; UOMCode: Code[10]; SeasonCode: Code[10])
     var
         TempPurchaseHeader: Record "Purchase Header" temporary;
@@ -108,6 +116,7 @@ codeunit 5232575 "BET FN Purchase Pr Calc Funcs"
     /// Trigger price calculation on purchase line.
     /// </summary>
     /// <param name="PurchaseLine">target purchase line</param>
+    /// <param name="TempPurchaseHeader">temporary purchase header used for the price calculation</param>
     local procedure UpdateUnitCost(var PurchaseLine: Record "Purchase Line"; var TempPurchaseHeader: Record "Purchase Header" temporary)
     var
 
@@ -133,6 +142,12 @@ codeunit 5232575 "BET FN Purchase Pr Calc Funcs"
     /// <summary>
     /// Assigns all parameters to the corresponding purchase line fields.
     /// </summary>
+    /// <param name="PurchaseLine">Purchase line to initialize.</param>
+    /// <param name="VendorCode">Vendor code to assign.</param>
+    /// <param name="ItemNo">Item number to assign.</param>
+    /// <param name="ItemVariant">Item variant to assign.</param>
+    /// <param name="UOMCode">Unit of measure code to assign.</param>
+    /// <param name="SeasonCode">Season code to assign.</param>
     local procedure FillPurchaseLine(var PurchaseLine: Record "Purchase Line"; VendorCode: Code[20]; ItemNo: Code[20]; ItemVariant: Record "Item Variant"; UOMCode: Code[10]; SeasonCode: Code[10])
     begin
         // SKe 20.08.2021
@@ -155,6 +170,10 @@ codeunit 5232575 "BET FN Purchase Pr Calc Funcs"
     /// <summary>
     /// Assigns all parameters to the corresponding purchase header fields.
     /// </summary>
+    /// <param name="TempPurchaseHeader">Temporary purchase header to initialize.</param>
+    /// <param name="VendorCode">Vendor code to assign.</param>
+    /// <param name="CurrencyCode">Currency code to assign.</param>
+    /// <param name="PriceDate">Price date to assign.</param>
     local procedure FillPurchaseHeader(var TempPurchaseHeader: Record "Purchase Header" temporary; VendorCode: Code[20]; CurrencyCode: Code[10]; PriceDate: Date)
     begin
         // SKe 20.08.2021

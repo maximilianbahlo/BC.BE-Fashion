@@ -26,11 +26,14 @@ codeunit 5232532 "Avail Calculation Matrix Mgt"
         AvailabilityFacade: Codeunit "Availability Facade";
 
     /// <summary>
-    /// Calculate the availability of items in batch.
+    /// Calculates the availability of items in batch.
     /// </summary>
+    /// <param name="TempAvailabilityParameter"></param>
     /// <param name="AvailabilityEntry_Date"></param>
     /// <param name="AvailabilityEntry"></param>
     /// <param name="AvailabilityApplyEntry"></param>
+    /// <param name="Availability_Items"></param>
+    /// <param name="ItemVariant"></param>
     internal procedure GetAvailabilityForItems(var TempAvailabilityParameter: Record "Availability Parameter" temporary;
                                                var AvailabilityEntry_Date: Record "Availability Entry";
                                                var AvailabilityEntry: Record "Availability Entry";
@@ -384,7 +387,7 @@ codeunit 5232532 "Avail Calculation Matrix Mgt"
     /// <param name="ItemVariant"></param>
     /// <param name="Date"></param>
     /// <param name="LocationCode"></param>
-    /// <returns></returns>
+    /// <returns>Calculated availability for the requested item variant.</returns>
     internal procedure GetAvailabilityForVariant(var TempAvailabilityParameter: Record "Availability Parameter" temporary; ItemVariant: Record "Item Variant"; Date: Date; LocationCode: Code[10]): Decimal
     var
         SalesLine: Record "Sales Line";

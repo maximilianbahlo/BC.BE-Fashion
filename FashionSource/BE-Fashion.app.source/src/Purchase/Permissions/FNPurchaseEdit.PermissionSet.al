@@ -4,7 +4,7 @@ permissionset 5079273 "FN Purchase - Edit"
 {
     Assignable = true;
     Access = Public;
-    Caption = 'BE-terna Fashion Purchase, Edit';
+    Caption = 'FN Purchase, Edit', MaxLength = 30;
     IncludedPermissionSets =
         "FN Purchase - View",
         "Gen-Purch - Edit",

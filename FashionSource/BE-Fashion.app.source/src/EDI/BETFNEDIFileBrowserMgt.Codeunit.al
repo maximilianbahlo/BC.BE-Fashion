@@ -1,4 +1,5 @@
-﻿codeunit 5079285 "BET FN EDI File Browser Mgt"
+﻿#pragma warning disable LC0048
+codeunit 5079285 "BET FN EDI File Browser Mgt"
 {
     Access = Public;
     Permissions = tabledata "BET FN EDI Event Journal" = r,
@@ -254,3 +255,4 @@
     begin
     end;
 }
+#pragma warning restore LC0048

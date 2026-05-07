@@ -4,7 +4,7 @@ permissionset 5079423 "CurrPlan - View"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'FN Currency Plan, View';
+    Caption = 'FN Currency Plan, View', MaxLength = 30;
     Permissions =
         tabledata "BET FN Fashion Setup" = R,
         tabledata "BET FN Currency Plan Header" = R,

@@ -2,6 +2,7 @@
 /// [edi]
 /// Modules: 
 /// </summary>
+#pragma warning disable LC0048
 table 5407700 "BET FN EDI Partner"
 {
 
@@ -649,3 +650,4 @@ table 5407700 "BET FN EDI Partner"
     end;
 
 }
+#pragma warning restore LC0048

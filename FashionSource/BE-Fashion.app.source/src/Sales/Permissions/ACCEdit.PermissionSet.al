@@ -4,7 +4,7 @@ permissionset 5079458 "ACC - Edit"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'FN Agent Commission, Edit';
+    Caption = 'FN Agent Commission, Edit', MaxLength = 30;
     IncludedPermissionSets = "ACC - View";
     Permissions =
         tabledata "BET FN Commission Calcu Hdr" = IMD,

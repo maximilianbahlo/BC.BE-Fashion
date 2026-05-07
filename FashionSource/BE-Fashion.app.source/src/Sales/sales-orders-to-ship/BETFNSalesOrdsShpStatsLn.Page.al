@@ -225,11 +225,15 @@ page 5232548 "BET FN Sales Ords Shp Stats Ln"
                     trigger OnAction()
                     var
                         SalesHeader_LT: Record "Sales Header";
+                        SalesOrder: Page "Sales Order";
                     begin
                         SalesHeader_LT.Reset();
                         SalesHeader_LT.SetRange("Document Type", Rec."Document Type");
                         SalesHeader_LT.SetRange("No.", Rec."Document No.");
-                        Page.RunModal(Page::"Sales Order", SalesHeader_LT);
+                        if SalesHeader_LT.FindFirst() then begin
+                            SalesOrder.SetRecord(SalesHeader_LT);
+                            SalesOrder.RunModal();
+                        end;
                     end;
                 }
                 action(Details)

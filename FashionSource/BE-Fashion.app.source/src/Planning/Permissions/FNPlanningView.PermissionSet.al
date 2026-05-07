@@ -4,7 +4,7 @@ permissionset 5079269 "FN Planning - View"
 {
     Assignable = true;
     Access = Public;
-    Caption = 'BE-terna Fashion Planning, View';
+    Caption = 'FN Planning, View', MaxLength = 30;
     IncludedPermissionSets =
         "MDA-Plan - View",
         "Gen-Plan - View";

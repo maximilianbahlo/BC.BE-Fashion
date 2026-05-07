@@ -4,7 +4,7 @@ permissionset 5079336 "EIR - Edit"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'BE-terna Fashion IN ORDRSP, Edit';
+    Caption = 'FN IN ORDRSP, Edit', MaxLength = 30;
     IncludedPermissionSets = "EIR - View";
     Permissions =
         tabledata "BET FN IN ORDRSP Header" = Rimd,

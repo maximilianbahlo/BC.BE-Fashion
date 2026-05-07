@@ -5,7 +5,7 @@ permissionset 5079216 "MDA-Item - View"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'FN Master Data Item, View';
+    Caption = 'FN Master Data Item, View', MaxLength = 30;
     Permissions =
         tabledata "BET FN Brand" = R,
         tabledata "BET FN Brands Assigned" = R,

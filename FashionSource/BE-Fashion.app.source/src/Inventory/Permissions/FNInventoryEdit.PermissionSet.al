@@ -4,7 +4,7 @@ permissionset 5079261 "FN Inventory - Edit"
 {
     Assignable = true;
     Access = Public;
-    Caption = 'BE-terna Fashion Inventory, Edit';
+    Caption = 'FN Inventory, Edit', MaxLength = 30;
     IncludedPermissionSets =
         "FN Inventory - View",
         "ICO - Edit",

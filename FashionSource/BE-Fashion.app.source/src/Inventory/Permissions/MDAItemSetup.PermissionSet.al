@@ -5,7 +5,7 @@ permissionset 5079218 "MDA-Item - Setup"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'FN Master Data Item, Setup';
+    Caption = 'FN Master Data Item, Setup', MaxLength = 30;
     Permissions =
         tabledata "BET FN Brand" = RIMD,
         tabledata "BET FN Colour" = RIMD,

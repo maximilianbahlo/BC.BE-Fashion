@@ -4,7 +4,7 @@ permissionset 5079268 "FN PDM - Setup"
 {
     Assignable = true;
     Access = Public;
-    Caption = 'BE-terna Fashion PDM, Setup';
+    Caption = 'FN PDM, Setup', MaxLength = 30;
     IncludedPermissionSets =
         "Gen-PDM - Setup",
         "MDA-PDM - Setup",

@@ -4,7 +4,7 @@ permissionset 5079388 "IRE - View"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'FN Item Request, View';
+    Caption = 'FN Item Request, View', MaxLength = 30;
     Permissions =
         tabledata "BET FN Item Request Setup" = R,
         tabledata "BET FN Item Request Header" = R,

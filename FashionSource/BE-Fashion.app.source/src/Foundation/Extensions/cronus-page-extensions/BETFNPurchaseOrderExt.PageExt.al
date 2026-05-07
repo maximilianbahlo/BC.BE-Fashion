@@ -347,6 +347,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                 trigger OnAction()
                 var
                     PurchHeader: Record "Purchase Header";
+                    BETFNOTBStatistic: Page "BET FN OTB Statistic";
 
                 begin
                     // [licensing]
@@ -355,8 +356,10 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                     PurchHeader.Reset();
                     PurchHeader.SetRange("Document Type", Rec."Document Type");
                     PurchHeader.SetRange("No.", Rec."No.");
-                    if PurchHeader.FindFirst() then
-                        Page.RunModal(Page::"BET FN OTB Statistic", PurchHeader);
+                    if PurchHeader.FindFirst() then begin
+                        BETFNOTBStatistic.SetRecord(PurchHeader);
+                        BETFNOTBStatistic.RunModal();
+                    end;
                 end;
             }
             action("BET FN Extended Statistics")
@@ -707,11 +710,12 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                     trigger OnAction()
                     var
                         TempBETFNPurchaseComponentLine: Record "BET FN Purchase Component Line" temporary;
+                        PageManagement: Codeunit "Page Management";
                         BETFNPurchaseComponentMgt: Codeunit "BET FN Purchase Component Mgt";
                     begin
                         Clear(BETFNPurchaseComponentMgt);
                         BETFNPurchaseComponentMgt.CreateTempComponentSummary(TempBETFNPurchaseComponentLine, Rec);
-                        Page.RunModal(0, TempBETFNPurchaseComponentLine);
+                        PageManagement.PageRunModal(TempBETFNPurchaseComponentLine);
                     end;
                 }
 

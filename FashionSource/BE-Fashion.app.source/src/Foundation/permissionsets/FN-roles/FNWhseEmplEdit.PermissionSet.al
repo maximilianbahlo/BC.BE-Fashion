@@ -8,7 +8,7 @@ permissionset 5138650 "FN WhseEmpl, Edit"
 {
     Assignable = true;
     Access = Public;
-    Caption = 'FN Warehouse Employee, Edit';
+    Caption = 'FN Warehouse Employee, Edit', MaxLength = 30;
     IncludedPermissionSets =
         "FN WhseEmpl, View",
         "ScanCheck - Edit",

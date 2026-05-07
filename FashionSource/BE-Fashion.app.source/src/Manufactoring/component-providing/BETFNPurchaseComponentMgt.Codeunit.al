@@ -222,6 +222,7 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
     var
         BETFNComponentProvDtlLn: Record "BET FN Component Prov Dtl Ln";
         BETFNComponentProvidingHdr: Record "BET FN Component Providing Hdr";
+        PageManagement: Codeunit "Page Management";
     begin
 
         Clear(BETFNComponentProvidingHdr);
@@ -245,7 +246,7 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
 
         BETFNComponentProvidingHdr.MarkedOnly(true);
 
-        Page.RunModal(0, BETFNComponentProvidingHdr);
+        Page.Run(PageManagement.GetDefaultLookupPageIDByVar(BETFNComponentProvidingHdr), BETFNComponentProvidingHdr);
     end;
 
     /// <summary>
@@ -881,6 +882,7 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
     var
         TempPurchaseHeader: Record "Purchase Header" temporary;
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
+        PageManagement: Codeunit "Page Management";
         ProcessLbl: Label 'Updating Purchase Component Lines';
         PurchOrdersMsg: Label 'The following purchase orders could not be updated:';
     begin
@@ -903,7 +905,7 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
             if TempPurchaseHeader.Count() > 0 then begin
                 Message(PurchOrdersMsg);
                 Commit(); // persist the current changes before opening the page
-                Page.RunModal(0, TempPurchaseHeader);
+                Page.Run(PageManagement.GetDefaultLookupPageIDByVar(TempPurchaseHeader), TempPurchaseHeader);
             end;
         end;
     end;

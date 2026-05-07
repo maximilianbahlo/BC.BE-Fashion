@@ -4,7 +4,7 @@ permissionset 5079434 "MDA-Purch - Edit"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'FN Master Data Purchase, Edit';
+    Caption = 'FN Master Data Purchase, Edit', MaxLength = 30;
     IncludedPermissionSets = "MDA-Purch - View";
     Permissions =
         tabledata "BET FN Vendor Colour" = RIMD,

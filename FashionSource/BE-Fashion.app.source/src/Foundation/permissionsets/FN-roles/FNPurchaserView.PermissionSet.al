@@ -13,7 +13,7 @@ permissionset 5138637 "FN Purchaser, View"
 {
     Assignable = true;
     Access = Public;
-    Caption = 'FN Purchaser, View';
+    Caption = 'FN Purchaser, View', MaxLength = 30;
     IncludedPermissionSets =
         "FN Base",
         "FN Core - View",

@@ -2,6 +2,7 @@ namespace BeTerna.Fashion.Inventory.Lot;
 
 using BeTerna.Fashion.Inventory.Lot.Document;
 using Microsoft.Purchases.Document;
+using Microsoft.Utilities;
 
 codeunit 5232707 "Default Lot Select Purch Line" implements "I Default Lot Select"
 {
@@ -18,9 +19,10 @@ codeunit 5232707 "Default Lot Select Purch Line" implements "I Default Lot Selec
     procedure ShowDefaultLots(VariantRecord: Variant; var CollectedDefaultLotHeaders: Record "Default Lot Header")
     var
         TempDefaultLotHeader: Record "Default Lot Header" temporary;
+        PageManagement: Codeunit "Page Management";
     begin
         GetDefaultLots(VariantRecord, TempDefaultLotHeader);
-        Page.RunModal(0, TempDefaultLotHeader);
+        Page.Run(PageManagement.GetDefaultLookupPageIDByVar(TempDefaultLotHeader), TempDefaultLotHeader);
     end;
 
     /// <summary>

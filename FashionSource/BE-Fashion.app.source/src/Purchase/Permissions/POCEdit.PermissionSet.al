@@ -4,7 +4,7 @@ permissionset 5079430 "POC - Edit"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'FN Component Providing, Edit';
+    Caption = 'FN Component Providing, Edit', MaxLength = 30;
     IncludedPermissionSets = "POC - View";
     Permissions =
         tabledata "BET FN Component Providing Hdr" = RIMD,

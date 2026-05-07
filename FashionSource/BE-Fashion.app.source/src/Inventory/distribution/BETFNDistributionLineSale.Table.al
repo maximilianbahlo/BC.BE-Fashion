@@ -3700,6 +3700,7 @@ table 5079292 "BET FN Distribution Line Sale"
         FieldAmount_L: Decimal;
         RecAmount_L: Decimal;
         tmp1_L: Decimal;
+        RecordNotFoundErr: Label '%1 not found.', Comment = '%1';
         YouCanOnlyDistributeRemainingQtyErr: Label 'You can only distribute the remaining quantity.';
     begin
         DistribHeader_LT.Get("Distribution No.");
@@ -3786,9 +3787,9 @@ table 5079292 "BET FN Distribution Line Sale"
             Recref2_LTR.Close();
 
             if DistribLineRestQty_LT.IsEmpty() then
-                Error('%1 not found.', DistribLineActualQty_LT.TableCaption());
+                Error(RecordNotFoundErr, DistribLineActualQty_LT.TableCaption());
             if DistribLineActualQty_LT.IsEmpty() then
-                Error('%1 not found.', DistribLineActualQty_LT.TableCaption());
+                Error(RecordNotFoundErr, DistribLineActualQty_LT.TableCaption());
         end;
     end;
 

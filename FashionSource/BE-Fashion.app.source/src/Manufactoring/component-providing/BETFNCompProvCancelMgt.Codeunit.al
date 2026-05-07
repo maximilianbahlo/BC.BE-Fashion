@@ -14,9 +14,12 @@ codeunit 5407595 "BET FN Comp. Prov. Cancel Mgt."
     var
         TransferHeader: Record "Transfer Header";
         ErrorText: Text;
+        ErrorInfo: ErrorInfo;
     begin
-        if not CheckCancelComponentProviding(PurchaseHeader, ErrorText) then
-            Error(ErrorText);
+        if not CheckCancelComponentProviding(PurchaseHeader, ErrorText) then begin
+            ErrorInfo.Message(ErrorText);
+            Error(ErrorInfo);
+        end;
 
         // aus allen zur Bestellung gebuchten KBS-Umlagerungsausgängen wird ein neuer UA erstellt (gleich KBS "Storniert" setzen):
         if CreateTransferHeader(PurchaseHeader, TransferHeader) then

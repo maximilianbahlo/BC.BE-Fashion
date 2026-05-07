@@ -131,7 +131,9 @@ codeunit 5079296 "BET FN Release Item Request"
     /// <summary>
     /// Find a transfer-from location
     /// </summary>
-    /// <param name="BETFNItemRequestHeader"></param>
+    /// <param name="BETFNItemRequestHeader">Item request header for which a transfer-from location is determined.</param>
+    /// <param name="WithError">Specifies whether an error should be raised when no transfer-from location is found.</param>
+    /// <returns>True when a transfer-from location was found.</returns>
     local procedure CalcTransferFromLocations(var BETFNItemRequestHeader: Record "BET FN Item Request Header"; WithError: Boolean): Boolean
     var
         BETFNItemRequestLine: Record "BET FN Item Request Line";

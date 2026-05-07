@@ -7,7 +7,7 @@ permissionset 5138664 "FN Whse Mgr, Edit"
 {
     Assignable = true;
     Access = Public;
-    Caption = 'FN Warehouse Manager, Edit';
+    Caption = 'FN Warehouse Manager, Edit', MaxLength = 30;
     IncludedPermissionSets =
         "FN Whse Mgr, View",
         "FN WhseEmpl, Edit",

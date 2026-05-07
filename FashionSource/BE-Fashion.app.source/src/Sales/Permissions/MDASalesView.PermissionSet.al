@@ -4,7 +4,7 @@ permissionset 5079366 "MDA-Sales - View"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'FN Master Data Sales, View';
+    Caption = 'FN Master Data Sales, View', MaxLength = 30;
     Permissions =
         tabledata "BET FN Fashion Setup" = R,
         tabledata "BET FN Agent" = R,

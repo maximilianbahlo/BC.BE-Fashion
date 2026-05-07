@@ -4,7 +4,7 @@ permissionset 5079488 "LPT - Edit"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'FN Label Print, Edit';
+    Caption = 'FN Label Print, Edit', MaxLength = 30;
     IncludedPermissionSets = "LPT - View";
     Permissions =
         tabledata "BET FN Label Print Job Header" = RIMD,

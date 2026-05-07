@@ -2103,7 +2103,8 @@ codeunit 5079326 "BET FN Commission Mgt"
     /// <summary>
     /// CreateSalesCommissionLines.
     /// </summary>
-    /// <param name="SalesLine_PT">VAR Record "Sales Line".</param>
+    /// <param name="SalesLine">VAR Record "Sales Line".</param>
+    /// <param name="RunTrigger">Specifies whether triggers should be executed.</param>
     procedure CreateSalesCommissionLinesFromModify(var SalesLine: Record "Sales Line"; RunTrigger: Boolean)
     var
         DocumentCommissionLine: Record "BET FN Document Commission Ln";

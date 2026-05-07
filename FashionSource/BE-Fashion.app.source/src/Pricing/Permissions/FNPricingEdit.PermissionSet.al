@@ -5,7 +5,7 @@ permissionset 5079231 "FN Pricing - Edit"
 {
     Assignable = true;
     Access = Public;
-    Caption = 'BE-terna Fashion Pricing, Edit';
+    Caption = 'FN Pricing, Edit', MaxLength = 30;
     IncludedPermissionSets =
         "FN Pricing - View",
         "PRM - Edit";

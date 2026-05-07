@@ -4,7 +4,7 @@ permissionset 5079265 "FN Manufact - Setup"
 {
     Assignable = true;
     Access = Public;
-    Caption = 'BE-terna Fashion Manufacturing, Setup';
+    Caption = 'FN Manufacturing, Setup', MaxLength = 30;
     Permissions =
         tabledata "BET FN Fashion Setup" = RIMD;
 }

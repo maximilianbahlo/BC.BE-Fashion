@@ -8,7 +8,7 @@ permissionset 5138672 "FN Bookkeeper, Edit"
 {
     Assignable = true;
     Access = Public;
-    Caption = 'FN Bookkeeper, Edit';
+    Caption = 'FN Bookkeeper, Edit', MaxLength = 30;
     IncludedPermissionSets =
         "FN Bookkeeper, View",
         "ACC - Edit",

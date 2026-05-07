@@ -893,6 +893,7 @@ page 5079318 "BET FN Bundle List"
                         BETFNFashionSetup: Record "BET FN Fashion Setup";
                         BETFNProductPlanning: Record "BET FN Product Planning";
                         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+                        PageManagement: Codeunit "Page Management";
                         NoProductPlanDefinedErr: Label 'No Product Plan defined for Season %1.', Comment = '%1';
                     begin
                         BETFNFashionSetup.Get();
@@ -901,7 +902,7 @@ page 5079318 "BET FN Bundle List"
                         if not BETFNProductPlanning.PlanExistsForItem(Rec, BETFNProductPlanning) then
                             Error(NoProductPlanDefinedErr, BETFNFashionSetup."Current Purchase Season")
                         else
-                            Page.RunModal(0, BETFNProductPlanning);
+                            PageManagement.PageRunModal(BETFNProductPlanning);
                     end;
                 }
                 group("Documents Group")
@@ -1049,6 +1050,7 @@ page 5079318 "BET FN Bundle List"
     begin
         CurrPage.SetSelectionFilter(Item);
     end;
+
     procedure FashionGetSelectionFilter(var Item: Record Item)
     begin
         CurrPage.SetSelectionFilter(Item);

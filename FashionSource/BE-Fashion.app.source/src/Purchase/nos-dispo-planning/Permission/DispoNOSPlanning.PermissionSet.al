@@ -4,7 +4,7 @@ permissionset 5138670 "Dispo NOS Planning"
 {
     Assignable = true;
     Access = Public;
-    Caption = 'BE-terna Fashion Dispo NOS Planning';
+    Caption = 'FN Dispo NOS Planning', MaxLength = 30;
     Permissions = table "Dispo NOS Header" = x,
                   table "Dispo NOS Line" = x,
                   table "Dispo NOS Matrix" = x,

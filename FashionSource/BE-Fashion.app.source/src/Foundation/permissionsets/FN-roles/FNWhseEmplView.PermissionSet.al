@@ -13,7 +13,7 @@ permissionset 5138649 "FN WhseEmpl, View"
 {
     Assignable = true;
     Access = Public;
-    Caption = 'FN Warehouse Employee, View';
+    Caption = 'FN Warehouse Employee, View', MaxLength = 30;
     IncludedPermissionSets =
         "FN Base",
         "FN Core - View",

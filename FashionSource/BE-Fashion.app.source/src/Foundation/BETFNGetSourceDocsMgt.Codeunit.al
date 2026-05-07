@@ -33,6 +33,8 @@ codeunit 5232563 "BET FN Get Source Docs Mgt"
     /// </summary>
     /// <param name="WarehouseRequest">source warehouse request</param>
     /// <param name="WarehouseShipmentHeader">target warehouse shipment header</param>
+    /// <param name="WhseHeaderCreated">Indicates whether the warehouse shipment header was just created.</param>
+    /// <param name="OneHeaderCreated">Indicates whether exactly one warehouse header was created.</param>
     procedure FillFNFieldsForSalesLineOnShptHeader_FN(WarehouseRequest: Record "Warehouse Request"; var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; WhseHeaderCreated: Boolean; OneHeaderCreated: Boolean)
     var
     begin
@@ -65,10 +67,11 @@ codeunit 5232563 "BET FN Get Source Docs Mgt"
     /// <summary>
     /// Fill FN fields on warehouse receipt header with values from purchase line, if Whse Receipt Header was created
     /// </summary>
-    /// <param name="WarehouseRequest"></param>
-    /// <param name="WarehouseReceiptHeader"></param>
-    /// <param name="WhseHeaderCreated"></param>
-    /// <param name="OneHeaderCreated"></param>
+    /// <param name="PurchaseLine">Purchase line that provides the source document values.</param>
+    /// <param name="WarehouseRequest">Warehouse request related to the receipt creation.</param>
+    /// <param name="WarehouseReceiptHeader">Warehouse receipt header to update.</param>
+    /// <param name="WhseHeaderCreated">Indicates whether the warehouse receipt header was just created.</param>
+    /// <param name="OneHeaderCreated">Indicates whether exactly one warehouse header was created.</param>
     procedure FillFNFieldsForPurchaseLineOnRcptHeader_FN2(PurchaseLine: Record "Purchase Line"; WarehouseRequest: Record "Warehouse Request"; var WarehouseReceiptHeader: Record "Warehouse Receipt Header"; WhseHeaderCreated: Boolean; OneHeaderCreated: Boolean)
     begin
         if WhseHeaderCreated or OneHeaderCreated then
@@ -85,10 +88,10 @@ codeunit 5232563 "BET FN Get Source Docs Mgt"
     /// <summary>
     /// Fill FN fields on warehouse receipt header with values from transfer line.
     /// </summary>
-    /// <param name="WarehouseRequest"></param>
-    /// <param name="WarehouseReceiptHeader"></param>
-    /// <param name="WhseHeaderCreated"></param>
-    /// <param name="OneHeaderCreated"></param>
+    /// <param name="WarehouseRequest">Warehouse request that provides the transfer source values.</param>
+    /// <param name="WarehouseReceiptHeader">Warehouse receipt header to update.</param>
+    /// <param name="WhseHeaderCreated">Indicates whether the warehouse receipt header was just created.</param>
+    /// <param name="OneHeaderCreated">Indicates whether exactly one warehouse header was created.</param>
     procedure FillFNFieldsForTransferLineOnRcptHeader_FN2(WarehouseRequest: Record "Warehouse Request"; var WarehouseReceiptHeader: Record "Warehouse Receipt Header"; WhseHeaderCreated: Boolean; OneHeaderCreated: Boolean)
     begin
         if WhseHeaderCreated or OneHeaderCreated then
@@ -106,6 +109,8 @@ codeunit 5232563 "BET FN Get Source Docs Mgt"
     /// </summary>
     /// <param name="WarehouseRequest">source</param>
     /// <param name="WarehouseReceiptHeader">target</param>
+    /// <param name="WhseHeaderCreated">Indicates whether the warehouse receipt header was just created.</param>
+    /// <param name="OneHeaderCreated">Indicates whether exactly one warehouse header was created.</param>
     procedure FillFNFieldsForSalesLineOnRcptHeader_FN2(WarehouseRequest: Record "Warehouse Request"; var WarehouseReceiptHeader: Record "Warehouse Receipt Header"; WhseHeaderCreated: Boolean; OneHeaderCreated: Boolean)
     begin
         if WhseHeaderCreated or OneHeaderCreated then

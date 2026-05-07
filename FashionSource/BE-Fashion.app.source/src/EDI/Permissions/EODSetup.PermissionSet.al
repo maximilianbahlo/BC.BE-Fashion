@@ -4,6 +4,6 @@ permissionset 5079334 "EOD - Setup"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'BE-terna Fashion OUT DESADV, Setup';
+    Caption = 'FN OUT DESADV, Setup', MaxLength = 30;
     IncludedPermissionSets = "Gen-EDI - Setup";
 }

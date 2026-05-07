@@ -4,7 +4,7 @@ permissionset 5079371 "PRM - Edit"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'FN Price Management, Edit';
+    Caption = 'FN Price Management, Edit', MaxLength = 30;
     IncludedPermissionSets = "PRM - View";
     Permissions =
         tabledata "BET FN Posted Price Mgt Dtl Ln" = Rimd,

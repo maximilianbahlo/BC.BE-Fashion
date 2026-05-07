@@ -283,7 +283,7 @@ codeunit 5138677 "BET FN Whse Shpt Rlse Funcs"
     /// <summary>
     /// Checks and deletes existing Whse Pick Rqst.
     /// </summary>
-    /// <param name="WhseShipmentHeader"></param>
+    /// <param name="WarehouseShipmentHeader"></param>
     internal procedure CheckAndDeleteExistingWhsePickRqst(WarehouseShipmentHeader: Record "Warehouse Shipment Header")
     var
         WhsePickRequest: Record "Whse. Pick Request";

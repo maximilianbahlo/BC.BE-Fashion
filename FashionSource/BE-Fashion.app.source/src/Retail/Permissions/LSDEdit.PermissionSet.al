@@ -4,7 +4,7 @@ permissionset 5079392 "LSD - Edit"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'FN Store Distribution, Edit';
+    Caption = 'FN Store Distribution, Edit', MaxLength = 30;
     IncludedPermissionSets = "LSD - View";
     Permissions =
         tabledata "BET FN Distribution Entry" = Rimd,

@@ -4,7 +4,7 @@ permissionset 5079245 "FN CRM - View"
 {
     Assignable = true;
     Access = Public;
-    Caption = 'BE-terna Fashion CRM, View';
+    Caption = 'FN CRM, View', MaxLength = 30;
     IncludedPermissionSets =
         "MAI - View",
         "RAC - View";

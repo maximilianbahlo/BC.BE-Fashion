@@ -2,6 +2,7 @@
 /// Drag n drop factbox implementation for edi file browser.
 /// Modules: [edi]
 /// </summary>
+#pragma warning disable LC0048
 codeunit 5079259 "BET FN EDI DragDrop Management" implements "BET ADD DragDrop"
 {
     Access = Internal;
@@ -123,3 +124,4 @@ codeunit 5079259 "BET FN EDI DragDrop Management" implements "BET ADD DragDrop"
         exit(Authorization);
     end;
 }
+#pragma warning restore LC0048

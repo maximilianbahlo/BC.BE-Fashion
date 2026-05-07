@@ -69,6 +69,7 @@ codeunit 5079319 "BET FN C5760WhsePostRc Man EH"
     /// <summary>
     /// Fashion Prüfungen vor Buchung.
     /// </summary>
+    /// <param name="WarehouseReceiptHeader">Warehouse receipt header to validate before posting.</param>
     local procedure FashionChecks(var WarehouseReceiptHeader: Record "Warehouse Receipt Header")
     var
         BETFNLabelPrintJobMgt: Codeunit "BET FN Label Print Job Mgt";
@@ -118,6 +119,7 @@ codeunit 5079319 "BET FN C5760WhsePostRc Man EH"
     /// <summary>
     /// Fashion Funktionen nach Buchung
     /// </summary>
+    /// <param name="WarehouseReceiptHeader">Warehouse receipt header to process after posting.</param>
     local procedure ProcessAfterPosting(var WarehouseReceiptHeader: Record "Warehouse Receipt Header")
     var
         PostedWhseRcptHeader: Record "Posted Whse. Receipt Header";

@@ -1,6 +1,6 @@
 permissionset 5079202 "BET FN S. Portal"
 {
-    Caption = 'Supplier Portal';
+    Caption = 'Supplier Portal', MaxLength = 30;
     IncludedPermissionSets = LOGIN, "Permissions & Licenses - Read", "License Mgt. User";
     ExcludedPermissionSets = "BET FN S. Portal Ex.";
     Assignable = true;

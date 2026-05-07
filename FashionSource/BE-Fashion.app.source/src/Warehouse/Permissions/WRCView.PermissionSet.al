@@ -4,7 +4,7 @@ permissionset 5079493 "WRC - View"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'FN Deficiency, View';
+    Caption = 'FN Deficiency, View', MaxLength = 30;
     Permissions =
         tabledata "BET FN Fashion Setup" = R,
         tabledata "BET FN Deficiency Header" = R,

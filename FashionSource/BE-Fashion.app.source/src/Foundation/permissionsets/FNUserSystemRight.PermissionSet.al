@@ -4,7 +4,7 @@ permissionset 5138654 "FN User System Right"
 {
     Assignable = true;
     Access = Public;
-    Caption = 'FN User System Rights';
+    Caption = 'FN User System Rights', MaxLength = 30;
     Permissions =
         system "Edit, Find" = X,
         system "Edit, Replace" = X,

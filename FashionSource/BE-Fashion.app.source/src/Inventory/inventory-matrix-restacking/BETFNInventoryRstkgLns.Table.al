@@ -193,7 +193,8 @@ table 5407803 "BET FN Inventory Rstkg Lns"
     end;
 
     procedure SendOrderPerMail(recPar: Record Location)
-    // var
+    var
+        ToBeClarifiedErr: Label 'Neu lösen';
     //     MailCULoc: Codeunit Mail;
     //     Usersetup_lt: Record "User Setup";
     //     InventoryRestackingLines: Record "Inventory Restacking Lines";
@@ -211,7 +212,7 @@ table 5407803 "BET FN Inventory Rstkg Lns"
     //     PurchaserLoc: Record "Salesperson/Purchaser";
     //     Text70005: Label 'Bitte warten...\Email wird gesendet...';
     begin
-        Error('Neu lösen');
+        Error(ToBeClarifiedErr);
         /*
         Window_L.Open(Text70005);
         recPar.TestField("E-Mail");
@@ -270,5 +271,6 @@ table 5407803 "BET FN Inventory Rstkg Lns"
         */
 
     end;
+
 }
 

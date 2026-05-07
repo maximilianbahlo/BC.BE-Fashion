@@ -4,7 +4,7 @@ permissionset 5079418 "MDA-Plan - View"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'FN Master Data Planning, View';
+    Caption = 'FN Master Data Planning, View', MaxLength = 30;
     Permissions =
         tabledata "BET FN Planning Setup" = R,
         tabledata "BET FN Planning Level" = R,

@@ -4,7 +4,7 @@ permissionset 5079461 "PPP - Edit"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'FN Picking Proposal, Edit';
+    Caption = 'FN Picking Proposal, Edit', MaxLength = 30;
     IncludedPermissionSets = "PPP - View";
     Permissions =
         tabledata "BET FN Picking Proposal Header" = RIMD,

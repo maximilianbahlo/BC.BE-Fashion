@@ -225,6 +225,7 @@ codeunit 5079222 "BET FN Copy Item Mgt"
     /// <summary>
     /// Copy fashion documents for assigned colour.
     /// </summary>
+    /// <param name="CopyItemBuffer">buffer table from page copy item</param>
     /// <param name="BETFNColoursAssigned">source record</param>
     /// <param name="BETFNColoursAssigned2">target record</param>
     local procedure CopyFashionDocumentsForColourAssigned(CopyItemBuffer: Record "Copy Item Buffer"; BETFNColoursAssigned: Record "BET FN Colours Assigned"; BETFNColoursAssigned2: Record "BET FN Colours Assigned")
@@ -242,7 +243,6 @@ codeunit 5079222 "BET FN Copy Item Mgt"
     /// <summary>
     /// Copy the assigned size runs to the target item.
     /// </summary>
-    /// <param name="CopyItemBuffer">buffer table from page copy item</param>
     /// <param name="FromItemNo">source item</param>
     /// <param name="ToItemNo">target item</param>
     local procedure CopySizeRunsAssigned(FromItemNo: Code[20]; ToItemNo: Code[20])
@@ -264,9 +264,9 @@ codeunit 5079222 "BET FN Copy Item Mgt"
     /// <summary>
     /// Copy Washing Labels from source item to target item.
     /// </summary>
-    /// <param name="CopyItemBuffer_PT">Buffer table from page copy item.</param>
-    /// <param name="SourceItem_PT">Source item</param>
-    /// <param name="TargetItem_PT">Target item</param>
+    /// <param name="CopyItemBuffer">Buffer table from page copy item.</param>
+    /// <param name="SourceItem">Source item</param>
+    /// <param name="TargetItem">Target item</param>
     procedure CopyWashingLabels(CopyItemBuffer: Record "Copy Item Buffer"; SourceItem: Record Item; var TargetItem: Record Item)
     var
         BETFNWashingLabelsAssignedSource: Record "BET FN Washing Labels Assigned";

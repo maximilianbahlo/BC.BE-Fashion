@@ -41,6 +41,10 @@ codeunit 5079343 "BET FN Multi-Channel Mgt."
     /// Get posted Whse. Shipment lines to reverse for a Sales Return Order.
     /// </summary>
     /// <param name="SalesHeader">VAR Record "Sales Header".</param>
+    /// <param name="PostedWhseShipmentNo">Posted warehouse shipment number to reverse from.</param>
+    /// <param name="EANCode">EAN code used to limit the lines to reverse.</param>
+    /// <param name="ShowRevLinesOnly">Specifies whether only reversible lines should be shown.</param>
+    /// <returns>True when shipment lines to reverse were found.</returns>
     procedure GetSalesShipmentLinesToReverse(var SalesHeader: Record "Sales Header"; PostedWhseShipmentNo: Code[20]; EANCode: Code[20]; ShowRevLinesOnly: Boolean): Boolean
     var
         SalesShipmentLine: Record "Sales Shipment Line";
@@ -105,6 +109,7 @@ codeunit 5079343 "BET FN Multi-Channel Mgt."
     /// Modify a Sales Return Order for store returns after having gotten the posted document lines to reverse.
     /// </summary>
     /// <param name="SalesHeader">VAR Record "Sales Header".</param>
+    /// <param name="ReturnReasonCode">Return reason code to assign to the generated return lines.</param>
     procedure ModifyStoreReturnAfterGettingLinesToReverse(var SalesHeader: Record "Sales Header"; ReturnReasonCode: Code[10])
     var
         PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header";
@@ -307,7 +312,7 @@ codeunit 5079343 "BET FN Multi-Channel Mgt."
     /// Sends an e-mail to a customer to inform them about the status of any existing Item Requests.
     /// </summary>
     /// <param name="SalesHeader">Sales Header for which to send the e-mail.</param>
-    /// <param name="ManualCall">Determines if the Item Request includes cancelled or unavailable lines. This parameter is not relevant for manual calls of the function.</param>
+    /// <param name="FailedRequest">Determines if the Item Request includes cancelled or unavailable lines. This parameter is not relevant for manual calls of the function.</param>
     /// <param name="ManualCall">Determines if the function is called manually, which triggers additional checks and the immediate sending of the e-mail.</param>
     procedure SendMailItemRequest(SalesHeader: Record "Sales Header"; FailedRequest: Boolean; ManualCall: Boolean)
     var
@@ -388,7 +393,7 @@ codeunit 5079343 "BET FN Multi-Channel Mgt."
     /// <summary>
     /// Get the customer no. and the e-mail address for a posted warehouse shipment header.
     /// </summary>
-    /// <param name="BETFNPackageHeaderArchive">Record "Posted Whse. Shipment Header".</param>
+    /// <param name="PostedWhseShipmentHeader">Record "Posted Whse. Shipment Header".</param>
     /// <param name="CustomerNo">VAR Code[20].</param>
     /// <param name="SendToAddress">VAR Text.</param>
     procedure GetCustomerAndSendToAddress(PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header"; var CustomerNo: Code[20]; var SendToAddress: Text)

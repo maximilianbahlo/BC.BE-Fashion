@@ -4,7 +4,7 @@ permissionset 5079448 "SOP - View"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'FN Sales Order, View';
+    Caption = 'FN Sales Order, View', MaxLength = 30;
     Permissions =
         tabledata "BET FN Fashion Setup" = R,
         tabledata "BET FN Combine Documents Plan." = R,

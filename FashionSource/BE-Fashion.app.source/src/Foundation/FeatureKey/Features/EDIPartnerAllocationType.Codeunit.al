@@ -71,6 +71,7 @@ codeunit 5407570 "EDI Partner Allocation Type" implements "I Register Feature Ke
 #pragma warning disable AL0432
         FeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
 #pragma warning restore AL0432
+        UnexpectedOptionValueErr: Label 'Unexpected Option Value: %1', Comment = '%1';
         OldOptionValue: Integer;
         IsHandled: Boolean;
     begin
@@ -108,7 +109,7 @@ codeunit 5407570 "EDI Partner Allocation Type" implements "I Register Feature Ke
                 5:
                     BETFNEDIPtnrItemHrchyConvNew."Allocation Type" := Enum::"BET FN EDI Allocation Type"::"Item";
                 else
-                    Error('Unexpected Option Value: %1', OldOptionValue);
+                    Error(UnexpectedOptionValueErr, OldOptionValue);
             end;
 
             BETFNEDIPtnrItemHrchyConvNew.Insert();
@@ -140,7 +141,7 @@ codeunit 5407570 "EDI Partner Allocation Type" implements "I Register Feature Ke
                 5:
                     BETFNEDIPtnrProdGrConvNew."Allocation Type" := Enum::"BET FN EDI Allocation Type"::"Item";
                 else
-                    Error('Unexpected Option Value: %1', OldOptionValue);
+                    Error(UnexpectedOptionValueErr, OldOptionValue);
             end;
 
             BETFNEDIPtnrProdGrConvNew.Insert();

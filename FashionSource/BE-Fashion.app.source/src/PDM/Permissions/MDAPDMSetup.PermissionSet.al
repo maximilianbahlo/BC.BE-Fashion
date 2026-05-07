@@ -5,7 +5,7 @@ permissionset 5079416 "MDA-PDM - Setup"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'FN Master Data PDM, Setup';
+    Caption = 'FN Master Data PDM, Setup', MaxLength = 30;
     IncludedPermissionSets = "Process Chain Setup";
 
     Permissions =

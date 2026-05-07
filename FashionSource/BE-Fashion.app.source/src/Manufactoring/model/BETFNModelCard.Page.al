@@ -1738,6 +1738,7 @@ page 5138671 "BET FN Model Card"
                     var
                         BETFNFashionSetup: Record "BET FN Fashion Setup";
                         BETFNProductPlanning: Record "BET FN Product Planning";
+                        PageManagement: Codeunit "Page Management";
                         NoProductPlanDefinedErr: Label 'No Product Plan defined for Season %1.', Comment = '%1';
                     begin
                         BETFNFashionSetup.Get();
@@ -1745,7 +1746,7 @@ page 5138671 "BET FN Model Card"
                         if not BETFNProductPlanning.PlanExistsForItem(Rec, BETFNProductPlanning) then
                             Error(NoProductPlanDefinedErr, BETFNFashionSetup."Current Purchase Season")
                         else
-                            Page.RunModal(0, BETFNProductPlanning);
+                            Page.Run(PageManagement.GetDefaultLookupPageIDByVar(BETFNProductPlanning), BETFNProductPlanning);
                     end;
                 }
                 group("Documents Group")

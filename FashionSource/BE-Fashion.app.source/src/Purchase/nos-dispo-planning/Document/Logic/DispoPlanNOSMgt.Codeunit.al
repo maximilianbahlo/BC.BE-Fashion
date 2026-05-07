@@ -38,6 +38,7 @@ codeunit 5407622 "Dispo Plan NOS Mgt"
     /// <summary>
     /// Refreshes a single Dispo NOS document by recreating lines while preserving manual values.
     /// </summary>
+    /// <param name="DispoNOSHeader">Dispo NOS header to refresh.</param>
     internal procedure RefreshDocument(var DispoNOSHeader: Record "Dispo NOS Header")
     var
         TempSavedValues: Record "Dispo NOS Line" temporary;

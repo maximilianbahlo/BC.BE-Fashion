@@ -31,6 +31,7 @@ codeunit 5079435 "BET FN Item Jnl Chk Ln Funcs"
         TableID: array[10] of Integer;
         DimCausedErr: Label 'A dimension used in item journal line %1, %2, %3 has caused an error. %4.', Comment = '%1 = Journal Template Name; %2 = Journal Batch Name; %3 = Line No.; %4';
         DimCombBlockedErr: Label 'The combination of dimensions used in item journal line %1, %2, %3 is blocked. %4.', Comment = '%1 = Journal Template Name; %2 = Journal Batch Name; %3 = Line No.; %4';
+        DimMgtErr: ErrorInfo;
     begin
         IsHandled_P := true;
 
@@ -53,13 +54,15 @@ codeunit 5079435 "BET FN Item Jnl Chk Ln Funcs"
             if not DimMgt.CheckDimValuePosting(TableID, No, ItemJnlLine."Dimension Set ID") then begin
                 if ItemJnlLine."Line No." <> 0 then
                     Error(DimCausedErr, ItemJnlLine."Journal Template Name", ItemJnlLine."Journal Batch Name", ItemJnlLine."Line No.", DimMgt.GetDimValuePostingErr());
-                Error(DimMgt.GetDimValuePostingErr());
+                DimMgtErr.Message := DimMgt.GetDimValuePostingErr();
+                Error(DimMgtErr);
             end;
             if (ItemJnlLine."Entry Type" = ItemJnlLine."Entry Type"::Transfer) and (ItemJnlLine."Value Entry Type" <> ItemJnlLine."Value Entry Type"::Revaluation) then begin
                 if not DimMgt.CheckDimIDComb(ItemJnlLine."New Dimension Set ID") then begin
                     if ItemJnlLine."Line No." <> 0 then
                         Error(DimCausedErr, ItemJnlLine."Journal Template Name", ItemJnlLine."Journal Batch Name", ItemJnlLine."Line No.", DimMgt.GetDimValuePostingErr());
-                    Error(DimMgt.GetDimValuePostingErr());
+                    DimMgtErr.Message := DimMgt.GetDimValuePostingErr();
+                    Error(DimMgtErr);
                 end;
                 Clear(TableID);
                 Clear(No);
@@ -74,7 +77,8 @@ codeunit 5079435 "BET FN Item Jnl Chk Ln Funcs"
                 if not DimMgt.CheckDimValuePosting(TableID, No, ItemJnlLine."New Dimension Set ID") then begin
                     if ItemJnlLine."Line No." <> 0 then
                         Error(DimCausedErr, ItemJnlLine."Journal Template Name", ItemJnlLine."Journal Batch Name", ItemJnlLine."Line No.", DimMgt.GetDimValuePostingErr());
-                    Error(DimMgt.GetDimValuePostingErr());
+                    DimMgtErr.Message := DimMgt.GetDimValuePostingErr();
+                    Error(DimMgtErr);
                 end;
             end;
         end;

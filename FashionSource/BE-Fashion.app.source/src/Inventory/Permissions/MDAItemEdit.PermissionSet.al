@@ -5,7 +5,7 @@ permissionset 5079217 "MDA-Item - Edit"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'FN Master Data Item, Edit';
+    Caption = 'FN Master Data Item, Edit', MaxLength = 30;
     IncludedPermissionSets = "MDA-Item - View";
     Permissions =
         tabledata "BET FN Brands Assigned" = RIMD,

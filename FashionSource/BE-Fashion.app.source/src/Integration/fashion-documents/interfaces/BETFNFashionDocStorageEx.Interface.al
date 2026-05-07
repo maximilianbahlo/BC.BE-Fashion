@@ -46,11 +46,12 @@ interface "BET FN Fashion Doc Storage Ex"
     /// Deletes a file.
     /// </summary>
     /// <param name="BETFNFashionDocument">The source record.</param>
+    /// <param name="ThrowError">Specifies whether an error should be raised on failure.</param>
     procedure DeleteFile(BETFNFashionDocument: Record "BET FN Fashion Document"; ThrowError: Boolean)
 
     /// <summary>
     /// Check if connection works
     /// </summary>
-    /// <param name="BETFNFashionDocument">The source record.</param>
+    /// <param name="BETFNFashionDocTypAssgd">The document type assignment to validate the connection for.</param>
     procedure CheckConnection(BETFNFashionDocTypAssgd: Record "BET FN Fashion Doc Typ Assgd")
 }

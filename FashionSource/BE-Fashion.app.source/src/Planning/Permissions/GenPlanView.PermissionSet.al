@@ -4,7 +4,7 @@ permissionset 5079417 "Gen-Plan - View"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'FN General Planning, View';
+    Caption = 'FN General Planning, View', MaxLength = 30;
     Permissions =
         tabledata "BET FN Planning Setup" = R,
         tabledata "BET FN Fashion Statistic Entry" = R,

@@ -4,7 +4,7 @@ permissionset 5079368 "NOS - Edit"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'FN NOS Replenishment, Edit';
+    Caption = 'FN NOS Replenishment, Edit', MaxLength = 30;
     IncludedPermissionSets = "NOS - View";
     Permissions =
         tabledata "BET FN Keep In Stock Qties" = RIMD,

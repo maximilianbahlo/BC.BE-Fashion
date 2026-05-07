@@ -4,7 +4,7 @@ permissionset 5079376 "REI - View"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'FN Restacking Instruction, View';
+    Caption = 'FN Restacking Instr., View', MaxLength = 30;
     Permissions =
         tabledata "BET FN Fashion Setup" = R,
         tabledata "BET FN Restacking Header" = R,

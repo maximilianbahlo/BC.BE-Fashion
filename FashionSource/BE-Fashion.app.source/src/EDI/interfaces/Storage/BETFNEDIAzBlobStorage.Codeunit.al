@@ -76,8 +76,10 @@
     /// <param name="Path">The storage container name.</param>
     /// <returns>true if exists, false otherwise.</returns>
     procedure DirectoryExists(Path: Text[2048]): Boolean
+    var
+        NotImplementedErr: Label 'not implemented';
     begin
-        Error('not implemented');
+        Error(NotImplementedErr);
     end;
 
     /// <summary>
@@ -90,6 +92,7 @@
         ABSBlobClient2: Codeunit "ABS Blob Client";
         ABSOperationResponse: Codeunit "ABS Operation Response";
         ABSOperationResponse2: Codeunit "ABS Operation Response";
+        ErrorInfo: ErrorInfo;
         Blob: Text;
         StorageAccount: Text;
         StorageContainer: Text;
@@ -101,8 +104,10 @@
         if not ABSOperationResponse.IsSuccessful() then begin
             ABSBlobClient2 := this.GetExportArchiveStorageContainerClient();
             ABSOperationResponse2 := ABSBlobClient2.GetBlobAsFile(Blob);
-            if not ABSOperationResponse2.IsSuccessful() then
-                Error(ABSOperationResponse2.GetError());
+            if not ABSOperationResponse2.IsSuccessful() then begin
+                ErrorInfo.Message(ABSOperationResponse2.GetError());
+                Error(ErrorInfo);
+            end;
         end
     end;
 
@@ -117,6 +122,7 @@
         ABSBlobClient2: Codeunit "ABS Blob Client";
         ABSOperationResponse: Codeunit "ABS Operation Response";
         ABSOperationResponse2: Codeunit "ABS Operation Response";
+        ErrorInfo: ErrorInfo;
         Blob: Text;
         StorageAccount: Text;
         StorageContainer: Text;
@@ -136,8 +142,10 @@
         if not ABSOperationResponse.IsSuccessful() then begin
             ABSBlobClient2 := this.GetExportArchiveStorageContainerClient();
             ABSOperationResponse2 := ABSBlobClient2.GetBlobAsFile(Blob);
-            if not ABSOperationResponse2.IsSuccessful() then
-                Error(ABSOperationResponse2.GetError());
+            if not ABSOperationResponse2.IsSuccessful() then begin
+                ErrorInfo.Message(ABSOperationResponse2.GetError());
+                Error(ErrorInfo);
+            end;
         end
     end;
 
@@ -165,12 +173,13 @@
     /// <summary>
     /// Downloads the specified import file.
     /// </summary>
-    /// <param name="FullFileName">The uri of the import file.</param>
+    /// <param name="FileName">The uri of the import file.</param>
     procedure DownloadImportFile(FileName: Text[2048])
     var
         ABSContainerContent: Record "ABS Container Content";
         ABSBlobClient: Codeunit "ABS Blob Client";
         ABSOperationResponse: Codeunit "ABS Operation Response";
+        ErrorInfo: ErrorInfo;
         FileNotFoundMsg: Label 'File not found.';
         Blob: Text;
         StorageAccount: Text;
@@ -182,8 +191,10 @@
         if not ABSOperationResponse.IsSuccessful() then begin
             ABSBlobClient := this.GetImportArchiveStorageContainerClient();
             ABSOperationResponse := ABSBlobClient.ListBlobs(ABSContainerContent);
-            if not ABSOperationResponse.IsSuccessful() then
-                Error(ABSOperationResponse.GetError());
+            if not ABSOperationResponse.IsSuccessful() then begin
+                ErrorInfo.Message(ABSOperationResponse.GetError());
+                Error(ErrorInfo);
+            end;
             this.DeconstructURI(FileName, StorageAccount, StorageContainer, Blob);
             ABSContainerContent.Reset();
             ABSContainerContent.SetFilter("Full Name", '*' + '_' + Blob);
@@ -200,8 +211,10 @@
     /// <param name="FullFileName">The path to the file.</param>
     /// <returns>true if exists, false otherwise.</returns>
     procedure FileExists(FullFileName: Text[2048]): Boolean
+    var
+        NotImplementedErr: Label 'not implemented';
     begin
-        Error('not implemented');
+        Error(NotImplementedErr);
     end;
 
     /// <summary>
@@ -247,6 +260,7 @@
         ABSBlobClient: Codeunit "ABS Blob Client";
         ABSOperationResponse: Codeunit "ABS Operation Response";
         TempBlob: Codeunit "Temp Blob";
+        ErrorInfo: ErrorInfo;
         FileInstream: InStream;
         Authorization: Interface "Storage Service Authorization";
         ImportFileList: List of [Text];
@@ -260,8 +274,10 @@
         Authorization := this.GetAuth();
         ABSBlobClient.Initialize(StorageAccount, StorageContainer, Authorization);
         ABSOperationResponse := ABSBlobClient.GetBlobAsStream(Blob, FileInstream);
-        if not ABSOperationResponse.IsSuccessful() then
-            Error(ABSOperationResponse.GetError());
+        if not ABSOperationResponse.IsSuccessful() then begin
+            ErrorInfo.Message(ABSOperationResponse.GetError());
+            Error(ErrorInfo);
+        end;
 
         // stream to blob again to handle encoding settings
         TempBlob.CreateOutStream(TempBlobOutStream);
@@ -723,11 +739,14 @@
     var
         TempContainerContent: Record "ABS Container Content" temporary;
         ABSOperationResponse: Codeunit "ABS Operation Response";
+        ErrorInfo: ErrorInfo;
         i: Integer;
     begin
         ABSOperationResponse := ABSBlobClient.ListBlobs(TempContainerContent);
-        if (not ABSOperationResponse.IsSuccessful()) then
-            Error(ABSOperationResponse.GetError());
+        if (not ABSOperationResponse.IsSuccessful()) then begin
+            ErrorInfo.Message(ABSOperationResponse.GetError());
+            Error(ErrorInfo);
+        end;
 
         TempContainerContent.Reset();
         if TempContainerContent.FindSet() then begin

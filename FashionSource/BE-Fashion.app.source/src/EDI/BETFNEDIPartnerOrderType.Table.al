@@ -2,6 +2,7 @@
 /// [edi]
 /// Modules: 
 /// </summary>
+#pragma warning disable LC0048
 table 5407707 "BET FN EDI Partner Order Type"
 {
     Caption = 'EDI Partner Assigned Order Type';
@@ -111,6 +112,9 @@ table 5407707 "BET FN EDI Partner Order Type"
 
     trigger OnRename()
     begin
+#pragma warning disable LC0048
         Error('Verboten.');
+#pragma warning restore LC0048
     end;
 }
+#pragma warning restore LC0048

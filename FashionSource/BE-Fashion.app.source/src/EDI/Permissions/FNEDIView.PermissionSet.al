@@ -4,7 +4,7 @@ permissionset 5079248 "FN EDI - View"
 {
     Assignable = true;
     Access = Public;
-    Caption = 'BE-terna Fashion EDI, View';
+    Caption = 'FN EDI, View', MaxLength = 30;
     IncludedPermissionSets =
         "Gen-EDI - View",
         "EIB - View",

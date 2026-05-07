@@ -4,7 +4,7 @@ permissionset 5079479 "WST - Edit"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'FN Whse. Shipment, Edit';
+    Caption = 'FN Whse. Shipment, Edit', MaxLength = 30;
     IncludedPermissionSets = "WST - View";
     Permissions =
         tabledata "BET FN Warehouse Add Cst" = RIMD,

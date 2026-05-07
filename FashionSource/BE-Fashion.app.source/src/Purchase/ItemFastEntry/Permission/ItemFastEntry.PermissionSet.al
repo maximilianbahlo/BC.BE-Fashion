@@ -5,7 +5,7 @@ using BeTerna.Fashion.Inventory.ItemFastEntry.Setup;
 
 permissionset 5079204 "Item Fast Entry"
 {
-    Caption = 'Item Fast Entry';
+    Caption = 'Item Fast Entry', MaxLength = 30;
     Assignable = true;
     Access = Public;
 

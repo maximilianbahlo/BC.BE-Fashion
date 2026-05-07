@@ -4,7 +4,7 @@ permissionset 5079492 "QAG - Setup"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'FN Quality Check, Setup';
+    Caption = 'FN Quality Check, Setup', MaxLength = 30;
     Permissions =
         tabledata "BET FN Quality Check Setup" = RIMD,
         tabledata "BET FN Quality Check Criteria" = RIMD,

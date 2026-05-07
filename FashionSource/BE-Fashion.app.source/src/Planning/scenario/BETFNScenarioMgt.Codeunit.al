@@ -420,6 +420,7 @@ codeunit 5138641 "BET FN Scenario Mgt"
         PurchaseValueCost_L: Decimal;
         LfdNo_L: Integer;
         MonthCount_L: Integer;
+        PurchaseValueCostCannotBeDeterminedErr: Label 'Es kann kein EK-Wareneinsatz ermittelt werden.';
         DeleteEntriesLbl: Label 'Deleting entries...';
         DeleteOrderEntriesAndCreateValuesForScenarioQst: Label 'Delete all order entries and create new values for scenario %1?', Comment = '%1';
         DimensionHasActiveLinesWithPercentileQst: Label 'Dimension %1 has active lines with percentage = 0.\Continue anyway?', Comment = '%1';
@@ -451,7 +452,7 @@ codeunit 5138641 "BET FN Scenario Mgt"
         if ((Scenario_LT."Calculation (act.)" + 100) / 100) <> 0 then
             PurchaseValueCost_L := Scenario_LT."Purchase Value Gross" / ((Scenario_LT."Calculation (act.)" + 100) / 100)
         else
-            Error('Es kann kein EK-Wareneinsatz ermittelt werden.');
+            Error(PurchaseValueCostCannotBeDeterminedErr);
 
         //### Betrag ermitteln, welcher insgesamt in allen Bestellungen steckt:
         OutstAmNet_L := Scenario_LT."Purch. Val. in Purch. Order %" * PurchaseValueCost_L / 100;

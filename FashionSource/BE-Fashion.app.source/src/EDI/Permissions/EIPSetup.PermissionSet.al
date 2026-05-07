@@ -4,6 +4,6 @@ permissionset 5079343 "EIP - Setup"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'BE-terna Fashion IN PRICAT, Setup';
+    Caption = 'FN IN PRICAT, Setup', MaxLength = 30;
     IncludedPermissionSets = "Gen-EDI - Setup";
 }

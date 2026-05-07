@@ -4,7 +4,7 @@ permissionset 5079358 "MDA-Inv - View"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'FN Master Data Inventory, View';
+    Caption = 'FN Master Data Inventory, View', MaxLength = 30;
     Permissions =
         tabledata "BET FN Cancel Reason" = R,
         tabledata "BET FN Location Attr Category" = R,

@@ -4,7 +4,7 @@ permissionset 5079490 "QAG - View"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'FN Quality Check, View';
+    Caption = 'FN Quality Check, View', MaxLength = 30;
     Permissions =
         tabledata "BET FN Quality Check Setup" = R,
         tabledata "BET FN Quality Check Cmt Ln" = R,

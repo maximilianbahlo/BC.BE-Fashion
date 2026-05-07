@@ -4,7 +4,7 @@ permissionset 5079305 "EXP - View"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'BE-terna Fashion EDI Export, View';
+    Caption = 'FN EDI Export, View', MaxLength = 30;
     Permissions =
         tabledata "BET FN EDI Export Entry" = R,
         tabledata "BET FN EDI Export Handler" = R,

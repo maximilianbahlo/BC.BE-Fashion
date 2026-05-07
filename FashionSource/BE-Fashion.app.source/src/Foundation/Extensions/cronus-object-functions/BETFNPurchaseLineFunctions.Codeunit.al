@@ -73,6 +73,7 @@ codeunit 5079403 "BET FN Purchase Line Functions"
     procedure ShowUnpostedInvoiceLines(PurchRcptLine_PT: Record "Purch. Rcpt. Line")
     var
         PurchLine_LT: Record "Purchase Line";
+        PageManagement: Codeunit "Page Management";
     begin
         // Übernommen aus PAG137
         PurchLine_LT.Reset();
@@ -80,7 +81,7 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         PurchLine_LT.SetRange("Document Type", PurchLine_LT."Document Type"::Invoice);
         PurchLine_LT.SetRange("Receipt No.", PurchRcptLine_PT."Document No.");
         PurchLine_LT.SetRange("Receipt Line No.", PurchRcptLine_PT."Line No.");
-        Page.RunModal(0, PurchRcptLine_PT);
+        PageManagement.PageRun(PurchRcptLine_PT);
     end;
 
     /// <summary>
@@ -1028,8 +1029,8 @@ codeunit 5079403 "BET FN Purchase Line Functions"
     /// <summary>
     /// InitHeaderDefaults_FN.
     /// </summary>
-    /// <param name="PurchLine_PT">VAR Record "Purchase Line".</param>
-    /// <param name="PurchHeader_PT">Record "Purchase Header".</param>
+    /// <param name="PurchaseLine">VAR Record "Purchase Line".</param>
+    /// <param name="PurchaseHeader">Record "Purchase Header".</param>
     procedure InitHeaderDefaults_FN(var PurchaseLine: Record "Purchase Line"; PurchaseHeader: Record "Purchase Header")
     var
         BETFNBrandsAssigned: Record "BET FN Brands Assigned";

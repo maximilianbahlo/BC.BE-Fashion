@@ -933,6 +933,7 @@ codeunit 5079260 "BET FN Helpers - Setup"
     /// <summary>
     /// Set the retail price group in the BE-terna Fashion Setup.
     /// </summary>
+    /// <param name="CustomerPriceGroupCode">Customer price group code to store in the Fashion Setup.</param>
     internal procedure SetRetailPriceGroup(CustomerPriceGroupCode: Code[10])
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";

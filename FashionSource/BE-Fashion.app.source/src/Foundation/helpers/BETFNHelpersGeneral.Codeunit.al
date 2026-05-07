@@ -71,7 +71,8 @@ codeunit 5079362 "BET FN Helpers General"
     /// <summary>
     /// GetUserNameFromSecurityId provides the clear name of the user using the UserSecurityId (Guid).
     /// </summary>
-    /// <returns>Returns the UserName Code[50].</returns>
+    /// <param name="UserSecurityId">Security ID of the user to resolve.</param>
+    /// <returns>User name for the provided security ID.</returns>
     procedure GetUserNameFromSecurityId(UserSecurityId: Guid): Code[50]
     var
         User: Record User;

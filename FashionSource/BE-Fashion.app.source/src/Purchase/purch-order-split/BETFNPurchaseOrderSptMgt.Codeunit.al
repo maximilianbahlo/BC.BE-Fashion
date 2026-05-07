@@ -330,6 +330,7 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
     /// <summary>
     /// Distributes the split quantity to the destination purchase line and deducts it from the source purchase line.
     /// </summary>
+    /// <param name="PurchaseOrderSptHdr">Purchase order split header that controls the split operation.</param>
     /// <param name="DstPurchaseLine">Destination purchase line to which the quantity is applied.</param>
     /// <param name="SrcPurchaseLine">Source purchase line from which the quantity is deducted.</param>
     /// <param name="DirectUnitCost">Direct unit cost that is restored on both source and destination lines after the quantity change.</param>
@@ -442,6 +443,7 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
     /// <summary>
     /// Split Order Verarbeitung nach Löschen einer EK-Bestellung.
     /// </summary>
+    /// <param name="PurchaseHeader_PT">Purchase header that is being deleted.</param>
     procedure ProcessSplitHeaderOnPurchHeaderDelete(var PurchaseHeader_PT: Record "Purchase Header")
     var
         PurchaseOrderSplitHeader_LT: Record "BET FN Purchase Order Spt Hdr";
@@ -551,6 +553,8 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
     /// <summary>
     /// Copy purchase comment lines
     /// </summary>
+    /// <param name="SrcPurchaseHeader">Source purchase header from which comments are copied.</param>
+    /// <param name="DstPurchaseHeader">Destination purchase header to which comments are copied.</param>
     local procedure CopyComments(SrcPurchaseHeader: Record "Purchase Header"; DstPurchaseHeader: Record "Purchase Header")
     var
         PurchCommentLine: Record "Purch. Comment Line";

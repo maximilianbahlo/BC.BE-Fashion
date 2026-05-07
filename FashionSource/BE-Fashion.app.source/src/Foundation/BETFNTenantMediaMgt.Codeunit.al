@@ -129,7 +129,8 @@ codeunit 5079241 "BET FN Tenant Media Mgt"
     /// <summary>
     /// Adjust the Resolution of a Media Thumnbnail, so that it won't be cut off in tile view. 
     /// </summary>
-    /// <param name="MediaSetId"></param>
+    /// <param name="FashionDocument">Fashion document whose thumbnail should be adjusted.</param>
+    /// <param name="TempBlob">Temporary blob containing the thumbnail content.</param>
     procedure AdjustPictureResolution(FashionDocument: Record "BET FN Fashion Document"; TempBlob: Codeunit "Temp Blob")
     var
         TenantMediaSet: Record "Tenant Media Set";

@@ -4,7 +4,7 @@ permissionset 5079341 "EIP - View"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'BE-terna Fashion IN PRICAT, View';
+    Caption = 'FN IN PRICAT, View', MaxLength = 30;
     Permissions =
         tabledata "BET FN IN PRICAT Header" = R,
         tabledata "BET FN IN PRICAT Line" = R,

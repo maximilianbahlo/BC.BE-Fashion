@@ -4,7 +4,7 @@ permissionset 5079424 "CurrPlan - Edit"
 {
     Assignable = false;
     Access = Internal;
-    Caption = 'FN Currency Plan, Edit';
+    Caption = 'FN Currency Plan, Edit', MaxLength = 30;
     IncludedPermissionSets = "CurrPlan - View";
     Permissions =
         tabledata "BET FN Currency Plan Header" = IMD,

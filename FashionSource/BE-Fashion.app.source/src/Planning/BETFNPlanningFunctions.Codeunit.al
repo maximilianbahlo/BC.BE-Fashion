@@ -565,6 +565,7 @@ codeunit 5138647 "BET FN Planning Functions"
     procedure ChangeLevel(Direction_P: Integer; var CurrentView_PT: Record "BET FN Planning View"; var PlanView_RT: Record "BET FN Planning View"; PlanDoc_PT: Record "BET FN Planning Document"; var IndexFilter1_R: Text[1024]; var IndexFilter2_R: Text[1024]; var IndexFilter3_R: Text[1024]; var IndexFilter4_R: Text[1024]; var IndexFilter5_R: Text[1024]; var IndexFilter6_R: Text[1024]; var DateFilterActivated_R: Boolean; DateFilter_P: Text; var QuickAccess_R: Option " ",Date,Index1,Index2,Index3,Index4,Index5,Index6): Boolean
     var
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
+        FilterErr: Label 'Filter:\ %1', Comment = '%1 = Current filters';
         DocNo_L: Code[20];
         Vert_L: Integer;
     begin
@@ -776,7 +777,7 @@ codeunit 5138647 "BET FN Planning Functions"
             //PlanDocLevel_LT.Get(PlanView_RT."Planning Document No.", PlanView_RT."Planning Document Level vert.");
         end else
             // Error(Text001);
-            Error('Filter:\ %1', PlanView_RT.GetFilters());
+            Error(FilterErr, PlanView_RT.GetFilters());
 
         PlanView_RT.FilterGroup(0);
         CurrentView_PT.FilterGroup(0);

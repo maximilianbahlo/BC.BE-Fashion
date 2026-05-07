@@ -711,6 +711,7 @@ codeunit 5079437 "BET FN Sales Posting Functions"
         TempReturnReceiptHeader: Record "Return Receipt Header" temporary;
         SalesCrMemoLine: Record "Sales Cr.Memo Line";
         IsFromCreditMemo: Boolean;
+        NotTempErr: Label 'TempReturnReceiptHeader not temporary';
     begin
         // Verwendung Event Subscriber für OnAfterPostSalesDoc CU 80
         // Buchung VK-Rücksendung aus Reklamation oder aus Gutschrift
@@ -736,7 +737,7 @@ codeunit 5079437 "BET FN Sales Posting Functions"
                 if TempReturnReceiptHeader.IsTemporary() then
                     TempReturnReceiptHeader.DeleteAll()
                 else
-                    Error('TempReturnReceiptHeader nicht temporär');
+                    Error(NotTempErr);
 
                 repeat
                     ReturnReceiptHeader.Reset();

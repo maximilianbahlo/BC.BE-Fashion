@@ -346,11 +346,12 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
                 trigger OnAction()
                 var
                     RegInvRestackingLines_LT: Record "BET FN Regd Invt Rstkg Lns";
+                    PageManagement: Codeunit "Page Management";
                 begin
                     RegInvRestackingLines_LT.Reset();
                     RegInvRestackingLines_LT.SetCurrentKey("User ID");
                     RegInvRestackingLines_LT.SetRange("User ID", UserId());
-                    Page.RunModal(0, RegInvRestackingLines_LT);
+                    Page.Run(PageManagement.GetDefaultLookupPageIDByVar(RegInvRestackingLines_LT), RegInvRestackingLines_LT);
                 end;
             }
         }

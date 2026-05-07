@@ -4,7 +4,7 @@ permissionset 5079409 "MPD - View"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'FN Admeasurement, View';
+    Caption = 'FN Admeasurement, View', MaxLength = 30;
     Permissions =
         tabledata "BET FN PDM Setup" = R,
         tabledata "BET FN Admeasurement Scale" = R,

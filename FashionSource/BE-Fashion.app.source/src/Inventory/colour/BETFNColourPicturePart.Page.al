@@ -101,8 +101,10 @@
         PicType: Enum "BET FN Item Picture Part Type";
 
     ///<summary>
-    /// Gets the number of assigned pictures for displaying which picture is shown
+    /// Gets the number of assigned pictures for displaying which picture is shown.
+    /// Returns text describing the current picture position and count.
     ///</summary>
+    /// <returns>Text describing the current picture position and count.</returns>
     local procedure GetNoOfPicturesText(): Text
     var
         BETFNFashionDocument: Record "BET FN Fashion Document";

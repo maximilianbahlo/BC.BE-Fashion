@@ -4,7 +4,7 @@ permissionset 5079277 "FN Sales - Setup"
 {
     Assignable = true;
     Access = Public;
-    Caption = 'BE-terna Fashion Sales, Setup';
+    Caption = 'FN Sales, Setup', MaxLength = 30;
     IncludedPermissionSets =
         "Gen-Sales - Setup",
         "MDA-Sales - Setup",

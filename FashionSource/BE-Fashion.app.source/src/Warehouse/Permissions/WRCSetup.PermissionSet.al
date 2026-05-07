@@ -4,7 +4,7 @@ permissionset 5079495 "WRC - Setup"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'FN Deficiency, Setup';
+    Caption = 'FN Deficiency, Setup', MaxLength = 30;
     Permissions =
         tabledata "BET FN Fashion Setup" = RIMd,
         tabledata "BET FN Deficiency Task" = RIMD,

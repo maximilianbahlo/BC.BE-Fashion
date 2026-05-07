@@ -4,7 +4,7 @@ permissionset 5079395 "InvPost - Edit"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'FN Inventory Posting, Edit';
+    Caption = 'FN Inventory Posting, Edit', MaxLength = 30;
     IncludedPermissionSets = "InvPost - View";
     Permissions =
         tabledata "BET FN Stock Value Entry" = Rimd,

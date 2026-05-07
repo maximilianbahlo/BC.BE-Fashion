@@ -4,7 +4,7 @@ permissionset 5138659 "FN EDI WHS, View"
 {
     Assignable = true;
     Access = Public;
-    Caption = 'BE-terna Fashion WHS-EDI, View';
+    Caption = 'FN WHS-EDI, View', MaxLength = 30;
     IncludedPermissionSets =
         "Gen-EDI - View",
         "EII - View",

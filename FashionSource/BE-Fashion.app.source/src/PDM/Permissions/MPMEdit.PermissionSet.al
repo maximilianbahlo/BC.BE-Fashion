@@ -4,7 +4,7 @@ permissionset 5079413 "MPM - Edit"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'FN Admeasurement Monitoring, Edit';
+    Caption = 'FN Admeasurement Mon., Edit', MaxLength = 30;
     IncludedPermissionSets = "MPM - View";
     Permissions =
         tabledata "BET FN PDM Cue" = RIMD,

@@ -452,7 +452,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
     /// <summary>
     /// ResetConsignmentInvoice_FN.
     /// </summary>
-    /// <param name="PurchaseHeader_PT">VAR Record "Purchase Header".</param>
+    /// <param name="PurchaseHeader">Purchase header to reset consignment invoice entries for.</param>
     procedure ResetConsignmentInvoice_FN(var PurchaseHeader: Record "Purchase Header")
     var
         BETFNConsignmentInvoiceEnt: Record "BET FN Consignment Invoice Ent";
@@ -490,7 +490,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
     /// <summary>
     /// ResetConsigInvLine_FN.
     /// </summary>
-    /// <param name="PurchaseLine_PT">Record "Purchase Line".</param>
+    /// <param name="PurchaseLine">Purchase line to reset consignment invoice entries for.</param>
     procedure ResetConsigInvLine_FN(PurchaseLine: Record "Purchase Line")
     var
         BETFNConsignmentInvoiceEnt: Record "BET FN Consignment Invoice Ent";
@@ -535,7 +535,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
         Vendor_LT: Record Vendor;
         NotAvailableErr: Label '%1 ''%2'' is not available. Identifiying fields and values: %3 = ''%4''', Comment = '%1 %2 %3 %4';
         VendorTxt: Label 'Vendor %1-%2. %3 %4 %5 %6', Comment = '%1 %2 %3 %4 %5 %6';
-        ErrorText_L: Text;
+        ErrorText_L: ErrorInfo;
     begin
         // Prüfung, ob es sich um einen Konsignationswarelieferanten handelt
         // Vendor_LT.Get(VendorNo_P);
@@ -546,7 +546,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
                 exit(false);
         if not (Vendor_LT."BET FN Retail Consignment Type" in [Vendor_LT."BET FN Retail Consignment Type"::"Consignment (Inventory)", Vendor_LT."BET FN Retail Consignment Type"::"Consignment (No Inventory)"]) then begin
             if ThrowError_P then begin
-                ErrorText_L := StrSubstNo(VendorTxt, Vendor_LT."No.", Vendor_LT.Name, Vendor_LT.FieldCaption("BET FN Retail Consignment Type"),
+                ErrorText_L.Message := StrSubstNo(VendorTxt, Vendor_LT."No.", Vendor_LT.Name, Vendor_LT.FieldCaption("BET FN Retail Consignment Type"),
                 Vendor_LT."BET FN Retail Consignment Type"::"Consignment (Inventory)", Vendor_LT."BET FN Retail Consignment Type"::"Consignment (No Inventory)",
                 Vendor_LT."BET FN Retail Consignment Type");
                 Error(ErrorText_L);
@@ -1002,10 +1002,10 @@ codeunit 5407705 "BET FN Consignment Mgt"
     /// <summary>
     /// StartCreatePurchInvFromOutSlsrptEntry.
     /// </summary>
-    /// <param name="PurchaseHeader_PT">VAR Record "Purchase Header".</param>
-    /// <param name="EDIExportEntry_PT">VAR Record "BET FN EDI Export Entry".</param>
-    /// <param name="ShowRequest_P">Boolean.</param>
-    /// <param name="CreateRcptReturnShptLines_P">Boolean.</param>
+    /// <param name="PurchaseHeader">Purchase header that is created or updated.</param>
+    /// <param name="BETFNEDIExportEntry">EDI export entry driving the invoice creation.</param>
+    /// <param name="ShowRequest_P">Specifies whether the request page should be shown.</param>
+    /// <param name="CreateRcptReturnShptLines_P">Specifies whether receipt and return shipment lines should be created.</param>
     procedure StartCreatePurchInvFromOutSlsrptEntry(var PurchaseHeader: Record "Purchase Header"; var BETFNEDIExportEntry: Record "BET FN EDI Export Entry"; ShowRequest_P: Boolean; CreateRcptReturnShptLines_P: Boolean)
     var
         BETFNEDIExportEntry2: Record "BET FN EDI Export Entry";
@@ -1145,6 +1145,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
     var
         PurchaseLine2_LT: Record "Purchase Line";
         PurchaseLine_LT: Record "Purchase Line";
+        GenericErrorErr: Label 'Fehler';
     begin
         // Erstellt eine EK-Rechnungszeile
         PurchaseLine2_LT.Reset();
@@ -1189,7 +1190,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
 
                 end;
             else
-                Error('Fehler');
+                Error(GenericErrorErr);
         end;
 
         PurchaseLine_LT."BET FN Source Type" := Database::"BET FN EDI Export Entry";
@@ -1233,6 +1234,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
     var
         PurchaseLine2_LT: Record "Purchase Line";
         PurchaseLine_LT: Record "Purchase Line";
+        GenericErrorErr: Label 'Fehler';
     begin
         // Erstellt eine EK-Rechnungszeile
         PurchaseLine2_LT.Reset();
@@ -1261,7 +1263,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
 
                 end;
             else
-                Error('Fehler');
+                Error(GenericErrorErr);
         end;
 
         PurchaseLine_LT."BET FN Source Type" := Database::"BET FN EDI Export Entry";
@@ -1699,9 +1701,9 @@ codeunit 5407705 "BET FN Consignment Mgt"
         case ItemLedgerDocumentType of
             ItemLedgerDocumentType::"Purchase Receipt":
                 ItemLedgerEntry.SetRange("Document Type", ItemLedgerEntry."Document Type"::"Purchase Receipt");
-        ItemLedgerDocumentType::"Purchase Return Shipment":
+            ItemLedgerDocumentType::"Purchase Return Shipment":
                 ItemLedgerEntry.SetRange("Document Type", ItemLedgerEntry."Document Type"::"Purchase Return Shipment");
-    end;
+        end;
 
         ItemLedgerEntry.SetRange("Document No.", DocumentNo);
         ItemLedgerEntry.SetRange("Document Line No.", LineNo);

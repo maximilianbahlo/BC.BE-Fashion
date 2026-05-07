@@ -4,7 +4,7 @@ permissionset 5079285 "Gen-EDI - Edit"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'BE-terna Fashion EDI General, Edit';
+    Caption = 'FN EDI General, Edit', MaxLength = 30;
     IncludedPermissionSets =
         "Gen-EDI - View";
     Permissions =

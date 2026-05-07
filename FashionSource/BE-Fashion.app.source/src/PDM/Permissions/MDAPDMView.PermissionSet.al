@@ -6,7 +6,7 @@ permissionset 5079364 "MDA-PDM - View"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'FN Master Data PDM, View';
+    Caption = 'FN Master Data PDM, View', MaxLength = 30;
     IncludedPermissionSets = "Process Chain View";
     Permissions =
         tabledata "BET FN PDM Setup" = R,

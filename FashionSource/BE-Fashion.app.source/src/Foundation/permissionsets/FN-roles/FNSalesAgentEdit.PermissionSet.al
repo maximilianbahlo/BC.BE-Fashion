@@ -10,7 +10,7 @@ permissionset 5138647 "FN Sales Agent, Edit"
 {
     Assignable = true;
     Access = Public;
-    Caption = 'FN Sales Agent, Edit';
+    Caption = 'FN Sales Agent, Edit', MaxLength = 30;
     IncludedPermissionSets =
         "FN Sales Agent, View",
         "Gen-Sales - Edit",

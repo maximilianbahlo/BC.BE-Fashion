@@ -4,7 +4,7 @@ permissionset 5079309 "EIO - Edit"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'BE-terna Fashion IN ORDERS, Edit';
+    Caption = 'FN IN ORDERS, Edit', MaxLength = 30;
     IncludedPermissionSets = "EIO - View";
     Permissions =
         tabledata "BET FN EDI Partner IN Ord Typ" = RIMD,

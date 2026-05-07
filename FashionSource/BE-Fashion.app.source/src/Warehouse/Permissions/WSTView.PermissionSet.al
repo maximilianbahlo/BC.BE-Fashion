@@ -4,7 +4,7 @@ permissionset 5079478 "WST - View"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'FN Whse. Shipment, View';
+    Caption = 'FN Whse. Shipment, View', MaxLength = 30;
     Permissions =
         tabledata "BET FN BE Warehouse Setup" = R,
         tabledata "BET FN Fashion Setup" = R,

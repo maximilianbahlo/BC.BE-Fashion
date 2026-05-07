@@ -782,6 +782,8 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
     /// <summary>
     ///  Erster vorhandener VK-Preis.
     /// </summary>
+    /// <param name="Item">Item for which the first sales price line is determined.</param>
+    /// <param name="ColourCode">Colour code used to filter the sales price line.</param>
     /// <returns>unit price</returns>
     local procedure GetFirstSalesPriceLine(Item: Record Item; ColourCode: Code[35]): Decimal
     var

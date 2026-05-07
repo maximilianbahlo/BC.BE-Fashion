@@ -10,14 +10,14 @@ interface "BET FN EDI Storage"
     /// <summary>
     /// Downloads the given file.
     /// </summary>
-    /// <param name="FilePath">The path to the file.</param>
+    /// <param name="FullFileName">The path to the file.</param>
     /// <returns>true if successful, false otherwise.</returns>
     procedure DownloadFile(FullFileName: Text[2048]): Boolean;
 
     /// <summary>
     /// Checks if a given file path exists.
     /// </summary>
-    /// <param name="FilePath">The path to the file.</param>
+    /// <param name="FullFileName">The path to the file.</param>
     /// <returns>true if exists, false otherwise.</returns>
     procedure FileExists(FullFileName: Text[2048]): Boolean;
 
@@ -38,7 +38,7 @@ interface "BET FN EDI Storage"
     /// <summary>
     /// Reads a file from a specified path.
     /// </summary>
-    /// <param name="FilePath">The path to the file.</param>
+    /// <param name="FullFileName">The path to the file.</param>
     /// <returns>The file content</returns>
     procedure ReadFile(FullFileName: Text[2048]): List of [Text];
 
@@ -69,13 +69,13 @@ interface "BET FN EDI Storage"
     /// <summary>
     /// Downloads the specified import file.
     /// </summary>
-    /// <param name="FullFileName">The path to the import file.</param>
+    /// <param name="ArchiveFileName">The path to the import file.</param>
     procedure DownloadImportFile(ArchiveFileName: Text[2048])
 
     /// <summary>
     /// Downloads the specified export file.
     /// </summary>
-    /// <param name="FilePath">The path to the export file.</param>
+    /// <param name="FullFileName">The path to the export file.</param>
     procedure DownloadExportFile(FullFileName: Text[2048])
 
     /// <summary>

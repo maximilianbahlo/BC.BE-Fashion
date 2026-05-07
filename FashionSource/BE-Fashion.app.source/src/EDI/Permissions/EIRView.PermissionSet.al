@@ -4,7 +4,7 @@ permissionset 5079335 "EIR - View"
 {
     Assignable = false;
     Access = Internal;
-    Caption = 'BE-terna Fashion IN ORDRSP, View';
+    Caption = 'FN IN ORDRSP, View', MaxLength = 30;
     Permissions =
         tabledata "BET FN IN ORDRSP Header" = R,
         tabledata "BET FN IN ORDRSP Line" = R,

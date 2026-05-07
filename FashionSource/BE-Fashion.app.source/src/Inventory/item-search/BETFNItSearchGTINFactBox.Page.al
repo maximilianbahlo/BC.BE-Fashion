@@ -127,7 +127,7 @@
     /// <summary>
     /// SetCalcInv.
     /// </summary>
-    /// <param name="CalcInv_P">Boolean.</param>
+    /// <param name="CalcInv">Boolean.</param>
     procedure SetCalcInv(CalcInv: Boolean)
     begin
         CalcInventory := CalcInv;

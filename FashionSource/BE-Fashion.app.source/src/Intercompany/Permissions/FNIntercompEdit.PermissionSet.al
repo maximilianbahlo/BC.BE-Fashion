@@ -4,7 +4,7 @@ permissionset 5079255 "FN Intercomp - Edit"
 {
     Assignable = true;
     Access = Public;
-    Caption = 'BE-terna Fashion Intercompany, Edit';
+    Caption = 'FN Intercompany, Edit', MaxLength = 30;
     IncludedPermissionSets = "FN Intercomp - View";
     Permissions =
         tabledata "BET FN Intercompany Cue" = RIMD,

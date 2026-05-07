@@ -239,6 +239,7 @@ table 5407531 "BET FN Physical Inventory Mgt"
             trigger OnValidate()
             var
                 ConfirmManagement: Codeunit "Confirm Management";
+                CancelledByUserErr: Label 'Abbruch durch Benutzer';
             begin
                 TestField("Phys. Inventory Posted", false);
                 if "Phys. Inventory Checked" then begin
@@ -246,7 +247,7 @@ table 5407531 "BET FN Physical Inventory Mgt"
                     if not "POS Data imported" then
                         //TestField("POS Data imported",true);
                         if not ConfirmManagement.GetResponse('Achtung Kassendaten wurden noch nicht importiert. Trotzdem fortsetzen?', false) then
-                            Error('Abbruch durch Benutzer');
+                            Error(CancelledByUserErr);
                 end;
             end;
         }

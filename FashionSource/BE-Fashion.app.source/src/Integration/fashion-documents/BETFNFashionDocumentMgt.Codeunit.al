@@ -191,8 +191,10 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
 
     /// <summary>
     /// Get the colour code of the record for which the fashion documents should be edited.
+    /// Returns the colour code of the referenced record.
     /// </summary>
-    /// <param name="RecordRef">The RecRef of the record for which the fashion documents should be edited.</param>
+    /// <param name="RecordRef">Record reference for which the colour code should be resolved.</param>
+    /// <returns>The colour code of the referenced record.</returns>
     procedure GetColourCode(RecordRef: RecordRef): Code[35]
     var
         BETFNColoursAssigned: Record "BET FN Colours Assigned";

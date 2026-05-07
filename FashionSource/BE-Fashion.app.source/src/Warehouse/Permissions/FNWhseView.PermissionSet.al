@@ -4,7 +4,7 @@ permissionset 5079278 "FN Whse - View"
 {
     Assignable = true;
     Access = Public;
-    Caption = 'BE-terna Fashion Warehouse, View';
+    Caption = 'FN Warehouse, View', MaxLength = 30;
     IncludedPermissionSets =
         "Gen-Whse - View",
         "MDA-Whse - View",

@@ -4,7 +4,7 @@ permissionset 5079398 "INV - Edit"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'FN Phys. Inventory, Edit';
+    Caption = 'FN Phys. Inventory, Edit', MaxLength = 30;
     IncludedPermissionSets = "INV - View";
     Permissions =
 #pragma warning disable AL0432

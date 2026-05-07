@@ -4,7 +4,7 @@ permissionset 5079443 "Grat - Edit"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'FN Gratification, Edit';
+    Caption = 'FN Gratification, Edit', MaxLength = 30;
     IncludedPermissionSets = "Grat - View";
     Permissions =
         tabledata "BET FN Gratification" = RIMD,

@@ -539,6 +539,7 @@ page 5407815 "Item Avail Matrix Sub"
     /// Sets the table information for the matrix.
     /// </summary>
     /// <param name="BETFNAvailabilityEntry_Matrix"></param>
+    /// <param name="BETFNAvailabilityParameter"></param>
     /// <param name="BETFNAvailabilityEntry_Items"></param>
     /// <param name="BETFNAvailabilityEntry"></param>
     /// <param name="BETFNAvailabilityApplyEntry"></param>

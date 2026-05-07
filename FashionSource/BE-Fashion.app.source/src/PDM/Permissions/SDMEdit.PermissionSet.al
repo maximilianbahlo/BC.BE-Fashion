@@ -4,7 +4,7 @@ permissionset 5079439 "SDM - Edit"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'FN Style Description, Edit';
+    Caption = 'FN Style Description, Edit', MaxLength = 30;
     IncludedPermissionSets = "SDM - View";
     Permissions =
         tabledata "BET FN Model Property" = RIMD,

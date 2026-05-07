@@ -4,7 +4,7 @@ permissionset 5079254 "FN Intercomp - View"
 {
     Assignable = true;
     Access = Public;
-    Caption = 'BE-terna Fashion Intercompany, View';
+    Caption = 'FN Intercompany, View', MaxLength = 30;
     Permissions =
         tabledata "BET FN Intercompany Cue" = R,
         tabledata "BET FN Intercompany Setup" = R,

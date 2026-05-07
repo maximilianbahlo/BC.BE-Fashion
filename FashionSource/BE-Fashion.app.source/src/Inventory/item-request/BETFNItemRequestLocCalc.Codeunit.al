@@ -53,10 +53,11 @@
 
     /// <summary>
     /// Check availability for an item variant on a location.
+    /// Returns the immediate available quantity.
     /// </summary>
     /// <param name="BETFNItemRequestLine">The requested item</param>
     /// <param name="LocationCode">The requested location</param>
-    /// <param name="ImmediateAvailableQty">The immediate available quantity</param>
+    /// <returns>The immediate available quantity.</returns>
     local procedure GetAvailabilityForLocation(BETFNItemRequestLine: Record "BET FN Item Request Line"; LocationCode: Code[10]): Decimal
     var
         ItemVariant_LT: Record "Item Variant";
@@ -78,6 +79,7 @@
     /// Locations who have already rejected transfer orders will not be taken into account when they are reassigned.
     /// </summary>
     /// <param name="BETFNItemRequestLine"></param>
+    /// <param name="LocationCode">Location code that is checked for previous rejections.</param>
     /// <param name="FormulaRejectedByShop"></param>
     /// <returns>true if item variant has not been rejected by the location.</returns>
     local procedure ItemVariantNotRejectedFromLocation(BETFNItemRequestLine: Record "BET FN Item Request Line"; LocationCode: Code[10]; FormulaRejectedByShop: DateFormula): Boolean

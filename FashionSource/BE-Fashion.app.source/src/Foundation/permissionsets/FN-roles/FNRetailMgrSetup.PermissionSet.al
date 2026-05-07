@@ -6,7 +6,7 @@ permissionset 5138643 "FN Retail Mgr, Setup"
 {
     Assignable = true;
     Access = Public;
-    Caption = 'FN Retail Mgr, Setup';
+    Caption = 'FN Retail Mgr, Setup', MaxLength = 30;
     IncludedPermissionSets =
         "FN Base",
         "IRE - Setup",

@@ -1225,6 +1225,7 @@ codeunit 5079327 "BET FN Replenishment Mgt"
     /// </summary>
     /// <param name="BETFNReplenishmentLine">Record "BET FN Replenishment Line".</param>
     /// <param name="BETFNReplenishmentHeader">Record "BET FN Replenishment Header".</param>
+    /// <param name="Customer">Shadow location customer that is found and returned.</param>
     /// <param name="SalesHeader">The found or created Sales Header is returned.</param>
     procedure CreateSalesHeaderShadowLocationCustomer(BETFNReplenishmentLine: Record "BET FN Replenishment Line"; BETFNReplenishmentHeader: Record "BET FN Replenishment Header"; var Customer: Record Customer; var SalesHeader: Record "Sales Header")
     var
@@ -1283,10 +1284,10 @@ codeunit 5079327 "BET FN Replenishment Mgt"
 
     /// <summary>
     /// Find or create a Sales Header with a Transfer Customer for a Replenishment Line.
+    /// Resolves the transfer customer internally before creating or finding the sales header.
     /// </summary>
     /// <param name="BETFNReplenishmentLine">Record "BET FN Replenishment Line".</param>
     /// <param name="BETFNReplenishmentHeader">Record "BET FN Replenishment Header".</param>
-    /// <param name="Customer">The Transfer Customer.</param>
     /// <param name="SalesHeader">The found or created Sales Header is returned.</param>
     procedure CreateSalesHeaderTransferCustomer(BETFNReplenishmentLine: Record "BET FN Replenishment Line"; BETFNReplenishmentHeader: Record "BET FN Replenishment Header"; var SalesHeader: Record "Sales Header")
     var

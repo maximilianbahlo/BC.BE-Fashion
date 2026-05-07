@@ -171,6 +171,8 @@ table 5407702 "BET FN GLN Participants"
 
     trigger OnRename()
     begin
+#pragma warning disable LC0048
         Error('Verboten.');
+#pragma warning restore LC0048
     end;
 }

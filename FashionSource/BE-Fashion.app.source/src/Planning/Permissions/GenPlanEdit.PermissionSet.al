@@ -4,7 +4,7 @@ permissionset 5079419 "Gen-Plan - Edit"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'FN General Planning, Edit';
+    Caption = 'FN General Planning, Edit', MaxLength = 30;
     IncludedPermissionSets = "Gen-Plan - View";
     Permissions =
         tabledata "BET FN Fashion Statistic Entry" = Rimd,

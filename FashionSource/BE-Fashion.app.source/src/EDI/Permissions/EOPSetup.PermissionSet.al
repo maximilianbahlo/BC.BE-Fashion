@@ -4,6 +4,6 @@ permissionset 5079346 "EOP - Setup"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'BE-terna Fashion OUT PRICAT, Setup';
+    Caption = 'FN OUT PRICAT, Setup', MaxLength = 30;
     IncludedPermissionSets = "Gen-EDI - Setup";
 }

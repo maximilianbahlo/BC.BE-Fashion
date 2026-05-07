@@ -4,7 +4,7 @@ permissionset 5079491 "QAG - Edit"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'FN Quality Check, Edit';
+    Caption = 'FN Quality Check, Edit', MaxLength = 30;
     IncludedPermissionSets = "QAG - View";
     Permissions =
         tabledata "BET FN Quality Check Cmt Ln" = RIMD,

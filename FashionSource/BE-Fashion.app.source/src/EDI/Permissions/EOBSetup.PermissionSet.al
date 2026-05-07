@@ -4,6 +4,6 @@ permissionset 5079327 "EOB - Setup"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'BE-terna Fashion OUT INVOIC, Setup';
+    Caption = 'FN OUT INVOIC, Setup', MaxLength = 30;
     IncludedPermissionSets = "Gen-EDI - Setup";
 }

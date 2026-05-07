@@ -170,92 +170,93 @@ page 5079499 "BET FN EDI Event Journal"
         OUTORDRSPHeader_LT: Record "BET FN OUT ORDRSP Header";
         OUTPRICATHeader_LT: Record "BET FN OUT PRICAT Header";
         OUTSLSRPTHeader_LT: Record "BET FN OUT SLSRPT Header";
+        PageManagement: Codeunit "Page Management";
     begin
         case Rec."Document Type" of
             Rec."Document Type"::"IN PRICAT":
                 begin
                     INPRICATHeader_LT.Reset();
                     INPRICATHeader_LT.SetRange("Event No.", Rec."Event No.");
-                    Page.RunModal(0, INPRICATHeader_LT);
+                    PageManagement.PageRun(INPRICATHeader_LT);
                 end;
             Rec."Document Type"::"IN ORDERS":
                 begin
                     INORDERSHeader_LT.Reset();
                     INORDERSHeader_LT.SetRange("Event No.", Rec."Event No.");
-                    Page.RunModal(0, INORDERSHeader_LT);
+                    PageManagement.PageRun(INORDERSHeader_LT);
                 end;
             Rec."Document Type"::"IN ORDRSP":
                 begin
                     INORDRSPHeader_LT.Reset();
                     INORDRSPHeader_LT.SetRange("Event No.", Rec."Event No.");
-                    Page.RunModal(0, INORDRSPHeader_LT);
+                    PageManagement.PageRun(INORDRSPHeader_LT);
                 end;
             Rec."Document Type"::"IN DESADV":
                 begin
                     INDESADVHeader_LT.Reset();
                     INDESADVHeader_LT.SetRange("Event No.", Rec."Event No.");
-                    Page.RunModal(0, INDESADVHeader_LT);
+                    PageManagement.PageRun(INDESADVHeader_LT);
                 end;
             Rec."Document Type"::"IN SLSRPT":
                 begin
                     INSLSRPTHeader_LT.Reset();
                     INSLSRPTHeader_LT.SetRange("Event No.", Rec."Event No.");
-                    Page.RunModal(0, INSLSRPTHeader_LT);
+                    PageManagement.PageRun(INSLSRPTHeader_LT);
                 end;
             Rec."Document Type"::"IN INVRPT":
                 begin
                     ININVRPTHeader_LT.Reset();
                     ININVRPTHeader_LT.SetRange("Event No.", Rec."Event No.");
-                    Page.RunModal(0, ININVRPTHeader_LT);
+                    PageManagement.PageRun(ININVRPTHeader_LT);
                 end;
             Rec."Document Type"::"IN INVOIC":
                 begin
                     ININVOICHeader_LT.Reset();
                     ININVOICHeader_LT.SetRange("Event No.", Rec."Event No.");
-                    Page.RunModal(0, ININVOICHeader_LT);
+                    PageManagement.PageRun(ININVOICHeader_LT);
                 end;
 
             Rec."Document Type"::"OUT PRICAT":
                 begin
                     OUTPRICATHeader_LT.Reset();
                     OUTPRICATHeader_LT.SetRange("Event No.", Rec."Event No.");
-                    Page.RunModal(0, OUTPRICATHeader_LT);
+                    PageManagement.PageRun(OUTPRICATHeader_LT);
                 end;
             Rec."Document Type"::"OUT ORDERS":
                 begin
                     OUTORDERSHeader_LT.Reset();
                     OUTORDERSHeader_LT.SetRange("Event No.", Rec."Event No.");
-                    Page.RunModal(0, OUTORDERSHeader_LT);
+                    PageManagement.PageRun(OUTORDERSHeader_LT);
                 end;
             Rec."Document Type"::"OUT ORDRSP":
                 begin
                     OUTORDRSPHeader_LT.Reset();
                     OUTORDRSPHeader_LT.SetRange("Event No.", Rec."Event No.");
-                    Page.RunModal(0, OUTORDRSPHeader_LT);
+                    PageManagement.PageRun(OUTORDRSPHeader_LT);
                 end;
             Rec."Document Type"::"OUT DESADV":
                 begin
                     OUTDESADVHeader_LT.Reset();
                     OUTDESADVHeader_LT.SetRange("Event No.", Rec."Event No.");
-                    Page.RunModal(0, OUTDESADVHeader_LT);
+                    PageManagement.PageRun(OUTDESADVHeader_LT);
                 end;
             Rec."Document Type"::"OUT SLSRPT":
                 begin
                     OUTSLSRPTHeader_LT.Reset();
                     OUTSLSRPTHeader_LT.SetRange("Event No.", Rec."Event No.");
-                    Page.RunModal(0, OUTSLSRPTHeader_LT);
+                    PageManagement.PageRun(OUTSLSRPTHeader_LT);
                 end;
             Rec."Document Type"::"OUT INVRPT":
                 begin
                     OUTINVRPTHeader_LT.Reset();
                     OUTINVRPTHeader_LT.SetRange("Event No.", Rec."Event No.");
-                    Page.RunModal(0, OUTINVRPTHeader_LT);
+                    PageManagement.PageRun(OUTINVRPTHeader_LT);
                 end;
             Rec."Document Type"::"OUT INVOIC":
                 begin
                     OUTINVOICHeader_LT.Reset();
                     OUTINVOICHeader_LT.SetRange("Event No.", Rec."Event No.");
-                    Page.RunModal(0, OUTINVOICHeader_LT);
+                    PageManagement.PageRun(OUTINVOICHeader_LT);
                 end;
             else
                 OnOpenDocumentsElseCase(Rec);
@@ -269,31 +270,32 @@ page 5079499 "BET FN EDI Event Journal"
         INORDERSHeaderArchive_LT: Record "BET FN IN ORDERS Header Arch";
         INORDRSPHeaderArchive_LT: Record "BET FN IN ORDRSP Hdr Archive";
         INPRICATLineArchive_LT: Record "BET FN IN PRICAT Line Archive";
+        PageManagement: Codeunit "Page Management";
     begin
         case Rec."Document Type" of
             Rec."Document Type"::"IN PRICAT":
                 begin
                     INPRICATLineArchive_LT.Reset();
                     INPRICATLineArchive_LT.SetRange("Event No.", Rec."Event No.");
-                    Page.RunModal(0, INPRICATLineArchive_LT);
+                    PageManagement.PageRunModal(INPRICATLineArchive_LT);
                 end;
             Rec."Document Type"::"IN ORDRSP":
                 begin
                     INORDRSPHeaderArchive_LT.Reset();
                     INORDRSPHeaderArchive_LT.SetRange("Event No.", Rec."Event No.");
-                    Page.RunModal(0, INORDRSPHeaderArchive_LT);
+                    PageManagement.PageRunModal(INORDRSPHeaderArchive_LT);
                 end;
             Rec."Document Type"::"IN DESADV":
                 begin
                     INDESADVHeaderArchive_LT.Reset();
                     INDESADVHeaderArchive_LT.SetRange("Event No.", Rec."Event No.");
-                    Page.RunModal(0, INDESADVHeaderArchive_LT);
+                    PageManagement.PageRunModal(INDESADVHeaderArchive_LT);
                 end;
             Rec."Document Type"::"IN ORDERS":
                 begin
                     INORDERSHeaderArchive_LT.Reset();
                     INORDERSHeaderArchive_LT.SetRange("Event No.", Rec."Event No.");
-                    Page.RunModal(0, INORDERSHeaderArchive_LT);
+                    PageManagement.PageRunModal(INORDERSHeaderArchive_LT);
                 end;
             /*
               "Document Type"::"IN SLSRPT":
@@ -313,7 +315,7 @@ page 5079499 "BET FN EDI Event Journal"
                 begin
                     ININVOICHeaderArchive_LT.Reset();
                     ININVOICHeaderArchive_LT.SetRange("Event No.", Rec."Event No.");
-                    Page.RunModal(0, ININVOICHeaderArchive_LT);
+                    PageManagement.PageRunModal(ININVOICHeaderArchive_LT);
                 end;
 
             else

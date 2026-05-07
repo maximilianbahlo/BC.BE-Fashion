@@ -20,6 +20,11 @@ codeunit 5407619 "Fash Avail Calc Event Bridge"
     /// Raised before CalcSums is executed on filtered records during availability calculation.
     /// Allows subscribers to add or modify filters on the record
     /// </summary>
+    /// <param name="AvailabilityEntry">Availability entry used as calculation context.</param>
+    /// <param name="LocationCode">Location code used for filtering.</param>
+    /// <param name="CompanyName">Company name used for cross-company calculation.</param>
+    /// <param name="PositiveAdjustment">Specifies whether positive adjustments are being calculated.</param>
+    /// <param name="ItemJournalLine">Item journal line record that can be filtered by subscribers.</param>
     [IntegrationEvent(false, false)]
     internal procedure OnGetItemJournalLineQty_OnBeforeCalcSums(AvailabilityEntry: Record "Availability Entry"; LocationCode: Code[10]; CompanyName: Text[30]; PositiveAdjustment: Boolean; var ItemJournalLine: Record "Item Journal Line")
     begin

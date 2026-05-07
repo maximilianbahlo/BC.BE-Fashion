@@ -4,7 +4,7 @@ permissionset 5079201 "BET FN Basic"
     ObsoleteState = Pending;
     ObsoleteReason = 'Refactoring of FN permissions - FN26.4';
     ObsoleteTag = '26.4';
-    Caption = 'Fashion Basic';
+    Caption = 'Fashion Basic', MaxLength = 30;
     Assignable = true;
     Access = Public;
     IncludedPermissionSets =

@@ -73,13 +73,14 @@ page 5232674 "BET FN Quality Check Types"
     procedure CallEvaluationCriteria()
     var
         QualityCheckTypeCriteria_LT: Record "BET FN Quality Check Type Crit";
+        PageManagement: Codeunit "Page Management";
     begin
 
         QualityCheckTypeCriteria_LT.Reset();
         QualityCheckTypeCriteria_LT.FilterGroup(2);
         QualityCheckTypeCriteria_LT.SetRange("Quality Check Type", Rec.Code);
         QualityCheckTypeCriteria_LT.FilterGroup(0);
-        Page.RunModal(0, QualityCheckTypeCriteria_LT);
+        PageManagement.PageRunModal(QualityCheckTypeCriteria_LT);
     end;
 }
 

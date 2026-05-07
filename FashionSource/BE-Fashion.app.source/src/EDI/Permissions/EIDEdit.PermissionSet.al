@@ -4,7 +4,7 @@ permissionset 5079317 "EID - Edit"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'BE-terna Fashion IN DESADV, Edit';
+    Caption = 'FN IN DESADV, Edit', MaxLength = 30;
     IncludedPermissionSets = "EID - View";
     Permissions =
         tabledata "BET FN IN DESADV Cor Prot" = Rimd,

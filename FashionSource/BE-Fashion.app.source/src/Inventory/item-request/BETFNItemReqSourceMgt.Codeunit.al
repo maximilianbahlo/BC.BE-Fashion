@@ -28,8 +28,8 @@ codeunit 5079344 "BET FN Item Req. Source Mgt."
     /// <summary>
     /// Updates a Sales Order Line when quantities are received. Attempts to release the Sales Order if there are no remaining Item Request quantities.
     /// </summary>
-    /// <param name="SalesLine">VAR Record "Sales Line".</param>
-    /// <param name="ReceivedQty">Received Quantity.</param>
+    /// <param name="BETFNItemRequestLine">VAR Record "BET FN Item Request Line".</param>
+    /// <param name="SalesLine">Record "Sales Line".</param>
     local procedure UpdateSalesOrderFromQtyReceived(var BETFNItemRequestLine: Record "BET FN Item Request Line"; SalesLine: Record "Sales Line")
     var
         SalesHeader: Record "Sales Header";
@@ -126,6 +126,7 @@ codeunit 5079344 "BET FN Item Req. Source Mgt."
     /// Updates a Sales Order Line when an Item Request Line is cancelled.
     /// </summary>
     /// <param name="SalesLine">Record "Sales Line".</param>
+    /// <param name="BETFNItemRequestLine">Record "BET FN Item Request Line".</param>
     local procedure UpdateSalesOrderFromLineCancel(SalesLine: Record "Sales Line"; BETFNItemRequestLine: Record "BET FN Item Request Line")
     var
         BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";

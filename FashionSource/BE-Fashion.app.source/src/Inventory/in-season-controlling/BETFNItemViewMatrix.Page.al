@@ -797,6 +797,7 @@ page 5232687 "BET FN Item View Matrix"
     procedure DrillDownMovement(var BETFNInSeasonCtrlgMtx: Record "BET FN In Season Ctrlg Mtx"; FieldNo: Integer)
     var
         ItemLedgerEntry: Record "Item Ledger Entry";
+        PageManagement: Codeunit "Page Management";
     begin
         if BETFNInSeasonCtrlgMtx."Line Type" in [BETFNInSeasonCtrlgMtx."Line Type"::Spaceline,
                                                 BETFNInSeasonCtrlgMtx."Line Type"::Size]
@@ -846,7 +847,7 @@ page 5232687 "BET FN Item View Matrix"
                 end;
         end;
 
-        Page.RunModal(0, ItemLedgerEntry);
+        PageManagement.PageRun(ItemLedgerEntry);
     end;
 
     /// <summary>

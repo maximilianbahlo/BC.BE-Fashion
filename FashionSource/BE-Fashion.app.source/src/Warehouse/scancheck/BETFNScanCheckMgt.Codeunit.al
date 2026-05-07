@@ -293,6 +293,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         Item: Record Item;
         WarehouseReceiptLine: Record "Warehouse Receipt Line";
         LineNo: Integer;
+        IdentNosReceiptNotImplementedErr: Label 'Identification numbers for warehouse receipt are not implemented.';
     begin
         GetScanCheckSourceTable(BETFNScanCheckSourceTable, Database::"Warehouse Receipt Header");
 
@@ -328,7 +329,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                 //check ident nr. 
                 Item.Get(WarehouseReceiptLine."Item No.");
                 if Item."BET FN Ident Nos Type Enum" in [Item."BET FN Ident Nos Type Enum"::"Single Ident", Item."BET FN Ident Nos Type Enum"::"Group Ident"] then
-                    Error('Identnummern für Wareneingang nicht implementiert')
+                    Error(IdentNosReceiptNotImplementedErr)
                 /*
                 if ItemLedgerEntry_LTT.FindSet() then begin
                   repeat
@@ -389,6 +390,8 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         PhysInvtRecordLine: Record "Phys. Invt. Record Line";
         Item: Record "Item";
         LineNo: Integer;
+        ColourLevelNotAvailableErr: Label 'FN: Colour is not available on this level.';
+        IdentNosPhysInvNotImplementedErr: Label 'Identification numbers for physical inventory are not implemented.';
     begin
         GetScanCheckSourceTable(BETFNScanCheckSourceTable, Database::"Phys. Invt. Record Header");
 
@@ -412,14 +415,14 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                 if BETFNScanCheckSourceTable."Scan Check Sum Item" then
                     CreateItemLine(BETFNScanCheckLineItem, BETFNScanCheckHeader, PhysInvtRecordLine."Item No.", PhysInvtRecordLine.Quantity, LineNo);
                 if BETFNScanCheckSourceTable."Scan Check Sum Item Colour" then
-                    Error('FN: Farbe auf der Ebene nicht vorhanden');
+                    Error(ColourLevelNotAvailableErr);
                 //CreateItemColourLine(ScanCheckLineColour_LT,ScanCheckHeader_LT,PhysInvtRecordingLine_LT."Item No.",PhysInvtRecordingLine_LT.Colour,PhysInvtRecordingLine_LT.Quantity,LineNo_L);
                 if BETFNScanCheckSourceTable."Scan Check Sum Item Variant" then
                     CreateItemVariantLine(BETFNScanCheckLineVariant, BETFNScanCheckHeader, PhysInvtRecordLine."Item No.", PhysInvtRecordLine."Variant Code", PhysInvtRecordLine.Quantity, LineNo);
                 //check ident nr. 
                 Item.Get(PhysInvtRecordLine."Item No.");
                 if Item."BET FN Ident Nos Type Enum" in [Item."BET FN Ident Nos Type Enum"::"Single Ident", Item."BET FN Ident Nos Type Enum"::"Group Ident"] then
-                    Error('Identnummern für Inventur nicht implementiert');
+                    Error(IdentNosPhysInvNotImplementedErr);
 
                 //Prüfe Identnummern - nicht in Schritt 1
                 /*
@@ -1067,9 +1070,10 @@ codeunit 5407673 "BET FN Scan Check Mgt"
     /// Transfer Header: Check if scanned item has inventory on location.
     /// Purchase Header: Check if scanned item is from vendor.
     /// </summary>
-    /// <param name="BETFNScanCheckHeader"></param>
-    /// <param name="ItemNo"></param>
-    /// <param name="VarCode"></param>
+    /// <param name="BETFNScanCheckHeader">Scan check header used as context for the validation.</param>
+    /// <param name="BETFNScanCheckLine">Current scan check line being processed.</param>
+    /// <param name="ItemNo">Scanned item number.</param>
+    /// <param name="VarCode">Scanned variant code.</param>
     local procedure ChecksOnScanning(BETFNScanCheckHeader: Record "BET FN Scan Check Header"; BETFNScanCheckLine: Record "BET FN Scan Check Line"; ItemNo: Code[20]; VarCode: Code[10])
     var
         Item: Record Item;
@@ -1210,8 +1214,9 @@ codeunit 5407673 "BET FN Scan Check Mgt"
     /// <summary>
     /// Wrapper to finish the scan check, post the document with the scanned quantity and delete the scan check afterwards. 
     /// </summary>
-    /// <param name="BETFNScanCheckHeader"></param>
-    /// <param name="ShowDialog"></param>
+    /// <param name="BETFNScanCheckHeader">Scan check header to finish and post.</param>
+    /// <param name="ShowDialog">Specifies whether confirmation dialogs should be shown.</param>
+    /// <returns>True when finishing and posting the scan check succeeded.</returns>
     procedure FinishScanPostDocDeleteScan(var BETFNScanCheckHeader: Record "BET FN Scan Check Header"; ShowDialog: Boolean): Boolean
     var
         TempBETFNScanCheckHeader: Record "BET FN Scan Check Header" temporary;
@@ -2739,9 +2744,10 @@ codeunit 5407673 "BET FN Scan Check Mgt"
     /// <summary>
     /// Opens an option window where the user can choose whether to scan inbound or outbound. Also it checks if a new scan check has to be created.
     /// </summary>
-    /// <param name="ScanDocumentNo"></param>
-    /// <param name="OpenPage"></param>
-    /// <returns></returns>
+    /// <param name="SourceType">Source type for which the posting option should be selected.</param>
+    /// <param name="ScanDocumentNo">Document number that may be created or opened.</param>
+    /// <param name="OpenPage">Specifies whether the resulting scan page should be opened.</param>
+    /// <returns>True when the posting option window completed successfully.</returns>
     local procedure GetPostingOptionMenuWindow(SourceType: Integer; var ScanDocumentNo: Code[20]; var OpenPage: Boolean): Boolean
     var
         BETFNScanCheckHeader: Record "BET FN Scan Check Header";
@@ -2875,8 +2881,8 @@ codeunit 5407673 "BET FN Scan Check Mgt"
     /// <summary>
     /// Maps the Option field "Source Subtype" of the Scan Check Header With the Document Type of the Purchase Order.
     /// </summary>
-    /// <param name="PurchaseHeader"></param>
-    /// <returns></returns>
+    /// <param name="PurchaseHeader">The purchase header record to map from.</param>
+    /// <returns>The corresponding source subtype option value.</returns>
     procedure GetSourceSubTypeFromPurchaseHeader(PurchaseHeader: Record "Purchase Header"): Option
     begin
         case PurchaseHeader."Document Type" of

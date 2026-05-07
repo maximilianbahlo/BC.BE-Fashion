@@ -16,7 +16,7 @@ codeunit 5079351 "BET FN Unit Cost Mgt."
     /// <param name="VariantCode">Code[20].</param>
     /// <param name="Startdate">Date.</param>
     /// <param name="Season">Code[20].</param>
-    /// <param name="BETFNStandardUnitCost">VAR Record "BET FN Std Unit Cost".</param>
+    /// <param name="BETFNStdUnitCost">VAR Record "BET FN Std Unit Cost".</param>
     /// <returns>Return value of type Boolean.</returns>
     internal procedure GetFNUnitCosts(ItemNo: Code[20]; ColorCode: Code[35]; VariantCode: Code[10]; Startdate: Date; Season: Code[20]; var BETFNStdUnitCost: Record "BET FN Std Unit Cost"): Boolean
     var

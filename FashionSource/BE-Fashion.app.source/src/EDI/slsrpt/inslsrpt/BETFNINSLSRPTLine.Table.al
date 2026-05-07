@@ -344,7 +344,6 @@ table 5079461 "BET FN IN SLSRPT Line"
     /// <summary>
     /// Write Error on INSLSRPT Line
     /// </summary>
-    /// <param name="INSLSRPTLine"></param>
     /// <param name="ErrorText"></param>
     procedure WriteError(ErrorText: Text)
     begin

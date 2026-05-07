@@ -89,7 +89,9 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
     /// </summary>
     /// <param name="SalesLine"></param>
     /// <param name="CustomerCode"></param>
+    /// <param name="ItemNo"></param>
     /// <param name="ItemVariant"></param>
+    /// <param name="UOM"></param>
     /// <param name="CurrencyCode"></param>
     /// <param name="SeasonCode"></param>
     /// <param name="CustomerPriceGroupCode"></param>
@@ -112,6 +114,18 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
     /// <summary>
     /// Assigns all parameters to the corresponding sales line fields
     /// </summary>
+    /// <param name="SalesLine"></param>
+    /// <param name="CustomerCode"></param>
+    /// <param name="ItemNo"></param>
+    /// <param name="ItemVariantCode"></param>
+    /// <param name="UOM"></param>
+    /// <param name="SizeRunCode"></param>
+    /// <param name="SizeCode"></param>
+    /// <param name="ColourCode"></param>
+    /// <param name="CurrencyCode"></param>
+    /// <param name="SeasonCode"></param>
+    /// <param name="CustomerPriceGroupCode"></param>
+    /// <param name="PriceDate"></param>
     local procedure FillSalesLine(var SalesLine: Record "Sales Line"; CustomerCode: Code[20]; ItemNo: Code[20]; ItemVariantCode: Code[10]; UOM: Code[10]; SizeRunCode: Code[20]; SizeCode: Code[10]; ColourCode: Code[35]; CurrencyCode: Code[10]; SeasonCode: Code[10]; CustomerPriceGroupCode: Code[10]; PriceDate: Date)
     var
         BETFNColoursAssigned: Record "BET FN Colours Assigned";
@@ -193,6 +207,7 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
     /// Trigger price calculation on sales line.
     /// </summary>
     /// <param name="SalesLine">target sales line</param>
+    /// <param name="SalesHeader">sales header used for price calculation</param>
     local procedure UpdateUnitPrice(var SalesLine: Record "Sales Line"; SalesHeader: Record "Sales Header")
     var
         PriceCalculation: Interface "Price Calculation";

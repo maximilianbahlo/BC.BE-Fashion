@@ -10,7 +10,7 @@ interface "I Availability Document Calculation"
     /// <summary>
     /// Sets the location information for the availability calculation based on the provided sales line and company name.
     /// </summary>
-    /// <param name="SalesLine">The sales line record to use for location determination.</param>
+    /// <param name="LocationCode">The location code to use for location determination.</param>
     /// <param name="CompanyName">The name of the company for which location information is set.</param>
     /// <returns>A dictionary mapping integer keys to lists of text values representing location information. F.e. the Dictionary can hold  the following informations: Location Codes, Attached to Company Names, Inventory Zone Group Codes</returns>
     procedure CalcLocationInformation(LocationCode: Code[10]; CompanyName: Text[30]): Dictionary of [Integer, List of [Text]]

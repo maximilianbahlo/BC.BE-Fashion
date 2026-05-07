@@ -69,11 +69,11 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
     /// <summary>
     /// Set global filters.
     /// </summary>
-    /// <param name="ItemNoFilter">Text.</param>
-    /// <param name="ColourFilter">Text.</param>
-    /// <param name="LocationFilter">Text.</param>
-    /// <param name="SizeFilter">Text.</param>
-    /// <param name="ItemNo2Filter">Text.</param>
+    /// <param name="ItemNoFilterToSet">Item number filter to apply.</param>
+    /// <param name="ColourFilterToSet">Colour filter to apply.</param>
+    /// <param name="LocationFilterToSet">Location filter to apply.</param>
+    /// <param name="SizeFilterToSet">Size filter to apply.</param>
+    /// <param name="ItemNo2FilterToSet">Secondary item number filter to apply.</param>
     procedure SetFilters(ItemNoFilterToSet: Text; ColourFilterToSet: Text; LocationFilterToSet: Text; SizeFilterToSet: Text; ItemNo2FilterToSet: Text)
     begin
         ItemNoFilterGlobal := ItemNoFilterToSet;
@@ -2247,7 +2247,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
                     ProductionOrder.SetRange("No.", tempBETFNAdvancedInventoryInfo."Document No.");
                     ProductionOrder.FindFirst();
 #pragma warning disable LC0027
-                    Page.Run(Page::"Firm Planned Prod. Order", ProductionOrder);
+                    PageManagement.PageRun(ProductionOrder);
 #pragma warning restore LC0027
                 end;
 

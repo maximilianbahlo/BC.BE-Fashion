@@ -128,6 +128,7 @@
         AdviceHeader_LT: Record "BET FN Advice Header";
         PurchHeader_LT: Record "Purchase Header";
         SalesHeader_LT: Record "Sales Header";
+        PageManagement: Codeunit "Page Management";
     begin
         case Rec."Source Document" of
             Rec."Source Document"::"Purchase Order":
@@ -136,7 +137,7 @@
                     PurchHeader_LT.SetRange("Document Type", PurchHeader_LT."Document Type"::Order);
                     PurchHeader_LT.SetRange("No.", Rec."Source Document No.");
                     PurchHeader_LT.FilterGroup(0);
-                    Page.RunModal(Page::"Purchase Order", PurchHeader_LT);
+                    PageManagement.PageRun(PurchHeader_LT);
 
                     exit;
                 end;
@@ -145,7 +146,7 @@
                     AdviceHeader_LT.FilterGroup(2);
                     AdviceHeader_LT.SetRange("No.", Rec."Source Document No.");
                     AdviceHeader_LT.FilterGroup(0);
-                    Page.RunModal(Page::"BET FN Advice", AdviceHeader_LT);
+                    PageManagement.PageRun(AdviceHeader_LT);
 
                     exit;
                 end;
@@ -155,7 +156,7 @@
                     SalesHeader_LT.SetRange("Document Type", SalesHeader_LT."Document Type"::"Return Order");
                     SalesHeader_LT.SetRange("No.", Rec."Source Document No.");
                     SalesHeader_LT.FilterGroup(0);
-                    Page.RunModal(Page::"Sales Return Order", SalesHeader_LT);
+                    PageManagement.PageRun(SalesHeader_LT);
 
                     exit;
                 end;

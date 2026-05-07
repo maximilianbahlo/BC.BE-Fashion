@@ -17,6 +17,7 @@ codeunit 5079440 "BET FN Item Journal Post Ln FN"
     var
         IsHandled_L: Boolean;
         PostItemJnlLine_L: Boolean;
+        InternalWhsePostingDeprecatedErr: Label 'Internal whse posting via item jnl line is deprecated.';
     begin
         // FN Buchungsfunktion - Buchung einer Item Journal Line mit zugehöriger Warehouse Journal Line
         PostItemJnlLine_L := IsNotInternalWhseMovementBETFN(Rec);
@@ -26,7 +27,7 @@ codeunit 5079440 "BET FN Item Journal Post Ln FN"
 
         // Umlagerung innerhalb eines Lagerorts
         if (not PostItemJnlLine_L) and not (IsNotInternalWhseMovementBETFN(Rec)) then
-            Error('Internal whse posting via item jnl line is deprecated.');
+            Error(InternalWhsePostingDeprecatedErr);
         //PostOnlyInternalWarehouse_FN(Rec, 0);
         //PostOnlyInternalWarehouse_FN(Rec, 1);
 

@@ -18,7 +18,7 @@ permissionset 5138651 "FN Admin, View"
 {
     Assignable = true;
     Access = Public;
-    Caption = 'FN Admin, View';
+    Caption = 'FN Admin, View', MaxLength = 30;
     IncludedPermissionSets =
         "FN Base",
         "FN Core - View",

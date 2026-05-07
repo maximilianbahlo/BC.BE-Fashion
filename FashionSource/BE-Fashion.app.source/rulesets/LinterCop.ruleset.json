@@ -13,19 +13,9 @@
       "justification": "[modified from Info] Confirm() must be implemented through the Confirm Management codeunit"
     },
     {
-      "id": "AC0006",
-      "action": "Info",
-      "justification": "[modified from Warning] Use the Page Management codeunit instead of invoking Page.Run directly"
-    },
-    {
       "id": "AC0008",
       "action": "None",
       "justification": "[modified from Info] DataPerCompany must be explicitly set on table objects"
-    },
-    {
-      "id": "AC0009",
-      "action": "None",
-      "justification": "[modified from Warning] The Caption of permissionset objects should not exceed the maximum length."
     },
     {
       "id": "AC0011",
@@ -104,8 +94,8 @@
     },
     {
       "id": "DC0005",
-      "action": "None",
-      "justification": "[modified from Warning] XML documentation must match procedure signature"
+      "action": "Warning",
+      "justification": "[modified from Info] XML documentation must match procedure signature"
     },
     {
       "id": "LC0003",
@@ -116,11 +106,6 @@
       "id": "LC0007",
       "action": "None",
       "justification": "[modified from Info] Maintainability Index metric"
-    },
-    {
-      "id": "LC0008",
-      "action": "None",
-      "justification": "[modified from Warning] Maintainability Index threshold exceeded"
     },
     {
       "id": "LC0009",
@@ -141,11 +126,6 @@
       "id": "LC0040",
       "action": "None",
       "justification": "[modified from Info] Explicitly set RunTrigger"
-    },
-    {
-      "id": "LC0048",
-      "action": "None",
-      "justification": "[modified from Warning] Error invocation using text constant"
     },
     {
       "id": "LC0054",

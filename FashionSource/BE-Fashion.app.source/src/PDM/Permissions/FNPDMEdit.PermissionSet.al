@@ -4,7 +4,7 @@ permissionset 5079267 "FN PDM - Edit"
 {
     Assignable = true;
     Access = Public;
-    Caption = 'BE-terna Fashion PDM, Edit';
+    Caption = 'FN PDM, Edit', MaxLength = 30;
     IncludedPermissionSets =
         "FN PDM - View",
         "Gen-PDM - Edit",

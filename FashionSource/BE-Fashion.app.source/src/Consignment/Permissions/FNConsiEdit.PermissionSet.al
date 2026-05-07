@@ -4,7 +4,7 @@ permissionset 5079243 "FN Consi - Edit"
 {
     Assignable = true;
     Access = Public;
-    Caption = 'BE-terna Fashion Cosignment, Edit';
+    Caption = 'FN Cosignment, Edit', MaxLength = 30;
     IncludedPermissionSets = "FN Consi - View";
     Permissions =
         tabledata "BET FN Cons. Cleanup Entry" = RIM,

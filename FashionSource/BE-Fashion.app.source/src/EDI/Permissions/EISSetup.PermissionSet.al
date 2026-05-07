@@ -4,6 +4,6 @@ permissionset 5079349 "EIS - Setup"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'BE-terna Fashion IN SLSRPT, Setup';
+    Caption = 'FN IN SLSRPT, Setup', MaxLength = 30;
     IncludedPermissionSets = "Gen-EDI - Setup";
 }

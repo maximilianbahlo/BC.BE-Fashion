@@ -5,7 +5,7 @@ permissionset 5079213 "FN Core - Edit"
 {
     Assignable = true;
     Access = Public;
-    Caption = 'BE-terna Fashion Core, Edit';
+    Caption = 'FN Core, Edit', MaxLength = 30;
     IncludedPermissionSets =
         "FN Core - View",
         "Foundation - Edit",

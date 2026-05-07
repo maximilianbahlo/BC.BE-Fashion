@@ -28,6 +28,7 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         HideDialog_G: Boolean;
         DifferenceDocumentLineAndDocumentNoErr: Label '%1 in Document Line differs from %1 in Document Header', Comment = '%1';
         ErrorInLinesErr: Label 'Error in lines.', MaxLength = 250;
+        ToBeClarifiedErr: Label 'Zu klären';
         FileHasAlreadyBeenImportedErr: Label 'The file has already been imported. (Phys. Invt. document no. : %1, Phys. Invt. Recording no.: %2).', Comment = '%1 %2';
         OpenFileFailedErr: Label 'Open File failed';
 
@@ -56,7 +57,7 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
     //     BatchNamePhysInvCreated_L: Code[10];
     //     Text005_L: Label 'Weitere Inventuren können erst nach Abschluss dieser Inventur errichtet werden.';
     begin
-        Error('Zu klären');
+        Error(ToBeClarifiedErr);
         /*
         PhysInventoryMgtLine_LT.Reset();
         PhysInventoryMgtLine_LT.COPYFILTERS(PhysInventoryMgtLine_PT);
@@ -976,7 +977,7 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         UploadResult: Boolean;
         NVInStream: InStream;
         NVOutStream: OutStream;
-        ErrorMessage: Text;
+        ErrorMessage: ErrorInfo;
     begin
         // ExtFilter examples: 'csv,txt' if you only accept *.csv and *.txt or '*.*' if you accept any extensions
         ClearLastError();
@@ -991,8 +992,8 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
             CopyStream(NVOutStream, NVInStream);
             exit(Name);
         end;
-        ErrorMessage := GetLastErrorText();
-        if ErrorMessage <> '' then
+        ErrorMessage.Message := GetLastErrorText();
+        if ErrorMessage.Message() <> '' then
             Error(ErrorMessage);
 
         exit('');

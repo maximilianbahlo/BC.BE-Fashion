@@ -4,7 +4,7 @@ permissionset 5079464 "MDA-Whse - Edit"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'FN Master Data Whse., Edit';
+    Caption = 'FN Master Data Whse., Edit', MaxLength = 30;
     IncludedPermissionSets = "MDA-Whse - View";
     Permissions =
         tabledata "BET FN Shipping Unit" = RIMD,

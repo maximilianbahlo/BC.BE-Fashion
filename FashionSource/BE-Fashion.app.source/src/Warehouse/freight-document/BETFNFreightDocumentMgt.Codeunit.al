@@ -705,6 +705,7 @@ codeunit 5407716 "BET FN Freight Document Mgt"
         TempWarehouseShipmentHeader_LTT: Record "Warehouse Shipment Header" temporary;
         NotEveryPackageAddedToPostedWHSShipmentErr: Label 'Not all packages of posted warehouse shipment %1 were added to a packing list.\\Packing list: %2 packages \Posted warehouse shipment: %3 packages.', Comment = '%1 %2 %3';
         NotEveryPackageAddedToWHSShipmentErr: Label 'Not all packages of warehouse shipment %1 were added to a packing list.\\Packing list: %2 packages \Warehouse shipment: %3 packages.', Comment = '%1 %2 %3';
+        ProgrammingErrorErr: Label 'Programming Error';
     begin
         //Prüfen, das alle vom Typ Pakete oder geb. Pakete enthaltene WA's/ geb. WA's auch alle Pakete in der Liste sind.
         FreightDocumentLine_LT.Reset();
@@ -717,7 +718,7 @@ codeunit 5407716 "BET FN Freight Document Mgt"
         TempWarehouseShipmentHeader_LTT.Reset();
         TempWarehouseShipmentHeader_LTT.DeleteAll();
         if not TempWarehouseShipmentHeader_LTT.IsTemporary() then
-            Error('Programming Error');
+            Error(ProgrammingErrorErr);
 
         FreightDocumentLine_LT.FindSet(false);
         repeat

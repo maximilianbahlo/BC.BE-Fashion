@@ -320,7 +320,9 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
     /// <summary>
     /// Check Package quantity equals picked quantity
     /// </summary>
-    /// <param name="WarehouseShipmentLine"></param>
+    /// <param name="WarehouseShipmentLine">Warehouse shipment line whose package quantity is validated.</param>
+    /// <param name="Location">Location setup used for the validation.</param>
+    /// <param name="ValidateQtyToShip">Specifies whether quantity-to-ship validation remains active.</param>
     local procedure CheckPackageQuantityIsQtyPicked(var WarehouseShipmentLine: Record "Warehouse Shipment Line"; Location: Record Location; var ValidateQtyToShip: Boolean)
     var
         BETFNPackageLine: Record "BET FN Package Line";
@@ -804,16 +806,16 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
     /// <summary>
     /// CheckIsBlocked.
     /// </summary>
-    /// <param name="WhseShptHeader_PT">VAR Record "Warehouse Shipment Header".</param>
+    /// <param name="WarehouseShipmentHeader">VAR Record "Warehouse Shipment Header".</param>
     procedure CheckIsBlocked(var WarehouseShipmentHeader: Record "Warehouse Shipment Header")
     var
         WhseShptHeader_PT: Record "Warehouse Shipment Header";
-        ErrorMessage: Text;
+        ErrorMessage: ErrorInfo;
         WhseShipmentCannotBeReleasedErr: Label 'Warehouse Shipment %1 can not be released. Credit Limit of Customer %2 will be exceed.', Comment = '%1: Number %2: Customer name';
     begin
         // Prüfen ob durch Kreditlimit gesperrt
         if WarehouseShipmentHeader."BET FN Blocked" then begin
-            ErrorMessage := 'BET FN Blocked:' + StrSubstNo(WhseShipmentCannotBeReleasedErr, WhseShptHeader_PT."No.", WhseShptHeader_PT."BET FN Customer Name");
+            ErrorMessage.Message('BET FN Blocked:' + StrSubstNo(WhseShipmentCannotBeReleasedErr, WhseShptHeader_PT."No.", WhseShptHeader_PT."BET FN Customer Name"));
             Error(ErrorMessage);
         end;
     end;

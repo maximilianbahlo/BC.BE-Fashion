@@ -4,7 +4,7 @@ permissionset 5079246 "FN CRM - Edit"
 {
     Assignable = true;
     Access = Public;
-    Caption = 'BE-terna Fashion CRM, Edit';
+    Caption = 'FN CRM, Edit', MaxLength = 30;
     IncludedPermissionSets =
         "FN CRM - View",
         "MAI - Edit",

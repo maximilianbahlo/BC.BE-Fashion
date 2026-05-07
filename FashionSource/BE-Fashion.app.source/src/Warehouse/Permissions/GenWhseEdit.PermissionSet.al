@@ -4,7 +4,7 @@ permissionset 5079288 "Gen-Whse - Edit"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'FN Gen. Warehouse, Edit';
+    Caption = 'FN Gen. Warehouse, Edit', MaxLength = 30;
     IncludedPermissionSets = "Gen-Whse - View";
     Permissions =
         tabledata "BET FN Logistician Cue" = RIMD,

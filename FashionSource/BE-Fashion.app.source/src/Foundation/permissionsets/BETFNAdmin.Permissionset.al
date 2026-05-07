@@ -4,7 +4,7 @@
 /// </summary>
 permissionset 5079200 "BET FN Admin"
 {
-    Caption = 'BE-terna Fashion Admin';
+    Caption = 'FN Admin', MaxLength = 30;
     Access = Public;
     Assignable = true;
     IncludedPermissionSets = "FN Intercomp - Setup",

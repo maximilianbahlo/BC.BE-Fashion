@@ -4,7 +4,7 @@ permissionset 5079282 "Foundation - Edit"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'FN Foundation, Edit';
+    Caption = 'FN Foundation, Edit', MaxLength = 30;
     IncludedPermissionSets = "Foundation - View";
     Permissions =
         tabledata "BET FN Fashion Cue" = RIMD,

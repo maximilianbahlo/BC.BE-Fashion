@@ -4,7 +4,7 @@ permissionset 5079252 "FN Dim - Edit"
 {
     Assignable = true;
     Access = Public;
-    Caption = 'BE-terna Fashion Dimension, Edit';
+    Caption = 'FN Dimension, Edit', MaxLength = 30;
     IncludedPermissionSets = "FN Dim - View";
     Permissions =
         tabledata "BET FN Fashion Default Dim" = RIMD,

@@ -4,7 +4,7 @@ permissionset 5079284 "Gen-EDI - View"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'BE-terna Fashion EDI General, View';
+    Caption = 'FN EDI General, View', MaxLength = 30;
     Permissions =
         tabledata "BET FN EDI Cue" = R,
         tabledata "BET FN EDI Setup" = R,

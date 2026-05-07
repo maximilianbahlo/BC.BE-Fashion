@@ -162,12 +162,15 @@ pageextension 5407878 "BET FN Purchase Order List Ext" extends "Purchase Order L
                 trigger OnAction()
                 var
                     PurchHead_LT: Record "Purchase Header";
+                    BETFNOTBStatistic: Page "BET FN OTB Statistic";
                 begin
                     PurchHead_LT.Reset();
                     PurchHead_LT.SetRange("Document Type", Rec."Document Type");
                     PurchHead_LT.SetRange("No.", Rec."No.");
-                    if PurchHead_LT.Find('-') then
-                        Page.RunModal(Page::"BET FN OTB Statistic", PurchHead_LT);
+                    if PurchHead_LT.Find('-') then begin
+                        BETFNOTBStatistic.SetRecord(PurchHead_LT);
+                        BETFNOTBStatistic.RunModal();
+                    end;
                 end;
             }
         }

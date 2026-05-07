@@ -4,7 +4,7 @@ permissionset 5079460 "PPP - View"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'FN Picking Proposal, View';
+    Caption = 'FN Picking Proposal, View', MaxLength = 30;
     Permissions =
         tabledata "BET FN Fashion Setup" = R,
         tabledata "BET FN Picking Prpsl Bat Setup" = R,

@@ -1140,12 +1140,17 @@ page 5407509 "BET FN Scanpage Control Scng"
     local procedure SetError(ErrorMsg_P: Text)
     var
         ConfirmManagement: Codeunit "Confirm Management";
+        ErrorInfo: ErrorInfo;
     begin
         this.ErrorMsg_G := ErrorMsg_P;
         if this.PlayScanErrorSound then
             CurrPage.BETADDSoundHandler.Play("BET ADD AudioType"::ErrorScan);
-        if this.HideMsgAndThrowErr_G then
-            Error(this.ErrorMsg_G);  // needed for automatic testing
+
+        if this.HideMsgAndThrowErr_G then begin
+            ErrorInfo.Message(this.ErrorMsg_G);
+            Error(ErrorInfo);  // needed for automatic testing
+        end;
+
         while not ConfirmManagement.GetResponse(this.ErrorMsg_G, false) do;
     end;
 

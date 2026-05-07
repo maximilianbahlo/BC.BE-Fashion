@@ -4,7 +4,7 @@ permissionset 5138665 "FN Obsoleted Objects"
 {
     Assignable = false;
     Access = Internal;
-    Caption = 'BE-terna Fashion Obsoleted Objects - Internal Use Only';
+    Caption = 'FN Obsoleted Objects Internal', MaxLength = 30;
     Permissions =
 #pragma warning disable AL0432
         tabledata "BET FN RECADV Diff IN Qty Cse" =,

@@ -4,7 +4,7 @@ permissionset 5138657 "FN EDI Retail, Edit"
 {
     Assignable = true;
     Access = Public;
-    Caption = 'BE-terna Fashion Retail-EDI, Edit';
+    Caption = 'FN Retail-EDI, Edit', MaxLength = 30;
     IncludedPermissionSets =
         "FN EDI Retail, View",
         "Gen-EDI - Edit",

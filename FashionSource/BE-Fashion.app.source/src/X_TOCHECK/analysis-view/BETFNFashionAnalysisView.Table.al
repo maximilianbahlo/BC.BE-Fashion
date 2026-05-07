@@ -171,7 +171,6 @@ table 5079342 "BET FN Fashion Analysis View"
         NewAnalysisViewEntry_GT: Record "BET FN Fashion Analy View Ent";
         Dim_GT: Record Dimension;
         DimensionCanOnlyBeUsedOnceErr: Label '%1\You cannot use the same dimension twice in the same analysis view.', Comment = '%1';
-        DimensionInUseErr: Label 'The dimension %1 is used in the analysis view %2 %3.', Comment = '%1, %2, %3';
         UpdateHasBeenInterruptedErr: Label 'The update has been interrupted in response to the warning.';
 
     procedure AnalysisViewReset()
@@ -199,13 +198,13 @@ table 5079342 "BET FN Fashion Analysis View"
     local procedure CheckDimIsRetained(ObjectType_P: Integer; ObjectID_P: Integer; DimCode_P: Code[20]; AnalysisViewCode_P: Code[10]; AnalysisViewName_P: Text[50])
     var
         SelectedDim_LT: Record "Selected Dimension";
-        YouMustRetainDimensionErr: Label ' You must therefore retain the dimension to keep consistency between the analysis view and the G/L entries.';
-        ErrorMsgErr: Text;
+        ErrorInfo: ErrorInfo;
+        YouMustRetainDimensionConsistencyErr: Label 'The dimension %1 is used in the analysis view %2 %3. You must therefore retain the dimension to keep consistency between the analysis view and the G/L entries.', Comment = '%1: dimension code, %2: analysis view code, %3: analysis view name';
     begin
         if DimCode_P <> '' then
             if not SelectedDim_LT.Get(UserId(), ObjectType_P, ObjectID_P, '', DimCode_P) then begin
-                ErrorMsgErr := DimensionInUseErr + YouMustRetainDimensionErr;
-                Error(ErrorMsgErr, DimCode_P, AnalysisViewCode_P, AnalysisViewName_P);
+                ErrorInfo.Message(StrSubstNo(YouMustRetainDimensionConsistencyErr, DimCode_P, AnalysisViewCode_P, AnalysisViewName_P));
+                Error(ErrorInfo);
             end;
     end;
 

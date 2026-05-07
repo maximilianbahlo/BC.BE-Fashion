@@ -85,6 +85,8 @@ table 5407706 "BET FN EDI Error Codes  Arch"
 
     trigger OnRename()
     begin
+#pragma warning disable LC0048
         Error('Verboten.');
+#pragma warning restore LC0048
     end;
 }

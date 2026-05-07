@@ -66,7 +66,7 @@ codeunit 5079275 "BET FN Fashion Setup Wizard"
     /// </summary>
     /// <param name="Checkstatus">Boolean.</param>
     /// <param name="BETFNFashionSetup">VAR Record "BET FN Fashion Setup".</param>
-    /// <returns>Return value of type Boolean.</returns>
+    /// <remarks>Applies the default setup values to the provided Fashion Setup record.</remarks>
     procedure CreateMasterDataDefaultSettings(Checkstatus: Boolean; var BETFNFashionSetup: Record "BET FN Fashion Setup")
     begin
         BETFNFashionSetup."Use FN Item Variant" := Checkstatus;

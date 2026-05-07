@@ -4,7 +4,7 @@ permissionset 5079370 "PRM - View"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'FN Price Management, View';
+    Caption = 'FN Price Management, View', MaxLength = 30;
     Permissions =
         tabledata "BET FN Fashion Setup" = R,
         tabledata "BET FN Posted Price Mgt Dtl Ln" = R,

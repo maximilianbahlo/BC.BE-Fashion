@@ -4,7 +4,7 @@ permissionset 5079347 "EIS - View"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'BE-terna Fashion IN SLSRPT, View';
+    Caption = 'FN IN SLSRPT, View', MaxLength = 30;
     Permissions =
         tabledata "BET FN IN SLSRPT Header" = R,
         tabledata "BET FN IN SLSRPT Line" = R,

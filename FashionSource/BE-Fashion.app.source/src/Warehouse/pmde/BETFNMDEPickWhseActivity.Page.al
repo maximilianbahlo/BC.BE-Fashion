@@ -327,7 +327,7 @@ page 5407679 "BET FN MDE Pick Whse Activity"
         WarehouseActivityHeader: Record "Warehouse Activity Header";
         WarehouseActivityLine: Record "Warehouse Activity Line";
         BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
-        BETFNMDEPickWhseMgt: Codeunit "BET FN MDE Pick Whse Mgt";   
+        BETFNMDEPickWhseMgt: Codeunit "BET FN MDE Pick Whse Mgt";
         DeactivateScan_G: Boolean;
         ScanQty_G: Decimal;
         TotalQty_G: Decimal;
@@ -485,11 +485,14 @@ page 5407679 "BET FN MDE Pick Whse Activity"
     procedure SetParameters(LocationCode_P: Code[10]; UserID_P: Code[50]; WhseActivityNo_P: Code[20]; FromExternal_P: Boolean)
     var
         ErrorText: Text;
+        ErrorInfo: ErrorInfo;
         RequestPageUpdate: Boolean;
     begin
         WarehouseActivityHeader.Get(WarehouseActivityHeader.Type::Pick, WhseActivityNo_P);
-        if not BETFNMDEPickWhseMgt.GetWarehouseActivityLine(WarehouseActivityHeader, WarehouseActivityLine, ErrorText) then
-            Error(ErrorText);
+        if not BETFNMDEPickWhseMgt.GetWarehouseActivityLine(WarehouseActivityHeader, WarehouseActivityLine, ErrorText) then begin
+            ErrorInfo.Message(ErrorText);
+            Error(ErrorInfo);
+        end;
 
         BETFNMDEGeneralMgt.LookUpActivityHeader(WarehouseActivityHeader, TempBETFNMDEProcess, WarehouseActivityHeader."No.", Enum::"BET FN Picking Type"::"Single Order");
         BETFNMDEPickWhseMgt.InitMDEProcessFromPick(TempBETFNMDEProcess, WarehouseActivityHeader, WarehouseActivityLine."Whse. Document No.");

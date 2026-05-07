@@ -68,7 +68,9 @@ codeunit 5407608 "Avail Entry Event Bridge"
     /// - Always assign back to RecordVariant if you modify the record
     /// - Use RecordRef.Number() to identify the table, never rely on field presence
     /// </summary>
-    /// <param name="AvailabilityEntry">The availability entry context for the calculation</param>
+    /// <param name="SalesLine">Sales line used as source context for the availability initialization.</param>
+    /// <param name="BETFNAvailabilityEntry_Date">Availability entry grouped by date.</param>
+    /// <param name="BETFNAvailabilityEntry_Variant">Availability entry grouped by variant.</param>
     /// <param name="RecordVariant">The record with filters to be used in CalcSums. Check type with RecordRef and modify filters as needed.</param>
 
     [IntegrationEvent(false, false)]

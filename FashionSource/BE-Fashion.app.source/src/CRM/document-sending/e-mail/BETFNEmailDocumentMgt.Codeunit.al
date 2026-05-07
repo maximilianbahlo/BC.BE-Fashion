@@ -152,6 +152,7 @@ codeunit 5079207 "BET FN Email Document Mgt"
     /// <summary>
     /// Creates a new Email document entry.
     /// </summary>
+    /// <param name="SourceNo"></param>
     /// <param name="SourceType"></param>
     /// <param name="SourceSystemId"></param>
     /// <param name="Manual"></param>
@@ -164,6 +165,7 @@ codeunit 5079207 "BET FN Email Document Mgt"
     /// <summary>
     /// Creates a new Email document entry.
     /// </summary>
+    /// <param name="SourceNo"></param>
     /// <param name="SourceType"></param>
     /// <param name="SourceSystemId"></param>
     /// <param name="Manual"></param>
@@ -449,10 +451,12 @@ codeunit 5079207 "BET FN Email Document Mgt"
         EmailSubject: Text[250];
         FileName: Text[250];
         BodyText: Text;
+
         AttachmentStream: InStream;
         IsHandled: Boolean;
         EmailScenario: Enum "Email Scenario";
         ReportSelectionUsage: Enum "Report Selection Usage";
+        NoPdfReportConfigurationFoundErr: Label 'No PDF report configuration found for email attachment. Please check the report selection setup for usage %1 and customer %2.', Comment = '%1 = report selection usage, %2 = customer no.';
     begin
         OnBeforeSendEmailDocumentEntry(BETFNEmailDocumentEntry, IsHandled);
 
@@ -483,7 +487,7 @@ codeunit 5079207 "BET FN Email Document Mgt"
 
                 AttachmentBlob.CreateInStream(AttachmentStream);
             end else
-                Error('No PDF report configuration found for email attachment. Please check the report selection setup for usage %1 and customer %2.', ReportSelectionUsage, CustomerNo);
+                Error(NoPdfReportConfigurationFoundErr, ReportSelectionUsage, CustomerNo);
 
             // Create HTML body and set it
             CreateAndSetHTMLBodyForMail(ReportSelectionUsage, BodyBlob, CustomerNo, BodyText, SourceRecord);
@@ -529,8 +533,10 @@ codeunit 5079207 "BET FN Email Document Mgt"
     /// <summary>
     /// Saves the Pdf via External Document Storage Interface.
     /// </summary>
-    /// <param name="BETFNEmailDocumentEntry">The Email document entry.</param>    
+    /// <param name="BETFNEmailDocumentEntry">The Email document entry.</param> 
+    /// <param name="TempReportSelections">The report selections used for the email generation.</param>   
     /// <param name="TempBlob">The blob that contains the printed report.</param>
+    /// <param name="FileName">The name of the file to be saved.</param>
     local procedure StreamBlobToExtendedDoc(BETFNEmailDocumentEntry: Record "BET FN Email Document Entry"; TempReportSelections: Record "Report Selections" temporary; TempBlob: Codeunit "Temp Blob"; FileName: Text[250])
     var
         BETFNFashionDocument: Record "BET FN Fashion Document";

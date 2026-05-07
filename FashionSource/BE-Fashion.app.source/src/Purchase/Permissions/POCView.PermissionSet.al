@@ -4,7 +4,7 @@ permissionset 5079429 "POC - View"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'FN Component Providing, View';
+    Caption = 'FN Component Providing, View', MaxLength = 30;
     Permissions =
         tabledata "BET FN Providing Setup" = R,
         tabledata "BET FN Component Providing Hdr" = R,

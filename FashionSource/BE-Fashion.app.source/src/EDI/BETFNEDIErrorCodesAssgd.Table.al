@@ -75,6 +75,8 @@ table 5407705 "BET FN EDI Error Codes Assgd"
 
     trigger OnRename()
     begin
+#pragma warning disable LC0048
         Error('Verboten.');
+#pragma warning restore LC0048
     end;
 }

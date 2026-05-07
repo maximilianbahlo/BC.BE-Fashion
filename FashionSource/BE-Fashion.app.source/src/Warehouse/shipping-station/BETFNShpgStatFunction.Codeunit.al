@@ -11,14 +11,16 @@
     internal procedure CheckShippingStationFeature()
     var
         BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
+        ShipFeatureErr: Label 'Shipping Station feature is not enabled.';
     begin
         if not BETFNFeatureKeyMgt.IsShippingStationEnabled() then
-            Error('Shipping Station feature is not enabled.');
+            Error(ShipFeatureErr);
     end;
 
     /// <summary>
     /// Checks if Shipping Station Feature is enabled and sets "Shipping Station" field visibility
     /// </summary>
+    /// <returns>True when the Shipping Station feature is enabled.</returns>
     internal procedure SetShippingStationVisibility(): Boolean
     var
         BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
@@ -32,6 +34,8 @@
     /// <summary>
     /// Checks if User is already assigned to a shipping station different from the scanned one
     /// </summary>
+    /// <param name="Input">Scanned shipping station code.</param>
+    /// <returns>True when the scanned shipping station can be used by the current user.</returns>
     internal procedure CheckShippingStation(Input: Text): Boolean
     var
         ShippingStation: Record "BET FN Shipping Station";
@@ -48,7 +52,8 @@
 
     /// <summary>
     /// Gets the Shipping Station Code for the logged in User
-    ///</summary>
+    /// </summary>
+    /// <returns>Shipping station code assigned to the current user.</returns>
     internal procedure GetShippingStationCode(): Code[10]
     var
         ShippingStation: Record "BET FN Shipping Station";
@@ -60,9 +65,11 @@
     end;
 
     /// <summary>
-    /// Updates the Shipping Station Field
-    /// returns Shipping Station Code
+    /// Updates the Shipping Station Field.
+    /// Returns the Shipping Station Code.
     /// </summary>
+    /// <param name="ShippingStation">Shipping station record to assign to the current user.</param>
+    /// <returns>Shipping station code after the update.</returns>
     internal procedure UpdateShippingStationValue(ShippingStation: Record "BET FN Shipping Station"): Code[10]
     var
         ShippingStationCode: Code[10];
@@ -75,8 +82,9 @@
     end;
 
     /// <summary>
-    /// Updates assigned Printers in PrinterSelection Table for the logged in User
+    /// Updates assigned Printers in PrinterSelection Table for the logged in User.
     /// </summary>
+    /// <param name="ShippingStationCode">Shipping station code whose printer assignments should be applied.</param>
     internal procedure UpdatePrinterSelection(ShippingStationCode: Code[10])
     var
         PrinterSelectionTable: Record "Printer Selection";

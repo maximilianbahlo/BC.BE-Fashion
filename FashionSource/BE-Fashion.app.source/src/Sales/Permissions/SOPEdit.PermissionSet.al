@@ -4,7 +4,7 @@ permissionset 5079449 "SOP - Edit"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'FN Sales Order, Edit';
+    Caption = 'FN Sales Order, Edit', MaxLength = 30;
     IncludedPermissionSets = "SOP - View";
     Permissions =
         tabledata "BET FN Combine Documents Plan." = RIMD,

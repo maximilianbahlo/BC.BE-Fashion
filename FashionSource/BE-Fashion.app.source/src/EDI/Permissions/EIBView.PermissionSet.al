@@ -4,7 +4,7 @@ permissionset 5079322 "EIB - View"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'BE-terna Fashion IN INVOIC, View';
+    Caption = 'FN IN INVOIC, View', MaxLength = 30;
     Permissions =
         tabledata "BET FN IN INVOIC Header" = R,
         tabledata "BET FN IN INVOIC Header Ext" = R,

@@ -4,7 +4,7 @@ permissionset 5079348 "EIS - Edit"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'BE-terna Fashion IN SLSRPT, Edit';
+    Caption = 'FN IN SLSRPT, Edit', MaxLength = 30;
     IncludedPermissionSets = "EIS - View";
     Permissions =
         tabledata "BET FN IN SLSRPT Header" = Rimd,

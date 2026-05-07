@@ -23,7 +23,7 @@ codeunit 5079399 "BET FN Currency Plan Mgt"
     /// <summary>
     /// ---GetPurchaseOrders.
     /// </summary>
-    /// <param name="CurrencyPlanHeader">VAR Record "BET FN Currency Plan Header".</param>
+    /// <param name="BETFNCurrencyPlanHeader">VAR Record "BET FN Currency Plan Header".</param>
     internal procedure GetPurchaseOrders(var BETFNCurrencyPlanHeader: Record "BET FN Currency Plan Header")
     var
         PurchaseHeader: Record "Purchase Header";
@@ -110,7 +110,7 @@ codeunit 5079399 "BET FN Currency Plan Mgt"
     /// <summary>
     /// ---CalculateConsumption.
     /// </summary>
-    /// <param name="CurrencyPlanHeader">Record "BET FN Currency Plan Header".</param>
+    /// <param name="BETFNCurrencyPlanHeader">Record "BET FN Currency Plan Header".</param>
     internal procedure "---CalculateConsumption"(BETFNCurrencyPlanHeader: Record "BET FN Currency Plan Header")
     var
         BETFNCurrencyPlanLine: Record "BET FN Currency Plan Line";
@@ -402,7 +402,8 @@ codeunit 5079399 "BET FN Currency Plan Mgt"
     /// <summary>
     /// CalculateCurrencyFactor(CurrencyPlanHeader_PT: Record BET FN Currency Plan Header) Währungsfaktor.
     /// </summary>
-    /// <returns>Return value of type Decimal.</returns>
+    /// <param name="BETFNCurrencyPlanHeader">Currency plan header used to derive the currency factor.</param>
+    /// <returns>Calculated currency factor for the currency plan header.</returns>
     internal procedure CalculateCurrencyFactor(BETFNCurrencyPlanHeader: Record "BET FN Currency Plan Header") CalculatedCurrencyFactor: Decimal
     begin
         BETFNCurrencyPlanHeader.CalcFields("Planned Amount", "Planned Amount (LCY)");
@@ -415,6 +416,11 @@ codeunit 5079399 "BET FN Currency Plan Mgt"
     /// <summary>
     /// Converts an amount from a foreign currency (FCY) to local currency (LCY).
     /// </summary>
+    /// <param name="Date">Exchange rate date.</param>
+    /// <param name="Currency">Currency code of the FCY amount.</param>
+    /// <param name="Amount">Amount in foreign currency.</param>
+    /// <param name="Currency Factor">Currency factor used for the conversion.</param>
+    /// <returns>Converted amount in local currency.</returns>
     internal procedure CalcLCY(Date: Date; Currency: Code[10]; Amount: Decimal; "Currency Factor": Decimal): Decimal
     var
         Currency2: Record Currency;
@@ -501,8 +507,7 @@ codeunit 5079399 "BET FN Currency Plan Mgt"
     /// <summary>
     /// UpdateCurrencyPlanLinesFromT38.
     /// </summary>
-    /// <param name="PurchaseHeader">Record "Purchase Header".</param>
-    /// <param name="WithConfirm">Boolean.</param>
+    /// <param name="BETFNCurrencyPlanLine">Currency plan line that determines which related lines should be deleted.</param>
     local procedure DeleteCurrencyLine(var BETFNCurrencyPlanLine: Record "BET FN Currency Plan Line")
     var
         PurchaseHeader: Record "Purchase Header";

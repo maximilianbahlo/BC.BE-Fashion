@@ -4,7 +4,7 @@ permissionset 5079440 "MDA-Sales - Edit"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'FN Master Data Sales, Edit';
+    Caption = 'FN Master Data Sales, Edit', MaxLength = 30;
     IncludedPermissionSets = "MDA-Sales - View";
     Permissions =
         tabledata "BET FN Agent" = RIMD,

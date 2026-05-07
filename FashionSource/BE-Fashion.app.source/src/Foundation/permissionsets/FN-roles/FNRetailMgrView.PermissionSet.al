@@ -7,7 +7,7 @@ permissionset 5138641 "FN Retail Mgr, View"
 {
     Assignable = true;
     Access = Public;
-    Caption = 'FN Retail Mgr, View';
+    Caption = 'FN Retail Mgr, View', MaxLength = 30;
     IncludedPermissionSets =
         "FN Base",
         "FN Core - View",

@@ -4,7 +4,7 @@ permissionset 5138655 "FN AllObj Base"
 {
     Assignable = false;
     Access = Internal;
-    Caption = 'FN AllObj Base';
+    Caption = 'FN AllObj Base', MaxLength = 30;
     Permissions =
         table * = X,
         page * = X,

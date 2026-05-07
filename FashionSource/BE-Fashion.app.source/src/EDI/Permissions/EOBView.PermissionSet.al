@@ -4,7 +4,7 @@ permissionset 5079325 "EOB - View"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'BE-terna Fashion OUT INVOIC, View';
+    Caption = 'FN OUT INVOIC, View', MaxLength = 30;
     Permissions =
         tabledata "BET FN OUT INVOIC Header" = R,
         tabledata "BET FN OUT INVOIC Hdr Ext" = R,

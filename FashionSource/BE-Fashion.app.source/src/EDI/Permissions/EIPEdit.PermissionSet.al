@@ -4,7 +4,7 @@ permissionset 5079342 "EIP - Edit"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'BE-terna Fashion IN PRICAT, Edit';
+    Caption = 'FN IN PRICAT, Edit', MaxLength = 30;
     IncludedPermissionSets = "EIP - View";
     Permissions =
         tabledata "BET FN IN PRICAT Header" = RiMd,

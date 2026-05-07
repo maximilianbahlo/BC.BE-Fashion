@@ -4,7 +4,7 @@ permissionset 5079311 "EII - View"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'BE-terna Fashion IN INVRPT, View';
+    Caption = 'FN IN INVRPT, View', MaxLength = 30;
     Permissions =
         tabledata "BET FN EDI Ptnr INVRPT Doc Typ" = R,
         tabledata "BET FN IN INVRPT Header" = R,

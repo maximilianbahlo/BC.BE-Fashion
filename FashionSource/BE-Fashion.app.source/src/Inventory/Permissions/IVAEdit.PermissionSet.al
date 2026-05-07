@@ -4,7 +4,7 @@ permissionset 5079401 "IVA - Edit"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'FN Inventory Valuation, Edit';
+    Caption = 'FN Inventory Valuation, Edit', MaxLength = 30;
     IncludedPermissionSets = "IVA - View";
     Permissions =
         tabledata "BET FN Inventory Val. Header" = RIMD,

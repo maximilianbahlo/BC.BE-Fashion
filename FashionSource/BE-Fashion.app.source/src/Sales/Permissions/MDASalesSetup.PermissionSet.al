@@ -4,7 +4,7 @@ permissionset 5079441 "MDA-Sales - Setup"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'FN Master Data Sales, Setup';
+    Caption = 'FN Master Data Sales, Setup', MaxLength = 30;
     Permissions =
         tabledata "BET FN Fashion Setup" = RIMd,
         tabledata "BET FN Customer Block Reason" = RIMD,

@@ -824,9 +824,9 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
     /// <summary>
     /// ValidateShadowStockLocation to verify if the selected "Location Code" or "New Location Code" is a Shadow Location and needs special Posting Groups.
     /// </summary>
-    /// <param name="Rec">VAR Record "Item Journal Line".</param>
-    /// <param name="xRec">VAR Record "Item Journal Line".</param>
-    /// <param name="FieldNo">Integer.</param>  
+    /// <param name="ItemJournalLine">VAR Record "Item Journal Line".</param>
+    /// <param name="xItemJournalLine">VAR Record "Item Journal Line".</param>
+    /// <param name="CurrFieldNo">Integer.</param>
     internal procedure ValidateShadowStock(var ItemJournalLine: Record "Item Journal Line"; var xItemJournalLine: Record "Item Journal Line"; CurrFieldNo: Integer)
     var
         Location: Record Location;
@@ -1003,11 +1003,7 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
             BETFNItemJnlLineFunctions.CalcUnitCostConsignment(ItemJournalLine);
     end;
 
-    /// <summary>
-    /// UpdateRealGrossSalesPriceLCY_FN.
-    /// </summary>
-    /// <param name="ItemJournalLine"></param>
-    /// <param name="xItemJournalLine"></param>
+    // UpdateRealGrossSalesPriceLCY_FN.
     procedure UpdateRealGrossSalesPriceLCY_FN(var ItemJournalLine: Record "Item Journal Line"; var xItemJournalLine: Record "Item Journal Line"; CurrFieldNo: Integer)
     var
         Item_LT: Record Item;

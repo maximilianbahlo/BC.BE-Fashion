@@ -4,7 +4,7 @@ permissionset 5079473 "PPA - Edit"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'FN Package Preacqu., Edit';
+    Caption = 'FN Package Preacqu., Edit', MaxLength = 30;
     IncludedPermissionSets = "PPA - View";
     Permissions =
         tabledata "BET FN Supplier Portal Cue" = RIMD,

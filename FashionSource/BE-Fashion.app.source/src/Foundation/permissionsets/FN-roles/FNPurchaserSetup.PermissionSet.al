@@ -12,7 +12,7 @@ permissionset 5138640 "FN Purchaser, Setup"
 {
     Assignable = true;
     Access = Public;
-    Caption = 'FN Purchaser, Setup';
+    Caption = 'FN Purchaser, Setup', MaxLength = 30;
     IncludedPermissionSets =
         "FN Base",
         "Gen-Purch - Setup",

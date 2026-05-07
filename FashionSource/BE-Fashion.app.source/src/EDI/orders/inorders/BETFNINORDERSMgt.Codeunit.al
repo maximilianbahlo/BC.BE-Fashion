@@ -235,7 +235,9 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         // Check if unintendet errors occurred during archiving (Archive container not available, login error e.g.)
         if HasCollectedErrors() then begin
             System.GetCollectedErrors(true).Get(1, Error);
+#pragma warning disable LC0048
             Error(Error.Message()); // Rollback Everything, Event Journal Entry will be created in ImportSingleEDIFile
+#pragma warning restore LC0048
         end else begin
             Commit(); // save importet data after Archiving
             TempINORDERSHeader_LTT.Reset();
@@ -919,12 +921,11 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
     end;
 
     /// <summary>
-    /// Get Sell-to Customer from GLN Buyer
+    /// Get Sell-to Customer from GLN Buyer.
     /// </summary>
-    /// <param name="INORDERSHeader_PT"></param>
-    /// <param name="EDIErrorCodesSetup_LT"></param>
-    /// <param name="Customer"></param>
-    /// <param name="Parameter"></param>
+    /// <param name="INORDERSHeader_PT">IN ORDERS header being validated.</param>
+    /// <param name="EDIErrorCodesSetup">EDI error code setup used for logging validation errors.</param>
+    /// <param name="Customer">Resolved sell-to customer.</param>
 
     local procedure GetEDIParticipantCustomerGLN(var INORDERSHeader_PT: Record "BET FN IN ORDERS Header"; var EDIErrorCodesSetup: Record "BET FN EDI Error Codes Setup"; var Customer: Record Customer)
     var
@@ -950,10 +951,9 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
     /// <summary>
     /// Get Bill-to Customer INORDER from GLN Invoice Recipient
     /// </summary>
-    /// <param name="INORDERSHeader_PT"></param>
-    /// <param name="EDIErrorCodesSetup"></param>
-    /// <param name="Customer"></param>
-    /// <param name="Parameter"></param>
+    /// <param name="INORDERSHeader_PT">IN ORDERS header being validated.</param>
+    /// <param name="EDIErrorCodesSetup">EDI error code setup used for logging validation errors.</param>
+    /// <param name="Customer">Resolved bill-to customer.</param>
 
     local procedure GetEDIParticipantInvoiceGLN(var INORDERSHeader_PT: Record "BET FN IN ORDERS Header"; var EDIErrorCodesSetup: Record "BET FN EDI Error Codes Setup"; var Customer: Record Customer)
     var
@@ -978,10 +978,9 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
     /// <summary>
     /// Get Ship-to Code from GLN Consignee
     /// </summary>
-    /// <param name="INORDERSHeader"></param>
-    /// <param name="EDIErrorCodesSetup"></param>
-    /// <param name="Parameter"></param>
-    /// <param name="CodeBuffer_L"></param>
+    /// <param name="INORDERSHeader">IN ORDERS header being validated.</param>
+    /// <param name="EDIErrorCodesSetup">EDI error code setup used for logging validation errors.</param>
+    /// <param name="CodeBuffer_L">Resolved ship-to code.</param>
 
     local procedure GetParticipantConsigneeGLN(var INORDERSHeader: Record "BET FN IN ORDERS Header"; var EDIErrorCodesSetup: Record "BET FN EDI Error Codes Setup"; var CodeBuffer_L: Code[10])
     var

@@ -65,12 +65,14 @@ codeunit 5079217 "BET FN Advice Import Info Mgt"
     var
         AdviceHeader_LT: Record "BET FN Advice Header";
         PurchaseHeader_LT: Record "Purchase Header";
+        PurchaseOrder: Page "Purchase Order";
     begin
         case BETFNAdvcInfoBufferMDE."Source Type" of
             Database::"Purchase Header":
                 begin
                     PurchaseHeader_LT.Get(PurchaseHeader_LT."Document Type"::Order, BETFNAdvcInfoBufferMDE."Source No.");
-                    Page.RunModal(Page::"Purchase Order", PurchaseHeader_LT);
+                    PurchaseOrder.SetRecord(PurchaseHeader_LT);
+                    PurchaseOrder.RunModal();
                 end;
             Database::"BET FN Advice Header":
                 begin

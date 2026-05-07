@@ -28,6 +28,7 @@ codeunit 5138697 "BET FN Phys Invt OrdFnsh Funcs"
     var
         PhysInvtOrderLine2_LT: Record "Phys. Invt. Order Line";
         ErrorText_L: Text[250];
+        ErrorInfo: ErrorInfo;
     begin
         // Allow Phys. Inventory Order Lines without recording --> Code copied and modified from COD5880 "Phys. Invt. Order Finish" Procedure "CheckOrderLine"
         CheckLine_FN(PhysInvtOrderLine_PT);
@@ -39,8 +40,10 @@ codeunit 5138697 "BET FN Phys Invt OrdFnsh Funcs"
         if not IsHandled_P then
             if PhysInvtOrderHeader_PT.GetSamePhysInvtOrderLine(
               PhysInvtOrderLine_PT, ErrorText_L, PhysInvtOrderLine2_LT) > 1
-            then
-                Error(ErrorText_L);
+            then begin
+                ErrorInfo.Message(ErrorText_L);
+                Error(ErrorInfo);
+            end;
         IsHandled_P := true;
     end;
 

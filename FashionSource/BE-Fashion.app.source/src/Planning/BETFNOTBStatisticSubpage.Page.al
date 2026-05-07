@@ -235,6 +235,7 @@ page 5138635 "BET FN OTB Statistic Subpage"
     var
         TempLine_GTT: Record "BET FN OTB Statistic Line" temporary;
         PurchaseHeader_GT: Record "Purchase Header";
+        PageManagement: Codeunit "Page Management";
         LevelControl1Visible_G: Boolean;
         LevelControl2Visible_G: Boolean;
         LevelControl3Visible_G: Boolean;
@@ -318,22 +319,22 @@ page 5138635 "BET FN OTB Statistic Subpage"
         case TableNo_P of
             Database::Location:        // ### Filiale
                 if Location_LT.Get(CopyStr(Code_P, 1, MaxStrLen(Location_LT.Code))) then
-                    Page.RunModal(0, Location_LT);
+                    PageManagement.PageRun(Location_LT);
             Database::Vendor:        // ### Lieferant
                 if Vendor_LT.Get(Code_P) then
-                    Page.RunModal(0, Vendor_LT);
+                    PageManagement.PageRun(Vendor_LT);
             Database::"Item Category":      // ### WG
                 if ItemCat_LT.Get(Code_P) then
-                    Page.RunModal(0, ItemCat_LT);
+                    PageManagement.PageRun(ItemCat_LT);
             Database::"BET FN Division":   // ### Abteilung
                 if Division_LT.Get(CopyStr(Code_P, 1, MaxStrLen(Division_LT.Code))) then
-                    Page.RunModal(0, Division_LT);
+                    PageManagement.PageRun(Division_LT);
             Database::"BET FN Brand":   // ### Marke
                 if Brand_LT.Get(CopyStr(Code_P, 1, MaxStrLen(Brand_LT.Code))) then
-                    Page.RunModal(0, Brand_LT);
+                    PageManagement.PageRun(Brand_LT);
             Database::"BET FN Main Waregroup":   // ### HWG
                 if MainWG_LT.Get(CopyStr(Code_P, 1, MaxStrLen(MainWG_LT.Code))) then
-                    Page.RunModal(0, MainWG_LT);
+                    PageManagement.PageRun(MainWG_LT);
         end;
     end;
 

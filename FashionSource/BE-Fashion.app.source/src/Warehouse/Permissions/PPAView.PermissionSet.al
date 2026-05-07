@@ -4,7 +4,7 @@ permissionset 5079472 "PPA - View"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'FN Package Preacqu., View';
+    Caption = 'FN Package Preacqu., View', MaxLength = 30;
     Permissions =
         tabledata "BET FN Supplier Portal Cue" = R,
         tabledata "BET FN Package Pre. Setup" = R,

@@ -4,7 +4,7 @@ permissionset 5079367 "NOS - View"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'FN NOS Replenishment, View';
+    Caption = 'FN NOS Replenishment, View', MaxLength = 30;
     Permissions =
         tabledata "BET FN Keep In Stock Qties" = R,
         tabledata "BET FN NOS Correction Factor" = R,

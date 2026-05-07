@@ -361,6 +361,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
     local procedure TestToGetTransferHeader(var TargetTransferHeader: Record "Transfer Header"; SourceDocumentType: Option " ","Pull Back Document","Restacking Document","Price Labeling"; SourceDocumentNo: Code[20]; FromLocationCode: Code[10]; ToLocationCode: Code[10]): Boolean
     var
         TransferHeader: Record "Transfer Header";
+        NotImplementedErr: Label 'Not Implemented!';
     begin
         TransferHeader.Reset();
         if SourceDocumentType = SourceDocumentType::"Restacking Document" then
@@ -368,7 +369,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
         if SourceDocumentType = SourceDocumentType::"Pull Back Document" then
             TransferHeader.SetRange("BET FN Source Type", Database::"BET FN Pull Back Scan Request");
         if SourceDocumentType = SourceDocumentType::"Price Labeling" then
-            Error('Not Implemented!');
+            Error(NotImplementedErr);
         TransferHeader.SetRange("BET FN Source Subtype", 0);
         TransferHeader.SetRange("BET FN Source No", SourceDocumentNo);
         TransferHeader.SetRange("Transfer-from Code", FromLocationCode);

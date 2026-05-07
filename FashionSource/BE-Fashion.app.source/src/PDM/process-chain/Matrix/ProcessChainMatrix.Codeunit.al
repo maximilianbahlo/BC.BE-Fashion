@@ -1,6 +1,7 @@
 namespace BeTerna.PDM.ProcessChain.Matrix;
 using BeTerna.PDM.ProcessChain.Document;
 using BeTerna.PDM.ProcessChain.Template;
+using Microsoft.Utilities;
 
 codeunit 5232580 "Process Chain Matrix"
 {
@@ -38,13 +39,14 @@ codeunit 5232580 "Process Chain Matrix"
     procedure ShowTaskForResponsibilityAndDateFilter(ResponsibilityFilter: Text; DueDateFilter: Text)
     var
         ProcessChainLn: Record "Process Chain Ln";
+        PageManagement: Codeunit "Page Management";
     begin
         ProcessChainLn.Reset();
         ProcessChainLn.SetCurrentKey(Responsibility, Status, "Due Date");
         ProcessChainLn.SetRange(Status, ProcessChainLn.Status::Open);
         ProcessChainLn.SetFilter(Responsibility, ResponsibilityFilter);
         ProcessChainLn.SetFilter("Due Date", DueDateFilter);
-        Page.Run(0, ProcessChainLn);
+        Page.Run(PageManagement.GetDefaultLookupPageIDByVar(ProcessChainLn), ProcessChainLn);
     end;
 
     /// <summary>
@@ -99,12 +101,13 @@ codeunit 5232580 "Process Chain Matrix"
     procedure ShowStatusLnForProcessChainTaskAndProcessChainDocument(ProcessChainHdr: Record "Process Chain Hdr"; ProcessChainTemplLn: Record "Process Chain Templ Ln")
     var
         ProcessChainLn: Record "Process Chain Ln";
+        PageManagement: Codeunit "Page Management";
     begin
         ProcessChainLn.Reset();
         ProcessChainLn.SetRange("Document No.", ProcessChainHdr."No.");
         ProcessChainLn.SetRange("Process Chain Tmpl Code", ProcessChainTemplLn.Code);
         ProcessChainLn.SetRange("Task Code", ProcessChainTemplLn."Task Code");
-        Page.Run(0, ProcessChainLn);
+        Page.Run(PageManagement.GetDefaultLookupPageIDByVar(ProcessChainLn), ProcessChainLn);
     end;
 
 }

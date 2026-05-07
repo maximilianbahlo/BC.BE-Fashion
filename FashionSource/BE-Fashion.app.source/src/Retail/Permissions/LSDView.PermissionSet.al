@@ -4,7 +4,7 @@ permissionset 5079391 "LSD - View"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'FN Store Distribution, View';
+    Caption = 'FN Store Distribution, View', MaxLength = 30;
     Permissions =
         tabledata "BET FN Distribution Entry" = R,
         tabledata "BET FN Distribution Hdr Purch" = R,

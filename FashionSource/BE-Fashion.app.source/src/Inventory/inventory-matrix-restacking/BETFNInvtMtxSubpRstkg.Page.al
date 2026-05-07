@@ -1404,11 +1404,11 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
     local procedure CallRestackFromField(Variant_P: Code[10]; QuantityField_P: Code[10])
     var
-        ErrorText_L: Text[100];
+        ErrorText_L: ErrorInfo;
     begin
         if (Rec."Line Type" = Rec."Line Type"::Inventory) and (Rec."Location Code" <> '') then begin
-            ErrorText_L := Restacking(Rec, Variant_P, QuantityField_P, true);
-            if ErrorText_L <> '' then
+            ErrorText_L.Message := Restacking(Rec, Variant_P, QuantityField_P, true);
+            if ErrorText_L.Message() <> '' then
                 Error(ErrorText_L);
             CurrPage.Update(false);
         end;
@@ -1545,7 +1545,7 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
         MatrixLineRecRef: RecordRef;
         i_L: Integer;
         LastRestackingQuantity_L: Integer;
-        ErrorText_L: Text;
+        ErrorText_L: ErrorInfo;
     begin
         if (Rec."Line Type" <> Rec."Line Type"::Inventory) or (Rec."Location Code" = '') then
             exit;
@@ -1559,12 +1559,12 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
             if Format(MatrixLineRecRef.Field(300 + i_L)) <> '' then begin
                 if (RestackingType_G = RestackingType_G::Deliver) then
                     if Format(MatrixLineRecRef.Field(i_L)) <> '' then
-                        ErrorText_L := Restacking(Rec, Format(MatrixLineRecRef.Field(300 + i_L)), Format(MatrixLineRecRef.Field(i_L)), i_L = Rec.FieldNo("Field 40"));
+                        ErrorText_L.Message := Restacking(Rec, Format(MatrixLineRecRef.Field(300 + i_L)), Format(MatrixLineRecRef.Field(i_L)), i_L = Rec.FieldNo("Field 40"));
 
                 if (RestackingType_G = RestackingType_G::Receive) then
-                    ErrorText_L := Restacking(Rec, Format(MatrixLineRecRef.Field(300 + i_L)), Format(MatrixLineRecRef.Field(i_L)), i_L = Rec.FieldNo("Field 40"));
+                    ErrorText_L.Message := Restacking(Rec, Format(MatrixLineRecRef.Field(300 + i_L)), Format(MatrixLineRecRef.Field(i_L)), i_L = Rec.FieldNo("Field 40"));
 
-                if ErrorText_L <> '' then
+                if ErrorText_L.Message() <> '' then
                     Error(ErrorText_L);
             end;
 
@@ -1994,6 +1994,7 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
     var
         InventoryRestacking_LT: Record "BET FN Inventory Rstkg Lns";
         TempInventoryRestacking_LTT: Record "BET FN Inventory Rstkg Lns" temporary;
+        PageManagement: Codeunit "Page Management";
     begin
         TempInventoryRestacking_LTT.Reset();
         TempInventoryRestacking_LTT.DeleteAll();
@@ -2022,7 +2023,7 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
                 TempInventoryRestacking_LTT.Insert();
             until InventoryRestacking_LT.Next() = 0;
 
-        Page.RunModal(0, TempInventoryRestacking_LTT);
+        PageManagement.PageRunModal(TempInventoryRestacking_LTT);
     end;
 
     local procedure ProcessItemTracking()

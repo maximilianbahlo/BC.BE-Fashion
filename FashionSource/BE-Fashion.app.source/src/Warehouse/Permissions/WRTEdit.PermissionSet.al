@@ -4,7 +4,7 @@ permissionset 5079470 "WRT - Edit"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'FN Whse. Receipt, Edit';
+    Caption = 'FN Whse. Receipt, Edit', MaxLength = 30;
     IncludedPermissionSets = "WRT - View";
     Permissions =
         tabledata "BET FN Warehouse Rcpt Ln Mtx" = RIMD,

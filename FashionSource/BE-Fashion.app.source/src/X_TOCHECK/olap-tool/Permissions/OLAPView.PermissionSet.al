@@ -4,7 +4,7 @@ permissionset 5138634 "OLAP - View"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'FN OLAP Tool, View';
+    Caption = 'FN OLAP Tool, View', MaxLength = 30;
     Permissions =
         tabledata "BET FN BI Test Tool Parameter" = R,
         tabledata "BET FN BI Test Tool Results" = R,

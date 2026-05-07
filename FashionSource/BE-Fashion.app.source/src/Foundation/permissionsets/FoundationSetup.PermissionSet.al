@@ -4,7 +4,7 @@ permissionset 5079283 "Foundation - Setup"
 {
     Assignable = false;
     Access = Internal;
-    Caption = 'FN Foundation, Setup';
+    Caption = 'FN Foundation, Setup', MaxLength = 30;
     Permissions =
         tabledata "BET FN Barcode Key EAN" = RIMD,
         tabledata "BET FN Document Footer Setup" = RIMD,

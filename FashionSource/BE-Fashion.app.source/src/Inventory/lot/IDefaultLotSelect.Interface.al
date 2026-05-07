@@ -9,7 +9,6 @@ interface "I Default Lot Select"
     /// Shows the default lots for the given variant record and source code.
     /// </summary>
     /// <param name="VariantRecord"></param>
-    /// <param name="SourceCode"></param>
     /// <param name="CollectedDefaultLotHeaders"></param>
     procedure ShowDefaultLots(VariantRecord: Variant; var CollectedDefaultLotHeaders: Record "Default Lot Header")
 
@@ -17,7 +16,6 @@ interface "I Default Lot Select"
     /// Gets the default lots for the given variant record and source code.
     /// </summary>
     /// <param name="VariantRecord"></param>
-    /// <param name="SourceCode"></param>
     /// <param name="CollectedDefaultLotHeaders"></param>
     procedure GetDefaultLots(VariantRecord: Variant; var CollectedDefaultLotHeaders: Record "Default Lot Header")
 

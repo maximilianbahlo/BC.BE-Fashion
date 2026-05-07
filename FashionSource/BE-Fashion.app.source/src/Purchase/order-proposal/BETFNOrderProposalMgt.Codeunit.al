@@ -604,10 +604,12 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
     procedure ShowOrders(OrderProposalHeader_PT: Record "BET FN Order Proposal Header")
     var
         PurchHeader_LT: Record "Purchase Header";
+        PurchaseOrderList: Page "Purchase Order List";
     begin
         PurchHeader_LT.SetCurrentKey("BET FN Order Proposal No");
         PurchHeader_LT.SetRange("BET FN Order Proposal No", OrderProposalHeader_PT."No.");
-        Page.RunModal(Page::"Purchase Order List", PurchHeader_LT);
+        PurchaseOrderList.SetTableView(PurchHeader_LT);
+        PurchaseOrderList.RunModal();
     end;
 
     procedure ShowSalesOrderLines(OrderProposalLine_PT: Record "BET FN Order Proposal Line")

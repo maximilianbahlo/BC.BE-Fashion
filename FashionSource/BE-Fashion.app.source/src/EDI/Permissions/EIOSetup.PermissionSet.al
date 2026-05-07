@@ -4,6 +4,6 @@ permissionset 5079310 "EIO - Setup"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'BE-terna Fashion IN ORDERS, Setup';
+    Caption = 'FN IN ORDERS, Setup', MaxLength = 30;
     IncludedPermissionSets = "Gen-EDI - Setup";
 }

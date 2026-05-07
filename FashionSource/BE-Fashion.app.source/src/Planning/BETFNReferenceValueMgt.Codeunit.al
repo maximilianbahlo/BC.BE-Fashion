@@ -47,6 +47,7 @@ codeunit 5138637 "BET FN Reference Value Mgt"
         pos_L: Integer;
         total_L: Integer;
         CalculateReferenceValuesLbl: Label 'Calculate reference values\@1@@@@@@@@@@@@@@@@@@@@@@@';
+        NotFoundErr: Label '%1 not found.', Comment = '%1 = Table caption';
         Filtertext_L: Text[1024];
         FiltertextTemp_L: Text[1024];
     begin
@@ -56,7 +57,7 @@ codeunit 5138637 "BET FN Reference Value Mgt"
 
         //### Daten nicht aus Cache verwenden, sondern neu vom Server holen:
         if FashionStatEntry_LT.IsEmpty() then
-            Error('%1 not found.', FashionStatEntry_LT.TableCaption());
+            Error(NotFoundErr, FashionStatEntry_LT.TableCaption());
 
         PlanSetup_LT.Get(0);
         PlanStat_LT.Reset();

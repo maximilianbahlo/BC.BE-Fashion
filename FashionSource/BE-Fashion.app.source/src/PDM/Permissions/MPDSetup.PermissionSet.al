@@ -4,7 +4,7 @@ permissionset 5079411 "MPD - Setup"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'FN Admeasurement, Setup';
+    Caption = 'FN Admeasurement, Setup', MaxLength = 30;
     Permissions =
         tabledata "BET FN PDM Setup" = RIMd,
         tabledata "BET FN Admeasurement Template" = RIMD,

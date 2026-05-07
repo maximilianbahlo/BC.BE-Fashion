@@ -4,6 +4,6 @@ permissionset 5079313 "EII - Setup"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'BE-terna Fashion IN INVRPT, Setup';
+    Caption = 'FN IN INVRPT, Setup', MaxLength = 30;
     IncludedPermissionSets = "Gen-EDI - Setup";
 }

@@ -13,7 +13,7 @@ permissionset 5138639 "FN Purchaser, Edit"
 {
     Assignable = true;
     Access = Public;
-    Caption = 'FN Purchaser, Edit';
+    Caption = 'FN Purchaser, Edit', MaxLength = 30;
     IncludedPermissionSets =
         "FN Purchaser, View",
         "Gen-Purch - Edit",

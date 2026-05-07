@@ -48,6 +48,7 @@ codeunit 5079302 "BET FN Rej. Transfer Order Mgt"
     /// Will Reject an released and not posted Transfer Order created from the Item Request. Rejects the lines and quantity that are specified in the item request document but not findable in the transfer order. If there is no difference, the whole transfer order will be rejected.
     /// </summary>
     /// <param name="TransferHeader"></param>
+    /// <param name="isCompleteReject">Specifies whether the transfer order should be rejected completely.</param>
     local procedure RejectItemRequest(var TransferHeader: Record "Transfer Header"; isCompleteReject: Boolean)
     var
         BETFNItemRequestHeader: Record "BET FN Item Request Header";
@@ -365,8 +366,8 @@ codeunit 5079302 "BET FN Rej. Transfer Order Mgt"
     /// Checks the shipped and outstanding quantity on the Transfer Order Line.
     /// </summary>
     /// <param name="TransferHeader">The selected Transfer Order</param>
-    local procedure CheckTransferOrderInTransitQtyExists(TransferHeader: Record "Transfer Header"):
-                                Boolean
+    /// <returns>True when quantities are still in transit; otherwise false.</returns>
+    local procedure CheckTransferOrderInTransitQtyExists(TransferHeader: Record "Transfer Header"): Boolean
     var
         TransferLine: Record "Transfer Line";
         NoRejectionMsg:
@@ -395,6 +396,7 @@ codeunit 5079302 "BET FN Rej. Transfer Order Mgt"
     /// Checks the Cancel Reason on the Transfer Order Line.
     /// </summary>
     /// <param name="TransferHeader">The selected Transfer Order</param>
+    /// <param name="ShowDialog">Specifies whether the user confirmation dialog should be shown.</param>
     /// <returns>true if every line has a Cancel Reason</returns>
     local procedure CheckCancelReasonCode(TransferHeader: Record "Transfer Header"; ShowDialog: Boolean): Boolean
     var

@@ -5,7 +5,7 @@ permissionset 5079281 "Foundation - View"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'FN Foundation, View';
+    Caption = 'FN Foundation, View', MaxLength = 30;
     Permissions =
         tabledata "BET FN Barcode Key EAN" = R,
         tabledata "BET FN Document Footer Setup" = R,

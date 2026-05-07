@@ -4,7 +4,7 @@ permissionset 5079314 "EOD - View"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'BE-terna Fashion OUT DESADV, View';
+    Caption = 'FN OUT DESADV, View', MaxLength = 30;
     Permissions =
         tabledata "BET FN VERPAC Line" = R,
         tabledata "BET FN OUT DESADV Header" = R,

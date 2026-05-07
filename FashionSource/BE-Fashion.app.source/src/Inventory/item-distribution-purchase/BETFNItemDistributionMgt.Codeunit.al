@@ -2758,7 +2758,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
     /// <summary>
     /// CheckOpenItemDistribution.
     /// </summary>
-    /// <param name="PurchHeader_PT">Record "Purchase Header".</param>
+    /// <param name="PurchaseHeader">Record "Purchase Header".</param>
     procedure CheckOpenItemDistribution(PurchaseHeader: Record "Purchase Header")
     var
         BETFNDistributionHdrPurch: Record "BET FN Distribution Hdr Purch";

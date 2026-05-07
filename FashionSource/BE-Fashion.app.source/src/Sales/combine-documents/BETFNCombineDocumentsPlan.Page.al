@@ -176,7 +176,7 @@ page 5079275 "BET FN Combine Documents Plan."
     /// Sets the Editable property of Interval-specific fields on the page.
     /// </summary>
     /// <param name="BETFNCombineDocumentsPlan">Record that is being displayed.</param>
-    /// <param name="FromValidation">If true, a CurrPage.SaveRecord will be performed before updating.</param>
+    /// <param name="WithSaveRecord">If true, a CurrPage.SaveRecord will be performed before updating.</param>
     local procedure SetEditable(BETFNCombineDocumentsPlan: Record "BET FN Combine Documents Plan."; WithSaveRecord: Boolean)
     begin
         if WithSaveRecord then

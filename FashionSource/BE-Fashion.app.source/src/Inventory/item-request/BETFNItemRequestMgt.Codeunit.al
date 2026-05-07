@@ -499,7 +499,7 @@ codeunit 5079295 "BET FN Item Request Mgt"
     /// <summary>
     /// Creates an Item Request Line for a Sales Line and a requested quantity. Creates a new Item Request Header if necessary.
     /// </summary>
-    /// <param name="SalesLine">The Sales Header of the Sales Line.</param>/// 
+    /// <param name="SalesHeader">The Sales Header of the Sales Line.</param>
     /// <param name="SalesLine">The Sales Line for which to create the Item Request Line.</param>
     /// <param name="Quantity">The requested quantity.</param>
     /// <param name="BETFNItemRequestLine">The created Item Request Line.</param>

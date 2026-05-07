@@ -421,10 +421,11 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
     end;
 
     /// <summary>
-    /// Write bin proposal on warehouse activity document
+    /// Write bin proposal on warehouse activity document.
     /// </summary>
-    /// <param name="TempBETFNMDEProcess"></param>
-    /// <param name="Location"></param>
+    /// <param name="TempBETFNMDEProcess">Temporary MDE process buffer.</param>
+    /// <param name="TempWarehouseActivityLine">Temporary warehouse activity lines to update with the proposal.</param>
+    /// <param name="Location">Location used to derive the bin proposal.</param>
     local procedure WriteBinProposalToWarehouseActivityLine(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; var TempWarehouseActivityLine: Record "Warehouse Activity Line" temporary; Location: Record Location)
     var
         TempBinContent: Record "Bin Content" temporary;
@@ -765,8 +766,9 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
     /// <summary>
     /// Set Qty. to handle on warehouse activity line
     /// </summary>
-    /// <param name="WarehouseActivityHeader"></param>
-    /// <param name="TempBETFNMDEProcess"></param>    
+    /// <param name="WarehouseActivityHeader">Warehouse activity header whose lines are updated.</param>
+    /// <param name="TempBETFNMDEProcess">Temporary MDE process buffer that contains the scanned quantities.</param>
+    /// <param name="WarehouseActionType">Warehouse action type to update.</param>
     local procedure SetQuantityToHandle(WarehouseActivityHeader: Record "Warehouse Activity Header"; TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; WarehouseActionType: Enum "Warehouse Action Type")
     var
         TakeWarehouseActivityLine: Record "Warehouse Activity Line";

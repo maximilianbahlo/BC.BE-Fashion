@@ -468,12 +468,13 @@ codeunit 5232633 "Fashion Availability Calc" implements "I Availability Calculat
     /// AvailabilityEntry_LaterAvailability --> for forward analysis of whether availabilities could be covered by future values
     /// AvailabilityEntry_FinalAvailability --> final entry table
     /// </summary>
+    /// <param name="TempAvailabilityParameter"></param>
     /// <param name="AvailabilityEntry_Variant"></param>
     /// <param name="AvailabilityEntry_NegativeAvailability"></param>
     /// <param name="AvailabilityEntry_EarlierAvailability"></param>
     /// <param name="AvailabilityEntry_LaterAvailability"></param>
     /// <param name="AvailabilityEntry_FinalAvailability"></param>
-    /// <param name="AvailabilityApplyEntry"></param>
+    /// <param name="AvailabilityApplyEntry">Apply entries collected during the availability calculation.</param>
     local procedure CalculateAvailability(var TempAvailabilityParameter: Record "Availability Parameter" temporary;
                                                 var AvailabilityEntry_Variant: Record "Availability Entry";
                                                 var AvailabilityEntry_NegativeAvailability: Record "Availability Entry";

@@ -4,7 +4,7 @@ permissionset 5079329 "EOI - Edit"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'BE-terna Fashion OUT INVRPT, Edit';
+    Caption = 'FN OUT INVRPT, Edit', MaxLength = 30;
     IncludedPermissionSets = "EOI - View";
     Permissions =
         tabledata "BET FN OUT INVRPT Header" = Rimd,

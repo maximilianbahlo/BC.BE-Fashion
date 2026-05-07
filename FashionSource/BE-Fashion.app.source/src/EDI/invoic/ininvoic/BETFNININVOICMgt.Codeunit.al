@@ -413,7 +413,9 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         // Check if unintendet errors occurred during archiving (Archive container not available, login error e.g.)
         if HasCollectedErrors() then begin
             System.GetCollectedErrors(true).Get(1, Error);
+#pragma warning disable LC0048
             Error(Error.Message()); // Rollback Everything, Event Journal Entry will be created in ImportSingleEDIFile
+#pragma warning restore LC0048
         end else begin
             Commit(); // save importet data after Archiving
             TempININVOICHeaderTemp_LTT.Reset();

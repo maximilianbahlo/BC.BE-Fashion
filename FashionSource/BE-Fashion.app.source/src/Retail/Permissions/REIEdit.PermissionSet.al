@@ -4,7 +4,7 @@ permissionset 5079377 "REI - Edit"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'FN Restacking Instruction, Edit';
+    Caption = 'FN Restacking Instr., Edit', MaxLength = 30;
     Permissions =
         tabledata "BET FN Restacking Header" = RIMD,
         tabledata "BET FN Restacking Item Colour" = RIMD,

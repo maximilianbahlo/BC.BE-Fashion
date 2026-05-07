@@ -128,6 +128,7 @@
     /// Retrieves the vendor number from the Intercompany Setup for IC Drop Shipping purchase orders.
     /// </summary>
     /// <param name="BETFNIntercompanySetup">The Intercompany Setup record containing the vendor configuration.</param>
+    /// <param name="SalesHeader">Sales header used as context for vendor selection.</param>
     /// <returns>The vendor number configured for IC Drop Shipping. Raises an error if not configured.</returns>
     /// <remarks>
     /// This procedure provides an extension point through the OnBeforeGetVendorNo event, allowing customization
@@ -155,6 +156,7 @@
     /// Retrieves the purchase order type variable from the Intercompany Setup for IC Drop Shipping purchase orders.
     /// </summary>
     /// <param name="BETFNIntercompanySetup">The Intercompany Setup record containing the purchase order type configuration.</param>
+    /// <param name="SalesHeader">Sales header used as context for order type selection.</param>
     /// <returns>The purchase order type variable configured for IC Drop Shipping. Raises an error if not configured.</returns>
     /// <remarks>
     /// This procedure provides an extension point through the OnBeforeGetOrderTypeVariable event, allowing

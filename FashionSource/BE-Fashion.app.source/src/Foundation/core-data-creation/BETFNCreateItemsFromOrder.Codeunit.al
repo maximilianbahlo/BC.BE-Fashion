@@ -582,6 +582,7 @@ codeunit 5079300 "BET FN Create Items From Order"
     /// Creating Item from Purchase Line.
     /// </summary>
     /// <param name="PurchaseLine"></param>
+    /// <param name="Item"></param>
     /// <param name="NoSeries"></param>
     local procedure ItemCreationFromOrderline(var PurchaseLine: Record "Purchase Line"; var Item: Record Item; NoSeries: Code[20])
     begin
@@ -644,6 +645,8 @@ codeunit 5079300 "BET FN Create Items From Order"
     /// <summary>
     /// Is Handling the Size Runs from the purchase line to the item.
     /// </summary>
+    /// <param name="Item"></param>
+    /// <param name="PurchaseLine"></param>
     local procedure SizeRunsHandling(var Item: Record Item; var PurchaseLine: Record "Purchase Line")
     var
         BETFNSizeRunsAssigned: Record "BET FN Size Runs Assigned";
@@ -661,6 +664,7 @@ codeunit 5079300 "BET FN Create Items From Order"
     /// Setting the size runs for the item.
     /// </summary>
     /// <param name="PurchaseLine"></param>
+    /// <param name="BETFNSizeRunsAssigned"></param>
     local procedure SetSizeRunsAssigned(var PurchaseLine: Record "Purchase Line"; var BETFNSizeRunsAssigned: Record "BET FN Size Runs Assigned")
     begin
         BETFNSizeRunsAssigned.Init();
@@ -707,6 +711,8 @@ codeunit 5079300 "BET FN Create Items From Order"
     /// Setting the assigned colours for the item.
     /// </summary>
     /// <param name="PurchaseLine"></param>
+    /// <param name="BETFNColoursAssigned"></param>
+    /// <param name="Item"></param>
     local procedure SetColoursAssigned(var PurchaseLine: Record "Purchase Line"; var BETFNColoursAssigned: Record "BET FN Colours Assigned"; var Item: Record Item)
     begin
         if not BETFNColoursAssigned.Get(Item."No.", PurchaseLine."BET FN Colour") then begin
@@ -728,6 +734,7 @@ codeunit 5079300 "BET FN Create Items From Order"
     /// <param name="BETFNVendorColoursAssigned"></param>
     /// <param name="BETFNColoursAssigned"></param>
     /// <param name="PurchaseLine"></param>
+    /// <param name="Item"></param>
     local procedure SetVendorColoursAssigned(var BETFNVendorColoursAssigned: Record "BET FN Vendor Colours Assigned"; var BETFNColoursAssigned: Record "BET FN Colours Assigned"; var PurchaseLine: Record "Purchase Line"; var Item: Record Item)
     begin
         BETFNVendorColoursAssigned.Init();
@@ -745,8 +752,8 @@ codeunit 5079300 "BET FN Create Items From Order"
     /// <summary>
     /// Setting the Vendor Colour.
     /// </summary>
-    /// <param name="Vendor"></param>
-    /// <param name="PurchaseLine"></param>
+    /// <param name="PurchaseLine">Purchase line that provides the vendor colour values.</param>
+    /// <param name="BETFNVendorColour">Vendor colour record to initialize and insert.</param>
     local procedure SetVendorColour(var PurchaseLine: Record "Purchase Line"; var BETFNVendorColour: Record "BET FN Vendor Colour")
     var
         Vendor: Record Vendor;
@@ -765,6 +772,7 @@ codeunit 5079300 "BET FN Create Items From Order"
     /// Setting the Retail Action Assigned.
     /// </summary>
     /// <param name="PurchaseLine"></param>
+    /// <param name="BETFNRetailActionAssigned"></param>
     local procedure SetRetailActionsAssigned(var PurchaseLine: Record "Purchase Line"; var BETFNRetailActionAssigned: Record "BET FN Retail Action Assigned")
     begin
         BETFNRetailActionAssigned.Init();

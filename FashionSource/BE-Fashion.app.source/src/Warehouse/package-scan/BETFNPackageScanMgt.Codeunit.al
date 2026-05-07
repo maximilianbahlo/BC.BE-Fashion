@@ -22,7 +22,7 @@ codeunit 5079316 "BET FN Package Scan Mgt."
     /// <summary>
     /// Creates a new Package Scan Header of the specified Document Type and opens it in a Scan Page.
     /// </summary>
-    /// <param name="BETFNPackageScanType">The document type of the Package Scan Header to be created.</param>
+    /// <param name="DocumentType">The document type of the Package Scan Header to be created.</param>
     procedure OpenNewScanPage(DocumentType: Enum "BET FN Package Scan Type")
     var
         BETFNPackageScanHeader: Record "BET FN Package Scan Header";
@@ -62,7 +62,7 @@ codeunit 5079316 "BET FN Package Scan Mgt."
     /// <summary>
     /// Inserts a scanned package as a new line of the Package Scan Header or removes an already scanned package.
     /// </summary>
-    /// <param name="PackageNo">The scanned package no.</param>
+    /// <param name="ScannedNo">The scanned package no.</param>
     /// <param name="BETFNPackageScanHeader">The Package Scan Header to add the package to.</param>
     /// <param name="Cancel">If true the package will be removed, if false the package will be added.</param>
     local procedure InsertPackageFromScanfield(ScannedNo: Code[20]; var BETFNPackageScanHeader: Record "BET FN Package Scan Header"; Cancel: Boolean)
@@ -403,6 +403,7 @@ codeunit 5079316 "BET FN Package Scan Mgt."
     /// Sends an e-mail to the consignee customer of a received package, informing them that the package may be claimed.
     /// </summary>
     /// <param name="BETFNPackageHeaderArchive">Package Header Archive for which to send the e-mail.</param>
+    /// <param name="ManualCall">Specifies whether the action was started manually.</param>
     procedure SendMailReceiveForPackageArchive(BETFNPackageHeaderArchive: Record "BET FN Package Header Archive"; ManualCall: Boolean)
     var
         BETFNEmailDocumentEntry: Record "BET FN Email Document Entry";
@@ -485,6 +486,7 @@ codeunit 5079316 "BET FN Package Scan Mgt."
     /// Print the Claim verification incl. the package content list for an archived Package Scan document.
     /// </summary>
     /// <param name="BETFNPackageScanHdrArch">The Package Scan Header Archive for which to print the Claim verification document.</param>
+    /// <param name="ManualCall">Specifies whether the action was started manually.</param>
     procedure PrintClaimDocumentForPackageScanArchive(BETFNPackageScanHdrArch: Record "BET FN Package Scan Hdr Arch"; ManualCall: Boolean)
     begin
         if ManualCall then

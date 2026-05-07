@@ -4,7 +4,7 @@ permissionset 5079280 "FN Whse - Setup"
 {
     Assignable = true;
     Access = Public;
-    Caption = 'BE-terna Fashion Warehouse, Setup';
+    Caption = 'FN Warehouse, Setup', MaxLength = 30;
     IncludedPermissionSets =
         "Gen-Whse - Setup",
         "MDA-Whse - Setup",

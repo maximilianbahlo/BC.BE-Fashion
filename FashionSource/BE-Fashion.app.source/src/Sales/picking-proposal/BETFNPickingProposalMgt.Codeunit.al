@@ -2466,8 +2466,8 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
     /// <summary>
     /// Fill Item Picking Statistic temporary buffer with unique items or item/colour combinations from picking proposal
     /// </summary>
-    /// <param name="ItemVariantStatsBuf_PT">Temporary buffer to fill with statistics</param>
-    /// <param name="DocumentNo_P">Document number of the picking proposal</param>
+    /// <param name="TempBETFNItemVariantStatsBuf">Temporary buffer to fill with statistics</param>
+    /// <param name="PickingProposalHeader">Header of the picking proposal</param>
     /// <param name="IncludeColour_P">If true, includes colour in grouping; if false, groups only by item</param>
     procedure FillItemPickingStatistic(var TempBETFNItemVariantStatsBuf: Record "BET FN Pick Statistics Buf" temporary; PickingProposalHeader: Record "BET FN Picking Proposal Header"; IncludeColour_P: Boolean)
     var
@@ -2539,6 +2539,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
     /// <summary>
     /// Calculate Delivery Accuracy per Item/Colour/Size Run
     /// </summary>
+    /// <param name="PickingProposalLine_PT">Picking proposal line used as the calculation basis.</param>
     local procedure CalculateDeliveryAccuracyItemColour(PickingProposalLine_PT: Record "BET FN Picking Proposal Line")
     var
         PickingProposalLine_LT: Record "BET FN Picking Proposal Line";
@@ -2566,6 +2567,8 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
     /// <summary>
     /// Calculate Delivery Accuracy and No. of Colours for Preselection
     /// </summary>
+    /// <param name="PickingProposalPreselection_PT">Picking proposal preselection line to update.</param>
+    /// <param name="BETFNPickingProposalHeader">Picking proposal header that owns the preselection line.</param>
     local procedure CalculateDeliveryAccuracy(var PickingProposalPreselection_PT: Record "BET FN Picking Proposal Presel"; BETFNPickingProposalHeader: Record "BET FN Picking Proposal Header")
     var
 
@@ -2610,6 +2613,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
     /// <summary>
     /// Update Delivery Accuracy for all preselection lines per Header
     /// </summary>
+    /// <param name="PickingProposalHeader_PT">Picking proposal header for which delivery accuracy is recalculated.</param>
     procedure UpdateDeliveryAccuracyPerHeader(PickingProposalHeader_PT: Record "BET FN Picking Proposal Header")
     var
         PickingProposalPreselection_LT: Record "BET FN Picking Proposal Presel";
@@ -2628,9 +2632,10 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
             until PickingProposalPreselection_LT.Next() = 0;
     end;
 
-    ///<summary>
+    /// <summary>
     /// Releases all warehouse shipments that are created for the picking proposal header
-    ///</summary>
+    /// </summary>
+    /// <param name="BETFNPickingProposalHeader">Picking proposal header whose warehouse shipments should be released.</param>
     internal procedure ReleaseCreatedWarehouseShipments(BETFNPickingProposalHeader: Record "BET FN Picking Proposal Header")
     var
         WarehouseShipmentHeader: Record "Warehouse Shipment Header";

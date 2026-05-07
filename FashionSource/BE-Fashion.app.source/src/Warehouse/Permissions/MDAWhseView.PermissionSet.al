@@ -4,7 +4,7 @@ permissionset 5079463 "MDA-Whse - View"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'FN Master Data Whse., View';
+    Caption = 'FN Master Data Whse., View', MaxLength = 30;
     Permissions =
         tabledata "BET FN BE Warehouse Setup" = R,
         tabledata "BET FN Shipping Unit" = R,

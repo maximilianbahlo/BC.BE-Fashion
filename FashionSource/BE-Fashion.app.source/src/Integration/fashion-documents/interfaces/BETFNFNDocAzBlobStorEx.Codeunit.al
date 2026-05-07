@@ -39,8 +39,10 @@ codeunit 5079312 "BET FN FN Doc Az Blob Stor. Ex" implements "BET FN Fashion Doc
             FileName := BETFNFashionDocument."File Name";
             OnBeforeDownloadFromStream(FileName, BETFNFashionDocument);
             DownloadFromStream(FileInStream, DialogTitleTxt, '', '', FileName);
-        end else
-            Error(ABSOperationResponse.GetError());
+        end else begin
+            ErrorInfo.Message(ABSOperationResponse.GetError());
+            Error(ErrorInfo);
+        end;
     end;
 
     procedure FetchFileFromRemote(BETFNFashionDocument: Record "BET FN Fashion Document"; var ResponseTempBlob: Codeunit "Temp Blob")
@@ -64,8 +66,10 @@ codeunit 5079312 "BET FN FN Doc Az Blob Stor. Ex" implements "BET FN Fashion Doc
         if (ABSOperationResponse.IsSuccessful()) then begin
             ResponseTempBlob.CreateOutStream(FileOutStream);
             CopyStream(FileOutStream, FileInStream);
-        end else
-            Error(ABSOperationResponse.GetError());
+        end else begin
+            ErrorInfo.Message(ABSOperationResponse.GetError());
+            Error(ErrorInfo);
+        end;
     end;
 
     procedure UploadFile(var BETFNFashionDocument: Record "BET FN Fashion Document")
@@ -95,8 +99,10 @@ codeunit 5079312 "BET FN FN Doc Az Blob Stor. Ex" implements "BET FN Fashion Doc
             this.UpdateFields(BETFNFashionDocument, BETFNFashionDocTypAssgd, FullBlobName, FileName);
             if (ABSOperationResponse.IsSuccessful()) then
                 BETFNFashionDocument.Modify(true)
-            else
-                Error(ABSOperationResponse.GetError());
+            else begin
+                ErrorInfo.Message(ABSOperationResponse.GetError());
+                Error(ErrorInfo);
+            end;
         end;
     end;
 
@@ -138,8 +144,10 @@ codeunit 5079312 "BET FN FN Doc Az Blob Stor. Ex" implements "BET FN Fashion Doc
         if (ABSOperationResponse.IsSuccessful()) then begin
             this.UpdateFields(BETFNFashionDocument, BETFNFashionDocTypAssgd, FullBlobName, FileName);
             BETFNFashionDocument.Modify(true);
-        end else
-            Error(ABSOperationResponse.GetError());
+        end else begin
+            ErrorInfo.Message(ABSOperationResponse.GetError());
+            Error(ErrorInfo);
+        end;
     end;
 
     procedure DeleteFile(BETFNFashionDocument: Record "BET FN Fashion Document"; ThrowError: Boolean)
@@ -163,9 +171,10 @@ codeunit 5079312 "BET FN FN Doc Az Blob Stor. Ex" implements "BET FN Fashion Doc
         this.InitializeABSClient(BETFNFashionDocTypAssgd, ABSBlobClient);
         ABSOperationResponse := ABSBlobClient.DeleteBlob(BETFNFashionDocument."File Name");
         if not ABSOperationResponse.IsSuccessful() then
-            if ThrowError then
-                Error(ABSOperationResponse.GetError())
-            else begin
+            if ThrowError then begin
+                ErrorInfo.Message(ABSOperationResponse.GetError());
+                Error(ErrorInfo);
+            end else begin
                 MyNotification.Message := ABSOperationResponse.GetError().Replace('\\', ' ');
                 MyNotification.Scope := NotificationScope::LocalScope;
                 MyNotification.Send();

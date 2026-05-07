@@ -237,7 +237,7 @@
     /// <summary>
     /// Checks the Condition to delete Translations and Values of Attributs when the OnDelete-Trigger is called.
     /// </summary>
-    /// <param name="ItemAttribute">Record of "BET FN Location Attribute"</param>
+    /// <param name="LocationAttribute">Record of "BET FN Location Attribute"</param>
     /// <param name="NameToCheck">The name of the Attribute</param>
     local procedure DeleteValuesAndTranslationsConditionally(LocationAttribute: Record "BET FN Location Attribute"; NameToCheck: Text[250])
     var

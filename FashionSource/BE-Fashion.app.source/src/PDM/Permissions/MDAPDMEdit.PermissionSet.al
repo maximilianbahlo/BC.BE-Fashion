@@ -6,7 +6,7 @@ permissionset 5079415 "MDA-PDM - Edit"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'FN Master Data PDM, Edit';
+    Caption = 'FN Master Data PDM, Edit', MaxLength = 30;
     IncludedPermissionSets = "MDA-PDM - View",
                             "Process Chain Edit";
 

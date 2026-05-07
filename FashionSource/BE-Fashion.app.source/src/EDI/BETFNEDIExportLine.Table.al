@@ -215,7 +215,9 @@ table 5407712 "BET FN EDI Export Line"
 
     trigger OnRename()
     begin
+#pragma warning disable LC0048
         Error('Verboten.');
+#pragma warning restore LC0048
     end;
 
     var

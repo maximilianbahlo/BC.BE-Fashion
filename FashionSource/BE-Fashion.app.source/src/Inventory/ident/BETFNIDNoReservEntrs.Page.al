@@ -179,6 +179,7 @@ page 5079283 "BET FN ID No Reserv Entrs"
         SalesLine_GT: Record "Sales Line";
         ServiceInvLine_GT: Record "Service Line";
         TransLine_GT: Record "Transfer Line";
+        PageManagement: Codeunit "Page Management";
         ReservEngineMgt_GC: Codeunit "Reservation Engine Mgt.";
 
     procedure LookupReservedFor()
@@ -237,7 +238,7 @@ page 5079283 "BET FN ID No Reserv Entrs"
                 begin
                     ItemLedgEntry_GT.Reset();
                     ItemLedgEntry_GT.SetRange("Entry No.", ReservEntry_PT."Source Ref. No.");
-                    Page.RunModal(0, ItemLedgEntry_GT);
+                    PageManagement.PageRun(ItemLedgEntry_GT);
                 end;
             Database::"Prod. Order Line":
                 begin
@@ -245,7 +246,7 @@ page 5079283 "BET FN ID No Reserv Entrs"
                     ProdOrderLine_GT.SetRange(Status, ReservEntry_PT."Source Subtype");
                     ProdOrderLine_GT.SetRange("Prod. Order No.", ReservEntry_PT."Source ID");
                     ProdOrderLine_GT.SetRange("Line No.", ReservEntry_PT."Source Prod. Order Line");
-                    Page.RunModal(0, ProdOrderLine_GT);
+                    PageManagement.PageRun(ProdOrderLine_GT);
                 end;
             Database::"Prod. Order Component":
                 begin
@@ -254,7 +255,7 @@ page 5079283 "BET FN ID No Reserv Entrs"
                     ProdOrderComp_GT.SetRange("Prod. Order No.", ReservEntry_PT."Source ID");
                     ProdOrderComp_GT.SetRange("Prod. Order Line No.", ReservEntry_PT."Source Prod. Order Line");
                     ProdOrderComp_GT.SetRange("Line No.", ReservEntry_PT."Source Ref. No.");
-                    Page.RunModal(0, ProdOrderComp_GT);
+                    PageManagement.PageRun(ProdOrderComp_GT);
                 end;
             Database::"Planning Component":
                 begin
@@ -263,7 +264,7 @@ page 5079283 "BET FN ID No Reserv Entrs"
                     PlanningComponent_GT.SetRange("Worksheet Batch Name", ReservEntry_PT."Source Batch Name");
                     PlanningComponent_GT.SetRange("Worksheet Line No.", ReservEntry_PT."Source Prod. Order Line");
                     PlanningComponent_GT.SetRange("Line No.", ReservEntry_PT."Source Ref. No.");
-                    Page.RunModal(0, PlanningComponent_GT);
+                    PageManagement.PageRun(PlanningComponent_GT);
                 end;
             Database::"Transfer Line":
                 begin
@@ -271,14 +272,14 @@ page 5079283 "BET FN ID No Reserv Entrs"
                     TransLine_GT.SetRange("Document No.", ReservEntry_PT."Source ID");
                     TransLine_GT.SetRange("Line No.", ReservEntry_PT."Source Ref. No.");
                     TransLine_GT.SetRange("Derived From Line No.", ReservEntry_PT."Source Prod. Order Line");
-                    Page.RunModal(0, TransLine_GT);
+                    PageManagement.PageRun(TransLine_GT);
                 end;
             Database::"Service Line":
                 begin
                     ServiceInvLine_GT.SetRange("Document Type", ReservEntry_PT."Source Subtype");
                     ServiceInvLine_GT.SetRange("Document No.", ReservEntry_PT."Source ID");
                     ServiceInvLine_GT.SetRange("Line No.", ReservEntry_PT."Source Ref. No.");
-                    Page.RunModal(0, ServiceInvLine_GT);
+                    PageManagement.PageRun(ServiceInvLine_GT);
                 end;
         end;
     end;

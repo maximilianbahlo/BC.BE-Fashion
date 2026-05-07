@@ -11,6 +11,7 @@ interface "I Item Fast Entry Item Creation"
     /// <param name="ItemFastEntryItem">the item</param>
     /// <param name="TempItemFastEntryColour">the assigned colours</param>
     /// <param name="TempItemFastEntryVariant">the assigned variants</param>
+    /// <param name="CreateVendorColour">Specifies whether a vendor colour should be created.</param>
     procedure CheckData(ItemFastEntryItem: Record "Item Fast Entry Item"; var TempItemFastEntryColour: Record "Item Fast Entry Colour" temporary; var TempItemFastEntryVariant: Record "Item Fast Entry Variant" temporary; CreateVendorColour: Boolean);
 
     /// <summary>

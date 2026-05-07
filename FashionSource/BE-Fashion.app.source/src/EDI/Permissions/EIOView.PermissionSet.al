@@ -4,7 +4,7 @@ permissionset 5079308 "EIO - View"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'BE-terna Fashion IN ORDERS, View';
+    Caption = 'FN IN ORDERS, View', MaxLength = 30;
     Permissions =
         tabledata "BET FN EDI Partner IN Ord Typ" = R,
         tabledata "BET FN IN ORDERS Header" = R,

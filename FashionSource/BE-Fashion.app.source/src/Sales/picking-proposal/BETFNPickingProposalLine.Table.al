@@ -238,9 +238,10 @@ table 5232715 "BET FN Picking Proposal Line"
             trigger OnLookup()
             var
                 Item_LT: Record Item;
+                PageManagement: Codeunit "Page Management";
             begin
                 Item_LT.Get("Item No.");
-                Page.RunModal(0, Item_LT);
+                PageManagement.PageRunModal(Item_LT);
             end;
         }
         field(33; Finished; Boolean)

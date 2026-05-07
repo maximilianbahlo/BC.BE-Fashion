@@ -4,7 +4,7 @@ permissionset 5079319 "EMP - View"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'BE-terna Fashion EDI Import, View';
+    Caption = 'FN EDI Import, View', MaxLength = 30;
     Permissions =
         tabledata "BET FN EDI Setup" = R,
         tabledata "BET FN EDI File Browser" = R;

@@ -65,12 +65,13 @@ table 5138657 "BET FN Scenario Dimension"
             trigger OnLookup()
             var
                 ScenarioDimLine_LT: Record "BET FN Scenario Dimension Line";
+                PageManagement: Codeunit "Page Management";
             begin
                 ScenarioDimLine_LT.FilterGroup(2);
                 ScenarioDimLine_LT.Reset();
                 ScenarioDimLine_LT.SetRange("Scenario Code", "Scenario Code");
                 ScenarioDimLine_LT.SetRange("Dimension Code", Code);
-                Page.RunModal(0, ScenarioDimLine_LT);
+                PageManagement.PageRunModal(ScenarioDimLine_LT);
                 ScenarioDimLine_LT.FilterGroup(0);
             end;
         }

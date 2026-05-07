@@ -4,7 +4,7 @@ permissionset 5079457 "ACC - View"
 {
     Assignable = false;
     Access = Public;
-    Caption = 'FN Agent Commission, View';
+    Caption = 'FN Agent Commission, View', MaxLength = 30;
     Permissions =
         tabledata "BET FN Commission Setup" = R,
         tabledata "BET FN Commission" = R,

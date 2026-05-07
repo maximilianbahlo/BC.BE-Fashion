@@ -5,7 +5,7 @@ permissionset 5079214 "FN Core - Setup"
 {
     Assignable = true;
     Access = Public;
-    Caption = 'BE-terna Fashion Core, Setup';
+    Caption = 'FN Core, Setup', MaxLength = 30;
     IncludedPermissionSets =
         "Foundation - Setup",
         "Integration - Setup",

@@ -364,6 +364,7 @@ page 5407583 "BET FN In Seas Ctrlg Mtx Sub"
     procedure DrillDownMovement(var ControllingMatrix_PT: Record "BET FN In Season Ctrlg Mtx"; FieldNo_P: Integer)
     var
         ItemLedgerEntry_LT: Record "Item Ledger Entry";
+        PageManagement: Codeunit "Page Management";
     begin
         if ControllingMatrix_PT."Line Type" in [ControllingMatrix_PT."Line Type"::Spaceline,
                                                 ControllingMatrix_PT."Line Type"::Size]
@@ -413,7 +414,7 @@ page 5407583 "BET FN In Seas Ctrlg Mtx Sub"
                 end;
         end;
 
-        Page.RunModal(0, ItemLedgerEntry_LT);
+        PageManagement.PageRun(ItemLedgerEntry_LT);
     end;
 
     local procedure IgnoreItemOnAfterValidate()
