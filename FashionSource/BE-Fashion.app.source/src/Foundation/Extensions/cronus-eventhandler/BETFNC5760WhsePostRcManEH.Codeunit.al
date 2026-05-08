@@ -78,11 +78,12 @@ codeunit 5079319 "BET FN C5760WhsePostRc Man EH"
         // [quality-check] [advice]
         CheckQty2Quality(WarehouseReceiptHeader);
 
-        if WarehouseReceiptHeader."BET FN Source Type" = Database::"Purchase Line" then
+        if WarehouseReceiptHeader."BET FN Source Type" = Database::"Purchase Line" then begin
             WarehouseReceiptHeader.TestField("Vendor Shipment No.");
 
-        if CreateInvoice then
-            WarehouseReceiptHeader.TestField("BET FN Vendor Invoice No");
+            if CreateInvoice then
+                WarehouseReceiptHeader.TestField("BET FN Vendor Invoice No");
+        end;
 
         // [advice]
         if WarehouseReceiptHeader."BET FN Source Type" = Database::"BET FN Advice Line" then begin
