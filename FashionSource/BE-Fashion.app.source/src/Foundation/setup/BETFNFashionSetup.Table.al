@@ -44,6 +44,9 @@ table 5079200 "BET FN Fashion Setup"
             Caption = 'Calculation Method';
             OptionCaption = 'incl. VAT,excl. VAT';
             OptionMembers = "incl. VAT","excl. VAT";
+            ObsoleteState = Pending;
+            ObsoleteReason = '#35781 Pending removal - field unused (will be removed in version 30.0)';
+            ObsoleteTag = '28.0';
         }
         field(6; "Default Distribution Option"; Option)
         {
@@ -384,11 +387,17 @@ table 5079200 "BET FN Fashion Setup"
         field(70; "Purch. Invoice updates Receipt"; Boolean)
         {
             Caption = 'Purch. Invoice updates Receipt';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#35781 Pending removal - field unused (will be removed in version 30.0)';
+            ObsoleteTag = '28.0';
         }
         field(71; "Printjob One Piece One Line"; Boolean)
         {
             Caption = 'Printjob One Piece One Line';
             ToolTip = 'Specifies the Printjob One Piece One Line.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#35781 Pending removal - field unused (will be removed in version 30.0)';
+            ObsoleteTag = '28.0';
         }
         field(75; "Retail Price Group"; Code[10])
         {
@@ -399,6 +408,9 @@ table 5079200 "BET FN Fashion Setup"
         field(77; "Item Creation Season Change"; Boolean)
         {
             Caption = 'Item Creation Season Change';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#35781 Pending removal - field unused (will be removed in version 30.0)';
+            ObsoleteTag = '28.0';
         }
         field(78; "Filter empty lines (Purchase)"; Boolean)
         {
@@ -632,6 +644,9 @@ table 5079200 "BET FN Fashion Setup"
         {
             Caption = 'Delete Session Events';
             ToolTip = 'Specifies if old Session Events should be deleted.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#35781 Pending removal - field unused (will be removed in version 30.0)';
+            ObsoleteTag = '28.0';
         }
         field(126; "Delete EDI Event Journals"; DateFormula)
         {
@@ -688,6 +703,9 @@ table 5079200 "BET FN Fashion Setup"
             Caption = 'Current Season Of Evaluation';
             TableRelation = "BET FN Season";
             ToolTip = 'Specifies the Current Season Of Evaluation.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#35781 Pending removal - field unused (will be removed in version 30.0)';
+            ObsoleteTag = '28.0';
         }
         field(330; "PostWithemptGen.Bus.PosGr.allo"; Boolean)
         {
@@ -1306,21 +1324,21 @@ table 5079200 "BET FN Fashion Setup"
         #region [intercompany]
         field(5594117; "IC Order Nos."; Code[20])
         {
-            Caption = 'IC Order Nos.';
+            Caption = 'IC Transfer Order Nos.';
             TableRelation = "No. Series".Code;
-            ToolTip = 'Specifies the IC Order Numberseries.';
+            ToolTip = 'Specifies the number series used only for IC transfer orders.';
         }
         field(5594118; "IC Order Type (Sale)"; Code[10])
         {
-            Caption = 'IC Order Type (Sale)';
+            Caption = 'IC Transfer Order Type (Sale)';
             TableRelation = "BET FN Order Type".Code where(Type = const(Sale));
-            ToolTip = 'Specifies the Sales Order Type for Intercompany.';
+            ToolTip = 'Specifies the sales order type used only for IC transfer orders.';
         }
         field(24; "IC Order Type (Purchase)"; Code[10])
         {
-            Caption = 'IC Order Type (Purchase)';
+            Caption = 'IC Transfer Order Type (Purchase)';
             TableRelation = "BET FN Order Type".Code where(Type = const(Purchase));
-            ToolTip = 'Specifies the Purchase Order Type for Intercompany.';
+            ToolTip = 'Specifies the purchase order type used only for IC transfer orders.';
         }
         #endregion
         field(32; "Check Identcard existing"; Boolean)
@@ -1384,6 +1402,9 @@ table 5079200 "BET FN Fashion Setup"
         {
             Caption = 'Use former Matrix Calculation';
             ToolTip = 'If set, the former matrix calculation will be used instead of the current calculation.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#35781 Pending removal - Field will be removed. (30.0)';
+            ObsoleteTag = '28.0';
         }
         #endregion
 

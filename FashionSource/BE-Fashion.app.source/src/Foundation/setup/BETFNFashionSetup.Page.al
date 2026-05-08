@@ -33,6 +33,10 @@ page 5079200 "BET FN Fashion Setup"
                 }
                 field("Printjob One Piece One Line"; Rec."Printjob One Piece One Line")
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#35781 Pending removal - field unused (will be removed in version 30.0)';
+                    ObsoleteTag = '28.0';
+                    Visible = false;
                 }
                 field("Assembly Order with Produc.Bom"; Rec."Assembly Order with Produc.Bom")
                 {
@@ -114,6 +118,10 @@ page 5079200 "BET FN Fashion Setup"
                 }
                 field("Use former Matrix Calculation"; Rec."Use former Matrix Calculation")
                 {
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#35781 Pending removal - Field will be removed. (30.0)';
+                    ObsoleteTag = '28.0';
                 }
                 field("Show Lot Fields in Documents"; Rec."Show Lot Fields in Documents")
                 {
@@ -238,6 +246,10 @@ page 5079200 "BET FN Fashion Setup"
                 }
                 field("Current Season Of Evaluation"; Rec."Current Season Of Evaluation")
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#35781 Pending removal - field unused (will be removed in version 30.0)';
+                    ObsoleteTag = '28.0';
+                    Visible = false;
                 }
                 field("Filter empty lines (Sales)"; Rec."Filter empty lines (Sales)")
                 {
@@ -792,6 +804,10 @@ page 5079200 "BET FN Fashion Setup"
                 }
                 field("Delete Session Events"; Rec."Delete Session Events")
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#35781 Pending removal - field unused (will be removed in version 30.0)';
+                    ObsoleteTag = '28.0';
+                    Visible = false;
                 }
                 field("Delete EDI Event Journals"; Rec."Delete EDI Event Journals")
                 {
