@@ -21,7 +21,12 @@ codeunit 5232635 "Avail Doc Purchase" implements "I Availability Document Calcul
         AttachedToCompanyList: List of [Text];
         LocationCodeList: List of [Text];
 
-
+    /// <summary>
+    /// Calculates the location information dictionary for the given location code and company name.
+    /// </summary>
+    /// <param name="LocationCode"></param>
+    /// <param name="CompanyName"></param>
+    /// <returns></returns>
     procedure CalcLocationInformation(LocationCode: Code[10]; CompanyName: Text[30]): Dictionary of [Integer, List of [Text]]
     var
         Location: Record Location;
@@ -35,12 +40,21 @@ codeunit 5232635 "Avail Doc Purchase" implements "I Availability Document Calcul
         exit(LocationDictionary);
     end;
 
-
     procedure GetLocationInformation(): Dictionary of [Integer, List of [Text]]
     begin
         exit(LocationDictionary);
     end;
 
+    /// <summary>
+    /// Calculates the document date for the availability entry.
+    /// </summary>
+    /// <param name="AvailabilityEntry"></param>
+    /// <param name="NextEntryNo"></param>
+    /// <param name="SalesLine"></param>
+    /// <param name="LocationInformationDictionary"></param>
+    /// <param name="DateForOverduePositiveAdjustments"></param>
+    /// <param name="PlanAvailabilityDate"></param>
+    /// <returns></returns>
     procedure CalcDocumentDate(var AvailabilityEntry: Record "Availability Entry";
                                var NextEntryNo: Integer;
                                SalesLine: Record "Sales Line";
@@ -92,6 +106,14 @@ codeunit 5232635 "Avail Doc Purchase" implements "I Availability Document Calcul
         end;
     end;
 
+    /// <summary>
+    /// Calculates the document quantity for the availability entry based on location information.
+    /// </summary>
+    /// <param name="AvailabilityEntry"></param>
+    /// <param name="LocationInformationDictionary"></param>
+    /// <param name="StartDate"></param>
+    /// <param name="EndDate"></param>
+    /// <returns></returns>
     procedure CalcDocumentQty(AvailabilityEntry: Record "Availability Entry";
                               LocationInformationDictionary: Dictionary of [Integer, List of [Text]];
                               StartDate: Date;
@@ -142,6 +164,13 @@ codeunit 5232635 "Avail Doc Purchase" implements "I Availability Document Calcul
         exit(Quantity);
     end;
 
+    /// <summary>
+    /// Gets the document lines for the availability entry.
+    /// </summary>
+    /// <param name="AvailabilityDocumentAssigned"></param>
+    /// <param name="NextEntryNo"></param>
+    /// <param name="AvailabilityEntry"></param>
+    /// <param name="LocationInformationDictionary"></param>
     procedure GetDocuments(var AvailabilityDocumentAssigned: Record "Availability Document Assigned";
                                var NextEntryNo: Integer;
                                AvailabilityEntry: Record "Availability Entry";
@@ -241,13 +270,17 @@ codeunit 5232635 "Avail Doc Purchase" implements "I Availability Document Calcul
         end;
     end;
 
-    procedure OpenPage(Variant: Variant)
+    /// <summary>
+    /// Opens the page for the document.
+    /// </summary>
+    /// <param name="RecordVariant"></param>
+    procedure OpenPage(RecordVariant: Variant)
     var
         AvailabilityDocumentAssigned: Record "Availability Document Assigned";
         PurchaseHeader: Record "Purchase Header";
         PageID: Integer;
     begin
-        AvailabilityDocumentAssigned := Variant;
+        AvailabilityDocumentAssigned := RecordVariant;
         PageID := Page::"Purchase Order";
 
         PurchaseHeader.ChangeCompany(AvailabilityDocumentAssigned."Company Name");

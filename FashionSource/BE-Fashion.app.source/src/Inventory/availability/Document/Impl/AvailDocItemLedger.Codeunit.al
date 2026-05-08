@@ -14,6 +14,12 @@ codeunit 5232665 "Avail Doc Item Ledger" implements "I Availability Document Cal
         AvailabeInventoryZoneGroupList: List of [Text];
         LocationCodeList: List of [Text];
 
+/// <summary>
+/// Calculates the location information dictionary for the given location code and company name.
+/// </summary>
+/// <param name="LocationCode"></param>
+/// <param name="CompanyName"></param>
+/// <returns></returns>
     procedure CalcLocationInformation(LocationCode: Code[10]; CompanyName: Text[30]): Dictionary of [Integer, List of [Text]]
     var
         Location: Record Location;
@@ -91,7 +97,7 @@ codeunit 5232665 "Avail Doc Item Ledger" implements "I Availability Document Cal
 
 #pragma warning disable AA0150
     /// <summary>
-    /// Sets the document lines for the availability entry.
+    /// Gets the document lines for the availability entry.
     /// </summary>
     /// <param name="AvailabilityDocumentAssigned"></param>
     /// <param name="NextEntryNo"></param>
@@ -107,10 +113,10 @@ codeunit 5232665 "Avail Doc Item Ledger" implements "I Availability Document Cal
 #pragma warning restore AA0150
 
     /// <summary>
-    /// Opens the page for the availability document item ledger.
+    /// Opens the page for the document.
     /// </summary>
-    /// <param name="Variant"></param>
-    procedure OpenPage(Variant: Variant)
+    /// <param name="RecordVariant"></param>
+    procedure OpenPage(RecordVariant: Variant)
     begin
         ; // Not needed for this implementation
     end;

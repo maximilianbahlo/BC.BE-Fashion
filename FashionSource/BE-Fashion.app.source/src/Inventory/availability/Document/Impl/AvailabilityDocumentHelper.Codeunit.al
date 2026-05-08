@@ -175,6 +175,7 @@ codeunit 5232680 "Availability Document Helper"
     var
         WarehouseEntry: Record "Warehouse Entry";
         WarehouseEntryQty: Decimal;
+        ItemLedgerEntryQty: Decimal;
         i: Integer;
     begin
         if ZoneList.Count() = 0 then
@@ -203,7 +204,12 @@ codeunit 5232680 "Availability Document Helper"
             WarehouseEntryQty += WarehouseEntry."Qty. (Base)";
         end;
 
-        exit(WarehouseEntryQty);
+        ItemLedgerEntryQty := GetItemLedgerEntryQty(AvailabilityEntry, LocationCode, CompanyName);
+
+        if ItemLedgerEntryQty < WarehouseEntryQty then
+            exit(ItemLedgerEntryQty)
+        else
+            exit(WarehouseEntryQty);
     end;
     #endregion
 

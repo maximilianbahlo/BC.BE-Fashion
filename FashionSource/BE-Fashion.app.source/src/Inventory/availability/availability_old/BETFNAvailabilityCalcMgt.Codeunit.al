@@ -766,9 +766,16 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                             WarehouseEntry_LT.SetRange("Location Code", LocationInventory_LT.Code);
                             WarehouseEntry_LT.SetRange("Variant Code", VariantCode_L);
                             WarehouseEntry_LT.CalcSums("Qty. (Base)");
-                            InventoryQty_L := InventoryQty_L + WarehouseEntry_LT."Qty. (Base)";
-                        end else begin
+
                             ValueEntry_LT.SetFilter("Location Code", LocationInventory_LT.Code);
+                            ValueEntry_LT.CalcSums("Item Ledger Entry Quantity");
+
+                            if ValueEntry_LT."Item Ledger Entry Quantity" < WarehouseEntry_LT."Qty. (Base)" then
+                                InventoryQty_L := InventoryQty_L + ValueEntry_LT."Item Ledger Entry Quantity"
+                            else
+                                InventoryQty_L := InventoryQty_L + WarehouseEntry_LT."Qty. (Base)";
+                        end else begin
+                            ValueEntry_LT.SetRange("Location Code", LocationInventory_LT.Code);
                             ValueEntry_LT.CalcSums("Item Ledger Entry Quantity");
                             InventoryQty_L := InventoryQty_L + ValueEntry_LT."Item Ledger Entry Quantity";
                         end;
