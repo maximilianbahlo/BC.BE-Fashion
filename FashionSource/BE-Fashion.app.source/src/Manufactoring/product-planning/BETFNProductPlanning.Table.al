@@ -196,7 +196,12 @@ table 5079305 "BET FN Product Planning"
         ItemCat: Record "Item Category";
         Vendor: Record Vendor;
         Found: Boolean;
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        this.OnBeforeFindProductPlan(ItemNo, ColourCode, VendorNo, DivisCode, ItemCatCode, SeasCode, FirstDeliveryDate, PlanningCode, FullAvailabDate, IsHandled);
+        if IsHandled then
+            exit;
         Found := false;
         if not BETFNSeason.Get(SeasCode) then begin
             FullAvailabDate := 0D;
@@ -436,5 +441,11 @@ table 5079305 "BET FN Product Planning"
             ProdPlanning_PT.FindFirst();
         end;
     end;
+    #region Event Publisher
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFindProductPlan(ItemNo: Code[20]; ColourCode: Code[35]; VendorNo: Code[20]; DivisCode: Code[10]; ItemCatCode: Code[20]; SeasCode: Code[10]; FirstDeliveryDate: Date; var PlanningCode: Code[20]; var FullAvailabDate: Date; var IsHandled: Boolean)
+    begin
+    end;
+    #endregion Event Publisher
 }
 
