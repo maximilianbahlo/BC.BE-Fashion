@@ -43,6 +43,11 @@
       "id": "776916b8-9ccb-4b66-9272-c0542e6290de",
       "name": "BE-terna Fashion Tests",
       "publisher": "BE-terna"
+    },
+    {
+      "id": "aa24fb91-1d54-4409-8760-e2939f930a8b",
+      "name": "BE-terna Fashion Demo",
+      "publisher": "BE-terna"
     }
   ],
   "screenshots": [],
