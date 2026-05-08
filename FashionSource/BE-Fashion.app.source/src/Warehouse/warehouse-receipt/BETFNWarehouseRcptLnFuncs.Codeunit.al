@@ -483,7 +483,7 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
             Item_LT.SetRange("Vendor Item No.", WhsReceiptLine_PT."BET FN Vendor Item No 50");
             Item_LT.SetRange("Vendor No.", WhsReceiptLine_PT."BET FN Vendor No");
             if Item_LT.Find('-') then
-                if Page.RunModal(Page::"BET FN Fashion Items By Vendor", Item_LT) = Action::LookupOK then
+                if Page.RunModal(Page::"Item List", Item_LT) = Action::LookupOK then
                     WhsReceiptLine_PT.Validate("Item No.", Item_LT."No.");
         end else begin
             WhsReceiptHeader_LT.Get(WhsReceiptLine_PT."No.");
@@ -492,7 +492,7 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
             Item_LT.SetCurrentKey("Vendor No.");
             Item_LT.SetRange("Vendor No.", WhsReceiptLine_PT."BET FN Vendor No");
             if Item_LT.Find('-') then
-                if Page.RunModal(Page::"BET FN Fashion Items By Vendor", Item_LT) = Action::LookupOK then
+                if Page.RunModal(Page::"Item List", Item_LT) = Action::LookupOK then
                     WhsReceiptLine_PT.Validate("Item No.", Item_LT."No.");
         end;
     end;
@@ -523,7 +523,7 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
                     WhsReceiptLine_PT.Validate("Item No.", Item_LT."No.")
                 else begin
                     Commit(); // persist the current changes before opening the page
-                    if Page.RunModal(Page::"BET FN Fashion Items By Vendor", Item_LT) = Action::LookupOK then
+                    if Page.RunModal(Page::"Item List", Item_LT) = Action::LookupOK then
                         WhsReceiptLine_PT.Validate("Item No.", Item_LT."No.");
                 end;
             end else

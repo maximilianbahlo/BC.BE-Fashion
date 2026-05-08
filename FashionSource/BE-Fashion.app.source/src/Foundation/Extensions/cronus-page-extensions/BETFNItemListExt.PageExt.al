@@ -11,6 +11,10 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
         {
             Visible = ItemCategoryVisible;
         }
+        modify("Vendor Item No.")
+        {
+            Visible = true;
+        }
         addafter("No.")
         {
             field("BET FN No. 2"; Rec."No. 2")
