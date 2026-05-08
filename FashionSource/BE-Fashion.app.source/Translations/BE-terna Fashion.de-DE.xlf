@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:oasis:names:tc:xliff:document:1.2 xliff-core-1.2-transitional.xsd">
   <file datatype="xml" source-language="en-US" target-language="de-DE" original="BE-terna Fashion">
     <body>
@@ -16,38 +16,38 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension ProcChainItemCard - Action BETFNProcessChain - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 4042766379 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion Cosignment, Edit</source>
-          <target state="translated">BE-terna Fashion Konsignation, Bearbeiten</target>
+          <source>FN Cosignment, Edit</source>
+          <target state="translated">FN Konsignation, Bearbeiten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Consi - Edit - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 930533742 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion Cosignment, Setup</source>
-          <target state="translated">BE-terna Fashion Konsignation, Einrichtung</target>
+          <source>FN Cosignment, Setup</source>
+          <target state="translated">FN Konsignation, Einrichtung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Consi - Setup - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 213332428 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion Cosignment, View</source>
-          <target state="translated">BE-terna Fashion Konsignation, Ansicht</target>
+          <source>FN Cosignment, View</source>
+          <target state="translated">FN Konsignation, Ansicht</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Consi - View - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 1744381591 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion CRM, Edit</source>
+          <source>FN CRM, Edit</source>
           <target state="translated">FN CRM bearbeiten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN CRM - Edit - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 4008977498 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion CRM, Setup</source>
+          <source>FN CRM, Setup</source>
           <target state="translated">FN CRM einrichten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN CRM - Setup - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 4131128536 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion CRM, View</source>
-          <target state="translated">BE-terna Fashion CRM, Ansicht</target>
+          <source>FN CRM, View</source>
+          <target state="translated">FN CRM, Ansicht</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN CRM - View - Property Caption</note>
         </trans-unit>
@@ -88,379 +88,379 @@
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet RAC - View - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 1245491323 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion Dimension, Edit</source>
+          <source>FN Dimension, Edit</source>
           <target state="translated">FN Dimension bearbeiten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Dim - Edit - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 949797790 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion Dimension, Setup</source>
+          <source>FN Dimension, Setup</source>
           <target state="translated">FN Dimension einrichten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Dim - Setup - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 1361711868 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion Dimension, View</source>
+          <source>FN Dimension, View</source>
           <target state="translated">FN Dimension anzeigen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Dim - View - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 2722182113 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion IN INVOIC, Edit</source>
+          <source>FN IN INVOIC, Edit</source>
           <target state="translated">FN EDI IN INVOIC bearbeiten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EIB - Edit - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 3006318336 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion IN INVOIC, Setup</source>
+          <source>FN IN INVOIC, Setup</source>
           <target state="translated">FN EDI IN INVOIC einrichten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EIB - Setup - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 2954964610 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion IN INVOIC, View</source>
+          <source>FN IN INVOIC, View</source>
           <target state="translated">FN EDI IN INVOIC anzeigen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EIB - View - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 961081219 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion IN DESADV, Edit</source>
+          <source>FN IN DESADV, Edit</source>
           <target state="translated">FN EDI IN DESADV bearbeiten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EID - Edit - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 2348059478 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion IN DESADV, Setup</source>
+          <source>FN IN DESADV, Setup</source>
           <target state="translated">FN EDI IN DESADV einrichten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EID - Setup - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 1552856964 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion IN DESADV, View</source>
+          <source>FN IN DESADV, View</source>
           <target state="translated">FN EDI IN DESADV anzeigen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EID - View - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 2078714760 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion IN INVRPT, Edit</source>
+          <source>FN IN INVRPT, Edit</source>
           <target state="translated">FN EDI IN INVRPT bearbeiten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EII - Edit - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 2822991521 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion IN INVRPT, Setup</source>
+          <source>FN IN INVRPT, Setup</source>
           <target state="translated">FN EDI IN INVRPT einrichten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EII - Setup - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 2292908343 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion IN INVRPT, View</source>
+          <source>FN IN INVRPT, View</source>
           <target state="translated">FN EDI IN INVRPT anzeigen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EII - View - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 2365352942 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion IN ORDERS, Edit</source>
+          <source>FN IN ORDERS, Edit</source>
           <target state="translated">FN EDI IN ORDERS bearbeiten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EIO - Edit - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 2903232147 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion IN ORDERS, Setup</source>
+          <source>FN IN ORDERS, Setup</source>
           <target state="translated">FN EDI IN ORDERS einrichten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EIO - Setup - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 2622673277 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion IN ORDERS, View</source>
+          <source>FN IN ORDERS, View</source>
           <target state="translated">FN EDI IN ORDERS anzeigen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EIO - View - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 4028354319 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion IN PRICAT, Edit</source>
+          <source>FN IN PRICAT, Edit</source>
           <target state="translated">FN EDI IN PRICAT bearbeiten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EIP - Edit - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 2861355042 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion IN PRICAT, Setup</source>
+          <source>FN IN PRICAT, Setup</source>
           <target state="translated">FN EDI IN PRICAT einrichten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EIP - Setup - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 2792537648 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion IN PRICAT, View</source>
+          <source>FN IN PRICAT, View</source>
           <target state="translated">FN EDI IN PRICAT anzeigen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EIP - View - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 1462731057 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion IN ORDRSP, Edit</source>
+          <source>FN IN ORDRSP, Edit</source>
           <target state="translated">FN EDI IN ORDRSP bearbeiten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EIR - Edit - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 3084180016 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion IN ORDRSP, Setup</source>
+          <source>FN IN ORDRSP, Setup</source>
           <target state="translated">FN EDI IN ORDRSP einrichten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EIR - Setup - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 1871958706 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion IN ORDRSP, View</source>
+          <source>FN IN ORDRSP, View</source>
           <target state="translated">FN EDI IN ORDRSP anzeigen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EIR - View - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 2392928914 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion IN SLSRPT, Edit</source>
+          <source>FN IN SLSRPT, Edit</source>
           <target state="translated">FN EDI IN SLSRPT bearbeiten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EIS - Edit - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 3400815175 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion IN SLSRPT, Setup</source>
+          <source>FN IN SLSRPT, Setup</source>
           <target state="translated">FN EDI IN SLSRPT einrichten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EIS - Setup - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 3658424193 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion IN SLSRPT, View</source>
+          <source>FN IN SLSRPT, View</source>
           <target state="translated">FN EDI IN SLSRPT anzeigen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EIS - View - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 2466340275 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion EDI Import, Edit</source>
+          <source>FN EDI Import, Edit</source>
           <target state="translated">FN EDI Import bearbeiten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EMP - Edit - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 4258829222 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion EDI Import, Setup</source>
+          <source>FN EDI Import, Setup</source>
           <target state="translated">FN EDI Import einrichten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EMP - Setup - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 2512633876 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion EDI Import, View</source>
+          <source>FN EDI Import, View</source>
           <target state="translated">FN EDI Import anzeigen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EMP - View - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 22020371 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion OUT INVOIC, Edit</source>
+          <source>FN OUT INVOIC, Edit</source>
           <target state="translated">FN EDI OUT INVOIC bearbeiten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EOB - Edit - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 1215035718 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion OUT INVOIC, Setup</source>
+          <source>FN OUT INVOIC, Setup</source>
           <target state="translated">FN EDI OUT INVOIC einrichten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EOB - Setup - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 769067892 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion OUT INVOIC, View</source>
+          <source>FN OUT INVOIC, View</source>
           <target state="translated">FN EDI OUT INVOIC anzeigen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EOB - View - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 3815964593 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion OUT DESADV, Edit</source>
+          <source>FN OUT DESADV, Edit</source>
           <target state="translated">FN EDI OUT DESADV bearbeiten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EOD - Edit - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 1724693680 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion OUT DESADV, Setup</source>
+          <source>FN OUT DESADV, Setup</source>
           <target state="translated">FN EDI OUT DESADV einrichten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EOD - Setup - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 4225192242 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion OUT DESADV, View</source>
+          <source>FN OUT DESADV, View</source>
           <target state="translated">FN EDI OUT DESADV anzeigen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EOD - View - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 1858920254 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion OUT INVRPT, Edit</source>
+          <source>FN OUT INVRPT, Edit</source>
           <target state="translated">FN EDI OUT INVRPT bearbeiten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EOI - Edit - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 2412468099 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion OUT INVRPT, Setup</source>
+          <source>FN OUT INVRPT, Setup</source>
           <target state="translated">FN EDI OUT INVRPT einrichten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EOI - Setup - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 2096516397 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion OUT INVRPT, View</source>
+          <source>FN OUT INVRPT, View</source>
           <target state="translated">FN EDI OUT INVRPT anzeigen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EOI - View - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 3111034392 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion OUT ORDERS, Edit</source>
+          <source>FN OUT ORDERS, Edit</source>
           <target state="translated">FN EDI OUT ORDERS bearbeiten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EOO - Edit - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 1641437777 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion OUT ORDERS, Setup</source>
+          <source>FN OUT ORDERS, Setup</source>
           <target state="translated">FN EDI OUT ORDERS einrichten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EOO - Setup - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 2563173159 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion OUT ORDERS, View</source>
+          <source>FN OUT ORDERS, View</source>
           <target state="translated">FN EDI OUT ORDERS anzeigen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EOO - View - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 3978588773 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion OUT PRICAT, Edit</source>
+          <source>FN OUT PRICAT, Edit</source>
           <target state="translated">FN EDI OUT PRICAT bearbeiten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EOP - Edit - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 1936320676 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion OUT PRICAT, Setup</source>
+          <source>FN OUT PRICAT, Setup</source>
           <target state="translated">FN EDI OUT PRICAT einrichten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EOP - Setup - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 3341582662 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion OUT PRICAT, View</source>
+          <source>FN OUT PRICAT, View</source>
           <target state="translated">FN EDI OUT PRICAT anzeigen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EOP - View - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 3314314755 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion OUT ORDRSP, Edit</source>
+          <source>FN OUT ORDRSP, Edit</source>
           <target state="translated">FN EDI OUT ORDRSP bearbeiten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EOR - Edit - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 988573142 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion OUT ORDRSP, Setup</source>
+          <source>FN OUT ORDRSP, Setup</source>
           <target state="translated">FN EDI OUT ORDRSP einrichten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EOR - Setup - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 3906090500 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion OUT ORDRSP, View</source>
+          <source>FN OUT ORDRSP, View</source>
           <target state="translated">FN EDI OUT ORDRSP anzeigen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EOR - View - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 8685924 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion OUT SLSRPT, Edit</source>
+          <source>FN OUT SLSRPT, Edit</source>
           <target state="translated">FN EDI OUT SLSRPT bearbeiten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EOS - Edit - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 2735540781 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion OUT SLSRPT, Setup</source>
+          <source>FN OUT SLSRPT, Setup</source>
           <target state="translated">FN EDI OUT SLSRPT einrichten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EOS - Setup - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 1456729299 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion OUT SLSRPT, View</source>
+          <source>FN OUT SLSRPT, View</source>
           <target state="translated">FN EDI OUT SLSRPT anzeigen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EOS - View - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 1871985720 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion EDI Export, Edit</source>
+          <source>FN EDI Export, Edit</source>
           <target state="translated">FN EDI Export bearbeiten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EXP - Edit - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 3826935089 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion EDI Export, Setup</source>
+          <source>FN EDI Export, Setup</source>
           <target state="translated">FN EDI Export einrichten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EXP - Setup - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 2724862279 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion EDI Export, View</source>
+          <source>FN EDI Export, View</source>
           <target state="translated">FN EDI Export anzeigen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet EXP - View - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 1940567099 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion EDI, Edit</source>
+          <source>FN EDI, Edit</source>
           <target state="translated">FN EDI Gesamt bearbeiten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN EDI - Edit - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 1936817886 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion EDI, Setup</source>
+          <source>FN EDI, Setup</source>
           <target state="translated">FN EDI Gesamt einrichten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN EDI - Setup - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 2015210940 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion EDI, View</source>
+          <source>FN EDI, View</source>
           <target state="translated">FN EDI Gesamt anzeigen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN EDI - View - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 706722889 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion Retail-EDI, Edit</source>
+          <source>FN Retail-EDI, Edit</source>
           <target state="translated">FN EDI Einzelhandel bearbeiten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN EDI Retail, Edit - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 2444655192 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion Retail-EDI, Setup</source>
+          <source>FN Retail-EDI, Setup</source>
           <target state="translated">FN EDI Einzelhandel einrichten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN EDI Retail, Setup - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 2987706442 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion Retail-EDI, View</source>
+          <source>FN Retail-EDI, View</source>
           <target state="translated">FN EDI Einzelhandel anzeigen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN EDI Retail, View - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 2644800936 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion WHS-EDI, Edit</source>
+          <source>FN WHS-EDI, Edit</source>
           <target state="translated">FN EDI Großhandel bearbeiten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN EDI WHS, Edit - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 3306158977 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion WHS-EDI, Setup</source>
+          <source>FN WHS-EDI, Setup</source>
           <target state="translated">FN EDI Großhandel einrichten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN EDI WHS, Setup - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 2075087191 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion WHS-EDI, View</source>
+          <source>FN WHS-EDI, View</source>
           <target state="translated">FN EDI Großhandel anzeigen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN EDI WHS, View - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 1348082764 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion EDI General, Edit</source>
+          <source>FN EDI General, Edit</source>
           <target state="translated">FN EDI Allgemein bearbeiten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet Gen-EDI - Edit - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 1176342533 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion EDI General, Setup</source>
+          <source>FN EDI General, Setup</source>
           <target state="translated">FN EDI Allgemein einrichten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet Gen-EDI - Setup - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 3545140539 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion EDI General, View</source>
+          <source>FN EDI General, View</source>
           <target state="translated">FN EDI Allgemein anzeigen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet Gen-EDI - View - Property Caption</note>
@@ -1228,25 +1228,25 @@
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Bookkeeper, View - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 1220216254 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion Core, Edit</source>
+          <source>FN Core, Edit</source>
           <target state="translated">FN Core bearbeiten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Core - Edit - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 3184665091 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion Core, Setup</source>
+          <source>FN Core, Setup</source>
           <target state="translated">FN Core einrichten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Core - Setup - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 1457812397 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion Core, View</source>
+          <source>FN Core, View</source>
           <target state="translated">FN Core anzeigen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Core - View - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 2519394733 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion Obsoleted Objects - Internal Use Only</source>
+          <source>FN Obsoleted Objects - Internal Use Only</source>
           <target state="translated">FN Obsolete Objekte - Nur interne Verwendung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Obsoleted Objects - Property Caption</note>
@@ -2428,19 +2428,19 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page Historical Entries - Property AdditionalSearchTerms</note>
         </trans-unit>
         <trans-unit id="PermissionSet 2242863656 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion Intercompany, Edit</source>
+          <source>FN Intercompany, Edit</source>
           <target state="translated">FN Intercompany bearbeiten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Intercomp - Edit - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 4282383361 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion Intercompany, Setup</source>
+          <source>FN Intercompany, Setup</source>
           <target state="translated">FN Intercompany einrichten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Intercomp - Setup - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 1673149911 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion Intercompany, View</source>
+          <source>FN Intercompany, View</source>
           <target state="translated">FN Intercompany anzeigen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Intercomp - View - Property Caption</note>
@@ -7696,19 +7696,19 @@
           <note from="Xliff Generator" annotates="general" priority="3">Enum Keep In Stock Source Type - EnumValue Sales Order - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 3636951397 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion Inventory, Edit</source>
+          <source>FN Inventory, Edit</source>
           <target state="translated">FN Lagerbewegung bearbeiten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Inventory - Edit - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 3634218916 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion Inventory, Setup</source>
+          <source>FN Inventory, Setup</source>
           <target state="translated">FN Lagerbewegung einrichten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Inventory - Setup - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 2999945286 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion Inventory, View</source>
+          <source>FN Inventory, View</source>
           <target state="translated">FN Lagerbewegung anzeigen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Inventory - View - Property Caption</note>
@@ -7840,19 +7840,19 @@
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet MDA-Item - View - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 2044008810 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion Manufacturing, Edit</source>
+          <source>FN Manufacturing, Edit</source>
           <target state="translated">FN Fertigungsdaten bearbeiten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Manufact - Edit - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 752373743 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion Manufacturing, Setup</source>
+          <source>FN Manufacturing, Setup</source>
           <target state="translated">FN Fertigungsdaten einrichten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Manufact - Setup - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 1019218873 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion Manufacturing, View</source>
+          <source>FN Manufacturing, View</source>
           <target state="translated">FN Fertigungsdaten anzeigen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Manufact - View - Property Caption</note>
@@ -7876,19 +7876,19 @@
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet OLAP - View - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 3561161372 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion PDM, Edit</source>
+          <source>FN PDM, Edit</source>
           <target state="translated">FN PDM bearbeiten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN PDM - Edit - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 833766389 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion PDM, Setup</source>
+          <source>FN PDM, Setup</source>
           <target state="translated">FN PDM einrichten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN PDM - Setup - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 701197035 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion PDM, View</source>
+          <source>FN PDM, View</source>
           <target state="translated">FN PDM anzeigen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN PDM - View - Property Caption</note>
@@ -7984,19 +7984,19 @@
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet SDM - View - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 4094113512 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion Planning, Edit</source>
+          <source>FN Planning, Edit</source>
           <target state="translated">FN Planung bearbeiten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Planning - Edit - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 1197929281 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion Planning, Setup</source>
+          <source>FN Planning, Setup</source>
           <target state="translated">FN Planung einrichten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Planning - Setup - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 1455654295 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion Planning, View</source>
+          <source>FN Planning, View</source>
           <target state="translated">FN Planung anzeigen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Planning - View - Property Caption</note>
@@ -8038,19 +8038,19 @@
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet MDA-Plan - View - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 474299395 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion Pricing, Edit</source>
+          <source>FN Pricing, Edit</source>
           <target state="translated">FN Preisbehandlung bearbeiten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Pricing - Edit - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 2061822934 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion Pricing, Setup</source>
+          <source>FN Pricing, Setup</source>
           <target state="translated">FN Preisbehandlung einrichten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Pricing - Setup - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 1066075140 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion Pricing, View</source>
+          <source>FN Pricing, View</source>
           <target state="translated">FN Preisbehandlung anzeigen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Pricing - View - Property Caption</note>
@@ -8074,19 +8074,19 @@
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet CurrPlan - View - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 2061093470 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion Purchase, Edit</source>
+          <source>FN Purchase, Edit</source>
           <target state="translated">FN Einkauf bearbeiten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Purchase - Edit - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 1758360675 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion Purchase, Setup</source>
+          <source>FN Purchase, Setup</source>
           <target state="translated">FN Einkauf einrichten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Purchase - Setup - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 1556358989 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion Purchase, View</source>
+          <source>FN Purchase, View</source>
           <target state="translated">FN Einkauf anzeigen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Purchase - View - Property Caption</note>
@@ -10900,25 +10900,25 @@
           <note from="Xliff Generator" annotates="general" priority="3">Enum Dispo NOS Status - EnumValue Released - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 2180622666 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion Dispo NOS Planning</source>
-          <target state="translated">BE-terna Fashion Dispo NOS Planning</target>
+          <source>FN Dispo NOS Planning</source>
+          <target state="translated">FN Dispo NOS Planning</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet Dispo NOS Planning - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 1851272402 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion Retail, Edit</source>
+          <source>FN Retail, Edit</source>
           <target state="translated">FN Warensteuerung bearbeiten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Retail - Edit - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 1093128967 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion Retail, Setup</source>
+          <source>FN Retail, Setup</source>
           <target state="translated">FN Warensteuerung einrichten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Retail - Setup - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 2374437057 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion Retail, View</source>
+          <source>FN Retail, View</source>
           <target state="translated">FN Warensteuerung anzeigen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Retail - View - Property Caption</note>
@@ -11176,19 +11176,19 @@
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet CIL - View - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 1052494459 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion Sales, Edit</source>
+          <source>FN Sales, Edit</source>
           <target state="translated">FN Verkauf bearbeiten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Sales - Edit - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 1193438622 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion Sales, Setup</source>
+          <source>FN Sales, Setup</source>
           <target state="translated">FN Verkauf einrichten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Sales - Setup - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 1168715004 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion Sales, View</source>
+          <source>FN Sales, View</source>
           <target state="translated">FN Verkauf anzeigen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Sales - View - Property Caption</note>
@@ -11302,19 +11302,19 @@
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet SOP - View - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 528649924 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion Warehouse, Edit</source>
+          <source>FN Warehouse, Edit</source>
           <target state="translated">FN Lager bearbeiten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Whse - Edit - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 2927240653 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion Warehouse, Setup</source>
+          <source>FN Warehouse, Setup</source>
           <target state="translated">FN Lager einrichten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Whse - Setup - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 1935116595 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion Warehouse, View</source>
+          <source>FN Warehouse, View</source>
           <target state="translated">FN Lager anzeigen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Whse - View - Property Caption</note>
@@ -320054,8 +320054,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">EnumExtension BET FN Whse ShptPstdSrcDoc Ext - EnumValue BET FN Posted Advice - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 4087272936 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-terna Fashion Admin</source>
-          <target state="translated">BE-terna Fashion Admin</target>
+          <source>FN Admin</source>
+          <target state="translated">FN Admin</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet BET FN Admin - Property Caption</note>
         </trans-unit>
