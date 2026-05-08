@@ -31,6 +31,7 @@ page 5079206 "BET FN Assigned Size Runs"
                 {
                     trigger OnValidate()
                     begin
+                        CalculateAllSizesText();
                         CurrPage.Update();
                     end;
                 }
@@ -66,20 +67,8 @@ page 5079206 "BET FN Assigned Size Runs"
     }
 
     trigger OnAfterGetRecord()
-    var
-        Delimiter_L: Text[10];
     begin
-        AllSizesText_G := '';
-        SizesAssigned_GT.Reset();
-        SizesAssigned_GT.SetCurrentKey("Size Run", Sequence);
-        SizesAssigned_GT.SetRange("Size Run", Rec."Size Run");
-        if SizesAssigned_GT.Find('-') then
-            repeat
-                Delimiter_L := '  ';
-                if (StrLen(SizesAssigned_GT.Size) + StrLen(AllSizesText_G) + StrLen(Delimiter_L)) <= MaxStrLen(AllSizesText_G) then
-                    AllSizesText_G := CopyStr(AllSizesText_G + SizesAssigned_GT.Size + Delimiter_L, 1, MaxStrLen(AllSizesText_G));
-            until SizesAssigned_GT.Next() = 0;
-        AllSizesText_G := DelChr(AllSizesText_G, '>', ' ');
+        CalculateAllSizesText();
     end;
 
     trigger OnNewRecord(BelowxRec: Boolean)
@@ -107,6 +96,23 @@ page 5079206 "BET FN Assigned Size Runs"
     begin
         CurrPage.SetSelectionFilter(BETFNSizeRunsAssigned);
         exit(BETFNSelctnFltrMgtFuncs.GetSelectionFilter(BETFNSizeRunsAssigned, BETFNSizeRunsAssigned.FieldNo("Size Run")));
+    end;
+
+    local procedure CalculateAllSizesText()
+    var
+        Delimiter_L: Text[10];
+    begin
+        AllSizesText_G := '';
+        SizesAssigned_GT.Reset();
+        SizesAssigned_GT.SetCurrentKey("Size Run", Sequence);
+        SizesAssigned_GT.SetRange("Size Run", Rec."Size Run");
+        if SizesAssigned_GT.Find('-') then
+            repeat
+                Delimiter_L := '  ';
+                if (StrLen(SizesAssigned_GT.Size) + StrLen(AllSizesText_G) + StrLen(Delimiter_L)) <= MaxStrLen(AllSizesText_G) then
+                    AllSizesText_G := CopyStr(AllSizesText_G + SizesAssigned_GT.Size + Delimiter_L, 1, MaxStrLen(AllSizesText_G));
+            until SizesAssigned_GT.Next() = 0;
+        AllSizesText_G := DelChr(AllSizesText_G, '>', ' ');
     end;
 }
 
