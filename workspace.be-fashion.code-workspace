@@ -14,6 +14,7 @@
 		},
 		"al.packageCachePath": ".alpackages",
 		"git.ignoreLimitWarning": true,
+		"git.addAICoAuthor": "off",
 		"al.codeAnalyzers": [
 			"${CodeCop}",
 			"${UICop}",
@@ -35,6 +36,7 @@
 			"editor.formatOnSave": true,
 			"editor.defaultFormatter": "ms-dynamics-smb.al"
 		},
+		"objectIdNinja.disableDeletionTracking": true,
 		//endregion
 		//#region Editor
 		"editor.codeLens": true,
