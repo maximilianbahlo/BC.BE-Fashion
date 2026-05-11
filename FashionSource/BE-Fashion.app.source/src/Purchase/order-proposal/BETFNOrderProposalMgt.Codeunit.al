@@ -226,6 +226,9 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
 
         Window_L.Update(2, OutstandingQtyPurchOrderLbl + ', ' + OutstandingQtyProductionOrderLbl + ', ' + OutstandingQtyAdviceLbl);
         TempOrderProposalLine_LTT.SetCurrentKey("Item No.", Colour, "Size Run", "Size Sequence", "Location Code");
+
+        OnBeforeFindTempOrderProposalLine(OrderProposalHeader_PT, TempOrderProposalLine_LTT);
+
         if TempOrderProposalLine_LTT.FindSet() then
             repeat
                 if GuiAllowed() then begin
@@ -783,6 +786,11 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnWriteSumLineBeforeInsertOrderPropLine(var OrderProposalLine: Record "BET FN Order Proposal Line"; var SumOrderProposalLine: Record "BET FN Order Proposal Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFindTempOrderProposalLine(var BETFNOrderProposalHeader: Record "BET FN Order Proposal Header"; var TempBETFNOrderProposalLine: Record "BET FN Order Proposal Line" temporary)
     begin
     end;
 }
