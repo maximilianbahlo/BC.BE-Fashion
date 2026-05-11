@@ -1504,7 +1504,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
         TempBETFNMDEProcess."Las Container No. For Pick" := TempBETFNMDEProcess."Container No.";
 
         Location.Get(CopyStr(TempBETFNMDEProcess."Location Code", 1, MaxStrLen(Location.Code)));
-        if Location."Directed Put-away and Pick" then
+        if (Location."Directed Put-away and Pick") and (TempBETFNMDEProcess."Process Type" <> "BET FN MDE Process Type"::"Scan Whse. Receipt") then
             Bin.Get(CopyStr(TempBETFNMDEProcess."Location Code", 1, MaxStrLen(Bin."Location Code")), TempBETFNMDEProcess."Last Bin Scanned");
 
         TempBETFNMDEProcess."Last Bin Scanned Descr." := Bin.Description;
