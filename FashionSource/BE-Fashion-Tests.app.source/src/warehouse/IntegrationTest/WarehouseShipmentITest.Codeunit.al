@@ -93,6 +93,80 @@ codeunit 92060 "Warehouse Shipment ITest"
     end;
 
     [Test]
+    procedure CheckIfInvoiceWasCreatedAfterPostingWhseShipmentWithMultipleSourceDocuments()
+    var
+        Location: Record Location;
+        Customer: Record Customer;
+        SalesHeader: Record "Sales Header";
+        SalesHeader2: Record "Sales Header";
+        SalesShipmentHeader: Record "Sales Shipment Header";
+        SalesShipmentLine: Record "Sales Shipment Line";
+        BinContent: Record "Bin Content";
+        WarehouseShipmentLine: Record "Warehouse Shipment Line";
+        WarehouseShipmentHeader: Record "Warehouse Shipment Header";
+        WarehouseSourceFilter: Record "Warehouse Source Filter";
+    begin
+        // [FEATURE] [Sales]
+        // [SCENARIO] Post warehouse shipment with multiple source sales orders and create invoices for all included orders.
+
+        // [GIVEN] Setup FN demonstration data
+        Initialize();
+        LibrarySales.SetStockoutWarning(false);
+
+        // [GIVEN] Two released sales orders for the same customer on a bin mandatory shipment location
+        Location.Get(GetDefaultBinMandatoryShipmentLocationCode());
+        LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee, Location.Code, false);
+        Customer.Get(SalesScenario.CreateCustomerNo());
+
+        SalesHeader.SetHideValidationDialog(true);
+        SalesScenario.CreateSingleLineSalesOrder(SalesHeader, Location.Code, true, Customer."No.");
+        SalesHeader2.SetHideValidationDialog(true);
+        SalesScenario.CreateSingleLineSalesOrder(SalesHeader2, Location.Code, true, Customer."No.");
+        LibrarySales.ReleaseSalesDocument(SalesHeader);
+        LibrarySales.ReleaseSalesDocument(SalesHeader2);
+
+        // [GIVEN] One warehouse shipment containing both source orders
+        SalesScenario.CreateWarehouseShipmentHeader_FN(WarehouseShipmentHeader, SalesHeader."Location Code");
+        LibraryWarehouse.CreateWarehouseSourceFilter(WarehouseSourceFilter, WarehouseSourceFilter.Type::Outbound);
+        WarehouseSourceFilter.Validate("Source No. Filter", SalesHeader."No." + '|' + SalesHeader2."No.");
+        WarehouseSourceFilter.Modify();
+        LibraryWarehouse.GetSourceDocumentsShipment(WarehouseShipmentHeader, WarehouseSourceFilter, SalesHeader."Location Code");
+
+        WarehouseShipmentLine.Reset();
+        WarehouseShipmentLine.SetRange("No.", WarehouseShipmentHeader."No.");
+        WarehouseShipmentLine.FindSet();
+        repeat
+            BinContent.Reset();
+            BinContent.SetRange("Location Code", WarehouseShipmentLine."Location Code");
+            BinContent.SetRange("Item No.", WarehouseShipmentLine."Item No.");
+            BinContent.SetRange("Variant Code", WarehouseShipmentLine."Variant Code");
+            BinContent.FindFirst();
+            WarehouseShipmentLine.Validate("Bin Code", BinContent."Bin Code");
+            WarehouseShipmentLine.Modify();
+        until WarehouseShipmentLine.Next() = 0;
+
+        // [WHEN] Post warehouse shipment and create invoices
+        WhseShipmentScenario.PostWarehouseShipment(WarehouseShipmentHeader."No.", true);
+
+        // [THEN] Both source orders have been shipped and invoiced
+        SalesShipmentHeader.Reset();
+        SalesShipmentHeader.SetFilter("Order No.", SalesHeader."No." + '|' + SalesHeader2."No.");
+        Assert.RecordCount(SalesShipmentHeader, 2);
+        SalesShipmentHeader.FindSet();
+        repeat
+            SalesShipmentHeader.CalcFields("BET FN Not Complete In Invoice");
+            SalesShipmentHeader.TestField("BET FN Not Complete In Invoice", false);
+
+            SalesShipmentLine.Reset();
+            SalesShipmentLine.SetRange("Document No.", SalesShipmentHeader."No.");
+            SalesShipmentLine.FindSet();
+            repeat
+                SalesShipmentLine.TestField("BET FN Complete In Invoice", true);
+            until SalesShipmentLine.Next() = 0;
+        until SalesShipmentHeader.Next() = 0;
+    end;
+
+    [Test]
     procedure CheckIfInvoiceWasNotCreatedAfterPostingWhseShipment()
     var
         Location: Record Location;
