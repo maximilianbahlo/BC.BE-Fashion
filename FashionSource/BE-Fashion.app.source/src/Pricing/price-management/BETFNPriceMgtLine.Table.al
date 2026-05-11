@@ -112,16 +112,22 @@ table 5079252 "BET FN Price Mgt Line"
                     Modified := true;
             end;
         }
-        field(30; "Reduction Method"; Option)
+        field(30; "Reduction Method"; Enum "BET FN Price Reduction Method")
         {
             Caption = 'Reduction Method';
-            OptionCaption = 'New Gross Sales Price,Reduction %';
-            OptionMembers = "New Gross Sales Price","Reduction %";
             ToolTip = 'Specifies the Reduction Method.';
             trigger OnValidate()
             var
                 PriceMgtDetailLine_LT: Record "BET FN Price Mgt Detail Line";
+                IsHandled: Boolean;
             begin
+                IsHandled := false;
+
+                this.OnBeforeValidateReductionMethod(Rec, xRec, CurrFieldNo, IsHandled);
+
+                if IsHandled then
+                    exit;
+
                 if "Reduction Method" = "Reduction Method"::"Reduction %" then
                     "Use Rounded Prices Table" := true
                 else  // USC 07.11.13
@@ -146,8 +152,15 @@ table 5079252 "BET FN Price Mgt Line"
             trigger OnValidate()
             var
                 PriceManagementMgt_LC: Codeunit "BET FN Price Mgt";
+                IsHandled: Boolean;
             begin
                 Clear(PriceManagementMgt_LC);
+
+                IsHandled := false;
+                this.OnBeforeValidateValue(Rec, xRec, CurrFieldNo, IsHandled);
+
+                if IsHandled then
+                    exit;
 
                 if (Value <> 0) and
                    not "Perform Reduction"
@@ -593,6 +606,16 @@ table 5079252 "BET FN Price Mgt Line"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterInitHeaderDefaults(var BETFNPriceMgtLine: Record "BET FN Price Mgt Line"; BETFNPriceMgtHeader: Record "BET FN Price Mgt Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeValidateReductionMethod(var BETFNPriceMgtLine: Record "BET FN Price Mgt Line"; xBETFNPriceMgtLine: Record "BET FN Price Mgt Line"; CurrFieldNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeValidateValue(var BETFNPriceMgtLine: Record "BET FN Price Mgt Line"; xBETFNPriceMgtLine: Record "BET FN Price Mgt Line"; CurrFieldNo: Integer; var IsHandled: Boolean)
     begin
     end;
 }

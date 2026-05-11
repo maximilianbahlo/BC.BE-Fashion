@@ -215,13 +215,18 @@ codeunit 5079252 "BET FN Price Mgt"
         case PriceMgtDetailLine_PT."Reduction Method" of
             PriceMgtDetailLine_PT."Reduction Method"::"New Gross Sales Price":
                 PriceMgtDetailLine_PT."New Gross Sales Price (LCY)" := PriceMgtDetailLine_PT.Value;
+
             PriceMgtDetailLine_PT."Reduction Method"::"Reduction %":
                 PriceMgtDetailLine_PT."New Gross Sales Price (LCY)" := PriceMgtDetailLine_PT."Curr. Gross Sales Price (LCY)" * ((100 - PriceMgtDetailLine_PT.Value) / 100);
+
             PriceMgtDetailLine_PT."Reduction Method"::"Reduction Amount":
                 if PriceMgtDetailLine_PT."Expected Quantity" <> 0 then
                     PriceMgtDetailLine_PT."New Gross Sales Price (LCY)" := (PriceMgtDetailLine_PT."Exp. Inventory Sales Value" - PriceMgtDetailLine_PT.Value) / PriceMgtDetailLine_PT."Expected Quantity"
                 else
                     PriceMgtDetailLine_PT."New Gross Sales Price (LCY)" := 0;
+
+            else
+                this.OnRecalcDetailLineReductionMethodElseCase(PriceMgtDetailLine_PT, PriceManagementLine_PT);
         end;
 
         if PriceMgtDetailLine_PT."Use Rounded Prices Table" then
@@ -2081,6 +2086,11 @@ codeunit 5079252 "BET FN Price Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeUpdatePriceTables(var PriceMgtDetailLine_LT: Record "BET FN Price Mgt Detail Line"; var Item: Record Item; var VATPostingSetup: Record "VAT Posting Setup"; var BETFNPriceMgtLine: Record "BET FN Price Mgt Line"; PriceMgtSalesPriceList: Enum "BET FN Item Creation Pr Lt Typ"; CustomerPriceGroup: Record "Customer Price Group"; var PriceManagement_PT: Record "BET FN Price Mgt Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnRecalcDetailLineReductionMethodElseCase(var BETFNPriceMgtDetailLine: Record "BET FN Price Mgt Detail Line"; BETFNPriceMgtLine: Record "BET FN Price Mgt Line")
     begin
     end;
 }

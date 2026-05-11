@@ -140,11 +140,9 @@ table 5079259 "BET FN Posted Price Mgt Dtl Ln"
             Caption = 'Curr. Gross Sales Price (LCY)';
             ToolTip = 'Specifies the current Gross Sales Price (LCY).';
         }
-        field(30; "Reduction Method"; Option)
+        field(30; "Reduction Method"; Enum "BET FN Price Reduction Method")
         {
             Caption = 'Reduction Method';
-            OptionCaption = 'New Gross Sales Price,Reduction %,Reduction Amount';
-            OptionMembers = "New Gross Sales Price","Reduction %","Reduction Amount";
         }
         field(31; Value; Decimal)
         {

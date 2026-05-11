@@ -59,11 +59,9 @@ table 5079258 "BET FN Posted Price Mgt Ln"
             ValidateTableRelation = false;
             ToolTip = 'Specifies the Item Category Code.';
         }
-        field(30; "Reduction Method"; Option)
+        field(30; "Reduction Method"; Enum "BET FN Price Reduction Method")
         {
             Caption = 'Reduction Method';
-            OptionCaption = 'New Gross Sales Price,Reduction %,Reduction Amount';
-            OptionMembers = "New Gross Sales Price","Reduction %","Reduction Amount";
             ToolTip = 'Specifies the Reduction Method.';
         }
         field(31; Value; Decimal)
