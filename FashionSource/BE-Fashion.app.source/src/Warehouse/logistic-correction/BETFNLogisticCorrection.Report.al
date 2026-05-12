@@ -52,7 +52,7 @@
                 BETFNLogisticCorrectionHdr.TestField("No.");
 
                 NextLineNo := 0;
-                BETFNLogisticCorrectionLn.LockTable();
+                BETFNLogisticCorrectionLn.ReadIsolation(IsolationLevel::UpdLock);
                 BETFNLogisticCorrectionLn.Reset();
                 BETFNLogisticCorrectionLn.SetRange("Document No.", BETFNLogisticCorrectionHdr."No.");
                 if BETFNLogisticCorrectionLn.FindLast() then

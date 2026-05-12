@@ -365,6 +365,7 @@
                 ToolTip = 'The matrix is initialized based on the information from the packaging units.';
                 Image = Action;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
                 trigger OnAction()

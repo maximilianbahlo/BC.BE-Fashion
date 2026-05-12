@@ -287,6 +287,7 @@
                 ToolTip = 'Prints the package label for all warehouse receipt packages assigned to the document.';
                 Image = PrintCover;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Report;
                 PromotedIsBig = true;
                 trigger OnAction()

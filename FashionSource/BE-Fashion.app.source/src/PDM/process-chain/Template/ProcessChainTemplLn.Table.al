@@ -59,7 +59,7 @@ table 5079438 "Process Chain Templ Ln"
             ToolTip = 'Specifies the Responsibility.';
             trigger OnValidate()
             var
-                ProcessChainTemplMgt: codeunit "Process Chain Tmpl Mgt";
+                ProcessChainTemplMgt: Codeunit "Process Chain Tmpl Mgt";
             begin
                 ProcessChainTemplMgt.ProcessChainTemplLnOnValidateResponsibility(Rec);
             end;

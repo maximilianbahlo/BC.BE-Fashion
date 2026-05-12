@@ -128,7 +128,7 @@ page 5407522 "BET FN Item Search Vrnts FactB"
                 Caption = 'Assigned Variants';
                 ToolTip = 'Open the overview of variants assigned to this item.';
                 Image = EditList;
-                RunObject = Page "Item Variants";
+                RunObject = page "Item Variants";
                 RunPageLink = "Item No." = field("Item No.");
             }
         }

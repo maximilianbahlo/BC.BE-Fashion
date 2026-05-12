@@ -43,6 +43,7 @@ page 5581070 "BET FN Package Pre. P. O. Temp"
                 ToolTip = 'The selected purchase orders will be transfered into the package preacquisition.';
                 Image = SelectLineToApply;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
                 trigger OnAction()

@@ -167,6 +167,7 @@
                 ToolTip = 'Prints the warehouse receipt freight list with all included items.';
                 Image = Print;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Report;
                 PromotedIsBig = true;
                 trigger OnAction()

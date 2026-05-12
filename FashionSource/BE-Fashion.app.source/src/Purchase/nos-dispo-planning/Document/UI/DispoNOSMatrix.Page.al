@@ -685,7 +685,7 @@ page 5594139 "Dispo NOS Matrix"
                     Caption = 'Total';
                     ToolTip = 'Specifies the total value.';
                     Style = Strong;
-                    StyleExpr = True;
+                    StyleExpr = true;
                     BlankZero = true;
                     Editable = false;
                     DecimalPlaces = 0 : 0;

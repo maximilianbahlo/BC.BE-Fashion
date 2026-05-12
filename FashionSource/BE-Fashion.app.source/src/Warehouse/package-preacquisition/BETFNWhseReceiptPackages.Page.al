@@ -46,6 +46,7 @@
                 ToolTip = 'The selected packages will be transfered into the whse. receipt freight list.';
                 Image = SelectLineToApply;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
                 Visible = SelectionMode;

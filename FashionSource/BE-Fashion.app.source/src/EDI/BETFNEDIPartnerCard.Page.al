@@ -490,11 +490,11 @@ page 5407751 "BET FN EDI Partner Card"
                     begin
                         if BETFNFeatureKeyMgt.IsEDIPtnrAllocTypeEnumEnabled() then begin
                             BETFNItemHrchyConvRecNew.SetRange("EDI Partner Code", Rec.Code); // Apply filter
-                            PAGE.Run(PAGE::"BET FN EDI Ptnr ItemHrchyConv", BETFNItemHrchyConvRecNew);
+                            PAGE.Run(Page::"BET FN EDI Ptnr ItemHrchyConv", BETFNItemHrchyConvRecNew);
                         end
                         else begin
                             BETFNItemHrchyConvRecOld.SetRange("EDI Partner Code", Rec.Code); // Apply filter
-                            PAGE.Run(PAGE::"BET FN EDI Ptnr ItemHrchy Conv", BETFNItemHrchyConvRecOld);
+                            PAGE.Run(Page::"BET FN EDI Ptnr ItemHrchy Conv", BETFNItemHrchyConvRecOld);
                         end
                     end;
                 }
@@ -513,11 +513,11 @@ page 5407751 "BET FN EDI Partner Card"
                     begin
                         if BETFNFeatureKeyMgt.IsEDIPtnrAllocTypeEnumEnabled() then begin
                             BETFNProdGrConvRecNew.SetRange("EDI Partner Code", Rec.Code); // Apply filter
-                            PAGE.Run(PAGE::"BET FN EDI Ptnr ProdGrConv", BETFNProdGrConvRecNew);
+                            PAGE.Run(Page::"BET FN EDI Ptnr ProdGrConv", BETFNProdGrConvRecNew);
                         end
                         else begin
                             BETFNProdGrConvRecOld.SetRange("EDI Partner Code", Rec.Code); // Apply filter
-                            PAGE.Run(PAGE::"BET FN EDI Ptnr Prod Gr Convs", BETFNProdGrConvRecOld);
+                            PAGE.Run(Page::"BET FN EDI Ptnr Prod Gr Convs", BETFNProdGrConvRecOld);
                         end
                     end;
                 }

@@ -101,6 +101,7 @@
                 ToolTip = 'Creates a warehouse receipt package including the scanned items.';
                 Image = PostPrint;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
                 trigger OnAction()

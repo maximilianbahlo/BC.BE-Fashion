@@ -27,7 +27,7 @@ codeunit 5079414 "BET FN Warehouse Request Funcs"
     begin
         WarehouseRequest.Reset();
         WarehouseRequest.SetCurrentKey("Source Type", "Source Subtype", "Source No.");
-        WarehouseRequest.SetRange("Source Type", DATABASE::"Purchase Line");
+        WarehouseRequest.SetRange("Source Type", Database::"Purchase Line");
         WarehouseRequest.SetRange("Source Subtype", PurchaseHeader."Document Type");
         WarehouseRequest.SetRange("Source No.", PurchaseHeader."No.");
         WarehouseRequest.SetRange("Document Status", PurchaseHeader.Status::Open);
@@ -50,7 +50,7 @@ codeunit 5079414 "BET FN Warehouse Request Funcs"
 
         WarehouseRequest.Reset();
         WarehouseRequest.SetCurrentKey("Source Type", "Source Subtype", "Source No.");
-        WarehouseRequest.SetRange("Source Type", DATABASE::"Sales Line");
+        WarehouseRequest.SetRange("Source Type", Database::"Sales Line");
         WarehouseRequest.SetRange("Source Subtype", SalesHeader."Document Type");
         WarehouseRequest.SetRange("Source No.", SalesHeader."No.");
         WarehouseRequest.SetRange("Document Status", SalesHeader.Status::Open);
