@@ -37,6 +37,12 @@ table 5594404 "Fashion Demo Data Setup"
             ToolTip = 'Specifies whether demo data creation requires German (Germany) as global language.';
             InitValue = true;
         }
+        field(6; "Change Default Values"; Boolean)
+        {
+            Caption = 'Change Default Values';
+            ToolTip = 'Specifies whether the Demo Tool changes default values for certain setup tables.';
+            InitValue = true;
+        }
     }
 
     keys

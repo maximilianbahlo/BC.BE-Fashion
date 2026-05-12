@@ -1,6 +1,8 @@
 namespace BeTerna.Fashion.Demo.Core;
 
 using Microsoft.Foundation.Company;
+using Microsoft.Purchases.Setup;
+using Microsoft.Sales.Setup;
 
 codeunit 5240897 "Company Setup"
 {
@@ -8,6 +10,8 @@ codeunit 5240897 "Company Setup"
     Permissions =
         tabledata "Company Information" = RIMD,
         tabledata "BET FN Fashion Setup" = RM,
+        tabledata "Sales & Receivables Setup" = RIMD,
+        tabledata "Purchases & Payables Setup" = RIMD,
     tabledata System.Environment.Configuration."Feature Key" = RM;
 
     var
@@ -36,6 +40,8 @@ codeunit 5240897 "Company Setup"
         SetOverwriteExtDocNoOnSlsHdr();
         SetCheckSalesDocRetReasonCodes();
         SetManageFNDimOnItemCategory();
+        SetDocumentDefaultLineTypeOnSalesReceivablesSetup();
+        SetDocumentDefaultLineTypeOnPurchasePayablesSetup();
     end;
 
     local procedure SetDemoCompanyFlag()
@@ -201,6 +207,26 @@ codeunit 5240897 "Company Setup"
         if FashionSetup.Get() then begin
             FashionSetup.Validate("Manage FN Dim on Item Category", true);
             FashionSetup.Modify(true);
+        end;
+    end;
+
+    local procedure SetDocumentDefaultLineTypeOnSalesReceivablesSetup()
+    var
+        SalesReceivablesSetup: Record "Sales & Receivables Setup";
+    begin
+        if SalesReceivablesSetup.Get() then begin
+            SalesReceivablesSetup.Validate("Document Default Line Type", SalesReceivablesSetup."Document Default Line Type"::Item);
+            SalesReceivablesSetup.Modify(true);
+        end;
+    end;
+
+    local procedure SetDocumentDefaultLineTypeOnPurchasePayablesSetup()
+    var
+        PurchasePayablesSetup: Record "Purchases & Payables Setup";
+    begin
+        if PurchasePayablesSetup.Get() then begin
+            PurchasePayablesSetup.Validate("Document Default Line Type", PurchasePayablesSetup."Document Default Line Type"::Item);
+            PurchasePayablesSetup.Modify(true);
         end;
     end;
 }
