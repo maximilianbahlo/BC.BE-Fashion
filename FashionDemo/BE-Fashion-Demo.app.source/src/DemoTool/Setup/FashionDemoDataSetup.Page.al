@@ -1,6 +1,7 @@
 namespace BeTerna.Fashion.Demo.Tool;
 
 using BeTerna.Fashion.Demo.Core;
+using System.Environment;
 
 page 5594404 "Fashion Demo Data Setup"
 {
@@ -58,10 +59,29 @@ page 5594404 "Fashion Demo Data Setup"
                     Message(FashionSetupInitializedMsg);
                 end;
             }
+            action(RunDevDemoData)
+            {
+                ApplicationArea = All;
+                Caption = 'Run Dev Demo Data';
+                Image = TestFile;
+                Enabled = IsDevEnvironment;
+                ToolTip = 'Only for dev purposes.';
+
+                trigger OnAction()
+                var
+                    DevDemoDataRunner: Codeunit "Dev Demo Data Runner";
+                begin
+                    DevDemoDataRunner.Run();
+                    Message(DevDemoDataCompletedMsg);
+                end;
+            }
         }
         area(Promoted)
         {
             actionref(InitializeFashionSetup_Promoted; InitializeFashionSetup)
+            {
+            }
+            actionref(RunDevDemoData_Promoted; RunDevDemoData)
             {
             }
         }
@@ -69,13 +89,17 @@ page 5594404 "Fashion Demo Data Setup"
 
     var
         FashionSetupInitializedMsg: Label 'Demo values were applied to Fashion Setup.';
+        DevDemoDataCompletedMsg: Label 'Dev demo data was created successfully.';
+        IsDevEnvironment: Boolean;
 
     trigger OnOpenPage()
     var
+        EnvironmentInformation: Codeunit "Environment Information";
     begin
         if not Rec.Get() then begin
             Rec.Init();
             Rec.Insert(true);
         end;
+        IsDevEnvironment := not EnvironmentInformation.IsSaaSInfrastructure() and EnvironmentInformation.IsSandbox();
     end;
 }

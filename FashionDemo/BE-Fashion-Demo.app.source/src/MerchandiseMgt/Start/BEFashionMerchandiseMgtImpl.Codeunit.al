@@ -7,11 +7,6 @@ codeunit 5240933 "BE-Fashion MerchandiseMgt Impl" implements "Contoso Demo Data 
 {
     Access = Internal;
 
-    var
-        StoremanagerDemo: Codeunit "Storemanager Demo";
-        ItemRequestDemo: Codeunit "Item Request Demo";
-
-
     procedure RunConfigurationPage()
     begin
         Page.Run(Page::"Fashion Demo Data Setup");
@@ -36,9 +31,6 @@ codeunit 5240933 "BE-Fashion MerchandiseMgt Impl" implements "Contoso Demo Data 
     begin
         DemoToolHelper.ValidateGlobalLanguage();
         RetailSetup.Run();
-
-        StoremanagerDemo.CreateSetupData();
-        ItemRequestDemo.CreateSetupData();
     end;
 
     procedure CreateMasterData()
@@ -47,21 +39,15 @@ codeunit 5240933 "BE-Fashion MerchandiseMgt Impl" implements "Contoso Demo Data 
     begin
         CreateShopClassification.Run();
 
-        StoremanagerDemo.CreateMasterData();
-        ItemRequestDemo.CreateMasterData();
     end;
 
     procedure CreateTransactionalData()
     begin
 
-        StoremanagerDemo.CreateTransactionalData();
-        ItemRequestDemo.CreateTransactionalData();
     end;
 
     procedure CreateHistoricalData()
     begin
 
-        StoremanagerDemo.CreateHistoricalData();
-        ItemRequestDemo.CreateHistoricalData();
     end;
 }

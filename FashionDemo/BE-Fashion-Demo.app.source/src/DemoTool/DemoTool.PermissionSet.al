@@ -20,6 +20,7 @@ permissionset 5594453 "Demo Tool"
         codeunit "On Install" = X,
         codeunit "Demo Tool Event Subscribers" = X,
         codeunit "Demo Tool Helper" = X,
+        codeunit "Dev Demo Data Runner" = X,
         codeunit "Library - Utility" = X,
         // Pages
         page "Fashion Demo Data Setup" = X;
