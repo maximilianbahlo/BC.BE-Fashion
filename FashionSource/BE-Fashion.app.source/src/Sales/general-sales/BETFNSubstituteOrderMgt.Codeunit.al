@@ -9,7 +9,23 @@ codeunit 5079393 "BET FN Substitute Order Mgt"
                       tabledata "Sales Header" = rmi,
                       tabledata "Sales Line" = rmi;
 
-    procedure CreateSubstOrderFromReturnOrdFromLine(var SalesLine: Record "Sales Line")
+    procedure ProcessSubstituteOrder(var SalesLine: Record "Sales Line"; SalesHeader: Record "Sales Header"; HideDialog: Boolean; DeleteLinks: Boolean)
+    begin
+        if DeleteLinks then begin
+            ClearSubstituteLinksForOrderSalesLine(SalesLine);
+            ClearSubstituteLinksForReturnOrderSalesLine(SalesLine);
+            exit;
+        end;
+
+        if SalesHeader."No." <> '' then begin
+            CreateSubstituteOrderFromReturnOrder(SalesHeader, SalesLine, HideDialog);
+            exit;
+        end;
+
+        CreateSubstituteOrderFromReturnLineSelection(SalesLine, HideDialog);
+    end;
+
+    local procedure CreateSubstituteOrderFromReturnLineSelection(var SalesLine: Record "Sales Line"; HideDialog: Boolean)
     var
         SalesHeader: Record "Sales Header";
     begin
@@ -17,10 +33,10 @@ codeunit 5079393 "BET FN Substitute Order Mgt"
             exit;
 
         SalesHeader.Get(SalesLine."Document Type", SalesLine."Document No.");
-        CreateSubstOrderFromReturnOrd(SalesHeader, SalesLine, false);
+        CreateSubstituteOrderFromReturnOrder(SalesHeader, SalesLine, HideDialog);
     end;
 
-    procedure CreateSubstOrderFromReturnOrd(SalesHeader_PT: Record "Sales Header"; var SalesLine_PT: Record "Sales Line"; HideDialog_P: Boolean)
+    local procedure CreateSubstituteOrderFromReturnOrder(SalesHeader_PT: Record "Sales Header"; var SalesLine_PT: Record "Sales Line"; HideDialog_P: Boolean)
     var
         NewSalesHeader_LT: Record "Sales Header";
         TempSalesHeaderCreated_LTT: Record "Sales Header" temporary;
@@ -31,36 +47,32 @@ codeunit 5079393 "BET FN Substitute Order Mgt"
         Window_L: Dialog;
         Count_L: Integer;
         Index_L: Integer;
-        NoOfSalesOrderCreated_L: Integer;
         CreateSubstituteOrdersLbl: Label 'Create Substitute Orders @1@@@@@@@@@@@@@@@';
         CreateSubstituteOrdersQst: Label 'Would you like to create for the selected lines (no of lines: %1) substitute orders?', Comment = '%1';
     begin
         SalesLine_PT.SetFilter("BET FN Substitute Order No", '=%1', '');
         SalesLine_PT.SetFilter("BET FN Substitute Order Ln No", '=%1', 0);
+        Count_L := SalesLine_PT.Count();
         if SalesLine_PT.FindSet(true) then begin
-            Count_L := SalesLine_PT.Count();
 
             if not HideDialog_P then
                 if not ConfirmManagement.GetResponse(StrSubstNo(CreateSubstituteOrdersQst, Count_L), false) then
                     exit;
 
+            CreateSubstituteSalesOrderHeader(SalesHeader_PT, NewSalesHeader_LT);
+            TempSalesHeaderCreated_LTT.Init();
+            TempSalesHeaderCreated_LTT."Document Type" := NewSalesHeader_LT."Document Type";
+            TempSalesHeaderCreated_LTT."No." := NewSalesHeader_LT."No.";
+            TempSalesHeaderCreated_LTT.Insert();
+
             Window_L.Open(CreateSubstituteOrdersLbl);
             repeat
                 Index_L := Index_L + 1;
                 Window_L.Update(1, Round(Index_L / Count_L * 10000, 1));
-                CreateSalesOrderHeader(SalesHeader_PT, NewSalesHeader_LT);
-
-                if not TempSalesHeaderCreated_LTT.Get(NewSalesHeader_LT."Document Type", NewSalesHeader_LT."No.") then begin
-                    TempSalesHeaderCreated_LTT.Init();
-                    TempSalesHeaderCreated_LTT."Document Type" := NewSalesHeader_LT."Document Type";
-                    TempSalesHeaderCreated_LTT."No." := NewSalesHeader_LT."No.";
-                    TempSalesHeaderCreated_LTT.Insert();
-                    NoOfSalesOrderCreated_L := NoOfSalesOrderCreated_L + 1;
-                end;
 
                 NewSalesLine_LT.Reset();
                 Clear(NewSalesLine_LT);
-                CreateSalesOrderLine(NewSalesHeader_LT, NewSalesLine_LT, SalesLine_PT);
+                CreateSubstituteSalesOrderLine(NewSalesHeader_LT, NewSalesLine_LT, SalesLine_PT);
 
                 SalesLine_PT."BET FN Substitute Order No" := NewSalesLine_LT."Document No.";
                 SalesLine_PT."BET FN Substitute Order Ln No" := NewSalesLine_LT."Line No.";
@@ -69,23 +81,20 @@ codeunit 5079393 "BET FN Substitute Order Mgt"
             Window_L.Close();
 
             TempSalesHeaderCreated_LTT.Reset();
-            if TempSalesHeaderCreated_LTT.Find('-') then begin
+            if TempSalesHeaderCreated_LTT.FindSet() then
                 repeat
-                    NewSalesHeader_LT.Reset();
                     NewSalesHeader_LT.Get(TempSalesHeaderCreated_LTT."Document Type", TempSalesHeaderCreated_LTT."No.");
-                    Clear(ReleaseSalesDoc_LC);
                     ReleaseSalesDoc_LC.PerformManualRelease(NewSalesHeader_LT);
                 until TempSalesHeaderCreated_LTT.Next() = 0;
 
-                if not HideDialog_P then begin
-                    NewSalesHeader_LT.Get(NewSalesHeader_LT."Document Type", NewSalesHeader_LT."No.");
-                    PageManagement.PageRun(NewSalesHeader_LT);
-                end;
+            if not HideDialog_P then begin
+                NewSalesHeader_LT.Get(NewSalesHeader_LT."Document Type", NewSalesHeader_LT."No.");
+                PageManagement.PageRun(NewSalesHeader_LT);
             end;
         end;
     end;
 
-    procedure CreateSalesOrderHeader(SalesHeader_PT: Record "Sales Header"; var NewSalesHeader_PT: Record "Sales Header")
+    local procedure CreateSubstituteSalesOrderHeader(SalesHeader_PT: Record "Sales Header"; var NewSalesHeader_PT: Record "Sales Header")
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
@@ -126,7 +135,7 @@ codeunit 5079393 "BET FN Substitute Order Mgt"
         NewSalesHeader_PT.Modify();
     end;
 
-    procedure CreateSalesOrderLine(SalesHeader_PT: Record "Sales Header"; var SalesLine_PT: Record "Sales Line"; SourceSalesLine_PT: Record "Sales Line")
+    local procedure CreateSubstituteSalesOrderLine(SalesHeader_PT: Record "Sales Header"; var SalesLine_PT: Record "Sales Line"; SourceSalesLine_PT: Record "Sales Line")
     var
         NextLineNo_L: Integer;
     begin
@@ -160,7 +169,7 @@ codeunit 5079393 "BET FN Substitute Order Mgt"
         SalesLine_PT.Modify();
     end;
 
-    procedure DeleteLinksForOrderSalesLines(var SalesLine_PT: Record "Sales Line")
+    local procedure ClearSubstituteLinksForOrderSalesLine(var SalesLine_PT: Record "Sales Line")
     var
         SalesLine_LT: Record "Sales Line";
         IsHandled: Boolean;
@@ -178,7 +187,7 @@ codeunit 5079393 "BET FN Substitute Order Mgt"
         end;
     end;
 
-    procedure DeleteLinksForReturnOrderSalesLines(var SalesLine_PT: Record "Sales Line")
+    local procedure ClearSubstituteLinksForReturnOrderSalesLine(var SalesLine_PT: Record "Sales Line")
     var
         SalesLine_LT: Record "Sales Line";
         IsHandled: Boolean;
@@ -195,6 +204,49 @@ codeunit 5079393 "BET FN Substitute Order Mgt"
             SalesLine_LT.Modify();
         end;
     end;
+
+    [Obsolete('#48830 Pending removal - Procedure is no longer part of the public API (30.0)', '28.0')]
+    procedure CreateSubstOrderFromReturnOrdFromLine(var SalesLine: Record "Sales Line")
+    var
+        SalesHeader: Record "Sales Header";
+    begin
+        ProcessSubstituteOrder(SalesLine, SalesHeader, false, false);
+    end;
+
+    [Obsolete('#48830 Pending removal - Procedure is no longer part of the public API (30.0)', '28.0')]
+    procedure CreateSubstOrderFromReturnOrd(SalesHeader_PT: Record "Sales Header"; var SalesLine_PT: Record "Sales Line"; HideDialog_P: Boolean)
+    begin
+        ProcessSubstituteOrder(SalesLine_PT, SalesHeader_PT, HideDialog_P, false);
+    end;
+
+
+    [Obsolete('#48830 Pending removal - Procedure is no longer part of the public API (30.0)', '28.0')]
+    procedure CreateSalesOrderHeader(SalesHeader_PT: Record "Sales Header"; var NewSalesHeader_PT: Record "Sales Header")
+    begin
+        CreateSubstituteSalesOrderHeader(SalesHeader_PT, NewSalesHeader_PT);
+    end;
+
+
+    [Obsolete('#48830 Pending removal - Procedure is no longer part of the public API (30.0)', '28.0')]
+    procedure CreateSalesOrderLine(SalesHeader_PT: Record "Sales Header"; var SalesLine_PT: Record "Sales Line"; SourceSalesLine_PT: Record "Sales Line")
+    begin
+        CreateSubstituteSalesOrderLine(SalesHeader_PT, SalesLine_PT, SourceSalesLine_PT);
+    end;
+
+
+    [Obsolete('#48830 Pending removal - Procedure is no longer part of the public API (30.0)', '28.0')]
+    procedure DeleteLinksForOrderSalesLines(var SalesLine_PT: Record "Sales Line")
+    begin
+        ClearSubstituteLinksForOrderSalesLine(SalesLine_PT);
+    end;
+
+
+    [Obsolete('#48830 Pending removal - Procedure is no longer part of the public API (30.0)', '28.0')]
+    procedure DeleteLinksForReturnOrderSalesLines(var SalesLine_PT: Record "Sales Line")
+    begin
+        ClearSubstituteLinksForReturnOrderSalesLine(SalesLine_PT);
+    end;
+
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeDeleteLinksForOrderSalesLines(var SalesLine_PT: Record "Sales Line"; var IsHandled: Boolean)

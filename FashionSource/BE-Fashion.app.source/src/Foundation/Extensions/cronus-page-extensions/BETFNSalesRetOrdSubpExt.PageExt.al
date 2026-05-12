@@ -198,6 +198,7 @@ pageextension 5079210 "BET FN Sales Ret Ord Subp Ext" extends "Sales Return Orde
                 trigger OnAction()
                 var
                     SalesLine_LT: Record "Sales Line";
+                    SalesHeader_LT: Record "Sales Header";
                     SubstituteOrderMgt_LC: Codeunit "BET FN Substitute Order Mgt";
                     SelectLineMsg: Label 'Please select at least one line before creating a substitute order.';
                 begin
@@ -212,7 +213,7 @@ pageextension 5079210 "BET FN Sales Ret Ord Subp Ext" extends "Sales Return Orde
                         exit;
                     end;
 
-                    SubstituteOrderMgt_LC.CreateSubstOrderFromReturnOrdFromLine(SalesLine_LT);
+                    SubstituteOrderMgt_LC.ProcessSubstituteOrder(SalesLine_LT, SalesHeader_LT, false, false);
                 end;
             }
             action("BET FN Matrix Input")

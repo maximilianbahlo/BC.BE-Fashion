@@ -986,9 +986,8 @@ codeunit 92003 "Sales Documents ITest"
         SalesLine: Record "Sales Line";
         PriceListHeader: Record "Price List Header";
         PriceListLine: Record "Price List Line";
-        PriceListFactory: Codeunit "PriceListFactory";
         CustomerPriceGroup: Record "Customer Price Group";
-        LibraryRandom: Codeunit "Library - Random";
+        PriceListFactory: Codeunit "PriceListFactory";
         CustomerNo: Code[20];
     begin
         // [FEATURE] [Sales]
@@ -1459,7 +1458,7 @@ codeunit 92003 "Sales Documents ITest"
         SalesLine.Reset();
         SalesLine.SetRange("Document No.", SalesHeader."No.");
         SalesLine.SetRange("Document Type", SalesHeader."Document Type");
-        BETFNSubstituteOrderMgt.CreateSubstOrderFromReturnOrd(SalesHeader, SalesLine, true);
+        BETFNSubstituteOrderMgt.ProcessSubstituteOrder(SalesLine, SalesHeader, true, false);
 
         // [THEN] Verify substitute order created.
         SalesHeader2.Reset();
@@ -1510,7 +1509,7 @@ codeunit 92003 "Sales Documents ITest"
         SalesLine.Reset();
         SalesLine.SetRange("Document No.", SalesHeader."No.");
         SalesLine.SetRange("Document Type", SalesHeader."Document Type");
-        BETFNSubstituteOrderMgt.CreateSubstOrderFromReturnOrd(SalesHeader, SalesLine, true);
+        BETFNSubstituteOrderMgt.ProcessSubstituteOrder(SalesLine, SalesHeader, true, false);
 
         // [WHEN] Delete substitute order.
         SalesHeader2.Reset();
@@ -1553,7 +1552,7 @@ codeunit 92003 "Sales Documents ITest"
         SalesLine.Reset();
         SalesLine.SetRange("Document No.", SalesHeader."No.");
         SalesLine.SetRange("Document Type", SalesHeader."Document Type");
-        BETFNSubstituteOrderMgt.CreateSubstOrderFromReturnOrd(SalesHeader, SalesLine, true);
+        BETFNSubstituteOrderMgt.ProcessSubstituteOrder(SalesLine, SalesHeader, true, false);
 
         // [WHEN] Delete source sales order.
         SalesHeader.Delete(true);
@@ -1579,10 +1578,8 @@ codeunit 92003 "Sales Documents ITest"
     procedure CheckGrossSalesPrice()
     var
         SalesHeader: Record "Sales Header";
-        CustomerPriceGroup: Record "Customer Price Group";
         SalesLine: Record "Sales Line";
         Location: Record Location;
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         // [FEATURE] [Sales]
         // [SCENARIO] Create Sales Order and check gross sales price calculation.

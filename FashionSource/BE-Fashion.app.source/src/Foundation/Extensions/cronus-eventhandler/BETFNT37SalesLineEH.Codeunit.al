@@ -60,6 +60,7 @@ codeunit 5407826 "BET FN T37SalesLineEH"
     [EventSubscriber(ObjectType::Table, Database::"Sales Line", OnAfterDeleteEvent, '', false, false)]
     local procedure OnAfterDeleteEvent_FN(var Rec: Record "Sales Line"; RunTrigger: Boolean)
     var
+        SalesHeader: Record "Sales Header";
         BETFNAdvancedTextMgt: Codeunit "BET FN Advanced Text Mgt";
         BETFNCommissionMgt: Codeunit "BET FN Commission Mgt";
         BETFNLotMgt: Codeunit "BET FN Lot Mgt";
@@ -72,8 +73,7 @@ codeunit 5407826 "BET FN T37SalesLineEH"
             BETFNCommissionMgt.DeleteSalesDocCommissionLines(Rec);
 
             // [general-sales] Substitute orders: clear linked sales line.
-            BETFNSubstituteOrderMgt.DeleteLinksForOrderSalesLines(Rec);
-            BETFNSubstituteOrderMgt.DeleteLinksForReturnOrderSalesLines(Rec);
+            BETFNSubstituteOrderMgt.ProcessSubstituteOrder(Rec, SalesHeader, true, true);
 
             // [lot] Delete all sales lines with same lot code.
             BETFNLotMgt.DeleteLotFromSalesLine_FN(Rec);
