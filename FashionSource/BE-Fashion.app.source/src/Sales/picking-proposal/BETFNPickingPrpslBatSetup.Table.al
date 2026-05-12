@@ -251,6 +251,14 @@ table 5407839 "BET FN Picking Prpsl Bat Setup"
             MaxValue = 100;
             MinValue = 0;
             ToolTip = 'Specifies if create Whse.Ship for till %.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#48866 Pending removal - confusing field name, will be moved to "Create Whse.Ship start at %", will be removed in version 30.0.';
+            ObsoleteTag = '28.0';
+
+            trigger OnValidate()
+            begin
+                "Create Whse.Ship start at %" := "Create Whse.Ship for till %";
+            end;
         }
         field(120; Active; Boolean)
         {
@@ -273,7 +281,15 @@ table 5407839 "BET FN Picking Prpsl Bat Setup"
 
             Caption = 'Sequence';
             MinValue = 0;
-            ToolTip = 'Specifies the Sequence.';
+            ToolTip = 'Specifies the order in which active batch setups are executed.';
+        }
+        field(123; "Create Whse.Ship start at %"; Decimal)
+        {
+            BlankZero = true;
+            Caption = 'Create Whse.Ship start at %';
+            MaxValue = 100;
+            MinValue = 0;
+            ToolTip = 'Specifies the minimum percentage of the outstanding quantity that must be available for shipment before warehouse shipment documents are created.';
         }
         field(200; "Last Executing"; DateTime)
         {

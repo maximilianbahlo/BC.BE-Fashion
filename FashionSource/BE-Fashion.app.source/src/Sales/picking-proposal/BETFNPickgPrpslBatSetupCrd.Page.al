@@ -28,6 +28,13 @@ page 5407854 "BET FN PickgPrpsl Bat SetupCrd"
                 }
                 field("Create Whse.Ship for till %"; Rec."Create Whse.Ship for till %")
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#48866 Pending removal - confusing field name, will be moved to "Create Whse.Ship start at %", will be removed in version 30.0.';
+                    ObsoleteTag = '28.0';
+                    Visible = false;
+                }
+                field("Create Whse.Ship start at %"; Rec."Create Whse.Ship start at %")
+                {
                 }
                 field(Sequence; Rec.Sequence)
                 {

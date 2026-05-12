@@ -550,6 +550,11 @@
             UpgradeSalesBonusCalculation();
             UpgradeTagMgt.SetUpgradeTag(GetSalesBonusCalculationTag());
         end;
+
+        if not UpgradeTagMgt.HasUpgradeTag(GetUpgradeCreateWhseShipStartAtTag()) then begin
+            UpgradeCreateWarehouseShipmentStartAt();
+            UpgradeTagMgt.SetUpgradeTag(GetUpgradeCreateWhseShipStartAtTag());
+        end;
     end;
     #region MoveBrandPictures
     /// <summary>
@@ -3471,6 +3476,26 @@
     end;
     #endregion SalesBonusCalculation
 
+    #region CreateWarehouseShipmentStartAt
+    local procedure GetUpgradeCreateWhseShipStartAtTag(): Code[250]
+    begin
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('Be-Fashion-48866-CreateWhseShipStartAt-20260512');
+    end;
+
+    local procedure UpgradeCreateWarehouseShipmentStartAt()
+    var
+        PickingPrpslBatSetup: Record "BET FN Picking Prpsl Bat Setup";
+    begin
+        if PickingPrpslBatSetup.FindSet() then
+            repeat
+                PickingPrpslBatSetup."Create Whse.Ship start at %" := PickingPrpslBatSetup."Create Whse.Ship for till %";
+                PickingPrpslBatSetup.Modify(false);
+            until PickingPrpslBatSetup.Next() = 0;
+    end;
+
+    #endregion CreateWarehouseShipmentStartAt
+
     // Register the new upgrade tag for new companies when they are created.
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Upgrade Tag", OnGetPerCompanyUpgradeTags, '', false, false)]
     local procedure OnGetPerCompanyTags(var PerCompanyUpgradeTags: List of [Code[250]])
@@ -3533,5 +3558,6 @@
         PerCompanyUpgradeTags.Add(GetCopyPrintersBETFNShippingStationsRelRptTag());
         PerCompanyUpgradeTags.Add(GetShippingCostTypeOfCalculationEnumTag());
         PerCompanyUpgradeTags.Add(GetSalesBonusCalculationTag());
+        PerCompanyUpgradeTags.Add(GetUpgradeCreateWhseShipStartAtTag());
     end;
 }

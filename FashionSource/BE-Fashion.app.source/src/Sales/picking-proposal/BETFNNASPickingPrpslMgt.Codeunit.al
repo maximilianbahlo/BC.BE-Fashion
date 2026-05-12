@@ -97,13 +97,13 @@ codeunit 5407734 "BET FN NAS Picking Prpsl Mgt"
 
             // CreateWhseShptWithPreselection --> Freigabe WA erfolgt durch Sachbearbeiter
             if PickPropBatchSetup_PT."Processing Type" = PickPropBatchSetup_PT."Processing Type"::"Alloc. Prop. and Create Whse. Shipments" then begin
-                PickingProposalMgt_LC.SetPercentValueToCreateWarehouseShipment(PickPropBatchSetup_PT."Create Whse.Ship for till %");
+                PickingProposalMgt_LC.SetPercentValueToCreateWarehouseShipment(PickPropBatchSetup_PT."Create Whse.Ship start at %");
                 PickingProposalMgt_LC.CreateWhseShptWithPreselection(PickPropHeader_LT, PickPropPreselection_LT);
             end;
 
             // Automatically Release all Created Whse Shipments
             if PickPropBatchSetup_PT."Processing Type" = PickPropBatchSetup_PT."Processing Type"::"Alloc. Prop. and Create and Release Whse. Shipments" then begin
-                PickingProposalMgt_LC.SetPercentValueToCreateWarehouseShipment(PickPropBatchSetup_PT."Create Whse.Ship for till %");
+                PickingProposalMgt_LC.SetPercentValueToCreateWarehouseShipment(PickPropBatchSetup_PT."Create Whse.Ship start at %");
                 PickingProposalMgt_LC.CreateWhseShptWithPreselection(PickPropHeader_LT, PickPropPreselection_LT);
                 PickingProposalMgt_LC.ReleaseCreatedWarehouseShipments(PickPropHeader_LT);
             end;
