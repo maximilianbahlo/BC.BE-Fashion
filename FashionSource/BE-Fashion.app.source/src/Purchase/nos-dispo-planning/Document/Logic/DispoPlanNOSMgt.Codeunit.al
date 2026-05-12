@@ -231,7 +231,6 @@ codeunit 5407622 "Dispo Plan NOS Mgt"
         CopyDispoNOSHeader: Record "Dispo NOS Header";
     begin
         CopyDispoNOSHeader.Reset();
-        CopyDispoNOSHeader.SetLoadFields("No.", Status, "Start Date");
         CopyDispoNOSHeader.SetFilter("Start Date", '<%1', DispoNOSHeader."Start Date");
         CopyDispoNOSHeader.SetRange("Item No. Filter", DispoNOSHeader."Item No. Filter");
         CopyDispoNOSHeader.SetRange("Colour Filter", DispoNOSHeader."Colour Filter");

@@ -196,6 +196,31 @@
       "id": "PC0025",
       "action": "Warning",
       "justification": "[modified from Info] ODataKeyFields should use SystemId"
+    },
+    {
+      "id": "LC0091",
+      "action": "None",
+      "justification": "[modified from Warning] Missing translation for ... in language(s) ... "
+    },
+    {
+      "id": "LC0092",
+      "action": "None",
+      "justification": "[modified from Warning] Variable name '...' should start with an uppercase letter, underscore followed by uppercase, or x followed by uppercase for xRec pattern (single-letter names are exempt)"
+    },
+    {
+      "id": "LC0095",
+      "action": "None",
+      "justification": "[modified from Warning] Parameter '...' is not referenced in procedure 'FindPurchaseRcptByQuery'."
+    },
+    {
+      "id": "LC0096",
+      "action": "None",
+      "justification": "[modified from Warning] The record variable 'Rec' is passed as an argument to a method that is already invoked on the same record. Remove the redundant parameter."
+    },
+    {
+      "id": "PC0034",
+      "action": "None",
+      "justification": "[modified from Warning] The format string contains 2 placeholder(s), but 0 argument(s) were provided.."
     }
   ]
 }
