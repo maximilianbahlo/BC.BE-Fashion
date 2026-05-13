@@ -39,7 +39,9 @@ codeunit 5399158 "Create Pick Prop Batch Setup"
         BatSetup.Type := BatSetup.Type::Template;
         BatSetup."Processing Type" := BatSetup."Processing Type"::"Alloc. Prop. and Create Whse. Shipments";
         BatSetup.Sequence := 10;
+#pragma warning disable AL0432
         BatSetup."Create Whse.Ship for till %" := 100;
+#pragma warning restore AL0432
         BatSetup.Insert(true);
     end;
 
@@ -90,7 +92,9 @@ codeunit 5399158 "Create Pick Prop Batch Setup"
         BatSetup.Type := BatSetup.Type::Template;
         BatSetup."Processing Type" := BatSetup."Processing Type"::"Alloc. Prop. and Create and Release Whse. Shipments";
         BatSetup.Sequence := 5;
+#pragma warning disable AL0432
         BatSetup."Create Whse.Ship for till %" := 80;
+#pragma warning restore AL0432
         BatSetup.Insert(true);
     end;
 }
