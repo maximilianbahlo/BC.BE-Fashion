@@ -8159,19 +8159,19 @@
         </trans-unit>
         <trans-unit id="PermissionSet 2484425935 - Property 2879900210" maxwidth="30" size-unit="char" translate="yes" xml:space="preserve">
           <source>FN Component Providing, Edit</source>
-          <target state="translated">FN Komponentenbeistellung bearbeiten</target>
+          <target state="translated">FN Komponentenbereitstellung bearbeiten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet POC - Edit - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 16793442 - Property 2879900210" maxwidth="30" size-unit="char" translate="yes" xml:space="preserve">
           <source>FN Component Providing, Setup</source>
-          <target state="translated">FN Komponentenbeistellung einrichten</target>
+          <target state="translated">FN Komponentenbereitstellung einrichten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet POC - Setup - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 4101262064 - Property 2879900210" maxwidth="30" size-unit="char" translate="yes" xml:space="preserve">
           <source>FN Component Providing, View</source>
-          <target state="translated">FN Komponentenbeistellung anzeigen</target>
+          <target state="translated">FN Komponentenbereitstellung anzeigen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet POC - View - Property Caption</note>
         </trans-unit>
@@ -30455,7 +30455,7 @@
         </trans-unit>
         <trans-unit id="Table 3565894988 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Component Providing Item Selection</source>
-          <target state="translated">Komponentenbeistellung Artikelauswahl</target>
+          <target state="translated">Komponentenbereitstellung Artikelauswahl</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Comp. Prov. Item Sel. - Property Caption</note>
         </trans-unit>
@@ -30569,7 +30569,7 @@
         </trans-unit>
         <trans-unit id="Table 1727452243 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Comp. Providing Detail Line</source>
-          <target state="translated">Komponente Beistellung Detailzeile</target>
+          <target state="translated">Komponente Bereitstellung Detailzeile</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Component Prov Dtl Ln - Property Caption</note>
         </trans-unit>
@@ -30617,7 +30617,7 @@
         </trans-unit>
         <trans-unit id="Table 1727452243 - Field 1285116901 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Purch. Comp. Document Line No.</source>
-          <target state="translated">Komponenten Beistellung Zeilennr.</target>
+          <target state="translated">Komponenten Bereitstellung Zeilennr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Component Prov Dtl Ln - Field Purch. Comp. Document Line No. - Property Caption</note>
         </trans-unit>
@@ -30683,7 +30683,7 @@
         </trans-unit>
         <trans-unit id="Table 3054850432 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Component Providing Header</source>
-          <target state="translated">Komponente Beistellungskopf</target>
+          <target state="translated">Komponente Bereitstellungskopf</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Component Providing Hdr - Property Caption</note>
         </trans-unit>
@@ -30695,7 +30695,7 @@
         </trans-unit>
         <trans-unit id="Table 3054850432 - Field 3844911025 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies if the providing is canceled.</source>
-          <target state="translated">Gibt an, ob die Komponentenbeistellung storniert wurde.</target>
+          <target state="translated">Gibt an, ob die Komponentenbereitstellung storniert wurde.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Component Providing Hdr - Field Canceled - Property ToolTip</note>
         </trans-unit>
@@ -30749,25 +30749,25 @@
         </trans-unit>
         <trans-unit id="Table 3054850432 - Field 1821880438 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Providing Date Filter.</source>
-          <target state="translated">Gibt den Beistellungsdatumsfilter an.</target>
+          <target state="translated">Gibt den Bereitstellungsdatumsfilter an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Component Providing Hdr - Field Providing Date Filter - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 3054850432 - Field 1821880438 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Providing Date Filter</source>
-          <target state="translated">Beistellungsdatumsfilter</target>
+          <target state="translated">Bereitstellungsdatumsfilter</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Component Providing Hdr - Field Providing Date Filter - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3054850432 - Field 3133851546 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies if the providing is registered.</source>
-          <target state="translated">Gibt an, ob die Beistellung registriert ist.</target>
+          <target state="translated">Gibt an, ob die Bereitstellung registriert ist.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Component Providing Hdr - Field Providing Registered - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 3054850432 - Field 3133851546 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Providing Registered</source>
-          <target state="translated">Beistellung registriert</target>
+          <target state="translated">Bereitstellung registriert</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Component Providing Hdr - Field Providing Registered - Property Caption</note>
         </trans-unit>
@@ -30845,7 +30845,7 @@
         </trans-unit>
         <trans-unit id="Table 2828153316 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Component Providing Line</source>
-          <target state="translated">Komponente Beistellungszeile</target>
+          <target state="translated">Komponente Bereitstellungszeile</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Component Providing Ln - Property Caption</note>
         </trans-unit>
@@ -30869,13 +30869,13 @@
         </trans-unit>
         <trans-unit id="Table 2828153316 - Method 4111435698 - NamedType 1259123517" size-unit="char" translate="yes" xml:space="preserve">
           <source>Quantity to provide must not be greater than available quantity.</source>
-          <target state="translated">Menge Beistellung darf nicht größer als verfügbare Menge (+ Menge umzulagern) sein.</target>
+          <target state="translated">Menge Bereitstellung darf nicht größer als verfügbare Menge (+ Menge umzulagern) sein.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Component Providing Ln - Method CheckValues - NamedType QuantityProvideMustNotBeGreaterThanAvailableQuantityErr</note>
         </trans-unit>
         <trans-unit id="Table 2828153316 - Method 4111435698 - NamedType 2131242781" size-unit="char" translate="yes" xml:space="preserve">
           <source>Quantity to provide must not be greater than required quantity.</source>
-          <target state="translated">Menge Beistellung darf nicht größer Bedarf sein.</target>
+          <target state="translated">Menge Bereitstellung darf nicht größer Bedarf sein.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Component Providing Ln - Method CheckValues - NamedType QuantityProvideMustNotBeGreaterThanRequiredQuantityErr</note>
         </trans-unit>
@@ -30893,7 +30893,7 @@
         </trans-unit>
         <trans-unit id="Table 2828153316 - Field 750540810 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Additional Providing Quantity</source>
-          <target state="translated">Zusätzliche Beistellungsmenge</target>
+          <target state="translated">Zusätzliche Bereitstellungsmenge</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Component Providing Ln - Field Additional Prov. Qty. - Property Caption</note>
         </trans-unit>
@@ -30911,25 +30911,25 @@
         </trans-unit>
         <trans-unit id="Table 2828153316 - Field 1886923314 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Balance to Provide.</source>
-          <target state="translated">Gibt 'Saldo Beistellung' an.</target>
+          <target state="translated">Gibt 'Saldo Bereitstellung' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Component Providing Ln - Field Balance to Provide - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2828153316 - Field 1886923314 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Balance to Provide</source>
-          <target state="translated">Saldo Beistellung</target>
+          <target state="translated">Saldo Bereitstellung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Component Providing Ln - Field Balance to Provide - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2828153316 - Field 2990818894 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Balance to Provide (Base).</source>
-          <target state="translated">Gibt 'Saldo Beistellung (Basis)' an.</target>
+          <target state="translated">Gibt 'Saldo Bereitstellung (Basis)' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Component Providing Ln - Field Balance to Provide (Base) - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2828153316 - Field 2990818894 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Balance to Provide (Base)</source>
-          <target state="translated">Saldo Beistellung (Basis)</target>
+          <target state="translated">Saldo Bereitstellung (Basis)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Component Providing Ln - Field Balance to Provide (Base) - Property Caption</note>
         </trans-unit>
@@ -31157,25 +31157,25 @@
         </trans-unit>
         <trans-unit id="Table 2828153316 - Field 3133851546 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies if Providing is Registered.</source>
-          <target state="translated">Gibt an, ob die Beistellung registriert ist.</target>
+          <target state="translated">Gibt an, ob die Bereitstellung registriert ist.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Component Providing Ln - Field Providing Registered - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2828153316 - Field 3133851546 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Providing Registered</source>
-          <target state="translated">Beistellung registriert</target>
+          <target state="translated">Bereitstellung registriert</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Component Providing Ln - Field Providing Registered - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2828153316 - Field 4185510939 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Providing Unit of Measure.</source>
-          <target state="translated">Gibt 'Beistellung Einheitencode' an.</target>
+          <target state="translated">Gibt 'Bereitstellung Einheitencode' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Component Providing Ln - Field Providing Unit of Measure - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2828153316 - Field 4185510939 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Providing Unit of Measure</source>
-          <target state="translated">Beistellung Einheitencode</target>
+          <target state="translated">Bereitstellung Einheitencode</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Component Providing Ln - Field Providing Unit of Measure - Property Caption</note>
         </trans-unit>
@@ -31259,25 +31259,25 @@
         </trans-unit>
         <trans-unit id="Table 2828153316 - Field 1678350397 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Quantity to Provide.</source>
-          <target state="translated">Gibt 'Menge Beistellung' an.</target>
+          <target state="translated">Gibt 'Menge Bereitstellung' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Component Providing Ln - Field Quantity to Provide - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2828153316 - Field 1678350397 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Quantity to Provide</source>
-          <target state="translated">Menge Beistellung</target>
+          <target state="translated">Menge Bereitstellung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Component Providing Ln - Field Quantity to Provide - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2828153316 - Field 4226444585 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Quantity to Provide (Base).</source>
-          <target state="translated">Gibt 'Menge Beistellung (Basis)' an.</target>
+          <target state="translated">Gibt 'Menge Bereitstellung (Basis)' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Component Providing Ln - Field Quantity to Provide (Base) - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2828153316 - Field 4226444585 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Quantity to Provide (Base)</source>
-          <target state="translated">Menge Beistellung (Basis)</target>
+          <target state="translated">Menge Bereitstellung (Basis)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Component Providing Ln - Field Quantity to Provide (Base) - Property Caption</note>
         </trans-unit>
@@ -88631,13 +88631,13 @@
         </trans-unit>
         <trans-unit id="Table 3088741922 - Field 1409496510 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Component Providing - Not Registered field.</source>
-          <target state="translated">Gibt 'Komponentenbeistellungen - nicht registriert' an.</target>
+          <target state="translated">Gibt 'Komponentenbereitstellungen - nicht registriert' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Logistician Cue - Field BET FN Component Providing - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 3088741922 - Field 1409496510 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Component Providing - Not Registered</source>
-          <target state="translated">Komponentenbeistellungen - nicht registriert</target>
+          <target state="translated">Komponentenbereitstellungen - nicht registriert</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Logistician Cue - Field BET FN Component Providing - Property Caption</note>
         </trans-unit>
@@ -96599,7 +96599,7 @@
         </trans-unit>
         <trans-unit id="Table 1381184914 - Field 2646851929 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Purch. Component until Providing Date</source>
-          <target state="translated">Bestellkomponenten bis Beistellungsdatum</target>
+          <target state="translated">Bestellkomponenten bis Bereitstellungsdatum</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Order Proposal Header - Field Purch.-Comp. until Provi.-Date - Property Caption</note>
         </trans-unit>
@@ -97151,13 +97151,13 @@
         </trans-unit>
         <trans-unit id="Table 1100640935 - Field 2937364251 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies if component providing is deactivated for this order type.</source>
-          <target state="translated">Gibt an, ob die Komponentenbeistellung für diese Auftragsart deaktiviert wurde. Es werden dann in der Bestellung keine Bestellkomponentenzeilen erstellt.</target>
+          <target state="translated">Gibt an, ob die Komponentenbereitstellung für diese Auftragsart deaktiviert wurde. Es werden dann in der Bestellung keine Bestellkomponentenzeilen erstellt.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Order Type - Field Deactivate Component Providing - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 1100640935 - Field 2937364251 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Deactivate Component Providing</source>
-          <target state="translated">Beistellung deaktivieren</target>
+          <target state="translated">Bereitstellung deaktivieren</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Order Type - Field Deactivate Component Providing - Property Caption</note>
         </trans-unit>
@@ -126005,13 +126005,13 @@
         </trans-unit>
         <trans-unit id="Table 1487832838 - Field 3430531254 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Providing Date.</source>
-          <target state="translated">Gibt 'Beistellungsdatum' an.</target>
+          <target state="translated">Gibt 'Bereitstellungsdatum' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Posted Purchase Comp Ln - Field Providing Date - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 1487832838 - Field 3430531254 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Providing Date</source>
-          <target state="translated">Beistellungsdatum</target>
+          <target state="translated">Bereitstellungsdatum</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Posted Purchase Comp Ln - Field Providing Date - Property Caption</note>
         </trans-unit>
@@ -134591,13 +134591,13 @@
         </trans-unit>
         <trans-unit id="Table 1246686446 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Providing Setup</source>
-          <target state="translated">Beistellung Einrichtung</target>
+          <target state="translated">Bereitstellungs Einrichtung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Providing Setup - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1246686446 - Field 3829541267 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Comp. neg.Adj. GenB.Post. Grp.</source>
-          <target state="translated">Legt die GenB.Post. fest. Grp.</target>
+          <source>Specifies the Gen. Business Posting Group used for negative adjustment postings of components.</source>
+          <target state="translated">Gibt die Geschäftsbuchungsgruppe an, die für Abgangsbuchungen von Komponenten verwendet wird.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Providing Setup - Field Comp. neg.Adj. GenB.Post. Grp. - Property ToolTip</note>
         </trans-unit>
@@ -134608,8 +134608,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Providing Setup - Field Comp. neg.Adj. GenB.Post. Grp. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1246686446 - Field 3294386415 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Comp. neg.Adj. Reason Code.</source>
-          <target state="translated">Gibt den Kompressionsgrundcode an.</target>
+          <source>Specifies the Reason Code used for negative adjustment postings of components.</source>
+          <target state="translated">Gibt den Ursachencode an, der für Abgangsbuchungen von Komponenten verwendet wird.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Providing Setup - Field Comp. neg.Adj. Reason Code - Property ToolTip</note>
         </trans-unit>
@@ -134620,8 +134620,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Providing Setup - Field Comp. neg.Adj. Reason Code - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1246686446 - Field 2600081635 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Comp. Transfer GenB.Post. Grp.</source>
-          <target state="translated">Gibt das Feld Komponenten Geschäftsbuchungsgruppe an.</target>
+          <source>Specifies the Gen. Business Posting Group used for component transfer postings.</source>
+          <target state="translated">Gibt die Geschäftsbuchungsgruppe an, die für Komponentenumlagerungen verwendet wird.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Providing Setup - Field Comp. Transfer GenB.Post. Grp. - Property ToolTip</note>
         </trans-unit>
@@ -134632,32 +134632,32 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Providing Setup - Field Comp. Transfer GenB.Post. Grp. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1246686446 - Field 3722312623 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Component Providing active.</source>
-          <target state="translated">Gibt 'Komponentenbeistellung aktiv' an.</target>
+          <source>Specifies whether the Component Providing functionality is active.</source>
+          <target state="translated">Gibt an, ob die Komponentenbereitstellung aktiv ist.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Providing Setup - Field Component Providing active - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 1246686446 - Field 3722312623 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Component Providing active</source>
-          <target state="translated">Komponentenbeistellung aktiv</target>
+          <target state="translated">Komponentenbereitstellung aktiv</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Providing Setup - Field Component Providing active - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1246686446 - Field 1781250143 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Component Providing number-series.</source>
-          <target state="translated">Gibt die Komponente zur Beistellung von Nummernserien an.</target>
+          <source>Specifies the number series used for Component Providings.</source>
+          <target state="translated">Gibt die Nummernserie an, die für Komponentenbereitstellungen verwendet wird.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Providing Setup - Field Component Providing Nos. - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 1246686446 - Field 1781250143 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Component Providings</source>
-          <target state="translated">Komponenten Beistellungen</target>
+          <target state="translated">Komponenten Bereitstellungen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Providing Setup - Field Component Providing Nos. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1246686446 - Field 3657629991 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the value of the Enable Standard Bom Component field.</source>
-          <target state="translated">Gibt das Feld an, ob die Standard Stückliste verwendet wird.</target>
+          <source>Specifies whether standard BOM components are enabled.</source>
+          <target state="translated">Gibt an, ob Standard-Stücklistenkomponenten aktiviert sind.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Providing Setup - Field Enable Standard Bom Component - Property ToolTip</note>
         </trans-unit>
@@ -134669,7 +134669,7 @@
         </trans-unit>
         <trans-unit id="Table 1246686446 - Field 2704330142 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Component Providing Journal Batch Name.</source>
-          <target state="translated">Gibt den Buch.-Blattname für die Komponentenbeistellung an.</target>
+          <target state="translated">Gibt den Buch.-Blattname für die Komponentenbereitstellung an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Providing Setup - Field Journal Batch Name - Property ToolTip</note>
         </trans-unit>
@@ -134681,7 +134681,7 @@
         </trans-unit>
         <trans-unit id="Table 1246686446 - Field 3684440170 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Component Providing Journal Template Name.</source>
-          <target state="translated">Gibt den Buch.-Blattvorlagenname für die Komponentenbeistellung an.</target>
+          <target state="translated">Gibt den Buch.-Blattvorlagenname für die Komponentenbereitstellung an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Providing Setup - Field Journal Template Name - Property ToolTip</note>
         </trans-unit>
@@ -134692,8 +134692,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Providing Setup - Field Journal Template Name - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1246686446 - Field 837204709 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Post Consumption with NAS.</source>
-          <target state="translated">Bucht den Verbrauch von Material bei Arbeitsgängen.</target>
+          <source>Specifies whether consumption is posted using NAS (Application Server).</source>
+          <target state="translated">Gibt an, ob der Verbrauch über NAS (Application Server) gebucht wird.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Providing Setup - Field Post Consumption with NAS - Property ToolTip</note>
         </trans-unit>
@@ -134710,8 +134710,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Providing Setup - Field Primary Key - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1246686446 - Field 3283332428 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Prod. Component Location Code.</source>
-          <target state="translated">Gibt 'Produktion Komponentenlagerort Code' an.</target>
+          <source>Specifies the Location Code where production components are stored.</source>
+          <target state="translated">Gibt den Lagerortcode an, an dem Produktionskomponenten gelagert werden.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Providing Setup - Field Prod. Component Location Code - Property ToolTip</note>
         </trans-unit>
@@ -134722,8 +134722,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Providing Setup - Field Prod. Component Location Code - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1246686446 - Field 2811374437 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Purch. Component Order Type.</source>
-          <target state="translated">Gibt 'Einkauf Komponenten Auftragsart' an.</target>
+          <source>Specifies the Order Type used for purchase orders of components.</source>
+          <target state="translated">Gibt die Auftragsart an, die für Einkaufsbestellungen von Komponenten verwendet wird.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Providing Setup - Field Purch. Component Order Type - Property ToolTip</note>
         </trans-unit>
@@ -134734,14 +134734,14 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Providing Setup - Field Purch. Component Order Type - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1246686446 - Field 1754184895 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Unit Cost Type.</source>
-          <target state="translated">Gibt 'Einstandspreis' an.</target>
+          <source>Specifies how the unit cost is determined, either by season or by date.</source>
+          <target state="translated">Gibt an, wie der Einstandspreis ermittelt wird, entweder nach Saison oder nach Datum.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Providing Setup - Field Unit Cost Type - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 1246686446 - Field 1754184895 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Unit Cost Type</source>
-          <target state="translated">Kostenartnr.</target>
+          <target state="translated">Einstandspreisart</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Providing Setup - Field Unit Cost Type - Property Caption</note>
         </trans-unit>
@@ -136175,7 +136175,7 @@
         </trans-unit>
         <trans-unit id="Table 2051210267 - Field 750540810 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Additional Providing Quantity</source>
-          <target state="translated">Zusätzliche Beistellungsmenge</target>
+          <target state="translated">Zusätzliche Bereitstellungsmenge</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purchase Component Line - Field Additional Prov. Qty. - Property Caption</note>
         </trans-unit>
@@ -136385,13 +136385,13 @@
         </trans-unit>
         <trans-unit id="Table 2051210267 - Field 1022516642 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the In Providing Document.</source>
-          <target state="translated">Gibt 'In Beistellungsbeleg' an.</target>
+          <target state="translated">Gibt 'In Bereitstellungsbeleg' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purchase Component Line - Field In Providing Document - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2051210267 - Field 1022516642 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>In Providing Document</source>
-          <target state="translated">In Beistellungsbeleg</target>
+          <target state="translated">In Bereitstellungsbeleg</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purchase Component Line - Field In Providing Document - Property Caption</note>
         </trans-unit>
@@ -136565,13 +136565,13 @@
         </trans-unit>
         <trans-unit id="Table 2051210267 - Field 3430531254 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Providing Date.</source>
-          <target state="translated">Gibt 'Beistellungsdatum' an.</target>
+          <target state="translated">Gibt 'Bereitstellungsdatum' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purchase Component Line - Field Providing Date - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2051210267 - Field 3430531254 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Providing Date</source>
-          <target state="translated">Beistellungsdatum</target>
+          <target state="translated">Bereitstellungsdatum</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purchase Component Line - Field Providing Date - Property Caption</note>
         </trans-unit>
@@ -165701,25 +165701,25 @@
         </trans-unit>
         <trans-unit id="Codeunit 78768483 - NamedType 2287219729" size-unit="char" translate="yes" xml:space="preserve">
           <source>Make general providing settings.</source>
-          <target state="translated">Nehmen Sie allgemeine Beistellungseinstellungen vor.</target>
+          <target state="translated">Nehmen Sie allgemeine Bereitstellungseinstellungen vor.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType ProvidingSetupDescriptionTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 78768483 - NamedType 4065913605" size-unit="char" translate="yes" xml:space="preserve">
           <source>Providing</source>
-          <target state="translated">Beistellung</target>
+          <target state="translated">Bereitstellung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType ProvidingSetupKeywordsTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 78768483 - NamedType 3952136173" size-unit="char" translate="yes" xml:space="preserve">
           <source>Providing</source>
-          <target state="translated">Beistellung</target>
+          <target state="translated">Bereitstellung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType ProvidingSetupShortTitleTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 78768483 - NamedType 4203411355" size-unit="char" translate="yes" xml:space="preserve">
           <source>Providing Setup</source>
-          <target state="translated">Beistellung Einrichtung</target>
+          <target state="translated">Bereitstellungs Einrichtung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType ProvidingSetupTitleTxt</note>
         </trans-unit>
@@ -165971,7 +165971,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 90072249 - Method 1018060307 - NamedType 2296007637" size-unit="char" translate="yes" xml:space="preserve">
           <source>There are open component providings</source>
-          <target state="translated">Es gibt noch offene Komponentenbeistellungen.</target>
+          <target state="translated">Es gibt noch offene Komponentenbereitstellungen.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Comp. Prov. Cancel Mgt. - Method CheckCancelComponentProviding - NamedType OpenCompProvErr</note>
         </trans-unit>
@@ -165983,7 +165983,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 90072249 - Method 1018060307 - NamedType 1423229562" size-unit="char" translate="yes" xml:space="preserve">
           <source>There is an unregistered component providing: %1</source>
-          <target state="translated">Es gibt eine nicht registrierte Komponentenbeistellung: %1</target>
+          <target state="translated">Es gibt eine nicht registrierte Komponentenbereitstellung: %1</target>
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Comp. Prov. Cancel Mgt. - Method CheckCancelComponentProviding - NamedType UnregisteredErr</note>
         </trans-unit>
@@ -165995,7 +165995,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 3980980520 - Method 1789250902 - NamedType 241453889" size-unit="char" translate="yes" xml:space="preserve">
           <source>Do You really want to create a transfer order for providing document "%1"?</source>
-          <target state="translated">Möchten Sie wirklich einen Umlagerungsauftrag für Beistellung "%1" erstellen?</target>
+          <target state="translated">Möchten Sie wirklich einen Umlagerungsauftrag für Bereitstellung "%1" erstellen?</target>
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Component Providing Mgt - Method CallRegisterComponentProviding - NamedType CreateTransferOrderQst</note>
         </trans-unit>
@@ -166013,13 +166013,13 @@
         </trans-unit>
         <trans-unit id="Codeunit 3980980520 - Method 1232789669 - NamedType 1981610732" size-unit="char" translate="yes" xml:space="preserve">
           <source>Create Material Resourcing</source>
-          <target state="translated">Erstelle Beistellungsauftrag</target>
+          <target state="translated">Erstelle Bereitstellungsauftrag</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Component Providing Mgt - Method CreateComponentProvidingLinesFromPurchaseOrder - NamedType CreateMaterialResourcingTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 3980980520 - Method 2929220997 - NamedType 2780619395" size-unit="char" translate="yes" xml:space="preserve">
           <source>Calculate proposal for quantity to transfer and quantity to provide? Existing quantities will be deleted.</source>
-          <target state="translated">Vorschlag für Umlagerungsmengen und Beistellungsmengen berechnen? Bestehende Mengen werden gelöscht.</target>
+          <target state="translated">Vorschlag für Umlagerungsmengen und Bereitstellungsmengen berechnen? Bestehende Mengen werden gelöscht.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Component Providing Mgt - Method UpdateInventory - NamedType CalculateProposalForQtyToTransferQst</note>
         </trans-unit>
@@ -168959,7 +168959,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 282602744 - Method 3781693049 - NamedType 3860189983" size-unit="char" translate="yes" xml:space="preserve">
           <source>No setup found for Providing. Please open Page "Providing Setup" to configure Providing.</source>
-          <target state="translated">Für die Beistellung wurde kein Setup gefunden. Bitte öffnen Sie die Seite "Beistellung Einrichtung", um die Beistellung zu konfigurieren.</target>
+          <target state="translated">Für die Bereitstellung wurde kein Setup gefunden. Bitte öffnen Sie die Seite "Bereitstellung Einrichtung", um die Bereitstellung zu konfigurieren.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Helpers - Setup - Method GetProvidingSetup - NamedType NoSetupFoundErr</note>
         </trans-unit>
@@ -175541,13 +175541,13 @@
         </trans-unit>
         <trans-unit id="Codeunit 3702415907 - Method 1646201436 - NamedType 514571882" size-unit="char" translate="yes" xml:space="preserve">
           <source>Purchase order is already finished.</source>
-          <target state="translated">Beistellung wurde bereits beendet.</target>
+          <target state="translated">Bereitstellung wurde bereits beendet.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Purchase Component Mgt - Method ManualFinishComponentProviding - NamedType AlreadyFinishedLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 3702415907 - Method 1646201436 - NamedType 3764383116" size-unit="char" translate="yes" xml:space="preserve">
           <source>Finish purchase order?</source>
-          <target state="translated">Beistellung abschliessen?</target>
+          <target state="translated">Bereitstellung abschliessen?</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Purchase Component Mgt - Method ManualFinishComponentProviding - NamedType ConfirmLbl</note>
         </trans-unit>
@@ -175871,7 +175871,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 630488890 - Method 1361547749 - NamedType 1781863566" size-unit="char" translate="yes" xml:space="preserve">
           <source>The Component Providing Document must not contain lines from different Purchase Orders.</source>
-          <target state="translated">Die Komponentenbeistellung darf keine Zeilen aus unterschiedlichen Einkaufsbestellungen enthalten.</target>
+          <target state="translated">Die Komponentenbereitstellung darf keine Zeilen aus unterschiedlichen Einkaufsbestellungen enthalten.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Register Component Prov - Method ContainsSinglePurchOrder - NamedType DifferentPurchOrderErr</note>
         </trans-unit>
@@ -188522,7 +188522,7 @@
         </trans-unit>
         <trans-unit id="Page 3487736360 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Component Providing Item Selection</source>
-          <target state="translated">Komponentenbeistellung Artikelauswahl</target>
+          <target state="translated">Komponentenbereitstellung Artikelauswahl</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Comp.Prov.ItemSel. Card - Property Caption</note>
         </trans-unit>
@@ -188600,7 +188600,7 @@
         </trans-unit>
         <trans-unit id="Page 2413690241 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Component Providing Card</source>
-          <target state="translated">Komponentenbeistellung Karte</target>
+          <target state="translated">Komponentenbereitstellung Karte</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Component Providing Crd - Property Caption</note>
         </trans-unit>
@@ -188726,7 +188726,7 @@
         </trans-unit>
         <trans-unit id="Page 1992544901 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Component Providing Lines</source>
-          <target state="translated">Komponentenbeistellungszeilen</target>
+          <target state="translated">Komponentenbereitstellungszeilen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Component Providing Lns - Property Caption</note>
         </trans-unit>
@@ -188750,7 +188750,7 @@
         </trans-unit>
         <trans-unit id="Page 1683729630 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Component Providings</source>
-          <target state="translated">Komponenten Beistellungen</target>
+          <target state="translated">Komponenten Bereitstellungen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Component Providing Lt - Property Caption</note>
         </trans-unit>
@@ -199010,13 +199010,13 @@
         </trans-unit>
         <trans-unit id="Page 4178348180 - Action 2504634723 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Providing Setup</source>
-          <target state="translated">Beistellung Einrichtung</target>
+          <target state="translated">Bereitstellungs Einrichtung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Role Center - Action Providing Setup - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 4178348180 - Action 2504634723 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Providing Setup</source>
-          <target state="translated">Beistellung Einrichtung</target>
+          <target state="translated">Bereitstellungs Einrichtung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Role Center - Action Providing Setup - Property Caption</note>
         </trans-unit>
@@ -201098,13 +201098,13 @@
         </trans-unit>
         <trans-unit id="Page 4178348180 - Action 4205017886 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Component Providings</source>
-          <target state="translated">Komponenten Beistellungen</target>
+          <target state="translated">Komponenten Bereitstellungen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Role Center - Action Component Providings - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 4178348180 - Action 4205017886 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Component Providings</source>
-          <target state="translated">Komponenten Beistellungen</target>
+          <target state="translated">Komponenten Bereitstellungen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Role Center - Action Component Providings - Property Caption</note>
         </trans-unit>
@@ -241418,7 +241418,7 @@
         </trans-unit>
         <trans-unit id="Page 1246686446 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Providing Setup</source>
-          <target state="translated">Beistellung Einrichtung</target>
+          <target state="translated">Bereitstellungs Einrichtung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Providing Setup - Property Caption</note>
         </trans-unit>
@@ -242246,25 +242246,25 @@
         </trans-unit>
         <trans-unit id="Page 3808110861 - Action 1407544047 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>show the Component Providing Lines for this purchase order</source>
-          <target state="translated">die Komponentenbeistellungszeilen für diese Bestellung anzeigen</target>
+          <target state="translated">die Komponentenbereitstellungszeilen für diese Bestellung anzeigen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Component Subp - Action CompDetailLines - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3808110861 - Action 1407544047 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Component Providing Lines</source>
-          <target state="translated">Komponentenbeistellungszeilen</target>
+          <target state="translated">Komponentenbereitstellungszeilen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Component Subp - Action CompDetailLines - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3808110861 - Action 3048808456 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Component Providing Lines</source>
-          <target state="translated">Komponentenbeistellungszeilen</target>
+          <target state="translated">Komponentenbereitstellungszeilen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Component Subp - Action CompLines - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3808110861 - Action 3048808456 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Component Providing Lines</source>
-          <target state="translated">Komponentenbeistellungszeilen</target>
+          <target state="translated">Komponentenbereitstellungszeilen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Component Subp - Action CompLines - Property Caption</note>
         </trans-unit>
@@ -243488,13 +243488,13 @@
         </trans-unit>
         <trans-unit id="Page 314141807 - Action 4205017886 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Component Providings</source>
-          <target state="translated">Komponenten Beistellungen</target>
+          <target state="translated">Komponenten Bereitstellungen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchaser Role Center - Action Component Providings - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 314141807 - Action 4205017886 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Component Providings</source>
-          <target state="translated">Komponenten Beistellungen</target>
+          <target state="translated">Komponenten Bereitstellungen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchaser Role Center - Action Component Providings - Property Caption</note>
         </trans-unit>
@@ -243698,13 +243698,13 @@
         </trans-unit>
         <trans-unit id="Page 314141807 - Action 2504634723 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Providing Setup</source>
-          <target state="translated">Beistellung Einrichtung</target>
+          <target state="translated">Bereitstellungs Einrichtung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchaser Role Center - Action Providing Setup - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 314141807 - Action 2504634723 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Providing Setup</source>
-          <target state="translated">Beistellung Einrichtung</target>
+          <target state="translated">Bereitstellungs Einrichtung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchaser Role Center - Action Providing Setup - Property Caption</note>
         </trans-unit>
@@ -280244,7 +280244,7 @@
         </trans-unit>
         <trans-unit id="Query 741767029 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Component Providing Inventory </source>
-          <target state="translated">Bestand Komponentenbeistellung</target>
+          <target state="translated">Bestand Komponentenbereitstellung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Query BET FN Comp. Prov. Inventory - Property Caption</note>
         </trans-unit>
@@ -284714,13 +284714,13 @@
         </trans-unit>
         <trans-unit id="PageExtension 472032008 - Action 2961983659 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 387971303">
           <source>Component Providings</source>
-          <target state="translated">Komponenten Beistellungen</target>
+          <target state="translated">Komponenten Bereitstellungen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Ext - Action BET FN Component Providings - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 472032008 - Action 2961983659 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 387971303">
           <source>Component Providings</source>
-          <target state="translated">Komponenten Beistellungen</target>
+          <target state="translated">Komponenten Bereitstellungen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Ext - Action BET FN Component Providings - Property Caption</note>
         </trans-unit>
@@ -284828,19 +284828,19 @@
         </trans-unit>
         <trans-unit id="PageExtension 472032008 - Action 1409496510 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 387971303">
           <source>Component Providing</source>
-          <target state="translated">Komponentenbeistellung</target>
+          <target state="translated">Komponentenbereitstellung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Ext - Action BET FN Component Providing - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 472032008 - Action 2972334552 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 387971303">
           <source>Cancel Component Providing</source>
-          <target state="translated">Komponentenbeistellung stornieren</target>
+          <target state="translated">Komponentenbereitstellung stornieren</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Ext - Action BET FN Cancel Component Providing - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 472032008 - Action 2972334552 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 387971303">
           <source>Cancel Component Providing</source>
-          <target state="translated">Komponentenbeistellung stornieren</target>
+          <target state="translated">Komponentenbereitstellung stornieren</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Ext - Action BET FN Cancel Component Providing - Property Caption</note>
         </trans-unit>
@@ -284870,13 +284870,13 @@
         </trans-unit>
         <trans-unit id="PageExtension 472032008 - Action 3668831271 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 387971303">
           <source>Purchase order will be finished and the remaining provided quantities will be posted out of the producer location.</source>
-          <target state="translated">Die Komponentenbeistellung wird abgeschlossen und die restlichen, nicht verbrauchten, beigestellten Komponenten werden vom Produzentenlagerort abgebucht.</target>
+          <target state="translated">Die Komponentenbereitstellung wird abgeschlossen und die restlichen, nicht verbrauchten, beigestellten Komponenten werden vom Produzentenlagerort abgebucht.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Ext - Action BET FNFinish Production Order - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 472032008 - Action 3668831271 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 387971303">
           <source>Finish Purchase Order</source>
-          <target state="translated">Beistellung abschließen</target>
+          <target state="translated">Bereitstellung abschließen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Ext - Action BET FNFinish Production Order - Property Caption</note>
         </trans-unit>
@@ -292292,13 +292292,13 @@
         </trans-unit>
         <trans-unit id="TableExtension 404780465 - Field 3916762908 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3276313895">
           <source>Specifies the Providing Unit of Measure.</source>
-          <target state="translated">Gibt 'Beistellung Einheitencode' an.</target>
+          <target state="translated">Gibt 'Bereitstellung Einheitencode' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Ext - Field BET FN Providing Unit Of Meas - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="TableExtension 404780465 - Field 3916762908 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3276313895">
           <source>Providing Unit of Measure</source>
-          <target state="translated">Beistellung Einheitencode</target>
+          <target state="translated">Bereitstellung Einheitencode</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Ext - Field BET FN Providing Unit Of Meas - Property Caption</note>
         </trans-unit>
@@ -298382,19 +298382,19 @@
         </trans-unit>
         <trans-unit id="TableExtension 1293136837 - Field 3373904677 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2271228953">
           <source>Specifies whether the component providing is finished.</source>
-          <target state="translated">Gibt an, ob die Beistellung abgeschlossen wurde.</target>
+          <target state="translated">Gibt an, ob die Bereitstellung abgeschlossen wurde.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purch Cr Memo Hdr Ext - Field BET FN Comp. Prov. Finished - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="TableExtension 1293136837 - Field 3373904677 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2271228953">
           <source>Component Providing Finished</source>
-          <target state="translated">Beistellung abgeschlossen</target>
+          <target state="translated">Bereitstellung abgeschlossen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purch Cr Memo Hdr Ext - Field BET FN Comp. Prov. Finished - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 1293136837 - Field 810505410 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2271228953">
           <source>Comp. Document No.</source>
-          <target state="translated">Komponenten Beistellung Belegnr.</target>
+          <target state="translated">Komponenten Bereitstellung Belegnr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purch Cr Memo Hdr Ext - Field BET FN Component Prov Doc No - Property Caption</note>
         </trans-unit>
@@ -298664,19 +298664,19 @@
         </trans-unit>
         <trans-unit id="TableExtension 2367768236 - Field 810505410 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 518488723">
           <source>Comp. Document No.</source>
-          <target state="translated">Komponenten Beistellung Belegnr.</target>
+          <target state="translated">Komponenten Bereitstellung Belegnr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Cr Memo Ln Ext - Field BET FN Component Prov Doc No - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2367768236 - Field 1903333932 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 518488723">
           <source>Purch. Comp. Document Line No.</source>
-          <target state="translated">Komponenten Beistellung Zeilennr.</target>
+          <target state="translated">Komponenten Bereitstellung Zeilennr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Cr Memo Ln Ext - Field BET FN Component Prov Line No - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2367768236 - Field 777085226 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 518488723">
           <source>Component Providing Date</source>
-          <target state="translated">Komponenten Beistellungsdatum</target>
+          <target state="translated">Komponenten Bereitstellungsdatum</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Cr Memo Ln Ext - Field BET FN Component Providing D - Property Caption</note>
         </trans-unit>
@@ -299132,13 +299132,13 @@
         </trans-unit>
         <trans-unit id="TableExtension 2439447294 - Field 1409496510 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3630819116">
           <source>Specifies the value of the Component Providing - Not Registered field.</source>
-          <target state="translated">Gibt 'Komponentenbeistellungen - nicht registriert' an.</target>
+          <target state="translated">Gibt 'Komponentenbereitstellungen - nicht registriert' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Cue Ext - Field BET FN Component Providing - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="TableExtension 2439447294 - Field 1409496510 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3630819116">
           <source>Component Providing - Not Registered</source>
-          <target state="translated">Komponentenbeistellungen - nicht registriert</target>
+          <target state="translated">Komponentenbereitstellungen - nicht registriert</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Cue Ext - Field BET FN Component Providing - Property Caption</note>
         </trans-unit>
@@ -299384,19 +299384,19 @@
         </trans-unit>
         <trans-unit id="TableExtension 81137556 - Field 3373904677 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 146271610">
           <source>Specifies whether the component providing is finished.</source>
-          <target state="translated">Gibt an, ob die Beistellung abgeschlossen wurde.</target>
+          <target state="translated">Gibt an, ob die Bereitstellung abgeschlossen wurde.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Hdr Arch Ext - Field BET FN Comp. Prov. Finished - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="TableExtension 81137556 - Field 3373904677 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 146271610">
           <source>Component Providing Finished</source>
-          <target state="translated">Beistellung abgeschlossen</target>
+          <target state="translated">Bereitstellung abgeschlossen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Hdr Arch Ext - Field BET FN Comp. Prov. Finished - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 81137556 - Field 810505410 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 146271610">
           <source>Comp. Document No.</source>
-          <target state="translated">Komponenten Beistellung Belegnr.</target>
+          <target state="translated">Komponenten Bereitstellung Belegnr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Hdr Arch Ext - Field BET FN Component Prov Doc No - Property Caption</note>
         </trans-unit>
@@ -299852,13 +299852,13 @@
         </trans-unit>
         <trans-unit id="TableExtension 2396353283 - Field 3373904677 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2072992664">
           <source>Specifies whether the component providing is finished.</source>
-          <target state="translated">Gibt an, ob die Beistellung abgeschlossen wurde.</target>
+          <target state="translated">Gibt an, ob die Bereitstellung abgeschlossen wurde.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Header Ext - Field BET FN Comp. Prov. Finished - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="TableExtension 2396353283 - Field 3373904677 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2072992664">
           <source>Component Providing Finished</source>
-          <target state="translated">Beistellung abgeschlossen</target>
+          <target state="translated">Bereitstellung abgeschlossen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Header Ext - Field BET FN Comp. Prov. Finished - Property Caption</note>
         </trans-unit>
@@ -299870,13 +299870,13 @@
         </trans-unit>
         <trans-unit id="TableExtension 2396353283 - Field 777085226 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2072992664">
           <source>Specifies the Component Providing Date.</source>
-          <target state="translated">Gibt 'Komponenten Beistellungsdatum' an.</target>
+          <target state="translated">Gibt 'Komponenten Bereitstellungsdatum' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Header Ext - Field BET FN Component Providing D - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="TableExtension 2396353283 - Field 777085226 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2072992664">
           <source>Component Providing Date</source>
-          <target state="translated">Komponenten Beistellungsdatum</target>
+          <target state="translated">Komponenten Bereitstellungsdatum</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Header Ext - Field BET FN Component Providing D - Property Caption</note>
         </trans-unit>
@@ -300386,19 +300386,19 @@
         </trans-unit>
         <trans-unit id="TableExtension 351888091 - Field 3373904677 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1592379974">
           <source>Specifies whether the component providing is finished.</source>
-          <target state="translated">Gibt an, ob die Beistellung abgeschlossen wurde.</target>
+          <target state="translated">Gibt an, ob die Bereitstellung abgeschlossen wurde.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Inv Hdr Ext - Field BET FN Comp. Prov. Finished - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="TableExtension 351888091 - Field 3373904677 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1592379974">
           <source>Component Providing Finished</source>
-          <target state="translated">Beistellung abgeschlossen</target>
+          <target state="translated">Bereitstellung abgeschlossen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Inv Hdr Ext - Field BET FN Comp. Prov. Finished - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 351888091 - Field 810505410 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1592379974">
           <source>Comp. Document No.</source>
-          <target state="translated">Komponenten Beistellung Belegnr.</target>
+          <target state="translated">Komponenten Bereitstellung Belegnr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Inv Hdr Ext - Field BET FN Component Prov Doc No - Property Caption</note>
         </trans-unit>
@@ -300656,19 +300656,19 @@
         </trans-unit>
         <trans-unit id="TableExtension 2653885846 - Field 810505410 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2575310733">
           <source>Comp. Document No.</source>
-          <target state="translated">Komponenten Beistellung Belegnr.</target>
+          <target state="translated">Komponenten Bereitstellung Belegnr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Inv Ln Ext - Field BET FN Component Prov Doc No - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2653885846 - Field 1903333932 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2575310733">
           <source>Purch. Comp. Document Line No.</source>
-          <target state="translated">Komponenten Beistellung Zeilennr.</target>
+          <target state="translated">Komponenten Bereitstellung Zeilennr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Inv Ln Ext - Field BET FN Component Prov Line No - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2653885846 - Field 777085226 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2575310733">
           <source>Component Providing Date</source>
-          <target state="translated">Komponenten Beistellungsdatum</target>
+          <target state="translated">Komponenten Bereitstellungsdatum</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Inv Ln Ext - Field BET FN Component Providing D - Property Caption</note>
         </trans-unit>
@@ -301214,19 +301214,19 @@
         </trans-unit>
         <trans-unit id="TableExtension 2385162041 - Field 810505410 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2809873457">
           <source>Comp. Document No.</source>
-          <target state="translated">Komponenten Beistellung Belegnr.</target>
+          <target state="translated">Komponenten Bereitstellung Belegnr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Arch Ext - Field BET FN Component Prov Doc No - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2385162041 - Field 1903333932 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2809873457">
           <source>Purch. Comp. Document Line No.</source>
-          <target state="translated">Komponenten Beistellung Zeilennr.</target>
+          <target state="translated">Komponenten Bereitstellung Zeilennr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Arch Ext - Field BET FN Component Prov Line No - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2385162041 - Field 777085226 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2809873457">
           <source>Component Providing Date</source>
-          <target state="translated">Komponenten Beistellungsdatum</target>
+          <target state="translated">Komponenten Bereitstellungsdatum</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Arch Ext - Field BET FN Component Providing D - Property Caption</note>
         </trans-unit>
@@ -301952,31 +301952,31 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 810505410 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Comp. Document No.</source>
-          <target state="translated">Komponenten Beistellung Belegnr.</target>
+          <target state="translated">Komponenten Bereitstellung Belegnr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Component Prov Doc No - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 1903333932 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the Component Providing Line No.</source>
-          <target state="translated">Gibt die Zeilen-Nr. der Komponentenbeistellung an.</target>
+          <target state="translated">Gibt die Zeilen-Nr. der Komponentenbereitstellung an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Component Prov Line No - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 1903333932 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Purch. Comp. Document Line No.</source>
-          <target state="translated">Komponenten Beistellung Zeilennr.</target>
+          <target state="translated">Komponenten Bereitstellung Zeilennr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Component Prov Line No - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 777085226 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the Component Providing Date.</source>
-          <target state="translated">Gibt 'Komponenten Beistellungsdatum' an.</target>
+          <target state="translated">Gibt 'Komponenten Bereitstellungsdatum' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Component Providing D - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 777085226 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Component Providing Date</source>
-          <target state="translated">Komponenten Beistellungsdatum</target>
+          <target state="translated">Komponenten Bereitstellungsdatum</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Component Providing D - Property Caption</note>
         </trans-unit>
@@ -303152,19 +303152,19 @@
         </trans-unit>
         <trans-unit id="TableExtension 1985068783 - Field 3373904677 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1052755578">
           <source>Specifies whether the component providing is finished.</source>
-          <target state="translated">Gibt an, ob die Beistellung abgeschlossen wurde.</target>
+          <target state="translated">Gibt an, ob die Bereitstellung abgeschlossen wurde.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Rcpt Hdr Ext - Field BET FN Comp. Prov. Finished - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="TableExtension 1985068783 - Field 3373904677 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1052755578">
           <source>Component Providing Finished</source>
-          <target state="translated">Beistellung abgeschlossen</target>
+          <target state="translated">Bereitstellung abgeschlossen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Rcpt Hdr Ext - Field BET FN Comp. Prov. Finished - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 1985068783 - Field 810505410 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1052755578">
           <source>Comp. Document No.</source>
-          <target state="translated">Komponenten Beistellung Belegnr.</target>
+          <target state="translated">Komponenten Bereitstellung Belegnr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Rcpt Hdr Ext - Field BET FN Component Prov Doc No - Property Caption</note>
         </trans-unit>
@@ -303572,19 +303572,19 @@
         </trans-unit>
         <trans-unit id="TableExtension 3687378713 - Field 810505410 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 959319265">
           <source>Comp. Document No.</source>
-          <target state="translated">Komponenten Beistellung Belegnr.</target>
+          <target state="translated">Komponenten Bereitstellung Belegnr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Receipt Ln Ext - Field BET FN Component Prov Doc No - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 3687378713 - Field 1903333932 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 959319265">
           <source>Purch. Comp. Document Line No.</source>
-          <target state="translated">Komponenten Beistellung Zeilennr.</target>
+          <target state="translated">Komponenten Bereitstellung Zeilennr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Receipt Ln Ext - Field BET FN Component Prov Line No - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 3687378713 - Field 777085226 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 959319265">
           <source>Component Providing Date</source>
-          <target state="translated">Komponenten Beistellungsdatum</target>
+          <target state="translated">Komponenten Bereitstellungsdatum</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Receipt Ln Ext - Field BET FN Component Providing D - Property Caption</note>
         </trans-unit>
@@ -305354,13 +305354,13 @@
         </trans-unit>
         <trans-unit id="TableExtension 2999415562 - Field 3373904677 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1721347679">
           <source>Specifies whether the component providing is finished.</source>
-          <target state="translated">Gibt an, ob die Beistellung abgeschlossen wurde.</target>
+          <target state="translated">Gibt an, ob die Bereitstellung abgeschlossen wurde.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Return Shipment Hdr Ext - Field BET FN Comp. Prov. Finished - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="TableExtension 2999415562 - Field 3373904677 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1721347679">
           <source>Component Providing Finished</source>
-          <target state="translated">Beistellung abgeschlossen</target>
+          <target state="translated">Bereitstellung abgeschlossen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Return Shipment Hdr Ext - Field BET FN Comp. Prov. Finished - Property Caption</note>
         </trans-unit>
@@ -306158,7 +306158,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 541504273 - Field 810505410 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 552782286">
           <source>Comp. Document No.</source>
-          <target state="translated">Komponenten Beistellung Belegnr.</target>
+          <target state="translated">Komponenten Bereitstellung Belegnr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Cr Memo Hdr Ext - Field BET FN Component Prov Doc No - Property Caption</note>
         </trans-unit>
@@ -306596,13 +306596,13 @@
         </trans-unit>
         <trans-unit id="TableExtension 2351523498 - Field 810505410 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3059602325">
           <source>Comp. Document No.</source>
-          <target state="translated">Komponenten Beistellung Belegnr.</target>
+          <target state="translated">Komponenten Bereitstellung Belegnr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Cr Memo Line - Field BET FN Component Prov Doc No - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2351523498 - Field 1903333932 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3059602325">
           <source>Purch. Comp. Document Line No.</source>
-          <target state="translated">Komponenten Beistellung Zeilennr.</target>
+          <target state="translated">Komponenten Bereitstellung Zeilennr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Cr Memo Line - Field BET FN Component Prov Line No - Property Caption</note>
         </trans-unit>
@@ -307322,7 +307322,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1187800807 - Field 810505410 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1948788855">
           <source>Comp. Document No.</source>
-          <target state="translated">Komponenten Beistellung Belegnr.</target>
+          <target state="translated">Komponenten Bereitstellung Belegnr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Header Arch Ext - Field BET FN Component Prov Doc No - Property Caption</note>
         </trans-unit>
@@ -307892,7 +307892,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3207445055 - Field 810505410 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1192395785">
           <source>Comp. Document No.</source>
-          <target state="translated">Komponenten Beistellung Belegnr.</target>
+          <target state="translated">Komponenten Bereitstellung Belegnr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Header Ext - Field BET FN Component Prov Doc No - Property Caption</note>
         </trans-unit>
@@ -308720,7 +308720,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1228409415 - Field 810505410 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 809936682">
           <source>Comp. Document No.</source>
-          <target state="translated">Komponenten Beistellung Belegnr.</target>
+          <target state="translated">Komponenten Bereitstellung Belegnr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Invoice Hdr Ext - Field BET FN Component Prov Doc No - Property Caption</note>
         </trans-unit>
@@ -309182,13 +309182,13 @@
         </trans-unit>
         <trans-unit id="TableExtension 3627798879 - Field 810505410 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2079186865">
           <source>Comp. Document No.</source>
-          <target state="translated">Komponenten Beistellung Belegnr.</target>
+          <target state="translated">Komponenten Bereitstellung Belegnr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Invoice Line Ext - Field BET FN Component Prov Doc No - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 3627798879 - Field 1903333932 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2079186865">
           <source>Purch. Comp. Document Line No.</source>
-          <target state="translated">Komponenten Beistellung Zeilennr.</target>
+          <target state="translated">Komponenten Bereitstellung Zeilennr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Invoice Line Ext - Field BET FN Component Prov Line No - Property Caption</note>
         </trans-unit>
@@ -309770,13 +309770,13 @@
         </trans-unit>
         <trans-unit id="TableExtension 744369554 - Field 810505410 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2903552224">
           <source>Comp. Document No.</source>
-          <target state="translated">Komponenten Beistellung Belegnr.</target>
+          <target state="translated">Komponenten Bereitstellung Belegnr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Archive Ext - Field BET FN Component Prov Doc No - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 744369554 - Field 1903333932 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2903552224">
           <source>Purch. Comp. Document Line No.</source>
-          <target state="translated">Komponenten Beistellung Zeilennr.</target>
+          <target state="translated">Komponenten Bereitstellung Zeilennr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Archive Ext - Field BET FN Component Prov Line No - Property Caption</note>
         </trans-unit>
@@ -310484,7 +310484,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 810505410 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Comp. Document No.</source>
-          <target state="translated">Komponenten Beistellung Belegnr.</target>
+          <target state="translated">Komponenten Bereitstellung Belegnr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Component Prov Doc No - Property Caption</note>
         </trans-unit>
@@ -310496,7 +310496,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 1903333932 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Purch. Comp. Document Line No.</source>
-          <target state="translated">Komponenten Beistellung Zeilennr.</target>
+          <target state="translated">Komponenten Bereitstellung Zeilennr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Component Prov Line No - Property Caption</note>
         </trans-unit>
@@ -311540,7 +311540,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1045529256 - Field 810505410 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3118382297">
           <source>Comp. Document No.</source>
-          <target state="translated">Komponenten Beistellung Belegnr.</target>
+          <target state="translated">Komponenten Bereitstellung Belegnr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Shipment Hdr Ext - Field BET FN Component Prov Doc No - Property Caption</note>
         </trans-unit>
@@ -312044,13 +312044,13 @@
         </trans-unit>
         <trans-unit id="TableExtension 2775454680 - Field 810505410 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1114148978">
           <source>Comp. Document No.</source>
-          <target state="translated">Komponenten Beistellung Belegnr.</target>
+          <target state="translated">Komponenten Bereitstellung Belegnr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Shipment Line Ext - Field BET FN Component Prov Doc No - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2775454680 - Field 1903333932 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1114148978">
           <source>Purch. Comp. Document Line No.</source>
-          <target state="translated">Komponenten Beistellung Zeilennr.</target>
+          <target state="translated">Komponenten Bereitstellung Zeilennr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Shipment Line Ext - Field BET FN Component Prov Line No - Property Caption</note>
         </trans-unit>
