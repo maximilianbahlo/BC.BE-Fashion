@@ -2,10 +2,14 @@
 /// [item-journal]
 /// Modules: 
 /// </summary>
+
 page 5232658 "BET FN Item Journal Bat Invt"
 {
+    ObsoleteState = Pending;
+    ObsoleteReason = '#48533 Pending removal - not used (30.0)';
+    ObsoleteTag = '28.0';
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'Item Journal Batches';
     DataCaptionExpression = DataCaption();
     PageType = List;

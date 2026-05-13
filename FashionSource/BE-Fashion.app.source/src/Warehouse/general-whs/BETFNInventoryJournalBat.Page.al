@@ -4,8 +4,11 @@
 /// </summary>
 page 5407535 "BET FN Inventory Journal Bat"
 {
+    ObsoleteState = Pending;
+    ObsoleteReason = '#48533 Pending removal - not used (30.0)';
+    ObsoleteTag = '28.0';
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'Inventory Journal Batches';
     DataCaptionExpression = DataCaption();
     PageType = List;
