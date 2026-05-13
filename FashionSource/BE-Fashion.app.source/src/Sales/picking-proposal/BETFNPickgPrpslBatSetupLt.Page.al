@@ -55,6 +55,12 @@ page 5407853 "BET FN PickgPrpsl Bat Setup Lt"
                 field("Create Whse.Ship start at %"; Rec."Create Whse.Ship start at %")
                 {
                 }
+                field("Threshold Value"; Rec."Threshold Value")
+                {
+                }
+                field("Use Threshold Value"; Rec."Use Threshold Value")
+                {
+                }
             }
         }
         area(FactBoxes)

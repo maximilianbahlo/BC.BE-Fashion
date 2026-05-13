@@ -390,6 +390,9 @@ table 5232715 "BET FN Picking Proposal Line"
         {
             IncludedFields = Quantity, "Amount (LCY)", "Qty. not allocated", "Amount (LCY) not allocated";
         }
+            key(Key9; "Source No.", "Source Type", "Source Subtype", Finished, "Source Line No.")
+        {
+        }
     }
 
     fieldgroups

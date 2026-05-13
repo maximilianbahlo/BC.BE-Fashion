@@ -291,6 +291,34 @@ table 5407839 "BET FN Picking Prpsl Bat Setup"
             MinValue = 0;
             ToolTip = 'Specifies the minimum percentage of the outstanding quantity that must be available for shipment before warehouse shipment documents are created.';
         }
+        field(124; "Threshold Value"; Decimal)
+        {
+            BlankZero = true;
+            Caption = 'Threshold Value';
+            DecimalPlaces = 0 : 2;
+            MinValue = 0;
+            MaxValue = 100;
+            ToolTip = 'Specifies the threshold value for delivery accuracy used during picking proposal batch processing.';
+
+            trigger OnValidate()
+            begin
+                if "Threshold Value" = 0 then
+                    "Use Threshold Value" := false;
+            end;
+        }
+        field(125; "Use Threshold Value"; Boolean)
+        {
+            Caption = 'Use Threshold Value';
+            ToolTip = 'Specifies whether the threshold value should be used for picking proposal batch processing.';
+
+            trigger OnValidate()
+            var
+                ThresholdValueRequiredErr: Label 'Threshold Value must be filled when Use Threshold Value is enabled.';
+            begin
+                if "Use Threshold Value" and ("Threshold Value" = 0) then
+                    Error(ThresholdValueRequiredErr);
+            end;
+        }
         field(200; "Last Executing"; DateTime)
         {
             Caption = 'Last executing';

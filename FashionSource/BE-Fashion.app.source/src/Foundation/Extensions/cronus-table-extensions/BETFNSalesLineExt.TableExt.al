@@ -1154,6 +1154,19 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             Editable = false;
             ToolTip = 'Specifies the value of the Canceled Amount field.';
         }
+        field(5407837; "BET FN Open Pick.Prop. Lines"; Integer)
+        {
+            BlankZero = true;
+            CalcFormula = count("BET FN Picking Proposal Line" where("Source Type" = const(37),
+                                                                       "Source Subtype" = field("Document Type"),
+                                                                       "Source No." = field("Document No."),
+                                                                       "Source Line No." = field("Line No."),
+                                                                       Finished = const(false)));
+            Caption = 'Open Pick.Prop. Lines';
+            Editable = false;
+            FieldClass = FlowField;
+            ToolTip = 'Specifies the number of unfinished picking proposal lines that reference this sales line.';
+        }
     }
 
     keys

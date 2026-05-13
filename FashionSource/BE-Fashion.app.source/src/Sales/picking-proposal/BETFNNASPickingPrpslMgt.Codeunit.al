@@ -4,15 +4,20 @@
 /// </summary>
 codeunit 5407734 "BET FN NAS Picking Prpsl Mgt"
 {
+    TableNo = "Job Queue Entry";
     Access = Public;
-    Permissions = tabledata "BET FN Picking Proposal Header" = rmi,
+    Permissions = tabledata "Job Queue Entry" = r,
+                  tabledata "BET FN Picking Proposal Header" = rmi,
                       tabledata "BET FN Picking Proposal Presel" = r,
                       tabledata "BET FN Picking Prpsl Bat Setup" = rm,
                       tabledata "BET FN Picking Prpsl Pres Fltr" = r;
 
     trigger OnRun()
     begin
-        ProcessPickingProposalBatch();
+        if Rec."Parameter String" <> '' then
+            ProcessPickingProposalBatchFromParameterString(Rec."Parameter String")
+        else
+            ProcessPickingProposalBatch();
     end;
 
     procedure ProcessPickingProposalBatch()
@@ -30,6 +35,21 @@ codeunit 5407734 "BET FN NAS Picking Prpsl Mgt"
             repeat
                 CreateProcessPickingProposal(PickPropBatchSetup_LT, true);
             until PickPropBatchSetup_LT.Next() = 0;
+    end;
+
+    local procedure ProcessPickingProposalBatchFromParameterString(ParameterString: Text)
+    var
+        PickPropBatchSetup: Record "BET FN Picking Prpsl Bat Setup";
+        SetupCode: Code[10];
+        SetupCodeMissingErr: Label 'The job queue parameter string must contain a picking proposal batch setup code.';
+    begin
+        SetupCode := CopyStr(DelChr(ParameterString, '<>'), 1, MaxStrLen(SetupCode));
+        if SetupCode = '' then
+            Error(SetupCodeMissingErr);
+
+        PickPropBatchSetup.Get(SetupCode);
+        PickPropBatchSetup.TestField(Active, true);
+        CreateProcessPickingProposal(PickPropBatchSetup, true);
     end;
 
     procedure FinishPickPropHeadersWithBatchSetupCode(SetupCode_PT: Code[10])
@@ -76,6 +96,7 @@ codeunit 5407734 "BET FN NAS Picking Prpsl Mgt"
         PickPropHeader_LT.Description := StrSubstNo(AutomaticRunTxt, PickPropBatchSetup_PT.Code);
         PickPropHeader_LT."Allocation sequence" := PickPropHeader_LT."Allocation sequence"::"Order sorted by Priority and Order Date";
         PickPropHeader_LT."Created From Batch" := true;
+        ApplyBatchSetupToPickingProposalHeader(PickPropHeader_LT, PickPropBatchSetup_PT);
         PickPropHeader_LT.Modify();
 
         // Filter setzen
@@ -118,6 +139,12 @@ codeunit 5407734 "BET FN NAS Picking Prpsl Mgt"
             PickingProposalMgt_LC.FinishAllocation(PickPropHeader_LT);
             PickingProposalMgt_LC.FinishPickingProposal(PickPropHeader_LT, false);
         end;
+    end;
+
+    local procedure ApplyBatchSetupToPickingProposalHeader(var PickingProposalHeader: Record "BET FN Picking Proposal Header"; PickingPrpslBatSetup: Record "BET FN Picking Prpsl Bat Setup")
+    begin
+        PickingProposalHeader.Validate("Threshold Value", PickingPrpslBatSetup."Threshold Value");
+        PickingProposalHeader.Validate("Use Threshold Value", PickingPrpslBatSetup."Use Threshold Value");
     end;
 }
 

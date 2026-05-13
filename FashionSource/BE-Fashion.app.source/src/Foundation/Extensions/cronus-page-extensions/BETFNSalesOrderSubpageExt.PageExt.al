@@ -420,6 +420,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
         LotFieldsVisible := BETFNFashionCheckMgt.GetLotVisibility(Page::"Sales Order Subform");
     end;
 
+
     local procedure ItemReferenceNoOnAfterValidate()
     var
         BETFNCommissionMgt: Codeunit "BET FN Commission Mgt";
