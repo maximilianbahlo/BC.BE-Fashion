@@ -556,7 +556,7 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
         // skip page if attachment types already set (e.g. default type from setups)
         TempBETFNFashionDocument.SetRange("Attachment Type", '');
         if TempBETFNFashionDocument.IsEmpty() then begin
-            this.CreateFashionDocumentsFromTempRec(TempBETFNFashionDocument, RecRef);
+            this.CreateFashionDocumentsFromTempRec(TempBETFNFashionDocument, TempBlobList, RecRef);
             exit;
         end;
         TempBETFNFashionDocument.SetRange("Attachment Type");
@@ -570,7 +570,7 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
         FashionDocMultipleUpload.RunModal();
         FashionDocMultipleUpload.GetTempRecord(TempBETFNFashionDocument);
         if FashionDocMultipleUpload.GetConfirmed() then
-            this.CreateFashionDocumentsFromTempRec(TempBETFNFashionDocument, RecRef)
+            this.CreateFashionDocumentsFromTempRec(TempBETFNFashionDocument, TempBlobList, RecRef)
         else
             // Clean up temp media sets
             if TempBETFNFashionDocument.FindSet() then
@@ -619,7 +619,7 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
             TempBlobList.Get(EntryNo, CurrentFileBlob);
             CurrentFileBlob.CreateInStream(TempStream);
             TempBETFNFashionDocument.Init();
-            TempBETFNFashionDocument."Entry No." += EntryNo;
+            TempBETFNFashionDocument."Entry No." := EntryNo;
             TempBETFNFashionDocument."Source Table" := SourceTable;
             TempBETFNFashionDocument."Source SystemId" := SourceSystemId;
             TempBETFNFashionDocument."File Name" := CopyStr(FileNames.Get(EntryNo), 1, MaxStrLen(TempBETFNFashionDocument."File Name"));
@@ -683,18 +683,16 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
         end;
     end;
 
-    internal procedure CreateFashionDocumentsFromTempRec(var TempBETFNFashionDocument: Record "BET FN Fashion Document" temporary; var RecRef: RecordRef)
+    internal procedure CreateFashionDocumentsFromTempRec(var TempBETFNFashionDocument: Record "BET FN Fashion Document" temporary; TempBlobList: Codeunit "Temp Blob List"; var RecRef: RecordRef)
     var
-        TenantMediaSet: Record "Tenant Media Set";
         BETFNFashionDocument: Record "BET FN Fashion Document";
         BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
-        TempBlob: Codeunit "Temp Blob";
         BETFNTenantMediaMgt: Codeunit "BET FN Tenant Media Mgt";
         ConfirmManagement: Codeunit "Confirm Management";
         DialogMgt: Codeunit "BET FN Dialog Mgt";
+        CurrentFileBlob: Codeunit "Temp Blob";
         ConfirmLbl: Label 'Some uploaded files have no %1 assigned. These files will be ignored. Continue?', Comment = '%1 = Attachment Type';
         TempInStream: InStream;
-        TempOutStream: OutStream;
         IsHandled: Boolean;
         DialogLbl: Label 'Creating %1 documents.', Comment = '%1 = No. of fashion documents to create';
     begin
@@ -718,16 +716,10 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
                     continue;
                 end;
 
-                TenantMediaSet.Reset();
-                TenantMediaSet.SetRange(ID, TempBETFNFashionDocument.SystemId);
-                TenantMediaSet.FindFirst();
-                TempBlob.CreateOutStream(TempOutStream);
-                TenantMediaSet."Media ID".ExportStream(TempOutStream);
-                TempBlob.CreateInStream(TempInStream);
-
+                TempBlobList.Get(TempBETFNFashionDocument."Entry No.", CurrentFileBlob);
+                CurrentFileBlob.CreateInStream(TempInStream);
                 BETFNFashionDocument := BETFNFashionDocumentMgt.CreateDocument(RecRef);
                 BETFNFashionDocument.Validate("Attachment Type", TempBETFNFashionDocument."Attachment Type");
-                ConvertFileToStream(TempBlob, BETFNFashionDocument, TempInStream, TempBETFNFashionDocument."File Name");
                 BETFNFashionDocumentMgt.UploadFromStream(BETFNFashionDocument, TempInStream, TempBETFNFashionDocument."File Name");
                 BETFNFashionDocumentMgt.CreateThumbnailEx(BETFNFashionDocument);
 

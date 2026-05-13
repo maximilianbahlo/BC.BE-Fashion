@@ -123,6 +123,7 @@ codeunit 5079266 "BET FN DragDrop Management"
     /// </summary>
     /// <param name="FileId">The Id of the file to initialize for multi-upload.</param>
     /// <returns>The dictionary of FileId together with a TextBuilder that later gets the Base64 data appended.</returns>
+    [Obsolete('#48908. Pending removal - Refactored MultiUpload (will be removed in [30.0])', '28.0')]
     procedure InitMultiUploadFile(FileId: Text) Base64ById: Dictionary of [Text, TextBuilder]
     var
         TextBuilder: TextBuilder;
@@ -138,6 +139,7 @@ codeunit 5079266 "BET FN DragDrop Management"
     /// <param name="FileId">The Id of the file being uploaded.</param>
     /// <param name="ChunkBase64">The Base64 encoded chunk of the file.</param>
     /// <param name="Base64ById">The dictionary storing the accumulated Base64 data for each file Id.</param>
+    [Obsolete('#48908. Pending removal - Refactored MultiUpload (will be removed in [30.0])', '28.0')]
     procedure ProcessMultiUploadChunk(FileId: Text; ChunkBase64: Text; var Base64ById: Dictionary of [Text, TextBuilder])
     var
         TextBuilder: TextBuilder;

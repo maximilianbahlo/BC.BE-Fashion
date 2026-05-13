@@ -11,6 +11,23 @@ codeunit 5079267 "BET FN FNDoc DragDrop Mgt" implements "BET ADD DragDrop"
 
     procedure FinalizeTransfer(RecordRef: RecordRef; Data: Text; FileName: Text)
     var
+        Base64Convert: Codeunit "Base64 Convert";
+        TempBlob: Codeunit "Temp Blob";
+        FileInStream: InStream;
+        FileOutStream: OutStream;
+    begin
+        if StrPos(Data, 'data:') <> 0 then
+            Data := CopyStr(Data, StrPos(Data, ',') + 1);
+
+        TempBlob.CreateOutStream(FileOutStream);
+        Base64Convert.FromBase64(Data, FileOutStream);
+        TempBlob.CreateInStream(FileInStream);
+
+        FinalizeTransferFromStream(RecordRef, FileInStream, FileName);
+    end;
+
+    local procedure FinalizeTransferFromStream(RecordRef: RecordRef; FileInStream: InStream; FileName: Text)
+    var
         BETFNFashionDocTypAssgd: Record "BET FN Fashion Doc Typ Assgd";
         BETFNFashionDocument: Record "BET FN Fashion Document";
         BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
@@ -47,7 +64,7 @@ codeunit 5079267 "BET FN FNDoc DragDrop Mgt" implements "BET ADD DragDrop"
         BETFNFashionDocument := BETFNFashionDocumentMgt.CreateDocument(RecordRef);
         BETFNFashionDocument.Validate("Attachment Type", BETFNFashionDocTypAssgd."Attachment Type");
 
-        BETFNFashionDocumentMgt.UploadBase64Ex(BETFNFashionDocument, Data, FileName);
+        BETFNFashionDocumentMgt.UploadFromStream(BETFNFashionDocument, FileInStream, FileName);
         BETFNFashionDocumentMgt.CreateThumbnailEx(BETFNFashionDocument);
 
 #pragma warning disable AL0432

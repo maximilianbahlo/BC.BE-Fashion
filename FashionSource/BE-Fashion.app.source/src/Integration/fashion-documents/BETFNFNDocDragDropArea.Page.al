@@ -19,31 +19,80 @@ page 5079270 "BET FN FNDoc DragDrop Area"
             {
                 trigger FilesSelected(JsonMeta: Text)
                 var
-                    toUploadTxt: Text;
+                    ToUploadTxt: Text;
                 begin
-                    ClearGlobals();
-                    toUploadTxt := DragDropManagement.PrepareSelectedFilesForMultiUpload(JsonMeta, NoOfFilesSelected);
-                    CurrPage.BETADDDragDrop.SetUploadDelayMs(100); // delay between chunks to make sure AL processing can keep up
-                    CurrPage.BETADDDragDrop.BeginUploadIds(toUploadTxt);
+                    Clear(UploadedTempBlobList);
+                    Clear(UploadedFileNames);
+                    Clear(CurrentUploadTempBlobList);
+                    Clear(CurrentUploadFileName);
+                    Clear(CurrentUploadFileId);
+
+                    ToUploadTxt := DragDropManagement.PrepareSelectedFilesForMultiUpload(JsonMeta, NoOfFilesSelected);
+                    if ToUploadTxt = '' then
+                        exit;
+
+                    CurrPage.BETADDDragDrop.SetChunkBytes(122880);
+                    CurrPage.BETADDDragDrop.SetUploadDelayMs(25);
+                    CurrPage.BETADDDragDrop.BeginUploadIds(ToUploadTxt);
                 end;
 
                 trigger OnInit(FileId: Text; Name: Text; Size: BigInteger; Mime: Text)
                 begin
-                    Base64ById := DragDropManagement.InitMultiUploadFile(FileId);
-                    FileNameGlobal := Name;
+                    CurrentUploadFileId := FileId;
+                    CurrentUploadFileName := Name;
+                    Clear(CurrentUploadTempBlobList);
                 end;
 
                 trigger OnChunk(FileId: Text; ChunkBase64: Text)
+                var
+                    Base64Convert: Codeunit "Base64 Convert";
+                    TempBlob: Codeunit "Temp Blob";
+                    ChunkOutStream: OutStream;
                 begin
-                    DragDropManagement.ProcessMultiUploadChunk(FileId, ChunkBase64, Base64ById);
+                    if FileId <> CurrentUploadFileId then
+                        exit;
+
+                    if StrPos(ChunkBase64, 'data:') <> 0 then
+                        ChunkBase64 := CopyStr(ChunkBase64, StrPos(ChunkBase64, ',') + 1);
+
+                    TempBlob.CreateOutStream(ChunkOutStream);
+                    Base64Convert.FromBase64(ChunkBase64, ChunkOutStream);
+                    CurrentUploadTempBlobList.Add(TempBlob);
                 end;
 
                 trigger OnEnd(FileId: Text)
                 var
-                    TempBlob: Codeunit "Temp Blob";
+                    BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
+                    CombinedTempBlob: Codeunit "Temp Blob";
+                    CurrentChunkBlob: Codeunit "Temp Blob";
+                    CombinedOutStream: OutStream;
+                    CurrentChunkInStream: InStream;
+                    EntryNo: Integer;
                 begin
-                    DragDropManagement.FinalizeMultiUploadFile(FileId, Base64ById, TempBlob);
-                    AddToFilesUploaded(TempBlob, FileNameGlobal);
+                    if FileId <> CurrentUploadFileId then
+                        exit;
+
+                    CombinedTempBlob.CreateOutStream(CombinedOutStream);
+                    for EntryNo := 1 to CurrentUploadTempBlobList.Count() do begin
+                        CurrentUploadTempBlobList.Get(EntryNo, CurrentChunkBlob);
+                        CurrentChunkBlob.CreateInStream(CurrentChunkInStream);
+                        CopyStream(CombinedOutStream, CurrentChunkInStream);
+                    end;
+
+                    UploadedTempBlobList.Add(CombinedTempBlob);
+                    UploadedFileNames.Add(CurrentUploadFileName);
+
+                    if UploadedTempBlobList.Count() = NoOfFilesSelected then begin
+                        BETFNFashionDocumentMgt.UploadMultipleFiles(UploadedTempBlobList, UploadedFileNames, RecordRef);
+                        Clear(UploadedTempBlobList);
+                        Clear(UploadedFileNames);
+                        NoOfFilesSelected := 0;
+                    end;
+
+                    Clear(CurrentUploadTempBlobList);
+                    Clear(CurrentUploadFileName);
+                    Clear(CurrentUploadFileId);
+                    CurrPage.Update(false);
                 end;
             }
         }
@@ -74,33 +123,16 @@ page 5079270 "BET FN FNDoc DragDrop Area"
 
     var
         DragDropManagement: Codeunit "BET FN DragDrop Management";
-        TempBlobList: Codeunit "Temp Blob List";
+        CurrentUploadTempBlobList: Codeunit "Temp Blob List";
+        UploadedTempBlobList: Codeunit "Temp Blob List";
         RecordRef: RecordRef;
-        Base64ById: Dictionary of [Text, TextBuilder];
-        FileNames: List of [Text];
+        CurrentUploadFileId: Text;
+        CurrentUploadFileName: Text;
+        UploadedFileNames: List of [Text];
         NoOfFilesSelected: Integer;
-        FileNameGlobal: Text;
 
     procedure SetRecRef(RecordRef2: RecordRef)
     begin
         RecordRef := RecordRef2;
-    end;
-
-    local procedure ClearGlobals()
-    begin
-        Clear(TempBlobList);
-        Clear(FileNames);
-        Clear(NoOfFilesSelected);
-        Clear(FileNameGlobal);
-    end;
-
-    local procedure AddToFilesUploaded(TempBlob: Codeunit "Temp Blob"; FileName: Text)
-    var
-        BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
-    begin
-        TempBlobList.Add(TempBlob);
-        FileNames.Add(FileName);
-        if TempBlobList.Count() = NoOfFilesSelected then
-            BETFNFashionDocumentMgt.UploadMultipleFiles(TempBlobList, FileNames, RecordRef);
     end;
 }
