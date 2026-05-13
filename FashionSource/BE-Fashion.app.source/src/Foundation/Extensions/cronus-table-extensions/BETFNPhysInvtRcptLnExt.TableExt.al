@@ -185,7 +185,7 @@ tableextension 5407872 "BET FN Phys Invt Rcpt Ln Ext" extends "Phys. Invt. Recor
         field(5079224; "BET FN Loc Code Phys Invt File"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Location Code';
+            Caption = 'Location Code (Phys. Invt. File)';
             TableRelation = Location;
             ToolTip = 'Specifies the Location Code.';
         }

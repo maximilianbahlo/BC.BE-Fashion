@@ -40,6 +40,7 @@ pageextension 5407725 "BET FN Phys InvtRecod Subp Ext" extends "Phys. Invt. Reco
             field("BET FN Ident Nos Type Enum"; Rec."BET FN Ident Nos Type Enum")
             {
                 ApplicationArea = All;
+                Visible = false;
             }
             field("BET FN EAN Code"; Rec."BET FN EAN Code")
             {

@@ -11,6 +11,7 @@ pageextension 5407721 "BET FN Assembly Order Subp Ext" extends "Physical Invento
             field("BET FN No 2"; Rec."BET FN No 2")
             {
                 ApplicationArea = All;
+                Visible = false;
             }
         }
 
@@ -29,16 +30,17 @@ pageextension 5407721 "BET FN Assembly Order Subp Ext" extends "Physical Invento
             {
                 ApplicationArea = All;
                 Caption = 'Identification Nos Type';
+                Visible = false;
+            }
+            field("BET FN Colour"; Rec."BET FN Colour")
+            {
+                ApplicationArea = All;
             }
             field("BET FN Size Run"; Rec."BET FN Size Run")
             {
                 ApplicationArea = All;
             }
             field("BET FN Size"; Rec."BET FN Size")
-            {
-                ApplicationArea = All;
-            }
-            field("BET FN Colour"; Rec."BET FN Colour")
             {
                 ApplicationArea = All;
             }

@@ -110,7 +110,7 @@ pageextension 5407723 "BET FN Physical Invt Rcdg Ext" extends "Phys. Inventory R
             }
         }
 
-        addafter(General)
+        addafter(Lines)
         {
             group("BET FN Item Scan")
             {
@@ -170,6 +170,7 @@ pageextension 5407723 "BET FN Physical Invt Rcdg Ext" extends "Phys. Inventory R
                         Caption = 'Item Description';
                         Editable = false;
                         QuickEntry = false;
+                        Importance = Additional;
                     }
                     field("BET FN LastScanColour"; LastScanColour_G + '  ' + LastScanColourText_G)
                     {
@@ -178,6 +179,7 @@ pageextension 5407723 "BET FN Physical Invt Rcdg Ext" extends "Phys. Inventory R
                         Caption = 'Colour';
                         Editable = false;
                         QuickEntry = false;
+                        Importance = Additional;
                     }
                     field("BET FN LastScanSize"; LastScanSize_G)
                     {
@@ -186,6 +188,7 @@ pageextension 5407723 "BET FN Physical Invt Rcdg Ext" extends "Phys. Inventory R
                         Caption = 'Size';
                         Editable = false;
                         QuickEntry = false;
+                        Importance = Additional;
                     }
                     field("BET FN LastEAN"; LastEAN_G)
                     {
@@ -194,6 +197,7 @@ pageextension 5407723 "BET FN Physical Invt Rcdg Ext" extends "Phys. Inventory R
                         Caption = 'Barcode';
                         Editable = false;
                         QuickEntry = false;
+                        Importance = Additional;
                     }
                     field("BET FN QtyScannedLastSKU"; QtyScannedLastSKU_G)
                     {

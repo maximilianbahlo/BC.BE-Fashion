@@ -8,7 +8,7 @@ report 5079204 "BET FN Pstd Phys Invt Ord Diff"
     DefaultLayout = RDLC;
     RDLCLayout = './layout/PostedPhysInvtOrderDiffFN.rdlc';
     ApplicationArea = Warehouse;
-    Caption = 'Posted Phys. Invt. Order Diff.';
+    Caption = 'Posted Phys. Invt. Order Diff. (Items)';
     UsageCategory = ReportsAndAnalysis;
     Extensible = true;
     Permissions = tabledata "Dimension Set Entry" = r,
