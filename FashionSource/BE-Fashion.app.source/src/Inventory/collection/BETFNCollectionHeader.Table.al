@@ -12,7 +12,10 @@ table 5138708 "BET FN Collection Header"
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
-    Permissions = tabledata "BET FN Collection Delivery Tms" = rd,
+    Permissions =
+#pragma warning disable AL0432
+tabledata "BET FN Collection Delivery Tms" = rd,
+#pragma warning restore AL0432
                       tabledata "BET FN Collection Header" = r,
                       tabledata "BET FN Collection Line" = rd,
                       tabledata "BET FN Colour" = r,
@@ -124,7 +127,9 @@ table 5138708 "BET FN Collection Header"
 
     trigger OnDelete()
     var
+#pragma warning disable AL0432
         CollDeliveryTerms_LT: Record "BET FN Collection Delivery Tms";
+#pragma warning restore AL0432
         CollectionLine_LT: Record "BET FN Collection Line";
         Item_LT: Record Item;
     begin
@@ -219,6 +224,24 @@ table 5138708 "BET FN Collection Header"
                 end;
             until CollectionLine_LT.Next() = 0;
 
+    end;
+
+    procedure PerformManualRelease()
+    begin
+        if Status = Status::Released then
+            exit;
+
+        Status := Status::Released;
+        Modify(true);
+    end;
+
+    procedure Reopen()
+    begin
+        if Status = Status::Open then
+            exit;
+
+        Status := Status::Open;
+        Modify(true);
     end;
 }
 

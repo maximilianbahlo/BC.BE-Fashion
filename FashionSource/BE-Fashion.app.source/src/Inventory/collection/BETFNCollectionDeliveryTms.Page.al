@@ -4,8 +4,11 @@
 /// </summary>
 page 5138730 "BET FN Collection Delivery Tms"
 {
+    ObsoleteState = Pending;
+    ObsoleteReason = '#35451 Pending removal - not used (30.0)';
+    ObsoleteTag = '28.0';
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'Collection Delivery Terms';
     DelayedInsert = true;
     PageType = List;

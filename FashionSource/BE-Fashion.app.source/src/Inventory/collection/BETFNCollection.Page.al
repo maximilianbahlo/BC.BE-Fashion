@@ -97,9 +97,14 @@ page 5138726 "BET FN Collection"
                 Caption = 'Collection';
                 action("Delivery Date")
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#35451 Pending removal - not used (30.0)';
+                    ObsoleteTag = '28.0';
                     Caption = 'Delivery Date';
                     ToolTip = 'Show Collection Delivery Terms';
                     Image = Calendar;
+                    Visible = false;
+
                     RunObject = page "BET FN Collection Delivery Tms";
                     RunPageLink = "Collection Code" = field("No.");
                 }

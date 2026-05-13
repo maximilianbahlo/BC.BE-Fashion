@@ -46,6 +46,7 @@ page 5407889 "BET FN Collection Card"
                 }
                 field(Status; Rec.Status)
                 {
+                    Editable = false;
                 }
                 field("Creation Date"; Rec."Creation Date")
                 {
@@ -87,16 +88,55 @@ page 5407889 "BET FN Collection Card"
 
     actions
     {
+        area(Processing)
+        {
+            group(Release)
+            {
+                Caption = 'Release';
+                Image = ReleaseDoc;
+                action("Release Status")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Release';
+                    ToolTip = 'Setzt den Status auf Released.';
+                    Image = ReleaseDoc;
+                    Enabled = Rec.Status = Rec.Status::Open;
+
+                    trigger OnAction()
+                    begin
+                        Rec.PerformManualRelease();
+                        CurrPage.Update(false);
+                    end;
+                }
+                action("Reopen Status")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Reopen';
+                    ToolTip = 'Setzt den Status auf Open.';
+                    Image = ReOpen;
+                    Enabled = Rec.Status = Rec.Status::Released;
+
+                    trigger OnAction()
+                    begin
+                        Rec.Reopen();
+                        CurrPage.Update(false);
+                    end;
+                }
+            }
+        }
         area(Navigation)
         {
             group("&Collection")
             {
-                Caption = 'Collection';
                 action("Delivery Date")
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#35451 Pending removal - not used (30.0)';
+                    ObsoleteTag = '28.0';
                     Caption = 'Delivery Date';
                     ToolTip = 'Show Collection Delivery Terms';
                     Image = Calendar;
+                    Visible = false;
                     RunObject = page "BET FN Collection Delivery Tms";
                     RunPageLink = "Collection Code" = field("No.");
                 }
@@ -107,6 +147,13 @@ page 5407889 "BET FN Collection Card"
             group(Category_Process)
             {
                 Caption = 'Process';
+
+                actionref(ReleaseStatus_Promoted; "Release Status")
+                {
+                }
+                actionref(ReopenStatus_Promoted; "Reopen Status")
+                {
+                }
             }
         }
     }
