@@ -46,8 +46,6 @@ codeunit 5079437 "BET FN Sales Posting Functions"
         FashionSetup: Record "BET FN Fashion Setup";
     begin
         // Leere Zeilen abfiltern im Verkauf
-        // TODO DAN: Macht die Abfrage tatsächlich Sinn oder lässt sich das an anderer Stelle besser lösen?
-        //          Sobald eine Textzeile da ist, wird der Filter ohnehin nicht beachtet
         if (SalesHeader."Document Type" <> SalesHeader."Document Type"::Order) or SalesHeader.Receive or (not SalesHeader.Ship) then
             exit;
 
@@ -56,8 +54,26 @@ codeunit 5079437 "BET FN Sales Posting Functions"
                 exit;
 
         FashionSetup.Get();
-        if FashionSetup."Filter empty lines (Sales)" and (not TextLinesExisting_FN(SalesHeader)) then
+        if FashionSetup."Filter empty lines (Sales)" and (not TextLinesExistingInBuffer(SalesLine, SalesHeader)) then
             SalesLine.SetFilter("Qty. to Ship", '<>%1', 0);
+    end;
+
+    local procedure TextLinesExistingInBuffer(var SalesLine: Record "Sales Line"; SalesHeader: Record "Sales Header"): Boolean
+    var
+        TempSalesLine: Record "Sales Line" temporary;
+        SalesLineFilter: Record "Sales Line";
+    begin
+        if SalesLine.IsTemporary() then begin
+            TempSalesLine.Copy(SalesLine, true);
+            TempSalesLine.Reset();
+            TempSalesLine.SetRange(Type, TempSalesLine.Type::" ");
+            exit(not TempSalesLine.IsEmpty());
+        end;
+
+        SalesLineFilter.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLineFilter.SetRange("Document No.", SalesHeader."No.");
+        SalesLineFilter.SetRange(Type, SalesLineFilter.Type::" ");
+        exit(not SalesLineFilter.IsEmpty());
     end;
 
     /// <summary>
@@ -65,6 +81,7 @@ codeunit 5079437 "BET FN Sales Posting Functions"
     /// </summary>
     /// <param name="SalesHeader">Record "Sales Header".</param>
     /// <returns>Return value of type Boolean.</returns>
+    [Obsolete('#47822 Pending removal - Reason not needed (will be removed in [30.0])', '28.0')]
     procedure TextLinesExisting_FN(SalesHeader: Record "Sales Header"): Boolean
     var
         SalesLine: Record "Sales Line";

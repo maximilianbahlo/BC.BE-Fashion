@@ -415,7 +415,7 @@ table 5079200 "BET FN Fashion Setup"
         field(78; "Filter empty lines (Purchase)"; Boolean)
         {
             Caption = 'Filter empty lines (Purchase)';
-            ToolTip = 'Specifies if empty lines are filtered (Purchase).';
+            ToolTip = 'Specifies if purchase order lines with Qty. to Receive = 0 are excluded when posting receipts only (without invoice). If the document contains text/comment lines (Type = blank), those lines are preserved and the zero-quantity filter is not applied in the same way.';
         }
         field(14; "Img Attachment Type (Purchase)"; Code[10])
         {
@@ -432,7 +432,7 @@ table 5079200 "BET FN Fashion Setup"
         field(79; "Filter empty lines (Sales)"; Boolean)
         {
             Caption = 'Filter empty lines (Sales)';
-            ToolTip = 'Specifies if empty lines are filtered (Sales).';
+            ToolTip = 'Specifies if sales order lines with Qty. to Ship = 0 are excluded when posting shipments only (without invoice). If the order contains text/comment lines, those lines are kept and the filter is not applied.';
         }
         field(80; "Complete Whse. Receipts"; Boolean)
         {

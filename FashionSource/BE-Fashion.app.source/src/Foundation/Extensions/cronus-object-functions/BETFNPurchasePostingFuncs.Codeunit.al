@@ -43,17 +43,32 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
     begin
-        // ausgelagert aus COD90
-        // TODO DAN: Macht die Abfrage tatsächlich Sinn oder lässt sich das an anderer Stelle besser lösen?
-        //          Sobald eine Textzeile da ist, wird der Filter ohnehin nicht beachtet
         if not FashionSetup_LT.Get() then
             exit;
         if (PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::Order)
           and PurchaseHeader_PT.Receive and (not PurchaseHeader_PT.Ship) and (not PurchaseHeader_PT.Invoice)
           and FashionSetup_LT."Filter empty lines (Purchase)"
-          and (not TextLinesExisting_FN(PurchaseHeader_PT))
+          and (not TextLinesExistingInBuffer(PurchaseLine_PT, PurchaseHeader_PT))
         then
             PurchaseLine_PT.SetFilter("Qty. to Receive", '<>%1', 0);
+    end;
+
+    local procedure TextLinesExistingInBuffer(var PurchaseLine_PT: Record "Purchase Line"; PurchaseHeader_PT: Record "Purchase Header"): Boolean
+    var
+        TempPurchaseLine_LT: Record "Purchase Line" temporary;
+        PurchaseLineFilter_LT: Record "Purchase Line";
+    begin
+        if PurchaseLine_PT.IsTemporary() then begin
+            TempPurchaseLine_LT.Copy(PurchaseLine_PT, true);
+            TempPurchaseLine_LT.Reset();
+            TempPurchaseLine_LT.SetRange(Type, TempPurchaseLine_LT.Type::" ");
+            exit(not TempPurchaseLine_LT.IsEmpty());
+        end;
+
+        PurchaseLineFilter_LT.SetRange("Document Type", PurchaseHeader_PT."Document Type");
+        PurchaseLineFilter_LT.SetRange("Document No.", PurchaseHeader_PT."No.");
+        PurchaseLineFilter_LT.SetRange(Type, PurchaseLineFilter_LT.Type::" ");
+        exit(not PurchaseLineFilter_LT.IsEmpty());
     end;
 
     /// <summary>
@@ -61,6 +76,7 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
     /// </summary>
     /// <param name="PurchaseHeader_PT">Record "Purchase Header".</param>
     /// <returns>Return value of type Boolean.</returns>
+    [Obsolete('#47822 Pending removal - Reason not needed (will be removed in [30.0])', '28.0')]
     procedure TextLinesExisting_FN(PurchaseHeader_PT: Record "Purchase Header"): Boolean
     var
         PurchaseLine_LT: Record "Purchase Line";
