@@ -4,7 +4,7 @@
     Caption = 'Whse. Receipt Freight List';
     PageType = Card;
     SourceTable = "BET FN Whse. Rcpt. Freight H.";
-    UsageCategory = Lists;
+    UsageCategory = None;
     Extensible = true;
     Permissions = tabledata "User Setup" = r;
 
