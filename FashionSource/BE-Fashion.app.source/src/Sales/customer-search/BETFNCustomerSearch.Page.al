@@ -58,13 +58,14 @@ page 5407526 "BET FN Customer Search"
 
                     trigger OnLookup(var Text: Text): Boolean
                     var
-
-                        PostCodeSelection_LP: Page "BET FN Posting Code Selection";
+                        PostCode: Record "Post Code";
+                        BETFNSelctnFltrMgtFuncs: Codeunit "BET FN Selctn Fltr Mgt Funcs";
+                        PostCodes: Page "Post Codes";
                     begin
-
-                        PostCodeSelection_LP.LookupMode(true);
-                        if PostCodeSelection_LP.RunModal() = Action::LookupOK then begin
-                            Text := PostCodeSelection_LP.GetSelectionFilterPostCode_FN();
+                        PostCodes.LookupMode(true);
+                        if PostCodes.RunModal() = Action::LookupOK then begin
+                            PostCodes.SetSelectionFilter(PostCode);
+                            Text := BETFNSelctnFltrMgtFuncs.GetSelectionFilter(PostCode, PostCode.FieldNo(Code));
                             exit(true);
                         end;
                     end;
@@ -75,12 +76,14 @@ page 5407526 "BET FN Customer Search"
 
                     trigger OnLookup(var Text: Text): Boolean
                     var
-                        PostCodeSelection_LP: Page "BET FN Posting Code Selection";
+                        PostCode: Record "Post Code";
+                        BETFNSelctnFltrMgtFuncs: Codeunit "BET FN Selctn Fltr Mgt Funcs";
+                        PostCodes: Page "Post Codes";
                     begin
-
-                        PostCodeSelection_LP.LookupMode(true);
-                        if PostCodeSelection_LP.RunModal() = Action::LookupOK then begin
-                            Text := PostCodeSelection_LP.GetSelectionFilterCity_FN();
+                        PostCodes.LookupMode(true);
+                        if PostCodes.RunModal() = Action::LookupOK then begin
+                            PostCodes.SetSelectionFilter(PostCode);
+                            Text := BETFNSelctnFltrMgtFuncs.GetSelectionFilter(PostCode, PostCode.FieldNo(City));
                             exit(true);
                         end;
 

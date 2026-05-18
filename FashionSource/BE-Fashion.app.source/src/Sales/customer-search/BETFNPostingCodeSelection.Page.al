@@ -10,9 +10,12 @@ page 5079301 "BET FN Posting Code Selection"
     PageType = List;
     PopulateAllFields = true;
     SourceTable = "Post Code";
-    UsageCategory = Lists;
+    UsageCategory = None;
     Extensible = true;
     Permissions = tabledata "Post Code" = r;
+    ObsoleteState = Pending;
+    ObsoleteReason = '#48881 - This page will no longer be used and will be replaced by standard "Post Codes" page';
+    ObsoleteTag = '28.0';
 
     layout
     {
