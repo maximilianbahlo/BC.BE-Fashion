@@ -487,7 +487,13 @@ codeunit 5407706 "BET FN Export Schedule Mgt"
         TempBETFNEDIExportHeader.DeleteAll();
 
         IsHandled := false;
+
+#pragma warning disable AL0432
         this.OnBeforeProcessOutInvrptFullExportWithoutEntries(ExportScheduleCode, EarliestExportDate, TempBETFNEDIExportHeader, IsHandled);
+#pragma warning restore AL0432
+
+        if not IsHandled then
+            this.OnBeforeProcessOutInvrptFullExportWithoutEntriesEx(ExportScheduleCode, EarliestExportDate, TempBETFNEDIExportHeader, IsHandled);
 
         if not IsHandled then begin
             Clear(BETFNClcOUTINVRPTFExp);
@@ -572,8 +578,14 @@ codeunit 5407706 "BET FN Export Schedule Mgt"
     begin
     end;
 
+    [Obsolete('Use OnBeforeProcessOutInvrptFullExportWithoutEntriesEx instead.', '28.0')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeProcessOutInvrptFullExportWithoutEntries(ExportScheduleCode: Code[10]; EarliestExportDate: Date; TempBETFNEDIExportHeader: Record "BET FN EDI Export Header" temporary; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeProcessOutInvrptFullExportWithoutEntriesEx(ExportScheduleCode: Code[10]; EarliestExportDate: Date; var TempBETFNEDIExportHeader: Record "BET FN EDI Export Header" temporary; var IsHandled: Boolean)
     begin
     end;
 }
