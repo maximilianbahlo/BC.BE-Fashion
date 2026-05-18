@@ -468,8 +468,7 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
             PurchaseOrderSplitLine_PT."Line Type"::"Quantity for Split Order":
                 begin
                     PostPurchaseOrderSplitEntry(PurchaseOrderSplitLine_PT, Variant_P, NewValue_P);
-                    if GetOrderSplitQty(PurchaseOrderSplitLine_PT, Variant_P) > GetOutstPurchaseOrderQty(PurchaseOrderSplitLine_PT, Variant_P) then
-                        Error(MayNotExceedErr, Format(PurchaseOrderSplitLine_PT."Line Type"::"Quantity for Split Order"), Format(PurchaseOrderSplitLine_PT."Line Type"::"Outst. Quantity in Source Purchase Order"));
+                    CheckOutstandingQtyInPurchLine(PurchaseOrderSplitLine_PT, Variant_P, MayNotExceedErr);
                 end;
             PurchaseOrderSplitLine_PT."Line Type"::"Outst. Quantity in Source Purchase Order":
                 begin
@@ -480,6 +479,19 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
                 end;
         end;
     end;
+
+    local procedure CheckOutstandingQtyInPurchLine(var PurchaseOrderSplitLine_PT: Record "BET FN Purchase Order Split Ln"; Variant_P: Code[10]; MayNotExceedErr: Text)
+    var
+        IsHandled: Boolean;
+    begin
+        OnBeforeCheckOutstandingQtyInPurchLine(PurchaseOrderSplitLine_PT, Variant_P, MayNotExceedErr, IsHandled);
+        if IsHandled then
+            exit;
+#pragma warning disable LC0048
+        if GetOrderSplitQty(PurchaseOrderSplitLine_PT, Variant_P) > GetOutstPurchaseOrderQty(PurchaseOrderSplitLine_PT, Variant_P) then
+            Error(MayNotExceedErr, Format(PurchaseOrderSplitLine_PT."Line Type"::"Quantity for Split Order"), Format(PurchaseOrderSplitLine_PT."Line Type"::"Outst. Quantity in Source Purchase Order"));
+    end;
+#pragma warning restore LC0048
 
 #pragma warning disable AL0432
 
@@ -523,10 +535,15 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
     var
         PurchaseOrderSplitLine_LT: Record "BET FN Purchase Order Split Ln";
         ItemVariant_LT: Record "Item Variant";
-        VariantArray_L: array[20] of Code[10];
+        IsHandled: Boolean;
+        VariantArray_L: array[40] of Code[10];
         i: Integer;
         NegativeRemainingQuantitiesNotAllowedErr: Label 'Negative remaining quantities or zero quantities in the source purchase order are not allowed. Affected:\\Item: %1 %2,\colour: %3 %4,\size run: %5,\size: %6.', Comment = '%1 %2 %3 %4 %5 %6';
     begin
+        OnBeforeCheckRemainingQuantities(PurchaseOrderSplitHeader_PT, IsHandled);
+        if IsHandled then
+            exit;
+
         PurchaseOrderSplitLine_LT.Reset();
         PurchaseOrderSplitLine_LT.SetRange("Document No.", PurchaseOrderSplitHeader_PT."No.");
         PurchaseOrderSplitLine_LT.SetRange("Line Type", PurchaseOrderSplitLine_LT."Line Type"::"Quantity for Split Order");
@@ -690,7 +707,7 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
         PurchaseOrderSplitHeader_PT.Modify();
     end;
 
-    local procedure GetOrderSplitQty(PurchaseOrderSplitLine_PT: Record "BET FN Purchase Order Split Ln"; Variant_P: Code[10]): Decimal
+    procedure GetOrderSplitQty(PurchaseOrderSplitLine_PT: Record "BET FN Purchase Order Split Ln"; Variant_P: Code[10]): Decimal
     var
         PurchaseOrderSplitEntry_LT: Record "BET FN Purchase Order Spt Ent";
     begin
@@ -707,7 +724,7 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
         exit(PurchaseOrderSplitEntry_LT.Quantity);
     end;
 
-    local procedure GetOutstPurchaseOrderQty(PurchaseOrderSplitLine_PT: Record "BET FN Purchase Order Split Ln"; Variant_P: Code[10]): Decimal
+    procedure GetOutstPurchaseOrderQty(PurchaseOrderSplitLine_PT: Record "BET FN Purchase Order Split Ln"; Variant_P: Code[10]): Decimal
     var
         PurchaseLine_LT: Record "Purchase Line";
     begin
@@ -901,6 +918,8 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
     end;
 
 
+
+
     [IntegrationEvent(false, false)]
     local procedure OnBeforeValidateBuyFromVendorNo(var DestPurchaseHeader: Record "Purchase Header"; SrcPurchaseHeader: Record "Purchase Header"; BETFNPurchaseOrderSptHdr: Record "BET FN Purchase Order Spt Hdr"; var IsHandled: Boolean)
     begin
@@ -954,6 +973,16 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
     [IntegrationEvent(false, false)]
     local procedure OnBeforeHandleDeductionSrcPurchLineQty(PurchaseOrderSptHdr: Record "BET FN Purchase Order Spt Hdr"; var DstPurchaseLine: Record "Purchase Line"; var SrcPurchaseLine
     : Record "Purchase Line"; DirectUnitCost: Decimal; GrossSalesPrice: Decimal; var QtyToSplit: Decimal; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckOutstandingQtyInPurchLine(var PurchaseOrderSplitLine_PT: Record "BET FN Purchase Order Split Ln"; Variant_P: Code[10]; MayNotExceedErr: Text; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckRemainingQuantities(PurchaseOrderSplitHeader_PT: Record "BET FN Purchase Order Spt Hdr"; var IsHandled: Boolean)
     begin
     end;
 }
