@@ -15,8 +15,27 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
             field("BET FN Customer Name"; Rec."BET FN Customer Name")
             {
                 ApplicationArea = All;
+                Importance = Additional;
             }
         }
+
+        modify("Assigned User ID")
+        {
+            Importance = Additional;
+        }
+        modify("Assignment Date")
+        {
+            Importance = Additional;
+        }
+        modify("Assignment Time")
+        {
+            Importance = Additional;
+        }
+        modify("Sorting Method")
+        {
+            Importance = Additional;
+        }
+
 
         addafter("Sorting Method")
         {
@@ -24,11 +43,13 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
             {
                 ApplicationArea = All;
                 Editable = false;
+                Importance = Additional;
             }
             field("BET FN Charge Forward"; Rec."BET FN Charge Forward")
             {
                 ApplicationArea = All;
                 Editable = false;
+                Importance = Additional;
             }
             field("BET FN Customer Block Rsn Code"; Rec."BET FN Customer Block Rsn Code")
             {
@@ -44,123 +65,133 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
             {
                 ApplicationArea = All;
                 ToolTip = 'Specifies the code for the shipping agent who is transporting the items.';
+                Visible = false;
             }
         }
 
-        addafter(WhseShptLines)
+        addafter(Shipping)
         {
             group("BET FN Shipment Address")
             {
                 Caption = 'Shipment Address';
-                field("BET FN Ship To Name"; Rec."BET FN Ship To Name")
+                group("BET FN Shipment")
                 {
-                    ApplicationArea = All;
-                    Editable = false;
+                    Caption = 'Shipment';
+                    field("BET FN Ship To Name"; Rec."BET FN Ship To Name")
+                    {
+                        ApplicationArea = All;
+                        Editable = false;
+                    }
+                    field("BET FN Ship To Name 2"; Rec."BET FN Ship To Name 2")
+                    {
+                        ApplicationArea = All;
+                        Editable = false;
+                        Importance = Additional;
+                    }
+                    field("BET FN Ship To Address"; Rec."BET FN Ship To Address")
+                    {
+                        ApplicationArea = All;
+                        Editable = false;
+                    }
+                    field("BET FN Ship To Address 2"; Rec."BET FN Ship To Address 2")
+                    {
+                        ApplicationArea = All;
+                        Editable = false;
+                        Importance = Additional;
+                    }
+                    field("BET FN Ship To Contact"; Rec."BET FN Ship To Contact")
+                    {
+                        ApplicationArea = All;
+                        Editable = false;
+                        Importance = Additional;
+                    }
+                    field("BET FN Ship To Posting Code"; Rec."BET FN Ship To Posting Code")
+                    {
+                        ApplicationArea = All;
+                        Editable = false;
+                    }
+                    field("BET FN Ship To City"; Rec."BET FN Ship To City")
+                    {
+                        ApplicationArea = All;
+                        Editable = false;
+                    }
+                    field("BET FN Ship To County"; Rec."BET FN Ship To County")
+                    {
+                        ApplicationArea = All;
+                        Editable = false;
+                        Importance = Additional;
+                    }
+                    field("BET FN Ship To Cntry Rgn Code"; Rec."BET FN Ship To Cntry Rgn Code")
+                    {
+                        ApplicationArea = All;
+                        Editable = false;
+                    }
                 }
-                field("BET FN Ship To Name 2"; Rec."BET FN Ship To Name 2")
+                group("BET FN Receiver Address")
                 {
-                    ApplicationArea = All;
-                    Editable = false;
-                }
-                field("BET FN Ship To Address"; Rec."BET FN Ship To Address")
-                {
-                    ApplicationArea = All;
-                    Editable = false;
-                }
-                field("BET FN Ship To Address 2"; Rec."BET FN Ship To Address 2")
-                {
-                    ApplicationArea = All;
-                    Editable = false;
-                }
-                field("BET FN Ship To Contact"; Rec."BET FN Ship To Contact")
-                {
-                    ApplicationArea = All;
-                    Editable = false;
-                }
-                field("BET FN Ship To Posting Code"; Rec."BET FN Ship To Posting Code")
-                {
-                    ApplicationArea = All;
-                    Editable = false;
-                }
-                field("BET FN Ship To City"; Rec."BET FN Ship To City")
-                {
-                    ApplicationArea = All;
-                    Editable = false;
-                }
-                field("BET FN Ship To County"; Rec."BET FN Ship To County")
-                {
-                    ApplicationArea = All;
-                    Editable = false;
-                }
-                field("BET FN Ship To Cntry Rgn Code"; Rec."BET FN Ship To Cntry Rgn Code")
-                {
-                    ApplicationArea = All;
-                    Editable = false;
-                }
-            }
-            group("BET FN Receiver Address")
-            {
-                Caption = 'Receiving Address';
+                    Caption = 'Receiving';
 
-                field("BET FN Receiving Location Code"; Rec."BET FN Receiving Location Code")
-                {
-                    ApplicationArea = All;
-                    Editable = false;
+                    field("BET FN Receiving Location Code"; Rec."BET FN Receiving Location Code")
+                    {
+                        ApplicationArea = All;
+                        Editable = false;
+                        Importance = Additional;
+                    }
+                    field("BET FN Receiving Name"; Rec."BET FN Receiving Name")
+                    {
+                        ApplicationArea = All;
+                        Editable = false;
+                        Importance = Additional;
+                    }
+                    field("BET FN Receiving Name 2"; Rec."BET FN Receiving Name 2")
+                    {
+                        ApplicationArea = All;
+                        Editable = false;
+                        Importance = Additional;
+                    }
+                    field("BET FN Receiving Address"; Rec."BET FN Receiving Address")
+                    {
+                        ApplicationArea = All;
+                        Editable = false;
+                        Importance = Additional;
+                    }
+                    field("BET FN Receiving Address 2"; Rec."BET FN Receiving Address 2")
+                    {
+                        ApplicationArea = All;
+                        Editable = false;
+                        Importance = Additional;
+                    }
+                    field("BET FN Receiving Contact"; Rec."BET FN Receiving Contact")
+                    {
+                        ApplicationArea = All;
+                        Editable = false;
+                        Importance = Additional;
+                    }
+                    field("BET FN Receiving Post Code"; Rec."BET FN Receiving Post Code")
+                    {
+                        ApplicationArea = All;
+                        Editable = false;
+                        Importance = Additional;
+                    }
+                    field("BET FN Receiving City"; Rec."BET FN Receiving City")
+                    {
+                        ApplicationArea = All;
+                        Editable = false;
+                        Importance = Additional;
+                    }
+                    field("BET FN Receiving County"; Rec."BET FN Receiving County")
+                    {
+                        ApplicationArea = All;
+                        Editable = false;
+                        Importance = Additional;
+                    }
+                    field("BET FN Receiving Country/Region Code"; Rec."BET FN Rec. Country/Region")
+                    {
+                        ApplicationArea = All;
+                        Editable = false;
+                        Importance = Additional;
+                    }
                 }
-                field("BET FN Receiving Name"; Rec."BET FN Receiving Name")
-                {
-                    ApplicationArea = All;
-                    Editable = false;
-                }
-                field("BET FN Receiving Name 2"; Rec."BET FN Receiving Name 2")
-                {
-                    ApplicationArea = All;
-                    Editable = false;
-                }
-                field("BET FN Receiving Address"; Rec."BET FN Receiving Address")
-                {
-                    ApplicationArea = All;
-                    Editable = false;
-                }
-                field("BET FN Receiving Address 2"; Rec."BET FN Receiving Address 2")
-                {
-                    ApplicationArea = All;
-                    Editable = false;
-                }
-                field("BET FN Receiving Contact"; Rec."BET FN Receiving Contact")
-                {
-                    ApplicationArea = All;
-                    Editable = false;
-                }
-                field("BET FN Receiving Post Code"; Rec."BET FN Receiving Post Code")
-                {
-                    ApplicationArea = All;
-                    Editable = false;
-                }
-                field("BET FN Receiving City"; Rec."BET FN Receiving City")
-                {
-                    ApplicationArea = All;
-                    Editable = false;
-                }
-                field("BET FN Receiving County"; Rec."BET FN Receiving County")
-                {
-                    ApplicationArea = All;
-                    Editable = false;
-                }
-                field("BET FN Receiving Country/Region Code"; Rec."BET FN Rec. Country/Region")
-                {
-                    ApplicationArea = All;
-                    Editable = false;
-                }
-            }
-        }
-
-        addfirst(Shipping)
-        {
-            field("BET FN Shipment Consoldt No"; Rec."BET FN Shipment Consoldt No")
-            {
-                ApplicationArea = All;
-                Editable = false;
             }
         }
 
@@ -169,146 +200,171 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
             ShowMandatory = true;
         }
 
-        addafter("Shipment Method Code")
+
+        addafter("BET FN Shipment Address")
         {
-            field("BET FN Payment Terms Code"; Rec."BET FN Payment Terms Code")
+            group("BET FN Payment")
             {
-                ApplicationArea = All;
+                Caption = 'Payment';
+
+                field("BET FN Payment Terms Code"; Rec."BET FN Payment Terms Code")
+                {
+                    ApplicationArea = All;
+                }
+                field("BET FN Payment Method Code"; Rec."BET FN Payment Method Code")
+                {
+                    ApplicationArea = All;
+                }
+                field("BET FN Currency Code"; Rec."BET FN Currency Code")
+                {
+                    ApplicationArea = All;
+                    Editable = false;
+                }
+                group("BET FN Prepayment")
+                {
+                    Caption = 'Prepayment';
+                    field("BET FN Prepayment Necessary"; Rec."BET FN Prepayment Necessary")
+                    {
+                        ApplicationArea = All;
+                        Editable = false;
+                    }
+                    field("BET FN Prepayment Invoice Pstd"; Rec."BET FN Prepayment Invoice Pstd")
+                    {
+                        ApplicationArea = All;
+                        Editable = false;
+                    }
+                    field("BET FN Prepayment Invoice No"; Rec."BET FN Prepayment Invoice No")
+                    {
+                        ApplicationArea = All;
+                    }
+                    field("BET FN Prepayment Cr Memo Pstd"; Rec."BET FN Prepayment Cr Memo Pstd")
+                    {
+                        ApplicationArea = All;
+                        Editable = false;
+                    }
+                    field("BET FN Prepayment Cr Memo No"; Rec."BET FN Prepayment Cr Memo No")
+                    {
+                        ApplicationArea = All;
+                    }
+                    group("BET FN Advance Prepayment")
+                    {
+                        Caption = 'Advance Prepayment';
+
+                        field("BET FN Advance Prepayments"; Rec."BET FN Advance Prepayments")
+                        {
+                            ApplicationArea = All;
+                        }
+                        field("BET FN Advance Prepayments Frm"; Rec."BET FN Advance Prepayments Frm")
+                        {
+                            ApplicationArea = All;
+                            Editable = false;
+                        }
+                        field("BET FN Advance Prepayments At"; Rec."BET FN Advance Prepayments At")
+                        {
+                            ApplicationArea = All;
+                            Editable = false;
+                        }
+                    }
+                    group("BET FN Credit Limit")
+                    {
+                        Caption = 'Credit Limit';
+                        field("BET FN Credit Limit Excdg Pctg"; Rec."BET FN Credit Limit Excdg Pctg")
+                        {
+                            ApplicationArea = All;
+                        }
+                        field("BET FN Due Balance"; Rec."BET FN Due Balance")
+                        {
+                            ApplicationArea = All;
+                        }
+                        field("BET FN Blocked"; Rec."BET FN Blocked")
+                        {
+                            ApplicationArea = All;
+                        }
+                    }
+
+                }
             }
-            field("BET FN Payment Method Code"; Rec."BET FN Payment Method Code")
-            {
-                ApplicationArea = All;
-            }
-            field("BET FN Currency Code"; Rec."BET FN Currency Code")
-            {
-                ApplicationArea = All;
-                Editable = false;
-            }
-            field("BET FN Collective Delivery"; Rec."BET FN Collective Delivery")
-            {
-                ApplicationArea = All;
-                Editable = false;
-            }
+
         }
 
-
-        addafter(Shipping)
+        addafter("BET FN Payment")
         {
-            group("BET FN Prepayment")
+            group("BET FN Warehouse Pick")
             {
-                Caption = 'Prepayment';
-                field("BET FN Prepayment Necessary"; Rec."BET FN Prepayment Necessary")
+                Caption = 'Warehouse Pick';
+
+                group("BET FN Information")
                 {
-                    ApplicationArea = All;
-                    Editable = false;
+                    Caption = 'General';
+                    field("BET FN Total Quantity"; Rec."BET FN Total Quantity")
+                    {
+                        ApplicationArea = All;
+                    }
+                    field("BET FN Total Quantity To Ship"; Rec."BET FN Total Quantity To Ship")
+                    {
+                        ApplicationArea = All;
+                    }
+                    field("BET FN Total Quantity Shipped"; Rec."BET FN Total Quantity Shipped")
+                    {
+                        ApplicationArea = All;
+                    }
+                    field("BET FN Picking List Printed"; Rec."BET FN Picking List Printed")
+                    {
+                        ApplicationArea = All;
+                        Editable = false;
+                    }
+                    field("BET FN First Print D Pickg Lt"; Rec."BET FN First Print D Pickg Lt")
+                    {
+                        ApplicationArea = All;
+                        Editable = false;
+                    }
+                    field("BET FN No Printed"; Rec."BET FN No Printed")
+                    {
+                        ApplicationArea = All;
+                        Editable = false;
+                    }
+                    field("BET FN Shipment Consoldt No"; Rec."BET FN Shipment Consoldt No")
+                    {
+                        ApplicationArea = All;
+                        Editable = false;
+                    }
+                    field("BET FN Collective Delivery"; Rec."BET FN Collective Delivery")
+                    {
+                        ApplicationArea = All;
+                        Editable = false;
+                    }
                 }
-                field("BET FN Prepayment Invoice Pstd"; Rec."BET FN Prepayment Invoice Pstd")
+
+                #region [pmde]
+                group("BET FN MDE")
                 {
-                    ApplicationArea = All;
-                    Editable = false;
+                    Caption = 'MDE';
+                    field("BET FN Picking Type"; Rec."BET FN Picking Type")
+                    {
+                        ApplicationArea = All;
+                    }
+                    field("BET FN Shipping No. Series"; Rec."Shipping No. Series")
+                    {
+                        Importance = Additional;
+                        ToolTip = 'Specifies the Shipping No. Series.';
+                        ApplicationArea = All;
+                    }
+                    field("BET FN Shipping No."; Rec."Shipping No.")
+                    {
+                        Editable = false;
+                        ToolTip = 'Specifies the Shipping No.';
+                        ApplicationArea = All;
+                    }
+                    field("BET FN Zone For Picking"; Rec."BET FN Zone For Picking")
+                    {
+                        ApplicationArea = All;
+                    }
                 }
-                field("BET FN Prepayment Invoice No"; Rec."BET FN Prepayment Invoice No")
-                {
-                    ApplicationArea = All;
-                }
-                field("BET FN Prepayment Cr Memo Pstd"; Rec."BET FN Prepayment Cr Memo Pstd")
-                {
-                    ApplicationArea = All;
-                    Editable = false;
-                }
-                field("BET FN Prepayment Cr Memo No"; Rec."BET FN Prepayment Cr Memo No")
-                {
-                    ApplicationArea = All;
-                }
-                field("BET FN Advance Prepayments"; Rec."BET FN Advance Prepayments")
-                {
-                    ApplicationArea = All;
-                }
-                field("BET FN Advance Prepayments Frm"; Rec."BET FN Advance Prepayments Frm")
-                {
-                    ApplicationArea = All;
-                    Editable = false;
-                }
-                field("BET FN Advance Prepayments At"; Rec."BET FN Advance Prepayments At")
-                {
-                    ApplicationArea = All;
-                    Editable = false;
-                }
+                #endregion [pmde]
             }
-            group("BET FN Information")
-            {
-                Caption = 'Information';
-                field("BET FN Total Quantity"; Rec."BET FN Total Quantity")
-                {
-                    ApplicationArea = All;
-                }
-                field("BET FN Total Quantity To Ship"; Rec."BET FN Total Quantity To Ship")
-                {
-                    ApplicationArea = All;
-                }
-                field("BET FN Total Quantity Shipped"; Rec."BET FN Total Quantity Shipped")
-                {
-                    ApplicationArea = All;
-                }
-                field("BET FN Picking List Printed"; Rec."BET FN Picking List Printed")
-                {
-                    ApplicationArea = All;
-                    Editable = false;
-                }
-                field("BET FN First Print D Pickg Lt"; Rec."BET FN First Print D Pickg Lt")
-                {
-                    ApplicationArea = All;
-                    Editable = false;
-                }
-                field("BET FN No Printed"; Rec."BET FN No Printed")
-                {
-                    ApplicationArea = All;
-                    Editable = false;
-                }
-            }
-            group("BET FN Credit Limit")
-            {
-                Caption = 'Credit Limit';
-                field("BET FN Credit Limit Excdg Pctg"; Rec."BET FN Credit Limit Excdg Pctg")
-                {
-                    ApplicationArea = All;
-                }
-                field("BET FN Due Balance"; Rec."BET FN Due Balance")
-                {
-                    ApplicationArea = All;
-                }
-                field("BET FN Blocked"; Rec."BET FN Blocked")
-                {
-                    ApplicationArea = All;
-                }
-            }
-            #region [pmde]
-            group("BET FN MDE")
-            {
-                Caption = 'MDE';
-                field("BET FN Picking Type"; Rec."BET FN Picking Type")
-                {
-                    ApplicationArea = All;
-                }
-                field("BET FN Shipping No. Series"; Rec."Shipping No. Series")
-                {
-                    Importance = Additional;
-                    ToolTip = 'Specifies the Shipping No. Series.';
-                    ApplicationArea = All;
-                }
-                field("BET FN Shipping No."; Rec."Shipping No.")
-                {
-                    Editable = false;
-                    ToolTip = 'Specifies the Shipping No.';
-                    ApplicationArea = All;
-                }
-                field("BET FN Zone For Picking"; Rec."BET FN Zone For Picking")
-                {
-                    ApplicationArea = All;
-                }
-            }
-            #endregion [pmde]
+
         }
+
 
         addfirst(factboxes)
         {
@@ -485,7 +541,7 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
                     BETFNLicenseCheckMgt.CheckLicense();
 
                     Clear(ScanMgt_LC);
-                    ScanMgt_LC.CreateManualPackage(Rec, true, true);
+                    ScanMgt_LC.CreateManualPackage(Rec, true, false);
                 end;
             }
         }
@@ -511,8 +567,8 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
             action("BET FN Calculate Credit Limit")
             {
                 ApplicationArea = All;
-                Caption = '%Calculate Credit Limit';
-                ToolTip = '%Calculate Credit Limit';
+                Caption = 'Calculate Credit Limit';
+                ToolTip = 'Calculate Credit Limit';
                 Image = CalculateCost;
 
                 trigger OnAction()
@@ -629,24 +685,12 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
                 end;
             }
         }
-        addfirst(Category_Process)
-        {
-            actionref("BET FN Propose Quantities For Manual Package_Promoted"; "BET FN Propose Quantities For Manual Package")
-            {
-            }
-            actionref("BET FN Create Manual Package_Promoted"; "BET FN Create Manual Package")
-            {
-            }
-        }
         addlast(Category_Process)
         {
             actionref("BET FN Statistics_Promoted"; "BET FN Statistics")
             {
             }
             actionref("BET FN Visual Overview_Promoted"; "BET FN Visual Overview")
-            {
-            }
-            actionref("BET FN SetCustomerBlockReason_Promoted"; "BET FN SetCustomerBlockReason")
             {
             }
         }
@@ -656,6 +700,18 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
             {
             }
             actionref("BET FN Create Posting Prepayment _Promoted"; "BET FN Create Posting Prepayment ")
+            {
+            }
+        }
+        addlast(Category_Prepare)
+        {
+            actionref("BET FN Propose Quantities For Manual Package_Promoted"; "BET FN Propose Quantities For Manual Package")
+            {
+            }
+            actionref("BET FN Create Manual Package_Promoted"; "BET FN Create Manual Package")
+            {
+            }
+            actionref("BET FN SetCustomerBlockReason_Promoted"; "BET FN SetCustomerBlockReason")
             {
             }
         }

@@ -12,11 +12,22 @@ pageextension 5079243 "BET FN Warehouse Shpt Subp Ext" extends "Whse. Shipment S
             {
                 ApplicationArea = All;
                 Editable = false;
+                Visible = false;
             }
         }
 
         addafter(Description)
         {
+            field("BET FN Colour"; Rec."BET FN Colour")
+            {
+                ApplicationArea = All;
+                Editable = false;
+            }
+            field("BET FN Colour Description"; Rec."BET FN Colour Description")
+            {
+                ApplicationArea = All;
+                Visible = false;
+            }
             field("BET FN Size Run"; Rec."BET FN Size Run")
             {
                 ApplicationArea = All;
@@ -32,15 +43,7 @@ pageextension 5079243 "BET FN Warehouse Shpt Subp Ext" extends "Whse. Shipment S
                 ApplicationArea = All;
                 Visible = false;
             }
-            field("BET FN Colour"; Rec."BET FN Colour")
-            {
-                ApplicationArea = All;
-                Editable = false;
-            }
-            field("BET FN Colour Description"; Rec."BET FN Colour Description")
-            {
-                ApplicationArea = All;
-            }
+
             field("BET FN EAN Code"; Rec."BET FN EAN Code")
             {
                 ApplicationArea = All;
@@ -84,6 +87,7 @@ pageextension 5079243 "BET FN Warehouse Shpt Subp Ext" extends "Whse. Shipment S
                 ApplicationArea = All;
                 Style = Strong;
                 StyleExpr = true;
+                Visible = false;
             }
             field("BET FN Quantity In Package"; Rec."BET FN Quantity In Package")
             {
@@ -94,58 +98,72 @@ pageextension 5079243 "BET FN Warehouse Shpt Subp Ext" extends "Whse. Shipment S
             field("BET FN Unit Price"; Rec."BET FN Unit Price")
             {
                 ApplicationArea = All;
+                Visible = false;
             }
             field("BET FN Line Discount Pctg"; Rec."BET FN Line Discount Pctg")
             {
                 ApplicationArea = All;
+                Visible = false;
             }
             field("BET FN Invoice Discount Amount"; Rec."BET FN Invoice Discount Amount")
             {
                 ApplicationArea = All;
+                Visible = false;
             }
             field("BET FN Amount"; Rec."BET FN Amount")
             {
                 ApplicationArea = All;
+                Visible = false;
             }
             field("BET FN Amount LCY"; Rec."BET FN Amount LCY")
             {
                 ApplicationArea = All;
+                Visible = false;
             }
             field("BET FN Amount Quantity To Ship"; Rec."BET FN Amount Quantity To Ship")
             {
                 ApplicationArea = All;
+                Visible = false;
             }
             field("BET FN Amount LCY Qty To Shp"; Rec."BET FN Amount LCY Qty To Shp")
             {
                 ApplicationArea = All;
+                Visible = false;
             }
             field("BET FN Line Discount Amount"; Rec."BET FN Line Discount Amount")
             {
                 ApplicationArea = All;
+                Visible = false;
             }
             field("BET FN Line Amount"; Rec."BET FN Line Amount")
             {
                 ApplicationArea = All;
+                Visible = false;
             }
             field("BET FN Gross Sales Price LCY"; Rec."BET FN Gross Sales Price LCY")
             {
                 ApplicationArea = All;
+                Visible = false;
             }
             field("BET FN VAT Clause Code"; Rec."BET FN VAT Clause Code")
             {
                 ApplicationArea = All;
+                Visible = false;
             }
             field("BET FN Suggested Retail Price"; Rec."BET FN Suggested Retail Price")
             {
                 ApplicationArea = All;
+                Visible = false;
             }
             field("BET FN Curr Code Sugd Ret Pr"; Rec."BET FN Curr Code Sugd Ret Pr")
             {
                 ApplicationArea = All;
+                Visible = false;
             }
             field("BET FN Customer Price Group"; Rec."BET FN Customer Price Group")
             {
                 ApplicationArea = All;
+                Visible = false;
             }
         }
     }
