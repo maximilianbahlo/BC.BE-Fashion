@@ -46,8 +46,8 @@ tableextension 5407866 "BET FN Location Ext" extends Location
         field(5079243; "BET FN Sequence For Distrn"; Integer)
         {
             DataClassification = CustomerContent;
-            Caption = 'Sequence for distribution';
-            ToolTip = 'Specifies the Sequence for distribution.';
+            Caption = 'Sequence for replenishment';
+            ToolTip = 'Specifies the Sequence for replenishment.';
         }
         #endregion [nos]
         field(5079244; "BET FN Ranking Base"; Integer)
