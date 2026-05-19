@@ -14,19 +14,19 @@ page 5079232 "BET FN Material Picture Part"
     SourceTable = "BET FN Material";
     ApplicationArea = All;
     Extensible = true;
-    Permissions = tabledata "Tenant Media" = rd,
-                      tabledata "User Setup" = r;
+    Permissions = tabledata "User Setup" = r;
 
     layout
     {
         area(Content)
         {
-
 #pragma warning disable AW0009
-            field(Picture; TempTenantMedia.Content)
+            field(Picture; TempGlobalMaterial.Picture)
 #pragma warning restore AW0009
             {
+#pragma warning disable AC0028
                 ToolTip = 'Specifies the Picture.';
+#pragma warning restore AC0028
             }
         }
     }
@@ -42,17 +42,19 @@ page 5079232 "BET FN Material Picture Part"
         InStream: InStream;
         OutStream: OutStream;
     begin
-        if not UserHideAttachment then begin
-            Clear(TempBlob);
-            TempTenantMedia.Reset();
-            TempTenantMedia.DeleteAll();
+        if UserHideAttachment then begin
+            Clear(TempGlobalMaterial);
+            exit;
+        end;
 
-            RecRefR.GetTable(Rec);
-            if FashionDocumentMgt.GetPictureForRecord(TempBlob, RecRefR) then begin
-                TempBlob.CreateInStream(InStream);
-                TempTenantMedia.Content.CreateOutStream(OutStream);
-                CopyStream(OutStream, InStream);
-            end;
+        Clear(TempBlob);
+        Clear(TempGlobalMaterial);
+
+        RecRefR.GetTable(Rec);
+        if FashionDocumentMgt.GetPictureForRecord(TempBlob, RecRefR) then begin
+            TempBlob.CreateInStream(InStream);
+            TempGlobalMaterial.Picture.CreateOutStream(OutStream);
+            CopyStream(OutStream, InStream);
         end;
     end;
 
@@ -65,7 +67,7 @@ page 5079232 "BET FN Material Picture Part"
     end;
 
     var
-        TempTenantMedia: Record "Tenant Media" temporary;
+        TempGlobalMaterial: Record "BET FN Material" temporary;
         TempBlob: Codeunit "Temp Blob";
         UserHideAttachment: Boolean;
 }
