@@ -25,14 +25,14 @@ tableextension 5407866 "BET FN Location Ext" extends Location
         {
             DataClassification = CustomerContent;
             Caption = 'Sequence';
-            ToolTip = 'Specifies the Sequence.';
+            ToolTip = 'Determines the default order for reallocations and distributions.';
         }
         #region [store-manager]
         field(5079353; "BET FN Store Manager Sequence"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'Store Manager Sequence';
-            ToolTip = 'Specifies the Store Manager Sequence.';
+            ToolTip = 'Defines the display order in the inventory matrix if this sorting was specified in the “Mobile Store Manager Setup".';
         }
         #endregion [store-manager]
         #region [nos]
@@ -62,13 +62,13 @@ tableextension 5407866 "BET FN Location Ext" extends Location
         {
             DataClassification = CustomerContent;
             Caption = 'Ranking';
-            ToolTip = 'Specifies the Ranking.';
+            ToolTip = 'Used as a weighting factor for distribution and reallocation.';
         }
         field(5079344; "BET FN Active"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Active';
-            ToolTip = 'Specifies if the location is active.';
+            ToolTip = 'Specifies whether the location is active. Active locations are shown in the Inventory Matrix, offered in location selection filters, and can be selected or included as source/target locations in goods movement processes.';
         }
         field(5079345; "BET FN Main Warehouse"; Boolean)
         {
@@ -80,7 +80,7 @@ tableextension 5407866 "BET FN Location Ext" extends Location
         {
             DataClassification = CustomerContent;
             Caption = 'Deliver with In-Transit';
-            ToolTip = 'Specifies if "Deliver with In-Transit" is used.';
+            ToolTip = 'Specifies whether this warehouse should be supplied via a transit location. When enabled: creates a new location with location code + suffix # and transfer routes for this transit location.';
             trigger OnValidate()
             var
                 BETFNLocationFunctions: Codeunit "BET FN Location Functions";
@@ -606,20 +606,20 @@ tableextension 5407866 "BET FN Location Ext" extends Location
         {
             Caption = 'Automatic Adjustment Negative Inventory by Transfer Shipment';
             DataClassification = CustomerContent;
-            ToolTip = 'Specifies that Automatic Adjustment effects by Transfer Shipment with negative inventory for this location.';
+            ToolTip = 'Specifies whether negative inventory at the location should be automatically adjusted for outbound transfers. If this is enabled, a value must be entered in the field ”BET FN Adj. Location Code“. This indicator can only be set to "Yes" if "Transit Warehouse" = NO and "BET FN Adjustment Location" = NO.';
         }
         field(5079204; "BET FN Adjustment Location"; Boolean)
         {
             Caption = 'Adjustment Location';
             DataClassification = CustomerContent;
-            ToolTip = 'Specifies wether the Location is an adjustment location.';
+            ToolTip = 'Specifies whether the location is an adjustment location for negative inventory during transfers.';
         }
         field(5079205; "BET FN Adj. Location Code"; Code[10])
         {
             Caption = 'Adjustment Location Code';
             DataClassification = CustomerContent;
             TableRelation = Location where("BET FN Adjustment Location" = const(true));
-            ToolTip = 'Specifies the Adjustment Location Code.';
+            ToolTip = 'Specifies the code for the adjustment location. Must be filled in if "BET FN Aut. Adj. Neg. Inv. Tr." = "Yes".';
             trigger OnValidate()
             begin
                 if (Rec."BET FN Adj. Location Code" <> xRec."BET FN Adj. Location Code") and (Rec."BET FN Adj. Location Code" <> '') then begin
