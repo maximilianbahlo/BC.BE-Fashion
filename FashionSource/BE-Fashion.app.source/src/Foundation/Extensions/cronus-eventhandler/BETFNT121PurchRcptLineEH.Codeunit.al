@@ -21,7 +21,7 @@ codeunit 5407847 "BET FN T121PurchRcptLineEH"
         PurchRcptLineFunctions_LC: Codeunit "BET FN Purchase Rcpt Ln Funcs";
     begin
         // [cronus-object-functions] Insert description line with order no. and warehouse receipt no.
-        PurchRcptLineFunctions_LC.InsertDescLineForSourceDocs(PurchRcptLine, PurchLine, NextLineNo, IsHandled)
+        PurchRcptLineFunctions_LC.InsertDescLineForSourceDocsWithTemp(PurchRcptLine, PurchLine, TempPurchLine, NextLineNo, IsHandled);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purch. Rcpt. Line", OnBeforeInsertInvLineFromRcptLine, '', false, false)]

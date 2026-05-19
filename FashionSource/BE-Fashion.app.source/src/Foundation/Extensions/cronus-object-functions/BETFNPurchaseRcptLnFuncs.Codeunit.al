@@ -65,6 +65,13 @@ codeunit 5232586 "BET FN Purchase Rcpt Ln Funcs"
     /// <param name="Handled">VAR Boolean.</param>
     procedure InsertDescLineForSourceDocs(var PurchRcptLine: Record "Purch. Rcpt. Line"; var PurchLine: Record "Purchase Line"; var NextLineNo: Integer; var Handled: Boolean)
     var
+        TempPurchLine: Record "Purchase Line" temporary;
+    begin
+        InsertDescLineForSourceDocsWithTemp(PurchRcptLine, PurchLine, TempPurchLine, NextLineNo, Handled);
+    end;
+
+    internal procedure InsertDescLineForSourceDocsWithTemp(var PurchRcptLine: Record "Purch. Rcpt. Line"; var PurchLine: Record "Purchase Line"; TempPurchLine: Record "Purchase Line" temporary; var NextLineNo: Integer; var Handled: Boolean)
+    var
         PostedWhseRcptLine_LT: Record "Posted Whse. Receipt Line";
         PurchInvHeader: Record "Purchase Header";
         NewPurchLine_LT: Record "Purchase Line";
@@ -75,6 +82,7 @@ codeunit 5232586 "BET FN Purchase Rcpt Ln Funcs"
         PurchRcptNoDELbl: Label 'Einkaufslieferung %1 (%2):', Comment = '%1 %2';
         PurchRcptNoLbl: Label 'Purchase Receipt %1 (%2):', Comment = '%1 %2';
         IsHandled: Boolean;
+        SourceDocDescription: Text[100];
     begin
         // insert description line with order no. and warehouse receipt no.
         Handled := false;
@@ -86,7 +94,14 @@ codeunit 5232586 "BET FN Purchase Rcpt Ln Funcs"
         PostedWhseRcptLine_LT.SetRange("Posted Source No.", PurchRcptLine."Document No.");
         PostedWhseRcptLine_LT.SetRange("Posted Source Document", PostedWhseRcptLine_LT."Posted Source Document"::"Posted Receipt");
         if PostedWhseRcptLine_LT.FindFirst() then begin
-            if not PurchRcptLineFunctions_LC.PostedWhseRcptShown_FN(PostedWhseRcptLine_LT, PurchLine) then begin
+            if Language_LC.GetLanguageIdOrDefault(PurchInvHeader."Language Code") = 1031 then
+                SourceDocDescription := CopyStr(StrSubstNo(PostedWhseReceiptNoDELbl, PostedWhseRcptLine_LT."No.", PostedWhseRcptLine_LT."Posting Date"), 1, MaxStrLen(NewPurchLine_LT.Description))
+            else
+                SourceDocDescription := CopyStr(StrSubstNo(PostedWhseReceiptNoLbl, PostedWhseRcptLine_LT."No.", PostedWhseRcptLine_LT."Posting Date"), 1, MaxStrLen(NewPurchLine_LT.Description));
+
+            if not PurchRcptLineFunctions_LC.PostedWhseRcptShown_FN(PostedWhseRcptLine_LT, PurchLine) and
+               not SourceDescriptionLineExists(PurchLine, TempPurchLine, PurchRcptLine."Document No.", SourceDocDescription)
+            then begin
                 OnBeforeInsertTextFromPostedWhse(PostedWhseRcptLine_LT, PurchInvHeader, PurchRcptLine, PurchLine, NextLineNo, IsHandled);
                 if IsHandled then
                     exit;
@@ -96,10 +111,7 @@ codeunit 5232586 "BET FN Purchase Rcpt Ln Funcs"
                 NewPurchLine_LT."Document Type" := PurchLine."Document Type";
                 NewPurchLine_LT."Document No." := PurchLine."Document No.";
 
-                if Language_LC.GetLanguageIdOrDefault(PurchInvHeader."Language Code") = 1031 then
-                    NewPurchLine_LT.Description := StrSubstNo(PostedWhseReceiptNoDELbl, PostedWhseRcptLine_LT."No.", PostedWhseRcptLine_LT."Posting Date")
-                else
-                    NewPurchLine_LT.Description := StrSubstNo(PostedWhseReceiptNoLbl, PostedWhseRcptLine_LT."No.", PostedWhseRcptLine_LT."Posting Date");
+                NewPurchLine_LT.Description := SourceDocDescription;
 
                 NewPurchLine_LT.Insert();
                 NextLineNo := NextLineNo + 10000;
@@ -108,6 +120,14 @@ codeunit 5232586 "BET FN Purchase Rcpt Ln Funcs"
                 NextLineNo := NextLineNo + 10000;
             end;
         end else begin
+            if Language_LC.GetLanguageIdOrDefault(PurchInvHeader."Language Code") = 1031 then
+                SourceDocDescription := CopyStr(StrSubstNo(PurchRcptNoDELbl, PurchRcptLine."Document No.", PurchRcptLine."Posting Date"), 1, MaxStrLen(NewPurchLine_LT.Description))
+            else
+                SourceDocDescription := CopyStr(StrSubstNo(PurchRcptNoLbl, PurchRcptLine."Document No.", PurchRcptLine."Posting Date"), 1, MaxStrLen(NewPurchLine_LT.Description));
+
+            if SourceDescriptionLineExists(PurchLine, TempPurchLine, PurchRcptLine."Document No.", SourceDocDescription) then
+                exit;
+
             OnBeforeInsertTextFromPostedReceipt(PurchInvHeader, PurchRcptLine, PurchLine, NextLineNo, IsHandled);
             if IsHandled then
                 exit;
@@ -116,10 +136,7 @@ codeunit 5232586 "BET FN Purchase Rcpt Ln Funcs"
             NewPurchLine_LT."Document Type" := PurchLine."Document Type";
             NewPurchLine_LT."Document No." := PurchLine."Document No.";
 
-            if Language_LC.GetLanguageIdOrDefault(PurchInvHeader."Language Code") = 1031 then
-                NewPurchLine_LT.Description := StrSubstNo(PurchRcptNoDELbl, PurchRcptLine."Document No.", PurchRcptLine."Posting Date")
-            else
-                NewPurchLine_LT.Description := StrSubstNo(PurchRcptNoLbl, PurchRcptLine."Document No.", PurchRcptLine."Posting Date");
+            NewPurchLine_LT.Description := SourceDocDescription;
 
             NewPurchLine_LT.Insert();
             NextLineNo := NextLineNo + 10000;
@@ -128,6 +145,36 @@ codeunit 5232586 "BET FN Purchase Rcpt Ln Funcs"
             NextLineNo := NextLineNo + 10000;
         end;
 
+    end;
+
+    local procedure SourceDescriptionLineExists(PurchLine: Record "Purchase Line"; TempPurchLine: Record "Purchase Line" temporary; ReceiptNo: Code[20]; SourceDescription: Text[100]): Boolean
+    var
+        ExistingPurchLine: Record "Purchase Line";
+        TempPurchLineCopy: Record "Purchase Line" temporary;
+    begin
+        ExistingPurchLine.SetRange("Document Type", PurchLine."Document Type");
+        ExistingPurchLine.SetRange("Document No.", PurchLine."Document No.");
+        ExistingPurchLine.SetRange("Receipt No.", ReceiptNo);
+        if not ExistingPurchLine.IsEmpty() then
+            exit(true);
+
+        ExistingPurchLine.SetRange("Receipt No.");
+        ExistingPurchLine.SetRange(Type, ExistingPurchLine.Type::" ");
+        ExistingPurchLine.SetRange(Description, SourceDescription);
+        if not ExistingPurchLine.IsEmpty() then
+            exit(true);
+
+        TempPurchLineCopy.Copy(TempPurchLine, true);
+        TempPurchLineCopy.SetRange("Document Type", PurchLine."Document Type");
+        TempPurchLineCopy.SetRange("Document No.", PurchLine."Document No.");
+        TempPurchLineCopy.SetRange("Receipt No.", ReceiptNo);
+        if not TempPurchLineCopy.IsEmpty() then
+            exit(true);
+
+        TempPurchLineCopy.SetRange("Receipt No.");
+        TempPurchLineCopy.SetRange(Type, TempPurchLineCopy.Type::" ");
+        TempPurchLineCopy.SetRange(Description, SourceDescription);
+        exit(not TempPurchLineCopy.IsEmpty());
     end;
 
     /// <summary>

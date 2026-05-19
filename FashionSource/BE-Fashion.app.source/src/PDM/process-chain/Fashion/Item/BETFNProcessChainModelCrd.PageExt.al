@@ -54,8 +54,11 @@ pageextension 5079285 "BET FN Process Chain Model Crd" extends "BET FN Model Car
 
     local procedure SetActionsVisibleProcessChain(Item: Record Item)
     var
+        ProcessChainSetup: Record "Process Chain Setup";
         ProcessChainFacade: Codeunit "Process Chain Facade";
     begin
+        if not ProcessChainSetup.Get() then
+            exit;
         ProcessChainNewVisible := not ProcessChainFacade.ProcessChainExist(Item);
         ProcessChainVisible := ProcessChainFacade.ProcessChainExist(Item);
     end;

@@ -193,6 +193,10 @@ pageextension 5079391 "BET FN Purchase Invoice Ext" extends "Purchase Invoice"
                 Caption = 'Get Receipts';
                 ToolTip = 'Get Receipts';
                 Image = GetOrder;
+                Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#47492 Pending removal - Will be removed in 30.0 (Use Function GetReceiptLines on Page 55 "Purch. Invoice Subform" instead. Replaced standard.)';
+                ObsoleteTag = '28.0';
 
                 trigger OnAction()
                 var
@@ -209,6 +213,10 @@ pageextension 5079391 "BET FN Purchase Invoice Ext" extends "Purchase Invoice"
                 ToolTip = 'Get Receipt Lines';
                 Ellipsis = true;
                 Image = GetLines;
+                Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#47492 Pending removal - Will be removed in 30.0 (Use Action GetReceiptLines on Page 55 "Purch. Invoice Subform" instead. Replaced standard.)';
+                ObsoleteTag = '28.0';
 
                 trigger OnAction()
                 begin
@@ -251,11 +259,23 @@ pageextension 5079391 "BET FN Purchase Invoice Ext" extends "Purchase Invoice"
         }
         addlast(Category_Process)
         {
+#pragma warning disable AL0432
             actionref("BET FN Get Receipts_Promoted"; "BET FN Get Receipts")
+#pragma warning restore AL0432
             {
+                ObsoleteState = Pending;
+                ObsoleteReason = '#47492 Pending removal - Will be removed in 30.0 (Use Function GetReceiptLines on Page 55 "Purch. Invoice Subform" instead. Replaced standard.)';
+                ObsoleteTag = '28.0';
+                Visible = false;
             }
+#pragma warning disable AL0432
             actionref("BET FN &Get Receipt Lines_Promoted"; "BET FN &Get Receipt Lines")
+#pragma warning restore AL0432
             {
+                ObsoleteState = Pending;
+                ObsoleteReason = '#47492 Pending removal - Will be removed in 30.0 (Use Function GetReceiptLines on Page 55 "Purch. Invoice Subform" instead. Replaced standard.)';
+                ObsoleteTag = '28.0';
+                Visible = false;
             }
             actionref("BET FN Get OUT SLSRPT Entries_Promoted"; "BET FN Get OUT SLSRPT Entries")
             {

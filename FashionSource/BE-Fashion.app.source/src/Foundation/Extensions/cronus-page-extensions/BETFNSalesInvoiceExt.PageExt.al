@@ -219,6 +219,10 @@ pageextension 5407897 "BET FN Sales Invoice Ext" extends "Sales Invoice"
                 Caption = 'Get Sales Shipments';
                 ToolTip = 'Get Sales Shipments';
                 Image = GetSourceDoc;
+                Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#47492 Pending removal - Will be removed in 30.0 (Use Action GetShipmentLines on Page 47 "Sales Invoice Subform" instead. Replaced standard.)';
+                ObsoleteTag = '28.0';
 
                 trigger OnAction()
                 var
@@ -250,8 +254,14 @@ pageextension 5407897 "BET FN Sales Invoice Ext" extends "Sales Invoice"
         }
         addlast(Category_Process)
         {
+#pragma warning disable AL0432
             actionref("BET FN Get Sales Shipments_Promoted"; "BET FN Get Sales Shipments")
+#pragma warning restore AL0432
             {
+                ObsoleteState = Pending;
+                ObsoleteReason = '#47492 Pending removal - Will be removed in 30.0 (Use Function GetShipmentLines on Page 47 "Sales Invoice Subform" instead. Replaced standard.)';
+                ObsoleteTag = '28.0';
+                Visible = false;
             }
             actionref("BET FN Extended Statistics_Promoted"; "BET FN Extended Statistics")
             {
