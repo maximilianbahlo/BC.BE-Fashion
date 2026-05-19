@@ -72,6 +72,96 @@ codeunit 5594428 "Inventory Label Tok"
         EntryExitPoint0008Tok: Label '0008';
         EntryExitPoint0009Tok: Label '0009';
         EntryExitPoint0010Tok: Label '0010';
+        EntryExitPoint0011Tok: Label '0011';
+        EntryExitPoint0012Tok: Label '0012';
+        EntryExitPoint0013Tok: Label '0013';
+        EntryExitPoint0014Tok: Label '0014';
+        EntryExitPoint0015Tok: Label '0015';
+        EntryExitPoint0016Tok: Label '0016';
+        EntryExitPoint0017Tok: Label '0017';
+        EntryExitPoint0018Tok: Label '0018';
+        EntryExitPoint0019Tok: Label '0019';
+        EntryExitPoint0020Tok: Label '0020';
+        EntryExitPoint0021Tok: Label '0021';
+        EntryExitPoint0022Tok: Label '0022';
+        EntryExitPoint0023Tok: Label '0023';
+        EntryExitPoint0024Tok: Label '0024';
+        EntryExitPoint0025Tok: Label '0025';
+        EntryExitPoint0026Tok: Label '0026';
+        EntryExitPoint0027Tok: Label '0027';
+        EntryExitPoint0028Tok: Label '0028';
+        EntryExitPoint0029Tok: Label '0029';
+        EntryExitPoint0030Tok: Label '0030';
+        EntryExitPoint0031Tok: Label '0031';
+        EntryExitPoint0032Tok: Label '0032';
+        EntryExitPoint0033Tok: Label '0033';
+        EntryExitPoint0034Tok: Label '0034';
+        EntryExitPoint0035Tok: Label '0035';
+        EntryExitPoint0036Tok: Label '0036';
+        EntryExitPoint0037Tok: Label '0037';
+        EntryExitPoint0038Tok: Label '0038';
+        EntryExitPoint0039Tok: Label '0039';
+        EntryExitPoint0040Tok: Label '0040';
+        EntryExitPoint0041Tok: Label '0041';
+        EntryExitPoint0042Tok: Label '0042';
+        EntryExitPoint0043Tok: Label '0043';
+        EntryExitPoint0044Tok: Label '0044';
+        EntryExitPoint0045Tok: Label '0045';
+        EntryExitPoint0046Tok: Label '0046';
+        EntryExitPoint0047Tok: Label '0047';
+        EntryExitPoint0048Tok: Label '0048';
+        EntryExitPoint0049Tok: Label '0049';
+        EntryExitPoint0050Tok: Label '0050';
+        EntryExitPoint0051Tok: Label '0051';
+        EntryExitPoint0052Tok: Label '0052';
+        EntryExitPoint0053Tok: Label '0053';
+        EntryExitPoint0054Tok: Label '0054';
+        EntryExitPoint0055Tok: Label '0055';
+        EntryExitPoint0056Tok: Label '0056';
+        EntryExitPoint0057Tok: Label '0057';
+        EntryExitPoint0058Tok: Label '0058';
+        EntryExitPoint0059Tok: Label '0059';
+        EntryExitPoint0060Tok: Label '0060';
+        EntryExitPoint0061Tok: Label '0061';
+        EntryExitPoint0062Tok: Label '0062';
+        EntryExitPoint0063Tok: Label '0063';
+        EntryExitPoint0064Tok: Label '0064';
+        EntryExitPoint0065Tok: Label '0065';
+        EntryExitPoint0066Tok: Label '0066';
+        EntryExitPoint0067Tok: Label '0067';
+        EntryExitPoint0068Tok: Label '0068';
+        EntryExitPoint0069Tok: Label '0069';
+        EntryExitPoint0070Tok: Label '0070';
+        EntryExitPoint0071Tok: Label '0071';
+        EntryExitPoint0072Tok: Label '0072';
+        EntryExitPoint0073Tok: Label '0073';
+        EntryExitPoint0074Tok: Label '0074';
+        EntryExitPoint0075Tok: Label '0075';
+        EntryExitPoint0076Tok: Label '0076';
+        EntryExitPoint0077Tok: Label '0077';
+        EntryExitPoint0078Tok: Label '0078';
+        EntryExitPoint0079Tok: Label '0079';
+        EntryExitPoint0080Tok: Label '0080';
+        EntryExitPoint0081Tok: Label '0081';
+        EntryExitPoint0082Tok: Label '0082';
+        EntryExitPoint0083Tok: Label '0083';
+        EntryExitPoint0084Tok: Label '0084';
+        EntryExitPoint0085Tok: Label '0085';
+        EntryExitPoint0086Tok: Label '0086';
+        EntryExitPoint0087Tok: Label '0087';
+        EntryExitPoint0088Tok: Label '0088';
+        EntryExitPoint0089Tok: Label '0089';
+        EntryExitPoint0090Tok: Label '0090';
+        EntryExitPoint0091Tok: Label '0091';
+        EntryExitPoint0092Tok: Label '0092';
+        EntryExitPoint0093Tok: Label '0093';
+        EntryExitPoint0094Tok: Label '0094';
+        EntryExitPoint0095Tok: Label '0095';
+        EntryExitPoint0096Tok: Label '0096';
+        EntryExitPoint0097Tok: Label '0097';
+        EntryExitPoint0098Tok: Label '0098';
+        EntryExitPoint0099Tok: Label '0099';
+        EntryExitPoint0100Tok: Label '0100';
 
     // ========================================
     // GETTERS: VAT PRODUCT POSTING GROUPS (WG100 SERIES)
@@ -343,5 +433,455 @@ codeunit 5594428 "Inventory Label Tok"
     procedure GetEntryExitPoint0010Tok(): Code[10]
     begin
         exit(EntryExitPoint0010Tok);
+    end;
+
+    procedure GetEntryExitPoint0011Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0011Tok);
+    end;
+
+    procedure GetEntryExitPoint0012Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0012Tok);
+    end;
+
+    procedure GetEntryExitPoint0013Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0013Tok);
+    end;
+
+    procedure GetEntryExitPoint0014Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0014Tok);
+    end;
+
+    procedure GetEntryExitPoint0015Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0015Tok);
+    end;
+
+    procedure GetEntryExitPoint0016Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0016Tok);
+    end;
+
+    procedure GetEntryExitPoint0017Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0017Tok);
+    end;
+
+    procedure GetEntryExitPoint0018Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0018Tok);
+    end;
+
+    procedure GetEntryExitPoint0019Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0019Tok);
+    end;
+
+    procedure GetEntryExitPoint0020Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0020Tok);
+    end;
+
+    procedure GetEntryExitPoint0021Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0021Tok);
+    end;
+
+    procedure GetEntryExitPoint0022Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0022Tok);
+    end;
+
+    procedure GetEntryExitPoint0023Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0023Tok);
+    end;
+
+    procedure GetEntryExitPoint0024Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0024Tok);
+    end;
+
+    procedure GetEntryExitPoint0025Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0025Tok);
+    end;
+
+    procedure GetEntryExitPoint0026Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0026Tok);
+    end;
+
+    procedure GetEntryExitPoint0027Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0027Tok);
+    end;
+
+    procedure GetEntryExitPoint0028Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0028Tok);
+    end;
+
+    procedure GetEntryExitPoint0029Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0029Tok);
+    end;
+
+    procedure GetEntryExitPoint0030Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0030Tok);
+    end;
+
+    procedure GetEntryExitPoint0031Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0031Tok);
+    end;
+
+    procedure GetEntryExitPoint0032Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0032Tok);
+    end;
+
+    procedure GetEntryExitPoint0033Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0033Tok);
+    end;
+
+    procedure GetEntryExitPoint0034Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0034Tok);
+    end;
+
+    procedure GetEntryExitPoint0035Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0035Tok);
+    end;
+
+    procedure GetEntryExitPoint0036Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0036Tok);
+    end;
+
+    procedure GetEntryExitPoint0037Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0037Tok);
+    end;
+
+    procedure GetEntryExitPoint0038Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0038Tok);
+    end;
+
+    procedure GetEntryExitPoint0039Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0039Tok);
+    end;
+
+    procedure GetEntryExitPoint0040Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0040Tok);
+    end;
+
+    procedure GetEntryExitPoint0041Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0041Tok);
+    end;
+
+    procedure GetEntryExitPoint0042Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0042Tok);
+    end;
+
+    procedure GetEntryExitPoint0043Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0043Tok);
+    end;
+
+    procedure GetEntryExitPoint0044Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0044Tok);
+    end;
+
+    procedure GetEntryExitPoint0045Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0045Tok);
+    end;
+
+    procedure GetEntryExitPoint0046Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0046Tok);
+    end;
+
+    procedure GetEntryExitPoint0047Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0047Tok);
+    end;
+
+    procedure GetEntryExitPoint0048Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0048Tok);
+    end;
+
+    procedure GetEntryExitPoint0049Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0049Tok);
+    end;
+
+    procedure GetEntryExitPoint0050Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0050Tok);
+    end;
+
+    procedure GetEntryExitPoint0051Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0051Tok);
+    end;
+
+    procedure GetEntryExitPoint0052Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0052Tok);
+    end;
+
+    procedure GetEntryExitPoint0053Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0053Tok);
+    end;
+
+    procedure GetEntryExitPoint0054Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0054Tok);
+    end;
+
+    procedure GetEntryExitPoint0055Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0055Tok);
+    end;
+
+    procedure GetEntryExitPoint0056Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0056Tok);
+    end;
+
+    procedure GetEntryExitPoint0057Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0057Tok);
+    end;
+
+    procedure GetEntryExitPoint0058Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0058Tok);
+    end;
+
+    procedure GetEntryExitPoint0059Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0059Tok);
+    end;
+
+    procedure GetEntryExitPoint0060Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0060Tok);
+    end;
+
+    procedure GetEntryExitPoint0061Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0061Tok);
+    end;
+
+    procedure GetEntryExitPoint0062Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0062Tok);
+    end;
+
+    procedure GetEntryExitPoint0063Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0063Tok);
+    end;
+
+    procedure GetEntryExitPoint0064Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0064Tok);
+    end;
+
+    procedure GetEntryExitPoint0065Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0065Tok);
+    end;
+
+    procedure GetEntryExitPoint0066Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0066Tok);
+    end;
+
+    procedure GetEntryExitPoint0067Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0067Tok);
+    end;
+
+    procedure GetEntryExitPoint0068Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0068Tok);
+    end;
+
+    procedure GetEntryExitPoint0069Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0069Tok);
+    end;
+
+    procedure GetEntryExitPoint0070Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0070Tok);
+    end;
+
+    procedure GetEntryExitPoint0071Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0071Tok);
+    end;
+
+    procedure GetEntryExitPoint0072Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0072Tok);
+    end;
+
+    procedure GetEntryExitPoint0073Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0073Tok);
+    end;
+
+    procedure GetEntryExitPoint0074Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0074Tok);
+    end;
+
+    procedure GetEntryExitPoint0075Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0075Tok);
+    end;
+
+    procedure GetEntryExitPoint0076Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0076Tok);
+    end;
+
+    procedure GetEntryExitPoint0077Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0077Tok);
+    end;
+
+    procedure GetEntryExitPoint0078Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0078Tok);
+    end;
+
+    procedure GetEntryExitPoint0079Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0079Tok);
+    end;
+
+    procedure GetEntryExitPoint0080Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0080Tok);
+    end;
+
+    procedure GetEntryExitPoint0081Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0081Tok);
+    end;
+
+    procedure GetEntryExitPoint0082Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0082Tok);
+    end;
+
+    procedure GetEntryExitPoint0083Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0083Tok);
+    end;
+
+    procedure GetEntryExitPoint0084Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0084Tok);
+    end;
+
+    procedure GetEntryExitPoint0085Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0085Tok);
+    end;
+
+    procedure GetEntryExitPoint0086Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0086Tok);
+    end;
+
+    procedure GetEntryExitPoint0087Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0087Tok);
+    end;
+
+    procedure GetEntryExitPoint0088Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0088Tok);
+    end;
+
+    procedure GetEntryExitPoint0089Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0089Tok);
+    end;
+
+    procedure GetEntryExitPoint0090Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0090Tok);
+    end;
+
+    procedure GetEntryExitPoint0091Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0091Tok);
+    end;
+
+    procedure GetEntryExitPoint0092Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0092Tok);
+    end;
+
+    procedure GetEntryExitPoint0093Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0093Tok);
+    end;
+
+    procedure GetEntryExitPoint0094Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0094Tok);
+    end;
+
+    procedure GetEntryExitPoint0095Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0095Tok);
+    end;
+
+    procedure GetEntryExitPoint0096Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0096Tok);
+    end;
+
+    procedure GetEntryExitPoint0097Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0097Tok);
+    end;
+
+    procedure GetEntryExitPoint0098Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0098Tok);
+    end;
+
+    procedure GetEntryExitPoint0099Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0099Tok);
+    end;
+
+    procedure GetEntryExitPoint0100Tok(): Code[10]
+    begin
+        exit(EntryExitPoint0100Tok);
     end;
 }

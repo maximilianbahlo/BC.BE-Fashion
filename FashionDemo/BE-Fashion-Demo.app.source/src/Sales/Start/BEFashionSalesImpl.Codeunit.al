@@ -31,11 +31,13 @@ codeunit 5240955 "BE-Fashion Sales Impl" implements "Contoso Demo Data Module"
     var
         SalesNoSeriesSetup: Codeunit "Sales No. Series Setup";
         CreateBatchSetup: Codeunit "Create Pick Prop Batch Setup";
+        CreateContainerTypes: Codeunit "Create Container Types";
         DemoToolHelper: Codeunit "Demo Tool Helper";
     begin
         DemoToolHelper.ValidateGlobalLanguage();
         SalesNoSeriesSetup.Run();
         CreateBatchSetup.Run();
+        CreateContainerTypes.Run();
     end;
 
     procedure CreateMasterData()
@@ -60,9 +62,13 @@ codeunit 5240955 "BE-Fashion Sales Impl" implements "Contoso Demo Data Module"
     var
         CreateSalesOrdShip: Codeunit "Create Sales Ord & Ship";
         CreatePickPropOrders: Codeunit "Create Pick Prop Sales Orders";
+        CreatePurchaseOrders: Codeunit "Create Purchase Orders";
+        CreateWhseReceipts: Codeunit "Create Whse Receipts";
     begin
         CreateSalesOrdShip.Run();
         CreatePickPropOrders.Run();
+        CreatePurchaseOrders.Run();
+        CreateWhseReceipts.Run();
     end;
 
     procedure CreateHistoricalData()

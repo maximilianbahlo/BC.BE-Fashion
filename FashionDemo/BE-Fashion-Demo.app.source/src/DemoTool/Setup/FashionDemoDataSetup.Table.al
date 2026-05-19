@@ -19,6 +19,7 @@ table 5594404 "Fashion Demo Data Setup"
         {
             Caption = 'Data Creation Type';
             ToolTip = 'Specifies the type of data creation.';
+            InitValue = Minimal;
         }
         field(3; "Country/Region Code"; Code[10])
         {

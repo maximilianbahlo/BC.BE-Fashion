@@ -16,14 +16,15 @@ codeunit 5594427 "Create Transport Mthds"
     var
         DemoToolHelper: Codeunit "Demo Tool Helper";
     begin
-        if DemoToolHelper.IsDataCreationTypeMinimal() then
-            exit;
-
         CreateSeaTransportMethod();
-        CreateRailTransportMethod();
         CreateTruckTransportMethod();
         CreateAirTransportMethod();
         CreateSeaAirTransportMethod();
+
+        if DemoToolHelper.IsDataCreationTypeMinimal() then
+            exit;
+
+        CreateRailTransportMethod();
         CreatePostalTransportMethod();
         CreateOtherTransportMethod();
     end;

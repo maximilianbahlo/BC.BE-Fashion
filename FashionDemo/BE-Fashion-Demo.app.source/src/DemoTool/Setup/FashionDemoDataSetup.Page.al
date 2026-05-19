@@ -7,7 +7,6 @@ page 5594404 "Fashion Demo Data Setup"
 {
     PageType = Card;
     SourceTable = "Fashion Demo Data Setup";
-    UsageCategory = None;
     ApplicationArea = All;
     Extensible = true;
     InherentPermissions = X;

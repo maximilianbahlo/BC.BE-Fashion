@@ -37,6 +37,99 @@ codeunit 5240968 "All Address Labels"
         ShanghaiLbl: Label 'Shanghai';
         StuttgartLbl: Label 'Stuttgart';
         ViennaLbl: Label 'Vienna';
+
+        // === Entry/Exit Point Cities ===
+        AbuDhabiLbl: Label 'Abu Dhabi';
+        AlexandriaLbl: Label 'Alexandria';
+        AlgecirasLbl: Label 'Algeciras';
+        AntwerpLbl: Label 'Antwerp';
+        AqabaLbl: Label 'Aqaba';
+        AucklandLbl: Label 'Auckland';
+        BahrainLbl: Label 'Bahrain';
+        BalboaLbl: Label 'Balboa';
+        BangkokLbl: Label 'Bangkok';
+        BarcelonaLbl: Label 'Barcelona';
+        BeirutLbl: Label 'Beirut';
+        BremerhavenLbl: Label 'Bremerhaven';
+        BrisbaneLbl: Label 'Brisbane';
+        BuenosAiresLbl: Label 'Buenos Aires';
+        BusanLbl: Label 'Busan';
+        CallaoLbl: Label 'Callao';
+        CapeTownLbl: Label 'Cape Town';
+        CartagenaLbl: Label 'Cartagena';
+        CasablancaLbl: Label 'Casablanca';
+        CharlestonLbl: Label 'Charleston';
+        ColomboLbl: Label 'Colombo';
+        CopenhagenLbl: Label 'Copenhagen';
+        DarEsSalaamLbl: Label 'Dar es Salaam';
+        DhakaLbl: Label 'Dhaka';
+        DjiboutiLbl: Label 'Djibouti';
+        DohaLbl: Label 'Doha';
+        DurbanLbl: Label 'Durban';
+        FelixstoweLbl: Label 'Felixstowe';
+        FremantleLbl: Label 'Fremantle';
+        GdanskLbl: Label 'Gdansk';
+        GenoaLbl: Label 'Genoa';
+        GioiaTauroLbl: Label 'Gioia Tauro';
+        GothenburgLbl: Label 'Gothenburg';
+        GuangzhouLbl: Label 'Guangzhou';
+        GuayaquilLbl: Label 'Guayaquil';
+        HaifaLbl: Label 'Haifa';
+        HaiPhongLbl: Label 'Hai Phong';
+        HelsinkiLbl: Label 'Helsinki';
+        HoChiMinhCityLbl: Label 'Ho Chi Minh City';
+        HoustonLbl: Label 'Houston';
+        JakartaLbl: Label 'Jakarta';
+        JeddahLbl: Label 'Jeddah';
+        KaohsiungLbl: Label 'Kaohsiung';
+        KarachiLbl: Label 'Karachi';
+        KeelungLbl: Label 'Keelung';
+        KingstonLbl: Label 'Kingston';
+        KolkataLbl: Label 'Kolkata';
+        KuwaitCityLbl: Label 'Kuwait City';
+        LaemChabangLbl: Label 'Laem Chabang';
+        LagosLbl: Label 'Lagos';
+        LeHavreLbl: Label 'Le Havre';
+        LisbonLbl: Label 'Lisbon';
+        LongBeachLbl: Label 'Long Beach';
+        LosAngelesLbl: Label 'Los Angeles';
+        ManilaLbl: Label 'Manila';
+        ManzanilloMXLbl: Label 'Manzanillo MX';
+        MarseilleLbl: Label 'Marseille';
+        MelbourneLbl: Label 'Melbourne';
+        MersinLbl: Label 'Mersin';
+        MiamiLbl: Label 'Miami';
+        MombasaLbl: Label 'Mombasa';
+        MontrealLbl: Label 'Montreal';
+        MumbaiLbl: Label 'Mumbai';
+        MuscatLbl: Label 'Muscat';
+        NaplesLbl: Label 'Naples';
+        NewYorkLbl: Label 'New York';
+        OsloLbl: Label 'Oslo';
+        PiraeusLbl: Label 'Piraeus';
+        PortKlangLbl: Label 'Port Klang';
+        PortSaidLbl: Label 'Port Said';
+        QingdaoLbl: Label 'Qingdao';
+        RigaLbl: Label 'Riga';
+        SanJuanLbl: Label 'San Juan';
+        SantosLbl: Label 'Santos';
+        SavannahLbl: Label 'Savannah';
+        SeattleLbl: Label 'Seattle';
+        ShenzhenLbl: Label 'Shenzhen';
+        SingaporeLbl: Label 'Singapore';
+        StPetersburgLbl: Label 'St. Petersburg';
+        SydneyLbl: Label 'Sydney';
+        TangerMedLbl: Label 'Tanger Med';
+        TanjungPelepasLbl: Label 'Tanjung Pelepas';
+        TaurangaLbl: Label 'Tauranga';
+        TianjinLbl: Label 'Tianjin';
+        TokyoLbl: Label 'Tokyo';
+        ValenciaLbl: Label 'Valencia';
+        ValparaisoLbl: Label 'Valparaiso';
+        VancouverLbl: Label 'Vancouver';
+        XiamenLbl: Label 'Xiamen';
+        YokohamaLbl: Label 'Yokohama';
+
         // === Post Codes ===
         PostCode00000Tok: Label '00000', Locked = true;
         PostCode01067Tok: Label '01067', Locked = true;
@@ -690,6 +783,458 @@ codeunit 5240968 "All Address Labels"
     procedure GetViennaLbl(): Text[30]
     begin
         exit(ViennaLbl);
+    end;
+
+    // === Entry/Exit Point City Getters ===
+
+    procedure GetAbuDhabiLbl(): Text[100]
+    begin
+        exit(AbuDhabiLbl);
+    end;
+
+    procedure GetAlexandriaLbl(): Text[100]
+    begin
+        exit(AlexandriaLbl);
+    end;
+
+    procedure GetAlgecirasLbl(): Text[100]
+    begin
+        exit(AlgecirasLbl);
+    end;
+
+    procedure GetAntwerpLbl(): Text[100]
+    begin
+        exit(AntwerpLbl);
+    end;
+
+    procedure GetAqabaLbl(): Text[100]
+    begin
+        exit(AqabaLbl);
+    end;
+
+    procedure GetAucklandLbl(): Text[100]
+    begin
+        exit(AucklandLbl);
+    end;
+
+    procedure GetBahrainLbl(): Text[100]
+    begin
+        exit(BahrainLbl);
+    end;
+
+    procedure GetBalboaLbl(): Text[100]
+    begin
+        exit(BalboaLbl);
+    end;
+
+    procedure GetBangkokLbl(): Text[100]
+    begin
+        exit(BangkokLbl);
+    end;
+
+    procedure GetBarcelonaLbl(): Text[100]
+    begin
+        exit(BarcelonaLbl);
+    end;
+
+    procedure GetBeirutLbl(): Text[100]
+    begin
+        exit(BeirutLbl);
+    end;
+
+    procedure GetBremerhavenLbl(): Text[100]
+    begin
+        exit(BremerhavenLbl);
+    end;
+
+    procedure GetBrisbaneLbl(): Text[100]
+    begin
+        exit(BrisbaneLbl);
+    end;
+
+    procedure GetBuenosAiresLbl(): Text[100]
+    begin
+        exit(BuenosAiresLbl);
+    end;
+
+    procedure GetBusanLbl(): Text[100]
+    begin
+        exit(BusanLbl);
+    end;
+
+    procedure GetCallaoLbl(): Text[100]
+    begin
+        exit(CallaoLbl);
+    end;
+
+    procedure GetCapeTownLbl(): Text[100]
+    begin
+        exit(CapeTownLbl);
+    end;
+
+    procedure GetCartagenaLbl(): Text[100]
+    begin
+        exit(CartagenaLbl);
+    end;
+
+    procedure GetCasablancaLbl(): Text[100]
+    begin
+        exit(CasablancaLbl);
+    end;
+
+    procedure GetCharlestonLbl(): Text[100]
+    begin
+        exit(CharlestonLbl);
+    end;
+
+    procedure GetColomboLbl(): Text[100]
+    begin
+        exit(ColomboLbl);
+    end;
+
+    procedure GetCopenhagenLbl(): Text[100]
+    begin
+        exit(CopenhagenLbl);
+    end;
+
+    procedure GetDarEsSalaamLbl(): Text[100]
+    begin
+        exit(DarEsSalaamLbl);
+    end;
+
+    procedure GetDhakaLbl(): Text[100]
+    begin
+        exit(DhakaLbl);
+    end;
+
+    procedure GetDjiboutiLbl(): Text[100]
+    begin
+        exit(DjiboutiLbl);
+    end;
+
+    procedure GetDohaLbl(): Text[100]
+    begin
+        exit(DohaLbl);
+    end;
+
+    procedure GetDurbanLbl(): Text[100]
+    begin
+        exit(DurbanLbl);
+    end;
+
+    procedure GetFelixstoweLbl(): Text[100]
+    begin
+        exit(FelixstoweLbl);
+    end;
+
+    procedure GetFremantleLbl(): Text[100]
+    begin
+        exit(FremantleLbl);
+    end;
+
+    procedure GetGdanskLbl(): Text[100]
+    begin
+        exit(GdanskLbl);
+    end;
+
+    procedure GetGenoaLbl(): Text[100]
+    begin
+        exit(GenoaLbl);
+    end;
+
+    procedure GetGioiaTauroLbl(): Text[100]
+    begin
+        exit(GioiaTauroLbl);
+    end;
+
+    procedure GetGothenburgLbl(): Text[100]
+    begin
+        exit(GothenburgLbl);
+    end;
+
+    procedure GetGuangzhouLbl(): Text[100]
+    begin
+        exit(GuangzhouLbl);
+    end;
+
+    procedure GetGuayaquilLbl(): Text[100]
+    begin
+        exit(GuayaquilLbl);
+    end;
+
+    procedure GetHaifaLbl(): Text[100]
+    begin
+        exit(HaifaLbl);
+    end;
+
+    procedure GetHaiPhongLbl(): Text[100]
+    begin
+        exit(HaiPhongLbl);
+    end;
+
+    procedure GetHelsinkiLbl(): Text[100]
+    begin
+        exit(HelsinkiLbl);
+    end;
+
+    procedure GetHoChiMinhCityLbl(): Text[100]
+    begin
+        exit(HoChiMinhCityLbl);
+    end;
+
+    procedure GetHoustonLbl(): Text[100]
+    begin
+        exit(HoustonLbl);
+    end;
+
+    procedure GetJakartaLbl(): Text[100]
+    begin
+        exit(JakartaLbl);
+    end;
+
+    procedure GetJeddahLbl(): Text[100]
+    begin
+        exit(JeddahLbl);
+    end;
+
+    procedure GetKaohsiungLbl(): Text[100]
+    begin
+        exit(KaohsiungLbl);
+    end;
+
+    procedure GetKarachiLbl(): Text[100]
+    begin
+        exit(KarachiLbl);
+    end;
+
+    procedure GetKeelungLbl(): Text[100]
+    begin
+        exit(KeelungLbl);
+    end;
+
+    procedure GetKingstonLbl(): Text[100]
+    begin
+        exit(KingstonLbl);
+    end;
+
+    procedure GetKolkataLbl(): Text[100]
+    begin
+        exit(KolkataLbl);
+    end;
+
+    procedure GetKuwaitCityLbl(): Text[100]
+    begin
+        exit(KuwaitCityLbl);
+    end;
+
+    procedure GetLaemChabangLbl(): Text[100]
+    begin
+        exit(LaemChabangLbl);
+    end;
+
+    procedure GetLagosLbl(): Text[100]
+    begin
+        exit(LagosLbl);
+    end;
+
+    procedure GetLeHavreLbl(): Text[100]
+    begin
+        exit(LeHavreLbl);
+    end;
+
+    procedure GetLisbonLbl(): Text[100]
+    begin
+        exit(LisbonLbl);
+    end;
+
+    procedure GetLongBeachLbl(): Text[100]
+    begin
+        exit(LongBeachLbl);
+    end;
+
+    procedure GetLosAngelesLbl(): Text[100]
+    begin
+        exit(LosAngelesLbl);
+    end;
+
+    procedure GetManilaLbl(): Text[100]
+    begin
+        exit(ManilaLbl);
+    end;
+
+    procedure GetManzanilloMXLbl(): Text[100]
+    begin
+        exit(ManzanilloMXLbl);
+    end;
+
+    procedure GetMarseilleLbl(): Text[100]
+    begin
+        exit(MarseilleLbl);
+    end;
+
+    procedure GetMelbourneLbl(): Text[100]
+    begin
+        exit(MelbourneLbl);
+    end;
+
+    procedure GetMersinLbl(): Text[100]
+    begin
+        exit(MersinLbl);
+    end;
+
+    procedure GetMiamiLbl(): Text[100]
+    begin
+        exit(MiamiLbl);
+    end;
+
+    procedure GetMombasaLbl(): Text[100]
+    begin
+        exit(MombasaLbl);
+    end;
+
+    procedure GetMontrealLbl(): Text[100]
+    begin
+        exit(MontrealLbl);
+    end;
+
+    procedure GetMumbaiLbl(): Text[100]
+    begin
+        exit(MumbaiLbl);
+    end;
+
+    procedure GetMuscatLbl(): Text[100]
+    begin
+        exit(MuscatLbl);
+    end;
+
+    procedure GetNaplesLbl(): Text[100]
+    begin
+        exit(NaplesLbl);
+    end;
+
+    procedure GetNewYorkLbl(): Text[100]
+    begin
+        exit(NewYorkLbl);
+    end;
+
+    procedure GetOsloLbl(): Text[100]
+    begin
+        exit(OsloLbl);
+    end;
+
+    procedure GetPiraeusLbl(): Text[100]
+    begin
+        exit(PiraeusLbl);
+    end;
+
+    procedure GetPortKlangLbl(): Text[100]
+    begin
+        exit(PortKlangLbl);
+    end;
+
+    procedure GetPortSaidLbl(): Text[100]
+    begin
+        exit(PortSaidLbl);
+    end;
+
+    procedure GetQingdaoLbl(): Text[100]
+    begin
+        exit(QingdaoLbl);
+    end;
+
+    procedure GetRigaLbl(): Text[100]
+    begin
+        exit(RigaLbl);
+    end;
+
+    procedure GetSanJuanLbl(): Text[100]
+    begin
+        exit(SanJuanLbl);
+    end;
+
+    procedure GetSantosLbl(): Text[100]
+    begin
+        exit(SantosLbl);
+    end;
+
+    procedure GetSavannahLbl(): Text[100]
+    begin
+        exit(SavannahLbl);
+    end;
+
+    procedure GetSeattleLbl(): Text[100]
+    begin
+        exit(SeattleLbl);
+    end;
+
+    procedure GetShenzhenLbl(): Text[100]
+    begin
+        exit(ShenzhenLbl);
+    end;
+
+    procedure GetSingaporeLbl(): Text[100]
+    begin
+        exit(SingaporeLbl);
+    end;
+
+    procedure GetStPetersburgLbl(): Text[100]
+    begin
+        exit(StPetersburgLbl);
+    end;
+
+    procedure GetSydneyLbl(): Text[100]
+    begin
+        exit(SydneyLbl);
+    end;
+
+    procedure GetTangerMedLbl(): Text[100]
+    begin
+        exit(TangerMedLbl);
+    end;
+
+    procedure GetTanjungPelepasLbl(): Text[100]
+    begin
+        exit(TanjungPelepasLbl);
+    end;
+
+    procedure GetTaurangaLbl(): Text[100]
+    begin
+        exit(TaurangaLbl);
+    end;
+
+    procedure GetTianjinLbl(): Text[100]
+    begin
+        exit(TianjinLbl);
+    end;
+
+    procedure GetTokyoLbl(): Text[100]
+    begin
+        exit(TokyoLbl);
+    end;
+
+    procedure GetValenciaLbl(): Text[100]
+    begin
+        exit(ValenciaLbl);
+    end;
+
+    procedure GetValparaisoLbl(): Text[100]
+    begin
+        exit(ValparaisoLbl);
+    end;
+
+    procedure GetVancouverLbl(): Text[100]
+    begin
+        exit(VancouverLbl);
+    end;
+
+    procedure GetXiamenLbl(): Text[100]
+    begin
+        exit(XiamenLbl);
+    end;
+
+    procedure GetYokohamaLbl(): Text[100]
+    begin
+        exit(YokohamaLbl);
     end;
 
 

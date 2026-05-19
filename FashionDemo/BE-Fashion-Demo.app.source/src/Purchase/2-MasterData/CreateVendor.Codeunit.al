@@ -733,14 +733,14 @@ codeunit 5594486 "Create Vendor"
     procedure CreateVendorGlamourTextileLtd(): Code[20]
     begin
         Clear(VendorGlobal);
-        InsertData(VendorGlobal, VendorNoLabels.GetVendorNo70311Tok(), VendorNameLabels.GetGlamourTextileLtdLbl(), AddressLabels.GetAddressNingboRoad231cTok(), '', AddressLabels.GetCityZhuhaiLbl(), '', '', '', CountryRegionModule.CreateChina(), '', '', '', '', '', '', '', '', '', '', '');
+        InsertData(VendorGlobal, VendorNoLabels.GetVendorNo70311Tok(), VendorNameLabels.GetGlamourTextileLtdLbl(), AddressLabels.GetAddressNingboRoad231cTok(), '', AddressLabels.GetCityZhuhaiLbl(), '', '', '', CountryRegionModule.CreateChina(), '', '', '', '', '', '', '', '', InventoryLabelMgmt.GetPostingGroupAUSLANDLbl(), InventoryLabelMgmt.GetPostingGroupEXPORTLbl(), '');
         exit(VendorGlobal."No.");
     end;
 
     procedure CreateVendorGlobalInternationalLtd(): Code[20]
     begin
         Clear(VendorGlobal);
-        InsertData(VendorGlobal, VendorNoLabels.GetVendorNo70312Tok(), VendorNameLabels.GetGlobalInternationalLtdLbl(), AddressLabels.GetAddressHouse36Road18Sector7Tok(), AddressLabels.GetPostCode1230Tok(), AddressLabels.GetCityDhakaLbl(), '', '', '', CountryRegionModule.CreateBangladesh(), '', '', '', '', '', '', '', '', '', '', '');
+        InsertData(VendorGlobal, VendorNoLabels.GetVendorNo70312Tok(), VendorNameLabels.GetGlobalInternationalLtdLbl(), AddressLabels.GetAddressHouse36Road18Sector7Tok(), AddressLabels.GetPostCode1230Tok(), AddressLabels.GetCityDhakaLbl(), '', '', '', CountryRegionModule.CreateBangladesh(), '', '', '', '', '', '', '', '', InventoryLabelMgmt.GetPostingGroupAUSLANDLbl(), InventoryLabelMgmt.GetPostingGroupEXPORTLbl(), '');
         exit(VendorGlobal."No.");
     end;
 

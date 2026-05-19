@@ -28,6 +28,7 @@ pageextension 5240882 "Company Creat Wiz" extends "Company Creation Wizard"
                     {
                         ApplicationArea = All;
                         Caption = 'Change Default Table Values';
+                        ToolTip = 'Specifies whether the Demo Tool changes default values for certain setup tables. This is intended for demo purposes only, not for production environments.';
 
                         trigger OnValidate()
                         var
@@ -49,8 +50,14 @@ pageextension 5240882 "Company Creat Wiz" extends "Company Creation Wizard"
             trigger OnBeforeAction()
             var
                 ConfirmManagement: Codeunit "Confirm Management";
-                ConfirmDefaultValuesQst: Label 'Warning: You are about to change default values in setup tables. This is intended for demo purposes only, not for production environments. Do you want to continue?';
+                ConfirmDefaultValuesQst: Label 'Warning: You are about to change default values in setup tables. This is intended for demo purposes only, not for production environments. If you do not want the default values on the tables, you must uninstall the Demo App. Do you want to continue?';
+                DataCreationTypeRequiredErr: Label 'You must select a Fashion Data Creation Type before continuing.';
             begin
+                if FashionDemoDataSetup."Data Creation Type" = FashionDemoDataSetup."Data Creation Type"::" " then
+                    Error(DataCreationTypeRequiredErr);
+
+                FashionDemoDataSetup.Modify(true);
+
                 if FashionDemoDataSetup."Change Default Values" then
                     if not ConfirmManagement.GetResponseOrDefault(ConfirmDefaultValuesQst, false) then
                         Error('');

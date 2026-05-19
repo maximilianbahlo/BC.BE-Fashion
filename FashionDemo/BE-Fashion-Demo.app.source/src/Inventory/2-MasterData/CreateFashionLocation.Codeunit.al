@@ -244,7 +244,7 @@ codeunit 5594425 "Create Fashion Location"
     begin
         UpdateFashionLocationSetup();
         if not LocationGlobal.Get(LabelMgmt.GetLoc102Tok()) then begin
-            CreateLocation(LocationGlobal, LabelMgmt.GetLoc102Tok(), AddressLabels.GetViennaLbl(), false, false, false, false, false);
+            CreateLocation(LocationGlobal, LabelMgmt.GetLoc102Tok(), AddressLabels.GetViennaLbl(), false, false, false, true, false);
             CreateLocationInfo(LocationGlobal, '', AddressLabels.GetPostCode1100Tok(), AddressLabels.GetViennaLbl(), CountryRegionModule.CreateAustria(), '', '', '');
             CreateLocationFashionInfo(LocationGlobal, LocationGlobal."BET FN Type"::Retail, true, false, true, true, PricingLabels.GetRetailATTok());
             LocationGlobal.Modify();
@@ -257,7 +257,7 @@ codeunit 5594425 "Create Fashion Location"
     begin
         UpdateFashionLocationSetup();
         if not LocationGlobal.Get(LabelMgmt.GetLoc103Tok()) then begin
-            CreateLocation(LocationGlobal, LabelMgmt.GetLoc103Tok(), AddressLabels.GetMunichLbl(), false, true, false, false, false);
+            CreateLocation(LocationGlobal, LabelMgmt.GetLoc103Tok(), AddressLabels.GetMunichLbl(), false, true, false, true, false);
             CreateLocationInfo(LocationGlobal, '', AddressLabels.GetPostCode80997Tok(), AddressLabels.GetMunichLbl(), CountryRegionModule.CreateGermany(), '', '', '');
             CreateLocationFashionInfo(LocationGlobal, LocationGlobal."BET FN Type"::Retail, true, false, true, true, PricingLabels.GetOutletDETok());
             LocationGlobal.Modify();
@@ -283,8 +283,9 @@ codeunit 5594425 "Create Fashion Location"
     begin
         UpdateFashionLocationSetup();
         if not LocationGlobal.Get(LabelMgmt.GetLoc105Tok()) then begin
-            CreateLocation(LocationGlobal, LabelMgmt.GetLoc105Tok(), AddressLabels.GetHeidelbergLbl(), false, false, false, false, false);
+            CreateLocation(LocationGlobal, LabelMgmt.GetLoc105Tok(), AddressLabels.GetHeidelbergLbl(), false, false, false, true, false);
             CreateLocationInfo(LocationGlobal, '', '', AddressLabels.GetHeidelbergLbl(), CountryRegionModule.CreateGermany(), '', '', '');
+            CreateLocationFashionInfo(LocationGlobal, LocationGlobal."BET FN Type"::Retail, true, false, true, false, '');
             LocationGlobal.Modify();
         end;
         exit(LocationGlobal.Code);
@@ -294,8 +295,9 @@ codeunit 5594425 "Create Fashion Location"
     begin
         UpdateFashionLocationSetup();
         if not LocationGlobal.Get(LabelMgmt.GetLoc106Tok()) then begin
-            CreateLocation(LocationGlobal, LabelMgmt.GetLoc106Tok(), AddressLabels.GetMunsterLbl(), false, false, false, false, false);
+            CreateLocation(LocationGlobal, LabelMgmt.GetLoc106Tok(), AddressLabels.GetMunsterLbl(), false, false, false, true, false);
             CreateLocationInfo(LocationGlobal, AddressLabels.GetPrinzipalmarktTok(), AddressLabels.GetPostCode48143Tok(), AddressLabels.GetMunsterLbl(), CountryRegionModule.CreateGermany(), '', '', '');
+            CreateLocationFashionInfo(LocationGlobal, LocationGlobal."BET FN Type"::Retail, true, false, true, false, '');
             LocationGlobal.Modify();
         end;
         exit(LocationGlobal.Code);
@@ -305,8 +307,9 @@ codeunit 5594425 "Create Fashion Location"
     begin
         UpdateFashionLocationSetup();
         if not LocationGlobal.Get(LabelMgmt.GetLoc107Tok()) then begin
-            CreateLocation(LocationGlobal, LabelMgmt.GetLoc107Tok(), AddressLabels.GetOldenburgLbl(), false, false, false, false, false);
+            CreateLocation(LocationGlobal, LabelMgmt.GetLoc107Tok(), AddressLabels.GetOldenburgLbl(), false, false, false, true, false);
             CreateLocationInfo(LocationGlobal, '', '', AddressLabels.GetOldenburgLbl(), CountryRegionModule.CreateGermany(), '', '', '');
+            CreateLocationFashionInfo(LocationGlobal, LocationGlobal."BET FN Type"::Retail, true, false, true, false, '');
             LocationGlobal.Modify();
         end;
         exit(LocationGlobal.Code);
@@ -316,8 +319,9 @@ codeunit 5594425 "Create Fashion Location"
     begin
         UpdateFashionLocationSetup();
         if not LocationGlobal.Get(LabelMgmt.GetLoc108Tok()) then begin
-            CreateLocation(LocationGlobal, LabelMgmt.GetLoc108Tok(), AddressLabels.GetKolnLbl(), false, false, false, false, false);
+            CreateLocation(LocationGlobal, LabelMgmt.GetLoc108Tok(), AddressLabels.GetKolnLbl(), false, false, false, true, false);
             CreateLocationInfo(LocationGlobal, '', '', AddressLabels.GetKolnLbl(), CountryRegionModule.CreateGermany(), '', '', '');
+            CreateLocationFashionInfo(LocationGlobal, LocationGlobal."BET FN Type"::Retail, true, false, true, false, '');
             LocationGlobal.Modify();
         end;
         exit(LocationGlobal.Code);
@@ -327,8 +331,9 @@ codeunit 5594425 "Create Fashion Location"
     begin
         UpdateFashionLocationSetup();
         if not LocationGlobal.Get(LabelMgmt.GetLoc109Tok()) then begin
-            CreateLocation(LocationGlobal, LabelMgmt.GetLoc109Tok(), AddressLabels.GetDarmstadtLbl(), false, false, false, false, false);
+            CreateLocation(LocationGlobal, LabelMgmt.GetLoc109Tok(), AddressLabels.GetDarmstadtLbl(), false, false, false, true, false);
             CreateLocationInfo(LocationGlobal, '', '', AddressLabels.GetDarmstadtLbl(), CountryRegionModule.CreateGermany(), '', '', '');
+            CreateLocationFashionInfo(LocationGlobal, LocationGlobal."BET FN Type"::Retail, true, false, true, false, '');
             LocationGlobal.Modify();
         end;
         exit(LocationGlobal.Code);
@@ -338,8 +343,9 @@ codeunit 5594425 "Create Fashion Location"
     begin
         UpdateFashionLocationSetup();
         if not LocationGlobal.Get(LabelMgmt.GetLoc110Tok()) then begin
-            CreateLocation(LocationGlobal, LabelMgmt.GetLoc110Tok(), AddressLabels.GetHalleSaaleLbl(), false, false, false, false, false);
+            CreateLocation(LocationGlobal, LabelMgmt.GetLoc110Tok(), AddressLabels.GetHalleSaaleLbl(), false, false, false, true, false);
             CreateLocationInfo(LocationGlobal, AddressLabels.GetMarktplatzTok(), AddressLabels.GetPostCode06108Tok(), AddressLabels.GetHalleSaaleLbl(), CountryRegionModule.CreateGermany(), '', '', '');
+            CreateLocationFashionInfo(LocationGlobal, LocationGlobal."BET FN Type"::Retail, true, false, true, true, '');
             LocationGlobal.Modify();
             CreateTransitLocations(LocationGlobal);
         end;
@@ -350,8 +356,9 @@ codeunit 5594425 "Create Fashion Location"
     begin
         UpdateFashionLocationSetup();
         if not LocationGlobal.Get(LabelMgmt.GetLoc111Tok()) then begin
-            CreateLocation(LocationGlobal, LabelMgmt.GetLoc111Tok(), AddressLabels.GetBerlinLbl(), false, false, false, false, false);
+            CreateLocation(LocationGlobal, LabelMgmt.GetLoc111Tok(), AddressLabels.GetBerlinLbl(), false, false, false, true, false);
             CreateLocationInfo(LocationGlobal, AddressLabels.GetKoppenstrasseTok(), AddressLabels.GetPostCode10243Tok(), AddressLabels.GetBerlinLbl(), CountryRegionModule.CreateGermany(), '', '', '');
+            CreateLocationFashionInfo(LocationGlobal, LocationGlobal."BET FN Type"::Retail, true, false, true, false, '');
             LocationGlobal.Modify();
         end;
         exit(LocationGlobal.Code);
@@ -363,6 +370,7 @@ codeunit 5594425 "Create Fashion Location"
         if not LocationGlobal.Get(LabelMgmt.GetLoc112Tok()) then begin
             CreateLocation(LocationGlobal, LabelMgmt.GetLoc112Tok(), AddressLabels.GetDresdenLbl(), false, false, false, true, true);
             CreateLocationInfo(LocationGlobal, AddressLabels.GetNeumarktTok(), AddressLabels.GetPostCode01067Tok(), AddressLabels.GetDresdenLbl(), CountryRegionModule.CreateGermany(), '', '', '');
+            CreateLocationFashionInfo(LocationGlobal, LocationGlobal."BET FN Type"::Retail, true, false, true, false, '');
             LocationGlobal.Modify();
         end;
         exit(LocationGlobal.Code);

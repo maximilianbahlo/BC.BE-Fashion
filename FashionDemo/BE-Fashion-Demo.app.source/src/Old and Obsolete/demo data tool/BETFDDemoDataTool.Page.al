@@ -11,7 +11,7 @@ page 5594430 "BET FD Demo Data Tool"
     ObsoleteTag = '27.0';
 
     Caption = 'Fashion Demonstration Data Tool';
-    UsageCategory = Administration;
+    UsageCategory = None;
     ApplicationArea = All;
     DeleteAllowed = false;
     InsertAllowed = false;
