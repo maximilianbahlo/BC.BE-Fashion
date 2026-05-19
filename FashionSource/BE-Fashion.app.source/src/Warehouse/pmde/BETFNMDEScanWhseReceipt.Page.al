@@ -93,7 +93,7 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
             }
             field(LastScanEan; TempMDEProcess_GTT."Last Scan Text")
             {
-                Caption = 'Last Scan (EAN | Quantity)';
+                Caption = 'Last Scan (GTIN | Quantity)';
                 Editable = false;
             }
             field(LastScanItem; TempMDEProcess_GTT."Last Scan Text 2")
