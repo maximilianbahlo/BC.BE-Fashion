@@ -6,6 +6,9 @@ query 5079220 "BET FN Purchase Component Sum"
     Permissions =
         tabledata "BET FN Purchase Component Line" = r,
         tabledata Item = r;
+    ObsoleteState = Pending;
+    ObsoleteReason = '#48640 Pending removal - Use query 5079223 "BET FN Purch Component Sum" (will be removed in 30.0)';
+    ObsoleteTag = '28.0';
 
     elements
     {

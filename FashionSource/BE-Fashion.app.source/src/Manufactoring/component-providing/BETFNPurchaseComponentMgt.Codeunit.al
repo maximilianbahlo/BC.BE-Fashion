@@ -826,7 +826,7 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
 
     internal procedure CreateTempComponentSummary(var TempBETFNPurchaseComponentLine: Record "BET FN Purchase Component Line" temporary; PurchaseHeader: Record "Purchase Header")
     var
-        BETFNPurchaseComponentSum: Query "BET FN Purchase Component Sum";
+        BETFNPurchComponentSum: Query "BET FN Purch Component Sum";
         IsHandled: Boolean;
         LineNo: Integer;
     begin
@@ -835,38 +835,36 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
         if IsHandled then
             exit;
 
-        Clear(BETFNPurchaseComponentSum);
-        BETFNPurchaseComponentSum.SetRange(DocumentTypeFilter, PurchaseHeader."Document Type");
-        BETFNPurchaseComponentSum.SetRange(DocumentNoFilter, PurchaseHeader."No.");
-        BETFNPurchaseComponentSum.SetRange(IngredientFilter, true);
+        Clear(BETFNPurchComponentSum);
+        BETFNPurchComponentSum.SetRange(DocumentTypeFilter, PurchaseHeader."Document Type");
+        BETFNPurchComponentSum.SetRange(DocumentNoFilter, PurchaseHeader."No.");
+        BETFNPurchComponentSum.SetRange(IngredientFilter, true);
 
-        BETFNPurchaseComponentSum.Open();
+        BETFNPurchComponentSum.Open();
         LineNo := 0;
-        while BETFNPurchaseComponentSum.Read() do begin
+        while BETFNPurchComponentSum.Read() do begin
             LineNo += 1;
             TempBETFNPurchaseComponentLine.Init();
             TempBETFNPurchaseComponentLine."Document Type" := PurchaseHeader."Document Type";
             TempBETFNPurchaseComponentLine."Document No." := PurchaseHeader."No.";
             TempBETFNPurchaseComponentLine."Document Line No." := 1;
             TempBETFNPurchaseComponentLine."Line No." := LineNo;
-            TempBETFNPurchaseComponentLine."Item No." := BETFNPurchaseComponentSum.ItemNo;
-            TempBETFNPurchaseComponentLine."Item No. 2" := BETFNPurchaseComponentSum.ItemNo2;
-            TempBETFNPurchaseComponentLine."Model No." := BETFNPurchaseComponentSum.ModelNo;
-            TempBETFNPurchaseComponentLine."Model Variant Code" := BETFNPurchaseComponentSum.ModelVariantCode;
-            TempBETFNPurchaseComponentLine."Variant Code" := BETFNPurchaseComponentSum.VariantCode;
-            TempBETFNPurchaseComponentLine.Description := BETFNPurchaseComponentSum.Description;
-            TempBETFNPurchaseComponentLine."Colour Code" := BETFNPurchaseComponentSum.ColourCode;
-            TempBETFNPurchaseComponentLine."Size Run" := BETFNPurchaseComponentSum.SizeRun;
-            TempBETFNPurchaseComponentLine.Size := BETFNPurchaseComponentSum.Size;
-            TempBETFNPurchaseComponentLine."Lot No." := BETFNPurchaseComponentSum.LotNo;
-            TempBETFNPurchaseComponentLine."Purchase Quantity" := BETFNPurchaseComponentSum.PurchaseQuantity;
-            TempBETFNPurchaseComponentLine.Quantity := BETFNPurchaseComponentSum.Quantity;
-            TempBETFNPurchaseComponentLine."Outstanding Quantity" := BETFNPurchaseComponentSum.OutstandingQuantity;
-            TempBETFNPurchaseComponentLine."Quantity Provided" := BETFNPurchaseComponentSum.QuantityProvided;
-            TempBETFNPurchaseComponentLine."Canceled Qty. to Provide" := BETFNPurchaseComponentSum.CanceledQtyToProvide;
-            TempBETFNPurchaseComponentLine."Consumed Quantity" := BETFNPurchaseComponentSum.ConsumedQuantity;
-            TempBETFNPurchaseComponentLine."Quantity Provided not Consumed" := BETFNPurchaseComponentSum.QuantityProvidedNotConsumed;
-            TempBETFNPurchaseComponentLine."Purchase Outstanding Qty." := BETFNPurchaseComponentSum.PurchaseOutstandingQty;
+            TempBETFNPurchaseComponentLine."Item No." := BETFNPurchComponentSum.ItemNo;
+            TempBETFNPurchaseComponentLine."Item No. 2" := BETFNPurchComponentSum.ItemNo2;
+            TempBETFNPurchaseComponentLine."Variant Code" := BETFNPurchComponentSum.VariantCode;
+            TempBETFNPurchaseComponentLine.Description := BETFNPurchComponentSum.Description;
+            TempBETFNPurchaseComponentLine."Colour Code" := BETFNPurchComponentSum.ColourCode;
+            TempBETFNPurchaseComponentLine."Size Run" := BETFNPurchComponentSum.SizeRun;
+            TempBETFNPurchaseComponentLine.Size := BETFNPurchComponentSum.Size;
+            TempBETFNPurchaseComponentLine."Lot No." := BETFNPurchComponentSum.LotNo;
+            TempBETFNPurchaseComponentLine."Purchase Quantity" := BETFNPurchComponentSum.PurchaseQuantity;
+            TempBETFNPurchaseComponentLine.Quantity := BETFNPurchComponentSum.Quantity;
+            TempBETFNPurchaseComponentLine."Outstanding Quantity" := BETFNPurchComponentSum.OutstandingQuantity;
+            TempBETFNPurchaseComponentLine."Quantity Provided" := BETFNPurchComponentSum.QuantityProvided;
+            TempBETFNPurchaseComponentLine."Canceled Qty. to Provide" := BETFNPurchComponentSum.CanceledQtyToProvide;
+            TempBETFNPurchaseComponentLine."Consumed Quantity" := BETFNPurchComponentSum.ConsumedQuantity;
+            TempBETFNPurchaseComponentLine."Quantity Provided not Consumed" := BETFNPurchComponentSum.QuantityProvidedNotConsumed;
+            TempBETFNPurchaseComponentLine."Purchase Outstanding Qty." := BETFNPurchComponentSum.PurchaseOutstandingQty;
 
             if TempBETFNPurchaseComponentLine."Purchase Quantity" <> 0 then
                 TempBETFNPurchaseComponentLine."Component Quantity" :=
