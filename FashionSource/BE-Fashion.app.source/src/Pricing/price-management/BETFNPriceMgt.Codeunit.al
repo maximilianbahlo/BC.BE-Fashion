@@ -372,7 +372,6 @@ codeunit 5079252 "BET FN Price Mgt"
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         ConfirmManagement: Codeunit "Confirm Management";
-        SequenceNoMgt: Codeunit "Sequence No. Mgt.";
         IsHandled: Boolean;
         NextEntryNo: Integer;
         AlreadyReleasedMsg: Label '%1 %2 is already released.', Comment = '%1, %2';
@@ -390,7 +389,7 @@ codeunit 5079252 "BET FN Price Mgt"
         CustomerPriceGroup.Get(PriceManagement_PT."Customer Price Group");
         OnAfterGetCustomerPriceGroup(PriceManagement_PT, CustomerPriceGroup);
 
-        NextEntryNo := SequenceNoMgt.GetNextSeqNo(Database::"BET FN Price Notif. Entry");
+        NextEntryNo := 0; //ToDo Workaround so that NextEntryNo can be used in procedure CreatePriceNotificationForDetailLine, needs to be refactored in order to remove the need of passing NextEntryNo as var
         case PriceManagement_PT.Status of
             PriceManagement_PT.Status::Open:
                 Message(ProcessingHasToBeFinishedMsg, PriceManagement_PT.TableCaption(), PriceManagement_PT."No.");
@@ -591,6 +590,7 @@ codeunit 5079252 "BET FN Price Mgt"
         TransferRoute_LT: Record "Transfer Route";
         ValueEntry_LT: Record "Value Entry";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+        SequenceNoMgt: Codeunit "Sequence No. Mgt.";
         IsHandled: Boolean;
         Inventory_L: Decimal;
         TransferInventory_L: Decimal;
@@ -603,7 +603,9 @@ codeunit 5079252 "BET FN Price Mgt"
 
         IsHandled := false;
 
+#pragma warning disable AL0432
         OnBeforeFillPriceNotificationLocationsPerPriceMgtDetailLine(PriceMgtDetailLine_PT, NextEntryNo, IsHandled);
+#pragma warning restore AL0432
 
         if IsHandled then
             exit;
@@ -656,9 +658,9 @@ codeunit 5079252 "BET FN Price Mgt"
 
                     // Create notification row if (transfer-) inventory exists
                     if (Inventory_L > 0) or (TransferInventory_L > 0) then begin
+                        NextEntryNo := SequenceNoMgt.GetNextSeqNo(Database::"BET FN Price Notif. Entry");
                         PriceNotifEntry_LT.Init();
                         PriceNotifEntry_LT."Entry No." := NextEntryNo;
-                        NextEntryNo += 1;
                         PriceNotifEntry_LT."Document No." := PriceMgtDetailLine_PT."Document No.";
                         PriceNotifEntry_LT."Location Code" := Location_LT.Code;
                         PriceNotifEntry_LT."Item No." := PriceMgtDetailLine_PT."Item No.";
@@ -1931,6 +1933,7 @@ codeunit 5079252 "BET FN Price Mgt"
     begin
     end;
 
+    [Obsolete('#48957 Pending removal - NextEntryNo cannot be changed here. Use OnBeforeFillLocationsPerPriceMgtDetailLine for IsHandled instead. (will be removed in 30.0)', '28.0')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeFillPriceNotificationLocationsPerPriceMgtDetailLine(PriceMgtDetailLine: Record "BET FN Price Mgt Detail Line"; var NextEntryNo: Integer; var IsHandled: Boolean)
     begin
