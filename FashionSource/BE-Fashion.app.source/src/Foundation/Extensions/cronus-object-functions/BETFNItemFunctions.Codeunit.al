@@ -1020,10 +1020,13 @@ codeunit 5079410 "BET FN Item Functions"
         end;
     end;
 
+    [Obsolete('Use "Product Delivery Planning List" page directly. Season-based planning is obsolete.', '27.6')]
     procedure OpenPlannedDeliveryDates(var Item: Record "Item")
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
+#pragma warning disable AL0432
         BETFNProductPlanning: Record "BET FN Product Planning";
+#pragma warning restore AL0432
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         PageManagement: Codeunit "Page Management";
         NoProductPlanDefinedErr: Label 'No Product Plan defined for Season %1.', Comment = '%1';
@@ -1032,7 +1035,9 @@ codeunit 5079410 "BET FN Item Functions"
         BETFNFashionSetup.Get();
         if BETFNFashionSetup."Current Purchase Season" = '' then
             BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", BETFNFashionSetup.FieldNo("Current Purchase Season"));
+#pragma warning disable AL0432
         if not BETFNProductPlanning.PlanExistsForItem(Item, BETFNProductPlanning) then
+#pragma warning restore AL0432
             Error(NoProductPlanDefinedErr, BETFNFashionSetup."Current Purchase Season")
         else
             PageManagement.PageRun(BETFNProductPlanning);

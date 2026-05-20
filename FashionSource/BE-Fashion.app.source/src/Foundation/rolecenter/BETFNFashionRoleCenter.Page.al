@@ -1000,6 +1000,13 @@ page 5232620 "BET FN Fashion Role Center"
                     ToolTip = 'Advices.';
                     RunObject = page "BET FN Advice List";
                 }
+                action("Product Delivery Planning")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Product Delivery Planning';
+                    RunObject = page "Product Delivery Planning List";
+                    ToolTip = 'Manage delivery planning for items, including delivery dates and rhythms for vendors';
+                }
                 action("Whse. Receipts")
                 {
                     ApplicationArea = All;

@@ -422,7 +422,7 @@ permissionset 5079201 "BET FN Basic"
                 tabledata "BET FN Price Mgt Entry" = RIMD,
                 tabledata "BET FN Price Mgt Header" = RIMD,
                 tabledata "BET FN Price Mgt Line" = RIMD,
-                tabledata "BET FN Product Planning" = RIMD,
+                tabledata "Product Delivery Planning" = RIMD,
                 tabledata "BET FN Prod BOM Colour Mtx" = RIMD,
                 tabledata "BET FN Prod BOM Consump" = RIMD,
                 tabledata "BET FN Prod BOM Mtx Buf" = RIMD,

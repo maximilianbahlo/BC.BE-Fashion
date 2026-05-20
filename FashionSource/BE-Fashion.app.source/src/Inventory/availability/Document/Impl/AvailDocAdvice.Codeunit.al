@@ -92,7 +92,7 @@ codeunit 5232639 "Avail Doc Advice" implements "I Availability Document Calculat
                                                                       false,
                                                                       false,
                                                                       false,
-                                                                      '',
+                                                                      0,
                                                                       AvailabilityEntry,
                                                                       NextEntryNo);
                 until BETFNAdviceLine.Next() = 0;

@@ -459,6 +459,13 @@ page 5232618 "BET FN PDM Role Center"
                     RunObject = page "BET FN Ingredient List";
                     ToolTip = 'Ingredients';
                 }
+                action("Product Delivery Planning")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Product Delivery Planning';
+                    RunObject = page "Product Delivery Planning List";
+                    ToolTip = 'Manage delivery planning for items, including delivery dates and rhythms for vendors';
+                }
                 action("Production BOM List (Base)")
                 {
                     ApplicationArea = All;

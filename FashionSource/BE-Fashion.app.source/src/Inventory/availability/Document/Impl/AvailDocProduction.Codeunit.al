@@ -94,7 +94,7 @@ codeunit 5407610 "Avail Doc Production" implements "I Availability Document Calc
                         false,
                         false,
                         false,
-                        '',
+                        0,
                         AvailabilityEntry,
                         NextEntryNo
                     );

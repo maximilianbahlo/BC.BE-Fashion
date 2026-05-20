@@ -1,4 +1,5 @@
 namespace BeTerna.Fashion.Inventory.Availability;
+using BeTerna.Fashion.Manufactoring.ProductPlanning;
 using BeTerna.Fashion.Inventory.Availability.Document;
 using BeTerna.Fashion.Inventory.Availability.Entry;
 using BeTerna.Fashion.Inventory.Availability.Matrix;
@@ -15,7 +16,7 @@ codeunit 5232633 "Fashion Availability Calc" implements "I Availability Calculat
         tabledata "Availability Apply Entry" = rd,
         tabledata "Availability Document Assigned" = r,
         tabledata "Availability Entry" = rimd,
-        tabledata "BET FN Product Planning" = r,
+        tabledata "Product Delivery Planning" = r,
         tabledata "Item Journal Line" = r,
         tabledata "Item Variant" = r,
         tabledata Location = r,
@@ -96,7 +97,7 @@ codeunit 5232633 "Fashion Availability Calc" implements "I Availability Calculat
         DateForOverduePositiveAdjustments: Date;
         PlanAvailabilityDate: Date;
         NextEntryNo: Integer;
-        ProductPlanningCode: Code[20];
+        ProductPlanningEntryNo: Integer;
     begin
         // Set company for the availability calculation
         AvailabilityDocumentHelper.SetCurrentCompany(SalesLine);
@@ -107,7 +108,7 @@ codeunit 5232633 "Fashion Availability Calc" implements "I Availability Calculat
             SalesLine."Shipment Date" := WorkDate();
 
         // 1. Date for immediate availability
-        AvailabilityEntryMgt.CollectAvailabilityDate(SalesLine, WorkDate(), true, false, false, '', TempAvailabilityEntryCollectedDate, NextEntryNo);
+        AvailabilityEntryMgt.CollectAvailabilityDate(SalesLine, WorkDate(), true, false, false, 0, TempAvailabilityEntryCollectedDate, NextEntryNo);
 
         // 2. Date for overdue receipts --> Include outbound warehouse handling time
         DateForOverduePositiveAdjustments := CalcDate('<+CW-1D>', WorkDate());
@@ -119,15 +120,15 @@ codeunit 5232633 "Fashion Availability Calc" implements "I Availability Calculat
         DateForOverduePositiveAdjustments := CalcDate(OutboundWhseHandlingTime, DateForOverduePositiveAdjustments);
 
         if DateForOverduePositiveAdjustments < WorkDate() then
-            AvailabilityEntryMgt.CollectAvailabilityDate(SalesLine, CalcDate('<+1W+CW-2D>', WorkDate()), false, true, false, '', TempAvailabilityEntryCollectedDate, NextEntryNo)
+            AvailabilityEntryMgt.CollectAvailabilityDate(SalesLine, CalcDate('<+1W+CW-2D>', WorkDate()), false, true, false, 0, TempAvailabilityEntryCollectedDate, NextEntryNo)
         else
-            AvailabilityEntryMgt.CollectAvailabilityDate(SalesLine, CalcDate('<+1D>', WorkDate()), false, true, false, '', TempAvailabilityEntryCollectedDate, NextEntryNo);
+            AvailabilityEntryMgt.CollectAvailabilityDate(SalesLine, CalcDate('<+1D>', WorkDate()), false, true, false, 0, TempAvailabilityEntryCollectedDate, NextEntryNo);
 
         // 3. Document no. and date for product planning
-        this.GetProductPlanning(SalesLine, DateForOverduePositiveAdjustments, PlanAvailabilityDate, ProductPlanningCode);
+        this.GetProductPlanning(SalesLine, DateForOverduePositiveAdjustments, PlanAvailabilityDate, ProductPlanningEntryNo);
 
-        if PlanAvailabilityDate <> 0D then
-            AvailabilityEntryMgt.CollectAvailabilityDate(SalesLine, CalcDate('<+CW-2D>', PlanAvailabilityDate), false, false, true, ProductPlanningCode, TempAvailabilityEntryCollectedDate, NextEntryNo);
+        if (PlanAvailabilityDate <> 0D) then
+            AvailabilityEntryMgt.CollectAvailabilityDate(SalesLine, CalcDate('<+CW-2D>', PlanAvailabilityDate), false, false, true, ProductPlanningEntryNo, TempAvailabilityEntryCollectedDate, NextEntryNo);
 
         // 4. Consider all receipts that are > the date of the overdue receipts, but possibly also < the date of product planning
         foreach DocumentType in Enum::"Avail Doc Document Type".Ordinals() do
@@ -688,21 +689,28 @@ codeunit 5232633 "Fashion Availability Calc" implements "I Availability Calculat
     /// <param name="SalesLine"></param>
     /// <param name="DateForOverduePositiveAdjustments"></param>
     /// <param name="PlanAvailabilityDate"></param>
-    /// <param name="ProductPlanningCode"></param>
-    local procedure GetProductPlanning(SalesLine: Record "Sales Line"; DateForOverduePositiveAdjustments: Date; var PlanAvailabilityDate: Date; var ProductPlanningCode: Code[20])
+    /// <param name="ProductPlanningEntryNo"></param>
+    local procedure GetProductPlanning(SalesLine: Record "Sales Line"; DateForOverduePositiveAdjustments: Date; var PlanAvailabilityDate: Date; var ProductPlanningEntryNo: Integer)
     var
-        BETFNProductPlanning: Record "BET FN Product Planning";
+        ProductDeliveryPlan: Record "Product Delivery Planning";
+        ProdDelivPlanningMgt: Codeunit "Prod Deliv Planning Mgt";
+        AvailabilityDocumentHelper: Codeunit "Availability Document Helper";
     begin
-        BETFNProductPlanning.SetCompanyName(SalesLine."BET FN ICDS Company Name");
+        // Use new flexible Search Priority logic (Season-based search is obsolete)
+        // Note: ICDS Company Name cross-company logic not yet implemented in new system
+        AvailabilityDocumentHelper.SetCurrentCompany(SalesLine);
 
-        PlanAvailabilityDate := BETFNProductPlanning.FindProductPlan(SalesLine."No.",
-                                                                      SalesLine."BET FN Colour",
-                                                                      '',
-                                                                      SalesLine."BET FN Division",
-                                                                      SalesLine."Item Category Code",
-                                                                      SalesLine."BET FN Order Season",
-                                                                      WorkDate(),
-                                                                      ProductPlanningCode);
+        PlanAvailabilityDate := ProdDelivPlanningMgt.FindAndCalculateDeliveryDate(
+             AvailabilityDocumentHelper.GetCurrentCompany(),
+            SalesLine."No.",
+            SalesLine."BET FN Colour",
+            '',  // Vendor No.
+            SalesLine."Item Category Code",
+            SalesLine."BET FN Division",
+            WorkDate(),  // ReferenceDate
+            ProductPlanningEntryNo,
+            ProductDeliveryPlan
+        );
 
         if PlanAvailabilityDate <> 0D then
             PlanAvailabilityDate := CalcDate('<+CW-2D>', PlanAvailabilityDate);

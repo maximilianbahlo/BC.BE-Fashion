@@ -931,16 +931,11 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
             action("BET FN Pla&nned Delivery Dates")
             {
                 ApplicationArea = All;
-                Caption = 'Planned Delivery Dates';
-                ToolTip = 'Planned Delivery Dates';
+                Caption = 'Planned Delivery Planning';
+                ToolTip = 'Planned Delivery Planning';
                 Image = CalendarWorkcenter;
-
-                trigger OnAction()
-                var
-                    BETFNItemFunctions: Codeunit "BET FN Item Functions";
-                begin
-                    BETFNItemFunctions.OpenPlannedDeliveryDates(Rec);
-                end;
+                RunObject = page "Product Delivery Planning List";
+                RunPageLink = "Item No." = field("No.");
             }
 
             action("BET FN Order Proposal Lines")

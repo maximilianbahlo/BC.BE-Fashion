@@ -1,16 +1,20 @@
 /// <summary>
 /// [product-planning]
+/// OBSOLETE: Replaced by "Product Delivery Planning"
 /// Modules: 
 /// </summary>
 page 5079305 "BET FN Product Planning"
 {
 
-    Caption = 'Product Planning';
+    Caption = 'Product Planning (Obsolete)';
     PageType = Card;
     SourceTable = "BET FN Product Planning";
     UsageCategory = None;
     ApplicationArea = All;
     Extensible = true;
+    ObsoleteState = Pending;
+    ObsoleteReason = 'Replaced by "Product Delivery Planning Card" (Page 5594149).';
+    ObsoleteTag = '27.6';
 
     layout
     {
@@ -26,7 +30,9 @@ page 5079305 "BET FN Product Planning"
                     {
                         trigger OnAssistEdit()
                         begin
+#pragma warning disable AL0432
                             if Rec.AssistEdit(xRec) then
+#pragma warning restore AL0432
                                 CurrPage.Update();
                         end;
                     }

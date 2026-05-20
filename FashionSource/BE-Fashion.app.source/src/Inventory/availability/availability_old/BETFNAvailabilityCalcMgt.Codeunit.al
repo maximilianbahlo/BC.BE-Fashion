@@ -14,7 +14,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                       tabledata "BET FN Fashion Setup" = r,
                       tabledata "BET FN Location Group" = r,
                       tabledata "BET FN Matrix Buffer" = r,
-                      tabledata "BET FN Product Planning" = r,
+                      tabledata "Product Delivery Planning" = r,
                       tabledata "BET FN Season Colour" = r,
                       tabledata "BET FN Size Runs Assigned" = r,
                       tabledata "BET FN Sizes Assigned" = rid,
@@ -220,8 +220,10 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
 
     procedure GetFullAvailDate(var FullAvailDate_P: Date; var PlanCode_P: Code[20]; ItemNo_P: Code[20]; ColourCode_P: Code[35]; VendorNo_P: Code[20]; DivisionCode_P: Code[10]; ItemCatCode_P: Code[20]; SeasonCode_P: Code[10]; NextWeek_P: Date; CompanyName_P: Text[30])
     var
-        ProductPlanning_LT: Record "BET FN Product Planning";
         Item_LT: Record Item;
+        ProductDeliveryPlan: Record "Product Delivery Planning";
+        ProdDelivPlanningMgt: Codeunit "Prod Deliv Planning Mgt";
+        PlanEntryNo: Integer;
     begin
         if not Item_LT.Get(ItemNo_P) then
             exit
@@ -230,18 +232,27 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
             ItemCatCode_P := Item_LT."Item Category Code";
         end;
 
-        ProductPlanning_LT.SetCompanyName(CompanyName_P);
+        // Use new flexible Search Priority logic with combined search and calculation
+        // Handles both Delivery Type = Date and Delivery Type = Periodically
+        // For Periodically: calculates next delivery date >= WorkDate()
+        // Cross-company support via CompanyName_P parameter
+        FullAvailDate_P := ProdDelivPlanningMgt.FindAndCalculateDeliveryDate(
+            CompanyName_P,
+            ItemNo_P,
+            ColourCode_P,
+            VendorNo_P,
+            ItemCatCode_P,
+            DivisionCode_P,
+            WorkDate(),
+            PlanEntryNo,
+            ProductDeliveryPlan);
 
-        FullAvailDate_P := ProductPlanning_LT.FindProductPlan(
-                           ItemNo_P,                           // Artikel
-                           ColourCode_P,                       // Farbe
-                           VendorNo_P,                         // Lieferant
-                           DivisionCode_P,                     // Abteilung
-                           ItemCatCode_P,                      // Warengruppe
-                           SeasonCode_P,                       // Saison
-                           WorkDate(),                           // Auftragsdatum
-                           PlanCode_P                          // Code der gefundenen Planung
-                           );
+        if FullAvailDate_P = 0D then begin
+            PlanCode_P := '';
+            exit;
+        end;
+
+        PlanCode_P := Format(PlanEntryNo);
 
         if FullAvailDate_P <> 0D then
             FullAvailDate_P := CalcDate('<-CW>', FullAvailDate_P);

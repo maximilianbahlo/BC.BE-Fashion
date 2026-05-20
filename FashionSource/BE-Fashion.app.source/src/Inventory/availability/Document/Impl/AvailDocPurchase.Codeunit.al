@@ -99,7 +99,7 @@ codeunit 5232635 "Avail Doc Purchase" implements "I Availability Document Calcul
                                                                       false,
                                                                       false,
                                                                       false,
-                                                                      '',
+                                                                      0,
                                                                       AvailabilityEntry,
                                                                       NextEntryNo);
                 until PurchaseLine.Next() = 0;

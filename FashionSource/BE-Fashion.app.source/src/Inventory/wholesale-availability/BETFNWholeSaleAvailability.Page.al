@@ -29,7 +29,10 @@ page 5079307 "BET FN Whole Sale Availability"
     Permissions = tabledata "BET FN Availability Date Buf" = rid,
                       tabledata "BET FN Colours Assigned" = r,
                       tabledata "BET FN Fashion Setup" = r,
+#pragma warning disable AL0432
                       tabledata "BET FN Product Planning" = r,
+#pragma warning restore AL0432,
+                      tabledata "Product Delivery Planning" = r,
                       tabledata "BET FN Season" = r,
                       tabledata "BET FN Size Runs Assigned" = r,
                       tabledata "BET FN Sizes Assigned" = r,
@@ -573,20 +576,21 @@ page 5079307 "BET FN Whole Sale Availability"
 
     procedure GetAvailabilityDate()
     var
-        FashionSetup_LT: Record "BET FN Fashion Setup";
-        Planning_LT: Record "BET FN Product Planning";
+        FoundPlan: Record "Product Delivery Planning";
+        ProdDelivPlanningMgt: Codeunit "Prod Deliv Planning Mgt";
+        PlanEntryNo_L: Integer;
     begin
-        FashionSetup_LT.Get();
-        FullAvailFrom_G := Planning_LT.FindProductPlan(
+        FullAvailFrom_G := ProdDelivPlanningMgt.FindAndCalculateDeliveryDate(
                          Rec."Item No.",                      // Artikel
                          Rec."Colour Code",                   // Farbe
                          Item2_Gt."Vendor No.",           // Lieferant
-                         Item2_Gt."BET FN Division",               // Abteilung
                          Item2_Gt."Item Category Code",   // Warengruppe
-                         CurrentSeason_G,
-                         WorkDate(),                        // Auftragsdatum
-                         PlanCode_G                         // Code der gefundenen Planung
+                         Item2_Gt."BET FN Division",               // Abteilung
+                         WorkDate(),                        // Referenzdatum
+                         PlanEntryNo_L,                      // Entry No. der gefundenen Planung
+                         FoundPlan                          // Found plan record (optional)
                          );
+        PlanCode_G := Format(PlanEntryNo_L);  // Convert to Code for compatibility
         if FullAvailFrom_G <> 0D then
             FullAvailFrom_G := CalcDate(CalcDateMinusCurrWeekTxt, FullAvailFrom_G);
         if FullAvailFrom_G < NextWeek_G then

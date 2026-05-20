@@ -22,7 +22,7 @@ page 5138671 "BET FN Model Card"
 #pragma warning disable AL0432
                       tabledata "BET FN Process Chain Header" = ri,
 #pragma warning restore AL0432
-                      tabledata "BET FN Product Planning" = r,
+                      tabledata "Product Delivery Planning" = r,
                       tabledata "BET FN Size Runs Assigned" = r,
                       tabledata "Item Variant" = r,
                       tabledata "Planning Parameters" = r,
@@ -1730,24 +1730,11 @@ page 5138671 "BET FN Model Card"
                 action("Pla&nned Delivery Dates")
                 {
                     ApplicationArea = All;
-                    Caption = 'Planned Delivery Dates';
-                    ToolTip = 'Planned Delivery Dates';
+                    Caption = 'Planned Delivery Planning xxx';
+                    ToolTip = 'Planned Delivery Planning';
                     Image = CalendarWorkcenter;
-
-                    trigger OnAction()
-                    var
-                        BETFNFashionSetup: Record "BET FN Fashion Setup";
-                        BETFNProductPlanning: Record "BET FN Product Planning";
-                        PageManagement: Codeunit "Page Management";
-                        NoProductPlanDefinedErr: Label 'No Product Plan defined for Season %1.', Comment = '%1';
-                    begin
-                        BETFNFashionSetup.Get();
-                        BETFNFashionSetup.TestField(BETFNFashionSetup."Current Purchase Season");
-                        if not BETFNProductPlanning.PlanExistsForItem(Rec, BETFNProductPlanning) then
-                            Error(NoProductPlanDefinedErr, BETFNFashionSetup."Current Purchase Season")
-                        else
-                            Page.Run(PageManagement.GetDefaultLookupPageIDByVar(BETFNProductPlanning), BETFNProductPlanning);
-                    end;
+                    RunObject = page "Product Delivery Planning List";
+                    RunPageLink = "Item No." = field("No.");
                 }
                 group("Documents Group")
                 {

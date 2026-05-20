@@ -2,6 +2,7 @@ namespace BeTerna.Fashion.Inventory.Availability.Entry;
 
 using Microsoft.Inventory.Item;
 using Microsoft.Inventory.Location;
+using BeTerna.Fashion.Manufactoring.ProductPlanning;
 
 /// <summary>
 /// [availability]
@@ -142,13 +143,24 @@ table 5079464 "Availability Entry"
         field(31; "Product Planning Code"; Code[20])
         {
             Caption = 'Product Planning Code';
+#pragma warning disable AL0432
             TableRelation = "BET FN Product Planning";
-            ToolTip = 'Specifies the Product Planning Code.';
+#pragma warning restore AL0432
+            ToolTip = 'Specifies the Product Planning Code (obsolete).';
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Replaced by "Prod Deliv Planning Entry No" field which references the new "Product Delivery Planning" table.';
+            ObsoleteTag = '27.6';
         }
         field(32; "Non Variant"; Boolean)
         {
             Caption = 'Non Variant';
             ToolTip = 'Specifies wether the item has Non Variant.';
+        }
+        field(33; "Prod Deliv Planning Entry No"; Integer)
+        {
+            Caption = 'Product Delivery Planning Entry No.';
+            TableRelation = "Product Delivery Planning"."Entry No.";
+            ToolTip = 'Specifies the Entry No. of the Product Delivery Planning record.';
         }
         field(100; "Available Qty. (expected)"; Decimal)
         {

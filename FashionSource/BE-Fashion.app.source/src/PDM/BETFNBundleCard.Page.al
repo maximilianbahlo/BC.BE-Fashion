@@ -14,7 +14,7 @@ page 5079217 "BET FN Bundle Card"
     Extensible = true;
     Permissions = tabledata "BET FN Division" = r,
                       tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN Product Planning" = r,
+                      tabledata "Product Delivery Planning" = r,
                       tabledata "BET FN Season" = r,
                       tabledata "Dimension Value" = r,
                       tabledata "Item" = r,
@@ -1364,27 +1364,12 @@ page 5079217 "BET FN Bundle Card"
                 action("Pla&nned Delivery Dates")
                 {
                     ApplicationArea = All;
-                    Caption = 'Planned Delivery Dates';
-                    ToolTip = 'Planned Delivery Dates';
+                    Caption = 'Planned Delivery Planning';
+                    ToolTip = 'Planned Delivery Planning';
                     Image = CalendarWorkcenter;
                     Visible = false;
-
-                    trigger OnAction()
-                    var
-                        BETFNFashionSetup: Record "BET FN Fashion Setup";
-                        BETFNProductPlanning: Record "BET FN Product Planning";
-                        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
-                        PageManagement: Codeunit "Page Management";
-                        NoProductPlanDefinedErr: Label 'No Product Plan defined for Season %1.', Comment = '%1';
-                    begin
-                        BETFNFashionSetup.Get();
-                        if BETFNFashionSetup."Current Purchase Season" = '' then
-                            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", BETFNFashionSetup.FieldNo("Current Purchase Season"));
-                        if not BETFNProductPlanning.PlanExistsForItem(Rec, BETFNProductPlanning) then
-                            Error(NoProductPlanDefinedErr, BETFNFashionSetup."Current Purchase Season")
-                        else
-                            PageManagement.PageRunModal(BETFNProductPlanning);
-                    end;
+                    RunObject = page "Product Delivery Planning List";
+                    RunPageLink = "Item No." = field("No.");
                 }
                 group("Documents Group")
                 {
@@ -1532,7 +1517,6 @@ page 5079217 "BET FN Bundle Card"
     end;
 
     var
-        BETFNProductPlanning: Record "BET FN Product Planning";
         CalculateStandardCost: Codeunit "Calculate Standard Cost";
         ItemAvailabilityFormsMgt: Codeunit "Item Availability Forms Mgt";
         ItemCostManagement: Codeunit ItemCostManagement;
@@ -1623,97 +1607,107 @@ page 5079217 "BET FN Bundle Card"
         this.IncludeInventoryEnable := IncludeInventoryEnabled;
     end;
 
+    [Obsolete('Replaced by Product Delivery Planning with flexible Search Priority configuration. Use Codeunit "Prod Deliv Planning Mgt".FindBestMatch() instead.', '27.6')]
     procedure FashionFindPlan(ItemNo: Code[20]; ColourCodeText: Text[250]; VendorNo: Code[20]; ProdGroupCode: Code[10]; DivisCode: Code[10]; ItemCatCode: Code[10]; SaisCode: Code[10]) Found: Boolean
-    var
-        DivisTab: Record "BET FN Division";
-        SaisTab: Record "BET FN Season";
-        ItemTab: Record Item;
-        ItemCatTab: Record "Item Category";
-        VendTab: Record Vendor;
     begin
-        Found := false;
-        SaisTab.Get(SaisCode);
-        this.BETFNProductPlanning.Reset();
-        this.BETFNProductPlanning.SetRange(Season, SaisCode);
-        this.BETFNProductPlanning.SetRange("Not activ", false);
-        this.BETFNProductPlanning.SetFilter("End Date", '>%1', WorkDate());
+        // Obsolete: This Season-based search logic has been replaced by the flexible Search Priority system
+        // Use the new "Product Delivery Planning" table and "Prod Deliv Planning Mgt" codeunit instead
 
-        if (ColourCodeText <> '') and (ItemNo <> '') then begin
-            ItemTab.Get(ItemNo);
-            this.BETFNProductPlanning.SetRange("Plan Type", this.BETFNProductPlanning."Plan Type"::Colour);
-            this.BETFNProductPlanning.SetRange("Item No.", ItemNo);
-            this.BETFNProductPlanning.SetFilter(Colour, ColourCodeText);
-            if this.BETFNProductPlanning.Find('-') then begin
-                Found := true;
-                repeat
-                    this.BETFNProductPlanning.Mark(true);
-                until this.BETFNProductPlanning.Next() = 0;
-            end;
-            this.BETFNProductPlanning.SetRange(Colour);
+        /* ORIGINAL CODE (removed, kept for reference):
+        var
+            DivisTab: Record "BET FN Division";
+            SaisTab: Record "BET FN Season";
+            ItemTab: Record Item;
+            ItemCatTab: Record "Item Category";
+            VendTab: Record Vendor;
+        begin
+            Found := false;
+            SaisTab.Get(SaisCode);
+            this.BETFNProductPlanning.Reset();
+            this.BETFNProductPlanning.SetRange(Season, SaisCode);
+            this.BETFNProductPlanning.SetRange("Not activ", false);
+            this.BETFNProductPlanning.SetFilter("End Date", '>%1', WorkDate());
 
-            if ItemNo <> '' then begin
+            if (ColourCodeText <> '') and (ItemNo <> '') then begin
+                ItemTab.Get(ItemNo);
+                this.BETFNProductPlanning.SetRange("Plan Type", this.BETFNProductPlanning."Plan Type"::Colour);
+                this.BETFNProductPlanning.SetRange("Item No.", ItemNo);
+                this.BETFNProductPlanning.SetFilter(Colour, ColourCodeText);
+                if this.BETFNProductPlanning.Find('-') then begin
+                    Found := true;
+                    repeat
+                        this.BETFNProductPlanning.Mark(true);
+                    until this.BETFNProductPlanning.Next() = 0;
+                end;
                 this.BETFNProductPlanning.SetRange(Colour);
-                this.BETFNProductPlanning.SetRange("Plan Type", this.BETFNProductPlanning."Plan Type"::Item);
-                if this.BETFNProductPlanning.Find('-') then begin
-                    Found := true;
-                    repeat
-                        this.BETFNProductPlanning.Mark(true);
-                    until this.BETFNProductPlanning.Next() = 0;
+
+                if ItemNo <> '' then begin
+                    this.BETFNProductPlanning.SetRange(Colour);
+                    this.BETFNProductPlanning.SetRange("Plan Type", this.BETFNProductPlanning."Plan Type"::Item);
+                    if this.BETFNProductPlanning.Find('-') then begin
+                        Found := true;
+                        repeat
+                            this.BETFNProductPlanning.Mark(true);
+                        until this.BETFNProductPlanning.Next() = 0;
+                    end;
                 end;
+            end;
+            this.BETFNProductPlanning.SetRange("Item No.");
+
+            if not Found then
+                if VendorNo <> '' then begin
+                    VendTab.Get(VendorNo);
+                    this.BETFNProductPlanning.SetRange("Plan Type", this.BETFNProductPlanning."Plan Type"::Vendor);
+                    this.BETFNProductPlanning.SetRange("Vendor No.", VendorNo);
+                    if this.BETFNProductPlanning.Find('-') then begin
+                        Found := true;
+                        repeat
+                            this.BETFNProductPlanning.Mark(true);
+                        until this.BETFNProductPlanning.Next() = 0;
+                    end;
+                end;
+
+            this.BETFNProductPlanning.SetRange("Vendor No.");
+
+            if not Found then begin
+                if ItemCatCode <> '' then begin
+                    ItemCatTab.Get(ItemCatCode);
+                    this.BETFNProductPlanning.SetRange("Plan Type", this.BETFNProductPlanning."Plan Type"::"Item Category");
+                    this.BETFNProductPlanning.SetRange("Item Category Code", ItemCatCode);
+                    if this.BETFNProductPlanning.Find('-') then begin
+                        Found := true;
+                        repeat
+                            this.BETFNProductPlanning.Mark(true);
+                        until this.BETFNProductPlanning.Next() = 0;
+                    end;
+                    this.BETFNProductPlanning.SetRange("Item Category Code");
+                end;
+
+                if DivisCode <> '' then begin
+                    DivisTab.Get(DivisCode);
+                    this.BETFNProductPlanning.SetRange("Plan Type", this.BETFNProductPlanning."Plan Type"::Division);
+                    this.BETFNProductPlanning.SetRange(Division, DivisCode);
+                    if this.BETFNProductPlanning.Find('-') then begin
+                        Found := true;
+                        repeat
+                            this.BETFNProductPlanning.Mark(true);
+                        until this.BETFNProductPlanning.Next() = 0;
+                    end;
+                    this.BETFNProductPlanning.SetRange(Division, DivisCode);
+                end;
+            end;
+
+            if Found then begin
+                this.BETFNProductPlanning.SetRange(this.BETFNProductPlanning."Plan Type");
+                this.BETFNProductPlanning.SetRange(this.BETFNProductPlanning."Item Category Code");
+                this.BETFNProductPlanning.SetRange(this.BETFNProductPlanning.Division);
+                this.BETFNProductPlanning.MarkedOnly(true);
+                this.BETFNProductPlanning.Find('-');
             end;
         end;
-        this.BETFNProductPlanning.SetRange("Item No.");
+        */
 
-        if not Found then
-            if VendorNo <> '' then begin
-                VendTab.Get(VendorNo);
-                this.BETFNProductPlanning.SetRange("Plan Type", this.BETFNProductPlanning."Plan Type"::Vendor);
-                this.BETFNProductPlanning.SetRange("Vendor No.", VendorNo);
-                if this.BETFNProductPlanning.Find('-') then begin
-                    Found := true;
-                    repeat
-                        this.BETFNProductPlanning.Mark(true);
-                    until this.BETFNProductPlanning.Next() = 0;
-                end;
-            end;
-
-        this.BETFNProductPlanning.SetRange("Vendor No.");
-
-        if not Found then begin
-            if ItemCatCode <> '' then begin
-                ItemCatTab.Get(ItemCatCode);
-                this.BETFNProductPlanning.SetRange("Plan Type", this.BETFNProductPlanning."Plan Type"::"Item Category");
-                this.BETFNProductPlanning.SetRange("Item Category Code", ItemCatCode);
-                if this.BETFNProductPlanning.Find('-') then begin
-                    Found := true;
-                    repeat
-                        this.BETFNProductPlanning.Mark(true);
-                    until this.BETFNProductPlanning.Next() = 0;
-                end;
-                this.BETFNProductPlanning.SetRange("Item Category Code");
-            end;
-
-            if DivisCode <> '' then begin
-                DivisTab.Get(DivisCode);
-                this.BETFNProductPlanning.SetRange("Plan Type", this.BETFNProductPlanning."Plan Type"::Division);
-                this.BETFNProductPlanning.SetRange(Division, DivisCode);
-                if this.BETFNProductPlanning.Find('-') then begin
-                    Found := true;
-                    repeat
-                        this.BETFNProductPlanning.Mark(true);
-                    until this.BETFNProductPlanning.Next() = 0;
-                end;
-                this.BETFNProductPlanning.SetRange(Division, DivisCode);
-            end;
-        end;
-
-        if Found then begin
-            this.BETFNProductPlanning.SetRange(this.BETFNProductPlanning."Plan Type");
-            this.BETFNProductPlanning.SetRange(this.BETFNProductPlanning."Item Category Code");
-            this.BETFNProductPlanning.SetRange(this.BETFNProductPlanning.Division);
-            this.BETFNProductPlanning.MarkedOnly(true);
-            this.BETFNProductPlanning.Find('-');
-        end;
+        exit(false);
     end;
 
     procedure SetTextValues()

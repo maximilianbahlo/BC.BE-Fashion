@@ -66,7 +66,17 @@ page 5407815 "Item Avail Matrix Sub"
                     Caption = 'Calendar Week';
                     ToolTip = 'Specifies the Calendar Week.';
                 }
+#pragma warning disable AL0432
                 field("Product Planning Code"; Rec."Product Planning Code")
+                {
+                    Visible = false;
+                    Enabled = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'Replaced by "Prod Deliv Planning Entry No" field.';
+                    ObsoleteTag = '27.6';
+                }
+#pragma warning restore AL0432
+                field("Prod Deliv Planning Entry No"; Rec."Prod Deliv Planning Entry No")
                 {
                     Visible = false;
                 }

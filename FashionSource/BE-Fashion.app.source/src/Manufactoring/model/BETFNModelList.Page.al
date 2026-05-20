@@ -26,7 +26,10 @@ page 5138689 "BET FN Model List"
 #pragma warning disable AL0432
                       tabledata "BET FN Process Chain Header" = ri,
 #pragma warning restore AL0432
+#pragma warning disable AL0432
                       tabledata "BET FN Product Planning" = r,
+#pragma warning restore AL0432
+                      tabledata "Product Delivery Planning" = r,
                       tabledata "BET FN Size Runs Assigned" = r,
                       tabledata "Item" = r,
                       tabledata "Item Variant" = r;
@@ -1114,6 +1117,10 @@ page 5138689 "BET FN Model List"
                     Caption = 'Planned Delivery Dates';
                     ToolTip = 'Planned Delivery Dates';
                     Image = ChangeDate;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'Use action "Pla&nned Delivery Planning" instead. Season-based planning is obsolete.';
+                    ObsoleteTag = '27.6';
+                    Visible = false;
 
                     trigger OnAction()
                     var
@@ -1125,11 +1132,20 @@ page 5138689 "BET FN Model List"
                         BETFNFashionSetup.Get();
                         if BETFNFashionSetup."Current Purchase Season" = '' then
                             BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", BETFNFashionSetup.FieldNo("Current Purchase Season"));
+#pragma warning disable AL0432
                         if not ProdPlan_GT.PlanExistsForItem(Rec, ProdPlan_GT) then
                             Error(NoProductPlanDefinedErr, BETFNFashionSetup."Current Purchase Season")
                         else
                             Page.Run(PageManagement.GetDefaultLookupPageIDByVar(ProdPlan_GT), ProdPlan_GT);
                     end;
+                }
+                action("Pla&nned Delivery Planning")
+                {
+                    Caption = 'Planned Delivery Planning';
+                    ToolTip = 'Planned Delivery Planning';
+                    Image = ChangeDate;
+                    RunObject = page "Product Delivery Planning List";
+                    RunPageLink = "Item No." = field("No.");
                 }
                 group("Documents Group")
                 {
@@ -1409,7 +1425,10 @@ page 5138689 "BET FN Model List"
     end;
 
     protected var
+        // [OBSOLETE] Season-based planning is obsolete. Use Product Delivery Planning instead. (27.6)
+#pragma warning disable AL0432
         ProdPlan_GT: Record "BET FN Product Planning";
+#pragma warning restore AL0432
         ItemAvailFormsMgt_GC: Codeunit "Item Availability Forms Mgt";
         AdmScaleDesignNewVisible_G: Boolean;
         AdmScaleDesignVisible_G: Boolean;

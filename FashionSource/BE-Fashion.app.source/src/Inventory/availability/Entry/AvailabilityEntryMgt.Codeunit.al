@@ -44,7 +44,7 @@ codeunit 5232679 "Availability Entry Mgt"
         BETFNAvailabilityEntry."Immediate Availability" := BETFNAvailabilityEntry_Date."Immediate Availability";
         BETFNAvailabilityEntry."Incl. Overdue Pos. Adjmts." := BETFNAvailabilityEntry_Date."Incl. Overdue Pos. Adjmts.";
         BETFNAvailabilityEntry."Plan Availability" := BETFNAvailabilityEntry_Date."Plan Availability";
-        BETFNAvailabilityEntry."Product Planning Code" := BETFNAvailabilityEntry_Date."Product Planning Code";
+        BETFNAvailabilityEntry."Prod Deliv Planning Entry No" := BETFNAvailabilityEntry_Date."Prod Deliv Planning Entry No";
 
         RecordVariant := BETFNAvailabilityEntry;
         AvailEntryEventBridge.OnInitializeAvailabilityEntry_BeforeInsertOrModify(SalesLine, BETFNAvailabilityEntry_Date, BETFNAvailabilityEntry_Variant, RecordVariant);
@@ -140,10 +140,10 @@ codeunit 5232679 "Availability Entry Mgt"
     /// <param name="ImmediateAvailability"></param>
     /// <param name="InclOverduePosAdjmts"></param>
     /// <param name="PlanAvailability"></param>
-    /// <param name="ProductPlanningCode"></param>
+    /// <param name="ProductPlanningEntryNo"></param>
     /// <param name="AvailabilityEntry_Date"></param>
     /// <param name="NextEntryNo"></param>
-    internal procedure CollectAvailabilityDate(SalesLine: Record "Sales Line"; Date: Date; ImmediateAvailability: Boolean; InclOverduePosAdjmts: Boolean; PlanAvailability: Boolean; ProductPlanningCode: Code[20]; var AvailabilityEntry_Date: Record "Availability Entry"; var NextEntryNo: Integer)
+    internal procedure CollectAvailabilityDate(SalesLine: Record "Sales Line"; Date: Date; ImmediateAvailability: Boolean; InclOverduePosAdjmts: Boolean; PlanAvailability: Boolean; ProductPlanningEntryNo: Integer; var AvailabilityEntry_Date: Record "Availability Entry"; var NextEntryNo: Integer)
     var
         AvailEntryEventBridge: Codeunit "Avail Entry Event Bridge";
         Insert: Boolean;
@@ -168,14 +168,14 @@ codeunit 5232679 "Availability Entry Mgt"
             AvailabilityEntry_Date."Immediate Availability" := ImmediateAvailability;
             AvailabilityEntry_Date."Incl. Overdue Pos. Adjmts." := InclOverduePosAdjmts;
             AvailabilityEntry_Date."Plan Availability" := PlanAvailability;
-            AvailabilityEntry_Date."Product Planning Code" := ProductPlanningCode;
+            AvailabilityEntry_Date."Prod Deliv Planning Entry No" := ProductPlanningEntryNo;
             AvailabilityEntry_Date."Unit of Measure" := SalesLine."Unit of Measure Code";
             AvailabilityEntry_Date."Qty. per Unit of Measure" := SalesLine."Qty. per Unit of Measure";
         end else begin
             AvailabilityEntry_Date."Immediate Availability" := ImmediateAvailability;
             AvailabilityEntry_Date."Incl. Overdue Pos. Adjmts." := InclOverduePosAdjmts;
             AvailabilityEntry_Date."Plan Availability" := PlanAvailability;
-            AvailabilityEntry_Date."Product Planning Code" := ProductPlanningCode;
+            AvailabilityEntry_Date."Prod Deliv Planning Entry No" := ProductPlanningEntryNo;
         end;
 
         case true of

@@ -287,6 +287,13 @@ page 5232602 "BET FN Purchaser Role Center"
                 RunObject = page "BET FN Advice List";
                 ToolTip = 'Advices';
             }
+            action("Product Delivery Planning")
+            {
+                ApplicationArea = All;
+                Caption = 'Product Delivery Planning';
+                RunObject = page "Product Delivery Planning List";
+                ToolTip = 'Manage delivery planning for items, including delivery dates and rhythms for vendors';
+            }
             action("Warehouse Receipts")
             {
                 ApplicationArea = All;

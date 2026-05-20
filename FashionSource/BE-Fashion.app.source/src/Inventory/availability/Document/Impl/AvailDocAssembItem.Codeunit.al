@@ -93,7 +93,7 @@ codeunit 5232657 "Avail Doc Assemb Item" implements "I Availability Document Cal
                                                                       false,
                                                                       false,
                                                                       false,
-                                                                      '',
+                                                                      0,
                                                                       AvailabilityEntry,
                                                                       NextEntryNo);
                 until AssemblyHeader.Next() = 0;

@@ -1,5 +1,6 @@
 ﻿/// <summary>
 /// [product-planning]
+/// OBSOLETE: Replaced by "Product Delivery Planning"
 /// Modules: 
 /// </summary>
 table 5079305 "BET FN Product Planning"
@@ -8,13 +9,16 @@ table 5079305 "BET FN Product Planning"
     //                        - Code angepasst
     //                        - Parameter in Fkt. "FindPlan" gelöscht
 
-    Caption = 'Product Planning';
+    Caption = 'Product Planning (Obsolete)';
     DrillDownPageId = "BET FN Product Planning List";
     LookupPageId = "BET FN Product Planning List";
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
+    ObsoleteState = Pending;
+    ObsoleteReason = 'Replaced by "Product Delivery Planning" (Table 5232599) with flexible search priority configuration.';
+    ObsoleteTag = '28.0';
     Permissions = tabledata "BET FN Colours Assigned" = r,
                       tabledata "BET FN Division" = r,
                       tabledata "BET FN Fashion Setup" = r,
@@ -177,6 +181,7 @@ table 5079305 "BET FN Product Planning"
 
     /// <summary>
     /// FindProductPlan.
+    /// OBSOLETE: Use Prod Deliv Planning Mgt codeunit instead.
     /// </summary>
     /// <param name="ItemNo">Code[20].</param>
     /// <param name="ColourCode">Code[35].</param>
@@ -187,6 +192,7 @@ table 5079305 "BET FN Product Planning"
     /// <param name="FirstDeliveryDate">Date.</param>
     /// <param name="PlanningCode">VAR Code[20].</param>
     /// <returns>Return variable FullAvailabDate of type Date.</returns>
+    [Obsolete('Use "Prod Deliv Planning Mgt" codeunit instead. Season is no longer used in new logic.', '27.6')]
     procedure FindProductPlan(ItemNo: Code[20]; ColourCode: Code[35]; VendorNo: Code[20]; DivisCode: Code[10]; ItemCatCode: Code[20]; SeasCode: Code[10]; FirstDeliveryDate: Date; var PlanningCode: Code[20]) FullAvailabDate: Date
     var
         Divis: Record "BET FN Division";
@@ -294,9 +300,11 @@ table 5079305 "BET FN Product Planning"
 
     /// <summary>
     /// AssistEdit.
+    /// OBSOLETE: Old table functionality.
     /// </summary>
     /// <param name="OldPlanning_PT">Record "BET FN Product Planning".</param>
     /// <returns>Return value of type Boolean.</returns>
+    [Obsolete('Part of obsolete "BET FN Product Planning" table. Use "Product Delivery Planning" instead.', '27.6')]
     procedure AssistEdit(OldPlanning_PT: Record "BET FN Product Planning"): Boolean
     var
         ProdPlanning_LT: Record "BET FN Product Planning";
@@ -314,8 +322,10 @@ table 5079305 "BET FN Product Planning"
 
     /// <summary>
     /// SetCompanyName.
+    /// OBSOLETE: Old table functionality.
     /// </summary>
     /// <param name="CompanyName_P">Text[30].</param>
+    [Obsolete('Part of obsolete "BET FN Product Planning" table. Use "Product Delivery Planning" instead.', '27.6')]
     procedure SetCompanyName(CompanyName_P: Text[30])
     begin
         CompanyName_G := CompanyName_P;
@@ -323,10 +333,12 @@ table 5079305 "BET FN Product Planning"
 
     /// <summary>
     /// PlanExistsForItem.
+    /// OBSOLETE: Old table functionality.
     /// </summary>
     /// <param name="Item_PT">Record Item.</param>
     /// <param name="ProdPlanning_PT">VAR Record "BET FN Product Planning".</param>
     /// <returns>Return variable Found of type Boolean.</returns>
+    [Obsolete('Part of obsolete "BET FN Product Planning" table. Use "Prod Deliv Planning Mgt".FindBestMatch() instead.', '27.6')]
     procedure PlanExistsForItem(Item_PT: Record Item; var ProdPlanning_PT: Record "BET FN Product Planning") Found: Boolean
     var
         ColourAssi_LT: Record "BET FN Colours Assigned";

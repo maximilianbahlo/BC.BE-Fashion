@@ -1,5 +1,7 @@
 namespace BeTerna.Fashion.PDM;
 
+using BeTerna.Fashion.Manufactoring.ProductPlanning;
+
 permissionset 5079290 "Gen-PDM - View"
 {
     Assignable = false;
@@ -8,5 +10,8 @@ permissionset 5079290 "Gen-PDM - View"
     Permissions =
         tabledata "BET FN PDM Cue" = R,
         tabledata "BET FN PDM Setup" = R,
-        tabledata "BET FN Product Planning" = R;
+#pragma warning disable AL0432
+        tabledata "BET FN Product Planning" = R,
+#pragma warning restore AL0432
+        tabledata "Product Delivery Planning" = R;
 }

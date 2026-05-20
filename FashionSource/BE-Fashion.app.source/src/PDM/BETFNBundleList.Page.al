@@ -18,7 +18,7 @@ page 5079318 "BET FN Bundle List"
     Extensible = true;
     Permissions = tabledata "BET FN Fashion Dimensions" = r,
                       tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN Product Planning" = r,
+                      tabledata "Product Delivery Planning" = r,
                       tabledata "Item" = r;
 
     layout
@@ -883,27 +883,12 @@ page 5079318 "BET FN Bundle List"
                 }
                 action("Pla&nned Delivery Dates")
                 {
-                    Caption = 'Planned Delivery Dates';
-                    ToolTip = 'Planned Delivery Dates';
+                    Caption = 'Planned Delivery Planning';
+                    ToolTip = 'Planned Delivery Planning';
                     Image = CalendarWorkcenter;
                     Visible = false;
-
-                    trigger OnAction()
-                    var
-                        BETFNFashionSetup: Record "BET FN Fashion Setup";
-                        BETFNProductPlanning: Record "BET FN Product Planning";
-                        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
-                        PageManagement: Codeunit "Page Management";
-                        NoProductPlanDefinedErr: Label 'No Product Plan defined for Season %1.', Comment = '%1';
-                    begin
-                        BETFNFashionSetup.Get();
-                        if BETFNFashionSetup."Current Purchase Season" = '' then
-                            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", BETFNFashionSetup.FieldNo("Current Purchase Season"));
-                        if not BETFNProductPlanning.PlanExistsForItem(Rec, BETFNProductPlanning) then
-                            Error(NoProductPlanDefinedErr, BETFNFashionSetup."Current Purchase Season")
-                        else
-                            PageManagement.PageRunModal(BETFNProductPlanning);
-                    end;
+                    RunObject = page "Product Delivery Planning List";
+                    RunPageLink = "Item No." = field("No.");
                 }
                 group("Documents Group")
                 {
