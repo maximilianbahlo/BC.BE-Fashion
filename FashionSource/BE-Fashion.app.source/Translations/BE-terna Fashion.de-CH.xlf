@@ -216686,25 +216686,25 @@
         </trans-unit>
         <trans-unit id="Page 3259167961 - Action 2355115399 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Create Variants</source>
-          <target state="needs-translation"/>
+          <target state="translated">Varianten erstellen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Search Vrnts FactB - Action BET FN Create &amp;Variants - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3259167961 - Action 2355115399 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Create Variants</source>
-          <target state="needs-translation"/>
+          <target state="translated">Varianten erstellen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Search Vrnts FactB - Action BET FN Create &amp;Variants - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3259167961 - Action 2189147344 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Open the overview of variants assigned to this item.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Öffnet die Übersicht der diesem Artikel zugeordneten Varianten.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Search Vrnts FactB - Action BET FN Show Assigned Variants - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3259167961 - Action 2189147344 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Assigned Variants</source>
-          <target state="needs-translation"/>
+          <target state="translated">Zugeordnete Varianten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Search Vrnts FactB - Action BET FN Show Assigned Variants - Property Caption</note>
         </trans-unit>
@@ -230703,13 +230703,13 @@
         </trans-unit>
         <trans-unit id="Page 2004785774 - Action 2355115399 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Create Variants</source>
-          <target state="needs-translation"/>
+          <target state="translated">Varianten erstellen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Variants FactB - Action BET FN Create &amp;Variants - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2004785774 - Action 2355115399 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Create Variants</source>
-          <target state="needs-translation"/>
+          <target state="translated">Varianten erstellen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Variants FactB - Action BET FN Create &amp;Variants - Property Caption</note>
         </trans-unit>
@@ -244701,19 +244701,19 @@
         </trans-unit>
         <trans-unit id="Page 2059003031 - Action 2584381049 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Create a new Quality Check entry.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Erstellt einen neuen Qualitätsprüfungseintrag.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Quality Check Ovv FactB - Action New Quality Check - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2059003031 - Action 2584381049 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>New Quality Check</source>
-          <target state="needs-translation"/>
+          <target state="translated">Neue Qualitätsprüfung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Quality Check Ovv FactB - Action New Quality Check - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2059003031 - Action 2584381049 - Method 1377591017 - NamedType 1306343010" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item No. context is required to create a new Quality Check.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Zum Erstellen einer neuen Qualitätsprüfung ist ein Artikelnr.-Kontext erforderlich.</target>
           <note from="Developer" annotates="general" priority="2">Shown when the factbox action is used without an item context.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Quality Check Ovv FactB - Action New Quality Check - Method OnAction - NamedType ItemContextRequiredErr</note>
         </trans-unit>
