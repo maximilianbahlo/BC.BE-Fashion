@@ -1867,7 +1867,6 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         BETFNKeepInStockQties.SetCurrentKey("Item No.", "Variant Code", "Location Code", "Starting Date");
         BETFNKeepInStockQties.SetRange("Item No.", BETFNInventoryMatrix."Item No.");
         BETFNKeepInStockQties.SetRange("Location Code", LocationCode);
-        BETFNKeepInStockQties.SetFilter("Keep in Stock Quantity", '>%1', 0);
         BETFNKeepInStockQties.SetFilter("Starting Date", '..%1', StartDateKeepInStockQty);
         BETFNKeepInStockQties.SetFilter("Ending Date", '%1..|%2', InventoryMatrixFilterGlobal."Ending Date Keep in Stock Qty.", 0D);
         BETFNKeepInStockQties.SetLoadFields("Keep in Stock Quantity");
@@ -1923,7 +1922,6 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                 BETFNKeepInStockQties.SetRange("Item No.", TempBETFNItemVariantStructure."Item No.");
                 BETFNKeepInStockQties.SetRange("Variant Code", '');
                 BETFNKeepInStockQties.SetRange("Location Code", LocationCode);
-                BETFNKeepInStockQties.SetFilter("Keep in Stock Quantity", '>%1', 0);
                 BETFNKeepInStockQties.SetFilter("Starting Date", '..%1', StartDateKeepInStockQty);
                 BETFNKeepInStockQties.SetFilter("Ending Date", '%1..|%2', InventoryMatrixFilterGlobal."Ending Date Keep in Stock Qty.", 0D);
                 if BETFNKeepInStockQties.FindLast() then begin
