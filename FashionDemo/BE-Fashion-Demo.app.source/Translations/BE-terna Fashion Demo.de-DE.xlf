@@ -27,6 +27,168 @@
           <note from="Developer" annotates="general" priority="2" />
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Label Mgmt - NamedType PieceLbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 1312350451 - NamedType 1679677938" size-unit="char" translate="yes" xml:space="preserve">
+          <source>CentralWarehouseWholesale</source>
+          <target state="translated">Zentrallager GH (einfach)</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory General Label Mgmt - NamedType CentralWarehouseWholesaleLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1312350451 - NamedType 3805661224" size-unit="char" translate="yes" xml:space="preserve">
+          <source>CentralWarehouseBinManaged</source>
+          <target state="translated">Zentrallager GH (Stpl.gef.)</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory General Label Mgmt - NamedType CentralWarehouseBinManagedLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1312350451 - NamedType 2997493768" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FloatingGoodsCentralWarehouse</source>
+          <target state="translated">Avislager f. ZL GH (einfach)</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory General Label Mgmt - NamedType FloatingGoodsCentralWarehouseLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1312350451 - NamedType 3832162969" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FloatingGoodsForWarehouse03</source>
+          <target state="translated">Avislager f. ZL GH (Stpl.gef.)</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory General Label Mgmt - NamedType FloatingGoodsForWarehouse03Lbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1312350451 - NamedType 2895371882" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Branch Store Berlin</source>
+          <target state="translated">Filiallager Berlin</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory General Label Mgmt - NamedType DescBranchStoreBerlinLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1312350451 - NamedType 1543982693" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Branch Store Cologne</source>
+          <target state="translated">Filiallager Köln</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory General Label Mgmt - NamedType DescBranchStoreCologneLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1312350451 - NamedType 2872686216" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Branch Store Darmstadt</source>
+          <target state="translated">Filiallager Darmstadt</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory General Label Mgmt - NamedType DescBranchStoreDarmstadtLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1312350451 - NamedType 434237561" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Branch Store Dresden</source>
+          <target state="translated">Filiallager Dresden</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory General Label Mgmt - NamedType DescBranchStoreDresdenLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1312350451 - NamedType 3643323962" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Branch Store Halle (Saale)</source>
+          <target state="translated">Filiallager Halle (Saale)</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory General Label Mgmt - NamedType DescBranchStoreHalleSaaleLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1312350451 - NamedType 759116325" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Branch Store Heidelberg</source>
+          <target state="translated">Filiallager Heidelberg</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory General Label Mgmt - NamedType DescBranchStoreHeidelbergLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1312350451 - NamedType 13754768" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Branch Store Leipzig</source>
+          <target state="translated">Filiallager Leipzig</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory General Label Mgmt - NamedType DescBranchStoreLeipzigLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1312350451 - NamedType 3475701704" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Branch Store Munich</source>
+          <target state="translated">Filiallager München</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory General Label Mgmt - NamedType DescBranchStoreMunichLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1312350451 - NamedType 1480790634" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Branch Store Munster</source>
+          <target state="translated">Filiallager Münster</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory General Label Mgmt - NamedType DescBranchStoreMunsterLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1312350451 - NamedType 104903362" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Branch Store Oldenburg</source>
+          <target state="translated">Filiallager Oldenburg</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory General Label Mgmt - NamedType DescBranchStoreOldenburgLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1312350451 - NamedType 2097896654" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Branch Store Stuttgart</source>
+          <target state="translated">Filiallager Stuttgart</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory General Label Mgmt - NamedType DescBranchStoreStuttgartLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1312350451 - NamedType 3884208829" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Branch Store Vienna</source>
+          <target state="translated">Filiallager Wien</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory General Label Mgmt - NamedType DescBranchStoreViennaLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1312350451 - NamedType 973142425" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Central Warehouse Wholesale (bin-managed)</source>
+          <target state="translated">Zentrallager GH (stellplatzgef.)</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory General Label Mgmt - NamedType DescCentralWHBinManagedLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1312350451 - NamedType 1787780908" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Central Warehouse Retail</source>
+          <target state="translated">Zentrallager EH</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory General Label Mgmt - NamedType DescCentralWHRetailLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1312350451 - NamedType 383295895" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Central Warehouse Wholesale (simple)</source>
+          <target state="translated">Zentrallager GH (einfach)</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory General Label Mgmt - NamedType DescCentralWHWholesaleLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1312350451 - NamedType 1821651600" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Floating Goods for Central WH (bin-managed)</source>
+          <target state="translated">Avislager für Zentrallager GH (stellplatzgef.)</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory General Label Mgmt - NamedType DescFloatingGoodsCWHBinMgdLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1312350451 - NamedType 303421947" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Floating Goods for Central WH (simple)</source>
+          <target state="translated">Avislager für Zentrallager GH (einfach)</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory General Label Mgmt - NamedType DescFloatingGoodsCWHSimpleLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1312350451 - NamedType 2212210650" size-unit="char" translate="yes" xml:space="preserve">
+          <source>QA Warehouse</source>
+          <target state="translated">QS-Lager</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory General Label Mgmt - NamedType DescQAWarehouseLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1312350451 - NamedType 479399563" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Raw Material Warehouse</source>
+          <target state="translated">Rohstofflager</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory General Label Mgmt - NamedType DescRawMaterialWarehouseLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1312350451 - NamedType 3851128945" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Returns Warehouse</source>
+          <target state="translated">Retourenlager</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory General Label Mgmt - NamedType DescReturnsWarehouseLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1312350451 - NamedType 3900226462" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sample Warehouse (bin-managed)</source>
+          <target state="translated">Musterlager (stellplatzgef.)</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory General Label Mgmt - NamedType DescSampleWHBinManagedLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1312350451 - NamedType 1510018846" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sample Warehouse Floating Goods</source>
+          <target state="translated">Avislager für Musterlager</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory General Label Mgmt - NamedType DescSampleWHFloatingGoodsLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1312350451 - NamedType 1325354894" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Vendor Warehouse</source>
+          <target state="translated">Lieferantenlager</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory General Label Mgmt - NamedType DescVendorWarehouseLbl</note>
+        </trans-unit>
       </group>
     </body>
   </file>

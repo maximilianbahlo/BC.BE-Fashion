@@ -12,6 +12,29 @@ codeunit 5399153 "Inventory General Label Mgmt"
         CentralWarehouseBinManagedLbl: Label 'CentralWarehouseBinManaged';
         CentralWarehouseRetailLbl: Label 'CentralWarehouseRetail';
         CentralWarehouseWholesaleLbl: Label 'CentralWarehouseWholesale';
+        DescBranchStoreBerlinLbl: Label 'Branch Store Berlin';
+        DescBranchStoreCologneLbl: Label 'Branch Store Cologne';
+        DescBranchStoreDarmstadtLbl: Label 'Branch Store Darmstadt';
+        DescBranchStoreDresdenLbl: Label 'Branch Store Dresden';
+        DescBranchStoreHalleSaaleLbl: Label 'Branch Store Halle (Saale)';
+        DescBranchStoreHeidelbergLbl: Label 'Branch Store Heidelberg';
+        DescBranchStoreLeipzigLbl: Label 'Branch Store Leipzig';
+        DescBranchStoreMunichLbl: Label 'Branch Store Munich';
+        DescBranchStoreMunsterLbl: Label 'Branch Store Munster';
+        DescBranchStoreOldenburgLbl: Label 'Branch Store Oldenburg';
+        DescBranchStoreStuttgartLbl: Label 'Branch Store Stuttgart';
+        DescBranchStoreViennaLbl: Label 'Branch Store Vienna';
+        DescCentralWHBinManagedLbl: Label 'Central Warehouse Wholesale (bin-managed)';
+        DescCentralWHRetailLbl: Label 'Central Warehouse Retail';
+        DescCentralWHWholesaleLbl: Label 'Central Warehouse Wholesale (simple)';
+        DescFloatingGoodsCWHBinMgdLbl: Label 'Floating Goods for Central WH (bin-managed)';
+        DescFloatingGoodsCWHSimpleLbl: Label 'Floating Goods for Central WH (simple)';
+        DescQAWarehouseLbl: Label 'QA Warehouse';
+        DescRawMaterialWarehouseLbl: Label 'Raw Material Warehouse';
+        DescReturnsWarehouseLbl: Label 'Returns Warehouse';
+        DescSampleWHBinManagedLbl: Label 'Sample Warehouse (bin-managed)';
+        DescSampleWHFloatingGoodsLbl: Label 'Sample Warehouse Floating Goods';
+        DescVendorWarehouseLbl: Label 'Vendor Warehouse';
         FloatingGoodsCentralWarehouseLbl: Label 'FloatingGoodsCentralWarehouse';
         FloatingGoodsForWarehouse03Lbl: Label 'FloatingGoodsForWarehouse03';
         Loc01ATok: Label '01A';
@@ -471,6 +494,121 @@ codeunit 5399153 "Inventory General Label Mgmt"
     procedure GetCentralWarehouseWholesaleLbl(): Text[30]
     begin
         exit(CentralWarehouseWholesaleLbl);
+    end;
+
+    procedure GetDescBranchStoreBerlinLbl(): Text[50]
+    begin
+        exit(DescBranchStoreBerlinLbl);
+    end;
+
+    procedure GetDescBranchStoreCologneLbl(): Text[50]
+    begin
+        exit(DescBranchStoreCologneLbl);
+    end;
+
+    procedure GetDescBranchStoreDarmstadtLbl(): Text[50]
+    begin
+        exit(DescBranchStoreDarmstadtLbl);
+    end;
+
+    procedure GetDescBranchStoreDresdenLbl(): Text[50]
+    begin
+        exit(DescBranchStoreDresdenLbl);
+    end;
+
+    procedure GetDescBranchStoreHalleSaaleLbl(): Text[50]
+    begin
+        exit(DescBranchStoreHalleSaaleLbl);
+    end;
+
+    procedure GetDescBranchStoreHeidelbergLbl(): Text[50]
+    begin
+        exit(DescBranchStoreHeidelbergLbl);
+    end;
+
+    procedure GetDescBranchStoreLeipzigLbl(): Text[50]
+    begin
+        exit(DescBranchStoreLeipzigLbl);
+    end;
+
+    procedure GetDescBranchStoreMunichLbl(): Text[50]
+    begin
+        exit(DescBranchStoreMunichLbl);
+    end;
+
+    procedure GetDescBranchStoreMunsterLbl(): Text[50]
+    begin
+        exit(DescBranchStoreMunsterLbl);
+    end;
+
+    procedure GetDescBranchStoreOldenburgLbl(): Text[50]
+    begin
+        exit(DescBranchStoreOldenburgLbl);
+    end;
+
+    procedure GetDescBranchStoreStuttgartLbl(): Text[50]
+    begin
+        exit(DescBranchStoreStuttgartLbl);
+    end;
+
+    procedure GetDescBranchStoreViennaLbl(): Text[50]
+    begin
+        exit(DescBranchStoreViennaLbl);
+    end;
+
+    procedure GetDescCentralWHBinManagedLbl(): Text[50]
+    begin
+        exit(DescCentralWHBinManagedLbl);
+    end;
+
+    procedure GetDescCentralWHRetailLbl(): Text[50]
+    begin
+        exit(DescCentralWHRetailLbl);
+    end;
+
+    procedure GetDescCentralWHWholesaleLbl(): Text[50]
+    begin
+        exit(DescCentralWHWholesaleLbl);
+    end;
+
+    procedure GetDescFloatingGoodsCWHBinMgdLbl(): Text[50]
+    begin
+        exit(DescFloatingGoodsCWHBinMgdLbl);
+    end;
+
+    procedure GetDescFloatingGoodsCWHSimpleLbl(): Text[50]
+    begin
+        exit(DescFloatingGoodsCWHSimpleLbl);
+    end;
+
+    procedure GetDescQAWarehouseLbl(): Text[50]
+    begin
+        exit(DescQAWarehouseLbl);
+    end;
+
+    procedure GetDescRawMaterialWarehouseLbl(): Text[50]
+    begin
+        exit(DescRawMaterialWarehouseLbl);
+    end;
+
+    procedure GetDescReturnsWarehouseLbl(): Text[50]
+    begin
+        exit(DescReturnsWarehouseLbl);
+    end;
+
+    procedure GetDescSampleWHBinManagedLbl(): Text[50]
+    begin
+        exit(DescSampleWHBinManagedLbl);
+    end;
+
+    procedure GetDescSampleWHFloatingGoodsLbl(): Text[50]
+    begin
+        exit(DescSampleWHFloatingGoodsLbl);
+    end;
+
+    procedure GetDescVendorWarehouseLbl(): Text[50]
+    begin
+        exit(DescVendorWarehouseLbl);
     end;
 
     procedure GetFloatingGoodsCentralWarehouseLbl(): Text[30]
