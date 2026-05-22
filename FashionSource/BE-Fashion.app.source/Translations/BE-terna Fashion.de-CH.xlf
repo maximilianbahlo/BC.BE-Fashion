@@ -1343,13 +1343,13 @@
         </trans-unit>
         <trans-unit id="PermissionSet 21642039 - Property 2879900210" maxwidth="30" size-unit="char" translate="yes" xml:space="preserve">
           <source>FN Bookkeeper, Edit</source>
-          <target state="needs-translation"/>
+          <target state="translated">FN Buchhalter bearbeiten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Bookkeeper, Edit - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 1666828408 - Property 2879900210" maxwidth="30" size-unit="char" translate="yes" xml:space="preserve">
           <source>FN Bookkeeper, View</source>
-          <target state="needs-translation"/>
+          <target state="translated">FN Buchhalter anzeigen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet FN Bookkeeper, View - Property Caption</note>
         </trans-unit>
@@ -8759,19 +8759,19 @@
         </trans-unit>
         <trans-unit id="PermissionSet 3907955171 - Property 2879900210" maxwidth="30" size-unit="char" translate="yes" xml:space="preserve">
           <source>FN Admeasurement Mon., Edit</source>
-          <target state="needs-translation"/>
+          <target state="translated">FN Maßtab.überw. bearbeiten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet MPM - Edit - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 1707030006 - Property 2879900210" maxwidth="30" size-unit="char" translate="yes" xml:space="preserve">
           <source>FN Admeasurement Mon., Setup</source>
-          <target state="needs-translation"/>
+          <target state="translated">FN Maßtab.überw. einrichten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet MPM - Setup - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 204763620 - Property 2879900210" maxwidth="30" size-unit="char" translate="yes" xml:space="preserve">
           <source>FN Admeasurement Mon., View</source>
-          <target state="needs-translation"/>
+          <target state="translated">FN Maßtab.überw. anzeigen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet MPM - View - Property Caption</note>
         </trans-unit>
@@ -11879,19 +11879,19 @@
         </trans-unit>
         <trans-unit id="PermissionSet 3729189025 - Property 2879900210" maxwidth="30" size-unit="char" translate="yes" xml:space="preserve">
           <source>FN Restacking Instr., Edit</source>
-          <target state="needs-translation"/>
+          <target state="translated">FN Umpackanw. bearbeiten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet REI - Edit - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 463936832 - Property 2879900210" maxwidth="30" size-unit="char" translate="yes" xml:space="preserve">
           <source>FN Restacking Instr., Setup</source>
-          <target state="needs-translation"/>
+          <target state="translated">FN Umpackanw. einrichten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet REI - Setup - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 1851649346 - Property 2879900210" maxwidth="30" size-unit="char" translate="yes" xml:space="preserve">
           <source>FN Restacking Instr., View</source>
-          <target state="needs-translation"/>
+          <target state="translated">FN Umpackanw. anzeigen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet REI - View - Property Caption</note>
         </trans-unit>
@@ -12077,19 +12077,19 @@
         </trans-unit>
         <trans-unit id="PermissionSet 189054083 - Property 2879900210" maxwidth="30" size-unit="char" translate="yes" xml:space="preserve">
           <source>FN Sales Order Dist., Edit</source>
-          <target state="needs-translation"/>
+          <target state="translated">FN VK-Auftr.Vert. bearbeiten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet SOD - Edit - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 1173200982 - Property 2879900210" maxwidth="30" size-unit="char" translate="yes" xml:space="preserve">
           <source>FN Sales Order Dist., Setup</source>
-          <target state="needs-translation"/>
+          <target state="translated">FN VK-Auftr.Vert. einrichten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet SOD - Setup - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 780829828 - Property 2879900210" maxwidth="30" size-unit="char" translate="yes" xml:space="preserve">
           <source>FN Sales Order Dist., View</source>
-          <target state="needs-translation"/>
+          <target state="translated">FN VK-Auftr.Vert. anzeigen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet SOD - View - Property Caption</note>
         </trans-unit>
@@ -211889,7 +211889,7 @@
         </trans-unit>
         <trans-unit id="Page 2488649014 - Control 4277715959 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Location Filter. The sum line can include inactive locations, but location-specific lines are shown only for active locations, main warehouse locations, and in-transit locations when there is a Transfer Route.</source>
-          <target state="translated">Legt den Standortfilter fest. Die Summenzeile kann inaktive Standorte enthalten, lagerortspezifische Zeilen werden jedoch nur für aktive Lagerorte, Zentrallager und Transitlagerorte angezeigt, sofern eine Umalgerungsroute vorhanden ist.</target>
+          <target state="translated">Legt den Lagerortfilter fest. Die Summenzeile kann inaktive Lagerorte enthalten, lagerortspezifische Zeilen werden jedoch nur für aktive Lagerorte, Zentrallager und Transitlagerorte angezeigt, sofern eine Umlagerungsroute vorhanden ist.</target>
           <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Inventory Matrix - Control Location Filter - Property ToolTip</note>
