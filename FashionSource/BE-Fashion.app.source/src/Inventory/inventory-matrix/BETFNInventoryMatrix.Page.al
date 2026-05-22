@@ -316,7 +316,7 @@ page 5079316 "BET FN Inventory Matrix"
                     }
                     field("Location Filter"; LocationFilterGlobal)
                     {
-                        ToolTip = 'Specifies the Location Filter.';
+                        ToolTip = 'Specifies the Location Filter. The sum line can include inactive locations, but location-specific lines are shown only for active locations, main warehouse locations, and in-transit locations when there is a Transfer Route.';
                         Caption = 'Location Filter';
                         QuickEntry = false;
 

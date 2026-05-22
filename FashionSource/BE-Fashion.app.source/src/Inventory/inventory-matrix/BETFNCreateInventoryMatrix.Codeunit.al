@@ -25,6 +25,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
 
     var
         InventoryMatrixFilterGlobal: Record "BET FN Inventory Matrix";
+        SumInclInactiveLbl: Label ' (sum incl. inactive locations)';
         ItemsWithInventoryOnly_G: Boolean;
         BETFNTypeofSortingGlobal: Enum "BET FN Type of Sorting";
         CurrSizeLineNo_G: Integer;
@@ -472,7 +473,10 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         if Location_LT.Get(LocationCode_P) then
             InventoryMatrix_PT."Location Name" := Location_LT.Name;
         InventoryMatrix_PT."Item Description" := Item_LT.Description;
-        InventoryMatrix_PT.Text := CopyStr(InventoryMatrix_PT.Colour + '  ' + InventoryMatrix_PT."Colour Description", 1, 50);
+        if LocationCode_P = '' then
+            InventoryMatrix_PT.Text := CopyStr(InventoryMatrix_PT.Colour + '  ' + InventoryMatrix_PT."Colour Description" + SumInclInactiveLbl, 1, 50)
+        else
+            InventoryMatrix_PT.Text := CopyStr(InventoryMatrix_PT.Colour + '  ' + InventoryMatrix_PT."Colour Description", 1, 50);
         InventoryMatrix_PT."Size Line No." := CurrSizeLineNo_G;
         InventoryMatrix_PT.Modify();
 
@@ -614,7 +618,10 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         end;
 
         BETFNInventoryMatrix."Item Description" := Item.Description;
-        BETFNInventoryMatrix.Text := CopyStr(BETFNInventoryMatrix.Colour + '  ' + BETFNInventoryMatrix."Colour Description", 1, 50);
+        if LocationCode = '' then
+            BETFNInventoryMatrix.Text := CopyStr(BETFNInventoryMatrix.Colour + '  ' + BETFNInventoryMatrix."Colour Description" + SumInclInactiveLbl, 1, 50)
+        else
+            BETFNInventoryMatrix.Text := CopyStr(BETFNInventoryMatrix.Colour + '  ' + BETFNInventoryMatrix."Colour Description", 1, 50);
         BETFNInventoryMatrix."Size Line No." := SizeLineNo;
         BETFNInventoryMatrix.Modify();
 
