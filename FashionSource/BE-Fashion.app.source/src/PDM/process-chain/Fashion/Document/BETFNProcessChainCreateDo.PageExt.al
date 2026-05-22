@@ -66,6 +66,10 @@ pageextension 5079298 "BET FN Process Chain Create Do" extends "Process Chain Cr
         modify("Variant Code")
         {
             Editable = VariantCodeEditable;
+            trigger OnAfterValidate()
+            begin
+                CurrPage.Update(false);
+            end;
         }
     }
 
