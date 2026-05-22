@@ -33,7 +33,13 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             TableRelation = "BET FN Season";
             ToolTip = 'Specifies the Season.';
             trigger OnValidate()
+            var
+                IsHandled: Boolean;
             begin
+                BETFNOnBeforeValidateSeason(Rec, xRec, CurrFieldNo, IsHandled);
+                if IsHandled then
+                    exit;
+
                 OnAfterValidateSeason(Rec);
             end;
         }
@@ -943,8 +949,12 @@ tableextension 5407857 "BET FN Item Ext" extends Item
 
     local procedure OnAfterValidateSeason(var Item: Record Item)
     var
+        BETFNSeason: Record "BET FN Season";
         CorrectionMgtItem_LC: Codeunit "BET FN Correction Mgt Item";
     begin
+        if BETFNSeason.Get(Item."BET FN Season") then
+            Item."BET FN Season Type" := BETFNSeason."Season Type";
+
         // [item-correction] Create item correction entry for modified season.
         CorrectionMgtItem_LC.CreateCorrectionEntryLineForSeason(Item, xRec, CurrFieldNo);
     end;
@@ -1111,5 +1121,10 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         ItemFunctions_LC: Codeunit "BET FN Item Functions";
     begin
         ItemFunctions_LC.OnAfterValidateRetailConsigmentType_FN(Item, xItem, CurrentFieldNo);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure BETFNOnBeforeValidateSeason(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer; var IsHandled: Boolean)
+    begin
     end;
 }
