@@ -1,0 +1,120 @@
+{
+	"settings": {
+		//#region AL
+		"al.enableCodeAnalysis": true,
+		"al.enableCodeActions": true,
+		"al.incrementalBuild": true,
+		"al.assemblyProbingPaths": [
+			".netpackages"
+		],
+		"al.compilationOptions": {
+			"generateReportLayout": true,
+			"parallel": true,
+			"maxDegreeOfParallelism": 4
+		},
+		"al.packageCachePath": ".alpackages",
+		"git.ignoreLimitWarning": true,
+		"git.addAICoAuthor": "off",
+		"al.codeAnalyzers": [
+			"${CodeCop}",
+			"${UICop}",
+			"${AppSourceCop}",
+			"${analyzerFolder}ALCops.ApplicationCop.dll",
+			"${analyzerFolder}ALCops.DocumentationCop.dll",
+			"${analyzerFolder}ALCops.FormattingCop.dll",
+			"${analyzerFolder}ALCops.LinterCop.dll",
+			"${analyzerFolder}ALCops.PlatformCop.dll",
+			"${analyzerFolder}ALCops.TestAutomationCop.dll",
+			"${analyzerFolder}ALCops.Common.dll"
+		],
+		"alcops.automaticUpdates": true,
+		"alcops.updateNotification": "notify-only",
+		"alcops.versionChannel": "stable",
+		"alcops.checkUpdateInterval": 24,
+		"al.ruleSetPath": "rulesets\\BE-Fashion.ruleset.json",
+		"[al]": {
+			"editor.formatOnSave": true,
+			"editor.defaultFormatter": "ms-dynamics-smb.al"
+		},
+		"objectIdNinja.disableDeletionTracking": true,
+		//endregion
+		//#region Editor
+		"editor.codeLens": true,
+		"[json][jsonc]": {
+			"editor.formatOnSave": true,
+			"editor.defaultFormatter": "vscode.json-language-features"
+		},
+		"git.branchPrefix": "feature/",
+		//#endregion
+		//#region Copilot
+		"chat.agentFilesLocations": {
+			"../.github/agents": true,
+		},
+		"github.copilot.chat.codeGeneration.useInstructionFiles": true,
+		"github.copilot.chat.commitMessageGeneration.instructions": [
+			{
+				"file": "copilot/CopilotCommitMessageInstructions.yml"
+			}
+		],
+		"todo-tree.general.tags": [
+			"EVENT",
+			"PERFORMANCE",
+			"REFACTOR",
+			"TODO"
+		]
+		//#endregion
+	},
+	"folders": [
+		{
+			"name": "BE-Fashion",
+			"path": "FashionSource\\BE-Fashion.app.source"
+		},
+		{
+			"name": "BE-Fashion-Tests",
+			"path": "FashionSource\\BE-Fashion-Tests.app.source"
+		},
+		{
+			"name": "BE-Fashion-Demo",
+			"path": "FashionDemo\\BE-Fashion-Demo.app.source"
+		},
+		{
+			"name": "AL-Go-Source",
+			"path": "FashionSource\\.AL-Go"
+		},
+		{
+			"name": "AL-Go-Demo",
+			"path": "FashionDemo\\.AL-Go"
+		},
+		{
+			"name": ".github",
+			"path": ".github"
+		},
+		{
+			"path": "scripts"
+		}
+	],
+	"extensions": {
+		"recommendations": [
+			// AL Extension
+			"ms-dynamics-smb.al",
+			// Object Ninja
+			"vjeko.vjeko-al-objid",
+			// Docker
+			"ms-azuretools.vscode-containers",
+			// PRs in VS Code
+			"github.vscode-pull-request-github",
+			// todo tree
+			"gruntfuggly.todo-tree",
+			// auto file names for object name
+			"waldo.crs-al-language-extension",
+			// sync translation files
+			"rvanbekkum.xliff-sync",
+			// extract procedure / add OnBefore Publisher
+			"davidfeldhoff.al-codeactions",
+			// al object wizard / code actions
+			"andrzejzwierzchowski.al-code-outline",
+			// AL Cops - code analyzers
+			"Arthurvdv.alcops"
+		]
+	}
+}
