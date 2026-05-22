@@ -5,16 +5,11 @@
 codeunit 5232621 "BET FN Transfer Customer Mgt"
 {
     Access = Public;
-    Permissions = tabledata "Item" = r,
-                      tabledata "Item Journal Line" = r,
-                      tabledata "Location" = r,
-                      tabledata "Purchase Header" = r,
-                      tabledata "Purchase Line" = r,
-                      tabledata "Sales Header" = r,
-                      tabledata "Sales Line" = r,
-                      tabledata "Source Code Setup" = r,
-                      tabledata "Value Entry" = r,
-                      tabledata "Customer" = r;
+    Permissions = tabledata "Customer" = r,
+        tabledata "Item" = r,
+        tabledata "Location" = r,
+        tabledata "Sales Header" = r,
+        tabledata "Source Code Setup" = r;
 
     /// <summary>
     /// Clears the Buffer in the single instance codeunit that ist used to store global values from cod80.

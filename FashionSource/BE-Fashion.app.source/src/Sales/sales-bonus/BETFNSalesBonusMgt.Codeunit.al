@@ -5,8 +5,8 @@
 codeunit 5079228 "BET FN Sales Bonus Mgt"
 {
     Access = Public;
-    Permissions = tabledata "BET FN Sales Bonus Item" = r,
-                  tabledata "BET FN Fashion Setup" = r;
+    Permissions = tabledata "BET FN Fashion Setup" = r,
+        tabledata "BET FN Sales Bonus Item" = r;
 
     procedure GetSalesBonus_FN(var ItemJournalLine_PT: Record "Item Journal Line")
     var

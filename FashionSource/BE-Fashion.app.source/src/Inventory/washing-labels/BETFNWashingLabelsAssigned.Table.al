@@ -14,7 +14,7 @@ table 5138714 "BET FN Washing Labels Assigned"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Washing Labels" = r,
-                      tabledata "Item" = r;
+        tabledata "Item" = r;
 
     fields
     {

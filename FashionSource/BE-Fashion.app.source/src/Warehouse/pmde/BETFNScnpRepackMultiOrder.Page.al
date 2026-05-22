@@ -9,15 +9,13 @@ page 5407704 "BET FN Scnp Repack Multi Order"
     ApplicationArea = All;
     Extensible = true;
     Permissions = tabledata "BET FN BE Warehouse Setup" = r,
-                      tabledata "BET FN Package Header" = r,
-                      tabledata "BET FN Package Line" = r,
-                      tabledata "BET FN Picking Carriage Header" = r,
-                      tabledata "BET FN Picking Carriage Line" = r,
-                      tabledata "BET FN Shipping Station" = r,
-                      tabledata "BET FN Shipping Unit" = r,
-                      tabledata "Comment Line" = r,
-                      tabledata "Customer" = r,
-                      tabledata "Warehouse Shipment Header" = r;
+        tabledata "BET FN Package Header" = r,
+        tabledata "BET FN Picking Carriage Header" = r,
+        tabledata "BET FN Shipping Station" = r,
+        tabledata "BET FN Shipping Unit" = r,
+        tabledata "Comment Line" = r,
+        tabledata "Customer" = r,
+        tabledata "Warehouse Shipment Header" = r;
 
     layout
     {

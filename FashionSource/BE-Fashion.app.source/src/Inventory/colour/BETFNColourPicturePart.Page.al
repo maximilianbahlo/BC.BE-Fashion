@@ -7,7 +7,7 @@
     SourceTable = "BET FN Colour";
     Extensible = true;
     Permissions = tabledata "BET FN Fashion Document" = r,
-                      tabledata "User Setup" = r;
+        tabledata "User Setup" = r;
 
     layout
     {

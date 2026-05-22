@@ -9,9 +9,7 @@ page 5138729 "BET FN Collection Ln Item Subp"
     SourceTable = Item;
     ApplicationArea = All;
     Extensible = true;
-    Permissions = tabledata "BET FN Fashion Setup" = r,
-                      tabledata "Dimension" = r,
-                      tabledata "Item" = r;
+    Permissions = tabledata "Item" = r;
 
     layout
     {

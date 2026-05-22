@@ -7,9 +7,7 @@ codeunit 5232575 "BET FN Purchase Pr Calc Funcs"
 {
     Access = Public;
     Permissions = tabledata "Item" = r,
-                      tabledata "Item Variant" = r,
-                      tabledata "Purchase Header" = r,
-                      tabledata "Purchase Line" = r;
+        tabledata "Item Variant" = r;
 
     var
         PurchHeader_GT: Record "Purchase Header";

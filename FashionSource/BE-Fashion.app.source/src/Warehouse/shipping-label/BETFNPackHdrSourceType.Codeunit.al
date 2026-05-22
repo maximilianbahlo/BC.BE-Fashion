@@ -1,14 +1,14 @@
 ﻿codeunit 5079308 "BET FN Pack Hdr Source Type" implements "BET SAL Source Type Handler"
 {
     Access = Public;
-    Permissions = tabledata "BET FN Package Header" = rm,
-                      tabledata "Location" = r,
-                      tabledata "Purchase Header" = r,
-                      tabledata "Sales Header" = r,
-                      tabledata "Transfer Header" = r,
-                      tabledata "Warehouse Shipment Header" = r,
-                      tabledata "Warehouse Shipment Line" = r,
-                      tabledata "Shipping Agent Services" = r;
+    Permissions = tabledata "BET FN Package Header" = m,
+        tabledata "Location" = r,
+        tabledata "Purchase Header" = r,
+        tabledata "Sales Header" = r,
+        tabledata "Shipping Agent Services" = r,
+        tabledata "Transfer Header" = r,
+        tabledata "Warehouse Shipment Header" = r,
+        tabledata "Warehouse Shipment Line" = r;
 
 #pragma warning disable AA0150
     procedure CheckReturnLabelCreationBySourceType(var RecordVariant: Variant; var CreateReturnLabel: Boolean)

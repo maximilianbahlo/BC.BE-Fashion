@@ -14,8 +14,7 @@ page 5079368 "BET FN Transfer Line Matrix"
     UsageCategory = None;
     ApplicationArea = All;
     Extensible = true;
-    Permissions = tabledata "BET FN Matrix Buffer" = rmd,
-                      tabledata "Transfer Line" = r;
+    Permissions = tabledata "BET FN Matrix Buffer" = rmd;
 
     layout
     {

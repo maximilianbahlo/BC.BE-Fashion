@@ -8,8 +8,8 @@ codeunit 5240889 "Retail Setup"
 {
     Access = Internal;
     Permissions =
-        tabledata Location = RIMD,
-        tabledata "Warehouse Employee" = RIMD;
+        tabledata Location = r,
+        tabledata "Warehouse Employee" = rim;
 
     trigger OnRun()
     begin

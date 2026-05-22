@@ -14,12 +14,10 @@ page 5407522 "BET FN Item Search Vrnts FactB"
     ApplicationArea = All;
     Extensible = true;
     Permissions = tabledata "BET FN Colours Assigned" = r,
-                      tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN Item Variant Stats Buf" = ri,
-                      tabledata "BET FN Item Search" = r,
-                      tabledata "BET FN Season Colour" = r,
-                      tabledata "Item Variant" = r,
-                      tabledata "Sales Line" = r;
+        tabledata "BET FN Fashion Setup" = r,
+        tabledata "BET FN Item Search" = r,
+        tabledata "BET FN Season Colour" = r,
+        tabledata "Item Variant" = r;
 
     layout
     {

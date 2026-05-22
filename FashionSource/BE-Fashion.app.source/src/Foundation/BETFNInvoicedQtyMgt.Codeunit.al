@@ -6,10 +6,10 @@ codeunit 5079234 "BET FN Invoiced Qty Mgt"
 {
     Access = Public;
 
-    Permissions = tabledata "Sales Shipment Line" = rm,
-                  tabledata "Purch. Rcpt. Line" = rm,
-                  tabledata "Return Receipt Line" = rm,
-                  tabledata "Return Shipment Line" = rm;
+    Permissions = tabledata "Purch. Rcpt. Line" = rm,
+        tabledata "Return Receipt Line" = rm,
+        tabledata "Return Shipment Line" = rm,
+        tabledata "Sales Shipment Line" = rm;
 
     var
         MustBeNegativeErr: Label 'must be negative.';

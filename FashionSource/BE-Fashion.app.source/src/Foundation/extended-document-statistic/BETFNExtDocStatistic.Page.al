@@ -16,9 +16,7 @@ page 5594135 "BET FN Ext. Doc. Statistic"
     ApplicationArea = All;
     UsageCategory = None;
     Extensible = true;
-    Permissions = tabledata "BET FN Ext. Doc. Stat. Buffer" = r,
-                      tabledata "Purchase Header" = r,
-                      tabledata "Sales Header" = r;
+    Permissions = tabledata "BET FN Ext. Doc. Stat. Buffer" = r;
 
     layout
     {

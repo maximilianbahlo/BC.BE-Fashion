@@ -14,8 +14,6 @@ page 5407867 "Item Lot Subpage"
     DeleteAllowed = false;
     InsertAllowed = false;
     Extensible = true;
-    Permissions = tabledata "BET FN Sizes Assigned" = rid,
-                      tabledata "Item Variant" = r;
 
     layout
     {

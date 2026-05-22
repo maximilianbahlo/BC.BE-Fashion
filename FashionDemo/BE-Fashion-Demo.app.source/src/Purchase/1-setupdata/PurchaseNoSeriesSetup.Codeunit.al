@@ -9,7 +9,7 @@ codeunit 5240939 "Purchase No. Series Setup"
 {
     Access = Internal;
     Permissions =
-        tabledata "Vendor Posting Group" = RIMD;
+        tabledata "Vendor Posting Group" = ri;
 
     var
         InventoryLabelMgmt: Codeunit "Inventory General Label Mgmt";

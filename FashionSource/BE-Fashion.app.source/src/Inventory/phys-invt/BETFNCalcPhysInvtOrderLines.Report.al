@@ -10,15 +10,14 @@ report 5079218 "BET FN CalcPhysInvtOrderLines"
     UsageCategory = ReportsAndAnalysis;
     ApplicationArea = All;
     Permissions =
-        tabledata "Phys. Invt. Order Line" = rim,
-        tabledata "Phys. Invt. Order Header" = rm,
-        tabledata Item = r,
         tabledata "BET FN Fashion Setup" = r,
-        tabledata Location = r,
         tabledata Bin = r,
-        tabledata "Item Variant" = r,
         tabledata "Inventory Setup" = r,
+        tabledata Item = r,
         tabledata "Item Ledger Entry" = r,
+        tabledata "Item Variant" = r,
+        tabledata Location = r,
+        tabledata "Phys. Invt. Order Line" = rim,
         tabledata "Warehouse Entry" = r;
 
     dataset

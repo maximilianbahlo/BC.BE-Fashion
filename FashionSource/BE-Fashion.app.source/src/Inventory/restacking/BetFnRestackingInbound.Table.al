@@ -11,8 +11,8 @@ table 5594117 "BET FN Restacking Inbound"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Restacking Inbound" = rmd,
-                      tabledata "BET FN Restacking Scan Request" = r,
-                      tabledata "Item" = r;
+        tabledata "BET FN Restacking Scan Request" = r,
+        tabledata "Item" = r;
 
     fields
     {

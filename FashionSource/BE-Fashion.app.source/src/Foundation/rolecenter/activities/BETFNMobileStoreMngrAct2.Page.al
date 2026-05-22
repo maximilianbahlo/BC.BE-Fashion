@@ -11,7 +11,7 @@ page 5407560 "BET FN Mobile Storemngr Act2"
     ApplicationArea = All;
     Extensible = true;
     Permissions = tabledata "BET FN Mob Storemanager Setup" = r,
-                      tabledata "Transfer Header" = rmi;
+        tabledata "Transfer Header" = im;
 
     layout
     {

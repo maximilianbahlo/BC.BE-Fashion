@@ -5,10 +5,10 @@
 codeunit 5407680 "BET FN MDE Information Mgt"
 {
     Access = Public;
-    Permissions = tabledata "Warehouse Activity Header" = rid,
-                      tabledata "Warehouse Activity Line" = rid,
-                      tabledata "Warehouse Shipment Header" = r,
-                      tabledata "Warehouse Shipment Line" = r;
+    Permissions = tabledata "Warehouse Activity Header" = r,
+        tabledata "Warehouse Activity Line" = r,
+        tabledata "Warehouse Shipment Header" = r,
+        tabledata "Warehouse Shipment Line" = r;
 
     /// <summary>
     /// GetMDEScanTitle.

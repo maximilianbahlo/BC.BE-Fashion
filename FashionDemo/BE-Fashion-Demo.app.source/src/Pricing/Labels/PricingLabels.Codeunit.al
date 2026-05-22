@@ -3,8 +3,6 @@ namespace BeTerna.Fashion.Demo.Pricing;
 codeunit 5240937 "Pricing Labels"
 {
     Access = Internal;
-    Permissions =
-        tabledata "BET FN Price Classification" = rimd;
 
     var
         // ========================================

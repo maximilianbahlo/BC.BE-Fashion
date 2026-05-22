@@ -13,20 +13,20 @@ codeunit 5407531 "Process Chain Upgrade Mgt"
     Subtype = Upgrade;
 
     Permissions =
-                tabledata "Process Chain Task" = RIM,
-                tabledata "Process Chain Templ Hdr" = RIM,
-                tabledata "Process Chain Templ Ln" = RIM,
-                tabledata "Process Chain Hdr" = RIM,
-                tabledata "Process Chain Ln" = RIM,
-                tabledata "Process Chain Hdr Tp As" = RIM,
-                tabledata "Process Chain Setup" = RIM,
-                tabledata "BET FN Fashion Setup" = r,
-                tabledata "BET FN Model Procedure Tasks" = r,
-                tabledata "BET FN Model Procedure Tmplt" = r,
-                tabledata "BET FN Model Proc Tmplt Ln" = r,
-                tabledata "BET FN Process Chain Header" = r,
-                tabledata "BET FN Process Chain Line" = r,
-                tabledata "BET FN Model Procedure Line" = r;
+        tabledata "BET FN Fashion Setup" = r,
+        tabledata "BET FN Model Proc Tmplt Ln" = r,
+        tabledata "BET FN Model Procedure Line" = r,
+        tabledata "BET FN Model Procedure Tasks" = r,
+        tabledata "BET FN Model Procedure Tmplt" = r,
+        tabledata "BET FN Process Chain Header" = r,
+        tabledata "BET FN Process Chain Line" = r,
+        tabledata "Process Chain Hdr" = i,
+        tabledata "Process Chain Hdr Tp As" = i,
+        tabledata "Process Chain Ln" = i,
+        tabledata "Process Chain Setup" = RIM,
+        tabledata "Process Chain Task" = i,
+        tabledata "Process Chain Templ Hdr" = i,
+        tabledata "Process Chain Templ Ln" = i;
     trigger OnUpgradePerCompany()
     var
         UpgradeTagMgt: Codeunit "Upgrade Tag";

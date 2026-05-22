@@ -16,7 +16,7 @@ page 5079467 "BET FN IN SLSRPT"
     ApplicationArea = All;
     Extensible = true;
     Permissions = tabledata "BET FN EDI Setup" = r,
-                      tabledata "BET FN IN SLSRPT Header" = r;
+        tabledata "BET FN IN SLSRPT Header" = r;
 
     layout
     {

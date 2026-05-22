@@ -12,7 +12,7 @@ table 5079419 "BET FN Posted Advice Header"
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
-    Permissions = tabledata "BET FN Posted Advice Line" = rd;
+    Permissions = tabledata "BET FN Posted Advice Line" = d;
 
     fields
     {

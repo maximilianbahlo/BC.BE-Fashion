@@ -9,8 +9,8 @@ table 5594102 "BET FN Pull Back From Location"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Pull Back Header" = rm,
-                      tabledata "Location" = r,
-                      tabledata "Vendor" = r;
+        tabledata "Location" = r,
+        tabledata "Vendor" = r;
 
     fields
     {

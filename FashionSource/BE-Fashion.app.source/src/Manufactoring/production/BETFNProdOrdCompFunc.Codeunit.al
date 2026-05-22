@@ -8,9 +8,9 @@ codeunit 5138726 "BET FN Prod Ord Comp Func"
 
     Access = Public;
     Permissions = tabledata "BET FN Fashion Setup" = r,
-                      tabledata "Item Reference" = r,
-                      tabledata "Item Variant" = r,
-                      tabledata Item = r;
+        tabledata Item = r,
+        tabledata "Item Reference" = r,
+        tabledata "Item Variant" = r;
 
     procedure GetVariant_FN(var ProdLine_PT: Record "Prod. Order Component")
     var

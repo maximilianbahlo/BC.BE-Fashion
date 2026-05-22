@@ -6,7 +6,6 @@
         tabledata "BET FN EDI Error Codes Setup" = r,
         tabledata "BET FN EDI Export Handler" = rm,
         tabledata "BET FN EDI Partner" = r,
-        tabledata "BET FN EDI Setup" = r,
         tabledata "BET FN OUT INVOIC Header" = rm,
         tabledata "Sales Cr.Memo Header" = r,
         tabledata "Sales Cr.Memo Line" = r,

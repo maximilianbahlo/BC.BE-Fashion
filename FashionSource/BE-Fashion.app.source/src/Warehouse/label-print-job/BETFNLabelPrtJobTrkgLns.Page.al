@@ -12,7 +12,7 @@ page 5079323 "BET FN Label Prt Job Trkg Lns"
     SourceTable = "BET FN Label Print Job Trkg Ln";
     Extensible = true;
     Permissions = tabledata "BET FN Label Print Job Line" = r,
-                      tabledata "BET FN Label Print Job Trkg Ln" = r;
+        tabledata "BET FN Label Print Job Trkg Ln" = r;
 
     layout
     {

@@ -4,7 +4,7 @@
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
-    Permissions = tabledata "BET FN Shpg Stations Rel Rpt" = rd;
+    Permissions = tabledata "BET FN Shpg Stations Rel Rpt" = d;
 
     fields
     {

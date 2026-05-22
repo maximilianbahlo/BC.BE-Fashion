@@ -6,16 +6,15 @@ codeunit 5079406 "BET FN Transfer Line Functions"
 {
     Access = Public;
     Permissions = tabledata "BET FN Colours Assigned" = r,
-                      tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN Size Runs Assigned" = r,
-                      tabledata "Bin" = r,
-                      tabledata "Item" = r,
-                      tabledata "Item Reference" = r,
-                      tabledata "Item Variant" = r,
-                      tabledata "Location" = r,
-                      tabledata "Sales & Receivables Setup" = r,
-                      tabledata "Source Code Setup" = r,
-                      tabledata "Transfer Header" = r;
+        tabledata "BET FN Size Runs Assigned" = r,
+        tabledata "Bin" = r,
+        tabledata "Item" = r,
+        tabledata "Item Reference" = r,
+        tabledata "Item Variant" = r,
+        tabledata "Location" = r,
+        tabledata "Sales & Receivables Setup" = r,
+        tabledata "Source Code Setup" = r,
+        tabledata "Transfer Header" = r;
 
     /// <summary>
     /// FillGenBusPostGroupOnTransLine.

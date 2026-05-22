@@ -12,9 +12,9 @@ table 5138657 "BET FN Scenario Dimension"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Planning Level" = r,
-                      tabledata "BET FN Scenario Dimension" = r,
-                      tabledata "BET FN Scenario Dimension Line" = rid,
-                      tabledata "Location" = r;
+        tabledata "BET FN Scenario Dimension" = r,
+        tabledata "BET FN Scenario Dimension Line" = id,
+        tabledata "Location" = r;
 
     fields
     {

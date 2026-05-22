@@ -14,8 +14,6 @@ page 5407841 "BET FN Collective Inv Lt Subp"
     SourceTable = "BET FN Collective Inv Lt Ln";
     ApplicationArea = All;
     Extensible = true;
-    Permissions = tabledata "Sales Cr.Memo Header" = r,
-                      tabledata "Sales Invoice Header" = r;
 
     layout
     {

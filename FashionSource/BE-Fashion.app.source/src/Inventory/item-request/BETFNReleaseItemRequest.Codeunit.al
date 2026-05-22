@@ -7,10 +7,10 @@ codeunit 5079296 "BET FN Release Item Request"
 
     TableNo = "BET FN Item Request Header";
     Access = Public;
-    Permissions = tabledata "BET FN Item Request Header" = rm,
-                      tabledata "BET FN Item Request Line" = rm,
-                      tabledata "BET FN Item Request Setup" = r,
-                      tabledata "Contact" = rmi;
+    Permissions = tabledata "BET FN Item Request Header" = m,
+        tabledata "BET FN Item Request Line" = rm,
+        tabledata "BET FN Item Request Setup" = r,
+        tabledata "Contact" = im;
 
     var
         BETFNItemRequestHeaderGlobal: Record "BET FN Item Request Header";

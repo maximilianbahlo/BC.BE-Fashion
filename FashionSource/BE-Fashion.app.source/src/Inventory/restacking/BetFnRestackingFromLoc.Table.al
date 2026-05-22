@@ -9,9 +9,9 @@ table 5594113 "BET FN Restacking From-Loc."
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Restacking Header" = rm,
-                      tabledata "BET FN Restacking Outbound" = r,
-                      tabledata "BET FN Restacking To-Loc." = r,
-                      tabledata "Location" = r;
+        tabledata "BET FN Restacking Outbound" = r,
+        tabledata "BET FN Restacking To-Loc." = r,
+        tabledata "Location" = r;
 
     fields
     {

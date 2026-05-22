@@ -7,9 +7,9 @@ permissionset 5079336 "EIR - Edit"
     Caption = 'FN IN ORDRSP, Edit', MaxLength = 30;
     IncludedPermissionSets = "EIR - View";
     Permissions =
+        tabledata "BET FN EDI Error Codes  Arch" = Rimd,
+        tabledata "BET FN IN ORDRSP Hdr Archive" = Rimd,
         tabledata "BET FN IN ORDRSP Header" = Rimd,
         tabledata "BET FN IN ORDRSP Line" = Rimd,
-        tabledata "BET FN IN ORDRSP Hdr Archive" = Rimd,
-        tabledata "BET FN IN ORDRSP Line Archive" = Rimd,
-        tabledata "BET FN EDI Error Codes  Arch" = Rimd;
+        tabledata "BET FN IN ORDRSP Line Archive" = Rimd;
 }

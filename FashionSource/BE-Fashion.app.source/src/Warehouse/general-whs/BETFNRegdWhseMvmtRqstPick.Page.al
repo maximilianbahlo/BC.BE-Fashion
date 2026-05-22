@@ -16,7 +16,6 @@ page 5407739 "BET FN Regd WhseMvmt Rqst Pick"
     SourceTableView = sorting("Activity Type", "No.", "Line No.");
     ApplicationArea = All;
     Extensible = true;
-    Permissions = tabledata "Bin Content" = r;
 
     layout
     {

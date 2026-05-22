@@ -10,9 +10,9 @@ report 5079377 "BET FN Phys Invt Loc Item Cat"
     RDLCLayout = 'layout/PhysInvListLocItemCat.rdlc';
     Caption = 'Phys. Inv. List Loc./Item Cat.';
     Extensible = true;
-    Permissions = tabledata "Item Journal Line" = r,
-                    tabledata Location = r,
-                    tabledata "Item Category" = r;
+    Permissions = tabledata "Item Category" = r,
+          tabledata "Item Journal Line" = r,
+          tabledata Location = r;
     ObsoleteState = Pending;
     ObsoleteReason = '#47994 Pending removal - not used anymore (will be removed in version 30.5)';
     ObsoleteTag = '27.5';

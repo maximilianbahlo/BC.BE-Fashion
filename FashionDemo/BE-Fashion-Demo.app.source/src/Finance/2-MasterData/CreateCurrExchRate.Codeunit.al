@@ -8,8 +8,8 @@ codeunit 5240917 "Create Curr. Exch. Rate"
 {
     Access = Internal;
     Permissions =
-        tabledata "Currency Exchange Rate" = rimd,
-        tabledata Currency = r;
+        tabledata Currency = r,
+        tabledata "Currency Exchange Rate" = ri;
 
     var
         CurrencyExchangeRateGlobal: Record "Currency Exchange Rate";

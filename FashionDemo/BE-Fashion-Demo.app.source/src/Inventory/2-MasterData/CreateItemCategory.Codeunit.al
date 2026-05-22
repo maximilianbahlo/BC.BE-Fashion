@@ -5,9 +5,7 @@ using Microsoft.Inventory.Item;
 codeunit 5594419 "Create Item Category"
 {
     Access = Internal;
-    Permissions =
-        tabledata Item = RIMD,
-        tabledata "Item Category" = RIMD;
+    Permissions = tabledata "Item Category" = ri;
 
     var
         ItemCategoryGlobal: Record "Item Category";

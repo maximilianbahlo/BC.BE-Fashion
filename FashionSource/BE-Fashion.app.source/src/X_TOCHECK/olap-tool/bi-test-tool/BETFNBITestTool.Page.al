@@ -11,7 +11,6 @@ page 5407618 "BET FN BI Test Tool"
     PageType = Card;
     SourceTable = "BET FN BI Test Tool Parameter";
     Extensible = true;
-    Permissions = tabledata "BET FN BI Test Tool Results" = r;
 
     layout
     {

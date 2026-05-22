@@ -15,12 +15,12 @@ table 5079350 "BET FN Stocktaking Depr"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN Stock Depr Div" = rd,
-                      tabledata "BET FN Stock Depr Div Prd" = rd,
-                      tabledata "BET FN Stock Depr Item Cat" = rd,
-                      tabledata "BET FN Stock Depr Item Cat Prd" = rd,
-                      tabledata "BET FN Stocktaking Depr" = rm,
-                      tabledata "BET FN Stocktaking Depr Invt" = rd;
+        tabledata "BET FN Stock Depr Div" = d,
+        tabledata "BET FN Stock Depr Div Prd" = d,
+        tabledata "BET FN Stock Depr Item Cat" = d,
+        tabledata "BET FN Stock Depr Item Cat Prd" = d,
+        tabledata "BET FN Stocktaking Depr" = rm,
+        tabledata "BET FN Stocktaking Depr Invt" = d;
 
     fields
     {

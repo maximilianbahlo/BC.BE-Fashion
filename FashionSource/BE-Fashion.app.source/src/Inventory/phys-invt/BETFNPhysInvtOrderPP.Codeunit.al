@@ -8,8 +8,6 @@ codeunit 5079256 "BET FN Phys Invt Order-P P"
 {
     TableNo = "Phys. Invt. Order Header";
     Access = Public;
-    Permissions = tabledata "Phys. Invt. Order Header" = r,
-                      tabledata "Pstd. Phys. Invt. Order Hdr" = r;
 
     trigger OnRun()
     var

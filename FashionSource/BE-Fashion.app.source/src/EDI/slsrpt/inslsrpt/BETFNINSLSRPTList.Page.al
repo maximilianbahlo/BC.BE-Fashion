@@ -17,7 +17,7 @@ page 5079469 "BET FN IN SLSRPT List"
     UsageCategory = Lists;
     Extensible = true;
     Permissions = tabledata "BET FN EDI Setup" = r,
-                      tabledata "BET FN IN SLSRPT Header" = r;
+        tabledata "BET FN IN SLSRPT Header" = r;
 
     layout
     {

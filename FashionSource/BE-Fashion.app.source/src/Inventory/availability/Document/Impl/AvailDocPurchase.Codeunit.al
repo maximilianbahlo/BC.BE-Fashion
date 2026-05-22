@@ -9,11 +9,8 @@ codeunit 5232635 "Avail Doc Purchase" implements "I Availability Document Calcul
     Access = Internal;
     Permissions =
         tabledata "Availability Document Assigned" = rim,
-        tabledata "Availability Entry" = r,
-        tabledata Location = r,
         tabledata "Purchase Header" = r,
-        tabledata "Purchase Line" = r,
-        tabledata "Sales Line" = r;
+        tabledata "Purchase Line" = r;
 
     var
         LocationDictionary: Dictionary of [Integer, List of [Text]];

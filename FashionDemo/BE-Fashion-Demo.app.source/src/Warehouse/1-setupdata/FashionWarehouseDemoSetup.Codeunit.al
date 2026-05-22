@@ -7,8 +7,8 @@ codeunit 5240957 "Fashion Warehouse Demo Setup"
 {
     SingleInstance = true;
     Access = Internal;
-    Permissions = tabledata "Warehouse Setup" = rid,
-                tabledata "BET FN BE Warehouse Setup" = rid;
+    Permissions = tabledata "BET FN BE Warehouse Setup" = rid,
+        tabledata "Warehouse Setup" = rid;
 
     var
         WarehouseSetup: Record "Warehouse Setup";

@@ -10,8 +10,7 @@ page 5232640 "BET FN Advanced Text Mgt Tabs"
     PageType = List;
     SourceTable = "BET FN Advanced Text Mgt Tab";
     Extensible = true;
-    Permissions = tabledata "AllObjWithCaption" = r,
-                      tabledata "BET FN Adv Txt Mgt Tab Cat" = r;
+    Permissions = tabledata "AllObjWithCaption" = r;
 
     layout
     {

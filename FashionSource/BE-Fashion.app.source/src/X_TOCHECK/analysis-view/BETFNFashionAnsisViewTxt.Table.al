@@ -9,8 +9,7 @@ table 5079341 "BET FN Fashion Ansis View Txt"
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
-    Permissions = tabledata "BET FN Fashion Analy View Ent" = r,
-                      tabledata "Field" = r;
+    Permissions = tabledata "BET FN Fashion Analy View Ent" = r;
 
     fields
     {

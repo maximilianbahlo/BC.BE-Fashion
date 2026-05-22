@@ -11,10 +11,10 @@ codeunit 5240883 "Mod Item Category Postinggrp"
 {
     Access = Internal;
     Permissions =
-        tabledata Vendor = RIM,
+        tabledata "BET FN Vendor Consgt Condition" = ri,
         tabledata Item = RM,
         tabledata "Item Category" = RM,
-        tabledata "BET FN Vendor Consgt Condition" = RIMD;
+        tabledata Vendor = rm;
 
     var
         VendorGlobal: Record Vendor;

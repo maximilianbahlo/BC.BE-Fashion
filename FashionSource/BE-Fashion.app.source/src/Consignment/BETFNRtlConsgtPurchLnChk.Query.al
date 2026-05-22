@@ -5,9 +5,7 @@
 query 5407703 "BET FN Rtl Consgt Purch Ln Chk"
 {
     Access = Public;
-    Permissions = tabledata "Purchase Line" = r,
-                      tabledata Item = r,
-                      tabledata "Item Category" = r;
+    Permissions = tabledata "Purchase Line" = r;
 
     elements
     {

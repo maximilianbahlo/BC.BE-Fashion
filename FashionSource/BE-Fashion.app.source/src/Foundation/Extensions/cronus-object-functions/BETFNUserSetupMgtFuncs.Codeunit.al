@@ -6,7 +6,7 @@ codeunit 5138670 "BET FN User Setup Mgt Funcs"
 {
     Access = Public;
     Permissions = tabledata "BET FN Fashion Setup" = r,
-                      tabledata "User Setup" = r;
+        tabledata "User Setup" = r;
 
     /// <summary>
     /// CheckUserLocationCentralWhseWholeSale_FN.

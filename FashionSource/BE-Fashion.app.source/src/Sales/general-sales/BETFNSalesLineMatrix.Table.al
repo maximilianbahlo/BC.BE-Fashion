@@ -16,14 +16,14 @@ table 5079331 "BET FN Sales Line Matrix"
     ObsoleteReason = '#39901 Pending removal - Use table "BET FN Matrix Buffer" (will be removed in version 29.0)';
     ObsoleteTag = '26.5';
     Permissions = tabledata "BET FN Colours Assigned" = r,
-                      tabledata "BET FN Lot Header" = r,
-                      tabledata "BET FN Lot Line" = r,
-                      tabledata "BET FN Sales Line Matrix" = rmid,
-                      tabledata "BET FN Size Runs Assigned" = r,
-                      tabledata "BET FN Sizes Assigned" = r,
-                      tabledata "Item Variant" = r,
-                      tabledata "Sales Header" = r,
-                      tabledata "Sales Line" = rmid;
+        tabledata "BET FN Lot Header" = r,
+        tabledata "BET FN Lot Line" = r,
+        tabledata "BET FN Sales Line Matrix" = rmid,
+        tabledata "BET FN Size Runs Assigned" = r,
+        tabledata "BET FN Sizes Assigned" = r,
+        tabledata "Item Variant" = r,
+        tabledata "Sales Header" = r,
+        tabledata "Sales Line" = rmid;
 
     fields
     {

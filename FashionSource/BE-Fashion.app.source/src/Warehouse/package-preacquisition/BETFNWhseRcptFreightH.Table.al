@@ -8,9 +8,9 @@
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Package Pre. Setup" = r,
-                      tabledata "BET FN Whse. Rcpt. Freight L." = rd,
-                      tabledata "User Setup" = r,
-                      tabledata "Vendor" = r;
+        tabledata "BET FN Whse. Rcpt. Freight L." = rd,
+        tabledata "User Setup" = r,
+        tabledata "Vendor" = r;
 
     fields
     {

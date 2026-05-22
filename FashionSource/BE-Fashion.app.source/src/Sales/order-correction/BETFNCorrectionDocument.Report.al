@@ -10,9 +10,8 @@ report 5079261 "BET FN Correction Document"
     RDLCLayout = 'layout/CorrectionDocument.rdlc';
     Caption = 'Correction Document';
     Extensible = true;
-    Permissions = tabledata "Company Information" = r,
-                    tabledata "BET FN Order Correction Header" = r,
-                    tabledata "BET FN Order Correction Line" = r;
+    Permissions = tabledata "BET FN Order Correction Header" = r,
+          tabledata "Company Information" = r;
 
     dataset
     {

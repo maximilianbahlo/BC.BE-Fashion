@@ -8,8 +8,7 @@
     DeleteAllowed = false;
     ModifyAllowed = false;
     Extensible = true;
-    Permissions = tabledata "BET FN Item Request Header" = r,
-                      tabledata "BET FN Item Request Line" = r;
+    Permissions = tabledata "BET FN Item Request Line" = r;
 
     layout
     {

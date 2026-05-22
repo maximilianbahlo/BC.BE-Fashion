@@ -5,19 +5,18 @@
 codeunit 5232606 "BET FN Innercompany Post Mgt"
 {
     Access = Public;
-    Permissions = tabledata "BET FN Fashion Setup" = r,
-                      tabledata "Customer" = r,
-                      tabledata "General Ledger Setup" = r,
-                      tabledata "Item" = r,
-                      tabledata "Location" = r,
-                      tabledata "Purchase Header" = rmi,
-                      tabledata "Purchase Line" = rmi,
-                      tabledata "Sales Header" = rmi,
-                      tabledata "Sales Line" = rmi,
-                      tabledata "Transfer Header" = rm,
-                      tabledata "Transfer Line" = r,
-                      tabledata "Vendor" = r,
-                      tabledata Bin = r;
+    Permissions = tabledata Bin = r,
+        tabledata "Customer" = r,
+        tabledata "General Ledger Setup" = r,
+        tabledata "Item" = r,
+        tabledata "Location" = r,
+        tabledata "Purchase Header" = im,
+        tabledata "Purchase Line" = im,
+        tabledata "Sales Header" = im,
+        tabledata "Sales Line" = rmi,
+        tabledata "Transfer Header" = rm,
+        tabledata "Transfer Line" = r,
+        tabledata "Vendor" = r;
 
     procedure CheckPostItemShipment(var TransferShipmentHeader_PT: Record "Transfer Shipment Header"; var IsHandled_P: Boolean)
     var

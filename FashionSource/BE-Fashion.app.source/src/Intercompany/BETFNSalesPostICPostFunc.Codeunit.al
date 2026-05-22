@@ -9,9 +9,9 @@ codeunit 5079225 "BET FN Sales Post IC Post Func"
 {
     Access = Public;
     Permissions = tabledata "BET FN Intercompany Setup" = r,
-                      tabledata "IC Partner" = r,
-                      tabledata "Return Shipment Header" = r,
-                      tabledata "Sales Line" = r;
+        tabledata "IC Partner" = r,
+        tabledata "Return Shipment Header" = r,
+        tabledata "Sales Line" = r;
 
     /// <summary>
     /// Prüfung auf "IC Source No."/Verarbeitung der IC Inbox.

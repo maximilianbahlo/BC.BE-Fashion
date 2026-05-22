@@ -6,8 +6,6 @@ codeunit 5240910 "No Series Labels"
 {
     SingleInstance = true;
     Access = Internal;
-    Permissions =
-                    tabledata "No. Series" = r;
 
     var
         // NoSeries Codes

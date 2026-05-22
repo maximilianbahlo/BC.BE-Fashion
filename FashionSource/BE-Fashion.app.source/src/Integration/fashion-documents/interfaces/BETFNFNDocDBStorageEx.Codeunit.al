@@ -6,8 +6,8 @@
 codeunit 5079309 "BET FN FN Doc DB Storage Ex" implements "BET FN Fashion Doc Storage Ex"
 {
     Access = Public;
-    Permissions = tabledata "Tenant Media" = r,
-                    tabledata "BET FN Fashion Document" = rm;
+    Permissions = tabledata "BET FN Fashion Document" = m,
+          tabledata "Tenant Media" = r;
 
     procedure FetchFileFromRemote(BETFNFashionDocument: Record "BET FN Fashion Document"; var TempBlob: Codeunit "Temp Blob")
     var

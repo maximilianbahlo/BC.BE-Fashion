@@ -3,8 +3,6 @@ namespace BeTerna.Fashion.Demo.MerchandiseMgt;
 codeunit 5240932 "Merchandise Labels"
 {
     Access = Internal;
-    Permissions =
-                    tabledata "BET FN Shop Classification" = R;
 
     var
         // ========================================

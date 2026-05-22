@@ -11,10 +11,10 @@ table 5079297 "BET FN Package Scan Hdr Arch"
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
-    Permissions = tabledata "BET FN Package Scan Hdr Arch" = ri,
-                      tabledata "BET FN Package Scan Header" = rd,
-                      tabledata "BET FN Package Scan Line" = rd,
-                      tabledata "BET FN Package Scan Line Arch" = rid;
+    Permissions = tabledata "BET FN Package Scan Hdr Arch" = i,
+        tabledata "BET FN Package Scan Header" = d,
+        tabledata "BET FN Package Scan Line" = rd,
+        tabledata "BET FN Package Scan Line Arch" = id;
 
     fields
     {

@@ -15,17 +15,14 @@ report 5079414 "BET FN Package Content List"
     PreviewMode = PrintLayout;
     Extensible = true;
     Permissions = tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN Package Header" = r,
-                      tabledata "BET FN Package Line" = rimd,
-                      tabledata "BET FN Print Matrix Cntr Ent" = rd,
-                      tabledata "BET FN Print Matrix Container" = rd,
-                      tabledata "BET FN Sizes Assigned" = r,
-                      tabledata "Company Information" = r,
-                      tabledata "Customer" = r,
-                      tabledata "Item" = r,
-                      tabledata "Sales & Receivables Setup" = r,
-                      tabledata "Tenant Media" = rd,
-                      tabledata "Warehouse Shipment Header" = r;
+        tabledata "BET FN Package Header" = r,
+        tabledata "BET FN Package Line" = rim,
+        tabledata "BET FN Sizes Assigned" = r,
+        tabledata "Company Information" = r,
+        tabledata "Customer" = r,
+        tabledata "Item" = r,
+        tabledata "Sales & Receivables Setup" = r,
+        tabledata "Warehouse Shipment Header" = r;
 
     dataset
     {

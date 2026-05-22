@@ -5,10 +5,8 @@ codeunit 5079335 "BET FN Consgt. Return Mgt"
 {
     Access = Public;
     SingleInstance = true;
-    Permissions = tabledata "BET FN EDI Export Entry" = rid,
-                      tabledata "BET FN Fashion Setup" = r,
-                      tabledata "Event Subscription" = r,
-                      tabledata "Item Ledger Entry" = rid;
+    Permissions = tabledata "BET FN EDI Export Entry" = r,
+        tabledata "Event Subscription" = r;
 
     var
         TempItemLedgerEntry: Record "Item Ledger Entry" temporary;

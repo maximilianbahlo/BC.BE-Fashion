@@ -9,11 +9,8 @@ codeunit 5232639 "Avail Doc Advice" implements "I Availability Document Calculat
     Access = Internal;
     Permissions =
         tabledata "Availability Document Assigned" = rim,
-        tabledata "Availability Entry" = r,
         tabledata "BET FN Advice Header" = r,
-        tabledata "BET FN Advice Line" = r,
-        tabledata Location = r,
-        tabledata "Sales Line" = r;
+        tabledata "BET FN Advice Line" = r;
 
     var
         i: Integer;
@@ -40,16 +37,16 @@ codeunit 5232639 "Avail Doc Advice" implements "I Availability Document Calculat
         exit(LocationDictionary);
     end;
 
-/// <summary>
-/// Calculates the document date for the availability entry.
-/// </summary>
-/// <param name="AvailabilityEntry"></param>
-/// <param name="NextEntryNo"></param>
-/// <param name="SalesLine"></param>
-/// <param name="LocationInformationDictionary"></param>
-/// <param name="DateForOverduePositiveAdjustments"></param>
-/// <param name="PlanAvailabilityDate"></param>
-/// <returns></returns>
+    /// <summary>
+    /// Calculates the document date for the availability entry.
+    /// </summary>
+    /// <param name="AvailabilityEntry"></param>
+    /// <param name="NextEntryNo"></param>
+    /// <param name="SalesLine"></param>
+    /// <param name="LocationInformationDictionary"></param>
+    /// <param name="DateForOverduePositiveAdjustments"></param>
+    /// <param name="PlanAvailabilityDate"></param>
+    /// <returns></returns>
     procedure CalcDocumentDate(var AvailabilityEntry: Record "Availability Entry";
                                var NextEntryNo: Integer;
                                SalesLine: Record "Sales Line";

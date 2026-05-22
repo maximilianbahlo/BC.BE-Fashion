@@ -6,9 +6,9 @@ codeunit 5079206 "BET FN Picture Mgt"
 {
     Access = Public;
     Permissions = tabledata "BET FN Colour" = r,
-                      tabledata "BET FN Colours Assigned" = r,
-                      tabledata "BET FN Washing Labels" = rmid,
-                      tabledata "Tenant Media" = r;
+        tabledata "BET FN Colours Assigned" = r,
+        tabledata "BET FN Washing Labels" = rmid,
+        tabledata "Tenant Media" = r;
 
     procedure GetColourPicture(var RecordRef: RecordRef)
     var

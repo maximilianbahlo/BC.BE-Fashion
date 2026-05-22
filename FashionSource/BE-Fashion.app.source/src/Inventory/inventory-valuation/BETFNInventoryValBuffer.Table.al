@@ -11,17 +11,7 @@ table 5594083 "BET FN Inventory Val. Buffer"
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
-    Permissions = tabledata "BET FN Brand" = r,
-                      tabledata "BET FN Colour" = r,
-                      tabledata "BET FN Division" = r,
-                      tabledata "BET FN Inventory Val. Buffer" = r,
-                      tabledata "BET FN Inventory Val. Header" = r,
-                      tabledata "BET FN Main Waregroup" = r,
-                      tabledata "BET FN Season" = r,
-                      tabledata "Inventory Posting Group" = r,
-                      tabledata "Item" = r,
-                      tabledata "Item Category" = r,
-                      tabledata "Location" = r;
+    Permissions = tabledata "BET FN Inventory Val. Header" = r;
 
     fields
     {

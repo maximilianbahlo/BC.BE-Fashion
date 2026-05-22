@@ -7,8 +7,8 @@ using BeTerna.Fashion.Inventory.Lot.Document;
 codeunit 5240981 "Create Fashion Demo Lot"
 {
     Access = Internal;
-    Permissions = tabledata "Default Lot Header" = RIMD,
-                  tabledata "Default Lot Detail Line" = RIMD;
+    Permissions = tabledata "Default Lot Detail Line" = rim,
+        tabledata "Default Lot Header" = ri;
 
     var
         BETFNDefaultLotHeader: Record "Default Lot Header";

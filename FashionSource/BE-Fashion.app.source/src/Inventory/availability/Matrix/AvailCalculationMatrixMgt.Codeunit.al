@@ -12,15 +12,12 @@ codeunit 5232532 "Avail Calculation Matrix Mgt"
     Permissions =
         tabledata "Availability Apply Entry" = rimd,
         tabledata "Availability Entry" = rid,
-        tabledata "Availability Parameter" = r,
         tabledata "BET FN Colours Assigned" = rid,
-        tabledata "BET FN Fashion Setup" = r,
         tabledata "BET FN Season Colour" = r,
         tabledata "BET FN Size Runs Assigned" = r,
         tabledata Item = r,
         tabledata "Item Variant" = rid,
-        tabledata Location = r,
-        tabledata "Sales Line" = r;
+        tabledata Location = r;
 
     var
         AvailabilityFacade: Codeunit "Availability Facade";

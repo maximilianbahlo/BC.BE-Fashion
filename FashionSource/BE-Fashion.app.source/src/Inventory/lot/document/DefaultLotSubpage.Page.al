@@ -12,7 +12,6 @@ page 5407892 "Default Lot Subpage"
     DeleteAllowed = false;
     InsertAllowed = false;
     Extensible = true;
-    Permissions = tabledata "BET FN Sizes Assigned" = rid;
 
     layout
     {

@@ -5,8 +5,7 @@
 codeunit 5138719 "BET FN PstdPhysInvtRecHdr Func"
 {
     Access = Public;
-    Permissions = tabledata "Pstd. Phys. Invt. Record Hdr" = r,
-                      tabledata "Warehouse Employee" = r;
+    Permissions = tabledata "Pstd. Phys. Invt. Record Hdr" = r;
 
     /// <summary>
     /// FindFirstAllowedRec_FN.

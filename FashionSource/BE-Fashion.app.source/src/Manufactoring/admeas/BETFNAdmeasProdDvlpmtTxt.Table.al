@@ -12,8 +12,7 @@ table 5138694 "BET FN Admeas Prod Dvlpmt Txt"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Admeas Prod Dvlpmt Txt" = rid,
-                      tabledata "Comment Line" = rid,
-                      tabledata "Item" = r;
+        tabledata "Item" = r;
 
     fields
     {

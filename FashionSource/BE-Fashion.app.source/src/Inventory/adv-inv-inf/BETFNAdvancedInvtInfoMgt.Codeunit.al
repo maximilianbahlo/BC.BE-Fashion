@@ -6,21 +6,19 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
 {
     Access = Public;
     Permissions = tabledata "Assembly Header" = r,
-                      tabledata "BET FN Advanced Inventory Info" = rmid,
-                      tabledata "BET FN Advice Header" = r,
-                      tabledata "BET FN Colours Assigned" = r,
-                      tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN Size Runs Assigned" = r,
-                      tabledata "Customer" = r,
-                      tabledata "Item" = r,
-                      tabledata "Item Ledger Entry" = r,
-                      tabledata "Item Variant" = rid,
-                      tabledata "Location" = r,
-                      tabledata "Production Order" = r,
-                      tabledata "Purchase Header" = r,
-                      tabledata "Sales Header" = r,
-                      tabledata "Transfer Header" = r,
-                      tabledata "Vendor" = r;
+        tabledata "BET FN Advice Header" = r,
+        tabledata "BET FN Colours Assigned" = r,
+        tabledata "BET FN Fashion Setup" = r,
+        tabledata "BET FN Size Runs Assigned" = r,
+        tabledata "Customer" = r,
+        tabledata "Item" = r,
+        tabledata "Item Variant" = r,
+        tabledata "Location" = r,
+        tabledata "Production Order" = r,
+        tabledata "Purchase Header" = r,
+        tabledata "Sales Header" = r,
+        tabledata "Transfer Header" = r,
+        tabledata "Vendor" = r;
 
     var
         TempBETFNAdvancedInventoryInfoGlobal: Record "BET FN Advanced Inventory Info" temporary;

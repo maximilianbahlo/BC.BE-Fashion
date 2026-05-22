@@ -11,20 +11,18 @@ table 5079368 "BET FN Fashion Default Dim"
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
-    Permissions = tabledata "BET FN Fashion Default Dim" = r,
-                      tabledata "BET FN Fashion Dimension 1" = r,
-                      tabledata "BET FN Fashion Dimension 10" = r,
-                      tabledata "BET FN Fashion Dimension 2" = r,
-                      tabledata "BET FN Fashion Dimension 3" = r,
-                      tabledata "BET FN Fashion Dimension 4" = r,
-                      tabledata "BET FN Fashion Dimension 5" = r,
-                      tabledata "BET FN Fashion Dimension 6" = r,
-                      tabledata "BET FN Fashion Dimension 7" = r,
-                      tabledata "BET FN Fashion Dimension 8" = r,
-                      tabledata "BET FN Fashion Dimension 9" = r,
-                      tabledata "BET FN Fashion Dimensions" = r,
-                      tabledata "BET FN Fashion Setup" = r,
-                      tabledata "Object Translation" = r;
+    Permissions = tabledata "BET FN Fashion Dimension 1" = r,
+        tabledata "BET FN Fashion Dimension 10" = r,
+        tabledata "BET FN Fashion Dimension 2" = r,
+        tabledata "BET FN Fashion Dimension 3" = r,
+        tabledata "BET FN Fashion Dimension 4" = r,
+        tabledata "BET FN Fashion Dimension 5" = r,
+        tabledata "BET FN Fashion Dimension 6" = r,
+        tabledata "BET FN Fashion Dimension 7" = r,
+        tabledata "BET FN Fashion Dimension 8" = r,
+        tabledata "BET FN Fashion Dimension 9" = r,
+        tabledata "BET FN Fashion Dimensions" = r,
+        tabledata "BET FN Fashion Setup" = r;
 
     fields
     {

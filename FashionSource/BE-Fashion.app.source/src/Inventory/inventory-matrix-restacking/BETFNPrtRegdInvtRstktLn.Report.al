@@ -14,12 +14,12 @@ report 5407803 "BET FN Prt Regd Invt Rstkt Ln"
     PreviewMode = PrintLayout;
     Extensible = true;
     Permissions = tabledata "BET FN Brand" = r,
-                      tabledata "BET FN Colours Assigned" = r,
-                      tabledata "BET FN Identification Card" = r,
-                      tabledata "BET FN Regd Invt Rstkg Lns" = rm,
-                      tabledata "Item" = r,
-                      tabledata "Item Category" = r,
-                      tabledata "Location" = r;
+        tabledata "BET FN Colours Assigned" = r,
+        tabledata "BET FN Identification Card" = r,
+        tabledata "BET FN Regd Invt Rstkg Lns" = rm,
+        tabledata "Item" = r,
+        tabledata "Item Category" = r,
+        tabledata "Location" = r;
 
     dataset
     {

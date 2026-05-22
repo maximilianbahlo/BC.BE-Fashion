@@ -13,7 +13,7 @@ table 5079477 "BET FN IN INVOIC Header Arch"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN IN INVOIC Hdr Ext Arch" = rd,
-                      tabledata "BET FN IN INVOIC Line Archive" = rd;
+        tabledata "BET FN IN INVOIC Line Archive" = rd;
 
     fields
     {

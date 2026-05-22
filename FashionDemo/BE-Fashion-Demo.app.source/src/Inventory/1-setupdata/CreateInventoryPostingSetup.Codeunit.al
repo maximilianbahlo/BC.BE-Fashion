@@ -11,7 +11,6 @@ codeunit 5240921 "Create Inventory Posting Setup"
         tabledata "Inventory Posting Group" = Ri,
         tabledata "Inventory Posting Setup" = RI,
         tabledata "Item Journal Batch" = RI,
-        tabledata "Inventory Setup" = R,
         tabledata "Item Journal Template" = RI;
 
     var

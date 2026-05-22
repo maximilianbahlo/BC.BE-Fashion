@@ -12,9 +12,8 @@ page 5407596 "BET FN Store S. Return Order"
     SourceTable = "Sales Header";
     SourceTableView = where("Document Type" = filter("Return Order"));
     Extensible = true;
-    Permissions = tabledata "General Ledger Setup" = r,
-                      tabledata "Return Reason" = r,
-                      tabledata "Sales Line" = r;
+    Permissions = tabledata "Return Reason" = r,
+        tabledata "Sales Line" = r;
 
     layout
     {

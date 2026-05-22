@@ -12,9 +12,9 @@ page 5232564 "BET FN Get Purchase Receipts"
     InsertAllowed = false;
     PageType = List;
     Permissions = tabledata "Purch. Rcpt. Header" = rm,
-                              tabledata "Purch. Rcpt. Line" = r,
-                              tabledata "Purchase Header" = rm,
-                              tabledata "Purchase Line" = r;
+        tabledata "Purch. Rcpt. Line" = r,
+        tabledata "Purchase Header" = m,
+        tabledata "Purchase Line" = r;
     SourceTable = "Purch. Rcpt. Header";
     Extensible = true;
 

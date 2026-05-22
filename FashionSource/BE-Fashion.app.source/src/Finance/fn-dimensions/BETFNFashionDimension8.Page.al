@@ -12,7 +12,7 @@ page 5079384 "BET FN Fashion Dimension 8"
     AdditionalSearchTerms = 'Fashion Property 8';
     Extensible = true;
     Permissions = tabledata "BET FN Fashion Dimensions" = r,
-                      tabledata "BET FN Fashion Setup" = r;
+        tabledata "BET FN Fashion Setup" = r;
 
     layout
     {

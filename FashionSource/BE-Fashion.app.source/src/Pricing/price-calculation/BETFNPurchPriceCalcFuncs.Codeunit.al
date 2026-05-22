@@ -5,9 +5,7 @@
 codeunit 5079238 "BET FN Purch Price Calc Funcs"
 {
     Access = Public;
-    Permissions = tabledata "BET FN Vendor Oversizes" = r,
-                      tabledata "Purchase Header" = r,
-                      tabledata "Purchase Line" = r;
+    Permissions = tabledata "BET FN Vendor Oversizes" = r;
 
     /// <summary>
     /// SkipPurchPriceCalculation.

@@ -10,9 +10,9 @@ codeunit 5399166 "Create Purchase Orders"
 {
     Access = Internal;
     Permissions =
-        tabledata "Purchase Header" = rimd,
-        tabledata "Purchase Line" = rimd,
-        tabledata "BET FN Order Type" = r;
+        tabledata "BET FN Order Type" = r,
+        tabledata "Purchase Header" = r,
+        tabledata "Purchase Line" = ri;
 
     var
         LibraryUtility: Codeunit "Library - Utility";

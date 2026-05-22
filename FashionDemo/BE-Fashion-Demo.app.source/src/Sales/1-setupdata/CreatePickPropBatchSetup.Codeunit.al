@@ -5,7 +5,7 @@ using BeTerna.Fashion.Demo.Inventory;
 codeunit 5399158 "Create Pick Prop Batch Setup"
 {
     Access = Internal;
-    Permissions = tabledata "BET FN Picking Prpsl Bat Setup" = rimd;
+    Permissions = tabledata "BET FN Picking Prpsl Bat Setup" = ri;
 
     var
         LocationModule: Codeunit "Create Fashion Location";

@@ -6,21 +6,19 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
 {
     Access = Public;
     Permissions = tabledata "BET FN EDI Error Codes Setup" = r,
-                              tabledata "BET FN EDI Event Journal" = r,
-                              tabledata "BET FN EDI Export Entry" = rmi,
-                              tabledata "BET FN EDI Export Handler" = rm,
-                              tabledata "BET FN EDI Export Line" = r,
-                              tabledata "BET FN EDI Partner" = r,
-                              tabledata "BET FN EDI Setup" = r,
-                              tabledata "BET FN Fashion Setup" = r,
-                              tabledata "BET FN OUT INVRPT Header" = rmid,
-                              tabledata "BET FN OUT INVRPT Line" = rmid,
-                              tabledata "Item" = r,
-                              tabledata "Item Ledger Entry" = r,
-                              tabledata "Item Reference" = r,
-                              tabledata "Item Variant" = r,
-                              tabledata "Location" = r,
-                              tabledata "Transfer Shipment Header" = r;
+        tabledata "BET FN EDI Export Entry" = rmi,
+        tabledata "BET FN EDI Export Handler" = rm,
+        tabledata "BET FN EDI Export Line" = r,
+        tabledata "BET FN EDI Partner" = r,
+        tabledata "BET FN EDI Setup" = r,
+        tabledata "BET FN OUT INVRPT Header" = rim,
+        tabledata "BET FN OUT INVRPT Line" = ri,
+        tabledata "Item" = r,
+        tabledata "Item Ledger Entry" = r,
+        tabledata "Item Reference" = r,
+        tabledata "Item Variant" = r,
+        tabledata "Location" = r,
+        tabledata "Transfer Shipment Header" = r;
 
     trigger OnRun()
     var

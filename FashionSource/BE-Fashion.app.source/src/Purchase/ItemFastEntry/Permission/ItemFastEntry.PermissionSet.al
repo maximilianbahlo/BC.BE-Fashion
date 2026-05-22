@@ -10,8 +10,8 @@ permissionset 5079204 "Item Fast Entry"
     Access = Public;
 
     Permissions =
-        table "Item Fast Entry Setup" = x,
-        tabledata "Item Fast Entry Setup" = rim,
+page "Item Fast Entry" = x,
         page "Item Fast Entry Setup" = x,
-        page "Item Fast Entry" = x;
+        table "Item Fast Entry Setup" = x,
+        tabledata "Item Fast Entry Setup" = rim;
 }

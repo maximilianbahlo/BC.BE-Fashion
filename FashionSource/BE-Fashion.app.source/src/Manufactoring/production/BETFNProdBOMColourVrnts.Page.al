@@ -11,7 +11,6 @@ page 5079284 "BET FN Prod BOM Colour Vrnts"
     SourceTable = "Production BOM Header";
     UsageCategory = None;
     Extensible = true;
-    Permissions = tabledata "BET FN Colours Assigned" = r;
 
     layout
     {

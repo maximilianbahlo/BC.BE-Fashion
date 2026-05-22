@@ -14,7 +14,7 @@ page 5138656 "BET FN Scenario Dimension Line"
     SourceTableView = sorting("Sorting No.");
     Extensible = true;
     Permissions = tabledata "BET FN Scenario Dimension" = r,
-                      tabledata "BET FN Scenario Dimension Line" = rm;
+        tabledata "BET FN Scenario Dimension Line" = rm;
 
     layout
     {

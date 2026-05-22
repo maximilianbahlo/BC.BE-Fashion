@@ -18,10 +18,10 @@ table 5138725 "Default Lot Header"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "Default Lot Detail Line" = rd,
-                      tabledata "Default Lot Header" = r,
-                      tabledata "Default Lot Line" = rd,
-                      tabledata "Inventory Setup" = r,
-                      tabledata "Item Category" = r;
+        tabledata "Default Lot Header" = r,
+        tabledata "Default Lot Line" = rd,
+        tabledata "Inventory Setup" = r,
+        tabledata "Item Category" = r;
 
     fields
     {

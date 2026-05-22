@@ -5,7 +5,7 @@ codeunit 5079314 "BET FN Storage Type Upgrade"
     Access = Public;
 #pragma warning restore AC0007
     Permissions = tabledata "BET FN Fashion Doc Typ Assgd" = rm,
-                      tabledata "BET FN Fashion Document" = rm;
+        tabledata "BET FN Fashion Document" = rm;
 
     trigger OnUpgradePerCompany()
     var

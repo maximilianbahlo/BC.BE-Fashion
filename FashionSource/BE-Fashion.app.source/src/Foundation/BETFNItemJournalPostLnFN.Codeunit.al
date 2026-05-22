@@ -8,10 +8,9 @@ codeunit 5079440 "BET FN Item Journal Post Ln FN"
     TableNo = "Item Journal Line";
     Access = Public;
     Permissions = tabledata "BET FN BE Warehouse Setup" = r,
-                      tabledata "Bin" = r,
-                      tabledata "Item Ledger Entry" = r,
-                      tabledata "Location" = r,
-                      tabledata "Warehouse Journal Line" = rd;
+        tabledata "Bin" = r,
+        tabledata "Item Ledger Entry" = r,
+        tabledata "Location" = r;
 
     trigger OnRun()
     var

@@ -7,7 +7,7 @@ codeunit 5240894 "FD Create Vendor Oversize"
 {
     Access = Internal;
     Permissions =
-        tabledata "BET FN Vendor Oversizes" = RIMD;
+        tabledata "BET FN Vendor Oversizes" = ri;
 
     var
         BETFNVendorOversizesGlobal: Record "BET FN Vendor Oversizes";

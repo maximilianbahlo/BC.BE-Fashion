@@ -6,8 +6,8 @@ codeunit 5594436 "Purchase Setup Steps"
 {
     Access = Internal;
     Permissions =
-        tabledata "BET FN Fashion Setup" = rimd,
-        tabledata System.Environment.Configuration."Feature Key" = rm;
+        tabledata "BET FN Fashion Setup" = rm,
+        tabledata System.Environment.Configuration."Feature Key" = r;
 
     trigger OnRun()
     begin

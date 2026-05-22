@@ -9,8 +9,6 @@ codeunit 5232632 "Avail Doc Prod Comp" implements "I Availability Document Calcu
     Access = Internal;
     Permissions =
         tabledata "Availability Document Assigned" = rim,
-        tabledata "Availability Entry" = r,
-        tabledata Location = r,
         tabledata "Prod. Order Component" = r;
 
     var
@@ -39,16 +37,16 @@ codeunit 5232632 "Avail Doc Prod Comp" implements "I Availability Document Calcu
 
 
 #pragma warning disable AA0150
-/// <summary>
-/// Calculates the document date for the availability entry.
-/// </summary>
-/// <param name="AvailabilityEntry"></param>
-/// <param name="NextEntryNo"></param>
-/// <param name="SalesLine"></param>
-/// <param name="LocationInformationDictionary"></param>
-/// <param name="DateForOverduePositiveAdjustments"></param>
-/// <param name="PlanAvailabilityDate"></param>
-/// <returns></returns>
+    /// <summary>
+    /// Calculates the document date for the availability entry.
+    /// </summary>
+    /// <param name="AvailabilityEntry"></param>
+    /// <param name="NextEntryNo"></param>
+    /// <param name="SalesLine"></param>
+    /// <param name="LocationInformationDictionary"></param>
+    /// <param name="DateForOverduePositiveAdjustments"></param>
+    /// <param name="PlanAvailabilityDate"></param>
+    /// <returns></returns>
     procedure CalcDocumentDate(var AvailabilityEntry: Record "Availability Entry";
                                var NextEntryNo: Integer;
                                SalesLine: Record "Sales Line";

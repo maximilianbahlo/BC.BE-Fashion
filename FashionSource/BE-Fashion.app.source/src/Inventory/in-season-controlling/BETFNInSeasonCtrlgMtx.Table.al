@@ -31,9 +31,9 @@ table 5407606 "BET FN In Season Ctrlg Mtx"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Colours Assigned" = r,
-                      tabledata "Item" = r,
-                      tabledata "Item Category" = r,
-                      tabledata "Vendor" = r;
+        tabledata "Item" = r,
+        tabledata "Item Category" = r,
+        tabledata "Vendor" = r;
 
     fields
     {

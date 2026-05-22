@@ -5,11 +5,8 @@
     PageType = CardPart;
     ApplicationArea = All;
     Extensible = true;
-    Permissions = tabledata "BET FN Package Line" = r,
-                      tabledata "BET FN Package Line Archive" = r,
-                      tabledata "Bin" = r,
-                      tabledata "Item Ledger Entry" = r,
-                      tabledata "Location" = r;
+    Permissions = tabledata "Bin" = r,
+        tabledata "Location" = r;
 
     layout
     {

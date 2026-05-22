@@ -12,10 +12,10 @@ table 5232722 "BET FN Fashion Document"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Colour" = r,
-                      tabledata "BET FN Colours Assigned" = r,
-                      tabledata "BET FN Fashion Doc Typ Assgd" = r,
-                      tabledata "BET FN Fashion Document" = rm,
-                      tabledata "Item" = r;
+        tabledata "BET FN Colours Assigned" = r,
+        tabledata "BET FN Fashion Doc Typ Assgd" = r,
+        tabledata "BET FN Fashion Document" = rm,
+        tabledata "Item" = r;
 
     fields
     {

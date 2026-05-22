@@ -11,7 +11,7 @@ report 5079383 "BET FN Negative Adjustment"
     Caption = 'Negative Adjustments';
     Extensible = true;
     Permissions = tabledata "Item" = r,
-                      tabledata "Item Ledger Entry" = r;
+        tabledata "Item Ledger Entry" = r;
 
     dataset
     {

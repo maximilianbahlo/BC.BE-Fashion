@@ -13,10 +13,8 @@ report 5594080 "BET FN Inventory Valuation"
     PreviewMode = PrintLayout;
     RDLCLayout = 'layout/BETFNInventoryValuation.rdlc';
     Extensible = true;
-    Permissions = tabledata "Company Information" = r,
-                      tabledata "Sales & Receivables Setup" = r,
-                      tabledata "BET FN Inventory Val. Header" = r,
-                      tabledata "BET FN Inventory Val. Line" = r;
+    Permissions = tabledata "BET FN Inventory Val. Header" = r,
+        tabledata "Sales & Receivables Setup" = r;
 
     dataset
     {

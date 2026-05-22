@@ -17,7 +17,6 @@ codeunit 5138657 "Process Chain Ln Mgt"
 {
     Access = Public;
     Permissions =
-        tabledata "Customized Calendar Change" = r,
         tabledata "Process Chain Hdr" = r,
         tabledata "Process Chain Hdr Tp As" = r,
         tabledata "Process Chain Ln" = rimd,

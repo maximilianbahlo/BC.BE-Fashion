@@ -5,8 +5,7 @@
 codeunit 5138661 "BET FN WhsePostShpt Print Func"
 {
     Access = Public;
-    Permissions = tabledata "Warehouse Shipment Line" = r,
-                      tabledata "Warehouse Shipment Header" = r;
+    Permissions = tabledata "Warehouse Shipment Line" = r;
 
     /// <summary>
     /// WhsePostShipmentPrint_FN.

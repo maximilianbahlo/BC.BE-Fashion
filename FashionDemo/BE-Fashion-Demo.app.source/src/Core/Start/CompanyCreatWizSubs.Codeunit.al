@@ -8,7 +8,7 @@ codeunit 5240980 "Company CreatWiz Subs"
     Access = Internal;
     InherentPermissions = X;
     InherentEntitlements = X;
-    Permissions = tabledata "Fashion Demo Data Setup" = rimd;
+    Permissions = tabledata "Fashion Demo Data Setup" = rim;
 
     var
         FashionDemoDataSetup: Record "Fashion Demo Data Setup";

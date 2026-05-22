@@ -12,11 +12,10 @@ report 5079204 "BET FN Pstd Phys Invt Ord Diff"
     UsageCategory = ReportsAndAnalysis;
     Extensible = true;
     Permissions = tabledata "Dimension Set Entry" = r,
-                      tabledata "Phys. Invt. Count Buffer" = rmid,
-                      tabledata "Pstd. Phys. Invt. Record Line" = r,
-                      tabledata "Pstd.Exp.Invt.Order.Tracking" = r,
-                      tabledata "Pstd. Phys. Invt. Order Hdr" = r,
-                      tabledata "Pstd. Phys. Invt. Order Line" = r;
+        tabledata "Phys. Invt. Count Buffer" = r,
+        tabledata "Pstd. Phys. Invt. Order Hdr" = r,
+        tabledata "Pstd. Phys. Invt. Record Line" = r,
+        tabledata "Pstd.Exp.Invt.Order.Tracking" = r;
 
     dataset
     {

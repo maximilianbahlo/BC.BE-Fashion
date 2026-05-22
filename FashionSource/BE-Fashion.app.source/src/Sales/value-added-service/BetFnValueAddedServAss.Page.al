@@ -13,7 +13,6 @@ page 5594071 "BET FN Value Added Serv. Ass."
     ApplicationArea = All;
     UsageCategory = None;
     Extensible = true;
-    Permissions = tabledata "BET FN Value Added Serv. Group" = r;
 
     layout
     {

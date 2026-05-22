@@ -9,8 +9,6 @@
     ApplicationArea = All;
     UsageCategory = None;
     Extensible = true;
-    Permissions = tabledata "BET FN Package Pre. S. B. Line" = r,
-                      tabledata "BET FN Package Preacqu. Header" = r;
 
     layout
     {

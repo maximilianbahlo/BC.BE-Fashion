@@ -6,7 +6,6 @@
 codeunit 5407669 "BET FN MDE Free Movement Mgt"
 {
     Access = Public;
-    Permissions = tabledata "Warehouse Employee" = r;
 
     var
         BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";

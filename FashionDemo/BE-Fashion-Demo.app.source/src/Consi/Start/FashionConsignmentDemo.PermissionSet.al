@@ -7,9 +7,9 @@ permissionset 5594406 "Fashion Consignment Demo"
     Caption = 'Fashion Consignment Demo';
 
     Permissions =
-                    codeunit "Create Consignment Item" = x,
-                    codeunit "BE-Fashion Consignment Impl" = x,
-                    codeunit "Mod Item Category Postinggrp" = x,
-                    tabledata "BET FN Order Type" = rimd,
-                    tabledata "BET FN Vendor Consgt Condition" = rimd;
+        codeunit "BE-Fashion Consignment Impl" = x,
+        codeunit "Create Consignment Item" = x,
+        codeunit "Mod Item Category Postinggrp" = x,
+        tabledata "BET FN Order Type" = rimd,
+        tabledata "BET FN Vendor Consgt Condition" = rimd;
 }

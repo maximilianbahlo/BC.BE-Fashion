@@ -13,8 +13,8 @@ table 5079475 "BET FN IN INVOIC Header"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN EDI Setup" = r,
-                      tabledata "BET FN IN INVOIC Header Ext" = rd,
-                      tabledata "BET FN IN INVOIC Line" = rd;
+        tabledata "BET FN IN INVOIC Header Ext" = rd,
+        tabledata "BET FN IN INVOIC Line" = d;
 
     fields
     {

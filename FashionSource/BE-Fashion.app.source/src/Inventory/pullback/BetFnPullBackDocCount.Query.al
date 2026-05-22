@@ -4,8 +4,7 @@
 query 5594102 "BET FN Pull Back Doc. Count"
 {
     Access = Public;
-    Permissions = tabledata "BET FN Pull Back Header" = r,
-                  tabledata "BET FN Pull Back Scan Request" = r;
+    Permissions = tabledata "BET FN Pull Back Header" = r;
 
     elements
     {

@@ -14,7 +14,7 @@ page 5232719 "BET FN PickgPrpsl CustOrd Subp"
     ApplicationArea = All;
     Extensible = true;
     Permissions = tabledata "BET FN Picking Proposal Header" = r,
-                      tabledata "BET FN Picking Proposal Presel" = r;
+        tabledata "BET FN Picking Proposal Presel" = r;
 
     layout
     {

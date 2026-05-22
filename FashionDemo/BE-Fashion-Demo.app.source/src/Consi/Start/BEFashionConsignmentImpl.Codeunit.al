@@ -5,9 +5,6 @@ using BeTerna.Fashion.Demo.Tool;
 codeunit 5594482 "BE-Fashion Consignment Impl" implements "Contoso Demo Data Module"
 {
     Access = Internal;
-    Permissions =
-        tabledata "BET FN Order Type" = rimd,
-        tabledata "BET FN Vendor Consgt Condition" = rimd;
 
     procedure RunConfigurationPage()
     begin

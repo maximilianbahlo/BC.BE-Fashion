@@ -12,10 +12,7 @@ codeunit 5240899 "Create Posting Setup"
     Permissions =
         tabledata "BET FN Fashion Setup" = RM,
         tabledata "Gen. Business Posting Group" = RI,
-        tabledata "General Posting Setup" = RI,
-        tabledata "Reason Code" = RI,
-        tabledata "Unit of Measure" = RI,
-        tabledata "No. Series" = RI;
+        tabledata "Reason Code" = RI;
 
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";

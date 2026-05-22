@@ -9,8 +9,8 @@ table 5079322 "BET FN Label Print Job Trkg Ln"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Label Print Job Line" = r,
-                      tabledata "Item" = r,
-                      tabledata "Item Tracking Code" = r;
+        tabledata "Item" = r,
+        tabledata "Item Tracking Code" = r;
 
     fields
     {

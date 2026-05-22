@@ -7,9 +7,8 @@ codeunit 5232679 "Availability Entry Mgt"
 {
     Access = Internal;
     Permissions =
-        tabledata "Availability Apply Entry" = ri,
-        tabledata "Availability Entry" = rim,
-        tabledata "Sales Line" = r;
+        tabledata "Availability Apply Entry" = i,
+        tabledata "Availability Entry" = rim;
 
     /// <summary>
     /// This function is used to initialize the availability entry.

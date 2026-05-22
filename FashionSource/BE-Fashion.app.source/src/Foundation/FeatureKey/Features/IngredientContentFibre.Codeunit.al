@@ -3,7 +3,7 @@ using BeTerna.Core.FeatureKey;
 codeunit 5407567 "Ingredient Content Fibre" implements "I Register Feature Key"
 {
     Access = Internal;
-    Permissions = tabledata "Feature Key" = rimd;
+    Permissions = tabledata "Feature Key" = i;
 
     procedure RegisterFeatureKey(): Record "Feature Key"
     var

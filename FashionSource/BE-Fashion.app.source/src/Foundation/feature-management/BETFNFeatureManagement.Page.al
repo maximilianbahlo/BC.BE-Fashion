@@ -13,8 +13,8 @@ page 5407578 "BET FN Feature Management"
     DeleteAllowed = false;
     LinksAllowed = false;
     Extensible = false;
-    Permissions = tabledata "BET FN Feature Key" = rm,
-                  tabledata "BET FN Feature Data Update Sts" = r;
+    Permissions = tabledata "BET FN Feature Data Update Sts" = r,
+        tabledata "BET FN Feature Key" = rm;
 
     ObsoleteState = Pending;
     ObsoleteReason = '#47029 will be removed and a new feature key management is introduced in the Be-Terna core app.';

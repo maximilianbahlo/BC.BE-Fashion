@@ -5,12 +5,7 @@
 codeunit 5407701 "BET FN EDI Process Batch Mgt"
 {
     Access = Public;
-    Permissions = tabledata "BET FN EDI Setup" = r,
-                      tabledata "BET FN IN DESADV Header" = r,
-                      tabledata "BET FN IN INVOIC Header" = r,
-                      tabledata "BET FN IN ORDERS Header" = r,
-                      tabledata "BET FN IN ORDRSP Header" = r,
-                      tabledata "BET FN IN PRICAT Header" = r;
+    Permissions = tabledata "BET FN EDI Setup" = r;
 
     trigger OnRun()
     var

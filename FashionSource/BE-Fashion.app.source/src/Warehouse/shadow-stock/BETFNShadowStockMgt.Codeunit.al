@@ -4,19 +4,14 @@
 codeunit 5079384 "BET FN Shadow Stock Mgt."
 {
     Access = Public;
-    Permissions = tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN Identification Card" = r,
-                      tabledata "Item" = r,
-                      tabledata "Item Journal Line" = r,
-                      tabledata "Item Ledger Entry" = r,
-                      tabledata "Location" = r,
-                      tabledata "Reservation Entry" = r,
-                      tabledata "Return Receipt Header" = r,
-                      tabledata "Return Receipt Line" = r,
-                      tabledata "Sales Line" = r,
-                      tabledata "Sales Shipment Header" = r,
-                      tabledata "Sales Shipment Line" = r,
-                      tabledata "Value Entry" = r;
+    Permissions = tabledata "BET FN Identification Card" = r,
+        tabledata "Item" = r,
+        tabledata "Location" = r,
+        tabledata "Reservation Entry" = r,
+        tabledata "Return Receipt Line" = r,
+        tabledata "Sales Shipment Header" = r,
+        tabledata "Sales Shipment Line" = r,
+        tabledata "Value Entry" = r;
 
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";

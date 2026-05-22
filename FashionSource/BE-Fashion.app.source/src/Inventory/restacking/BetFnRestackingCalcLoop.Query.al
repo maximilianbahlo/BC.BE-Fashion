@@ -4,8 +4,7 @@
 query 5594111 "BET FN Restacking Calc Loop"
 {
     Access = Public;
-    Permissions = tabledata "BET FN Restacking Item Colour" = r,
-                  tabledata "BET FN Restacking From-Loc." = r;
+    Permissions = tabledata "BET FN Restacking Item Colour" = r;
 
     elements
     {

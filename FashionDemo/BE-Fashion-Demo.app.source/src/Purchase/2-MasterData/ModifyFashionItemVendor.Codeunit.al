@@ -8,7 +8,7 @@ codeunit 5240967 "Modify Fashion Item Vendor"
 {
     Access = Internal;
     Permissions =
-        tabledata Item = rimd;
+        tabledata Item = rm;
 
     var
         InventoryModule: Codeunit "Create Fashion Item";

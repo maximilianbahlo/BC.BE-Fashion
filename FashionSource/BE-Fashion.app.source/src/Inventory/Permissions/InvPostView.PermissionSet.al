@@ -6,6 +6,6 @@ permissionset 5079394 "InvPost - View"
     Access = Public;
     Caption = 'FN Inventory Posting, View', MaxLength = 30;
     Permissions =
-        tabledata "BET FN Stock Value Entry" = R,
-        tabledata "BET FN NOS Sales Ent To Rplnsh" = R;
+        tabledata "BET FN NOS Sales Ent To Rplnsh" = R,
+        tabledata "BET FN Stock Value Entry" = R;
 }

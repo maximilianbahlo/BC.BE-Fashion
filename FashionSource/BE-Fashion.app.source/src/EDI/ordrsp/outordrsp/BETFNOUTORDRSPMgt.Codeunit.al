@@ -10,16 +10,15 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
 
     Access = Public;
     Permissions = tabledata "BET FN EDI Error Codes Setup" = r,
-                      tabledata "BET FN EDI Event Journal" = r,
-                      tabledata "BET FN EDI Export Handler" = rm,
-                      tabledata "BET FN EDI Partner" = r,
-                      tabledata "BET FN EDI Setup" = r,
-                      tabledata "BET FN OUT ORDRSP Header" = rmid,
-                      tabledata "BET FN OUT ORDRSP Line" = rmi,
-                      tabledata "BET FN Sales Cancel Entry" = r,
-                      tabledata "Item" = r,
-                      tabledata "Sales Line" = r,
-                      tabledata "Ship-to Address" = r;
+        tabledata "BET FN EDI Export Handler" = rm,
+        tabledata "BET FN EDI Partner" = r,
+        tabledata "BET FN EDI Setup" = r,
+        tabledata "BET FN OUT ORDRSP Header" = rim,
+        tabledata "BET FN OUT ORDRSP Line" = rmi,
+        tabledata "BET FN Sales Cancel Entry" = r,
+        tabledata "Item" = r,
+        tabledata "Sales Line" = r,
+        tabledata "Ship-to Address" = r;
 
     trigger OnRun()
     var

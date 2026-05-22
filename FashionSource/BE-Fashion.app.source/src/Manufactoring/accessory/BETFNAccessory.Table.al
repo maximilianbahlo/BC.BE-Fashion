@@ -11,7 +11,7 @@ table 5138701 "BET FN Accessory"
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
-    Permissions = tabledata "BET FN Material Description" = rd;
+    Permissions = tabledata "BET FN Material Description" = d;
 
     fields
     {

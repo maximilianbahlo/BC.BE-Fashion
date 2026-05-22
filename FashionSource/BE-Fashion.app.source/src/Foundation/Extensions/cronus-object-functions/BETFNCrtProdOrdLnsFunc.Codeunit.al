@@ -10,18 +10,15 @@ codeunit 5138713 "BET FN Crt Prod Ord Lns Func"
 {
     Access = Public;
     Permissions = tabledata "BET FN Fashion Setup" = r,
-                              tabledata "Family Line" = r,
-                              tabledata Item = r,
-                              tabledata "Location" = r,
-                              tabledata "Manufacturing Setup" = rmi,
-                              tabledata "Prod. Order Component" = rmid,
-                              tabledata "Prod. Order Line" = rmid,
-                              tabledata "Production Order" = rm,
-                              tabledata "Sales Header" = r,
-                              tabledata "Sales Line" = r,
-                              tabledata "Sales Planning Line" = ri,
-                              tabledata "Stockkeeping Unit" = r,
-                              tabledata "Tracking Specification" = r;
+        tabledata Item = r,
+        tabledata "Location" = r,
+        tabledata "Manufacturing Setup" = r,
+        tabledata "Prod. Order Component" = rm,
+        tabledata "Prod. Order Line" = rmid,
+        tabledata "Production Order" = rm,
+        tabledata "Sales Header" = r,
+        tabledata "Sales Line" = r,
+        tabledata "Stockkeeping Unit" = r;
 
 
     var

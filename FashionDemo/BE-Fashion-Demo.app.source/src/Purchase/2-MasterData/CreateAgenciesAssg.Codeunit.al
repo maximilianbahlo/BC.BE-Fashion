@@ -5,7 +5,7 @@ codeunit 5240940 "Create Agencies Assg."
 {
     Access = Internal;
     Permissions =
-        tabledata "BET FN Agencies Assigned" = RIMD;
+        tabledata "BET FN Agencies Assigned" = ri;
 
     var
         BETFNAgenciesAssignedGlobal: Record "BET FN Agencies Assigned";

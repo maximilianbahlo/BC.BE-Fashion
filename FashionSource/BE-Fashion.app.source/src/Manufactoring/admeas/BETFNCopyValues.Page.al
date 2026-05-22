@@ -9,7 +9,6 @@ page 5138704 "BET FN Copy Values"
     UsageCategory = None;
     ApplicationArea = All;
     Extensible = true;
-    Permissions = tabledata "BET FN Admeas Col Tmplt Ln" = r;
 
     layout
     {

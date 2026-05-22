@@ -6,8 +6,7 @@ using BeTerna.Fashion.Demo.Sales;
 codeunit 5240892 "Create Suppl. Condition"
 {
     Access = Internal;
-    Permissions =
-        tabledata "BET FN Supplier Condition" = RIMD;
+    Permissions = tabledata "BET FN Supplier Condition" = ri;
 
     var
         BETFNSupplierConditionGlobal: Record "BET FN Supplier Condition";

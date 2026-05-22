@@ -7,7 +7,7 @@
     Extensible = true;
     Editable = false;
     Permissions = tabledata "Item" = r,
-                      tabledata "Item Variant" = r;
+        tabledata "Item Variant" = r;
 
     layout
     {

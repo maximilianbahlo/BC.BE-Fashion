@@ -6,7 +6,7 @@ codeunit 5240950 "Create Sales Bonus"
 {
     Access = Internal;
     Permissions =
-                    tabledata "BET FN Sales Bonus" = rimd;
+        tabledata "BET FN Sales Bonus" = ri;
 
     var
         BETFNSalesBonusGlobal: Record "BET FN Sales Bonus";

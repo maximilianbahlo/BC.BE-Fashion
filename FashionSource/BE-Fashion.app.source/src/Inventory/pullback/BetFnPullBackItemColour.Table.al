@@ -9,8 +9,8 @@ table 5594101 "BET FN Pull Back Item Colour"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Pull Back Header" = rm,
-                      tabledata "Item" = r,
-                      tabledata "Vendor" = r;
+        tabledata "Item" = r,
+        tabledata "Vendor" = r;
 
     fields
     {

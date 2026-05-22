@@ -11,15 +11,14 @@ report 5594102 "BET FN Pull Back Scan Request"
     PreviewMode = PrintLayout;
     RDLCLayout = 'layout/BETFNPullBackScanRequest.rdlc';
     Permissions = tabledata "BET FN Colours Assigned" = r,
-                      tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN Pull Back Header" = r,
-                      tabledata "BET FN Pull Back SKU per Loc." = rmid,
-                      tabledata "BET FN Pull Back Scan Request" = rm,
-                      tabledata "Comment Line" = r,
-                      tabledata "Company Information" = r,
-                      tabledata "Item" = r,
-                      tabledata "Item Category" = r,
-                      tabledata "Location" = r;
+        tabledata "BET FN Fashion Setup" = r,
+        tabledata "BET FN Pull Back Header" = r,
+        tabledata "BET FN Pull Back Scan Request" = r,
+        tabledata "BET FN Pull Back SKU per Loc." = r,
+        tabledata "Company Information" = r,
+        tabledata "Item" = r,
+        tabledata "Item Category" = r,
+        tabledata "Location" = r;
 
     dataset
     {

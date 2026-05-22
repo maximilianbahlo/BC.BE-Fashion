@@ -5,8 +5,7 @@
 query 5407670 "BET FN GetWhseActivLnForStats"
 {
     Access = Public;
-    Permissions = tabledata "Warehouse Activity Header" = r,
-                  tabledata "Warehouse Activity Line" = r;
+    Permissions = tabledata "Warehouse Activity Header" = r;
 
     elements
     {

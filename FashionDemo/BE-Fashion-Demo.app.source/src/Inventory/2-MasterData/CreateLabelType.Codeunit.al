@@ -4,7 +4,7 @@ using BeTerna.Fashion.Demo.Tool;
 codeunit 5594421 "Create Label Type"
 {
     Access = Internal;
-    Permissions = tabledata "BET FN Label Type" = RIMD;
+    Permissions = tabledata "BET FN Label Type" = ri;
 
     var
         BETFNLabelTypeGlobal: Record "BET FN Label Type";

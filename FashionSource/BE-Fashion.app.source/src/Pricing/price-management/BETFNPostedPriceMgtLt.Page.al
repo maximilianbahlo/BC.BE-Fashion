@@ -13,7 +13,6 @@ page 5232621 "BET FN Posted Price Mgt Lt"
     SourceTable = "BET FN Posted Price Mgt Header";
     UsageCategory = History;
     Extensible = true;
-    Permissions = tabledata "BET FN Fashion Setup" = r;
 
     layout
     {

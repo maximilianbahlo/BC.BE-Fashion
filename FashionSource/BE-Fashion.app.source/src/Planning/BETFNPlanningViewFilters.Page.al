@@ -15,8 +15,7 @@ page 5138650 "BET FN Planning View Filters"
     UsageCategory = None;
     ApplicationArea = All;
     Extensible = true;
-    Permissions = tabledata "BET FN Planning Doc Lvl Buf" = r,
-                      tabledata "BET FN Planning Document Level" = r;
+    Permissions = tabledata "BET FN Planning Document Level" = r;
 
     layout
     {

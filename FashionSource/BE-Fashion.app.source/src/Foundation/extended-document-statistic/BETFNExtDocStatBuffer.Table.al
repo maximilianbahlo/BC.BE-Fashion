@@ -8,13 +8,6 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
-    Permissions = tabledata "BET FN Brand" = r,
-                      tabledata "BET FN Division" = r,
-                      tabledata "BET FN Ext. Doc. Stat. Buffer" = r,
-                      tabledata "BET FN Main Waregroup" = r,
-                      tabledata "Item" = r,
-                      tabledata "Item Category" = r,
-                      tabledata "Location" = r;
 
     fields
     {

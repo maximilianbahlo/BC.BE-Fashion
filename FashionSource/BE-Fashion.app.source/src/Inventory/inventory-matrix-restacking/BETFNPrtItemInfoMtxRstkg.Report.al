@@ -13,11 +13,11 @@ report 5407802 "BET FN Prt Item Info Mtx Rstkg"
     PreviewMode = PrintLayout;
     Extensible = true;
     Permissions = tabledata "BET FN Brand" = r,
-                      tabledata "BET FN Identification Card" = r,
-                      tabledata "BET FN Inventory Rstkg Lns" = rm,
-                      tabledata "Item" = r,
-                      tabledata "Item Category" = r,
-                      tabledata "Location" = r;
+        tabledata "BET FN Identification Card" = r,
+        tabledata "BET FN Inventory Rstkg Lns" = r,
+        tabledata "Item" = r,
+        tabledata "Item Category" = r,
+        tabledata "Location" = r;
 
     dataset
     {

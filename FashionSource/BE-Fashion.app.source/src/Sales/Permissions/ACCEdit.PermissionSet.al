@@ -11,7 +11,7 @@ permissionset 5079458 "ACC - Edit"
         tabledata "BET FN Commission Calcu Ln" = IMD,
         tabledata "BET FN Commission Entry" = imd,
         tabledata "BET FN Commission Line 2" = IMD,
-        tabledata "BET FN Document Commission Ln" = IM,
         tabledata "BET FN Document Comm Ln Arch" = im,
+        tabledata "BET FN Document Commission Ln" = IM,
         tabledata "BET FN Posted Document Comm Ln" = imd;
 }

@@ -15,14 +15,10 @@ report 5079232 "BET FN Warehouse Receipt FN"
     Caption = 'Warehouse Receipt';
     Extensible = true;
     Permissions = tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN Print Matrix Cntr Ent" = rd,
-                      tabledata "BET FN Print Matrix Container" = rd,
-                      tabledata "BET FN Sizes Assigned" = r,
-                      tabledata "Item" = r,
-                      tabledata "Tenant Media" = rd,
-                      tabledata "Warehouse Receipt Header" = r,
-                      tabledata "Warehouse Receipt Line" = r,
-                      tabledata "Warehouse Comment Line" = r;
+        tabledata "BET FN Sizes Assigned" = r,
+        tabledata "Item" = r,
+        tabledata "Warehouse Receipt Header" = r,
+        tabledata "Warehouse Receipt Line" = r;
 
     dataset
     {

@@ -5,8 +5,7 @@ codeunit 5240969 "Create Sizes Assigned"
 {
     Access = Internal;
     Permissions =
-        tabledata "BET FN Sizes Assigned" = rimd,
-        tabledata "BET FN Sizes Total" = rimd;
+        tabledata "BET FN Sizes Assigned" = ri;
 
     var
         BETFNSizesAssignedGlobal: Record "BET FN Sizes Assigned";

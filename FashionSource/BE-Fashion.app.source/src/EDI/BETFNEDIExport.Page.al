@@ -14,7 +14,6 @@ page 5407770 "BET FN EDI Export"
     UsageCategory = None;
     ApplicationArea = All;
     Extensible = true;
-    Permissions = tabledata "BET FN EDI Export Handler" = r;
 
     layout
     {

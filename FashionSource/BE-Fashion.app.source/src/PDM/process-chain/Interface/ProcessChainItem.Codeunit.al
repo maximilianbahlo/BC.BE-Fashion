@@ -11,8 +11,7 @@ codeunit 5407542 "Process Chain Item" implements "I Process Chain"
         tabledata Item = r,
         tabledata "Process Chain Hdr" = rim,
         tabledata "Process Chain Hdr Tp As" = ri,
-        tabledata "Process Chain Ln" = ri,
-        tabledata "Process Chain Setup" = r;
+        tabledata "Process Chain Ln" = ri;
 
     procedure CreateProcessChain(SourceRecord: Variant; Confirm: Boolean; OnlyIfNotExists: Boolean; OpenPage: Boolean)
     var

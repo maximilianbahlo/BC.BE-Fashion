@@ -14,7 +14,7 @@ page 5232557 "BET FN Advice"
     ApplicationArea = All;
     Extensible = true;
     Permissions = tabledata "BET FN Advice Line" = r,
-                      tabledata "Purch. Comment Line" = r;
+        tabledata "Purch. Comment Line" = r;
 
     layout
     {

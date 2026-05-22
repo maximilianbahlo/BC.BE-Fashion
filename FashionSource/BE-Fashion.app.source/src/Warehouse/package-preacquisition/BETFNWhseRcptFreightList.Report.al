@@ -10,16 +10,13 @@ report 5581062 "BET FN Whse Rcpt Freight List"
     Caption = 'Whse. Receipt Freight List';
     Extensible = true;
     Permissions = tabledata "BET FN Sizes Assigned" = r,
-                      tabledata "BET FN Whse. Rcpt. Freight H." = r,
-                      tabledata "BET FN Whse. Rcpt. Freight L." = r,
-                      tabledata "BET FN Whse. Receipt P. Header" = r,
-                      tabledata "BET FN Whse. Receipt P. Line" = r,
-                      tabledata "Company Information" = r,
-                      tabledata "Item" = r,
-                      tabledata "Purchase Header" = r,
-                      tabledata "Sales & Receivables Setup" = r,
-                      tabledata "Tenant Media" = r,
-                      tabledata "Vendor" = r;
+        tabledata "BET FN Whse. Rcpt. Freight H." = r,
+        tabledata "BET FN Whse. Rcpt. Freight L." = r,
+        tabledata "BET FN Whse. Receipt P. Header" = r,
+        tabledata "Company Information" = r,
+        tabledata "Item" = r,
+        tabledata "Sales & Receivables Setup" = r,
+        tabledata "Vendor" = r;
 
     dataset
     {

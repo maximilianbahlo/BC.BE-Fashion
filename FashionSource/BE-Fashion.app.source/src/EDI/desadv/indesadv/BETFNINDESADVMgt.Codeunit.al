@@ -11,21 +11,20 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
     // SKe 26.08.2021 - FN Ticket 1581 #15200.
     Access = Public;
     Permissions = tabledata "BET FN EDI Error Codes Setup" = r,
-                              tabledata "BET FN EDI Event Journal" = r,
-                              tabledata "BET FN EDI Partner" = r,
-                              tabledata "BET FN EDI Setup" = r,
-                              tabledata "BET FN Fashion Setup" = r,
-                              tabledata "BET FN IN DESADV Header" = rimd,
-                              tabledata "BET FN IN DESADV Line" = rmid,
-                              tabledata "BET FN IN ORDRSP Header" = r,
-                              tabledata "BET FN VERPAC Line" = rmi,
-                              tabledata "Item Reference" = r,
-                              tabledata "Posted Whse. Receipt Header" = r,
-                              tabledata "Purchase Header" = rmid,
-                              tabledata "Purchase Line" = rmi,
-                              tabledata "Warehouse Receipt Header" = rm,
-                              tabledata "Warehouse Receipt Line" = rm,
-                              tabledata "Warehouse Request" = r;
+        tabledata "BET FN EDI Partner" = r,
+        tabledata "BET FN EDI Setup" = r,
+        tabledata "BET FN Fashion Setup" = r,
+        tabledata "BET FN IN DESADV Header" = rimd,
+        tabledata "BET FN IN DESADV Line" = rim,
+        tabledata "BET FN IN ORDRSP Header" = r,
+        tabledata "BET FN VERPAC Line" = i,
+        tabledata "Item Reference" = r,
+        tabledata "Posted Whse. Receipt Header" = r,
+        tabledata "Purchase Header" = rim,
+        tabledata "Purchase Line" = rmi,
+        tabledata "Warehouse Receipt Header" = rm,
+        tabledata "Warehouse Receipt Line" = rm,
+        tabledata "Warehouse Request" = r;
 
     trigger OnRun()
     var

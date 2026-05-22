@@ -2,7 +2,7 @@
 {
     EventSubscriberInstance = Manual;
     Access = Public;
-    Permissions = tabledata "BET FN Location Attr Category" = rmid;
+    Permissions = tabledata "BET FN Location Attr Category" = rmd;
 
     var
         TempLocationCategory: Record "BET FN Location Attr Category" temporary;

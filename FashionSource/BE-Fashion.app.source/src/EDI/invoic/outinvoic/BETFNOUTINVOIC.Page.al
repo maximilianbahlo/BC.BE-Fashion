@@ -16,7 +16,6 @@ page 5079421 "BET FN OUT INVOIC"
     UsageCategory = None;
     ApplicationArea = All;
     Extensible = true;
-    Permissions = tabledata "BET FN EDI Setup" = r;
 
     layout
     {

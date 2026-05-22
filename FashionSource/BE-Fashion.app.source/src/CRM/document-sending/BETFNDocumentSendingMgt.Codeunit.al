@@ -7,9 +7,7 @@ codeunit 5079279 "BET FN Document Sending Mgt"
 {
     Access = Public;
     Permissions = tabledata "BET FN Type Of Send Document" = r,
-                              tabledata "Customer" = r,
-                              tabledata "Sales Cr.Memo Header" = rm,
-                              tabledata "Sales Invoice Header" = rm;
+        tabledata "Customer" = r;
 
     /// <summary>
     /// SetPrintedOnSalesInvoiceHeader.

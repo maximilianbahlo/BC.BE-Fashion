@@ -8,12 +8,8 @@ page 5594109 "BET FN Scan Pull B. and Rest."
     ApplicationArea = All;
     Extensible = true;
     Permissions = tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN Pull Back Header" = r,
-                      tabledata "BET FN Pull Back Scan Request" = r,
-                      tabledata "BET FN Restacking Scan Request" = r,
-                      tabledata "Location" = r,
-                      tabledata "Purchase Header" = r,
-                      tabledata "Transfer Header" = r;
+        tabledata "BET FN Pull Back Header" = r,
+        tabledata "Location" = r;
 
     layout
     {

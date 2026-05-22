@@ -8,11 +8,9 @@ codeunit 5079417 "BET FN Warehouse Jnl Ln Buf"
     SingleInstance = true;
     Access = Public;
     Permissions = tabledata "BET FN BE Warehouse Setup" = r,
-                      tabledata "BET FN Fashion Setup" = r,
-                      tabledata "Item Unit of Measure" = r,
-                      tabledata "Location" = r,
-                      tabledata "Source Code Setup" = r,
-                      tabledata "Warehouse Journal Line" = rid;
+        tabledata "Item Unit of Measure" = r,
+        tabledata "Location" = r,
+        tabledata "Source Code Setup" = r;
 
     var
         BETFNHelpersGeneral: Codeunit "BET FN Helpers General";

@@ -12,12 +12,8 @@ table 5232710 "BET FN Order Proposal Header"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN Location Assigned" = r,
-                      tabledata "BET FN Order Proposal Header" = r,
-                      tabledata "BET FN Order Proposal Line" = rd,
-                      tabledata "BET FN Season" = r,
-                      tabledata "Item" = r,
-                      tabledata "Location" = r;
+        tabledata "BET FN Location Assigned" = r,
+        tabledata "BET FN Order Proposal Line" = rd;
 
     fields
     {

@@ -11,13 +11,9 @@ page 5232534 "BET FN Warehouse Doc Stats"
     PageType = Card;
     Extensible = true;
     Permissions = tabledata "Posted Whse. Receipt Header" = r,
-                      tabledata "Posted Whse. Receipt Line" = r,
-                      tabledata "Posted Whse. Shipment Header" = r,
-                      tabledata "Posted Whse. Shipment Line" = r,
-                      tabledata "Warehouse Receipt Header" = r,
-                      tabledata "Warehouse Receipt Line" = r,
-                      tabledata "Warehouse Shipment Header" = r,
-                      tabledata "Warehouse Shipment Line" = r;
+        tabledata "Posted Whse. Shipment Header" = r,
+        tabledata "Warehouse Receipt Header" = r,
+        tabledata "Warehouse Shipment Header" = r;
 
     layout
     {

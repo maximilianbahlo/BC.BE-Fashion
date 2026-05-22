@@ -6,20 +6,19 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
 {
     Access = Public;
     Permissions = tabledata "BET FN EDI Export Entry" = rm,
-                      tabledata "BET FN Fashion Setup" = r,
-                      tabledata "G/L Account" = r,
-                      tabledata "Item" = r,
-                      tabledata "Location" = r,
-                      tabledata "Purch. Inv. Header" = r,
-                      tabledata "Purch. Inv. Line" = r,
-                      tabledata "Purch. Rcpt. Header" = rmi,
-                      tabledata "Purch. Rcpt. Line" = r,
-                      tabledata "Purchase Header" = rmi,
-                      tabledata "Purchase Line" = ri,
-                      tabledata "Purchases & Payables Setup" = r,
-                      tabledata "Return Shipment Line" = r,
-                      tabledata "Sales Header" = r,
-                      tabledata "Sales Line" = rm;
+        tabledata "BET FN Fashion Setup" = r,
+        tabledata "G/L Account" = r,
+        tabledata "Item" = r,
+        tabledata "Location" = r,
+        tabledata "Purch. Inv. Header" = r,
+        tabledata "Purch. Inv. Line" = r,
+        tabledata "Purch. Rcpt. Header" = rm,
+        tabledata "Purch. Rcpt. Line" = r,
+        tabledata "Purchase Header" = im,
+        tabledata "Purchase Line" = ri,
+        tabledata "Return Shipment Line" = r,
+        tabledata "Sales Header" = r,
+        tabledata "Sales Line" = rm;
 
     /// <summary>
     /// Run Codeunit "Purch.-Post" without commits

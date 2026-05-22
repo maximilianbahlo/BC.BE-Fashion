@@ -12,7 +12,7 @@ table 5079260 "BET FN Combine Documents Plan."
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
-    Permissions = tabledata "BET FN Combine Documents Plan." = rm;
+    Permissions = tabledata "BET FN Combine Documents Plan." = m;
 
     fields
     {

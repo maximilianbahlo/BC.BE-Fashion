@@ -3,13 +3,13 @@
     Access = Internal;
     TableNo = "BET FN EDI Export Handler";
     Permissions = tabledata "BET FN EDI Error Codes Setup" = r,
-                      tabledata "BET FN EDI Export Handler" = rm,
-                      tabledata "BET FN EDI Partner" = r,
-                      tabledata "BET FN EDI Setup" = r,
-                      tabledata "BET FN OUT DESADV Header" = rm,
-                      tabledata "Posted Whse. Shipment Header" = r,
-                      tabledata "Return Shipment Header" = r,
-                      tabledata "Sales Shipment Header" = r;
+        tabledata "BET FN EDI Export Handler" = rm,
+        tabledata "BET FN EDI Partner" = r,
+        tabledata "BET FN EDI Setup" = r,
+        tabledata "BET FN OUT DESADV Header" = rm,
+        tabledata "Posted Whse. Shipment Header" = r,
+        tabledata "Return Shipment Header" = r,
+        tabledata "Sales Shipment Header" = r;
 
     trigger OnRun()
     begin

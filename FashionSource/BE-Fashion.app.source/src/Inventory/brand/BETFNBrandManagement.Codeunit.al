@@ -6,8 +6,8 @@
 codeunit 5079276 "BET FN Brand Management"
 {
     Access = Public;
-    Permissions = tabledata "Tenant Media" = r,
-                  tabledata "BET FN Brand" = rim;
+    Permissions = tabledata "BET FN Brand" = m,
+        tabledata "Tenant Media" = r;
 
     /// <summary>
     /// DownloadBrandPictures.

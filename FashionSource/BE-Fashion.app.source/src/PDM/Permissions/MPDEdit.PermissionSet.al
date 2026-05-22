@@ -7,8 +7,8 @@ permissionset 5079410 "MPD - Edit"
     Caption = 'FN Admeasurement, Edit', MaxLength = 30;
     IncludedPermissionSets = "MPD - View";
     Permissions =
-        tabledata "BET FN PDM Cue" = RIMD,
         tabledata "BET FN Admeasurement Scale" = RIMD,
         tabledata "BET FN Admeasurement Scale Ln" = RIMD,
-        tabledata "BET FN Admeasurement Scale Txt" = RIMD;
+        tabledata "BET FN Admeasurement Scale Txt" = RIMD,
+        tabledata "BET FN PDM Cue" = RIMD;
 }

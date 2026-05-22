@@ -10,7 +10,6 @@ page 5594104 "BET FN Pull Back SKU per Loc."
     SourceTable = "BET FN Pull Back SKU per Loc.";
     ApplicationArea = All;
     Extensible = true;
-    Permissions = tabledata "BET FN Fashion Default Dim" = r;
 
     layout
     {

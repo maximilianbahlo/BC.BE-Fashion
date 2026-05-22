@@ -11,8 +11,8 @@ permissionset 5079206 "Availability"
     Access = Public;
 
     Permissions =
-        tabledata "Availability Entry" = RIDM,
         tabledata "Availability Apply Entry" = RIDM,
         tabledata "Availability Document Assigned" = RIDM,
+        tabledata "Availability Entry" = RIDM,
         tabledata "Availability Parameter" = RIMD;
 }

@@ -11,10 +11,8 @@ report 5079251 "BET FN Create Price Mgt Lns"
     ProcessingOnly = true;
     Extensible = true;
     Permissions = tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN Price Mgt Header" = r,
-                      tabledata "BET FN Price Mgt Line" = rmi,
-                      tabledata "BET FN Colours Assigned" = r,
-                      tabledata "Item" = r;
+        tabledata "BET FN Price Mgt Header" = r,
+        tabledata "BET FN Price Mgt Line" = rmi;
 
     dataset
     {

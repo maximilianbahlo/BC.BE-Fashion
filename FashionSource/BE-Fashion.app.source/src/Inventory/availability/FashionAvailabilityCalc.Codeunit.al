@@ -1,8 +1,9 @@
 namespace BeTerna.Fashion.Inventory.Availability;
-using BeTerna.Fashion.Manufactoring.ProductPlanning;
+
 using BeTerna.Fashion.Inventory.Availability.Document;
 using BeTerna.Fashion.Inventory.Availability.Entry;
 using BeTerna.Fashion.Inventory.Availability.Matrix;
+using BeTerna.Fashion.Manufactoring.ProductPlanning;
 using Microsoft.Inventory.Item;
 using Microsoft.Inventory.Journal;
 using Microsoft.Inventory.Location;
@@ -14,13 +15,8 @@ codeunit 5232633 "Fashion Availability Calc" implements "I Availability Calculat
     Access = Internal;
     Permissions =
         tabledata "Availability Apply Entry" = rd,
-        tabledata "Availability Document Assigned" = r,
         tabledata "Availability Entry" = rimd,
-        tabledata "Product Delivery Planning" = r,
-        tabledata "Item Journal Line" = r,
-        tabledata "Item Variant" = r,
-        tabledata Location = r,
-        tabledata "Sales Line" = r;
+        tabledata "Item Variant" = r;
 
     var
         AvailCurrentSalesOrder: Codeunit "Avail CurrentSalesOrder";

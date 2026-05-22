@@ -5,8 +5,7 @@
 query 5407548 "BET FN SalesOrds Post WhseShpt"
 {
     Access = Public;
-    Permissions = tabledata "Posted Whse. Shipment Line" = r,
-                      tabledata "Sales Line" = r;
+    Permissions = tabledata "Posted Whse. Shipment Line" = r;
 
     elements
     {

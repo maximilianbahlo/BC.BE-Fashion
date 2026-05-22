@@ -11,9 +11,8 @@ table 5079200 "BET FN Fashion Setup"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Fashion Setup" = r,
-                      tabledata "G/L Account" = r,
-                      tabledata "Inventory Setup" = rm,
-                      tabledata "Value Entry" = r;
+        tabledata "G/L Account" = r,
+        tabledata "Inventory Setup" = rm;
 
     fields
     {

@@ -10,10 +10,10 @@
                       order(ascending);
     ApplicationArea = All;
     Extensible = true;
-    Permissions = tabledata "BET FN Loc Attr Value" = ri,
-                      tabledata "BET FN Loc Attr Value Mapping" = rmid,
-                      tabledata "BET FN Location Attr Category" = r,
-                      tabledata "BET FN Location Attribute" = r;
+    Permissions = tabledata "BET FN Loc Attr Value" = r,
+        tabledata "BET FN Loc Attr Value Mapping" = rmid,
+        tabledata "BET FN Location Attr Category" = r,
+        tabledata "BET FN Location Attribute" = r;
 
     layout
     {

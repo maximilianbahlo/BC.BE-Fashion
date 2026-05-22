@@ -6,8 +6,7 @@ using BeTerna.Fashion.Demo.Tool;
 codeunit 5240904 "Create Shipment Method"
 {
     Access = Internal;
-    Permissions = tabledata "Shipment Method" = ri,
-                  tabledata "BET FN Fashion Setup" = rim;
+    Permissions = tabledata "Shipment Method" = ri;
 
     var
         ShipmentMethodGlobal: Record "Shipment Method";

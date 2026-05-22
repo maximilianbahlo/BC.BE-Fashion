@@ -5,11 +5,11 @@ codeunit 5079354 "BET FN Plan. Dim. Assign. Mgt."
 {
     Access = Public;
     Permissions = tabledata "BET FN Plan. Dim. Assign." = rid,
-                      tabledata "BET FN Planning Doc Lvl Buf" = r,
-                      tabledata "BET FN Planning Document Level" = r,
-                      tabledata "BET FN Planning Level" = r,
-                      tabledata "BET FN Planning Setup" = r,
-                      tabledata "BET FN Planning Type" = r;
+        tabledata "BET FN Planning Doc Lvl Buf" = r,
+        tabledata "BET FN Planning Document Level" = r,
+        tabledata "BET FN Planning Level" = r,
+        tabledata "BET FN Planning Setup" = r,
+        tabledata "BET FN Planning Type" = r;
 
     /// <summary>
     /// CheckSingleBufferIndex.

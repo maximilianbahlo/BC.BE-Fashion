@@ -11,7 +11,7 @@ report 5079386 "BET FN Create Stock Shlfs"
     ProcessingOnly = true;
     Extensible = true;
     Permissions = tabledata "BET FN Stock Shlf Prot Hdr" = r,
-                      tabledata "BET FN Stock Shlf Prot Ln" = ri;
+        tabledata "BET FN Stock Shlf Prot Ln" = ri;
 
     dataset
     {

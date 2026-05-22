@@ -6,13 +6,12 @@ codeunit 5407527 "BET FN Prepayment Fashion Mgt"
 {
     Access = Public;
     Permissions = tabledata "Cust. Ledger Entry" = r,
-                      tabledata "Detailed Cust. Ledg. Entry" = r,
-                      tabledata "Sales Cr.Memo Header" = r,
-                      tabledata "Sales Header" = rm,
-                      tabledata "Sales Invoice Header" = r,
-                      tabledata "Sales Line" = rmi,
-                      tabledata "Warehouse Shipment Header" = rm,
-                      tabledata "Warehouse Shipment Line" = r;
+        tabledata "Detailed Cust. Ledg. Entry" = r,
+        tabledata "Sales Header" = rm,
+        tabledata "Sales Invoice Header" = r,
+        tabledata "Sales Line" = rmi,
+        tabledata "Warehouse Shipment Header" = rm,
+        tabledata "Warehouse Shipment Line" = r;
 
     procedure CheckPrepaymentNecessary(var WhseShptHeader_PT: Record "Warehouse Shipment Header")
     var

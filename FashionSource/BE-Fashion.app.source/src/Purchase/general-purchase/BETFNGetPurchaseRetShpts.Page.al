@@ -12,10 +12,10 @@ page 5407530 "BET FN Get Purchase Ret Shpts"
     SourceTable = "Return Shipment Header";
     SourceTableTemporary = true;
     Extensible = true;
-    Permissions = tabledata "Purchase Header" = rm,
-                      tabledata "Purchase Line" = r,
-                      tabledata "Return Shipment Header" = r,
-                      tabledata "Return Shipment Line" = r;
+    Permissions = tabledata "Purchase Header" = m,
+        tabledata "Purchase Line" = r,
+        tabledata "Return Shipment Header" = r,
+        tabledata "Return Shipment Line" = r;
     InsertAllowed = false;
     DeleteAllowed = false;
 

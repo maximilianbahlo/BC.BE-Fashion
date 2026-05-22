@@ -6,7 +6,7 @@ codeunit 5079474 "BET FN Production BOM Hd Funcs"
 {
     Access = Public;
     Permissions = tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN Purchase Component Line" = r;
+        tabledata "BET FN Purchase Component Line" = r;
 
     /// <summary>
     /// OnAfterValidateStatus_FN.

@@ -10,7 +10,6 @@ table 5138649 "BET FN Planning View"
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
-    Permissions = tabledata "BET FN Planning Document" = r;
 
     fields
     {

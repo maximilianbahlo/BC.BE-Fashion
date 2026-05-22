@@ -6,10 +6,10 @@ codeunit 5407677 "BET FN MDE One ItemPickWhseMgt"
 {
     Access = Public;
     Permissions = tabledata "BET FN BE Warehouse Setup" = r,
-                      tabledata "Warehouse Shipment Header" = m,
-                      tabledata "Warehouse Shipment Line" = r,
-                      tabledata "Warehouse Activity Header" = rm,
-                      tabledata "BET FN Picking Carriage Header" = m;
+        tabledata "BET FN Picking Carriage Header" = m,
+        tabledata "Warehouse Activity Header" = rm,
+        tabledata "Warehouse Shipment Header" = m,
+        tabledata "Warehouse Shipment Line" = r;
 
     var
         BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";

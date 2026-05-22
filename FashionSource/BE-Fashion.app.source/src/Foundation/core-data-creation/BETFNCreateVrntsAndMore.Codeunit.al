@@ -7,17 +7,14 @@ codeunit 5079305 "BET FN Create Vrnts And More"
     Access = Public;
     TableNo = "Item Journal Line";
     Permissions = tabledata "BET FN Colours Assigned" = r,
-                      tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN Item Category Size Run" = ri,
-                      tabledata "BET FN Item Category Vendor" = ri,
-                      tabledata "BET FN Size Runs Assigned" = r,
-                      tabledata "BET FN Sizes Assigned" = r,
-                      tabledata "BET FN Vendor Colours Assigned" = r,
-                      tabledata "Item" = r,
-                      tabledata "Item Category" = r,
-                      tabledata "Item Reference" = ri,
-                      tabledata "Item Variant" = ri,
-                      tabledata "Vendor" = r;
+        tabledata "BET FN Fashion Setup" = r,
+        tabledata "BET FN Item Category Size Run" = ri,
+        tabledata "BET FN Item Category Vendor" = ri,
+        tabledata "BET FN Size Runs Assigned" = r,
+        tabledata "BET FN Sizes Assigned" = r,
+        tabledata "Item" = r,
+        tabledata "Item Reference" = ri,
+        tabledata "Item Variant" = ri;
 
     trigger OnRun()
     var

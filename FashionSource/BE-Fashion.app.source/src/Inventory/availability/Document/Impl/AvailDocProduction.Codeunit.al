@@ -9,11 +9,7 @@ codeunit 5407610 "Avail Doc Production" implements "I Availability Document Calc
     Access = Internal;
     Permissions =
         tabledata "Availability Document Assigned" = rim,
-        tabledata "Availability Entry" = r,
-        tabledata Location = r,
-        tabledata "Prod. Order Line" = r,
-        tabledata "Production Order" = r,
-        tabledata "Sales Line" = r;
+        tabledata "Prod. Order Line" = r;
 
     var
         i: Integer;
@@ -41,16 +37,16 @@ codeunit 5407610 "Avail Doc Production" implements "I Availability Document Calc
         exit(LocationDictionary);
     end;
 
-/// <summary>
-/// Calculates the document date for the availability entry.
-/// </summary>
-/// <param name="AvailabilityEntry"></param>
-/// <param name="NextEntryNo"></param>
-/// <param name="SalesLine"></param>
-/// <param name="LocationInformationDictionary"></param>
-/// <param name="DateForOverduePositiveAdjustments"></param>
-/// <param name="PlanAvailabilityDate"></param>
-/// <returns></returns>
+    /// <summary>
+    /// Calculates the document date for the availability entry.
+    /// </summary>
+    /// <param name="AvailabilityEntry"></param>
+    /// <param name="NextEntryNo"></param>
+    /// <param name="SalesLine"></param>
+    /// <param name="LocationInformationDictionary"></param>
+    /// <param name="DateForOverduePositiveAdjustments"></param>
+    /// <param name="PlanAvailabilityDate"></param>
+    /// <returns></returns>
     procedure CalcDocumentDate(var AvailabilityEntry: Record "Availability Entry";
                                var NextEntryNo: Integer;
                                SalesLine: Record "Sales Line";

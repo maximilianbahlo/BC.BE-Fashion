@@ -12,7 +12,7 @@ page 5079328 "BET FN Commission Calculation"
     ApplicationArea = All;
     Extensible = true;
     Permissions = tabledata "BET FN Agent" = r,
-                      tabledata "BET FN Commission Calcu Hdr" = r;
+        tabledata "BET FN Commission Calcu Hdr" = r;
 
     layout
     {

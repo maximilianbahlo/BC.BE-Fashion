@@ -5,8 +5,7 @@
 codeunit 5407798 "BET FN C22ItemJnlPostLineEH"
 {
     Access = Public;
-    Permissions = tabledata "BET FN Replenishment Line" = r,
-                tabledata "Item" = r;
+    Permissions = tabledata "Item" = r;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Jnl.-Post Line", OnBeforePostItemJnlLine, '', false, false)]
     local procedure OnBeforePostItemJnlLine_FN(var ItemJournalLine: Record "Item Journal Line")

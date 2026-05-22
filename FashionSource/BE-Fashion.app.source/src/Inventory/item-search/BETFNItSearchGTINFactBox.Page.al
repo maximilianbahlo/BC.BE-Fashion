@@ -10,9 +10,8 @@
     SourceTable = "Item Reference";
     ApplicationArea = All;
     Extensible = true;
-    Permissions = tabledata "BET FN Fashion Setup" = r,
-                      tabledata "Item Ledger Entry" = r,
-                      tabledata "Item Reference" = r;
+    Permissions = tabledata "Item Ledger Entry" = r,
+        tabledata "Item Reference" = r;
 
     layout
     {

@@ -5,8 +5,8 @@ codeunit 5079351 "BET FN Unit Cost Mgt."
 {
     Access = Public;
     Permissions = tabledata "BET FN Providing Setup" = r,
-                      tabledata "BET FN Std Unit Cost" = r,
-                      tabledata "Item" = r;
+        tabledata "BET FN Std Unit Cost" = r,
+        tabledata "Item" = r;
 
     /// <summary>
     /// GetFNUnitCosts.

@@ -5,22 +5,21 @@ codeunit 5594100 "BET FN Pull Back Mgt."
 {
     Access = Public;
     Permissions = tabledata "BET FN Colours Assigned" = r,
-                      tabledata "BET FN Location Group" = r,
-                      tabledata "BET FN Pull Back From Location" = rid,
-                      tabledata "BET FN Pull Back Header" = rm,
-                      tabledata "BET FN Pull Back Item Colour" = rid,
-                      tabledata "BET FN Pull Back Scan Request" = rmid,
-                      tabledata "BET FN Pull Back SKU per Loc." = rid,
-                      tabledata "BET FN Restacking Scan Request" = rm,
-                      tabledata "Company" = r,
-                      tabledata "Item" = r,
-                      tabledata "Item Variant" = r,
-                      tabledata "Location" = r,
-                      tabledata "Purchase Header" = rmi,
-                      tabledata "Purchase Line" = rmi,
-                      tabledata "Transfer Header" = rmi,
-                      tabledata "Transfer Line" = ri,
-                      tabledata "Transfer Route" = r;
+        tabledata "BET FN Pull Back From Location" = rid,
+        tabledata "BET FN Pull Back Header" = rm,
+        tabledata "BET FN Pull Back Item Colour" = rid,
+        tabledata "BET FN Pull Back Scan Request" = rmid,
+        tabledata "BET FN Pull Back SKU per Loc." = rid,
+        tabledata "BET FN Restacking Scan Request" = rm,
+        tabledata "Company" = r,
+        tabledata "Item" = r,
+        tabledata "Item Variant" = r,
+        tabledata "Location" = r,
+        tabledata "Purchase Header" = rmi,
+        tabledata "Purchase Line" = im,
+        tabledata "Transfer Header" = rmi,
+        tabledata "Transfer Line" = i,
+        tabledata "Transfer Route" = r;
 
     #region get functions
 

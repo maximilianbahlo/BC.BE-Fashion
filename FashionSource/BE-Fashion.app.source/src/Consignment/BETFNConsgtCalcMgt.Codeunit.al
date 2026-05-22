@@ -5,9 +5,9 @@ codeunit 5079325 "BET FN Consgt Calc Mgt" implements "BET FN Consignment Calcula
 {
     Access = Public;
     Permissions = tabledata "BET FN Vendor Consgt Condition" = r,
-                      tabledata "General Ledger Setup" = r,
-                      tabledata "VAT Posting Setup" = r,
-                      tabledata "Vendor" = r;
+        tabledata "General Ledger Setup" = r,
+        tabledata "VAT Posting Setup" = r,
+        tabledata "Vendor" = r;
 
     /// <summary>
     /// CalcVendorConsignmentCondition.

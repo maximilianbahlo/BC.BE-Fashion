@@ -5,8 +5,8 @@
 codeunit 5138703 "BET FN Get Src Doc Inbnd Func"
 {
     Access = Public;
-    Permissions = tabledata "Warehouse Request" = r,
-                  tabledata "Warehouse Receipt Header" = rm;
+    Permissions = tabledata "Warehouse Receipt Header" = rm,
+        tabledata "Warehouse Request" = r;
 
     /// <summary>
     /// GetSingleInboundDoc_FN.

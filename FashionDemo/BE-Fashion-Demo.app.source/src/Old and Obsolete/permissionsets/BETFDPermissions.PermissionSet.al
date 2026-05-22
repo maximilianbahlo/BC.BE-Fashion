@@ -10,5 +10,5 @@ permissionset 5594430 "BET FD Permissions"
     Caption = 'Demo Data Permissions';
     Assignable = true;
     Permissions =
-                tabledata "BET FD Demo Data Setup" = RIMD;
+        tabledata "BET FD Demo Data Setup" = RIMD;
 }

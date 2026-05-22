@@ -6,7 +6,7 @@ codeunit 5138698 "BET FN Phys Invt OrdReop Funcs"
 {
     Access = Public;
     Permissions = tabledata "BET FN Physical Inventory Mgt" = rm,
-                      tabledata "Phys. Invt. Record Line" = r;
+        tabledata "Phys. Invt. Record Line" = r;
 
     procedure UpdatePhysInventoryManagement(PhysInvtOrderHeader_PT: Record "Phys. Invt. Order Header")
     var

@@ -13,9 +13,9 @@ page 5407511 "BET FN Scanpage Package Weight"
     PageType = Card;
     Extensible = true;
     Permissions = tabledata "BET FN Package Header" = rm,
-                      tabledata "BET FN Package Line" = r,
-                      tabledata "Customer" = r,
-                      tabledata "Warehouse Shipment Header" = r;
+        tabledata "BET FN Package Line" = r,
+        tabledata "Customer" = r,
+        tabledata "Warehouse Shipment Header" = r;
 
     layout
     {

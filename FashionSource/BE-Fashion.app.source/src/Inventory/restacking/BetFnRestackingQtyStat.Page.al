@@ -15,8 +15,8 @@ page 5594121 "BET FN Restacking Qty. Stat."
     UsageCategory = None;
     Extensible = true;
     Permissions = tabledata "BET FN Restacking Col. To-Loc." = r,
-                      tabledata "BET FN Restacking Inbound" = r,
-                      tabledata "BET FN Restacking Outbound" = r;
+        tabledata "BET FN Restacking Inbound" = r,
+        tabledata "BET FN Restacking Outbound" = r;
 
     layout
     {

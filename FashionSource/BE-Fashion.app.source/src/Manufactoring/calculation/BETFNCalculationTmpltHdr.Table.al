@@ -11,12 +11,12 @@ table 5138668 "BET FN Calculation Tmplt Hdr"
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
-    Permissions = tabledata "BET FN Calculation Template Ln" = rd,
-                      tabledata "BET FN Colour" = r,
-                      tabledata "BET FN Material" = r,
-                      tabledata "Country/Region" = r,
-                      tabledata "Shipment Method" = r,
-                      tabledata "Vendor" = r;
+    Permissions = tabledata "BET FN Calculation Template Ln" = d,
+        tabledata "BET FN Colour" = r,
+        tabledata "BET FN Material" = r,
+        tabledata "Country/Region" = r,
+        tabledata "Shipment Method" = r,
+        tabledata "Vendor" = r;
 
     fields
     {

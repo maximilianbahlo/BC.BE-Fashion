@@ -7,8 +7,8 @@ permissionset 5079481 "FRD - View"
     Caption = 'FN Freight Document, View', MaxLength = 30;
     Permissions =
         tabledata "BET FN Fashion Setup" = R,
-        tabledata "BET FN Freight Document Header" = R,
-        tabledata "BET FN Freight Document Line" = R,
         tabledata "BET FN Freight Doc Hdr Arch" = R,
-        tabledata "BET FN Freight Doc Ln Arch" = R;
+        tabledata "BET FN Freight Doc Ln Arch" = R,
+        tabledata "BET FN Freight Document Header" = R,
+        tabledata "BET FN Freight Document Line" = R;
 }

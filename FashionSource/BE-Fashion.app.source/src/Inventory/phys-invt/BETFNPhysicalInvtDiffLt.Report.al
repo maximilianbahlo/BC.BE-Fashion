@@ -14,11 +14,10 @@ report 5079375 "BET FN Physical Invt Diff Lt"
     Caption = 'Phys. Inventory Diff. List';
     Extensible = true;
     Permissions = tabledata "BET FN Colours Assigned" = r,
-                      tabledata "Item Category" = r,
-                      tabledata "Item Journal Line" = r,
-                      tabledata "Item Ledger Entry" = r,
-                      tabledata "Item Reference" = r,
-                      tabledata "Vendor" = r;
+        tabledata "Item Journal Line" = r,
+        tabledata "Item Ledger Entry" = r,
+        tabledata "Item Reference" = r,
+        tabledata "Vendor" = r;
 
     dataset
     {

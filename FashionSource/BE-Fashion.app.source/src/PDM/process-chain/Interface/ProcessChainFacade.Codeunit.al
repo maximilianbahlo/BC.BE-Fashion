@@ -9,7 +9,6 @@ codeunit 5232629 "Process Chain Facade"
     Access = Public;
     InherentPermissions = X;
     Permissions =
-        tabledata "Process Chain Hdr" = r,
         tabledata "Process Chain Setup" = r;
 
     var

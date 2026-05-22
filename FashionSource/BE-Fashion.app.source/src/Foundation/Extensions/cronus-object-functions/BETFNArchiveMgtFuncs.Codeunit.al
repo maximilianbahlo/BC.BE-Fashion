@@ -7,9 +7,9 @@ codeunit 5138683 "BET FN Archive Mgt Funcs"
 {
     Access = Public;
     Permissions = tabledata "Purchase Header Archive" = rm,
-                      tabledata "Purchase Line Archive" = rm,
-                      tabledata "Sales Header Archive" = rm,
-                      tabledata "Sales Line Archive" = rm;
+        tabledata "Purchase Line Archive" = rm,
+        tabledata "Sales Header Archive" = rm,
+        tabledata "Sales Line Archive" = rm;
 
     /// <summary>
     /// Korrektur der Mengen auf Sales Line bei direkter Buchung eines VK-Auftrages (lief. fakt.).

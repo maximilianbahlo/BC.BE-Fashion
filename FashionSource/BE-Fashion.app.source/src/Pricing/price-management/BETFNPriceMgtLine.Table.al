@@ -10,12 +10,11 @@ table 5079252 "BET FN Price Mgt Line"
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
-    Permissions = tabledata "BET FN Colours Assigned" = r,
-                      tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN Price Mgt Detail Line" = rm,
-                      tabledata "BET FN Price Mgt Header" = r,
-                      tabledata "BET FN Price Mgt Line" = r,
-                      tabledata "Item" = r;
+    Permissions = tabledata "BET FN Fashion Setup" = r,
+        tabledata "BET FN Price Mgt Detail Line" = rm,
+        tabledata "BET FN Price Mgt Header" = r,
+        tabledata "BET FN Price Mgt Line" = r,
+        tabledata "Item" = r;
 
     fields
     {

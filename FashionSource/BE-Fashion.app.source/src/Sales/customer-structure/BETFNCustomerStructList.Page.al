@@ -15,9 +15,8 @@ page 5407626 "BET FN Customer Struct List"
     UsageCategory = Documents;
     SourceTableTemporary = true;
     Extensible = true;
-    Permissions = tabledata "Company" = r,
-                      tabledata "Customer" = r,
-                      tabledata "Ship-to Address" = r;
+    Permissions = tabledata "Customer" = r,
+        tabledata "Ship-to Address" = r;
 
     layout
     {

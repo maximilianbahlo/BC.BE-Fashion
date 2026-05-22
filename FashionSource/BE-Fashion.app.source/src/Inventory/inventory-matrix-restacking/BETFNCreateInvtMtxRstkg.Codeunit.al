@@ -6,13 +6,13 @@ codeunit 5407726 "BET FN Create Invt Mtx Rstkg"
 {
     Access = Public;
     Permissions = tabledata "BET FN Colours Assigned" = r,
-                      tabledata "BET FN Inventory Matrix" = r,
-                      tabledata "BET FN Inventory Matrix Rstkg" = rimd,
-                      tabledata "BET FN Size Runs Assigned" = r,
-                      tabledata "BET FN Sizes Assigned" = r,
-                      tabledata "Item Ledger Entry" = r,
-                      tabledata "Item Variant" = r,
-                      tabledata "Location" = r;
+        tabledata "BET FN Inventory Matrix" = r,
+        tabledata "BET FN Inventory Matrix Rstkg" = id,
+        tabledata "BET FN Size Runs Assigned" = r,
+        tabledata "BET FN Sizes Assigned" = r,
+        tabledata "Item Ledger Entry" = r,
+        tabledata "Item Variant" = r,
+        tabledata "Location" = r;
 
     procedure SetDefaultFilterOnMatrix(var Item_PT: Record Item; var InventoryMatrix_PT: Record "BET FN Inventory Matrix"; CalcSales_P: Boolean; CalcPurch_P: Boolean)
     begin

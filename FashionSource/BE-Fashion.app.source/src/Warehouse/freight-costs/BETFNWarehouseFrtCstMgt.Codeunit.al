@@ -6,16 +6,16 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
 {
     Access = Public;
     Permissions = tabledata "BET FN Posted Whse Add Cst" = rmi,
-                      tabledata "BET FN Ship. Cost" = r,
-                      tabledata "BET FN Warehouse Add Cst" = rid,
-                      tabledata "Customer" = r,
-                      tabledata "Posted Whse. Shipment Header" = r,
-                      tabledata "Resource" = r,
-                      tabledata "Sales Header" = rm,
-                      tabledata "Sales Line" = rmi,
-                      tabledata "Shipment Method" = r,
-                      tabledata "Shipping Agent" = r,
-                      tabledata "Warehouse Shipment Header" = r;
+        tabledata "BET FN Ship. Cost" = r,
+        tabledata "BET FN Warehouse Add Cst" = rid,
+        tabledata "Customer" = r,
+        tabledata "Posted Whse. Shipment Header" = r,
+        tabledata "Resource" = r,
+        tabledata "Sales Header" = rm,
+        tabledata "Sales Line" = rmi,
+        tabledata "Shipment Method" = r,
+        tabledata "Shipping Agent" = r,
+        tabledata "Warehouse Shipment Header" = r;
 
     procedure CreatePostedWhseAdditionalCosts(WhseShipmentNo_P: Code[20]; PostedWhseShipmentNo_P: Code[20])
     var

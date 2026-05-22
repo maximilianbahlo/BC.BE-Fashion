@@ -5,8 +5,6 @@
 codeunit 5407830 "BET FN T39PurchaseLineEH"
 {
     Access = Public;
-    Permissions = tabledata "BET FN Std Unit Cost" = r,
-                      tabledata "Purchase Line" = r;
 
     // SKe 31.08.2021 - #15537 added RunTrigger and IsTemporary to OnDelete-subscribers.
 

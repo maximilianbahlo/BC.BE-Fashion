@@ -14,7 +14,7 @@ page 5079211 "BET FN Lot Card"
     ApplicationArea = All;
     Extensible = true;
     Permissions = tabledata "BET FN Lot Header" = r,
-                      tabledata "BET FN Size Runs Assigned" = r;
+        tabledata "BET FN Size Runs Assigned" = r;
 
     layout
     {

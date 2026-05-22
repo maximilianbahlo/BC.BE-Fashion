@@ -6,9 +6,9 @@ codeunit 5407613 "Use Active For Replenishment" implements "I Register Feature K
 {
     Access = Internal;
     Permissions =
-        tabledata "Feature Key" = rimd,
+        tabledata "BET FN Colours Assigned" = rm,
         tabledata "Company" = r,
-        tabledata "BET FN Colours Assigned" = rm;
+        tabledata "Feature Key" = i;
 
     procedure RegisterFeatureKey(): Record "Feature Key"
     var

@@ -10,7 +10,6 @@ page 5079440 "BET FN EDI Setup"
     SourceTable = "BET FN EDI Setup";
     UsageCategory = Administration;
     Extensible = true;
-    Permissions = tabledata "BET FN EDI Error Codes" = r;
 
     layout
     {

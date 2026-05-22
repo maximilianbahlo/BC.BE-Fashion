@@ -12,10 +12,7 @@ page 5079257 "BET FN Retail Action"
     SourceTable = Campaign;
     PopulateAllFields = true;
     Extensible = true;
-    Permissions = tabledata "BET FN Campaign Location Sched" = r,
-                      tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN Retail Action Assigned" = r,
-                      tabledata "Campaign" = r;
+    Permissions = tabledata "Campaign" = r;
 
     layout
     {
@@ -323,7 +320,7 @@ page 5079257 "BET FN Retail Action"
                         RetailActionMgt_GC.SetCampaignStatus(Rec, Rec."BET FN Status", 0);
                     end;
                 }
-                
+
                 action("Reset Status")
                 {
                     Caption = 'Reset Status';

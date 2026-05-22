@@ -7,14 +7,14 @@ codeunit 5079331 "BET FN Create Sales Matrix"
     TableNo = Item;
     Access = Public;
     Permissions = tabledata "BET FN Colours Assigned" = r,
-                      tabledata "BET FN Inventory Matrix" = rid,
-                      tabledata "BET FN Size Runs Assigned" = r,
-                      tabledata "BET FN Sizes Assigned" = r,
-                      tabledata "Customer" = r,
-                      tabledata "Item" = r,
-                      tabledata "Purchase Line" = r,
-                      tabledata "Sales Header" = r,
-                      tabledata "Sales Line" = r;
+        tabledata "BET FN Inventory Matrix" = rid,
+        tabledata "BET FN Size Runs Assigned" = r,
+        tabledata "BET FN Sizes Assigned" = r,
+        tabledata "Customer" = r,
+        tabledata "Item" = r,
+        tabledata "Purchase Line" = r,
+        tabledata "Sales Header" = r,
+        tabledata "Sales Line" = r;
 
     trigger OnRun()
     begin

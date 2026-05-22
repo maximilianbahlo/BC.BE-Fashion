@@ -5,7 +5,6 @@
 codeunit 5079448 "BET FN Document Print Funcs"
 {
     Access = Public;
-    Permissions = tabledata "Report Selections" = r;
 
     /// <summary>
     /// EmailPurchOrderDirectly.

@@ -20,17 +20,16 @@ report 5079405 "BET FN Purchase Invoice FN"
     PreviewMode = PrintLayout;
     Extensible = true;
     Permissions = tabledata "BET FN Fashion Setup" = r,
-                      tabledata "Company Information" = r,
-                      tabledata "Currency Exchange Rate" = r,
-                      tabledata "Dimension Set Entry" = r,
-                      tabledata "General Ledger Setup" = r,
-                      tabledata "Item" = r,
-                      tabledata "Payment Terms" = r,
-                      tabledata "Purch. Inv. Header" = r,
-                      tabledata "Purch. Inv. Line" = r,
-                      tabledata "Responsibility Center" = r,
-                      tabledata "Salesperson/Purchaser" = r,
-                      tabledata "Shipment Method" = r;
+        tabledata "Company Information" = r,
+        tabledata "Dimension Set Entry" = r,
+        tabledata "General Ledger Setup" = r,
+        tabledata "Item" = r,
+        tabledata "Payment Terms" = r,
+        tabledata "Purch. Inv. Header" = r,
+        tabledata "Purch. Inv. Line" = r,
+        tabledata "Responsibility Center" = r,
+        tabledata "Salesperson/Purchaser" = r,
+        tabledata "Shipment Method" = r;
 
     dataset
     {

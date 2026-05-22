@@ -20,11 +20,10 @@ page 5079457 "BET FN Availability Editing"
     SourceTableView = sorting("Source Type", "Source Document Type", "Source Document No.", "Item No.", "Size Run", Colour, "Line No.")
                       where("Line Type" = filter(<> Size & <> Remaining));
     Permissions = tabledata "BET FN Availability Matrix Ln" = rm,
-                      tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN Matrix Buffer" = rid,
-                      tabledata "BET FN Order Type" = r,
-                      tabledata "Sales Header" = r,
-                      tabledata "Sales Line" = r;
+        tabledata "BET FN Fashion Setup" = r,
+        tabledata "BET FN Matrix Buffer" = rid,
+        tabledata "BET FN Order Type" = r,
+        tabledata "Sales Header" = r;
 
     layout
     {

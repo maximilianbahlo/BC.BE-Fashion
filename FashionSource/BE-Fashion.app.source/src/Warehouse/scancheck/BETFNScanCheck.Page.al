@@ -12,8 +12,8 @@ page 5407682 "BET FN Scan Check"
     ApplicationArea = All;
     Extensible = true;
     Permissions = tabledata "BET FN Scan Check Source Table" = r,
-                      tabledata "Purchase Header" = r,
-                      tabledata "Warehouse Receipt Header" = r;
+        tabledata "Purchase Header" = r,
+        tabledata "Warehouse Receipt Header" = r;
 
     layout
     {

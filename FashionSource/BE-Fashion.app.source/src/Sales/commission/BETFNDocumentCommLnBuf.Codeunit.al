@@ -6,7 +6,6 @@ codeunit 5407641 "BET FN Document Comm Ln Buf"
 {
     Access = Public;
     SingleInstance = true;
-    Permissions = tabledata "BET FN Document Commission Ln" = rid;
 
     var
         TempDocumentCommissionLine_GTT: Record "BET FN Document Commission Ln" temporary;

@@ -13,8 +13,7 @@ page 5079310 "BET FN Item Distribution"
     ApplicationArea = All;
     Extensible = true;
     Permissions = tabledata "BET FN Distribution Hdr Purch" = r,
-                      tabledata "BET FN Distribution Line Purch" = r,
-                      tabledata "BET FN Fashion Setup" = r;
+        tabledata "BET FN Distribution Line Purch" = r;
 
     layout
     {

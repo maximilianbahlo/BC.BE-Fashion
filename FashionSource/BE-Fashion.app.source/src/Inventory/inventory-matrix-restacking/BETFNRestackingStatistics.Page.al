@@ -9,7 +9,7 @@ page 5407807 "BET FN Restacking Statistics"
     Caption = 'Restacking Statistics';
     Editable = false;
     Extensible = true;
-    Permissions = tabledata "BET FN Inventory Rstkg Lns" = ri;
+    Permissions = tabledata "BET FN Inventory Rstkg Lns" = r;
 
     layout
     {

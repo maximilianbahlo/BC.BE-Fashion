@@ -11,9 +11,9 @@ report 5138646 "BET FN Component Usage"
     Caption = 'Component Usage';
     Extensible = true;
     Permissions = tabledata "Item" = r,
-                      tabledata "Production BOM Header" = r,
-                      tabledata "Production BOM Line" = ri,
-                      tabledata "Vendor" = r;
+        tabledata "Production BOM Header" = r,
+        tabledata "Production BOM Line" = r,
+        tabledata "Vendor" = r;
 
     dataset
     {

@@ -9,8 +9,7 @@ codeunit 5240946 "Sales No. Series Setup"
 {
     Access = Internal;
     Permissions =
-        tabledata "No. Series" = rimd,
-        tabledata "BET FN Commission Setup" = rimd;
+        tabledata "BET FN Commission Setup" = rim;
 
     var
         BETFNCommissionSetup: Record "BET FN Commission Setup";

@@ -5,12 +5,12 @@ using System.Environment;
 codeunit 5407566 "EDI ItemConversion FieldLength" implements "I Register Feature Key", "I Feature Key Data Upgrade"
 {
     Access = Internal;
-    Permissions = tabledata "Feature Key" = rimd,
-                  tabledata "Company" = r,
+    Permissions = tabledata "BET FN EDI Item Category Con" = ri,
 #pragma warning disable AL0432
-                  tabledata "BET FN EDI Item Category Conv" = r,
+        tabledata "BET FN EDI Item Category Conv" = r,
 #pragma warning restore AL0432
-                  tabledata "BET FN EDI Item Category Con" = ri;
+        tabledata "Company" = r,
+        tabledata "Feature Key" = i;
 
     procedure RegisterFeatureKey(): Record "Feature Key"
     var

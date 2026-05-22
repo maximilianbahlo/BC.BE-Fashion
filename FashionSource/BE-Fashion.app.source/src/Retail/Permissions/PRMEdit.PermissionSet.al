@@ -11,9 +11,9 @@ permissionset 5079371 "PRM - Edit"
         tabledata "BET FN Posted Price Mgt Header" = Rimd,
         tabledata "BET FN Posted Price Mgt Ln" = Rimd,
         tabledata "BET FN Price Mgt Date" = Rimd,
-        tabledata "BET FN Price Mgt Header" = RIMD,
-        tabledata "BET FN Price Mgt Line" = RIMD,
         tabledata "BET FN Price Mgt Detail Line" = Rimd,
         tabledata "BET FN Price Mgt Entry" = Rimd,
+        tabledata "BET FN Price Mgt Header" = RIMD,
+        tabledata "BET FN Price Mgt Line" = RIMD,
         tabledata "BET FN Price Notif. Entry" = Rimd;
 }

@@ -15,7 +15,6 @@ page 5407661 "BET FN Posted Logistic Cor"
     UsageCategory = None;
     ApplicationArea = All;
     Extensible = true;
-    Permissions = tabledata "BET FN Fashion Setup" = r;
 
     layout
     {

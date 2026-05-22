@@ -4,8 +4,6 @@ using Microsoft.Foundation.Address;
 codeunit 5240978 "ISO Code Change"
 {
     Access = Internal;
-    Permissions =
-        tabledata "Country/Region" = RIMD;
 
     [EventSubscriber(ObjectType::Table, Database::"Country/Region", OnBeforeValidateEvent, "ISO Code", false, false)] //TODO : change only temporarily until MS changes the standard behavior
     local procedure OnBeforeValidateISOCode(var Rec: Record "Country/Region"; var xRec: Record "Country/Region"; CurrFieldNo: Integer)

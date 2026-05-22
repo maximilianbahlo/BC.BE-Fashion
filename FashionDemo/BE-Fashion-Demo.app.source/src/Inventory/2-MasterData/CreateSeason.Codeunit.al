@@ -4,9 +4,7 @@ using BeTerna.Fashion.Demo.Tool;
 codeunit 5240925 "Create Season"
 {
     Access = Internal;
-    Permissions =
-        tabledata "BET FN Fashion Setup" = RM,
-        tabledata "BET FN Season" = RI;
+    Permissions = tabledata "BET FN Season" = RI;
 
     var
         BETFNSeasonGlobal: Record "BET FN Season";

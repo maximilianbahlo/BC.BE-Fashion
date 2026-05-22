@@ -6,7 +6,7 @@ codeunit 5407678 "BET FN MDE Control Line Mgt"
 {
     Access = Public;
     Permissions = tabledata "BET FN Control Line Co Setup" = r,
-                      tabledata "BET FN MDE Control Line" = rid;
+        tabledata "BET FN MDE Control Line" = id;
 
     /// <summary>
     /// CreateControlLines.

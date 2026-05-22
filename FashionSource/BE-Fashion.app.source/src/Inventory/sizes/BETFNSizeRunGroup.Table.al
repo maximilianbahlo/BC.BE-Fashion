@@ -11,9 +11,9 @@ table 5079213 "BET FN Size Run Group"
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
-    Permissions = tabledata "BET FN Size Runs Total" = r,
-                      tabledata "BET FN Sizes Assigned" = r,
-                      tabledata "BET FN Fashion Setup" = r;
+    Permissions = tabledata "BET FN Fashion Setup" = r,
+        tabledata "BET FN Size Runs Total" = r,
+        tabledata "BET FN Sizes Assigned" = r;
 
     fields
     {

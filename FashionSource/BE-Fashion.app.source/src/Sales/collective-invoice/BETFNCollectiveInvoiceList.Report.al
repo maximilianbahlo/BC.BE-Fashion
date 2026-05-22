@@ -17,12 +17,10 @@ report 5407830 "BET FN Collective Invoice List"
 
     Caption = 'Collective Invoice List';
     PreviewMode = PrintLayout;
-    Permissions = tabledata "BET FN EDI Setup" = r,
-                      tabledata "BET FN Collective Inv Lt Hdr" = r,
-                      tabledata "BET FN Collective Inv Lt Ln" = r,
-                      tabledata "Company Information" = r,
-                      tabledata "General Ledger Setup" = r,
-                      tabledata Customer = r;
+    Permissions = tabledata "BET FN Collective Inv Lt Hdr" = r,
+        tabledata "BET FN EDI Setup" = r,
+        tabledata "Company Information" = r,
+        tabledata "General Ledger Setup" = r;
 
     dataset
     {

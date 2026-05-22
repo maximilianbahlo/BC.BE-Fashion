@@ -20,7 +20,7 @@ page 5407526 "BET FN Customer Search"
     SourceTableTemporary = true;
     Extensible = true;
     Permissions = tabledata "BET FN Customer Search" = r,
-                  tabledata "Customer" = r;
+        tabledata "Customer" = r;
 
     layout
     {

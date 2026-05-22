@@ -13,14 +13,13 @@ using Microsoft.Inventory.Ledger;
 codeunit 5594426 "Create Inventory for Item"
 {
     Access = Internal;
-    Permissions = tabledata "Item Journal Line" = rimd,
-        tabledata Item = rimd,
-        tabledata Location = rimd,
-        tabledata Bin = rimd,
-        tabledata "Item Variant" = rimd,
-        tabledata "BET FN Fashion Setup" = rim,
-        tabledata Vendor = r,
-        tabledata "Item Ledger Entry" = r;
+    Permissions = tabledata Bin = ri,
+        tabledata Item = r,
+        tabledata "Item Journal Line" = i,
+        tabledata "Item Ledger Entry" = r,
+        tabledata "Item Variant" = r,
+        tabledata Location = rm,
+        tabledata Vendor = r;
 
     var
         // Record variables

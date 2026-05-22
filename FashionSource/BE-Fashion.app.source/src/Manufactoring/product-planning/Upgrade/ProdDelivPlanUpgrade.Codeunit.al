@@ -16,7 +16,7 @@ codeunit 5594157 "Prod Deliv Plan Upgrade"
 #pragma warning disable AL0432
     Permissions = tabledata "BET FN Product Planning" = r,
 #pragma warning restore AL0432
-                  tabledata "Product Delivery Planning" = rim;
+        tabledata "Product Delivery Planning" = i;
 
     trigger OnUpgradePerCompany()
     var

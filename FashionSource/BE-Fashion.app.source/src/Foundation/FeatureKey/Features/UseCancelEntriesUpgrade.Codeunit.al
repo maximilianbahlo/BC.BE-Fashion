@@ -8,14 +8,14 @@ using Microsoft.Sales.Document;
 codeunit 5407607 "Use Cancel Entries Upgrade"
 {
     Access = Internal;
-    Permissions = tabledata "BET FN Sales Cancel Entry" = rid,
-                  tabledata "BET FN Sales Canc. Entry Ar." = rid,
-                  tabledata "BET FN Purchase Cancel Entry" = rid,
-                  tabledata "BET FN Purch. Canc. Entry Ar." = rid,
-                  tabledata "Sales Line" = rm,
-                  tabledata "Sales Line Archive" = rm,
-                  tabledata "Purchase Line" = rm,
-                  tabledata "Purchase Line Archive" = rm;
+    Permissions = tabledata "BET FN Purch. Canc. Entry Ar." = rid,
+        tabledata "BET FN Purchase Cancel Entry" = rid,
+        tabledata "BET FN Sales Canc. Entry Ar." = rid,
+        tabledata "BET FN Sales Cancel Entry" = rid,
+        tabledata "Purchase Line" = rm,
+        tabledata "Purchase Line Archive" = rm,
+        tabledata "Sales Line" = rm,
+        tabledata "Sales Line Archive" = rm;
 
     trigger OnRun()
     begin

@@ -4,8 +4,8 @@ using BeTerna.Fashion.Demo.Tool;
 codeunit 5240901 "Create Order Type"
 {
     Access = Internal;
-    Permissions = tabledata "BET FN Order Type" = ri,
-                  tabledata "BET FN Fashion Setup" = rim;
+    Permissions = tabledata "BET FN Fashion Setup" = rm,
+        tabledata "BET FN Order Type" = ri;
 
     var
         BETFNOrderTypeGlobal: Record "BET FN Order Type";

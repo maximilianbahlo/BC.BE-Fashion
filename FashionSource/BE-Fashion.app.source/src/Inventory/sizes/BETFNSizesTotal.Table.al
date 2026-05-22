@@ -12,7 +12,7 @@ table 5079207 "BET FN Sizes Total"
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
-    Permissions = tabledata "BET FN Sizes Assigned" = rd;
+    Permissions = tabledata "BET FN Sizes Assigned" = d;
 
     fields
     {

@@ -17,16 +17,16 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Admeas Prod Dvlpmt" = rmi,
-                      tabledata "BET FN Admeas Prod Dvlpmt Ln" = rmid,
-                      tabledata "BET FN Admeas Prod Dvlpmt Txt" = rd,
-                      tabledata "BET FN Admeas Prod Rcdg Hdr" = rd,
-                      tabledata "BET FN Admeas Prod Rcdg Ln" = r,
-                      tabledata "BET FN Admeasurement Scale" = r,
-                      tabledata "BET FN Admeasurement Scale Ln" = r,
-                      tabledata "BET FN Admeasurement Template" = r,
-                      tabledata "BET FN PDM Setup" = r,
-                      tabledata "BET FN Size Runs Assigned" = r,
-                      tabledata "Item" = r;
+        tabledata "BET FN Admeas Prod Dvlpmt Ln" = rmid,
+        tabledata "BET FN Admeas Prod Dvlpmt Txt" = rd,
+        tabledata "BET FN Admeas Prod Rcdg Hdr" = rd,
+        tabledata "BET FN Admeas Prod Rcdg Ln" = r,
+        tabledata "BET FN Admeasurement Scale" = r,
+        tabledata "BET FN Admeasurement Scale Ln" = r,
+        tabledata "BET FN Admeasurement Template" = r,
+        tabledata "BET FN PDM Setup" = r,
+        tabledata "BET FN Size Runs Assigned" = r,
+        tabledata "Item" = r;
 
     fields
     {

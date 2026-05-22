@@ -14,7 +14,7 @@ table 5079356 "BET FN Standard Unit Cost"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Standard Unit Cost" = r,
-                      tabledata "Item Variant" = r;
+        tabledata "Item Variant" = r;
 
     fields
     {

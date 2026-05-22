@@ -4,8 +4,7 @@ using BeTerna.Fashion.Demo.Tool;
 codeunit 5594414 "Create Division"
 {
     Access = Internal;
-    Permissions = tabledata "BET FN Fashion Setup" = rm,
-                  tabledata "BET FN Division" = rid;
+    Permissions = tabledata "BET FN Division" = ri;
 
     var
         BETFNDivisionGlobal: Record "BET FN Division";

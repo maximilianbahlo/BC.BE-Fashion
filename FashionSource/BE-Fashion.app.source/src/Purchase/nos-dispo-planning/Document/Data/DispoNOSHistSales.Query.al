@@ -6,8 +6,7 @@ query 5079222 "Dispo NOS Hist Sales"
 {
     Caption = 'Dispo NOS Hist Sales';
     Access = Public;
-    Permissions = tabledata "Item Ledger Entry" = r,
-                  tabledata Customer = r;
+    Permissions = tabledata "Item Ledger Entry" = r;
 
     elements
     {

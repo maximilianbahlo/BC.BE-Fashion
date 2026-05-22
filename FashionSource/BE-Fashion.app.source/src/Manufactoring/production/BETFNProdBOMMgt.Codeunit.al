@@ -6,15 +6,15 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
 {
     Access = Public;
     Permissions = tabledata "BET FN Colours Assigned" = r,
-                      tabledata "BET FN Prod BOM Colour Mtx" = rmid,
-                      tabledata "BET FN Prod BOM Consump" = rmid,
-                      tabledata "BET FN Prod BOM Mtx Buf" = rim,
-                      tabledata "BET FN Prod BOM Size Mtx" = rmid,
-                      tabledata "BET FN Size Runs Assigned" = r,
-                      tabledata "BET FN Sizes Assigned" = rid,
-                      tabledata "Item" = r,
-                      tabledata "Item Variant" = r,
-                      tabledata "Production BOM Line" = rmid;
+        tabledata "BET FN Prod BOM Colour Mtx" = rmid,
+        tabledata "BET FN Prod BOM Consump" = rmid,
+        tabledata "BET FN Prod BOM Mtx Buf" = rim,
+        tabledata "BET FN Prod BOM Size Mtx" = rmid,
+        tabledata "BET FN Size Runs Assigned" = r,
+        tabledata "BET FN Sizes Assigned" = r,
+        tabledata "Item" = r,
+        tabledata "Item Variant" = r,
+        tabledata "Production BOM Line" = rmid;
 
     var
         NoSizeFoundToSizeRunErr: Label 'No size %1 found to size run %2.', Comment = '%1 %2';

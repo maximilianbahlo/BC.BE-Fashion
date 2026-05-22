@@ -12,8 +12,7 @@ table 5079374 "BET FN NOS Proposal Header"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN NOS Proposal Header" = r,
-                      tabledata "BET FN NOS Proposal Line" = rd;
+        tabledata "BET FN NOS Proposal Line" = rd;
 
     fields
     {

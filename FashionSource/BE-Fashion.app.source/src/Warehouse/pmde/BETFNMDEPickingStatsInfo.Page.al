@@ -9,8 +9,6 @@ page 5407726 "BET FN MDE Picking Stats Info"
     UsageCategory = None;
     ApplicationArea = All;
     Extensible = true;
-    Permissions = tabledata "Warehouse Activity Header" = r,
-                      tabledata "Warehouse Shipment Header" = r;
 
     layout
     {

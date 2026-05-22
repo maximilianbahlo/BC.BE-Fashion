@@ -12,8 +12,7 @@ report 5079285 "BET FN Area Difference List"
     Caption = 'Area Difference List';
     Extensible = true;
     Permissions = tabledata "BET FN Stock Shlf Prot Ent" = r,
-                      tabledata "BET FN Stock Shlf Prot Hdr" = r,
-                      tabledata "BET FN Stock Shlf Prot Ln" = r;
+        tabledata "BET FN Stock Shlf Prot Hdr" = r;
 
     dataset
     {

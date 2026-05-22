@@ -10,8 +10,7 @@ table 5407656 "BET FN Posted Logistic Cor Ln"
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
-    Permissions = tabledata "Bin" = r,
-                      tabledata "Item Journal Line" = r;
+    Permissions = tabledata "Bin" = r;
 
     fields
     {

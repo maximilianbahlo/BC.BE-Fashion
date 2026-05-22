@@ -4,7 +4,7 @@ codeunit 5240934 "Update FN Setup 4 Pricing"
 {
     Access = Internal;
     Permissions =
-        tabledata "BET FN Fashion Setup" = RIMD;
+        tabledata "BET FN Fashion Setup" = rm;
 
     var
         BETFNFashionSetupGlobal: Record "BET FN Fashion Setup";

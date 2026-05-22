@@ -11,9 +11,7 @@ page 5407565 "BET FN Loc. Sale Qty. per Mth."
     UsageCategory = None;
     ApplicationArea = All;
     Extensible = true;
-    Permissions = tabledata "Business Chart Buffer" = r,
-                      tabledata "Value Entry" = r,
-                      tabledata "Warehouse Employee" = r;
+    Permissions = tabledata "Warehouse Employee" = r;
 
     layout
     {

@@ -9,8 +9,8 @@ codeunit 5240973 "Create GTIN"
 {
     Access = Internal;
     Permissions =
-        tabledata "Item Variant" = rimd,
-        tabledata "Item Reference" = rimd;
+        tabledata "Item Reference" = i,
+        tabledata "Item Variant" = r;
 
     var
         ItemReferenceGlobal: Record "Item Reference";

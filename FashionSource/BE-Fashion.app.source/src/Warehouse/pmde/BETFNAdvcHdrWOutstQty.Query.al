@@ -5,8 +5,7 @@ query 5407681 "BET FN Advc Hdr W Outst Qty"
 {
     Access = Public;
     OrderBy = ascending(Location_Code), ascending(Expected_Receipt_Date), ascending(Buy_from_Vendor_No);
-    Permissions = tabledata "BET FN Advice Line" = r,
-                  tabledata "BET FN Advice Header" = r;
+    Permissions = tabledata "BET FN Advice Line" = r;
 
     elements
     {

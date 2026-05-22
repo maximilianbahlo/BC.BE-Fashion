@@ -6,7 +6,7 @@
     ApplicationArea = All;
     Extensible = true;
     Permissions = tabledata "Warehouse Shipment Header" = r,
-                      tabledata "Warehouse Shipment Line" = r;
+        tabledata "Warehouse Shipment Line" = r;
 
     layout
     {

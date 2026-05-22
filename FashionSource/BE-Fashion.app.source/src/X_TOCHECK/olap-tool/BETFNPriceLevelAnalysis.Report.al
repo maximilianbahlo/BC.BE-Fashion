@@ -11,11 +11,10 @@ report 5407619 "BET FN Price Level Analysis"
     Caption = 'Price Level Analysis';
     Extensible = true;
     Permissions = tabledata "BET FN Main Waregroup" = r,
-                      tabledata "BET FN OLAP Setup" = r,
-                      tabledata "BET FN Parameter Pr Lvl Analy" = rmi,
-                      tabledata "BET FN Results Pr Lvl Analy" = r,
-                      tabledata "Date" = r,
-                      tabledata "Item Category" = r;
+        tabledata "BET FN OLAP Setup" = r,
+        tabledata "BET FN Parameter Pr Lvl Analy" = rmi,
+        tabledata "Date" = r,
+        tabledata "Item Category" = r;
 
     dataset
     {

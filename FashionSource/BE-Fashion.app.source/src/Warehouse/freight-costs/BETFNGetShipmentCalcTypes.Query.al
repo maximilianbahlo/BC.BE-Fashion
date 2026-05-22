@@ -5,8 +5,7 @@
 query 5407551 "BET FN Get Shipment Calc Types"
 {
     Access = Public;
-    Permissions = tabledata "BET FN Package Header" = r,
-                      tabledata "BET FN Shipping Unit" = r;
+    Permissions = tabledata "BET FN Package Header" = r;
 
     elements
     {

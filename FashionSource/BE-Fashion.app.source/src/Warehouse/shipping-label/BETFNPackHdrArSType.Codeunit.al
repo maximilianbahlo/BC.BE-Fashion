@@ -1,14 +1,14 @@
 ﻿codeunit 5079304 "BET FN Pack Hdr Ar S Type" implements "BET SAL Source Type Handler"
 {
     Access = Public;
-    Permissions = tabledata "BET FN Package Header Archive" = rm,
-                      tabledata "Location" = r,
-                      tabledata "Posted Whse. Shipment Header" = r,
-                      tabledata "Posted Whse. Shipment Line" = r,
-                      tabledata "Return Shipment Header" = r,
-                      tabledata "Sales Shipment Header" = r,
-                      tabledata "Transfer Shipment Header" = r,
-                      tabledata "Shipping Agent Services" = r;
+    Permissions = tabledata "BET FN Package Header Archive" = m,
+        tabledata "Location" = r,
+        tabledata "Posted Whse. Shipment Header" = r,
+        tabledata "Posted Whse. Shipment Line" = r,
+        tabledata "Return Shipment Header" = r,
+        tabledata "Sales Shipment Header" = r,
+        tabledata "Shipping Agent Services" = r,
+        tabledata "Transfer Shipment Header" = r;
 
     procedure FillLabelDataFromRecord(var RecordVariant: Variant; var BETSALShLabelBufHeader: Record "BET SAL Sh. Label Buf. Header" temporary; var BETSALShipLabelBufLine: Record "BET SAL Ship. Label Buf. Line" temporary; var ShippingAgentServices: Record "Shipping Agent Services"; var ShipmentDate: Date): Boolean
     var

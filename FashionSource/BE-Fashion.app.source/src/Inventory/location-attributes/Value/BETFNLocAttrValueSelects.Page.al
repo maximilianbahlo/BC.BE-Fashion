@@ -8,9 +8,9 @@
     SourceTableTemporary = true;
     ApplicationArea = All;
     Extensible = true;
-    Permissions = tabledata "BET FN Loc Attr Value" = rid,
-                      tabledata "BET FN Loc Attr Value Mapping" = rmid,
-                      tabledata "BET FN Location Attribute" = r;
+    Permissions = tabledata "BET FN Loc Attr Value" = rd,
+        tabledata "BET FN Loc Attr Value Mapping" = rmid,
+        tabledata "BET FN Location Attribute" = r;
 
     layout
     {

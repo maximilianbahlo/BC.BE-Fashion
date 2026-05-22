@@ -12,13 +12,13 @@ table 5138688 "BET FN Process Chain Header"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN Model Proc Tmplt Ln" = r,
-                      tabledata "BET FN Model Procedure Line" = rmid,
-                      tabledata "BET FN Model Procedure Tasks" = r,
-                      tabledata "BET FN Process Chain Header" = rmi,
-                      tabledata "Purchase Header" = r,
-                      tabledata "Purchase Line" = r,
-                      tabledata "Vendor" = r;
+        tabledata "BET FN Model Proc Tmplt Ln" = r,
+        tabledata "BET FN Model Procedure Line" = rmid,
+        tabledata "BET FN Model Procedure Tasks" = r,
+        tabledata "BET FN Process Chain Header" = rmi,
+        tabledata "Purchase Header" = r,
+        tabledata "Purchase Line" = r,
+        tabledata "Vendor" = r;
     ObsoleteState = Pending;
     ObsoleteReason = '#37157 Removed to  Process Chain';
     ObsoleteTag = '26.0';

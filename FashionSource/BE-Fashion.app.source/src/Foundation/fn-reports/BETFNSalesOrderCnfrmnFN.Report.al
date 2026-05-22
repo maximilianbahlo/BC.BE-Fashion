@@ -22,31 +22,17 @@ report 5079400 "BET FN Sales Order Cnfrmn FN"
     Caption = 'Order Confirmation';
     PreviewMode = PrintLayout;
     Extensible = true;
-    Permissions = tabledata "Assembly Header" = r,
-                      tabledata "Assembly Line" = r,
-                      tabledata "BET FN Cancel Reason" = r,
-                      tabledata "BET FN Document Footer Setup" = r,
-                      tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN Print Matrix Cntr Ent" = rd,
-                      tabledata "BET FN Print Matrix Container" = rd,
-                      tabledata "BET FN Sizes Assigned" = r,
-                      tabledata "Company Information" = r,
-                      tabledata "Currency Exchange Rate" = r,
-                      tabledata "Customer" = r,
-                      tabledata "Dimension Set Entry" = r,
-                      tabledata "General Ledger Setup" = r,
-                      tabledata "Item" = r,
-                      tabledata "Payment Terms" = r,
-                      tabledata "Prepayment Inv. Line Buffer" = rd,
-                      tabledata "Responsibility Center" = r,
-                      tabledata "Sales & Receivables Setup" = r,
-                      tabledata "Sales Header" = r,
-                      tabledata "Sales Line" = rd,
-                      tabledata "Sales Comment Line" = r,
-                      tabledata "Salesperson/Purchaser" = r,
-                      tabledata "Shipment Method" = r,
-                      tabledata "Tenant Media" = rd,
-                      tabledata "Unit of Measure" = r;
+    Permissions = tabledata "Assembly Line" = r,
+        tabledata "BET FN Fashion Setup" = r,
+        tabledata "BET FN Sizes Assigned" = r,
+        tabledata "Company Information" = r,
+        tabledata "Customer" = r,
+        tabledata "Dimension Set Entry" = r,
+        tabledata "General Ledger Setup" = r,
+        tabledata "Item" = r,
+        tabledata "Sales & Receivables Setup" = r,
+        tabledata "Sales Header" = r,
+        tabledata "Unit of Measure" = r;
 
     dataset
     {

@@ -11,9 +11,9 @@ permissionset 5079370 "PRM - View"
         tabledata "BET FN Posted Price Mgt Header" = R,
         tabledata "BET FN Posted Price Mgt Ln" = R,
         tabledata "BET FN Price Mgt Date" = R,
-        tabledata "BET FN Price Mgt Header" = R,
-        tabledata "BET FN Price Mgt Line" = R,
         tabledata "BET FN Price Mgt Detail Line" = R,
         tabledata "BET FN Price Mgt Entry" = R,
+        tabledata "BET FN Price Mgt Header" = R,
+        tabledata "BET FN Price Mgt Line" = R,
         tabledata "BET FN Price Notif. Entry" = R;
 }

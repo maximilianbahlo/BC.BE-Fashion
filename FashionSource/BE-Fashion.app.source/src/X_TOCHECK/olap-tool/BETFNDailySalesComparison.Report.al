@@ -11,9 +11,9 @@ report 5407618 "BET FN Daily Sales Comparison"
     Caption = 'Daily Sales Comparison';
     Extensible = true;
     Permissions = tabledata "BET FN OLAP Setup" = r,
-                      tabledata "BET FN Param Dly Sales Cmpsn" = rmi,
-                      tabledata "BET FN Results Dly Sales Cmpsn" = rd,
-                      tabledata "Location" = r;
+        tabledata "BET FN Param Dly Sales Cmpsn" = rmi,
+        tabledata "BET FN Results Dly Sales Cmpsn" = d,
+        tabledata "Location" = r;
 
     dataset
     {

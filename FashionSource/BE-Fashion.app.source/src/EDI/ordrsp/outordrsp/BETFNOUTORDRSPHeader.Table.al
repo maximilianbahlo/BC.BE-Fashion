@@ -13,7 +13,7 @@ table 5079473 "BET FN OUT ORDRSP Header"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN EDI Setup" = r,
-                      tabledata "BET FN OUT ORDRSP Line" = rd;
+        tabledata "BET FN OUT ORDRSP Line" = d;
 
     fields
     {

@@ -15,10 +15,10 @@ table 5079390 "BET FN Receipt Book"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Advice Header" = r,
-                      tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN Receipt Book" = rm,
-                      tabledata "Purchase Header" = r,
-                      tabledata "Sales Header" = r;
+        tabledata "BET FN Fashion Setup" = r,
+        tabledata "BET FN Receipt Book" = m,
+        tabledata "Purchase Header" = r,
+        tabledata "Sales Header" = r;
 
     fields
     {

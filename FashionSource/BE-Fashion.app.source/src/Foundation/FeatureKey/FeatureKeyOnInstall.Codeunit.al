@@ -6,8 +6,6 @@ codeunit 5407606 "Feature Key OnInstall"
     Access = Internal;
     Subtype = Install;
 
-    Permissions = tabledata "Feature Key" = rimd;
-
     trigger OnInstallAppPerDatabase()
     var
         FeatureKeyFacade: Codeunit "Feature Key Facade";

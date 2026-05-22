@@ -15,7 +15,6 @@ page 5079453 "BET FN OUT PRICAT"
     UsageCategory = None;
     ApplicationArea = All;
     Extensible = true;
-    Permissions = tabledata "BET FN EDI Setup" = r;
 
     layout
     {

@@ -9,9 +9,6 @@ codeunit 5232654 "Avail Doc Transfer Rcpt" implements "I Availability Document C
     Access = Internal;
     Permissions =
         tabledata "Availability Document Assigned" = rim,
-        tabledata "Availability Entry" = r,
-        tabledata Location = r,
-        tabledata "Sales Line" = r,
         tabledata "Transfer Header" = r,
         tabledata "Transfer Line" = r;
 
@@ -40,16 +37,16 @@ codeunit 5232654 "Avail Doc Transfer Rcpt" implements "I Availability Document C
         exit(LocationDictionary);
     end;
 
-/// <summary>
-/// Calculates the document date for the availability entry.
-/// </summary>
-/// <param name="AvailabilityEntry"></param>
-/// <param name="NextEntryNo"></param>
-/// <param name="SalesLine"></param>
-/// <param name="LocationInformationDictionary"></param>
-/// <param name="DateForOverduePositiveAdjustments"></param>
-/// <param name="PlanAvailabilityDate"></param>
-/// <returns></returns>
+    /// <summary>
+    /// Calculates the document date for the availability entry.
+    /// </summary>
+    /// <param name="AvailabilityEntry"></param>
+    /// <param name="NextEntryNo"></param>
+    /// <param name="SalesLine"></param>
+    /// <param name="LocationInformationDictionary"></param>
+    /// <param name="DateForOverduePositiveAdjustments"></param>
+    /// <param name="PlanAvailabilityDate"></param>
+    /// <returns></returns>
     procedure CalcDocumentDate(var AvailabilityEntry: Record "Availability Entry";
                                var NextEntryNo: Integer;
                                SalesLine: Record "Sales Line";

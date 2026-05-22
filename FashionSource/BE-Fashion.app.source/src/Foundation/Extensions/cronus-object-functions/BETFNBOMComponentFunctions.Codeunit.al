@@ -6,8 +6,8 @@ codeunit 5138710 "BET FN BOM Component Functions"
 {
     Access = Public;
     Permissions = tabledata "BET FN Colours Assigned" = r,
-                      tabledata "BET FN Fashion Setup" = r,
-                      tabledata "Item Variant" = r;
+        tabledata "BET FN Fashion Setup" = r,
+        tabledata "Item Variant" = r;
 
     /// <summary>
     /// VerifyFashionAttributes_FN.

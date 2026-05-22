@@ -14,14 +14,13 @@ page 5138635 "BET FN OTB Statistic Subpage"
     ApplicationArea = All;
     Extensible = true;
     Permissions = tabledata "BET FN Brand" = r,
-                      tabledata "BET FN Division" = r,
-                      tabledata "BET FN Main Waregroup" = r,
-                      tabledata "BET FN OTB Statistic Line" = rid,
-                      tabledata "BET FN Planning Level" = r,
-                      tabledata "Item Category" = r,
-                      tabledata "Location" = r,
-                      tabledata "Purchase Header" = r,
-                      tabledata "Vendor" = r;
+        tabledata "BET FN Division" = r,
+        tabledata "BET FN Main Waregroup" = r,
+        tabledata "BET FN OTB Statistic Line" = rid,
+        tabledata "BET FN Planning Level" = r,
+        tabledata "Item Category" = r,
+        tabledata "Location" = r,
+        tabledata "Vendor" = r;
 
     layout
     {

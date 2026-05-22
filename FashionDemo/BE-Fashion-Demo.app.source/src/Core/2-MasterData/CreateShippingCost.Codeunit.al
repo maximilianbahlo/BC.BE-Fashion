@@ -6,7 +6,7 @@ codeunit 5240905 "Create Shipping Cost"
 {
     Access = Internal;
 
-    Permissions = tabledata "BET FN Ship. Cost" = RIMD;
+    Permissions = tabledata "BET FN Ship. Cost" = ri;
 
     var
         BETFNShippingCostGlobal: Record "BET FN Ship. Cost";

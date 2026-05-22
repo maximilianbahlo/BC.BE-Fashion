@@ -14,25 +14,16 @@ report 5079406 "BET FN Purchase Credit Memo FN"
     Caption = 'Purchase - Credit Memo';
     PreviewMode = PrintLayout;
     Extensible = true;
-    Permissions = tabledata "BET FN Document Footer Setup" = r,
-                      tabledata "BET FN Print Matrix Cntr Ent" = rd,
-                      tabledata "BET FN Print Matrix Container" = rd,
-                      tabledata "BET FN Sizes Assigned" = r,
-                      tabledata "Company Information" = r,
-                      tabledata "Currency Exchange Rate" = r,
-                      tabledata "Dimension Set Entry" = r,
-                      tabledata "General Ledger Setup" = r,
-                      tabledata "Item" = r,
-                      tabledata "Purch. Cr. Memo Hdr." = r,
-                      tabledata "Purch. Cr. Memo Line" = r,
-                      tabledata "Purch. Comment Line" = r,
-                      tabledata "Responsibility Center" = r,
-                      tabledata "Salesperson/Purchaser" = r,
-                      tabledata "Tenant Media" = rd,
-#pragma warning disable AL0432
-                      tabledata "VAT Amount Line" = rd,
+    Permissions = tabledata "BET FN Sizes Assigned" = r,
+        tabledata "Company Information" = r,
+        tabledata "Dimension Set Entry" = r,
+        tabledata "General Ledger Setup" = r,
+        tabledata "Item" = r,
+        tabledata "Purch. Cr. Memo Hdr." = r,
+        tabledata "Purch. Cr. Memo Line" = r,
+        tabledata "VAT Amount Line" = d,
 #pragma warning restore AL0432
-                      tabledata "Vendor" = r;
+        tabledata "Vendor" = r;
 
     dataset
     {

@@ -10,8 +10,6 @@ page 5407658 "BET FN Logistic Correction"
     PageType = Card;
     SourceTable = "BET FN Logistic Correction Hdr";
     Extensible = true;
-    Permissions = tabledata "BET FN Fashion Setup" = r,
-                      tabledata "Item" = r;
 
     layout
     {

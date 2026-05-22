@@ -9,9 +9,8 @@ page 5594150 "BET FN Contact FactBox"
     SourceTable = Contact;
     UsageCategory = None;
     Extensible = true;
-    Permissions = tabledata "BET FN Contact Statistic View" = r,
-                      tabledata "BET FN Mob Storemanager Setup" = r,
-                      tabledata "Customer" = r;
+    Permissions = tabledata "BET FN Mob Storemanager Setup" = r,
+        tabledata "Customer" = r;
 
     layout
     {

@@ -15,26 +15,7 @@ page 5079499 "BET FN EDI Event Journal"
     SourceTable = "BET FN EDI Event Journal";
     UsageCategory = History;
     Extensible = true;
-    Permissions = tabledata "BET FN EDI Event Journal" = rm,
-                      tabledata "BET FN IN DESADV Header" = r,
-                      tabledata "BET FN IN DESADV Header Arch" = r,
-                      tabledata "BET FN IN INVOIC Header" = r,
-                      tabledata "BET FN IN INVOIC Header Arch" = r,
-                      tabledata "BET FN IN INVRPT Header" = r,
-                      tabledata "BET FN IN ORDERS Header" = r,
-                      tabledata "BET FN IN ORDERS Header Arch" = r,
-                      tabledata "BET FN IN ORDRSP Hdr Archive" = r,
-                      tabledata "BET FN IN ORDRSP Header" = r,
-                      tabledata "BET FN IN PRICAT Header" = r,
-                      tabledata "BET FN IN PRICAT Line Archive" = r,
-                      tabledata "BET FN IN SLSRPT Header" = r,
-                      tabledata "BET FN OUT DESADV Header" = r,
-                      tabledata "BET FN OUT INVOIC Header" = r,
-                      tabledata "BET FN OUT INVRPT Header" = r,
-                      tabledata "BET FN OUT ORDERS Header" = r,
-                      tabledata "BET FN OUT ORDRSP Header" = r,
-                      tabledata "BET FN OUT PRICAT Header" = r,
-                      tabledata "BET FN OUT SLSRPT Header" = r;
+    Permissions = tabledata "BET FN EDI Event Journal" = rm;
 
     layout
     {

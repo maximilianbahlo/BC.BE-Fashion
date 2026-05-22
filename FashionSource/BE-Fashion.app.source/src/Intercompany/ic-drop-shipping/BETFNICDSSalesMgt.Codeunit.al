@@ -2,15 +2,15 @@
 {
     Access = Public;
     Permissions = tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN Intercompany Setup" = r,
-                      tabledata "BET FN Picking Proposal Line" = r,
-                      tabledata "Purchase Header" = r,
-                      tabledata "Purchase Line" = rm,
-                      tabledata "Sales Comment Line" = rmid,
-                      tabledata "Sales Header" = rm,
-                      tabledata "Sales Line" = rm,
-                      tabledata "Warehouse Receipt Line" = r,
-                      tabledata "Warehouse Shipment Line" = r;
+        tabledata "BET FN Intercompany Setup" = r,
+        tabledata "BET FN Picking Proposal Line" = r,
+        tabledata "Purchase Header" = r,
+        tabledata "Purchase Line" = rm,
+        tabledata "Sales Comment Line" = rmid,
+        tabledata "Sales Header" = rm,
+        tabledata "Sales Line" = rm,
+        tabledata "Warehouse Receipt Line" = r,
+        tabledata "Warehouse Shipment Line" = r;
 
     procedure CallSetSalesHeaderFieldsFromSourceSalesHeader(var SalesHeader: Record "Sales Header"; PurchaseHeader: Record "Purchase Header")
     var

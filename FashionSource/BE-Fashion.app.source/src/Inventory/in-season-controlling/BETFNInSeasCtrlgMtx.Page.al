@@ -40,12 +40,7 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
     DataCaptionExpression = '';
     Extensible = true;
     Permissions = tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN In Season Ctrlg Mtx" = rid,
-                      tabledata "BET FN In Season Loc Cont Mtx" = r,
-                      tabledata "Company" = r,
-                      tabledata "Customer Price Group" = r,
-                      tabledata "Item" = r,
-                      tabledata "Item Ledger Entry" = r;
+        tabledata "BET FN In Season Ctrlg Mtx" = rid;
 
     layout
     {

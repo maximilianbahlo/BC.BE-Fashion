@@ -1,18 +1,18 @@
 ﻿codeunit 5581065 "BET FN Whse. Rcpt. Fr. Mgt."
 {
     Access = Public;
-    Permissions = tabledata "BET FN Package Pre. Variant" = rmid,
-                      tabledata "BET FN Whse. Rcpt. Freight H." = rm,
-                      tabledata "BET FN Whse. Rcpt. Freight L." = rmi,
-                      tabledata "BET FN Whse. Receipt P. Header" = rm,
-                      tabledata "BET FN Whse. Receipt P. Line" = rm,
-                      tabledata "Posted Whse. Receipt Header" = r,
-                      tabledata "Purchase Header" = rid,
-                      tabledata "Purchase Line" = rmid,
-                      tabledata "Warehouse Receipt Header" = rmi,
-                      tabledata "Warehouse Receipt Line" = rm,
-                      tabledata "Warehouse Request" = r,
-                      tabledata "BET FN Scan Check Line" = rm;
+    Permissions = tabledata "BET FN Package Pre. Variant" = rd,
+        tabledata "BET FN Scan Check Line" = rm,
+        tabledata "BET FN Whse. Rcpt. Freight H." = rm,
+        tabledata "BET FN Whse. Rcpt. Freight L." = rmi,
+        tabledata "BET FN Whse. Receipt P. Header" = rm,
+        tabledata "BET FN Whse. Receipt P. Line" = rm,
+        tabledata "Posted Whse. Receipt Header" = r,
+        tabledata "Purchase Header" = r,
+        tabledata "Purchase Line" = r,
+        tabledata "Warehouse Receipt Header" = rmi,
+        tabledata "Warehouse Receipt Line" = rm,
+        tabledata "Warehouse Request" = r;
 
     procedure SelectWhseRcptPackages(BETFNWhseRcptFreightH: Record "BET FN Whse. Rcpt. Freight H.")
     var

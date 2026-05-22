@@ -6,9 +6,9 @@ codeunit 5232561 "BET FN Sales Shipment Ln Funcs"
 {
     Access = Public;
     Permissions = tabledata "Posted Whse. Shipment Line" = r,
-                      tabledata "Sales Header" = r,
-                      tabledata "Sales Line" = ri,
-                      tabledata "Sales Shipment Header" = r;
+        tabledata "Sales Header" = r,
+        tabledata "Sales Line" = ri,
+        tabledata "Sales Shipment Header" = r;
 
     /// <summary>
     /// PostedWhseShpmtShown_FN.

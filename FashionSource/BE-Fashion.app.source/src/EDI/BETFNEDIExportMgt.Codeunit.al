@@ -7,26 +7,9 @@ codeunit 5407707 "BET FN EDI Export Mgt"
     //                       CreateExportDocumentForOutPricat - Variablenverwendung korrigiert (#761)
     Access = Public;
     Permissions = tabledata "BET FN EDI Error Codes Setup" = r,
-                      tabledata "BET FN EDI Event Journal" = r,
-                      tabledata "BET FN EDI Export Entry" = rm,
-                      tabledata "BET FN EDI Export Handler" = rmid,
-                      tabledata "BET FN EDI Export Header" = r,
-                      tabledata "BET FN EDI Setup" = r,
-                      tabledata "BET FN OUT DESADV Header" = r,
-                      tabledata "BET FN OUT INVOIC Header" = r,
-                      tabledata "BET FN OUT INVRPT Header" = r,
-                      tabledata "BET FN OUT ORDERS Header" = r,
-                      tabledata "BET FN OUT ORDRSP Header" = r,
-                      tabledata "BET FN OUT PRICAT Header" = r,
-                      tabledata "BET FN OUT SLSRPT Header" = r,
-                      tabledata "Posted Whse. Shipment Header" = r,
-                      tabledata "Purchase Header" = r,
-                      tabledata "Return Shipment Header" = r,
-                      tabledata "Sales Cr.Memo Header" = r,
-                      tabledata "Sales Header" = r,
-                      tabledata "Sales Header Archive" = r,
-                      tabledata "Sales Invoice Header" = r,
-                      tabledata "Sales Shipment Header" = r;
+        tabledata "BET FN EDI Export Entry" = rm,
+        tabledata "BET FN EDI Export Handler" = rmid,
+        tabledata "BET FN EDI Setup" = r;
 
     trigger OnRun()
     var

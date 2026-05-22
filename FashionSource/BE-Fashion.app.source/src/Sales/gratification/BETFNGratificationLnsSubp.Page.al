@@ -13,7 +13,7 @@ page 5079248 "BET FN Gratification Lns Subp"
     ApplicationArea = All;
     Extensible = true;
     Permissions = tabledata "BET FN Gratification Dtl Lns" = rm,
-                      tabledata "BET FN Gratification Line" = r;
+        tabledata "BET FN Gratification Line" = r;
 
     layout
     {

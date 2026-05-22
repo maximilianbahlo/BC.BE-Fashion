@@ -7,6 +7,6 @@ permissionset 5079300 "RAC - Edit"
     Caption = 'FN Retail Action, Edit', MaxLength = 30;
     IncludedPermissionSets = "RAC - View";
     Permissions =
-        tabledata "BET FN Retail Action Assigned" = RIMD,
-        tabledata "BET FN Campaign Location Sched" = RIMD;
+        tabledata "BET FN Campaign Location Sched" = RIMD,
+        tabledata "BET FN Retail Action Assigned" = RIMD;
 }

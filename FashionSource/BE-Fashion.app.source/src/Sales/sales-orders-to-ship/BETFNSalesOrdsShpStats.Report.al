@@ -10,11 +10,11 @@ report 5079412 "BET FN Sales Ords Shp Stats"
     RDLCLayout = 'layout/SalesOrdersToShipStatistic.rdlc';
     Caption = 'Sales Orders To Ship Statistic';
     Extensible = true;
-    Permissions = tabledata "BET FN Sales Ords Shp Stats" = ri,
-                      tabledata "Company Information" = r,
-                      tabledata "Customer" = r,
-                      tabledata "General Ledger Setup" = r,
-                      tabledata "Sales Line" = r;
+    Permissions = tabledata "BET FN Sales Ords Shp Stats" = r,
+        tabledata "Company Information" = r,
+        tabledata "Customer" = r,
+        tabledata "General Ledger Setup" = r,
+        tabledata "Sales Line" = r;
 
     dataset
     {

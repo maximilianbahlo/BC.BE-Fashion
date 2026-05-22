@@ -8,8 +8,7 @@ codeunit 5232707 "Default Lot Select Purch Line" implements "I Default Lot Selec
 {
     Access = Public;
     Permissions = tabledata "BET FN Size Runs Assigned" = r,
-                      tabledata "Default Lot Header" = ri,
-                      tabledata "Purchase Line" = r;
+        tabledata "Default Lot Header" = ri;
 
     /// <summary>
     /// Shows the default lots for a given purchase line variant record.

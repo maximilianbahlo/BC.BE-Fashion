@@ -6,14 +6,13 @@ codeunit 5138639 "BET FN Calculate Top Down"
 {
     Access = Public;
     Permissions = tabledata "BET FN Planning Document" = rm,
-                      tabledata "BET FN Planning Document D Ref" = r,
-                      tabledata "BET FN Planning Document Level" = rm,
-                      tabledata "BET FN Planning Setup" = r,
-                      tabledata "BET FN Planning Statistic" = r,
-                      tabledata "BET FN Planning Type" = r,
-                      tabledata "BET FN Planning Value Cube" = rm,
-                      tabledata "BET FN Planning View" = rm,
-                      tabledata "BET FN Reference Value Cube" = r;
+        tabledata "BET FN Planning Document D Ref" = r,
+        tabledata "BET FN Planning Document Level" = rm,
+        tabledata "BET FN Planning Setup" = r,
+        tabledata "BET FN Planning Type" = r,
+        tabledata "BET FN Planning Value Cube" = rm,
+        tabledata "BET FN Planning View" = rm,
+        tabledata "BET FN Reference Value Cube" = r;
 
     var
         RR_G: RecordRef;

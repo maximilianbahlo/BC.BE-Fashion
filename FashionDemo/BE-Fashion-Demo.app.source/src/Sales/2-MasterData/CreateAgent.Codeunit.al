@@ -6,8 +6,8 @@ codeunit 5240947 "Create Agent"
 {
     Access = Internal;
     Permissions =
-                    tabledata "BET FN Agent" = rimd,
-                    tabledata "BET FN Agents Assigned" = rimd;
+        tabledata "BET FN Agent" = ri,
+        tabledata "BET FN Agents Assigned" = ri;
 
     var
         BETFNAgentsGlobal: Record "BET FN Agent";

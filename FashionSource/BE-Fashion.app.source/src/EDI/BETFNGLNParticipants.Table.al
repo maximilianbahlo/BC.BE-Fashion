@@ -13,9 +13,9 @@ table 5407702 "BET FN GLN Participants"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "Customer" = r,
-                      tabledata "Location" = r,
-                      tabledata "Ship-to Address" = r,
-                      tabledata "Vendor" = r;
+        tabledata "Location" = r,
+        tabledata "Ship-to Address" = r,
+        tabledata "Vendor" = r;
 
     fields
     {

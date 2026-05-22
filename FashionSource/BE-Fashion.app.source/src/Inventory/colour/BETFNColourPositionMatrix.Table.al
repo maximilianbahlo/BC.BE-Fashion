@@ -12,10 +12,9 @@ table 5138672 "BET FN Colour Position Matrix"
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
-    Permissions = tabledata "BET FN Colour Position" = r,
-                      tabledata "BET FN Colour Position Matrix" = rid,
-                      tabledata "BET FN Colours Assigned" = ri,
-                      tabledata "Item" = r;
+    Permissions = tabledata "BET FN Colour Position Matrix" = id,
+        tabledata "BET FN Colours Assigned" = ri,
+        tabledata "Item" = r;
 
     fields
     {

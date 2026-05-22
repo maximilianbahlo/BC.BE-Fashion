@@ -17,8 +17,7 @@ page 5079489 "BET FN IN INVOIC"
     SourceTable = "BET FN IN INVOIC Header";
     Extensible = true;
     Permissions = tabledata "BET FN EDI Setup" = r,
-                      tabledata "BET FN IN INVOIC Header" = r,
-                      tabledata "Purchase Header" = r;
+        tabledata "BET FN IN INVOIC Header" = r;
 
     layout
     {

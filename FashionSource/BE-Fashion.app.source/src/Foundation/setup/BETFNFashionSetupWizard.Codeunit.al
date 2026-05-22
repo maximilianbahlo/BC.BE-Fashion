@@ -6,12 +6,12 @@ codeunit 5079275 "BET FN Fashion Setup Wizard"
 {
     Access = Public;
     Permissions = tabledata "BET FN Commission Setup" = rmi,
-                      tabledata "BET FN PDM Setup" = rmi,
-                      tabledata "BET FN Fashion Setup" = rm,
-                      tabledata "No. Series" = ri,
-                      tabledata "No. Series Line" = ri,
-                      tabledata "Warehouse Setup" = rmi,
-                      tabledata "BET FN Order Type" = ri;
+        tabledata "BET FN Fashion Setup" = m,
+        tabledata "BET FN Order Type" = ri,
+        tabledata "BET FN PDM Setup" = rmi,
+        tabledata "No. Series" = ri,
+        tabledata "No. Series Line" = i,
+        tabledata "Warehouse Setup" = rmi;
 
     var
         BETFNWizardNotif: Notification;

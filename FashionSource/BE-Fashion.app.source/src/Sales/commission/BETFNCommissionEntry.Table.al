@@ -15,7 +15,7 @@ table 5079324 "BET FN Commission Entry"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Commission Entry" = r,
-                      tabledata "User" = r;
+        tabledata "User" = r;
 
     fields
     {

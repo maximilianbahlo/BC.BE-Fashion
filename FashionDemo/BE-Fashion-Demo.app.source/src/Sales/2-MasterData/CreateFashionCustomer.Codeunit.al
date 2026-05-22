@@ -10,9 +10,9 @@ codeunit 5240966 "Create Fashion Customer"
 {
     Access = Internal;
     Permissions =
-                    tabledata Customer = rimd,
-                    tabledata "BET FN Customer Group" = rimd,
-                    tabledata "Fashion Demo Data Setup" = r;
+        tabledata "BET FN Customer Group" = ri,
+        tabledata Customer = rim,
+        tabledata "Fashion Demo Data Setup" = r;
 
 
     var

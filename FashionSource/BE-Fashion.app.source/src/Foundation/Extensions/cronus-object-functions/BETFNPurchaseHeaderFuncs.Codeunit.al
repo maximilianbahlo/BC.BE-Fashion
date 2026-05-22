@@ -5,13 +5,10 @@
 codeunit 5079402 "BET FN Purchase Header Funcs"
 {
     Access = Public;
-    Permissions = tabledata "BET FN Document Commission Ln" = rid,
-                              tabledata "BET FN Fashion Setup" = r,
-                              tabledata "Item Ledger Entry" = rm,
-                              tabledata "Location" = r,
-                              tabledata "Payment Terms" = r,
-                              tabledata "Purch. Rcpt. Line" = r,
-                              tabledata "Purchase Line" = rm;
+    Permissions = tabledata "BET FN Fashion Setup" = r,
+        tabledata "Location" = r,
+        tabledata "Payment Terms" = r,
+        tabledata "Purchase Line" = rm;
 
     //                          "SetExpRecptDateStyle_FN" aus TAB38 ausgelagert
     //                          "OnAfterValidateLeadTimeCalculation_FN", "OnBeforeValidateDocumentDate_FN",

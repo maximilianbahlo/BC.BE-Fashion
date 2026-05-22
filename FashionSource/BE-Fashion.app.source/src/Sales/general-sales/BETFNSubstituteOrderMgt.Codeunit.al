@@ -6,8 +6,8 @@ codeunit 5079393 "BET FN Substitute Order Mgt"
 {
     Access = Public;
     Permissions = tabledata "BET FN Fashion Setup" = r,
-                      tabledata "Sales Header" = rmi,
-                      tabledata "Sales Line" = rmi;
+        tabledata "Sales Header" = rmi,
+        tabledata "Sales Line" = rmi;
 
     procedure ProcessSubstituteOrder(var SalesLine: Record "Sales Line"; SalesHeader: Record "Sales Header"; HideDialog: Boolean; DeleteLinks: Boolean)
     begin

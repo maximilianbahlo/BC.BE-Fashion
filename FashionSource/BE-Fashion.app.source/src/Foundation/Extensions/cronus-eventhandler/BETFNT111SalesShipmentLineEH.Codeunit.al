@@ -5,7 +5,6 @@
 codeunit 5407831 "BET FN T111SalesShipmentLineEH"
 {
     Access = Public;
-    Permissions = tabledata "Sales Comment Line" = r;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Shipment Line", OnBeforeInsertInvLineFromShptLine, '', false, false)]
     local procedure OnBeforeInsertInvLineFromShptLine_FN(var SalesShptLine: Record "Sales Shipment Line"; var SalesLine: Record "Sales Line"; SalesOrderLine: Record "Sales Line"; var IsHandled: Boolean)

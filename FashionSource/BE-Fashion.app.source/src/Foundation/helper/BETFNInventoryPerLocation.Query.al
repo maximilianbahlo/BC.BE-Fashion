@@ -7,8 +7,7 @@ query 5232711 "BET FN Inventory Per Location"
 
     Caption = 'Item Inventory per Location';
     Access = Public;
-    Permissions = tabledata "Value Entry" = r,
-                      tabledata Item = r;
+    Permissions = tabledata "Value Entry" = r;
 
     elements
     {

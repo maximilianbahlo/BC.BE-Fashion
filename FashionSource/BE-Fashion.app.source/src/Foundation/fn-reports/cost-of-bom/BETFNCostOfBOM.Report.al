@@ -10,10 +10,9 @@ report 5138644 "BET FN Cost Of BOM"
     RDLCLayout = 'layout/CostofBOM.rdlc';
     Caption = 'Cost of BOM';
     Extensible = true;
-    Permissions = tabledata "BET FN Cost Of BOM" = rmid,
-                      tabledata "Item" = r,
-                      tabledata "Item Variant" = r,
-                      tabledata "Production BOM Header" = r;
+    Permissions = tabledata "Item" = r,
+        tabledata "Item Variant" = r,
+        tabledata "Production BOM Header" = r;
 
     dataset
     {

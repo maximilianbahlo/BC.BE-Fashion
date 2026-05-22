@@ -13,12 +13,12 @@ report 5079462 "BET FN Package Archive Label"
     Caption = 'Package Label';
     Extensible = true;
     Permissions = tabledata "BET FN Fashion Setup" = r,
-                      tabledata "Company Information" = r,
-                      tabledata "Customer" = r,
-                      tabledata "Location" = r,
-                      tabledata "Posted Whse. Shipment Header" = r,
-                      tabledata "Shipping Agent" = r,
-                      tabledata "BET FN Package Header Archive" = r;
+        tabledata "BET FN Package Header Archive" = r,
+        tabledata "Company Information" = r,
+        tabledata "Customer" = r,
+        tabledata "Location" = r,
+        tabledata "Posted Whse. Shipment Header" = r,
+        tabledata "Shipping Agent" = r;
 
     dataset
     {

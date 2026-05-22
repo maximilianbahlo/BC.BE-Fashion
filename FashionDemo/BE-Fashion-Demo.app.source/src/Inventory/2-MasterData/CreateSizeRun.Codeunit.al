@@ -7,15 +7,8 @@ using BeTerna.Fashion.Demo.Tool;
 codeunit 5594429 "Create Size Run"
 {
     Access = Internal;
-    Permissions = tabledata "BET FN Sizes Total" = rimd,
-                  tabledata "BET FN Size Run Group" = rimd,
-                  tabledata "BET FN Size Runs Total" = rimd,
-                  tabledata "BET FN Sizes Assigned" = rimd,
-                  tabledata "BET FN Country Size Tranln" = rimd,
-                  tabledata "Country/Region" = rimd,
-                  tabledata "BET FN Size Runs Assigned" = rimd,
-                  tabledata "BET FN Item Category Size Run" = rimd,
-                  tabledata Item = rimd;
+    Permissions = tabledata "BET FN Size Run Group" = ri,
+        tabledata "BET FN Size Runs Total" = ri;
 
 
     var

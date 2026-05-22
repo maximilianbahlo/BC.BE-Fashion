@@ -2,12 +2,12 @@
 {
     Access = Public;
     Permissions = tabledata "BET FN Customer Search" = rid,
-                      tabledata "BET FN Related Items Buffer" = rimd,
-                      tabledata "BET FN Related Sales Order Buf" = rimd,
-                      tabledata "Customer" = r,
-                      tabledata "Sales Header" = r,
-                      tabledata "Sales Invoice Line" = r,
-                      tabledata "Sales Line" = r;
+        tabledata "BET FN Related Items Buffer" = rid,
+        tabledata "BET FN Related Sales Order Buf" = rimd,
+        tabledata "Customer" = r,
+        tabledata "Sales Header" = r,
+        tabledata "Sales Invoice Line" = r,
+        tabledata "Sales Line" = r;
 
     var
         ParaTallSmall_G: Code[10];

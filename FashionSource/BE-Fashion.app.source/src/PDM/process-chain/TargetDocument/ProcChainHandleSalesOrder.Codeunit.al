@@ -15,12 +15,12 @@ codeunit 5232604 "Proc Chain Handle Sales Order" implements "IProc Chain Handle 
 {
     Access = Public;
     Permissions =
-        tabledata "Sales & Receivables Setup" = r,
-        tabledata "Purchases & Payables Setup" = r,
         tabledata "Item Variant" = r,
+        tabledata "Purchase Header" = r,
+        tabledata "Purchases & Payables Setup" = r,
+        tabledata "Sales & Receivables Setup" = r,
         tabledata "Sales Header" = rim,
-        tabledata "Sales Line" = i,
-        tabledata "Purchase Header" = r;
+        tabledata "Sales Line" = i;
 
     /// <summary>
     /// [ProcessChain] Process Chain Handle to create and or show Sales Order

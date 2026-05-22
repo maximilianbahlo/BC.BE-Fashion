@@ -4,8 +4,7 @@ using BeTerna.Fashion.Demo.Tool;
 codeunit 5240923 "Create Main Waregroup"
 {
     Access = Internal;
-    Permissions = tabledata "BET FN Main Waregroup" = RIMD,
-                  tabledata "BET FN Fashion Setup" = RIMD;
+    Permissions = tabledata "BET FN Main Waregroup" = ri;
 
     var
         BETFNMainWaregroupGlobal: Record "BET FN Main Waregroup";

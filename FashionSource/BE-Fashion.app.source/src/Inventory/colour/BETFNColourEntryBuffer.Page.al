@@ -16,14 +16,11 @@ page 5232544 "BET FN Colour Entry Buffer"
     ApplicationArea = All;
     UsageCategory = None;
     Extensible = true;
-    Permissions = tabledata "BET FN Colour" = r,
-                      tabledata "BET FN Colours Assigned" = ri,
-                      tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN Vendor Colour" = r,
-                      tabledata "BET FN Vendor Colours Assigned" = ri,
-                      tabledata "Item" = r,
-                      tabledata "Purchase Line" = r,
-                      tabledata "Vendor" = r;
+    Permissions = tabledata "BET FN Colours Assigned" = ri,
+        tabledata "BET FN Fashion Setup" = r,
+        tabledata "BET FN Vendor Colours Assigned" = ri,
+        tabledata "Item" = r,
+        tabledata "Vendor" = r;
 
     layout
     {

@@ -6,8 +6,8 @@ codeunit 5407674 "BET FN Picking Carriage Funcs"
 {
     Access = Public;
     Permissions = tabledata "BET FN Package Header" = r,
-                      tabledata "BET FN Picking Carriage Header" = rm,
-                      tabledata "BET FN Picking Carriage Line" = rd;
+        tabledata "BET FN Picking Carriage Header" = rm,
+        tabledata "BET FN Picking Carriage Line" = rd;
 
     var
         BETFNHelpersGeneral: Codeunit "BET FN Helpers General";

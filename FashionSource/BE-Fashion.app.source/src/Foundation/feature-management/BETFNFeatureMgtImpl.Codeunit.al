@@ -8,11 +8,11 @@ codeunit 5079346 "BET FN Feature Mgt Impl."
     InherentEntitlements = X;
     InherentPermissions = X;
     Permissions = tabledata "Active Session" = r,
-                  tabledata Company = r,
-                  tabledata "BET FN Feature Key" = rimd,
-                  tabledata "BET FN Feature Data Update Sts" = rimd,
-                  tabledata "Session Event" = r,
-                  tabledata "Scheduled Task" = r;
+        tabledata "BET FN Feature Data Update Sts" = rimd,
+        tabledata "BET FN Feature Key" = rimd,
+        tabledata Company = r,
+        tabledata "Scheduled Task" = r,
+        tabledata "Session Event" = r;
 
     ObsoleteState = Pending;
     ObsoleteReason = '#47029 will be removed and a new feature key management is introduced in the Be-Terna core app.';

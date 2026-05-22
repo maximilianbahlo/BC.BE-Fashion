@@ -6,9 +6,9 @@ using System.Environment;
 codeunit 5407568 "Purchasing Blocked" implements "I Register Feature Key", "I Feature Key Data Upgrade"
 {
     Access = Internal;
-    Permissions = tabledata "Feature Key" = rimd,
-                  tabledata "Company" = r,
-                  tabledata "Item Variant" = rm;
+    Permissions = tabledata "Company" = r,
+        tabledata "Feature Key" = i,
+        tabledata "Item Variant" = rm;
 
     procedure RegisterFeatureKey(): Record "Feature Key"
     var

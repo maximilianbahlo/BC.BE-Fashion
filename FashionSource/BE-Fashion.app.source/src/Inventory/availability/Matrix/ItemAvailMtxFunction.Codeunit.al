@@ -16,8 +16,6 @@ codeunit 5232581 "Item Avail Mtx Function"
     Access = Public;
     Permissions =
         tabledata "Availability Apply Entry" = rid,
-        tabledata "Availability Entry" = r,
-        tabledata "Availability Parameter" = r,
         tabledata "Item Variant" = r;
 
     /// <summary>

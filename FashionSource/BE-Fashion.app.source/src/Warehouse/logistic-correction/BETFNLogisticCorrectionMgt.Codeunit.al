@@ -6,11 +6,10 @@ codeunit 5407653 "BET FN Logistic Correction Mgt"
 {
     Access = Public;
     Permissions = tabledata "BET FN Colours Assigned" = r,
-                      tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN Logistic Correction Hdr" = rim,
-                      tabledata "BET FN Logistic Correction Ln" = rmid,
-                      tabledata "Item" = r,
-                      tabledata "Item Reference" = r;
+        tabledata "BET FN Fashion Setup" = r,
+        tabledata "BET FN Logistic Correction Hdr" = rim,
+        tabledata "BET FN Logistic Correction Ln" = rmid,
+        tabledata "Item Reference" = r;
 
     procedure InsertEANFromBarcodeToLogisticCorrDocumentline(var Barcode_P: Code[20]; IsCancel_P: Boolean; LogisticCorrectionHeader_PT: Record "BET FN Logistic Correction Hdr")
     var

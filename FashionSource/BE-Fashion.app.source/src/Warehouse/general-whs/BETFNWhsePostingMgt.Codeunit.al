@@ -5,16 +5,10 @@
 codeunit 5232651 "BET FN Whse Posting Mgt"
 {
     Access = Public;
-    Permissions = tabledata "Item" = r,
-                      tabledata "Item Journal Batch" = r,
-                      tabledata "Item Journal Line" = r,
-                      tabledata "Location" = r,
-                      tabledata "Purchase Line" = r,
-                      tabledata "Warehouse Entry" = r,
-                      tabledata "Warehouse Journal Line" = r,
-                      tabledata "Warehouse Journal Template" = r,
-                      tabledata "Transfer Header" = m,
-                      tabledata "BET FN Advice Header" = m;
+    Permissions = tabledata "BET FN Advice Header" = m,
+        tabledata "Purchase Line" = r,
+        tabledata "Transfer Header" = m,
+        tabledata "Warehouse Journal Template" = r;
 
     [Obsolete('#39783 Pending removal - unused (29)', '27.0')]
     procedure SalesHeaderCheckBinMandantoryLocation(SalesHeader_PT: Record "Sales Header")

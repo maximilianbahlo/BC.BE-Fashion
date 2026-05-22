@@ -15,7 +15,7 @@ page 5138640 "BET FN Planning Document"
     ApplicationArea = All;
     Extensible = true;
     Permissions = tabledata "BET FN Planning Document" = r,
-                      tabledata "BET FN Planning Layout Tmplt" = r;
+        tabledata "BET FN Planning Layout Tmplt" = r;
 
     layout
     {

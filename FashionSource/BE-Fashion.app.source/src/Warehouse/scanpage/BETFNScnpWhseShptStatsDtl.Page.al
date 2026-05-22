@@ -11,7 +11,6 @@ page 5407513 "BET FN Scnp Whse Shpt StatsDtl"
     PageType = Worksheet;
     SourceTable = "Warehouse Shipment Line";
     Extensible = true;
-    Permissions = tabledata "Warehouse Shipment Header" = r;
 
     layout
     {

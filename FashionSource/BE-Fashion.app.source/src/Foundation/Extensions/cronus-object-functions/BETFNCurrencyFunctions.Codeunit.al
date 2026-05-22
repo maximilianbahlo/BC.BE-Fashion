@@ -6,7 +6,7 @@ codeunit 5138711 "BET FN Currency Functions"
 {
     Access = Public;
     Permissions = tabledata "Currency" = r,
-                      tabledata "General Ledger Setup" = r;
+        tabledata "General Ledger Setup" = r;
 
     /// <summary>
     /// CheckCurrency_FN.

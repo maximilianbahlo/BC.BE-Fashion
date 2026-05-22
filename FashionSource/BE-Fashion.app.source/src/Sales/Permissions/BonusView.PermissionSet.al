@@ -8,6 +8,6 @@ permissionset 5079445 "Bonus - View"
     Permissions =
         tabledata "BET FN Fashion Setup" = R,
         tabledata "BET FN Sales Bonus" = R,
-        tabledata "BET FN Sales Bonus Item" = R,
-        tabledata "BET FN Sales Bonus Entry" = R;
+        tabledata "BET FN Sales Bonus Entry" = R,
+        tabledata "BET FN Sales Bonus Item" = R;
 }

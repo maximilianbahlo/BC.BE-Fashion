@@ -12,7 +12,7 @@ table 5079298 "BET FN Package Scan Header"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN Package Scan Line" = rd;
+        tabledata "BET FN Package Scan Line" = d;
 
     fields
     {

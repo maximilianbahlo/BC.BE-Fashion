@@ -15,14 +15,11 @@ report 5079399 "BET FN Transfer Receipt FN"
     Caption = 'Transfer Receipt';
     Extensible = true;
     Permissions = tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN Print Matrix Cntr Ent" = rd,
-                      tabledata "BET FN Print Matrix Container" = rd,
-                      tabledata "BET FN Sizes Assigned" = r,
-                      tabledata "Dimension Set Entry" = r,
-                      tabledata "Item" = r,
-                      tabledata "Tenant Media" = rd,
-                      tabledata "Transfer Receipt Header" = r,
-                      tabledata "Transfer Receipt Line" = r;
+        tabledata "BET FN Sizes Assigned" = r,
+        tabledata "Dimension Set Entry" = r,
+        tabledata "Item" = r,
+        tabledata "Transfer Receipt Header" = r,
+        tabledata "Transfer Receipt Line" = r;
 
     dataset
     {

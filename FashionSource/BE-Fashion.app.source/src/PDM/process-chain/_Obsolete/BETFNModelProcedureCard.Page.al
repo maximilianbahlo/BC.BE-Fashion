@@ -12,7 +12,7 @@ page 5138687 "BET FN Model Procedure Card"
     ApplicationArea = All;
     Extensible = true;
     Permissions = tabledata "BET FN Fashion Setup" = r,
-                      tabledata "Item" = r;
+        tabledata "Item" = r;
     ObsoleteState = Pending;
     ObsoleteReason = '#37157 Removed to  Process Chain';
     ObsoleteTag = '26.0';

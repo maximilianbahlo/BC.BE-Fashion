@@ -8,8 +8,7 @@ query 5407635 "BET FN Advanced Invt Info AD"
     Caption = 'Advanced Inv. Information Purchase Advice';
     Access = Public;
     OrderBy = ascending(Location_Code), ascending(Expected_Receipt_Date), ascending(Document_No);
-    Permissions = tabledata "BET FN Advice Line" = r,
-                      tabledata "BET FN Advice Header" = r;
+    Permissions = tabledata "BET FN Advice Line" = r;
 
     elements
     {

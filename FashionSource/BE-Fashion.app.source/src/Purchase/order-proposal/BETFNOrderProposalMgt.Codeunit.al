@@ -5,16 +5,13 @@
 codeunit 5232710 "BET FN Order Proposal Mgt"
 {
     Access = Public;
-    Permissions = tabledata "BET FN Advice Line" = r,
-                      tabledata "BET FN Order Proposal Header" = rm,
-                      tabledata "BET FN Order Proposal Line" = rmid,
-                      tabledata "BET FN Providing Setup" = r,
-                      tabledata "BET FN Purchase Component Line" = r,
-                      tabledata "Item" = r,
-                      tabledata "Item Variant" = r,
-                      tabledata "Purchase Header" = rim,
-                      tabledata "Purchase Line" = rmi,
-                      tabledata "Sales Line" = r;
+    Permissions = tabledata "BET FN Order Proposal Header" = rm,
+        tabledata "BET FN Order Proposal Line" = rmid,
+        tabledata "BET FN Providing Setup" = r,
+        tabledata "Item" = r,
+        tabledata "Item Variant" = r,
+        tabledata "Purchase Header" = rim,
+        tabledata "Purchase Line" = rmi;
 
     var
         AllItemsInSalesOrdersLbl: Label 'All Items in Sales Orders';

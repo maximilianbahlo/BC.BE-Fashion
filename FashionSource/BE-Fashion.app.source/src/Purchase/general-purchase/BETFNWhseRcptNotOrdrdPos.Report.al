@@ -10,12 +10,10 @@ report 5079411 "BET FN Whse Rcpt Not Ordrd Pos"
     ProcessingOnly = true;
     Extensible = true;
     Permissions = tabledata "BET FN Colours Assigned" = r,
-                      tabledata "BET FN Size Runs Assigned" = r,
-                      tabledata "BET FN Sizes Assigned" = r,
-                      tabledata "Purchase Header" = r,
-                      tabledata "Purchase Line" = rmi,
-                      tabledata "Warehouse Receipt Header" = rm,
-                      tabledata "Warehouse Receipt Line" = rm;
+        tabledata "Purchase Header" = r,
+        tabledata "Purchase Line" = rmi,
+        tabledata "Warehouse Receipt Header" = rm,
+        tabledata "Warehouse Receipt Line" = rm;
 
     requestpage
     {

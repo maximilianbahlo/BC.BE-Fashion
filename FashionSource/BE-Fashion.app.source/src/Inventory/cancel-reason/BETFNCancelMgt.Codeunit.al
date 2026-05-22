@@ -1,10 +1,10 @@
 ﻿codeunit 5079483 "BET FN Cancel Mgt."
 {
     Access = Internal;
-    Permissions = tabledata "BET FN Purch. Canc. Entry Ar." = ri,
-                      tabledata "BET FN Purchase Cancel Entry" = rid,
-                      tabledata "BET FN Sales Canc. Entry Ar." = ri,
-                      tabledata "BET FN Sales Cancel Entry" = rid;
+    Permissions = tabledata "BET FN Purch. Canc. Entry Ar." = i,
+        tabledata "BET FN Purchase Cancel Entry" = rid,
+        tabledata "BET FN Sales Canc. Entry Ar." = i,
+        tabledata "BET FN Sales Cancel Entry" = rid;
 
     #region [Sales]
     internal procedure DeleteSalesCancelEntries(DocumentType: Enum "Sales Document Type"; DocumentNo: Code[20]; DocumentLineNo: Integer)

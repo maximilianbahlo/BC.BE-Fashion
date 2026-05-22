@@ -14,8 +14,8 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Model Proc Tmplt Ln" = r,
-                      tabledata "BET FN Model Procedure Tasks" = r,
-                      tabledata "BET FN Sample Type" = r;
+        tabledata "BET FN Model Procedure Tasks" = r,
+        tabledata "BET FN Sample Type" = r;
     ObsoleteState = Pending;
     ObsoleteReason = '#37157 Removed due to Process Chain Otimization';
     ObsoleteTag = '26.0';

@@ -13,12 +13,12 @@ table 5407590 "BET FN Quality Check Header"
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
-    Permissions = tabledata "BET FN Quality Check Line" = rd,
-                      tabledata "BET FN Quality Check Setup" = r,
-                      tabledata "Item" = r,
-                      tabledata "Purchase Header" = r,
-                      tabledata "Sales Line" = r,
-                      tabledata "Vendor" = r;
+    Permissions = tabledata "BET FN Quality Check Line" = d,
+        tabledata "BET FN Quality Check Setup" = r,
+        tabledata "Item" = r,
+        tabledata "Purchase Header" = r,
+        tabledata "Sales Line" = r,
+        tabledata "Vendor" = r;
 
     fields
     {

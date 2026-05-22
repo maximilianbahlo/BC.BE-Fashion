@@ -11,8 +11,8 @@ table 5079411 "BET FN Sales Order Statistic"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Sales Order Statistic" = rid,
-                      tabledata "Sales Header" = r,
-                      tabledata "Warehouse Shipment Line" = r;
+        tabledata "Sales Header" = r,
+        tabledata "Warehouse Shipment Line" = r;
     ObsoleteState = Pending;
     ObsoleteReason = '#39647 Pending removal - whole funktionality obsolete(will be removed in Version 29)';
     ObsoleteTag = '26.5';

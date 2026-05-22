@@ -5,8 +5,8 @@
 codeunit 5079421 "BET FN Release Purch Doc Funcs"
 {
     Access = Public;
-    Permissions = tabledata "Purchase Line" = rm,
-                  tabledata "BET FN Fashion Setup" = r;
+    Permissions = tabledata "BET FN Fashion Setup" = r,
+        tabledata "Purchase Line" = rm;
 
     /// <summary>
     /// SetStatusOnPurchLinesOnReopen_FN.

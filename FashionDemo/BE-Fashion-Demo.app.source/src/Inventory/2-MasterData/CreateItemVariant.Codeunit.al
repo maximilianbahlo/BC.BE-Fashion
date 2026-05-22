@@ -5,8 +5,8 @@ using Microsoft.Inventory.Item;
 codeunit 5594424 "Create Item Variant"
 {
     Access = Internal;
-    Permissions = tabledata "Item Variant" = RIMD,
-                  tabledata Item = RIMD;
+    Permissions = tabledata Item = r,
+        tabledata "Item Variant" = ri;
 
     var
         ItemVariantGlobal: Record "Item Variant";

@@ -23,13 +23,11 @@ page 5079330 "BET FN Purchase Line Matrix"
     UsageCategory = None;
     ApplicationArea = All;
     Extensible = true;
-    Permissions = tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN Purchase Line Matrix" = rd,
-                      tabledata "Item" = r,
-                      tabledata "Item Variant" = r,
-                      tabledata "Purchase Header" = r,
-                      tabledata "Purchase Line" = r,
-                      tabledata "Vendor" = r;
+    Permissions = tabledata "BET FN Purchase Line Matrix" = rd,
+        tabledata "Item" = r,
+        tabledata "Item Variant" = r,
+        tabledata "Purchase Header" = r,
+        tabledata "Vendor" = r;
 
     layout
     {

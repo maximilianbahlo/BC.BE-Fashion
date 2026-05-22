@@ -9,7 +9,7 @@ report 5079202 "BET FN Add Seq To Item Vrnt"
     ApplicationArea = All;
     ProcessingOnly = true;
     Extensible = true;
-    Permissions = tabledata "Item Variant" = rm;
+    Permissions = tabledata "Item Variant" = r;
 
     dataset
     {

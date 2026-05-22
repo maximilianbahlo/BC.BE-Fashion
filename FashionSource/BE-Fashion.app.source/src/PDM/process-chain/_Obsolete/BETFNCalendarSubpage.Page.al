@@ -13,7 +13,7 @@ page 5079448 "BET FN Calendar Subpage"
     ApplicationArea = All;
     Extensible = true;
     Permissions = tabledata "Base Calendar Change" = rid,
-                      tabledata "BET FN Model Procedure Line" = r;
+        tabledata "BET FN Model Procedure Line" = r;
     ObsoleteState = Pending;
     ObsoleteReason = '#37157 Pending - Moved to Process Chain';
     ObsoleteTag = '26.0';

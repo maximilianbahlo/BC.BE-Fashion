@@ -10,8 +10,7 @@ table 5407731 "BET FN Admeas Prod Rec Txt"
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
-    Permissions = tabledata "BET FN Admeas Prod Rec Txt" = rid,
-                      tabledata "Comment Line" = rid;
+    Permissions = tabledata "BET FN Admeas Prod Rec Txt" = rid;
 
     fields
     {

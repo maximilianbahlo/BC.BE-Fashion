@@ -11,11 +11,10 @@ report 5079246 "BET FN Create Grat Ent"
     ProcessingOnly = true;
     Extensible = true;
     Permissions = tabledata "BET FN Gratification Dtl Lns" = ri,
-                      tabledata "BET FN Gratification Entry" = r,
-                      tabledata "BET FN Gratification Header" = r,
-                      tabledata "BET FN Gratification Line" = rid,
-                      tabledata "Value Entry" = r,
-                      tabledata Contact = r;
+        tabledata "BET FN Gratification Entry" = r,
+        tabledata "BET FN Gratification Line" = ri,
+        tabledata Contact = r,
+        tabledata "Value Entry" = r;
 
     dataset
     {

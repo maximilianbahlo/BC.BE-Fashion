@@ -11,11 +11,11 @@ table 5594090 "BET FN Deficiency Header"
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
-    Permissions = tabledata "BET FN Deficiency Line" = rd,
-                      tabledata "BET FN Deficiency Tmplt Header" = r,
-                      tabledata "BET FN Fashion Setup" = r,
-                      tabledata "Purchase Header" = r,
-                      tabledata "Vendor" = r;
+    Permissions = tabledata "BET FN Deficiency Line" = d,
+        tabledata "BET FN Deficiency Tmplt Header" = r,
+        tabledata "BET FN Fashion Setup" = r,
+        tabledata "Purchase Header" = r,
+        tabledata "Vendor" = r;
 
     fields
     {

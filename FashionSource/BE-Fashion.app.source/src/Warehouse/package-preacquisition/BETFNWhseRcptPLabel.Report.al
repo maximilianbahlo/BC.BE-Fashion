@@ -7,12 +7,11 @@
     RDLCLayout = './layout/BETFNWhseRcptPackageLabel.rdlc';
     Extensible = true;
     Permissions = tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN Whse. Receipt P. Header" = rm,
-                      tabledata "BET FN Whse. Receipt P. Line" = r,
-                      tabledata "Company Information" = r,
-                      tabledata "Item" = r,
-                      tabledata "Location" = r,
-                      tabledata "Purchase Header" = r;
+        tabledata "BET FN Whse. Receipt P. Header" = rm,
+        tabledata "Company Information" = r,
+        tabledata "Item" = r,
+        tabledata "Location" = r,
+        tabledata "Purchase Header" = r;
 
     dataset
     {

@@ -7,7 +7,7 @@ codeunit 5079344 "BET FN Item Req. Source Mgt."
 {
     Access = Public;
     Permissions = tabledata "Sales Header" = r,
-                      tabledata "Sales Line" = rm;
+        tabledata "Sales Line" = rm;
 
     /// <summary>
     /// Handles the source document changes after an update of the "Quantity Received".

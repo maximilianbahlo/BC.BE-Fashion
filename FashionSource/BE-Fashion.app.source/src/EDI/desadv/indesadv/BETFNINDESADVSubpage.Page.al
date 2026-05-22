@@ -13,7 +13,7 @@ page 5079494 "BET FN IN DESADV Subpage"
     SourceTable = "BET FN IN DESADV Line";
     Extensible = true;
     Permissions = tabledata "BET FN IN DESADV Line" = r,
-                      tabledata "Item" = r;
+        tabledata "Item" = r;
 
     layout
     {

@@ -8,10 +8,10 @@ permissionset 5594402 "Fashion Finance Demo"
     Caption = 'Fashion Finance Demo';
 
     Permissions =
-                    codeunit "Create Curr. Exch. Rate" = x,
-                    codeunit "Finance Labels" = x,
-                    codeunit "BE-Fashion Finance Impl" = x,
-                    codeunit "Create GL Accounts" = x,
-                    tabledata "Currency Exchange Rate" = rimd,
-                    tabledata "G/L Account" = RI;
+        codeunit "BE-Fashion Finance Impl" = x,
+        codeunit "Create Curr. Exch. Rate" = x,
+        codeunit "Create GL Accounts" = x,
+        codeunit "Finance Labels" = x,
+        tabledata "Currency Exchange Rate" = rimd,
+        tabledata "G/L Account" = RI;
 }

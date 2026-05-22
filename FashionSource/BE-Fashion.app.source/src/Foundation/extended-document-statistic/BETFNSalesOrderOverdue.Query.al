@@ -3,8 +3,7 @@ query 5079209 "BET FN Sales Order Overdue"
     Access = Public;
     QueryType = Normal;
 
-    Permissions = tabledata "Sales Header" = r,
-                  tabledata "Sales Line" = r;
+    Permissions = tabledata "Sales Header" = r;
 
     elements
     {

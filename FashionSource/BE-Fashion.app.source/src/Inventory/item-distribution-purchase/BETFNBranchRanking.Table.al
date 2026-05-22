@@ -13,7 +13,7 @@ table 5079277 "BET FN Branch Ranking"
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
-    Permissions = tabledata "BET FN Branch Ranking Lines" = rd;
+    Permissions = tabledata "BET FN Branch Ranking Lines" = d;
 
     fields
     {

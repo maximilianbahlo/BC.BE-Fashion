@@ -6,7 +6,7 @@ codeunit 5138664 "BET FN Whse Post Rcpt Yes No"
 {
     Access = Public;
     Permissions = tabledata "Warehouse Receipt Header" = r,
-                    tabledata "Warehouse Receipt Line" = r;
+          tabledata "Warehouse Receipt Line" = r;
 
     var
         IsAutomaticPosting_G: Boolean;

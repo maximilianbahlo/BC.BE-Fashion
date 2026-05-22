@@ -2,10 +2,9 @@
 {
     Access = Public;
     Permissions = tabledata "BET FN Item Request Setup" = r,
-                      tabledata "BET FN Location Group" = r,
-                      tabledata "BET FN Trans Order Rejection" = r,
-                      tabledata "Item Variant" = r,
-                      tabledata "Location" = r;
+        tabledata "BET FN Trans Order Rejection" = r,
+        tabledata "Item Variant" = r,
+        tabledata "Location" = r;
 
     /// <summary>
     /// Gets the Location from where the item will be transferred.

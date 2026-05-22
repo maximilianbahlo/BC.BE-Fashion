@@ -13,8 +13,8 @@ page 5407531 "BET FN Physical Inventory Mgt"
     UsageCategory = Tasks;
     Extensible = true;
     Permissions = tabledata "BET FN Physical Inventory Mgt" = r,
-                      tabledata "Phys. Invt. Order Line" = r,
-                      tabledata "Pstd. Phys. Invt. Order Line" = r;
+        tabledata "Phys. Invt. Order Line" = r,
+        tabledata "Pstd. Phys. Invt. Order Line" = r;
 
     layout
     {

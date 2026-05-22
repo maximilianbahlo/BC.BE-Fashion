@@ -5,8 +5,6 @@ using Microsoft.Finance.Currency;
 codeunit 5240918 "Finance Labels"
 {
     Access = Internal;
-    Permissions =
-        tabledata "Currency Exchange Rate" = R;
 
     var
         // Currency Codes

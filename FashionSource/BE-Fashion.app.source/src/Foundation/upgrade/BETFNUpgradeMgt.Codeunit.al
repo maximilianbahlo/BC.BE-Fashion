@@ -6,18 +6,18 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     ObsoleteReason = '#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)';
     ObsoleteTag = '26.4';
     Permissions = tabledata "BET FN Model Proc Tmplt Ln" = m,
-                  tabledata "Item Ledger Entry" = m,
-                  tabledata "Phys. Inventory Ledger Entry" = m,
-                  tabledata "Purch. Cr. Memo Line" = m,
-                  tabledata "Purch. Inv. Line" = m,
-                  tabledata "Purch. Rcpt. Line" = m,
-                  tabledata "Registered Whse. Activity Line" = m,
-                  tabledata "Return Receipt Line" = m,
-                  tabledata "Return Shipment Line" = m,
-                  tabledata "Sales Cr.Memo Line" = m,
-                  tabledata "Sales Invoice Line" = m,
-                  tabledata "Sales Shipment Line" = m,
-                  tabledata "Warehouse Entry" = m;
+        tabledata "Item Ledger Entry" = m,
+        tabledata "Phys. Inventory Ledger Entry" = m,
+        tabledata "Purch. Cr. Memo Line" = m,
+        tabledata "Purch. Inv. Line" = m,
+        tabledata "Purch. Rcpt. Line" = m,
+        tabledata "Registered Whse. Activity Line" = m,
+        tabledata "Return Receipt Line" = m,
+        tabledata "Return Shipment Line" = m,
+        tabledata "Sales Cr.Memo Line" = m,
+        tabledata "Sales Invoice Line" = m,
+        tabledata "Sales Shipment Line" = m,
+        tabledata "Warehouse Entry" = m;
 
 #pragma warning disable AL0432
     trigger OnUpgradePerCompany()

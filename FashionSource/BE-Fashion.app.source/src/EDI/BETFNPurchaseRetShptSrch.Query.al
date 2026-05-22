@@ -5,8 +5,7 @@
 query 5407702 "BET FN Purchase Ret Shpt Srch"
 {
     Access = Public;
-    Permissions = tabledata "Return Shipment Header" = r,
-                  tabledata "Return Shipment Line" = r;
+    Permissions = tabledata "Return Shipment Header" = r;
 
     elements
     {

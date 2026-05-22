@@ -12,7 +12,7 @@ table 5079437 "Process Chain Templ Hdr"
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
-    Permissions = tabledata "Process Chain Templ Ln" = rd;
+    Permissions = tabledata "Process Chain Templ Ln" = d;
 
     fields
     {

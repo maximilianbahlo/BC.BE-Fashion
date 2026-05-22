@@ -5,12 +5,12 @@
 codeunit 5232550 "BET FN Vendor Functions"
 {
     Access = Public;
-    Permissions = tabledata "BET FN Brands Assigned" = rd,
-                      tabledata "BET FN Gratification" = rd,
-                      tabledata "BET FN Item Category Vendor" = rd,
-                      tabledata "BET FN Supplier Condition" = rd,
-                      tabledata "BET FN Vendor Colour" = rd,
-                      tabledata "BET FN Vendor Oversizes" = rd;
+    Permissions = tabledata "BET FN Brands Assigned" = d,
+        tabledata "BET FN Gratification" = d,
+        tabledata "BET FN Item Category Vendor" = d,
+        tabledata "BET FN Supplier Condition" = d,
+        tabledata "BET FN Vendor Colour" = d,
+        tabledata "BET FN Vendor Oversizes" = d;
 
     /// <summary>
     /// Check if deletion of the vendor is allowe.

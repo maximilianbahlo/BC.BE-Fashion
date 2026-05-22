@@ -9,8 +9,7 @@ report 5079210 "BET FN Item Request Fail"
     DefaultLayout = Word;
     WordLayout = 'layout/ItemRequestFail.docx';
     Extensible = true;
-    Permissions = tabledata "Sales Header" = r,
-                      tabledata "BET FN Item Request Line" = r;
+    Permissions = tabledata "Sales Header" = r;
 
     dataset
     {

@@ -11,9 +11,7 @@ table 5138671 "BET FN Colour Position"
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
-    Permissions = tabledata "BET FN Colour Position" = rid,
-                      tabledata "BET FN Colour Position Text" = rid,
-                      tabledata "Item" = r;
+    Permissions = tabledata "BET FN Colour Position Text" = d;
 
     fields
     {

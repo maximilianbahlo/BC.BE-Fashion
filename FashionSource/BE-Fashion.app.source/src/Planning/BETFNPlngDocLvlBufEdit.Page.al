@@ -16,8 +16,8 @@ page 5138647 "BET FN Plng Doc Lvl Buf Edit"
     SourceTableView = sorting("Planning Document No.", "Planning Document Level", "Index Code");
     Extensible = true;
     Permissions = tabledata "BET FN Planning Doc Lvl Buf" = rm,
-                      tabledata "BET FN Planning Document" = r,
-                      tabledata "BET FN Planning Document Level" = r;
+        tabledata "BET FN Planning Document" = r,
+        tabledata "BET FN Planning Document Level" = r;
 
     layout
     {

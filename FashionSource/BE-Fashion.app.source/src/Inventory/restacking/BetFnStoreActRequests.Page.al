@@ -8,8 +8,6 @@ page 5594125 "BET FN Store Act. Requests"
     SourceTable = "BET FN Sales Area Mgt Cue";
     ApplicationArea = All;
     Extensible = true;
-    Permissions = tabledata "BET FN Pull Back Scan Request" = r,
-                      tabledata "BET FN Restacking Scan Request" = r;
 
     layout
     {

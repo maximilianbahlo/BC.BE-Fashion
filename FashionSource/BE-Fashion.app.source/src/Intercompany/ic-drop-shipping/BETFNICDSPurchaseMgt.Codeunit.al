@@ -2,13 +2,13 @@
 {
     Access = Public;
     Permissions = tabledata "BET FN Intercompany Setup" = r,
-                      tabledata "BET FN Purchase Cancel Entry" = rid,
-                      tabledata "BET FN Sales Cancel Entry" = r,
-                      tabledata "Location" = r,
-                      tabledata "Purchase Header" = rmi,
-                      tabledata "Purchase Line" = rmi,
-                      tabledata "Sales Header" = r,
-                      tabledata "Sales Line" = rm;
+        tabledata "BET FN Purchase Cancel Entry" = rid,
+        tabledata "BET FN Sales Cancel Entry" = r,
+        tabledata "Location" = r,
+        tabledata "Purchase Header" = rmi,
+        tabledata "Purchase Line" = rmi,
+        tabledata "Sales Header" = r,
+        tabledata "Sales Line" = rm;
 
     procedure SynchICDropShippingPurchase(SalesHeader: Record "Sales Header")
     var

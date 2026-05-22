@@ -12,20 +12,16 @@ report 5079231 "BET FN Sales Return Receipt FN"
     Caption = 'Sales - Return Receipt';
     Extensible = true;
     Permissions = tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN Print Matrix Cntr Ent" = rd,
-                      tabledata "BET FN Print Matrix Container" = rd,
-                      tabledata "BET FN Sizes Assigned" = r,
-                      tabledata "Company Information" = r,
-                      tabledata "Customer" = r,
-                      tabledata "Dimension Set Entry" = r,
-                      tabledata "Item" = r,
-                      tabledata "Responsibility Center" = r,
-                      tabledata "Return Receipt Header" = r,
-                      tabledata "Return Receipt Line" = r,
-                      tabledata "Sales Comment Line" = r,
-                      tabledata "Sales & Receivables Setup" = r,
-                      tabledata "Salesperson/Purchaser" = r,
-                      tabledata "Tenant Media" = rd;
+        tabledata "BET FN Sizes Assigned" = r,
+        tabledata "Company Information" = r,
+        tabledata "Customer" = r,
+        tabledata "Dimension Set Entry" = r,
+        tabledata "Item" = r,
+        tabledata "Responsibility Center" = r,
+        tabledata "Return Receipt Header" = r,
+        tabledata "Return Receipt Line" = r,
+        tabledata "Sales & Receivables Setup" = r,
+        tabledata "Salesperson/Purchaser" = r;
 
     dataset
     {

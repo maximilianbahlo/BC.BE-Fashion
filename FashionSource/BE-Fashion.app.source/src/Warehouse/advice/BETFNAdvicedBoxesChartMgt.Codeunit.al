@@ -6,8 +6,8 @@ codeunit 5407513 "BET FN Adviced Boxes Chart Mgt"
 {
     Access = Public;
     Permissions = tabledata "BET FN Advice Header" = r,
-                      tabledata "BET FN User Chart Period Setup" = r,
-                      tabledata "Transport Method" = ri;
+        tabledata "BET FN User Chart Period Setup" = r,
+        tabledata "Transport Method" = r;
 
 
     var

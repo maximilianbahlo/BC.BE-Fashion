@@ -14,9 +14,9 @@ page 5407517 "BET FN Scanpage Package Trkg"
     ApplicationArea = All;
     Extensible = true;
     Permissions = tabledata "BET FN Package Header" = rm,
-                      tabledata "BET FN Package Line" = r,
-                      tabledata "Customer" = r,
-                      tabledata "Warehouse Shipment Header" = r;
+        tabledata "BET FN Package Line" = r,
+        tabledata "Customer" = r,
+        tabledata "Warehouse Shipment Header" = r;
 
     layout
     {

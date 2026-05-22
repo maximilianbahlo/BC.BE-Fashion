@@ -14,14 +14,12 @@ table 5138708 "BET FN Collection Header"
     AllowInCustomizations = AsReadOnly;
     Permissions =
 #pragma warning disable AL0432
-tabledata "BET FN Collection Delivery Tms" = rd,
-#pragma warning restore AL0432
-                      tabledata "BET FN Collection Header" = r,
-                      tabledata "BET FN Collection Line" = rd,
-                      tabledata "BET FN Colour" = r,
-                      tabledata "BET FN Colours Assigned" = ri,
-                      tabledata "BET FN PDM Setup" = r,
-                      tabledata "Item" = rd;
+        tabledata "BET FN Collection Delivery Tms" = d,
+        tabledata "BET FN Collection Line" = rd,
+        tabledata "BET FN Colour" = r,
+        tabledata "BET FN Colours Assigned" = ri,
+        tabledata "BET FN PDM Setup" = r,
+        tabledata "Item" = d;
 
     fields
     {

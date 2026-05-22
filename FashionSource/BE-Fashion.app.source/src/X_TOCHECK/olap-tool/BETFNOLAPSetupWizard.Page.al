@@ -11,8 +11,8 @@ page 5407802 "BET FN OLAP Setup Wizard"
     ApplicationArea = All;
     Extensible = true;
     Permissions = tabledata "BET FN OLAP Setup" = r,
-                      tabledata "Media Repository" = r,
-                      tabledata "Media Resources" = r;
+        tabledata "Media Repository" = r,
+        tabledata "Media Resources" = r;
 
     layout
     {

@@ -11,8 +11,7 @@ report 5079332 "BET FN Freight Document List"
     Caption = 'Load List';
     PreviewMode = PrintLayout;
     Extensible = true;
-    Permissions = tabledata "BET FN Freight Doc Hdr Arch" = rm,
-                      tabledata "BET FN Freight Doc Ln Arch" = r;
+    Permissions = tabledata "BET FN Freight Doc Hdr Arch" = r;
 
     dataset
     {

@@ -13,7 +13,7 @@ table 5079467 "BET FN OUT INVRPT Header"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN EDI Setup" = r,
-                      tabledata "BET FN OUT INVRPT Line" = rd;
+        tabledata "BET FN OUT INVRPT Line" = d;
 
     fields
     {

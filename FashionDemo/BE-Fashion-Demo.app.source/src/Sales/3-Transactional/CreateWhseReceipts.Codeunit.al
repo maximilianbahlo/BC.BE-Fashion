@@ -10,9 +10,9 @@ codeunit 5399167 "Create Whse Receipts"
 {
     Access = Internal;
     Permissions =
-        tabledata "Warehouse Receipt Header" = rimd,
-        tabledata "Warehouse Receipt Line" = rimd,
-        tabledata "Warehouse Employee" = rimd;
+        tabledata "Warehouse Employee" = ri,
+        tabledata "Warehouse Receipt Header" = rim,
+        tabledata "Warehouse Receipt Line" = i;
 
     var
         VendorModule: Codeunit "Create Vendor";

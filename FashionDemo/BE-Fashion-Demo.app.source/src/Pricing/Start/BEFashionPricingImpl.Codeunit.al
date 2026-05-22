@@ -7,11 +7,6 @@ using Microsoft.Sales.Pricing;
 codeunit 5240938 "BE-Fashion Pricing Impl" implements "Contoso Demo Data Module"
 {
     Access = Internal;
-    Permissions =
-        tabledata "BET FN Price Class Rngs" = R,
-        tabledata "Customer Price Group" = R,
-        tabledata "Customer Discount Group" = R,
-        tabledata "BET FN Price Classification" = R;
 
     procedure RunConfigurationPage()
     begin

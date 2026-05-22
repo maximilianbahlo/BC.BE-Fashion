@@ -9,9 +9,8 @@ page 5232668 "BET FN Mobile Storemngr Activs"
     RefreshOnActivate = true;
     SourceTable = "BET FN Store Mgt Cue";
     Extensible = true;
-    Permissions = tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN Item Request Setup" = r,
-                      tabledata "BET FN Mob Storemanager Setup" = r;
+    Permissions = tabledata "BET FN Item Request Setup" = r,
+        tabledata "BET FN Mob Storemanager Setup" = r;
 
     layout
     {

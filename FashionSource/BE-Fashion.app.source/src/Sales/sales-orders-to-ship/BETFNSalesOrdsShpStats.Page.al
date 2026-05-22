@@ -10,10 +10,6 @@ page 5232547 "BET FN Sales Ords Shp Stats"
     SourceTable = "BET FN Sales Ords Shp Stats";
     UsageCategory = ReportsAndAnalysis;
     Extensible = true;
-    Permissions = tabledata "BET FN Agent" = r,
-                      tabledata "BET FN Order Type" = r,
-                      tabledata "BET FN Season" = r,
-                      tabledata "Sales Header" = r;
 
     layout
     {

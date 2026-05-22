@@ -6,8 +6,8 @@ codeunit 5138721 "BET FN Phys Invt Rec Ln Func"
 {
     Access = Public;
     Permissions = tabledata "Item" = r,
-                      tabledata "Item Reference" = r,
-                      tabledata "Item Variant" = r;
+        tabledata "Item Reference" = r,
+        tabledata "Item Variant" = r;
 
     procedure GetVariant_FN(var PhysInvRecLine_PT: Record "Phys. Invt. Record Line")
     var

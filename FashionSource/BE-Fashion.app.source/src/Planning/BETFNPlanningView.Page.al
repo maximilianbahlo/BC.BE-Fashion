@@ -16,13 +16,11 @@ page 5138653 "BET FN Planning View"
     SourceTable = "BET FN Planning View";
     SourceTableView = sorting("Planning Document No.", "Planning Document Level", "Index 1", "Index 2", "Index 3", "Index 4", "Index 5", "Index 6", Date);
     Extensible = true;
-    Permissions = tabledata "BET FN Planning Doc Lvl Buf" = r,
-                      tabledata "BET FN Planning Document" = rm,
-                      tabledata "BET FN Planning Document Level" = r,
-                      tabledata "BET FN Planning Layout Tmplt" = r,
-                      tabledata "BET FN Planning Setup" = r,
-                      tabledata "BET FN Planning View" = r,
-                      tabledata "Date" = r;
+    Permissions = tabledata "BET FN Planning Document" = rm,
+        tabledata "BET FN Planning Document Level" = r,
+        tabledata "BET FN Planning Layout Tmplt" = r,
+        tabledata "BET FN Planning Setup" = r,
+        tabledata "BET FN Planning View" = r;
 
     layout
     {

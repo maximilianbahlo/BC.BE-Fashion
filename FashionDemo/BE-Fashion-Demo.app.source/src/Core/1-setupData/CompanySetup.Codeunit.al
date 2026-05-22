@@ -8,11 +8,11 @@ codeunit 5240897 "Company Setup"
 {
     Access = Internal;
     Permissions =
-        tabledata "Company Information" = RIMD,
         tabledata "BET FN Fashion Setup" = RM,
-        tabledata "Sales & Receivables Setup" = RIMD,
-        tabledata "Purchases & Payables Setup" = RIMD,
-    tabledata System.Environment.Configuration."Feature Key" = RM;
+        tabledata "Company Information" = rm,
+        tabledata "Purchases & Payables Setup" = rm,
+        tabledata "Sales & Receivables Setup" = rm,
+        tabledata System.Environment.Configuration."Feature Key" = RM;
 
     var
         CompanyInformation: Record "Company Information";

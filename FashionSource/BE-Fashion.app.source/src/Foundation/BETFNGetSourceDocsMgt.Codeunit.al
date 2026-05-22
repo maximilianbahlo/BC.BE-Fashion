@@ -6,12 +6,12 @@ codeunit 5232563 "BET FN Get Source Docs Mgt"
 {
     Access = Public;
     Permissions = tabledata "BET FN Advice Header" = r,
-                      tabledata "Purchase Header" = r,
-                      tabledata "Sales Header" = r,
-                      tabledata "Transfer Header" = r,
-                      tabledata "Warehouse Receipt Line" = r,
-                      tabledata "Warehouse Shipment Header" = rm,
-                      tabledata "Warehouse Receipt Header" = rm;
+        tabledata "Purchase Header" = r,
+        tabledata "Sales Header" = r,
+        tabledata "Transfer Header" = r,
+        tabledata "Warehouse Receipt Header" = m,
+        tabledata "Warehouse Receipt Line" = r,
+        tabledata "Warehouse Shipment Header" = m;
 
     /// <summary>
     /// Fill FN fields from warehouse request.

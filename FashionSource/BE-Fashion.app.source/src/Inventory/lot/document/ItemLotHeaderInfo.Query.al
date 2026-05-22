@@ -6,8 +6,7 @@ query 5079217 "Item Lot Header Info"
     QueryType = Normal;
     ReadState = ReadUncommitted;
     Access = Public;
-    Permissions = tabledata "BET FN Lot Detail Line" = r,
-                  tabledata "BET FN Colours Assigned" = r;
+    Permissions = tabledata "BET FN Lot Detail Line" = r;
 
     elements
     {

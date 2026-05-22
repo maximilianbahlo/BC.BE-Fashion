@@ -5,7 +5,6 @@
 codeunit 5407807 "BET FN T7320WarehouseShptHdrEH"
 {
     Access = Public;
-    Permissions = tabledata "BET FN Package Header" = r;
 
     [EventSubscriber(ObjectType::Table, Database::"Warehouse Shipment Header", OnAfterValidateEvent, "BET FN Customer Block Rsn Code", false, false)]
     local procedure OnAfterValidateWhseShptBlockReason_FN(var Rec: Record "Warehouse Shipment Header"; var xRec: Record "Warehouse Shipment Header"; CurrFieldNo: Integer)

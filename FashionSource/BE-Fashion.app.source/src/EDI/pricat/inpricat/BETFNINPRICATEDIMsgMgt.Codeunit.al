@@ -2,7 +2,7 @@
 {
     Access = Public;
     Permissions = tabledata "BET FN IN PRICAT Header" = rd,
-                      tabledata "BET FN IN PRICAT Line" = r;
+        tabledata "BET FN IN PRICAT Line" = r;
 
     procedure Import(FileName: Text; HideDialog: Boolean)
     var

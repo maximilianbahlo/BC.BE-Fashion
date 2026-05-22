@@ -9,10 +9,8 @@ table 5594112 "BET FN Restacking Item Colour"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Restacking Col. To-Loc." = rd,
-                      tabledata "BET FN Restacking Header" = rm,
-                      tabledata "BET FN Restacking Item Colour" = r,
-                      tabledata "BET FN Restacking To-Loc." = r,
-                      tabledata "Item" = r;
+        tabledata "BET FN Restacking Header" = rm,
+        tabledata "Item" = r;
 
     fields
     {

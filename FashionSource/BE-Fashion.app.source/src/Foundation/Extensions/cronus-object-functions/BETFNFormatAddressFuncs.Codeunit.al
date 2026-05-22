@@ -6,8 +6,8 @@ codeunit 5079419 "BET FN Format Address Funcs"
 {
     Access = Public;
     Permissions = tabledata "Sales Header" = r,
-                      tabledata "Transfer Header" = r,
-                      tabledata "Warehouse Shipment Line" = r;
+        tabledata "Transfer Header" = r,
+        tabledata "Warehouse Shipment Line" = r;
 
     /// <summary>
     /// WhsShipmentAddr_FN.

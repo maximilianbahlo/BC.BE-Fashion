@@ -6,8 +6,7 @@ codeunit 5138660 "BET FN WhsePostShpt YesNo Func"
 {
     Access = Public;
     Permissions = tabledata "Sales Header" = r,
-                      tabledata "Warehouse Shipment Header" = r,
-                      tabledata "Warehouse Shipment Line" = r;
+        tabledata "Warehouse Shipment Line" = r;
 
     /// <summary>
     /// WhsePostShipmentYesNo_FN.

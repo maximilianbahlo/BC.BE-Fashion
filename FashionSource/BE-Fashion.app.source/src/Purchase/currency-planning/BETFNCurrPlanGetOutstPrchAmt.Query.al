@@ -5,8 +5,7 @@
 query 5079206 "BET FN CurrPlanGetOutstPrchAmt"
 {
     Access = Public;
-    Permissions = tabledata "Purchase Header" = r,
-                      tabledata "Purchase Line" = r;
+    Permissions = tabledata "Purchase Header" = r;
 
     elements
     {

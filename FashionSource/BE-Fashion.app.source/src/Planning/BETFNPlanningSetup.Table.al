@@ -10,8 +10,7 @@ table 5138637 "BET FN Planning Setup"
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
-    Permissions = tabledata "AllObjWithCaption" = r,
-                      tabledata "Field" = r;
+    Permissions = tabledata "AllObjWithCaption" = r;
 
     fields
     {

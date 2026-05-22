@@ -12,7 +12,7 @@ table 5079210 "BET FN Lot Detail Line"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Lot Detail Line" = rm,
-                      tabledata "Item Variant" = r;
+        tabledata "Item Variant" = r;
 
     fields
     {

@@ -12,10 +12,10 @@ table 5407679 "BET FN Scan Check Line"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Colours Assigned" = r,
-                      tabledata "BET FN Scan Check Line" = rm,
-                      tabledata "Item" = r,
-                      tabledata "Item Reference" = r,
-                      tabledata "Item Variant" = r;
+        tabledata "BET FN Scan Check Line" = rm,
+        tabledata "Item" = r,
+        tabledata "Item Reference" = r,
+        tabledata "Item Variant" = r;
 
     fields
     {

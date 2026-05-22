@@ -4,15 +4,14 @@
 codeunit 5407735 "BET FN Collective Inv Lt Mgt"
 {
     Access = Public;
-    Permissions = tabledata "BET FN Collective Inv Lt Ln" = rmid,
-                      tabledata "BET FN Collective Inv Lt Hdr" = rim,
-                      tabledata "BET FN EDI Export Handler" = r,
-                      tabledata "Cust. Ledger Entry" = r,
-                      tabledata "Customer" = r,
-                      tabledata "Report Selections" = r,
-                      tabledata "Sales Cr.Memo Header" = r,
-                      tabledata "Sales Invoice Header" = r,
-                      tabledata "VAT Entry" = r;
+    Permissions = tabledata "BET FN Collective Inv Lt Hdr" = m,
+        tabledata "BET FN Collective Inv Lt Ln" = rmid,
+        tabledata "Cust. Ledger Entry" = r,
+        tabledata "Customer" = r,
+        tabledata "Report Selections" = r,
+        tabledata "Sales Cr.Memo Header" = r,
+        tabledata "Sales Invoice Header" = r,
+        tabledata "VAT Entry" = r;
 
     /// <summary>
     /// GetDocuments.

@@ -15,21 +15,17 @@ report 5079407 "BET FN Purchase Return Shpt FN"
     PreviewMode = PrintLayout;
     Extensible = true;
     Permissions = tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN Print Matrix Cntr Ent" = rd,
-                      tabledata "BET FN Print Matrix Container" = rmd,
-                      tabledata "BET FN Sizes Assigned" = r,
-                      tabledata "BET FN Vendor Colours Assigned" = r,
-                      tabledata "Company Information" = r,
-                      tabledata "Dimension Set Entry" = r,
-                      tabledata "Item" = r,
-                      tabledata "Responsibility Center" = r,
-                      tabledata "Return Reason" = r,
-                      tabledata "Return Shipment Header" = r,
-                      tabledata "Return Shipment Line" = r,
-                      tabledata "Purch. Comment Line" = r,
-                      tabledata "Salesperson/Purchaser" = r,
-                      tabledata "Tenant Media" = rd,
-                      tabledata "Vendor" = r;
+        tabledata "BET FN Sizes Assigned" = r,
+        tabledata "BET FN Vendor Colours Assigned" = r,
+        tabledata "Company Information" = r,
+        tabledata "Dimension Set Entry" = r,
+        tabledata "Item" = r,
+        tabledata "Responsibility Center" = r,
+        tabledata "Return Reason" = r,
+        tabledata "Return Shipment Header" = r,
+        tabledata "Return Shipment Line" = r,
+        tabledata "Salesperson/Purchaser" = r,
+        tabledata "Vendor" = r;
 
     dataset
     {

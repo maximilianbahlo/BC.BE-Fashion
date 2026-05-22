@@ -14,11 +14,11 @@ page 5407681 "BET FN Scan Check List"
     SourceTableView = sorting("Creation Date", "Source No.") order(ascending);
     Extensible = true;
     Permissions = tabledata "BET FN Label Print Job Header" = r,
-                      tabledata "BET FN Scan Check Source Table" = r,
-                      tabledata "Phys. Invt. Record Header" = r,
-                      tabledata "Transfer Header" = r,
-                      tabledata "Transfer Receipt Header" = r,
-                      tabledata "Warehouse Receipt Header" = r;
+        tabledata "BET FN Scan Check Source Table" = r,
+        tabledata "Phys. Invt. Record Header" = r,
+        tabledata "Transfer Header" = r,
+        tabledata "Transfer Receipt Header" = r,
+        tabledata "Warehouse Receipt Header" = r;
 
     layout
     {

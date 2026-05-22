@@ -11,7 +11,7 @@ table 5407655 "BET FN Posted Logistic Cor Hdr"
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
-    Permissions = tabledata "BET FN Posted Logistic Cor Ln" = rd;
+    Permissions = tabledata "BET FN Posted Logistic Cor Ln" = d;
 
     fields
     {

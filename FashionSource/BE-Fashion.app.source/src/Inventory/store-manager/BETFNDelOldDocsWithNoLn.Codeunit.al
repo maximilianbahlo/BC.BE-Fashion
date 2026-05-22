@@ -8,17 +8,17 @@ codeunit 5079360 "BET FN Del Old Docs With No Ln"
 {
     Access = Public;
     Permissions = tabledata "BET FN Item Request Header" = rd,
-                      tabledata "BET FN Item Request Line" = r,
-                      tabledata "BET FN Label Print Job Header" = rd,
-                      tabledata "BET FN Label Print Job Line" = r,
-                      tabledata "BET FN Mob Storemanager Setup" = r,
-                      tabledata "BET FN Replenishment Header" = rd,
-                      tabledata "BET FN Replenishment Line" = r,
-                      tabledata "Contact" = rd,
-                      tabledata "Transfer Header" = rd,
-                      tabledata "Transfer Line" = r,
-                      tabledata "Warehouse Receipt Header" = rd,
-                      tabledata "Warehouse Receipt Line" = r;
+        tabledata "BET FN Item Request Line" = r,
+        tabledata "BET FN Label Print Job Header" = rd,
+        tabledata "BET FN Label Print Job Line" = r,
+        tabledata "BET FN Mob Storemanager Setup" = r,
+        tabledata "BET FN Replenishment Header" = rd,
+        tabledata "BET FN Replenishment Line" = r,
+        tabledata "Contact" = rd,
+        tabledata "Transfer Header" = rd,
+        tabledata "Transfer Line" = r,
+        tabledata "Warehouse Receipt Header" = rd,
+        tabledata "Warehouse Receipt Line" = r;
 
     trigger OnRun()
     var

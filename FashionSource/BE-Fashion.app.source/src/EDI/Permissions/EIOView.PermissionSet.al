@@ -8,7 +8,7 @@ permissionset 5079308 "EIO - View"
     Permissions =
         tabledata "BET FN EDI Partner IN Ord Typ" = R,
         tabledata "BET FN IN ORDERS Header" = R,
-        tabledata "BET FN IN Orders Line" = R,
         tabledata "BET FN IN ORDERS Header Arch" = R,
+        tabledata "BET FN IN Orders Line" = R,
         tabledata "BET FN IN ORDERS Line Archive2" = R;
 }

@@ -6,8 +6,8 @@ codeunit 5138663 "BET FN Chart Mgt Functions"
 {
     Access = Public;
     Permissions = tabledata "BET FN User Chart Period Setup" = ri,
-                      tabledata "Chart Definition" = ri,
-                      tabledata "Last Used Chart" = rmi;
+        tabledata "Chart Definition" = ri,
+        tabledata "Last Used Chart" = rmi;
 
     /// <summary>
     /// ChartDescription_FN.

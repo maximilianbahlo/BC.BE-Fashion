@@ -12,7 +12,7 @@ table 5594080 "BET FN Inventory Val. Header"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN Inventory Val. Line" = rmd;
+        tabledata "BET FN Inventory Val. Line" = rmd;
 
     fields
     {

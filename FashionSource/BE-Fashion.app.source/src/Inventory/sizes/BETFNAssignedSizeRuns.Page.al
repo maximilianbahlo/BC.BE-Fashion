@@ -13,7 +13,7 @@ page 5079206 "BET FN Assigned Size Runs"
     SourceTable = "BET FN Size Runs Assigned";
     Extensible = true;
     Permissions = tabledata "BET FN Size Runs Assigned" = r,
-                      tabledata "BET FN Sizes Assigned" = r;
+        tabledata "BET FN Sizes Assigned" = r;
 
     layout
     {

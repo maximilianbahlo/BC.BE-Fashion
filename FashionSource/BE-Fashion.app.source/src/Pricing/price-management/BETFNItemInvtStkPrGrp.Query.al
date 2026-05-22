@@ -5,8 +5,7 @@
 query 5407556 "BET FN Item Invt Stk Pr Grp"
 {
     Access = Public;
-    Permissions = tabledata "BET FN Stock Value Entry" = r,
-                      tabledata Location = r;
+    Permissions = tabledata "BET FN Stock Value Entry" = r;
 
     elements
     {

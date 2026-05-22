@@ -7,10 +7,7 @@ page 5232699 "BET FN Scan PB and Rest. MDE"
     UsageCategory = None;
     ApplicationArea = All;
     Extensible = true;
-    Permissions = tabledata "BET FN Pull Back Scan Request" = r,
-                      tabledata "BET FN Restacking Scan Request" = r,
-                      tabledata "Location" = r,
-                      tabledata "Transfer Header" = r;
+    Permissions = tabledata "Location" = r;
 
     layout
     {

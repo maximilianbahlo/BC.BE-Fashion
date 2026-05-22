@@ -14,7 +14,7 @@ table 5079205 "BET FN Size Runs Total"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Size Run Group" = r,
-                      tabledata "BET FN Sizes Assigned" = rd;
+        tabledata "BET FN Sizes Assigned" = d;
 
     fields
     {

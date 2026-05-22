@@ -10,10 +10,9 @@ report 5079326 "BET FN Create Commission Calcu"
     Caption = 'Create Commission Calculation';
     ProcessingOnly = true;
     Extensible = true;
-    Permissions = tabledata "BET FN Commission Calcu Ln" = rmi,
-                      tabledata "BET FN Commission Calcu Hdr" = rm,
-                      tabledata "BET FN Commission Entry" = rm,
-                      tabledata "Currency Exchange Rate" = r;
+    Permissions = tabledata "BET FN Commission Calcu Hdr" = rm,
+        tabledata "BET FN Commission Calcu Ln" = rmi,
+        tabledata "BET FN Commission Entry" = rm;
 
     dataset
     {

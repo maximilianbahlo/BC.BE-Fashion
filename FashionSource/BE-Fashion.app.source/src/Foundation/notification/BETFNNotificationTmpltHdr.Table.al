@@ -13,13 +13,12 @@ table 5232610 "BET FN Notification Tmplt Hdr"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN Notif Temp Rcpt Assgd" = rd,
-                      tabledata "BET FN Notification Tmplt Hdr" = r,
-                      tabledata "BET FN Notification Use Setup" = r,
-                      tabledata "Comment Line" = rd,
-                      tabledata "Email Account" = r,
-                      tabledata "Record Link" = ri,
-                      tabledata "User Setup" = r;
+        tabledata "BET FN Notif Temp Rcpt Assgd" = rd,
+        tabledata "BET FN Notification Tmplt Hdr" = r,
+        tabledata "BET FN Notification Use Setup" = r,
+        tabledata "Comment Line" = rd,
+        tabledata "Record Link" = i,
+        tabledata "User Setup" = r;
 
     fields
     {

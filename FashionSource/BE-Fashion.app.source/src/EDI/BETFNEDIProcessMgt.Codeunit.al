@@ -8,14 +8,14 @@ codeunit 5407700 "BET FN EDI Process Mgt"
     //                       Archivierung nach erfolgreichem SLSRPT/INVRPT (#779)
     Access = Public;
     Permissions = tabledata "BET FN EDI Export Handler" = r,
-                      tabledata "BET FN EDI Setup" = r,
-                      tabledata "BET FN IN DESADV Header" = r,
-                      tabledata "BET FN IN INVOIC Header" = r,
-                      tabledata "BET FN IN INVRPT Header" = rd,
-                      tabledata "BET FN IN ORDERS Header" = rd,
-                      tabledata "BET FN IN ORDRSP Header" = rd,
-                      tabledata "BET FN IN PRICAT Line" = r,
-                      tabledata "BET FN IN SLSRPT Header" = rd;
+        tabledata "BET FN EDI Setup" = r,
+        tabledata "BET FN IN DESADV Header" = r,
+        tabledata "BET FN IN INVOIC Header" = r,
+        tabledata "BET FN IN INVRPT Header" = rd,
+        tabledata "BET FN IN ORDERS Header" = rd,
+        tabledata "BET FN IN ORDRSP Header" = rd,
+        tabledata "BET FN IN PRICAT Line" = r,
+        tabledata "BET FN IN SLSRPT Header" = rd;
 
     trigger OnRun()
     var

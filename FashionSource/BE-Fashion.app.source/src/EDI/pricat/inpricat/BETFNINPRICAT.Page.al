@@ -15,7 +15,7 @@ page 5079450 "BET FN IN PRICAT"
     ApplicationArea = All;
     Extensible = true;
     Permissions = tabledata "BET FN EDI Setup" = r,
-                      tabledata "BET FN IN PRICAT Header" = r;
+        tabledata "BET FN IN PRICAT Header" = r;
 
     layout
     {

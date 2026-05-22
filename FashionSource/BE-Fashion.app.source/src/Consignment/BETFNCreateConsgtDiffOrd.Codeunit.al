@@ -5,7 +5,6 @@
 codeunit 5407708 "BET FN Create Consgt Diff Ord"
 {
     Access = Public;
-    Permissions = tabledata "BET FN EDI Export Entry" = r;
 
     trigger OnRun()
     var

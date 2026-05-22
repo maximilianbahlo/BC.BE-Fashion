@@ -4,9 +4,9 @@
 
     Access = Public;
     Permissions = tabledata "BET FN Fashion Setup" = r,
-                      tabledata "Over-Receipt Code" = r,
-                      tabledata "Purchase Line" = rm,
-                      tabledata "Warehouse Receipt Line" = rm;
+        tabledata "Over-Receipt Code" = r,
+        tabledata "Purchase Line" = rm,
+        tabledata "Warehouse Receipt Line" = rm;
 
     var
         QtyToSetCustomDimKeyTxt: Label 'Qty. to Set', Locked = true;

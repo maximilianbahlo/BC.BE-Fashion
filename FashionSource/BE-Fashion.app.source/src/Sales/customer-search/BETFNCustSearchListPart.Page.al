@@ -14,7 +14,7 @@ page 5407529 "BET FN Cust. Search ListPart"
     ModifyAllowed = false;
     LinksAllowed = false;
     Permissions = tabledata "BET FN Customer Search" = r,
-                  tabledata "Customer" = r;
+        tabledata "Customer" = r;
 
     layout
     {

@@ -11,8 +11,8 @@ page 5079277 "BET FN Branch Ranking"
     SourceTable = "BET FN Branch Ranking";
     UsageCategory = Lists;
     Extensible = true;
-    Permissions = tabledata "BET FN Branch Ranking Lines" = rid,
-                      tabledata "Location" = r;
+    Permissions = tabledata "BET FN Branch Ranking Lines" = id,
+        tabledata "Location" = r;
 
     layout
     {

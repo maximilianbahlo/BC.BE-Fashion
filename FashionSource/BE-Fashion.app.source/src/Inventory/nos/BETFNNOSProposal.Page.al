@@ -12,7 +12,7 @@ page 5079374 "BET FN NOS Proposal"
     ApplicationArea = All;
     Extensible = true;
     Permissions = tabledata "BET FN NOS Proposal Header" = r,
-                      tabledata "BET FN NOS Proposal Line" = rm;
+        tabledata "BET FN NOS Proposal Line" = rm;
 
     layout
     {

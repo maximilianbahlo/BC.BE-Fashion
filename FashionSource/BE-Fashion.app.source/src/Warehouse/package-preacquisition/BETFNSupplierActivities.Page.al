@@ -6,8 +6,7 @@
     UsageCategory = Administration;
     SourceTable = "BET FN Supplier Portal Cue";
     Extensible = true;
-    Permissions = tabledata "User Setup" = r,
-                      tabledata "Vendor" = r;
+    Permissions = tabledata "User Setup" = r;
 
     layout
     {

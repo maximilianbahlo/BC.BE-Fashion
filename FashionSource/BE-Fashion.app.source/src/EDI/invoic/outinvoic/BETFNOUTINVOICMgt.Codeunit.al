@@ -9,25 +9,24 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
     //                   Use UTF-8 Files ergänzt
     Access = Public;
     Permissions = tabledata "BET FN Colours Assigned" = r,
-                              tabledata "BET FN EDI Charge Sign" = rd,
-                              tabledata "BET FN EDI Error Codes Setup" = r,
-                              tabledata "BET FN EDI Event Journal" = r,
-                              tabledata "BET FN EDI Export Handler" = rm,
-                              tabledata "BET FN EDI Partner" = r,
-                              tabledata "BET FN EDI Setup" = r,
-                              tabledata "BET FN IN INVOIC Header" = rm,
-                              tabledata "BET FN OUT INVOIC Hdr Ext" = rmid,
-                              tabledata "BET FN OUT INVOIC Header" = rmid,
-                              tabledata "BET FN OUT INVOIC Line" = rmid,
-                              tabledata "Company Information" = r,
-                              tabledata "Customer" = r,
-                              tabledata "Item" = r,
-                              tabledata "Posted Whse. Shipment Line" = r,
-                              tabledata "Resource" = r,
-                              tabledata "Return Receipt Line" = r,
-                              tabledata "Sales Cr.Memo Line" = r,
-                              tabledata "Sales Invoice Line" = r,
-                              tabledata "Sales Shipment Line" = r;
+        tabledata "BET FN EDI Charge Sign" = r,
+        tabledata "BET FN EDI Error Codes Setup" = r,
+        tabledata "BET FN EDI Export Handler" = rm,
+        tabledata "BET FN EDI Partner" = r,
+        tabledata "BET FN EDI Setup" = r,
+        tabledata "BET FN IN INVOIC Header" = rm,
+        tabledata "BET FN OUT INVOIC Hdr Ext" = rim,
+        tabledata "BET FN OUT INVOIC Header" = rim,
+        tabledata "BET FN OUT INVOIC Line" = rim,
+        tabledata "Company Information" = r,
+        tabledata "Customer" = r,
+        tabledata "Item" = r,
+        tabledata "Posted Whse. Shipment Line" = r,
+        tabledata "Resource" = r,
+        tabledata "Return Receipt Line" = r,
+        tabledata "Sales Cr.Memo Line" = r,
+        tabledata "Sales Invoice Line" = r,
+        tabledata "Sales Shipment Line" = r;
 
     trigger OnRun()
     var

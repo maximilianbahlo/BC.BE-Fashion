@@ -3,8 +3,7 @@ query 5079204 "BET FN INVRPT Full Exp. Vend."
     QueryType = Normal;
     Caption = 'OUT INVRPT Full Exp. Vendors';
     Access = Public;
-    Permissions = tabledata "BET FN EDI Partner" = r,
-                  tabledata Vendor = r;
+    Permissions = tabledata "BET FN EDI Partner" = r;
 
     elements
     {

@@ -15,8 +15,8 @@ page 5079478 "BET FN IN ORDRSP"
     ApplicationArea = All;
     Extensible = true;
     Permissions = tabledata "BET FN EDI Partner" = r,
-                      tabledata "BET FN EDI Setup" = r,
-                      tabledata "BET FN IN ORDRSP Header" = r;
+        tabledata "BET FN EDI Setup" = r,
+        tabledata "BET FN IN ORDRSP Header" = r;
 
     layout
     {

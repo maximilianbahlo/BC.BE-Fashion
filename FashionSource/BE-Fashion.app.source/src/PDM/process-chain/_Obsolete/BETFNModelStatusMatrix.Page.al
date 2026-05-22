@@ -14,12 +14,12 @@ page 5138690 "BET FN Model Status Matrix"
     UsageCategory = None;
     Extensible = true;
     Permissions = tabledata "BET FN Collection Header" = r,
-                      tabledata "BET FN Model Procedure Line" = r,
-                      tabledata "BET FN Model Procedure Tasks" = r,
-                      tabledata "BET FN Model Procedure Tmplt" = r,
-                      tabledata "BET FN Season" = r,
-                      tabledata "BET FN Status Colours" = r,
-                      tabledata "Item" = r;
+        tabledata "BET FN Model Procedure Line" = r,
+        tabledata "BET FN Model Procedure Tasks" = r,
+        tabledata "BET FN Model Procedure Tmplt" = r,
+        tabledata "BET FN Season" = r,
+        tabledata "BET FN Status Colours" = r,
+        tabledata "Item" = r;
 
     ObsoleteState = Pending;
     ObsoleteReason = '#37157 Pending - Moved to Process Chain';

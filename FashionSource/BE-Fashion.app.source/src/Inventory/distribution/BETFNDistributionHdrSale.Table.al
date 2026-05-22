@@ -13,18 +13,18 @@ table 5079291 "BET FN Distribution Hdr Sale"
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
-    Permissions = tabledata "BET FN Colours Assigned" = rid,
-                      tabledata "BET FN Distribution Hdr Sale" = rm,
-                      tabledata "BET FN Distribution Line Sale" = rimd,
-                      tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN Lot Header" = r,
-                      tabledata "BET FN Size Runs Assigned" = rid,
-                      tabledata "BET FN Sizes Assigned" = rid,
-                      tabledata "Customer" = r,
-                      tabledata "Item" = r,
-                      tabledata "Sales Comment Line" = ri,
-                      tabledata "Sales Header" = rim,
-                      tabledata "Sales Line" = rmid;
+    Permissions = tabledata "BET FN Colours Assigned" = r,
+        tabledata "BET FN Distribution Hdr Sale" = m,
+        tabledata "BET FN Distribution Line Sale" = rimd,
+        tabledata "BET FN Fashion Setup" = r,
+        tabledata "BET FN Lot Header" = r,
+        tabledata "BET FN Size Runs Assigned" = r,
+        tabledata "BET FN Sizes Assigned" = r,
+        tabledata "Customer" = r,
+        tabledata "Item" = r,
+        tabledata "Sales Comment Line" = ri,
+        tabledata "Sales Header" = rim,
+        tabledata "Sales Line" = rmid;
 
     fields
     {

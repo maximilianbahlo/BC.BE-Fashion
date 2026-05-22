@@ -13,10 +13,10 @@ table 5079330 "BET FN Purchase Line Matrix"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Colour" = r,
-                      tabledata "BET FN Colours Assigned" = rmi,
-                      tabledata "BET FN Vendor Colour" = rmi,
-                      tabledata "BET FN Vendor Colours Assigned" = rmi,
-                      tabledata "Vendor" = r;
+        tabledata "BET FN Colours Assigned" = rmi,
+        tabledata "BET FN Vendor Colour" = rmi,
+        tabledata "BET FN Vendor Colours Assigned" = rmi,
+        tabledata "Vendor" = r;
 
     fields
     {

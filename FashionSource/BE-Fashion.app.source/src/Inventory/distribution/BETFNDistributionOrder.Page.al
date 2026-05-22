@@ -14,7 +14,7 @@ page 5079293 "BET FN Distribution Order"
     ApplicationArea = All;
     Extensible = true;
     Permissions = tabledata "BET FN Distribution Line Sale" = r,
-                      tabledata "Sales Header" = r;
+        tabledata "Sales Header" = r;
 
     layout
     {

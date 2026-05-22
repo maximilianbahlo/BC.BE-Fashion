@@ -8,8 +8,8 @@ codeunit 5240885 "Create Size Translations"
 {
     Access = Internal;
     Permissions =
-        tabledata "Country/Region" = RIM,
-        tabledata "BET FN Country Size Tranln" = RIMD;
+        tabledata "BET FN Country Size Tranln" = ri,
+        tabledata "Country/Region" = rm;
 
     var
         BETFNCountrySizeTranlnGlobal: Record "BET FN Country Size Tranln";

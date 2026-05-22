@@ -11,7 +11,7 @@ table 5079308 "BET FN Posting Order Cor Hdr"
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
-    Permissions = tabledata "BET FN Posting Order Cor Ln" = rd;
+    Permissions = tabledata "BET FN Posting Order Cor Ln" = d;
 
     fields
     {

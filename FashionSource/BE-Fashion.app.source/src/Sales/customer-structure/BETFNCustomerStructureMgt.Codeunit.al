@@ -5,11 +5,9 @@
 codeunit 5407529 "BET FN Customer Structure Mgt"
 {
     Access = Public;
-    Permissions = tabledata "BET FN Customer Structure Buf" = r,
-                      tabledata "Company" = r,
-                      tabledata "Customer" = rmi,
-                      tabledata "Sales Header" = rim,
-                      tabledata "Ship-to Address" = rimd;
+    Permissions = tabledata "Customer" = rmi,
+        tabledata "Sales Header" = rim,
+        tabledata "Ship-to Address" = rimd;
 
     var
         CompanyFilter_GT: Record Company;

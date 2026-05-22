@@ -5,24 +5,19 @@
 codeunit 5079445 "BET FN Whse Post Shpt Funcs"
 {
     Access = Public;
-    Permissions = tabledata "BET FN EDI Export Handler" = r,
-                      tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN Package Header" = r,
-                      tabledata "BET FN Package Header Archive" = r,
-                      tabledata "BET FN Package Line" = r,
-                      tabledata "Event Subscription" = r,
-                      tabledata "Item" = r,
-                      tabledata "Location" = r,
-                      tabledata "Posted Whse. Shipment Header" = r,
-                      tabledata "Sales Header" = rmi,
-                      tabledata "Sales Invoice Header" = r,
-                      tabledata "Sales Line" = r,
-                      tabledata "Sales Shipment Header" = r,
-                      tabledata "Sales Shipment Line" = r,
-                      tabledata "Warehouse Journal Line" = r,
-                      tabledata "Warehouse Setup" = r,
-                      tabledata "Warehouse Shipment Header" = rm,
-                      tabledata "Warehouse Shipment Line" = rmd;
+    Permissions = tabledata "BET FN Fashion Setup" = r,
+        tabledata "BET FN Package Header" = r,
+        tabledata "BET FN Package Line" = r,
+        tabledata "Event Subscription" = r,
+        tabledata "Item" = r,
+        tabledata "Location" = r,
+        tabledata "Posted Whse. Shipment Header" = r,
+        tabledata "Sales Header" = rmi,
+        tabledata "Sales Line" = r,
+        tabledata "Sales Shipment Header" = r,
+        tabledata "Sales Shipment Line" = r,
+        tabledata "Warehouse Shipment Header" = rm,
+        tabledata "Warehouse Shipment Line" = rmd;
 
     var
         BETFNWhsePostShptFlags: Codeunit "BET FN Whse Post Shpt Flags";

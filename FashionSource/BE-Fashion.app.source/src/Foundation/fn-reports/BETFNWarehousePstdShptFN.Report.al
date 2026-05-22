@@ -12,19 +12,14 @@ report 5079413 "BET FN Warehouse Pstd Shpt FN"
 
     Caption = 'Warehouse Posted Shipment';
     Extensible = true;
-    Permissions = tabledata "BET FN Document Footer Setup" = r,
-                      tabledata "BET FN Print Matrix Cntr Ent" = rd,
-                      tabledata "BET FN Print Matrix Container" = rd,
-                      tabledata "BET FN Sizes Assigned" = r,
-                      tabledata "Company Information" = r,
-                      tabledata "Customer" = r,
-                      tabledata "Item" = r,
-                      tabledata "Sales & Receivables Setup" = r,
-                      tabledata "Shipment Method" = r,
-                      tabledata "Tenant Media" = rd,
-                      tabledata "Vendor" = r,
-                      tabledata "Posted Whse. Shipment Header" = r,
-                      tabledata "Posted Whse. Shipment Line" = r;
+    Permissions = tabledata "BET FN Sizes Assigned" = r,
+        tabledata "Company Information" = r,
+        tabledata "Customer" = r,
+        tabledata "Item" = r,
+        tabledata "Posted Whse. Shipment Header" = r,
+        tabledata "Sales & Receivables Setup" = r,
+        tabledata "Shipment Method" = r,
+        tabledata "Vendor" = r;
 
     dataset
     {

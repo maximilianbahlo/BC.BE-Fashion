@@ -6,11 +6,9 @@ codeunit 5407734 "BET FN NAS Picking Prpsl Mgt"
 {
     TableNo = "Job Queue Entry";
     Access = Public;
-    Permissions = tabledata "Job Queue Entry" = r,
-                  tabledata "BET FN Picking Proposal Header" = rmi,
-                      tabledata "BET FN Picking Proposal Presel" = r,
-                      tabledata "BET FN Picking Prpsl Bat Setup" = rm,
-                      tabledata "BET FN Picking Prpsl Pres Fltr" = r;
+    Permissions = tabledata "BET FN Picking Proposal Header" = rmi,
+        tabledata "BET FN Picking Proposal Presel" = r,
+        tabledata "BET FN Picking Prpsl Bat Setup" = rm;
 
     trigger OnRun()
     begin

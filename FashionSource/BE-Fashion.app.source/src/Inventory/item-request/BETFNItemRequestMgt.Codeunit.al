@@ -6,19 +6,18 @@ codeunit 5079295 "BET FN Item Request Mgt"
 {
     Access = Public;
     Permissions = tabledata "BET FN Colours Assigned" = r,
-                      tabledata "BET FN Customer Search" = r,
 #pragma warning disable AL0432
-                      tabledata "BET FN EAN" = r,
+        tabledata "BET FN EAN" = r,
 #pragma warning restore AL0432
-                      tabledata "BET FN Generic Matrix" = rd,
-                      tabledata "BET FN Identification Card" = r,
-                      tabledata "BET FN Item Request Head Arch" = ri,
-                      tabledata "BET FN Item Request Header" = rmi,
-                      tabledata "BET FN Item Request Line" = rmid,
-                      tabledata "BET FN Item Request Line Arch" = ri,
-                      tabledata "BET FN Item Request Setup" = r,
-                      tabledata "BET FN Item Search" = r,
-                      tabledata "Item Reference" = r;
+        tabledata "BET FN Generic Matrix" = d,
+        tabledata "BET FN Identification Card" = r,
+        tabledata "BET FN Item Request Head Arch" = ri,
+        tabledata "BET FN Item Request Header" = rmi,
+        tabledata "BET FN Item Request Line" = rmid,
+        tabledata "BET FN Item Request Line Arch" = i,
+        tabledata "BET FN Item Request Setup" = r,
+        tabledata "BET FN Item Search" = r,
+        tabledata "Item Reference" = r;
 
     var
         BETFNHelpersGeneral: Codeunit "BET FN Helpers General";

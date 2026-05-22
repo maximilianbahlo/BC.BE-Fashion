@@ -1,6 +1,5 @@
 ﻿codeunit 5079363 "BET FN IN INVOIC EDI Msg. Mgt." implements "BET FN IN EDI Message"
 {
-    Permissions = tabledata "BET FN IN INVOIC Header" = r;
     Access = Public;
 
     procedure Import(FileName: Text; HideDialog: Boolean)

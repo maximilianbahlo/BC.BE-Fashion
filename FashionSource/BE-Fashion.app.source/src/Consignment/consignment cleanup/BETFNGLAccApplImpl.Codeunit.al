@@ -1,8 +1,7 @@
 ﻿codeunit 5232598 "BET FN G/L Acc. Appl. Impl." implements "BET FN Consignment Cleanup"
 {
     Access = Internal;
-    Permissions = tabledata "BET FN Fashion Setup" = r,
-                      tabledata "Purchase Line" = rmi;
+    Permissions = tabledata "Purchase Line" = rmi;
 
     trigger OnRun()
     begin

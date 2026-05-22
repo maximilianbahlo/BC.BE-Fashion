@@ -14,7 +14,7 @@ table 5079408 "BET FN Location Group"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Location Assigned" = rd,
-                      tabledata "Location" = r;
+        tabledata "Location" = r;
 
     fields
     {

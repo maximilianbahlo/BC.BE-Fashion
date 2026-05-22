@@ -8,8 +8,6 @@ codeunit 5232669 "Avail Doc Whse Shpt" implements "I Availability Document Calcu
     Access = Internal;
     Permissions =
         tabledata "Availability Document Assigned" = rim,
-        tabledata "Availability Entry" = r,
-        tabledata Location = r,
         tabledata "Warehouse Shipment Header" = r,
         tabledata "Warehouse Shipment Line" = r;
 

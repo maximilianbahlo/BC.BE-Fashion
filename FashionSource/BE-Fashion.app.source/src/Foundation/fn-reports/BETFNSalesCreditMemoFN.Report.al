@@ -13,32 +13,24 @@ report 5079403 "BET FN Sales Credit Memo FN"
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/SalesCreditMemoFN.rdlc';
     Caption = 'Sales - Credit Memo';
-    Permissions = tabledata "BET FN Document Footer Setup" = r,
-                              tabledata "BET FN Print Matrix Cntr Ent" = rd,
-                              tabledata "BET FN Print Matrix Container" = rd,
-                              tabledata "BET FN Sizes Assigned" = r,
-                              tabledata "Company Information" = r,
-                              tabledata "Currency Exchange Rate" = r,
-                              tabledata "Customer" = r,
-                              tabledata "Dimension Set Entry" = r,
-                              tabledata "General Ledger Setup" = r,
-                              tabledata "Item" = r,
-                              tabledata "Item Ledger Entry" = r,
-                              tabledata "Responsibility Center" = r,
-                              tabledata "Return Receipt Header" = r,
-                              tabledata "Return Receipt Line" = r,
-                              tabledata "Sales & Receivables Setup" = r,
-                              tabledata "Sales Cr.Memo Header" = r,
-                              tabledata "Sales Cr.Memo Line" = r,
-                              tabledata "Sales Comment Line" = r,
-                              tabledata "Sales Shipment Buffer" = rmid,
-                              tabledata "Salesperson/Purchaser" = r,
-                              tabledata "Tenant Media" = rd,
-                              tabledata "Value Entry" = r,
+    Permissions = tabledata "BET FN Print Matrix Cntr Ent" = r,
+        tabledata "BET FN Sizes Assigned" = r,
+        tabledata "Company Information" = r,
+        tabledata "Customer" = r,
+        tabledata "Dimension Set Entry" = r,
+        tabledata "General Ledger Setup" = r,
+        tabledata "Item" = r,
+        tabledata "Item Ledger Entry" = r,
+        tabledata "Return Receipt Header" = r,
+        tabledata "Return Receipt Line" = r,
+        tabledata "Sales & Receivables Setup" = r,
+        tabledata "Sales Cr.Memo Header" = r,
+        tabledata "Sales Cr.Memo Line" = r,
+        tabledata "Value Entry" = r,
 #pragma warning disable AL0432
-                              tabledata "VAT Amount Line" = rd,
+        tabledata "VAT Amount Line" = d,
 #pragma warning restore AL0432
-                              tabledata "VAT Clause" = r;
+        tabledata "VAT Clause" = r;
     PreviewMode = PrintLayout;
     Extensible = true;
 

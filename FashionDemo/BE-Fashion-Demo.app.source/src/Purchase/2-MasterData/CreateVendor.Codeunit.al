@@ -10,9 +10,7 @@ using BeTerna.Fashion.Demo.Finance;
 codeunit 5594486 "Create Vendor"
 {
     Access = Internal;
-    Permissions =
-                    tabledata Vendor = rimd,
-                    tabledata "Fashion Demo Data Setup" = rimd;
+    Permissions = tabledata Vendor = rim;
 
     var
         DemoDataSetup: Record "Fashion Demo Data Setup";

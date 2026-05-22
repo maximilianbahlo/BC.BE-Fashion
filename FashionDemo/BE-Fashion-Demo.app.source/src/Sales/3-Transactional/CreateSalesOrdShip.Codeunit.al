@@ -14,15 +14,15 @@ codeunit 5240952 "Create Sales Ord & Ship"
 {
     Access = Internal;
     Permissions =
-                    tabledata "Warehouse Shipment Header" = rimd,
-                    tabledata "Warehouse Shipment Line" = rimd,
-                    tabledata "Warehouse Activity Header" = rimd,
-                    tabledata "Warehouse Activity Line" = rimd,
-                    tabledata Location = r,
-                    tabledata "Shipping Agent" = rimd,
-                    tabledata "BET FN Order Type" = r,
-                    tabledata "Sales Header" = rimd,
-                    tabledata "Sales Line" = rimd;
+        tabledata "BET FN Order Type" = r,
+        tabledata Location = r,
+        tabledata "Sales Header" = rim,
+        tabledata "Sales Line" = ri,
+        tabledata "Shipping Agent" = ri,
+        tabledata "Warehouse Activity Header" = rm,
+        tabledata "Warehouse Activity Line" = r,
+        tabledata "Warehouse Shipment Header" = rm,
+        tabledata "Warehouse Shipment Line" = rm;
 
     var
         // Codeunit variables

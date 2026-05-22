@@ -6,23 +6,22 @@ codeunit 5079261 "BET FN Order Correction Mgt"
 {
     Access = Public;
     Permissions = tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN Order Correction Header" = rmd,
-                      tabledata "BET FN Order Correction Line" = rid,
-                      tabledata "BET FN Order Correction Buffer" = rimd,
-                      tabledata "BET FN Posting Order Cor Ent" = ri,
-                      tabledata "BET FN Posting Order Cor Hdr" = ri,
-                      tabledata "BET FN Posting Order Cor Ln" = ri,
-                      tabledata "Customer" = r,
-                      tabledata "Extended Text Line" = r,
-                      tabledata "Item" = r,
-                      tabledata "Item Variant" = r,
-                      tabledata "Location" = r,
-                      tabledata "Purchase Line" = r,
-                      tabledata "Sales Comment Line" = rimd,
-                      tabledata "Sales Header" = rid,
-                      tabledata "Sales Line" = rmi,
-                      tabledata "Standard Text" = r,
-                      tabledata "Warehouse Shipment Line" = rm;
+        tabledata "BET FN Order Correction Buffer" = rimd,
+        tabledata "BET FN Order Correction Header" = rmd,
+        tabledata "BET FN Order Correction Line" = rid,
+        tabledata "BET FN Posting Order Cor Ent" = ri,
+        tabledata "BET FN Posting Order Cor Hdr" = i,
+        tabledata "BET FN Posting Order Cor Ln" = i,
+        tabledata "Customer" = r,
+        tabledata "Extended Text Line" = r,
+        tabledata "Item" = r,
+        tabledata "Item Variant" = r,
+        tabledata "Location" = r,
+        tabledata "Purchase Line" = r,
+        tabledata "Sales Comment Line" = rimd,
+        tabledata "Sales Header" = r,
+        tabledata "Sales Line" = rmi,
+        tabledata "Warehouse Shipment Line" = rm;
 
     var
         TempSalesHeader_GTT: Record "Sales Header" temporary;

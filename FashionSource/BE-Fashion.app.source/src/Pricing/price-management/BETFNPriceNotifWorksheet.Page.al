@@ -10,14 +10,12 @@ page 5407571 "BET FN Price Notif. Worksheet"
     PageType = Worksheet;
     SourceTable = "BET FN Price Notif. Buffer";
     Extensible = true;
-    Permissions = tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN Posted Price Mgt Header" = r,
-                      tabledata "BET FN Price Mgt Header" = r,
-                      tabledata "BET FN Price Notif. Buffer" = rid,
-                      tabledata "BET FN Price Notif. Entry" = r,
-                      tabledata "Item" = r,
-                      tabledata "Item Variant" = r,
-                      tabledata "Location" = r;
+    Permissions = tabledata "BET FN Price Mgt Header" = r,
+        tabledata "BET FN Price Notif. Buffer" = rid,
+        tabledata "BET FN Price Notif. Entry" = r,
+        tabledata "Item" = r,
+        tabledata "Item Variant" = r,
+        tabledata "Location" = r;
 
     layout
     {

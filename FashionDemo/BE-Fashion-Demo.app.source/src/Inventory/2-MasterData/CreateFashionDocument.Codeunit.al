@@ -14,7 +14,6 @@ codeunit 5594420 "Create Fashion Document"
         tabledata "BET FN Attachment Type" = RI,
         tabledata "BET FN Fashion Doc Src Tabs" = RI,
         tabledata "BET FN Fashion Doc Typ Assgd" = RI,
-        tabledata "BET FN Fashion Document" = i,
         tabledata "BET FN Type Of Send Document" = RI;
 
     var

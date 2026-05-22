@@ -6,8 +6,7 @@ query 5407542 "BET FN Sales Order Statistic"
 {
     Caption = 'Sales Order Statistic';
     Access = Public;
-    Permissions = tabledata "Sales Header" = r,
-                    tabledata "Sales Line" = r;
+    Permissions = tabledata "Sales Header" = r;
 
     elements
     {

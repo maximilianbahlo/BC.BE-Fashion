@@ -6,9 +6,9 @@ codeunit 5138681 "BET FN Undo PurchRcpt Ln Funcs"
 {
     Access = Public;
     Permissions = tabledata "BET FN EDI Setup" = r,
-                      tabledata "Item" = r,
-                      tabledata "Purch. Rcpt. Header" = rm,
-                      tabledata "Purch. Rcpt. Line" = r;
+        tabledata "Item" = r,
+        tabledata "Purch. Rcpt. Header" = rm,
+        tabledata "Purch. Rcpt. Line" = r;
 
     /// <summary>
     /// FillFNFieldsInPostItemJnlLine.

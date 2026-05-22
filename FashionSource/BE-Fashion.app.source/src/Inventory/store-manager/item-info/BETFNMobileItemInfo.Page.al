@@ -13,7 +13,6 @@ page 5232693 "BET FN Mobile Item Info"
     InsertAllowed = false;
     DeleteAllowed = false;
     Extensible = true;
-    Permissions = tabledata "BET FN Fashion Setup" = r;
 
 
     layout

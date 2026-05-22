@@ -12,11 +12,11 @@ table 5079407 "BET FN Advice Line"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Advice Header" = r,
-                      tabledata "BET FN Colours Assigned" = r,
-                      tabledata "BET FN Size Runs Assigned" = r,
-                      tabledata "BET FN Sizes Assigned" = r,
-                      tabledata "Item" = r,
-                      tabledata "Item Variant" = r;
+        tabledata "BET FN Colours Assigned" = r,
+        tabledata "BET FN Size Runs Assigned" = r,
+        tabledata "BET FN Sizes Assigned" = r,
+        tabledata "Item" = r,
+        tabledata "Item Variant" = r;
 
     fields
     {

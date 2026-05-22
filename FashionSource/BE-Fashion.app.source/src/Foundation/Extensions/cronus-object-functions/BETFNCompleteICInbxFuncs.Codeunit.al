@@ -6,7 +6,7 @@ codeunit 5138676 "BET FN Complete IC Inbx Funcs"
 {
     Access = Public;
     Permissions = tabledata "BET FN Intercompany Setup" = r,
-                  tabledata "IC Inbox Transaction" = r;
+        tabledata "IC Inbox Transaction" = r;
 
     /// <summary>
     /// CopyFieldsInBox2HandledInbox.

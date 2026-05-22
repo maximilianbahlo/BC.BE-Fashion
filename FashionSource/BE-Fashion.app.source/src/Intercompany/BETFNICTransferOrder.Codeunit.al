@@ -6,19 +6,17 @@
 codeunit 5079254 "BET FN IC Transfer Order"
 {
     Access = Public;
-    Permissions = tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN Intercompany Setup" = r,
-                      tabledata "IC Partner" = r,
-                      tabledata "Inventory Setup" = r,
-                      tabledata "Item" = r,
-                      tabledata "Item Ledger Entry" = r,
-                      tabledata "Item Variant" = r,
-                      tabledata "Location" = r,
-                      tabledata "Sales Header" = rmi,
-                      tabledata "Sales Line" = rmi,
-                      tabledata "Sales Shipment Line" = r,
-                      tabledata "Transfer Header" = rm,
-                      tabledata "Transfer Shipment Line" = r;
+    Permissions = tabledata "BET FN Intercompany Setup" = r,
+        tabledata "IC Partner" = r,
+        tabledata "Inventory Setup" = r,
+        tabledata "Item" = r,
+        tabledata "Item Variant" = r,
+        tabledata "Location" = r,
+        tabledata "Sales Header" = im,
+        tabledata "Sales Line" = im,
+        tabledata "Sales Shipment Line" = r,
+        tabledata "Transfer Header" = rm,
+        tabledata "Transfer Shipment Line" = r;
 
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";

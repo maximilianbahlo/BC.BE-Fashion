@@ -13,14 +13,14 @@ table 5079415 "BET FN Package Header"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN BE Warehouse Setup" = r,
-                      tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN Package Header" = rmd,
-                      tabledata "BET FN Package Line" = rd,
-                      tabledata "BET FN Shipping Unit" = r,
-                      tabledata "BET SAL Ship. Ag. Serv. Setup" = r,
-                      tabledata "Customer" = r,
-                      tabledata "Item" = r,
-                      tabledata "Warehouse Shipment Header" = r;
+        tabledata "BET FN Fashion Setup" = r,
+        tabledata "BET FN Package Header" = rmd,
+        tabledata "BET FN Package Line" = rd,
+        tabledata "BET FN Shipping Unit" = r,
+        tabledata "BET SAL Ship. Ag. Serv. Setup" = r,
+        tabledata "Customer" = r,
+        tabledata "Item" = r,
+        tabledata "Warehouse Shipment Header" = r;
 
     fields
     {

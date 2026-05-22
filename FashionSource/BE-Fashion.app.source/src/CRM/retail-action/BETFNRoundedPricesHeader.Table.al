@@ -13,8 +13,8 @@ table 5079235 "BET FN Rounded Prices Header"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Rounded Prices Header" = r,
-                      tabledata "BET FN Rounded Prices Line" = rd,
-                      tabledata "Currency" = r;
+        tabledata "BET FN Rounded Prices Line" = rd,
+        tabledata "Currency" = r;
 
     fields
     {

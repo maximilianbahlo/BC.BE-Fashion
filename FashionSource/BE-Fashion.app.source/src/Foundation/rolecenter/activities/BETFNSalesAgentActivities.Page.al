@@ -11,7 +11,7 @@ page 5232608 "BET FN Sales Agent Activities"
     SourceTable = "Sales Cue";
     Extensible = true;
     Permissions = tabledata "Sales Header" = r,
-                  tabledata "Sales Line" = r;
+        tabledata "Sales Line" = r;
     layout
     {
         area(Content)

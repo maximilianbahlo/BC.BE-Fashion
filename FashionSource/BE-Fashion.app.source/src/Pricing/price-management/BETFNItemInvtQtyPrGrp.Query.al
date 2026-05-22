@@ -5,8 +5,7 @@
 query 5407555 "BET FN Item Invt Qty Pr Grp"
 {
     Access = Public;
-    Permissions = tabledata "Item Ledger Entry" = r,
-                      tabledata Location = r;
+    Permissions = tabledata "Item Ledger Entry" = r;
 
     elements
     {

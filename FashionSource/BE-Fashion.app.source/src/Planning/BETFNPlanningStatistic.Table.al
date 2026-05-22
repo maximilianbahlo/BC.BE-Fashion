@@ -11,11 +11,11 @@ table 5138652 "BET FN Planning Statistic"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Fashion Setup" = r,
-                      tabledata "Contact" = r,
-                      tabledata "Customer" = r,
-                      tabledata "Dimension Value" = r,
-                      tabledata "Item" = r,
-                      tabledata "Vendor" = r;
+        tabledata "Contact" = r,
+        tabledata "Customer" = r,
+        tabledata "Dimension Value" = r,
+        tabledata "Item" = r,
+        tabledata "Vendor" = r;
 
     fields
     {

@@ -9,6 +9,6 @@ permissionset 5079440 "MDA-Sales - Edit"
     Permissions =
         tabledata "BET FN Agent" = RIMD,
         tabledata "BET FN Agents Assigned" = RIMD,
-        tabledata "BET FN Value Added Serv. Ass." = RIMD,
-        tabledata "BET FN Ring" = RIMD;
+        tabledata "BET FN Ring" = RIMD,
+        tabledata "BET FN Value Added Serv. Ass." = RIMD;
 }

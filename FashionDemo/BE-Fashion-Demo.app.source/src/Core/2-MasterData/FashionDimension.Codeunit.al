@@ -4,15 +4,15 @@ using BeTerna.Fashion.Demo.Tool;
 codeunit 5240907 "Fashion Dimension"
 {
     Access = Internal;
-    Permissions = tabledata "BET FN Fashion Setup" = rim,
-                  tabledata "BET FN Fashion Dimensions" = ri,
-                  tabledata "BET FN Fashion Dimension 1" = ri,
-                  tabledata "BET FN Fashion Dimension 2" = ri,
-                  tabledata "BET FN Fashion Dimension 3" = ri,
-                  tabledata "BET FN Fashion Dimension 4" = ri,
-                  tabledata "BET FN Fashion Dimension 5" = ri,
-                  tabledata "BET FN Fashion Dimension 6" = ri,
-                  tabledata "BET FN Fashion Dimension 7" = ri;
+    Permissions = tabledata "BET FN Fashion Dimension 1" = ri,
+        tabledata "BET FN Fashion Dimension 2" = ri,
+        tabledata "BET FN Fashion Dimension 3" = ri,
+        tabledata "BET FN Fashion Dimension 4" = ri,
+        tabledata "BET FN Fashion Dimension 5" = ri,
+        tabledata "BET FN Fashion Dimension 6" = ri,
+        tabledata "BET FN Fashion Dimension 7" = ri,
+        tabledata "BET FN Fashion Dimensions" = ri,
+        tabledata "BET FN Fashion Setup" = rm;
 
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";

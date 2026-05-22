@@ -11,9 +11,8 @@ report 5079310 "BET FN Distribution List"
     Caption = 'Distribution List';
     Extensible = true;
     Permissions = tabledata "BET FN Colours Assigned" = r,
-                      tabledata "BET FN Distribution Hdr Purch" = r,
-                      tabledata "BET FN Distribution Line Purch" = r,
-                      tabledata "Company Information" = r;
+        tabledata "BET FN Distribution Hdr Purch" = r,
+        tabledata "Company Information" = r;
 
     dataset
     {

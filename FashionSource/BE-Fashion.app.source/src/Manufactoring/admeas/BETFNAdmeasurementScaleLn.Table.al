@@ -13,8 +13,8 @@ table 5138690 "BET FN Admeasurement Scale Ln"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Admeasurement Scale" = r,
-                      tabledata "BET FN Admeasurement Scale Ln" = r,
-                      tabledata "Item" = r;
+        tabledata "BET FN Admeasurement Scale Ln" = r,
+        tabledata "Item" = r;
 
     fields
     {

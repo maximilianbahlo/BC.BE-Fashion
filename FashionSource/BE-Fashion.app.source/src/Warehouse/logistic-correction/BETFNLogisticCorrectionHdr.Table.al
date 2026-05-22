@@ -12,8 +12,7 @@ table 5407653 "BET FN Logistic Correction Hdr"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN Logistic Correction Hdr" = r,
-                      tabledata "BET FN Logistic Correction Ln" = rmd;
+        tabledata "BET FN Logistic Correction Ln" = rmd;
 
     fields
     {

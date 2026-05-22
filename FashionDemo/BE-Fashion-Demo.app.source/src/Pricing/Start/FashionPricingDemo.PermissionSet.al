@@ -8,18 +8,18 @@ permissionset 5594405 "Fashion Pricing Demo"
     Assignable = false;
     Caption = 'Fashion Pricing Demo';
     Permissions =
-                    codeunit "Create Customer Price Group" = X,
-                    codeunit "Create Price Classification" = X,
-                    codeunit "Create Rounded Price" = X,
-                    codeunit "BE-Fashion Pricing Impl" = X,
-                    codeunit "Pricing Labels" = X,
-                    codeunit "Create Pricing No Series" = X,
-                    codeunit "Update FN Setup 4 Pricing" = X,
-                    tabledata "BET FN Price Classification" = rimd,
-                    tabledata "BET FN Price Class Rngs" = rimd,
-                    tabledata "Customer Price Group" = rimd,
-                    tabledata "Customer Discount Group" = rimd,
-                    tabledata "BET FN Rounded Prices Header" = RI,
-                    tabledata "BET FN Rounded Prices Line" = RI;
+        codeunit "BE-Fashion Pricing Impl" = X,
+        codeunit "Create Customer Price Group" = X,
+        codeunit "Create Price Classification" = X,
+        codeunit "Create Pricing No Series" = X,
+        codeunit "Create Rounded Price" = X,
+        codeunit "Pricing Labels" = X,
+        codeunit "Update FN Setup 4 Pricing" = X,
+        tabledata "BET FN Price Class Rngs" = rimd,
+        tabledata "BET FN Price Classification" = rimd,
+        tabledata "BET FN Rounded Prices Header" = RI,
+        tabledata "BET FN Rounded Prices Line" = RI,
+        tabledata "Customer Discount Group" = rimd,
+        tabledata "Customer Price Group" = rimd;
 
 }

@@ -3,14 +3,13 @@
     Extensible = true;
     Caption = 'Calculate Logistic Correction Lines';
     ProcessingOnly = true;
-    Permissions = tabledata "BET FN Logistic Correction Hdr" = r,
-                      tabledata "BET FN Logistic Correction Ln" = r,
-                      tabledata "Bin" = r,
-                      tabledata Item = r,
-                      tabledata "Item Ledger Entry" = r,
-                      tabledata "Item Variant" = r,
-                      tabledata "Location" = r,
-                      tabledata "Warehouse Entry" = r;
+    Permissions = tabledata "BET FN Logistic Correction Ln" = r,
+        tabledata "Bin" = r,
+        tabledata Item = r,
+        tabledata "Item Ledger Entry" = r,
+        tabledata "Item Variant" = r,
+        tabledata "Location" = r,
+        tabledata "Warehouse Entry" = r;
 
     dataset
     {

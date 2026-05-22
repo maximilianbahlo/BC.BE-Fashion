@@ -10,11 +10,8 @@ page 5407574 "BET FN Mobile Transfer Order"
     SourceTable = "Transfer Header";
     UsageCategory = None;
     Extensible = true;
-    Permissions = tabledata "BET FN Fashion Setup" = r,
-                      tabledata "Bin Content" = r,
-                      tabledata "Item" = r,
-                      tabledata "Transfer Line" = r,
-                      tabledata "Warehouse Employee" = r;
+    Permissions = tabledata "Transfer Line" = r,
+        tabledata "Warehouse Employee" = r;
 
     layout
     {

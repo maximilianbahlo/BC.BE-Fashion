@@ -11,14 +11,11 @@ report 5079351 "BET FN Calculate Stock Depr"
     ProcessingOnly = true;
     Extensible = true;
     Permissions = tabledata "BET FN Stock Depr Age Group" = r,
-                      tabledata "BET FN Stock Depr Item Cat Prd" = r,
-                      tabledata "BET FN Stocktaking Depr Invt" = rmi,
-                      tabledata "BET FN Stocktaking Depr" = rm,
-                      tabledata "BET FN Stock Depr Item Cat" = r,
-                      tabledata "Item" = r,
-                      tabledata "Item Category" = r,
-                      tabledata "Item Ledger Entry" = r,
-                      tabledata "Phys. Inventory Ledger Entry" = r;
+        tabledata "BET FN Stock Depr Item Cat Prd" = r,
+        tabledata "BET FN Stocktaking Depr" = r,
+        tabledata "BET FN Stocktaking Depr Invt" = rmi,
+        tabledata "Item" = r,
+        tabledata "Item Category" = r;
 
     dataset
     {

@@ -11,7 +11,7 @@ table 5079318 "BET FN Vendor Consgt Condition"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Vendor Consgt Condition" = r,
-                      tabledata "Vendor" = r;
+        tabledata "Vendor" = r;
 
     fields
     {

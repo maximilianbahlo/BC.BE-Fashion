@@ -11,15 +11,14 @@ table 5594111 "BET FN Restacking Header"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN Restacking Col. To-Loc." = rd,
-                      tabledata "BET FN Restacking From-Loc." = rd,
-                      tabledata "BET FN Restacking Header" = r,
-                      tabledata "BET FN Restacking Inbound" = rd,
-                      tabledata "BET FN Restacking Item Colour" = rd,
-                      tabledata "BET FN Restacking Outbound" = rd,
-                      tabledata "BET FN Restacking Scan Request" = rmd,
-                      tabledata "BET FN Restacking To-Loc." = rd,
-                      tabledata "User Setup" = r;
+        tabledata "BET FN Restacking Col. To-Loc." = d,
+        tabledata "BET FN Restacking From-Loc." = rd,
+        tabledata "BET FN Restacking Inbound" = d,
+        tabledata "BET FN Restacking Item Colour" = rd,
+        tabledata "BET FN Restacking Outbound" = rd,
+        tabledata "BET FN Restacking Scan Request" = rmd,
+        tabledata "BET FN Restacking To-Loc." = d,
+        tabledata "User Setup" = r;
 
     fields
     {

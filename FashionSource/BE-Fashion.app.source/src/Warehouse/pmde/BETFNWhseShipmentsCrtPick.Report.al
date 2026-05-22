@@ -9,15 +9,11 @@ report 5407677 "BET FN Whse Shipments Crt Pick"
     ProcessingOnly = true;
     UsageCategory = None;
     Extensible = true;
-    Permissions = tabledata "Create Pick Parameters" = r,
-                      tabledata "Customer" = r,
-                      tabledata "Location" = r,
-                      tabledata "Warehouse Activity Header" = r,
-                      tabledata "Warehouse Employee" = r,
-                      tabledata "Warehouse Shipment Header" = r,
-                      tabledata "Warehouse Shipment Line" = r,
-                      tabledata "Whse. Item Tracking Line" = r,
-                      tabledata "Whse. Worksheet Line" = r;
+    Permissions = tabledata "Customer" = r,
+        tabledata "Warehouse Activity Header" = r,
+        tabledata "Warehouse Employee" = r,
+        tabledata "Warehouse Shipment Header" = r,
+        tabledata "Whse. Worksheet Line" = r;
 
     dataset
     {

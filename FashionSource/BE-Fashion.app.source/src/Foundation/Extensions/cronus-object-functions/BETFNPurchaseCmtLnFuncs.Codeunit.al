@@ -5,7 +5,6 @@
 codeunit 5138706 "BET FN Purchase Cmt Ln Funcs"
 {
     Access = Public;
-    Permissions = tabledata "Purch. Comment Line" = r;
 
     /// <summary>
     /// ShowPurchComment_FN.

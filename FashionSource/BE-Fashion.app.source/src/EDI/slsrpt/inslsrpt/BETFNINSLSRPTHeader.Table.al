@@ -13,7 +13,7 @@ table 5079460 "BET FN IN SLSRPT Header"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN EDI Setup" = r,
-                      tabledata "BET FN IN SLSRPT Line" = rd;
+        tabledata "BET FN IN SLSRPT Line" = d;
 
     fields
     {

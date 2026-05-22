@@ -15,7 +15,7 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "Purchase Header" = r,
-                      tabledata "Purchase Line" = rd;
+        tabledata "Purchase Line" = rd;
 
     fields
     {

@@ -12,7 +12,7 @@ page 5079218 "BET FN Bundle Line"
     SourceTable = "BET FN Bundle Line";
     Extensible = true;
     Permissions = tabledata "BET FN Bundle Line" = r,
-                      tabledata "Item Variant" = r;
+        tabledata "Item Variant" = r;
 
     layout
     {

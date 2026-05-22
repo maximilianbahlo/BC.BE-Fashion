@@ -11,10 +11,10 @@ page 5407760 "BET FN EDI Participant FactBox"
     ApplicationArea = All;
     Extensible = true;
     Permissions = tabledata "BET FN EDI Brand Conversion" = r,
-                      tabledata "BET FN EDI Colour Conversion" = r,
-                      tabledata "BET FN EDI Item Category Con" = r,
-                      tabledata "BET FN EDI Season Conversion" = r,
-                      tabledata "BET FN EDI Size Conversion" = r;
+        tabledata "BET FN EDI Colour Conversion" = r,
+        tabledata "BET FN EDI Item Category Con" = r,
+        tabledata "BET FN EDI Season Conversion" = r,
+        tabledata "BET FN EDI Size Conversion" = r;
 
     layout
     {

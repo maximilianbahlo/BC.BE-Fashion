@@ -6,14 +6,14 @@ codeunit 5138723 "BET FN Phys Invt Ord Ln Func"
 {
     Access = Public;
     Permissions = tabledata "BET FN Colours Assigned" = r,
-                      tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN Size Runs Assigned" = r,
-                      tabledata "Item" = r,
-                      tabledata "Item Reference" = r,
-                      tabledata "Item Variant" = r,
-                      tabledata "Location" = r,
-                      tabledata "Phys. Invt. Order Header" = r,
-                      tabledata "Phys. Invt. Order Line" = rim;
+        tabledata "BET FN Fashion Setup" = r,
+        tabledata "BET FN Size Runs Assigned" = r,
+        tabledata "Item" = r,
+        tabledata "Item Reference" = r,
+        tabledata "Item Variant" = r,
+        tabledata "Location" = r,
+        tabledata "Phys. Invt. Order Header" = r,
+        tabledata "Phys. Invt. Order Line" = rm;
 
     procedure GetVariant_FN(var PhysInvOrderLine_PT: Record "Phys. Invt. Order Line")
     var

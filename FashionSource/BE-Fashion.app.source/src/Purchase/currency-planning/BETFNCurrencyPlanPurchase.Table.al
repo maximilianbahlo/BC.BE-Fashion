@@ -9,10 +9,6 @@ table 5079382 "BET FN Currency Plan Purchase"
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
-    Permissions =
-        tabledata "BET FN CurrPlanPurchWithdr Ent" = R,
-        tabledata Currency = R,
-        tabledata "Currency Exchange Rate" = R;
     fields
     {
         field(1; "Bank Account"; Code[20])

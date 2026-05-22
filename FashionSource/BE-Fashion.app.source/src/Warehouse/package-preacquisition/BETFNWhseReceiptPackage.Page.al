@@ -8,7 +8,7 @@
     UsageCategory = None;
     Extensible = true;
     Permissions = tabledata "BET FN Whse. Receipt P. Header" = r,
-                      tabledata "User Setup" = r;
+        tabledata "User Setup" = r;
 
     layout
     {

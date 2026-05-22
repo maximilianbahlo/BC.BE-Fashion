@@ -14,8 +14,8 @@ table 5079418 "BET FN Advice Header"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Advice Line" = rmd,
-                      tabledata "BET FN Fashion Setup" = r,
-                      tabledata "Vendor" = r;
+        tabledata "BET FN Fashion Setup" = r,
+        tabledata "Vendor" = r;
 
     fields
     {

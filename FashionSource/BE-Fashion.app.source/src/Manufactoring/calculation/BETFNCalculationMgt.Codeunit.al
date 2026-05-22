@@ -6,21 +6,19 @@ codeunit 5138651 "BET FN Calculation Mgt"
 {
     Access = Public;
     Permissions = tabledata "BET FN Calcu BOM" = rmid,
-                      tabledata "BET FN Calculation Header" = rim,
-                      tabledata "BET FN Calculation Line" = rmid,
-                      tabledata "BET FN Calculation Template Ln" = r,
-                      tabledata "BET FN Calculation Tmplt Hdr" = r,
-                      tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN PDM Setup" = r,
-                      tabledata "Currency Exchange Rate" = r,
-                      tabledata "Customer" = r,
-                      tabledata "Customer Price Group" = r,
-                      tabledata "Item" = r,
-                      tabledata "Price List Header" = r,
-                      tabledata "Price List Line" = rd,
-                      tabledata "Production BOM Header" = r,
-                      tabledata "Production BOM Line" = r,
-                      tabledata "Vendor" = r;
+        tabledata "BET FN Calculation Header" = rim,
+        tabledata "BET FN Calculation Line" = rmid,
+        tabledata "BET FN Calculation Template Ln" = r,
+        tabledata "BET FN Calculation Tmplt Hdr" = r,
+        tabledata "BET FN Fashion Setup" = r,
+        tabledata "BET FN PDM Setup" = r,
+        tabledata "Customer" = r,
+        tabledata "Customer Price Group" = r,
+        tabledata "Item" = r,
+        tabledata "Price List Header" = r,
+        tabledata "Price List Line" = rd,
+        tabledata "Production BOM Line" = r,
+        tabledata "Vendor" = r;
 
     var
         CallLevel: Integer;

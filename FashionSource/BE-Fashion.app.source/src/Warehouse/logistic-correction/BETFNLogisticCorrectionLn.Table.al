@@ -10,18 +10,17 @@ table 5407654 "BET FN Logistic Correction Ln"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Colours Assigned" = r,
-                      tabledata "BET FN Logistic Correction Hdr" = r,
-                      tabledata "BET FN Size Runs Assigned" = r,
-                      tabledata "BET FN Sizes Assigned" = r,
 #pragma warning disable AL0432
-                      tabledata "BET FN EAN" = r,
+        tabledata "BET FN EAN" = r,
 #pragma warning restore AL0432
-                      tabledata "Bin" = r,
-                      tabledata "Item" = r,
-                      tabledata "Item Journal Line" = r,
-                      tabledata "Item Reference" = r,
-                      tabledata "Item Variant" = r,
-                      tabledata "Source Code Setup" = r;
+        tabledata "BET FN Logistic Correction Hdr" = r,
+        tabledata "BET FN Size Runs Assigned" = r,
+        tabledata "BET FN Sizes Assigned" = r,
+        tabledata "Bin" = r,
+        tabledata "Item" = r,
+        tabledata "Item Reference" = r,
+        tabledata "Item Variant" = r,
+        tabledata "Source Code Setup" = r;
 
     fields
     {

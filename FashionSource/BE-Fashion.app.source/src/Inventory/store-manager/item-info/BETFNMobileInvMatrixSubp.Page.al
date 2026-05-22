@@ -13,9 +13,7 @@ page 5407564 "BET FN Mobile Inv Matrix Subp"
     SourceTableTemporary = true;
     ApplicationArea = All;
     Extensible = true;
-    Permissions = tabledata "BET FN Inventory Matrix" = r,
-                      tabledata "Purchase Line" = r,
-                      tabledata "Sales Line" = r;
+    Permissions = tabledata "BET FN Inventory Matrix" = r;
 
     layout
     {

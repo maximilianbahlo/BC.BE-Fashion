@@ -5,7 +5,7 @@ codeunit 5240890 "Create Factories Assg."
 {
     Access = Internal;
     Permissions =
-        tabledata "BET FN Factories Assigned" = RIMD;
+        tabledata "BET FN Factories Assigned" = ri;
 
     var
         BETFNFactoriesAssignedGlobal: Record "BET FN Factories Assigned";

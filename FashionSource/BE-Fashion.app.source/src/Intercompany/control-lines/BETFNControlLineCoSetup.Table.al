@@ -13,7 +13,7 @@ table 5232608 "BET FN Control Line Co Setup"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Control Line Co Setup" = ri,
-                      tabledata "Company" = r;
+        tabledata "Company" = r;
 
     fields
     {

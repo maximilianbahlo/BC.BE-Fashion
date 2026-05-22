@@ -9,8 +9,6 @@ codeunit 5232663 "Avail Doc Sales Order" implements "I Availability Document Cal
     Access = Internal;
     Permissions =
         tabledata "Availability Document Assigned" = rim,
-        tabledata "Availability Entry" = r,
-        tabledata Location = r,
         tabledata "Sales Header" = r,
         tabledata "Sales Line" = r;
 
@@ -19,12 +17,12 @@ codeunit 5232663 "Avail Doc Sales Order" implements "I Availability Document Cal
         AttachedToCompanyList: List of [Text];
         LocationCodeList: List of [Text];
 
-/// <summary>
-/// Calculates the location information dictionary for the given location code and company name.
-/// </summary>
-/// <param name="LocationCode"></param>
-/// <param name="CompanyName"></param>
-/// <returns></returns>
+    /// <summary>
+    /// Calculates the location information dictionary for the given location code and company name.
+    /// </summary>
+    /// <param name="LocationCode"></param>
+    /// <param name="CompanyName"></param>
+    /// <returns></returns>
     procedure CalcLocationInformation(LocationCode: Code[10]; CompanyName: Text[30]): Dictionary of [Integer, List of [Text]]
     var
         Location: Record Location;
@@ -40,16 +38,16 @@ codeunit 5232663 "Avail Doc Sales Order" implements "I Availability Document Cal
     end;
 
 #pragma warning disable AA0150
-/// <summary>
-/// Calculates the document date for the availability entry.
-/// </summary>
-/// <param name="AvailabilityEntry"></param>
-/// <param name="NextEntryNo"></param>
-/// <param name="SalesLine"></param>
-/// <param name="LocationInformationDictionary"></param>
-/// <param name="DateForOverduePositiveAdjustments"></param>
-/// <param name="PlanAvailabilityDate"></param>
-/// <returns></returns>
+    /// <summary>
+    /// Calculates the document date for the availability entry.
+    /// </summary>
+    /// <param name="AvailabilityEntry"></param>
+    /// <param name="NextEntryNo"></param>
+    /// <param name="SalesLine"></param>
+    /// <param name="LocationInformationDictionary"></param>
+    /// <param name="DateForOverduePositiveAdjustments"></param>
+    /// <param name="PlanAvailabilityDate"></param>
+    /// <returns></returns>
     procedure CalcDocumentDate(var AvailabilityEntry: Record "Availability Entry";
                                var NextEntryNo: Integer;
                                SalesLine: Record "Sales Line";

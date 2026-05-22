@@ -5,9 +5,9 @@
 codeunit 5232554 "BET FN Customer Functions"
 {
     Access = Public;
-    Permissions = tabledata "BET FN Supplier Condition" = rd,
-                      tabledata "Contact" = rm,
-                      tabledata "Customer" = r;
+    Permissions = tabledata "BET FN Supplier Condition" = d,
+        tabledata "Contact" = m,
+        tabledata "Customer" = r;
 
     /// <summary>
     /// Check if deletion is allowed (Customer hierarchy).

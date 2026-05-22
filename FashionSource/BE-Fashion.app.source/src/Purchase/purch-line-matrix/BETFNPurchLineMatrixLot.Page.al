@@ -16,13 +16,12 @@ page 5079373 "BET FN Purch Line Matrix Lot"
     ApplicationArea = All;
     Extensible = true;
     Permissions = tabledata "BET FN Colour" = r,
-                      tabledata "BET FN Colour Entry Buffer" = rid,
-                      tabledata "BET FN Colours Assigned" = r,
-                      tabledata "BET FN Lot Header" = r,
-                      tabledata "BET FN Matrix Buffer" = rm,
-                      tabledata "BET FN Vendor Colours Assigned" = r,
-                      tabledata "Purchase Header" = r,
-                      tabledata "Purchase Line" = r;
+        tabledata "BET FN Colours Assigned" = r,
+        tabledata "BET FN Lot Header" = r,
+        tabledata "BET FN Matrix Buffer" = rm,
+        tabledata "BET FN Vendor Colours Assigned" = r,
+        tabledata "Purchase Header" = r,
+        tabledata "Purchase Line" = r;
 
     layout
     {

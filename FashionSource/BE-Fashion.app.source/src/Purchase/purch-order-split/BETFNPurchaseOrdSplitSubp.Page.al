@@ -15,7 +15,7 @@ page 5407537 "BET FN Purchase Ord Split Subp"
     ApplicationArea = All;
     Extensible = true;
     Permissions = tabledata "BET FN Purchase Order Spt Ent" = r,
-                      tabledata "Item Variant" = r;
+        tabledata "Item Variant" = r;
 
     layout
     {

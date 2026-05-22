@@ -7,10 +7,9 @@
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
-    Permissions = tabledata "BET FN Loc Attr Value" = r,
-                      tabledata "BET FN Loc Attr Value Mapping" = rd,
-                      tabledata "BET FN Location Attr Category" = r,
-                      tabledata "Location" = rm;
+    Permissions = tabledata "BET FN Loc Attr Value Mapping" = d,
+        tabledata "BET FN Location Attr Category" = r,
+        tabledata "Location" = rm;
 
     fields
     {

@@ -5,12 +5,10 @@
 codeunit 5079217 "BET FN Advice Import Info Mgt"
 {
     Access = Public;
-    Permissions = tabledata "BET FN Advc Info Buffer MDE" = r,
-                      tabledata "BET FN Advice Header" = r,
-                      tabledata "BET FN Advice Line" = r,
-                      tabledata "Item" = r,
-                      tabledata "Purchase Header" = r,
-                      tabledata "Purchase Line" = r;
+    Permissions = tabledata "BET FN Advc Info Buffer MDE" = imd,
+        tabledata "BET FN Advice Header" = r,
+        tabledata "Item" = r,
+        tabledata "Purchase Header" = r;
 
     trigger OnRun()
     begin

@@ -6,7 +6,7 @@ codeunit 5399164 "Create Container Types"
 {
     Access = Internal;
     Permissions =
-        tabledata "BET FN Container Type" = rimd;
+        tabledata "BET FN Container Type" = ri;
 
     var
         ContainerTypeGlobal: Record "BET FN Container Type";

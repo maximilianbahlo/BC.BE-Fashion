@@ -6,8 +6,8 @@ permissionset 5079227 "Gen-Sales - View"
     Access = Public;
     Caption = 'FN General Sales, View', MaxLength = 30;
     Permissions =
-        tabledata "BET FN Shipment Date" = R,
-        tabledata "BET FN Sales Cancel Entry" = R,
+        tabledata "BET FN Customer Blk Chglog Ent" = R,
         tabledata "BET FN Sales Canc. Entry Ar." = R,
-        tabledata "BET FN Customer Blk Chglog Ent" = R;
+        tabledata "BET FN Sales Cancel Entry" = R,
+        tabledata "BET FN Shipment Date" = R;
 }

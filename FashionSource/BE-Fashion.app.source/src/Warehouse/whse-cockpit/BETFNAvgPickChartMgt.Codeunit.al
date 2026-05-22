@@ -1,11 +1,11 @@
 ﻿codeunit 5594063 "BET FN Avg. Pick Chart Mgt."
 {
     Access = Public;
-    Permissions = tabledata "BET FN Package Line" = rid,
-                      tabledata "BET FN Package Line Archive" = r,
-                      tabledata "BET FN User Chart Period Setup" = rmi,
-                      tabledata "Posted Whse. Shipment Header" = r,
-                      tabledata "Warehouse Shipment Header" = r;
+    Permissions = tabledata "BET FN Package Line" = r,
+        tabledata "BET FN Package Line Archive" = r,
+        tabledata "BET FN User Chart Period Setup" = rmi,
+        tabledata "Posted Whse. Shipment Header" = r,
+        tabledata "Warehouse Shipment Header" = r;
 
     var
         UserChartPeriodSetup_GT: Record "BET FN User Chart Period Setup";

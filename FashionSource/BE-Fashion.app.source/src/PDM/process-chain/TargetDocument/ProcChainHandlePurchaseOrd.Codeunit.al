@@ -20,11 +20,11 @@ codeunit 5138688 "Proc Chain Handle Purchase Ord" implements "IProc Chain Handle
 
     Access = Public;
     Permissions =
-        tabledata "Sales & Receivables Setup" = r,
-        tabledata "Purchases & Payables Setup" = r,
         tabledata "Item Variant" = r,
         tabledata "Purchase Header" = rim,
         tabledata "Purchase Line" = i,
+        tabledata "Purchases & Payables Setup" = r,
+        tabledata "Sales & Receivables Setup" = r,
         tabledata "Sales Header" = r;
 
     /// <summary>

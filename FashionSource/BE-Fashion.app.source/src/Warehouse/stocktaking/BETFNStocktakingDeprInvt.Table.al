@@ -14,8 +14,6 @@ table 5079353 "BET FN Stocktaking Depr Invt"
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
-    Permissions = tabledata "BET FN Season" = r,
-                      tabledata "BET FN Stock Depr Age Group" = r;
 
     fields
     {

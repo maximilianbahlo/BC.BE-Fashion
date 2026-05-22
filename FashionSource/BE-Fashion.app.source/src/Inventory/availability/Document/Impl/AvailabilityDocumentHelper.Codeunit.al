@@ -10,12 +10,9 @@ codeunit 5232680 "Availability Document Helper"
 {
     Access = Internal;
     Permissions =
-        tabledata "Availability Entry" = r,
         tabledata "BET FN Location Assigned" = r,
         tabledata "BET FN Zone Assigned" = r,
-        tabledata "Item Ledger Entry" = r,
-        tabledata Location = r,
-        tabledata "Warehouse Entry" = r;
+        tabledata Location = r;
 
     var
         AvailDocumentEventBridge: Codeunit "Avail Document Event Bridge";

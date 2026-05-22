@@ -2,10 +2,7 @@ query 5079210 "BET FN Clc. OUT INVRPT F. Exp."
 {
     Access = Public;
     Caption = 'Calculate OUT INVRPT Full Export';
-    Permissions = tabledata "BET FN EDI Partner" = r,
-                  tabledata Vendor = r,
-                  tabledata Item = r,
-                  tabledata "Item Ledger Entry" = r;
+    Permissions = tabledata "BET FN EDI Partner" = r;
 
     elements
     {

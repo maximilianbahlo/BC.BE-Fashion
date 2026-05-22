@@ -5,8 +5,8 @@ codeunit 5240948 "Create Commission"
 {
     Access = Internal;
     Permissions =
-                    tabledata "BET FN Commission" = rid,
-                    tabledata "BET FN Commission Line 2" = rid;
+        tabledata "BET FN Commission" = ri,
+        tabledata "BET FN Commission Line 2" = ri;
 
     var
         BETFNCommissionLineGlobal: Record "BET FN Commission Line 2";

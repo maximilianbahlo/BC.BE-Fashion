@@ -7,8 +7,7 @@ codeunit 5407605 "Feature Key OnUpgrade"
     Access = Internal;
     Subtype = Upgrade;
 
-    Permissions = tabledata "BET FN Feature Key" = r,
-                  tabledata "Feature Key" = rimd;
+    Permissions = tabledata "BET FN Feature Key" = r;
 
     var
         LegacyCancelEntriesLbl: Label 'Be-Fashion-21730-CancelEntry-20250110', Locked = true;

@@ -11,12 +11,12 @@ permissionset 5079205 "Process Chain View"
     Access = Public;
     Caption = 'Process Chain View', MaxLength = 30;
     Permissions =
-                tabledata "Process Chain Task" = R,
-                tabledata "Process Chain Templ Hdr" = R,
-                tabledata "Process Chain Templ Ln" = R,
-                tabledata "Process Chain Hdr" = R,
-                tabledata "Process Chain Ln" = R,
-                tabledata "Process Chain Hdr Tp As" = R,
-                tabledata "Process Chain Cue" = R,
-                tabledata "Process Chain Setup" = R;
+        tabledata "Process Chain Cue" = R,
+        tabledata "Process Chain Hdr" = R,
+        tabledata "Process Chain Hdr Tp As" = R,
+        tabledata "Process Chain Ln" = R,
+        tabledata "Process Chain Setup" = R,
+        tabledata "Process Chain Task" = R,
+        tabledata "Process Chain Templ Hdr" = R,
+        tabledata "Process Chain Templ Ln" = R;
 }

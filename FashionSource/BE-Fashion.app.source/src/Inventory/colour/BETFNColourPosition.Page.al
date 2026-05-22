@@ -14,8 +14,7 @@ page 5138679 "BET FN Colour Position"
     SourceTable = "BET FN Colour Position";
     Extensible = true;
     Permissions = tabledata "BET FN Colour Position" = rmi,
-                      tabledata "BET FN Colour Position Text" = rmi,
-                      tabledata "Item" = r;
+        tabledata "BET FN Colour Position Text" = rmi;
 
     layout
     {

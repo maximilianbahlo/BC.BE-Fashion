@@ -6,15 +6,12 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
 {
     Access = Public;
     Permissions = tabledata "BET FN Package Header" = ri,
-                      tabledata "BET FN Package Header Archive" = r,
-                      tabledata "BET FN Package Line" = r,
-                      tabledata "Bin Content" = r,
-                      tabledata "Posted Whse. Shipment Header" = ri,
-                      tabledata "Transfer Line" = r,
-                      tabledata "Warehouse Activity Line" = r,
-                      tabledata "Warehouse Entry" = r,
-                      tabledata "Warehouse Shipment Header" = ri,
-                      tabledata "Warehouse Shipment Line" = r;
+        tabledata "BET FN Package Header Archive" = r,
+        tabledata "BET FN Package Line" = r,
+        tabledata "Bin Content" = r,
+        tabledata "Posted Whse. Shipment Header" = ri,
+        tabledata "Warehouse Shipment Header" = ri,
+        tabledata "Warehouse Shipment Line" = r;
 
     /// <summary>
     /// CalcValues.

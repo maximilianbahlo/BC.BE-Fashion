@@ -6,11 +6,11 @@ codeunit 5079229 "BET FN Keep In Stock Mgt"
 {
     Access = Public;
     Permissions = tabledata "BET FN Distribution Line Purch" = r,
-                      tabledata "BET FN Keep In Stock Qties" = rmid,
-                      tabledata "Item" = r,
-                      tabledata "Item Variant" = r,
-                      tabledata "Purchase Line" = r,
-                      tabledata "Sales Line" = r;
+        tabledata "BET FN Keep In Stock Qties" = rmid,
+        tabledata "Item" = r,
+        tabledata "Item Variant" = r,
+        tabledata "Purchase Line" = r,
+        tabledata "Sales Line" = r;
 
     /// <summary>
     /// Delete keep in stock quantities for item variant.

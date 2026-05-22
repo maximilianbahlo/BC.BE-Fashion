@@ -5,8 +5,7 @@ using BeTerna.Fashion.Demo.Tool;
 codeunit 5594422 "Create Item Tracking"
 {
     Access = Internal;
-    Permissions =
-        tabledata "Item Tracking Code" = RIMD;
+    Permissions = tabledata "Item Tracking Code" = ri;
 
     var
         ItemTrackingCodeGlobal: Record "Item Tracking Code";

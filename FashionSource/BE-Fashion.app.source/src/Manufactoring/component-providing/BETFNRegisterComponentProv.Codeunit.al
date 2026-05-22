@@ -7,17 +7,16 @@ codeunit 5407732 "BET FN Register Component Prov"
     Access = Public;
     TableNo = "BET FN Component Providing Hdr";
     Permissions = tabledata "BET FN Component Prov Dtl Ln" = r,
-                      tabledata "BET FN Component Providing Hdr" = rm,
-                      tabledata "BET FN Component Providing Ln" = rm,
-                      tabledata "BET FN Providing Setup" = r,
-                      tabledata "BET FN Purchase Component Line" = rm,
-                      tabledata "Location" = r,
-                      tabledata "Transfer Header" = rimd,
-                      tabledata "Transfer Line" = rmi,
-                      tabledata "Transfer Shipment Header" = r,
-                      tabledata "Purchase Header" = r,
-                      tabledata Item = r,
-                      tabledata "Warehouse Shipment Header" = rd;
+        tabledata "BET FN Component Providing Hdr" = rm,
+        tabledata "BET FN Component Providing Ln" = rm,
+        tabledata "BET FN Providing Setup" = r,
+        tabledata "BET FN Purchase Component Line" = rm,
+        tabledata "Location" = r,
+        tabledata "Purchase Header" = r,
+        tabledata "Transfer Header" = rimd,
+        tabledata "Transfer Line" = rmi,
+        tabledata "Transfer Shipment Header" = r,
+        tabledata "Warehouse Shipment Header" = rd;
 
     trigger OnRun()
     begin

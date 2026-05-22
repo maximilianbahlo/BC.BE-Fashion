@@ -11,7 +11,7 @@ table 5079381 "BET FN Currency Plan Line"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Currency Plan Header" = r,
-                      tabledata "BET FN CurrPlanPurchWithdr Ent" = rd;
+        tabledata "BET FN CurrPlanPurchWithdr Ent" = rd;
 
     fields
     {

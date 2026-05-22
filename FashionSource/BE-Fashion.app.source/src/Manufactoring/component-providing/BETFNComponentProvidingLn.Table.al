@@ -13,10 +13,10 @@ table 5407833 "BET FN Component Providing Ln"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Colours Assigned" = r,
-                      tabledata "BET FN Component Prov Dtl Ln" = rd,
-                      tabledata "BET FN Component Providing Hdr" = r,
-                      tabledata "Item" = r,
-                      tabledata "Item Variant" = r;
+        tabledata "BET FN Component Prov Dtl Ln" = rd,
+        tabledata "BET FN Component Providing Hdr" = r,
+        tabledata "Item" = r,
+        tabledata "Item Variant" = r;
 
     fields
     {

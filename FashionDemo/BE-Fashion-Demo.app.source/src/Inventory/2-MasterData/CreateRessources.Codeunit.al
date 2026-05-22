@@ -5,9 +5,7 @@ using BeTerna.Fashion.Demo.Tool;
 codeunit 5240924 "Create Ressources"
 {
     Access = Internal;
-    Permissions =
-        tabledata "BET FN Fashion Setup" = RM,
-        tabledata Resource = RIM;
+    Permissions = tabledata Resource = RIM;
 
     var
         ResourceGlobal: Record Resource;

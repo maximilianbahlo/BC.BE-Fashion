@@ -14,7 +14,7 @@ page 5594081 "BET FN Inventory Val."
     UsageCategory = None;
     Extensible = true;
     Permissions = tabledata "BET FN Inventory Val. Header" = r,
-                      tabledata "Item Journal Batch" = r;
+        tabledata "Item Journal Batch" = r;
 
     layout
     {

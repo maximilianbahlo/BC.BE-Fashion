@@ -6,8 +6,7 @@ codeunit 5594417 "Create Item Category Size Run"
 {
     Access = Internal;
     Permissions =
-        tabledata "BET FN Item Category Size Run" = RI,
-        tabledata Item = rimd;
+        tabledata "BET FN Item Category Size Run" = RI;
 
     var
         BETFNItemCategorySizeRunGlobal: Record "BET FN Item Category Size Run";

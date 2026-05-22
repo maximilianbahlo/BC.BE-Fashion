@@ -6,12 +6,12 @@ codeunit 5407716 "BET FN Freight Document Mgt"
 {
     Access = Public;
     Permissions = tabledata "BET FN Freight Doc Ln Arch" = r,
-                      tabledata "BET FN Freight Document Header" = m,
-                      tabledata "BET FN Freight Document Line" = rid,
-                      tabledata "BET FN Package Header" = r,
-                      tabledata "BET FN Package Header Archive" = r,
-                      tabledata "Posted Whse. Shipment Header" = r,
-                      tabledata "Warehouse Shipment Header" = rid;
+        tabledata "BET FN Freight Document Header" = m,
+        tabledata "BET FN Freight Document Line" = rid,
+        tabledata "BET FN Package Header" = r,
+        tabledata "BET FN Package Header Archive" = r,
+        tabledata "Posted Whse. Shipment Header" = r,
+        tabledata "Warehouse Shipment Header" = r;
 
     procedure GetSourceDocuments(FreightDocumentHeader_PT: Record "BET FN Freight Document Header")
     var

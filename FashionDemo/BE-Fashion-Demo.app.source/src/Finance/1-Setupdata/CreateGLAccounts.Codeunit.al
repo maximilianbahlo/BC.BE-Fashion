@@ -9,7 +9,6 @@ codeunit 5240916 "Create GL Accounts"
     Access = Internal;
     Permissions =
         tabledata "G/L Account" = RI,
-        tabledata "BET FN Fashion Setup" = RM,
         tabledata "General Posting Setup" = RI;
 
 

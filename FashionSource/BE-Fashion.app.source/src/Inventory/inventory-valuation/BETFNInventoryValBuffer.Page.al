@@ -16,8 +16,7 @@ page 5594085 "BET FN Inventory Val. Buffer"
     ApplicationArea = All;
     UsageCategory = None;
     Extensible = true;
-    Permissions = tabledata "BET FN Inventory Val. Buffer" = r,
-                      tabledata "BET FN Inventory Val. Header" = r;
+    Permissions = tabledata "BET FN Inventory Val. Buffer" = r;
 
     layout
     {

@@ -5,33 +5,24 @@
 codeunit 5079401 "BET FN Sales Line Functions"
 {
     Access = Public;
-    Permissions = tabledata "BET FN Cancel Reason" = r,
-                              tabledata "BET FN Colours Assigned" = r,
-                              tabledata "BET FN Document Commission Ln" = rm,
-                              tabledata "BET FN Fashion Setup" = r,
-                              tabledata "BET FN Lot Detail Line" = r,
-                              tabledata "BET FN Lot Header" = r,
-                              tabledata "BET FN Order Type" = r,
-#pragma warning disable AL0432
-                              tabledata "BET FN Sales Line Matrix" = r,
-#pragma warning restore AL0432
-                              tabledata "BET FN Season Colour" = r,
-                              tabledata "BET FN Size Runs Assigned" = r,
-                              tabledata "BET FN Sizes Assigned" = r,
-                              tabledata "Currency" = r,
-                              tabledata "Currency Exchange Rate" = r,
-                              tabledata "General Ledger Setup" = r,
-                              tabledata "Item" = r,
-                              tabledata "Item Reference" = r,
-                              tabledata "Item Variant" = r,
-                              tabledata "Return Reason" = r,
-                              tabledata "Return Receipt Line" = rm,
-                              tabledata "Sales Header" = r,
-                              tabledata "Sales Invoice Header" = r,
-                              tabledata "Sales Invoice Line" = r,
-                              tabledata "Sales Line" = rmi,
-                              tabledata "Sales Shipment Line" = rm,
-                              tabledata "Warehouse Shipment Line" = rmd;
+    Permissions = tabledata "BET FN Colours Assigned" = r,
+        tabledata "BET FN Document Commission Ln" = rm,
+        tabledata "BET FN Fashion Setup" = r,
+        tabledata "BET FN Lot Detail Line" = r,
+        tabledata "BET FN Lot Header" = r,
+        tabledata "BET FN Order Type" = r,
+        tabledata "BET FN Season Colour" = r,
+        tabledata "BET FN Size Runs Assigned" = r,
+        tabledata "BET FN Sizes Assigned" = r,
+        tabledata "Currency" = r,
+        tabledata "General Ledger Setup" = r,
+        tabledata "Item" = r,
+        tabledata "Item Reference" = r,
+        tabledata "Item Variant" = r,
+        tabledata "Sales Header" = r,
+        tabledata "Sales Invoice Header" = r,
+        tabledata "Sales Invoice Line" = r,
+        tabledata "Sales Line" = rmi;
 
     /// <summary>
     /// AssignHeaderValues_FN.
@@ -248,7 +239,7 @@ codeunit 5079401 "BET FN Sales Line Functions"
         IsHandled: Boolean;
     begin
         IsHandled := false;
-   
+
         if IsHandled then
             exit;
         // Übernommen aus TAB37
@@ -882,7 +873,7 @@ codeunit 5079401 "BET FN Sales Line Functions"
         SalesLine."BET FN Canceled Amount" := CanceledLineAmount;
     end;
 
-   /// <summary>
+    /// <summary>
     /// CalcRealizedGrossSalesPrice_FN.
     /// </summary>
     /// <param name="SalesLine_PT">VAR Record "Sales Line".</param>

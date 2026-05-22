@@ -14,9 +14,7 @@ page 5138672 "BET FN Ingredient Card"
     UsageCategory = None;
     Extensible = true;
     Permissions = tabledata "Item" = r,
-                      tabledata "Item Category" = r,
-                      tabledata "Item Variant" = r,
-                      tabledata "Price List Line" = r;
+        tabledata "Price List Line" = r;
 
     layout
     {

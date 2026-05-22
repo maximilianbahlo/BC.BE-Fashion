@@ -2,8 +2,7 @@ query 5079205 "BET FN Purch Comp Ord Prps"
 {
     QueryType = Normal;
     Access = Public;
-    Permissions = tabledata "BET FN Purchase Component Line" = r,
-                      tabledata Item = r;
+    Permissions = tabledata "BET FN Purchase Component Line" = r;
 
     elements
     {

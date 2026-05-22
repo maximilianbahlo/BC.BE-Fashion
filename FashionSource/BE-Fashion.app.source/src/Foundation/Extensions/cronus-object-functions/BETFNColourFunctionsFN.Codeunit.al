@@ -6,7 +6,7 @@ codeunit 5407590 "BET FN Colour Functions FN"
 {
     Access = Public;
     Permissions = tabledata "BET FN Colour" = rm,
-                      tabledata "BET FN Colours Assigned" = rm;
+        tabledata "BET FN Colours Assigned" = rm;
 
     /// <summary>
     /// RgbFromNavColorValue.

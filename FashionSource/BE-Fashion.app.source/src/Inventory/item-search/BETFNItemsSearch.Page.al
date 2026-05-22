@@ -17,7 +17,7 @@ page 5581098 "BET FN Items Search"
     SourceTableTemporary = true;
     Extensible = true;
     Permissions = tabledata "BET FN Item Search" = r,
-                      tabledata "Item" = r;
+        tabledata "Item" = r;
 
     layout
     {

@@ -13,19 +13,18 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
     //                       Korrekte Tabellen-ID in Fehlertabelle nutzen (#796)
     Access = Public;
     Permissions = tabledata "BET FN EDI Error Codes Setup" = r,
-                      tabledata "BET FN EDI Event Journal" = r,
-                      tabledata "BET FN EDI Partner" = r,
-                      tabledata "BET FN EDI Setup" = r,
-                      tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN IN ORDERS Header" = rmi,
-                      tabledata "BET FN IN Orders Line" = rmi,
-                      tabledata "BET FN Order Type" = r,
-                      tabledata "Customer" = r,
-                      tabledata "General Ledger Setup" = r,
-                      tabledata "Item Reference" = r,
-                      tabledata "Item Variant" = r,
-                      tabledata "Sales Header" = rmi,
-                      tabledata "Sales Line" = rmi;
+        tabledata "BET FN EDI Partner" = r,
+        tabledata "BET FN EDI Setup" = r,
+        tabledata "BET FN Fashion Setup" = r,
+        tabledata "BET FN IN ORDERS Header" = rmi,
+        tabledata "BET FN IN Orders Line" = rmi,
+        tabledata "BET FN Order Type" = r,
+        tabledata "Customer" = r,
+        tabledata "General Ledger Setup" = r,
+        tabledata "Item Reference" = r,
+        tabledata "Item Variant" = r,
+        tabledata "Sales Header" = rmi,
+        tabledata "Sales Line" = rmi;
 
     trigger OnRun()
     var

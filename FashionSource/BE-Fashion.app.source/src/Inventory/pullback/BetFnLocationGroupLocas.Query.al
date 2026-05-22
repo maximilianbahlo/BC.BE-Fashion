@@ -4,8 +4,7 @@
 query 5594100 "BET FN Location Group Locas"
 {
     Access = Public;
-    Permissions = tabledata Location = r,
-                  tabledata "BET FN Location Assigned" = r;
+    Permissions = tabledata Location = r;
 
     elements
     {

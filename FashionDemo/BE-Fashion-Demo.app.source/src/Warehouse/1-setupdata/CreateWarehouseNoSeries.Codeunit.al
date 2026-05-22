@@ -8,7 +8,6 @@ codeunit 5240956 "Create Warehouse No Series"
 {
     Access = Internal;
     Permissions =
-        tabledata "No. Series" = rimd,
         tabledata "BET FN Fashion Setup" = RM,
         tabledata "Warehouse Setup" = RIM;
 

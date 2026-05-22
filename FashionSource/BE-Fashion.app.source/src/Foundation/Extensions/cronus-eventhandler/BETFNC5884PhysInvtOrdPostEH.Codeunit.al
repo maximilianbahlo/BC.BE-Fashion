@@ -5,7 +5,6 @@
 codeunit 5407900 "BET FN C5884PhysInvtOrdPostEH"
 {
     Access = Public;
-    Permissions = tabledata "Item Journal Line" = r;
     // SKe 25.08.2021 - #14998 Nachahmung der Variantenvalidierung in OnBeforeItemJnlPostLine_FN()
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Phys. Invt. Order-Post", OnAfterOnRun, '', false, false)]

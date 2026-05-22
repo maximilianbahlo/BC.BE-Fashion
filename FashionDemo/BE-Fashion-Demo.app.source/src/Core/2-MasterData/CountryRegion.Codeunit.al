@@ -4,7 +4,7 @@ using BeTerna.Fashion.Demo.Tool;
 codeunit 5240900 "Country/Region"
 {
     Access = Internal;
-    Permissions = tabledata "Country/Region" = dir;
+    Permissions = tabledata "Country/Region" = ri;
 
     var
         CountryRegionGlobal: Record "Country/Region";

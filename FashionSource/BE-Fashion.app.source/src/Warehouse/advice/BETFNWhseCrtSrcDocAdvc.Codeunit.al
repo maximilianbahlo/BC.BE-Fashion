@@ -5,10 +5,8 @@
 codeunit 5079221 "BET FN Whse Crt Src Doc Advc"
 {
     Access = Public;
-    Permissions = tabledata "Item" = r,
-                      tabledata "Posted Whse. Receipt Line" = r,
-                      tabledata "Purchase Line" = r,
-                      tabledata "Warehouse Receipt Line" = ri;
+    Permissions = tabledata "Posted Whse. Receipt Line" = r,
+        tabledata "Warehouse Receipt Line" = ri;
 
 
     /// <summary>

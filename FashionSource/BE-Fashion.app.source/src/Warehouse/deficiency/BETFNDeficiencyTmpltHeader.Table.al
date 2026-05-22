@@ -12,8 +12,8 @@ table 5594092 "BET FN Deficiency Tmplt Header"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Deficiency Tmplt Header" = r,
-                      tabledata "BET FN Deficiency Tmplt Line" = rd,
-                      tabledata "BET FN Fashion Setup" = r;
+        tabledata "BET FN Deficiency Tmplt Line" = d,
+        tabledata "BET FN Fashion Setup" = r;
 
     fields
     {

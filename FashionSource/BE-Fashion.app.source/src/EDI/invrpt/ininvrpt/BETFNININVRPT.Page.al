@@ -17,7 +17,7 @@ page 5079472 "BET FN IN INVRPT"
     ApplicationArea = All;
     Extensible = true;
     Permissions = tabledata "BET FN EDI Setup" = r,
-                      tabledata "BET FN IN INVRPT Header" = r;
+        tabledata "BET FN IN INVRPT Header" = r;
 
     layout
     {

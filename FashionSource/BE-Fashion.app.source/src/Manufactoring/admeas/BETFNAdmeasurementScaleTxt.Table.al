@@ -14,8 +14,7 @@ table 5138691 "BET FN Admeasurement Scale Txt"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Admeasurement Scale Txt" = rid,
-                      tabledata "Comment Line" = rid,
-                      tabledata "Item" = r;
+        tabledata "Item" = r;
 
     fields
     {

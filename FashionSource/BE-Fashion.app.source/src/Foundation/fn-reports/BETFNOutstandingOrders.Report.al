@@ -12,10 +12,10 @@ report 5079360 "BET FN Outstanding Orders"
     Caption = 'Outstanding Orders';
     Extensible = true;
     Permissions = tabledata "BET FN Colour" = r,
-                      tabledata "General Ledger Setup" = r,
-                      tabledata "Purchase Header" = r,
-                      tabledata "Purchase Line" = rid,
-                      tabledata "Vendor" = r;
+        tabledata "General Ledger Setup" = r,
+        tabledata "Purchase Header" = r,
+        tabledata "Purchase Line" = r,
+        tabledata "Vendor" = r;
 
     dataset
     {

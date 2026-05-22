@@ -15,7 +15,6 @@ page 5079486 "BET FN OUT ORDRSP"
     UsageCategory = None;
     ApplicationArea = All;
     Extensible = true;
-    Permissions = tabledata "BET FN EDI Setup" = r;
 
     layout
     {

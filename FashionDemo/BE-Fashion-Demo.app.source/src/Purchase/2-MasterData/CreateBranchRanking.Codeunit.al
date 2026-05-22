@@ -8,8 +8,8 @@ codeunit 5240941 "Create Branch Ranking"
     Access = Internal;
 
     Permissions =
-        tabledata "BET FN Branch Ranking" = rimd,
-        tabledata "BET FN Branch Ranking Lines" = rimd;
+        tabledata "BET FN Branch Ranking" = ri,
+        tabledata "BET FN Branch Ranking Lines" = ri;
 
     var
         BETFNBranchRankingGlobal: Record "BET FN Branch Ranking";

@@ -16,7 +16,7 @@ page 5079452 "BET FN IN PRICAT List"
     UsageCategory = Lists;
     Extensible = true;
     Permissions = tabledata "BET FN EDI Setup" = r,
-                      tabledata "BET FN IN PRICAT Header" = r;
+        tabledata "BET FN IN PRICAT Header" = r;
 
     layout
     {

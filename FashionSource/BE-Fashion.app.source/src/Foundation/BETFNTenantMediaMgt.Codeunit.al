@@ -8,9 +8,9 @@ codeunit 5079241 "BET FN Tenant Media Mgt"
     Access = Public;
 
     Permissions = tabledata "BET FN Fashion Doc Typ Assgd" = r,
-                              tabledata "Tenant Media" = rmd,
-                              tabledata "Tenant Media Set" = rmd,
-                              tabledata "Tenant Media Thumbnails" = rmd;
+        tabledata "Tenant Media" = rmd,
+        tabledata "Tenant Media Set" = rd,
+        tabledata "Tenant Media Thumbnails" = rmd;
     /// <summary>
     /// Delete Tenant Media
     /// </summary>

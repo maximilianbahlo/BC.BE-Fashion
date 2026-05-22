@@ -6,8 +6,8 @@ codeunit 5407684 "BET FN Fashion Purchase Mgt"
 {
     Access = Public;
     Permissions = tabledata "BET FN Agencies Assigned" = r,
-                      tabledata "BET FN Factories Assigned" = r,
-                      tabledata "Vendor" = r;
+        tabledata "BET FN Factories Assigned" = r,
+        tabledata "Vendor" = r;
 
     internal procedure ShowOrCountVendorForAgencyOrFactory(ActionType1: Option Show1,Count1; Vendor: Record Vendor) NoOfVendors: Integer
     var

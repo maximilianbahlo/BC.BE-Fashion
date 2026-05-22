@@ -3,8 +3,7 @@ query 5079203 "BET FN OUT INVRPT Calc. Inv."
     QueryType = Normal;
     Caption = 'OUT INVRPT Calc. Inv.';
     Access = Public;
-    Permissions = tabledata Item = r,
-                  tabledata "Value Entry" = r;
+    Permissions = tabledata Item = r;
 
     elements
     {

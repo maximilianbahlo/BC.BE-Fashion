@@ -5,7 +5,6 @@
 codeunit 5079342 "BET FN Trans Ord Post Rcpt Fct"
 {
     Access = Public;
-    Permissions = tabledata "BET FN Fashion Setup" = r;
 
     /// <summary>
     /// Run xodeunit "TransferOrder-Post Receipt" without commits

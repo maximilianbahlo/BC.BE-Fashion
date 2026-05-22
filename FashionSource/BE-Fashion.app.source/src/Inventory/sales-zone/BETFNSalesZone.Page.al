@@ -11,10 +11,10 @@ page 5079388 "BET FN Sales Zone"
     UsageCategory = Lists;
     Extensible = true;
     Permissions = tabledata "BET FN Division" = r,
-                      tabledata "BET FN Main Waregroup" = r,
-                      tabledata "BET FN Sales Area" = rid,
-                      tabledata "Item Category" = r,
-                      tabledata "Location" = r;
+        tabledata "BET FN Main Waregroup" = r,
+        tabledata "BET FN Sales Area" = rid,
+        tabledata "Item Category" = r,
+        tabledata "Location" = r;
 
     layout
     {

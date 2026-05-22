@@ -9,8 +9,7 @@ query 5079200 "BET FN Advanced Invt Info PO 2"
     Access = Public;
     OrderBy = ascending(Location_Code), ascending(Expected_Receipt_Date), ascending(Order_Type_variable), ascending(Document_No);
     TopNumberOfRows = 10000;
-    Permissions = tabledata "Prod. Order Line" = r,
-                      tabledata "Purchase Line" = r;
+    Permissions = tabledata "Purchase Line" = r;
 
     elements
     {

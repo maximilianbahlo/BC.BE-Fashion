@@ -5,9 +5,9 @@
 codeunit 5138690 "BET FN Warehouse Receipt Funcs"
 {
     Access = Public;
-    Permissions = tabledata "BET FN Warehouse Rcpt Ln Mtx" = rd,
-                      tabledata "Warehouse Request" = r,
-                      tabledata "Warehouse Receipt Header" = r;
+    Permissions = tabledata "BET FN Warehouse Rcpt Ln Mtx" = d,
+        tabledata "Warehouse Receipt Header" = r,
+        tabledata "Warehouse Request" = r;
 
     /// <summary>
     /// GetOrderLines_FN.

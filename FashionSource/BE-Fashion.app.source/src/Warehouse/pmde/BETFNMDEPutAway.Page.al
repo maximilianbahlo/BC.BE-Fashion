@@ -9,9 +9,7 @@ page 5407676 "BET FN MDE Put Away"
     UsageCategory = None;
     ApplicationArea = All;
     Extensible = true;
-    Permissions = tabledata "BET FN MDE Process" = r,
-                      tabledata "Item" = r,
-                      tabledata "Warehouse Employee" = r;
+    Permissions = tabledata "Item" = r;
 
     layout
     {

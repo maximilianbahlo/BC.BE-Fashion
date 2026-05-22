@@ -12,7 +12,7 @@ table 5079241 "BET FN Price Classification"
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
-    Permissions = tabledata "BET FN Price Class Rngs" = rd;
+    Permissions = tabledata "BET FN Price Class Rngs" = d;
 
     fields
     {

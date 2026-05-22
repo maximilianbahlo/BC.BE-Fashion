@@ -16,10 +16,9 @@ page 5079314 "BET FN Availability Info"
     ApplicationArea = All;
     Extensible = true;
     Permissions = tabledata "BET FN Availability Matrix Ln" = rid,
-                      tabledata "BET FN Colours Assigned" = r,
-                      tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN Matrix Buffer" = ri,
-                      tabledata "Item" = r;
+        tabledata "BET FN Colours Assigned" = r,
+        tabledata "BET FN Fashion Setup" = r,
+        tabledata "Item" = r;
 
     layout
     {

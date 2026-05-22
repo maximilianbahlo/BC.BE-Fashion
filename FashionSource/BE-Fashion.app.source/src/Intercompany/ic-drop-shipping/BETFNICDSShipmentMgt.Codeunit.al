@@ -2,9 +2,9 @@
 {
     Access = Public;
     Permissions = tabledata "BET FN Intercompany Setup" = r,
-                      tabledata "Customer" = r,
-                      tabledata "Sales Header" = r,
-                      tabledata "Sales Line" = r;
+        tabledata "Customer" = r,
+        tabledata "Sales Header" = r,
+        tabledata "Sales Line" = r;
 
     procedure TestStatusReleasedForICDS(SalesLine: Record "Sales Line")
     var

@@ -9,9 +9,7 @@ codeunit 5232658 "Avail Doc Assemb Ingr" implements "I Availability Document Cal
     Access = Internal;
     Permissions =
         tabledata "Assembly Line" = r,
-        tabledata "Availability Document Assigned" = rim,
-        tabledata "Availability Entry" = r,
-        tabledata Location = r;
+        tabledata "Availability Document Assigned" = rim;
 
     var
         i: Integer;

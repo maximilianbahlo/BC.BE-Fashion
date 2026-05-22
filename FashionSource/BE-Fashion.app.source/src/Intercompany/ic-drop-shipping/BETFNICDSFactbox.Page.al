@@ -5,8 +5,6 @@
     Caption = 'IC Drop Shipping';
     Editable = false;
     Extensible = true;
-    Permissions = tabledata "Purchase Header" = r,
-                      tabledata "Sales Header" = r;
 
     layout
     {

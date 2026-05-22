@@ -13,19 +13,11 @@ page 5138634 "BET FN OTB Statistic"
     UsageCategory = None;
     ApplicationArea = All;
     Extensible = true;
-    Permissions = tabledata "BET FN Brand" = r,
-                      tabledata "BET FN Division" = r,
-                      tabledata "BET FN Main Waregroup" = r,
-                      tabledata "BET FN OTB Statistic Line" = rmid,
-                      tabledata "BET FN Planning Level" = r,
-                      tabledata "BET FN Planning Setup" = r,
-                      tabledata "BET FN Planning Statistic" = ri,
-                      tabledata "BET FN Purchase Statistic Ent" = r,
-                      tabledata "BET FN Season" = r,
-                      tabledata "Item Category" = r,
-                      tabledata "Location" = r,
-                      tabledata "Purchase Line" = r,
-                      tabledata "Vendor" = r;
+    Permissions = tabledata "BET FN Planning Level" = r,
+        tabledata "BET FN Planning Setup" = r,
+        tabledata "BET FN Planning Statistic" = ri,
+        tabledata "BET FN Season" = r,
+        tabledata "Purchase Line" = r;
 
     layout
     {

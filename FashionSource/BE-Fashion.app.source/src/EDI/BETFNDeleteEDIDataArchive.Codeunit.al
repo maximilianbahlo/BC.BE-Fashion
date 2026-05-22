@@ -5,22 +5,14 @@
 codeunit 5079471 "BET FN Delete EDI Data Archive"
 {
     Access = Public;
-    Permissions = tabledata "BET FN EDI Error Codes  Arch" = rmid,
-                              tabledata "BET FN EDI Setup" = r,
-                              tabledata "BET FN IN DESADV Header Arch" = rmid,
-                              tabledata "BET FN IN DESADV Line Arch" = rmid,
-                              tabledata "BET FN IN INVOIC Hdr Ext Arch" = rmid,
-                              tabledata "BET FN IN INVOIC Header Arch" = rmid,
-                              tabledata "BET FN IN INVOIC Line Archive" = rmid,
-                              tabledata "BET FN IN INVRPT Header Arch" = rmid,
-                              tabledata "BET FN IN INVRPT Line Archive" = rmid,
-                              tabledata "BET FN IN ORDERS Header Arch" = rmid,
-                              tabledata "BET FN IN ORDERS Line Archive2" = rmid,
-                              tabledata "BET FN IN ORDRSP Hdr Archive" = rmid,
-                              tabledata "BET FN IN ORDRSP Line Archive" = rmid,
-                              tabledata "BET FN IN PRICAT Line Archive" = rmid,
-                              tabledata "BET FN IN SLSRPT Header Arch" = rmid,
-                              tabledata "BET FN IN SLSRPT Line Archive" = rmid;
+    Permissions = tabledata "BET FN EDI Error Codes  Arch" = rd,
+        tabledata "BET FN IN DESADV Header Arch" = rd,
+        tabledata "BET FN IN INVOIC Header Arch" = rd,
+        tabledata "BET FN IN INVRPT Header Arch" = rd,
+        tabledata "BET FN IN ORDERS Header Arch" = rd,
+        tabledata "BET FN IN ORDRSP Hdr Archive" = rd,
+        tabledata "BET FN IN PRICAT Line Archive" = rd,
+        tabledata "BET FN IN SLSRPT Header Arch" = rd;
 
     trigger OnRun()
     begin

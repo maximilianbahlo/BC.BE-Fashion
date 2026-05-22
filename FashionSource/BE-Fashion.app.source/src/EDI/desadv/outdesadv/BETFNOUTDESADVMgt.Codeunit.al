@@ -6,25 +6,23 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
 {
     Access = Public;
     Permissions = tabledata "BET FN Colours Assigned" = r,
-                              tabledata "BET FN EDI Error Codes Setup" = r,
-                              tabledata "BET FN EDI Event Journal" = r,
-                              tabledata "BET FN EDI Export Handler" = rm,
-                              tabledata "BET FN EDI Partner" = r,
-                              tabledata "BET FN EDI Setup" = r,
-                              tabledata "BET FN OUT DESADV Header" = rmi,
-                              tabledata "BET FN OUT DESADV Line" = rmi,
-                              tabledata "BET FN Package Header Archive" = ri,
-                              tabledata "BET FN Package Line Archive" = r,
-                              tabledata "BET FN VERPAC Line" = rmi,
-                              tabledata "Customer" = r,
-                              tabledata "Item" = r,
-                              tabledata "Posted Whse. Shipment Header" = rm,
-                              tabledata "Posted Whse. Shipment Line" = r,
-                              tabledata "Return Shipment Line" = r,
-                              tabledata "Sales Shipment Header" = r,
-                              tabledata "Sales Shipment Line" = r,
-                              tabledata "Ship-to Address" = r,
-                              tabledata "Vendor" = r;
+        tabledata "BET FN EDI Error Codes Setup" = r,
+        tabledata "BET FN EDI Export Handler" = rm,
+        tabledata "BET FN EDI Partner" = r,
+        tabledata "BET FN EDI Setup" = r,
+        tabledata "BET FN OUT DESADV Header" = rmi,
+        tabledata "BET FN OUT DESADV Line" = rmi,
+        tabledata "BET FN Package Header Archive" = r,
+        tabledata "BET FN Package Line Archive" = r,
+        tabledata "BET FN VERPAC Line" = ri,
+        tabledata "Customer" = r,
+        tabledata "Item" = r,
+        tabledata "Posted Whse. Shipment Line" = r,
+        tabledata "Return Shipment Line" = r,
+        tabledata "Sales Shipment Header" = r,
+        tabledata "Sales Shipment Line" = r,
+        tabledata "Ship-to Address" = r,
+        tabledata "Vendor" = r;
 
     trigger OnRun()
     var

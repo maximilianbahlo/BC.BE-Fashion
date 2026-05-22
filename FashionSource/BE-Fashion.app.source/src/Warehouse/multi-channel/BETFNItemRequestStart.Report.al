@@ -9,8 +9,7 @@ report 5079209 "BET FN Item Request Start"
     DefaultLayout = Word;
     WordLayout = 'layout/ItemRequestStart.docx';
     Extensible = true;
-    Permissions = tabledata "Sales Header" = r,
-                      tabledata "BET FN Item Request Line" = r;
+    Permissions = tabledata "Sales Header" = r;
 
     dataset
     {

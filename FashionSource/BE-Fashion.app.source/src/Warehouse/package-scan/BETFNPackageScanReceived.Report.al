@@ -6,7 +6,7 @@
     WordLayout = 'layout/PackageScanReceived.docx';
     Extensible = true;
     Permissions = tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN Package Header Archive" = r;
+        tabledata "BET FN Package Header Archive" = r;
 
     dataset
     {

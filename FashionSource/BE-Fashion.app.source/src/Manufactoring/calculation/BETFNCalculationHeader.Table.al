@@ -13,15 +13,15 @@ table 5138666 "BET FN Calculation Header"
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
-    Permissions = tabledata "BET FN Calcu BOM" = rd,
-                      tabledata "BET FN Calculation Header" = r,
-                      tabledata "BET FN Calculation Line" = rmd,
-                      tabledata "BET FN Colour" = r,
-                      tabledata "BET FN Material" = r,
-                      tabledata "BET FN PDM Setup" = r,
-                      tabledata "Country/Region" = r,
-                      tabledata "Shipment Method" = r,
-                      tabledata "Vendor" = r;
+    Permissions = tabledata "BET FN Calcu BOM" = d,
+        tabledata "BET FN Calculation Header" = r,
+        tabledata "BET FN Calculation Line" = md,
+        tabledata "BET FN Colour" = r,
+        tabledata "BET FN Material" = r,
+        tabledata "BET FN PDM Setup" = r,
+        tabledata "Country/Region" = r,
+        tabledata "Shipment Method" = r,
+        tabledata "Vendor" = r;
 
     fields
     {

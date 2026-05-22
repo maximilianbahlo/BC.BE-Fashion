@@ -9,13 +9,6 @@
     ApplicationArea = All;
     UsageCategory = None;
     Extensible = true;
-    Permissions = tabledata "BET FN Package Pre. Int. P." = r,
-                      tabledata "BET FN Package Pre. Variant" = r,
-                      tabledata "BET FN Package Preacqu. Header" = r,
-                      tabledata "BET FN Package Preacqu. Line" = r,
-                      tabledata "BET FN Package Preacqu. Lot" = r,
-                      tabledata "BET FN Package Preacqu. Unit" = r,
-                      tabledata "BET FN Size Runs Total" = r;
 
     layout
     {

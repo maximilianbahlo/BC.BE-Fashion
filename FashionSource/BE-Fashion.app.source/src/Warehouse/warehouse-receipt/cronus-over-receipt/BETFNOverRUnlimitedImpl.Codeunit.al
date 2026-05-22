@@ -1,7 +1,6 @@
 ﻿codeunit 5079439 "BET FN Over-R. Unlimited Impl" implements "BET FN Over Receipt Check"
 {
     Access = Public;
-    Permissions = tabledata "BET FN Fashion Setup" = r;
 
     trigger OnRun()
     begin

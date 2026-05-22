@@ -6,9 +6,6 @@
     UsageCategory = Tasks;
     ApplicationArea = All;
     Extensible = true;
-    Permissions = tabledata "BET FN Picking Proposal Header" = r,
-                      tabledata "Warehouse Employee" = r,
-                      tabledata "Warehouse Shipment Header" = r;
 
     layout
     {

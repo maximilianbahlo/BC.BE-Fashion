@@ -6,16 +6,12 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
 {
     Access = Public;
     Permissions = tabledata "BET FN Fashion Setup" = r,
-#pragma warning disable AL0432
-                      tabledata "BET FN Model Procedure Line" = rm,
-#pragma warning restore AL0432
-                      tabledata "BET FN Purchase Order Split Ln" = rid,
-                      tabledata "BET FN Purchase Order Spt Ent" = ri,
-                      tabledata "BET FN Purchase Order Spt Hdr" = rimd,
-                      tabledata "Item Variant" = r,
-                      tabledata "Purch. Comment Line" = r,
-                      tabledata "Purchase Header" = rmi,
-                      tabledata "Purchase Line" = rmi;
+        tabledata "BET FN Purchase Order Split Ln" = rid,
+        tabledata "BET FN Purchase Order Spt Ent" = ri,
+        tabledata "BET FN Purchase Order Spt Hdr" = rimd,
+        tabledata "Item Variant" = r,
+        tabledata "Purchase Header" = rmi,
+        tabledata "Purchase Line" = rmi;
 
     var
         FashionSetup_GT: Record "BET FN Fashion Setup";

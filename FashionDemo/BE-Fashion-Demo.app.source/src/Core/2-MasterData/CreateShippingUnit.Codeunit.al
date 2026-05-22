@@ -6,7 +6,7 @@ codeunit 5240906 "Create Shipping Unit"
 {
     Access = Internal;
     Permissions =
-                    tabledata "BET FN Shipping Unit" = rimd;
+          tabledata "BET FN Shipping Unit" = ri;
 
     var
         BETFNShippingUnitGlobal: Record "BET FN Shipping Unit";

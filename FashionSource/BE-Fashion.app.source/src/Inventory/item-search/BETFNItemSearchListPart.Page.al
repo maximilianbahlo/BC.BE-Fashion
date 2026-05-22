@@ -13,8 +13,7 @@ page 5581095 "BET FN Item Search ListPart"
     InsertAllowed = false;
     ModifyAllowed = false;
     LinksAllowed = false;
-    Permissions = tabledata "BET FN Item Search" = r,
-                  tabledata "Item" = r;
+    Permissions = tabledata "BET FN Item Search" = r;
 
     layout
     {

@@ -1,7 +1,6 @@
 ﻿codeunit 5138654 "BET FN Consignment Cleanup"
 {
     Access = Public;
-    Permissions = tabledata "BET FN Fashion Setup" = r;
 
     trigger OnRun()
     begin

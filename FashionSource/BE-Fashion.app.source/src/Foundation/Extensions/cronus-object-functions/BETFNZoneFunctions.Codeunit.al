@@ -6,7 +6,7 @@ codeunit 5232573 "BET FN Zone Functions"
 {
     Access = Public;
     Permissions = tabledata "Bin" = r,
-                      tabledata "Zone" = r;
+        tabledata "Zone" = r;
 
     /// <summary>
     /// BinIsMultiPicking_FN.

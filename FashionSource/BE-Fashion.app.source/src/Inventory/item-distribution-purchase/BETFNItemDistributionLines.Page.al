@@ -16,9 +16,9 @@ page 5079311 "BET FN Item Distribution Lines"
     ApplicationArea = All;
     Extensible = true;
     Permissions = tabledata "BET FN Distribution Line Purch" = r,
-                      tabledata "BET FN Size Runs Assigned" = r,
-                      tabledata "BET FN Sizes Assigned" = r,
-                      tabledata "Location" = r;
+        tabledata "BET FN Size Runs Assigned" = r,
+        tabledata "BET FN Sizes Assigned" = r,
+        tabledata "Location" = r;
 
     layout
     {

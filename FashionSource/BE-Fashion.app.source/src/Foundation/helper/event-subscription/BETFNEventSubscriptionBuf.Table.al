@@ -10,8 +10,7 @@ table 5079219 "BET FN Event Subscription Buf"
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
-    Permissions = tabledata "BET FN Event Subscription Buf" = r,
-                      tabledata "Event Subscription" = r;
+    Permissions = tabledata "Event Subscription" = r;
 
     fields
     {

@@ -10,7 +10,6 @@ page 5232674 "BET FN Quality Check Types"
     SourceTable = "BET FN Quality Check Type";
     UsageCategory = Lists;
     Extensible = true;
-    Permissions = tabledata "BET FN Quality Check Type Crit" = r;
 
     layout
     {

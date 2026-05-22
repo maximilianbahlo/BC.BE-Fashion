@@ -12,10 +12,8 @@ page 5079308 "BET FN Whole Sale Avail Subp"
     ApplicationArea = All;
     Extensible = true;
     Permissions = tabledata "BET FN Whole Sale Availability" = r,
-                      tabledata "Purchase Header" = r,
-                      tabledata "Purchase Line" = r,
-                      tabledata "Sales Header" = r,
-                      tabledata "Sales Line" = r;
+        tabledata "Purchase Header" = r,
+        tabledata "Sales Header" = r;
 
     layout
     {

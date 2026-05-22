@@ -19,7 +19,7 @@ page 5079201 "BET FN Fashion Documents Pics"
     UsageCategory = None;
     Extensible = true;
     Permissions = tabledata "BET FN Colours Assigned" = r,
-                      tabledata "Item" = r;
+        tabledata "Item" = r;
 
     layout
     {

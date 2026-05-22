@@ -10,8 +10,7 @@ report 5407835 "BET FN Get Retail Action Items"
     ProcessingOnly = true;
     Extensible = true;
     Permissions = tabledata "BET FN Retail Action Assigned" = rid,
-                      tabledata Campaign = r,
-                      tabledata Item = r;
+        tabledata Campaign = r;
 
 
     dataset

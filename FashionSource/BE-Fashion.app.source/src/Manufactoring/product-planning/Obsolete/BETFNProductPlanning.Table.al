@@ -20,13 +20,13 @@ table 5079305 "BET FN Product Planning"
     ObsoleteReason = 'Replaced by "Product Delivery Planning" (Table 5232599) with flexible search priority configuration.';
     ObsoleteTag = '28.0';
     Permissions = tabledata "BET FN Colours Assigned" = r,
-                      tabledata "BET FN Division" = r,
-                      tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN Product Planning" = r,
-                      tabledata "BET FN Season" = r,
-                      tabledata "Item" = r,
-                      tabledata "Item Category" = r,
-                      tabledata "Vendor" = r;
+        tabledata "BET FN Division" = r,
+        tabledata "BET FN Fashion Setup" = r,
+        tabledata "BET FN Product Planning" = r,
+        tabledata "BET FN Season" = r,
+        tabledata "Item" = r,
+        tabledata "Item Category" = r,
+        tabledata "Vendor" = r;
 
     fields
     {

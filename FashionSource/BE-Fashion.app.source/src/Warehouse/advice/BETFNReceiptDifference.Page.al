@@ -15,8 +15,8 @@ page 5407710 "BET FN Receipt Difference"
     SourceTableTemporary = true;
     Extensible = true;
     Permissions = tabledata "BET FN Receipt Difference" = r,
-                      tabledata "BET FN Receipt Difference Buf" = rm,
-                      tabledata "Item" = r;
+        tabledata "BET FN Receipt Difference Buf" = rm,
+        tabledata "Item" = r;
 
     layout
     {

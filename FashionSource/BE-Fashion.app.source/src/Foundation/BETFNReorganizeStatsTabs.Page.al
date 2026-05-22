@@ -13,9 +13,9 @@ page 5079335 "BET FN Reorganize Stats Tabs"
     ApplicationArea = All;
     Extensible = true;
     Permissions = tabledata "BET FN Item Category Size Run" = rid,
-                      tabledata "BET FN Item Category Vendor" = rid,
-                      tabledata "Item" = r,
-                      tabledata "Item Ledger Entry" = r;
+        tabledata "BET FN Item Category Vendor" = rid,
+        tabledata "Item" = r,
+        tabledata "Item Ledger Entry" = r;
 
     layout
     {

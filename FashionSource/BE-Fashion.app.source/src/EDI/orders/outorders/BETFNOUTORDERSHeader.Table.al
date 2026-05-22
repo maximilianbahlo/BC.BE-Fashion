@@ -13,7 +13,7 @@ table 5079458 "BET FN OUT ORDERS Header"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN EDI Setup" = r,
-                      tabledata "BET FN OUT ORDERS Line" = rd;
+        tabledata "BET FN OUT ORDERS Line" = d;
 
     fields
     {

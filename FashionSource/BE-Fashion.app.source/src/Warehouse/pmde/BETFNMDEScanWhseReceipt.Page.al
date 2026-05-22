@@ -10,11 +10,8 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
     UsageCategory = None;
     ApplicationArea = All;
     Extensible = true;
-    Permissions = tabledata "BET FN MDE Process" = r,
-                      tabledata "BET FN Scan Check Header" = r,
-                      tabledata "Item" = r,
-                      tabledata "Warehouse Employee" = r,
-                      tabledata "Warehouse Receipt Header" = r;
+    Permissions = tabledata "BET FN Scan Check Header" = r,
+        tabledata "Item" = r;
 
     layout
     {

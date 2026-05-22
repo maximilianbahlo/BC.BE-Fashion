@@ -6,7 +6,7 @@ codeunit 5232551 "BET FN Purchase Inv Hdr Funcs"
 {
     Access = Public;
     Permissions = tabledata "BET FN Consignment Invoice Ent" = rd,
-                  tabledata "Purch. Inv. Header" = rm;
+        tabledata "Purch. Inv. Header" = m;
 
     /// <summary>
     /// OnAfterDelete_FN.

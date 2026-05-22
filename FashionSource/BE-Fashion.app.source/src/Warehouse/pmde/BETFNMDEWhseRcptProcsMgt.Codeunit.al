@@ -6,8 +6,7 @@ codeunit 5407667 "BET FN MDE Whse Rcpt Procs Mgt"
 {
     Access = Public;
     Permissions = tabledata "BET FN Scan Check Header" = r,
-                      tabledata "BET FN Scan Check Line" = r,
-                      tabledata "Warehouse Receipt Header" = r;
+        tabledata "Warehouse Receipt Header" = r;
 
     /// <summary>
     /// InitMDEProcessForReceipt.

@@ -9,18 +9,15 @@
     PreviewMode = PrintLayout;
     Extensible = true;
     Permissions = tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN Package Header Archive" = r,
-                      tabledata "BET FN Package Line Archive" = rimd,
-                      tabledata "BET FN Print Matrix Cntr Ent" = rd,
-                      tabledata "BET FN Print Matrix Container" = rd,
-                      tabledata "BET FN Sizes Assigned" = r,
-                      tabledata "Company Information" = r,
-                      tabledata "Customer" = r,
-                      tabledata "Item" = r,
-                      tabledata "Posted Whse. Shipment Header" = r,
-                      tabledata "Posted Whse. Shipment Line" = r,
-                      tabledata "Sales & Receivables Setup" = r,
-                      tabledata "Tenant Media" = rd;
+        tabledata "BET FN Package Header Archive" = r,
+        tabledata "BET FN Package Line Archive" = rim,
+        tabledata "BET FN Sizes Assigned" = r,
+        tabledata "Company Information" = r,
+        tabledata "Customer" = r,
+        tabledata "Item" = r,
+        tabledata "Posted Whse. Shipment Header" = r,
+        tabledata "Posted Whse. Shipment Line" = r,
+        tabledata "Sales & Receivables Setup" = r;
 
     dataset
     {

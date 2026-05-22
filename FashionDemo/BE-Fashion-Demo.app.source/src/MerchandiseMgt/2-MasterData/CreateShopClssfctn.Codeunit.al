@@ -6,7 +6,7 @@ codeunit 5240931 "Create Shop Clssfctn"
 {
     Access = Internal;
     Permissions =
-                    tabledata "BET FN Shop Classification" = rimd;
+        tabledata "BET FN Shop Classification" = ri;
 
     var
         BETFNShopClassificationGlobal: Record "BET FN Shop Classification";

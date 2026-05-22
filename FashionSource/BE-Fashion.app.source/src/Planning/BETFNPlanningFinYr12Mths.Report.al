@@ -10,11 +10,11 @@ report 5138634 "BET FN Planning Fin Yr 12 Mths"
     RDLCLayout = 'layout/PlanningFinYear12Months.rdlc';
     Caption = 'Planning Fin. Year 12 Monaths';
     Extensible = true;
-    Permissions = tabledata "BET FN Planning Document" = r,
-                      tabledata "BET FN Planning Document D Ref" = r,
-                      tabledata "BET FN Planning Type" = r,
-                      tabledata "BET FN Planning Value Cube" = r,
-                      tabledata "BET FN Planning Doc Lvl Buf" = r;
+    Permissions = tabledata "BET FN Planning Doc Lvl Buf" = r,
+        tabledata "BET FN Planning Document" = r,
+        tabledata "BET FN Planning Document D Ref" = r,
+        tabledata "BET FN Planning Type" = r,
+        tabledata "BET FN Planning Value Cube" = r;
 
     dataset
     {

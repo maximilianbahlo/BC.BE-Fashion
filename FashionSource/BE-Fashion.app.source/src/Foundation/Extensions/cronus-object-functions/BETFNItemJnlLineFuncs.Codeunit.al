@@ -6,18 +6,17 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
 {
     Access = Public;
     Permissions = tabledata "BET FN BE Warehouse Setup" = r,
-                      tabledata "BET FN Colours Assigned" = r,
-                      tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN Vendor Consgt Condition" = r,
-                      tabledata "Bin" = r,
-                      tabledata "General Ledger Setup" = r,
-                      tabledata "Item" = r,
-                      tabledata "Item Ledger Entry" = r,
-                      tabledata "Item Reference" = r,
-                      tabledata "Item Variant" = r,
-                      tabledata "Location" = r,
-                      tabledata "Sales & Receivables Setup" = r,
-                      tabledata "Vendor" = r;
+        tabledata "BET FN Colours Assigned" = r,
+        tabledata "BET FN Fashion Setup" = r,
+        tabledata "Bin" = r,
+        tabledata "General Ledger Setup" = r,
+        tabledata "Item" = r,
+        tabledata "Item Ledger Entry" = r,
+        tabledata "Item Reference" = r,
+        tabledata "Item Variant" = r,
+        tabledata "Location" = r,
+        tabledata "Sales & Receivables Setup" = r,
+        tabledata "Vendor" = r;
 
     /// <summary>
     /// FillFNFieldsInItemJrnlLineFromSalesLine.

@@ -16,9 +16,9 @@ page 5232583 "BET FN Item Picture Part"
     ApplicationArea = All;
     Extensible = true;
     Permissions = tabledata "BET FN Colours Assigned" = r,
-                      tabledata "BET FN Fashion Document" = r,
-                      tabledata "Item" = r,
-                      tabledata "User Setup" = r;
+        tabledata "BET FN Fashion Document" = r,
+        tabledata "Item" = r,
+        tabledata "User Setup" = r;
 
     layout
     {

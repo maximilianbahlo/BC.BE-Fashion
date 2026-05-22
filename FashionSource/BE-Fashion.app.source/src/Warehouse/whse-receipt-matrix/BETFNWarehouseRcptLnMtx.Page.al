@@ -13,8 +13,7 @@ page 5079280 "BET FN Warehouse Rcpt Ln Mtx"
     UsageCategory = None;
     ApplicationArea = All;
     Extensible = true;
-    Permissions = tabledata "Purchase Header" = r,
-                      tabledata "Warehouse Receipt Header" = r;
+    Permissions = tabledata "Warehouse Receipt Header" = r;
 
     layout
     {

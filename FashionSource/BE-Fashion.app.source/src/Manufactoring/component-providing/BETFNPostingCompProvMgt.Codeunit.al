@@ -7,13 +7,12 @@ codeunit 5407733 "BET FN Posting Comp Prov Mgt"
     Access = Public;
     TableNo = "BET FN Post Consumptions";
     Permissions = tabledata "BET FN Post Consumptions" = rim,
-                              tabledata "BET FN Posted Purchase Comp Ln" = ri,
-                              tabledata "BET FN Providing Setup" = r,
-                              tabledata "BET FN Purchase Component Line" = rm,
-                              tabledata "Item Journal Line" = r,
-                              tabledata "Item Journal Batch" = r,
-                              tabledata "Purch. Rcpt. Line" = r,
-                              tabledata "Purchase Header" = r;
+        tabledata "BET FN Posted Purchase Comp Ln" = i,
+        tabledata "BET FN Providing Setup" = r,
+        tabledata "BET FN Purchase Component Line" = rm,
+        tabledata "Item Journal Batch" = r,
+        tabledata "Purch. Rcpt. Line" = r,
+        tabledata "Purchase Header" = r;
 
     var
         BETFNHelpersGeneral: Codeunit "BET FN Helpers General";

@@ -6,8 +6,7 @@ query 5407667 "BET FN Label Print Job Invt"
 {
     Caption = 'Label Print Job Inventory';
     Access = Public;
-    Permissions = tabledata "Item Ledger Entry" = r,
-                      tabledata Location = r;
+    Permissions = tabledata "Item Ledger Entry" = r;
 
     elements
     {

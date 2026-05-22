@@ -8,7 +8,7 @@ page 5079304 "BET FN BE-Fashion Contact"
     PageType = NavigatePage;
     Extensible = true;
     Permissions = tabledata "Media Repository" = r,
-                      tabledata "Media Resources" = r;
+        tabledata "Media Resources" = r;
 
     layout
     {

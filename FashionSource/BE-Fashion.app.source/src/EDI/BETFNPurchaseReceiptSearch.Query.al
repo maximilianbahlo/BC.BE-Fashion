@@ -5,8 +5,7 @@
 query 5407701 "BET FN Purchase Receipt Search"
 {
     Access = Public;
-    Permissions = tabledata "Purch. Rcpt. Header" = r,
-                  tabledata "Purch. Rcpt. Line" = r;
+    Permissions = tabledata "Purch. Rcpt. Header" = r;
 
     elements
     {

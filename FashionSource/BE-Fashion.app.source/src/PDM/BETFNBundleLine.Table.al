@@ -12,13 +12,13 @@ table 5138700 "BET FN Bundle Line"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Bundle Line" = rmi,
-                      tabledata "BET FN Colours Assigned" = r,
-                      tabledata "BET FN Size Runs Assigned" = r,
-                      tabledata "BET FN Size Runs Total" = r,
-                      tabledata "BET FN Sizes Assigned" = r,
-                      tabledata "BOM Component" = rid,
-                      tabledata "Item" = r,
-                      tabledata "Item Variant" = r;
+        tabledata "BET FN Colours Assigned" = r,
+        tabledata "BET FN Size Runs Assigned" = r,
+        tabledata "BET FN Size Runs Total" = r,
+        tabledata "BET FN Sizes Assigned" = r,
+        tabledata "BOM Component" = id,
+        tabledata "Item" = r,
+        tabledata "Item Variant" = r;
 
     fields
     {

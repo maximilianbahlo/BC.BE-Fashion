@@ -5,7 +5,7 @@ codeunit 5240962 "Create Colour"
 {
     Access = Internal;
     Permissions =
-        tabledata "BET FN Colour" = RIM,
+        tabledata "BET FN Colour" = ri,
         tabledata "BET FN Colours Assigned" = RI,
         tabledata "BET FN Statistic Colour" = RI;
 

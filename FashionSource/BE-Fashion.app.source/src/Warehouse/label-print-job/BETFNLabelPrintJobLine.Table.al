@@ -9,13 +9,13 @@ table 5079321 "BET FN Label Print Job Line"
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
-    Permissions = tabledata "BET FN Label Print Job Header" = r,
-                      tabledata "BET FN Label Print Job Trkg Ln" = rd,
 #pragma warning disable AL0432
-                      tabledata "BET FN EAN" = r,
+    Permissions = tabledata "BET FN EAN" = r,
 #pragma warning restore AL0432
-                      tabledata "Item" = r,
-                      tabledata "Item Reference" = r;
+        tabledata "BET FN Label Print Job Header" = r,
+        tabledata "BET FN Label Print Job Trkg Ln" = rd,
+        tabledata "Item" = r,
+        tabledata "Item Reference" = r;
 
     fields
     {

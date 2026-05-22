@@ -5,9 +5,8 @@
 codeunit 5138665 "BET FN Whse Post Rec Prt Func"
 {
     Access = Public;
-    Permissions = tabledata "Warehouse Activity Header" = r,
-                      tabledata "Warehouse Receipt Header" = r,
-                      tabledata "Warehouse Receipt Line" = r;
+    Permissions = tabledata "Warehouse Receipt Header" = r,
+        tabledata "Warehouse Receipt Line" = r;
 
     /// <summary>
     /// Wareneingang buchen und drucken. Ersetzt COD5762 Whse.-Post Receipt + Print.

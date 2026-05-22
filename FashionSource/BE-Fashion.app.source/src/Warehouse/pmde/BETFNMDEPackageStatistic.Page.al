@@ -18,9 +18,8 @@ page 5407694 "BET FN MDE Package Statistic"
     ApplicationArea = All;
     Extensible = true;
     Permissions = tabledata "BET FN Package Header" = r,
-                      tabledata "BET FN Package Line" = r,
-                      tabledata "Customer" = r,
-                      tabledata "Warehouse Shipment Header" = r;
+        tabledata "Customer" = r,
+        tabledata "Warehouse Shipment Header" = r;
 
     layout
     {

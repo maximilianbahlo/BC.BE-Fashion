@@ -5,9 +5,7 @@ codeunit 5240970 "Create SizeRuns Assigned"
 {
     Access = Internal;
     Permissions =
-        tabledata "BET FN Size Runs Assigned" = RI,
-        tabledata "BET FN Sizes Assigned" = rimd,
-        tabledata Item = rimd;
+        tabledata "BET FN Size Runs Assigned" = RI;
 
     var
         BETFNSizeRunsAssignedGlobal: Record "BET FN Size Runs Assigned";

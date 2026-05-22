@@ -8,9 +8,8 @@ codeunit 5240935 "Create Customer Price Group"
 {
     Access = Internal;
     Permissions =
-        tabledata "BET FN Fashion Setup" = RM,
-        tabledata "Customer Discount Group" = RI,
-        tabledata "Customer Price Group" = rimd;
+tabledata "Customer Discount Group" = RI,
+        tabledata "Customer Price Group" = rim;
 
     var
         CustomerPriceGroupGlobal: Record "Customer Price Group";

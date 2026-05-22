@@ -13,14 +13,14 @@ report 5407612 "BET FN Brief InFormation Dyn"
     Caption = 'Dynamic Brief Info';
     Extensible = true;
     Permissions = tabledata "BET FN Brand" = r,
-                      tabledata "BET FN Main Waregroup" = r,
-                      tabledata "BET FN OLAP Setup" = r,
-                      tabledata "BET FN Parameter Brf Info Dyn" = rmi,
-                      tabledata "BET FN Results Brief Info Dyn" = rd,
-                      tabledata "BET FN Season" = r,
-                      tabledata "Item Category" = r,
-                      tabledata "Location" = r,
-                      tabledata "Vendor" = r;
+        tabledata "BET FN Main Waregroup" = r,
+        tabledata "BET FN OLAP Setup" = r,
+        tabledata "BET FN Parameter Brf Info Dyn" = rmi,
+        tabledata "BET FN Results Brief Info Dyn" = d,
+        tabledata "BET FN Season" = r,
+        tabledata "Item Category" = r,
+        tabledata "Location" = r,
+        tabledata "Vendor" = r;
 
     dataset
     {

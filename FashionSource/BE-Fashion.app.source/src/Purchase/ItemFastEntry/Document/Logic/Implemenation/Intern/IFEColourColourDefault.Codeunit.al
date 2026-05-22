@@ -7,8 +7,8 @@ codeunit 5079385 "IFE Colour Colour Default"
     Access = Internal;
     Permissions =
         tabledata "BET FN Colour" = r,
-        tabledata "BET FN Vendor Colour" = r,
-        tabledata "BET FN Sizes Assigned" = r;
+        tabledata "BET FN Sizes Assigned" = r,
+        tabledata "BET FN Vendor Colour" = r;
 
     var
         ThereAreAlreadyVariantsQst: Label 'There are already variants created for this size run. Do you want to continue? (All existing variants will be deleted if you continue)';

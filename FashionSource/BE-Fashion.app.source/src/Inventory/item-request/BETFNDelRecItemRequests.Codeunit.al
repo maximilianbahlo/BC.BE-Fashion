@@ -6,7 +6,7 @@ codeunit 5079303 "BET FN Del Rec Item Requests"
 {
     Access = Public;
     Permissions = tabledata "BET FN Item Request Header" = rd,
-                      tabledata "BET FN Item Request Line" = r;
+        tabledata "BET FN Item Request Line" = r;
 
     trigger OnRun()
     var

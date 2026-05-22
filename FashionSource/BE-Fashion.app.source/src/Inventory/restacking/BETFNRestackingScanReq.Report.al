@@ -11,15 +11,13 @@ report 5594111 "BET FN Restacking Scan Req."
     RDLCLayout = 'layout/BETFNRestackingScanReq.rdlc';
     Extensible = true;
     Permissions = tabledata "BET FN Colours Assigned" = r,
-                      tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN Restacking Header" = r,
-                      tabledata "BET FN Restacking Inbound" = r,
-                      tabledata "BET FN Restacking Scan Request" = rm,
-                      tabledata "Comment Line" = r,
-                      tabledata "Company Information" = r,
-                      tabledata "Item" = r,
-                      tabledata "Item Category" = r,
-                      tabledata "Location" = r;
+        tabledata "BET FN Fashion Setup" = r,
+        tabledata "BET FN Restacking Header" = r,
+        tabledata "BET FN Restacking Scan Request" = r,
+        tabledata "Company Information" = r,
+        tabledata "Item" = r,
+        tabledata "Item Category" = r,
+        tabledata "Location" = r;
 
     dataset
     {

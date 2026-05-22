@@ -14,9 +14,8 @@ table 5079247 "BET FN Gratification Header"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN Gratification Dtl Lns" = rd,
-                      tabledata "BET FN Gratification Header" = r,
-                      tabledata "BET FN Gratification Line" = rd;
+        tabledata "BET FN Gratification Dtl Lns" = d,
+        tabledata "BET FN Gratification Line" = d;
 
     fields
     {

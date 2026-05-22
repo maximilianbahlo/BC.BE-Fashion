@@ -7,17 +7,10 @@ codeunit 5079322 "BET FN Warehouse Post Rcpt Ex"
 {
     Access = Public;
 
-    Permissions = tabledata "BET FN Advice Header" = r,
-                              tabledata "BET FN Advice Line" = rm,
-                              tabledata "Item Journal Line" = r,
-                              tabledata "Posted Whse. Receipt Header" = ri,
-                              tabledata "Posted Whse. Receipt Line" = ri,
-                              tabledata "Purch. Rcpt. Header" = r,
-                              tabledata "Purch. Rcpt. Line" = r,
-                              tabledata "Purchase Header" = rmi,
-                              tabledata "Warehouse Receipt Header" = r,
-                              tabledata "Warehouse Receipt Line" = r,
-                              tabledata "Whse. Item Entry Relation" = i;
+    Permissions = tabledata "BET FN Advice Line" = rm,
+        tabledata "Posted Whse. Receipt Header" = r,
+        tabledata "Posted Whse. Receipt Line" = r,
+        tabledata "Warehouse Receipt Line" = r;
     TableNo = "Warehouse Receipt Line";
 
     trigger OnRun()

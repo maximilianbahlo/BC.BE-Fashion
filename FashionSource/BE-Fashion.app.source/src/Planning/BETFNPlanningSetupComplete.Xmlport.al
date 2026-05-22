@@ -8,12 +8,12 @@ xmlport 5138633 "BET FN Planning Setup Complete"
     Caption = 'Planning Setup Complete';
     DefaultFieldsValidation = false;
     Format = VariableText;
-    Permissions = tabledata "BET FN Planning Setup" = rim,
-                  tabledata "BET FN Financial Year" = rim,
-                  tabledata "BET FN Planning Layout Tmplt" = rim,
-                  tabledata "BET FN Planning Export Fld Ref" = rim,
-                  tabledata "BET FN Planning Level" = rmi,
-                  tabledata "BET FN Planning Type" = rmi;
+    Permissions = tabledata "BET FN Financial Year" = rim,
+        tabledata "BET FN Planning Export Fld Ref" = rim,
+        tabledata "BET FN Planning Layout Tmplt" = rim,
+        tabledata "BET FN Planning Level" = rmi,
+        tabledata "BET FN Planning Setup" = rim,
+        tabledata "BET FN Planning Type" = rmi;
 
     schema
     {

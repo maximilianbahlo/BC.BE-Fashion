@@ -12,10 +12,10 @@ table 5079423 "BET FN Package Header Archive"
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
-    Permissions = tabledata "BET FN Package Header Archive" = ri,
-                      tabledata "BET FN Package Header" = rd,
-                      tabledata "BET FN Package Line" = rd,
-                      tabledata "BET FN Package Line Archive" = rid;
+    Permissions = tabledata "BET FN Package Header" = d,
+        tabledata "BET FN Package Header Archive" = i,
+        tabledata "BET FN Package Line" = rd,
+        tabledata "BET FN Package Line Archive" = id;
 
     fields
     {

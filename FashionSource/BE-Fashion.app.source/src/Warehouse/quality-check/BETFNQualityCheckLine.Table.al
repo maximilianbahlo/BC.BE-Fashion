@@ -11,9 +11,9 @@ table 5407591 "BET FN Quality Check Line"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Colours Assigned" = r,
-                      tabledata "BET FN Quality Check Header" = r,
-                      tabledata "Item" = r,
-                      tabledata "Item Variant" = r;
+        tabledata "BET FN Quality Check Header" = r,
+        tabledata "Item" = r,
+        tabledata "Item Variant" = r;
 
     fields
     {

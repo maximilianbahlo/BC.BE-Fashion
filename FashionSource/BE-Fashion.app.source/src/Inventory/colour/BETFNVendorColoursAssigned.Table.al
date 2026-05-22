@@ -13,7 +13,7 @@ table 5079217 "BET FN Vendor Colours Assigned"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Colours Assigned" = r,
-                      tabledata "BET FN Vendor Colour" = r;
+        tabledata "BET FN Vendor Colour" = r;
 
     fields
     {

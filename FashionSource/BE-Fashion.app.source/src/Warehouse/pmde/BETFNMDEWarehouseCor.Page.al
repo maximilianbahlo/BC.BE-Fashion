@@ -16,7 +16,7 @@ page 5407716 "BET FN MDE Warehouse Cor"
     ApplicationArea = All;
     Extensible = true;
     Permissions = tabledata "BET FN MDE Process" = rd,
-                      tabledata "Location" = r;
+        tabledata "Location" = r;
 
     layout
     {

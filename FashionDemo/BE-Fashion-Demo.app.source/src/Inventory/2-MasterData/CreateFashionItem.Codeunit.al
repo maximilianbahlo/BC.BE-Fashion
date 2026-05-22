@@ -7,7 +7,7 @@ using BeTerna.Fashion.Demo.Tool;
 codeunit 5594416 "Create Fashion Item"
 {
     Access = Internal;
-    Permissions = tabledata "Item" = rimd;
+    Permissions = tabledata "Item" = rim;
 
     var
         ItemGlobal: Record Item;

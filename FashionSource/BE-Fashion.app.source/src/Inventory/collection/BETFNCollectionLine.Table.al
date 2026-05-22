@@ -13,12 +13,12 @@ table 5138709 "BET FN Collection Line"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Collection Header" = r,
-                      tabledata "BET FN Division" = r,
-                      tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN Main Waregroup" = r,
-                      tabledata "Dimension Value" = r,
-                      tabledata "Item" = ri,
-                      tabledata "Item Category" = r;
+        tabledata "BET FN Division" = r,
+        tabledata "BET FN Fashion Setup" = r,
+        tabledata "BET FN Main Waregroup" = r,
+        tabledata "Dimension Value" = r,
+        tabledata "Item" = ri,
+        tabledata "Item Category" = r;
 
     fields
     {

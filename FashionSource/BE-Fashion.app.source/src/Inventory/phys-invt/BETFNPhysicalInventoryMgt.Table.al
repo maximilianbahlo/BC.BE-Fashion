@@ -14,11 +14,9 @@ table 5407531 "BET FN Physical Inventory Mgt"
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
-    Permissions = tabledata "BET FN Physical Inventory Mgt" = r,
-                      tabledata "Item Journal Batch" = rd,
-                      tabledata "Location" = r,
-                      tabledata "User Setup" = r,
-                      tabledata "Warehouse Employee" = r;
+    Permissions = tabledata "Item Journal Batch" = rd,
+        tabledata "Location" = r,
+        tabledata "User Setup" = r;
 
     fields
     {

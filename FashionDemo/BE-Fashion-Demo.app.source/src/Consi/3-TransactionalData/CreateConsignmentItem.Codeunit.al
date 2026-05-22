@@ -16,15 +16,12 @@ codeunit 5240896 "Create Consignment Item"
 {
     Access = Internal;
     Permissions =
-        tabledata "BET FN Order Type" = rimd,
-        tabledata "BET FN Vendor Consgt Condition" = RI,
+        tabledata "BET FN Order Type" = r,
         tabledata Item = R,
-        tabledata "Item Category" = RM,
-        tabledata "Sales Header" = RIMD,
-        tabledata "Sales Line" = RIMD,
+        tabledata "Sales Header" = im,
         tabledata "Sales Invoice Header" = R,
         tabledata "Sales Invoice Line" = R,
-        tabledata Vendor = RM;
+        tabledata "Sales Line" = i;
 
     var
         ReleaseSalesDocumentGlobal: Codeunit "Release Sales Document";

@@ -5,9 +5,8 @@ codeunit 5407595 "BET FN Comp. Prov. Cancel Mgt."
         tabledata "BET FN Component Providing Hdr" = rm,
         tabledata "BET FN Providing Setup" = r,
         tabledata "BET FN Purchase Component Line" = rm,
-        tabledata "Purchase Header" = r,
         tabledata "Transfer Header" = rim,
-        tabledata "Transfer Line" = rim,
+        tabledata "Transfer Line" = im,
         tabledata "Transfer Shipment Header" = r,
         tabledata "Transfer Shipment Line" = r;
     procedure CancelComponentProviding(PurchaseHeader: Record "Purchase Header")

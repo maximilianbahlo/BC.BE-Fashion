@@ -16,8 +16,7 @@ page 5407690 "BET FN MDE Warehouse Picks"
     UsageCategory = None;
     ApplicationArea = All;
     Extensible = true;
-    Permissions = tabledata "BET FN MDE Process" = r,
-                      tabledata "BET FN Picking Carriage Header" = r;
+    Permissions = tabledata "BET FN Picking Carriage Header" = r;
 
     layout
     {

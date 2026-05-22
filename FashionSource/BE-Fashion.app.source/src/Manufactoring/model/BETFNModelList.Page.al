@@ -16,23 +16,16 @@ page 5138689 "BET FN Model List"
     UsageCategory = Lists;
     Extensible = true;
     Permissions = tabledata "BET FN Admeas Prod Dvlpmt" = r,
-                      tabledata "BET FN Admeasurement Scale" = r,
-                      tabledata "BET FN Calculation Header" = ri,
-                      tabledata "BET FN Colour Position" = r,
-                      tabledata "BET FN Colour Position Matrix" = r,
-                      tabledata "BET FN Fashion Dimensions" = r,
-                      tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN Model Property" = r,
+        tabledata "BET FN Admeasurement Scale" = r,
+        tabledata "BET FN Calculation Header" = ri,
+        tabledata "BET FN Colour Position" = r,
+        tabledata "BET FN Colour Position Matrix" = r,
+        tabledata "BET FN Fashion Setup" = r,
+        tabledata "BET FN Model Property" = r,
 #pragma warning disable AL0432
-                      tabledata "BET FN Process Chain Header" = ri,
-#pragma warning restore AL0432
-#pragma warning disable AL0432
-                      tabledata "BET FN Product Planning" = r,
-#pragma warning restore AL0432
-                      tabledata "Product Delivery Planning" = r,
-                      tabledata "BET FN Size Runs Assigned" = r,
-                      tabledata "Item" = r,
-                      tabledata "Item Variant" = r;
+        tabledata "BET FN Process Chain Header" = ri,
+        tabledata "BET FN Size Runs Assigned" = r,
+        tabledata "Item" = r;
 
     layout
     {

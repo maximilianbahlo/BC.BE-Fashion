@@ -8,8 +8,7 @@ codeunit 5232694 "Default Lot Select Item" implements "I Default Lot Select"
 {
     Access = Public;
     Permissions = tabledata "BET FN Size Runs Assigned" = r,
-                      tabledata "Default Lot Header" = ri,
-    tabledata "Item" = r;
+        tabledata "Default Lot Header" = ri;
 
     /// <summary>
     /// Collects and shows the default lots for the given variant record.

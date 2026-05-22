@@ -17,7 +17,6 @@ page 5594111 "BET FN Restacking"
     ApplicationArea = All;
     UsageCategory = None;
     Extensible = true;
-    Permissions = tabledata "BET FN Restacking Scan Request" = r;
 
     layout
     {

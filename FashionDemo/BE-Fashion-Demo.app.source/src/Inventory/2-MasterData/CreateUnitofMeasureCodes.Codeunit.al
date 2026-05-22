@@ -6,7 +6,7 @@ codeunit 5240926 "Create Unit of Measure Codes"
 {
     Access = Internal;
     Permissions =
-        tabledata "Unit of Measure" = RIMD;
+        tabledata "Unit of Measure" = ri;
 
     var
         UnitOfMeasureGlobal: Record "Unit of Measure";

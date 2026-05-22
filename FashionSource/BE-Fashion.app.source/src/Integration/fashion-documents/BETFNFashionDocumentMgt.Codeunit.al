@@ -8,13 +8,12 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
 {
     Access = Public;
     Permissions = tabledata "BET FN Colours Assigned" = rm,
-                      tabledata "BET FN Fashion Doc Src Tabs" = r,
-                      tabledata "BET FN Fashion Doc Typ Assgd" = r,
-                      tabledata "BET FN Fashion Document" = rmid,
-                      tabledata "BET FN Fashion Setup" = r,
-                      tabledata "Item" = rm,
-                      tabledata "Tenant Media" = r,
-                      tabledata "Tenant Media Set" = r;
+        tabledata "BET FN Fashion Doc Src Tabs" = r,
+        tabledata "BET FN Fashion Doc Typ Assgd" = r,
+        tabledata "BET FN Fashion Document" = rmid,
+        tabledata "Item" = rm,
+        tabledata "Tenant Media" = r,
+        tabledata "Tenant Media Set" = r;
 
     var
         CalledFromItemDelete_G: Boolean;

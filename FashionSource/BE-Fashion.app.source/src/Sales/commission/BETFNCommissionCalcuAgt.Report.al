@@ -12,10 +12,9 @@ report 5079327 "BET FN Commission Calcu Agt"
     PreviewMode = PrintLayout;
     Extensible = true;
     Permissions = tabledata "BET FN Agent" = r,
-                      tabledata "BET FN Commission Calcu Hdr" = r,
-                      tabledata "BET FN Commission Calcu Ln" = r,
-                      tabledata "General Ledger Setup" = r,
-                      tabledata "Item" = r;
+        tabledata "BET FN Commission Calcu Hdr" = r,
+        tabledata "General Ledger Setup" = r,
+        tabledata "Item" = r;
 
     dataset
     {

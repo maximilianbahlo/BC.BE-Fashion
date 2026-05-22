@@ -10,8 +10,7 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
-    Permissions = tabledata "BET FN Admeas Prod Rcdg Ln" = r,
-                      tabledata "BET FN PDM Setup" = r;
+    Permissions = tabledata "BET FN PDM Setup" = r;
 
     fields
     {

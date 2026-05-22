@@ -6,7 +6,7 @@ codeunit 5079453 "BET FN Sales Post Prepmt Funcs"
 {
     Access = Public;
     Permissions = tabledata "BET FN Fashion Setup" = r,
-                      tabledata "Sales Line" = r;
+        tabledata "Sales Line" = r;
 
     /// <summary>
     /// FillFNFieldsInLineBuffer.

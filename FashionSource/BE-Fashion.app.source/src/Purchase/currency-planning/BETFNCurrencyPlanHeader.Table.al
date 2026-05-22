@@ -13,10 +13,10 @@ table 5079380 "BET FN Currency Plan Header"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "Bank Account" = r,
-                      tabledata "BET FN Currency Plan Line" = rd,
-                      tabledata "BET FN CurrPlanPurchWithdr Ent" = rd,
-                      tabledata "BET FN Fashion Setup" = r,
-                      tabledata "Vendor" = r;
+        tabledata "BET FN Currency Plan Line" = rd,
+        tabledata "BET FN CurrPlanPurchWithdr Ent" = rd,
+        tabledata "BET FN Fashion Setup" = r,
+        tabledata "Vendor" = r;
 
     fields
     {

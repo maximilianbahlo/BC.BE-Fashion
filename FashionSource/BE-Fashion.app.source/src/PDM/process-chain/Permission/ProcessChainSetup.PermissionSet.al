@@ -11,12 +11,12 @@ permissionset 5079355 "Process Chain Setup"
     Access = Public;
     Caption = 'Process Chain Setup', MaxLength = 30;
     Permissions =
-                tabledata "Process Chain Task" = RIMD,
-                tabledata "Process Chain Templ Hdr" = RIMD,
-                tabledata "Process Chain Templ Ln" = RIMD,
-                tabledata "Process Chain Hdr" = RIMD,
-                tabledata "Process Chain Ln" = RIMD,
-                tabledata "Process Chain Hdr Tp As" = RIMD,
-                tabledata "Process Chain Cue" = RIMD,
-                tabledata "Process Chain Setup" = RIMD;
+        tabledata "Process Chain Cue" = RIMD,
+        tabledata "Process Chain Hdr" = RIMD,
+        tabledata "Process Chain Hdr Tp As" = RIMD,
+        tabledata "Process Chain Ln" = RIMD,
+        tabledata "Process Chain Setup" = RIMD,
+        tabledata "Process Chain Task" = RIMD,
+        tabledata "Process Chain Templ Hdr" = RIMD,
+        tabledata "Process Chain Templ Ln" = RIMD;
 }

@@ -13,7 +13,7 @@ table 5079454 "BET FN OUT PRICAT Header"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN EDI Setup" = r,
-                      tabledata "BET FN OUT PRICAT Line" = rd;
+        tabledata "BET FN OUT PRICAT Line" = d;
 
     fields
     {

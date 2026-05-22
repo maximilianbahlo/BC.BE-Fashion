@@ -13,7 +13,7 @@ report 5079440 "BET FN Init OUT SLSRPT Entrs"
     UseRequestPage = false;
     Extensible = true;
     Permissions = tabledata "Value Entry" = r,
-                tabledata Vendor = r;
+        tabledata Vendor = r;
 
     dataset
     {

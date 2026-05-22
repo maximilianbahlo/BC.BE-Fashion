@@ -17,7 +17,7 @@ page 5079260 "BET FN Colours Assgd Pic Part"
     ApplicationArea = All;
     Extensible = true;
     Permissions = tabledata "BET FN Fashion Document" = r,
-                      tabledata "User Setup" = r;
+        tabledata "User Setup" = r;
 
     layout
     {

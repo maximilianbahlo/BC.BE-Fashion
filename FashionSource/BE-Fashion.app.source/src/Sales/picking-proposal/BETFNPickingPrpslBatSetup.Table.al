@@ -12,7 +12,7 @@ table 5407839 "BET FN Picking Prpsl Bat Setup"
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
-    Permissions = tabledata "BET FN Picking Prpsl Bat Setup" = rm;
+    Permissions = tabledata "BET FN Picking Prpsl Bat Setup" = m;
 
     fields
     {

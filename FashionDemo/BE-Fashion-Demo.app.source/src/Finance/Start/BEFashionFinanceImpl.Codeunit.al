@@ -7,8 +7,6 @@ using Microsoft.Finance.GeneralLedger.Account;
 codeunit 5240919 "BE-Fashion Finance Impl" implements "Contoso Demo Data Module"
 {
     Access = Internal;
-    Permissions =
-        tabledata "G/L Account" = R;
 
     procedure RunConfigurationPage()
     begin

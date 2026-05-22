@@ -11,9 +11,9 @@ table 5138710 "BET FN Required Components"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Colours Assigned" = r,
-                      tabledata "BET FN Fashion Setup" = r,
-                      tabledata "Item" = r,
-                      tabledata "Item Variant" = r;
+        tabledata "BET FN Fashion Setup" = r,
+        tabledata "Item" = r,
+        tabledata "Item Variant" = r;
 
     fields
     {

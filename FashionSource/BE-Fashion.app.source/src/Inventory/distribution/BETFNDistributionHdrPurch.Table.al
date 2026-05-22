@@ -13,13 +13,12 @@ table 5079311 "BET FN Distribution Hdr Purch"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Colours Assigned" = r,
-                      tabledata "BET FN Distribution Entry" = rd,
-                      tabledata "BET FN Distribution Hdr Purch" = r,
-                      tabledata "BET FN Distribution Line Purch" = rmd,
-                      tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN Size Runs Assigned" = r,
-                      tabledata "Item" = r,
-                      tabledata "Transfer Header" = rd;
+        tabledata "BET FN Distribution Entry" = rd,
+        tabledata "BET FN Distribution Line Purch" = rmd,
+        tabledata "BET FN Fashion Setup" = r,
+        tabledata "BET FN Size Runs Assigned" = r,
+        tabledata "Item" = r,
+        tabledata "Transfer Header" = rd;
 
     fields
     {

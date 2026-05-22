@@ -12,10 +12,10 @@ report 5079376 "BET FN Physical Invt Lt FN"
 
     Caption = 'Phys. Inventory List Fashion';
     Extensible = true;
-    Permissions = tabledata "Item Journal Line" = r,
-                      tabledata "Item Journal Batch" = r,
-                      tabledata "Item Ledger Entry" = r,
-                      tabledata "Item Reference" = r;
+    Permissions = tabledata "Item Journal Batch" = r,
+        tabledata "Item Journal Line" = r,
+        tabledata "Item Ledger Entry" = r,
+        tabledata "Item Reference" = r;
     ObsoleteState = Pending;
     ObsoleteReason = '#47994 Pending removal - not used anymore (will be removed in version 30.5)';
     ObsoleteTag = '27.5';

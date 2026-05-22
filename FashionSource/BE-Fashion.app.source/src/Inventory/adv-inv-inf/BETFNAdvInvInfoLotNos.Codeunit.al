@@ -1,9 +1,9 @@
 ﻿codeunit 5079415 "BET FN Adv Inv Info Lot Nos"
 {
     Access = Public;
-    Permissions = tabledata "BET FN Fashion Setup" = r,
-                      tabledata "Item" = r,
-                      tabledata "BET FN Advanced Inventory Info" = rim;
+    Permissions = tabledata "BET FN Advanced Inventory Info" = rim,
+        tabledata "BET FN Fashion Setup" = r,
+        tabledata "Item" = r;
 
     procedure ShowLotNos2(var BETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info"; var NextEntryNo: Integer; SizeFilterString: Text)
     var

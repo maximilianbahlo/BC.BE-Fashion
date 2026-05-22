@@ -7,14 +7,14 @@ using Microsoft.Inventory.Item;
 codeunit 5399151 "Create Lot Assigned"
 {
     Access = Internal;
-    Permissions = tabledata "Default Lot Header" = r,
-                  tabledata "Default Lot Detail Line" = r,
-                  tabledata "BET FN Colours Assigned" = rimd,
-                  tabledata "BET FN Fashion Setup" = rm,
-                  tabledata "BET FN Lot Header" = rimd,
-                  tabledata "BET FN Lot Detail Line" = rimd,
-                  tabledata "Item Variant" = r,
-                  tabledata "BET FN Size Runs Assigned" = r;
+    Permissions = tabledata "BET FN Colours Assigned" = r,
+        tabledata "BET FN Fashion Setup" = rm,
+        tabledata "BET FN Lot Detail Line" = rd,
+        tabledata "BET FN Lot Header" = rimd,
+        tabledata "BET FN Size Runs Assigned" = r,
+        tabledata "Default Lot Detail Line" = r,
+        tabledata "Default Lot Header" = r,
+        tabledata "Item Variant" = r;
 
     var
         ItemModule: Codeunit "Create Fashion Item";

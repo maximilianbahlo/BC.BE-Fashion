@@ -9,7 +9,7 @@ codeunit 5240951 "Create Ship To Adresses"
 {
     Access = Internal;
     Permissions =
-                    tabledata "Ship-to Address" = rimd;
+        tabledata "Ship-to Address" = ri;
 
     var
         ShipToAddressGlobal: Record "Ship-to Address";

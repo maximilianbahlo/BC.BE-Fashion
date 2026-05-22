@@ -11,12 +11,11 @@ report 5407616 "BET FN Chief Executive Info"
     Caption = 'Chief Executive Info';
     Extensible = true;
     Permissions = tabledata "BET FN OLAP Setup" = r,
-                      tabledata "BET FN Param Chief Exectv Info" = rmi,
-                      tabledata "BET FN Rslts Chief Exectv Info" = r,
-                      tabledata "Date" = r,
-                      tabledata "Item" = r,
-                      tabledata "Item Category" = r,
-                      tabledata "Vendor" = r;
+        tabledata "BET FN Param Chief Exectv Info" = rmi,
+        tabledata "Date" = r,
+        tabledata "Item" = r,
+        tabledata "Item Category" = r,
+        tabledata "Vendor" = r;
 
     dataset
     {

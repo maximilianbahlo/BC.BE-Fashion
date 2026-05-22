@@ -6,14 +6,14 @@ codeunit 5407731 "BET FN Component Providing Mgt"
 {
     Access = Public;
     Permissions = tabledata "BET FN Component Prov Dtl Ln" = rmi,
-                      tabledata "BET FN Component Providing Ln" = rmi,
-                      tabledata "BET FN Purchase Component Line" = rmdi,
-                      tabledata "BET FN Component Providing Hdr" = r,
-                      tabledata "Item" = r,
-                      tabledata "Purchase Header" = r,
-                      tabledata "Purchase Line" = r,
-                      tabledata "Item Variant" = r,
-                      tabledata "Transfer Line" = r;
+        tabledata "BET FN Component Providing Hdr" = r,
+        tabledata "BET FN Component Providing Ln" = rmi,
+        tabledata "BET FN Purchase Component Line" = rim,
+        tabledata "Item" = r,
+        tabledata "Item Variant" = r,
+        tabledata "Purchase Header" = r,
+        tabledata "Purchase Line" = r,
+        tabledata "Transfer Line" = r;
 
     var
         TEMPPurchaseComponentLine_GTT: Record "BET FN Purchase Component Line" temporary;

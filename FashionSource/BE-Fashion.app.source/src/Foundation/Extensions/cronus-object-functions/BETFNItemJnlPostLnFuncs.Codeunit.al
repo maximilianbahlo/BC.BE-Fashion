@@ -6,15 +6,13 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
 {
     Access = Public;
     Permissions = tabledata "BET FN Fashion Setup" = r,
-                              tabledata "BET FN Sales Bonus" = r,
-                              tabledata "BET FN Sales Bonus Entry" = rmid,
-                              tabledata "Item" = r,
-                              tabledata "Item Tracking Code" = r,
-                              tabledata "Item Variant" = r,
-                              tabledata "Location" = r,
-                              tabledata "Lot No. Information" = ri,
-                              tabledata "Serial No. Information" = ri,
-                              tabledata "VAT Posting Setup" = r;
+        tabledata "BET FN Sales Bonus" = r,
+        tabledata "BET FN Sales Bonus Entry" = i,
+        tabledata "Item" = r,
+        tabledata "Item Tracking Code" = r,
+        tabledata "Item Variant" = r,
+        tabledata "Location" = r,
+        tabledata "VAT Posting Setup" = r;
 
     var
         SalesBonus_LT: Record "BET FN Sales Bonus";

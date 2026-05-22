@@ -7,7 +7,7 @@ codeunit 5240884 "Inventory Setup Steps"
 {
     Access = Internal;
     Permissions =
-        tabledata "Item Tracking Code" = RIMD;
+        tabledata "Item Tracking Code" = ri;
 
     var
         NoSeriesLbl: Codeunit "No Series Labels";

@@ -20,8 +20,8 @@ page 5079212 "BET FN Lot Line Subpage"
     ApplicationArea = All;
     Extensible = true;
     Permissions = tabledata "BET FN Lot Line" = rd,
-                      tabledata "BET FN Size Runs Total" = r,
-                      tabledata "Item Variant" = r;
+        tabledata "BET FN Size Runs Total" = r,
+        tabledata "Item Variant" = r;
 
     layout
     {

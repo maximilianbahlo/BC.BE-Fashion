@@ -11,18 +11,18 @@ table 5407691 "BET FN Receipt Difference Buf"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN Receipt Difference" = rm,
-                      tabledata "BET FN Receipt Difference Buf" = rimd,
-                      tabledata "General Posting Setup" = r,
-                      tabledata "Item" = r,
-                      tabledata "Item Variant" = r,
-                      tabledata "Posted Whse. Receipt Header" = ri,
-                      tabledata "Posted Whse. Receipt Line" = r,
-                      tabledata "Purch. Inv. Header" = ri,
-                      tabledata "Purch. Inv. Line" = r,
-                      tabledata "Purchase Header" = rmi,
-                      tabledata "Purchase Line" = rmi,
-                      tabledata "Vendor" = r;
+        tabledata "BET FN Receipt Difference" = rm,
+        tabledata "BET FN Receipt Difference Buf" = rimd,
+        tabledata "General Posting Setup" = r,
+        tabledata "Item" = r,
+        tabledata "Item Variant" = r,
+        tabledata "Posted Whse. Receipt Header" = r,
+        tabledata "Posted Whse. Receipt Line" = r,
+        tabledata "Purch. Inv. Header" = r,
+        tabledata "Purch. Inv. Line" = r,
+        tabledata "Purchase Header" = im,
+        tabledata "Purchase Line" = im,
+        tabledata "Vendor" = r;
 
     fields
     {

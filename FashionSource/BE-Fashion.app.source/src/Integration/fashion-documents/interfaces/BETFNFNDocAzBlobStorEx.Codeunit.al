@@ -7,7 +7,7 @@ codeunit 5079312 "BET FN FN Doc Az Blob Stor. Ex" implements "BET FN Fashion Doc
 {
     Access = Public;
     Permissions = tabledata "BET FN Fashion Doc Typ Assgd" = r,
-                  tabledata "BET FN Fashion Document" = rm;
+        tabledata "BET FN Fashion Document" = m;
 
     var
         BlobStorageBaseUrlLbl: Label 'https://%1.blob.core.windows.net', Comment = '%1 = Storage Account Name', Locked = true;

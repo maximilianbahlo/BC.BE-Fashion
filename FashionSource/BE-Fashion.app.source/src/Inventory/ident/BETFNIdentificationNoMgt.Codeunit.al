@@ -6,16 +6,14 @@ codeunit 5079473 "BET FN Identification No Mgt"
 {
     Access = Public;
     Permissions = tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN Identification Card" = rmi,
-                      tabledata "Item" = r,
-                      tabledata "Item Journal Line" = r,
-                      tabledata "Item Tracking Code" = r,
-                      tabledata "Item Variant" = r,
-                      tabledata "Purchase Line" = r,
-                      tabledata "Reservation Entry" = rmid,
-                      tabledata "Sales Line" = r,
-                      tabledata "Transfer Line" = r,
-                      tabledata "Warehouse Receipt Line" = r;
+        tabledata "BET FN Identification Card" = rmi,
+        tabledata "Item" = r,
+        tabledata "Item Journal Line" = r,
+        tabledata "Item Tracking Code" = r,
+        tabledata "Item Variant" = r,
+        tabledata "Purchase Line" = r,
+        tabledata "Reservation Entry" = rmid,
+        tabledata "Warehouse Receipt Line" = r;
 
     var
         BETFNHelpersGeneral: Codeunit "BET FN Helpers General";

@@ -5,7 +5,6 @@
 /// </summary>
 codeunit 5079265 "BET FN EDI Unknown Storage" implements "BET FN EDI Storage"
 {
-    Permissions = tabledata "BET FN EDI Setup" = r;
     Access = Public;
 
     trigger OnRun()

@@ -10,7 +10,7 @@ report 5079211 "BET FN In-house Collection"
     WordLayout = 'layout/InHouseCollection.docx';
     Extensible = true;
     Permissions = tabledata "BET FN Fashion Setup" = r,
-                      tabledata "Posted Whse. Shipment Header" = r;
+        tabledata "Posted Whse. Shipment Header" = r;
 
     dataset
     {

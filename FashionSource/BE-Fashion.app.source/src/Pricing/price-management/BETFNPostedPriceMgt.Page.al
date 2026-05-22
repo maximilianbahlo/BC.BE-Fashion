@@ -15,7 +15,6 @@ page 5232622 "BET FN Posted Price Mgt"
     UsageCategory = None;
     ApplicationArea = All;
     Extensible = true;
-    Permissions = tabledata "BET FN Fashion Setup" = r;
 
     layout
     {

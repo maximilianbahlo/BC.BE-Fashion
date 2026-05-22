@@ -12,7 +12,7 @@ table 5079388 "BET FN Sales Zone"
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
-    Permissions = tabledata "BET FN Sales Area" = rd;
+    Permissions = tabledata "BET FN Sales Area" = d;
 
     fields
     {

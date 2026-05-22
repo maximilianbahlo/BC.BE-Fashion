@@ -4,12 +4,10 @@
 codeunit 5079358 "BET FN Consgt Adjmt Mgt"
 {
     Permissions = tabledata "BET FN Fashion Setup" = r,
-                      tabledata "Inventory Setup" = r,
-                      tabledata "Item Journal Line" = r,
-                      tabledata "Item Ledger Entry" = r,
-                      tabledata "Location" = r,
-                      tabledata "Purchase Line" = rd,
-                      tabledata "Transfer Line" = r;
+        tabledata "Inventory Setup" = r,
+        tabledata "Location" = r,
+        tabledata "Transfer Line" = r;
+
     Access = Public;
 
     procedure CheckNegativeInventoryForTransferShipment(var TransferHeader: Record "Transfer Header")

@@ -14,7 +14,7 @@ table 5079352 "BET FN Stock Depr Item Cat"
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
-    Permissions = tabledata "BET FN Stock Depr Item Cat Prd" = rd;
+    Permissions = tabledata "BET FN Stock Depr Item Cat Prd" = d;
 
     fields
     {

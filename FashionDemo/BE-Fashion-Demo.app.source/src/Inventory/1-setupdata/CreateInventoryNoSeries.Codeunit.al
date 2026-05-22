@@ -10,13 +10,10 @@ codeunit 5240920 "Create Inventory No Series"
 {
     Access = Internal;
     Permissions =
-        tabledata "BET FN Item Request Setup" = rimd,
         tabledata "Inventory Setup" = RM,
-
         tabledata "VAT Business Posting Group" = RI,
-        tabledata "VAT Product Posting Group" = RI,
         tabledata "VAT Posting Setup" = RI,
-        tabledata "No. Series" = rimd;
+        tabledata "VAT Product Posting Group" = RI;
 
     var
         NoSeries: Record "No. Series";

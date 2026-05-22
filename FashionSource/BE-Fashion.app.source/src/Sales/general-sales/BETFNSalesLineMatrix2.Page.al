@@ -14,15 +14,11 @@ page 5079313 "BET FN Sales Line Matrix 2"
     UsageCategory = None;
     ApplicationArea = All;
     Extensible = true;
-    Permissions = tabledata "BET FN Availability Matrix Ln" = rid,
-                      tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN Matrix Buffer" = rd,
-                      tabledata "BET FN Order Type" = r,
-                      tabledata "Customer" = r,
-                      tabledata "Integer" = r,
-                      tabledata "Item" = r,
-                      tabledata "Sales Header" = r,
-                      tabledata "Sales Line" = r;
+    Permissions = tabledata "BET FN Matrix Buffer" = rd,
+        tabledata "BET FN Order Type" = r,
+        tabledata "Customer" = r,
+        tabledata "Item" = r,
+        tabledata "Sales Header" = r;
 
     layout
     {

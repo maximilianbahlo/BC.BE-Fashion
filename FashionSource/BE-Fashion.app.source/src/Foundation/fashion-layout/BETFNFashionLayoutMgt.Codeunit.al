@@ -6,14 +6,14 @@ codeunit 5407727 "BET FN Fashion Layout Mgt"
 {
     Access = Public;
     Permissions = tabledata "BET FN Document Footer Setup" = rm,
-                      tabledata "BET FN Fashion Setup" = r,
-                      tabledata "Customer" = r,
-                      tabledata "General Ledger Setup" = r,
-                      tabledata "Item" = r,
-                      tabledata "Tenant Media" = r,
-                      tabledata "Vendor" = r,
-                      tabledata "Salesperson/Purchaser" = r,
-                      tabledata "Company Information" = r;
+        tabledata "BET FN Fashion Setup" = r,
+        tabledata "Company Information" = r,
+        tabledata "Customer" = r,
+        tabledata "General Ledger Setup" = r,
+        tabledata "Item" = r,
+        tabledata "Salesperson/Purchaser" = r,
+        tabledata "Tenant Media" = r,
+        tabledata "Vendor" = r;
 
     var
         PurchaserTxt: Label 'Purchaser', MaxLength = 50;

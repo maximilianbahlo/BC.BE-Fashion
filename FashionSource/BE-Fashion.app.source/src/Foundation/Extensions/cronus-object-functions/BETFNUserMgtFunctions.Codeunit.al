@@ -6,8 +6,8 @@ codeunit 5079416 "BET FN User Mgt Functions"
 {
     Access = Public;
     Permissions = tabledata "BET FN Fashion Setup" = r,
-                      tabledata "Company Information" = r,
-                      tabledata "User Setup" = r;
+        tabledata "Company Information" = r,
+        tabledata "User Setup" = r;
 
     var
         CompanyInformation_GT: Record "Company Information";

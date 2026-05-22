@@ -10,7 +10,7 @@ table 5407712 "BET FN EDI Export Line"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN EDI Export Entry" = rm,
-                      tabledata "BET FN EDI Export Header" = r;
+        tabledata "BET FN EDI Export Header" = r;
 
     fields
     {

@@ -15,8 +15,7 @@ page 5079493 "BET FN IN DESADV"
     ApplicationArea = All;
     Extensible = true;
     Permissions = tabledata "BET FN EDI Setup" = r,
-                      tabledata "BET FN IN DESADV Header" = r,
-                      tabledata "Warehouse Receipt Header" = r;
+        tabledata "BET FN IN DESADV Header" = r;
 
     layout
     {

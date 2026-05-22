@@ -2,8 +2,8 @@
 {
     Access = Public;
     Permissions = tabledata "BET FN Shipping Station" = rm,
-                      tabledata "BET FN Shpg Stations Rel Rpt" = r,
-                      tabledata "Printer Selection" = rid;
+        tabledata "BET FN Shpg Stations Rel Rpt" = r,
+        tabledata "Printer Selection" = rid;
 
     ///<summary>
     /// Checks if Shipping Station feature is enabled.

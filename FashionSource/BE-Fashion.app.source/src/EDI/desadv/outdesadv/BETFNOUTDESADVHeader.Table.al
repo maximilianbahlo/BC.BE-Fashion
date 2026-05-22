@@ -13,7 +13,7 @@ table 5079485 "BET FN OUT DESADV Header"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN EDI Setup" = r,
-                      tabledata "BET FN OUT DESADV Line" = rd;
+        tabledata "BET FN OUT DESADV Line" = d;
 
     fields
     {

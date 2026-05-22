@@ -6,19 +6,18 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
 {
     Access = Public;
     Permissions = tabledata "BET FN Component Prov Dtl Ln" = r,
-                      tabledata "BET FN Component Providing Hdr" = r,
-                      tabledata "BET FN Providing Setup" = r,
-                      tabledata "BET FN Purchase Component Line" = rmid,
-                      tabledata "BOM Component" = r,
-                      tabledata "Item" = r,
-                      tabledata "Item Journal Line" = r,
-                      tabledata "Production BOM Header" = r,
-                      tabledata "Production BOM Line" = r,
-                      tabledata "Purch. Rcpt. Line" = r,
-                      tabledata "Purchase Line" = rm,
-                      tabledata "Purchase Header" = rm,
-                      tabledata "BET FN Order Type" = r,
-                      tabledata "Vendor" = r;
+        tabledata "BET FN Component Providing Hdr" = r,
+        tabledata "BET FN Order Type" = r,
+        tabledata "BET FN Providing Setup" = r,
+        tabledata "BET FN Purchase Component Line" = rmid,
+        tabledata "BOM Component" = r,
+        tabledata "Item" = r,
+        tabledata "Production BOM Header" = r,
+        tabledata "Production BOM Line" = r,
+        tabledata "Purch. Rcpt. Line" = r,
+        tabledata "Purchase Header" = rm,
+        tabledata "Purchase Line" = rm,
+        tabledata "Vendor" = r;
 
     /// <summary>
     /// CreateOrUpdateProductionCompLine2.

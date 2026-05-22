@@ -4,7 +4,6 @@
 codeunit 5079336 "BET FN Consgt. Inv. Mgt. Def"
 {
     Access = Public;
-    Permissions = tabledata "BET FN Fashion Setup" = r;
 
     /// <summary>
     /// FindPurchRcptLinesFromEDIExportEntry.

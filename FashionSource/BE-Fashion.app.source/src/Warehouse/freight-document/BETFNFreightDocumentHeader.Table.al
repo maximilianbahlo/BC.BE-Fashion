@@ -12,12 +12,9 @@ table 5079332 "BET FN Freight Document Header"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN Freight Document Header" = r,
-                      tabledata "BET FN Freight Document Line" = rd,
-                      tabledata "Company Information" = r,
-                      tabledata "Customer" = r,
-                      tabledata "Date" = r,
-                      tabledata "Post Code" = r;
+        tabledata "BET FN Freight Document Line" = rd,
+        tabledata "Company Information" = r,
+        tabledata "Customer" = r;
 
     fields
     {

@@ -5,10 +5,10 @@
 codeunit 5138673 "BET FN IC Inbx Outbx Mgt Funcs"
 {
     Access = Public;
-    Permissions = tabledata "BET FN IC Inbox Item Chrg" = ri,
-                      tabledata "BET FN IC Outbx Item Chrg" = rm,
-                      tabledata "BET FN Intercompany Setup" = r,
-                      tabledata "IC Partner" = r;
+    Permissions = tabledata "BET FN IC Inbox Item Chrg" = i,
+        tabledata "BET FN IC Outbx Item Chrg" = rm,
+        tabledata "BET FN Intercompany Setup" = r,
+        tabledata "IC Partner" = r;
 
     /// <summary>
     /// DisableCreateOutboxSalesInvTrans.

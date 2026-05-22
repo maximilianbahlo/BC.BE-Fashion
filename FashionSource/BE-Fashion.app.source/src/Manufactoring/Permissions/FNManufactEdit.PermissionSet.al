@@ -8,6 +8,6 @@ permissionset 5079264 "FN Manufact - Edit"
     IncludedPermissionSets = "FN Manufact - View";
     Permissions =
         tabledata "BET FN Prod BOM Colour Mtx" = RIMD,
-        tabledata "BET FN Prod BOM Size Mtx" = RIMD,
-        tabledata "BET FN Prod BOM Consump" = RIMD;
+        tabledata "BET FN Prod BOM Consump" = RIMD,
+        tabledata "BET FN Prod BOM Size Mtx" = RIMD;
 }

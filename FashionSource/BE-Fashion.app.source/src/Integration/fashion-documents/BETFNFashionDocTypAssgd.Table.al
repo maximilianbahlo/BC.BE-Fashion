@@ -12,7 +12,7 @@ table 5232723 "BET FN Fashion Doc Typ Assgd"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Attachment Type" = r,
-                      tabledata "BET FN Fashion Doc Src Tabs" = r;
+        tabledata "BET FN Fashion Doc Src Tabs" = r;
 
     fields
     {

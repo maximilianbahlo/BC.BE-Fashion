@@ -16,10 +16,7 @@ page 5079318 "BET FN Bundle List"
                             "BET FN Item Type" = const(Bundle));
     UsageCategory = Lists;
     Extensible = true;
-    Permissions = tabledata "BET FN Fashion Dimensions" = r,
-                      tabledata "BET FN Fashion Setup" = r,
-                      tabledata "Product Delivery Planning" = r,
-                      tabledata "Item" = r;
+    Permissions = tabledata "Item" = r;
 
     layout
     {

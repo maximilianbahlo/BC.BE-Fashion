@@ -17,14 +17,13 @@ codeunit 5594425 "Create Fashion Location"
         tabledata "BET FN Fashion Setup" = RM,
         tabledata "BET FN Location Assigned" = RI,
         tabledata "BET FN Location Group" = RI,
-        tabledata Bin = RIMD,
-        tabledata "Bin Type" = RIMD,
-        tabledata Location = RIMD,
-        tabledata "Put-away Template Header" = RIMD,
-        tabledata "Put-away Template Line" = RIMD,
-        tabledata "Transfer Route" = RIMD,
-        tabledata "Warehouse Class" = RIMD,
-        tabledata Zone = RIMD;
+        tabledata Bin = rim,
+        tabledata "Bin Type" = ri,
+        tabledata Location = rim,
+        tabledata "Put-away Template Header" = ri,
+        tabledata "Put-away Template Line" = ri,
+        tabledata "Transfer Route" = id,
+        tabledata Zone = ri;
 
     var
         // Record variables

@@ -11,10 +11,7 @@ codeunit 5232657 "Avail Doc Assemb Item" implements "I Availability Document Cal
     Access = Internal;
     Permissions =
         tabledata "Assembly Header" = r,
-        tabledata "Availability Document Assigned" = rim,
-        tabledata "Availability Entry" = r,
-        tabledata Location = r,
-        tabledata "Sales Line" = r;
+        tabledata "Availability Document Assigned" = rim;
 
     var
         i: Integer;

@@ -5,8 +5,7 @@
 query 5407695 "BET FN Exists Open Alloc Src"
 {
     Access = Public;
-    Permissions = tabledata "BET FN Pickg Prpsl Presel Dtl" = r,
-                      tabledata "BET FN Picking Proposal Header" = r;
+    Permissions = tabledata "BET FN Pickg Prpsl Presel Dtl" = r;
 
     elements
     {

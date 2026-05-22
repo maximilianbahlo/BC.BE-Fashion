@@ -2,7 +2,6 @@
 {
     TableNo = "Phys. Invt. Order Header";
     Access = Public;
-    Permissions = tabledata "Phys. Invt. Order Header" = r;
 
     trigger OnRun()
     var

@@ -12,12 +12,11 @@ table 5079283 "BET FN Item Request Header"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Item Request Line" = rmd,
-                      tabledata "BET FN Item Request Setup" = r,
-                      tabledata "BET FN Trans Order Rejection" = rd,
-                      tabledata "Contact" = r,
-                      tabledata "Post Code" = r,
-                      tabledata "Transfer Line" = r,
-                      tabledata "Warehouse Employee" = r;
+        tabledata "BET FN Item Request Setup" = r,
+        tabledata "BET FN Trans Order Rejection" = rd,
+        tabledata "Contact" = r,
+        tabledata "Transfer Line" = r,
+        tabledata "Warehouse Employee" = r;
 
     fields
     {

@@ -15,7 +15,7 @@ page 5407735 "BET FN Advc Imp Info Buffer"
     UsageCategory = Lists;
     Extensible = true;
     Permissions = tabledata "BET FN Advice Header" = r,
-                      tabledata "Purchase Header" = r;
+        tabledata "Purchase Header" = r;
 
     layout
     {

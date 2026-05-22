@@ -16,9 +16,8 @@ page 5232625 "BET FN Price Mgt Matrix"
     ApplicationArea = All;
     Extensible = true;
     Permissions = tabledata "BET FN Price Mgt Detail Line" = r,
-                      tabledata "BET FN Price Mgt Header" = r,
-                      tabledata "BET FN Price Mgt Line" = r,
-                      tabledata "BET FN Sizes Assigned" = r;
+        tabledata "BET FN Price Mgt Header" = r,
+        tabledata "BET FN Sizes Assigned" = r;
 
     layout
     {

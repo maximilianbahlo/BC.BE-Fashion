@@ -11,8 +11,7 @@ codeunit 5407551 "Process Chain Purchase" implements "I Process Chain"
     Permissions =
         tabledata "Process Chain Hdr" = ri,
         tabledata "Purchase Header" = r,
-        tabledata "Purchase Line" = r,
-        tabledata "Process Chain Setup" = r;
+        tabledata "Purchase Line" = r;
 
     procedure CreateProcessChain(SourceRecord: Variant; Confirm: Boolean; OnlyIfNotExists: Boolean; OpenPage: Boolean)
     var

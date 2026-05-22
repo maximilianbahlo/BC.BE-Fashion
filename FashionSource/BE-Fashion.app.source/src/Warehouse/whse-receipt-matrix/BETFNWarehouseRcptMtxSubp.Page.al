@@ -16,7 +16,7 @@ page 5079281 "BET FN Warehouse Rcpt Mtx Subp"
     ApplicationArea = All;
     Extensible = true;
     Permissions = tabledata "BET FN Warehouse Rcpt Ln Mtx" = rm,
-                      tabledata "Field" = r;
+        tabledata "Field" = r;
 
     layout
     {

@@ -9,7 +9,7 @@ page 5407508 "BET FN Scanpage Create Package"
     ApplicationArea = All;
     Extensible = true;
     Permissions = tabledata "BET FN Package Header" = r,
-                      tabledata "Warehouse Shipment Header" = r;
+        tabledata "Warehouse Shipment Header" = r;
 
     layout
     {

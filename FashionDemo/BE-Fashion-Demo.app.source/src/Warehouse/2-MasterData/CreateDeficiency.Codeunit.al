@@ -6,9 +6,9 @@ codeunit 5240958 "Create Deficiency"
 {
     Access = Internal;
     Permissions =
-                    tabledata "BET FN Deficiency Task" = rimd,
-                    tabledata "BET FN Deficiency Tmplt Header" = rimd,
-                    tabledata "BET FN Deficiency Tmplt Line" = rimd;
+        tabledata "BET FN Deficiency Task" = ri,
+        tabledata "BET FN Deficiency Tmplt Header" = ri,
+        tabledata "BET FN Deficiency Tmplt Line" = ri;
 
     var
         BETFNDeficiencyTaskGlobal: Record "BET FN Deficiency Task";

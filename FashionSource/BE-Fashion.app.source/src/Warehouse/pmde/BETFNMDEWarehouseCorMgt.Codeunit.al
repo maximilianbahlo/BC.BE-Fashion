@@ -5,21 +5,19 @@
 codeunit 5407679 "BET FN MDE Warehouse Cor Mgt"
 {
     Access = Public;
-    Permissions = tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN BE Warehouse Setup" = r,
-                      tabledata "BET FN Logistic Correction Hdr" = r,
-                      tabledata "BET FN Logistic Correction Ln" = rm,
-                      tabledata "BET FN MDE Process" = rmid,
-                      tabledata "Bin" = r,
-                      tabledata "Item" = r,
-                      tabledata "Item Reference" = r,
-                      tabledata "Item Tracking Code" = r,
-                      tabledata "Item Variant" = r,
-                      tabledata "Location" = r,
-                      tabledata "Reason Code" = r,
-                      tabledata "Warehouse Journal Batch" = r,
-                      tabledata "Warehouse Journal Template" = r,
-                      tabledata "Warehouse Employee" = r;
+    Permissions = tabledata "BET FN BE Warehouse Setup" = r,
+        tabledata "BET FN Fashion Setup" = r,
+        tabledata "BET FN Logistic Correction Ln" = rm,
+        tabledata "BET FN MDE Process" = rmid,
+        tabledata "Bin" = r,
+        tabledata "Item" = r,
+        tabledata "Item Reference" = r,
+        tabledata "Item Tracking Code" = r,
+        tabledata "Item Variant" = r,
+        tabledata "Location" = r,
+        tabledata "Warehouse Employee" = r,
+        tabledata "Warehouse Journal Batch" = r,
+        tabledata "Warehouse Journal Template" = r;
 
     /// <summary>
     /// InitMDEWarehouseCorrection.

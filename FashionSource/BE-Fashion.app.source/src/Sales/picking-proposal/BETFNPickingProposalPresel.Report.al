@@ -10,8 +10,7 @@ report 5232714 "BET FN Picking Proposal Presel"
     Caption = 'Picking Proposal Pres. Filter';
     ProcessingOnly = true;
     Extensible = true;
-    Permissions = tabledata "BET FN Picking Proposal Header" = r,
-                    tabledata "BET FN Picking Prpsl Pres Fltr" = r;
+    Permissions = tabledata "BET FN Picking Prpsl Pres Fltr" = r;
 
     dataset
     {

@@ -14,22 +14,21 @@ page 5407510 "BET FN Scanpage Return Scng"
     PageType = Card;
     Extensible = true;
     Permissions = tabledata "BET FN BE Warehouse Setup" = r,
-                      tabledata "BET FN Colour" = r,
-                      tabledata "BET FN Identification Card" = r,
-                      tabledata "BET FN Package Header" = rmd,
-                      tabledata "BET FN Package Line" = r,
-                      tabledata "BET FN Shipping Unit" = r,
-                      tabledata "BET FN Sizes Total" = r,
-                      tabledata "Customer" = r,
-                      tabledata "Item" = r,
-                      tabledata "Item Reference" = r,
-                      tabledata "Item Variant" = r,
-                      tabledata "Purchase Line" = r,
-                      tabledata "Sales Line" = r,
-                      tabledata "Transfer Line" = r,
-                      tabledata "User Setup" = r,
-                      tabledata "Warehouse Shipment Header" = r,
-                      tabledata "Warehouse Shipment Line" = r;
+        tabledata "BET FN Colour" = r,
+        tabledata "BET FN Identification Card" = r,
+        tabledata "BET FN Package Header" = rmd,
+        tabledata "BET FN Package Line" = r,
+        tabledata "BET FN Shipping Unit" = r,
+        tabledata "BET FN Sizes Total" = r,
+        tabledata "Customer" = r,
+        tabledata "Item" = r,
+        tabledata "Item Reference" = r,
+        tabledata "Item Variant" = r,
+        tabledata "Sales Line" = r,
+        tabledata "Transfer Line" = r,
+        tabledata "User Setup" = r,
+        tabledata "Warehouse Shipment Header" = r,
+        tabledata "Warehouse Shipment Line" = r;
 
     layout
     {

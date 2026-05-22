@@ -12,8 +12,8 @@ table 5079395 "BET FN Keep In Stock Qties"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Keep In Stock Qties" = rm,
-                      tabledata "Item" = r,
-                      tabledata "Item Variant" = r;
+        tabledata "Item" = r,
+        tabledata "Item Variant" = r;
 
     fields
     {

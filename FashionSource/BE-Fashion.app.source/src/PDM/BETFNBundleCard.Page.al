@@ -12,16 +12,10 @@ page 5079217 "BET FN Bundle Card"
     RefreshOnActivate = true;
     SourceTable = Item;
     Extensible = true;
-    Permissions = tabledata "BET FN Division" = r,
-                      tabledata "BET FN Fashion Setup" = r,
-                      tabledata "Product Delivery Planning" = r,
-                      tabledata "BET FN Season" = r,
-                      tabledata "Dimension Value" = r,
-                      tabledata "Item" = r,
-                      tabledata "Item Category" = r,
-                      tabledata "Planning Parameters" = r,
-                      tabledata "Price List Line" = r,
-                      tabledata "Vendor" = r;
+    Permissions = tabledata "BET FN Fashion Setup" = r,
+        tabledata "Item" = r,
+        tabledata "Item Category" = r,
+        tabledata "Price List Line" = r;
 
     layout
     {

@@ -8,9 +8,9 @@ codeunit 5399159 "Create Pick Prop Sales Orders"
 {
     Access = Internal;
     Permissions =
-        tabledata "Sales Header" = rimd,
-        tabledata "Sales Line" = rimd,
-        tabledata "BET FN Order Type" = r;
+        tabledata "BET FN Order Type" = r,
+        tabledata "Sales Header" = r,
+        tabledata "Sales Line" = ri;
 
     var
         LibraryUtility: Codeunit "Library - Utility";

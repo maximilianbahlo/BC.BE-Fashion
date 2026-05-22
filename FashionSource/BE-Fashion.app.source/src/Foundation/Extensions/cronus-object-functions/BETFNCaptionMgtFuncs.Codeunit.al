@@ -6,11 +6,10 @@ codeunit 5079429 "BET FN Caption Mgt Funcs"
 {
     Access = Public;
     Permissions = tabledata "BET FN Fashion Dimensions" = r,
-                      tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN Planning Document Level" = r,
-                      tabledata "BET FN Sizes Assigned" = r,
-                      tabledata "General Ledger Setup" = r,
-                      tabledata Dimension = r;
+        tabledata "BET FN Fashion Setup" = r,
+        tabledata "BET FN Sizes Assigned" = r,
+        tabledata Dimension = r,
+        tabledata "General Ledger Setup" = r;
 
     var
         BETFNSizeCaptionLbl: Label 'BETFNSize,', Locked = true;

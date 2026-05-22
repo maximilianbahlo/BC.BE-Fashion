@@ -13,7 +13,7 @@ table 5079416 "BET FN Package Line"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Package Header" = r,
-                      tabledata "BET FN Package Line" = r;
+        tabledata "BET FN Package Line" = r;
 
     fields
     {

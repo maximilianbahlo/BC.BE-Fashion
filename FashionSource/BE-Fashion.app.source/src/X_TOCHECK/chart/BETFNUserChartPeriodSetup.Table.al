@@ -10,7 +10,6 @@ table 5407512 "BET FN User Chart Period Setup"
     DataClassification = CustomerContent;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
-    Permissions = tabledata "Business Chart Buffer" = r;
 
     fields
     {

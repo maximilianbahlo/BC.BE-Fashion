@@ -13,9 +13,8 @@ table 5407598 "BET FN Quality Check Cmt Ln"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Quality Check Cmt Ln" = rid,
-                      tabledata "BET FN Quality Check Header" = r,
-                      tabledata "Comment Line" = rid,
-                      tabledata "Sales Comment Line" = r;
+        tabledata "BET FN Quality Check Header" = r,
+        tabledata "Sales Comment Line" = r;
 
     fields
     {

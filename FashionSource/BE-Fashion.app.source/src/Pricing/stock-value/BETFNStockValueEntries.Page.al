@@ -15,8 +15,7 @@ page 5232589 "BET FN Stock Value Entries"
     SourceTable = "BET FN Stock Value Entry";
     Extensible = true;
     Permissions = tabledata "Item" = r,
-                      tabledata "Location" = r,
-                      tabledata "Object Translation" = r;
+        tabledata "Location" = r;
 
     layout
     {

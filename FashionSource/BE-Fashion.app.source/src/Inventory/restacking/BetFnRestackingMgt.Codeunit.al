@@ -5,26 +5,22 @@ codeunit 5594111 "BET FN Restacking Mgt."
 {
     Access = Public;
     Permissions = tabledata "BET FN Colours Assigned" = r,
-                      tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN First Receipt Date" = r,
-                      tabledata "BET FN Keep In Stock Qties" = r,
-                      tabledata "BET FN Location Group" = r,
-                      tabledata "BET FN Restacking Col. To-Loc." = rmid,
-                      tabledata "BET FN Restacking From-Loc." = rid,
-                      tabledata "BET FN Restacking Header" = rm,
-                      tabledata "BET FN Restacking Inbound" = rmid,
-                      tabledata "BET FN Restacking Item Colour" = rid,
-                      tabledata "BET FN Restacking Outbound" = rmid,
-                      tabledata "BET FN Restacking Scan Request" = rmid,
-                      tabledata "BET FN Restacking To-Loc." = rid,
-                      tabledata "Item" = r,
-                      tabledata "Item Variant" = r,
-                      tabledata "Location" = r,
-                      tabledata "Purchase Line" = r,
-                      tabledata "Sales Line" = r,
-                      tabledata "Transfer Header" = r,
-                      tabledata "Transfer Line" = ri,
-                      tabledata "Value Entry" = r;
+        tabledata "BET FN Fashion Setup" = r,
+        tabledata "BET FN First Receipt Date" = r,
+        tabledata "BET FN Keep In Stock Qties" = r,
+        tabledata "BET FN Restacking Col. To-Loc." = rmid,
+        tabledata "BET FN Restacking From-Loc." = rid,
+        tabledata "BET FN Restacking Header" = rm,
+        tabledata "BET FN Restacking Inbound" = rmid,
+        tabledata "BET FN Restacking Item Colour" = rid,
+        tabledata "BET FN Restacking Outbound" = rmid,
+        tabledata "BET FN Restacking Scan Request" = rmid,
+        tabledata "BET FN Restacking To-Loc." = rid,
+        tabledata "Item" = r,
+        tabledata "Item Variant" = r,
+        tabledata "Location" = r,
+        tabledata "Transfer Line" = ri,
+        tabledata "Value Entry" = r;
 
     var
         ChangeNotAllowed_Err: Label 'You can not change %1 %2 because %3 is present.', Comment = '%1 = RestackingInboundQuantity_PT.TableCaption; %2 = RestackingInboundQuantity_PT.GetPosition; %3 = RestackingScanRequest_LT.TableCaption';

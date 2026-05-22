@@ -11,10 +11,10 @@ table 5232718 "BET FN Picking Proposal Presel"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Customer Block Reason" = r,
-                      tabledata "BET FN Pickg Prpsl Presel Dtl" = rd,
-                      tabledata "BET FN Picking Proposal Line" = rm,
-                      tabledata "BET FN Picking Proposal Presel" = rm,
-                      tabledata "Sales Header" = rm;
+        tabledata "BET FN Pickg Prpsl Presel Dtl" = d,
+        tabledata "BET FN Picking Proposal Line" = m,
+        tabledata "BET FN Picking Proposal Presel" = rm,
+        tabledata "Sales Header" = rm;
 
     fields
     {

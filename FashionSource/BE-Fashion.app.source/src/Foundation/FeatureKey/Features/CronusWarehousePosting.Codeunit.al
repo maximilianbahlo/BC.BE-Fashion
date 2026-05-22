@@ -4,7 +4,7 @@ using BeTerna.Core.FeatureKey;
 codeunit 5407571 "Cronus Warehouse Posting" implements "I Register Feature Key"
 {
     Access = Internal;
-    Permissions = tabledata "Feature Key" = rimd;
+    Permissions = tabledata "Feature Key" = i;
 
     procedure RegisterFeatureKey(): Record "Feature Key"
     var

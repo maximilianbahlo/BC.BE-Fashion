@@ -5,14 +5,11 @@
 codeunit 5232655 "BET FN Key Data Calculate Mgt"
 {
     Access = Public;
-    Permissions = tabledata "BET FN Location Group" = r,
-                      tabledata "General Ledger Setup" = r,
-                      tabledata "Item" = r,
-                      tabledata "Item Journal Line" = r,
-                      tabledata "Item Ledger Entry" = r,
-                      tabledata "Item Variant" = r,
-                      tabledata "Location" = r,
-                      tabledata "Value Entry" = r;
+    Permissions = tabledata "General Ledger Setup" = r,
+        tabledata "Item" = r,
+        tabledata "Item Ledger Entry" = r,
+        tabledata "Item Variant" = r,
+        tabledata "Location" = r;
 
     /// <summary>
     /// GetAverageUnitCostReturnOrders.

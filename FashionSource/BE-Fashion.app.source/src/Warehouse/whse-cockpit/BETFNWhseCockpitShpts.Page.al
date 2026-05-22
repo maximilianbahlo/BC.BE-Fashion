@@ -7,11 +7,9 @@
     ApplicationArea = All;
     Extensible = true;
     Permissions = tabledata "Location" = r,
-                      tabledata "Registered Whse. Activity Line" = r,
-                      tabledata "Warehouse Activity Line" = r,
-                      tabledata "Warehouse Employee" = r,
-                      tabledata "Warehouse Shipment Header" = rm,
-                      tabledata "Warehouse Shipment Line" = r;
+        tabledata "Warehouse Activity Line" = r,
+        tabledata "Warehouse Shipment Header" = rm,
+        tabledata "Warehouse Shipment Line" = r;
 
     layout
     {

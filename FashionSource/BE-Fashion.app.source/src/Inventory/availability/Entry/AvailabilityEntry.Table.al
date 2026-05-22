@@ -1,8 +1,8 @@
 namespace BeTerna.Fashion.Inventory.Availability.Entry;
 
+using BeTerna.Fashion.Manufactoring.ProductPlanning;
 using Microsoft.Inventory.Item;
 using Microsoft.Inventory.Location;
-using BeTerna.Fashion.Manufactoring.ProductPlanning;
 
 /// <summary>
 /// [availability]

@@ -19,7 +19,7 @@ page 5079420 "BET FN Fashion Items By Vendor"
     SourceTableView = sorting("Vendor Item No.", "Vendor No.")
                       order(ascending);
     Permissions = tabledata "BET FN Fashion Dimensions" = r,
-                      tabledata "BET FN Fashion Setup" = r;
+        tabledata "BET FN Fashion Setup" = r;
     ObsoleteState = Pending;
     ObsoleteReason = '#48692 Pending - no longer needed';
     ObsoleteTag = '28.0';

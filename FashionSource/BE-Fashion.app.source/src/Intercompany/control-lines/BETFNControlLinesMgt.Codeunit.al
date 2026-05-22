@@ -11,7 +11,6 @@ codeunit 5079273 "BET FN ControlLines Mgt"
 {
     Access = Internal;
     Permissions =
-        tabledata "BET FN Control Line" = R,
         tabledata "BET FN EDI Export Handler" = R,
         tabledata "BET FN IN DESADV Header" = R,
         tabledata "BET FN IN INVOIC Header" = R,

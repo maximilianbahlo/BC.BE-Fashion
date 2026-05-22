@@ -12,7 +12,7 @@ table 5138640 "BET FN Planning Export Fld Ref"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Planning Setup" = r,
-                      tabledata "Field" = r;
+        tabledata "Field" = r;
 
     fields
     {

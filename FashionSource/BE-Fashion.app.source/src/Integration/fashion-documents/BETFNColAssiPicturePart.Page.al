@@ -16,9 +16,9 @@ page 5407554 "BET FN Col Assi Picture Part"
     ApplicationArea = All;
     Extensible = true;
     Permissions = tabledata "BET FN Colours Assigned" = r,
-                      tabledata "BET FN Fashion Document" = r,
-                      tabledata "Item" = r,
-                      tabledata "User Setup" = r;
+        tabledata "BET FN Fashion Document" = r,
+        tabledata "Item" = r,
+        tabledata "User Setup" = r;
 
     layout
     {

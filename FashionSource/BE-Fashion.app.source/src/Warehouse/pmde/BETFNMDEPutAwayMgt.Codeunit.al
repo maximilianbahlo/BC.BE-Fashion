@@ -6,9 +6,8 @@
 codeunit 5407668 "BET FN MDE Put Away Mgt"
 {
     Access = Public;
-    Permissions = tabledata "Warehouse Employee" = r,
-                  tabledata Location = r,
-                  tabledata "Warehouse Activity Header" = r;
+    Permissions = tabledata Location = r,
+        tabledata "Warehouse Activity Header" = r;
 
     var
         BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";

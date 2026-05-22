@@ -15,7 +15,6 @@ page 5079496 "BET FN OUT DESADV"
     UsageCategory = None;
     ApplicationArea = All;
     Extensible = true;
-    Permissions = tabledata "BET FN EDI Setup" = r;
 
     layout
     {

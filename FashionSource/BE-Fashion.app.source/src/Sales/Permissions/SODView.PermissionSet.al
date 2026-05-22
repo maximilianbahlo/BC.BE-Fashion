@@ -6,7 +6,7 @@ permissionset 5079454 "SOD - View"
     Access = Public;
     Caption = 'FN Sales Order Dist., View', MaxLength = 30;
     Permissions =
-        tabledata "BET FN Fashion Setup" = R,
         tabledata "BET FN Distribution Hdr Sale" = R,
-        tabledata "BET FN Distribution Line Sale" = R;
+        tabledata "BET FN Distribution Line Sale" = R,
+        tabledata "BET FN Fashion Setup" = R;
 }

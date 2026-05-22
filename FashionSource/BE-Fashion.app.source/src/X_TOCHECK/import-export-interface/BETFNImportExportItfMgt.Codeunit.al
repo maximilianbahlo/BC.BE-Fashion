@@ -6,7 +6,7 @@ codeunit 5407539 "BET FN Import Export Itf Mgt"
 {
     Access = Public;
     Permissions = tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN Import Export Path" = r;
+        tabledata "BET FN Import Export Path" = r;
 
     procedure GetPathFromInterfaceCode(Code_P: Code[10]): Text
     var

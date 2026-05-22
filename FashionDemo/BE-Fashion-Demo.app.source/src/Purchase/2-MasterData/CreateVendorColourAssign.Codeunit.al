@@ -6,7 +6,7 @@ codeunit 5240893 "Create Vendor Colour Assign"
 {
     Access = Internal;
     Permissions =
-        tabledata "BET FN Vendor Colours Assigned" = RIMD;
+        tabledata "BET FN Vendor Colours Assigned" = ri;
 
     var
         BETFNVendorColoursAssignedGlobal: Record "BET FN Vendor Colours Assigned";

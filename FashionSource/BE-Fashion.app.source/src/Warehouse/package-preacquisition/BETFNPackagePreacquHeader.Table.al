@@ -8,16 +8,16 @@
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Package Pre. Int. P." = rd,
-                      tabledata "BET FN Package Pre. Purch. O." = rd,
-                      tabledata "BET FN Package Pre. Setup" = r,
-                      tabledata "BET FN Package Pre. Variant" = rd,
-                      tabledata "BET FN Package Preacqu. Line" = rd,
-                      tabledata "BET FN Package Preacqu. Lot" = rd,
-                      tabledata "BET FN Package Preacqu. Unit" = rd,
-                      tabledata "BET FN Shipping Unit" = r,
-                      tabledata "Item" = r,
-                      tabledata "User Setup" = r,
-                      tabledata "Vendor" = r;
+        tabledata "BET FN Package Pre. Purch. O." = rd,
+        tabledata "BET FN Package Pre. Setup" = r,
+        tabledata "BET FN Package Pre. Variant" = rd,
+        tabledata "BET FN Package Preacqu. Line" = rd,
+        tabledata "BET FN Package Preacqu. Lot" = rd,
+        tabledata "BET FN Package Preacqu. Unit" = rd,
+        tabledata "BET FN Shipping Unit" = r,
+        tabledata "Item" = r,
+        tabledata "User Setup" = r,
+        tabledata "Vendor" = r;
 
     fields
     {

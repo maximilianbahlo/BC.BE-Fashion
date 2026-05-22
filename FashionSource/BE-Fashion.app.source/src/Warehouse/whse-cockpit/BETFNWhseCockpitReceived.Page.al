@@ -7,9 +7,9 @@
     ApplicationArea = All;
     Extensible = true;
     Permissions = tabledata "BET FN Advice Header" = r,
-                      tabledata "BET FN Receipt Book" = r,
-                      tabledata "Purchase Header" = r,
-                      tabledata "Sales Header" = r;
+        tabledata "BET FN Receipt Book" = r,
+        tabledata "Purchase Header" = r,
+        tabledata "Sales Header" = r;
 
     layout
     {

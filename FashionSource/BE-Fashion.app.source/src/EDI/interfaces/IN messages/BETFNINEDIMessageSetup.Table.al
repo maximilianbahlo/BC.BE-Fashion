@@ -8,7 +8,7 @@
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN EDI Setup" = r,
-                      tabledata "BET FN IN EDI Message Setup" = rmi;
+        tabledata "BET FN IN EDI Message Setup" = rmi;
 
     fields
     {

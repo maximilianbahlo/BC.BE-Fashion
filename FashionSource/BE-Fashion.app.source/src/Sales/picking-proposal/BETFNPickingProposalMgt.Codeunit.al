@@ -5,28 +5,24 @@
 codeunit 5232714 "BET FN Picking Proposal Mgt"
 {
     Access = Public;
-    Permissions = tabledata "BET FN Pickg Prpsl Item Presel" = rid,
-                      tabledata "BET FN Pickg Prpsl Presel Dtl" = rmid,
-                      tabledata "BET FN Picking Prop Qty Buf" = rid,
-                      tabledata "BET FN Picking Proposal Agg" = rmid,
-                      tabledata "BET FN Picking Proposal Header" = rmid,
-                      tabledata "BET FN Picking Proposal Line" = rmid,
-                      tabledata "BET FN Picking Proposal Presel" = rmid,
-                      tabledata "BET FN Picking Prpsl Pres Fltr" = r,
-                      tabledata "BET FN Zone Group" = r,
-                      tabledata "Customer" = r,
-                      tabledata "Item" = r,
-                      tabledata "Location" = r,
-                      tabledata "Posted Whse. Receipt Header" = r,
-                      tabledata "Posted Whse. Receipt Line" = r,
-                      tabledata "Sales Header" = ri,
-                      tabledata "Sales Line" = ri,
-                      tabledata "Shipping Agent" = r,
-                      tabledata "Value Entry" = r,
-                      tabledata "Warehouse Entry" = r,
-                      tabledata "Warehouse Shipment Header" = rim,
-                      tabledata "Warehouse Shipment Line" = rm,
-                      tabledata "BET FN Customer Block Reason" = r;
+    Permissions = tabledata "BET FN Customer Block Reason" = r,
+        tabledata "BET FN Pickg Prpsl Item Presel" = rid,
+        tabledata "BET FN Pickg Prpsl Presel Dtl" = rmid,
+        tabledata "BET FN Picking Prop Qty Buf" = ri,
+        tabledata "BET FN Picking Proposal Agg" = rmid,
+        tabledata "BET FN Picking Proposal Header" = rmid,
+        tabledata "BET FN Picking Proposal Line" = rmid,
+        tabledata "BET FN Picking Proposal Presel" = rmid,
+        tabledata "Customer" = r,
+        tabledata "Item" = r,
+        tabledata "Location" = r,
+        tabledata "Posted Whse. Receipt Header" = r,
+        tabledata "Posted Whse. Receipt Line" = r,
+        tabledata "Sales Header" = r,
+        tabledata "Sales Line" = r,
+        tabledata "Shipping Agent" = r,
+        tabledata "Warehouse Shipment Header" = rim,
+        tabledata "Warehouse Shipment Line" = rm;
 
     var
         SkipAskConfirm_G: Boolean;

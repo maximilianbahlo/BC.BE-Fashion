@@ -11,9 +11,9 @@ report 5138632 "BET FN Planning Document Cmpsn"
     Caption = 'Planning Document Comparison';
     Extensible = true;
     Permissions = tabledata "BET FN Planning Doc Lvl Buf" = r,
-                      tabledata "BET FN Planning Document" = r,
-                      tabledata "BET FN Planning Document Level" = r,
-                      tabledata "BET FN Planning View" = r;
+        tabledata "BET FN Planning Document" = r,
+        tabledata "BET FN Planning Document Level" = r,
+        tabledata "BET FN Planning View" = r;
 
     dataset
     {

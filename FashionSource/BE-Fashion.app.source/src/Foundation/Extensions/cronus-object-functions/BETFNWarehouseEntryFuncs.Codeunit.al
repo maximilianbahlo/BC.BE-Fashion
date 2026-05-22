@@ -6,9 +6,7 @@ codeunit 5138667 "BET FN Warehouse Entry Funcs"
 {
     Access = Public;
     Permissions = tabledata "Item" = r,
-                              tabledata "Warehouse Entry" = rm,
-                              tabledata "Zone" = r,
-                              tabledata Bin = rm;
+        tabledata "Zone" = r;
 
 
     /// <summary>

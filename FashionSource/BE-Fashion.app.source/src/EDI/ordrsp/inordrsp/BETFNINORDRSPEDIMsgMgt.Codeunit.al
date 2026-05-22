@@ -1,7 +1,6 @@
 ﻿codeunit 5079341 "BET FN IN ORDRSP EDI Msg. Mgt." implements "BET FN IN EDI Message"
 {
     Access = Public;
-    Permissions = tabledata "BET FN IN ORDRSP Header" = r;
 
     procedure Import(FileName: Text; HideDialog: Boolean)
     var

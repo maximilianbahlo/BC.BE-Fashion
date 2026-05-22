@@ -5,14 +5,8 @@
 codeunit 5079243 "BET FN Price Calculation" implements "Price Calculation"
 {
     Access = Public;
-    Permissions = tabledata "Price Asset" = r,
-                      tabledata "Price Calculation Setup" = rmid,
-                      tabledata "Price List Line" = rd,
-                      tabledata "Price Source" = r,
-                      tabledata "Purchase Discount Access" = r,
-                      tabledata "Purchase Price Access" = r,
-                      tabledata "Sales Discount Access" = r,
-                      tabledata "Sales Price Access" = r;
+    Permissions = tabledata "Price Calculation Setup" = md,
+        tabledata "Price List Line" = r;
 
     trigger OnRun()
     var

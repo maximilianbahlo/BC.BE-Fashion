@@ -13,10 +13,10 @@ table 5079251 "BET FN Price Mgt Header"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN Price Mgt Detail Line" = rm,
-                      tabledata "BET FN Price Mgt Line" = rmd,
-                      tabledata "BET FN Price Notif. Entry" = rd,
-                      tabledata "Item" = r;
+        tabledata "BET FN Price Mgt Detail Line" = rm,
+        tabledata "BET FN Price Mgt Line" = rmd,
+        tabledata "BET FN Price Notif. Entry" = d,
+        tabledata "Item" = r;
 
     fields
     {

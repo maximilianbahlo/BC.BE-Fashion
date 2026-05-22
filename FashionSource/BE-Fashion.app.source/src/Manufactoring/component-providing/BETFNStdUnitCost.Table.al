@@ -12,7 +12,7 @@ table 5079428 "BET FN Std Unit Cost"
     AllowInCustomizations = AsReadOnly;
     Access = Public;
     Permissions = tabledata "BET FN Std Unit Cost" = r,
-                      tabledata "Item Variant" = r;
+        tabledata "Item Variant" = r;
 
     fields
     {

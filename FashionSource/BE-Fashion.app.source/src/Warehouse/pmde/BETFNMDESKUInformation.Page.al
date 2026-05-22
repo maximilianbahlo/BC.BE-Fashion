@@ -10,9 +10,7 @@ page 5407720 "BET FN MDE SKU Information"
     ApplicationArea = All;
     Extensible = true;
     Permissions = tabledata "Item" = r,
-                      tabledata "Item Variant" = r,
-                      tabledata "Location" = r,
-                      tabledata "Warehouse Employee" = r;
+        tabledata "Location" = r;
 
     layout
     {

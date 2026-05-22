@@ -6,7 +6,7 @@ codeunit 5079397 "BET FN Resource Functions"
 {
     Access = Public;
     Permissions = tabledata "General Ledger Setup" = r,
-                    tabledata "VAT Posting Setup" = r;
+          tabledata "VAT Posting Setup" = r;
 
     procedure CalculateUnitPriceGross_FN(var Resource: Record "Resource")
     var

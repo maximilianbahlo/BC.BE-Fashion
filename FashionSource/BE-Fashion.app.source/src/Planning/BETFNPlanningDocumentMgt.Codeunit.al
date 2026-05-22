@@ -7,20 +7,20 @@ codeunit 5138633 "BET FN Planning Document Mgt"
 {
     Access = Public;
     Permissions = tabledata "BET FN Planning Doc Lvl Buf" = rmid,
-                      tabledata "BET FN Planning Document" = rmi,
-                      tabledata "BET FN Planning Document D Ref" = rmid,
-                      tabledata "BET FN Planning Document Level" = rmid,
-                      tabledata "BET FN Planning Entry (DWH)" = rd,
-                      tabledata "BET FN Planning Layout Tmplt" = r,
-                      tabledata "BET FN Planning Level" = r,
-                      tabledata "BET FN Planning Setup" = r,
-                      tabledata "BET FN Planning Statistic" = r,
-                      tabledata "BET FN Planning Type" = r,
-                      tabledata "BET FN Planning Value Cube" = rid,
-                      tabledata "BET FN Planning View" = rmid,
-                      tabledata "BET FN Reference Value Cube" = rid,
-                      tabledata "Date" = r,
-                      tabledata "Location" = r;
+        tabledata "BET FN Planning Document" = rmi,
+        tabledata "BET FN Planning Document D Ref" = rmid,
+        tabledata "BET FN Planning Document Level" = rmid,
+        tabledata "BET FN Planning Entry (DWH)" = d,
+        tabledata "BET FN Planning Layout Tmplt" = r,
+        tabledata "BET FN Planning Level" = r,
+        tabledata "BET FN Planning Setup" = r,
+        tabledata "BET FN Planning Statistic" = r,
+        tabledata "BET FN Planning Type" = r,
+        tabledata "BET FN Planning Value Cube" = rid,
+        tabledata "BET FN Planning View" = rmid,
+        tabledata "BET FN Reference Value Cube" = rid,
+        tabledata "Date" = r,
+        tabledata "Location" = r;
 
     /// <summary>
     /// CreateRefDateTab.

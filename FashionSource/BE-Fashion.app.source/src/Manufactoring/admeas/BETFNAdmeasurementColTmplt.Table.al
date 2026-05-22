@@ -11,7 +11,7 @@ table 5138695 "BET FN Admeasurement Col Tmplt"
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
-    Permissions = tabledata "BET FN Admeas Col Tmplt Ln" = rd;
+    Permissions = tabledata "BET FN Admeas Col Tmplt Ln" = d;
 
     fields
     {

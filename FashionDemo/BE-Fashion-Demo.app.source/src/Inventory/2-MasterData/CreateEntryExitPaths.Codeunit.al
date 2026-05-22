@@ -8,16 +8,7 @@ codeunit 5240922 "Create Entry/Exit Paths"
 {
 
     Access = Internal;
-    Permissions = tabledata "BET FN Sizes Total" = rimd,
-                  tabledata "BET FN Size Run Group" = rimd,
-                  tabledata "BET FN Size Runs Total" = rimd,
-                  tabledata "BET FN Sizes Assigned" = rimd,
-                  tabledata "BET FN Country Size Tranln" = rimd,
-                  tabledata "Country/Region" = rimd,
-                  tabledata "BET FN Size Runs Assigned" = rimd,
-                  tabledata "BET FN Item Category Size Run" = rimd,
-                  tabledata Item = rimd,
-                  tabledata "Entry/Exit Point" = rimd;
+    Permissions = tabledata "Entry/Exit Point" = ri;
 
     var
         EntryExitPointGlobal: Record "Entry/Exit Point";

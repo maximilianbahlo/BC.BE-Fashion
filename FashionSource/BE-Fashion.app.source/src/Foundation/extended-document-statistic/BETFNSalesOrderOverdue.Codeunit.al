@@ -1,8 +1,6 @@
 codeunit 5079220 "BET FN Sales Order Overdue"
 {
     Access = Public;
-    Permissions = tabledata "Sales Header" = r,
-                  tabledata "Sales Line" = r;
 
     internal procedure GetCountOpenHeadersBeforeToday(): Integer
     var

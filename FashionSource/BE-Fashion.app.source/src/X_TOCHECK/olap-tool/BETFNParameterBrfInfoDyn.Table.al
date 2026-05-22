@@ -9,8 +9,6 @@ table 5407616 "BET FN Parameter Brf Info Dyn"
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
-    Permissions =
-        tabledata "BET FN OLAP Setup" = R;
     fields
     {
         field(1; "Request ID"; Integer)

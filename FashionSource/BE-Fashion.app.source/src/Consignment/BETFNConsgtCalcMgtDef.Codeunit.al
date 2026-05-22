@@ -4,7 +4,6 @@
 codeunit 5079328 "BET FN Consgt Calc Mgt Def"
 {
     Access = Public;
-    Permissions = tabledata "BET FN Fashion Setup" = r;
 
     /// <summary>
     /// CalcVendorConsignmentCondition.

@@ -8,8 +8,7 @@ query 5138635 "BET FN Plan. Dim. Assign."
     ReadState = ReadUncommitted;
     DataAccessIntent = ReadOnly;
     Access = Public;
-    Permissions = tabledata "Item Ledger Entry" = r,
-                      tabledata Item = r;
+    Permissions = tabledata "Item Ledger Entry" = r;
 
     elements
     {

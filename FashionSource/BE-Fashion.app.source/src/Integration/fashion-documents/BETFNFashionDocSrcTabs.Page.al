@@ -10,7 +10,6 @@ page 5232722 "BET FN Fashion Doc Src Tabs"
     SourceTable = "BET FN Fashion Doc Src Tabs";
     UsageCategory = None;
     Extensible = true;
-    Permissions = tabledata "BET FN Fashion Doc Typ Assgd" = r;
 
     layout
     {

@@ -6,9 +6,8 @@
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
-    Permissions = tabledata "BET FN Loc Attr Filter Buffer" = r,
-                      tabledata "BET FN Loc Attr Value" = r,
-                      tabledata "BET FN Location Attribute" = r;
+    Permissions = tabledata "BET FN Loc Attr Value" = r,
+        tabledata "BET FN Location Attribute" = r;
 
     fields
     {

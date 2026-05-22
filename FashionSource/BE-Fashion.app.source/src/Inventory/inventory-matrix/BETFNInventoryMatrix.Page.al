@@ -12,22 +12,12 @@ page 5079316 "BET FN Inventory Matrix"
     SourceTable = "BET FN Inventory Matrix";
     UsageCategory = ReportsAndAnalysis;
     Extensible = true;
-    Permissions = tabledata "BET FN Brand" = r,
-                      tabledata "BET FN Colour" = r,
-                      tabledata "BET FN Colours Assigned" = r,
-                      tabledata "BET FN Division" = r,
-                      tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN Inventory Matrix" = r,
-                      tabledata "BET FN Main Waregroup" = r,
-                      tabledata "BET FN Season" = r,
-                      tabledata "BET FN Size Runs Assigned" = r,
-                      tabledata "BET FN Size Runs Total" = r,
-                      tabledata "Company" = r,
-                      tabledata "Date" = r,
-                      tabledata "Item" = r,
-                      tabledata "Item Category" = r,
-                      tabledata "Item Variant" = r,
-                      tabledata "Location" = r;
+    Permissions = tabledata "BET FN Colour" = r,
+        tabledata "BET FN Inventory Matrix" = r,
+        tabledata "BET FN Size Runs Total" = r,
+        tabledata "Item" = r,
+        tabledata "Item Variant" = r,
+        tabledata "Location" = r;
 
     layout
     {

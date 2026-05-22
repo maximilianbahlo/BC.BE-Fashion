@@ -6,15 +6,13 @@ codeunit 5594070 "BET FN Value Added Serv. Mgt."
 {
     Access = Public;
     Permissions = tabledata "BET FN Value Added Serv. Ass." = rid,
-                      tabledata "BET FN Value Added Serv. Group" = r,
-                      tabledata "BET FN Value Added Serv.GrLine" = r,
-                      tabledata "Customer" = r,
-                      tabledata "Item" = r,
-                      tabledata "Purchase Header" = r,
-                      tabledata "Purchase Line" = r,
-                      tabledata "Sales Header" = r,
-                      tabledata "Sales Line" = r,
-                      tabledata "Vendor" = r;
+        tabledata "BET FN Value Added Serv. Group" = r,
+        tabledata "BET FN Value Added Serv.GrLine" = r,
+        tabledata "Customer" = r,
+        tabledata "Item" = r,
+        tabledata "Purchase Header" = r,
+        tabledata "Sales Header" = r,
+        tabledata "Vendor" = r;
 
     procedure CustomerOnAfterValidateValueAddedServiceGroup(var Customer_PT: Record Customer; var xCustomer_PT: Record Customer; CurrFieldNo_P: Integer)
     var

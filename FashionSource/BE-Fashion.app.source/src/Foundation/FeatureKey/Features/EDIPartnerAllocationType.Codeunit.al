@@ -5,16 +5,16 @@ using System.Environment;
 codeunit 5407570 "EDI Partner Allocation Type" implements "I Register Feature Key", "I Feature Key Data Upgrade"
 {
     Access = Internal;
-    Permissions = tabledata "Feature Key" = rimd,
-                  tabledata "Company" = r,
 #pragma warning disable AL0432
-                  tabledata "BET FN EDI Ptnr ItemHrchy Conv" = r,
+    Permissions = tabledata "BET FN EDI Ptnr ItemHrchy Conv" = r,
 #pragma warning restore AL0432
-                  tabledata "BET FN EDI Ptnr ItemHrchyConv" = rid,
+        tabledata "BET FN EDI Ptnr ItemHrchyConv" = id,
 #pragma warning disable AL0432
-                  tabledata "BET FN EDI Ptnr Prod Gr Conv" = r,
+        tabledata "BET FN EDI Ptnr Prod Gr Conv" = r,
 #pragma warning restore AL0432
-                  tabledata "BET FN EDI Ptnr ProdGrConv" = rid;
+        tabledata "BET FN EDI Ptnr ProdGrConv" = id,
+        tabledata "Company" = r,
+        tabledata "Feature Key" = i;
 
 
     procedure RegisterFeatureKey(): Record "Feature Key"

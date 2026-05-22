@@ -6,14 +6,14 @@ codeunit 5079299 "BET FN Generic Matrix Mgt"
 {
     Access = Public;
     Permissions = tabledata "BET FN Colours Assigned" = r,
-                      tabledata "BET FN Generic Matrix" = rimd,
-                      tabledata "BET FN Intercompany Setup" = r,
-                      tabledata "BET FN Location Group" = r,
-                      tabledata "BET FN Size Runs Assigned" = r,
-                      tabledata "BET FN Sizes Assigned" = r,
-                      tabledata "Item" = r,
-                      tabledata "Item Variant" = r,
-                      tabledata "Location" = r;
+        tabledata "BET FN Generic Matrix" = rimd,
+        tabledata "BET FN Intercompany Setup" = r,
+        tabledata "BET FN Location Group" = r,
+        tabledata "BET FN Size Runs Assigned" = r,
+        tabledata "BET FN Sizes Assigned" = r,
+        tabledata "Item" = r,
+        tabledata "Item Variant" = r,
+        tabledata "Location" = r;
 
     var
         BETFNIntercompanySetup: Record "BET FN Intercompany Setup";

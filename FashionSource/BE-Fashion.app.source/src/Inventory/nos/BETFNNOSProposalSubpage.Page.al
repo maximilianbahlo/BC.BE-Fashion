@@ -14,7 +14,7 @@ page 5079375 "BET FN NOS Proposal Subpage"
     ApplicationArea = All;
     Extensible = true;
     Permissions = tabledata "BET FN NOS Proposal Line" = r,
-                      tabledata "Item Variant" = r;
+        tabledata "Item Variant" = r;
 
     layout
     {

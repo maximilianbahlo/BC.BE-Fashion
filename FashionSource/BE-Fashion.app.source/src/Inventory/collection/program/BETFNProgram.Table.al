@@ -13,7 +13,7 @@ table 5079228 "BET FN Program"
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
-    Permissions = tabledata "BET FN Programs Assigned" = rd;
+    Permissions = tabledata "BET FN Programs Assigned" = d;
 
     fields
     {

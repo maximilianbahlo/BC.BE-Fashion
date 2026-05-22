@@ -11,14 +11,14 @@ codeunit 5079210 "BET FN Lot Mgt"
 {
     Access = Public;
     Permissions = tabledata "BET FN Colours Assigned" = r,
-                      tabledata "BET FN Lot Detail Line" = rmid,
-                      tabledata "BET FN Lot Header" = rim,
-                      tabledata "BET FN Lot Line" = rmid,
-                      tabledata "BET FN Size Runs Assigned" = r,
-                      tabledata "BET FN Sizes Assigned" = r,
-                      tabledata "Item Variant" = r,
-                      tabledata "Purchase Line" = rd,
-                      tabledata "Sales Line" = rd;
+        tabledata "BET FN Lot Detail Line" = rmid,
+        tabledata "BET FN Lot Header" = rim,
+        tabledata "BET FN Lot Line" = rmid,
+        tabledata "BET FN Size Runs Assigned" = r,
+        tabledata "BET FN Sizes Assigned" = r,
+        tabledata "Item Variant" = r,
+        tabledata "Purchase Line" = rd,
+        tabledata "Sales Line" = rd;
 
     procedure DisbandLotLine(var LotLine_PT: Record "BET FN Lot Line"; var LotSizeLine_PT: Record "BET FN Lot Line"; FieldNo_P: Integer)
     var

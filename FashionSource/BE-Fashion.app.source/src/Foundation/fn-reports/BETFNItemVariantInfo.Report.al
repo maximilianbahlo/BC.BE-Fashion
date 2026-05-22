@@ -11,8 +11,7 @@ report 5079362 "BET FN Item Variant Info"
     Caption = 'Item Overview';
     Extensible = true;
     Permissions = tabledata "Company Information" = r,
-                    tabledata Item = r,
-                    tabledata "Item Variant" = r;
+          tabledata Item = r;
 
     dataset
     {

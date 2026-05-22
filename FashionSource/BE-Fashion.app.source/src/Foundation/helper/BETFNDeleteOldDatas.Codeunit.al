@@ -6,12 +6,11 @@ codeunit 5407528 "BET FN Delete Old Datas"
 {
     Access = Public;
     Permissions = tabledata "BET FN EDI Event Journal" = rd,
-                      tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN Label Print Job Header" = rd,
-                      tabledata "BET FN Picking Proposal Header" = rd,
-                      tabledata "Job Queue Entry" = r,
-                      tabledata "Job Queue Log Entry" = rd,
-                      tabledata "Session Event" = rd;
+        tabledata "BET FN Fashion Setup" = r,
+        tabledata "BET FN Label Print Job Header" = rd,
+        tabledata "BET FN Picking Proposal Header" = rd,
+        tabledata "Job Queue Entry" = r,
+        tabledata "Job Queue Log Entry" = rd;
 
     trigger OnRun()
     begin

@@ -6,9 +6,9 @@ codeunit 5138707 "BET FN Requisition Line Funcs"
 {
     Access = Public;
     Permissions = tabledata "BET FN Colours Assigned" = r,
-                      tabledata "BET FN Size Runs Assigned" = r,
-                      tabledata "Item Reference" = r,
-                      tabledata "Item Variant" = r;
+        tabledata "BET FN Size Runs Assigned" = r,
+        tabledata "Item Reference" = r,
+        tabledata "Item Variant" = r;
 
     /// <summary>
     /// GetVariant_FN.

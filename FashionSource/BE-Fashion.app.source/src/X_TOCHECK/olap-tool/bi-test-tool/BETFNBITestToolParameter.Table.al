@@ -14,7 +14,7 @@ table 5407643 "BET FN BI Test Tool Parameter"
     AllowInCustomizations = AsReadOnly;
     Permissions =
         tabledata "BET FN BI Test Tool Parameter" = R,
-        tabledata "BET FN BI Test Tool Results" = RD;
+        tabledata "BET FN BI Test Tool Results" = d;
     fields
     {
         field(1; "Request ID"; Integer)

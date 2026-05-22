@@ -12,8 +12,7 @@ page 5079252 "BET FN Price Mgt"
     UsageCategory = None;
     ApplicationArea = All;
     Extensible = true;
-    Permissions = tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN Price Mgt Header" = r;
+    Permissions = tabledata "BET FN Price Mgt Header" = r;
 
     layout
     {

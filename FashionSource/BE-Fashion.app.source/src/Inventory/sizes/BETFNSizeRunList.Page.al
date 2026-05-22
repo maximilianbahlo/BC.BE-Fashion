@@ -13,7 +13,7 @@ page 5079205 "BET FN Size Run List"
     UsageCategory = Lists;
     Extensible = true;
     Permissions = tabledata "BET FN Size Runs Total" = r,
-                      tabledata "BET FN Sizes Assigned" = r;
+        tabledata "BET FN Sizes Assigned" = r;
 
     layout
     {

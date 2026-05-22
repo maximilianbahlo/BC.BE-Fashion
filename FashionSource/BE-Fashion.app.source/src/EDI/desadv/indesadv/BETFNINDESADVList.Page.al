@@ -17,7 +17,7 @@ page 5079495 "BET FN IN DESADV List"
     UsageCategory = Lists;
     Extensible = true;
     Permissions = tabledata "BET FN EDI Setup" = r,
-                      tabledata "BET FN IN DESADV Header" = r;
+        tabledata "BET FN IN DESADV Header" = r;
 
     layout
     {

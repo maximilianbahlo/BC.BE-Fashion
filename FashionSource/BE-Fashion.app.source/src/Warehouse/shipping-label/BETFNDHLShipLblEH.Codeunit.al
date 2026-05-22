@@ -5,12 +5,12 @@ codeunit 5407663 "BET FN DHL Ship. Lbl. EH"
 {
     Access = Public;
     Permissions = tabledata "BET FN Package Line" = r,
-                      tabledata "BET FN Package Line Archive" = r,
-                      tabledata "Country/Region" = r,
-                      tabledata "General Ledger Setup" = r,
-                      tabledata "Item" = r,
-                      tabledata "Purchase Line" = r,
-                      tabledata "Sales Line" = r;
+        tabledata "BET FN Package Line Archive" = r,
+        tabledata "Country/Region" = r,
+        tabledata "General Ledger Setup" = r,
+        tabledata "Item" = r,
+        tabledata "Purchase Line" = r,
+        tabledata "Sales Line" = r;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"BET SAL DHL Ship. Lbl T. H.", OnBeforeAddAdditionalLinesInternationalShipment, '', false, false)]
     local procedure OnBeforeAddAdditionalLinesInternationalShipment(var Shipment: JsonObject; var BETSALShLabelBufHeader: Record "BET SAL Sh. Label Buf. Header"; var BETSALShipLabelBufLine: Record "BET SAL Ship. Label Buf. Line"; BETSALDHLShippingSetup: Record "BET SAL DHL Shipping Setup"; var IsHandled: Boolean)

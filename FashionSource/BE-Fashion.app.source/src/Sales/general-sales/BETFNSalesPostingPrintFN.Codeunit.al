@@ -7,10 +7,10 @@ codeunit 5138680 "BET FN Sales Posting Print FN"
     TableNo = "Sales Header";
     Access = Public;
     Permissions = tabledata "Return Receipt Header" = r,
-                      tabledata "Sales & Receivables Setup" = r,
-                      tabledata "Sales Cr.Memo Header" = r,
-                      tabledata "Sales Invoice Header" = r,
-                      tabledata "Sales Shipment Header" = r;
+        tabledata "Sales & Receivables Setup" = r,
+        tabledata "Sales Cr.Memo Header" = r,
+        tabledata "Sales Invoice Header" = r,
+        tabledata "Sales Shipment Header" = r;
 
     var
         SendReportAsEmailGlobal: Boolean;

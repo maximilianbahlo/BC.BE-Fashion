@@ -13,7 +13,7 @@ table 5232714 "BET FN Picking Proposal Header"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN Picking Proposal Presel" = rd;
+        tabledata "BET FN Picking Proposal Presel" = rd;
 
     fields
     {

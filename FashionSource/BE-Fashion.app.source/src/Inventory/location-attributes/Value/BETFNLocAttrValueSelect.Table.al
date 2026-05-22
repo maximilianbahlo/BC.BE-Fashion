@@ -6,10 +6,9 @@
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Loc Attr Val Trans" = r,
-                      tabledata "BET FN Loc Attr Value" = ri,
-                      tabledata "BET FN Loc Attr Value Select" = r,
-                      tabledata "BET FN Location Attribute" = r,
-                      tabledata "Windows Language" = r;
+        tabledata "BET FN Loc Attr Value" = ri,
+        tabledata "BET FN Location Attribute" = r,
+        tabledata "Windows Language" = r;
 
     fields
     {

@@ -9,11 +9,10 @@ table 5079342 "BET FN Fashion Analysis View"
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
-    Permissions = tabledata "Analysis View Filter" = rd,
-                      tabledata "BET FN Fashion Analy View Ent" = rmid,
-                      tabledata "Dimension" = r,
-                      tabledata "G/L Entry" = r,
-                      tabledata "Selected Dimension" = r;
+    Permissions = tabledata "Analysis View Filter" = d,
+        tabledata "BET FN Fashion Analy View Ent" = rmid,
+        tabledata "G/L Entry" = r,
+        tabledata "Selected Dimension" = r;
 
     fields
     {

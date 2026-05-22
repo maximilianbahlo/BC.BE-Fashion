@@ -5,8 +5,7 @@ query 5079211 "BET FN OUT INVRPT Calc. Direct"
     Access = Public;
     DataAccessIntent = ReadOnly;
     ReadState = ReadUncommitted;
-    Permissions = tabledata Item = r,
-                  tabledata "Item Ledger Entry" = r;
+    Permissions = tabledata Item = r;
 
     elements
     {

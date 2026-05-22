@@ -14,8 +14,7 @@ table 5079257 "BET FN Retail Action Assigned"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Retail Action Assigned" = r,
-                      tabledata "Price List Header" = rm,
-                      tabledata "Price List Line" = r;
+        tabledata "Price List Header" = m;
 
     fields
     {

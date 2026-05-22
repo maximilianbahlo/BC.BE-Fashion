@@ -11,7 +11,7 @@ table 5079287 "BET FN Stock Shlf Prot Ln"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Stock Shlf Prot Ent" = rd,
-                      tabledata "BET FN Stock Shlf Prot Hdr" = r;
+        tabledata "BET FN Stock Shlf Prot Hdr" = r;
 
     fields
     {

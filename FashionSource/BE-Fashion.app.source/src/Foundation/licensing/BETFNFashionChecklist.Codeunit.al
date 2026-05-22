@@ -4,8 +4,7 @@
 codeunit 5079369 "BET FN Fashion Checklist"
 {
     Access = Public;
-    Permissions = tabledata "All Profile" = r,
-                      tabledata "Company" = r;
+    Permissions = tabledata "All Profile" = r;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"System Initialization", OnAfterLogin, '', false, false)]
     local procedure OnAfterLogIn()

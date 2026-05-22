@@ -5,19 +5,17 @@
 codeunit 5079316 "BET FN Package Scan Mgt."
 {
     Access = Public;
-    Permissions = tabledata "BET FN Email Document Entry" = r,
-                      tabledata "BET FN Package Header Archive" = rm,
-                      tabledata "BET FN Package Scan Hdr Arch" = r,
-                      tabledata "BET FN Package Scan Header" = rmid,
-                      tabledata "BET FN Package Scan Line" = rid,
-                      tabledata "BET FN Package Scan Line Arch" = r,
-                      tabledata "BET FN Sales Channel" = r,
-                      tabledata "Customer" = r,
-                      tabledata "Posted Whse. Shipment Header" = rm,
-                      tabledata "Sales Header" = r,
-                      tabledata "Sales Invoice Header" = r,
-                      tabledata "Sales Invoice Line" = r,
-                      tabledata "Ship-to Address" = r;
+    Permissions = tabledata "BET FN Package Header Archive" = rm,
+        tabledata "BET FN Package Scan Header" = imd,
+        tabledata "BET FN Package Scan Line" = rid,
+        tabledata "BET FN Package Scan Line Arch" = r,
+        tabledata "BET FN Sales Channel" = r,
+        tabledata "Customer" = r,
+        tabledata "Posted Whse. Shipment Header" = rm,
+        tabledata "Sales Header" = r,
+        tabledata "Sales Invoice Header" = r,
+        tabledata "Sales Invoice Line" = r,
+        tabledata "Ship-to Address" = r;
 
     /// <summary>
     /// Creates a new Package Scan Header of the specified Document Type and opens it in a Scan Page.

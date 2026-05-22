@@ -1,8 +1,7 @@
 ﻿codeunit 5232678 "BET FN Purch Post EH"
 {
     Access = Internal;
-    Permissions = tabledata "BET FN EDI Export Handler" = r,
-                      tabledata "Sales Shipment Header" = r;
+    Permissions = tabledata "Sales Shipment Header" = r;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", OnAfterPostPurchaseDocDropShipment, '', false, false)]
     local procedure "Purch.-Post_OnAfterPostPurchaseDocDropShipment"(SalesShptNo: Code[20]; CommitIsSupressed: Boolean)

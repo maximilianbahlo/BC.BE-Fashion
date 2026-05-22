@@ -11,15 +11,13 @@ codeunit 5240891 "Create Over Receipt"
 {
     Access = Internal;
     Permissions =
-        tabledata "Over-Receipt Code" = rimd,
-        tabledata Item = rim,
-        tabledata Vendor = rim,
-        tabledata "Purchase Header" = RIMD,
+        tabledata "BET FN Order Type" = R,
+        tabledata Item = rm,
         tabledata "Item Variant" = R,
+        tabledata "Over-Receipt Code" = ri,
+        tabledata "Purchase Header" = rim,
         tabledata "Purchase Line" = rim,
-        tabledata "Warehouse Receipt Header" = rim,
-        tabledata "Warehouse Receipt Line" = rim,
-        tabledata "BET FN Order Type" = R;
+        tabledata Vendor = rm;
 
     var
         OverReceiptCodeGlobal: Record "Over-Receipt Code";

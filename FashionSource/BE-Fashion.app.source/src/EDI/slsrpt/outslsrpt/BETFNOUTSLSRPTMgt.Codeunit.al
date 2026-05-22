@@ -6,21 +6,20 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
 {
     Access = Public;
     Permissions = tabledata "BET FN EDI Error Codes Setup" = r,
-                      tabledata "BET FN EDI Event Journal" = r,
-                      tabledata "BET FN EDI Export Entry" = rmi,
-                      tabledata "BET FN EDI Export Handler" = rm,
-                      tabledata "BET FN EDI Export Line" = r,
-                      tabledata "BET FN EDI Partner" = r,
-                      tabledata "BET FN EDI Setup" = r,
-                      tabledata "BET FN OUT SLSRPT Header" = rmid,
-                      tabledata "BET FN OUT SLSRPT Line" = rmi,
-                      tabledata "Item" = r,
-                      tabledata "Item Ledger Entry" = r,
-                      tabledata "Return Receipt Header" = r,
-                      tabledata "Sales Line" = r,
-                      tabledata "Sales Shipment Header" = r,
-                      tabledata "Value Entry" = r,
-                      tabledata "Vendor" = r;
+        tabledata "BET FN EDI Export Entry" = rmi,
+        tabledata "BET FN EDI Export Handler" = rm,
+        tabledata "BET FN EDI Export Line" = r,
+        tabledata "BET FN EDI Partner" = r,
+        tabledata "BET FN EDI Setup" = r,
+        tabledata "BET FN OUT SLSRPT Header" = rim,
+        tabledata "BET FN OUT SLSRPT Line" = rmi,
+        tabledata "Item" = r,
+        tabledata "Item Ledger Entry" = r,
+        tabledata "Return Receipt Header" = r,
+        tabledata "Sales Line" = r,
+        tabledata "Sales Shipment Header" = r,
+        tabledata "Value Entry" = r,
+        tabledata "Vendor" = r;
 
     trigger OnRun()
     var

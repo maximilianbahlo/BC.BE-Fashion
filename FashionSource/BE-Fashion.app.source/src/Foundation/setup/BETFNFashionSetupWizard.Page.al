@@ -11,8 +11,8 @@ page 5079276 "BET FN Fashion Setup Wizard"
     ApplicationArea = All;
     Extensible = true;
     Permissions = tabledata "BET FN Fashion Setup" = rmi,
-                      tabledata "Media Repository" = r,
-                      tabledata "Media Resources" = r;
+        tabledata "Media Repository" = r,
+        tabledata "Media Resources" = r;
 
     layout
     {

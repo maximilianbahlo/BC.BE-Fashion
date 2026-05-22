@@ -6,7 +6,7 @@ codeunit 5240949 "Create Cust Block Rsn"
 {
     Access = Internal;
     Permissions =
-                    tabledata "BET FN Customer Block Reason" = rimd;
+        tabledata "BET FN Customer Block Reason" = ri;
 
     var
         BETFNCustomerBlockReasonGlobal: Record "BET FN Customer Block Reason";

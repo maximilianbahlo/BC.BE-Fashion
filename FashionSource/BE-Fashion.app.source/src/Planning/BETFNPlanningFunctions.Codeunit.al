@@ -7,17 +7,17 @@ codeunit 5138647 "BET FN Planning Functions"
 {
     Access = Public;
     Permissions = tabledata "BET FN Planning Doc Lvl Buf" = rmd,
-                      tabledata "BET FN Planning Document" = rm,
-                      tabledata "BET FN Planning Document D Ref" = rd,
-                      tabledata "BET FN Planning Document Level" = rmid,
-                      tabledata "BET FN Planning Entry (DWH)" = rd,
-                      tabledata "BET FN Planning Level" = r,
-                      tabledata "BET FN Planning Setup" = r,
-                      tabledata "BET FN Planning Statistic" = ri,
-                      tabledata "BET FN Planning Value Cube" = rmd,
-                      tabledata "BET FN Planning View" = rmd,
-                      tabledata "BET FN Reference Value Cube" = rd,
-                      tabledata "Date" = r;
+        tabledata "BET FN Planning Document" = rm,
+        tabledata "BET FN Planning Document D Ref" = rd,
+        tabledata "BET FN Planning Document Level" = rmid,
+        tabledata "BET FN Planning Entry (DWH)" = rd,
+        tabledata "BET FN Planning Level" = r,
+        tabledata "BET FN Planning Setup" = r,
+        tabledata "BET FN Planning Statistic" = ri,
+        tabledata "BET FN Planning Value Cube" = rmd,
+        tabledata "BET FN Planning View" = rmd,
+        tabledata "BET FN Reference Value Cube" = d,
+        tabledata "Date" = r;
 
     var
         CancelFixationQst: Label 'Cancel fixation for %1?', Comment = '%1';

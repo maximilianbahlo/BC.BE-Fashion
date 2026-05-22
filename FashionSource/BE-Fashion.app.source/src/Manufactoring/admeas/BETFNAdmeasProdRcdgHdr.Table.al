@@ -12,12 +12,12 @@ table 5407729 "BET FN Admeas Prod Rcdg Hdr"
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
-    Permissions = tabledata "BET FN Admeas Prod Rcdg Ln" = rid,
-                      tabledata "BET FN Admeas Prod Rcdg Hdr" = rim,
-                      tabledata "BET FN Admeas Prod Rec Txt" = rd,
-                      tabledata "BET FN Admeasurement Scale" = r,
-                      tabledata "BET FN Admeasurement Scale Ln" = r,
-                      tabledata "BET FN Sample Type" = r;
+    Permissions = tabledata "BET FN Admeas Prod Rcdg Hdr" = rim,
+        tabledata "BET FN Admeas Prod Rcdg Ln" = rid,
+        tabledata "BET FN Admeas Prod Rec Txt" = rd,
+        tabledata "BET FN Admeasurement Scale" = r,
+        tabledata "BET FN Admeasurement Scale Ln" = r,
+        tabledata "BET FN Sample Type" = r;
 
     fields
     {

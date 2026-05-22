@@ -15,12 +15,7 @@ page 5407534 "BET FN Physical Inventory Devs"
     SourceTable = "BET FN Temporary Phys Invt Dev";
     SourceTableTemporary = true;
     Extensible = true;
-    Permissions = tabledata "BET FN Temporary Phys Invt Dev" = rd,
-                      tabledata "Item" = r,
-                      tabledata "Item Category" = r,
-                      tabledata "Location" = r,
-                      tabledata "Phys. Invt. Order Header" = r,
-                      tabledata "Pstd. Phys. Invt. Order Hdr" = r;
+    Permissions = tabledata "BET FN Temporary Phys Invt Dev" = rd;
 
     layout
     {
