@@ -4,12 +4,6 @@
 /// </summary>
 tableextension 5407865 "BET FN Item Variant Ext" extends "Item Variant"
 {
-
-    // WHS
-    // 
-    //                                                                 - CheckAttribChangeOK_FN
-    //                                                                 - CheckAttributHasVariant_FN
-
     fields
     {
         field(5079205; "BET FN Size Run"; Code[10])
@@ -50,7 +44,7 @@ tableextension 5407865 "BET FN Item Variant Ext" extends "Item Variant"
         {
             DataClassification = CustomerContent;
             Caption = 'Sequence Size';
-            ToolTip = 'Specifies the Sequence Size.';
+            ToolTip = 'Specifies the size sequence used to sort item variants within a size run.';
         }
         field(5079215; "BET FN Colour"; Code[35])
         {
@@ -93,7 +87,7 @@ tableextension 5407865 "BET FN Item Variant Ext" extends "Item Variant"
             Caption = 'Inventory';
             Editable = false;
             FieldClass = FlowField;
-            ToolTip = 'Specifies the Inventory.';
+            ToolTip = 'Specifies the current inventory quantity for this item variant.';
         }
         field(5079380; "BET FN Net Weight"; Decimal)
         {
@@ -119,8 +113,7 @@ tableextension 5407865 "BET FN Item Variant Ext" extends "Item Variant"
         }
         field(5079381; "BET FN Tara Weight"; Decimal)
         {
-
-            Caption = 'Net Weight';
+            Caption = 'Tara Weight';
             DataClassification = CustomerContent;
             DecimalPlaces = 0 : 5;
             MinValue = 0;
@@ -175,7 +168,7 @@ tableextension 5407865 "BET FN Item Variant Ext" extends "Item Variant"
         {
             DataClassification = CustomerContent;
             Caption = 'Sequence';
-            ToolTip = 'Specifies the Sequence.';
+            ToolTip = 'Specifies the sequence used to sort item variants.';
         }
         #region [item-desc-sync]
         field(5079209; "BET FN Manual Description"; Boolean)
