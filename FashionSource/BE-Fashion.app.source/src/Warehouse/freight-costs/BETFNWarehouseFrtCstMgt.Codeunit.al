@@ -356,7 +356,6 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
                     Clear(SalesOrdersperPostWhsShip_LQ);
                     SalesOrdersperPostWhsShip_LQ.SetRange(Filter_WhsShipmentNo, WhseDocument_P);
                     SalesOrdersperPostWhsShip_LQ.SetRange(Filter_Source_Type, Database::"Sales Line");
-                    SalesOrdersperPostWhsShip_LQ.SetRange(Filter_Type_SalesLine, Enum::"Sales Line Type"::Resource);
                     if SalesOrdersperPostWhsShip_LQ.Open() then
                         while SalesOrdersperPostWhsShip_LQ.Read() do
                             if SalesHeader_LT.Get(SalesHeader_LT."Document Type"::Order, SalesOrdersperPostWhsShip_LQ.Source_No) and SalesHeader_LT."BET FN Freight Cost From Shop" then begin
