@@ -163,7 +163,7 @@ page 5581099 "BET FN Cust Search"
                 Caption = 'Search Criteria';
                 field("Search Option"; SearchOption_G)
                 {
-                    ToolTip = 'Specifies the Search Criteria.';
+                    ToolTip = 'Specifies the Search Criteria. Option "Any Part of Field" is only valid for plain text values without logical or range operators.';
                     Caption = 'Match';
                     OptionCaption = 'Whole Field,Beginning of Field,Any Part of Field';
                 }
