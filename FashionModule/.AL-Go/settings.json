@@ -24,8 +24,8 @@
     "BET FN",
     "BETFN"
   ],
-  "failOn": "Error",
-  "repoVersion": "28.1",
-  "artifact": "//*//latest",
+  "failOn": "error",
+  "repoVersion": "28.0",
+  "artifact": "//28.1//latest",
   "bcptTestFolders": []
 }
