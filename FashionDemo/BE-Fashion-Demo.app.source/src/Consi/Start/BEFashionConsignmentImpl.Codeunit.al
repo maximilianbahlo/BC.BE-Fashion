@@ -1,6 +1,7 @@
 namespace BeTerna.Fashion.Demo.Consi;
-using Microsoft.DemoTool;
+
 using BeTerna.Fashion.Demo.Tool;
+using Microsoft.DemoTool;
 
 codeunit 5594482 "BE-Fashion Consignment Impl" implements "Contoso Demo Data Module"
 {

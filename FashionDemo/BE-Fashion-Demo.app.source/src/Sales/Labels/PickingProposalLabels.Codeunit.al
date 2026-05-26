@@ -6,15 +6,15 @@ codeunit 5399160 "Picking Proposal Labels"
     SingleInstance = true;
 
     var
-        BatchDailyTok: Label 'DAILY', Locked = true;
-        BatchWeeklyTok: Label 'WEEKLY', Locked = true;
-        BatchPrioTok: Label 'PRIO', Locked = true;
-        DailyWholesaleAllocationLbl: Label 'Daily Wholesale Allocation';
-        WeeklySportsCustomersLbl: Label 'Weekly Sports Customers';
-        PriorityBasedAllocationLbl: Label 'Priority-Based Allocation';
-        SevenDaysFormulaTok: Label '<+7D>', Locked = true;
-        FourteenDaysFormulaTok: Label '<+14D>', Locked = true;
-        PriorityFilter1to3Tok: Label '1..3', Locked = true;
+        BatchDailyTok: Label 'DAILY', Locked = true, MaxLength = 10;
+        BatchWeeklyTok: Label 'WEEKLY', Locked = true, MaxLength = 10;
+        BatchPrioTok: Label 'PRIO', Locked = true, MaxLength = 10;
+        DailyWholesaleAllocationLbl: Label 'Daily Wholesale Allocation', MaxLength = 50;
+        WeeklySportsCustomersLbl: Label 'Weekly Sports Customers', MaxLength = 50;
+        PriorityBasedAllocationLbl: Label 'Priority-Based Allocation', MaxLength = 50;
+        SevenDaysFormulaTok: Label '<+7D>', Locked = true, MaxLength = 10;
+        FourteenDaysFormulaTok: Label '<+14D>', Locked = true, MaxLength = 10;
+        PriorityFilter1to3Tok: Label '1..3', Locked = true, MaxLength = 10;
 
     procedure GetBatchDailyTok(): Code[10]
     begin

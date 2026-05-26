@@ -6,7 +6,7 @@ permissionset 5594405 "Fashion Pricing Demo"
 {
     Access = Internal;
     Assignable = false;
-    Caption = 'Fashion Pricing Demo';
+    Caption = 'Fashion Pricing Demo', MaxLength = 30;
     Permissions =
         codeunit "BE-Fashion Pricing Impl" = X,
         codeunit "Create Customer Price Group" = X,

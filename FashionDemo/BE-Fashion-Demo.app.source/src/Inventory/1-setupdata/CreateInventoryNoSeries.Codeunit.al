@@ -1,10 +1,10 @@
 namespace BeTerna.Fashion.Demo.Inventory;
 
 using BeTerna.Fashion.Demo.Core;
-using Microsoft.Foundation.NoSeries;
-using Microsoft.Projects.Resources.Setup;
-using Microsoft.Inventory.Setup;
 using Microsoft.Finance.VAT.Setup;
+using Microsoft.Foundation.NoSeries;
+using Microsoft.Inventory.Setup;
+using Microsoft.Projects.Resources.Setup;
 
 codeunit 5240920 "Create Inventory No Series"
 {
@@ -197,11 +197,12 @@ codeunit 5240920 "Create Inventory No Series"
     var
         InventorySetup: Record "Inventory Setup";
     begin
-        InventorySetup.Get();
+        if not InventorySetup.Get() then
+            exit;
         InventorySetup.Validate("Item Nos.", NoSeriesLbl.GetFNArticleLbl());
         InventorySetup.Validate("Phys. Invt. Order Nos.", NoSeriesLbl.GetInventoryLbl());
         InventorySetup.Validate("Posted Phys. Invt. Order Nos.", NoSeriesLbl.GetPostedInventoryPlusLbl());
         InventorySetup.Validate("BET FN Default Lot Nos.", NoSeriesLbl.GetDefaultLotLbl());
-        InventorySetup.Modify();
+        InventorySetup.Modify(false);
     end;
 }

@@ -1,4 +1,5 @@
 namespace BeTerna.Fashion.Demo.MerchandiseMgt;
+
 using BeTerna.Fashion.Demo.Core;
 using BeTerna.Fashion.Demo.Inventory;
 using Microsoft.Foundation.NoSeries;

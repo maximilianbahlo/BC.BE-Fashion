@@ -51,7 +51,7 @@ codeunit 5240905 "Create Shipping Cost"
 
     begin
         Clear(BETFNShippingCostGlobal);
-        CreateShippingCost(BETFNShippingCostGlobal, 0, ShippingLabels.GetUPSTok(), '', '', CountryRegionModule.CreateGermany(), 5.0, '', 3.00, '', 0);
+        CreateShippingCost(BETFNShippingCostGlobal, Enum::"BET FN Type of Calculation"::Weight, ShippingLabels.GetUPSTok(), '', '', CountryRegionModule.CreateGermany(), 5.0, '', 3.00, '', 0);
 
         ShippingCostCodes.Add(Format(BETFNShippingCostGlobal."Type of Calculation"));
         ShippingCostCodes.Add(BETFNShippingCostGlobal."Shipping Agent Code");
@@ -65,7 +65,7 @@ codeunit 5240905 "Create Shipping Cost"
     procedure CreateDEShippingCost2() ShippingCostCodes: List of [Code[30]]
     begin
         Clear(BETFNShippingCostGlobal);
-        CreateShippingCost(BETFNShippingCostGlobal, 0, ShippingLabels.GetUPSTok(), '', '', CountryRegionModule.CreateGermany(), 7.0, '', 5.00, '', 0);
+        CreateShippingCost(BETFNShippingCostGlobal, Enum::"BET FN Type of Calculation"::Weight, ShippingLabels.GetUPSTok(), '', '', CountryRegionModule.CreateGermany(), 7.0, '', 5.00, '', 0);
 
         ShippingCostCodes.Add(Format(BETFNShippingCostGlobal."Type of Calculation"));
         ShippingCostCodes.Add(BETFNShippingCostGlobal."Shipping Agent Code");
@@ -79,7 +79,7 @@ codeunit 5240905 "Create Shipping Cost"
     procedure CreateDEShippingCost3() ShippingCostCodes: List of [Code[30]]
     begin
         Clear(BETFNShippingCostGlobal);
-        CreateShippingCost(BETFNShippingCostGlobal, 0, ShippingLabels.GetUPSTok(), '', '', CountryRegionModule.CreateGermany(), 9.0, '', 8.00, '', 0);
+        CreateShippingCost(BETFNShippingCostGlobal, Enum::"BET FN Type of Calculation"::Weight, ShippingLabels.GetUPSTok(), '', '', CountryRegionModule.CreateGermany(), 9.0, '', 8.00, '', 0);
 
         ShippingCostCodes.Add(Format(BETFNShippingCostGlobal."Type of Calculation"));
         ShippingCostCodes.Add(BETFNShippingCostGlobal."Shipping Agent Code");
@@ -93,7 +93,7 @@ codeunit 5240905 "Create Shipping Cost"
     procedure CreateDEShippingCost4() ShippingCostCodes: List of [Code[30]]
     begin
         Clear(BETFNShippingCostGlobal);
-        CreateShippingCost(BETFNShippingCostGlobal, 0, ShippingLabels.GetUPSTok(), '', '', CountryRegionModule.CreateGermany(), 20.0, '', 10.00, '', 0);
+        CreateShippingCost(BETFNShippingCostGlobal, Enum::"BET FN Type of Calculation"::Weight, ShippingLabels.GetUPSTok(), '', '', CountryRegionModule.CreateGermany(), 20.0, '', 10.00, '', 0);
 
         ShippingCostCodes.Add(Format(BETFNShippingCostGlobal."Type of Calculation"));
         ShippingCostCodes.Add(BETFNShippingCostGlobal."Shipping Agent Code");
@@ -107,7 +107,7 @@ codeunit 5240905 "Create Shipping Cost"
     procedure CreateDEShippingCost5() ShippingCostCodes: List of [Code[30]]
     begin
         Clear(BETFNShippingCostGlobal);
-        CreateShippingCost(BETFNShippingCostGlobal, 0, ShippingLabels.GetUPSTok(), '', '', CountryRegionModule.CreateGermany(), 30.0, '', 20.00, '', 0);
+        CreateShippingCost(BETFNShippingCostGlobal, Enum::"BET FN Type of Calculation"::Weight, ShippingLabels.GetUPSTok(), '', '', CountryRegionModule.CreateGermany(), 30.0, '', 20.00, '', 0);
 
         ShippingCostCodes.Add(Format(BETFNShippingCostGlobal."Type of Calculation"));
         ShippingCostCodes.Add(BETFNShippingCostGlobal."Shipping Agent Code");
@@ -121,7 +121,7 @@ codeunit 5240905 "Create Shipping Cost"
     procedure CreateDEShippingCost6() ShippingCostCodes: List of [Code[30]]
     begin
         Clear(BETFNShippingCostGlobal);
-        CreateShippingCost(BETFNShippingCostGlobal, 1, ShippingLabels.GetUPSTok(), '', '', CountryRegionModule.CreateGermany(), 0.2, '', 1.00, '', 0);
+        CreateShippingCost(BETFNShippingCostGlobal, Enum::"BET FN Type of Calculation"::Volume, ShippingLabels.GetUPSTok(), '', '', CountryRegionModule.CreateGermany(), 0.2, '', 1.00, '', 0);
 
         ShippingCostCodes.Add(Format(BETFNShippingCostGlobal."Type of Calculation"));
         ShippingCostCodes.Add(BETFNShippingCostGlobal."Shipping Agent Code");
@@ -135,7 +135,7 @@ codeunit 5240905 "Create Shipping Cost"
     procedure CreateDEShippingCost7() ShippingCostCodes: List of [Code[30]]
     begin
         Clear(BETFNShippingCostGlobal);
-        CreateShippingCost(BETFNShippingCostGlobal, 1, ShippingLabels.GetUPSTok(), '', '', CountryRegionModule.CreateGermany(), 0.4, '', 2.00, '', 0);
+        CreateShippingCost(BETFNShippingCostGlobal, Enum::"BET FN Type of Calculation"::Volume, ShippingLabels.GetUPSTok(), '', '', CountryRegionModule.CreateGermany(), 0.4, '', 2.00, '', 0);
 
         ShippingCostCodes.Add(Format(BETFNShippingCostGlobal."Type of Calculation"));
         ShippingCostCodes.Add(BETFNShippingCostGlobal."Shipping Agent Code");
@@ -149,7 +149,7 @@ codeunit 5240905 "Create Shipping Cost"
     procedure CreateDEShippingCost8() ShippingCostCodes: List of [Code[30]]
     begin
         Clear(BETFNShippingCostGlobal);
-        CreateShippingCost(BETFNShippingCostGlobal, 1, ShippingLabels.GetUPSTok(), '', '', CountryRegionModule.CreateGermany(), 0.6, '', 3.00, '', 0);
+        CreateShippingCost(BETFNShippingCostGlobal, Enum::"BET FN Type of Calculation"::Volume, ShippingLabels.GetUPSTok(), '', '', CountryRegionModule.CreateGermany(), 0.6, '', 3.00, '', 0);
 
         ShippingCostCodes.Add(Format(BETFNShippingCostGlobal."Type of Calculation"));
         ShippingCostCodes.Add(BETFNShippingCostGlobal."Shipping Agent Code");
@@ -163,7 +163,7 @@ codeunit 5240905 "Create Shipping Cost"
     procedure CreateDEShippingCost9() ShippingCostCodes: List of [Code[30]]
     begin
         Clear(BETFNShippingCostGlobal);
-        CreateShippingCost(BETFNShippingCostGlobal, 1, ShippingLabels.GetUPSTok(), '', '', CountryRegionModule.CreateGermany(), 1.0, '', 5.00, '', 0);
+        CreateShippingCost(BETFNShippingCostGlobal, Enum::"BET FN Type of Calculation"::Volume, ShippingLabels.GetUPSTok(), '', '', CountryRegionModule.CreateGermany(), 1.0, '', 5.00, '', 0);
 
         ShippingCostCodes.Add(Format(BETFNShippingCostGlobal."Type of Calculation"));
         ShippingCostCodes.Add(BETFNShippingCostGlobal."Shipping Agent Code");
@@ -177,7 +177,7 @@ codeunit 5240905 "Create Shipping Cost"
     procedure CreateDEShippingCost10() ShippingCostCodes: List of [Code[30]]
     begin
         Clear(BETFNShippingCostGlobal);
-        CreateShippingCost(BETFNShippingCostGlobal, 1, ShippingLabels.GetUPSTok(), '', '', CountryRegionModule.CreateGermany(), 1.5, '', 6.00, '', 0);
+        CreateShippingCost(BETFNShippingCostGlobal, Enum::"BET FN Type of Calculation"::Volume, ShippingLabels.GetUPSTok(), '', '', CountryRegionModule.CreateGermany(), 1.5, '', 6.00, '', 0);
 
         ShippingCostCodes.Add(Format(BETFNShippingCostGlobal."Type of Calculation"));
         ShippingCostCodes.Add(BETFNShippingCostGlobal."Shipping Agent Code");
@@ -191,7 +191,7 @@ codeunit 5240905 "Create Shipping Cost"
     procedure CreateDEShippingCost11() ShippingCostCodes: List of [Code[30]]
     begin
         Clear(BETFNShippingCostGlobal);
-        CreateShippingCost(BETFNShippingCostGlobal, 1, ShippingLabels.GetUPSTok(), '', '', CountryRegionModule.CreateGermany(), 2.0, '', 7.00, '', 0);
+        CreateShippingCost(BETFNShippingCostGlobal, Enum::"BET FN Type of Calculation"::Volume, ShippingLabels.GetUPSTok(), '', '', CountryRegionModule.CreateGermany(), 2.0, '', 7.00, '', 0);
 
         ShippingCostCodes.Add(Format(BETFNShippingCostGlobal."Type of Calculation"));
         ShippingCostCodes.Add(BETFNShippingCostGlobal."Shipping Agent Code");
@@ -205,7 +205,7 @@ codeunit 5240905 "Create Shipping Cost"
     procedure Create080ShippingCost1() ShippingCostCodes: List of [Code[30]]
     begin
         Clear(BETFNShippingCostGlobal);
-        CreateShippingCost(BETFNShippingCostGlobal, 2, ShippingLabels.GetUPSTok(), '', ShippingLabels.GetShippingUnit080Tok(), CountryRegionModule.CreateGermany(), 3.0, '', 5.00, '', 0);
+        CreateShippingCost(BETFNShippingCostGlobal, Enum::"BET FN Type of Calculation"::"No. of Shipping Units", ShippingLabels.GetUPSTok(), '', ShippingLabels.GetShippingUnit080Tok(), CountryRegionModule.CreateGermany(), 3.0, '', 5.00, '', 0);
 
         ShippingCostCodes.Add(Format(BETFNShippingCostGlobal."Type of Calculation"));
         ShippingCostCodes.Add(BETFNShippingCostGlobal."Shipping Agent Code");
@@ -219,7 +219,7 @@ codeunit 5240905 "Create Shipping Cost"
     procedure Create080ShippingCost2() ShippingCostCodes: List of [Code[30]]
     begin
         Clear(BETFNShippingCostGlobal);
-        CreateShippingCost(BETFNShippingCostGlobal, 2, ShippingLabels.GetUPSTok(), '', ShippingLabels.GetShippingUnit080Tok(), CountryRegionModule.CreateGermany(), 5.0, '', 7.00, '', 0);
+        CreateShippingCost(BETFNShippingCostGlobal, Enum::"BET FN Type of Calculation"::"No. of Shipping Units", ShippingLabels.GetUPSTok(), '', ShippingLabels.GetShippingUnit080Tok(), CountryRegionModule.CreateGermany(), 5.0, '', 7.00, '', 0);
 
         ShippingCostCodes.Add(Format(BETFNShippingCostGlobal."Type of Calculation"));
         ShippingCostCodes.Add(BETFNShippingCostGlobal."Shipping Agent Code");
@@ -233,7 +233,7 @@ codeunit 5240905 "Create Shipping Cost"
     procedure Create080ShippingCost3() ShippingCostCodes: List of [Code[30]]
     begin
         Clear(BETFNShippingCostGlobal);
-        CreateShippingCost(BETFNShippingCostGlobal, 2, ShippingLabels.GetUPSTok(), '', ShippingLabels.GetShippingUnit080Tok(), CountryRegionModule.CreateGermany(), 8.0, '', 9.00, '', 0);
+        CreateShippingCost(BETFNShippingCostGlobal, Enum::"BET FN Type of Calculation"::"No. of Shipping Units", ShippingLabels.GetUPSTok(), '', ShippingLabels.GetShippingUnit080Tok(), CountryRegionModule.CreateGermany(), 8.0, '', 9.00, '', 0);
 
         ShippingCostCodes.Add(Format(BETFNShippingCostGlobal."Type of Calculation"));
         ShippingCostCodes.Add(BETFNShippingCostGlobal."Shipping Agent Code");
@@ -247,7 +247,7 @@ codeunit 5240905 "Create Shipping Cost"
     procedure Create080ShippingCost4() ShippingCostCodes: List of [Code[30]]
     begin
         Clear(BETFNShippingCostGlobal);
-        CreateShippingCost(BETFNShippingCostGlobal, 2, ShippingLabels.GetUPSTok(), '', ShippingLabels.GetShippingUnit080Tok(), CountryRegionModule.CreateGermany(), 10.0, '', 15.00, '', 0);
+        CreateShippingCost(BETFNShippingCostGlobal, Enum::"BET FN Type of Calculation"::"No. of Shipping Units", ShippingLabels.GetUPSTok(), '', ShippingLabels.GetShippingUnit080Tok(), CountryRegionModule.CreateGermany(), 10.0, '', 15.00, '', 0);
 
         ShippingCostCodes.Add(Format(BETFNShippingCostGlobal."Type of Calculation"));
         ShippingCostCodes.Add(BETFNShippingCostGlobal."Shipping Agent Code");
@@ -261,7 +261,7 @@ codeunit 5240905 "Create Shipping Cost"
     procedure Create080ShippingCost5() ShippingCostCodes: List of [Code[30]]
     begin
         Clear(BETFNShippingCostGlobal);
-        CreateShippingCost(BETFNShippingCostGlobal, 2, ShippingLabels.GetUPSTok(), '', ShippingLabels.GetShippingUnit080Tok(), CountryRegionModule.CreateGermany(), 15.0, '', 16.00, '', 0);
+        CreateShippingCost(BETFNShippingCostGlobal, Enum::"BET FN Type of Calculation"::"No. of Shipping Units", ShippingLabels.GetUPSTok(), '', ShippingLabels.GetShippingUnit080Tok(), CountryRegionModule.CreateGermany(), 15.0, '', 16.00, '', 0);
 
         ShippingCostCodes.Add(Format(BETFNShippingCostGlobal."Type of Calculation"));
         ShippingCostCodes.Add(BETFNShippingCostGlobal."Shipping Agent Code");
@@ -275,7 +275,7 @@ codeunit 5240905 "Create Shipping Cost"
     procedure Create080ShippingCost6() ShippingCostCodes: List of [Code[30]]
     begin
         Clear(BETFNShippingCostGlobal);
-        CreateShippingCost(BETFNShippingCostGlobal, 2, ShippingLabels.GetUPSTok(), '', ShippingLabels.GetShippingUnit080Tok(), CountryRegionModule.CreateGermany(), 20.0, '', 25.00, '', 0);
+        CreateShippingCost(BETFNShippingCostGlobal, Enum::"BET FN Type of Calculation"::"No. of Shipping Units", ShippingLabels.GetUPSTok(), '', ShippingLabels.GetShippingUnit080Tok(), CountryRegionModule.CreateGermany(), 20.0, '', 25.00, '', 0);
 
         ShippingCostCodes.Add(Format(BETFNShippingCostGlobal."Type of Calculation"));
         ShippingCostCodes.Add(BETFNShippingCostGlobal."Shipping Agent Code");
@@ -289,7 +289,7 @@ codeunit 5240905 "Create Shipping Cost"
     procedure Create081ShippingCost1() ShippingCostCodes: List of [Code[30]]
     begin
         Clear(BETFNShippingCostGlobal);
-        CreateShippingCost(BETFNShippingCostGlobal, 2, ShippingLabels.GetUPSTok(), '', ShippingLabels.GetShippingUnit081Tok(), CountryRegionModule.CreateGermany(), 3.0, '', 5.00, '', 0);
+        CreateShippingCost(BETFNShippingCostGlobal, Enum::"BET FN Type of Calculation"::"No. of Shipping Units", ShippingLabels.GetUPSTok(), '', ShippingLabels.GetShippingUnit081Tok(), CountryRegionModule.CreateGermany(), 3.0, '', 5.00, '', 0);
 
         ShippingCostCodes.Add(Format(BETFNShippingCostGlobal."Type of Calculation"));
         ShippingCostCodes.Add(BETFNShippingCostGlobal."Shipping Agent Code");
@@ -303,7 +303,7 @@ codeunit 5240905 "Create Shipping Cost"
     procedure Create081ShippingCost2() ShippingCostCodes: List of [Code[30]]
     begin
         Clear(BETFNShippingCostGlobal);
-        CreateShippingCost(BETFNShippingCostGlobal, 2, ShippingLabels.GetUPSTok(), '', ShippingLabels.GetShippingUnit081Tok(), CountryRegionModule.CreateGermany(), 5.0, '', 7.00, '', 0);
+        CreateShippingCost(BETFNShippingCostGlobal, Enum::"BET FN Type of Calculation"::"No. of Shipping Units", ShippingLabels.GetUPSTok(), '', ShippingLabels.GetShippingUnit081Tok(), CountryRegionModule.CreateGermany(), 5.0, '', 7.00, '', 0);
 
         ShippingCostCodes.Add(Format(BETFNShippingCostGlobal."Type of Calculation"));
         ShippingCostCodes.Add(BETFNShippingCostGlobal."Shipping Agent Code");
@@ -317,7 +317,7 @@ codeunit 5240905 "Create Shipping Cost"
     procedure Create081ShippingCost3() ShippingCostCodes: List of [Code[30]]
     begin
         Clear(BETFNShippingCostGlobal);
-        CreateShippingCost(BETFNShippingCostGlobal, 2, ShippingLabels.GetUPSTok(), '', ShippingLabels.GetShippingUnit081Tok(), CountryRegionModule.CreateGermany(), 8.0, '', 9.00, '', 0);
+        CreateShippingCost(BETFNShippingCostGlobal, Enum::"BET FN Type of Calculation"::"No. of Shipping Units", ShippingLabels.GetUPSTok(), '', ShippingLabels.GetShippingUnit081Tok(), CountryRegionModule.CreateGermany(), 8.0, '', 9.00, '', 0);
 
         ShippingCostCodes.Add(Format(BETFNShippingCostGlobal."Type of Calculation"));
         ShippingCostCodes.Add(BETFNShippingCostGlobal."Shipping Agent Code");
@@ -331,7 +331,7 @@ codeunit 5240905 "Create Shipping Cost"
     procedure Create081ShippingCost4() ShippingCostCodes: List of [Code[30]]
     begin
         Clear(BETFNShippingCostGlobal);
-        CreateShippingCost(BETFNShippingCostGlobal, 2, ShippingLabels.GetUPSTok(), '', ShippingLabels.GetShippingUnit081Tok(), CountryRegionModule.CreateGermany(), 10.0, '', 15.00, '', 0);
+        CreateShippingCost(BETFNShippingCostGlobal, Enum::"BET FN Type of Calculation"::"No. of Shipping Units", ShippingLabels.GetUPSTok(), '', ShippingLabels.GetShippingUnit081Tok(), CountryRegionModule.CreateGermany(), 10.0, '', 15.00, '', 0);
 
         ShippingCostCodes.Add(Format(BETFNShippingCostGlobal."Type of Calculation"));
         ShippingCostCodes.Add(BETFNShippingCostGlobal."Shipping Agent Code");
@@ -345,7 +345,7 @@ codeunit 5240905 "Create Shipping Cost"
     procedure Create081ShippingCost5() ShippingCostCodes: List of [Code[30]]
     begin
         Clear(BETFNShippingCostGlobal);
-        CreateShippingCost(BETFNShippingCostGlobal, 2, ShippingLabels.GetUPSTok(), '', ShippingLabels.GetShippingUnit081Tok(), CountryRegionModule.CreateGermany(), 15.0, '', 16.00, '', 0);
+        CreateShippingCost(BETFNShippingCostGlobal, Enum::"BET FN Type of Calculation"::"No. of Shipping Units", ShippingLabels.GetUPSTok(), '', ShippingLabels.GetShippingUnit081Tok(), CountryRegionModule.CreateGermany(), 15.0, '', 16.00, '', 0);
 
         ShippingCostCodes.Add(Format(BETFNShippingCostGlobal."Type of Calculation"));
         ShippingCostCodes.Add(BETFNShippingCostGlobal."Shipping Agent Code");
@@ -359,7 +359,7 @@ codeunit 5240905 "Create Shipping Cost"
     procedure Create081ShippingCost6() ShippingCostCodes: List of [Code[30]]
     begin
         Clear(BETFNShippingCostGlobal);
-        CreateShippingCost(BETFNShippingCostGlobal, 2, ShippingLabels.GetUPSTok(), '', ShippingLabels.GetShippingUnit081Tok(), CountryRegionModule.CreateGermany(), 20.0, '', 25.00, '', 0);
+        CreateShippingCost(BETFNShippingCostGlobal, Enum::"BET FN Type of Calculation"::"No. of Shipping Units", ShippingLabels.GetUPSTok(), '', ShippingLabels.GetShippingUnit081Tok(), CountryRegionModule.CreateGermany(), 20.0, '', 25.00, '', 0);
 
         ShippingCostCodes.Add(Format(BETFNShippingCostGlobal."Type of Calculation"));
         ShippingCostCodes.Add(BETFNShippingCostGlobal."Shipping Agent Code");
@@ -371,9 +371,12 @@ codeunit 5240905 "Create Shipping Cost"
     end;
 
 
-    local procedure CreateShippingCost(var BETFNShippingCost: Record "BET FN Ship. Cost"; TypeOfCalculation: Option; ShippingAgentCode: Code[20];
+    // TODO: Replace Option with Enum once "BET FN Ship. Cost"."Inland/Abroad" is migrated to Enum in the main app (LC0088)
+#pragma warning disable LC0088
+    local procedure CreateShippingCost(var BETFNShippingCost: Record "BET FN Ship. Cost"; TypeOfCalculation: Enum "BET FN Type of Calculation"; ShippingAgentCode: Code[20];
     ShippingAgentServiceCode: Code[10]; ShippingUnit: Code[10]; CountryCode: Code[10]; "Weightto/Volumeto/No.ofShUnit": Decimal; CurrencyCode: Code[10];
     Costs: Decimal; Description: Text[30]; "Inland/Abroad": Option)
+#pragma warning restore LC0088
     begin
         if BETFNShippingCost.Get(TypeOfCalculation, ShippingAgentCode, ShippingAgentServiceCode, ShippingUnit, CountryCode, "Weightto/Volumeto/No.ofShUnit", CurrencyCode) then
             exit;

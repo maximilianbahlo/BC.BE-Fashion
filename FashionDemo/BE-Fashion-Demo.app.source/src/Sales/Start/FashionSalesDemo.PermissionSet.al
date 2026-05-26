@@ -1,15 +1,16 @@
 namespace BeTerna.Fashion.Demo.Sales;
-using Microsoft.Sales.Document;
-using Microsoft.Sales.Customer;
+
 using Microsoft.CRM.Team;
 using Microsoft.Purchases.Document;
+using Microsoft.Sales.Customer;
+using Microsoft.Sales.Document;
 using Microsoft.Warehouse.Document;
 
 permissionset 5594401 "Fashion Sales Demo"
 {
     Access = Internal;
     Assignable = false;
-    Caption = 'Fashion Sales Demo';
+    Caption = 'Fashion Sales Demo', MaxLength = 30;
 
     Permissions =
         codeunit "BE-Fashion Sales Impl" = x,

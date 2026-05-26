@@ -1,10 +1,10 @@
 namespace BeTerna.Fashion.Demo.Sales;
 
-using Microsoft.Warehouse.Document;
-using Microsoft.Warehouse.Setup;
 using BeTerna.Fashion.Demo.Inventory;
 using BeTerna.Fashion.Demo.Purchase;
 using BeTerna.Fashion.Demo.Tool;
+using Microsoft.Warehouse.Document;
+using Microsoft.Warehouse.Setup;
 
 codeunit 5399167 "Create Whse Receipts"
 {
@@ -569,11 +569,11 @@ codeunit 5399167 "Create Whse Receipts"
     var
         WarehouseEmployee: Record "Warehouse Employee";
     begin
-        if WarehouseEmployee.Get(UserId, LocationCode) then
+        if WarehouseEmployee.Get(UserId(), LocationCode) then
             exit;
 
         WarehouseEmployee.Init();
-        WarehouseEmployee."User ID" := CopyStr(UserId, 1, MaxStrLen(WarehouseEmployee."User ID"));
+        WarehouseEmployee."User ID" := CopyStr(UserId(), 1, MaxStrLen(WarehouseEmployee."User ID"));
         WarehouseEmployee."Location Code" := LocationCode;
         WarehouseEmployee.Insert(true);
     end;

@@ -1,6 +1,5 @@
 namespace BeTerna.Fashion.Demo.Pricing;
 
-
 using BeTerna.Fashion.Demo.Tool;
 
 codeunit 5240936 "Create Price Classification"

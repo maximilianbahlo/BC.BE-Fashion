@@ -1,6 +1,7 @@
 namespace BeTerna.Fashion.Demo.Finance;
-using Microsoft.DemoTool;
+
 using BeTerna.Fashion.Demo.Tool;
+using Microsoft.DemoTool;
 using Microsoft.Finance.GeneralLedger.Account;
 
 

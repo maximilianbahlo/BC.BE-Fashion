@@ -1,14 +1,14 @@
 namespace BeTerna.Fashion.Demo.Sales;
 
-using Microsoft.Sales.Document;
-using Microsoft.Inventory.Location;
-using Microsoft.Warehouse.Document;
-using Microsoft.Warehouse.Activity;
-using Microsoft.Warehouse.Request;
-using Microsoft.Warehouse.Journal;
-using Microsoft.Foundation.Shipping;
 using BeTerna.Fashion.Demo.Inventory;
 using BeTerna.Fashion.Demo.Tool;
+using Microsoft.Foundation.Shipping;
+using Microsoft.Inventory.Location;
+using Microsoft.Sales.Document;
+using Microsoft.Warehouse.Activity;
+using Microsoft.Warehouse.Document;
+using Microsoft.Warehouse.Journal;
+using Microsoft.Warehouse.Request;
 
 codeunit 5240952 "Create Sales Ord & Ship"
 {
@@ -66,6 +66,7 @@ codeunit 5240952 "Create Sales Ord & Ship"
 
         Location.Reset();
         Location.SetRange(Code, LocationModule.CreateLocationCentralWarehouseWholesale());
+        Location.SetLoadFields("Code");
         if Location.FindFirst() then begin
             Clear(SalesHeader);
             CreatesSalesOrderWithShipmentForFullWMSLocation(SalesHeader, ItemNo, Location.Code, CustomerCode, VariantCode);
@@ -79,6 +80,7 @@ codeunit 5240952 "Create Sales Ord & Ship"
     begin
         SalesHeader.SetRange("Document Type", SalesHeader."Document Type"::Order);
         SalesHeader.SetRange("Sell-to Customer No.", CustomerCode);
+        SalesHeader.SetLoadFields("No.");
         if not SalesHeader.FindSet() then
             exit(false);
 
@@ -88,7 +90,7 @@ codeunit 5240952 "Create Sales Ord & Ship"
             SalesLine.SetRange(Type, SalesLine.Type::Item);
             SalesLine.SetRange("No.", ItemNo);
             SalesLine.SetRange("Variant Code", VariantCode);
-            if SalesLine.FindFirst() then
+            if not SalesLine.IsEmpty() then
                 exit(true);
             SalesLine.Reset();
         until SalesHeader.Next() = 0;
@@ -130,7 +132,9 @@ codeunit 5240952 "Create Sales Ord & Ship"
         BETFNOrderType.Reset();
         BETFNOrderType.SetRange(Type, BETFNOrderType.Type::Sale);
         BETFNOrderType.SetRange("Check Availability", false);
-        BETFNOrderType.FindLast();
+        BETFNOrderType.SetLoadFields("Code");
+        if not BETFNOrderType.FindLast() then
+            exit;
         SalesHeader."BET FN Order Type Variable" := BETFNOrderType.Code;
         SalesHeader."BET FN Order Season" := SeasonModule.CreateSeasonSpringSummerInYear2024();
         SalesHeader.Validate("Location Code", LocationCode);
@@ -155,6 +159,7 @@ codeunit 5240952 "Create Sales Ord & Ship"
     begin
         WarehouseShipmentLine.SetRange("Source Document", WarehouseActivitySourceDocument);
         WarehouseShipmentLine.SetRange("Source No.", SourceNo);
+        WarehouseShipmentLine.SetLoadFields("No.");
         if not WarehouseShipmentLine.FindFirst() then
             exit;
         exit(WarehouseShipmentLine."No.");
@@ -200,7 +205,7 @@ codeunit 5240952 "Create Sales Ord & Ship"
             exit;
 
         WarehouseActivityHeader."Registering No. Series" := SalesModule.GetLogTok();
-        WarehouseActivityHeader.Modify();
+        WarehouseActivityHeader.Modify(false);
 
         WarehouseActivityLine.Reset();
         WarehouseActivityLine.SetRange("Activity Type", WarehouseActivityHeader.Type);
@@ -225,7 +230,7 @@ codeunit 5240952 "Create Sales Ord & Ship"
 
         repeat
             WarehouseShipmentLine.Validate("Qty. to Ship", 2);
-            WarehouseShipmentLine.Modify();
+            WarehouseShipmentLine.Modify(false);
         until WarehouseShipmentLine.Next() = 0;
     end;
 
@@ -240,9 +245,10 @@ codeunit 5240952 "Create Sales Ord & Ship"
             exit;
 
         CreateShippingAgent(ShippingAgent);
-        WarehouseShipmentHeader.Get(WarehouseShipmentLine."No.");
+        if not WarehouseShipmentHeader.Get(WarehouseShipmentLine."No.") then
+            exit;
         WarehouseShipmentHeader.Validate("Shipping Agent Code", ShippingAgent.Code);
-        WarehouseShipmentHeader.Modify();
+        WarehouseShipmentHeader.Modify(false);
 
         WhseShipmentRelease.Release(WarehouseShipmentHeader);
 
@@ -252,13 +258,13 @@ codeunit 5240952 "Create Sales Ord & Ship"
 
     local procedure CreateShippingAgent(var ShippingAgent: Record "Shipping Agent")
     var
-        DemoShippingAgentCodeLbl: Label 'FDEMO', Locked = true;
+        DemoShippingAgentCodeTok: Label 'FDEMO', Locked = true;
     begin
-        if ShippingAgent.Get(DemoShippingAgentCodeLbl) then
+        if ShippingAgent.Get(DemoShippingAgentCodeTok) then
             exit;
 
         ShippingAgent.Init();
-        ShippingAgent.Validate(Code, DemoShippingAgentCodeLbl);
+        ShippingAgent.Validate(Code, DemoShippingAgentCodeTok);
         ShippingAgent."BET FN Resource No" := LabelMgmt.GetFreightLbl();
         ShippingAgent.Insert(true);
     end;

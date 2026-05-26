@@ -1,9 +1,9 @@
 namespace BeTerna.Fashion.Demo.Sales;
 
 using BeTerna.Fashion.Demo.Core;
-using Microsoft.Sales.Setup;
-using Microsoft.Foundation.NoSeries;
 using BeTerna.Fashion.Demo.Tool;
+using Microsoft.Foundation.NoSeries;
+using Microsoft.Sales.Setup;
 
 codeunit 5240946 "Sales No. Series Setup"
 {
@@ -25,7 +25,7 @@ codeunit 5240946 "Sales No. Series Setup"
     begin
         if not BETFNCommissionSetup.Get() then begin
             BETFNCommissionSetup.Init();
-            BETFNCommissionSetup.Insert();
+            BETFNCommissionSetup.Insert(false);
         end;
 
         Clear(NoSeries);
@@ -36,6 +36,6 @@ codeunit 5240946 "Sales No. Series Setup"
         CoreNo.CreateNoSeriesCode(NoSeries, 'PROVABR', 'Account Documents', true, false, '000001', '');
         BETFNCommissionSetup.Validate("Account Document Nos.", 'PROVABR');
 
-        BETFNCommissionSetup.Modify();
+        BETFNCommissionSetup.Modify(false);
     end;
 }

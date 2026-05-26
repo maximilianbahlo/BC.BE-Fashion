@@ -1,9 +1,9 @@
 namespace BeTerna.Fashion.Demo.Sales;
 
-using Microsoft.Sales.Customer;
 using BeTerna.Fashion.Demo.Core;
 using BeTerna.Fashion.Demo.Inventory;
 using BeTerna.Fashion.Demo.Tool;
+using Microsoft.Sales.Customer;
 
 codeunit 5240951 "Create Ship To Adresses"
 {
@@ -60,6 +60,6 @@ codeunit 5240951 "Create Ship To Adresses"
         ShipToAddress.Validate("City", City);
         ShipToAddress.Validate("Post Code", PostCode);
         ShipToAddress.Validate("Country/Region Code", CountryCode);
-        ShipToAddress.Insert();
+        ShipToAddress.Insert(false);
     end;
 }

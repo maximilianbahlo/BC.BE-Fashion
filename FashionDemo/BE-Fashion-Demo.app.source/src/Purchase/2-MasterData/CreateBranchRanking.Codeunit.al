@@ -135,7 +135,7 @@ codeunit 5240941 "Create Branch Ranking"
         BETFNBranchRanking.Validate(Code, BranchRankingCode);
         BETFNBranchRanking.Validate(Description, Desc);
         BETFNBranchRanking.Validate("Purchaser Code", PurchaserCode);
-        BETFNBranchRanking.Insert();
+        BETFNBranchRanking.Insert(false);
     end;
 
     local procedure CreateBranchRankingLines(var BETFNBranchRankingLines: Record "BET FN Branch Ranking Lines"; BranchRankingCode: Code[10]; LocationCode: Code[10]; Ranking: Decimal; CreateDate: Date; Sequence: Integer)

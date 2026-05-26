@@ -1,12 +1,12 @@
 namespace BeTerna.Fashion.Demo.Inventory;
 
-using Microsoft.Sales.Customer;
-using Microsoft.Inventory.Item;
-using Microsoft.Purchases.Vendor;
-using Microsoft.Sales.Document;
-using Microsoft.Purchases.Document;
-using Microsoft.Warehouse.Document;
 using BeTerna.Fashion.Demo.Tool;
+using Microsoft.Inventory.Item;
+using Microsoft.Purchases.Document;
+using Microsoft.Purchases.Vendor;
+using Microsoft.Sales.Customer;
+using Microsoft.Sales.Document;
+using Microsoft.Warehouse.Document;
 codeunit 5594420 "Create Fashion Document"
 {
     Access = Internal;

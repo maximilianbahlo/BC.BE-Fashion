@@ -115,7 +115,10 @@ codeunit 5240947 "Create Agent"
         exit(BETFNAgentsAssignedGlobal)
     end;
 
+    // TODO: Replace Option with Enum once "BET FN Agent"."Accounting Type" is migrated to Enum in the main app (LC0088)
+#pragma warning disable LC0088
     local procedure CreateAgent(var BETFNAgent: Record "BET FN Agent"; AgentCode: Code[20]; CommissionPctg: Decimal; CommissionCode: Code[20]; Description: Text[50]; AccountingType: Option; AssignedNo: Code[20]; AccountCommission: Code[20])
+#pragma warning restore LC0088
     begin
         if not BETFNAgent.Get(AgentCode) then begin
             BETFNAgent.Init();

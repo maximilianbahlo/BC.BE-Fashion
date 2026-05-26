@@ -61,7 +61,7 @@ codeunit 5240921 "Create Inventory Posting Setup"
             InventoryPostingSetup."Subcontracted Variance Account" := SubVarAcc; // no validate, we don't create Subcontracted Variance Account at any time
             InventoryPostingSetup."Cap. Overhead Variance Account" := CapOverVarAcc; // no validate, we don't create Cap. Overhead Variance Account at any time
             InventoryPostingSetup."Mfg. Overhead Variance Account" := MfgOverVarAcc; // no validate, we don't create Mfg. Overhead Variance Account at any time
-            InventoryPostingSetup.Insert();
+            InventoryPostingSetup.Insert(false);
         end;
     end;
 

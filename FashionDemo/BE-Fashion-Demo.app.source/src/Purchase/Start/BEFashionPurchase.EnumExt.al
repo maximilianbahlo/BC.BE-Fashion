@@ -1,4 +1,5 @@
 namespace BeTerna.Fashion.Demo.Purchase;
+
 using Microsoft.DemoTool;
 
 enumextension 5594404 "BE-Fashion Purchase" extends "Contoso Demo Data Module"

@@ -1,14 +1,14 @@
 namespace BeTerna.Fashion.Demo.Purchase;
 
-using Microsoft.Inventory.Journal;
-using Microsoft.Purchases.Vendor;
-using Microsoft.Inventory.Location;
-using Microsoft.Inventory.Item;
-USING BeTerna.Fashion.Demo.Inventory;
-using Microsoft.Inventory.Posting;
+using BeTerna.Fashion.Demo.Inventory;
 using BeTerna.Fashion.Demo.Tool;
-using Microsoft.Warehouse.Structure;
+using Microsoft.Inventory.Item;
+using Microsoft.Inventory.Journal;
 using Microsoft.Inventory.Ledger;
+using Microsoft.Inventory.Location;
+using Microsoft.Inventory.Posting;
+using Microsoft.Purchases.Vendor;
+using Microsoft.Warehouse.Structure;
 
 codeunit 5594426 "Create Inventory for Item"
 {
@@ -184,57 +184,84 @@ codeunit 5594426 "Create Inventory for Item"
 
     local procedure CreateSimpleInventory(var ItemJournalLine: Record "Item Journal Line"; ItemNo: Code[20]; LocationCode: Code[10])
     var
-        Vendor: Record Vendor;
         Location: Record Location;
         ItemVariant: Record "Item Variant";
     begin
-        Location.Get(LocationCode);
-
-        // Skip In-Transit locations and Fremd Log - they can only be used for transfer orders --> maybe entfernen
-        if Location."Use As In-Transit" or (Location.Code = 'FREMD LOG') then
+        if not Location.Get(LocationCode) then
+            exit;
+        if not IsLocationEligibleForInventory(Location) then
             exit;
 
-        // Check if item is consignment item via vendor - skip item journal posting for consignment items
-        ItemGlobal.Get(ItemNo);
-        if ItemGlobal."Vendor No." <> '' then
-            if Vendor.Get(ItemGlobal."Vendor No.") then
-                if Vendor."BET FN Retail Consignment Type" <> Vendor."BET FN Retail Consignment Type"::" " then
-                    exit;
+        if IsConsignmentItem(ItemNo) then
+            exit;
 
-        // Create Adjustment Bin if Bin Mandatory but no bin exists
-        if Location."Bin Mandatory" then begin
-            if Location."Adjustment Bin Code" = '' then
-                CreateAdjustmentBin(Location);
-            Location.Get(LocationCode); // Reload after creation
-
-        end;
+        EnsureAdjustmentBin(Location, LocationCode);
 
         ItemVariant.Reset();
         ItemVariant.SetRange("Item No.", ItemNo);
+        ItemVariant.SetLoadFields("Code");
         if ItemVariant.FindSet() then
             repeat
-                if ExistsPostedDemoInventory(ItemNo, ItemVariant.Code, LocationCode) then
-                    continue;
-
-                ItemJournalLine.Init();
-                ItemJournalLine.Validate("Journal Template Name", LabelMgmt.GetItemJournalTemplateTok());
-                ItemJournalLine.Validate("Journal Batch Name", LabelMgmt.GetDefaultBatchTok());
-                RecordRef.GetTable(ItemJournalLine);
-                ItemJournalLine.Validate("Line No.", LibraryUtility.GetNewLineNo(RecordRef, ItemJournalLine.FieldNo("Line No.")));
-                ItemJournalLine.Validate("Posting Date", WorkDate());
-                ItemJournalLine.Validate("Entry Type", ItemJournalLine."Entry Type"::"Positive Adjmt.");
-                ItemJournalLine.Validate("Document No.", LabelMgmt.GetFNDemoDataDocNoTok());
-                ItemJournalLine.Validate("Item No.", ItemNo);
-                ItemJournalLine.Validate("Variant Code", ItemVariant.Code);
-                ItemJournalLine.Validate("Gen. Bus. Posting Group", LabelMgmt.GetFNDemoGenPostingGroupTok());
-                ItemJournalLine.Validate("Location Code", LocationCode);
-                if Location."Bin Mandatory" then
-                    ItemJournalLine.Validate("Bin Code", Location."Adjustment Bin Code");
-                ItemJournalLine.Validate(Quantity, GetQuantityFromItemVariant());
-                ItemJournalLine.Validate("Unit Cost", ItemGlobal."Unit Cost");
-                ItemJournalLine.Insert(true);
-                ItemJnlPostLine.Run(ItemJournalLine);
+                if not ExistsPostedDemoInventory(ItemNo, ItemVariant.Code, LocationCode) then
+                    PostItemJournalLine(ItemJournalLine, ItemNo, ItemVariant.Code, Location);
             until ItemVariant.Next() = 0;
+    end;
+
+    local procedure EnsureAdjustmentBin(var Location: Record Location; LocationCode: Code[10])
+    begin
+        if not Location."Bin Mandatory" then
+            exit;
+
+        if Location."Adjustment Bin Code" = '' then
+            CreateAdjustmentBin(Location);
+
+        if not Location.Get(LocationCode) then
+            exit;
+    end;
+
+    local procedure IsLocationEligibleForInventory(Location: Record Location): Boolean
+    begin
+        if Location."Use As In-Transit" then
+            exit(false);
+        if Location.Code = 'FREMD LOG' then
+            exit(false);
+        exit(true);
+    end;
+
+    local procedure IsConsignmentItem(ItemNo: Code[20]): Boolean
+    var
+        Vendor: Record Vendor;
+    begin
+        if not ItemGlobal.Get(ItemNo) then
+            exit(false);
+        if ItemGlobal."Vendor No." = '' then
+            exit(false);
+        Vendor.SetLoadFields("BET FN Retail Consignment Type");
+        if not Vendor.Get(ItemGlobal."Vendor No.") then
+            exit(false);
+        exit(Vendor."BET FN Retail Consignment Type" <> Vendor."BET FN Retail Consignment Type"::" ");
+    end;
+
+    local procedure PostItemJournalLine(var ItemJournalLine: Record "Item Journal Line"; ItemNo: Code[20]; VariantCode: Code[10]; Location: Record Location)
+    begin
+        ItemJournalLine.Init();
+        ItemJournalLine.Validate("Journal Template Name", LabelMgmt.GetItemJournalTemplateTok());
+        ItemJournalLine.Validate("Journal Batch Name", LabelMgmt.GetDefaultBatchTok());
+        RecordRef.GetTable(ItemJournalLine);
+        ItemJournalLine.Validate("Line No.", LibraryUtility.GetNewLineNo(RecordRef, ItemJournalLine.FieldNo("Line No.")));
+        ItemJournalLine.Validate("Posting Date", WorkDate());
+        ItemJournalLine.Validate("Entry Type", ItemJournalLine."Entry Type"::"Positive Adjmt.");
+        ItemJournalLine.Validate("Document No.", LabelMgmt.GetFNDemoDataDocNoTok());
+        ItemJournalLine.Validate("Item No.", ItemNo);
+        ItemJournalLine.Validate("Variant Code", VariantCode);
+        ItemJournalLine.Validate("Gen. Bus. Posting Group", LabelMgmt.GetFNDemoGenPostingGroupTok());
+        ItemJournalLine.Validate("Location Code", Location.Code);
+        if Location."Bin Mandatory" then
+            ItemJournalLine.Validate("Bin Code", Location."Adjustment Bin Code");
+        ItemJournalLine.Validate(Quantity, GetQuantityFromItemVariant());
+        ItemJournalLine.Validate("Unit Cost", ItemGlobal."Unit Cost");
+        ItemJournalLine.Insert(true);
+        ItemJnlPostLine.Run(ItemJournalLine);
     end;
 
     local procedure ExistsPostedDemoInventory(ItemNo: Code[20]; VariantCode: Code[10]; LocationCode: Code[10]): Boolean

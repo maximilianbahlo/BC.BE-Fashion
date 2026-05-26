@@ -1,10 +1,10 @@
 namespace BeTerna.Fashion.Demo.Core;
 
-using Microsoft.Finance.GeneralLedger.Setup;
-using Microsoft.Foundation.NoSeries;
 using BeTerna.Fashion.Demo.Tool;
-using Microsoft.Foundation.UOM;
+using Microsoft.Finance.GeneralLedger.Setup;
 using Microsoft.Foundation.AuditCodes;
+using Microsoft.Foundation.NoSeries;
+using Microsoft.Foundation.UOM;
 
 codeunit 5240899 "Create Posting Setup"
 {
@@ -17,7 +17,7 @@ codeunit 5240899 "Create Posting Setup"
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         SharedLabelProvider: Codeunit "Shared Label Provider";
-        AVISDIFFLbl: Label 'AVISDIFF';
+        AVISDIFFLbl: Label 'AVISDIFF', MaxLength = 10;
         AVISDIFFDescriptionLbl: Label 'Different Advice';
 
 
@@ -32,20 +32,22 @@ codeunit 5240899 "Create Posting Setup"
     local procedure SetPostingGroupSetup()
     begin
         // update Fashion Setup
-        BETFNFashionSetup.Get();
+        if not BETFNFashionSetup.Get() then
+            exit;
         BETFNFashionSetup.Validate("PostWithemptGen.Bus.PosGr.allo", true);
         BETFNFashionSetup.Validate("Non Gross Sales Price necess.", true);
         BETFNFashionSetup.Validate(PostWithEmptVATBusPosGrAllowed, true);
         BETFNFashionSetup.Validate("Single Ident Allowed", true);
-        BETFNFashionSetup.Modify();
+        BETFNFashionSetup.Modify(false);
     end;
 
     local procedure SetupAdviceProcess()
     begin
-        BETFNFashionSetup.Get();
+        if not BETFNFashionSetup.Get() then
+            exit;
         BETFNFashionSetup.Validate("Dif. AdviceGenB. Posting Group", SharedLabelProvider.GetInlandLbl());
         BETFNFashionSetup.Validate("Dif. Advice Reason Code", AVISDIFFLbl);
-        BETFNFashionSetup.Modify();
+        BETFNFashionSetup.Modify(false);
     end;
 
     //GeneralPostingGroup
@@ -56,7 +58,7 @@ codeunit 5240899 "Create Posting Setup"
         GenBusinessPostingGroup.Init();
         GenBusinessPostingGroup.Validate("Code", Code);
         GenBusinessPostingGroup.Validate("Description", Description);
-        GenBusinessPostingGroup.Insert();
+        GenBusinessPostingGroup.Insert(false);
     end;
 
     local procedure CreateGenBusPostingGroups()
@@ -76,7 +78,7 @@ codeunit 5240899 "Create Posting Setup"
         DiffrentAvisReasonCode.Init();
         DiffrentAvisReasonCode.Validate("Code", Code);
         DiffrentAvisReasonCode.Validate("Description", Description);
-        DiffrentAvisReasonCode.Insert();
+        DiffrentAvisReasonCode.Insert(false);
     end;
 
     local procedure CreateDiffAdviceReasonCodeGroups()
@@ -88,10 +90,10 @@ codeunit 5240899 "Create Posting Setup"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"BET FN Fashion Setup", OnAfterInsertEvent, '', false, false)]
-    local procedure OnAfterInsertFashionSetup(var Rec: Record "BET FN Fashion Setup"; RunTrigger: Boolean)
+    local procedure OnAfterInsertFashionSetup(var Rec: Record "BET FN Fashion Setup")
     begin
         Rec.Validate("Non Gross Sales Price necess.", true); //So Cronus runs through, while initializing demo data
         Rec.Validate(PostWithEmptVATBusPosGrAllowed, true);
-        Rec.Modify();
+        Rec.Modify(false);
     end;
 }

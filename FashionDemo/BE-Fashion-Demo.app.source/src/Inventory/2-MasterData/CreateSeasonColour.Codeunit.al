@@ -17,6 +17,38 @@ codeunit 5594418 "Create Season Colour"
     var
         DemoToolHelper: Codeunit "Demo Tool Helper";
     begin
+        // Required for sales order creation even in minimal mode
+        CreateItemSkirtSapporoCrestWithColourBeigeForSeasonSpringSummerInYear2024();
+        CreateItemPantsSlimRiftWithColourRedForSeasonSpringSummerInYear2024();
+        CreateItemSkirtAlinaMirageWithColourWhiteForSeasonSpringSummerInYear2024();
+        CreateItemSkirtAlinaMirageWithColourBlueForSeasonSpringSummerInYear2024();
+        CreateItemBlousePeruVerveWithColourGoldForSeasonSpringSummerInYear2024();
+        CreateItemJeggingsSlimFitEnigmaWithColourGreenForSeasonSpringSummerInYear2024();
+        CreateItemJeggingsSlimFitEnigmaWithColourBlueForSeasonSpringSummerInYear2024();
+        CreateItemSkirtSapporoCrestWithColourPinkForSeasonSpringSummerInYear2024();
+        CreateItemTshirtShirtRiftWithColourWhiteForSeasonSpringSummerInYear2024();
+        CreateItemVestRadiantWithColourBeigeForSeasonSpringSummerInYear2024();
+        CreateItemVestRadiantWithColourGreenForSeasonSpringSummerInYear2024();
+        CreateItemJacketNoirWithColourCognacForSeasonSpringSummerInYear2024();
+        CreateItemHikingBootCrimsonWithoutColourInformationForSeasonSpringSummerInYear2024();
+        CreateItemPantQuasarWithColourBeigeForSeasonSpringSummerInYear2024();
+        CreateItemPantQuasarWithColourGreenForSeasonSpringSummerInYear2024();
+        CreateItemPantQuasarWithColourWineRedForSeasonSpringSummerInYear2024();
+        CreateItemBodyZestWithColourWhiteForSeasonSpringSummerInYear2024();
+        CreateItemPumpsStellarWithColourWhiteForSeasonSpringSummerInYear2024();
+        CreateItemPumpsStellarWithColourRedForSeasonSpringSummerInYear2024();
+        CreateItemSkirtRhapsodyWithColourLightGreenForSeasonSpringSummerInYear2024();
+        CreateItemCupBraPetalWithColourWhiteForSeasonSpringSummerInYear2024();
+        CreateItemCupBraPetalWithColourWineRedForSeasonSpringSummerInYear2024();
+        CreateItemCupBraPetalWithColourRedForSeasonSpringSummerInYear2024();
+        CreateItemSatinLook20VervoWithColourNavyForSeasonSpringSummerInYear2024();
+        CreateItemSatinLook20VervoWithColourGrayForSeasonSpringSummerInYear2024();
+        CreateItemSatinLook20VervoWithColourAnthraciteForSeasonSpringSummerInYear2024();
+        CreateItemSkirtPeggNebulaWithColourYellowForSeasonSpringSummerInYear2024();
+        CreateItemSkirtPeggNebulaWithColourWhiteForSeasonSpringSummerInYear2024();
+        CreateItemSkirtPeggNebulaWithColourBlackForSeasonSpringSummerInYear2024();
+        CreateItemSkirtPeggNebulaWithColourPinkForSeasonSpringSummerInYear2024();
+
         if DemoToolHelper.IsDataCreationTypeMinimal() then
             exit;
 
@@ -29,7 +61,6 @@ codeunit 5594418 "Create Season Colour"
         CreateItemJeggingsSlimFitEnigmaWithColourBrownForSeasonAutumnWinterInYear2019();
         CreateItemJeggingsSlimFitEnigmaWithColourBrownForSeasonSpringSummerInYear2021();
         CreateItemPantsSlimRiftWithColourBlueForSeasonSpringSummerInYear2024();
-        CreateItemPantsSlimRiftWithColourRedForSeasonSpringSummerInYear2024();
         CreateItemTshirtGreenLawRhapsodyWithColourWhiteForSeasonAutumnWinterInYear2019();
         CreateItemTshirtGreenLawRhapsodyWithColourYellowForSeasonAutumnWinterInYear2019();
         CreateItemTshirtGreenLawRhapsodyWithColourLightGreenForSeasonAutumnWinterInYear2019();
@@ -42,7 +73,6 @@ codeunit 5594418 "Create Season Colour"
         CreateItemTshirtWithPrintWithColourBlackWhiteForSeasonAutumnWinterInYear2019();
         CreateItemTshirtWithPrintWithColourBlackForSeasonAutumnWinterInYear2019();
         CreateItemSkirtSapporoCrestWithColourWhiteForSeasonAutumnWinterInYear2025();
-        CreateItemSkirtSapporoCrestWithColourBeigeForSeasonSpringSummerInYear2024();
         CreateItemSkirtSapporoCrestWithColourYellowForSeasonSpringSummerInYear2024();
         CreateItemSkirtSapporoCrestWithColourBlueForSeasonSpringSummerInYear2024();
         CreateItemSkirtSapporoCrestWithColourEspressoForSeasonSpringSummerInYear2024();
@@ -575,6 +605,370 @@ codeunit 5594418 "Create Season Colour"
     begin
         Clear(BETFNSeasonColourGlobal);
         CreateSeasonColour(BETFNSeasonColourGlobal, ItemModule.CreateItemPantsPaninoRhapsody(), ColourModule.CreateColourGreen(), SeasonModule.CreateSeasonAutumnWinterInYear2024());
+
+        Result.Add(BETFNSeasonColourGlobal."Item No."); //PK1
+        Result.Add(BETFNSeasonColourGlobal."Colour Code"); //PK2
+        Result.Add(BETFNSeasonColourGlobal."Season Code"); //PK3
+        exit(Result);
+    end;
+
+    procedure CreateItemSkirtAlinaMirageWithColourWhiteForSeasonSpringSummerInYear2024(): List of [Code[35]]
+    var
+        Result: List of [Code[35]];
+    begin
+        Clear(BETFNSeasonColourGlobal);
+        CreateSeasonColour(BETFNSeasonColourGlobal, ItemModule.CreateItemSkirtAlinaMirage(), ColourModule.CreateColourWhite(), SeasonModule.CreateSeasonSpringSummerInYear2024());
+
+        Result.Add(BETFNSeasonColourGlobal."Item No."); //PK1
+        Result.Add(BETFNSeasonColourGlobal."Colour Code"); //PK2
+        Result.Add(BETFNSeasonColourGlobal."Season Code"); //PK3
+        exit(Result);
+    end;
+
+    procedure CreateItemSkirtAlinaMirageWithColourBlueForSeasonSpringSummerInYear2024(): List of [Code[35]]
+    var
+        Result: List of [Code[35]];
+    begin
+        Clear(BETFNSeasonColourGlobal);
+        CreateSeasonColour(BETFNSeasonColourGlobal, ItemModule.CreateItemSkirtAlinaMirage(), ColourModule.CreateColourBlue(), SeasonModule.CreateSeasonSpringSummerInYear2024());
+
+        Result.Add(BETFNSeasonColourGlobal."Item No."); //PK1
+        Result.Add(BETFNSeasonColourGlobal."Colour Code"); //PK2
+        Result.Add(BETFNSeasonColourGlobal."Season Code"); //PK3
+        exit(Result);
+    end;
+
+    procedure CreateItemBlousePeruVerveWithColourGoldForSeasonSpringSummerInYear2024(): List of [Code[35]]
+    var
+        Result: List of [Code[35]];
+    begin
+        Clear(BETFNSeasonColourGlobal);
+        CreateSeasonColour(BETFNSeasonColourGlobal, ItemModule.CreateItemBlousePeruVerve(), ColourModule.CreateColourGold(), SeasonModule.CreateSeasonSpringSummerInYear2024());
+
+        Result.Add(BETFNSeasonColourGlobal."Item No."); //PK1
+        Result.Add(BETFNSeasonColourGlobal."Colour Code"); //PK2
+        Result.Add(BETFNSeasonColourGlobal."Season Code"); //PK3
+        exit(Result);
+    end;
+
+    procedure CreateItemJeggingsSlimFitEnigmaWithColourGreenForSeasonSpringSummerInYear2024(): List of [Code[35]]
+    var
+        Result: List of [Code[35]];
+    begin
+        Clear(BETFNSeasonColourGlobal);
+        CreateSeasonColour(BETFNSeasonColourGlobal, ItemModule.CreateItemJeggingsSlimFitEnigma(), ColourModule.CreateColourGreen(), SeasonModule.CreateSeasonSpringSummerInYear2024());
+
+        Result.Add(BETFNSeasonColourGlobal."Item No."); //PK1
+        Result.Add(BETFNSeasonColourGlobal."Colour Code"); //PK2
+        Result.Add(BETFNSeasonColourGlobal."Season Code"); //PK3
+        exit(Result);
+    end;
+
+    procedure CreateItemJeggingsSlimFitEnigmaWithColourBlueForSeasonSpringSummerInYear2024(): List of [Code[35]]
+    var
+        Result: List of [Code[35]];
+    begin
+        Clear(BETFNSeasonColourGlobal);
+        CreateSeasonColour(BETFNSeasonColourGlobal, ItemModule.CreateItemJeggingsSlimFitEnigma(), ColourModule.CreateColourBlue(), SeasonModule.CreateSeasonSpringSummerInYear2024());
+
+        Result.Add(BETFNSeasonColourGlobal."Item No."); //PK1
+        Result.Add(BETFNSeasonColourGlobal."Colour Code"); //PK2
+        Result.Add(BETFNSeasonColourGlobal."Season Code"); //PK3
+        exit(Result);
+    end;
+
+    procedure CreateItemSkirtSapporoCrestWithColourPinkForSeasonSpringSummerInYear2024(): List of [Code[35]]
+    var
+        Result: List of [Code[35]];
+    begin
+        Clear(BETFNSeasonColourGlobal);
+        CreateSeasonColour(BETFNSeasonColourGlobal, ItemModule.CreateItemSkirtSapporoCrest(), ColourModule.CreateColourPink(), SeasonModule.CreateSeasonSpringSummerInYear2024());
+
+        Result.Add(BETFNSeasonColourGlobal."Item No."); //PK1
+        Result.Add(BETFNSeasonColourGlobal."Colour Code"); //PK2
+        Result.Add(BETFNSeasonColourGlobal."Season Code"); //PK3
+        exit(Result);
+    end;
+
+    procedure CreateItemTshirtShirtRiftWithColourWhiteForSeasonSpringSummerInYear2024(): List of [Code[35]]
+    var
+        Result: List of [Code[35]];
+    begin
+        Clear(BETFNSeasonColourGlobal);
+        CreateSeasonColour(BETFNSeasonColourGlobal, ItemModule.CreateItemTshirtShirtRift(), ColourModule.CreateColourWhite(), SeasonModule.CreateSeasonSpringSummerInYear2024());
+
+        Result.Add(BETFNSeasonColourGlobal."Item No."); //PK1
+        Result.Add(BETFNSeasonColourGlobal."Colour Code"); //PK2
+        Result.Add(BETFNSeasonColourGlobal."Season Code"); //PK3
+        exit(Result);
+    end;
+
+    procedure CreateItemVestRadiantWithColourBeigeForSeasonSpringSummerInYear2024(): List of [Code[35]]
+    var
+        Result: List of [Code[35]];
+    begin
+        Clear(BETFNSeasonColourGlobal);
+        CreateSeasonColour(BETFNSeasonColourGlobal, ItemModule.CreateItemVestRadiant(), ColourModule.CreateColourBeige(), SeasonModule.CreateSeasonSpringSummerInYear2024());
+
+        Result.Add(BETFNSeasonColourGlobal."Item No."); //PK1
+        Result.Add(BETFNSeasonColourGlobal."Colour Code"); //PK2
+        Result.Add(BETFNSeasonColourGlobal."Season Code"); //PK3
+        exit(Result);
+    end;
+
+    procedure CreateItemVestRadiantWithColourGreenForSeasonSpringSummerInYear2024(): List of [Code[35]]
+    var
+        Result: List of [Code[35]];
+    begin
+        Clear(BETFNSeasonColourGlobal);
+        CreateSeasonColour(BETFNSeasonColourGlobal, ItemModule.CreateItemVestRadiant(), ColourModule.CreateColourGreen(), SeasonModule.CreateSeasonSpringSummerInYear2024());
+
+        Result.Add(BETFNSeasonColourGlobal."Item No."); //PK1
+        Result.Add(BETFNSeasonColourGlobal."Colour Code"); //PK2
+        Result.Add(BETFNSeasonColourGlobal."Season Code"); //PK3
+        exit(Result);
+    end;
+
+    procedure CreateItemJacketNoirWithColourCognacForSeasonSpringSummerInYear2024(): List of [Code[35]]
+    var
+        Result: List of [Code[35]];
+    begin
+        Clear(BETFNSeasonColourGlobal);
+        CreateSeasonColour(BETFNSeasonColourGlobal, ItemModule.CreateItemJacketNoir(), ColourModule.CreateColourCognac(), SeasonModule.CreateSeasonSpringSummerInYear2024());
+
+        Result.Add(BETFNSeasonColourGlobal."Item No."); //PK1
+        Result.Add(BETFNSeasonColourGlobal."Colour Code"); //PK2
+        Result.Add(BETFNSeasonColourGlobal."Season Code"); //PK3
+        exit(Result);
+    end;
+
+    procedure CreateItemHikingBootCrimsonWithoutColourInformationForSeasonSpringSummerInYear2024(): List of [Code[35]]
+    var
+        Result: List of [Code[35]];
+    begin
+        Clear(BETFNSeasonColourGlobal);
+        CreateSeasonColour(BETFNSeasonColourGlobal, ItemModule.CreateItemHikingBootCrimson(), ColourModule.CreateWithoutColourInformation(), SeasonModule.CreateSeasonSpringSummerInYear2024());
+
+        Result.Add(BETFNSeasonColourGlobal."Item No."); //PK1
+        Result.Add(BETFNSeasonColourGlobal."Colour Code"); //PK2
+        Result.Add(BETFNSeasonColourGlobal."Season Code"); //PK3
+        exit(Result);
+    end;
+
+    procedure CreateItemPantQuasarWithColourBeigeForSeasonSpringSummerInYear2024(): List of [Code[35]]
+    var
+        Result: List of [Code[35]];
+    begin
+        Clear(BETFNSeasonColourGlobal);
+        CreateSeasonColour(BETFNSeasonColourGlobal, ItemModule.CreateItemPantQuasar(), ColourModule.CreateColourBeige(), SeasonModule.CreateSeasonSpringSummerInYear2024());
+
+        Result.Add(BETFNSeasonColourGlobal."Item No."); //PK1
+        Result.Add(BETFNSeasonColourGlobal."Colour Code"); //PK2
+        Result.Add(BETFNSeasonColourGlobal."Season Code"); //PK3
+        exit(Result);
+    end;
+
+    procedure CreateItemPantQuasarWithColourGreenForSeasonSpringSummerInYear2024(): List of [Code[35]]
+    var
+        Result: List of [Code[35]];
+    begin
+        Clear(BETFNSeasonColourGlobal);
+        CreateSeasonColour(BETFNSeasonColourGlobal, ItemModule.CreateItemPantQuasar(), ColourModule.CreateColourGreen(), SeasonModule.CreateSeasonSpringSummerInYear2024());
+
+        Result.Add(BETFNSeasonColourGlobal."Item No."); //PK1
+        Result.Add(BETFNSeasonColourGlobal."Colour Code"); //PK2
+        Result.Add(BETFNSeasonColourGlobal."Season Code"); //PK3
+        exit(Result);
+    end;
+
+    procedure CreateItemPantQuasarWithColourWineRedForSeasonSpringSummerInYear2024(): List of [Code[35]]
+    var
+        Result: List of [Code[35]];
+    begin
+        Clear(BETFNSeasonColourGlobal);
+        CreateSeasonColour(BETFNSeasonColourGlobal, ItemModule.CreateItemPantQuasar(), ColourModule.CreateColourWineRed(), SeasonModule.CreateSeasonSpringSummerInYear2024());
+
+        Result.Add(BETFNSeasonColourGlobal."Item No."); //PK1
+        Result.Add(BETFNSeasonColourGlobal."Colour Code"); //PK2
+        Result.Add(BETFNSeasonColourGlobal."Season Code"); //PK3
+        exit(Result);
+    end;
+
+    procedure CreateItemBodyZestWithColourWhiteForSeasonSpringSummerInYear2024(): List of [Code[35]]
+    var
+        Result: List of [Code[35]];
+    begin
+        Clear(BETFNSeasonColourGlobal);
+        CreateSeasonColour(BETFNSeasonColourGlobal, ItemModule.CreateItemBodyZest(), ColourModule.CreateColourWhite(), SeasonModule.CreateSeasonSpringSummerInYear2024());
+
+        Result.Add(BETFNSeasonColourGlobal."Item No."); //PK1
+        Result.Add(BETFNSeasonColourGlobal."Colour Code"); //PK2
+        Result.Add(BETFNSeasonColourGlobal."Season Code"); //PK3
+        exit(Result);
+    end;
+
+    procedure CreateItemPumpsStellarWithColourWhiteForSeasonSpringSummerInYear2024(): List of [Code[35]]
+    var
+        Result: List of [Code[35]];
+    begin
+        Clear(BETFNSeasonColourGlobal);
+        CreateSeasonColour(BETFNSeasonColourGlobal, ItemModule.CreateItemPumpsStellar(), ColourModule.CreateColourWhite(), SeasonModule.CreateSeasonSpringSummerInYear2024());
+
+        Result.Add(BETFNSeasonColourGlobal."Item No."); //PK1
+        Result.Add(BETFNSeasonColourGlobal."Colour Code"); //PK2
+        Result.Add(BETFNSeasonColourGlobal."Season Code"); //PK3
+        exit(Result);
+    end;
+
+    procedure CreateItemPumpsStellarWithColourRedForSeasonSpringSummerInYear2024(): List of [Code[35]]
+    var
+        Result: List of [Code[35]];
+    begin
+        Clear(BETFNSeasonColourGlobal);
+        CreateSeasonColour(BETFNSeasonColourGlobal, ItemModule.CreateItemPumpsStellar(), ColourModule.CreateColourRed(), SeasonModule.CreateSeasonSpringSummerInYear2024());
+
+        Result.Add(BETFNSeasonColourGlobal."Item No."); //PK1
+        Result.Add(BETFNSeasonColourGlobal."Colour Code"); //PK2
+        Result.Add(BETFNSeasonColourGlobal."Season Code"); //PK3
+        exit(Result);
+    end;
+
+    procedure CreateItemSkirtRhapsodyWithColourLightGreenForSeasonSpringSummerInYear2024(): List of [Code[35]]
+    var
+        Result: List of [Code[35]];
+    begin
+        Clear(BETFNSeasonColourGlobal);
+        CreateSeasonColour(BETFNSeasonColourGlobal, ItemModule.CreateItemSkirtRhapsody(), ColourModule.CreateColourLightGreen(), SeasonModule.CreateSeasonSpringSummerInYear2024());
+
+        Result.Add(BETFNSeasonColourGlobal."Item No."); //PK1
+        Result.Add(BETFNSeasonColourGlobal."Colour Code"); //PK2
+        Result.Add(BETFNSeasonColourGlobal."Season Code"); //PK3
+        exit(Result);
+    end;
+
+    procedure CreateItemCupBraPetalWithColourWhiteForSeasonSpringSummerInYear2024(): List of [Code[35]]
+    var
+        Result: List of [Code[35]];
+    begin
+        Clear(BETFNSeasonColourGlobal);
+        CreateSeasonColour(BETFNSeasonColourGlobal, ItemModule.CreateItemCupBraPetal(), ColourModule.CreateColourWhite(), SeasonModule.CreateSeasonSpringSummerInYear2024());
+
+        Result.Add(BETFNSeasonColourGlobal."Item No."); //PK1
+        Result.Add(BETFNSeasonColourGlobal."Colour Code"); //PK2
+        Result.Add(BETFNSeasonColourGlobal."Season Code"); //PK3
+        exit(Result);
+    end;
+
+    procedure CreateItemCupBraPetalWithColourWineRedForSeasonSpringSummerInYear2024(): List of [Code[35]]
+    var
+        Result: List of [Code[35]];
+    begin
+        Clear(BETFNSeasonColourGlobal);
+        CreateSeasonColour(BETFNSeasonColourGlobal, ItemModule.CreateItemCupBraPetal(), ColourModule.CreateColourWineRed(), SeasonModule.CreateSeasonSpringSummerInYear2024());
+
+        Result.Add(BETFNSeasonColourGlobal."Item No."); //PK1
+        Result.Add(BETFNSeasonColourGlobal."Colour Code"); //PK2
+        Result.Add(BETFNSeasonColourGlobal."Season Code"); //PK3
+        exit(Result);
+    end;
+
+    procedure CreateItemCupBraPetalWithColourRedForSeasonSpringSummerInYear2024(): List of [Code[35]]
+    var
+        Result: List of [Code[35]];
+    begin
+        Clear(BETFNSeasonColourGlobal);
+        CreateSeasonColour(BETFNSeasonColourGlobal, ItemModule.CreateItemCupBraPetal(), ColourModule.CreateColourRed(), SeasonModule.CreateSeasonSpringSummerInYear2024());
+
+        Result.Add(BETFNSeasonColourGlobal."Item No."); //PK1
+        Result.Add(BETFNSeasonColourGlobal."Colour Code"); //PK2
+        Result.Add(BETFNSeasonColourGlobal."Season Code"); //PK3
+        exit(Result);
+    end;
+
+    procedure CreateItemSatinLook20VervoWithColourNavyForSeasonSpringSummerInYear2024(): List of [Code[35]]
+    var
+        Result: List of [Code[35]];
+    begin
+        Clear(BETFNSeasonColourGlobal);
+        CreateSeasonColour(BETFNSeasonColourGlobal, ItemModule.CreateItemSatinLook20Vervo(), ColourModule.CreateColourNavy(), SeasonModule.CreateSeasonSpringSummerInYear2024());
+
+        Result.Add(BETFNSeasonColourGlobal."Item No."); //PK1
+        Result.Add(BETFNSeasonColourGlobal."Colour Code"); //PK2
+        Result.Add(BETFNSeasonColourGlobal."Season Code"); //PK3
+        exit(Result);
+    end;
+
+    procedure CreateItemSatinLook20VervoWithColourGrayForSeasonSpringSummerInYear2024(): List of [Code[35]]
+    var
+        Result: List of [Code[35]];
+    begin
+        Clear(BETFNSeasonColourGlobal);
+        CreateSeasonColour(BETFNSeasonColourGlobal, ItemModule.CreateItemSatinLook20Vervo(), ColourModule.CreateColourGray(), SeasonModule.CreateSeasonSpringSummerInYear2024());
+
+        Result.Add(BETFNSeasonColourGlobal."Item No."); //PK1
+        Result.Add(BETFNSeasonColourGlobal."Colour Code"); //PK2
+        Result.Add(BETFNSeasonColourGlobal."Season Code"); //PK3
+        exit(Result);
+    end;
+
+    procedure CreateItemSatinLook20VervoWithColourAnthraciteForSeasonSpringSummerInYear2024(): List of [Code[35]]
+    var
+        Result: List of [Code[35]];
+    begin
+        Clear(BETFNSeasonColourGlobal);
+        CreateSeasonColour(BETFNSeasonColourGlobal, ItemModule.CreateItemSatinLook20Vervo(), ColourModule.CreateColourAnthracite(), SeasonModule.CreateSeasonSpringSummerInYear2024());
+
+        Result.Add(BETFNSeasonColourGlobal."Item No."); //PK1
+        Result.Add(BETFNSeasonColourGlobal."Colour Code"); //PK2
+        Result.Add(BETFNSeasonColourGlobal."Season Code"); //PK3
+        exit(Result);
+    end;
+
+    procedure CreateItemSkirtPeggNebulaWithColourYellowForSeasonSpringSummerInYear2024(): List of [Code[35]]
+    var
+        Result: List of [Code[35]];
+    begin
+        Clear(BETFNSeasonColourGlobal);
+        CreateSeasonColour(BETFNSeasonColourGlobal, ItemModule.CreateItemSkirtPeggNebula(), ColourModule.CreateColourYellow(), SeasonModule.CreateSeasonSpringSummerInYear2024());
+
+        Result.Add(BETFNSeasonColourGlobal."Item No."); //PK1
+        Result.Add(BETFNSeasonColourGlobal."Colour Code"); //PK2
+        Result.Add(BETFNSeasonColourGlobal."Season Code"); //PK3
+        exit(Result);
+    end;
+
+    procedure CreateItemSkirtPeggNebulaWithColourWhiteForSeasonSpringSummerInYear2024(): List of [Code[35]]
+    var
+        Result: List of [Code[35]];
+    begin
+        Clear(BETFNSeasonColourGlobal);
+        CreateSeasonColour(BETFNSeasonColourGlobal, ItemModule.CreateItemSkirtPeggNebula(), ColourModule.CreateColourWhite(), SeasonModule.CreateSeasonSpringSummerInYear2024());
+
+        Result.Add(BETFNSeasonColourGlobal."Item No."); //PK1
+        Result.Add(BETFNSeasonColourGlobal."Colour Code"); //PK2
+        Result.Add(BETFNSeasonColourGlobal."Season Code"); //PK3
+        exit(Result);
+    end;
+
+    procedure CreateItemSkirtPeggNebulaWithColourBlackForSeasonSpringSummerInYear2024(): List of [Code[35]]
+    var
+        Result: List of [Code[35]];
+    begin
+        Clear(BETFNSeasonColourGlobal);
+        CreateSeasonColour(BETFNSeasonColourGlobal, ItemModule.CreateItemSkirtPeggNebula(), ColourModule.CreateColourBlack(), SeasonModule.CreateSeasonSpringSummerInYear2024());
+
+        Result.Add(BETFNSeasonColourGlobal."Item No."); //PK1
+        Result.Add(BETFNSeasonColourGlobal."Colour Code"); //PK2
+        Result.Add(BETFNSeasonColourGlobal."Season Code"); //PK3
+        exit(Result);
+    end;
+
+    procedure CreateItemSkirtPeggNebulaWithColourPinkForSeasonSpringSummerInYear2024(): List of [Code[35]]
+    var
+        Result: List of [Code[35]];
+    begin
+        Clear(BETFNSeasonColourGlobal);
+        CreateSeasonColour(BETFNSeasonColourGlobal, ItemModule.CreateItemSkirtPeggNebula(), ColourModule.CreateColourPink(), SeasonModule.CreateSeasonSpringSummerInYear2024());
 
         Result.Add(BETFNSeasonColourGlobal."Item No."); //PK1
         Result.Add(BETFNSeasonColourGlobal."Colour Code"); //PK2

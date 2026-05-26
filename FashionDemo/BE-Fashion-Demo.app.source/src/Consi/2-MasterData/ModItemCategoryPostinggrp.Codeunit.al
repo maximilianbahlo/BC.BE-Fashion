@@ -1,11 +1,10 @@
 namespace BeTerna.Fashion.Demo.Consi;
 
-
 using BeTerna.Fashion.Demo.Inventory;
-using Microsoft.Purchases.Vendor;
-using Microsoft.Inventory.Item;
-using BeTerna.Fashion.Demo.Tool;
 using BeTerna.Fashion.Demo.Purchase;
+using BeTerna.Fashion.Demo.Tool;
+using Microsoft.Inventory.Item;
+using Microsoft.Purchases.Vendor;
 
 codeunit 5240883 "Mod Item Category Postinggrp"
 {
@@ -74,14 +73,15 @@ codeunit 5240883 "Mod Item Category Postinggrp"
         ItemGlobal.SetRange("Vendor No.", VendorNo);
         if ItemGlobal.FindSet() then
             repeat
-                ItemCategoryGlobal.Get(ItemGlobal."Item Category Code");
-                ItemCategoryGlobal.Validate("BET FN Rtl Con Def Gen Prod PG", InventoryLabelMgmt.GetHandelLbl());
-                ItemCategoryGlobal.Validate("BET FN Rtl Con Def Inv Prod PG", InventoryLabelMgmt.GetInventoryPostingGrp1Tok());
-                ItemCategoryGlobal.Modify(true);
+                if ItemCategoryGlobal.Get(ItemGlobal."Item Category Code") then begin
+                    ItemCategoryGlobal.Validate("BET FN Rtl Con Def Gen Prod PG", InventoryLabelMgmt.GetHandelLbl());
+                    ItemCategoryGlobal.Validate("BET FN Rtl Con Def Inv Prod PG", InventoryLabelMgmt.GetInventoryPostingGrp1Tok());
+                    ItemCategoryGlobal.Modify(true);
+                end;
             until ItemGlobal.Next() = 0;
 
         VendorGlobal."BET FN Retail Consignment Type" := VendorGlobal."BET FN Retail Consignment Type"::"Consignment (Inventory)"; //don't validate, cause of Fashion request, which asks for confirmation from microsoft confirm --> if not confirm than error quit; For customer setup you need it to run through
-        VendorGlobal.Modify();
+        VendorGlobal.Modify(false);
 
         CreateVendorConsgtCondition(BETFNVendorConsgtConditionGlobal, VendorNo, WorkDate(), CalcDate('<+CW>', WorkDate()), 0.3);
         BETFNConsignmentMgtGlobal.UpateItemsAssignedConsignment(VendorGlobal, false);
@@ -98,7 +98,7 @@ codeunit 5240883 "Mod Item Category Postinggrp"
             exit;
 
         Vendor."BET FN Retail Consignment Type" := Vendor."BET FN Retail Consignment Type"::"Consignment (Inventory)";
-        Vendor.Modify();
+        Vendor.Modify(false);
 
         CreateVendorConsgtCondition(BETFNVendorConsgtConditionGlobal, VendorNo, WorkDate(), CalcDate('<+CW>', WorkDate()), 0.3);
     end;
@@ -114,7 +114,7 @@ codeunit 5240883 "Mod Item Category Postinggrp"
             exit;
 
         Item.Validate("BET FN Purchase Type", Item."BET FN Purchase Type"::"Consigned Goods");
-        Item.Modify();
+        Item.Modify(false);
     end;
 
     local procedure SetItemRetailConsignmentType(ItemNo: Code[20])
@@ -128,7 +128,7 @@ codeunit 5240883 "Mod Item Category Postinggrp"
             exit;
 
         Item.Validate("BET FN Retail Consignment Type", Item."BET FN Retail Consignment Type"::"Consignment (Inventory)");
-        Item.Modify();
+        Item.Modify(false);
     end;
 
     local procedure CreateVendorConsgtCondition(var BETFNVendorConsgtCondition: Record "BET FN Vendor Consgt Condition"; VendorNo: Code[20]; StartingDate: Date; EndingDate: Date; Margin: Decimal)

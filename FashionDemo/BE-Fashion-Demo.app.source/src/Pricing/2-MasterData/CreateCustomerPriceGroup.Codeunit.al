@@ -1,8 +1,8 @@
 namespace BeTerna.Fashion.Demo.Pricing;
 
-using Microsoft.Sales.Pricing;
 using BeTerna.Fashion.Demo.Inventory;
 using BeTerna.Fashion.Demo.Tool;
+using Microsoft.Sales.Pricing;
 
 codeunit 5240935 "Create Customer Price Group"
 {

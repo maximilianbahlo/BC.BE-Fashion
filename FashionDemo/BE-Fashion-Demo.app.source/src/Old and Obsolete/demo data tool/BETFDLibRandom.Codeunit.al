@@ -1,5 +1,6 @@
 #pragma warning disable LC0015 // Obsolete codeunit
 #pragma warning disable LC0011
+#pragma warning disable AA0247
 
 /// <summary>
 /// Codeunit BET FD Lib. Random (ID 5594411).
@@ -158,8 +159,8 @@ codeunit 5594411 "BET FD Lib. Random"
     /// <returns>Return value of type Integer.</returns>
     procedure Init(): Integer
     begin
-        // Updates the seed from the current time
-        exit(SetSeed(Time - 000000T));
+        // Updates the seed from the current Time()
+        exit(SetSeed(Time() - 000000T));
     end;
 
     /// <summary>

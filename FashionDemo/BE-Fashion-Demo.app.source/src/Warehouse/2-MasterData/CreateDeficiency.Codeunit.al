@@ -195,7 +195,7 @@ codeunit 5240958 "Create Deficiency"
         BETFNDeficiencyTask.Validate(Description, Description);
         BETFNDeficiencyTask.Validate("Base Quantity", BaseQuantity);
         BETFNDeficiencyTask.Validate("Price (LCY)", Price);
-        BETFNDeficiencyTask.Insert();
+        BETFNDeficiencyTask.Insert(false);
     end;
 
     local procedure CreateDeficiencyTmpltHeaders(var BETFNDeficiencyTmpltHeader: Record "BET FN Deficiency Tmplt Header"; DeficiencyTmpltCode: Code[20]; Description: Text[50])
@@ -215,7 +215,10 @@ codeunit 5240958 "Create Deficiency"
         BETFNDeficiencyTmpltHeader.Insert(true);
     end;
 
+    // TODO: Replace Option with Enum once "BET FN Deficiency Tmplt Line".Type is migrated to Enum in the main app (LC0088)
+#pragma warning disable LC0088
     local procedure CreateDeficiencyTmpltLines(var BETFNDeficiencyTmpltLine: Record "BET FN Deficiency Tmplt Line"; Type: Option; TaskNo: Code[10]; DeficiencyTmpltCode: Code[20]; LineNo: Integer; Description: Text[50])
+#pragma warning restore LC0088
     begin
         if BETFNDeficiencyTmpltLine.Get(DeficiencyTmpltCode, LineNo) then
             exit; // Already exists, skip creation

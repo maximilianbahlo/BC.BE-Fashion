@@ -1,10 +1,10 @@
 namespace BeTerna.Fashion.Demo.Purchase;
 
-using Microsoft.Purchases.Vendor;
 using BeTerna.Fashion.Demo.Core;
+using BeTerna.Fashion.Demo.Finance;
 using BeTerna.Fashion.Demo.Inventory;
 using BeTerna.Fashion.Demo.Tool;
-using BeTerna.Fashion.Demo.Finance;
+using Microsoft.Purchases.Vendor;
 
 
 codeunit 5594486 "Create Vendor"
@@ -954,7 +954,8 @@ codeunit 5594486 "Create Vendor"
 
     local procedure AddVendorType(var Vendor: Record Vendor; VendorNo: Code[20]; FactoryType: Enum "BET FN Vendor Type")
     begin
-        Vendor.Get(VendorNo);
+        if not Vendor.Get(VendorNo) then
+            exit;
         Vendor.Validate("BET FN Vendor Type", FactoryType);
         Vendor.Modify(true);
     end;
@@ -973,7 +974,8 @@ codeunit 5594486 "Create Vendor"
 
     local procedure AddUseVendorColours(var Vendor: Record Vendor; VendorNo: Code[20])
     begin
-        Vendor.Get(VendorNo);
+        if not Vendor.Get(VendorNo) then
+            exit;
         Vendor.Validate("BET FN Use Vendor Colours", true);
         Vendor.Modify(true);
     end;

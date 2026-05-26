@@ -1,4 +1,5 @@
 namespace BeTerna.Fashion.Demo.Core;
+
 using Microsoft.DemoTool;
 
 enumextension 5594401 "BE-Fashion Core" extends "Contoso Demo Data Module"

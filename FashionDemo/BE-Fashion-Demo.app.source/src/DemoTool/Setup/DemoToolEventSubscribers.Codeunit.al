@@ -1,9 +1,10 @@
 namespace BeTerna.Fashion.Demo.Tool;
+
 using Microsoft.DemoTool;
 using Microsoft.Finance.Dimension;
 using Microsoft.Foundation.Company;
-using Microsoft.Sales.Document;
 using Microsoft.Purchases.Document;
+using Microsoft.Sales.Document;
 
 codeunit 5240974 "Demo Tool Event Subscribers"
 {
@@ -12,7 +13,7 @@ codeunit 5240974 "Demo Tool Event Subscribers"
     InherentEntitlements = X;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Contoso Demo Tool", OnBeforeGeneratingDemoData, '', false, false)]
-    local procedure "Contoso Demo Tool_OnBeforeGeneratingDemoData"(Module: Enum "Contoso Demo Data Module"; ContosoDemoDataLevel: Enum "Contoso Demo Data Level")
+    local procedure "Contoso Demo Tool_OnBeforeGeneratingDemoData"()
     var
         BETFNContosoDemoToolSI: Codeunit "BET FN Contoso Demo Tool SI";
     begin
@@ -28,7 +29,7 @@ codeunit 5240974 "Demo Tool Event Subscribers"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Contoso Demo Tool", OnAfterGeneratingDemoData, '', false, false)]
-    local procedure "Contoso Demo Tool_OnAfterGeneratingDemoData"(Module: Enum "Contoso Demo Data Module"; ContosoDemoDataLevel: Enum "Contoso Demo Data Level")
+    local procedure "Contoso Demo Tool_OnAfterGeneratingDemoData"(Module: Enum "Contoso Demo Data Module")
     var
         BETFNContosoDemoToolSI: Codeunit "BET FN Contoso Demo Tool SI";
         DefaultSetupCreation: Codeunit "Default Setup Creation";
@@ -41,7 +42,7 @@ codeunit 5240974 "Demo Tool Event Subscribers"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Header", OnBeforeConfirmKeepExistingDimensions, '', false, false)]
-    local procedure SalesHeader_OnBeforeConfirmKeepExistingDimensions(var SalesHeader: Record "Sales Header"; xSalesHeader: Record "Sales Header"; FieldNo: Integer; OldDimSetID: Integer; var Confirmed: Boolean; var IsHandled: Boolean)
+    local procedure SalesHeader_OnBeforeConfirmKeepExistingDimensions(var Confirmed: Boolean; var IsHandled: Boolean)
     var
         BETFNContosoDemoToolSI: Codeunit "BET FN Contoso Demo Tool SI";
     begin
@@ -52,7 +53,7 @@ codeunit 5240974 "Demo Tool Event Subscribers"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnBeforeConfirmKeepExistingDimensions, '', false, false)]
-    local procedure PurchaseHeader_OnBeforeConfirmKeepExistingDimensions(var PurchaseHeader: Record "Purchase Header"; xPurchaseHeader: Record "Purchase Header"; FieldNo: Integer; OldDimSetID: Integer; var Confirmed: Boolean; var IsHandled: Boolean)
+    local procedure PurchaseHeader_OnBeforeConfirmKeepExistingDimensions(var Confirmed: Boolean; var IsHandled: Boolean)
     var
         BETFNContosoDemoToolSI: Codeunit "BET FN Contoso Demo Tool SI";
     begin
@@ -63,7 +64,7 @@ codeunit 5240974 "Demo Tool Event Subscribers"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::DimensionManagement, OnBeforeCheckDimValuePosting, '', false, false)]
-    local procedure DimensionManagement_OnBeforeCheckDimValuePosting(TableID: array[10] of Integer; No: array[10] of Code[20]; DimSetID: Integer; var IsChecked: Boolean; var IsHandled: Boolean; var DimensionSetEntry: Record "Dimension Set Entry")
+    local procedure DimensionManagement_OnBeforeCheckDimValuePosting(var IsChecked: Boolean; var IsHandled: Boolean)
     var
         BETFNContosoDemoToolSI: Codeunit "BET FN Contoso Demo Tool SI";
     begin
@@ -74,7 +75,7 @@ codeunit 5240974 "Demo Tool Event Subscribers"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"BET FN Fashion Dimension Mgt.", OnBeforeCheckFashionDimensionChangeInFashionSetup, '', false, false)]
-    local procedure FashionDimMgt_OnBeforeCheckFashionDimensionChangeInFashionSetup(var FashionSetupFieldNo: Integer; var DimValue: Code[20]; var xDimValue: Code[20]; var IsHandled: Boolean)
+    local procedure FashionDimMgt_OnBeforeCheckFashionDimensionChangeInFashionSetup(var IsHandled: Boolean)
     var
         BETFNContosoDemoToolSI: Codeunit "BET FN Contoso Demo Tool SI";
     begin
@@ -83,7 +84,7 @@ codeunit 5240974 "Demo Tool Event Subscribers"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Line", OnBeforeCheckShipmentDateBeforeWorkDate, '', false, false)]
-    local procedure SalesLine_OnBeforeCheckShipmentDateBeforeWorkDate(var SalesLine: Record "Sales Line"; xSalesLine: Record "Sales Line"; var HasBeenShown: Boolean; var IsHandled: Boolean)
+    local procedure SalesLine_OnBeforeCheckShipmentDateBeforeWorkDate(var IsHandled: Boolean)
     var
         BETFNContosoDemoToolSI: Codeunit "BET FN Contoso Demo Tool SI";
     begin

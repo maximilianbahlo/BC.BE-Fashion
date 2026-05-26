@@ -5,6 +5,7 @@ table 5594404 "Fashion Demo Data Setup"
     Caption = 'Fashion Demo Data Setup';
     Access = Internal;
     DataClassification = SystemMetadata;
+    DataPerCompany = true;
     InherentPermissions = X;
     InherentEntitlements = X;
 
@@ -13,7 +14,8 @@ table 5594404 "Fashion Demo Data Setup"
         field(1; PK; Code[10])
         {
             Caption = 'PK';
-            ToolTip = 'Primary Key field.';
+            ToolTip = 'Specifies the primary key.';
+            NotBlank = true;
         }
         field(2; "Data Creation Type"; Enum "Data Creation Type")
         {
@@ -43,6 +45,7 @@ table 5594404 "Fashion Demo Data Setup"
             Caption = 'Change Default Values';
             ToolTip = 'Specifies whether the Demo Tool changes default values for certain setup tables.';
             InitValue = true;
+            AllowInCustomizations = AsReadWrite;
         }
     }
 

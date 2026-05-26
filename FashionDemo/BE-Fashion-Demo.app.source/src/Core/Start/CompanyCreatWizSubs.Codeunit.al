@@ -27,7 +27,8 @@ codeunit 5240980 "Company CreatWiz Subs"
             FashionDemoDataSetup.Insert(true);
         end;
 
-        FashionDemoDataSetupOld.Get();
+        FashionDemoDataSetupOld.SetLoadFields("Data Creation Type");
+        if FashionDemoDataSetupOld.Get() then; // old setup may not exist, copy what we can
         FashionDemoDataSetup.Validate("Data Creation Type", FashionDemoDataSetupOld."Data Creation Type");
 
         FashionDemoDataSetup.Modify(true);

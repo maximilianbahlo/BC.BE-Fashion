@@ -302,7 +302,7 @@ codeunit 5240885 "Create Size Translations"
 
         if CountryRegion.Get(CountryCode) then begin
             CountryRegion.Validate("BET FN Reference Size", true);
-            CountryRegion.Modify();
+            CountryRegion.Modify(false);
         end;
 
         BETFNCountrySizeTranln.Init();

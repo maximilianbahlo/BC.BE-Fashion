@@ -7,6 +7,8 @@ codeunit 5240915 "Demo Tool Helper"
     Access = Internal;
     InherentPermissions = X;
     InherentEntitlements = X;
+    Permissions =
+        tabledata "Fashion Demo Data Setup" = r;
 
 
     var
@@ -91,6 +93,7 @@ codeunit 5240915 "Demo Tool Helper"
         LanguageNotSupportedErr: Label 'The demo data can only be created with German (Germany) as the global language. Current language: %1. Please change the global language to German (Germany) and try again.', Comment = '%1 = Current Language Name';
         CurrentLanguageId: Integer;
     begin
+        DemoDataSetup.SetLoadFields("Enforce German Language");
         if DemoDataSetup.Get() then
             if not DemoDataSetup."Enforce German Language" then
                 exit;
@@ -98,10 +101,12 @@ codeunit 5240915 "Demo Tool Helper"
         InitializeConstants();
         CurrentLanguageId := GlobalLanguage();
 
-        if CurrentLanguageId <> GermanLanguageId then
+        if CurrentLanguageId <> GermanLanguageId then begin
+            WindowsLanguage.SetLoadFields("Name");
             if WindowsLanguage.Get(CurrentLanguageId) then
                 Error(LanguageNotSupportedErr, WindowsLanguage.Name)
             else
                 Error(LanguageNotSupportedErr, Format(CurrentLanguageId));
+        end;
     end;
 }

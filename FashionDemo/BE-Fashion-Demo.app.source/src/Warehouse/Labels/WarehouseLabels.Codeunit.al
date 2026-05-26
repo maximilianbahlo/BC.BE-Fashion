@@ -8,44 +8,44 @@ codeunit 5240959 "Warehouse Labels"
         // ========================================
         // DEFICIENCY TASK CODES
         // ========================================
-        DeficiencyCode01Tok: Label '01', Locked = true;
-        DeficiencyCode02Tok: Label '02', Locked = true;
-        DeficiencyCode03Tok: Label '03', Locked = true;
-        DeficiencyCode30Tok: Label '30', Locked = true;
-        DeficiencyCode31Tok: Label '31', Locked = true;
-        DeficiencyCode32Tok: Label '32', Locked = true;
-        DeficiencyCode33Tok: Label '33', Locked = true;
-        DeficiencyCode36Tok: Label '36', Locked = true;
+        DeficiencyCode01Tok: Label '01', Locked = true, MaxLength = 10;
+        DeficiencyCode02Tok: Label '02', Locked = true, MaxLength = 10;
+        DeficiencyCode03Tok: Label '03', Locked = true, MaxLength = 10;
+        DeficiencyCode30Tok: Label '30', Locked = true, MaxLength = 10;
+        DeficiencyCode31Tok: Label '31', Locked = true, MaxLength = 10;
+        DeficiencyCode32Tok: Label '32', Locked = true, MaxLength = 10;
+        DeficiencyCode33Tok: Label '33', Locked = true, MaxLength = 10;
+        DeficiencyCode36Tok: Label '36', Locked = true, MaxLength = 10;
 
         // ========================================
         // DEFICIENCY TASK DESCRIPTIONS
         // ========================================
-        AdminEffortLess200Lbl: Label 'Administration effort (debit note amount less € 200,00)';
-        AdminEffortMore200Lbl: Label 'Administration effort (debit note amount more than € 200,00)';
-        CartonsNotNumberedLbl: Label 'Cartons were not numbered consecutively';
-        ConsignorNotPrintedLbl: Label 'Consignor was not printed on the carton';
-        ExpensesPerBranchLbl: Label 'Expenses per Branch / Article ( € 2,50 x Number of Branches )';
-        MoreworkAtDischargeLbl: Label 'Morework at discharge because of goods for other consignees';
-        OtherLbl: Label 'Other';
-        ReceiverNotPrintedLbl: Label 'Receiver was not printed on the carton';
+        AdminEffortLess200Lbl: Label 'Administration effort (debit note amount less € 200,00)', MaxLength = 80;
+        AdminEffortMore200Lbl: Label 'Administration effort (debit note amount more than € 200,00)', MaxLength = 80;
+        CartonsNotNumberedLbl: Label 'Cartons were not numbered consecutively', MaxLength = 80;
+        ConsignorNotPrintedLbl: Label 'Consignor was not printed on the carton', MaxLength = 80;
+        ExpensesPerBranchLbl: Label 'Expenses per Branch / Article ( € 2,50 x Number of Branches )', MaxLength = 80;
+        MoreworkAtDischargeLbl: Label 'Morework at discharge because of goods for other consignees', MaxLength = 80;
+        OtherLbl: Label 'Other', MaxLength = 80;
+        ReceiverNotPrintedLbl: Label 'Receiver was not printed on the carton', MaxLength = 80;
 
         // ========================================
         // DEFICIENCY TEMPLATE CODES
         // ========================================
-        TemplateMLV0002Tok: Label 'MLV0002', Locked = true;
-        TemplateMLV0003Tok: Label 'MLV0003', Locked = true;
+        TemplateMLV0002Tok: Label 'MLV0002', Locked = true, MaxLength = 20;
+        TemplateMLV0003Tok: Label 'MLV0003', Locked = true, MaxLength = 20;
 
         // ========================================
         // DEFICIENCY TEMPLATE DESCRIPTIONS
         // ========================================
-        ExpensesLbl: Label 'Expenses';
-        SmallTestsLbl: Label 'Small tests';
+        ExpensesLbl: Label 'Expenses', MaxLength = 50;
+        SmallTestsLbl: Label 'Small tests', MaxLength = 50;
 
         // ========================================
         // DEFICIENCY TEMPLATE LINE HEADLINES
         // ========================================
-        AdditionalExpensesLbl: Label 'Additional expenses';
-        CartonsHeadlineLbl: Label 'Cartons';
+        AdditionalExpensesLbl: Label 'Additional expenses', MaxLength = 50;
+        CartonsHeadlineLbl: Label 'Cartons', MaxLength = 50;
 
     // ========================================
     // GETTERS: DEFICIENCY TASK CODES

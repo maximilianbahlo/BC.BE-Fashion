@@ -1,14 +1,15 @@
 namespace BeTerna.Fashion.Demo.Inventory;
 
-using Microsoft.Inventory.Item.Catalog;
-using Microsoft.Inventory.Item;
 using BeTerna.Fashion.Demo.Tool;
 using Microsoft.Foundation.NoSeries;
+using Microsoft.Inventory.Item;
+using Microsoft.Inventory.Item.Catalog;
 
 codeunit 5240973 "Create GTIN"
 {
     Access = Internal;
     Permissions =
+        tabledata "BET FN Fashion Setup" = r,
         tabledata "Item Reference" = i,
         tabledata "Item Variant" = r;
 
@@ -3168,9 +3169,12 @@ codeunit 5240973 "Create GTIN"
         NoSeries: Codeunit "No. Series";
 
     begin
-        FashionSetup.Get();
+        FashionSetup.SetLoadFields("GTIN Codes");
+        if not FashionSetup.Get() then
+            exit;
         FashionSetup.TestField("GTIN Codes");
 
+        ItemVariant.SetLoadFields("Item No.", Code, "BET FN Size Run", "BET FN Size", "BET FN Colour", Description);
         if not ItemVariant.Get(ItemNo, VariantCode) then // must exist
             exit;
 
@@ -3180,6 +3184,7 @@ codeunit 5240973 "Create GTIN"
         ItemReference.Validate("Reference No.");
         ItemReference.Validate("Item No.", ItemVariant."Item No.");
         ItemReference.Validate("Variant Code", ItemVariant.Code);
+        ItemReference.Validate("Unit of Measure", UnitOfMessure);
         ItemReference.Validate("BET FN Size Run", ItemVariant."BET FN Size Run");
         ItemReference.Validate("BET FN Size", ItemVariant."BET FN Size");
         ItemReference.Validate("BET FN Colour", ItemVariant."BET FN Colour");

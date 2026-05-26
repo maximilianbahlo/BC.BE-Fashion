@@ -5,9 +5,11 @@ using System.Environment;
 
 page 5594404 "Fashion Demo Data Setup"
 {
+    Caption = 'Fashion Demo Data Setup';
     PageType = Card;
     SourceTable = "Fashion Demo Data Setup";
     ApplicationArea = All;
+    UsageCategory = Administration;
     Extensible = true;
     InherentPermissions = X;
     InherentEntitlements = X;
@@ -18,6 +20,7 @@ page 5594404 "Fashion Demo Data Setup"
         {
             group(General)
             {
+                Caption = 'General';
                 field(PK; Rec.PK)
                 {
                     Visible = false;

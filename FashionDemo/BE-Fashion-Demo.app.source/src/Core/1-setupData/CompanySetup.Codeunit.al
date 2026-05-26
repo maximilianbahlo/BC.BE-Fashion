@@ -9,6 +9,7 @@ codeunit 5240897 "Company Setup"
     Access = Internal;
     Permissions =
         tabledata "BET FN Fashion Setup" = RM,
+        tabledata "BET FN Season" = r,
         tabledata "Company Information" = rm,
         tabledata "Purchases & Payables Setup" = rm,
         tabledata "Sales & Receivables Setup" = rm,
@@ -161,6 +162,7 @@ codeunit 5240897 "Company Setup"
         Season.SetRange("Starting Date", 0D, ReferenceDate);
         Season.SetFilter("End Date", '>=%1', ReferenceDate);
         Season.SetFilter("Season Type", '<>%1', Season."Season Type"::"Complete Year");
+        Season.SetLoadFields("Code");
         if Season.FindLast() then begin
             SeasonCode := Season.Code;
             exit(true);
@@ -170,6 +172,7 @@ codeunit 5240897 "Company Setup"
         Season.SetRange("Starting Date", 0D, ReferenceDate);
         Season.SetFilter("End Date", '>=%1', ReferenceDate);
         Season.SetRange("Season Type", Season."Season Type"::"Complete Year");
+        Season.SetLoadFields("Code");
         if Season.FindLast() then begin
             SeasonCode := Season.Code;
             exit(true);

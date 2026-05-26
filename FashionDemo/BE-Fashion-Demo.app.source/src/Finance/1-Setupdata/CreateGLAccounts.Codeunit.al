@@ -1,7 +1,8 @@
 namespace BeTerna.Fashion.Demo.Finance;
+
+using BeTerna.Fashion.Demo.Tool;
 using Microsoft.Finance.GeneralLedger.Account;
 using Microsoft.Finance.GeneralLedger.Setup;
-using BeTerna.Fashion.Demo.Tool;
 using Microsoft.Finance.VAT.Setup;
 
 codeunit 5240916 "Create GL Accounts"
@@ -9,7 +10,9 @@ codeunit 5240916 "Create GL Accounts"
     Access = Internal;
     Permissions =
         tabledata "G/L Account" = RI,
-        tabledata "General Posting Setup" = RI;
+        tabledata "Gen. Product Posting Group" = ri,
+        tabledata "General Posting Setup" = RI,
+        tabledata "VAT Business Posting Group" = ri;
 
 
     var
@@ -43,7 +46,7 @@ codeunit 5240916 "Create GL Accounts"
         VATBusPostingGroup.Insert(true);
     end;
 
-    local procedure CreateGenProdPostingGroupHandel();
+    local procedure CreateGenProdPostingGroupHandel()
 
     begin
         CreateGenPostingGroup(
@@ -53,7 +56,7 @@ codeunit 5240916 "Create GL Accounts"
         );
     end;
 
-    local procedure CreateGenPostingGroupRohmat();
+    local procedure CreateGenPostingGroupRohmat()
     begin
         CreateGenPostingGroup(
             SharedLabelProvider.GetRohmatTok(),
@@ -144,7 +147,7 @@ codeunit 5240916 "Create GL Accounts"
         GeneralPostingSetup.Validate("Gen. Bus. Posting Group", GenBusPostingGroup);
         GeneralPostingSetup.Validate("Gen. Prod. Posting Group", GenProdPostingGroup);
         GeneralPostingSetup.Validate("Inventory Adjmt. Account", '3960');
-        GeneralPostingSetup.Insert();
+        GeneralPostingSetup.Insert(false);
     end;
 
     local procedure CreateGenPostingSetups()

@@ -8,38 +8,38 @@ codeunit 5240895 "Purchase General Labels"
         // ========================================
         // BRANCH RANKING CODES
         // ========================================
-        BranchRankingCode122Tok: Label '122', Locked = true;
-        BranchRankingCode123Tok: Label '123', Locked = true;
+        BranchRankingCode122Tok: Label '122', Locked = true, MaxLength = 10;
+        BranchRankingCode123Tok: Label '123', Locked = true, MaxLength = 10;
 
         // ========================================
         // BRANCH RANKING DESCRIPTIONS
         // ========================================
-        BranchRankingDescPantsIndivDistributionLbl: Label 'Pants indiv. Distribution';
-        BranchRankingDescSkirtsLbl: Label 'Skirts';
+        BranchRankingDescPantsIndivDistributionLbl: Label 'Pants indiv. Distribution', MaxLength = 30;
+        BranchRankingDescSkirtsLbl: Label 'Skirts', MaxLength = 30;
 
         // ========================================
         // OVER RECEIPT CODES
         // ========================================
-        OverReceiptCode10Tok: Label 'OVERRCPT10', Locked = true;
+        OverReceiptCode10Tok: Label 'OVERRCPT10', Locked = true, MaxLength = 20;
 
         // ========================================
         // OVER RECEIPT DESCRIPTIONS
         // ========================================
-        OverReceiptDescLbl: Label 'Over receipt up to 10% of quantity';
+        OverReceiptDescLbl: Label 'Over receipt up to 10% of quantity', MaxLength = 100;
 
         // ========================================
         // SUPPLIER CODES
         // ========================================
-        SupplierCode001Tok: Label '001', Locked = true;
-        SupplierCode01Tok: Label '01', Locked = true;
-        SupplierCode1Tok: Label '1', Locked = true;
+        SupplierCode001Tok: Label '001', Locked = true, MaxLength = 10;
+        SupplierCode01Tok: Label '01', Locked = true, MaxLength = 10;
+        SupplierCode1Tok: Label '1', Locked = true, MaxLength = 10;
 
         // ========================================
         // SUPPLIER DESCRIPTIONS
         // ========================================
-        SupplierDescDiscountsFor1602Lbl: Label 'Discounts for 16/02';
-        SupplierDescStandardConditionLbl: Label 'Standard condition';
-        SupplierDescTestLbl: Label 'Test';
+        SupplierDescDiscountsFor1602Lbl: Label 'Discounts for 16/02', MaxLength = 30;
+        SupplierDescStandardConditionLbl: Label 'Standard condition', MaxLength = 30;
+        SupplierDescTestLbl: Label 'Test', MaxLength = 30;
 
     // ========================================
     // GETTERS: BRANCH RANKING CODES

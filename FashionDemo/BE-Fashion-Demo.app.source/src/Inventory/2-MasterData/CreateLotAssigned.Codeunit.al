@@ -1,7 +1,7 @@
 namespace BeTerna.Fashion.Demo.Inventory;
 
-using BeTerna.Fashion.Inventory.Lot.Document;
 using BeTerna.Fashion.Inventory.Lot;
+using BeTerna.Fashion.Inventory.Lot.Document;
 using Microsoft.Inventory.Item;
 
 codeunit 5399151 "Create Lot Assigned"
@@ -178,12 +178,14 @@ codeunit 5399151 "Create Lot Assigned"
     var
         DefaultLotHeader: Record "Default Lot Header";
         LotHeader: Record "BET FN Lot Header";
+        ItemNotFoundForLotErr: Label 'Der Artikel fuer Vorgabelot %1 konnte nicht erzeugt oder ermittelt werden.', Comment = '%1 = Lot Code';
+        DefaultLotNotFoundErr: Label 'Das Vorgabelot %1 existiert nicht. Die Zuweisung zum Artikel %2 kann nicht ausgefuehrt werden.', Comment = '%1 = Lot Code, %2 = Item No.';
     begin
         if ItemNo = '' then
-            Error('Der Artikel fuer Vorgabelot %1 konnte nicht erzeugt oder ermittelt werden.', LotCode);
+            Error(ItemNotFoundForLotErr, LotCode);
 
         if not DefaultLotHeader.Get(LotCode) then
-            Error('Das Vorgabelot %1 existiert nicht. Die Zuweisung zum Artikel %2 kann nicht ausgefuehrt werden.', LotCode, ItemNo);
+            Error(DefaultLotNotFoundErr, LotCode, ItemNo);
 
         if not CanCreateLotForItem(ItemNo, LotCode, DefaultLotHeader."Source Code") then begin
             DeleteLotIfExists(ItemNo, LotCode);
@@ -233,76 +235,109 @@ codeunit 5399151 "Create Lot Assigned"
         BETFNLotDetailLine.SetRange("Lot Code", LotHeader."Lot Code");
         HasLotDetailLines := not BETFNLotDetailLine.IsEmpty();
 
-        if HasLotDetailLines then begin
-            if LotHeader."Size Run Type" <> DefaultLotHeader."Source Type" then begin
-                LotHeader."Size Run Type" := DefaultLotHeader."Source Type";
-                IsModified := true;
-            end;
-
-            if LotHeader."Size Run Type Code" <> DefaultLotHeader."Source Code" then begin
-                LotHeader."Size Run Type Code" := DefaultLotHeader."Source Code";
-                IsModified := true;
-            end;
-
-            case DefaultLotHeader."Source Type" of
-                DefaultLotHeader."Source Type"::"Size Run":
-                    begin
-                        if LotHeader."Size Run" <> DefaultLotHeader."Source Code" then begin
-                            LotHeader."Size Run" := DefaultLotHeader."Source Code";
-                            IsModified := true;
-                        end;
-                        if LotHeader."Size Run Group" <> '' then begin
-                            LotHeader."Size Run Group" := '';
-                            IsModified := true;
-                        end;
-                    end;
-                DefaultLotHeader."Source Type"::"Size Run Group":
-                    begin
-                        if LotHeader."Size Run Group" <> DefaultLotHeader."Source Code" then begin
-                            LotHeader."Size Run Group" := DefaultLotHeader."Source Code";
-                            IsModified := true;
-                        end;
-                        if LotHeader."Size Run" <> '' then begin
-                            LotHeader."Size Run" := '';
-                            IsModified := true;
-                        end;
-                    end;
-            end;
-        end else begin
-            if LotHeader."Size Run Type" <> DefaultLotHeader."Source Type" then begin
-                LotHeader.Validate("Size Run Type", DefaultLotHeader."Source Type");
-                IsModified := true;
-            end;
-
-            if LotHeader."Size Run Type Code" <> DefaultLotHeader."Source Code" then begin
-                LotHeader.Validate("Size Run Type Code", DefaultLotHeader."Source Code");
-                IsModified := true;
-            end;
-        end;
+        if HasLotDetailLines then
+            IsModified := UpdateLotHeaderWithDetailLines(LotHeader, DefaultLotHeader)
+        else
+            IsModified := UpdateLotHeaderWithoutDetailLines(LotHeader, DefaultLotHeader);
 
         if IsModified then
             LotHeader.Modify(true);
+    end;
+
+    local procedure UpdateLotHeaderWithDetailLines(var LotHeader: Record "BET FN Lot Header"; DefaultLotHeader: Record "Default Lot Header"): Boolean
+    var
+        IsModified: Boolean;
+    begin
+        if LotHeader."Size Run Type" <> DefaultLotHeader."Source Type" then begin
+            LotHeader."Size Run Type" := DefaultLotHeader."Source Type";
+            IsModified := true;
+        end;
+
+        if LotHeader."Size Run Type Code" <> DefaultLotHeader."Source Code" then begin
+            LotHeader."Size Run Type Code" := DefaultLotHeader."Source Code";
+            IsModified := true;
+        end;
+
+        case DefaultLotHeader."Source Type" of
+            DefaultLotHeader."Source Type"::"Size Run":
+                IsModified := UpdateLotHeaderSizeRun(LotHeader, DefaultLotHeader."Source Code") or IsModified;
+            DefaultLotHeader."Source Type"::"Size Run Group":
+                IsModified := UpdateLotHeaderSizeRunGroup(LotHeader, DefaultLotHeader."Source Code") or IsModified;
+        end;
+
+        exit(IsModified);
+    end;
+
+    local procedure UpdateLotHeaderSizeRun(var LotHeader: Record "BET FN Lot Header"; SourceCode: Code[10]): Boolean
+    var
+        IsModified: Boolean;
+    begin
+        if LotHeader."Size Run" <> SourceCode then begin
+            LotHeader."Size Run" := SourceCode;
+            IsModified := true;
+        end;
+        if LotHeader."Size Run Group" <> '' then begin
+            LotHeader."Size Run Group" := '';
+            IsModified := true;
+        end;
+        exit(IsModified);
+    end;
+
+    local procedure UpdateLotHeaderSizeRunGroup(var LotHeader: Record "BET FN Lot Header"; SourceCode: Code[10]): Boolean
+    var
+        IsModified: Boolean;
+    begin
+        if LotHeader."Size Run Group" <> SourceCode then begin
+            LotHeader."Size Run Group" := SourceCode;
+            IsModified := true;
+        end;
+        if LotHeader."Size Run" <> '' then begin
+            LotHeader."Size Run" := '';
+            IsModified := true;
+        end;
+        exit(IsModified);
+    end;
+
+    local procedure UpdateLotHeaderWithoutDetailLines(var LotHeader: Record "BET FN Lot Header"; DefaultLotHeader: Record "Default Lot Header"): Boolean
+    var
+        IsModified: Boolean;
+    begin
+        if LotHeader."Size Run Type" <> DefaultLotHeader."Source Type" then begin
+            LotHeader.Validate("Size Run Type", DefaultLotHeader."Source Type");
+            IsModified := true;
+        end;
+
+        if LotHeader."Size Run Type Code" <> DefaultLotHeader."Source Code" then begin
+            LotHeader.Validate("Size Run Type Code", DefaultLotHeader."Source Code");
+            IsModified := true;
+        end;
+
+        exit(IsModified);
     end;
 
     local procedure ItemHasAssignedSizeRun(ItemNo: Code[20]; SizeRunCode: Code[10]): Boolean
     var
         BETFNSizeRunsAssigned: Record "BET FN Size Runs Assigned";
     begin
-        exit(BETFNSizeRunsAssigned.Get(SizeRunCode, ItemNo));
+        BETFNSizeRunsAssigned.SetRange("Size Run", SizeRunCode);
+        BETFNSizeRunsAssigned.SetRange("Item No.", ItemNo);
+        exit(not BETFNSizeRunsAssigned.IsEmpty());
     end;
 
     local procedure CanCreateLotForItem(ItemNo: Code[20]; LotCode: Code[10]; SizeRunCode: Code[10]): Boolean
     var
         DefaultLotDetailLine: Record "Default Lot Detail Line";
         ItemVariant: Record "Item Variant";
+        NoDefaultLotLinesErr: Label 'Fuer Vorgabelot %1 und Groessengang %2 existieren keine Vorgabelot-Zeilen. Die Zuweisung zum Artikel %3 kann nicht ausgefuehrt werden.', Comment = '%1 = Lot Code, %2 = Size Run Code, %3 = Item No.';
     begin
         if not ItemHasAssignedSizeRun(ItemNo, SizeRunCode) then
             exit(false);
 
         DefaultLotDetailLine.SetRange("Default Lot No.", LotCode);
         DefaultLotDetailLine.SetRange("Size Run", SizeRunCode);
+        DefaultLotDetailLine.SetLoadFields("Size");
         if not DefaultLotDetailLine.FindSet() then
-            Error('Fuer Vorgabelot %1 und Groessengang %2 existieren keine Vorgabelot-Zeilen. Die Zuweisung zum Artikel %3 kann nicht ausgefuehrt werden.', LotCode, SizeRunCode, ItemNo);
+            Error(NoDefaultLotLinesErr, LotCode, SizeRunCode, ItemNo);
 
         repeat
             if not FindItemVariantForSize(ItemNo, SizeRunCode, DefaultLotDetailLine.Size, ItemVariant) then
@@ -315,11 +350,8 @@ codeunit 5399151 "Create Lot Assigned"
     local procedure CreateLotDetailLines(ItemNo: Code[20]; LotCode: Code[10]; SizeRunCode: Code[10])
     var
         BETFNLotDetailLine: Record "BET FN Lot Detail Line";
-        BETFNColoursAssigned: Record "BET FN Colours Assigned";
         DefaultLotDetailLine: Record "Default Lot Detail Line";
-        ItemVariant: Record "Item Variant";
-        SizeCode: Code[10];
-        MatchedAtLeastOneColour: Boolean;
+        NoDefaultLotLinesForCreateErr: Label 'Fuer Vorgabelot %1 und Groessengang %2 existieren keine Vorgabelot-Zeilen. Die Zuweisung zum Artikel %3 kann nicht ausgefuehrt werden.', Comment = '%1 = Lot Code, %2 = Size Run Code, %3 = Item No.';
     begin
         BETFNLotDetailLine.SetRange("Item No.", ItemNo);
         BETFNLotDetailLine.SetRange("Lot Code", LotCode);
@@ -331,29 +363,40 @@ codeunit 5399151 "Create Lot Assigned"
         DefaultLotDetailLine.SetRange("Size Run", SizeRunCode);
 
         if not DefaultLotDetailLine.FindSet() then
-            Error('Fuer Vorgabelot %1 und Groessengang %2 existieren keine Vorgabelot-Zeilen. Die Zuweisung zum Artikel %3 kann nicht ausgefuehrt werden.', LotCode, SizeRunCode, ItemNo);
+            Error(NoDefaultLotLinesForCreateErr, LotCode, SizeRunCode, ItemNo);
+
+        repeat
+            CreateLotDetailLineForSize(ItemNo, LotCode, SizeRunCode, DefaultLotDetailLine);
+        until DefaultLotDetailLine.Next() = 0;
+    end;
+
+    local procedure CreateLotDetailLineForSize(ItemNo: Code[20]; LotCode: Code[10]; SizeRunCode: Code[10]; DefaultLotDetailLine: Record "Default Lot Detail Line")
+    var
+        BETFNColoursAssigned: Record "BET FN Colours Assigned";
+        ItemVariant: Record "Item Variant";
+        SizeCode: Code[10];
+        MatchedAtLeastOneColour: Boolean;
+        NoVariantForSizeErr: Label 'Fuer Artikel %1 existiert keine Variante fuer Groessengang %2 und Groesse %3. Das Lot %4 kann nicht zugewiesen werden.', Comment = '%1 = Item No., %2 = Size Run Code, %3 = Size Code, %4 = Lot Code';
+    begin
+        SizeCode := DefaultLotDetailLine.Size;
+        MatchedAtLeastOneColour := false;
 
         BETFNColoursAssigned.Reset();
         BETFNColoursAssigned.SetRange("Item No.", ItemNo);
+        BETFNColoursAssigned.SetLoadFields("Colour Code");
+        if BETFNColoursAssigned.FindSet() then
+            repeat
+                if FindItemVariantForSizeAndColour(ItemNo, SizeRunCode, SizeCode, BETFNColoursAssigned."Colour Code", ItemVariant) then begin
+                    MatchedAtLeastOneColour := true;
+                    BETFNLotMgt.CreateLotDetailLine(ItemNo, LotCode, ItemVariant.Code, DefaultLotDetailLine.Quantity);
+                end;
+            until BETFNColoursAssigned.Next() = 0;
 
-        repeat
-            SizeCode := DefaultLotDetailLine.Size;
-            MatchedAtLeastOneColour := false;
-
-            if BETFNColoursAssigned.FindSet() then
-                repeat
-                    if FindItemVariantForSizeAndColour(ItemNo, SizeRunCode, SizeCode, BETFNColoursAssigned."Colour Code", ItemVariant) then begin
-                        MatchedAtLeastOneColour := true;
-                        BETFNLotMgt.CreateLotDetailLine(ItemNo, LotCode, ItemVariant.Code, DefaultLotDetailLine.Quantity);
-                    end;
-                until BETFNColoursAssigned.Next() = 0;
-
-            if not MatchedAtLeastOneColour then
-                if FindItemVariantForSize(ItemNo, SizeRunCode, SizeCode, ItemVariant) then
-                    BETFNLotMgt.CreateLotDetailLine(ItemNo, LotCode, ItemVariant.Code, DefaultLotDetailLine.Quantity)
-                else
-                    Error('Fuer Artikel %1 existiert keine Variante fuer Groessengang %2 und Groesse %3. Das Lot %4 kann nicht zugewiesen werden.', ItemNo, SizeRunCode, SizeCode, LotCode);
-        until DefaultLotDetailLine.Next() = 0;
+        if not MatchedAtLeastOneColour then
+            if FindItemVariantForSize(ItemNo, SizeRunCode, SizeCode, ItemVariant) then
+                BETFNLotMgt.CreateLotDetailLine(ItemNo, LotCode, ItemVariant.Code, DefaultLotDetailLine.Quantity)
+            else
+                Error(NoVariantForSizeErr, ItemNo, SizeRunCode, SizeCode, LotCode);
     end;
 
     local procedure DeleteLotIfExists(ItemNo: Code[20]; LotCode: Code[10])

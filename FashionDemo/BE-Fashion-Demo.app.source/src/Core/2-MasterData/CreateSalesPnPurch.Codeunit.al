@@ -1,7 +1,7 @@
 namespace BeTerna.Fashion.Demo.Core;
 
-using Microsoft.CRM.Team;
 using BeTerna.Fashion.Demo.Tool;
+using Microsoft.CRM.Team;
 
 codeunit 5240903 "Create Sales Pn/Purch"
 {

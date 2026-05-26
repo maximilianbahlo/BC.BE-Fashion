@@ -24,7 +24,7 @@ codeunit 5240907 "Fashion Dimension"
         CollarShapeFilterCaptionLbl: Label 'Collar shape Filter';
         ButtonDownTok: Label 'BD', Locked = true;
         ButtonDownLbl: Label 'Button Down';
-        KentTok: Label 'KENT';
+        KentTok: Label 'KENT', Locked = true;
         KentLbl: Label 'Kent';
         LapelTok: Label 'RV', Locked = true;
         LapelLbl: Label 'Lapel';
@@ -185,35 +185,35 @@ codeunit 5240907 "Fashion Dimension"
     procedure CreateButtonDownDimension(): Code[10]
     begin
         Clear(BETFNFashionDimensionsGlobal);
-        CreateFashionDimensions(1, ButtonDownTok, ButtonDownLbl);
+        InsertFashionDimension1(ButtonDownTok, ButtonDownLbl);
         exit(ButtonDownTok);
     end;
 
     procedure CreateKentDimension(): Code[10]
     begin
         Clear(BETFNFashionDimensionsGlobal);
-        CreateFashionDimensions(1, KentTok, KentLbl);
+        InsertFashionDimension1(KentTok, KentLbl);
         exit(KentTok);
     end;
 
     procedure CreateLapelDimension(): Code[10]
     begin
         Clear(BETFNFashionDimensionsGlobal);
-        CreateFashionDimensions(1, LapelTok, LapelLbl);
+        InsertFashionDimension1(LapelTok, LapelLbl);
         exit(LapelTok);
     end;
 
     procedure CreateStandUpDimension(): Code[10]
     begin
         Clear(BETFNFashionDimensionsGlobal);
-        CreateFashionDimensions(1, StandUpTok, StandUpLbl);
+        InsertFashionDimension1(StandUpTok, StandUpLbl);
         exit(StandUpTok);
     end;
 
     procedure CreateVNeckDimension(): Code[10]
     begin
         Clear(BETFNFashionDimensionsGlobal);
-        CreateFashionDimensions(1, VNeckTok, VNeckLbl);
+        InsertFashionDimension1(VNeckTok, VNeckLbl);
         exit(VNeckTok);
     end;
 
@@ -227,28 +227,28 @@ codeunit 5240907 "Fashion Dimension"
     procedure CreateHalfSleevesDimension(): Code[10]
     begin
         Clear(BETFNFashionDimensionsGlobal);
-        CreateFashionDimensions(2, HalfSleevesTok, HalfSleevesLbl);
+        InsertFashionDimension2(HalfSleevesTok, HalfSleevesLbl);
         exit(HalfSleevesTok);
     end;
 
     procedure CreateShortSleeveDimension(): Code[10]
     begin
         Clear(BETFNFashionDimensionsGlobal);
-        CreateFashionDimensions(2, ShortSleeveTok, ShortSleeveLbl);
+        InsertFashionDimension2(ShortSleeveTok, ShortSleeveLbl);
         exit(ShortSleeveTok);
     end;
 
     procedure CreateLongSleeveDimension(): Code[10]
     begin
         Clear(BETFNFashionDimensionsGlobal);
-        CreateFashionDimensions(2, LongSleeveTok, LongSleeveLbl);
+        InsertFashionDimension2(LongSleeveTok, LongSleeveLbl);
         exit(LongSleeveTok);
     end;
 
     procedure CreateWithoutSleevesDimension(): Code[10]
     begin
         Clear(BETFNFashionDimensionsGlobal);
-        CreateFashionDimensions(2, WithoutSleevesTok, WithoutSleevesLbl);
+        InsertFashionDimension2(WithoutSleevesTok, WithoutSleevesLbl);
         exit(WithoutSleevesTok);
     end;
 
@@ -262,35 +262,35 @@ codeunit 5240907 "Fashion Dimension"
     procedure CreateComfortFitDimension(): Code[10]
     begin
         Clear(BETFNFashionDimensionsGlobal);
-        CreateFashionDimensions(3, ComfortFitTok, ComfortFitLbl);
+        InsertFashionDimension3(ComfortFitTok, ComfortFitLbl);
         exit(ComfortFitTok);
     end;
 
     procedure CreateLooseFitDimension(): Code[10]
     begin
         Clear(BETFNFashionDimensionsGlobal);
-        CreateFashionDimensions(3, LooseFitTok, LooseFitLbl);
+        InsertFashionDimension3(LooseFitTok, LooseFitLbl);
         exit(LooseFitTok);
     end;
 
     procedure CreateModernFitDimension(): Code[10]
     begin
         Clear(BETFNFashionDimensionsGlobal);
-        CreateFashionDimensions(3, ModernFitTok, ModernFitLbl);
+        InsertFashionDimension3(ModernFitTok, ModernFitLbl);
         exit(ModernFitTok);
     end;
 
     procedure CreateRegularFitDimension(): Code[10]
     begin
         Clear(BETFNFashionDimensionsGlobal);
-        CreateFashionDimensions(3, RegularFitTok, RegularFitLbl);
+        InsertFashionDimension3(RegularFitTok, RegularFitLbl);
         exit(RegularFitTok);
     end;
 
     procedure CreateSlimFitDimension(): Code[10]
     begin
         Clear(BETFNFashionDimensionsGlobal);
-        CreateFashionDimensions(3, SlimFitTok, SlimFitLbl);
+        InsertFashionDimension3(SlimFitTok, SlimFitLbl);
         exit(SlimFitTok);
     end;
 
@@ -304,42 +304,42 @@ codeunit 5240907 "Fashion Dimension"
     procedure CreateRegularFitPantsDimension(): Code[10]
     begin
         Clear(BETFNFashionDimensionsGlobal);
-        CreateFashionDimensions(4, RegularFitPantsTok, RegularFitPantsLbl);
+        InsertFashionDimension4(RegularFitPantsTok, RegularFitPantsLbl);
         exit(RegularFitPantsTok);
     end;
 
     procedure CreateStraightFitDimension(): Code[10]
     begin
         Clear(BETFNFashionDimensionsGlobal);
-        CreateFashionDimensions(4, StraightFitTok, StraightFitLbl);
+        InsertFashionDimension4(StraightFitTok, StraightFitLbl);
         exit(StraightFitTok);
     end;
 
     procedure CreateSlimFitPantsDimension(): Code[10]
     begin
         Clear(BETFNFashionDimensionsGlobal);
-        CreateFashionDimensions(4, SlimFitPantsTok, SlimFitPantsLbl);
+        InsertFashionDimension4(SlimFitPantsTok, SlimFitPantsLbl);
         exit(SlimFitPantsTok);
     end;
 
     procedure CreateBootcutDimension(): Code[10]
     begin
         Clear(BETFNFashionDimensionsGlobal);
-        CreateFashionDimensions(4, BootcutTok, BootcutLbl);
+        InsertFashionDimension4(BootcutTok, BootcutLbl);
         exit(BootcutTok);
     end;
 
     procedure CreateHighWaistDimension(): Code[10]
     begin
         Clear(BETFNFashionDimensionsGlobal);
-        CreateFashionDimensions(4, HighWaistTok, HighWaistLbl);
+        InsertFashionDimension4(HighWaistTok, HighWaistLbl);
         exit(HighWaistTok);
     end;
 
     procedure CreateLowWaistDimension(): Code[10]
     begin
         Clear(BETFNFashionDimensionsGlobal);
-        CreateFashionDimensions(4, LowWaistTok, LowWaistLbl);
+        InsertFashionDimension4(LowWaistTok, LowWaistLbl);
         exit(LowWaistTok);
     end;
 
@@ -353,42 +353,42 @@ codeunit 5240907 "Fashion Dimension"
     procedure CreateHeelHeight2CMDimension(): Code[10]
     begin
         Clear(BETFNFashionDimensionsGlobal);
-        CreateFashionDimensions(5, HeelHeight2CMTok, HeelHeight2CMLbl);
+        InsertFashionDimension5(HeelHeight2CMTok, HeelHeight2CMLbl);
         exit(HeelHeight2CMTok);
     end;
 
     procedure CreateHeelHeight3CMDimension(): Code[10]
     begin
         Clear(BETFNFashionDimensionsGlobal);
-        CreateFashionDimensions(5, HeelHeight3CMTok, HeelHeight3CMLbl);
+        InsertFashionDimension5(HeelHeight3CMTok, HeelHeight3CMLbl);
         exit(HeelHeight3CMTok);
     end;
 
     procedure CreateHeelHeight4CMDimension(): Code[10]
     begin
         Clear(BETFNFashionDimensionsGlobal);
-        CreateFashionDimensions(5, HeelHeight4CMTok, HeelHeight4CMLbl);
+        InsertFashionDimension5(HeelHeight4CMTok, HeelHeight4CMLbl);
         exit(HeelHeight4CMTok);
     end;
 
     procedure CreateHeelHeight5CMDimension(): Code[10]
     begin
         Clear(BETFNFashionDimensionsGlobal);
-        CreateFashionDimensions(5, HeelHeight5CMTok, HeelHeight5CMLbl);
+        InsertFashionDimension5(HeelHeight5CMTok, HeelHeight5CMLbl);
         exit(HeelHeight5CMTok);
     end;
 
     procedure CreateHeelHeight6CMDimension(): Code[10]
     begin
         Clear(BETFNFashionDimensionsGlobal);
-        CreateFashionDimensions(5, HeelHeight6CMTok, HeelHeight6CMLbl);
+        InsertFashionDimension5(HeelHeight6CMTok, HeelHeight6CMLbl);
         exit(HeelHeight6CMTok);
     end;
 
     procedure CreateHeelHeight7CMDimension(): Code[10]
     begin
         Clear(BETFNFashionDimensionsGlobal);
-        CreateFashionDimensions(5, HeelHeight7CMTok, HeelHeight7CMLbl);
+        InsertFashionDimension5(HeelHeight7CMTok, HeelHeight7CMLbl);
         exit(HeelHeight7CMTok);
     end;
 
@@ -402,21 +402,21 @@ codeunit 5240907 "Fashion Dimension"
     procedure CreateLeatherSoleDimension(): Code[10]
     begin
         Clear(BETFNFashionDimensionsGlobal);
-        CreateFashionDimensions(6, LeatherSoleTok, LeatherSoleLbl);
+        InsertFashionDimension6(LeatherSoleTok, LeatherSoleLbl);
         exit(LeatherSoleTok);
     end;
 
     procedure CreateFauxLeatherSoleDimension(): Code[10]
     begin
         Clear(BETFNFashionDimensionsGlobal);
-        CreateFashionDimensions(6, FauxLeatherSoleTok, FauxLeatherSoleLbl);
+        InsertFashionDimension6(FauxLeatherSoleTok, FauxLeatherSoleLbl);
         exit(FauxLeatherSoleTok);
     end;
 
     procedure CreateRubberSoleDimension(): Code[10]
     begin
         Clear(BETFNFashionDimensionsGlobal);
-        CreateFashionDimensions(6, RubberSoleTok, RubberSoleLbl);
+        InsertFashionDimension6(RubberSoleTok, RubberSoleLbl);
         exit(RubberSoleTok);
     end;
 
@@ -430,28 +430,28 @@ codeunit 5240907 "Fashion Dimension"
     procedure CreateSuedeDimension(): Code[10]
     begin
         Clear(BETFNFashionDimensionsGlobal);
-        CreateFashionDimensions(7, SuedeTok, SuedeLbl);
+        InsertFashionDimension7(SuedeTok, SuedeLbl);
         exit(SuedeTok);
     end;
 
     procedure CreateCowhideDimension(): Code[10]
     begin
         Clear(BETFNFashionDimensionsGlobal);
-        CreateFashionDimensions(7, CowhideTok, CowhideLbl);
+        InsertFashionDimension7(CowhideTok, CowhideLbl);
         exit(CowhideTok);
     end;
 
     procedure CreateTextilBreathableDimension(): Code[10]
     begin
         Clear(BETFNFashionDimensionsGlobal);
-        CreateFashionDimensions(7, TextilBreathableTok, TextilBreathableLbl);
+        InsertFashionDimension7(TextilBreathableTok, TextilBreathableLbl);
         exit(TextilBreathableTok);
     end;
 
     procedure CreateJerseyDimension(): Code[10]
     begin
         Clear(BETFNFashionDimensionsGlobal);
-        CreateFashionDimensions(7, JerseyTok, JerseyLbl);
+        InsertFashionDimension7(JerseyTok, JerseyLbl);
         exit(JerseyTok);
     end;
 
@@ -466,7 +466,7 @@ codeunit 5240907 "Fashion Dimension"
             BETFNFashionSetup.Validate(FDim5, HeelHeightTok);
             BETFNFashionSetup.Validate(FDim6, SolesTok);
             BETFNFashionSetup.Validate(FDim7, LiningTok);
-            BETFNFashionSetup.Modify();
+            BETFNFashionSetup.Modify(false);
         end;
     end;
 
@@ -482,68 +482,87 @@ codeunit 5240907 "Fashion Dimension"
         end;
     end;
 
-    local procedure CreateFashionDimensions(FNDimID: Integer; FNDimCode: Code[20]; FNDimDesc: Text[50])
+    local procedure InsertFashionDimension1(FNDimCode: Code[20]; FNDimDesc: Text[50])
     var
         BETFNFashionDimension1: Record "BET FN Fashion Dimension 1";
+    begin
+        if not BETFNFashionDimension1.Get(FNDimCode) then begin
+            BETFNFashionDimension1.Init();
+            BETFNFashionDimension1.Validate(Code, FNDimCode);
+            BETFNFashionDimension1.Validate(Description, FNDimDesc);
+            BETFNFashionDimension1.Insert(true);
+        end;
+    end;
+
+    local procedure InsertFashionDimension2(FNDimCode: Code[20]; FNDimDesc: Text[50])
+    var
         BETFNFashionDimension2: Record "BET FN Fashion Dimension 2";
+    begin
+        if not BETFNFashionDimension2.Get(FNDimCode) then begin
+            BETFNFashionDimension2.Init();
+            BETFNFashionDimension2.Validate(Code, FNDimCode);
+            BETFNFashionDimension2.Validate(Description, FNDimDesc);
+            BETFNFashionDimension2.Insert(true);
+        end;
+    end;
+
+    local procedure InsertFashionDimension3(FNDimCode: Code[20]; FNDimDesc: Text[50])
+    var
         BETFNFashionDimension3: Record "BET FN Fashion Dimension 3";
+    begin
+        if not BETFNFashionDimension3.Get(FNDimCode) then begin
+            BETFNFashionDimension3.Init();
+            BETFNFashionDimension3.Validate(Code, FNDimCode);
+            BETFNFashionDimension3.Validate(Description, FNDimDesc);
+            BETFNFashionDimension3.Insert(true);
+        end;
+    end;
+
+    local procedure InsertFashionDimension4(FNDimCode: Code[20]; FNDimDesc: Text[50])
+    var
         BETFNFashionDimension4: Record "BET FN Fashion Dimension 4";
+    begin
+        if not BETFNFashionDimension4.Get(FNDimCode) then begin
+            BETFNFashionDimension4.Init();
+            BETFNFashionDimension4.Validate(Code, FNDimCode);
+            BETFNFashionDimension4.Validate(Description, FNDimDesc);
+            BETFNFashionDimension4.Insert(true);
+        end;
+    end;
+
+    local procedure InsertFashionDimension5(FNDimCode: Code[20]; FNDimDesc: Text[50])
+    var
         BETFNFashionDimension5: Record "BET FN Fashion Dimension 5";
+    begin
+        if not BETFNFashionDimension5.Get(FNDimCode) then begin
+            BETFNFashionDimension5.Init();
+            BETFNFashionDimension5.Validate(Code, FNDimCode);
+            BETFNFashionDimension5.Validate(Description, FNDimDesc);
+            BETFNFashionDimension5.Insert(true);
+        end;
+    end;
+
+    local procedure InsertFashionDimension6(FNDimCode: Code[20]; FNDimDesc: Text[50])
+    var
         BETFNFashionDimension6: Record "BET FN Fashion Dimension 6";
+    begin
+        if not BETFNFashionDimension6.Get(FNDimCode) then begin
+            BETFNFashionDimension6.Init();
+            BETFNFashionDimension6.Validate(Code, FNDimCode);
+            BETFNFashionDimension6.Validate(Description, FNDimDesc);
+            BETFNFashionDimension6.Insert(true);
+        end;
+    end;
+
+    local procedure InsertFashionDimension7(FNDimCode: Code[20]; FNDimDesc: Text[50])
+    var
         BETFNFashionDimension7: Record "BET FN Fashion Dimension 7";
     begin
-        case
-            FNDimID of
-            1:
-                if not BETFNFashionDimension1.Get(FNDimCode) then begin
-                    BETFNFashionDimension1.Init();
-                    BETFNFashionDimension1.Validate(Code, FNDimCode);
-                    BETFNFashionDimension1.Validate(Description, FNDimDesc);
-                    BETFNFashionDimension1.Insert(true);
-                end;
-            2:
-
-                if not BETFNFashionDimension2.Get(FNDimCode) then begin
-                    BETFNFashionDimension2.Init();
-                    BETFNFashionDimension2.Validate(Code, FNDimCode);
-                    BETFNFashionDimension2.Validate(Description, FNDimDesc);
-                    BETFNFashionDimension2.Insert(true);
-                end;
-            3:
-                if not BETFNFashionDimension3.Get(FNDimCode) then begin
-                    BETFNFashionDimension3.Init();
-                    BETFNFashionDimension3.Validate(Code, FNDimCode);
-                    BETFNFashionDimension3.Validate(Description, FNDimDesc);
-                    BETFNFashionDimension3.Insert(true);
-                end;
-            4:
-                if not BETFNFashionDimension4.Get(FNDimCode) then begin
-                    BETFNFashionDimension4.Init();
-                    BETFNFashionDimension4.Validate(Code, FNDimCode);
-                    BETFNFashionDimension4.Validate(Description, FNDimDesc);
-                    BETFNFashionDimension4.Insert(true);
-                end;
-            5:
-                if not BETFNFashionDimension5.Get(FNDimCode) then begin
-                    BETFNFashionDimension5.Init();
-                    BETFNFashionDimension5.Validate(Code, FNDimCode);
-                    BETFNFashionDimension5.Validate(Description, FNDimDesc);
-                    BETFNFashionDimension5.Insert(true);
-                end;
-            6:
-                if not BETFNFashionDimension6.Get(FNDimCode) then begin
-                    BETFNFashionDimension6.Init();
-                    BETFNFashionDimension6.Validate(Code, FNDimCode);
-                    BETFNFashionDimension6.Validate(Description, FNDimDesc);
-                    BETFNFashionDimension6.Insert(true);
-                end;
-            7:
-                if not BETFNFashionDimension7.Get(FNDimCode) then begin
-                    BETFNFashionDimension7.Init();
-                    BETFNFashionDimension7.Validate(Code, FNDimCode);
-                    BETFNFashionDimension7.Validate(Description, FNDimDesc);
-                    BETFNFashionDimension7.Insert(true);
-                end;
+        if not BETFNFashionDimension7.Get(FNDimCode) then begin
+            BETFNFashionDimension7.Init();
+            BETFNFashionDimension7.Validate(Code, FNDimCode);
+            BETFNFashionDimension7.Validate(Description, FNDimDesc);
+            BETFNFashionDimension7.Insert(true);
         end;
     end;
 }

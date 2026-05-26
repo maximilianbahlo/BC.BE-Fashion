@@ -6,18 +6,18 @@ codeunit 5399150 "Lot Labels"
     SingleInstance = true;
 
     var
-        LotCode001Tok: Label '001', Locked = true;
-        LotCode002Tok: Label '002', Locked = true;
-        LotCode003Tok: Label '003', Locked = true;
-        LotCode004Tok: Label '004', Locked = true;
-        LotCode005Tok: Label '005', Locked = true;
-        LotCode006Tok: Label '006', Locked = true;
-        LotCode007Tok: Label '007', Locked = true;
-        LotCode008Tok: Label '008', Locked = true;
-        LotCode009Tok: Label '009', Locked = true;
-        LotCode010Tok: Label '010', Locked = true;
-        LotCode011Tok: Label '011', Locked = true;
-        LotCode012Tok: Label '012', Locked = true;
+        LotCode001Tok: Label '001', Locked = true, MaxLength = 10;
+        LotCode002Tok: Label '002', Locked = true, MaxLength = 10;
+        LotCode003Tok: Label '003', Locked = true, MaxLength = 10;
+        LotCode004Tok: Label '004', Locked = true, MaxLength = 10;
+        LotCode005Tok: Label '005', Locked = true, MaxLength = 10;
+        LotCode006Tok: Label '006', Locked = true, MaxLength = 10;
+        LotCode007Tok: Label '007', Locked = true, MaxLength = 10;
+        LotCode008Tok: Label '008', Locked = true, MaxLength = 10;
+        LotCode009Tok: Label '009', Locked = true, MaxLength = 10;
+        LotCode010Tok: Label '010', Locked = true, MaxLength = 10;
+        LotCode011Tok: Label '011', Locked = true, MaxLength = 10;
+        LotCode012Tok: Label '012', Locked = true, MaxLength = 10;
 
     procedure GetLotCode001Tok(): Code[10]
     begin

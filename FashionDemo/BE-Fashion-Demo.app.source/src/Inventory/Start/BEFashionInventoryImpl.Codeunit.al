@@ -1,7 +1,8 @@
 namespace BeTerna.Fashion.Demo.Inventory;
-using Microsoft.DemoTool;
-using Microsoft.DemoData.Foundation;
+
 using BeTerna.Fashion.Demo.Tool;
+using Microsoft.DemoData.Foundation;
+using Microsoft.DemoTool;
 
 
 codeunit 5240930 "BE-Fashion Inventory Impl" implements "Contoso Demo Data Module"

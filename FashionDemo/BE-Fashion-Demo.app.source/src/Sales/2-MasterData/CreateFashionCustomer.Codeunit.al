@@ -1,10 +1,10 @@
 namespace BeTerna.Fashion.Demo.Sales;
 
 using BeTerna.Fashion.Demo.Core;
-using Microsoft.Sales.Customer;
 using BeTerna.Fashion.Demo.Inventory;
-using BeTerna.Fashion.Demo.Tool;
 using BeTerna.Fashion.Demo.Pricing;
+using BeTerna.Fashion.Demo.Tool;
+using Microsoft.Sales.Customer;
 
 codeunit 5240966 "Create Fashion Customer"
 {
@@ -1120,7 +1120,8 @@ codeunit 5240966 "Create Fashion Customer"
 
     procedure IsHeadEstablishmentAndOrganizationUnitTrendyWays()
     begin
-        FashionCustomerGlobal.Get(10200);
+        if not FashionCustomerGlobal.Get('10200') then
+            exit;
         FashionCustomerGlobal.Validate("BET FN Is Head Establishment", true);
         FashionCustomerGlobal.Validate("BET FN Is Organization Unit", true);
         FashionCustomerGlobal.Validate("BET FN Is Customer", true);
@@ -1129,7 +1130,8 @@ codeunit 5240966 "Create Fashion Customer"
 
     procedure IsHeadEstablishmentAndOrganizationUnitEssenElegance1()
     begin
-        FashionCustomerGlobal.Get(53637);
+        if not FashionCustomerGlobal.Get('53637') then
+            exit;
         FashionCustomerGlobal.Validate("BET FN Is Head Establishment", true);
         FashionCustomerGlobal.Validate("BET FN Is Organization Unit", true);
         FashionCustomerGlobal.Validate("BET FN Is Customer", true);
@@ -1138,7 +1140,8 @@ codeunit 5240966 "Create Fashion Customer"
 
     procedure IsHeadEstablishmentAndOrganizationUnitEssenElegance3()
     begin
-        FashionCustomerGlobal.Get(54782);
+        if not FashionCustomerGlobal.Get('54782') then
+            exit;
         FashionCustomerGlobal.Validate("BET FN Is Head Establishment", true);
         FashionCustomerGlobal.Validate("BET FN Is Organization Unit", true);
         FashionCustomerGlobal.Validate("BET FN Is Customer", true);
@@ -1147,7 +1150,8 @@ codeunit 5240966 "Create Fashion Customer"
 
     procedure AssignHeadEstablishmentAndOrganizationUnitEtherealEleganceKG00()
     begin
-        FashionCustomerGlobal.Get(90000);
+        if not FashionCustomerGlobal.Get('90000') then
+            exit;
         FashionCustomerGlobal.Validate("BET FN Is Head Establishment", true);
         FashionCustomerGlobal.Validate("BET FN Is Organization Unit", true);
         FashionCustomerGlobal.Validate("BET FN Is Customer", true);
@@ -1156,7 +1160,8 @@ codeunit 5240966 "Create Fashion Customer"
 
     procedure AssignHeadEstablishmentAndOrganizationUnitEtherealEleganceKG01()
     begin
-        FashionCustomerGlobal.Get(90001);
+        if not FashionCustomerGlobal.Get('90001') then
+            exit;
         FashionCustomerGlobal.Validate("BET FN Is Head Establishment", true);
         FashionCustomerGlobal.Validate("BET FN Is Organization Unit", true);
         FashionCustomerGlobal.Validate("BET FN Is Customer", true);
@@ -1165,7 +1170,8 @@ codeunit 5240966 "Create Fashion Customer"
 
     procedure AssignHeadEstablishmentAndOrganizationUnitEtherealEleganceKGNord()
     begin
-        FashionCustomerGlobal.Get(94000);
+        if not FashionCustomerGlobal.Get('94000') then
+            exit;
         FashionCustomerGlobal.Validate("BET FN Is Head Establishment", true);
         FashionCustomerGlobal.Validate("BET FN Is Organization Unit", true);
         FashionCustomerGlobal.Validate("BET FN Is Customer", true);
@@ -1180,18 +1186,20 @@ codeunit 5240966 "Create Fashion Customer"
         HeadEstablishmentNo := CreateCustomerEssenElegance3();
         OrganizationUnitNo := CreateCustomerEssenElegance2();
 
-        FashionCustomerGlobal.Get(54781);
-        FashionCustomerGlobal.Validate("BET FN Head Establishment No", HeadEstablishmentNo);
-        FashionCustomerGlobal.Validate("BET FN Is Head Establishment", false);
-        // First set Is Organization Unit to true, so the customer is marked as Organization Unit
-        FashionCustomerGlobal."BET FN Organization Unit No" := OrganizationUnitNo;
-        FashionCustomerGlobal.Validate("BET FN Is Organization Unit", true);
-        FashionCustomerGlobal.Modify(true);
+        if FashionCustomerGlobal.Get('54781') then begin
+            FashionCustomerGlobal.Validate("BET FN Head Establishment No", HeadEstablishmentNo);
+            FashionCustomerGlobal.Validate("BET FN Is Head Establishment", false);
+            // First set Is Organization Unit to true, so the customer is marked as Organization Unit
+            FashionCustomerGlobal."BET FN Organization Unit No" := OrganizationUnitNo;
+            FashionCustomerGlobal.Validate("BET FN Is Organization Unit", true);
+            FashionCustomerGlobal.Modify(true);
+        end;
         // Now validate Organization Unit No (TableRelation check will pass because customer is now an Organization Unit)
-        FashionCustomerGlobal.Get(54781);
-        FashionCustomerGlobal.Validate("BET FN Organization Unit No", OrganizationUnitNo);
-        FashionCustomerGlobal.Validate("BET FN Is Customer", true);
-        FashionCustomerGlobal.Modify(true);
+        if FashionCustomerGlobal.Get('54781') then begin
+            FashionCustomerGlobal.Validate("BET FN Organization Unit No", OrganizationUnitNo);
+            FashionCustomerGlobal.Validate("BET FN Is Customer", true);
+            FashionCustomerGlobal.Modify(true);
+        end;
     end;
 
     procedure AssignHeadEstablishmentAndOrganizationUnitEtherealEleganceKG02()
@@ -1202,18 +1210,20 @@ codeunit 5240966 "Create Fashion Customer"
         HeadEstablishmentNo := CreateCustomerEtherealEleganceKG90001();
         OrganizationUnitNo := CreateCustomerEtherealEleganceKG90002();
 
-        FashionCustomerGlobal.Get(90002);
-        FashionCustomerGlobal.Validate("BET FN Head Establishment No", HeadEstablishmentNo);
-        FashionCustomerGlobal.Validate("BET FN Is Head Establishment", false);
+        if FashionCustomerGlobal.Get('90002') then begin
+            FashionCustomerGlobal.Validate("BET FN Head Establishment No", HeadEstablishmentNo);
+            FashionCustomerGlobal.Validate("BET FN Is Head Establishment", false);
 
-        FashionCustomerGlobal."BET FN Organization Unit No" := OrganizationUnitNo;
-        FashionCustomerGlobal.Validate("BET FN Is Organization Unit", true);
-        FashionCustomerGlobal.Modify(true);
+            FashionCustomerGlobal."BET FN Organization Unit No" := OrganizationUnitNo;
+            FashionCustomerGlobal.Validate("BET FN Is Organization Unit", true);
+            FashionCustomerGlobal.Modify(true);
+        end;
 
-        FashionCustomerGlobal.Get(90002);
-        FashionCustomerGlobal.Validate("BET FN Organization Unit No", OrganizationUnitNo);
-        FashionCustomerGlobal.Validate("BET FN Is Customer", true);
-        FashionCustomerGlobal.Modify(true);
+        if FashionCustomerGlobal.Get('90002') then begin
+            FashionCustomerGlobal.Validate("BET FN Organization Unit No", OrganizationUnitNo);
+            FashionCustomerGlobal.Validate("BET FN Is Customer", true);
+            FashionCustomerGlobal.Modify(true);
+        end;
     end;
 
     procedure AssignHeadEstablishmentAndOrganizationUnitEtherealEleganceKG03()
@@ -1224,18 +1234,20 @@ codeunit 5240966 "Create Fashion Customer"
         HeadEstablishmentNo := CreateCustomerEtherealEleganceKG90001();
         OrganizationUnitNo := CreateCustomerEtherealEleganceKG90003();
 
-        FashionCustomerGlobal.Get(90003);
-        FashionCustomerGlobal.Validate("BET FN Head Establishment No", HeadEstablishmentNo);
-        FashionCustomerGlobal.Validate("BET FN Is Head Establishment", false);
+        if FashionCustomerGlobal.Get('90003') then begin
+            FashionCustomerGlobal.Validate("BET FN Head Establishment No", HeadEstablishmentNo);
+            FashionCustomerGlobal.Validate("BET FN Is Head Establishment", false);
 
-        FashionCustomerGlobal."BET FN Organization Unit No" := OrganizationUnitNo;
-        FashionCustomerGlobal.Validate("BET FN Is Organization Unit", true);
-        FashionCustomerGlobal.Modify(true);
+            FashionCustomerGlobal."BET FN Organization Unit No" := OrganizationUnitNo;
+            FashionCustomerGlobal.Validate("BET FN Is Organization Unit", true);
+            FashionCustomerGlobal.Modify(true);
+        end;
 
-        FashionCustomerGlobal.Get(90003);
-        FashionCustomerGlobal.Validate("BET FN Organization Unit No", OrganizationUnitNo);
-        FashionCustomerGlobal.Validate("BET FN Is Customer", true);
-        FashionCustomerGlobal.Modify(true);
+        if FashionCustomerGlobal.Get('90003') then begin
+            FashionCustomerGlobal.Validate("BET FN Organization Unit No", OrganizationUnitNo);
+            FashionCustomerGlobal.Validate("BET FN Is Customer", true);
+            FashionCustomerGlobal.Modify(true);
+        end;
     end;
 
     procedure AssignHeadEstablishmentAndOrganizationUnitEtherealEleganceKG04()
@@ -1246,18 +1258,20 @@ codeunit 5240966 "Create Fashion Customer"
         HeadEstablishmentNo := CreateCustomerEtherealEleganceKG90001();
         OrganizationUnitNo := CreateCustomerEtherealEleganceKG90004();
 
-        FashionCustomerGlobal.Get(90004);
-        FashionCustomerGlobal.Validate("BET FN Head Establishment No", HeadEstablishmentNo);
-        FashionCustomerGlobal.Validate("BET FN Is Head Establishment", false);
+        if FashionCustomerGlobal.Get('90004') then begin
+            FashionCustomerGlobal.Validate("BET FN Head Establishment No", HeadEstablishmentNo);
+            FashionCustomerGlobal.Validate("BET FN Is Head Establishment", false);
 
-        FashionCustomerGlobal."BET FN Organization Unit No" := OrganizationUnitNo;
-        FashionCustomerGlobal.Validate("BET FN Is Organization Unit", true);
-        FashionCustomerGlobal.Modify(true);
+            FashionCustomerGlobal."BET FN Organization Unit No" := OrganizationUnitNo;
+            FashionCustomerGlobal.Validate("BET FN Is Organization Unit", true);
+            FashionCustomerGlobal.Modify(true);
+        end;
 
-        FashionCustomerGlobal.Get(90004);
-        FashionCustomerGlobal.Validate("BET FN Organization Unit No", OrganizationUnitNo);
-        FashionCustomerGlobal.Validate("BET FN Is Customer", true);
-        FashionCustomerGlobal.Modify(true);
+        if FashionCustomerGlobal.Get('90004') then begin
+            FashionCustomerGlobal.Validate("BET FN Organization Unit No", OrganizationUnitNo);
+            FashionCustomerGlobal.Validate("BET FN Is Customer", true);
+            FashionCustomerGlobal.Modify(true);
+        end;
     end;
 
     procedure AssignHeadEstablishmentAndOrganizationUnitEtherealEleganceKG05()
@@ -1268,18 +1282,20 @@ codeunit 5240966 "Create Fashion Customer"
         HeadEstablishmentNo := CreateCustomerEtherealEleganceKG90001();
         OrganizationUnitNo := CreateCustomerEtherealEleganceKG90005();
 
-        FashionCustomerGlobal.Get(90005);
-        FashionCustomerGlobal.Validate("BET FN Head Establishment No", HeadEstablishmentNo);
-        FashionCustomerGlobal.Validate("BET FN Is Head Establishment", false);
+        if FashionCustomerGlobal.Get('90005') then begin
+            FashionCustomerGlobal.Validate("BET FN Head Establishment No", HeadEstablishmentNo);
+            FashionCustomerGlobal.Validate("BET FN Is Head Establishment", false);
 
-        FashionCustomerGlobal."BET FN Organization Unit No" := OrganizationUnitNo;
-        FashionCustomerGlobal.Validate("BET FN Is Organization Unit", true);
-        FashionCustomerGlobal.Modify(true);
+            FashionCustomerGlobal."BET FN Organization Unit No" := OrganizationUnitNo;
+            FashionCustomerGlobal.Validate("BET FN Is Organization Unit", true);
+            FashionCustomerGlobal.Modify(true);
+        end;
 
-        FashionCustomerGlobal.Get(90005);
-        FashionCustomerGlobal.Validate("BET FN Organization Unit No", OrganizationUnitNo);
-        FashionCustomerGlobal.Validate("BET FN Is Customer", true);
-        FashionCustomerGlobal.Modify(true);
+        if FashionCustomerGlobal.Get('90005') then begin
+            FashionCustomerGlobal.Validate("BET FN Organization Unit No", OrganizationUnitNo);
+            FashionCustomerGlobal.Validate("BET FN Is Customer", true);
+            FashionCustomerGlobal.Modify(true);
+        end;
     end;
 
     procedure AssignHeadEstablishmentAndOrganizationUnitEtherealEleganceKG06()
@@ -1290,18 +1306,20 @@ codeunit 5240966 "Create Fashion Customer"
         HeadEstablishmentNo := CreateCustomerEtherealEleganceKG90001();
         OrganizationUnitNo := CreateCustomerEtherealEleganceKG90006();
 
-        FashionCustomerGlobal.Get(90006);
-        FashionCustomerGlobal.Validate("BET FN Head Establishment No", HeadEstablishmentNo);
-        FashionCustomerGlobal.Validate("BET FN Is Head Establishment", false);
+        if FashionCustomerGlobal.Get('90006') then begin
+            FashionCustomerGlobal.Validate("BET FN Head Establishment No", HeadEstablishmentNo);
+            FashionCustomerGlobal.Validate("BET FN Is Head Establishment", false);
 
-        FashionCustomerGlobal."BET FN Organization Unit No" := OrganizationUnitNo;
-        FashionCustomerGlobal.Validate("BET FN Is Organization Unit", true);
-        FashionCustomerGlobal.Modify(true);
+            FashionCustomerGlobal."BET FN Organization Unit No" := OrganizationUnitNo;
+            FashionCustomerGlobal.Validate("BET FN Is Organization Unit", true);
+            FashionCustomerGlobal.Modify(true);
+        end;
 
-        FashionCustomerGlobal.Get(90006);
-        FashionCustomerGlobal.Validate("BET FN Organization Unit No", OrganizationUnitNo);
-        FashionCustomerGlobal.Validate("BET FN Is Customer", true);
-        FashionCustomerGlobal.Modify(true);
+        if FashionCustomerGlobal.Get('90006') then begin
+            FashionCustomerGlobal.Validate("BET FN Organization Unit No", OrganizationUnitNo);
+            FashionCustomerGlobal.Validate("BET FN Is Customer", true);
+            FashionCustomerGlobal.Modify(true);
+        end;
     end;
 
     procedure AssignHeadEstablishmentAndOrganizationUnitEtherealEleganceKG()
@@ -1312,18 +1330,20 @@ codeunit 5240966 "Create Fashion Customer"
         HeadEstablishmentNo := CreateCustomerEtherealEleganceKGNord94000();
         OrganizationUnitNo := CreateCustomerEtherealEleganceKGNord94001();
 
-        FashionCustomerGlobal.Get(94001);
-        FashionCustomerGlobal.Validate("BET FN Head Establishment No", HeadEstablishmentNo);
-        FashionCustomerGlobal.Validate("BET FN Is Head Establishment", false);
+        if FashionCustomerGlobal.Get('94001') then begin
+            FashionCustomerGlobal.Validate("BET FN Head Establishment No", HeadEstablishmentNo);
+            FashionCustomerGlobal.Validate("BET FN Is Head Establishment", false);
 
-        FashionCustomerGlobal."BET FN Organization Unit No" := OrganizationUnitNo;
-        FashionCustomerGlobal.Validate("BET FN Is Organization Unit", true);
-        FashionCustomerGlobal.Modify(true);
+            FashionCustomerGlobal."BET FN Organization Unit No" := OrganizationUnitNo;
+            FashionCustomerGlobal.Validate("BET FN Is Organization Unit", true);
+            FashionCustomerGlobal.Modify(true);
+        end;
 
-        FashionCustomerGlobal.Get(94001);
-        FashionCustomerGlobal.Validate("BET FN Organization Unit No", OrganizationUnitNo);
-        FashionCustomerGlobal.Validate("BET FN Is Customer", true);
-        FashionCustomerGlobal.Modify(true);
+        if FashionCustomerGlobal.Get('94001') then begin
+            FashionCustomerGlobal.Validate("BET FN Organization Unit No", OrganizationUnitNo);
+            FashionCustomerGlobal.Validate("BET FN Is Customer", true);
+            FashionCustomerGlobal.Modify(true);
+        end;
     end;
 
     local procedure CreateCustomerGroup(var BETFNCustomerGroup: Record "BET FN Customer Group"; Code: Code[10]; Description: Text[50])
@@ -1446,6 +1466,27 @@ codeunit 5240966 "Create Fashion Customer"
             end;
         end;
 
+        AssignPaymentAndDiscountGroup(Customer, PaymentTermsCode, CustomerDiscGroup);
+
+        Customer.Validate("Location Code", LocationCode);
+        // Avoid duplicate VAT info dialog during demo data generation.
+        Customer."VAT Registration No." := VATRegistrationNo;
+        Customer.Validate(GLN, GLN);
+
+        Customer.Validate("Salesperson Code", SalespersonCode);
+
+        Customer.Validate("Customer Posting Group", CustomerPostingGroup);
+        Customer.Validate("Gen. Bus. Posting Group", GenBusPostingGroup);
+        Customer.Validate("Language Code", LanguageCode);
+        Customer.Validate("Territory Code", TerritoryCode);
+        Customer.Insert(true);
+
+        Customer.Validate(Contact, Contact);
+        Customer.Modify(true);
+    end;
+
+    local procedure AssignPaymentAndDiscountGroup(var Customer: Record Customer; PaymentTermsCode: Code[10]; CustomerDiscGroup: Code[20])
+    begin
         case (Counter - 1) mod 3 of
             0:
                 Customer.Validate("Payment Terms Code", PaymentTermsCode);
@@ -1460,25 +1501,6 @@ codeunit 5240966 "Create Fashion Customer"
                     Customer.Validate("Payment Terms Code", PaymentTermsCode);
                 end;
         end;
-
-        Customer.Validate("Location Code", LocationCode);
-        // Avoid duplicate VAT info dialog during demo data generation.
-        Customer."VAT Registration No." := VATRegistrationNo;
-        Customer.Validate(GLN, GLN);
-
-        if CurrencyCode = '' then
-            Customer.Validate("Salesperson Code", SalespersonCode)
-        else
-            Customer.Validate("Salesperson Code", SalespersonCode);
-
-        Customer.Validate("Customer Posting Group", CustomerPostingGroup);
-        Customer.Validate("Gen. Bus. Posting Group", GenBusPostingGroup);
-        Customer.Validate("Language Code", LanguageCode);
-        Customer.Validate("Territory Code", TerritoryCode);
-        Customer.Insert(true);
-
-        Customer.Validate(Contact, Contact);
-        Customer.Modify(true);
     end;
 
     local procedure InsertFashionData(
@@ -1495,7 +1517,8 @@ codeunit 5240966 "Create Fashion Customer"
         IsCustomer: Boolean
     )
     begin
-        Customer.Get(No);
+        if not Customer.Get(No) then
+            exit;
         Customer.Validate("BET FN Type Of Send Cr Memo", TypeOfSendCrMemo);
         Customer.Validate("BET FN Type Of Send Invoice", TypeOfSendInvoice);
         Customer.Validate("BET FN Agent No", AgentNo);

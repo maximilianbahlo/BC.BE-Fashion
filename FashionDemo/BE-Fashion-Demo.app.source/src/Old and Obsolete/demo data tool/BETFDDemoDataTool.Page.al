@@ -4,6 +4,8 @@
 #pragma warning disable LC0034
 #pragma warning disable LC0005
 #pragma warning disable LC0064
+#pragma warning disable AA0247
+#pragma warning disable FC0002
 page 5594430 "BET FD Demo Data Tool"
 {
     ObsoleteState = Pending;

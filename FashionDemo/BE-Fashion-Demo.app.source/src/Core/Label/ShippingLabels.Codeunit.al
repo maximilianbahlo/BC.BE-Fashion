@@ -6,27 +6,27 @@ codeunit 5240882 "Shipping Labels"
 
     var
         // Shipping Unit Codes
-        ShippingUnit001Tok: Label '001', Locked = true;
-        ShippingUnit002Tok: Label '002', Locked = true;
-        ShippingUnit003Tok: Label '003', Locked = true;
-        ShippingUnit010Tok: Label '010', Locked = true;
-        ShippingUnit020Tok: Label '020', Locked = true;
-        ShippingUnit030Tok: Label '030', Locked = true;
-        ShippingUnit080Tok: Label '080', Locked = true;
-        ShippingUnit081Tok: Label '081', Locked = true;
+        ShippingUnit001Tok: Label '001', Locked = true, MaxLength = 10;
+        ShippingUnit002Tok: Label '002', Locked = true, MaxLength = 10;
+        ShippingUnit003Tok: Label '003', Locked = true, MaxLength = 10;
+        ShippingUnit010Tok: Label '010', Locked = true, MaxLength = 10;
+        ShippingUnit020Tok: Label '020', Locked = true, MaxLength = 10;
+        ShippingUnit030Tok: Label '030', Locked = true, MaxLength = 10;
+        ShippingUnit080Tok: Label '080', Locked = true, MaxLength = 10;
+        ShippingUnit081Tok: Label '081', Locked = true, MaxLength = 10;
 
         // Shipping Unit Descriptions
-        Package1SmallLbl: Label 'Package 1 Small';
-        Package2MediumLbl: Label 'Package 2 Medium';
-        Package3LargeLbl: Label 'Package 3 Large';
-        EuroPalletLbl: Label 'Euro Pallet';
-        ClothingBoxWithBarLbl: Label 'Clothing Box with Bar';
-        BagLbl: Label 'Bag';
-        ParcelLbl: Label 'Parcel';
-        Parcel2Lbl: Label 'Parcel 2';
+        Package1SmallLbl: Label 'Package 1 Small', MaxLength = 30;
+        Package2MediumLbl: Label 'Package 2 Medium', MaxLength = 30;
+        Package3LargeLbl: Label 'Package 3 Large', MaxLength = 30;
+        EuroPalletLbl: Label 'Euro Pallet', MaxLength = 30;
+        ClothingBoxWithBarLbl: Label 'Clothing Box with Bar', MaxLength = 30;
+        BagLbl: Label 'Bag', MaxLength = 30;
+        ParcelLbl: Label 'Parcel', MaxLength = 30;
+        Parcel2Lbl: Label 'Parcel 2', MaxLength = 30;
 
         // Shipping Carriers
-        UPSTok: Label 'UPS', Locked = true;
+        UPSTok: Label 'UPS', Locked = true, MaxLength = 10;
 
 
     // Shipping Unit Codes

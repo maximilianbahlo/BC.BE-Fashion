@@ -26,7 +26,8 @@ codeunit 5240956 "Create Warehouse No Series"
 
     local procedure CreateDeficiencyNoSeries()
     begin
-        FashionSetup.Get();
+        if not FashionSetup.Get() then
+            exit;
 
         Clear(NoSeries);
         CoreNo.CreateNoSeriesCode(NoSeries, 'ML', 'Deficiency List', true, false, 'ML0001', 'ML9999');
@@ -37,7 +38,7 @@ codeunit 5240956 "Create Warehouse No Series"
         FashionSetup.Validate("Deficiency Tmplt Nos.", 'MLV');
 
 
-        FashionSetup.Modify();
+        FashionSetup.Modify(false);
     end;
 
     procedure CreateWarehouseNoSeries()
@@ -45,7 +46,7 @@ codeunit 5240956 "Create Warehouse No Series"
         // Warehouse Setup
         if not WarehouseSetup.Get() then begin
             WarehouseSetup.Init();
-            WarehouseSetup.Insert();
+            WarehouseSetup.Insert(false);
         end;
 
         Clear(NoSeries);
@@ -85,6 +86,6 @@ codeunit 5240956 "Create Warehouse No Series"
         CoreNo.CreateNoSeriesCode(NoSeries, 'LOG-LPUML+', 'Registr. Lagerpl.-Umlagerung', true, false, 'RELU000001', 'RELU999999');
         WarehouseSetup.Validate("Whse. Receipt Nos.", 'LOG-LPUML+');
 
-        WarehouseSetup.Modify();
+        WarehouseSetup.Modify(false);
     end;
 }

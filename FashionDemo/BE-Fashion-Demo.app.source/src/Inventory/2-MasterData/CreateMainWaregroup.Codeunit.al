@@ -296,6 +296,6 @@ codeunit 5240923 "Create Main Waregroup"
         BETFNMainWaregroup.Validate(Code, MainWaregroupCode);
         BETFNMainWaregroup.Validate(Division, DivisionCode);
         BETFNMainWaregroup.Validate(Description, MainWaregroupDescription);
-        BETFNMainWaregroup.Insert();
+        BETFNMainWaregroup.Insert(false);
     end;
 }

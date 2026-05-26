@@ -3271,14 +3271,14 @@ codeunit 5240962 "Create Colour"
         BETFNColoursAssigned.Insert(true);
     end;
 
-    procedure CreateStatisticColours(var BETFNStatisticColour: Record "BET FN Statistic Colour"; ColourCode: Code[35]; ColourDescription: Text[30])
+    procedure CreateStatisticColours(var BETFNStatisticColour: Record "BET FN Statistic Colour"; ColourCode: Code[10]; ColourDescription: Text[30])
     begin
         if BETFNStatisticColour.Get(ColourCode) then
             exit;
         BETFNStatisticColour.Init();
         BETFNStatisticColour.Validate("Code", ColourCode);
         BETFNStatisticColour.Validate("Description", ColourDescription);
-        BETFNStatisticColour.Insert();
+        BETFNStatisticColour.Insert(false);
     end;
 
     procedure CreateColoursRGB(var BETFNColour: Record "BET FN Colour"; ColourCode: Code[35]; ColourDescription: Text[50]; RGBValueRed: Integer; RGBValueGreen: Integer; RGBValueBlue: Integer)

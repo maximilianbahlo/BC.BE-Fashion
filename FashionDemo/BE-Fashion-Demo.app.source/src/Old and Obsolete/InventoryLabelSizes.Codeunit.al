@@ -1,3 +1,4 @@
+#pragma warning disable AA0247
 namespace BeTerna.Fashion.Demo.Inventory;
 
 codeunit 5594415 "Inventory Label Sizes"
@@ -12,287 +13,287 @@ codeunit 5594415 "Inventory Label Sizes"
         // ========================================
         // NUMERIC SIZES 1-35
         // ========================================
-        Size1Tok: Label '1', Locked = true;
-        Size2Tok: Label '2', Locked = true;
-        Size3Tok: Label '3', Locked = true;
-        Size4Tok: Label '4', Locked = true;
-        Size5Tok: Label '5', Locked = true;
-        Size6Tok: Label '6', Locked = true;
-        Size7Tok: Label '7', Locked = true;
-        Size8Tok: Label '8', Locked = true;
-        Size9Tok: Label '9', Locked = true;
-        Size10Tok: Label '10', Locked = true;
-        Size11Tok: Label '11', Locked = true;
-        Size12Tok: Label '12', Locked = true;
-        Size13Tok: Label '13', Locked = true;
-        Size14Tok: Label '14', Locked = true;
-        Size15Tok: Label '15', Locked = true;
-        Size16Tok: Label '16', Locked = true;
-        Size17Tok: Label '17', Locked = true;
-        Size17HalfTok: Label '17 1/2', Locked = true;
-        Size18Tok: Label '18', Locked = true;
-        Size18HalfTok: Label '18 1/2', Locked = true;
-        Size19Tok: Label '19', Locked = true;
-        Size20Tok: Label '20', Locked = true;
-        Size21Tok: Label '21', Locked = true;
-        Size22Tok: Label '22', Locked = true;
-        Size23Tok: Label '23', Locked = true;
-        Size24Tok: Label '24', Locked = true;
-        Size25Tok: Label '25', Locked = true;
-        Size26Tok: Label '26', Locked = true;
-        Size27Tok: Label '27', Locked = true;
-        Size28Tok: Label '28', Locked = true;
-        Size29Tok: Label '29', Locked = true;
-        Size30Tok: Label '30', Locked = true;
-        Size31Tok: Label '31', Locked = true;
-        Size32Tok: Label '32', Locked = true;
-        Size33Tok: Label '33', Locked = true;
-        Size34Tok: Label '34', Locked = true;
-        Size35Tok: Label '35', Locked = true;
+        Size1Tok: Label '1', Locked = true, MaxLength = 10;
+        Size2Tok: Label '2', Locked = true, MaxLength = 10;
+        Size3Tok: Label '3', Locked = true, MaxLength = 10;
+        Size4Tok: Label '4', Locked = true, MaxLength = 10;
+        Size5Tok: Label '5', Locked = true, MaxLength = 10;
+        Size6Tok: Label '6', Locked = true, MaxLength = 10;
+        Size7Tok: Label '7', Locked = true, MaxLength = 10;
+        Size8Tok: Label '8', Locked = true, MaxLength = 10;
+        Size9Tok: Label '9', Locked = true, MaxLength = 10;
+        Size10Tok: Label '10', Locked = true, MaxLength = 10;
+        Size11Tok: Label '11', Locked = true, MaxLength = 10;
+        Size12Tok: Label '12', Locked = true, MaxLength = 10;
+        Size13Tok: Label '13', Locked = true, MaxLength = 10;
+        Size14Tok: Label '14', Locked = true, MaxLength = 10;
+        Size15Tok: Label '15', Locked = true, MaxLength = 10;
+        Size16Tok: Label '16', Locked = true, MaxLength = 10;
+        Size17Tok: Label '17', Locked = true, MaxLength = 10;
+        Size17HalfTok: Label '17 1/2', Locked = true, MaxLength = 10;
+        Size18Tok: Label '18', Locked = true, MaxLength = 10;
+        Size18HalfTok: Label '18 1/2', Locked = true, MaxLength = 10;
+        Size19Tok: Label '19', Locked = true, MaxLength = 10;
+        Size20Tok: Label '20', Locked = true, MaxLength = 10;
+        Size21Tok: Label '21', Locked = true, MaxLength = 10;
+        Size22Tok: Label '22', Locked = true, MaxLength = 10;
+        Size23Tok: Label '23', Locked = true, MaxLength = 10;
+        Size24Tok: Label '24', Locked = true, MaxLength = 10;
+        Size25Tok: Label '25', Locked = true, MaxLength = 10;
+        Size26Tok: Label '26', Locked = true, MaxLength = 10;
+        Size27Tok: Label '27', Locked = true, MaxLength = 10;
+        Size28Tok: Label '28', Locked = true, MaxLength = 10;
+        Size29Tok: Label '29', Locked = true, MaxLength = 10;
+        Size30Tok: Label '30', Locked = true, MaxLength = 10;
+        Size31Tok: Label '31', Locked = true, MaxLength = 10;
+        Size32Tok: Label '32', Locked = true, MaxLength = 10;
+        Size33Tok: Label '33', Locked = true, MaxLength = 10;
+        Size34Tok: Label '34', Locked = true, MaxLength = 10;
+        Size35Tok: Label '35', Locked = true, MaxLength = 10;
 
         // ========================================
         // NUMERIC SIZES 36-60 (CLOTHING)
         // ========================================
-        Size36Tok: Label '36', Locked = true;
-        Size37Tok: Label '37', Locked = true;
-        Size38Tok: Label '38', Locked = true;
-        Size39Tok: Label '39', Locked = true;
-        Size40Tok: Label '40', Locked = true;
-        Size41Tok: Label '41', Locked = true;
-        Size42Tok: Label '42', Locked = true;
-        Size43Tok: Label '43', Locked = true;
-        Size44Tok: Label '44', Locked = true;
-        Size45Tok: Label '45', Locked = true;
-        Size46Tok: Label '46', Locked = true;
-        Size47Tok: Label '47', Locked = true;
-        Size48Tok: Label '48', Locked = true;
-        Size49Tok: Label '49', Locked = true;
-        Size50Tok: Label '50', Locked = true;
-        Size51Tok: Label '51', Locked = true;
-        Size52Tok: Label '52', Locked = true;
-        Size53Tok: Label '53', Locked = true;
-        Size54Tok: Label '54', Locked = true;
-        Size55Tok: Label '55', Locked = true;
-        Size56Tok: Label '56', Locked = true;
-        Size57Tok: Label '57', Locked = true;
-        Size58Tok: Label '58', Locked = true;
-        Size59Tok: Label '59', Locked = true;
-        Size60Tok: Label '60', Locked = true;
+        Size36Tok: Label '36', Locked = true, MaxLength = 10;
+        Size37Tok: Label '37', Locked = true, MaxLength = 10;
+        Size38Tok: Label '38', Locked = true, MaxLength = 10;
+        Size39Tok: Label '39', Locked = true, MaxLength = 10;
+        Size40Tok: Label '40', Locked = true, MaxLength = 10;
+        Size41Tok: Label '41', Locked = true, MaxLength = 10;
+        Size42Tok: Label '42', Locked = true, MaxLength = 10;
+        Size43Tok: Label '43', Locked = true, MaxLength = 10;
+        Size44Tok: Label '44', Locked = true, MaxLength = 10;
+        Size45Tok: Label '45', Locked = true, MaxLength = 10;
+        Size46Tok: Label '46', Locked = true, MaxLength = 10;
+        Size47Tok: Label '47', Locked = true, MaxLength = 10;
+        Size48Tok: Label '48', Locked = true, MaxLength = 10;
+        Size49Tok: Label '49', Locked = true, MaxLength = 10;
+        Size50Tok: Label '50', Locked = true, MaxLength = 10;
+        Size51Tok: Label '51', Locked = true, MaxLength = 10;
+        Size52Tok: Label '52', Locked = true, MaxLength = 10;
+        Size53Tok: Label '53', Locked = true, MaxLength = 10;
+        Size54Tok: Label '54', Locked = true, MaxLength = 10;
+        Size55Tok: Label '55', Locked = true, MaxLength = 10;
+        Size56Tok: Label '56', Locked = true, MaxLength = 10;
+        Size57Tok: Label '57', Locked = true, MaxLength = 10;
+        Size58Tok: Label '58', Locked = true, MaxLength = 10;
+        Size59Tok: Label '59', Locked = true, MaxLength = 10;
+        Size60Tok: Label '60', Locked = true, MaxLength = 10;
 
         // ========================================
         // NUMERIC SIZES 61-176 (CHILDREN & LARGE)
         // ========================================
-        Size61Tok: Label '61', Locked = true;
-        Size62Tok: Label '62', Locked = true;
-        Size64Tok: Label '64', Locked = true;
-        Size65Tok: Label '65', Locked = true;
-        Size66Tok: Label '66', Locked = true;
-        Size68Tok: Label '68', Locked = true;
-        Size70Tok: Label '70', Locked = true;
-        Size75Tok: Label '75', Locked = true;
-        Size80Tok: Label '80', Locked = true;
-        Size85Tok: Label '85', Locked = true;
-        Size86Tok: Label '86', Locked = true;
-        Size90Tok: Label '90', Locked = true;
-        Size92Tok: Label '92', Locked = true;
-        Size94Tok: Label '94', Locked = true;
-        Size95Tok: Label '95', Locked = true;
-        Size98Tok: Label '98', Locked = true;
-        Size100Tok: Label '100', Locked = true;
-        Size102Tok: Label '102', Locked = true;
-        Size104Tok: Label '104', Locked = true;
-        Size105Tok: Label '105', Locked = true;
-        Size106Tok: Label '106', Locked = true;
-        Size110Tok: Label '110', Locked = true;
-        Size114Tok: Label '114', Locked = true;
-        Size115Tok: Label '115', Locked = true;
-        Size116Tok: Label '116', Locked = true;
-        Size120Tok: Label '120', Locked = true;
-        Size122Tok: Label '122', Locked = true;
-        Size125Tok: Label '125', Locked = true;
-        Size128Tok: Label '128', Locked = true;
-        Size130Tok: Label '130', Locked = true;
-        Size134Tok: Label '134', Locked = true;
-        Size140Tok: Label '140', Locked = true;
-        Size146Tok: Label '146', Locked = true;
-        Size152Tok: Label '152', Locked = true;
-        Size155Tok: Label '155', Locked = true;
-        Size157Tok: Label '157', Locked = true;
-        Size158Tok: Label '158', Locked = true;
-        Size159Tok: Label '159', Locked = true;
-        Size162Tok: Label '162', Locked = true;
-        Size164Tok: Label '164', Locked = true;
-        Size165Tok: Label '165', Locked = true;
-        Size170Tok: Label '170', Locked = true;
-        Size176Tok: Label '176', Locked = true;
+        Size61Tok: Label '61', Locked = true, MaxLength = 10;
+        Size62Tok: Label '62', Locked = true, MaxLength = 10;
+        Size64Tok: Label '64', Locked = true, MaxLength = 10;
+        Size65Tok: Label '65', Locked = true, MaxLength = 10;
+        Size66Tok: Label '66', Locked = true, MaxLength = 10;
+        Size68Tok: Label '68', Locked = true, MaxLength = 10;
+        Size70Tok: Label '70', Locked = true, MaxLength = 10;
+        Size75Tok: Label '75', Locked = true, MaxLength = 10;
+        Size80Tok: Label '80', Locked = true, MaxLength = 10;
+        Size85Tok: Label '85', Locked = true, MaxLength = 10;
+        Size86Tok: Label '86', Locked = true, MaxLength = 10;
+        Size90Tok: Label '90', Locked = true, MaxLength = 10;
+        Size92Tok: Label '92', Locked = true, MaxLength = 10;
+        Size94Tok: Label '94', Locked = true, MaxLength = 10;
+        Size95Tok: Label '95', Locked = true, MaxLength = 10;
+        Size98Tok: Label '98', Locked = true, MaxLength = 10;
+        Size100Tok: Label '100', Locked = true, MaxLength = 10;
+        Size102Tok: Label '102', Locked = true, MaxLength = 10;
+        Size104Tok: Label '104', Locked = true, MaxLength = 10;
+        Size105Tok: Label '105', Locked = true, MaxLength = 10;
+        Size106Tok: Label '106', Locked = true, MaxLength = 10;
+        Size110Tok: Label '110', Locked = true, MaxLength = 10;
+        Size114Tok: Label '114', Locked = true, MaxLength = 10;
+        Size115Tok: Label '115', Locked = true, MaxLength = 10;
+        Size116Tok: Label '116', Locked = true, MaxLength = 10;
+        Size120Tok: Label '120', Locked = true, MaxLength = 10;
+        Size122Tok: Label '122', Locked = true, MaxLength = 10;
+        Size125Tok: Label '125', Locked = true, MaxLength = 10;
+        Size128Tok: Label '128', Locked = true, MaxLength = 10;
+        Size130Tok: Label '130', Locked = true, MaxLength = 10;
+        Size134Tok: Label '134', Locked = true, MaxLength = 10;
+        Size140Tok: Label '140', Locked = true, MaxLength = 10;
+        Size146Tok: Label '146', Locked = true, MaxLength = 10;
+        Size152Tok: Label '152', Locked = true, MaxLength = 10;
+        Size155Tok: Label '155', Locked = true, MaxLength = 10;
+        Size157Tok: Label '157', Locked = true, MaxLength = 10;
+        Size158Tok: Label '158', Locked = true, MaxLength = 10;
+        Size159Tok: Label '159', Locked = true, MaxLength = 10;
+        Size162Tok: Label '162', Locked = true, MaxLength = 10;
+        Size164Tok: Label '164', Locked = true, MaxLength = 10;
+        Size165Tok: Label '165', Locked = true, MaxLength = 10;
+        Size170Tok: Label '170', Locked = true, MaxLength = 10;
+        Size176Tok: Label '176', Locked = true, MaxLength = 10;
 
         // ========================================
         // HALF SIZES (DECIMAL)
         // ========================================
-        Size35DecTok: Label '3,5', Locked = true;
-        Size45DecTok: Label '4,5', Locked = true;
-        Size55DecTok: Label '5,5', Locked = true;
-        Size65DecTok: Label '6,5', Locked = true;
-        Size75DecTok: Label '7,5', Locked = true;
-        Size85DecTok: Label '8,5', Locked = true;
-        Size95DecTok: Label '9,5', Locked = true;
-        Size105DecTok: Label '10,5', Locked = true;
-        Size115DecTok: Label '11,5', Locked = true;
-        Size125DecTok: Label '12,5', Locked = true;
-        Size365DecTok: Label '36,5', Locked = true;
-        Size375DecTok: Label '37,5', Locked = true;
-        Size385DecTok: Label '38,5', Locked = true;
-        Size395DecTok: Label '39,5', Locked = true;
-        Size405DecTok: Label '40,5', Locked = true;
-        Size415DecTok: Label '41,5', Locked = true;
+        Size35DecTok: Label '3,5', Locked = true, MaxLength = 10;
+        Size45DecTok: Label '4,5', Locked = true, MaxLength = 10;
+        Size55DecTok: Label '5,5', Locked = true, MaxLength = 10;
+        Size65DecTok: Label '6,5', Locked = true, MaxLength = 10;
+        Size75DecTok: Label '7,5', Locked = true, MaxLength = 10;
+        Size85DecTok: Label '8,5', Locked = true, MaxLength = 10;
+        Size95DecTok: Label '9,5', Locked = true, MaxLength = 10;
+        Size105DecTok: Label '10,5', Locked = true, MaxLength = 10;
+        Size115DecTok: Label '11,5', Locked = true, MaxLength = 10;
+        Size125DecTok: Label '12,5', Locked = true, MaxLength = 10;
+        Size365DecTok: Label '36,5', Locked = true, MaxLength = 10;
+        Size375DecTok: Label '37,5', Locked = true, MaxLength = 10;
+        Size385DecTok: Label '38,5', Locked = true, MaxLength = 10;
+        Size395DecTok: Label '39,5', Locked = true, MaxLength = 10;
+        Size405DecTok: Label '40,5', Locked = true, MaxLength = 10;
+        Size415DecTok: Label '41,5', Locked = true, MaxLength = 10;
 
         // ========================================
         // SIZE RANGES (SLASH FORMAT)
         // ========================================
-        Size36_38Tok: Label '36/38', Locked = true;
-        Size38_40Tok: Label '38/40', Locked = true;
-        Size40_42Tok: Label '40/42', Locked = true;
-        Size42_44Tok: Label '42/44', Locked = true;
-        Size43_45Tok: Label '43/45', Locked = true;
-        Size44_46Tok: Label '44/46', Locked = true;
-        Size45_47Tok: Label '45/47', Locked = true;
-        Size46_48Tok: Label '46/48', Locked = true;
-        Size47_49Tok: Label '47/49', Locked = true;
-        Size48_50Tok: Label '48/50', Locked = true;
-        Size49_51Tok: Label '49/51', Locked = true;
-        Size52_54Tok: Label '52/54', Locked = true;
-        Size98_104Tok: Label '98/104', Locked = true;
-        Size110_116Tok: Label '110/116', Locked = true;
-        Size122_128Tok: Label '122/128', Locked = true;
-        Size134_140Tok: Label '134/140', Locked = true;
-        Size146_152Tok: Label '146/152', Locked = true;
+        Size36_38Tok: Label '36/38', Locked = true, MaxLength = 10;
+        Size38_40Tok: Label '38/40', Locked = true, MaxLength = 10;
+        Size40_42Tok: Label '40/42', Locked = true, MaxLength = 10;
+        Size42_44Tok: Label '42/44', Locked = true, MaxLength = 10;
+        Size43_45Tok: Label '43/45', Locked = true, MaxLength = 10;
+        Size44_46Tok: Label '44/46', Locked = true, MaxLength = 10;
+        Size45_47Tok: Label '45/47', Locked = true, MaxLength = 10;
+        Size46_48Tok: Label '46/48', Locked = true, MaxLength = 10;
+        Size47_49Tok: Label '47/49', Locked = true, MaxLength = 10;
+        Size48_50Tok: Label '48/50', Locked = true, MaxLength = 10;
+        Size49_51Tok: Label '49/51', Locked = true, MaxLength = 10;
+        Size52_54Tok: Label '52/54', Locked = true, MaxLength = 10;
+        Size98_104Tok: Label '98/104', Locked = true, MaxLength = 10;
+        Size110_116Tok: Label '110/116', Locked = true, MaxLength = 10;
+        Size122_128Tok: Label '122/128', Locked = true, MaxLength = 10;
+        Size134_140Tok: Label '134/140', Locked = true, MaxLength = 10;
+        Size146_152Tok: Label '146/152', Locked = true, MaxLength = 10;
 
         // ========================================
         // SIZE RANGES (DASH FORMAT)
         // ========================================
-        Size35_38Tok: Label '35-38', Locked = true;
-        Size39_42Tok: Label '39-42', Locked = true;
-        Size43_46Tok: Label '43-46', Locked = true;
+        Size35_38Tok: Label '35-38', Locked = true, MaxLength = 10;
+        Size39_42Tok: Label '39-42', Locked = true, MaxLength = 10;
+        Size43_46Tok: Label '43-46', Locked = true, MaxLength = 10;
 
         // ========================================
         // ALPHA SIZES (S, M, L, XL)
         // ========================================
-        LTok: Label 'L';
-        MTok: Label 'M';
-        SizeLTok: Label 'L', Locked = true;
-        SizeLXLTok: Label 'L/XL', Locked = true;
-        SizeMTok: Label 'M', Locked = true;
-        SizeSTok: Label 'S', Locked = true;
-        SizeXLTok: Label 'XL', Locked = true;
-        SizeXSTok: Label 'XS', Locked = true;
-        SizeXXLTok: Label 'XXL', Locked = true;
-        SizeXXSTok: Label 'XXS', Locked = true;
-        SizeXXXLTok: Label 'XXXL', Locked = true;
-        STok: Label 'S';
-        XLTok: Label 'XL';
-        XSTok: Label 'XS';
-        XXLTok: Label 'XXL';
-        XXSTok: Label 'XXS';
-        XXXLTok: Label 'XXXL';
+        LTok: Label 'L', MaxLength = 10;
+        MTok: Label 'M', MaxLength = 10;
+        SizeLTok: Label 'L', Locked = true, MaxLength = 10;
+        SizeLXLTok: Label 'L/XL', Locked = true, MaxLength = 10;
+        SizeMTok: Label 'M', Locked = true, MaxLength = 10;
+        SizeSTok: Label 'S', Locked = true, MaxLength = 10;
+        SizeXLTok: Label 'XL', Locked = true, MaxLength = 10;
+        SizeXSTok: Label 'XS', Locked = true, MaxLength = 10;
+        SizeXXLTok: Label 'XXL', Locked = true, MaxLength = 10;
+        SizeXXSTok: Label 'XXS', Locked = true, MaxLength = 10;
+        SizeXXXLTok: Label 'XXXL', Locked = true, MaxLength = 10;
+        STok: Label 'S', MaxLength = 10;
+        XLTok: Label 'XL', MaxLength = 10;
+        XSTok: Label 'XS', MaxLength = 10;
+        XXLTok: Label 'XXL', MaxLength = 10;
+        XXSTok: Label 'XXS', MaxLength = 10;
+        XXXLTok: Label 'XXXL', MaxLength = 10;
 
         // ========================================
         // WIDTH SIZES (W-SERIES)
         // ========================================
-        SizeW28Tok: Label 'W28', Locked = true;
-        SizeW30Tok: Label 'W30', Locked = true;
-        SizeW32Tok: Label 'W32', Locked = true;
-        SizeW34Tok: Label 'W34', Locked = true;
-        SizeW36Tok: Label 'W36', Locked = true;
-        SizeW38Tok: Label 'W38', Locked = true;
-        SizeW40Tok: Label 'W40', Locked = true;
-        SizeW42Tok: Label 'W42', Locked = true;
+        SizeW28Tok: Label 'W28', Locked = true, MaxLength = 10;
+        SizeW30Tok: Label 'W30', Locked = true, MaxLength = 10;
+        SizeW32Tok: Label 'W32', Locked = true, MaxLength = 10;
+        SizeW34Tok: Label 'W34', Locked = true, MaxLength = 10;
+        SizeW36Tok: Label 'W36', Locked = true, MaxLength = 10;
+        SizeW38Tok: Label 'W38', Locked = true, MaxLength = 10;
+        SizeW40Tok: Label 'W40', Locked = true, MaxLength = 10;
+        SizeW42Tok: Label 'W42', Locked = true, MaxLength = 10;
 
         // ========================================
         // VOLUME SIZES (ML)
         // ========================================
-        Size100MLTok: Label '100ML', Locked = true;
-        Size200MLTok: Label '200ML', Locked = true;
-        Size250MLTok: Label '250ML', Locked = true;
-        Size300MLTok: Label '300ML', Locked = true;
+        Size100MLTok: Label '100ML', Locked = true, MaxLength = 10;
+        Size200MLTok: Label '200ML', Locked = true, MaxLength = 10;
+        Size250MLTok: Label '250ML', Locked = true, MaxLength = 10;
+        Size300MLTok: Label '300ML', Locked = true, MaxLength = 10;
 
         // ========================================
         // SIZE CATEGORY LABELS - WOMEN'S
         // ========================================
-        WomensLbl: Label 'WOMENS';
-        WomensSize34to56Lbl: Label 'Womens Size 34 to 56';
-        WomensShoesEu36to42Lbl: Label 'Womens Shoes EU36 to 42';
-        WomensShoesUk3to8Lbl: Label 'Womens Shoes UK3 to 8';
-        WomensSizesLbl: Label 'WOMENS SIZE';
+        WomensLbl: Label 'WOMENS', MaxLength = 30;
+        WomensSize34to56Lbl: Label 'Womens Size 34 to 56', MaxLength = 30;
+        WomensShoesEu36to42Lbl: Label 'Womens Shoes EU36 to 42', MaxLength = 30;
+        WomensShoesUk3to8Lbl: Label 'Womens Shoes UK3 to 8', MaxLength = 30;
+        WomensSizesLbl: Label 'WOMENS SIZE', MaxLength = 30;
 
         // ========================================
         // SIZE CATEGORY LABELS - MEN'S
         // ========================================
-        CollarWidthMensShirtLbl: Label 'Collar Width Mens Shirt';
-        MensInter90to114Lbl: Label 'Mens Inter 90 to 114';
-        MensSize44to66Lbl: Label 'Mens Size 44 to 66';
-        MensShoesEu39to47Lbl: Label 'Mens Shoes EU39 to 47';
-        MensShoesUk6to13Lbl: Label 'Mens Shoes UK6 to 13';
-        MensSizesLbl: Label 'MENS SIZE';
+        CollarWidthMensShirtLbl: Label 'Collar Width Mens Shirt', MaxLength = 30;
+        MensInter90to114Lbl: Label 'Mens Inter 90 to 114', MaxLength = 30;
+        MensSize44to66Lbl: Label 'Mens Size 44 to 66', MaxLength = 30;
+        MensShoesEu39to47Lbl: Label 'Mens Shoes EU39 to 47', MaxLength = 30;
+        MensShoesUk6to13Lbl: Label 'Mens Shoes UK6 to 13', MaxLength = 30;
+        MensSizesLbl: Label 'MENS SIZE', MaxLength = 30;
 
         // ========================================
         // SIZE CATEGORY LABELS - CHILDREN'S
         // ========================================
-        ChildrensDsLbl: Label 'Childrens DS';
-        ChildrensShoes23to35Lbl: Label 'Childrens Shoes 23 to 35';
-        ChildrensSize86to176Lbl: Label 'Childrens Size 86 to 176';
+        ChildrensDsLbl: Label 'Childrens DS', MaxLength = 30;
+        ChildrensShoes23to35Lbl: Label 'Childrens Shoes 23 to 35', MaxLength = 30;
+        ChildrensSize86to176Lbl: Label 'Childrens Size 86 to 176', MaxLength = 30;
 
         // ========================================
         // SIZE CATEGORY LABELS - UNISEX & OTHER
         // ========================================
-        UniSizesLbl: Label 'UNISEX SIZE';
-        UnisexXxsToXxxlLbl: Label 'Unisex XXS to XXXL';
-        OneSizeLbl: Label 'One Size';
+        UniSizesLbl: Label 'UNISEX SIZE', MaxLength = 30;
+        UnisexXxsToXxxlLbl: Label 'Unisex XXS to XXXL', MaxLength = 30;
+        OneSizeLbl: Label 'One Size', MaxLength = 30;
 
         // ========================================
         // SIZE CATEGORY LABELS - JEANS LENGTHS
         // ========================================
-        JeansLength28Lbl: Label 'Jeans Length 28';
-        JeansLength29Lbl: Label 'Jeans Length 29';
-        JeansLength30Lbl: Label 'Jeans Length 30';
-        JeansLength31Lbl: Label 'Jeans Length 31';
-        JeansLength32Lbl: Label 'Jeans Length 32';
-        JeansLength34Lbl: Label 'Jeans Length 34';
-        JeansLength36Lbl: Label 'Jeans Length 36';
-        JeansLength38Lbl: Label 'Jeans Length 38';
-        JeansLength40Lbl: Label 'Jeans Length 40';
-        JeansLength42Lbl: Label 'Jeans Length 42';
+        JeansLength28Lbl: Label 'Jeans Length 28', MaxLength = 30;
+        JeansLength29Lbl: Label 'Jeans Length 29', MaxLength = 30;
+        JeansLength30Lbl: Label 'Jeans Length 30', MaxLength = 30;
+        JeansLength31Lbl: Label 'Jeans Length 31', MaxLength = 30;
+        JeansLength32Lbl: Label 'Jeans Length 32', MaxLength = 30;
+        JeansLength34Lbl: Label 'Jeans Length 34', MaxLength = 30;
+        JeansLength36Lbl: Label 'Jeans Length 36', MaxLength = 30;
+        JeansLength38Lbl: Label 'Jeans Length 38', MaxLength = 30;
+        JeansLength40Lbl: Label 'Jeans Length 40', MaxLength = 30;
+        JeansLength42Lbl: Label 'Jeans Length 42', MaxLength = 30;
 
         // ========================================
         // SIZE CATEGORY LABELS - ACCESSORIES
         // ========================================
-        CareProducts100to300mlLbl: Label 'Care Products 100 to 300ml';
-        Gloves6to13Lbl: Label 'Gloves 6 to 13';
-        KneeSocksLbl: Label 'Knee Socks';
-        MiddleZipperLbl: Label 'Middle Zipper';
-        Rings15to23Lbl: Label 'Rings 15 to 23';
-        SkisSnowboardsLbl: Label 'Skis & Snowboards';
-        SocksEu36to46Lbl: Label 'Socks EU36 to 46';
-        SocksNormalSizesLbl: Label 'SocksNormalSizes';
-        SocksUk9to13Lbl: Label 'Socks UK9 to 13';
+        CareProducts100to300mlLbl: Label 'Care Products 100 to 300ml', MaxLength = 30;
+        Gloves6to13Lbl: Label 'Gloves 6 to 13', MaxLength = 30;
+        KneeSocksLbl: Label 'Knee Socks', MaxLength = 30;
+        MiddleZipperLbl: Label 'Middle Zipper', MaxLength = 30;
+        Rings15to23Lbl: Label 'Rings 15 to 23', MaxLength = 30;
+        SkisSnowboardsLbl: Label 'Skis & Snowboards', MaxLength = 30;
+        SocksEu36to46Lbl: Label 'Socks EU36 to 46', MaxLength = 30;
+        SocksNormalSizesLbl: Label 'SocksNormalSizes', MaxLength = 30;
+        SocksUk9to13Lbl: Label 'Socks UK9 to 13', MaxLength = 30;
 
         // ========================================
         // SIZE LABELS & DESCRIPTORS
         // ========================================
-        ComfortLbl: Label 'Comfort';
-        DashTok: Label '-', Locked = true;
-        Inch26to44Lbl: Label 'Inch26to44';
-        InchSizesLbl: Label 'INCH sizes';
-        InchTok: Label 'INCH', Locked = true;
-        LengthIngredientsLbl: Label 'LengthIngredients';
-        NOSBranchesLbl: Label 'NOSBranches';
-        NoSizeSmallLbl: Label 'NoSizeSmall';
-        RegularLbl: Label 'Regular';
-        SingleDashTok: Label '-', Locked = true;
-        SizeLabelLbl: Label 'Size label';
-        SizelabelDetailsLbl: Label 'SIZELABEL DETAILS';
-        SizeRunHÜTok: Label 'HÜ', Locked = true;
-        SlimLbl: Label 'Slim';
-        TshirtClassicLbl: Label 'TshirtClassic';
+        ComfortLbl: Label 'Comfort', MaxLength = 20;
+        DashTok: Label '-', Locked = true, MaxLength = 20;
+        Inch26to44Lbl: Label 'Inch26to44', MaxLength = 30;
+        InchSizesLbl: Label 'INCH sizes', MaxLength = 20;
+        InchTok: Label 'INCH', Locked = true, MaxLength = 10;
+        LengthIngredientsLbl: Label 'LengthIngredients', MaxLength = 30;
+        NOSBranchesLbl: Label 'NOSBranches', MaxLength = 30;
+        NoSizeSmallLbl: Label 'NoSizeSmall', MaxLength = 30;
+        RegularLbl: Label 'Regular', MaxLength = 20;
+        SingleDashTok: Label '-', Locked = true, MaxLength = 10;
+        SizeLabelLbl: Label 'Size label', MaxLength = 30;
+        SizelabelDetailsLbl: Label 'SIZELABEL DETAILS', MaxLength = 30;
+        SizeRunHÜTok: Label 'HÜ', Locked = true, MaxLength = 20;
+        SlimLbl: Label 'Slim', MaxLength = 20;
+        TshirtClassicLbl: Label 'TshirtClassic', MaxLength = 30;
 
     // ========================================
     // GETTERS: NUMERIC SIZES 1-35

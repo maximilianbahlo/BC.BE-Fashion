@@ -1,15 +1,15 @@
 namespace BeTerna.Fashion.Demo.Sales;
 
-using Microsoft.Sales.Document;
 using BeTerna.Fashion.Demo.Inventory;
 using BeTerna.Fashion.Demo.Tool;
+using Microsoft.Sales.Document;
 
 codeunit 5399159 "Create Pick Prop Sales Orders"
 {
     Access = Internal;
     Permissions =
         tabledata "BET FN Order Type" = r,
-        tabledata "Sales Header" = r,
+        tabledata "Sales Header" = rim,
         tabledata "Sales Line" = ri;
 
     var
@@ -390,7 +390,9 @@ codeunit 5399159 "Create Pick Prop Sales Orders"
 
         BETFNOrderType.SetRange(Type, BETFNOrderType.Type::Sale);
         BETFNOrderType.SetRange("Check Availability", false);
-        BETFNOrderType.FindLast();
+        BETFNOrderType.SetLoadFields("Code");
+        if not BETFNOrderType.FindLast() then
+            exit;
         SalesHeader."BET FN Order Type Variable" := BETFNOrderType.Code;
         SalesHeader."BET FN Order Season" := SeasonModule.CreateSeasonSpringSummerInYear2024();
         SalesHeader.Validate("Location Code", LocationCode);
@@ -429,6 +431,7 @@ codeunit 5399159 "Create Pick Prop Sales Orders"
     begin
         SalesHeader.SetRange("Document Type", SalesHeader."Document Type"::Order);
         SalesHeader.SetRange("Sell-to Customer No.", CustomerCode);
+        SalesHeader.SetLoadFields("No.");
         if not SalesHeader.FindSet() then
             exit(false);
 
@@ -437,7 +440,7 @@ codeunit 5399159 "Create Pick Prop Sales Orders"
             SalesLine.SetRange("Document No.", SalesHeader."No.");
             SalesLine.SetRange(Type, SalesLine.Type::Item);
             SalesLine.SetRange("No.", ItemNo);
-            if SalesLine.FindFirst() then
+            if not SalesLine.IsEmpty() then
                 exit(true);
             SalesLine.Reset();
         until SalesHeader.Next() = 0;

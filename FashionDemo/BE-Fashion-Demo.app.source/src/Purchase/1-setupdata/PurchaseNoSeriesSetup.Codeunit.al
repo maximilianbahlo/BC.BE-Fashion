@@ -1,9 +1,9 @@
 namespace BeTerna.Fashion.Demo.Purchase;
 
 using BeTerna.Fashion.Demo.Inventory;
-using Microsoft.Purchases.Vendor;
 using BeTerna.Fashion.Demo.Tool;
 using Microsoft.Purchases.Setup;
+using Microsoft.Purchases.Vendor;
 
 codeunit 5240939 "Purchase No. Series Setup"
 {
@@ -46,7 +46,9 @@ codeunit 5240939 "Purchase No. Series Setup"
         if VendorPostingGroup.Get(Code) then
             exit;
 
-        VendorPostingGroup2.FindFirst();
+        VendorPostingGroup2.SetLoadFields("Payables Account", "Service Charge Acc.", "Invoice Rounding Account", "Debit Curr. Appln. Rndg. Acc.", "Credit Curr. Appln. Rndg. Acc.", "Debit Rounding Account", "Credit Rounding Account");
+        if not VendorPostingGroup2.FindFirst() then
+            exit;
         VendorPostingGroup.Init();
         VendorPostingGroup.Validate("Code", Code);
         VendorPostingGroup.Validate("Description", Description);

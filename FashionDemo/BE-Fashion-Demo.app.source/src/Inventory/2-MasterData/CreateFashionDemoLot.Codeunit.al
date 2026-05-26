@@ -184,125 +184,180 @@ codeunit 5240981 "Create Fashion Demo Lot"
         Clear(LotSizeKeys);
         Clear(LotQuantities);
 
+        if LotVariant <= 6 then
+            BuildLotVariantLinesGroup1(LotVariant, LotSizeKeys, LotQuantities)
+        else
+            if LotVariant <= 12 then
+                BuildLotVariantLinesGroup2(LotVariant, LotSizeKeys, LotQuantities)
+            else
+                BuildVariantDefaultLines(LotSizeKeys, LotQuantities);
+    end;
+
+    local procedure BuildLotVariantLinesGroup1(LotVariant: Integer; var LotSizeKeys: List of [Text]; var LotQuantities: List of [Decimal])
+    begin
         case LotVariant of
             1:
-                begin
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, '34', 8);
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, '36', 11);
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, '38', 14);
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, '40', 16);
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, '42', 14);
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, '44', 11);
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, '46', 8);
-                end;
+                BuildVariant1Lines(LotSizeKeys, LotQuantities);
             2:
-                begin
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, '34', 6);
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, '36', 9);
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, '38', 12);
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, '40', 14);
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, '42', 12);
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, '44', 9);
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, '46', 6);
-                end;
+                BuildVariant2Lines(LotSizeKeys, LotQuantities);
             3:
-                begin
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, '44', 10);
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, '46', 13);
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, '48', 16);
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, '50', 18);
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, '52', 16);
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, '54', 13);
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, '56', 10);
-                end;
+                BuildVariant3Lines(LotSizeKeys, LotQuantities);
             4:
-                begin
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, '36', 7);
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, '38', 10);
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, '39', 13);
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, '40', 13);
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, '41', 10);
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, '42', 7);
-                end;
+                BuildVariant4Lines(LotSizeKeys, LotQuantities);
             5:
-                begin
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, '34', 7);
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, '36', 11);
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, '38', 14);
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, '40', 15);
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, '42', 13);
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, '44', 10);
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, '46', 7);
-                end;
+                BuildVariant5Lines(LotSizeKeys, LotQuantities);
             6:
-                begin
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, '44', 9);
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, '46', 12);
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, '48', 15);
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, '50', 17);
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, '52', 15);
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, '54', 12);
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, '56', 9);
-                end;
-            7:
-                begin
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, '36', 5);
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, '38', 8);
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, '39', 11);
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, '40', 11);
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, '41', 8);
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, '42', 5);
-                end;
-            8:
-                begin
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, '34', 8);
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, '36', 10);
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, '38', 13);
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, '40', 15);
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, '42', 13);
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, '44', 10);
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, '46', 8);
-                end;
-            9:
-                begin
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, '39', 8);
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, '40', 11);
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, '41', 14);
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, '42', 16);
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, '43', 14);
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, '44', 11);
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, '45', 8);
-                end;
-            10:
-                begin
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, '34', 5);
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, '36', 8);
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, '38', 11);
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, '40', 13);
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, '42', 11);
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, '44', 8);
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, '46', 5);
-                end;
-            11:
-                begin
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, 'S', 6);
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, 'M', 8);
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, 'L', 7);
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, 'XL', 5);
-                end;
-            12:
-                begin
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, 'S', 5);
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, 'M', 7);
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, 'L', 6);
-                    AddSizeQuantity(LotSizeKeys, LotQuantities, 'XL', 4);
-                end;
-            else begin
-                AddSizeQuantity(LotSizeKeys, LotQuantities, '36', 5);
-                AddSizeQuantity(LotSizeKeys, LotQuantities, '38', 5);
-                AddSizeQuantity(LotSizeKeys, LotQuantities, '40', 5);
-            end;
+                BuildVariant6Lines(LotSizeKeys, LotQuantities);
         end;
+    end;
+
+    local procedure BuildLotVariantLinesGroup2(LotVariant: Integer; var LotSizeKeys: List of [Text]; var LotQuantities: List of [Decimal])
+    begin
+        case LotVariant of
+            7:
+                BuildVariant7Lines(LotSizeKeys, LotQuantities);
+            8:
+                BuildVariant8Lines(LotSizeKeys, LotQuantities);
+            9:
+                BuildVariant9Lines(LotSizeKeys, LotQuantities);
+            10:
+                BuildVariant10Lines(LotSizeKeys, LotQuantities);
+            11:
+                BuildVariant11Lines(LotSizeKeys, LotQuantities);
+            12:
+                BuildVariant12Lines(LotSizeKeys, LotQuantities);
+        end;
+    end;
+
+    local procedure BuildVariant1Lines(var LotSizeKeys: List of [Text]; var LotQuantities: List of [Decimal])
+    begin
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '34', 8);
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '36', 11);
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '38', 14);
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '40', 16);
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '42', 14);
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '44', 11);
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '46', 8);
+    end;
+
+    local procedure BuildVariant2Lines(var LotSizeKeys: List of [Text]; var LotQuantities: List of [Decimal])
+    begin
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '34', 6);
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '36', 9);
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '38', 12);
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '40', 14);
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '42', 12);
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '44', 9);
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '46', 6);
+    end;
+
+    local procedure BuildVariant3Lines(var LotSizeKeys: List of [Text]; var LotQuantities: List of [Decimal])
+    begin
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '44', 10);
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '46', 13);
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '48', 16);
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '50', 18);
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '52', 16);
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '54', 13);
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '56', 10);
+    end;
+
+    local procedure BuildVariant4Lines(var LotSizeKeys: List of [Text]; var LotQuantities: List of [Decimal])
+    begin
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '36', 7);
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '38', 10);
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '39', 13);
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '40', 13);
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '41', 10);
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '42', 7);
+    end;
+
+    local procedure BuildVariant5Lines(var LotSizeKeys: List of [Text]; var LotQuantities: List of [Decimal])
+    begin
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '34', 7);
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '36', 11);
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '38', 14);
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '40', 15);
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '42', 13);
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '44', 10);
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '46', 7);
+    end;
+
+    local procedure BuildVariant6Lines(var LotSizeKeys: List of [Text]; var LotQuantities: List of [Decimal])
+    begin
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '44', 9);
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '46', 12);
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '48', 15);
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '50', 17);
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '52', 15);
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '54', 12);
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '56', 9);
+    end;
+
+    local procedure BuildVariant7Lines(var LotSizeKeys: List of [Text]; var LotQuantities: List of [Decimal])
+    begin
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '36', 5);
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '38', 8);
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '39', 11);
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '40', 11);
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '41', 8);
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '42', 5);
+    end;
+
+    local procedure BuildVariant8Lines(var LotSizeKeys: List of [Text]; var LotQuantities: List of [Decimal])
+    begin
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '34', 8);
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '36', 10);
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '38', 13);
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '40', 15);
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '42', 13);
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '44', 10);
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '46', 8);
+    end;
+
+    local procedure BuildVariant9Lines(var LotSizeKeys: List of [Text]; var LotQuantities: List of [Decimal])
+    begin
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '39', 8);
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '40', 11);
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '41', 14);
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '42', 16);
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '43', 14);
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '44', 11);
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '45', 8);
+    end;
+
+    local procedure BuildVariant10Lines(var LotSizeKeys: List of [Text]; var LotQuantities: List of [Decimal])
+    begin
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '34', 5);
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '36', 8);
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '38', 11);
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '40', 13);
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '42', 11);
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '44', 8);
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '46', 5);
+    end;
+
+    local procedure BuildVariant11Lines(var LotSizeKeys: List of [Text]; var LotQuantities: List of [Decimal])
+    begin
+        AddSizeQuantity(LotSizeKeys, LotQuantities, 'S', 6);
+        AddSizeQuantity(LotSizeKeys, LotQuantities, 'M', 8);
+        AddSizeQuantity(LotSizeKeys, LotQuantities, 'L', 7);
+        AddSizeQuantity(LotSizeKeys, LotQuantities, 'XL', 5);
+    end;
+
+    local procedure BuildVariant12Lines(var LotSizeKeys: List of [Text]; var LotQuantities: List of [Decimal])
+    begin
+        AddSizeQuantity(LotSizeKeys, LotQuantities, 'S', 5);
+        AddSizeQuantity(LotSizeKeys, LotQuantities, 'M', 7);
+        AddSizeQuantity(LotSizeKeys, LotQuantities, 'L', 6);
+        AddSizeQuantity(LotSizeKeys, LotQuantities, 'XL', 4);
+    end;
+
+    local procedure BuildVariantDefaultLines(var LotSizeKeys: List of [Text]; var LotQuantities: List of [Decimal])
+    begin
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '36', 5);
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '38', 5);
+        AddSizeQuantity(LotSizeKeys, LotQuantities, '40', 5);
     end;
 
     local procedure AddSizeQuantity(var LotSizeKeys: List of [Text]; var LotQuantities: List of [Decimal]; SizeKey: Text; Quantity: Decimal)

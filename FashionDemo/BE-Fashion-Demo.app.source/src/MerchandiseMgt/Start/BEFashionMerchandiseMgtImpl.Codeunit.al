@@ -1,7 +1,8 @@
 namespace BeTerna.Fashion.Demo.MerchandiseMgt;
+
 using BeTerna.Fashion.Demo.MerchandiseMgt;
-using Microsoft.DemoTool;
 using BeTerna.Fashion.Demo.Tool;
+using Microsoft.DemoTool;
 
 codeunit 5240933 "BE-Fashion MerchandiseMgt Impl" implements "Contoso Demo Data Module"
 {

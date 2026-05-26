@@ -1,14 +1,14 @@
 namespace BeTerna.Fashion.Demo.Consi;
 
+using BeTerna.Fashion.Demo.Inventory;
+using BeTerna.Fashion.Demo.Purchase;
+using BeTerna.Fashion.Demo.Sales;
+using BeTerna.Fashion.Demo.Tool;
 using Microsoft.Inventory.Item;
 using Microsoft.Purchases.Vendor;
 using Microsoft.Sales.Document;
 using Microsoft.Sales.History;
 using Microsoft.Sales.Posting;
-using BeTerna.Fashion.Demo.Tool;
-using BeTerna.Fashion.Demo.Inventory;
-using BeTerna.Fashion.Demo.Sales;
-using BeTerna.Fashion.Demo.Purchase;
 
 
 
@@ -81,6 +81,7 @@ codeunit 5240896 "Create Consignment Item"
         SalesInvoiceLine: Record "Sales Invoice Line";
     begin
         SalesInvoiceHeader.SetRange("Sell-to Customer No.", CustomerNo);
+        SalesInvoiceHeader.SetLoadFields("No.");
         if not SalesInvoiceHeader.FindSet() then
             exit(false);
 
@@ -89,7 +90,7 @@ codeunit 5240896 "Create Consignment Item"
             SalesInvoiceLine.SetRange(Type, SalesInvoiceLine.Type::Item);
             SalesInvoiceLine.SetRange("No.", ItemNo);
             SalesInvoiceLine.SetRange("Variant Code", VariantCode);
-            if SalesInvoiceLine.FindFirst() then
+            if not SalesInvoiceLine.IsEmpty() then
                 exit(true);
             SalesInvoiceLine.Reset();
         until SalesInvoiceHeader.Next() = 0;
@@ -113,14 +114,18 @@ codeunit 5240896 "Create Consignment Item"
         BETFNOrderType.Reset();
         BETFNOrderType.SetRange(Type, BETFNOrderType.Type::Sale);
         BETFNOrderType.SetRange("Check Availability", false);
-        BETFNOrderType.FindLast();
+        BETFNOrderType.SetLoadFields("Code");
+        if not BETFNOrderType.FindLast() then
+            exit;
         SalesHeader."BET FN Order Type Variable" := BETFNOrderType.Code;
         SalesHeader.Validate("BET FN Order Season", InventorySeason.CreateSeasonSpringSummerInYear2024());
         SalesHeader.Validate("Location Code", LocationCode);
         SalesHeader.Modify(true);
 
         //Line
-        Item.Get(ItemNo);
+        Item.SetLoadFields("Base Unit of Measure");
+        if not Item.Get(ItemNo) then
+            exit;
         SalesLine.Init();
         SalesLine.Validate("Document Type", SalesHeader."Document Type");
         SalesLine.Validate("Document No.", SalesHeader."No.");

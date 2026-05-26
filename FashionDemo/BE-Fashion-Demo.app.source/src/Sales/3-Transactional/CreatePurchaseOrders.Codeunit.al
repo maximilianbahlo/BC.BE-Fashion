@@ -1,17 +1,17 @@
 namespace BeTerna.Fashion.Demo.Sales;
 
-using Microsoft.Purchases.Document;
+using BeTerna.Fashion.Demo.Core;
 using BeTerna.Fashion.Demo.Inventory;
 using BeTerna.Fashion.Demo.Purchase;
-using BeTerna.Fashion.Demo.Core;
 using BeTerna.Fashion.Demo.Tool;
+using Microsoft.Purchases.Document;
 
 codeunit 5399166 "Create Purchase Orders"
 {
     Access = Internal;
     Permissions =
         tabledata "BET FN Order Type" = r,
-        tabledata "Purchase Header" = r,
+        tabledata "Purchase Header" = rim,
         tabledata "Purchase Line" = ri;
 
     var
@@ -388,17 +388,23 @@ codeunit 5399166 "Create Purchase Orders"
             CopyStr(VariantModule.CreateItemMensSuitFlintZephyrVariant2().Code, 1, 10), 12);
     end;
 
+    // TODO: Replace Option with Enum once "Purchase Header"."BET FN Purchase Type" is migrated to Enum in the main app (LC0088)
+#pragma warning disable LC0088
     local procedure CreatePurchaseOrderHeader(VendorNo: Code[20]; OrderTypeCode: Code[10]; SeasonCode: Code[10];
         PurchaserCode: Code[20]; VendorInvoiceNo: Code[35]; VendorShipmentNo: Code[35];
         PurchaseType: Option Default,"Consigned Goods"; ExpectedReceiptDateFormula: Text) PurchaseHeader: Record "Purchase Header"
+#pragma warning restore LC0088
     begin
         PurchaseHeader := CreatePurchaseOrderHeader(VendorNo, OrderTypeCode, SeasonCode, PurchaserCode, VendorInvoiceNo, VendorShipmentNo,
             PurchaseType, ExpectedReceiptDateFormula, LocationModule.CreateLocationCentralWarehouseWholesale());
     end;
 
+    // TODO: Replace Option with Enum once "Purchase Header"."BET FN Purchase Type" is migrated to Enum in the main app (LC0088)
+#pragma warning disable LC0088
     local procedure CreatePurchaseOrderHeader(VendorNo: Code[20]; OrderTypeCode: Code[10]; SeasonCode: Code[10];
         PurchaserCode: Code[20]; VendorInvoiceNo: Code[35]; VendorShipmentNo: Code[35];
         PurchaseType: Option Default,"Consigned Goods"; ExpectedReceiptDateFormula: Text; LocationCode: Code[10]) PurchaseHeader: Record "Purchase Header"
+#pragma warning restore LC0088
     var
         BETFNOrderType: Record "BET FN Order Type";
         DateFormula: DateFormula;
@@ -413,6 +419,7 @@ codeunit 5399166 "Create Purchase Orders"
 
         BETFNOrderType.SetRange(Type, BETFNOrderType.Type::Purchase);
         BETFNOrderType.SetRange(Code, OrderTypeCode);
+        BETFNOrderType.SetLoadFields("Code");
         if BETFNOrderType.FindFirst() then
             PurchaseHeader."BET FN Order Type Variable" := BETFNOrderType.Code;
 
@@ -452,6 +459,7 @@ codeunit 5399166 "Create Purchase Orders"
     begin
         PurchaseHeader.SetRange("Document Type", PurchaseHeader."Document Type"::Order);
         PurchaseHeader.SetRange("Buy-from Vendor No.", VendorNo);
+        PurchaseHeader.SetLoadFields("No.");
         if not PurchaseHeader.FindSet() then
             exit(false);
 
@@ -460,7 +468,7 @@ codeunit 5399166 "Create Purchase Orders"
             PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
             PurchaseLine.SetRange(Type, PurchaseLine.Type::Item);
             PurchaseLine.SetRange("No.", ItemNo);
-            if PurchaseLine.FindFirst() then
+            if not PurchaseLine.IsEmpty() then
                 exit(true);
             PurchaseLine.Reset();
         until PurchaseHeader.Next() = 0;

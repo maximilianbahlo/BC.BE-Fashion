@@ -1,7 +1,7 @@
 namespace BeTerna.Fashion.Demo.Core;
 
-using Microsoft.Foundation.Shipping;
 using BeTerna.Fashion.Demo.Tool;
+using Microsoft.Foundation.Shipping;
 
 codeunit 5240904 "Create Shipment Method"
 {
@@ -13,11 +13,11 @@ codeunit 5240904 "Create Shipment Method"
         CFRTok: Label 'CFR', Locked = true;
         CFRLbl: Label 'Costs and freight';
         EXWTok: Label 'EXW', Locked = true;
-        ShipmentMethodDDPLbl: Label 'DDP', Locked = true;
+        ShipmentMethodDDPTok: Label 'DDP', Locked = true;
         ShipmentMethodDeliveredDutyPaidLbl: Label 'Delivered Duty Paid';
-        ShipmentMethodFOBLbl: Label 'FOB', Locked = true;
+        ShipmentMethodFOBTok: Label 'FOB', Locked = true;
         ShipmentMethodFreeOnBoardLbl: Label 'Free On Board';
-        ShipmentMethodCIFLbl: Label 'CIF', Locked = true;
+        ShipmentMethodCIFTok: Label 'CIF', Locked = true;
         ShipmentMethodCostInsuranceFreightLbl: Label 'Cost Insurance and Freight';
         EXWLbl: Label 'From Warehouse';
         DeliveryLbl: Label 'LIEFERUNG';
@@ -62,21 +62,21 @@ codeunit 5240904 "Create Shipment Method"
     procedure CreateShipmentMethodDeliveredDutyPaid(): Code[10]
     begin
         Clear(ShipmentMethodGlobal);
-        CreateShipmentMethod(ShipmentMethodGlobal, ShipmentMethodDDPLbl, ShipmentMethodDeliveredDutyPaidLbl, true);
+        CreateShipmentMethod(ShipmentMethodGlobal, ShipmentMethodDDPTok, ShipmentMethodDeliveredDutyPaidLbl, true);
         exit(ShipmentMethodGlobal.Code);
     end;
 
     procedure CreateShipmentMethodFreeOnBoard(): Code[10]
     begin
         Clear(ShipmentMethodGlobal);
-        CreateShipmentMethod(ShipmentMethodGlobal, ShipmentMethodFOBLbl, ShipmentMethodFreeOnBoardLbl, false);
+        CreateShipmentMethod(ShipmentMethodGlobal, ShipmentMethodFOBTok, ShipmentMethodFreeOnBoardLbl, false);
         exit(ShipmentMethodGlobal.Code);
     end;
 
     procedure CreateShipmentMethodCostInsuranceFreight(): Code[10]
     begin
         Clear(ShipmentMethodGlobal);
-        CreateShipmentMethod(ShipmentMethodGlobal, ShipmentMethodCIFLbl, ShipmentMethodCostInsuranceFreightLbl, true);
+        CreateShipmentMethod(ShipmentMethodGlobal, ShipmentMethodCIFTok, ShipmentMethodCostInsuranceFreightLbl, true);
         exit(ShipmentMethodGlobal.Code);
     end;
 

@@ -1,5 +1,6 @@
 #pragma warning disable LC0015 // Obsolete codeunit
 #pragma warning disable LC0011
+#pragma warning disable AA0247
 codeunit 5594465 "BET FD Create Location"
 {
     ObsoleteState = Pending;
@@ -185,7 +186,7 @@ codeunit 5594465 "BET FD Create Location"
         Clear(Bin);
         Bin.Init();
         Bin.SetRange("Location Code", LocationCode);
-        ExistingBinCount := Bin.Count + 1;
+        ExistingBinCount := Bin.Count() + 1;
 
         for i := 1 to NoOfBins do begin
             CreateBin(Bin, LocationCode, 'Bin' + Format(ExistingBinCount), ZoneCode, BinTypeCode);

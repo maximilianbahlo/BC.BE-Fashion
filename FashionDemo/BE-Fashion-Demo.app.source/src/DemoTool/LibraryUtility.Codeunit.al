@@ -1,4 +1,5 @@
 namespace BeTerna.Fashion.Demo.Tool;
+
 using Microsoft.Foundation.NoSeries;
 
 codeunit 5240914 "Library - Utility"
@@ -6,6 +7,9 @@ codeunit 5240914 "Library - Utility"
     Access = Internal;
     InherentPermissions = X;
     InherentEntitlements = X;
+    Permissions =
+        tabledata "No. Series" = ri,
+        tabledata "No. Series Line" = i;
 
     var
         KeyNotFoundErr: Label 'Field "%1" must be part of the primary key in the Table "%2".', Comment = '%1: field, %2: table';
@@ -16,18 +20,18 @@ codeunit 5240914 "Library - Utility"
         FieldRef: FieldRef;
     begin
         // Create a random and unique code for the any code field.
-        RecRef.Open(TableNo, true, CompanyName);
+        RecRef.Open(TableNo, true, CompanyName());
         Clear(FieldRef);
         FieldRef := RecRef.Field(FieldNo);
 
         repeat
-            if FieldRef.Length < 10 then
-                FieldRef.SetRange(CopyStr(GenerateGUID(), 10 - FieldRef.Length + 1)) // Cut characters on the left side.
+            if FieldRef.Length() < 10 then
+                FieldRef.SetRange(CopyStr(GenerateGUID(), 10 - FieldRef.Length() + 1)) // Cut characters on the left side.
             else
                 FieldRef.SetRange(GenerateGUID());
         until RecRef.IsEmpty();
 
-        exit(CopyStr(FieldRef.GetFilter, 1, 10))
+        exit(CopyStr(FieldRef.GetFilter(), 1, 10))
     end;
 
     procedure GenerateGUID(): Code[10]
@@ -83,24 +87,26 @@ codeunit 5240914 "Library - Utility"
         // Find the value of Line No. for a new line in the Record passed as Record Ref.
         // 1. It is assumed that the field passed is part of the primary key.
         // 2. It is assumed that all the primary key fields except Line No. field are already validated on the record.
-        RecRef2.Open(RecRef.Number, false, CompanyName);
+        RecRef2.Open(RecRef.Number(), false, CompanyName());
         KeyRef := RecRef.KeyIndex(1);  // The Primary Key always has index as 1.
-        for FieldCount := 1 to KeyRef.FieldCount do begin
+        for FieldCount := 1 to KeyRef.FieldCount() do begin
             FieldRef := KeyRef.FieldIndex(FieldCount);
-            if FieldRef.Number <> FieldNo then begin
-                FieldRef2 := RecRef2.Field(FieldRef.Number);
-                FieldRef2.SetRange(FieldRef.Value);  // Set filter on fields other than Line No with value as filled in on RecRef.
+            if FieldRef.Number() <> FieldNo then begin
+                FieldRef2 := RecRef2.Field(FieldRef.Number());
+                FieldRef2.SetRange(FieldRef.Value());  // Set filter on fields other than Line No with value as filled in on RecRef.
             end else
                 LineNumberFound := true;
         end;
         if not LineNumberFound then begin
             FieldRef := RecRef2.Field(FieldNo);
-            Error(KeyNotFoundErr, FieldRef.Name, RecRef2.Name);
+            Error(KeyNotFoundErr, FieldRef.Name(), RecRef2.Name());
         end;
 
+        #pragma warning disable PC0030
         if RecRef2.FindLast() then begin
+        #pragma warning restore PC0030
             FieldRef := RecRef2.Field(FieldNo);
-            FieldCount := FieldRef.Value;
+            FieldCount := FieldRef.Value();
         end else
             FieldCount := 0;
         exit(FieldCount + 10000);  // Add 10000 to the last Line No.

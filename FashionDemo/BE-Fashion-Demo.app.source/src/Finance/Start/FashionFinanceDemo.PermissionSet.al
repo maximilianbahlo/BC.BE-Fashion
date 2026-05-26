@@ -1,11 +1,12 @@
 namespace BeTerna.Fashion.Demo.Finance;
+
 using Microsoft.Finance.Currency;
 using Microsoft.Finance.GeneralLedger.Account;
 
 permissionset 5594402 "Fashion Finance Demo"
 {
     Access = Internal;
-    Caption = 'Fashion Finance Demo';
+    Caption = 'Fashion Finance Demo', MaxLength = 30;
 
     Permissions =
         codeunit "BE-Fashion Finance Impl" = x,

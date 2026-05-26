@@ -1,6 +1,7 @@
 namespace BeTerna.Fashion.Demo.Core;
-using Microsoft.Foundation.NoSeries;
+
 using BeTerna.Fashion.Demo.Tool;
+using Microsoft.Foundation.NoSeries;
 
 codeunit 5240898 "Create Core No Series"
 
@@ -42,7 +43,7 @@ codeunit 5240898 "Create Core No Series"
 
         if not BETFNFashionSetup.Get() then begin
             BETFNFashionSetup.Init();
-            BETFNFashionSetup.Insert();
+            BETFNFashionSetup.Insert(false);
         end;
 
         Clear(NoSeriesGlobal);
@@ -189,6 +190,6 @@ codeunit 5240898 "Create Core No Series"
         CreateNoSeriesCode(NoSeriesGlobal, NoSeriesLbl.GetUMSSCANTok(), NoSeriesLbl.GetRestackingScansLbl(), true, false, 'UMSSCAN00001', '');
         BETFNFashionSetup."Restacking Scan Nos." := NoSeriesGlobal.Code;
 
-        BETFNFashionSetup.Modify();
+        BETFNFashionSetup.Modify(false);
     end;
 }

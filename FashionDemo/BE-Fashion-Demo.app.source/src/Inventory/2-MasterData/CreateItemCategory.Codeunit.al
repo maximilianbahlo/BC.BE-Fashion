@@ -571,7 +571,7 @@ codeunit 5594419 "Create Item Category"
         exit(ItemCategoryGlobal.Code);
     end;
 
-    internal procedure CreateItemCategory(var ItemCategory: Record "Item Category"; DivisionCode: Code[20]; MainWaregroupCode: Code[20]; ItemCategoryCode: Code[20]; ItemCategoryDescription: Text[100]; DefGenProdPostGrp: Code[20]; DefInvtPostGrp: Code[20]; DefVATBusPostGrp: Code[20])
+    internal procedure CreateItemCategory(var ItemCategory: Record "Item Category"; DivisionCode: Code[10]; MainWaregroupCode: Code[10]; ItemCategoryCode: Code[20]; ItemCategoryDescription: Text[100]; DefGenProdPostGrp: Code[20]; DefInvtPostGrp: Code[20]; DefVATBusPostGrp: Code[20])
     begin
         if ItemCategory.Get(ItemCategoryCode) then
             exit;

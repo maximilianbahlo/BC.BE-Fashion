@@ -1,23 +1,23 @@
 namespace BeTerna.Fashion.Demo.Inventory;
 
-using Microsoft.Inventory.Item;
-using Microsoft.Inventory.Tracking;
-using Microsoft.Foundation.UOM;
-using Microsoft.Projects.Resources.Resource;
-using Microsoft.Inventory.Intrastat;
-using Microsoft.Inventory.Location;
-using Microsoft.Warehouse.Structure;
-using Microsoft.Warehouse.Activity;
 using Microsoft.DemoData.Foundation;
-using Microsoft.Inventory.Setup;
 using Microsoft.Foundation.NoSeries;
+using Microsoft.Foundation.UOM;
+using Microsoft.Inventory.Intrastat;
+using Microsoft.Inventory.Item;
 using Microsoft.Inventory.Journal;
+using Microsoft.Inventory.Location;
+using Microsoft.Inventory.Setup;
+using Microsoft.Inventory.Tracking;
+using Microsoft.Projects.Resources.Resource;
+using Microsoft.Warehouse.Activity;
+using Microsoft.Warehouse.Structure;
 
 permissionset 5594451 "Fashion Inventory Demo"
 {
     Access = Internal;
     Assignable = false;
-    Caption = 'Fashion Inventory Demo';
+    Caption = 'Fashion Inventory Demo', MaxLength = 30;
 
     Permissions =
         codeunit "All Address Labels" = X,
@@ -27,6 +27,7 @@ permissionset 5594451 "Fashion Inventory Demo"
         codeunit "Create Colour" = X,
         codeunit "Create Division" = X,
         codeunit "Create Entry/Exit Paths" = X,
+        codeunit "Create Fashion Demo Lot" = X,
         codeunit "Create Fashion Document" = X,
         codeunit "Create Fashion Item" = X,
         codeunit "Create Fashion Location" = X,
@@ -38,6 +39,7 @@ permissionset 5594451 "Fashion Inventory Demo"
         codeunit "Create Item Tracking" = X,
         codeunit "Create Item Variant" = X,
         codeunit "Create Label Type" = X,
+        codeunit "Create Lot Assigned" = X,
         codeunit "Create Main Waregroup" = X,
         codeunit "Create Ressources" = X,
         codeunit "Create Season" = X,
@@ -59,6 +61,7 @@ permissionset 5594451 "Fashion Inventory Demo"
         codeunit "Inventory Setup Steps" = X,
         codeunit "Inventory Size Labels" = X,
         codeunit "Inventory Variant Code Labels" = X,
+        codeunit "Lot Labels" = X,
         tabledata "BET FN Accessory" = rIMD,
         tabledata "BET FN Admeasurement Scale" = rIMD,
         tabledata "BET FN Admeasurement Template" = rIMD,

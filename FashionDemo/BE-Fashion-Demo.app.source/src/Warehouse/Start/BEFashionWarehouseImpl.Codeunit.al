@@ -1,7 +1,7 @@
 namespace BeTerna.Fashion.Demo.Warehouse;
 
-using Microsoft.DemoTool;
 using BeTerna.Fashion.Demo.Tool;
+using Microsoft.DemoTool;
 
 codeunit 5240960 "BE-Fashion Warehouse Impl" implements "Contoso Demo Data Module"
 {

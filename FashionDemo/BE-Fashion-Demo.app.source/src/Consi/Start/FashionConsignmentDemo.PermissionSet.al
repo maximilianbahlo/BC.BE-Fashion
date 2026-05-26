@@ -4,7 +4,7 @@ permissionset 5594406 "Fashion Consignment Demo"
 {
     Access = Internal;
     Assignable = false;
-    Caption = 'Fashion Consignment Demo';
+    Caption = 'Fashion Consignment Demo', MaxLength = 30;
 
     Permissions =
         codeunit "BE-Fashion Consignment Impl" = x,

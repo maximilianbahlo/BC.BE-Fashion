@@ -1,9 +1,9 @@
 namespace BeTerna.Fashion.Demo.Inventory;
 
-using Microsoft.Inventory.Intrastat;
-using Microsoft.Foundation.Address;
-using Microsoft.Inventory.Item;
 using BeTerna.Fashion.Demo.Tool;
+using Microsoft.Foundation.Address;
+using Microsoft.Inventory.Intrastat;
+using Microsoft.Inventory.Item;
 codeunit 5240922 "Create Entry/Exit Paths"
 {
 

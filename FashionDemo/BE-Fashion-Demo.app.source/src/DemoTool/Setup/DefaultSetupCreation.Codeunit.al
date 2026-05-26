@@ -1,4 +1,5 @@
 namespace BeTerna.Fashion.Demo.Tool;
+
 using BeTerna.Fashion.Demo.Core;
 using Microsoft.Inventory.Location;
 
@@ -7,6 +8,9 @@ codeunit 5240912 "Default Setup Creation"
     Access = Internal;
     InherentPermissions = X;
     InherentEntitlements = X;
+    Permissions =
+        tabledata "Fashion Demo Data Setup" = rim,
+        tabledata Location = rm;
 
     procedure CreateDefaultDemoDataSetup()
     var

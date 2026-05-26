@@ -8,38 +8,38 @@ codeunit 5240942 "Contact Labels"
         // ========================================
         // CONTACT NAMES
         // ========================================
-        AndreasBaumannLbl: Label 'Andreas Baumann';
-        BarbaraSchneiderLbl: Label 'Barbara Schneider';
-        BertGrimmigLbl: Label 'Bert Grimmig';
-        ChristianeMeuserLbl: Label 'Christiane Meuser';
-        ClaudiaPetersLbl: Label 'Claudia Peters';
-        DanielHartmannLbl: Label 'Daniel Hartmann';
-        EmmaMayerLbl: Label 'Emma Mayer';
-        FranziskaLorenzLbl: Label 'Franziska Lorenz';
-        FrThomäLbl: Label 'Fr. Thomä';
-        HerrJuHuLbl: Label 'Herr Ju Hu';
-        HerrMustermannLbl: Label 'Herr Mustermann';
-        JohannesSchwarzLbl: Label 'Johannes Schwarz';
-        LauraSchneiderLbl: Label 'Laura Schneider';
-        MarieWachmannLbl: Label 'Marie Wachmann';
-        MarkusKranzLbl: Label 'Markus Kranz';
-        MonikaBüscherLbl: Label 'Monika Büscher';
-        ReinerGrathwohlLbl: Label 'Reiner Grathwohl';
-        SebastianPrankeLbl: Label 'Sebastian Pranke';
-        SimoneGärtnerLbl: Label 'Simone Gärtner';
-        SophieMüllerLbl: Label 'Sophie Müller';
-        VanessaKleinLbl: Label 'Vanessa Klein';
-        VincentGroßeLbl: Label 'Vincent Große';
-        WinfriedWeberLbl: Label 'Winfried Weber';
-        WolfgangKruseLbl: Label 'Wolfgang Kruse';
+        AndreasBaumannLbl: Label 'Andreas Baumann', MaxLength = 30;
+        BarbaraSchneiderLbl: Label 'Barbara Schneider', MaxLength = 30;
+        BertGrimmigLbl: Label 'Bert Grimmig', MaxLength = 30;
+        ChristianeMeuserLbl: Label 'Christiane Meuser', MaxLength = 30;
+        ClaudiaPetersLbl: Label 'Claudia Peters', MaxLength = 30;
+        DanielHartmannLbl: Label 'Daniel Hartmann', MaxLength = 30;
+        EmmaMayerLbl: Label 'Emma Mayer', MaxLength = 30;
+        FranziskaLorenzLbl: Label 'Franziska Lorenz', MaxLength = 30;
+        FrThomäLbl: Label 'Fr. Thomä', MaxLength = 30;
+        HerrJuHuLbl: Label 'Herr Ju Hu', MaxLength = 30;
+        HerrMustermannLbl: Label 'Herr Mustermann', MaxLength = 30;
+        JohannesSchwarzLbl: Label 'Johannes Schwarz', MaxLength = 30;
+        LauraSchneiderLbl: Label 'Laura Schneider', MaxLength = 30;
+        MarieWachmannLbl: Label 'Marie Wachmann', MaxLength = 30;
+        MarkusKranzLbl: Label 'Markus Kranz', MaxLength = 30;
+        MonikaBüscherLbl: Label 'Monika Büscher', MaxLength = 30;
+        ReinerGrathwohlLbl: Label 'Reiner Grathwohl', MaxLength = 30;
+        SebastianPrankeLbl: Label 'Sebastian Pranke', MaxLength = 30;
+        SimoneGärtnerLbl: Label 'Simone Gärtner', MaxLength = 30;
+        SophieMüllerLbl: Label 'Sophie Müller', MaxLength = 30;
+        VanessaKleinLbl: Label 'Vanessa Klein', MaxLength = 30;
+        VincentGroßeLbl: Label 'Vincent Große', MaxLength = 30;
+        WinfriedWeberLbl: Label 'Winfried Weber', MaxLength = 30;
+        WolfgangKruseLbl: Label 'Wolfgang Kruse', MaxLength = 30;
 
         // ========================================
         // CONTACT TOKENS
         // ========================================
-        ContactBevadDavonTok: Label 'ContactBevadDavon', Locked = true;
-        ContactBevadTok: Label 'ContactBevad', Locked = true;
-        ContactBevadaVadinaTok: Label 'ContactBevadaVadina', Locked = true;
-        ContactDevabaVadebaTok: Label 'ContactDevabaVadeba', Locked = true;
+        ContactBevadDavonTok: Label 'ContactBevadDavon', Locked = true, MaxLength = 100;
+        ContactBevadTok: Label 'ContactBevad', Locked = true, MaxLength = 100;
+        ContactBevadaVadinaTok: Label 'ContactBevadaVadina', Locked = true, MaxLength = 100;
+        ContactDevabaVadebaTok: Label 'ContactDevabaVadeba', Locked = true, MaxLength = 100;
 
     // ========================================
     // GETTERS: CONTACT NAMES

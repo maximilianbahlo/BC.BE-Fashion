@@ -35,7 +35,7 @@ codeunit 5594410 "Create Cancel Reason"
             BETFNCancelReason.Init();
             BETFNCancelReason.Validate(Code, CancelReasonCode);
             BETFNCancelReason.Validate(Description, Description);
-            BETFNCancelReason.Insert();
+            BETFNCancelReason.Insert(false);
         end;
     end;
 }

@@ -1,15 +1,16 @@
 namespace BeTerna.Fashion.Demo.Finance;
 
+using BeTerna.Fashion.Demo.Tool;
 using Microsoft.Finance.Currency;
 using Microsoft.Finance.GeneralLedger.Setup;
-using BeTerna.Fashion.Demo.Tool;
 
 codeunit 5240917 "Create Curr. Exch. Rate"
 {
     Access = Internal;
     Permissions =
         tabledata Currency = r,
-        tabledata "Currency Exchange Rate" = ri;
+        tabledata "Currency Exchange Rate" = ri,
+        tabledata "General Ledger Setup" = r;
 
     var
         CurrencyExchangeRateGlobal: Record "Currency Exchange Rate";
@@ -52,18 +53,18 @@ codeunit 5240917 "Create Curr. Exch. Rate"
 
     local procedure CreateCurrencyExchangeRate(var CurrencyExchangeRate: Record "Currency Exchange Rate"; CurrencyCode: Code[10]; ExchRateAmount: Decimal; RelationExchRateAmount: Decimal)
     var
-        date: Date;
+        StartDate: Date;
     begin
         if IsLocalCurrency(CurrencyCode) then
             exit;
 
         EnsureCurrencyExists(CurrencyCode);
-        date := CalcDate('<CY - 2Y + 1D>', WorkDate());
+        StartDate := CalcDate('<CY - 2Y + 1D>', WorkDate());
 
-        if not CurrencyExchangeRate.Get(CurrencyCode, date) then begin
+        if not CurrencyExchangeRate.Get(CurrencyCode, StartDate) then begin
             CurrencyExchangeRate.Init();
             CurrencyExchangeRate.Validate("Currency Code", CurrencyCode);
-            CurrencyExchangeRate.Validate("Starting Date", date);
+            CurrencyExchangeRate.Validate("Starting Date", StartDate);
             CurrencyExchangeRate.Validate("Exchange Rate Amount", ExchRateAmount);
             CurrencyExchangeRate.Validate("Adjustment Exch. Rate Amount", ExchRateAmount);
             CurrencyExchangeRate.Validate("Relational Exch. Rate Amount", RelationExchRateAmount);
@@ -79,7 +80,8 @@ codeunit 5240917 "Create Curr. Exch. Rate"
         if IsLocalCurrency(CurrencyCode) then
             exit;
 
-        if Currency.Get(CurrencyCode) then
+        Currency.SetRange(Code, CurrencyCode);
+        if not Currency.IsEmpty() then
             exit;
     end;
 
@@ -87,6 +89,7 @@ codeunit 5240917 "Create Curr. Exch. Rate"
     var
         GeneralLedgerSetup: Record "General Ledger Setup";
     begin
+        GeneralLedgerSetup.SetLoadFields("LCY Code");
         if not GeneralLedgerSetup.Get() then
             exit(false);
 

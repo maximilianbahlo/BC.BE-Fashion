@@ -1,6 +1,7 @@
 #pragma warning disable LC0015 // Obsolete codeunit
 #pragma warning disable LC0011
 #pragma warning disable AL0432
+#pragma warning disable AA0247
 codeunit 5594452 "BET FD Create EAN"
 {
     ObsoleteState = Pending;

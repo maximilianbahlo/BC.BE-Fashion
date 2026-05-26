@@ -9,733 +9,733 @@ codeunit 5399152 "Inventory Item Labels"
         // ========================================
         // SYSTEM & CONFIGURATION
         // ========================================
-        ATCTok: Label 'ATC', Locked = true;
-        ItemTrackingEIDNRTok: Label 'EIDNR';
-        ItemTrackingGIDNRTok: Label 'GIDNR';
-        PhoneTok: Label '034297 6480';
+        ATCTok: Label 'ATC', Locked = true, MaxLength = 100;
+        ItemTrackingEIDNRTok: Label 'EIDNR', Locked = true, MaxLength = 10;
+        ItemTrackingGIDNRTok: Label 'GIDNR', Locked = true, MaxLength = 10;
+        PhoneTok: Label '034297 6480', Locked = true, MaxLength = 30;
 
         // ========================================
         // WOMEN'S FASHION - BLAZERS & JACKETS
         // ========================================
-        BlazerLbl: Label 'BLAZER';
-        BlazerPeggyLbl: Label 'Blazer Peggy';
-        BlazerSignoraLbl: Label 'Blazer Signora';
-        BlazerStructuredKnitLbl: Label 'Blazer Structured Knit';
-        BlousonLbl: Label 'Blouson';
-        IndoorBlazerLbl: Label 'Indoor Blazer';
-        JacketBlazerLbl: Label 'Jacket Blazer';
-        JacketFurEdgeLbl: Label 'Jacket Fur Edge';
-        JacketJacketLbl: Label 'Jacket Jacket';
-        JacketLbl: Label 'Jacket';
-        LeatherJacketLbl: Label 'Leather Jacket';
-        NitroTeamLbl: Label 'Nitro Team Jacket';
-        RoadJacketsLbl: Label 'Road Jackets';
-        RunnersJacketMenLbl: Label 'Runners Jacket Men';
-        SkiJacketLbl: Label 'Ski Jacket';
-        SweatJacketLbl: Label 'Sweat Jacket';
-        TegernseerHeTrachtenJacketLbl: Label 'Tegernseer He Trachten Jacket';
-        VentaJacketLbl: Label 'Venta Jacket';
-        WorkJacketLbl: Label 'Work Jacket';
+        BlazerLbl: Label 'BLAZER', MaxLength = 100;
+        BlazerPeggyLbl: Label 'Blazer Peggy', MaxLength = 50;
+        BlazerSignoraLbl: Label 'Blazer Signora', MaxLength = 50;
+        BlazerStructuredKnitLbl: Label 'Blazer Structured Knit', MaxLength = 50;
+        BlousonLbl: Label 'Blouson', MaxLength = 100;
+        IndoorBlazerLbl: Label 'Indoor Blazer', MaxLength = 50;
+        JacketBlazerLbl: Label 'Jacket Blazer', MaxLength = 50;
+        JacketFurEdgeLbl: Label 'Jacket Fur Edge', MaxLength = 50;
+        JacketJacketLbl: Label 'Jacket Jacket', MaxLength = 50;
+        JacketLbl: Label 'Jacket', MaxLength = 50;
+        LeatherJacketLbl: Label 'Leather Jacket', MaxLength = 100;
+        NitroTeamLbl: Label 'Nitro Team Jacket', MaxLength = 100;
+        RoadJacketsLbl: Label 'Road Jackets', MaxLength = 100;
+        RunnersJacketMenLbl: Label 'Runners Jacket Men', MaxLength = 100;
+        SkiJacketLbl: Label 'Ski Jacket', MaxLength = 100;
+        SweatJacketLbl: Label 'Sweat Jacket', MaxLength = 100;
+        TegernseerHeTrachtenJacketLbl: Label 'Tegernseer He Trachten Jacket', MaxLength = 50;
+        VentaJacketLbl: Label 'Venta Jacket', MaxLength = 100;
+        WorkJacketLbl: Label 'Work Jacket', MaxLength = 100;
 
         // ========================================
         // WOMEN'S FASHION - BLOUSES & TOPS
         // ========================================
-        BlouseBoliviaLbl: Label 'Blouse Bolivia';
-        BlouseCarmenLbl: Label 'Blouse Carmen';
-        BlouseLbl: Label 'Blouse';
-        BlousePeggyLbl: Label 'Blouse Peggy';
-        BlousePeruLbl: Label 'Blouse Peru';
-        LongtopLbl: Label 'Longtop';
-        TopLbl: Label 'Top';
-        TopLongTopLbl: Label 'Top Long Top';
-        TshirtBasicLbl: Label 'Tshirt Basic';
-        TshirtClassicLbl: Label 'Tshirt Classic';
-        TshirtJiveLbl: Label 'Tshirt Jive';
-        TshirtLotLbl: Label 'Tshirt Lot';
-        TshirtShirtLbl: Label 'Tshirt Shirt';
-        TShirtDenserLbl: Label 'T Shirt Denser';
-        TShirtWithPrintLbl: Label 'T Shirt With Print';
+        BlouseBoliviaLbl: Label 'Blouse Bolivia', MaxLength = 50;
+        BlouseCarmenLbl: Label 'Blouse Carmen', MaxLength = 50;
+        BlouseLbl: Label 'Blouse', MaxLength = 50;
+        BlousePeggyLbl: Label 'Blouse Peggy', MaxLength = 50;
+        BlousePeruLbl: Label 'Blouse Peru', MaxLength = 50;
+        LongtopLbl: Label 'Longtop', MaxLength = 100;
+        TopLbl: Label 'Top', MaxLength = 100;
+        TopLongTopLbl: Label 'Top Long Top', MaxLength = 100;
+        TshirtBasicLbl: Label 'Tshirt Basic', MaxLength = 50;
+        TshirtClassicLbl: Label 'Tshirt Classic', MaxLength = 20;
+        TshirtJiveLbl: Label 'Tshirt Jive', MaxLength = 100;
+        TshirtLotLbl: Label 'Tshirt Lot', MaxLength = 50;
+        TshirtShirtLbl: Label 'Tshirt Shirt', MaxLength = 50;
+        TShirtDenserLbl: Label 'T Shirt Denser', MaxLength = 50;
+        TShirtWithPrintLbl: Label 'T Shirt With Print', MaxLength = 50;
 
         // ========================================
         // WOMEN'S FASHION - SKIRTS
         // ========================================
-        SkirtAlinaLbl: Label 'Skirt Alina';
-        SkirtLbl: Label 'Skirt';
-        SkirtPeggLbl: Label 'Skirt Pegg';
-        SkirtSapporoLbl: Label 'Skirt Sapporo';
-        SkirtSusiLbl: Label 'Skirt Susi';
+        SkirtAlinaLbl: Label 'Skirt Alina', MaxLength = 100;
+        SkirtLbl: Label 'Skirt', MaxLength = 100;
+        SkirtPeggLbl: Label 'Skirt Pegg', MaxLength = 100;
+        SkirtSapporoLbl: Label 'Skirt Sapporo', MaxLength = 100;
+        SkirtSusiLbl: Label 'Skirt Susi', MaxLength = 100;
 
         // ========================================
         // WOMEN'S FASHION - PANTS & JEANS
         // ========================================
-        CargoBermudaLbl: Label 'Cargo Bermuda';
-        CarolineLbl: Label 'Caroline';
-        CarolineStretchJeansLbl: Label 'Caroline Stretch Jeans';
-        DungareesLbl: Label 'Dungarees';
-        FivePocketBermudaLbl: Label 'Five Pocket Bermuda';
-        JeansLbl: Label 'Jeans';
-        JeggingsSlimFitLbl: Label 'Jeggings Slim Fit';
-        LeeArizonaLbl: Label 'Lee Arizona';
-        LeeBrooklynLbl: Label 'Lee Brooklyn';
-        LeeDenverLbl: Label 'Lee Denver';
-        LeeNevadaLbl: Label 'Lee Nevada';
-        LeePhoenixLbl: Label 'Lee Phoenix';
-        PantBrendaLbl: Label 'Pant Brenda';
-        PantLbl: Label 'PANT';
-        PantPerfectSlimLbl: Label 'Pant PERFECT SLIM';
-        PantSlimLbl: Label 'Pant Slim';
-        PantsNewLbl: Label 'Pants neu';
-        PantsPaninoLbl: Label 'Pants Panino';
-        PantsSuitLbl: Label 'Pants suit';
-        PantsWinterLbl: Label 'Pants Winter';
-        ShortsBermudaCapriLbl: Label 'Shorts Bermuda Capri';
-        SkiPantLbl: Label 'Ski Pant';
-        SlimFitJeansOrlandoLbl: Label 'Slim Fit Jeans Orlando';
+        CargoBermudaLbl: Label 'Cargo Bermuda', MaxLength = 100;
+        CarolineLbl: Label 'Caroline', MaxLength = 50;
+        CarolineStretchJeansLbl: Label 'Caroline Stretch Jeans', MaxLength = 50;
+        DungareesLbl: Label 'Dungarees', MaxLength = 100;
+        FivePocketBermudaLbl: Label 'Five Pocket Bermuda', MaxLength = 100;
+        JeansLbl: Label 'Jeans', MaxLength = 50;
+        JeggingsSlimFitLbl: Label 'Jeggings Slim Fit', MaxLength = 50;
+        LeeArizonaLbl: Label 'Lee Arizona', MaxLength = 100;
+        LeeBrooklynLbl: Label 'Lee Brooklyn', MaxLength = 100;
+        LeeDenverLbl: Label 'Lee Denver', MaxLength = 100;
+        LeeNevadaLbl: Label 'Lee Nevada', MaxLength = 100;
+        LeePhoenixLbl: Label 'Lee Phoenix', MaxLength = 100;
+        PantBrendaLbl: Label 'Pant Brenda', MaxLength = 50;
+        PantLbl: Label 'PANT', MaxLength = 100;
+        PantPerfectSlimLbl: Label 'Pant PERFECT SLIM', MaxLength = 100;
+        PantSlimLbl: Label 'Pant Slim', MaxLength = 100;
+        PantsNewLbl: Label 'Pants neu', MaxLength = 100;
+        PantsPaninoLbl: Label 'Pants Panino', MaxLength = 100;
+        PantsSuitLbl: Label 'Pants suit', MaxLength = 100;
+        PantsWinterLbl: Label 'Pants Winter', MaxLength = 100;
+        ShortsBermudaCapriLbl: Label 'Shorts Bermuda Capri', MaxLength = 100;
+        SkiPantLbl: Label 'Ski Pant', MaxLength = 100;
+        SlimFitJeansOrlandoLbl: Label 'Slim Fit Jeans Orlando', MaxLength = 50;
 
         // ========================================
         // WOMEN'S FASHION - KNITWEAR & PULLOVERS
         // ========================================
-        CardiganDwayneLbl: Label 'Cardigan Dwayne';
-        DiamentLbl: Label 'Diament';
-        PulloverDidrickLbl: Label 'Pullover Didrick';
-        PulloverLbl: Label 'Pullover';
-        PulloverSnowLbl: Label 'Pullover Snow';
-        PulloverTurinLbl: Label 'Pullover Turin';
-        PulloverWinterLbl: Label 'Pullover Winter';
-        PulloverZenaLbl: Label 'Pullover Zena';
-        SweatshirtLbl: Label 'Sweatshirt';
+        CardiganDwayneLbl: Label 'Cardigan Dwayne', MaxLength = 100;
+        DiamentLbl: Label 'Diament', MaxLength = 100;
+        PulloverDidrickLbl: Label 'Pullover Didrick', MaxLength = 100;
+        PulloverLbl: Label 'Pullover', MaxLength = 100;
+        PulloverSnowLbl: Label 'Pullover Snow', MaxLength = 100;
+        PulloverTurinLbl: Label 'Pullover Turin', MaxLength = 50;
+        PulloverWinterLbl: Label 'Pullover Winter', MaxLength = 100;
+        PulloverZenaLbl: Label 'Pullover Zena', MaxLength = 50;
+        SweatshirtLbl: Label 'Sweatshirt', MaxLength = 100;
 
         // ========================================
         // WOMEN'S FASHION - DRESSES & SETS
         // ========================================
-        BodyLbl: Label 'Body';
-        CostumeLbl: Label 'Costume';
-        CostumeEleganceLbl: Label 'Costume Elegance';
-        DressLbl: Label 'Dress';
-        DressMerleLbl: Label 'Dress Merle';
-        DressWithoutSleevesLbl: Label 'Dress Without Sleeves';
-        JoggingSuitLbl: Label 'Jogging Suit';
-        JoggingSuitXFitLbl: Label 'Jogging Suit X Fit';
-        SetPeggyLbl: Label 'Set Peggy';
-        SkiKombiLbl: Label 'Ski Kombi';
-        SuitLbl: Label 'Suit';
-        SwimsuitLbl: Label 'Swimsuit';
-        SwimwearLbl: Label 'Swimwear';
-        WalkieLbl: Label 'Walkie';
+        BodyLbl: Label 'Body', MaxLength = 50;
+        CostumeLbl: Label 'Costume', MaxLength = 100;
+        CostumeEleganceLbl: Label 'Costume Elegance', MaxLength = 50;
+        DressLbl: Label 'Dress', MaxLength = 100;
+        DressMerleLbl: Label 'Dress Merle', MaxLength = 100;
+        DressWithoutSleevesLbl: Label 'Dress Without Sleeves', MaxLength = 50;
+        JoggingSuitLbl: Label 'Jogging Suit', MaxLength = 50;
+        JoggingSuitXFitLbl: Label 'Jogging Suit X Fit', MaxLength = 50;
+        SetPeggyLbl: Label 'Set Peggy', MaxLength = 50;
+        SkiKombiLbl: Label 'Ski Kombi', MaxLength = 100;
+        SuitLbl: Label 'Suit', MaxLength = 100;
+        SwimsuitLbl: Label 'Swimsuit', MaxLength = 100;
+        SwimwearLbl: Label 'Swimwear', MaxLength = 100;
+        WalkieLbl: Label 'Walkie', MaxLength = 50;
 
         // ========================================
         // WOMEN'S FASHION - COATS & VESTS
         // ========================================
-        CoatKurtLbl: Label 'Coat Kurt';
-        CoatLbl: Label 'Coat';
-        CoatTheoLbl: Label 'Coat Theo';
-        VestKopenhagenLbl: Label 'Vest Kopenhagen';
-        VestLbl: Label 'Vest';
-        WomensCoatLbl: Label 'Womens Coat';
+        CoatKurtLbl: Label 'Coat Kurt', MaxLength = 100;
+        CoatLbl: Label 'Coat', MaxLength = 100;
+        CoatTheoLbl: Label 'Coat Theo', MaxLength = 100;
+        VestKopenhagenLbl: Label 'Vest Kopenhagen', MaxLength = 50;
+        VestLbl: Label 'Vest', MaxLength = 100;
+        WomensCoatLbl: Label 'Womens Coat', MaxLength = 30;
 
         // ========================================
         // WOMEN'S FASHION - UNDERWEAR
         // ========================================
-        CupBraLbl: Label 'Cup Bra';
-        FlyandCare40Lbl: Label 'Flyand Care 40';
-        FreshUpLbl: Label 'Fresh Up';
-        LingeriBodiceLbl: Label 'Lingeri Bodice';
-        SatinLook20Lbl: Label 'Satin Look 20';
+        CupBraLbl: Label 'Cup Bra', MaxLength = 100;
+        FlyandCare40Lbl: Label 'Flyand Care 40', MaxLength = 100;
+        FreshUpLbl: Label 'Fresh Up', MaxLength = 100;
+        LingeriBodiceLbl: Label 'Lingeri Bodice', MaxLength = 100;
+        SatinLook20Lbl: Label 'Satin Look 20', MaxLength = 100;
 
         // ========================================
         // WOMEN'S FASHION - SHOES & SOCKS
         // ========================================
-        PumpsLbl: Label 'Pumps';
-        WomensKneeSocksLbl: Label 'Womens Knee Socks';
-        WomensShoeLbl: Label 'Womens Shoe';
-        WomensShoesEleganceLbl: Label 'Womens Shoes Elegance';
-        WomensShoesLbl: Label 'Womens Shoes';
-        WomensSocksLbl: Label 'Womens Socks';
-        WomensTightsLbl: Label 'Womens Tights';
+        PumpsLbl: Label 'Pumps', MaxLength = 100;
+        WomensKneeSocksLbl: Label 'Womens Knee Socks', MaxLength = 30;
+        WomensShoeLbl: Label 'Womens Shoe', MaxLength = 30;
+        WomensShoesEleganceLbl: Label 'Womens Shoes Elegance', MaxLength = 30;
+        WomensShoesLbl: Label 'Womens Shoes', MaxLength = 30;
+        WomensSocksLbl: Label 'Womens Socks', MaxLength = 30;
+        WomensTightsLbl: Label 'Womens Tights', MaxLength = 30;
 
         // ========================================
         // WOMEN'S FASHION - CATEGORY LABELS
         // ========================================
-        WomensAccesoriesLbl: Label 'Womens Accesories';
-        WomensBlousesKnitwearLbl: Label 'Womens Blouses & Knitwear';
-        WomensJeansLbl: Label 'Womens Jeans';
-        WomensOuterWearLbl: Label 'Womens Outer Wear';
-        WomensSportwearLbl: Label 'Womens Sportwear';
-        WomensUnderwearLbl: Label 'Womens Underwear';
+        WomensAccesoriesLbl: Label 'Womens Accesories', MaxLength = 30;
+        WomensBlousesKnitwearLbl: Label 'Womens Blouses & Knitwear', MaxLength = 30;
+        WomensJeansLbl: Label 'Womens Jeans', MaxLength = 30;
+        WomensOuterWearLbl: Label 'Womens Outer Wear', MaxLength = 30;
+        WomensSportwearLbl: Label 'Womens Sportwear', MaxLength = 30;
+        WomensUnderwearLbl: Label 'Womens Underwear', MaxLength = 30;
 
         // ========================================
         // MEN'S FASHION - SHIRTS
         // ========================================
-        BlackLineBusinessShirtLbl: Label 'Black Line Business shirt';
-        ShirtBlueCollarLbl: Label 'Shirt Blue Collar';
-        ShirtElvioLbl: Label 'Shirt Elvio';
-        ShirtFinePatternLbl: Label 'Shirt Fine Pattern';
-        ShirtFinePatternParenLbl: Label 'Shirt Fine Pattern Paren';
-        ShirtGreenLawLbl: Label 'Shirt Green Law';
-        ShirtLbl: Label 'Shirt';
-        ShirtModernFitKentLbl: Label 'Shirt Modern Fit Kent';
-        ShirtPatternedLbl: Label 'Shirt Patterned';
-        ShirtPatternedRetroLbl: Label 'Shirt Patterned Retro';
-        ShirtStretchLbl: Label 'Shirt Stretch';
-        ShirtSuperSlimLbl: Label 'Shirt Super Slim';
+        BlackLineBusinessShirtLbl: Label 'Black Line Business shirt', MaxLength = 100;
+        ShirtBlueCollarLbl: Label 'Shirt Blue Collar', MaxLength = 100;
+        ShirtElvioLbl: Label 'Shirt Elvio', MaxLength = 100;
+        ShirtFinePatternLbl: Label 'Shirt Fine Pattern', MaxLength = 100;
+        ShirtFinePatternParenLbl: Label 'Shirt Fine Pattern Paren', MaxLength = 100;
+        ShirtGreenLawLbl: Label 'Shirt Green Law', MaxLength = 20;
+        ShirtLbl: Label 'Shirt', MaxLength = 100;
+        ShirtModernFitKentLbl: Label 'Shirt Modern Fit Kent', MaxLength = 100;
+        ShirtPatternedLbl: Label 'Shirt Patterned', MaxLength = 100;
+        ShirtPatternedRetroLbl: Label 'Shirt Patterned Retro', MaxLength = 100;
+        ShirtStretchLbl: Label 'Shirt Stretch', MaxLength = 100;
+        ShirtSuperSlimLbl: Label 'Shirt Super Slim', MaxLength = 100;
 
         // ========================================
         // MEN'S FASHION - SUITS & TRADITIONAL
         // ========================================
-        ClassicSuitLbl: Label 'Classic Suit';
-        ElegantStripedSuitLbl: Label 'Elegant Striped Suit';
-        MensSuitFlintLbl: Label 'Mens Suit Flint';
-        MensSuitSimonLbl: Label 'Mens Suit Simon';
-        SaccoJankerLbl: Label 'Sacco Janker';
-        WildbockJankerLbl: Label 'Wildbock Janker';
+        ClassicSuitLbl: Label 'Classic Suit', MaxLength = 100;
+        ElegantStripedSuitLbl: Label 'Elegant Striped Suit', MaxLength = 100;
+        MensSuitFlintLbl: Label 'Mens Suit Flint', MaxLength = 30;
+        MensSuitSimonLbl: Label 'Mens Suit Simon', MaxLength = 30;
+        SaccoJankerLbl: Label 'Sacco Janker', MaxLength = 100;
+        WildbockJankerLbl: Label 'Wildbock Janker', MaxLength = 100;
 
         // ========================================
         // MEN'S FASHION - SHOES
         // ========================================
-        BlackLeatherShoeLbl: Label 'Black leather shoe';
-        CowboybootLbl: Label 'Cowboyboot Lbl';
-        F1LeisureShoeLbl: Label 'F 1 Leisure Shoe';
-        FootballShoeLbl: Label 'Football Shoe';
-        HikingBootLbl: Label 'Hiking Boot';
-        HikingBootWsLbl: Label 'Hiking Boot Ws';
-        MensKneeSocksLbl: Label 'Mens Knee Socks';
-        MensShoesLbl: Label 'Mens Shoes';
-        ShoeBerndLbl: Label 'Shoe Bernd';
-        TreckingShoeLbl: Label 'Trecking Shoe';
-        TwitchUnisexLbl: Label 'Twitch Unisex';
+        BlackLeatherShoeLbl: Label 'Black leather shoe', MaxLength = 100;
+        CowboybootLbl: Label 'Cowboyboot Lbl', MaxLength = 100;
+        F1LeisureShoeLbl: Label 'F 1 Leisure Shoe', MaxLength = 100;
+        FootballShoeLbl: Label 'Football Shoe', MaxLength = 100;
+        HikingBootLbl: Label 'Hiking Boot', MaxLength = 50;
+        HikingBootWsLbl: Label 'Hiking Boot Ws', MaxLength = 50;
+        MensKneeSocksLbl: Label 'Mens Knee Socks', MaxLength = 30;
+        MensShoesLbl: Label 'Mens Shoes', MaxLength = 30;
+        ShoeBerndLbl: Label 'Shoe Bernd', MaxLength = 100;
+        TreckingShoeLbl: Label 'Trecking Shoe', MaxLength = 100;
+        TwitchUnisexLbl: Label 'Twitch Unisex', MaxLength = 100;
 
         // ========================================
         // MEN'S FASHION - SOCKS
         // ========================================
-        CountryClubLbl: Label 'Country Club';
-        FinestCottonMerinoWoolLbl: Label 'Finest Cotton Merino Wool';
-        MenRugbySocksLbl: Label 'Men Rugby Socks';
-        MensSocksLbl: Label 'Mens Socks';
-        SocksLbl: Label 'Socks';
-        SoftSocksLbl: Label 'Soft Socks';
-        SportQuarter2PairLbl: Label 'Sport Quarter 2 Pair';
-        SportQuarter3PairLbl: Label 'Sport Quarter 3 Pair';
-        SportQuarterLbl: Label 'Sport Quarter';
-        SportSocksLbl: Label 'Sport Socks';
+        CountryClubLbl: Label 'Country Club', MaxLength = 100;
+        FinestCottonMerinoWoolLbl: Label 'Finest Cotton Merino Wool', MaxLength = 100;
+        MenRugbySocksLbl: Label 'Men Rugby Socks', MaxLength = 100;
+        MensSocksLbl: Label 'Mens Socks', MaxLength = 30;
+        SocksLbl: Label 'Socks', MaxLength = 100;
+        SoftSocksLbl: Label 'Soft Socks', MaxLength = 100;
+        SportQuarter2PairLbl: Label 'Sport Quarter 2 Pair', MaxLength = 100;
+        SportQuarter3PairLbl: Label 'Sport Quarter 3 Pair', MaxLength = 100;
+        SportQuarterLbl: Label 'Sport Quarter', MaxLength = 100;
+        SportSocksLbl: Label 'Sport Socks', MaxLength = 100;
 
         // ========================================
         // MEN'S FASHION - CATEGORY LABELS
         // ========================================
-        MensAccesoriesLbl: Label 'Mens Accessories';
-        MensJacketCoatLbl: Label 'Mens Jacket & Coat';
-        MensJeansLbl: Label 'Mens Jeans';
-        MensKnitwearLbl: Label 'Mens Knitwear';
-        MensPantLbl: Label 'Mens Pant';
-        MensShirtLbl: Label 'Mens Shirt';
-        MensSportswearLbl: Label 'Mens Sportswear';
-        MensSuitLbl: Label 'Mens Suit';
-        MensUnderwearLbl: Label 'Mens Underwear';
+        MensAccesoriesLbl: Label 'Mens Accessories', MaxLength = 30;
+        MensJacketCoatLbl: Label 'Mens Jacket & Coat', MaxLength = 30;
+        MensJeansLbl: Label 'Mens Jeans', MaxLength = 30;
+        MensKnitwearLbl: Label 'Mens Knitwear', MaxLength = 30;
+        MensPantLbl: Label 'Mens Pant', MaxLength = 30;
+        MensShirtLbl: Label 'Mens Shirt', MaxLength = 30;
+        MensSportswearLbl: Label 'Mens Sportswear', MaxLength = 30;
+        MensSuitLbl: Label 'Mens Suit', MaxLength = 30;
+        MensUnderwearLbl: Label 'Mens Underwear', MaxLength = 30;
 
         // ========================================
         // ACCESSORIES
         // ========================================
-        BagLbl: Label 'Bag';
-        GloveLbl: Label 'Glove';
-        HandShoeParisLbl: Label 'Hand Shoe Paris';
-        HatLbl: Label 'Hat';
-        NecktieLbl: Label 'Necktie';
-        NecktieSlimLbl: Label 'Necktie Slim';
-        OpticsLbl: Label 'Optics';
-        PocketSquareLbl: Label 'Pocket Squares';
-        RingLbl: Label 'Ring';
-        ScarfLbl: Label 'Scarf';
-        SnowboardsLbl: Label 'Snowboards';
-        StableSilverRingLbl: Label 'Stable Silver Ring';
+        BagLbl: Label 'Bag', MaxLength = 100;
+        GloveLbl: Label 'Glove', MaxLength = 50;
+        HandShoeParisLbl: Label 'Hand Shoe Paris', MaxLength = 100;
+        HatLbl: Label 'Hat', MaxLength = 100;
+        NecktieLbl: Label 'Necktie', MaxLength = 100;
+        NecktieSlimLbl: Label 'Necktie Slim', MaxLength = 100;
+        OpticsLbl: Label 'Optics', MaxLength = 100;
+        PocketSquareLbl: Label 'Pocket Squares', MaxLength = 100;
+        RingLbl: Label 'Ring', MaxLength = 100;
+        ScarfLbl: Label 'Scarf', MaxLength = 100;
+        SnowboardsLbl: Label 'Snowboards', MaxLength = 100;
+        StableSilverRingLbl: Label 'Stable Silver Ring', MaxLength = 50;
 
         // ========================================
         // FABRICS & MATERIALS
         // ========================================
-        AllTerrainMerinoIndex4Lbl: Label 'All Terrain Merino Index 4';
-        CertifiedFleeceLbl: Label 'Certified Fleece';
-        ClothSarahLbl: Label 'Cloth Sarah';
-        FinelyWovenLbl: Label 'Finely Woven';
-        FleeceLbl: Label 'Fleece Fabric';
-        IronOnFleeceG813Lbl: Label 'Iron On Fleece G 813';
-        KragenfleeceLbl: Label 'Kragenfleece';
-        LiningLbl: Label 'Lining Fabric';
-        NetLiningForBagsLbl: Label 'Net Lining For Bags';
-        OuterFabric67130Lbl: Label 'Outer Fabric 67130';
-        OuterFabricD51963Lbl: Label 'Outer Fabric';
-        OuterFabricLbl: Label 'Outer Fabric';
+        AllTerrainMerinoIndex4Lbl: Label 'All Terrain Merino Index 4', MaxLength = 100;
+        CertifiedFleeceLbl: Label 'Certified Fleece', MaxLength = 100;
+        ClothSarahLbl: Label 'Cloth Sarah', MaxLength = 50;
+        FinelyWovenLbl: Label 'Finely Woven', MaxLength = 100;
+        FleeceLbl: Label 'Fleece Fabric', MaxLength = 100;
+        IronOnFleeceG813Lbl: Label 'Iron On Fleece G 813', MaxLength = 50;
+        KragenfleeceLbl: Label 'Kragenfleece', MaxLength = 100;
+        LiningLbl: Label 'Lining Fabric', MaxLength = 100;
+        NetLiningForBagsLbl: Label 'Net Lining For Bags', MaxLength = 100;
+        OuterFabric67130Lbl: Label 'Outer Fabric 67130', MaxLength = 100;
+        OuterFabricD51963Lbl: Label 'Outer Fabric', MaxLength = 50;
+        OuterFabricLbl: Label 'Outer Fabric', MaxLength = 30;
 
         // ========================================
         // YARNS & THREADS
         // ========================================
-        DenimYarnExtraThickLbl: Label 'Denim Yarn Extra Thick';
-        ElasticBandFlatLbl: Label 'Elastic Band Flat';
-        PremiumYarn30Lbl: Label 'Premium Yarn 30 L';
-        PremiumYarn50Lbl: Label 'Premium Yarn 50 L';
-        PremiumYarn75Lbl: Label 'Premium Yarn 75 L';
-        SewingThreadLbl: Label 'Sewing Thread';
-        ZipperBandElasticLbl: Label 'Zipper Band Elastic';
+        DenimYarnExtraThickLbl: Label 'Denim Yarn Extra Thick', MaxLength = 100;
+        ElasticBandFlatLbl: Label 'Elastic Band Flat', MaxLength = 100;
+        PremiumYarn30Lbl: Label 'Premium Yarn 30 L', MaxLength = 50;
+        PremiumYarn50Lbl: Label 'Premium Yarn 50 L', MaxLength = 50;
+        PremiumYarn75Lbl: Label 'Premium Yarn 75 L', MaxLength = 50;
+        SewingThreadLbl: Label 'Sewing Thread', MaxLength = 100;
+        ZipperBandElasticLbl: Label 'Zipper Band Elastic', MaxLength = 50;
 
         // ========================================
         // BUTTONS & HARDWARE
         // ========================================
-        MetalButtonsLbl: Label 'Metal Buttons';
-        MetallknopfLbl: Label 'Metallknopf';
-        PlasticButtonsLbl: Label 'Plastic Buttons';
+        MetalButtonsLbl: Label 'Metal Buttons', MaxLength = 100;
+        MetallknopfLbl: Label 'Metallknopf', MaxLength = 100;
+        PlasticButtonsLbl: Label 'Plastic Buttons', MaxLength = 100;
 
         // ========================================
         // ZIPPERS & CLOSURES
         // ========================================
-        InfoZipperTagLbl: Label 'Info Zipper Tag';
-        NylonSpiralZipperNo3Lbl: Label 'Nylon Spiral Zipper No 3';
-        ZipperCenterConicGripLbl: Label 'Zipper Center Conic Grip';
+        InfoZipperTagLbl: Label 'Info Zipper Tag', MaxLength = 100;
+        NylonSpiralZipperNo3Lbl: Label 'Nylon Spiral Zipper No 3', MaxLength = 100;
+        ZipperCenterConicGripLbl: Label 'Zipper Center Conic Grip', MaxLength = 100;
 
         // ========================================
         // LABELS & TAGS
         // ========================================
-        AufstickerLbl: Label 'Aufsticker';
-        CareLabelLbl: Label 'Care Label';
-        InfotagLbl: Label 'Infotag';
-        RegularHangtagLbl: Label 'Regular Hangtag';
-        SizeLabelLbl: Label 'Size Label';
-        SizelabelDetailsLbl: Label 'Sizelabel Details';
+        AufstickerLbl: Label 'Aufsticker', MaxLength = 100;
+        CareLabelLbl: Label 'Care Label', MaxLength = 100;
+        InfotagLbl: Label 'Infotag', MaxLength = 100;
+        RegularHangtagLbl: Label 'Regular Hangtag', MaxLength = 100;
+        SizeLabelLbl: Label 'Size Label', MaxLength = 100;
+        SizelabelDetailsLbl: Label 'Sizelabel Details', MaxLength = 50;
 
         // ========================================
         // EMBELLISHMENTS & DECORATION
         // ========================================
-        EmbroideryLbl: Label 'Embroidery';
+        EmbroideryLbl: Label 'Embroidery', MaxLength = 100;
 
         // ========================================
         // SIZING
         // ========================================
-        WomensClothingSize5Lbl: Label 'Womens Clothing Size 5';
-        WomensClothingSize6Lbl: Label 'Womens Clothing Size 6';
-        WomensClothingSize7Lbl: Label 'Womens Clothing Size 7';
-        WomensClothingSize8Lbl: Label 'Womens Clothing Size 8';
-        WomensClothingSize9Lbl: Label 'Womens Clothing Size 9';
-        WomensClothingSize10Lbl: Label 'Womens Clothing Size 10';
-        WomensClothingSize12Lbl: Label 'Womens Clothing Size 12';
-        WomensClothingSize13Lbl: Label 'Womens Clothing Size 13';
+        WomensClothingSize5Lbl: Label 'Womens Clothing Size 5', MaxLength = 30;
+        WomensClothingSize6Lbl: Label 'Womens Clothing Size 6', MaxLength = 30;
+        WomensClothingSize7Lbl: Label 'Womens Clothing Size 7', MaxLength = 30;
+        WomensClothingSize8Lbl: Label 'Womens Clothing Size 8', MaxLength = 30;
+        WomensClothingSize9Lbl: Label 'Womens Clothing Size 9', MaxLength = 30;
+        WomensClothingSize10Lbl: Label 'Womens Clothing Size 10', MaxLength = 30;
+        WomensClothingSize12Lbl: Label 'Womens Clothing Size 12', MaxLength = 30;
+        WomensClothingSize13Lbl: Label 'Womens Clothing Size 13', MaxLength = 30;
 
         // ========================================
         // CATEGORY GROUPS
         // ========================================
-        AssortmentsLbl: Label 'Assortments';
-        BabyFashionLbl: Label 'Baby Fashion';
-        BabyLbl: Label 'Baby';
-        ButtonsLbl: Label 'Buttons';
-        CareProductsLbl: Label 'Care Products';
-        ElasticBandsLbl: Label 'Elastic Bands';
-        HangtagsLbl: Label 'Hangtags';
-        HardwareLbl: Label 'Hardware';
-        LabelsLbl: Label 'Labels';
-        SalesRangesLbl: Label 'Sales Ranges';
-        YarnsLbl: Label 'Yarns';
-        ZipperLbl: Label 'Zipper';
+        AssortmentsLbl: Label 'Assortments', MaxLength = 30;
+        BabyFashionLbl: Label 'Baby Fashion', MaxLength = 100;
+        BabyLbl: Label 'Baby', MaxLength = 30;
+        ButtonsLbl: Label 'Buttons', MaxLength = 30;
+        CareProductsLbl: Label 'Care Products', MaxLength = 100;
+        ElasticBandsLbl: Label 'Elastic Bands', MaxLength = 30;
+        HangtagsLbl: Label 'Hangtags', MaxLength = 30;
+        HardwareLbl: Label 'Hardware', MaxLength = 30;
+        LabelsLbl: Label 'Labels', MaxLength = 30;
+        SalesRangesLbl: Label 'Sales Ranges', MaxLength = 100;
+        YarnsLbl: Label 'Yarns', MaxLength = 30;
+        ZipperLbl: Label 'Zipper', MaxLength = 30;
 
         // ========================================
         // BOOKS & MEDIA
         // ========================================
-        BookLbl: Label 'Book';
-        FashionBookLbl: Label 'Fashion Book';
+        BookLbl: Label 'Book', MaxLength = 30;
+        FashionBookLbl: Label 'Fashion Book', MaxLength = 30;
 
         // ========================================
         // TEST ITEMS
         // ========================================
-        ClothTestLbl: Label 'Cloth Test';
-        EPTestLbl: Label 'EP Test';
-        TestDurchschnittLbl: Label 'Test Durchschnitt';
-        TestItemAaLbl: Label 'Test Item Aa';
+        ClothTestLbl: Label 'Cloth Test', MaxLength = 100;
+        EPTestLbl: Label 'EP Test', MaxLength = 100;
+        TestDurchschnittLbl: Label 'Test Durchschnitt', MaxLength = 50;
+        TestItemAaLbl: Label 'Test Item Aa', MaxLength = 100;
 
         // ========================================
         // ITEM NUMBERS - 0000 Series
         // ========================================
-        Item0015018Tok: Label '0015018';
-        Item0015019Tok: Label '0015019';
-        Item0051644Tok: Label '0051644';
+        Item0015018Tok: Label '0015018', Locked = true, MaxLength = 20;
+        Item0015019Tok: Label '0015019', Locked = true, MaxLength = 20;
+        Item0051644Tok: Label '0051644', Locked = true, MaxLength = 20;
 
         // ========================================
         // ITEM NUMBERS - 1000 Series
         // ========================================
-        Item1010053Tok: Label '1010053';
-        Item1010061Tok: Label '1010061';
-        Item1010067Tok: Label '1010067';
-        Item1020096Tok: Label '1020096';
-        Item1020098Tok: Label '1020098';
-        Item1020099Tok: Label '1020099';
-        Item1030072Tok: Label '1030072';
-        Item1030076Tok: Label '1030076';
-        Item1030077Tok: Label '1030077';
-        Item1040223Tok: Label '1040223';
-        Item1040224Tok: Label '1040224';
-        Item1040227Tok: Label '1040227';
-        Item1050004Tok: Label '1050004';
-        Item1060007Tok: Label '1060007';
-        Item1060008Tok: Label '1060008';
-        Item1070102Tok: Label '1070102';
-        Item1080001Tok: Label '1080001';
-        Item1080002Tok: Label '1080002';
-        Item1080208Tok: Label '1080208';
-        Item1080209Tok: Label '1080209';
-        Item1090201Tok: Label '1090201';
-        Item1100307Tok: Label '1100307';
-        Item1100308Tok: Label '1100308';
-        Item1110410Tok: Label '1110410';
-        Item1110411Tok: Label '1110411';
-        Item1110412Tok: Label '1110412';
-        Item1110421Tok: Label '1110421';
-        Item1110422Tok: Label '1110422';
-        Item1110423Tok: Label '1110423';
-        Item1120016Tok: Label '1120016';
-        Item1120111Tok: Label '1120111';
-        Item1130001Tok: Label '1130001';
-        Item1130002Tok: Label '1130002';
-        Item1130007Tok: Label '1130007';
-        Item1130008Tok: Label '1130008';
-        Item1140011Tok: Label '1140011';
-        Item1140111Tok: Label '1140111';
-        Item1150004Tok: Label '1150004';
-        Item1180001Tok: Label '1180001';
-        Item1190010Tok: Label '1190010';
-        Item1190011Tok: Label '1190011';
-        Item1210001Tok: Label '1210001';
-        Item1220027Tok: Label '1220027';
-        Item1230200Tok: Label '1230200';
-        Item1230941Tok: Label '1230941';
-        Item1250001Tok: Label '1250001';
-        Item141508Tok: Label '141508';
-        Item141509Tok: Label '141509';
-        Item141510Tok: Label '141510';
-        Item141511Tok: Label '141511';
-        Item141512Tok: Label '141512';
-        Item1418559006Tok: Label '1418559006';
-        Item142002Tok: Label '142002';
-        Item142003Tok: Label '142003';
-        Item142004Tok: Label '142004';
-        Item142005Tok: Label '142005';
-        Item142006Tok: Label '142006';
-        Item142007Tok: Label '142007';
-        Item142008Tok: Label '142008';
-        Item142013Tok: Label '142013';
-        Item142014Tok: Label '142014';
-        Item142015Tok: Label '142015';
-        Item142502Tok: Label '142502';
-        Item143003Tok: Label '143003';
-        Item143004Tok: Label '143004';
-        Item143005Tok: Label '143005';
-        Item144003Tok: Label '144003';
-        Item144004Tok: Label '144004';
-        Item144005Tok: Label '144005';
-        Item144006Tok: Label '144006';
-        Item1715000102Tok: Label '1715000102';
+        Item1010053Tok: Label '1010053', Locked = true, MaxLength = 20;
+        Item1010061Tok: Label '1010061', Locked = true, MaxLength = 20;
+        Item1010067Tok: Label '1010067', Locked = true, MaxLength = 20;
+        Item1020096Tok: Label '1020096', Locked = true, MaxLength = 20;
+        Item1020098Tok: Label '1020098', Locked = true, MaxLength = 20;
+        Item1020099Tok: Label '1020099', Locked = true, MaxLength = 20;
+        Item1030072Tok: Label '1030072', Locked = true, MaxLength = 20;
+        Item1030076Tok: Label '1030076', Locked = true, MaxLength = 20;
+        Item1030077Tok: Label '1030077', Locked = true, MaxLength = 20;
+        Item1040223Tok: Label '1040223', Locked = true, MaxLength = 20;
+        Item1040224Tok: Label '1040224', Locked = true, MaxLength = 20;
+        Item1040227Tok: Label '1040227', Locked = true, MaxLength = 20;
+        Item1050004Tok: Label '1050004', Locked = true, MaxLength = 20;
+        Item1060007Tok: Label '1060007', Locked = true, MaxLength = 20;
+        Item1060008Tok: Label '1060008', Locked = true, MaxLength = 20;
+        Item1070102Tok: Label '1070102', Locked = true, MaxLength = 20;
+        Item1080001Tok: Label '1080001', Locked = true, MaxLength = 20;
+        Item1080002Tok: Label '1080002', Locked = true, MaxLength = 20;
+        Item1080208Tok: Label '1080208', Locked = true, MaxLength = 20;
+        Item1080209Tok: Label '1080209', Locked = true, MaxLength = 20;
+        Item1090201Tok: Label '1090201', Locked = true, MaxLength = 20;
+        Item1100307Tok: Label '1100307', Locked = true, MaxLength = 20;
+        Item1100308Tok: Label '1100308', Locked = true, MaxLength = 20;
+        Item1110410Tok: Label '1110410', Locked = true, MaxLength = 20;
+        Item1110411Tok: Label '1110411', Locked = true, MaxLength = 20;
+        Item1110412Tok: Label '1110412', Locked = true, MaxLength = 20;
+        Item1110421Tok: Label '1110421', Locked = true, MaxLength = 20;
+        Item1110422Tok: Label '1110422', Locked = true, MaxLength = 20;
+        Item1110423Tok: Label '1110423', Locked = true, MaxLength = 20;
+        Item1120016Tok: Label '1120016', Locked = true, MaxLength = 20;
+        Item1120111Tok: Label '1120111', Locked = true, MaxLength = 20;
+        Item1130001Tok: Label '1130001', Locked = true, MaxLength = 20;
+        Item1130002Tok: Label '1130002', Locked = true, MaxLength = 20;
+        Item1130007Tok: Label '1130007', Locked = true, MaxLength = 20;
+        Item1130008Tok: Label '1130008', Locked = true, MaxLength = 20;
+        Item1140011Tok: Label '1140011', Locked = true, MaxLength = 20;
+        Item1140111Tok: Label '1140111', Locked = true, MaxLength = 20;
+        Item1150004Tok: Label '1150004', Locked = true, MaxLength = 20;
+        Item1180001Tok: Label '1180001', Locked = true, MaxLength = 20;
+        Item1190010Tok: Label '1190010', Locked = true, MaxLength = 20;
+        Item1190011Tok: Label '1190011', Locked = true, MaxLength = 20;
+        Item1210001Tok: Label '1210001', Locked = true, MaxLength = 20;
+        Item1220027Tok: Label '1220027', Locked = true, MaxLength = 20;
+        Item1230200Tok: Label '1230200', Locked = true, MaxLength = 20;
+        Item1230941Tok: Label '1230941', Locked = true, MaxLength = 20;
+        Item1250001Tok: Label '1250001', Locked = true, MaxLength = 20;
+        Item141508Tok: Label '141508', Locked = true, MaxLength = 20;
+        Item141509Tok: Label '141509', Locked = true, MaxLength = 20;
+        Item141510Tok: Label '141510', Locked = true, MaxLength = 20;
+        Item141511Tok: Label '141511', Locked = true, MaxLength = 20;
+        Item141512Tok: Label '141512', Locked = true, MaxLength = 20;
+        Item1418559006Tok: Label '1418559006', Locked = true, MaxLength = 20;
+        Item142002Tok: Label '142002', Locked = true, MaxLength = 20;
+        Item142003Tok: Label '142003', Locked = true, MaxLength = 20;
+        Item142004Tok: Label '142004', Locked = true, MaxLength = 20;
+        Item142005Tok: Label '142005', Locked = true, MaxLength = 20;
+        Item142006Tok: Label '142006', Locked = true, MaxLength = 20;
+        Item142007Tok: Label '142007', Locked = true, MaxLength = 20;
+        Item142008Tok: Label '142008', Locked = true, MaxLength = 20;
+        Item142013Tok: Label '142013', Locked = true, MaxLength = 20;
+        Item142014Tok: Label '142014', Locked = true, MaxLength = 20;
+        Item142015Tok: Label '142015', Locked = true, MaxLength = 20;
+        Item142502Tok: Label '142502', Locked = true, MaxLength = 20;
+        Item143003Tok: Label '143003', Locked = true, MaxLength = 20;
+        Item143004Tok: Label '143004', Locked = true, MaxLength = 20;
+        Item143005Tok: Label '143005', Locked = true, MaxLength = 20;
+        Item144003Tok: Label '144003', Locked = true, MaxLength = 20;
+        Item144004Tok: Label '144004', Locked = true, MaxLength = 20;
+        Item144005Tok: Label '144005', Locked = true, MaxLength = 20;
+        Item144006Tok: Label '144006', Locked = true, MaxLength = 20;
+        Item1715000102Tok: Label '1715000102', Locked = true, MaxLength = 20;
 
         // ========================================
         // ITEM NUMBERS - 2000 Series
         // ========================================
-        Item2Tok: Label '2';
-        Item2010001Tok: Label '2010001';
-        Item2010010Tok: Label '2010010';
-        Item2010020Tok: Label '2010020';
-        Item2010021Tok: Label '2010021';
-        Item2010023Tok: Label '2010023';
-        Item2010024Tok: Label '2010024';
-        Item2020045Tok: Label '2020045';
-        Item2030047Tok: Label '2030047';
-        Item2030049Tok: Label '2030049';
-        Item2030050Tok: Label '2030050';
-        Item2030051Tok: Label '2030051';
-        Item2040020Tok: Label '2040020';
-        Item2040223Tok: Label '2040223';
-        Item2040224Tok: Label '2040224';
-        Item2040225Tok: Label '2040225';
-        Item2040226Tok: Label '2040226';
-        Item2040228Tok: Label '2040228';
-        Item2040229Tok: Label '2040229';
-        Item2050303Tok: Label '2050303';
-        Item2050304Tok: Label '2050304';
-        Item2050306Tok: Label '2050306';
-        Item2060058Tok: Label '2060058';
-        Item2070101Tok: Label '2070101';
-        Item2080220Tok: Label '2080220';
-        Item2090001Tok: Label '2090001';
-        Item2100302Tok: Label '2100302';
-        Item2110410Tok: Label '2110410';
-        Item2110411Tok: Label '2110411';
-        Item2110412Tok: Label '2110412';
-        Item2120040Tok: Label '2120040';
-        Item2120090Tok: Label '2120090';
-        Item2120093Tok: Label '2120093';
-        Item2120140Tok: Label '2120140';
-        Item2120190Tok: Label '2120190';
-        Item2120193Tok: Label '2120193';
-        Item2140002Tok: Label '2140002';
-        Item2140011Tok: Label '2140011';
-        Item2140102Tok: Label '2140102';
-        Item2220000Tok: Label '2220000';
-        Item2300006Tok: Label '2300006';
-        Item2900001Tok: Label '2090002';
+        Item2Tok: Label '2', Locked = true, MaxLength = 20;
+        Item2010001Tok: Label '2010001', Locked = true, MaxLength = 20;
+        Item2010010Tok: Label '2010010', Locked = true, MaxLength = 20;
+        Item2010020Tok: Label '2010020', Locked = true, MaxLength = 20;
+        Item2010021Tok: Label '2010021', Locked = true, MaxLength = 20;
+        Item2010023Tok: Label '2010023', Locked = true, MaxLength = 20;
+        Item2010024Tok: Label '2010024', Locked = true, MaxLength = 20;
+        Item2020045Tok: Label '2020045', Locked = true, MaxLength = 20;
+        Item2030047Tok: Label '2030047', Locked = true, MaxLength = 20;
+        Item2030049Tok: Label '2030049', Locked = true, MaxLength = 20;
+        Item2030050Tok: Label '2030050', Locked = true, MaxLength = 20;
+        Item2030051Tok: Label '2030051', Locked = true, MaxLength = 20;
+        Item2040020Tok: Label '2040020', Locked = true, MaxLength = 20;
+        Item2040223Tok: Label '2040223', Locked = true, MaxLength = 20;
+        Item2040224Tok: Label '2040224', Locked = true, MaxLength = 20;
+        Item2040225Tok: Label '2040225', Locked = true, MaxLength = 20;
+        Item2040226Tok: Label '2040226', Locked = true, MaxLength = 20;
+        Item2040228Tok: Label '2040228', Locked = true, MaxLength = 20;
+        Item2040229Tok: Label '2040229', Locked = true, MaxLength = 20;
+        Item2050303Tok: Label '2050303', Locked = true, MaxLength = 20;
+        Item2050304Tok: Label '2050304', Locked = true, MaxLength = 20;
+        Item2050306Tok: Label '2050306', Locked = true, MaxLength = 20;
+        Item2060058Tok: Label '2060058', Locked = true, MaxLength = 20;
+        Item2070101Tok: Label '2070101', Locked = true, MaxLength = 20;
+        Item2080220Tok: Label '2080220', Locked = true, MaxLength = 20;
+        Item2090001Tok: Label '2090001', Locked = true, MaxLength = 20;
+        Item2100302Tok: Label '2100302', Locked = true, MaxLength = 20;
+        Item2110410Tok: Label '2110410', Locked = true, MaxLength = 20;
+        Item2110411Tok: Label '2110411', Locked = true, MaxLength = 20;
+        Item2110412Tok: Label '2110412', Locked = true, MaxLength = 20;
+        Item2120040Tok: Label '2120040', Locked = true, MaxLength = 20;
+        Item2120090Tok: Label '2120090', Locked = true, MaxLength = 20;
+        Item2120093Tok: Label '2120093', Locked = true, MaxLength = 20;
+        Item2120140Tok: Label '2120140', Locked = true, MaxLength = 20;
+        Item2120190Tok: Label '2120190', Locked = true, MaxLength = 20;
+        Item2120193Tok: Label '2120193', Locked = true, MaxLength = 20;
+        Item2140002Tok: Label '2140002', Locked = true, MaxLength = 20;
+        Item2140011Tok: Label '2140011', Locked = true, MaxLength = 20;
+        Item2140102Tok: Label '2140102', Locked = true, MaxLength = 20;
+        Item2220000Tok: Label '2220000', Locked = true, MaxLength = 20;
+        Item2300006Tok: Label '2300006', Locked = true, MaxLength = 20;
+        Item2900001Tok: Label '2090002', Locked = true, MaxLength = 20;
 
         // ========================================
         // ITEM NUMBERS - 3000 Series
         // ========================================
-        Item302405Tok: Label '302405';
-        Item314279Tok: Label '314279';
-        Item3000000Tok: Label '3000000';
-        Item3000001Tok: Label '3000001';
-        Item3000002Tok: Label '3000002';
-        Item3000003Tok: Label '3000003';
+        Item302405Tok: Label '302405', Locked = true, MaxLength = 20;
+        Item314279Tok: Label '314279', Locked = true, MaxLength = 20;
+        Item3000000Tok: Label '3000000', Locked = true, MaxLength = 20;
+        Item3000001Tok: Label '3000001', Locked = true, MaxLength = 20;
+        Item3000002Tok: Label '3000002', Locked = true, MaxLength = 20;
+        Item3000003Tok: Label '3000003', Locked = true, MaxLength = 20;
 
         // ========================================
         // ITEM NUMBERS - 5000 Series
         // ========================================
-        Item5000003Tok: Label '5000003';
+        Item5000003Tok: Label '5000003', Locked = true, MaxLength = 20;
 
-        Item5000009Tok: Label '5000009';
-        Item5000010Tok: Label '5000010';
-        Item5000011Tok: Label '5000011';
-        Item5000012Tok: Label '5000012';
+        Item5000009Tok: Label '5000009', Locked = true, MaxLength = 20;
+        Item5000010Tok: Label '5000010', Locked = true, MaxLength = 20;
+        Item5000011Tok: Label '5000011', Locked = true, MaxLength = 20;
+        Item5000012Tok: Label '5000012', Locked = true, MaxLength = 20;
 
-        Item5000020Tok: Label '5000020';
-        Item5000021Tok: Label '5000021';
-        Item5000022Tok: Label '5000022';
-        Item5000023Tok: Label '5000023';
-        Item5000024Tok: Label '5000024';
-        Item5000025Tok: Label '5000025';
-        Item5000027Tok: Label '5000027';
-        Item5000028Tok: Label '5000028';
-        Item5000036Tok: Label '5000036';
+        Item5000020Tok: Label '5000020', Locked = true, MaxLength = 20;
+        Item5000021Tok: Label '5000021', Locked = true, MaxLength = 20;
+        Item5000022Tok: Label '5000022', Locked = true, MaxLength = 20;
+        Item5000023Tok: Label '5000023', Locked = true, MaxLength = 20;
+        Item5000024Tok: Label '5000024', Locked = true, MaxLength = 20;
+        Item5000025Tok: Label '5000025', Locked = true, MaxLength = 20;
+        Item5000027Tok: Label '5000027', Locked = true, MaxLength = 20;
+        Item5000028Tok: Label '5000028', Locked = true, MaxLength = 20;
+        Item5000036Tok: Label '5000036', Locked = true, MaxLength = 20;
 
-        Item5000039Tok: Label '5000039';
+        Item5000039Tok: Label '5000039', Locked = true, MaxLength = 20;
 
-        Item5000046Tok: Label '5000046';
+        Item5000046Tok: Label '5000046', Locked = true, MaxLength = 20;
 
-        Item5000048Tok: Label '5000048';
+        Item5000048Tok: Label '5000048', Locked = true, MaxLength = 20;
 
-        Item5000050Tok: Label '5000050';
+        Item5000050Tok: Label '5000050', Locked = true, MaxLength = 20;
 
-        Item5000054Tok: Label '5000054';
+        Item5000054Tok: Label '5000054', Locked = true, MaxLength = 20;
 
-        Item5000060Tok: Label '5000060';
-        Item5000062Tok: Label '5000062';
-        Item5000063Tok: Label '5000063';
-        Item5000064Tok: Label '5000064';
-        Item5000067Tok: Label '5000067';
-        Item5000068Tok: Label '5000068';
-        Item5000069Tok: Label '5000069';
-        Item5000070Tok: Label '5000070';
-        Item5000071Tok: Label '5000071';
-        Item5000072Tok: Label '5000072';
-        Item5000073Tok: Label '5000073';
-        Item5000074Tok: Label '5000074';
+        Item5000060Tok: Label '5000060', Locked = true, MaxLength = 20;
+        Item5000062Tok: Label '5000062', Locked = true, MaxLength = 20;
+        Item5000063Tok: Label '5000063', Locked = true, MaxLength = 20;
+        Item5000064Tok: Label '5000064', Locked = true, MaxLength = 20;
+        Item5000067Tok: Label '5000067', Locked = true, MaxLength = 20;
+        Item5000068Tok: Label '5000068', Locked = true, MaxLength = 20;
+        Item5000069Tok: Label '5000069', Locked = true, MaxLength = 20;
+        Item5000070Tok: Label '5000070', Locked = true, MaxLength = 20;
+        Item5000071Tok: Label '5000071', Locked = true, MaxLength = 20;
+        Item5000072Tok: Label '5000072', Locked = true, MaxLength = 20;
+        Item5000073Tok: Label '5000073', Locked = true, MaxLength = 20;
+        Item5000074Tok: Label '5000074', Locked = true, MaxLength = 20;
 
-        Item5000077Tok: Label '5000077';
+        Item5000077Tok: Label '5000077', Locked = true, MaxLength = 20;
 
-        Item5000079Tok: Label '5000079';
-        Item5000080Tok: Label '5000080';
-        Item5000081Tok: Label '5000081';
-        Item5000083Tok: Label '5000083';
-        Item5000084Tok: Label '5000084';
-        Item5000085Tok: Label '5000085';
-        Item5000086Tok: Label '5000086';
-        Item5000087Tok: Label '5000087';
-        Item5000088Tok: Label '5000088';
-        Item5000089Tok: Label '5000089';
-        Item5000090Tok: Label '5000090';
-        Item5000091Tok: Label '5000091';
-        Item5000092Tok: Label '5000092';
-        Item5000093Tok: Label '5000093';
-        Item5000094Tok: Label '5000094';
-        Item5000095Tok: Label '5000095';
-        Item5000096Tok: Label '5000096';
-        Item5000097Tok: Label '5000097';
-        Item5000098Tok: Label '5000098';
-        Item5000099Tok: Label '5000099';
-        Item5000100Tok: Label '5000100';
-        Item5000101Tok: Label '5000101';
-        Item5000102Tok: Label '5000102';
-        Item5000103Tok: Label '5000103';
-        Item5000104Tok: Label '5000104';
-        Item5000105Tok: Label '5000105';
-        Item5000106Tok: Label '5000106';
-        Item5000107Tok: Label '5000107';
-        Item5000118Tok: Label '5000118';
+        Item5000079Tok: Label '5000079', Locked = true, MaxLength = 20;
+        Item5000080Tok: Label '5000080', Locked = true, MaxLength = 20;
+        Item5000081Tok: Label '5000081', Locked = true, MaxLength = 20;
+        Item5000083Tok: Label '5000083', Locked = true, MaxLength = 20;
+        Item5000084Tok: Label '5000084', Locked = true, MaxLength = 20;
+        Item5000085Tok: Label '5000085', Locked = true, MaxLength = 20;
+        Item5000086Tok: Label '5000086', Locked = true, MaxLength = 20;
+        Item5000087Tok: Label '5000087', Locked = true, MaxLength = 20;
+        Item5000088Tok: Label '5000088', Locked = true, MaxLength = 20;
+        Item5000089Tok: Label '5000089', Locked = true, MaxLength = 20;
+        Item5000090Tok: Label '5000090', Locked = true, MaxLength = 20;
+        Item5000091Tok: Label '5000091', Locked = true, MaxLength = 20;
+        Item5000092Tok: Label '5000092', Locked = true, MaxLength = 20;
+        Item5000093Tok: Label '5000093', Locked = true, MaxLength = 20;
+        Item5000094Tok: Label '5000094', Locked = true, MaxLength = 20;
+        Item5000095Tok: Label '5000095', Locked = true, MaxLength = 20;
+        Item5000096Tok: Label '5000096', Locked = true, MaxLength = 20;
+        Item5000097Tok: Label '5000097', Locked = true, MaxLength = 20;
+        Item5000098Tok: Label '5000098', Locked = true, MaxLength = 20;
+        Item5000099Tok: Label '5000099', Locked = true, MaxLength = 20;
+        Item5000100Tok: Label '5000100', Locked = true, MaxLength = 20;
+        Item5000101Tok: Label '5000101', Locked = true, MaxLength = 20;
+        Item5000102Tok: Label '5000102', Locked = true, MaxLength = 20;
+        Item5000103Tok: Label '5000103', Locked = true, MaxLength = 20;
+        Item5000104Tok: Label '5000104', Locked = true, MaxLength = 20;
+        Item5000105Tok: Label '5000105', Locked = true, MaxLength = 20;
+        Item5000106Tok: Label '5000106', Locked = true, MaxLength = 20;
+        Item5000107Tok: Label '5000107', Locked = true, MaxLength = 20;
+        Item5000118Tok: Label '5000118', Locked = true, MaxLength = 20;
 
-        Item5000144Tok: Label '5000144';
-        Item5000146Tok: Label '5000146';
-        Item5000147Tok: Label '5000147';
-        Item5000148Tok: Label '5000148';
-        Item5000149Tok: Label '5000149';
-        Item5000156Tok: Label '5000156';
-        Item5000159Tok: Label '5000159';
-        Item5000162Tok: Label '5000162';
-        Item5000166Tok: Label '5000166';
-        Item5000169Tok: Label '5000169';
-        Item5000172Tok: Label '5000172';
-        Item5000174Tok: Label '5000174';
+        Item5000144Tok: Label '5000144', Locked = true, MaxLength = 20;
+        Item5000146Tok: Label '5000146', Locked = true, MaxLength = 20;
+        Item5000147Tok: Label '5000147', Locked = true, MaxLength = 20;
+        Item5000148Tok: Label '5000148', Locked = true, MaxLength = 20;
+        Item5000149Tok: Label '5000149', Locked = true, MaxLength = 20;
+        Item5000156Tok: Label '5000156', Locked = true, MaxLength = 20;
+        Item5000159Tok: Label '5000159', Locked = true, MaxLength = 20;
+        Item5000162Tok: Label '5000162', Locked = true, MaxLength = 20;
+        Item5000166Tok: Label '5000166', Locked = true, MaxLength = 20;
+        Item5000169Tok: Label '5000169', Locked = true, MaxLength = 20;
+        Item5000172Tok: Label '5000172', Locked = true, MaxLength = 20;
+        Item5000174Tok: Label '5000174', Locked = true, MaxLength = 20;
 
 
         // ========================================
         // ITEM NUMBERS - 7000 Series
         // ========================================
-        Item70069Tok: Label '70069';
-        Item70074Tok: Label '70074';
-        Item70075Tok: Label '70075';
-        Item70076Tok: Label '70076';
-        Item70077Tok: Label '70077';
-        Item70078Tok: Label '70078';
-        Item70079Tok: Label '70079';
-        Item70080Tok: Label '70080';
-        Item70081Tok: Label '70081';
-        Item70082Tok: Label '70082';
+        Item70069Tok: Label '70069', Locked = true, MaxLength = 20;
+        Item70074Tok: Label '70074', Locked = true, MaxLength = 20;
+        Item70075Tok: Label '70075', Locked = true, MaxLength = 20;
+        Item70076Tok: Label '70076', Locked = true, MaxLength = 20;
+        Item70077Tok: Label '70077', Locked = true, MaxLength = 20;
+        Item70078Tok: Label '70078', Locked = true, MaxLength = 20;
+        Item70079Tok: Label '70079', Locked = true, MaxLength = 20;
+        Item70080Tok: Label '70080', Locked = true, MaxLength = 20;
+        Item70081Tok: Label '70081', Locked = true, MaxLength = 20;
+        Item70082Tok: Label '70082', Locked = true, MaxLength = 20;
 
-        Item70089Tok: Label '70089';
-        Item70090Tok: Label '70090';
+        Item70089Tok: Label '70089', Locked = true, MaxLength = 20;
+        Item70090Tok: Label '70090', Locked = true, MaxLength = 20;
 
         // ========================================
         // ITEM CATEGORIES
         // ========================================
-        ItemCategory101Tok: Label '101';
-        ItemCategory102Tok: Label '102';
-        ItemCategory103Tok: Label '103';
-        ItemCategory104Tok: Label '104';
-        ItemCategory105Tok: Label '105';
-        ItemCategory106Tok: Label '106';
-        ItemCategory107Tok: Label '107';
-        ItemCategory108Tok: Label '108';
-        ItemCategory109Tok: Label '109';
-        ItemCategory110Tok: Label '110';
-        ItemCategory111Tok: Label '111';
-        ItemCategory112Tok: Label '112';
-        ItemCategory113Tok: Label '113';
-        ItemCategory114Tok: Label '114';
-        ItemCategory115Tok: Label '115';
-        ItemCategory116Tok: Label '116';
-        ItemCategory118Tok: Label '118';
-        ItemCategory119Tok: Label '119';
-        ItemCategory121Tok: Label '121';
-        ItemCategory122Tok: Label '122';
-        ItemCategory123Tok: Label '123';
-        ItemCategory125Tok: Label '125';
-        ItemCategory126Tok: Label '126';
-        ItemCategory127Tok: Label '127';
-        ItemCategory128Tok: Label '128';
-        ItemCategory201Tok: Label '201';
-        ItemCategory202Tok: Label '202';
-        ItemCategory203Tok: Label '203';
-        ItemCategory204Tok: Label '204';
-        ItemCategory205Tok: Label '205';
-        ItemCategory206Tok: Label '206';
-        ItemCategory207Tok: Label '207';
-        ItemCategory208Tok: Label '208';
-        ItemCategory209Tok: Label '209';
-        ItemCategory210Tok: Label '210';
-        ItemCategory211Tok: Label '211';
-        ItemCategory212Tok: Label '212';
-        ItemCategory214Tok: Label '214';
-        ItemCategory220Tok: Label '220';
-        ItemCategory221Tok: Label '221';
-        ItemCategory222Tok: Label '222';
-        ItemCategory223Tok: Label '223';
-        ItemCategory224Tok: Label '224';
-        ItemCategory225Tok: Label '225';
-        ItemCategory226Tok: Label '226';
-        ItemCategory230Tok: Label '230';
-        ItemCategory235Tok: Label '235';
-        ItemCategory240Tok: Label '240';
-        ItemCategory290Tok: Label '290';
-        ItemCategory300Tok: Label '300';
-        ItemCategory500Tok: Label '500';
-        ItemCategory600Tok: Label '600';
-        ItemCategory700Tok: Label '700';
-        ItemCategory910Tok: Label '910';
-        ItemCategory911Tok: Label '911';
-        ItemCategory915Tok: Label '915';
-        ItemCategory916Tok: Label '916';
-        ItemCategory918Tok: Label '918';
-        ItemCategory919Tok: Label '919';
-        ItemCategory922Tok: Label '922';
-        ItemCategory923Tok: Label '923';
-        ItemCategory924Tok: Label '924';
-        ItemCategory926Tok: Label '926';
-        ItemCategory931Tok: Label '931';
-        ItemCategory933Tok: Label '933';
-        ItemCategory935Tok: Label '935';
-        ItemCategory936Tok: Label '936';
-        ItemCategory938Tok: Label '938';
+        ItemCategory101Tok: Label '101', Locked = true, MaxLength = 20;
+        ItemCategory102Tok: Label '102', Locked = true, MaxLength = 20;
+        ItemCategory103Tok: Label '103', Locked = true, MaxLength = 20;
+        ItemCategory104Tok: Label '104', Locked = true, MaxLength = 20;
+        ItemCategory105Tok: Label '105', Locked = true, MaxLength = 20;
+        ItemCategory106Tok: Label '106', Locked = true, MaxLength = 20;
+        ItemCategory107Tok: Label '107', Locked = true, MaxLength = 20;
+        ItemCategory108Tok: Label '108', Locked = true, MaxLength = 20;
+        ItemCategory109Tok: Label '109', Locked = true, MaxLength = 20;
+        ItemCategory110Tok: Label '110', Locked = true, MaxLength = 20;
+        ItemCategory111Tok: Label '111', Locked = true, MaxLength = 20;
+        ItemCategory112Tok: Label '112', Locked = true, MaxLength = 20;
+        ItemCategory113Tok: Label '113', Locked = true, MaxLength = 20;
+        ItemCategory114Tok: Label '114', Locked = true, MaxLength = 20;
+        ItemCategory115Tok: Label '115', Locked = true, MaxLength = 20;
+        ItemCategory116Tok: Label '116', Locked = true, MaxLength = 20;
+        ItemCategory118Tok: Label '118', Locked = true, MaxLength = 20;
+        ItemCategory119Tok: Label '119', Locked = true, MaxLength = 20;
+        ItemCategory121Tok: Label '121', Locked = true, MaxLength = 20;
+        ItemCategory122Tok: Label '122', Locked = true, MaxLength = 20;
+        ItemCategory123Tok: Label '123', Locked = true, MaxLength = 20;
+        ItemCategory125Tok: Label '125', Locked = true, MaxLength = 20;
+        ItemCategory126Tok: Label '126', Locked = true, MaxLength = 20;
+        ItemCategory127Tok: Label '127', Locked = true, MaxLength = 20;
+        ItemCategory128Tok: Label '128', Locked = true, MaxLength = 20;
+        ItemCategory201Tok: Label '201', Locked = true, MaxLength = 20;
+        ItemCategory202Tok: Label '202', Locked = true, MaxLength = 20;
+        ItemCategory203Tok: Label '203', Locked = true, MaxLength = 20;
+        ItemCategory204Tok: Label '204', Locked = true, MaxLength = 20;
+        ItemCategory205Tok: Label '205', Locked = true, MaxLength = 20;
+        ItemCategory206Tok: Label '206', Locked = true, MaxLength = 20;
+        ItemCategory207Tok: Label '207', Locked = true, MaxLength = 20;
+        ItemCategory208Tok: Label '208', Locked = true, MaxLength = 20;
+        ItemCategory209Tok: Label '209', Locked = true, MaxLength = 20;
+        ItemCategory210Tok: Label '210', Locked = true, MaxLength = 20;
+        ItemCategory211Tok: Label '211', Locked = true, MaxLength = 20;
+        ItemCategory212Tok: Label '212', Locked = true, MaxLength = 20;
+        ItemCategory214Tok: Label '214', Locked = true, MaxLength = 20;
+        ItemCategory220Tok: Label '220', Locked = true, MaxLength = 20;
+        ItemCategory221Tok: Label '221', Locked = true, MaxLength = 20;
+        ItemCategory222Tok: Label '222', Locked = true, MaxLength = 20;
+        ItemCategory223Tok: Label '223', Locked = true, MaxLength = 20;
+        ItemCategory224Tok: Label '224', Locked = true, MaxLength = 20;
+        ItemCategory225Tok: Label '225', Locked = true, MaxLength = 20;
+        ItemCategory226Tok: Label '226', Locked = true, MaxLength = 20;
+        ItemCategory230Tok: Label '230', Locked = true, MaxLength = 20;
+        ItemCategory235Tok: Label '235', Locked = true, MaxLength = 20;
+        ItemCategory240Tok: Label '240', Locked = true, MaxLength = 20;
+        ItemCategory290Tok: Label '290', Locked = true, MaxLength = 20;
+        ItemCategory300Tok: Label '300', Locked = true, MaxLength = 20;
+        ItemCategory500Tok: Label '500', Locked = true, MaxLength = 20;
+        ItemCategory600Tok: Label '600', Locked = true, MaxLength = 20;
+        ItemCategory700Tok: Label '700', Locked = true, MaxLength = 20;
+        ItemCategory910Tok: Label '910', Locked = true, MaxLength = 20;
+        ItemCategory911Tok: Label '911', Locked = true, MaxLength = 20;
+        ItemCategory915Tok: Label '915', Locked = true, MaxLength = 20;
+        ItemCategory916Tok: Label '916', Locked = true, MaxLength = 20;
+        ItemCategory918Tok: Label '918', Locked = true, MaxLength = 20;
+        ItemCategory919Tok: Label '919', Locked = true, MaxLength = 20;
+        ItemCategory922Tok: Label '922', Locked = true, MaxLength = 20;
+        ItemCategory923Tok: Label '923', Locked = true, MaxLength = 20;
+        ItemCategory924Tok: Label '924', Locked = true, MaxLength = 20;
+        ItemCategory926Tok: Label '926', Locked = true, MaxLength = 20;
+        ItemCategory931Tok: Label '931', Locked = true, MaxLength = 20;
+        ItemCategory933Tok: Label '933', Locked = true, MaxLength = 20;
+        ItemCategory935Tok: Label '935', Locked = true, MaxLength = 20;
+        ItemCategory936Tok: Label '936', Locked = true, MaxLength = 20;
+        ItemCategory938Tok: Label '938', Locked = true, MaxLength = 20;
 
-        CreateItem2DescLbl: Label '2';
-        CreateItem5000050DescLbl: Label '5000050';
-        CreateItem5000081DescLbl: Label '5000081';
-        CreateItem5000146DescLbl: Label '5000146';
-        CreateItem5000148DescLbl: Label '5000148';
-        CreateItem500169DescLbl: Label '500169';
-        CreateItem500174DescLbl: Label '500174';
-        CreateItemCarolineStretchJeansPulse2DescLbl: Label 'Caroline Stretch Jeans Pulse 2';
-        CreateItemCarolineStretchJeansPulseDescLbl: Label 'Caroline Stretch Jeans Pulse';
-        CreateItemClassicSuitRift2DescLbl: Label 'Classic Suit Rift 2';
-        CreateItemClassicSuitRiftDescLbl: Label 'Classic Suit Rift';
-        CreateItemCoatTheoDream2DescLbl: Label 'Coat Theo Dream 2';
-        CreateItemCoatTheoDreamDescLbl: Label 'Coat Theo Dream';
-        CreateItemCostumeEpicDescLbl: Label 'Costume Epic';
-        CreateItemCostumeRiftDescLbl: Label 'Costume Rift';
-        CreateItemDiament1DescLbl: Label 'Diament 1';
-        CreateItemDiament2DescLbl: Label 'Diament 2';
-        CreateItemDunagreesMosaicDescLbl: Label 'Dunagrees Mosaic';
-        CreateItemDungareesEchoDescLbl: Label 'Dungarees Echo';
-        CreateItemElegantStripedSuitRift2DescLbl: Label 'Elegant Striped Suit Rift 2';
-        CreateItemElegantStripedSuitRiftDescLbl: Label 'Elegant Striped Suit Rift';
-        CreateItemHatStellarDescLbl: Label 'Hat Stellar';
-        CreateItemJeansPantheon2DescLbl: Label 'Jeans Pantheon 2';
-        CreateItemJeansPantheonDescLbl: Label 'Jeans Pantheon';
-        CreateItemJeansVividDescLbl: Label 'Jeans Vivid';
-        CreateItemMensSuitEthereal2DescLbl: Label 'Mens Suit Ethereal 2';
-        CreateItemMensSuitEtherealDescLbl: Label 'Mens Suit Ethereal';
-        CreateItemPantBrendaPulse2DescLbl: Label 'Pant Brenda Pulse 2';
-        CreateItemPantBrendaPulseDescLbl: Label 'Pant Brenda Pulse';
-        CreateItemPulloverDrapes2DescLbl: Label 'Pullover Drapes 2';
-        CreateItemPulloverDrapesDescLbl: Label 'Pullover Drapes';
-        CreateItemPulloverEtherealDescLbl: Label 'Pullover Ethereal';
-        CreateItemSkirtAlina2DescLbl: Label 'Skirt Alina 2';
-        CreateItemSkirtAlinaMirageDescLbl: Label 'Skirt Alina Mirage';
-        CreateItemSweatshirtEtherealDescLbl: Label 'Sweatshirt Ethereal';
-        CreateItemSwimsuitOutdoorDescLbl: Label 'Swimsuit Outdoor';
-        CreateItemSwimsuitRiftDescLbl: Label 'Swimsuit Rift';
-        CreateItemTopDrapesDescLbl: Label 'Top Drapes';
-        CreateItemTshirtBasicRaimentDescLbl: Label 'Tshirt Basic Raiment';
-        CreateItemTshirtClassicDescLbl: Label 'Tshirt Classic';
-        CreateItemTshirtShirtNexusDescLbl: Label 'Tshirt Shirt Nexus';
-        CreateItemTshirtShirtRhapsodyDescLbl: Label 'Tshirt Shirt Rhapsody';
-        CreateItemTshirtShirtRiftDescLbl: Label 'Tshirt Shirt Rift';
-        CreateItemVestOutdoorDescLbl: Label 'Vest Outdoor';
-        CreateItemVestRadiantDescLbl: Label 'Vest Radiant';
-        CreateItemWomensCoatEmber2DescLbl: Label 'Womens Coat Ember 2';
-        CreateItemWomensCoatEmberDescLbl: Label 'Womens Coat Ember';
-        CreateItemWorkJacketMosaic2DescLbl: Label 'Work Jacket Mosaic 2';
-        CreateItemWorkJacketMosaicDescLbl: Label 'Work Jacket Mosaic';
-        CreateSweatshirtDrapesDescLbl: Label 'Sweatshirt Drapes';
-        CreateSweatshirtVortexDescLbl: Label 'Sweatshirt Vortex';
-        CreateItemBlouseThreadsDescLbl: Label 'Blouse Threads';
-        CreateItemPantCipherDescLbl: Label 'Pant Cipher';
-        CreateItemPantDreamDescLbl: Label 'Pant Dream';
-        CreateItemPantNoirDescLbl: Label 'Pant Noir';
-        CreateItemPantPoshDescLbl: Label 'Pant Posh';
-        CreateItemPantQuasarDescLbl: Label 'Pant Quasar';
-        CreateItemPantRhapsodyDescLbl: Label 'Pant Rhapsody';
-        CreateItemShirtDrapesDescLbl: Label 'Shirt Drapes';
-        CreateItemShirtKoutureDescLbl: Label 'Shirt Kouture';
-        CreateItemShirtMytikas2DescLbl: Label 'Shirt Mytikas 2';
-        CreateItemShirtMytikas3DescLbl: Label 'Shirt Mytikas 3';
-        CreateItemShirtMytikasDescLbl: Label 'Shirt Mytikas';
-        CreateItemSkirtCraze3DescLbl: Label 'Skirt Craze 3';
-        CreateItemSkirtCrazeDescLbl: Label 'Skirt Craze';
-        CreateItemSkirtCrestDescLbl: Label 'Skirt Crest';
-        CreateItemSkirtDescLbl: Label 'Skirt';
-        CreateItemSkirtDrapes2DescLbl: Label 'Skirt Drapes 2';
-        CreateItemSkirtDrapes3DescLbl: Label 'Skirt Drapes 3';
-        CreateItemSkirtDrapesDescLbl: Label 'Skirt Drapes';
-        CreateItemSkirtEtherealDescLbl: Label 'Skirt Ethereal';
-        CreateItemSkirtInstyleDescLbl: Label 'Skirt Instyle';
-        CreateItemSkirtPulseDescLbl: Label 'Skirt Pulse';
-        CreateItemSkirtRhapsodyDescLbl: Label 'Skirt Rhapsody';
-        CreateItemTShirtRhapsodyDescLbl: Label 'T Shirt Rhapsody';
+        CreateItem2DescLbl: Label '2', MaxLength = 100;
+        CreateItem5000050DescLbl: Label '5000050', MaxLength = 100;
+        CreateItem5000081DescLbl: Label '5000081', MaxLength = 100;
+        CreateItem5000146DescLbl: Label '5000146', MaxLength = 100;
+        CreateItem5000148DescLbl: Label '5000148', MaxLength = 100;
+        CreateItem500169DescLbl: Label '500169', MaxLength = 100;
+        CreateItem500174DescLbl: Label '500174', MaxLength = 100;
+        CreateItemCarolineStretchJeansPulse2DescLbl: Label 'Caroline Stretch Jeans Pulse 2', MaxLength = 100;
+        CreateItemCarolineStretchJeansPulseDescLbl: Label 'Caroline Stretch Jeans Pulse', MaxLength = 100;
+        CreateItemClassicSuitRift2DescLbl: Label 'Classic Suit Rift 2', MaxLength = 100;
+        CreateItemClassicSuitRiftDescLbl: Label 'Classic Suit Rift', MaxLength = 100;
+        CreateItemCoatTheoDream2DescLbl: Label 'Coat Theo Dream 2', MaxLength = 100;
+        CreateItemCoatTheoDreamDescLbl: Label 'Coat Theo Dream', MaxLength = 100;
+        CreateItemCostumeEpicDescLbl: Label 'Costume Epic', MaxLength = 100;
+        CreateItemCostumeRiftDescLbl: Label 'Costume Rift', MaxLength = 100;
+        CreateItemDiament1DescLbl: Label 'Diament 1', MaxLength = 100;
+        CreateItemDiament2DescLbl: Label 'Diament 2', MaxLength = 100;
+        CreateItemDunagreesMosaicDescLbl: Label 'Dunagrees Mosaic', MaxLength = 100;
+        CreateItemDungareesEchoDescLbl: Label 'Dungarees Echo', MaxLength = 100;
+        CreateItemElegantStripedSuitRift2DescLbl: Label 'Elegant Striped Suit Rift 2', MaxLength = 100;
+        CreateItemElegantStripedSuitRiftDescLbl: Label 'Elegant Striped Suit Rift', MaxLength = 100;
+        CreateItemHatStellarDescLbl: Label 'Hat Stellar', MaxLength = 100;
+        CreateItemJeansPantheon2DescLbl: Label 'Jeans Pantheon 2', MaxLength = 100;
+        CreateItemJeansPantheonDescLbl: Label 'Jeans Pantheon', MaxLength = 100;
+        CreateItemJeansVividDescLbl: Label 'Jeans Vivid', MaxLength = 100;
+        CreateItemMensSuitEthereal2DescLbl: Label 'Mens Suit Ethereal 2', MaxLength = 100;
+        CreateItemMensSuitEtherealDescLbl: Label 'Mens Suit Ethereal', MaxLength = 100;
+        CreateItemPantBrendaPulse2DescLbl: Label 'Pant Brenda Pulse 2', MaxLength = 100;
+        CreateItemPantBrendaPulseDescLbl: Label 'Pant Brenda Pulse', MaxLength = 100;
+        CreateItemPulloverDrapes2DescLbl: Label 'Pullover Drapes 2', MaxLength = 100;
+        CreateItemPulloverDrapesDescLbl: Label 'Pullover Drapes', MaxLength = 100;
+        CreateItemPulloverEtherealDescLbl: Label 'Pullover Ethereal', MaxLength = 100;
+        CreateItemSkirtAlina2DescLbl: Label 'Skirt Alina 2', MaxLength = 100;
+        CreateItemSkirtAlinaMirageDescLbl: Label 'Skirt Alina Mirage', MaxLength = 100;
+        CreateItemSweatshirtEtherealDescLbl: Label 'Sweatshirt Ethereal', MaxLength = 100;
+        CreateItemSwimsuitOutdoorDescLbl: Label 'Swimsuit Outdoor', MaxLength = 100;
+        CreateItemSwimsuitRiftDescLbl: Label 'Swimsuit Rift', MaxLength = 100;
+        CreateItemTopDrapesDescLbl: Label 'Top Drapes', MaxLength = 100;
+        CreateItemTshirtBasicRaimentDescLbl: Label 'Tshirt Basic Raiment', MaxLength = 100;
+        CreateItemTshirtClassicDescLbl: Label 'Tshirt Classic', MaxLength = 100;
+        CreateItemTshirtShirtNexusDescLbl: Label 'Tshirt Shirt Nexus', MaxLength = 100;
+        CreateItemTshirtShirtRhapsodyDescLbl: Label 'Tshirt Shirt Rhapsody', MaxLength = 100;
+        CreateItemTshirtShirtRiftDescLbl: Label 'Tshirt Shirt Rift', MaxLength = 100;
+        CreateItemVestOutdoorDescLbl: Label 'Vest Outdoor', MaxLength = 100;
+        CreateItemVestRadiantDescLbl: Label 'Vest Radiant', MaxLength = 100;
+        CreateItemWomensCoatEmber2DescLbl: Label 'Womens Coat Ember 2', MaxLength = 100;
+        CreateItemWomensCoatEmberDescLbl: Label 'Womens Coat Ember', MaxLength = 100;
+        CreateItemWorkJacketMosaic2DescLbl: Label 'Work Jacket Mosaic 2', MaxLength = 100;
+        CreateItemWorkJacketMosaicDescLbl: Label 'Work Jacket Mosaic', MaxLength = 100;
+        CreateSweatshirtDrapesDescLbl: Label 'Sweatshirt Drapes', MaxLength = 100;
+        CreateSweatshirtVortexDescLbl: Label 'Sweatshirt Vortex', MaxLength = 100;
+        CreateItemBlouseThreadsDescLbl: Label 'Blouse Threads', MaxLength = 100;
+        CreateItemPantCipherDescLbl: Label 'Pant Cipher', MaxLength = 100;
+        CreateItemPantDreamDescLbl: Label 'Pant Dream', MaxLength = 100;
+        CreateItemPantNoirDescLbl: Label 'Pant Noir', MaxLength = 100;
+        CreateItemPantPoshDescLbl: Label 'Pant Posh', MaxLength = 100;
+        CreateItemPantQuasarDescLbl: Label 'Pant Quasar', MaxLength = 100;
+        CreateItemPantRhapsodyDescLbl: Label 'Pant Rhapsody', MaxLength = 100;
+        CreateItemShirtDrapesDescLbl: Label 'Shirt Drapes', MaxLength = 100;
+        CreateItemShirtKoutureDescLbl: Label 'Shirt Kouture', MaxLength = 100;
+        CreateItemShirtMytikas2DescLbl: Label 'Shirt Mytikas 2', MaxLength = 100;
+        CreateItemShirtMytikas3DescLbl: Label 'Shirt Mytikas 3', MaxLength = 100;
+        CreateItemShirtMytikasDescLbl: Label 'Shirt Mytikas', MaxLength = 100;
+        CreateItemSkirtCraze3DescLbl: Label 'Skirt Craze 3', MaxLength = 100;
+        CreateItemSkirtCrazeDescLbl: Label 'Skirt Craze', MaxLength = 100;
+        CreateItemSkirtCrestDescLbl: Label 'Skirt Crest', MaxLength = 100;
+        CreateItemSkirtDescLbl: Label 'Skirt', MaxLength = 100;
+        CreateItemSkirtDrapes2DescLbl: Label 'Skirt Drapes 2', MaxLength = 100;
+        CreateItemSkirtDrapes3DescLbl: Label 'Skirt Drapes 3', MaxLength = 100;
+        CreateItemSkirtDrapesDescLbl: Label 'Skirt Drapes', MaxLength = 100;
+        CreateItemSkirtEtherealDescLbl: Label 'Skirt Ethereal', MaxLength = 100;
+        CreateItemSkirtInstyleDescLbl: Label 'Skirt Instyle', MaxLength = 100;
+        CreateItemSkirtPulseDescLbl: Label 'Skirt Pulse', MaxLength = 100;
+        CreateItemSkirtRhapsodyDescLbl: Label 'Skirt Rhapsody', MaxLength = 100;
+        CreateItemTShirtRhapsodyDescLbl: Label 'T Shirt Rhapsody', MaxLength = 100;
     //Getters
 
     //region Migrated description getters

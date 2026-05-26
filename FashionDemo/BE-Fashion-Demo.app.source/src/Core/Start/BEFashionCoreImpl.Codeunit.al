@@ -1,4 +1,5 @@
 namespace BeTerna.Fashion.Demo.Core;
+
 using BeTerna.Fashion.Demo.Tool;
 using Microsoft.DemoTool;
 

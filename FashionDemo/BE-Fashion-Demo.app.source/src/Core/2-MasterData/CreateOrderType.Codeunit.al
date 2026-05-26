@@ -10,18 +10,18 @@ codeunit 5240901 "Create Order Type"
     var
         BETFNOrderTypeGlobal: Record "BET FN Order Type";
         BETFNFashionSetup: Record "BET FN Fashion Setup";
-        PreorderLbl: Label 'PREORDER';
+        PreorderLbl: Label 'PREORDER', MaxLength = 10;
         PreorderPurchLbl: Label 'Preorder Purchase';
-        ReorderCodeLbl: Label 'REORDER', Locked = true;
+        ReorderCodeTok: Label 'REORDER', Locked = true;
         ReorderLbl: Label 'Reorder';
         RawMaterialTok: Label 'RAW', Locked = true;
         RawMaterialLbl: Label 'Raw material';
-        SampleCodeLbl: Label 'SAMPLE', Locked = true;
+        SampleCodeTok: Label 'SAMPLE', Locked = true;
         SamplePurchLbl: Label 'Sample';
         SampleSalesLbl: Label 'Sample order to Customers';
-        ImmediateOrderLbl: Label 'IMMEDIATE';
+        ImmediateOrderLbl: Label 'IMMEDIATE', MaxLength = 10;
         ImmediateOrderDescLbl: Label 'Immediate order';
-        PreorderSalesLbl: Label 'PREORDER';
+        PreorderSalesLbl: Label 'PREORDER', MaxLength = 10;
         PreorderSalesDescLbl: Label 'Preorder Sales';
 
     trigger OnRun()
@@ -51,7 +51,7 @@ codeunit 5240901 "Create Order Type"
     procedure CreateReorder(): Code[10]
     begin
         Clear(BETFNOrderTypeGlobal);
-        CreateOrderType(BETFNOrderTypeGlobal, BETFNOrderTypeGlobal.Type::Purchase, ReorderCodeLbl, ReorderLbl, false, false);
+        CreateOrderType(BETFNOrderTypeGlobal, BETFNOrderTypeGlobal.Type::Purchase, ReorderCodeTok, ReorderLbl, false, false);
         exit(BETFNOrderTypeGlobal.Code);
     end;
 
@@ -65,14 +65,14 @@ codeunit 5240901 "Create Order Type"
     procedure CreateSamplePurchaseOrder(): Code[10]
     begin
         Clear(BETFNOrderTypeGlobal);
-        CreateOrderType(BETFNOrderTypeGlobal, BETFNOrderTypeGlobal.Type::Purchase, SampleCodeLbl, SamplePurchLbl, false, false);
+        CreateOrderType(BETFNOrderTypeGlobal, BETFNOrderTypeGlobal.Type::Purchase, SampleCodeTok, SamplePurchLbl, false, false);
         exit(BETFNOrderTypeGlobal.Code);
     end;
 
     procedure CreateSampleSalesOrder(): Code[10]
     begin
         Clear(BETFNOrderTypeGlobal);
-        CreateOrderType(BETFNOrderTypeGlobal, BETFNOrderTypeGlobal.Type::Sale, SampleCodeLbl, SampleSalesLbl, false, false);
+        CreateOrderType(BETFNOrderTypeGlobal, BETFNOrderTypeGlobal.Type::Sale, SampleCodeTok, SampleSalesLbl, false, false);
         exit(BETFNOrderTypeGlobal.Code);
     end;
 
@@ -92,16 +92,20 @@ codeunit 5240901 "Create Order Type"
 
     procedure UpdateFashionSetup()
     begin
-        BETFNFashionSetup.Get();
+        if not BETFNFashionSetup.Get() then
+            exit;
         BETFNFashionSetup.Validate("Use Order Type (Variable) Sal.", true);
         BETFNFashionSetup.Validate("Sales Preorder Order Type", PreorderSalesLbl);
         BETFNFashionSetup.Validate("Sales Reorder Order Type", ImmediateOrderLbl);
         BETFNFashionSetup.Validate("Purch. Preorder Order Type", PreorderLbl);
-        BETFNFashionSetup.Validate("Purch. Reorder Order Type", ReorderCodeLbl);
-        BETFNFashionSetup.Modify();
+        BETFNFashionSetup.Validate("Purch. Reorder Order Type", ReorderCodeTok);
+        BETFNFashionSetup.Modify(false);
     end;
 
+    // TODO: Replace Option with Enum once "BET FN Order Type".Type is migrated to Enum in the main app (LC0088)
+#pragma warning disable LC0088
     local procedure CreateOrderType(var BETFNOrderType: Record "BET FN Order Type"; OrderTypeType: Option Purchase,Sale; OrdTypeCode: Code[10]; Description: Text[30]; CheckAvail: Boolean; CheckSeasCol: Boolean)
+#pragma warning restore LC0088
     begin
         // Use both key fields (Type + Code) when retrieving the record. The table uses a composite key.
         if not BETFNOrderType.Get(OrderTypeType, OrdTypeCode) then begin

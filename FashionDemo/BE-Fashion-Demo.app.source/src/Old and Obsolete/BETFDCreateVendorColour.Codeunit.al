@@ -1,5 +1,6 @@
 #pragma warning disable LC0015 // Obsolete codeunit
 #pragma warning disable LC0011
+#pragma warning disable AA0247
 codeunit 5594433 "BET FD Create Vendor Colour"
 {
     ObsoleteState = Pending;

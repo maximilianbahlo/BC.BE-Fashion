@@ -1,7 +1,7 @@
 namespace BeTerna.Fashion.Demo.Inventory;
 
-using Microsoft.Foundation.UOM;
 using BeTerna.Fashion.Demo.Tool;
+using Microsoft.Foundation.UOM;
 codeunit 5240926 "Create Unit of Measure Codes"
 {
     Access = Internal;
@@ -55,7 +55,7 @@ codeunit 5240926 "Create Unit of Measure Codes"
         UnitOfMeasure.Validate(Description, Description);
         UnitOfMeasure.Validate("BET FN EDI Unit Of Meas Code", EDIUOMCode);
         UnitOfMeasure.Validate("International Standard Code", UnitOfMeasure.Code);
-        UnitOfMeasure.Insert();
+        UnitOfMeasure.Insert(false);
     end;
 }
 

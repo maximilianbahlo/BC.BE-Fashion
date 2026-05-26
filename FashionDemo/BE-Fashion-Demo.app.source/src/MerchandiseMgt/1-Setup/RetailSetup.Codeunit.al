@@ -24,6 +24,7 @@ codeunit 5240889 "Retail Setup"
         WarehouseEmployee: Record "Warehouse Employee";
     begin
         Location.Reset();
+        Location.SetLoadFields(Code);
         if Location.FindSet() then
             repeat
                 if WarehouseEmployee.Get(CopyStr(UserId(), 1, MaxStrLen(WarehouseEmployee."User ID")), Location."Code") then
@@ -32,7 +33,7 @@ codeunit 5240889 "Retail Setup"
                 WarehouseEmployee.Init();
                 WarehouseEmployee.Validate("Location Code", Location."Code");
                 WarehouseEmployee.Validate("User ID", CopyStr(UserId(), 1, MaxStrLen(WarehouseEmployee."User ID")));
-                WarehouseEmployee.Insert();
+                WarehouseEmployee.Insert(false);
             until Location.Next() = 0;
     end;
 
@@ -45,6 +46,6 @@ codeunit 5240889 "Retail Setup"
             exit;
 
         WarehouseEmployee.Validate(Default, true);
-        WarehouseEmployee.Modify();
+        WarehouseEmployee.Modify(false);
     end;
 }

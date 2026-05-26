@@ -7,108 +7,108 @@ codeunit 5399163 "PurchOrder WhseRcpt Labels"
 
     var
         // Container Type Codes
-        ContainerType20FTTok: Label '20FT', Locked = true;
-        ContainerType40FTTok: Label '40FT', Locked = true;
-        ContainerType40HCTok: Label '40HC', Locked = true;
-        ContainerTypeLCLTok: Label 'LCL', Locked = true;
-        ContainerTypeReeferTok: Label 'REEFER', Locked = true;
+        ContainerType20FTTok: Label '20FT', Locked = true, MaxLength = 20;
+        ContainerType40FTTok: Label '40FT', Locked = true, MaxLength = 20;
+        ContainerType40HCTok: Label '40HC', Locked = true, MaxLength = 20;
+        ContainerTypeLCLTok: Label 'LCL', Locked = true, MaxLength = 20;
+        ContainerTypeReeferTok: Label 'REEFER', Locked = true, MaxLength = 20;
 
         // Container Type Descriptions
-        ContainerType20FTDescLbl: Label '20ft Standard Container';
-        ContainerType40FTDescLbl: Label '40ft Standard Container';
-        ContainerType40HCDescLbl: Label '40ft High Cube Container';
-        ContainerTypeLCLDescLbl: Label 'Less than Container Load';
-        ContainerTypeReeferDescLbl: Label 'Reefer Container';
+        ContainerType20FTDescLbl: Label '20ft Standard Container', MaxLength = 50;
+        ContainerType40FTDescLbl: Label '40ft Standard Container', MaxLength = 50;
+        ContainerType40HCDescLbl: Label '40ft High Cube Container', MaxLength = 50;
+        ContainerTypeLCLDescLbl: Label 'Less than Container Load', MaxLength = 50;
+        ContainerTypeReeferDescLbl: Label 'Reefer Container', MaxLength = 50;
 
         // Vendor Invoice Numbers
-        VendInvNo001Tok: Label 'INV-2027-00145', Locked = true;
-        VendInvNo002Tok: Label 'INV-2027-00287', Locked = true;
-        VendInvNo003Tok: Label 'INV-2027-00391', Locked = true;
-        VendInvNo004Tok: Label 'INV-2027-00412', Locked = true;
-        VendInvNo005Tok: Label 'INV-2027-00533', Locked = true;
-        VendInvNo006Tok: Label 'INV-2027-00654', Locked = true;
-        VendInvNo007Tok: Label 'INV-2027-00789', Locked = true;
-        VendInvNo008Tok: Label 'INV-2027-00821', Locked = true;
-        VendInvNo009Tok: Label 'INV-2027-00955', Locked = true;
-        VendInvNo010Tok: Label 'INV-2027-01023', Locked = true;
-        VendInvNo011Tok: Label 'INV-2027-01134', Locked = true;
-        VendInvNo012Tok: Label 'INV-2027-01256', Locked = true;
-        VendInvNo013Tok: Label 'INV-2027-01378', Locked = true;
-        VendInvNo014Tok: Label 'INV-2027-01490', Locked = true;
-        VendInvNo015Tok: Label 'INV-2027-01512', Locked = true;
-        VendInvNo016Tok: Label 'INV-2027-01645', Locked = true;
+        VendInvNo001Tok: Label 'INV-2027-00145', Locked = true, MaxLength = 35;
+        VendInvNo002Tok: Label 'INV-2027-00287', Locked = true, MaxLength = 35;
+        VendInvNo003Tok: Label 'INV-2027-00391', Locked = true, MaxLength = 35;
+        VendInvNo004Tok: Label 'INV-2027-00412', Locked = true, MaxLength = 35;
+        VendInvNo005Tok: Label 'INV-2027-00533', Locked = true, MaxLength = 35;
+        VendInvNo006Tok: Label 'INV-2027-00654', Locked = true, MaxLength = 35;
+        VendInvNo007Tok: Label 'INV-2027-00789', Locked = true, MaxLength = 35;
+        VendInvNo008Tok: Label 'INV-2027-00821', Locked = true, MaxLength = 35;
+        VendInvNo009Tok: Label 'INV-2027-00955', Locked = true, MaxLength = 35;
+        VendInvNo010Tok: Label 'INV-2027-01023', Locked = true, MaxLength = 35;
+        VendInvNo011Tok: Label 'INV-2027-01134', Locked = true, MaxLength = 35;
+        VendInvNo012Tok: Label 'INV-2027-01256', Locked = true, MaxLength = 35;
+        VendInvNo013Tok: Label 'INV-2027-01378', Locked = true, MaxLength = 35;
+        VendInvNo014Tok: Label 'INV-2027-01490', Locked = true, MaxLength = 35;
+        VendInvNo015Tok: Label 'INV-2027-01512', Locked = true, MaxLength = 35;
+        VendInvNo016Tok: Label 'INV-2027-01645', Locked = true, MaxLength = 35;
 
         // Vendor Shipment Numbers
-        VendShipNo001Tok: Label '210115-MB1', Locked = true;
-        VendShipNo002Tok: Label '210203-JR2', Locked = true;
-        VendShipNo003Tok: Label '210308-LM3', Locked = true;
-        VendShipNo004Tok: Label '210412-LG4', Locked = true;
-        VendShipNo005Tok: Label '210520-SS5', Locked = true;
-        VendShipNo006Tok: Label '210615-MB6', Locked = true;
-        VendShipNo007Tok: Label '210722-JR7', Locked = true;
-        VendShipNo008Tok: Label '210830-LM8', Locked = true;
-        VendShipNo009Tok: Label '210918-LG9', Locked = true;
-        VendShipNo010Tok: Label '211025-SS10', Locked = true;
-        VendShipNo011Tok: Label '211102-MB11', Locked = true;
-        VendShipNo012Tok: Label '211115-JR12', Locked = true;
-        VendShipNo013Tok: Label '211208-LM13', Locked = true;
-        VendShipNo014Tok: Label '211219-LG14', Locked = true;
-        VendShipNo015Tok: Label '220110-SS15', Locked = true;
-        VendShipNo016Tok: Label '220125-MB16', Locked = true;
+        VendShipNo001Tok: Label '210115-MB1', Locked = true, MaxLength = 35;
+        VendShipNo002Tok: Label '210203-JR2', Locked = true, MaxLength = 35;
+        VendShipNo003Tok: Label '210308-LM3', Locked = true, MaxLength = 35;
+        VendShipNo004Tok: Label '210412-LG4', Locked = true, MaxLength = 35;
+        VendShipNo005Tok: Label '210520-SS5', Locked = true, MaxLength = 35;
+        VendShipNo006Tok: Label '210615-MB6', Locked = true, MaxLength = 35;
+        VendShipNo007Tok: Label '210722-JR7', Locked = true, MaxLength = 35;
+        VendShipNo008Tok: Label '210830-LM8', Locked = true, MaxLength = 35;
+        VendShipNo009Tok: Label '210918-LG9', Locked = true, MaxLength = 35;
+        VendShipNo010Tok: Label '211025-SS10', Locked = true, MaxLength = 35;
+        VendShipNo011Tok: Label '211102-MB11', Locked = true, MaxLength = 35;
+        VendShipNo012Tok: Label '211115-JR12', Locked = true, MaxLength = 35;
+        VendShipNo013Tok: Label '211208-LM13', Locked = true, MaxLength = 35;
+        VendShipNo014Tok: Label '211219-LG14', Locked = true, MaxLength = 35;
+        VendShipNo015Tok: Label '220110-SS15', Locked = true, MaxLength = 35;
+        VendShipNo016Tok: Label '220125-MB16', Locked = true, MaxLength = 35;
 
         // Bill of Lading Numbers
-        BolNo001Tok: Label 'BOL-SH-2027-001', Locked = true;
-        BolNo002Tok: Label 'BOL-NB-2027-002', Locked = true;
-        BolNo003Tok: Label 'BOL-HK-2027-003', Locked = true;
-        BolNo004Tok: Label 'BOL-DB-2027-004', Locked = true;
-        BolNo005Tok: Label 'BOL-RT-2027-005', Locked = true;
-        BolNo006Tok: Label 'BOL-HH-2027-006', Locked = true;
-        BolNo007Tok: Label 'BOL-IS-2027-007', Locked = true;
-        BolNo008Tok: Label 'BOL-CH-2027-008', Locked = true;
-        BolNo009Tok: Label 'BOL-SH-2027-009', Locked = true;
-        BolNo010Tok: Label 'BOL-NB-2027-010', Locked = true;
-        BolNo011Tok: Label 'BOL-HH-2027-011', Locked = true;
-        BolNo012Tok: Label 'BOL-RT-2027-012', Locked = true;
-        BolNo013Tok: Label 'BOL-DB-2027-013', Locked = true;
-        BolNo014Tok: Label 'BOL-HK-2027-014', Locked = true;
-        BolNo015Tok: Label 'BOL-SH-2027-015', Locked = true;
-        BolNo016Tok: Label 'BOL-NB-2027-016', Locked = true;
+        BolNo001Tok: Label 'BOL-SH-2027-001', Locked = true, MaxLength = 20;
+        BolNo002Tok: Label 'BOL-NB-2027-002', Locked = true, MaxLength = 20;
+        BolNo003Tok: Label 'BOL-HK-2027-003', Locked = true, MaxLength = 20;
+        BolNo004Tok: Label 'BOL-DB-2027-004', Locked = true, MaxLength = 20;
+        BolNo005Tok: Label 'BOL-RT-2027-005', Locked = true, MaxLength = 20;
+        BolNo006Tok: Label 'BOL-HH-2027-006', Locked = true, MaxLength = 20;
+        BolNo007Tok: Label 'BOL-IS-2027-007', Locked = true, MaxLength = 20;
+        BolNo008Tok: Label 'BOL-CH-2027-008', Locked = true, MaxLength = 20;
+        BolNo009Tok: Label 'BOL-SH-2027-009', Locked = true, MaxLength = 20;
+        BolNo010Tok: Label 'BOL-NB-2027-010', Locked = true, MaxLength = 20;
+        BolNo011Tok: Label 'BOL-HH-2027-011', Locked = true, MaxLength = 20;
+        BolNo012Tok: Label 'BOL-RT-2027-012', Locked = true, MaxLength = 20;
+        BolNo013Tok: Label 'BOL-DB-2027-013', Locked = true, MaxLength = 20;
+        BolNo014Tok: Label 'BOL-HK-2027-014', Locked = true, MaxLength = 20;
+        BolNo015Tok: Label 'BOL-SH-2027-015', Locked = true, MaxLength = 20;
+        BolNo016Tok: Label 'BOL-NB-2027-016', Locked = true, MaxLength = 20;
 
         // Container Numbers
-        ContNo001Tok: Label 'MSCU-2027-45821', Locked = true;
-        ContNo002Tok: Label 'MSKU-2027-33412', Locked = true;
-        ContNo003Tok: Label 'TCLU-2027-78956', Locked = true;
-        ContNo004Tok: Label 'OOLU-2027-12389', Locked = true;
-        ContNo005Tok: Label 'CMAU-2027-56741', Locked = true;
-        ContNo006Tok: Label 'HLXU-2027-89023', Locked = true;
-        ContNo007Tok: Label 'EISU-2027-34567', Locked = true;
-        ContNo008Tok: Label 'MAEU-2027-67890', Locked = true;
-        ContNo009Tok: Label 'MSCU-2027-11234', Locked = true;
-        ContNo010Tok: Label 'TCLU-2027-99876', Locked = true;
-        ContNo011Tok: Label 'MSKU-2027-22145', Locked = true;
-        ContNo012Tok: Label 'OOLU-2027-44567', Locked = true;
-        ContNo013Tok: Label 'CMAU-2027-66789', Locked = true;
-        ContNo014Tok: Label 'HLXU-2027-88012', Locked = true;
-        ContNo015Tok: Label 'EISU-2027-11456', Locked = true;
-        ContNo016Tok: Label 'MAEU-2027-33678', Locked = true;
+        ContNo001Tok: Label 'MSCU-2027-45821', Locked = true, MaxLength = 20;
+        ContNo002Tok: Label 'MSKU-2027-33412', Locked = true, MaxLength = 20;
+        ContNo003Tok: Label 'TCLU-2027-78956', Locked = true, MaxLength = 20;
+        ContNo004Tok: Label 'OOLU-2027-12389', Locked = true, MaxLength = 20;
+        ContNo005Tok: Label 'CMAU-2027-56741', Locked = true, MaxLength = 20;
+        ContNo006Tok: Label 'HLXU-2027-89023', Locked = true, MaxLength = 20;
+        ContNo007Tok: Label 'EISU-2027-34567', Locked = true, MaxLength = 20;
+        ContNo008Tok: Label 'MAEU-2027-67890', Locked = true, MaxLength = 20;
+        ContNo009Tok: Label 'MSCU-2027-11234', Locked = true, MaxLength = 20;
+        ContNo010Tok: Label 'TCLU-2027-99876', Locked = true, MaxLength = 20;
+        ContNo011Tok: Label 'MSKU-2027-22145', Locked = true, MaxLength = 20;
+        ContNo012Tok: Label 'OOLU-2027-44567', Locked = true, MaxLength = 20;
+        ContNo013Tok: Label 'CMAU-2027-66789', Locked = true, MaxLength = 20;
+        ContNo014Tok: Label 'HLXU-2027-88012', Locked = true, MaxLength = 20;
+        ContNo015Tok: Label 'EISU-2027-11456', Locked = true, MaxLength = 20;
+        ContNo016Tok: Label 'MAEU-2027-33678', Locked = true, MaxLength = 20;
 
         // Customs Registration Numbers
-        CustomsRegNo001Tok: Label 'DE/2027/IMP/00145', Locked = true;
-        CustomsRegNo002Tok: Label 'DE/2027/IMP/00287', Locked = true;
-        CustomsRegNo003Tok: Label 'DE/2027/IMP/00391', Locked = true;
-        CustomsRegNo004Tok: Label 'DE/2027/IMP/00412', Locked = true;
-        CustomsRegNo005Tok: Label 'DE/2027/IMP/00533', Locked = true;
-        CustomsRegNo006Tok: Label 'DE/2027/IMP/00654', Locked = true;
-        CustomsRegNo007Tok: Label 'DE/2027/IMP/00789', Locked = true;
-        CustomsRegNo008Tok: Label 'DE/2027/IMP/00821', Locked = true;
-        CustomsRegNo009Tok: Label 'DE/2027/IMP/00955', Locked = true;
-        CustomsRegNo010Tok: Label 'DE/2027/IMP/01023', Locked = true;
-        CustomsRegNo011Tok: Label 'DE/2027/IMP/01134', Locked = true;
-        CustomsRegNo012Tok: Label 'DE/2027/IMP/01256', Locked = true;
-        CustomsRegNo013Tok: Label 'AT/2027/IMP/01378', Locked = true;
-        CustomsRegNo014Tok: Label 'AT/2027/IMP/01490', Locked = true;
-        CustomsRegNo015Tok: Label 'DE/2027/IMP/01512', Locked = true;
-        CustomsRegNo016Tok: Label 'DE/2027/IMP/01645', Locked = true;
+        CustomsRegNo001Tok: Label 'DE/2027/IMP/00145', Locked = true, MaxLength = 30;
+        CustomsRegNo002Tok: Label 'DE/2027/IMP/00287', Locked = true, MaxLength = 30;
+        CustomsRegNo003Tok: Label 'DE/2027/IMP/00391', Locked = true, MaxLength = 30;
+        CustomsRegNo004Tok: Label 'DE/2027/IMP/00412', Locked = true, MaxLength = 30;
+        CustomsRegNo005Tok: Label 'DE/2027/IMP/00533', Locked = true, MaxLength = 30;
+        CustomsRegNo006Tok: Label 'DE/2027/IMP/00654', Locked = true, MaxLength = 30;
+        CustomsRegNo007Tok: Label 'DE/2027/IMP/00789', Locked = true, MaxLength = 30;
+        CustomsRegNo008Tok: Label 'DE/2027/IMP/00821', Locked = true, MaxLength = 30;
+        CustomsRegNo009Tok: Label 'DE/2027/IMP/00955', Locked = true, MaxLength = 30;
+        CustomsRegNo010Tok: Label 'DE/2027/IMP/01023', Locked = true, MaxLength = 30;
+        CustomsRegNo011Tok: Label 'DE/2027/IMP/01134', Locked = true, MaxLength = 30;
+        CustomsRegNo012Tok: Label 'DE/2027/IMP/01256', Locked = true, MaxLength = 30;
+        CustomsRegNo013Tok: Label 'AT/2027/IMP/01378', Locked = true, MaxLength = 30;
+        CustomsRegNo014Tok: Label 'AT/2027/IMP/01490', Locked = true, MaxLength = 30;
+        CustomsRegNo015Tok: Label 'DE/2027/IMP/01512', Locked = true, MaxLength = 30;
+        CustomsRegNo016Tok: Label 'DE/2027/IMP/01645', Locked = true, MaxLength = 30;
 
     // Container Type Codes
     procedure GetContainerType20FTTok(): Code[20]

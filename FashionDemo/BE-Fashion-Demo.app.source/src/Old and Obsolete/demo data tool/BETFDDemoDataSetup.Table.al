@@ -1,6 +1,7 @@
 #pragma warning disable LC0015 // Obsolete codeunit
 #pragma warning disable LC0011
 #pragma warning disable AL0717
+#pragma warning disable AA0247
 table 5594430 "BET FD Demo Data Setup"
 {
     ObsoleteState = Pending;

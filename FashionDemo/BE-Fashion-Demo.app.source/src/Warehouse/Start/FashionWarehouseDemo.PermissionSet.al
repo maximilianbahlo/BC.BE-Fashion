@@ -6,7 +6,7 @@ permissionset 5594403 "Fashion Warehouse Demo"
 {
     Access = Internal;
     Assignable = false;
-    Caption = 'Fashion Warehouse Demo';
+    Caption = 'Fashion Warehouse Demo', MaxLength = 30;
 
     Permissions =
         codeunit "BE-Fashion Warehouse Impl" = X,

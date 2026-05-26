@@ -10,108 +10,108 @@ codeunit 5240954 "Sales Labels"
         // ========================================
         // AGENT CODES
         // ========================================
-        Agent001Tok: Label '001', Locked = true;
-        Agent002Tok: Label '002', Locked = true;
-        Agent003Tok: Label '003', Locked = true;
-        Agent004Tok: Label '004', Locked = true;
-        Agent005Tok: Label '005', Locked = true;
-        Agent006Tok: Label '006', Locked = true;
-        Agent010Tok: Label '010', Locked = true;
-        Agent020Tok: Label '020', Locked = true;
-        Agent666Tok: Label '666', Locked = true;
-        Agent999Tok: Label '999', Locked = true;
+        Agent001Tok: Label '001', Locked = true, MaxLength = 20;
+        Agent002Tok: Label '002', Locked = true, MaxLength = 20;
+        Agent003Tok: Label '003', Locked = true, MaxLength = 20;
+        Agent004Tok: Label '004', Locked = true, MaxLength = 20;
+        Agent005Tok: Label '005', Locked = true, MaxLength = 20;
+        Agent006Tok: Label '006', Locked = true, MaxLength = 20;
+        Agent010Tok: Label '010', Locked = true, MaxLength = 20;
+        Agent020Tok: Label '020', Locked = true, MaxLength = 20;
+        Agent666Tok: Label '666', Locked = true, MaxLength = 20;
+        Agent999Tok: Label '999', Locked = true, MaxLength = 20;
 
         // ========================================
         // AGENT NAMES
         // ========================================
-        EsbjergSkindLbl: Label 'Esbjerg Skind';
-        JeanDrescherLbl: Label 'Jean Drescher';
-        MaximilianBahloLbl: Label 'Maximilian Bahlo';
-        MaxMusterLbl: Label 'Max Muster';
-        MeyerRolandLbl: Label 'Meyer Roland';
-        NikolaNikolicLbl: Label 'Nikola Nikolic';
-        OrfanidisVasiliosLbl: Label 'Orfanidis Vasilios';
-        RolandGrafnerLbl: Label 'Roland Grafner';
-        SiegmarJunghansLbl: Label 'Siegmar Junghans';
-        ZentralbearbeitungLbl: Label 'Zentralbearbeitung';
+        EsbjergSkindLbl: Label 'Esbjerg Skind', MaxLength = 50;
+        JeanDrescherLbl: Label 'Jean Drescher', MaxLength = 50;
+        MaximilianBahloLbl: Label 'Maximilian Bahlo', MaxLength = 50;
+        MaxMusterLbl: Label 'Max Muster', MaxLength = 50;
+        MeyerRolandLbl: Label 'Meyer Roland', MaxLength = 50;
+        NikolaNikolicLbl: Label 'Nikola Nikolic', MaxLength = 50;
+        OrfanidisVasiliosLbl: Label 'Orfanidis Vasilios', MaxLength = 50;
+        RolandGrafnerLbl: Label 'Roland Grafner', MaxLength = 50;
+        SiegmarJunghansLbl: Label 'Siegmar Junghans', MaxLength = 50;
+        ZentralbearbeitungLbl: Label 'Zentralbearbeitung', MaxLength = 50;
 
         // ========================================
         // COMMISSION CODES
         // ========================================
-        CommissionE1Tok: Label 'E1', Locked = true;
-        CommissionF1Tok: Label 'F1', Locked = true;
-        CommissionN1Tok: Label 'N1', Locked = true;
-        CommissionN3Tok: Label 'N3', Locked = true;
-        CommissionN4Tok: Label 'N4', Locked = true;
-        CommissionN5Tok: Label 'N5', Locked = true;
+        CommissionE1Tok: Label 'E1', Locked = true, MaxLength = 10;
+        CommissionF1Tok: Label 'F1', Locked = true, MaxLength = 10;
+        CommissionN1Tok: Label 'N1', Locked = true, MaxLength = 10;
+        CommissionN3Tok: Label 'N3', Locked = true, MaxLength = 10;
+        CommissionN4Tok: Label 'N4', Locked = true, MaxLength = 10;
+        CommissionN5Tok: Label 'N5', Locked = true, MaxLength = 10;
 
         // ========================================
         // COMMISSION DESCRIPTIONS
         // ========================================
-        AmountLbl: Label 'Amount';
-        FormulaLbl: Label 'Formula';
-        GrossLbl: Label 'Gross';
-        NetTurnover1PctLbl: Label 'Net turnover 1%';
-        NetTurnover3PctLbl: Label 'Net turnover 3%';
-        NetTurnover4PctLbl: Label 'Net turnover 4%';
+        AmountLbl: Label 'Amount', MaxLength = 50;
+        FormulaLbl: Label 'Formula', MaxLength = 50;
+        GrossLbl: Label 'Gross', MaxLength = 50;
+        NetTurnover1PctLbl: Label 'Net turnover 1%', MaxLength = 50;
+        NetTurnover3PctLbl: Label 'Net turnover 3%', MaxLength = 50;
+        NetTurnover4PctLbl: Label 'Net turnover 4%', MaxLength = 50;
 
         // ========================================
         // CUSTOMER BLOCK REASON CODES
         // ========================================
-        BlockReason000Tok: Label '000', Locked = true;
-        BlockReason001Tok: Label '001', Locked = true;
-        BlockReason002Tok: Label '002', Locked = true;
-        BlockReason003Tok: Label '003', Locked = true;
-        BlockReason004Tok: Label '004', Locked = true;
-        BlockReasonDFTok: Label 'DF', Locked = true;
-        BlockReasonKKTok: Label 'KK', Locked = true;
-        BlockReasonLUTok: Label 'LU', Locked = true;
-        BlockReasonSZTok: Label 'SZ', Locked = true;
+        BlockReason000Tok: Label '000', Locked = true, MaxLength = 10;
+        BlockReason001Tok: Label '001', Locked = true, MaxLength = 10;
+        BlockReason002Tok: Label '002', Locked = true, MaxLength = 10;
+        BlockReason003Tok: Label '003', Locked = true, MaxLength = 10;
+        BlockReason004Tok: Label '004', Locked = true, MaxLength = 10;
+        BlockReasonDFTok: Label 'DF', Locked = true, MaxLength = 10;
+        BlockReasonKKTok: Label 'KK', Locked = true, MaxLength = 10;
+        BlockReasonLUTok: Label 'LU', Locked = true, MaxLength = 10;
+        BlockReasonSZTok: Label 'SZ', Locked = true, MaxLength = 10;
 
         // ========================================
         // CUSTOMER BLOCK REASON DESCRIPTIONS
         // ========================================
-        AllocationAndDeliveryBlockLbl: Label 'Allocation and delivery block';
-        DeliveryBlockLbl: Label 'Delivery block';
-        LogisticsChangeLbl: Label 'Logistics change';
-        NewApplicationLbl: Label 'New application';
-        NoBlockLbl: Label 'No Block';
-        OrderEntryBlockLbl: Label 'Order entry block';
-        PoorPayerLbl: Label 'Poor payer';
-        SmallCustomerLbl: Label 'Small customer';
+        AllocationAndDeliveryBlockLbl: Label 'Allocation and delivery block', MaxLength = 50;
+        DeliveryBlockLbl: Label 'Delivery block', MaxLength = 50;
+        LogisticsChangeLbl: Label 'Logistics change', MaxLength = 50;
+        NewApplicationLbl: Label 'New application', MaxLength = 50;
+        NoBlockLbl: Label 'No Block', MaxLength = 50;
+        OrderEntryBlockLbl: Label 'Order entry block', MaxLength = 50;
+        PoorPayerLbl: Label 'Poor payer', MaxLength = 50;
+        SmallCustomerLbl: Label 'Small customer', MaxLength = 50;
 
         // ========================================
         // SALES BONUS CODES
         // ========================================
-        SalesBonusAMT1Tok: Label 'AMT1', Locked = true;
-        SalesBonusAMT2Tok: Label 'AMT2', Locked = true;
-        SalesBonusAMT3Tok: Label 'AMT3', Locked = true;
-        SalesBonusPCTG1Tok: Label 'PCTG1', Locked = true;
-        SalesBonusPCTG2Tok: Label 'PCTG2', Locked = true;
-        SalesBonusPCTG3Tok: Label 'PCTG3', Locked = true;
-        SalesBonusPCTG4Tok: Label 'PCTG4', Locked = true;
+        SalesBonusAMT1Tok: Label 'AMT1', Locked = true, MaxLength = 10;
+        SalesBonusAMT2Tok: Label 'AMT2', Locked = true, MaxLength = 10;
+        SalesBonusAMT3Tok: Label 'AMT3', Locked = true, MaxLength = 10;
+        SalesBonusPCTG1Tok: Label 'PCTG1', Locked = true, MaxLength = 10;
+        SalesBonusPCTG2Tok: Label 'PCTG2', Locked = true, MaxLength = 10;
+        SalesBonusPCTG3Tok: Label 'PCTG3', Locked = true, MaxLength = 10;
+        SalesBonusPCTG4Tok: Label 'PCTG4', Locked = true, MaxLength = 10;
 
         // ========================================
         // SALES BONUS DESCRIPTIONS
         // ========================================
-        AmountEquals1Lbl: Label 'Amount = 1,00';
-        AmountEquals2Lbl: Label 'Amount = 2,00';
-        AmountEquals3Lbl: Label 'Amount = 3,00';
-        PercentEquals1Lbl: Label 'Percent = 1,00';
-        PercentEquals1Point5Lbl: Label 'Percent = 1,50';
-        PercentEquals2Lbl: Label 'Percent = 2,00';
-        PercentEquals2Point75Lbl: Label 'Percent = 2,75';
+        AmountEquals1Lbl: Label 'Amount = 1,00', MaxLength = 30;
+        AmountEquals2Lbl: Label 'Amount = 2,00', MaxLength = 30;
+        AmountEquals3Lbl: Label 'Amount = 3,00', MaxLength = 30;
+        PercentEquals1Lbl: Label 'Percent = 1,00', MaxLength = 30;
+        PercentEquals1Point5Lbl: Label 'Percent = 1,50', MaxLength = 30;
+        PercentEquals2Lbl: Label 'Percent = 2,00', MaxLength = 30;
+        PercentEquals2Point75Lbl: Label 'Percent = 2,75', MaxLength = 30;
 
         // ========================================
         // SALES ORDER & SHIPMENT
         // ========================================
-        LOGTok: Label 'LOG-AUSG', Locked = true;
+        LOGTok: Label 'LOG-AUSG', Locked = true, MaxLength = 20;
 
         // ========================================
         // SHIP-TO ADDRESS CODES
         // ========================================
-        ShipToAddr01Tok: Label '01', Locked = true;
-        ShipToAddr1Tok: Label '1', Locked = true;
+        ShipToAddr01Tok: Label '01', Locked = true, MaxLength = 10;
+        ShipToAddr1Tok: Label '1', Locked = true, MaxLength = 10;
 
     // ========================================
     // GETTERS: AGENT CODES

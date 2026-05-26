@@ -4,6 +4,7 @@ using BeTerna.Fashion.Demo.Tool;
 using Microsoft.Utilities;
 using System.Utilities;
 
+#pragma warning disable AC0031
 pageextension 5240882 "Company Creat Wiz" extends "Company Creation Wizard"
 {
     layout
@@ -80,3 +81,4 @@ pageextension 5240882 "Company Creat Wiz" extends "Company Creation Wizard"
         FashionDemoDataSetup.Modify(true);
     end;
 }
+#pragma warning restore AC0031

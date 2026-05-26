@@ -1,14 +1,14 @@
 namespace BeTerna.Fashion.Demo.Inventory;
 
+using BeTerna.Fashion.Demo.Core;
+using BeTerna.Fashion.Demo.Pricing;
+using BeTerna.Fashion.Demo.Purchase;
+using BeTerna.Fashion.Demo.Tool;
 using Microsoft.Inventory.Location;
 using Microsoft.Inventory.Transfer;
 using Microsoft.Warehouse.Activity;
-using Microsoft.Warehouse.Structure;
 using Microsoft.Warehouse.Setup;
-using BeTerna.Fashion.Demo.Tool;
-using BeTerna.Fashion.Demo.Purchase;
-using BeTerna.Fashion.Demo.Core;
-using BeTerna.Fashion.Demo.Pricing;
+using Microsoft.Warehouse.Structure;
 
 codeunit 5594425 "Create Fashion Location"
 {
@@ -123,10 +123,10 @@ codeunit 5594425 "Create Fashion Location"
             CreateLocationInfo(LocationGlobal, AddressLabels.GetBornaerStrTok(), AddressLabels.GetPostCode04288Tok(), AddressLabels.GetLeipzigLbl(), CountryRegionModule.CreateGermany(), ContactLabels.GetContactBevadDavonTok(), ItemModule.GetPhoneTok(), LabelMgmt.GetEmailLbl());
             CreateLocationFashionInfo(LocationGlobal, LocationGlobal."BET FN Type"::"Whole Sale", true, true, false, false, PricingLabels.GetRetailLbl());
             LocationGlobal."BET FN Description" := LabelMgmt.GetDescCentralWHWholesaleLbl();
-            LocationGlobal.Modify();
+            LocationGlobal.Modify(false);
             CreateFullWMSLocation(LocationGlobal, 2);
             BETFNFashionSetupGlobal.Validate("Central Warehouse Whole Sale", LocationGlobal.Code);
-            BETFNFashionSetupGlobal.Modify();
+            BETFNFashionSetupGlobal.Modify(false);
         end;
         exit(LocationGlobal.Code);
     end;
@@ -141,7 +141,7 @@ codeunit 5594425 "Create Fashion Location"
             LocationGlobal."BET FN Description" := LabelMgmt.GetDescFloatingGoodsCWHSimpleLbl();
             LocationGlobal."BET FN Chk PJ Exist Whse Shpt" := true;
             LocationGlobal.Validate("BET FN Advice Def Target Loc", LabelMgmt.GetLoc01Tok());
-            LocationGlobal.Modify();
+            LocationGlobal.Modify(false);
         end;
         exit(LocationGlobal.Code);
     end;
@@ -154,9 +154,9 @@ codeunit 5594425 "Create Fashion Location"
             CreateLocationInfo(LocationGlobal, AddressLabels.GetBornaerStrTok(), AddressLabels.GetPostCode04288Tok(), AddressLabels.GetLeipzigLbl(), CountryRegionModule.CreateGermany(), ContactLabels.GetContactBevadaVadinaTok(), ItemModule.GetPhoneTok(), LabelMgmt.GetEmailLbl());
             CreateLocationFashionInfo(LocationGlobal, LocationGlobal."BET FN Type"::Retail, true, true, false, false, '');
             LocationGlobal."BET FN Description" := LabelMgmt.GetDescCentralWHRetailLbl();
-            LocationGlobal.Modify();
+            LocationGlobal.Modify(false);
             BETFNFashionSetupGlobal.Validate("Central Warehouse Retail", LocationGlobal.Code);
-            BETFNFashionSetupGlobal.Modify();
+            BETFNFashionSetupGlobal.Modify(false);
         end;
         exit(LocationGlobal.Code);
     end;
@@ -169,7 +169,7 @@ codeunit 5594425 "Create Fashion Location"
             CreateLocationInfo(LocationGlobal, AddressLabels.GetBornaerStrTok(), AddressLabels.GetPostCode04288Tok(), AddressLabels.GetLeipzigLbl(), CountryRegionModule.CreateGermany(), ContactLabels.GetContactBevadTok(), ItemModule.GetPhoneTok(), LabelMgmt.GetEmailLbl());
             CreateLocationFashionInfo(LocationGlobal, LocationGlobal."BET FN Type"::"Whole Sale", true, true, false, false, '');
             LocationGlobal."BET FN Description" := LabelMgmt.GetDescCentralWHBinManagedLbl();
-            LocationGlobal.Modify();
+            LocationGlobal.Modify(false);
         end;
         exit(LocationGlobal.Code);
     end;
@@ -183,7 +183,7 @@ codeunit 5594425 "Create Fashion Location"
             CreateLocationFashionInfo(LocationGlobal, LocationGlobal."BET FN Type"::"Whole Sale", true, false, false, false, '');
             LocationGlobal."BET FN Description" := LabelMgmt.GetDescFloatingGoodsCWHBinMgdLbl();
             LocationGlobal.Validate("BET FN Advice Def Target Loc", LabelMgmt.GetLoc03Tok());
-            LocationGlobal.Modify();
+            LocationGlobal.Modify(false);
         end;
         exit(LocationGlobal.Code);
     end;
@@ -196,7 +196,7 @@ codeunit 5594425 "Create Fashion Location"
             CreateLocationInfo(LocationGlobal, AddressLabels.GetBornaerStrTok(), AddressLabels.GetPostCode04288Tok(), AddressLabels.GetLeipzigLbl(), CountryRegionModule.CreateGermany(), ContactLabels.GetContactDevabaVadebaTok(), '', '');
             LocationGlobal."BET FN Active" := true;
             LocationGlobal."BET FN Description" := LabelMgmt.GetDescSampleWHBinManagedLbl();
-            LocationGlobal.Modify();
+            LocationGlobal.Modify(false);
         end;
         exit(LocationGlobal.Code);
     end;
@@ -210,7 +210,7 @@ codeunit 5594425 "Create Fashion Location"
             LocationGlobal."BET FN Active" := true;
             LocationGlobal."BET FN Description" := LabelMgmt.GetDescSampleWHFloatingGoodsLbl();
             LocationGlobal.Validate("BET FN Advice Def Target Loc", LabelMgmt.GetLoc04Tok());
-            LocationGlobal.Modify();
+            LocationGlobal.Modify(false);
         end;
         exit(LocationGlobal.Code);
     end;
@@ -223,7 +223,7 @@ codeunit 5594425 "Create Fashion Location"
             CreateLocationInfo(LocationGlobal, AddressLabels.GetBornaerStrTok(), AddressLabels.GetPostCode04288Tok(), AddressLabels.GetLeipzigLbl(), CountryRegionModule.CreateGermany(), '', '', '');
             LocationGlobal."BET FN Active" := true;
             LocationGlobal."BET FN Description" := LabelMgmt.GetDescQAWarehouseLbl();
-            LocationGlobal.Modify();
+            LocationGlobal.Modify(false);
         end;
         exit(LocationGlobal.Code);
     end;
@@ -236,7 +236,7 @@ codeunit 5594425 "Create Fashion Location"
             CreateLocationInfo(LocationGlobal, AddressLabels.GetBornaerStrTok(), AddressLabels.GetPostCode04288Tok(), AddressLabels.GetLeipzigLbl(), CountryRegionModule.CreateGermany(), '', '', '');
             LocationGlobal."BET FN Active" := true;
             LocationGlobal."BET FN Description" := LabelMgmt.GetDescReturnsWarehouseLbl();
-            LocationGlobal.Modify();
+            LocationGlobal.Modify(false);
         end;
         exit(LocationGlobal.Code);
     end;
@@ -249,7 +249,7 @@ codeunit 5594425 "Create Fashion Location"
             CreateLocationInfo(LocationGlobal, AddressLabels.GetMarktTok(), AddressLabels.GetPostCode04109Tok(), AddressLabels.GetLeipzigLbl(), CountryRegionModule.CreateGermany(), '', '', '');
             CreateLocationFashionInfo(LocationGlobal, LocationGlobal."BET FN Type"::Retail, true, false, true, true, PricingLabels.GetRetailDETok());
             LocationGlobal."BET FN Description" := LabelMgmt.GetDescBranchStoreLeipzigLbl();
-            LocationGlobal.Modify();
+            LocationGlobal.Modify(false);
             CreateTransitLocations(LocationGlobal);
         end;
         exit(LocationGlobal.Code);
@@ -263,7 +263,7 @@ codeunit 5594425 "Create Fashion Location"
             CreateLocationInfo(LocationGlobal, '', AddressLabels.GetPostCode1100Tok(), AddressLabels.GetViennaLbl(), CountryRegionModule.CreateAustria(), '', '', '');
             CreateLocationFashionInfo(LocationGlobal, LocationGlobal."BET FN Type"::Retail, true, false, true, true, PricingLabels.GetRetailATTok());
             LocationGlobal."BET FN Description" := LabelMgmt.GetDescBranchStoreViennaLbl();
-            LocationGlobal.Modify();
+            LocationGlobal.Modify(false);
             CreateTransitLocations(LocationGlobal);
         end;
         exit(LocationGlobal.Code);
@@ -278,7 +278,7 @@ codeunit 5594425 "Create Fashion Location"
             CreateLocationFashionInfo(LocationGlobal, LocationGlobal."BET FN Type"::Retail, true, false, true, true, PricingLabels.GetOutletDETok());
             LocationGlobal."BET FN Description" := LabelMgmt.GetDescBranchStoreMunichLbl();
             LocationGlobal."BET FN Direct Shipment" := true;
-            LocationGlobal.Modify();
+            LocationGlobal.Modify(false);
             CreateTransitLocations(LocationGlobal);
         end;
         exit(LocationGlobal.Code);
@@ -292,7 +292,7 @@ codeunit 5594425 "Create Fashion Location"
             CreateLocationInfo(LocationGlobal, '', '', AddressLabels.GetStuttgartLbl(), CountryRegionModule.CreateGermany(), '', '', '');
             CreateLocationFashionInfo(LocationGlobal, LocationGlobal."BET FN Type"::Retail, true, false, true, true, PricingLabels.GetOutletDETok());
             LocationGlobal."BET FN Description" := LabelMgmt.GetDescBranchStoreStuttgartLbl();
-            LocationGlobal.Modify();
+            LocationGlobal.Modify(false);
             CreateTransitLocations(LocationGlobal);
         end;
         exit(LocationGlobal.Code);
@@ -306,7 +306,7 @@ codeunit 5594425 "Create Fashion Location"
             CreateLocationInfo(LocationGlobal, '', '', AddressLabels.GetHeidelbergLbl(), CountryRegionModule.CreateGermany(), '', '', '');
             CreateLocationFashionInfo(LocationGlobal, LocationGlobal."BET FN Type"::Retail, true, false, true, false, '');
             LocationGlobal."BET FN Description" := LabelMgmt.GetDescBranchStoreHeidelbergLbl();
-            LocationGlobal.Modify();
+            LocationGlobal.Modify(false);
         end;
         exit(LocationGlobal.Code);
     end;
@@ -319,7 +319,7 @@ codeunit 5594425 "Create Fashion Location"
             CreateLocationInfo(LocationGlobal, AddressLabels.GetPrinzipalmarktTok(), AddressLabels.GetPostCode48143Tok(), AddressLabels.GetMunsterLbl(), CountryRegionModule.CreateGermany(), '', '', '');
             CreateLocationFashionInfo(LocationGlobal, LocationGlobal."BET FN Type"::Retail, true, false, true, false, '');
             LocationGlobal."BET FN Description" := LabelMgmt.GetDescBranchStoreMunsterLbl();
-            LocationGlobal.Modify();
+            LocationGlobal.Modify(false);
         end;
         exit(LocationGlobal.Code);
     end;
@@ -332,7 +332,7 @@ codeunit 5594425 "Create Fashion Location"
             CreateLocationInfo(LocationGlobal, '', '', AddressLabels.GetOldenburgLbl(), CountryRegionModule.CreateGermany(), '', '', '');
             CreateLocationFashionInfo(LocationGlobal, LocationGlobal."BET FN Type"::Retail, true, false, true, false, '');
             LocationGlobal."BET FN Description" := LabelMgmt.GetDescBranchStoreOldenburgLbl();
-            LocationGlobal.Modify();
+            LocationGlobal.Modify(false);
         end;
         exit(LocationGlobal.Code);
     end;
@@ -345,7 +345,7 @@ codeunit 5594425 "Create Fashion Location"
             CreateLocationInfo(LocationGlobal, '', '', AddressLabels.GetKolnLbl(), CountryRegionModule.CreateGermany(), '', '', '');
             CreateLocationFashionInfo(LocationGlobal, LocationGlobal."BET FN Type"::Retail, true, false, true, false, '');
             LocationGlobal."BET FN Description" := LabelMgmt.GetDescBranchStoreCologneLbl();
-            LocationGlobal.Modify();
+            LocationGlobal.Modify(false);
         end;
         exit(LocationGlobal.Code);
     end;
@@ -358,7 +358,7 @@ codeunit 5594425 "Create Fashion Location"
             CreateLocationInfo(LocationGlobal, '', '', AddressLabels.GetDarmstadtLbl(), CountryRegionModule.CreateGermany(), '', '', '');
             CreateLocationFashionInfo(LocationGlobal, LocationGlobal."BET FN Type"::Retail, true, false, true, false, '');
             LocationGlobal."BET FN Description" := LabelMgmt.GetDescBranchStoreDarmstadtLbl();
-            LocationGlobal.Modify();
+            LocationGlobal.Modify(false);
         end;
         exit(LocationGlobal.Code);
     end;
@@ -371,7 +371,7 @@ codeunit 5594425 "Create Fashion Location"
             CreateLocationInfo(LocationGlobal, AddressLabels.GetMarktplatzTok(), AddressLabels.GetPostCode06108Tok(), AddressLabels.GetHalleSaaleLbl(), CountryRegionModule.CreateGermany(), '', '', '');
             CreateLocationFashionInfo(LocationGlobal, LocationGlobal."BET FN Type"::Retail, true, false, true, true, '');
             LocationGlobal."BET FN Description" := LabelMgmt.GetDescBranchStoreHalleSaaleLbl();
-            LocationGlobal.Modify();
+            LocationGlobal.Modify(false);
             CreateTransitLocations(LocationGlobal);
         end;
         exit(LocationGlobal.Code);
@@ -385,7 +385,7 @@ codeunit 5594425 "Create Fashion Location"
             CreateLocationInfo(LocationGlobal, AddressLabels.GetKoppenstrasseTok(), AddressLabels.GetPostCode10243Tok(), AddressLabels.GetBerlinLbl(), CountryRegionModule.CreateGermany(), '', '', '');
             CreateLocationFashionInfo(LocationGlobal, LocationGlobal."BET FN Type"::Retail, true, false, true, false, '');
             LocationGlobal."BET FN Description" := LabelMgmt.GetDescBranchStoreBerlinLbl();
-            LocationGlobal.Modify();
+            LocationGlobal.Modify(false);
         end;
         exit(LocationGlobal.Code);
     end;
@@ -398,7 +398,7 @@ codeunit 5594425 "Create Fashion Location"
             CreateLocationInfo(LocationGlobal, AddressLabels.GetNeumarktTok(), AddressLabels.GetPostCode01067Tok(), AddressLabels.GetDresdenLbl(), CountryRegionModule.CreateGermany(), '', '', '');
             CreateLocationFashionInfo(LocationGlobal, LocationGlobal."BET FN Type"::Retail, true, false, true, false, '');
             LocationGlobal."BET FN Description" := LabelMgmt.GetDescBranchStoreDresdenLbl();
-            LocationGlobal.Modify();
+            LocationGlobal.Modify(false);
         end;
         exit(LocationGlobal.Code);
     end;
@@ -410,7 +410,7 @@ codeunit 5594425 "Create Fashion Location"
             CreateLocation(LocationGlobal, LabelMgmt.GetLoc950Tok(), LabelMgmt.GetVendorWarehouseLbl(), false, false, false, false, false);
             LocationGlobal."BET FN Active" := true;
             LocationGlobal."BET FN Description" := LabelMgmt.GetDescVendorWarehouseLbl();
-            LocationGlobal.Modify();
+            LocationGlobal.Modify(false);
         end;
         exit(LocationGlobal.Code);
     end;
@@ -422,7 +422,7 @@ codeunit 5594425 "Create Fashion Location"
             CreateLocation(LocationGlobal, LabelMgmt.GetLoc999Tok(), LabelMgmt.GetRawMaterialWarehouseLbl(), false, false, false, true, false);
             LocationGlobal."BET FN Active" := true;
             LocationGlobal."BET FN Description" := LabelMgmt.GetDescRawMaterialWarehouseLbl();
-            LocationGlobal.Modify();
+            LocationGlobal.Modify(false);
         end;
         exit(LocationGlobal.Code);
 
@@ -547,7 +547,7 @@ codeunit 5594425 "Create Fashion Location"
         if RequireShipment then
             Location.Validate("Require Shipment", true);
         Location."Bin Mandatory" := BinMandatory;
-        Location.Insert();
+        Location.Insert(false);
     end;
 
     local procedure CreateLocationInfo(var Location: Record Location; Adress: Text[100]; PostCode: Code[20]; City: Text[30]; CountryRegion: Code[10]; Contact: Text[100]; PhoneNo: Text[30]; Email: Text[80])
@@ -561,7 +561,10 @@ codeunit 5594425 "Create Fashion Location"
         Location."E-Mail" := Email;
     end;
 
+#pragma warning disable LC0088
     local procedure CreateLocationFashionInfo(var Location: Record Location; LocationType: Option; Active: Boolean; MainWarehouse: Boolean; Shop: Boolean; DeliverWithINTransit: Boolean; LocationPriceGroup: Code[10])
+#pragma warning restore LC0088
+    // TODO: Replace Option parameter with Enum once main app migrates "BET FN Type" field to Enum
     begin
         Location.Validate("BET FN Type", LocationType);
         Location."BET FN Active" := Active;
@@ -631,7 +634,7 @@ codeunit 5594425 "Create Fashion Location"
         Clear(BinGlobal);
         BinGlobal.Init();
         BinGlobal.SetRange("Location Code", LocationCode);
-        ExistingBinCount := BinGlobal.Count + 1;
+        ExistingBinCount := BinGlobal.Count() + 1;
 
         for i := 1 to NoOfBins do begin
             CreateBin(BinGlobal, LocationCode, LabelMgmt.GetBinNamePrefixTok() + Format(ExistingBinCount), ZoneCode, BinTypeCode);
@@ -645,7 +648,7 @@ codeunit 5594425 "Create Fashion Location"
 
     local procedure CreateBin(var Bin: Record Bin; LocationCode: Code[10]; BinCode: Code[20]; ZoneCode: Code[10]; BinTypeCode: Code[10])
     begin
-        if Bin.Get(BinCode) then
+        if Bin.Get(LocationCode, BinCode) then
             exit;
         Clear(Bin);
         Bin.Init();
@@ -660,7 +663,7 @@ codeunit 5594425 "Create Fashion Location"
 
     local procedure FindBin(var Bin: Record Bin; LocationCode: Code[10]; ZoneCode: Code[10]; BinIndex: Integer)
     begin
-        if Bin.Get(Bin.Code) then
+        if Bin.Get(LocationCode, Bin.Code) then
             exit;
         Bin.Init();
         Bin.Reset();
@@ -801,7 +804,7 @@ codeunit 5594425 "Create Fashion Location"
         end else begin
             TransferRouteGlobal.Reset();
             TransferRouteGlobal.SetRange("Transfer-to Code", Location.Code);
-            TransferRouteGlobal.DeleteAll();
+            TransferRouteGlobal.DeleteAll(false);
             TransferRouteGlobal.Reset();
         end;
     end;
@@ -845,18 +848,18 @@ codeunit 5594425 "Create Fashion Location"
             TransLocationGlobal.Init();
             TransLocationGlobal := Location;
             TransLocationGlobal.Code := TransLocationString;
-            TransLocationGlobal.Insert();
+            TransLocationGlobal.Insert(false);
         end;
         TransLocationGlobal.Name := StrSubstNo(LabelMgmt.GetTransitPrefixLbl(), CopyStr(Location.Name, 1, 22));
         TransLocationGlobal.Validate("Use As In-Transit", true);
         TransLocationGlobal.Validate("BET FN Deliver With IN Transt", false);
         TransLocationGlobal.Validate("BET FN Shop", false);
         TransLocationGlobal.Validate("BET FN Ranking", 0);
-        TransLocationGlobal.Modify();
+        TransLocationGlobal.Modify(false);
 
         TransferRouteGlobal.Reset();
         TransferRouteGlobal.SetRange("Transfer-to Code", Location.Code);
-        TransferRouteGlobal.DeleteAll();
+        TransferRouteGlobal.DeleteAll(false);
         TransferRouteGlobal.Reset();
 
         NoTransitLocationGlobal.Reset();
@@ -869,12 +872,12 @@ codeunit 5594425 "Create Fashion Location"
                 TransferRouteGlobal.Validate("Transfer-from Code", NoTransitLocationGlobal.Code);
                 TransferRouteGlobal.Validate("Transfer-to Code", Location.Code);
                 TransferRouteGlobal.Validate("In-Transit Code", TransLocationGlobal.Code);
-                TransferRouteGlobal.Insert();
+                TransferRouteGlobal.Insert(false);
             until NoTransitLocationGlobal.Next() = 0;
     end;
 
     [EventSubscriber(ObjectType::Table, Database::Location, OnBeforeInsertEvent, '', false, false)]
-    local procedure OnBeforeInsertLocation(var Rec: Record Location; RunTrigger: Boolean)
+    local procedure OnBeforeInsertLocation(var Rec: Record Location)
     var
         DemoToolHelper: Codeunit "Demo Tool Helper";
     begin

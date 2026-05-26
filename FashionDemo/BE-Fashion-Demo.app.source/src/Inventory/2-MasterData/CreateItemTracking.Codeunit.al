@@ -1,7 +1,7 @@
 namespace BeTerna.Fashion.Demo.Inventory;
 
-using Microsoft.Inventory.Tracking;
 using BeTerna.Fashion.Demo.Tool;
+using Microsoft.Inventory.Tracking;
 codeunit 5594422 "Create Item Tracking"
 {
     Access = Internal;

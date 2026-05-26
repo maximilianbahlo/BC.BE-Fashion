@@ -1,5 +1,6 @@
 #pragma warning disable LC0015 // Obsolete codeunit
 #pragma warning disable LC0011
+#pragma warning disable AA0247
 codeunit 5594450 "BET FD Create Deficiency"
 {
     ObsoleteState = Pending;

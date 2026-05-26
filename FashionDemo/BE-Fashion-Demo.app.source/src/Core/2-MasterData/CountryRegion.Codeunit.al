@@ -1,6 +1,8 @@
-namespace BeTerna.Fashion.Demo.Core; using Microsoft.Foundation.Address;
+namespace BeTerna.Fashion.Demo.Core;
 
 using BeTerna.Fashion.Demo.Tool;
+using Microsoft.Foundation.Address;
+
 codeunit 5240900 "Country/Region"
 {
     Access = Internal;

@@ -1,6 +1,8 @@
 #pragma warning disable LC0015 // Obsolete codeunit
 #pragma warning disable LC0011
 #pragma warning disable LC0005
+#pragma warning disable AA0247
+#pragma warning disable FC0002
 codeunit 5594483 "BET FD Create Inventory"
 {
     ObsoleteState = Pending;
@@ -191,13 +193,13 @@ codeunit 5594483 "BET FD Create Inventory"
     local procedure CreateWarehouseEmployee(var WarehouseEmployee: Record "Warehouse Employee"; LocationCode: Code[10]; IsDefault: Boolean)
     begin
         Clear(WarehouseEmployee);
-        if UserId = '' then
+        if UserId() = '' then
             exit; // for native database
-        if WarehouseEmployee.Get(UserId, LocationCode) then
+        if WarehouseEmployee.Get(UserId(), LocationCode) then
             exit;
 
         if IsDefault then begin
-            WarehouseEmployee.SetRange("User ID", UserId);
+            WarehouseEmployee.SetRange("User ID", UserId());
             WarehouseEmployee.SetRange(Default, true);
             if WarehouseEmployee.FindFirst() then
                 exit;
@@ -205,7 +207,7 @@ codeunit 5594483 "BET FD Create Inventory"
 
         WarehouseEmployee.Reset();
         WarehouseEmployee.Init();
-        WarehouseEmployee.Validate("User ID", UserId);
+        WarehouseEmployee.Validate("User ID", UserId());
         WarehouseEmployee.Validate("Location Code", LocationCode);
         WarehouseEmployee.Validate(Default, IsDefault);
         WarehouseEmployee.Insert(true);

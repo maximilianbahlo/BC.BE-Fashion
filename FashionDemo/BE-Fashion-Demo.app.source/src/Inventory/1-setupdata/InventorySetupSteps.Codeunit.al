@@ -1,7 +1,7 @@
 namespace BeTerna.Fashion.Demo.Inventory;
 
-using Microsoft.Inventory.Tracking;
 using BeTerna.Fashion.Demo.Core;
+using Microsoft.Inventory.Tracking;
 
 codeunit 5240884 "Inventory Setup Steps"
 {

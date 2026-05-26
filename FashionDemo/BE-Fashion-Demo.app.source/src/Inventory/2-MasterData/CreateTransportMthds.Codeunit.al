@@ -1,7 +1,7 @@
 namespace BeTerna.Fashion.Demo.Inventory;
 
-using Microsoft.Inventory.Intrastat;
 using BeTerna.Fashion.Demo.Tool;
+using Microsoft.Inventory.Intrastat;
 codeunit 5594427 "Create Transport Mthds"
 {
     Access = Internal;

@@ -1,6 +1,7 @@
 namespace BeTerna.Fashion.Demo.Purchase;
-using Microsoft.DemoTool;
+
 using BeTerna.Fashion.Demo.Tool;
+using Microsoft.DemoTool;
 
 codeunit 5240945 "BE-Fashion Purchase Impl" implements "Contoso Demo Data Module"
 {

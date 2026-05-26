@@ -1,7 +1,7 @@
 namespace BeTerna.Fashion.Demo.Warehouse;
 
-using Microsoft.Warehouse.Setup;
 using BeTerna.Fashion;
+using Microsoft.Warehouse.Setup;
 
 codeunit 5240957 "Fashion Warehouse Demo Setup"
 {
@@ -23,18 +23,18 @@ codeunit 5240957 "Fashion Warehouse Demo Setup"
     procedure InsertBETFNBEWarehouseSetup()
     begin
         if BETFNBEWarehouseSetup.Get() then
-            BETFNBEWarehouseSetup.Delete();
+            BETFNBEWarehouseSetup.Delete(false);
 
         BETFNBEWarehouseSetup.Init();
-        BETFNBEWarehouseSetup.Insert();
+        BETFNBEWarehouseSetup.Insert(false);
     end;
 
     procedure InsertWarehouseDemoSetup()
     begin
         if WarehouseSetup.Get() then
-            WarehouseSetup.Delete();
+            WarehouseSetup.Delete(false);
 
         WarehouseSetup.Init();
-        WarehouseSetup.Insert();
+        WarehouseSetup.Insert(false);
     end;
 }

@@ -1,3 +1,4 @@
+#pragma warning disable AA0247
 enum 5594430 "BET FD Data Type"
 {
     ObsoleteState = Pending;

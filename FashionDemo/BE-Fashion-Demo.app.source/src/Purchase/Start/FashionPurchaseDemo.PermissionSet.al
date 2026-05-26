@@ -1,7 +1,7 @@
 namespace BeTerna.Fashion.Demo.Purchase;
 
-using Microsoft.Purchases.Vendor;
 using BeTerna.Fashion.Demo.Pricing;
+using Microsoft.Purchases.Vendor;
 
 
 
@@ -9,7 +9,7 @@ permissionset 5594408 "Fashion Purchase Demo"
 {
     Access = Internal;
     Assignable = false;
-    Caption = 'Fashion Purchase Demo';
+    Caption = 'Fashion Purchase Demo', MaxLength = 30;
 
     Permissions =
         codeunit "BE-Fashion Purchase Impl" = x,

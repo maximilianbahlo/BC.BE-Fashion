@@ -1,4 +1,5 @@
 #pragma warning disable LC0015 // Obsolete codeunit
+#pragma warning disable AA0247
 
 codeunit 5594438 "BET FD Create Demo Data"
 {

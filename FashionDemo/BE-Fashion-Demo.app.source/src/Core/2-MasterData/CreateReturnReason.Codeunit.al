@@ -1,7 +1,7 @@
 namespace BeTerna.Fashion.Demo.Core;
 
-using Microsoft.Foundation.AuditCodes;
 using BeTerna.Fashion.Demo.Tool;
+using Microsoft.Foundation.AuditCodes;
 codeunit 5240902 "Create Return Reason"
 {
     Access = Internal;

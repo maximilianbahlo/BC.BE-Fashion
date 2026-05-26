@@ -1,8 +1,8 @@
 namespace BeTerna.Fashion.Demo.Purchase;
 
 using BeTerna.Fashion.Demo.Inventory;
-using BeTerna.Fashion.Demo.Tool;
 using BeTerna.Fashion.Demo.Sales;
+using BeTerna.Fashion.Demo.Tool;
 codeunit 5240892 "Create Suppl. Condition"
 {
     Access = Internal;
@@ -32,7 +32,7 @@ codeunit 5240892 "Create Suppl. Condition"
         SupplierConditionCodes: List of [Code[20]];
     begin
         Clear(BETFNSupplierConditionGlobal);
-        CreateSupplierCondition(BETFNSupplierConditionGlobal, 0, VendorModule.CreateVendorTrendsetterKG(), PurchaseGeneralLabels.GetSupplierCode1Tok(), PurchaseGeneralLabels.GetSupplierDescTestLbl(), '', SeasonModule.CreateSeasonSpringSummerInYear2010(), 1, 2.0, 2.0, 0.0, 0.0, 0.0, 0, Today, 3.96, false);
+        CreateSupplierCondition(BETFNSupplierConditionGlobal, 0, VendorModule.CreateVendorTrendsetterKG(), PurchaseGeneralLabels.GetSupplierCode1Tok(), PurchaseGeneralLabels.GetSupplierDescTestLbl(), '', SeasonModule.CreateSeasonSpringSummerInYear2010(), 1, 2.0, 2.0, 0.0, 0.0, 0.0, 0, Today(), 3.96, false);
 
         SupplierConditionCodes.Add(Format(BETFNSupplierConditionGlobal.Type)); //PK1
         SupplierConditionCodes.Add(BETFNSupplierConditionGlobal.Code);  //PK2
@@ -45,7 +45,7 @@ codeunit 5240892 "Create Suppl. Condition"
         SupplierConditionCodes: List of [Code[20]];
     begin
         Clear(BETFNSupplierConditionGlobal);
-        CreateSupplierCondition(BETFNSupplierConditionGlobal, 0, VendorModule.CreateVendorModehausZimmermannGmbH(), PurchaseGeneralLabels.GetSupplierCode001Tok(), PurchaseGeneralLabels.GetSupplierDescStandardConditionLbl(), '', SeasonModule.CreateSeasonFullYear2019(), 1, 5.0, 2.0, 0.0, 0.0, 0.0, 0, Today, 6.9, true);
+        CreateSupplierCondition(BETFNSupplierConditionGlobal, 0, VendorModule.CreateVendorModehausZimmermannGmbH(), PurchaseGeneralLabels.GetSupplierCode001Tok(), PurchaseGeneralLabels.GetSupplierDescStandardConditionLbl(), '', SeasonModule.CreateSeasonFullYear2019(), 1, 5.0, 2.0, 0.0, 0.0, 0.0, 0, Today(), 6.9, true);
 
         SupplierConditionCodes.Add(Format(BETFNSupplierConditionGlobal.Type)); //PK1
         SupplierConditionCodes.Add(BETFNSupplierConditionGlobal.Code);  //PK2
@@ -58,7 +58,7 @@ codeunit 5240892 "Create Suppl. Condition"
         SupplierConditionCodes: List of [Code[20]];
     begin
         Clear(BETFNSupplierConditionGlobal);
-        CreateSupplierCondition(BETFNSupplierConditionGlobal, 1, CustomerModule.CreateCustomerTrendyWaysGmbH(), PurchaseGeneralLabels.GetSupplierCode01Tok(), PurchaseGeneralLabels.GetSupplierDescDiscountsFor1602Lbl(), '', SeasonModule.CreateSeasonAutumnWinterInYear2016(), 1, 2.0, 3.5, 0.0, 0.0, 0.0, 0, Today, 5.43, true);
+        CreateSupplierCondition(BETFNSupplierConditionGlobal, 1, CustomerModule.CreateCustomerTrendyWaysGmbH(), PurchaseGeneralLabels.GetSupplierCode01Tok(), PurchaseGeneralLabels.GetSupplierDescDiscountsFor1602Lbl(), '', SeasonModule.CreateSeasonAutumnWinterInYear2016(), 1, 2.0, 3.5, 0.0, 0.0, 0.0, 0, Today(), 5.43, true);
 
         SupplierConditionCodes.Add(Format(BETFNSupplierConditionGlobal.Type)); //PK1
         SupplierConditionCodes.Add(BETFNSupplierConditionGlobal.Code);  //PK2
@@ -67,10 +67,13 @@ codeunit 5240892 "Create Suppl. Condition"
     end;
 
 
+    // TODO: Replace Option with Enum once "BET FN Supplier Condition".Type and "Reducing Type" are migrated to Enum in the main app (LC0088)
+#pragma warning disable LC0088
     local procedure CreateSupplierCondition(var BETFNSupplierCondition: Record "BET FN Supplier Condition"; Type: Option; SourceNo: Code[20];
     Code: Code[10]; Description: Text[30]; PaymentTermsCode: Code[10]; Season: Code[10]; ReducingType: Option; Reduce1: Decimal;
     Reduce2: Decimal; Reduce3: Decimal; Reduce4: Decimal; Reduce5: Decimal; ValutaDays: Integer; FixedDueDate: Date;
     WholeReduce: Decimal; VendorLabelling: Boolean)
+#pragma warning restore LC0088
     begin
         if BETFNSupplierCondition.Get(Type, SourceNo, Code) then
             exit;

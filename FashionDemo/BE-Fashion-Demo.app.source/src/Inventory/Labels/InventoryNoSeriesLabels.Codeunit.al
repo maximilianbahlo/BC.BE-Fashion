@@ -9,122 +9,122 @@ codeunit 5240929 "Inventory No Series Labels"
         // ========================================
         // NO SERIES CODES (WG100 SERIES)
         // ========================================
-        WG101Tok: Label 'WG101', Locked = true;
-        WG102Tok: Label 'WG102', Locked = true;
-        WG103Tok: Label 'WG103', Locked = true;
-        WG104Tok: Label 'WG104', Locked = true;
-        WG105Tok: Label 'WG105', Locked = true;
-        WG106Tok: Label 'WG106', Locked = true;
-        WG107Tok: Label 'WG107', Locked = true;
-        WG108Tok: Label 'WG108', Locked = true;
-        WG109Tok: Label 'WG109', Locked = true;
-        WG110Tok: Label 'WG110', Locked = true;
-        WG111Tok: Label 'WG111', Locked = true;
-        WG112Tok: Label 'WG112', Locked = true;
-        WG113Tok: Label 'WG113', Locked = true;
-        WG114Tok: Label 'WG114', Locked = true;
-        WG115Tok: Label 'WG115', Locked = true;
-        WG116Tok: Label 'WG116', Locked = true;
-        WG118Tok: Label 'WG118', Locked = true;
-        WG119Tok: Label 'WG119', Locked = true;
-        WG120Tok: Label 'WG120', Locked = true;
-        WG121Tok: Label 'WG121', Locked = true;
-        WG122Tok: Label 'WG122', Locked = true;
-        WG123Tok: Label 'WG123', Locked = true;
-        WG124Tok: Label 'WG124', Locked = true;
-        WG125Tok: Label 'WG125', Locked = true;
-        WG126Tok: Label 'WG126', Locked = true;
+        WG101Tok: Label 'WG101', Locked = true, MaxLength = 20;
+        WG102Tok: Label 'WG102', Locked = true, MaxLength = 20;
+        WG103Tok: Label 'WG103', Locked = true, MaxLength = 20;
+        WG104Tok: Label 'WG104', Locked = true, MaxLength = 20;
+        WG105Tok: Label 'WG105', Locked = true, MaxLength = 20;
+        WG106Tok: Label 'WG106', Locked = true, MaxLength = 20;
+        WG107Tok: Label 'WG107', Locked = true, MaxLength = 20;
+        WG108Tok: Label 'WG108', Locked = true, MaxLength = 20;
+        WG109Tok: Label 'WG109', Locked = true, MaxLength = 20;
+        WG110Tok: Label 'WG110', Locked = true, MaxLength = 20;
+        WG111Tok: Label 'WG111', Locked = true, MaxLength = 20;
+        WG112Tok: Label 'WG112', Locked = true, MaxLength = 20;
+        WG113Tok: Label 'WG113', Locked = true, MaxLength = 20;
+        WG114Tok: Label 'WG114', Locked = true, MaxLength = 20;
+        WG115Tok: Label 'WG115', Locked = true, MaxLength = 20;
+        WG116Tok: Label 'WG116', Locked = true, MaxLength = 20;
+        WG118Tok: Label 'WG118', Locked = true, MaxLength = 20;
+        WG119Tok: Label 'WG119', Locked = true, MaxLength = 20;
+        WG120Tok: Label 'WG120', Locked = true, MaxLength = 20;
+        WG121Tok: Label 'WG121', Locked = true, MaxLength = 20;
+        WG122Tok: Label 'WG122', Locked = true, MaxLength = 20;
+        WG123Tok: Label 'WG123', Locked = true, MaxLength = 20;
+        WG124Tok: Label 'WG124', Locked = true, MaxLength = 20;
+        WG125Tok: Label 'WG125', Locked = true, MaxLength = 20;
+        WG126Tok: Label 'WG126', Locked = true, MaxLength = 20;
 
         // ========================================
         // NO SERIES CODES (WG200+ SERIES)
         // ========================================
-        WG201Tok: Label 'WG201', Locked = true;
-        WG202Tok: Label 'WG202', Locked = true;
-        WG203Tok: Label 'WG203', Locked = true;
-        WG204Tok: Label 'WG204', Locked = true;
-        WG205Tok: Label 'WG205', Locked = true;
-        WG206Tok: Label 'WG206', Locked = true;
-        WG207Tok: Label 'WG207', Locked = true;
-        WG208Tok: Label 'WG208', Locked = true;
-        WG209Tok: Label 'WG209', Locked = true;
-        WG210Tok: Label 'WG210', Locked = true;
-        WG211Tok: Label 'WG211', Locked = true;
-        WG212Tok: Label 'WG212', Locked = true;
-        WG214Tok: Label 'WG214', Locked = true;
-        WG216Tok: Label 'WG216', Locked = true;
-        WG218Tok: Label 'WG218', Locked = true;
-        WG220Tok: Label 'WG220', Locked = true;
-        WG221Tok: Label 'WG221', Locked = true;
-        WG222Tok: Label 'WG222', Locked = true;
-        WG230Tok: Label 'WG230', Locked = true;
-        WG290Tok: Label 'WG290', Locked = true;
+        WG201Tok: Label 'WG201', Locked = true, MaxLength = 20;
+        WG202Tok: Label 'WG202', Locked = true, MaxLength = 20;
+        WG203Tok: Label 'WG203', Locked = true, MaxLength = 20;
+        WG204Tok: Label 'WG204', Locked = true, MaxLength = 20;
+        WG205Tok: Label 'WG205', Locked = true, MaxLength = 20;
+        WG206Tok: Label 'WG206', Locked = true, MaxLength = 20;
+        WG207Tok: Label 'WG207', Locked = true, MaxLength = 20;
+        WG208Tok: Label 'WG208', Locked = true, MaxLength = 20;
+        WG209Tok: Label 'WG209', Locked = true, MaxLength = 20;
+        WG210Tok: Label 'WG210', Locked = true, MaxLength = 20;
+        WG211Tok: Label 'WG211', Locked = true, MaxLength = 20;
+        WG212Tok: Label 'WG212', Locked = true, MaxLength = 20;
+        WG214Tok: Label 'WG214', Locked = true, MaxLength = 20;
+        WG216Tok: Label 'WG216', Locked = true, MaxLength = 20;
+        WG218Tok: Label 'WG218', Locked = true, MaxLength = 20;
+        WG220Tok: Label 'WG220', Locked = true, MaxLength = 20;
+        WG221Tok: Label 'WG221', Locked = true, MaxLength = 20;
+        WG222Tok: Label 'WG222', Locked = true, MaxLength = 20;
+        WG230Tok: Label 'WG230', Locked = true, MaxLength = 20;
+        WG290Tok: Label 'WG290', Locked = true, MaxLength = 20;
 
         // ========================================
         // NO SERIES CODES (SPECIAL)
         // ========================================
-        FNArticleLbl: Label 'FN-ARTICLE';
-        InventoryorderLbl: Label 'PHYS-INV';
-        PostedInventoryOrderLbl: Label 'PHYS-INV+';
-        ARTICLE1Lbl: Label 'ARTICLE1';
-        DefaultLotLbl: Label 'DEF-LOT';
+        FNArticleLbl: Label 'FN-ARTICLE', MaxLength = 20;
+        InventoryorderLbl: Label 'PHYS-INV', MaxLength = 20;
+        PostedInventoryOrderLbl: Label 'PHYS-INV+', MaxLength = 20;
+        ARTICLE1Lbl: Label 'ARTICLE1', MaxLength = 20;
+        DefaultLotLbl: Label 'DEF-LOT', MaxLength = 20;
 
         // ========================================
         // DESCRIPTIONS - WOMEN'S FASHION
         // ========================================
-        BagLbl: Label 'Bag';
-        BeltLbl: Label 'Belt';
-        BlazerLbl: Label 'Blazer';
-        BlousesLbl: Label 'Blouses';
-        ClothLbl: Label 'Cloth';
-        CoatLbl: Label 'Coat';
-        CostumeLbl: Label 'Costume';
-        DressLbl: Label 'Dress';
-        JenasLbl: Label 'Jenas';
-        JoggingSuitsLbl: Label 'Jogging Suits';
-        NecklaceLbl: Label 'Necklace';
-        PantsLbl: Label 'Pants';
-        PantsuitLbl: Label 'Pantsuit';
-        PulloverLbl: Label 'Pullover';
-        RingLbl: Label 'Ring';
-        ShortsBermudaCapriLbl: Label 'Shorts, Bermuda, Capri';
-        SkirtsLbl: Label 'Skirts';
-        StockingsSocksLbl: Label 'Stockings, Socks';
-        SweatshirtLbl: Label 'Sweatshirt';
-        SwimwearLbl: Label 'Swimwear';
-        TopLongtopLbl: Label 'Top, Longtop';
-        TShirtShirtLbl: Label 'T-Shirt, Shirt';
-        UnderwearShapewearLbl: Label 'Underwear/Shapewear';
-        VestLbl: Label 'Vest';
-        WomensShoesLbl: Label 'Women''s Shoes';
+        BagLbl: Label 'Bag', MaxLength = 100;
+        BeltLbl: Label 'Belt', MaxLength = 100;
+        BlazerLbl: Label 'Blazer', MaxLength = 100;
+        BlousesLbl: Label 'Blouses', MaxLength = 100;
+        ClothLbl: Label 'Cloth', MaxLength = 100;
+        CoatLbl: Label 'Coat', MaxLength = 100;
+        CostumeLbl: Label 'Costume', MaxLength = 100;
+        DressLbl: Label 'Dress', MaxLength = 100;
+        JenasLbl: Label 'Jenas', MaxLength = 100;
+        JoggingSuitsLbl: Label 'Jogging Suits', MaxLength = 100;
+        NecklaceLbl: Label 'Necklace', MaxLength = 100;
+        PantsLbl: Label 'Pants', MaxLength = 100;
+        PantsuitLbl: Label 'Pantsuit', MaxLength = 100;
+        PulloverLbl: Label 'Pullover', MaxLength = 100;
+        RingLbl: Label 'Ring', MaxLength = 100;
+        ShortsBermudaCapriLbl: Label 'Shorts, Bermuda, Capri', MaxLength = 100;
+        SkirtsLbl: Label 'Skirts', MaxLength = 100;
+        StockingsSocksLbl: Label 'Stockings, Socks', MaxLength = 100;
+        SweatshirtLbl: Label 'Sweatshirt', MaxLength = 100;
+        SwimwearLbl: Label 'Swimwear', MaxLength = 100;
+        TopLongtopLbl: Label 'Top, Longtop', MaxLength = 100;
+        TShirtShirtLbl: Label 'T-Shirt, Shirt', MaxLength = 100;
+        UnderwearShapewearLbl: Label 'Underwear/Shapewear', MaxLength = 100;
+        VestLbl: Label 'Vest', MaxLength = 100;
+        WomensShoesLbl: Label 'Women''s Shoes', MaxLength = 100;
 
         // ========================================
         // DESCRIPTIONS - MEN'S FASHION
         // ========================================
-        BeltMenLbl: Label 'Belt';
-        BlousonLbl: Label 'Blouson';
-        CoatMenLbl: Label 'Coat';
-        GloveLbl: Label 'Glove';
-        JacketLbl: Label 'Jacket';
-        JacketBlazerLbl: Label 'Jacket, Blazer';
-        JeansLbl: Label 'Jeans';
-        JoggingSuitLbl: Label 'Jogging Suit';
-        PantsMenLbl: Label 'Pants';
-        PulloverMenLbl: Label 'Pullover';
-        ScarvesLbl: Label 'Scarves';
-        ShirtLbl: Label 'Shirt';
-        ShoesLbl: Label 'Shoes';
-        SuitLbl: Label 'Suit';
-        SweatshirtMenLbl: Label 'Sweatshirt';
-        SwimwearMenLbl: Label 'Swimwear';
-        TieLbl: Label 'Tie';
-        TShirtShirtMenLbl: Label 'T-Shirt, Shirt';
-        VestMenLbl: Label 'Vest';
+        BeltMenLbl: Label 'Belt', MaxLength = 100;
+        BlousonLbl: Label 'Blouson', MaxLength = 100;
+        CoatMenLbl: Label 'Coat', MaxLength = 100;
+        GloveLbl: Label 'Glove', MaxLength = 100;
+        JacketLbl: Label 'Jacket', MaxLength = 100;
+        JacketBlazerLbl: Label 'Jacket, Blazer', MaxLength = 100;
+        JeansLbl: Label 'Jeans', MaxLength = 100;
+        JoggingSuitLbl: Label 'Jogging Suit', MaxLength = 100;
+        PantsMenLbl: Label 'Pants', MaxLength = 100;
+        PulloverMenLbl: Label 'Pullover', MaxLength = 100;
+        ScarvesLbl: Label 'Scarves', MaxLength = 100;
+        ShirtLbl: Label 'Shirt', MaxLength = 100;
+        ShoesLbl: Label 'Shoes', MaxLength = 100;
+        SuitLbl: Label 'Suit', MaxLength = 100;
+        SweatshirtMenLbl: Label 'Sweatshirt', MaxLength = 100;
+        SwimwearMenLbl: Label 'Swimwear', MaxLength = 100;
+        TieLbl: Label 'Tie', MaxLength = 100;
+        TShirtShirtMenLbl: Label 'T-Shirt, Shirt', MaxLength = 100;
+        VestMenLbl: Label 'Vest', MaxLength = 100;
 
         // ========================================
         // DESCRIPTIONS - GENERAL
         // ========================================
-        FashionItemsLbl: Label 'Fashion Items';
-        OpticsLbl: Label 'Optics';
+        FashionItemsLbl: Label 'Fashion Items', MaxLength = 100;
+        OpticsLbl: Label 'Optics', MaxLength = 100;
 
     // ========================================
     // GETTERS: NO SERIES CODES (WG100 SERIES)

@@ -5,12 +5,12 @@ codeunit 5240961 "Shared Label Provider"
     Access = Internal;
 
     var
-        FNDemoGenPostingGroupTok: Label 'FN DEMO';
-        HandelLbl: Label 'Handel';
-        InlandLbl: Label 'Inland';
-        VAT19Tok: Label 'VAT19', Locked = true;
-        RohmatTok: Label 'Rohmat';
-        FNDemoDescriptionLbl: Label 'Fashion Demonstration Data';
+        FNDemoGenPostingGroupTok: Label 'FN DEMO', Locked = true, MaxLength = 10;
+        HandelLbl: Label 'Handel', MaxLength = 20;
+        InlandLbl: Label 'Inland', MaxLength = 10;
+        VAT19Tok: Label 'VAT19', Locked = true, MaxLength = 20;
+        RohmatTok: Label 'Rohmat', Locked = true, MaxLength = 20;
+        FNDemoDescriptionLbl: Label 'Fashion Demonstration Data', MaxLength = 100;
 
     procedure GetFNDemoGenPostingGroupTok(): Code[10]
     begin

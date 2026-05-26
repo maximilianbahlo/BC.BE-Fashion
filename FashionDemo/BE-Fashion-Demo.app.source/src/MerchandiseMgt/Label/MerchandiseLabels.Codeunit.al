@@ -8,15 +8,15 @@ codeunit 5240932 "Merchandise Labels"
         // ========================================
         // ITEM REQUESTS
         // ========================================
-        ItemRequestsLbl: Label 'Item Requests';
+        ItemRequestsLbl: Label 'Item Requests', MaxLength = 20;
 
         // ========================================
         // SHOP CLASSIFICATION CODES
         // ========================================
-        ShopClassATok: Label 'A', Locked = true;
-        ShopClassBTok: Label 'B', Locked = true;
-        ShopClassCTok: Label 'C', Locked = true;
-        ShopClassDTok: Label 'D', Locked = true;
+        ShopClassATok: Label 'A', Locked = true, MaxLength = 10;
+        ShopClassBTok: Label 'B', Locked = true, MaxLength = 10;
+        ShopClassCTok: Label 'C', Locked = true, MaxLength = 10;
+        ShopClassDTok: Label 'D', Locked = true, MaxLength = 10;
 
     // ========================================
     // GETTERS: ITEM REQUESTS

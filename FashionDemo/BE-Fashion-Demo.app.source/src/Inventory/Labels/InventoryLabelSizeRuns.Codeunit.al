@@ -8,97 +8,97 @@ codeunit 5240927 "Inventory Label Size Runs"
         // ========================================
         // GENERAL SIZE RUNS
         // ========================================
-        ChainTok: Label 'Chain', Locked = true;
-        NoSizeLbl: Label 'No Size';
-        OV20SIZESTok: Label 'OV20SIZES';
-        UniTok: Label 'Uni';
+        ChainTok: Label 'Chain', Locked = true, MaxLength = 10;
+        NoSizeLbl: Label 'No Size', MaxLength = 30;
+        OV20SIZESTok: Label 'OV20SIZES', Locked = true, MaxLength = 10;
+        UniTok: Label 'Uni', Locked = true, MaxLength = 10;
 
         // ========================================
         // WOMEN'S SIZE RUNS (D-Series)
         // ========================================
-        DG2Tok: Label 'DG2';
-        DgTok: Label 'Dg';
-        DobTok: Label 'Dob';
-        DsdTok: Label 'Dsd';
-        DseTok: Label 'Dse';
+        DG2Tok: Label 'DG2', Locked = true, MaxLength = 10;
+        DgTok: Label 'Dg', Locked = true, MaxLength = 10;
+        DobTok: Label 'Dob', Locked = true, MaxLength = 10;
+        DsdTok: Label 'Dsd', Locked = true, MaxLength = 10;
+        DseTok: Label 'Dse', Locked = true, MaxLength = 10;
 
         // ========================================
         // MEN'S SIZE RUNS (H-Series)
         // ========================================
-        HakaTok: Label 'Haka';
-        HgTok: Label 'Hg';
-        HSDTok: Label 'HSD';
-        HSETok: Label 'HSE';
-        HsTok: Label 'Hs';
-        HÜTok: Label 'HÜ', Locked = true;
-        HZTok: Label 'HZ', Locked = true;
+        HakaTok: Label 'Haka', Locked = true, MaxLength = 10;
+        HgTok: Label 'Hg', Locked = true, MaxLength = 10;
+        HSDTok: Label 'HSD', Locked = true, MaxLength = 10;
+        HSETok: Label 'HSE', Locked = true, MaxLength = 10;
+        HsTok: Label 'Hs', Locked = true, MaxLength = 10;
+        HÜTok: Label 'HÜ', Locked = true, MaxLength = 10;
+        HZTok: Label 'HZ', Locked = true, MaxLength = 10;
 
         // ========================================
         // KIDS SIZE RUNS (K-Series)
         // ========================================
-        KG1Tok: Label 'KG1', Locked = true;
-        KG2Tok: Label 'KG2', Locked = true;
-        KG3Tok: Label 'KG3', Locked = true;
-        KG4Tok: Label 'KG4', Locked = true;
-        KSTok: Label 'KS', Locked = true;
-        KSTTok: Label 'KST';
-        KWTok: Label 'KWT';
+        KG1Tok: Label 'KG1', Locked = true, MaxLength = 10;
+        KG2Tok: Label 'KG2', Locked = true, MaxLength = 10;
+        KG3Tok: Label 'KG3', Locked = true, MaxLength = 10;
+        KG4Tok: Label 'KG4', Locked = true, MaxLength = 10;
+        KSTok: Label 'KS', Locked = true, MaxLength = 10;
+        KSTTok: Label 'KST', Locked = true, MaxLength = 10;
+        KWTok: Label 'KWT', Locked = true, MaxLength = 10;
 
         // ========================================
         // OTHER SIZE RUNS
         // ========================================
-        EgTok: Label 'Eg';
-        GÜTok: Label 'GÜ', Locked = true;
-        IGTok: Label 'IG', Locked = true;
-        NSTok: Label 'NS';
-        RgTok: Label 'Rg';
-        RvMidTok: Label 'RvMid';
+        EgTok: Label 'Eg', Locked = true, MaxLength = 10;
+        GÜTok: Label 'GÜ', Locked = true, MaxLength = 10;
+        IGTok: Label 'IG', Locked = true, MaxLength = 10;
+        NSTok: Label 'NS', Locked = true, MaxLength = 10;
+        RgTok: Label 'Rg', Locked = true, MaxLength = 10;
+        RvMidTok: Label 'RvMid', Locked = true, MaxLength = 10;
 
         // ========================================
         // SOCKS SIZE RUNS (S-Series)
         // ========================================
-        SodTok: Label 'Sod';
-        SoeTok: Label 'Soe';
-        SokTok: Label 'Sok';
-        SONTok: Label 'SON';
+        SodTok: Label 'Sod', Locked = true, MaxLength = 10;
+        SoeTok: Label 'Soe', Locked = true, MaxLength = 10;
+        SokTok: Label 'Sok', Locked = true, MaxLength = 10;
+        SONTok: Label 'SON', Locked = true, MaxLength = 10;
 
         // ========================================
         // SPORT & SPECIAL
         // ========================================
-        SportLbl: Label 'Sport';
-        TubeTok: Label 'Tube';
-        UNISTok: Label 'US';
-        ZipperLbl: Label 'Zipper';
+        SportLbl: Label 'Sport', MaxLength = 10;
+        TubeTok: Label 'Tube', Locked = true, MaxLength = 10;
+        UNISTok: Label 'US', Locked = true, MaxLength = 10;
+        ZipperLbl: Label 'Zipper', MaxLength = 10;
 
         // ========================================
         // CUP SIZES
         // ========================================
-        CupATok: Label 'CUP A', Locked = true;
-        CupBTok: Label 'CUP B', Locked = true;
-        CupCTok: Label 'CUP C', Locked = true;
-        CupDTok: Label 'CUP D', Locked = true;
-        CupETok: Label 'CUP E', Locked = true;
-        CupFTok: Label 'CUP F', Locked = true;
-        CupGTok: Label 'CUP G', Locked = true;
-        CupHTok: Label 'CUP H', Locked = true;
-        CupTok: Label 'CUP', Locked = true;
-        CupsizeLbl: Label 'Cupsize';
-        CupsizesLbl: Label 'Cupsizes';
+        CupATok: Label 'CUP A', Locked = true, MaxLength = 10;
+        CupBTok: Label 'CUP B', Locked = true, MaxLength = 10;
+        CupCTok: Label 'CUP C', Locked = true, MaxLength = 10;
+        CupDTok: Label 'CUP D', Locked = true, MaxLength = 10;
+        CupETok: Label 'CUP E', Locked = true, MaxLength = 10;
+        CupFTok: Label 'CUP F', Locked = true, MaxLength = 10;
+        CupGTok: Label 'CUP G', Locked = true, MaxLength = 10;
+        CupHTok: Label 'CUP H', Locked = true, MaxLength = 10;
+        CupTok: Label 'CUP', Locked = true, MaxLength = 10;
+        CupsizeLbl: Label 'Cupsize', MaxLength = 30;
+        CupsizesLbl: Label 'Cupsizes', MaxLength = 30;
 
         // ========================================
         // JEANS LENGTHS (L-Series)
         // ========================================
-        L28Tok: Label 'L28', Locked = true;
-        L29Tok: Label 'L29', Locked = true;
-        L30Tok: Label 'L30', Locked = true;
-        L31Tok: Label 'L31', Locked = true;
-        L32Tok: Label 'L32', Locked = true;
-        L34Tok: Label 'L34', Locked = true;
-        L36Tok: Label 'L36', Locked = true;
-        L38Tok: Label 'L38', Locked = true;
-        L40Tok: Label 'L40', Locked = true;
-        L42Tok: Label 'L42', Locked = true;
-        LengthsLbl: Label 'Lengths';
+        L28Tok: Label 'L28', Locked = true, MaxLength = 10;
+        L29Tok: Label 'L29', Locked = true, MaxLength = 10;
+        L30Tok: Label 'L30', Locked = true, MaxLength = 10;
+        L31Tok: Label 'L31', Locked = true, MaxLength = 10;
+        L32Tok: Label 'L32', Locked = true, MaxLength = 10;
+        L34Tok: Label 'L34', Locked = true, MaxLength = 10;
+        L36Tok: Label 'L36', Locked = true, MaxLength = 10;
+        L38Tok: Label 'L38', Locked = true, MaxLength = 10;
+        L40Tok: Label 'L40', Locked = true, MaxLength = 10;
+        L42Tok: Label 'L42', Locked = true, MaxLength = 10;
+        LengthsLbl: Label 'Lengths', MaxLength = 10;
 
     procedure GetZipperLbl(): Code[10]
     begin

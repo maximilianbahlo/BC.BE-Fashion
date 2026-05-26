@@ -1,7 +1,7 @@
 namespace BeTerna.Fashion.Demo.Inventory;
 
-using Microsoft.Projects.Resources.Resource;
 using BeTerna.Fashion.Demo.Tool;
+using Microsoft.Projects.Resources.Resource;
 codeunit 5240924 "Create Ressources"
 {
     Access = Internal;

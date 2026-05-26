@@ -9,185 +9,185 @@ codeunit 5240965 "Customer Labels"
         // ========================================
         // CUSTOMER DISCOUNT GROUP CODES
         // ========================================
-        CustomerDiscGroupGROSSKUNDETok: Label 'GROSSKUNDE', Locked = true;
+        CustomerDiscGroupGROSSKUNDETok: Label 'GROSSKUNDE', Locked = true, MaxLength = 20;
 
         // ========================================
         // CUSTOMER GROUP CODES
         // ========================================
-        CustomerGroup01Tok: Label '01', Locked = true;
-        CustomerGroup02Tok: Label '02', Locked = true;
-        CustomerGroup03Tok: Label '03', Locked = true;
-        CustomerGroup004Tok: Label '004', Locked = true;
-        CustomerGroup05Tok: Label '05', Locked = true;
-        CustomerGroup06Tok: Label '06', Locked = true;
-        CustomerGroup07Tok: Label '07', Locked = true;
-        CustomerGroup08Tok: Label '08', Locked = true;
+        CustomerGroup01Tok: Label '01', Locked = true, MaxLength = 10;
+        CustomerGroup02Tok: Label '02', Locked = true, MaxLength = 10;
+        CustomerGroup03Tok: Label '03', Locked = true, MaxLength = 10;
+        CustomerGroup004Tok: Label '004', Locked = true, MaxLength = 10;
+        CustomerGroup05Tok: Label '05', Locked = true, MaxLength = 10;
+        CustomerGroup06Tok: Label '06', Locked = true, MaxLength = 10;
+        CustomerGroup07Tok: Label '07', Locked = true, MaxLength = 10;
+        CustomerGroup08Tok: Label '08', Locked = true, MaxLength = 10;
 
         // ========================================
         // CUSTOMER GROUP DESCRIPTIONS
         // ========================================
-        BoutiquesLbl: Label 'Boutiques';
-        BuyerRemainingGoodsLbl: Label 'Buyer remaining goods';
-        FranchiseStoresLbl: Label 'Franchise Stores';
-        MarketplaceLbl: Label 'Marketplace';
-        MultilabelLbl: Label 'Multilabel';
-        OutletLbl: Label 'Outlet';
-        ShopInShopSystemLbl: Label 'Shop in Shop System';
-        SportsMajorCustomersLbl: Label 'Sports major customers';
+        BoutiquesLbl: Label 'Boutiques', MaxLength = 50;
+        BuyerRemainingGoodsLbl: Label 'Buyer remaining goods', MaxLength = 50;
+        FranchiseStoresLbl: Label 'Franchise Stores', MaxLength = 50;
+        MarketplaceLbl: Label 'Marketplace', MaxLength = 50;
+        MultilabelLbl: Label 'Multilabel', MaxLength = 50;
+        OutletLbl: Label 'Outlet', MaxLength = 50;
+        ShopInShopSystemLbl: Label 'Shop in Shop System', MaxLength = 50;
+        SportsMajorCustomersLbl: Label 'Sports major customers', MaxLength = 50;
 
     // ========================================
     // CUSTOMER NUMBERS
     // ========================================
     var
-        CustomerNum10001Tok: Label '10001', Locked = true;
-        CustomerNum10200Tok: Label '10200', Locked = true;
-        CustomerNum10300Tok: Label '10300', Locked = true;
-        CustomerNum10400Tok: Label '10400', Locked = true;
-        CustomerNum11000Tok: Label '11000', Locked = true;
-        CustomerNum11402Tok: Label '11402', Locked = true;
-        CustomerNum11405Tok: Label '11405', Locked = true;
-        CustomerNum11412Tok: Label '11412', Locked = true;
-        CustomerNum11438Tok: Label '11438', Locked = true;
-        CustomerNum11440Tok: Label '11440', Locked = true;
-        CustomerNum11465Tok: Label '11465', Locked = true;
-        CustomerNum11467Tok: Label '11467', Locked = true;
-        CustomerNum11469Tok: Label '11469', Locked = true;
-        CustomerNum11477Tok: Label '11477', Locked = true;
-        CustomerNum11484Tok: Label '11484', Locked = true;
-        CustomerNum11492Tok: Label '11492', Locked = true;
-        CustomerNum11498Tok: Label '11498', Locked = true;
-        CustomerNum11501Tok: Label '11501', Locked = true;
-        CustomerNum11525Tok: Label '11525', Locked = true;
-        CustomerNum11531Tok: Label '11531', Locked = true;
-        CustomerNum11538Tok: Label '11538', Locked = true;
-        CustomerNum11561Tok: Label '11561', Locked = true;
-        CustomerNum11566Tok: Label '11566', Locked = true;
-        CustomerNum11626Tok: Label '11626', Locked = true;
-        CustomerNum11629Tok: Label '11629', Locked = true;
-        CustomerNum11630Tok: Label '11630', Locked = true;
-        CustomerNum11633Tok: Label '11633', Locked = true;
-        CustomerNum11634Tok: Label '11634', Locked = true;
-        CustomerNum11635Tok: Label '11635', Locked = true;
-        CustomerNum11662Tok: Label '11662', Locked = true;
-        CustomerNum11700Tok: Label '11700', Locked = true;
-        CustomerNum11705Tok: Label '11705', Locked = true;
-        CustomerNum11707Tok: Label '11707', Locked = true;
-        CustomerNum11708Tok: Label '11708', Locked = true;
-        CustomerNum11712Tok: Label '11712', Locked = true;
-        CustomerNum11718Tok: Label '11718', Locked = true;
-        CustomerNum11719Tok: Label '11719', Locked = true;
-        CustomerNum11720Tok: Label '11720', Locked = true;
-        CustomerNum11721Tok: Label '11721', Locked = true;
-        CustomerNum11729Tok: Label '11729', Locked = true;
-        CustomerNum11735Tok: Label '11735', Locked = true;
-        CustomerNum11737Tok: Label '11737', Locked = true;
-        CustomerNum12000Tok: Label '12000', Locked = true;
-        CustomerNum12523Tok: Label '12523', Locked = true;
-        CustomerNum14455Tok: Label '14455', Locked = true;
-        CustomerNum14471Tok: Label '14471', Locked = true;
-        CustomerNum14478Tok: Label '14478', Locked = true;
-        CustomerNum14528Tok: Label '14528', Locked = true;
-        CustomerNum14571Tok: Label '14571', Locked = true;
-        CustomerNum16429Tok: Label '16429', Locked = true;
-        CustomerNum16820Tok: Label '16820', Locked = true;
-        CustomerNum16824Tok: Label '16824', Locked = true;
-        CustomerNum16825Tok: Label '16825', Locked = true;
-        CustomerNum20001Tok: Label '20001', Locked = true;
-        CustomerNum52700Tok: Label '52700', Locked = true;
-        CustomerNum52701Tok: Label '52701', Locked = true;
-        CustomerNum52702Tok: Label '52702', Locked = true;
-        CustomerNum52703Tok: Label '52703', Locked = true;
-        CustomerNum53604Tok: Label '53604', Locked = true;
-        CustomerNum53606Tok: Label '53606', Locked = true;
-        CustomerNum53607Tok: Label '53607', Locked = true;
-        CustomerNum53608Tok: Label '53608', Locked = true;
-        CustomerNum53609Tok: Label '53609', Locked = true;
-        CustomerNum53611Tok: Label '53611', Locked = true;
-        CustomerNum53612Tok: Label '53612', Locked = true;
-        CustomerNum53613Tok: Label '53613', Locked = true;
-        CustomerNum53614Tok: Label '53614', Locked = true;
-        CustomerNum53615Tok: Label '53615', Locked = true;
-        CustomerNum53617Tok: Label '53617', Locked = true;
-        CustomerNum53626Tok: Label '53626', Locked = true;
-        CustomerNum53627Tok: Label '53627', Locked = true;
-        CustomerNum53631Tok: Label '53631', Locked = true;
-        CustomerNum53635Tok: Label '53635', Locked = true;
-        CustomerNum53636Tok: Label '53636', Locked = true;
-        CustomerNum53637Tok: Label '53637', Locked = true;
-        CustomerNum53639Tok: Label '53639', Locked = true;
-        CustomerNum53641Tok: Label '53641', Locked = true;
-        CustomerNum53643Tok: Label '53643', Locked = true;
-        CustomerNum53645Tok: Label '53645', Locked = true;
-        CustomerNum53646Tok: Label '53646', Locked = true;
-        CustomerNum53650Tok: Label '53650', Locked = true;
-        CustomerNum53658Tok: Label '53658', Locked = true;
-        CustomerNum53660Tok: Label '53660', Locked = true;
-        CustomerNum53661Tok: Label '53661', Locked = true;
-        CustomerNum53662Tok: Label '53662', Locked = true;
-        CustomerNum54781Tok: Label '54781', Locked = true;
-        CustomerNum54782Tok: Label '54782', Locked = true;
-        CustomerNum90000Tok: Label '90000', Locked = true;
-        CustomerNum90001Tok: Label '90001', Locked = true;
-        CustomerNum90002Tok: Label '90002', Locked = true;
-        CustomerNum90003Tok: Label '90003', Locked = true;
-        CustomerNum90004Tok: Label '90004', Locked = true;
-        CustomerNum90005Tok: Label '90005', Locked = true;
-        CustomerNum90006Tok: Label '90006', Locked = true;
-        CustomerNum94000Tok: Label '94000', Locked = true;
-        CustomerNum94001Tok: Label '94001', Locked = true;
-        CustomerNumD00070Tok: Label 'D00070', Locked = true;
-        CustomerNumD00120Tok: Label 'D00120', Locked = true;
-        CustomerNumD00130Tok: Label 'D00130', Locked = true;
-        CustomerNumD00140Tok: Label 'D00140', Locked = true;
-        CustomerNumD00160Tok: Label 'D00160', Locked = true;
-        CustomerNumD00180Tok: Label 'D00180', Locked = true;
-        CustomerNumD00190Tok: Label 'D00190', Locked = true;
-        CustomerNumD00200Tok: Label 'D00200', Locked = true;
-        CustomerNumD00220Tok: Label 'D00220', Locked = true;
-        CustomerNumD00230Tok: Label 'D00230', Locked = true;
-        CustomerNumD00310Tok: Label 'D00310', Locked = true;
-        CustomerNumDEBITok: Label 'DEBI', Locked = true;
-        CustomerNumIC1020Tok: Label 'IC1020', Locked = true;
-        CustomerNumIC1030Tok: Label 'IC1030', Locked = true;
+        CustomerNum10001Tok: Label '10001', Locked = true, MaxLength = 20;
+        CustomerNum10200Tok: Label '10200', Locked = true, MaxLength = 20;
+        CustomerNum10300Tok: Label '10300', Locked = true, MaxLength = 20;
+        CustomerNum10400Tok: Label '10400', Locked = true, MaxLength = 20;
+        CustomerNum11000Tok: Label '11000', Locked = true, MaxLength = 20;
+        CustomerNum11402Tok: Label '11402', Locked = true, MaxLength = 20;
+        CustomerNum11405Tok: Label '11405', Locked = true, MaxLength = 20;
+        CustomerNum11412Tok: Label '11412', Locked = true, MaxLength = 20;
+        CustomerNum11438Tok: Label '11438', Locked = true, MaxLength = 20;
+        CustomerNum11440Tok: Label '11440', Locked = true, MaxLength = 20;
+        CustomerNum11465Tok: Label '11465', Locked = true, MaxLength = 20;
+        CustomerNum11467Tok: Label '11467', Locked = true, MaxLength = 20;
+        CustomerNum11469Tok: Label '11469', Locked = true, MaxLength = 20;
+        CustomerNum11477Tok: Label '11477', Locked = true, MaxLength = 20;
+        CustomerNum11484Tok: Label '11484', Locked = true, MaxLength = 20;
+        CustomerNum11492Tok: Label '11492', Locked = true, MaxLength = 20;
+        CustomerNum11498Tok: Label '11498', Locked = true, MaxLength = 20;
+        CustomerNum11501Tok: Label '11501', Locked = true, MaxLength = 20;
+        CustomerNum11525Tok: Label '11525', Locked = true, MaxLength = 20;
+        CustomerNum11531Tok: Label '11531', Locked = true, MaxLength = 20;
+        CustomerNum11538Tok: Label '11538', Locked = true, MaxLength = 20;
+        CustomerNum11561Tok: Label '11561', Locked = true, MaxLength = 20;
+        CustomerNum11566Tok: Label '11566', Locked = true, MaxLength = 20;
+        CustomerNum11626Tok: Label '11626', Locked = true, MaxLength = 20;
+        CustomerNum11629Tok: Label '11629', Locked = true, MaxLength = 20;
+        CustomerNum11630Tok: Label '11630', Locked = true, MaxLength = 20;
+        CustomerNum11633Tok: Label '11633', Locked = true, MaxLength = 20;
+        CustomerNum11634Tok: Label '11634', Locked = true, MaxLength = 20;
+        CustomerNum11635Tok: Label '11635', Locked = true, MaxLength = 20;
+        CustomerNum11662Tok: Label '11662', Locked = true, MaxLength = 20;
+        CustomerNum11700Tok: Label '11700', Locked = true, MaxLength = 20;
+        CustomerNum11705Tok: Label '11705', Locked = true, MaxLength = 20;
+        CustomerNum11707Tok: Label '11707', Locked = true, MaxLength = 20;
+        CustomerNum11708Tok: Label '11708', Locked = true, MaxLength = 20;
+        CustomerNum11712Tok: Label '11712', Locked = true, MaxLength = 20;
+        CustomerNum11718Tok: Label '11718', Locked = true, MaxLength = 20;
+        CustomerNum11719Tok: Label '11719', Locked = true, MaxLength = 20;
+        CustomerNum11720Tok: Label '11720', Locked = true, MaxLength = 20;
+        CustomerNum11721Tok: Label '11721', Locked = true, MaxLength = 20;
+        CustomerNum11729Tok: Label '11729', Locked = true, MaxLength = 20;
+        CustomerNum11735Tok: Label '11735', Locked = true, MaxLength = 20;
+        CustomerNum11737Tok: Label '11737', Locked = true, MaxLength = 20;
+        CustomerNum12000Tok: Label '12000', Locked = true, MaxLength = 20;
+        CustomerNum12523Tok: Label '12523', Locked = true, MaxLength = 20;
+        CustomerNum14455Tok: Label '14455', Locked = true, MaxLength = 20;
+        CustomerNum14471Tok: Label '14471', Locked = true, MaxLength = 20;
+        CustomerNum14478Tok: Label '14478', Locked = true, MaxLength = 20;
+        CustomerNum14528Tok: Label '14528', Locked = true, MaxLength = 20;
+        CustomerNum14571Tok: Label '14571', Locked = true, MaxLength = 20;
+        CustomerNum16429Tok: Label '16429', Locked = true, MaxLength = 20;
+        CustomerNum16820Tok: Label '16820', Locked = true, MaxLength = 20;
+        CustomerNum16824Tok: Label '16824', Locked = true, MaxLength = 20;
+        CustomerNum16825Tok: Label '16825', Locked = true, MaxLength = 20;
+        CustomerNum20001Tok: Label '20001', Locked = true, MaxLength = 20;
+        CustomerNum52700Tok: Label '52700', Locked = true, MaxLength = 20;
+        CustomerNum52701Tok: Label '52701', Locked = true, MaxLength = 20;
+        CustomerNum52702Tok: Label '52702', Locked = true, MaxLength = 20;
+        CustomerNum52703Tok: Label '52703', Locked = true, MaxLength = 20;
+        CustomerNum53604Tok: Label '53604', Locked = true, MaxLength = 20;
+        CustomerNum53606Tok: Label '53606', Locked = true, MaxLength = 20;
+        CustomerNum53607Tok: Label '53607', Locked = true, MaxLength = 20;
+        CustomerNum53608Tok: Label '53608', Locked = true, MaxLength = 20;
+        CustomerNum53609Tok: Label '53609', Locked = true, MaxLength = 20;
+        CustomerNum53611Tok: Label '53611', Locked = true, MaxLength = 20;
+        CustomerNum53612Tok: Label '53612', Locked = true, MaxLength = 20;
+        CustomerNum53613Tok: Label '53613', Locked = true, MaxLength = 20;
+        CustomerNum53614Tok: Label '53614', Locked = true, MaxLength = 20;
+        CustomerNum53615Tok: Label '53615', Locked = true, MaxLength = 20;
+        CustomerNum53617Tok: Label '53617', Locked = true, MaxLength = 20;
+        CustomerNum53626Tok: Label '53626', Locked = true, MaxLength = 20;
+        CustomerNum53627Tok: Label '53627', Locked = true, MaxLength = 20;
+        CustomerNum53631Tok: Label '53631', Locked = true, MaxLength = 20;
+        CustomerNum53635Tok: Label '53635', Locked = true, MaxLength = 20;
+        CustomerNum53636Tok: Label '53636', Locked = true, MaxLength = 20;
+        CustomerNum53637Tok: Label '53637', Locked = true, MaxLength = 20;
+        CustomerNum53639Tok: Label '53639', Locked = true, MaxLength = 20;
+        CustomerNum53641Tok: Label '53641', Locked = true, MaxLength = 20;
+        CustomerNum53643Tok: Label '53643', Locked = true, MaxLength = 20;
+        CustomerNum53645Tok: Label '53645', Locked = true, MaxLength = 20;
+        CustomerNum53646Tok: Label '53646', Locked = true, MaxLength = 20;
+        CustomerNum53650Tok: Label '53650', Locked = true, MaxLength = 20;
+        CustomerNum53658Tok: Label '53658', Locked = true, MaxLength = 20;
+        CustomerNum53660Tok: Label '53660', Locked = true, MaxLength = 20;
+        CustomerNum53661Tok: Label '53661', Locked = true, MaxLength = 20;
+        CustomerNum53662Tok: Label '53662', Locked = true, MaxLength = 20;
+        CustomerNum54781Tok: Label '54781', Locked = true, MaxLength = 20;
+        CustomerNum54782Tok: Label '54782', Locked = true, MaxLength = 20;
+        CustomerNum90000Tok: Label '90000', Locked = true, MaxLength = 20;
+        CustomerNum90001Tok: Label '90001', Locked = true, MaxLength = 20;
+        CustomerNum90002Tok: Label '90002', Locked = true, MaxLength = 20;
+        CustomerNum90003Tok: Label '90003', Locked = true, MaxLength = 20;
+        CustomerNum90004Tok: Label '90004', Locked = true, MaxLength = 20;
+        CustomerNum90005Tok: Label '90005', Locked = true, MaxLength = 20;
+        CustomerNum90006Tok: Label '90006', Locked = true, MaxLength = 20;
+        CustomerNum94000Tok: Label '94000', Locked = true, MaxLength = 20;
+        CustomerNum94001Tok: Label '94001', Locked = true, MaxLength = 20;
+        CustomerNumD00070Tok: Label 'D00070', Locked = true, MaxLength = 20;
+        CustomerNumD00120Tok: Label 'D00120', Locked = true, MaxLength = 20;
+        CustomerNumD00130Tok: Label 'D00130', Locked = true, MaxLength = 20;
+        CustomerNumD00140Tok: Label 'D00140', Locked = true, MaxLength = 20;
+        CustomerNumD00160Tok: Label 'D00160', Locked = true, MaxLength = 20;
+        CustomerNumD00180Tok: Label 'D00180', Locked = true, MaxLength = 20;
+        CustomerNumD00190Tok: Label 'D00190', Locked = true, MaxLength = 20;
+        CustomerNumD00200Tok: Label 'D00200', Locked = true, MaxLength = 20;
+        CustomerNumD00220Tok: Label 'D00220', Locked = true, MaxLength = 20;
+        CustomerNumD00230Tok: Label 'D00230', Locked = true, MaxLength = 20;
+        CustomerNumD00310Tok: Label 'D00310', Locked = true, MaxLength = 20;
+        CustomerNumDEBITok: Label 'DEBI', Locked = true, MaxLength = 20;
+        CustomerNumIC1020Tok: Label 'IC1020', Locked = true, MaxLength = 20;
+        CustomerNumIC1030Tok: Label 'IC1030', Locked = true, MaxLength = 20;
 
         // ========================================
         // GLN CODES
         // ========================================
 #pragma warning disable AA0240
-        GLNNum9012345000004Tok: Label '9012345000004', Locked = true;
+        GLNNum9012345000004Tok: Label '9012345000004', Locked = true, MaxLength = 13;
 #pragma warning restore AA0240
 
         // ========================================
         // LANGUAGE CODES
         // ========================================
-        LanguageCodeDANTok: Label 'DAN', Locked = true;
-        LanguageCodeDEUTok: Label 'DEU', Locked = true;
+        LanguageCodeDANTok: Label 'DAN', Locked = true, MaxLength = 10;
+        LanguageCodeDEUTok: Label 'DEU', Locked = true, MaxLength = 10;
 
         // ========================================
         // PAYMENT TERMS CODES
         // ========================================
-        PaymentTerms1M8TTok: Label '1M(8T)', Locked = true;
-        PaymentTerms14TageTok: Label '14 TAGE', Locked = true;
-        PaymentTerms21TageTok: Label '21 TAGE', Locked = true;
-        PaymentTerms7TageTok: Label '7 TAGE', Locked = true;
+        PaymentTerms1M8TTok: Label '1M(8T)', Locked = true, MaxLength = 10;
+        PaymentTerms14TageTok: Label '14 TAGE', Locked = true, MaxLength = 10;
+        PaymentTerms21TageTok: Label '21 TAGE', Locked = true, MaxLength = 10;
+        PaymentTerms7TageTok: Label '7 TAGE', Locked = true, MaxLength = 10;
 
         // ========================================
         // VAT REGISTRATION NUMBERS
         // ========================================
-        VATDE121287019Tok: Label 'DE121287019', Locked = true;
-        VATDE121287018Tok: Label 'DE121287018', Locked = true;
-        VATDE123456780Tok: Label 'DE123456780', Locked = true;
-        VATDE123456789Tok: Label 'DE123456789', Locked = true;
-        VATDE254687456Tok: Label 'DE254687456', Locked = true;
-        VATDE456798321Tok: Label 'DE456798321', Locked = true;
-        VATDE547562258Tok: Label 'DE547562258', Locked = true;
-        VATDE654367135Tok: Label 'DE654367135', Locked = true;
-        VATDE744512345Tok: Label 'DE744512345', Locked = true;
-        VATDE811167998Tok: Label 'DE811167998', Locked = true;
-        VATDE852147963Tok: Label 'DE852147963', Locked = true;
-        VATDE951753846Tok: Label 'DE951753846', Locked = true;
-        VATDE974563215Tok: Label 'DE974563215', Locked = true;
-        VATDE121287020Tok: Label 'DE121287020', Locked = true;
+        VATDE121287019Tok: Label 'DE121287019', Locked = true, MaxLength = 20;
+        VATDE121287018Tok: Label 'DE121287018', Locked = true, MaxLength = 20;
+        VATDE123456780Tok: Label 'DE123456780', Locked = true, MaxLength = 20;
+        VATDE123456789Tok: Label 'DE123456789', Locked = true, MaxLength = 20;
+        VATDE254687456Tok: Label 'DE254687456', Locked = true, MaxLength = 20;
+        VATDE456798321Tok: Label 'DE456798321', Locked = true, MaxLength = 20;
+        VATDE547562258Tok: Label 'DE547562258', Locked = true, MaxLength = 20;
+        VATDE654367135Tok: Label 'DE654367135', Locked = true, MaxLength = 20;
+        VATDE744512345Tok: Label 'DE744512345', Locked = true, MaxLength = 20;
+        VATDE811167998Tok: Label 'DE811167998', Locked = true, MaxLength = 20;
+        VATDE852147963Tok: Label 'DE852147963', Locked = true, MaxLength = 20;
+        VATDE951753846Tok: Label 'DE951753846', Locked = true, MaxLength = 20;
+        VATDE974563215Tok: Label 'DE974563215', Locked = true, MaxLength = 20;
+        VATDE121287020Tok: Label 'DE121287020', Locked = true, MaxLength = 20;
 
     // ========================================
     // CUSTOMER DISCOUNT GROUP CODES

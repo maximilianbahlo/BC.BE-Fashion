@@ -1,4 +1,5 @@
 namespace BeTerna.Fashion.Demo.Sales;
+
 using BeTerna.Fashion.Demo.Tool;
 
 codeunit 5240948 "Create Commission"
@@ -142,7 +143,10 @@ codeunit 5240948 "Create Commission"
         CreateCommissionLine(BETFNCommissionLineGlobal, CreateCommissionGross(), 2000, 0, 3);
     end;
 
+    // TODO: Replace Option with Enum once "BET FN Commission".Type is migrated to Enum in the main app (LC0088)
+#pragma warning disable LC0088
     local procedure CreateCommission(var BETFNCommission: Record "BET FN Commission"; CommissionCode: Code[20]; Description: Text[50]; CommissionType: Option)
+#pragma warning restore LC0088
     begin
         if not BETFNCommission.Get(CommissionCode) then begin
             BETFNCommission.Init();
@@ -163,7 +167,7 @@ codeunit 5240948 "Create Commission"
             BETFNCommissionLine.Validate("Minimum Amount (Document)", MinAmount);
             BETFNCommissionLine.Validate("Maximum Line Discount %", MaxAmount);
             BETFNCommissionLine.Validate("Commission %", CommissionPctg);
-            BETFNCommissionLine.Insert();
+            BETFNCommissionLine.Insert(false);
         end
     end;
 

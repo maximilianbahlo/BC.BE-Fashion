@@ -1,8 +1,8 @@
 namespace BeTerna.Fashion.Demo.Inventory;
 
+using BeTerna.Fashion.Demo.Tool;
 using Microsoft.Foundation.Address;
 using Microsoft.Inventory.Item;
-using BeTerna.Fashion.Demo.Tool;
 codeunit 5240971 "Create Size"
 {
     Access = Internal;

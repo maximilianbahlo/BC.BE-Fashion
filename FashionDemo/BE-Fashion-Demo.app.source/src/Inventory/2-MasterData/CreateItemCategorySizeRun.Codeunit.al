@@ -1,7 +1,7 @@
 namespace BeTerna.Fashion.Demo.Inventory;
 
-using Microsoft.Inventory.Item;
 using BeTerna.Fashion.Demo.Tool;
+using Microsoft.Inventory.Item;
 codeunit 5594417 "Create Item Category Size Run"
 {
     Access = Internal;
@@ -342,6 +342,6 @@ codeunit 5594417 "Create Item Category Size Run"
         BETFNItemCategorySizeRun.Init();
         BETFNItemCategorySizeRun.Validate("Item Category Code", ItemCatCode);
         BETFNItemCategorySizeRun.Validate("Size Run", SizeRun);
-        BETFNItemCategorySizeRun.Insert();
+        BETFNItemCategorySizeRun.Insert(false);
     end;
 }

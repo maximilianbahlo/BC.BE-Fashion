@@ -18,9 +18,10 @@ codeunit 5240934 "Update FN Setup 4 Pricing"
 
     procedure UpdateFNSetup()
     begin
-        BETFNFashionSetupGlobal.Get();
+        if not BETFNFashionSetupGlobal.Get() then
+            exit;
         BETFNFashionSetupGlobal.Validate("Retail Price Group", CreateCustomerPriceGroup.CreateRetailDE());
         BETFNFashionSetupGlobal.Validate("Whole Sale Price List", PriceLabels.GetPriceListLbl());
-        BETFNFashionSetupGlobal.Modify();
+        BETFNFashionSetupGlobal.Modify(false);
     end;
 }

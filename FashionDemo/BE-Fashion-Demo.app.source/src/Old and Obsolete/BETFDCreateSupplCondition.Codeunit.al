@@ -1,5 +1,6 @@
 #pragma warning disable LC0015 // Obsolete codeunit
 #pragma warning disable LC0011
+#pragma warning disable AA0247
 codeunit 5594430 "BET FD Create Suppl. Condition"
 {
     ObsoleteState = Pending;
@@ -63,10 +64,10 @@ codeunit 5594430 "BET FD Create Suppl. Condition"
         BETFNSupplierCondition: Record "BET FN Supplier Condition";
     begin
         Clear(BETFNSupplierCondition);
-        CreateSupplierCondition(BETFNSupplierCondition, 0, '70009', '1', 'Test', '', '10/1', 1, 2.0, 2.0, 0.0, 0.0, 0.0, 0, Today, 3.96, false);
+        CreateSupplierCondition(BETFNSupplierCondition, 0, '70009', '1', 'Test', '', '10/1', 1, 2.0, 2.0, 0.0, 0.0, 0.0, 0, Today(), 3.96, false);
         Clear(BETFNSupplierCondition);
-        CreateSupplierCondition(BETFNSupplierCondition, 0, '70033', '001', 'Standard condition', '', '19/01', 1, 5.0, 2.0, 0.0, 0.0, 0.0, 0, Today, 6.9, true);
+        CreateSupplierCondition(BETFNSupplierCondition, 0, '70033', '001', 'Standard condition', '', '19/01', 1, 5.0, 2.0, 0.0, 0.0, 0.0, 0, Today(), 6.9, true);
         Clear(BETFNSupplierCondition);
-        CreateSupplierCondition(BETFNSupplierCondition, 1, '10200', '01', 'Discounts for 16/02', '', '16/02', 1, 2.0, 3.5, 0.0, 0.0, 0.0, 0, Today, 5.43, true);
+        CreateSupplierCondition(BETFNSupplierCondition, 1, '10200', '01', 'Discounts for 16/02', '', '16/02', 1, 2.0, 3.5, 0.0, 0.0, 0.0, 0, Today(), 5.43, true);
     end;
 }

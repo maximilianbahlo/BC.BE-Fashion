@@ -6,16 +6,16 @@ codeunit 5240908 "Core Labels"
 
     var
         //Sakes PersonPurchaser
-        KCTok: Label 'KC';
-        JRTok: Label 'JR';
-        LMTok: Label 'LM';
-        LGTok: Label 'LG';
-        SSTok: Label 'SS';
-        MaximilianBahloLbl: Label 'Maximilian Bahlo';
-        JoachimRichterLbl: Label 'Joachim Richter';
-        LindaMartinLbl: Label 'Linda Martin';
-        LisaGonzalezLbl: Label 'Lisa Gonzalez';
-        SamuelSmithLbl: Label 'Samuel Smith';
+        KCTok: Label 'KC', Locked = true, MaxLength = 20;
+        JRTok: Label 'JR', Locked = true, MaxLength = 20;
+        LMTok: Label 'LM', Locked = true, MaxLength = 20;
+        LGTok: Label 'LG', Locked = true, MaxLength = 20;
+        SSTok: Label 'SS', Locked = true, MaxLength = 20;
+        MaximilianBahloLbl: Label 'Maximilian Bahlo', MaxLength = 50;
+        JoachimRichterLbl: Label 'Joachim Richter', MaxLength = 50;
+        LindaMartinLbl: Label 'Linda Martin', MaxLength = 50;
+        LisaGonzalezLbl: Label 'Lisa Gonzalez', MaxLength = 50;
+        SamuelSmithLbl: Label 'Samuel Smith', MaxLength = 50;
 
     //Sales PersonPurchaser Getters
     procedure GetKCTok(): Code[20]

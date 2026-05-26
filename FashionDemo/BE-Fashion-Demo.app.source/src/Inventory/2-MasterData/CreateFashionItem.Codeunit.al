@@ -1,9 +1,9 @@
 namespace BeTerna.Fashion.Demo.Inventory;
 
-using Microsoft.Inventory.Item;
-using Microsoft.Inventory.Tracking;
 using BeTerna.Fashion.Demo.Core;
 using BeTerna.Fashion.Demo.Tool;
+using Microsoft.Inventory.Item;
+using Microsoft.Inventory.Tracking;
 codeunit 5594416 "Create Fashion Item"
 {
     Access = Internal;
