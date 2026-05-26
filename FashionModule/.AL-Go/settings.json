@@ -17,12 +17,15 @@
   "appFolders": [
     "BE-terna-Fashion-Number-Series-Management"
   ],
-  "testFolders": [],
+  "testFolders": [
+    "BE-terna-Fashion-Number-Series-Management.Test"
+  ],
   "appSourceCopMandatoryAffixes": [
     "BET FN",
     "BETFN"
   ],
   "failOn": "Error",
   "repoVersion": "28.1",
-  "artifact": "//*//latest"
+  "artifact": "//*//latest",
+  "bcptTestFolders": []
 }
