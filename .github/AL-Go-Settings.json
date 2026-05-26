@@ -13,7 +13,8 @@
   ],
   "projects": [
     "FashionSource",
-    "FashionDemo"
+    "FashionDemo",
+    "FashionModule"
   ],
   "deployToFashion-Dev": {
     "EnvironmentName": "Fashion-Dev",

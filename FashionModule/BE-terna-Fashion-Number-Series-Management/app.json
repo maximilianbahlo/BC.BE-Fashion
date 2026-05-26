@@ -1,0 +1,31 @@
+{
+  "id": "ece3ad25-7278-4bae-a8eb-64ff12abc06a",
+  "name": "BE-terna-Fashion-Number-Series-Management",
+  "publisher": "BE-terna",
+  "version": "1.0.0.0",
+  "brief": "BE-terna Fashion Number Series Management",
+  "description": "BE-terna Fashion Number Series Management verbindet umfassendes Branchen-Know-how mit modernsten Microsoft-Technologien zu einer Business-Lösung, die bis ins Detail überzeugt: voll integriert in Microsoft Dynamics 365 BC steuern Sie Ihr Unternehmen damit sicher durch jede Saison.",
+  "privacyStatement": "https://www.be-terna.com/legal",
+  "EULA": "https://www.be-terna.com/eula",
+  "help": "https://fashion.help.be-terna.com/",
+  "url": "https://www.be-terna.com/be-fashion/",
+  "logo": "images/logo.png",
+  "dependencies": [],
+  "screenshots": [],
+  "platform": "1.0.0.0",
+  "application": "22.0.0.0",
+  "idRanges": [
+    {
+      "from": 5594891,
+      "to": 5594900
+    }
+  ],
+  "features": [
+    "NoImplicitWith"
+  ],
+  "resourceExposurePolicy": {
+    "allowDebugging": true,
+    "allowDownloadingSource": false,
+    "includeSourceInSymbolFile": false
+  }
+}
