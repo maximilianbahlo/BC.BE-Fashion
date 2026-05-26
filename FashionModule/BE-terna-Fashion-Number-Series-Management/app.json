@@ -9,6 +9,7 @@
   "EULA": "https://www.be-terna.com/eula",
   "help": "https://fashion.help.be-terna.com/",
   "url": "https://www.be-terna.com/be-fashion/",
+  "contextSensitiveHelpUrl": "https://bc.help.be-terna.com/",
   "logo": "images/logo.png",
   "dependencies": [
     {

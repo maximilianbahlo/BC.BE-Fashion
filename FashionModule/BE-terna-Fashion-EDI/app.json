@@ -1,0 +1,57 @@
+{
+  "id": "a792c339-5211-42e7-9af2-30c75efa4b7b",
+  "name": "BE-terna Fashion EDI",
+  "publisher": "Be-terna",
+  "version": "28.0.0.0",
+  "brief": "BE-terna Fashion EDI",
+  "description": "This extension provides EDI (Electronic Data Interchange) functionality for the BE-terna Fashion solution, enabling seamless integration and automated data exchange with business partners.",
+  "privacyStatement": "https://www.be-terna.com/legal",
+  "EULA": "https://www.be-terna.com/eula",
+  "help": "https://fashion.help.be-terna.com/",
+  "url": "https://www.be-terna.com/be-fashion/",
+  "logo": ".resource/logo.png",
+  "applicationInsightsConnectionString": "InstrumentationKey=b1b8315b-9e53-4bd5-ad2b-01f938d8bf07;IngestionEndpoint=https://germanywestcentral-1.in.applicationinsights.azure.com/;LiveEndpoint=https://germanywestcentral.livediagnostics.monitor.azure.com/;ApplicationId=468e7be0-966a-4690-ac30-889cde12a6c5",
+  "contextSensitiveHelpUrl": "https://fashion.help.be-terna.com/",
+  "dependencies": [
+    {
+      "id": "9ca43dd6-c7c1-4045-b85f-a09da1c2ca4a",
+      "name": "BE-terna Fashion",
+      "publisher": "BE-terna",
+      "version": "28.0.0.0"
+    }
+  ],
+  "internalsVisibleTo": [
+    {
+      "id": "ee21a50f-4791-48ea-9463-9178069e5de6",
+      "name": "BE-terna-Fashion-EDI-Test",
+      "publisher": "Be-terna"
+    }
+  ],
+  "screenshots": [],
+  "platform": "28.0.0.0",
+  "application": "28.0.0.0",
+  "idRanges": [
+    {
+      "from": 5617300,
+      "to": 5617500
+    }
+  ],
+  "target": "Cloud",
+  "supportedLocales": [
+    "de-DE",
+    "de-AT",
+    "de-CH",
+    "en-US"
+  ],
+  "resourceExposurePolicy": {
+    "allowDebugging": true,
+    "allowDownloadingSource": false,
+    "includeSourceInSymbolFile": false
+  },
+  "runtime": "16.0",
+  "features": [
+    "TranslationFile",
+    "NoImplicitWith"
+  ],
+  "preprocessorSymbols": []
+}

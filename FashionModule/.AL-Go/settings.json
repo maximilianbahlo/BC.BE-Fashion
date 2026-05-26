@@ -15,10 +15,12 @@
     "../.alcops/ALCops.Common.dll"
   ],
   "appFolders": [
-    "BE-terna-Fashion-Number-Series-Management"
+    "BE-terna-Fashion-Number-Series-Management",
+    "BE-terna-Fashion-EDI"
   ],
   "testFolders": [
-    "BE-terna-Fashion-Number-Series-Management.Test"
+    "BE-terna-Fashion-Number-Series-Management.Test",
+    "BE-terna-EDI.Test"
   ],
   "appSourceCopMandatoryAffixes": [
     "BET FN",
