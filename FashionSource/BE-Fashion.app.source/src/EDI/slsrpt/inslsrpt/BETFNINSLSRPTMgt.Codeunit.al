@@ -1791,7 +1791,6 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         INSLSRPTHeader_LT: Record "BET FN IN SLSRPT Header";
         INSLSRPTLine_LT: Record "BET FN IN SLSRPT Line";
         INSLSRPTStatisticEntry_LT: Record "BET FN IN SLSRPT Statistic Ent";
-        SequenceNoMgt: Codeunit "Sequence No. Mgt.";
         NextEntryNo_L: Integer;
     begin
         if INSLSRPTHeader_PT."Has Error" or INSLSRPTHeader_PT."Document created" then
@@ -1801,7 +1800,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         INSLSRPTLine_LT.SetRange("Document No.", INSLSRPTHeader_PT."No.");
         if INSLSRPTLine_LT.FindSet(false) then begin
 
-            NextEntryNo_L := SequenceNoMgt.GetNextSeqNo(Database::"BET FN IN SLSRPT Statistic Ent");
+            NextEntryNo_L := 0; //ToDo SetEntryNo to zero. Sequence is set in InsertStatisticEntry. Needs refactoring in EDI 2.0
 
             Clear(INSLSRPTStatisticEntry_LT);
 
