@@ -469,10 +469,18 @@ codeunit 5407527 "BET FN Prepayment Fashion Mgt"
 
     local procedure CheckStatus(var SalesHeader: Record "Sales Header"; var Handled: Boolean)
     var
+        Location: Record Location;
         StatusIsOpenErr: Label 'Please release the Sales Order.';
     begin
         Handled := false;
-        //Freigabe muss immer durch MA erfolgen
+        if SalesHeader."Location Code" = '' then
+            exit;
+        if not Location.Get(SalesHeader."Location Code") then
+            exit;
+        if not Location."BET FN Prepay. per Whse. Shpt." then
+            exit;
+
+        // Freigabe muss bei aktivierter Einstellung "Prepayment per Warehouse Shipment" immer durch MA erfolgen
         if SalesHeader.Status = SalesHeader.Status::Open then
             Error(StatusIsOpenErr);
     end;
