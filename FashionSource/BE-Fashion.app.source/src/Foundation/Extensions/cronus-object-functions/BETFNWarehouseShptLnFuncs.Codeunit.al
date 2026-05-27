@@ -234,6 +234,7 @@ codeunit 5138701 "BET FN Warehouse Shpt Ln Funcs"
     procedure CreatePickDocFromWhseShpt_FN(var WarehouseShipmentLine: Record "Warehouse Shipment Line"; WarehouseShipmentHeader: Record "Warehouse Shipment Header"; HideValidationDialog: Boolean; var IsHandled: Boolean)
     var
         WhseShipmentCreatePick: Report "Whse.-Shipment - Create Pick";
+        IsHandledLoc: Boolean;
     begin
         // Call report with additional commit
 
@@ -243,11 +244,18 @@ codeunit 5138701 "BET FN Warehouse Shpt Ln Funcs"
         WarehouseShipmentHeader.TestField("BET FN Picking Type", WarehouseShipmentHeader."BET FN Picking Type"::"Single Order");
 
         IsHandled := true;
-        WhseShipmentCreatePick.Initialize('', Enum::"Whse. Activity Sorting Method"::"Bin Ranking", false, false, false);
+        IsHandledLoc := false;
+        OnCreatePickDocFromWhseShpt_OnBeforeInitialize(WhseShipmentCreatePick, WarehouseShipmentLine, WarehouseShipmentHeader, IsHandledLoc);
+        if not IsHandledLoc then
+            WhseShipmentCreatePick.Initialize('', Enum::"Whse. Activity Sorting Method"::"Bin Ranking", false, false, false);
         WhseShipmentCreatePick.SetWhseShipmentLine(WarehouseShipmentLine, WarehouseShipmentHeader);
         WhseShipmentCreatePick.SetHideValidationDialog(HideValidationDialog);
         WhseShipmentCreatePick.UseRequestPage(not HideValidationDialog);
-        Commit();  // Fashion
+
+        IsHandledLoc := false;
+        OnCreatePickDocFromWhseShpt_OnBeforeCommit(WarehouseShipmentLine, IsHandledLoc);
+        if not IsHandledLoc then
+            Commit();  // Fashion
         WhseShipmentCreatePick.RunModal();
         WhseShipmentCreatePick.GetResultMessage();
         Clear(WhseShipmentCreatePick);
@@ -363,6 +371,16 @@ codeunit 5138701 "BET FN Warehouse Shpt Ln Funcs"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterFillWhseShpmtLineFields(var WarehouseShipmentLine: Record "Warehouse Shipment Line"; SalesLine: Record "Sales Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreatePickDocFromWhseShpt_OnBeforeInitialize(var WhseShipmentCreatePick: Report Microsoft.Warehouse.Document."Whse.-Shipment - Create Pick"; var WarehouseShipmentLine: Record "Warehouse Shipment Line"; WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var IsHandledLoc: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreatePickDocFromWhseShpt_OnBeforeCommit(var WarehouseShipmentLine: Record "Warehouse Shipment Line"; var IsHandledLoc: Boolean)
     begin
     end;
 }
