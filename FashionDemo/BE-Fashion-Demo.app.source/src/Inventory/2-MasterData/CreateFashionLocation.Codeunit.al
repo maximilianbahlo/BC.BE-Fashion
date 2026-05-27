@@ -82,6 +82,9 @@ codeunit 5594425 "Create Fashion Location"
         AssignLocationMunichtoLocationGroupNOS();
         UpdateAssignLocations();
 
+        //Transfer Routes
+        Codeunit.Run(Codeunit::"Create Transfer Route");
+
         if DemoToolHelper.IsDataCreationTypeMinimal() then
             exit;
 

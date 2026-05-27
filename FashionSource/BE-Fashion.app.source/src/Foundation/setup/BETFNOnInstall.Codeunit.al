@@ -4,6 +4,7 @@
     Subtype = Install;
     Permissions = tabledata "BET FN BE Warehouse Setup" = ri,
         tabledata "BET FN Commission Setup" = ri,
+        tabledata "BET FN Control Line Co Setup" = ri,
         tabledata "BET FN EDI Error Codes Setup" = ri,
         tabledata "BET FN EDI Setup" = ri,
         tabledata "BET FN Fashion Setup" = rmi,
@@ -18,6 +19,8 @@
         tabledata "BET FN Print Container Setup" = ri,
         tabledata "BET FN Providing Setup" = ri,
         tabledata "BET FN Quality Check Setup" = ri,
+        tabledata "BET FN Scan Check Source Table" = ri,
+        tabledata "BET FN Store Mgt Cue" = r,
         tabledata "Purchases & Payables Setup" = ri,
         tabledata "Report Selections" = rid,
         tabledata "Sales & Receivables Setup" = ri;
@@ -25,6 +28,7 @@
     trigger OnInstallAppPerCompany()
     begin
         this.FirstInsertAllSetups(); // Add new setups here
+        this.InsertScanCheckSourceTables();
         this.InsertCueSetup();
         this.SetupReports();
         this.SetAutoTestMode();
@@ -142,6 +146,29 @@
         end;
     end;
 
+
+    local procedure InsertScanCheckSourceTables()
+    var
+        ScanCheckSourceTable: Record "BET FN Scan Check Source Table";
+    begin
+        if not ScanCheckSourceTable.Get(Database::"Warehouse Receipt Header") then begin
+            ScanCheckSourceTable.Init();
+            ScanCheckSourceTable.Validate("Source Table No.", Database::"Warehouse Receipt Header");
+            ScanCheckSourceTable."Scan Check Sum Item" := true;
+            ScanCheckSourceTable."Scan Check Sum Item Colour" := true;
+            ScanCheckSourceTable."Scan Check Sum Item Variant" := true;
+            ScanCheckSourceTable.Insert(true);
+        end;
+
+        if not ScanCheckSourceTable.Get(Database::"Transfer Header") then begin
+            ScanCheckSourceTable.Init();
+            ScanCheckSourceTable.Validate("Source Table No.", Database::"Transfer Header");
+            ScanCheckSourceTable."Scan Check Sum Item" := true;
+            ScanCheckSourceTable."Scan Check Sum Item Colour" := true;
+            ScanCheckSourceTable."Scan Check Sum Item Variant" := true;
+            ScanCheckSourceTable.Insert(true);
+        end;
+    end;
 
     local procedure InsertCueSetup()
     var

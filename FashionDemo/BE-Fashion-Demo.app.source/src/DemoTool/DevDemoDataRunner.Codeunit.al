@@ -1,6 +1,8 @@
 namespace BeTerna.Fashion.Demo.Tool;
 
-using BeTerna.Fashion.Demo.Sales;
+using BeTerna.Fashion.Demo.Inventory;
+using BeTerna.Fashion.Demo.MerchandiseMgt;
+using BeTerna.Fashion.Demo.Purchase;
 
 codeunit 5399162 "Dev Demo Data Runner"
 {
@@ -8,10 +10,9 @@ codeunit 5399162 "Dev Demo Data Runner"
 
     trigger OnRun()
     var
-        CreateBatchSetup: Codeunit "Create Pick Prop Batch Setup";
-        CreatePickPropOrders: Codeunit "Create Pick Prop Sales Orders";
+        CreateTransferRoute: Codeunit "Create Transfer Route";
     begin
-        CreateBatchSetup.Run();
-        CreatePickPropOrders.Run();
+        // Locations & Routes
+        CreateTransferRoute.Run();
     end;
 }

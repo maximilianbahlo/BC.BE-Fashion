@@ -603,10 +603,18 @@ page 5079200 "BET FN Fashion Setup"
                 field("Restacking Nos."; Rec."Restacking Nos.")
                 {
                     ToolTip = 'Specifies the number-series for Restacking.';
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#35781. Pending removal - Reason (will be removed in [30.0])';
+                    ObsoleteTag = '28.0';
                 }
                 field("Restacking Scan Nos."; Rec."Restacking Scan Nos.")
                 {
                     ToolTip = 'Specifies the number-series for Restacking Scan.';
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#35781. Pending removal - Reason (will be removed in [30.0])';
+                    ObsoleteTag = '28.0';
                 }
                 #endregion [restacking]
                 #region [purch-order-split]
