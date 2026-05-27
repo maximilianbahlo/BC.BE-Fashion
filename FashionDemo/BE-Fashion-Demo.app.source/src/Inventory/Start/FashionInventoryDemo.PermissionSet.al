@@ -49,6 +49,7 @@ permissionset 5594451 "Fashion Inventory Demo"
         codeunit "Create Size Translations" = X,
         codeunit "Create SizeRuns Assigned" = X,
         codeunit "Create Sizes Assigned" = X,
+        codeunit "Create Transfer Route" = X,
         codeunit "Create Transport Mthds" = X,
         codeunit "Create Unit of Measure" = X,
         codeunit "Create Unit of Measure Codes" = X,

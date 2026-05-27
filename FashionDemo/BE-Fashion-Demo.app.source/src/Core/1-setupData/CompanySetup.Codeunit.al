@@ -11,10 +11,11 @@ codeunit 5240897 "Company Setup"
     Access = Internal;
     Permissions =
         tabledata "BET FN Fashion Setup" = RM,
-        tabledata "Company Information" = RIMD,
         tabledata "BET FN Season" = r,
+        tabledata "Company Information" = RM,
         tabledata "Purchases & Payables Setup" = rm,
         tabledata "Sales & Receivables Setup" = rm,
+        tabledata System.Environment.Configuration."Feature Data Update Status" = r,
         tabledata System.Environment.Configuration."Feature Key" = RM;
 
     var
@@ -81,13 +82,15 @@ codeunit 5240897 "Company Setup"
         if PriceCalculationMgt.IsExtendedPriceCalculationEnabled() then
             exit;
 
-        FeatureKey.Get(PriceCalculationMgt.GetFeatureKey());
-        FeatureKey.Enabled := FeatureKey.Enabled::"All Users";
-        FeatureKey.Modify();
+        if not FeatureKey.Get(PriceCalculationMgt.GetFeatureKey()) then
+            exit;
 
-        FeatureDataUpdateStatus.Get(FeatureKey.ID, CompanyName());
-        if FeatureDataUpdateStatus."Data Update Required" then
-            FeatureManagementFacade.UpdateData(FeatureDataUpdateStatus);
+        FeatureKey.Enabled := FeatureKey.Enabled::"All Users";
+        FeatureKey.Modify(true);
+
+        if FeatureDataUpdateStatus.Get(FeatureKey.ID, CompanyName()) then
+            if FeatureDataUpdateStatus."Data Update Required" then
+                FeatureManagementFacade.UpdateData(FeatureDataUpdateStatus);
     end;
 
     local procedure SetUseFNItemVariantsOnFashionSetup()

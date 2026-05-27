@@ -9,6 +9,7 @@ permissionset 5594404 "Fashion MerchandiseMgt Demo"
     Permissions =
         codeunit "BE-Fashion MerchandiseMgt Impl" = x,
         codeunit "Create Item Request Setup" = x,
+        codeunit "Create Item Requests" = x,
         codeunit "Create Merchandise No Series" = x,
         codeunit "Create Shop Clssfctn" = x,
         codeunit "Create Storemanager Setup" = x,

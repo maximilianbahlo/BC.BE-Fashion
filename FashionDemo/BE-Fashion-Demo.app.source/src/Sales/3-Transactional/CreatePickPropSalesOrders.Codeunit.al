@@ -7,10 +7,12 @@ using Microsoft.Sales.Document;
 codeunit 5399159 "Create Pick Prop Sales Orders"
 {
     Access = Internal;
+#pragma warning disable AC0032
     Permissions =
         tabledata "BET FN Order Type" = r,
         tabledata "Sales Header" = rim,
         tabledata "Sales Line" = ri;
+#pragma warning restore AC0032
 
     var
         LibraryUtility: Codeunit "Library - Utility";

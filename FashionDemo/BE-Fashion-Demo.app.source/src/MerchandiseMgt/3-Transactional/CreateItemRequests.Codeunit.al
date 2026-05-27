@@ -13,8 +13,8 @@ codeunit 5399165 "Create Item Requests"
 {
     Access = Internal;
     Permissions =
-        tabledata "BET FN Item Request Header" = RIMD,
-        tabledata "BET FN Item Request Line" = RIMD;
+        tabledata "BET FN Item Request Header" = RIM,
+        tabledata "BET FN Item Request Line" = RIM;
 
     var
         LocationModule: Codeunit "Create Fashion Location";

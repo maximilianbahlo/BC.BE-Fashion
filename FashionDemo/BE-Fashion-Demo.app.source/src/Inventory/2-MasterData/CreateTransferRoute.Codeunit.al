@@ -7,8 +7,8 @@ codeunit 5240976 "Create Transfer Route"
 {
     Access = Internal;
     Permissions =
-        tabledata Location = RIMD,
-        tabledata "Transfer Route" = RIMD;
+        tabledata Location = RIM,
+        tabledata "Transfer Route" = RI;
 
     var
         LabelMgmt: Codeunit "Inventory General Label Mgmt";
@@ -29,9 +29,9 @@ codeunit 5240976 "Create Transfer Route"
         InTransitLocation.Init();
         InTransitLocation.Code := InTransitCodeTok;
         InTransitLocation.Name := 'In-Transit';
-        InTransitLocation.Insert();
+        InTransitLocation.Insert(true);
         InTransitLocation.Validate("Use As In-Transit", true);
-        InTransitLocation.Modify();
+        InTransitLocation.Modify(true);
     end;
 
     local procedure CreateTransferRoutes()
@@ -72,7 +72,7 @@ codeunit 5240976 "Create Transfer Route"
         TransferRoute.Validate("Transfer-from Code", FromCode);
         TransferRoute.Validate("Transfer-to Code", ToCode);
         TransferRoute.Validate("In-Transit Code", InTransitCodeTok);
-        TransferRoute.Insert();
+        TransferRoute.Insert(true);
     end;
 
     var

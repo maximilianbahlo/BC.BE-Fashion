@@ -9,10 +9,12 @@ using Microsoft.Purchases.Document;
 codeunit 5399166 "Create Purchase Orders"
 {
     Access = Internal;
+#pragma warning disable AC0032
     Permissions =
         tabledata "BET FN Order Type" = r,
         tabledata "Purchase Header" = rim,
         tabledata "Purchase Line" = ri;
+#pragma warning restore AC0032
 
     var
         LibraryUtility: Codeunit "Library - Utility";

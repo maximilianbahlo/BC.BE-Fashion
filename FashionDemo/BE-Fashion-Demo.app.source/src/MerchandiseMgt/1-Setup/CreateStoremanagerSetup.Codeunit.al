@@ -7,9 +7,9 @@ codeunit 5240887 "Create Storemanager Setup"
 {
     Access = Internal;
     Permissions =
-        tabledata "BET FN Mob Storemanager Setup" = RIMD,
         tabledata "BET FN Location Assigned" = R,
-        tabledata "Warehouse Employee" = RIMD;
+        tabledata "BET FN Mob Storemanager Setup" = RIM,
+        tabledata "Warehouse Employee" = RI;
 
     trigger OnRun()
     begin
@@ -57,6 +57,7 @@ codeunit 5240887 "Create Storemanager Setup"
         CreateFashionLocation: Codeunit "Create Fashion Location";
     begin
         LocationAssigned.SetRange("Location Group Code", CreateFashionLocation.CreateLocationGroupNOSBranches());
+        LocationAssigned.SetLoadFields("Location Code");
         if LocationAssigned.FindSet() then
             repeat
                 if not WarehouseEmployee.Get(CopyStr(UserId(), 1, MaxStrLen(WarehouseEmployee."User ID")), LocationAssigned."Location Code") then begin
