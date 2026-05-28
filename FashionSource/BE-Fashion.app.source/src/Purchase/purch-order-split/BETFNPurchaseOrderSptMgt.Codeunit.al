@@ -45,7 +45,12 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
         PurchaseOrderSplitEntry_LT: Record "BET FN Purchase Order Spt Ent";
         TempPurchaseOrderSplitEntry_LTT: Record "BET FN Purchase Order Spt Ent" temporary;
         PurchaseOrderSplitHeader_LT: Record "BET FN Purchase Order Spt Hdr";
+        IsHandled: Boolean;
     begin
+        OnBeforeCallOrderSplit(PurchaseHeader_PT, IsHandled);
+        if IsHandled then
+            exit;
+
         PurchaseHeader_PT.TestStatusOpen();
 
         PurchaseOrderSplitHeader_LT.Reset();
@@ -70,6 +75,8 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
         CreateOrderSplitDocument(PurchaseHeader_PT, TempPurchaseOrderSplitEntry_LTT);
 
         CallRunOrderSplitPage(PurchaseHeader_PT, PurchaseOrderSplitHeader_LT);
+
+        OnAfterCallOrderSplit(PurchaseHeader_PT);
     end;
 
     procedure CheckIfVariantIsInPurchaseOrder(DocumentNo_P: Code[20]; ItemNo_P: Code[20]; VariantCode_P: Code[10]): Boolean
@@ -979,6 +986,16 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckRemainingQuantities(PurchaseOrderSplitHeader_PT: Record "BET FN Purchase Order Spt Hdr"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCallOrderSplit(var PurchaseHeader_PT: Record "Purchase Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCallOrderSplit(PurchaseHeader_PT: Record "Purchase Header")
     begin
     end;
 }
