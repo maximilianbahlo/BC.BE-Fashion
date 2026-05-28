@@ -16,6 +16,7 @@
 **Optional (for now)**
 - [ ] Documentation updated 
 - [ ] Tests updated
+- [ ] Demo updated
 - [ ] Translations updated
  
 ## Additional Notes & Links

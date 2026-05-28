@@ -7,6 +7,16 @@
   "installOnlyReferencedApps": true,
   "generateDependencyArtifact": true,
   "useProjectDependencies": true,
+  "fullBuildPatterns": [
+    ".github/*"
+  ],
+  "incrementalBuilds": {
+    "onPush": false,
+    "onPull_Request": true,
+    "onSchedule": false,
+    "retentionDays": 30,
+    "mode": "modifiedApps"
+  },
   "CICDPushBranches": [
     "main",
     "release/*"
