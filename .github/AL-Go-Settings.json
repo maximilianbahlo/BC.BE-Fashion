@@ -18,18 +18,6 @@
     "retentionDays": 30,
     "mode": "modifiedApps"
   },
-  "conditionalSettings": [
-    {
-      "workflows": [
-        "PullRequestHandler"
-      ],
-      "settings": {
-        "useCompilerFolder": true,
-        "doNotPublishApps": true,
-        "doNotBuildTests": true
-      }
-    }
-  ],
   "CICDPushBranches": [
     "main",
     "release/*"
