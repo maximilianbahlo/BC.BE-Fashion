@@ -1110,7 +1110,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
         InternalErr: Label 'Internal error';
         MissingInvBinContErr: Label 'Insufficient inventory on bin "%1", location code "%2" for item no. "%3", variant code "%4"', Comment = '%1: bin, %2: location code, %3: item no., %4: variant code';
         MissingInvErr: Label 'Insufficient inventory on bin "%1", location code "%2" for item no. "%3", variant code "%4" with inventory "%5"', Comment = '%1: bin, %2: location code, %3: item no., %4: variant code, %5: inventory buffer';
-        PickingHandledSeparatelyErr: Label 'FN: Separate function because warehouse activity lines are posted.';
+        PickingHandledSeparatelyErr: Label 'Process Type Picking in this context not allowed.';
         RemovalNotImplementedErr: Label 'Not implemented yet!';
     begin
         BETFNMDEGeneralMgt.CheckMDEProcessContainer(BETFNMDEProcess);
