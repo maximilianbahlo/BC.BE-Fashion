@@ -23,6 +23,11 @@
             "id": "AA0247",
             "action": "None",
             "justification": "[modified from Info] Use namespaces to organize your code and isolate it from changes."
+        },
+        {
+            "id": "AS0130",
+            "action": "None",
+            "justification": "[modified from Warning] An object of type '...' with the same unqualified name '...' already exists in one or more of the dependencies. This can cause runtime issues and compilation errors in dependent apps - Is not a problem with namespaces."
         }
     ]
 }

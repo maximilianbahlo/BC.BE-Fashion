@@ -6,7 +6,6 @@ using BeTerna.Fashion.Demo.Inventory;
 using BeTerna.Fashion.Demo.Tool;
 using Microsoft.Purchases.Vendor;
 
-
 codeunit 5594486 "Create Vendor"
 {
     Access = Internal;

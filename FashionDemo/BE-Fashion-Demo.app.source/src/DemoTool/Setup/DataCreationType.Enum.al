@@ -1,6 +1,7 @@
 namespace BeTerna.Fashion.Demo.Tool;
 enum 5594401 "Data Creation Type"
 {
+    Access = Public;
     Extensible = false;
     value(0; " ")
     {
@@ -14,5 +15,4 @@ enum 5594401 "Data Creation Type"
     {
         Caption = 'Extended';
     }
-
 }
