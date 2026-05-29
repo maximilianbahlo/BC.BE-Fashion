@@ -1,6 +1,6 @@
 ﻿/// <summary>
 /// [price-management]
-/// Modules: 
+/// Modules:
 /// </summary>
 page 5407571 "BET FN Price Notif. Worksheet"
 {
@@ -119,10 +119,9 @@ page 5407571 "BET FN Price Notif. Worksheet"
                 Visible = Rec.Status = Rec.Status::Open;
 
                 trigger OnAction()
-                var
-                    BETFNPriceMgt: Codeunit "BET FN Price Mgt";
                 begin
-                    BETFNPriceMgt.CompleteOpenYesNo(Rec, true);
+                    BETFNPriceNotificationMgt.SwitchPriceNotificationStatus(Rec);
+                    CurrPage.Update(false);
                 end;
             }
             action(Open)
@@ -133,10 +132,9 @@ page 5407571 "BET FN Price Notif. Worksheet"
                 Visible = Rec.Status = Rec.Status::Completed;
 
                 trigger OnAction()
-                var
-                    BETFNPriceMgt: Codeunit "BET FN Price Mgt";
                 begin
-                    BETFNPriceMgt.CompleteOpenYesNo(Rec, false);
+                    BETFNPriceNotificationMgt.SwitchPriceNotificationStatus(Rec);
+                    CurrPage.Update(false);
                 end;
             }
             action("Create New Print Job")
@@ -431,23 +429,10 @@ page 5407571 "BET FN Price Notif. Worksheet"
     end;
 
     local procedure CompleteOpenByStatusChange()
-    var
-        BETFNPriceMgt: Codeunit "BET FN Price Mgt";
     begin
         if Rec.Status <> xRec.Status then begin
-            case Rec.Status of
-                Rec.Status::Completed:
-                    begin
-
-                        Rec.Status := xRec.Status;
-                        BETFNPriceMgt.CompleteOpenYesNo(Rec, true);
-                    end;
-                Rec.Status::Open:
-                    begin
-                        Rec.Status := xRec.Status;
-                        BETFNPriceMgt.CompleteOpenYesNo(Rec, false);
-                    end;
-            end;
+            Rec.Status := xRec.Status;
+            BETFNPriceNotificationMgt.SwitchPriceNotificationStatus(Rec);
             CurrPage.Update(false);
         end;
     end;
@@ -466,6 +451,7 @@ page 5407571 "BET FN Price Notif. Worksheet"
 
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNPriceNotificationMgt: Codeunit "BET FN Price Notification Mgt";
         EditStatus: Boolean;
         Filtered: Boolean;
         HideColorCode: Boolean;

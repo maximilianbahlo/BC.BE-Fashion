@@ -235,10 +235,10 @@ page 5232668 "BET FN Mobile Storemngr Activs"
 
                     trigger OnDrillDown()
                     var
-                        BETFNPriceNotifWorksheet: Page "BET FN Price Notif. Worksheet";
+                        BETFNPriceNotifications: Page "BET FN Price Notifications";
                     begin
-                        BETFNPriceNotifWorksheet.SetLocationFilter(CopyStr(LocationFilter, 1, 10));
-                        BETFNPriceNotifWorksheet.SetStatusFilter(Enum::"BET FN Price Mgt Status"::Open);
+                        BETFNPriceNotifications.SetLocationFilter(CopyStr(LocationFilter, 1, 10));
+                        BETFNPriceNotifications.SetStatusFilter(Enum::"BET FN Price Mgt Status"::Open);
                     end;
                 }
                 field("Price Notifications - Completed"; Rec."Completed Price Notifications")
@@ -249,10 +249,10 @@ page 5232668 "BET FN Mobile Storemngr Activs"
 
                     trigger OnDrillDown()
                     var
-                        BETFNPriceNotifWorksheet: Page "BET FN Price Notif. Worksheet";
+                        BETFNPriceNotifications: Page "BET FN Price Notifications";
                     begin
-                        BETFNPriceNotifWorksheet.SetLocationFilter(CopyStr(LocationFilter, 1, 10));
-                        BETFNPriceNotifWorksheet.SetStatusFilter(Enum::"BET FN Price Mgt Status"::Completed);
+                        BETFNPriceNotifications.SetLocationFilter(CopyStr(LocationFilter, 1, 10));
+                        BETFNPriceNotifications.SetStatusFilter(Enum::"BET FN Price Mgt Status"::Completed);
                     end;
                 }
             }

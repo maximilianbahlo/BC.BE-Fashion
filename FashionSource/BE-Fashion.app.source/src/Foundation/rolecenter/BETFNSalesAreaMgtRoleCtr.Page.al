@@ -224,9 +224,9 @@ page 5232728 "BET FN Sales Area Mgt Role Ctr"
             action("Price Notification Worksheet")
             {
                 ApplicationArea = All;
-                Caption = 'Price Notification Worksheet';
-                RunObject = page "BET FN Price Notif. Worksheet";
-                ToolTip = 'Price Notification Worksheet';
+                Caption = 'Price Notifications';
+                RunObject = page "BET FN Price Notifications";
+                ToolTip = 'Price Notifications';
             }
             action("Label Print Jobs")
             {

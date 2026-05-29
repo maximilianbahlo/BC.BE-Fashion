@@ -101,9 +101,9 @@ page 5232590 "BET FN Mobile Storemanager RC"
             action("Price Notification Worksheet")
             {
                 ApplicationArea = All;
-                Caption = 'Price Notification Worksheet';
-                RunObject = page "BET FN Price Notif. Worksheet";
-                ToolTip = 'Price Notification Worksheet';
+                Caption = 'Price Notifications';
+                RunObject = page "BET FN Price Notifications";
+                ToolTip = 'Price Notifications';
                 Visible = false;
             }
             action(RestackingRequests)

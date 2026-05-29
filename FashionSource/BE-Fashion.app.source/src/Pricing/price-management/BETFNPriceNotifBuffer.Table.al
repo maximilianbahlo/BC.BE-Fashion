@@ -99,6 +99,11 @@ table 5079334 "BET FN Price Notif. Buffer"
             Caption = 'Reduction Date';
             ToolTip = 'Specifies the Reduction Date.';
         }
+        field(17; "No."; Code[20])
+        {
+            Caption = 'No.';
+            ToolTip = 'Specifies the identifier for the line: Location Code, Document No., or Item No. depending on the Line Type.';
+        }
     }
 
     keys

@@ -183,9 +183,9 @@ page 5232600 "BET FN Store Manager Role Ctr"
             action("Price Notification Worksheet")
             {
                 ApplicationArea = All;
-                Caption = 'Price Notification Worksheet';
-                RunObject = page "BET FN Price Notif. Worksheet";
-                ToolTip = 'Price Notification Worksheet';
+                Caption = 'Price Notifications';
+                RunObject = page "BET FN Price Notifications";
+                ToolTip = 'Price Notifications';
             }
             action(RestackingRequests)
             {

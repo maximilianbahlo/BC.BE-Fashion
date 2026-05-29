@@ -1697,6 +1697,7 @@ codeunit 5079252 "BET FN Price Mgt"
     /// </summary>
     /// <param name="BETFNPriceNotifBuffer"></param>
     /// <param name="Complete">If true the status will be set to Completed, if false it will be set to Open</param>
+    [Obsolete('#37084 Pending removal - Refactoring of pricenotifications (30.0)', '28.0')]
     procedure CompleteOpenYesNo(var BETFNPriceNotifBuffer: Record "BET FN Price Notif. Buffer"; Complete: Boolean)
     var
         ConfirmManagement: Codeunit "Confirm Management";

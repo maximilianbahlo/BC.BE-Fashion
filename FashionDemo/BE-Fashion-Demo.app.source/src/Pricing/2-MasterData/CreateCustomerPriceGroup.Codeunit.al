@@ -27,6 +27,9 @@ tabledata "Customer Discount Group" = RI,
 
         //Customer Price Groups
         CreateRetailDE();
+        CreateRetailAT();
+        CreateRetailCH();
+        CreateWholesaleGermany();
 
 
         if DemoToolHelper.IsDataCreationTypeMinimal() then
@@ -40,9 +43,6 @@ tabledata "Customer Discount Group" = RI,
         CreateOutletCH();
         CreateOutletDE();
         CreateRetailTradeGermany();
-        CreateRetailAT();
-        CreateRetailCH();
-        CreateWholesaleGermany();
         CreateWholesaleAustria();
         CreateWholesaleSwitzerland();
         CreateWholesaleGreatBritain();
