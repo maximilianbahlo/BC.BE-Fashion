@@ -221,6 +221,7 @@ table 5407654 "BET FN Logistic Correction Ln"
             ToolTip = 'Specifies the GTIN Code.';
             trigger OnValidate()
             var
+                Item: Record Item;
                 ItemReference: Record "Item Reference";
             begin
                 if Rec."GTIN Code" <> '' then begin
@@ -232,6 +233,10 @@ table 5407654 "BET FN Logistic Correction Ln"
                         Clear(ItemReference);
 
                     Rec."Item No." := ItemReference."Item No.";
+                    Item.Get(Rec."Item No.");
+                    Item.TestField("Base Unit of Measure");
+                    Rec."Unit of Measure Code" := Item."Base Unit of Measure";
+
                     Rec."GTIN Code" := ItemReference."Reference No.";
                     Rec.Validate("Variant Code", ItemReference."Variant Code");
                 end;
