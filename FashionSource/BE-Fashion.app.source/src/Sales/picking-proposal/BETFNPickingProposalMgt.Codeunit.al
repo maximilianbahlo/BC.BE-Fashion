@@ -1954,14 +1954,18 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         SalesHeader_LT: Record "Sales Header";
         SalesLine_LT: Record "Sales Line";
         TempWhseShpmtHeader_LTT: Record "Warehouse Shipment Header" temporary;
+        WarehouseShipmentLine: Record "Warehouse Shipment Line";
         WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
         WhsShipHeader_LT: Record "Warehouse Shipment Header";
         PickingProposalMgt_LC: Codeunit "BET FN Picking Proposal Mgt";
         WhseShipmentRelease_LC: Codeunit "Whse.-Shipment Release";
         WarehouseShipment_LF: Page "Warehouse Shipment";
+        WhseShipmentLines: Page "Whse. Shipment Lines";
         AllocationBlocked_L: Boolean;
         NextLineNo_L: Integer;
+        WhseShipmentNoFilter: Text;
         AllocationBlockedMsg: Label 'Allocation is blocked for sales order %1 due to customer block reason %2. Picking proposal was created but no warehouse shipment.', Comment = '%1 = Sales Order No., %2 = Block Reason Code';
+        MultipleWhseShipmentsCreatedMsg: Label 'There are different shipment dates in the sales order lines; therefore, several warehouse shipment documents have been created.';
         NoWHSShipmentCreatedErr: Label 'No whs. shipment created.';
         StartedFromOrderTxt: Label 'Started directly from sales order %1.', Comment = '%1';
     begin
@@ -2018,15 +2022,25 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
 
         TempWhseShpmtHeader_LTT.Reset();
         if TempWhseShpmtHeader_LTT.FindFirst() then begin
-            if ShowWhseShipments_P then begin
-                //if Confirm(StrSubstNo(Text002_L,WhseShpmtHeaderTemp_LTT."No.")) then begin
-                Clear(WhsShipHeader_LT);
-                WhsShipHeader_LT.SetRange("No.", TempWhseShpmtHeader_LTT."No.");
-                Clear(WarehouseShipment_LF);
-                WarehouseShipment_LF.SetTableView(WhsShipHeader_LT);
-                WarehouseShipment_LF.Run();
-                //end;
-            end;
+            if ShowWhseShipments_P then
+                if TempWhseShpmtHeader_LTT.Count() > 1 then begin
+                    Message(MultipleWhseShipmentsCreatedMsg);
+                    WhseShipmentNoFilter := BuildWhseShipmentNoFilter(TempWhseShpmtHeader_LTT);
+                    Clear(WarehouseShipmentLine);
+                    WarehouseShipmentLine.SetCurrentKey("No.", "Line No.");
+                    WarehouseShipmentLine.SetFilter("No.", WhseShipmentNoFilter);
+                    Clear(WhseShipmentLines);
+                    WhseShipmentLines.SetTableView(WarehouseShipmentLine);
+                    WhseShipmentLines.Run();
+                end else begin
+                    //if Confirm(StrSubstNo(Text002_L,WhseShpmtHeaderTemp_LTT."No.")) then begin
+                    Clear(WhsShipHeader_LT);
+                    WhsShipHeader_LT.SetRange("No.", TempWhseShpmtHeader_LTT."No.");
+                    Clear(WarehouseShipment_LF);
+                    WarehouseShipment_LF.SetTableView(WhsShipHeader_LT);
+                    WarehouseShipment_LF.Run();
+                    //end;
+                end;
 
             PickingProposalHeader_LT.Get(PickingProposalHeader_LT."No.");
             PickingProposalHeader_LT.Status := PickingProposalHeader_LT.Status::Finished;
@@ -2077,6 +2091,22 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                     SalesHeader_LT.Get(TempSalesHeader_LTT."Document Type", TempSalesHeader_LTT."No.");
                 until TempSalesHeader_LTT.Next() = 0;
         end;
+    end;
+
+    local procedure BuildWhseShipmentNoFilter(TempWhseShpmtHeader_PT: Record "Warehouse Shipment Header" temporary): Text
+    var
+        WhseShipmentNoFilter_L: TextBuilder;
+    begin
+        TempWhseShpmtHeader_PT.Reset();
+        if TempWhseShpmtHeader_PT.FindSet() then
+            repeat
+                if WhseShipmentNoFilter_L.Length() > 0 then
+                    WhseShipmentNoFilter_L.Append('|');
+
+                WhseShipmentNoFilter_L.Append(TempWhseShpmtHeader_PT."No.");
+            until TempWhseShpmtHeader_PT.Next() = 0;
+
+        exit(WhseShipmentNoFilter_L.ToText());
     end;
 
     procedure ShowNotAllocatedFromWhsShip(WhsShipHeader_PT: Record "Warehouse Shipment Header")

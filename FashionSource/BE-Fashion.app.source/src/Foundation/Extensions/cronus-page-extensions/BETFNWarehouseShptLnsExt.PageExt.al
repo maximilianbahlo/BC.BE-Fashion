@@ -6,6 +6,8 @@ pageextension 5079242 "BET FN Warehouse Shpt Lns Ext" extends "Whse. Shipment Li
 {
     layout
     {
+        movefirst(Control1; "No.")
+
         addafter("Variant Code")
         {
             field("BET FN Colour"; Rec."BET FN Colour")
