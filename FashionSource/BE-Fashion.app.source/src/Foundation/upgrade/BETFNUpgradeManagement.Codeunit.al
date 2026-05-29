@@ -2955,25 +2955,25 @@
     begin
 
         SalesHeader.Reset();
-        if not SalesHeader.FindSet(true) then
-            exit;
+        SalesHeader.SetRange("Document Type", SalesHeader."Document Type"::"Return Order");
+        if SalesHeader.FindSet(true) then
+            repeat
+                OldOptionValue := SalesHeader."BET FN Return Type";
 
-        repeat
-            OldOptionValue := SalesHeader."BET FN Return Type";
+                case OldOptionValue of
+                    0:
+                        SalesHeader."BET FN ReturnType" := Enum::"BET FN Return Type"::Return;
+                    1:
+                        SalesHeader."BET FN ReturnType" := Enum::"BET FN Return Type"::Complaint;
+                    else
+                        Error(UnexpectedReturnTypeValueErr, OldOptionValue);
+                end;
 
-            case OldOptionValue of
-                0:
-                    SalesHeader."BET FN ReturnType" := Enum::"BET FN Return Type"::Return;
-                1:
-                    SalesHeader."BET FN ReturnType" := Enum::"BET FN Return Type"::Complaint;
-                else
-                    Error(UnexpectedReturnTypeValueErr, OldOptionValue);
-            end;
-
-            SalesHeader.Modify();
-        until SalesHeader.Next() = 0;
+                SalesHeader.Modify();
+            until SalesHeader.Next() = 0;
 
         SalesHeaderArchive.Reset();
+        SalesHeaderArchive.SetRange("Document Type", SalesHeaderArchive."Document Type"::"Return Order");
         if not SalesHeaderArchive.FindSet(true) then
             exit;
 
