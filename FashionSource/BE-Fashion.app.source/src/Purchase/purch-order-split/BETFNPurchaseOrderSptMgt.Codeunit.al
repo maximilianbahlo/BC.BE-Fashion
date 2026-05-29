@@ -708,6 +708,8 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
 
         PurchaseOrderSplitHeader_PT.Validate(Finished, true);
         PurchaseOrderSplitHeader_PT.Modify();
+        
+        OnAfterFinishOrderSplitDocument(PurchaseOrderSplitHeader_PT);
     end;
 
     procedure GetOrderSplitQty(PurchaseOrderSplitLine_PT: Record "BET FN Purchase Order Split Ln"; Variant_P: Code[10]): Decimal
@@ -996,6 +998,11 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterCallOrderSplit(PurchaseHeader_PT: Record "Purchase Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterFinishOrderSplitDocument(var PurchaseOrderSplitHeader: Record "BET FN Purchase Order Spt Hdr")
     begin
     end;
 }
