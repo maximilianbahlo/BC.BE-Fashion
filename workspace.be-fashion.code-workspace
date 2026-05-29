@@ -31,7 +31,7 @@
 		"alcops.updateNotification": "notify-only",
 		"alcops.versionChannel": "stable",
 		"alcops.checkUpdateInterval": 24,
-		"al.ruleSetPath": "rulesets\\BE-Fashion.ruleset.json",
+		"al.ruleSetPath": "../../.rulesets/BE-Fashion.ruleset.json",
 		"[al]": {
 			"editor.formatOnSave": true,
 			"editor.defaultFormatter": "ms-dynamics-smb.al"

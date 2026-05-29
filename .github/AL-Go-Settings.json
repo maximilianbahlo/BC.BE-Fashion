@@ -7,6 +7,7 @@
   "installOnlyReferencedApps": true,
   "generateDependencyArtifact": true,
   "useProjectDependencies": true,
+  "rulesetFile": "../.rulesets/BE-Fashion.ruleset.json",
   "fullBuildPatterns": [
     ".github/*"
   ],
@@ -17,6 +18,18 @@
     "retentionDays": 30,
     "mode": "modifiedApps"
   },
+  "conditionalSettings": [
+    {
+      "triggers": [
+        "pull_request"
+      ],
+      "settings": {
+        "useCompilerFolder": true,
+        "doNotPublishApps": true,
+        "doNotBuildTests": true
+      }
+    }
+  ],
   "CICDPushBranches": [
     "main",
     "release/*"

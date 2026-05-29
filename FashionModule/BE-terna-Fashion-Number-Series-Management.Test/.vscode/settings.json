@@ -1,4 +1,5 @@
 {
+    "al.enableAppSourceCop": false,
     "al.codeAnalyzers": [
         "${CodeCop}",
         "${UICop}",

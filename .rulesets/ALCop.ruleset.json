@@ -1,5 +1,5 @@
 {
-  "name": "LinterCopRuleset",
+  "name": "ALCopRuleset",
   "description": "These are the default rules of the linter cop. You can use this file as a template to start from",
   "rules": [
     {
@@ -8,39 +8,14 @@
       "justification": "[modified from Info] DrillDownPageId and LookupPageId must be defined for tables used in list pages"
     },
     {
-      "id": "AC0002",
-      "action": "None",
-      "justification": "[modified from Warning] Single-field primary key requires the NotBlank property"
-    },
-    {
-      "id": "AC0003",
-      "action": "None",
-      "justification": "[modified from Warning] Set NotBlank property to false when No. Series TableRelation exists"
-    },
-    {
       "id": "AC0004",
       "action": "Warning",
       "justification": "[modified from Info] Confirm() must be implemented through the Confirm Management codeunit"
     },
     {
-      "id": "AC0006",
-      "action": "Info",
-      "justification": "[modified from Warning] Use the Page Management codeunit instead of invoking Page.Run directly"
-    },
-    {
-      "id": "AC0007",
-      "action": "Info",
-      "justification": "[modified from Warning] Install and Upgrade codeunits should have Access set to Internal"
-    },
-    {
       "id": "AC0008",
       "action": "None",
       "justification": "[modified from Info] DataPerCompany must be explicitly set on table objects"
-    },
-    {
-      "id": "AC0009",
-      "action": "None",
-      "justification": "[modified from Warning] The Caption of permissionset objects should not exceed the maximum length."
     },
     {
       "id": "AC0011",
@@ -83,11 +58,6 @@
       "justification": "[modified from Info] Locked Label must have a suffix Tok"
     },
     {
-      "id": "AC0024",
-      "action": "Info",
-      "justification": "[modified from Warning] Event publisher methods should not be public"
-    },
-    {
       "id": "AC0026",
       "action": "None",
       "justification": "[modified from Info] Explicitly set AllowInCustomizations for excluded fields"
@@ -113,16 +83,6 @@
       "justification": "[modified from Info] Informs the user that there are missing permission to access tabledata."
     },
     {
-      "id": "DC0001",
-      "action": "None",
-      "justification": "[modified from Warning] Commit requires a comment explaining why"
-    },
-    {
-      "id": "DC0002",
-      "action": "Info",
-      "justification": "[modified from Warning] Writing to a FlowField requires a comment explaining why"
-    },
-    {
       "id": "DC0003",
       "action": "None",
       "justification": "[modified from Warning] Empty statement requires a comment explaining why"
@@ -134,18 +94,8 @@
     },
     {
       "id": "DC0005",
-      "action": "None",
-      "justification": "[modified from Warning] XML documentation must match procedure signature"
-    },
-    {
-      "id": "FC0001",
-      "action": "None",
-      "justification": "[modified from Warning] Semicolon after method or trigger declaration"
-    },
-    {
-      "id": "FC0003",
-      "action": "None",
-      "justification": "[modified from Warning] Use parenthesis for function calls"
+      "action": "Warning",
+      "justification": "[modified from Info] XML documentation must match procedure signature"
     },
     {
       "id": "LC0003",
@@ -156,11 +106,6 @@
       "id": "LC0007",
       "action": "None",
       "justification": "[modified from Info] Maintainability Index metric"
-    },
-    {
-      "id": "LC0008",
-      "action": "None",
-      "justification": "[modified from Warning] Maintainability Index threshold exceeded"
     },
     {
       "id": "LC0009",
@@ -181,11 +126,6 @@
       "id": "LC0040",
       "action": "None",
       "justification": "[modified from Info] Explicitly set RunTrigger"
-    },
-    {
-      "id": "LC0048",
-      "action": "None",
-      "justification": "[modified from Warning] Error invocation using text constant"
     },
     {
       "id": "LC0054",
@@ -209,7 +149,7 @@
     },
     {
       "id": "LC0086",
-      "action": "None",
+      "action": "Warning",
       "justification": "[modified from Info] Page style should not use string literal"
     },
     {
@@ -225,7 +165,7 @@
     {
       "id": "LC0090",
       "action": "Hidden",
-      "justification": "[modified from Warning] SCognitive Complexity threshold exceeded"
+      "justification": "[modified from Warning] Cognitive Complexity threshold exceeded"
     },
     {
       "id": "PC0005",
@@ -243,19 +183,9 @@
       "justification": "[modified from Warning] EventSubscriber var keyword"
     },
     {
-      "id": "PC0013",
-      "action": "None",
-      "justification": "[modified from Warning] Record.Get procedure arguments"
-    },
-    {
       "id": "PC0018",
       "action": "Warning",
       "justification": "Page record method requires SourceTable"
-    },
-    {
-      "id": "PC0020",
-      "action": "None",
-      "justification": "[modified from Warning] Tables coupled with TransferFields must have matching fields."
     },
     {
       "id": "PC0021",
@@ -263,29 +193,34 @@
       "justification": "[modified from Info] TransferFields name mismatch"
     },
     {
-      "id": "PC0022",
-      "action": "Hidden",
-      "justification": "[modified from Warning] Possible overflow assigning"
-    },
-    {
-      "id": "PC0023",
-      "action": "Info",
-      "justification": "[modified from Warning] IsHandled parameter assignment"
-    },
-    {
       "id": "PC0025",
       "action": "Warning",
       "justification": "[modified from Info] ODataKeyFields should use SystemId"
     },
     {
-      "id": "PC0027",
-      "action": "Info",
-      "justification": "[modified from Warning] Temporary record trigger invocation"
+      "id": "LC0091",
+      "action": "None",
+      "justification": "[modified from Warning] Missing translation for ... in language(s) ... "
     },
     {
-      "id": "PC0028",
-      "action": "Info",
-      "justification": "[modified from Warning] TableRelation field length"
+      "id": "LC0092",
+      "action": "None",
+      "justification": "[modified from Warning] Variable name '...' should start with an uppercase letter, underscore followed by uppercase, or x followed by uppercase for xRec pattern (single-letter names are exempt)"
+    },
+    {
+      "id": "LC0095",
+      "action": "None",
+      "justification": "[modified from Warning] Parameter '...' is not referenced in procedure 'FindPurchaseRcptByQuery'."
+    },
+    {
+      "id": "LC0096",
+      "action": "None",
+      "justification": "[modified from Warning] The record variable 'Rec' is passed as an argument to a method that is already invoked on the same record. Remove the redundant parameter."
+    },
+    {
+      "id": "PC0034",
+      "action": "None",
+      "justification": "[modified from Warning] The format string contains 2 placeholder(s), but 0 argument(s) were provided.."
     }
   ]
 }

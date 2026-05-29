@@ -14,7 +14,6 @@
     "../.alcops/ALCops.TestAutomationCop.dll",
     "../.alcops/ALCops.Common.dll"
   ],
-  "rulesetFile": "BE-Fashion.app.source\\rulesets\\BE-Fashion.ruleset.json",
   "appFolders": [
     "BE-Fashion.app.source"
   ],

@@ -5,7 +5,7 @@
     "includedRuleSets": [
         {
             "action": "Default",
-            "path": "./LinterCop.ruleset.json"
+            "path": "./ALCop.ruleset.json"
         }
     ],
     "rules": [
