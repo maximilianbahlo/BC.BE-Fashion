@@ -236,6 +236,9 @@ page 5079200 "BET FN Fashion Setup"
                 field("Check Current Sales Season"; Rec."Check Current Sales Season")
                 {
                 }
+                field("Show Whse. Shpt. Crt. in SO"; Rec."Show Whse. Shpt. Crt. in SO")
+                {
+                }
                 #region [intercompany]
                 field("IC Order Type (Sale)"; Rec."IC Order Type (Sale)")
                 {

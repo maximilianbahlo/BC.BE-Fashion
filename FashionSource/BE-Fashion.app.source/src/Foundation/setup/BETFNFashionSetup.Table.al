@@ -1357,6 +1357,12 @@ table 5079200 "BET FN Fashion Setup"
             InitValue = true;
             ToolTip = 'Specifies if Warehouse Shipment posting will overwrite External Document No. on Sales Order.';
         }
+        field(5594121; "Show Whse. Shpt. Crt. in SO"; Enum "BET FN SO Whse Shpt Action Vis")
+        {
+            Caption = 'Show Warehouse Shipment Creation in Sales Order';
+            InitValue = All;
+            ToolTip = 'Specifies which warehouse-shipment creation actions are visible on Sales Order and Sales Order List pages.';
+        }
         field(37; "Advanced Invt Inf with Lots"; Boolean)
         {
             Caption = 'Advanced Inventory Information with Lots';

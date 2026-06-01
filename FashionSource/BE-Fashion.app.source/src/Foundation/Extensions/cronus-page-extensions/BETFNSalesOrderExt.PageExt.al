@@ -517,6 +517,11 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
 
     actions
     {
+        modify("Create &Warehouse Shipment")
+        {
+            Visible = ShowMicrosoftWhseShipmentCreationAction;
+        }
+
         addlast("O&rder")
         {
             action("BET FN Label Print Jobs")
@@ -583,6 +588,28 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                 Image = ChangeLog;
                 RunObject = page "BET FN Cust Blk Chglog Entrs";
                 RunPageLink = "Source Type" = const(Database::"Sales Header"), "Source No." = field("No.");
+            }
+        }
+
+        addafter("Create &Warehouse Shipment")
+        {
+            action("BET FN Create  (Pick.Prop.)")
+            {
+                ApplicationArea = All;
+                Caption = 'Create Whs.Ship. (Pick.Prop.)';
+                ToolTip = 'Creates a picking proposal for all order lines with a shipment date less than or equal to the work date. The lines are allocated, and if sufficient allocable inventory is available, a warehouse shipment is created.';
+                Image = PickLines;
+                Visible = ShowFashionWhseShipmentCreationAction;
+                trigger OnAction()
+                var
+                    BETFNPickingProposalMgt: Codeunit "BET FN Picking Proposal Mgt";
+                begin
+                    // [licensing]
+                    BETFNLicenseCheckMgt.CheckLicense();
+
+                    Clear(BETFNPickingProposalMgt);
+                    BETFNPickingProposalMgt.CreatePickingPropFromSalesOrderFromSalesOrderPage(Rec, true, false, true);  // ShowWhseShipment,ReleaseWhsShipment,AskConfirm
+                end;
             }
         }
 
@@ -784,24 +811,6 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                     // [licensing]
                     BETFNLicenseCheckMgt.CheckLicense();
                     BETFNLabelPrintJobMgt.CreateLabelPrintJobFromSalesOrder(Rec, false, false, false, true);
-                end;
-            }
-            action("BET FN Create  (Pick.Prop.)")
-            {
-                ApplicationArea = All;
-                Caption = 'Create Whs.Ship. (Pick.Prop.)';
-                ToolTip = 'Creates a picking proposal for all order lines with a shipment date less than or equal to the work date. The lines are allocated, and if sufficient allocable inventory is available, a warehouse shipment is created.';
-                Image = PickLines;
-
-                trigger OnAction()
-                var
-                    BETFNPickingProposalMgt: Codeunit "BET FN Picking Proposal Mgt";
-                begin
-                    // [licensing]
-                    BETFNLicenseCheckMgt.CheckLicense();
-
-                    Clear(BETFNPickingProposalMgt);
-                    BETFNPickingProposalMgt.CreatePickingPropFromSalesOrderFromSalesOrderPage(Rec, true, false, true);  // ShowWhseShipment,ReleaseWhsShipment,AskConfirm
                 end;
             }
         }
@@ -1081,6 +1090,8 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
             UseAssignedColours := true
         else
             UseAssignedColours := false;
+
+        UpdateWhseShipmentCreationActionVisibility();
     end;
 
     trigger OnAfterGetCurrRecord()
@@ -1101,6 +1112,8 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
         UseAssignedColours: Boolean;
         VASFactboxVisibleDocument: Boolean;
         VASFactboxVisibleItem: Boolean;
+        ShowMicrosoftWhseShipmentCreationAction: Boolean;
+        ShowFashionWhseShipmentCreationAction: Boolean;
 
         ReceivingAddressFieldsEditable: Boolean;
         LastScanSize_G: Code[10];
@@ -1112,6 +1125,13 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
         QtyTotalScanned_G: Decimal;
         LastScanColourText_G: Text[50];
         LastScanItemDescription_G: Text[50];
+
+
+    local procedure UpdateWhseShipmentCreationActionVisibility()
+    begin
+        ShowMicrosoftWhseShipmentCreationAction := BETFNFashionSetup."Show Whse. Shpt. Crt. in SO" in [BETFNFashionSetup."Show Whse. Shpt. Crt. in SO"::All, BETFNFashionSetup."Show Whse. Shpt. Crt. in SO"::Microsoft];
+        ShowFashionWhseShipmentCreationAction := BETFNFashionSetup."Show Whse. Shpt. Crt. in SO" in [BETFNFashionSetup."Show Whse. Shpt. Crt. in SO"::All, BETFNFashionSetup."Show Whse. Shpt. Crt. in SO"::Fashion];
+    end;
 
 
     local procedure FastEntry(ItemNo2: Code[20]; ItemNo: Code[20])

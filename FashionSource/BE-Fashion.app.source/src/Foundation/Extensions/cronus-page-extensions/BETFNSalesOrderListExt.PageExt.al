@@ -107,6 +107,34 @@ pageextension 5407905 "BET FN Sales Order List Ext" extends "Sales Order List"
 
     actions
     {
+        modify("Create &Warehouse Shipment")
+        {
+            Visible = ShowMicrosoftWhseShipmentCreationAction;
+        }
+
+        addafter("Create &Warehouse Shipment")
+        {
+            action("BET FN Create Whse. Shipment (Pick.Prop.)")
+            {
+                ApplicationArea = All;
+                Caption = 'Create Whs.Ship. (Pick.Prop.)';
+                ToolTip = 'Creates a picking proposal for all order lines with a shipment date less than or equal to the work date. The lines are allocated, and if sufficient allocable inventory is available, a warehouse shipment is created.';
+                Image = PickLines;
+                Visible = ShowFashionWhseShipmentCreationAction;
+
+                trigger OnAction()
+                var
+                    BETFNPickingProposalMgt: Codeunit "BET FN Picking Proposal Mgt";
+                begin
+                    // [licensing]
+                    BETFNLicenseCheckMgt.CheckLicense();
+
+                    Clear(BETFNPickingProposalMgt);
+                    BETFNPickingProposalMgt.CreatePickingPropFromSalesOrder(Rec, true, false, true); // ShowWhseShipment,ReleaseWhsShipment,AskConfirm
+                end;
+            }
+        }
+
         addafter(PostedSalesInvoices)
         {
             action("BET FN PostedSalesInvoices_FN")
@@ -176,6 +204,14 @@ pageextension 5407905 "BET FN Sales Order List Ext" extends "Sales Order List"
         }
     }
 
+    trigger OnOpenPage()
+    var
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+    begin
+        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+        UpdateWhseShipmentCreationActionVisibility();
+    end;
+
     trigger OnAfterGetRecord()
     var
         SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
@@ -185,8 +221,18 @@ pageextension 5407905 "BET FN Sales Order List Ext" extends "Sales Order List"
     end;
 
     var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
         NoAttention_G: Boolean;
         ShipDateStyle_G: Text;
+        ShowMicrosoftWhseShipmentCreationAction: Boolean;
+        ShowFashionWhseShipmentCreationAction: Boolean;
+
+    local procedure UpdateWhseShipmentCreationActionVisibility()
+    begin
+        ShowMicrosoftWhseShipmentCreationAction := BETFNFashionSetup."Show Whse. Shpt. Crt. in SO" in [BETFNFashionSetup."Show Whse. Shpt. Crt. in SO"::All, BETFNFashionSetup."Show Whse. Shpt. Crt. in SO"::Microsoft];
+        ShowFashionWhseShipmentCreationAction := BETFNFashionSetup."Show Whse. Shpt. Crt. in SO" in [BETFNFashionSetup."Show Whse. Shpt. Crt. in SO"::All, BETFNFashionSetup."Show Whse. Shpt. Crt. in SO"::Fashion];
+    end;
 
     /// <summary>
     /// BETFNGetSelectionFilter.
