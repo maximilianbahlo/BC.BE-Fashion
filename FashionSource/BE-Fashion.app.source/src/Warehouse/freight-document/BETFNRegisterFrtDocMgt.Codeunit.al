@@ -181,7 +181,6 @@ codeunit 5407717 "BET FN Register Frt Doc Mgt"
         CancelledByUserErr: Label 'Canceled by User. ';
         NoLinesToPostErr: Label 'No Lines to post.';
         PostLogisticDocumentsQst: Label 'Do you want to post logistic documents?\Continue?';
-        ProgrammingErrorErr: Label 'Programming error';
         IsHandled: Boolean;
     begin
         IsHandled := false;
@@ -209,8 +208,6 @@ codeunit 5407717 "BET FN Register Frt Doc Mgt"
         //Zeilen Zusammensammeln, und WA Buchen
         TempWarehouseShipmentHeader_LTT.Reset();
         TempWarehouseShipmentHeader_LTT.DeleteAll();
-        if not TempWarehouseShipmentHeader_LTT.IsTemporary() then
-            Error(ProgrammingErrorErr);
 
         if FreightDocumentLineArchive_LT.FindSet(false) then
             repeat
