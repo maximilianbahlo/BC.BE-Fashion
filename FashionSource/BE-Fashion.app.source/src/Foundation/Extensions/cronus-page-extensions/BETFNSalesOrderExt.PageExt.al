@@ -790,7 +790,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
             {
                 ApplicationArea = All;
                 Caption = 'Create Whs.Ship. (Pick.Prop.)';
-                ToolTip = 'Create Whs.Ship. (Pick.Prop.)';
+                ToolTip = 'Creates a picking proposal for all order lines with a shipment date less than or equal to the work date. The lines are allocated, and if sufficient allocable inventory is available, a warehouse shipment is created.';
                 Image = PickLines;
 
                 trigger OnAction()
@@ -801,7 +801,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                     BETFNLicenseCheckMgt.CheckLicense();
 
                     Clear(BETFNPickingProposalMgt);
-                    BETFNPickingProposalMgt.CreatePickingPropFromSalesOrder(Rec, true, false, true);  // ShowWhseShipment,ReleaseWhsShipment,AskConfirm
+                    BETFNPickingProposalMgt.CreatePickingPropFromSalesOrderFromSalesOrderPage(Rec, true, false, true);  // ShowWhseShipment,ReleaseWhsShipment,AskConfirm
                 end;
             }
         }

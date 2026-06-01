@@ -1945,6 +1945,11 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
     end;
 
     procedure PickProposalFromSingleOrder(SalesHeader_PT: Record "Sales Header"; ShowWhseShipments_P: Boolean; ReleaseWhseShipments_P: Boolean)
+    begin
+        PickProposalFromSingleOrderInternal(SalesHeader_PT, ShowWhseShipments_P, ReleaseWhseShipments_P, false);
+    end;
+
+    local procedure PickProposalFromSingleOrderInternal(SalesHeader_PT: Record "Sales Header"; ShowWhseShipments_P: Boolean; ReleaseWhseShipments_P: Boolean; ApplyShipmentDateWorkDateFilter_P: Boolean)
     var
         CustomerBlockReason_LT: Record "BET FN Customer Block Reason";
         PickingProposalAggregation_LT: Record "BET FN Picking Proposal Agg";
@@ -1996,6 +2001,8 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         SalesLine_LT.SetRange("Document No.", SalesHeader_PT."No.");
         SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
         SalesLine_LT.SetFilter("Outstanding Quantity", '<>%1', 0);
+        if ApplyShipmentDateWorkDateFilter_P then
+            SalesLine_LT.SetFilter("Shipment Date", '..%1', WorkDate());
 
         NextLineNo_L := 0;
         Clear(PickingProposalMgt_LC);
@@ -2005,6 +2012,8 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
 
         Clear(PickingProposalPresFilter_LT);
         PickingProposalPresFilter_LT.SetFilter("Sales Document No.", SalesHeader_PT."No.");
+        if ApplyShipmentDateWorkDateFilter_P then
+            PickingProposalPresFilter_LT.SetFilter("Shipment Date", '..%1', WorkDate());
 
         PickingProposalMgt_LC.Preselection(PickingProposalPresFilter_LT, PickingProposalHeader_LT, true, '', '', '');
         PickingProposalMgt_LC.AllocateSalesOrderLines(SalesLine_LT, PickingProposalHeader_LT, NextLineNo_L, SalesHeader_PT."BET FN Customer Block Rsn Code");
@@ -2273,6 +2282,16 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
     end;
 
     procedure CreatePickingPropFromSalesOrder(SalesHeader_PT: Record "Sales Header"; ShowWhseShipments_P: Boolean; ReleaseWhseShipments_P: Boolean; AskConfirm_P: Boolean)
+    begin
+        CreatePickingPropFromSalesOrderInternal(SalesHeader_PT, ShowWhseShipments_P, ReleaseWhseShipments_P, AskConfirm_P, false);
+    end;
+
+    procedure CreatePickingPropFromSalesOrderFromSalesOrderPage(SalesHeader_PT: Record "Sales Header"; ShowWhseShipments_P: Boolean; ReleaseWhseShipments_P: Boolean; AskConfirm_P: Boolean)
+    begin
+        CreatePickingPropFromSalesOrderInternal(SalesHeader_PT, ShowWhseShipments_P, ReleaseWhseShipments_P, AskConfirm_P, true);
+    end;
+
+    local procedure CreatePickingPropFromSalesOrderInternal(SalesHeader_PT: Record "Sales Header"; ShowWhseShipments_P: Boolean; ReleaseWhseShipments_P: Boolean; AskConfirm_P: Boolean; ApplyShipmentDateWorkDateFilter_P: Boolean)
     var
         ConfirmManagement: Codeunit "Confirm Management";
         CreatePickingListForSalesOrderQst: Label 'Do you want to create a picking list for sales order %1?', Comment = '%1';
@@ -2284,7 +2303,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                 if not ConfirmManagement.GetResponse(StrSubstNo(CreatePickingListForSalesOrderQst, SalesHeader_PT."No."), false) then
                     exit;
 
-            PickProposalFromSingleOrder(SalesHeader_PT, ShowWhseShipments_P, ReleaseWhseShipments_P);
+            PickProposalFromSingleOrderInternal(SalesHeader_PT, ShowWhseShipments_P, ReleaseWhseShipments_P, ApplyShipmentDateWorkDateFilter_P);
         end
     end;
 

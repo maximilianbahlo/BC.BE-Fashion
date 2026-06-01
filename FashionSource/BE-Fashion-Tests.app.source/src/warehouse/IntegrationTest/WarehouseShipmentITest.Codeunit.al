@@ -352,6 +352,81 @@ codeunit 92060 "Warehouse Shipment ITest"
         BETFNHelpersSetup.DisableFNWhseEntryPosting();
     end;
 
+    [Test]
+    procedure CreateWhseShipmentFromSalesOrderPage_FiltersFutureShipmentDate()
+    var
+        Location: Record Location;
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        WarehouseShipmentLine: Record "Warehouse Shipment Line";
+        BETFNPickingProposalLine: Record "BET FN Picking Proposal Line";
+        BETFNPickingProposalMgt: Codeunit "BET FN Picking Proposal Mgt";
+        EligibleLineNo: Integer;
+        IneligibleLineNo: Integer;
+        SalesLineCountErr: Label 'Expected exactly 2 item sales lines for sales order %1.', Comment = '%1';
+    begin
+        // [FEATURE] [Sales] [FN WHS]
+        // [SCENARIO] Create warehouse shipment from sales order page method and verify only lines with Shipment Date <= WorkDate are allocated and shipped.
+
+        // [GIVEN] Setup and a released sales order with two item lines
+        Initialize();
+        LibrarySales.SetStockoutWarning(false);
+        Location.Get(GetDefaultShipmentLocationCode());
+        SalesScenario.CreateSalesOrder_FN(SalesHeader, Location.Code, false, '', 2);
+
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.SetRange(Type, SalesLine.Type::Item);
+        Assert.RecordCount(SalesLine, 2);
+
+        SalesLine.FindFirst();
+        EligibleLineNo := SalesLine."Line No.";
+        SalesLine.Validate("Shipment Date", WorkDate());
+        SalesLine.Modify();
+
+        SalesLine.FindLast();
+        IneligibleLineNo := SalesLine."Line No.";
+        SalesLine.Validate("Shipment Date", WorkDate() + 1);
+        SalesLine.Modify();
+
+        if EligibleLineNo = IneligibleLineNo then
+            Error(SalesLineCountErr, SalesHeader."No.");
+
+        WhseShipmentScenario.CreateInventory(SalesHeader);
+        LibrarySales.ReleaseSalesDocument(SalesHeader);
+
+        // [WHEN] Create picking proposal/warehouse shipment from the sales order page-specific method
+        BETFNPickingProposalMgt.CreatePickingPropFromSalesOrderFromSalesOrderPage(SalesHeader, false, false, false);
+
+        // [THEN] Only the line with Shipment Date <= WorkDate is allocated
+        BETFNPickingProposalLine.Reset();
+        BETFNPickingProposalLine.SetRange("Source Type", Database::"Sales Line");
+        BETFNPickingProposalLine.SetRange("Source Subtype", SalesHeader."Document Type");
+        BETFNPickingProposalLine.SetRange("Source No.", SalesHeader."No.");
+        BETFNPickingProposalLine.SetRange("Source Line No.", EligibleLineNo);
+        Assert.RecordIsNotEmpty(BETFNPickingProposalLine);
+
+        BETFNPickingProposalLine.SetRange("Source Line No.", IneligibleLineNo);
+        Assert.RecordIsEmpty(BETFNPickingProposalLine);
+
+        // [THEN] Only the line with Shipment Date <= WorkDate is added to warehouse shipment
+        WarehouseShipmentLine.Reset();
+        WarehouseShipmentLine.SetRange("Source Type", Database::"Sales Line");
+        WarehouseShipmentLine.SetRange("Source Subtype", SalesHeader."Document Type");
+        WarehouseShipmentLine.SetRange("Source No.", SalesHeader."No.");
+        Assert.RecordCount(WarehouseShipmentLine, 1);
+
+        WarehouseShipmentLine.SetRange("Source Line No.", EligibleLineNo);
+        Assert.RecordIsNotEmpty(WarehouseShipmentLine);
+
+        WarehouseShipmentLine.SetRange("Source Line No.", IneligibleLineNo);
+        Assert.RecordIsEmpty(WarehouseShipmentLine);
+
+        // [TEARDOWN]
+        LibrarySales.SetStockoutWarning(true);
+    end;
+
     /// <summary>
     /// Returns true for confirm
     /// </summary>
