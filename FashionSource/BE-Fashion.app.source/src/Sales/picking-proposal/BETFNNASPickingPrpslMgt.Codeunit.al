@@ -142,7 +142,7 @@ codeunit 5407734 "BET FN NAS Picking Prpsl Mgt"
     local procedure ApplyBatchSetupToPickingProposalHeader(var PickingProposalHeader: Record "BET FN Picking Proposal Header"; PickingPrpslBatSetup: Record "BET FN Picking Prpsl Bat Setup")
     begin
         PickingProposalHeader.Validate("Threshold Value", PickingPrpslBatSetup."Threshold Value");
-        PickingProposalHeader.Validate("Use Threshold Value", PickingPrpslBatSetup."Use Threshold Value");
+        PickingProposalHeader.Validate("Use Threshold Value", PickingPrpslBatSetup."Threshold Value" > 0);
     end;
 }
 

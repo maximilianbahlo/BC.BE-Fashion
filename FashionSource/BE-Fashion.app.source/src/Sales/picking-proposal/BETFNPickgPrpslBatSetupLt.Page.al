@@ -60,6 +60,10 @@ page 5407853 "BET FN PickgPrpsl Bat Setup Lt"
                 }
                 field("Use Threshold Value"; Rec."Use Threshold Value")
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#49114 Pending removal - not needed in batch process, will be removed in version 30.0.';
+                    ObsoleteTag = '28.1';
+                    Visible = false;
                 }
             }
         }

@@ -42,13 +42,15 @@ page 5407854 "BET FN PickgPrpsl Bat SetupCrd"
 
                     trigger OnValidate()
                     begin
-                        SetUseThresholdValueEditable();
                         CurrPage.Update(false);
                     end;
                 }
                 field("Use Threshold Value"; Rec."Use Threshold Value")
                 {
-                    Editable = UseThresholdValueEditable_G;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#49114 Pending removal - not needed in batch process, will be removed in version 30.0.';
+                    ObsoleteTag = '28.1';
+                    Visible = false;
                 }
                 field(Sequence; Rec.Sequence)
                 {
@@ -204,15 +206,9 @@ page 5407854 "BET FN PickgPrpsl Bat SetupCrd"
         }
     }
 
-    trigger OnAfterGetCurrRecord()
-    begin
-        SetUseThresholdValueEditable();
-    end;
-
     var
         MonthlyEdit_G: Boolean;
         SpecialDayEdit_G: Boolean;
-        UseThresholdValueEditable_G: Boolean;
         WeeklyEdit_G: Boolean;
 
     procedure SetEdit(PickingProposalBatchSetup_PT: Record "BET FN Picking Prpsl Bat Setup"; FromOpen_P: Boolean)
@@ -221,7 +217,6 @@ page 5407854 "BET FN PickgPrpsl Bat SetupCrd"
         WeeklyEdit_G := false;
         MonthlyEdit_G := false;
         SpecialDayEdit_G := false;
-        SetUseThresholdValueEditable();
         case PickingProposalBatchSetup_PT.Interval of
             Rec.Interval::Weekly:
                 WeeklyEdit_G := true;
@@ -235,11 +230,6 @@ page 5407854 "BET FN PickgPrpsl Bat SetupCrd"
                 end;
         end;
         CurrPage.Update(false);
-    end;
-
-    local procedure SetUseThresholdValueEditable()
-    begin
-        UseThresholdValueEditable_G := Rec."Threshold Value" <> 0;
     end;
 }
 
