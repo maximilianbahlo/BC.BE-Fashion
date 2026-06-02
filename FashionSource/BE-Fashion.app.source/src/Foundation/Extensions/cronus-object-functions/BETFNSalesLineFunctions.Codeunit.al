@@ -352,6 +352,9 @@ codeunit 5079401 "BET FN Sales Line Functions"
         if IsHandled then
             exit(Result);
 
+        if SalesLine_PT."BET FN Price From Sales Inv No" <> '' then
+            exit(true);
+
         // Übernommen aus TAB37
         SalesInvoiceLine_LT.Reset();
         SalesInvoiceLine_LT.SetCurrentKey("No.", "Variant Code", "Bill-to Customer No.", Type);
