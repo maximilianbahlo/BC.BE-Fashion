@@ -1,0 +1,28 @@
+{
+    "name": "DemoFashionRuleSets",
+    "description": "BE-terna Fashion Demo Rules - relaxed ruleset for demo data app",
+    "generalAction": "Hidden",
+    "includedRuleSets": [
+        {
+            "action": "Default",
+            "path": "./ALCop.ruleset.json"
+        }
+    ],
+    "rules": [
+        {
+            "id": "AA0218",
+            "action": "None",
+            "justification": "[Demo] Tooltip not required for demo app"
+        },
+        {
+            "id": "AS0130",
+            "action": "None",
+            "justification": "[Demo] Same unqualified name in dependencies - not a problem for demo"
+        },
+        {
+            "id": "AA0210",
+            "action": "None",
+            "justification": "[Demo] Table key field check - not required for demo"
+        }
+    ]
+}

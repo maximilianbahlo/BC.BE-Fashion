@@ -36,6 +36,9 @@ FashionDemo/BE-Fashion-Demo.app.source/*.docx
 FashionDemo/BE-Fashion-Demo.app.source/AppSourceCop.json
 FashionDemo/BE-Fashion-Demo.app.source/.vscode/launch.json
 
+# Auto-DemoData Agent (generated prompt, transient)
+.github/prompts/demodata-agent-prompt.md
+
 # AL-Go
 *.app
 *.flf

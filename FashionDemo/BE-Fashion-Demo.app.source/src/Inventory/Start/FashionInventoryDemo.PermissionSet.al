@@ -1,5 +1,6 @@
 namespace BeTerna.Fashion.Demo.Inventory;
 
+using BeTerna.Fashion.Inventory.Availability.Entry;
 using Microsoft.DemoData.Foundation;
 using Microsoft.Foundation.NoSeries;
 using Microsoft.Foundation.UOM;
@@ -22,6 +23,7 @@ permissionset 5594451 "Fashion Inventory Demo"
     Permissions =
         codeunit "All Address Labels" = X,
         codeunit "BE-Fashion Inventory Impl" = X,
+        codeunit "Create Availability Entries" = X,
         codeunit "Create Brand" = X,
         codeunit "Create Cancel Reason" = X,
         codeunit "Create Colour" = X,
@@ -63,6 +65,7 @@ permissionset 5594451 "Fashion Inventory Demo"
         codeunit "Inventory Size Labels" = X,
         codeunit "Inventory Variant Code Labels" = X,
         codeunit "Lot Labels" = X,
+        tabledata "Availability Entry" = rIMD,
         tabledata "BET FN Accessory" = rIMD,
         tabledata "BET FN Admeasurement Scale" = rIMD,
         tabledata "BET FN Admeasurement Template" = rIMD,

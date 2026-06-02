@@ -15,6 +15,7 @@ codeunit 5240888 "Create Merchandise No Series"
 
     trigger OnRun()
     begin
+        CreateProcessChainDocumentNoSeries();
         CreateItemRequestNoSeries();
     end;
 
@@ -27,6 +28,17 @@ codeunit 5240888 "Create Merchandise No Series"
             exit(NoSeries.Code);
 
         CreateCoreNoSeries.CreateNoSeriesCode(NoSeries, MerchandiseLabels.GetItemRequestsLbl(), MerchandiseLabels.GetItemRequestsLbl(), true, false, 'IR0001', 'IR9999');
+        exit(NoSeries.Code);
+    end;
+
+    procedure CreateProcessChainDocumentNoSeries(): Code[20]
+    begin
+        Clear(NoSeries);
+
+        if NoSeries.Get('PROC') then
+            exit(NoSeries.Code);
+
+        CreateCoreNoSeries.CreateNoSeriesCode(NoSeries, 'PROC', 'Process Chain Document ', true, false, 'PROC0001', 'PROC9999');
         exit(NoSeries.Code);
     end;
 }

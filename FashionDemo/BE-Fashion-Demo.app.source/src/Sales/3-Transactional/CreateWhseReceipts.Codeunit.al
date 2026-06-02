@@ -28,6 +28,7 @@ codeunit 5399167 "Create Whse Receipts"
     begin
         EnsureWarehouseEmployee(LocationModule.CreateLocationCentralWarehouseWholesale());
         EnsureWarehouseEmployee(LocationModule.CreateLocationFloatingGoodsCentralWarehouse());
+        EnsureWarehouseEmployee(LocationModule.CreateLocationCentralWarehouseBinManaged());
         EnsureWarehouseEmployee(LocationModule.CreateLocationLeipzig());
         EnsureWarehouseEmployee(LocationModule.CreateLocationVienna());
         EnsureWarehouseEmployee(LocationModule.CreateLocationMunich());
@@ -53,6 +54,9 @@ codeunit 5399167 "Create Whse Receipts"
         CreateWhseReceipt_14_Vienna_Open();
         CreateWhseReceipt_15_Munich_Open();
         CreateWhseReceipt_16_Munich_Open();
+
+        // 1 Warehouse Receipt for Central Warehouse Bin Managed (Location 03)
+        CreateWhseReceipt_17_CentralWH03_Open();
     end;
 
     local procedure CreateWhseReceipt_01_Open()
@@ -483,6 +487,36 @@ codeunit 5399167 "Create Whse Receipts"
             CopyStr(VariantModule.CreateItemMensSuitFlintZephyrVariant1().Code, 1, 10), 12);
         InsertWhseReceiptLine(WhseReceiptNo, LineNo, LocationCode, FashionItem.CreateItemMensSuitFlintZephyr(),
             CopyStr(VariantModule.CreateItemMensSuitFlintZephyrVariant2().Code, 1, 10), 12);
+    end;
+
+    // --- Central Warehouse Bin Managed (Location 03) ---
+
+    local procedure CreateWhseReceipt_17_CentralWH03_Open()
+    var
+        WhseReceiptNo: Code[20];
+        LocationCode: Code[10];
+        LineNo: Integer;
+    begin
+        LocationCode := LocationModule.CreateLocationCentralWarehouseBinManaged();
+        WhseReceiptNo := InsertWhseReceipt(
+            LocationCode,
+            VendorModule.CreateVendorEleganceAGSpA(),
+            Labels.GetVendInvNo017Tok(),
+            CalcDate('<+20D>', WorkDate()),
+            TransportModule.CreateTruckTransportMethod(), EntryExitModule.CreateAntwerpEntryExitPoint(), EntryExitModule.CreateHamburgEntryExitPoint(),
+            Labels.GetBolNo017Tok(), ContainerModule.CreateContainerType40FT(),
+            Labels.GetContNo017Tok(), 75, Enum::"BET FN Whse Rcpt Type of Shpt."::Package,
+            18.4, 3200, Labels.GetCustomsRegNo017Tok(), false);
+
+        if WhseReceiptNo = '' then
+            exit;
+
+        InsertWhseReceiptLine(WhseReceiptNo, LineNo, LocationCode, FashionItem.CreateItemPulloverDrapes(),
+            CopyStr(VariantModule.CreateItemPulloverDrapesVariant1().Code, 1, 10), 30);
+        InsertWhseReceiptLine(WhseReceiptNo, LineNo, LocationCode, FashionItem.CreateItemPulloverDrapes(),
+            CopyStr(VariantModule.CreateItemPulloverDrapesVariant2().Code, 1, 10), 25);
+        InsertWhseReceiptLine(WhseReceiptNo, LineNo, LocationCode, FashionItem.CreateItemVestRadiant(),
+            CopyStr(VariantModule.CreateItemVestRadiantVariant1().Code, 1, 10), 20);
     end;
 
     local procedure InsertWhseReceipt(

@@ -37,6 +37,7 @@ codeunit 5399163 "PurchOrder WhseRcpt Labels"
         VendInvNo014Tok: Label 'INV-2027-01490', Locked = true, MaxLength = 35;
         VendInvNo015Tok: Label 'INV-2027-01512', Locked = true, MaxLength = 35;
         VendInvNo016Tok: Label 'INV-2027-01645', Locked = true, MaxLength = 35;
+        VendInvNo017Tok: Label 'INV-2027-01778', Locked = true, MaxLength = 35;
 
         // Vendor Shipment Numbers
         VendShipNo001Tok: Label '210115-MB1', Locked = true, MaxLength = 35;
@@ -73,6 +74,7 @@ codeunit 5399163 "PurchOrder WhseRcpt Labels"
         BolNo014Tok: Label 'BOL-HK-2027-014', Locked = true, MaxLength = 20;
         BolNo015Tok: Label 'BOL-SH-2027-015', Locked = true, MaxLength = 20;
         BolNo016Tok: Label 'BOL-NB-2027-016', Locked = true, MaxLength = 20;
+        BolNo017Tok: Label 'BOL-HH-2027-017', Locked = true, MaxLength = 20;
 
         // Container Numbers
         ContNo001Tok: Label 'MSCU-2027-45821', Locked = true, MaxLength = 20;
@@ -91,6 +93,7 @@ codeunit 5399163 "PurchOrder WhseRcpt Labels"
         ContNo014Tok: Label 'HLXU-2027-88012', Locked = true, MaxLength = 20;
         ContNo015Tok: Label 'EISU-2027-11456', Locked = true, MaxLength = 20;
         ContNo016Tok: Label 'MAEU-2027-33678', Locked = true, MaxLength = 20;
+        ContNo017Tok: Label 'MSCU-2027-55901', Locked = true, MaxLength = 20;
 
         // Customs Registration Numbers
         CustomsRegNo001Tok: Label 'DE/2027/IMP/00145', Locked = true, MaxLength = 30;
@@ -109,6 +112,7 @@ codeunit 5399163 "PurchOrder WhseRcpt Labels"
         CustomsRegNo014Tok: Label 'AT/2027/IMP/01490', Locked = true, MaxLength = 30;
         CustomsRegNo015Tok: Label 'DE/2027/IMP/01512', Locked = true, MaxLength = 30;
         CustomsRegNo016Tok: Label 'DE/2027/IMP/01645', Locked = true, MaxLength = 30;
+        CustomsRegNo017Tok: Label 'DE/2027/IMP/01778', Locked = true, MaxLength = 30;
 
     // Container Type Codes
     procedure GetContainerType20FTTok(): Code[20]
@@ -241,6 +245,11 @@ codeunit 5399163 "PurchOrder WhseRcpt Labels"
     procedure GetVendInvNo016Tok(): Code[35]
     begin
         exit(VendInvNo016Tok);
+    end;
+
+    procedure GetVendInvNo017Tok(): Code[35]
+    begin
+        exit(VendInvNo017Tok);
     end;
 
     // Vendor Shipment Numbers
@@ -405,6 +414,11 @@ codeunit 5399163 "PurchOrder WhseRcpt Labels"
         exit(BolNo016Tok);
     end;
 
+    procedure GetBolNo017Tok(): Code[20]
+    begin
+        exit(BolNo017Tok);
+    end;
+
     // Container Numbers
     procedure GetContNo001Tok(): Code[20]
     begin
@@ -486,6 +500,11 @@ codeunit 5399163 "PurchOrder WhseRcpt Labels"
         exit(ContNo016Tok);
     end;
 
+    procedure GetContNo017Tok(): Code[20]
+    begin
+        exit(ContNo017Tok);
+    end;
+
     // Customs Registration Numbers
     procedure GetCustomsRegNo001Tok(): Text[30]
     begin
@@ -565,5 +584,10 @@ codeunit 5399163 "PurchOrder WhseRcpt Labels"
     procedure GetCustomsRegNo016Tok(): Text[30]
     begin
         exit(CustomsRegNo016Tok);
+    end;
+
+    procedure GetCustomsRegNo017Tok(): Text[30]
+    begin
+        exit(CustomsRegNo017Tok);
     end;
 }

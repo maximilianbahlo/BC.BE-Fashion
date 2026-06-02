@@ -1,0 +1,173 @@
+name: Auto-DemoData Generation
+
+on:
+  pull_request:
+    types: [labeled]
+    branches:
+      - main
+      - "release/**"
+
+  workflow_dispatch:
+    inputs:
+      path:
+        description: "Source folder to scan (repo-relative, e.g. FashionSource/BE-Fashion.app.source/src/PDM/process-chain)"
+        required: true
+        type: string
+      branch:
+        description: "Branch to commit generated files to"
+        required: false
+        default: "Demo-Agent"
+        type: string
+      dry_run:
+        description: "Only generate prompt, do not write files"
+        required: false
+        default: false
+        type: boolean
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  generate-demo-data:
+    name: Generate Demo Data
+    runs-on: ubuntu-latest
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      github.event.label.name == 'CreateDemoData'
+    permissions:
+      contents: write
+      pull-requests: write
+
+    steps:
+      - name: Resolve target branch
+        id: resolve-branch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            echo "ref=${{ github.event.pull_request.head.ref }}" >> $GITHUB_OUTPUT
+          else
+            TARGET="${{ inputs.branch }}"
+            if gh api "repos/${{ github.repository }}/branches/${TARGET}" > /dev/null 2>&1; then
+              echo "ref=${TARGET}" >> $GITHUB_OUTPUT
+            else
+              echo "::warning::Branch '${TARGET}' does not exist. Falling back to default branch '${{ github.event.repository.default_branch }}'."
+              echo "ref=${{ github.event.repository.default_branch }}" >> $GITHUB_OUTPUT
+            fi
+          fi
+
+      - name: Checkout PR branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.resolve-branch.outputs.ref }}
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Fetch base branch
+        if: github.event_name == 'pull_request'
+        run: git fetch origin ${{ github.event.pull_request.base.ref }}
+
+      - name: Run DemoData Generation Script (PR mode)
+        if: github.event_name == 'pull_request'
+        id: generate-pr
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          pwsh -NoProfile -File ./scripts/DemoDataAgent/Invoke-DemoDataGeneration.ps1 \
+            -BaseBranch "origin/${{ github.event.pull_request.base.ref }}" \
+            -Verbose
+
+      - name: Run DemoData Generation Script (manual mode)
+        if: github.event_name == 'workflow_dispatch'
+        id: generate-manual
+        shell: pwsh
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $dryRunParam = @{}
+          if ('${{ inputs.dry_run }}' -eq 'true') { $dryRunParam['DryRun'] = $true }
+          ./scripts/DemoDataAgent/Invoke-DemoDataGeneration.ps1 -Path '${{ inputs.path }}' @dryRunParam -Verbose
+
+      - name: Commit generated files and create PR
+        if: >-
+          success() &&
+          (github.event_name == 'pull_request' || inputs.dry_run != 'true') &&
+          (steps.generate-pr.outcome == 'success' || steps.generate-manual.outcome == 'success')
+        id: commit
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          
+          # Add only demo app files
+          git add FashionDemo/BE-Fashion-Demo.app.source/src/
+          
+          # Check if there are changes to commit
+          if git diff --cached --quiet; then
+            echo "No demo data files generated. Nothing to commit."
+            echo "committed=false" >> $GITHUB_OUTPUT
+            exit 0
+          fi
+
+          # Determine target branch (the branch that triggered this)
+          TARGET_BRANCH="${{ steps.resolve-branch.outputs.ref }}"
+          DEMO_BRANCH="auto-demodata/${TARGET_BRANCH}"
+
+          # Create a new branch for the demo data
+          git checkout -b "${DEMO_BRANCH}"
+          git commit -m "feat(demo): auto-generate demo data"
+          git push --force-with-lease origin "${DEMO_BRANCH}"
+
+          # Create a PR targeting the source branch
+          EXISTING_PR=$(gh pr list --head "${DEMO_BRANCH}" --base "${TARGET_BRANCH}" --json number --jq '.[0].number // empty')
+          if [ -n "${EXISTING_PR}" ]; then
+            echo "PR #${EXISTING_PR} already exists for ${DEMO_BRANCH} → ${TARGET_BRANCH}. Force-pushed update."
+            echo "demo_pr_number=${EXISTING_PR}" >> $GITHUB_OUTPUT
+          else
+            PR_URL=$(gh pr create \
+              --head "${DEMO_BRANCH}" \
+              --base "${TARGET_BRANCH}" \
+              --title "feat(demo): auto-generated demo data for ${TARGET_BRANCH}" \
+              --body "🤖 **Auto-DemoData Agent**
+
+          This PR contains auto-generated demo data for branch \`${TARGET_BRANCH}\`.
+
+          Please review the generated files in \`FashionDemo/BE-Fashion-Demo.app.source/src/\` and merge into your branch when ready.
+
+          ---
+          *Auto-generated by the Auto-DemoData workflow.*")
+            DEMO_PR_NUMBER=$(echo "${PR_URL}" | grep -oP '\d+$')
+            echo "demo_pr_number=${DEMO_PR_NUMBER}" >> $GITHUB_OUTPUT
+          fi
+          echo "committed=true" >> $GITHUB_OUTPUT
+
+      - name: Comment on PR
+        if: github.event_name == 'pull_request' && steps.commit.outputs.committed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh pr comment ${{ github.event.pull_request.number }} --body \
+            "🤖 **Auto-DemoData Agent**: Demo data has been generated and a PR was created.
+            
+            👉 Review & merge **#${{ steps.commit.outputs.demo_pr_number }}** into this branch to include the generated demo data.
+            
+            ---
+            *Triggered by label: CreateDemoData*"
+
+      - name: Comment on PR (no-op)
+        if: >-
+          always() &&
+          github.event_name == 'pull_request' &&
+          steps.commit.outputs.committed != 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh pr comment ${{ github.event.pull_request.number }} --body \
+            "🤖 **Auto-DemoData Agent**: No new demo data needed.
+            
+            All entities in this PR already have demo data coverage, or no relevant data entities were found.
+            
+            ---
+            *Triggered by label: CreateDemoData*"
