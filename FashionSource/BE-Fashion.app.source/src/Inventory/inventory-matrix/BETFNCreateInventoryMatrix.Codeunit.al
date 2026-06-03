@@ -47,15 +47,22 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         Count_L: Integer;
         Index_L: Integer;
         NextLineNo_L: Integer;
+        IsHandled: Boolean;
         ChooseValuesLbl: Label 'Choose values to show.';
         CreateInventoryMatrixLbl: Label 'Create Inventory Matrix               \';
         ItemsLbl: Label 'Items:';
         StatusLbl: Label ' @1@@@@@@@@@@@@@@@@@@@@@@@@@@@@\', Locked = true, Comment = '@1=Progress Percentage';
     begin
+        IsHandled := false;
+        OnBeforeCreateMatrix(InventoryMatrixFilter_PT, InventoryMatrix_PT, ShowInventory_P, ShowSale_P, ShowPurchase_P, ShowSalesOrder_P, ShowPurchaseOrder_P, ShowKeepInStockQty_P, ShowWhsShipment_P, IsHandled);
+        if IsHandled then
+            exit;
+
         Location_LT.Reset();
         if BETFNTypeofSortingGlobal = BETFNTypeofSortingGlobal::"Storemanager Sequence" then
             Location_LT.SetCurrentKey("BET FN Store Manager Sequence");
         Location_LT.SetFilter(Code, InventoryMatrixFilter_PT.GetFilter("Location Filter"));
+        OnAfterSetLocationFiltersAndSorting(Location_LT, InventoryMatrixFilter_PT);
 
         if (not ShowInventory_P) and (not ShowSale_P) and (not ShowPurchase_P) and (not ShowSalesOrder_P) and (not ShowPurchaseOrder_P)
            and (not ShowKeepInStockQty_P)
@@ -2567,6 +2574,15 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
     begin
     end;
 
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateMatrix(var InventoryMatrixFilter: Record "BET FN Inventory Matrix"; var InventoryMatrix: Record "BET FN Inventory Matrix"; ShowInventory: Boolean; ShowSale: Boolean; ShowPurchase: Boolean; ShowSalesOrder: Boolean; ShowPurchaseOrder: Boolean; ShowKeepInStockQty: Boolean; ShowWhsShipment: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterSetLocationFiltersAndSorting(var Location: Record Location; var InventoryMatrixFilter: Record "BET FN Inventory Matrix")
+    begin
+    end;
     #endregion Events
 }
 
