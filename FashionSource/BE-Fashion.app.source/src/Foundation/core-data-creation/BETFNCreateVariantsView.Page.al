@@ -299,8 +299,10 @@ page 5079369 "BET FN Create Variants View"
                     Image = ApplyTemplate;
 
                     trigger OnAction()
+                    var
+                        BETFNCreateVrntsAndMore: Codeunit "BET FN Create Vrnts And More";
                     begin
-                        SetSelectionsAsCurrentColour();
+                        BETFNCreateVrntsAndMore.SetSelectionsAsCurrentColour(Rec);
                     end;
                 }
                 action("Update Item Variants")
@@ -310,8 +312,10 @@ page 5079369 "BET FN Create Variants View"
                     Image = Start;
 
                     trigger OnAction()
+                    var
+                        BETFNCreateVrntsAndMore: Codeunit "BET FN Create Vrnts And More";
                     begin
-                        if UpdateItemVariants() then begin
+                        if BETFNCreateVrntsAndMore.UpdateItemVariants(Rec) then begin
                             PreventOnCloseTrigger := true;
                             CurrPage.Close();
                         end;
@@ -335,8 +339,10 @@ page 5079369 "BET FN Create Variants View"
         PreventOnCloseTrigger: Boolean;
 
     trigger OnAfterGetCurrRecord()
+    var
+        BETFNCreateVrntsAndMore: Codeunit "BET FN Create Vrnts And More";
     begin
-        ShowSize();
+        BETFNCreateVrntsAndMore.ShowSize(Rec, SizeCaption_G);
     end;
 
     trigger OnAfterGetRecord()
@@ -345,16 +351,20 @@ page 5079369 "BET FN Create Variants View"
     end;
 
     trigger OnClosePage()
+    var
+        BETFNCreateVrntsAndMore: Codeunit "BET FN Create Vrnts And More";
     begin
         if not PreventOnCloseTrigger then begin
-            UpdateItemVariants();
-            DeleteTable();
+            BETFNCreateVrntsAndMore.UpdateItemVariants(Rec);
+            BETFNCreateVrntsAndMore.DeleteTable(Rec);
         end;
     end;
 
     trigger OnOpenPage()
+    var
+        BETFNCreateVrntsAndMore: Codeunit "BET FN Create Vrnts And More";
     begin
-        CreateTable();
+        BETFNCreateVrntsAndMore.CreateTable(Rec, ItemNo_G);
         SetFieldsVisible();
         PreventOnCloseTrigger := false;
     end;
@@ -441,6 +451,7 @@ page 5079369 "BET FN Create Variants View"
         ItemNo_G: Code[20];
         SizeCaption_G: array[40] of Code[30];
 
+    [Obsolete('48603 - Moved to CU "BET FN Create Vrnts And More" ', '28.0')]
     procedure ShowSize()
     begin
         Clear(SizeCaption_G);
@@ -486,6 +497,7 @@ page 5079369 "BET FN Create Variants View"
         SizeCaption_G[40] := '11,' + ConvertStr(Rec."Size Run", ',', '.') + ',' + '40' + ',' + Rec."Size 40";
     end;
 
+    [Obsolete('48603 - Moved to CU "BET FN Create Vrnts And More" ', '28.0')]
     procedure CheckIfVariantExists(ItemNo_P: Code[20]; SizeRunCode_P: Code[10]; SizeCode_P: Code[10]; ColourCode_P: Code[35]): Boolean
     var
         ItemVariant_LT: Record "Item Variant";
@@ -499,6 +511,7 @@ page 5079369 "BET FN Create Variants View"
         exit(not ItemVariant_LT.IsEmpty());
     end;
 
+    [Obsolete('48603 - Moved to CU "BET FN Create Vrnts And More" ', '28.0')]
     procedure CreateTable()
     var
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
@@ -550,7 +563,9 @@ page 5079369 "BET FN Create Variants View"
                             FieldRef_L.Value(SizeArray_L[Index_L]);
 
                             FieldRef_L := RecRef_LTR.Field(FieldNo_L + (Rec.FieldNo("Create Variant Size 1") - Rec.FieldNo("Size 1")));
+#pragma warning disable AL0432
                             FieldRef_L.Value(CheckIfVariantExists(Rec."Item No.", SizeRunsAssigned_LT."Size Run",
+#pragma warning restore AL0432
                               SizeArray_L[Index_L], ColoursAssigned_LT."Colour Code"));
                             Index_L := Index_L + 1;
                         end;
@@ -559,6 +574,7 @@ page 5079369 "BET FN Create Variants View"
             until SizeRunsAssigned_LT.Next() = 0;
     end;
 
+    [Obsolete('48603 - Moved to CU "BET FN Create Vrnts And More" ', '28.0')]
     procedure DeleteTable()
     begin
         Rec.Reset();
@@ -566,6 +582,7 @@ page 5079369 "BET FN Create Variants View"
         Rec.DeleteAll();
     end;
 
+    [Obsolete('48603 - Moved to CU "BET FN Create Vrnts And More" ', '28.0')]
     procedure UpdateItemVariants(): Boolean
     var
         CreateVariants_LT: Record "BET FN Create Variants";
@@ -596,7 +613,9 @@ page 5079369 "BET FN Create Variants View"
                     Evaluate(CreateVariantForSize_L, Format(RecRef_LTR.Field(FieldNo_L)));
                     SizeCode_L := Format(RecRef_LTR.Field(FieldNo_L - (Rec.FieldNo("Create Variant Size 1") - Rec.FieldNo("Size 1"))));
                     if CreateVariantForSize_L then begin
+#pragma warning disable AL0432
                         if not CheckIfVariantExists(CreateVariants_LT."Item No.", CreateVariants_LT."Size Run", SizeCode_L,
+#pragma warning restore AL0432
                            CreateVariants_LT.Colour)
                         then begin
                             CreatedVariantCode_L := CreateVariants_LC.CreateNewVariant(CreateVariants_LT."Item No.", CreateVariants_LT.Colour,
@@ -604,8 +623,8 @@ page 5079369 "BET FN Create Variants View"
                             CreatedVariants_L := CreatedVariants_L + 1;
 
                             // check if prices should be added
-                            CheckIfPurchasePriceExists(CreateVariants_LT."Item No.", CreatedVariantCode_L);
-                            CheckIfSalesPriceExists(CreateVariants_LT."Item No.", CreatedVariantCode_L);
+                            CreateVariants_LC.CheckIfPurchasePriceExists(CreateVariants_LT."Item No.", CreatedVariantCode_L);
+                            CreateVariants_LC.CheckIfSalesPriceExists(CreateVariants_LT."Item No.", CreatedVariantCode_L);
                         end;
                     end else begin
                         ItemVariant_LT.Reset();
@@ -629,6 +648,8 @@ page 5079369 "BET FN Create Variants View"
         exit(true);
     end;
 
+
+    [Obsolete('48603 - Moved to CU "BET FN Create Vrnts And More" ', '28.0')]
     procedure SetSelectionsAsCurrentColour()
     var
         CreateVariants_LT: Record "BET FN Create Variants";
@@ -654,6 +675,7 @@ page 5079369 "BET FN Create Variants View"
                 RecRef_LTR.Modify();
             until CreateVariants_LT.Next() = 0;
     end;
+
 
     procedure DefItem(ItemNo_P: Code[20])
     begin
@@ -774,58 +796,5 @@ page 5079369 "BET FN Create Variants View"
         FieldEditable39_G := 38 < SizeRunsTotal_LT."No. of Sizes";
         FieldEditable40_G := 39 < SizeRunsTotal_LT."No. of Sizes";
     end;
-
-    /// <summary>
-    /// Create notification if item variant has no sales price.
-    /// </summary>
-    /// <param name="ItemNo">item no.</param>
-    /// <param name="VariantCode">variant code</param>
-    local procedure CheckIfSalesPriceExists(ItemNo: Code[20]; VariantCode: Code[10])
-    var
-        SPNotification: Notification;
-        NoSalesPriceMsg: Label 'Item %1 is using variant-dependent sales prices. For variant %2 a price may have to be added.', Comment = '%1: Item no., %2: Variant code';
-    begin
-        if VariantPriceListLineExists(Enum::"Price Type"::Sale) then begin
-            SPNotification.Scope := SPNotification.Scope::LocalScope;
-            SPNotification.Message := StrSubstNo(NoSalesPriceMsg, ItemNo, VariantCode);
-            SPNotification.Send();
-        end;
-    end;
-
-    /// <summary>
-    /// Create notification if item variant has no purchase price.
-    /// </summary>
-    /// <param name="ItemNo">item no.</param>
-    /// <param name="VariantCode">variant code</param>
-    local procedure CheckIfPurchasePriceExists(ItemNo: Code[20]; VariantCode: Code[10])
-    var
-        SPNotification: Notification;
-        NoSalesPriceMsg: Label 'Item %1 is using variant-dependent purchases prices. For variant %2 a price may have to be added.', Comment = '%1: Item no., %2: Variant code';
-    begin
-        if VariantPriceListLineExists(Enum::"Price Type"::Purchase) then begin
-            SPNotification.Scope := SPNotification.Scope::LocalScope;
-            SPNotification.Message := StrSubstNo(NoSalesPriceMsg, ItemNo, VariantCode);
-            SPNotification.Send();
-        end;
-    end;
-
-    /// <summary>
-    /// Find price list line for the given parameters.
-    /// </summary>
-    /// <param name="PriceType">Price Type</param>
-    /// <returns>true if price list line exists</returns>
-    local procedure VariantPriceListLineExists(PriceType: Enum "Price Type"): Boolean
-    var
-        PriceListLine: Record "Price List Line";
-    begin
-        PriceListLine.Reset();
-        PriceListLine.SetRange(Status, PriceListLine.Status::Active);
-        PriceListLine.SetRange("Price Type", PriceType);
-        PriceListLine.SetRange("Amount Type", PriceListLine."Amount Type"::Any);
-        PriceListLine.SetFilter("Ending Date", '%1|>=%2', 0D, WorkDate());
-        PriceListLine.SetFilter("Variant Code", '<>%1', '');
-        exit(not PriceListLine.IsEmpty());
-    end;
-
 }
 

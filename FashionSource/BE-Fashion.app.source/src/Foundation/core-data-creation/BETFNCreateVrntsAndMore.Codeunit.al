@@ -364,6 +364,307 @@ codeunit 5079305 "BET FN Create Vrnts And More"
         exit(false);
     end;
 
+    /// <summary>
+    /// Shows the size fields on the UI based on the size run assigned to the item.
+    /// It also fills an array with the size values for the variant creation process.
+    /// </summary>
+    /// <param name="BETFNCreateVariants"></param>
+    /// <param name="SizeCaption_G"></param>
+    procedure ShowSize(BETFNCreateVariants: Record "BET FN Create Variants"; var SizeCaption_G: array[40] of Code[30])
+    begin
+        Clear(SizeCaption_G);
+        SizeCaption_G[1] := '11,' + ConvertStr(BETFNCreateVariants."Size Run", ',', '.') + ',' + '1' + ',' + BETFNCreateVariants."Size 1";
+        SizeCaption_G[2] := '11,' + ConvertStr(BETFNCreateVariants."Size Run", ',', '.') + ',' + '2' + ',' + BETFNCreateVariants."Size 2";
+        SizeCaption_G[3] := '11,' + ConvertStr(BETFNCreateVariants."Size Run", ',', '.') + ',' + '3' + ',' + BETFNCreateVariants."Size 3";
+        SizeCaption_G[4] := '11,' + ConvertStr(BETFNCreateVariants."Size Run", ',', '.') + ',' + '4' + ',' + BETFNCreateVariants."Size 4";
+        SizeCaption_G[5] := '11,' + ConvertStr(BETFNCreateVariants."Size Run", ',', '.') + ',' + '5' + ',' + BETFNCreateVariants."Size 5";
+        SizeCaption_G[6] := '11,' + ConvertStr(BETFNCreateVariants."Size Run", ',', '.') + ',' + '6' + ',' + BETFNCreateVariants."Size 6";
+        SizeCaption_G[7] := '11,' + ConvertStr(BETFNCreateVariants."Size Run", ',', '.') + ',' + '7' + ',' + BETFNCreateVariants."Size 7";
+        SizeCaption_G[8] := '11,' + ConvertStr(BETFNCreateVariants."Size Run", ',', '.') + ',' + '8' + ',' + BETFNCreateVariants."Size 8";
+        SizeCaption_G[9] := '11,' + ConvertStr(BETFNCreateVariants."Size Run", ',', '.') + ',' + '9' + ',' + BETFNCreateVariants."Size 9";
+        SizeCaption_G[10] := '11,' + ConvertStr(BETFNCreateVariants."Size Run", ',', '.') + ',' + '10' + ',' + BETFNCreateVariants."Size 10";
+        SizeCaption_G[11] := '11,' + ConvertStr(BETFNCreateVariants."Size Run", ',', '.') + ',' + '11' + ',' + BETFNCreateVariants."Size 11";
+        SizeCaption_G[12] := '11,' + ConvertStr(BETFNCreateVariants."Size Run", ',', '.') + ',' + '12' + ',' + BETFNCreateVariants."Size 12";
+        SizeCaption_G[13] := '11,' + ConvertStr(BETFNCreateVariants."Size Run", ',', '.') + ',' + '13' + ',' + BETFNCreateVariants."Size 13";
+        SizeCaption_G[14] := '11,' + ConvertStr(BETFNCreateVariants."Size Run", ',', '.') + ',' + '14' + ',' + BETFNCreateVariants."Size 14";
+        SizeCaption_G[15] := '11,' + ConvertStr(BETFNCreateVariants."Size Run", ',', '.') + ',' + '15' + ',' + BETFNCreateVariants."Size 15";
+        SizeCaption_G[16] := '11,' + ConvertStr(BETFNCreateVariants."Size Run", ',', '.') + ',' + '16' + ',' + BETFNCreateVariants."Size 16";
+        SizeCaption_G[17] := '11,' + ConvertStr(BETFNCreateVariants."Size Run", ',', '.') + ',' + '17' + ',' + BETFNCreateVariants."Size 17";
+        SizeCaption_G[18] := '11,' + ConvertStr(BETFNCreateVariants."Size Run", ',', '.') + ',' + '18' + ',' + BETFNCreateVariants."Size 18";
+        SizeCaption_G[19] := '11,' + ConvertStr(BETFNCreateVariants."Size Run", ',', '.') + ',' + '19' + ',' + BETFNCreateVariants."Size 19";
+        SizeCaption_G[20] := '11,' + ConvertStr(BETFNCreateVariants."Size Run", ',', '.') + ',' + '20' + ',' + BETFNCreateVariants."Size 20";
+        SizeCaption_G[21] := '11,' + ConvertStr(BETFNCreateVariants."Size Run", ',', '.') + ',' + '21' + ',' + BETFNCreateVariants."Size 21";
+        SizeCaption_G[22] := '11,' + ConvertStr(BETFNCreateVariants."Size Run", ',', '.') + ',' + '22' + ',' + BETFNCreateVariants."Size 22";
+        SizeCaption_G[23] := '11,' + ConvertStr(BETFNCreateVariants."Size Run", ',', '.') + ',' + '23' + ',' + BETFNCreateVariants."Size 23";
+        SizeCaption_G[24] := '11,' + ConvertStr(BETFNCreateVariants."Size Run", ',', '.') + ',' + '24' + ',' + BETFNCreateVariants."Size 24";
+        SizeCaption_G[25] := '11,' + ConvertStr(BETFNCreateVariants."Size Run", ',', '.') + ',' + '25' + ',' + BETFNCreateVariants."Size 25";
+        SizeCaption_G[26] := '11,' + ConvertStr(BETFNCreateVariants."Size Run", ',', '.') + ',' + '26' + ',' + BETFNCreateVariants."Size 26";
+        SizeCaption_G[27] := '11,' + ConvertStr(BETFNCreateVariants."Size Run", ',', '.') + ',' + '27' + ',' + BETFNCreateVariants."Size 27";
+        SizeCaption_G[28] := '11,' + ConvertStr(BETFNCreateVariants."Size Run", ',', '.') + ',' + '28' + ',' + BETFNCreateVariants."Size 28";
+        SizeCaption_G[29] := '11,' + ConvertStr(BETFNCreateVariants."Size Run", ',', '.') + ',' + '29' + ',' + BETFNCreateVariants."Size 29";
+        SizeCaption_G[30] := '11,' + ConvertStr(BETFNCreateVariants."Size Run", ',', '.') + ',' + '30' + ',' + BETFNCreateVariants."Size 30";
+        SizeCaption_G[31] := '11,' + ConvertStr(BETFNCreateVariants."Size Run", ',', '.') + ',' + '31' + ',' + BETFNCreateVariants."Size 31";
+        SizeCaption_G[32] := '11,' + ConvertStr(BETFNCreateVariants."Size Run", ',', '.') + ',' + '32' + ',' + BETFNCreateVariants."Size 32";
+        SizeCaption_G[33] := '11,' + ConvertStr(BETFNCreateVariants."Size Run", ',', '.') + ',' + '33' + ',' + BETFNCreateVariants."Size 33";
+        SizeCaption_G[34] := '11,' + ConvertStr(BETFNCreateVariants."Size Run", ',', '.') + ',' + '34' + ',' + BETFNCreateVariants."Size 34";
+        SizeCaption_G[35] := '11,' + ConvertStr(BETFNCreateVariants."Size Run", ',', '.') + ',' + '35' + ',' + BETFNCreateVariants."Size 35";
+        SizeCaption_G[36] := '11,' + ConvertStr(BETFNCreateVariants."Size Run", ',', '.') + ',' + '36' + ',' + BETFNCreateVariants."Size 36";
+        SizeCaption_G[37] := '11,' + ConvertStr(BETFNCreateVariants."Size Run", ',', '.') + ',' + '37' + ',' + BETFNCreateVariants."Size 37";
+        SizeCaption_G[38] := '11,' + ConvertStr(BETFNCreateVariants."Size Run", ',', '.') + ',' + '38' + ',' + BETFNCreateVariants."Size 38";
+        SizeCaption_G[39] := '11,' + ConvertStr(BETFNCreateVariants."Size Run", ',', '.') + ',' + '39' + ',' + BETFNCreateVariants."Size 39";
+        SizeCaption_G[40] := '11,' + ConvertStr(BETFNCreateVariants."Size Run", ',', '.') + ',' + '40' + ',' + BETFNCreateVariants."Size 40";
+    end;
+
+    /// <summary>
+    /// Checks if a variant with the same item number, size run, size and colour already exists to avoid creating duplicates.
+    ///  The function is used in the variant creation process to fill the "Create Variant Size" fields
+    ///  which are used as a reference when creating the variants to decide whether a variant should be created or not.
+    /// </summary>
+    /// <param name="ItemNo_P"></param>
+    /// <param name="SizeRunCode_P"></param>
+    /// <param name="SizeCode_P"></param>
+    /// <param name="ColourCode_P"></param>
+    /// <returns></returns>
+    procedure CheckIfVariantExists(ItemNo_P: Code[20]; SizeRunCode_P: Code[10]; SizeCode_P: Code[10]; ColourCode_P: Code[35]): Boolean
+    var
+        ItemVariant_LT: Record "Item Variant";
+    begin
+        ItemVariant_LT.Reset();
+        ItemVariant_LT.SetCurrentKey("Item No.", "BET FN Size Run", "BET FN Size", "BET FN Colour");
+        ItemVariant_LT.SetRange("Item No.", ItemNo_P);
+        ItemVariant_LT.SetRange("BET FN Size Run", SizeRunCode_P);
+        ItemVariant_LT.SetRange("BET FN Size", SizeCode_P);
+        ItemVariant_LT.SetRange("BET FN Colour", ColourCode_P);
+        exit(not ItemVariant_LT.IsEmpty());
+    end;
+
+    /// <summary>
+    /// Creates the records in the "BET FN Create Variants" table based on the colours and size runs assigned to the item.
+    /// </summary>
+    /// <param name="BETFNCreateVariants"></param>
+    /// <param name="ItemNo_G"></param>
+    procedure CreateTable(var BETFNCreateVariants: Record "BET FN Create Variants"; ItemNo_G: Code[20])
+    var
+        ColoursAssigned_LT: Record "BET FN Colours Assigned";
+        SizeRunsAssigned_LT: Record "BET FN Size Runs Assigned";
+        SizesAssigned_LT: Record "BET FN Sizes Assigned";
+        RecRef_LTR: RecordRef;
+        FieldRef_L: FieldRef;
+        SizeArray_L: array[40] of Code[10];
+        FieldNo_L: Integer;
+        Index_L: Integer;
+    begin
+        BETFNCreateVariants.Reset();
+        BETFNCreateVariants.SetRange("Item No.", ItemNo_G);
+        BETFNCreateVariants.DeleteAll();
+
+        BETFNCreateVariants.FilterGroup(2);
+        SizeRunsAssigned_LT.Reset();
+        SizeRunsAssigned_LT.SetCurrentKey("Item No.");
+        SizeRunsAssigned_LT.SetRange("Item No.", ItemNo_G);
+        if SizeRunsAssigned_LT.Find('-') then
+            repeat
+                Clear(SizeArray_L);
+                SizesAssigned_LT.Reset();
+                SizesAssigned_LT.SetCurrentKey("Size Run", Sequence, Size);
+                SizesAssigned_LT.SetRange("Size Run", SizeRunsAssigned_LT."Size Run");
+                if SizesAssigned_LT.Find('-') then begin
+                    Index_L := 1;
+                    repeat
+                        SizeArray_L[Index_L] := SizesAssigned_LT.Size;
+                        Index_L := Index_L + 1;
+                    until SizesAssigned_LT.Next() = 0;
+                end;
+
+                ColoursAssigned_LT.Reset();
+                ColoursAssigned_LT.SetRange("Item No.", ItemNo_G);
+                if ColoursAssigned_LT.Find('-') then
+                    repeat
+                        BETFNCreateVariants.Init();
+                        BETFNCreateVariants."Item No." := ItemNo_G;
+                        BETFNCreateVariants."Size Run" := SizeRunsAssigned_LT."Size Run";
+                        BETFNCreateVariants.Colour := ColoursAssigned_LT."Colour Code";
+                        BETFNCreateVariants."Colour Description" := ColoursAssigned_LT."Colour Description";
+
+                        RecRef_LTR.GetTable(BETFNCreateVariants);
+                        Index_L := 1;
+                        for FieldNo_L := BETFNCreateVariants.FieldNo("Size 1") to BETFNCreateVariants.FieldNo("Size 40") do begin
+                            FieldRef_L := RecRef_LTR.Field(FieldNo_L);
+                            FieldRef_L.Value(SizeArray_L[Index_L]);
+
+                            FieldRef_L := RecRef_LTR.Field(FieldNo_L + (BETFNCreateVariants.FieldNo("Create Variant Size 1") - BETFNCreateVariants.FieldNo("Size 1")));
+                            FieldRef_L.Value(CheckIfVariantExists(BETFNCreateVariants."Item No.", SizeRunsAssigned_LT."Size Run",
+                              SizeArray_L[Index_L], ColoursAssigned_LT."Colour Code"));
+                            Index_L := Index_L + 1;
+                        end;
+                        RecRef_LTR.Insert();
+                    until ColoursAssigned_LT.Next() = 0;
+            until SizeRunsAssigned_LT.Next() = 0;
+    end;
+
+    /// <summary>
+    /// Deletes the records in the "BET FN Create Variants" table for the given item number. This is used to clear the selections after the variant creation process is completed or when the user decides to cancel the process.
+    /// </summary>
+    /// <param name="BETFNCreateVariants"></param>
+    procedure DeleteTable(var BETFNCreateVariants: Record "BET FN Create Variants")
+    begin
+        BETFNCreateVariants.Reset();
+        BETFNCreateVariants.SetRange("Item No.", BETFNCreateVariants."Item No.");
+        BETFNCreateVariants.DeleteAll();
+    end;
+
+    /// <summary>
+    /// Updates the item variants based on the records in the "BET FN Create Variants" table.
+    /// </summary>
+    /// <param name="BETFNCreateVariants"></param>
+    /// <returns></returns>
+    procedure UpdateItemVariants(var BETFNCreateVariants: Record "BET FN Create Variants"): Boolean
+    var
+        CreateVariants_LT: Record "BET FN Create Variants";
+        ItemVariant_LT: Record "Item Variant";
+        CreateVariants_LC: Codeunit "BET FN Create Vrnts And More";
+        ConfirmManagement: Codeunit "Confirm Management";
+        RecRef_LTR: RecordRef;
+        CreateVariantForSize_L: Boolean;
+        CreatedVariantCode_L: Code[10];
+        SizeCode_L: Code[10];
+        CreatedVariants_L: Integer;
+        DeletedVariants_L: Integer;
+        FieldNo_L: Integer;
+        MultipleVariantsFoundErr: Label 'Multiple variants found.';
+        UpdateItemVariantsQst: Label 'Update item variants?';
+        VariantsCreatedDeletedMsg: Label '%1 variant(s) created, %2 variant(s) deleted.', Comment = '%1 %2';
+    begin
+        if not ConfirmManagement.GetResponse(UpdateItemVariantsQst, false) then
+            exit(false);
+
+        CreateVariants_LT.Reset();
+        CreateVariants_LT.SetRange("Item No.", BETFNCreateVariants."Item No.");
+        if CreateVariants_LT.Find('-') then
+            repeat
+                RecRef_LTR.GetTable(CreateVariants_LT);
+                for FieldNo_L := BETFNCreateVariants.FieldNo("Create Variant Size 1") to BETFNCreateVariants.FieldNo("Create Variant Size 40") do begin
+                    //statt:for FieldNo_L := FieldNo("Create Variant Size 1") to FieldNo("Create Variant Size 20") do begin
+                    Evaluate(CreateVariantForSize_L, Format(RecRef_LTR.Field(FieldNo_L)));
+                    SizeCode_L := Format(RecRef_LTR.Field(FieldNo_L - (BETFNCreateVariants.FieldNo("Create Variant Size 1") - BETFNCreateVariants.FieldNo("Size 1"))));
+                    if CreateVariantForSize_L then begin
+                        if not CreateVariants_LC.CheckIfVariantExists(CreateVariants_LT."Item No.", CreateVariants_LT."Size Run", SizeCode_L,
+                           CreateVariants_LT.Colour)
+                        then begin
+                            CreatedVariantCode_L := CreateVariants_LC.CreateNewVariant(CreateVariants_LT."Item No.", CreateVariants_LT.Colour,
+                              CreateVariants_LT."Size Run", SizeCode_L);
+                            CreatedVariants_L := CreatedVariants_L + 1;
+
+                            // check if prices should be added
+                            CheckIfPurchasePriceExists(CreateVariants_LT."Item No.", CreatedVariantCode_L);
+                            CheckIfSalesPriceExists(CreateVariants_LT."Item No.", CreatedVariantCode_L);
+                        end;
+                    end else begin
+                        ItemVariant_LT.Reset();
+                        ItemVariant_LT.SetCurrentKey("Item No.", "BET FN Size Run", "BET FN Size", "BET FN Colour");
+                        ItemVariant_LT.SetRange("Item No.", CreateVariants_LT."Item No.");
+                        ItemVariant_LT.SetRange("BET FN Colour", CreateVariants_LT.Colour);
+                        ItemVariant_LT.SetRange("BET FN Size Run", CreateVariants_LT."Size Run");
+                        ItemVariant_LT.SetRange("BET FN Size", SizeCode_L);
+                        if ItemVariant_LT.FindFirst() then begin
+                            ItemVariant_LT.Delete(true);
+                            if not ItemVariant_LT.IsEmpty() then
+                                Error(MultipleVariantsFoundErr);
+                            DeletedVariants_L := DeletedVariants_L + 1;
+                        end;
+                    end;
+                end;
+            until CreateVariants_LT.Next() = 0;
+
+        Commit(); // preserve all variant changes
+        Message(VariantsCreatedDeletedMsg, CreatedVariants_L, DeletedVariants_L);
+        exit(true);
+    end;
+
+    /// <summary>
+    /// Sets the "Create Variant Size" fields in the "BET FN Create Variants" table which are used as a reference during the variant creation process to decide whether a variant should be created or not based on whether a variant with the same item number, size run, size and colour already exists.
+    /// </summary>
+    /// <param name="BETFNCreateVariants"></param>
+    procedure SetSelectionsAsCurrentColour(var BETFNCreateVariants: Record "BET FN Create Variants")
+    var
+        CreateVariants_LT: Record "BET FN Create Variants";
+        RecRef_LTR: RecordRef;
+        RecRefCurrentColour_LTR: RecordRef;
+        FieldRef_L: FieldRef;
+        CreateVariantForSize_L: Boolean;
+        FieldNo_L: Integer;
+    begin
+        CreateVariants_LT.Reset();
+        CreateVariants_LT.SetRange("Item No.", BETFNCreateVariants."Item No.");
+        CreateVariants_LT.SetRange("Size Run", BETFNCreateVariants."Size Run");
+        if CreateVariants_LT.Find('-') then
+            repeat
+                RecRef_LTR.GetTable(CreateVariants_LT);
+                RecRefCurrentColour_LTR.GetTable(BETFNCreateVariants);
+                for FieldNo_L := BETFNCreateVariants.FieldNo("Create Variant Size 1") to BETFNCreateVariants.FieldNo("Create Variant Size 40") do begin
+                    //statt:for FieldNo_L := FieldNo("Create Variant Size 1") to FieldNo("Create Variant Size 20") do begin
+                    FieldRef_L := RecRef_LTR.Field(FieldNo_L);
+                    Evaluate(CreateVariantForSize_L, Format(RecRefCurrentColour_LTR.Field(FieldNo_L)));
+                    FieldRef_L.Value(CreateVariantForSize_L);
+                end;
+                RecRef_LTR.Modify();
+            until CreateVariants_LT.Next() = 0;
+    end;
+
+
+    /// <summary>
+    /// Create notification if item variant has no sales price.
+    /// </summary>
+    /// <param name="ItemNo">item no.</param>
+    /// <param name="VariantCode">variant code</param>
+    internal procedure CheckIfSalesPriceExists(ItemNo: Code[20]; VariantCode: Code[10])
+    var
+        SPNotification: Notification;
+        NoSalesPriceMsg: Label 'Item %1 is using variant-dependent sales prices. For variant %2 a price may have to be added.', Comment = '%1: Item no., %2: Variant code';
+    begin
+        if VariantPriceListLineExists(Enum::"Price Type"::Sale) then begin
+            SPNotification.Scope := SPNotification.Scope::LocalScope;
+            SPNotification.Message := StrSubstNo(NoSalesPriceMsg, ItemNo, VariantCode);
+            SPNotification.Send();
+        end;
+    end;
+
+    /// <summary>
+    /// Create notification if item variant has no purchase price.
+    /// </summary>
+    /// <param name="ItemNo">item no.</param>
+    /// <param name="VariantCode">variant code</param>
+    internal procedure CheckIfPurchasePriceExists(ItemNo: Code[20]; VariantCode: Code[10])
+    var
+        SPNotification: Notification;
+        NoSalesPriceMsg: Label 'Item %1 is using variant-dependent purchases prices. For variant %2 a price may have to be added.', Comment = '%1: Item no., %2: Variant code';
+    begin
+        if VariantPriceListLineExists(Enum::"Price Type"::Purchase) then begin
+            SPNotification.Scope := SPNotification.Scope::LocalScope;
+            SPNotification.Message := StrSubstNo(NoSalesPriceMsg, ItemNo, VariantCode);
+            SPNotification.Send();
+        end;
+    end;
+
+    /// <summary>
+    /// Find price list line for the given parameters.
+    /// </summary>
+    /// <param name="PriceType">Price Type</param>
+    /// <returns>true if price list line exists</returns>
+    internal procedure VariantPriceListLineExists(PriceType: Enum "Price Type"): Boolean
+    var
+        PriceListLine: Record "Price List Line";
+    begin
+        PriceListLine.Reset();
+        PriceListLine.SetRange(Status, PriceListLine.Status::Active);
+        PriceListLine.SetRange("Price Type", PriceType);
+        PriceListLine.SetRange("Amount Type", PriceListLine."Amount Type"::Any);
+        PriceListLine.SetFilter("Ending Date", '%1|>=%2', 0D, WorkDate());
+        PriceListLine.SetFilter("Variant Code", '<>%1', '');
+        exit(not PriceListLine.IsEmpty());
+    end;
+
+
     [IntegrationEvent(true, false)]
     local procedure OnBeforeCreateNewVariant(ItemNo_P: Code[20]; ColourCode_P: Code[35]; SizeRunCode_P: Code[10]; SizeCode_P: Code[10]; FashNewVariant: Code[10]; var IsHandled: Boolean)
     begin
