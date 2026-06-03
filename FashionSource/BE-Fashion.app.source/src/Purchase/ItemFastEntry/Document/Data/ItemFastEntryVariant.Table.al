@@ -36,7 +36,10 @@ table 5079432 "Item Fast Entry Variant"
         {
             Caption = 'Size Run';
             ToolTip = 'Specifies the size run for the fast entry item.';
-            TableRelation = "BET FN Item Category Size Run"."Size Run" where("Item Category Code" = field("Item Category Code"));
+            TableRelation = if ("Use Master Data Directly" = const(false))
+            "BET FN Item Category Size Run"."Size Run" where("Item Category Code" = field("Item Category Code"))
+            else
+            "BET FN Size Runs Total".Code;
             NotBlank = true;
             Editable = false;
         }
@@ -203,6 +206,12 @@ table 5079432 "Item Fast Entry Variant"
             Caption = 'Internal GTIN Created';
             ToolTip = 'Indicates whether an internal GTIN has been created for the item variant.';
             Editable = false;
+        }
+
+        field(26; "Use Master Data Directly"; Boolean)
+        {
+            Caption = 'Use Master Data Directly';
+            ToolTip = 'Specifies whether to use master data directly';
         }
     }
 

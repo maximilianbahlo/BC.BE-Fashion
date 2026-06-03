@@ -629,6 +629,11 @@ table 5079200 "BET FN Fashion Setup"
             Caption = 'Washing Symbols licensed';
             ToolTip = 'Washing Labels need to be licensed with GINETEX. This field is used to track the license.';
         }
+        field(113; "Use Master Data Directly"; Boolean)
+        {
+            Caption = 'Use Master Data Directly';
+            ToolTip = 'Specifies if Master Data should be used directly. If enabled, TableRelations are resolved against master data instead of vendor-assigned data.';
+        }
         field(122; "Delete Printjobs"; DateFormula)
         {
             Caption = 'Delete Printjobs';

@@ -68,7 +68,7 @@ table 5407711 "BET FN EDI Export Header"
         field(10; Brand; Code[10])
         {
             Caption = 'Brand Code';
-            TableRelation = if ("Document Type" = filter("OUT INVRPT" | "OUT SLSRPT")) "BET FN Brands Assigned"."Brand Code" where("Vendor No." = field("Vendor No."));
+            TableRelation = "BET FN Brand";
             ToolTip = 'Specifies the Brand.';
         }
         field(11; "OUT INVRPT without Entries"; Boolean)

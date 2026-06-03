@@ -103,6 +103,7 @@ codeunit 5079274 "Item Fast Entry Mgt"
     var
         BETFNSizesAssigned: Record "BET FN Sizes Assigned";
         TempItemFastEntryVariant2: Record "Item Fast Entry Variant" temporary;
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         ItemFastEntryItem.TestField("Vendor No.");
         ItemFastEntryItem.TestField("Item Category Code");
@@ -120,6 +121,7 @@ codeunit 5079274 "Item Fast Entry Mgt"
         ItemFastEntryColour.TestField("Sequence Size to");
 
         TempItemFastEntryVariant2.Copy(TempItemFastEntryVariant, true);
+        BETFNFashionSetup.Get();
 
         TempItemFastEntryVariant2.Reset();
         TempItemFastEntryVariant2.SetRange("Primary Key", ItemFastEntryColour."Primary Key");
@@ -140,11 +142,11 @@ codeunit 5079274 "Item Fast Entry Mgt"
         this.OnFilterSizesAssigned_CreateTempItemVariants(ItemFastEntryItem, ItemFastEntryColour, BETFNSizesAssigned);
 
         BETFNSizesAssigned.FindSet(false);  // must exist
-
         repeat
             Clear(TempItemFastEntryVariant2);
             TempItemFastEntryVariant2."Primary Key" := ItemFastEntryColour."Primary Key";
             TempItemFastEntryVariant2."Colour Code" := ItemFastEntryColour."Colour Code";
+            TempItemFastEntryVariant2."Use Master Data Directly" := BETFNFashionSetup."Use Master Data Directly";
             TempItemFastEntryVariant2."Size Run" := ItemFastEntryColour."Size Run";
             TempItemFastEntryVariant2.Size := BETFNSizesAssigned.Size;
             TempItemFastEntryVariant2."Sequence Size" := BETFNSizesAssigned.Sequence;

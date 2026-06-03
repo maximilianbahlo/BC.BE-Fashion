@@ -123,20 +123,21 @@ table 5079206 "BET FN Size Runs Assigned"
         SizeRunsTotal_LT: Record "BET FN Size Runs Total";
         Item_LT: Record Item;
         ItemCategory_LT: Record "Item Category";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         ShowItemCategorySizeRunsAssigned_L: Boolean;
         SizeRunDoesNotExistErr: Label 'Size Run %1 not existing.', Comment = '%1';
         SizeRunNotFoundErr: Label 'Size Run %1 not found.', Comment = '%1';
     begin
         ShowItemCategorySizeRunsAssigned_L := false;
 
-        if Item_LT.Get(SizeRunsAssigned_PT."Item No.") then
-            if ItemCategory_LT.Get(Item_LT."Item Category Code") then begin
-                ItemCategorySizeRun_LT.Reset();
-                ItemCategorySizeRun_LT.SetRange("Item Category Code", ItemCategory_LT.Code);
-                ShowItemCategorySizeRunsAssigned_L := not ItemCategorySizeRun_LT.IsEmpty();
-            end;
-
-
+        BETFNFashionSetup.Get();
+        if not BETFNFashionSetup."Use Master Data Directly" then
+            if Item_LT.Get(SizeRunsAssigned_PT."Item No.") then
+                if ItemCategory_LT.Get(Item_LT."Item Category Code") then begin
+                    ItemCategorySizeRun_LT.Reset();
+                    ItemCategorySizeRun_LT.SetRange("Item Category Code", ItemCategory_LT.Code);
+                    ShowItemCategorySizeRunsAssigned_L := not ItemCategorySizeRun_LT.IsEmpty();
+                end;
         if ShowItemCategorySizeRunsAssigned_L then begin
             if OnlyLookup_P then begin
                 ItemCategorySizeRun_LT.Reset();

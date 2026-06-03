@@ -114,6 +114,14 @@ page 5079416 "Item Fast Entry Variant"
         }
     }
 
+    trigger OnNewRecord(BelowxRec: Boolean)
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+    begin
+        BETFNFashionSetup.Get();
+        Rec."Use Master Data Directly" := BETFNFashionSetup."Use Master Data Directly";
+    end;
+
     procedure SetData(var TempItemFastEntryVariant: Record "Item Fast Entry Variant" temporary)
     begin
         Rec.Copy(TempItemFastEntryVariant, true);

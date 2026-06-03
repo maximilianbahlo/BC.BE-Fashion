@@ -165,8 +165,13 @@ page 5079396 "Item Fast Entry Colour Part"
         VariantCount: Integer;
 
     trigger OnNewRecord(BelowxRec: Boolean)
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         this.VariantCount := 0;
+
+        BETFNFashionSetup.Get();
+        Rec."Use Master Data Directly" := BETFNFashionSetup."Use Master Data Directly";
     end;
 
     trigger OnOpenPage()

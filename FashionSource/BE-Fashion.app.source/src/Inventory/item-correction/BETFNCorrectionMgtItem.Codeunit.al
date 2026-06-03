@@ -89,6 +89,7 @@ codeunit 5079311 "BET FN Correction Mgt Item"
                 if CorrectionEntryItem_LT.FindSet(true) then
                     repeat
                         CorrectionEntryItem2_LT.Get(CorrectionEntryItem_LT."Entry No.");
+
                         if StartCorrection(CorrectionEntryItem2_LT) then begin
 
                             CorrectionEntryItem2_LT."Correction Done" := true;

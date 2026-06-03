@@ -62,6 +62,9 @@ page 5079200 "BET FN Fashion Setup"
                 field("Washing Symbols licensed"; Rec."Washing Symbols licensed")
                 {
                 }
+                field("Use Master Data Directly"; Rec."Use Master Data Directly")
+                {
+                }
             }
             group("Phys. Inventory")
             {
