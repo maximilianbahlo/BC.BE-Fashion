@@ -119,7 +119,13 @@ tableextension 5407860 "BET FN Item Reference Ext" extends "Item Reference"
     var
         BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
         RecordRefToCheck: RecordRef;
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeOnDelete_BETFN(Rec, IsHandled);
+        if IsHandled then
+            exit;
+
         if not BETFNIsGTINOrLotGTINReference() then
             exit;
 
@@ -290,6 +296,11 @@ tableextension 5407860 "BET FN Item Reference Ext" extends "Item Reference"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeBETFNSetGTINReferenceTypeFilter_BETFN(var ItemReference: Record "Item Reference"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeOnDelete_BETFN(var ItemReference: Record "Item Reference"; var IsHandled: Boolean)
     begin
     end;
 }
