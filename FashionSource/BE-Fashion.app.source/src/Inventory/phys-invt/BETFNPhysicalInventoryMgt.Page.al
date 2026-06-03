@@ -222,7 +222,9 @@ page 5407531 "BET FN Physical Inventory Mgt"
                     Enabled = false;
                     Image = CreateCreditMemo;
                     Visible = false;
-
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#49100 Pending - no longer needed';
+                    ObsoleteTag = '28.1';
                     trigger OnAction()
                     var
                         ConfirmManagement: Codeunit "Confirm Management";
@@ -232,7 +234,7 @@ page 5407531 "BET FN Physical Inventory Mgt"
                             exit;
 
                         Clear(PhysInventoryMgt_GC);
-                        PhysInventoryMgt_GC.CreatePhysInvTransit(Rec);
+                        // PhysInventoryMgt_GC.CreatePhysInvTransit(Rec);
                     end;
                 }
                 action("Calc. Phys. Inv. Transit Quantity")

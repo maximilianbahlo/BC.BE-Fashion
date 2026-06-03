@@ -32,6 +32,7 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         FileHasAlreadyBeenImportedErr: Label 'The file has already been imported. (Phys. Invt. document no. : %1, Phys. Invt. Recording no.: %2).', Comment = '%1 %2';
         OpenFileFailedErr: Label 'Open File failed';
 
+    [Obsolete('#49100: Obsolete - no longer needed', '28.1')]
     procedure CreateJournalLine(var PhysInventoryMgtLine_PT: Record "BET FN Physical Inventory Mgt"; CreateSinglePhysInventory_P: Boolean)
     // var
     //     PhysInventoryMgtLine_LT: Record "Phys. Inventory Management";
@@ -211,6 +212,7 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
 
     end;
 
+    [Obsolete('#49100: Obsolete - no longer needed', '28.1')]
     procedure CreatePhysInvTransit(var PhysInventoryMgtLine_PT: Record "BET FN Physical Inventory Mgt")
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -239,8 +241,6 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
 
                 PhysInventoryMgtLine_LT."Phys. Inventory Date Confirmed" := true;
                 PhysInventoryMgtLine_LT.Modify();
-
-                CreateJournalLine(PhysInventoryMgtLine_LT, true);
             end;
         end;
     end;
