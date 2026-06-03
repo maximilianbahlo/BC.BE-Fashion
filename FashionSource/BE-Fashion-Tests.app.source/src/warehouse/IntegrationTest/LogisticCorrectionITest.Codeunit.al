@@ -239,7 +239,7 @@ codeunit 92118 "Logistic Correction ITest"
             WarehouseJournalTemplate.Modify(true);
         end;
 
-        if not WarehouseJournalBatch.Get(TemplateNameTok, BatchNameTok) then begin
+        if not WarehouseJournalBatch.Get(TemplateNameTok, BatchNameTok, LocationCode) then begin
             WarehouseJournalBatch.Init();
             WarehouseJournalBatch.Validate("Journal Template Name", TemplateNameTok);
             WarehouseJournalBatch.Validate(Name, BatchNameTok);

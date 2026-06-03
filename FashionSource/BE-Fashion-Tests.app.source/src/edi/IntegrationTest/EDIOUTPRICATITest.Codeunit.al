@@ -108,8 +108,7 @@ codeunit 92049 "EDI OUT PRICAT ITest"
 
         Assert.AreEqual(false, BETFNEDIExportHandler."Has Error", StrSubstNo(FieldOnTableTxt, BETFNEDIExportHandler.TableCaption(), BETFNEDIExportHandler.FieldCaption("Has Error")));
 
-
-        SalesHeader.Get(BETFNEDIExportHandler."Source Subtype", BETFNEDIExportHandler."Source No.");
+        SalesHeader.Get(Enum::"Sales Document Type".FromInteger(BETFNEDIExportHandler."Source Subtype"), BETFNEDIExportHandler."Source No.");
         BETFNOUTPRICATHeader.Reset();
         BETFNOUTPRICATHeader.SetRange("Export Entry No.", BETFNEDIExportHandler."Entry No.");
 
