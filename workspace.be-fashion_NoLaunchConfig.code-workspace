@@ -56,13 +56,14 @@
 				"file": "copilot/CopilotCommitMessageInstructions.yml"
 			}
 		],
-		"todo-tree.general.tags": [
+		//#endregion
+		"better-todo-tree.general.tags": [
 			"EVENT",
 			"PERFORMANCE",
 			"REFACTOR",
 			"TODO"
-		]
-		//#endregion
+		],
+		"better-todo-tree.tree.scanMode": "workspace"
 	},
 	"folders": [
 		{
@@ -104,8 +105,8 @@
 			// PRs in VS Code
 			"github.vscode-pull-request-github",
 			// todo tree
-			"gruntfuggly.todo-tree",
-			// auto file names for object name
+			// better todo tree
+			"FanaticPythoner.better-todo-tree",
 			"waldo.crs-al-language-extension",
 			// sync translation files
 			"rvanbekkum.xliff-sync",
