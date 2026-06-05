@@ -737,7 +737,13 @@ codeunit 5079400 "BET FN Sales Header Functions"
     var
         PaymentTerms_LT: Record "Payment Terms";
         DueDateCalcStartingDate_L: Date;
+        IsHandledLocal: Boolean;
     begin
+        IsHandledLocal := false;
+        OnBeforeCalcDueDate2(SalesHeader_PT, xSalesHeader_PT, CalledByFieldNo_P, CallingFieldNo_P, IsHandled_P, IsHandledLocal);
+        if IsHandledLocal then
+            exit;
+
         // "Due Date"-calculation using payment terms
         // Übernommen aus TAB36 "Sales Header" Payment Terms Code - OnValidate().
         DueDateCalcStartingDate_L := CalcDueDateStartingDate_FN(SalesHeader_PT);
@@ -1519,6 +1525,11 @@ codeunit 5079400 "BET FN Sales Header Functions"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCreateSalesCommissionLines(var SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCalcDueDate2(var SalesHeader_PT: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header"; CalledByFieldNo_P: Integer; CallingFieldNo_P: Integer; var IsHandled_P: Boolean; var IsHandledLocal: Boolean)
     begin
     end;
 
