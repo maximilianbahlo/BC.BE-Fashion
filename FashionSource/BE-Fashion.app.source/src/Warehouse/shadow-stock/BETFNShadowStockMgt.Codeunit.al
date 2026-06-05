@@ -392,6 +392,23 @@ codeunit 5079384 "BET FN Shadow Stock Mgt."
     end;
     #endregion
 
+    /// <summary>
+    /// CheckPostUndoSalesShptLn.
+    /// Checks whether undo of a sales shipment line is allowed for shadow location customers.
+    /// </summary>
+    /// <param name="SalesShptLine">Record "Sales Shipment Line".</param>
+    procedure CheckPostUndoSalesShptLn(SalesShptLine: Record "Sales Shipment Line")
+    var
+        SalesShipmentHeader: Record "Sales Shipment Header";
+        ShadowLocationUndoSalesShipmentErr: Label 'Undo sales shipment can''t be posted for shadow location customers.';
+    begin
+        // [shadow-stock] Prevent undo of sales shipment lines for shadow location customers.
+        SalesShipmentHeader.SetLoadFields("BET FN Shadow Loc Customer");
+        SalesShipmentHeader.Get(SalesShptLine."Document No.");
+        if SalesShipmentHeader."BET FN Shadow Loc Customer" then
+            Error(ShadowLocationUndoSalesShipmentErr);
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnPostNegAdjFromSalesLineAfterCreateItemJnlLine(var ItemJournalLine: Record "Item Journal Line"; var SalesLine: Record "Sales Line"; QtyToReduce: Decimal; SalesHeader: Record "Sales Header")
     begin

@@ -1,6 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for codeunit 5815 "Undo Sales Shipment Line".
-/// Modules: [cronus-object-functions] [consignment]
+/// Modules: [cronus-object-functions] [consignment] [shadow-stock]
 /// </summary>
 codeunit 5407739 "BET FN C5815UndoSalesShptLnEH"
 {
@@ -19,6 +19,7 @@ codeunit 5407739 "BET FN C5815UndoSalesShptLnEH"
     local procedure OnBeforeCheckSalesShptLine_FN(var SalesShipmentLine: Record "Sales Shipment Line")
     var
         BETFNConsignmentMgt: Codeunit "BET FN Consignment Mgt";
+        BETFNShadowStockMgt: Codeunit "BET FN Shadow Stock Mgt.";
         UndoSalesShipLineFunction_LC: Codeunit "BET FN Undo Sales Shpt Ln Func";
     begin
         // [cronus-object-functions] Fashion Checks.
@@ -26,6 +27,9 @@ codeunit 5407739 "BET FN C5815UndoSalesShptLnEH"
 
         // [consignment] Prevent false item postings
         BETFNConsignmentMgt.CheckPostUndoSalesShptLn(SalesShipmentLine);
+
+        // [shadow-stock] Prevent undo for shadow location customers
+        BETFNShadowStockMgt.CheckPostUndoSalesShptLn(SalesShipmentLine);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Undo Sales Shipment Line", OnAfterCopyItemJnlLineFromSalesShpt, '', false, false)]
