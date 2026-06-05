@@ -1079,6 +1079,12 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
             {
             }
         }
+        addafter("Create &Warehouse Shipment_Promoted")
+        {
+            actionref("BET FN Create  (Pick.Prop.)_Promoted"; "BET FN Create  (Pick.Prop.)")
+            {
+            }
+        }
     }
 
     trigger OnOpenPage()

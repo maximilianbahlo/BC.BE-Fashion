@@ -202,6 +202,12 @@ pageextension 5407905 "BET FN Sales Order List Ext" extends "Sales Order List"
                 end;
             }
         }
+        addafter("Create &Warehouse Shipment_Promoted")
+        {
+            actionref("BET FN Create Whse. Shipment (Pick.Prop.)_Promoted"; "BET FN Create Whse. Shipment (Pick.Prop.)")
+            {
+            }
+        }
     }
 
     trigger OnOpenPage()
