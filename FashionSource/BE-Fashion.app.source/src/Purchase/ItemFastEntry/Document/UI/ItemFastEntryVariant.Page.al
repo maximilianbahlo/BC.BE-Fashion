@@ -1,6 +1,7 @@
 namespace BeTerna.Fashion.Inventory.ItemFastEntry.Document;
 
 using BeTerna.Fashion.Inventory.ItemFastEntry;
+using Microsoft.Inventory.Setup;
 using System.Utilities;
 
 page 5079416 "Item Fast Entry Variant"
@@ -116,10 +117,10 @@ page 5079416 "Item Fast Entry Variant"
 
     trigger OnNewRecord(BelowxRec: Boolean)
     var
-        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        InventorySetup: Record "Inventory Setup";
     begin
-        BETFNFashionSetup.Get();
-        Rec."Use Master Data Directly" := BETFNFashionSetup."Use Master Data Directly";
+        InventorySetup.Get();
+        Rec."Use Of Master Data" := InventorySetup."BET FN Use Of Master Data";
     end;
 
     procedure SetData(var TempItemFastEntryVariant: Record "Item Fast Entry Variant" temporary)

@@ -28,9 +28,9 @@ table 5079449 "BET FN EDI Brand Conversion"
         field(12; "Brand (internal)"; Code[10])
         {
             Caption = 'Brand (internal)';
-            TableRelation = if ("Use Master Data Directly" = const(true)) "BET FN Brand".Code
+            TableRelation = if ("Use Of Master Data" = const("Extended Master Data")) "BET FN Brands Assigned"."Brand Code" where("Vendor No." = field("Vendor No. internal"))
             else
-            "BET FN Brands Assigned"."Brand Code" where("Vendor No." = field("Vendor No. internal"));
+            if ("Use Of Master Data" = const("Master Data")) "BET FN Brand".Code;
             ToolTip = 'Specifies the Brand (internal).';
         }
         field(320; "Vendor Name"; Text[100])
@@ -50,11 +50,10 @@ table 5079449 "BET FN EDI Brand Conversion"
             Caption = 'EDI Partner Code';
             TableRelation = "BET FN EDI Partner";
         }
-        field(5407701; "Use Master Data Directly"; Boolean)
+        field(5407701; "Use Of Master Data"; Enum "Use Of Master Data")
         {
-            Caption = 'Use Master Data Directly';
-            ToolTip = 'Specifies if Master Data should be used directly.';
-
+            Caption = 'Use of Master Data';
+            ToolTip = 'Specifies the master data mode used to resolve the internal brand from the vendor brand mapping.';
         }
     }
 
@@ -69,11 +68,12 @@ table 5079449 "BET FN EDI Brand Conversion"
     fieldgroups
     {
     }
+    
     trigger OnInsert()
     var
-        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        InventorySetup: Record "Inventory Setup";
     begin
-        BETFNFashionSetup.Get();
-        Validate("Use Master Data Directly", BETFNFashionSetup."Use Master Data Directly");
+        InventorySetup.Get();
+        Rec."Use Of Master Data" := InventorySetup."BET FN Use Of Master Data";
     end;
 }

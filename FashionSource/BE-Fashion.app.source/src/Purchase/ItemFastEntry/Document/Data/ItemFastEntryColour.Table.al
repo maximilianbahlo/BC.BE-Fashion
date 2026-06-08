@@ -40,10 +40,9 @@ table 5079431 "Item Fast Entry Colour"
         {
             Caption = 'Size Run';
             ToolTip = 'Specifies the size run for the fast entry item.';
-            TableRelation = if ("Use Master Data Directly" = const(false))
-            "BET FN Item Category Size Run"."Size Run" where("Item Category Code" = field("Item Category Code"))
+            TableRelation = if ("Use Of Master Data" = const("Extended Master Data")) "BET FN Item Category Size Run"."Size Run" where("Item Category Code" = field("Item Category Code"))
             else
-            "BET FN Size Runs Total".Code;
+            if ("Use Of Master Data" = const("Master Data")) "BET FN Size Runs Total".Code;
             NotBlank = true;
         }
 
@@ -58,7 +57,9 @@ table 5079431 "Item Fast Entry Colour"
         {
             Caption = 'Item Category Code';
             ToolTip = 'Specifies the item category code for the fast entry item.';
-            TableRelation = "Item Category".Code;
+            TableRelation = if ("Use Of Master Data" = const("Extended Master Data")) "BET FN Item Category Vendor"."Item Category Code" where("Vendor No." = field("Vendor No."))
+            else
+            if ("Use Of Master Data" = const("Master Data")) "Item Category".Code;
         }
 
         field(12; "Size from"; Code[10])
@@ -143,11 +144,12 @@ table 5079431 "Item Fast Entry Colour"
             ToolTip = 'Specifies the colour description for the fast entry item.';
             Editable = false;
         }
-        field(20; "Use Master Data Directly"; Boolean)
+        field(20; "Use Of Master Data"; Enum "Use Of Master Data")
         {
-            Caption = 'Use Master Data Directly';
-            ToolTip = 'Specifies if master data should be used directly.';
+            Caption = 'Use of Master Data';
+            ToolTip = 'Specifies the master data mode used for this fast entry colour.';
         }
+
     }
 
     keys

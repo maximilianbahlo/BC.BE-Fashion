@@ -487,9 +487,9 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Brand Code';
-            TableRelation = if ("BET FN Use MasterData Directly" = const(false)) "BET FN Brands Assigned"."Brand Code" where("Vendor No." = field("Buy-from Vendor No."))
+            TableRelation = if ("BET FN Use Of Master Data" = const("Extended Master Data")) "BET FN Brands Assigned"."Brand Code" where("Vendor No." = field("Buy-from Vendor No."))
             else
-            "BET FN Brand".Code;
+            if ("BET FN Use Of Master Data" = const("Master Data")) "BET FN Brand".Code;
             ToolTip = 'Specifies the Brand.';
         }
         field(5079267; "BET FN Vendor Order No"; Code[35])
@@ -584,14 +584,13 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
                 BETFNPurchaseLineFunctions.ValidateGrossSalesPriceLCY_FN(Rec, CurrFieldNo);
             end;
         }
-        field(5079316; "BET FN Use MasterData Directly"; Boolean)
+        field(5079316; "BET FN Use Of Master Data"; Enum "Use Of Master Data")
         {
-            AllowInCustomizations = AsReadOnly;
+            Caption = 'Use of Master Data';
+            ToolTip = 'Specifies the master data mode used for this purchase line, which controls brand lookup and validation.';
             DataClassification = CustomerContent;
-            Caption = 'Use Master Data Directly';
-            ToolTip = 'Specifies if Master Data should be used directly. If enabled, TableRelations are resolved against master data instead of vendor-assigned data.';
+            AllowInCustomizations = AsReadOnly;
         }
-
         field(5079351; "BET FN FDim1"; Code[20])
         {
             DataClassification = CustomerContent;

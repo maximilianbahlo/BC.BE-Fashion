@@ -1,5 +1,6 @@
 namespace BeTerna.Fashion.Inventory.ItemFastEntry.Document;
 using Microsoft.Inventory.Item;
+using Microsoft.Inventory.Setup;
 using Microsoft.Purchases.Vendor;
 
 codeunit 5079382 "IFE Item Default"
@@ -18,12 +19,13 @@ codeunit 5079382 "IFE Item Default"
 
     procedure ValidateVendorNo(var Rec: Record "Item Fast Entry Item"; var xRec: Record "Item Fast Entry Item"; CurrFieldNo: Integer)
     var
-        ItemFastEntryItem: Record "Item Fast Entry Item";
-        Vendor: Record Vendor;
         BETFNBrandsAssigned: Record "BET FN Brands Assigned";
-        BETFNVendorConsgtCondition: Record "BET FN Vendor Consgt Condition";
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         BETFNItemCategoryVendor: Record "BET FN Item Category Vendor";
+        BETFNVendorConsgtCondition: Record "BET FN Vendor Consgt Condition";
+        InventorySetup: Record "Inventory Setup";
+        ItemFastEntryItem: Record "Item Fast Entry Item";
+        Vendor: Record Vendor;
         BETFNConsgtCalcMgtDef: Codeunit "BET FN Consgt Calc Mgt Def";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
@@ -36,7 +38,6 @@ codeunit 5079382 "IFE Item Default"
         Rec."Vendor No." := ItemFastEntryItem."Vendor No.";
         Rec."Season Code" := ItemFastEntryItem."Season Code";
         Rec."Retail Cust. Price Gr. Code" := ItemFastEntryItem."Retail Cust. Price Gr. Code";
-
         Rec.CalcFields("Vendor Name");
 
         if Rec."Vendor No." = '' then
@@ -68,6 +69,9 @@ codeunit 5079382 "IFE Item Default"
             BETFNConsgtCalcMgtDef.CalcVendorConsignmentCondition(Rec."Vendor No.", '', WorkDate(), BETFNVendorConsgtCondition);
             Rec."Retail Consignment Margin %" := BETFNVendorConsgtCondition."Margin  %"
         end;
+
+        InventorySetup.Get();
+        Rec."Use Of Master Data" := InventorySetup."BET FN Use Of Master Data";
     end;
 
     procedure ValidateItemCategoryCode(var Rec: Record "Item Fast Entry Item"; var xRec: Record "Item Fast Entry Item"; CurrFieldNo: Integer)

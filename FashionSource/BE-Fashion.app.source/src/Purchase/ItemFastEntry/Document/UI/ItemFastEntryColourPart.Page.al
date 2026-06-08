@@ -1,5 +1,6 @@
 namespace BeTerna.Fashion.Inventory.ItemFastEntry.Document;
 
+using Microsoft.Inventory.Setup;
 using Microsoft.Purchases.Vendor;
 
 page 5079396 "Item Fast Entry Colour Part"
@@ -166,12 +167,12 @@ page 5079396 "Item Fast Entry Colour Part"
 
     trigger OnNewRecord(BelowxRec: Boolean)
     var
-        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        InventorySetup: Record "Inventory Setup";
     begin
         this.VariantCount := 0;
 
-        BETFNFashionSetup.Get();
-        Rec."Use Master Data Directly" := BETFNFashionSetup."Use Master Data Directly";
+        InventorySetup.Get();
+        Rec."Use Of Master Data" := InventorySetup."BET FN Use Of Master Data";
     end;
 
     trigger OnOpenPage()

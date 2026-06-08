@@ -21,7 +21,12 @@ tableextension 5407856 "BET FN Inventory Setup Ext" extends "Inventory Setup"
             DataClassification = CustomerContent;
             TableRelation = "No. Series".Code;
         }
-
+        field(5079202; "BET FN Use Of Master Data"; Enum "Use Of Master Data")
+        {
+            Caption = 'Use of Master Data';
+            ToolTip = 'Specifies the default master data mode used to derive brand and related master data in Fashion processes.';
+            DataClassification = CustomerContent;
+            AllowInCustomizations = AsReadWrite;
+        }
     }
-
 }

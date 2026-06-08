@@ -113,57 +113,66 @@ table 5079206 "BET FN Size Runs Assigned"
     end;
 
     /// <summary>
-    /// ValidateSizeRun.
+    /// Validates or looks up a Size Run for the assigned item based on the configured master data usage mode.
     /// </summary>
-    /// <param name="SizeRunsAssigned_PT">VAR Record "BET FN Size Runs Assigned".</param>
-    /// <param name="OnlyLookup_P">Boolean.</param>
-    procedure ValidateSizeRun(var SizeRunsAssigned_PT: Record "BET FN Size Runs Assigned"; OnlyLookup_P: Boolean)
+    /// <param name="BETFNSizeRunsAssigned">The Size Runs Assigned record to validate or update.</param>
+    /// <param name="OnlyLookup">If true, opens lookup logic only; otherwise validates and sets description.</param>
+    procedure ValidateSizeRun(var BETFNSizeRunsAssigned: Record "BET FN Size Runs Assigned"; OnlyLookup: Boolean)
     var
-        ItemCategorySizeRun_LT: Record "BET FN Item Category Size Run";
-        SizeRunsTotal_LT: Record "BET FN Size Runs Total";
-        Item_LT: Record Item;
-        ItemCategory_LT: Record "Item Category";
-        BETFNFashionSetup: Record "BET FN Fashion Setup";
-        ShowItemCategorySizeRunsAssigned_L: Boolean;
+        ItemCategorySizeRun: Record "BET FN Item Category Size Run";
+        SizeRunsTotal: Record "BET FN Size Runs Total";
+        InventorySetup: Record "Inventory Setup";
+        Item: Record Item;
+        ItemCategory: Record "Item Category";
         SizeRunDoesNotExistErr: Label 'Size Run %1 not existing.', Comment = '%1';
         SizeRunNotFoundErr: Label 'Size Run %1 not found.', Comment = '%1';
     begin
-        ShowItemCategorySizeRunsAssigned_L := false;
+        InventorySetup.Get();
+        case InventorySetup."BET FN Use Of Master Data" of
+            InventorySetup."BET FN Use Of Master Data"::"Extended Master Data":
+                if Item.Get(BETFNSizeRunsAssigned."Item No.") then
+                    if ItemCategory.Get(Item."Item Category Code") then
+                        if OnlyLookup then begin
+                            ItemCategorySizeRun.Reset();
+                            ItemCategorySizeRun.FilterGroup(2);
+                            ItemCategorySizeRun.SetRange("Item Category Code", ItemCategory.Code);
+                            ItemCategorySizeRun.FilterGroup(0);
+                            if Page.RunModal(0, ItemCategorySizeRun) = Action::LookupOK then
+                                BETFNSizeRunsAssigned.Validate("Size Run", ItemCategorySizeRun."Size Run");
+                        end else begin
+                            if not ItemCategorySizeRun.Get(ItemCategory.Code, BETFNSizeRunsAssigned."Size Run") then
+                                Error(SizeRunNotFoundErr, BETFNSizeRunsAssigned."Size Run");
 
-        BETFNFashionSetup.Get();
-        if not BETFNFashionSetup."Use Master Data Directly" then
-            if Item_LT.Get(SizeRunsAssigned_PT."Item No.") then
-                if ItemCategory_LT.Get(Item_LT."Item Category Code") then begin
-                    ItemCategorySizeRun_LT.Reset();
-                    ItemCategorySizeRun_LT.SetRange("Item Category Code", ItemCategory_LT.Code);
-                    ShowItemCategorySizeRunsAssigned_L := not ItemCategorySizeRun_LT.IsEmpty();
+                            SizeRunsTotal.Get(ItemCategorySizeRun."Size Run");
+                            BETFNSizeRunsAssigned.Description := SizeRunsTotal.Description;
+                        end;
+            InventorySetup."BET FN Use Of Master Data"::"Master Data":
+                if OnlyLookup then begin
+                    SizeRunsTotal.Reset();
+                    if Page.RunModal(0, SizeRunsTotal) = Action::LookupOK then
+                        BETFNSizeRunsAssigned.Validate("Size Run", SizeRunsTotal.Code);
+                end else begin
+                    if not SizeRunsTotal.Get(BETFNSizeRunsAssigned."Size Run") then
+                        Error(SizeRunDoesNotExistErr, BETFNSizeRunsAssigned."Size Run");
+
+                    BETFNSizeRunsAssigned.Description := SizeRunsTotal.Description;
                 end;
-        if ShowItemCategorySizeRunsAssigned_L then begin
-            if OnlyLookup_P then begin
-                ItemCategorySizeRun_LT.Reset();
-                ItemCategorySizeRun_LT.FilterGroup(2);
-                ItemCategorySizeRun_LT.SetRange("Item Category Code", ItemCategory_LT.Code);
-                ItemCategorySizeRun_LT.FilterGroup(0);
-                if Page.RunModal(0, ItemCategorySizeRun_LT) = Action::LookupOK then
-                    SizeRunsAssigned_PT.Validate("Size Run", ItemCategorySizeRun_LT."Size Run");
-            end else begin
-                if not ItemCategorySizeRun_LT.Get(ItemCategory_LT.Code, SizeRunsAssigned_PT."Size Run") then
-                    Error(SizeRunNotFoundErr, SizeRunsAssigned_PT."Size Run");
-
-                SizeRunsTotal_LT.Get(ItemCategorySizeRun_LT."Size Run");
-                SizeRunsAssigned_PT.Description := SizeRunsTotal_LT.Description;
-            end;
-        end else
-            if OnlyLookup_P then begin
-                SizeRunsTotal_LT.Reset();
-                if Page.RunModal(0, SizeRunsTotal_LT) = Action::LookupOK then
-                    SizeRunsAssigned_PT.Validate("Size Run", SizeRunsTotal_LT.Code);
-            end else begin
-                if not SizeRunsTotal_LT.Get(SizeRunsAssigned_PT."Size Run") then
-                    Error(SizeRunDoesNotExistErr, SizeRunsAssigned_PT."Size Run");
-
-                SizeRunsAssigned_PT.Description := SizeRunsTotal_LT.Description;
-            end;
+            else
+                OnValidateSizeRun_OnCaseElse(BETFNSizeRunsAssigned, OnlyLookup);
+        end;
     end;
+
+
+    /// <summary>
+    /// Provides an extension point for custom Size Run validation behavior when no standard case applies.
+    /// </summary>
+    /// <param name="BETFNSizeRunsAssigned">The Size Runs Assigned record passed to subscribers for custom handling.</param>
+    /// <param name="OnlyLookup">Indicates whether the call originates from lookup-only behavior.</param>
+    [IntegrationEvent(false, false)]
+    internal procedure OnValidateSizeRun_OnCaseElse(var BETFNSizeRunsAssigned: Record "BET FN Size Runs Assigned"; OnlyLookup: Boolean)
+    begin
+
+    end;
+
 }
 

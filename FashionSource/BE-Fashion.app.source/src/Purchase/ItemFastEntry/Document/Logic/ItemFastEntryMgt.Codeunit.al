@@ -1,5 +1,6 @@
 namespace BeTerna.Fashion.Inventory.ItemFastEntry.Document;
 
+using Microsoft.Inventory.Setup;
 using BeTerna.Fashion.Inventory.ItemFastEntry.Setup;
 using BeTerna.Fashion.ItemFastEntry;
 using Microsoft.Foundation.NoSeries;
@@ -103,7 +104,7 @@ codeunit 5079274 "Item Fast Entry Mgt"
     var
         BETFNSizesAssigned: Record "BET FN Sizes Assigned";
         TempItemFastEntryVariant2: Record "Item Fast Entry Variant" temporary;
-        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        InventorySetup: Record "Inventory Setup";
     begin
         ItemFastEntryItem.TestField("Vendor No.");
         ItemFastEntryItem.TestField("Item Category Code");
@@ -121,7 +122,6 @@ codeunit 5079274 "Item Fast Entry Mgt"
         ItemFastEntryColour.TestField("Sequence Size to");
 
         TempItemFastEntryVariant2.Copy(TempItemFastEntryVariant, true);
-        BETFNFashionSetup.Get();
 
         TempItemFastEntryVariant2.Reset();
         TempItemFastEntryVariant2.SetRange("Primary Key", ItemFastEntryColour."Primary Key");
@@ -141,12 +141,14 @@ codeunit 5079274 "Item Fast Entry Mgt"
 
         this.OnFilterSizesAssigned_CreateTempItemVariants(ItemFastEntryItem, ItemFastEntryColour, BETFNSizesAssigned);
 
+        InventorySetup.Get();
+
         BETFNSizesAssigned.FindSet(false);  // must exist
+
         repeat
             Clear(TempItemFastEntryVariant2);
             TempItemFastEntryVariant2."Primary Key" := ItemFastEntryColour."Primary Key";
             TempItemFastEntryVariant2."Colour Code" := ItemFastEntryColour."Colour Code";
-            TempItemFastEntryVariant2."Use Master Data Directly" := BETFNFashionSetup."Use Master Data Directly";
             TempItemFastEntryVariant2."Size Run" := ItemFastEntryColour."Size Run";
             TempItemFastEntryVariant2.Size := BETFNSizesAssigned.Size;
             TempItemFastEntryVariant2."Sequence Size" := BETFNSizesAssigned.Sequence;
@@ -163,6 +165,7 @@ codeunit 5079274 "Item Fast Entry Mgt"
             TempItemFastEntryVariant2."VAT Product Posting Group" := ItemFastEntryItem."VAT Product Posting Group";
             TempItemFastEntryVariant2."Ident Number Type" := ItemFastEntryItem."Ident Number Type";
             TempItemFastEntryVariant2."Create Variant" := true;
+            TempItemFastEntryVariant2."Use Of Master Data" := InventorySetup."BET FN Use Of Master Data";
 
             this.OnBeforeInsertTempItemFastEntryVariant_CreateTempItemVariants(ItemFastEntryItem, ItemFastEntryColour, BETFNSizesAssigned, TempItemFastEntryVariant2);
 
@@ -1204,6 +1207,7 @@ codeunit 5079274 "Item Fast Entry Mgt"
     internal procedure InitItemFastEntryItemRecord(var ItemFastEntryItem: Record "Item Fast Entry Item")
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
+        InventorySetup: Record "Inventory Setup";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
@@ -1213,6 +1217,9 @@ codeunit 5079274 "Item Fast Entry Mgt"
 
         ItemFastEntryItem."Season Code" := BETFNFashionSetup."Current Purchase Season";
         ItemFastEntryItem."Retail Cust. Price Gr. Code" := BETFNFashionSetup."Retail Price Group";
+
+        InventorySetup.Get();
+        ItemFastEntryItem."Use Of Master Data" := InventorySetup."BET FN Use Of Master Data";
 
         this.OnAfterInitItemFastEntryItemRecord(ItemFastEntryItem, BETFNFashionSetup);
     end;

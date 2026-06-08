@@ -330,7 +330,9 @@ page 5079395 "Item Fast Entry"
         CurrPage.Colours.Page.SetItemFastEntryItem(Rec);
 
         BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
-        BETFNFashionSetup.TestField("Use Item Category");
+        if not BETFNFashionSetup."Use Item Category" then
+            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", BETFNFashionSetup.FieldNo("Use Item Category"));
+        //BETFNFashionSetup.TestField("Use Item Category");
 
         this.MainWaregroupVisible := BETFNFashionSetup."Main Waregroups used";
         this.DivisionVisible := BETFNFashionSetup."Division used";

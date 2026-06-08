@@ -187,9 +187,9 @@ table 5079255 "BET FN Supplier Condition"
         field(32; Brand; Code[10])
         {
             Caption = 'Brand Code';
-            TableRelation = if ("Use Master Data Directly" = const(false)) "BET FN Brands Assigned"."Brand Code" where("Vendor No." = field("Source No."))
+            TableRelation = if ("Use Of Master Data" = const("Extended Master Data")) "BET FN Brands Assigned"."Brand Code" where("Vendor No." = field("Source No."))
             else
-            "BET FN Brand".Code;
+            if ("Use Of Master Data" = const("Master Data")) "BET FN Brand".Code;
         }
         field(101; "Agent No."; Code[20])
         {
@@ -254,11 +254,12 @@ table 5079255 "BET FN Supplier Condition"
                 GetExchangeRate(Rec);
             end;
         }
-        field(110; "Use Master Data Directly"; Boolean)
+        field(110; "Use Of Master Data"; Enum "Use Of Master Data")
         {
-            Caption = 'Use Master Data Directly';
-            ToolTip = 'Specifies whether to use master data directly.';
+            Caption = 'Use of Master Data';
+            ToolTip = 'Specifies the master data mode used to determine which brand master data is applied for this supplier condition.';
         }
+
     }
 
     keys
@@ -272,12 +273,13 @@ table 5079255 "BET FN Supplier Condition"
     fieldgroups
     {
     }
+
     trigger OnInsert()
     var
-        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        InventorySetup: Record "Inventory Setup";
     begin
-        BETFNFashionSetup.Get();
-        Validate("Use Master Data Directly", BETFNFashionSetup."Use Master Data Directly");
+        InventorySetup.Get();
+        Rec.Validate("Use Of Master Data", InventorySetup."BET FN Use Of Master Data");
     end;
 
     trigger OnDelete()

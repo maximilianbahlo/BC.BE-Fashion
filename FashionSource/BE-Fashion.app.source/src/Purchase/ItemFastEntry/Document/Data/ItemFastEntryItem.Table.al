@@ -3,6 +3,7 @@ namespace BeTerna.Fashion.Inventory.ItemFastEntry.Document;
 using BeTerna.Fashion.Inventory.ItemFastEntry;
 using Microsoft.Finance.VAT.Setup;
 using Microsoft.Inventory.Item;
+using Microsoft.Inventory.Setup;
 using Microsoft.Purchases.Vendor;
 using Microsoft.Sales.Pricing;
 
@@ -55,11 +56,11 @@ table 5079386 "Item Fast Entry Item"
         field(12; "Item Category Code"; Code[20])
         {
             Caption = 'Item Category Code';
-            TableRelation =
-            if ("Use Master Data Directly" = const(false)) "BET FN Item Category Vendor"."Item Category Code" where("Vendor No." = field("Vendor No."))
+            TableRelation = if ("Use Of Master Data" = const("Extended Master Data")) "BET FN Item Category Vendor"."Item Category Code" where("Vendor No." = field("Vendor No."))
             else
-            "Item Category".Code;
+            if ("Use Of Master Data" = const("Master Data")) "Item Category".Code;
             ToolTip = 'Specifies the item category code assigned to the item for the selected vendor.';
+
             trigger OnValidate()
             var
                 ItemFastEntryFacade: Codeunit "Item Fast Entry Facade";
@@ -113,9 +114,9 @@ table 5079386 "Item Fast Entry Item"
         field(19; "Brand Code"; Code[10])
         {
             Caption = 'Brand Code';
-            TableRelation = if ("Use Master Data Directly" = const(false)) "BET FN Brands Assigned"."Brand Code" where("Vendor No." = field("Vendor No."))
+            TableRelation = if ("Use Of Master Data" = const("Extended Master Data")) "BET FN Brands Assigned"."Brand Code" where("Vendor No." = field("Vendor No."))
             else
-            "BET FN Brand".Code;
+            if ("Use Of Master Data" = const("Master Data")) "BET FN Brand".Code;
             ToolTip = 'Specifies the brand code assigned to the item for the selected vendor.';
 
             trigger OnValidate()
@@ -259,7 +260,6 @@ table 5079386 "Item Fast Entry Item"
                 ItemFastEntryFacade.ValidateCalculationPercent(Rec, xRec, CurrFieldNo);
             end;
         }
-
         field(32; "Vendor Name"; Text[100])
         {
             Caption = 'Vendor Name';
@@ -268,10 +268,11 @@ table 5079386 "Item Fast Entry Item"
             FieldClass = FlowField;
             CalcFormula = lookup(Vendor.Name where("No." = field("Vendor No.")));
         }
-        field(33; "Use Master Data Directly"; Boolean)
+
+        field(33; "Use Of Master Data"; Enum "Use Of Master Data")
         {
-            Caption = 'Use Master Data Directly';
-            ToolTip = 'Specifies if Master Data should be used directly. If enabled, TableRelations are resolved against master data instead of vendor-assigned data.';
+            Caption = 'Use of Master Data';
+            ToolTip = 'Specifies the master data mode used for this fast entry item.';
         }
     }
 
@@ -285,12 +286,9 @@ table 5079386 "Item Fast Entry Item"
 
     trigger OnInsert()
     var
-        BETFNFashionSetup: Record "BET FN Fashion Setup";
         ItemFastEntryFacade: Codeunit "Item Fast Entry Facade";
     begin
         ItemFastEntryFacade.OnInsert(Rec);
-        BETFNFashionSetup.Get();
-        Validate("Use Master Data Directly", BETFNFashionSetup."Use Master Data Directly");
     end;
 
     procedure CalculateProfit(FieldNo: Integer)

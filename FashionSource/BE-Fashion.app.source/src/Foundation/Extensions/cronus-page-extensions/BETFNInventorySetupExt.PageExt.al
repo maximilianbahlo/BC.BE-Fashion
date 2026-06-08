@@ -12,6 +12,10 @@ pageextension 5407706 "BET FN Inventory Setup Ext" extends "Inventory Setup"
             {
                 ApplicationArea = All;
             }
+            field("BET FN Use Of Master Data"; Rec."BET FN Use Of Master Data")
+            {
+                ApplicationArea = All;
+            }
         }
         addafter("Package Nos.")
         {

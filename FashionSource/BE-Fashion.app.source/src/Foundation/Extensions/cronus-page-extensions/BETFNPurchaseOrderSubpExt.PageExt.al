@@ -639,13 +639,12 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
         LotFieldsVisible := BETFNFashionCheckMgt.GetLotVisibility(Page::"Purchase Order Subform");
     end;
 
-
-    trigger OnNewRecord(BelowxRec: Boolean)
+trigger OnNewRecord(BelowxRec: Boolean)
     var
-        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        InventorySetup: Record "Inventory Setup";
     begin
-        BETFNFashionSetup.Get();
-        Rec.Validate("BET FN Use MasterData Directly", BETFNFashionSetup."Use Master Data Directly");
+        InventorySetup.Get();
+        Rec.Validate("BET FN Use Of Master Data", InventorySetup."BET FN Use Of Master Data");
     end;
 
     /// <summary>
