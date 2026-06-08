@@ -25,6 +25,7 @@ permissionset 5594401 "Fashion Sales Demo"
         codeunit "Create Sales Bonus" = x,
         codeunit "Create Sales Ord & Ship" = x,
         codeunit "Create Ship To Adresses" = x,
+        codeunit "Create Warehouse Shipments" = x,
         codeunit "Create Whse Receipts" = x,
         codeunit "Customer Labels" = x,
         codeunit "Customer Name Labels" = x,

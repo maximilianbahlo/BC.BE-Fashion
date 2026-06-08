@@ -47,6 +47,11 @@ codeunit 5240959 "Warehouse Labels"
         AdditionalExpensesLbl: Label 'Additional expenses', MaxLength = 50;
         CartonsHeadlineLbl: Label 'Cartons', MaxLength = 50;
 
+        // ========================================
+        // WAREHOUSE SETUP
+        // ========================================
+        MDEWarehouseJournalTok: Label 'MDE', Locked = true, MaxLength = 10;
+
     // ========================================
     // GETTERS: DEFICIENCY TASK CODES
     // ========================================
@@ -175,5 +180,13 @@ codeunit 5240959 "Warehouse Labels"
     procedure GetCartonsHeadlineLbl(): Text[50]
     begin
         exit(CartonsHeadlineLbl);
+    end;
+
+    // ========================================
+    // WAREHOUSE SETUP
+    // ========================================
+    procedure GetMDEWarehouseJournal(): Code[10]
+    begin
+        exit(MDEWarehouseJournalTok);
     end;
 }

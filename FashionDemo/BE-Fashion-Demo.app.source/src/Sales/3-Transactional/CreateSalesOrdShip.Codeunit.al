@@ -3,6 +3,7 @@ namespace BeTerna.Fashion.Demo.Sales;
 using BeTerna.Fashion.Demo.Inventory;
 using BeTerna.Fashion.Demo.Tool;
 using Microsoft.Foundation.Shipping;
+using Microsoft.Inventory.Ledger;
 using Microsoft.Inventory.Location;
 using Microsoft.Sales.Document;
 using Microsoft.Warehouse.Activity;
@@ -43,43 +44,76 @@ codeunit 5240952 "Create Sales Ord & Ship"
     begin
         CreateSalesOrderShipment_SkirtSapporo113for10400();
         CreateSalesOrderShipment_PantsSlimRift112for10200();
+        CreateSalesOrderShipment_SkirtSapporo113for10400_Loc03();
+        CreateSalesOrderShipment_PantsSlimRift112for10200_Loc03();
     end;
 
     //Create Salesorder Shipment with Item for Customer
     procedure CreateSalesOrderShipment_SkirtSapporo113for10400()
     begin
-        CreateSalesOrderWithShipmentForItemAndCustomer(FashionItem.CreateItemSkirtSapporoCrest(), CustomerModule.CreateCustomerSportSphereGmbH(), CopyStr(VariantModule.CreateItemSkirtSapporoCrestVariant113().Code, 1, 10));
+        CreateSalesOrderWithShipmentForItemAndCustomer(FashionItem.CreateItemSkirtSapporoCrest(), CustomerModule.CreateCustomerSportSphereGmbH(), CopyStr(VariantModule.CreateItemSkirtSapporoCrestVariant100().Code, 1, 10));
     end;
 
     procedure CreateSalesOrderShipment_PantsSlimRift112for10200()
     begin
-        CreateSalesOrderWithShipmentForItemAndCustomer(FashionItem.CreateItemPantsSlimRift(), CustomerModule.CreateCustomerTrendyWaysGmbH(), CopyStr(VariantModule.CreateItemPantsSlimRiftVariant112().Code, 1, 10));
+        CreateSalesOrderWithShipmentForItemAndCustomer(FashionItem.CreateItemPantsSlimRift(), CustomerModule.CreateCustomerTrendyWaysGmbH(), CopyStr(VariantModule.CreateItemPantsSlimRiftVariant100().Code, 1, 10));
+    end;
+
+    procedure CreateSalesOrderShipment_SkirtSapporo113for10400_Loc03()
+    begin
+        CreateSalesOrderWithShipmentForItemAndCustomerAndLocation(FashionItem.CreateItemSkirtSapporoCrest(), CustomerModule.CreateCustomerSportSphereGmbH(), CopyStr(VariantModule.CreateItemSkirtSapporoCrestVariant100().Code, 1, 10), LocationModule.CreateLocationCentralWarehouseBinManaged());
+    end;
+
+    procedure CreateSalesOrderShipment_PantsSlimRift112for10200_Loc03()
+    begin
+        CreateSalesOrderWithShipmentForItemAndCustomerAndLocation(FashionItem.CreateItemPantsSlimRift(), CustomerModule.CreateCustomerTrendyWaysGmbH(), CopyStr(VariantModule.CreateItemPantsSlimRiftVariant100().Code, 1, 10), LocationModule.CreateLocationCentralWarehouseBinManaged());
     end;
 
     local procedure CreateSalesOrderWithShipmentForItemAndCustomer(ItemNo: Code[20]; CustomerCode: Code[20]; VariantCode: Code[10])
+    begin
+        CreateSalesOrderWithShipmentForItemAndCustomerAndLocation(ItemNo, CustomerCode, VariantCode, LocationModule.CreateLocationCentralWarehouseWholesale());
+    end;
+
+    local procedure CreateSalesOrderWithShipmentForItemAndCustomerAndLocation(ItemNo: Code[20]; CustomerCode: Code[20]; VariantCode: Code[10]; LocationCode: Code[10])
     var
         SalesHeader: Record "Sales Header";
         Location: Record Location;
     begin
-        if ExistsSalesOrderForScenario(CustomerCode, ItemNo, VariantCode) then
+        if ExistsSalesOrderForScenario(CustomerCode, ItemNo, VariantCode, LocationCode) then
             exit;
 
         Location.Reset();
-        Location.SetRange(Code, LocationModule.CreateLocationCentralWarehouseWholesale());
+        Location.SetRange(Code, LocationCode);
         Location.SetLoadFields("Code");
         if Location.FindFirst() then begin
+            if not HasAvailableInventory(Location.Code, ItemNo, VariantCode) then
+                exit;
+
             Clear(SalesHeader);
             CreatesSalesOrderWithShipmentForFullWMSLocation(SalesHeader, ItemNo, Location.Code, CustomerCode, VariantCode);
         end;
     end;
 
-    local procedure ExistsSalesOrderForScenario(CustomerCode: Code[20]; ItemNo: Code[20]; VariantCode: Code[10]): Boolean
+    local procedure HasAvailableInventory(LocationCode: Code[10]; ItemNo: Code[20]; VariantCode: Code[10]): Boolean
+    var
+        ItemLedgerEntry: Record "Item Ledger Entry";
+    begin
+        ItemLedgerEntry.SetRange("Location Code", LocationCode);
+        ItemLedgerEntry.SetRange("Item No.", ItemNo);
+        ItemLedgerEntry.SetRange("Variant Code", VariantCode);
+        ItemLedgerEntry.CalcSums(Quantity);
+
+        exit(ItemLedgerEntry.Quantity > 0);
+    end;
+
+    local procedure ExistsSalesOrderForScenario(CustomerCode: Code[20]; ItemNo: Code[20]; VariantCode: Code[10]; LocationCode: Code[10]): Boolean
     var
         SalesHeader: Record "Sales Header";
         SalesLine: Record "Sales Line";
     begin
         SalesHeader.SetRange("Document Type", SalesHeader."Document Type"::Order);
         SalesHeader.SetRange("Sell-to Customer No.", CustomerCode);
+        SalesHeader.SetRange("Location Code", LocationCode);
         SalesHeader.SetLoadFields("No.");
         if not SalesHeader.FindSet() then
             exit(false);
@@ -102,18 +136,24 @@ codeunit 5240952 "Create Sales Ord & Ship"
     var
         ReleaseSalesDocument: Codeunit "Release Sales Document";
         GetSourceDocOutbound: Codeunit "Get Source Doc. Outbound";
+        PickCreated: Boolean;
     begin
         //Create warehouse shipment 
         CreateSalesOrder(SalesHeader, CustomerCode, ItemNo, LocationCode, VariantCode);
         ReleaseSalesDocument.PerformManualRelease(SalesHeader);
         GetSourceDocOutbound.CreateFromSalesOrderHideDialog(SalesHeader);
 
+        //Ensure there is quantity to pick before creating the pick document.
+        FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
+
         //Create and register pick
-        CreatePick(SalesHeader."No.");
+        PickCreated := CreatePick(SalesHeader."No.");
+        if not PickCreated then
+            exit;
+
         RegisterWarehouseActivity(SalesHeader."No.", Enum::"Warehouse Activity Type"::Pick);
 
         //Post whse shipment
-        FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
         ShipWarehouseDocument(SalesHeader."No.", false);
     end;
 
@@ -165,7 +205,7 @@ codeunit 5240952 "Create Sales Ord & Ship"
         exit(WarehouseShipmentLine."No.");
     end;
 
-    local procedure CreatePick(SourceNo: Code[20])
+    local procedure CreatePick(SourceNo: Code[20]): Boolean
     var
         WarehouseShipmentHeader: Record "Warehouse Shipment Header";
         WarehouseShipmentLine: Record "Warehouse Shipment Line";
@@ -173,20 +213,23 @@ codeunit 5240952 "Create Sales Ord & Ship"
     begin
         ShipmentNo := FindWhseShipmentNo(Enum::"Warehouse Activity Source Document"::"Sales Order", SourceNo);
         if ShipmentNo = '' then
-            exit;
+            exit(false);
 
         if not WarehouseShipmentHeader.Get(ShipmentNo) then
-            exit;
+            exit(false);
 
         WarehouseShipmentLine.SetRange("No.", WarehouseShipmentHeader."No.");
+        WarehouseShipmentLine.SetFilter("Qty. to Ship", '>0');
         if not WarehouseShipmentLine.FindFirst() then
-            exit;
+            exit(false);
 
         if WarehouseShipmentHeader.Status = WarehouseShipmentHeader.Status::Open then
             WhseShipmentRelease.Release(WarehouseShipmentHeader);
 
         WarehouseShipmentLine.SetHideValidationDialog(true);
         WarehouseShipmentLine.CreatePickDoc(WarehouseShipmentLine, WarehouseShipmentHeader);
+
+        exit(true);
     end;
 
     local procedure RegisterWarehouseActivity(SourceNo: Code[20]; WarehouseActivityType: Enum "Warehouse Activity Type")

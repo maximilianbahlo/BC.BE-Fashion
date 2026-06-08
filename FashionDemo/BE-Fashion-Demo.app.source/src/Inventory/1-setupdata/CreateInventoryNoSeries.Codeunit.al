@@ -130,7 +130,7 @@ codeunit 5240920 "Create Inventory No Series"
     local procedure CreateFN_Article()
     begin
         Clear(NoSeries);
-        CoreNo.CreateNoSeriesCode(NoSeries, NoSeriesLbl.GetFNArticleLbl(), NoSeriesLbl.GetFashionItemsLbl(), true, true, 'FI5000000', '');
+        CoreNo.CreateNoSeriesCode(NoSeries, NoSeriesLbl.GetFNArticleLbl(), NoSeriesLbl.GetFashionItemsLbl(), true, true, 'FN5000193', '');
     end;
 
     local procedure CreateArticle1()

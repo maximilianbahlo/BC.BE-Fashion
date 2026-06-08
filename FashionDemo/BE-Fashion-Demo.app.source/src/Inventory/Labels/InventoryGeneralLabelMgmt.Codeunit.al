@@ -42,6 +42,11 @@ codeunit 5399153 "Inventory General Label Mgmt"
         Loc01Tok: Label '01', Locked = true, MaxLength = 10;
         Loc02Tok: Label '02', Locked = true, MaxLength = 10;
         Loc03ATok: Label '03A', Locked = true, MaxLength = 10;
+        Loc03AdjustmentZoneTok: Label 'ADJ', Locked = true, MaxLength = 10;
+        Loc03PutAwayTemplateTok: Label 'STD', Locked = true, MaxLength = 10;
+        Loc03PutPickZoneTok: Label 'PICK', Locked = true, MaxLength = 10;
+        Loc03ReceiptBinTok: Label 'RECV', Locked = true, MaxLength = 10;
+        Loc03ShipmentBinTok: Label 'SHIP', Locked = true, MaxLength = 10;
         Loc03Tok: Label '03', Locked = true, MaxLength = 10;
         Loc04ATok: Label '04A', Locked = true, MaxLength = 10;
         Loc04Tok: Label '04', Locked = true, MaxLength = 10;
@@ -640,6 +645,31 @@ codeunit 5399153 "Inventory General Label Mgmt"
     procedure GetLoc03ATok(): Code[10]
     begin
         exit(Loc03ATok);
+    end;
+
+    procedure GetLoc03AdjustmentZoneTok(): Code[10]
+    begin
+        exit(Loc03AdjustmentZoneTok);
+    end;
+
+    procedure GetLoc03PutAwayTemplateTok(): Code[10]
+    begin
+        exit(Loc03PutAwayTemplateTok);
+    end;
+
+    procedure GetLoc03PutPickZoneTok(): Code[10]
+    begin
+        exit(Loc03PutPickZoneTok);
+    end;
+
+    procedure GetLoc03ReceiptBinTok(): Code[10]
+    begin
+        exit(Loc03ReceiptBinTok);
+    end;
+
+    procedure GetLoc03ShipmentBinTok(): Code[10]
+    begin
+        exit(Loc03ShipmentBinTok);
     end;
 
     procedure GetLoc03Tok(): Code[10]

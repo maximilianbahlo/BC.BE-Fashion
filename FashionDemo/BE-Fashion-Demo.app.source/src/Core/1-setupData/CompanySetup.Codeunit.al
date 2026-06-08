@@ -5,6 +5,7 @@ using Microsoft.Pricing.Calculation;
 using Microsoft.Purchases.Setup;
 using Microsoft.Sales.Setup;
 using System.Environment.Configuration;
+using System.Security.User;
 
 codeunit 5240897 "Company Setup"
 {
@@ -16,7 +17,8 @@ codeunit 5240897 "Company Setup"
         tabledata "Purchases & Payables Setup" = rm,
         tabledata "Sales & Receivables Setup" = rm,
         tabledata System.Environment.Configuration."Feature Data Update Status" = r,
-        tabledata System.Environment.Configuration."Feature Key" = RM;
+        tabledata System.Environment.Configuration."Feature Key" = RM,
+        tabledata "User Setup" = ri;
 
     var
         CompanyInformation: Record "Company Information";
@@ -28,6 +30,7 @@ codeunit 5240897 "Company Setup"
         SetTestDataBaseOnFashionSetup();
         EnableNewSalesPriceFeature();
         SetSeasonColoursOnFashionSetup();
+        SetCurrentUserInUserSetup();
     end;
 
     internal procedure ApplyDemoFashionSetupValues()
@@ -244,5 +247,23 @@ codeunit 5240897 "Company Setup"
             PurchasePayablesSetup.Validate("Document Default Line Type", PurchasePayablesSetup."Document Default Line Type"::Item);
             PurchasePayablesSetup.Modify(true);
         end;
+    end;
+
+    local procedure SetCurrentUserInUserSetup()
+    var
+        UserSetup: Record "User Setup";
+        CurrentUserId: Code[50];
+    begin
+        CurrentUserId := CopyStr(UserId(), 1, MaxStrLen(UserSetup."User ID"));
+
+        if CurrentUserId = '' then
+            exit;
+
+        if UserSetup.Get(CurrentUserId) then
+            exit;
+
+        UserSetup.Init();
+        UserSetup.Validate("User ID", CurrentUserId);
+        UserSetup.Insert(true);
     end;
 }

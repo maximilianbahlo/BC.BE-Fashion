@@ -361,714 +361,444 @@ codeunit 5240970 "Create SizeRuns Assigned"
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunDGAssignedtoItem314279(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunDGAssignedtoBlazerStructuredKnitOdysee(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunWomensSize34to56(), ItemModule.CreateItemBlazerStructuredKnitOdysee(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunDGAssignedtoItem5000000(): Record "BET FN Size Runs Assigned"
-    begin
-        Clear(BETFNSizeRunsAssignedGlobal);
-        exit(BETFNSizeRunsAssignedGlobal)
-    end;
-
-    procedure CreateSizeRunDGAssignedtoItem5000001(): Record "BET FN Size Runs Assigned"
-    begin
-        Clear(BETFNSizeRunsAssignedGlobal);
-        exit(BETFNSizeRunsAssignedGlobal)
-    end;
-
-    procedure CreateSizeRunDGAssignedtoItem5000002(): Record "BET FN Size Runs Assigned"
-    begin
-        Clear(BETFNSizeRunsAssignedGlobal);
-        exit(BETFNSizeRunsAssignedGlobal)
-    end;
-
-    procedure CreateSizeRunDGAssignedtoItem5000003(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunDGAssignedtoSkirtRhapsody(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunWomensSize34to56(), ItemModule.CreateItemSkirtRhapsody(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunDGAssignedtoItem5000004(): Record "BET FN Size Runs Assigned"
-    begin
-        Clear(BETFNSizeRunsAssignedGlobal);
-        exit(BETFNSizeRunsAssignedGlobal)
-    end;
-
-    procedure CreateSizeRunDGAssignedtoItem5000005(): Record "BET FN Size Runs Assigned"
-    begin
-        Clear(BETFNSizeRunsAssignedGlobal);
-        exit(BETFNSizeRunsAssignedGlobal)
-    end;
-
-    procedure CreateSizeRunDGAssignedtoItem5000007(): Record "BET FN Size Runs Assigned"
-    begin
-        Clear(BETFNSizeRunsAssignedGlobal);
-        exit(BETFNSizeRunsAssignedGlobal)
-    end;
-
-    procedure CreateSizeRunDGAssignedtoItem5000008(): Record "BET FN Size Runs Assigned"
-    begin
-        Clear(BETFNSizeRunsAssignedGlobal);
-        exit(BETFNSizeRunsAssignedGlobal)
-    end;
-
-    procedure CreateSizeRunDGAssignedtoItem5000010(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunDGAssignedtoSkirtInstyle(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunWomensSize34to56(), ItemModule.CreateItemSkirtInstyle(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunDGAssignedtoItem5000011(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunDGAssignedtoSkirtEthereal(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunWomensSize34to56(), ItemModule.CreateItemSkirtEthereal(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunDGAssignedtoItem5000012(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunDGAssignedtoHatStellar(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunWomensSize34to56(), ItemModule.CreateItemHatStellar(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunDGAssignedtoItem5000013(): Record "BET FN Size Runs Assigned"
-    begin
-        Clear(BETFNSizeRunsAssignedGlobal);
-        exit(BETFNSizeRunsAssignedGlobal)
-    end;
-
-    procedure CreateSizeRunDGAssignedtoItem5000014(): Record "BET FN Size Runs Assigned"
-    begin
-        Clear(BETFNSizeRunsAssignedGlobal);
-        exit(BETFNSizeRunsAssignedGlobal)
-    end;
-
-    procedure CreateSizeRunDGAssignedtoItem5000015(): Record "BET FN Size Runs Assigned"
-    begin
-        Clear(BETFNSizeRunsAssignedGlobal);
-        exit(BETFNSizeRunsAssignedGlobal)
-    end;
-
-    procedure CreateSizeRunDGAssignedtoItem5000037(): Record "BET FN Size Runs Assigned"
-    begin
-        Clear(BETFNSizeRunsAssignedGlobal);
-        exit(BETFNSizeRunsAssignedGlobal)
-    end;
-
-    procedure CreateSizeRunDGAssignedtoItem5000038(): Record "BET FN Size Runs Assigned"
-    begin
-        Clear(BETFNSizeRunsAssignedGlobal);
-        exit(BETFNSizeRunsAssignedGlobal)
-    end;
-
-    procedure CreateSizeRunDGAssignedtoItem5000039(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunDGAssignedtoSkirtDrapes(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunWomensSize34to56(), ItemModule.CreateItemSkirtDrapes(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunDGAssignedtoItem5000041(): Record "BET FN Size Runs Assigned"
-    begin
-        Clear(BETFNSizeRunsAssignedGlobal);
-        exit(BETFNSizeRunsAssignedGlobal)
-    end;
-
-    procedure CreateSizeRunDGAssignedtoItem5000042(): Record "BET FN Size Runs Assigned"
-    begin
-        Clear(BETFNSizeRunsAssignedGlobal);
-        exit(BETFNSizeRunsAssignedGlobal)
-    end;
-
-    procedure CreateSizeRunDGAssignedtoItem5000043(): Record "BET FN Size Runs Assigned"
-    begin
-        Clear(BETFNSizeRunsAssignedGlobal);
-        exit(BETFNSizeRunsAssignedGlobal)
-    end;
-
-    procedure CreateSizeRunDGAssignedtoItem5000046(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunDGAssignedtoSkirtCraze(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunWomensSize34to56(), ItemModule.CreateItemSkirtCraze(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunDGAssignedtoItem5000049(): Record "BET FN Size Runs Assigned"
-    begin
-        Clear(BETFNSizeRunsAssignedGlobal);
-        exit(BETFNSizeRunsAssignedGlobal)
-    end;
-
-    procedure CreateSizeRunDGAssignedtoItem5000051(): Record "BET FN Size Runs Assigned"
-    begin
-        Clear(BETFNSizeRunsAssignedGlobal);
-        exit(BETFNSizeRunsAssignedGlobal)
-    end;
-
-    procedure CreateSizeRunDGAssignedtoItem5000052(): Record "BET FN Size Runs Assigned"
-    begin
-        Clear(BETFNSizeRunsAssignedGlobal);
-        exit(BETFNSizeRunsAssignedGlobal)
-    end;
-
-    procedure CreateSizeRunDGAssignedtoItem5000053(): Record "BET FN Size Runs Assigned"
-    begin
-        Clear(BETFNSizeRunsAssignedGlobal);
-        exit(BETFNSizeRunsAssignedGlobal)
-    end;
-
-    procedure CreateSizeRunDGAssignedtoItem5000054(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunDGAssignedtoPantRhapsody(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunWomensSize34to56(), ItemModule.CreateItemPantRhapsody(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunDGAssignedtoItem5000055(): Record "BET FN Size Runs Assigned"
-    begin
-        Clear(BETFNSizeRunsAssignedGlobal);
-        exit(BETFNSizeRunsAssignedGlobal)
-    end;
-
-    procedure CreateSizeRunDGAssignedtoItem5000059(): Record "BET FN Size Runs Assigned"
-    begin
-        Clear(BETFNSizeRunsAssignedGlobal);
-        exit(BETFNSizeRunsAssignedGlobal)
-    end;
-
-    procedure CreateSizeRunDGAssignedtoItem5000072(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunDGAssignedtoJoggingSuitXFitRhapsody(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunWomensSize34to56(), ItemModule.CreateItemJoggingSuitXFitRhapsody(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunDGAssignedtoItem5000073(): Record "BET FN Size Runs Assigned"
-    begin
-        Clear(BETFNSizeRunsAssignedGlobal);
-        CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunWomensSize34to56(), ItemModule.CreateItemSkirtCraze3(), 0);
-        exit(BETFNSizeRunsAssignedGlobal)
-    end;
-
-    procedure CreateSizeRunDGAssignedtoItem5000074(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunDGAssignedtoSkirtCrest(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunWomensSize34to56(), ItemModule.CreateItemSkirtCrest(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunDGAssignedtoItem5000076(): Record "BET FN Size Runs Assigned"
-    begin
-        Clear(BETFNSizeRunsAssignedGlobal);
-        exit(BETFNSizeRunsAssignedGlobal)
-    end;
-
-    procedure CreateSizeRunDGAssignedtoItem5000077(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunDGAssignedtoSkirtPulse(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunWomensSize34to56(), ItemModule.CreateItemSkirtPulse(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunDGAssignedtoItem5000078(): Record "BET FN Size Runs Assigned"
-    begin
-        Clear(BETFNSizeRunsAssignedGlobal);
-        exit(BETFNSizeRunsAssignedGlobal)
-    end;
-
-    procedure CreateSizeRunDGAssignedtoItem5000100(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunDGAssignedtoTopDrapes(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunWomensSize34to56(), ItemModule.CreateItemTopDrapes(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunDGAssignedtoItem5000121(): Record "BET FN Size Runs Assigned"
-    begin
-        Clear(BETFNSizeRunsAssignedGlobal);
-        exit(BETFNSizeRunsAssignedGlobal)
-    end;
-
-    procedure CreateSizeRunDGAssignedtoItem5000122(): Record "BET FN Size Runs Assigned"
-    begin
-        Clear(BETFNSizeRunsAssignedGlobal);
-        exit(BETFNSizeRunsAssignedGlobal)
-    end;
-
-    procedure CreateSizeRunDGAssignedtoItem5000147(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunDGAssignedtoEPTestMirage(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunWomensSize34to56(), ItemModule.CreateItemEPTestMirage(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunDGAssignedtoItem70069(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunDGAssignedtoSkirtSusiInstyle(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunWomensSize34to56(), ItemModule.CreateItemSkirtSusiInstyle(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunDGAssignedtoItem70075(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunDGAssignedtoPantNoir(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunWomensSize34to56(), ItemModule.CreateItemPantNoir(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunDGAssignedtoItem70080(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunDGAssignedtoPantsWinterDrapes(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunWomensSize34to56(), ItemModule.CreateItemPantsWinterDrapes(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunDGAssignedtoItem70083(): Record "BET FN Size Runs Assigned"
-    begin
-        Clear(BETFNSizeRunsAssignedGlobal);
-        exit(BETFNSizeRunsAssignedGlobal)
-    end;
-
-    procedure CreateSizeRunDGAssignedtoItem70084(): Record "BET FN Size Runs Assigned"
-    begin
-        Clear(BETFNSizeRunsAssignedGlobal);
-        exit(BETFNSizeRunsAssignedGlobal)
-    end;
-
-    procedure CreateSizeRunDGAssignedtoItem70085(): Record "BET FN Size Runs Assigned"
-    begin
-        Clear(BETFNSizeRunsAssignedGlobal);
-        exit(BETFNSizeRunsAssignedGlobal)
-    end;
-
-    procedure CreateSizeRunDGAssignedtoItem70086(): Record "BET FN Size Runs Assigned"
-    begin
-        Clear(BETFNSizeRunsAssignedGlobal);
-        exit(BETFNSizeRunsAssignedGlobal)
-    end;
-
-    procedure CreateSizeRunDGAssignedtoItem70087(): Record "BET FN Size Runs Assigned"
-    begin
-        Clear(BETFNSizeRunsAssignedGlobal);
-        exit(BETFNSizeRunsAssignedGlobal)
-    end;
-
-    procedure CreateSizeRunDGAssignedtoItem70088(): Record "BET FN Size Runs Assigned"
-    begin
-        Clear(BETFNSizeRunsAssignedGlobal);
-        exit(BETFNSizeRunsAssignedGlobal)
-    end;
-
-    procedure CreateSizeRunDGAssignedtoItem70089(): Record "BET FN Size Runs Assigned"
-    begin
-        Clear(BETFNSizeRunsAssignedGlobal);
-        CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunWomensSize34to56(), ItemModule.CreateItemSkirtDrapes2(), 0);
-        exit(BETFNSizeRunsAssignedGlobal)
-    end;
-
-    procedure CreateSizeRunDGAssignedtoItem700891(): Record "BET FN Size Runs Assigned"
-    begin
-        Clear(BETFNSizeRunsAssignedGlobal);
-        exit(BETFNSizeRunsAssignedGlobal)
-    end;
-
-    procedure CreateSizeRunDGAssignedtoItem70090(): Record "BET FN Size Runs Assigned"
-    begin
-        Clear(BETFNSizeRunsAssignedGlobal);
-        CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunWomensSize34to56(), ItemModule.CreateItemSkirtDrapes3(), 0);
-        exit(BETFNSizeRunsAssignedGlobal)
-    end;
-
-    procedure CreateSizeRunDG2AssignedtoItem0015018(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunDG2AssignedtoPantsSlimRift(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunWomens(), ItemModule.CreateItemPantsSlimRift(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunDSDAssignedtoItem1418559006(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunDSDAssignedtoPumpsStellar(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunWomensShoesEu36to42(), ItemModule.CreateItemPumpsStellar(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunDSEAssignedtoItem5000067(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunDSEAssignedtoHikingBootsWsCrimson(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunWomensShoesUk3to8(), ItemModule.CreateItemHikingBootsWsCrimson(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunEGAssignedtoItem1210001(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunEGAssignedtoClothSarahRift(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunOneSize(), ItemModule.CreateItemClothSarahRift(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunEGAssignedtoItem142502(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunEGAssignedtoNecktieSlimMytikas(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunOneSize(), ItemModule.CreateItemNecktieSlimMytikas(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunEGAssignedtoItem2300006(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunEGAssignedtoTieScarf(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunOneSize(), ItemModule.CreateItemTieScarf(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunEGAssignedtoItem70074(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunEGAssignedtoClothTestRift(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunOneSize(), ItemModule.CreateItemClothTestRift(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunHgAssignedtoItem142002(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunHgAssignedtoMensSuitSimonZephyr(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunMensSize44to66(), ItemModule.CreateItemMensSuitSimonZephyr(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunHgAssignedtoItem142004(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunHgAssignedtoMensSuitFlintZephyr(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunMensSize44to66(), ItemModule.CreateItemMensSuitFlintZephyr(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunHgAssignedtoItem2020045(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunHgAssignedtoShirtKouture(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunMensSize44to66(), ItemModule.CreateItemShirtKouture(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunHgAssignedtoItem2030047(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunHgAssignedtoPantCipher(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunMensSize44to66(), ItemModule.CreateItemPantCipher(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunHgAssignedtoItem2030048(): Record "BET FN Size Runs Assigned"
-    begin
-        Clear(BETFNSizeRunsAssignedGlobal);
-        exit(BETFNSizeRunsAssignedGlobal)
-    end;
-
-    procedure CreateSizeRunHgAssignedtoItem2030049(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunHgAssignedtoDungareesEcho(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunMensSize44to66(), ItemModule.CreateItemDungareesEcho(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunHgAssignedtoItem2030050(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunHgAssignedtoDunagreesMosaic(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunMensSize44to66(), ItemModule.CreateItemDunagreesMosaic(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunHgAssignedtoItem2030051(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunHgAssignedtoCargoBermudaInstyle(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunMensSize44to66(), ItemModule.CreateItemCargoBermudaInstyle(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunHgAssignedtoItem2030052(): Record "BET FN Size Runs Assigned"
-    begin
-        Clear(BETFNSizeRunsAssignedGlobal);
-        exit(BETFNSizeRunsAssignedGlobal)
-    end;
-
-    procedure CreateSizeRunHgAssignedtoItem2050303(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunHgAssignedtoWorkJacketMosaic(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunMensSize44to66(), ItemModule.CreateItemWorkJacketMosaic(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunHgAssignedtoItem2050304(): Record "BET FN Size Runs Assigned"
-    begin
-        Clear(BETFNSizeRunsAssignedGlobal);
-        CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunMensSize44to66(), ItemModule.CreateItemWorkJacketMosaic2(), 0);
-        exit(BETFNSizeRunsAssignedGlobal)
-    end;
-
-    procedure CreateSizeRunHgAssignedtoItem2060058(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunHgAssignedtoPulloverEthereal(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunMensSize44to66(), ItemModule.CreateItemPulloverEthereal(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunHgAssignedtoItem2100302(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunHgAssignedtoVestOutdoor(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunMensSize44to66(), ItemModule.CreateItemVestOutdoor(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunHgAssignedtoItem2110410(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunHgAssignedtoWildbockJankerNexus(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunMensSize44to66(), ItemModule.CreateItemWildbockJankerNexus(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunHgAssignedtoItem2110411(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunHgAssignedtoSaccoJankerWhimsy(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunMensSize44to66(), ItemModule.CreateItemSaccoJankerWhimsy(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunHgAssignedtoItem2110412(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunHgAssignedtoTegernseerHeTrachtenJacketEmber(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunMensSize44to66(), ItemModule.CreateItemTegernseerHeTrachtenJacketEmber(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunHgAssignedtoItem2120040(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunHgAssignedtoElegantStripedSuitRift(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunMensSize44to66(), ItemModule.CreateItemElegantStripedSuitRift(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunHgAssignedtoItem2120090(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunHgAssignedtoClassicSuitRift(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunMensSize44to66(), ItemModule.CreateItemClassicSuitRift(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunHgAssignedtoItem2120093(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunHgAssignedtoMensSuitEthereal(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunMensSize44to66(), ItemModule.CreateItemMensSuitEthereal(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunHgAssignedtoItem2140002(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunHgAssignedtoCoatTheoDream(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunMensSize44to66(), ItemModule.CreateItemCoatTheoDream(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunHgAssignedtoItem2140011(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunHgAssignedtoCoatKurtDream(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunMensSize44to66(), ItemModule.CreateItemCoatKurtDream(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunHgAssignedtoItem5000009(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunHgAssignedtoShirtModernFitKentMytikas(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunMensSize44to66(), ItemModule.CreateItemShirtModernFitKentMytikas(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunHgAssignedtoItem5000036(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunHgAssignedtoPantDream(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunMensSize44to66(), ItemModule.CreateItemPantDream(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunHgAssignedtoItem5000098(): Record "BET FN Size Runs Assigned"
-    begin
-        Clear(BETFNSizeRunsAssignedGlobal);
-        CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunMensSize44to66(), ItemModule.CreateItemShirtMytikas2(), 0);
-        exit(BETFNSizeRunsAssignedGlobal)
-    end;
-
-    procedure CreateSizeRunHgAssignedtoItem5000099(): Record "BET FN Size Runs Assigned"
-    begin
-        Clear(BETFNSizeRunsAssignedGlobal);
-        CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunMensSize44to66(), ItemModule.CreateItemShirtMytikas3(), 0);
-        exit(BETFNSizeRunsAssignedGlobal)
-    end;
-
-    procedure CreateSizeRunHgAssignedtoItem5000129(): Record "BET FN Size Runs Assigned"
-    begin
-        Clear(BETFNSizeRunsAssignedGlobal);
-        exit(BETFNSizeRunsAssignedGlobal)
-    end;
-
-    procedure CreateSizeRunHgAssignedtoItem5000130(): Record "BET FN Size Runs Assigned"
-    begin
-        Clear(BETFNSizeRunsAssignedGlobal);
-        exit(BETFNSizeRunsAssignedGlobal)
-    end;
-
-    procedure CreateSizeRunHSAssignedtoItem2010010(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunHSAssignedtoTreckingShoeRadiant(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunGloves6to13(), ItemModule.CreateItemTreckingShoeRadiant(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunHSAssignedtoItem2220000(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunHSAssignedtoHandShoeParisSynergy(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunGloves6to13(), ItemModule.CreateItemHandShoeParisSynergy(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunHSDAssignedtoItem142015(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunHSDAssignedtoBlackLeatherShoeCrystal(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunMensShoesEu39to47(), ItemModule.CreateItemBlackLeatherShoeCrystal(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunHSEAssignedtoItem2010001(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunHSEAssignedtoFootballShoeRhapsody(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunMensShoesUk6to13(), ItemModule.CreateItemFootballShoeRhapsody(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunHSEAssignedtoItem2010010(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunHSEAssignedtoTreckingShoeRadiant(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunMensShoesUk6to13(), ItemModule.CreateItemTreckingShoeRadiant(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunHSEAssignedtoItem2010020(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunHSEAssignedtoShoeBerndRadiant(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunMensShoesUk6to13(), ItemModule.CreateItemShoeBerndRadiant(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunHSEAssignedtoItem2010021(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunHSEAssignedtoTwitchUnisexChroma(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunMensShoesUk6to13(), ItemModule.CreateItemTwitchUnisexChroma(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunHSEAssignedtoItem2010023(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunHSEAssignedtoCowboybootChroma(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunMensShoesUk6to13(), ItemModule.CreateItemCowboybootChroma(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunHSEAssignedtoItem2010024(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunHSEAssignedtoLeisureShoeNectar(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunMensShoesUk6to13(), ItemModule.CreateItemLeisureShoeNectar(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunHSEAssignedtoItem5000068(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunHSEAssignedtoHikingBootCrimson(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunMensShoesUk6to13(), ItemModule.CreateItemHikingBootCrimson(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunHSEAssignedtoItem5000069(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunHSEAssignedtoAllTerrainMerinoIndex4Crimson(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunMensShoesUk6to13(), ItemModule.CreateItemAllTerrainMerinoIndex4Crimson(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunHZAssignedtoItem142002(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunHZAssignedtoMensSuitSimonZephyr(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunMensInter90to114(), ItemModule.CreateItemMensSuitSimonZephyr(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunHZAssignedtoItem142004(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunHZAssignedtoMensSuitFlintZephyr(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunMensInter90to114(), ItemModule.CreateItemMensSuitFlintZephyr(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunHZAssignedtoItem2030048(): Record "BET FN Size Runs Assigned"
-    begin
-        Clear(BETFNSizeRunsAssignedGlobal);
-        exit(BETFNSizeRunsAssignedGlobal)
-    end;
-
-    procedure CreateSizeRunHZAssignedtoItem2030050(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunHZAssignedtoDunagreesMosaic(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunMensInter90to114(), ItemModule.CreateItemDunagreesMosaic(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunHZAssignedtoItem2040229(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunHZAssignedtoFivePocketBermudaInstyle(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunMensInter90to114(), ItemModule.CreateItemFivePocketBermudaInstyle(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunHZAssignedtoItem2050303(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunHZAssignedtoWorkJacketMosaic(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunMensInter90to114(), ItemModule.CreateItemWorkJacketMosaic(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunHZAssignedtoItem2090001(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunHZAssignedtoBlousonRadiant(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunMensInter90to114(), ItemModule.CreateItemBlousonRadiant(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunHZAssignedtoItem2110410(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunHZAssignedtoWildbockJankerNexus(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunMensInter90to114(), ItemModule.CreateItemWildbockJankerNexus(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunHZAssignedtoItem2120090(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunHZAssignedtoClassicSuitRift(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunMensInter90to114(), ItemModule.CreateItemClassicSuitRift(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunIGAssignedtoItem1190011(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunIGAssignedtoWalkiePetal(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunInch26to44(), ItemModule.CreateItemWalkiePetal(), 0);
-        exit(BETFNSizeRunsAssignedGlobal)
-    end;
-
-    procedure CreateSizeRunKG1AssignedtoItem2030048(): Record "BET FN Size Runs Assigned"
-    begin
-        Clear(BETFNSizeRunsAssignedGlobal);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
@@ -1090,735 +820,679 @@ codeunit 5240970 "Create SizeRuns Assigned"
         Result.Add(BETFNSizeRunsAssignedGlobal."Item No.");
     end;
 
-    procedure CreateSizeRunKSTAssignedtoItem144003(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunKSTAssignedtoSoftSocksNova(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunKneeSocks(), ItemModule.CreateItemSoftSocksNova(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunKSTAssignedtoItem144004(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunKSTAssignedtoSportQuarterNova(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunKneeSocks(), ItemModule.CreateItemSportQuarterNova(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunKSTAssignedtoItem144005(): Record "BET FN Size Runs Assigned"
-    begin
-        Clear(BETFNSizeRunsAssignedGlobal);
-        CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunKneeSocks(), ItemModule.CreateItemSportQuarter3PairNova(), 0);
-        exit(BETFNSizeRunsAssignedGlobal)
-    end;
-
-    procedure CreateSizeRunKSTAssignedtoItem144006(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunKSTAssignedtoSportSocksNova(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunKneeSocks(), ItemModule.CreateItemSportSocksNova(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunKSTAssignedtoItem5000095(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunKSTAssignedtoFlyAndCare40Vervo(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunKneeSocks(), ItemModule.CreateItemFlyAndCare40Vervo(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunKSTAssignedtoItem5000096(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunKSTAssignedtoCountryClubVervo(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunKneeSocks(), ItemModule.CreateItemCountryClubVervo(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunKSTAssignedtoItem5000097(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunKSTAssignedtoFinestCottonMerinoWoolVervo(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunKneeSocks(), ItemModule.CreateItemFinestCottonMerinoWoolVervo(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunKWAssignedtoItem141508(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunKWAssignedtoShirtPatternedMytikas(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunCollarWidthMensShirt(), ItemModule.CreateItemShirtPatternedMytikas(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunKWAssignedtoItem141509(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunKWAssignedtoShirtMytikas(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunCollarWidthMensShirt(), ItemModule.CreateItemShirtMytikas(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunKWAssignedtoItem141510(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunKWAssignedtoShirtPatternedRetroMytikas(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunCollarWidthMensShirt(), ItemModule.CreateItemShirtPatternedRetroMytikas(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunKWAssignedtoItem141511(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunKWAssignedtoShirtStretchMytikas(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunCollarWidthMensShirt(), ItemModule.CreateItemShirtStretchMytikas(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunKWAssignedtoItem141512(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunKWAssignedtoShirtFinePatternMytikas(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunCollarWidthMensShirt(), ItemModule.CreateItemShirtFinePatternMytikas(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunKWAssignedtoItem142006(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunKWAssignedtoShirtElvioZephyr(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunCollarWidthMensShirt(), ItemModule.CreateItemShirtElvioZephyr(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunKWAssignedtoItem142007(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunKWAssignedtoShirtBlackLineBusinessZephyr(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunCollarWidthMensShirt(), ItemModule.CreateItemShirtBlackLineBusinessZephyr(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunKWAssignedtoItem143003(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunKWAssignedtoShirtFinePatternParenMytikas(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunCollarWidthMensShirt(), ItemModule.CreateItemShirtFinePatternParenMytikas(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunKWAssignedtoItem143004(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunKWAssignedtoShirtBlueCollarMytikas(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunCollarWidthMensShirt(), ItemModule.CreateItemShirtBlueCollarMytikas(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunKWAssignedtoItem143005(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunKWAssignedtoShirtSuperSlimMytikas(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunCollarWidthMensShirt(), ItemModule.CreateItemShirtSuperSlimMytikas(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunL28AssignedtoItem2040228(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunL28AssignedtoLeeDallasVanguard(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunJeansLength28(), ItemModule.CreateItemLeeDallasVanguard(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunL29AssignedtoItem2040228(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunL29AssignedtoLeeDallasVanguard(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunJeansLength29(), ItemModule.CreateItemLeeDallasVanguard(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunL30AssignedtoItem2040228(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunL30AssignedtoLeeDallasVanguard(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunJeansLength30(), ItemModule.CreateItemLeeDallasVanguard(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunL30AssignedtoItem302405(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunL30AssignedtoSlimFitJeansOrlandoOdysee(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunJeansLength30(), ItemModule.CreateItemSlimFitJeansOrlandoOdysee(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunL31AssignedtoItem2040228(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunL31AssignedtoLeeDallasVanguard(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunJeansLength31(), ItemModule.CreateItemLeeDallasVanguard(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunL32AssignedtoItem2040228(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunL32AssignedtoLeeDallasVanguard(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunJeansLength32(), ItemModule.CreateItemLeeDallasVanguard(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunL32AssignedtoItem302405(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunL32AssignedtoSlimFitJeansOrlandoOdysee(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunJeansLength32(), ItemModule.CreateItemSlimFitJeansOrlandoOdysee(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunL34AssignedtoItem2040020(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunL34AssignedtoJeansVivid(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunJeansLength34(), ItemModule.CreateItemJeansVivid(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunL34AssignedtoItem2040223(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunL34AssignedtoLeeNevadalVanguard(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunJeansLength34(), ItemModule.CreateItemLeeNevadalVanguard(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunL34AssignedtoItem2040224(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunL34AssignedtoLeePhoenixVanguard(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunJeansLength34(), ItemModule.CreateItemLeePhoenixVanguard(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunL34AssignedtoItem2040225(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunL34AssignedtoLeeBrooklynVanguard(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunJeansLength34(), ItemModule.CreateItemLeeBrooklynVanguard(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunL34AssignedtoItem2040226(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunL34AssignedtoLeeArizonaVanguard(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunJeansLength34(), ItemModule.CreateItemLeeArizonaVanguard(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunL34AssignedtoItem2040228(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunL34AssignedtoLeeDallasVanguard(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunJeansLength34(), ItemModule.CreateItemLeeDallasVanguard(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunL36AssignedtoItem2040020(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunL36AssignedtoJeansVivid(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunJeansLength36(), ItemModule.CreateItemJeansVivid(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunL36AssignedtoItem2040223(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunL36AssignedtoLeeNevadalVanguard(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunJeansLength36(), ItemModule.CreateItemLeeNevadalVanguard(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunL36AssignedtoItem2040224(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunL36AssignedtoLeePhoenixVanguard(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunJeansLength36(), ItemModule.CreateItemLeePhoenixVanguard(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunL36AssignedtoItem2040225(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunL36AssignedtoLeeBrooklynVanguard(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunJeansLength36(), ItemModule.CreateItemLeeBrooklynVanguard(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunL36AssignedtoItem2040226(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunL36AssignedtoLeeArizonaVanguard(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunJeansLength36(), ItemModule.CreateItemLeeArizonaVanguard(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunL36AssignedtoItem2040228(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunL36AssignedtoLeeDallasVanguard(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunJeansLength36(), ItemModule.CreateItemLeeDallasVanguard(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunL38AssignedtoItem2040228(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunL38AssignedtoLeeDallasVanguard(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunJeansLength38(), ItemModule.CreateItemLeeDallasVanguard(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunL40AssignedtoItem2040228(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunL40AssignedtoLeeDallasVanguard(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunJeansLength40(), ItemModule.CreateItemLeeDallasVanguard(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunL42AssignedtoItem2040228(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunL42AssignedtoLeeDallasVanguard(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunJeansLength42(), ItemModule.CreateItemLeeDallasVanguard(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunLengthsLblAssignedtoItem5000087(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunLengthsLblAssignedtoZipperBandElastic(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunLengthIngredients(), ItemModule.CreateItemZipperBandElastic(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunNSAssignedtoItem142014(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunNSAssignedtoPocketSquareEon(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunNoSizeSmall(), ItemModule.CreateItemPocketSquareEon(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunNSAssignedtoItem5000083(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunNSAssignedtoOuterFabricD51963Crest(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunNoSizeSmall(), ItemModule.CreateItemOuterFabricD51963Crest(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunNSAssignedtoItem5000084(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunNSAssignedtoPremiumYarn30Crest(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunNoSizeSmall(), ItemModule.CreateItemPremiumYarn30Crest(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunNSAssignedtoItem5000085(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunNSAssignedtoPremiumYarn50Crest(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunNoSizeSmall(), ItemModule.CreateItemPremiumYarn50Crest(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunNSAssignedtoItem5000086(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunNSAssignedtoPremiumYarn75Crest(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunNoSizeSmall(), ItemModule.CreateItemPremiumYarn75Crest(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunNSAssignedtoItem5000088(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunNSAssignedtoSizelabelDetail(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunNoSizeSmall(), ItemModule.CreateItemSizelabelDetail(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunNSAssignedtoItem5000089(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunNSAssignedtoCareLabel(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunNoSizeSmall(), ItemModule.CreateItemCareLabel(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunNSAssignedtoItem5000090(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunNSAssignedtoHangtag(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunNoSizeSmall(), ItemModule.CreateItemHangtag(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunNSAssignedtoItem5000102(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunNSAssignedtoOuterFabric67130Cerulean(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunNoSizeSmall(), ItemModule.CreateItemOuterFabric67130Cerulean(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunNSAssignedtoItem5000103(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunNSAssignedtoIronOnFleeceG813(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunNoSizeSmall(), ItemModule.CreateItemIronOnFleeceG813(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunNSAssignedtoItem5000104(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunNSAssignedtoNetLiningForBags(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunNoSizeSmall(), ItemModule.CreateItemNetLiningForBags(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunNSAssignedtoItem5000105(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunNSAssignedtoKragenfleece(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunNoSizeSmall(), ItemModule.CreateItemKragenfleece(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunOV20SIZESAssignedtoItem0015018(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunOV20SIZESAssignedtoPantsSlimRift(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunOV20SIZES(), ItemModule.CreateItemPantsSlimRift(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunOV20SIZESAssignedtoItem1010061(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunOV20SIZESAssignedtoSkirtAlinaMirage(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunOV20SIZES(), ItemModule.CreateItemSkirtAlinaMirage(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunOV20SIZESAssignedtoItem5000003(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunOV20SIZESAssignedtoSkirtRhapsody(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunOV20SIZES(), ItemModule.CreateItemSkirtRhapsody(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunRGAssignedtoItem1230200(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunRGAssignedtoStableSilverRingElysium(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunRings15to23(), ItemModule.CreateItemStableSilverRingElysium(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunRGAssignedtoItem1230941(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunRGAssignedtoRingDream(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunRings15to23(), ItemModule.CreateItemRingDream(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunRvMidAssignedtoItem5000107(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunRvMidAssignedtoZipperCenterConicGrip(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunMiddleZipper(), ItemModule.CreateItemZipperCenterConicGrip(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunSONAssignedtoItem5000094(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunSONAssignedtoSatinLook20Vervo(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunSocksNormalSizes(), ItemModule.CreateItemSatinLook20Vervo(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunSPORTLblAssignedtoItem5000071(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunSPORTLblAssignedtoNitroTeamEnchant(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunSkisSnowboards(), ItemModule.CreateItemNitroTeamEnchant(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunUSAssignedtoItem1020096(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunUSAssignedtoBlousePeruVerve(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), ItemModule.CreateItemBlousePeruVerve(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunUSAssignedtoItem1020098(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunUSAssignedtoBlouseBoliviaVerve(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), ItemModule.CreateItemBlouseBoliviaVerve(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunUSAssignedtoItem1030077(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunUSAssignedtoPantPosh(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), ItemModule.CreateItemPantPosh(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunUSAssignedtoItem1040228(): Record "BET FN Size Runs Assigned"
-    begin
-        Clear(BETFNSizeRunsAssignedGlobal);
-        exit(BETFNSizeRunsAssignedGlobal)
-    end;
-
-    procedure CreateSizeRunUSAssignedtoItem1070102(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunUSAssignedtoSweatshirtVortex(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), ItemModule.CreateSweatshirtVortex(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunUSAssignedtoItem1080001(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunUSAssignedtoTshirtBasicRaiment(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), ItemModule.CreateItemTshirtBasicRaiment(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunUSAssignedtoItem1080002(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunUSAssignedtoTshirtShirtNexus(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), ItemModule.CreateItemTshirtShirtNexus(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunUSAssignedtoItem1080208(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunUSAssignedtoTshirtShirtRift(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), ItemModule.CreateItemTshirtShirtRift(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunUSAssignedtoItem1080209(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunUSAssignedtoTshirtLotOpal(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), ItemModule.CreateItemTshirtLotOpal(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunUSAssignedtoItem1180001(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunUSAssignedtoSwimsuitRift(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), ItemModule.CreateItemSwimsuitRift(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunUSAssignedtoItem1220027(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunUSAssignedtoBagRhapsody(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), ItemModule.CreateItemBagRhapsody(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunUSAssignedtoItem142003(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunUSAssignedtoPulloverDidrickZeohyr(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), ItemModule.CreateItemPulloverDidrickZeohyr(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunUSAssignedtoItem142005(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunUSAssignedtoCardiganDwayneZephyr(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), ItemModule.CreateItemCardiganDwayneZephyr(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunUSAssignedtoItem142008(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunUSAssignedtoBlouseCarmenHarmonic(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), ItemModule.CreateItemBlouseCarmenHarmonic(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunUSAssignedtoItem1715000102(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunUSAssignedtoDressMerleMystique(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), ItemModule.CreateItemDressMerleMystique(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunUSAssignedtoItem2050306(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunUSAssignedtoVentyJacketTrendy(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), ItemModule.CreateItemVentyJacketTrendy(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunUSAssignedtoItem2060058(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunUSAssignedtoPulloverEthereal(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), ItemModule.CreateItemPulloverEthereal(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunUSAssignedtoItem2070101(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunUSAssignedtoSweatshirtEthereal(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), ItemModule.CreateItemSweatshirtEthereal(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunUSAssignedtoItem2080220(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunUSAssignedtoTShirtRhapsody(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), ItemModule.CreateItemTShirtRhapsody(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunUSAssignedtoItem3000001(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunUSAssignedtoSkiJacketNouveau(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), ItemModule.CreateItemSkiJacketNouveau(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunUSAssignedtoItem3000002(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunUSAssignedtoSkiPantNouveau(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), ItemModule.CreateItemSkiPantNouveau(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunUSAssignedtoItem3000003(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunUSAssignedtoSkiKombiNouveau(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), ItemModule.CreateItemSkiKombiNouveau(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunUSAssignedtoItem5000003(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunUSAssignedtoSkirtRhapsody(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), ItemModule.CreateItemSkirtRhapsody(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunUSAssignedtoItem5000012(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunUSAssignedtoHatStellar(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), ItemModule.CreateItemHatStellar(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunUSAssignedtoItem5000047(): Record "BET FN Size Runs Assigned"
-    begin
-        Clear(BETFNSizeRunsAssignedGlobal);
-        exit(BETFNSizeRunsAssignedGlobal)
-    end;
-
-    procedure CreateSizeRunUSAssignedtoItem5000048(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunUSAssignedtoTshirtShirtRhapsody(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), ItemModule.CreateItemTshirtShirtRhapsody(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunUSAssignedtoItem5000060(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunUSAssignedtoTShirtDenserPosh(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), ItemModule.CreateItemTShirtDenserPosh(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunUSAssignedtoItem5000063(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunUSAssignedtoTShirtJiveNebula(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), ItemModule.CreateItemTShirtJiveNebula(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunUSAssignedtoItem5000064(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunUSAssignedtoShirtDrapes(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), ItemModule.CreateItemShirtDrapes(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunUSAssignedtoItem5000070(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunUSAssignedtoCertifiedFleeceStyle(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), ItemModule.CreateItemCertifiedFleeceStyle(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunUSAssignedtoItem5000075(): Record "BET FN Size Runs Assigned"
-    begin
-        Clear(BETFNSizeRunsAssignedGlobal);
-        exit(BETFNSizeRunsAssignedGlobal)
-    end;
-
-    procedure CreateSizeRunUSAssignedtoItem5000093(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunUSAssignedtoFrehUpVervo(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), ItemModule.CreateItemFrehUpVervo(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunUSAssignedtoItem5000101(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunUSAssignedtoRunnersJacketMen(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), ItemModule.CreateItemRunnersJacketMen(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunUSAssignedtoItem5000142(): Record "BET FN Size Runs Assigned"
-    begin
-        Clear(BETFNSizeRunsAssignedGlobal);
-        exit(BETFNSizeRunsAssignedGlobal)
-    end;
-
-    procedure CreateSizeRunUSAssignedtoItem5000143(): Record "BET FN Size Runs Assigned"
-    begin
-        Clear(BETFNSizeRunsAssignedGlobal);
-        exit(BETFNSizeRunsAssignedGlobal)
-    end;
-
-    procedure CreateSizeRunUSAssignedtoItem5000149(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunUSAssignedtoTestDurchschnittNexus(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), ItemModule.CreateItemTestDurchschnittNexus(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunUSAssignedtoItem5000156(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunUSAssignedtoPantsPaninoRhapsody(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), ItemModule.CreateItemPantsPaninoRhapsody(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunUSAssignedtoItem5000168(): Record "BET FN Size Runs Assigned"
-    begin
-        Clear(BETFNSizeRunsAssignedGlobal);
-        exit(BETFNSizeRunsAssignedGlobal)
-    end;
-
-    procedure CreateSizeRunUSAssignedtoItem5000172(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunUSAssignedtoTshirtWithPrint(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), ItemModule.CreateItemTshirtWithPrint(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunUSAssignedtoItem500140(): Record "BET FN Size Runs Assigned"
-    begin
-        Clear(BETFNSizeRunsAssignedGlobal);
-        exit(BETFNSizeRunsAssignedGlobal)
-    end;
-
-    procedure CreateSizeRunUSAssignedtoItem70076(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunUSAssignedtoPulloverWinterDrapes(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), ItemModule.CreateItemPulloverWinterDrapes(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunUSAssignedtoItem70077(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunUSAssignedtoPulloverSnowDrapes(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), ItemModule.CreateItemPulloverSnowDrapes(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunUSAssignedtoItem70078(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunUSAssignedtoPulloverDrapes(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), ItemModule.CreateItemPulloverDrapes(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunUSAssignedtoItem70079(): Record "BET FN Size Runs Assigned"
-    begin
-        Clear(BETFNSizeRunsAssignedGlobal);
-        CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), ItemModule.CreateItemPulloverDrapes2(), 0);
-        exit(BETFNSizeRunsAssignedGlobal)
-    end;
-
-    procedure CreateSizeRunUSAssignedtoItem70081(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunUSAssignedtoSweatshirtDrapes(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), ItemModule.CreateSweatshirtDrapes(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunUSAssignedtoItem70082(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunUSAssignedtoBlouseThreads(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), ItemModule.CreateItemBlouseThreads(), 0);
@@ -1832,7 +1506,7 @@ codeunit 5240970 "Create SizeRuns Assigned"
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunZIPPERLblAssignedtoItem5000091(): Record "BET FN Size Runs Assigned"
+    procedure CreateSizeRunZIPPERLblAssignedtoZipperCrest(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunZipper(), ItemModule.CreateItemZipperCrest(), 0);

@@ -2,25 +2,34 @@ namespace BeTerna.Fashion.Demo.Warehouse;
 
 using BeTerna.Fashion.Demo.Core;
 using Microsoft.Foundation.NoSeries;
+using Microsoft.Warehouse.Journal;
 using Microsoft.Warehouse.Setup;
 
 codeunit 5240956 "Create Warehouse No Series"
 {
     Access = Internal;
     Permissions =
+        tabledata "BET FN BE Warehouse Setup" = RIM,
         tabledata "BET FN Fashion Setup" = RM,
+        tabledata "Warehouse Journal Batch" = RI,
+        tabledata "Warehouse Journal Template" = RI,
         tabledata "Warehouse Setup" = RIM;
 
     var
         NoSeries: Record "No. Series";
         WarehouseSetup: Record "Warehouse Setup";
+        BETFNWarehouseSetup: Record "BET FN BE Warehouse Setup";
+        WarehouseJournalBatch: Record "Warehouse Journal Batch";
+        WarehouseJournalTemplate: Record "Warehouse Journal Template";
         FashionSetup: Record "BET FN Fashion Setup";
         CoreNo: Codeunit "Create Core No Series";
+        WarehouseLabels: Codeunit "Warehouse Labels";
 
 
     trigger OnRun()
     begin
         CreateWarehouseNoSeries();
+        CreateFashionWarehouseNoSeries();
         CreateDeficiencyNoSeries();
     end;
 
@@ -87,5 +96,49 @@ codeunit 5240956 "Create Warehouse No Series"
         WarehouseSetup.Validate("Whse. Receipt Nos.", 'LOG-LPUML+');
 
         WarehouseSetup.Modify(false);
+    end;
+
+    procedure CreateFashionWarehouseNoSeries()
+    var
+        MDENoSeriesCode: Code[10];
+    begin
+        MDENoSeriesCode := WarehouseLabels.GetMDEWarehouseJournal();
+
+        Clear(NoSeries);
+        CoreNo.CreateNoSeriesCode(NoSeries, MDENoSeriesCode, 'MDE Journal Template', true, false, 'MDE000001', 'MDE999999');
+
+        EnsureMDEWarehouseJournalTemplateAndBatch(MDENoSeriesCode);
+
+        if not BETFNWarehouseSetup.Get() then begin
+            BETFNWarehouseSetup.Init();
+            BETFNWarehouseSetup.Insert(false);
+        end;
+
+        BETFNWarehouseSetup.Validate("MDE Whse. J. Template", MDENoSeriesCode);
+        BETFNWarehouseSetup.Validate("MDE Whse. J. Batch Name", MDENoSeriesCode);
+        BETFNWarehouseSetup.Modify(false);
+    end;
+
+    local procedure EnsureMDEWarehouseJournalTemplateAndBatch(MDEWhseJournalCode: Code[10])
+    begin
+        if not WarehouseJournalTemplate.Get(MDEWhseJournalCode) then begin
+            WarehouseJournalTemplate.Init();
+            WarehouseJournalTemplate.Name := MDEWhseJournalCode;
+            WarehouseJournalTemplate.Description := 'MDE Journal Template';
+            WarehouseJournalTemplate.Validate(Type, WarehouseJournalTemplate.Type::Item);
+            WarehouseJournalTemplate.Insert(true);
+        end;
+
+        WarehouseJournalBatch.Reset();
+        WarehouseJournalBatch.SetRange("Journal Template Name", MDEWhseJournalCode);
+        WarehouseJournalBatch.SetRange(Name, MDEWhseJournalCode);
+        if WarehouseJournalBatch.FindFirst() then
+            exit;
+
+        WarehouseJournalBatch.Init();
+        WarehouseJournalBatch.Validate("Journal Template Name", MDEWhseJournalCode);
+        WarehouseJournalBatch.Name := MDEWhseJournalCode;
+        WarehouseJournalBatch.Description := 'MDE Batch Name';
+        WarehouseJournalBatch.Insert(true);
     end;
 }

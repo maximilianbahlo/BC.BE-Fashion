@@ -5198,7 +5198,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType BlazerStructuredKnitLbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1009281046 - NamedType 335931562" maxwidth="50" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Codeunit 1009281046 - NamedType 819312710" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Blazer Vortex</source>
+          <target>Blazer Vortex</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType BlazerVortexLbl</note>
+        </trans-unit>`r`n        <trans-unit id="Codeunit 1009281046 - NamedType 335931562" maxwidth="50" size-unit="char" translate="yes" xml:space="preserve">
           <source>Blouse Bolivia</source>
           <target>Blouse Bolivia</target>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -5834,7 +5839,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType DressMerleLbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1009281046 - NamedType 1815537774" maxwidth="50" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Codeunit 1009281046 - NamedType 2345290772" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Dress Whimsy</source>
+          <target>Dress Whimsy</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType DressWhimsyLbl</note>
+        </trans-unit>        <trans-unit id="Codeunit 1009281046 - NamedType 1815537774" maxwidth="50" size-unit="char" translate="yes" xml:space="preserve">
           <source>Dress Without Sleeves</source>
           <target>Dress Without Sleeves</target>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -17547,7 +17557,20 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet BET FD Permissions - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Codeunit 900805479 - NamedType 3205308374" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Allocation %1</source>
+          <target>Zuordnung %1</target>
+          <note from="Developer" annotates="general" priority="2">%1 = Location Code</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Create Fashion Location - NamedType AllocationZoneDescriptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 900805479 - NamedType 631801445" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Location %1 does not exist.</source>
+          <target>Lagerort %1 existiert nicht.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = Location Code</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Create Fashion Location - NamedType LocationNotFoundErr</note>
+        </trans-unit>
       </group>
     </body>
   </file>
 </xliff>
+

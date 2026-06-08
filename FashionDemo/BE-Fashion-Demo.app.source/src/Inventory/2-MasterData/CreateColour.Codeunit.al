@@ -1831,17 +1831,6 @@ codeunit 5240962 "Create Colour"
         Result.Add(BETFNColoursAssignedGlobal."Item No.", ColourList);
     end;
 
-    procedure CreateColoursAssignedtoSportQuarter3PairNova() Result: Dictionary of [Code[20], List of [Code[35]]]
-    var
-        ColourList: List of [Code[35]];
-    begin
-        Clear(BETFNColoursAssignedGlobal);
-        CreateColourAssigned(BETFNColoursAssignedGlobal, ItemModule.CreateItemSportQuarter3PairNova(), CreateColourSkyBlue());
-        ColourList.Add(BETFNColoursAssignedGlobal."Colour Code");
-
-        Result.Add(BETFNColoursAssignedGlobal."Item No.", ColourList);
-    end;
-
     procedure CreateColoursAssignedtoSportSocksNova() Result: Dictionary of [Code[20], List of [Code[35]]]
     var
         ColourList: List of [Code[35]];
@@ -2125,16 +2114,6 @@ codeunit 5240962 "Create Colour"
         Result.Add(BETFNColoursAssignedGlobal."Item No.", ColourList);
     end;
 
-    procedure CreateColoursAssignedtoWorkJacketMosaic2() Result: Dictionary of [Code[20], List of [Code[35]]]
-    var
-        ColourList: List of [Code[35]];
-    begin
-        Clear(BETFNColoursAssignedGlobal);
-        CreateColourAssigned(BETFNColoursAssignedGlobal, ItemModule.CreateItemWorkJacketMosaic2(), CreateColourSkyBlue());
-        ColourList.Add(BETFNColoursAssignedGlobal."Colour Code");
-
-        Result.Add(BETFNColoursAssignedGlobal."Item No.", ColourList);
-    end;
 
     procedure CreateColoursAssignedtoVentyJacketTrendy() Result: Dictionary of [Code[20], List of [Code[35]]]
     var
@@ -2730,16 +2709,6 @@ codeunit 5240962 "Create Colour"
         Result.Add(BETFNColoursAssignedGlobal."Item No.", ColourList);
     end;
 
-    procedure CreateColoursAssignedtoSkirtCraze3() Result: Dictionary of [Code[20], List of [Code[35]]]
-    var
-        ColourList: List of [Code[35]];
-    begin
-        Clear(BETFNColoursAssignedGlobal);
-        CreateColourAssigned(BETFNColoursAssignedGlobal, ItemModule.CreateItemSkirtCraze3(), CreateColourWhite());
-        ColourList.Add(BETFNColoursAssignedGlobal."Colour Code");
-
-        Result.Add(BETFNColoursAssignedGlobal."Item No.", ColourList);
-    end;
 
     procedure CreateColoursAssignedtoSkirtCrest() Result: Dictionary of [Code[20], List of [Code[35]]]
     var
@@ -3135,16 +3104,6 @@ codeunit 5240962 "Create Colour"
         Result.Add(BETFNColoursAssignedGlobal."Item No.", ColourList);
     end;
 
-    procedure CreateColoursAssignedtoShirtMytikas2() Result: Dictionary of [Code[20], List of [Code[35]]]
-    var
-        ColourList: List of [Code[35]];
-    begin
-        Clear(BETFNColoursAssignedGlobal);
-        CreateColourAssigned(BETFNColoursAssignedGlobal, ItemModule.CreateItemShirtMytikas2(), CreateColourWhite());
-        ColourList.Add(BETFNColoursAssignedGlobal."Colour Code");
-
-        Result.Add(BETFNColoursAssignedGlobal."Item No.", ColourList);
-    end;
 
     procedure CreateColoursAssignedtoPulloverDrapes() Result: Dictionary of [Code[20], List of [Code[35]]]
     var
@@ -3157,16 +3116,6 @@ codeunit 5240962 "Create Colour"
         Result.Add(BETFNColoursAssignedGlobal."Item No.", ColourList);
     end;
 
-    procedure CreateColoursAssignedtoPulloverDrapes2() Result: Dictionary of [Code[20], List of [Code[35]]]
-    var
-        ColourList: List of [Code[35]];
-    begin
-        Clear(BETFNColoursAssignedGlobal);
-        CreateColourAssigned(BETFNColoursAssignedGlobal, ItemModule.CreateItemPulloverDrapes2(), CreateColourRed());
-        ColourList.Add(BETFNColoursAssignedGlobal."Colour Code");
-
-        Result.Add(BETFNColoursAssignedGlobal."Item No.", ColourList);
-    end;
 
     procedure CreateColoursAssignedtoPantsWinterDrapes() Result: Dictionary of [Code[20], List of [Code[35]]]
     var
@@ -3201,27 +3150,7 @@ codeunit 5240962 "Create Colour"
         Result.Add(BETFNColoursAssignedGlobal."Item No.", ColourList);
     end;
 
-    procedure CreateColoursAssignedtoSkirtDrapes2() Result: Dictionary of [Code[20], List of [Code[35]]]
-    var
-        ColourList: List of [Code[35]];
-    begin
-        Clear(BETFNColoursAssignedGlobal);
-        CreateColourAssigned(BETFNColoursAssignedGlobal, ItemModule.CreateItemSkirtDrapes2(), CreateColourLilac());
-        ColourList.Add(BETFNColoursAssignedGlobal."Colour Code");
 
-        Result.Add(BETFNColoursAssignedGlobal."Item No.", ColourList);
-    end;
-
-    procedure CreateColoursAssignedtoSkirtDrapes3() Result: Dictionary of [Code[20], List of [Code[35]]]
-    var
-        ColourList: List of [Code[35]];
-    begin
-        Clear(BETFNColoursAssignedGlobal);
-        CreateColourAssigned(BETFNColoursAssignedGlobal, ItemModule.CreateItemSkirtDrapes3(), CreateColourBeige());
-        ColourList.Add(BETFNColoursAssignedGlobal."Colour Code");
-
-        Result.Add(BETFNColoursAssignedGlobal."Item No.", ColourList);
-    end;
 
     procedure CreateColoursAssignedtoTshirtGreenLawRhapsody() Result: Dictionary of [Code[20], List of [Code[35]]]
     var

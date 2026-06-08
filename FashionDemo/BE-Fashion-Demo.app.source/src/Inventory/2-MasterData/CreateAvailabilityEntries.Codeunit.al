@@ -27,19 +27,19 @@ codeunit 5240977 "Create Availability Entries"
             exit;
 
         InsertEntry(Enum::"Availability Line Type"::Size,
-            ItemLabels.GetItem0015018Tok(), ColourLabels.GetZeroZeroOneTok(), SizeRunLabels.GetDgTok(), SizeLabels.GetSize38Tok(),
+            ItemLabels.GetItemFN5000001Tok(), ColourLabels.GetZeroZeroOneTok(), SizeRunLabels.GetDgTok(), SizeLabels.GetSize38Tok(),
             GeneralLabels.GetLoc01Tok(), Today(), 50, 120);
         InsertEntry(Enum::"Availability Line Type"::Size,
-            ItemLabels.GetItem0015018Tok(), ColourLabels.GetZeroZeroOneTok(), SizeRunLabels.GetDgTok(), SizeLabels.GetSize40Tok(),
+            ItemLabels.GetItemFN5000001Tok(), ColourLabels.GetZeroZeroOneTok(), SizeRunLabels.GetDgTok(), SizeLabels.GetSize40Tok(),
             GeneralLabels.GetLoc01Tok(), Today(), 35, 80);
         InsertEntry(Enum::"Availability Line Type"::Size,
-            ItemLabels.GetItem0015019Tok(), ColourLabels.GetZeroZeroTwoTok(), SizeRunLabels.GetDgTok(), SizeLabels.GetSize36Tok(),
+            ItemLabels.GetItemFN5000002Tok(), ColourLabels.GetZeroZeroTwoTok(), SizeRunLabels.GetDgTok(), SizeLabels.GetSize36Tok(),
             GeneralLabels.GetLoc01Tok(), Today(), 100, 200);
         InsertEntry(Enum::"Availability Line Type"::Available,
-            ItemLabels.GetItem0015019Tok(), ColourLabels.GetZeroZeroTwoTok(), SizeRunLabels.GetDgTok(), SizeLabels.GetSize38Tok(),
+            ItemLabels.GetItemFN5000002Tok(), ColourLabels.GetZeroZeroTwoTok(), SizeRunLabels.GetDgTok(), SizeLabels.GetSize38Tok(),
             GeneralLabels.GetLoc02Tok(), Today(), 75, 150);
         InsertEntry(Enum::"Availability Line Type"::Size,
-            ItemLabels.GetItem1010053Tok(), ColourLabels.GetZeroZeroThreeTok(), SizeRunLabels.GetHakaTok(), SizeLabels.GetSize50Tok(),
+            ItemLabels.GetItemFN5000004Tok(), ColourLabels.GetZeroZeroThreeTok(), SizeRunLabels.GetHakaTok(), SizeLabels.GetSize50Tok(),
             GeneralLabels.GetLoc01Tok(), Today(), 60, 90);
     end;
 

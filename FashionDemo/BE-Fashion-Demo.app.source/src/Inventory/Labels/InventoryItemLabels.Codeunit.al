@@ -17,7 +17,7 @@ codeunit 5399152 "Inventory Item Labels"
         // ========================================
         // WOMEN'S FASHION - BLAZERS & JACKETS
         // ========================================
-        BlazerLbl: Label 'BLAZER', MaxLength = 100;
+        BlazerVortexLbl: Label 'Blazer Vortex', MaxLength = 100;
         BlazerPeggyLbl: Label 'Blazer Peggy', MaxLength = 50;
         BlazerSignoraLbl: Label 'Blazer Signora', MaxLength = 50;
         BlazerStructuredKnitLbl: Label 'Blazer Structured Knit', MaxLength = 50;
@@ -46,13 +46,11 @@ codeunit 5399152 "Inventory Item Labels"
         BlousePeggyLbl: Label 'Blouse Peggy', MaxLength = 50;
         BlousePeruLbl: Label 'Blouse Peru', MaxLength = 50;
         LongtopLbl: Label 'Longtop', MaxLength = 100;
-        TopLbl: Label 'Top', MaxLength = 100;
         TopLongTopLbl: Label 'Top Long Top', MaxLength = 100;
         TshirtBasicLbl: Label 'Tshirt Basic', MaxLength = 50;
         TshirtClassicLbl: Label 'Tshirt Classic', MaxLength = 20;
         TshirtJiveLbl: Label 'Tshirt Jive', MaxLength = 100;
         TshirtLotLbl: Label 'Tshirt Lot', MaxLength = 50;
-        TshirtShirtLbl: Label 'Tshirt Shirt', MaxLength = 50;
         TShirtDenserLbl: Label 'T Shirt Denser', MaxLength = 50;
         TShirtWithPrintLbl: Label 'T Shirt With Print', MaxLength = 50;
 
@@ -113,13 +111,13 @@ codeunit 5399152 "Inventory Item Labels"
         CostumeEleganceLbl: Label 'Costume Elegance', MaxLength = 50;
         DressLbl: Label 'Dress', MaxLength = 100;
         DressMerleLbl: Label 'Dress Merle', MaxLength = 100;
+        DressWhimsyLbl: Label 'Dress Whimsy', MaxLength = 100;
         DressWithoutSleevesLbl: Label 'Dress Without Sleeves', MaxLength = 50;
         JoggingSuitLbl: Label 'Jogging Suit', MaxLength = 50;
         JoggingSuitXFitLbl: Label 'Jogging Suit X Fit', MaxLength = 50;
         SetPeggyLbl: Label 'Set Peggy', MaxLength = 50;
         SkiKombiLbl: Label 'Ski Kombi', MaxLength = 100;
         SuitLbl: Label 'Suit', MaxLength = 100;
-        SwimsuitLbl: Label 'Swimsuit', MaxLength = 100;
         SwimwearLbl: Label 'Swimwear', MaxLength = 100;
         WalkieLbl: Label 'Walkie', MaxLength = 50;
 
@@ -131,7 +129,6 @@ codeunit 5399152 "Inventory Item Labels"
         CoatTheoLbl: Label 'Coat Theo', MaxLength = 100;
         VestKopenhagenLbl: Label 'Vest Kopenhagen', MaxLength = 50;
         VestLbl: Label 'Vest', MaxLength = 100;
-        WomensCoatLbl: Label 'Womens Coat', MaxLength = 30;
 
         // ========================================
         // WOMEN'S FASHION - UNDERWEAR
@@ -213,8 +210,6 @@ codeunit 5399152 "Inventory Item Labels"
         MensSocksLbl: Label 'Mens Socks', MaxLength = 30;
         SocksLbl: Label 'Socks', MaxLength = 100;
         SoftSocksLbl: Label 'Soft Socks', MaxLength = 100;
-        SportQuarter2PairLbl: Label 'Sport Quarter 2 Pair', MaxLength = 100;
-        SportQuarter3PairLbl: Label 'Sport Quarter 3 Pair', MaxLength = 100;
         SportQuarterLbl: Label 'Sport Quarter', MaxLength = 100;
         SportSocksLbl: Label 'Sport Socks', MaxLength = 100;
 
@@ -346,248 +341,215 @@ codeunit 5399152 "Inventory Item Labels"
         TestItemAaLbl: Label 'Test Item Aa', MaxLength = 100;
 
         // ========================================
-        // ITEM NUMBERS - 0000 Series
+        // ITEM NUMBERS - FN Series (FN5000001-FN5000192)
         // ========================================
-        Item0015018Tok: Label '0015018', Locked = true, MaxLength = 20;
-        Item0015019Tok: Label '0015019', Locked = true, MaxLength = 20;
-        Item0051644Tok: Label '0051644', Locked = true, MaxLength = 20;
+        ItemFN5000001Tok: Label 'FN5000001', Locked = true, MaxLength = 20;
+        ItemFN5000002Tok: Label 'FN5000002', Locked = true, MaxLength = 20;
+        ItemFN5000003Tok: Label 'FN5000003', Locked = true, MaxLength = 20;
 
-        // ========================================
-        // ITEM NUMBERS - 1000 Series
-        // ========================================
-        Item1010053Tok: Label '1010053', Locked = true, MaxLength = 20;
-        Item1010061Tok: Label '1010061', Locked = true, MaxLength = 20;
-        Item1010067Tok: Label '1010067', Locked = true, MaxLength = 20;
-        Item1020096Tok: Label '1020096', Locked = true, MaxLength = 20;
-        Item1020098Tok: Label '1020098', Locked = true, MaxLength = 20;
-        Item1020099Tok: Label '1020099', Locked = true, MaxLength = 20;
-        Item1030072Tok: Label '1030072', Locked = true, MaxLength = 20;
-        Item1030076Tok: Label '1030076', Locked = true, MaxLength = 20;
-        Item1030077Tok: Label '1030077', Locked = true, MaxLength = 20;
-        Item1040223Tok: Label '1040223', Locked = true, MaxLength = 20;
-        Item1040224Tok: Label '1040224', Locked = true, MaxLength = 20;
-        Item1040227Tok: Label '1040227', Locked = true, MaxLength = 20;
-        Item1050004Tok: Label '1050004', Locked = true, MaxLength = 20;
-        Item1060007Tok: Label '1060007', Locked = true, MaxLength = 20;
-        Item1060008Tok: Label '1060008', Locked = true, MaxLength = 20;
-        Item1070102Tok: Label '1070102', Locked = true, MaxLength = 20;
-        Item1080001Tok: Label '1080001', Locked = true, MaxLength = 20;
-        Item1080002Tok: Label '1080002', Locked = true, MaxLength = 20;
-        Item1080208Tok: Label '1080208', Locked = true, MaxLength = 20;
-        Item1080209Tok: Label '1080209', Locked = true, MaxLength = 20;
-        Item1090201Tok: Label '1090201', Locked = true, MaxLength = 20;
-        Item1100307Tok: Label '1100307', Locked = true, MaxLength = 20;
-        Item1100308Tok: Label '1100308', Locked = true, MaxLength = 20;
-        Item1110410Tok: Label '1110410', Locked = true, MaxLength = 20;
-        Item1110411Tok: Label '1110411', Locked = true, MaxLength = 20;
-        Item1110412Tok: Label '1110412', Locked = true, MaxLength = 20;
-        Item1110421Tok: Label '1110421', Locked = true, MaxLength = 20;
-        Item1110422Tok: Label '1110422', Locked = true, MaxLength = 20;
-        Item1110423Tok: Label '1110423', Locked = true, MaxLength = 20;
-        Item1120016Tok: Label '1120016', Locked = true, MaxLength = 20;
-        Item1120111Tok: Label '1120111', Locked = true, MaxLength = 20;
-        Item1130001Tok: Label '1130001', Locked = true, MaxLength = 20;
-        Item1130002Tok: Label '1130002', Locked = true, MaxLength = 20;
-        Item1130007Tok: Label '1130007', Locked = true, MaxLength = 20;
-        Item1130008Tok: Label '1130008', Locked = true, MaxLength = 20;
-        Item1140011Tok: Label '1140011', Locked = true, MaxLength = 20;
-        Item1140111Tok: Label '1140111', Locked = true, MaxLength = 20;
-        Item1150004Tok: Label '1150004', Locked = true, MaxLength = 20;
-        Item1180001Tok: Label '1180001', Locked = true, MaxLength = 20;
-        Item1190010Tok: Label '1190010', Locked = true, MaxLength = 20;
-        Item1190011Tok: Label '1190011', Locked = true, MaxLength = 20;
-        Item1210001Tok: Label '1210001', Locked = true, MaxLength = 20;
-        Item1220027Tok: Label '1220027', Locked = true, MaxLength = 20;
-        Item1230200Tok: Label '1230200', Locked = true, MaxLength = 20;
-        Item1230941Tok: Label '1230941', Locked = true, MaxLength = 20;
-        Item1250001Tok: Label '1250001', Locked = true, MaxLength = 20;
-        Item141508Tok: Label '141508', Locked = true, MaxLength = 20;
-        Item141509Tok: Label '141509', Locked = true, MaxLength = 20;
-        Item141510Tok: Label '141510', Locked = true, MaxLength = 20;
-        Item141511Tok: Label '141511', Locked = true, MaxLength = 20;
-        Item141512Tok: Label '141512', Locked = true, MaxLength = 20;
-        Item1418559006Tok: Label '1418559006', Locked = true, MaxLength = 20;
-        Item142002Tok: Label '142002', Locked = true, MaxLength = 20;
-        Item142003Tok: Label '142003', Locked = true, MaxLength = 20;
-        Item142004Tok: Label '142004', Locked = true, MaxLength = 20;
-        Item142005Tok: Label '142005', Locked = true, MaxLength = 20;
-        Item142006Tok: Label '142006', Locked = true, MaxLength = 20;
-        Item142007Tok: Label '142007', Locked = true, MaxLength = 20;
-        Item142008Tok: Label '142008', Locked = true, MaxLength = 20;
-        Item142013Tok: Label '142013', Locked = true, MaxLength = 20;
-        Item142014Tok: Label '142014', Locked = true, MaxLength = 20;
-        Item142015Tok: Label '142015', Locked = true, MaxLength = 20;
-        Item142502Tok: Label '142502', Locked = true, MaxLength = 20;
-        Item143003Tok: Label '143003', Locked = true, MaxLength = 20;
-        Item143004Tok: Label '143004', Locked = true, MaxLength = 20;
-        Item143005Tok: Label '143005', Locked = true, MaxLength = 20;
-        Item144003Tok: Label '144003', Locked = true, MaxLength = 20;
-        Item144004Tok: Label '144004', Locked = true, MaxLength = 20;
-        Item144005Tok: Label '144005', Locked = true, MaxLength = 20;
-        Item144006Tok: Label '144006', Locked = true, MaxLength = 20;
-        Item1715000102Tok: Label '1715000102', Locked = true, MaxLength = 20;
+        ItemFN5000004Tok: Label 'FN5000004', Locked = true, MaxLength = 20;
+        ItemFN5000005Tok: Label 'FN5000005', Locked = true, MaxLength = 20;
+        ItemFN5000006Tok: Label 'FN5000006', Locked = true, MaxLength = 20;
+        ItemFN5000007Tok: Label 'FN5000007', Locked = true, MaxLength = 20;
+        ItemFN5000008Tok: Label 'FN5000008', Locked = true, MaxLength = 20;
+        ItemFN5000009Tok: Label 'FN5000009', Locked = true, MaxLength = 20;
+        ItemFN5000010Tok: Label 'FN5000010', Locked = true, MaxLength = 20;
+        ItemFN5000011Tok: Label 'FN5000011', Locked = true, MaxLength = 20;
+        ItemFN5000012Tok: Label 'FN5000012', Locked = true, MaxLength = 20;
+        ItemFN5000013Tok: Label 'FN5000013', Locked = true, MaxLength = 20;
+        ItemFN5000014Tok: Label 'FN5000014', Locked = true, MaxLength = 20;
+        ItemFN5000015Tok: Label 'FN5000015', Locked = true, MaxLength = 20;
+        ItemFN5000016Tok: Label 'FN5000016', Locked = true, MaxLength = 20;
+        ItemFN5000017Tok: Label 'FN5000017', Locked = true, MaxLength = 20;
+        ItemFN5000018Tok: Label 'FN5000018', Locked = true, MaxLength = 20;
+        ItemFN5000019Tok: Label 'FN5000019', Locked = true, MaxLength = 20;
+        ItemFN5000020Tok: Label 'FN5000020', Locked = true, MaxLength = 20;
+        ItemFN5000021Tok: Label 'FN5000021', Locked = true, MaxLength = 20;
+        ItemFN5000022Tok: Label 'FN5000022', Locked = true, MaxLength = 20;
+        ItemFN5000023Tok: Label 'FN5000023', Locked = true, MaxLength = 20;
+        ItemFN5000024Tok: Label 'FN5000024', Locked = true, MaxLength = 20;
+        ItemFN5000025Tok: Label 'FN5000025', Locked = true, MaxLength = 20;
+        ItemFN5000026Tok: Label 'FN5000026', Locked = true, MaxLength = 20;
+        ItemFN5000027Tok: Label 'FN5000027', Locked = true, MaxLength = 20;
+        ItemFN5000028Tok: Label 'FN5000028', Locked = true, MaxLength = 20;
+        ItemFN5000029Tok: Label 'FN5000029', Locked = true, MaxLength = 20;
+        ItemFN5000030Tok: Label 'FN5000030', Locked = true, MaxLength = 20;
+        ItemFN5000031Tok: Label 'FN5000031', Locked = true, MaxLength = 20;
+        ItemFN5000032Tok: Label 'FN5000032', Locked = true, MaxLength = 20;
+        ItemFN5000033Tok: Label 'FN5000033', Locked = true, MaxLength = 20;
+        ItemFN5000034Tok: Label 'FN5000034', Locked = true, MaxLength = 20;
+        ItemFN5000035Tok: Label 'FN5000035', Locked = true, MaxLength = 20;
+        ItemFN5000036Tok: Label 'FN5000036', Locked = true, MaxLength = 20;
+        ItemFN5000037Tok: Label 'FN5000037', Locked = true, MaxLength = 20;
+        ItemFN5000038Tok: Label 'FN5000038', Locked = true, MaxLength = 20;
+        ItemFN5000039Tok: Label 'FN5000039', Locked = true, MaxLength = 20;
+        ItemFN5000040Tok: Label 'FN5000040', Locked = true, MaxLength = 20;
+        ItemFN5000041Tok: Label 'FN5000041', Locked = true, MaxLength = 20;
+        ItemFN5000042Tok: Label 'FN5000042', Locked = true, MaxLength = 20;
+        ItemFN5000043Tok: Label 'FN5000043', Locked = true, MaxLength = 20;
+        ItemFN5000044Tok: Label 'FN5000044', Locked = true, MaxLength = 20;
+        ItemFN5000045Tok: Label 'FN5000045', Locked = true, MaxLength = 20;
+        ItemFN5000046Tok: Label 'FN5000046', Locked = true, MaxLength = 20;
+        ItemFN5000047Tok: Label 'FN5000047', Locked = true, MaxLength = 20;
+        ItemFN5000048Tok: Label 'FN5000048', Locked = true, MaxLength = 20;
+        ItemFN5000049Tok: Label 'FN5000049', Locked = true, MaxLength = 20;
+        ItemFN5000050Tok: Label 'FN5000050', Locked = true, MaxLength = 20;
+        ItemFN5000051Tok: Label 'FN5000051', Locked = true, MaxLength = 20;
+        ItemFN5000052Tok: Label 'FN5000052', Locked = true, MaxLength = 20;
+        ItemFN5000053Tok: Label 'FN5000053', Locked = true, MaxLength = 20;
+        ItemFN5000054Tok: Label 'FN5000054', Locked = true, MaxLength = 20;
+        ItemFN5000055Tok: Label 'FN5000055', Locked = true, MaxLength = 20;
+        ItemFN5000056Tok: Label 'FN5000056', Locked = true, MaxLength = 20;
+        ItemFN5000057Tok: Label 'FN5000057', Locked = true, MaxLength = 20;
+        ItemFN5000058Tok: Label 'FN5000058', Locked = true, MaxLength = 20;
+        ItemFN5000059Tok: Label 'FN5000059', Locked = true, MaxLength = 20;
+        ItemFN5000060Tok: Label 'FN5000060', Locked = true, MaxLength = 20;
+        ItemFN5000061Tok: Label 'FN5000061', Locked = true, MaxLength = 20;
+        ItemFN5000062Tok: Label 'FN5000062', Locked = true, MaxLength = 20;
+        ItemFN5000063Tok: Label 'FN5000063', Locked = true, MaxLength = 20;
+        ItemFN5000064Tok: Label 'FN5000064', Locked = true, MaxLength = 20;
+        ItemFN5000065Tok: Label 'FN5000065', Locked = true, MaxLength = 20;
+        ItemFN5000066Tok: Label 'FN5000066', Locked = true, MaxLength = 20;
+        ItemFN5000067Tok: Label 'FN5000067', Locked = true, MaxLength = 20;
+        ItemFN5000068Tok: Label 'FN5000068', Locked = true, MaxLength = 20;
+        ItemFN5000069Tok: Label 'FN5000069', Locked = true, MaxLength = 20;
+        ItemFN5000070Tok: Label 'FN5000070', Locked = true, MaxLength = 20;
+        ItemFN5000072Tok: Label 'FN5000072', Locked = true, MaxLength = 20;
+        ItemFN5000073Tok: Label 'FN5000073', Locked = true, MaxLength = 20;
 
-        // ========================================
-        // ITEM NUMBERS - 2000 Series
-        // ========================================
-        Item2Tok: Label '2', Locked = true, MaxLength = 20;
-        Item2010001Tok: Label '2010001', Locked = true, MaxLength = 20;
-        Item2010010Tok: Label '2010010', Locked = true, MaxLength = 20;
-        Item2010020Tok: Label '2010020', Locked = true, MaxLength = 20;
-        Item2010021Tok: Label '2010021', Locked = true, MaxLength = 20;
-        Item2010023Tok: Label '2010023', Locked = true, MaxLength = 20;
-        Item2010024Tok: Label '2010024', Locked = true, MaxLength = 20;
-        Item2020045Tok: Label '2020045', Locked = true, MaxLength = 20;
-        Item2030047Tok: Label '2030047', Locked = true, MaxLength = 20;
-        Item2030049Tok: Label '2030049', Locked = true, MaxLength = 20;
-        Item2030050Tok: Label '2030050', Locked = true, MaxLength = 20;
-        Item2030051Tok: Label '2030051', Locked = true, MaxLength = 20;
-        Item2040020Tok: Label '2040020', Locked = true, MaxLength = 20;
-        Item2040223Tok: Label '2040223', Locked = true, MaxLength = 20;
-        Item2040224Tok: Label '2040224', Locked = true, MaxLength = 20;
-        Item2040225Tok: Label '2040225', Locked = true, MaxLength = 20;
-        Item2040226Tok: Label '2040226', Locked = true, MaxLength = 20;
-        Item2040228Tok: Label '2040228', Locked = true, MaxLength = 20;
-        Item2040229Tok: Label '2040229', Locked = true, MaxLength = 20;
-        Item2050303Tok: Label '2050303', Locked = true, MaxLength = 20;
-        Item2050304Tok: Label '2050304', Locked = true, MaxLength = 20;
-        Item2050306Tok: Label '2050306', Locked = true, MaxLength = 20;
-        Item2060058Tok: Label '2060058', Locked = true, MaxLength = 20;
-        Item2070101Tok: Label '2070101', Locked = true, MaxLength = 20;
-        Item2080220Tok: Label '2080220', Locked = true, MaxLength = 20;
-        Item2090001Tok: Label '2090001', Locked = true, MaxLength = 20;
-        Item2100302Tok: Label '2100302', Locked = true, MaxLength = 20;
-        Item2110410Tok: Label '2110410', Locked = true, MaxLength = 20;
-        Item2110411Tok: Label '2110411', Locked = true, MaxLength = 20;
-        Item2110412Tok: Label '2110412', Locked = true, MaxLength = 20;
-        Item2120040Tok: Label '2120040', Locked = true, MaxLength = 20;
-        Item2120090Tok: Label '2120090', Locked = true, MaxLength = 20;
-        Item2120093Tok: Label '2120093', Locked = true, MaxLength = 20;
-        Item2120140Tok: Label '2120140', Locked = true, MaxLength = 20;
-        Item2120190Tok: Label '2120190', Locked = true, MaxLength = 20;
-        Item2120193Tok: Label '2120193', Locked = true, MaxLength = 20;
-        Item2140002Tok: Label '2140002', Locked = true, MaxLength = 20;
-        Item2140011Tok: Label '2140011', Locked = true, MaxLength = 20;
-        Item2140102Tok: Label '2140102', Locked = true, MaxLength = 20;
-        Item2220000Tok: Label '2220000', Locked = true, MaxLength = 20;
-        Item2300006Tok: Label '2300006', Locked = true, MaxLength = 20;
-        Item2900001Tok: Label '2090002', Locked = true, MaxLength = 20;
+        ItemFN5000074Tok: Label 'FN5000074', Locked = true, MaxLength = 20;
+        ItemFN5000075Tok: Label 'FN5000075', Locked = true, MaxLength = 20;
+        ItemFN5000076Tok: Label 'FN5000076', Locked = true, MaxLength = 20;
+        ItemFN5000077Tok: Label 'FN5000077', Locked = true, MaxLength = 20;
+        ItemFN5000078Tok: Label 'FN5000078', Locked = true, MaxLength = 20;
+        ItemFN5000079Tok: Label 'FN5000079', Locked = true, MaxLength = 20;
+        ItemFN5000080Tok: Label 'FN5000080', Locked = true, MaxLength = 20;
+        ItemFN5000081Tok: Label 'FN5000081', Locked = true, MaxLength = 20;
+        ItemFN5000082Tok: Label 'FN5000082', Locked = true, MaxLength = 20;
+        ItemFN5000083Tok: Label 'FN5000083', Locked = true, MaxLength = 20;
+        ItemFN5000084Tok: Label 'FN5000084', Locked = true, MaxLength = 20;
+        ItemFN5000085Tok: Label 'FN5000085', Locked = true, MaxLength = 20;
+        ItemFN5000086Tok: Label 'FN5000086', Locked = true, MaxLength = 20;
+        ItemFN5000087Tok: Label 'FN5000087', Locked = true, MaxLength = 20;
+        ItemFN5000088Tok: Label 'FN5000088', Locked = true, MaxLength = 20;
+        ItemFN5000089Tok: Label 'FN5000089', Locked = true, MaxLength = 20;
+        ItemFN5000090Tok: Label 'FN5000090', Locked = true, MaxLength = 20;
+        ItemFN5000091Tok: Label 'FN5000091', Locked = true, MaxLength = 20;
+        ItemFN5000092Tok: Label 'FN5000092', Locked = true, MaxLength = 20;
+        ItemFN5000093Tok: Label 'FN5000093', Locked = true, MaxLength = 20;
+        ItemFN5000094Tok: Label 'FN5000094', Locked = true, MaxLength = 20;
+        ItemFN5000095Tok: Label 'FN5000095', Locked = true, MaxLength = 20;
+        ItemFN5000096Tok: Label 'FN5000096', Locked = true, MaxLength = 20;
+        ItemFN5000097Tok: Label 'FN5000097', Locked = true, MaxLength = 20;
+        ItemFN5000098Tok: Label 'FN5000098', Locked = true, MaxLength = 20;
+        ItemFN5000099Tok: Label 'FN5000099', Locked = true, MaxLength = 20;
+        ItemFN5000100Tok: Label 'FN5000100', Locked = true, MaxLength = 20;
+        ItemFN5000101Tok: Label 'FN5000101', Locked = true, MaxLength = 20;
+        ItemFN5000102Tok: Label 'FN5000102', Locked = true, MaxLength = 20;
+        ItemFN5000103Tok: Label 'FN5000103', Locked = true, MaxLength = 20;
+        ItemFN5000104Tok: Label 'FN5000104', Locked = true, MaxLength = 20;
+        ItemFN5000105Tok: Label 'FN5000105', Locked = true, MaxLength = 20;
+        ItemFN5000106Tok: Label 'FN5000106', Locked = true, MaxLength = 20;
+        ItemFN5000107Tok: Label 'FN5000107', Locked = true, MaxLength = 20;
+        ItemFN5000108Tok: Label 'FN5000108', Locked = true, MaxLength = 20;
+        ItemFN5000109Tok: Label 'FN5000109', Locked = true, MaxLength = 20;
 
-        // ========================================
-        // ITEM NUMBERS - 3000 Series
-        // ========================================
-        Item302405Tok: Label '302405', Locked = true, MaxLength = 20;
-        Item314279Tok: Label '314279', Locked = true, MaxLength = 20;
-        Item3000000Tok: Label '3000000', Locked = true, MaxLength = 20;
-        Item3000001Tok: Label '3000001', Locked = true, MaxLength = 20;
-        Item3000002Tok: Label '3000002', Locked = true, MaxLength = 20;
-        Item3000003Tok: Label '3000003', Locked = true, MaxLength = 20;
+        ItemFN5000110Tok: Label 'FN5000110', Locked = true, MaxLength = 20;
+        ItemFN5000111Tok: Label 'FN5000111', Locked = true, MaxLength = 20;
+        ItemFN5000112Tok: Label 'FN5000112', Locked = true, MaxLength = 20;
+        ItemFN5000113Tok: Label 'FN5000113', Locked = true, MaxLength = 20;
+        ItemFN5000114Tok: Label 'FN5000114', Locked = true, MaxLength = 20;
+        ItemFN5000115Tok: Label 'FN5000115', Locked = true, MaxLength = 20;
 
-        // ========================================
-        // ITEM NUMBERS - 5000 Series
-        // ========================================
-        Item5000003Tok: Label '5000003', Locked = true, MaxLength = 20;
+        ItemFN5000116Tok: Label 'FN5000116', Locked = true, MaxLength = 20;
 
-        Item5000009Tok: Label '5000009', Locked = true, MaxLength = 20;
-        Item5000010Tok: Label '5000010', Locked = true, MaxLength = 20;
-        Item5000011Tok: Label '5000011', Locked = true, MaxLength = 20;
-        Item5000012Tok: Label '5000012', Locked = true, MaxLength = 20;
+        ItemFN5000117Tok: Label 'FN5000117', Locked = true, MaxLength = 20;
+        ItemFN5000118Tok: Label 'FN5000118', Locked = true, MaxLength = 20;
+        ItemFN5000119Tok: Label 'FN5000119', Locked = true, MaxLength = 20;
+        ItemFN5000120Tok: Label 'FN5000120', Locked = true, MaxLength = 20;
 
-        Item5000020Tok: Label '5000020', Locked = true, MaxLength = 20;
-        Item5000021Tok: Label '5000021', Locked = true, MaxLength = 20;
-        Item5000022Tok: Label '5000022', Locked = true, MaxLength = 20;
-        Item5000023Tok: Label '5000023', Locked = true, MaxLength = 20;
-        Item5000024Tok: Label '5000024', Locked = true, MaxLength = 20;
-        Item5000025Tok: Label '5000025', Locked = true, MaxLength = 20;
-        Item5000027Tok: Label '5000027', Locked = true, MaxLength = 20;
-        Item5000028Tok: Label '5000028', Locked = true, MaxLength = 20;
-        Item5000036Tok: Label '5000036', Locked = true, MaxLength = 20;
+        ItemFN5000121Tok: Label 'FN5000121', Locked = true, MaxLength = 20;
+        ItemFN5000122Tok: Label 'FN5000122', Locked = true, MaxLength = 20;
+        ItemFN5000123Tok: Label 'FN5000123', Locked = true, MaxLength = 20;
+        ItemFN5000124Tok: Label 'FN5000124', Locked = true, MaxLength = 20;
+        ItemFN5000125Tok: Label 'FN5000125', Locked = true, MaxLength = 20;
+        ItemFN5000126Tok: Label 'FN5000126', Locked = true, MaxLength = 20;
+        ItemFN5000127Tok: Label 'FN5000127', Locked = true, MaxLength = 20;
+        ItemFN5000128Tok: Label 'FN5000128', Locked = true, MaxLength = 20;
+        ItemFN5000129Tok: Label 'FN5000129', Locked = true, MaxLength = 20;
 
-        Item5000039Tok: Label '5000039', Locked = true, MaxLength = 20;
+        ItemFN5000130Tok: Label 'FN5000130', Locked = true, MaxLength = 20;
 
-        Item5000046Tok: Label '5000046', Locked = true, MaxLength = 20;
+        ItemFN5000131Tok: Label 'FN5000131', Locked = true, MaxLength = 20;
 
-        Item5000048Tok: Label '5000048', Locked = true, MaxLength = 20;
+        ItemFN5000132Tok: Label 'FN5000132', Locked = true, MaxLength = 20;
 
-        Item5000050Tok: Label '5000050', Locked = true, MaxLength = 20;
+        ItemFN5000133Tok: Label 'FN5000133', Locked = true, MaxLength = 20;
 
-        Item5000054Tok: Label '5000054', Locked = true, MaxLength = 20;
+        ItemFN5000134Tok: Label 'FN5000134', Locked = true, MaxLength = 20;
 
-        Item5000060Tok: Label '5000060', Locked = true, MaxLength = 20;
-        Item5000062Tok: Label '5000062', Locked = true, MaxLength = 20;
-        Item5000063Tok: Label '5000063', Locked = true, MaxLength = 20;
-        Item5000064Tok: Label '5000064', Locked = true, MaxLength = 20;
-        Item5000067Tok: Label '5000067', Locked = true, MaxLength = 20;
-        Item5000068Tok: Label '5000068', Locked = true, MaxLength = 20;
-        Item5000069Tok: Label '5000069', Locked = true, MaxLength = 20;
-        Item5000070Tok: Label '5000070', Locked = true, MaxLength = 20;
-        Item5000071Tok: Label '5000071', Locked = true, MaxLength = 20;
-        Item5000072Tok: Label '5000072', Locked = true, MaxLength = 20;
-        Item5000073Tok: Label '5000073', Locked = true, MaxLength = 20;
-        Item5000074Tok: Label '5000074', Locked = true, MaxLength = 20;
+        ItemFN5000135Tok: Label 'FN5000135', Locked = true, MaxLength = 20;
+        ItemFN5000136Tok: Label 'FN5000136', Locked = true, MaxLength = 20;
+        ItemFN5000137Tok: Label 'FN5000137', Locked = true, MaxLength = 20;
+        ItemFN5000138Tok: Label 'FN5000138', Locked = true, MaxLength = 20;
+        ItemFN5000139Tok: Label 'FN5000139', Locked = true, MaxLength = 20;
+        ItemFN5000140Tok: Label 'FN5000140', Locked = true, MaxLength = 20;
+        ItemFN5000141Tok: Label 'FN5000141', Locked = true, MaxLength = 20;
+        ItemFN5000142Tok: Label 'FN5000142', Locked = true, MaxLength = 20;
+        ItemFN5000143Tok: Label 'FN5000143', Locked = true, MaxLength = 20;
+        ItemFN5000144Tok: Label 'FN5000144', Locked = true, MaxLength = 20;
+        ItemFN5000145Tok: Label 'FN5000145', Locked = true, MaxLength = 20;
 
-        Item5000077Tok: Label '5000077', Locked = true, MaxLength = 20;
+        ItemFN5000146Tok: Label 'FN5000146', Locked = true, MaxLength = 20;
 
-        Item5000079Tok: Label '5000079', Locked = true, MaxLength = 20;
-        Item5000080Tok: Label '5000080', Locked = true, MaxLength = 20;
-        Item5000081Tok: Label '5000081', Locked = true, MaxLength = 20;
-        Item5000083Tok: Label '5000083', Locked = true, MaxLength = 20;
-        Item5000084Tok: Label '5000084', Locked = true, MaxLength = 20;
-        Item5000085Tok: Label '5000085', Locked = true, MaxLength = 20;
-        Item5000086Tok: Label '5000086', Locked = true, MaxLength = 20;
-        Item5000087Tok: Label '5000087', Locked = true, MaxLength = 20;
-        Item5000088Tok: Label '5000088', Locked = true, MaxLength = 20;
-        Item5000089Tok: Label '5000089', Locked = true, MaxLength = 20;
-        Item5000090Tok: Label '5000090', Locked = true, MaxLength = 20;
-        Item5000091Tok: Label '5000091', Locked = true, MaxLength = 20;
-        Item5000092Tok: Label '5000092', Locked = true, MaxLength = 20;
-        Item5000093Tok: Label '5000093', Locked = true, MaxLength = 20;
-        Item5000094Tok: Label '5000094', Locked = true, MaxLength = 20;
-        Item5000095Tok: Label '5000095', Locked = true, MaxLength = 20;
-        Item5000096Tok: Label '5000096', Locked = true, MaxLength = 20;
-        Item5000097Tok: Label '5000097', Locked = true, MaxLength = 20;
-        Item5000098Tok: Label '5000098', Locked = true, MaxLength = 20;
-        Item5000099Tok: Label '5000099', Locked = true, MaxLength = 20;
-        Item5000100Tok: Label '5000100', Locked = true, MaxLength = 20;
-        Item5000101Tok: Label '5000101', Locked = true, MaxLength = 20;
-        Item5000102Tok: Label '5000102', Locked = true, MaxLength = 20;
-        Item5000103Tok: Label '5000103', Locked = true, MaxLength = 20;
-        Item5000104Tok: Label '5000104', Locked = true, MaxLength = 20;
-        Item5000105Tok: Label '5000105', Locked = true, MaxLength = 20;
-        Item5000106Tok: Label '5000106', Locked = true, MaxLength = 20;
-        Item5000107Tok: Label '5000107', Locked = true, MaxLength = 20;
-        Item5000118Tok: Label '5000118', Locked = true, MaxLength = 20;
-
-        Item5000144Tok: Label '5000144', Locked = true, MaxLength = 20;
-        Item5000146Tok: Label '5000146', Locked = true, MaxLength = 20;
-        Item5000147Tok: Label '5000147', Locked = true, MaxLength = 20;
-        Item5000148Tok: Label '5000148', Locked = true, MaxLength = 20;
-        Item5000149Tok: Label '5000149', Locked = true, MaxLength = 20;
-        Item5000156Tok: Label '5000156', Locked = true, MaxLength = 20;
-        Item5000159Tok: Label '5000159', Locked = true, MaxLength = 20;
-        Item5000162Tok: Label '5000162', Locked = true, MaxLength = 20;
-        Item5000166Tok: Label '5000166', Locked = true, MaxLength = 20;
-        Item5000169Tok: Label '5000169', Locked = true, MaxLength = 20;
-        Item5000172Tok: Label '5000172', Locked = true, MaxLength = 20;
-        Item5000174Tok: Label '5000174', Locked = true, MaxLength = 20;
+        ItemFN5000147Tok: Label 'FN5000147', Locked = true, MaxLength = 20;
+        ItemFN5000148Tok: Label 'FN5000148', Locked = true, MaxLength = 20;
+        ItemFN5000149Tok: Label 'FN5000149', Locked = true, MaxLength = 20;
+        ItemFN5000150Tok: Label 'FN5000150', Locked = true, MaxLength = 20;
+        ItemFN5000151Tok: Label 'FN5000151', Locked = true, MaxLength = 20;
+        ItemFN5000152Tok: Label 'FN5000152', Locked = true, MaxLength = 20;
+        ItemFN5000153Tok: Label 'FN5000153', Locked = true, MaxLength = 20;
+        ItemFN5000154Tok: Label 'FN5000154', Locked = true, MaxLength = 20;
+        ItemFN5000155Tok: Label 'FN5000155', Locked = true, MaxLength = 20;
+        ItemFN5000156Tok: Label 'FN5000156', Locked = true, MaxLength = 20;
+        ItemFN5000157Tok: Label 'FN5000157', Locked = true, MaxLength = 20;
+        ItemFN5000158Tok: Label 'FN5000158', Locked = true, MaxLength = 20;
+        ItemFN5000159Tok: Label 'FN5000159', Locked = true, MaxLength = 20;
+        ItemFN5000160Tok: Label 'FN5000160', Locked = true, MaxLength = 20;
+        ItemFN5000161Tok: Label 'FN5000161', Locked = true, MaxLength = 20;
+        ItemFN5000162Tok: Label 'FN5000162', Locked = true, MaxLength = 20;
+        ItemFN5000163Tok: Label 'FN5000163', Locked = true, MaxLength = 20;
+        ItemFN5000164Tok: Label 'FN5000164', Locked = true, MaxLength = 20;
+        ItemFN5000165Tok: Label 'FN5000165', Locked = true, MaxLength = 20;
+        ItemFN5000166Tok: Label 'FN5000166', Locked = true, MaxLength = 20;
+        ItemFN5000167Tok: Label 'FN5000167', Locked = true, MaxLength = 20;
+        ItemFN5000168Tok: Label 'FN5000168', Locked = true, MaxLength = 20;
+        ItemFN5000169Tok: Label 'FN5000169', Locked = true, MaxLength = 20;
+        ItemFN5000170Tok: Label 'FN5000170', Locked = true, MaxLength = 20;
+        ItemFN5000171Tok: Label 'FN5000171', Locked = true, MaxLength = 20;
+        ItemFN5000172Tok: Label 'FN5000172', Locked = true, MaxLength = 20;
+        ItemFN5000173Tok: Label 'FN5000173', Locked = true, MaxLength = 20;
+        ItemFN5000174Tok: Label 'FN5000174', Locked = true, MaxLength = 20;
+        ItemFN5000175Tok: Label 'FN5000175', Locked = true, MaxLength = 20;
+        ItemFN5000176Tok: Label 'FN5000176', Locked = true, MaxLength = 20;
+        ItemFN5000177Tok: Label 'FN5000177', Locked = true, MaxLength = 20;
+        ItemFN5000178Tok: Label 'FN5000178', Locked = true, MaxLength = 20;
+        ItemFN5000179Tok: Label 'FN5000179', Locked = true, MaxLength = 20;
+        ItemFN5000180Tok: Label 'FN5000180', Locked = true, MaxLength = 20;
+        ItemFN5000181Tok: Label 'FN5000181', Locked = true, MaxLength = 20;
+        ItemFN5000182Tok: Label 'FN5000182', Locked = true, MaxLength = 20;
+        ItemFN5000183Tok: Label 'FN5000183', Locked = true, MaxLength = 20;
 
 
-        // ========================================
-        // ITEM NUMBERS - 7000 Series
-        // ========================================
-        Item70069Tok: Label '70069', Locked = true, MaxLength = 20;
-        Item70074Tok: Label '70074', Locked = true, MaxLength = 20;
-        Item70075Tok: Label '70075', Locked = true, MaxLength = 20;
-        Item70076Tok: Label '70076', Locked = true, MaxLength = 20;
-        Item70077Tok: Label '70077', Locked = true, MaxLength = 20;
-        Item70078Tok: Label '70078', Locked = true, MaxLength = 20;
-        Item70079Tok: Label '70079', Locked = true, MaxLength = 20;
-        Item70080Tok: Label '70080', Locked = true, MaxLength = 20;
-        Item70081Tok: Label '70081', Locked = true, MaxLength = 20;
-        Item70082Tok: Label '70082', Locked = true, MaxLength = 20;
-
-        Item70089Tok: Label '70089', Locked = true, MaxLength = 20;
-        Item70090Tok: Label '70090', Locked = true, MaxLength = 20;
+        ItemFN5000184Tok: Label 'FN5000184', Locked = true, MaxLength = 20;
+        ItemFN5000185Tok: Label 'FN5000185', Locked = true, MaxLength = 20;
+        ItemFN5000186Tok: Label 'FN5000186', Locked = true, MaxLength = 20;
+        ItemFN5000187Tok: Label 'FN5000187', Locked = true, MaxLength = 20;
+        ItemFN5000188Tok: Label 'FN5000188', Locked = true, MaxLength = 20;
+        ItemFN5000189Tok: Label 'FN5000189', Locked = true, MaxLength = 20;
+        ItemFN5000190Tok: Label 'FN5000190', Locked = true, MaxLength = 20;
+        ItemFN5000191Tok: Label 'FN5000191', Locked = true, MaxLength = 20;
+        ItemFN5000192Tok: Label 'FN5000192', Locked = true, MaxLength = 20;
 
         // ========================================
         // ITEM CATEGORIES
@@ -660,89 +622,54 @@ codeunit 5399152 "Inventory Item Labels"
         ItemCategory935Tok: Label '935', Locked = true, MaxLength = 20;
         ItemCategory936Tok: Label '936', Locked = true, MaxLength = 20;
         ItemCategory938Tok: Label '938', Locked = true, MaxLength = 20;
-
-        CreateItem2DescLbl: Label '2', MaxLength = 100;
         CreateItem5000050DescLbl: Label '5000050', MaxLength = 100;
         CreateItem5000081DescLbl: Label '5000081', MaxLength = 100;
         CreateItem5000146DescLbl: Label '5000146', MaxLength = 100;
         CreateItem5000148DescLbl: Label '5000148', MaxLength = 100;
         CreateItem500169DescLbl: Label '500169', MaxLength = 100;
         CreateItem500174DescLbl: Label '500174', MaxLength = 100;
-        CreateItemCarolineStretchJeansPulse2DescLbl: Label 'Caroline Stretch Jeans Pulse 2', MaxLength = 100;
-        CreateItemCarolineStretchJeansPulseDescLbl: Label 'Caroline Stretch Jeans Pulse', MaxLength = 100;
-        CreateItemClassicSuitRift2DescLbl: Label 'Classic Suit Rift 2', MaxLength = 100;
-        CreateItemClassicSuitRiftDescLbl: Label 'Classic Suit Rift', MaxLength = 100;
-        CreateItemCoatTheoDream2DescLbl: Label 'Coat Theo Dream 2', MaxLength = 100;
-        CreateItemCoatTheoDreamDescLbl: Label 'Coat Theo Dream', MaxLength = 100;
+        CreateItemBlouseThreadsDescLbl: Label 'Blouse Threads', MaxLength = 100;
         CreateItemCostumeEpicDescLbl: Label 'Costume Epic', MaxLength = 100;
         CreateItemCostumeRiftDescLbl: Label 'Costume Rift', MaxLength = 100;
-        CreateItemDiament1DescLbl: Label 'Diament 1', MaxLength = 100;
-        CreateItemDiament2DescLbl: Label 'Diament 2', MaxLength = 100;
-        CreateItemDunagreesMosaicDescLbl: Label 'Dunagrees Mosaic', MaxLength = 100;
-        CreateItemDungareesEchoDescLbl: Label 'Dungarees Echo', MaxLength = 100;
-        CreateItemElegantStripedSuitRift2DescLbl: Label 'Elegant Striped Suit Rift 2', MaxLength = 100;
-        CreateItemElegantStripedSuitRiftDescLbl: Label 'Elegant Striped Suit Rift', MaxLength = 100;
-        CreateItemHatStellarDescLbl: Label 'Hat Stellar', MaxLength = 100;
-        CreateItemJeansPantheon2DescLbl: Label 'Jeans Pantheon 2', MaxLength = 100;
         CreateItemJeansPantheonDescLbl: Label 'Jeans Pantheon', MaxLength = 100;
         CreateItemJeansVividDescLbl: Label 'Jeans Vivid', MaxLength = 100;
-        CreateItemMensSuitEthereal2DescLbl: Label 'Mens Suit Ethereal 2', MaxLength = 100;
         CreateItemMensSuitEtherealDescLbl: Label 'Mens Suit Ethereal', MaxLength = 100;
-        CreateItemPantBrendaPulse2DescLbl: Label 'Pant Brenda Pulse 2', MaxLength = 100;
-        CreateItemPantBrendaPulseDescLbl: Label 'Pant Brenda Pulse', MaxLength = 100;
-        CreateItemPulloverDrapes2DescLbl: Label 'Pullover Drapes 2', MaxLength = 100;
-        CreateItemPulloverDrapesDescLbl: Label 'Pullover Drapes', MaxLength = 100;
-        CreateItemPulloverEtherealDescLbl: Label 'Pullover Ethereal', MaxLength = 100;
-        CreateItemSkirtAlina2DescLbl: Label 'Skirt Alina 2', MaxLength = 100;
-        CreateItemSkirtAlinaMirageDescLbl: Label 'Skirt Alina Mirage', MaxLength = 100;
-        CreateItemSweatshirtEtherealDescLbl: Label 'Sweatshirt Ethereal', MaxLength = 100;
-        CreateItemSwimsuitOutdoorDescLbl: Label 'Swimsuit Outdoor', MaxLength = 100;
-        CreateItemSwimsuitRiftDescLbl: Label 'Swimsuit Rift', MaxLength = 100;
-        CreateItemTopDrapesDescLbl: Label 'Top Drapes', MaxLength = 100;
-        CreateItemTshirtBasicRaimentDescLbl: Label 'Tshirt Basic Raiment', MaxLength = 100;
-        CreateItemTshirtClassicDescLbl: Label 'Tshirt Classic', MaxLength = 100;
-        CreateItemTshirtShirtNexusDescLbl: Label 'Tshirt Shirt Nexus', MaxLength = 100;
-        CreateItemTshirtShirtRhapsodyDescLbl: Label 'Tshirt Shirt Rhapsody', MaxLength = 100;
-        CreateItemTshirtShirtRiftDescLbl: Label 'Tshirt Shirt Rift', MaxLength = 100;
-        CreateItemVestOutdoorDescLbl: Label 'Vest Outdoor', MaxLength = 100;
-        CreateItemVestRadiantDescLbl: Label 'Vest Radiant', MaxLength = 100;
-        CreateItemWomensCoatEmber2DescLbl: Label 'Womens Coat Ember 2', MaxLength = 100;
-        CreateItemWomensCoatEmberDescLbl: Label 'Womens Coat Ember', MaxLength = 100;
-        CreateItemWorkJacketMosaic2DescLbl: Label 'Work Jacket Mosaic 2', MaxLength = 100;
-        CreateItemWorkJacketMosaicDescLbl: Label 'Work Jacket Mosaic', MaxLength = 100;
-        CreateSweatshirtDrapesDescLbl: Label 'Sweatshirt Drapes', MaxLength = 100;
-        CreateSweatshirtVortexDescLbl: Label 'Sweatshirt Vortex', MaxLength = 100;
-        CreateItemBlouseThreadsDescLbl: Label 'Blouse Threads', MaxLength = 100;
         CreateItemPantCipherDescLbl: Label 'Pant Cipher', MaxLength = 100;
         CreateItemPantDreamDescLbl: Label 'Pant Dream', MaxLength = 100;
         CreateItemPantNoirDescLbl: Label 'Pant Noir', MaxLength = 100;
         CreateItemPantPoshDescLbl: Label 'Pant Posh', MaxLength = 100;
         CreateItemPantQuasarDescLbl: Label 'Pant Quasar', MaxLength = 100;
         CreateItemPantRhapsodyDescLbl: Label 'Pant Rhapsody', MaxLength = 100;
+        CreateItemPulloverDrapesDescLbl: Label 'Pullover Drapes', MaxLength = 100;
+        CreateItemPulloverEtherealDescLbl: Label 'Pullover Ethereal', MaxLength = 100;
         CreateItemShirtDrapesDescLbl: Label 'Shirt Drapes', MaxLength = 100;
         CreateItemShirtKoutureDescLbl: Label 'Shirt Kouture', MaxLength = 100;
-        CreateItemShirtMytikas2DescLbl: Label 'Shirt Mytikas 2', MaxLength = 100;
-        CreateItemShirtMytikas3DescLbl: Label 'Shirt Mytikas 3', MaxLength = 100;
         CreateItemShirtMytikasDescLbl: Label 'Shirt Mytikas', MaxLength = 100;
-        CreateItemSkirtCraze3DescLbl: Label 'Skirt Craze 3', MaxLength = 100;
+        CreateItemSkirtAlinaMirageDescLbl: Label 'Skirt Alina Mirage', MaxLength = 100;
         CreateItemSkirtCrazeDescLbl: Label 'Skirt Craze', MaxLength = 100;
         CreateItemSkirtCrestDescLbl: Label 'Skirt Crest', MaxLength = 100;
         CreateItemSkirtDescLbl: Label 'Skirt', MaxLength = 100;
-        CreateItemSkirtDrapes2DescLbl: Label 'Skirt Drapes 2', MaxLength = 100;
-        CreateItemSkirtDrapes3DescLbl: Label 'Skirt Drapes 3', MaxLength = 100;
         CreateItemSkirtDrapesDescLbl: Label 'Skirt Drapes', MaxLength = 100;
         CreateItemSkirtEtherealDescLbl: Label 'Skirt Ethereal', MaxLength = 100;
         CreateItemSkirtInstyleDescLbl: Label 'Skirt Instyle', MaxLength = 100;
         CreateItemSkirtPulseDescLbl: Label 'Skirt Pulse', MaxLength = 100;
         CreateItemSkirtRhapsodyDescLbl: Label 'Skirt Rhapsody', MaxLength = 100;
+        CreateItemSweatshirtEtherealDescLbl: Label 'Sweatshirt Ethereal', MaxLength = 100;
+        CreateItemSwimsuitOutdoorDescLbl: Label 'Swimsuit Outdoor', MaxLength = 100;
+        CreateItemSwimsuitRiftDescLbl: Label 'Swimsuit Rift', MaxLength = 100;
+        CreateItemTopDrapesDescLbl: Label 'Top Drapes', MaxLength = 100;
+        CreateItemTshirtClassicDescLbl: Label 'Tshirt Classic', MaxLength = 100;
         CreateItemTShirtRhapsodyDescLbl: Label 'T Shirt Rhapsody', MaxLength = 100;
+        CreateItemTshirtShirtRhapsodyDescLbl: Label 'Tshirt Shirt Rhapsody', MaxLength = 100;
+        CreateItemTshirtShirtRiftDescLbl: Label 'Tshirt Shirt Rift', MaxLength = 100;
+        CreateItemVestOutdoorDescLbl: Label 'Vest Outdoor', MaxLength = 100;
+        CreateItemVestRadiantDescLbl: Label 'Vest Radiant', MaxLength = 100;
+        CreateItemWomensCoatEmberDescLbl: Label 'Womens Coat Ember', MaxLength = 100;
+        CreateSweatshirtDrapesDescLbl: Label 'Sweatshirt Drapes', MaxLength = 100;
+        CreateSweatshirtVortexDescLbl: Label 'Sweatshirt Vortex', MaxLength = 100;
     //Getters
 
     //region Migrated description getters
-    procedure GetCreateItem2DescLbl(): Text[100]
-    begin
-        exit(CreateItem2DescLbl);
-    end;
 
     procedure GetCreateItem5000050DescLbl(): Text[100]
     begin
@@ -774,34 +701,9 @@ codeunit 5399152 "Inventory Item Labels"
         exit(CreateItem500174DescLbl);
     end;
 
-    procedure GetCreateItemCarolineStretchJeansPulse2DescLbl(): Text[100]
+    procedure GetCreateItemBlouseThreadsDescLbl(): Text[100]
     begin
-        exit(CreateItemCarolineStretchJeansPulse2DescLbl);
-    end;
-
-    procedure GetCreateItemCarolineStretchJeansPulseDescLbl(): Text[100]
-    begin
-        exit(CreateItemCarolineStretchJeansPulseDescLbl);
-    end;
-
-    procedure GetCreateItemClassicSuitRift2DescLbl(): Text[100]
-    begin
-        exit(CreateItemClassicSuitRift2DescLbl);
-    end;
-
-    procedure GetCreateItemClassicSuitRiftDescLbl(): Text[100]
-    begin
-        exit(CreateItemClassicSuitRiftDescLbl);
-    end;
-
-    procedure GetCreateItemCoatTheoDream2DescLbl(): Text[100]
-    begin
-        exit(CreateItemCoatTheoDream2DescLbl);
-    end;
-
-    procedure GetCreateItemCoatTheoDreamDescLbl(): Text[100]
-    begin
-        exit(CreateItemCoatTheoDreamDescLbl);
+        exit(CreateItemBlouseThreadsDescLbl);
     end;
 
     procedure GetCreateItemCostumeEpicDescLbl(): Text[100]
@@ -814,46 +716,6 @@ codeunit 5399152 "Inventory Item Labels"
         exit(CreateItemCostumeRiftDescLbl);
     end;
 
-    procedure GetCreateItemDiament1DescLbl(): Text[100]
-    begin
-        exit(CreateItemDiament1DescLbl);
-    end;
-
-    procedure GetCreateItemDiament2DescLbl(): Text[100]
-    begin
-        exit(CreateItemDiament2DescLbl);
-    end;
-
-    procedure GetCreateItemDunagreesMosaicDescLbl(): Text[100]
-    begin
-        exit(CreateItemDunagreesMosaicDescLbl);
-    end;
-
-    procedure GetCreateItemDungareesEchoDescLbl(): Text[100]
-    begin
-        exit(CreateItemDungareesEchoDescLbl);
-    end;
-
-    procedure GetCreateItemElegantStripedSuitRift2DescLbl(): Text[100]
-    begin
-        exit(CreateItemElegantStripedSuitRift2DescLbl);
-    end;
-
-    procedure GetCreateItemElegantStripedSuitRiftDescLbl(): Text[100]
-    begin
-        exit(CreateItemElegantStripedSuitRiftDescLbl);
-    end;
-
-    procedure GetCreateItemHatStellarDescLbl(): Text[100]
-    begin
-        exit(CreateItemHatStellarDescLbl);
-    end;
-
-    procedure GetCreateItemJeansPantheon2DescLbl(): Text[100]
-    begin
-        exit(CreateItemJeansPantheon2DescLbl);
-    end;
-
     procedure GetCreateItemJeansPantheonDescLbl(): Text[100]
     begin
         exit(CreateItemJeansPantheonDescLbl);
@@ -864,140 +726,12 @@ codeunit 5399152 "Inventory Item Labels"
         exit(CreateItemJeansVividDescLbl);
     end;
 
-    procedure GetCreateItemMensSuitEthereal2DescLbl(): Text[100]
-    begin
-        exit(CreateItemMensSuitEthereal2DescLbl);
-    end;
 
     procedure GetCreateItemMensSuitEtherealDescLbl(): Text[100]
     begin
         exit(CreateItemMensSuitEtherealDescLbl);
     end;
 
-    procedure GetCreateItemPantBrendaPulse2DescLbl(): Text[100]
-    begin
-        exit(CreateItemPantBrendaPulse2DescLbl);
-    end;
-
-    procedure GetCreateItemPantBrendaPulseDescLbl(): Text[100]
-    begin
-        exit(CreateItemPantBrendaPulseDescLbl);
-    end;
-
-    procedure GetCreateItemPulloverDrapes2DescLbl(): Text[100]
-    begin
-        exit(CreateItemPulloverDrapes2DescLbl);
-    end;
-
-    procedure GetCreateItemPulloverDrapesDescLbl(): Text[100]
-    begin
-        exit(CreateItemPulloverDrapesDescLbl);
-    end;
-
-    procedure GetCreateItemPulloverEtherealDescLbl(): Text[100]
-    begin
-        exit(CreateItemPulloverEtherealDescLbl);
-    end;
-
-    procedure GetCreateItemSkirtAlina2DescLbl(): Text[100]
-    begin
-        exit(CreateItemSkirtAlina2DescLbl);
-    end;
-
-    procedure GetCreateItemSkirtAlinaMirageDescLbl(): Text[100]
-    begin
-        exit(CreateItemSkirtAlinaMirageDescLbl);
-    end;
-
-    procedure GetCreateItemSweatshirtEtherealDescLbl(): Text[100]
-    begin
-        exit(CreateItemSweatshirtEtherealDescLbl);
-    end;
-
-    procedure GetCreateItemSwimsuitOutdoorDescLbl(): Text[100]
-    begin
-        exit(CreateItemSwimsuitOutdoorDescLbl);
-    end;
-
-    procedure GetCreateItemSwimsuitRiftDescLbl(): Text[100]
-    begin
-        exit(CreateItemSwimsuitRiftDescLbl);
-    end;
-
-    procedure GetCreateItemTopDrapesDescLbl(): Text[100]
-    begin
-        exit(CreateItemTopDrapesDescLbl);
-    end;
-
-    procedure GetCreateItemTshirtBasicRaimentDescLbl(): Text[100]
-    begin
-        exit(CreateItemTshirtBasicRaimentDescLbl);
-    end;
-
-    procedure GetCreateItemTshirtClassicDescLbl(): Text[100]
-    begin
-        exit(CreateItemTshirtClassicDescLbl);
-    end;
-
-    procedure GetCreateItemTshirtShirtNexusDescLbl(): Text[100]
-    begin
-        exit(CreateItemTshirtShirtNexusDescLbl);
-    end;
-
-    procedure GetCreateItemTshirtShirtRhapsodyDescLbl(): Text[100]
-    begin
-        exit(CreateItemTshirtShirtRhapsodyDescLbl);
-    end;
-
-    procedure GetCreateItemTshirtShirtRiftDescLbl(): Text[100]
-    begin
-        exit(CreateItemTshirtShirtRiftDescLbl);
-    end;
-
-    procedure GetCreateItemVestOutdoorDescLbl(): Text[100]
-    begin
-        exit(CreateItemVestOutdoorDescLbl);
-    end;
-
-    procedure GetCreateItemVestRadiantDescLbl(): Text[100]
-    begin
-        exit(CreateItemVestRadiantDescLbl);
-    end;
-
-    procedure GetCreateItemWomensCoatEmber2DescLbl(): Text[100]
-    begin
-        exit(CreateItemWomensCoatEmber2DescLbl);
-    end;
-
-    procedure GetCreateItemWomensCoatEmberDescLbl(): Text[100]
-    begin
-        exit(CreateItemWomensCoatEmberDescLbl);
-    end;
-
-    procedure GetCreateItemWorkJacketMosaic2DescLbl(): Text[100]
-    begin
-        exit(CreateItemWorkJacketMosaic2DescLbl);
-    end;
-
-    procedure GetCreateItemWorkJacketMosaicDescLbl(): Text[100]
-    begin
-        exit(CreateItemWorkJacketMosaicDescLbl);
-    end;
-
-    procedure GetCreateSweatshirtDrapesDescLbl(): Text[100]
-    begin
-        exit(CreateSweatshirtDrapesDescLbl);
-    end;
-
-    procedure GetCreateSweatshirtVortexDescLbl(): Text[100]
-    begin
-        exit(CreateSweatshirtVortexDescLbl);
-    end;
-
-    procedure GetCreateItemBlouseThreadsDescLbl(): Text[100]
-    begin
-        exit(CreateItemBlouseThreadsDescLbl);
-    end;
 
     procedure GetCreateItemPantCipherDescLbl(): Text[100]
     begin
@@ -1029,6 +763,17 @@ codeunit 5399152 "Inventory Item Labels"
         exit(CreateItemPantRhapsodyDescLbl);
     end;
 
+    procedure GetCreateItemPulloverDrapesDescLbl(): Text[100]
+    begin
+        exit(CreateItemPulloverDrapesDescLbl);
+    end;
+
+    procedure GetCreateItemPulloverEtherealDescLbl(): Text[100]
+    begin
+        exit(CreateItemPulloverEtherealDescLbl);
+    end;
+
+
     procedure GetCreateItemShirtDrapesDescLbl(): Text[100]
     begin
         exit(CreateItemShirtDrapesDescLbl);
@@ -1039,24 +784,17 @@ codeunit 5399152 "Inventory Item Labels"
         exit(CreateItemShirtKoutureDescLbl);
     end;
 
-    procedure GetCreateItemShirtMytikas2DescLbl(): Text[100]
-    begin
-        exit(CreateItemShirtMytikas2DescLbl);
-    end;
 
-    procedure GetCreateItemShirtMytikas3DescLbl(): Text[100]
-    begin
-        exit(CreateItemShirtMytikas3DescLbl);
-    end;
 
     procedure GetCreateItemShirtMytikasDescLbl(): Text[100]
     begin
         exit(CreateItemShirtMytikasDescLbl);
     end;
 
-    procedure GetCreateItemSkirtCraze3DescLbl(): Text[100]
+
+    procedure GetCreateItemSkirtAlinaMirageDescLbl(): Text[100]
     begin
-        exit(CreateItemSkirtCraze3DescLbl);
+        exit(CreateItemSkirtAlinaMirageDescLbl);
     end;
 
     procedure GetCreateItemSkirtCrazeDescLbl(): Text[100]
@@ -1074,15 +812,7 @@ codeunit 5399152 "Inventory Item Labels"
         exit(CreateItemSkirtDescLbl);
     end;
 
-    procedure GetCreateItemSkirtDrapes2DescLbl(): Text[100]
-    begin
-        exit(CreateItemSkirtDrapes2DescLbl);
-    end;
 
-    procedure GetCreateItemSkirtDrapes3DescLbl(): Text[100]
-    begin
-        exit(CreateItemSkirtDrapes3DescLbl);
-    end;
 
     procedure GetCreateItemSkirtDrapesDescLbl(): Text[100]
     begin
@@ -1109,10 +839,72 @@ codeunit 5399152 "Inventory Item Labels"
         exit(CreateItemSkirtRhapsodyDescLbl);
     end;
 
+    procedure GetCreateItemSweatshirtEtherealDescLbl(): Text[100]
+    begin
+        exit(CreateItemSweatshirtEtherealDescLbl);
+    end;
+
+    procedure GetCreateItemSwimsuitOutdoorDescLbl(): Text[100]
+    begin
+        exit(CreateItemSwimsuitOutdoorDescLbl);
+    end;
+
+    procedure GetCreateItemSwimsuitRiftDescLbl(): Text[100]
+    begin
+        exit(CreateItemSwimsuitRiftDescLbl);
+    end;
+
+    procedure GetCreateItemTopDrapesDescLbl(): Text[100]
+    begin
+        exit(CreateItemTopDrapesDescLbl);
+    end;
+
+    procedure GetCreateItemTshirtClassicDescLbl(): Text[100]
+    begin
+        exit(CreateItemTshirtClassicDescLbl);
+    end;
+
     procedure GetCreateItemTShirtRhapsodyDescLbl(): Text[100]
     begin
         exit(CreateItemTShirtRhapsodyDescLbl);
     end;
+
+    procedure GetCreateItemTshirtShirtRhapsodyDescLbl(): Text[100]
+    begin
+        exit(CreateItemTshirtShirtRhapsodyDescLbl);
+    end;
+
+    procedure GetCreateItemTshirtShirtRiftDescLbl(): Text[100]
+    begin
+        exit(CreateItemTshirtShirtRiftDescLbl);
+    end;
+
+    procedure GetCreateItemVestOutdoorDescLbl(): Text[100]
+    begin
+        exit(CreateItemVestOutdoorDescLbl);
+    end;
+
+    procedure GetCreateItemVestRadiantDescLbl(): Text[100]
+    begin
+        exit(CreateItemVestRadiantDescLbl);
+    end;
+
+
+    procedure GetCreateItemWomensCoatEmberDescLbl(): Text[100]
+    begin
+        exit(CreateItemWomensCoatEmberDescLbl);
+    end;
+
+    procedure GetCreateSweatshirtDrapesDescLbl(): Text[100]
+    begin
+        exit(CreateSweatshirtDrapesDescLbl);
+    end;
+
+    procedure GetCreateSweatshirtVortexDescLbl(): Text[100]
+    begin
+        exit(CreateSweatshirtVortexDescLbl);
+    end;
+
 
     //endregion
     procedure GetItemCategory105Tok(): Code[20]
@@ -1437,121 +1229,6 @@ codeunit 5399152 "Inventory Item Labels"
     //endregion
 
     //region Auto-generated getters for tokens
-    procedure GetItem5000106Tok(): Code[20]
-    begin
-        exit(Item5000106Tok);
-    end;
-
-    procedure GetItem5000118Tok(): Code[20]
-    begin
-        exit(Item5000118Tok);
-    end;
-
-    procedure GetItem5000020Tok(): Code[20]
-    begin
-        exit(Item5000020Tok);
-    end;
-
-    procedure GetItem5000021Tok(): Code[20]
-    begin
-        exit(Item5000021Tok);
-    end;
-
-    procedure GetItem5000022Tok(): Code[20]
-    begin
-        exit(Item5000022Tok);
-    end;
-
-    procedure GetItem5000023Tok(): Code[20]
-    begin
-        exit(Item5000023Tok);
-    end;
-
-    procedure GetItem5000024Tok(): Code[20]
-    begin
-        exit(Item5000024Tok);
-    end;
-
-    procedure GetItem5000025Tok(): Code[20]
-    begin
-        exit(Item5000025Tok);
-    end;
-
-    procedure GetItem5000027Tok(): Code[20]
-    begin
-        exit(Item5000027Tok);
-    end;
-
-    procedure GetItem5000028Tok(): Code[20]
-    begin
-        exit(Item5000028Tok);
-    end;
-
-    procedure GetItem5000050Tok(): Code[20]
-    begin
-        exit(Item5000050Tok);
-    end;
-
-    procedure GetItem5000062Tok(): Code[20]
-    begin
-        exit(Item5000062Tok);
-    end;
-
-    procedure GetItem5000079Tok(): Code[20]
-    begin
-        exit(Item5000079Tok);
-    end;
-
-    procedure GetItem5000080Tok(): Code[20]
-    begin
-        exit(Item5000080Tok);
-    end;
-
-    procedure GetItem5000081Tok(): Code[20]
-    begin
-        exit(Item5000081Tok);
-    end;
-
-    procedure GetItem0015018Tok(): Code[20]
-    begin
-        exit(Item0015018Tok);
-    end;
-
-    procedure GetItem0015019Tok(): Code[20]
-    begin
-        exit(Item0015019Tok);
-    end;
-
-    procedure GetItem0051644Tok(): Code[20]
-    begin
-        exit(Item0051644Tok);
-    end;
-
-    procedure GetItem1010053Tok(): Code[20]
-    begin
-        exit(Item1010053Tok);
-    end;
-
-    procedure GetItem1010061Tok(): Code[20]
-    begin
-        exit(Item1010061Tok);
-    end;
-
-    procedure GetItem1010067Tok(): Code[20]
-    begin
-        exit(Item1010067Tok);
-    end;
-
-    procedure GetItem1020096Tok(): Code[20]
-    begin
-        exit(Item1020096Tok);
-    end;
-
-    procedure GetItem1020099Tok(): Code[20]
-    begin
-        exit(Item1020099Tok);
-    end;
-
     procedure GetItemCategory101Tok(): Code[20]
     begin
         exit(ItemCategory101Tok);
@@ -1572,930 +1249,1024 @@ codeunit 5399152 "Inventory Item Labels"
         exit(ItemCategory104Tok);
     end;
 
-    procedure GetItem1030072Tok(): Code[20]
+    procedure GetItemFN5000001Tok(): Code[20]
     begin
-        exit(Item1030072Tok);
+        exit(ItemFN5000001Tok);
     end;
 
-    procedure GetItem1030076Tok(): Code[20]
+    procedure GetItemFN5000002Tok(): Code[20]
     begin
-        exit(Item1030076Tok);
+        exit(ItemFN5000002Tok);
     end;
 
-    procedure GetItem1030077Tok(): Code[20]
+    procedure GetItemFN5000003Tok(): Code[20]
     begin
-        exit(Item1030077Tok);
+        exit(ItemFN5000003Tok);
     end;
 
-    procedure GetItem1040223Tok(): Code[20]
+    procedure GetItemFN5000004Tok(): Code[20]
     begin
-        exit(Item1040223Tok);
+        exit(ItemFN5000004Tok);
     end;
 
-    procedure GetItem1040224Tok(): Code[20]
+    procedure GetItemFN5000005Tok(): Code[20]
     begin
-        exit(Item1040224Tok);
+        exit(ItemFN5000005Tok);
     end;
 
-    procedure GetItem1040227Tok(): Code[20]
+    procedure GetItemFN5000006Tok(): Code[20]
     begin
-        exit(Item1040227Tok);
+        exit(ItemFN5000006Tok);
     end;
 
-    procedure GetItem1050004Tok(): Code[20]
+    procedure GetItemFN5000007Tok(): Code[20]
     begin
-        exit(Item1050004Tok);
+        exit(ItemFN5000007Tok);
     end;
 
-    procedure GetItem1060007Tok(): Code[20]
+    procedure GetItemFN5000008Tok(): Code[20]
     begin
-        exit(Item1060007Tok);
+        exit(ItemFN5000008Tok);
     end;
 
-    procedure GetItem1060008Tok(): Code[20]
+
+
+
+
+
+
+    procedure GetItemFN5000009Tok(): Code[20]
+    begin
+        exit(ItemFN5000009Tok);
+    end;
+
+    procedure GetItemFN5000010Tok(): Code[20]
+    begin
+        exit(ItemFN5000010Tok);
+    end;
+
+    procedure GetItemFN5000011Tok(): Code[20]
+    begin
+        exit(ItemFN5000011Tok);
+    end;
+
+    procedure GetItemFN5000012Tok(): Code[20]
+    begin
+        exit(ItemFN5000012Tok);
+    end;
+
+    procedure GetItemFN5000013Tok(): Code[20]
+    begin
+        exit(ItemFN5000013Tok);
+    end;
+
+    procedure GetItemFN5000014Tok(): Code[20]
     begin
-        exit(Item1060008Tok);
+        exit(ItemFN5000014Tok);
     end;
 
-    procedure GetItem1070102Tok(): Code[20]
+    procedure GetItemFN5000015Tok(): Code[20]
     begin
-        exit(Item1070102Tok);
+        exit(ItemFN5000015Tok);
     end;
 
-    procedure GetItem1080001Tok(): Code[20]
+    procedure GetItemFN5000016Tok(): Code[20]
     begin
-        exit(Item1080001Tok);
+        exit(ItemFN5000016Tok);
     end;
 
-    procedure GetItem1080002Tok(): Code[20]
+    procedure GetItemFN5000017Tok(): Code[20]
     begin
-        exit(Item1080002Tok);
+        exit(ItemFN5000017Tok);
     end;
 
-    procedure GetItem1080208Tok(): Code[20]
+    procedure GetItemFN5000018Tok(): Code[20]
     begin
-        exit(Item1080208Tok);
+        exit(ItemFN5000018Tok);
     end;
 
-    procedure GetItem1080209Tok(): Code[20]
+    procedure GetItemFN5000019Tok(): Code[20]
     begin
-        exit(Item1080209Tok);
+        exit(ItemFN5000019Tok);
     end;
 
-    procedure GetItem1090201Tok(): Code[20]
+    procedure GetItemFN5000020Tok(): Code[20]
     begin
-        exit(Item1090201Tok);
+        exit(ItemFN5000020Tok);
     end;
 
-    procedure GetItem1100307Tok(): Code[20]
+    procedure GetItemFN5000021Tok(): Code[20]
     begin
-        exit(Item1100307Tok);
+        exit(ItemFN5000021Tok);
     end;
 
-    procedure GetItem1100308Tok(): Code[20]
+    procedure GetItemFN5000022Tok(): Code[20]
     begin
-        exit(Item1100308Tok);
+        exit(ItemFN5000022Tok);
     end;
 
-    procedure GetItem1110410Tok(): Code[20]
+    procedure GetItemFN5000023Tok(): Code[20]
     begin
-        exit(Item1110410Tok);
+        exit(ItemFN5000023Tok);
     end;
 
-    procedure GetItem1110411Tok(): Code[20]
+    procedure GetItemFN5000024Tok(): Code[20]
     begin
-        exit(Item1110411Tok);
+        exit(ItemFN5000024Tok);
     end;
 
-    procedure GetItem1110412Tok(): Code[20]
+    procedure GetItemFN5000025Tok(): Code[20]
     begin
-        exit(Item1110412Tok);
+        exit(ItemFN5000025Tok);
     end;
 
-    procedure GetItem1110421Tok(): Code[20]
+    procedure GetItemFN5000026Tok(): Code[20]
     begin
-        exit(Item1110421Tok);
+        exit(ItemFN5000026Tok);
     end;
 
-    procedure GetItem1110422Tok(): Code[20]
+    procedure GetItemFN5000027Tok(): Code[20]
     begin
-        exit(Item1110422Tok);
+        exit(ItemFN5000027Tok);
     end;
 
-    procedure GetItem1110423Tok(): Code[20]
+    procedure GetItemFN5000028Tok(): Code[20]
     begin
-        exit(Item1110423Tok);
+        exit(ItemFN5000028Tok);
     end;
 
-    procedure GetItem1120016Tok(): Code[20]
+    procedure GetItemFN5000029Tok(): Code[20]
     begin
-        exit(Item1120016Tok);
+        exit(ItemFN5000029Tok);
     end;
 
-    procedure GetItem1120111Tok(): Code[20]
+    procedure GetItemFN5000030Tok(): Code[20]
     begin
-        exit(Item1120111Tok);
+        exit(ItemFN5000030Tok);
     end;
 
-    procedure GetItem1130001Tok(): Code[20]
+    procedure GetItemFN5000031Tok(): Code[20]
     begin
-        exit(Item1130001Tok);
+        exit(ItemFN5000031Tok);
     end;
 
-    procedure GetItem1130002Tok(): Code[20]
+    procedure GetItemFN5000032Tok(): Code[20]
     begin
-        exit(Item1130002Tok);
+        exit(ItemFN5000032Tok);
     end;
 
-    procedure GetItem1130007Tok(): Code[20]
+    procedure GetItemFN5000033Tok(): Code[20]
     begin
-        exit(Item1130007Tok);
+        exit(ItemFN5000033Tok);
     end;
 
-    procedure GetItem1130008Tok(): Code[20]
+    procedure GetItemFN5000034Tok(): Code[20]
     begin
-        exit(Item1130008Tok);
+        exit(ItemFN5000034Tok);
     end;
 
-    procedure GetItem1140011Tok(): Code[20]
+    procedure GetItemFN5000035Tok(): Code[20]
     begin
-        exit(Item1140011Tok);
+        exit(ItemFN5000035Tok);
     end;
 
-    procedure GetItem1150004Tok(): Code[20]
+    procedure GetItemFN5000036Tok(): Code[20]
     begin
-        exit(Item1150004Tok);
+        exit(ItemFN5000036Tok);
     end;
 
-    procedure GetItem1180001Tok(): Code[20]
+    procedure GetItemFN5000037Tok(): Code[20]
     begin
-        exit(Item1180001Tok);
+        exit(ItemFN5000037Tok);
     end;
 
-    procedure GetItem1190010Tok(): Code[20]
+    procedure GetItemFN5000038Tok(): Code[20]
     begin
-        exit(Item1190010Tok);
+        exit(ItemFN5000038Tok);
     end;
 
-    procedure GetItem1190011Tok(): Code[20]
+    procedure GetItemFN5000039Tok(): Code[20]
     begin
-        exit(Item1190011Tok);
+        exit(ItemFN5000039Tok);
     end;
 
-    procedure GetItem1210001Tok(): Code[20]
+    procedure GetItemFN5000040Tok(): Code[20]
     begin
-        exit(Item1210001Tok);
+        exit(ItemFN5000040Tok);
     end;
 
-    procedure GetItem1220027Tok(): Code[20]
+    procedure GetItemFN5000041Tok(): Code[20]
     begin
-        exit(Item1220027Tok);
+        exit(ItemFN5000041Tok);
     end;
 
-    procedure GetItem1230200Tok(): Code[20]
+    procedure GetItemFN5000042Tok(): Code[20]
     begin
-        exit(Item1230200Tok);
+        exit(ItemFN5000042Tok);
     end;
 
-    procedure GetItem1230941Tok(): Code[20]
+    procedure GetItemFN5000043Tok(): Code[20]
     begin
-        exit(Item1230941Tok);
+        exit(ItemFN5000043Tok);
     end;
 
-    procedure GetItem1250001Tok(): Code[20]
+    procedure GetItemFN5000044Tok(): Code[20]
     begin
-        exit(Item1250001Tok);
+        exit(ItemFN5000044Tok);
     end;
 
-    procedure GetItem141508Tok(): Code[20]
+    procedure GetItemFN5000045Tok(): Code[20]
     begin
-        exit(Item141508Tok);
+        exit(ItemFN5000045Tok);
     end;
 
-    procedure GetItem141509Tok(): Code[20]
+    procedure GetItemFN5000046Tok(): Code[20]
     begin
-        exit(Item141509Tok);
+        exit(ItemFN5000046Tok);
     end;
 
-    procedure GetItem141510Tok(): Code[20]
+    procedure GetItemFN5000047Tok(): Code[20]
     begin
-        exit(Item141510Tok);
+        exit(ItemFN5000047Tok);
     end;
 
-    procedure GetItem141511Tok(): Code[20]
+    procedure GetItemFN5000048Tok(): Code[20]
     begin
-        exit(Item141511Tok);
+        exit(ItemFN5000048Tok);
     end;
 
-    procedure GetItem141512Tok(): Code[20]
+    procedure GetItemFN5000049Tok(): Code[20]
     begin
-        exit(Item141512Tok);
+        exit(ItemFN5000049Tok);
     end;
 
-    procedure GetItem1418559006Tok(): Code[20]
+    procedure GetItemFN5000050Tok(): Code[20]
     begin
-        exit(Item1418559006Tok);
+        exit(ItemFN5000050Tok);
     end;
 
-    procedure GetItem142002Tok(): Code[20]
+    procedure GetItemFN5000051Tok(): Code[20]
     begin
-        exit(Item142002Tok);
+        exit(ItemFN5000051Tok);
     end;
 
-    procedure GetItem142003Tok(): Code[20]
+    procedure GetItemFN5000052Tok(): Code[20]
     begin
-        exit(Item142003Tok);
+        exit(ItemFN5000052Tok);
     end;
 
-    procedure GetItem142004Tok(): Code[20]
+    procedure GetItemFN5000053Tok(): Code[20]
     begin
-        exit(Item142004Tok);
+        exit(ItemFN5000053Tok);
     end;
 
-    procedure GetItem142005Tok(): Code[20]
+    procedure GetItemFN5000054Tok(): Code[20]
     begin
-        exit(Item142005Tok);
+        exit(ItemFN5000054Tok);
     end;
 
-    procedure GetItem142006Tok(): Code[20]
+    procedure GetItemFN5000055Tok(): Code[20]
     begin
-        exit(Item142006Tok);
+        exit(ItemFN5000055Tok);
     end;
 
-    procedure GetItem142007Tok(): Code[20]
+    procedure GetItemFN5000056Tok(): Code[20]
     begin
-        exit(Item142007Tok);
+        exit(ItemFN5000056Tok);
     end;
 
-    procedure GetItem142008Tok(): Code[20]
+    procedure GetItemFN5000057Tok(): Code[20]
     begin
-        exit(Item142008Tok);
+        exit(ItemFN5000057Tok);
     end;
 
-    procedure GetItem142013Tok(): Code[20]
+    procedure GetItemFN5000058Tok(): Code[20]
     begin
-        exit(Item142013Tok);
+        exit(ItemFN5000058Tok);
     end;
 
-    procedure GetItem142014Tok(): Code[20]
+    procedure GetItemFN5000059Tok(): Code[20]
     begin
-        exit(Item142014Tok);
+        exit(ItemFN5000059Tok);
     end;
 
-    procedure GetItem142015Tok(): Code[20]
+    procedure GetItemFN5000060Tok(): Code[20]
     begin
-        exit(Item142015Tok);
+        exit(ItemFN5000060Tok);
     end;
 
-    procedure GetItem142502Tok(): Code[20]
+    procedure GetItemFN5000061Tok(): Code[20]
     begin
-        exit(Item142502Tok);
+        exit(ItemFN5000061Tok);
     end;
 
-    procedure GetItem143003Tok(): Code[20]
+    procedure GetItemFN5000062Tok(): Code[20]
     begin
-        exit(Item143003Tok);
+        exit(ItemFN5000062Tok);
     end;
 
-    procedure GetItem143004Tok(): Code[20]
+    procedure GetItemFN5000063Tok(): Code[20]
     begin
-        exit(Item143004Tok);
+        exit(ItemFN5000063Tok);
     end;
 
-    procedure GetItem143005Tok(): Code[20]
+    procedure GetItemFN5000064Tok(): Code[20]
     begin
-        exit(Item143005Tok);
+        exit(ItemFN5000064Tok);
     end;
 
-    procedure GetItem144003Tok(): Code[20]
+    procedure GetItemFN5000065Tok(): Code[20]
     begin
-        exit(Item144003Tok);
+        exit(ItemFN5000065Tok);
     end;
 
-    procedure GetItem144004Tok(): Code[20]
+    procedure GetItemFN5000066Tok(): Code[20]
     begin
-        exit(Item144004Tok);
+        exit(ItemFN5000066Tok);
     end;
 
-    procedure GetItem144005Tok(): Code[20]
+    procedure GetItemFN5000067Tok(): Code[20]
     begin
-        exit(Item144005Tok);
+        exit(ItemFN5000067Tok);
     end;
 
-    procedure GetItem144006Tok(): Code[20]
+    procedure GetItemFN5000068Tok(): Code[20]
     begin
-        exit(Item144006Tok);
+        exit(ItemFN5000068Tok);
     end;
 
-    procedure GetItem1715000102Tok(): Code[20]
+    procedure GetItemFN5000069Tok(): Code[20]
     begin
-        exit(Item1715000102Tok);
+        exit(ItemFN5000069Tok);
     end;
 
-    procedure GetItem2010001Tok(): Code[20]
+    procedure GetItemFN5000070Tok(): Code[20]
     begin
-        exit(Item2010001Tok);
+        exit(ItemFN5000070Tok);
     end;
 
-    procedure GetItem2010010Tok(): Code[20]
+    procedure GetItemFN5000072Tok(): Code[20]
     begin
-        exit(Item2010010Tok);
+        exit(ItemFN5000072Tok);
     end;
 
-    procedure GetItem2010020Tok(): Code[20]
+    procedure GetItemFN5000073Tok(): Code[20]
     begin
-        exit(Item2010020Tok);
+        exit(ItemFN5000073Tok);
     end;
 
-    procedure GetItem2010021Tok(): Code[20]
+    procedure GetItemFN5000074Tok(): Code[20]
     begin
-        exit(Item2010021Tok);
+        exit(ItemFN5000074Tok);
     end;
 
-    procedure GetItem2010023Tok(): Code[20]
+    procedure GetItemFN5000075Tok(): Code[20]
     begin
-        exit(Item2010023Tok);
+        exit(ItemFN5000075Tok);
     end;
 
-    procedure GetItem2010024Tok(): Code[20]
+    procedure GetItemFN5000076Tok(): Code[20]
     begin
-        exit(Item2010024Tok);
+        exit(ItemFN5000076Tok);
     end;
 
-    procedure GetItem2020045Tok(): Code[20]
+    procedure GetItemFN5000077Tok(): Code[20]
     begin
-        exit(Item2020045Tok);
+        exit(ItemFN5000077Tok);
     end;
 
-    procedure GetItem2030047Tok(): Code[20]
+    procedure GetItemFN5000078Tok(): Code[20]
     begin
-        exit(Item2030047Tok);
+        exit(ItemFN5000078Tok);
     end;
 
-    procedure GetItem2030049Tok(): Code[20]
+    procedure GetItemFN5000079Tok(): Code[20]
     begin
-        exit(Item2030049Tok);
+        exit(ItemFN5000079Tok);
     end;
 
-    procedure GetItem2030050Tok(): Code[20]
+    procedure GetItemFN5000080Tok(): Code[20]
     begin
-        exit(Item2030050Tok);
+        exit(ItemFN5000080Tok);
     end;
 
-    procedure GetItem2030051Tok(): Code[20]
+    procedure GetItemFN5000081Tok(): Code[20]
     begin
-        exit(Item2030051Tok);
+        exit(ItemFN5000081Tok);
     end;
 
-    procedure GetItem2040020Tok(): Code[20]
+    procedure GetItemFN5000082Tok(): Code[20]
     begin
-        exit(Item2040020Tok);
+        exit(ItemFN5000082Tok);
     end;
 
-    procedure GetItem2040223Tok(): Code[20]
+    procedure GetItemFN5000083Tok(): Code[20]
     begin
-        exit(Item2040223Tok);
+        exit(ItemFN5000083Tok);
     end;
 
-    procedure GetItem2040224Tok(): Code[20]
+    procedure GetItemFN5000084Tok(): Code[20]
     begin
-        exit(Item2040224Tok);
+        exit(ItemFN5000084Tok);
     end;
 
-    procedure GetItem2040225Tok(): Code[20]
+    procedure GetItemFN5000085Tok(): Code[20]
     begin
-        exit(Item2040225Tok);
+        exit(ItemFN5000085Tok);
     end;
 
-    procedure GetItem2040226Tok(): Code[20]
+    procedure GetItemFN5000086Tok(): Code[20]
     begin
-        exit(Item2040226Tok);
+        exit(ItemFN5000086Tok);
     end;
 
-    procedure GetItem2040228Tok(): Code[20]
+    procedure GetItemFN5000087Tok(): Code[20]
     begin
-        exit(Item2040228Tok);
+        exit(ItemFN5000087Tok);
     end;
 
-    procedure GetItem2040229Tok(): Code[20]
+    procedure GetItemFN5000088Tok(): Code[20]
     begin
-        exit(Item2040229Tok);
+        exit(ItemFN5000088Tok);
     end;
 
-    procedure GetItem2050303Tok(): Code[20]
+    procedure GetItemFN5000089Tok(): Code[20]
     begin
-        exit(Item2050303Tok);
+        exit(ItemFN5000089Tok);
     end;
 
-    procedure GetItem2050304Tok(): Code[20]
+    procedure GetItemFN5000090Tok(): Code[20]
     begin
-        exit(Item2050304Tok);
+        exit(ItemFN5000090Tok);
     end;
 
-    procedure GetItem2050306Tok(): Code[20]
+    procedure GetItemFN5000091Tok(): Code[20]
     begin
-        exit(Item2050306Tok);
+        exit(ItemFN5000091Tok);
     end;
 
-    procedure GetItem2060058Tok(): Code[20]
+    procedure GetItemFN5000092Tok(): Code[20]
     begin
-        exit(Item2060058Tok);
+        exit(ItemFN5000092Tok);
     end;
 
-    procedure GetItem2070101Tok(): Code[20]
+
+    procedure GetItemFN5000093Tok(): Code[20]
     begin
-        exit(Item2070101Tok);
+        exit(ItemFN5000093Tok);
     end;
 
-    procedure GetItem2080220Tok(): Code[20]
+    procedure GetItemFN5000094Tok(): Code[20]
     begin
-        exit(Item2080220Tok);
+        exit(ItemFN5000094Tok);
     end;
 
-    procedure GetItem2090001Tok(): Code[20]
+    procedure GetItemFN5000095Tok(): Code[20]
     begin
-        exit(Item2090001Tok);
+        exit(ItemFN5000095Tok);
     end;
 
-    procedure GetItem2900001Tok(): Code[20]
+    procedure GetItemFN5000096Tok(): Code[20]
     begin
-        exit(Item2900001Tok);
+        exit(ItemFN5000096Tok);
     end;
 
-    procedure GetItem2100302Tok(): Code[20]
+    procedure GetItemFN5000097Tok(): Code[20]
     begin
-        exit(Item2100302Tok);
+        exit(ItemFN5000097Tok);
     end;
 
-    procedure GetItem2110410Tok(): Code[20]
+    procedure GetItemFN5000098Tok(): Code[20]
     begin
-        exit(Item2110410Tok);
+        exit(ItemFN5000098Tok);
     end;
 
-    procedure GetItem2110411Tok(): Code[20]
+    procedure GetItemFN5000099Tok(): Code[20]
     begin
-        exit(Item2110411Tok);
+        exit(ItemFN5000099Tok);
     end;
 
-    procedure GetItem2110412Tok(): Code[20]
+    procedure GetItemFN5000100Tok(): Code[20]
     begin
-        exit(Item2110412Tok);
+        exit(ItemFN5000100Tok);
     end;
 
-    procedure GetItem2120040Tok(): Code[20]
+    procedure GetItemFN5000101Tok(): Code[20]
     begin
-        exit(Item2120040Tok);
+        exit(ItemFN5000101Tok);
     end;
 
-    procedure GetItem2120090Tok(): Code[20]
+    procedure GetItemFN5000102Tok(): Code[20]
     begin
-        exit(Item2120090Tok);
+        exit(ItemFN5000102Tok);
     end;
 
-    procedure GetItem2120093Tok(): Code[20]
+    procedure GetItemFN5000103Tok(): Code[20]
     begin
-        exit(Item2120093Tok);
+        exit(ItemFN5000103Tok);
     end;
 
-    procedure GetItem2140002Tok(): Code[20]
+    procedure GetItemFN5000104Tok(): Code[20]
     begin
-        exit(Item2140002Tok);
+        exit(ItemFN5000104Tok);
     end;
 
-    procedure GetItem2140011Tok(): Code[20]
+    procedure GetItemFN5000105Tok(): Code[20]
     begin
-        exit(Item2140011Tok);
+        exit(ItemFN5000105Tok);
     end;
 
-    procedure GetItem2220000Tok(): Code[20]
+    procedure GetItemFN5000106Tok(): Code[20]
     begin
-        exit(Item2220000Tok);
+        exit(ItemFN5000106Tok);
     end;
 
-    procedure GetItem2300006Tok(): Code[20]
+    procedure GetItemFN5000107Tok(): Code[20]
     begin
-        exit(Item2300006Tok);
+        exit(ItemFN5000107Tok);
     end;
 
-    procedure GetItem3000000Tok(): Code[20]
+    procedure GetItemFN5000108Tok(): Code[20]
     begin
-        exit(Item3000000Tok);
+        exit(ItemFN5000108Tok);
     end;
 
-    procedure GetItem3000001Tok(): Code[20]
+    procedure GetItemFN5000109Tok(): Code[20]
     begin
-        exit(Item3000001Tok);
+        exit(ItemFN5000109Tok);
     end;
 
-    procedure GetItem3000002Tok(): Code[20]
+    procedure GetItemFN5000110Tok(): Code[20]
     begin
-        exit(Item3000002Tok);
+        exit(ItemFN5000110Tok);
     end;
 
-    procedure GetItem3000003Tok(): Code[20]
+    procedure GetItemFN5000111Tok(): Code[20]
     begin
-        exit(Item3000003Tok);
+        exit(ItemFN5000111Tok);
     end;
 
-    procedure GetItem302405Tok(): Code[20]
+    procedure GetItemFN5000112Tok(): Code[20]
     begin
-        exit(Item302405Tok);
+        exit(ItemFN5000112Tok);
     end;
 
-    procedure GetItem314279Tok(): Code[20]
+    procedure GetItemFN5000113Tok(): Code[20]
     begin
-        exit(Item314279Tok);
+        exit(ItemFN5000113Tok);
     end;
 
-    procedure GetItem5000003Tok(): Code[20]
+    procedure GetItemFN5000114Tok(): Code[20]
     begin
-        exit(Item5000003Tok);
+        exit(ItemFN5000114Tok);
     end;
 
-    procedure GetItem5000009Tok(): Code[20]
+    procedure GetItemFN5000115Tok(): Code[20]
     begin
-        exit(Item5000009Tok);
+        exit(ItemFN5000115Tok);
     end;
 
-    procedure GetItem5000010Tok(): Code[20]
+    procedure GetItemFN5000116Tok(): Code[20]
     begin
-        exit(Item5000010Tok);
+        exit(ItemFN5000116Tok);
     end;
 
-    procedure GetItem5000011Tok(): Code[20]
+    procedure GetItemFN5000117Tok(): Code[20]
     begin
-        exit(Item5000011Tok);
+        exit(ItemFN5000117Tok);
     end;
 
-    procedure GetItem5000012Tok(): Code[20]
+    procedure GetItemFN5000118Tok(): Code[20]
     begin
-        exit(Item5000012Tok);
+        exit(ItemFN5000118Tok);
     end;
 
-    procedure GetItem5000036Tok(): Code[20]
+    procedure GetItemFN5000119Tok(): Code[20]
     begin
-        exit(Item5000036Tok);
+        exit(ItemFN5000119Tok);
     end;
 
-    procedure GetItem5000039Tok(): Code[20]
+    procedure GetItemFN5000120Tok(): Code[20]
     begin
-        exit(Item5000039Tok);
+        exit(ItemFN5000120Tok);
     end;
 
-    procedure GetItem5000046Tok(): Code[20]
+    procedure GetItemFN5000121Tok(): Code[20]
     begin
-        exit(Item5000046Tok);
+        exit(ItemFN5000121Tok);
     end;
 
-    procedure GetItem5000048Tok(): Code[20]
+    procedure GetItemFN5000122Tok(): Code[20]
     begin
-        exit(Item5000048Tok);
+        exit(ItemFN5000122Tok);
     end;
 
-    procedure GetItem1020098Tok(): Code[20]
+    procedure GetItemFN5000123Tok(): Code[20]
     begin
-        exit(Item1020098Tok);
+        exit(ItemFN5000123Tok);
     end;
 
-    procedure GetItem1140111Tok(): Code[20]
+    procedure GetItemFN5000124Tok(): Code[20]
     begin
-        exit(Item1140111Tok);
+        exit(ItemFN5000124Tok);
     end;
 
-    procedure GetItem2Tok(): Code[20]
+    procedure GetItemFN5000125Tok(): Code[20]
     begin
-        exit(Item2Tok);
+        exit(ItemFN5000125Tok);
     end;
 
-    procedure GetItem2120140Tok(): Code[20]
+    procedure GetItemFN5000126Tok(): Code[20]
     begin
-        exit(Item2120140Tok);
+        exit(ItemFN5000126Tok);
     end;
 
-    procedure GetItem2120190Tok(): Code[20]
+    procedure GetItemFN5000127Tok(): Code[20]
     begin
-        exit(Item2120190Tok);
+        exit(ItemFN5000127Tok);
     end;
 
-    procedure GetItem2120193Tok(): Code[20]
+    procedure GetItemFN5000128Tok(): Code[20]
     begin
-        exit(Item2120193Tok);
+        exit(ItemFN5000128Tok);
+    end;
 
+    procedure GetItemFN5000129Tok(): Code[20]
+    begin
+        exit(ItemFN5000129Tok);
     end;
 
-    procedure GetItem2140102Tok(): Code[20]
+    procedure GetItemFN5000130Tok(): Code[20]
     begin
-        exit(Item2140102Tok);
+        exit(ItemFN5000130Tok);
     end;
 
-    procedure GetItem5000054Tok(): Code[20]
+    procedure GetItemFN5000131Tok(): Code[20]
     begin
-        exit(Item5000054Tok);
+        exit(ItemFN5000131Tok);
     end;
 
-    procedure GetItem5000060Tok(): Code[20]
+    procedure GetItemFN5000132Tok(): Code[20]
     begin
-        exit(Item5000060Tok);
+        exit(ItemFN5000132Tok);
     end;
 
-    procedure GetItem5000063Tok(): Code[20]
+    procedure GetItemFN5000133Tok(): Code[20]
     begin
-        exit(Item5000063Tok);
+        exit(ItemFN5000133Tok);
     end;
 
-    procedure GetItem5000064Tok(): Code[20]
+    procedure GetItemFN5000134Tok(): Code[20]
     begin
-        exit(Item5000064Tok);
+        exit(ItemFN5000134Tok);
     end;
 
-    procedure GetItem5000067Tok(): Code[20]
+    procedure GetItemFN5000135Tok(): Code[20]
     begin
-        exit(Item5000067Tok);
+        exit(ItemFN5000135Tok);
     end;
 
-    procedure GetItem5000068Tok(): Code[20]
+    procedure GetItemFN5000136Tok(): Code[20]
     begin
-        exit(Item5000068Tok);
+        exit(ItemFN5000136Tok);
     end;
 
-    procedure GetItem5000069Tok(): Code[20]
+    procedure GetItemFN5000137Tok(): Code[20]
     begin
-        exit(Item5000069Tok);
+        exit(ItemFN5000137Tok);
     end;
 
-    procedure GetItem5000070Tok(): Code[20]
+    procedure GetItemFN5000138Tok(): Code[20]
     begin
-        exit(Item5000070Tok);
+        exit(ItemFN5000138Tok);
     end;
 
-    procedure GetItem5000071Tok(): Code[20]
+    procedure GetItemFN5000139Tok(): Code[20]
     begin
-        exit(Item5000071Tok);
+        exit(ItemFN5000139Tok);
     end;
 
-    procedure GetItem5000072Tok(): Code[20]
+    procedure GetItemFN5000140Tok(): Code[20]
     begin
-        exit(Item5000072Tok);
+        exit(ItemFN5000140Tok);
     end;
 
-    procedure GetItem5000073Tok(): Code[20]
+    procedure GetItemFN5000141Tok(): Code[20]
     begin
-        exit(Item5000073Tok);
+        exit(ItemFN5000141Tok);
     end;
 
-    procedure GetItem5000074Tok(): Code[20]
+    procedure GetItemFN5000142Tok(): Code[20]
     begin
-        exit(Item5000074Tok);
+        exit(ItemFN5000142Tok);
     end;
 
+    procedure GetItemFN5000143Tok(): Code[20]
+    begin
+        exit(ItemFN5000143Tok);
+    end;
 
-    procedure GetItem5000077Tok(): Code[20]
+    procedure GetItemFN5000144Tok(): Code[20]
     begin
-        exit(Item5000077Tok);
+        exit(ItemFN5000144Tok);
     end;
 
-    procedure GetItem5000083Tok(): Code[20]
+
+    procedure GetItemFN5000145Tok(): Code[20]
     begin
-        exit(Item5000083Tok);
+        exit(ItemFN5000145Tok);
     end;
+
 
-    procedure GetItem5000084Tok(): Code[20]
+    procedure GetItemFN5000146Tok(): Code[20]
     begin
-        exit(Item5000084Tok);
+        exit(ItemFN5000146Tok);
     end;
 
-    procedure GetItem5000085Tok(): Code[20]
+    procedure GetItemFN5000147Tok(): Code[20]
     begin
-        exit(Item5000085Tok);
+        exit(ItemFN5000147Tok);
     end;
 
-    procedure GetItem5000086Tok(): Code[20]
+
+    procedure GetItemFN5000148Tok(): Code[20]
     begin
-        exit(Item5000086Tok);
+        exit(ItemFN5000148Tok);
     end;
 
-    procedure GetItem5000087Tok(): Code[20]
+    procedure GetItemFN5000149Tok(): Code[20]
     begin
-        exit(Item5000087Tok);
+        exit(ItemFN5000149Tok);
     end;
 
-    procedure GetItem5000088Tok(): Code[20]
+    procedure GetItemFN5000150Tok(): Code[20]
     begin
-        exit(Item5000088Tok);
+        exit(ItemFN5000150Tok);
     end;
 
-    procedure GetItem5000089Tok(): Code[20]
+    procedure GetItemFN5000151Tok(): Code[20]
     begin
-        exit(Item5000089Tok);
+        exit(ItemFN5000151Tok);
     end;
 
-    procedure GetItem5000090Tok(): Code[20]
+    procedure GetItemFN5000152Tok(): Code[20]
     begin
-        exit(Item5000090Tok);
+        exit(ItemFN5000152Tok);
     end;
 
-    procedure GetItem5000091Tok(): Code[20]
+    procedure GetItemFN5000153Tok(): Code[20]
     begin
-        exit(Item5000091Tok);
+        exit(ItemFN5000153Tok);
     end;
 
-    procedure GetItem5000092Tok(): Code[20]
+    procedure GetItemFN5000154Tok(): Code[20]
     begin
-        exit(Item5000092Tok);
+        exit(ItemFN5000154Tok);
     end;
 
-    procedure GetItem5000093Tok(): Code[20]
+    procedure GetItemFN5000155Tok(): Code[20]
     begin
-        exit(Item5000093Tok);
+        exit(ItemFN5000155Tok);
     end;
 
-    procedure GetItem5000094Tok(): Code[20]
+    procedure GetItemFN5000156Tok(): Code[20]
     begin
-        exit(Item5000094Tok);
+        exit(ItemFN5000156Tok);
     end;
 
-    procedure GetItem5000095Tok(): Code[20]
+    procedure GetItemFN5000157Tok(): Code[20]
     begin
-        exit(Item5000095Tok);
+        exit(ItemFN5000157Tok);
     end;
 
-    procedure GetItem5000096Tok(): Code[20]
+    procedure GetItemFN5000158Tok(): Code[20]
     begin
-        exit(Item5000096Tok);
+        exit(ItemFN5000158Tok);
     end;
 
-    procedure GetItem5000097Tok(): Code[20]
+    procedure GetItemFN5000159Tok(): Code[20]
     begin
-        exit(Item5000097Tok);
+        exit(ItemFN5000159Tok);
     end;
 
-    procedure GetItem5000098Tok(): Code[20]
+    procedure GetItemFN5000160Tok(): Code[20]
     begin
-        exit(Item5000098Tok);
+        exit(ItemFN5000160Tok);
     end;
 
-    procedure GetItem5000099Tok(): Code[20]
+    procedure GetItemFN5000161Tok(): Code[20]
     begin
-        exit(Item5000099Tok);
+        exit(ItemFN5000161Tok);
     end;
 
-    procedure GetItem5000100Tok(): Code[20]
+    procedure GetItemFN5000162Tok(): Code[20]
     begin
-        exit(Item5000100Tok);
+        exit(ItemFN5000162Tok);
     end;
 
-    procedure GetItem5000101Tok(): Code[20]
+    procedure GetItemFN5000163Tok(): Code[20]
     begin
-        exit(Item5000101Tok);
+        exit(ItemFN5000163Tok);
     end;
+
 
-    procedure GetItem5000102Tok(): Code[20]
+
+    procedure GetItemFN5000164Tok(): Code[20]
     begin
-        exit(Item5000102Tok);
+        exit(ItemFN5000164Tok);
     end;
 
-    procedure GetItem5000103Tok(): Code[20]
+    procedure GetItemFN5000165Tok(): Code[20]
     begin
-        exit(Item5000103Tok);
+        exit(ItemFN5000165Tok);
     end;
 
-    procedure GetItem5000104Tok(): Code[20]
+    procedure GetItemFN5000166Tok(): Code[20]
     begin
-        exit(Item5000104Tok);
+        exit(ItemFN5000166Tok);
     end;
 
-    procedure GetItem5000105Tok(): Code[20]
+    procedure GetItemFN5000167Tok(): Code[20]
     begin
-        exit(Item5000105Tok);
+        exit(ItemFN5000167Tok);
     end;
 
-    procedure GetItem5000107Tok(): Code[20]
+    procedure GetItemFN5000168Tok(): Code[20]
     begin
-        exit(Item5000107Tok);
+        exit(ItemFN5000168Tok);
     end;
 
-    procedure GetItem5000144Tok(): Code[20]
+    procedure GetItemFN5000169Tok(): Code[20]
     begin
-        exit(Item5000144Tok);
+        exit(ItemFN5000169Tok);
     end;
 
-    procedure GetItem5000146Tok(): Code[20]
+    procedure GetItemFN5000170Tok(): Code[20]
     begin
-        exit(Item5000146Tok);
+        exit(ItemFN5000170Tok);
     end;
 
-    procedure GetItem5000148Tok(): Code[20]
+    procedure GetItemFN5000171Tok(): Code[20]
     begin
-        exit(Item5000148Tok);
+        exit(ItemFN5000171Tok);
     end;
+
 
-    procedure GetItem5000159Tok(): Code[20]
+    procedure GetItemFN5000172Tok(): Code[20]
     begin
-        exit(Item5000159Tok);
+        exit(ItemFN5000172Tok);
     end;
 
-    procedure GetItem5000162Tok(): Code[20]
+    procedure GetItemFN5000173Tok(): Code[20]
     begin
-        exit(Item5000162Tok);
+        exit(ItemFN5000173Tok);
     end;
 
-    procedure GetItem5000166Tok(): Code[20]
+    procedure GetItemFN5000174Tok(): Code[20]
     begin
-        exit(Item5000166Tok);
+        exit(ItemFN5000174Tok);
     end;
 
-    procedure GetItem5000169Tok(): Code[20]
+    procedure GetItemFN5000175Tok(): Code[20]
     begin
-        exit(Item5000169Tok);
+        exit(ItemFN5000175Tok);
     end;
 
-    procedure GetItem5000174Tok(): Code[20]
+    procedure GetItemFN5000176Tok(): Code[20]
     begin
-        exit(Item5000174Tok);
+        exit(ItemFN5000176Tok);
     end;
 
-    procedure GetItem5000147Tok(): Code[20]
+    procedure GetItemFN5000177Tok(): Code[20]
     begin
-        exit(Item5000147Tok);
+        exit(ItemFN5000177Tok);
     end;
 
-    procedure GetItem5000149Tok(): Code[20]
+    procedure GetItemFN5000178Tok(): Code[20]
     begin
-        exit(Item5000149Tok);
+        exit(ItemFN5000178Tok);
     end;
 
-    procedure GetItem5000156Tok(): Code[20]
+    procedure GetItemFN5000179Tok(): Code[20]
     begin
-        exit(Item5000156Tok);
+        exit(ItemFN5000179Tok);
     end;
 
-    procedure GetItem5000172Tok(): Code[20]
+    procedure GetItemFN5000180Tok(): Code[20]
     begin
-        exit(Item5000172Tok);
+        exit(ItemFN5000180Tok);
     end;
 
-    procedure GetItem70069Tok(): Code[20]
+    procedure GetItemFN5000181Tok(): Code[20]
     begin
-        exit(Item70069Tok);
+        exit(ItemFN5000181Tok);
     end;
 
-    procedure GetItem70074Tok(): Code[20]
+    procedure GetItemFN5000182Tok(): Code[20]
     begin
-        exit(Item70074Tok);
+        exit(ItemFN5000182Tok);
     end;
 
-    procedure GetItem70075Tok(): Code[20]
+    procedure GetItemFN5000183Tok(): Code[20]
     begin
-        exit(Item70075Tok);
+        exit(ItemFN5000183Tok);
     end;
 
-    procedure GetItem70076Tok(): Code[20]
+    procedure GetItemFN5000184Tok(): Code[20]
     begin
-        exit(Item70076Tok);
+        exit(ItemFN5000184Tok);
     end;
 
-    procedure GetItem70077Tok(): Code[20]
+    procedure GetItemFN5000185Tok(): Code[20]
     begin
-        exit(Item70077Tok);
+        exit(ItemFN5000185Tok);
     end;
 
-    procedure GetItem70078Tok(): Code[20]
+    procedure GetItemFN5000186Tok(): Code[20]
     begin
-        exit(Item70078Tok);
+        exit(ItemFN5000186Tok);
     end;
 
-    procedure GetItem70079Tok(): Code[20]
+    procedure GetItemFN5000187Tok(): Code[20]
     begin
-        exit(Item70079Tok);
+        exit(ItemFN5000187Tok);
     end;
 
-    procedure GetItem70080Tok(): Code[20]
+    procedure GetItemFN5000188Tok(): Code[20]
     begin
-        exit(Item70080Tok);
+        exit(ItemFN5000188Tok);
     end;
 
-    procedure GetItem70081Tok(): Code[20]
+    procedure GetItemFN5000189Tok(): Code[20]
     begin
-        exit(Item70081Tok);
+        exit(ItemFN5000189Tok);
     end;
 
-    procedure GetItem70082Tok(): Code[20]
+
+    procedure GetItemFN5000190Tok(): Code[20]
     begin
-        exit(Item70082Tok);
+        exit(ItemFN5000190Tok);
     end;
 
-    procedure GetItem70089Tok(): Code[20]
+    procedure GetItemFN5000191Tok(): Code[20]
     begin
-        exit(Item70089Tok);
+        exit(ItemFN5000191Tok);
     end;
 
-    procedure GetItem70090Tok(): Code[20]
+    procedure GetItemFN5000192Tok(): Code[20]
     begin
-        exit(Item70090Tok);
+        exit(ItemFN5000192Tok);
     end;
+
+
     //endregion
 
-    // --- Auto-generated Getter Methods for Unused Variables ---
+    // --- Getter Methods for Label Variables ---
+    procedure GetAllTerrainMerinoIndex4Lbl(): Text[100]
+    begin
+        exit(AllTerrainMerinoIndex4Lbl);
+    end;
+
+    procedure GetAssortmentsLbl(): Text[30]
+    begin
+        exit(AssortmentsLbl);
+    end;
+
+    procedure GetATCTok(): Text[100]
+    begin
+        exit(ATCTok);
+    end;
+
+    procedure GetAufstickerLbl(): Text[100]
+    begin
+        exit(AufstickerLbl);
+    end;
+
+    procedure GetBabyFashionLbl(): Text[100]
+    begin
+        exit(BabyFashionLbl);
+    end;
+
+    procedure GetBabyLbl(): Text[30]
+    begin
+        exit(BabyLbl);
+    end;
+
+    procedure GetBagLbl(): Text[100]
+    begin
+        exit(BagLbl);
+    end;
+
+    procedure GetBlackLeatherShoeLbl(): Text[100]
+    begin
+        exit(BlackLeatherShoeLbl);
+    end;
+
+    procedure GetBlackLineBusinessShirtLbl(): Text[100]
+    begin
+        exit(BlackLineBusinessShirtLbl);
+    end;
+
     procedure GetBlazerPeggyLbl(): Text[50]
     begin
         exit(BlazerPeggyLbl);
@@ -2509,6 +2280,11 @@ codeunit 5399152 "Inventory Item Labels"
     procedure GetBlazerStructuredKnitLbl(): Text[50]
     begin
         exit(BlazerStructuredKnitLbl);
+    end;
+
+    procedure GetBlazerVortexLbl(): Text[100]
+    begin
+        exit(BlazerVortexLbl);
     end;
 
     procedure GetBlouseBoliviaLbl(): Text[50]
@@ -2526,9 +2302,254 @@ codeunit 5399152 "Inventory Item Labels"
         exit(BlouseLbl);
     end;
 
+    procedure GetBlousePeggyLbl(): Text[50]
+    begin
+        exit(BlousePeggyLbl);
+    end;
+
+    procedure GetBlousePeruLbl(): Text[50]
+    begin
+        exit(BlousePeruLbl);
+    end;
+
+    procedure GetBlousonLbl(): Text[100]
+    begin
+        exit(BlousonLbl);
+    end;
+
+    procedure GetBodyLbl(): Text[50]
+    begin
+        exit(BodyLbl);
+    end;
+
+    procedure GetBookLbl(): Text[30]
+    begin
+        exit(BookLbl);
+    end;
+
+    procedure GetButtonsLbl(): Text[30]
+    begin
+        exit(ButtonsLbl);
+    end;
+
+    procedure GetCardiganDwayneLbl(): Text[100]
+    begin
+        exit(CardiganDwayneLbl);
+    end;
+
+    procedure GetCareLabelLbl(): Text[100]
+    begin
+        exit(CareLabelLbl);
+    end;
+
+    procedure GetCareProductsLbl(): Text[100]
+    begin
+        exit(CareProductsLbl);
+    end;
+
+    procedure GetCargoBermudaLbl(): Text[100]
+    begin
+        exit(CargoBermudaLbl);
+    end;
+
+    procedure GetCarolineLbl(): Text[50]
+    begin
+        exit(CarolineLbl);
+    end;
+
+    procedure GetCarolineStretchJeansLbl(): Text[50]
+    begin
+        exit(CarolineStretchJeansLbl);
+    end;
+
+    procedure GetCertifiedFleeceLbl(): Text[100]
+    begin
+        exit(CertifiedFleeceLbl);
+    end;
+
+    procedure GetClassicSuitLbl(): Text[100]
+    begin
+        exit(ClassicSuitLbl);
+    end;
+
+    procedure GetClothSarahLbl(): Text[50]
+    begin
+        exit(ClothSarahLbl);
+    end;
+
+    procedure GetClothTestLbl(): Text[100]
+    begin
+        exit(ClothTestLbl);
+    end;
+
+    procedure GetCoatKurtLbl(): Text[100]
+    begin
+        exit(CoatKurtLbl);
+    end;
+
+    procedure GetCoatLbl(): Text[100]
+    begin
+        exit(CoatLbl);
+    end;
+
+    procedure GetCoatTheoLbl(): Text[100]
+    begin
+        exit(CoatTheoLbl);
+    end;
+
+    procedure GetCostumeEleganceLbl(): Text[50]
+    begin
+        exit(CostumeEleganceLbl);
+    end;
+
+    procedure GetCostumeLbl(): Text[100]
+    begin
+        exit(CostumeLbl);
+    end;
+
+    procedure GetCountryClubLbl(): Text[100]
+    begin
+        exit(CountryClubLbl);
+    end;
+
+    procedure GetCowboybootLbl(): Text[100]
+    begin
+        exit(CowboybootLbl);
+    end;
+
+    procedure GetCupBraLbl(): Text[100]
+    begin
+        exit(CupBraLbl);
+    end;
+
+    procedure GetDenimYarnExtraThickLbl(): Text[100]
+    begin
+        exit(DenimYarnExtraThickLbl);
+    end;
+
+    procedure GetDiamentLbl(): Text[100]
+    begin
+        exit(DiamentLbl);
+    end;
+
+    procedure GetDressLbl(): Text[100]
+    begin
+        exit(DressLbl);
+    end;
+
+    procedure GetDressMerleLbl(): Text[100]
+    begin
+        exit(DressMerleLbl);
+    end;
+
+    procedure GetDressWhimsyLbl(): Text[100]
+    begin
+        exit(DressWhimsyLbl);
+    end;
+
+    procedure GetDressWithoutSleevesLbl(): Text[50]
+    begin
+        exit(DressWithoutSleevesLbl);
+    end;
+
+    procedure GetDungareesLbl(): Text[100]
+    begin
+        exit(DungareesLbl);
+    end;
+
+    procedure GetElasticBandFlatLbl(): Text[100]
+    begin
+        exit(ElasticBandFlatLbl);
+    end;
+
+    procedure GetElasticBandsLbl(): Text[30]
+    begin
+        exit(ElasticBandsLbl);
+    end;
+
+    procedure GetElegantStripedSuitLbl(): Text[100]
+    begin
+        exit(ElegantStripedSuitLbl);
+    end;
+
+    procedure GetEmbroideryLbl(): Text[100]
+    begin
+        exit(EmbroideryLbl);
+    end;
+
+    procedure GetEPTestLbl(): Text[100]
+    begin
+        exit(EPTestLbl);
+    end;
+
+    procedure GetF1LeisureShoeLbl(): Text[100]
+    begin
+        exit(F1LeisureShoeLbl);
+    end;
+
+    procedure GetFashionBookLbl(): Text[100]
+    begin
+        exit(FashionBookLbl);
+    end;
+
+    procedure GetFinelyWovenLbl(): Text[100]
+    begin
+        exit(FinelyWovenLbl);
+    end;
+
+    procedure GetFinestCottonMerinoWoolLbl(): Text[100]
+    begin
+        exit(FinestCottonMerinoWoolLbl);
+    end;
+
+    procedure GetFivePocketBermudaLbl(): Text[100]
+    begin
+        exit(FivePocketBermudaLbl);
+    end;
+
+    procedure GetFleeceLbl(): Text[100]
+    begin
+        exit(FleeceLbl);
+    end;
+
+    procedure GetFlyandCare40Lbl(): Text[100]
+    begin
+        exit(FlyandCare40Lbl);
+    end;
+
+    procedure GetFootballShoeLbl(): Text[100]
+    begin
+        exit(FootballShoeLbl);
+    end;
+
+    procedure GetFreshUpLbl(): Text[100]
+    begin
+        exit(FreshUpLbl);
+    end;
+
     procedure GetGloveLbl(): Text[50]
     begin
         exit(GloveLbl);
+    end;
+
+    procedure GetHandShoeParisLbl(): Text[100]
+    begin
+        exit(HandShoeParisLbl);
+    end;
+
+    procedure GetHangtagsLbl(): Text[30]
+    begin
+        exit(HangtagsLbl);
+    end;
+
+    procedure GetHardwareLbl(): Text[30]
+    begin
+        exit(HardwareLbl);
+    end;
+
+    procedure GetHatLbl(): Text[100]
+    begin
+        exit(HatLbl);
     end;
 
     procedure GetHikingBootLbl(): Text[50]
@@ -2539,6 +2560,21 @@ codeunit 5399152 "Inventory Item Labels"
     procedure GetHikingBootWsLbl(): Text[50]
     begin
         exit(HikingBootWsLbl);
+    end;
+
+    procedure GetIndoorBlazerLbl(): Text[50]
+    begin
+        exit(IndoorBlazerLbl);
+    end;
+
+    procedure GetInfotagLbl(): Text[100]
+    begin
+        exit(InfotagLbl);
+    end;
+
+    procedure GetInfoZipperTagLbl(): Text[100]
+    begin
+        exit(InfoZipperTagLbl);
     end;
 
     procedure GetIronOnFleeceG813Lbl(): Text[50]
@@ -2601,14 +2637,129 @@ codeunit 5399152 "Inventory Item Labels"
         exit(KragenfleeceLbl);
     end;
 
+    procedure GetLabelsLbl(): Text[30]
+    begin
+        exit(LabelsLbl);
+    end;
+
     procedure GetLeatherJacketLbl(): Text[100]
     begin
         exit(LeatherJacketLbl);
     end;
 
+    procedure GetLeeArizonaLbl(): Text[100]
+    begin
+        exit(LeeArizonaLbl);
+    end;
+
+    procedure GetLeeBrooklynLbl(): Text[100]
+    begin
+        exit(LeeBrooklynLbl);
+    end;
+
+    procedure GetLeeDenverLbl(): Text[100]
+    begin
+        exit(LeeDenverLbl);
+    end;
+
+    procedure GetLeeNevadaLbl(): Text[100]
+    begin
+        exit(LeeNevadaLbl);
+    end;
+
+    procedure GetLeePhoenixLbl(): Text[100]
+    begin
+        exit(LeePhoenixLbl);
+    end;
+
+    procedure GetLingeriBodiceLbl(): Text[100]
+    begin
+        exit(LingeriBodiceLbl);
+    end;
+
+    procedure GetLiningLbl(): Text[100]
+    begin
+        exit(LiningLbl);
+    end;
+
+    procedure GetLongtopLbl(): Text[100]
+    begin
+        exit(LongtopLbl);
+    end;
+
     procedure GetMenRugbySocksLbl(): Text[100]
     begin
         exit(MenRugbySocksLbl);
+    end;
+
+    procedure GetMensAccesoriesLbl(): Text[30]
+    begin
+        exit(MensAccesoriesLbl);
+    end;
+
+    procedure GetMensJacketCoatLbl(): Text[30]
+    begin
+        exit(MensJacketCoatLbl);
+    end;
+
+    procedure GetMensJeansLbl(): Text[30]
+    begin
+        exit(MensJeansLbl);
+    end;
+
+    procedure GetMensKneeSocksLbl(): Text[30]
+    begin
+        exit(MensKneeSocksLbl);
+    end;
+
+    procedure GetMensKnitwearLbl(): Text[30]
+    begin
+        exit(MensKnitwearLbl);
+    end;
+
+    procedure GetMensPantLbl(): Text[30]
+    begin
+        exit(MensPantLbl);
+    end;
+
+    procedure GetMensShirtLbl(): Text[30]
+    begin
+        exit(MensShirtLbl);
+    end;
+
+    procedure GetMensShoesLbl(): Text[30]
+    begin
+        exit(MensShoesLbl);
+    end;
+
+    procedure GetMensSocksLbl(): Text[30]
+    begin
+        exit(MensSocksLbl);
+    end;
+
+    procedure GetMensSportswearLbl(): Text[30]
+    begin
+        exit(MensSportswearLbl);
+    end;
+
+    procedure GetMensSuitFlintLbl(): Text[30]
+    begin
+        exit(MensSuitFlintLbl);
+    end;
+
+    procedure GetMensSuitLbl(): Text[30]
+    begin
+        exit(MensSuitLbl);
+    end;
+
+    procedure GetMensSuitSimonLbl(): Text[30]
+    begin
+        exit(MensSuitSimonLbl);
+    end;
+
+    procedure GetMensUnderwearLbl(): Text[30]
+    begin
+        exit(MensUnderwearLbl);
     end;
 
     procedure GetMetalButtonsLbl(): Text[100]
@@ -2631,9 +2782,209 @@ codeunit 5399152 "Inventory Item Labels"
         exit(NecktieSlimLbl);
     end;
 
+    procedure GetNetLiningForBagsLbl(): Text[100]
+    begin
+        exit(NetLiningForBagsLbl);
+    end;
+
+    procedure GetNitroTeamLbl(): Text[100]
+    begin
+        exit(NitroTeamLbl);
+    end;
+
     procedure GetNylonSpiralZipperNo3Lbl(): Text[100]
     begin
         exit(NylonSpiralZipperNo3Lbl);
+    end;
+
+    procedure GetOpticsLbl(): Text[100]
+    begin
+        exit(OpticsLbl);
+    end;
+
+    procedure GetOuterFabric67130Lbl(): Text[100]
+    begin
+        exit(OuterFabric67130Lbl);
+    end;
+
+    procedure GetOuterFabricD51963Lbl(): Text[50]
+    begin
+        exit(OuterFabricD51963Lbl);
+    end;
+
+    procedure GetOuterFabricLbl(): Text[30]
+    begin
+        exit(OuterFabricLbl);
+    end;
+
+    procedure GetPantBrendaLbl(): Text[50]
+    begin
+        exit(PantBrendaLbl);
+    end;
+
+    procedure GetPantLbl(): Text[100]
+    begin
+        exit(PantLbl);
+    end;
+
+    procedure GetPantPerfectSlimLbl(): Text[100]
+    begin
+        exit(PantPerfectSlimLbl);
+    end;
+
+    procedure GetPantSlimLbl(): Text[100]
+    begin
+        exit(PantSlimLbl);
+    end;
+
+    procedure GetPantsNewLbl(): Text[100]
+    begin
+        exit(PantsNewLbl);
+    end;
+
+    procedure GetPantsPaninoLbl(): Text[100]
+    begin
+        exit(PantsPaninoLbl);
+    end;
+
+    procedure GetPantsSuitLbl(): Text[100]
+    begin
+        exit(PantsSuitLbl);
+    end;
+
+    procedure GetPantsWinterLbl(): Text[100]
+    begin
+        exit(PantsWinterLbl);
+    end;
+
+    procedure GetPhoneTok(): Text[30]
+    begin
+        exit(PhoneTok);
+    end;
+
+    procedure GetPlasticButtonsLbl(): Text[100]
+    begin
+        exit(PlasticButtonsLbl);
+    end;
+
+    procedure GetPocketSquareLbl(): Text[100]
+    begin
+        exit(PocketSquareLbl);
+    end;
+
+    procedure GetPremiumYarn30Lbl(): Text[50]
+    begin
+        exit(PremiumYarn30Lbl);
+    end;
+
+    procedure GetPremiumYarn50Lbl(): Text[50]
+    begin
+        exit(PremiumYarn50Lbl);
+    end;
+
+    procedure GetPremiumYarn75Lbl(): Text[50]
+    begin
+        exit(PremiumYarn75Lbl);
+    end;
+
+    procedure GetPulloverDidrickLbl(): Text[100]
+    begin
+        exit(PulloverDidrickLbl);
+    end;
+
+    procedure GetPulloverLbl(): Text[100]
+    begin
+        exit(PulloverLbl);
+    end;
+
+    procedure GetPulloverSnowLbl(): Text[100]
+    begin
+        exit(PulloverSnowLbl);
+    end;
+
+    procedure GetPulloverTurinLbl(): Text[50]
+    begin
+        exit(PulloverTurinLbl);
+    end;
+
+    procedure GetPulloverWinterLbl(): Text[100]
+    begin
+        exit(PulloverWinterLbl);
+    end;
+
+    procedure GetPulloverZenaLbl(): Text[50]
+    begin
+        exit(PulloverZenaLbl);
+    end;
+
+    procedure GetPumpsLbl(): Text[100]
+    begin
+        exit(PumpsLbl);
+    end;
+
+    procedure GetRegularHangtagLbl(): Text[100]
+    begin
+        exit(RegularHangtagLbl);
+    end;
+
+    procedure GetRingLbl(): Text[100]
+    begin
+        exit(RingLbl);
+    end;
+
+    procedure GetRoadJacketsLbl(): Text[100]
+    begin
+        exit(RoadJacketsLbl);
+    end;
+
+    procedure GetRunnersJacketMenLbl(): Text[100]
+    begin
+        exit(RunnersJacketMenLbl);
+    end;
+
+    procedure GetSaccoJankerLbl(): Text[100]
+    begin
+        exit(SaccoJankerLbl);
+    end;
+
+    procedure GetSalesRangesLbl(): Text[100]
+    begin
+        exit(SalesRangesLbl);
+    end;
+
+    procedure GetSatinLook20Lbl(): Text[100]
+    begin
+        exit(SatinLook20Lbl);
+    end;
+
+    procedure GetScarfLbl(): Text[100]
+    begin
+        exit(ScarfLbl);
+    end;
+
+    procedure GetSetPeggyLbl(): Text[50]
+    begin
+        exit(SetPeggyLbl);
+    end;
+
+    procedure GetSewingThreadLbl(): Text[100]
+    begin
+        exit(SewingThreadLbl);
+    end;
+
+    procedure GetShirtBlueCollarLbl(): Text[100]
+    begin
+        exit(ShirtBlueCollarLbl);
+    end;
+
+    procedure GetShirtElvioLbl(): Text[100]
+    begin
+        exit(ShirtElvioLbl);
+    end;
+
+    procedure GetShirtFinePatternLbl(): Text[100]
+    begin
+        exit(ShirtFinePatternLbl);
     end;
 
     procedure GetShirtFinePatternParenLbl(): Text[100]
@@ -2686,6 +3037,16 @@ codeunit 5399152 "Inventory Item Labels"
         exit(ShortsBermudaCapriLbl);
     end;
 
+    procedure GetSizelabelDetailsLbl(): Text[50]
+    begin
+        exit(SizelabelDetailsLbl);
+    end;
+
+    procedure GetSizeLabelLbl(): Text[100]
+    begin
+        exit(SizeLabelLbl);
+    end;
+
     procedure GetSkiJacketLbl(): Text[100]
     begin
         exit(SkiJacketLbl);
@@ -2726,6 +3087,11 @@ codeunit 5399152 "Inventory Item Labels"
         exit(SkirtSusiLbl);
     end;
 
+    procedure GetSlimFitJeansOrlandoLbl(): Text[50]
+    begin
+        exit(SlimFitJeansOrlandoLbl);
+    end;
+
     procedure GetSnowboardsLbl(): Text[100]
     begin
         exit(SnowboardsLbl);
@@ -2741,16 +3107,6 @@ codeunit 5399152 "Inventory Item Labels"
         exit(SoftSocksLbl);
     end;
 
-    procedure GetSportQuarter2PairLbl(): Text[100]
-    begin
-        exit(SportQuarter2PairLbl);
-    end;
-
-    procedure GetSportQuarter3PairLbl(): Text[100]
-    begin
-        exit(SportQuarter3PairLbl);
-    end;
-
     procedure GetSportQuarterLbl(): Text[100]
     begin
         exit(SportQuarterLbl);
@@ -2759,6 +3115,11 @@ codeunit 5399152 "Inventory Item Labels"
     procedure GetSportSocksLbl(): Text[100]
     begin
         exit(SportSocksLbl);
+    end;
+
+    procedure GetStableSilverRingLbl(): Text[50]
+    begin
+        exit(StableSilverRingLbl);
     end;
 
     procedure GetSuitLbl(): Text[100]
@@ -2776,754 +3137,9 @@ codeunit 5399152 "Inventory Item Labels"
         exit(SweatshirtLbl);
     end;
 
-    procedure GetSwimsuitLbl(): Text[100]
-    begin
-        exit(SwimsuitLbl);
-    end;
-
     procedure GetSwimwearLbl(): Text[100]
     begin
         exit(SwimwearLbl);
-    end;
-
-    procedure GetTestItemAaLbl(): Text[100]
-    begin
-        exit(TestItemAaLbl);
-    end;
-
-    procedure GetBlackLeatherShoeLbl(): Text[100]
-    begin
-        exit(BlackLeatherShoeLbl);
-    end;
-
-    procedure GetBlackLineBusinessShirtLbl(): Text[100]
-    begin
-        exit(BlackLineBusinessShirtLbl);
-    end;
-
-    procedure GetBlazerLbl(): Text[100]
-    begin
-        exit(BlazerLbl);
-    end;
-
-    procedure GetPantLbl(): Text[100]
-    begin
-        exit(PantLbl);
-    end;
-
-    procedure GetPantPerfectSlimLbl(): Text[100]
-    begin
-        exit(PantPerfectSlimLbl);
-    end;
-
-    procedure GetPantSlimLbl(): Text[100]
-    begin
-        exit(PantSlimLbl);
-    end;
-
-    procedure GetPantsNewLbl(): Text[100]
-    begin
-        exit(PantsNewLbl);
-    end;
-
-    procedure GetPantsPaninoLbl(): Text[100]
-    begin
-        exit(PantsPaninoLbl);
-    end;
-
-    procedure GetPantsSuitLbl(): Text[100]
-    begin
-        exit(PantsSuitLbl);
-    end;
-
-    procedure GetPantsWinterLbl(): Text[100]
-    begin
-        exit(PantsWinterLbl);
-    end;
-
-    procedure GetPulloverLbl(): Text[100]
-    begin
-        exit(PulloverLbl);
-    end;
-
-    procedure GetDiamentLbl(): Text[100]
-    begin
-        exit(DiamentLbl);
-    end;
-
-    procedure GetTopLongTopLbl(): Text[100]
-    begin
-        exit(TopLongTopLbl);
-    end;
-
-    procedure GetVestLbl(): Text[100]
-    begin
-        exit(VestLbl);
-    end;
-
-    procedure GetDressLbl(): Text[100]
-    begin
-        exit(DressLbl);
-    end;
-
-    procedure GetCostumeLbl(): Text[100]
-    begin
-        exit(CostumeLbl);
-    end;
-
-    procedure GetCoatLbl(): Text[100]
-    begin
-        exit(CoatLbl);
-    end;
-
-    procedure GetLingeriBodiceLbl(): Text[100]
-    begin
-        exit(LingeriBodiceLbl);
-    end;
-
-    procedure GetScarfLbl(): Text[100]
-    begin
-        exit(ScarfLbl);
-    end;
-
-    procedure GetBagLbl(): Text[100]
-    begin
-        exit(BagLbl);
-    end;
-
-    procedure GetRingLbl(): Text[100]
-    begin
-        exit(RingLbl);
-    end;
-
-    procedure GetWomensShoesLbl(): Text[30]
-    begin
-        exit(WomensShoesLbl);
-    end;
-
-    procedure GetWomensSocksLbl(): Text[30]
-    begin
-        exit(WomensSocksLbl);
-    end;
-
-    procedure GetWomensTightsLbl(): Text[30]
-    begin
-        exit(WomensTightsLbl);
-    end;
-
-    procedure GetWomensKneeSocksLbl(): Text[30]
-    begin
-        exit(WomensKneeSocksLbl);
-    end;
-
-    procedure GetMensShoesLbl(): Text[30]
-    begin
-        exit(MensShoesLbl);
-    end;
-
-    procedure GetMensSocksLbl(): Text[30]
-    begin
-        exit(MensSocksLbl);
-    end;
-
-    procedure GetMensKneeSocksLbl(): Text[30]
-    begin
-        exit(MensKneeSocksLbl);
-    end;
-
-    procedure GetATCTok(): Text[100]
-    begin
-        exit(ATCTok);
-    end;
-
-    procedure GetRoadJacketsLbl(): Text[100]
-    begin
-        exit(RoadJacketsLbl);
-    end;
-
-    procedure GetPocketSquareLbl(): Text[100]
-    begin
-        exit(PocketSquareLbl);
-    end;
-
-    procedure GetHatLbl(): Text[100]
-    begin
-        exit(HatLbl);
-    end;
-
-    procedure GetOpticsLbl(): Text[100]
-    begin
-        exit(OpticsLbl);
-    end;
-
-    procedure GetBabyFashionLbl(): Text[100]
-    begin
-        exit(BabyFashionLbl);
-    end;
-
-    procedure GetCareProductsLbl(): Text[100]
-    begin
-        exit(CareProductsLbl);
-    end;
-
-    procedure GetSalesRangesLbl(): Text[100]
-    begin
-        exit(SalesRangesLbl);
-    end;
-
-    procedure GetBookLbl(): Text[30]
-    begin
-        exit(BookLbl);
-    end;
-
-    procedure GetPlasticButtonsLbl(): Text[100]
-    begin
-        exit(PlasticButtonsLbl);
-    end;
-
-    procedure GetSizeLabelLbl(): Text[100]
-    begin
-        exit(SizeLabelLbl);
-    end;
-
-    procedure GetCareLabelLbl(): Text[100]
-    begin
-        exit(CareLabelLbl);
-    end;
-
-    procedure GetInfotagLbl(): Text[100]
-    begin
-        exit(InfotagLbl);
-    end;
-
-    procedure GetRegularHangtagLbl(): Text[100]
-    begin
-        exit(RegularHangtagLbl);
-    end;
-
-    procedure GetSewingThreadLbl(): Text[100]
-    begin
-        exit(SewingThreadLbl);
-    end;
-
-    procedure GetDenimYarnExtraThickLbl(): Text[100]
-    begin
-        exit(DenimYarnExtraThickLbl);
-    end;
-
-    procedure GetElasticBandFlatLbl(): Text[100]
-    begin
-        exit(ElasticBandFlatLbl);
-    end;
-
-    procedure GetFinelyWovenLbl(): Text[100]
-    begin
-        exit(FinelyWovenLbl);
-    end;
-
-    procedure GetInfoZipperTagLbl(): Text[100]
-    begin
-        exit(InfoZipperTagLbl);
-    end;
-
-    procedure GetFleeceLbl(): Text[100]
-    begin
-        exit(FleeceLbl);
-    end;
-
-    procedure GetLiningLbl(): Text[100]
-    begin
-        exit(LiningLbl);
-    end;
-
-    procedure GetEmbroideryLbl(): Text[100]
-    begin
-        exit(EmbroideryLbl);
-    end;
-
-    procedure GetWomensOuterWearLbl(): Text[30]
-    begin
-        exit(WomensOuterWearLbl);
-    end;
-
-    procedure GetWomensBlousesKnitwearLbl(): Text[30]
-    begin
-        exit(WomensBlousesKnitwearLbl);
-    end;
-
-    procedure GetWomensUnderwearLbl(): Text[30]
-    begin
-        exit(WomensUnderwearLbl);
-    end;
-
-    procedure GetWomensSportwearLbl(): Text[30]
-    begin
-        exit(WomensSportwearLbl);
-    end;
-
-    procedure GetWomensJeansLbl(): Text[30]
-    begin
-        exit(WomensJeansLbl);
-    end;
-
-    procedure GetWomensAccesoriesLbl(): Text[30]
-    begin
-        exit(WomensAccesoriesLbl);
-    end;
-
-    procedure GetWomensShoeLbl(): Text[30]
-    begin
-        exit(WomensShoeLbl);
-    end;
-
-    procedure GetMensPantLbl(): Text[30]
-    begin
-        exit(MensPantLbl);
-    end;
-
-    procedure GetMensSuitLbl(): Text[30]
-    begin
-        exit(MensSuitLbl);
-    end;
-
-    procedure GetMensJacketCoatLbl(): Text[30]
-    begin
-        exit(MensJacketCoatLbl);
-    end;
-
-    procedure GetMensShirtLbl(): Text[30]
-    begin
-        exit(MensShirtLbl);
-    end;
-
-    procedure GetMensKnitwearLbl(): Text[30]
-    begin
-        exit(MensKnitwearLbl);
-    end;
-
-    procedure GetMensUnderwearLbl(): Text[30]
-    begin
-        exit(MensUnderwearLbl);
-    end;
-
-    procedure GetMensSportswearLbl(): Text[30]
-    begin
-        exit(MensSportswearLbl);
-    end;
-
-    procedure GetMensJeansLbl(): Text[30]
-    begin
-        exit(MensJeansLbl);
-    end;
-
-    procedure GetMensAccesoriesLbl(): Text[30]
-    begin
-        exit(MensAccesoriesLbl);
-    end;
-
-    procedure GetHardwareLbl(): Text[30]
-    begin
-        exit(HardwareLbl);
-    end;
-
-    procedure GetAssortmentsLbl(): Text[30]
-    begin
-        exit(AssortmentsLbl);
-    end;
-
-    procedure GetButtonsLbl(): Text[30]
-    begin
-        exit(ButtonsLbl);
-    end;
-
-    procedure GetLabelsLbl(): Text[30]
-    begin
-        exit(LabelsLbl);
-    end;
-
-    procedure GetHangtagsLbl(): Text[30]
-    begin
-        exit(HangtagsLbl);
-    end;
-
-    procedure GetBabyLbl(): Text[30]
-    begin
-        exit(BabyLbl);
-    end;
-
-    procedure GetYarnsLbl(): Text[30]
-    begin
-        exit(YarnsLbl);
-    end;
-
-    procedure GetElasticBandsLbl(): Text[30]
-    begin
-        exit(ElasticBandsLbl);
-    end;
-
-    procedure GetZipperLbl(): Text[30]
-    begin
-        exit(ZipperLbl);
-    end;
-
-    procedure GetOuterFabricLbl(): Text[30]
-    begin
-        exit(OuterFabricLbl);
-    end;
-
-    procedure GetTshirtClassicLbl(): Code[20]
-    begin
-        exit(TshirtClassicLbl);
-    end;
-
-    procedure GetTShirtDenserLbl(): Text[50]
-    begin
-        exit(TShirtDenserLbl);
-    end;
-
-    procedure GetBlousePeruLbl(): Text[50]
-    begin
-        exit(BlousePeruLbl);
-    end;
-
-    procedure GetBlousePeggyLbl(): Text[50]
-    begin
-        exit(BlousePeggyLbl);
-    end;
-
-    procedure GetCarolineLbl(): Text[50]
-    begin
-        exit(CarolineLbl);
-    end;
-
-    procedure GetCarolineStretchJeansLbl(): Text[50]
-    begin
-        exit(CarolineStretchJeansLbl);
-    end;
-
-    procedure GetPantBrendaLbl(): Text[50]
-    begin
-        exit(PantBrendaLbl);
-    end;
-
-    procedure GetPulloverZenaLbl(): Text[50]
-    begin
-        exit(PulloverZenaLbl);
-    end;
-
-    procedure GetPulloverTurinLbl(): Text[50]
-    begin
-        exit(PulloverTurinLbl);
-    end;
-
-    procedure GetTshirtBasicLbl(): Text[50]
-    begin
-        exit(TshirtBasicLbl);
-    end;
-
-    procedure GetTshirtShirtLbl(): Text[50]
-    begin
-        exit(TshirtShirtLbl);
-    end;
-
-    procedure GetVestKopenhagenLbl(): Text[50]
-    begin
-        exit(VestKopenhagenLbl);
-    end;
-
-    procedure GetTshirtLotLbl(): Text[50]
-    begin
-        exit(TshirtLotLbl);
-    end;
-
-    procedure GetDressWithoutSleevesLbl(): Text[50]
-    begin
-        exit(DressWithoutSleevesLbl);
-    end;
-
-    procedure GetSetPeggyLbl(): Text[50]
-    begin
-        exit(SetPeggyLbl);
-    end;
-
-    procedure GetCostumeEleganceLbl(): Text[50]
-    begin
-        exit(CostumeEleganceLbl);
-    end;
-
-    procedure GetWomensCoatLbl(): Text[30]
-    begin
-        exit(WomensCoatLbl);
-    end;
-
-    procedure GetOuterFabricD51963Lbl(): Text[50]
-    begin
-        exit(OuterFabricD51963Lbl);
-    end;
-
-    procedure GetPremiumYarn30Lbl(): Text[50]
-    begin
-        exit(PremiumYarn30Lbl);
-    end;
-
-    procedure GetPremiumYarn50Lbl(): Text[50]
-    begin
-        exit(PremiumYarn50Lbl);
-    end;
-
-    procedure GetPremiumYarn75Lbl(): Text[50]
-    begin
-        exit(PremiumYarn75Lbl);
-    end;
-
-    procedure GetZipperBandElasticLbl(): Text[50]
-    begin
-        exit(ZipperBandElasticLbl);
-    end;
-
-    procedure GetSizelabelDetailsLbl(): Text[50]
-    begin
-        exit(SizelabelDetailsLbl);
-    end;
-
-    procedure GetBodyLbl(): Text[50]
-    begin
-        exit(BodyLbl);
-    end;
-
-    procedure GetWalkieLbl(): Text[50]
-    begin
-        exit(WalkieLbl);
-    end;
-
-    procedure GetClothSarahLbl(): Text[50]
-    begin
-        exit(ClothSarahLbl);
-    end;
-
-    procedure GetWomensShoesEleganceLbl(): Text[30]
-    begin
-        exit(WomensShoesEleganceLbl);
-    end;
-
-    procedure GetShirtFinePatternLbl(): Text[100]
-    begin
-        exit(ShirtFinePatternLbl);
-    end;
-
-    procedure GetPumpsLbl(): Text[100]
-    begin
-        exit(PumpsLbl);
-    end;
-
-    procedure GetMensSuitSimonLbl(): Text[30]
-    begin
-        exit(MensSuitSimonLbl);
-    end;
-
-    procedure GetPulloverDidrickLbl(): Text[100]
-    begin
-        exit(PulloverDidrickLbl);
-    end;
-
-    procedure GetMensSuitFlintLbl(): Text[30]
-    begin
-        exit(MensSuitFlintLbl);
-    end;
-
-    procedure GetCardiganDwayneLbl(): Text[100]
-    begin
-        exit(CardiganDwayneLbl);
-    end;
-
-    procedure GetShirtElvioLbl(): Text[100]
-    begin
-        exit(ShirtElvioLbl);
-    end;
-
-    procedure GetShirtBlueCollarLbl(): Text[100]
-    begin
-        exit(ShirtBlueCollarLbl);
-    end;
-
-    procedure GetDressMerleLbl(): Text[100]
-    begin
-        exit(DressMerleLbl);
-    end;
-
-    procedure GetFootballShoeLbl(): Text[100]
-    begin
-        exit(FootballShoeLbl);
-    end;
-
-    procedure GetTreckingShoeLbl(): Text[100]
-    begin
-        exit(TreckingShoeLbl);
-    end;
-
-    procedure GetTwitchUnisexLbl(): Text[100]
-    begin
-        exit(TwitchUnisexLbl);
-    end;
-
-    procedure GetCowboybootLbl(): Text[100]
-    begin
-        exit(CowboybootLbl);
-    end;
-
-    procedure GetF1LeisureShoeLbl(): Text[100]
-    begin
-        exit(F1LeisureShoeLbl);
-    end;
-
-    procedure GetDungareesLbl(): Text[100]
-    begin
-        exit(DungareesLbl);
-    end;
-
-    procedure GetCargoBermudaLbl(): Text[100]
-    begin
-        exit(CargoBermudaLbl);
-    end;
-
-    procedure GetFivePocketBermudaLbl(): Text[100]
-    begin
-        exit(FivePocketBermudaLbl);
-    end;
-
-    procedure GetWorkJacketLbl(): Text[100]
-    begin
-        exit(WorkJacketLbl);
-    end;
-
-    procedure GetVentaJacketLbl(): Text[100]
-    begin
-        exit(VentaJacketLbl);
-    end;
-
-    procedure GetBlousonLbl(): Text[100]
-    begin
-        exit(BlousonLbl);
-    end;
-
-    procedure GetWildbockJankerLbl(): Text[100]
-    begin
-        exit(WildbockJankerLbl);
-    end;
-
-    procedure GetSaccoJankerLbl(): Text[100]
-    begin
-        exit(SaccoJankerLbl);
-    end;
-
-    procedure GetElegantStripedSuitLbl(): Text[100]
-    begin
-        exit(ElegantStripedSuitLbl);
-    end;
-
-    procedure GetClassicSuitLbl(): Text[100]
-    begin
-        exit(ClassicSuitLbl);
-    end;
-
-    procedure GetCoatTheoLbl(): Text[100]
-    begin
-        exit(CoatTheoLbl);
-    end;
-
-    procedure GetCoatKurtLbl(): Text[100]
-    begin
-        exit(CoatKurtLbl);
-    end;
-
-    procedure GetHandShoeParisLbl(): Text[100]
-    begin
-        exit(HandShoeParisLbl);
-    end;
-
-    procedure GetFashionBookLbl(): Text[100]
-    begin
-        exit(FashionBookLbl);
-    end;
-
-    procedure GetTshirtJiveLbl(): Text[100]
-    begin
-        exit(TshirtJiveLbl);
-    end;
-
-    procedure GetAllTerrainMerinoIndex4Lbl(): Text[100]
-    begin
-        exit(AllTerrainMerinoIndex4Lbl);
-    end;
-
-    procedure GetCertifiedFleeceLbl(): Text[100]
-    begin
-        exit(CertifiedFleeceLbl);
-    end;
-
-    procedure GetNitroTeamLbl(): Text[100]
-    begin
-        exit(NitroTeamLbl);
-    end;
-
-    procedure GetCupBraLbl(): Text[100]
-    begin
-        exit(CupBraLbl);
-    end;
-
-    procedure GetFreshUpLbl(): Text[100]
-    begin
-        exit(FreshUpLbl);
-    end;
-
-    procedure GetSatinLook20Lbl(): Text[100]
-    begin
-        exit(SatinLook20Lbl);
-    end;
-
-    procedure GetFlyandCare40Lbl(): Text[100]
-    begin
-        exit(FlyandCare40Lbl);
-    end;
-
-    procedure GetCountryClubLbl(): Text[100]
-    begin
-        exit(CountryClubLbl);
-    end;
-
-    procedure GetFinestCottonMerinoWoolLbl(): Text[100]
-    begin
-        exit(FinestCottonMerinoWoolLbl);
-    end;
-
-    procedure GetRunnersJacketMenLbl(): Text[100]
-    begin
-        exit(RunnersJacketMenLbl);
-    end;
-
-    procedure GetOuterFabric67130Lbl(): Text[100]
-    begin
-        exit(OuterFabric67130Lbl);
-    end;
-
-    procedure GetNetLiningForBagsLbl(): Text[100]
-    begin
-        exit(NetLiningForBagsLbl);
-    end;
-
-    procedure GetZipperCenterConicGripLbl(): Text[100]
-    begin
-        exit(ZipperCenterConicGripLbl);
-    end;
-
-    procedure GetEPTestLbl(): Text[100]
-    begin
-        exit(EPTestLbl);
-    end;
-
-    procedure GetAufstickerLbl(): Text[100]
-    begin
-        exit(AufstickerLbl);
     end;
 
     procedure GetTegernseerHeTrachtenJacketLbl(): Text[50]
@@ -3536,79 +3152,104 @@ codeunit 5399152 "Inventory Item Labels"
         exit(TestDurchschnittLbl);
     end;
 
+    procedure GetTestItemAaLbl(): Text[100]
+    begin
+        exit(TestItemAaLbl);
+    end;
+
+    procedure GetTopLongTopLbl(): Text[100]
+    begin
+        exit(TopLongTopLbl);
+    end;
+
+    procedure GetTreckingShoeLbl(): Text[100]
+    begin
+        exit(TreckingShoeLbl);
+    end;
+
+    procedure GetTshirtBasicLbl(): Text[50]
+    begin
+        exit(TshirtBasicLbl);
+    end;
+
+    procedure GetTshirtClassicLbl(): Code[20]
+    begin
+        exit(TshirtClassicLbl);
+    end;
+
+    procedure GetTShirtDenserLbl(): Text[50]
+    begin
+        exit(TShirtDenserLbl);
+    end;
+
+    procedure GetTshirtJiveLbl(): Text[100]
+    begin
+        exit(TshirtJiveLbl);
+    end;
+
+    procedure GetTshirtLotLbl(): Text[50]
+    begin
+        exit(TshirtLotLbl);
+    end;
+
     procedure GetTShirtWithPrintLbl(): Text[50]
     begin
         exit(TShirtWithPrintLbl);
     end;
 
-    procedure GetClothTestLbl(): Text[100]
+    procedure GetTwitchUnisexLbl(): Text[100]
     begin
-        exit(ClothTestLbl);
+        exit(TwitchUnisexLbl);
     end;
 
-    procedure GetPulloverWinterLbl(): Text[100]
+    procedure GetVentaJacketLbl(): Text[100]
     begin
-        exit(PulloverWinterLbl);
+        exit(VentaJacketLbl);
     end;
 
-    procedure GetPulloverSnowLbl(): Text[100]
+    procedure GetVestKopenhagenLbl(): Text[50]
     begin
-        exit(PulloverSnowLbl);
+        exit(VestKopenhagenLbl);
     end;
 
-    procedure GetLeeArizonaLbl(): Text[100]
+    procedure GetVestLbl(): Text[100]
     begin
-        exit(LeeArizonaLbl);
+        exit(VestLbl);
     end;
 
-    procedure GetLeeBrooklynLbl(): Text[100]
+    procedure GetWalkieLbl(): Text[50]
     begin
-        exit(LeeBrooklynLbl);
+        exit(WalkieLbl);
     end;
 
-    procedure GetLeeDenverLbl(): Text[100]
+    procedure GetWildbockJankerLbl(): Text[100]
     begin
-        exit(LeeDenverLbl);
+        exit(WildbockJankerLbl);
     end;
 
-    procedure GetLeeNevadaLbl(): Text[100]
+    procedure GetWomensAccesoriesLbl(): Text[30]
     begin
-        exit(LeeNevadaLbl);
+        exit(WomensAccesoriesLbl);
     end;
 
-    procedure GetLeePhoenixLbl(): Text[100]
+    procedure GetWomensBlousesKnitwearLbl(): Text[30]
     begin
-        exit(LeePhoenixLbl);
+        exit(WomensBlousesKnitwearLbl);
     end;
 
-    procedure GetLongtopLbl(): Text[100]
+    procedure GetWomensClothingSize10Lbl(): Text[30]
     begin
-        exit(LongtopLbl);
+        exit(WomensClothingSize10Lbl);
     end;
 
-    procedure GetTopLbl(): Text[100]
+    procedure GetWomensClothingSize12Lbl(): Text[30]
     begin
-        exit(TopLbl);
+        exit(WomensClothingSize12Lbl);
     end;
 
-    procedure GetIndoorBlazerLbl(): Text[50]
+    procedure GetWomensClothingSize13Lbl(): Text[30]
     begin
-        exit(IndoorBlazerLbl);
-    end;
-
-    procedure GetSlimFitJeansOrlandoLbl(): Text[50]
-    begin
-        exit(SlimFitJeansOrlandoLbl);
-    end;
-
-    procedure GetStableSilverRingLbl(): Text[50]
-    begin
-        exit(StableSilverRingLbl);
-    end;
-
-    procedure GetPhoneTok(): Text[30]
-    begin
-        exit(PhoneTok);
+        exit(WomensClothingSize13Lbl);
     end;
 
     procedure GetWomensClothingSize5Lbl(): Text[30]
@@ -3636,19 +3277,82 @@ codeunit 5399152 "Inventory Item Labels"
         exit(WomensClothingSize9Lbl);
     end;
 
-    procedure GetWomensClothingSize10Lbl(): Text[30]
+    procedure GetWomensJeansLbl(): Text[30]
     begin
-        exit(WomensClothingSize10Lbl);
+        exit(WomensJeansLbl);
     end;
 
-    procedure GetWomensClothingSize12Lbl(): Text[30]
+    procedure GetWomensKneeSocksLbl(): Text[30]
     begin
-        exit(WomensClothingSize12Lbl);
+        exit(WomensKneeSocksLbl);
     end;
 
-    procedure GetWomensClothingSize13Lbl(): Text[30]
+    procedure GetWomensOuterWearLbl(): Text[30]
     begin
-        exit(WomensClothingSize13Lbl);
+        exit(WomensOuterWearLbl);
     end;
+
+    procedure GetWomensShoeLbl(): Text[30]
+    begin
+        exit(WomensShoeLbl);
+    end;
+
+    procedure GetWomensShoesEleganceLbl(): Text[30]
+    begin
+        exit(WomensShoesEleganceLbl);
+    end;
+
+    procedure GetWomensShoesLbl(): Text[30]
+    begin
+        exit(WomensShoesLbl);
+    end;
+
+    procedure GetWomensSocksLbl(): Text[30]
+    begin
+        exit(WomensSocksLbl);
+    end;
+
+    procedure GetWomensSportwearLbl(): Text[30]
+    begin
+        exit(WomensSportwearLbl);
+    end;
+
+    procedure GetWomensTightsLbl(): Text[30]
+    begin
+        exit(WomensTightsLbl);
+    end;
+
+    procedure GetWomensUnderwearLbl(): Text[30]
+    begin
+        exit(WomensUnderwearLbl);
+    end;
+
+    procedure GetWorkJacketLbl(): Text[100]
+    begin
+        exit(WorkJacketLbl);
+    end;
+
+    procedure GetYarnsLbl(): Text[30]
+    begin
+        exit(YarnsLbl);
+    end;
+
+    procedure GetZipperBandElasticLbl(): Text[50]
+    begin
+        exit(ZipperBandElasticLbl);
+    end;
+
+    procedure GetZipperCenterConicGripLbl(): Text[100]
+    begin
+        exit(ZipperCenterConicGripLbl);
+    end;
+
+    procedure GetZipperLbl(): Text[30]
+    begin
+        exit(ZipperLbl);
+    end;
+
 }
+
+
 

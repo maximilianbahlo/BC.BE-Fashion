@@ -48,6 +48,9 @@ codeunit 5399166 "Create Purchase Orders"
         CreatePO_Vienna_FashionEmpire();
         CreatePO_Munich_FashionistaCouture();
         CreatePO_Munich_GlamourTextile();
+
+        // 1 Purchase Order for Central Warehouse Bin Managed (Location 03)
+        CreatePO_CentralWH03_EleganceAGSpA();
     end;
 
     local procedure CreatePO_FashionEuropeIntl_Reorder()
@@ -388,6 +391,31 @@ codeunit 5399166 "Create Purchase Orders"
             CopyStr(VariantModule.CreateItemMensSuitFlintZephyrVariant1().Code, 1, 10), 12);
         CreatePurchaseLine(PurchaseHeader, FashionItem.CreateItemMensSuitFlintZephyr(),
             CopyStr(VariantModule.CreateItemMensSuitFlintZephyrVariant2().Code, 1, 10), 12);
+    end;
+
+    // --- Central Warehouse Bin Managed (Location 03) ---
+
+    local procedure CreatePO_CentralWH03_EleganceAGSpA()
+    var
+        PurchaseHeader: Record "Purchase Header";
+        VendorNo: Code[20];
+    begin
+        VendorNo := VendorModule.CreateVendorEleganceAGSpA();
+        if ExistsPurchOrderForScenario(VendorNo, FashionItem.CreateItemPulloverDrapes()) then
+            exit;
+
+        PurchaseHeader := CreatePurchaseOrderHeader(VendorNo, OrderTypeModule.CreateReorder(), SeasonModule.CreateSeasonSpringSummerInYear2026(),
+            PurchaserModule.CreateSalespersonPurchaserMaximilianBahlo(),
+            Labels.GetVendInvNo017Tok(), Labels.GetVendShipNo017Tok(),
+            PurchaseHeader."BET FN Purchase Type"::"Consigned Goods", '<+20D>',
+            LocationModule.CreateLocationCentralWarehouseBinManaged());
+
+        CreatePurchaseLine(PurchaseHeader, FashionItem.CreateItemPulloverDrapes(),
+            CopyStr(VariantModule.CreateItemPulloverDrapesVariant1().Code, 1, 10), 30);
+        CreatePurchaseLine(PurchaseHeader, FashionItem.CreateItemPulloverDrapes(),
+            CopyStr(VariantModule.CreateItemPulloverDrapesVariant2().Code, 1, 10), 25);
+        CreatePurchaseLine(PurchaseHeader, FashionItem.CreateItemVestRadiant(),
+            CopyStr(VariantModule.CreateItemVestRadiantVariant1().Code, 1, 10), 20);
     end;
 
     // TODO: Replace Option with Enum once "Purchase Header"."BET FN Purchase Type" is migrated to Enum in the main app (LC0088)

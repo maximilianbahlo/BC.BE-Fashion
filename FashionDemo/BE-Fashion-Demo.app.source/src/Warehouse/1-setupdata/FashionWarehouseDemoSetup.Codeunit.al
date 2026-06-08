@@ -1,6 +1,5 @@
 namespace BeTerna.Fashion.Demo.Warehouse;
 
-using BeTerna.Fashion;
 using Microsoft.Warehouse.Setup;
 
 codeunit 5240957 "Fashion Warehouse Demo Setup"

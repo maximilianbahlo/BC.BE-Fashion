@@ -56,6 +56,7 @@ codeunit 5399163 "PurchOrder WhseRcpt Labels"
         VendShipNo014Tok: Label '211219-LG14', Locked = true, MaxLength = 35;
         VendShipNo015Tok: Label '220110-SS15', Locked = true, MaxLength = 35;
         VendShipNo016Tok: Label '220125-MB16', Locked = true, MaxLength = 35;
+        VendShipNo017Tok: Label '220210-JR17', Locked = true, MaxLength = 35;
 
         // Bill of Lading Numbers
         BolNo001Tok: Label 'BOL-SH-2027-001', Locked = true, MaxLength = 20;
@@ -331,6 +332,11 @@ codeunit 5399163 "PurchOrder WhseRcpt Labels"
     procedure GetVendShipNo016Tok(): Code[35]
     begin
         exit(VendShipNo016Tok);
+    end;
+
+    procedure GetVendShipNo017Tok(): Code[35]
+    begin
+        exit(VendShipNo017Tok);
     end;
 
     // Bill of Lading Numbers

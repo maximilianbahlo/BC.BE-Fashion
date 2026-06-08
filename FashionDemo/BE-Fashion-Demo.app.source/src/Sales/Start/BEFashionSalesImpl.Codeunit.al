@@ -61,14 +61,16 @@ codeunit 5240955 "BE-Fashion Sales Impl" implements "Contoso Demo Data Module"
     procedure CreateTransactionalData()
     var
         CreateSalesOrdShip: Codeunit "Create Sales Ord & Ship";
+        CreateWarehouseShipments: Codeunit "Create Warehouse Shipments";
         CreatePickPropOrders: Codeunit "Create Pick Prop Sales Orders";
         CreatePurchaseOrders: Codeunit "Create Purchase Orders";
         CreateWhseReceipts: Codeunit "Create Whse Receipts";
     begin
-        CreateSalesOrdShip.Run();
         CreatePickPropOrders.Run();
         CreatePurchaseOrders.Run();
         CreateWhseReceipts.Run();
+        CreateSalesOrdShip.Run();
+        CreateWarehouseShipments.Run();
     end;
 
     procedure CreateHistoricalData()

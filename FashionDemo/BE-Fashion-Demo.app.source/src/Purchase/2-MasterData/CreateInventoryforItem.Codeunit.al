@@ -243,6 +243,8 @@ codeunit 5594426 "Create Inventory for Item"
     end;
 
     local procedure PostItemJournalLine(var ItemJournalLine: Record "Item Journal Line"; ItemNo: Code[20]; VariantCode: Code[10]; Location: Record Location)
+    var
+        PostingBinCode: Code[20];
     begin
         ItemJournalLine.Init();
         ItemJournalLine.Validate("Journal Template Name", LabelMgmt.GetItemJournalTemplateTok());
@@ -256,12 +258,50 @@ codeunit 5594426 "Create Inventory for Item"
         ItemJournalLine.Validate("Variant Code", VariantCode);
         ItemJournalLine.Validate("Gen. Bus. Posting Group", LabelMgmt.GetFNDemoGenPostingGroupTok());
         ItemJournalLine.Validate("Location Code", Location.Code);
-        if Location."Bin Mandatory" then
-            ItemJournalLine.Validate("Bin Code", Location."Adjustment Bin Code");
+        if Location."Bin Mandatory" then begin
+            PostingBinCode := GetInventoryPostingBinCode(Location);
+            ItemJournalLine.Validate("Bin Code", PostingBinCode);
+        end;
         ItemJournalLine.Validate(Quantity, GetQuantityFromItemVariant());
         ItemJournalLine.Validate("Unit Cost", ItemGlobal."Unit Cost");
         ItemJournalLine.Insert(true);
         ItemJnlPostLine.Run(ItemJournalLine);
+    end;
+
+    local procedure GetInventoryPostingBinCode(Location: Record Location): Code[20]
+    var
+        Bin: Record Bin;
+        PostingBinCode: Code[20];
+    begin
+        if not Location."Bin Mandatory" then
+            exit('');
+
+        PostingBinCode := GetPreferredOperationalBinCode(Location);
+        if PostingBinCode <> '' then
+            exit(PostingBinCode);
+
+        Bin.SetRange("Location Code", Location.Code);
+        Bin.SetLoadFields(Code);
+        if Bin.FindSet() then
+            repeat
+                if Bin.Code <> Location."Adjustment Bin Code" then
+                    exit(Bin.Code);
+            until Bin.Next() = 0;
+
+        // Keep previous behavior only as last fallback.
+        exit(Location."Adjustment Bin Code");
+    end;
+
+    local procedure GetPreferredOperationalBinCode(Location: Record Location): Code[20]
+    begin
+        if (Location."Receipt Bin Code" <> '') and (Location."Receipt Bin Code" <> Location."Adjustment Bin Code") then
+            exit(Location."Receipt Bin Code");
+        if (Location."Shipment Bin Code" <> '') and (Location."Shipment Bin Code" <> Location."Adjustment Bin Code") then
+            exit(Location."Shipment Bin Code");
+        if (Location."Cross-Dock Bin Code" <> '') and (Location."Cross-Dock Bin Code" <> Location."Adjustment Bin Code") then
+            exit(Location."Cross-Dock Bin Code");
+
+        exit('');
     end;
 
     local procedure ExistsPostedDemoInventory(ItemNo: Code[20]; VariantCode: Code[10]; LocationCode: Code[10]): Boolean

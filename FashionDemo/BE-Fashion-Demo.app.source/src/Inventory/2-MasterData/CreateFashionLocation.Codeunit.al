@@ -7,7 +7,6 @@ using BeTerna.Fashion.Demo.Tool;
 using Microsoft.Inventory.Location;
 using Microsoft.Inventory.Transfer;
 using Microsoft.Warehouse.Activity;
-using Microsoft.Warehouse.Setup;
 using Microsoft.Warehouse.Structure;
 
 codeunit 5594425 "Create Fashion Location"
@@ -17,6 +16,8 @@ codeunit 5594425 "Create Fashion Location"
         tabledata "BET FN Fashion Setup" = RM,
         tabledata "BET FN Location Assigned" = RI,
         tabledata "BET FN Location Group" = RI,
+        tabledata "BET FN Zone Assigned" = RI,
+        tabledata "BET FN Zone Group" = RI,
         tabledata Bin = rim,
         tabledata "Bin Type" = ri,
         tabledata Location = rim,
@@ -39,6 +40,8 @@ codeunit 5594425 "Create Fashion Location"
         LocationGlobal: Record Location;
         BETFNLocationGroupGlobal: Record "BET FN Location Group";
         BETFNLocationAssignedGlobal: Record "BET FN Location Assigned";
+        BETFNZoneGroupGlobal: Record "BET FN Zone Group";
+        BETFNZoneAssignedGlobal: Record "BET FN Zone Assigned";
 
         // Codeunit variables
         LabelMgmt: Codeunit "Inventory General Label Mgmt";
@@ -54,12 +57,16 @@ codeunit 5594425 "Create Fashion Location"
         TransLocationString: Code[10];
         i: Integer;
         ExistingBinCount: Integer;
+        BuildWarehouseStructuresGlobal: Boolean;
+        LocationNotFoundErr: Label 'Location %1 does not exist.', Comment = '%1 = Location Code';
+        AllocationZoneDescriptionLbl: Label 'Allocation %1', Comment = '%1 = Location Code';
 
 
     trigger OnRun()
     var
         DemoToolHelper: Codeunit "Demo Tool Helper";
     begin
+        BuildWarehouseStructuresGlobal := true;
         UpdateFashionLocationSetup();
         //CreateLocations
         CreateLocationCentralWarehouseWholesale();
@@ -85,8 +92,10 @@ codeunit 5594425 "Create Fashion Location"
         //Transfer Routes
         Codeunit.Run(Codeunit::"Create Transfer Route");
 
-        if DemoToolHelper.IsDataCreationTypeMinimal() then
+        if DemoToolHelper.IsDataCreationTypeMinimal() then begin
+            BuildWarehouseStructuresGlobal := false;
             exit;
+        end;
 
         //Locations Extended
         CreateLocationCentralWarehouseRetail();
@@ -111,6 +120,8 @@ codeunit 5594425 "Create Fashion Location"
         AssignLocationCentralWarehouseWholesaletoLocationGroupVEK();
         AssignLocationFloatingGoodsCentralWarehousetoLocationGroupVEK();
         AssignLocationCentralWarehouseWholesaletoLocationGroupVVK();
+
+        BuildWarehouseStructuresGlobal := false;
     end;
 
     procedure UpdateFashionLocationSetup(): Boolean
@@ -122,15 +133,23 @@ codeunit 5594425 "Create Fashion Location"
     begin
         UpdateFashionLocationSetup();
         if not LocationGlobal.Get(LabelMgmt.GetLoc01Tok()) then begin
-            CreateLocation(LocationGlobal, LabelMgmt.GetLoc01Tok(), LabelMgmt.GetCentralWarehouseWholesaleLbl(), false, false, false, false, false); //WE/WA
+            CreateLocation(LocationGlobal, LabelMgmt.GetLoc01Tok(), LabelMgmt.GetCentralWarehouseWholesaleLbl(), false, false, false, false, true); //WE/WA
             CreateLocationInfo(LocationGlobal, AddressLabels.GetBornaerStrTok(), AddressLabels.GetPostCode04288Tok(), AddressLabels.GetLeipzigLbl(), CountryRegionModule.CreateGermany(), ContactLabels.GetContactBevadDavonTok(), ItemModule.GetPhoneTok(), LabelMgmt.GetEmailLbl());
             CreateLocationFashionInfo(LocationGlobal, LocationGlobal."BET FN Type"::"Whole Sale", true, true, false, false, PricingLabels.GetRetailLbl());
             LocationGlobal."BET FN Description" := LabelMgmt.GetDescCentralWHWholesaleLbl();
             LocationGlobal.Modify(false);
-            CreateFullWMSLocation(LocationGlobal, 2);
             BETFNFashionSetupGlobal.Validate("Central Warehouse Whole Sale", LocationGlobal.Code);
             BETFNFashionSetupGlobal.Modify(false);
-        end;
+        end else
+            if not LocationGlobal."Require Shipment" then begin
+                LocationGlobal.Validate("Require Shipment", true);
+                LocationGlobal.Modify(false);
+            end;
+
+        if not LocationGlobal.Get(LabelMgmt.GetLoc01Tok()) then
+            Error(LocationNotFoundErr, LabelMgmt.GetLoc01Tok());
+        if BuildWarehouseStructuresGlobal then
+            CreateFullWMSLocation(LocationGlobal, 2);
         exit(LocationGlobal.Code);
     end;
 
@@ -161,19 +180,28 @@ codeunit 5594425 "Create Fashion Location"
             BETFNFashionSetupGlobal.Validate("Central Warehouse Retail", LocationGlobal.Code);
             BETFNFashionSetupGlobal.Modify(false);
         end;
+
+        if not LocationGlobal.Get(LabelMgmt.GetLoc02Tok()) then
+            Error(LocationNotFoundErr, LabelMgmt.GetLoc02Tok());
+        if BuildWarehouseStructuresGlobal then
+            CreateFullWMSLocation(LocationGlobal, 2);
         exit(LocationGlobal.Code);
     end;
 
     procedure CreateLocationCentralWarehouseBinManaged(): Code[10]
     begin
         UpdateFashionLocationSetup();
-        if not LocationGlobal.Get(LabelMgmt.GetLoc03Tok()) then begin
+        if not LocationGlobal.Get(LabelMgmt.GetLoc03Tok()) then
             CreateLocation(LocationGlobal, LabelMgmt.GetLoc03Tok(), LabelMgmt.GetCentralWarehouseBinManagedLbl(), true, false, false, true, true);
-            CreateLocationInfo(LocationGlobal, AddressLabels.GetBornaerStrTok(), AddressLabels.GetPostCode04288Tok(), AddressLabels.GetLeipzigLbl(), CountryRegionModule.CreateGermany(), ContactLabels.GetContactBevadTok(), ItemModule.GetPhoneTok(), LabelMgmt.GetEmailLbl());
-            CreateLocationFashionInfo(LocationGlobal, LocationGlobal."BET FN Type"::"Whole Sale", true, true, false, false, '');
-            LocationGlobal."BET FN Description" := LabelMgmt.GetDescCentralWHBinManagedLbl();
-            LocationGlobal.Modify(false);
-        end;
+        if not LocationGlobal.Get(LabelMgmt.GetLoc03Tok()) then
+            Error(LocationNotFoundErr, LabelMgmt.GetLoc03Tok());
+        CreateLocationInfo(LocationGlobal, AddressLabels.GetBornaerStrTok(), AddressLabels.GetPostCode04288Tok(), AddressLabels.GetLeipzigLbl(), CountryRegionModule.CreateGermany(), ContactLabels.GetContactBevadTok(), ItemModule.GetPhoneTok(), LabelMgmt.GetEmailLbl());
+        CreateLocationFashionInfo(LocationGlobal, LocationGlobal."BET FN Type"::"Whole Sale", true, true, false, false, '');
+        LocationGlobal."BET FN Description" := LabelMgmt.GetDescCentralWHBinManagedLbl();
+        if not LocationGlobal."Directed Put-away and Pick" then
+            LocationGlobal.Validate("Directed Put-away and Pick", true);
+        CreateLocationCentralWarehouseBinManagedFixedWMSLayout(LocationGlobal);
+        LocationGlobal.Modify(false);
         exit(LocationGlobal.Code);
     end;
 
@@ -580,7 +608,7 @@ codeunit 5594425 "Create Fashion Location"
 
     local procedure CreateZone(var Zone: Record Zone; ZoneCode: Code[10]; LocationCode: Code[10]; BinTypeCode: Code[10]; WhseClassCode: Code[10]; SpecialEquip: Code[10]; ZoneRank: Integer; IsCrossDockZone: Boolean)
     begin
-        if Zone.Get(ZoneCode, LocationCode) then
+        if Zone.Get(LocationCode, ZoneCode) then
             exit;
         Clear(Zone);
         Zone.Init();
@@ -601,9 +629,22 @@ codeunit 5594425 "Create Fashion Location"
     end;
 
     local procedure SelectBinType(Receive: Boolean; Ship: Boolean; PutAway: Boolean; Pick: Boolean; BinTypeCode: Code[10]): Code[10]
+    var
+        ExistingBinType: Record "Bin Type";
     begin
         Clear(BinTypeGlobal);
         BinTypeGlobal.Init();
+
+        if BinTypeGlobal.Get(BinTypeCode) then
+            exit(BinTypeGlobal.Code);
+
+        ExistingBinType.SetRange(Receive, Receive);
+        ExistingBinType.SetRange(Ship, Ship);
+        ExistingBinType.SetRange("Put Away", PutAway);
+        ExistingBinType.SetRange(Pick, Pick);
+        ExistingBinType.SetLoadFields(Code);
+        if ExistingBinType.FindFirst() then
+            exit(ExistingBinType.Code);
 
         BinTypeGlobal.SetRange(Receive, Receive);
         BinTypeGlobal.SetRange(Ship, Ship);
@@ -617,9 +658,21 @@ codeunit 5594425 "Create Fashion Location"
     end;
 
     local procedure CreateBinType(var BinType: Record "Bin Type"; BinTypeCode: Code[10]; Receive: Boolean; Ship: Boolean; PutAway: Boolean; Pick: Boolean)
+    var
+        ExistingBinType: Record "Bin Type";
     begin
         if BinType.Get(BinTypeCode) then
             exit;
+
+        ExistingBinType.SetRange(Receive, Receive);
+        ExistingBinType.SetRange(Ship, Ship);
+        ExistingBinType.SetRange("Put Away", PutAway);
+        ExistingBinType.SetRange(Pick, Pick);
+        if ExistingBinType.FindFirst() then begin
+            BinType := ExistingBinType;
+            exit;
+        end;
+
         Clear(BinType);
         BinType.Init();
 
@@ -717,12 +770,20 @@ codeunit 5594425 "Create Fashion Location"
 
     local procedure CreateFullWMSLocation(var Location: Record Location; BinsPerZone: Integer)
     begin
-        if Location.Get(Location.Code) then
+        if not Location.Get(Location.Code) then
             exit;
+
+        if Location.Code = LabelMgmt.GetLoc03Tok() then begin
+            CreateLocationCentralWarehouseBinManagedFixedWMSLayout(Location);
+            exit;
+        end;
+
         ZoneGlobal.Init();
         Location."Bin Mandatory" := true;
-        Location.Validate("Directed Put-away and Pick", true);
-        Location.Validate("Use Cross-Docking", true);
+        if not Location."Directed Put-away and Pick" then
+            Location.Validate("Directed Put-away and Pick", true);
+        if not Location."Use Cross-Docking" then
+            Location.Validate("Use Cross-Docking", true);
         Location.Modify(true);
 
         // Create Zones and bins
@@ -795,6 +856,118 @@ codeunit 5594425 "Create Fashion Location"
         Location."Allow Breakbulk" := true;
 
         Location.Modify(true);
+    end;
+
+    local procedure CreateLocationCentralWarehouseBinManagedFixedWMSLayout(var Location: Record Location)
+    begin
+        Location."Bin Mandatory" := true;
+        if not Location."Directed Put-away and Pick" then
+            Location.Validate("Directed Put-away and Pick", true);
+        if Location."Use Cross-Docking" then
+            Location.Validate("Use Cross-Docking", false);
+        Location.Modify(true);
+
+        CreateZone(ZoneGlobal, LabelMgmt.GetLoc03AdjustmentZoneTok(), Location.Code, SelectBinType(false, false, false, false, LabelMgmt.GetQKTok()), '', '', 0, false);
+        CreateOrUpdateBin(Location.Code, LabelMgmt.GetAdjustmentLbl(), LabelMgmt.GetLoc03AdjustmentZoneTok(), SelectBinType(false, false, false, false, LabelMgmt.GetQKTok()), 0, false);
+        Location.Validate("Adjustment Bin Code", LabelMgmt.GetAdjustmentLbl());
+
+        CreateZone(ZoneGlobal, LabelMgmt.GetLoc03PutPickZoneTok(), Location.Code, SelectBinType(false, false, true, true, LabelMgmt.GetEinlagkommLbl()), '', '', 100, false);
+        CreateLocationCentralWarehouseBinManagedPickBins(Location.Code, LabelMgmt.GetLoc03PutPickZoneTok(), SelectBinType(false, false, true, true, LabelMgmt.GetEinlagkommLbl()));
+        Location.Validate("BET FN Allocation Zone Group", EnsureAllocationZoneGroupForLocation(Location.Code, LabelMgmt.GetLoc03PutPickZoneTok()));
+
+        CreateZone(ZoneGlobal, LabelMgmt.GetLoc03ReceiptBinTok(), Location.Code, SelectBinType(true, false, false, false, LabelMgmt.GetEingTok()), '', '', 10, false);
+        CreateOrUpdateBin(Location.Code, LabelMgmt.GetLoc03ReceiptBinTok(), LabelMgmt.GetLoc03ReceiptBinTok(), SelectBinType(true, false, false, false, LabelMgmt.GetEingTok()), 10, false);
+        Location.Validate("Receipt Bin Code", LabelMgmt.GetLoc03ReceiptBinTok());
+
+        CreateZone(ZoneGlobal, LabelMgmt.GetLoc03ShipmentBinTok(), Location.Code, SelectBinType(false, true, false, false, LabelMgmt.GetAusgTok()), '', '', 200, false);
+        CreateOrUpdateBin(Location.Code, LabelMgmt.GetLoc03ShipmentBinTok(), LabelMgmt.GetLoc03ShipmentBinTok(), SelectBinType(false, true, false, false, LabelMgmt.GetAusgTok()), 200, false);
+        Location.Validate("Shipment Bin Code", LabelMgmt.GetLoc03ShipmentBinTok());
+
+        CreatePutAwayTemplateHeaderWithCode(PutAwayTemplateHeaderGlobal, LabelMgmt.GetLoc03PutAwayTemplateTok());
+        CreatePutAwayTemplateLine(PutAwayTemplateHeaderGlobal, PutAwayTemplateLineGlobal, true, false, true, true, true, false);
+        CreatePutAwayTemplateLine(PutAwayTemplateHeaderGlobal, PutAwayTemplateLineGlobal, true, false, true, true, false, false);
+        CreatePutAwayTemplateLine(PutAwayTemplateHeaderGlobal, PutAwayTemplateLineGlobal, false, true, true, true, false, false);
+        CreatePutAwayTemplateLine(PutAwayTemplateHeaderGlobal, PutAwayTemplateLineGlobal, false, true, true, false, false, false);
+        CreatePutAwayTemplateLine(PutAwayTemplateHeaderGlobal, PutAwayTemplateLineGlobal, false, true, false, false, false, true);
+        CreatePutAwayTemplateLine(PutAwayTemplateHeaderGlobal, PutAwayTemplateLineGlobal, false, true, false, false, false, false);
+        Location."Put-away Template Code" := PutAwayTemplateHeaderGlobal.Code;
+
+        Location."Allow Breakbulk" := true;
+        Location.Modify(true);
+    end;
+
+    local procedure EnsureAllocationZoneGroupForLocation(LocationCode: Code[10]; ZoneCode: Code[10]): Code[10]
+    var
+        ZoneGroupCode: Code[10];
+    begin
+        ZoneGroupCode := CopyStr(LocationCode + 'PICK', 1, 10);
+
+        if not BETFNZoneGroupGlobal.Get(ZoneGroupCode) then begin
+            BETFNZoneGroupGlobal.Init();
+            BETFNZoneGroupGlobal.Validate(Code, ZoneGroupCode);
+            BETFNZoneGroupGlobal.Validate(Description, StrSubstNo(AllocationZoneDescriptionLbl, LocationCode));
+            BETFNZoneGroupGlobal.Insert(true);
+        end;
+
+        if BETFNZoneAssignedGlobal.Get(ZoneGroupCode, LocationCode, ZoneCode) then
+            exit(ZoneGroupCode);
+
+        BETFNZoneAssignedGlobal.Init();
+        BETFNZoneAssignedGlobal.Validate("Zone Group", ZoneGroupCode);
+        BETFNZoneAssignedGlobal.Validate("Location Code", LocationCode);
+        BETFNZoneAssignedGlobal.Validate("Zone Code", ZoneCode);
+        BETFNZoneAssignedGlobal.Insert(true);
+
+        exit(ZoneGroupCode);
+    end;
+
+    local procedure CreateLocationCentralWarehouseBinManagedPickBins(LocationCode: Code[10]; ZoneCode: Code[10]; BinTypeCode: Code[10])
+    var
+        BinCode: Code[20];
+    begin
+        for i := 1 to 5 do begin
+            BinCode := GetLocationCentralWarehouseBinManagedPickBinCode(i);
+            CreateOrUpdateBin(LocationCode, BinCode, ZoneCode, BinTypeCode, (6 - i) * 10, false);
+        end;
+    end;
+
+    local procedure GetLocationCentralWarehouseBinManagedPickBinCode(BinNo: Integer): Code[20]
+    begin
+        if BinNo < 10 then
+            exit('0' + Format(BinNo));
+
+        exit(Format(BinNo));
+    end;
+
+    local procedure CreateOrUpdateBin(LocationCode: Code[10]; BinCode: Code[20]; ZoneCode: Code[10]; BinTypeCode: Code[10]; BinRanking: Integer; IsCrossDock: Boolean)
+    begin
+        if not BinGlobal.Get(LocationCode, BinCode) then begin
+            BinGlobal.Init();
+            BinGlobal."Location Code" := LocationCode;
+            BinGlobal.Code := BinCode;
+            BinGlobal.Validate("Zone Code", ZoneCode);
+            BinGlobal.Validate("Bin Type Code", BinTypeCode);
+            BinGlobal.Insert(true);
+        end else begin
+            BinGlobal.Validate("Zone Code", ZoneCode);
+            BinGlobal.Validate("Bin Type Code", BinTypeCode);
+        end;
+
+        BinGlobal."Bin Ranking" := BinRanking;
+        BinGlobal.Validate("Cross-Dock Bin", IsCrossDock);
+        BinGlobal.Modify(true);
+    end;
+
+    local procedure CreatePutAwayTemplateHeaderWithCode(var PutAwayTemplateHeader: Record "Put-away Template Header"; PutAwayTemplateCode: Code[10])
+    begin
+        if PutAwayTemplateHeader.Get(PutAwayTemplateCode) then
+            exit;
+
+        Clear(PutAwayTemplateHeader);
+        PutAwayTemplateHeader.Init();
+        PutAwayTemplateHeader.Code := PutAwayTemplateCode;
+        PutAwayTemplateHeader.Description := PutAwayTemplateHeader.Code;
+        PutAwayTemplateHeader.Insert(true);
     end;
 
     local procedure CreateTransitLocations(var Location: Record Location)
