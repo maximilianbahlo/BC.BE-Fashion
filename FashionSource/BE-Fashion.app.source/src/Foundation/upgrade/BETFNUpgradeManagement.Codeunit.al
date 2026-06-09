@@ -5,7 +5,7 @@
     Permissions = tabledata "BET FN Advice Header" = rm,
         tabledata "BET FN Commission Line" = r,
         tabledata "BET FN Commission Line 2" = ri,
-        tabledata "BET FN Container Type" = i,
+        tabledata "BET FN Container Type" = ri,
         tabledata "BET FN Deficiency Header" = ri,
         tabledata "BET FN Deficiency Line" = ri,
         tabledata "BET FN Deficiency Task" = ri,
@@ -3253,22 +3253,30 @@
         AdvcInfoBufferMDE: Record "BET FN Advc Info Buffer MDE";
         OldOptionValue: Integer;
     begin
-        ContainerType.Init();
-        ContainerType.Code := '20ft Container';
-        ContainerType.Description := '20ft Container';
-        ContainerType.Insert(false, true);
-        ContainerType.Init();
-        ContainerType.Code := '40ft Container';
-        ContainerType.Description := '40ft Container';
-        ContainerType.Insert(false, true);
-        ContainerType.Init();
-        ContainerType.Code := '40ft High Cube';
-        ContainerType.Description := '40ft High Cube';
-        ContainerType.Insert(false, true);
-        ContainerType.Init();
-        ContainerType.Code := 'LCL';
-        ContainerType.Description := 'LCL';
-        ContainerType.Insert(false, true);
+        if not ContainerType.Get('20ft Container') then begin
+            ContainerType.Init();
+            ContainerType.Code := '20ft Container';
+            ContainerType.Description := '20ft Container';
+            ContainerType.Insert(false, true);
+        end;
+        if not ContainerType.Get('40ft Container') then begin
+            ContainerType.Init();
+            ContainerType.Code := '40ft Container';
+            ContainerType.Description := '40ft Container';
+            ContainerType.Insert(false, true);
+        end;
+        if not ContainerType.Get('40ft High Cube') then begin
+            ContainerType.Init();
+            ContainerType.Code := '40ft High Cube';
+            ContainerType.Description := '40ft High Cube';
+            ContainerType.Insert(false, true);
+        end;
+        if not ContainerType.Get('LCL') then begin
+            ContainerType.Init();
+            ContainerType.Code := 'LCL';
+            ContainerType.Description := 'LCL';
+            ContainerType.Insert(false, true);
+        end;
 
         if WarehouseReceiptHeader.FindSet() then
             repeat
