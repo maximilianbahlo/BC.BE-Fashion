@@ -315,7 +315,7 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
         FashionExtendedTextMgt_LC: Codeunit "BET FN Advanced Text Mgt";
     begin
         // [value-added-services]
-        BETFNValueAddedServMgt_LC.TraceSalesHeaderValidates(Rec, xRec, CurrFieldNo);
+        BETFNValueAddedServMgt_LC.TraceSalesHeaderValidates(Rec, xRec, Rec.FieldNo("Sell-to Customer No."));
 
         // [adv-text] Adv Text Mgt.
         FashionExtendedTextMgt_LC.TraceSalesHeaderValidates(Rec, xRec, Rec.FieldNo("Sell-to Customer No."));
