@@ -5,7 +5,7 @@
   "enableAppSourceCop": true,
   "enableUICop": true,
   "enableCodeCop": true,
-  "rulesetFile": ".rulesets/BE-Fashion.ruleset.json",
+  "rulesetFile": "../.rulesets/FashionModule.ruleset.json",
   "customCodeCops": [
     "../.alcops/ALCops.ApplicationCop.dll",
     "../.alcops/ALCops.DocumentationCop.dll",
@@ -27,7 +27,7 @@
     "BET FN",
     "BETFN"
   ],
-  "failOn": "error",
+  "failOn": "warning",
   "repoVersion": "28.0",
   "artifact": "//28.1//latest",
   "bcptTestFolders": []

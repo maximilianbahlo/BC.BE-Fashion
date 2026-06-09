@@ -1,0 +1,39 @@
+{
+    "name": "BEFashionCommonRuleSets",
+    "description": "BE-terna Fashion common rules shared by all projects",
+    "generalAction": "Hidden",
+    "includedRuleSets": [
+        {
+            "action": "Default",
+            "path": "./AA.ruleset.json"
+        },
+        {
+            "action": "Default",
+            "path": "./AC.ruleset.json"
+        },
+        {
+            "action": "Default",
+            "path": "./AS.ruleset.json"
+        },
+        {
+            "action": "Default",
+            "path": "./AW.ruleset.json"
+        },
+        {
+            "action": "Default",
+            "path": "./DC.ruleset.json"
+        },
+        {
+            "action": "Default",
+            "path": "./FC.ruleset.json"
+        },
+        {
+            "action": "Default",
+            "path": "./LC.ruleset.json"
+        },
+        {
+            "action": "Default",
+            "path": "./PC.ruleset.json"
+        }
+    ]
+}

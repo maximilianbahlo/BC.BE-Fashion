@@ -1,0 +1,15 @@
+{
+    "name": "FashionModuleRuleSets",
+    "description": "BE-terna FashionModule rules: common root rules plus project-specific rules",
+    "generalAction": "Hidden",
+    "includedRuleSets": [
+        {
+            "action": "Default",
+            "path": "./BE-Fashion.common.ruleset.json"
+        },
+        {
+            "action": "Default",
+            "path": "../FashionModule/.rulesets/BE-Fashion.ruleset.json"
+        }
+    ]
+}
