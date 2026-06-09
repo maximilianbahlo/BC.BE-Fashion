@@ -1694,6 +1694,9 @@ codeunit 5079252 "BET FN Price Mgt"
 
     /// <summary>
     /// Changes the status in the overview page depending on the Line Type the action was called from.
+    /// Location: Confirm-dialog, then complete/open all entries for that location.
+    /// Price Management: StrMenu with "Active Location" or "Active Price Management".
+    /// Item: StrMenu with "Active Location", "Active Price Management" or "Active Item".
     /// </summary>
     /// <param name="BETFNPriceNotifBuffer"></param>
     /// <param name="Complete">If true the status will be set to Completed, if false it will be set to Open</param>
@@ -1704,8 +1707,8 @@ codeunit 5079252 "BET FN Price Mgt"
         Selection: Integer;
         CompleteAllLocationQst: Label 'Do you want to complete all Price Managements for Location %1?', Comment = '%1 = Location Code';
         OpenAllLocationQst: Label 'Do you want to open all Price Managements for Location %1?', Comment = '%1 = Location Code';
-        SelectItemsToCompleteQst: Label ',Active Location,Active Price Management,Active Item';
-        SelectPriceMgtsToCompleteQst: Label ',Active Location,Active Price Management';
+        SelectItemsToCompleteQst: Label 'Active Location,Active Price Management,Active Item';
+        SelectPriceMgtsToCompleteQst: Label 'Active Location,Active Price Management';
         AllLocationQst: Text;
     begin
         if BETFNPriceNotifBuffer.IsEmpty() then
@@ -1726,8 +1729,7 @@ codeunit 5079252 "BET FN Price Mgt"
                         if Complete then begin
                             BETFNPriceNotifBuffer.ModifyAll(Status, BETFNPriceNotifBuffer.Status::Completed);
                             CompleteOpenPriceNotifEntry(BETFNPriceNotifBuffer, BETFNPriceNotifBuffer.Status::Completed);
-                        end
-                        else begin
+                        end else begin
                             BETFNPriceNotifBuffer.ModifyAll(Status, BETFNPriceNotifBuffer.Status::Open);
                             CompleteOpenPriceNotifEntry(BETFNPriceNotifBuffer, BETFNPriceNotifBuffer.Status::Open);
                         end;
@@ -1735,60 +1737,48 @@ codeunit 5079252 "BET FN Price Mgt"
                     end;
                 end;
             BETFNPriceNotifBuffer."Line Type"::"Price Management":
-                Selection := StrMenu(SelectPriceMgtsToCompleteQst, 3);
+                Selection := StrMenu(SelectPriceMgtsToCompleteQst, 2);
             BETFNPriceNotifBuffer."Line Type"::Item:
-                Selection := StrMenu(SelectItemsToCompleteQst, 4);
+                Selection := StrMenu(SelectItemsToCompleteQst, 3);
         end;
 
         case Selection of
-            0, 1:
+            0:
                 exit;
-            2:
+            1:
                 // If the user selects Active Location then all Price Mgts (and their respective Items) for that Location will be Completed/Open
                 begin
                     BETFNPriceNotifBuffer.SetRange("Location Code", BETFNPriceNotifBuffer."Location Code");
                     if Complete then begin
                         BETFNPriceNotifBuffer.ModifyAll(Status, BETFNPriceNotifBuffer.Status::Completed);
                         CompleteOpenPriceNotifEntry(BETFNPriceNotifBuffer, BETFNPriceNotifBuffer.Status::Completed);
-                    end
-                    else begin
+                    end else begin
+                        BETFNPriceNotifBuffer.ModifyAll(Status, BETFNPriceNotifBuffer.Status::Open);
+                        CompleteOpenPriceNotifEntry(BETFNPriceNotifBuffer, BETFNPriceNotifBuffer.Status::Open);
+                    end;
+                    BETFNPriceNotifBuffer.Reset();
+                end;
+            2:
+                // If the user selects Active Price Management then all Items for that PM will be Completed/Open
+                begin
+                    BETFNPriceNotifBuffer.SetRange("Location Code", BETFNPriceNotifBuffer."Location Code");
+                    BETFNPriceNotifBuffer.SetRange("Document No.", BETFNPriceNotifBuffer."Document No.");
+                    if Complete then begin
+                        BETFNPriceNotifBuffer.ModifyAll(Status, BETFNPriceNotifBuffer.Status::Completed);
+                        CompleteOpenPriceNotifEntry(BETFNPriceNotifBuffer, BETFNPriceNotifBuffer.Status::Completed);
+                    end else begin
                         BETFNPriceNotifBuffer.ModifyAll(Status, BETFNPriceNotifBuffer.Status::Open);
                         CompleteOpenPriceNotifEntry(BETFNPriceNotifBuffer, BETFNPriceNotifBuffer.Status::Open);
                     end;
                     BETFNPriceNotifBuffer.Reset();
                 end;
             3:
-                // If the user selects Active Price Management then all Items for that PM will be Completed/Open
-                begin
-                    if Complete then begin
-                        BETFNPriceNotifBuffer.Status := BETFNPriceNotifBuffer.Status::Completed;
-                        BETFNPriceNotifBuffer.Modify();
-                    end
-                    else begin
-                        BETFNPriceNotifBuffer.Status := BETFNPriceNotifBuffer.Status::Open;
-                        BETFNPriceNotifBuffer.Modify();
-                    end;
-                    BETFNPriceNotifBuffer.SetRange("Line Type", BETFNPriceNotifBuffer."Line Type"::Item);
-                    BETFNPriceNotifBuffer.SetRange("Document No.", BETFNPriceNotifBuffer."Document No.");
-                    BETFNPriceNotifBuffer.SetRange("Location Code", BETFNPriceNotifBuffer."Location Code");
-                    if Complete then begin
-                        BETFNPriceNotifBuffer.ModifyAll(Status, BETFNPriceNotifBuffer.Status::Completed);
-                        CompleteOpenPriceNotifEntry(BETFNPriceNotifBuffer, BETFNPriceNotifBuffer.Status::Completed);
-                    end
-                    else begin
-                        BETFNPriceNotifBuffer.ModifyAll(Status, BETFNPriceNotifBuffer.Status::Open);
-                        CompleteOpenPriceNotifEntry(BETFNPriceNotifBuffer, BETFNPriceNotifBuffer.Status::Open);
-                    end;
-                    BETFNPriceNotifBuffer.Reset();
-                end;
-            4:
                 // If the user selects Active Item then just that Item will be Completed/Open
                 begin
                     if Complete then begin
                         BETFNPriceNotifBuffer.Status := BETFNPriceNotifBuffer.Status::Completed;
                         CompleteOpenPriceNotifEntryItem(BETFNPriceNotifBuffer, BETFNPriceNotifBuffer.Status::Completed);
-                    end
-                    else begin
+                    end else begin
                         BETFNPriceNotifBuffer.Status := BETFNPriceNotifBuffer.Status::Open;
                         CompleteOpenPriceNotifEntryItem(BETFNPriceNotifBuffer, BETFNPriceNotifBuffer.Status::Open);
                     end;
@@ -1796,7 +1786,6 @@ codeunit 5079252 "BET FN Price Mgt"
                     CompleteOpenPriceMgt(BETFNPriceNotifBuffer, Complete);
                     BETFNPriceNotifBuffer.Reset();
                 end;
-
         end;
     end;
 
