@@ -1,0 +1,59 @@
+{
+    "name": "DemoFashionRuleSets",
+    "description": "BE-terna Fashion Demo Rules - relaxed ruleset for demo data app",
+    "generalAction": "Hidden",
+    "includedRuleSets": [
+        {
+            "action": "Default",
+            "path": "../../.rulesets/AA.ruleset.json"
+        },
+        {
+            "action": "Default",
+            "path": "../../.rulesets/AC.ruleset.json"
+        },
+        {
+            "action": "Default",
+            "path": "../../.rulesets/AS.ruleset.json"
+        },
+        {
+            "action": "Default",
+            "path": "../../.rulesets/AW.ruleset.json"
+        },
+        {
+            "action": "Default",
+            "path": "../../.rulesets/DC.ruleset.json"
+        },
+        {
+            "action": "Default",
+            "path": "../../.rulesets/FC.ruleset.json"
+        },
+        {
+            "action": "Default",
+            "path": "../../.rulesets/LC.ruleset.json"
+        },
+        {
+            "action": "Default",
+            "path": "../../.rulesets/PC.ruleset.json"
+        },
+        {
+            "action": "Default",
+            "path": "./AA.ruleset.json"
+        },
+        {
+            "action": "Default",
+            "path": "./AC.ruleset.json"
+        },
+        {
+            "action": "Default",
+            "path": "./DC.ruleset.json"
+        },
+        {
+            "action": "Default",
+            "path": "./LC.ruleset.json"
+        },
+        {
+            "action": "Default",
+            "path": "./PC.ruleset.json"
+        }
+    ]
+}

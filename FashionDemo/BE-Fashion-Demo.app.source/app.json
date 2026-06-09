@@ -9,6 +9,7 @@
   "privacyStatement": "https://www.be-terna.com/legal",
   "EULA": "https://fashiondemo.help.be-terna.com//About/License-Agreement/",
   "help": "https://fashiondemo.help.be-terna.com/",
+  "contextSensitiveHelpUrl": "https://bc.help.be-terna.com/",
   "url": "https://www.be-terna.com/be-fashion/",
   "logo": "images/logo.png",
   "dependencies": [
@@ -36,9 +37,9 @@
   "application": "28.0.0.0",
   "runtime": "17.0",
   "target": "Cloud",
-  "contextSensitiveHelpUrl": "https://fashiondemo.help.be-terna.com/",
   "supportedLocales": [
-    "en-US"
+    "en-US",
+    "de-DE"
   ],
   "idRanges": [
     {

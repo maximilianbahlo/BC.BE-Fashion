@@ -8,6 +8,7 @@
   "enableAppSourceCop": true,
   "enableUICop": true,
   "enableCodeCop": true,
+  "rulesetFile": ".rulesets/BE-Fashion.ruleset.json",
   "customCodeCops": [
     "../.alcops/ALCops.ApplicationCop.dll",
     "../.alcops/ALCops.DocumentationCop.dll",

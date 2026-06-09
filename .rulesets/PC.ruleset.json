@@ -1,0 +1,21 @@
+{
+    "name": "PC",
+    "description": "Ruleset for PC (https://alcops.dev/docs/analyzers/platformcop/)",
+    "rules": [
+        {
+            "id": "PC0005",
+            "action": "Warning",
+            "justification": "[modified from Info] Extensible property explicitly set"
+        },
+        {
+            "id": "PC0006",
+            "action": "Warning",
+            "justification": "[modified from Info] Access property explicitly set"
+        },
+        {
+            "id": "PC0025",
+            "action": "Warning",
+            "justification": "[modified from Info] ODataKeyFields should use SystemId"
+        }
+    ]
+}

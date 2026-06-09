@@ -1,59 +1,18 @@
-# FN App
-FashionSource/BE-Fashion.app.source/.vscode/.alcache/*
-FashionSource/BE-Fashion.app.source/.vscode/rad.json
-FashionSource/BE-Fashion.app.source/.snapshots
-FashionSource/BE-Fashion.app.source/.netpackages
-FashionSource/BE-Fashion.app.source/.alpackages
-FashionSource/BE-Fashion.app.source/*.app
-FashionSource/BE-Fashion.app.source/Translations/*.g.xlf
-FashionSource/BE-Fashion.app.source/*.rdlc
-FashionSource/BE-Fashion.app.source/*.docx
-FashionSource/BE-Fashion.app.source/AppSourceCop.json
-FashionSource/BE-Fashion.app.source/.vscode/launch.json
-
-# FN Test App
-FashionSource/BE-Fashion-Tests.app.source/.vscode/.alcache/*
-FashionSource/BE-Fashion-Tests.app.source/.vscode/rad.json
-FashionSource/BE-Fashion-Tests.app.source/.netpackages
-FashionSource/BE-Fashion-Tests.app.source/.alpackages
-FashionSource/BE-Fashion-Tests.app.source/.snapshots
-FashionSource/BE-Fashion-Tests.app.source/*.app
-FashionSource/BE-Fashion-Tests.app.source/Translations/*.g.xlf
-FashionSource/BE-Fashion-Tests.app.source/*.rdlc
-FashionSource/BE-Fashion-Tests.app.source/*.docx
-FashionSource/BE-Fashion-Tests.app.source/.vscode/launch.json
-
-# FN Demo App
-FashionDemo/BE-Fashion-Demo.app.source/.vscode/.alcache/*
-FashionDemo/BE-Fashion-Demo.app.source/.vscode/rad.json
-FashionDemo/BE-Fashion-Demo.app.source/.snapshots
-FashionDemo/BE-Fashion-Demo.app.source/.netpackages
-FashionDemo/BE-Fashion-Demo.app.source/.alpackages
-FashionDemo/BE-Fashion-Demo.app.source/*.app
-FashionDemo/BE-Fashion-Demo.app.source/Translations/*.g.xlf
-FashionDemo/BE-Fashion-Demo.app.source/*.rdlc
-FashionDemo/BE-Fashion-Demo.app.source/*.docx
-FashionDemo/BE-Fashion-Demo.app.source/AppSourceCop.json
-FashionDemo/BE-Fashion-Demo.app.source/.vscode/launch.json
-
-# Auto-DemoData Agent (generated prompt, transient)
-.github/prompts/demodata-agent-prompt.md
-
-# AL-Go
+# AL / Business Central generated artifacts
 *.app
 *.flf
 *.bclicense
 *.g.xlf
-.DS_Store
-Thumbs.db
-TestResults*.xml
-bcptTestResults*.json
-BuildOutput.txt
+*.rdlc
+*.docx
+AppSourceCop.json
 rad.json
+**/.vscode/launch.json
 .output/
 .dependencies/
 .buildartifacts/
 .alpackages/
+.netpackages/
 .packages/
 .alcache/
 .altemplates/
@@ -61,6 +20,16 @@ rad.json
 .snapshots/
 cache_*
 ~$*
+
+# Auto-DemoData Agent (generated prompt, transient)
+.github/prompts/demodata-agent-prompt.md
+
+.DS_Store
+Thumbs.db
+TestResults*.xml
+bcptTestResults*.json
+BuildOutput.txt
+
+# Local workspace files
 FashionSource/BE-Fashion.app.source/app.json
 .github/copilot-instructions.md
-FashionSource/BE-Fashion.app.source/app.json

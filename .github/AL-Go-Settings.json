@@ -7,7 +7,6 @@
   "installOnlyReferencedApps": true,
   "generateDependencyArtifact": true,
   "useProjectDependencies": true,
-  "rulesetFile": "../.rulesets/BE-Fashion.ruleset.json",
   "fullBuildPatterns": [
     ".github/*"
   ],

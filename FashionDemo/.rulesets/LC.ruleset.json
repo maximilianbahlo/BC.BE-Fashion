@@ -1,0 +1,76 @@
+{
+    "name": "LC",
+    "description": "Ruleset for LC (https://alcops.dev/docs/analyzers/lintercop/)",
+    "rules": [
+        {
+            "id": "LC0007",
+            "action": "None",
+            "justification": "Modified from Info: Maintainability Index too low"
+        },
+        {
+            "id": "LC0008",
+            "action": "None",
+            "justification": "Modified from Info: Cyclomatic Complexity too high"
+        },
+        {
+            "id": "LC0009",
+            "action": "None",
+            "justification": "Modified from Info: Cyclomatic Complexity too high"
+        },
+        {
+            "id": "LC0031",
+            "action": "Warning",
+            "justification": "Modified from Info: Use naming conventions for variables and procedures"
+        },
+        {
+            "id": "LC0040",
+            "action": "Warning",
+            "justification": "Modified from Info: Explicitly set RunTrigger parameter"
+        },
+        {
+            "id": "LC0052",
+            "action": "Warning",
+            "justification": "Modified from Info: Interface naming convention violated"
+        },
+        {
+            "id": "LC0053",
+            "action": "Warning",
+            "justification": "Modified from Info: Interface naming convention violated"
+        },
+        {
+            "id": "LC0054",
+            "action": "Warning",
+            "justification": "Modified from Info: Interface object name guide violated"
+        },
+        {
+            "id": "LC0063",
+            "action": "Warning",
+            "justification": "Modified from Info: Permission property has unnecessary entries"
+        },
+        {
+            "id": "LC0081",
+            "action": "Warning",
+            "justification": "Modified from Info: Use Query or Find with Next instead of Count"
+        },
+        {
+            "id": "LC0082",
+            "action": "Warning",
+            "justification": "Modified from Info: Use Query or Find with Next instead of Count"
+        },
+        {
+            "id": "LC0083",
+            "action": "Warning",
+            "justification": "Modified from Info: Use built-in date/time methods"
+        },
+        {
+            "id": "LC0088",
+            "action": "Warning",
+            "justification": "Modified from Info: Option type should be Enum"
+        },
+        {
+            "id": "LC0089",
+            "action": "None",
+            "justification": "Modified from Info: Cognitive Complexity too high"
+        }
+    ]
+}

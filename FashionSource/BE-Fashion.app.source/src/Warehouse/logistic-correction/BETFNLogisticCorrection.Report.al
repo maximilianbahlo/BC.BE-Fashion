@@ -3,6 +3,7 @@
     Extensible = true;
     Caption = 'Calculate Logistic Correction Lines';
     ProcessingOnly = true;
+    UsageCategory = None;
     Permissions = tabledata "BET FN Logistic Correction Ln" = r,
         tabledata "Bin" = r,
         tabledata Item = r,

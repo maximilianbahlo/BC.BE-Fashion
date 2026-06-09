@@ -1,0 +1,16 @@
+{
+    "name": "AA",
+    "description": "Ruleset for AA Cop (https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/analyzers/codecop)",
+    "rules": [
+        {
+            "id": "AA0247",
+            "action": "None",
+            "justification": "[modified from Info] Use namespaces to organize your code and isolate it from changes."
+        },
+        {
+            "id": "AA0232",
+            "action": "None",
+            "justification": "[modified from info] The FlowField 'Total Quantity' of 'BET FN NOS Proposal Line' should be added to the SIFT key.."
+        }
+    ]
+}

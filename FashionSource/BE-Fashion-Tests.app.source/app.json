@@ -5,7 +5,6 @@
   "version": "28.1.0.0",
   "brief": "BE-terna Fashion Tests",
   "applicationInsightsConnectionString": "",
-  "contextSensitiveHelpUrl": "https://fashion.help.be-terna.com/",
   "description": "BE-terna Fashion Tests",
   "privacyStatement": "https://www.be-terna.com/de/datenschutz/",
   "EULA": "https://www.be-terna.com/eula",
@@ -14,6 +13,7 @@
   "logo": "logo.png",
   "target": "Cloud",
   "propagateDependencies": true,
+  "contextSensitiveHelpUrl": "https://bc.help.be-terna.com/",
   "dependencies": [
     {
       "id": "5095f467-0a01-4b99-99d1-9ff1237d286f",

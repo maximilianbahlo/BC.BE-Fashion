@@ -1,0 +1,21 @@
+{
+    "name": "PC",
+    "description": "Ruleset for PC (https://alcops.dev/docs/analyzers/platformcop/)",
+    "rules": [
+        {
+            "id": "PC0021",
+            "action": "Warning",
+            "justification": "[modified from Info] TransferFields name mismatch"
+        },
+        {
+            "id": "PC0029",
+            "action": "Warning",
+            "justification": "[modified from Info] Use CreateSequentialGuid for key fields"
+        },
+        {
+            "id": "PC0030",
+            "action": "Warning",
+            "justification": "[modified from Info] Use SetLoadFields before 'SalesReceivablesSetup.Get()' to improve performance by loading only the fields that are needed."
+        }
+    ]
+}

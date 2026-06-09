@@ -1,0 +1,26 @@
+{
+    "name": "PC",
+    "description": "Ruleset for PC (https://alcops.dev/docs/analyzers/platformcop/)",
+    "rules": [
+        {
+            "id": "PC0021",
+            "action": "None",
+            "justification": "[modified from Info] TransferFields name mismatch"
+        },
+        {
+            "id": "PC0025",
+            "action": "Warning",
+            "justification": "[modified from Info] ODataKeyFields should use SystemId"
+        },
+        {
+            "id": "PC0034",
+            "action": "None",
+            "justification": "[modified from Warning] The format string contains 2 placeholder(s), but 0 argument(s) were provided.."
+        },
+        {
+            "id": "PC0030",
+            "action": "None",
+            "justification": "[modified from Info] Use SetLoadFields before 'SalesReceivablesSetup.Get()' to improve performance by loading only the fields that are needed."
+        }
+    ]
+}

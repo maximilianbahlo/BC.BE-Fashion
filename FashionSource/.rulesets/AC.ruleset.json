@@ -1,0 +1,56 @@
+{
+    "name": "AC",
+    "description": "Ruleset for AC (https://alcops.dev/docs/analyzers/applicationcop/)",
+    "rules": [
+        {
+            "id": "AC0001",
+            "action": "None",
+            "justification": "[modified from Info] DrillDownPageId and LookupPageId must be defined for tables used in list pages"
+        },
+        {
+            "id": "AC0008",
+            "action": "None",
+            "justification": "[modified from Info] DataPerCompany must be explicitly set on table objects"
+        },
+        {
+            "id": "AC0011",
+            "action": "None",
+            "justification": "[modified from Info] Captions must be defined on user-facing objects and controls"
+        },
+        {
+            "id": "AC0014",
+            "action": "None",
+            "justification": "[modified from Info] ToolTip must end with a dot"
+        },
+        {
+            "id": "AC0016",
+            "action": "None",
+            "justification": "[modified from Info] Do not use line breaks in ToolTip"
+        },
+        {
+            "id": "AC0020",
+            "action": "None",
+            "justification": "[modified from Warning] Labels suffixed with Tok must be locked"
+        },
+        {
+            "id": "AC0021",
+            "action": "None",
+            "justification": "[modified from Info] Locked Label must have a suffix Tok"
+        },
+        {
+            "id": "AC0026",
+            "action": "None",
+            "justification": "[modified from Info] Explicitly set AllowInCustomizations for excluded fields"
+        },
+        {
+            "id": "AC0030",
+            "action": "None",
+            "justification": "[modified from Info] Use return value for better error handling"
+        },
+        {
+            "id": "AC0031",
+            "action": "None",
+            "justification": "[modified from Info] Informs the user that there are missing permission to access tabledata."
+        }
+    ]
+}

@@ -1,0 +1,61 @@
+{
+    "name": "AC",
+    "description": "Ruleset for AC (https://alcops.dev/docs/analyzers/applicationcop/)",
+    "rules": [
+        {
+            "id": "AC0001",
+            "action": "Warning",
+            "justification": "Modified from Info: DrillDownPageId and LookupPageId should be defined"
+        },
+        {
+            "id": "AC0004",
+            "action": "Warning",
+            "justification": "Modified from Info: Use Confirm Management for Confirm() calls"
+        },
+        {
+            "id": "AC0008",
+            "action": "Warning",
+            "justification": "Modified from Info: DataPerCompany should be explicitly set"
+        },
+        {
+            "id": "AC0011",
+            "action": "Warning",
+            "justification": "Modified from Info: Captions should be defined"
+        },
+        {
+            "id": "AC0014",
+            "action": "Warning",
+            "justification": "Modified from Info: ToolTip must end with a dot"
+        },
+        {
+            "id": "AC0016",
+            "action": "Warning",
+            "justification": "Modified from Info: Do not use line breaks in ToolTip"
+        },
+        {
+            "id": "AC0021",
+            "action": "Warning",
+            "justification": "Modified from Info: Locked Label must have a suffix Tok"
+        },
+        {
+            "id": "AC0026",
+            "action": "Warning",
+            "justification": "Modified from Info: Explicitly set AllowInCustomizations property"
+        },
+        {
+            "id": "AC0030",
+            "action": "Warning",
+            "justification": "Modified from Info: Use return value of Get/Find for better error handling"
+        },
+        {
+            "id": "AC0031",
+            "action": "Warning",
+            "justification": "Modified from Info: Missing permission to access tabledata"
+        },
+        {
+            "id": "AC0032",
+            "action": "Warning",
+            "justification": "Modified from Info: Permission declared is not needed or wrong level"
+        }
+    ]
+}

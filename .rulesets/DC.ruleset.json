@@ -1,0 +1,11 @@
+{
+    "name": "DC",
+    "description": "Ruleset for DC (https://alcops.dev/docs/analyzers/documentationcop/)",
+    "rules": [
+        {
+            "id": "DC0005",
+            "action": "Warning",
+            "justification": "[modified from Info] XML documentation must match procedure signature"
+        }
+    ]
+}

@@ -1,0 +1,76 @@
+{
+    "name": "LC",
+    "description": "Ruleset for LC (https://alcops.dev/docs/analyzers/lintercop/)",
+    "rules": [
+        {
+            "id": "LC0003",
+            "action": "Warning",
+            "justification": "[modified from Info] Object ID should not be in declaration"
+        },
+        {
+            "id": "LC0007",
+            "action": "Warning",
+            "justification": "[modified from Info] Maintainability Index metric"
+        },
+        {
+            "id": "LC0009",
+            "action": "Warning",
+            "justification": "[modified from Info] Cyclomatic Complexity metric"
+        },
+        {
+            "id": "LC0019",
+            "action": "Warning",
+            "justification": "[modified from Info] DataClassification redundancy"
+        },
+        {
+            "id": "LC0020",
+            "action": "Warning",
+            "justification": "[modified from Info] ApplicationArea redundancy"
+        },
+        {
+            "id": "LC0040",
+            "action": "Warning",
+            "justification": "[modified from Info] Explicitly set RunTrigger"
+        },
+        {
+            "id": "LC0053",
+            "action": "Warning",
+            "justification": "[modified from Info] Internal procedure only used in current object"
+        },
+        {
+            "id": "LC0054",
+            "action": "Warning",
+            "justification": "[modified from Info] Interface object name guide"
+        },
+        {
+            "id": "LC0063",
+            "action": "Warning",
+            "justification": "[modified from Info] API page canonical field name guide"
+        },
+        {
+            "id": "LC0081",
+            "action": "Warning",
+            "justification": "[modified from Info but shows as Warning] Use IsEmpty method instead of Count"
+        },
+        {
+            "id": "LC0082",
+            "action": "Warning",
+            "justification": "[modified from Info] Use Query or Find with Next instead of Count"
+        },
+        {
+            "id": "LC0083",
+            "action": "Warning",
+            "justification": "[modified from Info] Use built-in date/time methods"
+        },
+        {
+            "id": "LC0088",
+            "action": "Warning",
+            "justification": "[modified from Info] Option type should be Enum"
+        },
+        {
+            "id": "LC0089",
+            "action": "Warning",
+            "justification": "[modified from Info] Cognitive Complexity metric"
+        }
+    ]
+}

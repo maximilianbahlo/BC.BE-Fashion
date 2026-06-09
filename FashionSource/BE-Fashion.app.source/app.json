@@ -2,7 +2,7 @@
   "id": "9ca43dd6-c7c1-4045-b85f-a09da1c2ca4a",
   "name": "BE-terna Fashion",
   "publisher": "BE-terna",
-  "version": "28.1.0.0",
+  "version": "28.2.0.0",
   "brief": "BE-terna Fashion",
   "applicationInsightsConnectionString": "InstrumentationKey=90db2c02-dcd5-4871-a99c-dbef52f73777;IngestionEndpoint=https://westeurope-5.in.applicationinsights.azure.com/;LiveEndpoint=https://westeurope.livediagnostics.monitor.azure.com/;ApplicationId=d06755f4-271d-4fd3-ab55-934b4f4288c0",
   "description": "BE-terna Fashion verbindet umfassendes Branchen-Know-how mit modernsten Microsoft-Technologien zu einer Business-Lösung, die bis ins Detail überzeugt: voll integriert in Microsoft Dynamics 365 BC steuern Sie Ihr Unternehmen damit sicher durch jede Saison.",
@@ -10,6 +10,7 @@
   "EULA": "https://www.be-terna.com/eula",
   "help": "https://fashion.help.be-terna.com/",
   "url": "https://www.be-terna.com/be-fashion/",
+  "contextSensitiveHelpUrl": "https://bc.help.be-terna.com/",
   "propagateDependencies": true,
   "logo": "images/logo.png",
   "dependencies": [
@@ -52,7 +53,7 @@
   ],
   "screenshots": [],
   "platform": "28.0.0.0",
-  "application": "28.1.0.0",
+  "application": "28.0.0.0",
   "idRanges": [
     {
       "from": 5079200,
@@ -80,7 +81,6 @@
     }
   ],
   "target": "Cloud",
-  "contextSensitiveHelpUrl": "https://fashion.help.be-terna.com/",
   "supportedLocales": [
     "de-DE",
     "de-AT",

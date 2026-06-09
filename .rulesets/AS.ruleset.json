@@ -1,28 +1,11 @@
 {
-    "name": "FashionCodeCopRuleSets",
-    "description": "BE-terna Fashion Rules",
-    "generalAction": "Hidden",
-    "includedRuleSets": [
-        {
-            "action": "Default",
-            "path": "./ALCop.ruleset.json"
-        }
-    ],
+    "name": "AS",
+    "description": "Ruleset for AS (https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/analyzers/appsourcecop)",
     "rules": [
-        {
-            "id": "AA0218",
-            "action": "Error",
-            "justification": "[modified] You must write a tooltip in the Tooltip property for all controls of type Action and Field that exist on page objects."
-        },
         {
             "id": "AS0081",
             "action": "Info",
             "justification": "[modified] The InternalsVisibleTo setting will expose your internal objects to any extension with the given name, publisher, and ID. Access modifiers are not designed to be used as a security boundary, but for API development"
-        },
-        {
-            "id": "AA0247",
-            "action": "None",
-            "justification": "[modified from Info] Use namespaces to organize your code and isolate it from changes."
         },
         {
             "id": "AS0130",

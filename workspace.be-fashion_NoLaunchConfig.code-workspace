@@ -31,7 +31,7 @@
 		"alcops.updateNotification": "notify-only",
 		"alcops.versionChannel": "stable",
 		"alcops.checkUpdateInterval": 24,
-		"al.ruleSetPath": "../../.rulesets/BE-Fashion.ruleset.json",
+		"al.ruleSetPath": "../.rulesets/BE-Fashion.ruleset.json",
 		"[al]": {
 			"editor.formatOnSave": true,
 			"editor.defaultFormatter": "ms-dynamics-smb.al"
@@ -68,29 +68,34 @@
 	"folders": [
 		{
 			"name": "BE-Fashion",
-			"path": "FashionSource\\BE-Fashion.app.source"
+			"path": "FashionSource/BE-Fashion.app.source"
 		},
 		{
 			"name": "BE-Fashion-Tests",
-			"path": "FashionSource\\BE-Fashion-Tests.app.source"
+			"path": "FashionSource/BE-Fashion-Tests.app.source"
 		},
 		{
 			"name": "BE-Fashion-Demo",
-			"path": "FashionDemo\\BE-Fashion-Demo.app.source"
+			"path": "FashionDemo/BE-Fashion-Demo.app.source"
 		},
 		{
-			"name": "AL-Go-Source",
-			"path": "FashionSource\\.AL-Go"
+			"name": "BE-Fashion-EDI",
+			"path": "FashionModule/BE-terna-Fashion-EDI"
 		},
 		{
-			"name": "AL-Go-Demo",
-			"path": "FashionDemo\\.AL-Go"
+			"name": "BE-Fashion-EDI-Test",
+			"path": "FashionModule/BE-terna-Fashion-EDI.Test"
 		},
 		{
-			"name": ".github",
-			"path": ".github"
+			"name": "BE-terna-Fashion-Number-Series-Management",
+			"path": "FashionModule/BE-terna-Fashion-Number-Series-Management"
 		},
 		{
+			"name": "BE-terna-Fashion-Number-Series-Management-Test",
+			"path": "FashionModule/BE-terna-Fashion-Number-Series-Management.Test"
+		},
+		{
+			"name": "scripts",
 			"path": "scripts"
 		}
 	],

@@ -664,6 +664,7 @@ codeunit 5594425 "Create Fashion Location"
         if BinType.Get(BinTypeCode) then
             exit;
 
+#pragma warning disable PC0030
         ExistingBinType.SetRange(Receive, Receive);
         ExistingBinType.SetRange(Ship, Ship);
         ExistingBinType.SetRange("Put Away", PutAway);
@@ -672,7 +673,7 @@ codeunit 5594425 "Create Fashion Location"
             BinType := ExistingBinType;
             exit;
         end;
-
+#pragma warning restore PC0030
         Clear(BinType);
         BinType.Init();
 

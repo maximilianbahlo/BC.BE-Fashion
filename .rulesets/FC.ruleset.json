@@ -1,0 +1,11 @@
+{
+    "name": "FC",
+    "description": "Ruleset for DC (https://alcops.dev/docs/analyzers/formattingcop/)",
+    "rules": [
+        {
+            "id": "FC0004",
+            "action": "None",
+            "justification": "[modified from Info] Permission declarations should be ordered alphabetically"
+        }
+    ]
+}

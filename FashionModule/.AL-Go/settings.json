@@ -5,6 +5,7 @@
   "enableAppSourceCop": true,
   "enableUICop": true,
   "enableCodeCop": true,
+  "rulesetFile": ".rulesets/BE-Fashion.ruleset.json",
   "customCodeCops": [
     "../.alcops/ALCops.ApplicationCop.dll",
     "../.alcops/ALCops.DocumentationCop.dll",
@@ -20,7 +21,7 @@
   ],
   "testFolders": [
     "BE-terna-Fashion-Number-Series-Management.Test",
-    "BE-terna-EDI.Test"
+    "BE-terna-Fashion-EDI.Test"
   ],
   "appSourceCopMandatoryAffixes": [
     "BET FN",

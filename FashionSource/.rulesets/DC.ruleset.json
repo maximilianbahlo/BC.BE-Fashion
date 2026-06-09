@@ -1,0 +1,16 @@
+{
+    "name": "DC",
+    "description": "Ruleset for DC (https://alcops.dev/docs/analyzers/documentationcop/)",
+    "rules": [
+        {
+            "id": "DC0003",
+            "action": "None",
+            "justification": "[modified from Warning] Empty statement requires a comment explaining why"
+        },
+        {
+            "id": "DC0004",
+            "action": "None",
+            "justification": "[modified from Info] Public procedure requires XML documentation"
+        }
+    ]
+}
