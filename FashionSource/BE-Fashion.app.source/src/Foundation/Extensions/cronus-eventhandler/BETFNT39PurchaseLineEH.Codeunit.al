@@ -88,12 +88,21 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnBeforeUpdateDirectUnitCost, '', false, false)]
-    local procedure OnBeforeUpdateDirectUnitCost_FN(var PurchLine: Record "Purchase Line"; xPurchLine: Record "Purchase Line"; CalledByFieldNo: Integer; CurrFieldNo: Integer)
+    local procedure OnBeforeUpdateDirectUnitCost_FN(var PurchLine: Record "Purchase Line"; xPurchLine: Record "Purchase Line"; CalledByFieldNo: Integer; CurrFieldNo: Integer; var Handled: Boolean)
     var
-        PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
+        BETFNPurchaseLineFunctions: Codeunit "BET FN Purchase Line Functions";
     begin
         // [cronus-object-functions] Update Unit Cost and Amount if item exists.
-        PurchaseLineFunctions_LC.BeforeUpdateDirectUnitCost_FN(PurchLine);
+        BETFNPurchaseLineFunctions.BeforeUpdateDirectUnitCost_FN(PurchLine);
+
+        if Handled then
+            exit;
+
+        // if this is the case, procedure OnAfterUpdateDirectUnitCost_FN must be called so we cannot set Handled to true here
+        if CalledByFieldNo = PurchLine.FieldNo("Return Reason Code") then
+            exit;
+
+        Handled := BETFNPurchaseLineFunctions.CalcUnitCostConsignmentEx(PurchLine);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterUpdateDirectUnitCost, '', false, false)]
@@ -310,11 +319,12 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
         PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
     begin
         if not PurchLine.IsTemporary() then begin
+            // [consignment] Get() Consignment Type and posting groups.
+            // this must be done before CalcGrossSalesPrice, because consignment type can affect the sales price calculation
+            ConsignmentMgt_LC.SetConsignmentValuesOnPurchLine(PurchLine, PurchLine.FieldNo("No."));
+
             // [cronus-object-functions] Calc Gross Sales Price for items without variants.
             PurchaseLineFunctions_LC.CalcGrossSalesPrice(PurchLine, xPurchLine);
-
-            // [consignment] Get() Consignment Type and posting groups.
-            ConsignmentMgt_LC.SetConsignmentValuesOnPurchLine(PurchLine, PurchLine.FieldNo("No."));
 
             // [cronus-object-functions] Get() EAN.
             PurchaseLineFunctions_LC.GetGTIN(PurchLine);

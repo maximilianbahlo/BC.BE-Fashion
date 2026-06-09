@@ -1602,6 +1602,7 @@ codeunit 5079403 "BET FN Purchase Line Functions"
     /// CalcUnitCostConsignment.
     /// </summary>
     /// <param name="PurchaseLine">VAR Record "Purchase Line".</param>
+    [Obsolete('#49172 Pending removal - replaced by CalcUnitCostConsignmentEx (will be removed in [CurrentVersion +2 Major Versions])', '28.1')]
     procedure CalcUnitCostConsignment(var PurchaseLine: Record "Purchase Line")
     var
         Currency: Record Currency;
@@ -1632,6 +1633,47 @@ codeunit 5079403 "BET FN Purchase Line Functions"
             end;
             PurchaseLine.Validate("Direct Unit Cost", UnitCost);
         end;
+    end;
+
+    /// <summary>
+    /// Calculates and applies the consignment direct unit cost for purchase lines with margin.
+    /// Returns true if the unit cost was calculated and applied.
+    /// </summary>
+    /// <param name="PurchaseLine">VAR Record "Purchase Line".</param>
+    /// <returns>True if the unit cost was updated; otherwise false.</returns>
+    procedure CalcUnitCostConsignmentEx(var PurchaseLine: Record "Purchase Line"): Boolean
+    var
+        Currency: Record Currency;
+        CurrExchRate: Record "Currency Exchange Rate";
+        PurchaseHeader: Record "Purchase Header";
+        BETFNConsgtCalcMgtDef: Codeunit "BET FN Consgt Calc Mgt Def";
+        UnitCost: Decimal;
+    begin
+        // [consignment]
+        if (PurchaseLine.Type <> PurchaseLine.Type::Item) then
+            exit(false);
+
+        if (PurchaseLine."BET FN Retail Consignment Type" = PurchaseLine."BET FN Retail Consignment Type"::" ") then
+            exit(false);
+
+        PurchaseHeader.Get(PurchaseLine."Document Type", PurchaseLine."Document No.");
+
+        UnitCost := BETFNConsgtCalcMgtDef.CalcPurchasePriceFromSalesPriceInclVAT(PurchaseLine."Buy-from Vendor No.", '', PurchaseHeader."Posting Date", PurchaseLine."VAT Bus. Posting Group", PurchaseLine."VAT Prod. Posting Group", PurchaseLine."BET FN Gross Sales Price LCY", PurchaseLine."BET FN Gross Sales Price LCY");
+
+        if UnitCost = 0 then
+            exit(false);
+
+        Currency.Initialize(PurchaseHeader."Currency Code");
+
+        if PurchaseHeader."Currency Code" <> '' then
+            UnitCost := Round(CurrExchRate.ExchangeAmtLCYToFCY(PurchaseHeader."Posting Date", PurchaseHeader."Currency Code", UnitCost, PurchaseHeader."Currency Factor"), Currency."Amount Rounding Precision");
+
+        if PurchaseHeader."Prices Including VAT" then
+            UnitCost := Round(UnitCost * (1 + PurchaseLine."VAT %" / 100), Currency."Amount Rounding Precision");
+
+        PurchaseLine.Validate("Direct Unit Cost", UnitCost);
+
+        exit(true);
     end;
 
     /// <summary>
@@ -2173,7 +2215,10 @@ codeunit 5079403 "BET FN Purchase Line Functions"
     begin
         if PurchaseLine."BET FN Gross Sales Price LCY" < 0 then
             Error(CanNotBeNegativeErr, PurchaseLine.FieldCaption("BET FN Gross Sales Price LCY"));
-        if (PurchaseLine.Type = PurchaseLine.Type::Item) then
+        if PurchaseLine.Type = PurchaseLine.Type::Item then begin
+            if CurrFieldNo <> PurchaseLine.FieldNo("Direct Unit Cost") then
+                CalcUnitCostConsignmentEx(PurchaseLine);
+
             if VATPostingSetup.Get(PurchaseLine."VAT Bus. Posting Group", PurchaseLine."VAT Prod. Posting Group") then begin
                 if VATPostingSetup."VAT Calculation Type" = VATPostingSetup."VAT Calculation Type"::"Normal VAT" then
                     PurchaseLine."Unit Price (LCY)" := Round(PurchaseLine."BET FN Gross Sales Price LCY" / (1 + VATPostingSetup."VAT %" / 100), 0.00001);
@@ -2182,9 +2227,7 @@ codeunit 5079403 "BET FN Purchase Line Functions"
                     CalculateProfit_FN(PurchaseLine);
                 PurchaseLine."BET FN Label Price LCY" := PurchaseLine."BET FN Gross Sales Price LCY";
             end;
-
-        if CurrFieldNo <> PurchaseLine.FieldNo("Direct Unit Cost") then
-            CalcUnitCostConsignment(PurchaseLine);
+        end;
     end;
 
     [Obsolete('#34214 Pending removal - Combined InitRecord_FN + InitHeaderDefaults_FN')]

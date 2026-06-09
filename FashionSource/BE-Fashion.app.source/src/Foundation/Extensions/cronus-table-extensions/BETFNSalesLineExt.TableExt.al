@@ -885,8 +885,9 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
                 BETFNSalesLineFunctions: Codeunit "BET FN Sales Line Functions";
             begin
                 // [consignment]
-                if (Rec."BET FN Real Gs Sales Pr LCY" <> xRec."BET FN Real Gs Sales Pr LCY") then
-                    BETFNSalesLineFunctions.CalcUnitCostConsignment(Rec);
+                // the recalculation must be done always since the unit cost may have been changed even if the realized gross sales price did not change.
+                // if (Rec."BET FN Real Gs Sales Pr LCY" <> xRec."BET FN Real Gs Sales Pr LCY") then
+                BETFNSalesLineFunctions.CalcUnitCostConsignment(Rec);
             end;
         }
         field(5079415; "BET FN Posted Whse Shpt No"; Code[20])

@@ -1065,8 +1065,9 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         end;
 
         // [consignment]
-        if (ItemJournalLine."BET FN Real Gs Sales Pr LCY" <> xItemJournalLine."BET FN Real Gs Sales Pr LCY") then
-            BETFNItemJnlLineFunctions.CalcUnitCostConsignment(ItemJournalLine);
+        // the recalculation must be done always since the unit cost may have been changed even if the realized gross sales price did not change.
+        //if (ItemJournalLine."BET FN Real Gs Sales Pr LCY" <> xItemJournalLine."BET FN Real Gs Sales Pr LCY") then
+        BETFNItemJnlLineFunctions.CalcUnitCostConsignment(ItemJournalLine);
     end;
 
     /// <summary>
