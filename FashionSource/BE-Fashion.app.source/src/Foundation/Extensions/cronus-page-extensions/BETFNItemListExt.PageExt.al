@@ -65,6 +65,23 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
             }
         }
 
+        addafter(InventoryField)
+        {
+            field("BET FN Outst. Purch. Order Qty."; Rec."Qty. on Purch. Order")
+            {
+                ApplicationArea = Basic, Suite;
+            }
+            field("BET FN Outst. Sales Order Qty."; Rec."Qty. on Sales Order")
+            {
+                ApplicationArea = Basic, Suite;
+            }
+            field("BET FN Qty. Sold"; Rec."Sales (Qty.)")
+            {
+                ApplicationArea = Basic, Suite;
+                ToolTip = 'Specifies the quantity of items sold.';
+            }
+        }
+
         addlast(Control1)
         {
             field("BET FN Description 2"; Rec."Description 2")
@@ -397,6 +414,33 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
             }
             actionref("BET FN Advanced Inventory Information_Promoted"; "BET FN Advanced Inventory Information")
             {
+            }
+        }
+    }
+    analysisviews
+    {
+        addlast
+        {
+            analysisview("Items by Vendor")
+            {
+                DefinitionFile = '././Analysis/Items by Vendor.analysis.json';
+                Caption = 'Items by Vendor';
+                ToolTip = 'View items with open quantities by vendor.';
+                Visible = true;
+            }
+            analysisview("Items by Season")
+            {
+                DefinitionFile = '././Analysis/Items by Season.analysis.json';
+                Caption = 'Items by Season';
+                ToolTip = 'View items with open quantities by season.';
+                Visible = true;
+            }
+            analysisview("Items by Item Category")
+            {
+                DefinitionFile = '././Analysis/Items by Item Category.analysis.json';
+                Caption = 'Items by Item Category';
+                ToolTip = 'View items with open quantities by item category.';
+                Visible = true;
             }
         }
     }

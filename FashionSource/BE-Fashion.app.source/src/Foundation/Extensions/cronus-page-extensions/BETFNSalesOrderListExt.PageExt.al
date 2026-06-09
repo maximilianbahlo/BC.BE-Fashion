@@ -209,6 +209,19 @@ pageextension 5407905 "BET FN Sales Order List Ext" extends "Sales Order List"
             }
         }
     }
+    analysisviews
+    {
+        addlast
+        {
+            analysisview("Sales Orders by Season and Customer")
+            {
+                DefinitionFile = './analysis/Sales Orders by Season and Customer.analysis.json';
+                Caption = 'Sales Orders by Season and Customer';
+                ToolTip = 'View sales orders with open quantities by season and customer.';
+                Visible = true;
+            }
+        }
+    }
 
     trigger OnOpenPage()
     var

@@ -202,6 +202,19 @@ pageextension 5407878 "BET FN Purchase Order List Ext" extends "Purchase Order L
             }
         }
     }
+    analysisviews
+    {
+        addlast
+        {
+            analysisview("Purchase Orders by Season and Vendor")
+            {
+                DefinitionFile = '././Analysis/Purchase Orders by Season and Vendor.analysis.json';
+                Caption = 'Orders by Season and Vendor';
+                ToolTip = 'View orders with open quantities by season and vendor.';
+                Visible = true;
+            }
+        }
+    }
 
     trigger OnAfterGetRecord()
     var
