@@ -54,7 +54,7 @@ codeunit 5232604 "Proc Chain Handle Sales Order" implements "IProc Chain Handle 
 
             //2. Step: Set Status to Finished...
             ProcessChainLn.Validate("Confirmed Date", WorkDate());
-            ProcessChainLnMgt.CalcDatesForProcessChainLine(ProcessChainLn, ProcessChainLn.FieldNo("Due Date"), ProcessChainLn.FieldNo("Due Date"), true);
+            ProcessChainLnMgt.CalcDatesForProcessChainLine(ProcessChainLn, 0/*ProcessChainLn.FieldNo("Due Date")*/ , ProcessChainLn.FieldNo("Due Date"), true);
             ProcessChainLn.Modify();
         end;
 

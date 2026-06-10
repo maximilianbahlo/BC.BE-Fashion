@@ -182,8 +182,9 @@ codeunit 5407542 "Process Chain Item" implements "I Process Chain"
         // For Item source, return the Item No. from Source No.
         ProcessChainLn."Item No." := ProcessChainHdr."Source No.";
 
-        if Item.Get(ProcessChainHdr."Source No.") then
-            ProcessChainLn.Validate("Receiver", Item."Vendor No.");
+        if ProcessChainLn."Receiver Type" = ProcessChainLn."Receiver Type"::"Vendor Purchase Order" then
+            if Item.Get(ProcessChainHdr."Source No.") then
+                ProcessChainLn.Validate("Receiver", Item."Vendor No.");
     end;
 
     #region helpers
