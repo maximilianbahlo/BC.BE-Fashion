@@ -5,7 +5,6 @@
 *.g.xlf
 *.rdlc
 *.docx
-AppSourceCop.json
 rad.json
 **/.vscode/launch.json
 .output/

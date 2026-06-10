@@ -9,13 +9,13 @@
         },
         {
             "id": "LC0007",
-            "action": "Warning",
-            "justification": "[modified from Info] Maintainability Index metric"
+            "action": "None",
+            "justification": "[modified from Info] Maintainability Index metric output disabled"
         },
         {
             "id": "LC0009",
-            "action": "Warning",
-            "justification": "[modified from Info] Cyclomatic Complexity metric"
+            "action": "None",
+            "justification": "[modified from Info] Cyclomatic Complexity metric output disabled"
         },
         {
             "id": "LC0019",
@@ -69,8 +69,8 @@
         },
         {
             "id": "LC0089",
-            "action": "Warning",
-            "justification": "[modified from Info] Cognitive Complexity metric"
+            "action": "None",
+            "justification": "[modified from Info] Cognitive Complexity metric output disabled"
         }
     ]
 }
