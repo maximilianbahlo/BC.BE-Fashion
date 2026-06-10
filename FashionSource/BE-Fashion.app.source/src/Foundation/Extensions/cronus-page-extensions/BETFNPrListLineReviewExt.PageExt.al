@@ -22,6 +22,15 @@ pageextension 5079260 "BET FN Pr List Line Review Ext" extends "Price List Line 
             }
         }
 
+        addafter("Asset No.")
+        {
+            field("BET FN Item No. 2"; Rec."BET FN Item No. 2")
+            {
+                ApplicationArea = All;
+                Visible = false;
+            }
+        }
+
         addlast(Control1)
         {
             field("BET FN Source Type"; Rec."BET FN Source Type")

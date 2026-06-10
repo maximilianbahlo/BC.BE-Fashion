@@ -44,6 +44,14 @@ tableextension 5079209 "BET FN Price List Line Ext" extends "Price List Line"
             FieldClass = FlowField;
             ToolTip = 'Specifies the Size.';
         }
+        field(5079364; "BET FN Item No. 2"; Code[20])
+        {
+            CalcFormula = lookup(Item."No. 2" where("No." = field("Asset No.")));
+            Caption = 'Item No. 2';
+            ToolTip = 'Specifies the No. 2 field of assigned items.';
+            Editable = false;
+            FieldClass = FlowField;
+        }
         #endregion shared
         #region sales
         // field(5079351; "BET FN Price List Code"; Code[10])

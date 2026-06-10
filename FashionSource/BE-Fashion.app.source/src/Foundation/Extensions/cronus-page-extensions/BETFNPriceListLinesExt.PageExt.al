@@ -28,6 +28,15 @@ pageextension 5079259 "BET FN Price List Lines Ext" extends "Price List Lines"
             }
         }
 
+        addafter("Asset No.")
+        {
+            field("BET FN Item No. 2"; Rec."BET FN Item No. 2")
+            {
+                ApplicationArea = All;
+                Visible = false;
+            }
+        }
+
         modify("Unit of Measure Code")
         {
             Visible = false;

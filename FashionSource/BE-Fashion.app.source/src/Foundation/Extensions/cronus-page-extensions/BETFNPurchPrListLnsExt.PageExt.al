@@ -25,5 +25,14 @@ pageextension 5079258 "BET FN Purch Pr List Lns Ext" extends "Purchase Price Lis
                 ApplicationArea = All;
             }
         }
+
+        addafter("Asset No.")
+        {
+            field("BET FN Item No. 2"; Rec."BET FN Item No. 2")
+            {
+                ApplicationArea = All;
+                Visible = false;
+            }
+        }
     }
 }
