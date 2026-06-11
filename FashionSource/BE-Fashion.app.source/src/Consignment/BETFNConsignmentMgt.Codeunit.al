@@ -988,6 +988,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
         BETFNEDIExportEntry2: Record "BET FN EDI Export Entry";
         TempBETFNEDIExportEntry: Record "BET FN EDI Export Entry" temporary;
         TempPurchRcptLine: Record "Purch. Rcpt. Line" temporary;
+        TempReturnShipmentLine: Record "Return Shipment Line" temporary;
         BETFNEDIExportEntry3: Record "BET FN EDI Export Entry";
         Vendor: Record Vendor;
         BETFNConsignmentMgt: Codeunit "BET FN Consignment Mgt";
@@ -1039,16 +1040,22 @@ codeunit 5407705 "BET FN Consignment Mgt"
                     case PurchaseHeader."Document Type" of
                         PurchaseHeader."Document Type"::Invoice:
 
-                            CreateInvoiceLinesFromSLSRPTEntryEx(PurchaseHeader, TempBETFNEDIExportEntry);
+                            this.CreateInvoiceLinesFromSLSRPTEntryEx(PurchaseHeader, TempBETFNEDIExportEntry);
 
                         PurchaseHeader."Document Type"::"Credit Memo":
 
-                            CreateCrMemoLinesFromSLSRPTEntryEx(PurchaseHeader, TempBETFNEDIExportEntry);
+                            this.CreateCrMemoLinesFromSLSRPTEntryEx(PurchaseHeader, TempBETFNEDIExportEntry);
                     end
                 else
                     // Nicht Bestandsgeführter Konsignationswarelieferant
                     // Erstelle EK-Rechnungszeile:
-                    CreatePurchInvLine(PurchaseHeader, TempPurchRcptLine, -TempBETFNEDIExportEntry.Quantity, TempBETFNEDIExportEntry."Exp. Direct Unit Cost", NextLineNo, TempBETFNEDIExportEntry, false, false);
+                    case PurchaseHeader."Document Type" of
+                        PurchaseHeader."Document Type"::Invoice:
+                            this.CreatePurchInvLine(PurchaseHeader, TempPurchRcptLine, -TempBETFNEDIExportEntry.Quantity, TempBETFNEDIExportEntry."Exp. Direct Unit Cost", NextLineNo, TempBETFNEDIExportEntry, false, false);
+
+                        PurchaseHeader."Document Type"::"Credit Memo":
+                            this.CreatePurchCrMemoLine(PurchaseHeader, TempReturnShipmentLine, TempBETFNEDIExportEntry.Quantity, TempBETFNEDIExportEntry."Exp. Direct Unit Cost", NextLineNo, TempBETFNEDIExportEntry, false, false);
+                    end;
             until TempBETFNEDIExportEntry.Next() = 0;
 
             BETFNDialogMgt.CloseDialog();
@@ -1239,6 +1246,23 @@ codeunit 5407705 "BET FN Consignment Mgt"
                         PurchaseLine_LT.Validate("Direct Unit Cost", DirectUnitCost_P);
 
                 end;
+
+            not InsertGLAccount_P and not InsertFromRcptLine_P:
+                begin
+                    LineNo_P := LineNo_P + 10000;
+                    PurchaseLine_LT."Line No." := LineNo_P;
+                    PurchaseLine_LT.Type := PurchaseLine_LT.Type::Item;
+                    PurchaseLine_LT.Insert();
+
+                    PurchaseLine_LT.Validate("No.", EDIExportEntry_PT."Item No.");
+                    PurchaseLine_LT.Validate("Variant Code", EDIExportEntry_PT."Variant Code");
+                    PurchaseLine_LT.Validate("Location Code", EDIExportEntry_PT."Location Code");
+                    PurchaseLine_LT.Validate(Quantity, Quantity_P);
+
+                    if DirectUnitCost_P > 0 then
+                        PurchaseLine_LT.Validate("Direct Unit Cost", DirectUnitCost_P);
+                end;
+
             else
                 Error(GenericErrorErr);
         end;
