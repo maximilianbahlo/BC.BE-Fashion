@@ -3941,7 +3941,7 @@
         </trans-unit>
         <trans-unit id="Page 4057050719 - Control 1253937428 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Use Availability Apply Entries</source>
-          <target state="needs-translation"/>
+          <target state="translated">Verwendet Verf.-Ausgleichsposten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page Item Avail Matrix - Control Use Avail. Apply Entries - Property Caption</note>
         </trans-unit>
@@ -4395,17 +4395,17 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Colour - Field Size to - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Table 2831200811 - Field 2069284873 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies if master data should be used directly.</source>
-          <target state="translated">Gibt an, ob Stammdaten direkt verwendet werden sollen.</target>
+        <trans-unit id="Table 2831200811 - Field 1416536786 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the master data mode used for this fast entry colour.</source>
+          <target state="translated">Gibt den Modus der Stammdatenverwendung für die Schnellerfassung der Farben an.</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Colour - Field Use Master Data Directly - Property ToolTip</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Colour - Field Use Of Master Data - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Table 2831200811 - Field 2069284873 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Use Master Data Directly</source>
-          <target state="translated">Stammdaten direkt verwenden</target>
+        <trans-unit id="Table 2831200811 - Field 1416536786 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Use of Master Data</source>
+          <target state="translated">Stammdatenverwendung</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Colour - Field Use Master Data Directly - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Colour - Field Use Of Master Data - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2831200811 - Field 4285414955 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the vendor colour code for the fast entry item.</source>
@@ -4665,17 +4665,17 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Item - Field Unit Cost (LCY) - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Table 2381583768 - Field 2069284873 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies if Master Data should be used directly. If enabled, TableRelations are resolved against master data instead of vendor-assigned data.</source>
-          <target state="translated">Gibt an, ob Stammdaten direkt verwendet werden sollen. Wenn aktiviert, werden Tabellenrelationen gegen Stammdaten statt gegen lieferantenseitig zugewiesene Daten aufgelöst.</target>
+        <trans-unit id="Table 2381583768 - Field 1416536786 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the master data mode used for this fast entry item.</source>
+          <target state="translated">Gibt den Modus der Stammdatenverwendung für die Schnellerfassung des Artikels an.</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Item - Field Use Master Data Directly - Property ToolTip</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Item - Field Use Of Master Data - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Table 2381583768 - Field 2069284873 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Use Master Data Directly</source>
-          <target state="translated">Stammdaten direkt verwenden</target>
+        <trans-unit id="Table 2381583768 - Field 1416536786 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Use of Master Data</source>
+          <target state="translated">Stammdatenverwendung</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Item - Field Use Master Data Directly - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Item - Field Use Of Master Data - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2381583768 - Field 2430374758 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the VAT business posting group for the gross sales price calculation.</source>
@@ -4959,17 +4959,17 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Variant - Field Unit Cost (LCY) - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Table 1649212570 - Field 2069284873 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies whether to use master data directly</source>
-          <target state="translated">Gibt an, ob Stammdaten direkt verwendet werden sollen.</target>
+        <trans-unit id="Table 1649212570 - Field 1416536786 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the master data mode used for this fast entry variant.</source>
+          <target state="translated">Gibt den Modus der Stammdatenverwendung für die Schnellerfassung der Artikelvarianten an.</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Variant - Field Use Master Data Directly - Property ToolTip</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Variant - Field Use Of Master Data - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Table 1649212570 - Field 2069284873 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Use Master Data Directly</source>
-          <target state="translated">Stammdaten direkt verwenden</target>
+        <trans-unit id="Table 1649212570 - Field 1416536786 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Use of Master Data</source>
+          <target state="translated">Stammdatenverwendung</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Variant - Field Use Master Data Directly - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Fast Entry Variant - Field Use Of Master Data - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1649212570 - Field 2430374758 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the VAT business posting group for the gross sales price calculation.</source>
@@ -5576,6 +5576,30 @@
           <target state="translated">Artikelschnellerfassungsart</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum Item Fast Entry Item Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1416536786 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Use Master Data From</source>
+          <target state="translated">Verwende Stammdaten von</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Use Of Master Data - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1416536786 - EnumValue 3431463797 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Custom</source>
+          <target state="translated">Angepasst</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Use Of Master Data - EnumValue Custom - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1416536786 - EnumValue 3406468189 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Extended Master Data</source>
+          <target state="translated">Erweiterte Stammdaten</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Use Of Master Data - EnumValue Extended Master Data - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1416536786 - EnumValue 138642376 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Master Data</source>
+          <target state="translated">Stammdaten</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Use Of Master Data - EnumValue Master Data - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 4227552773 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Lot Detail Line</source>
@@ -7895,7 +7919,7 @@
         </trans-unit>
         <trans-unit id="PermissionSet 3082950641 - Property 2879900210" maxwidth="30" size-unit="char" translate="yes" xml:space="preserve">
           <source>FN Phys. Inv. Count, Setup</source>
-          <target state="needs-translation"/>
+          <target state="translated">FN Inventurerfassung einrichten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet ICO - Setup - Property Caption</note>
         </trans-unit>
@@ -7985,7 +8009,7 @@
         </trans-unit>
         <trans-unit id="PermissionSet 1730436234 - Property 2879900210" maxwidth="30" size-unit="char" translate="yes" xml:space="preserve">
           <source>FN Master Data Inv., Setup</source>
-          <target state="needs-translation"/>
+          <target state="translated">FN Stammdaten Lagerbew. einrichten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet MDA-Inv - Setup - Property Caption</note>
         </trans-unit>
@@ -40983,17 +41007,17 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Brand Conversion - Field EDI Partner Code - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Table 3311185484 - Field 2069284873 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies if Master Data should be used directly.</source>
-          <target state="translated">Gibt an, ob Stammdaten direkt verwendet werden sollen.</target>
+        <trans-unit id="Table 3311185484 - Field 1416536786 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the master data mode used to resolve the internal brand from the vendor brand mapping.</source>
+          <target state="translated">Gibt den Modus der Stammdatenverwendung an, mit dem die interne Marke aus der Lieferantenmarke ermittelt wird.</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Brand Conversion - Field Use Master Data Directly - Property ToolTip</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Brand Conversion - Field Use Of Master Data - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Table 3311185484 - Field 2069284873 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Use Master Data Directly</source>
-          <target state="translated">Stammdaten direkt verwenden</target>
+        <trans-unit id="Table 3311185484 - Field 1416536786 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Use of Master Data</source>
+          <target state="translated">Stammdatenverwendung</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Brand Conversion - Field Use Master Data Directly - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Brand Conversion - Field Use Of Master Data - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3311185484 - Field 1189230153 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Vendor Brand.</source>
@@ -52574,18 +52598,6 @@
           <target state="translated">Benutze Artikelnr. 2 in Reports</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Use Item No. 2 in Reports - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 3778302012 - Field 2069284873 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies if Master Data should be used directly. If enabled, TableRelations are resolved against master data instead of vendor-assigned data.</source>
-          <target state="translated">Gibt an, ob Stammdaten direkt verwendet werden sollen. Wenn aktiviert, werden Tabellenrelationen gegen Stammdaten statt gegen lieferantenseitig zugewiesene Daten aufgelöst.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Use Master Data Directly - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Table 3778302012 - Field 2069284873 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Use Master Data Directly</source>
-          <target state="translated">Stammdaten direkt verwenden</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Use Master Data Directly - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3778302012 - Field 3121607670 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies if Order Type (Variable) is mandatory.</source>
@@ -159975,17 +159987,17 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Supplier Condition - Field Type - Property OptionCaption</note>
         </trans-unit>
-        <trans-unit id="Table 1860699320 - Field 2069284873 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies whether to use master data directly.</source>
-          <target state="translated">Gibt an, ob Stammdaten direkt verwendet werden sollen.</target>
+        <trans-unit id="Table 1860699320 - Field 1416536786 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the master data mode used to determine which brand master data is applied for this supplier condition.</source>
+          <target state="translated">Gibt den Modus der Stammdatenverwendung an. die für die Definition der Marke in der Kondition verwendet wird.</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Supplier Condition - Field Use Master Data Directly - Property ToolTip</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Supplier Condition - Field Use Of Master Data - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Table 1860699320 - Field 2069284873 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Use Master Data Directly</source>
-          <target state="translated">Stammdaten direkt verwenden</target>
+        <trans-unit id="Table 1860699320 - Field 1416536786 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Use of Master Data</source>
+          <target state="translated">Stammdatenverwendung</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Supplier Condition - Field Use Master Data Directly - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Supplier Condition - Field Use Of Master Data - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1860699320 - Field 825539400 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Valuta Days.</source>
@@ -175846,14 +175858,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Price Mgt - Method CompleteOpenYesNo - NamedType OpenAllLocationQst</note>
         </trans-unit>
         <trans-unit id="Codeunit 1936915340 - Method 2201827509 - NamedType 636024766" size-unit="char" translate="yes" xml:space="preserve">
-          <source>,Active Location,Active Price Management,Active Item</source>
-          <target state="translated">Lagerort, Preisverwaltung, Artikel</target>
+          <source>Active Location,Active Price Management,Active Item</source>
+          <target state="needs-adaptation">Lagerort, Preisverwaltung, Artikel</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Price Mgt - Method CompleteOpenYesNo - NamedType SelectItemsToCompleteQst</note>
         </trans-unit>
         <trans-unit id="Codeunit 1936915340 - Method 2201827509 - NamedType 3742871568" size-unit="char" translate="yes" xml:space="preserve">
-          <source>,Active Location,Active Price Management</source>
-          <target state="translated">Lagerort, Preisverwaltung</target>
+          <source>Active Location,Active Price Management</source>
+          <target state="needs-adaptation">Lagerort, Preisverwaltung</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Price Mgt - Method CompleteOpenYesNo - NamedType SelectPriceMgtsToCompleteQst</note>
         </trans-unit>
@@ -177833,7 +177847,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 2095052670 - Method 2376683844 - NamedType 1630252144" size-unit="char" translate="yes" xml:space="preserve">
           <source>TempReturnReceiptHeader not temporary</source>
-          <target state="needs-translation"/>
+          <target state="translated">TempReturnReceiptHeader ist nicht als temporäre Tabelle definiert.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Sales Posting Functions - Method SetReturnedNotCreditedOnReturnReceiptHeader - NamedType NotTempErr</note>
         </trans-unit>
@@ -283419,6 +283433,42 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item List Ext - Action BET FN Item &amp;Tracking Entries - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 3440265639 - AnalysisView 3896129052 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4178721393">
+          <source>View items with open quantities by item category.</source>
+          <target state="translated">Artikel mit offenen Mengen je Artikelkategorie anzeigen.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item List Ext - AnalysisView Items by Item Category - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3440265639 - AnalysisView 3896129052 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4178721393">
+          <source>Items by Item Category</source>
+          <target state="translated">Artikel nach Artikelkategorie</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item List Ext - AnalysisView Items by Item Category - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3440265639 - AnalysisView 2683292 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4178721393">
+          <source>View items with open quantities by season.</source>
+          <target state="translated">Artikel mit offenen Mengen je Saison anzeigen.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item List Ext - AnalysisView Items by Season - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3440265639 - AnalysisView 2683292 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4178721393">
+          <source>Items by Season</source>
+          <target state="translated">Artikel nach Saison</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item List Ext - AnalysisView Items by Season - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3440265639 - AnalysisView 641774355 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4178721393">
+          <source>View items with open quantities by vendor.</source>
+          <target state="translated">Artikel mit offenen Mengen je Kreditor anzeigen.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item List Ext - AnalysisView Items by Vendor - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3440265639 - AnalysisView 641774355 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4178721393">
+          <source>Items by Vendor</source>
+          <target state="translated">Artikel nach Kreditor</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item List Ext - AnalysisView Items by Vendor - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 3440265639 - Control 3215154298 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4178721393">
           <source>Specifies the No. 2.</source>
           <target state="translated">Gibt 'Nr 2' an.</target>
@@ -283448,6 +283498,12 @@
           <target state="translated">Gibt 'Nettogewicht' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item List Ext - Control BET FN Net Weight - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3440265639 - Control 1057246695 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4178721393">
+          <source>Specifies the quantity of items sold.</source>
+          <target state="translated">Gibt die Menge von verkauften Artikeln an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item List Ext - Control BET FN Qty. Sold - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 3440265639 - Control 3984437425 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4178721393">
           <source>Specifies the Description 2.</source>
@@ -286167,6 +286223,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order List Ext - Action BET FN Update Component Lines - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 337073614 - AnalysisView 1156491297 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3195034673">
+          <source>View orders with open quantities by season and vendor.</source>
+          <target state="translated">Bestellungen mit offenen Mengen je Saison und Kreditor anzeigen.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order List Ext - AnalysisView Purchase Orders by Season and Vendor - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 337073614 - AnalysisView 1156491297 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3195034673">
+          <source>Orders by Season and Vendor</source>
+          <target state="translated">EK-Bestellungen nach Saison und Kreditor</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order List Ext - AnalysisView Purchase Orders by Season and Vendor - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 337073614 - Control 3446778292 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3195034673">
           <source>Specifies the Buy-from Address.</source>
           <target state="translated">Gibt 'Einkauf von Kred.-Adresse' an.</target>
@@ -287882,6 +287950,18 @@
           <target state="translated">Aktualisierung Provisionszeilen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Order List Ext - Action BET FN UpdateCommission - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2247435474 - AnalysisView 1316811552 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3332899200">
+          <source>View sales orders with open quantities by season and customer.</source>
+          <target state="translated">Aufträge mit offenen Mengen je Saison und Debitor anzeigen.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Order List Ext - AnalysisView Sales Orders by Season and Customer - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2247435474 - AnalysisView 1316811552 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3332899200">
+          <source>Sales Orders by Season and Customer</source>
+          <target state="translated">VK-Aufträge nach Saison und Debitor</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Order List Ext - AnalysisView Sales Orders by Season and Customer - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 2247435474 - Control 870063785 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3332899200">
           <source>Specifies if the prices include VAT.</source>
@@ -292358,6 +292438,18 @@
           <target state="translated">Kein Logo,Links,Mitte,Rechts</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Inventory Setup Ext - Field BET FN Logo Position On Docs - Property OptionCaption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1708837497 - Field 1031909727 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1180040559">
+          <source>Specifies the default master data mode used to derive brand and related master data in Fashion processes.</source>
+          <target state="translated">Gibt den Modus der Stammdatenverwendung an in dem Marken und verwandte Stammdaten in Fashionprozess eingebunden werden.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Inventory Setup Ext - Field BET FN Use Of Master Data - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1708837497 - Field 1031909727 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1180040559">
+          <source>Use of Master Data</source>
+          <target state="translated">Stammdatenverwendung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Inventory Setup Ext - Field BET FN Use Of Master Data - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2590666613 - Field 1089664631 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3575609749">
           <source>Old Entry No.</source>
@@ -297512,6 +297604,18 @@
           <target state="translated">Farbbeschreibung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Price List Line Ext - Field BET FN Colour Description - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 397976365 - Field 4241320085 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2964960979">
+          <source>Specifies the No. 2 field of assigned items.</source>
+          <target state="translated">Gibt die Nummer 2 des zugeordneten Artikels an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Price List Line Ext - Field BET FN Item No. 2 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 397976365 - Field 4241320085 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2964960979">
+          <source>Item No. 2</source>
+          <target state="translated">Artikelnr. 2</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Price List Line Ext - Field BET FN Item No. 2 - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 397976365 - Field 28570594 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2964960979">
           <source>Specifies the Size.</source>
@@ -304191,17 +304295,17 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Status - Property Caption</note>
         </trans-unit>
-        <trans-unit id="TableExtension 3395294617 - Field 3109125808 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
-          <source>Specifies if Master Data should be used directly. If enabled, TableRelations are resolved against master data instead of vendor-assigned data.</source>
-          <target state="translated">Gibt an, ob Stammdaten direkt verwendet werden sollen. Wenn aktiviert, werden Tabellenrelationen gegen Stammdaten statt gegen lieferantenseitig zugewiesene Daten aufgelöst.</target>
+        <trans-unit id="TableExtension 3395294617 - Field 1031909727 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
+          <source>Specifies the master data mode used for this purchase line, which controls brand lookup and validation.</source>
+          <target state="translated">Gibt den Modus der Stammdatenverwendung an. die für diese Einkaufszeile den Lookup und die Validierung der Marke steuert.</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Use MasterData Directly - Property ToolTip</note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Use Of Master Data - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="TableExtension 3395294617 - Field 3109125808 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
-          <source>Use Master Data Directly</source>
-          <target state="translated">Stammdaten direkt verwenden</target>
+        <trans-unit id="TableExtension 3395294617 - Field 1031909727 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
+          <source>Use of Master Data</source>
+          <target state="translated">Stammdatenverwendung</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Use MasterData Directly - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Use Of Master Data - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 2024056126 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the Vendor Colour Code.</source>
