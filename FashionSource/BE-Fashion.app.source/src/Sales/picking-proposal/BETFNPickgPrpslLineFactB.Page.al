@@ -45,9 +45,9 @@ page 5232725 "BET FN Pickg Prpsl Line FactB"
             }
             field("Allocateable Qty."; AllocateableQty_G)
             {
-                ToolTip = 'Specifies the Allocateable Quantity.';
+                ToolTip = 'Specifies the remaining quantity of this item and variant for the current location that is still available for allocation. Calculated as the location inventory (respecting any Allocation Zone Group) minus outstanding warehouse shipment quantities and quantities already allocated on open picking proposal lines.';
                 BlankZero = true;
-                Caption = 'Quantity Allocateable';
+                Caption = 'Allocatable Quantity';
                 DecimalPlaces = 0 : 2;
             }
         }
