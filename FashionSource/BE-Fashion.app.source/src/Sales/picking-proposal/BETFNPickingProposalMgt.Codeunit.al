@@ -2563,7 +2563,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
 
                     if PickingProposalLineCalc.FindSet() then
                         repeat
-                            TempBETFNItemVariantStatsBuf."Qty. Order" += PickingProposalLineCalc.Quantity;
+                            TempBETFNItemVariantStatsBuf."Qty. Order" += PickingProposalLineCalc."Source Quantity";
                             TempBETFNItemVariantStatsBuf."Qty. Whse. Shipment" += PickingProposalLineCalc."Outst. Qty. in Whse. Shipment";
                             TempBETFNItemVariantStatsBuf."Qty. Allocated" += PickingProposalLineCalc.Quantity;
                             TempBETFNItemVariantStatsBuf."Qty. Not Allocated" += PickingProposalLineCalc."Qty. not allocated";
