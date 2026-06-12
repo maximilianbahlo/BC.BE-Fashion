@@ -128,8 +128,8 @@ pageextension 5407723 "BET FN Physical Invt Rcdg Ext" extends "Phys. Inventory R
                         BarcodeScanCapLbl: Label 'Scan';
                     begin
                         CurrPage.BETFNScanField.Caption(BarcodeScanCapLbl);
-                        CurrPage.BETFNScanField.Focus();
                         CurrPage.BETFNScanField.Create();
+                        CurrPage.BETFNScanField.Focus();
                     end;
 
                     trigger OnValidate(Value: Text)

@@ -160,8 +160,8 @@ page 5232699 "BET FN Scan PB and Rest. MDE"
         DocumentNoLbl: Label 'Scan field Source No.';
     begin
         CurrPage.BETFNScanField.Caption(DocumentNoLbl);
-        CurrPage.BETFNScanField.Focus();
         CurrPage.BETFNScanField.Create();
+        CurrPage.BETFNScanField.Focus();
     end;
 
     procedure SetActionType(SourceDocumentType_P: Option " ","Pull Back Document","Restacking Document","Price Labeling"; ActionType_P: Option ,"Create Transfer","Finish Document")

@@ -206,8 +206,8 @@ page 5407676 "BET FN MDE Put Away"
     local procedure InitializeScanField()
     begin
         CurrPage.BETFNScanField.Caption(BETFNMDEGeneralMgt.GetScanLocationLabel());
-        CurrPage.BETFNScanField.Focus();
         CurrPage.BETFNScanField.Create();
+        CurrPage.BETFNScanField.Focus();
     end;
 
     /// <summary>

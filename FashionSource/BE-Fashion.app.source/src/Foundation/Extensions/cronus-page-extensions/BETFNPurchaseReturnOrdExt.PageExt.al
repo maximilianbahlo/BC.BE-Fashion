@@ -25,8 +25,8 @@ pageextension 5407882 "BET FN Purchase Return Ord Ext" extends "Purchase Return 
                         BarcodeScanCapLbl: Label 'Scan';
                     begin
                         CurrPage.BETFNScanField.Caption(BarcodeScanCapLbl);
-                        CurrPage.BETFNScanField.Focus();
                         CurrPage.BETFNScanField.Create();
+                        CurrPage.BETFNScanField.Focus();
                     end;
 
                     trigger OnValidate(Value: Text)

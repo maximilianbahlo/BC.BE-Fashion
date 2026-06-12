@@ -85,8 +85,8 @@ page 5079321 "BET FN Label Print Job"
                         BarcodeScanCapLbl: Label 'Scan';
                     begin
                         CurrPage.BETFNScanField.Caption(BarcodeScanCapLbl);
-                        CurrPage.BETFNScanField.Focus();
                         CurrPage.BETFNScanField.Create();
+                        CurrPage.BETFNScanField.Focus();
                     end;
 
                     trigger OnValidate(Value: Text)

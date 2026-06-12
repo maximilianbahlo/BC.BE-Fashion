@@ -48,8 +48,8 @@ page 5407685 "BET FN Scan Check Brick"
                     trigger OnReady()
                     begin
                         CurrPage.BETFNScanField.Caption(BarcodeScanCapLbl);
-                        CurrPage.BETFNScanField.Focus();
                         CurrPage.BETFNScanField.Create();
+                        CurrPage.BETFNScanField.Focus();
                     end;
 
                     trigger OnValidate(Value: Text)

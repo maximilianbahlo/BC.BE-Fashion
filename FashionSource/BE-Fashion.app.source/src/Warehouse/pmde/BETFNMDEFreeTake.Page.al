@@ -198,8 +198,8 @@ page 5407677 "BET FN MDE Free Take"
     local procedure InitializeScanField()
     begin
         CurrPage.BETFNScanField.Caption(BETFNMDEGeneralMgtGlobal.GetScanTargetBinLabel());
-        CurrPage.BETFNScanField.Focus();
         CurrPage.BETFNScanField.Create();
+        CurrPage.BETFNScanField.Focus();
     end;
 
     /// <summary>
