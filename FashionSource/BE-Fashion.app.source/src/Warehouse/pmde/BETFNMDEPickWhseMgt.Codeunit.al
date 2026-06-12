@@ -428,6 +428,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
     var
         TempBinContent: Record "Bin Content" temporary;
         ItemVariant: Record "Item Variant";
+        WarehouseActivityHeader: Record "Warehouse Activity Header";
         WarehouseActivityLine: Record "Warehouse Activity Line";
         WarehouseActivityLineToModify: Record "Warehouse Activity Line";
         BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
@@ -470,6 +471,10 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
             if TempBinContent."Min. Qty." > 0 then begin
                 WarehouseActivityLine.FindSet();
                 repeat
+                    // Abbruchbedingung, wenn kein Bestand mehr auf den Stellplätzen ist, um Endlosschleife zu vermeiden
+                    if TempBinContent."Min. Qty." <= 0 then
+                        break;
+
                     WarehouseActivityLineToModify.Get(WarehouseActivityLine."Activity Type", WarehouseActivityLine."No.",
                                                     WarehouseActivityLine."Line No.");
 
@@ -500,7 +505,26 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
                         WriteSplitPickingLine(WarehouseActivityLine, OutstandingQty, NextLineNo);
                     end;
                 until WarehouseActivityLine.Next() = 0;
+
+                WarehouseActivityHeader.Get(WarehouseActivityLine."Activity Type", WarehouseActivityLine."No.");
+                WarehouseActivityHeader.SortWhseDoc(); //to ensure the correct sequence after inserting or modifying a line
+                SetSortingSequenceForSkippedLines(WarehouseActivityHeader); //to set the sorting sequence for the lines that are skipped in the picking process, so they will be at the end of the picking list
             end;
+    end;
+
+    /// <summary>
+    /// Set the sorting sequence for the skipped lines at the end of the picking process after resorting
+    /// </summary>
+    /// <param name="WarehouseActivityHeader"></param>
+    local procedure SetSortingSequenceForSkippedLines(WarehouseActivityHeader: Record "Warehouse Activity Header")
+    var
+        WarehouseActivityLine: Record "Warehouse Activity Line";
+    begin
+        WarehouseActivityLine.Reset();
+        WarehouseActivityLine.SetRange("Activity Type", WarehouseActivityHeader.Type);
+        WarehouseActivityLine.SetRange("No.", WarehouseActivityHeader."No.");
+        WarehouseActivityLine.SetRange("BET FN Skipped", true);
+        WarehouseActivityLine.ModifyAll("Sorting Sequence No.", 1);
     end;
 
     /// <summary>
@@ -517,6 +541,8 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
         //Reicht der Bestand eines einzelnen Stellplatzes nicht aus muss die Kommissionierzeile gesplittet werden, damit die Variante aus
         //mehreren Stellplätzen gepickt werden kann
         //Aufruf in Fkt. WriteBinProposalToPickingDoc
+        if QuantityToPick <= 0 then
+            exit;
 
         NewWarehouseActivityLine.Init();
         NewWarehouseActivityLine.TransferFields(SourceWarehouseActivityLine);
@@ -1215,6 +1241,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
         repeat
             ModifyWarehouseActivityLine.Get(WarehouseActivityLine."Activity Type", WarehouseActivityLine."No.", WarehouseActivityLine."Line No.");
             ModifyWarehouseActivityLine.Validate("Sorting Sequence No.", NextSortNo);
+            ModifyWarehouseActivityLine."BET FN Skipped" := true;  // Mark the skipped lines, to be able to set the sorting sequence back if it will be resorted later
             ModifyWarehouseActivityLine.Modify();
             NextSortNo -= 1;
         until WarehouseActivityLine.Next() = 0;

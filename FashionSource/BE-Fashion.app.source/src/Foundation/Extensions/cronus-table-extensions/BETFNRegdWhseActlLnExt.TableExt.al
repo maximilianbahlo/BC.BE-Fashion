@@ -92,6 +92,13 @@ tableextension 5232690 "BET FN Regd Whse Actl Ln Ext" extends "Registered Whse. 
             TableRelation = "BET FN Picking Carriage Line"."Container No." where("Document No." = field("BET FN Picking Carriage No"));
             ToolTip = 'Specifies the Picking Container No.';
         }
+        field(5232664; "BET FN Skipped"; Boolean)
+        {
+            Caption = 'Skipped';
+            DataClassification = CustomerContent;
+            AllowInCustomizations = AsReadWrite;
+            ToolTip = 'Specifies that this line has been skipped in the warehouse activity during the mde picking process.';
+        }
         #endregion [pmde]
     }
 }

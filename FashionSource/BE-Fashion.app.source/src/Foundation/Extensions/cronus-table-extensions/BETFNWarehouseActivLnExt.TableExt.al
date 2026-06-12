@@ -197,6 +197,13 @@ tableextension 5232573 "BET FN Warehouse Activ Ln Ext" extends "Warehouse Activi
                                                                    Barcode = field("BET FN Picking Container No"));
             ToolTip = 'Specifies the Picking Container No.';
         }
+        field(5232664; "BET FN Skipped"; Boolean)
+        {
+            Caption = 'Skipped';
+            DataClassification = CustomerContent;
+            AllowInCustomizations = AsReadWrite;
+            ToolTip = 'Specifies that this line has been skipped in the warehouse activity during the mde picking process.';
+        }
         #endregion [pmde]
     }
 }
