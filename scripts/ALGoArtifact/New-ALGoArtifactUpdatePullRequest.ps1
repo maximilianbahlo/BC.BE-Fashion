@@ -47,6 +47,20 @@ if ([string]::IsNullOrWhiteSpace($ResolvedUrl)) {
     throw 'ResolvedUrl is required.'
 }
 
+function Get-ManualPullRequestUrl {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory = $true)]
+        [string]$Branch
+    )
+
+    if (-not [string]::IsNullOrWhiteSpace($env:GITHUB_SERVER_URL) -and -not [string]::IsNullOrWhiteSpace($env:GITHUB_REPOSITORY)) {
+        return "$($env:GITHUB_SERVER_URL)/$($env:GITHUB_REPOSITORY)/pull/new/$Branch"
+    }
+
+    return "https://github.com/pull/new/$Branch"
+}
+
 git config user.name $GitUserName
 git config user.email $GitUserEmail
 
@@ -72,6 +86,26 @@ if ($existingPr) {
     gh pr edit $existingPr --title $title --body $body
     Write-Host "Updated existing artifact PR #$existingPr."
 } else {
-    $prUrl = gh pr create --head $UpdateBranch --base $TargetBranch --title $title --body $body
+    $previousNativeCommandPreference = $PSNativeCommandUseErrorActionPreference
+    $PSNativeCommandUseErrorActionPreference = $false
+    try {
+        $prCreateOutput = gh pr create --head $UpdateBranch --base $TargetBranch --title $title --body $body 2>&1
+        $prCreateExitCode = $LASTEXITCODE
+    } finally {
+        $PSNativeCommandUseErrorActionPreference = $previousNativeCommandPreference
+    }
+
+    if ($prCreateExitCode -ne 0) {
+        $prCreateOutputText = $prCreateOutput | Out-String
+        if ($prCreateOutputText -match 'GitHub Actions is not permitted to create or approve pull requests') {
+            Write-Warning 'The update branch was pushed, but repository settings do not permit GitHub Actions to create pull requests with the current token.'
+            Write-Warning "Create the pull request manually or configure the AL_GO_ARTIFACT_UPDATE_TOKEN secret with pull request write access: $(Get-ManualPullRequestUrl -Branch $UpdateBranch)"
+            return
+        }
+
+        throw "Failed to create artifact PR: $prCreateOutputText"
+    }
+
+    $prUrl = $prCreateOutput | Select-Object -Last 1
     Write-Host "Created artifact PR: $prUrl"
 }
