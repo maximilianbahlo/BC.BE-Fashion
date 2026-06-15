@@ -21,6 +21,11 @@
             "id": "PC0030",
             "action": "None",
             "justification": "[modified from Info] Use SetLoadFields before 'SalesReceivablesSetup.Get()' to improve performance by loading only the fields that are needed."
+        },
+        {
+            "id": "PC0037",
+            "action": "None",
+            "justification": "Modified from Warning: Use Validate() instead of direct field assignment"
         }
     ]
 }

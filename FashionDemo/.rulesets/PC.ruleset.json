@@ -16,6 +16,11 @@
             "id": "PC0030",
             "action": "Warning",
             "justification": "Modified from Info: Use SetLoadFields before Find/Get"
+        },
+        {
+            "id": "PC0037",
+            "action": "None",
+            "justification": "Modified from Warning: Use Validate() instead of direct field assignment"
         }
     ]
 }
