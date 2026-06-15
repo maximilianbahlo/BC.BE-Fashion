@@ -123,6 +123,22 @@ page 5407889 "BET FN Collection Card"
                     end;
                 }
             }
+
+            action("Visual Overview")
+            {
+                Caption = 'Visual Overview';
+                Image = View;
+                ApplicationArea = All;
+                ToolTip = 'Opens a visual overview of the items associated with this collection.';
+
+                trigger OnAction()
+                var
+                    VisualDocMgt: Codeunit "Visual Doc. Mgt.";
+                    VisualDocSortingBy: Enum "Visual Doc. Sorting By";
+                begin
+                    VisualDocMgt.ShowVisualDocOverview(Database::"BET FN Collection Header", 0, Rec."No.", VisualDocSortingBy::" ");
+                end;
+            }
         }
         area(Navigation)
         {
@@ -152,6 +168,9 @@ page 5407889 "BET FN Collection Card"
                 {
                 }
                 actionref(ReopenStatus_Promoted; "Reopen Status")
+                {
+                }
+                actionref(VisualOverview_Promoted; "Visual Overview")
                 {
                 }
             }

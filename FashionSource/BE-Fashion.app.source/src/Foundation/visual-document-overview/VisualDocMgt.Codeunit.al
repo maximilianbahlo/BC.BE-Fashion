@@ -32,6 +32,8 @@ codeunit 5407623 "Visual Doc. Mgt."
                 GetVisualDocBufferFromWarehouseReceiptLine(SourceNo, VisualDocBuffer, NextEntryNo);
             Database::"Warehouse Shipment Line":
                 GetVisualDocBufferFromWarehouseShipmentLine(SourceNo, VisualDocBuffer, NextEntryNo);
+            Database::"BET FN Collection Header":
+                GetVisualDocBufferFromCollection(SourceNo, VisualDocBuffer, NextEntryNo);
             else
                 OnGetVisualDocBufferBySourceElseCase(SourceType, SourceSubType, SourceNo, VisualDocBuffer, NextEntryNo);
         end;
@@ -153,6 +155,32 @@ codeunit 5407623 "Visual Doc. Mgt."
                                                 WarehouseShipmentLine."BET FN Amount" / WarehouseShipmentLine."Qty. (Base)" * WarehouseShipmentLine."Qty. Outstanding (Base)");
                 VisualDocBuffer.Modify();
             until WarehouseShipmentLine.Next() = 0;
+    end;
+
+    local procedure GetVisualDocBufferFromCollection(SourceNo: Code[20]; var VisualDocBuffer: Record "Visual Doc. Buffer" temporary; var NextEntryNo: Integer)
+    var
+        Item: Record Item;
+        ColoursAssigned: Record "BET FN Colours Assigned";
+        PurchaseLine: Record "Purchase Line";
+    begin
+        Item.Reset();
+        Item.SetCurrentKey("BET FN Collection");
+        Item.SetRange("BET FN Collection", SourceNo);
+        if Item.FindSet() then
+            repeat
+                ColoursAssigned.Reset();
+                ColoursAssigned.SetRange("Item No.", Item."No.");
+                if ColoursAssigned.FindSet() then
+                    repeat
+                        if InitVisualDocBuffer(VisualDocBuffer, Database::"BET FN Collection Header", 0, SourceNo, ColoursAssigned."Item No.", ColoursAssigned."Colour Code", 0D, NextEntryNo) then begin
+                            CopyFieldsFromItemColour(VisualDocBuffer);
+                            VisualDocBuffer.Insert();
+                        end;
+                        GetValuesFromPurchaseLines(ColoursAssigned."Item No.", ColoursAssigned."Colour Code", PurchaseLine);
+                        UpdateAmounts(VisualDocBuffer, PurchaseLine."Quantity (Base)", PurchaseLine."Outstanding Qty. (Base)", PurchaseLine."BET FN Amount LCY", PurchaseLine."Outstanding Amount (LCY)");
+                        VisualDocBuffer.Modify();
+                    until ColoursAssigned.Next() = 0;
+            until Item.Next() = 0;
     end;
 
     local procedure InitVisualDocBuffer(var VisualDocBuffer: Record "Visual Doc. Buffer"; SourceType: Integer; SourceSubType: Integer; SourceNo: Code[20]; ItemNo: Code[20]; ColourCode: Code[35]; ShptRcptDate: Date; var NextEntryNo: Integer): Boolean
@@ -376,6 +404,20 @@ codeunit 5407623 "Visual Doc. Mgt."
         PurchaseLine.SetRange("Expected Receipt Date", VisualDocBuffer."Shpt./Rcpt. Date");
         if not PurchaseLine.IsEmpty() then
             PurchaseLineFunctions.BETFNCancelSelectedLines(PurchaseLine, true);
+    end;
+
+    local procedure GetValuesFromPurchaseLines(ItemNo: Code[20]; ColourCode: Code[35]; var PurchaseLine: Record "Purchase Line")
+    begin
+        PurchaseLine.Reset();
+        PurchaseLine.SetCurrentKey("No.", Type);
+        PurchaseLine.SetRange("Document Type", PurchaseLine."Document Type"::Order);
+        PurchaseLine.SetRange(Type, PurchaseLine.Type::Item);
+        PurchaseLine.SetRange("No.", ItemNo);
+        PurchaseLine.SetRange("BET FN Colour", ColourCode);
+        if not PurchaseLine.IsEmpty() then
+            PurchaseLine.CalcSums("Quantity (Base)", "Outstanding Qty. (Base)", "BET FN Amount LCY", "Outstanding Amount (LCY)")
+        else
+            Clear(PurchaseLine);
     end;
 
     internal procedure OpenAvailability(var VisualDocBuffer: Record "Visual Doc. Buffer" temporary)
