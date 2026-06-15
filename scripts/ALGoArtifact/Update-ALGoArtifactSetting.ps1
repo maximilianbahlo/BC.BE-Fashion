@@ -8,6 +8,9 @@ param(
     [string]$SettingsPath = '.github/AL-Go-Settings.json',
 
     [Parameter()]
+    [string]$RepoVersionSettingsPath = '',
+
+    [Parameter()]
     [string]$ProjectSettingsRoot = '.',
 
     [Parameter()]
@@ -45,6 +48,26 @@ function Add-GitHubOutput {
     Add-Content -Encoding UTF8 -Path $GitHubOutputPath -Value "$Name=$Value"
 }
 
+function Get-RepoVersionFromSettingsFile {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory = $true)]
+        [string]$Path,
+
+        [Parameter()]
+        [switch]$Required
+    )
+
+    $projectSettings = Get-Content -Raw -LiteralPath $Path | ConvertFrom-Json -ErrorAction Stop
+    if ($projectSettings.repoVersion) {
+        return [string]$projectSettings.repoVersion
+    }
+
+    if ($Required) {
+        throw "The repoVersion settings file '$Path' does not contain a repoVersion value."
+    }
+}
+
 if (-not (Test-Path -LiteralPath $SettingsPath)) {
     throw "The settings file '$SettingsPath' does not exist."
 }
@@ -58,19 +81,26 @@ if (-not $settings.PSObject.Properties.Name.Contains('artifact')) {
 
 $oldArtifact = [string]$settings.artifact
 
-$projectSettingsFiles = Get-ChildItem -Path $ProjectSettingsRoot -Recurse -Filter settings.json |
-    Where-Object { $_.FullName -match '[\\/]\.AL-Go[\\/]settings\.json$' }
-$repoVersions = @(
-    foreach ($projectSettingsFile in $projectSettingsFiles) {
-        $projectSettings = Get-Content -Raw -LiteralPath $projectSettingsFile.FullName | ConvertFrom-Json -ErrorAction Stop
-        if ($projectSettings.repoVersion) {
-            [string]$projectSettings.repoVersion
+if ([string]::IsNullOrWhiteSpace($RepoVersionSettingsPath)) {
+    $projectSettingsFiles = Get-ChildItem -Path $ProjectSettingsRoot -Recurse -Force -Filter settings.json |
+        Where-Object { $_.FullName -match '[\\/]\.AL-Go[\\/]settings\.json$' }
+    $repoVersions = @(
+        foreach ($projectSettingsFile in $projectSettingsFiles) {
+            Get-RepoVersionFromSettingsFile -Path $projectSettingsFile.FullName
         }
+    )
+} else {
+    if (-not (Test-Path -LiteralPath $RepoVersionSettingsPath)) {
+        throw "The repoVersion settings file '$RepoVersionSettingsPath' does not exist."
     }
-)
+
+    $repoVersions = @(
+        Get-RepoVersionFromSettingsFile -Path $RepoVersionSettingsPath -Required
+    )
+}
 
 if ($repoVersions.Count -eq 0) {
-    throw 'No repoVersion values were found in project .AL-Go/settings.json files.'
+    throw "No repoVersion values were found in project .AL-Go/settings.json files below '$ProjectSettingsRoot'."
 }
 
 $currentRepoVersion = $repoVersions |
