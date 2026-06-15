@@ -1041,49 +1041,53 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
     /// <summary>
     /// CopyDistribution.
     /// </summary>
-    /// <param name="DistributionHeader_PT">Record "BET FN Distribution Hdr Purch".</param>
-    procedure CopyDistribution(DistributionHeader_PT: Record "BET FN Distribution Hdr Purch")
+    /// <param name="DistributionHeader">Record "BET FN Distribution Hdr Purch".</param>
+    procedure CopyDistribution(DistributionHeader: Record "BET FN Distribution Hdr Purch")
     var
-        DistributionHeaderEx_LT: Record "BET FN Distribution Hdr Purch";
-        DistributionLineEx_LT: Record "BET FN Distribution Line Purch";
-        DistributionLineNew_LT: Record "BET FN Distribution Line Purch";
+        DistributionHeaderEx: Record "BET FN Distribution Hdr Purch";
+        DistributionLineEx: Record "BET FN Distribution Line Purch";
+        DistributionLineNew: Record "BET FN Distribution Line Purch";
         ConfirmManagement: Codeunit "Confirm Management";
         DeleteLinesQst: Label 'Lines existing. Delete them?';
         UserAbortErr: Label 'User abort.';
         YouCannotCopyDistributionIntoItselfErr: Label 'You cannot copy the distruibution into himself.';
     begin
-        DistributionHeaderEx_LT.Reset();
-        DistributionHeaderEx_LT.SetRange("Allocation Type", DistributionHeader_PT."Allocation Type");
-        DistributionHeaderEx_LT.SetFilter("No.", '<>%1', DistributionHeader_PT."No.");
-        DistributionHeaderEx_LT.SetRange("Source Document No.", DistributionHeader_PT."Source Document No.");
-        DistributionHeaderEx_LT.SetRange("Size Run", DistributionHeader_PT."Size Run");
-        if Page.RunModal(Page::"BET FN Item Distribution List", DistributionHeaderEx_LT) = Action::LookupOK then begin
-            DistributionHeaderEx_LT.TestField("Allocation Type", DistributionHeader_PT."Allocation Type");
-            DistributionHeaderEx_LT.TestField("Source Document No.", DistributionHeader_PT."Source Document No.");
-            DistributionHeaderEx_LT.TestField("Size Run", DistributionHeader_PT."Size Run");
-            if DistributionHeaderEx_LT."No." = DistributionHeader_PT."No." then
+        DistributionHeaderEx.Reset();
+        DistributionHeaderEx.FilterGroup(2);
+        DistributionHeaderEx.SetRange("Allocation Type", DistributionHeader."Allocation Type");
+        DistributionHeaderEx.SetFilter("No.", '<>%1', DistributionHeader."No.");
+        DistributionHeaderEx.SetRange("Source Document No.", DistributionHeader."Source Document No.");
+        DistributionHeaderEx.SetRange("Size Run", DistributionHeader."Size Run");
+        DistributionHeaderEx.FilterGroup(0);
+        if Page.RunModal(Page::"BET FN Item Distribution List", DistributionHeaderEx) = Action::LookupOK then begin
+            DistributionHeaderEx.TestField("Allocation Type", DistributionHeader."Allocation Type");
+            DistributionHeaderEx.TestField("Source Document No.", DistributionHeader."Source Document No.");
+            DistributionHeaderEx.TestField("Size Run", DistributionHeader."Size Run");
+            if DistributionHeaderEx."No." = DistributionHeader."No." then
                 Error(YouCannotCopyDistributionIntoItselfErr);
 
-            DistributionLineNew_LT.Reset();
-            DistributionLineNew_LT.SetRange("Distribution No.", DistributionHeader_PT."No.");
-            if not DistributionLineNew_LT.IsEmpty() then
+            DistributionLineNew.Reset();
+            DistributionLineNew.SetRange("Distribution No.", DistributionHeader."No.");
+            if not DistributionLineNew.IsEmpty() then
                 if ConfirmManagement.GetResponse(DeleteLinesQst, true) then
-                    DistributionLineNew_LT.DeleteAll()
+                    DistributionLineNew.DeleteAll()
                 else
                     Error(UserAbortErr);
 
-            DistributionLineEx_LT.Reset();
-            DistributionLineEx_LT.SetRange("Distribution No.", DistributionHeaderEx_LT."No.");
-            if DistributionLineEx_LT.Find('-') then
+            DistributionLineEx.Reset();
+            DistributionLineEx.SetRange("Distribution No.", DistributionHeaderEx."No.");
+            if DistributionLineEx.Find('-') then
                 repeat
-                    Clear(DistributionLineNew_LT);
-                    DistributionLineNew_LT := DistributionLineEx_LT;
-                    DistributionLineNew_LT."Distribution No." := DistributionHeader_PT."No.";
-                    DistributionLineNew_LT."Purchase Order Created" := false;
-                    DistributionLineNew_LT."Document No." := '';
-                    DistributionLineNew_LT.Stored := false;
-                    DistributionLineNew_LT.Insert(true);
-                until DistributionLineEx_LT.Next() = 0;
+                    Clear(DistributionLineNew);
+                    DistributionLineNew := DistributionLineEx;
+                    DistributionLineNew."Item No." := DistributionHeader."Item No.";
+                    DistributionLineNew.Colour := DistributionHeader.Colour;
+                    DistributionLineNew."Distribution No." := DistributionHeader."No.";
+                    DistributionLineNew."Purchase Order Created" := false;
+                    DistributionLineNew."Document No." := '';
+                    DistributionLineNew.Stored := false;
+                    DistributionLineNew.Insert(true);
+                until DistributionLineEx.Next() = 0;
         end else
             Error(UserAbortErr);
     end;
