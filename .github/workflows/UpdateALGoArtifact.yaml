@@ -1,0 +1,56 @@
+name: "Update AL-Go Artifact"
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 5 1 * *"
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: pwsh
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update-artifact:
+    name: Update AL-Go artifact
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout default branch
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Install BcContainerHelper
+        run: |
+          ./scripts/ALGoArtifact/Install-BcContainerHelper.ps1
+
+      - name: Resolve and update artifact setting
+        id: update-settings
+        run: |
+          ./scripts/ALGoArtifact/Update-ALGoArtifactSetting.ps1
+
+      - name: Create or update pull request
+        if: steps.update-settings.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OLD_ARTIFACT: ${{ steps.update-settings.outputs.old_artifact }}
+          NEW_ARTIFACT: ${{ steps.update-settings.outputs.new_artifact }}
+          RESOLVED_URL: ${{ steps.update-settings.outputs.resolved_url }}
+          TARGET_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          ./scripts/ALGoArtifact/New-ALGoArtifactUpdatePullRequest.ps1
+
+      - name: Report no artifact change
+        if: steps.update-settings.outputs.changed == 'false'
+        run: |
+          Write-Host "No pull request was created because the artifact setting is already current."
