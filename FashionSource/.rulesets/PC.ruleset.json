@@ -23,6 +23,16 @@
             "justification": "[modified from Info] Use SetLoadFields before 'SalesReceivablesSetup.Get()' to improve performance by loading only the fields that are needed."
         },
         {
+            "id": "PC0035",
+            "action": "None",
+            "justification": "Modified from Warning: Use SetAutoCalcFields for loops"
+        },
+        {
+            "id": "PC0036",
+            "action": "None",
+            "justification": "Modified from Warning: SetRecord() does not support temporary records"
+        },
+        {
             "id": "PC0037",
             "action": "None",
             "justification": "Modified from Warning: Use Validate() instead of direct field assignment"

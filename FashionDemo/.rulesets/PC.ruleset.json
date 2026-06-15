@@ -18,6 +18,16 @@
             "justification": "Modified from Info: Use SetLoadFields before Find/Get"
         },
         {
+            "id": "PC0035",
+            "action": "None",
+            "justification": "Modified from Warning: Use SetAutoCalcFields for loops"
+        },
+        {
+            "id": "PC0036",
+            "action": "None",
+            "justification": "Modified from Warning: SetRecord() does not support temporary records"
+        },
+        {
             "id": "PC0037",
             "action": "None",
             "justification": "Modified from Warning: Use Validate() instead of direct field assignment"
