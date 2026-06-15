@@ -3,7 +3,7 @@ Param([Hashtable] $parameters)
 # Skip when not running in GitHub Actions (e.g. localDevEnv.ps1).
 # AL-Go can invoke PipelineInitialize.ps1 in local development scenarios
 # where CI environment variables like GITHUB_WORKSPACE are not available.
-$version = "v0.9.0"
+$version = "0.9.0"
 $githubActions = $env:GITHUB_ACTIONS
 if ([string]::IsNullOrWhiteSpace($githubActions) -or $githubActions.Trim().ToLowerInvariant() -eq "false") {
     Write-Host "Not running in GitHub Actions. Skipping ALCops analyzer install."
