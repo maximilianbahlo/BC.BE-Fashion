@@ -58,11 +58,15 @@ codeunit 5240954 "Sales Labels"
         // ========================================
         // CUSTOMER BLOCK REASON CODES
         // ========================================
-        BlockReason000Tok: Label '000', Locked = true, MaxLength = 10;
+        BlockReason000Tok: Label '000_NO', Locked = true, MaxLength = 10;
         BlockReason001Tok: Label '001', Locked = true, MaxLength = 10;
         BlockReason002Tok: Label '002', Locked = true, MaxLength = 10;
         BlockReason003Tok: Label '003', Locked = true, MaxLength = 10;
         BlockReason004Tok: Label '004', Locked = true, MaxLength = 10;
+        BlockReason006ORDTok: Label '006_ORD', Locked = true, MaxLength = 10;
+        BlockReason007PPPTok: Label '007_PPP', Locked = true, MaxLength = 10;
+        BlockReason008SHIPTok: Label '008_SHIP', Locked = true, MaxLength = 10;
+        BlockReason999TOTALTok: Label '999_TOTAL', Locked = true, MaxLength = 10;
         BlockReasonDFTok: Label 'DF', Locked = true, MaxLength = 10;
         BlockReasonKKTok: Label 'KK', Locked = true, MaxLength = 10;
         BlockReasonLUTok: Label 'LU', Locked = true, MaxLength = 10;
@@ -71,13 +75,17 @@ codeunit 5240954 "Sales Labels"
         // ========================================
         // CUSTOMER BLOCK REASON DESCRIPTIONS
         // ========================================
+        AllBlockedLbl: Label 'All blocked', MaxLength = 50;
         AllocationAndDeliveryBlockLbl: Label 'Allocation and delivery block', MaxLength = 50;
         DeliveryBlockLbl: Label 'Delivery block', MaxLength = 50;
         LogisticsChangeLbl: Label 'Logistics change', MaxLength = 50;
         NewApplicationLbl: Label 'New application', MaxLength = 50;
         NoBlockLbl: Label 'No Block', MaxLength = 50;
         OrderEntryBlockLbl: Label 'Order entry block', MaxLength = 50;
+        PickingProposalBlockedLbl: Label 'Picking proposal blocked', MaxLength = 50;
         PoorPayerLbl: Label 'Poor payer', MaxLength = 50;
+        SalesOrderBlockedLbl: Label 'Sales order blocked', MaxLength = 50;
+        ShipmentBlockedLbl: Label 'Shipment blocked', MaxLength = 50;
         SmallCustomerLbl: Label 'Small customer', MaxLength = 50;
 
         // ========================================
@@ -317,6 +325,26 @@ codeunit 5240954 "Sales Labels"
         exit(BlockReason004Tok);
     end;
 
+    procedure GetBlockReason006ORDTok(): Code[10]
+    begin
+        exit(BlockReason006ORDTok);
+    end;
+
+    procedure GetBlockReason007PPPTok(): Code[10]
+    begin
+        exit(BlockReason007PPPTok);
+    end;
+
+    procedure GetBlockReason008SHIPTok(): Code[10]
+    begin
+        exit(BlockReason008SHIPTok);
+    end;
+
+    procedure GetBlockReason999TOTALTok(): Code[10]
+    begin
+        exit(BlockReason999TOTALTok);
+    end;
+
     procedure GetBlockReasonDFTok(): Code[10]
     begin
         exit(BlockReasonDFTok);
@@ -378,6 +406,26 @@ codeunit 5240954 "Sales Labels"
     procedure GetPoorPayerLbl(): Text[50]
     begin
         exit(PoorPayerLbl);
+    end;
+
+    procedure GetSalesOrderBlockedLbl(): Text[50]
+    begin
+        exit(SalesOrderBlockedLbl);
+    end;
+
+    procedure GetPickingProposalBlockedLbl(): Text[50]
+    begin
+        exit(PickingProposalBlockedLbl);
+    end;
+
+    procedure GetShipmentBlockedLbl(): Text[50]
+    begin
+        exit(ShipmentBlockedLbl);
+    end;
+
+    procedure GetAllBlockedLbl(): Text[50]
+    begin
+        exit(AllBlockedLbl);
     end;
 
     // ========================================

@@ -3630,7 +3630,6 @@
         </trans-unit>
         <trans-unit id="Codeunit 1312350451 - NamedType 2074770615" maxwidth="10" size-unit="char" translate="yes" xml:space="preserve">
           <source>Adjustment</source>
-          <target>Regulierung</target>
           <target>Ausgleich</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory General Label Mgmt - NamedType AdjustmentLbl</note>
@@ -11728,7 +11727,6 @@
         </trans-unit>
         <trans-unit id="Codeunit 2720597081 - NamedType 2074770615" maxwidth="10" size-unit="char" translate="yes" xml:space="preserve">
           <source>Adjustment</source>
-          <target>Regulierung</target>
           <target>Ausgleich</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Label Mgmt - NamedType AdjustmentLbl</note>
