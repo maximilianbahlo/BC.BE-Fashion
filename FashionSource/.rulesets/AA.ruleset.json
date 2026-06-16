@@ -3,6 +3,11 @@
     "description": "Ruleset for AA Cop (https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/analyzers/codecop)",
     "rules": [
         {
+            "id": "AA0210",
+            "action": "None",
+            "justification": "[modified from Info] Avoid non-indexed fields into filtering."
+        },
+        {
             "id": "AA0247",
             "action": "None",
             "justification": "[modified from Info] Use namespaces to organize your code and isolate it from changes."
