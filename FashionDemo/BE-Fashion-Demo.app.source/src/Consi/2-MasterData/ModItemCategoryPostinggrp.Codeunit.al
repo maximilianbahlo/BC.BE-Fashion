@@ -38,6 +38,7 @@ codeunit 5240883 "Mod Item Category Postinggrp"
         SetupConsignmentVendor(VendorModule.CreateVendorEleganzBoutiqueGmbH());
         SetupConsignmentVendor(VendorModule.CreateVendorClassyTrendsGMBH());
         SetupConsignmentVendor(VendorModule.CreateVendorFashionistaStyleKG());
+        SetupConsignmentVendor(VendorModule.CreateVendorEleganceAGSpA());
 
         // Set Purchase Type on items used on Consigned Goods POs (needed in all modes)
         SetItemPurchaseType(FashionItem.CreateItemPulloverEthereal());

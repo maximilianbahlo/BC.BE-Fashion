@@ -16,12 +16,13 @@ codeunit 5240906 "Create Shipping Unit"
     var
         DemoToolHelper: Codeunit "Demo Tool Helper";
     begin
-        if DemoToolHelper.IsDataCreationTypeMinimal() then
-            exit;
-
         CreateShippingUnitPackageSmall();
         CreateShippingUnitPackageMedium();
         CreateShippingUnitPackageLarge();
+
+        if DemoToolHelper.IsDataCreationTypeMinimal() then
+            exit;
+
         CreateShippingUnitEuroPallet();
         CreateShippingUnitClothingBoxWithBar();
         CreateShippingUnitBag();

@@ -51,6 +51,7 @@ codeunit 5240959 "Warehouse Labels"
         // WAREHOUSE SETUP
         // ========================================
         MDEWarehouseJournalTok: Label 'MDE', Locked = true, MaxLength = 10;
+        ScanCodeWeightLbl: Label 'WEIGHT', MaxLength = 20;
 
     // ========================================
     // GETTERS: DEFICIENCY TASK CODES
@@ -188,5 +189,10 @@ codeunit 5240959 "Warehouse Labels"
     procedure GetMDEWarehouseJournal(): Code[10]
     begin
         exit(MDEWarehouseJournalTok);
+    end;
+
+    procedure GetScanCodeWeightLbl(): Text[20]
+    begin
+        exit(ScanCodeWeightLbl);
     end;
 }

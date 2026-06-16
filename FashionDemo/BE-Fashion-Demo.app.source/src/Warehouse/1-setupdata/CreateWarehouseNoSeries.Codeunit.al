@@ -66,7 +66,7 @@ codeunit 5240956 "Create Warehouse No Series"
         CoreNo.CreateNoSeriesCode(NoSeries, 'LOG-EING+', 'Gebuchter Wareneingang', true, false, 'GEWE000001', 'GEWE999999');
         WarehouseSetup.Validate("Posted Whse. Receipt Nos.", 'LOG-EING+');
         Clear(NoSeries);
-        CoreNo.CreateNoSeriesCode(NoSeries, 'LOG-AUSG', 'Gebuchter Wareneingang', true, false, 'GEWE000001', 'GEWE999999');
+        CoreNo.CreateNoSeriesCode(NoSeries, 'LOG-AUSG', 'Warenausgang', true, false, 'WA000001', 'WA999999');
         WarehouseSetup.Validate("Whse. Ship Nos.", 'LOG-AUSG');
 
         Clear(NoSeries);
@@ -78,22 +78,22 @@ codeunit 5240956 "Create Warehouse No Series"
 
         Clear(NoSeries);
         CoreNo.CreateNoSeriesCode(NoSeries, 'LOG-EINL+', 'Reg Einlagerung', true, false, 'REINL00001', 'REINL99999');
-        WarehouseSetup.Validate("Registered Whse. Pick Nos.", 'LOG-EINL+');
+        WarehouseSetup.Validate("Registered Whse. Put-away Nos.", 'LOG-EINL+');
         Clear(NoSeries);
         CoreNo.CreateNoSeriesCode(NoSeries, 'LOG-KOMM', 'Kommissionierung', true, false, 'KOMM000001', 'KOMM999999');
         WarehouseSetup.Validate("Whse. Pick Nos.", 'LOG-KOMM');
 
         Clear(NoSeries);
         CoreNo.CreateNoSeriesCode(NoSeries, 'LOG-KOMM+', 'Registr. Kommissionierung', true, false, 'REGK000001', 'REGK999999');
-        WarehouseSetup.Validate("Whse. Movement Nos.", 'LOG-KOMM+');
+        WarehouseSetup.Validate("Registered Whse. Pick Nos.", 'LOG-KOMM+');
 
         Clear(NoSeries);
-        CoreNo.CreateNoSeriesCode(NoSeries, 'LOG-LPUML', 'Registr. Lagerpl.-Umlagerung', true, false, 'RELU000001', 'RELU999999');
-        WarehouseSetup.Validate("Registered Whse. Movement Nos.", 'LOG-LPUML');
+        CoreNo.CreateNoSeriesCode(NoSeries, 'LOG-LPUML', 'Lagerpl.-Umlagerung', true, false, 'LPUML00001', 'LPUML99999');
+        WarehouseSetup.Validate("Whse. Movement Nos.", 'LOG-LPUML');
 
         Clear(NoSeries);
         CoreNo.CreateNoSeriesCode(NoSeries, 'LOG-LPUML+', 'Registr. Lagerpl.-Umlagerung', true, false, 'RELU000001', 'RELU999999');
-        WarehouseSetup.Validate("Whse. Receipt Nos.", 'LOG-LPUML+');
+        WarehouseSetup.Validate("Registered Whse. Movement Nos.", 'LOG-LPUML+');
 
         WarehouseSetup.Modify(false);
     end;
@@ -116,6 +116,8 @@ codeunit 5240956 "Create Warehouse No Series"
 
         BETFNWarehouseSetup.Validate("MDE Whse. J. Template", MDENoSeriesCode);
         BETFNWarehouseSetup.Validate("MDE Whse. J. Batch Name", MDENoSeriesCode);
+        BETFNWarehouseSetup.Validate("Whse. Cor. J. Template", MDENoSeriesCode);
+        BETFNWarehouseSetup.Validate("Whse. Cor. J. Batch Name", MDENoSeriesCode);
         BETFNWarehouseSetup.Modify(false);
     end;
 

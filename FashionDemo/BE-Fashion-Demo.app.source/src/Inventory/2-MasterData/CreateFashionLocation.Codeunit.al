@@ -884,6 +884,12 @@ codeunit 5594425 "Create Fashion Location"
         CreateOrUpdateBin(Location.Code, LabelMgmt.GetLoc03ShipmentBinTok(), LabelMgmt.GetLoc03ShipmentBinTok(), SelectBinType(false, true, false, false, LabelMgmt.GetAusgTok()), 200, false);
         Location.Validate("Shipment Bin Code", LabelMgmt.GetLoc03ShipmentBinTok());
 
+        AssignZoneToZoneGroup(Location."BET FN Allocation Zone Group", Location.Code, LabelMgmt.GetLoc03ShipmentBinTok());
+        Location.Validate("BET FN Available Invt Zn Gr", Location."BET FN Allocation Zone Group");
+
+        EnsureZoneGroup(CopyStr(Location.Code + 'SHIP', 1, 10), StrSubstNo(AllocationZoneDescriptionLbl, Location.Code));
+        AssignZoneToZoneGroup(CopyStr(Location.Code + 'SHIP', 1, 10), Location.Code, LabelMgmt.GetLoc03ShipmentBinTok());
+
         CreatePutAwayTemplateHeaderWithCode(PutAwayTemplateHeaderGlobal, LabelMgmt.GetLoc03PutAwayTemplateTok());
         CreatePutAwayTemplateLine(PutAwayTemplateHeaderGlobal, PutAwayTemplateLineGlobal, true, false, true, true, true, false);
         CreatePutAwayTemplateLine(PutAwayTemplateHeaderGlobal, PutAwayTemplateLineGlobal, true, false, true, true, false, false);
@@ -902,24 +908,32 @@ codeunit 5594425 "Create Fashion Location"
         ZoneGroupCode: Code[10];
     begin
         ZoneGroupCode := CopyStr(LocationCode + 'PICK', 1, 10);
+        EnsureZoneGroup(ZoneGroupCode, StrSubstNo(AllocationZoneDescriptionLbl, LocationCode));
+        AssignZoneToZoneGroup(ZoneGroupCode, LocationCode, ZoneCode);
+        exit(ZoneGroupCode);
+    end;
 
-        if not BETFNZoneGroupGlobal.Get(ZoneGroupCode) then begin
-            BETFNZoneGroupGlobal.Init();
-            BETFNZoneGroupGlobal.Validate(Code, ZoneGroupCode);
-            BETFNZoneGroupGlobal.Validate(Description, StrSubstNo(AllocationZoneDescriptionLbl, LocationCode));
-            BETFNZoneGroupGlobal.Insert(true);
-        end;
+    local procedure EnsureZoneGroup(ZoneGroupCode: Code[10]; Description: Text[50])
+    begin
+        if BETFNZoneGroupGlobal.Get(ZoneGroupCode) then
+            exit;
 
+        BETFNZoneGroupGlobal.Init();
+        BETFNZoneGroupGlobal.Validate(Code, ZoneGroupCode);
+        BETFNZoneGroupGlobal.Validate(Description, Description);
+        BETFNZoneGroupGlobal.Insert(true);
+    end;
+
+    local procedure AssignZoneToZoneGroup(ZoneGroupCode: Code[10]; LocationCode: Code[10]; ZoneCode: Code[10])
+    begin
         if BETFNZoneAssignedGlobal.Get(ZoneGroupCode, LocationCode, ZoneCode) then
-            exit(ZoneGroupCode);
+            exit;
 
         BETFNZoneAssignedGlobal.Init();
         BETFNZoneAssignedGlobal.Validate("Zone Group", ZoneGroupCode);
         BETFNZoneAssignedGlobal.Validate("Location Code", LocationCode);
         BETFNZoneAssignedGlobal.Validate("Zone Code", ZoneCode);
         BETFNZoneAssignedGlobal.Insert(true);
-
-        exit(ZoneGroupCode);
     end;
 
     local procedure CreateLocationCentralWarehouseBinManagedPickBins(LocationCode: Code[10]; ZoneCode: Code[10]; BinTypeCode: Code[10])

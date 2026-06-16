@@ -3154,6 +3154,18 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit All Address Labels - NamedType YokohamaLbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 900805479 - NamedType 3205308374" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Allocation %1</source>
+          <target>Zuordnung %1</target>
+          <note from="Developer" annotates="general" priority="2">%1 = Location Code</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Create Fashion Location - NamedType AllocationZoneDescriptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 900805479 - NamedType 631801445" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Location %1 does not exist.</source>
+          <target>Lagerort %1 existiert nicht.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = Location Code</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Create Fashion Location - NamedType LocationNotFoundErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 4285731724 - Method 1654868452 - NamedType 2827841590" size-unit="char" translate="yes" xml:space="preserve">
           <source>The GTIN must be given to create a GTIN record.</source>
           <target>Die GTIN muss angegeben werden, um einen GTIN-Datensatz zu erstellen.</target>
@@ -3635,7 +3647,7 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory General Label Mgmt - NamedType ApparelLbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1312350451 - NamedType 3438734565" maxwidth="10" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Codeunit 1312350451 - NamedType 3438734565" maxwidth="13" size-unit="char" translate="yes" xml:space="preserve">
           <source>ArcaneApparel</source>
           <target>ArcaneApparel</target>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -4009,7 +4021,7 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory General Label Mgmt - NamedType DrapesLbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1312350451 - NamedType 1085164112" maxwidth="10" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Codeunit 1312350451 - NamedType 1085164112" maxwidth="11" size-unit="char" translate="yes" xml:space="preserve">
           <source>DreamDrapes</source>
           <target>DreamDrapes</target>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -4261,7 +4273,7 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory General Label Mgmt - NamedType IndividualIdNumbersLbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1312350451 - NamedType 3874187660" maxwidth="10" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Codeunit 1312350451 - NamedType 3874187660" maxwidth="15" size-unit="char" translate="yes" xml:space="preserve">
           <source>InfinityInStyle</source>
           <target>InfinityInStyle</target>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -4419,7 +4431,7 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory General Label Mgmt - NamedType NebulaLbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1312350451 - NamedType 2192385808" maxwidth="10" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Codeunit 1312350451 - NamedType 2192385808" maxwidth="12" size-unit="char" translate="yes" xml:space="preserve">
           <source>NebulaNectar</source>
           <target>NebulaNectar</target>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -4582,7 +4594,7 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory General Label Mgmt - NamedType PantheonLbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1312350451 - NamedType 1370350446" maxwidth="10" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Codeunit 1312350451 - NamedType 1370350446" maxwidth="13" size-unit="char" translate="yes" xml:space="preserve">
           <source>PantheonPulse</source>
           <target>PantheonPulse</target>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -4888,7 +4900,7 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory General Label Mgmt - NamedType StellarSartorialLbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1312350451 - NamedType 3167433898" maxwidth="10" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Codeunit 1312350451 - NamedType 3167433898" maxwidth="13" size-unit="char" translate="yes" xml:space="preserve">
           <source>StellarStride</source>
           <target>StellarStride</target>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -5002,7 +5014,7 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory General Label Mgmt - NamedType VelvetVanguardLbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1312350451 - NamedType 4274427516" maxwidth="10" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Codeunit 1312350451 - NamedType 4274427516" maxwidth="11" size-unit="char" translate="yes" xml:space="preserve">
           <source>VelvetVerve</source>
           <target>VelvetVerve</target>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -5032,7 +5044,7 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory General Label Mgmt - NamedType VerveVistaLbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1312350451 - NamedType 177872246" maxwidth="10" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Codeunit 1312350451 - NamedType 177872246" maxwidth="11" size-unit="char" translate="yes" xml:space="preserve">
           <source>VerveVortex</source>
           <target>VerveVortex</target>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -5062,7 +5074,7 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory General Label Mgmt - NamedType VividWhimLbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1312350451 - NamedType 3847801986" maxwidth="10" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Codeunit 1312350451 - NamedType 3847801986" maxwidth="11" size-unit="char" translate="yes" xml:space="preserve">
           <source>VogueVortex</source>
           <target>VogueVortex</target>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -5176,12 +5188,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType BlackLineBusinessShirtLbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1009281046 - NamedType 920488060" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BLAZER</source>
-          <target>BLAZER</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType BlazerLbl</note>
-        </trans-unit>
         <trans-unit id="Codeunit 1009281046 - NamedType 2300995224" maxwidth="50" size-unit="char" translate="yes" xml:space="preserve">
           <source>Blazer Peggy</source>
           <target>Blazer Peggy</target>
@@ -5205,7 +5211,8 @@
           <target>Blazer Vortex</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType BlazerVortexLbl</note>
-        </trans-unit>`r`n        <trans-unit id="Codeunit 1009281046 - NamedType 335931562" maxwidth="50" size-unit="char" translate="yes" xml:space="preserve">
+        </trans-unit>
+        <trans-unit id="Codeunit 1009281046 - NamedType 335931562" maxwidth="50" size-unit="char" translate="yes" xml:space="preserve">
           <source>Blouse Bolivia</source>
           <target>Bluse Bolivia</target>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -5361,12 +5368,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType CowboybootLbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1009281046 - NamedType 294415556" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
-          <source>2</source>
-          <target>2</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType CreateItem2DescLbl</note>
-        </trans-unit>
         <trans-unit id="Codeunit 1009281046 - NamedType 3435329390" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
           <source>5000050</source>
           <target>5000050</target>
@@ -5409,42 +5410,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType CreateItemBlouseThreadsDescLbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1009281046 - NamedType 2525685782" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Caroline Stretch Jeans Pulse 2</source>
-          <target>Caroline Stretch Jeans Pulse 2</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType CreateItemCarolineStretchJeansPulse2DescLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1009281046 - NamedType 2386929492" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Caroline Stretch Jeans Pulse</source>
-          <target>Caroline Stretch Jeans Pulse</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType CreateItemCarolineStretchJeansPulseDescLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1009281046 - NamedType 1109656978" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Classic Suit Rift 2</source>
-          <target>Klassischer Anzug Rift 2</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType CreateItemClassicSuitRift2DescLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1009281046 - NamedType 330760368" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Classic Suit Rift</source>
-          <target>Klassischer Anzug Rift</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType CreateItemClassicSuitRiftDescLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1009281046 - NamedType 482545564" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Coat Theo Dream 2</source>
-          <target>Mantel Theo Dream 2</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType CreateItemCoatTheoDream2DescLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1009281046 - NamedType 503037742" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Coat Theo Dream</source>
-          <target>Mantel Theo Dream</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType CreateItemCoatTheoDreamDescLbl</note>
-        </trans-unit>
         <trans-unit id="Codeunit 1009281046 - NamedType 3228520221" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
           <source>Costume Epic</source>
           <target>Kostüm Epic</target>
@@ -5456,54 +5421,6 @@
           <target>Kostüm Rift</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType CreateItemCostumeRiftDescLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1009281046 - NamedType 2160622647" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Diament 1</source>
-          <target>Diament 1</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType CreateItemDiament1DescLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1009281046 - NamedType 2803603178" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Diament 2</source>
-          <target>Diament 2</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType CreateItemDiament2DescLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1009281046 - NamedType 4195817668" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Dunagrees Mosaic</source>
-          <target>Latzhose Mosaic</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType CreateItemDunagreesMosaicDescLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1009281046 - NamedType 2628480973" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Dungarees Echo</source>
-          <target>Latzhose Echo</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType CreateItemDungareesEchoDescLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1009281046 - NamedType 2039131945" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Elegant Striped Suit Rift 2</source>
-          <target>Eleganter Streifenanzug Rift 2</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType CreateItemElegantStripedSuitRift2DescLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1009281046 - NamedType 4082451935" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Elegant Striped Suit Rift</source>
-          <target>Eleganter Streifenanzug Rift</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType CreateItemElegantStripedSuitRiftDescLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1009281046 - NamedType 3806458466" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Hat Stellar</source>
-          <target>Hut Stellar</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType CreateItemHatStellarDescLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1009281046 - NamedType 1729444848" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Jeans Pantheon 2</source>
-          <target>Jeans Pantheon 2</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType CreateItemJeansPantheon2DescLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 1009281046 - NamedType 2527149698" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
           <source>Jeans Pantheon</source>
@@ -5517,29 +5434,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType CreateItemJeansVividDescLbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1009281046 - NamedType 4063184804" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Mens Suit Ethereal 2</source>
-          <target>Herrenanzug Ethereal 2</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType CreateItemMensSuitEthereal2DescLbl</note>
-        </trans-unit>
         <trans-unit id="Codeunit 1009281046 - NamedType 60539958" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
           <source>Mens Suit Ethereal</source>
           <target>Herrenanzug Ethereal</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType CreateItemMensSuitEtherealDescLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1009281046 - NamedType 467607854" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Pant Brenda Pulse 2</source>
-          <target>Hose Brenda Pulse 2</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType CreateItemPantBrendaPulse2DescLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1009281046 - NamedType 1626047660" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Pant Brenda Pulse</source>
-          <target>Hose Brenda Pulse</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType CreateItemPantBrendaPulseDescLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 1009281046 - NamedType 1004344552" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
           <source>Pant Cipher</source>
@@ -5577,12 +5476,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType CreateItemPantRhapsodyDescLbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1009281046 - NamedType 3817592238" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Pullover Drapes 2</source>
-          <target>Pullover Drapes 2</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType CreateItemPulloverDrapes2DescLbl</note>
-        </trans-unit>
         <trans-unit id="Codeunit 1009281046 - NamedType 1794049324" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
           <source>Pullover Drapes</source>
           <target>Pullover Drapes</target>
@@ -5607,41 +5500,17 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType CreateItemShirtKoutureDescLbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1009281046 - NamedType 3505572200" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Shirt Mytikas 2</source>
-          <target>Hemd Mytikas 2</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType CreateItemShirtMytikas2DescLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1009281046 - NamedType 4082696503" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Shirt Mytikas 3</source>
-          <target>Hemd Mytikas 3</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType CreateItemShirtMytikas3DescLbl</note>
-        </trans-unit>
         <trans-unit id="Codeunit 1009281046 - NamedType 983437562" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
           <source>Shirt Mytikas</source>
           <target>Hemd Mytikas</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType CreateItemShirtMytikasDescLbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1009281046 - NamedType 2350978120" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Skirt Alina 2</source>
-          <target>Rock Alina 2</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType CreateItemSkirtAlina2DescLbl</note>
-        </trans-unit>
         <trans-unit id="Codeunit 1009281046 - NamedType 85360445" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
           <source>Skirt Alina Mirage</source>
           <target>Rock Alina Mirage</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType CreateItemSkirtAlinaMirageDescLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1009281046 - NamedType 2580794891" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Skirt Craze 3</source>
-          <target>Rock Craze 3</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType CreateItemSkirtCraze3DescLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 1009281046 - NamedType 573702670" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
           <source>Skirt Craze</source>
@@ -5660,18 +5529,6 @@
           <target>Rock</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType CreateItemSkirtDescLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1009281046 - NamedType 2267752810" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Skirt Drapes 2</source>
-          <target>Rock Drapes 2</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType CreateItemSkirtDrapes2DescLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1009281046 - NamedType 4146870009" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Skirt Drapes 3</source>
-          <target>Rock Drapes 3</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType CreateItemSkirtDrapes3DescLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 1009281046 - NamedType 821800008" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
           <source>Skirt Drapes</source>
@@ -5727,12 +5584,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType CreateItemTopDrapesDescLbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1009281046 - NamedType 1762748164" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Tshirt Basic Raiment</source>
-          <target>T-Shirt Basic Raiment</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType CreateItemTshirtBasicRaimentDescLbl</note>
-        </trans-unit>
         <trans-unit id="Codeunit 1009281046 - NamedType 4184845778" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
           <source>Tshirt Classic</source>
           <target>T-Shirt Classic</target>
@@ -5744,12 +5595,6 @@
           <target>T-Shirt Rhapsody</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType CreateItemTShirtRhapsodyDescLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1009281046 - NamedType 1585804677" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Tshirt Shirt Nexus</source>
-          <target>T-Shirt Shirt Nexus</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType CreateItemTshirtShirtNexusDescLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 1009281046 - NamedType 2446704568" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
           <source>Tshirt Shirt Rhapsody</source>
@@ -5775,29 +5620,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType CreateItemVestRadiantDescLbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1009281046 - NamedType 644543699" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Womens Coat Ember 2</source>
-          <target>Damenmantel Ember 2</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType CreateItemWomensCoatEmber2DescLbl</note>
-        </trans-unit>
         <trans-unit id="Codeunit 1009281046 - NamedType 1380082493" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
           <source>Womens Coat Ember</source>
           <target>Damenmantel Ember</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType CreateItemWomensCoatEmberDescLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1009281046 - NamedType 1303852131" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Work Jacket Mosaic 2</source>
-          <target>Arbeitsjacke Mosaic 2</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType CreateItemWorkJacketMosaic2DescLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1009281046 - NamedType 3071843245" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Work Jacket Mosaic</source>
-          <target>Arbeitsjacke Mosaic</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType CreateItemWorkJacketMosaicDescLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 1009281046 - NamedType 3144004130" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
           <source>Sweatshirt Drapes</source>
@@ -5846,7 +5673,8 @@
           <target>Dress Whimsy</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType DressWhimsyLbl</note>
-        </trans-unit>        <trans-unit id="Codeunit 1009281046 - NamedType 1815537774" maxwidth="50" size-unit="char" translate="yes" xml:space="preserve">
+        </trans-unit>
+        <trans-unit id="Codeunit 1009281046 - NamedType 1815537774" maxwidth="50" size-unit="char" translate="yes" xml:space="preserve">
           <source>Dress Without Sleeves</source>
           <target>Kleid ohne Ärmel</target>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -6620,18 +6448,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType SoftSocksLbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1009281046 - NamedType 3680954056" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Sport Quarter 2 Pair</source>
-          <target>Sport Quarter 2 Paar</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType SportQuarter2PairLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1009281046 - NamedType 1824673415" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Sport Quarter 3 Pair</source>
-          <target>Sport Quarter 3 Paar</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType SportQuarter3PairLbl</note>
-        </trans-unit>
         <trans-unit id="Codeunit 1009281046 - NamedType 33469072" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
           <source>Sport Quarter</source>
           <target>Sport Quarter</target>
@@ -6668,12 +6484,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType SweatshirtLbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1009281046 - NamedType 3511043523" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Swimsuit</source>
-          <target>Badeanzug</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType SwimsuitLbl</note>
-        </trans-unit>
         <trans-unit id="Codeunit 1009281046 - NamedType 257174973" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
           <source>Swimwear</source>
           <target>Bademode</target>
@@ -6697,12 +6507,6 @@
           <target>Test Artikel Aa</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType TestItemAaLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1009281046 - NamedType 4055747475" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Top</source>
-          <target>Top</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType TopLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 1009281046 - NamedType 1866538652" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
           <source>Top Long Top</source>
@@ -6745,12 +6549,6 @@
           <target>T-Shirt Lot</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType TshirtLotLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1009281046 - NamedType 2599452642" maxwidth="50" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Tshirt Shirt</source>
-          <target>T-Shirt Shirt</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType TshirtShirtLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 1009281046 - NamedType 1075500939" maxwidth="50" size-unit="char" translate="yes" xml:space="preserve">
           <source>T Shirt With Print</source>
@@ -6853,12 +6651,6 @@
           <target>Damenbekleidung Gr. 9</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType WomensClothingSize9Lbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1009281046 - NamedType 356675770" maxwidth="30" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Womens Coat</source>
-          <target>Damenmantel</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType WomensCoatLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 1009281046 - NamedType 4128622216" maxwidth="30" size-unit="char" translate="yes" xml:space="preserve">
           <source>Womens Jeans</source>
@@ -17351,6 +17143,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Warehouse Labels - NamedType ReceiverNotPrintedLbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 3639031772 - NamedType 4251181716" maxwidth="20" size-unit="char" translate="yes" xml:space="preserve">
+          <source>WEIGHT</source>
+          <target>GEWICHT</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Warehouse Labels - NamedType ScanCodeWeightLbl</note>
+        </trans-unit>
         <trans-unit id="Codeunit 3639031772 - NamedType 3945818652" maxwidth="50" size-unit="char" translate="yes" xml:space="preserve">
           <source>Small tests</source>
           <target>Kleine Tests</target>
@@ -17564,20 +17362,7 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet BET FD Permissions - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Codeunit 900805479 - NamedType 3205308374" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Allocation %1</source>
-          <target>Zuordnung %1</target>
-          <note from="Developer" annotates="general" priority="2">%1 = Location Code</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Create Fashion Location - NamedType AllocationZoneDescriptionLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 900805479 - NamedType 631801445" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Location %1 does not exist.</source>
-          <target>Lagerort %1 existiert nicht.</target>
-          <note from="Developer" annotates="general" priority="2">%1 = Location Code</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Create Fashion Location - NamedType LocationNotFoundErr</note>
-        </trans-unit>
       </group>
     </body>
   </file>
 </xliff>
-
