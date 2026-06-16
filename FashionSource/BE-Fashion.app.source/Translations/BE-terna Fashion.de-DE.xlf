@@ -175860,14 +175860,12 @@
         <trans-unit id="Codeunit 1936915340 - Method 2201827509 - NamedType 636024766" size-unit="char" translate="yes" xml:space="preserve">
           <source>Active Location,Active Price Management,Active Item</source>
           <target state="needs-adaptation">Lagerort, Preisverwaltung, Artikel</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Price Mgt - Method CompleteOpenYesNo - NamedType SelectItemsToCompleteQst</note>
         </trans-unit>
         <trans-unit id="Codeunit 1936915340 - Method 2201827509 - NamedType 3742871568" size-unit="char" translate="yes" xml:space="preserve">
           <source>Active Location,Active Price Management</source>
           <target state="needs-adaptation">Lagerort, Preisverwaltung</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Price Mgt - Method CompleteOpenYesNo - NamedType SelectPriceMgtsToCompleteQst</note>
         </trans-unit>
@@ -188380,6 +188378,18 @@
           <target state="translated">Zurücksetzen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collection Card - Action Reopen Status - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3960511379 - Action 340043161 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Opens a visual overview of the items associated with this collection.</source>
+          <target state="translated">Öffnet einen visuellen Überblick über die bestellten Kollektions-Artikel in Einkaufszeilen.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collection Card - Action Visual Overview - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3960511379 - Action 340043161 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Visual Overview</source>
+          <target state="translated">Visuelle Übersicht</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collection Card - Action Visual Overview - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3960511379 - Action 3383493608 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Process</source>
@@ -236742,14 +236752,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Pickg Prpsl Line FactB - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 593874976 - Control 4003178191 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Allocateable Quantity.</source>
-          <target state="translated">Gibt die allokateable Menge an.</target>
+          <source>Specifies the remaining quantity of this item and variant for the current location that is still available for allocation. Calculated as the location inventory (respecting any Allocation Zone Group) minus outstanding warehouse shipment quantities and quantities already allocated on open picking proposal lines.</source>
+          <target state="needs-adaptation">Gibt die allokateable Menge an.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Pickg Prpsl Line FactB - Control Allocateable Qty. - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 593874976 - Control 4003178191 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Quantity Allocateable</source>
-          <target state="translated">Zuteilbare Menge</target>
+          <source>Allocatable Quantity</source>
+          <target state="needs-adaptation">Zuteilbare Menge</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Pickg Prpsl Line FactB - Control Allocateable Qty. - Property Caption</note>
         </trans-unit>
@@ -305567,6 +305579,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Regd Whse Actl Ln Ext - Field BET FN Size Run - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 3615795481 - Field 3583292485 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3893619904">
+          <source>Specifies that this line has been skipped in the warehouse activity during the mde picking process.</source>
+          <target state="translated">Gibt an, dass diese Zeile bei der Kommissionierung im Lager übersprungen wurde.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Regd Whse Actl Ln Ext - Field BET FN Skipped - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3615795481 - Field 3583292485 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3893619904">
+          <source>Skipped</source>
+          <target state="translated">Übersprungen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Regd Whse Actl Ln Ext - Field BET FN Skipped - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 870951369 - Field 4161767922 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4046772223">
           <source>Specifies the Email Attachment Type.</source>
           <target state="translated">Gibt den E-Mail-Anhangstyp an.</target>
@@ -316036,6 +316060,18 @@
           <target state="translated">Größengangcode</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Warehouse Activ Ln Ext - Field BET FN Size Run - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2847954984 - Field 3583292485 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2624270058">
+          <source>Specifies that this line has been skipped in the warehouse activity during the mde picking process.</source>
+          <target state="translated">Gibt an, dass diese Zeile bei der Kommissionierung im Lager übersprungen wurde.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Warehouse Activ Ln Ext - Field BET FN Skipped - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2847954984 - Field 3583292485 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2624270058">
+          <source>Skipped</source>
+          <target state="translated">Übersprungen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Warehouse Activ Ln Ext - Field BET FN Skipped - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 1949573837 - Field 2822125929 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1535614531">
           <source>Closed by Entry No.</source>
