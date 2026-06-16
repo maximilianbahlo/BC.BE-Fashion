@@ -54,6 +54,9 @@ table 5407650 "BET FN Purchase Order Spt Hdr"
             trigger OnValidate()
             begin
                 UpdatePurchaseOrderSplitLines(Rec, FieldNo("Expected Receipt Date"));
+
+                if ("Expected Receipt Date" <> 0D) and (CurrFieldNo = FieldNo("Expected Receipt Date")) then
+                    CalcLeadTime(FieldNo("Expected Receipt Date"));
             end;
         }
         field(6; "Source Document No."; Code[20])
@@ -153,7 +156,7 @@ table 5407650 "BET FN Purchase Order Spt Hdr"
                 TestField(Finished, false);
                 UpdatePurchaseOrderSplitLines(Rec, FieldNo("Shipment Date Ex Work"));
 
-                if "Shipment Date Ex Work" <> 0D then
+                if ("Shipment Date Ex Work" <> 0D) and (CurrFieldNo = FieldNo("Shipment Date Ex Work")) then
                     CalcLeadTime(FieldNo("Shipment Date Ex Work"));
             end;
         }
