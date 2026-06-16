@@ -13,7 +13,6 @@ table 5138708 "BET FN Collection Header"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions =
-#pragma warning disable AL0432
         tabledata "BET FN Collection Delivery Tms" = d,
         tabledata "BET FN Collection Line" = rd,
         tabledata "BET FN Colour" = r,
@@ -71,13 +70,18 @@ table 5138708 "BET FN Collection Header"
         }
         field(7; Theme; Code[20])
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#35451 Pending removal - Reason: deprecated (will be removed in [30.1])';
+            ObsoleteTag = '28.1';
             Caption = 'Theme';
             TableRelation = "BET FN Collection Themes";
             ToolTip = 'Specifies the Theme.';
         }
         field(8; "Theme Description"; Text[250])
         {
-
+            ObsoleteState = Pending;
+            ObsoleteReason = '#35451 Pending removal - Reason: deprecated (will be removed in [30.1])';
+            ObsoleteTag = '28.1';
             CalcFormula = lookup("BET FN Collection Themes".Description where(Code = field(Theme)));
             Caption = 'Theme Description';
             Editable = false;
@@ -125,9 +129,7 @@ table 5138708 "BET FN Collection Header"
 
     trigger OnDelete()
     var
-#pragma warning disable AL0432
         CollDeliveryTerms_LT: Record "BET FN Collection Delivery Tms";
-#pragma warning restore AL0432
         CollectionLine_LT: Record "BET FN Collection Line";
         Item_LT: Record Item;
     begin

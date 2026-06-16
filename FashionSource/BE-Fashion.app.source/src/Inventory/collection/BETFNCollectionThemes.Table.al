@@ -4,7 +4,9 @@
 /// </summary>
 table 5138707 "BET FN Collection Themes"
 {
-
+    ObsoleteState = Pending;
+    ObsoleteReason = '#35451 Pending removal - Reason: deprecated (will be removed in [30.1])';
+    ObsoleteTag = '28.1';
     Caption = 'Theme';
     DrillDownPageId = "BET FN Collection Themes";
     LookupPageId = "BET FN Collection Themes";

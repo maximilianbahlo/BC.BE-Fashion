@@ -775,6 +775,10 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("Collection Themes2")
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#35451 Pending removal - Reason: deprecated (will be removed in [30.1])';
+                    ObsoleteTag = '28.1';
+                    Visible = false;
                     ApplicationArea = All;
                     Caption = 'Collection Themes';
                     ToolTip = 'Collection Themes.';

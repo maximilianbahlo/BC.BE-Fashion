@@ -232,7 +232,9 @@ table 5407520 "BET FN Item Search"
         }
         field(1016; "Main Collection Filter"; Code[50])
         {
-
+            ObsoleteState = Pending;
+            ObsoleteReason = '#35451 Pending removal - Reason: deprecated (will be removed in [30.1])';
+            ObsoleteTag = '28.1';
             Caption = 'Main Collection Filter';
             FieldClass = FlowFilter;
             TableRelation = "BET FN Collection Themes";

@@ -4,11 +4,14 @@
 /// </summary>
 page 5138723 "BET FN Collection Themes"
 {
+    ObsoleteState = Pending;
+    ObsoleteReason = '#35451 Pending removal - Reason: deprecated (will be removed in [30.1])';
+    ObsoleteTag = '28.1';
     ApplicationArea = All;
     Caption = 'Theme';
     PageType = List;
     SourceTable = "BET FN Collection Themes";
-    UsageCategory = Lists;
+    UsageCategory = None;
     Extensible = true;
 
     layout

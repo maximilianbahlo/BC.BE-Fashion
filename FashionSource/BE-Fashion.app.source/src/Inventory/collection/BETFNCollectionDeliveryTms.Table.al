@@ -4,9 +4,6 @@
 /// </summary>
 table 5138711 "BET FN Collection Delivery Tms"
 {
-    ObsoleteState = Pending;
-    ObsoleteReason = '#35451 Pending removal - Not used (30.0)';
-    ObsoleteTag = '28.0';
     Caption = 'Collection Delivery Terms';
     DrillDownPageId = "BET FN Collection Delivery Tms";
     LookupPageId = "BET FN Collection Delivery Tms";

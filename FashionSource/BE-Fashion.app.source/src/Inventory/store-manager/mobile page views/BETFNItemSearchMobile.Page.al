@@ -897,6 +897,7 @@ page 5407555 "BET FN Item Search Mobile"
         BETFNItemSearchGlobal.SetRange("Collection No. Filter", CopyStr(CollectionFilter, 1, 10));
     end;
 
+    [Obsolete('#35451 Pending removal - Reason: deprecated (will be removed in [30.1])', '28.1')]
     procedure SetThemeFilter(ThemeFilter: Text[1024])
     begin
         BETFNItemSearchGlobal.SetFilter("Main Collection Filter", CopyStr(ThemeFilter, 1, 50));

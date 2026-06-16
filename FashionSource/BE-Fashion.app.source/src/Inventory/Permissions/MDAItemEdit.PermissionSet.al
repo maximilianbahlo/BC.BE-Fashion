@@ -9,12 +9,12 @@ permissionset 5079217 "MDA-Item - Edit"
     IncludedPermissionSets = "MDA-Item - View";
     Permissions =
         tabledata "BET FN Brands Assigned" = RIMD,
-#pragma warning disable AL0432
         tabledata "BET FN Collection Delivery Tms" = RIMD,
-#pragma warning restore AL0432
         tabledata "BET FN Collection Header" = RIMD,
         tabledata "BET FN Collection Line" = RIMD,
+#pragma warning disable AL0432
         tabledata "BET FN Collection Themes" = RIMD,
+#pragma warning restore AL0432
         tabledata "BET FN Colours Assigned" = RIMD,
         tabledata "BET FN Correction Entry Item" = RIMD,
         tabledata "BET FN Country Size Tranln" = RIMD,

@@ -34,9 +34,17 @@ page 5407889 "BET FN Collection Card"
                 }
                 field(Theme; Rec.Theme)
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#35451 Pending removal - Reason: deprecated (will be removed in [30.1])';
+                    ObsoleteTag = '28.1';
+                    Visible = false;
                 }
                 field("Theme Description"; Rec."Theme Description")
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#35451 Pending removal - Reason: deprecated (will be removed in [30.1])';
+                    ObsoleteTag = '28.1';
+                    Visible = false;
                 }
                 field(Season; Rec.Season)
                 {
@@ -146,13 +154,9 @@ page 5407889 "BET FN Collection Card"
             {
                 action("Delivery Date")
                 {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#35451 Pending removal - not used (30.0)';
-                    ObsoleteTag = '28.0';
                     Caption = 'Delivery Date';
                     ToolTip = 'Show Collection Delivery Terms';
                     Image = Calendar;
-                    Visible = false;
                     RunObject = page "BET FN Collection Delivery Tms";
                     RunPageLink = "Collection Code" = field("No.");
                 }
@@ -171,6 +175,9 @@ page 5407889 "BET FN Collection Card"
                 {
                 }
                 actionref(VisualOverview_Promoted; "Visual Overview")
+                {
+                }
+                actionref("Delivery Date_Promoted"; "Delivery Date")
                 {
                 }
             }
