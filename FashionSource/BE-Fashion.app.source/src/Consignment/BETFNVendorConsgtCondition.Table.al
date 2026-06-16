@@ -126,11 +126,11 @@ table 5079318 "BET FN Vendor Consgt Condition"
         Vendor: Record Vendor;
         FutureValidityErr: Label 'New records must always have validity in the future.';
         InsertErr: Label 'There must not be 2 records with the same Vendor No., Starting and Ending Date.';
-        NotConsignmentVendorErr: Label 'Vendor must be a consignment Vendor.';
+        NotConsignmentVendorErr: Label 'Vendor %1 (%2) is not configured as a consignment vendor. Open the vendor card and set ''Retail Consignment Type'' to a consignment value before adding a ''Vendor Consignment Condition''.', Comment = '%1 = Vendor No.; %2 = Vendor Name';
     begin
         Vendor.Get("Vendor No.");
         if (Vendor."BET FN Retail Consignment Type" = Vendor."BET FN Retail Consignment Type"::" ") then
-            Error(NotConsignmentVendorErr);
+            Error(NotConsignmentVendorErr, Vendor."No.", Vendor.Name);
 
         BETFNVendorConsgtCondition.Reset();
         BETFNVendorConsgtCondition.SetRange("Vendor No.", "Vendor No.");

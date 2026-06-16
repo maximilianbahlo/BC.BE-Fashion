@@ -20,15 +20,15 @@ codeunit 5079325 "BET FN Consgt Calc Mgt" implements "BET FN Consignment Calcula
     var
         Vendor: Record Vendor;
         EmptyDateErr: Label 'The date can''t be empty.';
-        NoConsgtCondForDateErr: Label 'Vendor has no consignment condition for the given date.';
-        NotConsignmentVendorErr: Label 'Vendor must be a consignment Vendor.';
-        NoVendorErr: Label 'The Vendor does not exist.';
+        NoConsgtCondForDateErr: Label 'No valid ''Vendor Consignment Condition'' was found for vendor %1 (%2) on %3. Add a condition that covers this date on the vendor card.', Comment = '%1 = Vendor No.; %2 = Vendor Name; %3 = Date';
+        NotConsignmentVendorErr: Label 'Vendor %1 (%2) is not configured as a consignment vendor. Open the vendor card and set ''Retail Consignment Type'' to a consignment value, then add an entry on ''Vendor Consignment Condition''.', Comment = '%1 = Vendor No.; %2 = Vendor Name';
+        NoVendorErr: Label 'Vendor %1 does not exist.', Comment = '%1 = Vendor No.';
     begin
         if not Vendor.Get("Vendor No.") then
-            Error(NoVendorErr)
-        else
-            if (Vendor."BET FN Retail Consignment Type" = Vendor."BET FN Retail Consignment Type"::" ") then
-                Error(NotConsignmentVendorErr);
+            Error(NoVendorErr, "Vendor No.");
+
+        if Vendor."BET FN Retail Consignment Type" = Vendor."BET FN Retail Consignment Type"::" " then
+            Error(NotConsignmentVendorErr, Vendor."No.", Vendor.Name);
 
         if (Date = 0D) then
             Error(EmptyDateErr);
@@ -40,7 +40,7 @@ codeunit 5079325 "BET FN Consgt Calc Mgt" implements "BET FN Consignment Calcula
         BETFNVendorConsgtCondition.SetFilter(BETFNVendorConsgtCondition."Ending Date", '>=%1|%2', Date, 0D);
 
         if not BETFNVendorConsgtCondition.FindLast() then
-            Error(NoConsgtCondForDateErr);
+            Error(NoConsgtCondForDateErr, Vendor."No.", Vendor.Name, Date);
     end;
 
     /// <summary>
