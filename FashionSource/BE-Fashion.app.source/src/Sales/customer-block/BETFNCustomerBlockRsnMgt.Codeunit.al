@@ -360,6 +360,52 @@ codeunit 5138653 "BET FN Customer Block Rsn Mgt"
         end;
     end;
 
+    procedure NotifyCustomerBlockReasonRestrictions(SalesHeader_PT: Record "Sales Header"; Customer_PT: Record Customer)
+    var
+        BETFNCustomerBlockReason_LT: Record "BET FN Customer Block Reason";
+        BlockNotification_L: Notification;
+        RestrictionList_L: Text;
+        CustomerBlockReasonRestrictionsNotificationMsg: Label 'Customer %1 %2 is restricted for %3.', Comment = '%1=Customer No., %2=Customer Name, %3=applicable restriction(s), e.g. order processing, allocation, delivery';
+        BlockOrderTxt: Label 'order processing', Comment = 'Restriction label for customer block reason - Block Order';
+        BlockAllocationTxt: Label 'allocation', Comment = 'Restriction label for customer block reason - Block Allocation';
+        BlockShipmentTxt: Label 'delivery', Comment = 'Restriction label for customer block reason - Block Shipment';
+        CustomerBlockReasonNotificationIdTok: Label 'cda4b8e0-3f72-4e9a-b521-1f4a6c8d0e7b', Locked = true;
+    begin
+        if not GuiAllowed() then
+            exit;
+
+        if SalesHeader_PT."BET FN Customer Block Rsn Code" = '' then
+            exit;
+
+        BETFNCustomerBlockReason_LT.SetLoadFields("Block Order", "Block Allocation", "Block Shipment");
+        if not BETFNCustomerBlockReason_LT.Get(SalesHeader_PT."BET FN Customer Block Rsn Code") then
+            exit;
+
+        if not (BETFNCustomerBlockReason_LT."Block Order" or BETFNCustomerBlockReason_LT."Block Allocation" or BETFNCustomerBlockReason_LT."Block Shipment") then
+            exit;
+
+        if BETFNCustomerBlockReason_LT."Block Order" then
+            RestrictionList_L := BlockOrderTxt;
+        if BETFNCustomerBlockReason_LT."Block Allocation" then begin
+            if RestrictionList_L <> '' then
+                RestrictionList_L += ', ';
+            RestrictionList_L += BlockAllocationTxt;
+        end;
+        if BETFNCustomerBlockReason_LT."Block Shipment" then begin
+            if RestrictionList_L <> '' then
+                RestrictionList_L += ', ';
+            RestrictionList_L += BlockShipmentTxt;
+        end;
+
+        BlockNotification_L.Id := CustomerBlockReasonNotificationIdTok;
+        BlockNotification_L.Message := StrSubstNo(CustomerBlockReasonRestrictionsNotificationMsg,
+            Customer_PT."No.",
+            Customer_PT.Name,
+            RestrictionList_L);
+        BlockNotification_L.Scope := NotificationScope::LocalScope;
+        BlockNotification_L.Send();
+    end;
+
     #region Events
     [IntegrationEvent(false, false)]
     local procedure OnBeforeSetBlockReasonFromCustomer(var SalesHeader_PT: Record "Sales Header"; Customer_PT: Record Customer; var IsHandled: Boolean)

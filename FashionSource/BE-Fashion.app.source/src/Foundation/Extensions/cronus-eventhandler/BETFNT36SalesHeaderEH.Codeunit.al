@@ -225,6 +225,9 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
         // [customer-block] Set "Customer Block Reason Code".
         CustomerBlockReasonMgt_LC.SetBlockReasonFromCustomer(SalesHeader, Customer);
 
+        // [customer-block] Notify user about customer block reason restrictions.
+        CustomerBlockReasonMgt_LC.NotifyCustomerBlockReasonRestrictions(SalesHeader, Customer);
+
         // [distribution] Set "Block Order".
         BETFNBlockOrderMgt.SetBlockOrderFromCustomer(SalesHeader, Customer);
 
