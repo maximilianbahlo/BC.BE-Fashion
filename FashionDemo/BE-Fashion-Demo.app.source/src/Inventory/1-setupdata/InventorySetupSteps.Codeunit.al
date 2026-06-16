@@ -1,13 +1,15 @@
 namespace BeTerna.Fashion.Demo.Inventory;
 
 using BeTerna.Fashion.Demo.Core;
+using Microsoft.Inventory.Setup;
 using Microsoft.Inventory.Tracking;
 
 codeunit 5240884 "Inventory Setup Steps"
 {
     Access = Internal;
     Permissions =
-        tabledata "Item Tracking Code" = ri;
+        tabledata "Item Tracking Code" = ri,
+        tabledata "Inventory Setup" = rm;
 
     var
         NoSeriesLbl: Codeunit "No Series Labels";
@@ -16,6 +18,7 @@ codeunit 5240884 "Inventory Setup Steps"
     begin
         CreateItemTrackingCodeForGroupIdent();
         CreateItemTrackingCodeForSingleIdent();
+        SetInventoryUseOfMasterData();
     end;
 
     local procedure CreateItemTrackingCodeForGroupIdent()
@@ -48,5 +51,15 @@ codeunit 5240884 "Inventory Setup Steps"
         ItemTrackingCode.Validate("Lot Specific Tracking", false);
         ItemTrackingCode.Validate("Use Expiration Dates", false);
         ItemTrackingCode.Insert(true);
+    end;
+
+    local procedure SetInventoryUseOfMasterData()
+    var
+        InventorySetup: Record "Inventory Setup";
+    begin
+        if InventorySetup.Get() then begin
+            InventorySetup.Validate("BET FN Use Of Master Data", InventorySetup."BET FN Use Of Master Data"::"Master Data");
+            InventorySetup.Modify(false);
+        end;
     end;
 }
