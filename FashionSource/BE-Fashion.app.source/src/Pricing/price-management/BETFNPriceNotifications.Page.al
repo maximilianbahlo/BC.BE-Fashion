@@ -14,11 +14,8 @@ page 5407572 "BET FN Price Notifications"
     InsertAllowed = false;
     DeleteAllowed = false;
     ModifyAllowed = false;
-    Permissions = tabledata "BET FN Fashion Setup" = r,
-                      tabledata "BET FN Posted Price Mgt Header" = r,
-                      tabledata "BET FN Price Mgt Header" = r,
+    Permissions = tabledata "BET FN Price Mgt Header" = r,
                       tabledata "BET FN Price Notif. Buffer" = rid,
-                      tabledata Item = r,
                       tabledata "Item Variant" = r;
 
     layout

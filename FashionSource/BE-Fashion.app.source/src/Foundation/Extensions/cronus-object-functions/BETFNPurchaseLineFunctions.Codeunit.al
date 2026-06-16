@@ -20,7 +20,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         tabledata "BET FN Vendor Colour" = ri,
         tabledata "BET FN Vendor Colours Assigned" = ri,
         tabledata "Currency" = r,
-        tabledata "General Ledger Setup" = r,
         tabledata "Item" = r,
         tabledata "Item Category" = r,
         tabledata "Item Reference" = r,

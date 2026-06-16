@@ -4,7 +4,6 @@
     Subtype = Install;
     Permissions = tabledata "BET FN BE Warehouse Setup" = ri,
         tabledata "BET FN Commission Setup" = ri,
-        tabledata "BET FN Control Line Co Setup" = ri,
         tabledata "BET FN EDI Error Codes Setup" = ri,
         tabledata "BET FN EDI Setup" = ri,
         tabledata "BET FN Fashion Setup" = rmi,
@@ -20,7 +19,6 @@
         tabledata "BET FN Providing Setup" = ri,
         tabledata "BET FN Quality Check Setup" = ri,
         tabledata "BET FN Scan Check Source Table" = ri,
-        tabledata "BET FN Store Mgt Cue" = r,
         tabledata "Purchases & Payables Setup" = ri,
         tabledata "Report Selections" = rid,
         tabledata "Sales & Receivables Setup" = ri;

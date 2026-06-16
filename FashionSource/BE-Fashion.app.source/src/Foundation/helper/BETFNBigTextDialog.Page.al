@@ -44,9 +44,9 @@ page 5232592 "BET FN BigText Dialog"
 
     procedure GetBigTextLines(var CommentLine_PTT: Record "Comment Line" temporary)
     var
+        TypeHelper: Codeunit "Type Helper";
         BigText_L: BigText;
         CR_L: Char;
-        LF_L: Char;
         NextLineStartPos_L: Integer;
         Comment: Text;
     begin
@@ -55,7 +55,6 @@ page 5232592 "BET FN BigText Dialog"
         CommentLine_PTT."Line No." := 0;
 
         CR_L := 13;
-        LF_L := 10;
         // if MaxLineLength_G = 0 then
         //  MaxLineLength_G := MaxStrLen(CommentLine_PTT.Comment);
 
@@ -67,7 +66,7 @@ page 5232592 "BET FN BigText Dialog"
 
             NextLineStartPos_L := BigText_L.TextPos(Format(CR_L));
             if NextLineStartPos_L = 0 then
-                NextLineStartPos_L := BigText_L.TextPos(Format(LF_L));
+                NextLineStartPos_L := BigText_L.TextPos(TypeHelper.LFSeparator());
 
             //  if NextLineStartPos_L > (MaxLineLength_G+1) then
             //    NextLineStartPos_L := MaxLineLength_G + 1 ;
@@ -83,7 +82,7 @@ page 5232592 "BET FN BigText Dialog"
             if NextLineStartPos_L > 0 then begin
                 if (NextLineStartPos_L = BigText_L.TextPos(Format(CR_L))) then
                     NextLineStartPos_L := NextLineStartPos_L + 1;
-                if (NextLineStartPos_L = BigText_L.TextPos(Format(LF_L))) then
+                if (NextLineStartPos_L = BigText_L.TextPos(TypeHelper.LFSeparator())) then
                     NextLineStartPos_L := NextLineStartPos_L + 1;
                 BigText_L.GetSubText(BigText_L, NextLineStartPos_L);
             end else
@@ -105,17 +104,14 @@ page 5232592 "BET FN BigText Dialog"
 
     procedure AddBigTextLines(var CommentLine_PTT: Record "Comment Line" temporary)
     var
-        CR_L: Char;
-        LF_L: Char;
+        TypeHelper: Codeunit "Type Helper";
     begin
         if CommentLine_PTT.FindSet() then begin
-            CR_L := 13;
-            LF_L := 10;
             Clear(BigTextField_G);
             BigTextField_G.AddText(CommentLine_PTT.Comment);
             if CommentLine_PTT.Find('>') then
                 repeat
-                    BigTextField_G.AddText(Format(CR_L) + Format(LF_L) + CommentLine_PTT.Comment);
+                    BigTextField_G.AddText(TypeHelper.CRLFSeparator() + CommentLine_PTT.Comment);
                 until CommentLine_PTT.Next() = 0;
         end;
     end;

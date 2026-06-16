@@ -6,8 +6,6 @@ codeunit 5079258 "BET FN Price Notification Mgt"
 {
     Access = Internal;
     Permissions = tabledata "BET FN Price Notif. Entry" = rm,
-                  tabledata "BET FN Fashion Setup" = r,
-                  tabledata "BET FN Price Notif. Buffer" = rid,
                   tabledata "Item" = r,
                   tabledata "Location" = r;
 

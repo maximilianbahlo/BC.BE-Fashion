@@ -6,7 +6,7 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
 {
     Access = Public;
     Permissions = tabledata "BET FN Fashion Setup" = r,
-        tabledata "BET FN Physical Inventory Mgt" = rmid,
+        tabledata "BET FN Physical Inventory Mgt" = rmd,
         tabledata "BET FN Physical Invt D Arch" = ri,
         tabledata "Item Journal Batch" = rd,
         tabledata "Item Journal Line" = rm,
@@ -19,8 +19,7 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         tabledata "Phys. Invt. Record Line" = rim,
         tabledata "Pstd. Phys. Invt. Order Hdr" = r,
         tabledata "Pstd. Phys. Invt. Record Hdr" = r,
-        tabledata "Purch. Rcpt. Line" = r,
-        tabledata "Transfer Route" = r;
+        tabledata "Purch. Rcpt. Line" = r;
 
     var
         BETFNHelpersGeneral: Codeunit "BET FN Helpers General";

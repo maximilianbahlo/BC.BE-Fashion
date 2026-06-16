@@ -30,7 +30,7 @@ codeunit 5079200 "BET FN Fashion Initialize"
         ConsgmInvTxt: Label 'ConsgmInv', MaxLength = 20;
         DistribuTxt: Label 'Distribu', MaxLength = 20;
         GTINCodesTxt: Label 'GTIN Codes';
-        GTINTxt: Label 'GTIN', Locked = true;
+        GTINTok: Label 'GTIN', Locked = true;
         GIDNOTxt: Label 'G-IDNO', MaxLength = 10;
         GratifiTxt: Label 'Gratifi', MaxLength = 20;
         GroupIdentNosTxt: Label 'Group Ident Nos.', MaxLength = 100;
@@ -161,16 +161,16 @@ codeunit 5079200 "BET FN Fashion Initialize"
         //  NoSeriesLine_LT.Insert();
         // end;
 
-        FashionSetup_GT."GTIN Codes" := GTINTxt;
-        if not NoSeries_LT.Get(GTINTxt) then begin
+        FashionSetup_GT."GTIN Codes" := GTINTok;
+        if not NoSeries_LT.Get(GTINTok) then begin
             NoSeries_LT.Init();
-            NoSeries_LT.Code := GTINTxt;
+            NoSeries_LT.Code := GTINTok;
             NoSeries_LT.Description := CopyStr(NoSeriesTxt + ' ' + GTINCodesTxt, 1, MaxStrLen(NoSeries_LT.Description));
             NoSeries_LT."Default Nos." := true;
             NoSeries_LT."Manual Nos." := true;
             NoSeries_LT.Insert();
             NoSeriesLine_LT.Init();
-            NoSeriesLine_LT."Series Code" := GTINTxt;
+            NoSeriesLine_LT."Series Code" := GTINTok;
             NoSeriesLine_LT."Line No." := 10000;
             NoSeriesLine_LT."Starting No." := '200000000000';
             NoSeriesLine_LT."Increment-by No." := 1;

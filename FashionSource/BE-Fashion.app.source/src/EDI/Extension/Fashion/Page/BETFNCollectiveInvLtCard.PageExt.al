@@ -13,7 +13,7 @@ pageextension 5079214 "BET FN Collective Inv Lt Card" extends "BET FN Collective
 
                 trigger OnAction()
                 var
-                    BETFNININVOICMgt: codeunit "BET FN IN INVOIC Mgt";
+                    BETFNININVOICMgt: Codeunit "BET FN IN INVOIC Mgt";
                 begin
                     BETFNININVOICMgt.CreateEDIINVOIC(Rec, true);
                 end;

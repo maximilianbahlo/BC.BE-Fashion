@@ -14,13 +14,9 @@ page 5079369 "BET FN Create Variants View"
     PageType = List;
     SourceTable = "BET FN Create Variants";
     Extensible = true;
-    Permissions = tabledata "BET FN Colours Assigned" = r,
-        tabledata "BET FN Create Variants" = r,
-        tabledata "BET FN Size Runs Assigned" = r,
-        tabledata "BET FN Size Runs Total" = r,
-        tabledata "BET FN Sizes Assigned" = r,
-        tabledata "Item Variant" = rd,
-        tabledata "Price List Line" = r;
+    Permissions = tabledata "BET FN Create Variants" = r,
+            tabledata "BET FN Size Runs Total" = r;
+
 
     layout
     {
