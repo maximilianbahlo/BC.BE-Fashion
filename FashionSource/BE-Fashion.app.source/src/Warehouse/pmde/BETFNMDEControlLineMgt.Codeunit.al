@@ -244,32 +244,32 @@ codeunit 5407678 "BET FN MDE Control Line Mgt"
         //WA's
         if GetWhseShipmentQtyForStatistic_LQ.Open() then
             if GetWhseShipmentQtyForStatistic_LQ.Read() then
-                MDEControlLine_PTT."Qty.Whse.Shipments" := GetWhseShipmentQtyForStatistic_LQ.Sum_Total_Quantity_Outstanding;
+                MDEControlLine_PTT."Qty.Whse.Shipments" := Round(GetWhseShipmentQtyForStatistic_LQ.Sum_Total_Quantity_Outstanding,1);
 
         //WA's offen
         GetWhseShipmentQtyForStatistic_LQ.SetRange(Status, GetWhseShipmentQtyForStatistic_LQ.Status::Open);
         if GetWhseShipmentQtyForStatistic_LQ.Open() then
             if GetWhseShipmentQtyForStatistic_LQ.Read() then
-                MDEControlLine_PTT."Qty.Whse.Shipments(open)" := GetWhseShipmentQtyForStatistic_LQ.Sum_Total_Quantity_Outstanding;
+                MDEControlLine_PTT."Qty.Whse.Shipments(open)" := Round(GetWhseShipmentQtyForStatistic_LQ.Sum_Total_Quantity_Outstanding,1);
 
         //WA's freigegeben
         GetWhseShipmentQtyForStatistic_LQ.SetRange(Status, GetWhseShipmentQtyForStatistic_LQ.Status::Released);
         if GetWhseShipmentQtyForStatistic_LQ.Open() then
             if GetWhseShipmentQtyForStatistic_LQ.Read() then
-                MDEControlLine_PTT."Qty.Whse.Shipments(Released)" := GetWhseShipmentQtyForStatistic_LQ.Sum_Total_Quantity_Outstanding;
+                MDEControlLine_PTT."Qty.Whse.Shipments(Released)" := Round(GetWhseShipmentQtyForStatistic_LQ.Sum_Total_Quantity_Outstanding,1);
 
         //WA's in Kommissionierung
         GetWhseShipmentQtyForStatistic_LQ.SetRange(Document_Status, DocumentStatus::"Partially Picked");
         if GetWhseShipmentQtyForStatistic_LQ.Open() then
             if GetWhseShipmentQtyForStatistic_LQ.Read() then
-                MDEControlLine_PTT."Qty.Whse.Shipments(InPick)" := GetWhseShipmentQtyForStatistic_LQ.Sum_Total_Quantity_Outstanding;
+                MDEControlLine_PTT."Qty.Whse.Shipments(InPick)" := Round(GetWhseShipmentQtyForStatistic_LQ.Sum_Total_Quantity_Outstanding,1);
 
 
         //WA's Kommissionierung abgeschlossen
         GetWhseShipmentQtyForStatistic_LQ.SetFilter(Document_Status, '>%1', DocumentStatus::"Partially Picked");
         if GetWhseShipmentQtyForStatistic_LQ.Open() then
             if GetWhseShipmentQtyForStatistic_LQ.Read() then
-                MDEControlLine_PTT."Qty.Whse.Shipments(PickFin)" := GetWhseShipmentQtyForStatistic_LQ.Sum_Total_Quantity_Outstanding;
+                MDEControlLine_PTT."Qty.Whse.Shipments(PickFin)" := Round(GetWhseShipmentQtyForStatistic_LQ.Sum_Total_Quantity_Outstanding,1);
 
         MDEControlLine_PTT.Modify();
     end;
