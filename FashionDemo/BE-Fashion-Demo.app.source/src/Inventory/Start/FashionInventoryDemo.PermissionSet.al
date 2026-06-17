@@ -80,6 +80,7 @@ permissionset 5594451 "Fashion Inventory Demo"
         tabledata "BET FN Email Document Entry" = rIMD,
         tabledata "BET FN Fashion Doc Src Tabs" = rIMD,
         tabledata "BET FN Fashion Doc Typ Assgd" = rIMD,
+        tabledata "BET FN Item Category Size Run" = rIMD,
         tabledata "BET FN Item Request Setup" = rimd,
         tabledata "BET FN Label Type" = rIMD,
         tabledata "BET FN Location Assigned" = rIMD,

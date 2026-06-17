@@ -41,6 +41,7 @@ codeunit 5240945 "BE-Fashion Purchase Impl" implements "Contoso Demo Data Module
     procedure CreateMasterData()
     var
         CreateVendor: Codeunit "Create Vendor";
+        CreateBrandAssignment: Codeunit "Create Brand Assignment";
         ModifyFashionItemVendor: Codeunit "Modify Fashion Item Vendor";
         CreateInventory: Codeunit "Create Inventory for Item";
         CreateAgenciesAssg: Codeunit "Create Agencies Assg.";
@@ -51,8 +52,11 @@ codeunit 5240945 "BE-Fashion Purchase Impl" implements "Contoso Demo Data Module
         CreateVendorColour: Codeunit "FD Create Vendor Colour";
         CreateVendorOversize: Codeunit "FD Create Vendor Oversize";
         CreateVendorColourAssign: Codeunit "Create Vendor Colour Assign";
+        CreateItemCategoryVendor: Codeunit "Create Item Category Vendor";
     begin
         CreateVendor.Run();
+        CreateBrandAssignment.Run();
+        CreateItemCategoryVendor.Run();
         ModifyFashionItemVendor.Run();
         CreateInventory.Run();
         CreateAgenciesAssg.Run();

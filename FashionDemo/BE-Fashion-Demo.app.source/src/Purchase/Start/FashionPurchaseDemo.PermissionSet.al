@@ -15,9 +15,11 @@ permissionset 5594408 "Fashion Purchase Demo"
         codeunit "BE-Fashion Purchase Impl" = x,
         codeunit "Contact Labels" = x,
         codeunit "Create Agencies Assg." = x,
+        codeunit "Create Brand Assignment" = x,
         codeunit "Create Branch Ranking" = x,
         codeunit "Create Factories Assg." = x,
         codeunit "Create Inventory for Item" = x,
+        codeunit "Create Item Category Vendor" = x,
         codeunit "Create Over Receipt" = x,
         codeunit "Create Suppl. Condition" = x,
         codeunit "Create Vendor" = x,
@@ -31,6 +33,8 @@ permissionset 5594408 "Fashion Purchase Demo"
         codeunit "Update FN Setup 4 Pricing" = x,
         codeunit "Vendor Name Labels" = x,
         codeunit "Vendor No/Colour Labels" = x,
+        tabledata "BET FN Brands Assigned" = rimd,
+        tabledata "BET FN Item Category Vendor" = rimd,
         tabledata "BET FN Vendor Colours Assigned" = rimd,
         tabledata "Vendor" = rimd;
 

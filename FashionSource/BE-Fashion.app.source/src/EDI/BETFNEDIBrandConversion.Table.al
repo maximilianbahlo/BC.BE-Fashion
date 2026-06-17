@@ -68,7 +68,7 @@ table 5079449 "BET FN EDI Brand Conversion"
     fieldgroups
     {
     }
-    
+
     trigger OnInsert()
     var
         InventorySetup: Record "Inventory Setup";
