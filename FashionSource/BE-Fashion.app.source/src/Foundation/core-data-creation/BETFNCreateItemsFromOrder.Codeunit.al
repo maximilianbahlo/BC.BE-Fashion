@@ -584,7 +584,12 @@ codeunit 5079300 "BET FN Create Items From Order"
     begin
         Item.Init();
         Item."No." := this.NewNoItemNo;
+
+        OnBeforeInsertNewItemFromPurchOrdLine(Item, PurchaseLine);
+        Item.Insert(true);
+#pragma warning disable AL0432
         OnAfterInitNewItemFromOrderLine2(Item, PurchaseLine);
+#pragma warning restore AL0432
         Item.Validate("Vendor No.", PurchaseLine."Buy-from Vendor No.");
         Item.Validate(Description, PurchaseLine.Description);
         if PurchaseLine."Item Category Code" <> '' then
@@ -634,8 +639,13 @@ codeunit 5079300 "BET FN Create Items From Order"
 
         Item."No. Series" := NoSeries;
 
+#pragma warning disable AL0432
         OnBeforeInsertNewItemFromOrdLine(Item, PurchaseLine);
-        Item.Insert(true);
+#pragma warning restore AL0432
+
+        OnBeforeModifyNewItemFromOrdLine(Item, PurchaseLine);
+        Item.Modify();
+
     end;
 
     /// <summary>
@@ -858,6 +868,7 @@ codeunit 5079300 "BET FN Create Items From Order"
     begin
     end;
 
+    [Obsolete('#48647 Procedure will be removed in future updates, use OnBeforeInsertNewItemFromPurchOrdLine(...) and/or OnBeforeModifyNewItemFromOrdLine(...) instead', '28.1')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeInsertNewItemFromOrdLine(var Item: Record Item; var PurchaseLine: Record "Purchase Line")
     begin
@@ -998,6 +1009,7 @@ codeunit 5079300 "BET FN Create Items From Order"
     begin
     end;
 
+    [Obsolete('#48647 Procedure will be removed in future updates, use OnBeforeInsertNewItemFromPurchOrdLine(var Item: Record Item; var PurchaseLine: Record "Purchase Line") instead', '28.1')]
     [IntegrationEvent(false, false)]
     local procedure OnAfterInitNewItemFromOrderLine2(var Item: Record Item; PurchaseLine: Record "Purchase Line")
     begin
@@ -1013,5 +1025,14 @@ codeunit 5079300 "BET FN Create Items From Order"
     begin
     end;
 
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertNewItemFromPurchOrdLine(var Item: Record Item; var PurchaseLine: Record "Purchase Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifyNewItemFromOrdLine(var Item: Record Item; var PurchaseLine: Record "Purchase Line")
+    begin
+    end;
 }
 
