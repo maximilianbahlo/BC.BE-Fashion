@@ -87,65 +87,61 @@ codeunit 5407570 "EDI Partner Allocation Type" implements "I Register Feature Ke
 
         BETFNEDIPtnrItemHrchyConvNew.DeleteAll();
 
-        if not BETFNEDIPtnrItemHrchyConvOld.FindSet(true) then
-            exit;
+        if BETFNEDIPtnrItemHrchyConvOld.FindSet(true) then
+            repeat
+                BETFNEDIPtnrItemHrchyConvNew.TransferFields(BETFNEDIPtnrItemHrchyConvOld);
+                BETFNEDIPtnrItemHrchyConvNew.Reset();
+                OldOptionValue := BETFNEDIPtnrItemHrchyConvOld."Allocation Type";
 
-        repeat
-            BETFNEDIPtnrItemHrchyConvNew.TransferFields(BETFNEDIPtnrItemHrchyConvOld);
-            BETFNEDIPtnrItemHrchyConvNew.Reset();
-            OldOptionValue := BETFNEDIPtnrItemHrchyConvOld."Allocation Type";
+                case OldOptionValue of
+                    0:
+                        BETFNEDIPtnrItemHrchyConvNew."Allocation Type" := Enum::"BET FN EDI Allocation Type"::"All Items";
+                    1:
+                        BETFNEDIPtnrItemHrchyConvNew."Allocation Type" := Enum::"BET FN EDI Allocation Type"::" ";
+                    2:
+                        BETFNEDIPtnrItemHrchyConvNew."Allocation Type" := Enum::"BET FN EDI Allocation Type"::"Division";
+                    3:
+                        BETFNEDIPtnrItemHrchyConvNew."Allocation Type" := Enum::"BET FN EDI Allocation Type"::"Main Waregroup";
+                    4:
+                        BETFNEDIPtnrItemHrchyConvNew."Allocation Type" := Enum::"BET FN EDI Allocation Type"::"Item Category";
+                    5:
+                        BETFNEDIPtnrItemHrchyConvNew."Allocation Type" := Enum::"BET FN EDI Allocation Type"::"Item";
+                    else
+                        Error(UnexpectedOptionValueErr, OldOptionValue);
+                end;
 
-            case OldOptionValue of
-                0:
-                    BETFNEDIPtnrItemHrchyConvNew."Allocation Type" := Enum::"BET FN EDI Allocation Type"::"All Items";
-                1:
-                    BETFNEDIPtnrItemHrchyConvNew."Allocation Type" := Enum::"BET FN EDI Allocation Type"::" ";
-                2:
-                    BETFNEDIPtnrItemHrchyConvNew."Allocation Type" := Enum::"BET FN EDI Allocation Type"::"Division";
-                3:
-                    BETFNEDIPtnrItemHrchyConvNew."Allocation Type" := Enum::"BET FN EDI Allocation Type"::"Main Waregroup";
-                4:
-                    BETFNEDIPtnrItemHrchyConvNew."Allocation Type" := Enum::"BET FN EDI Allocation Type"::"Item Category";
-                5:
-                    BETFNEDIPtnrItemHrchyConvNew."Allocation Type" := Enum::"BET FN EDI Allocation Type"::"Item";
-                else
-                    Error(UnexpectedOptionValueErr, OldOptionValue);
-            end;
-
-            BETFNEDIPtnrItemHrchyConvNew.Insert();
-        until BETFNEDIPtnrItemHrchyConvOld.Next() = 0;
+                BETFNEDIPtnrItemHrchyConvNew.Insert();
+            until BETFNEDIPtnrItemHrchyConvOld.Next() = 0;
 
         // Update Code for BETFNEDIPtnrItemHrchyConv
         BETFNEDIPtnrProdGrConvNew.DeleteAll();
 
-        if not BETFNEDIPtnrProdGrConvOld.FindSet(true) then
-            exit;
+        if BETFNEDIPtnrProdGrConvOld.FindSet(true) then
+            repeat
+                BETFNEDIPtnrProdGrConvNew.TransferFields(BETFNEDIPtnrProdGrConvOld);
 
-        repeat
-            BETFNEDIPtnrProdGrConvNew.TransferFields(BETFNEDIPtnrProdGrConvOld);
+                BETFNEDIPtnrProdGrConvNew.Reset();
+                OldOptionValue := BETFNEDIPtnrProdGrConvOld."Allocation Type";
 
-            BETFNEDIPtnrProdGrConvNew.Reset();
-            OldOptionValue := BETFNEDIPtnrProdGrConvOld."Allocation Type";
+                case OldOptionValue of
+                    0:
+                        BETFNEDIPtnrProdGrConvNew."Allocation Type" := Enum::"BET FN EDI Allocation Type"::"All Items";
+                    1:
+                        BETFNEDIPtnrProdGrConvNew."Allocation Type" := Enum::"BET FN EDI Allocation Type"::" ";
+                    2:
+                        BETFNEDIPtnrProdGrConvNew."Allocation Type" := Enum::"BET FN EDI Allocation Type"::"Division";
+                    3:
+                        BETFNEDIPtnrProdGrConvNew."Allocation Type" := Enum::"BET FN EDI Allocation Type"::"Main Waregroup";
+                    4:
+                        BETFNEDIPtnrProdGrConvNew."Allocation Type" := Enum::"BET FN EDI Allocation Type"::"Item Category";
+                    5:
+                        BETFNEDIPtnrProdGrConvNew."Allocation Type" := Enum::"BET FN EDI Allocation Type"::"Item";
+                    else
+                        Error(UnexpectedOptionValueErr, OldOptionValue);
+                end;
 
-            case OldOptionValue of
-                0:
-                    BETFNEDIPtnrProdGrConvNew."Allocation Type" := Enum::"BET FN EDI Allocation Type"::"All Items";
-                1:
-                    BETFNEDIPtnrProdGrConvNew."Allocation Type" := Enum::"BET FN EDI Allocation Type"::" ";
-                2:
-                    BETFNEDIPtnrProdGrConvNew."Allocation Type" := Enum::"BET FN EDI Allocation Type"::"Division";
-                3:
-                    BETFNEDIPtnrProdGrConvNew."Allocation Type" := Enum::"BET FN EDI Allocation Type"::"Main Waregroup";
-                4:
-                    BETFNEDIPtnrProdGrConvNew."Allocation Type" := Enum::"BET FN EDI Allocation Type"::"Item Category";
-                5:
-                    BETFNEDIPtnrProdGrConvNew."Allocation Type" := Enum::"BET FN EDI Allocation Type"::"Item";
-                else
-                    Error(UnexpectedOptionValueErr, OldOptionValue);
-            end;
-
-            BETFNEDIPtnrProdGrConvNew.Insert();
-        until BETFNEDIPtnrProdGrConvOld.Next() = 0;
+                BETFNEDIPtnrProdGrConvNew.Insert();
+            until BETFNEDIPtnrProdGrConvOld.Next() = 0;
     end;
 
     procedure RollbackData(): Boolean
