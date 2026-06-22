@@ -5,15 +5,18 @@ using BeTerna.Fashion.Demo.Inventory;
 using BeTerna.Fashion.Demo.Purchase;
 using BeTerna.Fashion.Demo.Tool;
 using Microsoft.Purchases.Document;
+using Microsoft.Purchases.Vendor;
 
 codeunit 5399166 "Create Purchase Orders"
 {
     Access = Internal;
 #pragma warning disable AC0032
     Permissions =
+        tabledata "BET FN Vendor Consgt Condition" = rim,
         tabledata "BET FN Order Type" = r,
         tabledata "Purchase Header" = rim,
-        tabledata "Purchase Line" = ri;
+        tabledata "Purchase Line" = ri,
+        tabledata Vendor = rm;
 #pragma warning restore AC0032
 
     var
@@ -441,6 +444,9 @@ codeunit 5399166 "Create Purchase Orders"
     begin
         Evaluate(DateFormula, ExpectedReceiptDateFormula);
 
+        if PurchaseType = PurchaseType::"Consigned Goods" then
+            EnsureConsignmentVendorSetup(VendorNo);
+
         PurchaseHeader.SetHideValidationDialog(true);
         PurchaseHeader."Document Type" := PurchaseHeader."Document Type"::Order;
         PurchaseHeader.Insert(true);
@@ -461,6 +467,37 @@ codeunit 5399166 "Create Purchase Orders"
         PurchaseHeader.Validate("Vendor Shipment No.", VendorShipmentNo);
         PurchaseHeader.Validate("Expected Receipt Date", CalcDate(DateFormula, WorkDate()));
         PurchaseHeader.Modify(true);
+    end;
+
+    local procedure EnsureConsignmentVendorSetup(VendorNo: Code[20])
+    var
+        Vendor: Record Vendor;
+        BETFNVendorConsgtCondition: Record "BET FN Vendor Consgt Condition";
+        ExistingCondition: Record "BET FN Vendor Consgt Condition";
+        ConditionRecordRef: RecordRef;
+    begin
+        if not Vendor.Get(VendorNo) then
+            exit;
+
+        if Vendor."BET FN Retail Consignment Type" = Vendor."BET FN Retail Consignment Type"::" " then begin
+            Vendor."BET FN Retail Consignment Type" := Vendor."BET FN Retail Consignment Type"::"Consignment (Inventory)";
+            Vendor.Modify(false);
+        end;
+
+        ExistingCondition.SetRange("Vendor No.", VendorNo);
+        ExistingCondition.SetFilter("Starting Date", '<=%1|%2', WorkDate(), 0D);
+        ExistingCondition.SetFilter("Ending Date", '>=%1|%2', WorkDate(), 0D);
+        if not ExistingCondition.IsEmpty() then
+            exit;
+
+        BETFNVendorConsgtCondition.Init();
+        BETFNVendorConsgtCondition.Validate("Vendor No.", VendorNo);
+        ConditionRecordRef.GetTable(BETFNVendorConsgtCondition);
+        BETFNVendorConsgtCondition.Validate("Line No.", LibraryUtility.GetNewLineNo(ConditionRecordRef, BETFNVendorConsgtCondition.FieldNo("Line No.")));
+        BETFNVendorConsgtCondition.Validate("Starting Date", WorkDate());
+        BETFNVendorConsgtCondition.Validate("Ending Date", CalcDate('<+CW>', WorkDate()));
+        BETFNVendorConsgtCondition.Validate("Margin  %", 0.3);
+        BETFNVendorConsgtCondition.Insert(true);
     end;
 
     local procedure CreatePurchaseLine(PurchaseHeader: Record "Purchase Header"; ItemNo: Code[20]; VariantCode: Code[10]; Qty: Decimal)

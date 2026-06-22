@@ -23,7 +23,7 @@ codeunit 5240952 "Create Sales Ord & Ship"
         tabledata "Warehouse Activity Header" = rm,
         tabledata "Warehouse Activity Line" = r,
         tabledata "Warehouse Shipment Header" = rm,
-        tabledata "Warehouse Shipment Line" = rm;
+        tabledata "Warehouse Shipment Line" = r;
 
     var
         // Codeunit variables
@@ -143,10 +143,7 @@ codeunit 5240952 "Create Sales Ord & Ship"
         ReleaseSalesDocument.PerformManualRelease(SalesHeader);
         GetSourceDocOutbound.CreateFromSalesOrderHideDialog(SalesHeader);
 
-        //Ensure there is quantity to pick before creating the pick document.
-        FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
-
-        //Create and register pick
+        //Create and register pick. On full WMS locations, Qty. to Ship is set automatically when the pick is registered.
         PickCreated := CreatePick(SalesHeader."No.");
         if not PickCreated then
             exit;
@@ -219,7 +216,7 @@ codeunit 5240952 "Create Sales Ord & Ship"
             exit(false);
 
         WarehouseShipmentLine.SetRange("No.", WarehouseShipmentHeader."No.");
-        WarehouseShipmentLine.SetFilter("Qty. to Ship", '>0');
+        WarehouseShipmentLine.SetFilter("Qty. Outstanding", '>0');
         if not WarehouseShipmentLine.FindFirst() then
             exit(false);
 
@@ -258,23 +255,6 @@ codeunit 5240952 "Create Sales Ord & Ship"
 
         WMSManagement.CheckBalanceQtyToHandle(WarehouseActivityLine);
         WhseActivityRegister.Run(WarehouseActivityLine);
-    end;
-
-    local procedure FillQtyToShipInWarehouseDocument(DocumentNo: Code[20]; LineNo_P: Integer)
-    var
-        WarehouseShipmentLine: Record "Warehouse Shipment Line";
-    begin
-        WarehouseShipmentLine.SetRange("Source No.", DocumentNo);
-        if LineNo_P > 0 then
-            WarehouseShipmentLine.SetRange("Source Line No.", LineNo_P);
-
-        if not WarehouseShipmentLine.FindSet() then
-            exit;
-
-        repeat
-            WarehouseShipmentLine.Validate("Qty. to Ship", 2);
-            WarehouseShipmentLine.Modify(false);
-        until WarehouseShipmentLine.Next() = 0;
     end;
 
     local procedure ShipWarehouseDocument(DocumentNo: Code[20]; CreateInvoice_P: Boolean)

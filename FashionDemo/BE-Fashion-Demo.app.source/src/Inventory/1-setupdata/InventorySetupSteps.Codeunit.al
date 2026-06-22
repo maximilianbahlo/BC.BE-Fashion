@@ -19,6 +19,7 @@ codeunit 5240884 "Inventory Setup Steps"
         CreateItemTrackingCodeForGroupIdent();
         CreateItemTrackingCodeForSingleIdent();
         SetInventoryUseOfMasterData();
+        DisableAutomaticCostPostingForDemo();
     end;
 
     local procedure CreateItemTrackingCodeForGroupIdent()
@@ -61,5 +62,21 @@ codeunit 5240884 "Inventory Setup Steps"
             InventorySetup.Validate("BET FN Use Of Master Data", InventorySetup."BET FN Use Of Master Data"::"Master Data");
             InventorySetup.Modify(false);
         end;
+    end;
+
+    local procedure DisableAutomaticCostPostingForDemo()
+    var
+        InventorySetup: Record "Inventory Setup";
+    begin
+        // Demo Stammdaten: Auto Cost Posting deaktivieren um G/L Entry No. Kollisionen
+        // während des Burst-Postings der Contoso Demo Data zu vermeiden. Inventory wird
+        // weiterhin vollständig gebucht (Item Ledger + Value Entry); G/L kann bei Bedarf
+        // jederzeit über den Report "Post Inventory Cost to G/L" nachgezogen werden.
+        if not InventorySetup.Get() then
+            exit;
+        if not InventorySetup."Automatic Cost Posting" then
+            exit;
+        InventorySetup.Validate("Automatic Cost Posting", false);
+        InventorySetup.Modify(false);
     end;
 }
