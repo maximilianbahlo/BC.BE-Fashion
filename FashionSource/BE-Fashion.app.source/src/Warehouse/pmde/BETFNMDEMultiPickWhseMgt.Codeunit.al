@@ -869,6 +869,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
         ContainerPackageLine_LT: Record "BET FN Package Line";
         WhseShipPackageLine_LT: Record "BET FN Package Line";
         PickingCarriageHeader_LT: Record "BET FN Picking Carriage Header";
+        BETFNGeneralScanMgt: Codeunit "BET FN General Scan Mgt";
         PickingCarriageFunctions_LC: Codeunit "BET FN Picking Carriage Funcs";
         IsHandled: Boolean;
     begin
@@ -882,8 +883,13 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
         WhseShipPackageHeader_LT."No." := '';
         WhseShipPackageHeader_LT."Is Picking Container" := false;
         WhseShipPackageHeader_LT."Shipping Unit" := PackageType_P;
-        if WarehouseShipmentNo_P <> '' then
+        if WarehouseShipmentNo_P <> '' then begin
             WhseShipPackageHeader_LT."Shipment No." := WarehouseShipmentNo_P;
+            BETFNGeneralScanMgt.FillAddionalFieldsPackageHeader(WhseShipPackageHeader_LT, WarehouseShipmentNo_P);
+        end;
+
+        // Wird aus der Sammelbox bei OIO-Komm. der WA gezogen, an dem die Sammelbox hängt, kommt ein Gewichtsfehler. Dennoch kann man den WA verbuchen und die Sammelbox dadurch löschen
+        AssignPickingContainerToNextWhseShpm(WhseShipPackageHeader_LT);
 
         OnRepackContainerOnBeforeWhseShipPackageInsert(WhseShipPackageHeader_LT);
 
@@ -1002,6 +1008,46 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
         InitMDEProcessFromMultiOrder(TempBETFNMDEProcess, BETFNPickingCarriageHeader, WarehouseActivityHeader);
 
         exit(true);
+    end;
+
+    procedure AssignPickingContainerToNextWhseShpm(BETFNPackageHeader: Record "BET FN Package Header")
+    var
+        BETFNPackageHeader2: Record "BET FN Package Header";
+        BETFNPackageLine: Record "BET FN Package Line";
+        WarehouseShipmentHeader: Record "Warehouse Shipment Header";
+    begin
+
+        WarehouseShipmentHeader.Get(BETFNPackageHeader."Shipment No.");
+        If WarehouseShipmentHeader."BET FN Picking Type" <> WarehouseShipmentHeader."BET FN Picking Type"::"One Item Order" then
+            exit;
+
+        BETFNPackageHeader2.Reset();
+        BETFNPackageHeader2.SetRange("Shipment No.", WarehouseShipmentHeader."No.");
+#pragma warning disable AA0210
+        BETFNPackageHeader2.SetRange("Is Picking Container", true);
+#pragma warning restore AA0210
+        if BETFNPackageHeader2.IsEmpty() then
+            exit;
+
+        // Finde Containerpaket, da es ja an diesem WA hängt
+        BETFNPackageHeader2.Reset();
+        BETFNPackageHeader2.SetRange("Shipment No.", WarehouseShipmentHeader."No.");
+#pragma warning disable AA0210
+        BETFNPackageHeader2.SetRange("Is Picking Container", true);
+#pragma warning restore AA0210
+        BETFNPackageHeader2.ReadIsolation := IsolationLevel::UpdLock;
+        BETFNPackageHeader2.FindFirst();
+
+        // Prüfe ob noch weitere Zeilen im Paket existieren
+        BETFNPackageLine.Reset();
+        BETFNPackageLine.SetRange("Document No.", BETFNPackageHeader2."No.");
+        BETFNPackageLine.SetFilter("Shipment No.", '<>%1', WarehouseShipmentHeader."No.");
+        if BETFNPackageLine.IsEmpty() then
+            exit; //bin ich der letzte!
+
+        BETFNPackageLine.FindFirst();
+        BETFNPackageHeader2."Shipment No." := BETFNPackageLine."Shipment No.";
+        BETFNPackageHeader2.Modify();
     end;
 
     #endregion Handle Scan
