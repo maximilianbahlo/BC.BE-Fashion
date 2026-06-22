@@ -1,0 +1,58 @@
+{
+  "id": "74a6d9ad-4170-42b0-830a-98c1e60b8e3b",
+  "name": "BE-terna-Purchase-Matrix-Test",
+  "publisher": "Be-terna",
+  "version": "28.0.0.0",
+  "brief": "BE-terna Fashion Purchase Matrix",
+  "description": "This extension provides Purchase Matrix functionality for the BE-terna Fashion solution, enabling seamless integration and automated data exchange with business partners.",
+  "privacyStatement": "https://www.be-terna.com/legal",
+  "EULA": "https://www.be-terna.com/eula",
+  "help": "https://fashion.help.be-terna.com/",
+  "url": "https://www.be-terna.com/be-fashion/",
+  "contextSensitiveHelpUrl": "https://bc.help.be-terna.com/",
+  "logo": ".resource/logo.png",
+  "target": "Cloud",
+  "dependencies": [
+    {
+      "id": "5095f467-0a01-4b99-99d1-9ff1237d286f",
+      "publisher": "Microsoft",
+      "name": "Library Variable Storage",
+      "version": "28.0.0.0"
+    },
+    {
+      "id": "5d86850b-0d76-4eca-bd7b-951ad998e997",
+      "publisher": "Microsoft",
+      "name": "Tests-TestLibraries",
+      "version": "28.0.0.0"
+    },
+    {
+      "id": "a792c339-5211-42e7-9af2-30c75efa4b7b",
+      "name": "BE-terna Fashion EDI",
+      "publisher": "Be-terna",
+      "version": "28.0.0.0"
+    }
+  ],
+  "screenshots": [],
+  "platform": "28.0.0.0",
+  "application": "28.0.0.0",
+  "runtime": "17.0",
+  "supportedLocales": [
+    "en-US",
+    "de-DE"
+  ],
+  "idRanges": [
+    {
+      "from": 90500,
+      "to": 99999
+    }
+  ],
+  "features": [
+    "NoImplicitWith",
+    "TranslationFile"
+  ],
+  "resourceExposurePolicy": {
+    "allowDebugging": true,
+    "allowDownloadingSource": false,
+    "includeSourceInSymbolFile": false
+  }
+}

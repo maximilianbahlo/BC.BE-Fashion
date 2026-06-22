@@ -31,6 +31,11 @@
             "id": "AC0029",
             "action": "Warning",
             "justification": "[Modified from Info] Duplicate ToolTip between page and table field"
+        },
+        {
+            "id": "AC0032",
+            "action": "None",
+            "justification": "[modified from Info] Permission '...' on '...' is not needed. Only '...' is required"
         }
     ]
 }

@@ -17,11 +17,11 @@
   ],
   "appFolders": [
     "BE-terna-Fashion-Number-Series-Management",
-    "BE-terna-Fashion-EDI"
+    "*/App"
   ],
   "testFolders": [
     "BE-terna-Fashion-Number-Series-Management.Test",
-    "BE-terna-Fashion-EDI.Test"
+    "*/Test"
   ],
   "appSourceCopMandatoryAffixes": [
     "BET FN",

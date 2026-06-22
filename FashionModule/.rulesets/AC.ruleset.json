@@ -43,6 +43,11 @@
             "justification": "[modified from Info] Explicitly set AllowInCustomizations for excluded fields"
         },
         {
+            "id": "AC0027",
+            "action": "Warning",
+            "justification": "[modified from Info] Label '...' represents a token but does not use the required 'Tok' suffix."
+        },
+        {
             "id": "AC0030",
             "action": "Warning",
             "justification": "[modified from Info] Use return value for better error handling"

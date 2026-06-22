@@ -79,11 +79,19 @@
 		},
 		{
 			"name": "BE-Fashion-EDI",
-			"path": "FashionModule/BE-terna-Fashion-EDI"
+			"path": "FashionModule/BE-terna-Fashion-EDI/App"
 		},
 		{
 			"name": "BE-Fashion-EDI-Test",
-			"path": "FashionModule/BE-terna-Fashion-EDI.Test"
+			"path": "FashionModule/BE-terna-Fashion-EDI/Test"
+		},
+		{
+			"name": "BE-Fashion-Purchase-Matrix",
+			"path": "FashionModule/BE-terna-Fashion-Purchase-Matrix/App"
+		},
+		{
+			"name": "BE-Fashion-Purchase-Matrix-Test",
+			"path": "FashionModule/BE-terna-Fashion-Purchase-Matrix/Test"
 		},
 		{
 			"name": "BE-terna-Fashion-Number-Series-Management",

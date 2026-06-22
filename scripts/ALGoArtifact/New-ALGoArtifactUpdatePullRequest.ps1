@@ -67,6 +67,25 @@ git config user.email $GitUserEmail
 git checkout -B $UpdateBranch
 git add -- $SettingsPath
 git commit -m 'chore: update AL-Go BC artifact'
+
+$previousNativeCommandPreference = $PSNativeCommandUseErrorActionPreference
+$PSNativeCommandUseErrorActionPreference = $false
+try {
+    $fetchUpdateBranchOutput = git fetch --no-tags --depth=1 origin "+refs/heads/$($UpdateBranch):refs/remotes/origin/$($UpdateBranch)" 2>&1
+    $fetchUpdateBranchExitCode = $LASTEXITCODE
+} finally {
+    $PSNativeCommandUseErrorActionPreference = $previousNativeCommandPreference
+}
+
+if ($fetchUpdateBranchExitCode -ne 0) {
+    $fetchUpdateBranchOutputText = $fetchUpdateBranchOutput | Out-String
+    if ($fetchUpdateBranchOutputText -notmatch "couldn't find remote ref") {
+        throw "Failed to fetch existing update branch '$UpdateBranch': $fetchUpdateBranchOutputText"
+    }
+
+    Write-Host "No existing update branch '$UpdateBranch' was found on origin. A new branch will be pushed."
+}
+
 git push --force-with-lease origin "HEAD:$UpdateBranch"
 
 $title = 'chore: update AL-Go BC artifact'
@@ -99,7 +118,7 @@ if ($existingPr) {
         $prCreateOutputText = $prCreateOutput | Out-String
         if ($prCreateOutputText -match 'GitHub Actions is not permitted to create or approve pull requests') {
             Write-Warning 'The update branch was pushed, but repository settings do not permit GitHub Actions to create pull requests with the current token.'
-            Write-Warning "Create the pull request manually or configure the AL_GO_ARTIFACT_UPDATE_TOKEN secret with pull request write access: $(Get-ManualPullRequestUrl -Branch $UpdateBranch)"
+            Write-Warning "Create the pull request manually or configure the GHTOKENWORKFLOW secret with pull request write access: $(Get-ManualPullRequestUrl -Branch $UpdateBranch)"
             return
         }
 
