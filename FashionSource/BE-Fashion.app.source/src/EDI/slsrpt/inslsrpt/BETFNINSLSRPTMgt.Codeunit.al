@@ -446,6 +446,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         PostingDateNotAllowedErr: Label 'Posting Date not allowed';
         ErrorText_L: Text;
     begin
+
         EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN IN SLSRPT Line", INSLSRPTLine_PT."Document No.", INSLSRPTLine_PT."Line No.");
         EDIErrorCodesSetup_LT.Get();
 
@@ -580,13 +581,20 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         InternalParticipantNo_L: Code[20];
         ErrorText_L: Text;
+        IsHandled: Boolean;
+        ReturnValue: Boolean;
     begin
         //Verk. an -> GLN Verkaufsort + Abteilung, Abteilung ist Optional
         //Rech. an -> Aus Verk. an Debitor
         //Liefer an -> Nicht verwendet
         EDIErrorCodesSetup_LT.Get();
 
+#pragma warning disable AL0432
         OnBeforeCheckINSLSRPTGLN(INSLSRPTHeader_PT, INSLSRPTLine_PT);
+#pragma warning restore AL0432
+        OnBeforeCheckINSLSRPTGLN2(INSLSRPTHeader_PT, INSLSRPTLine_PT, IsHandled, ReturnValue);
+        if IsHandled then
+            exit(ReturnValue);
 
         //1. Verkauf an
         INSLSRPTLine_PT."Sell-to Customer No." := '';
@@ -2013,11 +2021,16 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
     begin
     end;
 
+    [Obsolete('#49359 Pending removal - Use OnBeforeCheckINSLSRPTGLN2 (will be removed in 30.2)', '28.2')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckINSLSRPTGLN(var INSLSRPTHeader_PT: Record "BET FN IN SLSRPT Header"; var INSLSRPTLine_PT: Record "BET FN IN SLSRPT Line")
     begin
     end;
 
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckINSLSRPTGLN2(var INSLSRPTHeader_PT: Record "BET FN IN SLSRPT Header"; var INSLSRPTLine_PT: Record "BET FN IN SLSRPT Line"; var IsHandled: Boolean; var ReturnValue: Boolean)
+    begin
+    end;
 
     [IntegrationEvent(false, false)]
     local procedure OnFilterDuplicateCheckINSLSRPT(var INSLSRPTHeaderFilter: Record "BET FN IN SLSRPT Header"; INSLSRPTHeaderCurrent: Record "BET FN IN SLSRPT Header")
