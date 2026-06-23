@@ -1018,7 +1018,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
     begin
 
         WarehouseShipmentHeader.Get(BETFNPackageHeader."Shipment No.");
-        If WarehouseShipmentHeader."BET FN Picking Type" <> WarehouseShipmentHeader."BET FN Picking Type"::"One Item Order" then
+        if WarehouseShipmentHeader."BET FN Picking Type" <> WarehouseShipmentHeader."BET FN Picking Type"::"One Item Order" then
             exit;
 
         BETFNPackageHeader2.Reset();

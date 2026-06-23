@@ -3,6 +3,11 @@
     "description": "Ruleset for DC (https://alcops.dev/docs/analyzers/formattingcop/)",
     "rules": [
         {
+            "id": "FC0002",
+            "action": "Warning",
+            "justification": "[modified from Info] Casing mismatch"
+        },
+        {
             "id": "FC0004",
             "action": "None",
             "justification": "[modified from Info] Permission declarations should be ordered alphabetically"
