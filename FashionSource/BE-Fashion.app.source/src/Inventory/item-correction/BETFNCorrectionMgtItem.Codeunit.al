@@ -269,6 +269,9 @@ codeunit 5079311 "BET FN Correction Mgt Item"
                 SalesLine_LT.ModifyAll("BET FN Brand", Item_LT."BET FN Brand");
             if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Item Category Code") then
                 SalesLine_LT.ModifyAll("Item Category Code", Item_LT."Item Category Code");
+            if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("No. 2") then
+                if Item_LT."No. 2" <> '' then
+                    SalesLine_LT.ModifyAll("BET FN No 2", Item_LT."No. 2");
             if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("BET FN Main Waregroup") then
                 SalesLine_LT.ModifyAll("BET FN Main Waregroup", Item_LT."BET FN Main Waregroup");
             if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("BET FN Division") then
@@ -312,6 +315,9 @@ codeunit 5079311 "BET FN Correction Mgt Item"
                 PurchLine_LT.ModifyAll("BET FN Brand", Item_LT."BET FN Brand");
             if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Item Category Code") then
                 PurchLine_LT.ModifyAll("Item Category Code", Item_LT."Item Category Code");
+            if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("No. 2") then
+                if Item_LT."No. 2" <> '' then
+                    PurchLine_LT.ModifyAll("BET FN No 2", Item_LT."No. 2");
             if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("BET FN Main Waregroup") then
                 PurchLine_LT.ModifyAll("BET FN Main Waregroup", Item_LT."BET FN Main Waregroup");
             if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("BET FN Division") then
@@ -370,6 +376,9 @@ codeunit 5079311 "BET FN Correction Mgt Item"
                 ItemJnlLine_LT.ModifyAll("BET FN Brand", Item_LT."BET FN Brand");
             if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Item Category Code") then
                 ItemJnlLine_LT.ModifyAll("Item Category Code", Item_LT."Item Category Code");
+            if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("No. 2") then
+                if Item_LT."No. 2" <> '' then
+                    ItemJnlLine_LT.ModifyAll("BET FN Item No 2", Item_LT."No. 2");
             if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("BET FN Main Waregroup") then
                 ItemJnlLine_LT.ModifyAll("BET FN Main Waregroup", Item_LT."BET FN Main Waregroup");
             if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("BET FN Division") then
@@ -413,6 +422,9 @@ codeunit 5079311 "BET FN Correction Mgt Item"
                 SalesShipLine_LT.ModifyAll("BET FN Brand", Item_LT."BET FN Brand");
             if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Item Category Code") then
                 SalesShipLine_LT.ModifyAll("Item Category Code", Item_LT."Item Category Code");
+            if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("No. 2") then
+                if Item_LT."No. 2" <> '' then
+                    SalesShipLine_LT.ModifyAll("BET FN No 2", Item_LT."No. 2");
             if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("BET FN Main Waregroup") then
                 SalesShipLine_LT.ModifyAll("BET FN Main Waregroup", Item_LT."BET FN Main Waregroup");
             if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("BET FN Division") then
@@ -453,6 +465,9 @@ codeunit 5079311 "BET FN Correction Mgt Item"
                 SalesInvLine_LT.ModifyAll("BET FN Brand", Item_LT."BET FN Brand");
             if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Item Category Code") then
                 SalesInvLine_LT.ModifyAll("Item Category Code", Item_LT."Item Category Code");
+            if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("No. 2") then
+                if Item_LT."No. 2" <> '' then
+                    SalesInvLine_LT.ModifyAll("BET FN No 2", Item_LT."No. 2");
             if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("BET FN Main Waregroup") then
                 SalesInvLine_LT.ModifyAll("BET FN Main Waregroup", Item_LT."BET FN Main Waregroup");
             if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("BET FN Division") then
@@ -493,6 +508,9 @@ codeunit 5079311 "BET FN Correction Mgt Item"
                 SalesCrMemoLine_LT.ModifyAll("BET FN Brand", Item_LT."BET FN Brand");
             if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Item Category Code") then
                 SalesCrMemoLine_LT.ModifyAll("Item Category Code", Item_LT."Item Category Code");
+            if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("No. 2") then
+                if Item_LT."No. 2" <> '' then
+                    SalesCrMemoLine_LT.ModifyAll("BET FN No 2", Item_LT."No. 2");
             if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("BET FN Main Waregroup") then
                 SalesCrMemoLine_LT.ModifyAll("BET FN Main Waregroup", Item_LT."BET FN Main Waregroup");
             if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("BET FN Division") then
@@ -537,6 +555,9 @@ codeunit 5079311 "BET FN Correction Mgt Item"
                 PurchRecLine_LT.ModifyAll("BET FN Brand", Item_LT."BET FN Brand");
             if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Item Category Code") then
                 PurchRecLine_LT.ModifyAll("Item Category Code", Item_LT."Item Category Code");
+            if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("No. 2") then
+                if Item_LT."No. 2" <> '' then
+                    PurchRecLine_LT.ModifyAll("BET FN No 2", Item_LT."No. 2");
             if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("BET FN Main Waregroup") then
                 PurchRecLine_LT.ModifyAll("BET FN Main Waregroup", Item_LT."BET FN Main Waregroup");
             if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("BET FN Division") then
@@ -581,6 +602,9 @@ codeunit 5079311 "BET FN Correction Mgt Item"
                 PurchInvLine_LT.ModifyAll("BET FN Brand", Item_LT."BET FN Brand");
             if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Item Category Code") then
                 PurchInvLine_LT.ModifyAll("Item Category Code", Item_LT."Item Category Code");
+            if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("No. 2") then
+                if Item_LT."No. 2" <> '' then
+                    PurchInvLine_LT.ModifyAll("BET FN No 2", Item_LT."No. 2");
             if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("BET FN Main Waregroup") then
                 PurchInvLine_LT.ModifyAll("BET FN Main Waregroup", Item_LT."BET FN Main Waregroup");
             if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("BET FN Division") then
@@ -625,6 +649,9 @@ codeunit 5079311 "BET FN Correction Mgt Item"
                 PurchCrMemoLine_LT.ModifyAll("BET FN Brand", Item_LT."BET FN Brand");
             if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Item Category Code") then
                 PurchCrMemoLine_LT.ModifyAll("Item Category Code", Item_LT."Item Category Code");
+            if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("No. 2") then
+                if Item_LT."No. 2" <> '' then
+                    PurchCrMemoLine_LT.ModifyAll("BET FN No 2", Item_LT."No. 2");
             if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("BET FN Main Waregroup") then
                 PurchCrMemoLine_LT.ModifyAll("BET FN Main Waregroup", Item_LT."BET FN Main Waregroup");
             if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("BET FN Division") then
@@ -710,6 +737,9 @@ codeunit 5079311 "BET FN Correction Mgt Item"
                 SalesLineArchive_LT.ModifyAll("BET FN Brand", Item_LT."BET FN Brand");
             if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Item Category Code") then
                 SalesLineArchive_LT.ModifyAll("Item Category Code", Item_LT."Item Category Code");
+            if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("No. 2") then
+                if Item_LT."No. 2" <> '' then
+                    SalesLineArchive_LT.ModifyAll("BET FN No 2", Item_LT."No. 2");
             if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("BET FN Main Waregroup") then
                 SalesLineArchive_LT.ModifyAll("BET FN Main Waregroup", Item_LT."BET FN Main Waregroup");
             if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("BET FN Division") then
@@ -753,6 +783,9 @@ codeunit 5079311 "BET FN Correction Mgt Item"
                 PurchLineArchive_LT.ModifyAll("BET FN Brand", Item_LT."BET FN Brand");
             if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Item Category Code") then
                 PurchLineArchive_LT.ModifyAll("Item Category Code", Item_LT."Item Category Code");
+            if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("No. 2") then
+                if Item_LT."No. 2" <> '' then
+                    PurchLineArchive_LT.ModifyAll("BET FN No 2", Item_LT."No. 2");
             if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("BET FN Main Waregroup") then
                 PurchLineArchive_LT.ModifyAll("BET FN Main Waregroup", Item_LT."BET FN Main Waregroup");
             if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("BET FN Division") then
@@ -808,6 +841,9 @@ codeunit 5079311 "BET FN Correction Mgt Item"
                 ReturnShipmLine_LT.ModifyAll("BET FN Brand", Item_LT."BET FN Brand");
             if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Item Category Code") then
                 ReturnShipmLine_LT.ModifyAll("Item Category Code", Item_LT."Item Category Code");
+            if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("No. 2") then
+                if Item_LT."No. 2" <> '' then
+                    ReturnShipmLine_LT.ModifyAll("BET FN No 2", Item_LT."No. 2");
             if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("BET FN Main Waregroup") then
                 ReturnShipmLine_LT.ModifyAll("BET FN Main Waregroup", Item_LT."BET FN Main Waregroup");
             if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("BET FN Division") then
@@ -848,6 +884,9 @@ codeunit 5079311 "BET FN Correction Mgt Item"
                 ReturnRecLine_LT.ModifyAll("BET FN Brand", Item_LT."BET FN Brand");
             if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Item Category Code") then
                 ReturnRecLine_LT.ModifyAll("Item Category Code", Item_LT."Item Category Code");
+            if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("No. 2") then
+                if Item_LT."No. 2" <> '' then
+                    ReturnRecLine_LT.ModifyAll("BET FN No 2", Item_LT."No. 2");
             if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("BET FN Main Waregroup") then
                 ReturnRecLine_LT.ModifyAll("BET FN Main Waregroup", Item_LT."BET FN Main Waregroup");
             if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("BET FN Division") then
@@ -1044,6 +1083,9 @@ codeunit 5079311 "BET FN Correction Mgt Item"
             // TransferLine_LT.ModifyAll(Brand,Item_LT.Brand);
             if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Item Category Code") then
                 TransferLine_LT.ModifyAll("Item Category Code", Item_LT."Item Category Code");
+            if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("No. 2") then
+                if Item_LT."No. 2" <> '' then
+                    TransferLine_LT.ModifyAll("BET FN Item No 2", Item_LT."No. 2");
             // if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Main Waregroup") then
             // TransferLine_LT.ModifyAll("Main Waregroup",Item_LT."Main Waregroup");
             // if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo(Division) then
@@ -1063,6 +1105,9 @@ codeunit 5079311 "BET FN Correction Mgt Item"
             // TransferShipmentLine_LT.ModifyAll(Brand,Item_LT.Brand);
             if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Item Category Code") then
                 TransferShipmentLine_LT.ModifyAll("Item Category Code", Item_LT."Item Category Code");
+            if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("No. 2") then
+                if Item_LT."No. 2" <> '' then
+                    TransferShipmentLine_LT.ModifyAll("BET FN Item No 2", Item_LT."No. 2");
             // if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Main Waregroup") then
             // TransferShipmentLine_LT.ModifyAll("Main Waregroup",Item_LT."Main Waregroup");
             // if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo(Division) then
@@ -1082,6 +1127,9 @@ codeunit 5079311 "BET FN Correction Mgt Item"
             // TransferRecLine_LT.ModifyAll(Brand,Item_LT.Brand);
             if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Item Category Code") then
                 TransferRecLine_LT.ModifyAll("Item Category Code", Item_LT."Item Category Code");
+            if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("No. 2") then
+                if Item_LT."No. 2" <> '' then
+                    TransferRecLine_LT.ModifyAll("BET FN Item No 2", Item_LT."No. 2");
             // if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Main Waregroup") then
             // TransferRecLine_LT.ModifyAll("Main Waregroup",Item_LT."Main Waregroup");
             // if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo(Division) then
@@ -1099,6 +1147,9 @@ codeunit 5079311 "BET FN Correction Mgt Item"
                 WhsRecLine_LT.ModifyAll("BET FN Vendor No", Item_LT."Vendor No.");
             if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Vendor Item No.") then
                 WhsRecLine_LT.ModifyAll("BET FN Vendor Item No 50", Item_LT."Vendor Item No.");
+            if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("No. 2") then
+                if Item_LT."No. 2" <> '' then
+                    WhsRecLine_LT.ModifyAll("BET FN Item No 2", Item_LT."No. 2");
             OnAfterCorrectWhsRecLine(CorrectionEntry_PT, WhsRecLine_LT, Item_LT, ItemVariant);
         end;
 
@@ -1110,6 +1161,9 @@ codeunit 5079311 "BET FN Correction Mgt Item"
             WhsShipmLine_LT.SetRange("Item No.", Item_LT."No.");
             if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Item Category Code") then
                 WhsShipmLine_LT.ModifyAll("BET FN Item Category Code", Item_LT."Item Category Code");
+            if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("No. 2") then
+                if Item_LT."No. 2" <> '' then
+                    WhsShipmLine_LT.ModifyAll("BET FN Item No 2", Item_LT."No. 2");
             OnAfterCorrectWhsShipmLine(CorrectionEntry_PT, WhsShipmLine_LT, Item_LT, ItemVariant);
         end;
 
@@ -1121,6 +1175,9 @@ codeunit 5079311 "BET FN Correction Mgt Item"
             PostedWhsShipmLine_LT.SetRange("Item No.", Item_LT."No.");
             if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Item Category Code") then
                 PostedWhsShipmLine_LT.ModifyAll("BET FN Item Category Code", Item_LT."Item Category Code");
+            if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("No. 2") then
+                if Item_LT."No. 2" <> '' then
+                    PostedWhsShipmLine_LT.ModifyAll("BET FN Item No 2", Item_LT."No. 2");
             OnAfterCorrectPostedWhsShipmLine(CorrectionEntry_PT, PostedWhsShipmLine_LT, Item_LT, ItemVariant);
         end;
 
@@ -1158,6 +1215,9 @@ codeunit 5079311 "BET FN Correction Mgt Item"
                 PostedWhsRecLine_LT.ModifyAll("BET FN Vendor No", Item_LT."Vendor No.");
             if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Vendor Item No.") then
                 PostedWhsRecLine_LT.ModifyAll("BET FN Vendor Item No 50", Item_LT."Vendor Item No.");
+            if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("No. 2") then
+                if Item_LT."No. 2" <> '' then
+                    PostedWhsRecLine_LT.ModifyAll("BET FN Item No 2", Item_LT."No. 2");
             OnAfterCorrectPostedWhsRecLine(CorrectionEntry_PT, PostedWhsRecLine_LT, Item_LT, ItemVariant);
         end;
 
@@ -1194,6 +1254,9 @@ codeunit 5079311 "BET FN Correction Mgt Item"
             BETFNPostedPriceMgtLn.SetRange("Item No.", Item_LT."No.");
             if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo(Description) then
                 BETFNPostedPriceMgtLn.ModifyAll(Description, Item_LT.Description);
+            if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("No. 2") then
+                if Item_LT."No. 2" <> '' then
+                    BETFNPostedPriceMgtLn.ModifyAll("Item No. 2", Item_LT."No. 2");
             OnAfterCorrectPostedPriceMgtLine(CorrectionEntry_PT, BETFNPostedPriceMgtLn, Item_LT, ItemVariant);
         end;
 
