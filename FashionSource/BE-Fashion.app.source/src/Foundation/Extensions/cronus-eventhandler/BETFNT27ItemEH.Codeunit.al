@@ -28,9 +28,12 @@ codeunit 5407812 "BET FN T27ItemEH"
     local procedure OnAfterValidateNo2(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
     var
         ItemFunctions_LC: Codeunit "BET FN Item Functions";
+        CorrectionMgtItem_LC: Codeunit "BET FN Correction Mgt Item";
     begin
         // [cronus-object-functions] Check if ItemNo2 is unique.
         ItemFunctions_LC.CheckIfItemNo2IsUnique(Rec);
+        // [item-correction] Create item correction entry for modified No. 2.
+        CorrectionMgtItem_LC.CreateCorrectionEntryLineForNo2(Rec, xRec, CurrFieldNo);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::Item, OnAfterValidateEvent, "Description", false, false)]

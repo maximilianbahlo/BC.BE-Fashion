@@ -1328,6 +1328,13 @@ codeunit 5079311 "BET FN Correction Mgt Item"
                     CreateEntryLine(Item_PT, Item_PT.FieldNo("Vendor Item No."), xItem_PT."Vendor Item No.", Item_PT."Vendor Item No.");
     end;
 
+    procedure CreateCorrectionEntryLineForNo2(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
+    begin
+        // Fashion Correction..
+        if (Item_PT."No. 2" <> xItem_PT."No. 2") and (xItem_PT."No. 2" <> '') then
+            CreateEntryLine(Item_PT, Item_PT.FieldNo("No. 2"), xItem_PT."No. 2", Item_PT."No. 2");
+    end;
+
     procedure CreateCorrectionEntryLineForSeason(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
     begin
         // Fashion Correction..
