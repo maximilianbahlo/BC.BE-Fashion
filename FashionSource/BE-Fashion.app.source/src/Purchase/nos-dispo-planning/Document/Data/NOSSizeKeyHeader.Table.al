@@ -50,9 +50,11 @@ table 5232595 "NOS Size Key Header"
         PlanningSetup: Record "BET FN Planning Setup";
         NoSeries: Codeunit "No. Series";
     begin
-        PlanningSetup.Get(0);
-        PlanningSetup.TestField("NOS Size Key Nos.");
-        "No." := NoSeries.GetNextNo(PlanningSetup."NOS Size Key Nos.", 0D, true);
+        if "No." = '' then begin
+            PlanningSetup.Get(0);
+            PlanningSetup.TestField("NOS Size Key Nos.");
+            "No." := NoSeries.GetNextNo(PlanningSetup."NOS Size Key Nos.", 0D, true);
+        end;
     end;
 
     trigger OnDelete()
