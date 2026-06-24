@@ -3477,8 +3477,8 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
 
                 PurchaseLine."BET FN Intercompany Dest Co" := CopyStr(ICPartner."Inbox Details", 1, 30);
                 PurchaseLine."BET FN Intercompany Dest Subt" := Enum::"Sales Document Type"::Order.AsInteger();
-                PurchaseLine."BET FN Intercompany Dest No" := DestSalesShipmentLine."Document No.";
-                PurchaseLine."BET FN Intercompany Dest Ln No" := DestSalesShipmentLine."Line No.";
+                PurchaseLine."BET FN Intercompany Dest No" := DestSalesShipmentLine."Order No.";
+                PurchaseLine."BET FN Intercompany Dest Ln No" := DestSalesShipmentLine."Order Line No.";
                 PurchaseLine."Return Reason Code" := DestSalesShipmentLine."Return Reason Code";
 
                 PurchaseLine."BET FN Source Type" := DestSalesShipmentLine."BET FN Source Type";
