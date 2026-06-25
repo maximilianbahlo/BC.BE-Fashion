@@ -807,7 +807,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         if ININVOICHeaderExtension_LT.Get(ININVOICHeader_PT."No.") then
             if (ININVOICHeaderExtension_LT."Referring Document No." <> '') and
                Vendor_LT.Get(ININVOICHeader_PT."Buy-from Vendor No. (int.)") and
-               (Vendor_LT."BET FN Retail Consignment Type" in [Vendor_LT."BET FN Retail Consignment Type"::"Consignment (Inventory)", Vendor_LT."BET FN Retail Consignment Type"::"Consignment (Inventory)"])
+               (Vendor_LT."BET FN Retail Consignment Type" <> Vendor_LT."BET FN Retail Consignment Type"::" ")
             then begin
                 ININVOICHeader_PT."Referring Document No. (int.)" := ININVOICHeaderExtension_LT."Referring Document No.";
 

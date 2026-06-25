@@ -43,6 +43,7 @@ codeunit 5079335 "BET FN Consgt. Return Mgt"
     procedure ClearBufferWithC22Check(ItemJournalLine: Record "Item Journal Line")
     var
         EventSubscription: Record "Event Subscription";
+        ExitFunction: Boolean;
     begin
         EventSubscription.Reset();
         EventSubscription.SetRange("Subscriber Codeunit ID", Codeunit::"BET FN C22ItemJnlPostLineManEH");
@@ -52,7 +53,10 @@ codeunit 5079335 "BET FN Consgt. Return Mgt"
         if not EventSubscription.IsEmpty() then
             exit;
 
-        if (ItemJournalLine."BET FN Retail Consignment Type" <> ItemJournalLine."BET FN Retail Consignment Type"::"Consignment (Inventory)") or (ItemJournalLine."Entry Type" <> ItemJournalLine."Entry Type"::Sale) or (ItemJournalLine.Quantity >= 0) then
+        ExitFunction := (ItemJournalLine."BET FN Retail Consignment Type" <> ItemJournalLine."BET FN Retail Consignment Type"::"Consignment (Inventory)");
+        this.OnClearBufferWithC22CheckBeforeExitFunction(ItemJournalLine, ExitFunction);
+
+        if ExitFunction or (ItemJournalLine."Entry Type" <> ItemJournalLine."Entry Type"::Sale) or (ItemJournalLine.Quantity >= 0) then
             exit;
 
         ClearBuffer();
@@ -64,9 +68,14 @@ codeunit 5079335 "BET FN Consgt. Return Mgt"
     /// </summary>
     /// <param name="ItemLedgerEntry">Record "Item Ledger Entry".</param>
     procedure AddItemLedgerEntryToBuffer(ItemLedgerEntry: Record "Item Ledger Entry")
+    var
+        AddItemLedgerEntryToTemporaryTable: Boolean;
     begin
-        if (ItemLedgerEntry."BET FN Retail Consignment Type" = ItemLedgerEntry."BET FN Retail Consignment Type"::"Consignment (Inventory)")
-         and (ItemLedgerEntry."Entry Type" = ItemLedgerEntry."Entry Type"::Sale) and (ItemLedgerEntry.Quantity > 0) then begin
+        AddItemLedgerEntryToTemporaryTable := (ItemLedgerEntry."BET FN Retail Consignment Type" = ItemLedgerEntry."BET FN Retail Consignment Type"::"Consignment (Inventory)");
+
+        this.OnAddItemLedgerEntryToBufferBeforeExitFunction(ItemLedgerEntry, AddItemLedgerEntryToTemporaryTable);
+
+        if AddItemLedgerEntryToTemporaryTable and (ItemLedgerEntry."Entry Type" = ItemLedgerEntry."Entry Type"::Sale) and (ItemLedgerEntry.Quantity > 0) then begin
             TempItemLedgerEntry.Init();
             TempItemLedgerEntry := ItemLedgerEntry;
             TempItemLedgerEntry.Insert();
@@ -120,4 +129,16 @@ codeunit 5079335 "BET FN Consgt. Return Mgt"
 
         PostShipmentAndReceive();
     end;
+
+    #region [events]
+    [IntegrationEvent(false, false)]
+    local procedure OnClearBufferWithC22CheckBeforeExitFunction(ItemJournalLine: Record "Item Journal Line"; var ExitFunction: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAddItemLedgerEntryToBufferBeforeExitFunction(ItemLedgerEntry: Record "Item Ledger Entry"; var AddItemLedgerEntryToTemporaryTable: Boolean)
+    begin
+    end;
+    #endregion [events]
 }

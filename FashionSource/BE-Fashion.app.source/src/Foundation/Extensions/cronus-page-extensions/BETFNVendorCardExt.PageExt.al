@@ -37,7 +37,7 @@ pageextension 5079222 "BET FN Vendor Card Ext" extends "Vendor Card"
                 {
                     ApplicationArea = All;
                 }
-                field("BET FN No. of Vendors"; NoOfVendorsForAgencyOrFactory)
+                field("BET FN No. of Vendors"; BETFNNoOfVendorsForAgencyOrFactory)
                 {
                     Caption = 'No. of Vendors';
                     ApplicationArea = All;
@@ -165,7 +165,7 @@ pageextension 5079222 "BET FN Vendor Card Ext" extends "Vendor Card"
                 Caption = 'Vendors';
                 ToolTip = 'Vendors Agency or Factory is assigned to';
                 Image = Vendor;
-                Visible = AgencyOrFactoryVendor;
+                Visible = BETFNAgencyOrFactoryVendor;
                 trigger OnAction()
                 var
                     FashionPurchaseMgt: Codeunit "BET FN Fashion Purchase Mgt";
@@ -182,7 +182,7 @@ pageextension 5079222 "BET FN Vendor Card Ext" extends "Vendor Card"
                 Caption = 'Agencies';
                 ToolTip = 'Agencies';
                 Image = CalculateRemainingUsage;
-                Visible = NonAgencyOrFactoryVendor;
+                Visible = BETFNNonAgencyOrFactoryVendor;
                 RunObject = page "BET FN Agencies Assigned";
                 RunPageLink = "Vendor No." = field("No.");
             }
@@ -192,7 +192,7 @@ pageextension 5079222 "BET FN Vendor Card Ext" extends "Vendor Card"
                 Caption = 'Factories';
                 ToolTip = 'Factories';
                 Image = Production;
-                Visible = NonAgencyOrFactoryVendor;
+                Visible = BETFNNonAgencyOrFactoryVendor;
                 RunObject = page "BET FN Factories Assigned";
                 RunPageLink = "Vendor No." = field("No.");
             }
@@ -362,7 +362,7 @@ pageextension 5079222 "BET FN Vendor Card Ext" extends "Vendor Card"
                 Image = VendorLedger;
                 RunObject = page "BET FN Vendor Consgt Condition";
                 RunPageLink = "Vendor No." = field("No.");
-                Visible = ConsignmentVendor;
+                Visible = BETFNConsignmentVendor;
             }
         }
 
@@ -427,15 +427,15 @@ pageextension 5079222 "BET FN Vendor Card Ext" extends "Vendor Card"
     var
         BETFNFashionPurchaseMgt: Codeunit "BET FN Fashion Purchase Mgt";
     begin
-        ConsignmentVendor := Rec."BET FN Retail Consignment Type" <> Rec."BET FN Retail Consignment Type"::" ";
-        AgencyOrFactoryVendor := Rec."BET FN Vendor Type" in [Rec."BET FN Vendor Type"::Agency, Rec."BET FN Vendor Type"::Factory];
-        NonAgencyOrFactoryVendor := Rec."BET FN Vendor Type" in [Rec."BET FN Vendor Type"::Vendor];
-        NoOfVendorsForAgencyOrFactory := BETFNFashionPurchaseMgt.ShowOrCountVendorForAgencyOrFactory(1, Rec);
+        BETFNConsignmentVendor := Rec."BET FN Retail Consignment Type" <> Rec."BET FN Retail Consignment Type"::" ";
+        BETFNAgencyOrFactoryVendor := Rec."BET FN Vendor Type" in [Rec."BET FN Vendor Type"::Agency, Rec."BET FN Vendor Type"::Factory];
+        BETFNNonAgencyOrFactoryVendor := Rec."BET FN Vendor Type" in [Rec."BET FN Vendor Type"::Vendor];
+        BETFNNoOfVendorsForAgencyOrFactory := BETFNFashionPurchaseMgt.ShowOrCountVendorForAgencyOrFactory(1, Rec);
     end;
 
-    var
-        ConsignmentVendor: Boolean;
-        AgencyOrFactoryVendor: Boolean;
-        NonAgencyOrFactoryVendor: Boolean;
-        NoOfVendorsForAgencyOrFactory: Integer;
+    protected var
+        BETFNConsignmentVendor: Boolean;
+        BETFNAgencyOrFactoryVendor: Boolean;
+        BETFNNonAgencyOrFactoryVendor: Boolean;
+        BETFNNoOfVendorsForAgencyOrFactory: Integer;
 }

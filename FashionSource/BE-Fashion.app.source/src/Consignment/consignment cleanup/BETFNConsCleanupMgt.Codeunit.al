@@ -152,6 +152,8 @@
         BETFNFindCCleanupEntr.SetFilter(Posting_Date, PostingDateFilter);
         BETFNFindCCleanupEntr.SetFilter(Entry_Type, '%1|%2', ItemLedgerEntry."Entry Type"::"Negative Adjmt.", ItemLedgerEntry."Entry Type"::Purchase);
         BETFNFindCCleanupEntr.SetRange(BET_FN_Retail_Consignment_Type, ItemLedgerEntry."BET FN Retail Consignment Type"::"Consignment (Inventory)");
+        this.OnFindItemLedgerEntriesToCleanupBeforeOpenQuery(VendorNo, PostingDateFilter, BETFNFindCCleanupEntr);
+
         BETFNFindCCleanupEntr.Open();
 
         RecordCount := 0;
@@ -720,6 +722,11 @@
 
     [IntegrationEvent(false, false)]
     local procedure OnCreatePurchaseHeaderBeforeModifyPurchaseHeader(VendorNo: Code[20]; PostingDate: Date; DocumentType: Enum "Purchase Document Type"; VendorDocumentNo: Code[20]; PaymentMethodCode: Code[10]; var PurchaseHeader: Record "Purchase Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnFindItemLedgerEntriesToCleanupBeforeOpenQuery(VendorNo: Code[20]; PostingDateFilter: Text; var BETFNFindCCleanupEntr: Query "BET FN Find C. Cleanup Entr.")
     begin
     end;
 }

@@ -881,6 +881,7 @@ codeunit 5079274 "Item Fast Entry Mgt"
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         Vendor: Record Vendor;
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+        IsHandled: Boolean;
         RetailConsignmentTypeMustBeXorYWhenVendorRetailConsignmentTypeIsZErr: Label 'The %1 must be either %2 or %3 when the vendor has the %4 set to %5.', Comment = '%1 Retail Consignment Type caption, %2 first possible type, %3= second possible type, %4 Retail Consignment Type caption, %5 retail consignment type of the vendor';
         InvalidRetailConsignmentTypeErr: Label 'The %1 %2 is not valid (vendor no. %3).', Comment = '%1 Retail Consignment Type caption, %2 retail consignment type of the vendor, %3 vendor no.';
     begin
@@ -919,8 +920,13 @@ codeunit 5079274 "Item Fast Entry Mgt"
                 if not (ItemFastEntryItem."Retail Consignment Type" in [ItemFastEntryItem."Retail Consignment Type"::"Consignment (No Inventory)", ItemFastEntryItem."Retail Consignment Type"::" "]) then
                     Error(RetailConsignmentTypeMustBeXorYWhenVendorRetailConsignmentTypeIsZErr, ItemFastEntryItem.FieldCaption("Retail Consignment Type"), ItemFastEntryItem."Retail Consignment Type"::"Consignment (No Inventory)", ItemFastEntryItem."Retail Consignment Type"::" ", Vendor.FieldCaption("BET FN Retail Consignment Type"), Vendor."BET FN Retail Consignment Type");
 
-            else
-                Error(InvalidRetailConsignmentTypeErr, Vendor.FieldCaption("BET FN Retail Consignment Type"), Vendor."BET FN Retail Consignment Type", Vendor."No.");
+            else begin
+                IsHandled := false;
+                this.OnCheckItemFieldsConsignmentElseCase(ItemFastEntryItem, Vendor, IsHandled);
+
+                if not IsHandled then
+                    Error(InvalidRetailConsignmentTypeErr, Vendor.FieldCaption("BET FN Retail Consignment Type"), Vendor."BET FN Retail Consignment Type", Vendor."No.");
+            end;
         end;
 
         this.OnAfterCheckItemFields(ItemFastEntryItem);
@@ -1625,6 +1631,11 @@ codeunit 5079274 "Item Fast Entry Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnSetFilterOnItemTemplate(ItemFastEntryItem: Record "Item Fast Entry Item"; var ItemTempl: Record "Item Templ."; SaveFields: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCheckItemFieldsConsignmentElseCase(ItemFastEntryItem: Record "Item Fast Entry Item"; Vendor: Record Vendor; var IsHandled: Boolean)
     begin
     end;
     #endregion [events]
