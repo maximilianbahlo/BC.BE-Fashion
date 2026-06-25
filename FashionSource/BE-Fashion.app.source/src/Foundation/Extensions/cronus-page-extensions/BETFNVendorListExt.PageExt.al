@@ -82,7 +82,7 @@ pageextension 5079223 "BET FN Vendor List Ext" extends "Vendor List"
                 Caption = 'Vendors';
                 ToolTip = 'Vendors Agency or Factory is assigned to';
                 Image = Vendor;
-                Visible = AgencyOrFactoryVendor;
+                Visible = BETFNAgencyOrFactoryVendor;
                 trigger OnAction()
                 var
                     BETFNFashionPurchaseMgt: Codeunit "BET FN Fashion Purchase Mgt";
@@ -99,7 +99,7 @@ pageextension 5079223 "BET FN Vendor List Ext" extends "Vendor List"
                 Caption = 'Agencies';
                 ToolTip = 'Agencies';
                 Image = CalculateRemainingUsage;
-                Visible = NonAgencyOrFactoryVendor;
+                Visible = BETFNNonAgencyOrFactoryVendor;
                 RunObject = page "BET FN Agencies Assigned";
                 RunPageLink = "Vendor No." = field("No.");
             }
@@ -109,7 +109,7 @@ pageextension 5079223 "BET FN Vendor List Ext" extends "Vendor List"
                 Caption = 'Factories';
                 ToolTip = 'Factories';
                 Image = Production;
-                Visible = NonAgencyOrFactoryVendor;
+                Visible = BETFNNonAgencyOrFactoryVendor;
                 RunObject = page "BET FN Factories Assigned";
                 RunPageLink = "Vendor No." = field("No.");
             }
@@ -172,7 +172,7 @@ pageextension 5079223 "BET FN Vendor List Ext" extends "Vendor List"
                 Image = VendorLedger;
                 RunObject = page "BET FN Vendor Consgt Condition";
                 RunPageLink = "Vendor No." = field("No.");
-                Visible = ConsignmentVendor;
+                Visible = BETFNConsignmentVendor;
             }
         }
 
@@ -204,14 +204,14 @@ pageextension 5079223 "BET FN Vendor List Ext" extends "Vendor List"
     trigger OnAfterGetCurrRecord()
 
     begin
-        ConsignmentVendor := Rec."BET FN Retail Consignment Type" <> Rec."BET FN Retail Consignment Type"::" ";
-        AgencyOrFactoryVendor := Rec."BET FN Vendor Type" in [Rec."BET FN Vendor Type"::Agency, Rec."BET FN Vendor Type"::Factory];
-        NonAgencyOrFactoryVendor := Rec."BET FN Vendor Type" in [Rec."BET FN Vendor Type"::Vendor];
+        BETFNConsignmentVendor := Rec."BET FN Retail Consignment Type" <> Rec."BET FN Retail Consignment Type"::" ";
+        BETFNAgencyOrFactoryVendor := Rec."BET FN Vendor Type" in [Rec."BET FN Vendor Type"::Agency, Rec."BET FN Vendor Type"::Factory];
+        BETFNNonAgencyOrFactoryVendor := Rec."BET FN Vendor Type" in [Rec."BET FN Vendor Type"::Vendor];
 
     end;
 
-    var
-        ConsignmentVendor: Boolean;
-        AgencyOrFactoryVendor: Boolean;
-        NonAgencyOrFactoryVendor: Boolean;
+    protected var
+        BETFNConsignmentVendor: Boolean;
+        BETFNAgencyOrFactoryVendor: Boolean;
+        BETFNNonAgencyOrFactoryVendor: Boolean;
 }

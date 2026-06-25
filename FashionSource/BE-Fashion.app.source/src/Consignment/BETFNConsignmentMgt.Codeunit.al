@@ -38,7 +38,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
         ItemCategory_LT: Record "Item Category";
         BETFNContosoDemoToolSI: Codeunit "BET FN Contoso Demo Tool SI";
         LineModify_L: Boolean;
-        IsHandled_L: Boolean;
+        IsHandled: Boolean;
     begin
         if BETFNContosoDemoToolSI.CheckIfContosoDemoDataIsCallerModule() then
             exit;
@@ -53,50 +53,56 @@ codeunit 5407705 "BET FN Consignment Mgt"
 
         ItemCategory_LT.Get(Item_PT."Item Category Code");
 
-        case true of
-            Item_PT."BET FN Retail Consignment Type" = Item_PT."BET FN Retail Consignment Type"::"Consignment (Inventory)",       //--> Konsignation
-            Item_PT."BET FN Retail Consignment Type" = Item_PT."BET FN Retail Consignment Type"::"Consignment (No Inventory)":
-                begin
-                    ItemCategory_LT.TestField("BET FN Rtl Con Def Gen Prod PG");
-                    ItemCategory_LT.TestField("BET FN Rtl Con Def Inv Prod PG");
+        IsHandled := false;
+        this.OnChangePostingGroupsForItemConsignmentBeforeSetPostingGroups(Item_PT, ItemCategory_LT, CheckExistingEntries_P, LineModify_L, IsHandled);
 
-                    if Item_PT."Gen. Prod. Posting Group" <> ItemCategory_LT."BET FN Rtl Con Def Gen Prod PG" then begin
-                        Item_PT.Validate("Gen. Prod. Posting Group", ItemCategory_LT."BET FN Rtl Con Def Gen Prod PG");
-                        LineModify_L := true;
-                    end;
+        if not IsHandled then
+            case true of
+                Item_PT."BET FN Retail Consignment Type" = Item_PT."BET FN Retail Consignment Type"::"Consignment (Inventory)",       //--> Konsignation
+                Item_PT."BET FN Retail Consignment Type" = Item_PT."BET FN Retail Consignment Type"::"Consignment (No Inventory)":
+                    begin
+                        ItemCategory_LT.TestField("BET FN Rtl Con Def Gen Prod PG");
+                        ItemCategory_LT.TestField("BET FN Rtl Con Def Inv Prod PG");
 
-                    if Item_PT."Inventory Posting Group" <> ItemCategory_LT."BET FN Rtl Con Def Inv Prod PG" then begin
-                        Item_PT.Validate("Inventory Posting Group", ItemCategory_LT."BET FN Rtl Con Def Inv Prod PG");
-                        LineModify_L := true;
-                    end;
-
-                    Item_PT.Validate("Costing Method", ItemCategory_LT."BET FN Def Cost. M. Rtl. Cons.");
-                end;
-
-            Item_PT."BET FN Retail Consignment Type" = Item_PT."BET FN Retail Consignment Type"::" ":    //--> Keine Konsignation
-                begin
-                    OnChangePostingGroupsNoConsignment2(Item_PT, LineModify_L, IsHandled_L);
-                    if not IsHandled_L then begin
-                        ItemCategory_LT.TestField("BET FN Def Gen Prod Post Gr");
-                        ItemCategory_LT.TestField("BET FN Def Inventory Post Gr");
-
-                        if Item_PT."Gen. Prod. Posting Group" <> ItemCategory_LT."BET FN Def Gen Prod Post Gr" then begin
-                            Item_PT.Validate("Gen. Prod. Posting Group", ItemCategory_LT."BET FN Def Gen Prod Post Gr");
+                        if Item_PT."Gen. Prod. Posting Group" <> ItemCategory_LT."BET FN Rtl Con Def Gen Prod PG" then begin
+                            Item_PT.Validate("Gen. Prod. Posting Group", ItemCategory_LT."BET FN Rtl Con Def Gen Prod PG");
                             LineModify_L := true;
                         end;
 
-                        if Item_PT."Inventory Posting Group" <> ItemCategory_LT."BET FN Def Inventory Post Gr" then begin
-                            Item_PT.Validate("Inventory Posting Group", ItemCategory_LT."BET FN Def Inventory Post Gr");
+                        if Item_PT."Inventory Posting Group" <> ItemCategory_LT."BET FN Rtl Con Def Inv Prod PG" then begin
+                            Item_PT.Validate("Inventory Posting Group", ItemCategory_LT."BET FN Rtl Con Def Inv Prod PG");
                             LineModify_L := true;
                         end;
 
-                        Item_PT.Validate("Costing Method", ItemCategory_LT."BET FN Def Costing Method");
+                        Item_PT.Validate("Costing Method", ItemCategory_LT."BET FN Def Cost. M. Rtl. Cons.");
                     end;
-                end;
-        end;
+
+                Item_PT."BET FN Retail Consignment Type" = Item_PT."BET FN Retail Consignment Type"::" ":    //--> Keine Konsignation
+                    begin
+                        IsHandled := false;
+                        this.OnChangePostingGroupsNoConsignment2(Item_PT, LineModify_L, IsHandled);
+
+                        if not IsHandled then begin
+                            ItemCategory_LT.TestField("BET FN Def Gen Prod Post Gr");
+                            ItemCategory_LT.TestField("BET FN Def Inventory Post Gr");
+
+                            if Item_PT."Gen. Prod. Posting Group" <> ItemCategory_LT."BET FN Def Gen Prod Post Gr" then begin
+                                Item_PT.Validate("Gen. Prod. Posting Group", ItemCategory_LT."BET FN Def Gen Prod Post Gr");
+                                LineModify_L := true;
+                            end;
+
+                            if Item_PT."Inventory Posting Group" <> ItemCategory_LT."BET FN Def Inventory Post Gr" then begin
+                                Item_PT.Validate("Inventory Posting Group", ItemCategory_LT."BET FN Def Inventory Post Gr");
+                                LineModify_L := true;
+                            end;
+
+                            Item_PT.Validate("Costing Method", ItemCategory_LT."BET FN Def Costing Method");
+                        end;
+                    end;
+            end;
 
         if CheckExistingEntries_P and LineModify_L then
-            CheckEntriesForItemExists(Item_PT, true);
+            this.CheckEntriesForItemExists(Item_PT, true);
     end;
 
     /// <summary>
@@ -119,7 +125,8 @@ codeunit 5407705 "BET FN Consignment Mgt"
         IsHandled: Boolean;
     begin
         IsHandled := false;
-        OnBeforeCheckEntriesForItemExists(Item_PT, ShowError_P, IsHandled);
+        this.OnBeforeCheckEntriesForItemExists(Item_PT, ShowError_P, IsHandled);
+
         if IsHandled then
             exit(false);
 
@@ -249,7 +256,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
         if CurrFieldNo_P <> PurchaseLine_PT.FieldNo(PurchaseLine_PT."No.") then
             exit;
 
-        SetConsignmentValues(PurchaseLine_PT."No.", RetailConsignmentType_L, GenProdPostingGroup_L, InventoryPostingGroup_L);
+        this.SetConsignmentValues(PurchaseLine_PT."No.", RetailConsignmentType_L, GenProdPostingGroup_L, InventoryPostingGroup_L);
 
         if RetailConsignmentType_L <> PurchaseLine_PT."BET FN Retail Consignment Type" then
             PurchaseLine_PT.Validate(PurchaseLine_PT."BET FN Retail Consignment Type", RetailConsignmentType_L);
@@ -282,7 +289,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
         if CurrFieldNo_P <> SalesLine_PT.FieldNo(SalesLine_PT."No.") then
             exit;
 
-        SetConsignmentValues(SalesLine_PT."No.", RetailConsignmentType_L, GenProdPostingGroup_L, InventoryPostingGroup_L);
+        this.SetConsignmentValues(SalesLine_PT."No.", RetailConsignmentType_L, GenProdPostingGroup_L, InventoryPostingGroup_L);
 
         if RetailConsignmentType_L <> SalesLine_PT."BET FN Retail Consignment Type" then
             SalesLine_PT.Validate(SalesLine_PT."BET FN Retail Consignment Type", RetailConsignmentType_L);
@@ -317,7 +324,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
             if Location."BET FN Shadow Location" then
                 exit;
 
-        SetConsignmentValues(ItemJournalLine_PT."Item No.", RetailConsignmentType_L, GenProdPostingGroup_L, InventoryPostingGroup_L);
+        this.SetConsignmentValues(ItemJournalLine_PT."Item No.", RetailConsignmentType_L, GenProdPostingGroup_L, InventoryPostingGroup_L);
 
         if RetailConsignmentType_L <> ItemJournalLine_PT."BET FN Retail Consignment Type" then
             ItemJournalLine_PT.Validate(ItemJournalLine_PT."BET FN Retail Consignment Type", RetailConsignmentType_L);
@@ -348,7 +355,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
         if CurrFieldNo_P <> TransferLine_PT.FieldNo(TransferLine_PT."Item No.") then
             exit;
 
-        SetConsignmentValues(TransferLine_PT."Item No.", RetailConsignmentType_L, GenProdPostingGroup_L, InventoryPostingGroup_L);
+        this.SetConsignmentValues(TransferLine_PT."Item No.", RetailConsignmentType_L, GenProdPostingGroup_L, InventoryPostingGroup_L);
 
         if RetailConsignmentType_L <> TransferLine_PT."BET FN Retail Consignment Type" then
             TransferLine_PT.Validate(TransferLine_PT."BET FN Retail Consignment Type", RetailConsignmentType_L);
@@ -380,7 +387,8 @@ codeunit 5407705 "BET FN Consignment Mgt"
         if CurrFieldNo_P <> PhysInventoryOrderLine_PT.FieldNo(PhysInventoryOrderLine_PT."Item No.") then
             exit;
 
-        SetConsignmentValues(PhysInventoryOrderLine_PT."Item No.", RetailConsignmentType_L, GenProdPostingGroup_L, InventoryPostingGroup_L);
+        this.SetConsignmentValues(PhysInventoryOrderLine_PT."Item No.", RetailConsignmentType_L, GenProdPostingGroup_L, InventoryPostingGroup_L);
+
         // Inventur für [consignment] Artikel vom Typ "Konsignation OHNE Bestand" darf nicht einen Inventurauftrag überführt werden!!!
         if RetailConsignmentType_L = RetailConsignmentType_L::"Consignment (No Inventory)" then
             Error(ItemWithConsignmentTypeNotAvailableErr, PhysInventoryOrderLine_PT."Item No.", Format(RetailConsignmentType_L));
@@ -416,7 +424,8 @@ codeunit 5407705 "BET FN Consignment Mgt"
             exit;
 
 
-        SetConsignmentValues(PhysInvtRecordingLine_PT."Item No.", RetailConsignmentType_L, GenProdPostingGroup_L, InventoryPostingGroup_L);
+        this.SetConsignmentValues(PhysInvtRecordingLine_PT."Item No.", RetailConsignmentType_L, GenProdPostingGroup_L, InventoryPostingGroup_L);
+
         // Inventur für [consignment] Artikel vom Typ "Konsignation OHNE Bestand" darf nicht einen Inventurauftrag überführt werden!!!
         if RetailConsignmentType_L = RetailConsignmentType_L::"Consignment (No Inventory)" then
             Error(CouldNotUseItemWithConsignmentTypeErr, PhysInvtRecordingLine_PT."Item No.", Format(RetailConsignmentType_L));
@@ -509,24 +518,33 @@ codeunit 5407705 "BET FN Consignment Mgt"
     /// <returns>Return value of type Boolean.</returns>
     procedure CheckVendorConsignmentVendor(VendorNo_P: Code[20]; ThrowError_P: Boolean): Boolean
     var
-        Vendor_LT: Record Vendor;
+        Vendor: Record Vendor;
         NotAvailableErr: Label '%1 ''%2'' is not available. Identifiying fields and values: %3 = ''%4''', Comment = '%1 %2 %3 %4';
         VendorTxt: Label 'Vendor %1-%2. %3 %4 %5 %6', Comment = '%1 %2 %3 %4 %5 %6';
-        ErrorText_L: ErrorInfo;
+        ErrorText: ErrorInfo;
+        IsHandled: Boolean;
+        Result: Boolean;
     begin
+        IsHandled := false;
+        this.OnBeforeCheckVendorConsignmentVendor(VendorNo_P, ThrowError_P, Result, IsHandled);
+
+        if IsHandled then
+            exit(Result);
+
         // Prüfung, ob es sich um einen Konsignationswarelieferanten handelt
         // Vendor_LT.Get(VendorNo_P);
-        if not Vendor_LT.Get(VendorNo_P) then
+        if not Vendor.Get(VendorNo_P) then
             if ThrowError_P then
-                Error(NotAvailableErr, Vendor_LT.TableCaption(), VendorNo_P, Vendor_LT.FieldCaption("No."), VendorNo_P)
+                Error(NotAvailableErr, Vendor.TableCaption(), VendorNo_P, Vendor.FieldCaption("No."), VendorNo_P)
             else
                 exit(false);
-        if not (Vendor_LT."BET FN Retail Consignment Type" in [Vendor_LT."BET FN Retail Consignment Type"::"Consignment (Inventory)", Vendor_LT."BET FN Retail Consignment Type"::"Consignment (No Inventory)"]) then begin
+
+        if not (Vendor."BET FN Retail Consignment Type" in [Vendor."BET FN Retail Consignment Type"::"Consignment (Inventory)", Vendor."BET FN Retail Consignment Type"::"Consignment (No Inventory)"]) then begin
             if ThrowError_P then begin
-                ErrorText_L.Message := StrSubstNo(VendorTxt, Vendor_LT."No.", Vendor_LT.Name, Vendor_LT.FieldCaption("BET FN Retail Consignment Type"),
-                Vendor_LT."BET FN Retail Consignment Type"::"Consignment (Inventory)", Vendor_LT."BET FN Retail Consignment Type"::"Consignment (No Inventory)",
-                Vendor_LT."BET FN Retail Consignment Type");
-                Error(ErrorText_L);
+                ErrorText.Message := StrSubstNo(VendorTxt, Vendor."No.", Vendor.Name, Vendor.FieldCaption("BET FN Retail Consignment Type"),
+                Vendor."BET FN Retail Consignment Type"::"Consignment (Inventory)", Vendor."BET FN Retail Consignment Type"::"Consignment (No Inventory)",
+                Vendor."BET FN Retail Consignment Type");
+                Error(ErrorText);
             end;
 
             exit(false);
@@ -616,12 +634,12 @@ codeunit 5407705 "BET FN Consignment Mgt"
                     EDIExportEntry."Exp. Direct Unit Cost" := TempPurchaseLine."Direct Unit Cost";
                 end;
             else
-                OnCalcExpDirectUnitCostEx(EDIExportEntry, ItemLedgerEntry, BETFNVendorConsgtCondition, GrossSalesPriceLCY);
+                this.OnCalcExpDirectUnitCostEx(EDIExportEntry, ItemLedgerEntry, BETFNVendorConsgtCondition, GrossSalesPriceLCY);
         end;
 
-        UpdateCostAmountExpected(EDIExportEntry);
+        this.UpdateCostAmountExpected(EDIExportEntry);
 
-        SetCreatePurchDiffOrder(EDIExportEntry);
+        this.SetCreatePurchDiffOrder(EDIExportEntry);
     end;
 
     /// <summary>
@@ -629,9 +647,16 @@ codeunit 5407705 "BET FN Consignment Mgt"
     /// </summary>
     /// <param name="EDIExportEntry_PT">VAR Record "BET FN EDI Export Entry".</param>
     procedure SetCreatePurchDiffOrder(var EDIExportEntry_PT: Record "BET FN EDI Export Entry")
+    var
+        IsHandled: Boolean;
     begin
-        // Kundenreklamation für Depotware
+        IsHandled := false;
+        this.OnBeforeSetCreatePurchDiffOrder(EDIExportEntry_PT, IsHandled);
 
+        if IsHandled then
+            exit;
+
+        // Kundenreklamation für Depotware
         if EDIExportEntry_PT."Purch. Diff. Order Created" then
             exit;
 
@@ -716,7 +741,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
         IsHandled := false;
         Result := false;
 
-        OnBeforeCheckPurchLineConsignementDiffPostingGroups(PurchaseHeader_PT, ShowError_P, Result, IsHandled);
+        this.OnBeforeCheckPurchLineConsignementDiffPostingGroups(PurchaseHeader_PT, ShowError_P, Result, IsHandled);
 
         if IsHandled then
             exit(Result);
@@ -749,37 +774,44 @@ codeunit 5407705 "BET FN Consignment Mgt"
     /// <param name="PurchaseHeader_PT">Record "Purchase Header".</param>
     procedure CheckPurchInvoiceCrMemoConsignmentLines(PurchaseHeader_PT: Record "Purchase Header")
     var
-        PurchaseLine_LT: Record "Purchase Line";
+        PurchaseLine: Record "Purchase Line";
+        IsHandled: Boolean;
         ConsignmentWithoutRelationToPostedDocumentErr: Label 'In Line %1 is a conisgnment item wihtout relation to a posted document. %2 - %3 - %4', Comment = '%1 %2 %3 %4';
     begin
         // In EK-RG / EK-GS Beleg darf es keine Zeilen mit [consignment] Artikeln geben, welche nicht über "Lieferzeilen holen" "Rücklieferzeilen holen" übernommen wurden
         if not (PurchaseHeader_PT."Document Type" in [PurchaseHeader_PT."Document Type"::Invoice, PurchaseHeader_PT."Document Type"::"Credit Memo"]) then
             exit;
 
-        PurchaseLine_LT.Reset();
-        PurchaseLine_LT.SetCurrentKey("Document No.", Type, "No.");
-        PurchaseLine_LT.SetRange("Document Type", PurchaseHeader_PT."Document Type");
-        PurchaseLine_LT.SetRange("Document No.", PurchaseHeader_PT."No.");
-        PurchaseLine_LT.SetRange(Type, PurchaseLine_LT.Type::Item);
-        PurchaseLine_LT.SetFilter("No.", '<>%1', '');
-        PurchaseLine_LT.SetRange("BET FN Retail Consignment Type", PurchaseLine_LT."BET FN Retail Consignment Type"::"Consignment (Inventory)");
+        IsHandled := false;
+        this.OnBeforeCheckPurchInvoiceCrMemoConsignmentLines(PurchaseHeader_PT, IsHandled);
+
+        if IsHandled then
+            exit;
+
+        PurchaseLine.Reset();
+        PurchaseLine.SetCurrentKey("Document No.", Type, "No.");
+        PurchaseLine.SetRange("Document Type", PurchaseHeader_PT."Document Type");
+        PurchaseLine.SetRange("Document No.", PurchaseHeader_PT."No.");
+        PurchaseLine.SetRange(Type, PurchaseLine.Type::Item);
+        PurchaseLine.SetFilter("No.", '<>%1', '');
+        PurchaseLine.SetRange("BET FN Retail Consignment Type", PurchaseLine."BET FN Retail Consignment Type"::"Consignment (Inventory)");
 
         case PurchaseHeader_PT."Document Type" of
             PurchaseHeader_PT."Document Type"::Invoice:
                 begin
-                    PurchaseLine_LT.SetRange("Receipt No.", '');
-                    PurchaseLine_LT.SetRange("Receipt Line No.", 0);
+                    PurchaseLine.SetRange("Receipt No.", '');
+                    PurchaseLine.SetRange("Receipt Line No.", 0);
 
                 end;
             PurchaseHeader_PT."Document Type"::"Credit Memo":
                 begin
-                    PurchaseLine_LT.SetRange("Return Shipment No.", '');
-                    PurchaseLine_LT.SetRange("Return Shipment Line No.", 0);
+                    PurchaseLine.SetRange("Return Shipment No.", '');
+                    PurchaseLine.SetRange("Return Shipment Line No.", 0);
                 end;
         end;
 
-        if PurchaseLine_LT.FindFirst() then
-            Error(ConsignmentWithoutRelationToPostedDocumentErr, PurchaseLine_LT."Line No.", PurchaseLine_LT."Vendor Item No.", PurchaseLine_LT."BET FN Colour", PurchaseLine_LT."BET FN Size");
+        if PurchaseLine.FindFirst() then
+            Error(ConsignmentWithoutRelationToPostedDocumentErr, PurchaseLine."Line No.", PurchaseLine."Vendor Item No.", PurchaseLine."BET FN Colour", PurchaseLine."BET FN Size");
     end;
 
     /// <summary>
@@ -899,7 +931,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
             Error(DocTypeInvalidErr, PurchaseHeader_PT."Document Type"::"Credit Memo", PurchaseHeader_PT."Document Type"::Invoice, PurchaseHeader_PT."Document Type");
 
         // Prüfen, ob es sich um einen Konsignationswarelieferanten handelt
-        CheckVendorConsignmentVendor(PurchaseHeader_PT."Buy-from Vendor No.", true);
+        this.CheckVendorConsignmentVendor(PurchaseHeader_PT."Buy-from Vendor No.", true);
 
         EDIExportEntry_LT.Reset();
         EDIExportEntry_LT.SetCurrentKey("Vendor No.", "EDI Export Entry Type", "OUT Document Exported", Invoiced);
@@ -923,7 +955,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
             repeat
                 DialogMgt_LC.UpdateDialog(20);
                 if not EDIExportEntry_PT.Get(EDIExportEntry_LT."Entry No.") and
-                   CheckOutSlsrptPurchLineExists(PurchaseHeader_PT, EDIExportEntry_LT)
+                   this.CheckOutSlsrptPurchLineExists(PurchaseHeader_PT, EDIExportEntry_LT)
                 then begin
                     EDIExportEntry_PT.Init();
                     EDIExportEntry_PT.TransferFields(EDIExportEntry_LT);
@@ -973,7 +1005,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
         TempPurchaseHeader_LTT.TransferFields(PurchaseHeader_PT);
         TempPurchaseHeader_LTT.Insert();
 
-        StartCreatePurchInvFromOutSlsrptEntry(TempPurchaseHeader_LTT, EDIExportEntry_PT, ShowRequest_P, CreateRcptReturnShptLines_P);
+        this.StartCreatePurchInvFromOutSlsrptEntry(TempPurchaseHeader_LTT, EDIExportEntry_PT, ShowRequest_P, CreateRcptReturnShptLines_P);
     end;
 
     /// <summary>
@@ -994,18 +1026,20 @@ codeunit 5407705 "BET FN Consignment Mgt"
         BETFNConsignmentMgt: Codeunit "BET FN Consignment Mgt";
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
         NextLineNo: Integer;
+        IsHandled: Boolean;
+        RetailConsignmentTypeIsNotSupportedErr: Label 'Retail Consignment Type %1 is not supported.', Comment = '%1 = Retail Consignment Type';
     begin
         // Start der Konsignationsabrechnung über OUT SLSRPT Posten
 
         // Prüfen, ob es sich um einen Konsignationswarelieferanten handelt
-        CheckVendorConsignmentVendor(PurchaseHeader."Buy-from Vendor No.", true);
+        this.CheckVendorConsignmentVendor(PurchaseHeader."Buy-from Vendor No.", true);
 
         // 0. Einen Lauf durchführen, s.d. alle Kundenreklamationen für diesen Lieferanten per geb. EK-Lieferung wieder reingehen (Bestandsneutral)
         Clear(BETFNConsignmentMgt);
         BETFNConsignmentMgt.CreateAndPostShipReceivePurchHeaderEx(BETFNEDIExportEntry2, '', PurchaseHeader."Buy-from Vendor No.", PurchaseHeader."Location Code", '', false);
 
         // 1. Komprimieren der OUT SLSRPT Posten
-        CompressOutSlsrptEntries(PurchaseHeader, BETFNEDIExportEntry, TempBETFNEDIExportEntry);
+        this.CompressOutSlsrptEntries(PurchaseHeader, BETFNEDIExportEntry, TempBETFNEDIExportEntry);
 
         Vendor.Get(PurchaseHeader."Buy-from Vendor No.");
 
@@ -1017,12 +1051,11 @@ codeunit 5407705 "BET FN Consignment Mgt"
             BETFNDialogMgt.OpenDialog(TempBETFNEDIExportEntry.Count(), 'Übernehme Posten: ');
 
             repeat
-
                 BETFNDialogMgt.UpdateDialog(20);
 
                 BETFNEDIExportEntry3.ReadIsolation := BETFNEDIExportEntry3.ReadIsolation::UpdLock;
                 BETFNEDIExportEntry3.Get(TempBETFNEDIExportEntry."Entry No.");    // must exist
-                RecalcGrossSalesPrice(BETFNEDIExportEntry3);
+                this.RecalcGrossSalesPrice(BETFNEDIExportEntry3);
                 TempBETFNEDIExportEntry := BETFNEDIExportEntry3; // RecalcGrossSalesPrice may change the record
 
                 // !Achtung: Es können nur Geb. Lieferungen mit Währungscode aus dem EK-Beleg hinzugefügt werden
@@ -1034,28 +1067,38 @@ codeunit 5407705 "BET FN Consignment Mgt"
                 // !! PurchaseHeader_PT.Reset();
                 // !! PurchaseHeader_PT.SetRange("Document Type",PurchaseHeader_PT."Document Type"::Invoice);
                 // !! PurchaseHeader_PT.FindFirst();
+                case TempBETFNEDIExportEntry."Retail Consigment Type" of
+                    TempBETFNEDIExportEntry."Retail Consigment Type"::"Consignment (Inventory)":
+                        // Bestandsgeführter Konsignationswarelieferant
+                        case PurchaseHeader."Document Type" of
+                            PurchaseHeader."Document Type"::Invoice:
 
-                if TempBETFNEDIExportEntry."Retail Consigment Type" = TempBETFNEDIExportEntry."Retail Consigment Type"::"Consignment (Inventory)" then
-                    // Bestandsgeführter Konsignationswarelieferant
-                    case PurchaseHeader."Document Type" of
-                        PurchaseHeader."Document Type"::Invoice:
+                                this.CreateInvoiceLinesFromSLSRPTEntryEx(PurchaseHeader, TempBETFNEDIExportEntry);
 
-                            this.CreateInvoiceLinesFromSLSRPTEntryEx(PurchaseHeader, TempBETFNEDIExportEntry);
+                            PurchaseHeader."Document Type"::"Credit Memo":
 
-                        PurchaseHeader."Document Type"::"Credit Memo":
+                                this.CreateCrMemoLinesFromSLSRPTEntryEx(PurchaseHeader, TempBETFNEDIExportEntry);
+                        end;
 
-                            this.CreateCrMemoLinesFromSLSRPTEntryEx(PurchaseHeader, TempBETFNEDIExportEntry);
-                    end
-                else
-                    // Nicht Bestandsgeführter Konsignationswarelieferant
-                    // Erstelle EK-Rechnungszeile:
-                    case PurchaseHeader."Document Type" of
-                        PurchaseHeader."Document Type"::Invoice:
-                            this.CreatePurchInvLine(PurchaseHeader, TempPurchRcptLine, -TempBETFNEDIExportEntry.Quantity, TempBETFNEDIExportEntry."Exp. Direct Unit Cost", NextLineNo, TempBETFNEDIExportEntry, false, false);
+                    TempBETFNEDIExportEntry."Retail Consigment Type"::"Consignment (No Inventory)":
+                        // Nicht Bestandsgeführter Konsignationswarelieferant
+                        // Erstelle EK-Rechnungszeile:
+                        case PurchaseHeader."Document Type" of
+                            PurchaseHeader."Document Type"::Invoice:
+                                this.CreatePurchInvLine(PurchaseHeader, TempPurchRcptLine, -TempBETFNEDIExportEntry.Quantity, TempBETFNEDIExportEntry."Exp. Direct Unit Cost", NextLineNo, TempBETFNEDIExportEntry, false, false);
 
-                        PurchaseHeader."Document Type"::"Credit Memo":
-                            this.CreatePurchCrMemoLine(PurchaseHeader, TempReturnShipmentLine, TempBETFNEDIExportEntry.Quantity, TempBETFNEDIExportEntry."Exp. Direct Unit Cost", NextLineNo, TempBETFNEDIExportEntry, false, false);
+                            PurchaseHeader."Document Type"::"Credit Memo":
+                                this.CreatePurchCrMemoLine(PurchaseHeader, TempReturnShipmentLine, TempBETFNEDIExportEntry.Quantity, TempBETFNEDIExportEntry."Exp. Direct Unit Cost", NextLineNo, TempBETFNEDIExportEntry, false, false);
+                        end;
+
+                    else begin
+                        IsHandled := false;
+                        this.OnStartCreatePurchInvFromOutSlsrptEntryElseCase(PurchaseHeader, TempBETFNEDIExportEntry, ShowRequest_P, CreateRcptReturnShptLines_P, NextLineNo, IsHandled);
+
+                        if not IsHandled then
+                            Error(RetailConsignmentTypeIsNotSupportedErr, TempBETFNEDIExportEntry."Retail Consigment Type");
                     end;
+                end;
             until TempBETFNEDIExportEntry.Next() = 0;
 
             BETFNDialogMgt.CloseDialog();
@@ -1086,8 +1129,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
                 // !Es sollen 1 zu 1 die OUT SLSRPT Posten in die EK-Rechnung gezogen werden...
                 // !Dies ermöglicht einen besseren Abgleich im System
 
-                if not EDIExportEntry2_PT.FindFirst() and
-                   CheckOutSlsrptPurchLineExists(PurchaseHeader_PT, EDIExportEntry_PT)
+                if not EDIExportEntry2_PT.FindFirst() and this.CheckOutSlsrptPurchLineExists(PurchaseHeader_PT, EDIExportEntry_PT)
                 then begin
                     EDIExportEntry2_PT.Init();
                     EDIExportEntry2_PT.TransferFields(EDIExportEntry_PT);
@@ -1104,13 +1146,20 @@ codeunit 5407705 "BET FN Consignment Mgt"
         TempReturnShipmentLine: Record "Return Shipment Line" temporary;
         BETFNConsgtInvMgtDef: Codeunit "BET FN Consgt. Inv. Mgt. Def";
         NextLineNo: Integer;
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        this.OnBeforeCreateInvoiceLinesFromSLSRPTEntryEx(PurchaseHeader, EDIExportEntry, IsHandled);
+
+        if IsHandled then
+            exit;
+
         BETFNConsgtInvMgtDef.FindPurchRcptLinesFromEDIExportEntry(PurchaseHeader, EDIExportEntry, TempPurchRcptLine, TempReturnShipmentLine);
         TempPurchRcptLine.FindSet(true);
 
         repeat
             PurchRcptLine.Get(TempPurchRcptLine."Document No.", TempPurchRcptLine."Line No.");
-            CreatePurchInvLine(PurchaseHeader, PurchRcptLine, TempPurchRcptLine.Quantity, EDIExportEntry."Exp. Direct Unit Cost", NextLineNo, EDIExportEntry, true, false);
+            this.CreatePurchInvLine(PurchaseHeader, PurchRcptLine, TempPurchRcptLine.Quantity, EDIExportEntry."Exp. Direct Unit Cost", NextLineNo, EDIExportEntry, true, false);
         until TempPurchRcptLine.Next() = 0;
     end;
 
@@ -1193,13 +1242,21 @@ codeunit 5407705 "BET FN Consignment Mgt"
         TempReturnShipmentLine: Record "Return Shipment Line" temporary;
         BETFNConsgtInvMgtDef: Codeunit "BET FN Consgt. Inv. Mgt. Def";
         NextLineNo: Integer;
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        this.OnBeforeCreateCrMemoLinesFromSLSRPTEntryEx(PurchaseHeader, EDIExportEntry, IsHandled);
+
+        if IsHandled then
+            exit;
+
         BETFNConsgtInvMgtDef.FindPurchRcptLinesFromEDIExportEntry(PurchaseHeader, EDIExportEntry, TempPurchRcptLine, TempReturnShipmentLine);
+
         TempReturnShipmentLine.FindSet(true);
 
         repeat
             ReturnShipmentLine.Get(TempReturnShipmentLine."Document No.", TempReturnShipmentLine."Line No.");
-            CreatePurchCrMemoLine(PurchaseHeader, ReturnShipmentLine, TempReturnShipmentLine.Quantity, EDIExportEntry."Exp. Direct Unit Cost", NextLineNo, EDIExportEntry, true, false);
+            this.CreatePurchCrMemoLine(PurchaseHeader, ReturnShipmentLine, TempReturnShipmentLine.Quantity, EDIExportEntry."Exp. Direct Unit Cost", NextLineNo, EDIExportEntry, true, false);
         until TempReturnShipmentLine.Next() = 0;
     end;
 
@@ -1316,19 +1373,19 @@ codeunit 5407705 "BET FN Consignment Mgt"
             repeat
                 // Für Kundenretouren werden je nach Einstellung am Kreditor EK-Reklamationen oder EK-Bestellungen angelegt.
                 // 1. Erstellt den EK-Bestellkopf/EK-Reklamationskopf ...
-                CreatePurchHeaderEx(TempPurchaseHeader, BETFNEDIExportEntry."Vendor No.", BETFNEDIExportEntry."Location Code", BETFNEDIExportEntry."Posting Date", TempPurchaseHeader."Document Type"::Order, Database::"BET FN EDI Export Entry", '', 0);
+                this.CreatePurchHeaderEx(TempPurchaseHeader, BETFNEDIExportEntry."Vendor No.", BETFNEDIExportEntry."Location Code", BETFNEDIExportEntry."Posting Date", TempPurchaseHeader."Document Type"::Order, Database::"BET FN EDI Export Entry", '', 0);
 
                 // 2. Prüfen, ob EK-Reklamation zu erstellen ist ...
                 if BETFNConsgtCalcMgtDef.CalcProcessEndCustomerReturns(BETFNEDIExportEntry."Vendor No.", '', BETFNEDIExportEntry."Posting Date") = Enum::"BET FN Procs End Cust Rets as"::"Purchase Return Order" then
-                    CreatePurchHeaderEx(TempPurchaseHeader, BETFNEDIExportEntry."Vendor No.", BETFNEDIExportEntry."Location Code", BETFNEDIExportEntry."Posting Date", TempPurchaseHeader."Document Type"::"Return Order", Database::"BET FN EDI Export Entry", '', 0);
+                    this.CreatePurchHeaderEx(TempPurchaseHeader, BETFNEDIExportEntry."Vendor No.", BETFNEDIExportEntry."Location Code", BETFNEDIExportEntry."Posting Date", TempPurchaseHeader."Document Type"::"Return Order", Database::"BET FN EDI Export Entry", '', 0);
 
                 // 3. Erstellt EK-Belegzeilen
-                CreatePurchLineInternal(TempPurchaseHeader, BETFNEDIExportEntry, BETFNEDISetup."Def. Return Reason Code", IsDirectPosting);
+                this.CreatePurchLineInternal(TempPurchaseHeader, BETFNEDIExportEntry, BETFNEDISetup."Def. Return Reason Code", IsDirectPosting);
 
             until BETFNEDIExportEntry.Next() = 0;
 
         // 4. Buchen der EK-Bestellungen ...
-        PostPurchHeader(TempPurchaseHeader);
+        this.PostPurchHeader(TempPurchaseHeader);
     end;
 
     /// <summary>
@@ -1420,11 +1477,13 @@ codeunit 5407705 "BET FN Consignment Mgt"
         PurchaseLine.Validate("Variant Code", BETFNEDIExportEntry."Variant Code");
         PurchaseLine.Validate(Quantity, Abs(BETFNEDIExportEntry.Quantity));
 
+        /* since we don't know at which price we will sell the item again, we use the current price. The price of the returned item will have nothing to do with the future sale
         if BETFNEDIExportEntry."Exp. Direct Unit Cost" > 0 then
             PurchaseLine.Validate("Direct Unit Cost", BETFNEDIExportEntry."Exp. Direct Unit Cost");
 
         if BETFNEDIExportEntry."Realized Gross Sales Price" <> 0 then
             PurchaseLine.Validate("BET FN Gross Sales Price LCY", Abs(BETFNEDIExportEntry."Realized Gross Sales Price"));
+            */
 
         PurchaseLine."BET FN Source Type" := Database::"BET FN EDI Export Entry";
         PurchaseLine."BET FN Source Subtype" := 0;
@@ -1434,7 +1493,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
         PurchaseLine."Return Reason Code" := ReturnReasonCode;
         PurchaseLine.Validate("Qty. to Receive", PurchaseLine."Outstanding Quantity");
 
-        OnBeforePurchaseLineInsert_CreatePurchLine(PurchaseLine, TempPurchaseHeader, BETFNEDIExportEntry);
+        this.OnBeforePurchaseLineInsert_CreatePurchLine(PurchaseLine, TempPurchaseHeader, BETFNEDIExportEntry);
 
         PurchaseLine.Insert();
 
@@ -1509,7 +1568,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
         if (ItemLedgerEntry."Remaining Quantity" = ItemLedgerEntry.Quantity) or IsDirectPosting then
             PurchaseLine.Validate("Appl.-to Item Entry", BETFNEDIExportEntry."Item Ledger Entry No.");
 
-        OnBeforePurchaseLineInsert_CreatePurchLine(PurchaseLine, TempPurchaseHeader, BETFNEDIExportEntry);
+        this.OnBeforePurchaseLineInsert_CreatePurchLine(PurchaseLine, TempPurchaseHeader, BETFNEDIExportEntry);
 
         PurchaseLine.Insert();
     end;
@@ -1526,6 +1585,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
         UOMMgt: Codeunit "Unit of Measure Management";
         RemainingtobeReturnedQty: Decimal;
         ReturnedQty: Decimal;
+        ExecuteCheck: Boolean;
         Text001Lbl: Label 'must be positive.';
         Text002Lbl: Label 'must be negative.';
         Text003Lbl: Label '%1 units for %2 %3 have already been returned or transferred. Therefore, only %4 units can be returned.', Comment = '%1 %2 %3 %4';
@@ -1539,14 +1599,17 @@ codeunit 5407705 "BET FN Consignment Mgt"
 
         PurchaseLine.TestField(Type, PurchaseLine.Type::Item);
         PurchaseLine.TestField(Quantity);
+
         if PurchaseLine.Signed(PurchaseLine.Quantity) > 0 then
             PurchaseLine.TestField("Prod. Order No.", '');
+
         if PurchaseLine.IsCreditDocType() then begin
             if PurchaseLine.Quantity < 0 then
                 PurchaseLine.FieldError(Quantity, Text001Lbl);
         end else
             if PurchaseLine.Quantity > 0 then
                 PurchaseLine.FieldError(Quantity, Text002Lbl);
+
         ItemLedgEntry.Get(PurchaseLine."Appl.-to Item Entry");
         ItemLedgEntry.TestField(Positive, true);
         ItemLedgEntry.CheckTrackingDoesNotExist(PurchaseLine.RecordId(), PurchaseLine.FieldCaption("Appl.-to Item Entry"));
@@ -1561,7 +1624,10 @@ codeunit 5407705 "BET FN Consignment Mgt"
               ItemLedgEntry.Quantity, ItemLedgEntry.FieldCaption("Document No."),
               ItemLedgEntry."Document No.");
 
-        if PurchaseLine.IsCreditDocType() and (PurchaseLine."BET FN Retail Consignment Type" <> PurchaseLine."BET FN Retail Consignment Type"::"Consignment (Inventory)") then
+        ExecuteCheck := (PurchaseLine."BET FN Retail Consignment Type" <> PurchaseLine."BET FN Retail Consignment Type"::"Consignment (Inventory)");
+        this.OnCheckApplToItemLedgEntryBeforeExecuteApplicationCheck(PurchaseLine, ItemLedgEntry, ExecuteCheck);
+
+        if PurchaseLine.IsCreditDocType() and ExecuteCheck then
             if Abs(PurchaseLine."Outstanding Qty. (Base)") > ItemLedgEntry."Remaining Quantity" then begin
                 ReturnedQty := ApplyRec.Returned(ItemLedgEntry."Entry No.");
                 RemainingtobeReturnedQty := ItemLedgEntry.Quantity - ReturnedQty;
@@ -1594,6 +1660,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
     begin
         // Buchen der EK-Köpfe auf zu liefern ( Ship := True (EK-Bestellung) oder Receive := True (EK-Reklamation) )
         PurchaseHeader_PT.Reset();
+
         if PurchaseHeader_PT.FindSet() then
             repeat
                 PurchaseHeader_LT.Get(PurchaseHeader_PT."Document Type", PurchaseHeader_PT."No.");
@@ -1668,10 +1735,15 @@ codeunit 5407705 "BET FN Consignment Mgt"
     procedure CheckConsignmentApplication(ItemLedgerEntry: Record "Item Ledger Entry")
     var
         EventSubscription: Record "Event Subscription";
+        ExitFunction: Boolean;
         ConsignmentApplicationNotInPlaceErr: Label 'This way of posting customer returns is not supported by BE-terna Fashion.';
     begin
         // nur Kundenrückgaben Konsi
-        if (ItemLedgerEntry."BET FN Retail Consignment Type" <> ItemLedgerEntry."BET FN Retail Consignment Type"::"Consignment (Inventory)") or (ItemLedgerEntry."Entry Type" <> ItemLedgerEntry."Entry Type"::Sale) or (ItemLedgerEntry.Quantity <= 0) then
+        ExitFunction := (ItemLedgerEntry."BET FN Retail Consignment Type" <> ItemLedgerEntry."BET FN Retail Consignment Type"::"Consignment (Inventory)");
+
+        this.OnBeforeCheckConsignmentApplication(ItemLedgerEntry, ExitFunction);
+
+        if ExitFunction or (ItemLedgerEntry."Entry Type" <> ItemLedgerEntry."Entry Type"::Sale) or (ItemLedgerEntry.Quantity <= 0) then
             exit;
 
         EventSubscription.Reset();
@@ -1702,6 +1774,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
         case ItemLedgerDocumentType of
             ItemLedgerDocumentType::"Purchase Receipt":
                 ItemLedgerEntry.SetRange("Document Type", ItemLedgerEntry."Document Type"::"Purchase Receipt");
+
             ItemLedgerDocumentType::"Purchase Return Shipment":
                 ItemLedgerEntry.SetRange("Document Type", ItemLedgerEntry."Document Type"::"Purchase Return Shipment");
         end;
@@ -1710,7 +1783,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
         ItemLedgerEntry.SetRange("Document Line No.", LineNo);
         ItemLedgerEntry.FindFirst();
 
-        PurchDiffOrderEntryNoOnBETFNEDIExportEntry(ItemLedgerEntry);
+        this.PurchDiffOrderEntryNoOnBETFNEDIExportEntry(ItemLedgerEntry);
     end;
 
     /// <summary>
@@ -1728,6 +1801,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
             PurchRcptLine.Get(ItemLedgerEntry."Document No.", ItemLedgerEntry."Document Line No.");
             if (PurchRcptLine."Order No." <> '') and (PurchRcptLine."Order Line No." <> 0) then begin
                 PurchaseLine.Get(PurchaseLine."Document Type"::Order, PurchRcptLine."Order No.", PurchRcptLine."Order Line No.");
+
                 if PurchaseLine."BET FN Source Type" = Database::"BET FN EDI Export Entry" then begin
                     BETFNEDIExportEntry.Get(PurchaseLine."BET FN Source Entry No");
                     BETFNEDIExportEntry."Purch. Diff. Ord pos. Entry No" := ItemLedgerEntry."Entry No.";
@@ -1737,6 +1811,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
         end else
             if not ItemLedgerEntry.Positive and (ItemLedgerEntry."Document Type" = ItemLedgerEntry."Document Type"::"Purchase Receipt") then begin
                 PurchRcptLine.Get(ItemLedgerEntry."Document No.", ItemLedgerEntry."Document Line No.");
+
                 if (PurchRcptLine."Order No." <> '') and (PurchRcptLine."Order Line No." <> 0) then begin
                     PurchaseLine.Get(PurchaseLine."Document Type"::Order, PurchRcptLine."Order No.", PurchRcptLine."Order Line No.");
                     if PurchaseLine."BET FN Source Type" = Database::"BET FN EDI Export Entry" then begin
@@ -1748,6 +1823,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
             end else
                 if not ItemLedgerEntry.Positive and (ItemLedgerEntry."Document Type" = ItemLedgerEntry."Document Type"::"Purchase Return Shipment") then begin
                     ReturnShipmentLine.Get(ItemLedgerEntry."Document No.", ItemLedgerEntry."Document Line No.");
+
                     if (ReturnShipmentLine."Return Order No." <> '') and (ReturnShipmentLine."Return Order Line No." <> 0) then begin
                         PurchaseLine.Get(PurchaseLine."Document Type"::"Return Order", ReturnShipmentLine."Return Order No.", ReturnShipmentLine."Return Order Line No.");
                         if PurchaseLine."BET FN Source Type" = Database::"BET FN EDI Export Entry" then begin
@@ -1813,14 +1889,14 @@ codeunit 5407705 "BET FN Consignment Mgt"
     var
         Item: Record Item;
         LineNo: Integer;
+        ExitFunction: Boolean;
     begin
         // Für eine positive Bestandskorrektur auf Grund von Umlagerungsabgangsdifferenzen
         // Erstellt eine Temp. EK-Bestellzeile für nicht Ausgleichsbuchungen für Umlagerung von Konsignationsartikeln
+        ExitFunction := (ItemJournalLine."BET FN Retail Consignment Type" <> ItemJournalLine."BET FN Retail Consignment Type"::"Consignment (Inventory)");
+        this.OnCreateTempPurchLineFromTranferBeforeExitFunction(ItemJournalLine, ExitFunction);
 
-        if (ItemJournalLine."BET FN Retail Consignment Type" <> ItemJournalLine."BET FN Retail Consignment Type"::"Consignment (Inventory)") or
-           (ItemJournalLine.Quantity = 0) or
-           (not (ItemJournalLine."Entry Type" in [ItemJournalLine."Entry Type"::"Positive Adjmt."]))
-        then
+        if ExitFunction or (ItemJournalLine.Quantity = 0) or (not (ItemJournalLine."Entry Type" in [ItemJournalLine."Entry Type"::"Positive Adjmt."])) then
             exit(false);
 
         Item.Get(ItemJournalLine."Item No."); // must exist
@@ -1982,8 +2058,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
     end;
 
 
-    procedure CreatePurchRcptFromTranfer(TransferHeader: Record "Transfer Header"; var
-    PurchaseLineToPost: Record "Purchase Line")
+    procedure CreatePurchRcptFromTranfer(TransferHeader: Record "Transfer Header"; var PurchaseLineToPost: Record "Purchase Line")
     var
         BETFNEDISetup: Record "BET FN EDI Setup";
         PurchaseHeader: Record "Purchase Header";
@@ -2112,7 +2187,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
         BETFNEDIExportEntry.TestField("EDI Export Entry Type", BETFNEDIExportEntry."EDI Export Entry Type"::"OUT SLSRPT");
 
         IsHandled := false;
-        OnBeforeRecalcGrossSalesPrice(BETFNEDIExportEntry, IsHandled);
+        this.OnBeforeRecalcGrossSalesPrice(BETFNEDIExportEntry, IsHandled);
 
         if IsHandled then
             exit;
@@ -2163,9 +2238,9 @@ codeunit 5407705 "BET FN Consignment Mgt"
         end;
 
         if BETFNEDIExportEntry."Realized Gross Sales Price" <> 0 then
-            CalcPropertiesOutSlsrptEntryEx(BETFNEDIExportEntry, GrossSalesPriceLCY);
+            this.CalcPropertiesOutSlsrptEntryEx(BETFNEDIExportEntry, GrossSalesPriceLCY);
 
-        OnBeforeModifyEDIExportEntryRecalcGrossSalesPrice(BETFNEDIExportEntry);
+        this.OnBeforeModifyEDIExportEntryRecalcGrossSalesPrice(BETFNEDIExportEntry);
         BETFNEDIExportEntry.Modify();
     end;
 
@@ -2201,6 +2276,56 @@ codeunit 5407705 "BET FN Consignment Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforePurchaseLineInsert_CreatePurchLine(var PurchaseLine: Record "Purchase Line"; PurchaseHeader: Record "Purchase Header"; BETFNEDIExportEntry: Record "BET FN EDI Export Entry")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnChangePostingGroupsForItemConsignmentBeforeSetPostingGroups(var Item: Record Item; ItemCategory: Record "Item Category"; var CheckExistingEntries: Boolean; var LineModify: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckVendorConsignmentVendor(VendorNo: Code[20]; ThrowError: Boolean; var Result: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeSetCreatePurchDiffOrder(var BETFNEDIExportEntry: Record "BET FN EDI Export Entry"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckPurchInvoiceCrMemoConsignmentLines(PurchaseHeader_PT: Record "Purchase Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnStartCreatePurchInvFromOutSlsrptEntryElseCase(var PurchaseHeader: Record "Purchase Header"; BETFNEDIExportEntry: Record "BET FN EDI Export Entry"; ShowRequest_P: Boolean; CreateRcptReturnShptLines_P: Boolean; var NextLineNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateInvoiceLinesFromSLSRPTEntryEx(PurchaseHeader: Record "Purchase Header"; EDIExportEntry: Record "BET FN EDI Export Entry"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateCrMemoLinesFromSLSRPTEntryEx(PurchaseHeader: Record "Purchase Header"; EDIExportEntry: Record "BET FN EDI Export Entry"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckConsignmentApplication(ItemLedgerEntry: Record "Item Ledger Entry"; var ExitFunction: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCheckApplToItemLedgEntryBeforeExecuteApplicationCheck(var PurchaseLine: Record "Purchase Line"; ItemLedgerEntry: Record "Item Ledger Entry"; var ExecuteCheck: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateTempPurchLineFromTranferBeforeExitFunction(ItemJournalLine: Record "Item Journal Line"; var ExitFunction: Boolean)
     begin
     end;
 }

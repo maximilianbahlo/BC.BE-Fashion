@@ -23,8 +23,13 @@ codeunit 5079359 "BET FN Cons. Phys. Inv. Mgt."
     procedure AddLineToBuffer(PstdPhysInvtOrderLine: Record "Phys. Invt. Order Line"): Boolean
     var
         BETFNConsignmentMgt: Codeunit "BET FN Consignment Mgt";
+        ExitFunction: Boolean;
     begin
-        if (PstdPhysInvtOrderLine."Pos. Qty. (Base)" = 0) or (PstdPhysInvtOrderLine."BET FN Retail Consignment Type" <> PstdPhysInvtOrderLine."BET FN Retail Consignment Type"::"Consignment (Inventory)") then
+        ExitFunction := (PstdPhysInvtOrderLine."BET FN Retail Consignment Type" <> PstdPhysInvtOrderLine."BET FN Retail Consignment Type"::"Consignment (Inventory)");
+
+        this.OnAddLineToBufferBeforeExitFunction(PstdPhysInvtOrderLine, ExitFunction);
+
+        if (PstdPhysInvtOrderLine."Pos. Qty. (Base)" = 0) or ExitFunction then
             exit(false);
 
         BETFNConsignmentMgt.CreateTempPurchLine(PstdPhysInvtOrderLine, TempPurchaseLine);
@@ -51,10 +56,16 @@ codeunit 5079359 "BET FN Cons. Phys. Inv. Mgt."
     /// <param name="ItemJnlLine">Record "Item Journal Line".</param>
     /// <returns>Return value of type Boolean.</returns>
     procedure CheckPhysInventory(ItemJnlLine: Record "Item Journal Line"): Boolean
+    var
+        ExitFunction: Boolean;
     begin
+        ExitFunction := (ItemJnlLine."BET FN Retail Consignment Type" <> ItemJnlLine."BET FN Retail Consignment Type"::"Consignment (Inventory)");
+
+        this.OnCheckPhysInventoryBeforeExitFunction(ItemJnlLine, ExitFunction);
+
         // a positive phys. inventory adjustment for a consignment item is posted with a purchase receipt
         // this procedure replaces the same procedure in C21 in this case
-        if (ItemJnlLine."BET FN Retail Consignment Type" <> ItemJnlLine."BET FN Retail Consignment Type"::"Consignment (Inventory)") or
+        if ExitFunction or
            (ItemJnlLine."Entry Type" <> ItemJnlLine."Entry Type"::Purchase) or
            (ItemJnlLine."Document Type" <> ItemJnlLine."Document Type"::"Purchase Receipt") or (ItemJnlLine.Quantity <= 0) then
             exit(false);
@@ -65,6 +76,18 @@ codeunit 5079359 "BET FN Cons. Phys. Inv. Mgt."
 
         exit(true);
     end;
+
+    #region [events]
+    [IntegrationEvent(false, false)]
+    local procedure OnAddLineToBufferBeforeExitFunction(PstdPhysInvtOrderLine: Record "Phys. Invt. Order Line"; var ExitFunction: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCheckPhysInventoryBeforeExitFunction(ItemJnlLine: Record "Item Journal Line"; var ExitFunction: Boolean)
+    begin
+    end;
+    #endregion [events]
 
     var
         TempPurchaseLine: Record "Purchase Line" temporary;

@@ -107,9 +107,10 @@ tableextension 5232704 "BET FN Vendor Ext" extends Vendor
             var
                 ConsignmentMgt_LC: Codeunit "BET FN Consignment Mgt";
             begin
+                if (Rec."BET FN Retail Consignment Type" <> Enum::"BET FN Retail Consignment Type"::" ") then
+                    Rec.TestField("BET FN EDI Partner Code");
+
                 ConsignmentMgt_LC.UpateItemsAssignedConsignment(Rec, true);
-                if ("BET FN Retail Consignment Type" <> Enum::"BET FN Retail Consignment Type"::" ") then
-                    TestField("BET FN EDI Partner Code");
             end;
         }
         field(5407702; "BET FN Retail Consgt Net Marg"; Decimal)
