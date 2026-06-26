@@ -191283,6 +191283,30 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Create Variants View - Action F&amp;unctions - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 4070624658 - Action 4274492948 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reset all selections to original state</source>
+          <target state="translated">Setzt die Auswahl auf alle bereits bestehenden Varianten zurück.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Create Variants View - Action Reset to Original State - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 4070624658 - Action 4274492948 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reset to Original State</source>
+          <target state="translated">Zurücksetzen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Create Variants View - Action Reset to Original State - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4070624658 - Action 1358434071 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Select all size-colour combinations</source>
+          <target state="translated">Wählt alle möglichen Varianten aus.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Create Variants View - Action Select All Variants - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 4070624658 - Action 1358434071 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Select All Variants</source>
+          <target state="translated">Alle Varianten auswählen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Create Variants View - Action Select All Variants - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 4070624658 - Action 2491239391 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Set size run as current colour</source>
           <target>Setze Größengang wie aktuelle Farbe</target>
