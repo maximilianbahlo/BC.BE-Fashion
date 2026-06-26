@@ -376,7 +376,17 @@
             Line := Line + CRLF;
             FileOutStream.WriteText(Line);
         end;
-        TempBlob.CreateInStream(FileInStream);
+
+        case this.BETFNEDISetup."ExportFileEncoding" of
+            this.BETFNEDISetup."ExportFileEncoding"::"MS-DOS":
+                TempBlob.CreateInStream(FileInStream, TextEncoding::MSDos);
+            this.BETFNEDISetup."ExportFileEncoding"::"UTF-8":
+                TempBlob.CreateInStream(FileInStream, TextEncoding::UTF8);
+            this.BETFNEDISetup."ExportFileEncoding"::"UTF-16":
+                TempBlob.CreateInStream(FileInStream, TextEncoding::UTF16);
+            this.BETFNEDISetup."ExportFileEncoding"::WINDOWS:
+                TempBlob.CreateInStream(FileInStream, TextEncoding::Windows);
+        end;
 
         // upload to az
         StorageServiceAuthorization := this.GetAuth();
