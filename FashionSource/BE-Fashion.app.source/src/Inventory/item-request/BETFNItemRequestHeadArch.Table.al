@@ -9,6 +9,7 @@ table 5079289 "BET FN Item Request Head Arch"
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
+    Permissions = tabledata "BET FN Item Request Line Arch" = d;
 
     fields
     {
@@ -228,4 +229,15 @@ table 5079289 "BET FN Item Request Head Arch"
             Clustered = true;
         }
     }
+
+    trigger OnDelete()
+    var
+        BETFNItemRequestLineArch: Record "BET FN Item Request Line Arch";
+    begin
+        BETFNItemRequestLineArch.Reset();
+        BETFNItemRequestLineArch.SetRange("Document No.", "No.");
+        BETFNItemRequestLineArch.SetRange("Doc. No. Occurrence", "Doc. No. Occurrence");
+        BETFNItemRequestLineArch.SetRange("Version No.", "Version No.");
+        BETFNItemRequestLineArch.DeleteAll();
+    end;
 }

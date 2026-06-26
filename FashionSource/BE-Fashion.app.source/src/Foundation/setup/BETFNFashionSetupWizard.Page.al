@@ -456,6 +456,19 @@ page 5079276 "BET FN Fashion Setup Wizard"
                     }
                 }
             }
+            group(Step6RetentionPolicy)
+            {
+                Visible = Step6RetentionPolicyVisible;
+                group("Retention Policy")
+                {
+                    Caption = 'Step 6: Retention Policy';
+                    group(RetentionPolicy)
+                    {
+                        Caption = 'Configure retention policies for BE-terna Fashion cleanup tables now.';
+                        InstructionalText = 'Choose Open Retention Policy Setup to define deletion periods for the registered Fashion and EDI tables.';
+                    }
+                }
+            }
             group(Finish)
             {
                 Visible = StepFinalVisible;
@@ -508,6 +521,21 @@ page 5079276 "BET FN Fashion Setup Wizard"
                     CurrPage.Close();
                 end;
             }
+            action(OpenRetentionPolicySetup)
+            {
+                Caption = 'Open Retention Policy Setup';
+                Visible = Step6RetentionPolicyVisible;
+                Image = SetupList;
+                InFooterBar = true;
+
+                trigger OnAction()
+                var
+                    BETFNRetentionPolicySetup: Codeunit "BET FN Reten. Pol. Setup";
+                begin
+                    BETFNRetentionPolicySetup.InsertAllowedTables();
+                    Page.Run(Page::"Retention Policy Setup List");
+                end;
+            }
         }
     }
 
@@ -546,6 +574,7 @@ page 5079276 "BET FN Fashion Setup Wizard"
         Step3Visible: Boolean;
         Step4Visible: Boolean;
         Step5NoSeriesVisible: Boolean;
+        Step6RetentionPolicyVisible: Boolean;
         StepFinalVisible: Boolean;
         TopBannerVisible: Boolean;
         UseBrands: Boolean;
@@ -555,7 +584,7 @@ page 5079276 "BET FN Fashion Setup Wizard"
         UseOrderTypePurchase: Boolean;
         UseOrderTypeSales: Boolean;
         QuitQst: Label 'Do you want to exit and lose all progress?';
-        Step: Option Start,Step1,Step2,Step3,Step4,Step5NoSeries,Final;
+        Step: Option Start,Step1,Step2,Step3,Step4,Step5NoSeries,Step6RetentionPolicy,Final;
 
     trigger OnInit()
     begin
@@ -606,6 +635,8 @@ page 5079276 "BET FN Fashion Setup Wizard"
                 this.ShowStep4();
             this.Step::Step5NoSeries:
                 this.ShowStep5NoSeries();
+            this.Step::Step6RetentionPolicy:
+                this.ShowStep6RetentionPolicy();
             this.Step::Final:
                 this.ShowStepFinal();
         end;
@@ -667,6 +698,11 @@ page 5079276 "BET FN Fashion Setup Wizard"
         this.Step5NoSeriesVisible := true;
     end;
 
+    local procedure ShowStep6RetentionPolicy()
+    begin
+        this.Step6RetentionPolicyVisible := true;
+    end;
+
     local procedure ShowStepFinal()
     begin
         this.StepFinalVisible := true;
@@ -687,6 +723,7 @@ page 5079276 "BET FN Fashion Setup Wizard"
         this.Step3Visible := false;
         this.Step4Visible := false;
         this.Step5NoSeriesVisible := false;
+        this.Step6RetentionPolicyVisible := false;
         this.StepFinalVisible := false;
     end;
 

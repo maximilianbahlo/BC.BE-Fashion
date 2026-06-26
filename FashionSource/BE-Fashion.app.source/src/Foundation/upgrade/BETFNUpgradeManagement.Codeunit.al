@@ -56,8 +56,11 @@
 
     trigger OnUpgradePerCompany()
     var
+        BETFNRetentionPolicySetup: Codeunit "BET FN Reten. Pol. Setup";
         UpgradeTagMgt: Codeunit "Upgrade Tag";
     begin
+        BETFNRetentionPolicySetup.InsertAllowedTables();
+
         // Brand Pictures
         // Check whether the tag has been used before, and if so, don't run upgrade code
         if not UpgradeTagMgt.HasUpgradeTag(GetMoveBrandPicturesUpgradeTag()) then begin

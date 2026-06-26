@@ -24,9 +24,12 @@
         tabledata "Sales & Receivables Setup" = ri;
 
     trigger OnInstallAppPerCompany()
+    var
+        BETFNRetentionPolicySetup: Codeunit "BET FN Reten. Pol. Setup";
     begin
         this.FirstInsertAllSetups(); // Add new setups here
         this.InsertScanCheckSourceTables();
+        BETFNRetentionPolicySetup.InsertAllowedTables();
         this.InsertCueSetup();
         this.SetupReports();
         this.SetAutoTestMode();
