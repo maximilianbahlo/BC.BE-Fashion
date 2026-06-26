@@ -301,6 +301,32 @@ page 5079369 "BET FN Create Variants View"
                         BETFNCreateVrntsAndMore.SetSelectionsAsCurrentColour(Rec);
                     end;
                 }
+                action("Select All Variants")
+                {
+                    Caption = 'Select All Variants';
+                    ToolTip = 'Select all size-colour combinations';
+                    Image = SelectLineToApply;
+
+                    trigger OnAction()
+                    var
+                        BETFNCreateVrntsAndMore: Codeunit "BET FN Create Vrnts And More";
+                    begin
+                        BETFNCreateVrntsAndMore.SelectAllVariants(Rec);
+                    end;
+                }
+                action("Reset to Original State")
+                {
+                    Caption = 'Reset to Original State';
+                    ToolTip = 'Reset all selections to original state';
+                    Image = Restore;
+
+                    trigger OnAction()
+                    var
+                        BETFNCreateVrntsAndMore: Codeunit "BET FN Create Vrnts And More";
+                    begin
+                        BETFNCreateVrntsAndMore.ResetToOriginalState(Rec);
+                    end;
+                }
                 action("Update Item Variants")
                 {
                     Caption = 'Update Item Variants';
@@ -325,6 +351,12 @@ page 5079369 "BET FN Create Variants View"
             {
                 Caption = 'Process';
 
+                actionref("Select All Variants_Promoted"; "Select All Variants")
+                {
+                }
+                actionref("Reset to Original State_Promoted"; "Reset to Original State")
+                {
+                }
                 actionref("Update Item Variants_Promoted"; "Update Item Variants")
                 {
                 }

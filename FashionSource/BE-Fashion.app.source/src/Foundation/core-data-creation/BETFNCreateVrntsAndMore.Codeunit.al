@@ -703,5 +703,61 @@ codeunit 5079305 "BET FN Create Vrnts And More"
     local procedure OnBeforeCreateNewGTIN(LastGTIN: Code[12]; var GTINString: Code[13]; var IsHandled: Boolean)
     begin
     end;
+
+    /// <summary>
+    /// Selects all size-colour combinations for variant creation.
+    /// Sets all "Create Variant Size" fields to true for all records with the same item number, but only where a size is defined.
+    /// </summary>
+    /// <param name="CreateVariants_P"></param>
+    procedure SelectAllVariants(var CreateVariants_P: Record "BET FN Create Variants")
+    var
+        CreateVariants: Record "BET FN Create Variants";
+        RecRef: RecordRef;
+        FieldRef: FieldRef;
+        SizeCode: Code[10];
+        FieldNo: Integer;
+    begin
+        CreateVariants.Reset();
+        CreateVariants.SetRange("Item No.", CreateVariants_P."Item No.");
+        if CreateVariants.FindSet(true) then
+            repeat
+                RecRef.GetTable(CreateVariants);
+                for FieldNo := CreateVariants_P.FieldNo("Create Variant Size 1") to CreateVariants_P.FieldNo("Create Variant Size 40") do begin
+                    SizeCode := Format(RecRef.Field(FieldNo - (CreateVariants_P.FieldNo("Create Variant Size 1") - CreateVariants_P.FieldNo("Size 1"))));
+                    if SizeCode <> '' then begin
+                        FieldRef := RecRef.Field(FieldNo);
+                        FieldRef.Value(true);
+                    end;
+                end;
+                RecRef.Modify();
+            until CreateVariants.Next() = 0;
+    end;
+
+    /// <summary>
+    /// Resets all selections to the original state (same as when opening the page).
+    /// Re-checks for each size-colour combination whether a variant already exists.
+    /// </summary>
+    /// <param name="BETFNCreateVariants"></param>
+    procedure ResetToOriginalState(var BETFNCreateVariants: Record "BET FN Create Variants")
+    var
+        CreateVariants: Record "BET FN Create Variants";
+        RecRef: RecordRef;
+        FieldRef: FieldRef;
+        SizeCode: Code[10];
+        FieldNo: Integer;
+    begin
+        CreateVariants.Reset();
+        CreateVariants.SetRange("Item No.", BETFNCreateVariants."Item No.");
+        if CreateVariants.FindSet(true) then
+            repeat
+                RecRef.GetTable(CreateVariants);
+                for FieldNo := BETFNCreateVariants.FieldNo("Create Variant Size 1") to BETFNCreateVariants.FieldNo("Create Variant Size 40") do begin
+                    SizeCode := Format(RecRef.Field(FieldNo - (BETFNCreateVariants.FieldNo("Create Variant Size 1") - BETFNCreateVariants.FieldNo("Size 1"))));
+                    FieldRef := RecRef.Field(FieldNo);
+                    FieldRef.Value(CheckIfVariantExists(CreateVariants."Item No.", CreateVariants."Size Run", SizeCode, CreateVariants.Colour));
+                end;
+                RecRef.Modify();
+            until CreateVariants.Next() = 0;
+    end;
 }
 
