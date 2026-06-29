@@ -1311,6 +1311,54 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit CorrectPstdSalesInvYesNoFuncs - NamedType CorrectPostedInvoiceQst</note>
         </trans-unit>
+        <trans-unit id="TableExtension 2710603322 - Field 618464921 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2710603322">
+          <source>Specifies the Source No.</source>
+          <target state="translated">Gibt die Herkunfts-Nr. an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension Direct Trans. Header - Field BET FN Source No - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2710603322 - Field 618464921 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2710603322">
+          <source>Source No.</source>
+          <target state="translated">Herkunftsnr.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension Direct Trans. Header - Field BET FN Source No - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2710603322 - Field 2622965614 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2710603322">
+          <source>Specifies the Source Subtype.</source>
+          <target state="translated">Gibt die Herkunftsunterart an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension Direct Trans. Header - Field BET FN Source Subtype - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2710603322 - Field 2622965614 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2710603322">
+          <source>Source Subtype</source>
+          <target state="translated">Herkunftsunterart</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension Direct Trans. Header - Field BET FN Source Subtype - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2710603322 - Field 1917784426 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2710603322">
+          <source>Specifies the Source Type.</source>
+          <target state="translated">Gibt die Herkunftsart an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension Direct Trans. Header - Field BET FN Source Type - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2710603322 - Field 1917784426 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2710603322">
+          <source>Source Type</source>
+          <target state="translated">Herkunftsart</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension Direct Trans. Header - Field BET FN Source Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2710603322 - Field 3915679616 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2710603322">
+          <source>Specifies the Source Type.</source>
+          <target state="translated">Gibt die Herkunftsart an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension Direct Trans. Header - Field BET FN Source Type2 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2710603322 - Field 3915679616 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2710603322">
+          <source>Source Type</source>
+          <target state="translated">Herkunftsart</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension Direct Trans. Header - Field BET FN Source Type2 - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PermissionSet 208304097 - Property 2879900210" maxwidth="30" size-unit="char" translate="yes" xml:space="preserve">
           <source>FN Admin, Edit</source>
           <target>FN Administrator bearbeiten</target>
@@ -167235,6 +167283,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Consignment Mgt - Method StartCalcSlsrptEntries - NamedType FilterPageCaptionLbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 2487948186 - Method 2266342969 - NamedType 370033868" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Retail Consignment Type %1 is not supported.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2">%1 = Retail Consignment Type</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Consignment Mgt - Method StartCreatePurchInvFromOutSlsrptEntry - NamedType RetailConsignmentTypeIsNotSupportedErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 2487948186 - Method 591411604 - NamedType 2248329496" size-unit="char" translate="yes" xml:space="preserve">
           <source>Change Retail Consignment type for items of current Vendor. Continue?</source>
           <target>Für die Artikel des akt. Keditors den Retail Konsignationstyp ändern. Fortfahren? </target>
@@ -203901,6 +203955,24 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control CreateDefaultSNoSeries - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 1325618869 - Control 3805233536 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Step 6: Retention Policy</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control Retention Policy - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1325618869 - Control 1409077016 - Property 1968111052" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Choose Open Retention Policy Setup to define deletion periods for the registered Fashion and EDI tables.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control RetentionPolicy - Property InstructionalText</note>
+        </trans-unit>
+        <trans-unit id="Page 1325618869 - Control 1409077016 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Configure retention policies for BE-terna Fashion cleanup tables now.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control RetentionPolicy - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 1325618869 - Action 2438272767 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Back</source>
           <target>Zurück</target>
@@ -203918,6 +203990,12 @@
           <target>Nächster</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Action ActionNext - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1325618869 - Action 2416834713 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Open Retention Policy Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Action OpenRetentionPolicySetup - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3721632649 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Fashion Statistic Entries</source>
