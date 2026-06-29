@@ -1,8 +1,8 @@
-namespace BeTerna.Fashion.Demo.Sales;
+namespace BeTerna.Fashion.Demo.Purchase;
 
 using BeTerna.Fashion.Demo.Core;
 using BeTerna.Fashion.Demo.Inventory;
-using BeTerna.Fashion.Demo.Purchase;
+using BeTerna.Fashion.Demo.Sales;
 using BeTerna.Fashion.Demo.Tool;
 using Microsoft.Purchases.Document;
 using Microsoft.Purchases.Vendor;
@@ -32,17 +32,14 @@ codeunit 5399166 "Create Purchase Orders"
 
     trigger OnRun()
     begin
-        // 10 Purchase Orders with diverse vendors, items, and settings
+        // Standard Purchase Orders with diverse vendors, items, and settings
         CreatePO_FashionEuropeIntl_Reorder();
         CreatePO_StilvollMode_Preorder();
         CreatePO_EleganzBoutique_Reorder();
-        CreatePO_FashionEmpire_Preorder();
         CreatePO_FashionistaCouture_Reorder();
         CreatePO_GlamourTextile_Preorder();
-        CreatePO_GlobalIntl_Reorder();
         CreatePO_FashionistaAG_Preorder();
         CreatePO_ClassyTrends_Reorder();
-        CreatePO_FashionistaStyle_Preorder();
 
         // 6 Purchase Orders for Retail Shop Locations (2 per location)
         CreatePO_Leipzig_FashionEuropeIntl();
@@ -52,7 +49,14 @@ codeunit 5399166 "Create Purchase Orders"
         CreatePO_Munich_FashionistaCouture();
         CreatePO_Munich_GlamourTextile();
 
-        // 1 Purchase Order for Central Warehouse Bin Managed (Location 03)
+    end;
+
+    procedure CreateConsignmentPurchaseOrders()
+    begin
+        // Consignment Purchase Orders require Consignment master data first.
+        CreatePO_FashionEmpire_Preorder();
+        CreatePO_GlobalIntl_Reorder();
+        CreatePO_FashionistaStyle_Preorder();
         CreatePO_CentralWH03_EleganceAGSpA();
     end;
 

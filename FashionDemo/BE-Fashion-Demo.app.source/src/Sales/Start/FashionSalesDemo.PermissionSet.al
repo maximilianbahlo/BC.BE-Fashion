@@ -1,7 +1,6 @@
 namespace BeTerna.Fashion.Demo.Sales;
 
 using Microsoft.CRM.Team;
-using Microsoft.Purchases.Document;
 using Microsoft.Sales.Customer;
 using Microsoft.Sales.Document;
 using Microsoft.Warehouse.Document;
@@ -21,12 +20,10 @@ permissionset 5594401 "Fashion Sales Demo"
         codeunit "Create Fashion Customer" = x,
         codeunit "Create Pick Prop Batch Setup" = x,
         codeunit "Create Pick Prop Sales Orders" = x,
-        codeunit "Create Purchase Orders" = x,
         codeunit "Create Sales Bonus" = x,
         codeunit "Create Sales Ord & Ship" = x,
         codeunit "Create Ship To Adresses" = x,
         codeunit "Create Warehouse Shipments" = x,
-        codeunit "Create Whse Receipts" = x,
         codeunit "Customer Labels" = x,
         codeunit "Customer Name Labels" = x,
         codeunit "Picking Proposal Labels" = x,
@@ -41,12 +38,8 @@ permissionset 5594401 "Fashion Sales Demo"
         tabledata "BET FN Picking Prpsl Bat Setup" = rimd,
         tabledata "BET FN Sales Bonus" = ri,
         tabledata "Customer" = ri,
-        tabledata "Purchase Header" = rimd,
-        tabledata "Purchase Line" = rimd,
         tabledata "Sales Header" = rimd,
         tabledata "Sales Line" = rimd,
         tabledata "Salesperson/Purchaser" = ri,
-        tabledata "Ship-to Address" = rimd,
-        tabledata "Warehouse Receipt Header" = rimd,
-        tabledata "Warehouse Receipt Line" = rimd;
+        tabledata "Ship-to Address" = rimd;
 }

@@ -15,6 +15,7 @@ permissionset 5594409 "Fashion Core Demo"
         codeunit "Country/Region" = X,
         codeunit "Country/Region Labels" = X,
         codeunit "Create Core No Series" = X,
+        codeunit "Ensure Item Journal Batch" = X,
         codeunit "Create Order Type" = X,
         codeunit "Create Posting Setup" = X,
         codeunit "Create Return Reason" = X,

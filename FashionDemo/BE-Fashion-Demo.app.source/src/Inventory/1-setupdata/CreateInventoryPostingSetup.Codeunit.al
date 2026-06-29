@@ -1,17 +1,14 @@
 namespace BeTerna.Fashion.Demo.Inventory;
 
+using BeTerna.Fashion.Demo.Tool;
 using Microsoft.Inventory.Item;
-using Microsoft.Inventory.Journal;
-using Microsoft.Inventory.Setup;
 
 codeunit 5240921 "Create Inventory Posting Setup"
 {
     Access = Internal;
     Permissions =
         tabledata "Inventory Posting Group" = Ri,
-        tabledata "Inventory Posting Setup" = RI,
-        tabledata "Item Journal Batch" = RI,
-        tabledata "Item Journal Template" = RI;
+        tabledata "Inventory Posting Setup" = RI;
 
     var
         LocLbl: Codeunit "Inventory General Label Mgmt";
@@ -255,25 +252,8 @@ codeunit 5240921 "Create Inventory Posting Setup"
     //Item Journal Template and Batch
     local procedure CreateItemJournalTemplateAndBatch()
     var
-        ItemJournalTemplate: Record "Item Journal Template";
-        ItemJournalBatch: Record "Item Journal Batch";
+        EnsureItemJournalBatch: Codeunit "Ensure Item Journal Batch";
     begin
-        if ItemJournalTemplate.Get('ITEM') then
-            exit;
-
-        ItemJournalTemplate.Init();
-        ItemJournalTemplate.Validate(Name, 'ITEM');
-        ItemJournalTemplate.Validate(Description, 'Item');
-        ItemJournalTemplate.Insert(true);
-
-        if ItemJournalBatch.Get('ITEM', 'DEFAULT') then
-            exit;
-
-        ItemJournalBatch.Init();
-        ItemJournalBatch.Validate("Journal Template Name", 'ITEM');
-        ItemJournalBatch.SetupNewBatch();
-        ItemJournalBatch.Validate(Name, 'DEFAULT');
-        ItemJournalBatch.Validate(Description, 'Default');
-        ItemJournalBatch.Insert(true);
+        EnsureItemJournalBatch.EnsureDefaultItemJournalBatch();
     end;
 }

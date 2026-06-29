@@ -13,18 +13,14 @@ codeunit 5240955 "BE-Fashion Sales Impl" implements "Contoso Demo Data Module"
         Page.Run(Page::"Fashion Demo Data Setup");
     end;
 
-    procedure GetDependencies(): List of [Enum "Contoso Demo Data Module"]
-    var
-        DemoDataHelper: Codeunit "Demo Tool Helper";
-
-        Dependencies: List of [Enum "Contoso Demo Data Module"];
+    procedure GetDependencies() Dependencies: List of [Enum "Contoso Demo Data Module"]
     begin
-        Dependencies := DemoDataHelper.GetAllMSDemoDataModules();
         Dependencies.Add(Enum::"Contoso Demo Data Module"::"BET FN Fashion Core");
         Dependencies.Add(Enum::"Contoso Demo Data Module"::"BET FN Fashion Warehouse");
         Dependencies.Add(Enum::"Contoso Demo Data Module"::"BET FN Fashion Inventory");
         Dependencies.Add(Enum::"Contoso Demo Data Module"::"BET FN Fashion Pricing");
-        exit(Dependencies);
+        Dependencies.Add(Enum::"Contoso Demo Data Module"::"BET FN Fashion Purchase");
+        Dependencies.Add(Enum::"Contoso Demo Data Module"::"BET FN Fashion Consignment");
     end;
 
     procedure CreateSetupData()
@@ -63,12 +59,8 @@ codeunit 5240955 "BE-Fashion Sales Impl" implements "Contoso Demo Data Module"
         CreateSalesOrdShip: Codeunit "Create Sales Ord & Ship";
         CreateWarehouseShipments: Codeunit "Create Warehouse Shipments";
         CreatePickPropOrders: Codeunit "Create Pick Prop Sales Orders";
-        CreatePurchaseOrders: Codeunit "Create Purchase Orders";
-        CreateWhseReceipts: Codeunit "Create Whse Receipts";
     begin
         CreatePickPropOrders.Run();
-        CreatePurchaseOrders.Run();
-        CreateWhseReceipts.Run();
         CreateSalesOrdShip.Run();
         CreateWarehouseShipments.Run();
     end;

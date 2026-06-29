@@ -1,5 +1,6 @@
 namespace BeTerna.Fashion.Demo.Consi;
 
+using BeTerna.Fashion.Demo.Purchase;
 using BeTerna.Fashion.Demo.Tool;
 using Microsoft.DemoTool;
 
@@ -12,18 +13,13 @@ codeunit 5594482 "BE-Fashion Consignment Impl" implements "Contoso Demo Data Mod
         Page.Run(Page::"Fashion Demo Data Setup");
     end;
 
-    procedure GetDependencies(): List of [Enum "Contoso Demo Data Module"]
-    var
-        DemoDataHelper: Codeunit "Demo Tool Helper";
-        Dependencies: List of [Enum "Contoso Demo Data Module"];
+    procedure GetDependencies() Dependencies: List of [Enum "Contoso Demo Data Module"]
     begin
-        Dependencies := DemoDataHelper.GetAllMSDemoDataModules();
+        Dependencies.Add(Enum::"Contoso Demo Data Module"::"BET FN Fashion Core");
         Dependencies.Add(Enum::"Contoso Demo Data Module"::"BET FN Fashion Finance");
         Dependencies.Add(Enum::"Contoso Demo Data Module"::"BET FN Fashion Inventory");
         Dependencies.Add(Enum::"Contoso Demo Data Module"::"BET FN Fashion Warehouse");
         Dependencies.Add(Enum::"Contoso Demo Data Module"::"BET FN Fashion Purchase");
-        Dependencies.Add(Enum::"Contoso Demo Data Module"::"BET FN Fashion Sales");
-        exit(Dependencies);
     end;
 
     procedure CreateSetupData()
@@ -43,7 +39,9 @@ codeunit 5594482 "BE-Fashion Consignment Impl" implements "Contoso Demo Data Mod
     procedure CreateTransactionalData()
     var
         CreateConsignmentItem: Codeunit "Create Consignment Item";
+        CreatePurchaseOrders: Codeunit "Create Purchase Orders";
     begin
+        CreatePurchaseOrders.CreateConsignmentPurchaseOrders();
         CreateConsignmentItem.Run();
     end;
 

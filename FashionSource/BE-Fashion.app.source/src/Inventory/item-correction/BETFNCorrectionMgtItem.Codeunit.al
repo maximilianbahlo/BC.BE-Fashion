@@ -145,7 +145,11 @@ codeunit 5079311 "BET FN Correction Mgt Item"
         Item: Record Item;
         SequenceNoMgt: Codeunit "Sequence No. Mgt.";
         EntryNo: Integer;
+        IsHandled: Boolean;
     begin
+        OnBeforeCreateItemVariantEntryLine(ItemVariant, FieldNo, OldValue, NewValue, IsHandled);
+        if IsHandled then
+            exit;
 
         EntryNo := SequenceNoMgt.GetNextSeqNo(Database::"BET FN Correction Entry Item");
 
@@ -1402,6 +1406,11 @@ codeunit 5079311 "BET FN Correction Mgt Item"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCreateEntryLine(var Item: Record Item; FieldNo: Integer; OldValue: Code[100]; NewValue: Code[100]; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateItemVariantEntryLine(var ItemVariant: Record "Item Variant"; FieldNo: Integer; OldValue: Code[100]; NewValue: Code[100]; var IsHandled: Boolean)
     begin
     end;
 

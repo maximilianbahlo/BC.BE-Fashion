@@ -12,11 +12,11 @@ codeunit 5240911 "BE-Fashion Core Impl" implements "Contoso Demo Data Module"
         Page.Run(Page::"Fashion Demo Data Setup");
     end;
 
-    procedure GetDependencies(): List of [Enum "Contoso Demo Data Module"]
+    procedure GetDependencies() Dependencies: List of [Enum "Contoso Demo Data Module"]
     var
-        DemoDataHelper: Codeunit "Demo Tool Helper";
     begin
-        exit(DemoDataHelper.GetAllMSDemoDataModules());
+        Dependencies.Add(Enum::"Contoso Demo Data Module"::"Common Module");
+        Dependencies.Add(Enum::"Contoso Demo Data Module"::"Warehouse Module");
     end;
 
     procedure CreateSetupData()
@@ -25,8 +25,10 @@ codeunit 5240911 "BE-Fashion Core Impl" implements "Contoso Demo Data Module"
         CorePostingSetup: Codeunit "Create Posting Setup";
         CompanySetup: Codeunit "Company Setup";
         DemoToolHelper: Codeunit "Demo Tool Helper";
+        EnsureItemJournalBatch: Codeunit "Ensure Item Journal Batch";
     begin
         DemoToolHelper.ValidateGlobalLanguage();
+        EnsureItemJournalBatch.EnsureDefaultItemJournalBatch();
         CoreNoSeries.Run();
         CorePostingSetup.Run();
         CompanySetup.Run();

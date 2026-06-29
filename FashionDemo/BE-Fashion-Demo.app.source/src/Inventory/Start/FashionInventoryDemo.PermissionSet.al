@@ -1,5 +1,6 @@
 namespace BeTerna.Fashion.Demo.Inventory;
 
+using BeTerna.Fashion.Demo.Tool;
 using BeTerna.Fashion.Inventory.Availability.Entry;
 using Microsoft.DemoData.Foundation;
 using Microsoft.Foundation.NoSeries;
@@ -55,6 +56,7 @@ permissionset 5594451 "Fashion Inventory Demo"
         codeunit "Create Transport Mthds" = X,
         codeunit "Create Unit of Measure" = X,
         codeunit "Create Unit of Measure Codes" = X,
+        codeunit "Ensure Item Journal Batch" = X,
         codeunit "Inventory Colour Labels" = X,
         codeunit "Inventory General Label Mgmt" = X,
         codeunit "Inventory Item Labels" = X,

@@ -17336,8 +17336,9 @@ codeunit 5594424 "Create Item Variant"
     // Item: 700891
     local procedure CreateItemVariant(var ItemVariant: Record "Item Variant"; Code: Code[10]; ItemNo: Code[20]; SizeRun: Code[10]; Size: Code[10]; SequenceSize: Integer; Colour: Code[35]; StatisticColorCode: Code[10]; Sequence: Integer)
     begin
-        if not ItemGlobal.Get(ItemNo) then
-            exit;
+        if ItemGlobal."No." <> ItemNo then
+            if not ItemGlobal.Get(ItemNo) then
+                exit;
 
         if ItemVariant.Get(ItemNo, Code) then
             exit; // Variant already exists

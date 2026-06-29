@@ -1,7 +1,7 @@
-namespace BeTerna.Fashion.Demo.Sales;
+namespace BeTerna.Fashion.Demo.Purchase;
 
 using BeTerna.Fashion.Demo.Inventory;
-using BeTerna.Fashion.Demo.Purchase;
+using BeTerna.Fashion.Demo.Sales;
 using BeTerna.Fashion.Demo.Tool;
 using Microsoft.Warehouse.Document;
 using Microsoft.Warehouse.Setup;

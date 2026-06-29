@@ -25,11 +25,10 @@ codeunit 5240883 "Mod Item Category Postinggrp"
         LibraryUtility: Codeunit "Library - Utility";
         VendorModule: Codeunit "Create Vendor";
         FashionItem: Codeunit "Create Fashion Item";
+        ModifyFashionItemVendor: Codeunit "Modify Fashion Item Vendor";
         RecordRef: RecordRef;
 
     trigger OnRun()
-    var
-        DemoToolHelper: Codeunit "Demo Tool Helper";
     begin
         ModifyItemCategoryPostinggroup(VendorModule.CreateVendorEleganceGMBHPakistan());
 
@@ -39,24 +38,18 @@ codeunit 5240883 "Mod Item Category Postinggrp"
         SetupConsignmentVendor(VendorModule.CreateVendorClassyTrendsGMBH());
         SetupConsignmentVendor(VendorModule.CreateVendorFashionistaStyleKG());
         SetupConsignmentVendor(VendorModule.CreateVendorEleganceAGSpA());
-
-        // Set Purchase Type on items used on Consigned Goods POs (needed in all modes)
-        SetItemPurchaseType(FashionItem.CreateItemPulloverEthereal());
-        SetItemPurchaseType(FashionItem.CreateItemPulloverDrapes());
-        SetItemPurchaseType(FashionItem.CreateItemJacketNoir());
-        SetItemPurchaseType(FashionItem.CreateItemVestRadiant());
-        SetItemPurchaseType(FashionItem.CreateItemBlousePeggyNebula());
-        SetItemPurchaseType(FashionItem.CreateItemSatinLook20Vervo());
-
-        if DemoToolHelper.IsDataCreationTypeMinimal() then
-            exit;
-
-        // Full mode: set up item vendors as consignment vendors + mark items with Retail Consignment Type
-        SetupConsignmentVendor(VendorModule.CreateVendorHauteHassan());
         SetupConsignmentVendor(VendorModule.CreateVendorFashionEmpireGmbH());
+        SetupConsignmentVendor(VendorModule.CreateVendorGlobalInternationalLtd());
+        SetupConsignmentVendor(VendorModule.CreateVendorHauteHassan());
         SetupConsignmentVendor(VendorModule.CreateVendorFashionistaZoneKG());
         SetupConsignmentVendor(VendorModule.CreateVendorFashionQueenGmbH());
-        SetupConsignmentVendor(VendorModule.CreateVendorGlobalInternationalLtd());
+
+        ModifyFashionItemVendor.ModifyItemVendor(FashionItem.CreateItemPulloverEthereal(), VendorModule.CreateVendorHauteHassan(), '');
+        ModifyFashionItemVendor.ModifyItemVendor(FashionItem.CreateItemPulloverDrapes(), VendorModule.CreateVendorFashionEmpireGmbH(), '');
+        ModifyFashionItemVendor.ModifyItemVendor(FashionItem.CreateItemJacketNoir(), VendorModule.CreateVendorFashionistaZoneKG(), '');
+        ModifyFashionItemVendor.ModifyItemVendor(FashionItem.CreateItemVestRadiant(), VendorModule.CreateVendorFashionQueenGmbH(), '');
+        ModifyFashionItemVendor.ModifyItemVendor(FashionItem.CreateItemBlousePeggyNebula(), VendorModule.CreateVendorEleganzBoutiqueGmbH(), '');
+        ModifyFashionItemVendor.ModifyItemVendor(FashionItem.CreateItemSatinLook20Vervo(), VendorModule.CreateVendorEleganceGMBHPakistan(), '');
 
         SetItemRetailConsignmentType(FashionItem.CreateItemPulloverEthereal());
         SetItemRetailConsignmentType(FashionItem.CreateItemPulloverDrapes());
@@ -104,20 +97,6 @@ codeunit 5240883 "Mod Item Category Postinggrp"
         CreateVendorConsgtCondition(BETFNVendorConsgtConditionGlobal, VendorNo, WorkDate(), CalcDate('<+CW>', WorkDate()), 0.3);
     end;
 
-    local procedure SetItemPurchaseType(ItemNo: Code[20])
-    var
-        Item: Record Item;
-    begin
-        if not Item.Get(ItemNo) then
-            exit;
-
-        if Item."BET FN Purchase Type" = Item."BET FN Purchase Type"::"Consigned Goods" then
-            exit;
-
-        Item.Validate("BET FN Purchase Type", Item."BET FN Purchase Type"::"Consigned Goods");
-        Item.Modify(false);
-    end;
-
     local procedure SetItemRetailConsignmentType(ItemNo: Code[20])
     var
         Item: Record Item;
@@ -125,10 +104,13 @@ codeunit 5240883 "Mod Item Category Postinggrp"
         if not Item.Get(ItemNo) then
             exit;
 
-        if Item."BET FN Retail Consignment Type" <> Item."BET FN Retail Consignment Type"::" " then
+        if (Item."BET FN Retail Consignment Type" = Item."BET FN Retail Consignment Type"::"Consignment (Inventory)") and
+           (Item."BET FN Purchase Type" = Item."BET FN Purchase Type"::"Consigned Goods")
+        then
             exit;
 
         Item.Validate("BET FN Retail Consignment Type", Item."BET FN Retail Consignment Type"::"Consignment (Inventory)");
+        Item."BET FN Purchase Type" := Item."BET FN Purchase Type"::"Consigned Goods";
         Item.Modify(false);
     end;
 

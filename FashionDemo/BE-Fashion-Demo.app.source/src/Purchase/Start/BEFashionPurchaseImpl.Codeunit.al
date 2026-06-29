@@ -13,18 +13,12 @@ codeunit 5240945 "BE-Fashion Purchase Impl" implements "Contoso Demo Data Module
         Page.Run(Page::"Fashion Demo Data Setup");
     end;
 
-    procedure GetDependencies(): List of [Enum "Contoso Demo Data Module"]
-    var
-        DemoDataHelper: Codeunit "Demo Tool Helper";
-        Dependencies: List of [Enum "Contoso Demo Data Module"];
+    procedure GetDependencies() Dependencies: List of [Enum "Contoso Demo Data Module"]
     begin
-        Dependencies := DemoDataHelper.GetAllMSDemoDataModules();
         Dependencies.Add(Enum::"Contoso Demo Data Module"::"BET FN Fashion Core");
         Dependencies.Add(Enum::"Contoso Demo Data Module"::"BET FN Fashion Finance");
         Dependencies.Add(Enum::"Contoso Demo Data Module"::"BET FN Fashion Warehouse");
         Dependencies.Add(Enum::"Contoso Demo Data Module"::"BET FN Fashion Inventory");
-        Dependencies.Add(Enum::"Contoso Demo Data Module"::"BET FN Fashion Sales");
-        exit(Dependencies);
     end;
 
     procedure CreateSetupData()
@@ -70,7 +64,12 @@ codeunit 5240945 "BE-Fashion Purchase Impl" implements "Contoso Demo Data Module
     end;
 
     procedure CreateTransactionalData()
+    var
+        CreatePurchaseOrders: Codeunit "Create Purchase Orders";
+        CreateWhseReceipts: Codeunit "Create Whse Receipts";
     begin
+        CreatePurchaseOrders.Run();
+        CreateWhseReceipts.Run();
     end;
 
     procedure CreateHistoricalData()

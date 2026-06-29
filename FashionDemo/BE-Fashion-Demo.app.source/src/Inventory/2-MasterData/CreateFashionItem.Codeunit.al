@@ -1650,6 +1650,7 @@ codeunit 5594416 "Create Fashion Item"
 
     procedure CreateItemSkirtCraze(): Code[20]
     begin
+        Clear(ItemGlobal);
         InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000131Tok(), LabelMgmt.GetCrazeLbl(), ItemModule.GetCreateItemSkirtCrazeDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 39.95000, 62.45307, Enum::"Costing Method"::FIFO, 15.00000, 15.00000, 15.00000, true, true, '', '', LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategorySkirts(), '', true, '', '', '', true, '4c973aad-7a08-eb11-aad6-eb66cb6af092');
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonFullYearInYear2022(), CreateBrand.CreateCrazeBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensOuterWear(), 39.95000, LabelTypeModule.CreateLabelTypeHangingBig(), true, true, false, '');
         exit(ItemGlobal."No.");
