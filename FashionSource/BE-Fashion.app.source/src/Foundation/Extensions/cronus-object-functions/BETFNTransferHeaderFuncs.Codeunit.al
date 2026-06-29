@@ -151,6 +151,19 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
     end;
 
     /// <summary>
+    /// CopyFromTransHeaderToDirectTransHeader.
+    /// </summary>
+    /// <param name="DirectTransHeader">VAR Record "Direct Trans. Header".</param>
+    /// <param name="TransferHeader">Record "Transfer Header".</param>
+    internal procedure CopyFromTransHeaderToDirectTransHeader(var DirectTransHeader: Record "Direct Trans. Header"; TransferHeader: Record "Transfer Header")
+    begin
+        DirectTransHeader."BET FN Source Type" := TransferHeader."BET FN Source Type";
+        DirectTransHeader."BET FN Source Type2" := TransferHeader."BET FN Source Type2";
+        DirectTransHeader."BET FN Source Subtype" := TransferHeader."BET FN Source Subtype";
+        DirectTransHeader."BET FN Source No" := TransferHeader."BET FN Source No";
+    end;
+
+    /// <summary>
     /// GetLastScannInformation_FN.
     /// </summary>
     /// <param name="TransferHeader_PT">Record "Transfer Header".</param>
