@@ -205,4 +205,10 @@ tableextension 5407865 "BET FN Item Variant Ext" extends "Item Variant"
         {
         }
     }
+    fieldgroups
+    {
+        addlast(DropDown; "BET FN Colour", "BET FN Size Run", "BET FN Size")
+        {
+        }
+    }
 }
