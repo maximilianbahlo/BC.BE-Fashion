@@ -3,12 +3,15 @@ using BeTerna.Core.FeatureKey;
 using Microsoft.Inventory.Item;
 using System.Environment;
 
+#pragma warning disable AL0432
 codeunit 5407568 "Purchasing Blocked" implements "I Register Feature Key", "I Feature Key Data Upgrade"
 {
     Access = Internal;
-    Permissions = tabledata "Company" = r,
+    Permissions = tabledata "BET FN Feature Key" = r,
+        tabledata "Company" = r,
         tabledata "Feature Key" = i,
         tabledata "Item Variant" = rm;
+#pragma warning restore AL0432
 
     procedure RegisterFeatureKey(): Record "Feature Key"
     var
@@ -45,12 +48,20 @@ codeunit 5407568 "Purchasing Blocked" implements "I Register Feature Key", "I Fe
     var
 #pragma warning disable AL0432
         Company: Record Company;
+        LegacyFeatureKey: Record "BET FN Feature Key";
 #pragma warning restore AL0432
+        LegacyPurchasingBlockedLbl: Label 'Be-Fashion-32748-PurchasingBlocked-20250204', Locked = true;
     begin
+        if LegacyFeatureKey.Get(LegacyPurchasingBlockedLbl) then
+            if LegacyFeatureKey.Enabled = LegacyFeatureKey.Enabled::Enabled then
+                exit(true);
+
         if Company.FindSet() then
             repeat
                 UpgradeDataForCompany(Company.Name);
             until Company.Next() = 0;
+
+        exit(true);
     end;
 
     local procedure UpgradeDataForCompany(TargetCompanyName: Text[30])

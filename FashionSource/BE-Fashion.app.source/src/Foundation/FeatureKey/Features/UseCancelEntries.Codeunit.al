@@ -1,10 +1,13 @@
 namespace BeTerna.Fashion.Foundation.FeatureKey;
 using BeTerna.Core.FeatureKey;
 
+#pragma warning disable AL0432
 codeunit 5407565 "Use Cancel Entries" implements "I Register Feature Key", "I Feature Key Data Upgrade"
 {
     Access = Internal;
-    Permissions = tabledata "Feature Key" = i;
+    Permissions = tabledata "BET FN Feature Key" = r,
+        tabledata "Feature Key" = i;
+#pragma warning restore AL0432
 
     procedure RegisterFeatureKey(): Record "Feature Key"
     var
@@ -39,9 +42,17 @@ codeunit 5407565 "Use Cancel Entries" implements "I Register Feature Key", "I Fe
 
     procedure UpgradeData(): Boolean
     var
+#pragma warning disable AL0432
+        LegacyFeatureKey: Record "BET FN Feature Key";
+#pragma warning restore AL0432
         UseCancelEntriesUpgrade: Codeunit "Use Cancel Entries Upgrade";
+        LegacyCancelEntriesLbl: Label 'Be-Fashion-21730-CancelEntry-20250110', Locked = true;
     begin
-        UseCancelEntriesUpgrade.Run();
+        if LegacyFeatureKey.Get(LegacyCancelEntriesLbl) then
+            if LegacyFeatureKey.Enabled = LegacyFeatureKey.Enabled::Enabled then
+                exit(true);
+
+        exit(UseCancelEntriesUpgrade.Run());
     end;
 
     procedure RollbackData(): Boolean

@@ -19,7 +19,7 @@ codeunit 5407605 "Feature Key OnUpgrade"
         LegacyPurchasingBlockedLbl: Label 'Be-Fashion-32748-PurchasingBlocked-20250204', Locked = true;
         LegacyShippingStationLbl: Label 'Be-Fashion-5407509-ShippingStation-20250214', Locked = true;
 
-    trigger OnUpgradePerCompany()
+    trigger OnUpgradePerDatabase()
     var
         FeatureKeyFacade: Codeunit "Feature Key Facade";
         UpgradeTag: Codeunit "Upgrade Tag";
@@ -68,9 +68,9 @@ codeunit 5407605 "Feature Key OnUpgrade"
         until LegacyFeatureKey.Next() = 0;
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Upgrade Tag", OnGetPerCompanyUpgradeTags, '', false, false)]
-    local procedure OnGetPerCompanyUpgradeTags(var PerCompanyUpgradeTags: List of [Code[250]])
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Upgrade Tag", OnGetPerDatabaseUpgradeTags, '', false, false)]
+    local procedure OnGetPerDatabaseUpgradeTags(var PerDatabaseUpgradeTags: List of [Code[250]])
     begin
-        PerCompanyUpgradeTags.Add(GetMigrateLegacyEnabledFeatureKeysUpgradeTag());
+        PerDatabaseUpgradeTags.Add(GetMigrateLegacyEnabledFeatureKeysUpgradeTag());
     end;
 }
