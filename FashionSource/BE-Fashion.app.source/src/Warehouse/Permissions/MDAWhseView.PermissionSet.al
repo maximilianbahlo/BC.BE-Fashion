@@ -8,7 +8,9 @@ permissionset 5079463 "MDA-Whse - View"
     Permissions =
         tabledata "BET FN BE Warehouse Setup" = R,
         tabledata "BET FN Label Type" = R,
+#pragma warning disable AL0432
         tabledata "BET FN Multipicking Colour" = R,
+#pragma warning restore AL0432
         tabledata "BET FN Picking Carriage Header" = R,
         tabledata "BET FN Picking Carriage Line" = R,
         tabledata "BET FN Ship. Cost" = R,

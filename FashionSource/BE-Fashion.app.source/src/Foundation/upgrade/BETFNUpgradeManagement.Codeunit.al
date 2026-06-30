@@ -23,7 +23,9 @@
         tabledata "BET FN Intercompany Setup" = rm,
         tabledata "BET FN Lot Header" = rm,
         tabledata "BET FN Model Proc Tmplt Ln" = rm,
+#pragma warning disable AL0432
         tabledata "BET FN Multipicking Colour" = rm,
+#pragma warning restore AL0432
         tabledata "BET FN OUT DESADV Header" = rm,
         tabledata "BET FN OUT INVOIC Hdr Ext" = rm,
         tabledata "BET FN Package Header Archive" = r,
@@ -1822,6 +1824,7 @@
     /// <summary>
     /// Move pictures from blob to media.
     /// </summary>
+#pragma warning disable AL0432
     procedure MovePicturesMultiPickingColour()
     var
         BETFNMultiPickingColour: Record "BET FN Multipicking Colour";
@@ -1842,6 +1845,7 @@
                 end;
             until BETFNMultiPickingColour.Next() = 0;
     end;
+#pragma warning restore AL0432
 
     // Use methods to avoid hard-coding the tags. It is easy to remove afterwards because it's compiler-driven.
     local procedure GetMovePicturesMultiPickingColourUpgradeTag(): Code[250]

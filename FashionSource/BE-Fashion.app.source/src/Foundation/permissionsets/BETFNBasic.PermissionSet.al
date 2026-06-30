@@ -280,7 +280,9 @@ permissionset 5079201 "BET FN Basic"
         tabledata "BET FN Model Procedure Tmplt" = RIMD,
         tabledata "BET FN Model Property" = RIMD,
         tabledata "BET FN Model Status Mtx Items" = RIDM,
+#pragma warning disable AL0432
         tabledata "BET FN Multipicking Colour" = RIMD,
+#pragma warning restore AL0432
         tabledata "BET FN NOS Correction Factor" = RIMD,
         tabledata "BET FN NOS Proposal Header" = RIMD,
         tabledata "BET FN NOS Proposal Line" = RIMD,

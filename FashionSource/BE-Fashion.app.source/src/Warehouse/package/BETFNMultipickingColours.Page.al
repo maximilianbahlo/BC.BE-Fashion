@@ -10,8 +10,11 @@ page 5407731 "BET FN Multipicking Colours"
     DataCaptionFields = "Code";
     PageType = List;
     SourceTable = "BET FN Multipicking Colour";
-    UsageCategory = Lists;
+    UsageCategory = None;
     Extensible = true;
+    ObsoleteState = Pending;
+    ObsoleteReason = 'AB#48769: Pending removal. Still referenced only by obsolete (Removed) Package Header/Archive fields and upgrade migration code.';
+    ObsoleteTag = '28.2';
 
     layout
     {

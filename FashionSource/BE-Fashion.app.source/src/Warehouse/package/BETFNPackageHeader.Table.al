@@ -431,6 +431,7 @@ table 5079415 "BET FN Package Header"
             Editable = false;
             FieldClass = FlowField;
         }
+#pragma warning disable AL0432
         field(5407566; "1 Step Multip. Colour assigned"; Code[10])
         {
             Caption = '1 Step Multip. Colour assigned';
@@ -439,6 +440,7 @@ table 5079415 "BET FN Package Header"
             ObsoleteReason = '#1144 Removed - field will be removed in future.';
             ObsoleteTag = '21.1';
         }
+#pragma warning restore AL0432
         field(5407567; "1 Step Multip. Colour Picture"; Blob)
         {
             Caption = '1 Step Multip. Colour Picture';

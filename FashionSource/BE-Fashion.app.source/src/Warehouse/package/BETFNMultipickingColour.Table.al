@@ -13,6 +13,9 @@ table 5407676 "BET FN Multipicking Colour"
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
+    ObsoleteState = Pending;
+    ObsoleteReason = 'AB#48769: Pending removal. Still referenced only by obsolete (Removed) Package Header/Archive fields and upgrade migration code.';
+    ObsoleteTag = '28.2';
 
     fields
     {

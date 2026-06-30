@@ -366,14 +366,16 @@ table 5079423 "BET FN Package Header Archive"
             FieldClass = FlowField;
             ToolTip = 'Specifies the Shipping Consolidation No.';
         }
+#pragma warning disable AL0432
         field(5407566; "1 Step Multip. Colour assigned"; Code[10])
         {
             Caption = '1 Step Multip. Colour assigned';
             TableRelation = "BET FN Multipicking Colour".Code;
             ObsoleteState = Removed;
-            ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
+            ObsoleteReason = '#1144 Removed - field will be removed in future.';
             ObsoleteTag = '21.1';
         }
+#pragma warning restore AL0432
         field(5407567; "1 Step Multip. Colour Picture"; Blob)
         {
             Caption = '1 Step Multip. Colour Picture';
