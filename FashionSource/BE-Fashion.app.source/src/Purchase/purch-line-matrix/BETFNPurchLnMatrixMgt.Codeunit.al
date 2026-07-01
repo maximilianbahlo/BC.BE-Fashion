@@ -534,6 +534,9 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
         if CurrentColour_G <> '' then
             ColoursAssigned_LT.SetRange("Colour Code", CurrentColour_G);
 
+        // z.B. gesperrte Farben raus filtern
+        OnCreateColourLinesOnBeforeFindColours(PurchLine_PT, ColoursAssigned_LT);
+
         if ColoursAssigned_LT.Find('-') then
             repeat
                 // kontrolliere, ob Farbe in Einkaufszeile vorkommt, sonst keine Anzeige
@@ -1421,6 +1424,11 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeTestCell(BETFNPurchaseLineMatrix: Record "BET FN Purchase Line Matrix"; FieldNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateColourLinesOnBeforeFindColours(var PurchaseLine: Record "Purchase Line"; var BETFNColoursAssigned: Record "BET FN Colours Assigned")
     begin
     end;
 }

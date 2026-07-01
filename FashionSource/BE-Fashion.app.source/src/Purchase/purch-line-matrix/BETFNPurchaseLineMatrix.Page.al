@@ -1119,7 +1119,14 @@ page 5079330 "BET FN Purchase Line Matrix"
         LotSizeLineRef_LTR: RecordRef;
         LotSizeLineFieldRef_L: FieldRef;
         SizeCode_L: Code[10];
+        IsHandled: Boolean;
+        Result: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeCheckVariantExists(LotLine_PT, FieldNo_P, Result, IsHandled);
+        if IsHandled then
+            exit(Result);
+
         PurchaseHeader_LT.Get(LotLine_PT."Document Type", LotLine_PT."Document No.");
         Vendor_LT.Get(PurchaseHeader_LT."Buy-from Vendor No.");
 
@@ -1143,6 +1150,9 @@ page 5079330 "BET FN Purchase Line Matrix"
                 ItemVar_LT.SetRange("BET FN Size Run", LotLine_PT."Size Run");
                 ItemVar_LT.SetRange("BET FN Colour", LotLine_PT.Colour);
                 ItemVar_LT.SetRange("BET FN Size", SizeCode_L);
+
+                OnCheckVariantExistsOnBeforeFindItemVariant(ItemVar_LT, LotLine_PT, FieldNo_P);
+
                 exit(not ItemVar_LT.IsEmpty());
             end else
                 exit(false);
@@ -1738,6 +1748,16 @@ page 5079330 "BET FN Purchase Line Matrix"
             exit(Format(Rec."Document Type") + ' ' + Rec."Document No." + ' ∙ ' + Vendor."No." + ' ' + VendorName)
         end else
             exit('');
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckVariantExists(var BETFNPurchaseLineMatrix: Record "BET FN Purchase Line Matrix"; FieldNo: Integer; var Result: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCheckVariantExistsOnBeforeFindItemVariant(var ItemVariant: Record "Item Variant"; var BETFNPurchaseLineMatrix: Record "BET FN Purchase Line Matrix"; FieldNo: Integer)
+    begin
     end;
 
 }
