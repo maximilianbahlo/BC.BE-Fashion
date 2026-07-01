@@ -216,12 +216,12 @@ table 5407832 "BET FN Component Providing Hdr"
             BETFNHelpersSetup.TestSetupFields(Database::"BET FN Providing Setup", ProvidingSetup_LT.FieldNo("Component Providing Nos."));
     end;
 
-    local procedure GetNoSeriesCode(): Code[10]
+    local procedure GetNoSeriesCode(): Code[20]
     var
         ProvidingSetup_LT: Record "BET FN Providing Setup";
     begin
         ProvidingSetup_LT.Get();
-        exit(CopyStr(ProvidingSetup_LT."Component Providing Nos.", 1, 10));
+        exit(ProvidingSetup_LT."Component Providing Nos.");
     end;
 
     local procedure ErrorIfLinesExists(ChangedFieldName_P: Text[100])
