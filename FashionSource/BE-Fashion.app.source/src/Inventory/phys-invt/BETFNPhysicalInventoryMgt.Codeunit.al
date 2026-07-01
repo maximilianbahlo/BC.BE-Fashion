@@ -1488,7 +1488,13 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         DimensionManagement: Codeunit DimensionManagement;
         DimSource: List of [Dictionary of [Integer, Code[20]]];
         SaveOnRecordingLines: Boolean;
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeCreateNewPhysInvtOrderLine(PhysInventoryOrderHeader_PT, PhysInventoryItemLocation_PQ, NextLineNo_P, IsHandled);
+        if IsHandled then
+            exit;
+
         PhysInvtOrderLine_LT.Init();
         PhysInvtOrderLine_LT."Document No." := PhysInventoryOrderHeader_PT."No.";
         PhysInvtOrderLine_LT."Line No." := NextLineNo_P;
@@ -1595,5 +1601,11 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
     local procedure OnBeforeCheckInventoryRecordingLine(PhysInvtRecordingHeader: Record "Phys. Invt. Record Header"; var PhysInvtRecordingLine: Record "Phys. Invt. Record Line"; var DoExitFalse: Boolean)
     begin
     end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateNewPhysInvtOrderLine(PhysInventoryOrderHeader_PT: Record "Phys. Invt. Order Header"; var PhysInventoryItemLocation_PQ: Query "BET FN Phys Invt Item Location"; var NextLineNo_P: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
 }
 
