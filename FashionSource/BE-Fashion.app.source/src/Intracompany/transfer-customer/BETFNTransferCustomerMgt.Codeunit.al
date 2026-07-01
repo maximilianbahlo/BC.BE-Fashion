@@ -612,8 +612,10 @@ codeunit 5232621 "BET FN Transfer Customer Mgt"
         ItemJnlLine_LT."BET FN Valuation Price" := ItemJnlLine_LT."BET FN Gross Sales Price LCY";
         ItemJnlLine_LT."Salespers./Purch. Code" := SalesHeader."Salesperson Code";
 
-        OnPostNegPosAdjustmentBeforeRunWithCheck(ItemJnlLine_LT, TransLine3, QtyToBeShipped, QtyToBeShippedBase, QtyToBeInvoiced, QtyToBeInvoicedBase, TrackingSpecification, EntryType_P, SalesHeader);
+        if (EntryType_P = EntryType_P::PosAdj) and (ItemJnlLine_LT."Unit Cost" = 0) then
+            ItemJnlLine_LT.Validate("Unit Amount");
 
+        OnPostNegPosAdjustmentBeforeRunWithCheck(ItemJnlLine_LT, TransLine3, QtyToBeShipped, QtyToBeShippedBase, QtyToBeInvoiced, QtyToBeInvoicedBase, TrackingSpecification, EntryType_P, SalesHeader);
         ItemJnlPostLine_LC.RunWithCheck(ItemJnlLine_LT);
     end;
 
