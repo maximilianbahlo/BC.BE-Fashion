@@ -763,7 +763,7 @@ codeunit 5079252 "BET FN Price Mgt"
             exit;
 
         // Set Ending Date for Customer Price Group
-        if (BETFNPriceMgtLine."Document No." <> BETFNPriceMgtDetailLine."Document No.") and (BETFNPriceMgtLine."Line No." <> BETFNPriceMgtDetailLine."Line No.") then
+        if (BETFNPriceMgtLine."Document No." <> BETFNPriceMgtDetailLine."Document No.") or (BETFNPriceMgtLine."Line No." <> BETFNPriceMgtDetailLine."Line No.") then
             BETFNPriceMgtLine.Get(BETFNPriceMgtDetailLine."Document No.", BETFNPriceMgtDetailLine."Line No.");
         SetEndingDateOnExistingPriceListLines(BETFNPriceMgtDetailLine, BETFNPriceMgtLine);
 
