@@ -19,22 +19,9 @@ tableextension 5079228 "BET FN EDI Customer Ext" extends "Customer"
             ToolTip = 'Specifies how the Cr. Memo is issued.';
             trigger OnValidate()
             var
-                BETFNEDIPartner: Record "BET FN EDI Partner";
-                BETFNTypeofSendDocument: Record "BET FN Type Of Send Document";
+                BETFNEDICustomerFunctions: Codeunit "BET FN EDI Customer Functions";
             begin
-#pragma warning disable LC0068 // TODO: refactor Code in TableExtension                
-                if "BET FN Type Of Send Cr Memo" <> '' then begin
-                    BETFNTypeofSendDocument.Get("BET FN Type Of Send Cr Memo");
-                    case BETFNTypeofSendDocument.Type of
-                        BETFNTypeofSendDocument.Type::"Sales Cr.Memo":
-                            if BETFNTypeofSendDocument.EDI then begin
-                                TestField("BET FN EDI Partner Code");
-                                BETFNEDIPartner.Get("BET FN EDI Partner Code");
-                                // vll. Testfield auf Out Invoic?
-                            end;
-                    end;
-                end;
-#pragma warning restore LC0068 // TODO: refactor Code in TableExtension                
+                BETFNEDICustomerFunctions.ValidateTypeOfSendCrMemo(Rec);
             end;
         }
         field(5079260; "BET FN Type Of Send Invoice"; Code[10])
@@ -45,22 +32,9 @@ tableextension 5079228 "BET FN EDI Customer Ext" extends "Customer"
             ToolTip = 'Specifies how the invoice is issued.';
             trigger OnValidate()
             var
-                BETFNEDIPartner: Record "BET FN EDI Partner";
-                BETFNTypeofSendDocument: Record "BET FN Type Of Send Document";
+                BETFNEDICustomerFunctions: Codeunit "BET FN EDI Customer Functions";
             begin
-#pragma warning disable LC0068 // TODO: refactor Code in TableExtension                
-                if "BET FN Type Of Send Invoice" <> '' then begin
-                    BETFNTypeofSendDocument.Get("BET FN Type Of Send Invoice");
-                    case BETFNTypeofSendDocument.Type of
-                        BETFNTypeofSendDocument.Type::"Sales Invoice":
-                            if BETFNTypeofSendDocument.EDI then begin
-                                TestField("BET FN EDI Partner Code");
-                                BETFNEDIPartner.Get("BET FN EDI Partner Code");
-                                // vll. Testfield auf Out Invoic?
-                            end;
-                    end;
-                end;
-#pragma warning restore LC0068 // TODO: refactor Code in TableExtension                
+                BETFNEDICustomerFunctions.ValidateTypeOfSendInvoice(Rec);
             end;
         }
         #endregion [document-sending]
