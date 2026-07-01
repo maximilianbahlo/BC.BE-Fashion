@@ -17,7 +17,7 @@ param(
     [string]$StorageAccount = 'bcartifacts',
 
     [Parameter()]
-    [string]$ArtifactType = 'Sandbox',
+    [string]$ArtifactType = 'sandbox',
 
     [Parameter()]
     [string]$Country = 'de',
