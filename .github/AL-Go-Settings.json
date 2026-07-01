@@ -3,7 +3,7 @@
   "type": "AppSource App",
   "templateSha": "04f60f74bafd03df919955477c3dd27964fec65c",
   "templateUrl": "https://github.com/microsoft/AL-Go-AppSource@main",
-  "artifact": "bcartifacts/sandbox/28.2.50931.51637/de/latest",
+  "artifact": "bcartifacts/Sandbox/28.2.50931.52151/de/latest",
   "runNumberOffset": 200000,
   "installOnlyReferencedApps": true,
   "generateDependencyArtifact": true,
