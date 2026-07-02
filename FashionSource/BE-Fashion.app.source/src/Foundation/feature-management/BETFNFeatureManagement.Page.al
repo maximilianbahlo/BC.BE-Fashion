@@ -6,7 +6,7 @@ page 5407578 "BET FN Feature Management"
     PageType = List;
     Caption = 'BE-terna Fashion Feature Management';
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = None;
     AdditionalSearchTerms = 'new features,feature key,opt in,turn off features,enable features,early access,preview';
     SourceTable = "BET FN Feature Key";
     InsertAllowed = false;
