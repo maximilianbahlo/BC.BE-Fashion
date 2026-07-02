@@ -239,7 +239,7 @@ codeunit 5079326 "BET FN Commission Mgt"
                     SumCommLine_LT."Original Base Amount" := SumCommLine_LT."Base Amount";
                     SumCommLine_LT."Original Base Amount (LCY)" := SumCommLine_LT."Base Amount (LCY)";
                     if SumCommLine_LT."Base Amount (LCY)" <> 0 then
-                        SumCommLine_LT."Commission %" := 100 * SumCommLine_LT."Commission (LCY)" / SumCommLine_LT."Base Amount (LCY)"
+                        SumCommLine_LT."Commission %" := Round(100 * SumCommLine_LT."Commission (LCY)" / SumCommLine_LT."Base Amount (LCY)", 0.00001)
                     else
                         SumCommLine_LT."Commission %" := 0;
 

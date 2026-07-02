@@ -138,7 +138,7 @@ report 5079327 "BET FN Commission Calcu Agt"
                     if not Agent_GT.Get("Agent No.") then
                         Clear(Agent_GT);
 
-                    CommissionPercent_G := StrSubstNo('%1 %', "Commission %");
+                    CommissionPercent_G := StrSubstNo('%1 %', Round("Commission %", 0.01));
                 end;
 
                 trigger OnPreDataItem()

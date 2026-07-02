@@ -459,7 +459,7 @@ table 5079328 "BET FN Commission Calcu Ln"
                     end;
 
                     if "Base Amount (LCY)" <> 0 then
-                        "Commission %" := 100 * "Commission (LCY)" / "Base Amount (LCY)"
+                        "Commission %" := Round(100 * "Commission (LCY)" / "Base Amount (LCY)", 0.00001)
                     else
                         "Commission %" := 0;
 
@@ -701,7 +701,7 @@ table 5079328 "BET FN Commission Calcu Ln"
                 end;
         end;
         if SumComLine_LT."Base Amount (LCY)" <> 0 then
-            SumComLine_LT."Commission %" := 100 * SumComLine_LT."Commission (LCY)" / SumComLine_LT."Base Amount (LCY)"
+            SumComLine_LT."Commission %" := Round(100 * SumComLine_LT."Commission (LCY)" / SumComLine_LT."Base Amount (LCY)", 0.00001)
         else
             SumComLine_LT."Commission %" := 0;
         SumComLine_LT.Modify();
