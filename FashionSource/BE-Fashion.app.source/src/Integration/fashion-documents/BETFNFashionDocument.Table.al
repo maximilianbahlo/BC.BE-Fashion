@@ -208,8 +208,11 @@ table 5232722 "BET FN Fashion Document"
                         if (Rec."Storage Pointer" <> '') and (BETFNFashionDocTypAssgd2."Storage Type Ex" = BETFNFashionDocTypAssgd2."Storage Type Ex"::"Database") then
                             Error(FileuploadSupportBlobOnlyErr);
 
-                        // external cannot be used with a mediaset
-                        if (Rec.Media.Count() > 0) and (BETFNFashionDocTypAssgd2."Storage Type Ex" <> BETFNFashionDocTypAssgd2."Storage Type Ex"::"Database") then
+                        // external cannot be used with an embedded (primary) mediaset;
+                        // a thumbnail media on top of an external storage pointer must be tolerated
+                        if (Rec.Media.Count() > 0)
+                            and (Rec."Storage Type Ex" = Rec."Storage Type Ex"::"Database")
+                            and (BETFNFashionDocTypAssgd2."Storage Type Ex" <> BETFNFashionDocTypAssgd2."Storage Type Ex"::"Database") then
                             Error(EmbeddedFileExistsErr);
                     end;
                     Rec."Storage Type Ex" := BETFNFashionDocTypAssgd2."Storage Type Ex";
