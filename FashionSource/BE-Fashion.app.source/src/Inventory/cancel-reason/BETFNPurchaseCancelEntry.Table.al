@@ -6,7 +6,7 @@ table 5079425 "BET FN Purchase Cancel Entry"
     DataClassification = CustomerContent;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
-    Access = Internal;
+    Access = Public;
 
     fields
     {

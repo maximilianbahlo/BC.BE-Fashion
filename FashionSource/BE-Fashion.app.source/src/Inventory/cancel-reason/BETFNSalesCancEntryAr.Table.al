@@ -6,7 +6,7 @@ table 5079427 "BET FN Sales Canc. Entry Ar."
     DataClassification = CustomerContent;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
-    Access = Internal;
+    Access = Public;
 
     fields
     {

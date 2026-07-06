@@ -4,7 +4,7 @@ table 5138723 "Process Chain Setup"
 {
     Caption = 'Process Chain Setup';
     DataClassification = CustomerContent;
-    Access = Internal;
+    Access = Public;
     Extensible = false;
     AllowInCustomizations = AsReadOnly;
 
