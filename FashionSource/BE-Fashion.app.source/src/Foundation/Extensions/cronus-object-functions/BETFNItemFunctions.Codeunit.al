@@ -625,13 +625,14 @@ codeunit 5079410 "BET FN Item Functions"
     /// <param name="xItem">VAR Record Item.</param>
     /// <param name="CurrFieldNo">Integer.</param>
     procedure OnAfterValidateFDim1(var Item: Record Item; var xItem: Record Item; CurrFieldNo: Integer)
-    var
-        BETFNCorrectionMgtItem: Codeunit "BET FN Correction Mgt Item";
     begin
+        if IsNewItemCorrectionFeatureEnabled() then
+            exit;
+
         // Übernommen aus TAB27 FDim1 - OnValidate().
         // [item-correction]
         if Item."BET FN FDim1" <> xItem."BET FN FDim1" then
-            BETFNCorrectionMgtItem.CreateEntryLine(Item, Item.FieldNo("BET FN FDim1"), xItem."BET FN FDim1", Item."BET FN FDim1");
+            CreateLegacyCorrectionEntryLine(Item, Item.FieldNo("BET FN FDim1"), xItem."BET FN FDim1", Item."BET FN FDim1");
     end;
 
     /// <summary>
@@ -641,13 +642,14 @@ codeunit 5079410 "BET FN Item Functions"
     /// <param name="xItem">VAR Record Item.</param>
     /// <param name="CurrFieldNo">Integer.</param>
     procedure OnAfterValidateFDim2_FN(var Item: Record Item; var xItem: Record Item; CurrFieldNo: Integer)
-    var
-        BETFNCorrectionMgtItem: Codeunit "BET FN Correction Mgt Item";
     begin
+        if IsNewItemCorrectionFeatureEnabled() then
+            exit;
+
         // Übernommen aus TAB27 FDim2 - OnValidate().
         // [item-correction]
         if Item."BET FN FDim2" <> xItem."BET FN FDim2" then
-            BETFNCorrectionMgtItem.CreateEntryLine(Item, Item.FieldNo("BET FN FDim2"), xItem."BET FN FDim2", Item."BET FN FDim2");
+            CreateLegacyCorrectionEntryLine(Item, Item.FieldNo("BET FN FDim2"), xItem."BET FN FDim2", Item."BET FN FDim2");
     end;
 
     /// <summary>
@@ -657,14 +659,15 @@ codeunit 5079410 "BET FN Item Functions"
     /// <param name="xItem">VAR Record Item.</param>
     /// <param name="CurrFieldNo">Integer.</param>
     procedure OnAfterValidateFDim3_FN(var Item: Record Item; var xItem: Record Item; CurrFieldNo: Integer)
-    var
-        BETFNCorrectionMgtItem: Codeunit "BET FN Correction Mgt Item";
     begin
+        if IsNewItemCorrectionFeatureEnabled() then
+            exit;
+
         // Übernommen aus TAB27 FDim3 - OnValidate().
 
         // [item-correction]
         if Item."BET FN FDim3" <> xItem."BET FN FDim3" then
-            BETFNCorrectionMgtItem.CreateEntryLine(Item, Item.FieldNo("BET FN FDim3"), xItem."BET FN FDim3", Item."BET FN FDim3");
+            CreateLegacyCorrectionEntryLine(Item, Item.FieldNo("BET FN FDim3"), xItem."BET FN FDim3", Item."BET FN FDim3");
     end;
 
     /// <summary>
@@ -674,14 +677,15 @@ codeunit 5079410 "BET FN Item Functions"
     /// <param name="xItem">VAR Record Item.</param>
     /// <param name="CurrFieldNo">Integer.</param>
     procedure OnAfterValidateFDim4_FN(var Item: Record Item; var xItem: Record Item; CurrFieldNo: Integer)
-    var
-        BETFNCorrectionMgtItem: Codeunit "BET FN Correction Mgt Item";
     begin
+        if IsNewItemCorrectionFeatureEnabled() then
+            exit;
+
         // Übernommen aus TAB27 FDim4 - OnValidate().
 
         // Correction
         if Item."BET FN FDim4" <> xItem."BET FN FDim4" then
-            BETFNCorrectionMgtItem.CreateEntryLine(Item, Item.FieldNo("BET FN FDim4"), xItem."BET FN FDim4", Item."BET FN FDim4");
+            CreateLegacyCorrectionEntryLine(Item, Item.FieldNo("BET FN FDim4"), xItem."BET FN FDim4", Item."BET FN FDim4");
     end;
 
     /// <summary>
@@ -691,14 +695,15 @@ codeunit 5079410 "BET FN Item Functions"
     /// <param name="xItem">VAR Record Item.</param>
     /// <param name="CurrFieldNo">Integer.</param>
     procedure OnAfterValidateFDim5_FN(var Item: Record Item; var xItem: Record Item; CurrFieldNo: Integer)
-    var
-        BETFNCorrectionMgtItem: Codeunit "BET FN Correction Mgt Item";
     begin
+        if IsNewItemCorrectionFeatureEnabled() then
+            exit;
+
         // Übernommen aus TAB27 FDim5 - OnValidate().
 
         // Correction
         if Item."BET FN FDim5" <> xItem."BET FN FDim5" then
-            BETFNCorrectionMgtItem.CreateEntryLine(Item, Item.FieldNo("BET FN FDim5"), xItem."BET FN FDim5", Item."BET FN FDim5");
+            CreateLegacyCorrectionEntryLine(Item, Item.FieldNo("BET FN FDim5"), xItem."BET FN FDim5", Item."BET FN FDim5");
     end;
 
     /// <summary>
@@ -708,14 +713,15 @@ codeunit 5079410 "BET FN Item Functions"
     /// <param name="xItem">VAR Record Item.</param>
     /// <param name="CurrFieldNo">Integer.</param>
     procedure OnAfterValidateFDim6_FN(var Item: Record Item; var xItem: Record Item; CurrFieldNo: Integer)
-    var
-        BETFNCorrectionMgtItem: Codeunit "BET FN Correction Mgt Item";
     begin
+        if IsNewItemCorrectionFeatureEnabled() then
+            exit;
+
         // Übernommen aus TAB27 FDim6 - OnValidate().
 
         // Correction
         if Item."BET FN FDim6" <> xItem."BET FN FDim6" then
-            BETFNCorrectionMgtItem.CreateEntryLine(Item, Item.FieldNo("BET FN FDim6"), xItem."BET FN FDim6", Item."BET FN FDim6");
+            CreateLegacyCorrectionEntryLine(Item, Item.FieldNo("BET FN FDim6"), xItem."BET FN FDim6", Item."BET FN FDim6");
     end;
 
     /// <summary>
@@ -725,14 +731,15 @@ codeunit 5079410 "BET FN Item Functions"
     /// <param name="xItem">VAR Record Item.</param>
     /// <param name="CurrFieldNo">Integer.</param>
     procedure OnAfterValidateFDim7_FN(var Item: Record Item; var xItem: Record Item; CurrFieldNo: Integer)
-    var
-        BETFNCorrectionMgtItem: Codeunit "BET FN Correction Mgt Item";
     begin
+        if IsNewItemCorrectionFeatureEnabled() then
+            exit;
+
         // Übernommen aus TAB27 FDim7 - OnValidate().
 
         // Correction
         if Item."BET FN FDim7" <> xItem."BET FN FDim7" then
-            BETFNCorrectionMgtItem.CreateEntryLine(Item, Item.FieldNo("BET FN FDim7"), xItem."BET FN FDim7", Item."BET FN FDim7");
+            CreateLegacyCorrectionEntryLine(Item, Item.FieldNo("BET FN FDim7"), xItem."BET FN FDim7", Item."BET FN FDim7");
     end;
 
     /// <summary>
@@ -742,13 +749,14 @@ codeunit 5079410 "BET FN Item Functions"
     /// <param name="xItem">VAR Record Item.</param>
     /// <param name="CurrFieldNo">Integer.</param>
     procedure OnAfterValidateFDim8_FN(var Item: Record Item; var xItem: Record Item; CurrFieldNo: Integer)
-    var
-        BETFNCorrectionMgtItem: Codeunit "BET FN Correction Mgt Item";
     begin
+        if IsNewItemCorrectionFeatureEnabled() then
+            exit;
+
         // Übernommen aus TAB27 FDim8 - OnValidate().
         // Correction
         if Item."BET FN FDim8" <> xItem."BET FN FDim8" then
-            BETFNCorrectionMgtItem.CreateEntryLine(Item, Item.FieldNo("BET FN FDim8"), xItem."BET FN FDim8", Item."BET FN FDim8");
+            CreateLegacyCorrectionEntryLine(Item, Item.FieldNo("BET FN FDim8"), xItem."BET FN FDim8", Item."BET FN FDim8");
     end;
 
     /// <summary>
@@ -758,13 +766,14 @@ codeunit 5079410 "BET FN Item Functions"
     /// <param name="xItem">VAR Record Item.</param>
     /// <param name="CurrFieldNo">Integer.</param>
     procedure OnAfterValidateFDim9_FN(var Item: Record Item; var xItem: Record Item; CurrFieldNo: Integer)
-    var
-        BETFNCorrectionMgtItem: Codeunit "BET FN Correction Mgt Item";
     begin
+        if IsNewItemCorrectionFeatureEnabled() then
+            exit;
+
         // Übernommen aus TAB27 FDim9 - OnValidate().
         // Correction
         if Item."BET FN FDim9" <> xItem."BET FN FDim9" then
-            BETFNCorrectionMgtItem.CreateEntryLine(Item, Item.FieldNo("BET FN FDim9"), xItem."BET FN FDim9", Item."BET FN FDim9");
+            CreateLegacyCorrectionEntryLine(Item, Item.FieldNo("BET FN FDim9"), xItem."BET FN FDim9", Item."BET FN FDim9");
     end;
 
     /// <summary>
@@ -774,13 +783,14 @@ codeunit 5079410 "BET FN Item Functions"
     /// <param name="xItem">VAR Record Item.</param>
     /// <param name="CurrFieldNo">Integer.</param>
     procedure OnAfterValidateFDim10_FN(var Item: Record Item; var xItem: Record Item; CurrFieldNo: Integer)
-    var
-        BETFNCorrectionMgtItem: Codeunit "BET FN Correction Mgt Item";
     begin
+        if IsNewItemCorrectionFeatureEnabled() then
+            exit;
+
         // Übernommen aus TAB27 FDim10 - OnValidate().
         // Correction
         if Item."BET FN FDim10" <> xItem."BET FN FDim10" then
-            BETFNCorrectionMgtItem.CreateEntryLine(Item, Item.FieldNo("BET FN FDim10"), xItem."BET FN FDim10", Item."BET FN FDim10");
+            CreateLegacyCorrectionEntryLine(Item, Item.FieldNo("BET FN FDim10"), xItem."BET FN FDim10", Item."BET FN FDim10");
     end;
 
     /// <summary>
@@ -899,7 +909,6 @@ codeunit 5079410 "BET FN Item Functions"
         ItemCategory: Record "Item Category";
         ItemUnitOfMeasure: Record "Item Unit of Measure";
         BETFNConsignmentMgt: Codeunit "BET FN Consignment Mgt";
-        BETFNCorrectionMgtItem: Codeunit "BET FN Correction Mgt Item";
         BETFNFashionDimensionMgt: Codeunit "BET FN Fashion Dimension Mgt.";
         SkipVATBusPostingGrPrice: Boolean;
     begin
@@ -968,11 +977,12 @@ codeunit 5079410 "BET FN Item Functions"
                     Item.Validate(Item."Base Unit of Measure", ItemUnitOfMeasure.Code);
                 end;
         // Correction
-        if (Item."Item Category Code" <> xItem."Item Category Code") and (xItem."Item Category Code" <> '') then begin
-            BETFNCorrectionMgtItem.CreateEntryLine(Item, Item.FieldNo(Item."Item Category Code"), xItem."Item Category Code", Item."Item Category Code");
-            BETFNCorrectionMgtItem.CreateEntryLine(Item, Item.FieldNo(Item."BET FN Main Waregroup"), xItem."BET FN Main Waregroup", Item."BET FN Main Waregroup");
-            BETFNCorrectionMgtItem.CreateEntryLine(Item, Item.FieldNo(Item."BET FN Division"), xItem."BET FN Division", Item."BET FN Division");
-        end;
+        if not IsNewItemCorrectionFeatureEnabled() then
+            if (Item."Item Category Code" <> xItem."Item Category Code") and (xItem."Item Category Code" <> '') then begin
+                CreateLegacyCorrectionEntryLine(Item, Item.FieldNo("Item Category Code"), xItem."Item Category Code", Item."Item Category Code");
+                CreateLegacyCorrectionEntryLine(Item, Item.FieldNo("BET FN Main Waregroup"), xItem."BET FN Main Waregroup", Item."BET FN Main Waregroup");
+                CreateLegacyCorrectionEntryLine(Item, Item.FieldNo("BET FN Division"), xItem."BET FN Division", Item."BET FN Division");
+            end;
         OnAfterFuncOnAfterValidateItemCategoryCode_FN(Item, xItem, CurrFieldNo_P);
     end;
 
@@ -985,17 +995,34 @@ codeunit 5079410 "BET FN Item Functions"
     procedure OnAfterValidateVendorNo_FN(var Item: Record Item; var xItem: Record Item; CurrFieldNo: Integer)
     var
         Vendor: Record Vendor;
-        BETFNCorrectionMgtItem: Codeunit "BET FN Correction Mgt Item";
     begin
         // Übernommen aus TAB27 Vendor No. - OnValidate().
         if (xItem."Vendor No." <> Item."Vendor No.") and (Item."Vendor No." <> '') then
             if Vendor.Get(Item."Vendor No.") then
                 Item.Validate(Item."BET FN Retail Consignment Type", Vendor."BET FN Retail Consignment Type");
 
-        if (Item."Vendor No." <> xItem."Vendor No.") and (xItem."Vendor No." <> '') then
-            BETFNCorrectionMgtItem.CreateEntryLine(Item, Item.FieldNo(Item."Vendor No."), xItem."Vendor No.", Item."Vendor No.");
+        if not IsNewItemCorrectionFeatureEnabled() then
+            if (Item."Vendor No." <> xItem."Vendor No.") and (xItem."Vendor No." <> '') then
+                CreateLegacyCorrectionEntryLine(Item, Item.FieldNo("Vendor No."), xItem."Vendor No.", Item."Vendor No.");
 
     end;
+
+    local procedure IsNewItemCorrectionFeatureEnabled(): Boolean
+    var
+        BETFNFeatureKeyMig: Codeunit "BET FN Feature Key Mig";
+    begin
+        exit(BETFNFeatureKeyMig.IsItemCorrectionEnabled());
+    end;
+
+#pragma warning disable AL0432
+    local procedure CreateLegacyCorrectionEntryLine(var Item: Record Item; FieldNo: Integer; OldValue: Code[100]; NewValue: Code[100])
+    var
+        BETFNCorrectionMgtItem: Codeunit "BET FN Correction Mgt Item";
+    begin
+        BETFNCorrectionMgtItem.CreateEntryLine(Item, FieldNo, OldValue, NewValue);
+    end;
+#pragma warning restore AL0432
+
 
     /// <summary>
     /// OnBeforeValidateBaseUnitOfMeasure_FN.

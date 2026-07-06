@@ -82,7 +82,9 @@ permissionset 5079201 "BET FN Basic"
         tabledata "BET FN Cons. Cleanup Entry" = RI,
         tabledata "BET FN Consignment Invoice Ent" = RIMD,
         tabledata "BET FN Control Line" = RIMD,
-        tabledata "BET FN Correction Entry Item" = RIMD,
+#pragma warning disable AL0432
+        tabledata "BET FN Correction Entry Item" = R,
+#pragma warning restore AL0432
         tabledata "BET FN Cost Of BOM" = RIMD,
         tabledata "BET FN Country Size Tranln" = RIMD,
         tabledata "BET FN Create Variants" = RIMD,

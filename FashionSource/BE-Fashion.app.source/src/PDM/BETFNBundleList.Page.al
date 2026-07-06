@@ -1,4 +1,4 @@
-﻿/// <summary>
+/// <summary>
 /// [pdm]
 /// Modules: 
 /// </summary>
@@ -297,6 +297,9 @@ page 5079318 "BET FN Bundle List"
                     }
                     action("Correction Entries")
                     {
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#47993. Pending removal - moved to separate app (will be removed in 30.2)';
+                        ObsoleteTag = '28.2';
                         Caption = 'Correction Entries';
                         ToolTip = 'Correction Entries';
                         Image = EntriesList;
@@ -1038,4 +1041,5 @@ page 5079318 "BET FN Bundle List"
         CurrPage.SetSelectionFilter(Item);
     end;
 }
+
 

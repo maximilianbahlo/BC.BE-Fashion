@@ -2,6 +2,7 @@
 /// Codeunit contains event subscribers for table 27 "Item".
 /// Modules: [cronus-object-functions] [item-correction]
 /// </summary>
+#pragma warning disable AL0432
 codeunit 5407812 "BET FN T27ItemEH"
 {
     Access = Public;
@@ -59,10 +60,14 @@ codeunit 5407812 "BET FN T27ItemEH"
     [EventSubscriber(ObjectType::Table, Database::Item, OnAfterValidateEvent, "Vendor Item No.", false, false)]
     local procedure OnAfterValidateVendorItemNo(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
     var
-        CorrectionMgtItem_LC: Codeunit "BET FN Correction Mgt Item";
+        BETFNFeatureKeyMig: Codeunit "BET FN Feature Key Mig";
     begin
+        // [item-correction] Hand over to new item-correction app when feature is enabled.
+        if BETFNFeatureKeyMig.IsItemCorrectionEnabled() then
+            exit;
+
         // [item-correction] Create item correction entry for modified vendor item no.
-        CorrectionMgtItem_LC.CreateCorrectionEntryLineForVendorItemNo(Rec, xRec, CurrFieldNo);
+        CreateCorrectionEntryLineForVendorItemNoLegacy(Rec, xRec, CurrFieldNo);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::Item, OnAfterValidateEvent, "BET FN Ident Nos Type Enum", false, false)]
@@ -106,5 +111,15 @@ codeunit 5407812 "BET FN T27ItemEH"
     begin
         ItemFunctions_LC.OnBeforeValidateBaseUnitOfMeasure_FN(Rec, xRec, CurrFieldNo);
     end;
+
+#pragma warning disable AL0432
+    local procedure CreateCorrectionEntryLineForVendorItemNoLegacy(var Item: Record Item; var xItem: Record Item; CurrFieldNo: Integer)
+    var
+        CorrectionMgtItem_LC: Codeunit "BET FN Correction Mgt Item";
+    begin
+        CorrectionMgtItem_LC.CreateCorrectionEntryLineForVendorItemNo(Item, xItem, CurrFieldNo);
+    end;
+#pragma warning restore AL0432
 }
+#pragma warning restore AL0432
 

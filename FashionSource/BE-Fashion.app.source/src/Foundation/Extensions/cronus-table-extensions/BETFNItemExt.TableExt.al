@@ -601,6 +601,9 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             DataClassification = CustomerContent;
             Caption = 'To Correct';
             Editable = false;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#47993. Pending removal - moved to separate app (will be removed in 30.2)';
+            ObsoleteTag = '28.2';
             ToolTip = 'Specifies if the item is marked for correction.';
         }
         field(5079446; "BET FN Depository Item"; Boolean)
@@ -936,28 +939,45 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         }
         key("BET FN Key25"; "BET FN To Correct")
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#47993. Pending removal - moved to separate app (will be removed in 30.2)';
+            ObsoleteTag = '28.2';
         }
     }
 
+#pragma warning disable AL0432
     local procedure OnAfterValidateBrand(var Item: Record Item; var xItem: Record Item; CurrentFieldNo: Integer)
     var
+        BETFNFeatureKeyMig: Codeunit "BET FN Feature Key Mig";
         CorrectionMgtItem_LC: Codeunit "BET FN Correction Mgt Item";
     begin
+        // [item-correction] Hand over to new item-correction app when feature is enabled.
+        if BETFNFeatureKeyMig.IsItemCorrectionEnabled() then
+            exit;
+
         // [item-correction] Create item correction entry for modified brand.
         CorrectionMgtItem_LC.CreateCorrectionEntryLineForBrand(Item, xItem, CurrentFieldNo);
     end;
+#pragma warning restore AL0432
 
+#pragma warning disable AL0432
     local procedure OnAfterValidateSeason(var Item: Record Item)
     var
         BETFNSeason: Record "BET FN Season";
+        BETFNFeatureKeyMig: Codeunit "BET FN Feature Key Mig";
         CorrectionMgtItem_LC: Codeunit "BET FN Correction Mgt Item";
     begin
         if BETFNSeason.Get(Item."BET FN Season") then
             Item."BET FN Season Type" := BETFNSeason."Season Type";
 
+        // [item-correction] Hand over to new item-correction app when feature is enabled.
+        if BETFNFeatureKeyMig.IsItemCorrectionEnabled() then
+            exit;
+
         // [item-correction] Create item correction entry for modified season.
         CorrectionMgtItem_LC.CreateCorrectionEntryLineForSeason(Item, xRec, CurrFieldNo);
     end;
+#pragma warning restore AL0432
 
     local procedure OnAfterValidateReplenishmentBy(var Item: Record Item)
     var
@@ -967,21 +987,35 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         ReplenishmentMgt_LC.UpdateColourAssignedFromItem(Item, Item.FieldNo("BET FN Replenishment By"));
     end;
 
+#pragma warning disable AL0432
     local procedure OnAfterValidateDivision(var Item: Record Item)
     var
+        BETFNFeatureKeyMig: Codeunit "BET FN Feature Key Mig";
         CorrectionMgtItem_LC: Codeunit "BET FN Correction Mgt Item";
     begin
+        // [item-correction] Hand over to new item-correction app when feature is enabled.
+        if BETFNFeatureKeyMig.IsItemCorrectionEnabled() then
+            exit;
+
         // [item-correction]
         CorrectionMgtItem_LC.CreateCorrectionEntryLineForDivision(Item, xRec, CurrFieldNo);
     end;
+#pragma warning restore AL0432
 
+#pragma warning disable AL0432
     local procedure OnAfterValidateMainWaregroup(var Item: Record Item; var xItem: Record Item; CurrentFieldNo: Integer)
     var
+        BETFNFeatureKeyMig: Codeunit "BET FN Feature Key Mig";
         CorrectionMgtItem_LC: Codeunit "BET FN Correction Mgt Item";
     begin
+        // [item-correction] Hand over to new item-correction app when feature is enabled.
+        if BETFNFeatureKeyMig.IsItemCorrectionEnabled() then
+            exit;
+
         // [item-correction]
         CorrectionMgtItem_LC.CreateCorrectionEntryLineForMainWaregroup(Item, xItem, CurrentFieldNo);
     end;
+#pragma warning restore AL0432
 
     local procedure OnAfterValidateNOSStartingDate(var Item: Record Item)
     var

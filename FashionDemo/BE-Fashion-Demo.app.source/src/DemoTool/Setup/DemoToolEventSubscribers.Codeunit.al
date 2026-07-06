@@ -137,6 +137,7 @@ codeunit 5240974 "Demo Tool Event Subscribers"
             IsHandled := true;
     end;
 
+#pragma warning disable AL0432
     // === Demo time reduction (correction history, ~50 s saved in the extended run) ===
     // Skips central item correction entries during initial demo data population.
     // The master data values themselves are still validated normally; only the correction history
@@ -162,6 +163,7 @@ codeunit 5240974 "Demo Tool Event Subscribers"
         if BETFNContosoDemoToolSI.GetIsContosoDemoDataOnCompanyInitTransaction() then
             IsHandled := true;
     end;
+#pragma warning restore AL0432
 
     // === Demo time reduction (option 3, ~25 s saved) ===
     // Skips the workflow restriction check ("Restricted Record") on item journal lines.

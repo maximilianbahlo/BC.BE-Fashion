@@ -122,43 +122,6 @@ codeunit 92028 "Item Desc Sync UTest"
         until ItemVariant.Next() = 0;
     end;
 
-    [Test]
-    procedure ItemCorrectionEntryCreation()
-    var
-        Item: Record Item;
-        ItemVariant: Record "Item Variant";
-        BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item";
-        NoOfCorrectionEntriesOrigin: Integer;
-    begin
-        // [FEATURE] [item-desc-sync] [item-correction]
-        // [SCENARIO] Check if item correction entry is created if description on item variant changes.
-
-        Initialize();
-
-        // [GIVEN] Create item with variants
-        InventoryScenario.CreateItemWithDifferentVariants(Item, ItemVariant, 5);
-        NoOfCorrectionEntriesOrigin := BETFNCorrectionEntryItem.Count();
-
-        // [WHEN] Change description on first item variant
-        ItemVariant.Get(Item."No.", '1');
-        ItemVariant.Validate(Description, CopyStr(LibraryRandom.RandText(MaxStrLen(ItemVariant.Description)), 1, MaxStrLen(ItemVariant.Description)));
-        ItemVariant.Validate("Description 2", CopyStr(LibraryRandom.RandText(MaxStrLen(ItemVariant."Description 2")), 1, MaxStrLen(ItemVariant."Description 2")));
-        ItemVariant.Modify();
-
-        // [THEN] Two Correction Entry Item must exist
-        Assert.AreEqual(NoOfCorrectionEntriesOrigin + 2, BETFNCorrectionEntryItem.Count(), 'Description differs');
-
-        BETFNCorrectionEntryItem.SetRange("Item No.", Item."No.");
-        BETFNCorrectionEntryItem.SetRange("Variant Code", ItemVariant.Code);
-        BETFNCorrectionEntryItem.SetRange("Change Field", ItemVariant.FieldNo(Description));
-        Assert.RecordIsNotEmpty(BETFNCorrectionEntryItem);
-
-        BETFNCorrectionEntryItem.SetRange("Item No.", Item."No.");
-        BETFNCorrectionEntryItem.SetRange("Variant Code", ItemVariant.Code);
-        BETFNCorrectionEntryItem.SetRange("Change Field", ItemVariant.FieldNo("Description 2"));
-        Assert.RecordIsNotEmpty(BETFNCorrectionEntryItem);
-    end;
-
     local procedure Initialize()
     var
         BETFNLazySetup: Codeunit "LazySetupFixture";
@@ -189,5 +152,6 @@ codeunit 92028 "Item Desc Sync UTest"
         Commit();
     end;
 }
+
 
 

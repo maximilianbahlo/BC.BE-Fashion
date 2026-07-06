@@ -4,6 +4,9 @@
 /// </summary>
 page 5232556 "BET FN Correction Entry Item"
 {
+    ObsoleteState = Pending;
+    ObsoleteReason = '#47993. Pending removal - moved to separate app (will be removed in 30.2)';
+    ObsoleteTag = '28.2';
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'Correction Entry Item';

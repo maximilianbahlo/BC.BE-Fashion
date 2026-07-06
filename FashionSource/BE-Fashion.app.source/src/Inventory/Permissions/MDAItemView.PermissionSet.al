@@ -17,7 +17,9 @@ permissionset 5079216 "MDA-Item - View"
 #pragma warning restore AL0432
         tabledata "BET FN Colour" = R,
         tabledata "BET FN Colours Assigned" = R,
+#pragma warning disable AL0432
         tabledata "BET FN Correction Entry Item" = R,
+#pragma warning restore AL0432
         tabledata "BET FN Country Size Tranln" = R,
         tabledata "BET FN Division" = R,
         tabledata "BET FN Identification Card" = R,

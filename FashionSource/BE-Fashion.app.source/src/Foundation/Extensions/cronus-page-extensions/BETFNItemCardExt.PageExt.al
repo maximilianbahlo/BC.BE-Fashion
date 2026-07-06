@@ -59,6 +59,10 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
             field("BET FN To Correct"; Rec."BET FN To Correct")
             {
                 ApplicationArea = All;
+                Visible = LegacyItemCorrectionVisible;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#47993. Pending removal - moved to separate app (will be removed in 30.2)';
+                ObsoleteTag = '28.2';
             }
             field("BET FN Identification Nos Type"; Rec."BET FN Identification Nos Type")
             {
@@ -491,6 +495,10 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
             action("BET FN Start Item Correction")
             {
                 ApplicationArea = All;
+                Visible = LegacyItemCorrectionVisible;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#47993. Pending removal - moved to separate app (will be removed in 30.2)';
+                ObsoleteTag = '28.2';
                 Caption = 'Start Item Correction';
                 ToolTip = 'Start Item Correction';
                 Image = Start;
@@ -580,6 +588,10 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
             action("BET FN Correction Entries")
             {
                 ApplicationArea = All;
+                Visible = LegacyItemCorrectionVisible;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#47993. Pending removal - moved to separate app (will be removed in 30.2)';
+                ObsoleteTag = '28.2';
                 Caption = 'Correction Entries';
                 ToolTip = 'Correction Entries';
                 Image = EntriesList;
@@ -1079,11 +1091,13 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
     trigger OnOpenPage()
     var
         BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
+        BETFNFeatureKeyMig: Codeunit "BET FN Feature Key Mig";
 
     begin
         ItemCategoryVisible := BETFNFashionCheckMgt.GetItemCategoryFieldVisibility(Page::"Item Card");
         MainWaregroupVisible := BETFNFashionCheckMgt.GetMainWaregroupFieldVisibility(Page::"Item Card");
         DivisionVisible := BETFNFashionCheckMgt.GetDivisionFieldVisibility(Page::"Item Card");
+        LegacyItemCorrectionVisible := not BETFNFeatureKeyMig.IsItemCorrectionEnabled();
     end;
 
     trigger OnAfterGetRecord()
@@ -1115,6 +1129,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
         FDim10Editable: Boolean;
         MainWaregroupVisible: Boolean;
         ItemCategoryVisible: Boolean;
+        LegacyItemCorrectionVisible: Boolean;
 
     procedure BETFNShowAndEditableDim()
     var
@@ -1151,3 +1166,5 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
 
 
 }
+
+

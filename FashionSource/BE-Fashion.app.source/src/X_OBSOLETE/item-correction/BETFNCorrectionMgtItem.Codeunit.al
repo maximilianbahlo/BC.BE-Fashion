@@ -5,6 +5,9 @@
 codeunit 5079311 "BET FN Correction Mgt Item"
 {
     Access = Public;
+    ObsoleteState = Pending;
+    ObsoleteReason = '#47993. Pending removal - moved to separate app (will be removed in 30.2)';
+    ObsoleteTag = '28.2';
 
     Permissions = tabledata "BET FN Brands Assigned" = ri,
         tabledata "BET FN Correction Entry Item" = rmi,
@@ -1335,7 +1338,7 @@ codeunit 5079311 "BET FN Correction Mgt Item"
     procedure CreateCorrectionEntryLineForNo2(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
     begin
         // Fashion Correction..
-        if (Item_PT."No. 2" <> xItem_PT."No. 2") and (xItem_PT."No. 2" <> '') then
+        if (Item_PT."No. 2" <> xItem_PT."No. 2") then
             CreateEntryLine(Item_PT, Item_PT.FieldNo("No. 2"), xItem_PT."No. 2", Item_PT."No. 2");
     end;
 

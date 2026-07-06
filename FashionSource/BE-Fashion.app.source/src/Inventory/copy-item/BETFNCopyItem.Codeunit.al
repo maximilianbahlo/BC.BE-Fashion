@@ -167,7 +167,9 @@ codeunit 5079222 "BET FN Copy Item Mgt"
     /// <param name="TargetItem">target item</param>
     procedure SetFNFieldsOnNewItem(var TargetItem: Record Item)
     begin
+#pragma warning disable AL0432
         TargetItem."BET FN To Correct" := false;
+#pragma warning restore AL0432
         TargetItem."No. 2" := '';
         TargetItem.Modify();
     end;

@@ -41,6 +41,7 @@ pageextension 5079221 "BET FN User Setup Ext" extends "User Setup"
             field("BET FN Start Item Correction"; Rec."BET FN Start Item Correction")
             {
                 ApplicationArea = All;
+                Visible = LegacyItemCorrectionVisible;
             }
             field("BET FN Allowance Post Log Cor"; Rec."BET FN Allowance Post Log Cor")
             {
@@ -58,4 +59,14 @@ pageextension 5079221 "BET FN User Setup Ext" extends "User Setup"
             #endregion [package-preacquisition]
         }
     }
+
+    trigger OnOpenPage()
+    var
+        BETFNFeatureKeyMig: Codeunit "BET FN Feature Key Mig";
+    begin
+        LegacyItemCorrectionVisible := not BETFNFeatureKeyMig.IsItemCorrectionEnabled();
+    end;
+
+    var
+        LegacyItemCorrectionVisible: Boolean;
 }

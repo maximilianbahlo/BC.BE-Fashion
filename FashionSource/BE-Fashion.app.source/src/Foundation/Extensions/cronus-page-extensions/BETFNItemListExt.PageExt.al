@@ -247,6 +247,10 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
             action("BET FN Correction Entries")
             {
                 ApplicationArea = All;
+                Visible = LegacyItemCorrectionVisible;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#47993. Pending removal - moved to separate app (will be removed in 30.2)';
+                ObsoleteTag = '28.2';
                 Caption = 'Correction Entries';
                 ToolTip = 'Correction Entries';
                 Image = EntriesList;
@@ -448,14 +452,18 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
     trigger OnOpenPage()
     var
         BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
+        BETFNFeatureKeyMig: Codeunit "BET FN Feature Key Mig";
     begin
         ItemCategoryVisible := BETFNFashionCheckMgt.GetItemCategoryFieldVisibility(Page::"Item List");
         MainWaregroupVisible := BETFNFashionCheckMgt.GetMainWaregroupFieldVisibility(Page::"Item List");
         DivisionVisible := BETFNFashionCheckMgt.GetDivisionFieldVisibility(Page::"Item List");
+        LegacyItemCorrectionVisible := not BETFNFeatureKeyMig.IsItemCorrectionEnabled();
     end;
 
     var
         DivisionVisible: Boolean;
         MainWaregroupVisible: Boolean;
         ItemCategoryVisible: Boolean;
+        LegacyItemCorrectionVisible: Boolean;
 }
+

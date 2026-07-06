@@ -102,6 +102,14 @@
 			"path": "FashionModule/BE-terna-Fashion-Number-Series-Management.Test"
 		},
 		{
+			"name": "BE-Fashion-Item-Correction",
+			"path": "FashionModule/BE-terna-Fashion-Item-Correction/App"
+		},
+		{
+			"name": "BE-Fashion-Item-Correction-Test",
+			"path": "FashionModule/BE-terna-Fashion-Item-Correction/Test"
+		},
+		{
 			"name": "scripts",
 			"path": "scripts"
 		}

@@ -16,7 +16,9 @@ permissionset 5079217 "MDA-Item - Edit"
         tabledata "BET FN Collection Themes" = RIMD,
 #pragma warning restore AL0432
         tabledata "BET FN Colours Assigned" = RIMD,
-        tabledata "BET FN Correction Entry Item" = RIMD,
+#pragma warning disable AL0432
+        tabledata "BET FN Correction Entry Item" = R,
+#pragma warning restore AL0432
         tabledata "BET FN Country Size Tranln" = RIMD,
         tabledata "BET FN Identification Card" = RIMD,
         tabledata "BET FN Item Category Size Run" = RIMD,

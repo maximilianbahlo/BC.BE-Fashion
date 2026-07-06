@@ -981,6 +981,9 @@ page 5138671 "BET FN Model Card"
                     action("Correction Entries")
                     {
                         ApplicationArea = All;
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#47993. Pending removal - moved to separate app (will be removed in 30.2)';
+                        ObsoleteTag = '28.2';
                         Caption = 'Correction Entries';
                         ToolTip = 'Correction Entries';
                         Image = EntriesList;
@@ -2382,3 +2385,4 @@ page 5138671 "BET FN Model Card"
 
 
 }
+

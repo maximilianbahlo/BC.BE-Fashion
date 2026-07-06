@@ -5,6 +5,9 @@ codeunit 5407572 "BET FN Feature Key Mig"
 {
     Access = Internal;
 
+    var
+        ItemCorrectionFunctionTok: Label 'Item Correction (Fashion).', Locked = true;
+
     procedure IsCronusWhseShipmentPostingEnabled() FeatureEnabled: Boolean
     var
         FeatureKeyFacade: Codeunit "Feature Key Facade";
@@ -52,6 +55,15 @@ codeunit 5407572 "BET FN Feature Key Mig"
         FeatureKeyFacade: Codeunit "Feature Key Facade";
     begin
         FeatureEnabled := FeatureKeyFacade.IsFeatureEnabled(Enum::"Feature Key"::"BET FN Cancel Entries");
+    end;
+
+    procedure IsItemCorrectionEnabled() FeatureEnabled: Boolean
+    var
+        FeatureKey: Record "Feature Key";
+    begin
+        FeatureKey.SetRange(Function, ItemCorrectionFunctionTok);
+        FeatureKey.SetRange(Status, FeatureKey.Status::Enabled);
+        FeatureEnabled := not FeatureKey.IsEmpty();
     end;
 
 }

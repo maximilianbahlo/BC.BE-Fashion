@@ -4,7 +4,9 @@
 /// </summary>
 table 5079417 "BET FN Correction Entry Item"
 {
-
+    ObsoleteState = Pending;
+    ObsoleteReason = '#47993. Pending removal - moved to separate app (will be removed in 30.2)';
+    ObsoleteTag = '28.2';
     Caption = 'Correction Entry Item';
     DataClassification = CustomerContent;
     LookupPageId = "BET FN Correction Entry Item";

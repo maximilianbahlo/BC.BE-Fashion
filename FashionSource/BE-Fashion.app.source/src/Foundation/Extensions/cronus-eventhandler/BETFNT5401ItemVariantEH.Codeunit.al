@@ -64,11 +64,18 @@ codeunit 5407824 "BET FN T5401ItemVariantEH"
     [EventSubscriber(ObjectType::Table, Database::"Item Variant", OnAfterValidateEvent, Description, false, false)]
     local procedure OnAfterValidateEventDescription(var Rec: Record "Item Variant"; var xRec: Record "Item Variant"; CurrFieldNo: Integer)
     var
+#pragma warning disable AL0432
         BETFNCorrectionMgtItem: Codeunit "BET FN Correction Mgt Item";
+#pragma warning restore AL0432
+        BETFNFeatureKeyMig: Codeunit "BET FN Feature Key Mig";
         BETFNItemDescSyncMgt: Codeunit "BET FN Item Desc Sync Mgt";
     begin
         // [item-desc-sync] check if description is manual description.
         BETFNItemDescSyncMgt.SetManualDescriptionFlag(Rec, xRec, CurrFieldNo);
+
+        // [item-correction] Hand over to new item-correction app when feature is enabled.
+        if BETFNFeatureKeyMig.IsItemCorrectionEnabled() then
+            exit;
 
         // [item-correction] Create item correction entry for modified description.
         BETFNCorrectionMgtItem.CreateCorrectionEntryLineForDescription(Rec, xRec, CurrFieldNo);
@@ -77,11 +84,18 @@ codeunit 5407824 "BET FN T5401ItemVariantEH"
     [EventSubscriber(ObjectType::Table, Database::"Item Variant", OnAfterValidateEvent, "Description 2", false, false)]
     local procedure OnAfterValidateEventDescription2(var Rec: Record "Item Variant"; var xRec: Record "Item Variant"; CurrFieldNo: Integer)
     var
+#pragma warning disable AL0432
         BETFNCorrectionMgtItem: Codeunit "BET FN Correction Mgt Item";
+#pragma warning restore AL0432
+        BETFNFeatureKeyMig: Codeunit "BET FN Feature Key Mig";
         BETFNItemDescSyncMgt: Codeunit "BET FN Item Desc Sync Mgt";
     begin
         // [item-desc-sync] check if description is manual description.
         BETFNItemDescSyncMgt.SetManualDescription2Flag(Rec, xRec, CurrFieldNo);
+
+        // [item-correction] Hand over to new item-correction app when feature is enabled.
+        if BETFNFeatureKeyMig.IsItemCorrectionEnabled() then
+            exit;
 
         // [item-correction] Create item correction entry for modified description.
         BETFNCorrectionMgtItem.CreateCorrectionEntryLineForDescription2(Rec, xRec, CurrFieldNo);
