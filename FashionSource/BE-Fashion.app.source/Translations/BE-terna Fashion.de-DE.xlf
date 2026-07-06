@@ -5783,7 +5783,7 @@
         </trans-unit>
         <trans-unit id="Table 9170525 - Method 1262666395 - NamedType 176916772" size-unit="char" translate="yes" xml:space="preserve">
           <source>Change Lot No. %1 is not allowed because Orders exists for item %2</source>
-          <target>[NAB: REVIEW]Lot %1 darf nicht modifiziert werden.\</target>
+          <target>Lot %1 darf nicht modifiziert werden.\</target>
           <note from="Developer" annotates="general" priority="2">%1 %2</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Lot Header - Method OnModify - NamedType LotNoChangeNotAllowedErr</note>
         </trans-unit>
@@ -40331,7 +40331,7 @@
         </trans-unit>
         <trans-unit id="Table 1551868494 - Field 2363328873 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
           <source> ,Sales Order,Whse. Shipment,Posted Whse. Shipment,Sales Shipment,Sales Invoice,Posted Sales Invoice,Cr. Memo,Posted Cr. Memo,Arch. Sales Order,Purch. Order,Whse. Receipt,Posted Whse. Receipt,Purch. Receipt,Purch. Invoice,Posted Purch. Invoice,Purch. Cr. Memo,Posted Purch. Cr. Memo,Arch. Purch. Order,Advice,Posted Advice,Sanction,Package,Package Archive,Sales Return Order,Posted Sales Return Order,Purchase Return Order,Posted Purchase Return Order</source>
-          <target>[NAB: REVIEW] ,Auftrag,Warenausgang,Geb. Warenausgang,Geb. Lieferung,Rechnung,Geb. Rechnung,Gutschrift,Geb. Gutschrift,Arch. Auftrag,Bestellung,Wareneingang,Geb. Wareneingang,EK-Lieferungt,EK-Rechnung,Geb. EK-Rechnung,EK-Gutschrift,Geb. EK-Gutschrift,Arch. Bestellung,Avis,Geb. Avis,Lageravis,Mängelliste,Pakete,Archivierte Pakete,VK-Reklamation,Geb. VK-Reklamation,EK Reklamation,Geb. EK Reklamation</target>
+          <target> ,Auftrag,Warenausgang,Geb. Warenausgang,Geb. Lieferung,Rechnung,Geb. Rechnung,Gutschrift,Geb. Gutschrift,Arch. Auftrag,Bestellung,Wareneingang,Geb. Wareneingang,EK-Lieferung,EK-Rechnung,Geb. EK-Rechnung,EK-Gutschrift,Geb. EK-Gutschrift,Arch. Bestellung,Avis,Geb. Avis,Lageravis,Mängelliste,Pakete,Archivierte Pakete,VK-Reklamation,Geb. VK-Reklamation,EK Reklamation,Geb. EK Reklamation</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Document Search - Field Document Type - Property OptionCaption</note>
         </trans-unit>
@@ -77657,7 +77657,7 @@
         </trans-unit>
         <trans-unit id="Table 1319727514 - Method 804474859 - NamedType 3435470116" size-unit="char" translate="yes" xml:space="preserve">
           <source>Umbenennen nicht erlaubt.</source>
-          <target>[NAB: SUGGESTION]Umbenennen nicht erlaubt.</target>
+          <target>Umbenennen nicht erlaubt.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN In Season Item Trkg - Method OnRename - NamedType RenameNotAllowedErr</note>
         </trans-unit>
@@ -83339,7 +83339,7 @@
         </trans-unit>
         <trans-unit id="Table 2782122011 - Method 3422777648 - NamedType 3458290646" size-unit="char" translate="yes" xml:space="preserve">
           <source>Neu lösen</source>
-          <target>[NAB: NOT TRANSLATED]</target>
+          <target state="translated">Neu lösen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Inventory Rstkg Lns - Method SendOrderPerMail - NamedType ToBeClarifiedErr</note>
         </trans-unit>
@@ -87809,7 +87809,7 @@
         </trans-unit>
         <trans-unit id="Table 2348427999 - Field 1805115540 - Method 2126772001 - NamedType 2651883905" size-unit="char" translate="yes" xml:space="preserve">
           <source>No item found for Item No. 2 %1.</source>
-          <target>[NAB: REVIEW]Kein Artikel mit dieser Artikelnr. 2 gefunden.</target>
+          <target>Kein Artikel mit dieser Artikelnr. 2 gefunden.</target>
           <note from="Developer" annotates="general" priority="2">%1: Item No. 2</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Label Print Job Line - Field Item No. 2 - Method OnValidate - NamedType NoItemFoundErr</note>
         </trans-unit>
@@ -95555,7 +95555,7 @@
         </trans-unit>
         <trans-unit id="Table 862942965 - Field 158172202 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
           <source>Size,Lot,Quantity,Empty</source>
-          <target>[NAB: REVIEW]Größe,Lot,Menge,</target>
+          <target>Größe,Lot,Menge,</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN NOS Proposal Line - Field Line Type - Property OptionCaption</note>
         </trans-unit>
@@ -112049,7 +112049,7 @@
         </trans-unit>
         <trans-unit id="Table 2530805830 - Field 3130737219 - Method 2126772001 - NamedType 3235645552" size-unit="char" translate="yes" xml:space="preserve">
           <source>Abbruch durch Benutzer</source>
-          <target>[NAB: NOT TRANSLATED]</target>
+          <target state="translated">Abbruch durch Benutzer</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Physical Inventory Mgt - Field Phys. Inventory Checked - Method OnValidate - NamedType CancelledByUserErr</note>
         </trans-unit>
@@ -115265,7 +115265,7 @@
         </trans-unit>
         <trans-unit id="Table 3555396649 - Field 1097989563 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Total threshold shipment at %</source>
-          <target>[NAB: REVIEW]Erstelle WA für Aufträge ab % Schwellenwert</target>
+          <target>Erstelle WA für Aufträge ab % Schwellenwert</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Picking Prpsl Bat Setup - Field Create Whse.Ship start at % - Property Caption</note>
         </trans-unit>
@@ -115625,7 +115625,7 @@
         </trans-unit>
         <trans-unit id="Table 3555396649 - Field 192606313 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Use Threshold Value item colour</source>
-          <target>[NAB: REVIEW]Nutze Schwellenwert</target>
+          <target>Nutze Schwellenwert</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Picking Prpsl Bat Setup - Field Use Threshold Value - Property Caption</note>
         </trans-unit>
@@ -156251,7 +156251,7 @@
         </trans-unit>
         <trans-unit id="Table 1459422555 - Method 1077341013 - NamedType 3587583241" size-unit="char" translate="yes" xml:space="preserve">
           <source>Sum of Portions of Branches must be 100%.</source>
-          <target>[NAB: REVIEW]Summe der Anteile der Filialen muss 100%1 sein.</target>
+          <target>Summe der Anteile der Filialen muss 100% sein.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Shop Classification - Method TestShare - NamedType SumOfPortionsMustBe100PercentErr</note>
         </trans-unit>
@@ -164183,7 +164183,7 @@
         </trans-unit>
         <trans-unit id="Table 4032129180 - Field 2163457152 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
           <source>,Customer,Vendor,Location</source>
-          <target>[NAB: REVIEW] ,Debitor,Kreditor,Lagerort</target>
+          <target> ,Debitor,Kreditor,Lagerort</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Whole Sale Availability - Field Destination Type - Property OptionCaption</note>
         </trans-unit>
@@ -166091,7 +166091,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 3327095253 - Method 2930696560 - NamedType 882536391" size-unit="char" translate="yes" xml:space="preserve">
           <source>Post transfer QM/2.Quality @1@@@@@@@@@@@@@</source>
-          <target>[NAB: REVIEW]Buche QS/2.Wahl um @1@@@@@@@@@@@@@@@@</target>
+          <target>Buche QS/2.Wahl um @1@@@@@@@@@@@@@@@@</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN C5760WhsePostRc Man EH - Method Transfer2Quality - NamedType PostTransferQmLbl</note>
         </trans-unit>
@@ -167249,7 +167249,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 2487948186 - Method 1771169193 - NamedType 3639079024" size-unit="char" translate="yes" xml:space="preserve">
           <source>Fehler</source>
-          <target>[NAB: SUGGESTION]Fehler</target>
+          <target>Fehler</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Consignment Mgt - Method CreatePurchInvLine - NamedType GenericErrorErr</note>
         </trans-unit>
@@ -167471,13 +167471,13 @@
         </trans-unit>
         <trans-unit id="Codeunit 3796574592 - Method 4023830945 - NamedType 2941535607" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item %1 is using variant-dependent purchases prices. For variant %2 a price may have to be added.</source>
-          <target>[NAB: REVIEW]Artikel %1 verwendet variantenabhängige Einkaufspreise. Für die Variante %1 muss möglicherweise ein Preis hinzugefügt werden.</target>
+          <target>Artikel %1 verwendet variantenabhängige Einkaufspreise. Für die Variante %2 muss möglicherweise ein Preis hinzugefügt werden.</target>
           <note from="Developer" annotates="general" priority="2">%1: Item no., %2: Variant code</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Create Vrnts And More - Method CheckIfPurchasePriceExists - NamedType NoSalesPriceMsg</note>
         </trans-unit>
         <trans-unit id="Codeunit 3796574592 - Method 1977943768 - NamedType 2941535607" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item %1 is using variant-dependent sales prices. For variant %2 a price may have to be added.</source>
-          <target>[NAB: REVIEW]Artikel %1 verwendet variantenabhängige Verkaufspreise. Für die Variante %1 muss möglicherweise ein Preis hinzugefügt werden.</target>
+          <target>Artikel %1 verwendet variantenabhängige Verkaufspreise. Für die Variante %2 muss möglicherweise ein Preis hinzugefügt werden.</target>
           <note from="Developer" annotates="general" priority="2">%1: Item no., %2: Variant code</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Create Vrnts And More - Method CheckIfSalesPriceExists - NamedType NoSalesPriceMsg</note>
         </trans-unit>
@@ -168221,7 +168221,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 756617550 - Method 3320544270 - NamedType 415535321" size-unit="char" translate="yes" xml:space="preserve">
           <source>Posted Advice %1</source>
-          <target>[NAB: REVIEW]Geb. Avis</target>
+          <target>Geb. Avis</target>
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Document Search Mgt. - Method DetailSearchPostedAdvice - NamedType PostedAdviceLbl</note>
         </trans-unit>
@@ -168353,7 +168353,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 756617550 - Method 1202977418 - NamedType 415535321" size-unit="char" translate="yes" xml:space="preserve">
           <source>Posted Advice %1</source>
-          <target>[NAB: REVIEW]Geb. Avis</target>
+          <target>Geb. Avis</target>
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Document Search Mgt. - Method GetAssignedPurchDocuments - NamedType PostedAdviceLbl</note>
         </trans-unit>
@@ -168953,7 +168953,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 3657349029 - NamedType 2070050877" size-unit="char" translate="yes" xml:space="preserve">
           <source>Exporting Planning data</source>
-          <target>[NAB: REVIEW]Exportiere Plandaten\@1@@@@@@@@@@@@@@@@@@</target>
+          <target>Exportiere Plandaten\@1@@@@@@@@@@@@@@@@@@</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Export Planning Result - NamedType ExportingPlanningDataLbl</note>
         </trans-unit>
@@ -169889,7 +169889,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 1772030025 - NamedType 3544648534" size-unit="char" translate="yes" xml:space="preserve">
           <source>Size Run %1 not found for item %2 in %3.</source>
-          <target>[NAB: REVIEW]Größengang %1 nicht in %2 gefunden </target>
+          <target>Größengang %1 nicht in %2 gefunden </target>
           <note from="Developer" annotates="general" priority="2">%1 = Size run code, %2 = Item code, %3 = Table caption</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Generic Matrix Mgt - NamedType SizeRunNotFoundErr</note>
         </trans-unit>
@@ -170135,7 +170135,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 863495560 - Method 2236527207 - NamedType 812160848" size-unit="char" translate="yes" xml:space="preserve">
           <source>Field needs to be filled!</source>
-          <target>[NAB: REVIEW]Das Feld %1 muss ausgefüllt sein.</target>
+          <target>Das Feld %1 muss ausgefüllt sein.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN IC Transfer Order - Method TestICFields - NamedType FieldNotFilledErr</note>
         </trans-unit>
@@ -170651,7 +170651,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 2477361367 - Method 199550842 - NamedType 312826424" size-unit="char" translate="yes" xml:space="preserve">
           <source>Could not find %1 or %2 in %3 %4</source>
-          <target>[NAB: REVIEW]%1 für %2 %3 konnte nicht ermittelt werden</target>
+          <target>%1 für %2 %3 konnte nicht ermittelt werden</target>
           <note from="Developer" annotates="general" priority="2">DEU=%1 oder %2 für %3 %4 konnte nicht ermittelt werden;ENU=Could not find %1 or %2 in %3 %4</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN IN INVRPT Mgt - Method GetCustomerLocationFromGLN2 - NamedType CouldNotFindErr</note>
         </trans-unit>
@@ -172085,7 +172085,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 407899054 - Method 1315485397 - NamedType 2012558403" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item %1 Variant %2 Size %3 %4 Colour %5 Lot No. %6 Serial No. %7 Location %8 Remaining Quantity %9 is not on inventory.</source>
-          <target>[NAB: REVIEW]Artikel %1 Variante %2 Größengang %3 Größe %4 Farbe %5 Charge %6 Seriennr. %7  ist nicht auf Lager.</target>
+          <target>Artikel %1 Variante %2 Größengang %3 Größe %4 Farbe %5 Charge %6 Seriennr. %7  ist nicht auf Lager.</target>
           <note from="Developer" annotates="general" priority="2">%1 %2 %3 %4 %5 %6 %7 %8 %9</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Item Ledger Entry Funcs - Method CheckIfItemVariantHasInventory - NamedType IsNotOnInventoryErr</note>
         </trans-unit>
@@ -173597,7 +173597,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 1119397430 - Method 2590758516 - NamedType 1293619786" size-unit="char" translate="yes" xml:space="preserve">
           <source>Do you want to post warehouse journal %1?</source>
-          <target>[NAB: REVIEW]Wollen Sie das Logistik Buch.-Blatt buchen?</target>
+          <target>Wollen Sie das Logistik Buch.-Blatt buchen?</target>
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE Warehouse Cor Mgt - Method CreateAndPostWhseCorrection - NamedType PostWhseJournalQst</note>
         </trans-unit>
@@ -173885,7 +173885,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 4213764785 - NamedType 3415398552" size-unit="char" translate="yes" xml:space="preserve">
           <source>Calculate order proposal...\Item:   #1######################\Quantity: #2######################</source>
-          <target>[NAB: REVIEW]Ordervorschlag berechnen...\Artikel:   #1################################\Kennzahl: #2################################</target>
+          <target>Ordervorschlag berechnen...\Artikel:   #1################################\Kennzahl: #2################################</target>
           <note from="Developer" annotates="general" priority="2">%1 %2</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Order Proposal Mgt - NamedType CalculateOrderProposalLbl</note>
         </trans-unit>
@@ -174827,7 +174827,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 1616692610 - Method 1673862943 - NamedType 5479147" size-unit="char" translate="yes" xml:space="preserve">
           <source>The scanned posted warehouse shipment %1 is not marked for in-house collection.</source>
-          <target>[NAB: REVIEW]Der gescannte gebuchte Warenausgang ist nicht als Filialabholung gekennzeichnet.</target>
+          <target>Der gescannte gebuchte Warenausgang ist nicht als Filialabholung gekennzeichnet.</target>
           <note from="Developer" annotates="general" priority="2">%1: Scanned Number</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Package Scan Mgt. - Method InsertWhseShipmentFromScanfield - NamedType NoInhouseCollectionErr</note>
         </trans-unit>
@@ -174953,7 +174953,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 2530805830 - NamedType 3458290646" size-unit="char" translate="yes" xml:space="preserve">
           <source>Zu klären</source>
-          <target>[NAB: NOT TRANSLATED]</target>
+          <target state="translated">Zu klären</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Physical Inventory Mgt - NamedType ToBeClarifiedErr</note>
         </trans-unit>
@@ -175589,7 +175589,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 1873966145 - Method 3818160712 - NamedType 3597018325" size-unit="char" translate="yes" xml:space="preserve">
           <source>Update values\@1@@@@@@@@@@@@@@</source>
-          <target>[NAB: REVIEW]Aktualisiere Werte\@1@@@@@@@@@@@@@@@@</target>
+          <target>Aktualisiere Werte\@1@@@@@@@@@@@@@@@@</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Planning Document Mgt - Method UpdateViewData - NamedType UpdateValuesLbl</note>
         </trans-unit>
@@ -175937,13 +175937,13 @@
         </trans-unit>
         <trans-unit id="Codeunit 1936915340 - Method 2201827509 - NamedType 636024766" size-unit="char" translate="yes" xml:space="preserve">
           <source>Active Location,Active Price Management,Active Item</source>
-          <target>[NAB: REVIEW]Lagerort, Preisverwaltung, Artikel</target>
+          <target>Lagerort, Preisverwaltung, Artikel</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Price Mgt - Method CompleteOpenYesNo - NamedType SelectItemsToCompleteQst</note>
         </trans-unit>
         <trans-unit id="Codeunit 1936915340 - Method 2201827509 - NamedType 3742871568" size-unit="char" translate="yes" xml:space="preserve">
           <source>Active Location,Active Price Management</source>
-          <target>[NAB: REVIEW]Lagerort, Preisverwaltung</target>
+          <target>Lagerort, Preisverwaltung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Price Mgt - Method CompleteOpenYesNo - NamedType SelectPriceMgtsToCompleteQst</note>
         </trans-unit>
@@ -176255,7 +176255,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 4063393663 - Method 1733290946 - NamedType 3635676439" size-unit="char" translate="yes" xml:space="preserve">
           <source>There is no order / posted order for the scan request %1. Close the Scan request. Continue?</source>
-          <target>[NAB: REVIEW]Es gibt keinen Umlagerungsbeleg / geb. Umlagerungsausgangsbeleg zu dieser Scananforderung. Wollen Sie die Scananforderung abschließen?</target>
+          <target>Es gibt keinen Umlagerungsbeleg / geb. Umlagerungsausgangsbeleg zu dieser Scananforderung. Wollen Sie die Scananforderung abschließen?</target>
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Pull Back Mgt. - Method FinishPullBackOrRestackingDocument - NamedType CloseScanRequestsQst</note>
         </trans-unit>
@@ -176849,7 +176849,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 209639422 - Method 2636773021 - NamedType 2573052554" size-unit="char" translate="yes" xml:space="preserve">
           <source>Geb. Wareneingang %1 (%2):</source>
-          <target>[NAB: NOT TRANSLATED]</target>
+          <target state="translated">Geb. Wareneingang %1 (%2):</target>
           <note from="Developer" annotates="general" priority="2">%1 %2</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Purchase Rcpt Ln Funcs - Method InsertDescLineForSourceDocsWithTemp - NamedType PostedWhseReceiptNoDELbl</note>
         </trans-unit>
@@ -176861,7 +176861,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 209639422 - Method 2636773021 - NamedType 2872649741" size-unit="char" translate="yes" xml:space="preserve">
           <source>Einkaufslieferung %1 (%2):</source>
-          <target>[NAB: NOT TRANSLATED]</target>
+          <target state="translated">Einkaufslieferung %1 (%2):</target>
           <note from="Developer" annotates="general" priority="2">%1 %2</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Purchase Rcpt Ln Funcs - Method InsertDescLineForSourceDocsWithTemp - NamedType PurchRcptNoDELbl</note>
         </trans-unit>
@@ -176873,7 +176873,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 2819209871 - Method 1892278176 - NamedType 3226873279" size-unit="char" translate="yes" xml:space="preserve">
           <source>Calculate reference values\@1@@@@@@@@@@@@@@@@@@@@@@@</source>
-          <target>[NAB: REVIEW]Berechne Vorjahreswerte\@1@@@@@@@@@@@@@@@@@@@@@@</target>
+          <target>Berechne Vorjahreswerte\@1@@@@@@@@@@@@@@@@@@@@@@</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Reference Value Mgt - Method CalcReferenceValueCube - NamedType CalculateReferenceValuesLbl</note>
         </trans-unit>
@@ -176903,13 +176903,13 @@
         </trans-unit>
         <trans-unit id="Codeunit 2819209871 - Method 1149149424 - NamedType 1069026662" size-unit="char" translate="yes" xml:space="preserve">
           <source>Calculate initial inventory: \@1@@@@@@@@@@@@@@@@@@@@@</source>
-          <target>[NAB: REVIEW]Berechne Anfangsbestände: \@1@@@@@@@@@@@@@@@@@@@@@@</target>
+          <target>Berechne Anfangsbestände: \@1@@@@@@@@@@@@@@@@@@@@@@</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Reference Value Mgt - Method GetStartInventory - NamedType CalculateInitialInventoryLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 2819209871 - Method 3120291255 - NamedType 49092469" size-unit="char" translate="yes" xml:space="preserve">
           <source>Update planning levels\@1@@@@@@@@@@@@@@@@@@@@@@@@</source>
-          <target>[NAB: REVIEW]Aktualisiere Planungsebenen\@1@@@@@@@@@@@@@@@@@@@@@@@@@</target>
+          <target>Aktualisiere Planungsebenen\@1@@@@@@@@@@@@@@@@@@@@@@@@@</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Reference Value Mgt - Method UpdateRefViewData - NamedType UpdatePlanningLevelsLbl</note>
         </trans-unit>
@@ -178505,7 +178505,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 590950877 - Method 3322629061 - NamedType 2933635875" size-unit="char" translate="yes" xml:space="preserve">
           <source>Es kann kein EK-Wareneinsatz ermittelt werden.</source>
-          <target>[NAB: NOT TRANSLATED]</target>
+          <target state="translated">Es kann kein EK-Wareneinsatz ermittelt werden.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Scenario Mgt - Method CreatePurchaseStatisticEntries - NamedType PurchaseValueCostCannotBeDeterminedErr</note>
         </trans-unit>
@@ -178763,7 +178763,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 1424205974 - Method 3413672134 - NamedType 3135788541" size-unit="char" translate="yes" xml:space="preserve">
           <source>Lines are already existing.</source>
-          <target>[NAB: REVIEW]Sie können %1 nicht ändern, da bereits Zeilen existieren.</target>
+          <target>Sie können %1 nicht ändern, da bereits Zeilen existieren.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Transfer Header Funcs - Method GetCompletlyInventory_FN - NamedType LinesAreAlreadyExistingErr</note>
         </trans-unit>
@@ -179027,7 +179027,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 4201349898 - Method 3413122513 - NamedType 882536391" size-unit="char" translate="yes" xml:space="preserve">
           <source>Post transfer QM/2.Quality @1@@@@@@@@@@@@@</source>
-          <target>[NAB: REVIEW]Buche QS/2.Wahl um @1@@@@@@@@@@@@@@@@</target>
+          <target>Buche QS/2.Wahl um @1@@@@@@@@@@@@@@@@</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Warehouse Post Rcpt Ex - Method BETFNTransfer2Quality - NamedType PostTransferQmLbl</note>
         </trans-unit>
@@ -179201,7 +179201,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 2837298225 - Method 2572222797 - NamedType 1761541661" size-unit="char" translate="yes" xml:space="preserve">
           <source>No lines where found for %1.</source>
-          <target>[NAB: REVIEW]Keine Zeilen gefunden.</target>
+          <target>Keine Zeilen gefunden.</target>
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Warehouse Receipt Funcs - Method GetSourceDocument_FN - NamedType NoLinesFoundMsg</note>
         </trans-unit>
@@ -179261,7 +179261,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 2341951745 - Method 976176669 - NamedType 2443360728" size-unit="char" translate="yes" xml:space="preserve">
           <source>No defined for line %1 (item %2, variant %3).</source>
-          <target>[NAB: REVIEW]Für Zeilennr. %1 (Artikelnr. %2, Variante %3) wurde kein %4  angegeben.</target>
+          <target>Für Zeilennr. %1 (Artikelnr. %2, Variante %3) wurde kein %4  angegeben.</target>
           <note from="Developer" annotates="general" priority="2">%1 %2 %3</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Whse Good Data Mgt - Method CheckBinForItemJnlLine - NamedType NotDefinedForLineErr</note>
         </trans-unit>
@@ -179279,7 +179279,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 2341951745 - Method 3500221249 - NamedType 1957229487" size-unit="char" translate="yes" xml:space="preserve">
           <source>Bin-to is missing for line %1 (Item %2, variant %3, %4).</source>
-          <target>[NAB: REVIEW]Für Zeile %1 (Artikel %2, Variante %3) wurde kein Ziel-Lagerplatz angegeben!</target>
+          <target>Für Zeile %1 (Artikel %2, Variante %3) wurde kein Ziel-Lagerplatz angegeben!</target>
           <note from="Developer" annotates="general" priority="2">%1 %2 %3 %4</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Whse Good Data Mgt - Method CheckBinForWhseJnlLine - NamedType BinToIsMissingErr</note>
         </trans-unit>
@@ -212987,7 +212987,7 @@
         </trans-unit>
         <trans-unit id="Page 3118361992 - Control 3461615370 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
           <source> ,Document,Season,Date,Location,Division,Main Waregroup,Item Category,Item,Colour,Brand,InventoryPostingGroup</source>
-          <target>[NAB: REVIEW],Beleg,Saison,Datum,Lagerort,Abteilung,Hauptwarengruppe,Artikelkategorie,Artikel,Farbe,Marke,Lagerbuchungsgruppe</target>
+          <target>,Beleg,Saison,Datum,Lagerort,Abteilung,Hauptwarengruppe,Artikelkategorie,Artikel,Farbe,Marke,Lagerbuchungsgruppe</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Inventory Val. Buffer - Control Group1 - Property OptionCaption</note>
         </trans-unit>
@@ -213005,7 +213005,7 @@
         </trans-unit>
         <trans-unit id="Page 3118361992 - Control 1548525519 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
           <source> ,Document,Season,Date,Location,Division,Main Waregroup,Item Category,Item,Colour,Brand,InventoryPostingGroup</source>
-          <target>[NAB: REVIEW],Beleg,Saison,Datum,Lagerort,Abteilung,Hauptwarengruppe,Artikelkategorie,Artikel,Farbe,Marke,Lagerbuchungsgruppe</target>
+          <target>,Beleg,Saison,Datum,Lagerort,Abteilung,Hauptwarengruppe,Artikelkategorie,Artikel,Farbe,Marke,Lagerbuchungsgruppe</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Inventory Val. Buffer - Control Group2 - Property OptionCaption</note>
         </trans-unit>
@@ -213023,7 +213023,7 @@
         </trans-unit>
         <trans-unit id="Page 3118361992 - Control 2186222136 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
           <source> ,Document,Season,Date,Location,Division,Main Waregroup,Item Category,Item,Colour,Brand,InventoryPostingGroup</source>
-          <target>[NAB: REVIEW],Beleg,Saison,Datum,Lagerort,Abteilung,Hauptwarengruppe,Artikelkategorie,Artikel,Farbe,Marke,Lagerbuchungsgruppe</target>
+          <target>,Beleg,Saison,Datum,Lagerort,Abteilung,Hauptwarengruppe,Artikelkategorie,Artikel,Farbe,Marke,Lagerbuchungsgruppe</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Inventory Val. Buffer - Control Group3 - Property OptionCaption</note>
         </trans-unit>
@@ -213041,7 +213041,7 @@
         </trans-unit>
         <trans-unit id="Page 3118361992 - Control 1079737925 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
           <source> ,Document,Season,Date,Location,Division,Main Waregroup,Item Category,Item,Colour,Brand,InventoryPostingGroup</source>
-          <target>[NAB: REVIEW],Beleg,Saison,Datum,Lagerort,Abteilung,Hauptwarengruppe,Artikelkategorie,Artikel,Farbe,Marke,Lagerbuchungsgruppe</target>
+          <target>,Beleg,Saison,Datum,Lagerort,Abteilung,Hauptwarengruppe,Artikelkategorie,Artikel,Farbe,Marke,Lagerbuchungsgruppe</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Inventory Val. Buffer - Control Group4 - Property OptionCaption</note>
         </trans-unit>
@@ -213059,7 +213059,7 @@
         </trans-unit>
         <trans-unit id="Page 3118361992 - Control 1717434542 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
           <source> ,Document,Season,Date,Location,Division,Main Waregroup,Item Category,Item,Colour,Brand,InventoryPostingGroup</source>
-          <target>[NAB: REVIEW],Beleg,Saison,Datum,Lagerort,Abteilung,Hauptwarengruppe,Artikelkategorie,Artikel,Farbe,Marke,Lagerbuchungsgruppe</target>
+          <target>,Beleg,Saison,Datum,Lagerort,Abteilung,Hauptwarengruppe,Artikelkategorie,Artikel,Farbe,Marke,Lagerbuchungsgruppe</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Inventory Val. Buffer - Control Group5 - Property OptionCaption</note>
         </trans-unit>
@@ -213077,7 +213077,7 @@
         </trans-unit>
         <trans-unit id="Page 3118361992 - Control 4099311987 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
           <source> ,Document,Season,Date,Location,Division,Main Waregroup,Item Category,Item,Colour,Brand,InventoryPostingGroup</source>
-          <target>[NAB: REVIEW],Beleg,Saison,Datum,Lagerort,Abteilung,Hauptwarengruppe,Artikelkategorie,Artikel,Farbe,Marke,Lagerbuchungsgruppe</target>
+          <target>,Beleg,Saison,Datum,Lagerort,Abteilung,Hauptwarengruppe,Artikelkategorie,Artikel,Farbe,Marke,Lagerbuchungsgruppe</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Inventory Val. Buffer - Control Group6 - Property OptionCaption</note>
         </trans-unit>
@@ -222869,7 +222869,7 @@
         </trans-unit>
         <trans-unit id="Page 629333771 - NamedType 182367939" size-unit="char" translate="yes" xml:space="preserve">
           <source/>
-          <target>[NAB: REVIEW]</target>
+          <target/>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Picking Stats Info - NamedType EmptyLineLbl</note>
         </trans-unit>
@@ -236321,7 +236321,7 @@
         </trans-unit>
         <trans-unit id="Page 2568572332 - Control 2549585626 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
           <source>,Document,Division,Main Waregroup,Item Category,Item</source>
-          <target>[NAB: REVIEW] ,Abteilung,Hauptwarengruppe,Artikelkategorie,Artikel</target>
+          <target> ,Abteilung,Hauptwarengruppe,Artikelkategorie,Artikel</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Physical Inventory Devs - Control Level Filter - Property OptionCaption</note>
         </trans-unit>
@@ -236387,7 +236387,7 @@
         </trans-unit>
         <trans-unit id="Page 2568572332 - Control 3723992994 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
           <source>,Document,Division,Main Waregroup,Item Category,Item</source>
-          <target>[NAB: REVIEW] ,Abteilung,Hauptwarengruppe,Artikelkategorie,Artikel</target>
+          <target> ,Abteilung,Hauptwarengruppe,Artikelkategorie,Artikel</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Physical Inventory Devs - Control Starting Level - Property OptionCaption</note>
         </trans-unit>
@@ -236705,7 +236705,7 @@
         </trans-unit>
         <trans-unit id="Page 2530805830 - Action 316047302 - Method 1377591017 - NamedType 3808176205" size-unit="char" translate="yes" xml:space="preserve">
           <source>Do you really want to set up inventory for branch %1 on %2?</source>
-          <target>[NAB: REVIEW]Wollen Sie die Inventuren für bestätigte Stichtage wirklich errichten?</target>
+          <target>Wollen Sie die Inventuren für bestätigte Stichtage wirklich errichten?</target>
           <note from="Developer" annotates="general" priority="2">%1 %2</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Physical Inventory Mgt - Action Create Phys. Inventory - Method OnAction - NamedType SetupInvtForBranchQst</note>
         </trans-unit>
@@ -236879,13 +236879,13 @@
         </trans-unit>
         <trans-unit id="Page 593874976 - Control 4003178191 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the remaining quantity of this item and variant for the current location that is still available for allocation. Calculated as the location inventory (respecting any Allocation Zone Group) minus outstanding warehouse shipment quantities and quantities already allocated on open picking proposal lines.</source>
-          <target>[NAB: REVIEW]Gibt die allokateable Menge an.</target>
+          <target>Gibt die allokateable Menge an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Pickg Prpsl Line FactB - Control Allocateable Qty. - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 593874976 - Control 4003178191 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Allocatable Quantity</source>
-          <target>[NAB: REVIEW]Zuteilbare Menge</target>
+          <target>Zuteilbare Menge</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Pickg Prpsl Line FactB - Control Allocateable Qty. - Property Caption</note>
         </trans-unit>
@@ -253157,7 +253157,7 @@
         </trans-unit>
         <trans-unit id="Page 1499222476 - Control 702683100 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
           <source> ,Pull Back Document,Restacking Document,Price Labeling</source>
-          <target>[NAB: REVIEW],Rückzugsbeleg,Umschichtungsbeleg,Preisauszeichnung</target>
+          <target>,Rückzugsbeleg,Umschichtungsbeleg,Preisauszeichnung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scan Pull B. and Rest. - Control SourceDocumentType_G2 - Property OptionCaption</note>
         </trans-unit>
@@ -265943,7 +265943,7 @@
         </trans-unit>
         <trans-unit id="Report 1306924783 - ReportDataItem 2141173531 - Method 3245603402 - NamedType 1683040096" size-unit="char" translate="yes" xml:space="preserve">
           <source>Load List %1</source>
-          <target>[NAB: REVIEW]Ladeliste</target>
+          <target>Ladeliste</target>
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Freight Document List - ReportDataItem Freight DocumentHeader Archive - Method OnAfterGetRecord - NamedType LoadListTxt</note>
         </trans-unit>
@@ -266621,7 +266621,7 @@
         </trans-unit>
         <trans-unit id="Report 3335591929 - ReportDataItem 4089294192 - Method 3715240 - NamedType 2510478002" size-unit="char" translate="yes" xml:space="preserve">
           <source>%1 Proposal Lines will be created\@2@@@@@@@@@@@@@</source>
-          <target>[NAB: REVIEW]Angebotszeilen werden erstellt\@2@@@@@@@@@@@@@</target>
+          <target>Angebotszeilen werden erstellt\@2@@@@@@@@@@@@@</target>
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Item Proposal PRICAT - ReportDataItem Item Ledger Entry - Method OnPostDataItem - NamedType CreatingLinesLbl</note>
         </trans-unit>
@@ -269999,7 +269999,7 @@
         </trans-unit>
         <trans-unit id="Report 2276051939 - ReportDataItem 279072105 - Method 72583909 - NamedType 1228134927" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item Category #1########   Season #2########################</source>
-          <target>[NAB: REVIEW]Artikelkategorie #1#########  Saison/Altersgruppe #2########################</target>
+          <target>Artikelkategorie #1#########  Saison/Altersgruppe #2########################</target>
           <note from="Developer" annotates="general" priority="2">%1 %2</note>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Prepare Stock Depr - ReportDataItem Stocktaking Depreciation - Method OnPreDataItem - NamedType ItemCategoryTxt</note>
         </trans-unit>
@@ -300977,7 +300977,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 81137556 - Field 741103150 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 146271610">
           <source> ,Preorder,Immediatly Order,Sample,Special</source>
-          <target>[NAB: REVIEW],Vororder,Nachorder,Muster,Posten</target>
+          <target>,Vororder,Nachorder,Muster,Posten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Hdr Arch Ext - Field BET FN Order Type Fix - Property OptionCaption</note>
         </trans-unit>
@@ -306095,7 +306095,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 384718590 - Field 741103150 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2925931323">
           <source>,Preorder,Immediatly Order,Sample,Special</source>
-          <target>[NAB: REVIEW] ,Vororder,Nachorder,Muster,Posten</target>
+          <target> ,Vororder,Nachorder,Muster,Posten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Return Receipt Hdr Ext - Field BET FN Order Type Fix - Property OptionCaption</note>
         </trans-unit>
@@ -306893,7 +306893,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 2999415562 - Field 741103150 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1721347679">
           <source>,Preorder,Immediatly Order,Sample,Special</source>
-          <target>[NAB: REVIEW] ,Vororder,Nachorder,Muster,Posten</target>
+          <target> ,Vororder,Nachorder,Muster,Posten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Return Shipment Hdr Ext - Field BET FN Order Type Fix - Property OptionCaption</note>
         </trans-unit>
