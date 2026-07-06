@@ -256,6 +256,8 @@ codeunit 5407796 "BET FN C90PurchPostEH"
         ItemLedgerDocumentType: Enum "Item Ledger Document Type";
     begin
         // [consignment] fill item ledger entry on EDI Export Entry
+        if PurchRcptLine."BET FN Retail Consignment Type" = PurchRcptLine."BET FN Retail Consignment Type"::" " then
+            exit;
         if PurchaseLine.IsInventoriableItem() then
             if PurchaseLine."Quantity (Base)" <> 0 then
                 BETFNConsignmentMgt.PurchDiffOrderEntryNoOnBETFNEDIExportEntry(ItemLedgerEntry, ItemLedgerDocumentType::"Purchase Receipt", PurchRcptLine."Document No.", PurchRcptLine."Line No.", PurchRcptLine.Quantity);
