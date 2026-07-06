@@ -9,7 +9,7 @@ using Microsoft.Inventory.Transfer;
 using Microsoft.Purchases.Document;
 using Microsoft.Sales.Document;
 
-codeunit 90500 "Item Correction ITest"
+codeunit 91003 "Item Correction ITest"
 {
     Access = Internal;
     Subtype = Test;

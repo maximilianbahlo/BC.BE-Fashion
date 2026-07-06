@@ -9,7 +9,7 @@ using Microsoft.Purchases.Document;
 using Microsoft.Sales.Customer;
 using Microsoft.Sales.Document;
 
-codeunit 90503 "Item Correction Scenario"
+codeunit 91002 "Item Correction Scenario"
 {
     Access = Internal;
 

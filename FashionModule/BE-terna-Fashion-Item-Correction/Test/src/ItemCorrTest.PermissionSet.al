@@ -1,6 +1,6 @@
 namespace BeTerna.Fashion.Inventory.ItemCorrection.Test;
 
-permissionset 90502 "Item Corr. Test"
+permissionset 91005 "Item Corr. Test"
 {
     Assignable = true;
     Access = Public;

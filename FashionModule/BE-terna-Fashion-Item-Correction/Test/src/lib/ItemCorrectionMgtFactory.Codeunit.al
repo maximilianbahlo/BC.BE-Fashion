@@ -4,7 +4,7 @@ using BeTerna.Fashion.Inventory.ItemCorrection;
 using Microsoft.Foundation.NoSeries;
 using Microsoft.Inventory.Item;
 
-codeunit 90504 "Item Correction Mgt Factory"
+codeunit 91001 "Item Correction Mgt Factory"
 {
     Access = Internal;
 

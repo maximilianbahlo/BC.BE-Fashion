@@ -3,7 +3,7 @@ namespace BeTerna.Fashion.Inventory.ItemCorrection.Test;
 using BeTerna.Fashion.Inventory.ItemCorrection;
 using Microsoft.Inventory.Item;
 
-codeunit 90501 "Item Correction Mgt UTest"
+codeunit 91004 "Item Correction Mgt UTest"
 {
     Access = Internal;
     Subtype = Test;
