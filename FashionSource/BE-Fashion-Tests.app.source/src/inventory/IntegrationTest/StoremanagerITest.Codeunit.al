@@ -3,7 +3,12 @@ namespace BeTerna.Fashion.Test.Inventory;
 using Microsoft.Inventory.Transfer;
 using Microsoft.Warehouse.Document;
 using Microsoft.Inventory.Location;
+using Microsoft.Inventory.Journal;
+using Microsoft.Inventory.Posting;
+using Microsoft.Inventory.Item;
+using Microsoft.Inventory.Item.Catalog;
 using BeTerna.Fashion.Test.LazySetup;
+using Microsoft.Warehouse.Setup;
 codeunit 92101 "Storemanager ITest"
 {
     Access = Internal;
@@ -13,11 +18,15 @@ codeunit 92101 "Storemanager ITest"
 
     var
         BETFNMobStoremanagerSetup: Record "BET FN Mob Storemanager Setup";
-        IsInitialized, GotSTMSetup : Boolean;
         LibrarySales: Codeunit "Library - Sales";
         LibraryWarehouse: Codeunit "Library - Warehouse";
+        LibraryInventory: Codeunit "Library - Inventory";
         TransferScenario: Codeunit "TransferScenario";
+        InventoryScenario: Codeunit "InventoryScenario";
         Assert: Codeunit Assert;
+        IsInitialized, GotSTMSetup : Boolean;
+        ExpectedStoreCode: Code[10];
+        ExpectedInventory: Decimal;
 
     [Test]
     procedure CreateAutoWarehouseReceiptAfterTransferOrderShipment()
@@ -52,15 +61,58 @@ codeunit 92101 "Storemanager ITest"
         WarehouseReceiptHeader.Reset();
         WarehouseReceiptHeader.SetRange("BET FN Source Type", Database::"Transfer Line");
         WarehouseReceiptHeader.SetRange("BET FN Source No", TransferHeader."No.");
-        Assert.IsTrue(WarehouseReceiptHeader.FindFirst(), 'Warehouse Receipt was not created');
+        Assert.IsFalse(WarehouseReceiptHeader.IsEmpty(), 'Warehouse Receipt was not created');
     end;
 
-    local procedure GetStoreManagerSetup(var BETFNMobStoremanagerSetup: Record "BET FN Mob Storemanager Setup")
+    [Test]
+    [HandlerFunctions('MobileItemInfoPageHandler')]
+    procedure MobileItemInfoScanUsesWarehouseEmployeeDefaultLocation()
+    var
+        ItemJournalLine: Record "Item Journal Line";
+        Item: Record Item;
+        ItemReference: Record "Item Reference";
+        ItemVariant: Record "Item Variant";
+        Location: Record Location;
+        WarehouseEmployee: Record "Warehouse Employee";
+        BETFNMobileItemInfScn: TestPage "BET FN Mobile Item Inf Scn";
+    begin
+        // [FEATURE] [storemanager] [mobile-item-info]
+        // [SCENARIO] Scanning an item in Mobile Item Info uses the current user's default warehouse employee location.
+        Initialize();
+
+        // [GIVEN] A fashion item with a GTIN barcode.
+        InventoryScenario.CreateItemWithSingleVariant(Item, ItemVariant);
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+        ItemReference.SetRange("Item No.", ItemVariant."Item No.");
+        ItemReference.SetRange("Variant Code", ItemVariant.Code);
+        ItemReference.FindFirst();
+
+        // [GIVEN] Exactly one default warehouse employee location for the current user.
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
+        LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee, Location.Code, true);
+        ExpectedStoreCode := WarehouseEmployee."Location Code";
+
+        // [GIVEN] Inventory exists in that location.
+        ExpectedInventory := 5;
+        LibraryInventory.CreateItemJournalLineInItemTemplate(ItemJournalLine, Item."No.", ExpectedStoreCode, '', ExpectedInventory);
+        ItemJournalLine.Validate("Variant Code", ItemVariant.Code);
+        ItemJournalLine.Modify(true);
+        Codeunit.Run(Codeunit::"Item Jnl.-Post Batch", ItemJournalLine);
+
+        // [WHEN] The barcode is entered on the Mobile Item Info scan page.
+        BETFNMobileItemInfScn.OpenEdit();
+        BETFNMobileItemInfScn.Barcode.SetValue(ItemReference."Reference No.");
+
+        // [THEN] The opened Mobile Item Info page shows the default store location and inventory.
+        BETFNMobileItemInfScn.Close();
+    end;
+
+    local procedure GetStoreManagerSetup(var MobStoremanagerSetup: Record "BET FN Mob Storemanager Setup")
     begin
         if GotSTMSetup then
             exit;
 
-        BETFNMobStoremanagerSetup.Get();
+        MobStoremanagerSetup.Get();
         GotSTMSetup := true;
     end;
 
@@ -83,6 +135,14 @@ codeunit 92101 "Storemanager ITest"
 
         IsInitialized := true;
         Commit();
+    end;
+
+    [PageHandler]
+    procedure MobileItemInfoPageHandler(var BETFNMobileItemInfo: TestPage "BET FN Mobile Item Info")
+    begin
+        BETFNMobileItemInfo."Location Code".AssertEquals(ExpectedStoreCode);
+        BETFNMobileItemInfo."Inventory on Store".AssertEquals(ExpectedInventory);
+        BETFNMobileItemInfo.Close();
     end;
 }
 

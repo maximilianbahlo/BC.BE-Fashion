@@ -32,8 +32,9 @@ page 5232692 "BET FN Mobile Item Inf Scn"
                 trigger OnValidate()
                 var
                     BETFNMobileItemInfoMgt: Codeunit "BET FN Mobile Item Info Mgt";
+                    BETFNMobileStoremanagerMgt: Codeunit "BET FN Mobile Storemanager Mgt";
                 begin
-                    this.LocationCode := '';
+                    this.LocationCode := BETFNMobileStoremanagerMgt.GetStore(false);
                     BETFNMobileItemInfoMgt.FindItemVariant(this.BETFNMobileItemInfScn, this.LocationCode);
                 end;
             }
