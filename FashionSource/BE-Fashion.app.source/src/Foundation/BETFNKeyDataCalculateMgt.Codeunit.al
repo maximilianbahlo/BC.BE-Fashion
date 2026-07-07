@@ -144,7 +144,7 @@ codeunit 5232655 "BET FN Key Data Calculate Mgt"
         UnitCost := CalculateAvarageUnitCost(ItemNo,
                                                VariantCode,
                                                Location,
-                                               true); //Last positiv Unit Cost
+                                               LastUnitCost); //Last positive unit cost or average depending on parameter LastUnitCost
 
 
         exit(true)
