@@ -1211,6 +1211,9 @@ codeunit 5407705 "BET FN Consignment Mgt"
                     LineNo_P := LineNo_P + 10000;
                     PurchaseLine_LT."Line No." := LineNo_P;
                     PurchaseLine_LT.Type := PurchaseLine_LT.Type::Item;
+
+                    this.OnCreatePurchInvLineBeforeInsertPurchaseLine(PurchaseLine_LT, PurchaseHeader_PT, Quantity_P, DirectUnitCost_P, LineNo_P, EDIExportEntry_PT, InsertFromRcptLine_P, InsertGLAccount_P);
+
                     PurchaseLine_LT.Insert();
 
                     PurchaseLine_LT.Validate("No.", EDIExportEntry_PT."Item No.");
@@ -1231,6 +1234,8 @@ codeunit 5407705 "BET FN Consignment Mgt"
         PurchaseLine_LT."BET FN Source No" := EDIExportEntry_PT."OUT Document No.";
         PurchaseLine_LT."BET FN Source Line No" := 0;
         PurchaseLine_LT."BET FN Source Entry No" := EDIExportEntry_PT."Entry No.";
+
+        this.OnCreatePurchInvLineBeforeModifyPurchaseLine(PurchaseLine_LT, PurchaseHeader_PT, PurchRcptLine_PT, Quantity_P, DirectUnitCost_P, LineNo_P, EDIExportEntry_PT, InsertFromRcptLine_P, InsertGLAccount_P);
 
         PurchaseLine_LT.Modify();
     end;
@@ -1309,6 +1314,9 @@ codeunit 5407705 "BET FN Consignment Mgt"
                     LineNo_P := LineNo_P + 10000;
                     PurchaseLine_LT."Line No." := LineNo_P;
                     PurchaseLine_LT.Type := PurchaseLine_LT.Type::Item;
+
+                    this.OnCreatePurchCrMemoLineBeforeInsertPurchaseLine(PurchaseLine_LT, PurchaseHeader_PT, Quantity_P, DirectUnitCost_P, LineNo_P, EDIExportEntry_PT, InsertFromRcptLine_P, InsertGLAccount_P);
+
                     PurchaseLine_LT.Insert();
 
                     PurchaseLine_LT.Validate("No.", EDIExportEntry_PT."Item No.");
@@ -1329,6 +1337,8 @@ codeunit 5407705 "BET FN Consignment Mgt"
         PurchaseLine_LT."BET FN Source No" := EDIExportEntry_PT."OUT Document No.";
         PurchaseLine_LT."BET FN Source Line No" := 0;
         PurchaseLine_LT."BET FN Source Entry No" := EDIExportEntry_PT."Entry No.";
+
+        this.OnCreatePurchCrMemoLineBeforeModifyPurchaseLine(PurchaseLine_LT, PurchaseHeader_PT, ReturnShipmentLine_PT, Quantity_P, DirectUnitCost_P, LineNo_P, EDIExportEntry_PT, InsertFromRcptLine_P, InsertGLAccount_P);
 
         PurchaseLine_LT.Modify();
     end;
@@ -2326,6 +2336,26 @@ codeunit 5407705 "BET FN Consignment Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnCreateTempPurchLineFromTranferBeforeExitFunction(ItemJournalLine: Record "Item Journal Line"; var ExitFunction: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreatePurchInvLineBeforeInsertPurchaseLine(var PurchaseLine: Record "Purchase Line"; PurchaseHeader: Record "Purchase Header"; Quantity: Decimal; DirectUnitCost: Decimal; var LineNo: Integer; var EDIExportEntry: Record "BET FN EDI Export Entry"; InsertFromRcptLine: Boolean; InsertGLAccount: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreatePurchInvLineBeforeModifyPurchaseLine(var PurchaseLine: Record "Purchase Line"; PurchaseHeader: Record "Purchase Header"; PurchRcptLine: Record "Purch. Rcpt. Line"; Quantity: Decimal; DirectUnitCost: Decimal; var LineNo: Integer; var EDIExportEntry: Record "BET FN EDI Export Entry"; InsertFromRcptLine: Boolean; InsertGLAccount: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreatePurchCrMemoLineBeforeInsertPurchaseLine(var PurchaseLine: Record "Purchase Line"; PurchaseHeader: Record "Purchase Header"; Quantity: Decimal; DirectUnitCost: Decimal; var LineNo: Integer; var EDIExportEntry: Record "BET FN EDI Export Entry"; InsertFromRcptLine: Boolean; InsertGLAccount: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreatePurchCrMemoLineBeforeModifyPurchaseLine(var PurchaseLine: Record "Purchase Line"; PurchaseHeader: Record "Purchase Header"; ReturnShipmentLine: Record "Return Shipment Line"; Quantity: Decimal; DirectUnitCost: Decimal; var LineNo: Integer; var EDIExportEntry: Record "BET FN EDI Export Entry"; InsertFromRcptLine: Boolean; InsertGLAccount: Boolean)
     begin
     end;
 }
