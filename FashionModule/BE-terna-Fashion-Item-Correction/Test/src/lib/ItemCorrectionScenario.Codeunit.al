@@ -1,6 +1,7 @@
 namespace BeTerna.Fashion.Inventory.ItemCorrection.Test;
 
 using BeTerna.Fashion.Inventory.ItemCorrection;
+using BeTerna.Core.FeatureKey;
 using Microsoft.Inventory.Item;
 using Microsoft.Inventory.Location;
 using Microsoft.Inventory.Transfer;
@@ -16,6 +17,7 @@ codeunit 91002 "Item Correction Scenario"
     var
         Assert: Codeunit Assert;
         ItemCorrectionFacade: Codeunit "Item Correction Facade";
+        FeatureKeyFacade: Codeunit "Feature Key Facade";
         LibraryInventory: Codeunit "Library - Inventory";
         LibraryPurchase: Codeunit "Library - Purchase";
         LibrarySales: Codeunit "Library - Sales";
@@ -25,6 +27,8 @@ codeunit 91002 "Item Correction Scenario"
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
+        FeatureKeyFacade.EnableFeatureSilently(Enum::"Feature Key"::"BET FN Item Correction", false);
+
         if BETFNFashionSetup.Get() then
             if BETFNFashionSetup."Use Item Correction" then
                 exit;
