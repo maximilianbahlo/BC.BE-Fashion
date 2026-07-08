@@ -47,6 +47,7 @@ codeunit 92079 FixCronusHelper
         CreateGLAccount('1101');
         CreateGLAccount('1102');
         CreateGLAccount('1085');
+        CreateGLAccount('5021');
         CreateGLAccount('5032');
         CreateGLAccount('5033');
         CreateGLAccount('5034');

@@ -808,14 +808,16 @@ codeunit 92019 "Shadow Stock Customer ITest"
 
     local procedure CreateShadowLocation(var ShadowLocation: Record Location)
     var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         InventoryPostingSetup: Record "Inventory Posting Setup";
-        ShadowPostingGroupLbl: Label 'FERTIG', Locked = true;
     begin
         InventoryScenario.CreateLocation(ShadowLocation, LibraryUtility.GenerateRandomCode(ShadowLocation.FieldNo(Code), Database::Location), 'Shadow Location', false, false, false, false, false);
         ShadowLocation."BET FN Shadow Location" := true;
         ShadowLocation.Modify();
-        // Shadow stock posting creates positive adjustments to the shadow location, which requires inventory posting setup.
-        InventoryScenario.CreateInvtPostingSetup(InventoryPostingSetup, ShadowLocation.Code, ShadowPostingGroupLbl, '1101', '1102', '1085', '5032', '5033', '5034', '5035', '5036');
+        // Shadow stock posting creates adjustments to the shadow location, which requires inventory posting setup.
+
+        BETFNFashionSetup.Get();
+        InventoryScenario.CreateInvtPostingSetup(InventoryPostingSetup, ShadowLocation.Code, BETFNFashionSetup."Pos.Adj.Shadow Inv.PostingGrp", '1101', '1102', '1085', '5032', '5033', '5034', '5035', '5036');
     end;
 
     local procedure CreateCustomerWithShadowLocation(var Customer: Record Customer; ShadowLocation: Record Location)
@@ -1066,18 +1068,33 @@ codeunit 92019 "Shadow Stock Customer ITest"
     local procedure SetShadowPostingGroups()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
-        CodeLbl: Label 'FERTIG', Locked = true;
+        InventoryPostingGroup: Record "Inventory Posting Group";
+        GenBusPostingGroup: Record "Gen. Business Posting Group";
+        GenPostingSetup: Record "General Posting Setup";
+        LibraryInventory: Codeunit "Library - Inventory";
+        LibraryERM: Codeunit "Library - ERM";
     begin
         // Shadow stock posting requires an inventory posting group and gen. bus. posting group for adjustments to the shadow location.
+        LibraryInventory.CreateInventoryPostingGroup(InventoryPostingGroup);
+        LibraryERM.CreateGenBusPostingGroup(GenBusPostingGroup);
+
         BETFNFashionSetup.Get();
-        if BETFNFashionSetup."Pos.Adj.Shadow Inv.PostingGrp" = '' then
-            BETFNFashionSetup."Pos.Adj.Shadow Inv.PostingGrp" := CodeLbl;
-        if BETFNFashionSetup."Neg.Adj.Shadow Inv.PostingGrp" = '' then
-            BETFNFashionSetup."Neg.Adj.Shadow Inv.PostingGrp" := CodeLbl;
-        if BETFNFashionSetup."Pos.Adj.Shadow Posting Group" = '' then
-            BETFNFashionSetup."Pos.Adj.Shadow Posting Group" := CodeLbl;
-        if BETFNFashionSetup."Neg.Adj.Shadow Posting Group" = '' then
-            BETFNFashionSetup."Neg.Adj.Shadow Posting Group" := CodeLbl;
+        BETFNFashionSetup."Pos.Adj.Shadow Inv.PostingGrp" := InventoryPostingGroup.Code;
+        BETFNFashionSetup."Neg.Adj.Shadow Inv.PostingGrp" := InventoryPostingGroup.Code;
+        BETFNFashionSetup."Transfer Shadow Inv.PostingGrp" := InventoryPostingGroup.Code;
+        BETFNFashionSetup."Pos.Adj.Shadow Posting Group" := GenBusPostingGroup.Code;
+        BETFNFashionSetup."Neg.Adj.Shadow Posting Group" := GenBusPostingGroup.Code;
+        BETFNFashionSetup."Transfer Shadow Posting Group" := GenBusPostingGroup.Code;
         BETFNFashionSetup.Modify();
+
+        if not GenPostingSetup.Get(GenBusPostingGroup.Code, 'HANDEL') then begin
+            GenPostingSetup.Init();
+            GenPostingSetup.Validate("Gen. Bus. Posting Group", GenBusPostingGroup.Code);
+            GenPostingSetup.Validate("Gen. Prod. Posting Group", 'HANDEL');
+            GenPostingSetup.Validate("Inventory Adjmt. Account", '5021');
+            GenPostingSetup.Validate("COGS Account", '5021');
+            GenPostingSetup.Validate("Direct Cost Applied Account", '1102');
+            GenPostingSetup.Insert();
+        end
     end;
 }
