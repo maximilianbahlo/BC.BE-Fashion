@@ -260,6 +260,7 @@ codeunit 5138653 "BET FN Customer Block Rsn Mgt"
 
     local procedure ChangeCustomerBlockOnSalesHeader(var SalesHeader_PT: Record "Sales Header")
     begin
+        SalesHeader_PT.TestStatusOpen();
         SalesHeader_PT.Validate("BET FN Customer Block Rsn Code", GetCustomerBlockReason());
         SalesHeader_PT.Modify();
     end;
