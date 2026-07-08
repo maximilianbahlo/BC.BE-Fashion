@@ -42,7 +42,7 @@ codeunit 92019 "Shadow Stock Customer ITest"
         LibraryPriceCalculation: Codeunit "Library - Price Calculation";
         isInitialized: Boolean;
         DefaultSimpleLocationCode: Code[10];
-        // (removed unused FieldErr label)
+    // (removed unused FieldErr label)
 
     trigger OnRun()
     begin
@@ -809,12 +809,13 @@ codeunit 92019 "Shadow Stock Customer ITest"
     local procedure CreateShadowLocation(var ShadowLocation: Record Location)
     var
         InventoryPostingSetup: Record "Inventory Posting Setup";
+        ShadowPostingGroupLbl: Label 'FERTIG', Locked = true;
     begin
         InventoryScenario.CreateLocation(ShadowLocation, LibraryUtility.GenerateRandomCode(ShadowLocation.FieldNo(Code), Database::Location), 'Shadow Location', false, false, false, false, false);
         ShadowLocation."BET FN Shadow Location" := true;
         ShadowLocation.Modify();
         // Shadow stock posting creates positive adjustments to the shadow location, which requires inventory posting setup.
-        InventoryScenario.CreateInvtPostingSetup(InventoryPostingSetup, ShadowLocation.Code, 'FERTIG', '1101', '1102', '1085', '5032', '5033', '5034', '5035', '5036');
+        InventoryScenario.CreateInvtPostingSetup(InventoryPostingSetup, ShadowLocation.Code, ShadowPostingGroupLbl, '1101', '1102', '1085', '5032', '5033', '5034', '5035', '5036');
     end;
 
     local procedure CreateCustomerWithShadowLocation(var Customer: Record Customer; ShadowLocation: Record Location)
@@ -1016,7 +1017,6 @@ codeunit 92019 "Shadow Stock Customer ITest"
 
     local procedure Initialize()
     var
-        BETFNFashionSetup: Record "BET FN Fashion Setup";
         BETFNLazySetup: Codeunit "LazySetupFixture";
         BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
         LibraryApplicationArea: Codeunit "Library - Application Area";
@@ -1041,12 +1041,7 @@ codeunit 92019 "Shadow Stock Customer ITest"
         BETFNHelpersSetup.EnableNonGrossSalesPricenecess();
         BETFNHelpersSetup.DeleteItemJournalLines();
 
-        // Shadow stock posting requires an inventory posting group for positive adjustments to the shadow location.
-        BETFNFashionSetup.Get();
-        if BETFNFashionSetup."Pos.Adj.Shadow Inv.PostingGrp" = '' then begin
-            BETFNFashionSetup."Pos.Adj.Shadow Inv.PostingGrp" := 'FERTIG';
-            BETFNFashionSetup.Modify();
-        end;
+        SetShadowPostingGroups();
 
         LibraryApplicationArea.EnableFoundationSetup();
         LibraryERMCountryData.CreateVATData();
@@ -1068,4 +1063,21 @@ codeunit 92019 "Shadow Stock Customer ITest"
         SalesHeader.DontNotifyCurrentUserAgain(SalesHeader.GetModifyCustomerAddressNotificationId());
     end;
 
+    local procedure SetShadowPostingGroups()
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        CodeLbl: Label 'FERTIG', Locked = true;
+    begin
+        // Shadow stock posting requires an inventory posting group and gen. bus. posting group for adjustments to the shadow location.
+        BETFNFashionSetup.Get();
+        if BETFNFashionSetup."Pos.Adj.Shadow Inv.PostingGrp" = '' then
+            BETFNFashionSetup."Pos.Adj.Shadow Inv.PostingGrp" := CodeLbl;
+        if BETFNFashionSetup."Neg.Adj.Shadow Inv.PostingGrp" = '' then
+            BETFNFashionSetup."Neg.Adj.Shadow Inv.PostingGrp" := CodeLbl;
+        if BETFNFashionSetup."Pos.Adj.Shadow Posting Group" = '' then
+            BETFNFashionSetup."Pos.Adj.Shadow Posting Group" := CodeLbl;
+        if BETFNFashionSetup."Neg.Adj.Shadow Posting Group" = '' then
+            BETFNFashionSetup."Neg.Adj.Shadow Posting Group" := CodeLbl;
+        BETFNFashionSetup.Modify();
+    end;
 }

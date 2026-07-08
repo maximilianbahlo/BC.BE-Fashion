@@ -1,6 +1,7 @@
 namespace BeTerna.Fashion.Test.LazySetup;
 
 using Microsoft.Finance.GeneralLedger.Account;
+using Microsoft.Finance.GeneralLedger.Setup;
 using Microsoft.Inventory.Item;
 
 codeunit 92079 FixCronusHelper
@@ -9,20 +10,34 @@ codeunit 92079 FixCronusHelper
 
 
     trigger OnRun()
+    var
+        FertigPostingGroupLbl: Label 'FERTIG', Locked = true;
     begin
         // CreateMissingGenPostingSetup();
-        CreateInventoryPostingGroupFertig();
+        CreateInventoryPostingGroup(FertigPostingGroupLbl);
+        CreateGenBusPostingGroup(FertigPostingGroupLbl);
         CreateInventoryPostingGLAccounts();
     end;
 
-    local procedure CreateInventoryPostingGroupFertig()
+    local procedure CreateInventoryPostingGroup(InvPostGroupCode: Code[20])
     var
         InventoryPostingGroup: Record "Inventory Posting Group";
     begin
-        if not InventoryPostingGroup.Get('FERTIG') then begin
+        if not InventoryPostingGroup.Get(InvPostGroupCode) then begin
             InventoryPostingGroup.Init();
-            InventoryPostingGroup.Validate(Code, 'FERTIG');
+            InventoryPostingGroup.Validate(Code, InvPostGroupCode);
             InventoryPostingGroup.Insert(true);
+        end;
+    end;
+
+    local procedure CreateGenBusPostingGroup(GenBusPostGroupCode: Code[20])
+    var
+        GenBusPostingGroup: Record "Gen. Business Posting Group";
+    begin
+        if not GenBusPostingGroup.Get(GenBusPostGroupCode) then begin
+            GenBusPostingGroup.Init();
+            GenBusPostingGroup.Validate(Code, GenBusPostGroupCode);
+            GenBusPostingGroup.Insert(true);
         end;
     end;
 
