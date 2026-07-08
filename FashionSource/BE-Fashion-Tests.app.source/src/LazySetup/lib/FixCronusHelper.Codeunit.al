@@ -1,7 +1,7 @@
 namespace BeTerna.Fashion.Test.LazySetup;
 
 using Microsoft.Finance.GeneralLedger.Account;
-using Microsoft.Inventory.Posting;
+using Microsoft.Inventory.Item;
 
 codeunit 92079 FixCronusHelper
 {
