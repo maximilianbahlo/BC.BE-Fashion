@@ -16,11 +16,12 @@ table 5079374 "BET FN NOS Proposal Header"
 
     fields
     {
+#pragma warning disable AC0002
         field(1; "No."; Code[20])
+#pragma warning restore AC0002
         {
             Caption = 'No.';
             ToolTip = 'Specifies the No.';
-            NotBlank = true;
             trigger OnValidate()
             begin
                 if "No." <> xRec."No." then begin

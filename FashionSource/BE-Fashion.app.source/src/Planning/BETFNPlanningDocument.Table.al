@@ -23,11 +23,12 @@ table 5138642 "BET FN Planning Document"
 
     fields
     {
+#pragma warning disable AC0002
         field(1; "No."; Code[20])
+#pragma warning restore AC0002
         {
             Caption = 'No.';
             ToolTip = 'Specifies the No.';
-            NotBlank = true;
             trigger OnValidate()
             var
                 PlanSetup_LT: Record "BET FN Planning Setup";
