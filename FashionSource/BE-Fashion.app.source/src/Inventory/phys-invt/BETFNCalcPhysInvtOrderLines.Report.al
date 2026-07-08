@@ -154,6 +154,12 @@ report 5079218 "BET FN CalcPhysInvtOrderLines"
         {
         }
 
+        trigger OnInit()
+        begin
+            if Item.GetFilter(Blocked) = '' then
+                Item.SetRange(Blocked, false); // default; can be changed on the request page if needed
+        end;
+
         trigger OnOpenPage()
         begin
             OnAfterOpenPage(PhysInvtOrderHeader, Item);

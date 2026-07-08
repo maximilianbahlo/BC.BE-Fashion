@@ -1408,8 +1408,9 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
     procedure CalcPhysInvOrderByQuery(PhysInventoryOrderHeader_PT: Record "Phys. Invt. Order Header"; var Item_PT: Record Item)
     var
         PhysInventoryOrderLine_LT: Record "Phys. Invt. Order Line";
+        ItemForList: Record Item;
         PhysInventoryItemLocation_LQ: Query "BET FN Phys Invt Item Location";
-        First_L: Boolean;
+        TempItemList: List of [Code[20]];
         Dia_L: Dialog;
         NextLineNo_L: Integer;
         CalculateDeviancesLbl: Label 'Calculate Deviances #1#', Comment = '%1';
@@ -1423,15 +1424,23 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         if IsHandled then
             exit;
 
-        Clear(PhysInventoryItemLocation_LQ);
+        ItemForList.CopyFilters(Item_PT);
+        ItemForList.SetLoadFields("No.");
+        if ItemForList.FindSet() then
+            repeat
+                TempItemList.Add(ItemForList."No.");
+            until ItemForList.Next() = 0;
 
+        if TempItemList.Count() = 0 then
+            exit;
+
+        Clear(PhysInventoryItemLocation_LQ);
         PhysInventoryItemLocation_LQ.SetFilter(ItemNo_Filter, Item_PT.GetFilter("No."));
         PhysInventoryItemLocation_LQ.SetFilter(ItemNo2_Filter, Item_PT.GetFilter("No. 2"));
-        //PhysInventoryItemLocation_LQ.SetFilter(DTBItemGroup_Filter,Item_PT.GetFilter("Additional Item Level 3"));
-        //PhysInventoryItemLocation_LQ.SetFilter(ItemCategoryCode_Filter,Item_PT.GetFilter("Item Category Code"));
+        PhysInventoryItemLocation_LQ.SetFilter(ItemCategoryCode_Filter, Item_PT.GetFilter("Item Category Code"));
+        PhysInventoryItemLocation_LQ.SetFilter(Blocked_Filter, Item_PT.GetFilter(Blocked));
         PhysInventoryItemLocation_LQ.SetRange(LocationCode_Filter, PhysInventoryOrderHeader_PT."Location Code");
         PhysInventoryItemLocation_LQ.SetRange(PostingDate_Filter, 0D, PhysInventoryOrderHeader_PT."Posting Date");
-
         PhysInventoryItemLocation_LQ.Open();
 
         PhysInventoryOrderLine_LT.Reset();
@@ -1447,39 +1456,24 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         end;
 
         while PhysInventoryItemLocation_LQ.Read() do begin
-            if not First_L then
-                First_L := true;
-
-            if (PhysInventoryItemLocation_LQ.ItemLedgerEntryQuantity <> 0)
-                and (PhysInventoryOrderHeader_PT.GetSamePhysInvtOrderLine(
-                    PhysInventoryItemLocation_LQ.ItemNo,
-                    PhysInventoryItemLocation_LQ.VariantCode,
-                    PhysInventoryItemLocation_LQ.LocationCode,
-                    '', //without bin code
-                    ErrorText_L,
-                    PhysInventoryOrderLine_LT) = 0)
-            then
-                CreateNewPhysInvtOrderLine(PhysInventoryOrderHeader_PT, PhysInventoryItemLocation_LQ, NextLineNo_L);
+            if TempItemList.Contains(PhysInventoryItemLocation_LQ.ItemNo) then
+                if (PhysInventoryItemLocation_LQ.ItemLedgerEntryQuantity <> 0)
+                    and (PhysInventoryOrderHeader_PT.GetSamePhysInvtOrderLine(
+                        PhysInventoryItemLocation_LQ.ItemNo,
+                        PhysInventoryItemLocation_LQ.VariantCode,
+                        PhysInventoryItemLocation_LQ.LocationCode,
+                        '', //without bin code
+                        ErrorText_L,
+                        PhysInventoryOrderLine_LT) = 0)
+                then
+                    CreateNewPhysInvtOrderLine(PhysInventoryOrderHeader_PT, PhysInventoryItemLocation_LQ, NextLineNo_L);
 
             if GuiAllowed() then
                 Dia_L.Update(1, PhysInventoryItemLocation_LQ.ItemNo2 + '-' + PhysInventoryItemLocation_LQ.Colour + '-' + PhysInventoryItemLocation_LQ.Size);
-
         end;
 
         if GuiAllowed() then
             Dia_L.Close();
-
-        /*
-        if not First_L then begin
-          DateTime1_L := CurrentDateTime();
-          First_L := true;
-        end;
-        DateTime2_L := CurrentDateTime();
-        xTime := (DateTime2_L - DateTime1_L)/1000;
-        Message('%1',xTime);
-        Error('Test');
-        */
-
     end;
 
     procedure CreateNewPhysInvtOrderLine(PhysInventoryOrderHeader_PT: Record "Phys. Invt. Order Header"; var PhysInventoryItemLocation_PQ: Query "BET FN Phys Invt Item Location"; var NextLineNo_P: Integer)

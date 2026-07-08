@@ -49,6 +49,9 @@ query 5407545 "BET FN Phys Invt Item Location"
                 filter(ItemCategoryCode_Filter; "Item Category Code")
                 {
                 }
+                filter(Blocked_Filter; Blocked)
+                {
+                }
                 column(ItemNo2; "No. 2")
                 {
                 }
