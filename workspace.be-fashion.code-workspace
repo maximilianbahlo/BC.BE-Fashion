@@ -62,7 +62,8 @@
 			"REFACTOR",
 			"TODO"
 		],
-		"better-todo-tree.tree.scanMode": "workspace"
+		"better-todo-tree.tree.scanMode": "workspace",
+		"al.symbolsCountryRegion": "de"
 	},
 	"folders": [
 		{
@@ -108,7 +109,7 @@
 		{
 			"name": "BE-terna-Fashion-WAIRConnector-Test",
 			"path": "FashionModule/BE-terna-Fashion-WAIRConnector/Test"
-    	},
+		},
 		{
 			"name": "BE-Fashion-Item-Correction",
 			"path": "FashionModule/BE-terna-Fashion-Item-Correction/App"
