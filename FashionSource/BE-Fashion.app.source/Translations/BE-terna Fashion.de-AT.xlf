@@ -40727,7 +40727,7 @@
         </trans-unit>
         <trans-unit id="Table 2350315603 - Field 2105307182 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Inventory</source>
-          <target>Inventur</target>
+          <target state="translated">Lagerbestand</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EAN - Field Inventory - Property Caption</note>
         </trans-unit>
@@ -52433,7 +52433,7 @@
         </trans-unit>
         <trans-unit id="Table 3778302012 - Field 886517695 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the symbols used for invalid item variants in the matrix.</source>
-          <target>Gibt die Symbole für ungültige Artikelvarianten in der Matrixmatrix an.</target>
+          <target state="translated">Gibt die Symbole für ungültige Artikelvarianten in der Matrix an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Symb. Invalid Variants Matrix - Property ToolTip</note>
         </trans-unit>
@@ -83669,7 +83669,7 @@
         </trans-unit>
         <trans-unit id="Table 3118361992 - Field 2105307182 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Inventory</source>
-          <target>Bestand</target>
+          <target state="translated">Lagerbestand</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Inventory Val. Buffer - Field Inventory - Property Caption</note>
         </trans-unit>
@@ -83867,7 +83867,7 @@
         </trans-unit>
         <trans-unit id="Table 3033822869 - Field 2105307182 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Inventory</source>
-          <target>Bestand</target>
+          <target state="translated">Lagerbestand</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Inventory Val. Header - Field Inventory - Property Caption</note>
         </trans-unit>
@@ -84425,7 +84425,7 @@
         </trans-unit>
         <trans-unit id="Table 4231255790 - Field 2105307182 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Inventory</source>
-          <target>Bestand</target>
+          <target state="translated">Lagerbestand</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Inventory Val. Line - Field Inventory - Property Caption</note>
         </trans-unit>
@@ -145913,7 +145913,7 @@
         </trans-unit>
         <trans-unit id="Table 3378288984 - Field 2105307182 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Inventory</source>
-          <target>Bestand</target>
+          <target state="translated">Lagerbestand</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Restacking Col. To-Loc. - Field Inventory - Property Caption</note>
         </trans-unit>
@@ -147533,7 +147533,7 @@
         </trans-unit>
         <trans-unit id="Table 1432554698 - Field 2105307182 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Inventory</source>
-          <target>Bestand</target>
+          <target state="translated">Lagerbestand</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Restacking Outbound - Field Inventory - Property Caption</note>
         </trans-unit>
@@ -173903,7 +173903,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 4213764785 - NamedType 3691251604" size-unit="char" translate="yes" xml:space="preserve">
           <source>Inventory</source>
-          <target>Inventur</target>
+          <target state="translated">Lagerbestand</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Order Proposal Mgt - NamedType InventoryLbl</note>
         </trans-unit>
@@ -178851,6 +178851,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Undo PurchRcpt Ln Funcs - Method CheckPurchRcptLine_FN - NamedType AutoRepostingErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 1240427402 - Method 2027092952 - NamedType 1021095887" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 %2 is already in use for %3 %4.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2">%1, %2, %3, %4</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Unit Of Measure Funct - Method ValidateEDIUnitOfMeasureCode - NamedType IsAlreadyInUseErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 765400692 - Method 1577338351 - NamedType 3811684500" size-unit="char" translate="yes" xml:space="preserve">
           <source>Unexpected Option Value: %1</source>
           <target>Unerwarteter Optionswert: %1</target>
@@ -182573,7 +182579,7 @@
         </trans-unit>
         <trans-unit id="Page 2227637354 - Control 2105307182 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Inventory</source>
-          <target>Bestand</target>
+          <target state="translated">Inventur</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BE Warehouse Setup - Control Inventory - Property Caption</note>
         </trans-unit>
@@ -185117,7 +185123,7 @@
         </trans-unit>
         <trans-unit id="Page 3289859373 - Action 2105307182 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Inventory</source>
-          <target>Inventur</target>
+          <target state="translated">Lagerbestand</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Bundle Card - Action Inventory - Property Caption</note>
         </trans-unit>
@@ -186197,7 +186203,7 @@
         </trans-unit>
         <trans-unit id="Page 1823209591 - Action 2105307182 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Inventory</source>
-          <target>Inventur</target>
+          <target state="translated">Lagerbestand</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Bundle List - Action Inventory - Property Caption</note>
         </trans-unit>
@@ -188459,13 +188465,13 @@
         </trans-unit>
         <trans-unit id="Page 3960511379 - Action 340043161 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Opens a visual overview of the items associated with this collection.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Öffnet einen visuellen Überblick über die enthaltenen Artikel der Kollektion.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collection Card - Action Visual Overview - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3960511379 - Action 340043161 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Visual Overview</source>
-          <target state="needs-translation"/>
+          <target state="translated">Visuelle Übersicht</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collection Card - Action Visual Overview - Property Caption</note>
         </trans-unit>
@@ -205517,7 +205523,7 @@
         </trans-unit>
         <trans-unit id="Page 1353416622 - Control 2105307182 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Inventory</source>
-          <target>Inventur</target>
+          <target state="translated">Lagerbestand</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN ID Crd Stats - Control Inventory - Property Caption</note>
         </trans-unit>
@@ -205655,7 +205661,7 @@
         </trans-unit>
         <trans-unit id="Page 1353416622 - Control 1911278035 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Inventory</source>
-          <target>Inventur</target>
+          <target state="translated">Lagerbestand</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN ID Crd Stats - Control Sum Inventory - Property Caption</note>
         </trans-unit>
@@ -205703,7 +205709,7 @@
         </trans-unit>
         <trans-unit id="Page 1353416622 - Control 584421011 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Inventory</source>
-          <target>Inventur</target>
+          <target state="translated">Lagerbestand</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN ID Crd Stats - Control SerialInv - Property Caption</note>
         </trans-unit>
@@ -210389,7 +210395,7 @@
         </trans-unit>
         <trans-unit id="Page 2095332238 - Action 2105307182 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Inventory</source>
-          <target>Inventur</target>
+          <target state="translated">Lagerbestand</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Ingredient Card - Action Inventory - Property Caption</note>
         </trans-unit>
@@ -211289,7 +211295,7 @@
         </trans-unit>
         <trans-unit id="Page 3089639528 - Action 2105307182 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Inventory</source>
-          <target>Inventur</target>
+          <target state="translated">Lagerbestand</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Ingredient List - Action Inventory - Property Caption</note>
         </trans-unit>
@@ -212459,7 +212465,7 @@
         </trans-unit>
         <trans-unit id="Page 1752495813 - Control 2764901035 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Inventory</source>
-          <target>Inventur</target>
+          <target state="translated">Lagerbestand</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Inventory Matrix Rstkg - Control Show Inventory - Property Caption</note>
         </trans-unit>
@@ -223511,7 +223517,7 @@
         </trans-unit>
         <trans-unit id="Page 925430674 - Control 3525828751 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Inventory</source>
-          <target>Inventur</target>
+          <target state="translated">Lagerbestand</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE SKU Information - Control Item_GT.Inventory - Property Caption</note>
         </trans-unit>
@@ -225725,7 +225731,7 @@
         </trans-unit>
         <trans-unit id="Page 3566410175 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Inventory</source>
-          <target>Bestand</target>
+          <target state="translated">Lagerbestand</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Inv Matrix Subp - Property Caption</note>
         </trans-unit>
@@ -227987,7 +227993,7 @@
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 2105307182 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Inventory</source>
-          <target>Inventur</target>
+          <target state="translated">Lagerbestand</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Inventory - Property Caption</note>
         </trans-unit>
@@ -229799,7 +229805,7 @@
         </trans-unit>
         <trans-unit id="Page 1903335170 - Action 2105307182 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Inventory</source>
-          <target>Inventur</target>
+          <target state="translated">Lagerbestand</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model List - Action Inventory - Property Caption</note>
         </trans-unit>
@@ -266375,7 +266381,7 @@
         </trans-unit>
         <trans-unit id="Report 920737052 - NamedType 2822905682" size-unit="char" translate="yes" xml:space="preserve">
           <source>Inventory</source>
-          <target>Inventur</target>
+          <target state="translated">Inventur</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Item Information List - NamedType InventoryCaptionLbl</note>
         </trans-unit>
@@ -287987,7 +287993,7 @@
         </trans-unit>
         <trans-unit id="PageExtension 1736498840 - Control 2739019024 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1673401186">
           <source>Specifies if the matrix will be opened.</source>
-          <target>Gibt an, ob die Matrixmatrix geöffnet wird.</target>
+          <target state="translated">Gibt an, ob die Matrix geöffnet wird.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Order Ext - Control BET FN OpenMatrix - Property ToolTip</note>
         </trans-unit>
@@ -295031,7 +295037,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 247052900 - Field 1290664835 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 397414134">
           <source>Inventory</source>
-          <target>Inventur</target>
+          <target state="translated">Lagerbestand</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Variant Ext - Field BET FN Inventory - Property Caption</note>
         </trans-unit>
@@ -315242,12 +315248,6 @@
           <target>EDI Einheitencode</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Unit Of Measure Ext - Field BET FN EDI Unit Of Meas Code - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 1688552191 - Field 4121363573 - Method 2126772001 - NamedType 1021095887" size-unit="char" translate="yes" xml:space="preserve" al-object-target="TableExtension 1688552191">
-          <source>%1 %2 is already in use for %3 %4.</source>
-          <target>%1 %2 wird bereits für %3 %4 verwendet.</target>
-          <note from="Developer" annotates="general" priority="2">%1, %2, %3, %4</note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Unit Of Measure Ext - Field BET FN EDI Unit Of Meas Code - Method OnValidate - NamedType IsAlreadyInUseErr</note>
         </trans-unit>
         <trans-unit id="TableExtension 2027836923 - Field 4110281811 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 337631938">
           <source>Specifies if the posting of Logistic Corrections is allowed.</source>
