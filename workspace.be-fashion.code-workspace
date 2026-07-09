@@ -96,11 +96,11 @@
 		},
 		{
 			"name": "BE-terna-Fashion-Number-Series-Management",
-			"path": "FashionModule/BE-terna-Fashion-Number-Series-Management"
+			"path": "FashionModule/BE-terna-Fashion-Number-Series-Management/App"
 		},
 		{
 			"name": "BE-terna-Fashion-Number-Series-Management-Test",
-			"path": "FashionModule/BE-terna-Fashion-Number-Series-Management.Test"
+			"path": "FashionModule/BE-terna-Fashion-Number-Series-Management/Test"
 		},
 		{
 			"name": "BE-terna-Fashion-WAIRConnector",

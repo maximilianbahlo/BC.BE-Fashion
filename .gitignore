@@ -8,6 +8,7 @@
 rad.json
 **/.vscode/launch.json
 .output/
+.coverage/
 .dependencies/
 .buildartifacts/
 .alpackages/
@@ -32,3 +33,4 @@ BuildOutput.txt
 # Local workspace files
 FashionSource/BE-Fashion.app.source/app.json
 .github/copilot-instructions.md
+

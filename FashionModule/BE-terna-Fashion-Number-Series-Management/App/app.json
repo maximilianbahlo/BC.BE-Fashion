@@ -11,12 +11,12 @@
   "url": "https://www.be-terna.com/be-fashion/",
   "contextSensitiveHelpUrl": "https://bc.help.be-terna.com/",
   "logo": "images/logo.png",
-  "dependencies": [
+  "dependencies": [],
+  "internalsVisibleTo": [
     {
-      "id": "9ca43dd6-c7c1-4045-b85f-a09da1c2ca4a",
-      "name": "BE-terna Fashion",
-      "publisher": "BE-terna",
-      "version": "28.0.0.0"
+      "id": "00fbb56f-8a96-4c08-a9bd-130f4dd86154",
+      "name": "BE-terna-Fashion-Number-Series-Management.Test",
+      "publisher": "BE-terna"
     }
   ],
   "screenshots": [],

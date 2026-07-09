@@ -16,11 +16,9 @@
     "../.alcops/ALCops.Common.dll"
   ],
   "appFolders": [
-    "BE-terna-Fashion-Number-Series-Management",
     "*/App"
   ],
   "testFolders": [
-    "BE-terna-Fashion-Number-Series-Management.Test",
     "*/Test"
   ],
   "installApps": [
