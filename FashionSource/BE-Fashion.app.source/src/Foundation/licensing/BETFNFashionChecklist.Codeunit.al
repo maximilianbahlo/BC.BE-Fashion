@@ -15,6 +15,9 @@ codeunit 5079369 "BET FN Fashion Checklist"
         if not Checklist.ShouldInitializeChecklist(false) then
             exit;
 
+        if not Company.Get(CompanyName()) then
+            exit;
+
         if Company."Evaluation Company" then
             InitializeChecklistForEvaluationCompanies()
         else

@@ -1,0 +1,11 @@
+{
+    "mandatoryAffixes": [
+        "BET F2W",
+        "BETF2W"
+    ],
+    "supportedCountries": [
+        "DE",
+        "AT",
+        "CH"
+    ]
+}

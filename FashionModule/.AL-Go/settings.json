@@ -25,7 +25,9 @@
   ],
   "appSourceCopMandatoryAffixes": [
     "BET FN",
-    "BETFN"
+    "BETFN",
+    "BET F2W",
+    "BETF2W"
   ],
   "failOn": "warning",
   "repoVersion": "28.0"

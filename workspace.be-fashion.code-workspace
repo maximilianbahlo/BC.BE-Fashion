@@ -102,6 +102,14 @@
 			"path": "FashionModule/BE-terna-Fashion-Number-Series-Management.Test"
 		},
 		{
+			"name": "BE-terna-Fashion-WAIRConnector",
+			"path": "FashionModule/BE-terna-Fashion-WAIRConnector/App"
+		},
+		{
+			"name": "BE-terna-Fashion-WAIRConnector-Test",
+			"path": "FashionModule/BE-terna-Fashion-WAIRConnector/Test"
+    	},
+		{
 			"name": "BE-Fashion-Item-Correction",
 			"path": "FashionModule/BE-terna-Fashion-Item-Correction/App"
 		},

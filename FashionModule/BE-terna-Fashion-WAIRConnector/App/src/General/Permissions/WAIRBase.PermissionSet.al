@@ -1,0 +1,57 @@
+namespace BeTerna.Fashion.WAIRConnector;
+
+permissionset 5241085 "WAIR, Base"
+{
+    Access = Public;
+    Assignable = true;
+    Caption = 'Fashion WAIR Connector, Base', MaxLength = 30;
+    Permissions =
+        codeunit "Export Historic Data" = X,
+        codeunit "Export Master Data" = X,
+        codeunit "Export Mgt." = X,
+        codeunit "Export Operational Data" = X,
+        codeunit "Fashion-WAIR Checklist" = X,
+        codeunit "Guided Experience EH" = X,
+        codeunit "Import Mgt." = X,
+        codeunit "Master Data EventHandler" = X,
+        codeunit "Restacking Event Handler" = X,
+        codeunit "Retrieve WR Stock Targets" = X,
+        codeunit "Retrieve WR Transfers" = X,
+        codeunit "Upgrade Management" = X,
+        codeunit "WAIR Batch Exp. Purchases" = X,
+        codeunit "WAIR Batch Exp. St. Targ. Full" = X,
+        codeunit "WAIR Batch Exp. Stock Mutation" = X,
+        codeunit "WAIR Batch Exp. Stock Targets" = X,
+        codeunit "WAIR Batch Exp. Stocks" = X,
+        codeunit "WAIR Batch Exp. Transfers" = X,
+        codeunit "WAIR Batch Export Master Data" = X,
+        codeunit "WAIR Batch Export Sales" = X,
+        codeunit "WAIR Batch Imp. Stock Targets" = X,
+        codeunit "WAIR Batch Imp. Transfers" = X,
+        codeunit "WAIR Management" = X,
+        page "Attachment Types Setup Part" = X,
+        page "Discount Reasons Setup Part" = X,
+        page "Fashion-WAIR Activities" = X,
+        page "Fashion-Wair Role Center" = X,
+        page "Fashion-WAIR Setup" = X,
+        page "Merch Cat. Level Setup Part" = X,
+        page "WAIR Discount Reasons" = X,
+        page "WAIR Event Logs" = X,
+        page "WAIR Merch. Category Levels" = X,
+        page "WR Stock Target" = X,
+        page "WR Stock Target Lines Subp" = X,
+        page "WR Stock Targets List" = X,
+        page "WR Transfer" = X,
+        page "WR Transfer Lines Subp" = X,
+        page "WR Transfers List" = X,
+        query "Item Stock Pr SKU and Loc" = X,
+        table "Fashion-WAIR Cue" = X,
+        table "Fashion-WAIR Setup" = X,
+        table "WAIR Discount Reason" = X,
+        table "WAIR Event Log" = X,
+        table "WAIR Merch. Category Level" = X,
+        table "WR Stock Target Header" = X,
+        table "WR Stock Target Line" = X,
+        table "WR Transfer Header" = X,
+        table "WR Transfer Line" = X;
+}

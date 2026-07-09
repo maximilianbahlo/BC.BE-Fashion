@@ -1,0 +1,57 @@
+{
+  "id": "872aa5f5-1ca1-46f9-9e91-bc38d5b9da54",
+  "name": "BE-terna-Fashion-WAIRConnector-Test",
+  "publisher": "BE-terna",
+  "version": "28.0.0.0",
+  "brief": "BE-terna Fashion-WAIRConnector Test",
+  "applicationInsightsConnectionString": "",
+  "description": "BE-terna Fashion-WAIRConnector Test",
+  "privacyStatement": "https://www.be-terna.com/legal",
+  "EULA": "https://www.be-terna.com/eula",
+  "help": "https://bc.help.be-terna.com/",
+  "url": "https://www.be-terna.com",
+  "logo": ".resource/logo.png",
+  "contextSensitiveHelpUrl": "https://bc.help.be-terna.com/",
+  "dependencies": [
+    {
+      "id": "5095f467-0a01-4b99-99d1-9ff1237d286f",
+      "publisher": "Microsoft",
+      "name": "Library Variable Storage",
+      "version": "28.0.0.0"
+    },
+    {
+      "id": "5d86850b-0d76-4eca-bd7b-951ad998e997",
+      "publisher": "Microsoft",
+      "name": "Tests-TestLibraries",
+      "version": "28.0.0.0"
+    },
+    {
+      "id": "bdb3323e-2894-4f07-b1bf-be79e66106d5",
+      "name": "BE-terna-Fashion-WAIRConnector",
+      "publisher": "BE-terna",
+      "version": "28.0.0.0"
+    }
+  ],
+  "screenshots": [],
+  "platform": "28.0.0.0",
+  "application": "28.0.0.0",
+  "runtime": "17.0",
+  "target": "Cloud",
+  "supportedLocales": [
+    "de-DE"
+  ],
+  "idRanges": [
+    {
+      "from": 91020,
+      "to": 91030
+    }
+  ],
+  "resourceExposurePolicy": {
+    "allowDebugging": true,
+    "allowDownloadingSource": true,
+    "includeSourceInSymbolFile": true
+  },
+  "features": [
+    "NoImplicitWith"
+  ]
+}

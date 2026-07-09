@@ -46,7 +46,7 @@ codeunit 5618864 T38PurchaseHeaderEH
         if PurchaseHeader."BET FN Distribution Direction" <> PurchaseHeader."BET FN Distribution Direction"::" " then
             exit;
 
-        PurchaseHeader.Validate("BET FN Distribution Direction", Vendor."BET FN Distribution Direction"); // TODO validate?
+        PurchaseHeader.Validate("BET FN Distribution Direction", Vendor."BET FN Distribution Direction");
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnAfterInitRecord, '', false, false)]
@@ -58,6 +58,6 @@ codeunit 5618864 T38PurchaseHeaderEH
         if not UserSetup.Get(UserId()) then
             exit;
 
-        PurchHeader.Validate("BET FN Matrix Recording Type", UserSetup."BET FN Mtx. Recording Type"); // TODO validate?
+        PurchHeader.Validate("BET FN Matrix Recording Type", UserSetup."BET FN Mtx. Recording Type");
     end;
 }
