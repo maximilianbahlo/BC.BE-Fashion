@@ -4,7 +4,7 @@ using BeTerna.Fashion.NoSeriesManagement;
 using System.TestLibraries.Utilities;
 using Microsoft.Foundation.NoSeries;
 
-codeunit 50002 "NoSeriesAdminManagementUTest"
+codeunit 91010 "NoSeriesAdminManagementUTest"
 {
     Access = Internal;
     Subtype = Test;

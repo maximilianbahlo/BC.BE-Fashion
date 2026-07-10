@@ -1,6 +1,6 @@
 namespace BeTerna.Fashion.NoSeriesManagement.Test;
 
-permissionset 50000 "NoSeriesAdmin Tests"
+permissionset 91010 "NoSeriesAdmin Tests"
 {
     Access = Internal;
     Assignable = false;

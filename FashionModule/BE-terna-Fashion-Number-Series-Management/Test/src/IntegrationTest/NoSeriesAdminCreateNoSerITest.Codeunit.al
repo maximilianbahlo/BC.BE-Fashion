@@ -4,7 +4,7 @@ using BeTerna.Fashion.NoSeriesManagement;
 using Microsoft.Sales.Setup;
 using System.TestLibraries.Utilities;
 
-codeunit 50003 "NoSeriesAdminCreateNoSerITest"
+codeunit 91013 "NoSeriesAdminCreateNoSerITest"
 {
     Access = Internal;
     Subtype = Test;

@@ -4,7 +4,7 @@ using BeTerna.Fashion.NoSeriesManagement;
 using Microsoft.Foundation.NoSeries;
 using Microsoft.Sales.Setup;
 
-codeunit 50000 "NoSeriesAdminFactory"
+codeunit 91012 "NoSeriesAdminFactory"
 {
     Access = Internal;
 
