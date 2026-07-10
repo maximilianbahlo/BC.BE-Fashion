@@ -3,6 +3,11 @@
     "description": "Ruleset for DC (https://alcops.dev/docs/analyzers/documentationcop/)",
     "rules": [
         {
+            "id": "DC0004",
+            "action": "None",
+            "justification": "[modified from Info] Public procedures are part of the exposed API and must be explicitly documented to justify their availability. XML documentation comments communicate intent, usage, and guarantees to consumers of the extension."
+        },        
+        {
             "id": "DC0005",
             "action": "Warning",
             "justification": "[modified from Info] XML documentation must match procedure signature"
@@ -17,6 +22,5 @@
             "action": "None",
             "justification": "[modified from Info] Integration events and business events are part of the exposed API and must be explicitly documented to justify their availability. XML documentation comments communicate intent, usage, and guarantees to consumers of the extension."
         }
-
     ]
 }
