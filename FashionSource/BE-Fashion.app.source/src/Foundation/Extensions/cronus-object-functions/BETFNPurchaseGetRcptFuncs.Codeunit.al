@@ -11,11 +11,22 @@ codeunit 5138674 "BET FN Purchase Get Rcpt Funcs"
     /// <summary>
     /// Set filter on "Purch. Rcpt. Line" for field "Complete in Invoice".
     /// </summary>
-    /// <param name="PurchRcptLine"></param>
-    /// <param name="FilterValue"></param>
+    /// <param name="PurchRcptLine">The purchase receipt line record to apply the filter to.</param>
+    /// <param name="FilterValue">The value to set in the "BET FN Complete In Invoice" filter.</param>
+    [Obsolete('#49520 Pending removal - Filter is set in procedure SetPurchRcptLineFilters (will be removed in 30.0)', '28.2')]
     procedure SetCompleteInInvoice2(var PurchRcptLine: Record "Purch. Rcpt. Line"; FilterValue: Boolean)
     begin
         PurchRcptLine.SetRange("BET FN Complete In Invoice", FilterValue);
+    end;
+
+    /// <summary>
+    /// Set filters on "Purch. Rcpt. Line".
+    /// </summary>
+    /// <param name="PurchRcptLine">The purchase receipt line record to apply the receipt-line filters to.</param>
+    procedure SetPurchRcptLineFilters(var PurchRcptLine: Record "Purch. Rcpt. Line")
+    begin
+        PurchRcptLine.SetRange("Buy-from Vendor No."); // Intentionally clear the Buy-from filter to override base filtering when fetching receipt lines.
+        PurchRcptLine.SetRange("BET FN Complete In Invoice", false);
     end;
 
     /// <summary>

@@ -14,12 +14,14 @@ codeunit 5079436 "BET FN Sales Get Shpt Funcs"
     /// <summary>
     /// SetSalesShpLineFilters_FN.
     /// </summary>
-    /// <param name="SalesShptLine_PT">VAR Record "Sales Shipment Line".</param>
-    procedure SetSalesShpLineFilters_FN(var SalesShptLine_PT: Record "Sales Shipment Line")
+    /// <param name="SalesShptLine">The sales shipment line record to apply the shipment-line filters to.</param>
+    procedure SetSalesShpLineFilters_FN(var SalesShptLine: Record "Sales Shipment Line")
     begin
         // FN Filter & Key auf zu holenden Lieferzeilen setzen
-        SalesShptLine_PT.SetRange("BET FN Complete In Invoice", false);
-        SalesShptLine_PT.SetCurrentKey("Bill-to Customer No.", "Sell-to Customer No.", "Document No.", "Line No.", "Qty. Shipped Not Invoiced", "Authorized for Credit Card");
+        SalesShptLine.SetRange("Sell-to Customer No."); // Intentionally clear the Sell-to filter to override base filtering when fetching shipment lines.
+        SalesShptLine.SetRange("BET FN Complete In Invoice", false);
+
+        SalesShptLine.SetCurrentKey("Bill-to Customer No.", "Sell-to Customer No.", "Document No.", "Line No.", "Qty. Shipped Not Invoiced", "Authorized for Credit Card");
     end;
 
     /// <summary>
