@@ -508,8 +508,8 @@ codeunit 5079400 "BET FN Sales Header Functions"
     procedure ErrorIfSalesLinesExist_FN(SalesHeader_PT: Record "Sales Header"; ChangedFieldName_P: Text; CustomText_P: Text)
     var
         ErrInfo: ErrorInfo;
-        SalesLinesExistErr: Label 'You can not change field %1 on the sales header, because sales lines exists.', Comment = '%1';
-        LineExistsLbl: Label 'Line exists';
+        SalesLinesExistErr: Label 'You cannot change the field %1 in the Sales Header because sales lines exist.', Comment = '%1 = Field Caption';
+        LineExistsLbl: Label 'Line Exists';
     begin
         // Übernommen aus TAB36
         if CustomText_P <> '' then
@@ -1349,18 +1349,15 @@ codeunit 5079400 "BET FN Sales Header Functions"
     procedure UpdateOrderTypeVariable_FN(var SalesHeader: Record "Sales Header"; var xSalesHeader: Record "Sales Header")
     var
         OrderType_LT: Record "BET FN Order Type";
-        OrderTypeRequiresInventoryCheckErr: Label 'The change was prevented because the order type %1 requires an inventory check.\\Changes in an order type without inventory check are allowed.', Comment = '%1';
-        OrderTypeRequiresSeasonColoursCheckErr: Label 'The change was prevented because the order type %1 requires a season colours check.\\Changes in an order type without season colours check are allowed.', Comment = '%1';
+        OrderTypeRequiresCheckErr: Label 'The change was prevented because the order type %1 requires an availability or season colours check. This check cannot be performed retroactively. Please remove the lines before entering this order type.', Comment = '%1 = Order Type Code';
     begin
         if xSalesHeader."BET FN Order Type Variable" <> SalesHeader."BET FN Order Type Variable" then
             if SalesHeader."BET FN Order Type Variable" <> '' then begin
                 OrderType_LT.Get(OrderType_LT.Type::Sale, SalesHeader."BET FN Order Type Variable");
-                if OrderType_LT."Check Availability" then
-                    ErrorIfSalesLinesExist_FN(SalesHeader, SalesHeader.FieldCaption("BET FN Order Type Variable"), StrSubstNo(OrderTypeRequiresInventoryCheckErr, SalesHeader."BET FN Order Type Variable"));
-                if OrderType_LT."Check Season Colours" then
-                    ErrorIfSalesLinesExist_FN(SalesHeader, SalesHeader.FieldCaption("BET FN Order Type Variable"), StrSubstNo(OrderTypeRequiresSeasonColoursCheckErr, SalesHeader."BET FN Order Type Variable"));
+                if OrderType_LT."Check Availability" or OrderType_LT."Check Season Colours" then
+                    ErrorIfSalesLinesExist_FN(SalesHeader, SalesHeader.FieldCaption("BET FN Order Type Variable"), StrSubstNo(OrderTypeRequiresCheckErr, SalesHeader."BET FN Order Type Variable"));
             end else
-                ErrorIfSalesLinesExist_FN(SalesHeader, SalesHeader.FieldCaption("BET FN Order Type Variable"), StrSubstNo(OrderTypeRequiresInventoryCheckErr, SalesHeader."BET FN Order Type Variable"));
+                ErrorIfSalesLinesExist_FN(SalesHeader, SalesHeader.FieldCaption("BET FN Order Type Variable"), '');
     end;
 
     /// <summary>
@@ -1538,4 +1535,3 @@ codeunit 5079400 "BET FN Sales Header Functions"
     begin
     end;
 }
-
