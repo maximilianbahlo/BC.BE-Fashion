@@ -106948,8 +106948,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Package Header - Field Shipping Unit Description - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 571664850 - Field 513339096 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Status.</source>
-          <target>Gibt den Status an.</target>
+          <source>Specifies the status of the package during the picking process. Picking with mobile devices is only possible if the status is Open.</source>
+          <target state="translated">Gibt den Status des Pakets während der Kommissionierung an. Die Kommissionierung mit MDE ist nur im Status 'Offen' möglich.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Package Header - Field Status - Property ToolTip</note>
         </trans-unit>
@@ -167285,7 +167286,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 2487948186 - Method 2266342969 - NamedType 370033868" size-unit="char" translate="yes" xml:space="preserve">
           <source>Retail Consignment Type %1 is not supported.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Retail Konsignationsart %1 ist nicht unterstützt.</target>
           <note from="Developer" annotates="general" priority="2">%1 = Retail Consignment Type</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Consignment Mgt - Method StartCreatePurchInvFromOutSlsrptEntry - NamedType RetailConsignmentTypeIsNotSupportedErr</note>
         </trans-unit>
@@ -167681,25 +167682,25 @@
         </trans-unit>
         <trans-unit id="Codeunit 744097889 - Method 987450559 - NamedType 382595486" size-unit="char" translate="yes" xml:space="preserve">
           <source>Customer %1 %2 is restricted for %3.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Debitor %1 %2 ist gesperrt für %3.</target>
           <note from="Developer" annotates="general" priority="2">%1=Customer No., %2=Customer Name, %3=applicable restriction(s), e.g. order processing, allocation, delivery</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Customer Block Rsn Mgt - Method NotifyCustomerBlockReasonRestrictions - NamedType CustomerBlockReasonRestrictionsNotificationMsg</note>
         </trans-unit>
         <trans-unit id="Codeunit 744097889 - Method 987450559 - NamedType 1073933177" size-unit="char" translate="yes" xml:space="preserve">
           <source>order processing</source>
-          <target state="needs-translation"/>
+          <target state="translated">Auftragserfassung</target>
           <note from="Developer" annotates="general" priority="2">Restriction label for customer block reason - Block Order</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Customer Block Rsn Mgt - Method NotifyCustomerBlockReasonRestrictions - NamedType BlockOrderTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 744097889 - Method 987450559 - NamedType 2065779731" size-unit="char" translate="yes" xml:space="preserve">
           <source>allocation</source>
-          <target state="needs-translation"/>
+          <target state="translated">Zuteilung</target>
           <note from="Developer" annotates="general" priority="2">Restriction label for customer block reason - Block Allocation</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Customer Block Rsn Mgt - Method NotifyCustomerBlockReasonRestrictions - NamedType BlockAllocationTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 744097889 - Method 987450559 - NamedType 643470979" size-unit="char" translate="yes" xml:space="preserve">
           <source>delivery</source>
-          <target state="needs-translation"/>
+          <target state="translated">Lieferung</target>
           <note from="Developer" annotates="general" priority="2">Restriction label for customer block reason - Block Shipment</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Customer Block Rsn Mgt - Method NotifyCustomerBlockReasonRestrictions - NamedType BlockShipmentTxt</note>
         </trans-unit>
@@ -178853,7 +178854,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 1240427402 - Method 2027092952 - NamedType 1021095887" size-unit="char" translate="yes" xml:space="preserve">
           <source>%1 %2 is already in use for %3 %4.</source>
-          <target state="needs-translation"/>
+          <target state="translated">%1 %2 ist bereits in Verwendung für %3 %4.</target>
           <note from="Developer" annotates="general" priority="2">%1, %2, %3, %4</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Unit Of Measure Funct - Method ValidateEDIUnitOfMeasureCode - NamedType IsAlreadyInUseErr</note>
         </trans-unit>
@@ -203963,19 +203964,19 @@
         </trans-unit>
         <trans-unit id="Page 1325618869 - Control 3805233536 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Step 6: Retention Policy</source>
-          <target state="needs-translation"/>
+          <target state="translated">Schritt 6: Aufbewahrungsrichtlinien</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control Retention Policy - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1325618869 - Control 1409077016 - Property 1968111052" size-unit="char" translate="yes" xml:space="preserve">
           <source>Choose Open Retention Policy Setup to define deletion periods for the registered Fashion and EDI tables.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Wähle Öffne Aufbewahrungsrichtlinien Einrichtung, um Einrichtung der Aufbewahrungsdauer von Fashion und EDI Tabellen zu definieren.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control RetentionPolicy - Property InstructionalText</note>
         </trans-unit>
         <trans-unit id="Page 1325618869 - Control 1409077016 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Configure retention policies for BE-terna Fashion cleanup tables now.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Richte Aufbewahrungsrichtlinien für BE-terna Fashion Tabellen ein.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control RetentionPolicy - Property Caption</note>
         </trans-unit>
@@ -203999,7 +204000,7 @@
         </trans-unit>
         <trans-unit id="Page 1325618869 - Action 2416834713 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Open Retention Policy Setup</source>
-          <target state="needs-translation"/>
+          <target state="translated">Öffne Aufbewahrungsrichtlinien Einrichtung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Action OpenRetentionPolicySetup - Property Caption</note>
         </trans-unit>
