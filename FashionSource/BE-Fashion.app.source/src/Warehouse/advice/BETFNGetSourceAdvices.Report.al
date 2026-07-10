@@ -68,6 +68,11 @@ report 5079201 "BET FN Get Source Advices"
                     end;
                 }
 
+                trigger OnPostDataItem()
+                begin
+                    OnAfterPostDataItemAdviceHeader(WhseReceiptHeader, "Advice Header");
+                end;
+
                 trigger OnPreDataItem()
                 begin
                     if "Warehouse Request"."Source Type" <> Database::"BET FN Advice Line" then
@@ -246,5 +251,11 @@ report 5079201 "BET FN Get Source Advices"
     local procedure OnBeforeCheckWhsRcpLnExists(var WarehouseReceiptHeader: Record "Warehouse Receipt Header"; AdviceLine: Record "BET FN Advice Line"; WarehouseRequest: Record "Warehouse Request")
     begin
     end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterPostDataItemAdviceHeader(var WarehouseReceiptHeader: Record "Warehouse Receipt Header"; AdviceHeader: Record "BET FN Advice Header")
+    begin
+    end;
+
 }
 
