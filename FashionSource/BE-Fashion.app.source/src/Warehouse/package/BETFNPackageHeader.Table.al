@@ -91,7 +91,7 @@ table 5079415 "BET FN Package Header"
             Caption = 'Status';
             OptionCaption = 'Open,Released,Address Label printed,Posted';
             OptionMembers = Open,Released,"Address Label printed",Posted;
-            ToolTip = 'Specifies the Status.';
+            ToolTip = 'Specifies the status of the package during the picking process. Picking with mobile devices is only possible if the status is Open.';
         }
         field(12; Weight; Decimal)
         {
