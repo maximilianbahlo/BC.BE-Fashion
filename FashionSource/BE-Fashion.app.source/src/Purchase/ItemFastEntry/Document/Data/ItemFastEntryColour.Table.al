@@ -71,7 +71,7 @@ table 5079431 "Item Fast Entry Colour"
             var
                 ItemFastEntryColourFacade: Codeunit "Item Fast Entry Colour Facade";
             begin
-                ItemFastEntryColourFacade.ValidateSizeFrom(Rec, xRec, CurrFieldNo, TempItemFastEntryVariant);
+                ItemFastEntryColourFacade.ValidateSizeFrom(Rec, xRec, CurrFieldNo, this.TempItemFastEntryVariant);
             end;
         }
 
@@ -92,7 +92,7 @@ table 5079431 "Item Fast Entry Colour"
             var
                 ItemFastEntryColourFacade: Codeunit "Item Fast Entry Colour Facade";
             begin
-                ItemFastEntryColourFacade.ValidateSizeTo(Rec, xRec, CurrFieldNo, TempItemFastEntryVariant);
+                ItemFastEntryColourFacade.ValidateSizeTo(Rec, xRec, CurrFieldNo, this.TempItemFastEntryVariant);
             end;
         }
 
@@ -206,13 +206,26 @@ table 5079431 "Item Fast Entry Colour"
         exit(10);
     end;
 
+    [Obsolete('Use SetItemFastEntryVariantsEx instead.', '28.2')]
     procedure SetItemFastEntryVariants(TempItemFastEntryVariant2: Record "Item Fast Entry Variant" temporary)
     begin
-        TempItemFastEntryVariant.Copy(TempItemFastEntryVariant2, true);
+        this.TempItemFastEntryVariant.Copy(TempItemFastEntryVariant2, true);
     end;
 
+    procedure SetItemFastEntryVariantsEx(var TempItemFastEntryVariant2: Record "Item Fast Entry Variant" temporary)
+    begin
+        this.TempItemFastEntryVariant.Copy(TempItemFastEntryVariant2, true);
+    end;
+
+    [Obsolete('Use GetItemFastEntryVariantsEx instead.', '28.2')]
     procedure GetItemFastEntryVariants(TempItemFastEntryVariant2: Record "Item Fast Entry Variant" temporary)
     begin
-        TempItemFastEntryVariant2.Copy(TempItemFastEntryVariant, true);
+        TempItemFastEntryVariant2.Copy(this.TempItemFastEntryVariant, true);
     end;
+
+    procedure GetItemFastEntryVariantsEx(var TempItemFastEntryVariant2: Record "Item Fast Entry Variant" temporary)
+    begin
+        TempItemFastEntryVariant2.Copy(this.TempItemFastEntryVariant, true);
+    end;
+
 }

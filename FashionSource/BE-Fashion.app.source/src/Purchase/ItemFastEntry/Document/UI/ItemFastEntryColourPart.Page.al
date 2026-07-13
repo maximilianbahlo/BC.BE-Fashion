@@ -197,7 +197,7 @@ page 5079396 "Item Fast Entry Colour Part"
         TempItemFastEntryVariant.Reset();
         TempItemFastEntryVariant.DeleteAll();
 
-        Rec.SetItemFastEntryVariants(TempItemFastEntryVariant);
+        Rec.SetItemFastEntryVariantsEx(this.TempItemFastEntryVariant);
     end;
 
     internal procedure LinesExist(): Boolean
