@@ -646,6 +646,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         CouldNotFindErr: Label 'Could not find %1', Comment = '%1';
         DoesNotExistErr: Label '%1 %2 does not exist', Comment = '%1, %2';
         ErrorText_L: Text;
+        IsHandled: Boolean;
     begin
         //EDI Partner -> GLN Berichterstatter / GLN Verkäufer
         //Verk. an -> GLN Bestandsmeldung + Abteilung, Abteilung ist Optional
@@ -653,7 +654,14 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         //Umlagerung an -> GLN Empfänger FIliale + Abteilung, Abteilung ist Optional
         EDIErrorCodesSetup_LT.Get();
 
+        IsHandled := false;
+        this.OnBeforeCheckININVRPTGLN2(ININVRPTHeader_PT, IsHandled);
+        if IsHandled then
+            exit(not ININVRPTHeader_PT."Has Error");
+
+#pragma warning disable AL0432
         this.OnBeforeCheckININVRPTGLN(ININVRPTHeader_PT);
+#pragma warning restore AL0432
 
         //1. EDI Partner finden
         //Reihenfolge GLN Reporter -> GLN Seller -> GLN Filiale
@@ -1895,8 +1903,14 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
     begin
     end;
 
+    [Obsolete('#49535 Pending removal - Use OnBeforeCheckININVRPTGLN2 (will be removed in 30.2)', '28.2')]
     [IntegrationEvent(false, false)]
     internal procedure OnBeforeCheckININVRPTGLN(var ININVRPTHeader: Record "BET FN IN INVRPT Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    internal procedure OnBeforeCheckININVRPTGLN2(var ININVRPTHeader: Record "BET FN IN INVRPT Header"; var IsHandled: Boolean)
     begin
     end;
 
