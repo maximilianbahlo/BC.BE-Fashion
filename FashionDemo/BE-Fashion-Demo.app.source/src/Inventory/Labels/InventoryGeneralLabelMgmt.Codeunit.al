@@ -2747,13 +2747,6 @@ codeunit 5399153 "Inventory General Label Mgmt"
         exit(ZephyrLbl);
     end;
 
-    procedure GetFNDemoGenPostingGroupTok(): Code[10]
-    var
-        SharedLabelProvider: Codeunit "Shared Label Provider";
-    begin
-        exit(SharedLabelProvider.GetFNDemoGenPostingGroupTok());
-    end;
-
     procedure GetHandelLbl(): Code[20]
     var
         SharedLabelProvider: Codeunit "Shared Label Provider";

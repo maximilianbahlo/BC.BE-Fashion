@@ -15,10 +15,11 @@ using Microsoft.Warehouse.Structure;
 codeunit 5594426 "Create Inventory for Item"
 {
     Access = Internal;
-    Permissions = tabledata Bin = ri,
-    tabledata "Bin Type" = r,
+    Permissions =
+        tabledata Bin = ri,
+        tabledata "Bin Type" = r,
         tabledata Item = r,
-        tabledata "Item Journal Line" = rimd,
+        tabledata "Item Journal Line" = rmd,
         tabledata "Item Ledger Entry" = r,
         tabledata "Item Variant" = r,
         tabledata Location = rm,
@@ -27,21 +28,12 @@ codeunit 5594426 "Create Inventory for Item"
         tabledata "Warehouse Journal Line" = ri;
 
     var
-        // Record variables
         ItemGlobal: Record Item;
-        ItemJournalLineGlobal: Record "Item Journal Line";
         LocationGlobal: Record Location;
-
-        // Codeunit variables
         ItemJnlPostLine: Codeunit "Item Jnl.-Post Line";
         ItemModule: Codeunit "Create Fashion Item";
         LabelMgmt: Codeunit "Inventory General Label Mgmt";
         WarehouseLabels: Codeunit "Warehouse Labels";
-        LibraryUtility: Codeunit "Library - Utility";
-
-        // RecordRef variables
-        RecordRef: RecordRef;
-
         IsFirstInventoryPosting: Boolean;
 
     trigger OnRun()
@@ -182,13 +174,12 @@ codeunit 5594426 "Create Inventory for Item"
                     if IsFirstInventoryPosting then
                         IsFirstInventoryPosting := false;
 
-                    Clear(ItemJournalLineGlobal);
-                    CreateSimpleInventory(ItemJournalLineGlobal, ItemNo, LocationGlobal.Code);
+                    CreateSimpleInventory(ItemNo, LocationGlobal.Code);
                 end;
             until LocationGlobal.Next() = 0;
     end;
 
-    local procedure CreateSimpleInventory(var ItemJournalLine: Record "Item Journal Line"; ItemNo: Code[20]; LocationCode: Code[10])
+    local procedure CreateSimpleInventory(ItemNo: Code[20]; LocationCode: Code[10])
     var
         Location: Record Location;
         ItemVariant: Record "Item Variant";
@@ -208,11 +199,11 @@ codeunit 5594426 "Create Inventory for Item"
         ItemVariant.SetLoadFields("Code");
         if ItemVariant.FindSet() then
             repeat
-                PostInventoryForVariant(ItemJournalLine, ItemNo, ItemVariant.Code, Location);
+                PostInventoryForVariant(ItemNo, ItemVariant.Code, Location);
             until ItemVariant.Next() = 0;
     end;
 
-    local procedure PostInventoryForVariant(var ItemJournalLine: Record "Item Journal Line"; ItemNo: Code[20]; VariantCode: Code[10]; Location: Record Location)
+    local procedure PostInventoryForVariant(ItemNo: Code[20]; VariantCode: Code[10]; Location: Record Location)
     begin
         if ExistsPostedDemoInventory(ItemNo, VariantCode, Location.Code) then
             exit;
@@ -220,7 +211,7 @@ codeunit 5594426 "Create Inventory for Item"
         if Location."Directed Put-away and Pick" then
             PostInventoryViaWhseItemJournal(ItemNo, VariantCode, Location)
         else
-            PostItemJournalLine(ItemJournalLine, ItemNo, VariantCode, Location);
+            PostItemJournalLine(ItemNo, VariantCode, Location);
     end;
 
     local procedure EnsureAdjustmentBin(var Location: Record Location; LocationCode: Code[10])
@@ -258,21 +249,19 @@ codeunit 5594426 "Create Inventory for Item"
         exit(Vendor."BET FN Retail Consignment Type" <> Vendor."BET FN Retail Consignment Type"::" ");
     end;
 
-    local procedure PostItemJournalLine(var ItemJournalLine: Record "Item Journal Line"; ItemNo: Code[20]; VariantCode: Code[10]; Location: Record Location)
+    local procedure PostItemJournalLine(ItemNo: Code[20]; VariantCode: Code[10]; Location: Record Location)
     var
+        ItemJournalLine: Record "Item Journal Line";
         PostingBinCode: Code[20];
     begin
         ItemJournalLine.Init();
         ItemJournalLine.Validate("Journal Template Name", LabelMgmt.GetItemJournalTemplateTok());
         ItemJournalLine.Validate("Journal Batch Name", LabelMgmt.GetDefaultBatchTok());
-        RecordRef.GetTable(ItemJournalLine);
-        ItemJournalLine.Validate("Line No.", LibraryUtility.GetNewLineNo(RecordRef, ItemJournalLine.FieldNo("Line No.")));
         ItemJournalLine.Validate("Posting Date", WorkDate());
         ItemJournalLine.Validate("Entry Type", ItemJournalLine."Entry Type"::"Positive Adjmt.");
         ItemJournalLine.Validate("Document No.", LabelMgmt.GetFNDemoDataDocNoTok());
         ItemJournalLine.Validate("Item No.", ItemNo);
         ItemJournalLine.Validate("Variant Code", VariantCode);
-        ItemJournalLine.Validate("Gen. Bus. Posting Group", LabelMgmt.GetFNDemoGenPostingGroupTok());
         ItemJournalLine.Validate("Location Code", Location.Code);
         if Location."Bin Mandatory" then begin
             PostingBinCode := GetInventoryPostingBinCode(Location);
@@ -280,11 +269,8 @@ codeunit 5594426 "Create Inventory for Item"
         end;
         ItemJournalLine.Validate(Quantity, GetQuantityFromItemVariant());
         ItemJournalLine.Validate("Unit Cost", ItemGlobal."Unit Cost");
-        ItemJournalLine.Insert(false);
         Clear(ItemJnlPostLine);
         ItemJnlPostLine.Run(ItemJournalLine);
-        if ItemJournalLine.Get(ItemJournalLine."Journal Template Name", ItemJournalLine."Journal Batch Name", ItemJournalLine."Line No.") then
-            ItemJournalLine.Delete(true);
     end;
 
     local procedure GetInventoryPostingBinCode(Location: Record Location): Code[20]

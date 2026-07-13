@@ -11,7 +11,6 @@ codeunit 5240916 "Create GL Accounts"
     Permissions =
         tabledata "G/L Account" = RI,
         tabledata "Gen. Product Posting Group" = ri,
-        tabledata "General Posting Setup" = RI,
         tabledata "VAT Business Posting Group" = ri;
 
 
@@ -29,7 +28,6 @@ codeunit 5240916 "Create GL Accounts"
         CreateGLAccountFinishedGoods();
         CreateGLAccountInventoryChanges();
         CreateGLAccountFinishedGoodsInterim();
-        CreateGenPostingSetups();
     end;
 
     #region Posting Groups
@@ -135,27 +133,6 @@ codeunit 5240916 "Create GL Accounts"
             GLAccount.Validate("Income/Balance", IncomeBalance);
             GLAccount.Insert(true);
         end;
-    end;
-    #endregion
-    #region General Posting Setup
-    local procedure CreateGenPostingSetup(var GeneralPostingSetup: Record "General Posting Setup"; GenBusPostingGroup: Code[20]; GenProdPostingGroup: Code[20])
-    begin
-        if GeneralPostingSetup.Get(GenBusPostingGroup, GenProdPostingGroup) then
-            exit;
-
-        GeneralPostingSetup.Init();
-        GeneralPostingSetup.Validate("Gen. Bus. Posting Group", GenBusPostingGroup);
-        GeneralPostingSetup.Validate("Gen. Prod. Posting Group", GenProdPostingGroup);
-        GeneralPostingSetup.Validate("Inventory Adjmt. Account", '3960');
-        GeneralPostingSetup.Insert(false);
-    end;
-
-    local procedure CreateGenPostingSetups()
-    var
-        GeneralPostingSetup: Record "General Posting Setup";
-    begin
-        Clear(GeneralPostingSetup);
-        CreateGenPostingSetup(GeneralPostingSetup, SharedLabelProvider.GetFNDemoGenPostingGroupTok(), SharedLabelProvider.GetHandelLbl());
     end;
     #endregion
 }

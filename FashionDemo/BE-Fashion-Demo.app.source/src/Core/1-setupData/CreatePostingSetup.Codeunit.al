@@ -11,7 +11,6 @@ codeunit 5240899 "Create Posting Setup"
     Access = Internal;
     Permissions =
         tabledata "BET FN Fashion Setup" = RM,
-        tabledata "Gen. Business Posting Group" = RI,
         tabledata "Reason Code" = RI;
 
     var
@@ -23,13 +22,12 @@ codeunit 5240899 "Create Posting Setup"
 
     trigger OnRun()
     begin
-        SetPostingGroupSetup();
-        CreateGenBusPostingGroups();
+        ConfigureFashionSetupPostingOptions();
         CreateDiffAdviceReasonCodeGroups();
         SetupAdviceProcess();
     end;
 
-    local procedure SetPostingGroupSetup()
+    local procedure ConfigureFashionSetupPostingOptions()
     begin
         // update Fashion Setup
         if not BETFNFashionSetup.Get() then
@@ -48,27 +46,6 @@ codeunit 5240899 "Create Posting Setup"
         BETFNFashionSetup.Validate("Dif. AdviceGenB. Posting Group", SharedLabelProvider.GetInlandLbl());
         BETFNFashionSetup.Validate("Dif. Advice Reason Code", AVISDIFFLbl);
         BETFNFashionSetup.Modify(false);
-    end;
-
-    //GeneralPostingGroup
-    local procedure CreateGenBusPostingGroup(var GenBusinessPostingGroup: Record "Gen. Business Posting Group"; Code: Code[10]; Description: Text[100])
-    begin
-        if GenBusinessPostingGroup.Get(Code) then
-            exit;
-        GenBusinessPostingGroup.Init();
-        GenBusinessPostingGroup.Validate("Code", Code);
-        GenBusinessPostingGroup.Validate("Description", Description);
-        GenBusinessPostingGroup.Insert(false);
-    end;
-
-    local procedure CreateGenBusPostingGroups()
-    var
-        GenBusinessPostingGroup: Record "Gen. Business Posting Group";
-    begin
-        Clear(GenBusinessPostingGroup);
-        CreateGenBusPostingGroup(GenBusinessPostingGroup, SharedLabelProvider.GetFNDemoGenPostingGroupTok(), SharedLabelProvider.GetFNDemoDescriptionLbl());
-        Clear(GenBusinessPostingGroup);
-        CreateGenBusPostingGroup(GenBusinessPostingGroup, SharedLabelProvider.GetInlandLbl(), SharedLabelProvider.GetInlandLbl());
     end;
 
     local procedure CreateDiffAdviceReasonCodeGroup(var DiffrentAvisReasonCode: Record "Reason Code"; Code: Code[10]; Description: Text[100])
