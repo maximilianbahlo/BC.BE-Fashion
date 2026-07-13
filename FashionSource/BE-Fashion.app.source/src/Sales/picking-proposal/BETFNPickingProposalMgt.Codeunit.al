@@ -1871,7 +1871,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
             PickingProposalPreselection_PT."Line Type"::"Empty Line":
                 Error(WrongLineTypeErr);
         end;
-
+        OnAfterFilterSalesLineFromPresel(SalesLine_LT, PickingProposalPreselection_PT);
         Clear(SalesLines_LF);
         SalesLines_LF.SetTableView(SalesLine_LT);
         SalesLines_LF.RunModal();
@@ -1911,7 +1911,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
             ViewOption_P::OnlyNotAllocated:
                 PickingProposalLine_LT.SetFilter("Qty. not allocated", '<>%1', 0);
         end;
-
+        OnAfterFilterPickingProposalLineFromPresel(PickingProposalLine_LT, PickingProposalPreselection_PT);
         Clear(PickingProposalLines_LF);
         PickingProposalLines_LF.SetTableView(PickingProposalLine_LT);
         PickingProposalLines_LF.RunModal();
@@ -2878,6 +2878,16 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeModifyCreatedWhseShpmtHeader(var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; PickingProposalHeader_PT: Record "BET FN Picking Proposal Header"; PickingProposalLine_LT: Record "BET FN Picking Proposal Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterFilterSalesLineFromPresel(var SalesLine: Record "Sales Line"; PickingProposalPreselection: Record "BET FN Picking Proposal Presel")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterFilterPickingProposalLineFromPresel(var PickingProposalLine: Record "BET FN Picking Proposal Line"; PickingProposalPreselection: Record "BET FN Picking Proposal Presel")
     begin
     end;
 }
