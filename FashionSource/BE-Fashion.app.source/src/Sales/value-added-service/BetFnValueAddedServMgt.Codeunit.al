@@ -296,6 +296,7 @@ codeunit 5594070 "BET FN Value Added Serv. Mgt."
                 exit(false);
         end;
 
+        OnBeforeExitIsVASInFilter(ValueAddedServicesAssigned_PT, SrcRecRef_PRR, DstRecRef_PRR);
         exit(ValueAddedServicesAssigned_PT.FindSet(false));
     end;
 
@@ -479,6 +480,11 @@ codeunit 5594070 "BET FN Value Added Serv. Mgt."
         DstRecRef_LRR.GetTable(PostedWhseShptLine_PT);
 
         AttachValueAddedService(SrcRecRef_LRR, DstRecRef_LRR, true);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeExitIsVASInFilter(var ValueAddedServicesAssigned_PT: Record "BET FN Value Added Serv. Ass."; SrcRecRef_PRR: RecordRef; DstRecRef_PRR: RecordRef)
+    begin
     end;
 }
 
