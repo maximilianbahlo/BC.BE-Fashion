@@ -989,6 +989,7 @@ codeunit 92003 "Sales Documents ITest"
         CustomerPriceGroup: Record "Customer Price Group";
         PriceListFactory: Codeunit "PriceListFactory";
         CustomerNo: Code[20];
+        BETFNOrderType: Record "BET FN Order Type";
     begin
         // [FEATURE] [Sales]
         // [SCENARIO] Fashion Preisfindung prüfen
@@ -1028,6 +1029,9 @@ codeunit 92003 "Sales Documents ITest"
         // [GIVEN] Create Sales Order Header.
         SalesHeader.SetHideValidationDialog(true);
         LibrarySales.CreateSalesHeader(SalesHeader, SalesHeader."Document Type"::Order, CustomerNo);
+        SalesFactory.CreateOrderType(BETFNOrderType, false, false);
+        SalesHeader.Validate("BET FN Order Type Variable", BETFNOrderType.Code);
+        SalesHeader.Modify();
 
         // [WHEN] Create Sales Line for Item Variant.
         LibrarySales.CreateSalesLine(SalesLine, SalesHeader, SalesLine.Type::Item, Item."No.", 1);

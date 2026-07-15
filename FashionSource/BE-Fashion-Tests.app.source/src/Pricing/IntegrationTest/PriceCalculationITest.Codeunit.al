@@ -955,15 +955,16 @@ codeunit 92058 "Price Calculation ITest"
     [Test]
     procedure CheckSalesPricePerShipmentDateV16()
     var
+        BETFNOrderType: Record "BET FN Order Type";
         Customer: Record Customer;
+        CustomerPriceGroup: Record "Customer Price Group";
         Item: Record Item;
         ItemVariant: Record "Item Variant";
+        PriceListHeader: Record "Price List Header";
+        PriceListLine: Record "Price List Line";
         SalesHeader: Record "Sales Header";
         SalesLine: Record "Sales Line";
         SalesLine2: Record "Sales Line";
-        PriceListLine: Record "Price List Line";
-        PriceListHeader: Record "Price List Header";
-        CustomerPriceGroup: Record "Customer Price Group";
         PriceListFactory: Codeunit "PriceListFactory";
         CustomerNo: Code[20];
         FirstSalesPrice: Decimal;
@@ -1026,6 +1027,9 @@ codeunit 92058 "Price Calculation ITest"
         // [WHEN] Create sales order with 2 sales lines. 1st line shipment date today, 2nd shipment date today
         SalesHeader.SetHideValidationDialog(true);
         LibrarySales.CreateSalesHeader(SalesHeader, SalesHeader."Document Type"::Order, CustomerNo);
+        SalesFactory.CreateOrderType(BETFNOrderType, false, false);
+        SalesHeader.Validate("BET FN Order Type Variable", BETFNOrderType.Code);
+        SalesHeader.Modify();
 
         LibrarySales.CreateSalesLine(SalesLine, SalesHeader, SalesLine.Type::Item, Item."No.", 1);
         SalesLine.Validate("Shipment Date", WorkDate()); // Workdate
