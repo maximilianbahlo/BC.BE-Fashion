@@ -19,15 +19,11 @@ codeunit 5138669 "BET FN Release Sales Doc Funcs"
     /// <param name="SalesHeader_PT">Record "Sales Header".</param>
     procedure GeneralFNChecks(SalesHeader_PT: Record "Sales Header")
     var
-        FashionSetup_LT: Record "BET FN Fashion Setup";
+        SalesHeaderFunctions: Codeunit "BET FN Sales Header Functions";
     begin
         // Allgemeine FN Prüfungen
         // Auftragsart (variabel)
-        if (SalesHeader_PT."Document Type" = SalesHeader_PT."Document Type"::Order) then begin
-            FashionSetup_LT.Get();
-            if FashionSetup_LT."Use Order Type (Variable) Sal." then
-                SalesHeader_PT.TestField("BET FN Order Type Variable");
-        end;
+        SalesHeaderFunctions.CheckOrderTypeMandatory(SalesHeader_PT);
 
         // Lagerortpflicht - es gibt keine generelle Lagerortpflicht in FN mehr
         // InventorySetup_LT.Get();

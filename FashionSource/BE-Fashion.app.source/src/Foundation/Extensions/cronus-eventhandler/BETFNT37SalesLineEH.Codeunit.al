@@ -481,6 +481,18 @@ codeunit 5407826 "BET FN T37SalesLineEH"
             BETFNCommissionMgt.CreateSalesCommissionLinesFromModify(Rec, RunTrigger);
     end;
 
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", OnBeforeInsertEvent, '', false, false)]
+    local procedure OnBeforeInsertSalesLine_FN(var Rec: Record "Sales Line"; RunTrigger: Boolean)
+    var
+        SalesHeader: Record "Sales Header";
+        SalesHeaderFunctions: Codeunit "BET FN Sales Header Functions";
+    begin
+        if Rec.IsTemporary() then
+            exit;
+        if not RunTrigger then
+            exit;
+        if SalesHeader.Get(Rec."Document Type", Rec."Document No.") then
+            SalesHeaderFunctions.CheckOrderTypeMandatory(SalesHeader);
+    end;
 
 }
-

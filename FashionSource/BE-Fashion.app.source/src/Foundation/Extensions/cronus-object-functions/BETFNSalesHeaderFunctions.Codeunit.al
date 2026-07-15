@@ -1483,6 +1483,28 @@ codeunit 5079400 "BET FN Sales Header Functions"
         ReceivingAddressFieldsEditable := BETFNSalesChannel.Get(SalesHeader."BET FN Sales Channel Code") and BETFNSalesChannel."Use Receiving Address";
     end;
 
+    /// <summary>
+    /// CheckOrderTypeMandatory.
+    /// </summary>
+    /// <param name="SalesHeader">Record "Sales Header".</param>
+    procedure CheckOrderTypeMandatory(SalesHeader: Record "Sales Header")
+    var
+        FashionSetup: Record "BET FN Fashion Setup";
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforeCheckOrderTypeMandatory(SalesHeader, IsHandled);
+        if IsHandled then
+            exit;
+
+        if SalesHeader."Document Type" <> SalesHeader."Document Type"::Order then
+            exit;
+
+        FashionSetup.Get();
+        if FashionSetup."Use Order Type (Variable) Sal." then
+            SalesHeader.TestField("BET FN Order Type Variable");
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnBeforeValidateShipmentDate(var SalesHeader: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header"; CurrFieldNo_P: Integer; var IsHandled: Boolean)
     begin
@@ -1535,6 +1557,11 @@ codeunit 5079400 "BET FN Sales Header Functions"
 
     [IntegrationEvent(false, false)]
     internal procedure OnBeforeCalculateReduceFN(var SalesHeader: Record "Sales Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckOrderTypeMandatory(SalesHeader: Record "Sales Header"; var IsHandled: Boolean)
     begin
     end;
 }
