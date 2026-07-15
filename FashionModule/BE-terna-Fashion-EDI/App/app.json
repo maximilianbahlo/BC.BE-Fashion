@@ -11,7 +11,7 @@
   "url": "https://www.be-terna.com/be-fashion/",
   "logo": ".resource/logo.png",
   "contextSensitiveHelpUrl": "https://bc.help.be-terna.com/",
-  "applicationInsightsConnectionString": "InstrumentationKey=b1b8315b-9e53-4bd5-ad2b-01f938d8bf07;IngestionEndpoint=https://germanywestcentral-1.in.applicationinsights.azure.com/;LiveEndpoint=https://germanywestcentral.livediagnostics.monitor.azure.com/;ApplicationId=468e7be0-966a-4690-ac30-889cde12a6c5",
+  "applicationInsightsConnectionString": "InstrumentationKey=90db2c02-dcd5-4871-a99c-dbef52f73777;IngestionEndpoint=https://westeurope-5.in.applicationinsights.azure.com/;LiveEndpoint=https://westeurope.livediagnostics.monitor.azure.com/;ApplicationId=d06755f4-271d-4fd3-ab55-934b4f4288c0",
   "dependencies": [
     {
       "id": "9ca43dd6-c7c1-4045-b85f-a09da1c2ca4a",
