@@ -8,6 +8,11 @@ pageextension 5079272 "BET FN Unit Of Measure Ext" extends "Units of Measure"
             {
                 ApplicationArea = All;
             }
+            field("BET FN No. of Translations"; Rec."BET FN No. of Translations")
+            {
+                ApplicationArea = All;
+                DrillDownPageId = "Unit of Measure Translation";
+            }
         }
     }
 
