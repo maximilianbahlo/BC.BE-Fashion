@@ -106948,8 +106948,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Package Header - Field Shipping Unit Description - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 571664850 - Field 513339096 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the status of the package during the picking process. Picking with mobile devices is only possible if the status is Open.</source>
-          <target state="translated">Gibt den Status des Pakets während der Kommissionierung an. Die Kommissionierung mit MDE ist nur im Status 'Offen' möglich.</target>
+          <source>Specifies the Status.</source>
+          <target state="needs-adaptation">Gibt den Status des Pakets während der Kommissionierung an. Die Kommissionierung mit MDE ist nur im Status 'Offen' möglich.</target>
           <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Package Header - Field Status - Property ToolTip</note>
@@ -177726,7 +177726,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 1059613335 - Method 943096330 - NamedType 4008418603" size-unit="char" translate="yes" xml:space="preserve">
           <source>The change was prevented because the order type %1 requires an inventory check.\\Changes in an order type without inventory check are allowed.</source>
-          <target>Die Änderung wurde verhindert, da die Auftragsart %1 eine Prüfung der Saisonfarben bedingt.\\Änderungen in eine Belegart ohne Prüfung der Saisonfarben sind nicht gestattet.</target>
+          <target state="translated">Die Änderung wurde verhindert, da die Auftragsart %1 eine Prüfung der Verfügbarkeit bedingt.\\Änderungen in eine Belegart ohne Prüfung der Verfügbarkeit sind nicht gestattet.</target>
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Sales Header Functions - Method UpdateOrderTypeVariable_FN - NamedType OrderTypeRequiresInventoryCheckErr</note>
         </trans-unit>
@@ -315249,6 +315249,18 @@
           <target>EDI Einheitencode</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Unit Of Measure Ext - Field BET FN EDI Unit Of Meas Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1688552191 - Field 1188844063 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1920046521">
+          <source>Specifies the number of translations that exist for this unit of measure.</source>
+          <target state="translated">Gibt die Anzahl der Übersetzungen an, die für diese Maßeinheit vorliegen.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Unit Of Measure Fnd Ext - Field BET FN No. of Translations - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1688552191 - Field 1188844063 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1920046521">
+          <source>No. of Translations</source>
+          <target state="translated">Anzahl an Übersetzungen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Unit Of Measure Fnd Ext - Field BET FN No. of Translations - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2027836923 - Field 4110281811 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 337631938">
           <source>Specifies if the posting of Logistic Corrections is allowed.</source>
