@@ -59,7 +59,12 @@ codeunit 5594070 "BET FN Value Added Serv. Mgt."
         SalesLine_LT: Record "Sales Line";
         Vendor_LT: Record Vendor;
         SrcRecRef_LRR: RecordRef;
+        IsHandled: Boolean;
     begin
+        OnBeforeInsertValueAddedService(DstRecRef_PRR, IsHandled);
+        if IsHandled then
+            exit;
+
         case DstRecRef_PRR.Number() of
             36:
                 begin
@@ -480,6 +485,11 @@ codeunit 5594070 "BET FN Value Added Serv. Mgt."
         DstRecRef_LRR.GetTable(PostedWhseShptLine_PT);
 
         AttachValueAddedService(SrcRecRef_LRR, DstRecRef_LRR, true);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertValueAddedService(DstRecRef_PRR: RecordRef; var IsHandled: Boolean)
+    begin
     end;
 
     [IntegrationEvent(false, false)]
