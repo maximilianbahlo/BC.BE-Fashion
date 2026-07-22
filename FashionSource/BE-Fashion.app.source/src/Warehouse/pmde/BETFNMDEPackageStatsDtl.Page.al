@@ -13,6 +13,9 @@ page 5407695 "BET FN MDE Package Stats Dtl"
     ApplicationArea = All;
     Extensible = true;
     Permissions = tabledata "BET FN Package Line" = rmi;
+    ObsoleteState = Pending;
+    ObsoleteReason = 'Bug 49537 - Replaced by "BET FN MDE Package Stat. Det.".';
+    ObsoleteTag = '28.3';
 
     layout
     {

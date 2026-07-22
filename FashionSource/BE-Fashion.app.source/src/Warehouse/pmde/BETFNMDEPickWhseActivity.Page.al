@@ -253,15 +253,32 @@ page 5407679 "BET FN MDE Pick Whse Activity"
                     DeactivateScan_G := false;
                 end;
             }
+
             action("Warehouse Picks per Bin")
             {
                 Caption = 'Warehouse Picks per Bin';
                 ToolTip = 'Warehouse Picks per Bin';
                 Image = PickLines;
-
+                ObsoleteState = Pending;
+                ObsoleteReason = 'Bug 49537 - Replaced by "Warehouse Picks per Bin 2".';
+                ObsoleteTag = '28.3';
+                Visible = false;
                 trigger OnAction()
                 begin
+#pragma warning disable AL0432
                     BETFNMDEPickWhseMgt.ShowWhsePickperBin(TempBETFNMDEProcess);
+#pragma warning restore AL0432
+                end;
+            }
+
+            action("Warehouse Picks per Bin 2")
+            {
+                Caption = 'Warehouse Picks per Bin';
+                ToolTip = 'Opens a list of all warehouse picks for the current bin.';
+                Image = PickLines;
+                trigger OnAction()
+                begin
+                    BETFNMDEPickWhseMgt.ShowWhsePicksPerBin(TempBETFNMDEProcess);
                 end;
             }
         }
@@ -280,7 +297,16 @@ page 5407679 "BET FN MDE Pick Whse Activity"
                 actionref(Shortfall_Promoted; Shortfall)
                 {
                 }
+#pragma warning disable AL0432
                 actionref("Warehouse Picks per Bin_Promoted"; "Warehouse Picks per Bin")
+#pragma warning restore AL0432
+                {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'Bug 49537 - Replaced by "Warehouse Picks per Bin 2".';
+                    ObsoleteTag = '28.3';
+                    Visible = false;
+                }
+                actionref("Warehouse Picks per Bin 2_Promoted"; "Warehouse Picks per Bin 2")
                 {
                 }
             }

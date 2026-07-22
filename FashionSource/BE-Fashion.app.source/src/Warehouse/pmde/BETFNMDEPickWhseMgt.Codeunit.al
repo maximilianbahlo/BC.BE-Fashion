@@ -1504,6 +1504,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
     /// Show open Whse. Activ. Lines for current bin
     /// </summary>
     /// <param name="TempBETFNMDEProcess"></param>
+    [Obsolete('#49537 Pending removal - replaced by ShowWhsePicksPerBin() (will be removed in 30.3)', '28.3')]
     procedure ShowWhsePickperBin(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary)
     var
         WarehouseActivityLine: Record "Warehouse Activity Line";
@@ -1521,6 +1522,29 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
                 WarehouseActivityLine.SetRange("Bin Code", '');
         WarehouseActivityLine.SetFilter("Qty. Outstanding", '<>%1', 0);
         Page.RunModal(Page::"BET FN MDE Whse Pick per Bin", WarehouseActivityLine);
+    end;
+
+    /// <summary>
+    /// Show open Whse. Activ. Lines for current bin
+    /// </summary>
+    /// <param name="TempBETFNMDEProcess"></param>
+    procedure ShowWhsePicksPerBin(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary)
+    var
+        WarehouseActivityLine: Record "Warehouse Activity Line";
+    begin
+        WarehouseActivityLine.Reset();
+        WarehouseActivityLine.SetCurrentKey("Activity Type", "No.", "Sorting Sequence No.");
+        WarehouseActivityLine.SetRange("No.", TempBETFNMDEProcess."Source Document No.");
+        WarehouseActivityLine.SetRange("Activity Type", WarehouseActivityLine."Activity Type"::Pick);
+        if TempBETFNMDEProcess."Bin Code" <> '' then
+            WarehouseActivityLine.SetRange("Bin Code", TempBETFNMDEProcess."Bin Code")
+        else
+            if TempBETFNMDEProcess."Next Bin Code For Pick" <> '' then
+                WarehouseActivityLine.SetRange("Bin Code", TempBETFNMDEProcess."Next Bin Code For Pick")
+            else
+                WarehouseActivityLine.SetRange("Bin Code", '');
+        WarehouseActivityLine.SetFilter("Qty. Outstanding", '<>%1', 0);
+        Page.RunModal(Page::"BET FN MDE Whse. Picks per Bin", WarehouseActivityLine);
     end;
 
     /// <summary>
@@ -1556,16 +1580,15 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
     procedure ShowPackageDetails(PackageNo: Code[20])
     var
         BETFNPackageHeader: Record "BET FN Package Header";
-        BETFNMDEPackageStatsDtl: Page "BET FN MDE Package Stats Dtl";
+        BETFNMDEPackageStatDet: Page "BET FN MDE Package Stat. Det.";
     begin
         if PackageNo = '' then
             exit;
 
         BETFNPackageHeader.Get(PackageNo);
-        Clear(BETFNMDEPackageStatsDtl);
-        BETFNMDEPackageStatsDtl.SetPackageHeader(BETFNPackageHeader);
-        BETFNMDEPackageStatsDtl.CreateLines(BETFNPackageHeader);
-        BETFNMDEPackageStatsDtl.RunModal();
+        Clear(BETFNMDEPackageStatDet);
+        BETFNMDEPackageStatDet.CreateLines(BETFNPackageHeader);
+        BETFNMDEPackageStatDet.RunModal();
     end;
 
     /// <summary>

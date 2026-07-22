@@ -11,6 +11,9 @@ page 5407691 "BET FN MDE Whse Pick per Bin"
     UsageCategory = None;
     ApplicationArea = All;
     Extensible = true;
+    ObsoleteState = Pending;
+    ObsoleteReason = 'Bug 49537 - Replaced by "BET FN MDE Whse. Picks per Bin".';
+    ObsoleteTag = '28.3';
 
     layout
     {
