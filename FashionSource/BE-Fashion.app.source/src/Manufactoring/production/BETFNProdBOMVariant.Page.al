@@ -10,7 +10,7 @@ page 5079428 "BET FN Prod BOM Variant"
     InsertAllowed = false;
     PageType = ListPlus;
     SourceTable = "Production BOM Header";
-    UsageCategory = Tasks;
+    UsageCategory = None;
     Extensible = true;
 
     layout
