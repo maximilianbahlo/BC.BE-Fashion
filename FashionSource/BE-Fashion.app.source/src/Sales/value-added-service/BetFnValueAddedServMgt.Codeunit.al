@@ -163,10 +163,15 @@ codeunit 5594070 "BET FN Value Added Serv. Mgt."
         DstValueAddedServicesAssigned_LT: Record "BET FN Value Added Serv. Ass.";
         SrcValueAddedServicesAssigned_LT: Record "BET FN Value Added Serv. Ass.";
         ConfirmManagement: Codeunit "Confirm Management";
+        IsHandled: Boolean;
         EditRecordedServices_Qst: Label 'There are already services recorded. Do you want to edit these services?';
         EditServices_Qst: Label 'Do you want to edit the services?';
         OverwriteRecords_Qst: Label 'There are already services recorded. Do you want to overwrite these services?';
     begin
+        OnBeforeAttachValueAddedService(SrcRecRef_PRR, DstRecRef_PRR, Unconditionally_P, IsHandled);
+        if IsHandled then
+            exit;
+
 
         //Quellmehrwertdienste abfiltern
         if not IsVASInFilter(SrcValueAddedServicesAssigned_LT, SrcRecRef_PRR, DstRecRef_PRR) then begin
@@ -489,6 +494,11 @@ codeunit 5594070 "BET FN Value Added Serv. Mgt."
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeInsertValueAddedService(DstRecRef_PRR: RecordRef; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeAttachValueAddedService(SrcRecRef_PRR: RecordRef; DstRecRef_PRR: RecordRef; var Unconditionally: Boolean; var IsHandled: Boolean)
     begin
     end;
 
