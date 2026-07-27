@@ -6,7 +6,7 @@ page 5232549 "BET FN Sales Ords Shp StatsDtl"
 {
 
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'SalesOrdersToShipStatiDetail';
     DeleteAllowed = false;
     InsertAllowed = false;
