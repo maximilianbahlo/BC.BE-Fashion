@@ -4,7 +4,7 @@ page 5581065 "BET FN Package Pre. Int. P."
     Caption = 'Package Preacquisition Internal Package';
     PageType = List;
     SourceTable = "BET FN Package Pre. Int. P.";
-    UsageCategory = Lists;
+    UsageCategory = None;
     Editable = false;
     Extensible = true;
 

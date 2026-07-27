@@ -4,7 +4,7 @@ page 5581074 "BET FN Package Pre. Units"
     Caption = 'Package Pre. Units';
     PageType = List;
     SourceTable = "BET FN Package Preacqu. Unit";
-    UsageCategory = Lists;
+    UsageCategory = None;
     InsertAllowed = false;
     DeleteAllowed = false;
     Extensible = true;

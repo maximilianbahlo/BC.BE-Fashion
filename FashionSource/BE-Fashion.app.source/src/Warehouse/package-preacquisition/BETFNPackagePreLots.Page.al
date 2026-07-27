@@ -4,7 +4,7 @@ page 5581067 "BET FN Package Pre. Lots"
     Caption = 'Package Preacquisition Lots';
     PageType = List;
     SourceTable = "BET FN Package Preacqu. Lot";
-    UsageCategory = Lists;
+    UsageCategory = None;
     Extensible = true;
 
     layout

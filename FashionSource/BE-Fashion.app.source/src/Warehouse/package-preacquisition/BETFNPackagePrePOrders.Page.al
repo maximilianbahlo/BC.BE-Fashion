@@ -4,7 +4,7 @@ page 5581069 "BET FN Package Pre. P. Orders"
     Caption = 'Package Preacquisition Purchase Orders';
     PageType = List;
     SourceTable = "BET FN Package Pre. Purch. O.";
-    UsageCategory = Lists;
+    UsageCategory = None;
     Editable = false;
     Extensible = true;
 

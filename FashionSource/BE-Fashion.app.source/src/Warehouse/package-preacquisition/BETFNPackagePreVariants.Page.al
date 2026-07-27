@@ -4,7 +4,7 @@ page 5581075 "BET FN Package Pre. Variants"
     Caption = 'Package Preacquisition Variants';
     PageType = List;
     SourceTable = "BET FN Package Pre. Variant";
-    UsageCategory = Lists;
+    UsageCategory = None;
     Editable = false;
     Extensible = true;
 
