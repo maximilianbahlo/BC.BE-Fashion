@@ -177726,13 +177726,13 @@
         </trans-unit>
         <trans-unit id="Codeunit 1059613335 - Method 943096330 - NamedType 4008418603" size-unit="char" translate="yes" xml:space="preserve">
           <source>The change was prevented because the order type %1 requires an inventory check.\\Changes in an order type without inventory check are allowed.</source>
-          <target state="translated">Die Änderung wurde verhindert, da die Auftragsart %1 eine Prüfung der Verfügbarkeit bedingt.\\Änderungen in eine Belegart ohne Prüfung der Verfügbarkeit sind nicht gestattet.</target>
+          <target state="translated">Die Änderung wurde verhindert, da die neue Auftragsart %1 eine Prüfung der Verfügbarkeit bedingt. Diese Prüfung ist nicht nachträglich möglich. Bitte entfernen Sie die Zeilen, bevor Sie diese Auftragsart eintragen.</target>
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Sales Header Functions - Method UpdateOrderTypeVariable_FN - NamedType OrderTypeRequiresInventoryCheckErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1059613335 - Method 943096330 - NamedType 243253391" size-unit="char" translate="yes" xml:space="preserve">
           <source>The change was prevented because the order type %1 requires a season colours check.\\Changes in an order type without season colours check are allowed.</source>
-          <target>Die Änderung wurde verhindert, da die Auftragsart %1 eine Prüfung der Saisonfarben bedingt.\\Änderungen in eine Belegart ohne Prüfung der Saisonfarben sind nicht gestattet.</target>
+          <target>Die Änderung wurde verhindert, da die neue Auftragsart %1 eine Prüfung der Saisonfarben bedingt. Diese Prüfung ist nicht nachträglich möglich. Bitte entfernen Sie die Zeilen, bevor Sie diese Auftragsart eintragen.</target>
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Sales Header Functions - Method UpdateOrderTypeVariable_FN - NamedType OrderTypeRequiresSeasonColoursCheckErr</note>
         </trans-unit>
