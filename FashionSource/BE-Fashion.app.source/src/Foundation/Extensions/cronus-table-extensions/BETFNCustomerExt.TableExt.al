@@ -301,7 +301,7 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
         {
             DataClassification = CustomerContent;
             Caption = 'Per Order one Whs.Shipment';
-            ToolTip = 'Specifies if a single Warehouse Shipment is used per Sales Order.';
+            ToolTip = 'The indicator “Per Order one Whs.Shipment” can be set for the customer and will then be transferred to new sales order. In the sales order, this indicator ensures that a warehouse shipment document contains only lines from that specific sales order and not from multiple sales orders. If it is not set, a sales order may be combined with other orders from the same customer (with the same shipping address, shipment date, etc.) into a single warehouse shipment document. In the allocation process (picking proposal), this indicator can prevent (if set to YES) or allow (if set to NO) quantities from being added to an existing open warehouse shipment document for the same customer.';
         }
         #region [combine-documents]
         field(5079470; "BET FN Next Combine Doc. Date"; Date)
