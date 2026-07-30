@@ -1,0 +1,444 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:oasis:names:tc:xliff:document:1.2 xliff-core-1.2-transitional.xsd">
+  <file datatype="xml" source-language="en-US" target-language="de-DE" original="BE-terna Fashion Item Correction">
+    <body>
+      <group id="body">
+        <trans-unit id="Table 1550246657 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item Correction Entry</source><target>Artikelkorrekturposten</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Correction Entry - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1550246657 - Field 2333701376 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the field number that should be corrected on the item or item variant.</source><target>Gibt die Feldnummer an, die für den Artikel oder die Artikelvariante korrigiert werden soll.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Correction Entry - Field Change Field - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 1550246657 - Field 2333701376 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Change Field</source><target>Zu änderndes Feld</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Correction Entry - Field Change Field - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1550246657 - Field 1518261666 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies whether this correction entry has been processed.</source><target>Gibt an, ob dieser Korrekturposten verarbeitet wurde.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Correction Entry - Field Correction Done - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 1550246657 - Field 1518261666 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Correction Done</source><target>Korrektur durchgeführt</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Correction Entry - Field Correction Done - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1550246657 - Field 3502936670 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the date when this correction entry was marked as processed.</source><target>Gibt das Datum an, an dem dieser Korrekturposten als verarbeitet gekennzeichnet wurde.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Correction Entry - Field Correction Done Date - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 1550246657 - Field 3502936670 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Correction Done Date</source><target>Korrekturdatum</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Correction Entry - Field Correction Done Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1550246657 - Field 1053462195 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the user who processed this correction entry.</source><target>Gibt den Benutzer an, der diesen Korrekturposten verarbeitet hat.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Correction Entry - Field Correction Done From User - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 1550246657 - Field 1053462195 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Correction Done From User</source><target>Korrektur durch Benutzer</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Correction Entry - Field Correction Done From User - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1550246657 - Field 2144485885 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the time when this correction entry was marked as processed.</source><target>Gibt die Uhrzeit an, zu der dieser Korrekturposten als verarbeitet gekennzeichnet wurde.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Correction Entry - Field Correction Done Time - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 1550246657 - Field 2144485885 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Correction Done Time</source><target>Korrekturuhrzeit</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Correction Entry - Field Correction Done Time - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1550246657 - Field 4135646586 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the type of correction that this entry represents. This determines which document or process will be used to apply the correction.</source><target>Gibt die Korrekturart dieses Postens an. Sie bestimmt, welcher Beleg oder Prozess zum Anwenden der Korrektur verwendet wird.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Correction Entry - Field Correction Type - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 1550246657 - Field 4135646586 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Correction Type</source><target>Korrekturart</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Correction Entry - Field Correction Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1550246657 - Field 3461834954 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies additional details about this correction entry.</source><target>Gibt zusätzliche Details zu diesem Korrekturposten an.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Correction Entry - Field Description - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 1550246657 - Field 3461834954 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Description</source><target>Beschreibung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Correction Entry - Field Description - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1550246657 - Field 883711285 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the unique entry number of this item correction entry.</source><target>Gibt die eindeutige laufende Nummer dieses Artikelkorrekturpostens an.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Correction Entry - Field Entry No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 1550246657 - Field 883711285 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Entry No.</source><target>Lfd. Nr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Correction Entry - Field Entry No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1550246657 - Field 2842094365 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shows the current description of the related item.</source><target>Zeigt die aktuelle Beschreibung des zugehörigen Artikels an.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Correction Entry - Field Item Description - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 1550246657 - Field 2842094365 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item Description</source><target>Artikelbeschreibung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Correction Entry - Field Item Description - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1550246657 - Field 568743302 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the item that this correction entry applies to.</source><target>Gibt den Artikel an, auf den sich dieser Korrekturposten bezieht.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Correction Entry - Field Item No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 1550246657 - Field 568743302 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item No.</source><target>Artikelnr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Correction Entry - Field Item No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1550246657 - Field 2432660905 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value that should replace the old value when the correction is processed.</source><target>Gibt den Wert an, der bei der Verarbeitung der Korrektur den alten Wert ersetzen soll.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Correction Entry - Field New Value - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 1550246657 - Field 2432660905 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>New Value</source><target>Neuer Wert</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Correction Entry - Field New Value - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1550246657 - Field 3205443024 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value that existed before this correction entry was created.</source><target>Gibt den Wert an, der vor dem Erstellen dieses Korrekturpostens vorhanden war.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Correction Entry - Field Old Value - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 1550246657 - Field 3205443024 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Old Value</source><target>Alter Wert</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Correction Entry - Field Old Value - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1550246657 - Field 3450651614 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the item variant that this correction applies to. If blank, the correction applies to the item only.</source><target>Gibt die Artikelvariante an, für die diese Korrektur gilt. Wenn das Feld leer ist, gilt die Korrektur nur für den Artikel.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Correction Entry - Field Variant Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 1550246657 - Field 3450651614 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Variant Code</source><target>Variantencode</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Item Correction Entry - Field Variant Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3419950633 - Method 2708515451 - NamedType 42439012" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Start Item Correction. Continue?</source><target>Artikelkorrektur starten. Möchten Sie fortfahren?</target>
+          <note from="Developer" annotates="general" priority="2">Confirmation shown before starting item correction.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Item Correction Facade - Method ConfirmStartItemCorrection - NamedType StartCorrectionQst</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3419950633 - Method 2872927106 - NamedType 2360118811" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Update %1</source><target>%1 aktualisieren</target>
+          <note from="Developer" annotates="general" priority="2">%1=Field Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Item Correction Facade - Method CreateEntryLine - NamedType UpdateTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3419950633 - Method 2872927106 - NamedType 1369133989" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Update %1</source><target>%1 aktualisieren</target>
+          <note from="Developer" annotates="general" priority="2">%1=Field Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Item Correction Facade - Method CreateEntryLine - NamedType UpdateLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3419950633 - Method 3909056175 - NamedType 1693798430" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item Correction is not active.</source><target>Die Artikelkorrektur ist nicht aktiv.</target>
+          <note from="Developer" annotates="general" priority="2">Shown when item correction is disabled in Fashion Setup.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Item Correction Facade - Method IsItemCorrectionActive - NamedType ItemCorrectionInactiveLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3419950633 - Method 3909056175 - NamedType 3034570745" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Activate the Use Item Correction field in Fashion Setup before using Item Correction.</source><target>Aktivieren Sie das Feld „Artikelkorrektur verwenden“ in der Fashion Einrichtung, bevor Sie die Artikelkorrektur verwenden.</target>
+          <note from="Developer" annotates="general" priority="2">Shown when item correction is disabled in Fashion Setup.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Item Correction Facade - Method IsItemCorrectionActive - NamedType ActivateItemCorrectionErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3419950633 - Method 3909056175 - NamedType 813807799" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Open Fashion Setup</source><target>Fashion Einrichtung öffnen</target>
+          <note from="Developer" annotates="general" priority="2">Navigation action caption to open the Fashion Setup page.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Item Correction Facade - Method IsItemCorrectionActive - NamedType OpenFashionSetupLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3419950633 - Method 17072828 - NamedType 1932569299" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item Correction successful</source><target>Artikelkorrektur erfolgreich</target>
+          <note from="Developer" annotates="general" priority="2">Shown after item correction finished successfully.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Item Correction Facade - Method ShowItemCorrectionSuccessMessage - NamedType ItemCorrectionSuccessMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 386979647 - Method 1887066728 - NamedType 984628429" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item Correction</source><target>Artikelkorrektur</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Item Correction Mgt - Method ChangeDataPerItem - NamedType ItemCorrectionTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 386979647 - Method 3870862177 - NamedType 2887036871" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No data to correct.</source><target>Keine zu korrigierenden Daten vorhanden.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Item Correction Mgt - Method QueryItemsToModify - NamedType NoDataToCorrectMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 329181284 - Method 1622574100 - NamedType 3569966352" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Activates the Item Correction app and migrates processed correction entries between legacy and new tables.</source><target>Aktiviert die App „Artikelkorrektur“ und migriert verarbeitete Korrekturposten zwischen den bisherigen und den neuen Tabellen.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Use Item Correction - Method GetUpgradeDescription - NamedType DescriptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Page 1550246657 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item Correction Entry</source><target>Artikelkorrekturposten</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Item Correction Entry - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1550246657 - Control 2528215492 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies when the record was created.</source><target>Gibt an, wann der Datensatz erstellt wurde.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Item Correction Entry - Control System Created At - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1550246657 - Control 2528215492 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Created At</source><target>Erstellt am</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Item Correction Entry - Control System Created At - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Query 1257773285 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item Correction</source><target>Artikelkorrektur</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Query Item Correction - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2828499092 - Action 1788680150 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3289859373">
+          <source>Opens item correction entries for the selected item.</source><target>Öffnet die Artikelkorrekturposten für den ausgewählten Artikel.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension ItemCorr Bundle Card Ext - Action BETFNItemCorrectionEntries - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2828499092 - Action 1788680150 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3289859373">
+          <source>Correction Entries</source><target>Korrekturposten</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension ItemCorr Bundle Card Ext - Action BETFNItemCorrectionEntries - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2015587298 - Action 1788680150 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1823209591">
+          <source>Opens item correction entries for the selected item.</source><target>Öffnet die Artikelkorrekturposten für den ausgewählten Artikel.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension ItemCorr Bundle List Ext - Action BETFNItemCorrectionEntries - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2015587298 - Action 1788680150 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1823209591">
+          <source>Correction Entries</source><target>Korrekturposten</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension ItemCorr Bundle List Ext - Action BETFNItemCorrectionEntries - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2769106035 - Action 3795884436 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
+          <source>Starts the item correction process for the selected item.</source><target>Startet den Artikelkorrekturprozess für den ausgewählten Artikel.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension ItemCorr Item Card Ext - Action BETFNStartItemCorrection - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2769106035 - Action 3795884436 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
+          <source>Start Item Correction</source><target>Artikelkorrektur starten</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension ItemCorr Item Card Ext - Action BETFNStartItemCorrection - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2769106035 - Action 1788680150 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
+          <source>Opens item correction entries for the selected item.</source><target>Öffnet die Artikelkorrekturposten für den ausgewählten Artikel.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension ItemCorr Item Card Ext - Action BETFNItemCorrectionEntries - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2769106035 - Action 1788680150 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
+          <source>Correction Entries</source><target>Korrekturposten</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension ItemCorr Item Card Ext - Action BETFNItemCorrectionEntries - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3426815985 - Action 1788680150 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4178721393">
+          <source>Opens item correction entries for the selected item.</source><target>Öffnet die Artikelkorrekturposten für den ausgewählten Artikel.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension ItemCorr Item List Ext - Action BETFNItemCorrectionEntries - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3426815985 - Action 1788680150 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4178721393">
+          <source>Correction Entries</source><target>Korrekturposten</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension ItemCorr Item List Ext - Action BETFNItemCorrectionEntries - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1720854349 - Action 1788680150 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2782619524">
+          <source>Opens item correction entries for the selected item.</source><target>Öffnet die Artikelkorrekturposten für den ausgewählten Artikel.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension ItemCorr Model Card Ext - Action BETFNItemCorrectionEntries - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1720854349 - Action 1788680150 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2782619524">
+          <source>Correction Entries</source><target>Korrekturposten</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension ItemCorr Model Card Ext - Action BETFNItemCorrectionEntries - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 111238038 - Field 329181284 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3778302012">
+          <source>Specifies if item correction is active.</source><target>Gibt an, ob die Artikelkorrektur aktiv ist.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension ItemCorr Fashion Setup - Field Use Item Correction - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 111238038 - Field 329181284 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3778302012">
+          <source>Use Item Correction</source><target>Artikelkorrektur verwenden</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension ItemCorr Fashion Setup - Field Use Item Correction - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1257773285 - EnumValue 4288768522 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Identification Card</source><target>Identifikationskarte</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Item Correction - EnumValue Identification Card - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1257773285 - EnumValue 4089294192 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item Ledger Entry</source><target>Artikelposten</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Item Correction - EnumValue Item Ledger Entry - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1257773285 - EnumValue 1310626057 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Journal Line</source><target>Buch.-Blattzeile</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Item Correction - EnumValue Journal Line - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1257773285 - EnumValue 2160132758 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Nonstock Item</source><target>Katalogartikel</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Item Correction - EnumValue Nonstock Item - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1257773285 - EnumValue 2849845978 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Physical Inventory Ledger Entry</source><target>Inventurposten</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Item Correction - EnumValue Physical Inventory Ledger Entry - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1257773285 - EnumValue 2816042011 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Posted Price Management Line</source><target>Gebuchte Preisverwaltungszeile</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Item Correction - EnumValue Posted Price Management Line - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1257773285 - EnumValue 2997002754 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Posted Warehouse Receipt Line</source><target>Gebuchte Lagereingangszeile</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Item Correction - EnumValue Posted Warehouse Receipt Line - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1257773285 - EnumValue 2951303806 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Posted Warehouse Shipment Line</source><target>Gebuchte Lagerausgangszeile</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Item Correction - EnumValue Posted Warehouse Shipment Line - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1257773285 - EnumValue 2964960979 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Price List Line</source><target>Preislistenzeile</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Item Correction - EnumValue Price List Line - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1257773285 - EnumValue 3272076054 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Purchase Credit Memo Line</source><target>Einkaufsgutschriftzeile</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Item Correction - EnumValue Purchase Credit Memo Line - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1257773285 - EnumValue 2475229392 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Purchase Invoice Line</source><target>Einkaufsrechnungszeile</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Item Correction - EnumValue Purchase Invoice Line - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1257773285 - EnumValue 1519909599 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Purchase Line</source><target>Einkaufszeile</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Item Correction - EnumValue Purchase Line - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1257773285 - EnumValue 2809873457 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Purchase Line Archive</source><target>Archivierte Einkaufszeile</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Item Correction - EnumValue Purchase Line Archive - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1257773285 - EnumValue 3001620619 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Purchase Receipt Line</source><target>Einkaufslieferzeile</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Item Correction - EnumValue Purchase Receipt Line - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1257773285 - EnumValue 3755718006 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Requisition Line</source><target>Bestellvorschlagszeile</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Item Correction - EnumValue Requisition Line - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1257773285 - EnumValue 1173465396 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Return Receipt Line</source><target>Rücksendungsannahmezeile</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Item Correction - EnumValue Return Receipt Line - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1257773285 - EnumValue 4118213496 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Return Shipment Line</source><target>Rücksendungszeile</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Item Correction - EnumValue Return Shipment Line - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1257773285 - EnumValue 4144290067 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sales Credit Memo Line</source><target>Verkaufsgutschriftzeile</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Item Correction - EnumValue Sales Credit Memo Line - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1257773285 - EnumValue 2079186865 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sales Invoice Line</source><target>Verkaufsrechnungszeile</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Item Correction - EnumValue Sales Invoice Line - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1257773285 - EnumValue 2574427010 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sales Line</source><target>Verkaufszeile</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Item Correction - EnumValue Sales Line - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1257773285 - EnumValue 2903552224 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sales Line Archive</source><target>Archivierte Verkaufszeile</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Item Correction - EnumValue Sales Line Archive - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1257773285 - EnumValue 1114148978 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sales Shipment Line</source><target>Verkaufslieferzeile</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Item Correction - EnumValue Sales Shipment Line - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1257773285 - EnumValue 882677961 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Stock depr. inventory</source><target>Bestandsabwertung Lager</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Item Correction - EnumValue Stock depr. inventory - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1257773285 - EnumValue 494646383 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Stockkeeping Unit</source><target>Bestandseinheit</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Item Correction - EnumValue Stockkeeping Unit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1257773285 - EnumValue 558353423 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Transfer Line</source><target>Umlagerungszeile</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Item Correction - EnumValue Transfer Line - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1257773285 - EnumValue 1903112923 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Transfer Receipt Line</source><target>Umlagerungseingangszeile</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Item Correction - EnumValue Transfer Receipt Line - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1257773285 - EnumValue 1496656855 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Transfer Shipment Line</source><target>Umlagerungsausgangszeile</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Item Correction - EnumValue Transfer Shipment Line - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1257773285 - EnumValue 467645625 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Value Entry</source><target>Wertposten</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Item Correction - EnumValue Value Entry - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1257773285 - EnumValue 3159546305 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Warehouse Receipt Line</source><target>Lagereingangszeile</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Item Correction - EnumValue Warehouse Receipt Line - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1257773285 - EnumValue 2540680960 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Warehouse Receipt Line Matrix</source><target>Lagereingangszeilenmatrix</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Item Correction - EnumValue Warehouse Receipt Line Matrix - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1257773285 - EnumValue 3659122181 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Warehouse Shipment Line</source><target>Lagerausgangszeile</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Item Correction - EnumValue Warehouse Shipment Line - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="EnumExtension 3489103737 - EnumValue 1059647900 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 42252997">
+          <source>Item Correction</source><target>Artikelkorrektur</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">EnumExtension Item Corr. Feature Keys - EnumValue BET FN Item Correction - Property Caption</note>
+        </trans-unit>
+      </group>
+    </body>
+  </file>
+</xliff>

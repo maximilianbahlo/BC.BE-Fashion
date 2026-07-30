@@ -1,0 +1,704 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:oasis:names:tc:xliff:document:1.2 xliff-core-1.2-transitional.xsd">
+  <file datatype="xml" source-language="en-US" target-language="de-DE" original="BE-terna-Fashion-Number-Series-Management">
+    <body>
+      <group id="body">
+        <trans-unit id="Table 2135230532 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No. Series Administration Black List</source><target>Sperrliste Nummernserienverwaltung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Admin. Black List - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2135230532 - Field 3997336476 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The name of the company for which the number series administration record applies.</source><target>Der Name des Mandanten, für den der Datensatz der Nummernserienverwaltung gilt.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Admin. Black List - Field Company Name - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2135230532 - Field 3997336476 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Company Name</source><target>Mandantenname</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Admin. Black List - Field Company Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2135230532 - Field 823559016 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The caption of the field.</source><target>Die Bezeichnung des Felds.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Admin. Black List - Field Field Caption - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2135230532 - Field 823559016 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Field Caption</source><target>Feldbezeichnung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Admin. Black List - Field Field Caption - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2135230532 - Field 3531868071 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The number of the field for which the number series is defined.</source><target>Die Nummer des Felds, für das die Nummernserie definiert ist.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Admin. Black List - Field Field No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2135230532 - Field 3531868071 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Field No.</source><target>Feldnr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Admin. Black List - Field Field No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2135230532 - Field 2201945376 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shows the obsolete state of the field.</source><target>Zeigt den Veraltet-Status des Felds an.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Admin. Black List - Field Field Obsolete State - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2135230532 - Field 2201945376 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Field Obsolete State</source><target>Veraltet-Status Feld</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Admin. Black List - Field Field Obsolete State - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2135230532 - Field 1393533604 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The caption of the table.</source><target>Die Bezeichnung der Tabelle.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Admin. Black List - Field Table Caption - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2135230532 - Field 1393533604 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Table Caption</source><target>Tabellenname</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Admin. Black List - Field Table Caption - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2135230532 - Field 3017471043 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The number of the table for which the number series is defined.</source><target>Die Nummer der Tabelle, für die die Nummernserie definiert ist.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Admin. Black List - Field Table No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2135230532 - Field 3017471043 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Table No.</source><target>Tabellennr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Admin. Black List - Field Table No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2135230532 - Field 3185815164 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shows the obsolete state of the table.</source><target>Zeigt den Veraltet-Status der Tabelle an.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Admin. Black List - Field Table Obsolete State - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2135230532 - Field 3185815164 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Table Obsolete State</source><target>Veraltet-Status Tabelle</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Admin. Black List - Field Table Obsolete State - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2305368502 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No. Series Administration</source><target>Nummernserienverwaltung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Administration - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2305368502 - Field 3997336476 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The name of the company for which the number series administration record applies.</source><target>Der Name des Mandanten, für den der Datensatz der Nummernserienverwaltung gilt.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Administration - Field Company Name - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2305368502 - Field 3997336476 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Company Name</source><target>Mandantenname</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Administration - Field Company Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2305368502 - Field 850753046 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Indicates whether the number series is date ordered.</source><target>Gibt an, ob die Nummernserie nach Datum geordnet ist.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Administration - Field Date Order - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2305368502 - Field 850753046 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Date Order</source><target>Datumsreihenfolge</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Administration - Field Date Order - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2305368502 - Field 3577534521 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Indicates whether the number series is the default.</source><target>Gibt an, ob die Nummernserie die Standardnummernserie ist.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Administration - Field Default Nos. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2305368502 - Field 3577534521 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Default Nos.</source><target>Standardnr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Administration - Field Default Nos. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2305368502 - Field 3353816324 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The ending number for the number series.</source><target>Die Endnummer der Nummernserie.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Administration - Field Ending No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2305368502 - Field 3353816324 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ending No.</source><target>Endnr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Administration - Field Ending No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2305368502 - Field 823559016 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The caption of the field.</source><target>Die Bezeichnung des Felds.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Administration - Field Field Caption - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2305368502 - Field 823559016 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Field Caption</source><target>Feldbezeichnung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Administration - Field Field Caption - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2305368502 - Field 3531868071 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The number of the field for which the number series is defined.</source><target>Die Nummer des Felds, für das die Nummernserie definiert ist.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Administration - Field Field No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2305368502 - Field 3531868071 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Field No.</source><target>Feldnr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Administration - Field Field No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2305368502 - Field 3531868071 - Method 1213635141 - NamedType 3346966063" size-unit="char" translate="yes" xml:space="preserve">
+          <source>TableNo=%1, No.=%2</source><target>Tabellennr.=%1, Nr.=%2</target>
+          <note from="Developer" annotates="general" priority="2">%1 is the table number and %2 is the field number.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Administration - Field Field No. - Method OnLookup - NamedType FieldKeyTxt</note>
+        </trans-unit>
+        <trans-unit id="Table 2305368502 - Field 2201945376 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shows the obsolete state of the field.</source><target>Zeigt den Veraltet-Status des Felds an.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Administration - Field Field Obsolete State - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2305368502 - Field 2201945376 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Field Obsolete State</source><target>Veraltet-Status Feld</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Administration - Field Field Obsolete State - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2305368502 - Field 299361462 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the implementation method for the number series.</source><target>Gibt die Implementierungsmethode für die Nummernserie an.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Administration - Field Implementation - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2305368502 - Field 299361462 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Implementation</source><target>Implementierung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Administration - Field Implementation - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2305368502 - Field 2364818100 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The increment value for the number series.</source><target>Die Schrittweite der Nummernserie.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Administration - Field Increment-by No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2305368502 - Field 2364818100 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Increment-by No.</source><target>Schrittweite</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Administration - Field Increment-by No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2305368502 - Field 1021068619 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The last date the number series was used.</source><target>Das letzte Datum, an dem die Nummernserie verwendet wurde.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Administration - Field Last Date Used - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2305368502 - Field 1021068619 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Last Date Used</source><target>Letztes verwendetes Datum</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Administration - Field Last Date Used - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2305368502 - Field 1021068619 - Method 2126772001 - NamedType 305063093" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The last date used cannot be earlier than the starting date.</source><target>Das letzte verwendete Datum darf nicht vor dem Startdatum liegen.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Administration - Field Last Date Used - Method OnValidate - NamedType LastDateUsedLowerStartingDateErr</note>
+        </trans-unit>
+        <trans-unit id="Table 2305368502 - Field 1279394486 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The last number used in the number series.</source><target>Die letzte in der Nummernserie verwendete Nummer.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Administration - Field Last No. Used - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2305368502 - Field 1279394486 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Last No. Used</source><target>Letzte verwendete Nr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Administration - Field Last No. Used - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2305368502 - Field 126224818 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Indicates whether manual numbers are allowed.</source><target>Gibt an, ob manuelle Nummern zulässig sind.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Administration - Field Manual Nos. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2305368502 - Field 126224818 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Manual Nos.</source><target>Manuelle Nr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Administration - Field Manual Nos. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2305368502 - Field 2354159539 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The code of the number series.</source><target>Der Code der Nummernserie.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Administration - Field No. Series Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2305368502 - Field 2354159539 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No. Series Code</source><target>Nummernseriencode</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Administration - Field No. Series Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2305368502 - Field 2823576572 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The company sign for the number series.</source><target>Das Mandantenzeichen für die Nummernserie.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Administration - Field No. Series Company Sign - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2305368502 - Field 2823576572 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No. Series Company Sign</source><target>Nummernserie Mandantenzeichen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Administration - Field No. Series Company Sign - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2305368502 - Field 2446830822 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The description of the number series.</source><target>Die Beschreibung der Nummernserie.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Administration - Field No. Series Description - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2305368502 - Field 2446830822 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No. Series Description</source><target>Nummernserienbeschreibung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Administration - Field No. Series Description - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2305368502 - Field 3997198689 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The length of the number in the number series.</source><target>Die Länge der Nummer in der Nummernserie.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Administration - Field No. Series No. Length - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2305368502 - Field 3997198689 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No. Series No. Length</source><target>Nummernserie Nummernlänge</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Administration - Field No. Series No. Length - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2305368502 - Field 2183133656 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The prefix for the number series.</source><target>Das Präfix der Nummernserie.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Administration - Field No. Series Prefix - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2305368502 - Field 2183133656 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No. Series Prefix</source><target>Nummernserienpräfix</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Administration - Field No. Series Prefix - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2305368502 - Field 1027642533 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The sequence of prefix for the number series.</source><target>Die Reihenfolge des Präfixes für die Nummernserie.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Administration - Field No. Series Prefix Sequence - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2305368502 - Field 1027642533 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No. Series Prefix Sequence</source><target>Nummernserie Präfixreihenfolge</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Administration - Field No. Series Prefix Sequence - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2305368502 - Field 3570474884 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The year sign for the number series.</source><target>Das Jahreszeichen für die Nummernserie.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Administration - Field No. Series Year Sign - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2305368502 - Field 3570474884 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No. Series Year Sign</source><target>Nummernserie Jahreszeichen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Administration - Field No. Series Year Sign - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2305368502 - Field 3208180638 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Indicates whether the number series administration record has been processed.</source><target>Gibt an, ob der Datensatz der Nummernserienverwaltung verarbeitet wurde.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Administration - Field Processed - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2305368502 - Field 3208180638 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Processed</source><target>Verarbeitet</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Administration - Field Processed - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2305368502 - Field 484481673 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The date when the number series administration record was processed.</source><target>Das Datum, an dem der Datensatz der Nummernserienverwaltung verarbeitet wurde.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Administration - Field Processed (Date) - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2305368502 - Field 484481673 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Processed (Date)</source><target>Verarbeitet (Datum)</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Administration - Field Processed (Date) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2305368502 - Field 4033089074 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The time when the number series administration record was processed.</source><target>Die Uhrzeit, zu der der Datensatz der Nummernserienverwaltung verarbeitet wurde.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Administration - Field Processed (Time) - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2305368502 - Field 4033089074 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Processed (Time)</source><target>Verarbeitet (Uhrzeit)</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Administration - Field Processed (Time) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2305368502 - Field 1312697310 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The user who processed the number series administration record.</source><target>Der Benutzer, der den Datensatz der Nummernserienverwaltung verarbeitet hat.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Administration - Field Processed (User) - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2305368502 - Field 1312697310 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Processed (User)</source><target>Verarbeitet (Benutzer)</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Administration - Field Processed (User) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2305368502 - Field 460889064 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The starting date for the number series.</source><target>Das Startdatum der Nummernserie.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Administration - Field Starting Date - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2305368502 - Field 460889064 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Starting Date</source><target>Startdatum</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Administration - Field Starting Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2305368502 - Field 2800826121 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The starting number for the number series.</source><target>Die Startnummer der Nummernserie.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Administration - Field Starting No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2305368502 - Field 2800826121 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Starting No.</source><target>Startnr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Administration - Field Starting No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2305368502 - Field 1393533604 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The caption of the table.</source><target>Die Bezeichnung der Tabelle.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Administration - Field Table Caption - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2305368502 - Field 1393533604 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Table Caption</source><target>Tabellenname</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Administration - Field Table Caption - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2305368502 - Field 3017471043 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The number of the table for which the number series is defined.</source><target>Die Nummer der Tabelle, für die die Nummernserie definiert ist.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Administration - Field Table No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2305368502 - Field 3017471043 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Table No.</source><target>Tabellennr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Administration - Field Table No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2305368502 - Field 3017471043 - Method 1213635141 - NamedType 2227178638" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Object Type=%1, Object ID=%2</source><target>Objektart=%1, Objekt-ID=%2</target>
+          <note from="Developer" annotates="general" priority="2">%1 is the object type and %2 is the object ID.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Administration - Field Table No. - Method OnLookup - NamedType ObjectKeyTxt</note>
+        </trans-unit>
+        <trans-unit id="Table 2305368502 - Field 3185815164 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shows the obsolete state of the table.</source><target>Zeigt den Veraltet-Status der Tabelle an.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Administration - Field Table Obsolete State - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2305368502 - Field 3185815164 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Table Obsolete State</source><target>Veraltet-Status Tabelle</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Administration - Field Table Obsolete State - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2305368502 - Field 976627620 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Indicates whether the number series administration record should be processed.</source><target>Gibt an, ob der Datensatz der Nummernserienverwaltung verarbeitet werden soll.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Administration - Field To Process - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2305368502 - Field 976627620 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>To Process</source><target>Zu verarbeiten</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Administration - Field To Process - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2305368502 - Field 3268100271 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The warning number for the number series.</source><target>Die Warnnummer der Nummernserie.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Administration - Field Warning No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2305368502 - Field 3268100271 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Warning No.</source><target>Warnnr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table No. Series Administration - Field Warning No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4195938788 - Method 4024795405 - NamedType 1472595924" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Copy all lines from one company to other companies (the lines of the selected target companies will be complete deleted!).\Continue?</source><target>Alle Zeilen aus einem Mandanten in andere Mandanten kopieren (die Zeilen der ausgewählten Zielmandanten werden vollständig gelöscht!).\Möchten Sie fortfahren?</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit No Series Admin Actions - Method CopyLinesFromOneCompanyToOtherCompanies - NamedType CopyFromCompanyToCompaniesQst</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4195938788 - Method 994656108 - NamedType 1821473834" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Set "Processed" to %1 for selected records?</source><target>„Verarbeitet“ für die ausgewählten Datensätze auf %1 setzen?</target>
+          <note from="Developer" annotates="general" priority="2">%1 - YES/NO</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit No Series Admin Actions - Method SetProcessed - NamedType SetProcessedQst</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4195938788 - Method 2920798502 - NamedType 2666381456" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Set "To Process" to %1 for selected records?</source><target>„Zu verarbeiten“ für die ausgewählten Datensätze auf %1 setzen?</target>
+          <note from="Developer" annotates="general" priority="2">%1 - YES/NO</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit No Series Admin Actions - Method SetToProcess - NamedType SetToProcessQst</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4195938788 - Method 519993553 - NamedType 2536007612" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Setup is not initialized. Should it be initialized now?</source><target>Die Einrichtung ist nicht initialisiert. Soll sie jetzt initialisiert werden?</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit No Series Admin Actions - Method TryEnsureSetupRecord - NamedType SetUpNotInitializedQst</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2673033421 - Method 2261435292 - NamedType 1317365392" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Record Not Found</source><target>Datensatz nicht gefunden</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit No Series Admin Error Helper - Method ThrowRecordNotFound - NamedType MissingRecordTitleErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2673033421 - Method 2261435292 - NamedType 578640536" size-unit="char" translate="yes" xml:space="preserve">
+          <source>A required %1 record could not be found.</source><target>Ein erforderlicher Datensatz %1 wurde nicht gefunden.</target>
+          <note from="Developer" annotates="general" priority="2">%1 is the table caption of the record that could not be found.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit No Series Admin Error Helper - Method ThrowRecordNotFound - NamedType MissingRecordErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2673033421 - Method 2261435292 - NamedType 768021560" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The required %1 record with key %2 could not be found while building the lookup data.</source><target>Der erforderliche Datensatz %1 mit dem Schlüssel %2 wurde beim Erstellen der Nachschlagedaten nicht gefunden.</target>
+          <note from="Developer" annotates="general" priority="2">%1 is the table caption and %2 is the key text of the record that could not be found.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit No Series Admin Error Helper - Method ThrowRecordNotFound - NamedType MissingRecordDetailedErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1236335983 - NamedType 1410881525" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Company Name=%1, Table No.=%2, Field No.=%3</source><target>Mandantenname=%1, Tabellennr.=%2, Feldnr.=%3</target>
+          <note from="Developer" annotates="general" priority="2">%1 is the company name, %2 is the table number, and %3 is the field number.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit No Series Admin Initialization - NamedType NoSeriesAdministrationKeyTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1236335983 - Method 2066709878 - NamedType 1703961999" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Initialize all? Existing records will be deleted.</source><target>Alle initialisieren? Vorhandene Datensätze werden gelöscht.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit No Series Admin Initialization - Method ConfirmInitialization - NamedType InitalizeDeleteExistingQst</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1236335983 - Method 2066709878 - NamedType 449422065" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Initialize only new? Existing records only will be deleted, if they are on black list.</source><target>Nur neue initialisieren? Vorhandene Datensätze werden nur gelöscht, wenn sie auf der Sperrliste stehen.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit No Series Admin Initialization - Method ConfirmInitialization - NamedType InitalizeOnlyNewQst</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1236335983 - Method 1175775724 - NamedType 4087405314" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Initialize fields for records? Existing default settings will be overwritten.</source><target>Felder für Datensätze initialisieren? Vorhandene Standardeinstellungen werden überschrieben.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit No Series Admin Initialization - Method InitializationNoSeriesAdministrationLinesWithExistingData - NamedType InitalizeWithExistingDataQst</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1236335983 - Method 2317580375 - NamedType 3641031930" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Initialize all? Existing records will be deleted.</source><target>Alle initialisieren? Vorhandene Datensätze werden gelöscht.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit No Series Admin Initialization - Method NewInitializationNoSeriesAdministrationBlackList - NamedType InitalizeAllQst</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3984785114 - NamedType 1410881525" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Company Name=%1, Table No.=%2, Field No.=%3</source><target>Mandantenname=%1, Tabellennr.=%2, Feldnr.=%3</target>
+          <note from="Developer" annotates="general" priority="2">%1 is the company name, %2 is the table number, and %3 is the field number.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit No Series Admin Processing - NamedType NoSeriesAdministrationKeyTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3984785114 - Method 2477879868 - NamedType 1998333957" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create No. Series and Update Setup Tables!\If No. Series Code exist new No. Serie lines would be deleted and created new.\Continue?</source><target>Nummernserien erstellen und Einrichtungstabellen aktualisieren!\Wenn der Nummernseriencode vorhanden ist, werden die Nummernserienzeilen gelöscht und neu erstellt.\Möchten Sie fortfahren?</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit No Series Admin Processing - Method CreateNoSeriesAndUpdateSetups - NamedType CreateNoSeriesDeleteOldLinesQst</note>
+        </trans-unit>
+        <trans-unit id="Page 1660080822 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Companies</source><target>Mandanten</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Company View - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1660080822 - Control 2961552353 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The name of the company.</source><target>Der Name des Mandanten.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Company View - Control Name - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2135230532 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No. Series Administration Black List</source><target>Sperrliste Nummernserienverwaltung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page No. Series Admin. Black List - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2135230532 - Action 3951948734 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Functions</source><target>Funktionen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page No. Series Admin. Black List - Action Function - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2135230532 - Action 3006866835 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>This will initialize the Blacklist. All existing records will be deleted.</source><target>Dadurch wird die Sperrliste initialisiert. Alle vorhandenen Datensätze werden gelöscht.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page No. Series Admin. Black List - Action InitializeAll - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2135230532 - Action 3006866835 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Initialize all</source><target>Alle initialisieren</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page No. Series Admin. Black List - Action InitializeAll - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2135230532 - Action 2994586240 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Process</source><target>Verarbeiten</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page No. Series Admin. Black List - Action ProcessGroup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3518906723 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No. Series Administrations</source><target>Nummernserienverwaltungen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page No. Series Administrations - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3518906723 - Control 2963217175 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies that a number assigned from the number series can later be deleted. This is practical for records, such as item cards and warehouse documents that, unlike financial transactions, can be deleted and cause gaps in the number sequence. This setting also means that new numbers will be generated and assigned in a faster, non-blocking way. NOTE: If an error occurs on a new record that will be assigned a number from such a number series when it is completed, the number in question will be lost, causing a gap in the sequence.</source><target>Gibt an, dass eine aus der Nummernserie zugewiesene Nummer später gelöscht werden kann. Dies ist praktisch für Datensätze wie Artikelkarten und Lagerbelege, die im Gegensatz zu Finanztransaktionen gelöscht werden können und dadurch Lücken in der Nummernfolge verursachen. Mit dieser Einstellung werden neue Nummern außerdem schneller und ohne Sperren erzeugt und zugewiesen. HINWEIS: Wenn bei einem neuen Datensatz ein Fehler auftritt, dem beim Abschließen eine Nummer aus einer solchen Nummernserie zugewiesen wird, geht die betreffende Nummer verloren und es entsteht eine Lücke in der Nummernfolge.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page No. Series Administrations - Control AllowGapsCtrl - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3518906723 - Control 2963217175 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Allow Gaps in Nos.</source><target>Lücken in Nummern zulassen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page No. Series Administrations - Control AllowGapsCtrl - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3518906723 - Action 1237868604 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Additional Functions</source><target>Weitere Funktionen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page No. Series Administrations - Action AdditionalFunctions - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3518906723 - Action 2715059889 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Executes the Copy Lines from Company to Other Companies action.</source><target>Führt die Aktion „Zeilen aus Mandant in andere Mandanten kopieren“ aus.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page No. Series Administrations - Action CopyLinesFromCompanyToOtherCompanies - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3518906723 - Action 2715059889 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Copy Lines from Company to Other Companies</source><target>Zeilen aus Mandant in andere Mandanten kopieren</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page No. Series Administrations - Action CopyLinesFromCompanyToOtherCompanies - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3518906723 - Action 3432751586 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Resets the "To Process" flag for the selected records, indicating that they should not be included in the next processing run.</source><target>Setzt das Kennzeichen „Zu verarbeiten“ für die ausgewählten Datensätze zurück und gibt damit an, dass sie nicht in den nächsten Verarbeitungslauf einbezogen werden sollen.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page No. Series Administrations - Action ResetProcess - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3518906723 - Action 3432751586 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reset To Process</source><target>„Zu verarbeiten“ zurücksetzen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page No. Series Administrations - Action ResetProcess - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3518906723 - Action 2904941281 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Resets the "Processed" flag for the selected records, indicating that they have not been processed.</source><target>Setzt das Kennzeichen „Verarbeitet“ für die ausgewählten Datensätze zurück und gibt damit an, dass sie nicht verarbeitet wurden.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page No. Series Administrations - Action ResetProcessed - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3518906723 - Action 2904941281 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reset Processed</source><target>„Verarbeitet“ zurücksetzen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page No. Series Administrations - Action ResetProcessed - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3518906723 - Action 3687999931 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sets the "To Process" flag for the selected records, indicating that they should be included in the next processing run.</source><target>Setzt das Kennzeichen „Zu verarbeiten“ für die ausgewählten Datensätze und gibt damit an, dass sie in den nächsten Verarbeitungslauf einbezogen werden sollen.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page No. Series Administrations - Action SetProcess - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3518906723 - Action 3687999931 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Set To Process</source><target>Zur Verarbeitung kennzeichnen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page No. Series Administrations - Action SetProcess - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3518906723 - Action 994656108 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sets the "Processed" flag for the selected records, indicating that they have been processed.</source><target>Setzt das Kennzeichen „Verarbeitet“ für die ausgewählten Datensätze und gibt damit an, dass sie verarbeitet wurden.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page No. Series Administrations - Action SetProcessed - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3518906723 - Action 994656108 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Set Processed</source><target>Als verarbeitet kennzeichnen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page No. Series Administrations - Action SetProcessed - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3518906723 - Action 1929393835 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Functions</source><target>Funktionen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page No. Series Administrations - Action Functions - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3518906723 - Action 3091021326 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Creates new number series and assigns them to the setup tables. Existing no. serie lines are deleted and replaced. The action is performed for all companies.</source><target>Erstellt neue Nummernserien und ordnet sie den Einrichtungstabellen zu. Vorhandene Nummernserienzeilen werden gelöscht und ersetzt. Die Aktion wird für alle Mandanten ausgeführt.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page No. Series Administrations - Action CreateNoSeriesAndAssignDeleteExistingNoSerieLines - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3518906723 - Action 3091021326 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create No. Series and Assign to setups (delete existing No. Serie lines)</source><target>Nummernserien erstellen und Einrichtungen zuordnen (vorhandene Nummernserienzeilen löschen)</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page No. Series Administrations - Action CreateNoSeriesAndAssignDeleteExistingNoSerieLines - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3518906723 - Action 4228744302 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Creates new number series and assigns them to the setup tables. no. serie lines are added. The action is performed for all companies.</source><target>Erstellt neue Nummernserien und ordnet sie den Einrichtungstabellen zu. Nummernserienzeilen werden hinzugefügt. Die Aktion wird für alle Mandanten ausgeführt.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page No. Series Administrations - Action CreateNoSeriesAndAssignUpdateExistingNoSerieLines - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3518906723 - Action 4228744302 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create No. Series and Assign to setups (update existing No. Serie lines)</source><target>Nummernserien erstellen und Einrichtungen zuordnen (vorhandene Nummernserienzeilen aktualisieren)</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page No. Series Administrations - Action CreateNoSeriesAndAssignUpdateExistingNoSerieLines - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3518906723 - Action 870757236 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Define combinations of tables and fields that should be blocked from having number series assigned to them. This is necessary when there are specific tables and fields that should not have number series, for example for regulatory reasons.</source><target>Definiert Kombinationen aus Tabellen und Feldern, denen keine Nummernserien zugeordnet werden dürfen. Dies ist erforderlich, wenn bestimmte Tabellen und Felder beispielsweise aus rechtlichen Gründen keine Nummernserien erhalten sollen.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page No. Series Administrations - Action DefineBlackList - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3518906723 - Action 870757236 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Define Black List (if it is necessary)</source><target>Sperrliste definieren (falls erforderlich)</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page No. Series Administrations - Action DefineBlackList - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3518906723 - Action 3103603932 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Deletes all existing No. Series Administration records and reinitializes them for the selected companies. The system searches for all table fields that reference No. Series in setup tables and creates new administration records for each valid combination, skipping entries that are on the black list. A confirmation dialog and a company selection are shown before any changes are made.</source><target>Löscht alle vorhandenen Datensätze der Nummernserienverwaltung und initialisiert sie für die ausgewählten Mandanten neu. Das System sucht alle Tabellenfelder in Einrichtungstabellen, die auf Nummernserien verweisen, und erstellt für jede gültige Kombination einen neuen Verwaltungsdatensatz. Einträge auf der Sperrliste werden übersprungen. Vor Änderungen werden ein Bestätigungsdialog und eine Mandantenauswahl angezeigt.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page No. Series Administrations - Action InitalizeAll - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3518906723 - Action 3103603932 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Initialize All</source><target>Alle initialisieren</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page No. Series Administrations - Action InitalizeAll - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3518906723 - Action 1172894275 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Populates all existing records in the No. Series table based on the current field values ​​within the selected tenants and their setup fields. During this process, the current no. series code is extracted from each field in the tables, and the records are updated with the corresponding number series code, description, settings (default numbers, manual numbers, etc.), and other configuration data derived from the number series definition. Existing settings are overwritten by these default values.</source><target>Füllt alle vorhandenen Datensätze in der Tabelle „Nummernserie“ anhand der aktuellen Feldwerte der ausgewählten Mandanten und ihrer Einrichtungsfelder. Dabei wird der aktuelle Nummernseriencode aus jedem Tabellenfeld ermittelt. Die Datensätze werden mit dem entsprechenden Nummernseriencode, der Beschreibung, den Einstellungen (Standardnummern, manuelle Nummern usw.) und weiteren aus der Nummernseriendefinition abgeleiteten Konfigurationsdaten aktualisiert. Vorhandene Einstellungen werden durch diese Standardwerte überschrieben.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page No. Series Administrations - Action InitializeWithExistingData - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3518906723 - Action 1172894275 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Initialize with existing data</source><target>Mit vorhandenen Daten initialisieren</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page No. Series Administrations - Action InitializeWithExistingData - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3518906723 - Action 419426744 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Information</source><target>Information</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page No. Series Administrations - Action Information - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3518906723 - Action 4007289061 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Opens the No. Series Setup page for the selected record, allowing you to view and edit the number series configuration for the specific table and field combination.</source><target>Öffnet die Seite „Nummernserieneinrichtung“ für den ausgewählten Datensatz, auf der Sie die Nummernserienkonfiguration für die jeweilige Tabellen- und Feldkombination anzeigen und bearbeiten können.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page No. Series Administrations - Action OpenSetup - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3518906723 - Action 4007289061 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Open Setup Table</source><target>Einrichtungstabelle öffnen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page No. Series Administrations - Action OpenSetup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3518906723 - Action 1226075049 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Additional Functions</source><target>Weitere Funktionen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page No. Series Administrations - Action AdditionalFunctionsGroup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3518906723 - Action 3675565197 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Information</source><target>Information</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page No. Series Administrations - Action InformationGroup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3518906723 - Action 2994586240 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Process</source><target>Verarbeiten</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page No. Series Administrations - Action ProcessGroup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1027642533 - EnumValue 1578906900 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Company + Prefix + Year</source><target>Mandant + Präfix + Jahr</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum No. Series Prefix Sequence - EnumValue Company + Prefix + Year - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1027642533 - EnumValue 2791794092 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Company + Year + Prefix</source><target>Mandant + Jahr + Präfix</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum No. Series Prefix Sequence - EnumValue Company + Year + Prefix - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1027642533 - EnumValue 2150637012 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Prefix + Company + Year</source><target>Präfix + Mandant + Jahr</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum No. Series Prefix Sequence - EnumValue Prefix + Company + Year - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1027642533 - EnumValue 2681192564 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Prefix + Year + Company</source><target>Präfix + Jahr + Mandant</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum No. Series Prefix Sequence - EnumValue Prefix + Year + Company - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1027642533 - EnumValue 9664828 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Year + Company + Prefix</source><target>Jahr + Mandant + Präfix</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum No. Series Prefix Sequence - EnumValue Year + Company + Prefix - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1027642533 - EnumValue 254153084 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Year + Prefix + Company</source><target>Jahr + Präfix + Mandant</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum No. Series Prefix Sequence - EnumValue Year + Prefix + Company - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1047804148 - Property 2879900210" maxwidth="30" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No. Series Admin</source><target>Nummernserienverwaltung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet NoSeries - Admin - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 4285772050 - Property 2879900210" maxwidth="30" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No. Series User</source><target>Nummernserie Benutzer</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet NoSeries - User - Property Caption</note>
+        </trans-unit>
+      </group>
+    </body>
+  </file>
+</xliff>
