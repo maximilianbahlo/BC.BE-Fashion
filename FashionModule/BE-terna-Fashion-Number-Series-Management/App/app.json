@@ -1,6 +1,6 @@
 {
   "id": "ece3ad25-7278-4bae-a8eb-64ff12abc06a",
-  "name": "BE-terna-Fashion-Number-Series-Management",
+  "name": "BE-terna Fashion Number Series Management",
   "publisher": "BE-terna",
   "version": "28.0.0.0",
   "brief": "BE-terna Fashion Number Series Management",
@@ -8,7 +8,7 @@
   "applicationInsightsConnectionString": "InstrumentationKey=90db2c02-dcd5-4871-a99c-dbef52f73777;IngestionEndpoint=https://westeurope-5.in.applicationinsights.azure.com/;LiveEndpoint=https://westeurope.livediagnostics.monitor.azure.com/;ApplicationId=d06755f4-271d-4fd3-ab55-934b4f4288c0",
   "privacyStatement": "https://www.be-terna.com/legal",
   "EULA": "https://www.be-terna.com/eula",
-  "help": "https://fashion.help.be-terna.com/",
+  "help": "https://bc.help.be-terna.com/",
   "url": "https://www.be-terna.com/be-fashion/",
   "contextSensitiveHelpUrl": "https://bc.help.be-terna.com/",
   "logo": "images/logo.png",

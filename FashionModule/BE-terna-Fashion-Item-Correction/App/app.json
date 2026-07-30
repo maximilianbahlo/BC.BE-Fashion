@@ -1,6 +1,6 @@
 {
   "id": "6c23e1f7-5af6-46ac-9a32-471d7f331214",
-  "name": "BE-terna-Fashion-Item-Correction",
+  "name": "BE-terna Fashion Item Correction",
   "publisher": "BE-terna",
   "version": "28.0.0.0",
   "brief": "BE-terna Fashion Item Correction",
@@ -8,7 +8,7 @@
   "description": "This extension provides item correction functionality for the BE-terna Fashion solution",
   "privacyStatement": "https://www.be-terna.com/legal",
   "EULA": "https://www.be-terna.com/eula",
-  "help": "https://fashion.help.be-terna.com/",
+  "help": "https://bc.help.be-terna.com/",
   "url": "https://www.be-terna.com/be-fashion/",
   "logo": ".resource/logo.png",
   "contextSensitiveHelpUrl": "https://bc.help.be-terna.com/",

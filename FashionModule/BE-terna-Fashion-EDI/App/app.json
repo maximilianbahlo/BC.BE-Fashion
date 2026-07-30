@@ -7,7 +7,7 @@
   "description": "This extension provides EDI (Electronic Data Interchange) functionality for the BE-terna Fashion solution, enabling seamless integration and automated data exchange with business partners.",
   "privacyStatement": "https://www.be-terna.com/legal",
   "EULA": "https://www.be-terna.com/eula",
-  "help": "https://fashion.help.be-terna.com/",
+  "help": "https://bc.help.be-terna.com/",
   "url": "https://www.be-terna.com/be-fashion/",
   "logo": ".resource/logo.png",
   "contextSensitiveHelpUrl": "https://bc.help.be-terna.com/",
