@@ -1710,7 +1710,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
         BinContent: Record "Bin Content";
         Location: Record Location;
         MoreBinsTxt: Label ' (%1 more bins)', Comment = '%1';
-        QtyOnBinTxt: Label '%1: %2 times on', Comment = '%1 %2';
+        QtyOnBinTxt: Label 'Quantity: %1 on bin: %2', Comment = '%1 %2';
         ZoneFilter: Text;
     begin
         if (BETFNMDEProcess."Item No." = '') or (BETFNMDEProcess."Variant Code" = '') then
@@ -1737,7 +1737,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
             BETFNMDEProcess."First Bin allready ass. Desc." := BinContent."BET FN Bin Description";
             BinContent.CalcFields(Quantity);
             BETFNMDEProcess."First Bin allready ass. Qty" := BinContent.Quantity;
-            BETFNMDEProcess."First Bin Text" := StrSubstNo(QtyOnBinTxt, BinContent."BET FN Bin Description", Format(BinContent.Quantity));
+            BETFNMDEProcess."First Bin Text" := StrSubstNo(QtyOnBinTxt, Format(BinContent.Quantity), BinContent."BET FN Bin Description");
 
             OnAfterSetFieldsOnBETFNMDEProcess(BETFNMDEProcess, Location, BinContent);
 
