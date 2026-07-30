@@ -339,6 +339,7 @@ codeunit 92057 WarehouseHelper
     begin
         LibraryWarehouse.CreateLocationWMS(Location, true, false, false, true, true);
         Location."Directed Put-away and Pick" := true;
+        Location."Use Put-away Worksheet" := true;
         Location.Modify();
 
         CreateMDEZonesForLocation(Location, CreatedZones);
