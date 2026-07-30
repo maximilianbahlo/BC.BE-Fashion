@@ -327,6 +327,7 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
             FinishOrderSplitDocument(PurchaseOrderSplitHeader_PT);
         end;
 
+        OnAfterCreateOrderFromOrderSplitDocument(PurchaseOrderSplitHeader_PT, SrcPurchaseHeader_LT, DstPurchaseHeader_LT, OrderCreated_L);
         exit(OrderCreated_L);
     end;
 
@@ -1004,6 +1005,12 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
     [IntegrationEvent(false, false)]
     local procedure OnAfterFinishOrderSplitDocument(var PurchaseOrderSplitHeader: Record "BET FN Purchase Order Spt Hdr")
     begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCreateOrderFromOrderSplitDocument(var PurchaseOrderSplitHeader: Record "BET FN Purchase Order Spt Hdr"; var SrcPurchaseHeader: Record "Purchase Header"; var DstPurchaseHeader: Record "Purchase Header"; var OrderCreated: Boolean)
+    begin
+
     end;
 }
 
