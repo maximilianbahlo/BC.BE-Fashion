@@ -57,7 +57,7 @@ page 5407673 "BET FN MDE Activities"
                     }
                     action("Warehouse Pick (Choosen)")
                     {
-                        Caption = 'Warehouse Pick (Choosen)';
+                        Caption = 'Warehouse Pick';
                         Image = TileGreen;
                         RunObject = page "BET FN MDE Whse Pick Activs";
                         ToolTip = 'Overview over the status of Picking and the possibility to start the picking.';
@@ -71,7 +71,7 @@ page 5407673 "BET FN MDE Activities"
                     }
                     action("Warehouse Neg. Adjustment")
                     {
-                        Caption = 'Warehouse Adjustment';
+                        Caption = 'Warehouse Correction';
                         RunObject = page "BET FN MDE Whse Cor Selection";
                         ToolTip = 'Record a positive or a negative Warehouse adjustment.';
                         Image = TileBlue;
