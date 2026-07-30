@@ -106948,7 +106948,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Package Header - Field Shipping Unit Description - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 571664850 - Field 513339096 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Status.</source>
+          <source>Specifies the status of the package during the picking process. Picking with mobile devices is only possible if the status is Open.</source>
           <target state="needs-adaptation">Gibt den Status des Pakets während der Kommissionierung an. Die Kommissionierung mit MDE ist nur im Status 'Offen' möglich.</target>
           <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
@@ -173567,8 +173567,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE Post Documents - Method SetFirstCurrentBin - NamedType MoreBinsTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 2637776541 - Method 1829811040 - NamedType 652066580" size-unit="char" translate="yes" xml:space="preserve">
-          <source>%1: %2 times on</source>
-          <target>%1: liegt %2 mal auf</target>
+          <source>Quantity: %1 on bin: %2</source>
+          <target state="translated">Menge: %1 auf Lagerplatz: %2</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2">%1 %2</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE Post Documents - Method SetFirstCurrentBin - NamedType QtyOnBinTxt</note>
         </trans-unit>
@@ -220607,8 +220608,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Activities - Action Warehouse Neg. Adjustment - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3990030520 - Action 2793596036 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Warehouse Adjustment</source>
-          <target>Lagerabgang/Zugang</target>
+          <source>Warehouse Correction</source>
+          <target state="translated">Lagerkorrektur</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Activities - Action Warehouse Neg. Adjustment - Property Caption</note>
         </trans-unit>
@@ -220619,8 +220621,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Activities - Action Warehouse Pick (Choosen) - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3990030520 - Action 443438922 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Warehouse Pick (Choosen)</source>
-          <target>Kommissionierung</target>
+          <source>Warehouse Pick</source>
+          <target state="translated">Kommissionierung</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Activities - Action Warehouse Pick (Choosen) - Property Caption</note>
         </trans-unit>
@@ -221908,6 +221911,24 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Package Information - Action Category_Report - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 1379135638 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>MDE Package Statistic Detail</source>
+          <target state="translated">MDE Paket Statistik Details</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Package Stat. Det. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1379135638 - Control 3611330188 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies information for colour and size.</source>
+          <target state="translated">Gibt Information zu Farbe und Größe an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Package Stat. Det. - Control Colour - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1379135638 - Control 3611330188 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Variant Information</source>
+          <target state="translated">Varianteninformation</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Package Stat. Det. - Control Colour - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 1796352413 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>MDE Package Statistic</source>
           <target>MDE Paket Statistik</target>
@@ -222754,6 +222775,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Pick Whse Activity - Action Warehouse Picks per Bin - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 90225326 - Action 3568569393 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Opens a list of all warehouse picks for the current bin.</source>
+          <target state="translated">Öffnet eine Liste aller Kommissionierungen für den aktuellen Lagerplatz.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Pick Whse Activity - Action Warehouse Picks per Bin 2 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 90225326 - Action 3568569393 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Warehouse Picks per Bin</source>
+          <target state="translated">Kommissionierung pro Lagerplatz</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Pick Whse Activity - Action Warehouse Picks per Bin 2 - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 90225326 - Action 1587086413 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Information</source>
           <target>Informationen</target>
@@ -223168,6 +223201,12 @@
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Scan Whse Receipt - NamedType ScanValueNotImplementedErr</note>
         </trans-unit>
+        <trans-unit id="Page 1755523239 - NamedType 2923396937" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Scan/Choose Location</source>
+          <target state="translated">Scanne/Wähle Lagerort</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Scan Whse Receipt - NamedType SelectLocationLbl</note>
+        </trans-unit>
         <trans-unit id="Page 1755523239 - NamedType 1092474337" size-unit="char" translate="yes" xml:space="preserve">
           <source>The value %1 is no valid %2.</source>
           <target>Der eingegebene Wert %1 ist kein gültiger %2.</target>
@@ -223191,24 +223230,6 @@
           <target>Es wurde ein ungültiger Wert gescannt.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Scan Whse Receipt - Method PlaySound - NamedType ScanValueIsNotValidErr</note>
-        </trans-unit>
-        <trans-unit id="Page 1755523239 - Method 2031976332 - NamedType 3673262480" size-unit="char" translate="yes" xml:space="preserve">
-          <source>%1 %2 (%3 | %4)</source>
-          <target>%1 %2 (%3 | %4)</target>
-          <note from="Developer" annotates="general" priority="2">%1 %2 %3 %4</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Scan Whse Receipt - Method ValidateButton - NamedType FirstLineCapLbl</note>
-        </trans-unit>
-        <trans-unit id="Page 1755523239 - Method 97918493 - NamedType 3673262480" size-unit="char" translate="yes" xml:space="preserve">
-          <source>%1 %2 (%3 | %4)</source>
-          <target>%1 %2 (%3 | %4)</target>
-          <note from="Developer" annotates="general" priority="2">%1 %2 %3 %4</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Scan Whse Receipt - Method ValidateScanField - NamedType FirstLineCapLbl</note>
-        </trans-unit>
-        <trans-unit id="Page 1755523239 - Method 562908354 - NamedType 3673262480" size-unit="char" translate="yes" xml:space="preserve">
-          <source>%1 %2 (%3 | %4)</source>
-          <target>%1 %2 (%3 | %4)</target>
-          <note from="Developer" annotates="general" priority="2">%1 %2 %3 %4</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Scan Whse Receipt - Method ValidateToggleSwitch - NamedType FirstLineCapLbl</note>
         </trans-unit>
         <trans-unit id="Page 1755523239 - Control 1339617217 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Last Scan (GTIN | Quantity)</source>
@@ -223251,6 +223272,18 @@
           <target>Menge</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Scan Whse Receipt - Control Qty - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1755523239 - Action 952547501 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Change Location</source>
+          <target state="translated">Lagerort wechseln</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Scan Whse Receipt - Action ChangeLocation - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1755523239 - Action 952547501 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Change Location</source>
+          <target state="translated">Lagerort wechseln</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Scan Whse Receipt - Action ChangeLocation - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1755523239 - Action 1594621544 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Picture</source>
@@ -224511,6 +224544,12 @@
           <target>MDE Wareneingang Statistik</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Whse Rec Scan Stat - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3501191324 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Warehouse Picks per Bin</source>
+          <target state="translated">Kommissionierung pro Lagerplatz</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Whse. Picks per Bin - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3748066428 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Mobile Storemanager Setup</source>
@@ -291803,8 +291842,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Customer Ext - Field BET FN Payment Terms Desc - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 3284878074 - Field 2455469364 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1994964448">
-          <source>Specifies if a single Warehouse Shipment is used per Sales Order.</source>
-          <target>Gibt an, ob ein einzelner Warenausgang pro Verkaufsauftrag verwendet wird.</target>
+          <source>The indicator “Per Order one Whs.Shipment” can be set for the customer and will then be transferred to new sales order. In the sales order, this indicator ensures that a warehouse shipment document contains only lines from that specific sales order and not from multiple sales orders. If it is not set, a sales order may be combined with other orders from the same customer (with the same shipping address, shipment date, etc.) into a single warehouse shipment document. In the allocation process (picking proposal), this indicator can prevent (if set to YES) or allow (if set to NO) quantities from being added to an existing open warehouse shipment document for the same customer.</source>
+          <target state="translated">Das Kennzeichen "Pro Auftrag ein Warenausgang" kann am Debitor hinterlegt werden und wird dann in neue Verkaufsaufträge vererbt. Im Verkaufsauftrag bewirkt dieses Kennzeichen, dass eine Warenauslieferung nur Zeilen aus diesem Verkaufsauftrag und nicht aus mehreren Verkaufsaufträgen enthält. Ist es nicht gesetzt, kann ein Verkaufsauftrag ggf. mit anderen Aufträgen des Kunden (mit gleicher Lieferadresse, Warenausgangsdatum etc.) in einem Warenausgang zusammengefasst werden. Im Zuteilungsprozess (Kommissioniervorschlag) kann das Kennzeichen verhindern (wenn = JA) oder erlauben (wenn = NEIN), dass ggf. Mengen in einen bereits vorhandenen offenen Warenausgangsbeleg zum gleichen Kunden hinzugefügt werden.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Customer Ext - Field BET FN Per Order One Whse Shpt - Property ToolTip</note>
         </trans-unit>
@@ -309725,8 +309765,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Header Ext - Field BET FN Payment Terms Desc - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 3207445055 - Field 2455469364 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1192395785">
-          <source>Specifies that a warehouse shipment contains only lines from a single sales order and not from multiple sales orders.</source>
-          <target>Gibt an, dass eine Warenauslieferung nur Zeilen aus einem einzigen Verkaufsauftrag und nicht aus mehreren Verkaufsaufträgen enthält.</target>
+          <source>The indicator “Per Order one Whs.Shipment” can be set for the customer and will then be transferred to new sales order. In the sales order, this indicator ensures that a warehouse shipment document contains only lines from that specific sales order and not from multiple sales orders. If it is not set, a sales order may be combined with other orders from the same customer (with the same shipping address, shipment date, etc.) into a single warehouse shipment document. In the allocation process (picking proposal), this indicator can prevent (if set to YES) or allow (if set to NO) quantities from being added to an existing open warehouse shipment document for the same customer.</source>
+          <target state="translated">Das Kennzeichen "Pro Auftrag ein Warenausgang" kann am Debitor hinterlegt werden und wird dann in neue Verkaufsaufträge vererbt. Im Verkaufsauftrag bewirkt dieses Kennzeichen, dass eine Warenauslieferung nur Zeilen aus diesem Verkaufsauftrag und nicht aus mehreren Verkaufsaufträgen enthält. Ist es nicht gesetzt, kann ein Verkaufsauftrag ggf. mit anderen Aufträgen des Kunden (mit gleicher Lieferadresse, Warenausgangsdatum etc.) in einem Warenausgang zusammengefasst werden. Im Zuteilungsprozess (Kommissioniervorschlag) kann das Kennzeichen verhindern (wenn = JA) oder erlauben (wenn = NEIN), dass ggf. Mengen in einen bereits vorhandenen offenen Warenausgangsbeleg zum gleichen Kunden hinzugefügt werden.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Header Ext - Field BET FN Per Order One Whse Shpt - Property ToolTip</note>
         </trans-unit>
