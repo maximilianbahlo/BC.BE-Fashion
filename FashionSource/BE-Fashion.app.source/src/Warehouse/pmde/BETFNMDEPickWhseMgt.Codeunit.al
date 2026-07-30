@@ -747,9 +747,6 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
         WarehouseActivityLine.SetRange("Activity Type", WarehouseActivityHeader.Type);
         WarehouseActivityLine.SetRange("No.", WarehouseActivityHeader."No.");
 
-        //komplett vorm buchen auf 0 setzen
-        //WarehouseActivityLine_LT.SetRange("Item No.",MDEProcess_PTT."Item No.");
-        //WarehouseActivityLine_LT.SetRange("Variant Code",MDEProcess_PTT."Variant Code");
         if WarehouseActivityLine.FindSet(true) then
             repeat
                 if WarehouseActivityLine."Qty. to Handle" <> 0 then begin
@@ -1748,9 +1745,83 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
     /// <returns>label text more than one Whse Doc. in Picking Doc.</returns>
     procedure GetMoreThanOneWhseDocErr(WhseDocNo: Code[20]): Text
     var
-        MoreThanOneWhseDocMsg: Label 'Pickung Document %1 contains more than one Whse. Document.\Please start the process with multi picking.', Comment = '%1 is Warehouse Activity No. of picking document';
+        MoreThanOneWhseDocMsg: Label 'Picking Document %1 contains more than one Whse. Document.\Please start the process with multi picking.', Comment = '%1 is Warehouse Activity No. of picking document';
     begin
         exit(StrSubstNo(MoreThanOneWhseDocMsg, WhseDocNo));
+    end;
+
+    /// <summary>
+    /// Sets Qty. to Handle on put-away activity lines for the scanned item/variant.
+    /// Place lines get the scanned target bin; Take lines are matched by item/variant.
+    /// Call RegisterPickingDocumentLines afterwards to register the activity.
+    /// </summary>
+    /// <param name="WarehouseActivityHeader">The put-away activity header.</param>
+    /// <param name="TempBETFNMDEProcess">MDE buffer: Item No., Variant Code, Bin Code (target), Quantity.</param>
+    procedure FillPutAwayQtyToHandle(WarehouseActivityHeader: Record "Warehouse Activity Header"; var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary)
+    var
+        Bin: Record Bin;
+        WarehouseActivityLine: Record "Warehouse Activity Line";
+        OpenQtyToHandle: Decimal;
+        BinNotFoundErr: Label 'Bin "%1" does not exist for location "%2".', Comment = '%1 = Bin Code, %2 = Location Code';
+        MissingQtyErr: Label 'Insufficient outstanding quantity in put-away document "%1" for Item No. "%2", Variant Code "%3".', Comment = '%1 %2 %3';
+    begin
+        ResetQuantityToHandleInPickingDocument(WarehouseActivityHeader);
+
+        // Validate the scanned bin exists at the document's location.
+        // Use direct assignment instead of Validate("Bin Code") to avoid BC's zone/bin-type
+        // restrictions that would reject any bin not pre-defined on the activity line.
+        if not Bin.Get(WarehouseActivityHeader."Location Code", TempBETFNMDEProcess."Bin Code") then
+            Error(BinNotFoundErr, TempBETFNMDEProcess."Bin Code", WarehouseActivityHeader."Location Code");
+
+        // Place lines: update bin to scanned target bin and set Qty. to Handle
+        OpenQtyToHandle := TempBETFNMDEProcess.Quantity;
+        WarehouseActivityLine.Reset();
+        WarehouseActivityLine.SetRange("Activity Type", WarehouseActivityHeader.Type);
+        WarehouseActivityLine.SetRange("No.", WarehouseActivityHeader."No.");
+        WarehouseActivityLine.SetFilter("Action Type", '%1|%2', WarehouseActivityLine."Action Type"::Place, WarehouseActivityLine."Action Type"::" ");
+        WarehouseActivityLine.SetRange("Item No.", TempBETFNMDEProcess."Item No.");
+        WarehouseActivityLine.SetRange("Variant Code", TempBETFNMDEProcess."Variant Code");
+        if not WarehouseActivityLine.FindSet(true) then
+            Error(MissingQtyErr, WarehouseActivityHeader."No.", TempBETFNMDEProcess."Item No.", TempBETFNMDEProcess."Variant Code");
+        repeat
+            // Assign bin directly (bypassing Validate) so any bin at the location is accepted.
+            // Zone Code is updated from the bin record to keep the line consistent.
+            WarehouseActivityLine."Bin Code" := Bin.Code;
+            WarehouseActivityLine."Zone Code" := Bin."Zone Code";
+            if WarehouseActivityLine."Qty. Outstanding" >= OpenQtyToHandle then begin
+                WarehouseActivityLine.Validate("Qty. to Handle", OpenQtyToHandle);
+                OpenQtyToHandle := 0;
+            end else begin
+                WarehouseActivityLine.Validate("Qty. to Handle", WarehouseActivityLine."Qty. Outstanding");
+                OpenQtyToHandle -= WarehouseActivityLine."Qty. Outstanding";
+            end;
+            WarehouseActivityLine.Modify();
+        until (WarehouseActivityLine.Next() = 0) or (OpenQtyToHandle = 0);
+        if OpenQtyToHandle <> 0 then
+            Error(MissingQtyErr, WarehouseActivityHeader."No.", TempBETFNMDEProcess."Item No.", TempBETFNMDEProcess."Variant Code");
+
+        // Take lines: set Qty. to Handle (source = receipt bin, no bin override)
+        OpenQtyToHandle := TempBETFNMDEProcess.Quantity;
+        WarehouseActivityLine.Reset();
+        WarehouseActivityLine.SetRange("Activity Type", WarehouseActivityHeader.Type);
+        WarehouseActivityLine.SetRange("No.", WarehouseActivityHeader."No.");
+        WarehouseActivityLine.SetFilter("Action Type", '%1', WarehouseActivityLine."Action Type"::Take);
+        WarehouseActivityLine.SetRange("Item No.", TempBETFNMDEProcess."Item No.");
+        WarehouseActivityLine.SetRange("Variant Code", TempBETFNMDEProcess."Variant Code");
+        if not WarehouseActivityLine.FindSet(true) then
+            Error(MissingQtyErr, WarehouseActivityHeader."No.", TempBETFNMDEProcess."Item No.", TempBETFNMDEProcess."Variant Code");
+        repeat
+            if WarehouseActivityLine."Qty. Outstanding" >= OpenQtyToHandle then begin
+                WarehouseActivityLine.Validate("Qty. to Handle", OpenQtyToHandle);
+                OpenQtyToHandle := 0;
+            end else begin
+                WarehouseActivityLine.Validate("Qty. to Handle", WarehouseActivityLine."Qty. Outstanding");
+                OpenQtyToHandle -= WarehouseActivityLine."Qty. Outstanding";
+            end;
+            WarehouseActivityLine.Modify();
+        until (WarehouseActivityLine.Next() = 0) or (OpenQtyToHandle = 0);
+        if OpenQtyToHandle <> 0 then
+            Error(MissingQtyErr, WarehouseActivityHeader."No.", TempBETFNMDEProcess."Item No.", TempBETFNMDEProcess."Variant Code");
     end;
 
     #endregion Label & Messages

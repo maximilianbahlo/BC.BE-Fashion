@@ -121,6 +121,27 @@ page 5407676 "BET FN MDE Put Away"
     {
         area(Processing)
         {
+            action(ChangeLocation)
+            {
+                Caption = 'Change Location';
+                ToolTip = 'Change the current location and put-away document.';
+                Image = ChangeStatus;
+
+                trigger OnAction()
+                var
+                    ErrorText: Text;
+                begin
+                    TempBETFNMDEProcess."Location Code" := '';
+                    TempBETFNMDEProcess."Source Document No." := '';
+                    TempBETFNMDEProcess."Scan State" := 0;
+                    if not BETFNMDEPutAwayMgt.ScanLocation(TempBETFNMDEProcess, '', ErrorText) then begin
+                        if ErrorText <> '' then
+                            PlaySound(Enum::"BET ADD AudioType"::ErrorScan, ErrorText);
+                    end else
+                        PlaySound(Enum::"BET ADD AudioType"::Success, '');
+                    UpdateXpansionControlls();
+                end;
+            }
             action(ShowBinContent)
             {
                 Caption = 'Bins';
@@ -156,6 +177,9 @@ page 5407676 "BET FN MDE Put Away"
             {
                 Caption = 'Process';
 
+                actionref(ChangeLocation_Promoted; ChangeLocation)
+                {
+                }
                 actionref(ShowBinContent_Promoted; ShowBinContent)
                 {
                 }
@@ -166,20 +190,40 @@ page 5407676 "BET FN MDE Put Away"
         }
     }
 
+    trigger OnOpenPage()
+    var
+        UserLocation: Record Location;
+        WarehouseEmployee: Record "Warehouse Employee";
+    begin
+        // Always preset the location from the user's default warehouse employee.
+        // Document selection (required when "Use Put-away Worksheet" = false) happens
+        // when the user confirms/changes the location via the button.
+        WarehouseEmployee.SetRange("User ID", UserId());
+        WarehouseEmployee.SetRange(Default, true);
+        if not WarehouseEmployee.FindFirst() then
+            exit;
+        TempBETFNMDEProcess."Location Code" := WarehouseEmployee."Location Code";
+        // When Put-away Worksheet is used no document selection is needed – initialize directly.
+        if UserLocation.Get(WarehouseEmployee."Location Code") then
+            if UserLocation."Use Put-away Worksheet" then
+                BETFNMDEPutAwayMgt.InitMDEProcessForPutAwayFromReceipt(TempBETFNMDEProcess);
+    end;
+
     var
         TempBETFNMDEProcess: Record "BET FN MDE Process" temporary;
         BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
         BETFNMDEPutAwayMgt: Codeunit "BET FN MDE Put Away Mgt";
         DeactivateScan: Boolean;
-        PutAwayLbl: Label 'Put Away';
+        ActivatePutAwayLbl: Label 'Select Put-Away';
+        SelectLocationLbl: Label 'Select Location';
 
     /// <summary>
     /// Initializes the Button controladdin.
     /// </summary>
     local procedure InitializeButton()
     begin
-        CurrPage.BETFNButton.Text(PutAwayLbl);
         CurrPage.BETFNButton.Width('100%');
+        UpdateButton();
     end;
 
     /// <summary>
@@ -193,9 +237,10 @@ page 5407676 "BET FN MDE Put Away"
         if DeactivateScan then
             exit;
 
-        if not BETFNMDEPutAwayMgt.ScanLocation(TempBETFNMDEProcess, '', ErrorText) then
-            PlaySound(Enum::"BET ADD AudioType"::ErrorScan, ErrorText)
-        else
+        if not BETFNMDEPutAwayMgt.ScanLocation(TempBETFNMDEProcess, '', ErrorText) then begin
+            if ErrorText <> '' then
+                PlaySound(Enum::"BET ADD AudioType"::ErrorScan, ErrorText);
+        end else
             PlaySound(Enum::"BET ADD AudioType"::Success, '');
         UpdateXpansionControlls();
     end;
@@ -205,7 +250,7 @@ page 5407676 "BET FN MDE Put Away"
     /// </summary>
     local procedure InitializeScanField()
     begin
-        CurrPage.BETFNScanField.Caption(BETFNMDEGeneralMgt.GetScanLocationLabel());
+        CurrPage.BETFNScanField.Caption(BETFNMDEPutAwayMgt.GetPutBoxCaption(TempBETFNMDEProcess));
         CurrPage.BETFNScanField.Create();
         CurrPage.BETFNScanField.Focus();
     end;
@@ -277,6 +322,8 @@ page 5407676 "BET FN MDE Put Away"
             DeactivateScan := true;
             DeactivateScan := not BETFNMDEGeneralMgt.ShowErrorText(Message);
         end;
+
+        CurrPage.BETFNScanField.Focus();
     end;
 
     /// <summary>
@@ -287,6 +334,7 @@ page 5407676 "BET FN MDE Put Away"
         CurrPage.BETFNScanField.Caption(BETFNMDEPutAwayMgt.GetPutBoxCaption(TempBETFNMDEProcess));
         CurrPage.BETFNToggleSwitch.State(TempBETFNMDEProcess."Is Cancel");
         CurrPage.BETFNScanField.Focus();
+        UpdateButton();
     end;
 
     /// <summary>
@@ -300,5 +348,21 @@ page 5407676 "BET FN MDE Put Away"
         UpdateXpansionControlls();
     end;
 
+    /// <summary>
+    /// Updates button label and visibility based on current process state.
+    /// </summary>
+    local procedure UpdateButton()
+    begin
+        if TempBETFNMDEProcess."Location Code" = '' then begin
+            CurrPage.BETFNButton.Text(SelectLocationLbl);
+            CurrPage.BETFNButton.Visible(true);
+        end else
+            if BETFNMDEPutAwayMgt.UsesPutAwayWorksheet(TempBETFNMDEProcess) then
+                CurrPage.BETFNButton.Visible(false)
+            else begin
+                CurrPage.BETFNButton.Text(ActivatePutAwayLbl);
+                CurrPage.BETFNButton.Visible(true);
+            end;
+    end;
 }
 

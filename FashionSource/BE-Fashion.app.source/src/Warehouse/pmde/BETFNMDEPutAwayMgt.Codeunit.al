@@ -45,6 +45,15 @@ codeunit 5407668 "BET FN MDE Put Away Mgt"
         if not BETFNMDEGeneralMgt.CheckScanValueFormat(Value, ErrorText) then
             exit(false);
 
+        if NeedsPutAwayDocSelection(TempBETFNMDEProcess) then
+            exit(ScanPutAwayDocument(TempBETFNMDEProcess, Value, ErrorText));
+
+        // If no location is set yet, treat any scan as a location scan.
+        // WhatIsScanned checks Bin before Location, so a location code that also
+        // exists as a bin code would be misidentified as Bin and fail CheckLocationMDEBuffer.
+        if TempBETFNMDEProcess."Location Code" = '' then
+            exit(ScanLocation(TempBETFNMDEProcess, Value, ErrorText));
+
         BETFNMDEScannedValue := BETFNMDEGeneralMgt.WhatIsScanned(CopyStr(Value, 1, 50));
         if not (BETFNMDEScannedValue in [BETFNMDEScannedValue::Bin, BETFNMDEScannedValue::EAN,
             BETFNMDEScannedValue::Location]) then begin
@@ -74,9 +83,32 @@ codeunit 5407668 "BET FN MDE Put Away Mgt"
     var
         Location: Record Location;
         WarehouseEmployee: Record "Warehouse Employee";
+        NotAssignedToLocationErr: Label 'User is not set up as a warehouse employee for location %1.', Comment = '%1 = Location Code';
+        NoWarehouseEmployeeErr: Label 'No warehouse employee record found for the current user.';
+        LocNotExistingErr: Label 'Location %1 doesn''t exist.', Comment = '%1 = Location Code';
     begin
+        ErrorText := '';
+        if (Value = '') and (TempBETFNMDEProcess."Location Code" <> '') then begin
+            if not Location.Get(CopyStr(TempBETFNMDEProcess."Location Code", 1, MaxStrLen(Location.Code))) then begin
+                ErrorText := StrSubstNo(LocNotExistingErr, TempBETFNMDEProcess."Location Code");
+                exit(false);
+            end;
+            if not Location."Use Put-away Worksheet" then
+                if not LookUpPutAwayHeader(TempBETFNMDEProcess, ErrorText) then
+                    exit(false);
+            InitMDEProcessForPutAwayFromReceipt(TempBETFNMDEProcess);
+            exit(true);
+        end;
+
         if not BETFNMDEGeneralMgt.LookupWarehouseEmpoyee(WarehouseEmployee, Value) then begin
-            ErrorText := BETFNMDEGeneralMgt.GetNoValidLocationError();
+            if Value <> '' then
+                ErrorText := StrSubstNo(NotAssignedToLocationErr, CopyStr(Value, 1, 10))
+            else begin
+                WarehouseEmployee.SetRange("User ID", UserId());
+                if WarehouseEmployee.IsEmpty() then
+                    ErrorText := NoWarehouseEmployeeErr;
+            end;
+
             exit(false);
         end;
 
@@ -104,14 +136,33 @@ codeunit 5407668 "BET FN MDE Put Away Mgt"
     procedure ScanEANAndBin(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; Value: Text; var ErrorText: Text): Boolean
     var
         BETFNMDEPostDocuments: Codeunit "BET FN MDE Post Documents";
+        ScanStateBefore: Integer;
     begin
         if not BETFNMDEGeneralMgt.CheckLocationMDEBuffer(TempBETFNMDEProcess, ErrorText) then
             exit(false);
 
+        ScanStateBefore := TempBETFNMDEProcess."Scan State";
+
         TempBETFNMDEProcess."Scan Input" := CopyStr(Value, 1, MaxStrLen(TempBETFNMDEProcess."Scan Input"));
         if not BETFNMDEPostDocuments.Run(TempBETFNMDEProcess) then begin
             ErrorText := GetLastErrorText();
+            // If the bin scan failed (e.g. item no longer in put-away document),
+            // reset to EAN scan state so the user can scan a new GTIN.
+            if ScanStateBefore = 1 then begin
+                TempBETFNMDEProcess."Scan State" := 0;
+                TempBETFNMDEProcess.Barcode := '';
+            end;
             exit(false);
+        end;
+
+        case ScanStateBefore of
+            0: // EAN scanned → now expect bin
+                TempBETFNMDEProcess."Scan State" := 1;
+            1: // Bin scanned + posted → back to EAN
+                begin
+                    TempBETFNMDEProcess."Scan State" := 0;
+                    TempBETFNMDEProcess.Barcode := '';
+                end;
         end;
         exit(true);
     end;
@@ -137,11 +188,51 @@ codeunit 5407668 "BET FN MDE Put Away Mgt"
     /// <param name="TempBETFNMDEProcess"></param>
     /// <returns>PutBox Label</returns>
     procedure GetPutBoxCaption(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary): Text
+    var
+        ScanPutAwayDocLbl: Label 'Select Put-Away Document';
     begin
-        if TempBETFNMDEProcess.Barcode = '' then
-            exit(BETFNMDEGeneralMgt.GetScanEANLabel())
-        else
+        if TempBETFNMDEProcess."Location Code" = '' then
+            exit(BETFNMDEGeneralMgt.GetScanLocationLabel());
+        if NeedsPutAwayDocSelection(TempBETFNMDEProcess) then
+            exit(ScanPutAwayDocLbl);
+        if TempBETFNMDEProcess."Scan State" = 1 then
             exit(BETFNMDEGeneralMgt.GetScanBinLabel());
+        exit(BETFNMDEGeneralMgt.GetScanEANLabel());
+    end;
+
+    /// <summary>
+    /// Returns true when location is set but requires a put-away document to be selected
+    /// (i.e. "Use Put-away Worksheet" = false and no document chosen yet).
+    /// </summary>
+    /// <param name="TempBETFNMDEProcess">MDE Buffer Table</param>
+    /// <returns>true if put-away document selection is still required</returns>
+    procedure NeedsPutAwayDocSelection(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary): Boolean
+    var
+        Location: Record Location;
+    begin
+        if TempBETFNMDEProcess."Location Code" = '' then
+            exit(false);
+        if not Location.Get(CopyStr(TempBETFNMDEProcess."Location Code", 1, MaxStrLen(Location.Code))) then
+            exit(false);
+        if Location."Use Put-away Worksheet" then
+            exit(false);
+        exit(TempBETFNMDEProcess."Source Document No." = '');
+    end;
+
+    /// <summary>
+    /// Returns true when the location uses "Use Put-away Worksheet".
+    /// </summary>
+    /// <param name="TempBETFNMDEProcess">MDE Buffer Table</param>
+    /// <returns>true if location has Put-away Worksheet active</returns>
+    procedure UsesPutAwayWorksheet(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary): Boolean
+    var
+        Location: Record Location;
+    begin
+        if TempBETFNMDEProcess."Location Code" = '' then
+            exit(false);
+        if not Location.Get(CopyStr(TempBETFNMDEProcess."Location Code", 1, MaxStrLen(Location.Code))) then
+            exit(false);
+        exit(Location."Use Put-away Worksheet");
     end;
 
     [IntegrationEvent(false, false)]
@@ -183,6 +274,36 @@ codeunit 5407668 "BET FN MDE Put Away Mgt"
         end;
 
         exit(false);
+    end;
+
+    /// <summary>
+    /// Handles scan input when a put-away document needs to be selected.
+    /// If the scanned value matches a put-away document number it is selected directly;
+    /// otherwise the selection list is opened.
+    /// </summary>
+    /// <param name="TempBETFNMDEProcess">MDE Buffer Table</param>
+    /// <param name="Value">Scanned value</param>
+    /// <param name="ErrorText">Error Text</param>
+    /// <returns>true if a document was selected</returns>
+    local procedure ScanPutAwayDocument(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; Value: Text; var ErrorText: Text): Boolean
+    var
+        WarehouseActivityHeader: Record "Warehouse Activity Header";
+    begin
+        // If the scanned value matches a document number, select it directly; otherwise open the selection list.
+        WarehouseActivityHeader.SetRange(Type, WarehouseActivityHeader.Type::"Put-away");
+        WarehouseActivityHeader.SetRange("Location Code", TempBETFNMDEProcess."Location Code");
+        WarehouseActivityHeader.SetRange("No.", CopyStr(Value, 1, MaxStrLen(WarehouseActivityHeader."No.")));
+        if not WarehouseActivityHeader.FindFirst() then begin
+            if LookUpPutAwayHeader(TempBETFNMDEProcess, ErrorText) then begin
+                InitMDEProcessForPutAwayFromReceipt(TempBETFNMDEProcess);
+                exit(true);
+            end;
+            // Lookup cancelled: keep ErrorText unchanged (empty) so the caller can decide on feedback.
+            exit(false);
+        end;
+        TempBETFNMDEProcess."Source Document No." := WarehouseActivityHeader."No.";
+        InitMDEProcessForPutAwayFromReceipt(TempBETFNMDEProcess);
+        exit(true);
     end;
 
     #endregion Put-Away Document Selection

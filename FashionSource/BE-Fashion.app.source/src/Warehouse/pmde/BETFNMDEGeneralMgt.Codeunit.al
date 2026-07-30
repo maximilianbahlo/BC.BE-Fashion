@@ -1014,6 +1014,18 @@ codeunit 5407666 "BET FN MDE General Mgt"
         exit(WarehouseEmployee."Location Code");
     end;
 
+    /// <summary>
+    /// Tries to retrieve the default warehouse location for the current user without raising errors.
+    /// </summary>
+    /// <param name="LocationCode">Receives the location code when the function returns true.</param>
+    /// <returns>true if the default location was found and is valid, false otherwise.</returns>
+    [TryFunction]
+    procedure TryGetUserLocation(var LocationCode: Code[10])
+    begin
+        LocationCode := '';
+        LocationCode := GetUserLocation();
+    end;
+
     #endregion
 
     #region Picture
