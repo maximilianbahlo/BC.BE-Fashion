@@ -35,6 +35,7 @@ codeunit 5240897 "Company Setup"
 
     internal procedure ApplyDemoFashionSetupValues()
     begin
+        EnsureFashionSetupExists();
         SetItemCategoryOnFashionSetup();
         SetUseFNItemVariantsOnFashionSetup();
         SetMainWaregroupsOnFashionSetup();
@@ -47,8 +48,20 @@ codeunit 5240897 "Company Setup"
         SetOverwriteExtDocNoOnSlsHdr();
         SetCheckSalesDocRetReasonCodes();
         SetManageFNDimOnItemCategory();
+        SetUseOrderTypeVariableSalesOnFashionSetup();
+        SetNoPostingWithEmptyGenBusPostingGroup();
         SetDocumentDefaultLineTypeOnSalesReceivablesSetup();
         SetDocumentDefaultLineTypeOnPurchasePayablesSetup();
+    end;
+
+    local procedure EnsureFashionSetupExists()
+    var
+        BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
+    begin
+        if FashionSetup.Get() then
+            exit;
+
+        BETFNFashionInitialize.Run();
     end;
 
     local procedure SetDemoCompanyFlag()
@@ -225,6 +238,23 @@ codeunit 5240897 "Company Setup"
     begin
         if FashionSetup.Get() then begin
             FashionSetup.Validate("Manage FN Dim on Item Category", true);
+            FashionSetup.Modify(true);
+        end;
+    end;
+
+    local procedure SetUseOrderTypeVariableSalesOnFashionSetup()
+    begin
+        if FashionSetup.Get() then begin
+            FashionSetup.Validate("Use Order Type (Variable) Sal.", true);
+            FashionSetup.Modify(true);
+        end;
+    end;
+
+    local procedure SetNoPostingWithEmptyGenBusPostingGroup()
+    begin
+        // set to false after the demo data creation, so that posting is not blocked in case of empty Gen. Bus. Posting Group
+        if FashionSetup.Get() then begin
+            FashionSetup.Validate("PostWithemptGen.Bus.PosGr.allo", false);
             FashionSetup.Modify(true);
         end;
     end;

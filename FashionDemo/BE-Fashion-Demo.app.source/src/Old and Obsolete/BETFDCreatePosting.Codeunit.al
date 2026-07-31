@@ -9,7 +9,6 @@ codeunit 5594468 "BET FD Create Posting"
     trigger OnRun()
     begin
         CreateGLAccounts();
-        SetPostingGroupSetup();
         CreateInventoryPostingGroups();
         SetupAdviceProcess();
         CreateGenBusPostingGroups();
@@ -53,19 +52,6 @@ codeunit 5594468 "BET FD Create Posting"
         CreateGLAccount(GLAccount, '3985', 'Finished goods (Interim)', Enum::"G/L Account Type"::Posting, Enum::"G/L Account Income/Balance"::"Income Statement", Enum::"G/L Account Category"::Assets);
         Clear(GLAccount);
         CreateGLAccount(GLAccount, '3960', 'Inventory changes', Enum::"G/L Account Type"::Posting, Enum::"G/L Account Income/Balance"::"Income Statement", Enum::"G/L Account Category"::Assets);
-    end;
-
-    /// <summary>
-    /// Sets posting group setup
-    /// </summary>
-    local procedure SetPostingGroupSetup()
-    var
-        BETFNFashionSetup: Record "BET FN Fashion Setup";
-    begin
-        // update Fashion Setup
-        BETFNFashionSetup.Get();
-        BETFNFashionSetup."PostWithemptGen.Bus.PosGr.allo" := true;
-        BETFNFashionSetup.Modify();
     end;
 
     /// <summary>

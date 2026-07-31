@@ -6,6 +6,7 @@ using Microsoft.DemoTool;
 codeunit 5240911 "BE-Fashion Core Impl" implements "Contoso Demo Data Module"
 {
     Access = Internal;
+    Permissions = tabledata "Fashion Demo Data Setup" = rm;
 
     procedure RunConfigurationPage()
     begin
@@ -61,5 +62,27 @@ codeunit 5240911 "BE-Fashion Core Impl" implements "Contoso Demo Data Module"
 
     procedure CreateHistoricalData()
     begin
+        ApplyDemoFashionSetupDefaultsAfterContosoModules();
+    end;
+
+    local procedure ApplyDemoFashionSetupDefaultsAfterContosoModules()
+    var
+        FashionDemoDataSetup: Record "Fashion Demo Data Setup";
+        CompanySetup: Codeunit "Company Setup";
+    begin
+        FashionDemoDataSetup.SetLoadFields("Change Default Values", "Default Values Applied");
+
+        if not FashionDemoDataSetup.Get() then
+            exit;
+
+        if not FashionDemoDataSetup."Change Default Values" then
+            exit;
+
+        if FashionDemoDataSetup."Default Values Applied" then
+            exit;
+
+        CompanySetup.ApplyDemoFashionSetupValues();
+        FashionDemoDataSetup.Validate("Default Values Applied", true);
+        FashionDemoDataSetup.Modify(true);
     end;
 }

@@ -45,7 +45,14 @@ table 5594404 "Fashion Demo Data Setup"
             Caption = 'Change Default Values';
             ToolTip = 'Specifies whether the Demo Tool changes default values for certain setup tables.';
             InitValue = true;
-            AllowInCustomizations = AsReadWrite;
+            AllowInCustomizations = AsReadOnly;
+        }
+        field(7; "Default Values Applied"; Boolean)
+        {
+            Caption = 'Default Values Applied';
+            ToolTip = 'Specifies whether default values were already applied automatically for this company.';
+            Editable = false;
+            AllowInCustomizations = AsReadOnly;
         }
     }
 

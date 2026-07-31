@@ -32,10 +32,10 @@ codeunit 5240899 "Create Posting Setup"
         // update Fashion Setup
         if not BETFNFashionSetup.Get() then
             exit;
-        BETFNFashionSetup.Validate("PostWithemptGen.Bus.PosGr.allo", true);
-        BETFNFashionSetup.Validate("Non Gross Sales Price necess.", true);
-        BETFNFashionSetup.Validate(PostWithEmptVATBusPosGrAllowed, true);
         BETFNFashionSetup.Validate("Single Ident Allowed", true);
+        // Set to true here (CreateSetupData phase) so Cronus can post
+        BETFNFashionSetup.Validate("PostWithemptGen.Bus.PosGr.allo", true);
+        BETFNFashionSetup.Validate("Use Order Type (Variable) Sal.", false);
         BETFNFashionSetup.Modify(false);
     end;
 
@@ -64,13 +64,5 @@ codeunit 5240899 "Create Posting Setup"
     begin
         Clear(DiffrentAvisReasonCode);
         CreateDiffAdviceReasonCodeGroup(DiffrentAvisReasonCode, AVISDIFFLbl, AVISDIFFDescriptionLbl);
-    end;
-
-    [EventSubscriber(ObjectType::Table, Database::"BET FN Fashion Setup", OnAfterInsertEvent, '', false, false)]
-    local procedure OnAfterInsertFashionSetup(var Rec: Record "BET FN Fashion Setup")
-    begin
-        Rec.Validate("Non Gross Sales Price necess.", true); //So Cronus runs through, while initializing demo data
-        Rec.Validate(PostWithEmptVATBusPosGrAllowed, true);
-        Rec.Modify(false);
     end;
 }

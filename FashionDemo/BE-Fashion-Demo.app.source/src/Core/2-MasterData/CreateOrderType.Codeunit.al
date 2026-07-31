@@ -94,7 +94,6 @@ codeunit 5240901 "Create Order Type"
     begin
         if not BETFNFashionSetup.Get() then
             exit;
-        BETFNFashionSetup.Validate("Use Order Type (Variable) Sal.", true);
         BETFNFashionSetup.Validate("Sales Preorder Order Type", PreorderSalesLbl);
         BETFNFashionSetup.Validate("Sales Reorder Order Type", ImmediateOrderLbl);
         BETFNFashionSetup.Validate("Purch. Preorder Order Type", PreorderLbl);

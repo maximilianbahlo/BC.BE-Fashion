@@ -37,31 +37,6 @@ codeunit 5240980 "Company CreatWiz Subs"
         FashionDemoDataSetupNew.Modify(true);
     end;
 
-    // Demo defaults must be applied AFTER all Contoso and Fashion demo data has been generated,
-    // because they would otherwise change Contoso's expected setup and break its data creation.
-    // Consignment is the last Fashion module in the dependency chain; Historical Data is the last level.
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Contoso Demo Tool", OnAfterGeneratingDemoData, '', false, false)]
-    local procedure ApplyDemoFashionSetupAfterAllDemoData(Module: Enum "Contoso Demo Data Module"; ContosoDemoDataLevel: Enum "Contoso Demo Data Level")
-    var
-        FashionDemoDataSetup: Record "Fashion Demo Data Setup";
-        CompanySetup: Codeunit "Company Setup";
-    begin
-        if Module <> Module::"BET FN Fashion Consignment" then
-            exit;
-
-        if ContosoDemoDataLevel <> ContosoDemoDataLevel::"Historical Data" then
-            exit;
-
-        FashionDemoDataSetup.SetLoadFields("Change Default Values");
-
-        if not FashionDemoDataSetup.Get() then
-            exit;
-
-        if not FashionDemoDataSetup."Change Default Values" then
-            exit;
-
-        CompanySetup.ApplyDemoFashionSetupValues();
-    end;
 }
 
 

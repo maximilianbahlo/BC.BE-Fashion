@@ -10,18 +10,15 @@ codeunit 5240957 "Fashion Warehouse Demo Setup"
     Access = Internal;
     Permissions = tabledata "BET FN BE Warehouse Setup" = rimd,
         tabledata "BET FN Scan Check Source Table" = rim,
-        tabledata "BET FN Shipping Unit" = r,
-        tabledata "Warehouse Setup" = rid;
+        tabledata "BET FN Shipping Unit" = r;
 
     var
-        WarehouseSetup: Record "Warehouse Setup";
         BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
         WarehouseLabels: Codeunit "Warehouse Labels";
 
     trigger OnRun()
     begin
         InsertBETFNBEWarehouseSetup();
-        InsertWarehouseDemoSetup();
         InsertScanCheckSourceTableForWhseReceipt();
     end;
 
@@ -59,15 +56,6 @@ codeunit 5240957 "Fashion Warehouse Demo Setup"
         end;
 
         BETFNBEWarehouseSetup.Modify(false);
-    end;
-
-    procedure InsertWarehouseDemoSetup()
-    begin
-        if WarehouseSetup.Get() then
-            WarehouseSetup.Delete(false);
-
-        WarehouseSetup.Init();
-        WarehouseSetup.Insert(false);
     end;
 
     procedure InsertScanCheckSourceTableForWhseReceipt()
