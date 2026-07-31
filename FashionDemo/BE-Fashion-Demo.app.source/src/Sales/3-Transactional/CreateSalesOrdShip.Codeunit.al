@@ -14,8 +14,7 @@ using Microsoft.Warehouse.Request;
 codeunit 5240952 "Create Sales Ord & Ship"
 {
     Access = Internal;
-    Permissions =
-        tabledata "BET FN Order Type" = r,
+    Permissions = tabledata "BET FN Fashion Setup" = r,
         tabledata Location = r,
         tabledata "Sales Header" = rim,
         tabledata "Sales Line" = ri,
@@ -24,6 +23,7 @@ codeunit 5240952 "Create Sales Ord & Ship"
         tabledata "Warehouse Activity Line" = r,
         tabledata "Warehouse Shipment Header" = rm,
         tabledata "Warehouse Shipment Line" = r;
+
 
     var
         // Codeunit variables
@@ -156,23 +156,24 @@ codeunit 5240952 "Create Sales Ord & Ship"
 
     local procedure CreateSalesOrder(var SalesHeader: Record "Sales Header"; CustomerCode: Code[20]; ItemNo: Code[20]; LocationCode: Code[10]; VariantCode: Code[10])
     var
-        BETFNOrderType: Record "BET FN Order Type";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         SalesLine: Record "Sales Line";
         RecordRef: RecordRef;
     begin
+        BETFNFashionSetup.SetLoadFields("Sales Preorder Order Type");
+#pragma warning disable AC0030
+        BETFNFashionSetup.Get();
+#pragma warning restore AC0030
+        BETFNFashionSetup.TestField("Sales Preorder Order Type");
+
         //Header
+        SalesHeader.Init();
         SalesHeader.SetHideValidationDialog(true);
         SalesHeader."Document Type" := SalesHeader."Document Type"::Order;
+        SalesHeader."No." := '';
         SalesHeader.Insert(true);
         SalesHeader.Validate("Sell-to Customer No.", CustomerCode);
-        SalesHeader.Modify(true);
-        BETFNOrderType.Reset();
-        BETFNOrderType.SetRange(Type, BETFNOrderType.Type::Sale);
-        BETFNOrderType.SetRange("Check Availability", false);
-        BETFNOrderType.SetLoadFields("Code");
-        if not BETFNOrderType.FindLast() then
-            exit;
-        SalesHeader."BET FN Order Type Variable" := BETFNOrderType.Code;
+        SalesHeader.Validate("BET FN Order Type Variable", BETFNFashionSetup."Sales Preorder Order Type");
         SalesHeader."BET FN Order Season" := SeasonModule.CreateSeasonSpringSummerInYear2024();
         SalesHeader.Validate("Location Code", LocationCode);
         SalesHeader.Modify(true);

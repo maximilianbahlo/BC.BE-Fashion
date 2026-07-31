@@ -79,6 +79,7 @@ codeunit 5240921 "Create Inventory Posting Setup"
     begin
         // Minimal locations (same scope as Create Fashion Location)
         CreateInvtPostingSetupForLocation(InventoryPostingSetup, LocLbl.GetLoc01Tok());
+        CreateInvtPostingSetupForLocation(InventoryPostingSetup, LocLbl.GetLoc02Tok());
         CreateInvtPostingSetupForLocation(InventoryPostingSetup, LocLbl.GetLoc01ATok());
         CreateInvtPostingSetupForLocation(InventoryPostingSetup, LocLbl.GetLoc03Tok());
         CreateInvtPostingSetupForLocation(InventoryPostingSetup, LocLbl.GetLoc03ATok());
@@ -90,7 +91,6 @@ codeunit 5240921 "Create Inventory Posting Setup"
             exit;
 
         // Extended locations
-        CreateInvtPostingSetupForLocation(InventoryPostingSetup, LocLbl.GetLoc02Tok());
         CreateInvtPostingSetupForLocation(InventoryPostingSetup, LocLbl.GetLoc04Tok());
         CreateInvtPostingSetupForLocation(InventoryPostingSetup, LocLbl.GetLoc04ATok());
         CreateInvtPostingSetupForLocation(InventoryPostingSetup, LocLbl.GetLoc05Tok());

@@ -19,13 +19,10 @@ codeunit 5594426 "Create Inventory for Item"
         tabledata Bin = ri,
         tabledata "Bin Type" = r,
         tabledata Item = r,
-        tabledata "Item Journal Line" = rmd,
         tabledata "Item Ledger Entry" = r,
         tabledata "Item Variant" = r,
         tabledata Location = rm,
-        tabledata Vendor = r,
-        tabledata "Warehouse Journal Batch" = ri,
-        tabledata "Warehouse Journal Line" = ri;
+        tabledata Vendor = r;
 
     var
         ItemGlobal: Record Item;
@@ -33,7 +30,6 @@ codeunit 5594426 "Create Inventory for Item"
         ItemJnlPostLine: Codeunit "Item Jnl.-Post Line";
         ItemModule: Codeunit "Create Fashion Item";
         LabelMgmt: Codeunit "Inventory General Label Mgmt";
-        WarehouseLabels: Codeunit "Warehouse Labels";
         IsFirstInventoryPosting: Boolean;
 
     trigger OnRun()
@@ -208,10 +204,7 @@ codeunit 5594426 "Create Inventory for Item"
         if ExistsPostedDemoInventory(ItemNo, VariantCode, Location.Code) then
             exit;
 
-        if Location."Directed Put-away and Pick" then
-            PostInventoryViaWhseItemJournal(ItemNo, VariantCode, Location)
-        else
-            PostItemJournalLine(ItemNo, VariantCode, Location);
+        PostItemJournalLine(ItemNo, VariantCode, Location);
     end;
 
     local procedure EnsureAdjustmentBin(var Location: Record Location; LocationCode: Code[10])
@@ -252,7 +245,13 @@ codeunit 5594426 "Create Inventory for Item"
     local procedure PostItemJournalLine(ItemNo: Code[20]; VariantCode: Code[10]; Location: Record Location)
     var
         ItemJournalLine: Record "Item Journal Line";
+        Bin: Record Bin;
+        WarehouseJournalLine: Record "Warehouse Journal Line";
+        WMSManagement: Codeunit "WMS Management";
+        BETFNWhseGoodDataMgt: Codeunit "BET FN Whse Good Data Mgt";
+        ItemJournalTemplateType: Enum "Item Journal Template Type";
         PostingBinCode: Code[20];
+        IsHandled: Boolean;
     begin
         ItemJournalLine.Init();
         ItemJournalLine.Validate("Journal Template Name", LabelMgmt.GetItemJournalTemplateTok());
@@ -263,49 +262,22 @@ codeunit 5594426 "Create Inventory for Item"
         ItemJournalLine.Validate("Item No.", ItemNo);
         ItemJournalLine.Validate("Variant Code", VariantCode);
         ItemJournalLine.Validate("Location Code", Location.Code);
-        if Location."Bin Mandatory" then begin
-            PostingBinCode := GetInventoryPostingBinCode(Location);
+        if Location."Bin Mandatory" and Location."Directed Put-away and Pick" then begin
+            FindPickableBin(Bin, Location);
+            PostingBinCode := Bin.Code;
             ItemJournalLine.Validate("Bin Code", PostingBinCode);
         end;
         ItemJournalLine.Validate(Quantity, GetQuantityFromItemVariant());
         ItemJournalLine.Validate("Unit Cost", ItemGlobal."Unit Cost");
         Clear(ItemJnlPostLine);
         ItemJnlPostLine.Run(ItemJournalLine);
-    end;
 
-    local procedure GetInventoryPostingBinCode(Location: Record Location): Code[20]
-    var
-        Bin: Record Bin;
-        PostingBinCode: Code[20];
-    begin
-        if not Location."Bin Mandatory" then
-            exit('');
-
-        PostingBinCode := GetPreferredOperationalBinCode(Location);
-        if PostingBinCode <> '' then
-            exit(PostingBinCode);
-
-        Bin.SetRange("Location Code", Location.Code);
-        Bin.SetLoadFields(Code);
-        if Bin.FindSet() then
-            repeat
-                if Bin.Code <> Location."Adjustment Bin Code" then
-                    exit(Bin.Code);
-            until Bin.Next() = 0;
-
-        exit(Location."Adjustment Bin Code");
-    end;
-
-    local procedure GetPreferredOperationalBinCode(Location: Record Location): Code[20]
-    begin
-        if (Location."Receipt Bin Code" <> '') and (Location."Receipt Bin Code" <> Location."Adjustment Bin Code") then
-            exit(Location."Receipt Bin Code");
-        if (Location."Shipment Bin Code" <> '') and (Location."Shipment Bin Code" <> Location."Adjustment Bin Code") then
-            exit(Location."Shipment Bin Code");
-        if (Location."Cross-Dock Bin Code" <> '') and (Location."Cross-Dock Bin Code" <> Location."Adjustment Bin Code") then
-            exit(Location."Cross-Dock Bin Code");
-
-        exit('');
+        if Location."Directed Put-away and Pick" then begin
+            ItemJournalTemplateType := ItemJournalTemplateType::Item;
+            Clear(WarehouseJournalLine);
+            if WMSManagement.CreateWhseJnlLine(ItemJournalLine, ItemJournalTemplateType.AsInteger(), WarehouseJournalLine, false) then
+                BETFNWhseGoodDataMgt.RegWhseJnlLineAfterPostItemJnlLine(ItemJournalLine, WarehouseJournalLine, IsHandled);
+        end;
     end;
 
     local procedure FindPickableBin(var Bin: Record Bin; Location: Record Location): Boolean
@@ -337,203 +309,6 @@ codeunit 5594426 "Create Inventory for Item"
         until BinType.Next() = 0;
 
         exit(false);
-    end;
-
-    local procedure PostInventoryViaWhseItemJournal(ItemNo: Code[20]; VariantCode: Code[10]; Location: Record Location)
-    var
-        PickBin: Record Bin;
-        WarehouseJournalLine: Record "Warehouse Journal Line";
-        WhseJnlRegisterLine: Codeunit "Whse. Jnl.-Register Line";
-        Quantity: Decimal;
-    begin
-        // Standard BC flow for directed put-away+pick: post via Whse. Item Journal positive adjustment
-        // into a pickable bin, then align Item Ledger via Calculate Whse. Adjustment + single-line posting.
-        if not FindPickableBin(PickBin, Location) then
-            exit;
-        Quantity := GetQuantityFromItemVariant();
-        if Quantity <= 0 then
-            exit;
-
-        InsertPositiveAdjmtWhseJournalLine(WarehouseJournalLine, Location, PickBin, ItemNo, VariantCode, Quantity);
-        WhseJnlRegisterLine.Run(WarehouseJournalLine);
-
-        AlignItemLedgerWithWhseAdjustment(ItemNo, VariantCode, Location.Code);
-    end;
-
-    local procedure InsertPositiveAdjmtWhseJournalLine(var WarehouseJournalLine: Record "Warehouse Journal Line"; Location: Record Location; ToBin: Record Bin; ItemNo: Code[20]; VariantCode: Code[10]; Quantity: Decimal)
-    var
-        WarehouseJournalBatch: Record "Warehouse Journal Batch";
-        TemplateName: Code[10];
-        BatchName: Code[10];
-    begin
-        TemplateName := WarehouseLabels.GetMDEWarehouseJournal();
-        BatchName := WarehouseLabels.GetMDEWarehouseJournal();
-        EnsureWarehouseJournalBatch(WarehouseJournalBatch, TemplateName, BatchName, Location.Code);
-
-        Clear(WarehouseJournalLine);
-        WarehouseJournalLine.Init();
-        WarehouseJournalLine."Journal Template Name" := TemplateName;
-        WarehouseJournalLine."Journal Batch Name" := BatchName;
-        WarehouseJournalLine."Location Code" := Location.Code;
-        WarehouseJournalLine."Line No." := GetNextWhseJournalLineNo(TemplateName, BatchName, Location.Code);
-        WarehouseJournalLine.Validate("Registering Date", WorkDate());
-        WarehouseJournalLine.Validate("Entry Type", WarehouseJournalLine."Entry Type"::"Positive Adjmt.");
-        WarehouseJournalLine.Validate("Item No.", ItemNo);
-        WarehouseJournalLine.Validate("Variant Code", VariantCode);
-        WarehouseJournalLine.Validate("To Zone Code", ToBin."Zone Code");
-        WarehouseJournalLine.Validate("To Bin Code", ToBin.Code);
-        WarehouseJournalLine.Validate(Quantity, Quantity);
-        WarehouseJournalLine.Validate("Reference No.", LabelMgmt.GetFNDemoDataDocNoTok());
-        WarehouseJournalLine.Insert(true);
-    end;
-
-    local procedure AlignItemLedgerWithWhseAdjustment(ItemNo: Code[20]; VariantCode: Code[10]; LocationCode: Code[10])
-    var
-        Item: Record Item;
-        ItemJnlLine: Record "Item Journal Line";
-        CalcWhseAdjmt: Report "Calculate Whse. Adjustment";
-    begin
-        // Calculate Whse. Adjustment creates Item Journal Lines with empty Bin Code and
-        // Warehouse Adjustment = true, bypassing the directed put-away+pick bin validation.
-        // Item Jnl.-Post Line then carries Item."Unit Cost" into the resulting Value Entry.
-        ItemJnlLine.Init();
-        ItemJnlLine."Journal Template Name" := LabelMgmt.GetItemJournalTemplateTok();
-        ItemJnlLine."Journal Batch Name" := LabelMgmt.GetDefaultBatchTok();
-
-        CalcWhseAdjmt.SetItemJnlLine(ItemJnlLine);
-        CalcWhseAdjmt.InitializeRequest(WorkDate(), LabelMgmt.GetFNDemoDataDocNoTok());
-        CalcWhseAdjmt.SetHideValidationDialog(true);
-
-        Item.Reset();
-        Item.SetRange("No.", ItemNo);
-        if VariantCode <> '' then
-            Item.SetFilter("Variant Filter", VariantCode);
-        Item.SetFilter("Location Filter", LocationCode);
-        CalcWhseAdjmt.SetTableView(Item);
-        CalcWhseAdjmt.UseRequestPage(false);
-        CalcWhseAdjmt.RunModal();
-
-        PrepareWhseAdjustmentLinesForPosting(LabelMgmt.GetItemJournalTemplateTok(), LabelMgmt.GetDefaultBatchTok(), ItemNo, VariantCode, LocationCode);
-
-        ItemJnlLine.Reset();
-        ItemJnlLine.SetRange("Journal Template Name", LabelMgmt.GetItemJournalTemplateTok());
-        ItemJnlLine.SetRange("Journal Batch Name", LabelMgmt.GetDefaultBatchTok());
-        ItemJnlLine.SetRange("Warehouse Adjustment", true);
-        ItemJnlLine.SetRange("Entry Type", ItemJnlLine."Entry Type"::"Positive Adjmt.");
-        ItemJnlLine.SetRange("Item No.", ItemNo);
-        ItemJnlLine.SetRange("Variant Code", VariantCode);
-        ItemJnlLine.SetRange("Location Code", LocationCode);
-        PostAndDeleteItemJournalLines(ItemJnlLine);
-    end;
-
-    local procedure PostAndDeleteItemJournalLines(var ItemJnlLine: Record "Item Journal Line")
-    var
-        JournalTemplateName: Code[10];
-        JournalBatchName: Code[10];
-        LineNo: Integer;
-    begin
-        while ItemJnlLine.FindFirst() do begin
-            JournalTemplateName := ItemJnlLine."Journal Template Name";
-            JournalBatchName := ItemJnlLine."Journal Batch Name";
-            LineNo := ItemJnlLine."Line No.";
-
-            ItemJnlPostLine.Run(ItemJnlLine);
-
-            if ItemJnlLine.Get(JournalTemplateName, JournalBatchName, LineNo) then
-                ItemJnlLine.Delete(true);
-        end;
-    end;
-
-    local procedure PrepareWhseAdjustmentLinesForPosting(TemplateName: Code[10]; BatchName: Code[10]; ItemNo: Code[20]; VariantCode: Code[10]; LocationCode: Code[10])
-    var
-        ItemJnlLine: Record "Item Journal Line";
-        Item: Record Item;
-    begin
-        Item.SetLoadFields("Unit Cost");
-        // Calculate Whse. Adjustment creates Item Journal Lines with Value Entry Type = " "
-        // (default), which makes RetrieveCosts exit early and leaves Unit Amount = 0.
-        // Bridge the cost from the Item master to the journal line so the resulting
-        // Value Entry carries a Cost Amount and passes BET FN cost checks.
-        SetWhseAdjustmentLineFilters(ItemJnlLine, TemplateName, BatchName, ItemNo, VariantCode, LocationCode);
-        UpdateWhseAdjustmentLinesForPosting(ItemJnlLine, Item);
-    end;
-
-    local procedure SetWhseAdjustmentLineFilters(var ItemJnlLine: Record "Item Journal Line"; TemplateName: Code[10]; BatchName: Code[10]; ItemNo: Code[20]; VariantCode: Code[10]; LocationCode: Code[10])
-    begin
-        ItemJnlLine.SetRange("Journal Template Name", TemplateName);
-        ItemJnlLine.SetRange("Journal Batch Name", BatchName);
-        ItemJnlLine.SetRange("Warehouse Adjustment", true);
-        ItemJnlLine.SetRange("Entry Type", ItemJnlLine."Entry Type"::"Positive Adjmt.");
-        ItemJnlLine.SetRange("Item No.", ItemNo);
-        ItemJnlLine.SetRange("Variant Code", VariantCode);
-        ItemJnlLine.SetRange("Location Code", LocationCode);
-    end;
-
-    local procedure UpdateWhseAdjustmentLinesForPosting(var ItemJnlLine: Record "Item Journal Line"; var Item: Record Item)
-    begin
-        if not ItemJnlLine.FindSet() then
-            exit;
-
-        repeat
-            PrepareWhseAdjustmentLineForPosting(ItemJnlLine, Item);
-        until ItemJnlLine.Next() = 0;
-    end;
-
-    local procedure PrepareWhseAdjustmentLineForPosting(var ItemJnlLine: Record "Item Journal Line"; var Item: Record Item)
-    begin
-        EnsureDemoDocumentNo(ItemJnlLine);
-        ApplyItemUnitCost(ItemJnlLine, Item);
-        ItemJnlLine.Modify(true);
-    end;
-
-    local procedure EnsureDemoDocumentNo(var ItemJnlLine: Record "Item Journal Line")
-    begin
-        if ItemJnlLine."Document No." <> LabelMgmt.GetFNDemoDataDocNoTok() then
-            ItemJnlLine.Validate("Document No.", LabelMgmt.GetFNDemoDataDocNoTok());
-    end;
-
-    local procedure ApplyItemUnitCost(var ItemJnlLine: Record "Item Journal Line"; var Item: Record Item)
-    begin
-        if ItemJnlLine."Unit Amount" <> 0 then
-            exit;
-
-        if not Item.Get(ItemJnlLine."Item No.") then
-            exit;
-
-        if Item."Unit Cost" = 0 then
-            exit;
-
-        ItemJnlLine."Unit Amount" := Item."Unit Cost";
-        ItemJnlLine."Unit Cost" := Item."Unit Cost";
-        ItemJnlLine.Amount := ItemJnlLine.Quantity * Item."Unit Cost";
-    end;
-
-    local procedure GetNextWhseJournalLineNo(TemplateName: Code[10]; BatchName: Code[10]; LocationCode: Code[10]): Integer
-    var
-        WarehouseJournalLine: Record "Warehouse Journal Line";
-    begin
-        WarehouseJournalLine.SetRange("Journal Template Name", TemplateName);
-        WarehouseJournalLine.SetRange("Journal Batch Name", BatchName);
-        WarehouseJournalLine.SetRange("Location Code", LocationCode);
-        WarehouseJournalLine.SetLoadFields("Line No.");
-        if WarehouseJournalLine.FindLast() then
-            exit(WarehouseJournalLine."Line No." + 10000);
-        exit(10000);
-    end;
-
-    local procedure EnsureWarehouseJournalBatch(var WarehouseJournalBatch: Record "Warehouse Journal Batch"; TemplateName: Code[10]; BatchName: Code[10]; LocationCode: Code[10])
-    begin
-        // The MDE template/batch are created by Create Warehouse No Series (location-less batch).
-        // Whse. Journal Lines require a per-location batch on directed put-away+pick locations.
-        if WarehouseJournalBatch.Get(TemplateName, BatchName, LocationCode) then
-            exit;
-
-        WarehouseJournalBatch.Init();
-        WarehouseJournalBatch."Journal Template Name" := TemplateName;
-        WarehouseJournalBatch.Name := BatchName;
-        WarehouseJournalBatch."Location Code" := LocationCode;
-        WarehouseJournalBatch.Description := BatchName;
-        WarehouseJournalBatch.Insert(true);
     end;
 
     local procedure ExistsPostedDemoInventory(ItemNo: Code[20]; VariantCode: Code[10]; LocationCode: Code[10]): Boolean

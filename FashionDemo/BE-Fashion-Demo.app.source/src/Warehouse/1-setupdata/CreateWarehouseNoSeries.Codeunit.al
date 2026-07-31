@@ -2,6 +2,7 @@ namespace BeTerna.Fashion.Demo.Warehouse;
 
 using BeTerna.Fashion.Demo.Core;
 using Microsoft.Foundation.NoSeries;
+using BeTerna.Fashion.Demo.Inventory;
 using Microsoft.Warehouse.Journal;
 using Microsoft.Warehouse.Setup;
 
@@ -25,11 +26,10 @@ codeunit 5240956 "Create Warehouse No Series"
         CoreNo: Codeunit "Create Core No Series";
         WarehouseLabels: Codeunit "Warehouse Labels";
 
-
     trigger OnRun()
     begin
         CreateWarehouseNoSeries();
-        CreateFashionWarehouseNoSeries();
+        //CreateFashionWarehouseNoSeries();
         CreateDeficiencyNoSeries();
     end;
 
@@ -122,6 +122,8 @@ codeunit 5240956 "Create Warehouse No Series"
     end;
 
     local procedure EnsureMDEWarehouseJournalTemplateAndBatch(MDEWhseJournalCode: Code[10])
+    var
+        InventoryGeneralLabelMgmt: Codeunit "Inventory General Label Mgmt";
     begin
         if not WarehouseJournalTemplate.Get(MDEWhseJournalCode) then begin
             WarehouseJournalTemplate.Init();
@@ -141,6 +143,7 @@ codeunit 5240956 "Create Warehouse No Series"
         WarehouseJournalBatch.Validate("Journal Template Name", MDEWhseJournalCode);
         WarehouseJournalBatch.Name := MDEWhseJournalCode;
         WarehouseJournalBatch.Description := 'MDE Batch Name';
+        WarehouseJournalBatch.Validate("Location Code", InventoryGeneralLabelMgmt.GetLoc03Tok());
         WarehouseJournalBatch.Insert(true);
     end;
 }

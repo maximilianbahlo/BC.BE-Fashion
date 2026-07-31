@@ -28,12 +28,12 @@ codeunit 5399153 "Inventory General Label Mgmt"
         DescCentralWHBinManagedLbl: Label 'Central Warehouse Wholesale (bin-managed)', MaxLength = 50;
         DescCentralWHRetailLbl: Label 'Central Warehouse Retail', MaxLength = 50;
         DescCentralWHWholesaleLbl: Label 'Central Warehouse Wholesale (simple)', MaxLength = 50;
-        DescFloatingGoodsCWHBinMgdLbl: Label 'Floating Goods for Central WH (bin-managed)', MaxLength = 50;
+        DescFloatingGoodsCWHBinMgdLbl: Label 'Floating Goods for Central WH', MaxLength = 50;
         DescFloatingGoodsCWHSimpleLbl: Label 'Floating Goods for Central WH (simple)', MaxLength = 50;
         DescQAWarehouseLbl: Label 'QA Warehouse', MaxLength = 50;
         DescRawMaterialWarehouseLbl: Label 'Raw Material Warehouse', MaxLength = 50;
         DescReturnsWarehouseLbl: Label 'Returns Warehouse', MaxLength = 50;
-        DescSampleWHBinManagedLbl: Label 'Sample Warehouse (bin-managed)', MaxLength = 50;
+        DescSampleWHBinManagedLbl: Label 'Sample Warehouse', MaxLength = 50;
         DescSampleWHFloatingGoodsLbl: Label 'Sample Warehouse Floating Goods', MaxLength = 50;
         DescVendorWarehouseLbl: Label 'Vendor Warehouse', MaxLength = 50;
         FloatingGoodsCentralWarehouseLbl: Label 'FloatingGoodsCentralWarehouse', MaxLength = 30;
@@ -72,7 +72,7 @@ codeunit 5399153 "Inventory General Label Mgmt"
         QAWarehouseLbl: Label 'QA-WH', MaxLength = 50;
         RawMaterialWarehouseLbl: Label 'RAW-MAT-WH', MaxLength = 50;
         ReturnsWarehouseLbl: Label 'RETURN-WH', MaxLength = 50;
-        SampleWarehouseBinManagedLbl: Label 'SampleWarehouseBinManaged', MaxLength = 50;
+        SampleWarehouseBinManagedLbl: Label 'SampleWarehouse', MaxLength = 50;
         SampleWarehouseFloatingGoodsLbl: Label 'SampleWarehouseFloatingGoods', MaxLength = 50;
         VendorWarehouseLbl: Label 'VendorWarehouse', MaxLength = 50;
 
@@ -406,16 +406,12 @@ codeunit 5399153 "Inventory General Label Mgmt"
         BackLbl: Label 'Back', MaxLength = 10;
         BcbefashiondevLbl: Label 'bcbefashiondev', MaxLength = 50;
         BETernaFashionLbl: Label 'BeTerna Fashion', MaxLength = 30;
-        BinNamePrefixTok: Label 'Bin', Locked = true, MaxLength = 20;
         BinocularsBD10x52BRLbl: Label 'Binoculars BD 10 x 52 BR', MaxLength = 50;
-        BulkLbl: Label 'Bulk', MaxLength = 10;
-        CrossDockLbl: Label 'CrossDock', MaxLength = 10;
         DatabaseLbl: Label 'Database', MaxLength = 10;
         DefaultBatchTok: Label 'DEFAULT', MaxLength = 10, Locked = true;
         DetailLbl: Label 'Detail', MaxLength = 10;
         EingTok: Label 'Eing', Locked = true, MaxLength = 10;
         EinlagkommLbl: Label 'Einlagkomm', MaxLength = 10;
-        EinlagLbl: Label 'Einlag', MaxLength = 10;
         ElysianThreadsLbl: Label 'ElysianThreads', MaxLength = 20;
         EmailTok: Label 'EmailBevadDavon', Locked = true, MaxLength = 20;
         EpicLbl: Label 'Epic', MaxLength = 10;
@@ -454,22 +450,16 @@ codeunit 5399153 "Inventory General Label Mgmt"
         OtherLbl: Label 'Other', MaxLength = 10;
         OutdoorLbl: Label 'Outdoor', MaxLength = 10;
         PackageLbl: Label 'Package', MaxLength = 10;
-        PickLbl: Label 'PICK', MaxLength = 10;
         PieceLbl: Label 'Piece', MaxLength = 10;
         ProductionLbl: Label 'Production', MaxLength = 10;
         ProtocolLbl: Label 'Protocoll', MaxLength = 10;
-        QCTok: Label 'QC', Locked = true, MaxLength = 10;
         QKTok: Label 'QK', Locked = true, MaxLength = 10;
-        ReceiveLbl: Label 'Receive', MaxLength = 10;
         RetLabelLbl: Label 'Ret-Label', MaxLength = 10;
-
-        ShipLbl: Label 'Ship', MaxLength = 10;
         ShoesLbl: Label 'Shoes', MaxLength = 30;
         SideLbl: Label 'Side', MaxLength = 10;
         SilhouetteLbl: Label 'Silhouette', MaxLength = 10;
         SketchLbl: Label 'Sketch', MaxLength = 10;
         SonstTok: Label 'Sonst', Locked = true, MaxLength = 20;
-        StageLbl: Label 'Stage', MaxLength = 10;
         StickOnSmallLbl: Label 'StickOnSmall', MaxLength = 20;
         StitchLbl: Label 'Stitch', MaxLength = 10;
         StyleLbl: Label 'Style', MaxLength = 10;
@@ -2357,24 +2347,9 @@ codeunit 5399153 "Inventory General Label Mgmt"
         exit(BETernaFashionLbl);
     end;
 
-    procedure GetBinNamePrefixTok(): Code[20]
-    begin
-        exit(BinNamePrefixTok);
-    end;
-
     procedure GetBinocularsBD10x52BRLbl(): Text[50]
     begin
         exit(BinocularsBD10x52BRLbl);
-    end;
-
-    procedure GetBulkLbl(): Code[10]
-    begin
-        exit(BulkLbl);
-    end;
-
-    procedure GetCrossDockLbl(): Code[10]
-    begin
-        exit(CrossDockLbl);
     end;
 
     procedure GetDatabaseLbl(): Code[10]
@@ -2400,11 +2375,6 @@ codeunit 5399153 "Inventory General Label Mgmt"
     procedure GetEinlagkommLbl(): Code[10]
     begin
         exit(EinlagkommLbl);
-    end;
-
-    procedure GetEinlagLbl(): Code[10]
-    begin
-        exit(EinlagLbl);
     end;
 
     procedure GetElysianThreadsLbl(): Code[20]
@@ -2602,11 +2572,6 @@ codeunit 5399153 "Inventory General Label Mgmt"
         exit(PairLbl);
     end;
 
-    procedure GetPickLbl(): Code[10]
-    begin
-        exit(PickLbl);
-    end;
-
     procedure GetPieceLbl(): Code[10]
     begin
         exit(PieceLbl);
@@ -2622,19 +2587,9 @@ codeunit 5399153 "Inventory General Label Mgmt"
         exit(ProtocolLbl);
     end;
 
-    procedure GetQCTok(): Code[10]
-    begin
-        exit(QCTok);
-    end;
-
     procedure GetQKTok(): Code[10]
     begin
         exit(QKTok);
-    end;
-
-    procedure GetReceiveLbl(): Code[10]
-    begin
-        exit(ReceiveLbl);
     end;
 
     procedure GetResourceFreightTok(): Code[20]
@@ -2645,11 +2600,6 @@ codeunit 5399153 "Inventory General Label Mgmt"
     procedure GetRetLabelLbl(): Code[10]
     begin
         exit(RetLabelLbl);
-    end;
-
-    procedure GetShipLbl(): Code[10]
-    begin
-        exit(ShipLbl);
     end;
 
     procedure GetShoesLbl(): Text[30]
@@ -2675,11 +2625,6 @@ codeunit 5399153 "Inventory General Label Mgmt"
     procedure GetSonstTok(): Code[20]
     begin
         exit(SonstTok);
-    end;
-
-    procedure GetStageLbl(): Code[10]
-    begin
-        exit(StageLbl);
     end;
 
     procedure GetStickOnSmallLbl(): Code[20]
