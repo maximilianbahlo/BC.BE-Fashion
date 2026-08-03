@@ -1,0 +1,27 @@
+name: BC PR Review
+
+on:
+  workflow_run:
+    workflows:
+      - PR Review Intake
+    types:
+      - completed
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+  copilot-requests: write
+
+concurrency:
+  group: bc-pr-review-${{ github.event.workflow_run.pull_requests[0].number || github.event.workflow_run.id }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    if: github.event.workflow_run.conclusion == 'success'
+    uses: microsoft/BC-ALAgents/.github/workflows/review.yml@dbf9e70dea9eb489e822da8cd8927e92c75d8c97
+    with:
+      target_repo: ${{ github.repository }}
+      engine_ref: dbf9e70dea9eb489e822da8cd8927e92c75d8c97
+      config_path: .github/bcquality.config.yaml

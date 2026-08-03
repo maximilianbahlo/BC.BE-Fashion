@@ -1,0 +1,26 @@
+# Repository policy for microsoft/BC-ALAgents.
+# Keep the knowledge source pinned so pull-request reviews are reproducible.
+bcquality:
+  repo: https://github.com/microsoft/BCQuality
+  ref: 712dee9ec1f0b098f859753e083e8c6efa903d01
+  version: "1.4"
+
+enabled-layers:
+  - microsoft
+
+disabled-skills: []
+
+knowledge:
+  allow:
+    - "microsoft/knowledge/**"
+  deny: []
+
+task-context:
+  technologies:
+    - al
+  countries:
+    - de
+  application-area:
+    - all
+  bc-version:
+    - all
