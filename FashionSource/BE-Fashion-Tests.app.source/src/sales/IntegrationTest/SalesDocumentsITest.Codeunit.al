@@ -134,7 +134,7 @@ codeunit 92003 "Sales Documents ITest"
         SalesHeaderArchive.SetRange("Doc. No. Occurrence", SalesHeader."Doc. No. Occurrence");
         SalesHeaderArchive.SetRange("Version No.", 1);
         SalesHeaderArchive.FindFirst();
-        SalesHeaderArchive.TestField("BET FN Deleted manually", true);
+        SalesHeaderArchive.TestField("BET FN Deleted Manually", true);
     end;
 
     [Test]
@@ -1115,8 +1115,8 @@ codeunit 92003 "Sales Documents ITest"
         BETFNDocumentCommissionLn.Reset();
         BETFNDocumentCommissionLn.SetRange("Document Type", SalesHeader."Document Type");
         BETFNDocumentCommissionLn.SetRange("Document No.", SalesHeader."No.");
-        NoOfDocComLines := BETFNDocumentCommissionLn.Count;
-        NoOfSalesLines := SalesLine.Count;
+        NoOfDocComLines := BETFNDocumentCommissionLn.Count();
+        NoOfSalesLines := SalesLine.Count();
         Assert.AreEqual(NoOfSalesLines, NoOfDocComLines, 'no. of commission lines not identical');
 
         // Tear Down: Cleanup of Setup Done.
@@ -1219,7 +1219,7 @@ codeunit 92003 "Sales Documents ITest"
             SalesLine.Delete();
         until SalesLine.Next() = 0;
 
-        NoOfSalesLines := SalesLine.Count;
+        NoOfSalesLines := SalesLine.Count();
 
         // validate agent no. to trigger commission line creation
         SalesHeader.Validate("BET FN Agent No", BETFNAgent.Code);
@@ -1249,7 +1249,7 @@ codeunit 92003 "Sales Documents ITest"
         BETFNDocumentCommissionLn.Reset();
         BETFNDocumentCommissionLn.SetRange("Document Type", SalesHeader."Document Type");
         BETFNDocumentCommissionLn.SetRange("Document No.", SalesHeader."No.");
-        NoOfDocComLines := BETFNDocumentCommissionLn.Count;
+        NoOfDocComLines := BETFNDocumentCommissionLn.Count();
         Assert.AreEqual(NoOfSalesLines, NoOfDocComLines, 'no. of commission lines not identical');
 
         // Tear Down: Cleanup of Setup Done.
@@ -1311,7 +1311,7 @@ codeunit 92003 "Sales Documents ITest"
         BETFNDocumentCommissionLn.Reset();
         BETFNDocumentCommissionLn.SetRange("Document Type", SalesHeader."Document Type");
         BETFNDocumentCommissionLn.SetRange("Document No.", SalesHeader."No.");
-        NoOfDocComLines := BETFNDocumentCommissionLn.Count;
+        NoOfDocComLines := BETFNDocumentCommissionLn.Count();
         Assert.AreEqual(NoOfSalesLines, NoOfDocComLines, 'no. of commission lines not identical');
 
         // Tear Down: Cleanup of Setup Done.
@@ -1430,8 +1430,8 @@ codeunit 92003 "Sales Documents ITest"
         BETFNDocumentCommissionLn.Reset();
         BETFNDocumentCommissionLn.SetRange("Document Type", SalesHeader."Document Type");
         BETFNDocumentCommissionLn.SetRange("Document No.", SalesHeader."No.");
-        NoOfDocComLines := BETFNDocumentCommissionLn.Count;
-        NoOfSalesLines := SalesLine.Count;
+        NoOfDocComLines := BETFNDocumentCommissionLn.Count();
+        NoOfSalesLines := SalesLine.Count();
         Assert.AreEqual(NoOfSalesLines, NoOfDocComLines, 'no. of commission lines not identical');
 
         // Tear Down: Cleanup of Setup Done.
@@ -3041,7 +3041,7 @@ codeunit 92003 "Sales Documents ITest"
         // [GIVEN] Create a new customer for given customer price group
         Customer.Get(SalesScenario.CreateCustomerNo());
         Customer.Validate("Customer Price Group", CustomerPriceGroup.Code);
-        Customer.validate("Customer Posting Group", 'INLAND');
+        Customer.Validate("Customer Posting Group", 'INLAND');
         // Customer."Prices Including VAT" := true;
         Customer.Modify();
 

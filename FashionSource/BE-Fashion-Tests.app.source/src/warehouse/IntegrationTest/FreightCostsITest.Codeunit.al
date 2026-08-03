@@ -175,7 +175,7 @@ codeunit 92026 "Freight Costs ITest"
         exit(DefaultShipmentLocationCode);
     end;
 
-    local procedure AddShipmentMethodToSalesOrder(var SalesHeader: Record "Sales Header"; var ShipmentMethod: Record "Shipment Method");
+    local procedure AddShipmentMethodToSalesOrder(var SalesHeader: Record "Sales Header"; var ShipmentMethod: Record "Shipment Method")
     begin
         FreightCosts.CreateShipmentMethod(ShipmentMethod);
         SalesHeader.Validate("Shipment Method Code", ShipmentMethod.Code);

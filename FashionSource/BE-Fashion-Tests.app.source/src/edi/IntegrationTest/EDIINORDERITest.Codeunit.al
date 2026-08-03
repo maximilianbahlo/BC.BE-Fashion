@@ -102,7 +102,7 @@ codeunit 92055 "EDI IN ORDER ITest"
         // [GIVEN] GLN for Ship to Address
         EDIFactory.CreateGLN(BETFNGLNConsignee, '9525060353459');
         Clear(BETFNGLNParticipants);
-        EDIFactory.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNConsignee.GLN, BETFNGLNParticipants."SourceType"::"Ship-to Address", Customer."No.", ShiptoAddressCode);
+        EDIFactory.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNConsignee.GLN, BETFNGLNParticipants."SourceType"::"Ship-to Address", Customer."No.", ShipToAddressCode);
 
         // [GIVEN] GLN for Location
         EDIFactory.CreateGLN(BETFNGLNLocation, '9520767058782');
@@ -122,7 +122,7 @@ codeunit 92055 "EDI IN ORDER ITest"
 
         BETFNEDIPartnerINOrdTyp.Init();
         BETFNEDIPartnerINOrdTyp."EDI Partner Code" := BETFNEDIPartner.Code;
-        BETFNEDIPartnerINOrdTyp."Order Type IN Orders" := '210';
+        BETFNEDIPartnerINOrdTyp."Order Type IN ORDERS" := '210';
         BETFNEDIPartnerINOrdTyp."Order Type (variable)" := BETFNOrderType1.Code;
         BETFNEDIPartnerINOrdTyp."Preorder Order Type (variable)" := BETFNOrderType2.Code;
         Evaluate(PreorderDateFormula, '<30D>');
@@ -293,7 +293,7 @@ codeunit 92055 "EDI IN ORDER ITest"
         // [GIVEN] GLN for Ship to Address
         EDIFactory.CreateGLN(BETFNGLNConsignee, '9525060353459');
         Clear(BETFNGLNParticipants);
-        EDIFactory.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNConsignee.GLN, BETFNGLNParticipants."SourceType"::"Ship-to Address", Customer."No.", ShiptoAddressCode);
+        EDIFactory.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNConsignee.GLN, BETFNGLNParticipants."SourceType"::"Ship-to Address", Customer."No.", ShipToAddressCode);
 
         // [GIVEN] GLN for Location
         EDIFactory.CreateGLN(BETFNGLNLocation, '9520767058782');
@@ -312,7 +312,7 @@ codeunit 92055 "EDI IN ORDER ITest"
 
         BETFNEDIPartnerINOrdTyp.Init();
         BETFNEDIPartnerINOrdTyp."EDI Partner Code" := BETFNEDIPartner.Code;
-        BETFNEDIPartnerINOrdTyp."Order Type IN Orders" := '210';
+        BETFNEDIPartnerINOrdTyp."Order Type IN ORDERS" := '210';
         BETFNEDIPartnerINOrdTyp."Order Type (variable)" := BETFNOrderType.Code;
         BETFNEDIPartnerINOrdTyp."Preorder Order Type (variable)" := BETFNOrderType.Code;
         Evaluate(PreorderDateFormula, '<30D>');
@@ -473,7 +473,7 @@ codeunit 92055 "EDI IN ORDER ITest"
         // [GIVEN] GLN for Ship to Address
         EDIFactory.CreateGLN(BETFNGLNConsignee, '9525060353459');
         Clear(BETFNGLNParticipants);
-        EDIFactory.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNConsignee.GLN, BETFNGLNParticipants."SourceType"::"Ship-to Address", Customer."No.", ShiptoAddressCode);
+        EDIFactory.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNConsignee.GLN, BETFNGLNParticipants."SourceType"::"Ship-to Address", Customer."No.", ShipToAddressCode);
 
         // [GIVEN] GLN for Location
         EDIFactory.CreateGLN(BETFNGLNLocation, '9520767058782');
@@ -492,7 +492,7 @@ codeunit 92055 "EDI IN ORDER ITest"
 
         BETFNEDIPartnerINOrdTyp.Init();
         BETFNEDIPartnerINOrdTyp."EDI Partner Code" := BETFNEDIPartner.Code;
-        BETFNEDIPartnerINOrdTyp."Order Type IN Orders" := '210';
+        BETFNEDIPartnerINOrdTyp."Order Type IN ORDERS" := '210';
         BETFNEDIPartnerINOrdTyp."Order Type (variable)" := BETFNOrderType.Code;
         BETFNEDIPartnerINOrdTyp."Preorder Order Type (variable)" := BETFNOrderType.Code;
         Evaluate(PreorderDateFormula, '<30D>');
@@ -618,7 +618,7 @@ codeunit 92055 "EDI IN ORDER ITest"
         // [GIVEN] GLN for Ship to Address
         EDIFactory.CreateGLN(BETFNGLNConsignee, '9525060353459');
         Clear(BETFNGLNParticipants);
-        EDIFactory.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNConsignee.GLN, BETFNGLNParticipants."SourceType"::"Ship-to Address", Customer."No.", ShiptoAddressCode);
+        EDIFactory.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNConsignee.GLN, BETFNGLNParticipants."SourceType"::"Ship-to Address", Customer."No.", ShipToAddressCode);
 
         // [GIVEN] GLN for Location
         EDIFactory.CreateGLN(BETFNGLNLocation, '9520767058782');
@@ -638,7 +638,7 @@ codeunit 92055 "EDI IN ORDER ITest"
 
         BETFNEDIPartnerINOrdTyp.Init();
         BETFNEDIPartnerINOrdTyp."EDI Partner Code" := BETFNEDIPartner.Code;
-        BETFNEDIPartnerINOrdTyp."Order Type IN Orders" := '210';
+        BETFNEDIPartnerINOrdTyp."Order Type IN ORDERS" := '210';
         BETFNEDIPartnerINOrdTyp."Order Type (variable)" := BETFNOrderType1.Code;
         BETFNEDIPartnerINOrdTyp."Preorder Order Type (variable)" := BETFNOrderType2.Code;
         Evaluate(PreorderDateFormula, '<30D>');
@@ -757,7 +757,7 @@ codeunit 92055 "EDI IN ORDER ITest"
 
         BETFNEDIPartnerINOrdTyp.Init();
         BETFNEDIPartnerINOrdTyp."EDI Partner Code" := BETFNEDIPartner.Code;
-        BETFNEDIPartnerINOrdTyp."Order Type IN Orders" := '210';
+        BETFNEDIPartnerINOrdTyp."Order Type IN ORDERS" := '210';
         BETFNEDIPartnerINOrdTyp."Order Type (variable)" := BETFNOrderType1.Code;
         BETFNEDIPartnerINOrdTyp."Preorder Order Type (variable)" := BETFNOrderType2.Code;
         Evaluate(PreorderDateFormula, '<30D>');
@@ -882,7 +882,7 @@ codeunit 92055 "EDI IN ORDER ITest"
         // [GIVEN] GLN for Ship to Address
         EDIFactory.CreateGLN(BETFNGLNConsignee, '9525060353459');
         Clear(BETFNGLNParticipants);
-        EDIFactory.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNConsignee.GLN, BETFNGLNParticipants."SourceType"::"Ship-to Address", Customer."No.", ShiptoAddressCode);
+        EDIFactory.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNConsignee.GLN, BETFNGLNParticipants."SourceType"::"Ship-to Address", Customer."No.", ShipToAddressCode);
 
         // [GIVEN] GLN for Location
         EDIFactory.CreateGLN(BETFNGLNLocation, '9520767058782');
@@ -902,7 +902,7 @@ codeunit 92055 "EDI IN ORDER ITest"
 
         BETFNEDIPartnerINOrdTyp.Init();
         BETFNEDIPartnerINOrdTyp."EDI Partner Code" := BETFNEDIPartner.Code;
-        BETFNEDIPartnerINOrdTyp."Order Type IN Orders" := '210';
+        BETFNEDIPartnerINOrdTyp."Order Type IN ORDERS" := '210';
         BETFNEDIPartnerINOrdTyp."Order Type (variable)" := BETFNOrderType1.Code;
         BETFNEDIPartnerINOrdTyp."Preorder Order Type (variable)" := BETFNOrderType2.Code;
         Evaluate(PreorderDateFormula, '<30D>');
@@ -1057,7 +1057,7 @@ codeunit 92055 "EDI IN ORDER ITest"
         // [GIVEN] GLN for Ship to Address
         EDIFactory.CreateGLN(BETFNGLNConsignee, '9525060353459');
         Clear(BETFNGLNParticipants);
-        EDIFactory.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNConsignee.GLN, BETFNGLNParticipants."SourceType"::"Ship-to Address", Customer."No.", ShiptoAddressCode);
+        EDIFactory.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNConsignee.GLN, BETFNGLNParticipants."SourceType"::"Ship-to Address", Customer."No.", ShipToAddressCode);
 
         // [GIVEN] GLN for Location
         EDIFactory.CreateGLN(BETFNGLNLocation, '9520767058782');
@@ -1077,7 +1077,7 @@ codeunit 92055 "EDI IN ORDER ITest"
 
         BETFNEDIPartnerINOrdTyp.Init();
         BETFNEDIPartnerINOrdTyp."EDI Partner Code" := BETFNEDIPartner.Code;
-        BETFNEDIPartnerINOrdTyp."Order Type IN Orders" := '210';
+        BETFNEDIPartnerINOrdTyp."Order Type IN ORDERS" := '210';
         BETFNEDIPartnerINOrdTyp."Order Type (variable)" := BETFNOrderType1.Code;
         BETFNEDIPartnerINOrdTyp."Preorder Order Type (variable)" := BETFNOrderType2.Code;
         Evaluate(PreorderDateFormula, '<30D>');
@@ -1207,7 +1207,7 @@ codeunit 92055 "EDI IN ORDER ITest"
         // [GIVEN] GLN for Ship to Address
         EDIFactory.CreateGLN(BETFNGLNConsignee, '9525060353459');
         Clear(BETFNGLNParticipants);
-        EDIFactory.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNConsignee.GLN, BETFNGLNParticipants."SourceType"::"Ship-to Address", Customer."No.", ShiptoAddressCode);
+        EDIFactory.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNConsignee.GLN, BETFNGLNParticipants."SourceType"::"Ship-to Address", Customer."No.", ShipToAddressCode);
 
         // [GIVEN] GLN for Location
         EDIFactory.CreateGLN(BETFNGLNLocation, '9520767058782');
@@ -1227,7 +1227,7 @@ codeunit 92055 "EDI IN ORDER ITest"
 
         BETFNEDIPartnerINOrdTyp.Init();
         BETFNEDIPartnerINOrdTyp."EDI Partner Code" := BETFNEDIPartner.Code;
-        BETFNEDIPartnerINOrdTyp."Order Type IN Orders" := '210';
+        BETFNEDIPartnerINOrdTyp."Order Type IN ORDERS" := '210';
         BETFNEDIPartnerINOrdTyp."Order Type (variable)" := BETFNOrderType1.Code;
         BETFNEDIPartnerINOrdTyp."Preorder Order Type (variable)" := BETFNOrderType2.Code;
         Evaluate(PreorderDateFormula, '<30D>');
@@ -1361,7 +1361,7 @@ codeunit 92055 "EDI IN ORDER ITest"
         // [GIVEN] GLN for Ship to Address
         EDIFactory.CreateGLN(BETFNGLNConsignee, '9525060353459');
         Clear(BETFNGLNParticipants);
-        EDIFactory.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNConsignee.GLN, BETFNGLNParticipants."SourceType"::"Ship-to Address", Customer."No.", ShiptoAddressCode);
+        EDIFactory.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNConsignee.GLN, BETFNGLNParticipants."SourceType"::"Ship-to Address", Customer."No.", ShipToAddressCode);
 
         // [GIVEN] GLN for Location
         EDIFactory.CreateGLN(BETFNGLNLocation, '9520767058782');
@@ -1381,7 +1381,7 @@ codeunit 92055 "EDI IN ORDER ITest"
 
         BETFNEDIPartnerINOrdTyp.Init();
         BETFNEDIPartnerINOrdTyp."EDI Partner Code" := BETFNEDIPartner.Code;
-        BETFNEDIPartnerINOrdTyp."Order Type IN Orders" := '210';
+        BETFNEDIPartnerINOrdTyp."Order Type IN ORDERS" := '210';
         BETFNEDIPartnerINOrdTyp."Order Type (variable)" := BETFNOrderType1.Code;
         BETFNEDIPartnerINOrdTyp."Preorder Order Type (variable)" := BETFNOrderType2.Code;
         Evaluate(PreorderDateFormula, '<30D>');

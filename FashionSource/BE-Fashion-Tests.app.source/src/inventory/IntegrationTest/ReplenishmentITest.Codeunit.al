@@ -234,7 +234,7 @@ codeunit 92102 "Replenishment ITest"
         // cenral warehouse wholesale
         WarehouseHelper.SetupCentralWarehouseWholeSale(false, false, false, false, false);
         this.BETFashionSetup.Get();
-        WarehouseWholeSaleLocation.GET(this.BETFashionSetup."Central Warehouse Whole Sale");
+        WarehouseWholeSaleLocation.Get(this.BETFashionSetup."Central Warehouse Whole Sale");
 
         // create nos order type
         this.SalesFactory.CreateOrderType(BETFNOrderTypeSales, false, false);

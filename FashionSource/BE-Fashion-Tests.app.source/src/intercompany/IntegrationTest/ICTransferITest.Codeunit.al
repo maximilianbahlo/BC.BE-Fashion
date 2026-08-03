@@ -643,14 +643,14 @@ codeunit 92007 "IC Transfer ITest"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"BET FN IC Transfer Order", OnBeforeIsIntercompanyTransfer, '', true, true)]
-    local procedure OnBeforeIsIntercompanyTransfer(var IsHandled: Boolean; var Result: Boolean);
+    local procedure OnBeforeIsIntercompanyTransfer(var IsHandled: Boolean; var Result: Boolean)
     begin
         IsHandled := true;
         Result := true;
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Transfer Header", OnBeforeVerifyNoInboundWhseHandlingOnLocation, '', false, false)]
-    local procedure OnBeforeVerifyNoInboundWhseHandlingOnLocation(LocationCode: Code[10]; var IsHandled: Boolean);
+    local procedure OnBeforeVerifyNoInboundWhseHandlingOnLocation(LocationCode: Code[10]; var IsHandled: Boolean)
     begin
         IsHandled := true;
     end;

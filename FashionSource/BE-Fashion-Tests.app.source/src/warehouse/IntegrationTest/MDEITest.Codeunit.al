@@ -152,7 +152,7 @@ codeunit 92046 "MDE ITest"
 
         BinContent.CalcFields(Quantity);
 
-        Assert.AreEqual(PostedWhseReceiptLine.Quantity, BinContent.Quantity, StrSubstNo(FieldOnTableTxt, BinContent.FieldCaption(Quantity), BinContent.TableCaption));
+        Assert.AreEqual(PostedWhseReceiptLine.Quantity, BinContent.Quantity, StrSubstNo(FieldOnTableTxt, BinContent.FieldCaption(Quantity), BinContent.TableCaption()));
     end;
 
     local procedure VerifyPickingSingleOrder(WarehouseShipmentHeader: Record "Warehouse Shipment Header")
@@ -170,7 +170,7 @@ codeunit 92046 "MDE ITest"
             BinContent.Get(WarehouseShipmentLine."Location Code", Location."Shipment Bin Code", WarehouseShipmentLine."Item No.", WarehouseShipmentLine."Variant Code", WarehouseShipmentLine."Unit of Measure Code");
 
             BinContent.CalcFields(Quantity);
-            Assert.AreEqual(WarehouseShipmentLine.Quantity, BinContent.Quantity, StrSubstNo(FieldOnTableTxt, BinContent.Quantity, BinContent.TableCaption));
+            Assert.AreEqual(WarehouseShipmentLine.Quantity, BinContent.Quantity, StrSubstNo(FieldOnTableTxt, BinContent.Quantity, BinContent.TableCaption()));
         until WarehouseShipmentLine.Next() = 0;
     end;
     #endregion Verify Functions
@@ -217,7 +217,7 @@ codeunit 92046 "MDE ITest"
         Commit();
     end;
 
-    local procedure CallMDESingleOrderPickingSetup();
+    local procedure CallMDESingleOrderPickingSetup()
     begin
         if SingleOrderPickSetupRun then
             exit;

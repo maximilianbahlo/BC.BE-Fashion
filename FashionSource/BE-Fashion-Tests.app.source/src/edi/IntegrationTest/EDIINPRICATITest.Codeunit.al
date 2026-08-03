@@ -273,7 +273,7 @@ codeunit 92025 "EDI IN PRICAT ITest"
         PriceListLine.SetRange("Direct Unit Cost", 10);
         PriceListLine.SetRange("Unit of Measure Code", '');
         PriceListLine.SetRange("Minimum Quantity", 0);
-        PriceListLine.Setrange("Variant Code", '1');
+        PriceListLine.SetRange("Variant Code", '1');
         PriceListLine.SetRange(Status, PriceListHeader.Status); // default price list is active
         PriceListLine.SetRange("Amount Type", PriceListLine."Amount Type"::Price);
         Assert.RecordIsNotEmpty(PriceListLine);
@@ -293,7 +293,7 @@ codeunit 92025 "EDI IN PRICAT ITest"
         PriceListLine.SetRange("BET FN Suggested Retail Price", 20);
         PriceListLine.SetRange("Unit of Measure Code", '');
         PriceListLine.SetRange("Minimum Quantity", 0);
-        PriceListLine.Setrange("Variant Code", '1');
+        PriceListLine.SetRange("Variant Code", '1');
         PriceListLine.SetRange(Status, PriceListHeader2.Status); // default price list is active
         PriceListLine.SetRange("Amount Type", PriceListLine."Amount Type"::Price);
         Assert.RecordIsNotEmpty(PriceListLine);
@@ -538,7 +538,7 @@ codeunit 92025 "EDI IN PRICAT ITest"
         PriceListLine.SetRange("Direct Unit Cost", 10);
         PriceListLine.SetRange("Unit of Measure Code", '');
         PriceListLine.SetRange("Minimum Quantity", 0);
-        PriceListLine.Setrange("Variant Code", '1');
+        PriceListLine.SetRange("Variant Code", '1');
         PriceListLine.SetRange(Status, PriceListLine.Status::Draft);
         PriceListLine.SetRange("Amount Type", PriceListLine."Amount Type"::Price);
         Assert.RecordIsNotEmpty(PriceListLine);
@@ -564,7 +564,7 @@ codeunit 92025 "EDI IN PRICAT ITest"
         PriceListLine.SetRange("BET FN Suggested Retail Price", 20);
         PriceListLine.SetRange("Unit of Measure Code", '');
         PriceListLine.SetRange("Minimum Quantity", 0);
-        PriceListLine.Setrange("Variant Code", '1');
+        PriceListLine.SetRange("Variant Code", '1');
         PriceListLine.SetRange(Status, PriceListLine.Status::Draft);
         PriceListLine.SetRange("Amount Type", PriceListLine."Amount Type"::Price);
         Assert.RecordIsNotEmpty(PriceListLine);
@@ -855,7 +855,7 @@ codeunit 92025 "EDI IN PRICAT ITest"
         PriceListLine.SetRange("Direct Unit Cost", 10);
         PriceListLine.SetRange("Unit of Measure Code", '');
         PriceListLine.SetRange("Minimum Quantity", 0);
-        PriceListLine.Setrange("Variant Code", '1');
+        PriceListLine.SetRange("Variant Code", '1');
         PriceListLine.SetRange(Status, PriceListLine.Status::Draft);
         PriceListLine.SetRange("Amount Type", PriceListLine."Amount Type"::Price);
         PriceListLine.SetRange("BET FN Source Type", Enum::"BET FN Price List Source Type"::"IN PRICAT");
@@ -886,7 +886,7 @@ codeunit 92025 "EDI IN PRICAT ITest"
         PriceListLine.SetRange("BET FN Suggested Retail Price", 20);
         PriceListLine.SetRange("Unit of Measure Code", '');
         PriceListLine.SetRange("Minimum Quantity", 0);
-        PriceListLine.Setrange("Variant Code", '1');
+        PriceListLine.SetRange("Variant Code", '1');
         PriceListLine.SetRange(Status, PriceListLine.Status::Draft);
         PriceListLine.SetRange("Amount Type", PriceListLine."Amount Type"::Price);
         PriceListLine.SetRange("BET FN Source Type", Enum::"BET FN Price List Source Type"::"IN PRICAT");
@@ -1136,7 +1136,7 @@ codeunit 92025 "EDI IN PRICAT ITest"
         PriceListLine.SetRange("Direct Unit Cost", 10);
         PriceListLine.SetRange("Unit of Measure Code", '');
         PriceListLine.SetRange("Minimum Quantity", 0);
-        PriceListLine.Setrange("Variant Code", '1');
+        PriceListLine.SetRange("Variant Code", '1');
         PriceListLine.SetRange(Status, PriceListLine.Status::Draft);
         PriceListLine.SetRange("Amount Type", PriceListLine."Amount Type"::Price);
         Assert.RecordIsNotEmpty(PriceListLine);
@@ -1279,7 +1279,7 @@ codeunit 92025 "EDI IN PRICAT ITest"
         PriceListLine.SetRange("Ending Date", 0D);
         PriceListLine.SetRange("Unit of Measure Code", '');
         PriceListLine.SetRange("Minimum Quantity", 0);
-        PriceListLine.Setrange("Variant Code", '1');
+        PriceListLine.SetRange("Variant Code", '1');
         PriceListLine.SetRange(Status, PriceListLine.Status::Draft);
         PriceListLine.SetRange("Amount Type", PriceListLine."Amount Type"::Price);
         Assert.RecordIsNotEmpty(PriceListLine);

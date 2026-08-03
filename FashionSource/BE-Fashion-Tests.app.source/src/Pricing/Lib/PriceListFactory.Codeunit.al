@@ -106,8 +106,8 @@ codeunit 92112 "PriceListFactory"
             Enum::"Price Source Group"::Customer,
             SourceType,
             SourceNo,
-            Workdate(),
-            Workdate()
+            WorkDate(),
+            WorkDate()
         );
 
         CreatePriceListLine(
@@ -143,8 +143,8 @@ codeunit 92112 "PriceListFactory"
             Enum::"Price Source Group"::Customer,
             SourceType,
             SourceNo,
-            Workdate(),
-            Workdate()
+            WorkDate(),
+            WorkDate()
         );
 
         CreatePriceListLine(

@@ -663,7 +663,7 @@ codeunit 92032 "Item Request ITest"
         BETFNLazySetup.Run();
 
         // No Series
-        BETFNItemRequestSetup.get();
+        BETFNItemRequestSetup.Get();
         BETFNItemRequestSetup.Validate("Item Request Nos.", LibraryERM.CreateNoSeriesCode());
         BETFNItemRequestSetup.Modify();
 

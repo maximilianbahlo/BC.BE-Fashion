@@ -145,8 +145,8 @@ codeunit 92017 "Warehouse ITest"
         WarehouseHelper.InitMDEWhseJournal(Location.Code);
 
         // [WHEN] Post pos. adjustment
-        WhseEntryCountBeforePosting := WarehouseEntry.Count;
-        ILECountBeforePosting := ItemLedgerEntry.Count;
+        WhseEntryCountBeforePosting := WarehouseEntry.Count();
+        ILECountBeforePosting := ItemLedgerEntry.Count();
 
         InventoryScenario.CreateItemWithSingleVariant(Item, ItemVariant);
         CreateAndPostItemJournalLine2(2, Item."No.", ItemVariant.Code, Location.Code, Bin.Code, 1);
@@ -165,7 +165,7 @@ codeunit 92017 "Warehouse ITest"
         WarehouseEntry.SetRange("Bin Code", Bin.Code);
         WarehouseEntry.SetRange("Item No.", Item."No.");
         WarehouseEntry.SetRange("Variant Code", ItemVariant.Code);
-        WarehouseEntry.Setrange(Quantity, 1);
+        WarehouseEntry.SetRange(Quantity, 1);
         WarehouseEntry.SetRange("BET FN Item Ledger Entry No", ItemLedgerEntry."Entry No."); // wird mit durchgebucht
         Assert.RecordIsNotEmpty(WarehouseEntry);
 
@@ -174,14 +174,14 @@ codeunit 92017 "Warehouse ITest"
         WarehouseEntry.SetRange("Bin Code", Location."Adjustment Bin Code");
         WarehouseEntry.SetRange("Item No.", Item."No.");
         WarehouseEntry.SetRange("Variant Code", ItemVariant.Code);
-        WarehouseEntry.Setrange(Quantity, -1);
+        WarehouseEntry.SetRange(Quantity, -1);
         Assert.RecordIsNotEmpty(WarehouseEntry);
 
         ItemLedgerEntry.Reset();
-        Assert.AreEqual(ILECountBeforePosting + 1, ItemLedgerEntry.Count, 'Abweichung in Posten');
+        Assert.AreEqual(ILECountBeforePosting + 1, ItemLedgerEntry.Count(), 'Abweichung in Posten');
 
         WarehouseEntry.Reset();
-        Assert.AreEqual(WhseEntryCountBeforePosting + 2, WarehouseEntry.Count, 'Abweichung in Posten'); // 1 adjustment bin, 1 pos. adjustment
+        Assert.AreEqual(WhseEntryCountBeforePosting + 2, WarehouseEntry.Count(), 'Abweichung in Posten'); // 1 adjustment bin, 1 pos. adjustment
 
         // teardown
         BETFNHelpersSetup.DisableFNWhseEntryPosting()

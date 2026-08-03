@@ -346,13 +346,13 @@ codeunit 92041 "IC Drop Shipping ITest"
         VendorNo := IntercompanyScenario.CreateVendor(0, ExtICPartner, '');
 
         ICPartner."Inbox Type" := ICPartner."Inbox Type"::Database;
-        ICPartner."Inbox Details" := CopyStr(COMPANYNAME, 1, 250);
+        ICPartner."Inbox Details" := CopyStr(CompanyName(), 1, 250);
         ICPartner."Customer No." := CustomerNo;
         ICPartner."Vendor No." := VendorNo;
         ICPartner.Modify();
 
         ICPartner2."Inbox Type" := ICPartner."Inbox Type"::Database;
-        ICPartner2."Inbox Details" := CopyStr(COMPANYNAME, 1, 250);
+        ICPartner2."Inbox Details" := CopyStr(CompanyName(), 1, 250);
         ICPartner2."Customer No." := CustomerNo;
         ICPartner2."Vendor No." := VendorNo;
         ICPartner2.Modify();

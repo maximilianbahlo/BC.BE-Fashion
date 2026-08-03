@@ -304,7 +304,7 @@ codeunit 92063 "EDI OUT INVRPT ITest"
         EDIFactory.CreateGLN(BETFNGLNOwnILN, '9522628489445');
         Clear(BETFNGLNParticipants);
         EDIFactory.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNOwnILN.GLN, BETFNGLNParticipants."SourceType"::"Own ILN", '', '');
-        BETFNGLNParticipants."Attached to Company" := Format(CompanyName);
+        BETFNGLNParticipants."Attached to Company" := Format(CompanyName());
         BETFNGLNParticipants.Modify();
 
         // [GIVEN] Physical Inventory Order with line
@@ -498,7 +498,7 @@ codeunit 92063 "EDI OUT INVRPT ITest"
         EDIFactory.CreateGLN(BETFNGLNOwnILN, '9522628489445');
         Clear(BETFNGLNParticipants);
         EDIFactory.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNOwnILN.GLN, BETFNGLNParticipants."SourceType"::"Own ILN", '', '');
-        BETFNGLNParticipants."Attached to Company" := Format(CompanyName);
+        BETFNGLNParticipants."Attached to Company" := Format(CompanyName());
         BETFNGLNParticipants.Modify();
 
         // [WHEN] Process Export Schedule

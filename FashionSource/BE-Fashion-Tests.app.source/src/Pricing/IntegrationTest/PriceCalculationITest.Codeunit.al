@@ -998,7 +998,7 @@ codeunit 92058 "Price Calculation ITest"
             FirstSalesPrice,
             FirstSalesPrice,
             0D,
-            CALCDATE('<+6d>', WorkDate())
+            CalcDate('<+6d>', WorkDate())
         );
 
         // create second sales price with starting date --> valid on shipment date
@@ -1014,7 +1014,7 @@ codeunit 92058 "Price Calculation ITest"
             Item."Base Unit of Measure",
             SecondSalesPrice,
             SecondSalesPrice,
-            CALCDATE('<+7d>', WorkDate()),
+            CalcDate('<+7d>', WorkDate()),
             0D
         );
 
@@ -1036,7 +1036,7 @@ codeunit 92058 "Price Calculation ITest"
         SalesLine.Modify();
 
         LibrarySales.CreateSalesLine(SalesLine2, SalesHeader, SalesLine.Type::Item, Item."No.", 1);
-        SalesLine2.Validate("Shipment Date", CALCDATE('<+7d>', WorkDate())); // +7
+        SalesLine2.Validate("Shipment Date", CalcDate('<+7d>', WorkDate())); // +7
         SalesLine2.Modify();
 
         // [THEN] 1st sales line must have sales line with sales price starting today
@@ -1124,7 +1124,7 @@ codeunit 92058 "Price Calculation ITest"
     /// <param name="SourceNo"></param>
     /// <param name="ItemNo"></param>
     /// <param name="VariantCode"></param>
-    local procedure FindFirstActiveSalesPriceForItem(var PriceListLine: Record "Price List Line"; CurrencyCode: Code[10]; SourceType: Enum "Price Source Type"; SourceNo: code[20]; ItemNo: Code[20]; VariantCode: Code[20]);
+    local procedure FindFirstActiveSalesPriceForItem(var PriceListLine: Record "Price List Line"; CurrencyCode: Code[10]; SourceType: Enum "Price Source Type"; SourceNo: Code[20]; ItemNo: Code[20]; VariantCode: Code[20])
     begin
         FindFirstPriceLine(PriceListLine, CurrencyCode, PriceListLine."Price Type"::Sale, SourceType, SourceNo, PriceListLine."Asset Type"::Item, ItemNo, VariantCode, PriceListLine.Status::Active);
     end;
@@ -1141,7 +1141,7 @@ codeunit 92058 "Price Calculation ITest"
     /// <param name="AssetNo"></param>
     /// <param name="VariantCode"></param>
     /// <param name="PriceStatus"></param>
-    local procedure FindFirstPriceLine(var PriceListLine: Record "Price List Line"; CurrencyCode: Code[10]; PriceType: Enum "Price Type"; SourceType: Enum "Price Source Type"; SourceNo: code[20]; PriceAssetType: Enum "Price Asset Type"; AssetNo: Code[20]; VariantCode: Code[20]; PriceStatus: Enum "Price Status")
+    local procedure FindFirstPriceLine(var PriceListLine: Record "Price List Line"; CurrencyCode: Code[10]; PriceType: Enum "Price Type"; SourceType: Enum "Price Source Type"; SourceNo: Code[20]; PriceAssetType: Enum "Price Asset Type"; AssetNo: Code[20]; VariantCode: Code[20]; PriceStatus: Enum "Price Status")
     begin
         PriceListLine.Reset();
         PriceListLine.SetRange("Price Type", PriceType);
@@ -1156,7 +1156,7 @@ codeunit 92058 "Price Calculation ITest"
         PriceListLine.FindFirst();
     end;
 
-    local procedure CreatePriceListLine(var PriceListLine: Record "Price List Line"; PriceListCode: Code[20]; PriceType: Enum "Price Type"; SourceType: Enum "Price Source Type"; ParentSourceNo: Code[20]; SourceNo: Code[20]; AssetType: enum "Price Asset Type"; AssetNo: Code[20]; VariantCode: Code[10]; UnitPrice: Decimal; Status: Enum "Price Status")
+    local procedure CreatePriceListLine(var PriceListLine: Record "Price List Line"; PriceListCode: Code[20]; PriceType: Enum "Price Type"; SourceType: Enum "Price Source Type"; ParentSourceNo: Code[20]; SourceNo: Code[20]; AssetType: Enum "Price Asset Type"; AssetNo: Code[20]; VariantCode: Code[10]; UnitPrice: Decimal; Status: Enum "Price Status")
     begin
         PriceListLine.Init();
         PriceListLine."Line No." := 0;
@@ -1225,7 +1225,7 @@ codeunit 92058 "Price Calculation ITest"
         JobsSetup.Modify();
     end;
 
-    procedure SetAllowEditingActivePrice(PriceType: Enum "Price Type"): Boolean;
+    procedure SetAllowEditingActivePrice(PriceType: Enum "Price Type"): Boolean
     var
         PurchasesPayablesSetup: Record "Purchases & Payables Setup";
         SalesReceivablesSetup: Record "Sales & Receivables Setup";

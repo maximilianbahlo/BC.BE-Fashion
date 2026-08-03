@@ -189,7 +189,7 @@ codeunit 92057 WarehouseHelper
         if DocumentNo = '' then
             DocumentNo := NoSeries.PeekNextNo(ItemJournalBatch."No. Series");
         CalculateWhseAdjustmentRep.InitializeRequest(NewPostingDate, DocumentNo);
-        if Item.HasFilter then
+        if Item.HasFilter() then
             TmpItem.CopyFilters(Item)
         else begin
             Item.Get(Item."No.");
@@ -220,7 +220,7 @@ codeunit 92057 WarehouseHelper
         if (DocumentNo = '') and (ItemJournalBatch."No. Series" <> '') then
             DocumentNo := NoSeries.PeekNextNo(ItemJournalBatch."No. Series");
         CalculateWhseAdjustmentRep.InitializeRequest(WorkDate(), DocumentNo);
-        if Item.HasFilter then
+        if Item.HasFilter() then
             TmpItem.CopyFilters(Item)
         else begin
             Item.Get(Item."No.");
@@ -557,7 +557,7 @@ codeunit 92057 WarehouseHelper
         BETFNMDEPickWhseMgt: Codeunit "BET FN MDE Pick Whse Mgt";
         ErrorText: Text;
     begin
-        WarehouseActivityHeader.Validate("Assigned User ID", UserId);
+        WarehouseActivityHeader.Validate("Assigned User ID", UserId());
         WarehouseActivityHeader.Modify();
 
         if not BETFNMDEPickWhseMgt.GetWarehouseActivityLine(WarehouseActivityHeader, WarehouseActivityLine, ErrorText) then

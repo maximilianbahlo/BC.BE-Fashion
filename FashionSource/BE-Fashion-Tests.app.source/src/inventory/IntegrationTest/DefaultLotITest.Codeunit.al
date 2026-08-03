@@ -63,7 +63,7 @@ codeunit 92113 "Default Lot ITest"
 
     local procedure Initialize()
     begin
-        if isInitialized then
+        if IsInitialized then
             exit;
 
         // Execute standard data creation common for every Test

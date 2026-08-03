@@ -326,11 +326,11 @@ codeunit 92014 "Advice ITest"
             ItemLedgerEntry.SetRange("Document No.", BETFNPostedAdviceHeader."No.");
             ItemLedgerEntry.SetRange("Entry Type", ItemLedgerEntry."Entry Type"::Transfer);
             ItemLedgerEntry.SetRange("Location Code", BETFNAdviceHeader."Target Location Code");
-            NoOfILE := ItemLedgerEntry.Count;
+            NoOfILE := ItemLedgerEntry.Count();
 
             WarehouseEntry.Reset();
             WarehouseEntry.SetRange("Location Code", BETFNAdviceHeader."Target Location Code");
-            NoOfWE := WarehouseEntry.Count;
+            NoOfWE := WarehouseEntry.Count();
 
             Assert.AreEqual(NoOfILE, NoOfWE, 'ILE / Warehouse Entries not in sync.');
 
@@ -472,11 +472,11 @@ codeunit 92014 "Advice ITest"
             ItemLedgerEntry.SetRange("Document No.", BETFNPostedAdviceHeader."No.");
             ItemLedgerEntry.SetRange("Entry Type", ItemLedgerEntry."Entry Type"::Transfer);
             ItemLedgerEntry.SetRange("Location Code", BETFNAdviceHeader."Target Location Code");
-            NoOfILE := ItemLedgerEntry.Count;
+            NoOfILE := ItemLedgerEntry.Count();
 
             WarehouseEntry.Reset();
             WarehouseEntry.SetRange("Location Code", BETFNAdviceHeader."Target Location Code");
-            NoOfWE := WarehouseEntry.Count;
+            NoOfWE := WarehouseEntry.Count();
 
             Assert.AreEqual(NoOfILE, NoOfWE, 'ILE / Warehouse Entries not in sync.');
 
@@ -517,7 +517,7 @@ codeunit 92014 "Advice ITest"
         BETFNAdviceHeader.FindLast();
         BETFNAdviceHeader.SetRecFilter();
         BETFNAdvicePage.OpenView();
-        BETFNAdvicePage.GotoRecord(BETFNAdviceHeader);
+        BETFNAdvicePage.GoToRecord(BETFNAdviceHeader);
         BETFNAdvicePage."Create Whs. Receipt".Invoke();
 
         // [THEN] Warehouse receipt must exist

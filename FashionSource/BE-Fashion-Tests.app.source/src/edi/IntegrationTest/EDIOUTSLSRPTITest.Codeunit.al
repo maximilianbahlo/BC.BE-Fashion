@@ -340,7 +340,7 @@ codeunit 92056 "EDI OUT SLSRPT ITest"
         EDIFactory.CreateGLN(BETFNGLNOwnILN, '9522628489445');
         Clear(BETFNGLNParticipants);
         EDIFactory.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNOwnILN.GLN, BETFNGLNParticipants."SourceType"::"Own ILN", '', '');
-        BETFNGLNParticipants."Attached to Company" := Format(CompanyName);
+        BETFNGLNParticipants."Attached to Company" := Format(CompanyName());
         BETFNGLNParticipants.Modify();
 
         // [GIVEN] Sales invoice

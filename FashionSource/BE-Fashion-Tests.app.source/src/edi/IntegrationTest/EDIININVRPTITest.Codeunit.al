@@ -138,7 +138,7 @@ codeunit 92065 "EDI IN INVRPT ITest"
         BETFNININVRPTLine.Insert();
 
         // [WHEN] Process IN INVRPT
-        BETFNININVRPTMgt.ProcessInINVRPT(BETFNININVRPTHeader, false);
+        BETFNININVRPTMgt.ProcessInInvrpt(BETFNININVRPTHeader, false);
 
         // [THEN] Phys Inventory Order has been created and posted
         BETFNININVRPTHeader.TestField("Document created", true);
@@ -266,7 +266,7 @@ codeunit 92065 "EDI IN INVRPT ITest"
         BETFNININVRPTLine.Insert();
 
         // [WHEN] Process IN INVRPT
-        BETFNININVRPTMgt.ProcessInINVRPT(BETFNININVRPTHeader, false);
+        BETFNININVRPTMgt.ProcessInInvrpt(BETFNININVRPTHeader, false);
 
         // [THEN] Item Jnl Line has been created and posted
         BETFNININVRPTHeader.TestField("Document created", true);
@@ -397,7 +397,7 @@ codeunit 92065 "EDI IN INVRPT ITest"
         BETFNININVRPTLine.Insert();
 
         // [WHEN] Process IN INVRPT
-        BETFNININVRPTMgt.ProcessInINVRPT(BETFNININVRPTHeader, false);
+        BETFNININVRPTMgt.ProcessInInvrpt(BETFNININVRPTHeader, false);
 
         // [THEN] Item Jnl Line has been created and posted
         BETFNININVRPTHeader.TestField("Document created", true);
@@ -523,7 +523,7 @@ codeunit 92065 "EDI IN INVRPT ITest"
         BETFNININVRPTLine.Insert();
 
         // [WHEN] Process IN INVRPT
-        BETFNININVRPTMgt.ProcessInINVRPT(BETFNININVRPTHeader, false);
+        BETFNININVRPTMgt.ProcessInInvrpt(BETFNININVRPTHeader, false);
 
         // [THEN] Item Jnl Line has been created and posted
         BETFNININVRPTHeader.TestField("Document created", true);
@@ -662,7 +662,7 @@ codeunit 92065 "EDI IN INVRPT ITest"
         BETFNININVRPTLine.Insert();
 
         // [WHEN] Process IN INVRPT
-        BETFNININVRPTMgt.ProcessInINVRPT(BETFNININVRPTHeader, false);
+        BETFNININVRPTMgt.ProcessInInvrpt(BETFNININVRPTHeader, false);
 
         // [THEN] Sales Order has been created and shipped
         BETFNININVRPTHeader.TestField("Document created", true);
@@ -811,7 +811,7 @@ codeunit 92065 "EDI IN INVRPT ITest"
         BETFNININVRPTLine.Insert();
 
         // [WHEN] Process IN INVRPT
-        BETFNININVRPTMgt.ProcessInINVRPT(BETFNININVRPTHeader, false);
+        BETFNININVRPTMgt.ProcessInInvrpt(BETFNININVRPTHeader, false);
 
         // [THEN] Sales Order has been created and shipped
         BETFNININVRPTHeader.TestField("Document created", true);
@@ -961,7 +961,7 @@ codeunit 92065 "EDI IN INVRPT ITest"
         BETFNININVRPTLine.Insert();
 
         // [WHEN] Process IN INVRPT
-        BETFNININVRPTMgt.ProcessInINVRPT(BETFNININVRPTHeader, false);
+        BETFNININVRPTMgt.ProcessInInvrpt(BETFNININVRPTHeader, false);
 
         // [THEN] Sales Return Order has been created and received
         BETFNININVRPTHeader.TestField("Document created", true);
@@ -1073,7 +1073,7 @@ codeunit 92065 "EDI IN INVRPT ITest"
         BETFNININVRPTLine.Insert();
 
         // [THEN] Processing IN INVRPT fails
-        BETFNININVRPTMgt.ProcessInINVRPT(BETFNININVRPTHeader, false);
+        BETFNININVRPTMgt.ProcessInInvrpt(BETFNININVRPTHeader, false);
         BETFNININVRPTHeader.TestField("Document created", false);
         BETFNININVRPTHeader.TestField("Has Error", true);
     end;
@@ -1187,7 +1187,7 @@ codeunit 92065 "EDI IN INVRPT ITest"
         BETFNININVRPTLine.Insert();
 
         // [THEN] Processing IN INVRPT fails
-        asserterror BETFNININVRPTMgt.ProcessInINVRPT(BETFNININVRPTHeader, false);
+        asserterror BETFNININVRPTMgt.ProcessInInvrpt(BETFNININVRPTHeader, false);
 
         //[TEARDOWN] Delete GLNs and Participants
         Clear(BETFNGLNSender);

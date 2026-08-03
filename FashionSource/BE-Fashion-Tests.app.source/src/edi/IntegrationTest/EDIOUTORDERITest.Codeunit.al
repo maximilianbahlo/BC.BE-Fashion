@@ -189,7 +189,7 @@ codeunit 92054 "EDI OUT ORDER ITest"
 
         EDIFactory.CreateEDIPartnerOrderType(BETFNEDIPartnerOrderType, BETFNEDIPartner.Code, BETFNEDIPartnerOrderType."Order Type"::Purchase,
                                                 BETFNOrderType.Code, BETFNEDIPartnerOrderType."Create OUT ORDRSP"::" ".AsInteger(), BETFNEDIPartnerOrderType."CreateOUTPRICAT"::" ".AsInteger(),
-                                                BETFNEDIPartnerOrderType."CreateOUTORDERS"::"Purchase Order Release".asInteger());
+                                                BETFNEDIPartnerOrderType."CreateOUTORDERS"::"Purchase Order Release".AsInteger());
 
         Location.Get(GetDefaultReceiveLocationCode());
         Vendor.Get(PurchaseScenario.CreateVendorNo());
@@ -213,7 +213,7 @@ codeunit 92054 "EDI OUT ORDER ITest"
         EDIFactory.CreateGLN(BETFNGLNOwnILN, '9522628489445');
         Clear(BETFNGLNParticipants);
         EDIFactory.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNOwnILN.GLN, BETFNGLNParticipants."SourceType"::"Own ILN", '', '');
-        BETFNGLNParticipants."Attached to Company" := Format(CompanyName);
+        BETFNGLNParticipants."Attached to Company" := Format(CompanyName());
         BETFNGLNParticipants.Modify();
 
         // [GIVEN] Purchase Order with set Order Type

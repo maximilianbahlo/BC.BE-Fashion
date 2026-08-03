@@ -323,10 +323,10 @@ codeunit 92020 "Transfer Customer ITest"
         SalesLine.SetRange("Document No.", SalesHeader."No.");
         SalesLine.SetRange("Document Type", SalesHeader."Document Type"::Order);
         SalesLine.SetRange(Type, SalesLine.Type::Item);
-        SalesLineCount := SalesLine.Count;
+        SalesLineCount := SalesLine.Count();
 
-        WhseEntryCountBeforePosting := WarehouseEntry.Count;
-        ILECountBeforePosting := ItemLedgerEntry.Count;
+        WhseEntryCountBeforePosting := WarehouseEntry.Count();
+        ILECountBeforePosting := ItemLedgerEntry.Count();
 
         // [GIVEN] Create warehouse shipment
         LibrarySales.ReleaseSalesDocument(SalesHeader);
@@ -358,10 +358,10 @@ codeunit 92020 "Transfer Customer ITest"
 
         // 1 sales line posted as transfer = 2 ledger entries
         ItemLedgerEntry.Reset();
-        Assert.AreEqual(ILECountBeforePosting + (SalesLineCount) * 2, ItemLedgerEntry.Count, 'Abweichung in ILE');
+        Assert.AreEqual(ILECountBeforePosting + (SalesLineCount) * 2, ItemLedgerEntry.Count(), 'Abweichung in ILE');
 
         WarehouseEntry.Reset();
-        Assert.AreEqual(WhseEntryCountBeforePosting + SalesLineCount, WarehouseEntry.Count, 'Abweichung in WE');
+        Assert.AreEqual(WhseEntryCountBeforePosting + SalesLineCount, WarehouseEntry.Count(), 'Abweichung in WE');
     end;
 
     [Test]
@@ -772,8 +772,8 @@ codeunit 92020 "Transfer Customer ITest"
             ItemLedgerEntry.SetRange("Order Line No.", SalesLine."Line No.");
             ItemLedgerEntry.CalcSums(Quantity);
 
-            Assert.AreEqual((ReturnReceiptLine.Quantity / 2) * (-1), ItemLedgerEntry.Quantity, StrSubstNo(FieldErr, ReturnReceiptLine.TableCaption,
-                ItemLedgerEntry.TableCaption));
+            Assert.AreEqual((ReturnReceiptLine.Quantity / 2) * (-1), ItemLedgerEntry.Quantity, StrSubstNo(FieldErr, ReturnReceiptLine.TableCaption(),
+                ItemLedgerEntry.TableCaption()));
 
             // transfer-to (receipt) - positive adjustment
             ItemLedgerEntry.Reset();
@@ -786,8 +786,8 @@ codeunit 92020 "Transfer Customer ITest"
             ItemLedgerEntry.SetRange("Order Line No.", SalesLine."Line No.");
             ItemLedgerEntry.CalcSums(Quantity);
 
-            Assert.AreEqual((ReturnReceiptLine.Quantity / 2), ItemLedgerEntry.Quantity, StrSubstNo(FieldErr, ReturnReceiptLine.TableCaption,
-                ItemLedgerEntry.TableCaption));
+            Assert.AreEqual((ReturnReceiptLine.Quantity / 2), ItemLedgerEntry.Quantity, StrSubstNo(FieldErr, ReturnReceiptLine.TableCaption(),
+                ItemLedgerEntry.TableCaption()));
         until SalesLine.Next() = 0;
 
         // [THEN] Warehouse Receipt has been posted.
@@ -910,8 +910,8 @@ codeunit 92020 "Transfer Customer ITest"
 #pragma warning restore AL0603
 
         // [WHEN] Post warehouse shipment.
-        WhseEntryCountBeforePosting := WarehouseEntry.Count;
-        ILECountBeforePosting := ItemLedgerEntry.Count;
+        WhseEntryCountBeforePosting := WarehouseEntry.Count();
+        ILECountBeforePosting := ItemLedgerEntry.Count();
         FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
         ShipWarehouseDocument(SalesHeader."No.", 0, false);
 
@@ -955,11 +955,11 @@ codeunit 92020 "Transfer Customer ITest"
         // [THEN] No more items may be posted than there are sales line.
         // Jeweils Einkaufs- sowie Verkaufsbuchung
         ItemLedgerEntry.Reset();
-        Assert.AreEqual(ILECountBeforePosting + (SalesLineCount * 2), ItemLedgerEntry.Count, 'Abweichung in Posten');
+        Assert.AreEqual(ILECountBeforePosting + (SalesLineCount * 2), ItemLedgerEntry.Count(), 'Abweichung in Posten');
 
         // Abgangsbuchung von WA-Stellplatz
         WarehouseEntry.Reset();
-        Assert.AreEqual(WhseEntryCountBeforePosting + SalesLineCount, WarehouseEntry.Count, 'Abweichung in Posten');
+        Assert.AreEqual(WhseEntryCountBeforePosting + SalesLineCount, WarehouseEntry.Count(), 'Abweichung in Posten');
 
         // Single instance buffer must be empty
         TestIfBufferIsEmpty();
@@ -1182,8 +1182,8 @@ codeunit 92020 "Transfer Customer ITest"
         ItemLedgerEntry.SetRange("Order No.", SalesHeader."No.");
         ItemLedgerEntry.CalcSums(Quantity);
 
-        Assert.AreEqual(SalesShipmentLine.Quantity, Abs(ItemLedgerEntry.Quantity), StrSubstNo(FieldErr, SalesShipmentLine.TableCaption,
-            ItemLedgerEntry.TableCaption));
+        Assert.AreEqual(SalesShipmentLine.Quantity, Abs(ItemLedgerEntry.Quantity), StrSubstNo(FieldErr, SalesShipmentLine.TableCaption(),
+            ItemLedgerEntry.TableCaption()));
 
         // transfer-to
         ItemLedgerEntry.Reset();
@@ -1195,8 +1195,8 @@ codeunit 92020 "Transfer Customer ITest"
         ItemLedgerEntry.SetRange("Order No.", SalesHeader."No.");
         ItemLedgerEntry.CalcSums(Quantity);
 
-        Assert.AreEqual(SalesShipmentLine.Quantity, ItemLedgerEntry.Quantity, StrSubstNo(FieldErr, SalesShipmentLine.TableCaption,
-            ItemLedgerEntry.TableCaption));
+        Assert.AreEqual(SalesShipmentLine.Quantity, ItemLedgerEntry.Quantity, StrSubstNo(FieldErr, SalesShipmentLine.TableCaption(),
+            ItemLedgerEntry.TableCaption()));
     end;
 
     local procedure CheckPostedSalesLine(SalesLine: Record "Sales Line"; QtyToCheck: Decimal)
@@ -1449,8 +1449,8 @@ codeunit 92020 "Transfer Customer ITest"
         ItemLedgerEntry.SetRange("Order No.", SalesHeader."No.");
         ItemLedgerEntry.CalcSums(Quantity);
 
-        Assert.AreEqual(QtyToCheck, Abs(ItemLedgerEntry.Quantity), StrSubstNo(FieldErr, ReturnReceiptLine.TableCaption,
-            ItemLedgerEntry.TableCaption));
+        Assert.AreEqual(QtyToCheck, Abs(ItemLedgerEntry.Quantity), StrSubstNo(FieldErr, ReturnReceiptLine.TableCaption(),
+            ItemLedgerEntry.TableCaption()));
 
         // transfer-to (receipt)
         ItemLedgerEntry.Reset();
@@ -1462,8 +1462,8 @@ codeunit 92020 "Transfer Customer ITest"
         ItemLedgerEntry.SetRange("Order No.", SalesHeader."No.");
         ItemLedgerEntry.CalcSums(Quantity);
 
-        Assert.AreEqual(QtyToCheck, ItemLedgerEntry.Quantity * (-1), StrSubstNo(FieldErr, ReturnReceiptLine.TableCaption,
-            ItemLedgerEntry.TableCaption));
+        Assert.AreEqual(QtyToCheck, ItemLedgerEntry.Quantity * (-1), StrSubstNo(FieldErr, ReturnReceiptLine.TableCaption(),
+            ItemLedgerEntry.TableCaption()));
     end;
 
     local procedure CheckWhseEntryForReturnReceiptLine(ReturnReceiptLine: Record "Return Receipt Line")

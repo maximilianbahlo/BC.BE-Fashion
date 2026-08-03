@@ -45,7 +45,7 @@ codeunit 92066 WhseReceiptFactory
     begin
         OverReceiptCode.Reset();
         OverReceiptCode.Init();
-        Code := LibraryUtility.GenerateRandomCode(OverReceiptCode.FieldNo(Code), DATABASE::"Over-Receipt Code");
+        Code := LibraryUtility.GenerateRandomCode(OverReceiptCode.FieldNo(Code), Database::"Over-Receipt Code");
         OverReceiptCode."Code" := Code;
         OverReceiptCode."Over-Receipt Tolerance %" := OverReceiptTolerance;
         OverReceiptCode.Insert(true);

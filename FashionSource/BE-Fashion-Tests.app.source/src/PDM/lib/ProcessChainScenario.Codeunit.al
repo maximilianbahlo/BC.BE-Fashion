@@ -29,7 +29,7 @@ codeunit 92107 ProcessChainScenario
     end;
 
     local procedure CreateProcessChainResponibilityPerson(var SalespersonPurchaser: Record "Salesperson/Purchaser"): Code[20]
-    Var
+    var
         LibrarySales: Codeunit "Library - Sales";
     begin
         LibrarySales.CreateSalesperson(SalespersonPurchaser);
@@ -45,7 +45,7 @@ codeunit 92107 ProcessChainScenario
         DurationInteger: Integer;
     begin
         ProcessChainTask.Init();
-        ProcessChainTask.Validate(Code, LibraryUtility.GenerateRandomCode(ProcessChainTask.FieldNo(Code), DATABASE::"Process Chain Task"));
+        ProcessChainTask.Validate(Code, LibraryUtility.GenerateRandomCode(ProcessChainTask.FieldNo(Code), Database::"Process Chain Task"));
         ProcessChainTask.Validate(Description, ProcessChainTask.Code);
         ProcessChainTask.Responsibility := CreateProcessChainResponibilityPerson(SalespersonPurchaser);
         DurationInteger := Random(50);
@@ -70,7 +70,7 @@ codeunit 92107 ProcessChainScenario
         NoOfLines := 20;
         NextLineNo := 0;
         for i := 1 to NoOfLines do
-            CreateProcessChainTemplateLine(ProcessChainTemplHdr.code, NextLineNo, ProcessChainTemplLn);
+            CreateProcessChainTemplateLine(ProcessChainTemplHdr.Code, NextLineNo, ProcessChainTemplLn);
 
         exit(ProcessChainTemplHdr.Code);
     end;
@@ -78,14 +78,14 @@ codeunit 92107 ProcessChainScenario
     local procedure CreateProcessChainTaskTemplateHeader(var ProcessChainTemplHdr: Record "Process Chain Templ Hdr"): Code[10]
     begin
         ProcessChainTemplHdr.Init();
-        ProcessChainTemplHdr.Validate(code, LibraryUtility.GenerateRandomCode(ProcessChainTemplHdr.FieldNo(code), DATABASE::"Process Chain Templ Hdr"));
+        ProcessChainTemplHdr.Validate(Code, LibraryUtility.GenerateRandomCode(ProcessChainTemplHdr.FieldNo(Code), Database::"Process Chain Templ Hdr"));
         ProcessChainTemplHdr.Validate(Description, ProcessChainTemplHdr.Code);
         ProcessChainTemplHdr.Insert(true);
 
         exit(ProcessChainTemplHdr.Code);
     end;
 
-    local procedure CreateProcessChainTemplateLine(ProcessChainTemplateHdrCode: code[10]; var NextLineNo: Integer; var ProcessChainTemplLn: Record "Process Chain Templ Ln")
+    local procedure CreateProcessChainTemplateLine(ProcessChainTemplateHdrCode: Code[10]; var NextLineNo: Integer; var ProcessChainTemplLn: Record "Process Chain Templ Ln")
     var
         ProcessChainTask: Record "Process Chain Task";
         TempProcessChainTemplLn: Record "Process Chain Templ Ln";  //!! temporary;
@@ -103,7 +103,7 @@ codeunit 92107 ProcessChainScenario
         if TempProcessChainTemplLn.FindLast() then
             ProcessChainTemplLn.Validate("Next Task Code", TempProcessChainTemplLn."Task Code");
 
-        ProcessChainTemplLn.insert();
+        ProcessChainTemplLn.Insert();
     end;
 
 
@@ -126,7 +126,7 @@ codeunit 92107 ProcessChainScenario
         ProcessChainFacade: Codeunit "Process Chain Facade";
 
     begin
-        LibraryUtility.UpdateSetupNoSeriesCode(DATABASE::"Process Chain Setup", ProcessChainSetup.FieldNo("Process Chain Document Nos"));
+        LibraryUtility.UpdateSetupNoSeriesCode(Database::"Process Chain Setup", ProcessChainSetup.FieldNo("Process Chain Document Nos"));
         ProcessChainFacade.CreateProcessChain(Item, false, false, false);
 
         ProcessChainHdr.Reset();
@@ -193,7 +193,7 @@ codeunit 92107 ProcessChainScenario
         ProcessChainFacade: Codeunit "Process Chain Facade";
 
     begin
-        LibraryUtility.UpdateSetupNoSeriesCode(DATABASE::"Process Chain Setup", ProcessChainSetup.FieldNo("Process Chain Document Nos"));
+        LibraryUtility.UpdateSetupNoSeriesCode(Database::"Process Chain Setup", ProcessChainSetup.FieldNo("Process Chain Document Nos"));
         ProcessChainFacade.CreateProcessChain(PurchaseHeader, false, true, false);
 
         ProcessChainHdr.Reset();

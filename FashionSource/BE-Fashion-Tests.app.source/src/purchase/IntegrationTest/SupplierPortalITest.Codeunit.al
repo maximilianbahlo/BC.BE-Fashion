@@ -253,7 +253,7 @@ codeunit 92037 "Supplier Portal ITest"
         PurchaseHeader.DontNotifyCurrentUserAgain(PurchaseHeader.GetModifyPayToVendorAddressNotificationId());
 
         // Lazy Setup.
-        if isInitialized then
+        if IsInitialized then
             exit;
 
         // Execute standard data creation common for every Test
@@ -272,7 +272,7 @@ codeunit 92037 "Supplier Portal ITest"
         LibraryERMCountryData.UpdateGeneralPostingSetup();
         LibrarySetupStorage.Save(Database::"General Ledger Setup");
         LibrarySetupStorage.Save(Database::"Purchases & Payables Setup");
-        isInitialized := true;
+        IsInitialized := true;
         Commit();
     end;
 

@@ -85,7 +85,7 @@ codeunit 92053 "EDI IN DESADV ITest"
         EDIFactory.CreateGLN(BETFNGLNOwnILN, '9522628489445');
         Clear(BETFNGLNParticipants);
         EDIFactory.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNOwnILN.GLN, BETFNGLNParticipants."SourceType"::"Own ILN", '', '');
-        BETFNGLNParticipants."Attached to Company" := Format(CompanyName);
+        BETFNGLNParticipants."Attached to Company" := Format(CompanyName());
         BETFNGLNParticipants.Modify();
 
         // [GIVEN] Released Purchase Order
@@ -198,7 +198,7 @@ codeunit 92053 "EDI IN DESADV ITest"
         EDIFactory.CreateGLN(BETFNGLNOwnILN, '9522628489445');
         Clear(BETFNGLNParticipants);
         EDIFactory.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNOwnILN.GLN, BETFNGLNParticipants."SourceType"::"Own ILN", '', '');
-        BETFNGLNParticipants."Attached to Company" := Format(CompanyName);
+        BETFNGLNParticipants."Attached to Company" := Format(CompanyName());
         BETFNGLNParticipants.Modify();
 
         // [GIVEN] IN DESADV Header
@@ -300,7 +300,7 @@ codeunit 92053 "EDI IN DESADV ITest"
         EDIFactory.CreateGLN(BETFNGLNOwnILN, '9522628489445');
         Clear(BETFNGLNParticipants);
         EDIFactory.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNOwnILN.GLN, BETFNGLNParticipants."SourceType"::"Own ILN", '', '');
-        BETFNGLNParticipants."Attached to Company" := Format(CompanyName);
+        BETFNGLNParticipants."Attached to Company" := Format(CompanyName());
         BETFNGLNParticipants.Modify();
 
         // [GIVEN] Purchase Order
@@ -429,7 +429,7 @@ codeunit 92053 "EDI IN DESADV ITest"
         EDIFactory.CreateGLN(BETFNGLNOwnILN, '9522628489445');
         Clear(BETFNGLNParticipants);
         EDIFactory.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNOwnILN.GLN, BETFNGLNParticipants."SourceType"::"Own ILN", '', '');
-        BETFNGLNParticipants."Attached to Company" := Format(CompanyName);
+        BETFNGLNParticipants."Attached to Company" := Format(CompanyName());
         BETFNGLNParticipants.Modify();
 
         // [GIVEN] Purchase Order
@@ -562,7 +562,7 @@ codeunit 92053 "EDI IN DESADV ITest"
         EDIFactory.CreateGLN(BETFNGLNOwnILN, '9522628489445');
         Clear(BETFNGLNParticipants);
         EDIFactory.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNOwnILN.GLN, BETFNGLNParticipants."SourceType"::"Own ILN", '', '');
-        BETFNGLNParticipants."Attached to Company" := Format(CompanyName);
+        BETFNGLNParticipants."Attached to Company" := Format(CompanyName());
         BETFNGLNParticipants.Modify();
 
         ItemReference.Reset();
@@ -681,7 +681,7 @@ codeunit 92053 "EDI IN DESADV ITest"
         EDIFactory.CreateGLN(BETFNGLNOwnILN, '9522628489445');
         Clear(BETFNGLNParticipants);
         EDIFactory.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNOwnILN.GLN, BETFNGLNParticipants."SourceType"::"Own ILN", '', '');
-        BETFNGLNParticipants."Attached to Company" := Format(CompanyName);
+        BETFNGLNParticipants."Attached to Company" := Format(CompanyName());
         BETFNGLNParticipants.Modify();
 
         ItemReference.Reset();

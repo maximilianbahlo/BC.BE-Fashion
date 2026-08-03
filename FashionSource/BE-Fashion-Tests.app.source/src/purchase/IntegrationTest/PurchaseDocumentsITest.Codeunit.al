@@ -507,10 +507,10 @@ codeunit 92005 "Purchase Documents ITest"
         until WarehouseReceiptLine.Next() = 0;
 
         WarehouseEntry.Reset();
-        WhseEntryCountBeforePosting := WarehouseEntry.Count;
+        WhseEntryCountBeforePosting := WarehouseEntry.Count();
 
         ItemLedgerEntry.Reset();
-        ILECountBeforePosting := ItemLedgerEntry.Count;
+        ILECountBeforePosting := ItemLedgerEntry.Count();
 
         // [WHEN] Wareneingang buchen
         PurchaseScenario.ReceiveWarehouseDocument_FN(PurchaseHeader."No.", 0, false);
@@ -655,7 +655,7 @@ codeunit 92005 "Purchase Documents ITest"
         PurchaseLine.Reset();
         PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
         PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
-        LibraryWarehouse.CreateNumberOfBins(Location.Code, '', '', PurchaseLine.Count + 1, false); // min 2 bins
+        LibraryWarehouse.CreateNumberOfBins(Location.Code, '', '', PurchaseLine.Count() + 1, false); // min 2 bins
 
         // [GIVEN] Wareneingang erstellen
         LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee, Location.Code, false);
@@ -678,7 +678,7 @@ codeunit 92005 "Purchase Documents ITest"
         until WarehouseReceiptLine.Next() = 0;
 
         WarehouseEntry.Reset();
-        WhseEntryCountBeforePosting := WarehouseEntry.Count;
+        WhseEntryCountBeforePosting := WarehouseEntry.Count();
 
         // [WHEN] Wareneingang buchen
         PurchaseScenario.ReceiveWarehouseDocument_FN(PurchaseHeader."No.", 0, false);
@@ -868,7 +868,7 @@ codeunit 92005 "Purchase Documents ITest"
         BETFNEDIPartnerOrderType.Insert();
 
         // [GIVEN] Einkaufsbestellung mit "Send as EDI" = false markieren
-        PurchaseHeader."BET FN Send as EDI" := false;
+        PurchaseHeader."BET FN Send As EDI" := false;
         PurchaseHeader.Modify();
 
         // [WHEN] Freigabe der Einkaufsbestellung
@@ -1147,8 +1147,8 @@ codeunit 92005 "Purchase Documents ITest"
         BETFNDocumentCommissionLn.Reset();
         BETFNDocumentCommissionLn.SetRange("Document Type", PurchaseHeader."Document Type");
         BETFNDocumentCommissionLn.SetRange("Document No.", PurchaseHeader."No.");
-        NoOfDocComLines := BETFNDocumentCommissionLn.Count;
-        NoOfPurchLines := PurchaseLine.Count;
+        NoOfDocComLines := BETFNDocumentCommissionLn.Count();
+        NoOfPurchLines := PurchaseLine.Count();
         Assert.AreEqual(NoOfPurchLines, NoOfDocComLines, 'no. of commission lines not identical');
     end;
 
@@ -1244,7 +1244,7 @@ codeunit 92005 "Purchase Documents ITest"
             PurchaseLine.Delete();
         until PurchaseLine.Next() = 0;
 
-        NoOfPurchLines := PurchaseLine.Count;
+        NoOfPurchLines := PurchaseLine.Count();
 
         // validate agent no. to trigger commission line creation
         PurchaseHeader.Validate("BET FN Agent No", BETFNAgent.Code);
@@ -1271,7 +1271,7 @@ codeunit 92005 "Purchase Documents ITest"
         BETFNDocumentCommissionLn.Reset();
         BETFNDocumentCommissionLn.SetRange("Document Type", PurchaseHeader."Document Type");
         BETFNDocumentCommissionLn.SetRange("Document No.", PurchaseHeader."No.");
-        NoOfDocComLines := BETFNDocumentCommissionLn.Count;
+        NoOfDocComLines := BETFNDocumentCommissionLn.Count();
         Assert.AreEqual(NoOfPurchLines, NoOfDocComLines, 'no. of commission lines not identical');
     end;
 

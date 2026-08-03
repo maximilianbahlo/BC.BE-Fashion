@@ -74,8 +74,8 @@ codeunit 92039 "Invoiced Quantity ITest"
             ReturnShipmentLine.SetRange(Quantity, PurchCrMemoLine.Quantity);
             // ReturnShipmentLine.SetRange("Unit Cost (LCY)", PurchCrMemoLine."Unit Cost (LCY)");
             ReturnShipmentLine.FindFirst(); // es gibt keinen direkten Bezug
-            ReturnShipmentLine.TestField("BET FN Complete in Cr Memo", true);
-            ReturnShipmentLine.TestField("BET FN Quantity in Cr Memo", ReturnShipmentLine."Quantity Invoiced");
+            ReturnShipmentLine.TestField("BET FN Complete In Cr Memo", true);
+            ReturnShipmentLine.TestField("BET FN Quantity In Cr Memo", ReturnShipmentLine."Quantity Invoiced");
         until PurchCrMemoLine.Next() = 0;
 
         // teardown
@@ -116,8 +116,8 @@ codeunit 92039 "Invoiced Quantity ITest"
             PurchRcptLine.SetRange(Quantity, PurchInvLine.Quantity);
             PurchRcptLine.SetRange("Unit Cost (LCY)", PurchInvLine."Unit Cost (LCY)");
             PurchRcptLine.FindFirst(); // es gibt keinen direkten Bezug
-            PurchRcptLine.TestField("BET FN Complete in Invoice", true);
-            PurchRcptLine.TestField("BET FN Quantity in Invoice", PurchRcptLine."Quantity Invoiced");
+            PurchRcptLine.TestField("BET FN Complete In Invoice", true);
+            PurchRcptLine.TestField("BET FN Quantity In Invoice", PurchRcptLine."Quantity Invoiced");
         until PurchInvLine.Next() = 0;
     end;
 
@@ -146,8 +146,8 @@ codeunit 92039 "Invoiced Quantity ITest"
         PurchRcptLine.SetRange("Order No.", PurchaseHeader."No.");
         PurchRcptLine.FindSet();
         repeat
-            PurchRcptLine.TestField("BET FN Complete in Invoice", true);
-            PurchRcptLine.TestField("BET FN Quantity in Invoice", PurchRcptLine."Quantity Invoiced");
+            PurchRcptLine.TestField("BET FN Complete In Invoice", true);
+            PurchRcptLine.TestField("BET FN Quantity In Invoice", PurchRcptLine."Quantity Invoiced");
         until PurchRcptLine.Next() = 0;
 
         // [THEN] Verify that purchase receipt has "BET FN Received Not Invoiced" = false.
@@ -179,8 +179,8 @@ codeunit 92039 "Invoiced Quantity ITest"
         ReturnShipmentLine.SetRange("Return Order No.", PurchaseHeader."No.");
         ReturnShipmentLine.FindFirst();
         repeat
-            ReturnShipmentLine.TestField("BET FN Complete in Cr Memo", true);
-            ReturnShipmentLine.TestField("BET FN Quantity in Cr Memo", ReturnShipmentLine."Quantity Invoiced");
+            ReturnShipmentLine.TestField("BET FN Complete In Cr Memo", true);
+            ReturnShipmentLine.TestField("BET FN Quantity In Cr Memo", ReturnShipmentLine."Quantity Invoiced");
         until ReturnShipmentLine.Next() = 0;
     end;
 
@@ -220,8 +220,8 @@ codeunit 92039 "Invoiced Quantity ITest"
             ReturnReceiptLine.SetRange(Quantity, SalesCrMemoLine.Quantity);
             ReturnReceiptLine.SetRange("Unit Price", SalesCrMemoLine."Unit Price");
             ReturnReceiptLine.FindFirst(); // es gibt keinen direkten Bezug zwischen Credit Memo Line und Return Receipt Line
-            ReturnReceiptLine.TestField("BET FN Complete in Cr Memo", true);
-            ReturnReceiptLine.TestField("BET FN Quantity in Cr Memo", ReturnReceiptLine."Quantity Invoiced");
+            ReturnReceiptLine.TestField("BET FN Complete In Cr Memo", true);
+            ReturnReceiptLine.TestField("BET FN Quantity In Cr Memo", ReturnReceiptLine."Quantity Invoiced");
         until SalesCrMemoLine.Next() = 0;
 
         // teardown
@@ -263,8 +263,8 @@ codeunit 92039 "Invoiced Quantity ITest"
             SalesShipmentLine.SetRange(Quantity, SalesInvoiceLine.Quantity);
             SalesShipmentLine.SetRange("Unit Price", SalesInvoiceLine."Unit Price");
             SalesShipmentLine.FindFirst(); // es gibt keinen direkten Bezug zwischen Sales Shipment Line und Return Receipt Line
-            SalesShipmentLine.TestField("BET FN Complete in Invoice", true);
-            SalesShipmentLine.TestField("BET FN Quantity in Invoice", SalesShipmentLine."Quantity Invoiced");
+            SalesShipmentLine.TestField("BET FN Complete In Invoice", true);
+            SalesShipmentLine.TestField("BET FN Quantity In Invoice", SalesShipmentLine."Quantity Invoiced");
         until SalesInvoiceLine.Next() = 0;
 
         // [THEN] Verify that sales shipment has "BET FN Shipped Not Invoiced" = false
@@ -303,8 +303,8 @@ codeunit 92039 "Invoiced Quantity ITest"
             SalesShipmentLine.SetRange("Order No.", SalesLine."Document No.");
             SalesShipmentLine.SetRange("Order Line No.", SalesLine."Line No.");
             SalesShipmentLine.FindFirst();
-            SalesShipmentLine.TestField("BET FN Complete in Invoice", true);
-            SalesShipmentLine.TestField("BET FN Quantity in Invoice", SalesShipmentLine."Quantity Invoiced");
+            SalesShipmentLine.TestField("BET FN Complete In Invoice", true);
+            SalesShipmentLine.TestField("BET FN Quantity In Invoice", SalesShipmentLine."Quantity Invoiced");
         until SalesLine.Next() = 0;
 
         // [THEN] Verify that sales shipment has "BET FN Shipped Not Invoiced" = false
@@ -342,8 +342,8 @@ codeunit 92039 "Invoiced Quantity ITest"
             ReturnReceiptLine_LT.SetRange("Return Order No.", SalesLine_LT."Document No.");
             ReturnReceiptLine_LT.SetRange("Return Order Line No.", SalesLine_LT."Line No.");
             ReturnReceiptLine_LT.FindFirst();
-            ReturnReceiptLine_LT.TestField("BET FN Complete in Cr Memo", true);
-            ReturnReceiptLine_LT.TestField("BET FN Quantity in Cr Memo", ReturnReceiptLine_LT."Quantity Invoiced");
+            ReturnReceiptLine_LT.TestField("BET FN Complete In Cr Memo", true);
+            ReturnReceiptLine_LT.TestField("BET FN Quantity In Cr Memo", ReturnReceiptLine_LT."Quantity Invoiced");
         until SalesLine_LT.Next() = 0;
 
         // teardown

@@ -213,7 +213,7 @@ codeunit 92128 ItemRequestScenario
     begin
         BETFNItemRequestPage.OpenView();
         BETFNItemRequestPage.GoToRecord(BETFNItemRequestHeader);
-        BETFNItemRequestPage.ReOpen.Invoke();
+        BETFNItemRequestPage.Reopen.Invoke();
     end;
 
     procedure PostShipTransferOrder(var BETFNItemRequestHeader: Record "BET FN Item Request Header"; PostAll: Boolean)

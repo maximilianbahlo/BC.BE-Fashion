@@ -291,7 +291,7 @@ codeunit 92062 "EDI OUT DESADV ITest"
 
         // [THEN] OUT DESADV could not be created
         BETFNOUTDESADVHeader.SetRange("Export Entry No.", BETFNEDIExportHandler."Entry No.");
-        Assert.RecordISEmpty(BETFNOUTDESADVHeader);
+        Assert.RecordIsEmpty(BETFNOUTDESADVHeader);
     end;
 
     [Test]

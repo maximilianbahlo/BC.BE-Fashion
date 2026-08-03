@@ -221,18 +221,18 @@ codeunit 92031 "Email ITest"
 
     #region helpers
 
-    local procedure EMailDocumentEntryExisting(var BETFNEmailDocumentEntry: Record "BET FN Email Document Entry"; SourceType: Integer; SourceSystemID: GUID; Manual: Boolean)
+    local procedure EMailDocumentEntryExisting(var BETFNEmailDocumentEntry: Record "BET FN Email Document Entry"; SourceType: Integer; SourceSystemID: Guid; Manual: Boolean)
     begin
         BETFNEmailDocumentEntry.SetRange("Source Type", SourceType);
-        BETFNEmailDocumentEntry.Setrange("Source SystemId", SourceSystemID);
+        BETFNEmailDocumentEntry.SetRange("Source SystemId", SourceSystemID);
         BETFNEmailDocumentEntry.SetRange("Created Entry Manual", Manual);
         Assert.RecordIsNotEmpty(BETFNEmailDocumentEntry);
     end;
 
-    local procedure EMailDocumentEntryNotExisting(var BETFNEmailDocumentEntry: Record "BET FN Email Document Entry"; SourceType: Integer; SourceSystemID: GUID; Manual: Boolean)
+    local procedure EMailDocumentEntryNotExisting(var BETFNEmailDocumentEntry: Record "BET FN Email Document Entry"; SourceType: Integer; SourceSystemID: Guid; Manual: Boolean)
     begin
         BETFNEmailDocumentEntry.SetRange("Source Type", SourceType);
-        BETFNEmailDocumentEntry.Setrange("Source SystemId", SourceSystemID);
+        BETFNEmailDocumentEntry.SetRange("Source SystemId", SourceSystemID);
         BETFNEmailDocumentEntry.SetRange("Created Entry Manual", Manual);
         Assert.RecordIsEmpty(BETFNEmailDocumentEntry);
     end;

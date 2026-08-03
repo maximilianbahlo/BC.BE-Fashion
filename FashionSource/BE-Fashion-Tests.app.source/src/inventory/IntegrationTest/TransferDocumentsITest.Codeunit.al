@@ -280,7 +280,7 @@ codeunit 92011 "Transfer Documents ITest"
 
         // [WHEN] UA buchen (ohne Transit)
         BETFNTransfOrdWithoutTrans.SetHideValidationDialog(true);
-        BETFNTransfOrdWithoutTrans.run(TransferHeader);
+        BETFNTransfOrdWithoutTrans.Run(TransferHeader);
 
         // [THEN] Geb. Verkaufsrechnung prüfen
         SalesInvoiceHeader.Reset();
@@ -1070,7 +1070,7 @@ codeunit 92011 "Transfer Documents ITest"
         TransferShipmentLine.Reset();
         TransferShipmentLine.SetRange("Transfer Order No.", TransferHeader."No.");
         TransferShipmentLine.FindFirst();
-        CODEUNIT.Run(CODEUNIT::"Undo Transfer Shipment", TransferShipmentLine);
+        CODEUNIT.Run(Codeunit::"Undo Transfer Shipment", TransferShipmentLine);
 
         // [THEN] No error should be thrown and the transfer shipment should be undone correctly.
         TransferShipmentLine.Reset();

@@ -649,7 +649,7 @@ codeunit 92009 "Intercompany ITest"
         SalesHeader.FindFirst();
 
         PurchaseHeader.Get(PurchaseHeader."Document Type", PurchaseHeader."No.");
-        PurchaseHeader.TestField("BET FN Intercompany Dest Co", COMPANYNAME);
+        PurchaseHeader.TestField("BET FN Intercompany Dest Co", CompanyName());
         PurchaseHeader.TestField("BET FN Intercompany Dest Subt", SalesHeader."Document Type");
         PurchaseHeader.TestField("BET FN Intercompany Dest No", SalesHeader."No.");
 
@@ -671,7 +671,7 @@ codeunit 92009 "Intercompany ITest"
             SalesLine.TestField("Unit Price", PurchaseLine."Direct Unit Cost");
             SalesLine.TestField("Line Discount %", PurchaseLine."Line Discount %");
 
-            PurchaseLine.TestField("BET FN Intercompany Dest Co", COMPANYNAME);
+            PurchaseLine.TestField("BET FN Intercompany Dest Co", CompanyName());
             PurchaseLine.TestField("BET FN Intercompany Dest Subt", SalesLine."Document Type");
             PurchaseLine.TestField("BET FN Intercompany Dest No", SalesLine."Document No.");
             PurchaseLine.TestField("BET FN Intercompany Dest Ln No", SalesLine."Line No.");
@@ -1138,13 +1138,13 @@ codeunit 92009 "Intercompany ITest"
         VendorNo := IntercompanyScenario.CreateVendor(0, ExtICPartner, LocationCode);
 
         ICPartner."Inbox Type" := ICPartner."Inbox Type"::Database;
-        ICPartner."Inbox Details" := CopyStr(COMPANYNAME, 1, 250);
+        ICPartner."Inbox Details" := CopyStr(CompanyName(), 1, 250);
         ICPartner."Customer No." := CustomerNo;
         ICPartner."Vendor No." := VendorNo;
         ICPartner.Modify();
 
         ICPartner2."Inbox Type" := ICPartner."Inbox Type"::Database;
-        ICPartner2."Inbox Details" := CopyStr(COMPANYNAME, 1, 250);
+        ICPartner2."Inbox Details" := CopyStr(CompanyName(), 1, 250);
         ICPartner2."Customer No." := CustomerNo;
         ICPartner2."Vendor No." := VendorNo;
         ICPartner2.Modify();

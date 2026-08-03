@@ -461,7 +461,7 @@ codeunit 92000 SalesScenario
 
         // Use retail customer price group
         if SalesHeader."Customer Price Group" = '' then
-            SalesHeader.Validate("Customer Price Group", BETFNHelpersSetup.getRetailPriceGroup());
+            SalesHeader.Validate("Customer Price Group", BETFNHelpersSetup.GetRetailPriceGroup());
         SalesHeader.Modify();
 
         for Counter := 1 to EffectiveLineCount do begin
