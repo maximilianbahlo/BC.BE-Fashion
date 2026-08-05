@@ -470,6 +470,7 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
         PurchOrderComponent_LT: Record "BET FN Purchase Component Line";
         PurchRcptLine_LT: Record "Purch. Rcpt. Line";
         OrderLine_LT: Record "Purchase Line";
+        Item: Record Item;
         CompCost_L: Decimal;
     begin
 
@@ -527,6 +528,9 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
             until PurchOrderComponent_LT.Next() = 0;
 
         if CompCost_L <> 0 then begin
+            Item.Get(PurchaseLine_PT."No.");
+            if Item."Costing Method" = Item."Costing Method"::Standard then
+                exit;
             PurchaseLine_PT.Validate("BET FN Component Price LCY", CompCost_L / PurchaseLine_PT.Quantity);
             PurchaseLine_PT.Modify();
         end;
