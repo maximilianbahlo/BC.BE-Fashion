@@ -8,6 +8,7 @@ codeunit 5407731 "BET FN Component Providing Mgt"
     Permissions = tabledata "BET FN Component Prov Dtl Ln" = rmi,
         tabledata "BET FN Component Providing Hdr" = r,
         tabledata "BET FN Component Providing Ln" = rmi,
+        tabledata "BET FN Fashion Setup" = rm,
         tabledata "BET FN Purchase Component Line" = rim,
         tabledata "Item" = r,
         tabledata "Item Variant" = r,
@@ -35,6 +36,30 @@ codeunit 5407731 "BET FN Component Providing Mgt"
     procedure SetTempPurchaseComponentLine(var TEMPPurchaseComponentLine_PTT: Record "BET FN Purchase Component Line" temporary)
     begin
         TEMPPurchaseComponentLine_GTT.Copy(TEMPPurchaseComponentLine_PTT, true);
+    end;
+
+    /// <summary>
+    /// Handles activating component providing setup.
+    /// </summary>
+    /// <param name="BETFNProvidingSetup">VAR Record "BET FN Providing Setup".</param>
+    /// <param name="xBETFNProvidingSetup">Record "BET FN Providing Setup".</param>
+    internal procedure HandleComponentProvidingActivation(var BETFNProvidingSetup: Record "BET FN Providing Setup"; xBETFNProvidingSetup: Record "BET FN Providing Setup")
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        ConfirmManagement: Codeunit "Confirm Management";
+        UseProductionBOMQst: Label 'Do you want to use Production BOM for component providing? If you choose Yes, the Use FN Production Handling flag in BE-terna Fashion Setup will be checked. Choose No to use BOM Component.';
+    begin
+        if not BETFNProvidingSetup."Component Providing active" or (BETFNProvidingSetup."Component Providing active" = xBETFNProvidingSetup."Component Providing active") then
+            exit;
+
+        if ConfirmManagement.GetResponse(UseProductionBOMQst, true) then begin
+            BETFNFashionSetup.Get();
+            if not BETFNFashionSetup."Use FN Production Handling" then begin
+                BETFNFashionSetup.Validate("Use FN Production Handling", true);
+                BETFNFashionSetup.Modify(true);
+            end;
+        end else
+            BETFNProvidingSetup.Validate("Enable Standard Bom Component", true);
     end;
 
     /// <summary>

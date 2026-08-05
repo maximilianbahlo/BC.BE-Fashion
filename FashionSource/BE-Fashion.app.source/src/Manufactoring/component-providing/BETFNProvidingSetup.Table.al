@@ -22,6 +22,12 @@ table 5407830 "BET FN Providing Setup"
         {
             Caption = 'Component Providing active';
             ToolTip = 'Specifies whether the Component Providing functionality is active.';
+            trigger OnValidate()
+            var
+                BETFNComponentProvidingMgt: Codeunit "BET FN Component Providing Mgt";
+            begin
+                BETFNComponentProvidingMgt.HandleComponentProvidingActivation(Rec, xRec);
+            end;
         }
         field(20; "Comp. neg.Adj. GenB.Post. Grp."; Code[20])
         {
