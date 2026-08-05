@@ -106949,8 +106949,7 @@
         </trans-unit>
         <trans-unit id="Table 571664850 - Field 513339096 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the status of the package during the picking process. Picking with mobile devices is only possible if the status is Open.</source>
-          <target state="needs-adaptation">Gibt den Status des Pakets während der Kommissionierung an. Die Kommissionierung mit MDE ist nur im Status 'Offen' möglich.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
+          <target state="translated">Gibt den Status des Pakets während der Kommissionierung an. Die Kommissionierung mit MDE ist nur im Status 'Offen' möglich.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Package Header - Field Status - Property ToolTip</note>
         </trans-unit>
@@ -166996,6 +166995,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Component Providing Mgt - Method CreateComponentProvidingLinesFromPurchaseOrder - NamedType CreateMaterialResourcingTxt</note>
         </trans-unit>
+        <trans-unit id="Codeunit 3980980520 - Method 648233145 - NamedType 33057210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Do you want to use Production BOM for component providing? If you choose Yes, the Use FN Production Handling flag in BE-terna Fashion Setup will be checked. Choose No to use BOM Component.</source>
+          <target state="translated">Wollen Sie eine Fertigungsstückliste für Komponentenbereitstellung verwenden? Wenn Sie Ja wählen, wird das Kennzeichen Fashion Produktionsabwicklung verwenden in BE-terna Fashion Einrichtung gesetzt. Wählen Sie Nein, um Montagestückliste zu verwenden.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Component Providing Mgt - Method HandleComponentProvidingActivation - NamedType UseProductionBOMQst</note>
+        </trans-unit>
         <trans-unit id="Codeunit 3980980520 - Method 2929220997 - NamedType 2780619395" size-unit="char" translate="yes" xml:space="preserve">
           <source>Calculate proposal for quantity to transfer and quantity to provide? Existing quantities will be deleted.</source>
           <target>Vorschlag für Umlagerungsmengen und Bereitstellungsmengen berechnen? Bestehende Mengen werden gelöscht.</target>
@@ -173212,6 +173217,18 @@
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE Pick Whse Mgt - Method FillNextForPickFieldsMDEProcessFromWhseActivityLine - NamedType OnePlaceHolderTextLbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 3420175507 - Method 617239903 - NamedType 140748749" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Bin "%1" does not exist for location "%2".</source>
+          <target state="translated">Lagerplatz %1 existiert nicht in Lagerort %2.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = Bin Code, %2 = Location Code</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE Pick Whse Mgt - Method FillPutAwayQtyToHandle - NamedType BinNotFoundErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3420175507 - Method 617239903 - NamedType 1550123095" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Insufficient outstanding quantity in put-away document "%1" for Item No. "%2", Variant Code "%3".</source>
+          <target state="translated">Nicht ausreichende Rerstmenge in Einlagerung %1 für Artikelnr. %2, Variante %3.</target>
+          <note from="Developer" annotates="general" priority="2">%1 %2 %3</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE Pick Whse Mgt - Method FillPutAwayQtyToHandle - NamedType MissingQtyErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 3420175507 - Method 1933432884 - NamedType 3986766453" size-unit="char" translate="yes" xml:space="preserve">
           <source>Scan a package first</source>
           <target>Erst Pakettyp scannen oder Paket manuell wählen.</target>
@@ -173219,8 +173236,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE Pick Whse Mgt - Method GetMissingPackageErrText - NamedType MissingPackageErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 3420175507 - Method 3706336180 - NamedType 3400431286" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Pickung Document %1 contains more than one Whse. Document.\Please start the process with multi picking.</source>
-          <target>Kommissionierung %1 enthält mehr als einen Logistikbeleg.\Kommissionierung bitte über die Multikommissionierung fortfahren!</target>
+          <source>Picking Document %1 contains more than one Whse. Document.\Please start the process with multi picking.</source>
+          <target state="translated">Kommissionierung %1 enthält mehr als einen Logistikbeleg.\Kommissionierung bitte über die Multikommissionierung fortfahren.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2">%1 is Warehouse Activity No. of picking document</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE Pick Whse Mgt - Method GetMoreThanOneWhseDocErr - NamedType MoreThanOneWhseDocMsg</note>
         </trans-unit>
@@ -173560,18 +173578,23 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE Post Documents - Method RegisterCancelScanForPicking - NamedType NotCurrentlyImplementedErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 2637776541 - Method 1829811040 - NamedType 2598984445" size-unit="char" translate="yes" xml:space="preserve">
-          <source> (%1 more bins)</source>
-          <target> (%1 weitere Stellplätze)</target>
-          <note from="Developer" annotates="general" priority="2">%1</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE Post Documents - Method SetFirstCurrentBin - NamedType MoreBinsTxt</note>
+        <trans-unit id="Codeunit 2637776541 - Method 1354269235 - NamedType 3163146200" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Put-away finished.</source>
+          <target state="translated">Einlagerung abgeschlossen.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE Post Documents - Method RegisterPutAwayDocument - NamedType PutAwayFinishedMsg</note>
         </trans-unit>
-        <trans-unit id="Codeunit 2637776541 - Method 1829811040 - NamedType 652066580" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Quantity: %1 on bin: %2</source>
-          <target state="translated">Menge: %1 auf Lagerplatz: %2</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
-          <note from="Developer" annotates="general" priority="2">%1 %2</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE Post Documents - Method SetFirstCurrentBin - NamedType QtyOnBinTxt</note>
+        <trans-unit id="Codeunit 2637776541 - Method 1354269235 - NamedType 3802501090" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No put-away lines found in document "%1" for Item No. "%2", Variant Code "%3".</source>
+          <target state="translated">Keine Einlagerungsbelegzeilen gefunden in Beleg %1 für Artikelnr. %2, Variantencode %3.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = document no., %2 = item no., %3 = variant code</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE Post Documents - Method RegisterPutAwayDocument - NamedType NoPutAwayLinesErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2637776541 - Method 81390622 - NamedType 3002114903" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item No. "%1", Variant Code "%2" has no lines in put-away document "%3".</source>
+          <target state="translated">Artikelnr. %1, Variantencode %2 hat keine Zeilen in Einlagerung %3.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = item no., %2 = variant code, %3 = document no.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE Post Documents - Method SetBinSuggestionFromPutAwayDoc - NamedType ItemNotInDocumentErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 3853409242 - Method 3996994329 - NamedType 1811822905" size-unit="char" translate="yes" xml:space="preserve">
           <source>Put Away Whse. Receipt</source>
@@ -173579,11 +173602,35 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE Put Away Mgt - Method GetPutAwayCaption - NamedType PutAwayTxt</note>
         </trans-unit>
+        <trans-unit id="Codeunit 3853409242 - Method 3602819640 - NamedType 3691950654" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Select Put-Away Document</source>
+          <target state="translated">Wähle Einlagerunsbeleg.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE Put Away Mgt - Method GetPutBoxCaption - NamedType ScanPutAwayDocLbl</note>
+        </trans-unit>
         <trans-unit id="Codeunit 3853409242 - Method 1480637414 - NamedType 2157853511" size-unit="char" translate="yes" xml:space="preserve">
           <source>No put-away documents found for location %1.</source>
           <target>Es wurden keine Einlagerungsbelege für den Standort %1 gefunden.</target>
           <note from="Developer" annotates="general" priority="2">%1 = Location Code</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE Put Away Mgt - Method LookUpPutAwayHeader - NamedType NoPutAwayDocFoundErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3853409242 - Method 2194820950 - NamedType 1242369490" size-unit="char" translate="yes" xml:space="preserve">
+          <source>User is not set up as a warehouse employee for location %1.</source>
+          <target state="translated">Nutzer ist nicht als Lagermitarbeiter für Lagerort %1 eingerichtet.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = Location Code</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE Put Away Mgt - Method ScanLocation - NamedType NotAssignedToLocationErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3853409242 - Method 2194820950 - NamedType 2350592429" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No warehouse employee record found for the current user.</source>
+          <target state="translated">Kein Lagermitarbeiter Datensatz für den aktuellen Nutzer gefunden.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE Put Away Mgt - Method ScanLocation - NamedType NoWarehouseEmployeeErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3853409242 - Method 2194820950 - NamedType 1189713621" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Location %1 doesn't exist.</source>
+          <target state="translated">Lagerort %1 exisitiert nicht.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = Location Code</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE Put Away Mgt - Method ScanLocation - NamedType LocNotExistingErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1119397430 - Method 581747816 - NamedType 1423323507" size-unit="char" translate="yes" xml:space="preserve">
           <source>Bin %1 does not exist in location %2.</source>
@@ -220610,7 +220657,6 @@
         <trans-unit id="Page 3990030520 - Action 2793596036 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Warehouse Correction</source>
           <target state="translated">Lagerkorrektur</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Activities - Action Warehouse Neg. Adjustment - Property Caption</note>
         </trans-unit>
@@ -220623,7 +220669,6 @@
         <trans-unit id="Page 3990030520 - Action 443438922 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Warehouse Pick</source>
           <target state="translated">Kommissionierung</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Activities - Action Warehouse Pick (Choosen) - Property Caption</note>
         </trans-unit>
@@ -223057,11 +223102,17 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Put Away - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 1809363884 - NamedType 2967020735" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Put Away</source>
-          <target>Einlagerung</target>
+        <trans-unit id="Page 1809363884 - NamedType 2671093720" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Select Put-Away</source>
+          <target state="translated">Wähle Einlagerung</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Put Away - NamedType PutAwayLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Put Away - NamedType ActivatePutAwayLbl</note>
+        </trans-unit>
+        <trans-unit id="Page 1809363884 - NamedType 2923396937" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Select Location</source>
+          <target state="translated">Wähle Lagerort</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Put Away - NamedType SelectLocationLbl</note>
         </trans-unit>
         <trans-unit id="Page 1809363884 - Control 1493654798 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the current Bin. Additional bin are displayed. All associated bins can be displayed via functions.</source>
@@ -223134,6 +223185,18 @@
           <target>Menge</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Put Away - Control MDEProcess_GTT.Quantity - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1809363884 - Action 952547501 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Change the current location and put-away document.</source>
+          <target state="translated">Ändere den aktuellen Lagerort und Einlagerungsbeleg.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Put Away - Action ChangeLocation - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1809363884 - Action 952547501 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Change Location</source>
+          <target state="translated">Ändere Lagerort</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Put Away - Action ChangeLocation - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1809363884 - Action 1594621544 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Picture</source>
@@ -291844,7 +291907,6 @@
         <trans-unit id="TableExtension 3284878074 - Field 2455469364 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1994964448">
           <source>The indicator “Per Order one Whs.Shipment” can be set for the customer and will then be transferred to new sales order. In the sales order, this indicator ensures that a warehouse shipment document contains only lines from that specific sales order and not from multiple sales orders. If it is not set, a sales order may be combined with other orders from the same customer (with the same shipping address, shipment date, etc.) into a single warehouse shipment document. In the allocation process (picking proposal), this indicator can prevent (if set to YES) or allow (if set to NO) quantities from being added to an existing open warehouse shipment document for the same customer.</source>
           <target state="translated">Das Kennzeichen "Pro Auftrag ein Warenausgang" kann am Debitor hinterlegt werden und wird dann in neue Verkaufsaufträge vererbt. Im Verkaufsauftrag bewirkt dieses Kennzeichen, dass eine Warenauslieferung nur Zeilen aus diesem Verkaufsauftrag und nicht aus mehreren Verkaufsaufträgen enthält. Ist es nicht gesetzt, kann ein Verkaufsauftrag ggf. mit anderen Aufträgen des Kunden (mit gleicher Lieferadresse, Warenausgangsdatum etc.) in einem Warenausgang zusammengefasst werden. Im Zuteilungsprozess (Kommissioniervorschlag) kann das Kennzeichen verhindern (wenn = JA) oder erlauben (wenn = NEIN), dass ggf. Mengen in einen bereits vorhandenen offenen Warenausgangsbeleg zum gleichen Kunden hinzugefügt werden.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Customer Ext - Field BET FN Per Order One Whse Shpt - Property ToolTip</note>
         </trans-unit>
@@ -309767,7 +309829,6 @@
         <trans-unit id="TableExtension 3207445055 - Field 2455469364 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1192395785">
           <source>The indicator “Per Order one Whs.Shipment” can be set for the customer and will then be transferred to new sales order. In the sales order, this indicator ensures that a warehouse shipment document contains only lines from that specific sales order and not from multiple sales orders. If it is not set, a sales order may be combined with other orders from the same customer (with the same shipping address, shipment date, etc.) into a single warehouse shipment document. In the allocation process (picking proposal), this indicator can prevent (if set to YES) or allow (if set to NO) quantities from being added to an existing open warehouse shipment document for the same customer.</source>
           <target state="translated">Das Kennzeichen "Pro Auftrag ein Warenausgang" kann am Debitor hinterlegt werden und wird dann in neue Verkaufsaufträge vererbt. Im Verkaufsauftrag bewirkt dieses Kennzeichen, dass eine Warenauslieferung nur Zeilen aus diesem Verkaufsauftrag und nicht aus mehreren Verkaufsaufträgen enthält. Ist es nicht gesetzt, kann ein Verkaufsauftrag ggf. mit anderen Aufträgen des Kunden (mit gleicher Lieferadresse, Warenausgangsdatum etc.) in einem Warenausgang zusammengefasst werden. Im Zuteilungsprozess (Kommissioniervorschlag) kann das Kennzeichen verhindern (wenn = JA) oder erlauben (wenn = NEIN), dass ggf. Mengen in einen bereits vorhandenen offenen Warenausgangsbeleg zum gleichen Kunden hinzugefügt werden.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Header Ext - Field BET FN Per Order One Whse Shpt - Property ToolTip</note>
         </trans-unit>
