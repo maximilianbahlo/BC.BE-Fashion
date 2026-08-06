@@ -158,13 +158,13 @@ table 5232718 "BET FN Picking Proposal Presel"
         }
         field(50; Allocated; Boolean)
         {
-            Caption = 'Allocated';
-            ToolTip = 'Specifies the Allocated.';
+            Caption = 'Allocation Proposal';
+            ToolTip = 'Indicates whether the "Allocation Proposal" function has already been executed for this line. To verify whether quantities have actually been allocated, check the "Allocable Quantity", "Not Allocable Quantity" and "Not complete Allocated" fields';
         }
         field(51; "Whs. Shipment created"; Boolean)
         {
-            Caption = 'Whs. Shipment created';
-            ToolTip = 'Specifies the Whs. Shipment created.';
+            Caption = 'Function "Create Warehouse Shipments" executed';
+            ToolTip = 'Indicates whether the "Create Warehouse Shipments" function has already been executed for this line. To verify whether warehouse shipment documents were actually created, use the "Warehouse Shipments" action on the document header or check the list of warehouse shipments directly.';
         }
         field(60; "Blocking Code"; Code[10])
         {
