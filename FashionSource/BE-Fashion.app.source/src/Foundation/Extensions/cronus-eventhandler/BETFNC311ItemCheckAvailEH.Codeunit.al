@@ -9,7 +9,7 @@ codeunit 5407749 "BET FN C311ItemCheckAvailEH"
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item-Check Avail.", OnAfterItemJnlLineShowWarning, '', false, false)]
     local procedure OnAfterItemJnlLineShowWarning_FN(var ItemJournalLine: Record "Item Journal Line"; var ItemNetChange: Decimal; var IsHandled: Boolean)
     var
-        ItemJnlLineFunctions_LC: Codeunit "BET FN Item Jnl Line Funcs 2";
+        ItemJnlLineFunctions_LC: Codeunit "BET FN Item Jnl Line Funcs";
     begin
         // [cronus-object-functions] Check availability after quantity is changed.
         ItemJnlLineFunctions_LC.CheckAvailabilityAfterItemNetChange(ItemJournalLine, ItemNetChange, IsHandled);

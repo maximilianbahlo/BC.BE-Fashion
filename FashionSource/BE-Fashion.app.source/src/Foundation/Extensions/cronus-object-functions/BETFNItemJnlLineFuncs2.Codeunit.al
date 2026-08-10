@@ -5,6 +5,9 @@
 codeunit 5079447 "BET FN Item Jnl Line Funcs 2"
 {
     Access = Public;
+    ObsoleteState = Pending;
+    ObsoleteReason = 'Pending removal - all procedures moved to codeunit "BET FN Item Jnl Line Funcs" (5079407), use that codeunit instead (will be removed in version 30.3)';
+    ObsoleteTag = '28.3';
     Permissions = tabledata "BET FN Fashion Setup" = r,
         tabledata "BET FN Order Type" = r,
         tabledata "Item" = r,
@@ -26,6 +29,7 @@ codeunit 5079447 "BET FN Item Jnl Line Funcs 2"
     /// <param name="ItemJournalLine">VAR Record "Item Journal Line".</param>
     /// <param name="ItemNetChange">Decimal.</param>
     /// <param name="IsHandled">VAR Boolean.</param>
+    [Obsolete('Pending removal - moved to codeunit "BET FN Item Jnl Line Funcs" (5079407), use that procedure instead (will be removed in version 30.3)', '28.3')]
 #pragma warning disable AA0150
     procedure CheckAvailabilityAfterItemNetChange(var ItemJournalLine: Record "Item Journal Line"; var ItemNetChange: Decimal; var IsHandled: Boolean)
 #pragma warning restore AA0150
@@ -57,7 +61,9 @@ codeunit 5079447 "BET FN Item Jnl Line Funcs 2"
         SalesLine."BET FN Size Run" := ItemJournalLine."BET FN Size Run";
         SalesLine."BET FN Size" := ItemJournalLine."BET FN Size";
         SalesLine."BET FN Order Season" := BETFNFashionSetup."Current Sales Season";
+#pragma warning disable AL0432
         CheckSalesLineAvailability_FN(SalesLine, SalesLine, true);
+#pragma warning restore AL0432
     end;
 
     /// <summary>
@@ -66,6 +72,7 @@ codeunit 5079447 "BET FN Item Jnl Line Funcs 2"
     /// <param name="SalesLine">Record "Sales Line".</param>
     /// <param name="OldSalesLine">Record "Sales Line".</param>
     /// <param name="SetSalesHeader">Boolean.</param>
+    [Obsolete('Pending removal - moved to codeunit "BET FN Item Jnl Line Funcs" (5079407), use that procedure instead (will be removed in version 30.3)', '28.3')]
     procedure CheckSalesLineAvailability_FN(SalesLine: Record "Sales Line"; OldSalesLine: Record "Sales Line"; SetSalesHeader: Boolean)
     var
         TempBETFNMatrixBuffer: Record "BET FN Matrix Buffer" temporary;
@@ -141,6 +148,7 @@ codeunit 5079447 "BET FN Item Jnl Line Funcs 2"
     /// </summary>
     /// <param name="ItemJournalLine">VAR Record "Item Journal Line".</param>
     /// <param name="TransferLine">Record "Transfer Line".</param>
+    [Obsolete('Pending removal - moved to codeunit "BET FN Item Jnl Line Funcs" (5079407), use that procedure instead (will be removed in version 30.3)', '28.3')]
     procedure OnBeforePostItemJournalLine_FN(var ItemJournalLine: Record "Item Journal Line"; TransferLine: Record "Transfer Line")
     var
         Item: Record Item;
@@ -173,6 +181,7 @@ codeunit 5079447 "BET FN Item Jnl Line Funcs 2"
     /// <param name="ItemJournalLine">VAR Record "Item Journal Line".</param>
     /// <param name="TransferLine">Record "Transfer Line".</param>
     /// <param name="TransferShipmentLine">Record "Transfer Shipment Line".</param>
+    [Obsolete('Pending removal - moved to codeunit "BET FN Item Jnl Line Funcs" (5079407), use that procedure instead (will be removed in version 30.3)', '28.3')]
     procedure OnAfterCreateItemJnlLine_FN(var ItemJournalLine: Record "Item Journal Line"; TransferLine: Record "Transfer Line"; TransferShipmentLine: Record "Transfer Shipment Line")
     begin
         // aus COD5704 Fkt. CreateItemJnlLine
@@ -190,6 +199,7 @@ codeunit 5079447 "BET FN Item Jnl Line Funcs 2"
     /// <param name="ItemJournalLine">VAR Record "Item Journal Line".</param>
     /// <param name="TransferLine">Record "Transfer Line".</param>
     /// <param name="TransferReceiptLine">Record "Transfer Receipt Line".</param>
+    [Obsolete('Pending removal - moved to codeunit "BET FN Item Jnl Line Funcs" (5079407), use that procedure instead (will be removed in version 30.3)', '28.3')]
     procedure InsertFashionFieldsForTransferRcpt_FN(var ItemJournalLine: Record "Item Journal Line"; TransferLine: Record "Transfer Line"; TransferReceiptLine: Record "Transfer Receipt Line")
     var
         Item: Record Item;
@@ -234,6 +244,7 @@ codeunit 5079447 "BET FN Item Jnl Line Funcs 2"
     /// </summary>
     /// <param name="ItemJournalLine">VAR Record "Item Journal Line".</param>
     /// <param name="TransferShipmentLine">Record "Transfer Shipemt Line".</param>
+    [Obsolete('Pending removal - moved to codeunit "BET FN Item Jnl Line Funcs" (5079407), use that procedure instead (will be removed in version 30.3)', '28.3')]
     procedure FillFashionFieldsFromUndoTransShpt(var ItemJournalLine: Record "Item Journal Line"; TransferShipmentLine: Record "Transfer Shipment Line")
     var
         Item: Record Item;
@@ -255,6 +266,18 @@ codeunit 5079447 "BET FN Item Jnl Line Funcs 2"
         ItemJournalLine."BET FN VAT Prod Posting Group" := TransferShipmentLine."BET FN VAT Prod Posting Group";
         ItemJournalLine."Gen. Bus. Posting Group" := TransferShipmentLine."BET FN General Bus Post Gr";
         ItemJournalLine."BET FN Retail Consignment Type" := TransferShipmentLine."BET FN Retail Consignment Type";
+    end;
+
+    /// <summary>
+    /// Raises OnBeforeCheckSalesLineAvailability_FN so existing subscribers of this codeunit keep firing after callers moved to codeunit "BET FN Item Jnl Line Funcs" (5079407).
+    /// </summary>
+    /// <param name="SalesLine">Record "Sales Line".</param>
+    /// <param name="OldSalesLine">Record "Sales Line".</param>
+    /// <param name="SetSalesHeader">Boolean.</param>
+    /// <param name="IsHandled">VAR Boolean.</param>
+    internal procedure RaiseOnBeforeCheckSalesLineAvailability_FN(SalesLine: Record "Sales Line"; OldSalesLine: Record "Sales Line"; SetSalesHeader: Boolean; var IsHandled: Boolean)
+    begin
+        OnBeforeCheckSalesLineAvailability_FN(SalesLine, OldSalesLine, SetSalesHeader, IsHandled);
     end;
 
     [IntegrationEvent(false, false)]

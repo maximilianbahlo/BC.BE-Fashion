@@ -9,7 +9,7 @@ codeunit 5407870 "BET FN C5704TransOrdPostShptEH"
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Shipment", OnBeforePostItemJournalLine, '', false, false)]
     local procedure OnBeforePostItemJournalLine_FN(var ItemJournalLine: Record "Item Journal Line"; TransferLine: Record "Transfer Line"; TransferShipmentHeader: Record "Transfer Shipment Header"; TransferShipmentLine: Record "Transfer Shipment Line"; CommitIsSuppressed: Boolean)
     var
-        ItemJnlLineFunctions_LC: Codeunit "BET FN Item Jnl Line Funcs 2";
+        ItemJnlLineFunctions_LC: Codeunit "BET FN Item Jnl Line Funcs";
     begin
         // [cronus-object-functions] FN Felder auf Item Jnl Line übertragen.
         ItemJnlLineFunctions_LC.OnBeforePostItemJournalLine_FN(ItemJournalLine, TransferLine);
@@ -18,7 +18,7 @@ codeunit 5407870 "BET FN C5704TransOrdPostShptEH"
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Shipment", OnAfterCreateItemJnlLine, '', false, false)]
     local procedure OnAfterCreateItemJnlLine_FN(var ItemJournalLine: Record "Item Journal Line"; TransferLine: Record "Transfer Line"; TransferShipmentHeader: Record "Transfer Shipment Header"; TransferShipmentLine: Record "Transfer Shipment Line")
     var
-        ItemJnlLineFunctions_LC: Codeunit "BET FN Item Jnl Line Funcs 2";
+        ItemJnlLineFunctions_LC: Codeunit "BET FN Item Jnl Line Funcs";
     begin
         // [cronus-object-functions] FN Felder auf Item Jnl Line übertragen.
         ItemJnlLineFunctions_LC.OnAfterCreateItemJnlLine_FN(ItemJournalLine, TransferLine, TransferShipmentLine);

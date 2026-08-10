@@ -14,10 +14,10 @@ codeunit 5079218 "BET FN Item Check Available FN"
     /// <param name="IsHandled"></param>
     procedure SalesLineShowWarning(SalesLine: Record "Sales Line"; OldSalesLine: Record "Sales Line"; var IsHandled: Boolean)
     var
-        BETFNItemJnlLineFuncs2: Codeunit "BET FN Item Jnl Line Funcs 2";
+        BETFNItemJnlLineFuncs: Codeunit "BET FN Item Jnl Line Funcs";
     begin
         IsHandled := true;
-        BETFNItemJnlLineFuncs2.CheckSalesLineAvailability_FN(SalesLine, OldSalesLine, true);
+        BETFNItemJnlLineFuncs.CheckSalesLineAvailability_FN(SalesLine, OldSalesLine, true);
     end;
 
 }

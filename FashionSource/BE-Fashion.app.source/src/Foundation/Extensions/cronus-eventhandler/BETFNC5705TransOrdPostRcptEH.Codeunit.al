@@ -9,7 +9,7 @@ codeunit 5407871 "BET FN C5705TransOrdPostRcptEH"
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Receipt", OnBeforePostItemJournalLine, '', false, false)]
     local procedure OnBeforePostItemJournalLine_FN(var ItemJournalLine: Record "Item Journal Line"; TransferLine: Record "Transfer Line"; TransferReceiptHeader: Record "Transfer Receipt Header"; TransferReceiptLine: Record "Transfer Receipt Line"; CommitIsSuppressed: Boolean)
     var
-        ItemJnlLineFunctions_LC: Codeunit "BET FN Item Jnl Line Funcs 2";
+        ItemJnlLineFunctions_LC: Codeunit "BET FN Item Jnl Line Funcs";
     begin
         // [cronus-object-functions] FN Felder auf Item Jnl Line übertragen
         ItemJnlLineFunctions_LC.InsertFashionFieldsForTransferRcpt_FN(ItemJournalLine, TransferLine, TransferReceiptLine);
