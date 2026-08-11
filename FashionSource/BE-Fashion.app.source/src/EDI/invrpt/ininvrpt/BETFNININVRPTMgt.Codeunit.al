@@ -1085,8 +1085,14 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         TransferFromLocation_L: Code[10];
         TransferToLocation_L: Code[10];
         TransferQty_L: Decimal;
+        IsHandled: Boolean;
         ProcessTransferTxt: Label 'Process Transfer';
     begin
+        IsHandled := false;
+        OnBeforeProcessTransitTransfer(ININVRPTHeader_PT, UpdateHeader_P, ShowDialog_P, IsHandled);
+        if IsHandled then
+            exit;
+
         ININVRPTHeader_PT.TestField("Process Transit Transfer");
 
         ININVRPTLine_LT.Reset();
@@ -1203,10 +1209,16 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         BETFNSalesPostingFunctions: Codeunit "BET FN Sales Posting Functions";
         HeaderCreated_L: Boolean;
         ReturnHeaderCreated_L: Boolean;
+        IsHandled: Boolean;
         NextLineNo_L: Integer;
         NextReturnLineNo_L: Integer;
         ProcessInventoryWithdrawTxt: Label 'Process Inventory Withdraw';
     begin
+        IsHandled := false;
+        OnBeforeProcessInventoryWithdraw(ININVRPTHeader_PT, UpdateHeader_P, ShowDialog_P, IsHandled);
+        if IsHandled then
+            exit;
+
         ININVRPTHeader_PT.TestField("Process Inventory Withdraw");
 
         ININVRPTLine_LT.Reset();
@@ -1410,11 +1422,17 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         ItemJnlPostLine_LC: Codeunit "Item Jnl.-Post Line";
         HeaderCreated_L: Boolean;
         ReturnHeaderCreated_L: Boolean;
+        IsHandled: Boolean;
         PostingDate_L: Date;
         NextLineNo_L: Integer;
         NextReturnLineNo_L: Integer;
         ProcessInventoryCorrectionTxt: Label 'Process Inventory Correction';
     begin
+        IsHandled := false;
+        OnBeforeProcessInventoryCorrection(ININVRPTHeader_PT, UpdateHeader_P, ShowDialog_P, IsHandled);
+        if IsHandled then
+            exit;
+
         ININVRPTHeader_PT.TestField("Process Inventory Correction");
 
         ININVRPTLine_LT.Reset();
@@ -1522,9 +1540,15 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         BETFNSalesPostingFunctions: Codeunit "BET FN Sales Posting Functions";
         HeaderCreated_L: Boolean;
+        IsHandled: Boolean;
         NextLineNo_L: Integer;
         ProcessReturnToVendorTxt: Label 'Process Return to Vendor';
     begin
+        IsHandled := false;
+        OnBeforeProcessReturnToVendor(ININVRPTHeader_PT, UpdateHeader_P, ShowDialog_P, IsHandled);
+        if IsHandled then
+            exit;
+
         ININVRPTHeader_PT.TestField("Process Returned Quantity");
 
         ININVRPTLine_LT.Reset();
@@ -1576,8 +1600,14 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         PhysInvtOrderPost_LC: Codeunit "Phys. Invt. Order-Post";
         PhysInvtRecFinish_LC: Codeunit "Phys. Invt. Rec.-Finish";
         NextLineNo_L: Integer;
+        IsHandled: Boolean;
         ProcessPhysicalInventoryLbl: Label 'Process Physical Inventory';
     begin
+        IsHandled := false;
+        OnBeforeProcessPhysInventory(ININVRPTHeader_PT, UpdateHeader_P, ShowDialog_P, IsHandled);
+        if IsHandled then
+            exit;
+
         ININVRPTHeader_PT.TestField("Process Inventory");
 
         if ININVRPTHeader_PT."Multiple INVRPTs allowed" then begin
@@ -1896,6 +1926,31 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeProcessTransfer(var ININVRPTHeader_PT: Record "BET FN IN INVRPT Header"; UpdateHeader_P: Boolean; ShowDialog_P: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeProcessTransitTransfer(var ININVRPTHeader: Record "BET FN IN INVRPT Header"; UpdateHeader: Boolean; ShowDialog: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeProcessInventoryWithdraw(var ININVRPTHeader: Record "BET FN IN INVRPT Header"; UpdateHeader: Boolean; ShowDialog: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeProcessInventoryCorrection(var ININVRPTHeader: Record "BET FN IN INVRPT Header"; UpdateHeader: Boolean; ShowDialog: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeProcessReturnToVendor(var ININVRPTHeader: Record "BET FN IN INVRPT Header"; UpdateHeader: Boolean; ShowDialog: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeProcessPhysInventory(var ININVRPTHeader: Record "BET FN IN INVRPT Header"; UpdateHeader: Boolean; ShowDialog: Boolean; var IsHandled: Boolean)
     begin
     end;
 
