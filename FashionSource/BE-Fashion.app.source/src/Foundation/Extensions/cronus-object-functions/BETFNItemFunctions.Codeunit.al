@@ -799,6 +799,7 @@ codeunit 5079410 "BET FN Item Functions"
     /// <param name="Item">VAR Record Item.</param>
     /// <param name="xItem">VAR Record Item.</param>
     /// <param name="CurrFieldNo">Integer.</param>
+    [Obsolete('#37432 Pending removal - This function has no functionality and will be removed in version 30.3.', '28.3')]
     procedure CheckIfChangeOfPurchTypeIsAllowed(var Item: Record Item; var xItem: Record Item; CurrFieldNo: Integer)
     var
         PurchReceiptLine: Record "Purch. Rcpt. Line";
@@ -838,6 +839,7 @@ codeunit 5079410 "BET FN Item Functions"
     /// <param name="Item">VAR Record Item.</param>
     /// <param name="xItem">VAR Record Item.</param>
     /// <param name="CurrFieldNo">Integer.</param>
+    [Obsolete('#37432 Pending removal - This function has no functionality and will be removed in version 30.3.', '28.3')]
     procedure OnAfterValidateDepositoryItem_FN(var Item: Record Item; var xItem: Record Item; CurrFieldNo: Integer)
     var
         BETFNItemFunctions: Codeunit "BET FN Item Functions";

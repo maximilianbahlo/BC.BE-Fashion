@@ -104,13 +104,11 @@ codeunit 5240883 "Mod Item Category Postinggrp"
         if not Item.Get(ItemNo) then
             exit;
 
-        if (Item."BET FN Retail Consignment Type" = Item."BET FN Retail Consignment Type"::"Consignment (Inventory)") and
-           (Item."BET FN Purchase Type" = Item."BET FN Purchase Type"::"Consigned Goods")
+        if (Item."BET FN Retail Consignment Type" = Item."BET FN Retail Consignment Type"::"Consignment (Inventory)")
         then
             exit;
 
         Item.Validate("BET FN Retail Consignment Type", Item."BET FN Retail Consignment Type"::"Consignment (Inventory)");
-        Item."BET FN Purchase Type" := Item."BET FN Purchase Type"::"Consigned Goods";
         Item.Modify(false);
     end;
 

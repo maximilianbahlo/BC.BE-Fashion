@@ -106,10 +106,6 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
             if BETFNFashionSetup."Brands used" then
                 Rec.TestField("BET FN Brand");
 
-            if Rec."Entry Type" = Rec."Entry Type"::Purchase then begin
-                Item.Get(Rec."Item No.");
-                Item.TestField("BET FN Purchase Type", Rec."BET FN Purchase Type");
-            end;
 
             if not BETFNFashionSetup."PostWithemptGen.Bus.PosGr.allo" then
                 Rec.TestField("Gen. Bus. Posting Group");

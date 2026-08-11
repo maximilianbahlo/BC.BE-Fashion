@@ -480,10 +480,9 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             OptionCaption = 'Default,Consigned Goods';
             OptionMembers = Default,"Consigned Goods";
             ToolTip = 'Specifies the Purchase Type.';
-            trigger OnValidate()
-            begin
-                OnAfterValidatePurchaseType(Rec, xRec, CurrFieldNo);
-            end;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37432 - This field has no functionality and will be removed in version 30.3.';
+            ObsoleteTag = '28.3';
         }
         field(5079390; "BET FN Colour Filter"; Code[35])
         {
@@ -611,10 +610,9 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             DataClassification = CustomerContent;
             Caption = 'Depository Item';
             ToolTip = 'Specifies if the item is a Depository Item.';
-            trigger OnValidate()
-            begin
-                OnAfterValidateDepositoryItem(Rec, xRec, CurrFieldNo);
-            end;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37432 - This field has no functionality and will be removed in version 30.3.';
+            ObsoleteTag = '28.3';
         }
         field(5079451; "BET FN FDim1 Description"; Text[50])
         {
@@ -1127,27 +1125,12 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         ItemFunctions_LC.OnAfterValidateFDim10_FN(Item, xItem, CurrentFieldNo);
     end;
 
-    local procedure OnAfterValidatePurchaseType(var Item: Record Item; var xItem: Record Item; CurrentFieldNo: Integer)
-    var
-        ItemFunctions_LC: Codeunit "BET FN Item Functions";
-    begin
-        // [cronus-object-functions] Check if change of purchase type is allowed
-        ItemFunctions_LC.CheckIfChangeOfPurchTypeIsAllowed(Item, xItem, CurrentFieldNo);
-    end;
-
     local procedure OnAfterValidateIngredient(var Item: Record Item; var xItem: Record Item; CurrentFieldNo: Integer)
     var
         ItemFunctions_LC: Codeunit "BET FN Item Functions";
     begin
         // [cronus-object-functions]
         ItemFunctions_LC.SetProvidingUnitOfMeasure(Item, xItem, CurrentFieldNo);
-    end;
-
-    local procedure OnAfterValidateDepositoryItem(var Item: Record Item; var xItem: Record Item; CurrentFieldNo: Integer)
-    var
-        ItemFunctions_LC: Codeunit "BET FN Item Functions";
-    begin
-        ItemFunctions_LC.OnAfterValidateDepositoryItem_FN(Item, xItem, CurrentFieldNo);
     end;
 
     local procedure OnAfterValidateRetailConsigmentType(var Item: Record Item; var xItem: Record Item; CurrentFieldNo: Integer)

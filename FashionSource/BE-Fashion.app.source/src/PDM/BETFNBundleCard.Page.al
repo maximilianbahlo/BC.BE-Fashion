@@ -228,6 +228,10 @@ page 5079217 "BET FN Bundle Card"
                     field("Purchase Type"; Rec."BET FN Purchase Type")
                     {
                         ApplicationArea = All;
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#37432 - This field has no functionality and will be removed in version 30.3.';
+                        ObsoleteTag = '28.3';
+                        Visible = false;
                     }
                     field("Sales Zone"; Rec."BET FN Sales Zone")
                     {

@@ -1166,13 +1166,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         PurchLine."BET FN FDim8" := Item."BET FN FDim8";
         PurchLine."BET FN FDim9" := Item."BET FN FDim9";
         PurchLine."BET FN FDim10" := Item."BET FN FDim10";
-
-        // Validate and copy purchase type if the document type is Order or Return Order
-        if (PurchLine."Document Type" = PurchLine."Document Type"::Order) or (PurchLine."Document Type" = PurchLine."Document Type"::"Return Order") then begin
-            Item.TestField("BET FN Purchase Type", PurchLine."BET FN Purchase Type");
-            PurchLine."BET FN Purchase Type" := Item."BET FN Purchase Type";
-        end;
-
     end;
 
     /// <summary>
@@ -1843,11 +1836,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
                 PurchaseLine."BET FN Label Price LCY" := Item."BET FN Label Price LCY"
             else
                 PurchaseLine."BET FN Label Price LCY" := Item."Unit Price";
-
-            if (PurchaseLine."Document Type" = PurchaseLine."Document Type"::Order) or (PurchaseLine."Document Type" = PurchaseLine."Document Type"::"Return Order") then begin
-                Item.TestField("BET FN Purchase Type", PurchaseLine."BET FN Purchase Type");
-                PurchaseLine."BET FN Purchase Type" := Item."BET FN Purchase Type";
-            end;
         end;
     end;
 

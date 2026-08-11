@@ -9,6 +9,9 @@ report 5079335 "BET FN Create Consignment Inv"
     Caption = 'Create Consignment Invoice';
     ProcessingOnly = true;
     Extensible = true;
+    ObsoleteState = Pending;
+    ObsoleteReason = '#37432 - This report is not used and will be removed in version 30.3.';
+    ObsoleteTag = '28.3';
     Permissions = tabledata "BET FN Consignment Invoice Ent" = ri,
         tabledata "BET FN Fashion Setup" = r,
         tabledata "Item" = r,
@@ -209,7 +212,6 @@ report 5079335 "BET FN Create Consignment Inv"
                 begin
                     SetCurrentKey("Vendor No.");
                     SetRange("Vendor No.", Vendor."No.");
-                    SetRange("BET FN Purchase Type", "BET FN Purchase Type"::"Consigned Goods");
                 end;
             }
 

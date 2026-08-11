@@ -126,6 +126,10 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
             field("BET FN Depository Item"; Rec."BET FN Depository Item")
             {
                 ApplicationArea = All;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#37432 - This field has no functionality and will be removed in version 30.3.';
+                ObsoleteTag = '28.3';
+                Visible = false;
             }
         }
         addlast(Purchase)
@@ -133,6 +137,10 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
             field("BET FN Purchase Type"; Rec."BET FN Purchase Type")
             {
                 ApplicationArea = All;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#37432 - This field has no functionality and will be removed in version 30.3.';
+                ObsoleteTag = '28.3';
+                Visible = false;
             }
             field("BET FN Sales Zone"; Rec."BET FN Sales Zone")
             {

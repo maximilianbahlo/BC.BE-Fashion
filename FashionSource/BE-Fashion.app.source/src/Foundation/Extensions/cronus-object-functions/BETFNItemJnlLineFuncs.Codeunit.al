@@ -511,7 +511,6 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         ItemJournalLine."BET FN Label Price LCY" := Item."BET FN Label Price LCY";
         ItemJournalLine."BET FN Vendor No" := Item."Vendor No.";
         ItemJournalLine."BET FN Vendor Item No 50" := Item."Vendor Item No.";
-        ItemJournalLine."BET FN Purchase Type" := Item."BET FN Purchase Type";
         ItemJournalLine."BET FN FDim1" := Item."BET FN FDim1";
         ItemJournalLine."BET FN FDim2" := Item."BET FN FDim2";
         ItemJournalLine."BET FN FDim3" := Item."BET FN FDim3";

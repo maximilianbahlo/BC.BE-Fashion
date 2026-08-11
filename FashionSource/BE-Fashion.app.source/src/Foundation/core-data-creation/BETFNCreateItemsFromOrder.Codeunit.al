@@ -611,7 +611,6 @@ codeunit 5079300 "BET FN Create Items From Order"
             Item."Inventory Posting Group" := PurchaseLine."Posting Group";
         // Statt: Item_GT."Inventory Posting Group" := PurchaseLine_PT."Posting Group";
         Item."BET FN Sales Zone" := PurchaseLine."BET FN Sales Zone";
-        Item."BET FN Purchase Type" := PurchaseLine."BET FN Purchase Type";
         if (PurchaseLine."BET FN Ident Nos Type Enum" = PurchaseLine."BET FN Ident Nos Type Enum"::Default) and (PurchaseLine."No." = PurchaseLine."Item Category Code") then begin
             Item."Last Direct Cost" := 0;
             Item."Unit Cost" := 0;
