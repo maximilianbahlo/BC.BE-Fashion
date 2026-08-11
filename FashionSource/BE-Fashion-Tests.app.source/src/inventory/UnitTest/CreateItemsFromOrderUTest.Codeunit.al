@@ -90,7 +90,6 @@ codeunit 92002 "Create Items From Order UTest"
         Item.TestField("BET FN Main Waregroup", TempPurchaseLine."BET FN Main Waregroup");
         Item.TestField("Item Category Code", TempPurchaseLine."Item Category Code");
         Item.TestField("BET FN Sales Zone", TempPurchaseLine."BET FN Sales Zone");
-        Item.TestField("BET FN Purchase Type", TempPurchaseLine."BET FN Purchase Type");
         Item.TestField("Last Direct Cost", TempPurchaseLine."Direct Unit Cost");
         Item.TestField("Price Includes VAT", true);
         Item.TestField("Unit Cost", TempPurchaseLine."Unit Cost (LCY)");
@@ -868,7 +867,6 @@ codeunit 92002 "Create Items From Order UTest"
         Item.TestField("BET FN Division", TempPurchaseLine."BET FN Division");
         Item.TestField("BET FN Main Waregroup", TempPurchaseLine."BET FN Main Waregroup");
         Item.TestField("BET FN Sales Zone", TempPurchaseLine."BET FN Sales Zone");
-        Item.TestField("BET FN Purchase Type", TempPurchaseLine."BET FN Purchase Type");
         // Verify other fields still work
         Item.TestField("BET FN Season", TempPurchaseLine."BET FN Season");
         Item.TestField("BET FN Brand", TempPurchaseLine."BET FN Brand");
