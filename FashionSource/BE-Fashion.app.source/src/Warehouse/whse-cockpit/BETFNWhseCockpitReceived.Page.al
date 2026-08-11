@@ -43,7 +43,7 @@
                 field(VendorCustomerNo; Rec."Vendor/Customer No.")
                 {
                 }
-                field(Name; Rec.Name)
+                field(Name; Rec."Vendor/Customer Name")
                 {
                 }
                 field(LocationCode; Rec."Location Code")

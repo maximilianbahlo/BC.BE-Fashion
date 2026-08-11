@@ -37,7 +37,7 @@ report 5079390 "BET FN Receipt Book"
             column(Receipt_Book1__Vendor_No__; "Vendor/Customer No.")
             {
             }
-            column(Receipt_Book1_Name; Name)
+            column(Receipt_Book1_Name; "Vendor/Customer Name")
             {
             }
             column(Receipt_Book1__Qty__Units_Of_Measure_; "Qty. Units Of Measure")
@@ -103,7 +103,7 @@ report 5079390 "BET FN Receipt Book"
             column(Receipt_Book1__Vendor_No__Caption; FieldCaption("Vendor/Customer No."))
             {
             }
-            column(Receipt_Book1_NameCaption; FieldCaption(Name))
+            column(Receipt_Book1_NameCaption; FieldCaption("Vendor/Customer Name"))
             {
             }
             column(Packungs__mengeCaption; Packungs__mengeCaptionLbl)

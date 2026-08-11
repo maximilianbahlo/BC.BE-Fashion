@@ -4,7 +4,7 @@
 /// </summary>
 page 5079394 "BET FN Receipt Book List"
 {
-
+    AccessByPermission = tabledata "BET FN Receipt Book" = R;
     ApplicationArea = All;
     Caption = 'Receipt Books';
     CardPageId = "BET FN Receipt Book Card";
@@ -22,16 +22,38 @@ page 5079394 "BET FN Receipt Book List"
             repeater(Control1)
             {
                 ShowCaption = false;
+                field("No."; Rec."No.")
+                {
+                }
                 field("Receipt Date"; Rec."Receipt Date")
                 {
                 }
-                field("No."; Rec."No.")
+                field(Description; Rec.Description)
+                {
+                }
+                field(Status; Rec.Status)
+                {
+                }
+                field("Vendor/Customer"; Rec."Vendor/Customer")
                 {
                 }
                 field("Vendor/Customer No."; Rec."Vendor/Customer No.")
                 {
                 }
+                field("Vendor/Customer Name"; Rec."Vendor/Customer Name")
+                {
+                }
                 field(Name; Rec.Name)
+                {
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#37887 Pending removal - Replace by field "Vendor/Customer Name" (will be removed in [30])';
+                    ObsoleteTag = '28.2';
+                }
+                field("Shipping Agent Code"; Rec."Shipping Agent Code")
+                {
+                }
+                field("Location Code"; Rec."Location Code")
                 {
                 }
                 field("Source Document"; Rec."Source Document")
@@ -40,48 +62,39 @@ page 5079394 "BET FN Receipt Book List"
                 field("Source Document No."; Rec."Source Document No.")
                 {
                 }
-                field("Qty. Units Of Measure"; Rec."Qty. Units Of Measure")
+                field("Units Of Measure"; Rec."Units Of Measure")
                 {
                 }
-                field("Units Of Measure"; Rec."Units Of Measure")
+                field("Qty. Units Of Measure"; Rec."Qty. Units Of Measure")
                 {
                 }
                 field("Receipt Qty."; Rec."Receipt Qty.")
                 {
                 }
-                field(Description; Rec.Description)
-                {
-                }
                 field("Hang/Lie Goods"; Rec."Hang/Lie Goods")
                 {
-                }
-                field(Status; Rec.Status)
-                {
-                }
-                field("Location Code"; Rec."Location Code")
-                {
+                    Visible = false;
                 }
                 field("Purchaser Code"; Rec."Purchaser Code")
                 {
+                    Visible = false;
                 }
                 field(Comment; Rec.Comment)
                 {
+                    Visible = false;
                 }
                 field("Package Nos."; Rec."Package Nos.")
                 {
                 }
                 field("End Date"; Rec."End Date")
                 {
-                }
-                field("Shipping Agent Code"; Rec."Shipping Agent Code")
-                {
+                    Visible = false;
                 }
                 field(Costs; Rec.Costs)
                 {
+                    Visible = false;
                 }
-                field("Vendor/Customer"; Rec."Vendor/Customer")
-                {
-                }
+
             }
         }
         area(FactBoxes)
@@ -107,7 +120,7 @@ page 5079394 "BET FN Receipt Book List"
                 action("&Receipt Book")
                 {
                     Caption = 'Receipt Book';
-                    ToolTip = 'Receipt Book';
+                    ToolTip = 'Prints the receipt books for the day specified in the Receipt Date field.';
                     Image = Print;
 
                     trigger OnAction()
@@ -124,11 +137,25 @@ page 5079394 "BET FN Receipt Book List"
             action("Deficiency &Lists")
             {
                 Caption = 'Deficiency Lists';
-                ToolTip = 'Deficiency Lists';
+                ToolTip = 'Shows the List of Deficiency Documents created from the Receipt Book.';
                 Image = CheckList;
                 RunObject = page "BET FN Deficiency List";
                 RunPageLink = "Source Type" = const(5079390),
                               "Source No." = field("No.");
+            }
+
+            action("Whse. &Receipts")
+            {
+                ApplicationArea = Warehouse;
+                Caption = 'Whse. Receipt Lines';
+                Image = ReceiptLines;
+                RunObject = page "Whse. Receipt Lines";
+                RunPageLink = "Source No." = field("Source Document No."), "Source Type" = field("Source Type"),
+#pragma warning disable AL0603
+                            "Source Subtype" = field("Source Subtype");
+#pragma warning restore AL0603
+                RunPageView = sorting("Source Type", "Source Subtype", "Source No.", "Source Line No.");
+                ToolTip = 'View ongoing warehouse receipts for the document, in advanced warehouse configurations.';
             }
         }
         area(Promoted)
@@ -137,6 +164,16 @@ page 5079394 "BET FN Receipt Book List"
             {
                 Caption = 'Process';
 
+                actionref(DeficiencyLists_Promoted; "Deficiency &Lists")
+                {
+                }
+                actionref(WhseRcptLines_Promoted; "Whse. &Receipts")
+                {
+                }
+            }
+            group(Category_Report)
+            {
+                Caption = 'Report';
                 actionref("&Receipt Book_Promoted"; "&Receipt Book")
                 {
                 }

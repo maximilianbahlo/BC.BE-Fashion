@@ -466,6 +466,11 @@
             UpgradeCreateWarehouseShipmentStartAt();
             UpgradeTagMgt.SetUpgradeTag(GetUpgradeCreateWhseShipStartAtTag());
         end;
+
+        if not UpgradeTagMgt.HasUpgradeTag(GetWhseReceiptBookCleanupUpgradeTag()) then begin
+            UpgradeWhseReceiptBookCleanup();
+            UpgradeTagMgt.SetUpgradeTag(GetWhseReceiptBookCleanupUpgradeTag());
+        end;
     end;
     #region MoveBrandPictures
     /// <summary>
@@ -3414,8 +3419,67 @@
                 PickingPrpslBatSetup.Modify(false);
             until PickingPrpslBatSetup.Next() = 0;
     end;
-
     #endregion CreateWarehouseShipmentStartAt
+
+    #region WarehouseReceiptBookCleanup
+    local procedure GetWhseReceiptBookCleanupUpgradeTag(): Code[250]
+    begin
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('Be-Fashion-37887-WarehouseReceiptBookCleanup-20260710');
+    end;
+
+    local procedure UpgradeWhseReceiptBookCleanup()
+    var
+        ReceiptBook: Record "BET FN Receipt Book";
+        Vendor: Record Vendor;
+        Customer: Record Customer;
+        PurchHeader: Record "Purchase Header";
+        SalesHeader: Record "Sales Header";
+        ModifyRecord: Boolean;
+    begin
+        if ReceiptBook.FindSet(true) then
+            repeat
+                ModifyRecord := false;
+                if (ReceiptBook."Vendor/Customer No." <> '') and (ReceiptBook."Vendor/Customer Name" = '') then
+                    case ReceiptBook."Vendor/Customer" of
+                        ReceiptBook."Vendor/Customer"::Vendor:
+                            if Vendor.Get(ReceiptBook."Vendor/Customer No.") then begin
+                                ReceiptBook."Vendor/Customer Name" := Vendor.Name;
+                                ModifyRecord := true;
+                            end;
+                        ReceiptBook."Vendor/Customer"::Customer:
+                            if Customer.Get(ReceiptBook."Vendor/Customer No.") then begin
+                                ReceiptBook."Vendor/Customer Name" := Customer.Name;
+                                ModifyRecord := true;
+                            end;
+                    end;
+
+                if (ReceiptBook."Source Type" = 0) and (ReceiptBook."Source Document No." <> '') then
+                    case ReceiptBook."Source Document" of
+                        ReceiptBook."Source Document"::"Purchase Order":
+                            if PurchHeader.Get(PurchHeader."Document Type"::Order, ReceiptBook."Source Document No.") then begin
+                                ReceiptBook."Source Type" := Database::"Purchase Line";
+                                ReceiptBook."Source Subtype" := PurchHeader."Document Type";
+                                ModifyRecord := true;
+                            end;
+                        ReceiptBook."Source Document"::Advice:
+                            begin
+                                ReceiptBook."Source Type" := Database::"BET FN Advice Line";
+                                ModifyRecord := true;
+                            end;
+                        ReceiptBook."Source Document"::"Sales Return Order":
+                            if SalesHeader.Get(SalesHeader."Document Type"::"Return Order", ReceiptBook."Source Document No.") then begin
+                                ReceiptBook."Source Type" := Database::"Sales Line";
+                                ReceiptBook."Source Subtype" := SalesHeader."Document Type";
+                                ModifyRecord := true;
+                            end;
+                    end;
+
+                if ModifyRecord then
+                    ReceiptBook.Modify(false);
+            until ReceiptBook.Next() = 0;
+    end;
+    #endregion WarehouseReceiptBookCleanup
 
     // Register the new upgrade tag for new companies when they are created.
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Upgrade Tag", OnGetPerCompanyUpgradeTags, '', false, false)]
@@ -3480,5 +3544,6 @@
         PerCompanyUpgradeTags.Add(GetShippingCostTypeOfCalculationEnumTag());
         PerCompanyUpgradeTags.Add(GetSalesBonusCalculationTag());
         PerCompanyUpgradeTags.Add(GetUpgradeCreateWhseShipStartAtTag());
+        PerCompanyUpgradeTags.Add(GetWhseReceiptBookCleanupUpgradeTag());
     end;
 }

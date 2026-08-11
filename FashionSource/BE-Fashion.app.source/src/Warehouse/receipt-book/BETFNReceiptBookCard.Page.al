@@ -28,29 +28,86 @@ page 5079393 "BET FN Receipt Book Card"
                             CurrPage.Update();
                     end;
                 }
+                field(Description; Rec.Description)
+                {
+                }
                 field("Receipt Date"; Rec."Receipt Date")
                 {
+                    Importance = Promoted;
                 }
-                field("Vendor/Customer"; Rec."Vendor/Customer")
+                field("Time"; Rec.SystemCreatedAt)
                 {
+                    Caption = 'Time';
+                    ToolTip = 'Specifies the time of the receipt.';
+                    Editable = false;
                 }
-                field("Vendor/Customer No."; Rec."Vendor/Customer No.")
+                field("User ID"; FNHelperFuncs.GetUserNameFromSecurityId(Rec."SystemCreatedBy"))
                 {
+                    Caption = 'Created by User';
+                    ToolTip = 'Specifies the user who created the receipt.';
+                    Editable = false;
                 }
-                field(Name; Rec.Name)
+                field(Status; Rec.Status)
+                {
+                    Importance = Promoted;
+                }
+                field("End Date"; Rec."End Date")
                 {
                     Editable = false;
                 }
-                field("Source Document"; Rec."Source Document")
+            }
+
+            group(Source)
+            {
+                Caption = 'Source';
+
+                group(ReceiptFrom)
                 {
+                    ShowCaption = false;
+
+                    field("Vendor/Customer"; Rec."Vendor/Customer")
+                    {
+                    }
+                    field("Vendor/Customer No."; Rec."Vendor/Customer No.")
+                    {
+                    }
+                    field("Vendor/Customer Name"; Rec."Vendor/Customer Name")
+                    {
+                    }
+
+                    field(Name; Rec.Name)
+                    {
+                        Editable = false;
+                        Visible = false;
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#37887 Pending removal - Replace by field "Vendor/Customer Name" (will be removed in [30])';
+                        ObsoleteTag = '28.2';
+                    }
+                    field("Shipping Agent Code"; Rec."Shipping Agent Code")
+                    {
+                    }
                 }
-                field("Source Document No."; Rec."Source Document No.")
+                group(SourceDoc)
                 {
+                    ShowCaption = false;
+
+                    field("Source Document"; Rec."Source Document")
+                    {
+                    }
+                    field("Source Document No."; Rec."Source Document No.")
+                    {
+                    }
+                    field(LocationCode; Rec."Location Code")
+                    {
+                    }
                 }
-                field("Shipping Agent Code"; Rec."Shipping Agent Code")
-                {
-                }
-                field(LocationCode; Rec."Location Code")
+            }
+
+            group(ReceiptDetails)
+            {
+                Caption = 'Receipt Details';
+
+                field("Hang/Lie Goods"; Rec."Hang/Lie Goods")
                 {
                 }
                 field("Units Of Measure"; Rec."Units Of Measure")
@@ -59,36 +116,25 @@ page 5079393 "BET FN Receipt Book Card"
                 field("Qty. Units Of Measure"; Rec."Qty. Units Of Measure")
                 {
                 }
-                field("Hang/Lie Goods"; Rec."Hang/Lie Goods")
-                {
-                }
                 field(Costs; Rec.Costs)
-                {
-                }
-                field("Package Nos."; Rec."Package Nos.")
-                {
-                }
-                field(Comment; Rec.Comment)
-                {
-                }
-                field("Time"; Rec.SystemCreatedAt)
-                {
-                    Caption = 'Time';
-                    ToolTip = 'Specifies the Time.';
-                }
-                field("User ID"; FNHelperFuncs.GetUserNameFromSecurityId(Rec."SystemCreatedBy"))
-                {
-                    Caption = 'Created by User';
-                    ToolTip = 'Specifies the User ID.';
-                }
-                field(Status; Rec.Status)
                 {
                 }
                 field("Receipt Qty."; Rec."Receipt Qty.")
                 {
                 }
-                field("End Date"; Rec."End Date")
+                field("Package Nos."; Rec."Package Nos.")
                 {
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#37887 Pending removal - Double usage (will be removed in [30])';
+                    ObsoleteTag = '28.2';
+                }
+                field(Comment; Rec.Comment)
+                {
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#37887 Pending removal - Double usage (will be removed in [30])';
+                    ObsoleteTag = '28.2';
                 }
             }
             group(Comments)
@@ -163,7 +209,7 @@ page 5079393 "BET FN Receipt Book Card"
                 action("&Receipt Book")
                 {
                     Caption = 'Receipt Book';
-                    ToolTip = 'Receipt Book';
+                    ToolTip = 'Prints the receipt books for the day specified in the Receipt Date field.';
                     Image = Print;
 
                     trigger OnAction()
@@ -179,27 +225,58 @@ page 5079393 "BET FN Receipt Book Card"
         {
             action("Deficiency &Lists")
             {
+                AccessByPermission = tabledata "BET FN Deficiency Header" = R;
                 Caption = 'Deficiency Lists';
-                ToolTip = 'Deficiency Lists';
+                ToolTip = 'Shows the List of Deficiency Documents created from the Receipt Book.';
                 Image = CheckList;
                 RunObject = page "BET FN Deficiency List";
                 RunPageLink = "Source Type" = const(5079390),
                               "Source No." = field("No.");
             }
+            action("Whse. &Receipts")
+            {
+                AccessByPermission = tabledata "Warehouse Receipt Line" = R;
+                ApplicationArea = Warehouse;
+                Caption = 'Whse. Receipt Lines';
+                Image = ReceiptLines;
+                RunObject = page "Whse. Receipt Lines";
+                RunPageLink = "Source No." = field("Source Document No."), "Source Type" = field("Source Type"),
+#pragma warning disable AL0603
+                            "Source Subtype" = field("Source Subtype");
+#pragma warning restore AL0603
+                RunPageView = sorting("Source Type", "Source Subtype", "Source No.", "Source Line No.");
+                ToolTip = 'View ongoing warehouse receipts for the document, in advanced warehouse configurations.';
+            }
         }
+
         area(Promoted)
         {
-            group(Category_Process)
+            group(Category_New)
             {
-                Caption = 'Process';
+                Caption = 'New';
 
-                actionref("&Receipt Book_Promoted"; "&Receipt Book")
-                {
-                }
                 actionref("Create Whse. Receipt_Promoted"; "Create Whse. Receipt")
                 {
                 }
                 actionref("Create &Deficiency List_Promoted"; "Create &Deficiency List")
+                {
+                }
+            }
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(DeficiencyLists_Promoted; "Deficiency &Lists")
+                {
+                }
+                actionref(WhseRcptLines_Promoted; "Whse. &Receipts")
+                {
+                }
+            }
+            group(Category_Report)
+            {
+                Caption = 'Report';
+                actionref("&Receipt Book_Promoted"; "&Receipt Book")
                 {
                 }
             }
@@ -208,7 +285,7 @@ page 5079393 "BET FN Receipt Book Card"
 
     trigger OnAfterGetRecord()
     begin
-        Rec.CalcFields(Name);
+
     end;
 
     var
