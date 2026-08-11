@@ -515,6 +515,9 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         {
             DataClassification = CustomerContent;
             Caption = 'Sorting';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#36014. Pending - This field is not in use';
+            ObsoleteTag = '28.3';
         }
         field(5079395; "BET FN Sorting Way"; Option)
         {
@@ -771,6 +774,9 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             Caption = 'Properties';
             Editable = false;
             FieldClass = FlowField;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#36014. Pending - This field is not in use';
+            ObsoleteTag = '28.3';
         }
         field(5138673; "BET FN Colour Break Down"; Boolean)
         {
@@ -778,6 +784,9 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             Caption = 'Colour Break Down';
             Editable = false;
             FieldClass = FlowField;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#36014. Pending - This field is not in use';
+            ObsoleteTag = '28.3';
         }
         field(5138674; "BET FN Admeasurement Scale"; Boolean)
         {
@@ -785,6 +794,9 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             Caption = 'Admeasurements Scales';
             Editable = false;
             FieldClass = FlowField;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#36014. Pending - This field is not in use';
+            ObsoleteTag = '28.3';
         }
         field(5138675; "BET FN Calculations"; Boolean)
         {
@@ -792,6 +804,9 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             Caption = 'Calculations';
             Editable = false;
             FieldClass = FlowField;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#36014. Pending - This field is not in use';
+            ObsoleteTag = '28.3';
         }
         field(5138676; "BET FN Used Sizes"; Text[250])
         {
@@ -922,6 +937,9 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         }
         key("BET FN Key20"; "BET FN Sorting")
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#36014. Pending - Key field is not in use';
+            ObsoleteTag = '28.3';
         }
         key("BET FN Key21"; "BET FN Ident Nos Type Enum")
         {
