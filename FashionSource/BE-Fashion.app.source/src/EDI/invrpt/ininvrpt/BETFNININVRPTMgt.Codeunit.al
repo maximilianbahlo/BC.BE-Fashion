@@ -897,6 +897,8 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
     var
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
         NoProcessOnFileImportMsg: Label 'No Process on File Import.';
+        IsHandled: Boolean;
+        DeleteINVRPTHeader: Boolean;
     begin
         ININVRPTHeader_PT.TestField("Document created", false);
 
@@ -904,7 +906,11 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         if not CheckININVRPT(ININVRPTHeader_PT) then
             exit(false);
 
-        //Prüfen, ob bei File-Import SLSRPT automatisch verarbeitet werden darf
+        this.OnAfterCheckININVRPT(ININVRPTHeader_PT, FileImport_P, IsHandled, DeleteINVRPTHeader);
+        if IsHandled then
+            exit(DeleteINVRPTHeader);
+
+        //Prüfen, ob bei File-Import INVRPT automatisch verarbeitet werden darf
         if FileImport_P and
            not EDIPartnerMgt_LC.CheckEdiPartnerAdhocImport(Database::"BET FN IN INVRPT Header", ININVRPTHeader_PT."EDI Partner Code")
         then begin
@@ -1916,6 +1922,11 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
 
     [IntegrationEvent(false, false)]
     internal procedure OnAfterCheckININVRPTGLN(var ININVRPTHeader: Record "BET FN IN INVRPT Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    internal procedure OnAfterCheckININVRPT(var ININVRPTHeader: Record "BET FN IN INVRPT Header"; FileImport: Boolean; var IsHandled: Boolean; var DeleteINVRPTHeader: Boolean)
     begin
     end;
 }
