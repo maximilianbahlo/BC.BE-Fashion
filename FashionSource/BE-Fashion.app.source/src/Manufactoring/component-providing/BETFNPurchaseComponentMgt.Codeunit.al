@@ -937,6 +937,7 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
         PurchaseHeader2: Record "Purchase Header";
         BETFNPostingCompProvMgt: Codeunit "BET FN Posting Comp Prov Mgt";
         ErrorLbl: Label 'There are still outstanding quantities.';
+        Result: Boolean;
     begin
         if PurchaseHeader."Document Type" <> PurchaseHeader."Document Type"::Order then
             exit;
@@ -944,8 +945,11 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
         if PurchaseHeader."BET FN Comp. Prov. Finished" then
             exit;
 
+        Result := CheckOutstandingQuantity(PurchaseHeader);
+        OnFinishComponentProvidingOnAfterCheckOutstandingQuantity(PurchaseHeader, FinishedManually, Result);
+
         // check: no outstanding quantity - error at manual finishing
-        if not CheckOutstandingQuantity(PurchaseHeader) then
+        if not Result then
             if FinishedManually then
                 Error(ErrorLbl)
             else
@@ -1206,6 +1210,11 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckItemType(PurchaseLine: Record "Purchase Line"; Item: Record Item; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnFinishComponentProvidingOnAfterCheckOutstandingQuantity(PurchaseHeader: Record "Purchase Header"; FinishedManually: Boolean; var Result: Boolean)
     begin
     end;
 }
