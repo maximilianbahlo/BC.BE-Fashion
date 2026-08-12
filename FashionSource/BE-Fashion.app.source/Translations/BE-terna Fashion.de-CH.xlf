@@ -31457,7 +31457,7 @@
         </trans-unit>
         <trans-unit id="Table 1224640903 - Field 883711285 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the sequential posting entry number.</source>
-          <target state="needs-l10n">Gibt die Postennummer an, die dem Posten zugeordnet ist.</target>
+          <target state="translated">Gibt die Postennummer an, die dem Posten zugeordnet ist.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Comp Prov Post Entry - Field Entry No. - Property ToolTip</note>
         </trans-unit>
@@ -115290,14 +115290,12 @@
         <trans-unit id="Table 1196892077 - Field 1722090531 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Indicates whether the "Allocation Proposal" function has already been executed for this line. To verify whether quantities have actually been allocated, check the "Allocable Quantity", "Not Allocable Quantity" and "Not complete Allocated" fields</source>
           <target state="translated">Gibt 'Zugeteilt' an.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Picking Proposal Presel - Field Allocated - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 1196892077 - Field 1722090531 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Allocation Proposal</source>
           <target state="translated">Zuteilung vorschlagen</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Picking Proposal Presel - Field Allocated - Property Caption</note>
         </trans-unit>
@@ -115730,14 +115728,12 @@
         <trans-unit id="Table 1196892077 - Field 2998108710 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Indicates whether the "Create Warehouse Shipments" function has already been executed for this line. To verify whether warehouse shipment documents were actually created, use the "Warehouse Shipments" action on the document header or check the list of warehouse shipments directly.</source>
           <target state="translated">Gibt 'Warenausgang erstellt' an.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Picking Proposal Presel - Field Whs. Shipment created - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 1196892077 - Field 2998108710 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Function "Create Warehouse Shipments" executed</source>
           <target state="translated">Warenausgänge errichten ausführen</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Picking Proposal Presel - Field Whs. Shipment created - Property Caption</note>
         </trans-unit>
@@ -141820,7 +141816,6 @@
         <trans-unit id="Table 3387045570 - Field 2790486453 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies a free comment.</source>
           <target state="translated">Gibt 'Bemerkung' an.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Receipt Book - Field Comment - Property ToolTip</note>
         </trans-unit>
@@ -141832,8 +141827,7 @@
         </trans-unit>
         <trans-unit id="Table 3387045570 - Field 2394849948 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the costs associated with the receipt.</source>
-          <target state="needs-l10n">Gibt das Profil an, das dem Agent zugeordnet ist.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
+          <target state="translated">Gibt an, welche Kosten mit der Warenannahme verauslagt wurden.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Receipt Book - Field Costs - Property ToolTip</note>
         </trans-unit>
@@ -141845,8 +141839,7 @@
         </trans-unit>
         <trans-unit id="Table 3387045570 - Field 3461834954 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the description of the receipt.</source>
-          <target state="needs-l10n">Gibt die Nr. des gebuchten Wareneingangs an.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
+          <target state="translated">Gibt die Beschreibung (kurze Zusammenfassung) des Wareneingangsbuchs an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Receipt Book - Field Description - Property ToolTip</note>
         </trans-unit>
@@ -141858,8 +141851,7 @@
         </trans-unit>
         <trans-unit id="Table 3387045570 - Field 2649176925 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies when the receipt book has been finished.</source>
-          <target state="needs-l10n">Gibt an, wann die Vorauszahlung geleistet wurde.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
+          <target state="translated">Gibt an, wann die Bearbeitung des Wareneingangbucheintrags abgeschlossen ist.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Receipt Book - Field End Date - Property ToolTip</note>
         </trans-unit>
@@ -141872,7 +141864,6 @@
         <trans-unit id="Table 3387045570 - Field 2905626233 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies whether the received goods are hung or lying.</source>
           <target state="translated">Gibt 'Hänge-/Liegeware' an.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Receipt Book - Field Hang/Lie Goods - Property ToolTip</note>
         </trans-unit>
@@ -141890,8 +141881,7 @@
         </trans-unit>
         <trans-unit id="Table 3387045570 - Field 2161572060 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the receiving Location Code.</source>
-          <target state="needs-l10n">Gibt den Annahmelagerortcode an.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
+          <target state="translated">Gibt an, an welchem Lagerort die Warenannahme erfolgt.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Receipt Book - Field Location Code - Property ToolTip</note>
         </trans-unit>
@@ -141915,8 +141905,7 @@
         </trans-unit>
         <trans-unit id="Table 3387045570 - Field 4200184881 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the No. of the Receipt Book.</source>
-          <target state="needs-adaptation">Gibt die Nr. an.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
+          <target state="translated">Gibt die Nr. des Wareneingangsbuchs an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Receipt Book - Field No. - Property ToolTip</note>
         </trans-unit>
@@ -141928,7 +141917,7 @@
         </trans-unit>
         <trans-unit id="Table 3387045570 - Field 1351594800 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the No. Series of the Receipt Book.</source>
-          <target state="needs-l10n">Gibt die Nummernserie für Wareneingangsbücher an.</target>
+          <target state="translated">Gibt die Nummernserie des Wareneingangsbuchs an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Receipt Book - Field No. Series - Property ToolTip</note>
         </trans-unit>
@@ -141940,8 +141929,7 @@
         </trans-unit>
         <trans-unit id="Table 3387045570 - Field 3071829954 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies a short list of received packages.</source>
-          <target state="needs-l10n">Gibt den kurzen Namen für den Benutzer an.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
+          <target state="translated">Gibt bei kleineren Sendungen eine kurze Liste von angenommenen Paketnr. an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Receipt Book - Field Package Nos. - Property ToolTip</note>
         </trans-unit>
@@ -141953,8 +141941,7 @@
         </trans-unit>
         <trans-unit id="Table 3387045570 - Field 801304080 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the code of the purchaser who is responsible for the receipt.</source>
-          <target state="needs-l10n">Gibt die ID des Benutzers an, der für den Beleg verantwortlich ist.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
+          <target state="translated">Gibt den Code des verantwortlichen Einkäufers an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Receipt Book - Field Purchaser Code - Property ToolTip</note>
         </trans-unit>
@@ -141967,7 +141954,6 @@
         <trans-unit id="Table 3387045570 - Field 2838753098 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the total quantity of received Units Of Measure.</source>
           <target state="translated">Gibt die Menge der Maßeinheit an.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Receipt Book - Field Qty. Units Of Measure - Property ToolTip</note>
         </trans-unit>
@@ -141979,8 +141965,7 @@
         </trans-unit>
         <trans-unit id="Table 3387045570 - Field 358029708 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the date when the delivery has been received.</source>
-          <target state="needs-l10n">Gibt an, wann die Vorauszahlung geleistet wurde.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
+          <target state="translated">Gibt an, wann die Warenannahme erfolgt ist.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Receipt Book - Field Receipt Date - Property ToolTip</note>
         </trans-unit>
@@ -141993,7 +141978,6 @@
         <trans-unit id="Table 3387045570 - Field 2251395786 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the received quantity.</source>
           <target state="translated">Gibt die erhaltene Menge an.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Receipt Book - Field Receipt Qty. - Property ToolTip</note>
         </trans-unit>
@@ -142005,8 +141989,7 @@
         </trans-unit>
         <trans-unit id="Table 3387045570 - Field 4045368290 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Shipping Agent Code which is responsible for the delivery.</source>
-          <target state="needs-l10n">Gibt den Code für den Service an, wie etwa 24 St.-Lieferung, den der Zusteller anbietet.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
+          <target state="translated">Gibt den Code des Zustellers an, der für die Anlieferung verwendet wurde.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Receipt Book - Field Shipping Agent Code - Property ToolTip</note>
         </trans-unit>
@@ -142018,8 +142001,7 @@
         </trans-unit>
         <trans-unit id="Table 3387045570 - Field 1045917230 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the type of the source document.</source>
-          <target state="needs-l10n">Gibt die Art des Herkunftsbelegs an, auf den sich der Etikettendruckauftrag bezieht.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
+          <target state="translated">Gibt die Art des Herkunftsbelegs an, auf den sich das Wareneingangsbuch bezieht.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Receipt Book - Field Source Document - Property ToolTip</note>
         </trans-unit>
@@ -142031,8 +142013,7 @@
         </trans-unit>
         <trans-unit id="Table 3387045570 - Field 4267346559 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Source Document No. of the receipt.</source>
-          <target state="needs-l10n">Gibt die Menge des Quellbelegs an.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
+          <target state="translated">Gibt die Herkunftsbelegnr. dieses Wareneingangsbuchs an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Receipt Book - Field Source Document No. - Property ToolTip</note>
         </trans-unit>
@@ -142044,7 +142025,7 @@
         </trans-unit>
         <trans-unit id="Table 3387045570 - Field 205345179 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the source subtype of the receipt source document.</source>
-          <target state="needs-l10n">Gibt den Wert des Feldes "Herkunfts-Unterart" an.</target>
+          <target state="translated">Gibt die Herkunftsbelegunterart an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Receipt Book - Field Source Subtype - Property ToolTip</note>
         </trans-unit>
@@ -142056,7 +142037,7 @@
         </trans-unit>
         <trans-unit id="Table 3387045570 - Field 1753214751 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the source type of the receipt.</source>
-          <target state="needs-l10n">Gibt den Quellrelationstyp an.</target>
+          <target state="translated">Gibt die Herkunftsbelegart an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Receipt Book - Field Source Type - Property ToolTip</note>
         </trans-unit>
@@ -142068,8 +142049,7 @@
         </trans-unit>
         <trans-unit id="Table 3387045570 - Field 513339096 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the processing status of the receipt.</source>
-          <target state="needs-l10n">Gibt das Datum der Verarbeitung für die Korrektur an.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
+          <target state="translated">Gibt an, in welchem Bearbeitungsstatus sich das Wareneingangsbuch befindet.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Receipt Book - Field Status - Property ToolTip</note>
         </trans-unit>
@@ -142100,7 +142080,6 @@
         <trans-unit id="Table 3387045570 - Field 152355568 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Units Of Measure for the receipt.</source>
           <target state="translated">Gibt die Menge der Maßeinheit an.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Receipt Book - Field Units Of Measure - Property ToolTip</note>
         </trans-unit>
@@ -142124,8 +142103,7 @@
         </trans-unit>
         <trans-unit id="Table 3387045570 - Field 3831654049 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies whether the receipt is associated with a Vendor or a Customer.</source>
-          <target state="needs-l10n">Gibt an, ob ein neuer Debitor erstellt werden muss.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
+          <target state="translated">Gibt an, ob die Warenannahme mit einem Kreditor oder einem Debitor verknüpft ist.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Receipt Book - Field Vendor/Customer - Property ToolTip</note>
         </trans-unit>
@@ -142143,20 +142121,19 @@
         </trans-unit>
         <trans-unit id="Table 3387045570 - Field 2256826100 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Name of the Customer or Vendor associated with this receipt.</source>
-          <target state="needs-l10n">Gibt den Namen des Benutzers an, der dem Agent zugeordnet ist.</target>
+          <target state="translated">Gibt den Namen des Debitoren/Kreditoren an, der mit der Warenannahme verknüpft ist.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Receipt Book - Field Vendor/Customer Name - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 3387045570 - Field 2256826100 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Vendor/Customer Name</source>
-          <target state="needs-l10n">Kundennummer beim Lieferanten</target>
+          <target state="translated">Kreditor-/Debitorname</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Receipt Book - Field Vendor/Customer Name - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3387045570 - Field 3321083628 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the No. of the Vendor/Customer who is associated with this receipt.</source>
-          <target state="needs-l10n">Gibt den Namen des Verkäufers an, der dem Debitor zugewiesen wird.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
+          <target state="translated">Gibt die Nr. des Debitoren/Kreditoren an, der mit der Warenannahme verknüpft ist.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Receipt Book - Field Vendor/Customer No. - Property ToolTip</note>
         </trans-unit>
@@ -246898,8 +246875,7 @@
         </trans-unit>
         <trans-unit id="Page 1189321734 - Control 1230148255 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the time of the receipt.</source>
-          <target state="needs-l10n">Gibt die Empfangszeit des Pakets an.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
+          <target state="translated">Gibt die Empfangszeit der Warenannahme an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Receipt Book Card - Control Time - Property ToolTip</note>
         </trans-unit>
@@ -246911,8 +246887,7 @@
         </trans-unit>
         <trans-unit id="Page 1189321734 - Control 2708250016 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the user who created the receipt.</source>
-          <target state="needs-l10n">Gibt den Benutzer an, der die Aufgabe erstellt hat.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
+          <target state="translated">Gibt den Benutzer an, der die Warenannahme errichtet hat.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Receipt Book Card - Control User ID - Property ToolTip</note>
         </trans-unit>
@@ -246936,8 +246911,7 @@
         </trans-unit>
         <trans-unit id="Page 1189321734 - Action 3610178918 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Shows the List of Deficiency Documents created from the Receipt Book.</source>
-          <target state="needs-adaptation">Mängelliste</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
+          <target state="translated">Zeigt eine Übersicht von Mängellisten an, die aus diesem Wareneingangsbuch errichtet wurden.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Receipt Book Card - Action Deficiency &amp;Lists - Property ToolTip</note>
         </trans-unit>
@@ -247021,8 +246995,7 @@
         </trans-unit>
         <trans-unit id="Page 1189321734 - Action 2285191661 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Prints the receipt books for the day specified in the Receipt Date field.</source>
-          <target state="needs-adaptation">Wareneingangsbuch</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
+          <target state="translated">Druckt die Wareneingangsbücher für den aktuellen Tag basierend auf dem Datum der Warenannahme.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Receipt Book Card - Action &amp;Receipt Book - Property ToolTip</note>
         </trans-unit>
@@ -247040,8 +247013,7 @@
         </trans-unit>
         <trans-unit id="Page 829591136 - Action 3610178918 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Shows the List of Deficiency Documents created from the Receipt Book.</source>
-          <target state="needs-adaptation">Mängelliste</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
+          <target state="translated">Zeigt eine Übersicht von Mängellisten an, die aus diesem Wareneingangsbuch errichtet wurden.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Receipt Book List - Action Deficiency &amp;Lists - Property ToolTip</note>
         </trans-unit>
@@ -247083,8 +247055,7 @@
         </trans-unit>
         <trans-unit id="Page 829591136 - Action 2285191661 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Prints the receipt books for the day specified in the Receipt Date field.</source>
-          <target state="needs-adaptation">Wareneingangsbuch</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
+          <target state="translated">Druckt die Wareneingangsbücher für den aktuellen Tag basierend auf dem Datum der Warenannahme.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Receipt Book List - Action &amp;Receipt Book - Property ToolTip</note>
         </trans-unit>
