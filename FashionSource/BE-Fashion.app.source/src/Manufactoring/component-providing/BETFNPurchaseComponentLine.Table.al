@@ -15,11 +15,14 @@ table 5407831 "BET FN Purchase Component Line"
     Permissions = tabledata "BET FN Colours Assigned" = r,
         tabledata "BET FN Size Runs Assigned" = r,
         tabledata "BET FN Sizes Assigned" = r,
+        tabledata "Item Tracking Code" = r,
         tabledata "Item" = r,
         tabledata "Item Variant" = r,
         tabledata "Production BOM Line" = r,
         tabledata "Purchase Header" = r,
-        tabledata "Purchase Line" = r;
+        tabledata "Purchase Line" = r,
+        tabledata "Reservation Entry" = rimd,
+        tabledata "Tracking Specification" = rimd;
 
     fields
     {
@@ -42,6 +45,7 @@ table 5407831 "BET FN Purchase Component Line"
         field(4; "Line No."; Integer)
         {
             Caption = 'Line No.';
+            ToolTip = 'Specifies the value of the Line No. field.';
         }
         field(10; "Item No."; Code[20])
         {
@@ -566,6 +570,7 @@ table 5407831 "BET FN Purchase Component Line"
     trigger OnDelete()
     begin
         TestProviding();
+        DeleteItemTrackingLines();
     end;
 
     trigger OnInsert()
@@ -632,6 +637,343 @@ table 5407831 "BET FN Purchase Component Line"
         Validate("Unit Cost (LCY)");
 
         OnAfterInitOutstandingQty(Rec);
+    end;
+
+    procedure RegisterItemTrackingFromReservationEntries(var TempReservationEntry: Record "Reservation Entry" temporary; TrackingQuantityBase: Decimal)
+    var
+        SourceTrackingSpecification: Record "Tracking Specification";
+        TempTrackingSpecification: Record "Tracking Specification" temporary;
+        ItemTrackingLines: Page "Item Tracking Lines";
+        EntryNo: Integer;
+    begin
+        if not HasLotItemTracking() then
+            exit;
+
+        DeleteItemTrackingLines();
+
+        if TrackingQuantityBase = 0 then begin
+            ClearLotNoHelper();
+            exit;
+        end;
+
+        if not TempReservationEntry.FindSet() then begin
+            ClearLotNoHelper();
+            exit;
+        end;
+
+        InitSourceTrackingSpecification(SourceTrackingSpecification, TrackingQuantityBase);
+        repeat
+            EntryNo += 1;
+            TempTrackingSpecification := SourceTrackingSpecification;
+            TempTrackingSpecification."Entry No." := EntryNo;
+            TempTrackingSpecification."Lot No." := TempReservationEntry."Lot No.";
+            TempTrackingSpecification."Serial No." := TempReservationEntry."Serial No.";
+            TempTrackingSpecification."Quantity (Base)" := Abs(TempReservationEntry."Quantity (Base)");
+            TempTrackingSpecification."Qty. to Handle (Base)" := Abs(TempReservationEntry."Quantity (Base)");
+            TempTrackingSpecification."Qty. to Invoice (Base)" := Abs(TempReservationEntry."Quantity (Base)");
+            TempTrackingSpecification."Qty. to Handle" := CalcQty(Abs(TempReservationEntry."Quantity (Base)"));
+            TempTrackingSpecification."Qty. to Invoice" := CalcQty(Abs(TempReservationEntry."Quantity (Base)"));
+            TempTrackingSpecification.Insert();
+        until TempReservationEntry.Next() = 0;
+
+        ItemTrackingLines.SetSignFactor(-1);
+        ItemTrackingLines.RegisterItemTrackingLines(SourceTrackingSpecification, WorkDate(), TempTrackingSpecification);
+        SetItemTrackingNonAvailabilityRelevant();
+        ClearLotNoHelper();
+    end;
+
+    procedure AppendItemTrackingFromReservationEntries(var TempReservationEntry: Record "Reservation Entry" temporary; TrackingQuantityBase: Decimal)
+    var
+        ReservationEntry: Record "Reservation Entry";
+        TempCombinedReservationEntry: Record "Reservation Entry" temporary;
+        EntryNo: Integer;
+    begin
+        if not HasLotItemTracking() then
+            exit;
+
+        SetItemTrackingSourceFilter(ReservationEntry);
+        ReservationEntry.SetRange(Positive, false);
+        ReservationEntry.SetFilter("Lot No.", '<>%1', '');
+        if ReservationEntry.FindSet() then
+            repeat
+                EntryNo += 1;
+                TempCombinedReservationEntry := ReservationEntry;
+                TempCombinedReservationEntry."Entry No." := EntryNo;
+                TempCombinedReservationEntry.Insert();
+            until ReservationEntry.Next() = 0;
+
+        if TempReservationEntry.FindSet() then
+            repeat
+                EntryNo += 1;
+                TempCombinedReservationEntry := TempReservationEntry;
+                TempCombinedReservationEntry."Entry No." := EntryNo;
+                TempCombinedReservationEntry.Insert();
+            until TempReservationEntry.Next() = 0;
+
+        RegisterItemTrackingFromReservationEntries(TempCombinedReservationEntry, GetItemTrackingAssignedQtyBase() + TrackingQuantityBase);
+    end;
+
+    procedure OpenItemTrackingLinesReadOnly()
+    var
+        SourceTrackingSpecification: Record "Tracking Specification";
+        ItemTrackingLines: Page "Item Tracking Lines";
+    begin
+        if not HasLotItemTracking() then
+            exit;
+
+        if Rec.IsTemporary() then begin
+            OpenSummaryItemTrackingEntries();
+            exit;
+        end;
+
+        if not HasItemTrackingAssignment() then
+            exit;
+
+        InitSourceTrackingSpecification(SourceTrackingSpecification, GetItemTrackingAssignedQtyBase());
+
+        ItemTrackingLines.SetSignFactor(-1);
+        ItemTrackingLines.SetInbound(true);
+        ItemTrackingLines.SetSourceSpec(SourceTrackingSpecification, WorkDate());
+        ItemTrackingLines.Editable(false);
+        ItemTrackingLines.RunModal();
+    end;
+
+    local procedure OpenSummaryItemTrackingEntries()
+    var
+        TempTrackingSpecification: Record "Tracking Specification" temporary;
+        BETFNPurchCompTrkgSummary: Page "BET FN Purch.Comp. Trkg. Sum";
+        EntryNo: Integer;
+    begin
+        CollectSummaryTrackingSpecification(TempTrackingSpecification, EntryNo);
+
+        if TempTrackingSpecification.IsEmpty() then
+            exit;
+
+        BETFNPurchCompTrkgSummary.SetTrackingSpecification(TempTrackingSpecification, "Item No.", Description, "Quantity Provided", "Additional Prov. Qty.");
+        BETFNPurchCompTrkgSummary.RunModal();
+    end;
+
+    local procedure CollectSummaryTrackingSpecification(var TempTrackingSpecification: Record "Tracking Specification" temporary; var EntryNo: Integer)
+    var
+        PurchaseComponentLine: Record "BET FN Purchase Component Line";
+        ReservationEntry: Record "Reservation Entry";
+    begin
+        SetSummarySourceFilter(PurchaseComponentLine);
+        if not PurchaseComponentLine.FindSet() then
+            exit;
+
+        repeat
+            PurchaseComponentLine.SetItemTrackingSourceFilter(ReservationEntry);
+            ReservationEntry.SetRange(Positive, false);
+            ReservationEntry.SetFilter("Lot No.", '<>%1', '');
+            if ReservationEntry.FindSet() then
+                repeat
+                    UpsertSummaryTrackingSpecification(
+                        TempTrackingSpecification,
+                        ReservationEntry,
+                        PurchaseComponentLine,
+                        PurchaseComponentLine."Qty. per Unit of Measure",
+                        EntryNo);
+                until ReservationEntry.Next() = 0;
+        until PurchaseComponentLine.Next() = 0;
+    end;
+
+    procedure DeleteItemTrackingLines()
+    var
+        ReservationEntry: Record "Reservation Entry";
+    begin
+        SetItemTrackingSourceFilter(ReservationEntry);
+        if ReservationEntry.IsEmpty() then
+            exit;
+
+        ReservationEntry.DeleteAll(true);
+    end;
+
+    procedure SetItemTrackingSourceFilter(var ReservationEntry: Record "Reservation Entry")
+    begin
+        ReservationEntry.SetSourceFilter(Database::"BET FN Purchase Component Line", GetItemTrackingSourceSubtype(), "Document No.", "Line No.", true);
+        ReservationEntry.SetSourceFilter('', "Document Line No.");
+    end;
+
+    local procedure SetSummarySourceFilter(var PurchaseComponentLine: Record "BET FN Purchase Component Line")
+    begin
+        PurchaseComponentLine.SetRange("Document Type", "Document Type");
+        PurchaseComponentLine.SetRange("Document No.", "Document No.");
+        PurchaseComponentLine.SetRange("Item No.", "Item No.");
+        PurchaseComponentLine.SetRange("Variant Code", "Variant Code");
+        PurchaseComponentLine.SetRange("Colour Code", "Colour Code");
+        PurchaseComponentLine.SetRange("Size Run", "Size Run");
+        PurchaseComponentLine.SetRange(Size, Size);
+    end;
+
+    local procedure UpsertSummaryTrackingSpecification(var TempTrackingSpecification: Record "Tracking Specification" temporary; ReservationEntry: Record "Reservation Entry"; PurchaseComponentLine: Record "BET FN Purchase Component Line"; QtyPerUnitOfMeasure: Decimal; var EntryNo: Integer)
+    var
+        QuantityBase: Decimal;
+    begin
+        QuantityBase := Abs(ReservationEntry."Quantity (Base)");
+
+        TempTrackingSpecification.Reset();
+        TempTrackingSpecification.SetRange("Lot No.", ReservationEntry."Lot No.");
+        TempTrackingSpecification.SetRange("Serial No.", ReservationEntry."Serial No.");
+        TempTrackingSpecification.SetRange("Package No.", ReservationEntry."Package No.");
+        TempTrackingSpecification.SetRange("Expiration Date", ReservationEntry."Expiration Date");
+        TempTrackingSpecification.SetRange("Warranty Date", ReservationEntry."Warranty Date");
+        if TempTrackingSpecification.FindFirst() then begin
+            TempTrackingSpecification."Quantity (Base)" += QuantityBase;
+            TempTrackingSpecification."Qty. to Handle (Base)" += QuantityBase;
+            TempTrackingSpecification."Qty. to Invoice (Base)" += QuantityBase;
+            TempTrackingSpecification."Qty. to Handle" := CalcQtyByUOM(TempTrackingSpecification."Qty. to Handle (Base)", QtyPerUnitOfMeasure);
+            TempTrackingSpecification."Qty. to Invoice" := CalcQtyByUOM(TempTrackingSpecification."Qty. to Invoice (Base)", QtyPerUnitOfMeasure);
+            TempTrackingSpecification.Modify();
+            TempTrackingSpecification.Reset();
+            exit;
+        end;
+
+        TempTrackingSpecification.Reset();
+        TempTrackingSpecification.Init();
+        EntryNo += 1;
+        TempTrackingSpecification."Entry No." := EntryNo;
+        TempTrackingSpecification."Item No." := PurchaseComponentLine."Item No.";
+        TempTrackingSpecification.Description := PurchaseComponentLine.Description;
+        TempTrackingSpecification.Positive := false;
+        TempTrackingSpecification."Lot No." := ReservationEntry."Lot No.";
+        TempTrackingSpecification."Serial No." := ReservationEntry."Serial No.";
+        TempTrackingSpecification."Package No." := ReservationEntry."Package No.";
+        TempTrackingSpecification."Expiration Date" := ReservationEntry."Expiration Date";
+        TempTrackingSpecification."Warranty Date" := ReservationEntry."Warranty Date";
+        TempTrackingSpecification."Quantity (Base)" := QuantityBase;
+        TempTrackingSpecification."Qty. to Handle (Base)" := QuantityBase;
+        TempTrackingSpecification."Qty. to Invoice (Base)" := QuantityBase;
+        TempTrackingSpecification."Qty. to Handle" := CalcQtyByUOM(QuantityBase, QtyPerUnitOfMeasure);
+        TempTrackingSpecification."Qty. to Invoice" := CalcQtyByUOM(QuantityBase, QtyPerUnitOfMeasure);
+        TempTrackingSpecification.Insert();
+    end;
+
+    local procedure CalcQtyByUOM(QtyBase: Decimal; QtyPerUnitOfMeasure: Decimal): Decimal
+    begin
+        if QtyPerUnitOfMeasure = 0 then
+            exit(0);
+
+        exit(Round(QtyBase / QtyPerUnitOfMeasure, 0.00001));
+    end;
+
+    procedure HasItemTrackingAssignment(): Boolean
+    var
+        ReservationEntry: Record "Reservation Entry";
+    begin
+        SetItemTrackingSourceFilter(ReservationEntry);
+        ReservationEntry.SetRange(Positive, false);
+        ReservationEntry.SetFilter("Lot No.", '<>%1', '');
+        exit(not ReservationEntry.IsEmpty());
+    end;
+
+    local procedure GetItemTrackingAssignedQtyBase(): Decimal
+    var
+        ReservationEntry: Record "Reservation Entry";
+    begin
+        SetItemTrackingSourceFilter(ReservationEntry);
+        ReservationEntry.SetRange(Positive, false);
+        ReservationEntry.SetFilter("Lot No.", '<>%1', '');
+        if ReservationEntry.IsEmpty() then
+            exit(0);
+
+        ReservationEntry.CalcSums("Quantity (Base)");
+        exit(Abs(ReservationEntry."Quantity (Base)"));
+    end;
+
+    local procedure SetItemTrackingNonAvailabilityRelevant()
+    var
+        ReservationEntry: Record "Reservation Entry";
+    begin
+        SetItemTrackingSourceFilter(ReservationEntry);
+        ReservationEntry.SetRange(Positive, false);
+        if ReservationEntry.FindSet(true) then
+            repeat
+                ReservationEntry."Reservation Status" := ReservationEntry."Reservation Status"::Prospect;
+                ReservationEntry.Modify();
+            until ReservationEntry.Next() = 0;
+    end;
+
+    procedure ClearLotNoHelper()
+    begin
+        if "Lot No." = '' then
+            exit;
+
+        Clear("Lot No.");
+        if not Rec.IsTemporary() then
+            Modify();
+    end;
+
+    local procedure InitSourceTrackingSpecification(var SourceTrackingSpecification: Record "Tracking Specification"; TrackingQuantityBase: Decimal)
+    begin
+        Clear(SourceTrackingSpecification);
+        SourceTrackingSpecification.InitTrackingSpecification(
+            Database::"BET FN Purchase Component Line",
+            GetItemTrackingSourceSubtype(),
+            "Document No.",
+            '',
+            "Document Line No.",
+            "Line No.",
+            "Variant Code",
+            "Vendor Component Location Code",
+            "Qty. per Unit of Measure");
+        SourceTrackingSpecification."Item No." := "Item No.";
+        SourceTrackingSpecification.Description := Description;
+        SourceTrackingSpecification.Positive := false;
+        SourceTrackingSpecification."Quantity (Base)" := TrackingQuantityBase;
+        SourceTrackingSpecification."Qty. to Handle (Base)" := TrackingQuantityBase;
+        SourceTrackingSpecification."Qty. to Invoice (Base)" := TrackingQuantityBase;
+        SourceTrackingSpecification."Qty. to Handle" := CalcQty(TrackingQuantityBase);
+        SourceTrackingSpecification."Qty. to Invoice" := CalcQty(TrackingQuantityBase);
+    end;
+
+    procedure HasLotItemTracking(): Boolean
+    var
+        Item: Record Item;
+        ItemTrackingCode: Record "Item Tracking Code";
+        ItemTrackingSetup: Record "Item Tracking Setup";
+        ItemTrackingManagement: Codeunit "Item Tracking Management";
+    begin
+        if not IsExtendedComponentProvidingLogicEnabled() then
+            exit(false);
+
+        if "Item No." = '' then
+            exit(false);
+
+        if not Item.Get("Item No.") then
+            exit(false);
+
+        if (Item."Item Tracking Code" = '') or (not ItemTrackingCode.Get(Item."Item Tracking Code")) then
+            exit(false);
+
+        ItemTrackingManagement.GetItemTrackingSetup(
+            ItemTrackingCode,
+            Enum::"Item Ledger Entry Type"::"Negative Adjmt.",
+            false,
+            ItemTrackingSetup);
+
+        exit(ItemTrackingSetup."Lot No. Required" or ItemTrackingSetup."Lot No. Info Required");
+    end;
+
+    procedure IsExtendedComponentProvidingLogicEnabled(): Boolean
+    var
+        ProvidingSetup: Record "BET FN Providing Setup";
+    begin
+        if not ProvidingSetup.Get() then
+            exit(false);
+
+        exit(ProvidingSetup."Enable Ext. Comp. Prov. Logic");
+    end;
+
+    local procedure GetItemTrackingSourceSubtype(): Integer
+    begin
+        exit("Document Type".AsInteger());
+    end;
+
+    local procedure CalcQty(Qty: Decimal): Decimal
+    begin
+        TestField("Qty. per Unit of Measure");
+        exit(Round(Qty / "Qty. per Unit of Measure", 0.00001));
     end;
 
     local procedure GetSingleFashionAttributes()

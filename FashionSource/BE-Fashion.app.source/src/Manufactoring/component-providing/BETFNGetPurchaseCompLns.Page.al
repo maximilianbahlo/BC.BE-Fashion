@@ -11,6 +11,7 @@ page 5407832 "BET FN Get Purchase Comp Lns"
     Editable = false;
     PageType = List;
     SourceTable = "BET FN Purchase Component Line";
+    SourceTableTemporary = true;
     Extensible = true;
     Permissions = tabledata "BET FN Purchase Component Line" = rid;
 
@@ -179,20 +180,15 @@ page 5407832 "BET FN Get Purchase Comp Lns"
 
     local procedure IsFirstDocLine(): Boolean
     var
-        PurchaseComponentLine_LT: Record "BET FN Purchase Component Line";
+        TEMPPurchaseComponentLine: Record "BET FN Purchase Component Line" temporary;
     begin
-        TEMPPurchaseCompLine_GTT.Reset();
-        TEMPPurchaseCompLine_GTT.CopyFilters(Rec);
-        TEMPPurchaseCompLine_GTT.SetRange("Document No.", Rec."Document No.");
-        if not TEMPPurchaseCompLine_GTT.FindFirst() then begin
-            PurchaseComponentLine_LT.CopyFilters(Rec);
-            PurchaseComponentLine_LT.SetRange("Document No.", Rec."Document No.");
-            if PurchaseComponentLine_LT.FindFirst() then begin
-                TEMPPurchaseCompLine_GTT := PurchaseComponentLine_LT;
-                if TEMPPurchaseCompLine_GTT.Insert() then;
-            end;
-        end;
-        if (Rec."Document Line No." = TEMPPurchaseCompLine_GTT."Document Line No.") and (Rec."Line No." = TEMPPurchaseCompLine_GTT."Line No.") then
+        TEMPPurchaseComponentLine.Copy(Rec, true);
+        TEMPPurchaseComponentLine.CopyFilters(Rec);
+        TEMPPurchaseComponentLine.SetRange("Document No.", Rec."Document No.");
+        if not TEMPPurchaseComponentLine.FindFirst() then
+            exit(false);
+
+        if (Rec."Document Line No." = TEMPPurchaseComponentLine."Document Line No.") and (Rec."Line No." = TEMPPurchaseComponentLine."Line No.") then
             exit(true);
     end;
 
@@ -216,6 +212,11 @@ page 5407832 "BET FN Get Purchase Comp Lns"
                 TEMPPurchaseCompLine_PTT := TEMPPurchaseCompLine_GTT;
                 TEMPPurchaseCompLine_PTT.Insert();
             until TEMPPurchaseCompLine_GTT.Next() = 0;
+    end;
+
+    procedure SetTempPurchaseComponentLines(var TEMPPurchaseCompLine_PTT: Record "BET FN Purchase Component Line" temporary)
+    begin
+        Rec.Copy(TEMPPurchaseCompLine_PTT, true);
     end;
 }
 

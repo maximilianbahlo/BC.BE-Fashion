@@ -135,6 +135,7 @@ codeunit 5407868 "BET FN C5763WhsePostShipmentEH"
         BETFNWarehouseFrtCstMgt: Codeunit "BET FN Warehouse Frt Cst Mgt";
         BETFNWhsePostShptFuncs: Codeunit "BET FN Whse Post Shpt Funcs";
         BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
+        BETFNPostingCompProvMgt: Codeunit "BET FN Posting Comp Prov Mgt";
     begin
         if not BETFNFeatureKeyMgt.IsCronusWhseShipmentPostingEnabled() then
             exit;
@@ -154,10 +155,20 @@ codeunit 5407868 "BET FN C5763WhsePostShipmentEH"
         // [cronus-object-functions] fashion functionality after warehouse shipment posting.
         BETFNWhsePostShptFuncs.AfterPostWhseShipment_FN(WarehouseShipmentHeader);
 
+        BETFNPostingCompProvMgt.ProcessPostedWarehouseShipmentHeader(WarehouseShipmentHeader);
+
         // Print Posted Warehouse Shipment and Posted Sales Invoice - contains commit
         BETFNWhsePostShptFuncs.PrintDocuments(WarehouseShipmentHeader."Shipping No.");
 
         IsHandled := true; // skip PrintDocuments();
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"BET FN Warehouse Post Shpt", OnAfterPostWhseShipment, '', false, false)]
+    local procedure OnAfterPostWhseShipmentCustom_FN(var WarehouseShipmentHeader: Record "Warehouse Shipment Header")
+    var
+        BETFNPostingCompProvMgt: Codeunit "BET FN Posting Comp Prov Mgt";
+    begin
+        BETFNPostingCompProvMgt.ProcessPostedWarehouseShipmentHeader(WarehouseShipmentHeader);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales Whse. Post Shipment", OnPostSourceDocumentOnBeforeSalesPost, '', false, false)]

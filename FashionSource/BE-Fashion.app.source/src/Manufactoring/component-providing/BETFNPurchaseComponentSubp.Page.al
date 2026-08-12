@@ -80,6 +80,13 @@ page 5407831 "BET FN Purchase Component Subp"
                 {
                     Editable = false;
                 }
+                field("Additional Prov. Qty."; Rec."Additional Prov. Qty.")
+                {
+                    ToolTip = 'Specifies the value of the Additional Providing Quantity field.', Comment = '%';
+                }
+                field("Cons. Add. Prov. Qty."; Rec."Cons. Add. Prov. Qty.")
+                {
+                }
                 field("Canceled Qty. to Provide"; Rec."Canceled Qty. to Provide")
                 {
                     Editable = false;
@@ -184,6 +191,18 @@ page 5407831 "BET FN Purchase Component Subp"
                                 "Purch. Comp. Document Line No." = field("Document Line No."),
                                 "Purch. Comp. Line No." = field("Line No.");
                 }
+                action(ItemTrackingLines)
+                {
+                    Caption = 'Item Tracking Lines';
+                    ToolTip = 'View the generated item tracking lines for this purchase component line.';
+                    Image = ItemTracking;
+                    Visible = ItemTrackingVisible_G;
+
+                    trigger OnAction()
+                    begin
+                        Rec.OpenItemTrackingLinesReadOnly();
+                    end;
+                }
 
             }
             group("&Function")
@@ -222,9 +241,29 @@ page 5407831 "BET FN Purchase Component Subp"
         }
     }
 
+    trigger OnOpenPage()
+    begin
+        SetPageState();
+    end;
+
+    var
+        ItemTrackingVisible_G: Boolean;
+
     trigger OnNewRecord(BelowxRec: Boolean)
     begin
         Rec."Manual Created" := true;
+    end;
+
+    local procedure SetPageState()
+    var
+        ProvidingSetup: Record "BET FN Providing Setup";
+    begin
+        if not ProvidingSetup.Get() then begin
+            ItemTrackingVisible_G := false;
+            exit;
+        end;
+
+        ItemTrackingVisible_G := ProvidingSetup."Enable Ext. Comp. Prov. Logic";
     end;
 }
 

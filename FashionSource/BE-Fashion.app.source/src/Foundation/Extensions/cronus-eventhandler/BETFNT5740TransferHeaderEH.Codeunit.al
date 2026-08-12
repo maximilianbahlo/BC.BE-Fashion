@@ -92,6 +92,24 @@ codeunit 5407844 "BET FN T5740TransferHeaderEH"
         TransferHeaderFunctions_LC.FillFNFieldsOnInitRecord(TransferHeader);
     end;
 
+    [EventSubscriber(ObjectType::Table, Database::"Transfer Header", OnBeforeVerifyNoOutboundWhseHandlingOnLocation, '', false, false)]
+    local procedure OnBeforeVerifyNoOutboundWhseHandlingOnLocation(var IsHandled: Boolean)
+    var
+        TransferHeaderFunctions_LC: Codeunit "BET FN Transfer Header Funcs";
+    begin
+        if TransferHeaderFunctions_LC.AllowDirectTransferWithFN() then
+            IsHandled := true;
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Transfer Header", OnBeforeVerifyNoInboundWhseHandlingOnLocation, '', false, false)]
+    local procedure OnBeforeVerifyNoInboundWhseHandlingOnLocation(var IsHandled: Boolean)
+    var
+        TransferHeaderFunctions_LC: Codeunit "BET FN Transfer Header Funcs";
+    begin
+        if TransferHeaderFunctions_LC.AllowDirectTransferWithFN() then
+            IsHandled := true;
+    end;
+
     [EventSubscriber(ObjectType::Table, Database::"Transfer Header", OnUpdateTransLines, '', false, false)]
     local procedure OnUpdateTransLines_FN(var TransferLine: Record "Transfer Line"; TransferHeader: Record "Transfer Header"; FieldID: Integer)
     var

@@ -337,6 +337,9 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
         //PurchHeader_PT."BET FN Fixed Exchange Rate" := false;
         PurchHeader_PT."BET FN IC Drop Shipping" := false;
 
+        // [Component-Providing]
+        PurchHeader_PT."BET FN Comp. Prov. Finished" := false;
+
     end;
 
     /// <summary>

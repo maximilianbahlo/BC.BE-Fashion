@@ -80,6 +80,7 @@ page 5407838 "BET FN Purchase Comp Lns Lt"
                 field("Quantity Provided"; Rec."Quantity Provided")
                 {
                 }
+
                 field("Canceled Qty. to Provide"; Rec."Canceled Qty. to Provide")
                 {
                 }
@@ -87,6 +88,13 @@ page 5407838 "BET FN Purchase Comp Lns Lt"
                 {
                 }
                 field("Quantity Provided not Consumed"; Rec."Quantity Provided not Consumed")
+                {
+                }
+                field("Additional Prov. Qty."; Rec."Additional Prov. Qty.")
+                {
+                    Visible = true;
+                }
+                field("Cons. Add. Prov. Qty."; Rec."Cons. Add. Prov. Qty.")
                 {
                 }
                 field("Purchase Outstanding Qty."; Rec."Purchase Outstanding Qty.")
@@ -174,6 +182,20 @@ page 5407838 "BET FN Purchase Comp Lns Lt"
                 {
                     Visible = false;
                 }
+                field("Document No."; Rec."Document No.")
+                {
+
+                    Visible = false;
+                }
+                field("Document Line No."; Rec."Document Line No.")
+                {
+                    Visible = false;
+                }
+                field("Line No."; Rec."Line No.")
+                {
+                    Visible = false;
+                }
+
             }
 #pragma warning restore AL0432
         }
@@ -181,6 +203,47 @@ page 5407838 "BET FN Purchase Comp Lns Lt"
 
     actions
     {
+        area(Processing)
+        {
+            group("&Line")
+            {
+                Caption = 'Line';
+                Image = Line;
+
+                action(ItemTrackingLines)
+                {
+                    Caption = 'Item Tracking Lines';
+                    ToolTip = 'View the generated item tracking lines for this purchase component line.';
+                    Image = ItemTracking;
+                    Visible = ItemTrackingVisible_G;
+
+                    trigger OnAction()
+                    begin
+                        Rec.OpenItemTrackingLinesReadOnly();
+                    end;
+                }
+            }
+        }
     }
+
+    trigger OnOpenPage()
+    begin
+        SetPageState();
+    end;
+
+    var
+        ItemTrackingVisible_G: Boolean;
+
+    local procedure SetPageState()
+    var
+        ProvidingSetup: Record "BET FN Providing Setup";
+    begin
+        if not ProvidingSetup.Get() then begin
+            ItemTrackingVisible_G := false;
+            exit;
+        end;
+
+        ItemTrackingVisible_G := ProvidingSetup."Enable Ext. Comp. Prov. Logic";
+    end;
 }
 

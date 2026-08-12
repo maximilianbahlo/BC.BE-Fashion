@@ -868,6 +868,7 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
             TempBETFNPurchaseComponentLine."Consumed Quantity" := BETFNPurchComponentSum.ConsumedQuantity;
             TempBETFNPurchaseComponentLine."Quantity Provided not Consumed" := BETFNPurchComponentSum.QuantityProvidedNotConsumed;
             TempBETFNPurchaseComponentLine."Purchase Outstanding Qty." := BETFNPurchComponentSum.PurchaseOutstandingQty;
+            TempBETFNPurchaseComponentLine."Additional Prov. Qty." := BETFNPurchComponentSum.AdditionalProvQty;
 
             if TempBETFNPurchaseComponentLine."Purchase Quantity" <> 0 then
                 TempBETFNPurchaseComponentLine."Component Quantity" :=

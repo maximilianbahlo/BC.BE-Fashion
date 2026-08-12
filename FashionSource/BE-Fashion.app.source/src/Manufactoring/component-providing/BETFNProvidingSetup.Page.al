@@ -53,6 +53,9 @@ page 5407830 "BET FN Providing Setup"
                 { }
                 field("Journal Batch Name"; Rec."Journal Batch Name")
                 { }
+                field("Enable Ext. Comp. Prov. Logic"; Rec."Enable Ext. Comp. Prov. Logic")
+                {
+                }
             }
         }
     }

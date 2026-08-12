@@ -84,6 +84,16 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
             TransferHeader_PT.Validate("Direct Transfer", true);
     end;
 
+    procedure AllowDirectTransferWithFN(): Boolean
+    var
+        FashionSetup: Record "BET FN Fashion Setup";
+    begin
+        if not FashionSetup.Get() then
+            exit(false);
+
+        exit(FashionSetup."Post direct Transfer with FN");
+    end;
+
     /// <summary>
     /// DisableDirectTransfer.
     /// </summary>

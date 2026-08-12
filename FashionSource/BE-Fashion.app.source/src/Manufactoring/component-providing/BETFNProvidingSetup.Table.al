@@ -103,6 +103,11 @@ table 5407830 "BET FN Providing Setup"
             TableRelation = "Item Journal Batch".Name where("Journal Template Name" = field("Journal Template Name"));
             ToolTip = 'Specifies the Component Providing Journal Batch Name.';
         }
+        field(57; "Enable Ext. Comp. Prov. Logic"; Boolean)
+        {
+            Caption = 'Enable Extended Component Providing Logic';
+            ToolTip = 'Specifies whether the extended branch logic for component selection, posting entry transparency, and completion consumption is active.';
+        }
     }
 
     keys

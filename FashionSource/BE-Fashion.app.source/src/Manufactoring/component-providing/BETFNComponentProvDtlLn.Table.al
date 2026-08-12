@@ -68,6 +68,47 @@ table 5407834 "BET FN Component Prov Dtl Ln"
             TableRelation = Location;
             ToolTip = 'Specifies the Vendor Component Location Code.';
         }
+        field(22; "Lot No."; Code[50])
+        {
+            Caption = 'Lot No.';
+            ToolTip = 'Specifies the lot assigned for the provided quantity.';
+            TableRelation = "Lot No. Information"."Lot No.";
+        }
+        field(23; "Additional Prov. Qty."; Decimal)
+        {
+            Caption = 'Additional Providing Quantity';
+            DecimalPlaces = 0 : 5;
+            BlankZero = true;
+            ToolTip = 'Specifies the additional quantity assigned to this component providing detail line.';
+        }
+        field(24; "Posted Quantity"; Decimal)
+        {
+            Caption = 'Posted Quantity';
+            DecimalPlaces = 0 : 5;
+            BlankZero = true;
+            ToolTip = 'Specifies the quantity from this detail line that has already been posted by transfer shipment.';
+        }
+        field(25; "Direct Provided Qty."; Decimal)
+        {
+            Caption = 'Direct Provided Quantity';
+            DecimalPlaces = 0 : 5;
+            BlankZero = true;
+            ToolTip = 'Specifies the planned direct vendor-provided quantity assigned to this detail line.';
+        }
+        field(26; "Transfer Qty. Planned"; Decimal)
+        {
+            Caption = 'Transfer Quantity Planned';
+            DecimalPlaces = 0 : 5;
+            BlankZero = true;
+            ToolTip = 'Specifies the planned transfer quantity assigned to this detail line.';
+        }
+        field(27; "Transfer Qty. Posted"; Decimal)
+        {
+            Caption = 'Transfer Quantity Posted';
+            DecimalPlaces = 0 : 5;
+            BlankZero = true;
+            ToolTip = 'Specifies the transfer quantity from this detail line that has already been posted.';
+        }
     }
 
     keys

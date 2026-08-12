@@ -44,6 +44,7 @@ query 5079223 "BET FN Purch Component Sum"
             }
             column(ComponentQuantity; "Component Quantity")
             {
+                Method = Sum;
             }
             column(OutstandingQuantity; "Outstanding Quantity")
             {
@@ -66,6 +67,10 @@ query 5079223 "BET FN Purch Component Sum"
                 Method = Sum;
             }
             column(PurchaseOutstandingQty; "Purchase Outstanding Qty.")
+            {
+                Method = Sum;
+            }
+            column(AdditionalProvQty; "Additional Prov. Qty.")
             {
                 Method = Sum;
             }

@@ -41,6 +41,21 @@ page 5407612 "BET FN Comp.Prov.Detail.Lines"
                 field("Quantity Provided"; Rec."Quantity Provided")
                 {
                 }
+                field("Direct Provided Qty."; Rec."Direct Provided Qty.")
+                {
+                }
+                field("Transfer Qty. Planned"; Rec."Transfer Qty. Planned")
+                {
+                }
+                field("Transfer Qty. Posted"; Rec."Transfer Qty. Posted")
+                {
+                }
+                field("Posted Quantity"; Rec."Posted Quantity")
+                {
+                }
+                field("Additional Prov. Qty."; Rec."Additional Prov. Qty.")
+                {
+                }
             }
         }
     }

@@ -176,6 +176,19 @@ page 5407834 "BET FN Component Providing Crd"
                 RunPageLink = "BET FN Source Type" = const(5407832),
                               "BET FN Source No" = field("No.");
             }
+            action(WarehouseShipments)
+            {
+                ApplicationArea = All;
+                Caption = 'Warehouse Shipments';
+                ToolTip = 'Open warehouse shipments that were created from transfer orders for this component providing document.';
+                Image = Shipment;
+
+                trigger OnAction()
+                begin
+                    Clear(ComponentProvidingMgt_GC);
+                    ComponentProvidingMgt_GC.ShowWarehouseShipments(Rec);
+                end;
+            }
             action("S&hipments")
             {
                 ApplicationArea = Location;
@@ -204,6 +217,20 @@ page 5407834 "BET FN Component Providing Crd"
                 Image = ItemInvoice;
                 RunObject = page "Posted Sales Invoices";
                 RunPageLink = "BET FN Component Prov Doc No" = field("No.");
+            }
+            action(PostingEntries)
+            {
+                ApplicationArea = All;
+                Caption = 'Posting Entries';
+                ToolTip = 'Open the posting evidence entries for this component providing document.';
+                Image = Entries;
+
+                trigger OnAction()
+                var
+                    BETFNPostingCompProvMgt: Codeunit "BET FN Posting Comp Prov Mgt";
+                begin
+                    BETFNPostingCompProvMgt.ShowPostingEntriesForComponentProviding(Rec);
+                end;
             }
         }
         area(Promoted)

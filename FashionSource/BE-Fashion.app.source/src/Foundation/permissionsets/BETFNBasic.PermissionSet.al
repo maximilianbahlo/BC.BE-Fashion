@@ -423,6 +423,7 @@ permissionset 5079201 "BET FN Basic"
         tabledata "BET FN Pull Back SKU per Loc." = RIMD,
         tabledata "BET FN Purch. Canc. Entry Ar." = RIDM,
         tabledata "BET FN Purchase Cancel Entry" = RIDM,
+        tabledata "BET FN Comp Prov Post Entry" = RIMD,
         tabledata "BET FN Purchase Component Line" = RIMD,
         tabledata "BET FN Purchase Line Matrix" = RIMD,
         tabledata "BET FN Purchase Order Split Ln" = RIMD,

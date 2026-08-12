@@ -763,6 +763,20 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                         BETFNCompProvCancelMgt.CancelComponentProviding(Rec);
                     end;
                 }
+                action("BET FN Comp. Prov. Posting Entries")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Component Providing Posting Entries';
+                    ToolTip = 'Open the posting evidence entries for this purchase order.';
+                    Image = Entries;
+
+                    trigger OnAction()
+                    var
+                        BETFNPostingCompProvMgt: Codeunit "BET FN Posting Comp Prov Mgt";
+                    begin
+                        BETFNPostingCompProvMgt.ShowPostingEntriesForPurchaseOrder(Rec);
+                    end;
+                }
             }
 
             action("BET FN Create Identification Numbers")

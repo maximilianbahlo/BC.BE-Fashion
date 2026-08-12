@@ -12,9 +12,12 @@ codeunit 5407731 "BET FN Component Providing Mgt"
         tabledata "BET FN Purchase Component Line" = rim,
         tabledata "Item" = r,
         tabledata "Item Variant" = r,
+        tabledata "Lot No. Information" = r,
         tabledata "Purchase Header" = r,
         tabledata "Purchase Line" = r,
-        tabledata "Transfer Line" = r;
+        tabledata "Transfer Line" = r,
+        tabledata "Warehouse Shipment Header" = r,
+        tabledata "Warehouse Shipment Line" = r;
 
     var
         TEMPPurchaseComponentLine_GTT: Record "BET FN Purchase Component Line" temporary;
@@ -72,10 +75,12 @@ codeunit 5407731 "BET FN Component Providing Mgt"
         ComponentProvidingLine_LT: Record "BET FN Component Providing Ln";
         MODPurchaseComponentLine_LT: Record "BET FN Purchase Component Line";
         PurchaseComponentLine_LT: Record "BET FN Purchase Component Line";
+        TEMPPurchaseComponentLineForSelection_LTT: Record "BET FN Purchase Component Line" temporary;
         TEMPPurchaseComponentLine_LTT: Record "BET FN Purchase Component Line" temporary;
-        Item: Record Item;
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         GetPurchaseComponentLines_LP: Page "BET FN Get Purchase Comp Lns";
+        ComponentQtyToProvide_L: Decimal;
+        OutstandingQtyToProvideBase_L: Decimal;
         DetailLineNo_L: Integer;
         LineNo_L: Integer;
         CreateMaterialResourcingTxt: Label 'Create Material Resourcing';
@@ -114,9 +119,10 @@ codeunit 5407731 "BET FN Component Providing Mgt"
             OnAfterFilterPurchComponentLine(PurchaseComponentLine_LT, ComponentProvidingHeader_PT);
 
             PurchaseComponentLine_LT.FilterGroup(0);
+            FillTempPurchaseComponentLinesForSelection(ComponentProvidingHeader_PT, PurchaseComponentLine_LT, TEMPPurchaseComponentLineForSelection_LTT);
 
             Clear(GetPurchaseComponentLines_LP);
-            GetPurchaseComponentLines_LP.SetTableView(PurchaseComponentLine_LT);
+            GetPurchaseComponentLines_LP.SetTempPurchaseComponentLines(TEMPPurchaseComponentLineForSelection_LTT);
             GetPurchaseComponentLines_LP.LookupMode(true);
             if GetPurchaseComponentLines_LP.RunModal() <> Action::LookupOK then
                 exit;
@@ -144,18 +150,15 @@ codeunit 5407731 "BET FN Component Providing Mgt"
                 PurchaseComponentLine_LT.Get(TEMPPurchaseComponentLine_LTT."Document Type", TEMPPurchaseComponentLine_LTT."Document No.", TEMPPurchaseComponentLine_LTT."Document Line No.", TEMPPurchaseComponentLine_LTT."Line No.");
                 PurchaseComponentLine_LT.TestField("Item No.");
                 PurchaseComponentLine_LT.TestField("Variant Code");
+                OutstandingQtyToProvideBase_L := GetOutstandingQtyForNewProviding(ComponentProvidingHeader_PT, PurchaseComponentLine_LT);
 
-                if PurchaseComponentLine_LT."Outstanding Quantity (Base)" <> 0 then begin
+                if OutstandingQtyToProvideBase_L <> 0 then begin
                     ComponentProvidingLine_LT.Reset();
                     ComponentProvidingLine_LT.SetCurrentKey("Item No.", "Variant Code");
                     ComponentProvidingLine_LT.SetRange("Document No.", ComponentProvidingHeader_PT."No.");
                     ComponentProvidingLine_LT.SetRange("Item No.", PurchaseComponentLine_LT."Item No.");
                     ComponentProvidingLine_LT.SetRange("Variant Code", PurchaseComponentLine_LT."Variant Code");
                     ComponentProvidingLine_LT.SetRange("Component Base Unit of Measure", PurchaseComponentLine_LT."Unit of Measure Code");
-
-                    Item.Get(PurchaseComponentLine_LT."Item No.");
-                    if Item."Lot Nos." <> '' then
-                        ComponentProvidingLine_LT.SetRange("Lot No.", PurchaseComponentLine_LT."Lot No.");
 
                     OnAfterSetFiltersOnBeforeInsertLine(ComponentProvidingLine_LT, PurchaseComponentLine_LT);
 
@@ -169,13 +172,12 @@ codeunit 5407731 "BET FN Component Providing Mgt"
                         ComponentProvidingLine_LT.Validate("Variant Code", PurchaseComponentLine_LT."Variant Code");
                         ComponentProvidingLine_LT."Component Location Code" := PurchaseComponentLine_LT."Component Location Code";
                         ComponentProvidingLine_LT."Component Base Unit of Measure" := PurchaseComponentLine_LT."Unit of Measure Code";
-                        ComponentProvidingLine_LT."Lot No." := PurchaseComponentLine_LT."Lot No.";
                         ComponentProvidingLine_LT."Vendor Component Location Code" := PurchaseComponentLine_LT."Vendor Component Location Code";
 
                         OnAfterInsertCompProvLine(ComponentProvidingLine_LT, PurchaseComponentLine_LT);
                     end;
 
-                    ComponentProvidingLine_LT."Quantity Reqiured (Base)" += PurchaseComponentLine_LT."Outstanding Quantity (Base)";
+                    ComponentProvidingLine_LT."Quantity Reqiured (Base)" += OutstandingQtyToProvideBase_L;
                     ComponentProvidingLine_LT.Modify();
 
                     Clear(DetailLineNo_L);
@@ -196,7 +198,9 @@ codeunit 5407731 "BET FN Component Providing Mgt"
                     CompProvidingDetailLine_LT."Purch. Comp. Document Line No." := PurchaseComponentLine_LT."Document Line No.";
                     CompProvidingDetailLine_LT."Purch. Comp. Line No." := PurchaseComponentLine_LT."Line No.";
                     CompProvidingDetailLine_LT."Vendor Component Location Code" := PurchaseComponentLine_LT."Vendor Component Location Code";
-                    CompProvidingDetailLine_LT."Quantity Provided" := PurchaseComponentLine_LT."Outstanding Quantity";    //hier nicht mit Basis rechnen!
+                    ComponentQtyToProvide_L := CalcPurchaseComponentQtyFromBaseQty(PurchaseComponentLine_LT, OutstandingQtyToProvideBase_L);
+                    CompProvidingDetailLine_LT."Quantity Provided" := ComponentQtyToProvide_L;
+                    CompProvidingDetailLine_LT."Additional Prov. Qty." := 0;
 
                     OnBeforeInsertDetailLine(CompProvidingDetailLine_LT, ComponentProvidingLine_LT, PurchaseComponentLine_LT);
 
@@ -224,6 +228,98 @@ codeunit 5407731 "BET FN Component Providing Mgt"
 
         //### Berechnung der Bestände und Vorbelegung der Mengen
         UpdateInventory(ComponentProvidingHeader_PT, false, false);
+    end;
+
+    local procedure FillTempPurchaseComponentLinesForSelection(ComponentProvidingHeader: Record "BET FN Component Providing Hdr"; var PurchaseComponentLine: Record "BET FN Purchase Component Line"; var TEMPPurchaseComponentLine: Record "BET FN Purchase Component Line" temporary)
+    var
+        OutstandingQtyBase: Decimal;
+    begin
+        TEMPPurchaseComponentLine.Reset();
+        TEMPPurchaseComponentLine.DeleteAll();
+
+        if not PurchaseComponentLine.FindSet() then
+            exit;
+
+        repeat
+            OutstandingQtyBase := GetOutstandingQtyForNewProviding(ComponentProvidingHeader, PurchaseComponentLine);
+            if OutstandingQtyBase = 0 then
+                continue;
+
+            TEMPPurchaseComponentLine.Init();
+            TEMPPurchaseComponentLine := PurchaseComponentLine;
+            TEMPPurchaseComponentLine."Outstanding Quantity" := CalcPurchaseComponentQtyFromBaseQty(PurchaseComponentLine, OutstandingQtyBase);
+            TEMPPurchaseComponentLine."Outstanding Quantity (Base)" := OutstandingQtyBase;
+            TEMPPurchaseComponentLine."Outstanding Unit Amount (LCY)" := TEMPPurchaseComponentLine."Unit Cost (LCY)" * TEMPPurchaseComponentLine."Outstanding Quantity";
+            TEMPPurchaseComponentLine.Insert();
+        until PurchaseComponentLine.Next() = 0;
+    end;
+
+    local procedure GetOutstandingQtyForNewProviding(ComponentProvidingHeader: Record "BET FN Component Providing Hdr"; PurchaseComponentLine: Record "BET FN Purchase Component Line"): Decimal
+    var
+        OutstandingQtyBase: Decimal;
+    begin
+        OutstandingQtyBase := PurchaseComponentLine."Outstanding Quantity (Base)";
+        if not IsExtendedComponentProvidingLogicEnabled() then
+            exit(OutstandingQtyBase);
+
+        OutstandingQtyBase -= GetRegisteredTransferOutstandingQtyBase(ComponentProvidingHeader, PurchaseComponentLine);
+        if OutstandingQtyBase < 0 then
+            exit(0);
+
+        exit(OutstandingQtyBase);
+    end;
+
+    local procedure IsExtendedComponentProvidingLogicEnabled(): Boolean
+    var
+        ProvidingSetup: Record "BET FN Providing Setup";
+    begin
+        if not ProvidingSetup.Get() then
+            exit(false);
+
+        exit(ProvidingSetup."Enable Ext. Comp. Prov. Logic");
+    end;
+
+    local procedure GetRegisteredTransferOutstandingQtyBase(ComponentProvidingHeader: Record "BET FN Component Providing Hdr"; PurchaseComponentLine: Record "BET FN Purchase Component Line"): Decimal
+    var
+        CompProvidingDetailLine: Record "BET FN Component Prov Dtl Ln";
+        OtherComponentProvidingHeader: Record "BET FN Component Providing Hdr";
+        OutstandingTransferQtyBase: Decimal;
+    begin
+        CompProvidingDetailLine.SetRange("Purch. Comp. Document Type", PurchaseComponentLine."Document Type");
+        CompProvidingDetailLine.SetRange("Purch. Comp. Document No.", PurchaseComponentLine."Document No.");
+        CompProvidingDetailLine.SetRange("Purch. Comp. Document Line No.", PurchaseComponentLine."Document Line No.");
+        CompProvidingDetailLine.SetRange("Purch. Comp. Line No.", PurchaseComponentLine."Line No.");
+        if not CompProvidingDetailLine.FindSet() then
+            exit(0);
+
+        repeat
+            if CompProvidingDetailLine."Document No." = ComponentProvidingHeader."No." then
+                continue;
+            if not OtherComponentProvidingHeader.Get(CompProvidingDetailLine."Document No.") then
+                continue;
+            if not OtherComponentProvidingHeader."Providing Registered" then
+                continue;
+            if OtherComponentProvidingHeader.Canceled then
+                continue;
+            if CompProvidingDetailLine."Transfer Qty. Planned" <= CompProvidingDetailLine."Transfer Qty. Posted" then
+                continue;
+
+            OutstandingTransferQtyBase += CalcPurchaseComponentBaseQty(PurchaseComponentLine, CompProvidingDetailLine."Transfer Qty. Planned" - CompProvidingDetailLine."Transfer Qty. Posted");
+        until CompProvidingDetailLine.Next() = 0;
+
+        exit(OutstandingTransferQtyBase);
+    end;
+
+    local procedure CalcPurchaseComponentQtyFromBaseQty(PurchaseComponentLine: Record "BET FN Purchase Component Line"; QtyBase: Decimal): Decimal
+    begin
+        PurchaseComponentLine.TestField("Qty. per Unit of Measure");
+        exit(Round(QtyBase / PurchaseComponentLine."Qty. per Unit of Measure", 0.00001));
+    end;
+
+    local procedure CalcPurchaseComponentBaseQty(PurchaseComponentLine: Record "BET FN Purchase Component Line"; Qty: Decimal): Decimal
+    begin
+        PurchaseComponentLine.TestField("Qty. per Unit of Measure");
+        exit(Round(Qty * PurchaseComponentLine."Qty. per Unit of Measure", 0.00001));
     end;
 
     /// <summary>
@@ -262,7 +358,11 @@ codeunit 5407731 "BET FN Component Providing Mgt"
             repeat
                 Item_LT.Get(ComponentProvidingLine_LT."Item No.");
 
+                if UpdateQuantity_L then
+                    ComponentProvidingLine_LT.ResetItemTrackingForRecalculation();
+
                 UpdateInventoryForOneLine(ComponentProvidingHeader_PT, ComponentProvidingLine_LT, UpdateQuantity_L);
+                ComponentProvidingLine_LT.UpdateItemTrackingStatus();
                 ComponentProvidingLine_LT.Modify();
 
                 if ShowDialog_P then
@@ -395,6 +495,7 @@ codeunit 5407731 "BET FN Component Providing Mgt"
                     ComponentProvidingLine_PT.Validate("Quantity to Provide (Base)", 0);
             end;
 
+            ComponentProvidingLine_PT."Additional Prov. Qty." := 0;
             ComponentProvidingLine_PT."Balance to Provide" := ComponentProvidingLine_PT."Quantity to Provide";
             ComponentProvidingLine_PT."Balance to Provide (Base)" := ComponentProvidingLine_PT."Quantity to Provide (Base)";
             ComponentProvidingLine_PT."Balance to Transfer" := ComponentProvidingLine_PT."Quantity to Transfer";
@@ -402,6 +503,7 @@ codeunit 5407731 "BET FN Component Providing Mgt"
         end;
 
         ComponentProvidingLine_PT."Qty. To Provide" := ComponentProvidingLine_PT."Quantity to Provide (Base)";
+        UpdateDetailAdditionalQtyPreview(ComponentProvidingLine_PT);
 
         OnAfterUpdateInventoryForOneLine(ComponentProvidingHeader_PT, ComponentProvidingLine_PT);
     end;
@@ -467,6 +569,9 @@ codeunit 5407731 "BET FN Component Providing Mgt"
         if IsHandled then
             exit(InventoryQty);
 
+        if (LotNo <> '') and BETFNComponentProvidingLn.HasItemTrackingAssignment() then
+            exit(CalculateInventoryForSelectedLots(BETFNComponentProvidingLn, ItemNo, VariantCode, LocationCode));
+
         // Berechnung Bestand Rohwarenlager:
         Clear(BETFNCompProvInventory);
         BETFNCompProvInventory.SetRange(ItemNo, ItemNo);
@@ -486,6 +591,7 @@ codeunit 5407731 "BET FN Component Providing Mgt"
     var
         TransferLine: Record "Transfer Line";
         TransferQty: Decimal;
+        TrackingRatio: Decimal;
         IsHandled: Boolean;
     begin
         IsHandled := false;
@@ -499,12 +605,21 @@ codeunit 5407731 "BET FN Component Providing Mgt"
         TransferLine.SetCurrentKey("Item No.", "Variant Code", "Transfer-from Code", "Derived From Line No.", "Shipment Date");
         TransferLine.SetRange("Item No.", ItemNo);
         TransferLine.SetRange("Variant Code", VariantCode);
-        //TransferLine.SetFilter("Lot No.", LotNo);     // TODO-KBS-2.0
         TransferLine.SetRange("Transfer-from Code", LocationCode);     // von Lagerort
-        if not TransferLine.IsEmpty() then begin
-            TransferLine.CalcSums("Outstanding Qty. (Base)");
-            TransferQty := TransferLine."Outstanding Qty. (Base)";
+        if (LotNo = '') and not BETFNComponentProvidingLn.HasItemTrackingAssignment() then begin
+            if not TransferLine.IsEmpty() then begin
+                TransferLine.CalcSums("Outstanding Qty. (Base)");
+                TransferQty := TransferLine."Outstanding Qty. (Base)";
+            end;
+            exit(TransferQty);
         end;
+
+        if TransferLine.FindSet() then
+            repeat
+                TrackingRatio := GetTransferLineTrackingRatio(BETFNComponentProvidingLn, TransferLine, LotNo);
+                if TrackingRatio <> 0 then
+                    TransferQty += Round(TransferLine."Outstanding Qty. (Base)" * TrackingRatio, 0.00001);
+            until TransferLine.Next() = 0;
         exit(TransferQty);
     end;
 
@@ -518,6 +633,9 @@ codeunit 5407731 "BET FN Component Providing Mgt"
         OnBeforeCalculateProvidedQuantity(BETFNComponentProvidingLn, ItemNo, VariantCode, LotNo, LocationCode, ProvidedQty, IsHandled);
         if IsHandled then
             exit(ProvidedQty);
+
+        if (LotNo = '') and BETFNComponentProvidingLn.HasItemTrackingAssignment() then
+            exit(CalculateProvidedQuantityForSelectedLots(BETFNComponentProvidingLn, ItemNo, VariantCode, LocationCode));
 
         // Berechnung bereitgestellte Menge:
         ProvidedQty := 0;
@@ -536,6 +654,7 @@ codeunit 5407731 "BET FN Component Providing Mgt"
     var
         TransferLine: Record "Transfer Line";
         TransitQty: Decimal;
+        TrackingRatio: Decimal;
         IsHandled: Boolean;
     begin
         IsHandled := false;
@@ -549,13 +668,137 @@ codeunit 5407731 "BET FN Component Providing Mgt"
         TransferLine.SetCurrentKey("Item No.", "Variant Code", "Transfer-to Code", "Derived From Line No.", "Shipment Date");
         TransferLine.SetRange("Item No.", ItemNo);
         TransferLine.SetRange("Variant Code", VariantCode);
-        //TransferLine.SetFilter("Lot No.", LotNo);     // TODO-KBS-2.0
         TransferLine.SetRange("Transfer-to Code", LocationCode);       // an Lagerort
-        if not TransferLine.IsEmpty() then begin
-            TransferLine.CalcSums("Outstanding Qty. (Base)", "Qty. in Transit (Base)");
-            TransitQty := (TransferLine."Outstanding Qty. (Base)" + TransferLine."Qty. in Transit (Base)");
+        if (LotNo = '') and not BETFNComponentProvidingLn.HasItemTrackingAssignment() then begin
+            if not TransferLine.IsEmpty() then begin
+                TransferLine.CalcSums("Outstanding Qty. (Base)", "Qty. in Transit (Base)");
+                TransitQty := (TransferLine."Outstanding Qty. (Base)" + TransferLine."Qty. in Transit (Base)");
+            end;
+            exit(TransitQty);
         end;
+
+        if TransferLine.FindSet() then
+            repeat
+                TrackingRatio := GetTransferLineTrackingRatio(BETFNComponentProvidingLn, TransferLine, LotNo);
+                if TrackingRatio <> 0 then
+                    TransitQty += Round((TransferLine."Outstanding Qty. (Base)" + TransferLine."Qty. in Transit (Base)") * TrackingRatio, 0.00001);
+            until TransferLine.Next() = 0;
         exit(TransitQty);
+    end;
+
+    local procedure CalculateInventoryForSelectedLots(BETFNComponentProvidingLn: Record "BET FN Component Providing Ln"; ItemNo: Code[20]; VariantCode: Code[10]; LocationCode: Code[10]): Decimal
+    var
+        ReservationEntry: Record "Reservation Entry";
+        HasLastLotNo: Boolean;
+        InventoryQty: Decimal;
+        LastLotNo: Code[50];
+    begin
+        LastLotNo := '';
+        BETFNComponentProvidingLn.SetItemTrackingSourceFilter(ReservationEntry);
+        ReservationEntry.SetRange(Positive, false);
+        ReservationEntry.SetFilter("Lot No.", '<>%1', '');
+        ReservationEntry.SetCurrentKey("Lot No.");
+        if ReservationEntry.FindSet() then
+            repeat
+                if (not HasLastLotNo) or (LastLotNo <> ReservationEntry."Lot No.") then begin
+                    InventoryQty += CalculateInventory(BETFNComponentProvidingLn, ItemNo, VariantCode, ReservationEntry."Lot No.", LocationCode);
+                    LastLotNo := ReservationEntry."Lot No.";
+                    HasLastLotNo := true;
+                end;
+            until ReservationEntry.Next() = 0;
+
+        if (InventoryQty = 0) and (BETFNComponentProvidingLn."Lot No." <> '') then
+            exit(CalculateInventory(BETFNComponentProvidingLn, ItemNo, VariantCode, BETFNComponentProvidingLn."Lot No.", LocationCode));
+
+        exit(InventoryQty);
+    end;
+
+    local procedure CalculateProvidedQuantityForSelectedLots(BETFNComponentProvidingLn: Record "BET FN Component Providing Ln"; ItemNo: Code[20]; VariantCode: Code[10]; LocationCode: Code[10]): Decimal
+    var
+        ReservationEntry: Record "Reservation Entry";
+        HasLastLotNo: Boolean;
+        ProvidedQty: Decimal;
+        LastLotNo: Code[50];
+    begin
+        LastLotNo := '';
+        BETFNComponentProvidingLn.SetItemTrackingSourceFilter(ReservationEntry);
+        ReservationEntry.SetRange(Positive, false);
+        ReservationEntry.SetFilter("Lot No.", '<>%1', '');
+        ReservationEntry.SetCurrentKey("Lot No.");
+        if ReservationEntry.FindSet() then
+            repeat
+                if (not HasLastLotNo) or (LastLotNo <> ReservationEntry."Lot No.") then begin
+                    ProvidedQty += CalculateProvidedQuantity2(BETFNComponentProvidingLn, ItemNo, VariantCode, ReservationEntry."Lot No.", LocationCode);
+                    LastLotNo := ReservationEntry."Lot No.";
+                    HasLastLotNo := true;
+                end;
+            until ReservationEntry.Next() = 0;
+
+        if (ProvidedQty = 0) and (BETFNComponentProvidingLn."Lot No." <> '') then
+            exit(CalculateProvidedQuantity2(BETFNComponentProvidingLn, ItemNo, VariantCode, BETFNComponentProvidingLn."Lot No.", LocationCode));
+
+        exit(ProvidedQty);
+    end;
+
+    local procedure GetTransferLineTrackingRatio(BETFNComponentProvidingLn: Record "BET FN Component Providing Ln"; TransferLine: Record "Transfer Line"; LotNo: Code[50]): Decimal
+    var
+        MatchedQtyBase: Decimal;
+        TotalQtyBase: Decimal;
+    begin
+        TotalQtyBase := GetTransferLineTrackedQtyBase(TransferLine, '', false, BETFNComponentProvidingLn);
+        if TotalQtyBase = 0 then
+            exit(0);
+
+        MatchedQtyBase := GetTransferLineTrackedQtyBase(TransferLine, LotNo, true, BETFNComponentProvidingLn);
+        if MatchedQtyBase = 0 then
+            exit(0);
+
+        exit(MatchedQtyBase / TotalQtyBase);
+    end;
+
+    local procedure GetTransferLineTrackedQtyBase(TransferLine: Record "Transfer Line"; LotNo: Code[50]; MatchComponentSelection: Boolean; BETFNComponentProvidingLn: Record "BET FN Component Providing Ln"): Decimal
+    var
+        ReservationEntry: Record "Reservation Entry";
+    begin
+        ReservationEntry.SetPointer(TransferLine.RowID1(Enum::"Transfer Direction"::Outbound));
+        ReservationEntry.SetPointerFilter();
+        ReservationEntry.SetRange(Positive, false);
+        ReservationEntry.SetFilter("Lot No.", '<>%1', '');
+        if ReservationEntry.FindSet() then
+            repeat
+                if (LotNo <> '') and (ReservationEntry."Lot No." <> LotNo) then
+                    continue;
+
+                if MatchComponentSelection and (LotNo = '') and not BETFNComponentProvidingLn.HasTrackedLot(ReservationEntry."Lot No.") then
+                    continue;
+
+                exit(GetTransferLineTrackedQtyBaseFromSet(TransferLine, LotNo, MatchComponentSelection, BETFNComponentProvidingLn));
+            until ReservationEntry.Next() = 0;
+
+        exit(0);
+    end;
+
+    local procedure GetTransferLineTrackedQtyBaseFromSet(TransferLine: Record "Transfer Line"; LotNo: Code[50]; MatchComponentSelection: Boolean; BETFNComponentProvidingLn: Record "BET FN Component Providing Ln"): Decimal
+    var
+        ReservationEntry: Record "Reservation Entry";
+        TrackedQtyBase: Decimal;
+    begin
+        ReservationEntry.SetPointer(TransferLine.RowID1(Enum::"Transfer Direction"::Outbound));
+        ReservationEntry.SetPointerFilter();
+        ReservationEntry.SetRange(Positive, false);
+        ReservationEntry.SetFilter("Lot No.", '<>%1', '');
+        if ReservationEntry.FindSet() then
+            repeat
+                if (LotNo <> '') and (ReservationEntry."Lot No." <> LotNo) then
+                    continue;
+
+                if MatchComponentSelection and (LotNo = '') and not BETFNComponentProvidingLn.HasTrackedLot(ReservationEntry."Lot No.") then
+                    continue;
+
+                TrackedQtyBase += Abs(ReservationEntry."Quantity (Base)");
+            until ReservationEntry.Next() = 0;
+
+        exit(TrackedQtyBase);
     end;
 
     local procedure CalcValuesWeeklyPlan(var BETFNComponentProvidingLn: Record "BET FN Component Providing Ln")
@@ -648,6 +891,38 @@ codeunit 5407731 "BET FN Component Providing Mgt"
         PurchaseHeader_LT.MarkedOnly(true);
 
         Page.Run(PageManagement.GetDefaultLookupPageIDByVar(PurchaseHeader_LT), PurchaseHeader_LT);
+    end;
+
+    procedure ShowWarehouseShipments(ComponentProvidingHeader_PT: Record "BET FN Component Providing Hdr")
+    var
+        TransferHeader: Record "Transfer Header";
+        WarehouseShipmentHeader: Record "Warehouse Shipment Header";
+        WarehouseShipmentLine: Record "Warehouse Shipment Line";
+        NoWarehouseShipmentsMsg: Label 'No warehouse shipments exist for component providing document %1.', Comment = '%1 = Component Providing No.';
+    begin
+        TransferHeader.SetRange("BET FN Source Type", Database::"BET FN Component Providing Hdr");
+        TransferHeader.SetRange("BET FN Source No", ComponentProvidingHeader_PT."No.");
+        if TransferHeader.FindSet() then
+            repeat
+                WarehouseShipmentLine.Reset();
+                WarehouseShipmentLine.SetRange("Source Type", Database::"Transfer Line");
+                WarehouseShipmentLine.SetRange("Source Subtype", 0);
+                WarehouseShipmentLine.SetRange("Source No.", TransferHeader."No.");
+                if WarehouseShipmentLine.FindSet() then
+                    repeat
+                        if WarehouseShipmentHeader.Get(WarehouseShipmentLine."No.") then
+                            WarehouseShipmentHeader.Mark(true);
+                    until WarehouseShipmentLine.Next() = 0;
+            until TransferHeader.Next() = 0;
+
+        //WarehouseShipmentHeader.Reset();
+        WarehouseShipmentHeader.MarkedOnly(true);
+        if WarehouseShipmentHeader.IsEmpty() then begin
+            Message(NoWarehouseShipmentsMsg, ComponentProvidingHeader_PT."No.");
+            exit;
+        end;
+
+        Page.Run(Page::"Warehouse Shipment List", WarehouseShipmentHeader);
     end;
 
     /// <summary>
@@ -750,6 +1025,75 @@ codeunit 5407731 "BET FN Component Providing Mgt"
 
         // Vorratsmenge immer oben drauf:
         BETFNComponentProvidingLn.Validate("Quantity to Transfer (Base)", BETFNComponentProvidingLn."Quantity to Transfer (Base)" + BETFNComponentProvidingLn."Storage Quantity");
+        UpdateDetailAdditionalQtyPreview(BETFNComponentProvidingLn);
+    end;
+
+    internal procedure UpdateDetailAdditionalQtyPreview(BETFNComponentProvidingLn: Record "BET FN Component Providing Ln")
+    var
+        BETFNComponentProvDtlLn: Record "BET FN Component Prov Dtl Ln";
+        ReservationEntry: Record "Reservation Entry";
+        AdditionalQtyRemaining: Decimal;
+        LineAdditionalQty: Decimal;
+    begin
+        BETFNComponentProvDtlLn.SetRange("Document No.", BETFNComponentProvidingLn."Document No.");
+        BETFNComponentProvDtlLn.SetRange("Document Line No.", BETFNComponentProvidingLn."Line No.");
+        if BETFNComponentProvDtlLn.IsEmpty() then
+            exit;
+
+        BETFNComponentProvDtlLn.ModifyAll("Additional Prov. Qty.", 0);
+        if BETFNComponentProvidingLn."Additional Prov. Qty." = 0 then
+            exit;
+
+        if not BETFNComponentProvidingLn.HasItemTrackingAssignment() then begin
+            if BETFNComponentProvDtlLn.FindFirst() then begin
+                BETFNComponentProvDtlLn."Additional Prov. Qty." := BETFNComponentProvidingLn."Additional Prov. Qty.";
+                BETFNComponentProvDtlLn.Modify();
+            end;
+            exit;
+        end;
+
+        AdditionalQtyRemaining := BETFNComponentProvidingLn."Additional Prov. Qty.";
+        BETFNComponentProvidingLn.SetItemTrackingSourceFilter(ReservationEntry);
+        ReservationEntry.SetRange(Positive, false);
+        ReservationEntry.SetFilter("Lot No.", '<>%1', '');
+
+        if not BETFNComponentProvDtlLn.FindSet(true) then
+            exit;
+
+        repeat
+            if AdditionalQtyRemaining = 0 then
+                break;
+
+            LineAdditionalQty := ConsumeAdditionalQtyFromReservationEntries(ReservationEntry, AdditionalQtyRemaining);
+            if LineAdditionalQty <> 0 then begin
+                BETFNComponentProvDtlLn."Additional Prov. Qty." := LineAdditionalQty;
+                BETFNComponentProvDtlLn.Modify();
+            end;
+        until BETFNComponentProvDtlLn.Next() = 0;
+    end;
+
+    local procedure ConsumeAdditionalQtyFromReservationEntries(var ReservationEntry: Record "Reservation Entry"; var AdditionalQtyRemaining: Decimal): Decimal
+    var
+        RemainingLotQty: Decimal;
+        LineAdditionalQty: Decimal;
+    begin
+        if not ReservationEntry.FindSet() then
+            exit(0);
+
+        repeat
+            if AdditionalQtyRemaining = 0 then
+                break;
+
+            RemainingLotQty := Abs(ReservationEntry."Quantity (Base)");
+            if RemainingLotQty <= 0 then
+                continue;
+
+            RemainingLotQty := MinDecimal(RemainingLotQty, AdditionalQtyRemaining);
+            LineAdditionalQty += RemainingLotQty;
+            AdditionalQtyRemaining -= RemainingLotQty;
+        until ReservationEntry.Next() = 0;
+
+        exit(LineAdditionalQty);
     end;
 
     internal procedure AddNewSingleItem(BETFNComponentProvidingLn: Record "BET FN Component Providing Ln"; ReplaceItem: Boolean)
@@ -862,11 +1206,13 @@ codeunit 5407731 "BET FN Component Providing Mgt"
                     NewBETFNComponentProvDtlLn."Purch. Comp. Document Line No." := PurchaseLine."Line No.";
                     NewBETFNComponentProvDtlLn."Purch. Comp. Line No." := BETFNPurchaseComponentLine."Line No.";
                     NewBETFNComponentProvDtlLn."Quantity Provided" := BETFNComponentProvDtlLn."Quantity Provided";
+                    NewBETFNComponentProvDtlLn."Additional Prov. Qty." := BETFNComponentProvDtlLn."Additional Prov. Qty.";
                     NewBETFNComponentProvDtlLn.Insert();
                 until BETFNComponentProvDtlLn.Next() = 0;
 
                 // Mengen in Detailzeilen auf 0 setzen:
                 BETFNComponentProvDtlLn.ModifyAll("Quantity Provided", 0);
+                BETFNComponentProvDtlLn.ModifyAll("Additional Prov. Qty.", 0);
 
                 // noch als storniert kennzeichnen:
                 BETFNComponentProvidingLn."Canceled" := true;
@@ -924,6 +1270,7 @@ codeunit 5407731 "BET FN Component Providing Mgt"
             BETFNComponentProvDtlLn."Purch. Comp. Document Line No." := PurchaseLine."Line No.";
             BETFNComponentProvDtlLn."Purch. Comp. Line No." := BETFNPurchaseComponentLine."Line No.";
             BETFNComponentProvDtlLn."Quantity Provided" := TempBETFNCompProvItemSel."New Quantity";
+            BETFNComponentProvDtlLn."Additional Prov. Qty." := 0;
             BETFNComponentProvDtlLn.Insert();
         end;
         if ToRelease then
@@ -932,31 +1279,16 @@ codeunit 5407731 "BET FN Component Providing Mgt"
 
     internal procedure ShowProvidedQuantityDetails(BETFNComponentProvidingLn: Record "BET FN Component Providing Ln")
     var
-        BETFNPurchaseComponentLine: Record "BET FN Purchase Component Line";
-        TempBETFNPurchaseComponentLine: Record "BET FN Purchase Component Line" temporary;
-        PageManagement: Codeunit "Page Management";
+        BETFNPostingCompProvMgt: Codeunit "BET FN Posting Comp Prov Mgt";
     begin
-        BETFNPurchaseComponentLine.Reset();
-        BETFNPurchaseComponentLine.SetRange("Item No.", BETFNComponentProvidingLn."Item No.");
-        BETFNPurchaseComponentLine.SetRange("Variant Code", BETFNComponentProvidingLn."Variant Code");
-        BETFNPurchaseComponentLine.SetRange("Lot No.", BETFNComponentProvidingLn."Lot No.");
-        if BETFNPurchaseComponentLine.FindSet(false) then
-            repeat
-                if (BETFNPurchaseComponentLine."Qty. Prov. not Consumed (Base)" > 0) or (BETFNPurchaseComponentLine."Additional Prov. Qty." > 0) then begin
-                    TempBETFNPurchaseComponentLine.Init();
-                    TempBETFNPurchaseComponentLine.TransferFields(BETFNPurchaseComponentLine);
-                    TempBETFNPurchaseComponentLine.Insert();
-                end;
-            until BETFNPurchaseComponentLine.Next() = 0;
-        TempBETFNPurchaseComponentLine.Reset();
-        if not TempBETFNPurchaseComponentLine.IsEmpty() then
-            Page.Run(PageManagement.GetDefaultLookupPageIDByVar(TempBETFNPurchaseComponentLine), TempBETFNPurchaseComponentLine);
+        BETFNPostingCompProvMgt.ShowPostingEntriesForComponentProvidingLine(BETFNComponentProvidingLn);
     end;
 
     internal procedure ProcessAdditionalQty(BETFNComponentProvidingLn: Record "BET FN Component Providing Ln")
     var
         BETFNComponentProvDtlLn: Record "BET FN Component Prov Dtl Ln";
         BETFNPurchaseComponentLine: Record "BET FN Purchase Component Line";
+        AdditionalQty: Decimal;
     begin
         // zusätzliche Bereitstellungsmengen in die Bestellkomponentenzeilen übernehmen
         if BETFNComponentProvidingLn."Additional Prov. Qty." = 0 then
@@ -971,10 +1303,101 @@ codeunit 5407731 "BET FN Component Providing Mgt"
                                       BETFNComponentProvDtlLn."Purch. Comp. Document No.",
                                       BETFNComponentProvDtlLn."Purch. Comp. Document Line No.",
                                       BETFNComponentProvDtlLn."Purch. Comp. Line No.");
-            BETFNPurchaseComponentLine."Additional Prov. Qty." += BETFNComponentProvidingLn."Additional Prov. Qty.";
+
+            AdditionalQty := BETFNComponentProvDtlLn."Additional Prov. Qty.";
+            if AdditionalQty = 0 then begin
+                AdditionalQty := BETFNComponentProvidingLn."Additional Prov. Qty.";
+                BETFNComponentProvDtlLn."Additional Prov. Qty." := AdditionalQty;
+                BETFNComponentProvDtlLn.Modify();
+            end;
+
+            BETFNPurchaseComponentLine."Additional Prov. Qty." := AdditionalQty;
             BETFNPurchaseComponentLine.Modify();
         end;
     end;
+
+    internal procedure ProcessAdditionalQtyByTracking(BETFNComponentProvidingLn: Record "BET FN Component Providing Ln"; var TempItemTrackingSplit: Record "Reservation Entry" temporary)
+    var
+        BETFNComponentProvDtlLn: Record "BET FN Component Prov Dtl Ln";
+        BETFNPurchaseComponentLine: Record "BET FN Purchase Component Line";
+        TempAdditionalQtySplit: Record "Reservation Entry" temporary;
+        AdditionalQtyRemaining: Decimal;
+        LineAdditionalQty: Decimal;
+    begin
+        if BETFNComponentProvidingLn."Additional Prov. Qty." = 0 then
+            exit;
+
+        AdditionalQtyRemaining := BETFNComponentProvidingLn."Additional Prov. Qty.";
+
+        BETFNComponentProvDtlLn.Reset();
+        BETFNComponentProvDtlLn.SetRange("Document No.", BETFNComponentProvidingLn."Document No.");
+        BETFNComponentProvDtlLn.SetRange("Document Line No.", BETFNComponentProvidingLn."Line No.");
+        if BETFNComponentProvDtlLn.FindSet() then
+            repeat
+                BETFNPurchaseComponentLine.Get(BETFNComponentProvDtlLn."Purch. Comp. Document Type",
+                                              BETFNComponentProvDtlLn."Purch. Comp. Document No.",
+                                              BETFNComponentProvDtlLn."Purch. Comp. Document Line No.",
+                                              BETFNComponentProvDtlLn."Purch. Comp. Line No.");
+                LineAdditionalQty := ConsumeAdditionalQtyFromTrackingSplit(TempItemTrackingSplit, TempAdditionalQtySplit, AdditionalQtyRemaining);
+                if LineAdditionalQty <> 0 then begin
+                    BETFNPurchaseComponentLine."Additional Prov. Qty." := LineAdditionalQty;
+                    BETFNPurchaseComponentLine.AppendItemTrackingFromReservationEntries(TempAdditionalQtySplit, LineAdditionalQty);
+                    BETFNPurchaseComponentLine.Modify();
+                    BETFNComponentProvDtlLn."Additional Prov. Qty." := LineAdditionalQty;
+                    BETFNComponentProvDtlLn.Modify();
+                end;
+            until (BETFNComponentProvDtlLn.Next() = 0) or (AdditionalQtyRemaining = 0);
+    end;
+
+    local procedure ConsumeAdditionalQtyFromTrackingSplit(var TempItemTrackingSplit: Record "Reservation Entry" temporary; var TempAdditionalQtySplit: Record "Reservation Entry" temporary; var AdditionalQtyRemaining: Decimal): Decimal
+    var
+        EntryNo: Integer;
+        RemainingLotQty: Decimal;
+        LineAdditionalQty: Decimal;
+    begin
+        TempAdditionalQtySplit.Reset();
+        TempAdditionalQtySplit.DeleteAll();
+
+        if TempItemTrackingSplit.FindSet(true) then
+            repeat
+                RemainingLotQty := Abs(TempItemTrackingSplit."Quantity (Base)");
+
+                if (RemainingLotQty > 0) and (AdditionalQtyRemaining > 0) then begin
+                    EntryNo += 1;
+                    TempAdditionalQtySplit := TempItemTrackingSplit;
+                    TempAdditionalQtySplit."Entry No." := EntryNo;
+                    TempAdditionalQtySplit."Quantity (Base)" := CopySignDecimal(MinDecimal(RemainingLotQty, AdditionalQtyRemaining), TempItemTrackingSplit."Quantity (Base)");
+                    TempAdditionalQtySplit."Qty. to Handle (Base)" := TempAdditionalQtySplit."Quantity (Base)";
+                    TempAdditionalQtySplit."Qty. to Invoice (Base)" := TempAdditionalQtySplit."Quantity (Base)";
+                    TempAdditionalQtySplit.Insert();
+
+                    LineAdditionalQty += Abs(TempAdditionalQtySplit."Quantity (Base)");
+                    AdditionalQtyRemaining -= Abs(TempAdditionalQtySplit."Quantity (Base)");
+                end;
+
+                TempItemTrackingSplit."Quantity (Base)" := CopySignDecimal(RemainingLotQty, TempItemTrackingSplit."Quantity (Base)");
+                TempItemTrackingSplit.Modify();
+            until TempItemTrackingSplit.Next() = 0;
+
+        exit(LineAdditionalQty);
+    end;
+
+    local procedure MinDecimal(LeftValue: Decimal; RightValue: Decimal): Decimal
+    begin
+        if LeftValue < RightValue then
+            exit(LeftValue);
+
+        exit(RightValue);
+    end;
+
+    local procedure CopySignDecimal(Value: Decimal; SignValue: Decimal): Decimal
+    begin
+        if SignValue < 0 then
+            exit(-Abs(Value));
+
+        exit(Abs(Value));
+    end;
+
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterFilterPurchComponentLine(var BETFNPurchaseComponentLine: Record "BET FN Purchase Component Line"; BETFNComponentProvidingHdr: Record "BET FN Component Providing Hdr")

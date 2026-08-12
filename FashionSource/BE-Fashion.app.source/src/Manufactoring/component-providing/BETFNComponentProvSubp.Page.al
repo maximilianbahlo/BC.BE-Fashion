@@ -85,7 +85,21 @@ page 5407835 "BET FN Component Prov Subp"
                 }
                 field("Lot No."; Rec."Lot No.")
                 {
+                    Editable = LotTrackingEditable;
+                    Visible = false;
+                    trigger OnValidate()
+                    begin
+                        UpdatePageState();
+                        CheckAttention();
+                        CurrPage.Update(false);
+                    end;
+                }
+                field("Item Tracking Status"; Rec."Item Tracking Status")
+                {
+                    Caption = 'Item Tracking Status';
                     Editable = false;
+                    StyleExpr = Rec."Item Tracking Status Style";
+                    ToolTip = 'Shows whether lot tracking is required and complete for the current line.';
                 }
                 field("Component Location Code"; Rec."Component Location Code")
                 {
@@ -147,6 +161,11 @@ page 5407835 "BET FN Component Prov Subp"
                 {
                     Editable = LineEditable;
                     MinValue = 0;
+
+                    trigger OnValidate()
+                    begin
+                        RefreshLineState();
+                    end;
                 }
                 field("Additional Prov. Qty."; Rec."Additional Prov. Qty.")
                 {
@@ -156,6 +175,11 @@ page 5407835 "BET FN Component Prov Subp"
                 {
                     Editable = LineEditable;
                     MinValue = 0;
+
+                    trigger OnValidate()
+                    begin
+                        RefreshLineState();
+                    end;
                 }
 
                 field("Quantity to Transfer"; Rec."Quantity to Transfer")
@@ -166,7 +190,7 @@ page 5407835 "BET FN Component Prov Subp"
 
                     trigger OnValidate()
                     begin
-                        CheckAttention();
+                        RefreshLineState();
                     end;
                 }
                 field("Quantity Provided"; Rec."Quantity Provided")
@@ -193,6 +217,38 @@ page 5407835 "BET FN Component Prov Subp"
     {
         area(Processing)
         {
+            action("Transfer Item Tracking Lines")
+            {
+                ApplicationArea = All;
+                Caption = 'Transfer Item Tracking Lines';
+                Enabled = TransferLotTrackingEditable;
+                Visible = ExtendedComponentProvidingLogicEnabled;
+                ToolTip = 'Maintain the standard item tracking lines for the transfer quantity from the component location.';
+                Image = ItemTrackingLines;
+
+                trigger OnAction()
+                begin
+                    Rec.OpenTransferItemTrackingLines();
+                    CurrPage.Update(false);
+                end;
+            }
+
+            action("Vendor Item Tracking Lines")
+            {
+                ApplicationArea = All;
+                Caption = 'Vendor Item Tracking Lines';
+                Enabled = VendorLotTrackingEditable;
+                Visible = ExtendedComponentProvidingLogicEnabled;
+                ToolTip = 'Maintain the standard item tracking lines for the quantity already available at the vendor location.';
+                Image = ItemTrackingLines;
+
+                trigger OnAction()
+                begin
+                    Rec.OpenVendorItemTrackingLines();
+                    CurrPage.Update(false);
+                end;
+            }
+
             action("Show Details")
             {
                 ApplicationArea = All;
@@ -237,28 +293,61 @@ page 5407835 "BET FN Component Prov Subp"
 
     trigger OnAfterGetCurrRecord()
     begin
+        UpdatePageState();
         CheckAttention();
     end;
 
     trigger OnAfterGetRecord()
-    var
-        BETFNComponentProvidingHdr: Record "BET FN Component Providing Hdr";
     begin
+        UpdatePageState();
         CheckAttention();
-
-        BETFNComponentProvidingHdr.Get(Rec."Document No.");
-        LineEditable := not BETFNComponentProvidingHdr."Providing Registered" and not BETFNComponentProvidingHdr."Weekly Planning";
     end;
 
     var
         AttentionProviding_G: Boolean;
         AttentionTransfer_G: Boolean;
+        ExtendedComponentProvidingLogicEnabled: Boolean;
         LineEditable: Boolean;
+        LotTrackingEditable: Boolean;
+        TransferLotTrackingEditable: Boolean;
+        VendorLotTrackingEditable: Boolean;
 
     local procedure CheckAttention()
     begin
         AttentionTransfer_G := Rec."Quantity to Transfer" mod 1 <> 0;
         AttentionProviding_G := Rec."Quantity to Provide" mod 1 <> 0;
+    end;
+
+    local procedure RefreshLineState()
+    begin
+        UpdatePageState();
+        CheckAttention();
+        CurrPage.Update(false);
+    end;
+
+    local procedure UpdatePageState()
+    var
+        BETFNComponentProvidingHdr: Record "BET FN Component Providing Hdr";
+        ProvidingSetup: Record "BET FN Providing Setup";
+    begin
+        LineEditable := false;
+        LotTrackingEditable := false;
+        TransferLotTrackingEditable := false;
+        VendorLotTrackingEditable := false;
+        ExtendedComponentProvidingLogicEnabled := false;
+
+        if Rec."Document No." = '' then
+            exit;
+
+        if ProvidingSetup.Get() then
+            ExtendedComponentProvidingLogicEnabled := ProvidingSetup."Enable Ext. Comp. Prov. Logic";
+
+        BETFNComponentProvidingHdr.Get(Rec."Document No.");
+        LineEditable := not BETFNComponentProvidingHdr."Providing Registered" and not BETFNComponentProvidingHdr."Weekly Planning";
+        LotTrackingEditable := LineEditable and Rec.HasLotItemTracking();
+        TransferLotTrackingEditable := ExtendedComponentProvidingLogicEnabled and LotTrackingEditable and (Rec."Quantity to Transfer (Base)" <> 0);
+        VendorLotTrackingEditable := ExtendedComponentProvidingLogicEnabled and LotTrackingEditable and ((Rec."Quantity to Provide (Base)" <> 0) or (Rec."Additional Prov. Qty." <> 0));
+        Rec.UpdateItemTrackingStatus();
     end;
 }
 
