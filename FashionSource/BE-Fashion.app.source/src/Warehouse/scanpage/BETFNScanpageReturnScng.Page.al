@@ -1388,7 +1388,12 @@ page 5407510 "BET FN Scanpage Return Scng"
                     end;
 
                     //Versandaukfleber (UPS etc.)
-                    PackageHeader.PrintShippingAgentLabel(PackageHeader, true);
+                    IsHandled := false;
+#pragma warning disable AL0432
+                    OnEvaluateInputBeforePrintShippingAgentLabel(PackageHeader, IsHandled);
+#pragma warning restore AL0432
+                    if not IsHandled then
+                        PackageHeader.PrintShippingAgentLabel(PackageHeader, true);
 
                     Hint := StrSubstNo(WeigthSavedToPackageTxt, Weight_L, PackageHeader."No.");
                     ClearValues(4);
@@ -1617,6 +1622,12 @@ page 5407510 "BET FN Scanpage Return Scng"
 
     [IntegrationEvent(false, false)]
     local procedure OnEvaluateInputPrintPackageContentListLabelAndDocument(var BETFNPackageHeader: Record "BET FN Package Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [Obsolete('#39187 Pending removal - Shipping Label Logic moved to Connector App (will be removed in 30.4)', '28.4')]
+    [IntegrationEvent(false, false)]
+    local procedure OnEvaluateInputBeforePrintShippingAgentLabel(var BETFNPackageHeader: Record "BET FN Package Header"; var IsHandled: Boolean)
     begin
     end;
 }

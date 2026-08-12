@@ -1,5 +1,8 @@
 ﻿codeunit 5079304 "BET FN Pack Hdr Ar S Type" implements "BET SAL Source Type Handler"
 {
+    ObsoleteState = Pending;
+    ObsoleteReason = '#39187 Pending removal - Shipping Label Logic moved to Connector App (will be removed in 30.4)';
+    ObsoleteTag = '28.4';
     Access = Public;
     Permissions = tabledata "BET FN Package Header Archive" = m,
         tabledata "Location" = r,

@@ -571,7 +571,9 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
 
                     //Versandaukfleber (UPS etc.)
                     IsHandled := false;
+#pragma warning disable AL0432
                     OnBeforePrintShippingAgentLabel(NewPackageHeaderG_GT, IsHandled);
+#pragma warning restore AL0432
                     if not IsHandled then
                         PackageHeader_LT.PrintShippingAgentLabel(NewPackageHeaderG_GT, true);
 
@@ -1268,6 +1270,7 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
     begin
     end;
 
+    [Obsolete('#39187 Pending removal - Shipping Label Logic moved to Connector App (will be removed in 30.4)', '28.4')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforePrintShippingAgentLabel(var BETFNPackageHeader: Record "BET FN Package Header"; var IsHandled: Boolean)
     begin

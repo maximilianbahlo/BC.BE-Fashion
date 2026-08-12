@@ -288,6 +288,9 @@ page 5232550 "BET FN Package"
                     Caption = 'Create Shipping Label';
                     ToolTip = 'Create Shipping Label';
                     Image = PrintCover;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#39187 Pending removal - Shipping Label Logic moved to Connector App (will be removed in 30.4)';
+                    ObsoleteTag = '28.4';
 
                     trigger OnAction()
                     begin
@@ -335,9 +338,11 @@ page 5232550 "BET FN Package"
                 actionref("Delete manual package_Promoted"; "Delete manual package")
                 {
                 }
+#pragma warning disable AL0432
                 actionref("Create Shipping Label_Promoted"; "Create Shipping Label")
                 {
                 }
+#pragma warning restore AL0432
                 actionref(Packagecontenlist_Promoted; Packagecontenlist)
                 {
                 }

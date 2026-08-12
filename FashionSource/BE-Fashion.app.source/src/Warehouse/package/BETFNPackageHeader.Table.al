@@ -682,11 +682,18 @@ table 5079415 "BET FN Package Header"
         IsHandled: Boolean;
         RecordVariant: Variant;
     begin
-        OnBeforePrintShippingAgentLabel(PackageHeader, CheckPackageHeader, IsHandled);
+        if PackageHeader."No." = '' then
+            exit;
+
+        IsHandled := false;
+        OnBeforePrintPackageShippingLabel(PackageHeader, CheckPackageHeader, IsHandled);
         if IsHandled then
             exit;
 
-        if PackageHeader."No." = '' then
+#pragma warning disable AL0432
+        OnBeforePrintShippingAgentLabel(PackageHeader, CheckPackageHeader, IsHandled);
+#pragma warning restore AL0432
+        if IsHandled then
             exit;
 
         Clear(BETSALShipAgServSetup);
@@ -701,10 +708,13 @@ table 5079415 "BET FN Package Header"
             RecordVariant := PackageHeader;
             BETSALShipLabelPrintMgt.PrintShippingLabelFromSourceTable(RecordVariant, true);
         end;
+
         BETFNPackageHeader.Get(PackageHeader."No.");
         BETFNPackageHeader.Validate("Label Printed", true);
         BETFNPackageHeader.Modify();
+#pragma warning disable AL0432
         OnAfterPrintShippingAgentLabel(PackageHeader, CheckPackageHeader, RecordVariant, BETSALShipAgServSetup);
+#pragma warning restore AL0432
     end;
 
     procedure PackageWeightCheck(PackageHeader_PT: Record "BET FN Package Header")
@@ -808,10 +818,17 @@ table 5079415 "BET FN Package Header"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforePrintPackageShippingLabel(var PackageHeader: Record "BET FN Package Header"; CheckPackageHeader: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [Obsolete('#39187 Pending removal - Shipping Label Logic moved to Connector App (will be removed in 30.4)', '28.4')]
+    [IntegrationEvent(false, false)]
     local procedure OnBeforePrintShippingAgentLabel(PackageHeader: Record "BET FN Package Header"; CheckPackageHeader: Boolean; var IsHandled: Boolean)
     begin
     end;
 
+    [Obsolete('#39187 Pending removal - Shipping Label Logic moved to Connector App (will be removed in 30.4)', '28.4')]
     [IntegrationEvent(false, false)]
     local procedure OnAfterPrintShippingAgentLabel(var PackageHeader: Record "BET FN Package Header"; CheckPackageHeader: Boolean; var RecordVariant: Variant; BETSALShipAgServSetup: Record "BET SAL Ship. Ag. Serv. Setup")
     begin

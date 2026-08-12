@@ -3,6 +3,9 @@
 /// </summary>
 codeunit 5079269 "BET FN DPD Ship. Lbl. EH"
 {
+    ObsoleteState = Pending;
+    ObsoleteReason = '#39187 Pending removal - Shipping Label Logic moved to Connector App (will be removed in 30.4)';
+    ObsoleteTag = '28.4';
     Access = Public;
     Permissions = tabledata "BET FN Package Line" = r,
         tabledata "BET FN Package Line Archive" = r,

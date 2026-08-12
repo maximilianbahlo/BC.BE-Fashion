@@ -339,6 +339,9 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
                     Caption = 'Create Shipping Label';
                     ToolTip = 'Create Shipping Label';
                     Image = BarCode;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#39187 Pending removal - Shipping Label Logic moved to Connector App (will be removed in 30.4)';
+                    ObsoleteTag = '28.4';
 
                     trigger OnAction()
                     var
@@ -401,9 +404,11 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
         }
         addfirst(Category_Process)
         {
+#pragma warning disable AL0432
             actionref("BET FN Create Shipping Label_Promoted"; "BET FN Create Shipping Label")
             {
             }
+#pragma warning restore AL0432
             actionref("BET FN Register Return Order_Promoted"; "BET FN Register Return Order")
             {
             }

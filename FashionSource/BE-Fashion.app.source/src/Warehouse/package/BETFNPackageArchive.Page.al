@@ -268,6 +268,9 @@ page 5232567 "BET FN Package Archive"
                     Caption = 'Print Shipping Label again';
                     ToolTip = 'Print Shipping Label again';
                     Image = BarCode;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#39187 Pending removal - Shipping Label Logic moved to Connector App (will be removed in 30.4)';
+                    ObsoleteTag = '28.4';
 
                     trigger OnAction()
                     var
@@ -312,9 +315,11 @@ page 5232567 "BET FN Package Archive"
             {
                 Caption = 'Process';
 
+#pragma warning disable AL0432
                 actionref("Print Shipping Label again_Promoted"; "Print Shipping Label again")
                 {
                 }
+#pragma warning restore AL0432
                 actionref("Send Package received mail_Promoted"; "Send Package received mail")
                 {
                 }

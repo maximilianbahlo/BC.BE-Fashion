@@ -1,5 +1,8 @@
 ﻿codeunit 5079307 "BET FN Save Label Impl" implements "BET SAL Save Label"
 {
+    ObsoleteState = Pending;
+    ObsoleteReason = '#39187 Pending removal - Shipping Label Logic moved to Connector App (will be removed in 30.4)';
+    ObsoleteTag = '28.4';
     Access = Public;
     Permissions = tabledata "BET SAL Request Log" = r,
         tabledata "BET SAL Shipping Label Setup" = r;
