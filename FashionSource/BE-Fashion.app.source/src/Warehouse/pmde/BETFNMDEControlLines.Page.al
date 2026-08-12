@@ -4,6 +4,7 @@
 /// </summary>
 page 5407715 "BET FN MDE Control Lines"
 {
+    AccessByPermission = tabledata "BET FN MDE Control Line" = R;
     Caption = 'MDE Control Lines';
     DeleteAllowed = false;
     InsertAllowed = false;

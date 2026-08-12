@@ -4,7 +4,7 @@
 /// </summary>
 page 5079370 "BET FN Order Types"
 {
-
+    AccessByPermission = tabledata "BET FN Order Type" = R;
     ApplicationArea = All;
     Caption = 'Order Types';
     PageType = List;

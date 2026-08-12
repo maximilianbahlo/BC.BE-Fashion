@@ -2,6 +2,7 @@ namespace BeTerna.Fashion.Integration.HistoricalData;
 
 page 5594134 "Historical Entries"
 {
+    AccessByPermission = tabledata "Historical Entry" = R;
     AdditionalSearchTerms = 'historical costing,historical inventory cost,historical inventory valuation';
     ApplicationArea = All;
     Caption = 'Historical Entries';

@@ -3,7 +3,7 @@ page 5407638 "BET FN Shpg Stations Rel Rpts"
     Caption = 'Shpg Stations Rel Rpts';
     PageType = List;
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     SourceTable = "BET FN Shpg Stations Rel Rpt";
     Extensible = true;
 

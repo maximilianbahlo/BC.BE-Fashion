@@ -4,6 +4,7 @@
 /// </summary>
 page 5407768 "BET FN EDI Export Handler List"
 {
+    AccessByPermission = tabledata "BET FN EDI Setup" = R;
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'EDI Export Handler List';

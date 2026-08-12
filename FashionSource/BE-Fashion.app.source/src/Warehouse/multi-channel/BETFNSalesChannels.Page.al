@@ -4,6 +4,7 @@
 /// </summary>
 page 5232573 "BET FN Sales Channels"
 {
+    AccessByPermission = tabledata "BET FN Sales Channel" = R;
     ApplicationArea = All;
     Caption = 'Sales Channels';
     PageType = List;

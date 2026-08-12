@@ -4,7 +4,7 @@
 /// </summary>
 page 5079474 "BET FN IN INVRPT List"
 {
-
+    AccessByPermission = tabledata "BET FN EDI Setup" = R;
     ApplicationArea = All;
     Caption = 'IN INVRPTs';
     CardPageId = "BET FN IN INVRPT";

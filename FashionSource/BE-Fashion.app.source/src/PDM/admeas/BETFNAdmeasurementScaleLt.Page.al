@@ -1,0 +1,95 @@
+/// <summary>
+/// [admeas]
+/// Modules: 
+/// </summary>
+page 5138700 "BET FN Admeasurement Scale Lt"
+{
+    AccessByPermission = tabledata "BET FN PDM Setup" = R;
+    ApplicationArea = All;
+    UsageCategory = Lists;
+    Caption = 'Admeasurement Scale List';
+    CardPageId = "BET FN Admeasurement Scale";
+    Editable = false;
+    PageType = List;
+    SourceTable = "BET FN Admeasurement Scale";
+    Extensible = true;
+
+    layout
+    {
+        area(Content)
+        {
+            repeater(Control1117300000)
+            {
+                ShowCaption = false;
+                field("No."; Rec."No.")
+                {
+                }
+                field("Item No."; Rec."Item No.")
+                {
+                }
+                field("Size Run"; Rec."Size Run")
+                {
+                }
+                field(Description; Rec.Description)
+                {
+                }
+                field("Version No."; Rec."Version No.")
+                {
+                }
+                field("Active Version"; Rec."Active Version")
+                {
+                }
+            }
+        }
+        area(FactBoxes)
+        {
+            part(Control5079200; "BET FN Fashion Doc Prevw Part")
+            {
+                SubPageLink = "Source Table" = const(5138689),
+                              "Source SystemId" = field(SystemId),
+                              "Default Picture" = const(true);
+            }
+            systempart(Control1900383207; Links)
+            {
+                Visible = false;
+            }
+            systempart(Control1905767507; Notes)
+            {
+            }
+        }
+    }
+
+    actions
+    {
+        area(Processing)
+        {
+            action(BETFNExtDocs)
+            {
+                Caption = 'External Documents';
+                ToolTip = 'Open the list of attached external documents.';
+                Image = ExternalDocument;
+
+                trigger OnAction()
+                var
+                    BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
+                    RecordRef: RecordRef;
+                begin
+                    RecordRef.GetTable(Rec);
+                    BETFNFashionDocumentMgt.EditDocuments(RecordRef);
+                end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(BETFNExtDocs_Promoted; BETFNExtDocs)
+                {
+                }
+            }
+        }
+    }
+}
+

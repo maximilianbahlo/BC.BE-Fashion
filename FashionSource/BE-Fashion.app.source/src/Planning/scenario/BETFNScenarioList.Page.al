@@ -1,5 +1,6 @@
 page 5407640 "BET FN Scenario List"
 {
+    AccessByPermission = tabledata "BET FN Planning Setup" = R;
     ApplicationArea = All;
     Caption = 'Scenario List';
     PageType = List;

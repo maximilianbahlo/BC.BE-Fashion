@@ -4,7 +4,7 @@
 /// </summary>
 page 5232627 "BET FN Price Mgt Dates"
 {
-
+    AccessByPermission = tabledata "BET FN Price Mgt Header" = R;
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'Price Management Dates';

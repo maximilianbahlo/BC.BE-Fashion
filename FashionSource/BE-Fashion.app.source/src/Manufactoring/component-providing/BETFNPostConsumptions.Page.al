@@ -3,6 +3,7 @@
 /// </summary>
 page 5407610 "BET FN Post Consumptions"
 {
+    AccessByPermission = tabledata "BET FN Component Providing Hdr" = R;
     ApplicationArea = All;
     Caption = 'Post Component Consumptions';
     PageType = List;

@@ -4,7 +4,7 @@
 /// </summary>
 page 5232552 "BET FN Package List"
 {
-
+    AccessByPermission = tabledata "BET FN Package Header" = R;
     ApplicationArea = All;
     Caption = 'Packages';
     CardPageId = "BET FN Package";

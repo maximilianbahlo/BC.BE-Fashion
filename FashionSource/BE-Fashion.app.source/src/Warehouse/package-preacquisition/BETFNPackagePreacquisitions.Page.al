@@ -1,5 +1,6 @@
 ﻿page 5581063 "BET FN Package Preacquisitions"
 {
+    AccessByPermission = tabledata "BET FN Package Preacqu. Header" = R;
     ApplicationArea = All;
     Caption = 'Package Preacquisitions';
     PageType = List;

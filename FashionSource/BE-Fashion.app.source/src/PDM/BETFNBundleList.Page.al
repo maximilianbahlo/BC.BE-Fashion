@@ -4,8 +4,7 @@
 /// </summary>
 page 5079318 "BET FN Bundle List"
 {
-
-
+    AccessByPermission = tabledata Item = R;
     ApplicationArea = All;
     Caption = 'Bundles';
     CardPageId = "BET FN Bundle Card";

@@ -5,7 +5,7 @@
 page 5407515 "BET FN Scanpage Pkg Stats Dtl"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'Scanpage Pack. Statistic Det.';
     Editable = false;
     PageType = Worksheet;

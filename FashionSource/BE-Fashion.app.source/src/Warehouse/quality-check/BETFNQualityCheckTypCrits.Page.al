@@ -5,7 +5,7 @@
 page 5232675 "BET FN Quality Check Typ Crits"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     AutoSplitKey = true;
     Caption = 'Quality Check Type Criterias';
     PageType = List;

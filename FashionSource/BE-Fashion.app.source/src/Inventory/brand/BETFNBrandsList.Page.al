@@ -4,7 +4,7 @@
 /// </summary>
 page 5079226 "BET FN Brands List"
 {
-
+    AccessByPermission = tabledata "BET FN Brand" = R;
     ApplicationArea = All;
     Caption = 'Brands';
     DataCaptionFields = "Code";

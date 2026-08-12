@@ -4,7 +4,7 @@
 /// </summary>
 page 5232711 "BET FN Order Proposal Lines"
 {
-
+    AccessByPermission = tabledata "BET FN Order Proposal Header" = R;
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'Order Proposal Lines';

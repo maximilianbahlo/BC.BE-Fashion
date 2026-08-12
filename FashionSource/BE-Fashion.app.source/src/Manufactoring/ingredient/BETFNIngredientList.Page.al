@@ -4,6 +4,7 @@
 /// </summary>
 page 5232585 "BET FN Ingredient List"
 {
+    AccessByPermission = tabledata Item = R;
     ApplicationArea = All;
     Caption = 'Ingredient List';
     CardPageId = "BET FN Ingredient Card";

@@ -4,7 +4,7 @@
 /// </summary>
 page 5079483 "BET FN IN ORDRSP Archive List"
 {
-
+    AccessByPermission = tabledata "BET FN EDI Setup" = R;
     ApplicationArea = All;
     Caption = 'IN ORDRSP Archives';
     CardPageId = "BET FN IN ORDRSP Archive";

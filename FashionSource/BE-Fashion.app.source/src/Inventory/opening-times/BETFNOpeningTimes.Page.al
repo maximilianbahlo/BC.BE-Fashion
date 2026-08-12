@@ -4,6 +4,7 @@
 /// </summary>
 page 5079265 "BET FN Opening Times"
 {
+    AccessByPermission = tabledata "BET FN Opening Times" = R;
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'Opening Times';

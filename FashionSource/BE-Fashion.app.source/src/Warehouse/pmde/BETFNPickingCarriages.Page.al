@@ -4,6 +4,7 @@
 /// </summary>
 page 5407696 "BET FN Picking Carriages"
 {
+    AccessByPermission = tabledata "BET FN Picking Carriage Header" = R;
     Caption = 'Pickung Carriages';
     CardPageId = "BET FN Picking Carriage";
     InsertAllowed = false;

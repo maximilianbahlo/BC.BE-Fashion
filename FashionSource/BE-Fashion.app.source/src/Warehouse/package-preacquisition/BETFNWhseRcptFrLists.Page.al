@@ -1,5 +1,6 @@
 ﻿page 5581079 "BET FN Whse. Rcpt. Fr. Lists"
 {
+    AccessByPermission = tabledata "BET FN Package Preacqu. Header" = R;
     ApplicationArea = All;
     Caption = 'Warehouse Receipt Freight Lists';
     PageType = List;

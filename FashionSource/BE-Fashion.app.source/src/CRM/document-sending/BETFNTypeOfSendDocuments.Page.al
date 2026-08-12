@@ -4,6 +4,7 @@
 /// </summary>
 page 5232690 "BET FN Type Of Send Documents"
 {
+    AccessByPermission = tabledata "BET FN Type Of Send Document" = R;
     ApplicationArea = All;
     Caption = 'Types of Document Sending';
     PageType = List;

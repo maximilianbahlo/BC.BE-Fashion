@@ -4,6 +4,7 @@
 /// </summary>
 page 5407681 "BET FN Scan Check List"
 {
+    AccessByPermission = tabledata "BET FN Scan Check Header" = R;
     Caption = 'Scan Documents';
     // CardPageID = "BET FN Scan Check"; // TODO is not used, need refactoring 
     Editable = false;

@@ -4,8 +4,7 @@
 /// </summary>
 page 5079290 "BET FN Replenishment List"
 {
-    // Fashion NOS
-
+    AccessByPermission = tabledata "BET FN Replenishment Header" = R;
     ApplicationArea = All;
     Caption = 'Replenishments';
     CardPageId = "BET FN Replenishment";

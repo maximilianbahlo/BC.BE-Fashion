@@ -4,6 +4,7 @@
 /// </summary>
 page 5232629 "BET FN Posted Advice Lines"
 {
+    AccessByPermission = tabledata "BET FN Advice Header" = R;
     ApplicationArea = All;
     UsageCategory = History;
     Caption = 'Posted Advice Lines';
@@ -62,7 +63,6 @@ page 5232629 "BET FN Posted Advice Lines"
                 }
                 field("Size Run"; Rec."Size Run")
                 {
-                    Visible = false;
                 }
                 field(Size; Rec.Size)
                 {

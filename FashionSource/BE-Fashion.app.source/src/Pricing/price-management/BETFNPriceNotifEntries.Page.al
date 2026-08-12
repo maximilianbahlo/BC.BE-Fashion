@@ -4,7 +4,7 @@
 /// </summary>
 page 5407561 "BET FN Price Notif. Entries"
 {
-
+    AccessByPermission = tabledata "BET FN Price Notif. Entry" = R;
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'Price Notification Entries';

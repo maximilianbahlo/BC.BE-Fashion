@@ -4,6 +4,7 @@
 /// </summary>
 page 5407615 "BET FN OLAP Setup List"
 {
+    AccessByPermission = tabledata "BET FN OLAP Setup" = R;
     ApplicationArea = All;
     UsageCategory = Administration;
     Caption = 'OLAP Setup List';

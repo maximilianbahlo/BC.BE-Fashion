@@ -4,6 +4,7 @@
 /// </summary>
 page 5232593 "BET FN Item Requests"
 {
+    AccessByPermission = tabledata "BET FN Item Request Header" = R;
     Caption = 'Item Requests';
     Editable = false;
     PageType = List;

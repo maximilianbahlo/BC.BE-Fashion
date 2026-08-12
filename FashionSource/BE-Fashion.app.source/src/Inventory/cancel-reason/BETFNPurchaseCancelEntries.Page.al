@@ -1,5 +1,6 @@
 page 5407642 "BET FN Purchase Cancel Entries"
 {
+    AccessByPermission = tabledata "BET FN Purchase Cancel Entry" = R;
     ApplicationArea = All;
     Caption = 'Purchase Cancel Entries';
     PageType = List;

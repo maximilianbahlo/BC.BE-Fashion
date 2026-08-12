@@ -4,6 +4,7 @@
 /// </summary>
 page 5138636 "BET FN Purchase Stats Entrs"
 {
+    AccessByPermission = tabledata "BET FN Planning Setup" = R;
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'Purchase Statistic Entries';

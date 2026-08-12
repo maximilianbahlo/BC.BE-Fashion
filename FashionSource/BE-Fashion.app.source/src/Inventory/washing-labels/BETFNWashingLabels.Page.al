@@ -5,8 +5,7 @@
 /// </summary>
 page 5079344 "BET FN Washing Labels"
 {
-    // USC 28.07.11 neue Pflegesymbole-Page
-
+    AccessByPermission = tabledata "BET FN Washing Labels" = R;
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'Washing Labels';

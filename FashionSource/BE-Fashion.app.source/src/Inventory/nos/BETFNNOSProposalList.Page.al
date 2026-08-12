@@ -4,6 +4,7 @@
 /// </summary>
 page 5079376 "BET FN NOS Proposal List"
 {
+    AccessByPermission = tabledata "BET FN NOS Proposal Header" = R;
     ApplicationArea = All;
     Caption = 'NOS Proposals';
     CardPageId = "BET FN NOS Proposal";

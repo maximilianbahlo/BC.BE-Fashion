@@ -4,8 +4,7 @@
 /// </summary>
 page 5232589 "BET FN Stock Value Entries"
 {
-    // BEADV TK 21.06.13 Feld Reduction Qty.
-
+    AccessByPermission = tabledata "BET FN Stock Value Entry" = R;
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'Stock Value Entries';

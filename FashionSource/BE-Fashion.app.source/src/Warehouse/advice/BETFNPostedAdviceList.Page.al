@@ -4,7 +4,7 @@
 /// </summary>
 page 5232562 "BET FN Posted Advice List"
 {
-
+    AccessByPermission = tabledata "BET FN Advice Header" = R;
     ApplicationArea = All;
     Caption = 'Posted Advices';
     CardPageId = "BET FN Posted Advice";

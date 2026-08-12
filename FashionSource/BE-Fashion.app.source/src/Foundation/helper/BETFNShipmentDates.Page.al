@@ -4,6 +4,7 @@
 /// </summary>
 page 5232536 "BET FN Shipment Dates"
 {
+    AccessByPermission = tabledata "BET FN Shipment Date" = R;
     ApplicationArea = All;
     Caption = 'Shipment Dates';
     PageType = List;

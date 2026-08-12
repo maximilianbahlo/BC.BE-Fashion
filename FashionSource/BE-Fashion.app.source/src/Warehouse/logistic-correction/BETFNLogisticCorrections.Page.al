@@ -4,6 +4,7 @@
 /// </summary>
 page 5407657 "BET FN Logistic Corrections"
 {
+    AccessByPermission = tabledata "BET FN Logistic Correction Hdr" = R;
     ApplicationArea = All;
     Caption = 'Logistic Corrections';
     CardPageId = "BET FN Logistic Correction";

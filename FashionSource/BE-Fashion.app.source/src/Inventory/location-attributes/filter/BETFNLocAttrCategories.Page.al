@@ -1,5 +1,6 @@
 ﻿page 5079403 "BET FN Loc Attr Categories"
 {
+    AccessByPermission = tabledata "BET FN Location Attribute" = R;
     ApplicationArea = Basic, Suite;
     Caption = 'Location Attribute Categories';
     CardPageId = "BET FN Loc Attr Category Card";

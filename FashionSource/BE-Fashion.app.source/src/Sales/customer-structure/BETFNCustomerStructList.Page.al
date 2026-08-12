@@ -4,6 +4,7 @@
 /// </summary>
 page 5407626 "BET FN Customer Struct List"
 {
+    AccessByPermission = tabledata Customer = R;
     ApplicationArea = All;
     Caption = 'Customer Structure List';
     DeleteAllowed = false;
@@ -12,7 +13,7 @@ page 5407626 "BET FN Customer Struct List"
     ModifyAllowed = false;
     PageType = List;
     SourceTable = "BET FN Customer Structure Buf";
-    UsageCategory = Documents;
+    UsageCategory = ReportsAndAnalysis;
     SourceTableTemporary = true;
     Extensible = true;
     Permissions = tabledata "Customer" = r,

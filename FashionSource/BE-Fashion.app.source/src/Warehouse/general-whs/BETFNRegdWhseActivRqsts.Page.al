@@ -4,6 +4,7 @@
 /// </summary>
 page 5407737 "BET FN Regd Whse Activ Rqsts"
 {
+    AccessByPermission = tabledata "BET FN Warehouse Activity Rqst" = R;
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'Regist. Whse.Activity Requests';

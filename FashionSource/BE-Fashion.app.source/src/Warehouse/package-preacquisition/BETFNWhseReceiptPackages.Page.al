@@ -1,5 +1,6 @@
 ﻿page 5581083 "BET FN Whse. Receipt Packages"
 {
+    AccessByPermission = tabledata "BET FN Package Preacqu. Header" = R;
     ApplicationArea = All;
     Caption = 'Whse. Receipt Packages';
     PageType = List;

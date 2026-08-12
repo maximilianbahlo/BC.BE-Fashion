@@ -5,6 +5,7 @@ using System.Text;
 
 page 5407823 "Default Lot List"
 {
+    AccessByPermission = tabledata "Default Lot Header" = R;
     ApplicationArea = All;
     Caption = 'Default Lots';
     CardPageId = "Default Lot Card";

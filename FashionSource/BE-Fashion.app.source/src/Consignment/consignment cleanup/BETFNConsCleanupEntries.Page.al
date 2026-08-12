@@ -1,5 +1,6 @@
 page 5407741 "BET FN Cons. Cleanup Entries"
 {
+    AccessByPermission = tabledata "BET FN Vendor Consgt Condition" = R;
     PageType = List;
     ApplicationArea = All;
     UsageCategory = History;

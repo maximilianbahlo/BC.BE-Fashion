@@ -4,7 +4,7 @@
 /// </summary>
 page 5407779 "BET FN IN SLSRPT Archive List"
 {
-
+    AccessByPermission = tabledata "BET FN EDI Setup" = R;
     ApplicationArea = All;
     Caption = 'IN SLSRPT Archives';
     CardPageId = "BET FN IN SLSRPT Archive";

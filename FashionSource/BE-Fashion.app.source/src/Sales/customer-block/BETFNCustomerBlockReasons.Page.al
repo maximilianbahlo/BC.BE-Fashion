@@ -4,6 +4,7 @@
 /// </summary>
 page 5407776 "BET FN Customer Block Reasons"
 {
+    AccessByPermission = tabledata "BET FN Customer Block Reason" = R;
     ApplicationArea = All;
     Caption = 'Customer Block Reasons';
     PageType = List;

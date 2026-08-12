@@ -4,6 +4,7 @@
 /// </summary>
 page 5594096 "BET FN Deficiency Tmplt List"
 {
+    AccessByPermission = tabledata "BET FN Deficiency Header" = R;
     ApplicationArea = All;
     Caption = 'Deficiency Templates';
     CardPageId = "BET FN Deficiency Tmplt Card";

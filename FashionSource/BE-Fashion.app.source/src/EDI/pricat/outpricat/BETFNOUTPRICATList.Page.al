@@ -4,6 +4,7 @@
 /// </summary>
 page 5079455 "BET FN OUT PRICAT List"
 {
+    AccessByPermission = tabledata "BET FN EDI Setup" = R;
     ApplicationArea = All;
     Caption = 'OUT PRICATs';
     CardPageId = "BET FN OUT PRICAT";

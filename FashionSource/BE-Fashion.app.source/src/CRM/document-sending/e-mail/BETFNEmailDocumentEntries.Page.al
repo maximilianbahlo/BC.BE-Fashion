@@ -4,6 +4,7 @@
 /// </summary>
 page 5232566 "BET FN Email Document Entries"
 {
+    AccessByPermission = tabledata "BET FN Email Document Entry" = R;
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'Email Document Entries';

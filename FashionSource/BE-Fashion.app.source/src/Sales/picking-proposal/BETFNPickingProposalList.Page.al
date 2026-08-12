@@ -4,7 +4,7 @@
 /// </summary>
 page 5232715 "BET FN Picking Proposal List"
 {
-
+    AccessByPermission = tabledata "BET FN Picking Proposal Header" = R;
     ApplicationArea = All;
     Caption = 'Picking Proposals';
     CardPageId = "BET FN Picking Proposal";

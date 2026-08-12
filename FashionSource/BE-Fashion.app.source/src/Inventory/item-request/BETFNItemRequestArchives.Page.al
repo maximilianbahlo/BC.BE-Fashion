@@ -1,5 +1,6 @@
 page 5232655 "BET FN Item Request Archives"
 {
+    AccessByPermission = tabledata "BET FN Item Request Header" = R;
     Caption = 'Item Request Archives';
     DeleteAllowed = false;
     Editable = false;

@@ -4,7 +4,7 @@
 /// </summary>
 page 5407786 "BET FN IN ORDERS Archive List"
 {
-
+    AccessByPermission = tabledata "BET FN EDI Setup" = R;
     ApplicationArea = All;
     Caption = 'IN ORDERs';
     CardPageId = "BET FN IN ORDERS Archive";

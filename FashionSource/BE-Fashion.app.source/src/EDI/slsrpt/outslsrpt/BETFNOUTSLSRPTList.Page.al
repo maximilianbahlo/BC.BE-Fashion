@@ -4,6 +4,7 @@
 /// </summary>
 page 5079426 "BET FN OUT SLSRPT List"
 {
+    AccessByPermission = tabledata "BET FN EDI Setup" = R;
     ApplicationArea = All;
     Caption = 'OUT SLSRPTs';
     CardPageId = "BET FN OUT SLSRPT";

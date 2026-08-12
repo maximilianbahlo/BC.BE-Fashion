@@ -4,6 +4,7 @@
 /// </summary>
 page 5079289 "BET FN Retail Action List"
 {
+    AccessByPermission = tabledata "BET FN Retail Action Assigned" = R;
     ApplicationArea = All;
     Caption = 'Retail Actions';
     CardPageId = "BET FN Retail Action";

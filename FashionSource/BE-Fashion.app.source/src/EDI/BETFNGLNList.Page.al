@@ -4,6 +4,7 @@
 /// </summary>
 page 5407752 "BET FN GLN List"
 {
+    AccessByPermission = tabledata "BET FN EDI Setup" = R;
     ApplicationArea = All;
     Caption = 'GLNs';
     PageType = List;

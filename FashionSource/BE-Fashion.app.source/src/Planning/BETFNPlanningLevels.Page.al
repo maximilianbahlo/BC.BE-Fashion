@@ -4,6 +4,7 @@
 /// </summary>
 page 5138658 "BET FN Planning Levels"
 {
+    AccessByPermission = tabledata "BET FN Planning Setup" = R;
     ApplicationArea = All;
     Caption = 'Planning Levels';
     DelayedInsert = true;

@@ -4,6 +4,7 @@
 /// </summary>
 page 5407644 "BET FN Std Unit Costs"
 {
+    AccessByPermission = tabledata "BET FN Component Providing Hdr" = R;
     ApplicationArea = All;
     Caption = 'Standard Unit Costs';
     PageType = List;

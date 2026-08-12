@@ -4,8 +4,7 @@
 /// </summary>
 page 5594070 "BET FN Value Added Services"
 {
-    // version FN,VAS
-
+    AccessByPermission = tabledata "BET FN Value Added Service" = R;
     Caption = 'Value Added Services';
     PageType = List;
     SourceTable = "BET FN Value Added Service";

@@ -4,6 +4,7 @@
 /// </summary>
 page 5079263 "BET FN Order Correction List"
 {
+    AccessByPermission = tabledata "BET FN Order Correction Header" = R;
     ApplicationArea = All;
     Caption = 'Correction Documents';
     CardPageId = "BET FN Order Correction";

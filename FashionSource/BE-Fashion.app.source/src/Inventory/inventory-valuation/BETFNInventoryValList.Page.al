@@ -4,8 +4,7 @@
 /// </summary>
 page 5594080 "BET FN Inventory Val. List"
 {
-    // version FN,LB
-
+    AccessByPermission = tabledata "BET FN Inventory Val. Header" = R;
     Caption = 'Inventory Valuation List';
     CardPageId = "BET FN Inventory Val.";
     Editable = false;

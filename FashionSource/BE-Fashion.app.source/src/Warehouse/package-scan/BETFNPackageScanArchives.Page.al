@@ -4,6 +4,7 @@
 /// </summary>
 page 5232681 "BET FN Package Scan Archives"
 {
+    AccessByPermission = tabledata "BET FN Package Scan Header" = R;
     ApplicationArea = All;
     Caption = 'Finished Package Scans';
     PageType = List;

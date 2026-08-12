@@ -4,6 +4,7 @@
 /// </summary>
 page 5407766 "BET FN OUT SLSRPT Entries"
 {
+    AccessByPermission = tabledata "BET FN EDI Setup" = R;
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'OUT SLSRPT Entries';

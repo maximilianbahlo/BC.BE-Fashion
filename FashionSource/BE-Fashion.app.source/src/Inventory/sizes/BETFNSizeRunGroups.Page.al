@@ -4,6 +4,7 @@
 /// </summary>
 page 5079372 "BET FN Size Run Groups"
 {
+    AccessByPermission = tabledata "BET FN Size Run Group" = R;
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'Size Run Groups';

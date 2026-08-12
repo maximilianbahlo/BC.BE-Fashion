@@ -1,5 +1,6 @@
 page 5594133 "BET FN Container Types"
 {
+    AccessByPermission = tabledata "BET FN Advice Header" = R;
     ApplicationArea = All;
     Caption = 'Container Types';
     PageType = List;

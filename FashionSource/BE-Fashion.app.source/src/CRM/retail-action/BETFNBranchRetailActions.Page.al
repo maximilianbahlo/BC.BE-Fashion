@@ -4,7 +4,7 @@
 /// </summary>
 page 5407860 "BET FN Branch Retail Actions"
 {
-
+    AccessByPermission = tabledata "BET FN Retail Action Assigned" = R;
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'Branch Retail Actions';

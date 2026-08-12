@@ -4,7 +4,7 @@
 /// </summary>
 page 5407764 "BET FN Export Schedule List"
 {
-
+    AccessByPermission = tabledata "BET FN EDI Setup" = R;
     ApplicationArea = All;
     Caption = 'Export Schedules';
     PageType = List;

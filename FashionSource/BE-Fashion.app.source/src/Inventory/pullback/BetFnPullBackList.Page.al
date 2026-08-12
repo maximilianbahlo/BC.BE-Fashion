@@ -3,6 +3,7 @@
 /// </summary>
 page 5594101 "BET FN Pull Back List"
 {
+    AccessByPermission = tabledata "BET FN Pull Back Header" = R;
     Caption = 'Pull Back Documents';
     CardPageId = "BET FN Pull Back";
     Editable = false;

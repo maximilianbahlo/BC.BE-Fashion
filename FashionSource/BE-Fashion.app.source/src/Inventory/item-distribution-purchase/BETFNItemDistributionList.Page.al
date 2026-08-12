@@ -4,7 +4,7 @@
 /// </summary>
 page 5079312 "BET FN Item Distribution List"
 {
-
+    AccessByPermission = tabledata "BET FN Distribution Hdr Purch" = R;
     ApplicationArea = All;
     Caption = 'Item Distributions';
     CardPageId = "BET FN Item Distribution";

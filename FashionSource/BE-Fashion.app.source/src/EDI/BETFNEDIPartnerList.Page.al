@@ -4,7 +4,7 @@
 /// </summary>
 page 5407750 "BET FN EDI Partner List"
 {
-
+    AccessByPermission = tabledata "BET FN EDI Setup" = R;
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'EDI Partners';

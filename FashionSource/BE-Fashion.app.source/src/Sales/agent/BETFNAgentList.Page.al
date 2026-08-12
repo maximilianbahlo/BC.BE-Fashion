@@ -5,7 +5,7 @@
 page 5079239 "BET FN Agent List"
 {
     // [commission]
-
+    AccessByPermission = tabledata "BET FN Agent" = R;
     ApplicationArea = All;
     Caption = 'Agents';
     PageType = List;

@@ -4,7 +4,7 @@
 /// </summary>
 page 5079205 "BET FN Size Run List"
 {
-
+    AccessByPermission = tabledata "BET FN Size Runs Total" = R;
     ApplicationArea = All;
     Caption = 'Size Runs';
     CardPageId = "BET FN Size Run Card";

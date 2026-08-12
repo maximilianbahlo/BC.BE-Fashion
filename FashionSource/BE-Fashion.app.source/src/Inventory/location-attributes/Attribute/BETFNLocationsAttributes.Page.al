@@ -1,5 +1,6 @@
 page 5138668 "BET FN Locations Attributes"
 {
+    AccessByPermission = tabledata "BET FN Location Attribute" = R;
     ApplicationArea = Basic, Suite;
     Caption = 'Location Attributes';
     PageType = List;

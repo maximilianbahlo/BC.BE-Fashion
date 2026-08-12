@@ -6,7 +6,7 @@ page 5232564 "BET FN Get Purchase Receipts"
 {
 
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'Get Purch. Receipts';
     DeleteAllowed = false;
     InsertAllowed = false;

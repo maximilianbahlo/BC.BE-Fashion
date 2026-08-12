@@ -4,9 +4,6 @@
 /// </summary>
 page 5407717 "BET FN MDE Warehouse Receipts"
 {
-    // Fashion
-    // 
-
     ApplicationArea = Warehouse;
     Caption = 'MDE Warehouse Receipts';
     DataCaptionFields = "No.";
@@ -16,7 +13,7 @@ page 5407717 "BET FN MDE Warehouse Receipts"
     ModifyAllowed = false;
     PageType = List;
     SourceTable = "Warehouse Receipt Header";
-    UsageCategory = Lists;
+    UsageCategory = None;
     Extensible = true;
 
     layout
