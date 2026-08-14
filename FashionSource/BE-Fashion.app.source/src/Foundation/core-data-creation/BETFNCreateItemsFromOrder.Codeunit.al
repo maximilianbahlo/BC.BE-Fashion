@@ -551,8 +551,12 @@ codeunit 5079300 "BET FN Create Items From Order"
             TestFieldErrorAction(PurchaseLine, PurchaseLine.FieldNo("BET FN Brand"));
         this.OnAfterTestPurchLineFields(PurchaseLine, Vendor);
 
-        TestFieldErrorAction(PurchaseLine, PurchaseLine.FieldNo("BET FN Size Run"));
-        TestFieldErrorAction(PurchaseLine, PurchaseLine.FieldNo("BET FN Colour"));
+        IsHandled := false;
+        OnBeforeTestSizeRunAndColourFields(PurchaseLine, IsHandled);
+        if not IsHandled then begin
+            TestFieldErrorAction(PurchaseLine, PurchaseLine.FieldNo("BET FN Size Run"));
+            TestFieldErrorAction(PurchaseLine, PurchaseLine.FieldNo("BET FN Colour"));
+        end;
 
 
         if Vendor."BET FN Use Vendor Colours" then begin
@@ -564,6 +568,7 @@ codeunit 5079300 "BET FN Create Items From Order"
             TestFieldErrorAction(PurchaseLine, PurchaseLine.FieldNo("BET FN Season"));
             TestFieldErrorAction(PurchaseLine, PurchaseLine.FieldNo("BET FN Gross Sales Price LCY"));
             TestFieldErrorAction(PurchaseLine, PurchaseLine.FieldNo("BET FN Label Price LCY"));
+            TestFieldErrorAction(PurchaseLine, PurchaseLine.FieldNo("Unit Cost (LCY)"));
         end;
 
 
@@ -1031,6 +1036,11 @@ codeunit 5079300 "BET FN Create Items From Order"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeModifyNewItemFromOrdLine(var Item: Record Item; var PurchaseLine: Record "Purchase Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeTestSizeRunAndColourFields(var PurchaseLine: Record "Purchase Line"; var IsHandled: Boolean)
     begin
     end;
 }
