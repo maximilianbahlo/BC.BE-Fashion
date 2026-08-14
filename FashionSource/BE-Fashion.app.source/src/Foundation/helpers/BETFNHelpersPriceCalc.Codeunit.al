@@ -93,6 +93,9 @@ codeunit 5079262 "BET FN Helpers - Price Calc"
         PriceListHeader.SetRange("Currency Code", CurrencyCode);
         PriceListHeader.SetRange("Amount Type", AmountType);
         PriceListHeader.SetRange(Status, PriceStatus);
+
+        OnBeforeFindLastPriceListHeader(PriceListHeader);
+
         exit(PriceListHeader.FindLast());
     end;
 
@@ -109,6 +112,9 @@ codeunit 5079262 "BET FN Helpers - Price Calc"
         PriceListHeader.SetRange("BET FN Source Type", BETFNSourceType);
         PriceListHeader.SetRange("BET FN Source No", BETFNSourceNo);
         PriceListHeader.SetRange("BET FN Source Line No", BETFNSourceLineNo);
+
+        OnBeforeFindLastPriceListHeader(PriceListHeader);
+
         exit(PriceListHeader.FindLast());
     end;
 
@@ -367,4 +373,10 @@ codeunit 5079262 "BET FN Helpers - Price Calc"
     local procedure OnBeforeInsertPriceListLine(var PriceListLine: Record "Price List Line")
     begin
     end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFindLastPriceListHeader(var PriceListHeader: Record "Price List Header")
+    begin
+    end;
+
 }
