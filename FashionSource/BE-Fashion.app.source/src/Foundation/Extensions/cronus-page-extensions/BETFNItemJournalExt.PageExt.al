@@ -74,9 +74,16 @@ pageextension 5407709 "BET FN Item Journal Ext" extends "Item Journal"
 
         addafter(Control22)
         {
+            field("BET FN Show Scan Fields"; ShowScanFields_G)
+            {
+                ApplicationArea = All;
+                Caption = 'Show Scan Fields';
+                ToolTip = 'Specifies whether Scan fields are shown.';
+            }
             group("BET FN Item")
             {
                 Caption = 'Item';
+                Visible = ShowScanFields_G;
                 field("BET FN PostingDate"; PostingDate_G)
                 {
                     ApplicationArea = All;
@@ -188,6 +195,7 @@ pageextension 5407709 "BET FN Item Journal Ext" extends "Item Journal"
 
     trigger OnOpenPage()
     begin
+        Clear(ShowScanFields_G);
         Clear(LocationCode_G);
         Clear(PostingDate_G);
         Clear(DocumentNo_G);
@@ -205,6 +213,7 @@ pageextension 5407709 "BET FN Item Journal Ext" extends "Item Journal"
 
     var
         Cancel_G: Boolean;
+        ShowScanFields_G: Boolean;
         LastScanSize_G: Code[10];
         LocationCode_G: Code[10];
         Barcode_G: Code[50];
