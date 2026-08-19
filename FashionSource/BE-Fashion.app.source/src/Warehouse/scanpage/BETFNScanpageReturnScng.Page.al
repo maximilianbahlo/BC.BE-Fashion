@@ -1498,6 +1498,8 @@ page 5407510 "BET FN Scanpage Return Scng"
         WhsePostShipmentFN_LC: Codeunit "BET FN Warehouse Post Shpt";
         BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
         BETFNWhsePostShptFuncs: Codeunit "BET FN Whse Post Shpt Funcs";
+        WhsePostShipmentYesNoFunc: Codeunit "BET FN WhsePostShpt YesNo Func";
+        CreateInvoice_L: Boolean;
         PackWithNoWeight_L: Integer;
         PacketsWithoutWeightTxt: Label 'There are %1 packets without weight.', Comment = '%1';
     begin
@@ -1521,17 +1523,18 @@ page 5407510 "BET FN Scanpage Return Scng"
 
             WhseShptLine_LT.SetRange("No.", WarehouseShipmentHeader."No.");
             WhseShptLine_LT.FindSet();
+            CreateInvoice_L := not WhsePostShipmentYesNoFunc.IfCombineShipment_FN(WhseShptLine_LT);
 
             if not BETFNFeatureKeyMgt.IsCronusWhseShipmentPostingEnabled() then begin
                 // FN Warehouse Shipment Posting
                 Clear(WhsePostShipmentFN_LC);
-                WhsePostShipmentFN_LC.BETFNSetCreateInvoice(true);
+                WhsePostShipmentFN_LC.BETFNSetCreateInvoice(CreateInvoice_L);
                 WhsePostShipmentFN_LC.SetPrint(false);
                 WhsePostShipmentFN_LC.Run(WhseShptLine_LT);
                 WhsePostShipmentFN_LC.GetResultMessage();
             end else begin
                 Clear(BETFNWhsePostShptFuncs);
-                BETFNWhsePostShptFuncs.PostWarehouseShipmentWithCronusCodeunit(WhseShptLine_LT, true, true, false, true);
+                BETFNWhsePostShptFuncs.PostWarehouseShipmentWithCronusCodeunit(WhseShptLine_LT, CreateInvoice_L, true, false, true);
             end;
 
             ClearValues(0);

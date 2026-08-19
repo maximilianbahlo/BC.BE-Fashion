@@ -1103,6 +1103,8 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
         BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
         BETFNWhsePostShptFlags: Codeunit "BET FN Whse Post Shpt Flags";
         BETFNC5763WhsePostShipManEH: Codeunit "BET FN C5763WhsePostShipManEH";
+        WhsePostShipmentYesNoFunc: Codeunit "BET FN WhsePostShpt YesNo Func";
+        CreateInvoice_L: Boolean;
         PackWithNoWeight_L: Integer;
     begin
         if WarehouseShipmentHeader_GT."No." <> '' then begin
@@ -1126,18 +1128,19 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
 
             WhseShptLine_LT.SetRange("No.", WarehouseShipmentHeader_GT."No.");
             WhseShptLine_LT.FindSet();
+            CreateInvoice_L := not WhsePostShipmentYesNoFunc.IfCombineShipment_FN(WhseShptLine_LT);
 
             if not BETFNFeatureKeyMgt.IsCronusWhseShipmentPostingEnabled() then begin
                 // FN Warehouse Shipment Posting
                 Clear(WhsePostShipmentFN_LC);
-                WhsePostShipmentFN_LC.BETFNSetCreateInvoice(true);
+                WhsePostShipmentFN_LC.BETFNSetCreateInvoice(CreateInvoice_L);
                 WhsePostShipmentFN_LC.SetPrint(true);
                 OnDirectShipmentPostOnBeforeWhsePostShipmentRun(WhsePostShipmentFN_LC, Customer_GT, WarehouseShipmentHeader_GT);
                 WhsePostShipmentFN_LC.Run(WhseShptLine_LT);
                 WhsePostShipmentFN_LC.GetResultMessage();
             end else begin
                 Clear(WhsePostShipmentFN_LC);
-                BETFNWhsePostShptFlags.SetCreateInvoice(true);
+                BETFNWhsePostShptFlags.SetCreateInvoice(CreateInvoice_L);
                 BETFNWhsePostShptFlags.SetPrintDocuments(true);
 
                 OnAfterSetPrintDocuments(BETFNWhsePostShptFlags);

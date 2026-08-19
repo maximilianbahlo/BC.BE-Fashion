@@ -1795,6 +1795,8 @@ page 5407509 "BET FN Scanpage Control Scng"
         WhsePostShipment: Codeunit "Whse.-Post Shipment";
         BETFNWhsePostShptFlags: Codeunit "BET FN Whse Post Shpt Flags";
         BETFNC5763WhsePostShipManEH: Codeunit "BET FN C5763WhsePostShipManEH";
+        WhsePostShipmentYesNoFunc: Codeunit "BET FN WhsePostShpt YesNo Func";
+        CreateInvoice_L: Boolean;
         PackWithNoWeight_L: Integer;
         PacketsWithoutWeightTxt: Label 'There are %1 packets without weight.', Comment = '%1';
     begin
@@ -1826,18 +1828,19 @@ page 5407509 "BET FN Scanpage Control Scng"
 
             WhseShptLine_LT.SetRange("No.", this.WarehouseShipmentHeader."No.");
             WhseShptLine_LT.FindSet();
+            CreateInvoice_L := not WhsePostShipmentYesNoFunc.IfCombineShipment_FN(WhseShptLine_LT);
 
             if not BETFNFeatureKeyMgt.IsCronusWhseShipmentPostingEnabled() then begin
                 // FN Warehouse Shipment Posting
                 Clear(WhsePostShipmentFN_LC);
-                WhsePostShipmentFN_LC.BETFNSetCreateInvoice(true);
+                WhsePostShipmentFN_LC.BETFNSetCreateInvoice(CreateInvoice_L);
                 WhsePostShipmentFN_LC.SetPrint(true);
                 this.OnDirectShipmentPosting_OnBeforeWhsePostShipFNRun(PackageHeader_LT, WhseShptLine_LT, WhsePostShipmentFN_LC);
                 WhsePostShipmentFN_LC.Run(WhseShptLine_LT);
                 WhsePostShipmentFN_LC.GetResultMessage();
             end else begin
                 Clear(WhsePostShipment);
-                BETFNWhsePostShptFlags.SetCreateInvoice(true);
+                BETFNWhsePostShptFlags.SetCreateInvoice(CreateInvoice_L);
                 BETFNWhsePostShptFlags.SetPrintDocuments(true);
 
                 OnAfterSetPrintDocuments(BETFNWhsePostShptFlags);
