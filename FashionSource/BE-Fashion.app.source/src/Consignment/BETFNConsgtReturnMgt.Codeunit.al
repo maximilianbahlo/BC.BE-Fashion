@@ -45,18 +45,18 @@ codeunit 5079335 "BET FN Consgt. Return Mgt"
         EventSubscription: Record "Event Subscription";
         ExitFunction: Boolean;
     begin
+        ExitFunction := (ItemJournalLine."BET FN Retail Consignment Type" <> ItemJournalLine."BET FN Retail Consignment Type"::"Consignment (Inventory)");
+        this.OnClearBufferWithC22CheckBeforeExitFunction(ItemJournalLine, ExitFunction);
+
+        if ExitFunction or (ItemJournalLine."Entry Type" <> ItemJournalLine."Entry Type"::Sale) or (ItemJournalLine.Quantity >= 0) then
+            exit;
+
         EventSubscription.Reset();
         EventSubscription.SetRange("Subscriber Codeunit ID", Codeunit::"BET FN C22ItemJnlPostLineManEH");
         EventSubscription.SetRange(Active, true);
         EventSubscription.SetFilter("Active Manual Instances", '<>%1', 0);
 
         if not EventSubscription.IsEmpty() then
-            exit;
-
-        ExitFunction := (ItemJournalLine."BET FN Retail Consignment Type" <> ItemJournalLine."BET FN Retail Consignment Type"::"Consignment (Inventory)");
-        this.OnClearBufferWithC22CheckBeforeExitFunction(ItemJournalLine, ExitFunction);
-
-        if ExitFunction or (ItemJournalLine."Entry Type" <> ItemJournalLine."Entry Type"::Sale) or (ItemJournalLine.Quantity >= 0) then
             exit;
 
         ClearBuffer();
